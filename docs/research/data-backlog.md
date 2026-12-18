@@ -38,7 +38,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     parallel one counts too (m0-data-sources.md, "Data backlog, eighth pass").
   - **After 1998:** the premium data ends; only the quoted list covers later episodes. Added 2026-12-04:
     Argentina 2012–15 and 2022–23, Burma 2022–25, Libya 2020, Uzbekistan 2017, Turkmenistan 2021–25, South Sudan
-    2024, Burundi, Eritrea and Malawi 2025, and Afghanistan 1955–79. Each covers only the years its quote
+    2024, Burundi, Eritrea and Malawi 2025, and Afghanistan 1935–79. Each covers only the years its quote
     supports. Added 2026-12-09 from IMF and World Bank reports (R-004; m0-data-sources.md): Nigeria 2016–23,
     Argentina 2020–21, South Sudan 2018–21, Ethiopia 2016–23; 2026-12-10 and 11: Uzbekistan 1998–2002 and
     2009–16, Libya 2015–19, Turkmenistan 2017–19; Eritrea 2025 dropped (an unsourced Wikipedia sentence). R-004 is
@@ -50,7 +50,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     official-rate match), the Reichsmark 1934–48.
 - **Afghan afghani before 2002 (fixed 2026-12-01).** The sources' pre-2002 figures are the old afghani's
   official rate (about 17–50 per dollar), not a restatement into the new afghani; they had been multiplied
-  by 1,000. Now kept in old afghanis, and rated C for 1980–2001 (official and market rates diverged).
+  by 1,000. Now kept in old afghanis, and rated C for 1980–2001 (official and market rates diverged). **R-106
+  (2026-12-17):** the IMF's dataset also has them 14% too low to 1974 and 22% too low to 1994; divided back to the printed rates.
 - **Extreme moves, rated D unless explained.** An exchange rate moving more than 10× in a year, or prices
   falling more than 20% in a year (from 1900). Explained by a quoted event: Myanmar 2012 (the float),
   Vietnam 1985 (the revaluation), Guinea 1986 (the syli's end and devaluation), Mexico 1917 (paper money's
@@ -151,9 +152,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - Gaps of up to four years between 1935 and 1971 whose rate is the same (within 2%) on both sides, rated C
     (`STEADY_GAP` in `build-history.ts`; the build lists them).
   - Cited fixed rates: the Andorran peseta, the pataca 1936–49, the Australian pound 1922–27 and South Korea 1945–49.
-  - **Still missing:** Albania 1946–48, Mongolia before 1955; China before 1950; Indonesia 1946–49; Cambodia before 1954 and 1975–79
-    and Vietnam before 1983; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–54; Nepal 1933–51; the
-    pataca 1950–66; Mauritius 1934–47; Yugoslavia 1945–54; Germany 1945–48; Bulgaria 1945; Hungary 1942–46 (pengő).
+  - **Still missing:** Albania 1946–48, Mongolia 1925–42; China before 1950; the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1941–45; South Vietnam's dong 1975 and 1977; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–34; Nepal 1935, 1936 and 1940; Mauritius 1934–47; Yugoslavia 1945–54; Germany 1945–48; Bulgaria 1945; Hungary 1942–46 (pengő). Cambodia 1975–79 had no money, so it has no rate (R-013).
   - **Left as they are:** the pengő 1936–40 (Clio Infra includes the official premium, so it is up to a third weaker than
     the League's figure), the lev 1933–37 (New York against Sofia), and Argentina 1940–44 (the BIS's 4.00 lies
     between the buying and selling rates).

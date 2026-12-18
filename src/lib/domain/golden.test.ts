@@ -332,7 +332,7 @@ describe('golden: historical exchange rates', () => {
 		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
 		near(g('X-CNM', 1933), 23.91, 1e-3);
 		near(g('MNT', 1926), 18, 1e-3);
-		near(amount(run(1, 'INR', 1939, 'NPR', 1939)), 1.6, 1e-4);
+		near(amount(run(1, 'INR', 1939, 'NPR', 1939)), 1.48, 1e-4);
 	});
 
 	it('the Swiss franc before 1850 as the Helvetic franc of 6⅔ g of silver', () => {
@@ -4599,12 +4599,60 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 
 	it('leaves out the years with several rates in force', () => {
 		for (const [id, y] of [
-			['X-SVP', 1964],
-			['X-SVP', 1971],
 			['X-LRK', 1958],
 			['X-LRK', 1973]
 		] as const)
 			expect(run(100, id, y, 'USD', y, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-12-17)', () => {
+	const rate = (id: string, y: number) => {
+		const r = run(1, 'USD', y, id, y, 'cti');
+		return { value: amount(r), tier: r.ok ? r.tier : undefined };
+	};
+
+	it('the Indochinese piastre of 1917–30, from the colony’s yearbooks', () => {
+		near(rate('X-ICP', 1926).value, 1.84, 1e-5);
+		near(rate('X-ICP', 1920).value, 5.18 / 4.19, 1e-5);
+		expect([rate('X-ICP', 1926).tier, rate('X-ICP', 1920).tier]).toEqual(['A', 'B']);
+	});
+
+	it('Nepal’s market rate against the Indian rupee, with its three missing years', () => {
+		const r = run(1, 'INR', 1946, 'NPR', 1946);
+		near(amount(r), 0.71, 1e-5);
+		expect(r).toMatchObject({ tier: 'C' });
+		for (const y of [1935, 1936, 1940])
+			expect(run(1, 'INR', y, 'NPR', y, 'cti').ok, String(y)).toBe(false);
+	});
+
+	it('the afghani at the official rates the IMF printed, not its dataset’s', () => {
+		for (const [y, v] of [
+			[1952, 16.8],
+			[1955, 16.8],
+			[1957, 20],
+			[1961, 20],
+			[1970, 45],
+			[1974, 45],
+			[1977, 45],
+			[1985, 50.6]
+		] as const)
+			near(rate('AFA', y).value, v, 1e-4);
+	});
+
+	it('Macau, the two Vietnams and Mongolia', () => {
+		near(rate('MOP', 1960).value, 5.75, 1e-3);
+		near(rate('X-SVP', 1964).value, 60, 1e-5);
+		near(rate('X-SVP', 1971).value, 275, 1e-5);
+		near(rate('X-VNL', 1976).value, 1.85, 1e-5);
+		near(rate('VNN', 1981).value, 5.755, 1e-3);
+		near(rate('MNT', 1946).value, 4.033, 1e-3);
+		expect(rate('X-SVP', 1971).tier).toBe('D');
+	});
+
+	it('no rate for the Republic of Indonesia’s rupiah, nor for Cambodia without money', () => {
+		expect(run(1, 'X-IDP', 1947, 'USD', 1947, 'cti').ok).toBe(false);
+		expect(run(1, 'KHR', 1977, 'USD', 1977, 'cti').ok).toBe(false);
 	});
 });
 

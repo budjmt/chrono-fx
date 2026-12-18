@@ -51,7 +51,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open       |             |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
-| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | open       |             |                                              |
+| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open       |             |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open       |             |                                              |
@@ -144,6 +144,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
 | [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
 | [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | open       |             | R-077                                        |
+| [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 
 Next free ID: **R-110**.
 
@@ -567,6 +568,12 @@ settles it (`ACCEPTED` in `scripts/data/check-macrohistory.ts`).
 ### R-013 · Exchange-rate gaps before 1960: Asia
 
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Still missing"](data-backlog.md#5-coverage-gaps); [TODO, "Data gaps"](../../TODO.md#data-gaps)
+
+**Integrated 2026-12-17 by Claude Code** (commit `R-013, R-106: …`): the 99 currency-years of the
+[handoff for the other economies](investigations/R-013-asian-fx-gaps/OTHER-ASIA-HANDOFF.md), and Nepal 1939 replaced, as
+the user decided. The piastre's yearbooks, the Nepalese table and the IMF's, Federal Reserve's and CIA's pages were read
+again. Left out, as decided: AFA 1930 and 1932, MNT 1926–29, X-ICP 1941–45, X-VNL 1975 and 1977. Gaps that remain are in
+the report; China before 1950 is left to a later task. Follow-ups: [R-106](#r-106) (done with it) and R-107.
 
 **Decided 2026-12-10 by the user** (commit `R-013, …: …`): Thailand 1946–47 stays a gap. The official 9.925 covered priority transactions only, and next to 1948's free-market 19.975 it would show a false doubling.
 
@@ -1549,6 +1556,21 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
 
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
+
+<a id="r-106"></a>
+
+### R-106 · The afghani, 1955–1994: the app against the official rate
+
+P1 · Suited to: Codex or Claude Code · Origin: [R-013](#r-013) (2026-12-17); see its handoff
+
+- **Question:** The app's afghani is 0.8598 of the IMF's official rate in these years (14.45 to the dollar in 1955, not 16.80). Find
+  where the factor comes from, and correct it. Integrate with R-013's rates for 1935–54.
+- **Answered 2026-12-17 by Claude Code** (commit `R-013, R-106: …`): the factor is in the IMF's own exchange-rate dataset, which
+  the World Bank and BIS copy. It is 0.859828 to November 1974 and 0.776214 from December 1974, so the error ran on past 1979.
+  Divided by it, every step from 1955 to March 1994 comes to two decimals, and the fixed rates are round: 16.80, 20, 45, 50.60, 50.00. The IMF's
+  reports of the time print 20 (1961, p. 162), 45 (1972, p. 61) and 50.00 and 51.20 (1982–93). Why the dataset has it isn't
+  documented. Corrected through `UNIT_RESTATEMENTS`. **Open:** 1995, whose figure (36.57) fits neither factor and is left as it is.
+- **Acceptance:** S1–S5.
 
 <a id="r-098"></a>
 

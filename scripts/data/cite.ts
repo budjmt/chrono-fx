@@ -2102,6 +2102,36 @@ export const BOOKS = {
 		file: '.cache/sources/ar1980.pdf',
 		offset: 15
 	},
+	// Indochina's statistical yearbooks (R-013), two printed pages to a PDF page.
+	'asi-1913-22': {
+		citation:
+			'Gouvernement général de l’Indochine (1927). Annuaire statistique de l’Indochine, 1913 à 1922. Hanoi',
+		url: 'https://seadelt.net/Asset/Source/Document_ID-3_No-01.pdf',
+		file: '.cache/books/asi-1913-22.pdf',
+		offset: -72,
+		ocrPages: [155]
+	},
+	'asi-1923-29': {
+		citation:
+			'Gouvernement général de l’Indochine (1931). Annuaire statistique de l’Indochine, 1923–1929. Hanoi',
+		url: 'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
+		file: '.cache/books/asi-1923-29.pdf',
+		offset: -103
+	},
+	'nrb-wp-3': {
+		citation:
+			'Maskay, N. M. (2007). A Study of the Trends in the Nepalese-Indian Currency Exchange Rate during the Period of 1932–1960. Nepal Rastra Bank, working paper 3',
+		url: 'https://www.nrb.org.np/contents/uploads/2019/12/NRB_Working_Paper-NRB-WP-03-Aug_2007_A_Study_of_the_Trends_in_the_Nepalese-Indian_Currency_Exchange_Rate_during_the_Period_of_1932-1960-Nephil_Matangi_Maskay.pdf',
+		file: '.cache/books/nrb-wp-3.pdf',
+		offset: 3
+	},
+	'cia-mongolia-1956': {
+		citation:
+			'Central Intelligence Agency (1956). OCI Handbook: Mongolian People’s Republic, CIA-RDP79T01049A001600050001-8',
+		url: 'https://www.cia.gov/readingroom/document/cia-rdp79t01049a001600050001-8',
+		file: '.cache/books/cia-mongolia-1956.pdf',
+		offset: 0
+	},
 	'mof-policy-1972': {
 		citation:
 			'Ministry of Finance, Japan, Policy Research Institute, Japanese fiscal and monetary policy, 1972–1990, ch. 1.3',

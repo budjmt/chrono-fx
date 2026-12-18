@@ -1,0 +1,162 @@
+currency,year,proposed,unit,nature,average_or_dated,tier,formula,source,independent_check,app_value,app_tier,difference_percent,decision
+NPR,1933,4.15861,NPR per USD,market,annual average,C,1.29 NPR/INR x 3.22373 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1934,3.45646,NPR per USD,market,annual average,C,1.31 NPR/INR x 2.63852 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1935,,NPR per USD,market,none,,,NRB/WP/3 p.12 (PDF 15),none independent,,,,gap: source prints NA
+NPR,1936,,NPR per USD,market,none,,,NRB/WP/3 p.12 (PDF 15),none independent,,,,gap: source prints NA
+NPR,1937,3.86162,NPR per USD,market,annual average,C,1.44 NPR/INR x 2.68168 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1938,3.94629,NPR per USD,market,annual average,C,1.44 NPR/INR x 2.74048 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1939,4.44712,NPR per USD,market,annual average,C,1.48 NPR/INR x 3.00481 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,4.80769,D,-7.50,replace
+NPR,1940,,NPR per USD,market,none,,,NRB/WP/3 p.12 (PDF 15),none independent,,,,gap: source prints NA
+NPR,1941,4.24685,NPR per USD,market,annual average,C,1.28 NPR/INR x 3.31785 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1942,4.1155,NPR per USD,market,annual average,C,1.24 NPR/INR x 3.31895 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1943,3.18619,NPR per USD,market,annual average,C,0.96 NPR/INR x 3.31895 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1944,3.02024,NPR per USD,market,annual average,C,0.91 NPR/INR x 3.31895 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1945,2.75473,NPR per USD,market,annual average,C,0.83 NPR/INR x 3.31895 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1946,2.35454,NPR per USD,market,annual average,C,0.71 NPR/INR x 3.31625 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1947,2.78476,NPR per USD,market,annual average,C,0.84 NPR/INR x 3.31519 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1948,3.41413,NPR per USD,market,annual average,C,1.03 NPR/INR x 3.31469 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1949,3.75367,NPR per USD,market,annual average,C,1.04 NPR/INR x 3.6093 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1950,4.95238,NPR per USD,market,annual average,C,1.04 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1951,5.19047,NPR per USD,market,annual average,C,1.09 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,,,,add
+NPR,1952,6.23809,NPR per USD,market,annual average,C,1.31 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,6.095,C,2.35,reference only; keep app value
+NPR,1953,7.33333,NPR per USD,market,annual average,C,1.54 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,6.095,C,20.32,reference only; keep app value
+NPR,1954,7.80952,NPR per USD,market,annual average,C,1.64 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,7.095,A,10.07,reference only; keep app value
+NPR,1955,8.42856,NPR per USD,market,annual average,C,1.77 NPR/INR x 4.7619 INR/USD,NRB/WP/3 p.12 (PDF 15),none independent,8.31,A,1.43,reference only; keep app value
+AFA,1927,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1928,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1929,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1930,6.05638,AFA per USD,not stated,one year figure,D,2.17 AFA/INR x 2.79096,"Cambridge article n.7, citing IOL L/PS/12/1552",silver parity 9.0 g disagrees by ~50%,,,,leave out (decided 2026-12-17)
+AFA,1931,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1932,12.8983,AFA per USD,not stated,one year figure,D,3.4 AFA/INR x 3.79363,"Cambridge article n.7, citing IOL L/PS/12/1552",none,,,,leave out (decided 2026-12-17)
+AFA,1933,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1934,,AFA per USD,,none,,,see report,,,,,gap
+AFA,1935,10.8254,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 2.70636,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,10.8254,C,0.00,already in app
+AFA,1936,10.6638,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 2.66596,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1937,10.7267,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 2.68168,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1938,10.9619,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 2.74048,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1939,12.0192,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.00481,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1940,13.2626,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31565,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1941,13.2714,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31785,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1942,13.2758,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31895,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1943,13.2758,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31895,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1944,13.2758,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31895,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1945,13.2758,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31895,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1946,13.265,AFA per USD,official,fixed cross rate,C,4 AFA/INR x 3.31625,"Wikipedia, Afghan afghani (already cited for 1935)",liganda 13 from 1940,,,,add
+AFA,1947,13.2608,AFA per USD,official,fixed cross rate,D,4 AFA/INR x 3.31519,"Wikipedia, Afghan afghani","liganda 13.44 (1947-04), 14.17 (1948-12); IMF old rate 14.00 in 1949",,,,add
+AFA,1948,13.2588,AFA per USD,official,fixed cross rate,D,4 AFA/INR x 3.31469,"Wikipedia, Afghan afghani","liganda 13.44 (1947-04), 14.17 (1948-12); IMF old rate 14.00 in 1949",,,,add
+AFA,1949,14.5677,AFA per USD,official,day-weighted,C,(291 x 14.000 + 74 x 16.800)/365,IMF AR 1950 p.88 (PDF 101),liganda 14.17 then 16.80,,,,add
+AFA,1950,16.8,AFA per USD,official (buying),fixed rate,C,16.800,IMF AR 1950 p.88 (PDF 101),liganda 16.80 to 1956,,,,add
+AFA,1951,16.8,AFA per USD,official (buying),fixed rate,C,16.800,IMF AR 1950 p.88 (PDF 101),liganda 16.80 to 1956,,,,add
+AFA,1952,16.8,AFA per USD,official (buying),fixed rate,C,16.800,IMF AR 1950 p.88 (PDF 101),liganda 16.80 to 1956,,,,add
+AFA,1953,16.8,AFA per USD,official (buying),fixed rate,C,16.800,IMF AR 1950 p.88 (PDF 101),liganda 16.80 to 1956,,,,add
+AFA,1954,16.8,AFA per USD,official (buying),fixed rate,C,16.800,IMF AR 1950 p.88 (PDF 101),liganda 16.80 to 1956,,,,add
+AFA,1955,16.8,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,14.4451,C,16.30,correction; separate decision
+AFA,1956,17.4033,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,1.20,correction; separate decision
+AFA,1957,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+AFA,1958,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+AFA,1959,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+AFA,1960,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+AFA,1961,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+AFA,1962,20,AFA per USD,official,fixed rate,C,"16.80 to 1956-10-23, then 20.00 (date: liganda)",IMF AR 1961 and 1962 (20.0000),app = 0.8598 x official,17.1966,C,16.30,correction; separate decision
+X-NIG,1946,2.64459,X-NIG per USD,"official, Dutch-held areas",annual average through par,C,1 x NLG,IMF AR 1950 pp.53-54 (PDF 66-67),"UN SYB 1955 p.462: 37.59 cents = 2.6603 (1948 to Aug 1949), 26.25 = 3.8095 after",,,,add
+X-IDP,1946,,X-IDP per USD,,none,,,see report,,,,,gap: no Republic (ORI) dollar rate found
+X-NIG,1947,2.6483,X-NIG per USD,"official, Dutch-held areas",annual average through par,C,1 x NLG,IMF AR 1950 pp.53-54 (PDF 66-67),"UN SYB 1955 p.462: 37.59 cents = 2.6603 (1948 to Aug 1949), 26.25 = 3.8095 after",,,,add
+X-IDP,1947,,X-IDP per USD,,none,,,see report,,,,,gap: no Republic (ORI) dollar rate found
+X-NIG,1948,2.65477,X-NIG per USD,"official, Dutch-held areas",annual average through par,C,1 x NLG,IMF AR 1950 pp.53-54 (PDF 66-67),"UN SYB 1955 p.462: 37.59 cents = 2.6603 (1948 to Aug 1949), 26.25 = 3.8095 after",,,,add
+X-IDP,1948,,X-IDP per USD,,none,,,see report,,,,,gap: no Republic (ORI) dollar rate found
+X-NIG,1949,2.89621,X-NIG per USD,"official, Dutch-held areas",annual average through par,C,1 x NLG,IMF AR 1950 pp.53-54 (PDF 66-67),"UN SYB 1955 p.462: 37.59 cents = 2.6603 (1948 to Aug 1949), 26.25 = 3.8095 after",,,,add
+X-IDP,1949,,X-IDP per USD,,none,,,see report,,,,,gap: no Republic (ORI) dollar rate found
+MNT,1925,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1926,2.1575,MNT per USD,official,stated cross rate,D,1.94175 / 0.90 rouble,CIA-RDP80-00809A000600330462-2 p.5,Conolly 1933: 90 kopecks,,,,leave out (decided 2026-12-17)
+MNT,1927,2.15791,MNT per USD,official,stated cross rate,D,1.94212 / 0.90 rouble,CIA-RDP80-00809A000600330462-2 p.5,Conolly 1933: 90 kopecks,,,,leave out (decided 2026-12-17)
+MNT,1928,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1929,2.02266,MNT per USD,official,stated cross rate,D,1.94175 / 0.96 rouble,CIA-RDP80-00809A000600330462-2 p.5,none,,,,leave out (decided 2026-12-17)
+MNT,1930,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1931,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1932,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1933,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1934,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1935,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1936,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1937,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1938,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1939,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1940,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1941,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1942,,MNT per USD,,none,,,see report,,,,,gap
+MNT,1943,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1944,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1945,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1946,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1947,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1948,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1949,4.03349,MNT per USD,official,stated cross rate,D,5.300 / 1.314 roubles,CIA-RDP79T01049A001600050001-8 PDF 2; IMF AR 1950 p.89,CIA prints US$.248 = 4.03; liganda has rouble par (5.30),,,,add
+MNT,1950,4,MNT per USD,official,fixed rate,C,rate of 1955 carried back; 4.00 roubles per USD from 1950-02-28,IMF AR 1950 p.89 (PDF 102),CIA 1956 handbook US$.248 = 4.03,,,,add
+MNT,1951,4,MNT per USD,official,fixed rate,C,rate of 1955 carried back; 4.00 roubles per USD from 1950-02-28,IMF AR 1950 p.89 (PDF 102),CIA 1956 handbook US$.248 = 4.03,,,,add
+MNT,1952,4,MNT per USD,official,fixed rate,C,rate of 1955 carried back; 4.00 roubles per USD from 1950-02-28,IMF AR 1950 p.89 (PDF 102),CIA 1956 handbook US$.248 = 4.03,,,,add
+MNT,1953,4,MNT per USD,official,fixed rate,C,rate of 1955 carried back; 4.00 roubles per USD from 1950-02-28,IMF AR 1950 p.89 (PDF 102),CIA 1956 handbook US$.248 = 4.03,,,,add
+MNT,1954,4,MNT per USD,official,fixed rate,C,rate of 1955 carried back; 4.00 roubles per USD from 1950-02-28,IMF AR 1950 p.89 (PDF 102),CIA 1956 handbook US$.248 = 4.03,,,,add
+X-ICP,1917,1.59385,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 3.25 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 3.6 francs with the app franc gives 1.6032,,,,add
+X-ICP,1918,1.32143,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 3.92 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 4.25 francs with the app franc gives 1.3222,,,,add
+X-ICP,1919,1.131,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 4.58 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 6.56 francs with the app franc gives 1.1142,,,,add
+X-ICP,1920,1.23628,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 4.19 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 11.57 francs with the app franc gives 1.2016,,,,add
+X-ICP,1921,1.96212,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 2.64 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 6.87 francs with the app franc gives 1.9734,,,,add
+X-ICP,1922,1.83688,X-ICP per USD,official daily rate (follows the bank selling rate),annual average,B,5.18 / 2.82 gold francs,ASI 1913-22 p.155 (PDF 83) table IV,table III 6.7 francs with the app franc gives 1.8169,,,,add
+X-ICP,1923,1.93,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 1.89041,,,,add
+X-ICP,1924,1.92,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 1.90588,,,,add
+X-ICP,1925,1.77,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 1.76929,,,,add
+X-ICP,1926,1.84,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 1.87515,,,,add
+X-ICP,1927,1.99,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 2.03217,,,,add
+X-ICP,1928,2.01,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 1.99714,,,,add
+X-ICP,1929,2.22,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,UN SYB 1955 p.462: 45.04 cents = 2.2202,,,,add
+X-ICP,1930,2.56,X-ICP per USD,"bank selling rate, sight on New York",annual average,A,as printed,ASI 1923-29 p.206 (PDF 103) table VIII,HKD 2.95395,,,,add
+X-ICP,1941,5,X-ICP per USD,"official, nominal (occupation)",fixed cross rate,D,50 / 10,10-franc peg to 1945-12-26,none,,,,leave out (decided 2026-12-17)
+X-ICP,1942,5,X-ICP per USD,"official, nominal (occupation)",fixed cross rate,D,50 / 10,10-franc peg to 1945-12-26,none,,,,leave out (decided 2026-12-17)
+X-ICP,1943,5,X-ICP per USD,"official, nominal (occupation)",fixed cross rate,D,50 / 10,10-franc peg to 1945-12-26,none,,,,leave out (decided 2026-12-17)
+X-ICP,1944,5,X-ICP per USD,"official, nominal (occupation)",fixed cross rate,D,50 / 10,10-franc peg to 1945-12-26,none,,,,leave out (decided 2026-12-17)
+X-ICP,1945,4.95295,X-ICP per USD,"official, nominal (occupation)",fixed cross rate,D,49.5295 / 10,10-franc peg to 1945-12-26,none,,,,leave out (decided 2026-12-17)
+X-KHL,1975,1675,X-KHL per USD,"market, notified to the Fund","dated quotation, last before the currency ended",D,"1,675.00","IMF AR 1975 p.69 (PDF 84), 30 June 1975 table","liganda 1,100 from 1974-09",,,,add
+KHR,1976,,KHR per USD,no money,none,,,see report,,,,,no rate: money abolished
+KHR,1977,,KHR per USD,no money,none,,,see report,,,,,no rate: money abolished
+KHR,1978,,KHR per USD,no money,none,,,see report,,,,,no rate: money abolished
+KHR,1979,,KHR per USD,no money,none,,,see report,,,,,no rate: money abolished
+X-SVP,1962,60,X-SVP per USD,official,fixed rate,C,BIS year-end 59.7 / 0.995,BIS WS_XRU,IMF accounting rate 35 (conflict),,,,add
+X-SVP,1963,60,X-SVP per USD,official,fixed rate,C,BIS year-end 59.7 / 0.995,BIS WS_XRU,IMF accounting rate 35 (conflict),,,,add
+X-SVP,1964,60,X-SVP per USD,official,fixed rate,C,BIS year-end 59.7 / 0.995,BIS WS_XRU,IMF accounting rate 35 (conflict),,,,add
+X-SVP,1965,60,X-SVP per USD,official,fixed rate,C,BIS year-end 59.7 / 0.995,BIS WS_XRU,IMF accounting rate 35 (conflict),,,,add
+X-SVP,1966,91.3041,X-SVP per USD,official incl. surtax,day-weighted,C,(168 x 60 + 197 x 118)/365,BIS; IFDP 9 p.5; date from liganda,black market 168-220,,,,add
+X-SVP,1967,118,X-SVP per USD,official incl. surtax,fixed rate,C,118,IFDP 9 p.5,BIS 117.41,118,C,0.00,already in app
+X-SVP,1968,118,X-SVP per USD,official incl. surtax,fixed rate,C,118,IFDP 9 p.5,BIS 117.41,118,C,0.00,already in app
+X-SVP,1969,118,X-SVP per USD,official incl. surtax,fixed rate,C,118,IFDP 9 p.5,BIS 117.41,118,C,0.00,already in app
+X-SVP,1970,118,X-SVP per USD,official,fixed rate,C,118,"IFDP 9 pp.5, 7",parallel 275 from October; free market 395 on average,,,,add
+X-SVP,1971,275,X-SVP per USD,official parallel (imports),fixed rate,D,275,IFDP 9 p.7,official parity still 118 to 16 Nov; free market 383 on average,,,,add
+X-SVP,1972,437.5,X-SVP per USD,official financial,derived midpoint,D,(410 + 465)/2,IFDP 9 p.10; BIS year-end / 0.995,liganda 425 from July,,,,add
+X-SVP,1973,507.5,X-SVP per USD,official,derived midpoint of year-ends,D,(465 + 550)/2,BIS year-ends / 0.995,IMF 475 on 1973-07-16,,,,add
+X-SVP,1974,617.5,X-SVP per USD,official,derived midpoint of year-ends,D,(550 + 685)/2,BIS year-ends / 0.995,IMF 620 on 1974-07-12,,,,add
+X-SVP,1975,755,X-SVP per USD,official,dated quotation,C,755.00,IMF AR 1975 p.70 (PDF 85),BIS 685 end 1974,,,,add
+X-VNL,1975,1.51,X-VNL per USD,official,dated (from 22 Sept),D,1.51,liganda; art-hanoi,BIS year-end x8 = 1.811,,,,leave out (decided 2026-12-17)
+X-VNL,1976,1.85,X-VNL per USD,official,dated quotation,C,1.85,"IMF AR 1976 p.72 (PDF 85), 30 June 1976",BIS year-end x8 = 1.825,,,,add
+X-VNL,1977,1.82523,X-VNL per USD,official,annual average through SDR,D,2.131 / 1.16752237,SDR value: liganda; USD per SDR: IMF ER,BIS year-end x8 = 1.745,,,,leave out (decided 2026-12-17)
+VNN,1978,2.17,VNN per USD,official,dated quotation (3 May),C,2.17,AREAER 1981 p.446 (image),BIS year-end x8 = 2.034,,,,add
+VNN,1979,2.023,VNN per USD,official,midpoint of year-ends,D,"(2.034 + 2.012)/2, BIS x 8",BIS WS_XRU,2.66358 per SDR gives 2.062,,,,add
+VNN,1980,2.06916,VNN per USD,official,day-weighted,C,(309 x 2.012 + 57 x 2.379)/366,AREAER 1981 p.446 (image); BIS end 1979 x 8,SDR route gives 2.098,,,,add
+VNN,1981,5.75535,VNN per USD,official,day-weighted,C,(186 x (2.379 + 2.8)/2 + 179 x 9.045)/365,"AREAER 1982 pp.468, 470 (image)",UN AMA 5.884; SDR route 5.760,,,,add
+VNN,1982,9.3525,VNN per USD,official,midpoint of dated quotations,C,(9.045 + 9.660)/2,"AREAER 1982 p.468, 1983 p.498 (image)",SDR route gives 9.401,,,,add
+MOP,1949,4.88867,MOP per USD,official,day-weighted,C,(261 x 25/5.5 + 104 x 28.75/5)/365,Wikipedia table; IMF AR 1950 p.89,liganda: 5 escudos from 1949-09-19,4.68604,C,4.32,replace; needs decision
+MOP,1950,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1951,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1952,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1953,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1954,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1955,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1956,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1957,5.74998,MOP per USD,official,fixed cross rate,C,28.7499 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1958,5.71218,MOP per USD,official,fixed cross rate,C,28.5609 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1959,5.71102,MOP per USD,official,fixed cross rate,C,28.5551 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1960,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1961,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1962,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1963,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1964,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1965,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add
+MOP,1966,5.75,MOP per USD,official,fixed cross rate,C,28.75 / 5,"Wikipedia, Macanese pataca (table)",HKD 5.7143,,,,add

@@ -779,6 +779,561 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-013: the remaining Asian gaps (OTHER-ASIA-REPORT.md there has each source and its checks).
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 1.93,
+		years: [1923, 1923],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 1.92,
+		years: [1924, 1924],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 1.77,
+		years: [1925, 1925],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 1.84,
+		years: [1926, 1926],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 1.99,
+		years: [1927, 1927],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 2.01,
+		years: [1928, 1928],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 2.22,
+		years: [1929, 1929],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 2.56,
+		years: [1930, 1930],
+		tier: 'A',
+		note: 'The average price in piastres of sight drafts on New York, sold by the Banque de l’Indochine in Saigon.',
+		cite: book('asi-1923-29', 206, [
+			'Valeur du dollar-or en piastres (moyenne par mois) de 1923',
+			'1,93 1,92 1,77 1,84 1,99'
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 3.25,
+		years: [1917, 1917],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (3.25), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 3.92,
+		years: [1918, 1918],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (3.92), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 4.58,
+		years: [1919, 1919],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (4.58), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 4.19,
+		years: [1920, 1920],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (4.19), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 2.64,
+		years: [1921, 1921],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (2.64), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 5.18 / 2.82,
+		years: [1922, 1922],
+		tier: 'B',
+		note: 'Derived from the official rate. The colony’s yearbook gives the piastre in gold francs (2.82), reckoned at 5.18 to the gold dollar.',
+		cite: book('asi-1913-22', 155, 'francs-or, (1) moyenne par mois, de 1913 a 1922')
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.29,
+		years: [1933, 1933],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1933 1.29'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.31,
+		years: [1934, 1934],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1934 1.31'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.44,
+		years: [1937, 1937],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1937 1.44'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.44,
+		years: [1938, 1938],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1938 1.44'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.48,
+		years: [1939, 1939],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1939 1.48'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.28,
+		years: [1941, 1941],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1941 1.28'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.24,
+		years: [1942, 1942],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1942 1.24'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 0.96,
+		years: [1943, 1943],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1943 0.96'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 0.91,
+		years: [1944, 1944],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1944 0.91'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 0.83,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1945 0.83'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 0.71,
+		years: [1946, 1946],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1946 0.71'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 0.84,
+		years: [1947, 1947],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1947 0.84'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.03,
+		years: [1948, 1948],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1948 1.03'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.04,
+		years: [1949, 1949],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1949 1.04'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.04,
+		years: [1950, 1950],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1950 1.04'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.09,
+		years: [1951, 1951],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers. From 1952 the rates are official.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1951 1.09'])
+	},
+	{
+		id: 'AFA',
+		to: 'INR',
+		ratio: 4,
+		years: [1935, 1935],
+		tier: 'C',
+		note: 'Derived from a fixed rate. In 1935 the Bank-e-Millie fixed the afghani at 4 to the Indian rupee, beside a free market in Kabul.',
+		cite: wiki('Afghan afghani', [
+			'Bank-e-Millie agreed to exchange afghani at Afs. 4 against 1 Indian rupee in 1935.',
+			'such a preferential official fixed exchange rate continued to be practiced.'
+		])
+	},
+	{
+		id: 'AFA',
+		to: 'INR',
+		ratio: 4,
+		years: [1936, 1946],
+		tier: 'C',
+		note: 'Derived from a fixed rate: the official rate of 4 to the Indian rupee, carried forward. A free market in Kabul differed.',
+		cite: wiki('Afghan afghani', [
+			'Bank-e-Millie agreed to exchange afghani at Afs. 4 against 1 Indian rupee in 1935.',
+			'such a preferential official fixed exchange rate continued to be practiced.'
+		])
+	},
+	{
+		id: 'AFA',
+		to: 'INR',
+		ratio: 4,
+		years: [1947, 1948],
+		tier: 'D',
+		note: 'Derived from a fixed rate: the official rate of 4 to the Indian rupee of 1935, carried forward. By 1949 the official rate was 14.00 to the US dollar, about 6% more than this gives.',
+		cite: wiki('Afghan afghani', [
+			'Bank-e-Millie agreed to exchange afghani at Afs. 4 against 1 Indian rupee in 1935.',
+			'such a preferential official fixed exchange rate continued to be practiced.'
+		])
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		ratio: (291 * 14 + 74 * 16.8) / 365,
+		years: [1949, 1949],
+		tier: 'C',
+		note: 'The official buying rate: 14.00 to the US dollar, and 16.80 from 19 October. The year’s average weighted by days (derived). A free market in Kabul differed.',
+		cite: book('imf-ar-1950', 88, ['AFGHANISTAN', 'Afghani 5.952 7.143'])
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		ratio: 16.8,
+		years: [1950, 1954],
+		tier: 'C',
+		note: 'The official buying rate, 16.80 to the US dollar from 19 October 1949, carried forward: the IMF has the same rate in 1955. A free market in Kabul differed.',
+		cite: book('imf-ar-1950', 88, ['AFGHANISTAN', 'Afghani 5.952 7.143'])
+	},
+	{
+		id: 'X-NIG',
+		to: 'NLG',
+		ratio: 1,
+		years: [1946, 1949],
+		tier: 'C',
+		note: 'At par with the Netherlands guilder, in the areas under Dutch control. The Republic’s own rupiah has no rate.',
+		cite: book(
+			'imf-ar-1950',
+			53,
+			'the official exchange rate of that area had been kept at par with'
+		)
+	},
+	{
+		id: 'MOP',
+		to: 'PTE',
+		ratio: 1 / 5,
+		years: [1950, 1966],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The pataca was 5 Portuguese escudos from September 1949 to 1967.',
+		cite: read(
+			'Wikipedia, “Macanese pataca”, the table of its pegs',
+			'https://en.wikipedia.org/wiki/Macanese_pataca',
+			'1949 5 Portuguese escudos 1967 4.75 Portuguese escudos'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 60,
+		years: [1962, 1965],
+		tier: 'C',
+		note: 'Derived from the BIS’s year-end figures, which are in a later unit (4,000 piastres) and 0.5% below the official rate in the years both are known. The free market was dearer.',
+		cite: read(
+			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
+			'https://data.bis.org/topics/XRU',
+			'1962 0.014925'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: (168 * 60 + 197 * 118) / 365,
+		years: [1966, 1966],
+		tier: 'C',
+		note: '60 to the dollar to mid-June, then 118: the official rate of 80 plus a surtax of 38. The year’s average weighted by days (derived).',
+		cite: book('frb-ifdp-9', 5, ['thus establishing an actual exchange rate of VN$118 per U.S.$1'])
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 275,
+		years: [1971, 1971],
+		tier: 'D',
+		note: 'The rate for imports paid with American aid, from October 1970. The official parity stayed at 118, for government transfers only, and the black market gave 350 to 435.',
+		cite: book(
+			'frb-ifdp-9',
+			10,
+			'continues to be the official parity rate, but it applies only to governmental transfers and student expenditures'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: (410 + 465) / 2,
+		years: [1972, 1972],
+		tier: 'D',
+		note: 'The middle of the rates at the start and end of the year, about 410 and 465 (derived). The first is the financial rate of December 1971 (Federal Reserve, IFDP 9, p. 11), the second the BIS’s.',
+		cite: read(
+			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
+			'https://data.bis.org/topics/XRU',
+			'1972 0.115669'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: (465 + 550) / 2,
+		years: [1973, 1973],
+		tier: 'D',
+		note: 'The middle of the rates at the start and end of the year, about 465 and 550 (derived). Both from the BIS’s year-end figures.',
+		cite: read(
+			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
+			'https://data.bis.org/topics/XRU',
+			'1973 0.136812'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: (550 + 685) / 2,
+		years: [1974, 1974],
+		tier: 'D',
+		note: 'The middle of the rates at the start and end of the year, about 550 and 685 (derived). Both from the BIS’s year-end figures.',
+		cite: read(
+			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
+			'https://data.bis.org/topics/XRU',
+			'1974 0.170394'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 755,
+		years: [1975, 1975],
+		tier: 'C',
+		note: 'The rate in the IMF’s table for 30 June 1975, the last before the currency was replaced that September.',
+		cite: book('imf-ar-1975', 70, '755.00')
+	},
+	{
+		id: 'X-VNL',
+		to: 'USD',
+		ratio: 1.85,
+		years: [1976, 1976],
+		tier: 'C',
+		note: 'The official rate on 30 June 1976.',
+		cite: book('imf-ar-1976', 72, 'South Viet-Nam dong 1.85')
+	},
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: 2.17,
+		years: [1978, 1978],
+		tier: 'C',
+		note: 'The official rate at the new dong’s introduction on 3 May 1978.',
+		cite: book('imf-areaer-1981', 446, 'equivalent to D 2.17 = US$1')
+	},
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: 2.023,
+		years: [1979, 1979],
+		tier: 'D',
+		note: 'The middle of the BIS’s year-end figures for 1978 and 1979, 2.034 and 2.012 once put in the dong of the time (derived).',
+		cite: read(
+			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
+			'https://data.bis.org/topics/XRU',
+			'1979 0.25148'
+		)
+	},
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: (309 * 2.012 + 57 * 2.379) / 366,
+		years: [1980, 1980],
+		tier: 'C',
+		note: '2.012 to the dollar, the BIS’s figure for the end of 1979, to the change of 5 November, then 2.379. The year’s average weighted by days (derived).',
+		cite: book(
+			'imf-areaer-1981',
+			446,
+			'On November 5, 1980 the middle rate for the U.S. dollar was set at D 2.379 = US$1'
+		)
+	},
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: ((186 * (2.379 + 2.8)) / 2 + 179 * 9.045) / 365,
+		years: [1981, 1981],
+		tier: 'C',
+		note: 'The middle rate rose from 2.38 to 2.8 to the dollar by July, and was set at 9.045 on 6 July. The year’s average weighted by days (derived).',
+		cite: book(
+			'imf-areaer-1982',
+			470,
+			'was accordingly changed from D 2.8 per US$1 to D 9.045 per US$1'
+		)
+	},
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: (9.045 + 9.66) / 2,
+		years: [1982, 1982],
+		tier: 'C',
+		note: 'The middle of the rate set in July 1981, 9.045, and that of 31 December 1982, 9.660 (derived).',
+		cite: book(
+			'imf-areaer-1983',
+			498,
+			'On December 31, 1982 the middle rate for the U.S. dollar was D 9.660 = US$1'
+		)
+	},
+	{
+		id: 'MNT',
+		to: 'USD',
+		ratio: 5.3 / 1.314,
+		years: [1943, 1949],
+		tier: 'D',
+		note: 'Derived from a stated rate: 1.314 Soviet roubles to the tögrög, with the rouble at 5.30 to the US dollar. The CIA’s handbook of 1956 gives the same result, US$0.248.',
+		cite: book('cia-mongolia-1956', 2, 'One tugrik to 1.314 rubles')
+	},
+	{
+		id: 'MNT',
+		to: 'USD',
+		ratio: 4,
+		years: [1950, 1954],
+		tier: 'C',
+		note: 'The rate of 1955, carried back to the rouble’s change of 28 February 1950. The CIA’s handbook of 1956 counts the budget of 1952 at about the same.',
+		cite: book('imf-ar-1950', 89, ['Feb 28 1950 Ruble 0.250 0.189 4.000 5.300'])
+	},
+	{
+		id: 'X-KHL',
+		to: 'USD',
+		ratio: 1675,
+		years: [1975, 1975],
+		tier: 'D',
+		note: 'The last market rate in the IMF’s table for 30 June 1975. The Khmer Rouge government abolished money that spring; there is no rate until the new riel of 1980.',
+		cite: book('imf-ar-1975', 69, '1,675.00')
+	},
 	// R-024: the occupation złoty's official rate.
 	{
 		id: 'X-PLG',
@@ -1287,18 +1842,6 @@ export const FX_PEGS: {
 		)
 	},
 	{
-		id: 'NPR',
-		to: 'INR',
-		ratio: 1.6,
-		years: [1939, 1939],
-		tier: 'D',
-		note: 'Derived from a stated rate. After 1930 the Nepalese rupee floated against the Indian rupee, “falling to रु1.60 = ₹1 in 1939”, then rising to 0.60 during the Second World War; the other years before 1952 have no rate.',
-		cite: wiki(
-			'Nepalese rupee',
-			'After this period, its value fluctuated against the Indian rupee, falling to रु1.60 = ₹1 in 1939, rising to रु0.60 = ₹1 during the Second World War and falling again afterwards.'
-		)
-	},
-	{
 		id: 'X-GTP',
 		to: 'X-FRR',
 		ratio: 0.2,
@@ -1382,18 +1925,6 @@ export const FX_PEGS: {
 		tier: 'C',
 		note: 'Derived from a fixed rate. The lempira, provided for in 1926, was put into circulation in 1931 at par with the peso, then 2 to the US dollar.',
 		cite: wiki('Honduran lempira', 'The lempira was introduced in 1931, replacing the peso at par.')
-	},
-	{
-		id: 'AFA',
-		to: 'INR',
-		ratio: 4,
-		years: [1935, 1935],
-		tier: 'C',
-		note: 'Derived from a fixed rate. In 1935 the Bank-e-Millie fixed the afghani at 4 to the Indian rupee; the official rate went on in later years, but at levels the source doesn’t give, beside a free market rate in Kabul.',
-		cite: wiki(
-			'Afghan afghani',
-			'Bank-e-Millie agreed to exchange afghani at Afs. 4 against 1 Indian rupee in 1935.'
-		)
 	},
 	{
 		id: 'X-FIR',
@@ -2428,7 +2959,7 @@ export const FX_PEGS: {
 		id: 'X-SVP',
 		to: 'USD',
 		ratio: 118,
-		years: [1967, 1969],
+		years: [1967, 1970],
 		tier: 'C',
 		note: 'The official rate of 80 plus a surtax of 38 piastres on all financial and commercial transactions, from June 1966 to October 1970. Dollars cost far more on the black market (171 in October 1966).',
 		cite: book('frb-ifdp-9', 5, [
@@ -3327,13 +3858,43 @@ export const UNIT_RESTATEMENTS: {
 		note: 'The World Bank, BIS and IMF give Liberia’s rates from 1974 to 1994 as a constant 46.44 per dollar where the official parity was 1.00; why isn’t documented. Divided back to the parity.',
 		cite: factbook(1990, 'Liberia', 'Liberian dollars (L$) per US$1--1.00 (fixed rate since 1940)')
 	},
+	// R-106: the IMF's own dataset (the World Bank's and BIS's source) has the afghani's official rate times
+	// 0.859828 to November 1974 and 0.776214 from December: divided by it, every step from 1955 to March 1994
+	// comes to two decimals, and the fixed rates are those the IMF printed (16.80, 20, 45, 50.60).
+	{
+		area: 'AF',
+		years: [1955, 1973],
+		unit: 'AFA',
+		scale: { year: 1961, value: 20 },
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 14% too low (17.20 to the dollar where the IMF printed 20 at the time), without saying why. Divided back to the printed rate.',
+		cite: book('imf-ar-1961', 162, 'Afghanistan afghani 20.0000')
+	},
+	{
+		area: 'AF',
+		years: [1974, 1974],
+		unit: 'AFA',
+		scale: { year: 1974, value: 45 },
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate 14% too low to November 1974 and 22% too low from December, without saying why: both are the parity of 45 to the dollar.',
+		cite: book('imf-ar-1972', 61, 'afghani 45.0000')
+	},
+	{
+		area: 'AF',
+		years: [1975, 1994],
+		unit: 'AFA',
+		scale: { year: 1985, value: 50.6 },
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 22% too low (39.28 to the dollar where the IMF printed 50.00 buying and 51.20 selling at the time), without saying why. Divided back to the middle of the printed rates.',
+		cite: book('imf-areaer-1986', 77, [
+			'On December 31, 1985, the official exchange rate was Af 50.0 = US$1',
+			'Af 51.2 = US$1 selling'
+		])
+	},
 	{
 		// The World Bank series runs on smoothly across 2002 (47.5 in 2001, 47.26 in 2002), which
 		// looks like a restatement into the new afghani (1,000 old), but the earlier years are the
 		// old afghani's official rate: about 40–50 per dollar while the market rate reached 21,000
 		// and then 36,000 (Wikipedia). Kept in old afghanis, not multiplied by 1,000.
 		area: 'AF',
-		years: [1955, 2001],
+		years: [1995, 2001],
 		unit: 'AFA',
 		scale: 1,
 		note: 'The World Bank, BIS and IMF give Afghanistan’s rates before 2002 as the old afghani’s official rate (about 40–50 per dollar); its continuity with the new afghani in 2002 is a coincidence, not a restatement.',
@@ -3434,7 +3995,7 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 	[
 		{
 			ids: ['AFA'],
-			from: 1955,
+			from: 1935,
 			to: 1979,
 			cite: wiki(
 				'Afghan afghani',

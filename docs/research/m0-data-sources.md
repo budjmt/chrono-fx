@@ -2262,6 +2262,12 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **The remaining Asian gaps and the afghani (2026-12-17, R-013, R-106):** 99 currency-years in `FX_PEGS`, from
+  Indochina's statistical yearbooks for 1913–22 and 1923–29 (public domain; the piastre, 1917–30), Nepal Rastra Bank's
+  working paper 3 (© the bank, figures cited; the Nepalese rupee's market rate, 1933–51), a CIA handbook of 1956 (US
+  government work; the tögrög, 1943–49), the IMF's reports (the afghani 1949–54, the Vietnamese currencies 1975–82, the
+  Indies guilder 1946–49, the riel 1975), the BIS's year-ends (South Vietnam 1962–74) and Wikipedia (the pataca 1950–66).
+  The IMF dataset's afghani of 1955–94 is divided back to the rates the IMF printed at the time (R-106).
 - **Exchange arrangements, 1980–1999 (2026-12-17, R-100):** 128 events, tier A, from the IMF's _Annual Report on
   Exchange Arrangements and Exchange Restrictions_, 1981–1999, read from copies in the user's cache. Each
   country's chapter lists the year's changes by day; an extraction of the entries naming a devaluation, peg, float,
