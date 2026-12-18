@@ -555,6 +555,10 @@ Collection's) and Continental currency (a 20 dollars of 10 May 1775, the Univers
 icon, and a 1 dollar of 9 May 1776, Harvard Business School's Baker Library). The Massachusetts-Bay 20 dollars of
 1780 on Commons, a note of the "new emission", is credited to a dealer's site and is not used.
 
+Added on 2026-12-18 (R-121): a second picture for 70 currencies that had one, 48 of them from Commons. Each file, its licence and
+what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 18 currencies
+left with one picture and what was searched.
+
 ## Pictures from outside Commons
 
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
@@ -594,6 +598,28 @@ was read, since a collection's own site may refuse automated requests.
 | European Currency Unit | France 100 francs / 15 écus, 1990; Gibraltar 35 ecus, 1992; Netherlands 10 ecu, 1995 (Flickr: Numismatic Coins & History, a dealer that licenses its own photos) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
 | European Currency Unit | Ireland 10 ECU, 1990 (Flickr: arseni.mourzenko) | CC BY-NC 2.0 (**NC**) | Flickr. |
 | European Currency Unit | Private tokens "ECU 1993" and "Europa III" (Flickr: Leo Reynolds); 10 ECU specimen note, 1992 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Andorran Peseta | Spain 100 pesetas note, 1970 (Flickr, FaceMePLS) | CC BY 2.0 | Openverse's record. |
+| Maltese Pound | Malta 10 shillings note, 1949 (HVB Stiftung MLT-21) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The photo's line on the object's KENOM page. |
+| Cambodian riel (1953–1975) | Cambodia 10 sen, 1959 (Moritzburg MOMK62348) | CC BY-NC-SA 3.0 DE (**NC**) | The photo's line on the object's KENOM page. |
+| Angolan escudo (1914–1928) | Angola 50 centavos note, 1921 (HVB Stiftung AGO-62) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The photo's line on the object's KENOM page. |
+| Cape Verdean real | Cape Verde 10,000 réis note, 1909 (HVB Stiftung CPV-7a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The photo's line on the object's KENOM page. |
+| British pound in New Zealand (1840–1933) | New Zealand penny token, 1881 (Landesmuseum Hannover 2014:000:0982) | CC BY-NC 4.0 (**NC**) | The photo's line on the object's KENOM page. |
+| British pound in South Africa (1825–1910) | South African Republic 2 shillings, 1897 (Landesmuseum Hannover 06:083:031) | CC BY-NC 4.0 (**NC**) | The photo's line on the object's KENOM page. |
+| Egyptian piastre (1834–1885) | Egypt 20 para, 1867–1868 (ANS 1940.160.160) | Public domain | The record's XML (MANTIS). |
+| Comorian Franc | Comoros 100 francs, 1977 (ANS 1978.223.1) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
+| Macedonian Denar | Macedonia 1 denar, 1997 (ANS 2001.18.21) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
+| Cuban Convertible Peso | Cuba 25 centavos convertibles, 2000 (ANS 2004.33.6) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
+| Angolan Kwanza (1977–1991) | Angola 100 kwanzas, 1976 (ANS 1980.70.1) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
+| Uruguayan Peso (1975–1993) | Uruguay 5 nuevos pesos, 1976 (ANS 1987.81.232) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
+| Botswanan Pula | Botswana 100 pula note (Flickr, eric2b01.ec) | CC BY 2.0 | Openverse's record. |
+| Vanuatu Vatu | Vanuatu notes and coins (Flickr, Samenargentine) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
+| Mexican Peso | Mexico 10 pesos, 2015 (Flickr, THE Holy Hand Grenade!) | CC BY-ND 2.0 (ND: shown whole) | Openverse's record. |
+| Polish Zloty | Polish grosz and złoty coins (Flickr, zakwitnij) | CC BY-SA 2.0 | Openverse's record. |
+| Chilean Escudo | Chile 5 escudos, 1971 (Flickr, gotencool) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
+| Ugandan Shilling | Uganda 1 to 500 shillings, 1987–2008 (Flickr, Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
+| British West Indies dollar | Proof coin, 10 cents, British Caribbean Territories, 1955 (Museums Victoria 74389) | CC BY 4.0 | Openverse's record. |
+| German New Guinean mark | German New Guinea 5 marks, 1894 (Museums Victoria 64418) | CC BY 4.0 | Openverse's record. |
+| Guinean franc (1960–1972) | Guinea 25 francs, 1962 (Šiauliai Aušros Museum) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | Europeana's record. |
 
 Searched on 2026-12-12, outside Commons, for the currencies still without a picture:
 

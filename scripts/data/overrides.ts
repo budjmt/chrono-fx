@@ -3617,6 +3617,189 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 				"Shows this currency's notes, now withdrawn; Commons has none, their design being under copyright.",
 			specimen: true
 		}
+	},
+	// R-121: second pictures (2026-12-18). Licences as each page, or Openverse, states them.
+	'Spain 100 pesetas note, 1970 (Flickr, FaceMePLS)': {
+		image: 'https://live.staticflickr.com/7034/6690144973_8e962bfca4_b.jpg',
+		page: 'https://www.flickr.com/photos/38891071@N00/6690144973',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'FaceMePLS',
+		via: 'Flickr'
+	},
+	'Malta 10 shillings note, 1949 (HVB Stiftung MLT-21)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_387764/files/images/record_DE-MUS-106425_kenom_387764_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_387764/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Cambodia 10 sen, 1959 (Moritzburg MOMK62348)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-805518_kenom_159515/files/images/record_DE-MUS-805518_kenom_159515_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-805518_kenom_159515/1/-/',
+		license: 'CC BY-NC-SA 3.0 DE',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/3.0/de/',
+		author: 'Falk Wenzel, Kunstmuseum Moritzburg Halle (Saale)',
+		via: 'KENOM'
+	},
+	'Angola 50 centavos note, 1921 (HVB Stiftung AGO-62)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_380919/files/images/record_DE-MUS-106425_kenom_380919_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_380919/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Cape Verde 10,000 réis note, 1909 (HVB Stiftung CPV-7a)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_383252/files/images/record_DE-MUS-106425_kenom_383252_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_383252/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'New Zealand penny token, 1881 (Landesmuseum Hannover 2014:000:0982)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-163517_kenom_44753/files/images/record_DE-MUS-163517_kenom_44753_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-163517_kenom_44753/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Ursula Bohnhorst, Niedersächsisches Landesmuseum Hannover',
+		via: 'KENOM'
+	},
+	'South African Republic 2 shillings, 1897 (Landesmuseum Hannover 06:083:031)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-163517_kenom_10417/files/images/record_DE-MUS-163517_kenom_10417_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-163517_kenom_10417/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Ursula Bohnhorst, Niedersächsisches Landesmuseum Hannover',
+		via: 'KENOM'
+	},
+	'Egypt 20 para, 1867–1868 (ANS 1940.160.160)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1940/1940.160.160.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1940.160.160',
+		license: 'Public domain',
+		author: 'ANS 1940.160.160. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Comoros 100 francs, 1977 (ANS 1978.223.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1978/1978.223.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1978.223.1',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1978.223.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Macedonia 1 denar, 1997 (ANS 2001.18.21)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2001/2001.18.21.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2001.18.21',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2001.18.21. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Cuba 25 centavos convertibles, 2000 (ANS 2004.33.6)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.33.6.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.33.6',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2004.33.6. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Angola 100 kwanzas, 1976 (ANS 1980.70.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1980/1980.70.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1980.70.1',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1980.70.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Uruguay 5 nuevos pesos, 1976 (ANS 1987.81.232)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.81.232.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.81.232',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1987.81.232. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Botswana 100 pula note (Flickr, eric2b01.ec)': {
+		image: 'https://live.staticflickr.com/65535/52356892488_87faf284d9_b.jpg',
+		page: 'https://www.flickr.com/photos/186773210@N06/52356892488',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'eric2b01.ec',
+		via: 'Flickr'
+	},
+	'Vanuatu notes and coins (Flickr, Samenargentine)': {
+		image: 'https://live.staticflickr.com/65535/52424107767_b3f47aebd6_b.jpg',
+		page: 'https://www.flickr.com/photos/74809170@N08/52424107767',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Samenargentine',
+		via: 'Flickr'
+	},
+	'Mexico 10 pesos, 2015 (Flickr, THE Holy Hand Grenade!)': {
+		image: 'https://live.staticflickr.com/8628/30114991095_247ba0451c_b.jpg',
+		page: 'https://www.flickr.com/photos/27572989@N02/30114991095',
+		license: 'CC BY-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nd/2.0/',
+		author: 'THE Holy Hand Grenade!',
+		via: 'Flickr'
+	},
+	'Polish grosz and złoty coins (Flickr, zakwitnij)': {
+		image: 'https://live.staticflickr.com/42/124661350_f489bcd6f5_b.jpg',
+		page: 'https://www.flickr.com/photos/11656083@N00/124661350',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'zakwitnij',
+		via: 'Flickr'
+	},
+	'Chile 5 escudos, 1971 (Flickr, gotencool)': {
+		image: 'https://live.staticflickr.com/4092/4957232583_22baca8faa_b.jpg',
+		page: 'https://www.flickr.com/photos/12071643@N00/4957232583',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'gotencool',
+		via: 'Flickr'
+	},
+	'Uganda 1 to 500 shillings, 1987–2008 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/2836/33679033275_fb45b6fbc1_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/33679033275',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Proof coin, 10 cents, British Caribbean Territories, 1955 (Museums Victoria 74389)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/29/495979-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/74389',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'German New Guinea 5 marks, 1894 (Museums Victoria 64418)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/9/660109-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/64418',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Justine Philip, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Guinea 25 francs, 1962 (Šiauliai Aušros Museum)': {
+		image:
+			'https://www.epaveldas.lt/static/sam-bucket/LIMIS-266553787/thumbnail-original/LIMIS-266553787.jpg',
+		page: 'https://www.epaveldas.lt/preview?id=LIMIS-266553787',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Šiauliai Aušros Museum',
+		via: 'Europeana'
 	}
 };
 
@@ -4596,6 +4779,21 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Continental Currency $20 banknote obverse (May 10, 1775).jpg',
 		shape: 'note',
 		alt: 'Continental Currency 20 dollars, by the resolution of Congress of 10 May 1775 (University of Notre Dame)'
+	},
+	// R-121: these keep the icon they had before their galleries gained a second picture.
+	ARL: { file: '1973-Argentina-50-centavos-d.jpg', shape: 'coin', alt: '50 centavos coin, 1973' },
+	RHD: { file: 'Rhodesia $1 1978 Obverse.png', shape: 'note', alt: '1 dollar note' },
+	SDD: { file: 'Sudan-1-dinar-1994 (1).jpg', shape: 'coin', alt: '1-dinar coin' },
+	'X-NOR': {
+		file: '1 Speciedaler Noorwegen 1821.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 speciedaler coin, 1821'
+	},
+	'X-TWY': {
+		file: 'CHI-TAI-1921-Bank of Taiwan Limited-1 Yen (1915).jpg',
+		shape: 'note',
+		alt: '1 yen banknote'
 	}
 };
 
@@ -4723,7 +4921,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'PessetaAndorrana.JPG',
 			shape: 'note',
-			alt: '2 pessetes note of the General Council of the Valleys of Andorra, 1936'
+			alt: '10 pessetes note of the General Council of the Valleys of Andorra, 1936'
+		},
+		{
+			file: 'Spain 100 pesetas note, 1970 (Flickr, FaceMePLS)',
+			shape: 'note',
+			alt: "Spanish 100 pesetas note, 1970: Andorra used Spain's money"
 		}
 	],
 	AOA: [
@@ -5268,6 +5471,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'German New Guinea 1895-A 20 Mark.jpg',
 			shape: 'coin',
 			alt: 'Gold 20 mark of the New Guinea Company, 1895'
+		},
+		{
+			file: 'German New Guinea 5 marks, 1894 (Museums Victoria 64418)',
+			shape: 'coin',
+			alt: 'Silver 5 marks of the New Guinea Company, 1894: a bird of paradise'
 		}
 	],
 	'X-LKR': [
@@ -5750,6 +5958,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 peso Banco del Ecuador.jpg',
 			shape: 'note',
 			alt: '1 peso note of the Banco del Ecuador, Guayaquil, 1800s'
+		},
+		{
+			file: '4 reales 1857.jpg',
+			shape: 'coin',
+			alt: '4 reales (half a peso), Quito, 1857, both sides'
 		}
 	],
 	'X-CNB': [
@@ -5782,6 +5995,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)',
 			shape: 'note',
 			alt: '1 shilling note of the Government of Malta, Second World War (George VI)'
+		},
+		{
+			file: 'Malta 10 shillings note, 1949 (HVB Stiftung MLT-21)',
+			shape: 'note',
+			alt: '10 shillings note of the Government of Malta, 1949: George VI and the George Cross'
 		}
 	],
 	'X-RNP': [
@@ -5904,6 +6122,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Poland 50 and 100 złotych (Flickr, Olgierd Pstrykotwórca)',
 			shape: 'note',
 			alt: '50 and 100 złotych notes of the National Bank of Poland'
+		},
+		{
+			file: 'Polish grosz and złoty coins (Flickr, zakwitnij)',
+			shape: 'coin',
+			round: false,
+			alt: 'Grosz and złoty coins'
 		}
 	],
 	VUV: [
@@ -5911,6 +6135,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Vanuatu 1000 vatu (Flickr, meccanohig)',
 			shape: 'note',
 			alt: '1,000 vatu note of the Reserve Bank of Vanuatu'
+		},
+		{
+			file: 'Vanuatu notes and coins (Flickr, Samenargentine)',
+			shape: 'object',
+			alt: 'Notes of 200 to 5,000 vatu, and coins'
 		}
 	],
 	CNY: [
@@ -5942,6 +6171,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Nigeria 5 naira (Flickr, Shardayyy)',
 			shape: 'note',
 			alt: '5 naira note of the Central Bank of Nigeria, 2009'
+		},
+		{
+			file: 'Early 20 Naira Note used in Nigeria.jpg',
+			shape: 'note',
+			alt: '20 naira note of the Central Bank of Nigeria: Murtala Mohammed'
 		}
 	],
 	PKR: [
@@ -5966,6 +6200,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Belarusian 10 ruble banknote (52190334468).jpg',
 			shape: 'note',
 			alt: '10 rubles note of the National Bank of Belarus (2009 design, issued 2016)'
+		},
+		{
+			file: '2 rubles Belarus 2009 obverse.png',
+			shape: 'coin',
+			alt: '2 rubles coin (2009 design, issued 2016)'
 		}
 	],
 	CLP: [
@@ -5985,6 +6224,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '2020MyanmarKyat.png',
 			shape: 'note',
 			alt: '1,000 kyats note of the Central Bank of Myanmar, 2020'
+		},
+		{
+			file: '20 kyat front.jpg',
+			shape: 'note',
+			alt: '20 kyats note of the Central Bank of Myanmar'
 		}
 	],
 	'X-CNG': [
@@ -6840,6 +7084,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '100 Congolese Francs.jpg',
 			shape: 'note',
 			alt: '100 francs note, 2007'
+		},
+		{
+			file: 'العمله 705.jpg',
+			shape: 'note',
+			alt: '50 centimes note of the Banque Centrale du Congo: okapis'
 		}
 	],
 	SDG: [
@@ -6953,6 +7202,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Botswana 2-pula banknote (1980s).png',
 			shape: 'note',
 			alt: '2 pula note, 1980s'
+		},
+		{
+			file: 'Botswana 100 pula note (Flickr, eric2b01.ec)',
+			shape: 'note',
+			alt: '100 pula note of the Bank of Botswana: the three chiefs'
 		}
 	],
 	KMF: [
@@ -6960,6 +7214,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '500KMF obverse.jpg',
 			shape: 'note',
 			alt: '500 francs note'
+		},
+		{
+			file: 'Comoros 100 francs, 1977 (ANS 1978.223.1)',
+			shape: 'coin',
+			alt: "100 francs coin of the Institut d'Émission des Comores, 1977"
 		}
 	],
 	UGX: [
@@ -6967,6 +7226,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'UgandanShillings1000.jpg',
 			shape: 'note',
 			alt: '1,000 shillings note'
+		},
+		{
+			file: 'Uganda 1 to 500 shillings, 1987–2008 (Flickr, Vintage Printery)',
+			shape: 'coin',
+			round: false,
+			alt: 'Coins of 1 to 500 shillings, 1987–2008'
 		}
 	],
 	ZWG: [
@@ -7073,6 +7338,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Scan of 4 Algerian coins.jpg',
 			shape: 'coin',
 			alt: 'Coins of the Algerian dinar, 1998'
+		},
+		{
+			file: 'فئه العمله 83.jpg',
+			shape: 'note',
+			alt: "10 dinars note of the Banque Centrale d'Algérie, dated 1 November 1970"
 		}
 	],
 	HKD: [
@@ -7092,6 +7362,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'UAE 1 dirham coin, reverse.jpg',
 			shape: 'coin',
 			alt: '1 dirham coin, 2014'
+		},
+		{
+			file: 'Paper currency.jpg',
+			shape: 'note',
+			alt: "5 and 10 dirhams notes of the UAE's first series"
 		}
 	],
 	BHD: [
@@ -7252,6 +7527,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Zambian kwacha K200 note of the Heritage series, front (Bank of Zambia)',
 			shape: 'note',
 			alt: 'K200 note of the Heritage series'
+		},
+		{
+			file: 'Cash bundel.jpg',
+			shape: 'note',
+			alt: 'Bundles of 100 kwacha notes'
 		}
 	],
 	SSP: [
@@ -7285,6 +7565,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Macedonian denar 5 denari coin (Bosnian Wikipedia, from the National Bank)',
 			shape: 'coin',
 			alt: '5 denari coin, 1993 design'
+		},
+		{
+			file: 'Macedonia 1 denar, 1997 (ANS 2001.18.21)',
+			shape: 'coin',
+			alt: '1 denar coin, 1997: a sheepdog'
 		}
 	],
 	MZN: [
@@ -7388,6 +7673,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Banco Nacional Ultramarino, Angola (1921) - 2.50 Escudos, Front (Proof).jpg',
 			shape: 'note',
 			alt: '2.50 escudos specimen note of the Banco Nacional Ultramarino for Angola, 1921'
+		},
+		{
+			file: 'Angola 50 centavos note, 1921 (HVB Stiftung AGO-62)',
+			shape: 'note',
+			alt: '50 centavos note of the government of Angola, 1921'
 		}
 	],
 	'X-INE': [
@@ -7857,6 +8147,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Portugal 40 Reis 1847 - Obverse.JPG',
 			shape: 'coin',
 			alt: "Portuguese 40 réis of the Prince Regent João, 1814: Cape Verde used Portugal's coins"
+		},
+		{
+			file: 'Cape Verde 10,000 réis note, 1909 (HVB Stiftung CPV-7a)',
+			shape: 'note',
+			alt: "10,000 réis note of the Banco Nacional Ultramarino's Cape Verde agency, 1909: Vasco da Gama"
 		}
 	],
 	// New Zealand's coins, as Western Samoa used them from 1934 (before then, the United Kingdom's); it had no coins of its own.
@@ -8719,6 +9014,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Silver Coin, Gurjara pratihara period, 8th-11th Century, National Museum Delhi.jpg',
 			shape: 'coin',
 			alt: 'Silver coin of the Gurjara-Pratihara period, 700s–1000s (National Museum, New Delhi)'
+		},
+		{
+			file: 'VarahaVishnuAvatarPratiharaKings850-900CE.jpg',
+			shape: 'coin',
+			round: false,
+			alt: "Pratihara silver coin with Varaha, Vishnu's boar avatar, 850–900 (British Museum)"
 		}
 	],
 	'X-AFS': [
@@ -8726,6 +9027,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Bull & Horseman 2.jpg',
 			shape: 'coin',
 			alt: 'Silver jital of the Kabul Shahis with a bull and a horseman, in the name of Samanta Deva, 850–1000'
+		},
+		{
+			file: 'Billon jital coin of Samanta Dev, from the Kabul Shahi dynasty.jpg',
+			shape: 'coin',
+			alt: 'Billon jital in the name of Samanta Deva, the bull side'
 		}
 	],
 	'X-IND': [
@@ -8733,6 +9039,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Prithviraj III Jital.jpg',
 			shape: 'coin',
 			alt: 'Billon jital of Prithviraj III Chauhan with a bull and a horseman, 1179–1192'
+		},
+		{
+			file: 'Madana Pala Jital.png',
+			shape: 'coin',
+			alt: 'Billon jital of Madanapala of the Tomaras of Delhi, 1144–1166'
 		}
 	],
 	'X-INC': [
@@ -9477,6 +9788,344 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Recto The United Colonies 1 dollar 1776 urn-3 HBS.Baker.AC 1083818.jpeg',
 			shape: 'note',
 			alt: 'The United Colonies 1 dollar, “one Spanish milled dollar”, by the resolution of Congress of 9 May 1776 (Baker Library, Harvard Business School)'
+		}
+	],
+	// R-121: a second picture for currencies that had only one (2026-12-18).
+	FRF: [
+		{
+			file: 'Recto billet de cinq francs français 1967.jpg',
+			shape: 'note',
+			alt: '5 francs note, 1967: Louis Pasteur'
+		}
+	],
+	GRD: [
+		{
+			file: '10 Drachmen (1968) - Vorderseite.jpg',
+			shape: 'coin',
+			alt: '10 drachmas coin, 1968'
+		}
+	],
+	NIO: [
+		{
+			file: 'Nicaraguan córdoba.png',
+			shape: 'coin',
+			alt: '1 córdoba coin, 2002, both sides'
+		}
+	],
+	TRY: [
+		{
+			file: '100 Türk Lirası front.jpg',
+			shape: 'note',
+			alt: "100 Turkish lira note, the central bank's specimen"
+		}
+	],
+	IEP: [
+		{
+			file: '½ Crown - 2 Shillings 6 Pence of Ireland 1940.png',
+			shape: 'coin',
+			alt: 'Half crown, 1940: the harp and the horse'
+		}
+	],
+	SRG: [
+		{
+			file: 'Suriname 25 gulden1.JPG',
+			shape: 'note',
+			alt: '25 gulden note of the Centrale Bank van Suriname'
+		}
+	],
+	SLL: [
+		{
+			file: 'SLE001.JPG',
+			shape: 'coin',
+			alt: '1 leone coin, 1987: President Joseph Momoh'
+		}
+	],
+	UGS: [
+		{
+			file: '2ChelinesUganda.PNG',
+			shape: 'coin',
+			alt: '2 shillings coin, 1966'
+		}
+	],
+	'X-NOR': [
+		{
+			file: 'Banknote (AM 792624).jpg',
+			shape: 'note',
+			alt: '1 speciedaler note of Norges Bank, payable at Trondhjem, 1800s (Auckland Museum)'
+		}
+	],
+	BDT: [
+		{
+			file: '50 and 25 paise coins from Bangladesh.jpg',
+			shape: 'coin',
+			alt: '50 poisha coin, 1984, and 25 poisha coin, 1980'
+		}
+	],
+	BBD: [
+		{
+			file: 'Barbados 25 cents Windmill.jpg',
+			shape: 'coin',
+			alt: '25 cents coin with a windmill'
+		}
+	],
+	SZL: [
+		{
+			file: 'Banknote of Eswatini (ex-Swaziland).jpg',
+			shape: 'note',
+			alt: '10 emalangeni note, 2015: King Mswati III'
+		}
+	],
+	'X-TWY': [
+		{
+			file: 'CHI-TAI-1911-Bank of Taiwan-1 Gold Yen (1904).jpg',
+			shape: 'note',
+			alt: '1 gold yen note of the Bank of Taiwan, 1904, both sides (National Museum of American History)'
+		}
+	],
+	SBD: [
+		{
+			file: 'Solomon Islands 10 Cents.jpg',
+			shape: 'coin',
+			alt: '10 cents coin, 1977: a sea spirit'
+		}
+	],
+	MGF: [
+		{
+			file: 'Madagascar-500ariary-2500fmg-banknote07.JPG',
+			shape: 'note',
+			alt: '2,500 francs (500 ariary) note, 1993'
+		}
+	],
+	SDP: [
+		{
+			file: 'فئه العمله 322.jpg',
+			shape: 'note',
+			alt: '50 piastres note, 1981: President Nimeiry'
+		}
+	],
+	SDD: [
+		{
+			file: 'فئه العمله 311.jpg',
+			shape: 'note',
+			alt: '1,000 dinars note of the Bank of Sudan'
+		}
+	],
+	STD: [
+		{
+			file: 'Amador Vieira.jpg',
+			shape: 'note',
+			alt: '50,000 dobras note of the Banco Central de São Tomé e Príncipe: Rei Amador'
+		}
+	],
+	'X-NZP': [
+		{
+			file: '1934 New Zealand Sixpence, Reverse.png',
+			shape: 'coin',
+			alt: 'Sixpence, 1934: a huia (Museums Victoria)'
+		}
+	],
+	NAD: [
+		{
+			file: 'Namibia-Money01.jpg',
+			shape: 'note',
+			alt: '10 Namibia dollars note, with coins'
+		}
+	],
+	YDD: [
+		{
+			file: '10 PDRY fils - obverse.jpg',
+			shape: 'coin',
+			round: false,
+			alt: '10 fils coin of the Bank of Yemen'
+		}
+	],
+	ZRZ: [
+		{
+			file: 'COD003.JPG',
+			shape: 'coin',
+			alt: '1 likuta coin of the Banque Nationale du Congo, 1967, both sides'
+		}
+	],
+	ZWD: [
+		{
+			file: 'Monnaie Zimbabwe.jpg',
+			shape: 'coin',
+			alt: '1 dollar coin, 2002: the Zimbabwe Bird'
+		}
+	],
+	YUD: [
+		{
+			file: '100 Yugoslav Dinar Front.jpg',
+			shape: 'note',
+			alt: '100 dinara note'
+		}
+	],
+	BOP: [
+		{
+			file: 'Bolivia1974fiftycentavosobv.jpg',
+			shape: 'coin',
+			alt: '50 centavos coin, 1974'
+		}
+	],
+	'X-SUB': [
+		{
+			file: 'Soviet Union-1925-Coin-0.15.jpg',
+			shape: 'coin',
+			alt: '15 kopecks coin, 1925, both sides'
+		}
+	],
+	GWP: [
+		{
+			file: 'Banknote of Guinea-Bissau 1993 issue 1000 pesos.jpg',
+			shape: 'note',
+			alt: '1,000 pesos note, 1993: Amílcar Cabral'
+		}
+	],
+	'X-YUA': [
+		{
+			file: '50 Dinara - Petar II of Yugoslavia 1938.png',
+			shape: 'coin',
+			alt: '50 dinara coin, 1938: Peter II'
+		}
+	],
+	'X-LYP': [
+		{
+			file: 'One hundred Milliemes.png',
+			shape: 'coin',
+			alt: '100 milliemes (a tenth of a pound) coin, 1965, both sides'
+		}
+	],
+	'X-YUF': [
+		{
+			file: 'Jugoslavia 50 dinari.JPG',
+			shape: 'coin',
+			alt: '50 dinara coin, 1955, both sides'
+		}
+	],
+	'X-HUP': [
+		{
+			file: '5 Pengő 1945.png',
+			shape: 'coin',
+			alt: '5 pengő coin in aluminium, 1945'
+		}
+	],
+	SKK: [
+		{
+			file: '2Sk 1995 revers.jpg',
+			shape: 'coin',
+			alt: '2 korún coin, 1995: a prehistoric Venus figure'
+		}
+	],
+	'X-SRP': [
+		{
+			file: '1 Crown Elizabeth II of Southern Rhodesia British colony 1953.png',
+			shape: 'coin',
+			alt: 'Crown of Southern Rhodesia, 1953: Elizabeth II, and Cecil Rhodes above the arms'
+		}
+	],
+	ARL: [
+		{
+			file: '76942a.png',
+			shape: 'note',
+			alt: '1,000,000 pesos note of the Banco Central: José de San Martín'
+		}
+	],
+	'X-SUL': [
+		{
+			file: '3Kopek1956.PNG',
+			shape: 'coin',
+			alt: '3 kopecks coin, 1956, both sides'
+		}
+	],
+	RHD: [
+		{
+			file: 'Rhodesia $10 1976 Obverse.png',
+			shape: 'note',
+			alt: '10 dollars note of the Reserve Bank of Rhodesia, 1976'
+		}
+	],
+	'X-NGP': [
+		{
+			file: 'One Pound Used in Nigeria during colonial rule.jpg',
+			shape: 'note',
+			alt: '1 pound note of the Central Bank of Nigeria, in a display case'
+		}
+	],
+	'X-KHL': [
+		{
+			file: 'Cambodia 10 sen, 1959 (Moritzburg MOMK62348)',
+			shape: 'coin',
+			alt: '10 sen coin, 1959: a cockerel'
+		}
+	],
+	'X-GBP-NZ': [
+		{
+			file: 'New Zealand penny token, 1881 (Landesmuseum Hannover 2014:000:0982)',
+			shape: 'coin',
+			alt: "Penny token of Milner and Thompson's music depot, Christchurch, 1881: New Zealand side"
+		}
+	],
+	'X-GBP-ZA': [
+		{
+			file: 'South African Republic 2 shillings, 1897 (Landesmuseum Hannover 06:083:031)',
+			shape: 'coin',
+			alt: '2 shillings coin of the South African Republic (Transvaal), 1897'
+		}
+	],
+	'X-EGQ': [
+		{
+			file: 'Egypt 20 para, 1867–1868 (ANS 1940.160.160)',
+			shape: 'coin',
+			alt: '20 para (half a qirsh) copper coin, Egypt, 1867–1868: the tughra of Abdulaziz'
+		}
+	],
+	CUC: [
+		{
+			file: 'Cuba 25 centavos convertibles, 2000 (ANS 2004.33.6)',
+			shape: 'coin',
+			alt: '25 centavos coin, 2000: Trinidad, Cuba'
+		}
+	],
+	AOK: [
+		{
+			file: 'Angola 100 kwanzas, 1976 (ANS 1980.70.1)',
+			shape: 'note',
+			alt: '100 kwanzas note of the Banco Nacional de Angola, dated 11 November 1976: Agostinho Neto'
+		}
+	],
+	UYP: [
+		{
+			file: 'Uruguay 5 nuevos pesos, 1976 (ANS 1987.81.232)',
+			shape: 'coin',
+			alt: "5 nuevos pesos coin, 1976, for Montevideo's 250th anniversary: its founder, Bruno Mauricio de Zabala"
+		}
+	],
+	MXN: [
+		{
+			file: 'Mexico 10 pesos, 2015 (Flickr, THE Holy Hand Grenade!)',
+			shape: 'coin',
+			alt: '10 pesos coin, 2015: the Aztec sun stone'
+		}
+	],
+	CLE: [
+		{
+			file: 'Chile 5 escudos, 1971 (Flickr, gotencool)',
+			shape: 'coin',
+			alt: '5 escudos coin, 1971'
+		}
+	],
+	'X-XWD': [
+		{
+			file: 'Proof coin, 10 cents, British Caribbean Territories, 1955 (Museums Victoria 74389)',
+			shape: 'coin',
+			alt: '10 cents proof coin of the British Caribbean Territories, Eastern Group, 1955: a sailing ship'
+		}
+	],
+	'X-GNR': [
+		{
+			file: 'Guinea 25 francs, 1962 (Šiauliai Aušros Museum)',
+			shape: 'coin',
+			alt: '25 francs coin, 1962: President Sékou Touré'
 		}
 	]
 };

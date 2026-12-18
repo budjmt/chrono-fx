@@ -159,7 +159,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
-| [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
+| [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | done       | Claude Code | R-086                                        |
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | open       |             | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 
@@ -4902,6 +4902,11 @@ P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-18 · Clai
 On 2026-12-18, 148 currencies had a single picture of their money (flags aside), and 89 of those were in use for ten years or more: the UAE
 dirham, taka, Barbadian dollar, Turkish lira and South Korean hwan among them.
 
+**Done 2026-12-18 by Claude Code** (commit `R-121: …`; [report](investigations/R-121-second-pictures/REPORT.md)): 70 of the 89 have a second picture. X-AFR is
+R-086's. 18 are left with one, and the report says what was searched for each: X-EGG, X-BMC, X-GWR, X-STR, X-STE, GWE, MZN, MZM, BGL, BGM, BGN, MLF, SDG, X-SOR, GNS, X-TTD, GQE, AON.
+
+- **Left for later:** the Technoseum's CC0 coins of 1952, 1962 and 1974 for BGM and BGL, when its server answers; Commons's full-text search for GWE, MLF, X-STR, X-TTD, BGM, MZN, SDG, GQE, GNS, AON and X-BMC.
+- **For the user:** whether to use photographs a dealer licenses itself (GQE, X-SOR), and Commons's "Attribution" licence (GNS).
 - **Question:** for each of the 89, longest in use first, a second picture that shows something else: a coin where there is a note, or another period.
 - **Scope:** the rules of [scripts/pictures/README.md](../../scripts/pictures/README.md) and decision D15 (docs/spec.md). Out: currencies
   with no picture, and missing centuries, which are R-086's; R-086's dead ends.
