@@ -8933,6 +8933,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'4 Blanks to a Prize. Total £. 1200 0 0'
 		)
 	},
+	'X-DEC': {
+		position: 'before',
+		cite: read(
+			'Minutes of the Convention of the Delaware State (Wilmington, Brynberg & Andrews, 1792), p. 73, the members’ accounts',
+			'https://archive.org/details/MinutesOfTheConventionOfTheDelawareState/page/n70',
+			'To Honbl. John Dickinson, President, for 35 days attendance and mileage, £.33 3 4'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10177,6 +10185,14 @@ export const CITED_SYMBOLS: Record<
 			'4 Blanks to a Prize. Total £. 1200 0 0'
 		),
 		note: 'The same paper also writes “10 l. each”, the pound after the amount (21 July 1763, p. 2).'
+	},
+	'X-DEC': {
+		symbol: '£',
+		cite: read(
+			'Minutes of the Convention of the Delaware State (Wilmington, Brynberg & Andrews, 1792), p. 73, the members’ accounts',
+			'https://archive.org/details/MinutesOfTheConventionOfTheDelawareState/page/n70',
+			'To Honbl. John Dickinson, President, for 35 days attendance and mileage, £.33 3 4'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',
