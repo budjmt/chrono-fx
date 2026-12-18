@@ -4599,6 +4599,9 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 **Unsettled years before 2015 checked 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-unsettled-years.md)): corrected, by the user's decision: Poland (the statistics office's own rates,
 1951–2025), Sierra Leone 2008–14, Syria 1975–77, Nepal 2006–08, Guinea 2007–08, Libya 1965 and Burma 1961. Twelve others are confirmed; Bahrain, the Bahamas, Mauritania and Serbia are open.
 
+**Last cases before 2015 settled 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-sierra-leone-and-last-cases.md)): Bahrain, the Bahamas, Mauritania, Serbia and Iran 1986 need no change. For Sierra Leone, the central bank's own
+rates for 2008–14 and 8.1% for 2015 are proposed, for the user's decision.
+
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
 - **In code (Claude Code):** done. The World Bank file isn't refreshed: the new one drops Nepal 2017–2025 (see the note).

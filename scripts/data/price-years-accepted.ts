@@ -23,7 +23,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'BH',
 		years: [1975, 1976],
-		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
+		why: 'Harmless: the IMF’s months start part-way through the first year; the yearly index covers all of it (R-115).'
 	},
 	{
 		area: 'BH',
@@ -43,7 +43,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'BS',
 		years: [1972, 1972],
-		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
+		why: 'Harmless: the IMF’s months start part-way through the first year; the yearly index covers all of it (R-115).'
 	},
 	{ area: 'BW', years: [1975, 1975], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
@@ -107,7 +107,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'IR',
 		years: [1986, 1986],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: the outlook has the Iranian year, from March; the central bank’s rates agree (R-115).'
 	},
 	{ area: 'IR', years: [1987, 1989], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{ area: 'JO', years: [1977, 1977], why: 'Settled: the UN’s yearbook agrees (R-115).' },
@@ -187,7 +187,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'MR',
 		years: [1986, 1986],
-		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
+		why: 'Harmless: the IMF’s months start part-way through the first year; the yearly index covers all of it (R-115).'
 	},
 	{ area: 'MV', years: [1990, 1990], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{ area: 'MZ', years: [2019, 2020], why: 'Unsettled: looked at in R-022.' },
@@ -209,7 +209,11 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [2002, 2004],
 		why: 'Harmless: some months are missing from the IMF’s file, and its outlook agrees.'
 	},
-	{ area: 'RS', years: [1995, 1995], why: 'Unsettled: no second source found.' },
+	{
+		area: 'RS',
+		years: [1995, 1995],
+		why: 'Harmless: the IMF’s months lack January 1994, the last of the hyperinflation; the yearly index has it (R-115).'
+	},
 	{ area: 'RW', years: [1997, 1997], why: 'Harmless: two months missing, 0.6% (R-109).' },
 	{
 		area: 'RW',
