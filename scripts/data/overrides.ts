@@ -2815,6 +2815,46 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	},
 	// American Numismatic Society: images under the Public Domain Mark, as each record's NUDS/XML states
 	// (`<license for="images">`), 2026-12-15.
+	'St Vincent six bits, 1811–1814 (ANS 1969.118.107)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.118.107.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.118.107',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.118.107. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'St Vincent cut half dollar, 1797 (ANS 1930.62.7)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1930/1930.62.7.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1930.62.7',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1930.62.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'St Lucia cut dollar segment, 1813 (ANS 1969.222.3393)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3393.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3393',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3393. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Trinidad shilling, 1811 (ANS 1969.222.3431)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3431.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3431',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3431. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Bank of Nassau 5 shillings, 1800s, specimen (ANS 1992.117.453)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.453.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.453',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1992.117.453. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -4212,6 +4252,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Banco de Angola 10 angolares, 1947 (ANS 1992.117.31)',
 		shape: 'note',
 		alt: '10 angolares note of the Banco de Angola, 1947'
+	},
+	'X-LCC': {
+		file: 'St Lucia cut dollar segment, 1813 (ANS 1969.222.3393)',
+		shape: 'object',
+		alt: 'Side segment of a Spanish dollar stamped S. Lucie, 1813: 2 livres 5 sols'
+	},
+	'X-TTC': {
+		file: 'Trinidad shilling, 1811 (ANS 1969.222.3431)',
+		shape: 'coin',
+		alt: 'Eight-sided centre of a Spanish dollar stamped T for Trinidad: a shilling, 1811'
 	},
 	'X-BSP': {
 		file: 'Bahamas Government 1 pound (ANS 1992.117.460)',
@@ -5704,6 +5754,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-BSP': [
+		{
+			file: 'Bank of Nassau 5 shillings, 1800s, specimen (ANS 1992.117.453)',
+			shape: 'note',
+			alt: 'Five shillings note of the Bank of Nassau, with Queen Victoria, dated 18–– (a specimen)'
+		},
 		{
 			file: 'Bahamas Government 10 shillings (ANS 1992.117.457)',
 			shape: 'note',
@@ -8353,6 +8408,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-VCC': [
 		{
+			file: 'St Vincent six bits, 1811–1814 (ANS 1969.118.107)',
+			shape: 'coin',
+			alt: 'Centre of a Spanish dollar stamped S and VI for St Vincent: six bits, 1811–1814'
+		},
+		{
+			file: 'St Vincent cut half dollar, 1797 (ANS 1930.62.7)',
+			shape: 'object',
+			alt: 'Segment of a Spanish dollar cut for St Vincent as half a dollar, 1797, with two of its stamps plugged'
+		},
+		{
 			file: 'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)',
 			shape: 'coin',
 			alt: 'Silver quarter dollar of the British "anchor money", 1822, current in St Vincent in 1831: the arms side'
@@ -8360,12 +8425,36 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-LCC': [
 		{
+			file: 'St Lucia cut dollar segment, 1813 (ANS 1969.222.3393)',
+			shape: 'object',
+			alt: 'Side segment of a Spanish dollar stamped S. Lucie, 1813: 2 livres 5 sols'
+		},
+		{
 			file: 'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)',
 			shape: 'coin',
 			alt: 'Silver quarter dollar of the British "anchor money", 1822, made current in St Lucia in 1823: the arms side'
 		}
 	],
+	// The Bahamas' own penny of 1806 has no picture free to reuse within reach (README.md).
+	'X-BSC': [
+		{
+			file: '8 Reales Carlos III 1763 MM.png',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Spanish dollar (8 reales) struck at Mexico City, 1763; the Bahamas rated the dollar at 8 shillings by an Act of 1788'
+		},
+		{
+			file: 'SPANISH PIECE OF EIGHT, CARLOS IV MEXICO MINT 1805 -8 REALES b - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Spanish dollar (8 reales) of Charles IV struck at Mexico City, 1805, of the kind rated at 8 shillings in the Bahamas'
+		}
+	],
 	'X-TTC': [
+		{
+			file: 'Trinidad shilling, 1811 (ANS 1969.222.3431)',
+			shape: 'object',
+			alt: 'Eight-sided centre of a Spanish dollar stamped T for Trinidad: a shilling, 1811'
+		},
 		{
 			file: 'Anchor money eighth dollar, British West Indies, 1822 (Museums Victoria 51534)',
 			shape: 'coin',

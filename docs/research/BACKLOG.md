@@ -4075,6 +4075,10 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   note of 1819 (object 136313) and Azorean 10 réis of 1795 (object 264570), whose site couldn't be read; the Banco
   Central de Cuba's [1 peso of 2006](https://www.bc.gob.cu/billetes/cup), whose terms forbid copying without
   authorisation. The Gambian central bank's history page has no pictures of the coins or notes of 1964–1971.
+- **Found on 2026-12-18:** the Bahamian pound's 1800s (the Bank of Nassau's 5 shillings, at the American Numismatic
+  Society). **Added:** a free picture of the Bahamas' own penny of 1806, for the Bahamas pound (`X-BSC`), which shows
+  Spanish dollars meanwhile. Museums Victoria has one (item 82759), but its site answers automated requests with
+  a bot check; a page opened by hand would show its licence.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
