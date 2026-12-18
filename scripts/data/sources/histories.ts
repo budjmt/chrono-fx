@@ -51,6 +51,7 @@ const tr = (cite: Citation): Excerpt => ({ cite, lang: 'tr' });
 const ca = (cite: Citation): Excerpt => ({ cite, lang: 'ca' });
 const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
 const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
+const pt = (cite: Citation): Excerpt => ({ cite, lang: 'pt' });
 const es = (cite: Citation): Excerpt => ({ cite, lang: 'es' });
 const zh = (cite: Citation): Excerpt => ({ cite, lang: 'zh' });
 const it = (cite: Citation): Excerpt => ({ cite, lang: 'it' });
@@ -781,6 +782,32 @@ export const HISTORIES: History[] = [
 					90,
 					'This measure (which Grenada had been anxious to adopt since 1825, and St. Vincent since 1834) was readily carried out by the passing of a local Act on 16th December 1839 by St. Vincent, and on 24th August 1840 by Grenada.'
 				)
+			)
+		]
+	},
+	{
+		// R-104: no live article is read; archived copies, and the latest history's author.
+		id: 'X-PTI',
+		excerpts: [
+			pt(
+				doc('acoriano-oriental-2023', [
+					'Entre 1750 e 1932, a moeda insulana vigorou como forma de transação, diferente do Real que circulava no continente.',
+					'“O que se pretendia era uma moeda diferente”, explica, quer no seu corpo metálico (peso, diâmetro, espessura), quer no seu rosto numismático (gravuras).',
+					'No continente, por exemplo, uma moeda de prata girava por 240 reis, aqui, a mesma moeda, girava por 300.',
+					'Os primeiros registos datam de 1750, mas com mais vigor a partir 1794.'
+				])
+			),
+			pt(
+				doc('ptwiki-moeda-insulana', [
+					'A moeda insulana era a moeda portuguesa em uso nas Ilhas Adjacentes, isto é, nos arquipélagos dos Açores e da Madeira.',
+					'Nos Açores circulou até 1931, com um ágio médio (desconto) de 25% em relação à moeda portuguesa.'
+				])
+			),
+			en(
+				doc('enwiki-azorean-real', [
+					'In the late 18th century, copper 5, 10 and 20 réis and silver 75, 150 and 300 réis coins were issued. Production of silver coins ceased in 1798.',
+					'In this context, a decree-law (19869, 2 June 1931) was published to unify the currency'
+				])
 			)
 		]
 	},
@@ -6757,6 +6784,12 @@ export const HISTORIES: History[] = [
 					'En 1884, una serie de diferentes monedas fueron marcadas con una flor de lis para su circulación en Puerto Rico. Los reales españoles de 2, 4 y 8, los 5 y 10 céntimos, los 20, 25 y 50 centavos estadounidenses y los dólares fueron todos marcados hasta que fueron canjeados en 1894. En 1895 las monedas de veinte centavos de plata y de un peso fueron introducidos, seguidos en 1896 por las monedas de plata con valor de 5, 10 y 40 centavos',
 					'El Tesoro Nacional emitió billetes de ocho reales en 1812 y 1813, seguido de billetes de tres y cinco pesos entre 1814 y 1819.',
 					'En 1889, el Banco Español de Puerto Rico emitió billetes con denominaciones de 5, 10, 20, 50, 100 y 200 pesos. El Ministerio de Ultramar emitió papel moneda con el valor de 1 peso. Los primeros billetes emitidos bajo la dominación estadounidense los hizo el Banco Español con valor de cinco pesos y estampados con las palabras ¨Moneda americana¨. La segunda emisión incluía pesos y dólares.'
+				])
+			),
+			es(
+				book('navarro-macuquina', 122, [
+					'Se procederá á recoger toda la moneda macuquina existente en',
+					'descuento oficial del doce y medio por ciento con que actualmente'
 				])
 			)
 		]

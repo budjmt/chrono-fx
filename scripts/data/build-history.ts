@@ -357,9 +357,9 @@ const periods = new Map<string, Period[]>();
 				);
 			if (v?.validTo !== undefined) p.to = v.validTo;
 		}
-	// Newfoundland, now in Canada, had its own dollar beside Canada's.
+	// Newfoundland, now in Canada, had its own dollar beside Canada's; the Azores a real of their own.
 	for (const c of PRE_ISO)
-		for (const area of c.id === 'X-NFD' ? [] : c.issuers)
+		for (const area of c.id === 'X-NFD' || c.id === 'X-PTI' ? [] : c.issuers)
 			periods.set(area, [
 				...(periods.get(area) ?? []),
 				{ id: c.id, from: c.validFrom ?? -Infinity, to: c.validTo ?? Infinity }

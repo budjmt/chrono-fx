@@ -2370,6 +2370,35 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
 		note: 'The Act of 12 April 1900 (31 Stat. 80, § 11) redeemed the Puerto Rican peso “at rate of 60 cents per peso” and made United States coins the sole legal tender.'
 	}),
+	// R-104 (2026-12-18): what came before, from sources that state the rate; shown only.
+	link('X-XSD', 'X-UYN', '1862', 1, 'B', {
+		...OFFICIAL(
+			'X-XSD → X-UYN',
+			book('el-sitio-54', 4, [
+				'reemplazará en la contabilidad al peso nominal de 800',
+				'Desde el 1 de enero de 1863 se declara'
+			])
+		),
+		...OFFICIAL(
+			'X-XSD → X-UYN (the dollar)',
+			book('el-sitio-54', 6, ['El peso de plata español', 'el patacón brasilero de 960 reis'])
+		),
+		informational: true,
+		note: 'Uruguay’s law no. 723 of June 1862 (article 8) kept the Spanish and Mexican dollars and the Brazilian patacón current at one new peso each until coins were struck. The same law’s peso of 100 centésimos replaced in accounts the nominal peso of 800 centésimos, in which the dollar was 1,000: 1.25 old pesos of account to the new one. Each converts by its own value, not through this link.'
+	}),
+	link('X-OTL', 'X-ALF', '1926', 1 / 22, 'B', {
+		...OFFICIAL(
+			'X-OTL → X-ALF',
+			book('bank-of-albania-history', 15, 'me 22 franga ar, napoloni me 20 franga ar')
+		),
+		informational: true,
+		note: 'Albania, Ottoman until 1912, had no money of its own before 1926; foreign coins passed. From 25 June 1921 the state reckoned its revenue in gold francs, the Turkish lira at 22, the pound sterling at 25 and the napoleon at 20 (Bank of Albania). Each converts by its own value, not through this link.'
+	}),
+	link('X-FRR', 'X-NHF', '1941', 1, 'D', {
+		...WIKI('New Hebrides franc', '2026-12-18'),
+		informational: true,
+		note: '“Until World War II, the New Hebrides used the French franc and the British and Australian pounds”; the Free French notes of 1941 were New Caledonian franc notes, overprinted. No source read states a rate: one for one is inferred from the shared franc, which the Pacific colonies left only with the CFP franc of December 1945.'
+	}),
 	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
 	link('X-INM', 'X-NIG', '1817', 1, 'D', {
 		...OFFICIAL(
@@ -2733,6 +2762,8 @@ export const LINEAGE: LineageLink[] = [
 	// per person”. Linked directly, because prices in between are Austria's own.
 	{
 		...link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
+		// Not the Azorean real, which joined the escudo in 1931 (R-104).
+		primary: true,
 		primarySuccessor: true
 	},
 	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
@@ -3260,6 +3291,27 @@ export const LINEAGE: LineageLink[] = [
 	link('X-PTR', 'X-GWR', '1801', 1, 'B', WIKI('Portuguese Guinean real', '2026-12-15')),
 	link('X-PTR', 'X-AOM', '1750', 1, 'B', WIKI('Angolan real', '2026-12-15')),
 	link('X-PTR', 'X-STR', '1801', 1, 'B', WIKI('São Tomé and Príncipe real', '2026-12-15')),
+	link('X-PTR', 'X-PTI', '1794', 0.8, 'C', {
+		...OFFICIAL(
+			'X-PTR → X-PTI',
+			doc('acoriano-oriental-2023', [
+				'moedas de prata e de cobre com 20% menos do peso do metal.',
+				'uma moeda de prata girava por 240 reis, aqui, a mesma moeda, girava por 300.'
+			])
+		),
+		informational: true,
+		note: 'The islands’ coins were struck “com 20% menos do peso do metal”, with more vigour from 1794: 240 réis of the mainland were 300 in the Azores, 0.8 of a Portuguese real to the island one. The first coins for the islands, copper of 1750, were as heavy as the mainland’s. Each converts by its own value, not through this link.'
+	}),
+	link('X-PTI', 'PTE', '1931-06-02', 1250, 'C', {
+		...OFFICIAL(
+			'X-PTI → PTE',
+			doc('ptwiki-moeda-insulana', [
+				'Nos Açores circulou até 1931, com um ágio médio (desconto) de 25% em relação à moeda portuguesa.',
+				'a publicação do Decreto-Lei n.º 19869, de 2 de Junho de 1931, que unificou a moeda'
+			])
+		),
+		note: 'Decree no. 19869 of 2 June 1931 made Portugal’s money the Azores’ own. The island money stood “25%” below it on average; the 1794 coins set 300 island réis to 240, so 1,250 to the escudo of 1,000 réis (derived). Decree no. 21189 of 2 May 1932 then cut taxes fixed in island money.'
+	}),
 	// R-104 (2026-12-17): English Wikipedia has dropped the article; an archived copy.
 	link('X-PTR', 'X-MZR', '1801', 1, 'B', {
 		...OFFICIAL(

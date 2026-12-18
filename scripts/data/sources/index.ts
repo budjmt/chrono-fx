@@ -408,6 +408,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'navarro-macuquina': {
+		id: 'navarro-macuquina',
+		name: 'Navarro Zayas, Apuntes para el estudio de la moneda macuquina en Puerto Rico, 1813–1857 (2013)',
+		url: 'https://www.caribbean.edu/publicaciones/Numiexpo.pdf',
+		license: 'Copyright; figures cited, text quoted only',
+		ref: {
+			type: 'chapter',
+			author: 'Navarro Zayas, Á. O.',
+			date: '2013',
+			title: 'Apuntes para el estudio de la moneda macuquina en Puerto Rico (1813–1857)',
+			publisher: 'Sociedad Numismática de Puerto Rico',
+			detail: 'pp. 109, 112, 113, 117, 120, 122 and 132',
+			url: 'https://www.caribbean.edu/publicaciones/Numiexpo.pdf',
+			retrieved: '2026-12-18'
+		}
+	},
 	'chalmers-1893': {
 		id: 'chalmers-1893',
 		name: 'Chalmers, A History of Currency in the British Colonies (the Spanish dollar’s rating in each of the thirteen states, from Robert Morris, 1782)',

@@ -9074,10 +9074,24 @@ const rixdollar = (
  */
 const STAR_PAGODA: Standard[] = [
 	{
+		years: [1741, 1799],
+		grams: 42.048 * 0.06479891,
+		tier: 'D',
+		how: 'The star pagoda, declared the standard pagoda of Madras on 9 April 1741, taken at its later legal 42.048 grains of fine gold (2.725 g, derived). No assay of these years has been found; surviving coins of about 1740–1807 weigh 3.36 to 3.43 g, so the weight at least did not change much.',
+		cites: [
+			CHALMERS(343, 'the star pagoda contains of fine gold'),
+			doc('noble-star-pagoda', [
+				'declared the standard pagoda of Madras 9th April 1741',
+				'(3.43 grams)'
+			])
+		],
+		source: 'chalmers-1893'
+	},
+	{
 		years: [1800, 1805],
 		grams: 42.048 * 0.06479891,
 		tier: 'C',
-		how: 'The star pagoda’s legal 42.048 grains of fine gold (2.725 g, derived), which Chalmers gives for Madras “prior to 1818”, carried back to 1800, when he says the pagoda was familiar throughout the Indian currency area and New South Wales proclaimed it legal tender. Before 1800 no content is given.',
+		how: 'The star pagoda’s legal 42.048 grains of fine gold (2.725 g, derived), which Chalmers gives for Madras “prior to 1818”, carried back to 1800, when he says the pagoda was familiar throughout the Indian currency area and New South Wales proclaimed it legal tender.',
 		cites: [
 			CHALMERS(342, [
 				'In Madras prior to 1818 the standard coin was the',
@@ -12235,24 +12249,96 @@ const BOLIVIANO_1864: Standard[] = [
 ];
 
 /** Puerto Rico's peso of eight reales, the Spanish dollar, before its yearly rates (R-024). */
+const PUERTO_RICO_DOLLAR = [
+	doc(
+		'eswiki-peso-pr',
+		'Inicialmente estaba dividido en ocho reales que equivalían a ocho reales españoles.'
+	),
+	SPANISH(
+		'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+	)
+];
+const MACUQUINA = (page: number, quote: string | string[]) =>
+	book('navarro-macuquina', page, quote);
+/**
+ * Puerto Rico's peso before 1884, as a share of the Spanish dollar's silver (R-104). The island
+ * reckoned in cut coin (macuquina) from 1813 to 1857, which passed at par with milled dollars at
+ * first, then at a discount the crown came to state: 12½%.
+ */
 const PUERTO_RICO_PESO: Standard[] = [
 	{
-		years: [1812, 1883],
+		years: [1812, 1820],
 		grams: 24.443,
 		low: (24.443 * 0.89) / 0.9028,
 		high: 24.443,
 		tier: 'D',
-		how: 'The peso of eight Spanish reales: the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). Puerto Rico’s money was Spanish and Mexican pesos, worn and cut coin and, in 1812–1819 and from the 1880s, notes; no exchange rate is used.',
+		how: 'The peso of eight reales, as the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). Notes to 1813, then cut coin (macuquina), far lighter, which the public took “por su valor representativo de fuerte”, at the milled dollar’s value; the notes’ fall is not shown.',
 		cites: [
-			doc(
-				'eswiki-peso-pr',
-				'Inicialmente estaba dividido en ocho reales que equivalían a ocho reales españoles.'
-			),
-			SPANISH(
-				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(
+				113,
+				'libre circulación de la moneda macuquina por su valor representativo de fuerte que los'
 			)
 		],
-		source: 'wiki-spdollar'
+		source: 'navarro-macuquina'
+	},
+	{
+		years: [1821, 1823],
+		grams: (24.443 * 8) / 9,
+		low: (24.443 * 0.89) / 0.9028 / 1.25,
+		high: (24.443 * 8) / 9,
+		tier: 'C',
+		how: 'The peso of cut coin (macuquina): from 1821 foreign ships paid half their duties in milled silver, and Aguadilla’s merchants complained of losing 12½% on the exchange. In April 1823 the premium in the capital had reached 25%, the low figure. Nine reales to the milled dollar’s eight: eight ninths of the Spanish dollar’s 24.443 g of silver (derived).',
+		cites: [
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(
+				112,
+				'la isla y que esta singularidad le ocasionaba la pérdida de un 12½% en el cambio'
+			),
+			MACUQUINA(113, 'por lo cual había llegado el agio hasta el 25%')
+		],
+		source: 'navarro-macuquina'
+	},
+	{
+		years: [1828, 1828],
+		grams: 24.443 / 1.065,
+		low: (24.443 * 0.89) / 0.9028 / 1.065,
+		high: 24.443 / 1.065,
+		tier: 'C',
+		how: 'The peso of cut coin (macuquina): merchants of Aguadilla wrote, some months after September 1827, that those who paid duties in the capital gained 6½% by changing milled money into cut. The Spanish dollar’s 24.443 g of silver, divided by 1.065 (derived).',
+		cites: [
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(
+				117,
+				'6½% que les resultaba del cambio de la moneda fuerte a macuquina por manera que la'
+			)
+		],
+		source: 'navarro-macuquina'
+	},
+	{
+		years: [1831, 1857],
+		grams: (24.443 * 8) / 9,
+		low: (24.443 * 0.875 * 0.89) / 0.9028,
+		high: (24.443 * 8) / 9,
+		tier: 'C',
+		how: 'The peso of cut coin (macuquina), at nine reales to the milled dollar’s eight: a pension of 1831 in dollars was paid in cut coin with 12½% added. The decree of 5 May 1857 withdrew it at “the official discount of twelve and a half per cent at which it now circulates”, 7⁄8 if taken off the face: the low figure. Eight ninths of the Spanish dollar’s 24.443 g of silver (derived).',
+		cites: [
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(120, 'pesos fuertes aumento a la macuquina un 12 ½ %'),
+			MACUQUINA(122, 'descuento oficial del doce y medio por ciento con que actualmente'),
+			MACUQUINA(132, 'a razón de nueve (9) reales macuquinos por cada peso de cuño español')
+		],
+		source: 'navarro-macuquina'
+	},
+	{
+		years: [1858, 1883],
+		grams: 24.443,
+		low: (24.443 * 0.89) / 0.9028,
+		high: 24.443,
+		tier: 'D',
+		how: 'After the cut coin was withdrawn in 1857, the peso of full-weight silver, “peso fuerte”, then Mexican dollars: the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). No exchange rate is used.',
+		cites: [...PUERTO_RICO_DOLLAR, MACUQUINA(109, 'llamado de peso fuerte, 1857 a 1861')],
+		source: 'navarro-macuquina'
 	}
 ];
 

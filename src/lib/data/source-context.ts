@@ -283,6 +283,12 @@ export const CONTEXT: Record<
 		context:
 			'The Ceylon rix-dollar in pence under the Dutch, 1785–1796, from the coins it was reckoned against, and at 9⅜ to the pound in 1800.'
 	},
+	'navarro-macuquina': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Puerto Rico’s cut silver coin (macuquina) against the milled dollar: 12½% dearer in 1821, 25% in April 1823, 6½% in about 1828 and 12½% in 1831, and withdrawn in 1857 at a discount of 12½%. From documents of the Spanish overseas ministry and of Ponce, as the paper transcribes them.'
+	},
 	'chalmers-1893': {
 		group: 'fx',
 		tier: 'C',

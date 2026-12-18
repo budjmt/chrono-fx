@@ -1796,6 +1796,21 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
+		// R-104: the Azores' (and, to 1879, Madeira's) weaker real.
+		id: 'X-PTI',
+		name: 'Azorean real',
+		aliases: ['réis', 'réis insulanos', 'moeda insulana', 'moeda fraca', 'Azores', 'Madeira'],
+		issuers: ['PT'],
+		region: 'europe',
+		years: [1750, 1931],
+		economy: 'PT',
+		cite: doc(
+			'acoriano-oriental-2023',
+			'Entre 1750 e 1932, a moeda insulana vigorou como forma de transação, diferente do Real que circulava no continente.'
+		),
+		minorUnits: 0
+	},
+	{
 		// Mozambique's réis likewise, from an unsourced article (R-082).
 		id: 'X-MZR',
 		name: 'Mozambican real',

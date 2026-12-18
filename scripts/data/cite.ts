@@ -924,6 +924,35 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251227105037id_/https://en.wikipedia.org/wiki/Mozambican_real',
 		html: true
 	},
+	// R-104: the Azores' money of account; the live articles aren't read, only archived copies.
+	'enwiki-azorean-real': {
+		citation: 'Wikipedia, “Azorean real” (Internet Archive copy, 2026-01-15)',
+		url: 'https://en.wikipedia.org/wiki/Azorean_real',
+		text: 'https://web.archive.org/web/20260115015857id_/https://en.wikipedia.org/wiki/Azorean_real',
+		html: true
+	},
+	'ptwiki-moeda-insulana': {
+		citation: 'Wikipedia (Português), “Moeda insulana” (Internet Archive copy, 2025-11-04)',
+		url: 'https://pt.wikipedia.org/wiki/Moeda_insulana',
+		text: 'https://web.archive.org/web/20251104223314id_/https://pt.wikipedia.org/wiki/Moeda_insulana',
+		html: true
+	},
+	// An interview with the author of Nova História da Moeda Insulana 1750–1932 (Trigueiros, 2023).
+	'acoriano-oriental-2023': {
+		citation:
+			'Açoriano Oriental, “Livro conta a história da moeda insulana nos Açores”, 6 May 2023 (on A. M. Trigueiros, Nova História da Moeda Insulana 1750–1932)',
+		url: 'https://www.acorianooriental.pt/noticia/livro-conta-a-historia-da-moeda-insulana-nos-acores-350655',
+		text: 'https://www.acorianooriental.pt/noticia/livro-conta-a-historia-da-moeda-insulana-nos-acores-350655',
+		html: true
+	},
+	// R-104: when the star pagoda became Madras's standard, and what surviving coins weigh.
+	'noble-star-pagoda': {
+		citation:
+			'Noble Numismatics, sale 63, lot 6790: Madras Presidency, gold star pagoda, c. 1740–1807',
+		url: 'https://www.noble.com.au/auctions/lot/?id=88461',
+		text: 'https://www.noble.com.au/auctions/lot/?id=88461',
+		html: true
+	},
 	'enwiki-st-real': {
 		citation: 'Wikipedia, “São Tomé and Príncipe real” (Internet Archive copy, 2026-01-15)',
 		url: 'https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_real',
@@ -1592,6 +1621,32 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-104: Puerto Rico's cut money (macuquina), 1813–1857, with the decree of 5 May 1857. A scan of two
+	// printed pages to a sheet (no offset: quotes are checked book-wide); its fractions, misread by the
+	// text layer, read from the page images (pp. 112, 113, 117 and 120). Open to read; quoted only.
+	'navarro-macuquina': {
+		citation:
+			'Navarro Zayas, Á. O. (2013). Apuntes para el estudio de la moneda macuquina en Puerto Rico (1813–1857). In Numiexpo 2013, Sociedad Numismática de Puerto Rico',
+		url: 'https://www.caribbean.edu/publicaciones/Numiexpo.pdf',
+		file: '.cache/books/navarro-macuquina.pdf',
+		fixes: [
+			['6l/z%o', '6½%'],
+			['un I 2 % ?6', 'un 12 ½ %'],
+			[
+				'singttlaridad le ocasionaba la përdida de un l2%%',
+				'singularidad le ocasionaba la pérdida de un 12½%'
+			],
+			["agio hasla\nel'259ó", 'agio hasta\nel 25%']
+		]
+	},
+	// R-104: Uruguay's law no. 723 of 1862, quoted article by article. Open to read; quoted only.
+	'el-sitio-54': {
+		citation:
+			'Domínguez Russo, A. (2025). Monedas de curso legal en nuestro país (Parte II). El Sitio 54, Instituto Uruguayo de Numismática',
+		url: 'https://monedasuruguay.com/bib/sitio/sitio54.pdf',
+		file: '.cache/books/el-sitio-54.pdf',
+		offset: 0
+	},
 	// R-020: Bulgaria's reform of 1952. Open to read; no licence stated. Quoted only.
 	'csii-2023': {
 		citation:

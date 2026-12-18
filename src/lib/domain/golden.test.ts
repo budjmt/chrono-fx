@@ -349,9 +349,33 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
-	it('Puerto Rico’s peso as the Spanish dollar’s silver before 1884', () => {
-		near(amount(run(1, 'X-PRP', 1850, 'XAG', 1850, 'cti')) * 31.1034768, 24.443, 1e-5);
-		expect(run(1, 'X-PRP', 1850, 'XAG', 1850, 'cti')).toMatchObject({ tier: 'D' });
+	it('Puerto Rico’s peso before 1884: the Spanish dollar’s silver, less 1⁄9 for the cut coin of 1831–1857 (R-104)', () => {
+		const silver = (year: number) => amount(run(1, 'X-PRP', year, 'XAG', year, 'cti')) * 31.1034768;
+		near(silver(1816), 24.443, 1e-5);
+		near(silver(1822), (24.443 * 8) / 9, 1e-5);
+		near(silver(1828), 24.443 / 1.065, 1e-5);
+		near(silver(1850), (24.443 * 8) / 9, 1e-5);
+		near(silver(1870), 24.443, 1e-5);
+		expect(run(1, 'X-PRP', 1850, 'XAG', 1850, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-PRP', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('the Azorean real at 1.25 to the Portuguese real, 1,250 to the escudo (R-104)', () => {
+		near(amount(run(300, 'X-PTI', 1850, 'X-PTR', 1850, 'cti')), 240, 1e-4);
+		near(amount(run(1250, 'X-PTI', 1925, 'PTE', 1925, 'cti')), 1, 1e-4);
+		expect(run(300, 'X-PTI', 1850, 'X-PTR', 1850, 'cti')).toMatchObject({ tier: 'C' });
+		// Beside Portugal’s own line, not in it: the real stays the escudo’s main predecessor.
+		expect(history.lineage.find((l) => l.from === 'X-PTR' && l.to === 'PTE')?.primary).toBe(true);
+		near(
+			amount(run(1250, 'X-PTI', 1900, 'EUR', 2020)),
+			amount(run(1000, 'X-PTR', 1900, 'EUR', 2020)),
+			1e-3
+		);
+	});
+
+	it('the star pagoda’s gold from 1741, as a guess before 1800 (R-104)', () => {
+		near(amount(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')) * 31.1034768, 42.048 * 0.06479891, 1e-4);
+		expect(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
 	it('legal pars fill the years before yearly rates begin', () => {

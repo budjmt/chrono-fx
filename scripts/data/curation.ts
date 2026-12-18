@@ -2725,6 +2725,30 @@ export const FX_PEGS: {
 		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
 	},
 	{
+		id: 'X-PTI',
+		to: 'X-PTR',
+		ratio: 1.25,
+		years: [1794, 1910],
+		tier: 'C',
+		note: 'Derived: the islands’ silver was struck 20% lighter from 1794, so that a coin of 240 réis on the mainland passed for 300 in the Azores: 1.25 island réis to the real. The premium is an average.',
+		cite: doc('acoriano-oriental-2023', [
+			'Os primeiros registos datam de 1750, mas com mais vigor a partir 1794.',
+			'uma moeda de prata girava por 240 reis, aqui, a mesma moeda, girava por 300.'
+		])
+	},
+	{
+		id: 'X-PTI',
+		to: 'PTE',
+		ratio: 1250,
+		years: [1911, 1931],
+		tier: 'C',
+		note: 'Derived: 1.25 island réis to the Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis. The premium is an average.',
+		cite: doc(
+			'ptwiki-moeda-insulana',
+			'Nos Açores circulou até 1931, com um ágio médio (desconto) de 25% em relação à moeda portuguesa.'
+		)
+	},
+	{
 		id: 'X-MZR',
 		to: 'X-PTR',
 		ratio: 1,

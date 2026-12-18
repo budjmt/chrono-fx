@@ -1564,27 +1564,39 @@ P3 · Suited to: Codex, Deep Research · Origin: [R-097](#r-097) (2026-12-17)
 What R-097 could not settle from English, Dutch, French, Spanish or Danish Wikipedia, Chalmers (1893), Thurston (1890)
 or McCusker (1978). Each item says what is known; see R-097 for the sources read.
 
-1. **Azorean real:** its start (its end, 1931, at 25% below the escudo, is known). Portuguese Wikipedia ("Moeda
-   insulana", read 2026-12-17) gives no start but cites F. E. de Oliveira Martins, _Pecunia Insulana: Memória Histórica
-   da Moeda Açoriana_ (Angra do Heroísmo, 2003), the lead; it mentions monetary crises "durante a primeira parte do
-   século XIX".
-2. **Puerto Rican peso (`X-PRP`):** a better source for 1812–1883, now the Spanish dollar's silver at D (Spanish
-   Wikipedia's "ocho reales que equivalían a ocho reales españoles"). Since 2026-12-17, 1890–1895 at Kemmerer's yearly averages of the
+1. **Azorean real (`X-PTI`):** done 2026-12-18, 1750–1931. Açoriano Oriental's interview (6 May 2023) with the author of
+   _Nova História da Moeda Insulana 1750–1932_ (2023) gives the first coins, 1750, the weaker coins "com mais vigor a
+   partir 1794", and 240 réis of the mainland as 300 in the islands: 1.25 to the Portuguese real from 1794 (C), 1,250 to
+   the escudo to the decree of 2 June 1931 (archived Portuguese Wikipedia). 1750–1793 has no value. The book itself, and
+   the premium by year, are unread.
+2. **Puerto Rican peso (`X-PRP`):** done 2026-12-18 for 1821–1857, the cut coin (macuquina), from Navarro Zayas (2013,
+   open PDF; pages read as images): 12½% lost on the exchange in 1821, the premium at 25% in April 1823, 6½% in about
+   1828, 12½% in 1831, and the decree of 5 May 1857's 12½%. Eight ninths of the Spanish dollar's silver, C (the decree's
+   discount, if off the face, is 7⁄8: the low figure). 1812–1820 and 1858–1883 stay at the dollar's silver, D.
+   Since 2026-12-17, 1890–1895 at Kemmerer's yearly averages of the
    exchange on New York (Modern Currency Reforms, 1916, Appendix A, pp. 235–236, read from the page images: 82.3, 82.5,
    78.8, 73.1, 65.8 and 61.1 US cents), B, replacing the five-peseta par for those years; his source for 1878 (Úbeda y
    Delgado, Isla de Puerto Rico, pp. 90–91) is a lead for the earlier years.
 3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
    Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
    the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.
+   Read 2026-12-18: _Un dernier mot sur la crise monétaire aux Antilles françaises_ (Manioc, PAP11171) has French coin
+   and bills at a premium of 2 to 15% in 1853–1856, 7% in April 1855, at Martinique: points, not a series. Leads that
+   refuse automated readers (Érudit), for a person to open: Schnakenbourg on the Banque de la Guadeloupe and the
+   exchange crisis of 1895–1904 (Bulletin de la Société d'histoire de la Guadeloupe 87–90, 1991, and 104–105, 1995), and
+   Buffon on the two banks, 1853–1944 (no. 132, 2002).
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
    the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
-   guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it), the New Hebrides franc (1941; the French franc and British and
-   Australian pounds before), the Uruguayan peso (1862; Spanish Wikipedia gives the law of 23 June 1862 and the Spanish real
-   of 3.35 g as the reference from 1839, but no rate) and the Albanian gold franc (1926). The Mozambican real is linked
+   guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it).
+   Done 2026-12-18, display only: the Uruguayan peso (1862), one Spanish dollar, from article 8 of law no. 723 (El Sitio
+   54, 2025, pp. 4–6; the old peso of account of 800 centésimos was 0.8 of it); the Albanian gold franc (1926), 22 to the
+   Turkish lira, the state's reckoning from 25 June 1921 (Bank of Albania, p. 15), there being no Albanian money before
+   it; the New Hebrides franc (1941), one French franc, inferred, D: no source read states it. The Mozambican real is linked
    from the Portuguese real at par since 2026-12-17 (the archived English article: "equivalent to and circulated
    alongside the Portuguese real").
 5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
-   find no date for the star type; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
+   find no date for the star type; since 2026-12-18 carried back at D to 9 April 1741, when it was declared the standard
+   pagoda (Noble Numismatics, sale 63, lot 6790), at its later legal gold, no assay being found; 1661–1740 has none; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
    1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar before 1801 (`X-LKR`): done 2026-12-17 from Codrington,
    Ceylon Coins and Currency (1924), p. 145's table of the rix-dollar in pence by the coins it was reckoned against
    (42.2d in 1784, 31.0 in 1787, 31.3–31.7 in 1788, 26.8–27.7 in 1791, 27.4 in 1792, 28.1–28.9 in 1793, 27.4 in 1795,
@@ -1594,6 +1606,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1893–1904 are in his Second Annual Report as Chief of the Division of the Currency for the Philippine Islands,
    pp. 23–26, not found online.
 
+- **Left:** item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso but for
+  1894 (item 5). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
+  automated readers.
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
 
