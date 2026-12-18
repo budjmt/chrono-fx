@@ -999,7 +999,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('rates an index that stopped years ago D when it stands in for today', () => {
 		const rate = { perUsd: 1, date: '2026-11-29', source: 'definition', tier: 'A' as const };
-		const today = { ...ctx, snapshot: { ...snapshot, rates: { USD: rate, SYP: rate, CAD: rate } } };
+		const today = { ...ctx, snapshot: { ...snapshot, rates: { USD: rate, YER: rate, CAD: rate } } };
 		const now = (id: string, year: number) =>
 			convert(
 				{
@@ -1010,10 +1010,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 				},
 				today
 			);
-		// Syria's index ends in 2019, before the pound lost most of its value.
-		expect(now('X-SYL', 2010)).toMatchObject({ ok: true, tier: 'D' });
+		// Yemen's index ends in 2014, before the war.
+		expect(now('YER', 2010)).toMatchObject({ ok: true, tier: 'D' });
 		// Also from its last year, where no change is known at all.
-		expect(now('X-SYL', 2019)).toMatchObject({ ok: true, tier: 'D' });
+		expect(now('YER', 2014)).toMatchObject({ ok: true, tier: 'D' });
 		expect(now('CAD', 2010)).toMatchObject({ ok: true, tier: 'A' });
 	});
 
@@ -2394,7 +2394,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(100, 'X-CNL', 1798, 'X-CNT', 1860).ok).toBe(false);
 	});
 
-	it('moves China’s prices from 1950 by the official consumer price index, and not across 1942–49 (R-019)', () => {
+	it('moves China’s prices from 1950 by the official consumer price index (R-019)', () => {
 		// The Compendium's index: 125.2 in 1958, 149.6 in 1961, 139.0 in 1965 (1950 = 100).
 		const r = run(100, 'CNY', 1958, 'CNY', 1965);
 		near(amount(r), (100 * 139.0) / 125.2, 1e-5);
@@ -2402,8 +2402,6 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(100, 'CNY', 1961, 'CNY', 1964)), (100 * 140.7) / 149.6, 1e-5);
 		// Joined to BIS at 1978: one run from 1950 to today.
 		expect(run(100, 'CNY', 1950, 'CNY', 2000).ok).toBe(true);
-		// Nothing for 1942–49 links it to the years before.
-		expect(run(100, 'CNY', 1950, 'X-CNU', 1936).ok).toBe(false);
 	});
 
 	it('values Han and Tang cash by the gold a catty of it fetched, from Peng (R-043)', () => {
@@ -5164,5 +5162,71 @@ describe('golden: gold in silver before the daric and in Rome’s gaps (R-033)',
 		near(ratio(150), 11.7, 1e-3);
 		expect(run(1, 'X-INK', 150, 'USD', 2019, 'labour').ok).toBe(true);
 		expect(run(1, 'X-ETA', 280, 'USD', 2019, 'labour').ok).toBe(true);
+	});
+});
+
+describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)', () => {
+	const tierAt = (s: { segments: [number, number, number, string, ...unknown[]][] }, y: number) =>
+		s.segments.find(([from, to]) => from <= y && y <= to)?.[3];
+	it('prices where the World Bank and the WEO disagreed (R-022)', () => {
+		near(amount(run(1000, 'MNT', 1994, 'MNT', 1995)), 1000 * (3939.75 / 2513.083), 0.001); // was 1000.4
+		near(amount(run(1000, 'MNT', 1994, 'MNT', 2025)), 31675, 0.001); // was 20213
+		near(amount(run(1, 'AMD', 1993, 'AMD', 1994)), 64389.77 / 1277.667, 0.001); // was 34.7
+		near(amount(run(1000, 'KHR', 1994, 'KHR', 1995)), 1000 * (5121 / 4785.75), 0.001); // was 992
+		near(amount(run(1000, 'STD', 1996, 'STD', 1997)), 1690.5, 0.001); // was 1358
+		near(amount(run(100, 'MZM', 1986, 'MZM', 1987)), 100 * (718.6 / 260.6), 0.001); // was 191
+		near(amount(run(1000, 'LAK', 1985, 'LAK', 1986)), 1350, 0.001); // was unavailable
+		const r = run(1000, 'MNT', 1994, 'MNT', 2025);
+		expect(r.ok && r.tier).toBe('B');
+		// Neither index is shown right, so these stay unavailable.
+		expect(run(100, 'SSP', 2024, 'SSP', 2025).ok).toBe(false);
+		expect(run(1000, 'YER', 2014, 'YER', 2025).ok).toBe(false);
+	});
+
+	it('carries on indices that stopped (R-009)', () => {
+		const rise = (e: string, a: number, b: number) => {
+			const c = history.cpi[e]!;
+			return c.values[b - c.start]! / c.values[a - c.start]!;
+		};
+		near(rise('CW', 2019, 2025), 104.7 / 84.8, 2e-3); // Curaçao's statistics office
+		near(rise('KY', 2016, 2024), 134.2 / 99.1, 2e-3); // the Cayman Islands' statistics office
+		near(rise('NC', 2016, 2025), 107.0698 / 96.5355, 1e-3); // ISEE
+		near(rise('MM', 2020, 2021), 171.646 / 161.57, 1e-3); // Burma's statistics office
+		near(rise('ER', 2019, 2025), 1.39134, 1e-3);
+		near(rise('SY', 2019, 2025), 24138.64 / 896.16, 1e-3);
+		for (const [e, y, tier] of [
+			['CW', 2025, 'A'],
+			['KY', 2025, 'B'],
+			['MM', 2021, 'A'],
+			['MM', 2023, 'B'],
+			['MM', 2025, 'C'],
+			['ER', 2021, 'C'],
+			['ER', 2025, 'D'],
+			['SY', 2021, 'D'],
+			['SY', 2022, 'C'],
+			['SY', 2024, 'D'],
+			['SY', 2025, 'C']
+		] as const)
+			expect([e, y, tierAt(history.cpi[e]!, y)]).toEqual([e, y, tier]);
+	});
+
+	it('fills wartime prices in eastern Europe, and takes Bulgaria’s 1952 reform at 25 to 1 (R-020)', () => {
+		near(amount(run(1000, 'BGO', 1940, 'BGO', 1944)), 3104, 5e-3);
+		near(amount(run(1000, 'X-ROE', 1940, 'X-ROE', 1943)), 2855, 5e-3);
+		near(amount(run(98, 'X-PLL', 1938, 'X-PLL', 1939)), 97, 1e-3);
+		expect(history.lineage.find((l) => l.from === 'BGO' && l.to === 'BGM')).toMatchObject({
+			ratio: 25,
+			tier: 'C'
+		});
+	});
+
+	it('joins China’s prices across 1942–49, at D (R-078)', () => {
+		expect(run(100, 'X-CNU', 1937, 'X-CNR', 1950)).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(run(100, 'X-CNU', 1937, 'X-CNR', 1950)), 1_913_590, 1e-3);
+		near(amount(run(100, 'X-CNU', 1937, 'X-CNU', 1947)), (100 * 3_786_835) / 103, 1e-3);
+		near(amount(run(100, 'X-CNU', 1937, 'X-CNU', 1941)), (100 * 1294) / 103, 1e-3);
+		// No yearly figure for the years whose average says nothing.
+		const c = history.cpi.CN!;
+		for (const y of [1948, 1949]) expect(c.values[y - c.start] ?? null).toBeNull();
 	});
 });

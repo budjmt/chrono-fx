@@ -4825,7 +4825,8 @@ export const CLIO_PRICE_RUNS: {
 		joined: true,
 		why: 'Mostly food prices: where both have data (1873–1901) they swing more than twice as much from year to year as the Bundesbank’s index.'
 	},
-	{ economy: 'CN', years: [1857, 1941] },
+	// R-078: Clio's 1938–41 gives way to the national retail index, which four other series support.
+	{ economy: 'CN', years: [1857, 1936], joined: true },
 	{ economy: 'CU', years: [1904, 1934] },
 	{ economy: 'CU', years: [1937, 1957] },
 	{ economy: 'DZ', years: [1939, 1961] },

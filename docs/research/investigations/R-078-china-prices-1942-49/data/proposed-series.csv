@@ -1,0 +1,15 @@
+year,app_now,option_a_1938_47_joined_1937,option_b_1942_47_joined_1941,option_a_on_1950_scale,change_on_year_before_national_retail,tier
+1937,10.3333,10.3333,10.3333,2.24623e-15,,C (as now)
+1938,8.93333,13.042,8.93333,2.83505e-15,1.262,C
+1939,18.14,21.3689,18.14,4.64512e-15,1.638,C
+1940,32.1333,50.4626,32.1333,1.09695e-14,2.362,D (automatic: more than doubled)
+1941,100,129.818,100,2.82196e-14,2.573,D (automatic: more than doubled)
+1942,,404.002,311.206,8.78211e-14,3.112,D (automatic: more than doubled)
+1943,,1408.64,1085.09,3.06207e-13,3.487,D (automatic: more than doubled)
+1944,,4893.87,3769.78,1.06382e-12,3.474,D (automatic: more than doubled)
+1945,,19134,14739,4.1593e-12,3.91,D (automatic: more than doubled)
+1946,,42686.3,32881.5,9.27905e-12,2.231,D (automatic: more than doubled)
+1947,,379908,292646,8.25836e-11,8.9,D (automatic: more than doubled)
+1948,,,,,,blank; months only
+1949,,,,,,blank; months only
+1950,12.8951,5.93211e+16,4.56955e+16,12.8951,,D (join)

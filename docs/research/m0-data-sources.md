@@ -921,8 +921,8 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   facts. Tier A.
 - **Checked:** its year-on-year changes 1978–1990 match BIS's (1978–85) and the World Bank's (1986–90) within 0.2
   points every year.
-- **Use:** China's index for 1950–77, joined to BIS at 1978 (1978 = 144.7). One run from 1950 to today; 1942–49 stays
-  blank, so 1950 is a break. By the user's decision it replaces _Ten Great Years_' retail index (1951–58) and Clio
+- **Use:** China's index for 1950–77, joined to BIS at 1978 (1978 = 144.7). One run from 1950 to today; 1942–49 stayed
+  blank until 2026-12-17 (R-078, below). By the user's decision it replaces _Ten Great Years_' retail index (1951–58) and Clio
   Infra's 1962–77, which rises about 1% every year (1963 +1.2%, 1964 +0.9%) where the official index falls (−5.9%,
   −3.7%).
 - **Checked, not used:** Chou, S. H. (1966), "Prices in Communist China", _Journal of Asian Studies_ 25(4), pp.
@@ -2339,6 +2339,27 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   France's and Italy's, which Wikipedia gave by year only. Rates only where a note states one (India's 18 pence to
   the rupee, 13.3333 to the pound, derived; Siam's 11 ticals to the pound); the table's gold parities are too
   garbled in the scan to quote.
+
+### Prices: indices that stopped, eastern Europe, the WEO and China (2026-12-17, R-009, R-020, R-022, R-078)
+
+Full evidence, licences and checks are in each investigation's report. In short:
+
+- **Indices that stopped (R-009, `sources/stale-cpi.ts`).** `faostat-cp` (CC BY 4.0) carries Curaçao, the Cayman Islands, New Caledonia and
+  Burma to 2025; the Cayman Islands' year is the mean of March, June, September and December, as FAO interpolates the rest. FAO marks
+  Burma's months from August 2022 as imputed (B, then C from 2024). `wb-mpo-er`: World Bank staff's rates for Asmara (C, D from 2022).
+  `sy-psc-2026`: Syria's statistics commission, all rights reserved, six figures cited with attribution by the user's decision. Yemen
+  still ends in 2014.
+- **Eastern Europe (R-020).** `un-syb-1948`, table 138: Bulgaria 1942–47 and Bucharest 1941–47. `un-syb-1951`: Warsaw 1939. Official prices in
+  Bulgaria, so black-market buyers paid more. Bulgaria's 1952 link is now
+  25 to 1, the ratio for prices, not cash's 100 to 1 (the user's decision), as for Poland in 1950.
+- **The WEO against the app (R-022).** The World Bank's 1994 for Cambodia averages three months, its 1996 for São Tomé is December's, its 1993
+  for Armenia isn't the mean of its months, and Mongolia's index changes base in January 1995. Replaced from World Bank reports of 1990–99
+  that print the national offices' tables (no licence stated; figures cited by the user's decision) or from the WEO.
+- **China 1937–50 (R-078, `sources/china-inflation.ts`).** `china-handbook-1950` (public domain), table 2, p. 443: national retail prices,
+  1937–47, in place of Clio Infra's 1938–41, whose fall in 1938 four other series contradict. 1947 is the mean of its twelve months,
+  3,786,835. 1948 and 1949 have months but no yearly figure. 1950 is joined at D by the geometric mean of 22 goods' wholesale prices in
+  Shanghai, 19,135.9 old renminbi to a fabi of 1937 (**derived**), from the compilation of the Shanghai Institute of Economics (1958); no
+  licence stated, figures cited as facts. Other estimates run from 15,000 to 28,000.
 
 ## Gaps to plan around (M2)
 

@@ -1,0 +1,18 @@
+period,measure,value,unit,area,source,locator,use
+2015-12,"Monthly CPI, rebased by the IMF to 2010 = 100",206.536,index,Yemen,"IMF, Consumer Price Index (CPI) dataset, IMF.STA:CPI(5.0.0)","YEM.CPI._T.IX.M, 2015-M12 (.cache/sources/imf-cpi-monthly.csv); 2014-M12 = 166.7; no months between","Check only: one month, up 23.9% on December 2014 (derived)"
+2016-10 to 2017-06,Monthly CPI (months flagged A are official),119.0 to 127.9,index 2015 = 100,Yemen,FAOSTAT Consumer Price Indices (CP),"monthly-extract.csv; April 2017 is imputed (I), the rest A","Check only: nine months, then nothing"
+2015,Annual mean of 12 months,100.186,index 2015 = 100,Yemen,FAOSTAT CP,11 of 12 months imputed (a straight line to December),"Not proposed: up 19.5% on 2014 (derived), but interpolated"
+2016,Annual mean of 12 months,115.986,index 2015 = 100,Yemen,FAOSTAT CP,9 of 12 months imputed,"Not proposed: up 15.8% (derived), but interpolated"
+2015,CPI inflation,61.4,per cent,Yemen,"World Bank, Macro Poverty Outlook, April 2018","p. 2 of the PDF, table 2","Rejected: contradicts the same bank's brief of October 2018"
+2016,CPI inflation,-20.3,per cent,Yemen,"World Bank, Macro Poverty Outlook, April 2018","p. 2 of the PDF, table 2",Rejected: as above
+2015,"CPI inflation, period average",12.0,per cent,Yemen,"World Bank, Yemen Economic Monitoring Brief, October 2018",table row 'CPI (period average)',Rejected: contradicts April 2018 and the IMF month
+2016,"CPI inflation, period average",-12.6,per cent,Yemen,"World Bank, Yemen Economic Monitoring Brief, October 2018",table row 'CPI (period average)',Rejected: the official months of late 2016 are above December 2015
+2017,"CPI inflation, period average",24.7,per cent,Yemen,"World Bank, Yemen Economic Monitoring Brief, October 2018",table row 'CPI (period average)',Estimate
+2018,"CPI inflation, period average",41.8,per cent,Yemen,"World Bank, Yemen Economic Monitoring Brief, October 2018",table row 'CPI (period average)',Estimate; the October 2021 outlook gives 27.6
+2019,"Consumer prices, period average",15.7,per cent,Mean of Aden (22.6) and Sana'a (11.4),"World Bank, Yemen Economic Monitor, Fall 2024","table 1.1, p. 13","Not joinable: no agreed 2015-2018"
+2020,"Consumer prices, period average",21.7,per cent,Mean of Aden (30.5) and Sana'a (15.6),"World Bank, Yemen Economic Monitor, Fall 2024","table 1.1, p. 13",as above
+2021,"Consumer prices, period average",31.5,per cent,Mean of Aden (59.8) and Sana'a (9.4),"World Bank, Yemen Economic Monitor, Fall 2024","table 1.1, p. 13",as above
+2022,"Consumer prices, period average",29.5,per cent,Mean of Aden (36.4) and Sana'a (21.6),"World Bank, Yemen Economic Monitor, Fall 2024","table 1.1, p. 13",as above; 29.8 in the Spring 2026 edition
+2023,"Consumer prices, period average",0.9,per cent,Mean of Aden (10.3) and Sana'a (-11.8),"World Bank, Yemen Economic Monitor, Fall 2024","table 1.1, p. 13",as above
+2024,Consumer prices,33.9,per cent,"Government-held areas only, end of period (October 2026 outlook, notes 2 and 3)","World Bank, Yemen Economic Monitor, Spring 2026","table 1.1, p. 9",Measure and area changed; 30.4 in the Spring 2025 edition
+2025,Consumer prices,20.0,per cent,"Government-held areas only, end of period (October 2026 outlook, notes 2 and 3)","World Bank, Yemen Economic Monitor, Spring 2026","table 1.1, p. 9",Measure and area changed

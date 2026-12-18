@@ -1,0 +1,12 @@
+year,national_retail_fabi,national_wholesale_fabi,shanghai_wholesale,shanghai_cost_of_living,shanghai_currency,kind,locator
+1937,103,103,118.6,119.08,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1938,130,131,142.6,150.62,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1939,213,220,232.0,197.52,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1940,503,513,505.7,428.35,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1941,1294,1296,1099.3,826.84,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1942,4027,3900,3452.6,1993.56,CRB yuan,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1943,14041,12541,14361.8,7225.65,CRB yuan,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1944,48781,43197,100739.4,47750.45,CRB yuan,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1945,190723,163160,,6058103,CRB yuan,annual average; Shanghai cost of living mixes CRB (Jan-Aug) and fabi (Sep-Dec),"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1946,425487,378539,519900,406476.68,fabi,annual average,"China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"
+1947,3786835,3606274,4025000,3015669.48,fabi,"annual average; national columns derived, mean of 12 printed months","China Handbook 1950 pp. 443, 442 (Jan-Jun 1937=100); Shanghai 1958 pp. 153, 330 (1936=100)"

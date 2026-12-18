@@ -1,0 +1,553 @@
+area,year,month,general_cpi_2015_100,faostat_flag
+Curaçao,2019,1,105.694,X
+Curaçao,2019,2,105.128,X
+Curaçao,2019,3,104.804,X
+Curaçao,2019,4,105.614,X
+Curaçao,2019,5,106.585,X
+Curaçao,2019,6,107.475,X
+Curaçao,2019,7,107.232,X
+Curaçao,2019,8,107.475,X
+Curaçao,2019,9,108.122,X
+Curaçao,2019,10,108.122,X
+Curaçao,2019,11,108.203,X
+Curaçao,2019,12,108.284,X
+Curaçao,2020,1,108.446,X
+Curaçao,2020,2,108.122,X
+Curaçao,2020,3,108.252,X
+Curaçao,2020,4,108.437,X
+Curaçao,2020,5,108.252,X
+Curaçao,2020,6,108.53,X
+Curaçao,2020,7,108.992,X
+Curaçao,2020,8,109.825,X
+Curaçao,2020,9,110.38,X
+Curaçao,2020,10,110.473,X
+Curaçao,2020,11,110.473,X
+Curaçao,2020,12,110.658,X
+Curaçao,2021,1,110.935,X
+Curaçao,2021,2,111.305,X
+Curaçao,2021,3,111.675,X
+Curaçao,2021,4,112.508,X
+Curaçao,2021,5,112.971,X
+Curaçao,2021,6,113.063,X
+Curaçao,2021,7,113.526,X
+Curaçao,2021,8,114.081,X
+Curaçao,2021,9,114.081,X
+Curaçao,2021,10,114.359,X
+Curaçao,2021,11,115.099,X
+Curaçao,2021,12,115.931,X
+Curaçao,2022,1,116.209,X
+Curaçao,2022,2,117.134,X
+Curaçao,2022,3,118.337,X
+Curaçao,2022,4,119.632,X
+Curaçao,2022,5,120.465,X
+Curaçao,2022,6,121.76,X
+Curaçao,2022,7,122.871,X
+Curaçao,2022,8,124.074,X
+Curaçao,2022,9,124.629,X
+Curaçao,2022,10,124.536,X
+Curaçao,2022,11,124.906,X
+Curaçao,2022,12,125.646,X
+Curaçao,2023,1,123.426,X
+Curaçao,2023,2,123.888,X
+Curaçao,2023,3,124.259,X
+Curaçao,2023,4,124.444,X
+Curaçao,2023,5,124.721,X
+Curaçao,2023,6,124.906,X
+Curaçao,2023,7,125.369,X
+Curaçao,2023,8,125.924,X
+Curaçao,2023,9,127.127,X
+Curaçao,2023,10,128.607,X
+Curaçao,2023,11,129.44,X
+Curaçao,2023,12,129.625,X
+Curaçao,2024,1,127.312,X
+Curaçao,2024,2,127.682,X
+Curaçao,2024,3,128.052,X
+Curaçao,2024,4,128.237,X
+Curaçao,2024,5,128.792,X
+Curaçao,2024,6,129.162,X
+Curaçao,2024,7,131.013,X
+Curaçao,2024,8,130.828,X
+Curaçao,2024,9,130.828,X
+Curaçao,2024,10,130.643,X
+Curaçao,2024,11,129.902,X
+Curaçao,2024,12,129.255,X
+Curaçao,2025,1,129.417,X
+Curaçao,2025,2,130.803,X
+Curaçao,2025,3,131.559,X
+Curaçao,2025,4,131.559,X
+Curaçao,2025,5,131.811,X
+Curaçao,2025,6,132.441,X
+Curaçao,2025,7,132.819,X
+Curaçao,2025,8,132.945,X
+Curaçao,2025,9,132.441,X
+Curaçao,2025,10,132.567,X
+Curaçao,2025,11,132.441,X
+Curaçao,2025,12,131.937,X
+Curaçao,2026,1,131.937,X
+Curaçao,2026,2,131.937,X
+Curaçao,2026,3,132.441,X
+Curaçao,2026,4,133.197,X
+Curaçao,2026,5,133.827,X
+Curaçao,2026,6,134.761,X
+Cayman Islands,2016,1,99.297,I
+Cayman Islands,2016,2,99.036,I
+Cayman Islands,2016,3,98.774,X
+Cayman Islands,2016,4,98.429,I
+Cayman Islands,2016,5,98.083,I
+Cayman Islands,2016,6,97.737,X
+Cayman Islands,2016,7,98.494,I
+Cayman Islands,2016,8,99.251,I
+Cayman Islands,2016,9,100.008,X
+Cayman Islands,2016,10,100.059,I
+Cayman Islands,2016,11,100.11,I
+Cayman Islands,2016,12,100.16,X
+Cayman Islands,2017,1,100.202,I
+Cayman Islands,2017,2,100.244,I
+Cayman Islands,2017,3,100.286,X
+Cayman Islands,2017,4,100.318,I
+Cayman Islands,2017,5,100.35,I
+Cayman Islands,2017,6,100.382,X
+Cayman Islands,2017,7,100.703,I
+Cayman Islands,2017,8,101.024,I
+Cayman Islands,2017,9,101.345,X
+Cayman Islands,2017,10,101.699,I
+Cayman Islands,2017,11,102.052,I
+Cayman Islands,2017,12,102.405,X
+Cayman Islands,2018,1,102.758,I
+Cayman Islands,2018,2,103.112,I
+Cayman Islands,2018,3,103.465,X
+Cayman Islands,2018,4,104.043,I
+Cayman Islands,2018,5,104.621,I
+Cayman Islands,2018,6,105.199,X
+Cayman Islands,2018,7,105.135,I
+Cayman Islands,2018,8,105.07,I
+Cayman Islands,2018,9,105.006,X
+Cayman Islands,2018,10,104.717,I
+Cayman Islands,2018,11,104.428,I
+Cayman Islands,2018,12,104.139,X
+Cayman Islands,2019,1,105.456,I
+Cayman Islands,2019,2,106.772,I
+Cayman Islands,2019,3,108.089,X
+Cayman Islands,2019,4,108.474,I
+Cayman Islands,2019,5,108.86,I
+Cayman Islands,2019,6,109.245,X
+Cayman Islands,2019,7,109.919,I
+Cayman Islands,2019,8,110.594,I
+Cayman Islands,2019,9,111.268,X
+Cayman Islands,2019,10,111.814,I
+Cayman Islands,2019,11,112.36,I
+Cayman Islands,2019,12,112.906,X
+Cayman Islands,2020,1,112.392,I
+Cayman Islands,2020,2,111.878,I
+Cayman Islands,2020,3,111.364,X
+Cayman Islands,2020,4,111.429,I
+Cayman Islands,2020,5,111.493,I
+Cayman Islands,2020,6,111.557,X
+Cayman Islands,2020,7,111.332,I
+Cayman Islands,2020,8,111.107,I
+Cayman Islands,2020,9,110.883,X
+Cayman Islands,2020,10,111.332,I
+Cayman Islands,2020,11,111.782,I
+Cayman Islands,2020,12,112.231,X
+Cayman Islands,2021,1,111.589,I
+Cayman Islands,2021,2,110.947,I
+Cayman Islands,2021,3,110.305,X
+Cayman Islands,2021,4,110.786,I
+Cayman Islands,2021,5,111.268,I
+Cayman Islands,2021,6,111.75,X
+Cayman Islands,2021,7,113.837,I
+Cayman Islands,2021,8,115.924,I
+Cayman Islands,2021,9,118.012,X
+Cayman Islands,2021,10,118.943,I
+Cayman Islands,2021,11,119.874,I
+Cayman Islands,2021,12,120.805,X
+Cayman Islands,2022,1,121.383,I
+Cayman Islands,2022,2,121.961,I
+Cayman Islands,2022,3,122.539,X
+Cayman Islands,2022,4,123.438,I
+Cayman Islands,2022,5,124.338,I
+Cayman Islands,2022,6,125.237,X
+Cayman Islands,2022,7,126.425,I
+Cayman Islands,2022,8,127.613,I
+Cayman Islands,2022,9,128.801,X
+Cayman Islands,2022,10,128.512,I
+Cayman Islands,2022,11,128.223,I
+Cayman Islands,2022,12,127.934,X
+Cayman Islands,2023,1,128.833,I
+Cayman Islands,2023,2,129.732,I
+Cayman Islands,2023,3,130.632,X
+Cayman Islands,2023,4,130.567,I
+Cayman Islands,2023,5,130.503,I
+Cayman Islands,2023,6,130.439,X
+Cayman Islands,2023,7,130.407,I
+Cayman Islands,2023,8,130.375,I
+Cayman Islands,2023,9,130.343,X
+Cayman Islands,2023,10,131.049,I
+Cayman Islands,2023,11,131.755,I
+Cayman Islands,2023,12,132.462,X
+Cayman Islands,2024,1,132.494,I
+Cayman Islands,2024,2,132.526,I
+Cayman Islands,2024,3,132.558,X
+Cayman Islands,2024,4,132.623,I
+Cayman Islands,2024,5,132.687,I
+Cayman Islands,2024,6,132.751,X
+Cayman Islands,2024,7,133.714,I
+Cayman Islands,2024,8,134.678,I
+Cayman Islands,2024,9,135.641,X
+Cayman Islands,2024,10,135.866,I
+Cayman Islands,2024,11,136.091,I
+Cayman Islands,2024,12,136.315,X
+Cayman Islands,2025,1,135.266,I
+Cayman Islands,2025,2,135.256,I
+Cayman Islands,2025,3,135.678,A
+Cayman Islands,2025,4,135.344,I
+Cayman Islands,2025,5,135.422,I
+Cayman Islands,2025,6,135.98,A
+Cayman Islands,2025,7,135.666,I
+Cayman Islands,2025,8,135.833,I
+Cayman Islands,2025,9,136.583,A
+Cayman Islands,2025,10,136.64,I
+Cayman Islands,2025,11,137.281,I
+Cayman Islands,2025,12,138.392,A
+Cayman Islands,2026,1,138.754,I
+Cayman Islands,2026,2,139.117,I
+Cayman Islands,2026,3,139.479,A
+Cayman Islands,2026,4,139.842,I
+Cayman Islands,2026,5,140.207,I
+Cayman Islands,2026,6,140.572,I
+New Caledonia,2016,1,100.624,X
+New Caledonia,2016,2,100.169,X
+New Caledonia,2016,3,100.576,X
+New Caledonia,2016,4,100.472,X
+New Caledonia,2016,5,100.131,X
+New Caledonia,2016,6,100.425,X
+New Caledonia,2016,7,100.68,X
+New Caledonia,2016,8,100.851,X
+New Caledonia,2016,9,100.747,X
+New Caledonia,2016,10,100.491,X
+New Caledonia,2016,11,100.529,X
+New Caledonia,2016,12,101.258,X
+New Caledonia,2017,1,101.561,X
+New Caledonia,2017,2,100.993,X
+New Caledonia,2017,3,101.558,X
+New Caledonia,2017,4,101.84,X
+New Caledonia,2017,5,102.216,X
+New Caledonia,2017,6,102.404,X
+New Caledonia,2017,7,102.216,X
+New Caledonia,2017,8,102.498,X
+New Caledonia,2017,9,101.934,X
+New Caledonia,2017,10,101.84,X
+New Caledonia,2017,11,101.934,X
+New Caledonia,2017,12,102.498,X
+New Caledonia,2018,1,102.968,X
+New Caledonia,2018,2,102.78,X
+New Caledonia,2018,3,102.968,X
+New Caledonia,2018,4,103.156,X
+New Caledonia,2018,5,103.25,X
+New Caledonia,2018,6,102.78,X
+New Caledonia,2018,7,103.25,X
+New Caledonia,2018,8,103.532,X
+New Caledonia,2018,9,103.062,X
+New Caledonia,2018,10,104.003,X
+New Caledonia,2018,11,103.909,X
+New Caledonia,2018,12,104.285,X
+New Caledonia,2019,1,104.003,X
+New Caledonia,2019,2,103.156,X
+New Caledonia,2019,3,103.438,X
+New Caledonia,2019,4,103.25,X
+New Caledonia,2019,5,103.72,X
+New Caledonia,2019,6,103.72,X
+New Caledonia,2019,7,104.003,X
+New Caledonia,2019,8,103.814,X
+New Caledonia,2019,9,103.25,X
+New Caledonia,2019,10,103.438,X
+New Caledonia,2019,11,103.438,X
+New Caledonia,2019,12,103.814,X
+New Caledonia,2020,1,103.909,X
+New Caledonia,2020,2,103.438,X
+New Caledonia,2020,3,103.25,X
+New Caledonia,2020,4,103.532,X
+New Caledonia,2020,5,102.968,X
+New Caledonia,2020,6,102.686,X
+New Caledonia,2020,7,102.874,X
+New Caledonia,2020,8,102.874,X
+New Caledonia,2020,9,102.498,X
+New Caledonia,2020,10,102.592,X
+New Caledonia,2020,11,102.78,X
+New Caledonia,2020,12,102.968,X
+New Caledonia,2021,1,103.156,X
+New Caledonia,2021,2,103.814,X
+New Caledonia,2021,3,103.626,X
+New Caledonia,2021,4,104.003,X
+New Caledonia,2021,5,104.003,X
+New Caledonia,2021,6,103.909,X
+New Caledonia,2021,7,103.626,X
+New Caledonia,2021,8,103.438,X
+New Caledonia,2021,9,103.438,X
+New Caledonia,2021,10,103.25,X
+New Caledonia,2021,11,103.814,X
+New Caledonia,2021,12,104.191,X
+New Caledonia,2022,1,105.601,X
+New Caledonia,2022,2,105.507,X
+New Caledonia,2022,3,105.789,X
+New Caledonia,2022,4,106.447,X
+New Caledonia,2022,5,107.576,X
+New Caledonia,2022,6,107.858,X
+New Caledonia,2022,7,107.67,X
+New Caledonia,2022,8,108.61,X
+New Caledonia,2022,9,108.798,X
+New Caledonia,2022,10,108.516,X
+New Caledonia,2022,11,108.516,X
+New Caledonia,2022,12,109.269,X
+New Caledonia,2023,1,110.115,X
+New Caledonia,2023,2,109.08,X
+New Caledonia,2023,3,108.892,X
+New Caledonia,2023,4,109.457,X
+New Caledonia,2023,5,109.833,X
+New Caledonia,2023,6,109.833,X
+New Caledonia,2023,7,109.645,X
+New Caledonia,2023,8,109.269,X
+New Caledonia,2023,9,108.61,X
+New Caledonia,2023,10,109.08,X
+New Caledonia,2023,11,109.363,X
+New Caledonia,2023,12,109.174,X
+New Caledonia,2024,1,110.115,X
+New Caledonia,2024,2,109.645,X
+New Caledonia,2024,3,109.174,X
+New Caledonia,2024,4,110.115,X
+New Caledonia,2024,5,110.021,X
+New Caledonia,2024,6,111.431,X
+New Caledonia,2024,7,110.773,X
+New Caledonia,2024,8,110.867,X
+New Caledonia,2024,9,110.397,X
+New Caledonia,2024,10,111.149,X
+New Caledonia,2024,11,110.397,X
+New Caledonia,2024,12,111.055,X
+New Caledonia,2025,1,111.828,X
+New Caledonia,2025,2,111.799,X
+New Caledonia,2025,3,111.571,X
+New Caledonia,2025,4,112.125,X
+New Caledonia,2025,5,111.87,X
+New Caledonia,2025,6,112.003,X
+New Caledonia,2025,7,111.659,X
+New Caledonia,2025,8,112.084,X
+New Caledonia,2025,9,110.734,X
+New Caledonia,2025,10,110.763,X
+New Caledonia,2025,11,110.866,X
+New Caledonia,2025,12,111.36,X
+New Caledonia,2026,1,112.25,X
+New Caledonia,2026,2,111.19,X
+New Caledonia,2026,3,110.655,X
+New Caledonia,2026,4,111.879,X
+New Caledonia,2026,5,112.201,X
+New Caledonia,2026,6,113.045,X
+Myanmar,2019,1,123.661,X
+Myanmar,2019,2,124.458,X
+Myanmar,2019,3,125.533,X
+Myanmar,2019,4,127.121,X
+Myanmar,2019,5,128.481,X
+Myanmar,2019,6,129.233,X
+Myanmar,2019,7,132.485,X
+Myanmar,2019,8,133.049,X
+Myanmar,2019,9,133.663,X
+Myanmar,2019,10,134.274,X
+Myanmar,2019,11,134.836,X
+Myanmar,2019,12,135.222,X
+Myanmar,2020,1,134.901,X
+Myanmar,2020,2,134.864,X
+Myanmar,2020,3,133.835,X
+Myanmar,2020,4,133.783,X
+Myanmar,2020,5,133.885,X
+Myanmar,2020,6,134.608,X
+Myanmar,2020,7,134.742,X
+Myanmar,2020,8,135.501,X
+Myanmar,2020,9,136.381,X
+Myanmar,2020,10,136.291,X
+Myanmar,2020,11,136.143,X
+Myanmar,2020,12,136.243,A
+Myanmar,2021,1,135.9,A
+Myanmar,2021,2,136.904,A
+Myanmar,2021,3,137.372,A
+Myanmar,2021,4,139.144,A
+Myanmar,2021,5,141.051,A
+Myanmar,2021,6,142.255,A
+Myanmar,2021,7,143.509,A
+Myanmar,2021,8,144.588,A
+Myanmar,2021,9,146.302,A
+Myanmar,2021,10,149.839,A
+Myanmar,2021,11,151.946,A
+Myanmar,2021,12,153.443,A
+Myanmar,2022,1,154.597,A
+Myanmar,2022,2,156.21,A
+Myanmar,2022,3,161.135,A
+Myanmar,2022,4,163.895,A
+Myanmar,2022,5,166.654,A
+Myanmar,2022,6,169.89,A
+Myanmar,2022,7,171.562,A
+Myanmar,2022,8,186.008,I
+Myanmar,2022,9,198.615,I
+Myanmar,2022,10,201.258,I
+Myanmar,2022,11,205.566,I
+Myanmar,2022,12,207.605,I
+Myanmar,2023,1,197.374,I
+Myanmar,2023,2,200.231,I
+Myanmar,2023,3,204.11,I
+Myanmar,2023,4,210.047,I
+Myanmar,2023,5,214.684,I
+Myanmar,2023,6,218.784,I
+Myanmar,2023,7,225.175,I
+Myanmar,2023,8,244.972,I
+Myanmar,2023,9,253.572,I
+Myanmar,2023,10,252.578,I
+Myanmar,2023,11,258.438,I
+Myanmar,2023,12,262.724,I
+Myanmar,2024,1,247.98,I
+Myanmar,2024,2,250.749,I
+Myanmar,2024,3,255.811,I
+Myanmar,2024,4,261.845,I
+Myanmar,2024,5,269.299,I
+Myanmar,2024,6,280.131,I
+Myanmar,2024,7,285.748,I
+Myanmar,2024,8,312.732,I
+Myanmar,2024,9,328.883,I
+Myanmar,2024,10,336.409,I
+Myanmar,2024,11,348.426,I
+Myanmar,2024,12,351.998,I
+Myanmar,2025,1,327.21,I
+Myanmar,2025,2,327.453,I
+Myanmar,2025,3,329.152,I
+Myanmar,2025,4,329.165,I
+Myanmar,2025,5,330.861,I
+Myanmar,2025,6,341.284,I
+Myanmar,2025,7,333.21,I
+Myanmar,2025,8,358.578,I
+Myanmar,2025,9,380.501,I
+Myanmar,2025,10,392.69,I
+Myanmar,2025,11,410.324,I
+Myanmar,2025,12,418.173,I
+Myanmar,2026,1,430.521,I
+Myanmar,2026,2,436.5,I
+Myanmar,2026,3,442.562,I
+Myanmar,2026,4,448.709,I
+Myanmar,2026,5,454.941,I
+Myanmar,2026,6,461.259,I
+Syrian Arab Republic,2019,1,184.86,X
+Syrian Arab Republic,2019,2,187.116,X
+Syrian Arab Republic,2019,3,193.906,X
+Syrian Arab Republic,2019,4,193.362,X
+Syrian Arab Republic,2019,5,193.268,X
+Syrian Arab Republic,2019,6,193.611,X
+Syrian Arab Republic,2019,7,195.056,X
+Syrian Arab Republic,2019,8,197.006,X
+Syrian Arab Republic,2019,9,205.157,X
+Syrian Arab Republic,2019,10,206.845,X
+Syrian Arab Republic,2019,11,212.444,X
+Syrian Arab Republic,2019,12,244.235,X
+Syrian Arab Republic,2020,1,256.694,A
+Syrian Arab Republic,2020,2,264.125,A
+Syrian Arab Republic,2020,3,295.568,A
+Syrian Arab Republic,2020,4,311.662,A
+Syrian Arab Republic,2020,5,331.472,A
+Syrian Arab Republic,2020,6,447.583,A
+Syrian Arab Republic,2020,7,455.786,A
+Syrian Arab Republic,2020,8,471.75,A
+Syrian Arab Republic,2020,9,539.545,A
+Syrian Arab Republic,2020,10,561.994,A
+Syrian Arab Republic,2020,11,576.969,A
+Syrian Arab Republic,2020,12,642.578,A
+Syrian Arab Republic,2022,1,1061.179,A
+Syrian Arab Republic,2022,2,1130.486,A
+Syrian Arab Republic,2022,3,1224.437,A
+Syrian Arab Republic,2022,4,1292.975,A
+Syrian Arab Republic,2022,5,1330.709,A
+Syrian Arab Republic,2022,6,1351.501,A
+Syrian Arab Republic,2022,7,1427.74,A
+Syrian Arab Republic,2022,8,1488.577,A
+Syrian Arab Republic,2022,9,1551.724,A
+Syrian Arab Republic,2022,10,1643.364,A
+Syrian Arab Republic,2022,11,1711.901,A
+Syrian Arab Republic,2022,12,1868.999,A
+Syrian Arab Republic,2023,1,2009.925,A
+Syrian Arab Republic,2023,2,2117.737,A
+Syrian Arab Republic,2023,3,2202.446,A
+Syrian Arab Republic,2023,4,2287.156,A
+Syrian Arab Republic,2023,5,2410.37,A
+Syrian Arab Republic,2023,6,2510.481,A
+Syrian Arab Republic,2023,7,3026.439,A
+Syrian Arab Republic,2023,8,3688.713,A
+Syrian Arab Republic,2023,9,3935.14,A
+Syrian Arab Republic,2023,10,4089.157,A
+Syrian Arab Republic,2023,11,4189.269,A
+Syrian Arab Republic,2023,12,4481.901,A
+Syrian Arab Republic,2024,1,4649.78,A
+Syrian Arab Republic,2024,2,4773.764,A
+Syrian Arab Republic,2024,3,4871.565,A
+Syrian Arab Republic,2024,4,4963.975,A
+Syrian Arab Republic,2024,5,5083.339,A
+Syrian Arab Republic,2024,6,5166.508,A
+Syrian Arab Republic,2024,7,5252.758,A
+Syrian Arab Republic,2024,8,5337.467,A
+Syrian Arab Republic,2024,9,5441.429,A
+Syrian Arab Republic,2024,10,5574.269,I
+Syrian Arab Republic,2024,11,5707.108,A
+Syrian Arab Republic,2024,12,6568.065,A
+Syrian Arab Republic,2025,1,5702.654,A
+Syrian Arab Republic,2025,2,5540.603,A
+Syrian Arab Republic,2025,3,5602.337,A
+Syrian Arab Republic,2025,4,5748.955,A
+Syrian Arab Republic,2025,5,5525.17,A
+Syrian Arab Republic,2025,6,5548.32,A
+Syrian Arab Republic,2025,7,6127.074,A
+Syrian Arab Republic,2025,8,6157.941,A
+Syrian Arab Republic,2025,9,6273.691,A
+Syrian Arab Republic,2025,10,6350.859,A
+Syrian Arab Republic,2025,11,6358.575,A
+Syrian Arab Republic,2025,12,6637.617,A
+Syrian Arab Republic,2026,1,6482.043,A
+Syrian Arab Republic,2026,2,6906.462,A
+Syrian Arab Republic,2026,3,7083.947,A
+Syrian Arab Republic,2026,4,7330.882,A
+Syrian Arab Republic,2026,5,7732.151,A
+Syrian Arab Republic,2026,6,7793.885,A
+Yemen,2014,1,80.417,X
+Yemen,2014,2,80.768,X
+Yemen,2014,3,81.843,X
+Yemen,2014,4,82.202,X
+Yemen,2014,5,81.264,X
+Yemen,2014,6,82.359,X
+Yemen,2014,7,84.595,X
+Yemen,2014,8,86.029,X
+Yemen,2014,9,85.416,X
+Yemen,2014,10,85.633,X
+Yemen,2014,11,87.044,X
+Yemen,2014,12,88.699,X
+Yemen,2015,1,90.467,I
+Yemen,2015,2,92.234,I
+Yemen,2015,3,94.001,I
+Yemen,2015,4,95.768,I
+Yemen,2015,5,97.535,I
+Yemen,2015,6,99.303,I
+Yemen,2015,7,101.07,I
+Yemen,2015,8,102.837,I
+Yemen,2015,9,104.604,I
+Yemen,2015,10,106.371,I
+Yemen,2015,11,108.139,I
+Yemen,2015,12,109.906,X
+Yemen,2016,1,110.82,I
+Yemen,2016,2,111.734,I
+Yemen,2016,3,112.648,I
+Yemen,2016,4,113.562,I
+Yemen,2016,5,114.476,I
+Yemen,2016,6,115.39,I
+Yemen,2016,7,116.304,I
+Yemen,2016,8,117.218,I
+Yemen,2016,9,118.132,I
+Yemen,2016,10,119.046,A
+Yemen,2016,11,119.518,A
+Yemen,2016,12,122.983,A
+Yemen,2017,1,123.283,A
+Yemen,2017,2,125.197,A
+Yemen,2017,3,126.363,A
+Yemen,2017,4,126.651,I
+Yemen,2017,5,126.938,A
+Yemen,2017,6,127.913,A

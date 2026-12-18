@@ -22,6 +22,7 @@ export interface YearbookCpi {
 		| 'lon-syb-1938-39'
 		| 'lon-syb-1942-44'
 		| 'oecd-yugoslavia'
+		| 'un-syb-1948'
 		| 'un-syb-1961'
 		| 'un-syb-1981'
 		| 'un-syb-1985'
@@ -30,6 +31,10 @@ export interface YearbookCpi {
 		| 'imf-cr-96-44'
 		| 'imf-cr-96-104'
 		| 'imf-weo'
+		| 'wb-arm-1996'
+		| 'wb-khm-1999'
+		| 'wb-mng-1997'
+		| 'wb-moz-1990'
 		| 'destatis-1972'
 		| 'reichsamt-1925'
 		| 'bundesbank-ppe'
@@ -175,6 +180,42 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		separate: [1921, 1941],
 		tier: () => 'C',
 		scope: () => 'Bucharest only: food, other goods and fuel.'
+	},
+	{
+		// R-020. It has no black-market prices, so the last war years may well understate what people paid.
+		area: 'RO',
+		source: 'un-syb-1948',
+		where: 'table 138, p. 369 (cost of living, Bucharest, 1937 = 100)',
+		values: {
+			1940: 152,
+			1941: 218,
+			1942: 321,
+			1943: 434,
+			1944: 651,
+			1945: 3852,
+			1946: 23700,
+			1947: 303568
+		},
+		separate: [1940, 1947],
+		replaces: [1941, 1941],
+		replaced:
+			'Used from 1941 in place of Clio Infra’s figure for that year, so that 1940–47 follow one index.',
+		tier: (y) => (y < 1945 ? 'C' : 'D'),
+		scope: (y) =>
+			y === 1947
+				? 'Bucharest only. The average covers part of the year, in lei from before the August reform.'
+				: 'Bucharest only.'
+	},
+	{
+		// R-020. Chained at 1941.
+		area: 'BG',
+		source: 'un-syb-1948',
+		where: 'table 138, p. 367 (cost of living, 1937 = 100)',
+		values: { 1941: 143, 1942: 189, 1943: 240, 1944: 359, 1945: 540, 1946: 607, 1947: 675 },
+		separate: [1941, 1947],
+		tier: () => 'C',
+		scope: () =>
+			'Official prices. Goods were scarce and black markets widespread, so many people paid more.'
 	},
 	{
 		area: 'AL',
@@ -351,6 +392,115 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'D',
 		scope: () =>
 			'Wartime prices under siege and shortage, in the area the government held (the Federation from 1994). The IMF calls the country’s statistics then “unusually chaotic”.'
+	},
+	{
+		// R-022. The World Bank's 1993 value isn't the mean of the IMF's own months (0.462 against 0.317),
+		// so 1993→94 comes out at +3,374%. The statistics office's months give +4,940%, the IMF's
+		// months +4,966%. 1992→93 is +3,732% (EBRD: 3,731.8). Averages of 12 months, January 1993 = 100.
+		area: 'AM',
+		source: 'wb-arm-1996',
+		where: 'table 2 (World Bank, 1996)',
+		values: { 1992: 33.3417, 1993: 1277.667, 1994: 64389.77 },
+		replaces: [1992, 1993],
+		replaced: 'Replaces the World Bank’s figure for 1993, which isn’t the average of its months.',
+		tier: () => 'C'
+	},
+	{
+		// R-022. WEO's 1992→93 (+1,662%) is the EBRD's 1,662.3. Its 1994 isn't used: +1,402% against
+		// the World Bank's +1,877% and the EBRD's 1,892.0.
+		area: 'KZ',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1992, 1992],
+		tier: () => 'C',
+		scope: () => 'The IMF says national sources can’t confirm data before 1996.'
+	},
+	{
+		// R-022. WEO's 1982–87 changes are the IMF estimates printed in the World Bank's 1988 memorandum
+		// (table 8.4). Its 1990 (−26%) is a break of base and isn't used.
+		area: 'LA',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1981, 1987],
+		tier: () => 'C',
+		scope: () => 'IMF staff estimates, for a country with official and parallel-market prices.'
+	},
+	{
+		// R-022. The World Bank's and IMF's months fall 34% from December 1994 to January 1995, a change of
+		// base: 1995 comes out at +0.04%. The statistics office's months rise 3.6%; 1995 is +56.8%.
+		// 1993 is 1994 less the World Bank's own change (+87.58%), which the same table's months support.
+		area: 'MN',
+		source: 'wb-mng-1997',
+		where: 'table 27 (World Bank, 1997)',
+		values: { 1993: 2513.083 / 1.87581, 1994: 2513.083, 1995: 3939.75 },
+		replaces: [1994, 1994],
+		chain: 'end',
+		replaced: 'The World Bank’s index changes base between December 1994 and January 1995.',
+		tier: () => 'B'
+	},
+	{
+		// R-022. WEO's 1991→92 (+203%) fits the statistics office's table (about +190%), and 1990→91 (+120%)
+		// is the +120.0 printed in the World Bank's 1992 report (table 4.1).
+		area: 'MN',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1990, 1991],
+		tier: () => 'C'
+	},
+	{
+		// R-022. Clio Infra gives +91.05% for both 1986 and 1987: one two-year change, spread evenly.
+		// The government's index rises 12.3% and 175.7%.
+		area: 'MZ',
+		source: 'wb-moz-1990',
+		where: 'table 4.c (World Bank, 1990)',
+		values: {
+			1980: 100,
+			1981: 103.8,
+			1982: 122.4,
+			1983: 136.8,
+			1984: 157.1,
+			1985: 232.1,
+			1986: 260.6,
+			1987: 718.6
+		},
+		replaces: [1980, 1986],
+		replaced: 'Replaces Clio Infra’s 1985 and 1986, which spread 1987’s jump over two years.',
+		tier: () => 'C',
+		scope: () => 'The country’s official index then was largely of prices in Maputo.'
+	},
+	{
+		// R-022. The World Bank's 1994 is the mean of October–December only. Averages of the four
+		// quarter-end months; 1989 from the table's yearly changes for 1990.
+		area: 'KH',
+		source: 'wb-khm-1999',
+		where: 'table 6 (World Bank, 1999)',
+		values: {
+			1989: 186.71,
+			1990: 458.825,
+			1991: 1241.45,
+			1992: 2424.75,
+			1993: 5151.1,
+			1994: 4785.75,
+			1995: 5121
+		},
+		replaces: [1989, 1994],
+		replaced: 'Replaces the World Bank’s figure for 1994, which covers October to December only.',
+		tier: () => 'C',
+		scope: () => 'The average of four months in each year.'
+	},
+	{
+		// R-022. The World Bank's 1996 is December's index alone, so 1997 comes out at +35.8%; the IMF
+		// gives 69.0 (interim PRSP, 2000, table 2). 1980–85 left out: no second source.
+		area: 'ST',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1986, 1996],
+		replaced: 'Replaces the World Bank’s figure for 1996, which is December’s alone.',
+		tier: () => 'C'
 	},
 	{
 		// The World Bank starts in 1987, with the same year-on-year changes.
@@ -767,6 +917,14 @@ const ZW_DOLLAR_PRICES = (0.5201 / 0.5383) * (103.1568 / 71.9312);
 const ZW_UNITS = 1000 * 1e10 * 1e12 * 250;
 
 export const CPI_JOINS: Record<string, CpiJoin> = {
+	// R-078: the geometric mean over 22 goods priced in Shanghai in both years (19,135.9 old renminbi for
+	// one fabi of 1937), in fabi. The user chose to join them, at D (2026-12-17).
+	CN: {
+		at: 1950,
+		years: [1937, 1950],
+		ratio: 19_135.9 * 3_000_000 * 100_000,
+		note: 'No index spans the change from the gold yuan to the renminbi in 1949. Prices in 1950 are joined to those of 1937 by the wholesale prices of 22 goods in Shanghai: what cost one yuan in 1937 cost about 19,100 old renminbi in 1950. Other estimates run from 15,000 to 28,000, so a result across 1949 could be out by half.'
+	},
 	// R-017: the League's 16-town index ends in 1931 and Clio Infra's figures run on from 1932 on another
 	// scale, which made prices rise 10.4% in 1932. Clio Infra's own change for 1932 (file 575954) is
 	// −18.5840707965%. The user chose this join, at D, over a break (2026-12-10).

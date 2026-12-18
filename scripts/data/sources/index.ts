@@ -3005,6 +3005,94 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
 		}
 	},
+	'un-syb-1948': {
+		id: 'un-syb-1948',
+		name: 'United Nations, Statistical Yearbook 1948, table 138',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1948_1',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1949',
+			title: 'Statistical yearbook 1948',
+			detail: '1st issue, table 138, pp. 367–369',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/united-nations-statistical-yearbook_1948_1'
+		}
+	},
+	'un-syb-1951': {
+		id: 'un-syb-1951',
+		name: 'United Nations, Statistical Yearbook 1951, table 155',
+		url: 'https://digitallibrary.un.org/search?p=statistical+yearbook+1951',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1951',
+			title: 'Statistical yearbook 1951',
+			detail: 'table 155, p. 429',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/search?p=statistical+yearbook+1951'
+		}
+	},
+	'faostat-cp': {
+		id: 'faostat-cp',
+		name: 'FAO, FAOSTAT: Consumer Price Indices',
+		url: 'https://www.fao.org/faostat/en/#data/CP',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'dataset',
+			author: 'FAO',
+			date: '2026',
+			title: 'FAOSTAT: Consumer Price Indices',
+			detail: 'general indices, 2015 = 100; release of 20 October 2026',
+			url: 'https://www.fao.org/faostat/en/#data/CP'
+		}
+	},
+	'wb-mpo-er': {
+		id: 'wb-mpo-er',
+		name: 'World Bank, Macro Poverty Outlook: Eritrea (October 2022 to October 2026)',
+		url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-eri.pdf',
+		license: 'World Bank; non-commercial reproduction with full attribution',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2026',
+			title: 'Macro Poverty Outlook: Eritrea',
+			detail:
+				'2020 and 2021 from the edition of October 2022, 2022 from April 2024, 2023 from October 2024, 2024 from October 2025, 2025 from October 2026',
+			url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-eri.pdf'
+		}
+	},
+	'sy-psc-2026': {
+		id: 'sy-psc-2026',
+		name: 'Syrian Planning and Statistics Commission, study of inflation in Syria 2010–2025 (2026)',
+		url: 'https://psc.gov.sy/EG8/Studies/inflation-2010-2025.pdf',
+		license: 'All rights reserved; figures cited',
+		ref: {
+			type: 'report',
+			author: 'Syrian Planning and Statistics Commission',
+			date: '2026',
+			title: 'دراسة واقع التضخم في سوريا',
+			detail: 'in Arabic; table 3, p. 12',
+			url: 'https://psc.gov.sy/EG8/Studies/inflation-2010-2025.pdf'
+		}
+	},
+	'china-handbook-1950': {
+		id: 'china-handbook-1950',
+		name: 'China Handbook 1950, chapter 18',
+		url: 'https://archive.org/details/chinahandbook19500chin',
+		license: 'Public domain (HathiTrust)',
+		ref: {
+			type: 'book',
+			author: 'China Handbook Editorial Board',
+			date: '1950',
+			title: 'China handbook 1950',
+			detail: 'tables 1–2, pp. 442–443, and p. 447',
+			publisher: 'Rockport Press',
+			url: 'https://archive.org/details/chinahandbook19500chin'
+		}
+	},
 	'un-syb-1961': {
 		id: 'un-syb-1961',
 		name: 'United Nations, Statistical Yearbook 1961, table 162',
@@ -3046,6 +3134,62 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Bosnia and Herzegovina: Recent economic developments',
 			detail: 'IMF Staff Country Report No. 96/104, table 15, p. 86',
 			url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml'
+		}
+	},
+	'wb-arm-1996': {
+		id: 'wb-arm-1996',
+		name: 'World Bank, Armenia: Confronting poverty issues, Report No. 15693-AM, statistical annex, table 2',
+		url: 'https://documents.worldbank.org/curated/en/954471468768598640',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1996',
+			title: 'Armenia: Confronting poverty issues',
+			detail: 'Report No. 15693-AM, statistical annex, table 2',
+			url: 'https://documents.worldbank.org/curated/en/954471468768598640'
+		}
+	},
+	'wb-khm-1999': {
+		id: 'wb-khm-1999',
+		name: 'World Bank, Cambodia: Public expenditure review, volume 2, statistical appendix, table 6, p. 109',
+		url: 'https://documents.worldbank.org/curated/en/857481468020056187',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1999',
+			title: 'Cambodia: Public expenditure review, volume 2',
+			detail: 'statistical appendix, table 6, p. 109',
+			url: 'https://documents.worldbank.org/curated/en/857481468020056187'
+		}
+	},
+	'wb-mng-1997': {
+		id: 'wb-mng-1997',
+		name: 'World Bank, Mongolia: Country economic memorandum: Policies for faster growth, annex 3, table 27, pp. 86–89',
+		url: 'https://documents.worldbank.org/curated/en/732251468758143721',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1997',
+			title: 'Mongolia: Country economic memorandum: Policies for faster growth',
+			detail: 'annex 3, table 27, pp. 86–89',
+			url: 'https://documents.worldbank.org/curated/en/732251468758143721'
+		}
+	},
+	'wb-moz-1990': {
+		id: 'wb-moz-1990',
+		name: 'World Bank, Mozambique: Restoring rural production and trade, volume 2: Statistical appendices, table 4.c, p. 25',
+		url: 'https://documents.worldbank.org/curated/en/291761468287750919',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1990',
+			title: 'Mozambique: Restoring rural production and trade, volume 2: Statistical appendices',
+			detail: 'table 4.c, p. 25',
+			url: 'https://documents.worldbank.org/curated/en/291761468287750919'
 		}
 	},
 	'un-ama': {

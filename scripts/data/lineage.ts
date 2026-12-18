@@ -1321,7 +1321,19 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The adjusted kwanza became the unit of account when the law was published; old notes circulated while they were exchanged.'
 	}),
-	link('BGO', 'BGM', '1952-05-12', 100, 'B', WIKI('Bulgarian lev')),
+	// R-020: the prices' ratio, as for X-PLB → PLZ (the user's decision, 2026-12-17). Table 1, p. 249 (read
+	// from the page image), converts prices, wages and rents at 4 new leva to 100 old.
+	link('BGO', 'BGM', '1952-05-12', 25, 'C', {
+		...OFFICIAL(
+			'BGO → BGM',
+			book('csii-2023', 241, [
+				'were converted at 25:1',
+				'For individuals’ cash, the ratio of 100:1 was used'
+			]),
+			241
+		),
+		note: 'Prices, wages and rents were converted at 25 old leva to 1 new (used here, so prices run on); people’s cash was exchanged at 100 to 1, and savings at 25 to 100'
+	}),
 	link('BGM', 'BGL', '1962-01-01', 10, 'B', WIKI('Bulgarian lev')),
 	link('BOL', 'BOP', '1963-01-01', 1000, 'B', WIKI('Bolivian peso')),
 	link('BOP', 'BOB', '1987-01-01', 1_000_000, 'B', WIKI('Bolivian boliviano')),

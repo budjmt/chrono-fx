@@ -1,0 +1,146 @@
+economy,year,period,all_items,food,base,source,locator,read_from,note
+HU,1914,Dec 31,132.66,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1915,Dec 31,189.59,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1916,Dec 31,270.82,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1917,Dec 31,445.93,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1918,Dec 31,678.51,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1919,Dec 31,2116.54,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1920,Dec 31,4279.87,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1921,Dec 31,5823.57,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1922,Dec 31,27982.73,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added
+HU,1923,Dec 31,574100,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added; printed in thousands
+HU,1924,Dec 31,2082100,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase; 100 added; printed in thousands
+HU,1924,June 30,1895100,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase in thousands; 100 added
+HU,1925,June 30,2018100,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase in thousands; 100 added
+HU,1926,June 26,1858100,,July 1914=100,nicb-1927,"table 43, p. 207",image,printed as per cent of increase in thousands; 100 added
+HU,1924,month-end 12,17103,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 01,16784,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 02,16556,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 03,16134,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 04,15823,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 05,16440,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 06,16165,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 07,16126,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 08,15354,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 09,15253,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 10,14330,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 11,14274,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1925,month-end 12,14743,,1913=1,nicb-1927,"table 42, p. 205",image,"Central Statistical Office, housing included"
+HU,1922,"change in month 01, %",3.15,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 02, %",10.45,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 03, %",10.96,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 04, %",13.12,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 05, %",2.94,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 06, %",18.52,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 07, %",4.54,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 08, %",69.31,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 09, %",23.91,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 10, %",20.1,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 11, %",-0.28,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1922,"change in month 12, %",6.08,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 01, %",13.04,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 02, %",13.42,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 03, %",33.64,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 04, %",28.41,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 05, %",19.16,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 06, %",52.3,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 07, %",93.95,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 08, %",49.26,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 09, %",17.86,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 10, %",10.71,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 11, %",7.1,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1923,"change in month 12, %",11.93,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 01, %",20.99,,previous month,botos,"table 6, p. 118",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 02, %",60.43,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 03, %",33.75,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 04, %",5.76,,previous month,botos,"table 7, p. 124",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 05, %",11.7,,previous month,botos,"table 8, p. 128",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 06, %",10.56,,previous month,botos,"table 8, p. 128",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 07, %",2.26,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 08, %",0.55,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 09, %",0.014,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 10, %",2.08,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 11, %",3.32,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+HU,1924,"change in month 12, %",1.38,,previous month,botos,"table 9, p. 132",image,Gál's index (Szakszervezeti Értesítő)
+BG,1929,year,172,170,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1930,year,157,139,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1931,year,138,109,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1932,year,126,100,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1933,year,117,95,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1934,year,110,95,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1935,year,102,93,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1936,year,98,94,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1937,year,100,100,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1938,year,103,108,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1939,year,106,110,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1940,year,118,124,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1941,year,143,156,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1942,year,189,219,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1943,year,240,294,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1944,year,359,464,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1945,year,540,703,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1946,year,607,798,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1947,year,675,908,1937=100,un-syb-1948,"table 138, p. 367",image,new index (1939=100) spliced to the old one at 1938/39
+BG,1952,year,108,104,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1953,year,100,100,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1954,year,89,88,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1955,year,84,84,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1956,year,77,79,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1957,year,77,80,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1958,year,77,80,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1959,year,76,80,1953=100,un-syb-1961,"table 162, p. 480",image,"same figures in the 1959 edition, table 165, p. 440; 1952-58 there. No footnote on coverage"
+BG,1942,year,119.9,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 2 points
+BG,1943,year,155.1,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 2 points
+BG,1944,year,226.5,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 2 points
+BG,1945,year,356.3,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1946,year,380.1,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1948,year,463.3,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1950,year,592.4,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1951,year,686.0,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1953,year,681.5,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1955,year,577.6,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1958,year,534.5,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1960,year,525.6,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1962,year,543.4,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1963,year,556.8,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1965,year,556.8,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1968,year,556.8,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1970,year,574.6,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1972,year,574.6,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1973,year,574.6,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1975,year,579.1,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1977,year,586.5,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1978,year,592.4,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1980,year,706.8,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1982,year,712.7,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1985,year,739.4,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+BG,1987,year,766.1,,1924=100,csii-2023,"figure 2, p. 248",digitised,derived: read off the chart; plus or minus 1 pixel = 9 points
+RO,1933,year,84,82,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1934,year,81,78,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1935,year,87,86,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1936,year,93,95,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1937,year,100,100,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1938,year,105,107,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1939,year,112,115,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1940,year,152,164,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1941,year,218,272,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1942,year,321,416,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1943,year,434,578,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1944,year,651,875,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1945,year,3852,6418,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1946,year,23700,41729,1937=100,un-syb-1948,"table 138, p. 369",image,Bucharest
+RO,1947,part year,303568,559803,1937=100,un-syb-1948,"table 138, p. 369",image,"Bucharest; ""Based on fewer than 12 months"""
+PL,1929,year,161,180,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1936,year,94,89,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1937,year,100,100,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1945,part year,7597,10946,1937=100,un-syb-1948,"table 138, p. 368",image,"Warsaw; ""Based on fewer than 12 months"""
+PL,1946,year,9108,12667,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1947,year,12134,15864,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1948,year,12849,16584,1937=100,un-syb-1948,"table 138, p. 368",image,Warsaw
+PL,1936,year,94,,1937=100,un-syb-1951,"table 155, p. 429",image,Warsaw
+PL,1937,year,100,,1937=100,un-syb-1951,"table 155, p. 429",image,Warsaw
+PL,1938,year,98,,1937=100,un-syb-1951,"table 155, p. 429",image,Warsaw
+PL,1939,part year,97,,1937=100,un-syb-1951,"table 155, p. 429",image,Warsaw; fewer than 12 months
+PL,1939,July 1939,100,100,July 1939=100,pts-gg,p. 141,image,"Kraków, cost of living"
+PL,1943,Jan 1943,4060,5250,July 1939=100,pts-gg,p. 141,image,"Kraków, cost of living"
+PL,1944,Oct 1944,9060,11800,July 1939=100,pts-gg,p. 141,image,"Kraków, cost of living"

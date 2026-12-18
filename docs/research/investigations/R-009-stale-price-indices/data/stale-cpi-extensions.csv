@@ -1,0 +1,44 @@
+economy,name,shipped_last_year,shipped_last_value,shipped_tier_to_today,year,source_value,source_base,change_on_year_before_pct,joined_value_2010_100,proposed_tier,check_source,check_change_pct,source,licence
+CW,Curaçao,2019,115.533,D (stale),2020,109.2367,2015 = 100,2.19,118.064,A,CBS Curaçao,2.24,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+CW,Curaçao,2019,115.533,D (stale),2021,113.2945,2015 = 100,3.71,122.450,A,CBS Curaçao,3.81,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+CW,Curaçao,2019,115.533,D (stale),2022,121.6833,2015 = 100,7.40,131.516,A,CBS Curaçao,7.33,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+CW,Curaçao,2019,115.533,D (stale),2023,125.9780,2015 = 100,3.53,136.158,A,CBS Curaçao,3.52,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+CW,Curaçao,2019,115.533,D (stale),2024,129.3088,2015 = 100,2.64,139.758,A,CBS Curaçao,2.60,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+CW,Curaçao,2019,115.533,D (stale),2025,131.8950,2015 = 100,2.00,142.553,A,CBS Curaçao,2.05,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2017,101.1045,2015 = 100,1.95,104.950,A,ESO Cayman Islands,2.02,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2018,104.4522,2015 = 100,3.31,108.425,A,ESO Cayman Islands,3.07,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2019,110.3770,2015 = 100,5.67,114.576,A,ESO Cayman Islands,5.95,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2020,111.5087,2015 = 100,1.03,115.750,A,ESO Cayman Islands,1.00,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2021,115.2180,2015 = 100,3.33,119.601,A,ESO Cayman Islands,3.32,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2022,126.1277,2015 = 100,9.47,130.925,A,ESO Cayman Islands,9.46,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2023,130.9690,2015 = 100,3.84,135.951,A,ESO Cayman Islands,3.89,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2024,134.3162,2015 = 100,2.56,139.425,A,ESO Cayman Islands,2.44,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+KY,Cayman Islands,2016,102.942,D (stale),2025,136.6583,2015 = 100,1.74,141.856,B,ESO Cayman Islands,1.34,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20; mean of March, June, September, December",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2017,101.9577,2015 = 100,1.37,108.426,A,ISEE,1.38,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2018,103.3286,2015 = 100,1.34,109.884,A,ISEE,1.33,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2019,103.5870,2015 = 100,0.25,110.158,A,ISEE,0.25,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2020,103.0307,2015 = 100,-0.54,109.567,A,ISEE,-0.52,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2021,103.6890,2015 = 100,0.64,110.267,A,ISEE,0.62,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2022,107.5131,2015 = 100,3.69,114.334,A,ISEE,3.69,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2023,109.3626,2015 = 100,1.72,116.300,A,ISEE,1.73,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2024,110.4283,2015 = 100,0.97,117.434,A,ISEE,0.97,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+NC,New Caledonia,2016,106.960,D (stale),2025,111.5552,2015 = 100,1.02,118.632,A,ISEE,1.02,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2020,135.0981,2015 = 100,3.79,174.553,A,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2021,143.5211,2015 = 100,6.23,185.436,A,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2022,178.5829,2015 = 100,24.43,230.737,B,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2023,228.5574,2015 = 100,27.98,295.307,B,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2024,294.1676,2015 = 100,28.71,380.078,C,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+MM,Myanmar (Burma),2019,168.183,D (stale),2025,356.5501,2015 = 100,21.21,460.679,C,,,"FAOSTAT, Consumer Price Indices (CP), General, 2015 = 100; release of 2026-10-20",CC BY 4.0
+SY,Syria,2019,614.947,D (stale),2020,1919.6700,2010 = 100,114.21,1317.282,D,FAOSTAT,114.21,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+SY,Syria,2019,614.947,D (stale),2021,4201.1300,2010 = 100,118.85,2882.825,D,FAOSTAT,,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+SY,Syria,2019,614.947,D (stale),2022,6876.5400,2010 = 100,63.68,4718.697,C,FAOSTAT,,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+SY,Syria,2019,614.947,D (stale),2023,15811.5600,2010 = 100,129.93,10849.928,D,FAOSTAT,116.28,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+SY,Syria,2019,614.947,D (stale),2024,32879.2300,2010 = 100,107.94,22561.801,D,FAOSTAT,71.56,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+SY,Syria,2019,614.947,D (stale),2025,24138.6400,2010 = 100,-26.58,16563.989,C,FAOSTAT,12.91,"Syrian Planning and Statistics Commission, inflation study 2010-2025 (2026), table 3",All rights reserved; figures cited
+ER,Eritrea,2019,250.622,D (stale),2020,105.6000,2019 = 100,5.60,264.657,C,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+ER,Eritrea,2019,250.622,D (stale),2021,112.5696,2019 = 100,6.60,282.124,C,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+ER,Eritrea,2019,250.622,D (stale),2022,120.8998,2019 = 100,7.40,303.001,D,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+ER,Eritrea,2019,250.622,D (stale),2023,128.6373,2019 = 100,6.40,322.393,D,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+ER,Eritrea,2019,250.622,D (stale),2024,133.9115,2019 = 100,4.10,335.612,D,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+ER,Eritrea,2019,250.622,D (stale),2025,139.1340,2019 = 100,3.90,348.700,D,,,"World Bank, Macro Poverty Outlook (Oct 2022 to Oct 2026 editions), annual rates chained",Non-commercial reproduction with attribution
+YE,Yemen,2014,157.583,D (stale),,,,,,,,,"No open series after 2014 that can be joined, apart from the IMF WEO (R-022); see yemen-evidence.csv",

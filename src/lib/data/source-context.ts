@@ -1621,7 +1621,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'A',
 		context:
-			'China’s consumer prices 1950–1977: the National Bureau of Statistics’ national index, 1950 = 100, joined to BIS’s from 1978, with which it agrees year by year. Official figures, of prices the state set, so for these years they say what the state charged more than what goods fetched. Nothing links 1950 to China’s prices before 1942.'
+			'China’s consumer prices 1950–1977: the National Bureau of Statistics’ national index, 1950 = 100, joined to BIS’s from 1978, with which it agrees year by year. Official figures, of prices the state set, so for these years they say what the state charged more than what goods fetched. The years before 1950 are joined by an estimate.'
 	},
 	'dgbas-cpi': {
 		group: 'prices',
@@ -1785,6 +1785,40 @@ export const CONTEXT: Record<
 		context:
 			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960.'
 	},
+	'un-syb-1948': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Consumer prices in Bulgaria 1942–1947 and Bucharest 1941–1947, from the first UN yearbook, joined to the years before. Official prices, at a time of shortage and black markets.'
+	},
+	'un-syb-1951': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Warsaw’s cost of living in 1939, for part of the year, joined to 1938.'
+	},
+	'faostat-cp': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Consumer prices for Curaçao, the Cayman Islands, New Caledonia and Burma in the latest years, from the official indices FAO collects. It estimates Burma’s months from August 2022.'
+	},
+	'wb-mpo-er': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Eritrea’s inflation from 2020, as the World Bank’s staff estimate it for Asmara.'
+	},
+	'sy-psc-2026': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Syria’s official consumer price index for 2020–2025, from a study its statistics commission published in 2026.'
+	},
+	'china-handbook-1950': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'China’s retail prices 1937–1947 and by month to June 1948: the Nationalist government’s index for the cities it could survey, not the occupied ones. From July 1948 to May 1949 the months follow wholesale prices in Shanghai, from its Institute of Economics’ compilation of 1958. Joined to 1950 by the prices of 22 goods in Shanghai, so a result across 1949 is rough.'
+	},
 	'un-syb-1961': {
 		group: 'prices',
 		tier: 'B',
@@ -1809,6 +1843,30 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'Bosnian retail prices for 1992–94, from the yearly changes the statistical office in Sarajevo gave the IMF, chained to the IMF World Economic Outlook at 1995. They cover the government-held area in wartime, so they show orders of magnitude only.'
+	},
+	'wb-arm-1996': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Armenia’s monthly consumer prices, 1992–96, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
+	},
+	'wb-khm-1999': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Cambodia’s consumer prices by quarter, 1990–95, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
+	},
+	'wb-mng-1997': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Mongolia’s consumer price index by month, 1991–96, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
+	},
+	'wb-moz-1990': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Mozambique’s consumer price index, 1980–89, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
 	},
 	'imf-cr-96-44': {
 		group: 'prices',

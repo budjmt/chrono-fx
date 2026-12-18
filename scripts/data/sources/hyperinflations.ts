@@ -13,6 +13,7 @@ import {
 	CN_MC_MONTHLY_PRICES,
 	CN_NC_MONTHLY_PRICES
 } from './china-occupation.js';
+import { CN_MONTHLY_PRICES } from './china-inflation.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -312,6 +313,12 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1942, 1945],
 		prices: MY_OCC_MONTHLY_PRICES,
 		rates: MY_OCC_MONTHLY_RATES
+	},
+	{
+		// R-078. 1948 and 1949 have months but no yearly figure, which would mostly show their last weeks.
+		economy: 'CN',
+		years: [1947, 1949],
+		prices: CN_MONTHLY_PRICES
 	},
 	{
 		// The Bank of Japan's Table 56 (1947) and Wong (2025), Table 6: Beijing's and Shanghai's

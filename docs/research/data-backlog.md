@@ -128,8 +128,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **More prices from the IMF World Economic Outlook (done 2026-12-03).** It is the only index for Taiwan,
   Turkmenistan, Eritrea and Somalia, and carries about 30 others back or forward where the two moved within 5% of each
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
-  as they can be staff estimates. **Left out** because the two disagree: Armenia, Kazakhstan, Laos, Mongolia,
-  Mozambique, Cambodia, São Tomé, South Sudan and Yemen. **Still no prices:** Cuba, North Korea, East Germany,
+  as they can be staff estimates. Armenia, Kazakhstan, Laos, Mongolia, Mozambique, Cambodia and São Tomé,
+  left out because the two disagreed, were settled 2026-12-17 (R-022): five had a wrong year in the app’s own index. South Sudan and
+  Yemen stay out. **Still no prices:** Cuba, North Korea, East Germany,
   South Yemen, Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
   R-021. The Falklands 1973–88 and 1990–2002 and Saint Helena 1981–2008 from the ILO yearbooks, done 2026-12-10,
   R-021; later years need the governments' permission.)
@@ -219,7 +220,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   midpoint from Rate Sudan at C, ahead of the official rate (spec §6.5).
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
-  converts first. **To fix:** newer figures from each statistics office.
+  converts first. **Done 2026-12-17 (R-009)** for all but Yemen, where nothing
+  found can be joined: they now run to 2025.
 - **Clio Infra's units (checked 2026-12-03).** Every country in the Federal Reserve's 1943 table was compared
   with ours, which turned up Belgium 1927–40 (in belgas of 5 francs), Bulgaria 1919–39 (a tenth) and Egypt 1920–41
   (piastres). Fixed rates turned up Venezuela and El Salvador 1920–34 (per pound) and Guatemala 1925–35 (wrong).
@@ -259,13 +261,14 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
      - China 1950–62: _China Compendium of Statistics 1949–2008_, consumer prices (the online yearbook starts in 1978). For 1937–57,
        "Prices in Communist China" (_Journal of Asian Studies_) has Shanghai's cost of living on both sides of 1949. **Done
        (2026-12-13):** the Compendium's consumer prices cover 1950–77, joined to BIS at 1978. "Prices in Communist China"
-       turned out to have only Shanghai wholesale prices for 1949–57; for 1942–49, Chou's _The Chinese Inflation,
-       1937–1949_ (1963) is the lead.
+       turned out to have only Shanghai wholesale prices for 1949–57; 1937–47 and the join to 1950 are done
+       (2026-12-17, R-078).
      - Greece 1941–44: Agapitidis, "The inflation of the cost of living and wages in Greece during the German occupation"
        (_International Labour Review_, 1945). It would join 1833–1941 to today.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
-       **No file found:** Hungary 1914–24, Romania 1941–70, Bulgaria 1941–80, Poland 1938–45, Italy 1895–1902, Czechoslovakia's rate 1945–46.
+       **No file found:** Romania 1948–69, Poland 1940–44, and Bulgaria 1948–79 (a chart only for 1948–51 and 1960–79). Romania 1941–47, Bulgaria
+       1942–47 and Poland 1939 were filled 2026-12-17 (R-020), which also has averages for Hungary 1914–24 awaiting a decision.
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
      (a silver currency until then; its rates match silver within about 3%, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across

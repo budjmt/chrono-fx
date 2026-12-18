@@ -1592,6 +1592,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-020: Bulgaria's reform of 1952. Open to read; no licence stated. Quoted only.
+	'csii-2023': {
+		citation:
+			'Simeonova-Ganeva, R., Ivanov, M. and Ganev, K. (2023). Currency reforms and inflation in communist and post-communist Bulgaria. Proceedings of the Centre for Economic History Research 8, 236–251',
+		url: 'https://csii.bg/series/2023-8/pdf/21-Ganeva-Ivanov-Ganev-236-251.pdf',
+		file: '.cache/books/csii-2023.pdf',
+		offset: -235
+	},
 	// R-104: the Philippine peso's gold value under the "fiduciary standard" of 1877–1898. Public domain
 	// (1916). Google's scan has no text layer; the page cited is read by OCR. Printed pages; the scan lacks
 	// pp. 248–249, so the offset (15) holds only from p. 250 to about p. 260.

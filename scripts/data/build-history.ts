@@ -184,6 +184,8 @@ import { israelFormalFx } from './sources/israel.js';
 import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
+import { CN_RETAIL, CN_RETAIL_NOTE } from './sources/china-inflation.js';
+import { CPI_TAILS } from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
@@ -284,11 +286,20 @@ const SHORT: Record<string, string> = {
 	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
 	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
+	'un-syb-1948': 'the UN Statistical Yearbook 1948',
+	'faostat-cp': 'FAOSTAT',
+	'sy-psc-2026': 'Syria’s statistics commission',
+	'wb-mpo-er': 'the World Bank’s Macro Poverty Outlook',
+	'china-handbook-1950': 'the China Handbook 1950',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
 	'lon-syb-1942-44': 'the League of Nations Statistical Year-Book 1942/44',
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
 	'imf-cr-96-104': 'the IMF report on Bosnia (1996)',
+	'wb-arm-1996': 'Armenia’s statistics office',
+	'wb-khm-1999': 'the National Bank of Cambodia',
+	'wb-mng-1997': 'Mongolia’s State Statistical Office',
+	'wb-moz-1990': 'the Government of Mozambique',
 	'eurostat-hicp': 'Eurostat',
 	'ea-synthetic': 'the synthetic index'
 };
@@ -2349,6 +2360,27 @@ async function main() {
 			for (const [y, value] of weoE)
 				base.set(y, { value, source: 'imf-weo', tier: 'B', note: WEO_ONLY });
 		} else if (weoE) extendWithWeo(e, base, weoE);
+		// Indices that stop early, carried on from another source, ahead of the WEO (R-009).
+		const tail = CPI_TAILS[e];
+		if (tail) {
+			const at = Math.min(...Object.keys(tail.values).map(Number));
+			const from = base.get(at)!;
+			for (const [k, v] of Object.entries(tail.values)) {
+				const y = Number(k);
+				if (y > at)
+					base.set(y, {
+						value: (v * from.value) / tail.values[at]!,
+						source: tail.source,
+						tier: tail.tier(y),
+						note: [
+							`${SHORT[from.source] ?? from.source}’s index stops in ${at}; carried on with ${SHORT[tail.source]}’s, chained at ${at}.`,
+							tail.note(y)
+						]
+							.filter(Boolean)
+							.join(' ')
+					});
+			}
+		}
 		// Taiwan before that index: what households' purchases cost, from the national accounts.
 		if (e === 'TW') {
 			const at = Math.min(...base.keys());
@@ -2464,7 +2496,8 @@ async function main() {
 		}
 		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
 		// China 1950–77: the official consumer price index, joined to BIS at 1978 (R-019). Clio's
-		// figures for 1962–77 are replaced; 1942–49 stays blank, so 1950 starts a run of its own.
+		// figures for 1962–77 are replaced; 1937–47 is the national retail
+		// index (R-078), joined to 1950 by CPI_JOINS; 1948 and 1949 have months only.
 		if (e === 'CN') {
 			const join = base.get(CC_JOIN)!.value / CC_CPI[CC_JOIN]!;
 			for (const [y, index] of Object.entries(CC_CPI))
@@ -2475,6 +2508,13 @@ async function main() {
 						tier: 'A',
 						note: CC_NOTE
 					});
+			for (const [y, value] of Object.entries(CN_RETAIL))
+				base.set(Number(y), {
+					value,
+					source: 'china-handbook-1950',
+					tier: 'C',
+					note: CN_RETAIL_NOTE
+				});
 		}
 		repairCpi(e, base);
 		doubtCpi(e, base);
@@ -2559,6 +2599,14 @@ async function main() {
 			(a, b) => b.years[0] - a.years[0]
 		))
 			splits.push(...addPriceRun(base, clio, run));
+		// Warsaw in 1939, on the index of 1938 (R-020).
+		if (e === 'PL')
+			base.set(1939, {
+				value: (base.get(1938)!.value * 97) / 98,
+				source: 'un-syb-1951',
+				tier: 'C',
+				note: 'Warsaw, part of the year, chained at 1938. Source: the UN Statistical Yearbook 1951, table 155, p. 429.'
+			});
 		if (splits.length)
 			curatedBreaks.set(
 				e,
