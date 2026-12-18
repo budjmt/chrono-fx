@@ -3273,6 +3273,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     Protectorate, printed in Morocco, would settle it; its copies online need a login or refuse automated requests.
   - X-UAO: _Волинь_ (Rivne) cost 1 karbovanets in 1942, says Kyiv's Institute of Journalism; no scan was found.
 
+  A fourteenth pass, 2026-12-18 (3 signs): X-REF `fr.`, from a book on the island's produce, printed in Paris but
+  written as from the island ("nos forêts", "vaut ici"); X-ERT `talleri` and X-SOR `rupie`, both from decrees of Italy, which issued the coins and notes.
+  - X-AOG: the _Diário de Lisboa_ of 3 September 1947 quotes sugar advertisements from the colony's papers, "2,30
+    angolares cada quilo" (`cc_dl_05781.045.11262`, leaf 10). It is a Lisbon paper; one from Luanda is wanted.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

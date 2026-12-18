@@ -10217,6 +10217,33 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'در دارالسلطنه کابل ۸ روپیه کابلی'
 		)
 	},
+	'X-ERT': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Royal decree of 10 August 1890 creating the coins of Eritrea, art. 5 (Gazzetta Ufficiale del Regno d’Italia, 4 September 1890)',
+			'https://archive.org/details/18900904_208/page/n1',
+			'una somma maggiore di dieci talleri eritrei o lire cinquanta'
+		)
+	},
+	'X-SOR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Italian Treasury decree of 2 June 1921 on the Bank of Italy’s notes for Somalia, art. 1 (Bollettino Ufficiale del Ministero delle Colonie, 1921)',
+			'https://archive.org/details/bc-1921-39',
+			'per un importo complessivo di un milione di rupie'
+		)
+	},
+	'X-REF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Imhaus, Île de la Réunion: notice sur les principales productions de cette île (Paris, 1862), p. 18, a carpenter’s daily wage',
+			'https://archive.org/details/noticesurlespri00imhagoog/page/n26',
+			'se payant à la Réunion 2 fr. 50 ou 3 francs'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -12226,6 +12253,30 @@ export const CITED_SYMBOLS: Record<
 			'Ново време (Belgrade), 16 January 1943, the budget of Niš, reprinted in Ниш у листу „Ново време“ 1941–1944 (Niš archive), p. 282',
 			'https://www.arhivnis.rs/Izdavacka%20delatnost/Monografske%20publikacije/Novo%20Vreme/Nis%20u%20listu%20Novo%20vreme%201941-1944.pdf',
 			'Буџетски расходи износе 60.014,902 дин.'
+		)
+	},
+	'X-ERT': {
+		symbol: 'talleri',
+		cite: read(
+			'Royal decree of 10 August 1890 creating the coins of Eritrea, art. 5 (Gazzetta Ufficiale del Regno d’Italia, 4 September 1890)',
+			'https://archive.org/details/18900904_208/page/n1',
+			'una somma maggiore di dieci talleri eritrei o lire cinquanta'
+		)
+	},
+	'X-SOR': {
+		symbol: 'rupie',
+		cite: read(
+			'Italian Treasury decree of 2 June 1921 on the Bank of Italy’s notes for Somalia, art. 1 (Bollettino Ufficiale del Ministero delle Colonie, 1921)',
+			'https://archive.org/details/bc-1921-39',
+			'per un importo complessivo di un milione di rupie'
+		)
+	},
+	'X-REF': {
+		symbol: 'fr.',
+		cite: read(
+			'Imhaus, Île de la Réunion: notice sur les principales productions de cette île (Paris, 1862), p. 18, a carpenter’s daily wage',
+			'https://archive.org/details/noticesurlespri00imhagoog/page/n26',
+			'se payant à la Réunion 2 fr. 50 ou 3 francs'
 		)
 	},
 	'X-MUD': {
