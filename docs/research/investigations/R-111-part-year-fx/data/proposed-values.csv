@@ -1,0 +1,11 @@
+currency,year,app,app_tier,months_behind_app,right,proposed_tier,app_over_right,source
+VNN,1985,186.042,B,Aug-Dec (both dongs),12.06,C,15.43,"IMF, Exchange Arrangements 1986, PDF pp. 26 and 553: the old dong's official rate until 14 September"
+VND,1985,18.6042,A,Aug-Dec (both dongs),15,C,1.240,"The same: the new dong's official rate from 15 September, still in force on 31 December (PDF p. 552)"
+UAK,1992,631,D,Dec,241.1,D,2.617,"UN, National Accounts Main Aggregates, IMF based exchange rate (0.002411 hryvnia x 100,000)"
+MNT,1990,5.59412,A,Jul-Dec,4.31,C,1.298,"UN, the same; the app already uses it for 1986-1989"
+RUR,1992,284.27,D,Jun-Dec,222.1,D,1.280,"UN, the same (0.2221 x 1,000)"
+SUR,1992,284.27,D,Jun-Dec,222.1,D,1.280,"UN, the same"
+IQD,2003,2133.78,A,Jan-Jun and Oct-Dec,1936,B,1.102,"Central Bank of Iraq, Annual Bulletin 2003, table 18, PDF p. 35 (market rate)"
+MDL,1994,4.16097,D,May-Dec,3.9633,D,1.050,"UN, as above"
+STD,1991,193.759,A,all but Nov,201.82,B,0.960,"UN, as above (0.20182 x 1,000)"
+TWD,1983,39.285,A,Oct-Dec,40.06,B,0.981,"Penn World Table 11.0, xr; the app already uses it to 1982"
