@@ -9415,6 +9415,24 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'confessam que a referida divida de 24:000$000 réis se achava na quantia de 22:625$676 réis'
 		)
 	},
+	'X-SED': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Carl Linnaeus, Öländska och Gothländska resa (Stockholm and Uppsala, G. Kiesewetter, 1745), p. 134, the fine for cutting oak branches',
+			'https://archive.org/details/olandskaochgothl1745linn/page/n157',
+			'Ekarna får man intet hugga grenar af wid 2 Dalr. S:mt. plikt, efter lag'
+		)
+	},
+	'X-DEH': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, part 3, new edition by J. G. Wördemann (Hamburg, 1784), p. 125, the Hamburg costs of a shipment',
+			'https://archive.org/details/10227419bsb/page/n132',
+			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10824,6 +10842,24 @@ export const CITED_SYMBOLS: Record<
 			'confessam que a referida divida de 24:000$000 réis se achava na quantia de 22:625$676 réis'
 		),
 		note: 'About the bank’s loans on the island, from their deeds; printed in Lisbon.'
+	},
+	'X-SED': {
+		symbol: 'Dalr.',
+		cite: read(
+			'Carl Linnaeus, Öländska och Gothländska resa (Stockholm and Uppsala, G. Kiesewetter, 1745), p. 134, the fine for cutting oak branches',
+			'https://archive.org/details/olandskaochgothl1745linn/page/n157',
+			'Ekarna får man intet hugga grenar af wid 2 Dalr. S:mt. plikt, efter lag'
+		),
+		note: '“S:mt” is silver money; copper money is “K:mt” (p. 141).'
+	},
+	'X-DEH': {
+		symbol: 'Mrk. B.',
+		cite: read(
+			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, part 3, new edition by J. G. Wördemann (Hamburg, 1784), p. 125, the Hamburg costs of a shipment',
+			'https://archive.org/details/10227419bsb/page/n132',
+			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
+		),
+		note: '“B.” for banco, against “C.” for courant.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
