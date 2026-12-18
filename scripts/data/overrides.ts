@@ -3575,6 +3575,11 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	'X-AOM': {
+		file: 'Portuguese Angola, 1 makuta 1814.jpg',
+		shape: 'coin',
+		alt: 'Copper makuta of Portuguese Angola, 1814'
+	},
 	ATS: { file: '1959-Austria-1-schilling-d.jpg', shape: 'coin', alt: '1 schilling coin, 1959' },
 	BEF: {
 		file: 'Belgium 1835 40 Francs.jpg',
@@ -8124,6 +8129,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Terre neuve, colonie anglaise, Victoria, 1 cent, 1865 - btv1b11337459p (2 of 2).jpg',
 			shape: 'coin',
 			alt: '1 cent of Newfoundland, 1865 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'NFLD 2 dollar bill.jpg',
+			shape: 'note',
+			alt: '2 dollars note of the Union Bank of Newfoundland, 1 May 1882'
 		}
 	],
 	'X-BCF': [
@@ -8131,6 +8141,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Belgian Congo 5 francs, 1947 (ANS 1950.122.509)',
 			shape: 'coin',
 			alt: 'Brass 5 francs of the Belgian Congo with an elephant, 1947 (American Numismatic Society)'
+		},
+		{
+			file: 'Pièce Congo 1887.jpg',
+			shape: 'object',
+			alt: 'Copper 5 centimes of the Congo Free State, 1887 (both sides)'
 		}
 	],
 	'X-PYP': [
