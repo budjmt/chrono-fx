@@ -76,6 +76,113 @@ const LATER_LEEWARDS = en(
 
 export const HISTORIES: History[] = [
 	{
+		// R-079 (2026-12-17): the colonial moneys R-097 added, from Chalmers.
+		id: 'X-GHA',
+		excerpts: [
+			en(
+				book('chalmers-1893', 212, [
+					'there was in practice a marked difference, arising out of the prevalence of uncoined gold in the latter Colony and its customary use as money by weight.',
+					'the ounce being subdivided into sixteen "ackies"'
+				])
+			),
+			en(
+				book(
+					'chalmers-1893',
+					213,
+					'Prior to 1846 the Dutch Government had been in the habit of paying all salaries, &c., in goods ; but in 1846, as the result of complaints, it was decided to make such payments in gold dust, the accepted medium of circulation.'
+				)
+			),
+			en(
+				book(
+					'chalmers-1893',
+					215,
+					'with the knowledge that a practice was growing up of adulterating trade gold-dust, the Colonial Government proceeded to purge their currency by passing on 12th April 1889'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ZAR',
+		excerpts: [
+			en(
+				book(
+					'chalmers-1893',
+					230,
+					'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first paper-money in the colony. The denomination adopted was not the ducatoon, which was the standard coin, but the "rix-dollar," a money of account, equal to 8 skillings or 48 stivers'
+				)
+			),
+			en(
+				book(
+					'chalmers-1893',
+					234,
+					'By the beginning of 1825 the total amount of paper afloat was Rds. 3,096,204 in notes of from 1 to 500 rix-dollars'
+				)
+			),
+			en(
+				book('chalmers-1893', 235, [
+					'A new era had now begun for the paper rix-dollar. It had received a sterling rating at which it was readily exchangeable into sterling bills',
+					'would not be paid or exchanged after 31st March 1841.'
+				])
+			),
+			en(
+				book(
+					'chalmers-1893',
+					236,
+					'after nearly 60 years, the currency of the Cape of Good Hope was finally purged of the paper rix-dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GYG',
+		excerpts: [
+			en(
+				book('chalmers-1893', 126, [
+					'as was the case in all Dutch Colonies, accounts were kept in guilders and stivers.',
+					'in 1798 the Portuguese johannes was the standard of value, and indeed practically the sole circulating medium.'
+				])
+			),
+			en(
+				book(
+					'chalmers-1893',
+					127,
+					'In 1806, owing to the dearth of silver money, the Court of Policy issued "goods" to the amount of 73,000 florins, ranging in denomination from 1 to 100 guilders.'
+				)
+			),
+			en(
+				book('chalmers-1893', 133, [
+					'Within the next two years the exchange rose to 18 guilders per pound',
+					'a new system of denominations, introduced under Ordinance No. 3 of 1839. Under this Ordinance the money of account was changed to dollars and cents, the currency dollar being equal to 3 guilders of the old reckoning.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-INH',
+		excerpts: [
+			en(
+				book('thurston-1890', 14, [
+					'consignments of bullion despatched to Fort St. George on the appointment of Sir George Winter as Governor in 1661 were coined into pagodas in the Fort mint, of what denomination, however, is not stated.',
+					'in 1688 a proclamation was issued forbidding the introduction into the factory of a counterfeit pagoda, fabricated at the Dutch mint of Pulicat'
+				])
+			),
+			en(
+				book(
+					'chalmers-1893',
+					337,
+					'Government ordered the pagoda to pass for either 3½ Arcot rupees or 45 fanams.'
+				)
+			),
+			en(
+				book(
+					'chalmers-1893',
+					338,
+					'it was not until 7th January 1818 that a proclamation was issued in Madras giving currency to the new standard coin, in lieu of the gold pagoda, at the rate of 350 rupees to 100 pagodas.'
+				)
+			)
+		]
+	},
+	{
 		// R-079 (2026-12-17): Kolchak's Siberian notes (R-096), from Pogrebetsky's OCR text.
 		id: 'X-RUS',
 		excerpts: [

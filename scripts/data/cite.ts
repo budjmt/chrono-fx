@@ -3359,7 +3359,15 @@ export const BOOKS = {
 			['cowriesj  were', 'cowries  were'],
 			['In  1K59  Governor', 'In  1859  Governor'],
 			['6  d.  per  "  head  "  of', '6d.  per  "head"  of'],
-			['silver  unit  {3d.);', 'silver  unit  (3d.);']
+			['silver  unit  {3d.);', 'silver  unit  (3d.);'],
+			// Read from the page images (R-079): pp. 126, 127, 213, 230, 337 and 338.
+			['coins,  in  1 798  the', 'coins,  in  1798  the'],
+			['but  the  "  rix-dollar,"  a', 'but  the  "rix-dollar,"  a'],
+			['issued  "  goods  "  to', 'issued  "goods"  to'],
+			['all  salaries,  &c,  in', 'all  salaries,  &c.,  in'],
+			['first  paper-mone}:  in', 'first  paper-money  in'],
+			['3£  Arcot  rupees  or  45  fanams', '3½  Arcot  rupees  or  45  fanams'],
+			['7th  January  ISIS', '7th  January  1818']
 		]
 	},
 	'fragner-1987': {
