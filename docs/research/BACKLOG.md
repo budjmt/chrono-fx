@@ -3823,6 +3823,20 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
 - **Use:** where the sources show one stroke, the app writes the standard `$` for that currency (or era) instead of
   drawing the cifrão; where two, a citation of the currency's own time replaces Wikipedia's.
 - **Acceptance:** S1 (an image or page per currency, with its date and where it is held), S4.
+- **Pages read, 2026-12-17** (Claude Code; each `$` counted on the page image, all held by the Internet Archive):
+  - **Two strokes**, now cited in `NOTATIONS` instead of Wikipedia (`881a0d56`): `X-PTR` 1858 (`b2234648x`), `X-BRS` 1873
+    (`ciamogiana1873set`), `PTE` 1916 (`camillianadescri00santuoft`), `X-STE` 1918 (`dli.ernet.535202`), `X-AOP` 1926
+    (`angolanotasecome00ferr`), `GWE` 1956 (`dli.ernet.448002`, the colony's own press) and `MZE` 1962
+    (`dli.ernet.535207`). The réis of Angola, Cape Verde, Mozambique and São Tomé, already cited, have two as well;
+    the scan of the page cited for `X-GWR` is too coarse to count.
+  - **One stroke:** `X-AOE` 1965 (`dli.ernet.535194`, p. 171), `TPE` 1970 (`timor-monografia`, p. 162, a list of the
+    notes and coins: "500$00 100$00 60$00 30$00") and `CVE` 1995 (the _Boletim Oficial_ of 16 February 1995, "PREÇO
+    DESTE NÚMERO — 106$00", `dec-lei-9-a-95-transformacao-estatutos-ctt-1`).
+  - **It varied with the printer's type, not by a rule:** one stroke also in Portugal in 1927, 1946, 1994 and 1997, in
+    the Guinea bulletin in 1949 and 1965, and for Mozambique in 1971.
+  - **Not used:** `dli.ernet.484993` (Lisbon, 1940) prints two strokes, but its "250$00" is a sum of 1877, in réis.
+- **Left:** whether `CVE`, `TPE` and `X-AOE` should take the standard `$`, as "Use" says, though each rests on one
+  publication (the user's decision); a page for `X-INE` (none found for 1959–61); banknotes and coins, not examined.
 
 <a id="r-082"></a>
 
