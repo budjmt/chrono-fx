@@ -150,8 +150,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | handed-off | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
-| [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | open       |             |                                              |
+| [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | handed-off | Claude Code |                                              |
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
+| [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | open       |             | R-112                                        |
 
 Next free ID: **R-114**.
 
@@ -4373,6 +4374,9 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); s
   say whether it can join a later series.
 - **Acceptance:** S1–S5.
 
+**Handed off 2026-12-18 by Claude Code:** [report and handoff](investigations/R-112-macau-prices-1939-1952/REPORT.md). Transcribed for 1939–52
+from five editions. It can't join the series from 1988, but could stand alone. Waiting on the user's decision. Not integrated.
+
 <a id="r-113"></a>
 
 ### R-113 · Lineage citations: the 218 links R-006 didn't reach
@@ -4384,3 +4388,14 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   rated B before it, such as `ALK→ALL` (R-005).
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
 - **Acceptance:** S1, S4, S5.
+
+### R-114 · Retail prices in Portugal's African colonies, 1939–53
+
+P2 · Suited to: Codex or Claude Code · Origin: [R-112](#r-112) (2026-12-18)
+
+- **Question:** The tables with Macau's index also have Praia (1914 = 100), Bissau, São Tomé, Luanda and Lourenço Marques. The app has no prices
+  before 1980 for Cape Verde, Guinea-Bissau, São Tomé, Angola or Mozambique. Transcribe the totals, and look for later indices, such as the UN's
+  and the ILO's yearbooks of 1954–79, that could carry them towards the app's series.
+- **Start from:** the editions and pages in R-112's report. The 1953 edition has the latest revisions; Lourenço Marques' 1946 and 1947 differ
+  from earlier editions, where they cover one quarter.
+- **Acceptance:** S1–S5.
