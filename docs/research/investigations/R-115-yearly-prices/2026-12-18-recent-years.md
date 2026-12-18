@@ -69,7 +69,14 @@ The file of 2026-12-16 against the cached one:
 - **Gained:** Venezuela 2017–2025 and Equatorial Guinea 2025.
 - **Revised:** Brunei 2015–18, Equatorial Guinea 2018–24, Luxembourg 1995.
 
-So a plain refresh would take away nine years of Nepal's prices. Refresh only with a plan for Nepal, and compare Venezuela with what the app has. Not done.
+**Tried in a scratch copy, and not recommended.** The cached file of 2026-11-11 stays.
+
+- Venezuela's new figures are the ones the app already has, to 0.3 points a year; only their ratings could change.
+- Luxembourg's growth for 1995 would go from 1.87% to −0.11%. Nothing read explains that.
+- Equatorial Guinea's revised 2021–23 move away from the WEO, and the build check stops on them.
+- Nepal would lose its A-rated prices for 2017–2025. The WEO's fiscal years could stand in, at C.
+
+Try again when the World Bank restores Nepal. Delete `.cache/sources/wb-FP.CPI.TOTL.json` only then: the build downloads a missing file afresh.
 
 ## The build check and the fiscal years (done, 2026-12-18)
 
@@ -82,5 +89,6 @@ So a plain refresh would take away nine years of Nepal's prices. Refresh only wi
 
 ## Still open
 
-Libya 1978–79, which the check can't see; the "Unsettled" years in `price-years-accepted.ts`; the rest of the 82 rows (gaps of 4 to 10% before 2015); and the refresh of the
-World Bank file.
+- **From 2015** (the "Unsettled" years in `scripts/data/price-years-accepted.ts`): Guinea 2015 and 2023–24, Guinea-Bissau 2017, St Lucia 2020, Mali 2018, Mozambique 2019–20, Rwanda
+  2017–24, Uganda 2015 and Zimbabwe 2022.
+- **Before 2015:** the older "Unsettled" years, Libya 1978–79, which the check can't see, and the rest of the 82 rows (gaps of 4 to 10%).

@@ -4566,7 +4566,7 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
-- **In code (Claude Code):** refresh the World Bank file, with a plan for Nepal. The fiscal years and the build check are done.
+- **In code (Claude Code):** done. The World Bank file isn't refreshed: the new one drops Nepal 2017–2025 (see the note).
 - **Second sources:** the OECD's prices can't confirm the World Bank's. Both have the same wrong figures for South Africa 2004–2008
   ([R-001](#r-001)). Check against the statistics office, and use `CPI_RATES` in `stale-cpi.ts` for official yearly rates.
 - **Acceptance:** S1–S5.
