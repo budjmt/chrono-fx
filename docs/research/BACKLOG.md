@@ -789,7 +789,7 @@ the 1974–91 and 2014–26 cells the review couldn't read) with a standard-libr
 match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2024 is 102.82 in 2025; of 1974,
 1,013.30.
 
-**Still open:** East Germany (official prices 1955–86 found 2026-12-18, see [R-020](#r-020); 1987–90 missing; Lund reconstruction and its terms), the Falklands and Saint Helena after the printed
+**Still open:** East Germany (official prices 1955–86 found 2026-12-18, see [R-020](#r-020); 1985–89 and May to December 1990 found the same day, [note](investigations/R-021-economies-without-prices/2026-12-18-east-germany-1985-90.md); the join is for the user's decision), the Falklands and Saint Helena after the printed
 yearbooks, from 2004 and 2012 (check-only until each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
 **Other sources searched 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`), for openly licensed copies

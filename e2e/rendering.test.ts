@@ -139,6 +139,8 @@ test.describe('rendering', () => {
 			const pin = page.locator('.pin').first();
 			const thumb = pin.locator('.thumb');
 			await expect(thumb).toBeVisible();
+			// The bands come with the data, which also changes the track's scale and moves the thumb.
+			await expect(pin.locator('.band').first()).toBeVisible();
 			// The native input's thumb is there for keys and screen readers, but not drawn.
 			await expect(pin.locator('.slider')).toHaveCSS('opacity', '0');
 			const t = (await thumb.boundingBox())!;
