@@ -469,7 +469,15 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-ITM': 'lir.',
 			'X-PHF': '$',
 			'X-AOM': '$',
-			'X-CVR': '$'
+			'X-CVR': '$',
+			'X-ITG': 'lir.',
+			'X-XVL': 'L.',
+			'X-XFL': 'lir.',
+			'X-FRA': 'liv.',
+			'X-GYG': 'ƒ',
+			'X-DKC': 'Rdlr.',
+			'X-VIR': 'Rd.',
+			'X-INF': 'Rs.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -516,6 +524,14 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-PHF')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-AOM')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
 		expect(index.get('X-CVR')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
+		expect(index.get('X-ITG')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-XVL')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-XFL')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-FRA')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-GYG')?.notation).toMatchObject({ position: 'before', space: false });
+		expect(index.get('X-DKC')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-VIR')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-INF')?.notation).toMatchObject({ position: 'after', space: true });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

@@ -9313,6 +9313,78 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'20$000 réis cada um como incursos na sancção da ultima parte do mesmo artigo'
 		)
 	},
+	'X-ITG': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Principj di aritmetica e commercio (Genoa, Stamperia Gesiniana, 1790), vol. 1, p. 16, a sum',
+			'https://archive.org/details/principjdiaritme01muziuoft/page/n19',
+			'Sieno da sommarsi lir. 7384. 10. 8.'
+		)
+	},
+	'X-XVL': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Memoria sopra l’uso, e gli utilissimi effetti del gesso (Venice, B. Milocco, 1780), p. 14, the rent of fields',
+			'https://archive.org/details/memoriasopraluso00giac/page/n17',
+			'affitti li Campi a L. 100. all’ anno oltre l’ Uva'
+		)
+	},
+	'X-XFL': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Pratica ed economia dell’arte di fabbricare (Florence, Jacopo Grazioli, 1789), p. 71, the prices of roof tiles',
+			'https://archive.org/details/praticaedeconomi00delr_0/page/n74',
+			'Embrici, Gronde, e Comignoli il cento . . . . lir. 13 | 10'
+		)
+	},
+	'X-FRA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Opinion de François-de-Paule Chenantais, citoyen d’Amboise (Tours, C. Billault, 1791), p. 3',
+			'https://archive.org/details/opiniondefrancoi00chen/page/n2',
+			'Les assignats de 50 liv. s’y vendent chers, en échange des gros assignats.'
+		)
+	},
+	'X-GYG': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'An ordinance for promoting the religious instruction and bettering the condition of the slaves in Berbice (New Amsterdam, Berbice, W. Schulz and Co., 1826), p. 20',
+			'https://archive.org/details/ordinanceforprom00berb/page/n19',
+			'under a penalty of ƒ500'
+		)
+	},
+	'X-DKC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'P. L. Oxholm, De danske vestindiske Öers Tilstand (Copenhagen, J. F. Schultz, 1797), p. 25, the planters’ debt to the king in Danish courant (“D. C.”)',
+			'https://archive.org/details/dedanskevestind00oxhogoog/page/n30',
+			'Giör Kongens hele Fordring imod Planterne - - D. C. Rdlr. 3,553,008 : 2 : 1'
+		)
+	},
+	'X-VIR': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'P. L. Oxholm, De danske vestindiske Öers Tilstand (Copenhagen, J. F. Schultz, 1797), p. 34, quoting a report from the islands on loans in West Indian courant (“V. C.”)',
+			'https://archive.org/details/dedanskevestind00oxhogoog/page/n39',
+			'Belöbet af de aarligen udsatte Kapitaler, til Laan for Aarene 1793, 94, 95, 96, udgiöre tilsammen - - V. C. Rd. 687,800'
+		)
+	},
+	'X-INF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Arrêts du Conseil supérieur de Pondichéry, vol. 8 (Pondichéry, Imprimerie Sandhanam, 1941), p. 5, a court order of 23 August 1815',
+			'https://archive.org/details/in.ernet.dli.2015.81089/page/n12',
+			'la somme de 48 Rs. et demie'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10631,6 +10703,70 @@ export const CITED_SYMBOLS: Record<
 			'20$000 réis cada um como incursos na sancção da ultima parte do mesmo artigo'
 		),
 		note: 'By the mayor of the island of Brava; printed in Porto.'
+	},
+	'X-ITG': {
+		symbol: 'lir.',
+		cite: read(
+			'Principj di aritmetica e commercio (Genoa, Stamperia Gesiniana, 1790), vol. 1, p. 16, a sum',
+			'https://archive.org/details/principjdiaritme01muziuoft/page/n19',
+			'Sieno da sommarsi lir. 7384. 10. 8.'
+		)
+	},
+	'X-XVL': {
+		symbol: 'L.',
+		cite: read(
+			'Memoria sopra l’uso, e gli utilissimi effetti del gesso (Venice, B. Milocco, 1780), p. 14, the rent of fields',
+			'https://archive.org/details/memoriasopraluso00giac/page/n17',
+			'affitti li Campi a L. 100. all’ anno oltre l’ Uva'
+		)
+	},
+	'X-XFL': {
+		symbol: 'lir.',
+		cite: read(
+			'Pratica ed economia dell’arte di fabbricare (Florence, Jacopo Grazioli, 1789), p. 71, the prices of roof tiles',
+			'https://archive.org/details/praticaedeconomi00delr_0/page/n74',
+			'Embrici, Gronde, e Comignoli il cento . . . . lir. 13 | 10'
+		)
+	},
+	'X-FRA': {
+		symbol: 'liv.',
+		cite: read(
+			'Opinion de François-de-Paule Chenantais, citoyen d’Amboise (Tours, C. Billault, 1791), p. 3',
+			'https://archive.org/details/opiniondefrancoi00chen/page/n2',
+			'Les assignats de 50 liv. s’y vendent chers, en échange des gros assignats.'
+		)
+	},
+	'X-GYG': {
+		symbol: 'ƒ',
+		cite: read(
+			'An ordinance for promoting the religious instruction and bettering the condition of the slaves in Berbice (New Amsterdam, Berbice, W. Schulz and Co., 1826), p. 20',
+			'https://archive.org/details/ordinanceforprom00berb/page/n19',
+			'under a penalty of ƒ500'
+		)
+	},
+	'X-DKC': {
+		symbol: 'Rdlr.',
+		cite: read(
+			'P. L. Oxholm, De danske vestindiske Öers Tilstand (Copenhagen, J. F. Schultz, 1797), p. 25, the planters’ debt to the king in Danish courant (“D. C.”)',
+			'https://archive.org/details/dedanskevestind00oxhogoog/page/n30',
+			'Giör Kongens hele Fordring imod Planterne - - D. C. Rdlr. 3,553,008 : 2 : 1'
+		)
+	},
+	'X-VIR': {
+		symbol: 'Rd.',
+		cite: read(
+			'P. L. Oxholm, De danske vestindiske Öers Tilstand (Copenhagen, J. F. Schultz, 1797), p. 34, quoting a report from the islands on loans in West Indian courant (“V. C.”)',
+			'https://archive.org/details/dedanskevestind00oxhogoog/page/n39',
+			'Belöbet af de aarligen udsatte Kapitaler, til Laan for Aarene 1793, 94, 95, 96, udgiöre tilsammen - - V. C. Rd. 687,800'
+		)
+	},
+	'X-INF': {
+		symbol: 'Rs.',
+		cite: read(
+			'Arrêts du Conseil supérieur de Pondichéry, vol. 8 (Pondichéry, Imprimerie Sandhanam, 1941), p. 5, a court order of 23 August 1815',
+			'https://archive.org/details/in.ernet.dli.2015.81089/page/n12',
+			'la somme de 48 Rs. et demie'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',
