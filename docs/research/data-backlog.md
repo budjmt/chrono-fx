@@ -313,9 +313,8 @@ Still open:
   drachma had no coins, only Bank of Greece notes, and Commons has no freely licensed one from those years
   under "Banknotes issued by the Bank of Greece" (searched 2026-11-30; the search stopped at Commons' API
   rate limit, so a second look is worthwhile).
-- **Era flags without dates:** historical currencies whose issuer's Wikidata flag statements have no
-  start/end qualifiers show no flag (e.g. Burma, Zaire, South Yemen, Serbia and Montenegro, New
-  Zealand). Adding dated P41 statements on Wikidata (with references) would fill them in.
+- **Era flags without dates:** done. Burma, Zaire, South Yemen, Serbia and Montenegro and New Zealand have dated entries in
+  `FLAG_ERAS` (R-061, closed 2026-12-18).
 - **Unions** (XOF, XAF, XCD, the British West African pound, the East African shilling) show the glyph
   badge alone; a currency board's emblem or a coin would do.
 - **Pre-modern units and commodities (2026-12-07):** done: coins for the denarius, drachma, solidus,

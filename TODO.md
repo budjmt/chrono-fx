@@ -40,7 +40,7 @@ From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 - [ ] Exchange rates for 1946–49 cover only about 26–62 currencies
 - [ ] Price indices before 1913 partly rely on Clio Infra years filled with 0% (rated C)
 - [x] A coin or banknote picture for the drachma (every drachma has one)
-- [ ] Era flags where Wikidata's flag statements carry no dates
+- [x] Era flags where Wikidata's flag statements carry no dates
 
 ## Open questions
 

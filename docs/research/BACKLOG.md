@@ -99,7 +99,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | done       | Claude Code |                                              |
 | [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
-| [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
+| [R-061](#r-061) | Dates for era flags                                                              | P3  | done       | Claude Code |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | done       | Claude Code |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
@@ -3355,6 +3355,9 @@ P3 · Suited to: Codex · Origin: [data-backlog §6](data-backlog.md#6-imagery-m
 ### R-061 · Dates for era flags
 
 P3 · Suited to: Codex · Origin: [data-backlog §6, "Era flags without dates"](data-backlog.md#6-imagery-m3); [TODO, "Data gaps"](../../TODO.md#data-gaps)
+
+**Done 2026-12-18 by Claude Code:** nothing was left to do. All five have dated era flags in `FLAG_ERAS`, each citing the flag's Wikipedia article: Burma 1948–74 and
+1974–2010, Zaire 1971–97, South Yemen 1967–90, Serbia and Montenegro 1992–2006, and New Zealand since 1902.
 
 - **Question:** Historical currencies whose issuer's Wikidata flag statements carry no dates show no flag (Burma,
   Zaire, South Yemen, Serbia and Montenegro, New Zealand). Find referenced adoption and retirement dates for each.
