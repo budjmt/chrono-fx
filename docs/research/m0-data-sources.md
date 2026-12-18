@@ -1556,6 +1556,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   1350–1374 goes from −15.2% to −2.3%; in soldi from −15.6% to 0.0% (1350–1374) and from +17.6% to −0.2%
   (1320–1336). Worse: the livre tournois in 1350–1374 (R-110). Evidence:
   [R-105](investigations/R-105-florin-1324-1374/REPORT.md).
+- **The livre tournois, 1349–1351 C, was B (2026-12-18, R-110; the user's choice):** no value changes. Wailly's
+  standards were already C for 1352–1360, when the coinage changed faster than coins could circulate; the mutations
+  began in December 1348 (three standards in 1349, two in 1350, six in 1351), and the florin's quotations depart from
+  the app from 1349 as from 1352. Checked against Spufford's 18 quotations for 1361–1374, quotation by quotation at the
+  standard in force: a median 0.6% from the app since R-105. 1348–1360 cannot be fitted by a yearly series (local
+  moneys of account). Evidence: [R-110](investigations/R-110-livre-tournois-1350-1374/REPORT.md).
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from

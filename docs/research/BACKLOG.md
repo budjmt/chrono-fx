@@ -144,7 +144,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
 | [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
 | [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | done       | Claude Code | R-077                                        |
-| [R-110](#r-110) | The livre tournois 1350–1374 against dated florin prices in France               | P3  | claimed    | Claude Code | R-105                                        |
+| [R-110](#r-110) | The livre tournois 1350–1374 against dated florin prices in France               | P3  | done       | Claude Code | R-105                                        |
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 | [R-107](#r-107) | Asian rates R-013 left: Macau 1936–49, Nepal before 1932, Cambodia 1974          | P3  | done       | Claude Code |                                              |
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
@@ -4295,6 +4295,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-105](#r-105) (2026-12-17); s
   R-105's conclusions hold. 1361–1374 fits (a median 0.6% from 18 quotations). 1348–1360 cannot be fitted by a yearly
   series: the quotations are local moneys of account and hardly follow the mutations. Proposed: no value change; the
   livre's C years for unsettled coinage to start in 1349, not 1352 (1349–1351 from B to C). Waiting on the user.
+- **Done 2026-12-18 by Claude Code** (commit `R-110: …`; the user's choice): `UNSETTLED` in
+  `scripts/data/sources/wailly.ts` starts in 1349; the livre's points for 1349–1351 are C, no value changes. Golden
+  test "rates the livre tournois C from the mutations of 1349 to 1360 (R-110)". Not done: 1375–1380, five quotations a
+  median 17% below the app, with no second source; left as a note in the report.
 
 <a id="r-107"></a>
 

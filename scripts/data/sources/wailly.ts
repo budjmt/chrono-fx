@@ -75,7 +75,7 @@ export function standards(
  * (the 1350s, the civil war, John Law's system).
  */
 const UNSETTLED: [Year, Year][] = [
-	[1352, 1360],
+	[1349, 1360],
 	[1417, 1438],
 	[1718, 1726]
 ];

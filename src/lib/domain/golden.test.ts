@@ -3982,6 +3982,14 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 		expect(run(1, 'X-XFF', 1360, 'GBP', 1360, 'itc')).toMatchObject({ tier: 'E' });
 	});
 
+	it('rates the livre tournois C from the mutations of 1349 to 1360 (R-110)', () => {
+		const tier = (y: number) => run(1, 'X-XLT', y, 'XAG', y, 'cti');
+		for (const y of [1349, 1350, 1351, 1355, 1360]) expect(tier(y)).toMatchObject({ tier: 'C' });
+		for (const y of [1348, 1361]) expect(tier(y)).toMatchObject({ tier: 'B' });
+		// Wailly's standard of December 1360, pied 24: 38.7 g of silver a livre.
+		near(amount(tier(1362)) * OZ, 38.69, 0.01);
+	});
+
 	it('puts the florin at par with the Florentine lira in 1252, and the lira at 3.8 g by 1803', () => {
 		near(amount(run(1, 'X-XFF', 1252, 'X-XFL', 1252, 'cti')), 1, 0.08);
 		near(amount(run(1, 'X-XFL', 1803, 'XAG', 1803, 'cti')) * OZ, 3.78, 0.01);

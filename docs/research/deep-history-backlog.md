@@ -489,8 +489,9 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   florin's price in English pence, gros tournois and Venetian grossi gives 11.4 (1292) to 14.4 (1309–1323), against
   Florence's 10.0–10.8. **1350–1374 replaced 2026-12-17 (R-105):** the florin's price in soldi (Zanetti, 1775) over
   the lira gives 11.17 (1352–1353), 11.34 (1355) and 10.83 (1370), against Cipolla's 9.4. Still open: 1337–1349,
-  where the florin is about 19% low in sterling (it was overvalued in England); and the livre tournois in 1350–1374
-  (R-110).
+  where the florin is about 19% low in sterling (it was overvalued in England). The livre tournois in 1350–1374
+  (R-110, 2026-12-18): no change to its values; 1361–1374 fits Spufford's quotations, and 1349–1351 are now C, as
+  1352–1360 were.
 - The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
   40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
 - `X-XFL`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the

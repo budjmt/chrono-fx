@@ -7,6 +7,8 @@ Conventions: tiers as the app's. **Derived** marks arithmetic of mine, with the 
 is used only to check. No proposed value rests on it. Its quotations are summarised here, not listed, because
 MEMDB's terms forbid reuse; `data/compare-quotations.py` lists them from the cached copy.
 
+**Integrated 2026-12-18** (the user's choice): the proposal below, as written.
+
 ## Headline findings
 
 1. **The gap that opened R-110 was mostly a flaw in R-105's check.** That script read a quotation's year with
