@@ -91,7 +91,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open       |             |                                              |
 | [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       |             |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
-| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
+| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | done       | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | done       |             |                                              |
 | [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | done       |             |                                              |
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
@@ -2935,6 +2935,12 @@ Codex checked the [Deep Research report](investigations/R-053-florin-sterling-13
 - **Question:** No open, page-checked source gives the florin's rate in sterling around 1300, which would test the
   gold:silver bridge between the florin and the pound.
 - **Acceptance:** S1, S4, S5.
+- **Done 2026-12-18 by Claude Code.** R-077 found the open, page-checked sources and the app now uses them: 30 pence in
+  1292 (Turner 1841, p. 118) and 37½ in 1314 (_Calendar of the Patent Rolls 1313–17_, p. 205), both C, with 1293–1313
+  joined through Schäfer's papal accounts. The Gallerani letter of 5 October 1305 (37⅓ pence) was not used to set them,
+  so it tests them: it stood 31.5% above the app at the handoff and stands 2.5% above now (36.4 pence, E). The firm's
+  other bills of 1305 give 27.8 and 35.6 pence (mint unverified), so it is one check, not proof. The letter stays out
+  of the data: it still rests on a thesis's transcription.
 
 ## Decision briefs
 
