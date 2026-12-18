@@ -3201,6 +3201,17 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-RSO: the _Ново време_ images at missingstories.unilib.rs are cuttings, without the masthead's price.
   - X-LVU: the National Library of Latvia's PDFs (dom.lndb.lv) were too slow to load.
 
+  A tenth pass, 2026-12-18: X-ESE `Escs.`, from the state press's prices in the _Gaceta de Madrid_ of 1867, headed
+  "Escs. Mils." (its articles write "escudos" in full); X-MQF `fr.`, from a Fort-de-France judgment of
+  1870 in a book printed at Saint-Pierre in 1883; X-PTI `reis`, a word, from a Ponta Delgada journal of 1919 that
+  converts English prices into "moeda insulana". Leads:
+  - X-PGM: the _Amtsblatt für das Schutzgebiet Deutsch-Neuguinea_ (Rabaul, 1909–14) is digitised at the National
+    Library of Australia (`nla.obj-48330386`) and the Deutsche Digitale Bibliothek. Both check for bots, so a person
+    has to open it.
+  - X-GNR: the government's archive of the _Journal officiel_ (journal-officiel.sgg.gov.gn) has nothing from 1946 to 1985.
+  - LTT: the government's resolution no. 329 of 14 May 1993 has "2680 talonų", a word; an abbreviation is wanted.
+  - X-UAO: museum-digital.de, which shows wartime Ukrainian papers, was down.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

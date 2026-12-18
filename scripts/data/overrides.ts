@@ -9945,6 +9945,24 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			['Đơn vị tính: đồng tiền miền Nam', 'kg 12đ 64đ']
 		)
 	},
+	'X-MQF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Souquet-Basiège, Le préjugé de race aux Antilles françaises (Saint-Pierre, Martinique, 1883), p. 174, a Fort-de-France judgment of 1870',
+			'https://archive.org/details/bnf-bpt6k5774170v/page/n186',
+			'liquidés à 744 fr. 35'
+		)
+	},
+	'X-PTI': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Revista Michaelense (Ponta Delgada, July 1919), p. 273, English food prices in island money',
+			'https://archive.org/details/revistamichaelen0719pont_202508/page/n66',
+			['Correspondente em moeda insulana', '1.150 reis']
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -11726,6 +11744,30 @@ export const CITED_SYMBOLS: Record<
 			'Ho Chi Minh City People’s Committee, Decision 387/QĐ-UB, 31 March 1978, retail prices',
 			'https://caselaw.vn/van-ban-phap-luat/245996-quyet-dinh-387-qd-ub-nam-1978-ve-viec-binh-on-va-dieu-chinh-gia-ban-le-mot-so-hang-tieu-dung-do-uy-ban-nhan-dan-thanh-pho-ho-chi-minh-ban-hanh',
 			['Đơn vị tính: đồng tiền miền Nam', 'kg 12đ 64đ']
+		)
+	},
+	'X-ESE': {
+		symbol: 'Escs.',
+		cite: read(
+			'Gaceta de Madrid, 30 January 1867, p. 4, prices at the Imprenta Nacional',
+			'https://www.boe.es/gazeta/dias/1867/01/30/pdfs/GMD-1867-30.pdf',
+			['á los precios siguientes: Escs. Mils.', 'Idem en tela 4,600']
+		)
+	},
+	'X-MQF': {
+		symbol: 'fr.',
+		cite: read(
+			'Souquet-Basiège, Le préjugé de race aux Antilles françaises (Saint-Pierre, Martinique, 1883), p. 174, a Fort-de-France judgment of 1870',
+			'https://archive.org/details/bnf-bpt6k5774170v/page/n186',
+			'liquidés à 744 fr. 35'
+		)
+	},
+	'X-PTI': {
+		symbol: 'reis',
+		cite: read(
+			'Revista Michaelense (Ponta Delgada, July 1919), p. 273, English food prices in island money',
+			'https://archive.org/details/revistamichaelen0719pont_202508/page/n66',
+			['Correspondente em moeda insulana', '1.150 reis']
 		)
 	},
 	'X-MUD': {
