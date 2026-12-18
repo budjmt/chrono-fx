@@ -2246,6 +2246,8 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   devaluations of about 10% or more were taken, with the rate where one rate to the US dollar (or the French franc,
   pound or Deutsche Mark) is stated. Each quote is the entry's opening, checked on its page. Six replace
   Wikipedia's dates (AUD 1983, BWP 1980, BGL 1997, FIM 1991 twice, OMR 1986).
+  A second pass dated or corrected 17 more of Wikipedia's year-only events and added the austral's peg of 1991
+  (listed under R-100 in BACKLOG.md).
 - **More pegs and floats from Wikipedia (2026-12-17, R-100):** 18 events, tier B. Entries to ERM II ("European
   Exchange Rate Mechanism"): the litas and tolar on 28 June 2004; the Cypriot pound, lats and Maltese lira on 2 May
   2005; the lev and kuna on 10 July 2020. From each currency's article: Argentina's fixed rate of 14 August 2023

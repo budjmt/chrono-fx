@@ -121,6 +121,12 @@ describe('currency events (R-100)', () => {
 		expect(find('FIM', '1991')).toBeUndefined();
 		expect(find('AUD', '1983-12-12')).toMatchObject({ kind: 'float', source: 'event-imf' });
 		expect(find('AUD', '1983-12-09')).toBeUndefined();
+		expect(find('PKR', '1982-01-08')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('PKR', '1982')).toBeUndefined();
+		expect(find('INR', '1991-07-03')).toMatchObject({ rate: 25.95, against: 'USD', tier: 'A' });
+		expect(find('MYR', '1998-09-02')).toMatchObject({ rate: 3.8, against: 'USD', tier: 'A' });
+		expect(find('AED', '1980')).toMatchObject({ kind: 'peg', tier: 'A' });
+		expect(find('AED', '1997')).toBeUndefined();
 	});
 
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {

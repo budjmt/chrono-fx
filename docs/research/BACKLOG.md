@@ -1662,6 +1662,13 @@ sterling's, the franc's and the Deutsche Mark's.
     used. The 1992–93 ERM crisis is now dated for the lira, peseta and escudo. The ERM's wider bands of 2 August 1993 are
     not a kind of event here. Still open: the Irish pound's devaluation of 30 January 1993, which the 1994 report
     leaves out (Ireland's chapter, p. 248, lists only the wider band).
+  - The same volumes then dated 17 Wikipedia events that had only a year (PKR and BEF 1982, ECS 1983, THB 1984,
+    MXP 1988, HNL 1990, INR 1991, FIM and NOK 1992, NPR, NGN and TTD 1993, FIM 1996, MYR 1998, and CLP 1982,
+    which was a second entry for the peg of 15 June 1982) or corrected them: the dirham has held to the US dollar
+    since November 1980, not 1997; the gourde's rates were unified and freed on 16 September 1991, not 1989. Also
+    corrected: the Pakistani rupee left a peg to the US dollar, not sterling; the baht was pegged to a basket
+    from 5 November 1984, not to the dollar at 25. Added: the austral's peg of 19 March 1991. Still dated by year,
+    with no day found there: BHD 1980, SAR 1986, GHC 1990, LBP 1997, CNY 1997, CLP 1999.
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.

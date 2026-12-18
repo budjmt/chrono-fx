@@ -5694,6 +5694,7 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 	},
 	{
 		record: 'AREAER83-CLP-1982-06-15',
+		replaces: 'CLP 1982 devaluation',
 		event: {
 			currency: 'CLP',
 			date: '1982-06-15',
@@ -7565,6 +7566,313 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'imf-areaer-1995',
 				553,
 				'The official exchange rate was devalued by 17 percent, and a dual exchange rate regime was introduced comprising a market-determined rate for'
+			)
+		]
+	},
+	// Days for events the sources above date only by year.
+	{
+		record: 'AREAER98-AED-1980',
+		replaces: 'AED 1997 peg',
+		event: {
+			currency: 'AED',
+			date: '1980',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The dirham held to the US dollar, from November.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1998',
+				940,
+				'The dirham has maintained a stable relationship with the U.S. dollar, the intervention currency, since November 1980'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-PKR-1982-01-08',
+		replaces: 'PKR 1982 float',
+		event: {
+			currency: 'PKR',
+			date: '1982-01-08',
+			kind: 'float',
+			tier: 'A',
+			text: 'The rupee’s peg to the US dollar replaced by a managed float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				364,
+				'A managed floating exchange rate system was introduced for the rupee, formerly pegged to the U.S. dollar'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-BEF-1982-02-22',
+		replaces: 'BEF 1982 devaluation',
+		event: {
+			currency: 'BEF',
+			date: '1982-02-22',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 8.5% in the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				9,
+				'were realigned on February 22',
+				'of the Belgian franc and the Danish krone by 8.5 percent and 3 percent, respectively, against the other EMS currencies'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-ECS-1983-03-19',
+		replaces: 'ECS 1983 devaluation',
+		event: {
+			currency: 'ECS',
+			date: '1983-03-19',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 42,
+			against: 'USD',
+			text: 'The official rate set at 42 sucres to the US dollar, then lowered a little every day.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				170,
+				'The official exchange rate was established at S/. 42 = US$1 or its equivalent in other currencies. In addition, it was announced that, beginning from March 23, 1983, the rate (in terms of sucre per US$1) would increase by S/. 0.04 per U.S. dollar'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-THB-1984-11-05',
+		replaces: 'THB 1984 peg',
+		event: {
+			currency: 'THB',
+			date: '1984-11-05',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The baht’s peg to the US dollar since 1981 ended; its value set against a basket of currencies.'
+		},
+		cites: [
+			b('imf-areaer-1985', 481, 'its de facto peg to the U.S. dollar since 1981 was discontinued')
+		]
+	},
+	{
+		record: 'AREAER89-MXP-1988-03-01',
+		replaces: 'MXP 1988 peg',
+		event: {
+			currency: 'MXP',
+			date: '1988-03-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The rate to the US dollar fixed for three months, under an anti-inflation pact, then to the end of the year.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1989',
+				322,
+				'The Government undertook to fix the exchange rate for the U.S. dollar for a period of three months, within the context of the anti-inflation pact'
+			)
+		]
+	},
+	{
+		record: 'AREAER91-HNL-1990-03-13',
+		replaces: 'HNL 1990 devaluation',
+		event: {
+			currency: 'HNL',
+			date: '1990-03-13',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 4,
+			against: 'USD',
+			text: 'A new interbank rate, set first at 4 lempiras to the US dollar and adjusted from time to time.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1991',
+				212,
+				'A new exchange rate system came into operation',
+				'was initially set at L4 = US'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-ARA-1991-03-19',
+		event: {
+			currency: 'ARA',
+			date: '1991-03-19',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The floating rate replaced by a peg to the US dollar, kept between 9,700 and 10,000 australes.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				22,
+				'was replaced by a peg to the U.S. dollar',
+				'to narrow the band to A 9,700-A 10,000 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-INR-1991-07-03',
+		replaces: 'INR 1991 devaluation',
+		event: {
+			currency: 'INR',
+			date: '1991-07-03',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 25.95,
+			against: 'USD',
+			text: 'Devalued in two steps, on 1 and 3 July, from 21.00 to 25.95 rupees to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				231,
+				'The exchange rate was adjusted from Rs 21.00 per US$1 to Rs 23.12 per US$1',
+				'The exchange rate was further adjusted from Rs 23.12 per US$1 to Rs 25.95 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-HTG-1991-09-16',
+		replaces: 'HTG 1989 float',
+		event: {
+			currency: 'HTG',
+			date: '1991-09-16',
+			kind: 'float',
+			tier: 'A',
+			text: 'The exchange rates unified and left to the market.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				204,
+				'and all transactions began to be conducted at exchange rates determined by demand and supply conditions in the exchange market'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-FIM-1992-09-08',
+		replaces: 'FIM 1992 float',
+		event: {
+			currency: 'FIM',
+			date: '1992-09-08',
+			kind: 'float',
+			tier: 'A',
+			text: 'The markka’s peg to the ECU ended: it fell by 14.2% against the US dollar in a day.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				178,
+				'The peg to the European Currency Unit (ECU) was discontinued',
+				'representing a 14.2 percent depreciation'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-NOK-1992-12-10',
+		replaces: 'NOK 1992 float',
+		event: {
+			currency: 'NOK',
+			date: '1992-12-10',
+			kind: 'float',
+			tier: 'A',
+			text: 'The krone’s peg to the ECU abandoned, and its value left to the market.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				380,
+				'allowed the external value of the krone to be determined by market forces'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-NPR-1993-02-12',
+		replaces: 'NPR 1994 peg',
+		event: {
+			currency: 'NPR',
+			date: '1993-02-12',
+			kind: 'peg',
+			tier: 'A',
+			rate: 1.6,
+			against: 'INR',
+			text: 'The Nepalese rupee pegged at 1.60 to the Indian rupee.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				353,
+				'and the exchange rate against the Indian rupee was changed to NRs 1.60 per Rs 1'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-NGN-1993-04-01',
+		replaces: 'NGN 1993 peg',
+		event: {
+			currency: 'NGN',
+			date: '1993-04-01',
+			kind: 'peg',
+			tier: 'A',
+			rate: 21.9,
+			against: 'USD',
+			text: 'Pegged at 21.9 naira to the US dollar.'
+		},
+		cites: [b('imf-areaer-1994', 371, 'The official exchange rate was pegged to N 21.9 per US$1')]
+	},
+	{
+		record: 'AREAER94-TTD-1993-04-13',
+		replaces: 'TTD 1993 float',
+		event: {
+			currency: 'TTD',
+			date: '1993-04-13',
+			kind: 'float',
+			tier: 'A',
+			text: 'The Trinidad and Tobago dollar’s peg to the US dollar ended, and its value left to the market.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				510,
+				'was allowed to be determined in the interbank market on the basis of demand and'
+			)
+		]
+	},
+	{
+		record: 'AREAER97-FIM-1996-10-14',
+		replaces: 'FIM 1996 peg',
+		event: {
+			currency: 'FIM',
+			date: '1996-10-14',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The markka joined the European Exchange Rate Mechanism.'
+		},
+		cites: [b('imf-areaer-1997', 315, 'Finland joined the ERM of the EMS')]
+	},
+	{
+		record: 'AREAER99-MYR-1998-09-02',
+		replaces: 'MYR 1998 peg',
+		event: {
+			currency: 'MYR',
+			date: '1998-09-02',
+			kind: 'peg',
+			tier: 'A',
+			rate: 3.8,
+			against: 'USD',
+			text: 'The ringgit pegged at 3.80 to the US dollar, during the Asian financial crisis.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1999',
+				532,
+				'rate of the ringgit would be pegged against the dollar at RM 3.80 per $1'
 			)
 		]
 	}
