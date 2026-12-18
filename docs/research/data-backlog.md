@@ -51,7 +51,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Afghan afghani before 2002 (fixed 2026-12-01).** The sources' pre-2002 figures are the old afghani's
   official rate (about 17–50 per dollar), not a restatement into the new afghani; they had been multiplied
   by 1,000. Now kept in old afghanis, and rated C for 1980–2001 (official and market rates diverged). **R-106
-  (2026-12-17):** the IMF's dataset also has them 14% too low to 1974 and 22% too low to 1994; divided back to the printed rates.
+  (2026-12-17):** the IMF's dataset also has them 14% too low to 1974 and 22% too low to 1994; divided back to the printed rates. Its 1995–2001 figures aren't
+  the old afghani's: replaced by the official 1,000 and 3,000, and 1994 left without a rate.
 - **Extreme moves, rated D unless explained.** An exchange rate moving more than 10× in a year, or prices
   falling more than 20% in a year (from 1900). Explained by a quoted event: Myanmar 2012 (the float),
   Vietnam 1985 (the revaluation), Guinea 1986 (the syli's end and devaluation), Mexico 1917 (paper money's

@@ -2267,7 +2267,8 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   working paper 3 (© the bank, figures cited; the Nepalese rupee's market rate, 1933–51), a CIA handbook of 1956 (US
   government work; the tögrög, 1943–49), the IMF's reports (the afghani 1949–54, the Vietnamese currencies 1975–82, the
   Indies guilder 1946–49, the riel 1975), the BIS's year-ends (South Vietnam 1962–74) and Wikipedia (the pataca 1950–66).
-  The IMF dataset's afghani of 1955–94 is divided back to the rates the IMF printed at the time (R-106).
+  The IMF dataset's afghani of 1955–94 is divided back to the rates the IMF printed at the time (R-106). Its 1994–2001
+  figures are dropped for the official rates in the AREAER of 1995 and the CIA Factbook of 1999.
 - **Exchange arrangements, 1980–1999 (2026-12-17, R-100):** 128 events, tier A, from the IMF's _Annual Report on
   Exchange Arrangements and Exchange Restrictions_, 1981–1999, read from copies in the user's cache. Each
   country's chapter lists the year's changes by day; an extraction of the entries naming a devaluation, peg, float,

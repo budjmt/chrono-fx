@@ -4635,9 +4635,16 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 			[1970, 45],
 			[1974, 45],
 			[1977, 45],
-			[1985, 50.6]
+			[1985, 50.6],
+			[1993, 50.6],
+			[1995, 1000],
+			[1996, 2500],
+			[2001, 3000]
 		] as const)
 			near(rate('AFA', y).value, v, 1e-4);
+		expect(rate('AFA', 1998).tier).toBe('C');
+		// The day in 1994 when the rate went from 50 to 1,000 isn't known.
+		expect(run(1, 'AFA', 1994, 'USD', 1994, 'cti').ok).toBe(false);
 	});
 
 	it('Macau, the two Vietnams and Mongolia', () => {

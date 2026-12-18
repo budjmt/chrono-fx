@@ -656,6 +656,18 @@ export const FX_EXCLUDE: {
 		cite: wiki('Portuguese Guinean escudo', 'It was equal to the Portuguese escudo')
 	},
 	{
+		// R-106.
+		id: 'AFA',
+		years: [1994, 2001],
+		source: '*',
+		why: 'The IMF’s dataset, which the World Bank and BIS copy, has 36.57 per dollar for 1995 and about 47.5 for 1996–2001, where the official rate was 1,000 at the end of 1994 and 3,000 from April 1996. Those figures look like new afghanis, worth 1,000 old ones. 1994’s average leaves out the change from 50 to 1,000, whose day isn’t known. FX_PEGS has 1995–2001.',
+		cite: book(
+			'imf-areaer-1995',
+			3,
+			'the official buying and selling exchange rates for the U.S. dollar were Af 1,000 and Af 1,025'
+		)
+	},
+	{
 		id: 'IQD',
 		years: [1971, 1971],
 		source: '*',
@@ -1333,6 +1345,46 @@ export const FX_PEGS: {
 		tier: 'D',
 		note: 'The last market rate in the IMF’s table for 30 June 1975. The Khmer Rouge government abolished money that spring; there is no rate until the new riel of 1980.',
 		cite: book('imf-ar-1975', 69, '1,675.00')
+	},
+	// R-106: the official rate after 1994. The selling rate (1,025) is known for the end of 1994 only, so 1,000 is used throughout.
+	{
+		id: 'AFA',
+		to: 'USD',
+		ratio: 1000,
+		years: [1995, 1995],
+		tier: 'C',
+		note: 'The official buying rate at the end of 1994, carried forward. The free market was many times dearer: 7,000 to the dollar in January 1995 (CIA World Factbook).',
+		cite: book(
+			'imf-areaer-1995',
+			3,
+			'the official buying and selling exchange rates for the U.S. dollar were Af 1,000 and Af 1,025'
+		)
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		ratio: (3 * 1000 + 9 * 3000) / 12,
+		years: [1996, 1996],
+		tier: 'C',
+		note: 'The official rate: 1,000 to the dollar to March, then 3,000. The year’s average weighted by months (derived). The free market was many times dearer: 17,000 in December (CIA World Factbook).',
+		cite: factbook(
+			1999,
+			'Afghanistan',
+			'finally became fixed again at 3,000.00 per dollar on April 1996'
+		)
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		ratio: 3000,
+		years: [1997, 2001],
+		tier: 'C',
+		note: 'The official rate, fixed at 3,000 to the dollar in April 1996 and carried forward. The free market was many times dearer: 25,000 to 75,000 in the IMF’s reports of 1997–99.',
+		cite: factbook(
+			1999,
+			'Afghanistan',
+			'finally became fixed again at 3,000.00 per dollar on April 1996'
+		)
 	},
 	// R-024: the occupation złoty's official rate.
 	{
@@ -3861,12 +3913,14 @@ export const UNIT_RESTATEMENTS: {
 	// R-106: the IMF's own dataset (the World Bank's and BIS's source) has the afghani's official rate times
 	// 0.859828 to November 1974 and 0.776214 from December: divided by it, every step from 1955 to March 1994
 	// comes to two decimals, and the fixed rates are those the IMF printed (16.80, 20, 45, 50.60).
+	// The factors look like a splice: 0.859828 is 43/50.01 and 0.776214 the mean of that and 34.63/50, where 50.01
+	// is 1994's average, 50 its last rate, 34.63 the dataset's January 1995 and 43 the new afghani's rate in 2002.
 	{
 		area: 'AF',
 		years: [1955, 1973],
 		unit: 'AFA',
 		scale: { year: 1961, value: 20 },
-		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 14% too low (17.20 to the dollar where the IMF printed 20 at the time), without saying why. Divided back to the printed rate.',
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 14% too low (17.20 to the dollar where the IMF printed 20 at the time). It appears to have been rescaled to join a later series. Divided back to the printed rate.',
 		cite: book('imf-ar-1961', 162, 'Afghanistan afghani 20.0000')
 	},
 	{
@@ -3874,7 +3928,7 @@ export const UNIT_RESTATEMENTS: {
 		years: [1974, 1974],
 		unit: 'AFA',
 		scale: { year: 1974, value: 45 },
-		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate 14% too low to November 1974 and 22% too low from December, without saying why: both are the parity of 45 to the dollar.',
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate 14% too low to November 1974 and 22% too low from December. It appears to have been rescaled to join a later series: both are the parity of 45 to the dollar.',
 		cite: book('imf-ar-1972', 61, 'afghani 45.0000')
 	},
 	{
@@ -3882,22 +3936,20 @@ export const UNIT_RESTATEMENTS: {
 		years: [1975, 1994],
 		unit: 'AFA',
 		scale: { year: 1985, value: 50.6 },
-		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 22% too low (39.28 to the dollar where the IMF printed 50.00 buying and 51.20 selling at the time), without saying why. Divided back to the middle of the printed rates.',
+		note: 'The World Bank, BIS and IMF give Afghanistan’s official rate in these years 22% too low (39.28 to the dollar where the IMF printed 50.00 buying and 51.20 selling at the time). It appears to have been rescaled to join a later series. Divided back to the middle of the printed rates.',
 		cite: book('imf-areaer-1986', 77, [
 			'On December 31, 1985, the official exchange rate was Af 50.0 = US$1',
 			'Af 51.2 = US$1 selling'
 		])
 	},
 	{
-		// The World Bank series runs on smoothly across 2002 (47.5 in 2001, 47.26 in 2002), which
-		// looks like a restatement into the new afghani (1,000 old), but the earlier years are the
-		// old afghani's official rate: about 40–50 per dollar while the market rate reached 21,000
-		// and then 36,000 (Wikipedia). Kept in old afghanis, not multiplied by 1,000.
+		// The World Bank series runs on smoothly across 2002 (47.5 in 2001, 47.26 in 2002), so it looks like
+		// new afghanis. The figures aren't used (FX_EXCLUDE); this keeps them out of the new afghani's history.
 		area: 'AF',
 		years: [1995, 2001],
 		unit: 'AFA',
 		scale: 1,
-		note: 'The World Bank, BIS and IMF give Afghanistan’s rates before 2002 as the old afghani’s official rate (about 40–50 per dollar); its continuity with the new afghani in 2002 is a coincidence, not a restatement.',
+		note: 'The World Bank, BIS and IMF give 36.57 per dollar for 1995 and about 47.5 for 1996–2001, which is neither the official rate nor the market’s in old afghanis. Not used: see FX_EXCLUDE.',
 		cite: wiki('Afghan afghani', [
 			'an official exchange rate which was fixed by the major banks in the country, and a free market exchange rate',
 			'36,000 in January 2002.'
@@ -4864,7 +4916,7 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 		'Myanmar kyat',
 		'On 2 April 2012, the Central Bank of Myanmar announced that the value of the kyat against the US dollar would float, setting an initial rate of Ks.818/- per US dollar.'
 	),
-	// The 2001 figure is the official rate (47.5); 2002's comes from the new afghani at 1,000 old,
+	// The 2001 figure is the official rate (3,000); 2002's comes from the new afghani at 1,000 old,
 	// i.e. the market rate the official one had left behind.
 	'fx.AFA:2002': wiki('Afghan afghani', [
 		'the gap between the official and free-market exchange rates widened in the 1980s and during the civil war thereafter',

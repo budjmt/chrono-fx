@@ -1568,8 +1568,16 @@ P1 · Suited to: Codex or Claude Code · Origin: [R-013](#r-013) (2026-12-17); s
 - **Answered 2026-12-17 by Claude Code** (commit `R-013, R-106: …`): the factor is in the IMF's own exchange-rate dataset, which
   the World Bank and BIS copy. It is 0.859828 to November 1974 and 0.776214 from December 1974, so the error ran on past 1979.
   Divided by it, every step from 1955 to March 1994 comes to two decimals, and the fixed rates are round: 16.80, 20, 45, 50.60, 50.00. The IMF's
-  reports of the time print 20 (1961, p. 162), 45 (1972, p. 61) and 50.00 and 51.20 (1982–93). Why the dataset has it isn't
-  documented. Corrected through `UNIT_RESTATEMENTS`. **Open:** 1995, whose figure (36.57) fits neither factor and is left as it is.
+  reports of the time print 20 (1961, p. 162), 45 (1972, p. 61) and 50.00 and 51.20 (1982–93). Corrected through `UNIT_RESTATEMENTS`.
+- **Cause, found 2026-12-17** (an inference from the arithmetic): a splice. 0.859828 is 43 ÷ 50.01, and 0.776214 the mean of that and
+  34.63 ÷ 50; the end-of-period series uses 0.8463, the mean of 34.63 ÷ 50 and 1. 50 and 50.01 are the old rate's end and average in
+  1994, 34.63 the dataset's January 1995, and 43 the new afghani's rate in 2002 by the IMF's country notes (read only in a search
+  summary: the file refuses scripts).
+- **1994–2001 corrected 2026-12-17, as the user decided:** the dataset's 36.57 and 47.5 aren't the old afghani's rate. Official: 1,000
+  buying and 1,025 selling at the end of 1994 (AREAER 1995, p. 3), 3,000 from April 1996 (CIA Factbook 1999). 1995 1,000, 1996 2,500,
+  1997–2001 3,000, all C; 1994 has none. The Factbook's 1996 average, 2,262.65, assumes 50.60 to March, against the AREAER. **Open:** the
+  day of the change in 1994; whether the fixed rate was 2,000, as the country notes reportedly say; a yearly free-market series
+  (Factbook: 1,900 in January 1994, 7,000 in January 1995, 17,000 in December 1996).
 - **Acceptance:** S1–S5.
 
 <a id="r-098"></a>
