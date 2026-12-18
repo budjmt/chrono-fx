@@ -1615,10 +1615,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1894/95–1909/10 in Mingot (1912, p. 171; it gives Réunion too) and Vally (1924, pp. 56 and 63: at or near par in the war,
    never above 3% after it). Guadeloupe's 2% for 1910 was wrong: the bank dropped its premium on 20 January 1910 (Mingot
    p. 113). Légier (1905, p. 32) also says that only Guadeloupe then had an exchange to speak of. Still without a value:
-   Guadeloupe 1855–57, 1861–82 and 1938–43; Martinique 1854, 1856–57, 1861–81 and 1938–43. Leads: the
-   surveillance commission's other yearly reports (Gallica refuses automated readers; the user could get 1893–94 and
-   1904–05 there, and nothing after 1921). Read: Martinique 3% in 1893–94 and 1.5% cut to 0.25% on 22 March 1905. The convention of 12 November
-   1926 was meant to end the exchange risk; no rate under it was found. Réunion's franc
+   Guadeloupe 1855–57, 1861–82 and 1938–43; Martinique 1854, 1856–57, 1861–81 and 1938–43. Of the
+   surveillance commission's yearly reports, the user downloaded 1893–94 and 1904–05 (the rest are below): Martinique 3% in 1893–94 and 1.5% cut to 0.25% on 22 March 1905. The convention of 12 November
+   1926 was meant to end the exchange risk; no rate set by it was found. Réunion's franc
    (`X-REF`, 1839–1974) added 2026-12-18: the premium from Ceccaldi's table and the 1893–94 report, single dates from Renaud
    (1899, pp. 118 and 206), the CFA franc's rates from 1946 (Liganda). Without a value: 1853, 1856–77, 1879 and 1938–43.
    Added later on 2026-12-18 for all three: Denizet (1899, pp. 169–181), the Notices coloniales of 1885 and Fuma (1998).
