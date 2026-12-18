@@ -4193,6 +4193,56 @@ export const BOOKS = {
 		offset: 0
 	},
 	// R-115: yearly prices, quoted only. The UN's are cited by PDF page.
+	'un-syb-14': {
+		citation: 'United Nations, Statistical Yearbook (14th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB14.pdf',
+		file: '.cache/books/un-syb-14.pdf',
+		offset: 0
+	},
+	'un-syb-23': {
+		citation: 'United Nations, Statistical Yearbook (23rd issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB23.pdf',
+		file: '.cache/books/un-syb-23.pdf',
+		offset: 0
+	},
+	'un-syb-26': {
+		citation: 'United Nations, Statistical Yearbook (26th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB26.pdf',
+		file: '.cache/books/un-syb-26.pdf',
+		offset: 0
+	},
+	'un-syb-33': {
+		citation: 'United Nations, Statistical Yearbook (33rd issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB33.pdf',
+		file: '.cache/books/un-syb-33.pdf',
+		offset: 0
+	},
+	'bsl-2023': {
+		citation:
+			'Bank of Sierra Leone, Annual Macroeconomic and Financial Stability Statistics, March 2023',
+		url: 'https://bsl.gov.sl/BSL%20Annual%20Macroeconomic%20and%20Financial%20Stability%20Statistics%20MARCH%202023.pdf',
+		file: '.cache/books/bsl-2023.pdf',
+		offset: 0
+	},
+	'bsl-ar-2015': {
+		citation: 'Bank of Sierra Leone, Annual Report 2015',
+		url: 'https://bsl.gov.sl/BSL%20ANNUAL%20REPORT%20-%202015.pdf',
+		file: '.cache/books/bsl-ar-2015.pdf',
+		offset: 0
+	},
+	// R-011: the Austrian schilling's rates in 1949–50. Quoted only.
+	'bis-ar-1950': {
+		citation: 'Bank for International Settlements, 20th Annual Report, 1950',
+		url: 'https://www.bis.org/publications/annual-report-1950.pdf',
+		file: '.cache/books/bis-ar-1950.pdf',
+		offset: 0
+	},
+	'bis-ar-1951': {
+		citation: 'Bank for International Settlements, 21st Annual Report, 1951',
+		url: 'https://www.bis.org/publications/annual-report-1951.pdf',
+		file: '.cache/books/bis-ar-1951.pdf',
+		offset: 0
+	},
 	'un-syb-20': {
 		citation: 'United Nations, Statistical Yearbook (20th issue)',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB20.pdf',
@@ -4221,18 +4271,6 @@ export const BOOKS = {
 		citation: 'United Nations, Statistical Yearbook (53rd issue)',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf',
 		file: '.cache/books/un-syb-53.pdf',
-		offset: 0
-	},
-	'un-syb-2013': {
-		citation: 'United Nations, Statistical Yearbook 2013 (58th issue)',
-		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf',
-		file: '.cache/books/un-syb-2013.pdf',
-		offset: 0
-	},
-	'un-syb-2016': {
-		citation: 'United Nations, Statistical Yearbook, 2016 edition (59th issue)',
-		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB59.pdf',
-		file: '.cache/books/un-syb-2016.pdf',
 		offset: 0
 	},
 	'un-syb-1983': {

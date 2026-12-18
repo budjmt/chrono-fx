@@ -178,18 +178,32 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf'
 		}
 	},
-	'un-syb-2013': {
-		id: 'un-syb-2013',
-		name: 'United Nations, Statistical Yearbook 2013, 58th issue',
-		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf',
+	'bsl-2023': {
+		id: 'bsl-2023',
+		name: 'Bank of Sierra Leone, yearly inflation 2008–2014 and monthly prices of 2015',
+		url: 'https://bsl.gov.sl/BSL%20Annual%20Macroeconomic%20and%20Financial%20Stability%20Statistics%20MARCH%202023.pdf',
+		license: 'All rights reserved. Nine figures cited',
+		ref: ds({
+			author: 'Bank of Sierra Leone',
+			title:
+				'Annual Macroeconomic and Financial Stability Statistics, March 2023, section 2; Annual Report 2015, table 6',
+			container: 'Bank of Sierra Leone',
+			url: 'https://bsl.gov.sl/BSL%20Annual%20Macroeconomic%20and%20Financial%20Stability%20Statistics%20MARCH%202023.pdf'
+		})
+	},
+	'un-state-prices': {
+		id: 'un-state-prices',
+		name: 'United Nations, Statistical Yearbook, issues 14–37: official prices in the USSR, Bulgaria and Romania',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
 		license: 'United Nations publication',
 		ref: {
 			type: 'book',
 			author: 'United Nations',
-			title: 'Statistical yearbook 2013: Fifty-eighth issue',
-			detail: 'Consumer price indices',
+			title: 'Statistical yearbook',
+			detail:
+				'Issues 14, 20, 22, 23, 26, 31, 33 and 37, consumer price indices (from the International Labour Office)',
 			publisher: 'United Nations',
-			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf'
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf'
 		}
 	},
 	'statssa-cpi': {

@@ -292,7 +292,8 @@ const SHORT: Record<string, string> = {
 	'wb-gha-2019': 'the World Bank’s 2019 report',
 	'gus-cpi': 'Statistics Poland',
 	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
-	'un-syb-2013': 'the UN Statistical Yearbook 2013',
+	'bsl-2023': 'the Bank of Sierra Leone',
+	'un-state-prices': 'the UN Statistical Yearbook',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
@@ -2651,7 +2652,7 @@ async function main() {
 				base.set(year, { value, source: 'gregory-1982', tier, note });
 			for (const { year, value, tier, note } of RU_PRICES)
 				base.set(year, { value, source: 'arnold-1937', tier, note });
-			splits.push(1989);
+			splits.push(1953);
 		}
 		// Switzerland before 1914 (R-102): the Federal Statistical Office's consumer prices from
 		// 1804, joined at 1914, in place of Clio's rates, which rise 1.78-fold over 1870–1913.

@@ -1753,11 +1753,17 @@ export const CONTEXT: Record<
 		context:
 			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong.'
 	},
-	'un-syb-2013': {
+	'bsl-2023': {
 		group: 'prices',
-		tier: 'B',
+		tier: 'A',
 		context:
-			'Consumer prices in Sierra Leone, 2008–14 (2014 from the next yearbook). The World Bank’s index now shows about half this inflation.'
+			'Sierra Leone’s yearly inflation for 2008–2015, from its central bank. The World Bank’s index now shows about half this inflation up to 2014.'
+	},
+	'un-state-prices': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Official prices in the USSR (1953–88), Bulgaria (1953–79) and Romania (1961–69). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
 	},
 	'statssa-cpi': {
 		group: 'prices',

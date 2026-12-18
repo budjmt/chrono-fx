@@ -496,7 +496,7 @@ Israel packets.
   (importer's × imports + exporter's × exports) ÷ (imports + exports) = 0.6950 (1952), 0.8883 (1953), 1.5426
   (1954); 1955 is 1.800 for both. In `sources/israel.ts`.
 - **Austria 1950 and Taiwan 1958 checked 2026-12-18 by Claude Code** ([note](investigations/R-011-doubtful-midcentury-rates/2026-12-18-austria-1950-taiwan-1958.md)): 21.36 schillings (C) for 1950, and C for Austria 1949 and
-  Taiwan 1958, are proposed, for the user's decision.
+  Taiwan 1958, are in, by the user's decision.
 - **Still open:** Taiwan's rate schedules.
 
 The research behind them:
@@ -745,7 +745,7 @@ P3 · Suited to: Deep Research · Origin: as R-019
 
 **Handed off 2026-12-17 by Claude Code:** [handoff for the four series](investigations/R-020-missing-source-discovery/EAST-EUROPE-HANDOFF.md).
 Bulgaria 1942–47, Romania 1941–47 and Poland 1939 are ready. The user chose 25 to 1 for Bulgaria's 1952 link.
-**Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). Proposed at C, for the user's decision.
+**Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). The first three are added at C, by the user's decision; East Germany waits for 1987–90.
 Open decisions: Bulgaria 1948–52 from a chart, Poland's join across the war, Botos's monthly figures for Hungary. Still without a
 source: Romania 1948–60, Poland 1940–44.
 
@@ -4622,7 +4622,7 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 1951–2025), Sierra Leone 2008–14, Syria 1975–77, Nepal 2006–08, Guinea 2007–08, Libya 1965 and Burma 1961. Twelve others are confirmed; Bahrain, the Bahamas, Mauritania and Serbia are open.
 
 **Last cases before 2015 settled 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-sierra-leone-and-last-cases.md)): Bahrain, the Bahamas, Mauritania, Serbia and Iran 1986 need no change. For Sierra Leone, the central bank's own
-rates for 2008–14 and 8.1% for 2015 are proposed, for the user's decision.
+rates for 2008–14 and 8.1% for 2015 are in, by the user's decision.
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.

@@ -1,6 +1,6 @@
 # R-115 · Sierra Leone 2008–15, and the last unsettled cases before 2015 (2026-12-18, Claude Code)
 
-Follows [the unsettled years](2026-12-18-unsettled-years.md). Research only: no value changed. Rates worked out from an index are **derived**.
+Follows [the unsettled years](2026-12-18-unsettled-years.md). The user agreed to the proposals the same day, and the changes are made. "The app" is the app before them. Rates worked out from an index are **derived**.
 
 ## Sierra Leone: the central bank's own figures
 

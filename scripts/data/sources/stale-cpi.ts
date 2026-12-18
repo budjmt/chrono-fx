@@ -140,7 +140,7 @@ export interface CpiRates {
 		| 'gus-cpi'
 		| 'un-syb-1979'
 		| 'un-syb-53'
-		| 'un-syb-2013';
+		| 'bsl-2023';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
@@ -303,13 +303,30 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 			note: 'Poland’s official yearly inflation, from its statistics office. The World Bank’s index differs from it up to 1994.'
 		}
 	],
-	// From the UN's index: 160.8, 182.6, 199.0, 238.8, 277.2, 312.8, 345.4, and 370.2 for 2014.
-	SL: {
-		source: 'un-syb-2013',
-		rates: { 2008: 13.56, 2009: 8.98, 2010: 20, 2011: 16.08, 2012: 12.84, 2013: 10.42, 2014: 7.18 },
-		tier: 'B',
-		note: 'Sierra Leone’s consumer prices as the UN yearbooks print them. World Bank reports of the time agree within 3 points a year for 2008–11. The World Bank’s index now has 4.6 to 8.2% a year for 2008–14, for a reason not found.'
-	},
+	// The bank's own yearly averages; the UN's index is within 2.5 points a year (R-115).
+	SL: [
+		{
+			source: 'bsl-2023',
+			rates: {
+				2008: 14.84,
+				2009: 9.25,
+				2010: 17.76,
+				2011: 18.53,
+				2012: 13.34,
+				2013: 10.43,
+				2014: 7.15
+			},
+			tier: 'A',
+			note: 'Sierra Leone’s yearly inflation as its central bank gives it. World Bank reports of the time agree. The World Bank’s index now has 4.6 to 8.2% a year for 2008–14, for a reason not found.'
+		},
+		{
+			// Table 6: each 2015 month and its change on the year; 2014's months are worked out from them.
+			source: 'bsl-2023',
+			rates: { 2015: 8.08 },
+			tier: 'B',
+			note: 'Worked out from the monthly index in the Bank of Sierra Leone’s annual report for 2015. The World Bank’s 6.7% rests on months of 2014 that rise too little.'
+		}
+	],
 	// 146, 170, 195, 218.
 	SY: {
 		source: 'un-syb-1979',
@@ -394,11 +411,41 @@ export const CPI_RATES_CITES = [
 	},
 	{ label: 'CPI PL 1951–2025 (GUS)', cite: doc('gus-cpi', '1959 101,1 1974 107,1 1989 351,1') },
 	{
-		label: 'CPI SL 2008–2013 (UN)',
-		cite: book('un-syb-2013', 288, '182.6 199.0 238.81 277.2 312.8 345.4')
+		label: 'CPI SL 2008–2014 (Bank of Sierra Leone)',
+		cite: book('bsl-2023', 7, ['11.65 14.84 9.25 17.76 18.53 13.34', '10.43 7.15 6.68 10.83'])
 	},
-	{ label: 'CPI SL 2007–2008 (UN)', cite: book('un-syb-53', 335, '142.5 160.8 182.6') },
-	{ label: 'CPI SL 2014 (UN)', cite: book('un-syb-2016', 196, ['312.8', '345.4', '370.2']) },
+	{
+		label: 'CPI SL 2015 (Bank of Sierra Leone)',
+		cite: book('bsl-ar-2015', 11, ['239.05 7.60 0.29', '259.47 8.85 0.54'])
+	},
+	// Rows read in the page images (state-prices.ts): the scans' text layers split them into columns.
+	{
+		label: 'CPI RU 1953–1989 (UN)',
+		cite: book('un-syb-14', 485, 'of State retail prices')
+	},
+	{
+		label: 'CPI RU 1960–1969 (UN)',
+		cite: book('un-syb-22', 570, '104 98 97 99 100 99 98 98 98 98')
+	},
+	{
+		label: 'CPI RU 1981–1989 (UN)',
+		cite: book('un-syb-37', 354, ['USSR-URSS', '101 105 105'])
+	},
+	{ label: 'CPI BG 1954–1960 (UN)', cite: book('un-syb-14', 480, ['Bulgaria- Bulgarie', '115']) },
+	{
+		label: 'CPI BG 1953–1967 (UN)',
+		cite: book('un-syb-20', 542, '124 96 94 94 95 98 100 100 100 100')
+	},
+	{ label: 'CPI BG 1963–1973 (UN)', cite: book('un-syb-26', 612, '97 97 97 96 97 100 100') },
+	{
+		label: 'CPI BG 1974–1982 (UN)',
+		cite: book('un-syb-33', 237, ['102', '103', '108', '123', '124'])
+	},
+	{
+		label: 'CPI RO 1961–1970 (UN)',
+		cite: book('un-syb-23', 574, ['Romania - Roumanie', '99 98 101 101 101 101'])
+	},
+	{ label: 'CPI RO 1963–1973 (UN)', cite: book('un-syb-26', 616, 'Romania - Roumanie') },
 	// Seen in the page image: its text layer has gaps.
 	{ label: 'CPI SY 1974–1977 (UN)', cite: book('un-syb-1979', 748, ['146', '170', '195', '218']) },
 	{ label: 'CPI NP 2005–2008 (UN)', cite: book('un-syb-53', 333, '123.2 132.6 140.5 156.9') },

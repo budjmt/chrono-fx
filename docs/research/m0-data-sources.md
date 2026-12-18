@@ -1583,6 +1583,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   47%. Also from the UN, B: Syria 1975–77, 16.4, 14.7 and 11.8% (was 11.5, 11.4 and 12.0); Nepal 2006–08, 7.6, 6.0 and 11.7% (was 6.9, 2.3 and 9.9); Guinea 2007–08, 22.8
   and 18.4% (was 18.2 and 23.1). From the IMF's months: Libya 1965, 6.5%, C (was 11.4); Burma 1961, 3.2%, A (was −0.1). Libya 1966–69 and Sudan 1986–89 keep their values at C, as
   the UN's differ. GUS allows reuse with its name. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-unsettled-years.md).
+- **Official prices of the USSR, Bulgaria and Romania; Sierra Leone; Austria and Taiwan (2026-12-18, R-020, R-115, R-011; the user's decisions):** the USSR 1953–88, Bulgaria 1953–79 and Romania
+  1961–69 take the state price indices the UN yearbooks print from the International Labour Office (`un-state-prices`, `sources/state-prices.ts`), C: they leave out shortages and private markets. Each joins the series that
+  follows, and a break keeps it from the years before. East Germany's, 1955–86, wait for 1987–90. Sierra Leone 2008–14 now takes the Bank of Sierra Leone's yearly rates, A, in place of the UN's set earlier the same day (14.84, 9.25, 17.76, 18.53, 13.34, 10.43 and
+  7.15%), and 2015 is 8.08%, B, worked out from its monthly table (was 6.7). The Austrian schilling is 21.36 to the dollar in 1950, C (was 19.996), from the BIS; 1949, and the Taiwan dollar in 1958, are C (were B). Evidence:
+  [R-020](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md), [R-115](investigations/R-115-yearly-prices/2026-12-18-sierra-leone-and-last-cases.md), [R-011](investigations/R-011-doubtful-midcentury-rates/2026-12-18-austria-1950-taiwan-1958.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

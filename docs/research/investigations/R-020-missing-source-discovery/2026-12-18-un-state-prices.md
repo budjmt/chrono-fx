@@ -1,6 +1,6 @@
 # R-020, R-021 · Official prices of the USSR, Bulgaria, Romania and East Germany (2026-12-18, Claude Code)
 
-Research only: no data changed. The _United Nations Statistical Yearbook_ prints the official price indices of all four, from the International Labour Office, in its table of consumer prices. They fill gaps listed as without a source.
+The user agreed to the proposals the same day, except East Germany, held until 1987–90 is found, and the changes are made. "The app" is the app before them. The _United Nations Statistical Yearbook_ prints the official price indices of all four, from the International Labour Office, in its table of consumer prices. They fill gaps listed as without a source.
 
 | Economy      | Years the UN prints, joined | In the app now            | New years        | Rise over the whole run     |
 | ------------ | --------------------------- | ------------------------- | ---------------- | --------------------------- |

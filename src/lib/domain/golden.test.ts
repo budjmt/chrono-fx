@@ -1693,8 +1693,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
 			['GR', 1833, 1941, 1944],
-			['BG', 1887, 1941, 1980],
-			['RO', 1921, 1941, 1970],
+			['BG', 1887, 1947, 1953],
+			['RO', 1921, 1947, 1961],
+			['RU', 1853, 1923, 1953],
 			['CU', 1904, 1934, 1937]
 		] as const) {
 			const s = history.cpi[e]!;
@@ -4590,16 +4591,17 @@ describe('golden: Spain’s weighted official rate, 1939–58 (R-002, R-070, 202
 });
 
 describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () => {
-	it('rates 1950–57 C, values unchanged, and 1958 B', () => {
+	it('rates 1950–58 C, values unchanged, and 1959 B', () => {
 		for (const [y, usd] of [
 			[1953, 53.2481],
-			[1957, 40.3551]
+			[1957, 40.3551],
+			[1958, 40.3551]
 		] as const) {
 			const r = run(1000, 'TWD', y, 'USD', y, 'cti');
 			expect(amount(r)).toBeCloseTo(usd, 3);
 			expect(r).toMatchObject({ ok: true, tier: 'C' });
 		}
-		expect(run(1000, 'TWD', 1958, 'USD', 1958, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(1000, 'TWD', 1959, 'USD', 1959, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 	});
 });
 
@@ -5610,7 +5612,7 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		}
 	});
 
-	it('takes official prices for Poland, and the UN’s for Sierra Leone, Syria, Nepal and Guinea (R-115)', () => {
+	it('takes official prices for Poland, its central bank’s for Sierra Leone, and the UN’s for Syria, Nepal and Guinea (R-115)', () => {
 		const rate = (e: string, y: number) => {
 			const c = history.cpi[e]!;
 			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
@@ -5624,10 +5626,12 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			['PL', 1990, 585.8, 'D'], // was 567.9
 			['PL', 1992, 43, 'A'], // was 46.1
 			['PL', 2025, 3.6, 'A'],
-			// UN yearbooks: issue 58, p. 288; issue 31, p. 748; issue 53, pp. 333 and 330.
-			['SL', 2008, 13.56, 'B'], // was 8.2
-			['SL', 2010, 20, 'B'], // was 7.2
-			['SL', 2014, 7.18, 'B'], // was 4.6
+			// The Bank of Sierra Leone's own.
+			['SL', 2008, 14.84, 'A'], // was 8.2
+			['SL', 2010, 17.76, 'A'], // was 7.2
+			['SL', 2014, 7.15, 'A'], // was 4.6
+			['SL', 2015, 8.08, 'B'], // was 6.7
+			// UN yearbooks: issue 31, p. 748; issue 53, pp. 333 and 330.
 			['SY', 1975, 16.44, 'B'], // was 11.5
 			['SY', 1976, 14.71, 'B'], // was 11.4
 			['NP', 2007, 5.96, 'B'], // was 2.3
@@ -5640,10 +5644,49 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		// The years on either side keep their growth.
 		expect(rate('PL', 1949)).toBeCloseTo(4.5, 1);
 		expect(rate('SL', 2007)).toBeCloseTo(11.6, 1);
-		expect(rate('SL', 2015)).toBeCloseTo(6.7, 1);
+		expect(rate('SL', 2016)).toBeCloseTo(10.9, 1);
 		expect(rate('SY', 1978)).toBeCloseTo(4.8, 1);
 		expect(rate('NP', 2009)).toBeCloseTo(11.1, 1);
 		for (let y = 1986; y <= 1989; y++) expect(tierAt(history.cpi.SD!, y)).toBe('C');
+	});
+
+	it('has the official prices of the USSR, Bulgaria and Romania, as C (R-020)', () => {
+		const c = (e: string, y: number) => {
+			const s = history.cpi[e]!;
+			return s.values[y - s.start]!;
+		};
+		// UN Statistical Yearbooks, joined: 1980 = 100 is 112 in 1989 for the USSR.
+		for (const [e, a, b, ratio] of [
+			['RU', 1980, 1989, 1.12],
+			['RU', 1970, 1980, 1.03],
+			['RU', 1953, 1989, 1.0979],
+			['BG', 1979, 1980, 123 / 108],
+			['BG', 1953, 1958, 96 / 124],
+			['RO', 1961, 1963, 100 / 99],
+			['RO', 1963, 1970, 100 / 97]
+		] as const)
+			expect(c(e, b) / c(e, a), `${e} ${a}–${b}`).toBeCloseTo(ratio, 2);
+		for (const [e, y] of [
+			['RU', 1953],
+			['RU', 1988],
+			['BG', 1953],
+			['BG', 1979],
+			['RO', 1961],
+			['RO', 1969]
+		] as const)
+			expect(tierAt(history.cpi[e]!, y), `${e} ${y}`).toBe('C');
+		// 1961's new rouble was worth ten old ones, and prices carried on.
+		const r = run(100, 'SUR', 1970, 'SUR', 1989);
+		expect(amount(r)).toBeCloseTo(115.36, 1);
+		// Nothing is carried across the years without prices.
+		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
+	});
+
+	it('has the schilling’s trade rate for 1950, and 1949 as C (R-011)', () => {
+		const r = run(2136, 'ATS', 1950, 'USD', 1950, 'cti');
+		expect(amount(r)).toBeCloseTo(100, 6); // was 106.8
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(100, 'ATS', 1949, 'USD', 1949, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
 	it('reads the IMF outlook’s fiscal years, as C (R-115)', () => {

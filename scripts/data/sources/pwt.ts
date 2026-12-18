@@ -124,7 +124,7 @@ export function pwtFx(): Obs[] {
 }
 
 /** Penn World Table years when Taiwan still had several official rates, rated C (R-011). */
-export const TAIWAN_MULTIPLE = new Set([1957]);
+export const TAIWAN_MULTIPLE = new Set([1957, 1958]);
 
 export const pwtTaiwanFx = (): Obs[] =>
 	Object.entries(TAIWAN_XR).map(([y, value]) => ({

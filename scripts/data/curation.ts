@@ -357,6 +357,12 @@ export const FX_EXCLUDE: {
 				'The databases average August, at the old dong’s rate, with September to December. FX_PEGS has the official rate from 15 September.'
 			],
 			[
+				'ATS',
+				1950,
+				'',
+				'The IMF’s 19.996 mixes several rates. FX_PEGS has the one most trade used.'
+			],
+			[
 				'IQD',
 				2003,
 				'',
@@ -1232,6 +1238,19 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-011: the same for exporters all year; the basic rate of 14.40 ended on 6 October.
+	{
+		id: 'ATS',
+		to: 'USD',
+		ratio: 21.36,
+		years: [1950, 1950],
+		tier: 'C',
+		note: 'The rate for exports and most imports: 40% at 14.40 schillings and 60% at 26.00. Essential imports paid 14.40 until October, and tourists got 26.00.',
+		cite: book('bis-ar-1950', 156, [
+			'exporters of merchandise receive an effective rate of Sch. 21.36 = $1',
+			'the premium rate of Sch. 26 = $1 is applied'
+		])
+	},
 	// R-013: the remaining Asian gaps (OTHER-ASIA-REPORT.md there has each source and its checks).
 	{
 		id: 'X-ICP',
@@ -4837,6 +4856,17 @@ export const FX_BASIS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	{
+		id: 'ATS',
+		years: [1949, 1949],
+		tier: 'C',
+		note: 'Close to the official rate of 10. Until the devaluation of November, trade ran at about 13 schillings to the dollar for imports and 18 for exports, so treat it as a rough guide.',
+		cite: book(
+			'bis-ar-1950',
+			156,
+			'at rates of Sch. 13 to the dollar for imports and Sch. 18 for exports'
+		)
+	},
 	{
 		// R-016: the World Bank's figures in the civil war; dated quotes in 1996 run 52 to 80.
 		id: 'LRD',

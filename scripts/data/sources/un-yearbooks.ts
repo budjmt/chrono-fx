@@ -12,6 +12,7 @@ import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { seemhn } from './seemhn.js';
 import { YU_PRICES } from './hyperinflations.js';
+import { STATE_PRICES, STATE_PRICES_NOTE } from './state-prices.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
 export interface YearbookCpi {
@@ -27,6 +28,7 @@ export interface YearbookCpi {
 		| 'lon-syb-1942-44'
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
+		| 'un-state-prices'
 		| 'un-syb-1961'
 		| 'un-syb-1964'
 		| 'un-syb-1968'
@@ -250,6 +252,32 @@ const PORTUGUESE_AFRICA: YearbookCpi[] = [
 ];
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	// R-020: state prices. Nothing joins them to the years before (CPI_BREAKS).
+	{
+		area: 'RU',
+		source: 'un-state-prices',
+		where: 'issues 14 to 37 (USSR, state retail prices)',
+		values: STATE_PRICES.RU,
+		replaces: [1953, 1988],
+		tier: () => 'C',
+		scope: () => STATE_PRICES_NOTE
+	},
+	{
+		area: 'BG',
+		source: 'un-state-prices',
+		where: 'issues 14 to 33 (Bulgaria)',
+		values: STATE_PRICES.BG,
+		tier: () => 'C',
+		scope: () => STATE_PRICES_NOTE
+	},
+	{
+		area: 'RO',
+		source: 'un-state-prices',
+		where: 'issues 23 and 26 (Romania)',
+		values: STATE_PRICES.RO,
+		tier: () => 'C',
+		scope: () => STATE_PRICES_NOTE
+	},
 	...PORTUGUESE_AFRICA,
 	// R-112: nothing joins Macau's old index to the one from 1988, so it stands alone (CPI_BREAKS).
 	{
@@ -1339,13 +1367,13 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	ST: [1986],
 	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.
 	FK: [1990],
-	BG: [1980],
+	BG: [1953],
 	GR: [1944],
 	IQ: [1990],
 	MO: [1988],
 	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
 	JP: [1791],
-	RO: [1970],
+	RO: [1961],
 	DJ: [1989],
 	ZW: [2009]
 };
