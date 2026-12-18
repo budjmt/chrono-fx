@@ -1133,13 +1133,45 @@ export const FX_PEGS: {
 		)
 	},
 	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
+	...(
+		[
+			[1890, 82.3],
+			[1891, 82.5],
+			[1892, 78.8],
+			[1893, 73.1],
+			[1894, 65.8],
+			[1895, 61.1]
+		] as const
+	).map(([year, cents]) => ({
+		// R-104 (2026-12-17): the peso's market value, Kemmerer's yearly averages of Porto Rico's exchange
+		// on New York (from the Spanish Bank of Porto Rico; 1890 from Fritz Lundt & Co. of Mayagüez).
+		id: 'X-PRP' as const,
+		to: 'USD' as const,
+		ratio: 100 / cents,
+		years: [year, year] as [number, number],
+		tier: 'B' as const,
+		note: `The year's average of Porto Rico's exchange on New York, ${cents} US cents to the peso. From 1886, with Mexican pesos dated after 1886 kept out, the peso passed on a fiduciary standard, above its silver.`,
+		cite: book('kemmerer-1916-pr', year < 1892 ? 235 : 236, 'Year, average')
+	})),
 	{
 		id: 'X-PRP',
 		to: 'ESP',
 		ratio: 0.2,
-		years: [1884, 1899],
+		years: [1884, 1889],
 		tier: 'C',
-		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island; the rate the peso traded at fell below it after 1898.',
+		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island, to 1889 and from 1896; for 1890–1895 the market rate on New York is used (Kemmerer).',
+		cite: doc(
+			'eswiki-peso-pr',
+			'Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas.'
+		)
+	},
+	{
+		id: 'X-PRP',
+		to: 'ESP',
+		ratio: 0.2,
+		years: [1896, 1899],
+		tier: 'C',
+		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island, to 1889 and from 1896; for 1890–1895 the market rate on New York is used (Kemmerer).',
 		cite: doc(
 			'eswiki-peso-pr',
 			'Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas.'

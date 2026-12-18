@@ -1521,7 +1521,10 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    da Moeda Açoriana_ (Angra do Heroísmo, 2003), the lead; it mentions monetary crises "durante a primeira parte do
    século XIX".
 2. **Puerto Rican peso (`X-PRP`):** a better source for 1812–1883, now the Spanish dollar's silver at D (Spanish
-   Wikipedia's "ocho reales que equivalían a ocho reales españoles").
+   Wikipedia's "ocho reales que equivalían a ocho reales españoles"). Since 2026-12-17, 1890–1895 at Kemmerer's yearly averages of the
+   exchange on New York (Modern Currency Reforms, 1916, Appendix A, pp. 235–236, read from the page images: 82.3, 82.5,
+   78.8, 73.1, 65.8 and 61.1 US cents), B, replacing the five-peseta par for those years; his source for 1878 (Úbeda y
+   Delgado, Isla de Puerto Rico, pp. 90–91) is a lead for the earlier years.
 3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
    Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
    the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.

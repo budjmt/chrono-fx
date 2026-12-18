@@ -1568,6 +1568,15 @@ export const BOOKS = {
 	// R-104: the Philippine peso's gold value under the "fiduciary standard" of 1877–1898. Public domain
 	// (1916). Google's scan has no text layer; the page cited is read by OCR. Printed pages; the scan lacks
 	// pp. 248–249, so the offset (15) holds only from p. 250 to about p. 260.
+	// The same scan's Appendix A on Porto Rico, pp. 235–236 (PDF pages 254–255): the table read by OCR.
+	'kemmerer-1916-pr': {
+		citation:
+			'Kemmerer, E. W. (1916). Modern Currency Reforms: A History and Discussion of Recent Currency Reforms in India, Porto Rico, Philippine Islands, Straits Settlements and Mexico. New York: Macmillan',
+		url: 'https://archive.org/details/moderncurrencyr00klemgoog',
+		file: '.cache/books/kemmerer-1916.pdf',
+		offset: 19,
+		ocrPages: [235, 236]
+	},
 	'kemmerer-1916': {
 		citation:
 			'Kemmerer, E. W. (1916). Modern Currency Reforms: A History and Discussion of Recent Currency Reforms in India, Porto Rico, Philippine Islands, Straits Settlements and Mexico. New York: Macmillan',
