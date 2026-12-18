@@ -143,7 +143,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
 | [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
-| [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | open       |             | R-077                                        |
+| [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | claimed    | Claude Code | R-077                                        |
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 
 Next free ID: **R-110**.
@@ -4149,3 +4149,8 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-077](#r-077) (2026-12-17); s
   England's 11.15 (1353) and France's 12.0 (1361), yet raising it worsens the livre tournois. The app gives 75 soldi to the florin in 1325
   where Shaw has 60 in 1324. Which ratio and which silver content of the lira do dated sources support?
 - **Acceptance:** S1–S5.
+
+**Claimed 2026-12-17 by Claude Code (shared checkout):** [report](investigations/R-105-florin-1324-1374/REPORT.md).
+Zanetti's table of the florin in soldi (1775) supports a ratio of about 11.2 for 1350–1374, not 9.4, and a lira of
+14.5–16.8 g for 1320–1336, not 12.8–14.4 g. Shaw's 60 soldi of 1324 misreads Zanetti. Waiting on the user's decision
+between these and Cipolla's and Malanima's figures.
