@@ -4564,9 +4564,23 @@ async function harperGoldDenarius(): Promise<Standard[]> {
 }
 
 /** A coin's standards as points: coins per troy ounce of its metal. */
+/**
+ * Citations given to the anchor builders below (anchorsOf and the sterling-rate helpers), gathered for
+ * `pnpm data:citations` as they are made, so that no list of standards goes unchecked for want of being
+ * named in ANCIENT_CITES.
+ */
+const ANCHOR_CITES: { label: string; cite: Citation }[] = [];
+const checked = (label: string, cites: Citation[]) => {
+	for (const cite of cites) ANCHOR_CITES.push({ label, cite });
+};
+const checkedOne = (label: string, cite: Citation): Citation => {
+	checked(label, [cite]);
+	return cite;
+};
 const anchorsOf = (standards: Standard[]): AncientAnchor[] =>
 	standards.map((s) => {
 		const [from, to] = s.years;
+		checked(`ANCIENT ${s.source} ${from}–${to}`, s.cites);
 		return {
 			// The middle of its years, holding for half of them either side: 864–877 is 870.5 ± 6.5, so
 			// the point covers exactly its years (R-064), as the other builders' points do.
@@ -9049,7 +9063,7 @@ const rixdollar = (
 	value: 20 / shillings,
 	tier,
 	source: 'chalmers-1893',
-	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${(20 / shillings).toFixed(3)} rix-dollars to the pound sterling (derived). ${cites.map(citeText).join(' ')}`
+	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${(20 / shillings).toFixed(3)} rix-dollars to the pound sterling (derived). ${cites.map((c) => citeText(checkedOne(`ANCIENT rix-dollar ${years.join('–')}`, c))).join(' ')}`
 });
 /**
  * The Madras star pagoda (R-097, 2026-12-17): 42.048 grains of fine gold by law before 1818, from
@@ -9099,7 +9113,7 @@ const guilder = (
 	...(range ? { low: range[0], high: range[1] } : {}),
 	tier,
 	source: 'chalmers-1893',
-	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${value} guilders to the pound sterling. ${citeText(cite)}`
+	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${value} guilders to the pound sterling. ${citeText(checkedOne(`ANCIENT X-GYG ${years.join('–')}`, cite))}`
 });
 const GUIANA_1829 = CHALMERS(133, [
 	'which had not been higher than',
@@ -9181,7 +9195,7 @@ const ACKIE = (
 	value,
 	tier,
 	source: 'chalmers-1893',
-	note: `${y0 === y1 ? y0 : `${y0}–${y1}`}: ${how}, ${Math.round(value * 1000) / 1000} ackies to the pound sterling. ${citeText(cite)}`
+	note: `${y0 === y1 ? y0 : `${y0}–${y1}`}: ${how}, ${Math.round(value * 1000) / 1000} ackies to the pound sterling. ${citeText(checkedOne(`ANCIENT X-GHA ${y0}–${y1}`, cite))}`
 });
 const GOLD_COAST_ACKIE: AncientAnchor[] = [
 	ACKIE(
@@ -9273,7 +9287,59 @@ const CEYLON_FIXED = [
 		'up till 1805, the fixed exchange at which the Colonial Government sold their bills'
 	)
 ];
+const CODRINGTON = (page: number, quote: string | string[]) => book('codrington-1924', page, quote);
+const CODRINGTON_TABLE = CODRINGTON(145, 'Value of rix-dollar calculated on that of various coins');
+/** Codrington's value of the Dutch rix-dollar in pence (first column of his table), with its range. */
+const dutchRixdollar = (
+	year: Year,
+	pence: number,
+	how: string,
+	range?: [number, number]
+): AncientAnchor => ({
+	...rixdollar([year, year], pence / 12, 'C', `${how}, ${pence}d by Codrington’s reckoning`, [
+		CODRINGTON_TABLE
+	]),
+	...(range ? { low: 240 / range[1], high: 240 / range[0] } : {}),
+	source: 'codrington-1924'
+});
 const CEYLON_RIXDOLLAR: AncientAnchor[] = [
+	{
+		...rixdollar(
+			[1785, 1786],
+			42.2 / 12,
+			'C',
+			'the Spanish dollar at 63 Indian stuivers (1784), 42.2d by Codrington’s reckoning',
+			[CODRINGTON_TABLE]
+		),
+		source: 'codrington-1924'
+	},
+	dutchRixdollar(1787, 31.0, 'the Ceylon rupee of 1787, of 127.09 grains fine, at 30 stuivers'),
+	dutchRixdollar(1788, 31.5, 'the Spanish dollar at 84 to 85 Indian stuivers', [31.3, 31.7]),
+	dutchRixdollar(
+		1791,
+		27.2,
+		'the Spanish dollar at 96 to 99 Indian stuivers in copper',
+		[26.8, 27.7]
+	),
+	dutchRixdollar(1792, 27.4, 'the ducatoon at its usual 50 per cent premium, 120 Indian stuivers'),
+	dutchRixdollar(1793, 28.5, 'the ducatoon sold for 114 to 117 Indian stuivers', [28.1, 28.9]),
+	dutchRixdollar(1795, 27.4, 'the ducatoon at its 50 per cent premium'),
+	dutchRixdollar(
+		1796,
+		22.0,
+		'at the end of Dutch rule, the ducatoon at 150 and the Spanish dollar at 120 Indian stuivers',
+		[21.9, 22.0]
+	),
+	{
+		...rixdollar(
+			[1800, 1800],
+			20 / 9.375,
+			'C',
+			'the currency notes of March 1800, at 3¾ rix-dollars to the star pagoda of 8 shillings',
+			[CODRINGTON(147, 'rix-dollars went to the pound sterling')]
+		),
+		source: 'codrington-1924'
+	},
 	rixdollar(
 		[1801, 1805],
 		20 / 9.375,
@@ -11361,7 +11427,7 @@ function peggedAnchors(base: AncientAnchor[], rows: PegRow[], source: string): A
 				value: b.value * r.units,
 				tier: worstTier([b.tier, r.tier]),
 				source,
-				note: `${r.note} ${citeText(r.cite)}`
+				note: `${r.note} ${citeText(checkedOne(`ANCIENT ${source} ${r.years.join('–')}`, r.cite))}`
 			});
 			y = e + 1;
 		}
@@ -12536,5 +12602,6 @@ export const ANCIENT_CITES = [
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
-	...CASH_GOLD_CITES.map((cite) => ({ label: 'ANCIENT X-CNW in gold (Han, Tang)', cite }))
+	...CASH_GOLD_CITES.map((cite) => ({ label: 'ANCIENT X-CNW in gold (Han, Tang)', cite })),
+	...ANCHOR_CITES
 ];

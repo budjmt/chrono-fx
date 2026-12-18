@@ -1527,8 +1527,10 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    alongside the Portuguese real").
 5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
    find no date for the star type; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
-   1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar's sterling rate before 1801 (`X-LKR`; the Dutch rix-dollar
-   of account, 60 then 48 stuivers); the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
+   1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar before 1801 (`X-LKR`): done 2026-12-17 from Codrington,
+   Ceylon Coins and Currency (1924), p. 145's table of the rix-dollar in pence by the coins it was reckoned against
+   (42.2d in 1784, 31.0 in 1787, 31.3–31.7 in 1788, 26.8–27.7 in 1791, 27.4 in 1792, 28.1–28.9 in 1793, 27.4 in 1795,
+   about 22 in 1795/6, read from the page image), and p. 147's 9⅜ to the pound for the notes of 1800, all C; the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
    standard").
 
 - **Question:** for each, a dated figure and a source that gives it.

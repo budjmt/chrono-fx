@@ -192,6 +192,11 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Ceylon rix-dollar under the Dutch (Codrington)', () => {
+		near(amount(run(1, 'GBP', 1792, 'X-LKR', 1792)), 240 / 27.4, 1e-3);
+		near(amount(run(1, 'GBP', 1796, 'X-LKR', 1796)), 240 / 22, 1e-3);
+	});
+
 	it('the Gold Coast ackie of gold dust at 4s 6d (Chalmers)', () => {
 		near(amount(run(1, 'GBP', 1885, 'X-GHA', 1885)), 40 / 9, 1e-3);
 		expect(run(1, 'GBP', 1885, 'X-GHA', 1885)).toMatchObject({ tier: 'B' });

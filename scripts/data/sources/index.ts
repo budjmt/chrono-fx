@@ -376,6 +376,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'codrington-1924': {
+		id: 'codrington-1924',
+		name: 'Codrington, Ceylon Coins and Currency (1924): the rix-dollar in pence, 1780–1801',
+		url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
+		license: 'Public domain (1924; author died 1942)',
+		ref: {
+			type: 'book',
+			author: 'Codrington, H. W.',
+			date: '1924',
+			title: 'Ceylon Coins and Currency',
+			publisher: 'Colombo Museum',
+			detail: 'pp. 145 and 147',
+			url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
+			retrieved: '2026-12-17'
+		}
+	},
 	'chalmers-1893': {
 		id: 'chalmers-1893',
 		name: 'Chalmers, A History of Currency in the British Colonies (the Spanish dollar’s rating in each of the thirteen states, from Robert Morris, 1782)',

@@ -1565,6 +1565,16 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-104: the Ceylon rix-dollar under the Dutch, valued in pence, and the first British years. Public
+	// domain (Codrington died in 1942). The Tamil Virtual Academy's scan; its text layer is Tamil OCR, so the
+	// pages cited are read by OCR in English. Printed pages.
+	'codrington-1924': {
+		citation: 'Codrington, H. W. (1924). Ceylon Coins and Currency. Colombo: Colombo Museum',
+		url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
+		file: '.cache/books/codrington-1924.pdf',
+		offset: 13,
+		ocrPages: [145, 147]
+	},
 	// R-079: when the leu became Wallachia's money of account. Bucharest's city museum's journal,
 	// vol. VIII (1971), pp. 253–259, digitised by the museum; under copyright, so short quotes. The
 	// scan's text layer is garbled: read by OCR in Romanian. Printed pages.
