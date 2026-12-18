@@ -1294,6 +1294,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The League of Nations, 1941/42, p. 186: the Serbian dinar's peg is B, and the yuans of Japan's
 		// client governments in China are tied to the yen.
 		expect(run(100, 'X-RSO', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'B' });
+		// The karbovanets of occupied Ukraine at 10 to the Reichsmark (League of Nations, 1941/42,
+		// pp. 186–187); at par with the Soviet rouble it replaced, shown only.
+		near(amount(run(100, 'X-UAO', 1943, 'X-DER', 1943, 'cti')), 10, 1e-6);
+		// D, as the Reichsmark's own dollar rate is in 1942–1944.
+		expect(run(100, 'X-UAO', 1943, 'USD', 1943, 'cti')).toMatchObject({ tier: 'D' });
+		expect(history.lineage.find((l) => l.from === 'X-SUB' && l.to === 'X-UAO')).toMatchObject({
+			ratio: 1,
+			informational: true
+		});
 		near(amount(run(100, 'X-CNM', 1937, 'JPY', 1937, 'cti')), 100, 1e-6);
 		near(amount(run(100, 'X-CNF', 1939, 'JPY', 1939, 'cti')), 100, 1e-6);
 		near(amount(run(100, 'X-CNJ', 1940, 'JPY', 1940, 'cti')), 100, 1e-6);

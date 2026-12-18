@@ -1450,6 +1450,20 @@ export const FX_PEGS: {
 			'in Serbia, the old parity remains in force'
 		])
 	},
+	// R-095: the karbovanets of the Reichskommissariat Ukraine at the occupation's rate.
+	{
+		id: 'X-UAO',
+		to: 'X-DER',
+		ratio: 10,
+		years: [1942, 1944],
+		tier: 'C',
+		note: `The occupation’s rate, 10 karbovanets to the Reichsmark: the League of Nations gives the rouble in the occupied Soviet Union at 0.10 Reichsmark from June 1941, and the karbovanets at par with the rouble. What it bought fell faster: by the spring of 1944 it was nearly worthless, and from May 1944 it was widely refused (German Wikipedia, “Karbowanez”). ${citeText(book('lon-yearbook-1941-42', 186, 'Rouble = RM 0.10 (0.47)'))}`,
+		cite: book(
+			'lon-yearbook-1941-42',
+			187,
+			'in Ukraine, the Karbovanetz is equivalent to the rouble'
+		)
+	},
 	// R-095: the yuans of Japan's client governments in China, at the rates the League gives (the
 	// user's choice, 2026-12-16). The yen has no rates for 1942–1945, so these stop in 1941 for now.
 	{

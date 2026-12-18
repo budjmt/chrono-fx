@@ -1369,6 +1369,11 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   yuan of Central Bank of Manchukou notes were redeemed by the Tung Pei Bank" in 1948; no rate for either. The
   Mengjiang yuan's successor is not found. Both pages leave "what it became" empty until a currency and a rate are
   found (the user's decision: an ending is only for a currency nothing replaced).
+- **2026-12-17, Claude Code:** `X-UAO`, the karbovanets of the Reichskommissariat Ukraine (July 1942 – 1944), at 10
+  to the Reichsmark: the League's 1941/42 yearbook gives the occupied Soviet Union's rouble at 0.10 Reichsmark and
+  the karbovanets at par with it (pp. 186–187). See m0-data-sources.md. The Netherlands Indies stay open: Huff's
+  Table 3.5 (seigniorage in real terms) implies yearly deflators (7.0, 15.6, 32.0 for 1943–1945) that fit no
+  reading of Batavia's quarterly figures, so it doesn't settle the doubtful digits.
 
 <a id="r-096"></a>
 

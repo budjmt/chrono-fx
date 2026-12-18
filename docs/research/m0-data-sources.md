@@ -1875,6 +1875,15 @@ the user decided), with display-only links at par from the currency each replace
   after June 1941 (p. 209: dots for 1941–1944; New York's quotations of the yen were suspended from 26 July 1941,
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
+- **`X-UAO`, the karbovanets of the Reichskommissariat Ukraine (1942–1944)** (2026-12-17). The League's
+  _Statistical Year-Book 1941/42_, p. 186 (Table 93, read from the page image): "U.S.S.R. VI.41 Rouble = RM 0.10
+  (0.47)", and "X.42 … Lei 6" (Transnistria); p. 187, note: the Ostlandmark of the Baltic countries and White
+  Russia "equivalent to the Reichsmark; in Ukraine, the Karbovanetz is equivalent to the rouble". Pegged at 10
+  karbovanets to the Reichsmark, C; with the Reichsmark's own dollar rate D in these years, it converts at D.
+  Introduced on 25 July 1942 by the Central Bank of Ukraine at Rivne, at par with the Soviet rouble (a display-only
+  link from `X-SUB`), and annulled and destroyed after the Soviet return in 1944 (Wikipedia, "Karbovanets";
+  German Wikipedia, "Karbowanez"). Economy `UA`, which has no prices before 1991, so it converts within its own
+  years only. The Ostlandmark, at par with the Reichsmark, isn't added: it would only repeat the Reichsmark.
 
 ### The Siberian rouble, 1919–1920 (2026-12-17, R-096)
 

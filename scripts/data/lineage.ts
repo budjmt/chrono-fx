@@ -1524,6 +1524,12 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Replaced from late 1944 by the Yugoslav dinar of the Partisans, set in April 1945 at 20 Serbian (“Neditch”) dinars to the dinar. Each converts by its own value, not through this link.'
 	}),
+	// R-095: the karbovanets replaced the Soviet rouble at par in the Reichskommissariat Ukraine.
+	link('X-SUB', 'X-UAO', '1942-07-25', 1, 'C', {
+		...WIKI('Karbovanets', '2026-12-17'),
+		informational: true,
+		note: 'The Central Bank of Ukraine at Rivne issued karbovanets from 25 July 1942, at par with the Soviet rouble; Soviet notes above 5 roubles had to be surrendered, against receipts never paid (German Wikipedia, “Karbowanez”). After retaking Ukraine in 1944 the Soviet authorities annulled the karbovanets, and its holders were prosecuted as collaborators. Each converts by its own value, not through this link.'
+	}),
 	link('X-YUA', 'ITL', '1941-04-16', 100 / 30, 'B', {
 		...LEMKIN('X-YUA → ITL', 577, [
 			'Proclamation of the Duce on Regulations concerning Payments to be Made in the Occupied Yugoslav Territory',

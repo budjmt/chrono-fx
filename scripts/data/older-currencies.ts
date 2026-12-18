@@ -2352,6 +2352,27 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// R-095: the karbovanets of the Reichskommissariat Ukraine, issued by the Central Bank of
+		// Ukraine at Rivne from July 1942 and pegged to the Reichsmark; at par with the Soviet rouble it
+		// replaced there (lineage.ts).
+		id: 'X-UAO',
+		name: 'Ukrainian karbovanets (1942–1944)',
+		aliases: [
+			'Karbowanez',
+			'Reichskommissariat Ukraine',
+			'Zentralnotenbank Ukraine',
+			'occupied Ukraine'
+		],
+		issuers: ['UA'],
+		region: 'europe',
+		years: [1942, 1944],
+		economy: 'UA',
+		cite: wiki(
+			'Karbovanets',
+			'The karbovanets replaced the Soviet ruble at par and was in circulation between 1942 and 1945.'
+		)
+	},
+	{
 		// R-095: the Protectorate's koruna, pegged to the Reichsmark; at par with the Czechoslovak
 		// koruna at both ends (lineage.ts).
 		id: 'X-CZB',
