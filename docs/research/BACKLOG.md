@@ -1693,6 +1693,13 @@ sterling's, the franc's and the Deutsche Mark's.
     peg (27 June 1975) and the drachma's devaluation of 9 April 1953; dated the drachma's rate of 30 to 1 May 1954;
     and corrected the rial's event of 1975, a move from the dollar to the SDR, not a float. The reports give no day
     for the rest (JPY 1973, ZMK 1971, HKD 1972, LYD and BSD 1973, ATS 1976, BZD and GHC 1978, CLP and BWP 1979).
+  - Official histories on the web (read 2026-12-17) then settled five: the yen floated on 14 February 1973 (Japan's
+    Ministry of Finance); the Hong Kong dollar was pegged to the US dollar in July 1972 and floated only in November
+    1974 (HKMA); Belize pegged to the US dollar on 11 May 1976, not in 1978 (its central bank); the pula stayed
+    pegged to the US dollar from 1976 to June 1980, so Wikipedia's float of 1979 is dropped (Bank of Botswana); and
+    the Irish pound was devalued by 10% on 1 February 1993 (the Treasury's answer in Hansard, 6 May 1993; agreed the
+    weekend before). The IMF's 1983 report gave the pula's devaluation of 7 May 1982. Chile's central bank, the BIS
+    and SAMA did not serve their papers to a script: CLP 1999 (a communiqué of 2 September) and SAR 1986 stay by year.
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.

@@ -55,6 +55,36 @@ export const CONTEXT: Record<
 		context:
 			'Current rate of the Sudanese pound only: the midpoint of buy and sell quotes on the parallel market, which the site collects from informants and calls indicative. The official rate, which the other sources give, was a twentieth of it in December 2026. Used if no more than three days old.'
 	},
+	'event-mof-japan': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The date the yen was left to float, 14 February 1973, from the Japanese finance ministry’s history of its policy, marked on the currency’s line.'
+	},
+	'event-hkma-fx-history': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The Hong Kong dollar’s peg to the US dollar in 1972, its new rate of 1973 and its float of 1974, from the territory’s monetary authority, marked on the currency’s line.'
+	},
+	'event-cbbelize-peg-50': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The day the Belize dollar was pegged to the US dollar, from the country’s central bank, marked on the currency’s line.'
+	},
+	'event-bob-fx-chronology': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The pula’s first peg to the US dollar, in 1976, from the central bank’s chronology, marked on the currency’s line.'
+	},
+	'event-hansard-erm-1993': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The Irish pound’s devaluation of 1993, from the British Treasury’s answer to a question in Parliament, marked on the currency’s line.'
+	},
 	'event-imf': {
 		group: 'lineage',
 		tier: 'A',

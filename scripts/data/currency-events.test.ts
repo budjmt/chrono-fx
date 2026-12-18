@@ -134,6 +134,20 @@ describe('currency events (R-100)', () => {
 		expect(find('X-GRC', '1953-04-09')).toMatchObject({ rate: 30000, against: 'USD', tier: 'A' });
 	});
 
+	it('takes the pegs of Hong Kong, Belize and Botswana, and the yen’s float, from official histories', () => {
+		expect(find('JPY', '1973-02-14')).toMatchObject({
+			kind: 'float',
+			tier: 'A',
+			source: 'event-mof-japan'
+		});
+		expect(find('HKD', '1972')).toMatchObject({ kind: 'peg', rate: 5.65, against: 'USD' });
+		expect(find('HKD', '1974')).toMatchObject({ kind: 'float' });
+		expect(find('BZD', '1976-05-11')).toMatchObject({ kind: 'peg', rate: 2, tier: 'A' });
+		expect(find('BZD', '1978')).toBeUndefined();
+		expect(find('BWP', '1979')).toBeUndefined();
+		expect(find('IEP', '1993-02-01')).toMatchObject({ kind: 'devaluation', tier: 'A' });
+	});
+
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {
 		expect(find('INR', '1927-04-01')).toMatchObject({ kind: 'peg', against: 'GBP', tier: 'B' });
 		expect(find('INR', '1927-04-01')!.rate).toBeCloseTo(240 / 18, 3);

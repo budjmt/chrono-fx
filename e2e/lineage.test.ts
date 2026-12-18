@@ -7,7 +7,8 @@ import { stubLiveRates } from './helpers.js';
  * a view below, so steps of 1.4 views leave nothing out; each waits two frames for the drawing.
  */
 async function reveal(dialog: Locator, name: RegExp) {
-	const found = await dialog.locator('.timeline').evaluate(
+	// Not a card's coverage lines, also a .timeline, in a flyout still closing.
+	const found = await dialog.locator('.viewport > .timeline').evaluate(
 		async (el, [source, flags]) => {
 			const pattern = new RegExp(source!, flags);
 			const frames = () =>
@@ -264,7 +265,7 @@ test('a peg is marked on its currency’s line, and says what happened', async (
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	await dialog.getByRole('searchbox').fill('Hong Kong dollar');
-	const notch = await reveal(dialog, /^HKD pegged, /);
+	const notch = await reveal(dialog, /^HKD pegged, .*1983/);
 	await expect(notch).toBeVisible();
 	await notch.click();
 	const pop = page.locator('.card-pop');

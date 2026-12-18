@@ -7942,5 +7942,41 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'was unpegged in January 1958, and by the end of the year it had fallen by some 30 per cent'
 			)
 		]
+	},
+	{
+		record: 'MOF-JPY-1973-02-14',
+		replaces: 'JPY 1973 float',
+		event: {
+			currency: 'JPY',
+			date: '1973-02-14',
+			kind: 'float',
+			tier: 'A',
+			text: 'The yen left to float, as the US dollar was devalued by 10%.'
+		},
+		cites: [
+			b(
+				'mof-policy-1972',
+				71,
+				'announced a 10% devaluation of',
+				'the shift of the yen to the floating exchange rate system, effective February 14'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-BWP-1982-05-07',
+		event: {
+			currency: 'BWP',
+			date: '1982-05-07',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				14,
+				'On May 7 the Botswana pula was devalued by 10 percent against the currency'
+			)
+		]
 	}
 ];

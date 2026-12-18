@@ -28,6 +28,86 @@ const CFA_1994 = wiki(
 );
 
 const EVENTS = [
+	// From official histories, in place of Wikipedia's later or wrong years (R-100).
+	event(
+		{
+			currency: 'IEP',
+			date: '1993-02-01',
+			kind: 'devaluation',
+			text: 'The Irish pound devalued by 10% in the European Exchange Rate Mechanism.',
+			tier: 'A'
+		},
+		doc('hansard-erm-1993', ['the Irish punt was devalued by 10 per cent. on 1 February 1993'])
+	),
+	event(
+		{
+			currency: 'HKD',
+			date: '1972',
+			kind: 'peg',
+			rate: 5.65,
+			against: 'USD',
+			text: 'The Hong Kong dollar pegged to the US dollar instead of sterling, in July.',
+			tier: 'A'
+		},
+		doc('hkma-fx-history', [
+			'The Hong Kong dollar was pegged to the US dollar at US$1 to HK$5.65',
+			'Dec 1935 - Jun 1972'
+		])
+	),
+	event(
+		{
+			currency: 'HKD',
+			date: '1973',
+			kind: 'revaluation',
+			rate: 5.085,
+			against: 'USD',
+			text: 'The official rate raised in February, from 5.65 to 5.085 to the US dollar.',
+			tier: 'A'
+		},
+		doc('hkma-fx-history', [
+			'The official rate of the Hong Kong dollar was changed to US$1 to HK$5.085'
+		])
+	),
+	event(
+		{
+			currency: 'HKD',
+			date: '1974',
+			kind: 'float',
+			text: 'The Hong Kong dollar left to float, in November.',
+			tier: 'A'
+		},
+		doc('hkma-fx-history', [
+			'Nov 1974 - Oct 1983',
+			'The Hong Kong dollar became a floating currency'
+		])
+	),
+	event(
+		{
+			currency: 'BZD',
+			date: '1976-05-11',
+			kind: 'peg',
+			rate: 2,
+			against: 'USD',
+			text: 'The Belize dollar pegged to the US dollar instead of sterling.',
+			tier: 'A'
+		},
+		doc('cbbelize-peg-50', [
+			'pegged to the United States (U.S.) dollar at a fixed rate of BZ$2 to US$1',
+			'Adopted on 11 May 1976'
+		])
+	),
+	event(
+		{
+			currency: 'BWP',
+			date: '1976',
+			kind: 'peg',
+			rate: 1 / 1.15,
+			against: 'USD',
+			text: 'The pula introduced in August, pegged at US$1.15.',
+			tier: 'A'
+		},
+		doc('bob-fx-chronology', ['Pula introduced and pegged to the USD, at P1=USD1.15'])
+	),
 	// R-024 (2026-12-17, by the user's decision): the mon's official rate to the ryō, shown on its
 	// line only. The mon has no conversion, since its market rate floated (R-038).
 	event(
@@ -1316,16 +1396,6 @@ const EVENTS = [
 	),
 	event(
 		{
-			currency: 'HKD',
-			date: '1972',
-			kind: 'float',
-			text: 'The Hong Kong dollar’s peg to sterling ended.',
-			tier: 'B'
-		},
-		wiki('Sterling area', 'In 1972, Hong Kong finally ended the currency peg with sterling.')
-	),
-	event(
-		{
 			currency: 'LYD',
 			date: '1973',
 			kind: 'peg',
@@ -1397,21 +1467,6 @@ const EVENTS = [
 	),
 	event(
 		{
-			currency: 'BZD',
-			date: '1978',
-			kind: 'peg',
-			rate: 2,
-			against: 'USD',
-			text: 'The Belize dollar’s link to sterling abandoned, and a peg to the US dollar set.',
-			tier: 'B'
-		},
-		wiki(
-			'Belize dollar',
-			'In 1978, the link to the British pound of BZ$4 = £1 was abandoned and once again the Belize unit was pegged to the US dollar at a fixed rate of BZ$2 = US$1.'
-		)
-	),
-	event(
-		{
 			currency: 'GHC',
 			date: '1978',
 			kind: 'float',
@@ -1419,16 +1474,6 @@ const EVENTS = [
 			tier: 'B'
 		},
 		wiki('Ghanaian cedi', 'before the currency was floated in 1978.')
-	),
-	event(
-		{
-			currency: 'BWP',
-			date: '1979',
-			kind: 'float',
-			text: 'The pula unpegged, in January.',
-			tier: 'B'
-		},
-		wiki('Botswana pula', 'In January 1979, the pula was changed to a floating, unpegged currency.')
 	),
 	event(
 		{
@@ -2621,6 +2666,18 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41'
 		}
 	},
+	mof: {
+		id: 'event-mof-japan',
+		name: 'Ministry of Finance, Japan, Japanese fiscal and monetary policy, 1972–1990',
+		url: 'https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf',
+		ref: {
+			type: 'report',
+			author: 'Ministry of Finance, Japan, Policy Research Institute',
+			title: 'Japanese fiscal and monetary policy, 1972–1990',
+			detail: 'chapter 1.3',
+			url: 'https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 and 1934/35',
@@ -2636,11 +2693,13 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 	}
 };
 const officialSource = (cite: Citation) =>
-	cite.book?.startsWith('imf-')
-		? OFFICIAL_SOURCES.imf!
-		: cite.book?.startsWith('fed-bms')
-			? OFFICIAL_SOURCES['fed-bms']!
-			: OFFICIAL_SOURCES.league!;
+	cite.book === 'mof-policy-1972'
+		? OFFICIAL_SOURCES.mof!
+		: cite.book?.startsWith('imf-')
+			? OFFICIAL_SOURCES.imf!
+			: cite.book?.startsWith('fed-bms')
+				? OFFICIAL_SOURCES['fed-bms']!
+				: OFFICIAL_SOURCES.league!;
 
 const replaced = new Map(OFFICIAL_EVENTS.flatMap((o) => (o.replaces ? [[o.replaces, o]] : [])));
 const MERGED = [

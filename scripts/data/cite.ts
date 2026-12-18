@@ -431,6 +431,33 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131933/24-oktober-1969/',
 		html: true
 	},
+	// Central banks’ and official histories, for currency events (R-100).
+	'hansard-erm-1993': {
+		citation:
+			'House of Commons, written answer on the Exchange Rate Mechanism, 6 May 1993 (Hansard, vol. 224, c. 188W)',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1993/may/06/exchange-rate-mechanism',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1993/may/06/exchange-rate-mechanism',
+		html: true
+	},
+	'hkma-fx-history': {
+		citation: 'Hong Kong Monetary Authority, “History of Hong Kong’s Exchange Rate System”',
+		url: 'https://www.hkma.gov.hk/eng/key-functions/money/history-of-hong-kongs-exchange-rate-system/',
+		text: 'https://www.hkma.gov.hk/eng/key-functions/money/history-of-hong-kongs-exchange-rate-system/',
+		html: true
+	},
+	'cbbelize-peg-50': {
+		citation:
+			'Central Bank of Belize, “Belize Commemorates 50 Years of Exchange Rate Stability” (11 May 2026)',
+		url: 'https://www.centralbank.org.bz/detail-pages/news/2026/05/11/belize-commemorates-50-years-of-exchange-rate-stability',
+		text: 'https://www.centralbank.org.bz/detail-pages/news/2026/05/11/belize-commemorates-50-years-of-exchange-rate-stability',
+		html: true
+	},
+	'bob-fx-chronology': {
+		citation: 'Bank of Botswana, “Exchange Rate – Chronology”',
+		url: 'https://bankofbotswana.bw/content/exchange-rate-chronology',
+		text: 'https://bankofbotswana.bw/content/exchange-rate-chronology',
+		html: true
+	},
 	'bog-evolution': {
 		citation: 'Bank of Ghana, “Evolution of Currency in Ghana”',
 		url: 'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',
@@ -2074,6 +2101,13 @@ export const BOOKS = {
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1980.pdf',
 		file: '.cache/sources/ar1980.pdf',
 		offset: 15
+	},
+	'mof-policy-1972': {
+		citation:
+			'Ministry of Finance, Japan, Policy Research Institute, Japanese fiscal and monetary policy, 1972–1990, ch. 1.3',
+		url: 'https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf',
+		file: '.cache/sources/mof-policy-1972-ch1-3.pdf',
+		offset: -69
 	},
 	'imf-areaer-1981': {
 		citation:
