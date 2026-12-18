@@ -2595,6 +2595,42 @@ export const BOOKS = {
 		file: '.cache/books/laughlin-1895.pdf',
 		offset: 70
 	},
+	// R-116: currency events before 1914. Public domain, read from archive.org's copies; their own text layers.
+	'conant-1915': {
+		citation:
+			'Conant, C. A. (1915). A History of Modern Banks of Issue (5th ed.). New York: G. P. Putnam’s Sons',
+		url: 'https://archive.org/details/historyofmodernb00conauoft',
+		file: '.cache/books/conant-1915.pdf',
+		offset: 18
+	},
+	'willis-1901': {
+		citation:
+			'Willis, H. P. (1901). A History of the Latin Monetary Union. Chicago: University of Chicago Press',
+		url: 'https://archive.org/details/historyoflatinmo00willuoft',
+		file: '.cache/books/willis-1901.pdf',
+		offset: 16
+	},
+	'muhleman-1895': {
+		citation: 'Muhleman, M. L. (1895). Monetary Systems of the World. New York: Charles H. Nicoll',
+		url: 'https://archive.org/details/monetarysystemso00muhl',
+		file: '.cache/books/muhleman-1895.pdf',
+		offset: 12
+	},
+	'subercaseaux-1922': {
+		citation:
+			'Subercaseaux, G. (1922). Monetary and Banking Policy of Chile. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/monetarybankingp00subeuoft',
+		file: '.cache/books/subercaseaux-1922.pdf',
+		offset: 16
+	},
+	// The same edition as kemmerer-1916, in a scan with a text layer.
+	'kemmerer-1916-text': {
+		citation:
+			'Kemmerer, E. W. (1916). Modern Currency Reforms: A History and Discussion of Recent Currency Reforms in India, Porto Rico, Philippine Islands, Straits Settlements and Mexico. New York: Macmillan',
+		url: 'https://archive.org/details/moderncurrencyre00kemmuoft',
+		file: '.cache/books/kemmerer-1916-toronto.pdf',
+		offset: 26
+	},
 	// Gold in paper pounds, 1797–1820 (R-066).
 	'tooke-1838-2': {
 		citation:

@@ -1,0 +1,563 @@
+/**
+ * Currency events before 1914, research task R-116: payments in coin suspended and resumed, parities
+ * set in gold or in another currency, and coins made lighter by law, where no new currency came of it.
+ *
+ * The kinds are R-100's: `inconvertible` for a suspension; `peg` for a return to convertibility or a
+ * parity set by law, as for the returns to gold of 1925–1929; `devaluation` for less metal in the coin
+ * or a lower official rate. Closing the mints to silver with the notes still paid is none of these, and
+ * is left out (docs/research/investigations/R-116-early-events). Nearly all come from histories of the
+ * time or since, so tier B. Russia and Greece kept the Julian calendar: their events are dated by the
+ * year, with the day, where known, in the text as the source prints it.
+ */
+import { book, bookText, wiki, type BookId, type Citation } from './cite.js';
+import type { CurrencyEvent } from '../../src/lib/domain/types.js';
+
+export interface EarlyEvent {
+	event: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>;
+	cites: [Citation, ...Citation[]];
+}
+
+const early = (
+	currency: string,
+	date: string,
+	kind: CurrencyEvent['kind'],
+	text: string,
+	cites: Citation | [Citation, ...Citation[]],
+	at?: { rate: number; against: string }
+): EarlyEvent => ({
+	event: { currency, date, kind, ...at, text, tier: 'B' },
+	cites: Array.isArray(cites) ? cites : [cites]
+});
+const conant = (page: number, ...quote: string[]) => book('conant-1915', page, quote);
+const b = (id: BookId, page: number, ...quote: string[]) => book(id, page, quote);
+/** Units per pound sterling, from a rate in pence to the unit. */
+const pence = (d: number) => ({ rate: 240 / d, against: 'GBP' });
+
+export const EARLY_EVENTS: EarlyEvent[] = [
+	// Britain and Ireland.
+	early(
+		'GBP',
+		'1797-02-27',
+		'inconvertible',
+		'The Bank of England stopped paying its notes in cash, by an order in council of the day before. The “Restriction” lasted until 1821.',
+		b(
+			'cannan-1919-intro',
+			11,
+			'First thing on Sunday morning, February 26',
+			'should forbear issuing any cash in payment',
+			'Opening as usual on Monday morning'
+		)
+	),
+	early(
+		'GBP',
+		'1821-05-01',
+		'peg',
+		'The Bank of England paid its notes in coin again, at the old gold parity.',
+		[
+			b('cannan-1919-intro', 34, 'full Resumption took place on May i, 1821'),
+			conant(114, 'specie payments were resumed in coin at the date fixed by law')
+		]
+	),
+	early(
+		'X-IEO',
+		'1797',
+		'inconvertible',
+		'The Bank of Ireland was told to stop paying its notes in coin when the Bank of England did.',
+		conant(
+			103,
+			'The Bank of Ireland was directed to suspend specie payments at the same time as the Bank of England'
+		)
+	),
+	// The United States.
+	early(
+		'USD',
+		'1834-06-28',
+		'devaluation',
+		'An act cut the gold in the dollar by about 6%. The silver dollar kept its weight.',
+		bookText('laughlin-1895', [
+			'By the act of June 28, 1834, a new regulation of the weight and value of gold coins was adopted, and about 6 per cent taken from the weight of each dollar'
+		])
+	),
+	early(
+		'USD',
+		'1861',
+		'inconvertible',
+		'The banks stopped paying in coin at the end of December, and the government followed. The “greenbacks”, notes not payable in coin, came in February 1862.',
+		[
+			conant(
+				400,
+				'the banks voted to suspend specie payments on',
+				'The government necessarily followed'
+			),
+			bookText('laughlin-1895', [
+				'The act of February 25, 1862, issued',
+				'of United States legal-tender notes to the amount of $150,000,000'
+			])
+		]
+	),
+	early(
+		'USD',
+		'1879-01-01',
+		'peg',
+		'The Treasury paid its notes in coin again: the greenback back at par with the gold dollar.',
+		[
+			bookText('laughlin-1895', ['resumption of specie payments, January 1, 1879']),
+			b('muhleman-1895', 28, 'A Resumption of Specie Payments')
+		]
+	),
+	// France, Belgium and Italy.
+	early(
+		'X-FRR',
+		'1848',
+		'inconvertible',
+		'After the February revolution the Bank of France’s notes were made legal tender and no longer paid in coin, in March.',
+		conant(
+			51,
+			'specie payments by authority of the provisional government',
+			'it was not until ten days later (March 25, 1848)'
+		)
+	),
+	early(
+		'X-FRR',
+		'1850-08-06',
+		'peg',
+		'A law ended the notes’ forced currency: the Bank of France paid in coin again.',
+		conant(53, 'legal tender of the bills came to an end by the law of August 6, 1850')
+	),
+	early(
+		'X-FRR',
+		'1870-08-12',
+		'inconvertible',
+		'The Bank of France was allowed to stop paying its notes in coin, in the war with Prussia.',
+		b(
+			'willis-1901',
+			109,
+			'specie payments were suspended by the Bank of France. That institution was authorized, on August 12, to cease redeeming its notes on demand'
+		)
+	),
+	early(
+		'X-FRR',
+		'1878-01-01',
+		'peg',
+		'The notes’ forced currency ended, the state having paid down its debt to the Bank of France. The Bank had been paying out some coin since 1873.',
+		[
+			b(
+				'willis-1901',
+				175,
+				'forct reached its close',
+				'uary i, 1878, the debt of the state to the bank'
+			),
+			conant(55, 'francs on December 31, 1877', 'since November 7, 1873')
+		]
+	),
+	early(
+		'BEF',
+		'1848-03-20',
+		'inconvertible',
+		'An act gave the notes of the two banks of issue forced currency, after both stopped paying in coin.',
+		conant(
+			278,
+			'compelled both existing banks to suspend specie payments',
+			'by an act of March 20, 1848, giving forced legal tender character to their bills'
+		)
+	),
+	early(
+		'ITL',
+		'1866-04-30',
+		'inconvertible',
+		'Italy stopped payments in coin on the eve of war with Austria: the “corso forzoso”.',
+		[
+			bookText('shaw-1895', ['Italy to the suspension of cash payments on 30th April 1866']),
+			conant(19, 'Suspension of specie payments was decreed at the outbreak of the war in 1866')
+		]
+	),
+	early('ITL', '1883', 'peg', 'Italy paid its notes in coin again, with gold borrowed abroad.', [
+		bookText('laughlin-1895', ['Italy has resumed specie payments, in 1883']),
+		b('willis-1901', 207, 'by redeeming the notes in that metal')
+	]),
+	// The Netherlands' mint closures are not here: see the note at the top. Germany's and Austria's lands.
+	early(
+		'X-AHG',
+		'1811-03-15',
+		'devaluation',
+		'State bankruptcy: the paper gulden was cut to a fifth of its value and exchanged for new notes, the “Viennese money”, by a decree opened on this day.',
+		conant(
+			223,
+			'one-fifth of their original value and substituted redemption notes',
+			'ing on March 15, 1811'
+		)
+	),
+	early(
+		'X-AHG',
+		'1848',
+		'inconvertible',
+		'The National Bank was freed from paying its notes in coin, with Hungary in revolt.',
+		conant(225, 'authorizing the bank to suspend')
+	),
+	early(
+		'X-AHG',
+		'1859-04-29',
+		'inconvertible',
+		'War with Italy ended the return to silver begun in November 1858: the bank was again freed from paying in coin. The gulden’s notes stayed inconvertible until the krone replaced it.',
+		conant(
+			228,
+			'on April 29, 1859, the bank was again released from the obligation of coin redemption'
+		)
+	),
+	// Russia and Finland.
+	early(
+		'X-RUE',
+		'1855',
+		'inconvertible',
+		'Payments in coin stopped during the Crimean War.',
+		b('muhleman-1895', 82, 'specie payments have been suspended since 1855')
+	),
+	early(
+		'X-RUE',
+		'1863',
+		'inconvertible',
+		'An attempt to pay the notes in coin again, on a scale rising to par by 1864, was given up (19 November, as printed).',
+		conant(255, 'coin redemption was suspended by a ukase of November 19, 1863')
+	),
+	early(
+		'X-RUE',
+		'1885',
+		'peg',
+		'The gold rouble was made slightly lighter, to equal 4 French francs (17 December, as printed). The paper rouble stayed inconvertible, and below it.',
+		wiki(
+			'Russian ruble',
+			'On 17 December 1885, a new standard was adopted which did not change the silver ruble but reduced the gold content to 1.161 grams, pegging the gold ruble to the French franc at a rate of 1 ruble = 4 francs.'
+		),
+		{ rate: 1 / 4, against: 'X-FRR' }
+	),
+	early(
+		'X-RUE',
+		'1897',
+		'peg',
+		'On the gold standard: the rouble set at two-thirds of the old gold rouble (2⅔ francs), near the paper rouble’s market rate, and the notes paid in gold (14 November, as printed).',
+		[
+			conant(
+				267,
+				'This was done by the ukase of November 14, 1897',
+				'announce readiness to pay gold on demand'
+			),
+			wiki('Russian ruble', 'This rate was revised in 1897 to 1 ruble = 22⁄3 francs')
+		],
+		{ rate: 3 / 8, against: 'X-FRR' }
+	),
+	early(
+		'X-FIR',
+		'1878',
+		'peg',
+		'The markka was tied to gold, at the French franc’s weight, by a decree of August 1877 that also ended the free coinage of silver.',
+		[
+			wiki('Finnish markka', 'In 1878 the markka was tied to a gold standard'),
+			conant(
+				274,
+				'the adoption by decree of August 9, 1877, of a gold-standard law and the suspension of free coinage of silver'
+			)
+		]
+	),
+	// Southern Europe and the Balkans.
+	early(
+		'X-PTR',
+		'1854-07-29',
+		'peg',
+		'Portugal took the gold standard, with the British sovereign legal tender at 4,500 réis.',
+		[
+			b('muhleman-1895', 80, 'was superseded in 1854 (law of July 29) by the single-gold standard'),
+			wiki(
+				'Portuguese real',
+				'from 1854 to 1891 the British gold sovereign or £1 coin was widely accepted in circulation with a value of 4$500'
+			)
+		],
+		{ rate: 4500, against: 'GBP' }
+	),
+	early('X-PTR', '1891', 'inconvertible', 'Portugal left the gold standard.', [
+		wiki('Portuguese real', "During Portugal's gold standard era from 1854 to 1891"),
+		b(
+			'muhleman-1895',
+			81,
+			'Specie payments were suspended some years ago and irredeemable notes circulate'
+		)
+	]),
+	early(
+		'X-GRR',
+		'1877',
+		'inconvertible',
+		'A law gave the banks’ notes forced currency (20 June, as printed).',
+		conant(326, 'A law of June 20, 1877, gave forced legal tender quality')
+	),
+	early(
+		'X-GRR',
+		'1884',
+		'peg',
+		'The notes were brought back to par with coin, for under two years.',
+		conant(326, 'The money was restored to par in 1884')
+	),
+	early(
+		'X-GRR',
+		'1885',
+		'inconvertible',
+		'Payments in coin were suspended again, in October.',
+		conant(326, 'suspension of specie payments was thought necessary again in October, 1885')
+	),
+	early(
+		'X-RSN',
+		'1873',
+		'peg',
+		'The dinar was pegged at par to the French franc, until 1894.',
+		wiki(
+			'Serbian dinar',
+			'Between 1873 and 1894, the dinar was pegged at par to the French franc.'
+		),
+		{ rate: 1, against: 'X-FRR' }
+	),
+	...(
+		[
+			['1899', 'inconvertible', 'The gold standard was suspended, until 1906.'],
+			['1906', 'peg', 'Back on the gold standard, after seven years.'],
+			['1912', 'inconvertible', 'The gold standard was suspended again.']
+		] as const
+	).map(([date, kind, text]) =>
+		early(
+			'BGO',
+			date,
+			kind,
+			text,
+			wiki(
+				'Bulgarian lev',
+				'The gold standard was suspended between 1899 and 1906 and suspended again in 1912.'
+			)
+		)
+	),
+	// Latin America.
+	early(
+		'X-BRS',
+		'1833',
+		'devaluation',
+		'A new legal par in sterling, of a little over 43 pence to the milréis. The old one was 67½.',
+		conant(499, 'was five shillings seven and a half pence', 'basis of three shillings seven and')
+	),
+	early(
+		'X-BRS',
+		'1846',
+		'devaluation',
+		'The legal par was cut to 27 pence to the milréis (1,000 réis), where it stayed for the rest of the century. The paper milréis moved around it.',
+		conant(
+			500,
+			'became necessary in 1846, by which the par of the milreis was fixed at twenty-seven pence'
+		),
+		{ rate: 240_000 / 27, against: 'GBP' }
+	),
+	early(
+		'X-BRS',
+		'1906-12-26',
+		'peg',
+		'The Conversion Office opened, giving notes for gold and gold for notes at 15 pence to the milréis (1,000 réis).',
+		conant(
+			505,
+			'The Conversion Office was opened on December 26, 1906',
+			'deliver paper for gold at the fixed rate of 15 pence'
+		),
+		{ rate: 240_000 / 15, against: 'GBP' }
+	),
+	early(
+		'ARM',
+		'1885-01-01',
+		'inconvertible',
+		'The National Bank stopped paying its notes in coin.',
+		conant(518, 'of the National Bank of the Argentine Republic on January i, 1885')
+	),
+	early(
+		'ARM',
+		'1899',
+		'peg',
+		'A law of November fixed the paper peso at 44 gold centavos, and a Conversion Office exchanged notes and gold at that rate.',
+		conant(
+			510,
+			'the nation will convert the total amount of bills in circulation into gold at the rate of forty',
+			'From the opening of the Conversion Office'
+		)
+	),
+	early(
+		'X-CLS',
+		'1865-09-24',
+		'inconvertible',
+		'A law let the banks’ notes go unpaid in coin, in the war with Spain.',
+		[
+			b('subercaseaux-1922', 81, 'The law of September 24, 1865, authorized the government'),
+			b('subercaseaux-1922', 82, 'The notes were to be inconvertible until January 31, 1866')
+		]
+	),
+	early(
+		'X-CLS',
+		'1866-08-31',
+		'peg',
+		'The banks paid their notes in coin again.',
+		conant(513, 'was decreed in 1865, but was brought to an end on August 31, 1866')
+	),
+	early(
+		'X-CLS',
+		'1878-07-23',
+		'inconvertible',
+		'A law made the banks’ notes inconvertible, as their coin ran out. Chile stayed on paper until 1895.',
+		b(
+			'subercaseaux-1922',
+			89,
+			'On July 23, 1878, twenty-six days after the loan, the law declaring the bank notes inconvertible was promulgated'
+		)
+	),
+	early(
+		'X-CLS',
+		'1895-06-01',
+		'peg',
+		'On gold, at 18 pence to the peso: notes paid in a lighter gold coin.',
+		b(
+			'subercaseaux-1922',
+			111,
+			'The conversion of the paper money was to commence on June 1, 1895',
+			'was adopted as the exchange value of the peso constituting the monetary unit'
+		),
+		pence(18)
+	),
+	early(
+		'X-CLS',
+		'1898-07-31',
+		'inconvertible',
+		'Back to paper money after three years, with a run on the banks and war with Argentina feared.',
+		[
+			b(
+				'subercaseaux-1922',
+				118,
+				'the law of July 31, 1898, re-established the regime of paper currency'
+			),
+			conant(514, 'caused a run upon the banks at Santiago')
+		]
+	),
+	early(
+		'COP',
+		'1871',
+		'peg',
+		'Colombia took the gold standard, with the peso at 5 French francs.',
+		wiki(
+			'Colombian peso',
+			'In 1871, Colombia adopted the gold standard, pegging the peso to the French franc at a rate of 1 peso = 5 francs.'
+		),
+		{ rate: 1 / 5, against: 'X-FRR' }
+	),
+	early(
+		'COP',
+		'1886',
+		'inconvertible',
+		'Convertibility was suspended, and paper money lost most of its value over the next years.',
+		wiki('Colombian peso', 'This peg only lasted until 1886, when convertibility was suspended.')
+	),
+	early(
+		'X-GTP',
+		'1870',
+		'peg',
+		'The peso was pegged at 5 French francs.',
+		wiki(
+			'Guatemalan peso',
+			'In 1870, the peso was pegged to the French franc at a rate of 1 peso = 5 francs.'
+		),
+		{ rate: 1 / 5, against: 'X-FRR' }
+	),
+	early(
+		'X-GTP',
+		'1895',
+		'inconvertible',
+		'Convertibility was suspended, and the paper peso fell.',
+		wiki('Guatemalan peso', 'convertibility was suspended in 1895')
+	),
+	early(
+		'ECS',
+		'1898-11-03',
+		'peg',
+		'Ecuador went from silver to gold, with the sucre at 2 shillings sterling.',
+		wiki(
+			'Ecuadorian sucre',
+			'prompted Ecuador to switch to the gold standard on 3 November 1898, with the sucre tied to 732.224 mg of fine gold (equivalent to 2 shillings sterling)'
+		),
+		pence(24)
+	),
+	early(
+		'PES',
+		'1897-04-09',
+		'peg',
+		'A law closed the mints to silver, and the sol was then held at 24 pence: a tenth of the new gold libra, which equalled the pound sterling.',
+		conant(
+			520,
+			'to free coinage by a law of April 9, 1897',
+			'The sole, the old silver unit, was to be made worth 24 pence, or one-tenth part of the libra'
+		),
+		pence(24)
+	),
+	early(
+		'MXP',
+		'1905-03-25',
+		'peg',
+		'Mexico went from silver to gold, with the peso at 0.75 g of fine gold, about half a US dollar.',
+		[
+			conant(
+				493,
+				'On March 25, 1905, therefore, although silver had then receded to about 26 pence, the new gold standard was put into effective operation'
+			),
+			wiki('Mexican peso', [
+				'In 1905 the peso was solely defined as 0.75 g fine gold.',
+				'The U.S. dollar was worth 2.00 silver pesos from 1905 to 1929'
+			])
+		],
+		{ rate: 2, against: 'USD' }
+	),
+	// Asia.
+	early(
+		'INR',
+		'1893-06-26',
+		'peg',
+		'India closed its mints to silver and offered 15 rupees for a gold sovereign (16 pence to the rupee). That was a ceiling at first: the rupee reached it only later.',
+		[
+			b(
+				'kemmerer-1916-text',
+				35,
+				'Indian mints to the free coinage of silver',
+				'On June 26 it passed Act Number VIII of 1893'
+			),
+			b(
+				'kemmerer-1916-text',
+				108,
+				'When the Indian mints were closed in 1893 the Indian Government offered to give'
+			)
+		],
+		pence(16)
+	),
+	early(
+		'JPY',
+		'1897-10-01',
+		'peg',
+		'Japan went from silver to gold, with half the gold of the old gold yen (49.8 US cents). The law is of March, and silver yen were exchanged from this day.',
+		conant(
+			562,
+			'became law on March 26, 1897',
+			'The amount of gold in the old standard yen was reduced by one-half',
+			'The value of the new yen in United States currency was 49.8 cents'
+		),
+		{ rate: 1 / 0.498, against: 'USD' }
+	),
+	early(
+		'X-SSD',
+		'1906-01-29',
+		'peg',
+		'The Straits dollar was fixed at 2s 4d sterling: 60 dollars to 7 pounds.',
+		b('kemmerer-1916-text', 417, 'at the rate of sixty dollars for seven pounds sterling'),
+		pence(28)
+	),
+	early(
+		'THB',
+		'1908',
+		'peg',
+		'Siam went from silver to gold.',
+		wiki('Thai baht', 'again in 1908, converting the baht to the gold standard')
+	)
+];

@@ -156,6 +156,35 @@ describe('currency events (R-100)', () => {
 		expect(find('ITL', '1927-12-21')).toMatchObject({ rate: 19, against: 'USD' });
 	});
 
+	it('marks suspensions, resumptions and parities before 1914 (R-116)', () => {
+		expect(find('GBP', '1797-02-27')).toMatchObject({
+			kind: 'inconvertible',
+			tier: 'B',
+			source: 'event-cannan-1919-intro'
+		});
+		expect(find('GBP', '1821-05-01')).toMatchObject({ kind: 'peg' });
+		expect(find('USD', '1861')).toMatchObject({
+			kind: 'inconvertible',
+			source: 'event-conant-1915'
+		});
+		expect(find('USD', '1879-01-01')).toMatchObject({ kind: 'peg' });
+		expect(find('X-FRR', '1870-08-12')).toMatchObject({ kind: 'inconvertible' });
+		expect(find('ITL', '1866-04-30')).toMatchObject({ kind: 'inconvertible' });
+		// Pence to the unit: India 16, the Straits 28, Chile 18, Brazil 27 to 1,000 réis.
+		for (const [c, d, p] of [
+			['INR', '1893-06-26', 16],
+			['X-SSD', '1906-01-29', 28],
+			['X-CLS', '1895-06-01', 18],
+			['X-BRS', '1846', 0.027]
+		] as const) {
+			expect(find(c, d)).toMatchObject({ against: 'GBP', tier: 'B' });
+			expect(240 / find(c, d)!.rate!, c).toBeCloseTo(p, 6);
+		}
+		// 2⅔ francs to the rouble; the Julian date stays in the text, so dated by the year.
+		expect(1 / find('X-RUE', '1897')!.rate!).toBeCloseTo(8 / 3, 10);
+		expect(find('X-RUE', '1897-11-14')).toBeUndefined();
+	});
+
 	it('are in date order, each once, each quoted from a source', () => {
 		const dates = CURRENCY_EVENTS.map((e) => e.date);
 		expect(dates).toEqual([...dates].sort());

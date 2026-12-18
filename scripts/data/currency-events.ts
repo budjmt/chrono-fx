@@ -5,10 +5,12 @@
  * A first set of well-known events, each quoted from its Wikipedia article (tier B, as the
  * lineage's Wikipedia links are). Research task R-100 added the IMF's par values of 1946–1972 and
  * the suspensions of the gold standard in 1929–1934 (currency-events-official.ts), which correct
- * some of these: there the official date, rate and tier win, and both quotes are checked.
+ * some of these: there the official date, rate and tier win, and both quotes are checked. The events
+ * before 1914 are R-116's, in currency-events-early.ts.
  */
 import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
-import { doc, DOCS, wiki, type Citation } from './cite.js';
+import { BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
+import { EARLY_EVENTS } from './currency-events-early.js';
 import { OFFICIAL_EVENTS } from './currency-events-official.js';
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
@@ -2701,6 +2703,25 @@ const officialSource = (cite: Citation) =>
 				? OFFICIAL_SOURCES['fed-bms']!
 				: OFFICIAL_SOURCES.league!;
 
+/** The histories behind the events before 1914 (R-116), each a source of its own. */
+const EARLY_SOURCES: Source[] = (
+	[
+		['cannan-1919-intro', 'Cannan, E. (Ed.)', '1919', 'The paper pound of 1797–1821'],
+		['conant-1915', 'Conant, C. A.', '1915', 'A history of modern banks of issue'],
+		['kemmerer-1916-text', 'Kemmerer, E. W.', '1916', 'Modern currency reforms'],
+		['laughlin-1895', 'Laughlin, J. L.', '1895', 'The history of bimetallism in the United States'],
+		['muhleman-1895', 'Muhleman, M. L.', '1895', 'Monetary systems of the world'],
+		['shaw-1895', 'Shaw, W. A.', '1895', 'The history of currency, 1252 to 1894'],
+		['subercaseaux-1922', 'Subercaseaux, G.', '1922', 'Monetary and banking policy of Chile'],
+		['willis-1901', 'Willis, H. P.', '1901', 'A history of the Latin Monetary Union']
+	] as const satisfies [BookId, string, string, string][]
+).map(([id, author, date, title]) => ({
+	id: `event-${id}`,
+	name: BOOKS[id].citation,
+	url: BOOKS[id].url,
+	ref: { type: 'book' as const, author, date, title, url: BOOKS[id].url }
+}));
+
 const replaced = new Map(OFFICIAL_EVENTS.flatMap((o) => (o.replaces ? [[o.replaces, o]] : [])));
 const MERGED = [
 	...EVENTS.filter(({ event: e }) => !replaced.has(keyOf(e))).map(({ event, cite }) => ({
@@ -2722,6 +2743,11 @@ const MERGED = [
 		} as CurrencyEvent;
 		if (!event.kind || !event.text) throw new Error(`R-100 ${o.record}: no kind or text`);
 		return { event, cites: [...o.cites, ...keep] };
+	}),
+	...EARLY_EVENTS.map(({ event, cites }) => {
+		const cite = cites[0];
+		const source = cite.book ? `event-${cite.book}` : 'wikipedia';
+		return { event: { ...event, source, citation: cite.citation, url: cite.url }, cites };
 	})
 ];
 
@@ -2745,7 +2771,8 @@ export const EVENT_SOURCES: Source[] = [
 			}
 		};
 	}),
-	...Object.values(OFFICIAL_SOURCES)
+	...Object.values(OFFICIAL_SOURCES),
+	...EARLY_SOURCES
 ].filter((src) => CURRENCY_EVENTS.some((e) => e.source === src.id));
 
 /** The quotes behind them, for the citation check (citations.ts). */

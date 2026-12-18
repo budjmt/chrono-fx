@@ -154,7 +154,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
-| [R-116](#r-116) | Currency events before 1914                                                      | P2  | claimed    | Claude Code | R-100                                        |
+| [R-116](#r-116) | Currency events before 1914                                                      | P2  | handed-off | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | claimed    | Claude Code | R-024                                        |
@@ -4767,6 +4767,11 @@ catalogue has 233 currencies that start before 1900, and 187 of them have no eve
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
   follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
   two defensible sources goes to the user first.
+
+**Handed off 2026-12-18 by Claude Code** (commit `R-116: …`): [report and handoff](investigations/R-116-early-events/REPORT.md). 51 events
+for 25 currencies are in the app, tier B, in `scripts/data/currency-events-early.ts`. Two decisions wait for the user: a new kind
+for a change of metal standard (recommended; eleven such events have checked quotes), and whether Spain left gold in 1883 or 1891
+(1891 recommended).
 
 <a id="r-117"></a>
 

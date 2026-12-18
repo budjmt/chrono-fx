@@ -103,6 +103,53 @@ export const CONTEXT: Record<
 		context:
 			'The returns to gold of 1925–1929, from the notes to the 1929 year-book’s exchange table, and when about thirty currencies left the gold standard in 1929–1934, from the 1934/35 year-book’s table of currency depreciation, marked on their lines in the lineage timeline.'
 	},
+	'event-conant-1915': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Payments in coin suspended and resumed, and parities set in gold, before 1914, in some fifteen currencies from Austria to Japan, from a history of the banks of issue, marked on the currencies’ lines in the lineage timeline.'
+	},
+	'event-cannan-1919-intro': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The Bank of England’s suspension of payments in cash in 1797 and their return in 1821, marked on sterling’s line.'
+	},
+	'event-laughlin-1895': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The dollar’s lighter gold coin of 1834, the return to payments in coin in 1879, and Italy’s of 1883, from a history of bimetallism, marked on the currencies’ lines.'
+	},
+	'event-muhleman-1895': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Portugal’s gold standard of 1854 and Russia’s suspension of payments in coin from 1855, from a survey of the world’s money in 1895, marked on the currencies’ lines.'
+	},
+	'event-willis-1901': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The French franc’s suspension of payments in coin in 1870 and the end of the notes’ forced currency in 1878, marked on its line.'
+	},
+	'event-shaw-1895': {
+		group: 'lineage',
+		tier: 'B',
+		context: 'The day Italy stopped payments in coin, 30 April 1866, marked on the lira’s line.'
+	},
+	'event-subercaseaux-1922': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Chile’s suspensions of 1865, 1878 and 1898 and its gold peso of 1895, with their laws, marked on the peso’s line.'
+	},
+	'event-kemmerer-1916-text': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The closing of India’s mints to silver in 1893 and the Straits dollar’s sterling rate of 1906, marked on the currencies’ lines.'
+	},
 	definition: {
 		group: 'rates',
 		tier: 'A',
