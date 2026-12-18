@@ -3733,6 +3733,8 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   Stewart) and 1836 (£161, the mean of Martin's twelve months), C. Still open: exchange for 1776–1787; pounds for St
   Vincent, St Lucia, Tobago, Trinidad and the Bahamas, for which Kelly (1821) and Martin (1839) give rates; the other
   islands' rates of 1836, recorded in the report.
+- 2026-12-18: proposed, awaiting the user's decision: pounds for St Vincent, St Lucia, Trinidad and the Bahamas, and
+  none for Tobago ([proposal](investigations/R-076-west-indies-exchange/FIVE-ISLANDS.md)).
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 
