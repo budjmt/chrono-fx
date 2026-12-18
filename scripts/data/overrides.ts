@@ -9532,6 +9532,102 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'пришло в раздачу 106 рублев'
 		)
 	},
+	'X-CNG': {
+		position: 'before',
+		cite: read(
+			'申報 (Shanghai), November 1948, no. 25411, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1948.11-401',
+			'每份售金圓伍角'
+		)
+	},
+	'X-CNN': {
+		position: 'after',
+		cite: read(
+			'申報 (Shanghai), November 1944, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1944.11-319',
+			'今日本報壹張售捌圓'
+		)
+	},
+	'X-CNF': {
+		position: 'after',
+		cite: read(
+			'青島新民報 (Qingdao), 20 February 1940, p. 1, the paper’s price',
+			'https://archive.org/details/qingdao-xinminbao-1940.02.20',
+			'半年 六元五角'
+		)
+	},
+	'X-CNM': {
+		position: 'after',
+		cite: read(
+			'盛京時報 (Fengtian, now Shenyang), 28 April 1936, p. 1, the paper’s price',
+			'https://archive.org/details/shengjing-shibao-1936.04.28',
+			'每月一圓四角（國幣）'
+		)
+	},
+	'X-TWY': {
+		position: 'after',
+		cite: read(
+			'臺灣日日新報 (Taipei), 4 January 1938, p. 1, the paper’s price',
+			'https://archive.org/details/twnnsp-1938.01.04',
+			'一ケ月前金壹圓五拾錢'
+		)
+	},
+	'X-CNT': {
+		position: 'after',
+		cite: read(
+			'申報 (Shanghai), 12 June 1872, p. 8, prices of cloth',
+			'https://archive.org/details/shenbao-1872.06.12/page/n3',
+			'花羽紗 萬花 四兩'
+		)
+	},
+	'X-CNW': {
+		position: 'after',
+		cite: read(
+			'申報 (Shanghai), 12 June 1872, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1872.06.12',
+			'零賣每張八文'
+		)
+	},
+	'X-CNJ': {
+		position: 'after',
+		cite: read(
+			'蒙疆年鑑 (Mengjiang Yearbook), 1944, p. 419, a grant to the women’s association in Zhangjiakou',
+			'https://archive.org/details/1944_20260111/page/n420',
+			'同會に補助金二百圓を交付し'
+		)
+	},
+	'X-CNL': {
+		position: 'after',
+		cite: read(
+			'欽定戶部軍需則例 (the Board of Revenue’s regulations for army supply, compiled by Agui, Heshen and others), vol. 1, loans to officers',
+			'https://archive.org/details/02089766.cn/page/n50',
+			'遊擊借銀二百兩'
+		)
+	},
+	'X-JPC': {
+		position: 'after',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 13, a sum on changing silver into cash',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'銀壱匁に銭八拾文にして'
+		)
+	},
+	'X-JPR': {
+		position: 'after',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
+	'X-JPM': {
+		position: 'after',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -11050,6 +11146,103 @@ export const CITED_SYMBOLS: Record<
 			'пришло в раздачу 106 рублев'
 		),
 		note: 'The quotation is in modern letters. The book writes the word in full in its sentences.'
+	},
+	'X-CNG': {
+		symbol: '金圓',
+		cite: read(
+			'申報 (Shanghai), November 1948, no. 25411, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1948.11-401',
+			'每份售金圓伍角'
+		),
+		note: 'The price is five jiao, half a gold yuan.'
+	},
+	'X-CNN': {
+		symbol: '圓',
+		cite: read(
+			'申報 (Shanghai), November 1944, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1944.11-319',
+			'今日本報壹張售捌圓'
+		)
+	},
+	'X-CNF': {
+		symbol: '元',
+		cite: read(
+			'青島新民報 (Qingdao), 20 February 1940, p. 1, the paper’s price',
+			'https://archive.org/details/qingdao-xinminbao-1940.02.20',
+			'半年 六元五角'
+		)
+	},
+	'X-CNM': {
+		symbol: '圓',
+		cite: read(
+			'盛京時報 (Fengtian, now Shenyang), 28 April 1936, p. 1, the paper’s price',
+			'https://archive.org/details/shengjing-shibao-1936.04.28',
+			'每月一圓四角（國幣）'
+		)
+	},
+	'X-TWY': {
+		symbol: '圓',
+		cite: read(
+			'臺灣日日新報 (Taipei), 4 January 1938, p. 1, the paper’s price',
+			'https://archive.org/details/twnnsp-1938.01.04',
+			'一ケ月前金壹圓五拾錢'
+		)
+	},
+	'X-CNT': {
+		symbol: '兩',
+		cite: read(
+			'申報 (Shanghai), 12 June 1872, p. 8, prices of cloth',
+			'https://archive.org/details/shenbao-1872.06.12/page/n3',
+			'花羽紗 萬花 四兩'
+		)
+	},
+	'X-CNW': {
+		symbol: '文',
+		cite: read(
+			'申報 (Shanghai), 12 June 1872, p. 1, the paper’s price',
+			'https://archive.org/details/shenbao-1872.06.12',
+			'零賣每張八文'
+		)
+	},
+	'X-CNJ': {
+		symbol: '圓',
+		cite: read(
+			'蒙疆年鑑 (Mengjiang Yearbook), 1944, p. 419, a grant to the women’s association in Zhangjiakou',
+			'https://archive.org/details/1944_20260111/page/n420',
+			'同會に補助金二百圓を交付し'
+		)
+	},
+	'X-CNL': {
+		symbol: '兩',
+		cite: read(
+			'欽定戶部軍需則例 (the Board of Revenue’s regulations for army supply, compiled by Agui, Heshen and others), vol. 1, loans to officers',
+			'https://archive.org/details/02089766.cn/page/n50',
+			'遊擊借銀二百兩'
+		)
+	},
+	'X-JPC': {
+		symbol: '文',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 13, a sum on changing silver into cash',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'銀壱匁に銭八拾文にして'
+		)
+	},
+	'X-JPR': {
+		symbol: '両',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
+	'X-JPM': {
+		symbol: '匁',
+		cite: read(
+			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
+			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
+			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',

@@ -495,7 +495,19 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-ESB': 'll.',
 			'X-ESV': 'libras',
 			'X-XRG': 'fl.',
-			'X-RUM': 'рублев'
+			'X-RUM': 'рублев',
+			'X-CNG': '金圓',
+			'X-CNN': '圓',
+			'X-CNF': '元',
+			'X-CNM': '圓',
+			'X-TWY': '圓',
+			'X-CNT': '兩',
+			'X-CNW': '文',
+			'X-CNJ': '圓',
+			'X-CNL': '兩',
+			'X-JPC': '文',
+			'X-JPR': '両',
+			'X-JPM': '匁'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -566,6 +578,18 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-ESV')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-XRG')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-RUM')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-CNG')?.notation).toMatchObject({ position: 'before' });
+		expect(index.get('X-CNN')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNF')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNM')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-TWY')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNT')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNW')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNJ')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNL')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-JPC')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-JPR')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-JPM')?.notation).toMatchObject({ position: 'after' });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
