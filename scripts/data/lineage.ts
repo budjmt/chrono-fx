@@ -1335,8 +1335,14 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The “digital bolívar”, worth Bs.S 1,000,000; the code VES was kept'
 	}),
 	// Syria. The new pound kept the code SYP (X-SYL in PRE_ISO).
-	link('X-SYL', 'SYP', '2026-01-01', 100, 'B', {
-		...WIKI('Syrian pound', '2026-12-03'),
+	link('X-SYL', 'SYP', '2026-01-01', 100, 'A', {
+		...OFFICIALS(
+			'X-SYL → SYP',
+			doc('sy-293-2025', [
+				'وتسحب من التداول ابتداءً من تاريخ 01/01/2026',
+				'كل 100 ليرة سورية من العملة القديمة الخاضعة للسحب من التداول تعادل 1 ليرة سورية من العملة الجديدة'
+			])
+		),
 		note: 'The new pound is worth 100 old ones; the code SYP was kept'
 	}),
 	// Zimbabwe. The central bank never adopted the code ZWN for the second dollar, and ZWL was used
@@ -2142,15 +2148,27 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Slovak koruna replaced the Czechoslovak koruna at par, at 10 to the Reichsmark until it was devalued to 11.62 on 1 October 1940.'
 	}),
-	link('X-CZB', 'X-CSR', '1945-11-01', 1, 'B', {
-		...WIKI('Bohemian and Moravian koruna', '2026-12-16'),
+	link('X-CZB', 'X-CSR', '1945-11-01', 1, 'A', {
+		...OFFICIALS(
+			'X-CZB → X-CSR',
+			doc('cs-91-1945', [
+				'Měnovou jednotkou na celém území Československé republiky je počínajíc dnem 1. listopadu 1945 československá koruna',
+				'Československá koruna nahrazuje v poměru 1 : 1 dosavadní korunové měnové jednotky (Kč, K, Ks) ve všech právních poměrech'
+			])
+		),
 		informational: true,
-		note: 'Replaced by the reconstituted Czechoslovak koruna at par.'
+		note: 'The decree has the new koruna replace “the existing koruna units (Kč, K, Ks)” at 1:1 in all legal relations. Notes and deposits were blocked and released only in part.'
 	}),
-	link('X-SKS', 'X-CSR', '1945-11-01', 1, 'B', {
-		...WIKI('Slovak koruna (1939–1945)', '2026-12-16'),
+	link('X-SKS', 'X-CSR', '1945-11-01', 1, 'A', {
+		...OFFICIALS(
+			'X-SKS → X-CSR',
+			doc('cs-91-1945', [
+				'Měnovou jednotkou na celém území Československé republiky je počínajíc dnem 1. listopadu 1945 československá koruna',
+				'Československá koruna nahrazuje v poměru 1 : 1 dosavadní korunové měnové jednotky (Kč, K, Ks) ve všech právních poměrech'
+			])
+		),
 		informational: true,
-		note: 'Replaced by the reconstituted Czechoslovak koruna at par.'
+		note: 'The decree has the new koruna replace “the existing koruna units (Kč, K, Ks)” at 1:1 in all legal relations. Notes and deposits were blocked and released only in part.'
 	}),
 	// R-024: the act's art. 5 exchanged notes at 100:1, art. 9 converted sums in laws at 100:3, and the
 	// Council of Ministers' instructions of 28 October 1950 (Monitor Polski A-117, items 1451–1452)
@@ -3548,11 +3566,26 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	}),
-	link('X-ATC', 'ATS', '1945-11-30', 1.5, 'C', {
+	link('X-ATC', 'ATS', '1945-12-21', 1.5, 'C', {
 		...WIKI('Austrian schilling'),
-		note: 'Through the Reichsmark: 1.50 old schillings to one in 1938, and one to a new schilling in 1945, for the first 150 each person had'
+		seeAlso: ALSO(
+			'X-ATC → ATS',
+			book('at-schillinggesetz-3', 1, [
+				'Vom 21. Dezember 1945 an ist in der Republik Österreich der Schilling die einzige Rechnungseinheit',
+				'im Verhältnis eine Reichsmark gleich ein Schilling'
+			])
+		),
+		note: 'Through the Reichsmark: 1.50 old schillings to one in 1938, and one to a new schilling from 21 December 1945, under an act of 30 November. Only the first 150 each person had were paid out in cash.'
 	}),
-	link('X-HUK', 'X-HUP', '1927-01-01', 12_500, 'B', WIKI('Hungarian korona')),
+	link('X-HUK', 'X-HUP', '1927-01-01', 12_500, 'A', {
+		...OFFICIALS(
+			'X-HUK → X-HUP',
+			doc(
+				'hu-1925-xxxv',
+				'A koronában való kötelező számítás helyébe a 1927. évi január hó 1-től a pengőértékben való kötelező számítás lép. Koronának pengőre való átszámításánál 12,500 koronát egy pengőnek kell számítani.'
+			)
+		)
+	}),
 	// Asian predecessors (Wikipedia): "40,000 old dollars per one new dollar" (15 June 1949);
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
@@ -3823,9 +3856,15 @@ export const LINEAGE: LineageLink[] = [
 		seeAlso: [WIKI('Kyrgyz som').ref],
 		note: '200 roubles per som'
 	}),
-	link('RUR', 'KZT', '1993-11-15', 500, 'B', {
-		...WIKI('Kazakhstani tenge'),
-		note: '500 roubles per tenge'
+	link('RUR', 'KZT', '1993-11-15', 500, 'A', {
+		...OFFICIALS(
+			'RUR → KZT',
+			doc('kz-komissiya-1993', [
+				'15 ноября 1993 г. с 08.00 часов (время местное) на территории Республики Казахстан вводится в обращение национальная валюта',
+				'по обменному курсу 1 тенге за 500 рублей'
+			])
+		),
+		note: '500 roubles per tenge. A resident over 16 could exchange up to 100,000 roubles in cash, once, between 15 and 20 November 1993.'
 	}),
 	link('RUR', 'AMD', '1993-11-22', 200, 'A', {
 		...OFFICIALS(
@@ -3855,13 +3894,25 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'In circulation from 7 May 1992 alongside rouble notes, “declared equal in value to the Soviet ruble”; the only legal tender from 20 July'
 	}),
-	link('RUR', 'EEK', '1992-06', 10, 'B', {
-		...WIKI('Estonian kroon'),
-		note: '“replacing the Soviet rouble at a rate of 1 KR = 10 Rbls”; each person could change at most 1,500 roubles'
+	link('RUR', 'EEK', '1992-06', 10, 'A', {
+		...OFFICIALS(
+			'RUR → EEK',
+			book('ee-valuutakomitee-2014', 26, [
+				'Eesti rahareform toimus 20. juunil 1992',
+				'10 rubla võrdsustati 1 krooniga'
+			])
+		),
+		note: 'On 20 June 1992, at 10 roubles to the kroon, by the Bank of Estonia’s own history; each person could change at most 1,500 roubles (Wikipedia, “Estonian kroon”)'
 	}),
-	link('RUR', 'AZM', '1992-08-15', 10, 'B', {
-		...WIKI('Azerbaijani manat'),
-		note: 'Introduced on 15 August 1992 at 10 roubles to the manat'
+	link('RUR', 'AZM', '1992-08-15', 10, 'A', {
+		...OFFICIALS(
+			'RUR → AZM',
+			doc('az-48-1992', [
+				'to issue to circulation the national currency of the Republic of Azerbaijan — the manat from 15 August 1992 onward',
+				'to determine the ratio of 1 manat: 10 rubles in all settlements'
+			])
+		),
+		note: 'Introduced on 15 August 1992 at 10 roubles to the manat, beside the rouble, which stayed legal tender'
 	}),
 	link('RUR', 'LTT', '1992-10-01', 1, 'B', {
 		...WIKI('Lithuanian talonas'),
@@ -3905,9 +3956,19 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Issued from May 1992 at 10 roubles to the Belarusian ruble; the only legal tender from 18 May 1994'
 	}),
-	link('RUR', 'UZS', '1994-07-01', 1000, 'B', {
-		...WIKI('Uzbekistani som', '2026-12-11'),
-		note: 'By way of the first sum, which replaced the rouble at par on 15 November 1993; the sum of 1 July 1994 was 1,000 of those'
+	link('RUR', 'UZS', '1994-07-01', 1000, 'A', {
+		...OFFICIALS(
+			'RUR → UZS',
+			doc('uz-up-870-1994', [
+				'в соотношении 1000 сум-купонов к одному суму',
+				'с 1 июля 1994 года законным платежным средством на территории Республики Узбекистан является «Сум»'
+			]),
+			doc('uz-550-1993', [
+				'Ввести в обращение с 15 ноября 1993 года на территории Республики Узбекистан «Сум-купоны»',
+				'в соотношении 1 «сум-купон» к 1 рублю образца 1961—1992 годов'
+			])
+		),
+		note: 'By way of the sum-coupon, which came in beside the rouble at par on 15 November 1993; the sum of 1 July 1994 was 1,000 of those'
 	}),
 	link('RUR', 'TJR', '1995-05-10', 100, 'B', {
 		seeAlso: ALSO(
@@ -4098,8 +4159,16 @@ export const LINEAGE: LineageLink[] = [
 
 	// ── Several ratios applied, or the reference is weak ─────────────────────────
 	link('DDM', 'DEM', '1990-07-01', 1, 'C', {
-		...WIKI('East German mark'),
-		note: '1:1 for wages, prices and basic savings (used here); 2:1 for larger savings and debts; 3:1 for speculative money'
+		...OFFICIALS(
+			'DDM → DEM',
+			doc('de-staatsvertrag-1990', [
+				'Mit Wirkung vom 1. Juli 1990 wird die Deutsche Mark als Währung in der Deutschen Demokratischen Republik eingeführt',
+				'sowie weitere wiederkehrende Zahlungen werden im Verhältnis 1 zu 1 umgestellt',
+				'werden grundsätzlich im Verhältnis 2 zu 1 auf Deutsche Mark umgestellt'
+			])
+		),
+		seeAlso: [WIKI('East German mark').ref],
+		note: '1:1 for wages, pensions, rents and other regular payments (used here) and for savings up to a limit set by age; 2:1 for other claims and debts; 3:1 for speculative money (Wikipedia, “East German mark”)'
 	}),
 	// Across the 1945–46 hyperinflation: the price index has the same 4 × 10²⁹ in it (marton-2012).
 	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'B', {
@@ -4128,9 +4197,15 @@ export const LINEAGE: LineageLink[] = [
 		note: 'In the Soviet zone “prices, wages, salaries, pensions, and taxes were converted at 1:1” (used here); each person received up to 70 Reichsmarks in couponed notes at par, and further cash went into accounts at 10:1'
 	}),
 	// R-024: more changeovers from Wikipedia, each currency's article.
-	link('X-AHK', 'X-CSO', '1919-04-10', 1, 'B', {
-		...WIKI('Czechoslovak koruna'),
-		note: 'The reform of 10 April 1919 defined the new koruna “as equal in value to the Austro-Hungarian krone”'
+	link('X-AHK', 'X-CSO', '1919-04-12', 1, 'A', {
+		...OFFICIALS(
+			'X-AHK → X-CSO',
+			doc('cs-187-1919', [
+				'Měnová jednotka pro oblast Československého státu označuje se jako koruna československá',
+				'počítá jedna koruna československá za jednu korunu rakousko-uherskou'
+			])
+		),
+		note: 'The act is dated 10 April 1919 and took effect when it was published, on 12 April (§ 11). Austro-Hungarian notes had been stamped for use in Czechoslovakia that March.'
 	}),
 	link('X-GUR', 'KWD', '1961', 40 / 3, 'B', {
 		...WIKI('Kuwaiti dinar'),
@@ -4181,9 +4256,21 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('South Yemeni dinar'),
 		note: '26 rials per dinar; marked “citation needed” in the source'
 	}),
-	link('CUC', 'CUP', '2021-01-01', 1 / 24, 'C', {
-		...WIKI('Cuban convertible peso'),
-		note: 'Uses the long-standing 24 CUP per CUC exchange rate; state accounts used 1:1'
+	link('CUC', 'CUP', '2021-01-01', 1 / 24, 'A', {
+		...OFFICIALS(
+			'CUC → CUP',
+			book(
+				'cu-goc-2020-ex73',
+				1398,
+				'aplican la tasa de cambio de veinticuatro (24) pesos cubanos por un (1) peso convertible'
+			),
+			book(
+				'cu-goc-2020-ex68',
+				512,
+				'A partir del día primero de enero del año 2021 se dispone la unificación monetaria y cambiaria'
+			)
+		),
+		note: '24 pesos to the convertible peso for the public, as in the exchange bureaux before. The balances of state bodies, state companies and foreign-owned companies were converted at 1 to 1.'
 	}),
 
 	// Nicaragua's córdoba oro: the Library of Congress country study gives the ratio; Decree 13-91
@@ -4317,10 +4404,16 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Before 1960 the Monégasque franc “circulated alongside the French franc with the same value”.'
 	}),
 	link('ESP', 'ADP', '1936', 1, 'B', WIKI('Spanish peseta', '2026-12-15')),
-	link('X-LUR', 'LUF', '1944', 1, 'B', {
-		...WIKI('Luxembourg franc', '2026-12-15'),
+	link('X-LUR', 'LUF', '1944-10-14', 0.8, 'A', {
+		...OFFICIALS(
+			'X-LUR → LUF',
+			book('lu-memorial-1944-7', 62, [
+				'1 franc luxembourgeois ancien — 1.25 fr.',
+				'1 franc luxembourgeois ancien = 1,25 francs'
+			])
+		),
 		informational: true,
-		note: 'The Reichsmark was used from 1941 to 1944. Each franc converts by its own value, not through this link.'
+		note: 'An old franc was 1.25 new ones, which were at par with the Belgian franc. The Reichsmark, used from 1941 to 1944, was exchanged at 5 francs, or 10 for the first 100 marks a person. Each franc converts by its own value, not through this link.'
 	}),
 	link('INR', 'X-GUR', '1959', 1, 'B', WIKI('Gulf rupee', '2026-12-15')),
 	link('LKR', 'MVP', '1947', 1, 'B', {

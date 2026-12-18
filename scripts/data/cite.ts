@@ -214,6 +214,65 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://net.jogtar.hu/jogszabaly?docid=94609000.MEC',
 		html: true
 	},
+	'uz-up-870-1994': {
+		citation: 'Uzbekistan, Presidential Decree No. UP-870 of 16 June 1994, items 1, 4 and 8',
+		url: 'https://lex.uz/docs/292074',
+		text: 'https://lex.uz/docs/292074',
+		html: true
+	},
+	'uz-550-1993': {
+		citation: 'Uzbekistan, Cabinet of Ministers Resolution No. 550 of 12 November 1993, item 1',
+		url: 'https://lex.uz/docs/894866',
+		text: 'https://lex.uz/docs/894866',
+		html: true
+	},
+	// The decree in Azerbaijani is on the Central Bank's site (uploads.cbar.az), in a PDF whose letters the
+	// reader mistakes for a garbled text layer; its items 1 and 3 say the same.
+	'az-48-1992': {
+		citation:
+			'Azerbaijan, Presidential Decree No. 48 of 15 July 1992, items 1 and 3 (unofficial translation, LegalActs)',
+		url: 'https://legalacts.az/ru/document/478/144346',
+		text: 'https://legalacts.az/ru/document/478/144346',
+		html: true
+	},
+	'kz-komissiya-1993': {
+		citation:
+			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
+		url: 'https://prg.kz/document?doc_id=30051633',
+		text: 'https://prg.kz/document?doc_id=30051633',
+		html: true
+	},
+	'sy-293-2025': {
+		citation: 'Syria, Decree No. 293 of 24 December 2025, arts. 1 and 3, as published by SANA',
+		url: 'https://sana.sy/presidency/2364708/',
+		text: 'https://sana.sy/presidency/2364708/',
+		html: true
+	},
+	'hu-1925-xxxv': {
+		citation: 'Hungary, Act XXXV of 1925, § 17',
+		url: 'https://net.jogtar.hu/ezer-ev-torveny?docid=92500035.TV',
+		text: 'https://net.jogtar.hu/ezer-ev-torveny?docid=92500035.TV',
+		html: true
+	},
+	'cs-91-1945': {
+		citation: 'Czechoslovakia, Presidential Decree No. 91/1945 Coll., § 1',
+		url: 'https://www.zakonyprolidi.cz/cs/1945-91',
+		text: 'https://www.zakonyprolidi.cz/cs/1945-91',
+		html: true
+	},
+	'cs-187-1919': {
+		citation: 'Czechoslovakia, Act No. 187/1919 Coll., §§ 5–6',
+		url: 'https://www.zakonyprolidi.cz/cs/1919-187',
+		text: 'https://www.zakonyprolidi.cz/cs/1919-187',
+		html: true
+	},
+	'de-staatsvertrag-1990': {
+		citation:
+			'Vertrag über die Schaffung einer Währungs-, Wirtschafts- und Sozialunion, 18 May 1990, art. 10(5)',
+		url: 'https://www.gesetze-im-internet.de/wwsuvtr/BJNR205370990.html',
+		text: 'https://www.gesetze-im-internet.de/wwsuvtr/BJNR205370990.html',
+		html: true
+	},
 	'at-bka-1925': {
 		citation: 'Austria, Federal Chancellery, “Jahr 1925”',
 		url: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
@@ -2842,6 +2901,39 @@ export const BOOKS = {
 	},
 	// The central bank's scan, saved from a browser by the user: bcp.gov.py refuses scripts. It has the
 	// decree-law's text and a speech on it by the Banco de la República's president, 13 October 1943.
+	'lu-memorial-1944-7': {
+		citation:
+			'Mémorial du Grand-Duché de Luxembourg, no. 7, 14 October 1944: Arrêté grand-ducal du 14 octobre 1944 concernant l’échange monétaire',
+		url: 'https://data.legilux.public.lu/file/eli-etat-leg-memorial-1944-7-fr-pdf.pdf',
+		file: '.cache/books/lu-memorial-1944-7.pdf',
+		offset: -60
+	},
+	'cu-goc-2020-ex68': {
+		citation:
+			'Gaceta Oficial de la República de Cuba, Extraordinaria no. 68, 10 December 2020: Decreto-Ley 17/2020',
+		url: 'https://www.ucf.edu.cu/wp-content/uploads/2020/12/goc-2020-ex68.pdf',
+		file: '.cache/books/cu-goc-2020-ex68.pdf',
+		offset: -508
+	},
+	'cu-goc-2020-ex73': {
+		citation:
+			'Gaceta Oficial de la República de Cuba, Extraordinaria no. 73, 10 December 2020: Banco Central de Cuba, Resolución 177/2020',
+		url: 'https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf',
+		file: '.cache/books/cu-goc-2020-ex73.pdf',
+		offset: -1395
+	},
+	'ee-valuutakomitee-2014': {
+		citation: 'Pikk üleminek: Eesti valuutakomitee 1992–2010 (Tallinn: Eesti Pank, 2014)',
+		url: 'https://haldus.eestipank.ee/sites/default/files/publication/et/Varia/2015/vk_raamat_est.pdf',
+		file: '.cache/books/ee-valuutakomitee-2014.pdf',
+		offset: 0
+	},
+	'at-schillinggesetz-3': {
+		citation: 'Austria, Schillinggesetz, StGBl. No. 231/1945, § 3',
+		url: 'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041992/NOR12041992.pdf',
+		file: '.cache/books/at-schillinggesetz-3.pdf',
+		offset: 0
+	},
 	'py-regimen-1943': {
 		citation:
 			'El régimen monetario orgánico de la República del Paraguay (Asunción: Editorial Guarania, 1943), with Decree-Law No. 655 of 5 October 1943',

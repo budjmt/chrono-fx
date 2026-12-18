@@ -395,7 +395,6 @@ function currencyOf(area: string, year: number): Currency | undefined {
 	return best && byId.get(best.id);
 }
 
-/** Units of `from` per unit of `to`, if `to` is reachable by following successors. */
 /**
  * The factors from a currency to each later unit of its own chain of redenominations: old units
  * per unit of each successor in turn, the links' ratios multiplied along the chain. The chain
@@ -418,16 +417,26 @@ function chainFactors(id: CurrencyId): number[] {
 	return out;
 }
 
+/**
+ * Units of `from` per unit of `to`, if `to` is reachable by following successors. Links that convert
+ * are tried first. An informational one is followed only when there is no other way, as for a source
+ * that gives Cambodia's old riel under the new one's code; otherwise a guilder would reach the euro
+ * by way of the Belgian franc.
+ */
 function factorTo(from: CurrencyId, to: CurrencyId): number | undefined {
 	if (from === to) return 1;
-	const stack: [CurrencyId, number][] = [[from, 1]];
-	const seen = new Set<CurrencyId>();
-	while (stack.length) {
-		const [id, f] = stack.pop()!;
-		if (id === to) return f;
-		if (seen.has(id)) continue;
-		seen.add(id);
-		for (const l of successors.get(id) ?? []) stack.push([l.to, f * l.ratio]);
+	for (const informational of [false, true]) {
+		const stack: [CurrencyId, number][] = [[from, 1]];
+		const seen = new Set<CurrencyId>();
+		while (stack.length) {
+			const [id, f] = stack.pop()!;
+			if (id === to) return f;
+			if (seen.has(id)) continue;
+			seen.add(id);
+			for (const l of successors.get(id) ?? []) {
+				if (informational || !l.informational) stack.push([l.to, f * l.ratio]);
+			}
+		}
 	}
 	return undefined;
 }

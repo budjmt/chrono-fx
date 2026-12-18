@@ -4746,6 +4746,41 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		});
 	});
 
+	it('takes changeovers from the laws themselves (R-113, second packet)', () => {
+		for (const [from, to, date, ratio, source] of [
+			['X-AHK', 'X-CSO', '1919-04-12', 1, 'cs-187-1919'],
+			['X-HUK', 'X-HUP', '1927-01-01', 12_500, 'hu-1925-xxxv'],
+			['X-LUR', 'LUF', '1944-10-14', 0.8, 'lu-memorial-1944-7'],
+			['X-CSO', 'X-CSR', '1945-11-01', 1, 'cs-91-1945'],
+			['X-CZB', 'X-CSR', '1945-11-01', 1, 'cs-91-1945'],
+			['X-SKS', 'X-CSR', '1945-11-01', 1, 'cs-91-1945'],
+			['RUR', 'EEK', '1992-06', 10, 'ee-valuutakomitee-2014'],
+			['RUR', 'AZM', '1992-08-15', 10, 'az-48-1992'],
+			['RUR', 'KZT', '1993-11-15', 500, 'kz-komissiya-1993'],
+			['RUR', 'UZS', '1994-07-01', 1000, 'uz-up-870-1994'],
+			['CUC', 'CUP', '2021-01-01', 1 / 24, 'cu-goc-2020-ex73'],
+			['X-SYL', 'SYP', '2026-01-01', 100, 'sy-293-2025']
+		] as const) {
+			expect(link(from, to)).toMatchObject({
+				date,
+				ratio,
+				tier: 'A',
+				source: `lineage-${source}`
+			});
+		}
+	});
+
+	it('reaches the euro from the guilder directly, not through the Belgian franc (R-113)', () => {
+		// The BIS gives 1953–59 in euros. A display-only link once led there at 18.88 guilders, for 32.7
+		// to the dollar; the par value was 3.80.
+		const at = (s: { start: number; values: (number | null)[] }, y: number) =>
+			s.values[y - s.start];
+		for (let y = 1953; y <= 1959; y++) {
+			near(at(history.fx['NLG']!, y)!, 3.8, 0.01);
+			near(at(history.fx['BEF']!, y)!, 50, 0.01);
+		}
+	});
+
 	it('takes changeovers from the IMF’s reports of the time (R-113, 2026-12-18)', () => {
 		for (const [from, to, date, ratio, tier] of [
 			['RUR', 'TMM', '1993-11-01', 500, 'A'],
@@ -5197,7 +5232,10 @@ describe('golden: the rouble’s successors and Poland’s official złoty (R-02
 			['UZS', 1000],
 			['TJR', 100]
 		] as const)
-			expect(link('RUR', to), to).toMatchObject({ ratio, tier: to === 'TMM' ? 'A' : 'B' });
+			expect(link('RUR', to), to).toMatchObject({
+				ratio,
+				tier: ['TMM', 'EEK', 'AZM', 'UZS'].includes(to) ? 'A' : 'B'
+			});
 	});
 	it('ends the imperial rouble in the markka and the Soviet rouble of 1924', () => {
 		expect(link('X-RUE', 'X-FIR')).toMatchObject({
@@ -5319,7 +5357,7 @@ describe('golden: changeovers from Wikipedia (R-024, 2026-12-12)', () => {
 		expect(run(100, 'X-DER', 1938, 'DEM', 1960).ok).toBe(true);
 	});
 	it('adds Czechoslovakia 1919, Kuwait 1961, South Arabia 1965, Ceylon 1872 and others', () => {
-		expect(link('X-AHK', 'X-CSO')).toMatchObject({ ratio: 1, date: '1919-04-10' });
+		expect(link('X-AHK', 'X-CSO')).toMatchObject({ ratio: 1, date: '1919-04-12' });
 		expect(link('X-GUR', 'KWD').ratio).toBeCloseTo(13.3333, 4);
 		expect(link('X-EAS', 'YDD')).toMatchObject({ ratio: 20 });
 		expect(link('GBP', 'LKR')).toMatchObject({ ratio: 0.1125 });

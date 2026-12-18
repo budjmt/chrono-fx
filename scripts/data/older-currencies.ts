@@ -698,7 +698,16 @@ export const OLDER: OlderCurrency[] = [
 				date: '1945-11-01',
 				ratio: 1,
 				article: 'Czechoslovak koruna',
-				note: 'By way of the korunas of Bohemia and Moravia and of Slovakia, both at par'
+				tier: 'A',
+				official: {
+					cites: [
+						doc('cs-91-1945', [
+							'Měnovou jednotkou na celém území Československé republiky je počínajíc dnem 1. listopadu 1945 československá koruna',
+							'Československá koruna nahrazuje v poměru 1 : 1 dosavadní korunové měnové jednotky (Kč, K, Ks) ve všech právních poměrech'
+						])
+					]
+				},
+				note: 'By way of the korunas of Bohemia and Moravia and of Slovakia, both at par; the decree names the pre-war koruna (Kč) with them'
 			}
 		]
 	},

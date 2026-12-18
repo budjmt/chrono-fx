@@ -4475,6 +4475,18 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   its home page.
 - **Paraguay, 2026-12-18:** `X-PYP→PYG` rises to A from the text of Decree-Law 655, in a book of 1943 on the central bank's site, which the
   user saved by hand. The date moves from 5 October, when it was signed, to 7 November 1943, when it took effect.
+- **Second packet (Claude Code, 2026-12-18):** from the laws themselves, on the states' and other legal portals. 12 rise to A: `X-AHK→X-CSO`,
+  `X-HUK→X-HUP`, `X-LUR→LUF`, `X-CSO→X-CSR`, `X-CZB→X-CSR`, `X-SKS→X-CSR`, `RUR→EEK` (the Bank of Estonia's own history), `RUR→AZM`,
+  `RUR→KZT`, `RUR→UZS`, `CUC→CUP` and `X-SYL→SYP`. `X-LUR→LUF` was wrong: the decree of 14 October 1944 has the old franc at 1.25 new ones, not at
+  par. The link is for reading only. `X-ATC→ATS` (dated from 21 December 1945) and `DDM→DEM` now cite the law, but stay at C, because each change had more
+  than one rate.
+- **Found on the way:** the builder reached the euro from the guilder by a display-only link to the Belgian franc, so the guilder stood at about 32.7
+  to the dollar for 1953–59 instead of 3.80 (since `846895bd`). It now tries the converting links first.
+- **Leads from the second packet:** Croatia's decision of 19 December 1991 (Narodne novine 71/91), not found online; Matić (2006, MPRA 11093, p. 4)
+  gives 23 December 1991 and 1:1. Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on 5 April 2024, where the app has 8 April, but not the
+  figure 2,498.7242. Suriname's law is S.B. 2003 no. 89. The Bank of Guatemala gives 60 pesos to the quetzal, without a day. Finland's is Act 277/1962,
+  whose text Finlex doesn't carry. The sites of the Macedonian and Finnish central banks and of PacLII refuse scripts; Slovenia's gazette
+  (no. 599 of 1991) and Venezuela's central bank didn't answer.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
   central banks.
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
