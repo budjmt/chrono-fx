@@ -1,0 +1,16 @@
+date,silver_coin,coins_per_florin,fine_silver_g,implied_ratio,use,locator,quote,read_from_page_image
+1284-10-31,Venetian grosso (ducat),18,2.1,10.80,context,"Papadopoli 1893, appendix, table II",Il ducato è valutato 18 grossi di 32 piccoli e cioè 48 soldi.,no (text edition)
+1290,Venetian grosso,18.5,2.1,11.10,context; rate derived by Schäfer,Schäfer 1911 p. 127* (PDF 145),demnach ca. 18½ venet. gross. = 1 fl.,yes
+1297,Venetian grosso,20,2.1,12.00,context; rate derived by Schäfer,Schäfer 1911 p. 127* (PDF 145),danach 20 venet. = 1 fl.,yes
+1302,gros tournois,12,3.93,13.48,proposed D,Schäfer 1911 p. 123* (PDF 141),12 tur. gross. = 1 fl.,yes
+1305,Venetian grosso,24,2.1,14.40,check; rate derived by Schäfer,Schäfer 1911 p. 127* (PDF 145),demnach 24 venet. gross. = 1 fl.,yes
+1307,gros tournois,12,3.93,13.48,check,Schäfer 1911 p. 123* (PDF 141),12 tur. gross. = 1 fl.,yes
+1309,Venetian grosso,24,2.1,14.40,proposed C,Schäfer 1911 p. 127* (PDF 145),"6 s. venet. gross. = 3 fl., 24 venet. gross. = 1 fl.",yes
+1316,gros tournois,13,3.93,14.60,check,Schäfer 1911 p. 123* (PDF 141),13 tur. gross. = 1 fl.,yes
+1317,Venetian grosso,24,2.1,14.40,proposed C,Schäfer 1911 p. 127* (PDF 145),2 s. venet. gross. arg. = 1 fl.,yes
+1317,gros tournois,12.5,3.93,14.04,check,Schäfer 1911 p. 123* (PDF 141),12½ tur. gross. = 1 fl.,yes
+1318,gros tournois,13,3.93,14.60,check,Schäfer 1911 p. 123* (PDF 141),13 tur. gross. = 1 fl.,yes
+1321-23,Venetian grosso,24,2.1,14.40,proposed C,Schäfer 1911 p. 127* (PDF 145),2 s. gross. venet. (24 venet.) = 1 fl.,yes
+1321,"sterling penny, at the papal court",40,1.3318,15.22,check,Schäfer 1911 p. 117* (PDF 135),1 mark sterling. = 4 fl. (an der Kurie).,yes
+1323,"sterling penny, papal accounts",41,1.3318,15.61,check,Schäfer 1911 p. 117* (PDF 135),3 s. 5 d. = 41 sterling. = 1 fl.,yes
+1328-09-12,Venetian grosso (ducat),24,2.1,14.40,context,"Papadopoli 1893, appendix, table II","La Quarantìa ordina che il ducato debba correre per 24 grossi, ossia 64 soldi.",no (text edition)

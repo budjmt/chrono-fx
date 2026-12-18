@@ -1529,6 +1529,19 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   8.2 and 8.8 (8.7–8.9), derived. E: fineness assumed, local markets, scarce silver at Alexandria. With the joins
   (E) the gold–silver link now runs without a gap from 650 to 1147, and silver money has days of work and wheat for
   984–1146. Not used: sec. 24 (Qayrawan 1045–1057, about 17, a damaged reading), sec. 4 (Tunisia 1029, "1:12?").
+- **Gold against silver 1291–1323, from the florin in good silver coin (2026-12-17, R-077; the user's choice):** C and
+  D, joined years E. Cipolla's ratio for Florence, 10.0 (1296–1301) and 10.8 (1302–1323) held flat, put the florin at
+  28 pence where English records have 37½, and at 18 Venetian grossi where the papal accounts have 24. Replaced by the
+  florin's dated prices over its 3.499 g of gold: 30 pence in 1292 (11.42; Turner 1841, p. 118), 12 gros tournois of
+  3.93 g in 1302 (13.48, D, as another source still has 10), 24 grossi of 2.1 g in 1309, 1317 and 1321–1323 (14.4), and
+  37½ pence in 1314 (14.27; _Calendar of the Patent Rolls 1313–17_, p. 205). The gros and grossi are from Schäfer, _Die
+  Ausgaben der apostolischen Kammer unter Johann XXII._ (1911), pp. 122\*–127\*. All three books are public domain.
+  Florence's own figures stay for 1252–1290 and from 1324 (13.75). The florin goes from 28.4 to 37.8 pence in 1309
+  (+33%), and every gold currency moves as much against silver, wheat and wages in those years; gold against gold and
+  silver against silver don't move. Check only (Spufford, 1285–1323): the median gap goes from −27.7% to −4.5% in
+  sterling and from −9.9% to +1.1% in livres tournois. Worse: the florin in Florentine lire about 1320, 79 soldi
+  against Shaw's 60 in 1324. Evidence, and what fits less well:
+  [R-077](investigations/R-077-spufford-check/FLORIN-REPORT.md).
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from

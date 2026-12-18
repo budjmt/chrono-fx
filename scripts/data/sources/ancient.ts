@@ -11312,6 +11312,73 @@ const EARLY_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		'199 (Diocletian’s pure aureus against the argenteus at 1:20, after Estiot 2012)'
 	)
 ];
+/**
+ * Gold against silver 1292–1323, from the florin's recorded price in good silver coin over its 3.499 g
+ * of gold (R-077, the user's choice 2026-12-17), in place of Florence's 10.0–10.8 (allen-unger.ts).
+ * England's penny held 1.3318 g (Allen's £ of 319.64 g), the Venetian grosso 2.1 g (GROSSO), the gros
+ * tournois 3.93 g in the 14th century (Schäfer, p. 122*). Years between are joined (E).
+ * Checks, not used: 34 pence in 1307 (12.9) and 35.4 in 1309 (13.5) in England; 40 and 41 pence in 1321
+ * and 1323 at the papal court (15.2, 15.6). 1302 is D: another source still has 10 gros to the florin.
+ */
+const florinPrice = (
+	years: [Year, Year],
+	ratio: number,
+	tier: Tier,
+	source: string,
+	what: string,
+	cite: Citation
+): (typeof GOLD_IN_SILVER)[number] => ({ years, ratio, tier, source, what, cite });
+const GROSSI_24 = 'the florin at 24 Venetian grossi of 2.1 g in the papal accounts';
+const FLORIN_PRICES: (typeof GOLD_IN_SILVER)[number][] = [
+	florinPrice(
+		[1292, 1292],
+		11.42,
+		'C',
+		'turner-1841',
+		'florins bought in England at 30 pence, of 1.332 g of silver each',
+		book('turner-1841', 118, 'florinis emptis, pretii florini ij.s. vj.d.')
+	),
+	florinPrice(
+		[1302, 1302],
+		13.48,
+		'D',
+		'schafer-1911',
+		'the florin at 12 gros tournois of 3.93 g',
+		book('schafer-1911', 123, '12 tur. gross. = 1 fl.')
+	),
+	florinPrice(
+		[1309, 1309],
+		14.4,
+		'C',
+		'schafer-1911',
+		GROSSI_24,
+		book('schafer-1911', 127, '6 s. venet. gross. = 3 fl., 24 venet. gross. = 1 fl.')
+	),
+	florinPrice(
+		[1314, 1314],
+		14.27,
+		'C',
+		'patent-rolls-1313',
+		'the florin at 37½ pence, of 1.332 g of silver each, in Clement V’s loan to Edward II',
+		book('patent-rolls-1313', 205, '160,000 gold florins, each florin of the value of')
+	),
+	florinPrice(
+		[1317, 1317],
+		14.4,
+		'C',
+		'schafer-1911',
+		GROSSI_24,
+		book('schafer-1911', 127, '2 s. venet. gross. arg. = 1 fl.')
+	),
+	florinPrice(
+		[1321, 1323],
+		14.4,
+		'C',
+		'schafer-1911',
+		GROSSI_24,
+		book('schafer-1911', 127, '2 s. gross. venet. (24 venet.) = 1 fl.')
+	)
+];
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;
@@ -11348,6 +11415,7 @@ const GOLD_IN_SILVER: {
 	...GOITEIN_GOLD_SILVER,
 	...BRONZE_AGE_GOLD_SILVER,
 	...EARLY_GOLD_SILVER,
+	...FLORIN_PRICES,
 	{
 		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for
 		// 1/48 of a hyperpyron of 3.65 g of gold.

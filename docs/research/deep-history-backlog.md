@@ -485,7 +485,10 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   Florin") over its 3.499 g of gold (C). It replaces Venice's 1284 point and England's four mint ratios (1344, 1351,
   1412, 1464; `wiki-pound-ratios` removed): Florence's is a market price every year, England's were legal ratios and
   run up to 21% off it (12.5 in 1412 against 10.3). Checks: 10.6 in 1284 against Venice's 10.7; 10.4 in 1499 against
-  Soetbeer's 10.75 for 1501–1520. Gold now meets silver from 1252.
+  Soetbeer's 10.75 for 1501–1520. Gold now meets silver from 1252. **1291–1323 replaced 2026-12-17 (R-077):** the
+  florin's price in English pence, gros tournois and Venetian grossi gives 11.4 (1292) to 14.4 (1309–1323), against
+  Florence's 10.0–10.8. Still open: 1337–1349, where the florin is about 19% low in sterling (it was overvalued in
+  England); Florence's 9.4 for 1350–1374, low beside England's 11.15; and the Florentine lira's silver in the 1320s.
 - The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
   40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
 - `X-XFL`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the

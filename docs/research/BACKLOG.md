@@ -115,7 +115,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | done       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
-| [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
+| [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | done       | Claude Code |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
@@ -143,8 +143,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
 | [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
+| [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | open       |             | R-077                                        |
 
-Next free ID: **R-105**.
+Next free ID: **R-110**.
 
 ---
 
@@ -3620,6 +3621,10 @@ P2 · Suited to: Codex or Deep Research · Origin: Claude Code's check, 2026-12-
   1285–1349. Where the app already had a value (1284, 1350, 1399, 1408, 1472) it was within 1.3% of them. Still
   open: the florin in sterling, about 15% low (England's gold:silver ratio and its coin c. 1300–1350); Lane and
   Mueller vol. 1 is borrow-only on the Internet Archive.
+- **Done 2026-12-17 by Claude Code** (commit `R-077: …`; [report](investigations/R-077-spufford-check/FLORIN-REPORT.md),
+  [handoff](investigations/R-077-spufford-check/HANDOFF.md)): as the user decided, gold against silver in 1291–1323 now
+  rests on dated prices of the florin in English, French and Venetian silver (11.42 in 1292, 14.40 by 1309; tier E
+  between points), so the florin is 30 to 37.8 pence, not about 28. What is left is [R-105](#r-105).
 
 <a id="r-078"></a>
 
@@ -4111,3 +4116,14 @@ P3 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12
   of Ulster's levy (CELT), both D. Kelly's later rates (1497: a cow for a shilling) aren't used. Viking Dublin's
   ounce of about 26.6 g rests on a newspaper summary of Wallace's work; a numismatic source would settle it.
 - **Still open:** Homer's oxen and the cattle money of south-west China (Peng, p. 557), which have no values yet.
+
+<a id="r-105"></a>
+
+### R-105 · Gold against silver 1324–1374, and the Florentine lira c. 1320
+
+P2 · Suited to: Codex or Claude Code · Origin: [R-077](#r-077) (2026-12-17); see its handoff
+
+- **Question:** The florin is still about 19% low in sterling in 1337–1349. Florence's ratio of 9.40 for 1350–1374 is low beside
+  England's 11.15 (1353) and France's 12.0 (1361), yet raising it worsens the livre tournois. The app gives 75 soldi to the florin in 1325
+  where Shaw has 60 in 1324. Which ratio and which silver content of the lira do dated sources support?
+- **Acceptance:** S1–S5.

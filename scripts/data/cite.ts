@@ -2796,6 +2796,39 @@ export const BOOKS = {
 		file: '.cache/books/ayers-2020.pdf',
 		offset: 11
 	},
+	// The florin's price in silver, 1292–1323 (R-077). Turner: printed p. 118 is PDF p. 228. The Patent
+	// Rolls: printed p. 205 is PDF p. 219. Schäfer: the introduction's starred pages, p. 127* being PDF
+	// p. 145; the scan has no text layer, and its 3 and 8 are alike, so digits were read by eye.
+	'turner-1841': {
+		citation:
+			'Turner, T. H. (ed.) (1841). Manners and Household Expenses of England in the Thirteenth and Fifteenth Centuries. London: Roxburghe Club',
+		url: 'https://archive.org/details/cu31924027939820',
+		file: '.cache/books/turner-1841.pdf',
+		offset: 110,
+		fixes: [['Ixviij.', 'lxviij.']]
+	},
+	'patent-rolls-1313': {
+		citation:
+			'Calendar of the Patent Rolls: Edward II, 1313–1317 (1898). London: Public Record Office',
+		url: 'https://archive.org/details/calendarofpaten02grea',
+		file: '.cache/books/patent-rolls-1313.pdf',
+		offset: 14
+	},
+	'schafer-1911': {
+		citation:
+			'Schäfer, K. H. (1911). Die Ausgaben der apostolischen Kammer unter Johann XXII. Paderborn: Schöningh, introduction (starred pages)',
+		url: 'https://archive.org/details/dieausgabendera00schgoog',
+		file: '.cache/books/schafer-1911.pdf',
+		offset: 18,
+		fixes: [
+			[
+				'6 s, venet. gross. = 8 fi., 24 venet. gross. = 1 fi.',
+				'6 s. venet. gross. = 3 fl., 24 venet. gross. = 1 fl.'
+			],
+			['2 s, venet. gross. arg. = 1 fi.', '2 s. venet. gross. arg. = 1 fl.'],
+			['(24 venet.) = 1 fi.', '(24 venet.) = 1 fl.']
+		]
+	},
 	// Rogers' decennial averages of labourers' day wages (R-034). Public domain; the University of
 	// Toronto scans. Printed p. 524 is PDF p. 550 in vol. IV, p. 673 PDF p. 699 in vol. V. The
 	// text layer garbles the tables' fractions, so their figures are read from the page images and

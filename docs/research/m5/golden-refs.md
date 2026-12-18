@@ -120,7 +120,7 @@ Notation follows `golden.test.ts`: `run(amount, from, year, to, year, method)`. 
 ## 5. Gaps
 
 - No Byzantine wage in gold (the EHB is unreachable).
-- No open, page-checked source for florin-to-sterling c. 1300.
+- Florin-to-sterling c. 1300: found 2026-12-17 (R-077), 30 pence in 1292 and 37½ in 1314.
 - Kropff's docx has no page numbers, so it is cited by edict chapter and item. It is a third-party copy of his
   Academia.edu file; his own site (thirdcentury.nl) was not fetched.
 - Harper's JEH article: open-access status not confirmed. It is CUP-hosted and the project holds a PDF.

@@ -333,17 +333,27 @@ export const FLORENCE_RATIO_UNTIL: Year = 1499;
  * Gold against silver in Florence, 1252–1499, year by year: the florin's price in silver
  * (Cipolla's series, in Allen–Unger's "Florentine Florin") over its 3.499 g of gold. As ounces of
  * gold per ounce of silver, the XAU series' unit. C: one market's price of its own gold coin.
+ * 1291–1323 comes from FLORIN_PRICES (ancient.ts) instead (R-077, the user's choice 2026-12-17):
+ * Cipolla's 10.0 and 10.8, held flat to 1323, put the florin at 18 Venetian grossi where the papal
+ * accounts have 24, and at 28 pence where England's have 37½.
  * Checked: 10.6 in 1284, against 10.7 from Venice's ducat at 18 grossi; 10.8 in 1503, against
  * Soetbeer's 10.75 for 1501–1520.
  */
 export async function florenceGoldRatios(): Promise<AncientAnchor[]> {
-	const runs = await runsOf({
-		geography: 'Florence',
-		name: 'Florentine Florin',
-		from: 1252,
-		until: FLORENCE_RATIO_UNTIL,
-		tierOf: () => 'C'
-	});
+	const runs: Run[] = [];
+	for (const [from, until] of [
+		[1252, 1290],
+		[1324, FLORENCE_RATIO_UNTIL]
+	] as [Year, Year][])
+		runs.push(
+			...(await runsOf({
+				geography: 'Florence',
+				name: 'Florentine Florin',
+				from,
+				until,
+				tierOf: () => 'C'
+			}))
+		);
 	return anchorsOfRuns(runs, {
 		tierOf: () => 'C',
 		value: (run) => FLORIN_GOLD / run.grams,

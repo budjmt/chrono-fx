@@ -3893,6 +3893,51 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'turner-1841': {
+		id: 'turner-1841',
+		name: 'Turner (ed.), Manners and Household Expenses of England (1841): florins bought in 1292, p. 118',
+		url: 'https://archive.org/details/cu31924027939820',
+		license: 'Public domain (1841)',
+		ref: {
+			type: 'book',
+			author: 'Turner, T. H. (ed.)',
+			date: '1841',
+			title: 'Manners and Household Expenses of England in the Thirteenth and Fifteenth Centuries',
+			detail: 'Accounts of the executors of Queen Eleanor, p. 118',
+			publisher: 'Roxburghe Club, London',
+			url: 'https://archive.org/details/cu31924027939820'
+		}
+	},
+	'patent-rolls-1313': {
+		id: 'patent-rolls-1313',
+		name: 'Calendar of the Patent Rolls, Edward II, 1313–1317 (1898): the florin in 1314, p. 205',
+		url: 'https://archive.org/details/calendarofpaten02grea',
+		license: 'Public domain (1898)',
+		ref: {
+			type: 'book',
+			author: 'Public Record Office',
+			date: '1898',
+			title: 'Calendar of the Patent Rolls: Edward II, 1313–1317',
+			detail: 'p. 205',
+			publisher: 'HMSO, London',
+			url: 'https://archive.org/details/calendarofpaten02grea'
+		}
+	},
+	'schafer-1911': {
+		id: 'schafer-1911',
+		name: 'Schäfer, Die Ausgaben der apostolischen Kammer unter Johann XXII. (1911): the florin in silver coins, pp. 122*–127*',
+		url: 'https://archive.org/details/dieausgabendera00schgoog',
+		license: 'Public domain (1911; the author died in 1945)',
+		ref: {
+			type: 'book',
+			author: 'Schäfer, K. H.',
+			date: '1911',
+			title: 'Die Ausgaben der apostolischen Kammer unter Johann XXII.',
+			detail: 'Introduction, pp. 122*–127*',
+			publisher: 'Schöningh, Paderborn',
+			url: 'https://archive.org/details/dieausgabendera00schgoog'
+		}
+	},
 	'shaw-1895': {
 		id: 'shaw-1895',
 		name: 'Shaw, The History of Currency, 1252 to 1894 (1895): the Castilian maravedí’s silver, p. 321',

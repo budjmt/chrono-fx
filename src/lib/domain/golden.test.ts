@@ -3905,7 +3905,7 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 	const OZ = 31.1034768;
 	const ratio = (y: number) => amount(run(1, 'XAU', y, 'XAG', y, 'cti'));
 
-	it('takes gold against silver each year 1252–1499 from the florin’s price in Florence', () => {
+	it('takes gold against silver each year 1252–1290 and 1324–1499 from the florin’s price in Florence', () => {
 		// Within 1% of Venice's ducat at 18 grossi of 2.1 g (Wikipedia, "Venetian lira").
 		near(ratio(1284), (18 * 2.1) / (3.545 * 0.9947), 0.015);
 		// The late 1320s' dear gold, and the glut of the 1340s.
@@ -3914,6 +3914,22 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 		expect(run(1, 'XAU', 1350, 'XAG', 1350, 'cti')).toMatchObject({ tier: 'C' });
 		// It meets Soetbeer's 10.75 for 1501–1520 within 4%.
 		near(ratio(1499), 10.75, 0.04);
+	});
+
+	it('takes gold against silver 1291–1323 from the florin in English, French and Venetian coin (R-077)', () => {
+		const pence = (y: number) => amount(run(1, 'X-XFF', y, 'GBP', y, 'itc')) * 240;
+		near(pence(1292), 30, 0.005); // bought at 2s 6d
+		near(pence(1314), 37.5, 0.005); // Clement V's loan, 3s 1½d
+		// 24 Venetian grossi of 2.1 g, 1309–1323 (the decree of 1328 made it the law).
+		for (const y of [1309, 1317, 1323]) near(ratio(y), (24 * 2.1) / 3.499, 0.005);
+		near(ratio(1302), (12 * 3.93) / 3.499, 0.005);
+		const tier = (y: number) => run(1, 'X-XFF', y, 'GBP', y, 'itc');
+		for (const y of [1292, 1309, 1314, 1317, 1322]) expect(tier(y)).toMatchObject({ tier: 'C' });
+		expect(tier(1302)).toMatchObject({ tier: 'D' });
+		for (const y of [1291, 1305, 1320]) expect(tier(y)).toMatchObject({ tier: 'E' });
+		// 1324 on is Florence's still, and the florin keeps its par with the ducat.
+		near(pence(1325), 36.1, 0.005);
+		near(amount(run(1, 'X-XFF', 1309, 'X-XVD', 1309, 'itc')), 0.992, 0.002);
 	});
 
 	it('puts the florin at par with the Florentine lira in 1252, and the lira at 3.8 g by 1803', () => {

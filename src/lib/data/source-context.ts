@@ -359,7 +359,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1473–1749 (Malanima; before 1473, Papadopoli’s values of the ducat); and the florin’s price in silver in Florence, 1252–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
+			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1473–1749 (Malanima; before 1473, Papadopoli’s values of the ducat); and the florin’s price in silver in Florence, 1252–1290 and 1324–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
 	},
 	'allen-unger-wheat': {
 		group: 'prices',
@@ -857,6 +857,24 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The Delhi Sultanate’s silver tanka, 1210–1539: one tola of 96 rattis (11.2 g), all silver, from Iltutmish’s reform (C). After Muhammad bin Tughluq’s token coinage of about 1330–1332 the same weight is assumed (D).'
+	},
+	'turner-1841': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What Queen Eleanor’s executors paid for gold florins in 1292: 30 pence each. With the penny’s silver it gives gold at 11.4 times its weight in silver.'
+	},
+	'patent-rolls-1313': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Pope Clement V’s loan to Edward II, received in March 1314: 160,000 florins at 3s 1½d each, £25,000. With the penny’s silver it gives gold at 14.3 times its weight in silver.'
+	},
+	'schafer-1911': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The florin’s price in silver coins, from the papal accounts Schäfer gathered: 12 gros tournois in 1302 (D) and 24 Venetian grossi in 1309, 1317 and 1321–1323 (C). They put gold at 13.5 and 14.4 times its weight in silver. Years between are interpolated (E).'
 	},
 	'shaw-1895': {
 		group: 'fx',
