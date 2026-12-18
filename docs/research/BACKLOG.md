@@ -1512,7 +1512,10 @@ P3 · Suited to: Codex, Deep Research · Origin: [R-097](#r-097) (2026-12-17)
 What R-097 could not settle from English, Dutch, French, Spanish or Danish Wikipedia, Chalmers (1893), Thurston (1890)
 or McCusker (1978). Each item says what is known; see R-097 for the sources read.
 
-1. **Azorean real:** its start (its end, 1931, at 25% below the escudo, is known).
+1. **Azorean real:** its start (its end, 1931, at 25% below the escudo, is known). Portuguese Wikipedia ("Moeda
+   insulana", read 2026-12-17) gives no start but cites F. E. de Oliveira Martins, _Pecunia Insulana: Memória Histórica
+   da Moeda Açoriana_ (Angra do Heroísmo, 2003), the lead; it mentions monetary crises "durante a primeira parte do
+   século XIX".
 2. **Puerto Rican peso (`X-PRP`):** a better source for 1812–1883, now the Spanish dollar's silver at D (Spanish
    Wikipedia's "ocho reales que equivalían a ocho reales españoles").
 3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
