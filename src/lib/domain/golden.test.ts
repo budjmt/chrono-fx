@@ -1407,6 +1407,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1913) / v(1870), 99.9 / 100.31, 1e-5);
 	});
 
+	it('rebuilds Chile’s early BIS prices from its yearly rates, not its rounded levels (R-102)', () => {
+		// BIS prints 5E-07 for 1929 and 6E-07 for 1933; its rates give 1933 at 129.6% of 1929, as the
+		// League of Nations' Santiago index does (Statistical Year-Book 1938/39, Table 122).
+		const cl = history.cpi.CL!;
+		const v = (y: number) => cl.values[y - cl.start]!;
+		near(v(1933) / v(1929), 1.296, 2e-3);
+		near(v(1938) / v(1929), 1.691, 2e-3);
+	});
+
 	it('takes Spain’s prices for 1830–1953 from Maluquer de Motes (R-103)', () => {
 		// Cuadro A1.4 on 1913 = 100: 85.55 in 1870; 1950 from Cuadro A1.7 (2,212 on 1935 = 416).
 		const es = history.cpi.ES!;

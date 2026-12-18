@@ -85,3 +85,27 @@ end-of-year rates where the app gives yearly averages (an inference, not checked
 Macrohistory's own: sterling up 34% in 1946 and 20% in 1947, when it was fixed at $4.03; the lira up 1,044% in
 1942. And some are choices the app made on purpose: Japan 1947–48 at parallel-market rates (Reinhart–Rogoff), where
 Macrohistory has the official ones. Australia, Finland and Portugal agree in every year. No change proposed.
+
+## Beyond Macrohistory: the League of Nations' cost-of-living tables (2026-12-17)
+
+Read from the page images (the text layers are scrambled by column): _Statistical Year-Book 1929_, Table 109 (p.
+241, July of each year, 1914–1929), and _1938/39_, Table 122 (pp. 234–236, yearly averages, 1928–1938, on 1929 =
+100). Each compared with the app's prices on the same base.
+
+- **Clio follows the League's series:** Peru (to the unit, 1914–1938), Colombia (1923–29), Argentina (1928–38,
+  except 1933: 88 against 83) and Brazil (1928–37). Egypt from 1920 (its 1921–38 are already the League's).
+- **Egypt 1915–1919:** Clio falls 16% in 1915 and stays below Cairo's index until 1920 (1916: 101 against 118, on
+  1914 = 100). Cairo's figures are July ones; open.
+- **India:** Clio is not Bombay's index: 137 against 167 in 1929 (1914 = 100), and flat in 1935–38 where Bombay
+  rises 6%. Bombay is one city; which index Clio follows is not known. Open.
+- **China 1934–37:** Clio is 6–7% above Shanghai's index in 1934–36 and jumps to 159 in 1937, against 122 (1929 =
+  100); 1938 agrees again (137 against 139). Clio's 1937 looks wrong; open.
+- **Turkey:** Clio's and the BIS's figures run 6–10% above Istanbul's index in 1930–38; open.
+- **Chile: an error in how the app read the BIS series, now fixed.** BIS prints its index levels to one or two
+  digits where they are tiny (Chile's 1928–1932 are all 5E-07, 1933–35 6E-07), so the app's Chilean prices moved in
+  steps of up to 20%. BIS's yearly rates are printed in full; rebuilt from them, Chile's 1928–38 match Santiago's
+  index within 0.5% (1933: 129.6 against 129.6; before, 120). `bisCpi` now rebuilds every BIS level with fewer than
+  four printed digits from the rates; it changes Chile (1811–1956, up to 7.8%) and, by 0.1% at most, Colombia and
+  Israel.
+- Greece and Romania take their prices from SEEMHN, not Clio, and were not pursued.
+

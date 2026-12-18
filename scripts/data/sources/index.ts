@@ -4124,14 +4124,56 @@ export async function bisFx(): Promise<Obs[]> {
 		.filter((o) => o.value > 0);
 }
 
+/** Significant digits as printed ("5E-07" has one, "0.0001287" four). */
+const printedDigits = (s: string) =>
+	s
+		.replace(/[eE].*$/, '')
+		.replace('.', '')
+		.replace(/^0+/, '')
+		.replace(/0+$/, '').length;
+
+/**
+ * BIS's index levels (unit 628, 2010 = 100) are printed to few digits where they are tiny: Chile's
+ * are 5E-07 for 1928–1932 and 6E-07 for 1933–1935, so a level can be 20% out. Its yearly rates
+ * (unit 771) are printed in full. So before the last year whose level has fewer than four digits,
+ * levels are rebuilt from the rates, chained back from the first year printed in full (R-102);
+ * where a rate is missing, the printed level stays.
+ */
 export async function bisCpi(): Promise<Obs[]> {
 	const rows = parseCsv(
 		await cachedText('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv')
-	);
-	return rows
-		.filter((r) => r.UNIT_MEASURE === '628' && r.OBS_VALUE && r.OBS_VALUE !== 'NaN')
-		.map((r) => ({ area: r.REF_AREA!, year: Number(r.TIME_PERIOD), value: Number(r.OBS_VALUE) }))
+	).filter((r) => r.OBS_VALUE && r.OBS_VALUE !== 'NaN');
+	const rates = new Map<string, Map<number, number>>();
+	for (const r of rows.filter((r) => r.UNIT_MEASURE === '771')) {
+		const m = rates.get(r.REF_AREA!) ?? new Map<number, number>();
+		m.set(Number(r.TIME_PERIOD), Number(r.OBS_VALUE));
+		rates.set(r.REF_AREA!, m);
+	}
+	const levels = rows
+		.filter((r) => r.UNIT_MEASURE === '628')
+		.map((r) => ({
+			area: r.REF_AREA!,
+			year: Number(r.TIME_PERIOD),
+			value: Number(r.OBS_VALUE),
+			digits: printedDigits(r.OBS_VALUE!)
+		}))
 		.filter((o) => o.value > 0);
+	const byArea = new Map<string, typeof levels>();
+	for (const o of levels) byArea.set(o.area, [...(byArea.get(o.area) ?? []), o]);
+	const out: Obs[] = [];
+	for (const [area, obs] of byArea) {
+		obs.sort((a, b) => a.year - b.year);
+		// The base year (2010 = 100) is exact however it is printed.
+		const coarse = obs.filter((o) => o.digits < 4 && o.year !== 2010).map((o) => o.year);
+		const from = coarse.length ? Math.max(...coarse) + 1 : undefined;
+		const value = new Map(obs.map((o) => [o.year, o.value]));
+		const r = rates.get(area);
+		if (from !== undefined && r && value.has(from))
+			for (let y = from; value.has(y - 1) && r.has(y); y--)
+				value.set(y - 1, value.get(y)! / (1 + r.get(y)! / 100));
+		for (const o of obs) out.push({ area, year: o.year, value: value.get(o.year)! });
+	}
+	return out;
 }
 
 // ── IMF ───────────────────────────────────────────────────────────────────────

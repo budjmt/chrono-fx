@@ -524,6 +524,11 @@ systematically.
 - **Done 2026-12-17, Claude Code** (commit `R-102: …`), as the user decided: Switzerland's prices before 1914 from
   the Federal Statistical Office (1804–1913, B), and `pnpm data:macrohistory`, which fails on a drift over 25%
   against the Macrohistory database. Spain is [R-103](#r-103). See m0-data-sources.md.
+- **2026-12-17, Claude Code** (commit `R-102: …`): the League of Nations' cost-of-living tables (1929, 1938/39)
+  for countries outside Macrohistory. Clio follows them for Peru, Colombia, Argentina and Brazil. Open, recorded in
+  the report: Egypt 1915–19, India (not Bombay's index), China 1934–37, Turkey 1930–38. Found and fixed: the app read
+  BIS's rounded index levels (Chile's moved in steps of up to 20%); levels with fewer than four printed digits are
+  now rebuilt from BIS's yearly rates.
 
 <a id="r-103"></a>
 

@@ -2044,6 +2044,16 @@ decision).
   `ACCEPTED` explains it (Spain, 1870–1950: R-103). The database is downloaded to `.cache/sources/`, never
   committed or shipped, as its licence requires (see the licence section above).
 
+### BIS's rounded early levels, rebuilt from its rates (2026-12-17, R-102)
+
+BIS's long price series prints its index levels (unit 628, 2010 = 100) to few digits where they are tiny: Chile's
+1928–1932 are all 5E-07 and 1933–35 6E-07, so the app's Chilean prices moved in steps of up to 20% a year. Its yearly
+rates (unit 771) are printed in full. `bisCpi` (`scripts/data/sources/index.ts`) now rebuilds every level before an
+economy's last one with fewer than four printed digits from the rates, chained back from the first level printed
+in full (Chile's 1962). Chile's 1928–38 then match the League of Nations' Santiago index (_Statistical Year-Book
+1938/39_, Table 122) within 0.5%. Chile changes by up to 7.8% (1811–1956, the earlier years with the 1928 anchor);
+Colombia and Israel by 0.1% at most.
+
 ### Spain's prices, 1830–1953, from Maluquer de Motes (2026-12-17, R-103)
 
 `cpi.ES` for 1830–1953 is Maluquer de Motes's index, _La inflación en España. Un índice de precios de consumo,
