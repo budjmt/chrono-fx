@@ -8917,6 +8917,22 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent.'
 		)
 	},
+	'X-NCC': {
+		position: 'before',
+		cite: read(
+			'The laws of North-Carolina, session of 1790 (Edenton, Hodge & Wills), p. 28, report of the committee on finance, 15 December 1790',
+			'https://archive.org/details/lawsofnorthcarol1790nort/page/n27',
+			'to which may be added the further sums of £.10,000 in money, and £.10,000 in certificates'
+		)
+	},
+	'X-GAC': {
+		position: 'before',
+		cite: read(
+			'The Georgia Gazette (Savannah), 18 August 1763, p. 3, William Wright’s lottery',
+			'https://gahistoricnewspapers.galileo.usg.edu/lccn/sn83016182/1763-08-18/ed-1/seq-3/',
+			'4 Blanks to a Prize. Total £. 1200 0 0'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10143,6 +10159,24 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/wa_b2f6/page/n25',
 			'EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent.'
 		)
+	},
+	'X-NCC': {
+		symbol: '£',
+		cite: read(
+			'The laws of North-Carolina, session of 1790 (Edenton, Hodge & Wills), p. 28, report of the committee on finance, 15 December 1790',
+			'https://archive.org/details/lawsofnorthcarol1790nort/page/n27',
+			'to which may be added the further sums of £.10,000 in money, and £.10,000 in certificates'
+		),
+		note: 'The same page also writes “320l. each”, the pound after the amount.'
+	},
+	'X-GAC': {
+		symbol: '£',
+		cite: read(
+			'The Georgia Gazette (Savannah), 18 August 1763, p. 3, William Wright’s lottery',
+			'https://gahistoricnewspapers.galileo.usg.edu/lccn/sn83016182/1763-08-18/ed-1/seq-3/',
+			'4 Blanks to a Prize. Total £. 1200 0 0'
+		),
+		note: 'The same paper also writes “10 l. each”, the pound after the amount (21 July 1763, p. 2).'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
