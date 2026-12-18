@@ -157,7 +157,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-CNR    | Renminbi (1948–1955)                      | A (9)  | A (9)  |                               | its years in the text                                                   |
 | X-CVR    | Cape Verdean real                         | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-DEF    | Frankfurt pfennig                         | C (5)  | A (9)  |                               | a symbol                                                                |
-| X-DKM    | Danish mark                               | C (5)  | A (9)  |                               | a symbol                                                                |
 | X-DMC    | Dominica pound                            | D (4)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-EAS    | East African shilling                     | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-EGA    | Mamluk ashrafi                            | C (5)  | A (9)  |                               | a symbol                                                                |
@@ -405,6 +404,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-DES    | South German gulden                       | B (8)  | A (10) |                               |                                                                         |
 | X-DET    | Prussian thaler and Vereinsthaler         | B (8)  | A (10) |                               |                                                                         |
 | X-DKC    | Danish rigsdaler courant (to 1813)        | C (6)  | A (10) |                               |                                                                         |
+| X-DKM    | Danish mark                               | C (6)  | A (10) |                               |                                                                         |
 | X-DKR    | Danish rigsdaler (1813–1874)              | A (9)  | A (10) |                               |                                                                         |
 | X-DZF    | Algerian new franc (1960–1964)            | C (6)  | A (10) |                               |                                                                         |
 | X-DZR    | Algerian franc (1848–1959)                | B (8)  | A (10) |                               |                                                                         |

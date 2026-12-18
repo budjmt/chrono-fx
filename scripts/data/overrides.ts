@@ -10244,6 +10244,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'se payant à la Réunion 2 fr. 50 ou 3 francs'
 		)
 	},
+	'X-DKM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Medelby, En liden Børne Forklaring (Copenhagen, 1597), on what a shekel is worth; image 420',
+			'https://archive.org/details/den-kbd-pil-130018161193-001/page/n420',
+			'som en halff Daler / eller To Marck Danske'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -12277,6 +12286,14 @@ export const CITED_SYMBOLS: Record<
 			'Imhaus, Île de la Réunion: notice sur les principales productions de cette île (Paris, 1862), p. 18, a carpenter’s daily wage',
 			'https://archive.org/details/noticesurlespri00imhagoog/page/n26',
 			'se payant à la Réunion 2 fr. 50 ou 3 francs'
+		)
+	},
+	'X-DKM': {
+		symbol: 'Marck',
+		cite: read(
+			'Medelby, En liden Børne Forklaring (Copenhagen, 1597), on what a shekel is worth; image 420',
+			'https://archive.org/details/den-kbd-pil-130018161193-001/page/n420',
+			'som en halff Daler / eller To Marck Danske'
 		)
 	},
 	'X-MUD': {
