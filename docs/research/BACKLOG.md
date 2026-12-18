@@ -4550,6 +4550,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
 - **Fourth packet (Claude Code, 2026-12-18):** `ROL→RON` rises to A from art. 1 of Law 348/2004, as lege5.ro gives it. `YUN→SIT` now cites the
   Slovenian government's own account, at B: par held for 9–11 October 1991, and the rate varied after. The acts are nos. 598 and 599 in Uradni
   list 17/1991, whose site has a certificate that browsers reject.
+- **Fifth packet (Claude Code, 2026-12-18):** 8 more rise to A, from central banks' own accounts (`AUD→PGK`, `ZAR→BWP`, `XOF→X-GNR`, `X-GNR→GNS`) and
+  the IMF's annual reports (`X-XWD→XCD`, `X-XWD→GYD`, `X-NZP→NZD`, `X-BSP→BSD`). Two were wrong: Guyana's dollar replaced the West Indian dollar on
+  15 November 1965, not the East Caribbean dollar, and Guinea's syli came on 2 October 1972, not in 1971. Kuwait, Barbados and Uganda gain a day
+  and stay at B, as do the Qatar and Dubai riyal, Kenya and Ghana, whose official source gives only part.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

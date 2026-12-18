@@ -2797,16 +2797,21 @@ export const LINEAGE: LineageLink[] = [
 			])
 		)
 	),
-	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', {
-		...WIKI('New Zealand pound'),
-		seeAlso: ALSO(
+	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'A', {
+		...OFFICIALS(
 			'X-NZP → NZD',
 			book(
 				'imf-ar-1968',
 				95,
 				'the New Zealand dollar—to replace the New Zealand pound, on July 10, 1967'
-			)
-		)
+			),
+			book('imf-ar-1968', 96, [
+				'0.359596',
+				'0.719194',
+				'Par value of the New Zealand pound, former currency unit. The par value of the new currency unit did not involve any appreciation or depreciation of the currency'
+			])
+		),
+		note: 'The ratio is derived from the two par values, 0.359596 pounds and 0.719194 dollars to the US dollar'
 	}),
 	link(
 		'X-ZAP',
@@ -2825,10 +2830,25 @@ export const LINEAGE: LineageLink[] = [
 	// Each successor's own article states the date and the par ratio ("replaced the East African
 	// shilling at par"); Uganda's gives only the year.
 	{
-		...link('X-EAS', 'KES', '1966-09-14', 1, 'B', WIKI('Kenyan shilling')),
+		...link('X-EAS', 'KES', '1966-09-14', 1, 'B', {
+			...WIKI('Kenyan shilling'),
+			seeAlso: ALSO(
+				'X-EAS → KES',
+				book('imf-ar-1966', 166, 'Kenya, EA shilling 7.14286'),
+				book('imf-ar-1967', 130, ['Kenya', 'Shilling', '7.14286'])
+			)
+		}),
 		primarySuccessor: true
 	},
-	link('X-EAS', 'UGS', '1966', 1, 'B', WIKI('Ugandan shilling')),
+	link('X-EAS', 'UGS', '1966-08-15', 1, 'B', {
+		...WIKI('Ugandan shilling'),
+		seeAlso: ALSO(
+			'X-EAS → UGS',
+			book('imf-ar-1966', 166, 'Uganda, EA shilling 7.14286'),
+			book('imf-ar-1967', 130, ['Uganda', 'August 15, 1966', '7.14286'])
+		),
+		note: 'The day is the one from which the Fund agreed the Uganda shilling’s par value, the same as the East African shilling’s'
+	}),
 	link('X-EAS', 'TZS', '1966-06-14', 1, 'B', WIKI('Tanzanian shilling')),
 	{
 		// "Notes were issued on 1 July 1959" (Central Bank of Nigeria); Wikipedia's British West
@@ -2869,16 +2889,18 @@ export const LINEAGE: LineageLink[] = [
 		)
 	),
 	{
-		...link('X-XWD', 'XCD', '1965-10-06', 1, 'B', {
-			...WIKI('British West Indies dollar'),
-			seeAlso: ALSO(
+		...link('X-XWD', 'XCD', '1965-10-06', 1, 'A', {
+			...OFFICIALS(
 				'X-XWD → XCD',
 				book(
 					'imf-ar-1966',
 					123,
 					'introduced on October 6, 1965 by the Governments of Antigua, Barbados, Dominica, Montserrat, St. Christopher-Nevis-Anguilla, St. Lucia, and St. Vincent to replace the West Indian dollar'
-				)
-			)
+				),
+				book('imf-ar-1962', 231, 'West Indian Dollar (4.80 per pound sterling)'),
+				book('imf-ar-1968', 96, ['Montserrat', '1.71429', '2.00000', 'Nov. 18, 1967'])
+			),
+			note: 'At par, derived: the West Indian dollar was 4.80 to the pound, or 1.71429 to the US dollar, which was the new dollar’s par value until November 1967'
 		}),
 		primarySuccessor: true
 	},
@@ -3733,8 +3755,15 @@ export const LINEAGE: LineageLink[] = [
 			15
 		)
 	}),
-	link('AUD', 'PGK', '1975-04-19', 1, 'B', {
-		...OFFICIAL('AUD → PGK', book('bundesbank-metadata', 189, '1 Australian dollar = 1 kina'), 189)
+	link('AUD', 'PGK', '1975-04-19', 1, 'A', {
+		...OFFICIALS(
+			'AUD → PGK',
+			doc(
+				'rba-ar-1975-png',
+				'From 19 April 1975 the Bank of Papua New Guinea began issuing a new currency unit, the kina, exchanging on a one for one basis with the Australian dollar'
+			),
+			book('bundesbank-metadata', 189, '1 Australian dollar = 1 kina')
+		)
 	}),
 	link('AUD', 'SBD', '1977-10-24', 1, 'B', {
 		...OFFICIAL(
@@ -4140,31 +4169,48 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The rand stays legal tender in Lesotho'
 	}),
-	link('ZAR', 'BWP', '1976-08-23', 1, 'B', WIKI('Botswana pula')),
+	link('ZAR', 'BWP', '1976-08-23', 1, 'A', {
+		...OFFICIALS(
+			'ZAR → BWP',
+			doc('bw-bob-currency', [
+				'The new national currency was launched on 23 August 1976',
+				'An initial period of 100 days was allowed for the exchange of rand for pula, during which time the parity between the two currencies was guaranteed'
+			]),
+			doc('bw-bob-rate-policy', 'yielding initial parity with the rand')
+		),
+		note: 'At par'
+	}),
 	// Guyana and Barbados left the EC dollar for their own at par. These links start from a
 	// currency still in use, so Lineage.fixedPath ignores them (the pairs float later).
-	link('XCD', 'GYD', '1965-11-15', 1, 'B', {
-		...WIKI('Guyanese dollar'),
-		seeAlso: ALSO(
-			'XCD → GYD',
+	link('X-XWD', 'GYD', '1965-11-15', 1, 'A', {
+		...OFFICIALS(
+			'X-XWD → GYD',
 			book(
 				'imf-ar-1966',
 				123,
 				'the Guyana dollar, introduced on November 15, 1965 by the Government of British Guiana to replace the West Indian dollar'
-			)
+			),
+			book('imf-ar-1962', 231, 'West Indian Dollar (4.80 per pound sterling)'),
+			book('imf-ar-1967', 130, 'Guyana Dollar February 13, 1967 1.71429')
+		),
+		note: 'At par, derived: the West Indian dollar was 4.80 to the pound, or 1.71429 to the US dollar, and so was the Guyana dollar'
+	}),
+	link('XCD', 'BBD', '1973-12-03', 1, 'B', {
+		...WIKI('Barbadian dollar'),
+		seeAlso: ALSO(
+			'XCD → BBD',
+			doc('bb-cbb-notes', '03 Dec 1973 Currency issued The first national currency was issued')
 		)
 	}),
-	link('XCD', 'BBD', '1973', 1, 'B', WIKI('Barbadian dollar')),
 	{ ...link('X-XWP', 'X-GHN', '1958', 1, 'B', WIKI('British West African pound')) },
 	link('X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4, 'B', {
 		...WIKI('Ghanaian cedi'),
 		seeAlso: ALSO(
 			'X-GHN → X-GHD',
-			book(
-				'imf-ar-1966',
-				123,
-				'with effect from July 19, 1965, it proposed to introduce a new monetary unit'
-			)
+			book('imf-ar-1966', 123, [
+				'with effect from July 19, 1965, it proposed to introduce a new monetary unit',
+				'0.857143 = US$1'
+			])
 		)
 	}),
 	link('X-GHD', 'GHC', '1967-02-23', 1.2, 'A', {
@@ -4204,15 +4250,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The law instituting the dinar converted earlier obligations at one dinar to one new franc.'
 	}),
-	link('X-BSP', 'BSD', '1966-05-25', 7 / 20, 'B', {
-		...OFFICIAL(
+	link('X-BSP', 'BSD', '1966-05-25', 7 / 20, 'A', {
+		...OFFICIALS(
 			'X-BSP → BSD',
 			book(
 				'bundesbank-metadata',
 				20,
 				'7 shillings = 1 Bahamian dollar; with effect from 25 May 1966'
 			),
-			20
+			book('imf-ar-1967', 129, '1.02041 Bahamian dollars per U.S. dollar, effective May 25, 1966')
 		),
 		note: '7 shillings = $1, so £1 = $2.857'
 	}),
@@ -4267,8 +4313,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The act is dated 10 April 1919 and took effect when it was published, on 12 April (§ 11). Austro-Hungarian notes had been stamped for use in Czechoslovakia that March.'
 	}),
-	link('X-GUR', 'KWD', '1961', 40 / 3, 'B', {
+	link('X-GUR', 'KWD', '1961-04-01', 40 / 3, 'B', {
 		...WIKI('Kuwaiti dinar'),
+		seeAlso: ALSO(
+			'X-GUR → KWD',
+			doc(
+				'kw-cbk-first-issue',
+				'on the first day of April 1961, the first issue was put into circulation, replacing the then circulating'
+			)
+		),
 		note: 'The dinar was equal to £1 and the Gulf rupee to 1s 6d, “a conversion rate of Rs. 13⅓ to KD 1”'
 	}),
 	link('X-EAS', 'YDD', '1965-04-01', 20, 'B', {
@@ -4754,12 +4807,16 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Congo’s francs and centimes were introduced in 1887 on the Belgian model; “Although the Congolese franc had appreciated during the conflict, it was restored to parity with the Belgian franc in 1919.” At par is inferred from that. Each converts by its own value, not through this link.'
 	}),
-	link('XOF', 'X-GNR', '1960-03-01', 1, 'B', {
-		...OFFICIAL(
+	link('XOF', 'X-GNR', '1960-03-01', 1, 'A', {
+		...OFFICIALS(
 			'XOF → X-GNR',
-			doc('frwiki-franc-guineen', 'une parité fixe avec le franc CFA de 1 pour 1')
+			book(
+				'gn-bcrg-revue-2022',
+				5,
+				'avec effet et à compter du 1er mars 1960, toutes les créances et tous les engagements'
+			)
 		),
-		note: 'Guinea’s franc, created on 1 March 1960, replaced the CFA franc and was defined at par with it (“une parité fixe avec le franc CFA de 1 pour 1”). It could not be taken out of the country.'
+		note: 'The Guinean franc replaced the CFA franc one for one'
 	}),
 	link('X-LTA', 'X-LTS', '1922-10-02', 175, 'B', {
 		...OFFICIAL(
@@ -5489,8 +5546,9 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 	{ area: 'MR', id: 'XOF', from: 1945, to: 1973 },
 	{ area: 'GN', id: 'XOF', from: 1945, to: 1960 },
 	...['CM', 'CF', 'TD', 'CG', 'GA'].map((area) => ({ area, id: 'XAF', from: 1945 })),
-	// Guyana used the EC dollar for a year before its own (Wikipedia, “Guyanese dollar”).
-	{ area: 'GY', id: 'XCD', from: 1965, to: 1966 },
+	// British Guiana replaced the West Indian dollar with its own on 15 November 1965 (IMF, Annual
+	// Report 1966, p. 123); CLDR starts it in 1966.
+	{ area: 'GY', id: 'GYD', from: 1965 },
 	// Ghana's second (“new”) cedi of 1967 is ISO GHC; CLDR starts it in 1979.
 	{ area: 'GH', id: 'GHC', from: 1967, to: 2007 },
 	// The birr was called the Ethiopian dollar in English from 1945 to 1976: same currency.

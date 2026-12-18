@@ -277,6 +277,36 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.gov.si/novice/2021-10-08-8-10-1991-moratorij-se-je-iztekel-uvedba-tolarja-in-nastop-slovenske-carine',
 		html: true
 	},
+	'bw-bob-currency': {
+		citation: 'Bank of Botswana, “History of Botswana Currency”',
+		url: 'https://bankofbotswana.bw/content/history-botswana-currency',
+		text: 'https://bankofbotswana.bw/content/history-botswana-currency',
+		html: true
+	},
+	'bw-bob-rate-policy': {
+		citation: 'Bank of Botswana, “History of Exchange Rate Policy in Botswana”',
+		url: 'https://bankofbotswana.bw/content/history-exchange-rate-policy-botswana',
+		text: 'https://bankofbotswana.bw/content/history-exchange-rate-policy-botswana',
+		html: true
+	},
+	'rba-ar-1975-png': {
+		citation: 'Reserve Bank of Australia, Annual Report 1975, “Papua New Guinea”',
+		url: 'https://www.rba.gov.au/publications/annual-reports/rba/1975/papua-new-guinea.html',
+		text: 'https://www.rba.gov.au/publications/annual-reports/rba/1975/papua-new-guinea.html',
+		html: true
+	},
+	'kw-cbk-first-issue': {
+		citation: 'Central Bank of Kuwait, “First Issue”',
+		url: 'https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/first-issue',
+		text: 'https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/first-issue',
+		html: true
+	},
+	'bb-cbb-notes': {
+		citation: 'Central Bank of Barbados, timeline of coins and notes',
+		url: 'https://www.centralbank.org.bb/news/general-coins-notes',
+		text: 'https://www.centralbank.org.bb/news/general-coins-notes',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
@@ -3096,6 +3126,13 @@ export const BOOKS = {
 		citation: 'Samoa, Decimal Currency Act 1966, s. 3(4)',
 		url: 'https://mygov.gov.ws/wp-content/uploads/simple-file-list/Decimal-Currency-Act-1966.pdf',
 		file: '.cache/books/ws-decimal-currency-1966.pdf',
+		offset: 0
+	},
+	'gn-bcrg-revue-2022': {
+		citation:
+			'Banque Centrale de la République de Guinée (2022), Revue de la monnaie (pages of the PDF)',
+		url: 'https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf',
+		file: '.cache/books/gn-bcrg-revue-2022.pdf',
 		offset: 0
 	},
 	'py-regimen-1943': {

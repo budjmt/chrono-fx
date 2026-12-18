@@ -4715,7 +4715,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['ALK', 'ALL', '1965-08-16', 'A'],
 			['X-DZF', 'DZD', '1964-04-10', 'A'],
 			['MLF', 'XOF', '1984-06-01', 'A'],
-			['X-BSP', 'BSD', '1966-05-25', 'B'],
+			['X-BSP', 'BSD', '1966-05-25', 'A'],
 			['GHC', 'GHS', '2007-07-01', 'A'],
 			['X-GHD', 'GHC', '1967-02-23', 'A']
 		] as const)
@@ -4819,8 +4819,10 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['MVP', 'MVR', '1981-07-01', 1, 'A'],
 			['X-DZR', 'X-DZF', '1960-01-01', 100, 'A'],
 			['X-NIR', 'NIC', '1988-02-15', 1000, 'A'],
-			['X-XWD', 'XCD', '1965-10-06', 1, 'B'],
-			['XCD', 'GYD', '1965-11-15', 1, 'B'],
+			['X-XWD', 'XCD', '1965-10-06', 1, 'A'],
+			['X-XWD', 'GYD', '1965-11-15', 1, 'A'],
+			['X-NZP', 'NZD', '1967-07-10', 0.5, 'A'],
+			['X-BSP', 'BSD', '1966-05-25', 0.35, 'A'],
 			['X-EAS', 'YDD', '1965-04-01', 20, 'B'],
 			['X-GUR', 'BHD', '1965-10-16', 10, 'B'],
 			['X-PAP', 'JOD', '1950-07-01', 1, 'B'],
@@ -4832,6 +4834,18 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			const imf = [link(from, to).source, ...(link(from, to).seeAlso ?? []).map((r) => r.title)];
 			expect(imf.join(' ')).toMatch(/imf-a|International Monetary Fund/);
 		}
+	});
+
+	it('takes changeovers from central banks’ own histories (R-113, fifth packet)', () => {
+		for (const [from, to, date, ratio, source] of [
+			['AUD', 'PGK', '1975-04-19', 1, 'rba-ar-1975-png'],
+			['ZAR', 'BWP', '1976-08-23', 1, 'bw-bob-currency'],
+			['XOF', 'X-GNR', '1960-03-01', 1, 'gn-bcrg-revue-2022'],
+			['X-GNR', 'GNS', '1972-10-02', 10, 'gn-bcrg-revue-2022']
+		] as const)
+			expect(link(from, to)).toMatchObject({ date, ratio, tier: 'A', source: `lineage-${source}` });
+		// Guyana's dollar followed the West Indian dollar, not the East Caribbean one.
+		expect(history.lineage.some((x) => x.from === 'XCD' && x.to === 'GYD')).toBe(false);
 	});
 
 	it('settles the remaining links: the cruzado from its decree, the others as their sources date them', () => {
@@ -5352,7 +5366,6 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 	});
 	it('marks new currencies taken at par or a round ratio from one still in use', () => {
 		for (const [from, to, ratio] of [
-			['AUD', 'PGK', 1],
 			['INR', 'BTN', 1],
 			['EGP', 'SDP', 1],
 			['XOF', 'MRO', 5],

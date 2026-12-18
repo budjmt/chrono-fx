@@ -179,7 +179,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-GHA    | Gold Coast ackie (gold dust)              | D (3)  | A (9)  |                                         | a symbol                                                                |
 | X-GHN    | Ghanaian pound                            | A (9)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-GMP    | Gambian pound                             | B (8)  | A (9)  |                                         | a banknote or coin picture                                              |
-| X-GNR    | Guinean franc (1960–1971)                 | C (6)  | A (9)  | First Guinean franc                     | a symbol                                                                |
+| X-GNR    | Guinean franc (1960–1972)                 | C (6)  | A (9)  | First Guinean franc                     | a symbol                                                                |
 | X-GPF    | Guadeloupe franc                          | D (3)  | A (9)  |                                         | a banknote or coin picture                                              |
 | X-GRP    | Greek phoenix                             | C (6)  | A (9)  |                                         | a symbol                                                                |
 | X-GUR    | Gulf rupee                                | B (8)  | A (9)  |                                         | a symbol                                                                |

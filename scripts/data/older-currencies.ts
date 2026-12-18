@@ -1814,7 +1814,20 @@ export const OLDER: OlderCurrency[] = [
 					dayOnly: true
 				}
 			},
-			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' },
+			{
+				to: 'X-QDR',
+				date: '1966',
+				ratio: 1,
+				article: 'Gulf rupee',
+				official: {
+					cites: [
+						book('imf-ar-1969', 141, [
+							'a new currency known as the Qatar/Dubai riyal to replace the Indian rupee',
+							'the same exchange value as the Indian rupee prior to June 6, 1966'
+						])
+					]
+				}
+			},
 			{ to: 'X-OMS', date: '1970-05-07', ratio: 21, article: 'Omani rial' }
 		]
 	},
@@ -1844,15 +1857,33 @@ export const OLDER: OlderCurrency[] = [
 	// ── Africa ────────────────────────────────────────────────────────────────
 	{
 		id: 'X-GNR',
-		name: 'Guinean franc (1960–1971)',
+		name: 'Guinean franc (1960–1972)',
 		aliases: ['Guinea'],
 		issuers: ['GN'],
 		region: 'africa',
-		years: [1960, 1971],
+		years: [1960, 1972],
 		economy: 'GN',
 		minorUnits: 0,
 		cite: wiki('Guinean franc', 'was introduced on 1 March 1960 to replace the CFA franc'),
-		successors: [{ to: 'GNS', date: '1971', ratio: 10, article: 'Guinean franc' }]
+		successors: [
+			{
+				to: 'GNS',
+				date: '1972-10-02',
+				ratio: 10,
+				article: 'Guinean franc',
+				tier: 'A',
+				official: {
+					// The same review says “1 Syli = 1 GNF” in passing (PDF p. 11); its account of the notes, the
+					// rate per dollar and the other histories give ten francs.
+					cites: [
+						book('gn-bcrg-revue-2022', 14, [
+							'3ème réforme monétaire du 02 octobre 1972',
+							'L’échange se fait dans la parité 1 syli contre 10 FG'
+						])
+					]
+				}
+			}
+		]
 	},
 	{
 		id: 'X-AOG',
