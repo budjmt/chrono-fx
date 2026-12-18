@@ -3291,6 +3291,19 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     ("4,858,000 kips"), but only American translations were read (`jprs-report_jprs-74443`). An issue is wanted.
   - X-DKM: `Marck`, from a Copenhagen book of 1597. "Mk." has still been read only in a later edition.
 
+  A fifteenth pass, 2026-12-18, for short forms in place of words (the user asked for this): X-USC `dol.`, X-USN `doll.`,
+  X-XTF `Fior.`, X-SOR `R.`, X-ESV `lib.`, X-MAR `D. H.`, and X-AOG `$`, written at the decimal point like the
+  escudo's. New: X-QDR `ريال`, from a law of 1969 whose text the user read on Qatar's law portal; the citation is to
+  a legal site with the same words. Still words, after a search for something shorter:
+  - X-ERT `talleri`: "Tal. 4" (_Le attitudini della colonia Eritrea all'agricoltura_, 1902, `leattitudinidel00giolgoog`)
+    is a tallero of 2.50 lire, the Maria Theresa thaler, not Eritrea's of 5 lire.
+  - HRD `dinara`: the _Narodne novine_ of 1992 write "89.000 HRD" or the word, and `HRD` is the code.
+  - X-KHL `riels`: the two state plans on the Internet Archive (`micro_IA40244302_0131`, `_0158`) have only the word.
+  - GNS `sylis`: so does the Guinean _Journal officiel_ no. 2 of 1986. Its site has no issues of 1946 to 1985, so it
+    can't help X-GNR. "FG" in that issue is the new franc of 1986.
+  - X-GNR `francs`, X-DKM `Marck`, X-RUM `рублев`, AZM and TMT `manat`, ERN `Nakfa`, TJS `сомонӣ`: nothing shorter found
+    in the Internet Archive's full-text search.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

@@ -10154,15 +10154,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'29. ll. 18. ſs. lo quintar.'
 		)
 	},
-	'X-ESV': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Bordázar, Proporción de monedas, pesos i medidas (Valencia, 1736), p. 100, the money of Valencia',
-			'https://archive.org/details/proporciondemone00bord/page/n127',
-			'El doblon de à 4. vale 80. reales de plata, ò 10. libras.'
-		)
-	},
 	'X-XRG': {
 		position: 'after',
 		space: true,
@@ -10430,33 +10421,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'the present income of the Society is Sa. Rs. 400 per mensem'
 		)
 	},
-	'X-USC': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Maryland Gazette (Annapolis), 1 February 1781, a reward',
-			'https://archive.org/details/mg02011781/page/n3',
-			'500 Continental Dollars Reward'
-		)
-	},
-	'X-USN': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Journals of Congress, 1 August 1781 (vol. 7, p. 160)',
-			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n159',
-			'the sum of three thousand dollars new emission'
-		)
-	},
-	'X-XTF': {
-		position: 'before',
-		space: true,
-		cite: read(
-			'Boccaccio, La caccia di Diana (Florence, Magheri, 1832), back cover, the price',
-			'https://archive.org/details/bub_gb_WTwjeYryPxoC/page/n61',
-			'Fiorini Toscani ... 2. 40'
-		)
-	},
 	'X-IRQ': {
 		position: 'after',
 		space: true,
@@ -10511,15 +10475,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'una somma maggiore di dieci talleri eritrei o lire cinquanta'
 		)
 	},
-	'X-SOR': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Italian Treasury decree of 2 June 1921 on the Bank of Italy’s notes for Somalia, art. 1 (Bollettino Ufficiale del Ministero delle Colonie, 1921)',
-			'https://archive.org/details/bc-1921-39',
-			'per un importo complessivo di un milione di rupie'
-		)
-	},
 	'X-REF': {
 		position: 'after',
 		space: true,
@@ -10538,22 +10493,75 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'som en halff Daler / eller To Marck Danske'
 		)
 	},
-	'X-AOG': {
+	'X-USC': {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Diário de Lisboa, 22 January 1947, a report sent from Luanda on Angola’s poll tax; image 8',
-			'https://archive.org/details/cc_dl_05780.044.11027/page/n8',
-			'pagamento do imposto anual de 150 angolares por cabeça'
+			'Journals of Congress, vol. 2, for 1776 (Philadelphia), image 440, a prisoner’s allowance',
+			'https://archive.org/details/journalsofcongre0276unit/page/n440',
+			'31 weeks at 2 dollars a week, 62 dol.'
+		)
+	},
+	'X-USN': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Journals of Congress for 1781, vol. 7, image 12, army pay',
+			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n12',
+			'in bills of the new emissions: … 90 doll. per mo.'
+		)
+	},
+	'X-XTF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Tesoro del foro toscano (Florence, 1835), image 251, on a ruling of 5 June 1829',
+			'https://archive.org/details/bub_gb_fzzLUbuHJ6EC/page/n251',
+			'condannato il Chelini in Fior. 144.'
+		)
+	},
+	'X-SOR': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'L’Agricoltura coloniale, vol. 4 (Istituto agricolo coloniale italiano, Florence), p. 414, building costs in rupie and beze',
+			'https://archive.org/details/lagricolturacolo04isti/page/n467',
+			'travi grossi sbozzati del diametro di cm. 10-12 del costo di R. 2 l’uno'
+		)
+	},
+	'X-ESV': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Breve expression de lo actuado en el año 1726, on the taxes of the city of Valencia (1727), image 22',
+			'https://archive.org/details/A11107710/page/n22',
+			'y el presente de 1726. solo 13071. lib.'
 		)
 	},
 	'X-MAR': {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
-			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
-			'de 100 à 200 douros hassani la charrue'
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), image 344',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n344',
+			'pèse 20 Douros Hasani (D. H.)'
+		)
+	},
+	'X-AOG': {
+		decimal: '$',
+		cite: read(
+			'Diário de Lisboa, 17 March 1931, on the notes of the Banco de Angola; image 3',
+			'https://archive.org/details/cc_dl_05749.013.03513/page/n3',
+			'deve andar actualmente por cêrca de 45.000.000$00 angolares'
+		)
+	},
+	'X-QDR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Qatar’s Decree-Law 9 of 1969 on street vendors, art. 14, the licence fee',
+			'https://www.mohamah.net/law/?p=47177',
+			'رسم قدره خمسون ريالاً'
 		)
 	},
 	'X-MUD': {
@@ -12120,15 +12128,6 @@ export const CITED_SYMBOLS: Record<
 			'29. ll. 18. ſs. lo quintar.'
 		)
 	},
-	'X-ESV': {
-		symbol: 'libras',
-		cite: read(
-			'Bordázar, Proporción de monedas, pesos i medidas (Valencia, 1736), p. 100, the money of Valencia',
-			'https://archive.org/details/proporciondemone00bord/page/n127',
-			'El doblon de à 4. vale 80. reales de plata, ò 10. libras.'
-		),
-		note: 'The book writes the word in full.'
-	},
 	'X-XRG': {
 		symbol: 'fl.',
 		cite: read(
@@ -12452,30 +12451,6 @@ export const CITED_SYMBOLS: Record<
 			'текущие счета в червонцах 2.119 тыс. черв.'
 		)
 	},
-	'X-USC': {
-		symbol: 'dollars',
-		cite: read(
-			'Maryland Gazette (Annapolis), 1 February 1781, a reward',
-			'https://archive.org/details/mg02011781/page/n3',
-			'500 Continental Dollars Reward'
-		)
-	},
-	'X-USN': {
-		symbol: 'dollars',
-		cite: read(
-			'Journals of Congress, 1 August 1781 (vol. 7, p. 160)',
-			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n159',
-			'the sum of three thousand dollars new emission'
-		)
-	},
-	'X-XTF': {
-		symbol: 'Fiorini',
-		cite: read(
-			'Boccaccio, La caccia di Diana (Florence, Magheri, 1832), back cover, the price',
-			'https://archive.org/details/bub_gb_WTwjeYryPxoC/page/n61',
-			'Fiorini Toscani ... 2. 40'
-		)
-	},
 	'X-ECP': {
 		symbol: '$',
 		cite: read(
@@ -12575,14 +12550,6 @@ export const CITED_SYMBOLS: Record<
 			'una somma maggiore di dieci talleri eritrei o lire cinquanta'
 		)
 	},
-	'X-SOR': {
-		symbol: 'rupie',
-		cite: read(
-			'Italian Treasury decree of 2 June 1921 on the Bank of Italy’s notes for Somalia, art. 1 (Bollettino Ufficiale del Ministero delle Colonie, 1921)',
-			'https://archive.org/details/bc-1921-39',
-			'per un importo complessivo di un milione di rupie'
-		)
-	},
 	'X-REF': {
 		symbol: 'fr.',
 		cite: read(
@@ -12599,22 +12566,70 @@ export const CITED_SYMBOLS: Record<
 			'som en halff Daler / eller To Marck Danske'
 		)
 	},
-	'X-AOG': {
-		symbol: 'angolares',
+	'X-USC': {
+		symbol: 'dol.',
 		cite: read(
-			'Diário de Lisboa, 22 January 1947, a report sent from Luanda on Angola’s poll tax; image 8',
-			'https://archive.org/details/cc_dl_05780.044.11027/page/n8',
-			'pagamento do imposto anual de 150 angolares por cabeça'
+			'Journals of Congress, vol. 2, for 1776 (Philadelphia), image 440, a prisoner’s allowance',
+			'https://archive.org/details/journalsofcongre0276unit/page/n440',
+			'31 weeks at 2 dollars a week, 62 dol.'
+		)
+	},
+	'X-USN': {
+		symbol: 'doll.',
+		cite: read(
+			'Journals of Congress for 1781, vol. 7, image 12, army pay',
+			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n12',
+			'in bills of the new emissions: … 90 doll. per mo.'
+		)
+	},
+	'X-XTF': {
+		symbol: 'Fior.',
+		cite: read(
+			'Tesoro del foro toscano (Florence, 1835), image 251, on a ruling of 5 June 1829',
+			'https://archive.org/details/bub_gb_fzzLUbuHJ6EC/page/n251',
+			'condannato il Chelini in Fior. 144.'
+		)
+	},
+	'X-SOR': {
+		symbol: 'R.',
+		cite: read(
+			'L’Agricoltura coloniale, vol. 4 (Istituto agricolo coloniale italiano, Florence), p. 414, building costs in rupie and beze',
+			'https://archive.org/details/lagricolturacolo04isti/page/n467',
+			'travi grossi sbozzati del diametro di cm. 10-12 del costo di R. 2 l’uno'
+		)
+	},
+	'X-ESV': {
+		symbol: 'lib.',
+		cite: read(
+			'Breve expression de lo actuado en el año 1726, on the taxes of the city of Valencia (1727), image 22',
+			'https://archive.org/details/A11107710/page/n22',
+			'y el presente de 1726. solo 13071. lib.'
 		)
 	},
 	'X-MAR': {
-		symbol: 'douros',
+		symbol: 'D. H.',
 		cite: read(
-			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
-			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
-			'de 100 à 200 douros hassani la charrue'
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), image 344',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n344',
+			'pèse 20 Douros Hasani (D. H.)'
 		),
-		note: 'A douro was five pesetas hassani.'
+		note: 'For “douros hassani”, coins of five pesetas hassani. On this page the coin serves as a weight; the same book writes prices in “douros hassani”.'
+	},
+	'X-AOG': {
+		symbol: '$',
+		cite: read(
+			'Diário de Lisboa, 17 March 1931, on the notes of the Banco de Angola; image 3',
+			'https://archive.org/details/cc_dl_05749.013.03513/page/n3',
+			'deve andar actualmente por cêrca de 45.000.000$00 angolares'
+		)
+	},
+	'X-QDR': {
+		symbol: 'ريال',
+		cite: read(
+			'Qatar’s Decree-Law 9 of 1969 on street vendors, art. 14, the licence fee',
+			'https://www.mohamah.net/law/?p=47177',
+			'رسم قدره خمسون ريالاً'
+		)
 	},
 	'X-MUD': {
 		symbol: '$',

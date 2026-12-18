@@ -310,10 +310,21 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
 		expect(at('X-XSD', 'doubloon of eight', 1780)).toMatchObject({ value: 16, tier: 'B' });
 		// Every Portuguese escudo writes a $ in the decimal's place, Angola's of 1958–1977 too.
-		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE', 'X-AOP', 'X-STE', 'X-INE'])
+		for (const id of [
+			'PTE',
+			'CVE',
+			'MZE',
+			'GWE',
+			'TPE',
+			'X-AOE',
+			'X-AOP',
+			'X-STE',
+			'X-INE',
+			'X-AOG'
+		])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
 		// One stroke on the pages found for these (R-081).
-		for (const id of ['CVE', 'TPE', 'X-AOE', 'X-INE'])
+		for (const id of ['CVE', 'TPE', 'X-AOE', 'X-INE', 'X-AOG'])
 			expect(index.get(id)?.drawn, id).toBeUndefined();
 		// Two strokes, read on pages of their own years (R-081).
 		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
@@ -497,7 +508,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-XVD': 'duc.',
 			'X-DEA': 'Alb.',
 			'X-ESB': 'll.',
-			'X-ESV': 'libras',
+			'X-ESV': 'lib.',
 			'X-XRG': 'fl.',
 			'X-RUM': 'рублев',
 			'X-CNG': '金圓',
@@ -541,9 +552,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			LTT: 'tal.',
 			'X-SUC': 'руб.',
 			'X-SUD': 'черв.',
-			'X-USC': 'dollars',
-			'X-USN': 'dollars',
-			'X-XTF': 'Fiorini',
+			'X-USC': 'dol.',
+			'X-USN': 'doll.',
+			'X-XTF': 'Fior.',
 			'X-ECP': '$',
 			'X-IRQ': 'قران',
 			'X-OMS': 'ريال',
@@ -556,11 +567,12 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			HRD: 'dinara',
 			'X-RSO': 'дин.',
 			'X-ERT': 'talleri',
-			'X-SOR': 'rupie',
+			'X-SOR': 'R.',
 			'X-REF': 'fr.',
 			'X-DKM': 'Marck',
-			'X-AOG': 'angolares',
-			'X-MAR': 'douros'
+			'X-AOG': '$',
+			'X-MAR': 'D. H.',
+			'X-QDR': 'ريال'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -645,7 +657,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-JPM')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-ESM')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-MUD')?.notation).toMatchObject({ position: 'before', space: true });
-		for (const id of ['X-EAF', 'X-INM', 'X-XTF'])
+		for (const id of ['X-EAF', 'X-INM', 'X-XTF', 'X-SOR'])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'before', space: true });
 		for (const id of [
 			'X-MQF',
@@ -664,11 +676,10 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-TNR',
 			'X-AFR',
 			'X-ERT',
-			'X-SOR',
 			'X-REF',
 			'X-DKM',
-			'X-AOG',
-			'X-MAR'
+			'X-MAR',
+			'X-QDR'
 		])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'after', space: true });
 		for (const id of ['KRH', 'X-VNL'])
