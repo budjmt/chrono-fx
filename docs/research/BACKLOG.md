@@ -745,8 +745,9 @@ P3 · Suited to: Deep Research · Origin: as R-019
 
 **Handed off 2026-12-17 by Claude Code:** [handoff for the four series](investigations/R-020-missing-source-discovery/EAST-EUROPE-HANDOFF.md).
 Bulgaria 1942–47, Romania 1941–47 and Poland 1939 are ready. The user chose 25 to 1 for Bulgaria's 1952 link.
-Open decisions: Bulgaria 1948–79 from a chart, Poland's join across the war, Botos's monthly figures for Hungary. Still without a
-source: Romania 1948–69, Poland 1940–44.
+**Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). Proposed at C, for the user's decision.
+Open decisions: Bulgaria 1948–52 from a chart, Poland's join across the war, Botos's monthly figures for Hungary. Still without a
+source: Romania 1948–60, Poland 1940–44.
 
 **Integrated in part 2026-12-17 by Claude Code** (commit `R-009, R-020, R-022, R-078: …`): Bulgaria 1942–47, Romania 1941–47, Poland 1939 and
 Bulgaria’s 1952 link at 25 to 1. Hungary 1914–24 waits for the decision on Botos's figures, which shape its averages and its join. Open: the three decisions above, and sources for Romania 1948–69 and Poland 1940–44.
@@ -782,7 +783,7 @@ the 1974–91 and 2014–26 cells the review couldn't read) with a standard-libr
 match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2024 is 102.82 in 2025; of 1974,
 1,013.30.
 
-**Still open:** East Germany (Lund reconstruction and its terms), the Falklands and Saint Helena after the printed
+**Still open:** East Germany (official prices 1955–86 found 2026-12-18, see [R-020](#r-020); 1987–90 missing; Lund reconstruction and its terms), the Falklands and Saint Helena after the printed
 yearbooks, from 2004 and 2012 (check-only until each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
 **Other sources searched 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`), for openly licensed copies
