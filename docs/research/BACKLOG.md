@@ -3281,6 +3281,8 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-MAR: the app's rial is the douro of five pesetas hassani ("Le Douro (5 pesetas)", `lemaroc00saurgoog`, 1905), so
     the "P. H." noted in earlier passes is a fifth of it and can't be its sign. `douros` is from the survey made for the
     Residency, printed in Paris.
+  - X-LAL: the Vientiane papers _Bulletin quotidien_ (French) and _Khaosan Pathet Lao_ gave sums in kip in 1979
+    ("4,858,000 kips"), but only American translations were read (`jprs-report_jprs-74443`). An issue is wanted.
   - X-DKM: `Marck`, from a Copenhagen book of 1597. "Mk." has still been read only in a later edition.
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
