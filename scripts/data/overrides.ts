@@ -11941,6 +11941,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: '“Sa.” is sicca: the rupee the Company struck in Bengal in the Mughal emperor’s name.'
 	},
+	LTT: {
+		symbol: 'tal.',
+		cite: read(
+			'Kurier Wileński (Vilnius), 17 December 1992, p. 1, the Bank of Lithuania’s rate for the Russian rouble',
+			'https://pbc.uw.edu.pl/id/eprint/16053/',
+			'a za 1 rubel rosyjski — 0,75 tal.'
+		)
+	},
 	'X-MUD': {
 		symbol: '$',
 		cite: read(

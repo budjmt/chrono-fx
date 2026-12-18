@@ -3245,8 +3245,9 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     thalers, not the colony's tallero.
   - X-GUR: Bahrain's reports with "Rs." are of 1937–44, before the Gulf rupee.
   - X-BOS: "170,159 pesos 6 rs." in a presidential manifesto of 1858 is again the peso.
-  - LTT: _Kurier Wileński_ (Vilnius, 17 December 1992) is in the University of Warsaw's library online; its file didn't
-    finish loading.
+  - LTT `tal.`, from Vilnius's Polish daily _Kurier Wileński_ of 17 December 1992, which prints both "tal." and
+    "talonów". The University of Warsaw's library has the paper at `pbc.uw.edu.pl`; its other address,
+    `nowe.pbc.uw.edu.pl`, doesn't answer. A Lithuanian-language source would be better still.
   - X-USC: the Library of Congress shows a bot check, and the Internet Archive had nothing usable.
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
