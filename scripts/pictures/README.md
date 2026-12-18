@@ -507,6 +507,12 @@ which its Act of 1788 rated at 8 shillings. The museum's site is behind a bot ch
 and saved both sides by hand, 500 pixels wide; they are kept in `scripts/pictures/originals`, which an
 `OUTSIDE_FILES` entry's `image` may name in place of an address. The Bahamian pound has the Bank of Nassau's 5 shillings specimen of the 1800s, also from the Society.
 
+The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
+1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
+1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).
+Rejected: Commons's 25 francs of the Banque de la Guadeloupe, 1942 (a collector's blog) and 2 francs of the
+Banque de la Réunion, 1943 (the dealer cgb). The BnF's coins also went to the Ecuadorian sucre and the Honduran peso.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 

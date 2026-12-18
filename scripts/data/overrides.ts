@@ -2891,6 +2891,14 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1992.117.453. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Martinique 1 franc, 1922 (ANS 1950.122.281)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1950/1950.122.281.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1950.122.281',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1950.122.281. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -5539,6 +5547,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'HON-S111a-Banco Atlantida-1 Peso (1913).jpg',
 			shape: 'note',
 			alt: '1 peso note of the Banco Atlántida, 1913 (National Museum of American History)'
+		},
+		{
+			file: 'Monnaie - Honduras, République, 50 centavos, 1885 - btv1b113467679 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 50 centavos of Honduras, 1885 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Honduras, République, 1 réal, 1870 - btv1b113467696 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '1 real of Honduras, 1870, when the peso had eight reales (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ECP': [
@@ -7969,6 +7987,55 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Genovino di III tipo in oro, dal 1280.JPG',
 			shape: 'coin',
 			alt: 'Gold genovino of the third type, struck from 1280 (Palazzo Doria-Tursi)'
+		}
+	],
+	'X-GPF': [
+		{
+			file: 'Monnaie - Guadeloupe, colonie française, 1 franc, Paris, 1903 - btv1b113372732 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '1 franc of Guadeloupe and its dependencies, 1903 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'GUA-A15-Guadaloupe Tresor Colonial Bons de Caisse-1 franc (1863).jpg',
+			shape: 'note',
+			alt: '1 franc note (bon de caisse) of the Colonial Treasury of Guadeloupe, 15 November 1863 (National Museum of American History)'
+		}
+	],
+	'X-MQF': [
+		{
+			file: 'Martinique 1 franc, 1922 (ANS 1950.122.281)',
+			shape: 'coin',
+			alt: '1 franc of the colony of Martinique, 1922 (American Numismatic Society)'
+		},
+		{
+			file: 'Monnaie - Martinique, colonie française, 1 franc, 1897 - btv1b113373364 (2 of 2).jpg',
+			shape: 'coin',
+			alt: '1 franc of the colony of Martinique, 1897: “bon pour 1 franc” (Bibliothèque nationale de France)'
+		}
+	],
+	'X-REF': [
+		{
+			file: '5F Reunion.jpg',
+			shape: 'coin',
+			alt: 'Aluminium 5 francs of Réunion with sugar cane, a type struck from 1955'
+		},
+		{
+			file: 'Bon pour 25 centimes de franc de la colonie de la Réunion, 1920, NM4205.jpg',
+			shape: 'object',
+			crop: { x: 0.32, y: 0.19, width: 0.44, height: 0.61 },
+			alt: 'Aluminium 25 centimes token of the colony of Réunion, 1920 (Musée Carnavalet)'
+		}
+	],
+	ECS: [
+		{
+			file: 'Monnaie - Equateur, République, 1 sucre, 1937 - btv1b11346813t (1 of 2).jpg',
+			shape: 'coin',
+			alt: '1 sucre coin, 1937 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Equateur, République, 10 sucres, 1899 - btv1b113468093 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold 10 sucres coin with Sucre, 1899 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ITM': [

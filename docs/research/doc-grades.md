@@ -167,7 +167,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-GHA    | Gold Coast ackie (gold dust)              | D (3)  | A (9)  |                               | a symbol                                                                |
 | X-GHN    | Ghanaian pound                            | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-GMP    | Gambian pound                             | B (8)  | A (9)  |                               | a banknote or coin picture                                              |
-| X-GPF    | Guadeloupe franc                          | D (3)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-GRP    | Greek phoenix                             | C (6)  | A (9)  |                               | a symbol                                                                |
 | X-GWR    | Portuguese Guinean real                   | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-HUD    | Hungarian gold florin (ducat)             | C (5)  | A (9)  |                               | a symbol                                                                |
@@ -184,7 +183,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LRK    | Royal Lao kip                             | C (5)  | A (9)  | Royal Kip (1953)              | a symbol                                                                |
 | X-LVU    | Latvian ruble (1919–1922)                 | B (7)  | A (9)  |                               | a symbol                                                                |
 | X-LYP    | Libyan pound                              | B (8)  | A (9)  |                               | 600+ characters of text                                                 |
-| X-MQF    | Martinique franc                          | D (3)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-MSC    | Montserrat pound                          | D (4)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-MWP    | Malawian pound                            | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-MYJ    | Japanese government-issued dollar         | A (9)  | A (9)  |                               | what it became                                                          |
@@ -198,7 +196,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-PLM    | Polish marka                              | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-PTR    | Portuguese real                           | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-QDR    | Qatar and Dubai riyal                     | D (4)  | A (9)  | History                       | a symbol                                                                |
-| X-REF    | Réunion franc                             | D (3)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-RSO    | Serbian dinar (1941–1944)                 | A (9)  | A (9)  |                               | its years in the text                                                   |
 | X-SKS    | Slovak koruna (1939–1945)                 | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-SOM    | Somalo                                    | B (8)  | A (9)  |                               | a banknote or coin picture                                              |
@@ -424,6 +421,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-GBP-ZA | British pound in South Africa (1825–1910) | B (8)  | A (10) |                               |                                                                         |
 | X-GBS    | Pound Scots                               | A (9)  | A (10) | Medieval development          |                                                                         |
 | X-GNR    | Guinean franc (1960–1972)                 | B (7)  | A (10) | First Guinean franc           |                                                                         |
+| X-GPF    | Guadeloupe franc                          | D (4)  | A (10) |                               |                                                                         |
 | X-GTP    | Guatemalan peso                           | B (8)  | A (10) |                               |                                                                         |
 | X-GUR    | Gulf rupee                                | A (9)  | A (10) |                               |                                                                         |
 | X-GYB    | British Guiana dollar                     | B (8)  | A (10) |                               |                                                                         |
@@ -456,6 +454,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-MDC    | Maryland pound                            | A (9)  | A (10) |                               |                                                                         |
 | X-MGC    | Madagascar–Comores CFA franc              | C (5)  | A (10) |                               |                                                                         |
 | X-MMR    | Burmese rupee                             | B (8)  | A (10) |                               |                                                                         |
+| X-MQF    | Martinique franc                          | D (4)  | A (10) |                               |                                                                         |
 | X-MUD    | Mauritian dollar                          | A (10) | A (10) |                               |                                                                         |
 | X-MYD    | Malayan dollar                            | A (9)  | A (10) |                               |                                                                         |
 | X-MZR    | Mozambican real                           | D (4)  | A (10) |                               |                                                                         |
@@ -476,6 +475,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-PRP    | Puerto Rican peso                         | D (4)  | A (10) |                               |                                                                         |
 | X-PTI    | Azorean real                              | D (4)  | A (10) |                               |                                                                         |
 | X-PYP    | Paraguayan peso                           | A (9)  | A (10) |                               |                                                                         |
+| X-REF    | Réunion franc                             | D (4)  | A (10) |                               |                                                                         |
 | X-RHP    | Rhodesian pound                           | B (8)  | A (10) |                               |                                                                         |
 | X-RIC    | Rhode Island pound                        | A (10) | A (10) |                               |                                                                         |
 | X-RNP    | Rhodesia and Nyasaland pound              | B (7)  | A (10) |                               |                                                                         |

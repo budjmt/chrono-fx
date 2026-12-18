@@ -4184,6 +4184,10 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   through Europeana. Neither they nor Europeana have anything for the Gambian pound, the somalo, the Cape rix-dollar, the
   gourde of 1870–1872, the Afghan rupee's coins or the Azores' 1700s; the Chinese ingots there are dated 1893 and
   1894, or only to the 1800s. Gallica itself, the Science Museum and Yale refuse automated requests.
+  Also without result that day: the Netherlands' heritage portal (data.collectienederland.nl; De Nederlandsche
+  Bank's collection there is in copyright), and open-access articles. One of those, Gardner's "A tale of paper and
+  gold" (2021, CC BY-NC-ND), shows a Cape note of the late 1820s, but in sterling. The Internet Archive's "Banknotes
+  of The Gambia" has the £1 and 10 shillings, with no licence.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
