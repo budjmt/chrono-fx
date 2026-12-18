@@ -2011,6 +2011,28 @@ export const BOOKS = {
 		file: '.cache/books/schnakenbourg-change-2.pdf',
 		offset: -2
 	},
+	// The user's copy. Offsets: PDF page − printed page.
+	'buffon-1979': {
+		citation:
+			'Buffon, A. (1979). Monnaie et crédit en économie coloniale : contribution à l’histoire économique de la Guadeloupe, 1635–1919. Basse-Terre: Société d’histoire de la Guadeloupe',
+		url: 'https://archive.org/details/monnaieetcredite0000buff',
+		file: '.cache/books/buffon-1979-livre.pdf',
+		offset: 4
+	},
+	// Its table of the exchange is Ceccaldi's, from a note of 1911 to the commission on the colonial banks.
+	'mingot-1912': {
+		citation: 'Mingot, R. (1912). La question des banques coloniales (doctoral thesis, Paris)',
+		url: 'https://archive.org/details/IA41549923_0042',
+		file: '.cache/books/mingot-1912.pdf',
+		offset: 10
+	},
+	'vally-1924': {
+		citation:
+			'Vally, R. (1924). Les banques coloniales françaises d’émission : un point de vue historique et critique (doctoral thesis)',
+		url: 'https://archive.org/details/IA41547507_0063',
+		file: '.cache/books/vally-1924.pdf',
+		offset: 2
+	},
 	'buffon-2002': {
 		citation:
 			'Buffon, A. (2002). Les vieilles banques coloniales d’émission : la Banque de la Guadeloupe et la Banque de la Martinique. Bulletin de la Société d’histoire de la Guadeloupe 132, 51–63',

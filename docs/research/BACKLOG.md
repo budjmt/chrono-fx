@@ -1590,14 +1590,18 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    downloaded (Érudit refuses automated readers). Guadeloupe: the bank's premium on 90-day bills on Paris, from its
    council's minutes (Schnakenbourg 1991 and 1995), averaged by days: 1884–86, 1889 and 1891–1904, B (C for 1886, 1893,
    1896 and 1897, when bills outside the bank cost more: 17–18% from September 1896, up to 35% late in 1897); 3% for
-   1905–09 and 2% for 1910, C. It peaked at 30% from 30 March 1897. Martinique: single dates, C: 2% in 1853, 7% in
+   1905–09 and 2% for 1910, C (1908–10 corrected below). It peaked at 30% from 30 March 1897. Martinique: single dates, C: 2% in 1853, 7% in
    April 1855, 15% in 1859 (Basiège 1860; an earlier note here wrongly put the 15% in 1853–1856) and 8–10% early in 1897
    (Schnakenbourg 1995, p. 22). Both are taken at par for 1826–52, C. They end on 1 July 1944, when the Caisse centrale
-   took over the notes and moved money to France free of charge (Buffon 2002, pp. 59 and 62). Still without a value:
-   Guadeloupe 1853–83, 1887–88, 1890 and 1911–43; Martinique 1854, 1856–58, 1860–96 and 1898–1943. Leads: Buffon,
-   _Monnaie et crédit en économie coloniale_ (1979; his article of that year in the Bulletin, no. 39, was read and has
-   no rates beyond the rise to 30% in 1897); the banks' yearly reports. The convention of 12 November 1926 was
-   meant to end the exchange risk; no rate under it was found.
+   took over the notes and moved money to France free of charge (Buffon 2002, pp. 59 and 62). Extended later on
+   2026-12-18 from Buffon's book (1979, the user's copy, pp. 170–171, 284, 290), Ceccaldi's official table of 1911 for
+   1894/95–1909/10 in Mingot (1912, p. 171; it gives Réunion too) and Vally (1924, pp. 56 and 63: at or near par in the war,
+   never above 3% after it). Guadeloupe's 2% for 1910 was wrong: the bank dropped its premium on 20 January 1910 (Mingot
+   p. 113). Légier (1905, p. 32) also says that only Guadeloupe then had an exchange to speak of. Still without a value:
+   Guadeloupe 1855–57, 1860–83 and 1925–43; Martinique 1854, 1856–58, 1860–94 and 1925–43. Leads: the
+   surveillance commission's yearly reports (Gallica; it refuses automated readers). The convention of 12 November
+   1926 was meant to end the exchange risk; no rate under it was found. The Réunion franc isn't in the catalogue;
+   Ceccaldi's table has its premium (up to 20¾% in 1905–06).
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
    publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
    duits each (Wiki Munten en papiergeld).
