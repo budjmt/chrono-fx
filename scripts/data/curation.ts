@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import { book, BOOKS, citeText, doc, factbook, lemkin, read, wiki, type Citation } from './cite.js';
+import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -851,17 +852,19 @@ export const WEO_TAIL = ['VE', 'ZW'];
  * The premium (%) the Banque de la Guadeloupe asked for bills on Paris at 90 days, by the date each
  * rate began, from its council's minutes (Schnakenbourg 1991, pp. 42–71; 1995, p. 35, n. 126). The
  * August 1895 and November 1904 steps are dated in the text, the rest in its notes (R-104). July 1885 to
- * January 1887 is from Buffon (1979, p. 284), who gives the month only.
+ * November 1887 is from the colonial banks' yearly reports (island-premiums.ts).
  */
 const GUADELOUPE_STEPS: [from: string, percent: number][] = [
 	['1884-01-01', 1],
 	['1884-06-09', 2],
 	['1885-01-02', 5],
 	['1885-03-10', 2],
-	['1885-07-01', 3],
+	['1885-07-06', 3],
 	['1886-05-01', 2],
-	['1886-09-01', 3],
-	['1887-01-01', 2],
+	['1886-09-03', 3],
+	['1887-01-26', 2],
+	['1887-08-19', 3],
+	['1887-11-01', 2],
 	['1891-01-01', 2],
 	['1891-06-30', 2.5],
 	['1892-02-16', 2],
@@ -889,19 +892,6 @@ const GUADELOUPE_STEPS: [from: string, percent: number][] = [
 	['1904-11-23', 3]
 ];
 
-/** A year's average of dated steps, each weighted by the days it held. */
-export function stepAverage(steps: [from: string, value: number][], year: number): number {
-	const [start, end] = [Date.UTC(year, 0, 1), Date.UTC(year + 1, 0, 1)];
-	let sum = 0;
-	steps.forEach(([from, value], i) => {
-		const a = Math.max(start, Date.parse(from));
-		const next = steps[i + 1];
-		const b = Math.min(end, next ? Date.parse(next[0]) : Infinity);
-		if (b > a) sum += value * (b - a);
-	});
-	return sum / (end - start);
-}
-
 const schnak = (page: number, quote: string | string[]) => book('schnakenbourg-1991', page, quote);
 const GUADELOUPE_CITES: Record<number, Citation> = {
 	1884: book(
@@ -915,7 +905,11 @@ const GUADELOUPE_CITES: Record<number, Citation> = {
 		284,
 		'le taux sera ramené à 3 % (juillet 1885), puis à 2 % (mai 1886).'
 	),
-	1887: book('buffon-1979', 284, 'puis ramené à 2 % (janvier 1887)'),
+	1887: read(
+		'Commission de surveillance des banques coloniales. Rapport au Président de la République sur les opérations des banques coloniales, exercice 1887–1888, p. 14',
+		'https://gallica.bnf.fr/ark:/12148/bpt6k5835430t',
+		"qui était d'abord de 2 p. 0/0, a été porté à 3 p. 0/0 le 19 août 1887, puis ramené à 2 p. 0/0 le 1er novembre suivant."
+	),
 	1891: schnak(42, "la prime n'est alors portée qu'à 2,5 %"),
 	1892: schnak(42, 'ramener au taux habituel (de 2 %) la prime des mandats'),
 	1893: schnak(42, 'de ramener comme chaque année le taux de la prime à 2 %'),
@@ -941,70 +935,12 @@ const DENIZET_1860 = book('denizet-1899', 169, [
 	'le taux du change monte à 15 et 18 % à la Martinique, 15 à 16 % à la Guadeloupe',
 	'en 1860, le change est revenu à 2 % aux Antilles'
 ]);
-/** Ceccaldi's table of 1911, by bank years from July to June. */
-const CECCALDI = book('mingot-1912', 171, [
-	'Nous reproduisons ici le tableau des taux du change',
-	'EXERCICES MARTINIQUE GUADELOUPE'
-]);
-const WARTIME = book(
-	'vally-1924',
-	56,
-	'change colonial durant les années de guerre, le papier local étant au pair où ne subissant qu’une déprime très faible'
-);
-const VALLY_LIMIT = book('vally-1924', 63, 'Les taux des tirages sur Paris n’ont pas');
-const AFTER_WAR =
-	'After the war the premium on bills on Paris never passed 3% in Guadeloupe, Martinique or Réunion (Vally, writing in 1924); the middle of 0 and 3%.';
-const DENIZET_1892 = book(
-	'denizet-1899',
-	181,
-	"la prime du change qui n'était que de 1 % monta un peu, jusqu’à 2 1/2"
-);
-const MARTINIQUE_1905 = book('banques-coloniales-1904', 8, [
-	'Du 1er juillet 1904 au 22 mars 1905, le taux du change a été de 1,50 p. %',
-	'de 0,25 p. % pour les traites à 90 jours de vue'
-]);
-/** Martinique's premium (%) in each bank year to June, from the same table; the middle where it gives two. */
-const MARTINIQUE_YEARS: Record<number, number> = {
-	1894: 3,
-	1895: 9,
-	1896: 9,
-	1897: 11.5,
-	1898: 11.5,
-	1899: 1,
-	1900: 1,
-	1901: 1,
-	1902: 1.75,
-	1903: 1.5,
-	1904: 1.5,
-	1905: 1.25,
-	1906: 0.25,
-	1907: 0.25,
-	1908: 0.25,
-	1909: 0.25,
-	1910: 0.25
-};
-/**
- * Réunion's (%), the middle of the range the table gives for each bank year; 1893–94 from that year's report
- * (10 to 15%).
- */
-const REUNION_YEARS: Record<number, number> = {
-	1894: 12.5,
-	1895: 14,
-	1896: 6.5,
-	1897: 1.75,
-	1898: 2.125,
-	1899: 1.75,
-	1900: 2.125,
-	1901: 4.125,
-	1902: 7.125,
-	1903: 6.5,
-	1904: 12.625,
-	1905: 13.25,
-	1906: 17.875,
-	1907: 11,
-	1908: 5.5,
-	1909: 2.5,
-	1910: 1.125
+/** What the rate was for: later reports give it at sight only. */
+const islandBasis = (id: string, year: number) =>
+	year > (id === 'X-REF' ? 1919 : 1929) ? 'at sight' : 'at 90 days';
+const ISLAND_TIER: Partial<Record<Tier, string>> = {
+	C: ' Part of the year rests on the middle of rates the report doesn’t date, or on those of the years beside it.',
+	D: ' The report gives widely different rates without their dates; their middle.'
 };
 const REUNION_PREMIUM: {
 	years: [number, number];
@@ -1041,60 +977,6 @@ const REUNION_PREMIUM: {
 		how: 'The premium on Paris was 25% until it fell suddenly in 1879.',
 		cite: book('renaud-1899', 118, 'le change baissa subitement de 25 0/0 à 2 ou 3 0/0')
 	},
-	{
-		years: [1880, 1883],
-		percent: 2.5,
-		tier: 'C',
-		how: 'From 1879 the State had the bank sell bills on Paris at par and held the exchange at 2 or 3%, until the crisis of 1884; the middle.',
-		cite: book('denizet-1899', 176, 'A partir de 1879 le change avait baissé à 2 ou 3 %,')
-	},
-	{
-		years: [1884, 1884],
-		percent: 8.5,
-		tier: 'D',
-		how: 'From June to September 1884 the exchange on Paris rose from 3½ to 17%. A rough average (derived): 2½% for five months, 10¼% for four, 16% for the last three.',
-		cite: doc(
-			'notices-coloniales-1885',
-			"le change s'était élevé de 3 1/2 p. 0/0 (change à vue) à 17 p. 0/0"
-		)
-	},
-	{
-		years: [1886, 1886],
-		percent: 4.3,
-		tier: 'D',
-		how: 'In 1886 the exchange on Paris fell to 6%, then to 4 and 3%; the mean of the three.',
-		cite: book('denizet-1899', 177, '1886 le change tomba à 6, puis à 4 et 3 %')
-	},
-	{
-		years: [1893, 1893],
-		percent: 12.5,
-		tier: 'D',
-		how: 'The bank’s premium on bills on Paris at 90 days ran from 10 to 15% in the year from July 1893; the middle. It had risen from 1½ to 25% in the year before.',
-		cite: book('banques-coloniales-1893', 19, 'de 10, 12, 13, 14, 15 p. 0/0')
-	},
-	...Array.from({ length: 16 }, (_, i) => 1894 + i).map((year) => ({
-		years: [year, year] as [number, number],
-		percent: (REUNION_YEARS[year]! + REUNION_YEARS[year + 1]!) / 2,
-		// Ranges wider than 10 points.
-		tier: ([1903, 1904, 1906, 1907].includes(year) ? 'D' : 'C') as Tier,
-		how: `The bank’s premium on bills on Paris, from an official table by bank years (July to June): the mean of the two that share ${year}, each at the middle of its range.`,
-		cite: CECCALDI
-	})),
-	{
-		years: [1910, 1913],
-		percent: 0.25,
-		tier: 'C',
-		how: 'The bank’s premium on bills on Paris had fallen to 0.25% by June 1910 and was very small in 1912; taken as unchanged to 1913.',
-		cite: CECCALDI
-	},
-	{
-		years: [1914, 1919],
-		percent: 0,
-		tier: 'C',
-		how: 'During the war the colonies’ notes were at par with French ones or very slightly below. Taken at par.',
-		cite: WARTIME
-	},
-	{ years: [1920, 1924], percent: 1.5, tier: 'C', how: AFTER_WAR, cite: VALLY_LIMIT },
 	{
 		years: [1944, 1945],
 		percent: 0,
@@ -1177,51 +1059,6 @@ const GUADELOUPE_PREMIUM: {
 		tier: 'B',
 		how: 'The Banque de la Guadeloupe’s premium on bills on Paris stayed at 2% all year.',
 		cite: schnak(42, "prime à 2 % pendant toute l'intercampagne")
-	},
-	{
-		years: [1905, 1907],
-		percent: 3,
-		tier: 'B',
-		how: 'The Banque de la Guadeloupe’s premium on bills on Paris was cut to 3% in November 1904 and is 3% in an official table for each year from 1905–06 to 1907–08.',
-		cite: CECCALDI
-	},
-	{
-		years: [1908, 1908],
-		percent: 2.5,
-		tier: 'C',
-		how: 'The Banque de la Guadeloupe’s premium on bills on Paris was 3% in the year to June 1908 and 2% in the next; the middle.',
-		cite: CECCALDI
-	},
-	{
-		years: [1909, 1909],
-		percent: 2,
-		tier: 'B',
-		how: 'The Banque de la Guadeloupe’s premium on bills on Paris was 2% at 90 days until 20 January 1910.',
-		cite: book('mingot-1912', 113, 'a été supprimé à partir du 20 janvier 1910.')
-	},
-	{
-		years: [1910, 1913],
-		percent: 0.25,
-		tier: 'C',
-		how: 'On 20 January 1910 the Banque de la Guadeloupe brought its exchange back to par, keeping a commission of 0.25% on bills at 90 days and 1% at sight, still in force in 1912; taken as unchanged to 1913.',
-		cite: book('mingot-1912', 113, [
-			'a été supprimé à partir du 20 janvier 1910.',
-			'de ramener le change au pair.'
-		])
-	},
-	{
-		years: [1914, 1919],
-		percent: 1,
-		tier: 'C',
-		how: 'During the war the colonies’ notes were at par with French ones or very slightly below. In 1915 the bank charged 2% for exchange; the middle of 0 and 2%.',
-		cite: WARTIME
-	},
-	{
-		years: [1920, 1924],
-		percent: 1.5,
-		tier: 'C',
-		how: AFTER_WAR,
-		cite: VALLY_LIMIT
 	}
 ];
 
@@ -3343,88 +3180,39 @@ export const FX_PEGS: {
 			[1860, 1860, 2, 'The exchange on Paris was back at 2% in 1860.', DENIZET_1860],
 			[
 				1882,
-				1883,
+				1882,
 				1,
 				'The premium on the bank’s bills on Paris was not above 1% in 1882–83.',
 				book('denizet-1899', 173, 'la prime ne dépassant pas 1 %')
-			],
-			[
-				1885,
-				1885,
-				2.5,
-				'In the sugar crisis the bank kept the exchange on Paris at 2 or 3% in 1884–85; the middle.',
-				book('denizet-1899', 175, 'le change se maintint à 2 ou 3 %')
-			],
-			[
-				1891,
-				1891,
-				1,
-				'The premium on the bank’s bills on Paris was only 1% before the cyclone.',
-				DENIZET_1892
-			],
-			[
-				1892,
-				1892,
-				2.5,
-				'The premium on the bank’s bills on Paris rose to 2½% in 1891–92, after the cyclone.',
-				DENIZET_1892
-			],
-			[
-				1893,
-				1893,
-				3,
-				'The bank’s premium on bills on Paris at 90 days was 3% throughout the year from July 1893.',
-				book('banques-coloniales-1893', 6, "3 p. 0/0 pendant l'année.")
-			],
-			...[1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903].map(
-				(year) =>
-					[
-						year,
-						year,
-						(MARTINIQUE_YEARS[year]! + MARTINIQUE_YEARS[year + 1]!) / 2,
-						`The premium on bills on Paris, from an official table by bank years (July to June): the mean of the two that share ${year}.${year > 1895 && year < 1899 ? ' The table gives 8 and 15% for 1896–97 and 1897–98, taken here at the middle.' : ''}`,
-						CECCALDI
-					] as const
-			),
-			[
-				1904,
-				1904,
-				1.5,
-				'The bank’s premium on bills on Paris at 90 days was 1.5% in the year to June 1904, and still to 22 March 1905.',
-				MARTINIQUE_1905
-			],
-			[
-				1905,
-				1905,
-				(80 * 1.5 + 285 * 0.25) / 365,
-				'The bank’s premium on bills on Paris at 90 days was 1.5% to 22 March 1905 and 0.25% after; the average by days.',
-				MARTINIQUE_1905
-			],
-			[
-				1906,
-				1913,
-				0.25,
-				'The premium on bills on Paris was 0.25% in each bank year from 1905–06 to 1909–10, and still very small in 1912; taken as unchanged to 1913.',
-				CECCALDI
-			],
-			[
-				1914,
-				1919,
-				0,
-				'During the war the colonies’ notes were at par with French ones or very slightly below.',
-				WARTIME
-			],
-			[1920, 1924, 1.5, AFTER_WAR, VALLY_LIMIT]
+			]
 		] as const
 	).map(([from, to, percent, how, cite]) => ({
 		id: 'X-MQF',
 		to: 'X-FRR',
 		ratio: 1 + percent / 100,
 		years: [from, to] as [number, number],
-		tier: (from === 1904 || from === 1905 ? 'B' : from === 1858 ? 'D' : 'C') as Tier,
+		tier: (from === 1858 ? 'D' : 'C') as Tier,
 		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Martinique francs (derived).` : ' Taken at par.'}`,
 		cite
 	})),
+	// All three to 1937, from the colonial banks' yearly reports.
+	...(
+		[
+			['X-GPF', 'Guadeloupe', GUADELOUPE, 1905],
+			['X-MQF', 'Martinique', MARTINIQUE, 1883],
+			['X-REF', 'Réunion', REUNION, 1880]
+		] as const
+	).flatMap(([id, island, steps, first]) =>
+		yearlyPremiums(steps, first, 1937).map(({ year, percent, tier, cite }) => ({
+			id,
+			to: 'X-FRR',
+			ratio: 1 + percent / 100,
+			years: [year, year] as [number, number],
+			tier,
+			note: `The premium the bank of ${island} charged for francs in Paris, ${islandBasis(id, year)}, averaged over ${year} by the days each rate held: ${percent.toFixed(2)}%.${ISLAND_TIER[tier] ?? ''} A French franc cost ${(1 + percent / 100).toFixed(4)} ${island} francs (derived).`,
+			cite
+		}))
+	),
 	// Réunion's, the same way to 1945; then the CFA franc's rates, which its own franc kept to the end of 1974.
 	...REUNION_PREMIUM.map(({ years, percent, tier, how, cite }) => ({
 		id: 'X-REF',

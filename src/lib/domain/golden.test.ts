@@ -392,7 +392,7 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-GPF', 1902), 1.12, 1e-4);
 		// 10% to 9 February 1897, 15% to 29 March, 30% after.
 		near(perFranc('X-GPF', 1897), 1 + (40 * 0.1 + 48 * 0.15 + 277 * 0.3) / 365, 1e-4);
-		near(perFranc('X-GPF', 1886), 1 + (120 * 0.03 + 123 * 0.02 + 122 * 0.03) / 365, 1e-4);
+		near(perFranc('X-GPF', 1886), 1 + (120 * 0.03 + 125 * 0.02 + 120 * 0.03) / 365, 1e-4);
 		near(perFranc('X-GPF', 1911), 1.0025, 1e-4);
 		near(perFranc('X-GPF', 1860), 1.02, 1e-4);
 		near(perFranc('X-MQF', 1860), 1.02, 1e-4);
@@ -401,11 +401,16 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-MQF', 1897), 1.115, 1e-4);
 		near(perFranc('X-MQF', 1904), 1.015, 1e-4);
 		near(perFranc('X-MQF', 1905), 1 + (80 * 0.015 + 285 * 0.0025) / 365, 1e-5);
-		// Réunion: 15–20¾% in 1905–06 and 4¼–17¾% in 1906–07.
-		near(perFranc('X-REF', 1906), 1 + (0.17875 + 0.11) / 2, 1e-4);
+		// Réunion: 13–17¾% in 1905–06 and 4¼–17¾% in 1906–07.
+		near(perFranc('X-REF', 1906), 1 + (181 * 0.15375 + 184 * 0.11) / 365, 1e-4);
 		near(perFranc('X-REF', 1947), 1 / 1.7, 1e-4);
 		near(amount(run(1, 'FRF', 1970, 'X-REF', 1970, 'cti')), 50, 1e-2);
-		near(perFranc('X-MQF', 1922), 1.015, 1e-4);
+		near(perFranc('X-MQF', 1922), 1 + (181 * 0.00125 + 184 * 0.005) / 365, 1e-5);
+		// 1% to 27 February 1936, then 2%.
+		near(perFranc('X-MQF', 1936), 1 + (58 * 0.01 + 308 * 0.02) / 366, 1e-5);
+		near(perFranc('X-GPF', 1932), 1.0075, 1e-5);
+		near(perFranc('X-REF', 1935), 1.01, 1e-5);
+		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });
 	});

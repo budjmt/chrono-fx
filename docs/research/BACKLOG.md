@@ -1609,16 +1609,20 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1894/95–1909/10 in Mingot (1912, p. 171; it gives Réunion too) and Vally (1924, pp. 56 and 63: at or near par in the war,
    never above 3% after it). Guadeloupe's 2% for 1910 was wrong: the bank dropped its premium on 20 January 1910 (Mingot
    p. 113). Légier (1905, p. 32) also says that only Guadeloupe then had an exchange to speak of. Still without a value:
-   Guadeloupe 1855–57, 1861–82 and 1925–43; Martinique 1854, 1856–57, 1861–81, 1884, 1886–90 and 1925–43. Leads: the
+   Guadeloupe 1855–57, 1861–82 and 1938–43; Martinique 1854, 1856–57, 1861–81 and 1938–43. Leads: the
    surveillance commission's other yearly reports (Gallica refuses automated readers; the user could get 1893–94 and
    1904–05 there, and nothing after 1921). Read: Martinique 3% in 1893–94 and 1.5% cut to 0.25% on 22 March 1905. The convention of 12 November
    1926 was meant to end the exchange risk; no rate under it was found. Réunion's franc
    (`X-REF`, 1839–1974) added 2026-12-18: the premium from Ceccaldi's table and the 1893–94 report, single dates from Renaud
-   (1899, pp. 118 and 206), the CFA franc's rates from 1946 (Liganda). Without a value: 1853, 1856–77, 1879, 1885, 1887–92 and 1925–43.
+   (1899, pp. 118 and 206), the CFA franc's rates from 1946 (Liganda). Without a value: 1853, 1856–77, 1879 and 1938–43.
    Added later on 2026-12-18 for all three: Denizet (1899, pp. 169–181), the Notices coloniales of 1885 and Fuma (1998).
-   For 1925–43 the commission's reports were printed in the Journal officiel de la République française up to 1936/37
-   (EconBiz 10000499281); the one for 1925–26 is dated 31 October 1927 (Togo's Journal officiel no. 111 of 1928 reprints
-   only its West African part, with no rate). Read without result: Laporte (1908), Zay (1892), the Comité de
+   **The commission's reports read 2026-12-18** for 1883–1937, in the user's browser, in Gallica's text of the scans
+   (`scripts/data/island-premiums.ts`, with each volume's ark). They replace the estimates for 1883–1924 and give 1925–37: the
+   premium stayed within about 2% of par from 1910. "1908" (bpt6k1424695g) holds 1908–09 to 1920–21 without 1911–12 and 1913–14,
+   "1921" (bpt6k1424696w) 1921–22 to 1936–37 without 1930–31. The volumes for 1873–74, 1875–76, 1876–79, 1880–81 and 1882–83 state no rate.
+   Not checked on the page images: Martinique's table for 1914–15 and the figures after 1910, which no other source read
+   repeats. For Réunion the reports give 7¼–10¼% in 1903–04 and 13–17¾% in 1905–06, Ceccaldi's table 7¼–18 and 15–20¾%: the
+   reports are used. Lead for 1938–43: the Journal officiel's later reports, if any were printed. Read without result: Laporte (1908), Zay (1892), the Comité de
    l'Amérique française's paper on the banks, the Banque de la Guadeloupe's report on its privilege. It has no symbol or picture yet.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
    publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
