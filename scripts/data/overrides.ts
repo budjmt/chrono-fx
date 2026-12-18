@@ -2899,6 +2899,38 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1950.122.281. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Montserrat countermarked dollar, 1777 (ANS 1969.222.3408)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3408.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3408',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3408. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Grenada cut bitt, 1787 (ANS 1969.222.3396)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3396.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3396',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3396. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Grenada cut four bitts, 1814 (ANS 1969.118.109)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.118.109.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.118.109',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.118.109. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Antigua farthing token, 1836 (ANS 1969.222.3407)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3407.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3407',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3407. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -8038,6 +8070,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Gold 10 sucres coin with Sucre, 1899 (Bibliothèque nationale de France)'
 		}
 	],
+	'X-NFD': [
+		{
+			file: 'Monnaie - Terre neuve, colonie anglaise, Victoria, 1 cent, 1865 - btv1b11337459p (2 of 2).jpg',
+			shape: 'coin',
+			alt: '1 cent of Newfoundland, 1865 (Bibliothèque nationale de France)'
+		}
+	],
 	'X-ITM': [
 		{
 			file: 'Monnaie - Italie, Duché de Milan, Joseph II de Lorraine, Lire, 1781, Milan - btv1b113121952 (1 of 2).jpg',
@@ -8512,6 +8551,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51533)',
 			shape: 'coin',
 			alt: 'Silver quarter dollar of the British "anchor money" sent to the Leeward Islands, 1822'
+		},
+		{
+			file: 'Antigua farthing token, 1836 (ANS 1969.222.3407)',
+			shape: 'coin',
+			alt: 'Copper farthing token of Hannay and Coltart, Antigua, 1836 (American Numismatic Society)'
 		}
 	],
 	'X-MSC': [
@@ -8524,6 +8568,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Montserrat cut half bitt, before 1801 (ANS 1913.130.104)',
 			shape: 'object',
 			alt: 'Silver half bitt of Montserrat, before 1801: a quarter of a Spanish pistareen stamped M'
+		},
+		{
+			file: 'Montserrat countermarked dollar, 1777 (ANS 1969.222.3408)',
+			shape: 'coin',
+			alt: 'Spanish dollar of Mexico, 1777, stamped three times with a cross for Montserrat (American Numismatic Society)'
 		}
 	],
 	'X-KNC': [
@@ -8643,6 +8692,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Anchor money eighth dollar, British West Indies, 1822 (Museums Victoria 51534)',
 			shape: 'coin',
 			alt: 'Silver eighth of a dollar of the British "anchor money", 1822, made current in Grenada in 1823'
+		},
+		{
+			file: 'Grenada cut four bitts, 1814 (ANS 1969.118.109)',
+			shape: 'object',
+			alt: 'Silver four bitts of Grenada, 1814: a third of a Spanish dollar, cut and stamped (American Numismatic Society)'
+		},
+		{
+			file: 'Grenada cut bitt, 1787 (ANS 1969.222.3396)',
+			shape: 'object',
+			alt: 'Silver bitt of Grenada, 1787: an eleventh of a Spanish dollar, cut and stamped G (American Numismatic Society)'
 		}
 	],
 	'X-NGC': [

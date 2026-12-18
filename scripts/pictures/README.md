@@ -513,6 +513,10 @@ The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own co
 Rejected: Commons's 25 francs of the Banque de la Guadeloupe, 1942 (a collector's blog) and 2 francs of the
 Banque de la Réunion, 1943 (the dealer cgb). The BnF's coins also went to the Ecuadorian sucre and the Honduran peso.
 
+Also from the American Numismatic Society on 2026-12-18 (public domain): Grenada's cut bitt of 1787 and four bitts of
+1814, a dollar of 1777 stamped for Montserrat and an Antiguan merchants' farthing of 1836. Its Montserrat quarter
+1969.118.115 is recorded as a counterfeit and was not used. Newfoundland's cent of 1865 is the BnF's.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 
