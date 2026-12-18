@@ -572,7 +572,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-DKM': 'Marck',
 			'X-AOG': '$',
 			'X-MAR': 'D. H.',
-			'X-QDR': 'ريال'
+			'X-QDR': 'ريال',
+			TJS: 'с.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -679,7 +680,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-REF',
 			'X-DKM',
 			'X-MAR',
-			'X-QDR'
+			'X-QDR',
+			'TJS'
 		])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'after', space: true });
 		for (const id of ['KRH', 'X-VNL'])

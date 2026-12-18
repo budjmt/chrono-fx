@@ -17,7 +17,7 @@ export function shortSymbol(symbol: string | undefined, max = 3): string | undef
 	return [...new Intl.Segmenter().segment(short)].length <= max ? short : undefined;
 }
 
-/** Next to amounts a symbol may be longer than on the badge (the pataca's MOP$, the somoni's сомонӣ). */
+/** Next to amounts a symbol may be longer than on the badge (the pataca's MOP$, the nakfa's Nakfa). */
 const AMOUNT_SYMBOL_MAX = 6;
 
 /**

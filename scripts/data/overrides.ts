@@ -10603,9 +10603,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Khovar (National Information Agency of Tajikistan), May 2009',
-			'https://khovar.tj/2009/05/narhi-ord-az-70-ba-90-95-somon-1250-bolo-raft/',
-			'аз 130-135 сомонӣ ба 70 -75 сомонӣ паст фароварда шуд'
+			'Alif Shop, Dushanbe, its price list, 22 January 2022 (Internet Archive copy)',
+			'https://web.archive.org/web/20220122162633/https://alifshop.tj/',
+			'Цена: 2 550 с.'
 		)
 	},
 	MRU: {
@@ -12723,18 +12723,18 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	TJS: {
-		symbol: 'сомонӣ',
+		symbol: 'с.',
 		cite: read(
-			'Khovar (National Information Agency of Tajikistan), May 2009',
-			'https://khovar.tj/2009/05/narhi-ord-az-70-ba-90-95-somon-1250-bolo-raft/',
-			'аз 130-135 сомонӣ ба 70 -75 сомонӣ паст фароварда шуд'
+			'Alif Shop, Dushanbe, its price list, 22 January 2022 (Internet Archive copy)',
+			'https://web.archive.org/web/20220122162633/https://alifshop.tj/',
+			'Цена: 2 550 с.'
 		),
 		also: read(
-			'Radio Ozodi (RFE/RL Tajik service)',
-			'https://www.ozodi.org/a/2129582.html',
-			'100 то 150 сомонӣ қимат дошт'
+			'Somon.tj, Tajikistan’s classified advertisements, 4 January 2024 (Internet Archive copy)',
+			'https://web.archive.org/web/20240104195806/https://somon.tj/',
+			'77 000 c.'
 		),
-		note: 'Wikipedia and currency converters give SM, but no Tajik document we found writes it. Tajik texts write the word сомонӣ (somoni) after the amount; Russian ones сомони, and some shops and telecoms abbreviate it с.'
+		note: 'The Cyrillic letter с, for сомонӣ (somoni), as shops write it. The National Bank and the newspapers write the word in full. Wikipedia and currency converters give SM, but no Tajik document we found writes it.'
 	},
 	// Its sign was never encoded; IS was the usual form.
 	ILR: {

@@ -3300,8 +3300,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-KHL `riels`: the two state plans on the Internet Archive (`micro_IA40244302_0131`, `_0158`) have only the word.
   - GNS `sylis`: so does the Guinean _Journal officiel_ no. 2 of 1986. Its site has no issues of 1946 to 1985, so it
     can't help X-GNR. "FG" in that issue is the new franc of 1986.
-  - X-GNR `francs`, X-DKM `Marck`, X-RUM `рублев`, AZM and TMT `manat`, ERN `Nakfa`, TJS `сомонӣ`: nothing shorter found
-    in the Internet Archive's full-text search.
+  - X-GNR `francs`, X-DKM `Marck`, X-RUM `рублев`, AZM `manat`: nothing shorter found in the Internet Archive's
+    full-text search. Magnitsky's _Арифметика_ of 1703, searched by its poor text layer, shows no "руб." either.
+  - ERN `Nakfa`: 15 issues and laws of the Gazette of Eritrean Laws (FAOLEX and cms.int) have only the word.
+  - TMT `manat`: shops in Turkmenistan (gerekli.tm, tmcars.info, business.com.tm) write the code, "15 447 TMT".
+
+  TJS then went from `сомонӣ` to `с.`, which Tajik shops write after the price (alifshop.tj, 2022; somon.tj, 2024).
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
