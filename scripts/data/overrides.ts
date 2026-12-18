@@ -3042,6 +3042,51 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Stephan Eckardt, Archäologisches Institut Göttingen',
 		via: 'KENOM'
 	},
+	'Zentralnotenbank Ukraine 100 karbovanets, 1942, back (KENOM 384174)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_384174/files/images/record_DE-MUS-106425_kenom_384174_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_384174/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Zentralnotenbank Ukraine 5 karbovanets, 1942, back (KENOM 384170)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_384170/files/images/record_DE-MUS-106425_kenom_384170_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_384170/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Zentralnotenbank Ukraine 1 karbovanets, 1942, back (KENOM 384168)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_384168/files/images/record_DE-MUS-106425_kenom_384168_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_384168/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Banque de l’Algérie 50 francs, 1880 (KENOM 380765)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_380765/files/images/record_DE-MUS-106425_kenom_380765_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_380765/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Banque de l’Algérie 20 francs, 1884 (KENOM 380764)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_380764/files/images/record_DE-MUS-106425_kenom_380764_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_380764/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
 	'Serbian National Bank 100 dinara, 1941 (KENOM 387684)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_387684/files/images/record_DE-MUS-106425_kenom_387684_vs.jpg/full/1600,/0/default.jpg',
@@ -5058,6 +5103,53 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Essequibo and Demerary 1 guilder, 1809, reverse (ANS 1969.111.56)',
 			shape: 'coin',
 			alt: 'Silver 1 guilder of Essequibo and Demerary, 1809'
+		}
+	],
+	// The backs: the fronts carry a seal with the Nazi emblem.
+	'X-UAO': [
+		{
+			file: 'Zentralnotenbank Ukraine 100 karbovanets, 1942, back (KENOM 384174)',
+			shape: 'note',
+			alt: 'Back of the 100 karbovanets note, 1942'
+		},
+		{
+			file: 'Zentralnotenbank Ukraine 5 karbovanets, 1942, back (KENOM 384170)',
+			shape: 'note',
+			alt: 'Back of the 5 karbovanets note, 1942'
+		},
+		{
+			file: 'Zentralnotenbank Ukraine 1 karbovanets, 1942, back (KENOM 384168)',
+			shape: 'note',
+			alt: 'Back of the 1 karbovanets note, 1942'
+		}
+	],
+	UAK: [
+		{
+			file: '1,000,000 Karbovantsiv (1995 obverse).jpg',
+			shape: 'note',
+			alt: '1,000,000 karbovanets note, 1995'
+		},
+		{
+			file: 'UkraineP91a-1000Karbovantsiv-1992-donatedao f.jpg',
+			shape: 'note',
+			alt: '1,000 karbovanets coupon, 1992'
+		},
+		{
+			file: 'Ukraine-1992-Bill-100-Obverse.jpg',
+			shape: 'note',
+			alt: '100 karbovanets coupon, 1992'
+		}
+	],
+	'X-DZR': [
+		{
+			file: 'Banque de l’Algérie 50 francs, 1880 (KENOM 380765)',
+			shape: 'note',
+			alt: '50 francs banknote, 1880'
+		},
+		{
+			file: 'Banque de l’Algérie 20 francs, 1884 (KENOM 380764)',
+			shape: 'note',
+			alt: '20 francs banknote, 1884'
 		}
 	],
 	'X-OMS': [

@@ -480,6 +480,12 @@ currencies added in December 2026:
   Commons files under fake countermarks.
 - **Not found**: the Cape rix-dollar.
 
+The Ukrainian karbovanets of 1942–1944 has the backs of the Zentralnotenbank Ukraine's 1, 5 and 100
+karbovanets (KENOM, CC BY-NC-ND 4.0), because the fronts carry a seal with the Nazi emblem. The
+karbovanets of 1992–1996 has the National Bank's coupons of 1992 and 1995 (Commons, {{PD-UA-exempt}}),
+and the Algerian franc notes of 1880 and 1884 (KENOM, CC BY-NC-ND 4.0). Left out from KENOM: an 8 reales
+and a gold scudo found under Barcelona, which are lead casts of Mexican and Aragonese coins.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 

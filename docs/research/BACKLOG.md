@@ -98,7 +98,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
 | [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | done       | Claude Code |                                              |
 | [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
-| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |             |                                              |
+| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | open       |             |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
@@ -3207,6 +3207,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §6](data-backlog.md#6-imagery-m
 - **Deliverables:** candidate Commons files with licence, and why the design itself is free (sourcing-guide,
   "Pictures and other media").
 - **Acceptance:** S4, S5; each candidate's licence checked on its file page.
+- **Result (2026-12-17, Claude Code):** met by earlier picture passes; licences checked in the catalogue's credits.
+  `X-GRC` shows the Bank of Greece's 100 drachmas of 1944 (CC BY-SA 3.0); XOF its coins (CC0, CC BY-SA 4.0); XAF
+  its coins (CC BY-SA 4.0), a 5,000 francs specimen of 1961 and a 1,000 francs note of 2022 (fair use); XCD two
+  1 dollar coins and a 5 dollar note; the British West African pound a 20 shillings note of 1953 (public domain) and a
+  2 shillings coin; the East African shilling three coins of 1924–1935 (CC BY-SA 3.0).
 
 <a id="r-061"></a>
 
@@ -3949,6 +3954,13 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   (`X-MAR`, 1882–1920), whose coins on Commons come from a grading service's photographs or are of 1859–1873; and
   a coin of the Afghan rupee (`X-AFR`, 1891–1922), whose two on Commons come from collectors' sites; and any picture
   of the gourde of 1870–1872 (`X-HTB`), the Saidi rial (`X-OMS`, 1970–1972) or the somalo (`X-SOM`, 1950–1962).
+- **Found since (2026-12-17):** the East African florin, the Saidi rial, the Moroccan rial, the Babylonian shekel's
+  200s BCE (Antiochos II, Seleucia on the Tigris) and the Algerian franc's 1800s (notes of 1880 and 1884). The
+  Gibraltar pound now starts in 1898, so its 1700s no longer count.
+- **Still open:** `X-GMP`, `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the dobra of 2018 (`STN`), and the other
+  centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
+  Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
+  rights (both through DigitalNZ).
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
