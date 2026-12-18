@@ -12082,32 +12082,6 @@ const SPANISH_FILIPINO_SILVER: Standard[] = [
 			])
 		],
 		source: 'wiki-philippine-peso'
-	},
-	{
-		years: [1894, 1894],
-		grams: (27.07 * 0.903 * 30.19) / 24.59,
-		tier: 'C',
-		how: 'Under the “fiduciary standard” of 1877–1898, with Mexican pesos kept out, the peso passed above its silver. In 1894 Manila’s exchange on London averaged 30.19d to the peso against the Mexican peso’s bullion value of 24.59d (Kemmerer, from the Hongkong and Shanghai Bank’s Manila records): the peso bought as much as 30.0 g of silver (derived, 24.44 g × 30.19 / 24.59).',
-		cites: [
-			book('kemmerer-1916', 251, [
-				'average exchange rate was 30.19d., and the average bullion',
-				'value of the Mexican peso in London was 24.59d'
-			])
-		],
-		source: 'kemmerer-1916'
-	},
-	{
-		years: [1898, 1903],
-		grams: 27.07 * 0.903,
-		tier: 'C',
-		how: 'After 1898 the American administration let Mexican pesos in freely and the peso “became a silver standard currency”: the Mexican peso’s 27.07 g at 0.903 fine, 24.44 g of silver (derived).',
-		cites: [
-			PH([
-				'the Philippine peso became a silver standard currency with its value dropping to half a gold peso',
-				'worth either the silver Mexican peso (27.07 g 0.903 fine'
-			])
-		],
-		source: 'wiki-philippine-peso'
 	}
 ];
 const HELVETIC = (quote: string) => wiki('Swiss franc', quote);

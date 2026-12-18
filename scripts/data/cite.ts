@@ -1985,6 +1985,16 @@ export const BOOKS = {
 	// (1916). Google's scan has no text layer; the page cited is read by OCR. Printed pages; the scan lacks
 	// pp. 248–249, so the offset (15) holds only from p. 250 to about p. 260.
 	// The same scan's Appendix A on Porto Rico, pp. 235–236 (PDF pages 254–255): the table read by OCR.
+	'kemmerer-1905': {
+		// Only the table, pp. 23–27, from the library's page images; its fractions are read by eye. Public
+		// domain (1905).
+		citation:
+			'Kemmerer, E. W. (1905). Second Annual Report of the Chief of the Division of the Currency to the Treasurer of the Philippine Islands. Manila: Bureau of Printing',
+		url: 'https://nlpdl.nlp.gov.ph/PH01/Reports/35/5864/home.htm',
+		file: '.cache/books/kemmerer-1905.pdf',
+		offset: -22,
+		ocrPages: [23]
+	},
 	'kemmerer-1916-pr': {
 		citation:
 			'Kemmerer, E. W. (1916). Modern Currency Reforms: A History and Discussion of Recent Currency Reforms in India, Porto Rico, Philippine Islands, Straits Settlements and Mexico. New York: Macmillan',

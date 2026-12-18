@@ -3088,10 +3088,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Ordinance No. 9 of 12 April 1889 demonetised gold dust and nuggets, leaving British coin. The ratio is the ackie’s legal rating of 1880, 4s 6d (£3 12s the ounce of 16 ackies). Each converts by its own value, not through this link.'
 	}),
-	link('X-PHF', 'PHP', '1903', 1.2535, 'D', {
+	link('X-PHF', 'PHP', '1903', 1.1957, 'D', {
 		...WIKI('Philippine peso', '2026-12-16'),
 		informational: true,
-		note: 'The Spanish-Filipino peso, on the Mexican peso’s silver standard, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'
+		note: 'The Spanish-Filipino peso, by then worth little more than its silver, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'
 	}),
 	// R-097 (2026-12-16): predecessors from the cached articles, shown only.
 	link('GBP', 'X-IEO', '1701', 12 / 13, 'B', {

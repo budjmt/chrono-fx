@@ -211,8 +211,12 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-PRP', 1890, 'USD', 1890)), 0.823, 1e-3);
 	});
 
-	it('the Spanish-Filipino peso by its silver, 1900', () => {
-		near(amount(run(1, 'X-PHF', 1900, 'XAG', 1900, 'cti')) * 31.1034768, 27.07 * 0.903, 1e-3);
+	it('the Spanish-Filipino peso on London, 1890–1903 (Kemmerer), and by its silver before 1877 (R-104)', () => {
+		near(amount(run(1, 'X-PHF', 1890, 'GBP', 1890)), 41.7 / 240, 1e-3);
+		near(amount(run(1, 'X-PHF', 1897, 'GBP', 1897)), 25.1 / 240, 1e-3);
+		near(amount(run(1, 'X-PHF', 1903, 'GBP', 1903)), 20.6 / 240, 1e-3);
+		expect(run(1, 'X-PHF', 1897, 'GBP', 1897)).toMatchObject({ tier: 'B' });
+		near(amount(run(1, 'X-PHF', 1870, 'XAG', 1870, 'cti')) * 31.1034768, 27.07 * 0.903, 1e-3);
 	});
 
 	it('the French Indian rupee at par with the Indian rupee', () => {

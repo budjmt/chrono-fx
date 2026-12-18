@@ -1999,6 +1999,37 @@ export const FX_PEGS: {
 	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
 	...(
 		[
+			[1890, 41.7],
+			[1891, 40.6],
+			[1892, 37.8],
+			[1893, 34.5],
+			[1894, 30.19],
+			[1895, 27.5],
+			[1896, 30.1],
+			[1897, 25.1],
+			[1898, 23.5],
+			[1899, 24.1],
+			[1900, 24.4],
+			[1901, 24],
+			[1902, 20.9],
+			[1903, 20.6]
+		] as const
+	).map(([year, pence]) => ({
+		// R-104: Manila's yearly averages on London (from the Hongkong and Shanghai Bank's records), each
+		// checked against its twelve months; 1892 and 1896, unclear in the scan, are the months' averages.
+		id: 'X-PHF' as const,
+		to: 'GBP' as const,
+		ratio: 240 / pence,
+		years: [year, year] as [number, number],
+		tier: 'B' as const,
+		note: `The year’s average of Manila’s exchange on London, ${pence}d sterling to the peso, ${year < 1901 ? 'by bank bills at four months, which cost a little less than money at once' : 'by telegraphic transfer'}.${year < 1898 ? ' With Mexican pesos kept out, the peso passed above its silver.' : ' With Mexican pesos let in from 1898, the peso was worth little more than its silver.'}`,
+		cite:
+			year === 1894
+				? book('kemmerer-1916', 251, 'average exchange rate was 30.19d., and the average bullion')
+				: book('kemmerer-1905', 23, 'THE LONDON PRICE OF SILVER AND HONGKONG AND MANILA')
+	})),
+	...(
+		[
 			[1890, 82.3],
 			[1891, 82.5],
 			[1892, 78.8],

@@ -1590,7 +1590,8 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    (Schnakenbourg 1995, p. 22). Both are taken at par for 1826–52, C. They end on 1 July 1944, when the Caisse centrale
    took over the notes and moved money to France free of charge (Buffon 2002, pp. 59 and 62). Still without a value:
    Guadeloupe 1853–83, 1887–88, 1890 and 1911–43; Martinique 1854, 1856–58, 1860–96 and 1898–1943. Leads: Buffon,
-   _Monnaie et crédit en économie coloniale_ (1979); the banks' yearly reports. The convention of 12 November 1926 was
+   _Monnaie et crédit en économie coloniale_ (1979; his article of that year in the Bulletin, no. 39, was read and has
+   no rates beyond the rise to 30% in 1897); the banks' yearly reports. The convention of 12 November 1926 was
    meant to end the exchange risk; no rate under it was found.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
    the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
@@ -1608,13 +1609,12 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    Ceylon Coins and Currency (1924), p. 145's table of the rix-dollar in pence by the coins it was reckoned against
    (42.2d in 1784, 31.0 in 1787, 31.3–31.7 in 1788, 26.8–27.7 in 1791, 27.4 in 1792, 28.1–28.9 in 1793, 27.4 in 1795,
    about 22 in 1795/6, read from the page image), and p. 147's 9⅜ to the pound for the notes of 1800, all C; the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
-   standard"): 1894 done 2026-12-17 from Kemmerer, Modern Currency Reforms (1916), p. 251 (Manila's average exchange
-   30.19d against the Mexican peso's bullion 24.59d, so 30.0 g of silver, derived, C). His monthly Manila rates for
-   1893–1904 are in his Second Annual Report as Chief of the Division of the Currency for the Philippine Islands,
-   pp. 23–26, not found online.
+   standard"): 1890–1903 done 2026-12-18 from Manila's yearly averages on
+   London in Kemmerer's Second Annual Report as Chief of the Division of the Currency (1905), pp. 23–27 (National
+   Library of the Philippines, page images), each checked against its months, B; 1877–1889 has none.
 
-- **Left:** the years without a value in item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso but for
-  1894 (item 5). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
+- **Left:** the years without a value in item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso of
+  1877–1889 (item 5). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
   automated readers.
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
