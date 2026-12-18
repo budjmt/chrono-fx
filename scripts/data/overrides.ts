@@ -9728,6 +9728,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
 		)
 	},
+	'X-MUD': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Judgments of the Supreme and Other Courts of Mauritius (1869), p. 2, a bankruptcy case',
+			'https://archive.org/details/judgmentssuprem00pistgoog/page/n6',
+			'his debts and liabilities amounted to $ 88,814.35 c.'
+		)
+	},
 	'X-ESM': {
 		position: 'after',
 		space: true,
@@ -10226,7 +10235,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	},
 	// CLDR gives the escudo's "$" separator for Portugal and Cape Verde; their former colonies'
 	// escudos were written the same way. Print of the escudo's years has both one stroke and two (R-081).
-	CVE: escudo('is the official sign of the Cape Verdean escudo (ISO 4217: CVE)'),
+	// One stroke in its official bulletin and its central bank's documents; its notes have no sign (R-081).
+	CVE: {
+		decimal: '$',
+		cite: read(
+			'Boletim Oficial (Cape Verde), series I, no. 4, supplement, 16 February 1995, p. 1',
+			'https://archive.org/details/dec-lei-9-a-95-transformacao-estatutos-ctt-1',
+			'PREÇO DESTE NÚMERO — 106$00'
+		)
+	},
 	PTE: escudoRead(
 		'Raridade Camilliana: A bella portuense (publisher’s notice, Lisbon, 1916), bound in Camilliana: descrição bibliográfica (Porto, Empresa Literária e Tipográfica, 1916)',
 		'https://archive.org/details/camillianadescri00santuoft/page/n144',
@@ -11388,6 +11405,14 @@ export const CITED_SYMBOLS: Record<
 			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
 			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
+	'X-MUD': {
+		symbol: '$',
+		cite: read(
+			'Judgments of the Supreme and Other Courts of Mauritius (1869), p. 2, a bankruptcy case',
+			'https://archive.org/details/judgmentssuprem00pistgoog/page/n6',
+			'his debts and liabilities amounted to $ 88,814.35 c.'
 		)
 	},
 	'X-ESM': {

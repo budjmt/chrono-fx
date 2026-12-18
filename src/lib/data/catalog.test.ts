@@ -312,8 +312,8 @@ describe('named multiples (multiples.ts)', () => {
 		// Every Portuguese escudo writes a $ in the decimal's place, Angola's of 1958–1977 too.
 		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE', 'X-AOP', 'X-STE', 'X-INE'])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
-		// One stroke on the pages found for these two (R-081).
-		for (const id of ['TPE', 'X-AOE']) expect(index.get(id)?.drawn, id).toBeUndefined();
+		// One stroke on the pages found for these (R-081).
+		for (const id of ['CVE', 'TPE', 'X-AOE']) expect(index.get(id)?.drawn, id).toBeUndefined();
 		// Two strokes, read on pages of their own years (R-081).
 		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
 			expect(index.get(id)?.drawn, id).toMatch(/two strokes/);
@@ -512,7 +512,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-JPR': '両',
 			'X-JPM': '匁',
 			'X-ESM': 'mrs.',
-			KRO: '圓'
+			KRO: '圓',
+			'X-MUD': '$'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -596,6 +597,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-JPR')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-JPM')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-ESM')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-MUD')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('KRO')?.notation).toMatchObject({ position: 'after' });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();

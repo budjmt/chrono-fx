@@ -205,7 +205,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LYP    | Libyan pound                              | B (8)  | A (9)  |                               | 600+ characters of text                                           |
 | X-MAR    | Moroccan rial                             | B (7)  | A (9)  |                               | a symbol                                                          |
 | X-MSC    | Montserrat pound                          | D (4)  | A (9)  |                               | 600+ characters of text                                           |
-| X-MUD    | Mauritian dollar                          | A (9)  | A (9)  |                               | a symbol                                                          |
 | X-MWP    | Malawian pound                            | A (9)  | A (9)  |                               | 600+ characters of text                                           |
 | X-MYJ    | Japanese government-issued dollar         | A (9)  | A (9)  |                               | what it became                                                    |
 | X-NGP    | Nigerian pound                            | A (9)  | A (9)  |                               | 600+ characters of text                                           |
@@ -468,6 +467,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-MDC    | Maryland pound                            | A (9)  | A (10) |                               |                                                                   |
 | X-MGC    | Madagascar–Comores CFA franc              | C (5)  | A (10) |                               |                                                                   |
 | X-MMR    | Burmese rupee                             | B (8)  | A (10) |                               |                                                                   |
+| X-MUD    | Mauritian dollar                          | A (10) | A (10) |                               |                                                                   |
 | X-MYD    | Malayan dollar                            | A (9)  | A (10) |                               |                                                                   |
 | X-MZR    | Mozambican real                           | D (4)  | A (10) |                               |                                                                   |
 | X-NCC    | North Carolina pound                      | A (10) | A (10) |                               |                                                                   |

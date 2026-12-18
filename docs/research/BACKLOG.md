@@ -3141,6 +3141,13 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   retyping; `Kz` in _Angola: natureza, população, economia_ (1986), printed in Moscow; and the archive's
   Tehran books for X-IRQ, whose catalogue dates can't be trusted (the _Blind Owl_, of 1936, is dated 1908). Tokyo Gakugei University's image server refuses automated
   requests (403), so it was not used. NIN (Belgrade, 2000) writes YUM as the word "dinara"; `din.` is still wanted.
+  A seventh pass, 2026-12-18: X-MUD `$`, from the Mauritian courts' printed judgments of 1869. Leads: X-ECP, "200,000
+  pesos" as a word (Wolf, _Memoria sobre el Cotopaxi_, Guayaquil, 1878, `memoriasobreelco00wolf`), a sign being
+  wanted; X-MAR, "40 pesetas hassani" (_Compendio de gramática árabe vulgar_, Tangier, 1908,
+  `compendiodegram00santuoft`), and `p. h.` only in a Paris book (Bernard, _Le Maroc_, 1916); X-PTI, `$` in the
+  _Revista michaelense_ (Ponta Delgada, 1918), but the amounts checked are not shown to be in island money; HRD, the
+  _Narodne novine_ online, whose decisions of December 1991 write "dinara". Rejected: the "$ 4" that the text layer of
+  _La Época_ (La Paz, 23 August 1845) gives, which the page has as "ó á".
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
@@ -3848,7 +3855,11 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
   - **Not used:** `dli.ernet.484993` (Lisbon, 1940) prints two strokes, but its "250$00" is a sum of 1877, in réis.
 - **Decided by the user, 2026-12-18:** `TPE` and `X-AOE` take the standard `$`, each citing the page above. `CVE`
   keeps the cifrão until its banknotes have been looked at.
-- **Left:** Cape Verde's banknotes, for `CVE`; a page for `X-INE` (none found for 1959–61); the other currencies'
+- **Cape Verde's notes, 2026-12-18:** the Banco de Cabo Verde's pictures of its notes (`bcv.cv`, "Notas" and
+  "Notas Retiradas de Circulação", issues of 1989 to 2015) show no `$` at all, only "ESCUDOS". The decrees and laws of
+  1995 to 2005 that the bank put on its site write "100.000.000$00" with the ordinary one-stroke sign. So `CVE` takes
+  the standard `$` too, citing the _Boletim Oficial_ of 1995.
+- **Left:** a page for `X-INE` (none found for 1959–61); the other currencies'
   banknotes and coins, not examined.
 
 <a id="r-082"></a>
