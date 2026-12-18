@@ -175,6 +175,11 @@ a year or less. India departs (a run over 0.5 points in 2017–2020; 3.9 points 
 open: India's index definitions (which series each source carries) and, for S1, the national offices' own series.
 No data changed.
 
+**Compared with nine national offices 2026-12-18 by Claude Code** ([note](investigations/R-001-national-cpi/2026-12-18-national-offices.md)):
+South Africa departs, 2004–2008, where the app's prices rise 6.8% less than Stats SA's official rates; the World Bank and
+OECD share the error. A correction awaits the user's decision. India is explained: the OECD has the industrial workers'
+index, the World Bank the all-India one. Still open: Italy, Switzerland and Mexico, and the earlier years of six others.
+
 - **Question:** The UK's World Bank CPI ran 0.5–2.5 points a year above the ONS's over 1974–2001, and the app
   now uses the ONS. Do other major economies' World Bank series depart from their national offices' CPI the same
   way?
