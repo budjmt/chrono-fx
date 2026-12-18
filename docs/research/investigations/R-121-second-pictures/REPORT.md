@@ -121,8 +121,9 @@ The Andorran note of 1936 was captioned 2 pessetes. It reads *deu pessetes*, ten
 Searched: a harvest of Commons's currency categories (2 December), Openverse, KENOM and the American Numismatic Society for nearly all of them;
 the Smithsonian (it has records, none with a picture), DigitalNZ and Europeana for most. "Nothing anywhere" means in those, as far as they answered.
 
-Not finished: Commons's full-text search was "too busy" or refused for too many requests. It failed for GWE, MLF and X-STR and for part of BGL and X-SOR,
-and was not reached for X-TTD, BGM, MZN, SDG, GQE, GNS, AON or X-BMC. The categories for Guinea, Bulgaria, Equatorial Guinea, Angola, Bermuda and
+Not finished: Commons's full-text search was "too busy" or refused for too many requests. On a second try, slowly, it answered for X-STR, X-TTD, SDG,
+AON and X-BMC, one query each, and gave nothing new. It failed again for GWE, MLF, BGM, BGL, MZN, GQE and GNS, and had failed for part of X-SOR.
+The categories for Guinea, Bulgaria, Equatorial Guinea, Angola, Bermuda and
 Mozambique were not listed again after 2 December.
 The German Digital Library has a bot check, which was not got round.
 
