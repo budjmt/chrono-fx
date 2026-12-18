@@ -2955,6 +2955,14 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1987.88.11. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Haiti 2 gourdes note of President Geffrard (Norrbottens museum 025944)': {
+		image: 'https://samlingar.norrbottensmuseum.se/web/image/blob/1406594/025944_1.jpeg',
+		page: 'http://kulturarvsdata.se/nbm/objekt/1390361',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Ola Norén, Norrbottens museum',
+		via: 'K-samsök, the Swedish National Heritage Board'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -9004,6 +9012,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Silver 25 centimes of President Pétion, year 14 of independence (1817) (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Haiti 2 gourdes note of President Geffrard (Norrbottens museum 025944)',
+			shape: 'note',
+			crop: { x: 0.1, y: 0.11, width: 0.795, height: 0.735 },
+			alt: '2 gourdes note with President Geffrard, 1859–1867, under the law of 16 April 1827 (Norrbottens museum)'
 		}
 	],
 	'X-GYB': [

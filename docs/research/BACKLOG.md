@@ -4188,6 +4188,15 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   Bank's collection there is in copyright), and open-access articles. One of those, Gardner's "A tale of paper and
   gold" (2021, CC BY-NC-ND), shows a Cape note of the late 1820s, but in sterling. The Internet Archive's "Banknotes
   of The Gambia" has the £1 and 10 shillings, with no licence.
+  Later the same day, also without result: Sweden's K-samsök (its Haitian notes name Geffrard, so they are the older
+  gourde's; one was added there); the Central Bank of The Gambia's currency history (text only; it dates the Currency
+  Board's notes to October 1964 and its coins to 21 November 1966). Greek Wikipedia's non-free £5 of The Gambia comes
+  from banknote.ws, a collector's site. Finna and Auckland Museum refuse automated requests. The trust territory's
+  Bollettino Ufficiale (Roma Tre's ArcAdiA, <https://arcadia.sba.uniroma3.it/handle/2307/6294>, supplement 1 to no. 2,
+  18 May 1950; and 2307/6384, 22 July 1950) describes the somalo's coins and notes in words, without pictures. Its
+  ordinances 14, 15 and 17 of 16 May 1950 (the gold parity, the designs, and the exchange against the East African
+  shilling and the lira) are a lead for that currency's rates. Il Corriere della Somalia of 15–27 May 1950 printed no
+  picture of the money.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
