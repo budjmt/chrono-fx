@@ -3131,7 +3131,8 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   1950, none of 1953).
   Leads: X-DKM, the mark's looped-m sign in _En ny Regnekonstis Bog_ (Copenhagen, 1576,
   `den-kbd-pil-130018166675-001`, image 112: "2000 [mark] skyldig"), which has no Unicode character, so print with
-  "Mk." or "Marck" is needed; X-DEF `₰`, in Egenolff's arithmetic (Frankfurt, 1544, `ldpd_6422765_000`, image 108),
+  "Mk." or "Marck" is needed (the drafts of the Danish Law, 1669–72, have "40 Mk.", read only in Secher and Støchel's
+  edition, `forarbejderneti00dengoog`, p. 227); X-DEF `₰`, in Egenolff's arithmetic (Frankfurt, 1544, `ldpd_6422765_000`, image 108),
   but its sum counts 30 pfennigs to the shilling, not Frankfurt's reckoning; X-NPM `मोहोरु`, in the Muluki Ain of
   1854, read only in the Law Ministry's edition of 1965 (2022 in the Nepalese calendar), and perhaps a double mohar;
   X-XFF, in Calandri's arithmetic (Florence, 1491), of which the archive has one page image; KRH, for which no South
@@ -3844,8 +3845,10 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
   - **It varied with the printer's type, not by a rule:** one stroke also in Portugal in 1927, 1946, 1994 and 1997, in
     the Guinea bulletin in 1949 and 1965, and for Mozambique in 1971.
   - **Not used:** `dli.ernet.484993` (Lisbon, 1940) prints two strokes, but its "250$00" is a sum of 1877, in réis.
-- **Left:** whether `CVE`, `TPE` and `X-AOE` should take the standard `$`, as "Use" says, though each rests on one
-  publication (the user's decision); a page for `X-INE` (none found for 1959–61); banknotes and coins, not examined.
+- **Decided by the user, 2026-12-18:** `TPE` and `X-AOE` take the standard `$`, each citing the page above. `CVE`
+  keeps the cifrão until its banknotes have been looked at.
+- **Left:** Cape Verde's banknotes, for `CVE`; a page for `X-INE` (none found for 1959–61); the other currencies'
+  banknotes and coins, not examined.
 
 <a id="r-082"></a>
 

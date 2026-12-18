@@ -10232,7 +10232,18 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		'https://archive.org/details/camillianadescri00santuoft/page/n144',
 		'6 exemplares » » Japão, cada . . 4$00'
 	),
-	TPE: escudo(['East Timor (1958–1975)', 'all using the cifrão as decimals separator']),
+	// One stroke, so the ordinary "$" (R-081).
+	TPE: {
+		decimal: '$',
+		cite: read(
+			'Timor: Pequena Monografia (Lisbon, Agência-Geral do Ultramar, 1970), p. 162',
+			'https://archive.org/details/timor-monografia/page/n159',
+			[
+				'Presentemente os valores nominais e faciais das notas do banco emissor e da moeda divisionária, são os seguintes',
+				'500$00 100$00 60$00 30$00'
+			]
+		)
+	},
 	MZE: escudoRead(
 		'Moçambique, província portuguesa de ontem e de hoje (Vila Nova de Famalicão, Centro Gráfico, 1962), p. 294',
 		'https://archive.org/details/dli.ernet.535207/page/n147',
@@ -10243,10 +10254,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		'https://archive.org/details/dli.ernet.448002/page/n72',
 		'Indústrias em regime tributário especial … 257.879$80'
 	),
-	'X-AOE': escudo([
-		'Angola (1914–1928 and 1958–1977)',
-		'all using the cifrão as decimals separator'
-	]),
+	'X-AOE': {
+		decimal: '$',
+		cite: read(
+			'Angola: Pequena Monografia (Lisbon, Agência-Geral do Ultramar, 1965), p. 171',
+			'https://archive.org/details/dli.ernet.535194/page/n99',
+			'Citemos agora os valores em contos, relativos apenas a algumas culturas principais, em 1963: Açúcar … 59 999 000$00'
+		)
+	},
 	// R-082.
 	'X-AOP': escudoRead(
 		'Angola: notas e comentários dum colono (Lisbon, 1926), p. 99',

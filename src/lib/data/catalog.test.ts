@@ -309,11 +309,11 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XSD', 'doubloon', 1780)).toMatchObject({ value: 4, tier: 'B' });
 		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
 		expect(at('X-XSD', 'doubloon of eight', 1780)).toMatchObject({ value: 16, tier: 'B' });
-		// From Wikipedia for now; R-059 seeks it in a document of the time.
-		// Every Portuguese escudo writes the cifrão in the decimal's place, Angola's of 1958–1977 too.
+		// Every Portuguese escudo writes a $ in the decimal's place, Angola's of 1958–1977 too.
 		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE', 'X-AOP', 'X-STE', 'X-INE'])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
-		expect(index.get('X-AOE')?.drawn).toMatch(/cifrão/);
+		// One stroke on the pages found for these two (R-081).
+		for (const id of ['TPE', 'X-AOE']) expect(index.get(id)?.drawn, id).toBeUndefined();
 		// Two strokes, read on pages of their own years (R-081).
 		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
 			expect(index.get(id)?.drawn, id).toMatch(/two strokes/);
