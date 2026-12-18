@@ -5568,13 +5568,15 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(1000, 'LKR', 2023, 'LKR', 2025)), 1018, 1e-3); // was 948
 	});
 
-	it('corrects prices in Libya 1978–79, Ethiopia 1996–97 and DR Congo (R-115)', () => {
+	it('corrects prices in Libya, Ethiopia, DR Congo and Burma from the IMF’s months (R-115)', () => {
 		const rate = (e: string, y: number) => {
 			const c = history.cpi[e]!;
 			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
 		};
 		// The means of the IMF's months; Libya's with the jump of January 1978 to March 1979 taken out.
 		for (const [e, y, r, tier] of [
+			['LY', 1965, 6.46, 'C'], // was 11.4
+			['MM', 1961, 3.16, 'A'], // was -0.1
 			['LY', 1978, 6.5, 'C'], // was 29.4
 			['LY', 1979, 8.2, 'C'], // was -6.0
 			['ET', 1996, -5.07, 'A'], // was -8.5
@@ -5602,6 +5604,42 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			expect(tierAt(history.cpi[e]!, from - 1)).toBe('A');
 			expect(tierAt(history.cpi[e]!, to + 1)).toBe('A');
 		}
+	});
+
+	it('takes official prices for Poland, and the UN’s for Sierra Leone, Syria, Nepal and Guinea (R-115)', () => {
+		const rate = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		};
+		for (const [e, y, r, tier] of [
+			// Statistics Poland: 109.6, 101.4, 100.8 and so on, the year before = 100.
+			['PL', 1951, 9.6, 'A'],
+			['PL', 1969, 1.4, 'A'], // was 4.7
+			['PL', 1985, 15.1, 'A'], // was 11.5
+			['PL', 1989, 251.1, 'D'], // was 244.5
+			['PL', 1990, 585.8, 'D'], // was 567.9
+			['PL', 1992, 43, 'A'], // was 46.1
+			['PL', 2025, 3.6, 'A'],
+			// UN yearbooks: issue 58, p. 288; issue 31, p. 748; issue 53, pp. 333 and 330.
+			['SL', 2008, 13.56, 'B'], // was 8.2
+			['SL', 2010, 20, 'B'], // was 7.2
+			['SL', 2014, 7.18, 'B'], // was 4.6
+			['SY', 1975, 16.44, 'B'], // was 11.5
+			['SY', 1976, 14.71, 'B'], // was 11.4
+			['NP', 2007, 5.96, 'B'], // was 2.3
+			['GN', 2007, 22.84, 'B'], // was 18.2
+			['GN', 2008, 18.36, 'B'] // was 23.1
+		] as const) {
+			expect(rate(e, y), `${e} ${y}`).toBeCloseTo(r, 1);
+			expect(tierAt(history.cpi[e]!, y), `${e} ${y}`).toBe(tier);
+		}
+		// The years on either side keep their growth.
+		expect(rate('PL', 1949)).toBeCloseTo(4.5, 1);
+		expect(rate('SL', 2007)).toBeCloseTo(11.6, 1);
+		expect(rate('SL', 2015)).toBeCloseTo(6.7, 1);
+		expect(rate('SY', 1978)).toBeCloseTo(4.8, 1);
+		expect(rate('NP', 2009)).toBeCloseTo(11.1, 1);
+		for (let y = 1986; y <= 1989; y++) expect(tierAt(history.cpi.SD!, y)).toBe('C');
 	});
 
 	it('reads the IMF outlook’s fiscal years, as C (R-115)', () => {

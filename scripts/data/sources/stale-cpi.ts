@@ -127,10 +127,20 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 
 /**
  * Years whose growth in the World Bank's data is wrong, replaced by the official yearly rates
- * (percent), or by the growth of the IMF's own months. The years before and after keep the World Bank's growth.
+ * (percent), the UN's, or the growth of the IMF's own months. The years before and after keep the World Bank's
+ * growth. Rates that start before the World Bank does (Poland) give the earlier years too.
  */
 export interface CpiRates {
-	source: 'statssa-cpi' | 'cbsl-2025' | 'wb-mwi-2020' | 'wb-gha-2019' | 'imf-cpi';
+	source:
+		| 'statssa-cpi'
+		| 'cbsl-2025'
+		| 'wb-mwi-2020'
+		| 'wb-gha-2019'
+		| 'imf-cpi'
+		| 'gus-cpi'
+		| 'un-syb-1979'
+		| 'un-syb-53'
+		| 'un-syb-2013';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
@@ -164,12 +174,21 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 	},
 	// R-115, the user's decision of 2026-12-18, as are the next two. The IMF's months step up by 1.2148 in January 1978 and
 	// down by 0.8035 in April 1979. Between the two they are divided by 1.2148, then averaged by year.
-	LY: {
-		source: 'imf-cpi',
-		rates: { 1978: 6.5, 1979: 8.2 },
-		tier: 'C',
-		note: 'Estimated. Libya’s published index stands about 20% too high from January 1978 to March 1979, while its food prices show no such jump; the jump is taken out here. As published, prices rose 29% in 1978 and fell 6% in 1979.'
-	},
+	LY: [
+		// The UN has 6.0.
+		{
+			source: 'imf-cpi',
+			rates: { 1965: 6.46 },
+			tier: 'C',
+			note: 'The average of the IMF’s monthly index, as the World Bank’s yearly index, 11.4% in 1965, does not match its own months.'
+		},
+		{
+			source: 'imf-cpi',
+			rates: { 1978: 6.5, 1979: 8.2 },
+			tier: 'C',
+			note: 'Estimated. Libya’s published index stands about 20% too high from January 1978 to March 1979, while its food prices show no such jump; the jump is taken out here. As published, prices rose 29% in 1978 and fell 6% in 1979.'
+		}
+	],
 	// The World Bank's 1996 is 3.6% below the mean of the IMF's months; every other year from 1990 to 2001 equals it.
 	ET: {
 		source: 'imf-cpi',
@@ -191,7 +210,134 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 			tier: 'D',
 			note: 'The average of the IMF’s monthly index. The World Bank’s yearly index is 22% below its own months in 1996; the IMF’s yearly figures show 617%, then 199%.'
 		}
-	]
+	],
+	// R-115, the user's decision of 2026-12-18, as are the rest. The office's whole table, from 1951: 1950 spans the currency reform.
+	PL: [
+		{
+			source: 'gus-cpi',
+			rates: {
+				1951: 9.6,
+				1952: 14.4,
+				1953: 41.9,
+				1954: -6.3,
+				1955: -2.4,
+				1956: -1,
+				1957: 5.4,
+				1958: 2.7,
+				1959: 1.1,
+				1960: 1.8,
+				1961: 0.7,
+				1962: 2.5,
+				1963: 0.8,
+				1964: 1.2,
+				1965: 0.9,
+				1966: 1.2,
+				1967: 1.5,
+				1968: 1.6,
+				1969: 1.4,
+				1970: 1.1,
+				1971: -0.1,
+				1972: 0,
+				1973: 2.8,
+				1974: 7.1,
+				1975: 3,
+				1976: 4.4,
+				1977: 4.9,
+				1978: 8.1,
+				1979: 7,
+				1980: 9.4,
+				1981: 21.2,
+				1982: 100.8,
+				1983: 22.1,
+				1984: 15,
+				1985: 15.1,
+				1986: 17.7,
+				1987: 25.2,
+				1988: 60.2,
+				1989: 251.1
+			},
+			tier: 'A',
+			note: 'Poland’s official yearly inflation, from its statistics office. Prices were mostly set by the state, and shortages hid part of the rise.'
+		},
+		{
+			source: 'gus-cpi',
+			rates: {
+				1990: 585.8,
+				1991: 70.3,
+				1992: 43,
+				1993: 35.3,
+				1994: 32.2,
+				1995: 27.8,
+				1996: 19.9,
+				1997: 14.9,
+				1998: 11.8,
+				1999: 7.3,
+				2000: 10.1,
+				2001: 5.5,
+				2002: 1.9,
+				2003: 0.8,
+				2004: 3.5,
+				2005: 2.1,
+				2006: 1,
+				2007: 2.5,
+				2008: 4.2,
+				2009: 3.5,
+				2010: 2.6,
+				2011: 4.3,
+				2012: 3.7,
+				2013: 0.9,
+				2014: 0,
+				2015: -0.9,
+				2016: -0.6,
+				2017: 2,
+				2018: 1.6,
+				2019: 2.3,
+				2020: 3.4,
+				2021: 5.1,
+				2022: 14.4,
+				2023: 11.4,
+				2024: 3.6,
+				2025: 3.6
+			},
+			tier: 'A',
+			note: 'Poland’s official yearly inflation, from its statistics office. The World Bank’s index differs from it up to 1994.'
+		}
+	],
+	// From the UN's index: 160.8, 182.6, 199.0, 238.8, 277.2, 312.8, 345.4, and 370.2 for 2014.
+	SL: {
+		source: 'un-syb-2013',
+		rates: { 2008: 13.56, 2009: 8.98, 2010: 20, 2011: 16.08, 2012: 12.84, 2013: 10.42, 2014: 7.18 },
+		tier: 'B',
+		note: 'Sierra Leone’s consumer prices as the UN yearbooks print them. World Bank reports of the time agree within 3 points a year for 2008–11. The World Bank’s index now has 4.6 to 8.2% a year for 2008–14, for a reason not found.'
+	},
+	// 146, 170, 195, 218.
+	SY: {
+		source: 'un-syb-1979',
+		rates: { 1975: 16.44, 1976: 14.71, 1977: 11.79 },
+		tier: 'B',
+		note: 'Consumer prices in Damascus, from the UN yearbook. The World Bank’s index has 11.5 and 11.4% for 1975 and 1976, below its own months.'
+	},
+	// 123.2, 132.6, 140.5, 156.9.
+	NP: {
+		source: 'un-syb-53',
+		rates: { 2006: 7.63, 2007: 5.96, 2008: 11.67 },
+		tier: 'B',
+		note: 'From the UN yearbook. The IMF’s months, which the World Bank’s yearly index follows, repeat the same figures in two years running.'
+	},
+	// 249.6, 306.6, 362.9.
+	GN: {
+		source: 'un-syb-53',
+		rates: { 2007: 22.84, 2008: 18.36 },
+		tier: 'B',
+		note: 'Consumer prices in Conakry, from the UN yearbook; the IMF’s yearly figures agree. The World Bank’s index has 18.2%, then 23.1%.'
+	},
+	// The UN's two indices have 3.0 and 4.0.
+	MM: {
+		source: 'imf-cpi',
+		rates: { 1961: 3.16 },
+		tier: 'A',
+		note: 'The average of the IMF’s monthly index; the UN yearbooks agree. The World Bank’s yearly index, −0.1%, does not match its own months.'
+	}
 };
 export const CPI_RATES_CITES = [
 	{
@@ -245,5 +391,16 @@ export const CPI_RATES_CITES = [
 	{
 		label: 'CPI CD 1986–1987, against (World Bank)',
 		cite: doc('wb-zaire-1990', 'After an increase of 38% in 1986, prices rose by 77% in 1987')
-	}
+	},
+	{ label: 'CPI PL 1951–2025 (GUS)', cite: doc('gus-cpi', '1959 101,1 1974 107,1 1989 351,1') },
+	{
+		label: 'CPI SL 2008–2013 (UN)',
+		cite: book('un-syb-2013', 288, '182.6 199.0 238.81 277.2 312.8 345.4')
+	},
+	{ label: 'CPI SL 2007–2008 (UN)', cite: book('un-syb-53', 335, '142.5 160.8 182.6') },
+	{ label: 'CPI SL 2014 (UN)', cite: book('un-syb-2016', 196, ['312.8', '345.4', '370.2']) },
+	// Seen in the page image: its text layer has gaps.
+	{ label: 'CPI SY 1974–1977 (UN)', cite: book('un-syb-1979', 748, ['146', '170', '195', '218']) },
+	{ label: 'CPI NP 2005–2008 (UN)', cite: book('un-syb-53', 333, '123.2 132.6 140.5 156.9') },
+	{ label: 'CPI GN 2006–2008 (UN)', cite: book('un-syb-53', 330, '249.6 306.6 362.9') }
 ];

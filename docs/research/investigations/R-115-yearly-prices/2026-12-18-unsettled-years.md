@@ -1,10 +1,10 @@
 # R-115 · Yearly prices: the unsettled years before 2015 (2026-12-18, Claude Code)
 
-Follows [the older years](2026-12-18-older-years.md). It covers the years before 2015 that `price-years-accepted.ts` listed as "Unsettled". Research only: no data or code changed.
+Follows [the older years](2026-12-18-older-years.md). It covers the years before 2015 that `price-years-accepted.ts` listed as "Unsettled". The user agreed to the corrections below the same day, and they are made. "The app" figures are those before.
 "The app" has the World Bank's yearly index. "Months" are the IMF's monthly index, averaged over the year (**derived**). "UN" is the _United Nations Statistical
 Yearbook_, by issue and PDF page, at `https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB<issue>.pdf`. WEO is the IMF's outlook, October 2026. Rates worked out from an index are **derived**.
 
-## Proposed corrections
+## Corrections
 
 | Economy      | Years     | App, %                            | Proposed, %                              | Tier | Effect on amounts in today's money         |
 | ------------ | --------- | --------------------------------- | ---------------------------------------- | ---- | ------------------------------------------ |
@@ -103,7 +103,7 @@ DR Congo 1993–95 equals its own months, and the WEO is close. It is rated D, a
 - **Bahrain 1975–76, the Bahamas 1972, Mauritania 1986, Serbia 1995:** the UN issues read have nothing that tests them.
 - **Iran 1986, Haiti 1993–97:** see [the older years](2026-12-18-older-years.md).
 
-## For the code, if the user agrees
+## For the code (done)
 
 `CPI_RATES` in `stale-cpi.ts` can hold all the corrections. Sources are needed for the UN's issues 31, 53, 58 and 59 and for GUS. Poland before 1970 comes from Clio Infra, which is joined after `CPI_RATES` runs, so its rates from 1951 need a step of their own. `price-years-accepted.ts`: corrected
 entries go, confirmed ones become "Settled".

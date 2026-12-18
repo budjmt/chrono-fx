@@ -5648,6 +5648,21 @@ export const CPI_DOUBTS: {
 		)
 	},
 	{
+		economy: 'LY',
+		years: [1966, 1969],
+		tier: 'C',
+		why: 'The UN’s index for Tripoli rises 34% over 1965–69, this one by more; which is better is not known.',
+		// The row reads 100, 106, 114, 118, 124, 134 for 1964–69; the text layer runs down the columns.
+		cite: book('un-syb-22', 568, ['Libya', '(Tripoli)', '118', '124', '134'])
+	},
+	{
+		economy: 'SD',
+		years: [1986, 1989],
+		tier: 'C',
+		why: 'The sources disagree on Sudan’s prices in 1986–89. For 1988 they have rises of 48 to 65%.',
+		cite: book('un-syb-37', 354, '398 516 650 965')
+	},
+	{
 		economy: 'KW',
 		years: [1990, 1991],
 		tier: 'C',

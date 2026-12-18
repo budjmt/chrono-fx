@@ -152,6 +152,46 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.bis.org/topics/CPI'
 		})
 	},
+	'gus-cpi': {
+		id: 'gus-cpi',
+		name: 'Statistics Poland (GUS), yearly consumer price indices from 1950',
+		url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/',
+		license: 'Free use with the source named',
+		ref: ds({
+			author: 'Statistics Poland (Główny Urząd Statystyczny)',
+			title: 'Roczne wskaźniki cen towarów i usług konsumpcyjnych od 1950 r.',
+			container: 'Statistics Poland',
+			url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/'
+		})
+	},
+	'un-syb-53': {
+		id: 'un-syb-53',
+		name: 'United Nations, Statistical Yearbook, 53rd issue',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook: Fifty-third issue',
+			detail: 'Consumer price indices',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf'
+		}
+	},
+	'un-syb-2013': {
+		id: 'un-syb-2013',
+		name: 'United Nations, Statistical Yearbook 2013, 58th issue',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook 2013: Fifty-eighth issue',
+			detail: 'Consumer price indices',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf'
+		}
+	},
 	'statssa-cpi': {
 		id: 'statssa-cpi',
 		name: 'Statistics South Africa, CPI History (P0141), official yearly inflation, 2004–2008',
@@ -3370,7 +3410,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			date: '1981',
 			title: 'Statistical yearbook 1979/80',
-			detail: '31st issue, table 168, pp. 720, 724',
+			detail: '31st issue, table 168, pp. 720–726',
 			publisher: 'United Nations',
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB31.pdf'
 		}

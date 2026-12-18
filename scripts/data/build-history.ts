@@ -290,6 +290,9 @@ const SHORT: Record<string, string> = {
 	'cbsl-2025': 'the Central Bank of Sri Lanka',
 	'wb-mwi-2020': 'the World Bank’s 2020 report',
 	'wb-gha-2019': 'the World Bank’s 2019 report',
+	'gus-cpi': 'Statistics Poland',
+	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
+	'un-syb-2013': 'the UN Statistical Yearbook 2013',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
@@ -2256,10 +2259,17 @@ async function main() {
 		for (const official of [CPI_RATES[e] ?? []].flat()) {
 			const years = Object.keys(official.rates).map(Number);
 			const [first, last] = [Math.min(...years), Math.max(...years)];
-			const before = base.get(first - 1);
 			const was = base.get(last);
-			if (!before || !was) throw new Error(`${e}: no prices to chain official rates on`);
-			let v = before.value;
+			if (!was) throw new Error(`${e}: no prices to chain official rates on`);
+			// Rates from before the index begins are chained back from their last year instead.
+			if (!base.has(first - 1))
+				base.set(first - 1, {
+					value: years.reduce((x, y) => x / (1 + official.rates[y]! / 100), was.value),
+					source: official.source,
+					tier: official.tier,
+					note: official.note
+				});
+			let v = base.get(first - 1)!.value;
 			for (let y = first; y <= last; y++) {
 				v *= 1 + official.rates[y]! / 100;
 				base.set(y, {

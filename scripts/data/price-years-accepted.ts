@@ -5,7 +5,11 @@
  */
 export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why: string }[] = [
 	{ area: 'AF', years: [2005, 2005], why: 'Harmless: ten months in 2004, about 2% (R-109).' },
-	{ area: 'BD', years: [1993, 1993], why: 'Unsettled: no second source found.' },
+	{
+		area: 'BD',
+		years: [1993, 1993],
+		why: 'Settled: the outlook agrees within 0.3 points (R-115).'
+	},
 	{
 		area: 'BE',
 		years: [2023, 2023],
@@ -41,11 +45,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [1972, 1972],
 		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
 	},
-	{
-		area: 'BW',
-		years: [1975, 1975],
-		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
-	},
+	{ area: 'BW', years: [1975, 1975], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'BZ',
 		years: [2008, 2009],
@@ -54,29 +54,25 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'CD',
 		years: [1993, 1995],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: equals its own months, and the outlook is close; rated D (R-115).'
 	},
-	{
-		area: 'CM',
-		years: [1987, 1987],
-		why: 'Unsettled: the outlook differs and no third source was found.'
-	},
+	{ area: 'CM', years: [1987, 1987], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'CM',
 		years: [1994, 1995],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: the outlook has fiscal years, and the same rise over the two (R-115).'
 	},
 	{
 		area: 'CR',
 		years: [1973, 1974],
 		why: 'Settled: equals the central bank’s period average (R-109).'
 	},
+	{ area: 'CR', years: [1991, 1991], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
-		area: 'CR',
-		years: [1991, 1991],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		area: 'CY',
+		years: [1968, 1968],
+		why: 'Settled: the UN’s yearbook agrees; the months of 1967 are the odd ones (R-115).'
 	},
-	{ area: 'CY', years: [1968, 1968], why: 'Unsettled: no second source found.' },
 	{
 		area: 'DE',
 		years: [2022, 2022],
@@ -86,11 +82,6 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		area: 'FI',
 		years: [2023, 2023],
 		why: 'Settled: the World Bank has the national index; the outlook has the harmonised one.'
-	},
-	{
-		area: 'GN',
-		years: [2007, 2007],
-		why: 'Unsettled: the outlook differs and no third source was found.'
 	},
 	{
 		area: 'GN',
@@ -119,17 +110,13 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		why: 'Unsettled: the outlook differs and no third source was found.'
 	},
 	{ area: 'IR', years: [1987, 1989], why: 'Settled: the UN’s yearbook agrees (R-115).' },
-	{ area: 'JO', years: [1977, 1977], why: 'Unsettled: no second source found.' },
+	{ area: 'JO', years: [1977, 1977], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'KW',
 		years: [1990, 1991],
 		why: 'Settled: the UN has the same, as averages of part of each year; rated C (R-115).'
 	},
-	{
-		area: 'KZ',
-		years: [1994, 1994],
-		why: 'Unsettled: the outlook differs and no third source was found.'
-	},
+	{ area: 'KZ', years: [1994, 1994], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'LA',
 		years: [1990, 1990],
@@ -175,7 +162,6 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [2022, 2022],
 		why: 'Settled: the World Bank has the national index; the outlook has the harmonised one.'
 	},
-	{ area: 'LY', years: [1965, 1965], why: 'Unsettled: no second source found.' },
 	{
 		area: 'MD',
 		years: [1993, 1994],
@@ -191,45 +177,31 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [2018, 2018],
 		why: 'Unsettled: the outlook differs and no third source was found.'
 	},
-	{ area: 'MM', years: [1961, 1961], why: 'Unsettled: no second source found.' },
 	{
 		area: 'MM',
 		years: [1973, 1973],
 		why: 'Settled: the months of 1970–72 are on another base; the yearly figures are right (R-109).'
 	},
 	{ area: 'MN', years: [1994, 1994], why: 'Settled in R-022.' },
-	{ area: 'MO', years: [1998, 1998], why: 'Unsettled: no second source found.' },
+	{ area: 'MO', years: [1998, 1998], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'MR',
 		years: [1986, 1986],
 		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
 	},
-	{
-		area: 'MV',
-		years: [1990, 1990],
-		why: 'Unsettled: the outlook differs and no third source was found.'
-	},
+	{ area: 'MV', years: [1990, 1990], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{ area: 'MZ', years: [2019, 2020], why: 'Unsettled: looked at in R-022.' },
 	{
 		area: 'NG',
 		years: [1976, 1978],
 		why: 'Settled: the central bank’s table agrees with the World Bank (R-109).'
 	},
-	{ area: 'NP', years: [2006, 2017], why: 'Unsettled: no second source found.' },
-	{
-		area: 'PA',
-		years: [1974, 1975],
-		why: 'Unsettled: the index starts in mid-year, so its first year covers only the later months (R-109). 1 to 5% at most, an estimate.'
-	},
+	{ area: 'NP', years: [2009, 2017], why: 'Unsettled: no second source found.' },
+	{ area: 'PA', years: [1974, 1975], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'PE',
 		years: [1981, 1981],
 		why: 'Harmless: the outlook’s figures for these years are round numbers (100, 50, 100).'
-	},
-	{
-		area: 'PL',
-		years: [1984, 1989],
-		why: 'Unsettled: the outlook differs and no third source was found.'
 	},
 	{ area: 'PY', years: [1964, 1964], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
@@ -262,7 +234,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'SD',
 		years: [1986, 1986],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Unsettled: the sources disagree; 1986–89 are rated C (R-115).'
 	},
 	{ area: 'SD', years: [1990, 1996], why: 'Settled: the outlook is the odd one out (R-109).' },
 	{
@@ -278,7 +250,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'SL',
 		years: [2007, 2007],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: World Bank reports of the time have 11.7% (R-115).'
 	},
 	{ area: 'SR', years: [1991, 2000], why: 'Settled: the outlook is the odd one out (R-109).' },
 	{
@@ -296,7 +268,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [2025, 2025],
 		why: 'Harmless: the months rise smoothly, so the outlook looks like the odd one (R-115).'
 	},
-	{ area: 'SY', years: [1975, 1991], why: 'Unsettled: months are missing and the sources differ.' },
+	{ area: 'SY', years: [1978, 1991], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'SY',
 		years: [1994, 1995],
@@ -313,7 +285,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [2015, 2015],
 		why: 'Unsettled: the outlook differs and no third source was found.'
 	},
-	{ area: 'YE', years: [1997, 1997], why: 'Unsettled: no second source found.' },
+	{ area: 'YE', years: [1997, 1997], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'ZW',
 		years: [2022, 2022],

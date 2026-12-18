@@ -1577,6 +1577,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   90.37 and 58.03%, C (was 44.4, 78.7 and 71.1); 1996–97: 658.83 and 133.06%, D (was 492.4 and 198.5). Libya 1978–79: 6.5 and 8.2%, C, **derived** by taking
   out a jump of 21% that the published index carries from January 1978 to March 1979 (was 29.4 and −6.0). Haiti 1993–97, where the sources disagree, and Kuwait
   1990–91, averages of part of each year, keep their values at C. Zaire's official exchange rate for 1997 rises from D to A: by the corrected figures its prices had settled by the end of 1996. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-older-years.md).
+- **Prices in Poland, Sierra Leone, Syria, Nepal, Guinea, Libya and Burma (2026-12-18, R-115; the user's decision):** Poland 1951–2025 takes Statistics Poland's
+  own yearly rates, A, in place of the World Bank's and, before 1970, Clio Infra's: in today's money amounts of 1960 fall by 17% and of 1990 by 7%. Sierra Leone
+  2008–14 takes the UN yearbooks' index, B (13.6, 9.0, 20.0, 16.1, 12.8, 10.4 and 7.2%; was 8.2, 7.5, 7.2, 6.8, 6.6, 5.5 and 4.6), which raises amounts of 2007 and before by
+  47%. Also from the UN, B: Syria 1975–77, 16.4, 14.7 and 11.8% (was 11.5, 11.4 and 12.0); Nepal 2006–08, 7.6, 6.0 and 11.7% (was 6.9, 2.3 and 9.9); Guinea 2007–08, 22.8
+  and 18.4% (was 18.2 and 23.1). From the IMF's months: Libya 1965, 6.5%, C (was 11.4); Burma 1961, 3.2%, A (was −0.1). Libya 1966–69 and Sudan 1986–89 keep their values at C, as
+  the UN's differ. GUS allows reuse with its name. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-unsettled-years.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

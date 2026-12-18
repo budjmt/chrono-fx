@@ -1741,6 +1741,24 @@ export const CONTEXT: Record<
 		context:
 			'Prices of everything the economy produces, for Bermuda, Cuba and Monaco, where no consumer price index was found.'
 	},
+	'gus-cpi': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Poland’s official yearly inflation from 1951, used instead of the World Bank’s and Clio Infra’s. Up to 1989 most prices were set by the state, and shortages hid part of the rise.'
+	},
+	'un-syb-53': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong.'
+	},
+	'un-syb-2013': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Sierra Leone, 2008–14 (2014 from the next yearbook). The World Bank’s index now shows about half this inflation.'
+	},
 	'statssa-cpi': {
 		group: 'prices',
 		tier: 'A',
@@ -1792,7 +1810,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'C for months in which prices rose by more than half, or where it differs from the yearly index; D where they more than doubled.',
 		context:
-			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value. Croatia’s yearly figures for 1986–92 are the averages of these months, as are Ethiopia’s for 1996–97 and DR Congo’s for 1986–88 and 1996–97. Libya’s for 1978–79 are estimated from them.'
+			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value. Croatia’s yearly figures for 1986–92 are the averages of these months, as are Ethiopia’s for 1996–97, DR Congo’s for 1986–88 and 1996–97, Burma’s for 1961 and Libya’s for 1965. Libya’s for 1978–79 are estimated from them.'
 	},
 	'cbl-2009': {
 		group: 'prices',
@@ -1929,7 +1947,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Praia, 1970–1978 (Cape Verde), and Lourenço Marques, 1970–1976 (Mozambique), chained to the 1974 yearbook’s.'
+			'Consumer prices in Praia, 1970–1978 (Cape Verde), and Lourenço Marques, 1970–1976 (Mozambique), chained to the 1974 yearbook’s; in Damascus, 1975–1977 (Syria).'
 	},
 	'un-syb-1961': {
 		group: 'prices',

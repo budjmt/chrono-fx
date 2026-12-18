@@ -44,7 +44,13 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
-	// R-115: inflation in Ethiopia and Zaire. Quoted only.
+	// R-115: inflation in Poland, Ethiopia and Zaire. Quoted only.
+	'gus-cpi': {
+		citation: 'Statistics Poland, Roczne wskaźniki cen towarów i usług konsumpcyjnych od 1950 r.',
+		url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/',
+		text: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/',
+		html: true
+	},
 	'wb-ethiopia-1999': {
 		citation: 'World Bank, Ethiopia: Structural Adjustment Credit Project, 16 March 1999',
 		url: 'https://documents.worldbank.org/curated/en/216421506445632798/text/multi-page.txt',
@@ -4137,6 +4143,48 @@ export const BOOKS = {
 		offset: 0
 	},
 	// R-115: yearly prices, quoted only. The UN's are cited by PDF page.
+	'un-syb-20': {
+		citation: 'United Nations, Statistical Yearbook (20th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB20.pdf',
+		file: '.cache/books/un-syb-20.pdf',
+		offset: 0
+	},
+	'un-syb-22': {
+		citation: 'United Nations, Statistical Yearbook (22nd issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB22.pdf',
+		file: '.cache/books/un-syb-22.pdf',
+		offset: 0
+	},
+	'un-syb-1979': {
+		citation: 'United Nations, Statistical Yearbook 1979/80 (31st issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB31.pdf',
+		file: '.cache/books/un-syb-1979.pdf',
+		offset: 0
+	},
+	'un-syb-37': {
+		citation: 'United Nations, Statistical Yearbook (37th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
+		file: '.cache/books/un-syb-37.pdf',
+		offset: 0
+	},
+	'un-syb-53': {
+		citation: 'United Nations, Statistical Yearbook (53rd issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf',
+		file: '.cache/books/un-syb-53.pdf',
+		offset: 0
+	},
+	'un-syb-2013': {
+		citation: 'United Nations, Statistical Yearbook 2013 (58th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB58.pdf',
+		file: '.cache/books/un-syb-2013.pdf',
+		offset: 0
+	},
+	'un-syb-2016': {
+		citation: 'United Nations, Statistical Yearbook, 2016 edition (59th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB59.pdf',
+		file: '.cache/books/un-syb-2016.pdf',
+		offset: 0
+	},
 	'un-syb-1983': {
 		citation: 'United Nations, Statistical Yearbook 1983/84 (34th issue)',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB34.pdf',
