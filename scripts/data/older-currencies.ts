@@ -74,6 +74,18 @@ const u = (per: number, name: string, plural?: string, use?: string): CurrencySu
 	...(use ? { years: use } : {})
 });
 
+/** Portugal's decrees that put its African colonies on the escudo, at 1$000 réis, from 1914 (R-113). */
+const PT_COLONIES_1914: [Citation, ...Citation[]] = [
+	book('pt-dg-219-1913', 3540, [
+		'portuguesas de África seria o escudo de ouro',
+		'A partir de 1 de Janeiro de 1914',
+		'nas colónias portuguesas de Cabo Verde',
+		'Tomé e Príncipe, Angola',
+		'Moçambique, será'
+	]),
+	book('pt-dg-122-1911', 2185, 'de 1$000 réis, ouro, por um escudo')
+];
+
 export const OLDER: OlderCurrency[] = [
 	// ── Latin America ─────────────────────────────────────────────────────────
 	{
@@ -1672,7 +1684,22 @@ export const OLDER: OlderCurrency[] = [
 			'The daler (Danish, plural the same or dalere, English: dollar) was the currency of the Danish West Indies between 1849 and 1917, and of the United States Virgin Islands between 1917 and 1934.'
 		),
 		successors: [
-			{ to: 'USD', date: '1934-07-01', ratio: 1.0363, article: 'Danish West Indian daler' }
+			{
+				to: 'USD',
+				date: '1934-07-01',
+				ratio: 1.0363,
+				article: 'Danish West Indian daler',
+				official: {
+					cites: [
+						book(
+							'vi-national-banks',
+							298,
+							'at the fixed rate of 96.5 cents United States for 5 francs Danish'
+						)
+					],
+					dayOnly: true
+				}
+			}
 		]
 	},
 	{
@@ -1968,10 +1995,12 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'X-AOP',
-				date: '1914',
+				date: '1914-01-01',
 				ratio: 1000,
+				tier: 'A',
+				official: { cites: PT_COLONIES_1914 },
 				article: 'Angolan escudo',
-				note: 'The escudo replaced the real at a rate of 1000 réis = 1 escudo.'
+				note: 'The escudo was made the unit of the African colonies in October 1911; their public accounts moved to it on 1 January 1914.'
 			}
 		]
 	},
@@ -2020,10 +2049,12 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'CVE',
-				date: '1914',
+				date: '1914-01-01',
 				ratio: 1000,
+				tier: 'A',
+				official: { cites: PT_COLONIES_1914 },
 				article: 'Cape Verdean real',
-				note: 'The real was replaced by the Cape Verdean escudo at 1,000 réis to the escudo.'
+				note: 'The escudo was made the unit of the African colonies in October 1911; their public accounts moved to it on 1 January 1914.'
 			}
 		]
 	},
@@ -2043,10 +2074,12 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'GWE',
-				date: '1914',
+				date: '1914-01-01',
 				ratio: 1000,
+				tier: 'A',
+				official: { cites: PT_COLONIES_1914 },
 				article: 'Portuguese Guinean real',
-				note: 'The real was replaced by the escudo at 1,000 réis to the escudo.'
+				note: 'The escudo was made the unit of the African colonies in October 1911; their public accounts moved to it on 1 January 1914.'
 			}
 		]
 	},
@@ -2117,7 +2150,7 @@ export const OLDER: OlderCurrency[] = [
 		minorUnits: 0
 	},
 	{
-		// Mozambique's réis likewise, from an unsourced article (R-082).
+		// Mozambique's réis likewise, from an unsourced article (R-082); the escudo from the decrees (R-113).
 		id: 'X-MZR',
 		name: 'Mozambican real',
 		aliases: ['réis', 'Mozambique', 'Portuguese Mozambique'],
@@ -2133,11 +2166,12 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'MZE',
-				date: '1914',
+				date: '1914-01-01',
 				ratio: 1000,
-				tier: 'C',
+				tier: 'A',
+				official: { cites: PT_COLONIES_1914 },
 				article: 'Mozambican escudo',
-				note: 'The real was replaced by the escudo at 1,000 réis to the escudo.'
+				note: 'The escudo was made the unit of the African colonies in October 1911; their public accounts moved to it on 1 January 1914.'
 			}
 		]
 	},
@@ -2160,10 +2194,12 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'X-STE',
-				date: '1914',
+				date: '1914-01-01',
 				ratio: 1000,
+				tier: 'A',
+				official: { cites: PT_COLONIES_1914 },
 				article: 'São Tomé and Príncipe escudo',
-				note: 'The real was replaced by the escudo at a rate of 1000 réis = 1 escudo.'
+				note: 'The escudo was made the unit of the African colonies in October 1911; their public accounts moved to it on 1 January 1914.'
 			}
 		]
 	},

@@ -4855,7 +4855,13 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-ZWN', 'ZWR', '2008-08-01', 1e10, 'zw-si-109-2008'],
 			['X-AOE', 'AOK', '1977-01-08', 1, 'ao-lei-71a-1976'],
 			['X-DEP', 'X-DER', '1924-10-11', 1e12, 'bundesbank-historical-amounts'],
-			['MZE', 'MZM', '1980-06-16', 1, 'mz-lei-3-1980']
+			['MZE', 'MZM', '1980-06-16', 1, 'mz-lei-3-1980'],
+			['X-PTR', 'PTE', '1911-05-22', 1000, 'pt-dg-122-1911'],
+			['X-AOM', 'X-AOP', '1914-01-01', 1000, 'pt-dg-219-1913'],
+			['X-CVR', 'CVE', '1914-01-01', 1000, 'pt-dg-219-1913'],
+			['X-GWR', 'GWE', '1914-01-01', 1000, 'pt-dg-219-1913'],
+			['X-MZR', 'MZE', '1914-01-01', 1000, 'pt-dg-219-1913'],
+			['X-STR', 'X-STE', '1914-01-01', 1000, 'pt-dg-219-1913']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, ratio, tier: 'A', source: `lineage-${source}` });
 		// The Central Bank of Iraq's 13.33 rupees, not Wikipedia's 11.

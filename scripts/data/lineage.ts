@@ -3667,7 +3667,20 @@ export const LINEAGE: LineageLink[] = [
 	// replaced the Reichsmark: “The exchange rate to the Reichsmark was 1:1, limited to 150 schilling
 	// per person”. Linked directly, because prices in between are Austria's own.
 	{
-		...link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
+		...link(
+			'X-PTR',
+			'PTE',
+			'1911-05-22',
+			1000,
+			'A',
+			OFFICIALS(
+				'X-PTR → PTE',
+				book('pt-dg-122-1911', 2185, [
+					'a unidade monetaria é o escudo de ouro',
+					'de 1$000 réis, ouro, por um escudo'
+				])
+			)
+		),
 		// Not the Azorean real, which joined the escudo in 1931 (R-104).
 		primary: true,
 		primarySuccessor: true
@@ -4016,6 +4029,13 @@ export const LINEAGE: LineageLink[] = [
 	// par with the rouble; Estonia's and Azerbaijan's took 10 roubles, Belarus's too.
 	link('RUR', 'UAK', '1992-01-10', 1, 'B', {
 		...WIKI('Ukrainian karbovanets'),
+		seeAlso: ALSO(
+			'RUR → UAK',
+			doc(
+				'ua-nbu-uah-history',
+				'As early as 10 January 1992, the NBU put reusable coupons into circulation'
+			)
+		),
 		note: '“On 10 January 1992, the karbovanets replaced the ruble at par”'
 	}),
 	link('RUR', 'LVR', '1992', 1, 'B', {

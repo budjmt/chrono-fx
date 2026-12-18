@@ -4635,6 +4635,11 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   force when Eesti Pank received £1,000,000 of the League of Nations loan, a day not yet found), `X-SUL→SUR`, `X-EAS→ETB`, `X-PAP→ILP` (17 August
   1948), `ZAR→SZL` (6 September 1974) and `X-XWP→X-GMP`. Not read: São Tomé's central bank history (expired certificate), and the pages of the central
   banks of Oman, Somalia and the United Arab Emirates, which don't answer scripts.
+- **Eighth packet (Claude Code, 2026-12-18):** `X-PTR→PTE` and the five African colonies' links (`X-AOM→X-AOP`, `X-CVR→CVE`, `X-GWR→GWE`,
+  `X-MZR→MZE`, `X-STR→X-STE`) rise to A, from the Diário do Governo: the decree of 22 May 1911 (art. 1, 1$000 réis in gold to the escudo;
+  India excepted) and Decree 141 of 18 September 1913 (the five colonies' public accounts in escudos from 1 January 1914, now the links' day).
+  Better cited at B: `X-VID→USD` (96.5 cents for 5 francs) and `RUR→UAK` (the National Bank gives the day, not the rate). Whole issues of the
+  Diário do Governo, series I, can be downloaded free as scans (`files.diariodarepublica.pt/gratuitos/1s/<year>/<month>/<number>00.pdf`); they need OCR.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

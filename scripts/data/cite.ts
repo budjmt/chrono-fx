@@ -380,6 +380,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.bundesbank.de/en/statistics/economic-activity-and-prices/producer-and-consumer-prices/purchasing-power-comparisons-of-historical-monetary-amounts-795290',
 		html: true
 	},
+	'ua-nbu-uah-history': {
+		citation: 'National Bank of Ukraine, “History of Hryvnia”',
+		url: 'https://bank.gov.ua/en/uah/uah-history',
+		text: 'https://bank.gov.ua/en/uah/uah-history',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
@@ -3256,6 +3262,38 @@ export const BOOKS = {
 		url: 'https://air.unimi.it/retrieve/handle/2434/59613/90643/Deas2008_11wp.pdf',
 		file: '.cache/books/mauri-ethiopia-2008.pdf',
 		offset: 1
+	},
+	'pt-dg-122-1911': {
+		citation:
+			'Portugal, Decreto com força de lei de 22 de maio de 1911 (monetary reform), art. 1, Diário do Governo, n.º 122, 26 May 1911',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1911/05/12200.pdf',
+		file: '.cache/books/pt-dg-122-1911.pdf',
+		offset: -2178,
+		ocrPages: [2185],
+		ocrLang: 'ita',
+		fixes: [['de 1000 réis, ouro', 'de 1$000 réis, ouro']]
+	},
+	'pt-dg-219-1913': {
+		citation:
+			'Portugal, Decreto n.º 141 (monetary system of the African colonies), art. 1, Diário do Governo, n.º 219, 18 September 1913',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1913/09/21900.pdf',
+		file: '.cache/books/pt-dg-219-1913.pdf',
+		offset: -3536,
+		ocrPages: [3540],
+		ocrLang: 'ita',
+		fixes: [
+			['colénias portuguesas de Cabo', 'colónias portuguesas de Cabo'],
+			['Tomé e Principe, Angol: |', 'Tomé e Príncipe, Angola'],
+			['Mocambique, serà', 'Moçambique, será'],
+			['portuguesas de Africa seria', 'portuguesas de África seria']
+		]
+	},
+	'vi-national-banks': {
+		citation:
+			'Peter Huntoon and Steve Schroeder, “Danish and American National Banks in the Virgin Islands”, Paper Money, no. 334 (July/August 2021)',
+		url: 'https://s3.amazonaws.com/pmarchives.spmc/pm334-2021-danish-and-american-national-banks-virgin-islands.pdf',
+		file: '.cache/books/vi-national-banks.pdf',
+		offset: -291
 	},
 	'py-regimen-1943': {
 		citation:
