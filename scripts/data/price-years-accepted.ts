@@ -200,7 +200,11 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		years: [1976, 1978],
 		why: 'Settled: the central bank’s table agrees with the World Bank (R-109).'
 	},
-	{ area: 'NP', years: [2009, 2017], why: 'Unsettled: no second source found.' },
+	{
+		area: 'NP',
+		years: [2009, 2017],
+		why: 'Settled: the months, averaged by fiscal year, give the central bank’s rates (R-115).'
+	},
 	{ area: 'PA', years: [1974, 1975], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'PE',

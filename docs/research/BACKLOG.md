@@ -100,7 +100,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
-| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | open       |             |                                              |
+| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | done       | Claude Code |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
@@ -3376,6 +3376,9 @@ tenth of the Gulf rupee's rate, from 16 October 1965 (Bundesbank currency metada
 auction rates (World Bank P-5834-RU, p. 72, re-read from the page image: January 25.26, November 106.56, December
 169.73); DKK 1873–74 = 2 × `X-DKR` at C. Open: BAD 1993 goes to R-028; ZWR 2008 stays a gap (R-026); the 32
 replayed results without an independent source check.
+
+**Done 2026-12-18 by Claude Code** (commit `R-062: …`; [checks](investigations/R-062-uncertain-sample-values/2026-12-18-independent-checks.md)): the 32 were checked against a second file, a
+peg or the source itself. No wrong value and no data change. Four rest on one source, three of them rated D. BAD 1993 and ZWR 2008 stay with R-028 and R-026.
 
 - **Question:** The audit of 2026-12-06 left 38 sample values uncertain (a parity, peg or partial series might give a
   rate, or the app defers the currency). Data has been rebuilt since. Re-check each against the current
