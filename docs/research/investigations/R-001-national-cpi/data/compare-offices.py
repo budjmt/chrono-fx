@@ -52,6 +52,39 @@ def za():
     for m in re.finditer(r'(?m)^((?:19|20)\d\d) *\n((?:\d+,\d *\n){13})', t):
         out[int(m.group(1))] = float(m.group(2).split('\n')[12].replace(',', '.'))
     return out, .05
+def pdf_text(path):
+    import subprocess
+    return subprocess.run([sys.argv[1], '-I', '-c', "import pymupdf,sys;d=pymupdf.open(sys.argv[1],filetype='pdf');print('\\n'.join(p.get_text() for p in d))", path], capture_output=True, text=True).stdout
+def it():
+    # Istat's coefficients bring a year's money to 2025, by the index for workers' families (FOI): the index is their inverse.
+    c = {int(y): float(v.replace('.', '').replace(',', '.')) for y, v in re.findall(r'\b((?:18|19|20)\d\d)\s+(\d[\d.]*,\d{3})', pdf_text(C + 'it-coef/data'))}
+    return {y: 100 / v for y, v in c.items()}, 'it'
+def ch():
+    # The Federal Statistical Office's yearly means on the base of June 1914 (column B), printed to one decimal.
+    import zipfile
+    x = zipfile.ZipFile(C + 'ch-xls/data').read('xl/worksheets/sheet2.xml').decode(); out = {}
+    for row in re.findall(r'<row [^>]*>(.*?)</row>', x, re.S):
+        c = {k: v for k, a, v in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(?:<f>[^<]*</f>)?<v>([^<]*)</v>', row) if 't="s"' not in a}
+        if 'B' in c and 'A' in c and 1914 <= float(c['A']) <= 2030: out[int(float(c['A']))] = float(c['B'])
+    return out, .05
+def mx():
+    # The official gazette's monthly index, January 1969 to June 2018: blocks of years, a line a month.
+    import html
+    s = html.unescape(re.sub(r'<[^>]+>', ' ', open(C + 'mx-dof/data', encoding='utf-8', errors='replace').read())).split()
+    M = 'Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split()
+    years, rows, i = [], [], 0
+    while i < len(s):
+        if re.fullmatch(r'(19|20)\d\d', s[i]):
+            j = i
+            while j < len(s) and re.fullmatch(r'(19|20)\d\d', s[j]): j += 1
+            if j < len(s) and s[j] == 'Enero': years = [int(y) for y in s[i:j]]
+            i = j; continue
+        if s[i] in M and years:
+            j = i + 1; k = 0
+            while j < len(s) and re.fullmatch(r'\d+\.\d{6,}', s[j]): rows.append((years[k], float(s[j]))); j += 1; k += 1
+            i = j; continue
+        i += 1
+    return yearly(rows, 12), 0
 def nl():
     v = json.load(open(C + 'nl/data'))['value']
     return {int(x['Perioden'][:4]): x['JaarmutatieCPI_1'] for x in v if x['Perioden'].endswith('JJ00') and x['JaarmutatieCPI_1'] is not None}
@@ -64,13 +97,49 @@ def report(cc, rows):
     sound = [r for r in rows if r[3] < .25]
     mx = max(sound, key=lambda r: abs(r[2] - r[1])) if sound else None
     print(f"{cc} {rows[0][0]}-{rows[-1][0]} ({len(rows)} years; {len(sound)} with slack under 0.25): over 0.5 pp beyond rounding: {big or 'none'}; largest gap where precise: {mx and (mx[0], round(mx[2]-mx[1],2))}")
-for cc, f in dict(AU=au, BR=br, DE=de, ES=es, FR=fr, JP=jp, SE=se, ZA=za).items():
+for cc, f in dict(AU=au, BR=br, DE=de, ES=es, FR=fr, JP=jp, SE=se, ZA=za, IT=it, CH=ch, MX=mx).items():
     off, err = f(); a = app(cc); rows = []
     for y in sorted(off):
         if y >= 1961 and y - 1 in off and y in a and y - 1 in a:
             g = 100 * (off[y] / off[y - 1] - 1)
-            rows.append((y, g, 100 * (a[y] / a[y - 1] - 1), 100 * 2 * err / off[y - 1]))
+            # A coefficient's third decimal, or the index's printed place.
+            slack = .05 * (off[y] + off[y - 1]) / 100 if err == 'it' else 100 * 2 * err / off[y - 1]
+            rows.append((y, g, 100 * (a[y] / a[y - 1] - 1), slack))
     report(cc, rows)
+def it_nic():
+    # Istat's index for all households (NIC), the headline one: yearly rates, 1955-2010, table 21.8.
+    import subprocess
+    s = subprocess.run([sys.argv[1], '-I', '-c', "import pymupdf,sys;d=pymupdf.open(sys.argv[1],filetype='pdf');print(d[34].get_text())", C + 'it-cap21/data'], capture_output=True, text=True).stdout
+    return {int(y): float(v.replace(',', '.')) for y, v in re.findall(r'\b((?:19|20)\d\d)\s+(-?\d+,\d)\b', s)}
+o = it_nic(); a = app('IT'); report('IT-NIC', [(y, o[y], 100 * (a[y] / a[y - 1] - 1), .05) for y in sorted(o) if y >= 1961])
+# Earlier years, from each office's older tables.
+import csv as _csv, html as _html, json as _json, subprocess as _sp
+s = _html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(C + 'fr-tab/data', encoding='utf-8').read())))
+s = s[s.index('1950 11,1'):]; s = s[:s.index('Note')]
+o = {int(y): float(v.replace(',', '.')) for y, v in re.findall(r'\b(\d{4}) (-?\d+,\d)', s)}  # Insee's yearly rates, 1950-2013
+a = app('FR'); report('FR-old', [(y, o[y], 100 * (a[y] / a[y - 1] - 1), .05) for y in sorted(o) if y >= 1961])
+# West Germany, all private households, 1995 = 100: the first column from the left at x = 187.
+s = _sp.run([sys.argv[1], '-I', '-c', '''import pymupdf,sys,re
+w=pymupdf.open(sys.argv[1],filetype='pdf')[1].get_text('words')
+for y in w:
+    if re.fullmatch(r'19\\d\\d',y[4]) and y[0]<50:
+        for v in w:
+            if 180<v[0]<200 and abs(v[1]-y[1])<3 and ',' in v[4]: print(y[4],v[4])''', C + 'de-lr06/data'], capture_output=True, text=True).stdout
+o = {int(l.split()[0]): float(l.split()[1].replace(',', '.')) for l in s.splitlines()}
+a = app('DE'); report('DE-west', [(y, 100 * (o[y] / o[y - 1] - 1), 100 * (a[y] / a[y - 1] - 1), 10 / o[y - 1]) for y in sorted(o) if y - 1 in o])
+# Spain: the yearly rate of each month, weighted by the year before's months (chained from the monthly rates).
+d = {x['Nombre'].strip(): {(q['Anyo'], q['FK_Periodo']): q['Valor'] for q in x['Data']} for x in _json.load(open(C + 'es-rates/data'))}
+mo, an = d['Nacional. Índice general. Variación mensual.'], d['Nacional. Índice general. Variación anual.']
+lev = {(1961, 1): 1.0}; prev = 1.0
+for k in sorted(mo): prev *= 1 + mo[k] / 100; lev[k] = prev
+o = {}
+for y in range(1962, 2025):
+    if all((y, m) in an and (y - 1, m) in lev for m in range(1, 13)): o[y] = sum(an[y, m] * lev[y - 1, m] for m in range(1, 13)) / sum(lev[y - 1, m] for m in range(1, 13))
+a = app('ES'); report('ES-old', [(y, o[y], 100 * (a[y] / a[y - 1] - 1), .05) for y in sorted(o)])
+# Sweden: the long index, July 1914 = 100, a month a column.
+r = list(_csv.reader(open(C + 'se-long/data', encoding='utf-8-sig')))
+rows = [(int(h.split()[1][:4]), float(v)) for h, v in zip(r[0], r[1]) if h.startswith('Index') and v not in ('', '..')]
+o = yearly(rows, 12); a = app('SE'); report('SE-long', [(y, 100 * (o[y] / o[y - 1] - 1), 100 * (a[y] / a[y - 1] - 1), 10 / o[y - 1]) for y in sorted(o) if y >= 1961 and y - 1 in o and y in a])
 o = nl(); a = app('NL'); report('NL', [(y, o[y], 100 * (a[y] / a[y - 1] - 1), .05) for y in sorted(o) if y in a and y - 1 in a and y >= 1961])
 
 # India: the OECD's and the IMF's months over April-March years, against the Reserve Bank's two columns.

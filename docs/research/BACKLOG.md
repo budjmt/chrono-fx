@@ -39,7 +39,7 @@ for access or a decision documents the checks that apply to those outcomes.
 
 | ID              | Title                                                                            | P   | Status     | Owner       | Depends on                                   |
 | --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----------- | -------------------------------------------- |
-| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
+| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | done       | Claude Code |                                              |
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | done       | Claude Code |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
@@ -175,10 +175,15 @@ a year or less. India departs (a run over 0.5 points in 2017–2020; 3.9 points 
 open: India's index definitions (which series each source carries) and, for S1, the national offices' own series.
 No data changed.
 
-**Compared with nine national offices 2026-12-18 by Claude Code** ([note](investigations/R-001-national-cpi/2026-12-18-national-offices.md)):
+**Compared with twelve national offices 2026-12-18 by Claude Code** ([note](investigations/R-001-national-cpi/2026-12-18-national-offices.md)):
 South Africa departs, 2004–2008, where the app's prices rise 6.8% less than Stats SA's official rates; the World Bank and
 OECD share the error. Corrected the same day, by the user's decision (A). India is explained: the OECD has the industrial workers'
-index, the World Bank the all-India one. Still open: Italy, Switzerland and Mexico, and the earlier years of six others.
+index, the World Bank the all-India one.
+
+**Done 2026-12-18 by Claude Code.** Every economy in scope is covered. South Africa was the only one with a run of years over
+0.5 points. Italy, Switzerland, Mexico, West Germany, Sweden and Spain follow their offices; France departs only in 1961–1962, where
+Insee's own rates are for Paris. Left unexplained: single years in the Netherlands. Not checked: Japan 1961–1970 (no national
+table found online).
 
 - **Question:** The UK's World Bank CPI ran 0.5–2.5 points a year above the ONS's over 1974–2001, and the app
   now uses the ONS. Do other major economies' World Bank series depart from their national offices' CPI the same
@@ -3775,7 +3780,7 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   [evidence](investigations/R-076-west-indies-exchange/FIVE-ISLANDS.md)): St Vincent (`X-VCC`, 1798–1839), St Lucia
   (`X-LCC`, 1817–1840), Trinidad (`X-TTC`, 1804–1839) and the Bahamas (`X-BSC`, 1700–1838), from Chalmers' ratings, with
   the quoted exchange of 1836 for the first two (Martin) and of about 1805 for Trinidad. None for Tobago. The Bahamas'
-  pound has no picture yet (its copper penny of 1806 would suit). Still open: exchange for 1776–1787.
+  pound has Spanish dollars as its picture (R-086; its copper penny of 1806 would suit better). Still open: exchange for 1776–1787.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

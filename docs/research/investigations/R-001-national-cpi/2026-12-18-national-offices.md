@@ -1,7 +1,7 @@
 # R-001 · The app's prices against the national offices' own figures (2026-12-18, Claude Code)
 
 Follows the [OECD screen](2026-12-11-oecd-screen.md), which compared the World Bank with the OECD. This compares the app's
-yearly CPI growth (the World Bank's from 1960) with each office's own series, for nine economies, and settles India. Baseline:
+yearly CPI growth (the World Bank's from 1960) with each office's own series, for twelve economies, and settles India. Baseline:
 `c238de0a`. The South African correction below was made the same day, by the user's decision; "App" means the app before it.
 
 **Derived** throughout: growth is `100 × (I[y] / I[y−1] − 1)`, on the mean of a full year's months or quarters. A gap counts only
@@ -13,12 +13,20 @@ beyond what rounding in the office's printed index allows. Script: [data/compare
 | Australia | ABS, `CPI` 2.0.0, all groups, quarterly | 1961–2025 | none |
 | Brazil | IBGE, IPCA, table 1737 | 1982–2025 | none |
 | France | INSEE, series 001759970, all households | 1991–2025 | none |
+| | INSEE, yearly rates, table T14F114 | 1961–1990 | 1961 (−0.90), 1962 (+0.63): Paris only |
 | Germany | Destatis, as the Bundesbank republishes it | 1992–2025 | none; 2020 is 0.39 low |
+| | Destatis, West Germany, all private households, 1995 base | 1963–1990 | none |
+| Italy | Istat, all households (NIC), table 21.8 | 1961–2010 | none |
+| | Istat, workers' families (FOI), coefficients | 2011–2025 | none |
 | Japan | Statistics Bureau, all items, 2020 base | 1971–2025 | none |
+| Mexico | INEGI, monthly index in the official gazette, notice of 7 September 2018 | 1970–2017 | none |
 | Netherlands | CBS, 70936ned, yearly change | 1963–2025 | 1963, 1965 (−1.29), 1970, 1991; never two in a row |
 | **South Africa** | Stats SA, P0141 history, table B2 | 1961–2025 | **2004–2008, all five years** |
 | Spain | INE, table 24077 | 2003–2025 | none |
+| | INE, table 76134, each month's yearly rate, weighted by the year before's index | 1962–2002 | none; 2002 is 0.46 low |
 | Sweden | SCB, KPI2020M, shadow index | 1981–2025 | none |
+| | SCB, KPILevindexM, July 1914 = 100, excluding taxes and benefits | 1961–1980 | none |
+| Switzerland | Federal Statistical Office, yearly means, June 1914 base | 1961–2023 | none |
 
 ## South Africa, 2004–2008: the app was wrong
 
@@ -70,10 +78,36 @@ documentation.
 - **Netherlands:** CBS's yearly changes put prices 4.5% higher over 1963–2025 than the app, mostly from five single years.
   CBS publishes more than one series; which the World Bank carries isn't known.
 - **Australia before 1971:** gaps up to 0.4, about what one-decimal index numbers of the time would give.
+- **Italy's two indices:** the one for workers' families differs from the app by up to 1.7 points in a single year (1967: 2.0
+  against 3.7). The app follows the one for all households, Istat's headline index since 1955, to within rounding. Istat, _L'Italia in
+  150 anni_ (2011), tables 21.7 and 21.8, pp. 898–899.
+- **France 1961 and 1962:** Insee's older rates are for Paris alone: "série parisienne jusqu'en 1962, ménages "urbains" jusqu'en
+  1992" (<https://www.insee.fr/fr/statistiques/2854085>, figure 1, read 2026-12-18). The two gaps partly cancel. Which wider
+  index the World Bank has for those years isn't known.
+- **Spain 2002:** 3.07% against 3.53% from INE's own yearly rates (**derived**). INE began to count sale prices with its 2001
+  base, which breaks the index between 2001 and 2002. This comes from a search extract of `ine.es/ipc01/rebajas02.htm`; the page
+  answered 404 on 2026-12-18, so it is an unread lead. It lowers every later level by 0.4%.
+
+## Sources added for Italy, Switzerland, Mexico and the earlier years
+
+All read 2026-12-18. They are used for checking only. No figure from them enters the app, so their reuse terms were not studied.
+
+- Istat, coefficients 1861–2025: <https://www.istat.it/wp-content/uploads/2026/01/coefficienti_annuali_1861_2025.pdf>; _L'Italia in
+  150 anni_, chapter 21: <https://www.istat.it/it/files//2019/03/cap_21.pdf>
+- Swiss Federal Statistical Office, index table: <https://dam-api.bfs.admin.ch/hub/api/dam/assets/31946762/master>
+- INEGI in the Diario Oficial: <https://dof.gob.mx/nota_detalle_popup.php?codigo=5538666>
+- INSEE, table T14F114: <https://www.insee.fr/fr/statistiques/1288616>
+- Destatis, _Lange Reihen ab 1948_ (August 2006), p. 2:
+  <https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00016360/5611103061084.pdf>
+- INE: <https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/76134>; SCB:
+  <https://api.scb.se/OV0104/v1/doris/en/ssd/START/PR/PR0101/PR0101A/KPILevindexM>
 
 ## Not done
 
-- **Italy, Switzerland and Mexico** have only the OECD screen: Istat's service did not answer, and no plain file was found at the
-  Swiss and Mexican offices. South Africa shows that screen can miss an error the World Bank and OECD share.
-- **Earlier years** for Brazil, France, Germany, Japan, Spain and Sweden: these files start later.
+- **Mexico from 2018 and Switzerland from 2024:** the files used end before. Mexico before 1969: the gazette starts there.
+- **Japan 1961–1970:** no national table was found online. The Statistics Bureau's historical chapter answers 404, and the yearbook
+  read (Tokyo, 1981) covers Tokyo only.
+- **Germany 1961–1962 and 1991**, and **Spain 1961:** the all-households tables start in 1962, and 1991 falls between the West
+  German and the all-German index.
+- **Brazil before 1980:** the app doesn't use the World Bank there.
 - The United States and Canada were compared by Codex ([REPORT.md](REPORT.md)).
