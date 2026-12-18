@@ -640,8 +640,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
 
 P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-removed-for-lack-of-a-sourced-replacement)
 
-**Second pass 2026-12-17 by Claude Code:** [handoff](investigations/R-016-liberia-market-rates/SECOND-PASS-HANDOFF.md). It recommends keeping the gaps. Blocked on two
-IMF papers of 1994–95 that a person must download; the user hasn't decided yet.
+**Second pass 2026-12-17 by Claude Code:** [handoff](investigations/R-016-liberia-market-rates/SECOND-PASS-HANDOFF.md). The user decided to keep the gaps. Blocked on two
+IMF papers of 1994–95 that a person must download. The handoff's corrections to the notes on Reinhart and Rogoff aren't made yet.
 
 **Integrated in part 2026-12-10 by Claude Code** (commit `R-016: …`): the parity years are C from 1985, not 1989, quoting
 IMF 00/52 Box 7 (p. 20, "Beginning in 1985, a parallel market thrived"). 1995–96 (WDI, a market rate) C with their own

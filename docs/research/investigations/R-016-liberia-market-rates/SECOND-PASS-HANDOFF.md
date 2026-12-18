@@ -1,13 +1,13 @@
 # R-016 handoff, second pass: Liberia's market exchange rate, 1992–94
 
-| Field                 | Value                                                                                                                 |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Task                  | R-016                                                                                                                 |
-| From                  | Claude Code (Opus 5.5), as a research agent                                                                           |
-| Date                  | 2026-12-17                                                                                                            |
+| Field                 | Value                                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Task                  | R-016                                                                                                                   |
+| From                  | Claude Code (Opus 5.5), as a research agent                                                                             |
+| Date                  | 2026-12-17                                                                                                              |
 | Checkout and baseline | `1dc25318`, history `history-793a2fcedad2`; Liberian values unchanged at `80e4821d`. Other sessions' files were present |
-| Report                | [SECOND-PASS-REPORT.md](SECOND-PASS-REPORT.md)                                                                        |
-| Data                  | [second-pass-quotations.csv](data/second-pass-quotations.csv), [second-pass-years.csv](data/second-pass-years.csv)    |
+| Report                | [SECOND-PASS-REPORT.md](SECOND-PASS-REPORT.md)                                                                          |
+| Data                  | [second-pass-quotations.csv](data/second-pass-quotations.csv), [second-pass-years.csv](data/second-pass-years.csv)      |
 
 ## Outcome
 
@@ -17,16 +17,16 @@ an average. Two IMF papers of 1994–95, which need a person to download them, c
 
 ## Acceptance criteria
 
-| Criterion                                       | Met?   | Evidence                                                                                                    |
-| ----------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
-| Account for 1992–94 and the two boundary years  | yes    | Report, "What each year supports" and "Comparison with the app"                                             |
-| Consistency with 1991 and 1995 shown            | yes    | Report, "Comparison with the app"                                                                           |
-| Say which note, place and date                  | partly | Dates and places given. No quotation names the note; inferences are marked                                  |
-| S1: quote and locator for each claim            | partly | Seven of eight quotations opened, five of them image-checked. The 45 of end-1993 is a search extract, marked as such  |
-| S2: compared with the current data              | yes    | Report, "Comparison with the app"                                                                           |
-| S3: tier and reason for proposed values         | yes    | No value proposed; the reason is given for each year                                                        |
-| S4: what could not be found, and what would do  | yes    | Report, "Unverified leads" and "Searched without result"                                                    |
-| S5: CSV, report and handoff                     | yes    | These files                                                                                                 |
+| Criterion                                      | Met?   | Evidence                                                                                                             |
+| ---------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------- |
+| Account for 1992–94 and the two boundary years | yes    | Report, "What each year supports" and "Comparison with the app"                                                      |
+| Consistency with 1991 and 1995 shown           | yes    | Report, "Comparison with the app"                                                                                    |
+| Say which note, place and date                 | partly | Dates and places given. No quotation names the note; inferences are marked                                           |
+| S1: quote and locator for each claim           | partly | Seven of eight quotations opened, five of them image-checked. The 45 of end-1993 is a search extract, marked as such |
+| S2: compared with the current data             | yes    | Report, "Comparison with the app"                                                                                    |
+| S3: tier and reason for proposed values        | yes    | No value proposed; the reason is given for each year                                                                 |
+| S4: what could not be found, and what would do | yes    | Report, "Unverified leads" and "Searched without result"                                                             |
+| S5: CSV, report and handoff                    | yes    | These files                                                                                                          |
 
 ## Proposed changes
 
@@ -46,9 +46,9 @@ None new. The existing test that 1993 has no value (`golden.test.ts`, "restores 
 
 None on conversions. See the [report](SECOND-PASS-REPORT.md#quantitative-impact).
 
-## Decisions needed
+## Decisions
 
-1. **Keep the gaps?** Recommended: yes, for all three years. The alternative is to show about 47.5 for 1994 at tier D, the midpoint
+1. **Keep the gaps?** **Decided by the user, 2026-12-17: yes, for all three years.** The alternative is to show about 47.5 for 1994 at tier D, the midpoint
    between 45 and 50. I advise against it while there is no quotation from 1994 and the 45 is unread.
 2. **Would one dated 1994 rate be enough for a tier D figure?** Recommended: yes, if it is for Monrovia and lies between about 40
    and 55, labelled as the Liberty note's rate. This matters only once the IMF papers are in hand.
