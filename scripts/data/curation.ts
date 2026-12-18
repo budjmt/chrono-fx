@@ -4956,6 +4956,17 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			])
 		},
 		{
+			// R-111: the BIS's 2.19 is about the basic rate's average (0.84 to May, then 2.97).
+			ids: ['BGL'],
+			from: 1990,
+			to: 1990,
+			cite: book('imf-areaer-1991', 69, [
+				'a basic rate pegged to a basket of currencies that would apply to official transfers and imports of essential products',
+				'The basic rate and the cash rate were initially set at leva 2.97 per US$1 and leva 7.17 (middle rate) per US$1, respectively.',
+				'the average exchange rate was leva 10.03 per US$1'
+			])
+		},
+		{
 			// The IMF's 6.095 for 1952–53 is this peg (1.28 × 4.762 rupees to the dollar); 1954's 7.095 is
 			// already nearer the market's 1.60 × 4.762 = 7.62.
 			ids: ['NPR'],

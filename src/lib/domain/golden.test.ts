@@ -4940,6 +4940,11 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(rate('IQD', 2000).tier).toBe('C');
 	});
 
+	it('Bulgaria’s official rate of 1990 is C: most trade paid auction rates (R-111)', () => {
+		near(rate('BGL', 1990).value, 2.19053, 1e-4);
+		expect(rate('BGL', 1990).tier).toBe('C');
+	});
+
 	it('Macau, the two Vietnams and Mongolia', () => {
 		near(rate('MOP', 1960).value, 5.75, 1e-3);
 		near(rate('X-SVP', 1964).value, 60, 1e-5);

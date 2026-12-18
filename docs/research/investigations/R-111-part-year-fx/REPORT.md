@@ -63,8 +63,11 @@ Exact values: [data/proposed-values.csv](data/proposed-values.csv).
 ## Gaps and leads
 
 - **Vietnam 1986:** the app has 22.94 (D), but the IMF's 1987 report (PDF p. 538) has 15 for trade all year. Not a part-year fault.
+  **Settled 2026-12-18, no change:** the rate for remittances and tourism was 15, then 80 from 1 November, which averages 25.9 by days (derived).
 - **Bulgaria 1990:** 2.19, rated A. The only month is December, and it equals the year. The IMF's 1991 report (PDF p. 78) has a basic
   rate of 2.97, a cash rate of 7.17 and an auction at 10.03 that spring. So A looks too high.
+  **Settled 2026-12-18:** 2.19 is kept as the official rate, at C, by the user's decision. Auctions gave 10.03 in May and 7.13 in June, and the
+  cash rate was 7.06 to 9.70, too few for a yearly average.
 - **Not screened:** rates with no month in either file, and rates from other sources. Before 1970 there is no UN check.
 
 ## Proposed changes, for the user's decision

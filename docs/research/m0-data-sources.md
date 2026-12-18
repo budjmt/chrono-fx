@@ -2407,6 +2407,7 @@ currency-years were, and are dropped in `FX_EXCLUDE`. Replacements:
 - **The UN's yearly averages** (`un-ama`): the tögrög 1990 (C), the dobra 1991 (B), and the karbovanets 1992, the
   Soviet and Russian roubles 1992 and the Moldovan leu 1994 (D).
 - **Penn World Table 11.0:** the New Taiwan dollar 1983, 40.06 (B).
+- **Bulgaria 1990**, 2.19, goes from A to C: it is the official rate, and most trade paid auction rates of 7 to 10 (`imf-areaer-1991`, p. 69).
 
 Screens and the harmless cases: [R-111](investigations/R-111-part-year-fx/REPORT.md).
 
