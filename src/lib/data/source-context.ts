@@ -271,6 +271,12 @@ export const CONTEXT: Record<
 		context:
 			'New England’s exchange on London: 133 in 1702, 150 in 1713, 550 in 1740 and 1100 in 1749–50 per £100 sterling, as the old-tenor paper fell; Massachusetts’s redemption of 1749; and New Hampshire’s old tenor in 1760 and 1763.'
 	},
+	'love-1913': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Madras pagoda’s gold before the star pagoda: Fryer’s weight and fineness of 1673 and the Madras mint’s own table of 15 September 1692, from the East India Company’s records.'
+	},
 	'codrington-1924': {
 		group: 'fx',
 		tier: 'C',

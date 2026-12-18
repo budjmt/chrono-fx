@@ -418,6 +418,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'love-1913': {
+		id: 'love-1913',
+		name: 'Love, Vestiges of Old Madras (1913): the pagoda’s weight and fineness, 1673 and 1692',
+		url: 'https://archive.org/details/in.ernet.dli.2015.33659',
+		license: 'Public domain (1913)',
+		ref: {
+			type: 'book',
+			author: 'Love, H. D.',
+			date: '1913',
+			title: 'Vestiges of Old Madras, 1640–1800, vol. 1',
+			publisher: 'John Murray',
+			detail: 'pp. 504 and 509',
+			url: 'https://archive.org/details/in.ernet.dli.2015.33659',
+			retrieved: '2026-12-18'
+		}
+	},
 	'codrington-1924': {
 		id: 'codrington-1924',
 		name: 'Codrington, Ceylon Coins and Currency (1924): the rix-dollar in pence, 1780–1801',

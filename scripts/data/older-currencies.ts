@@ -1520,13 +1520,13 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['star pagoda', 'pagoda', 'varaha', 'hun', 'Madras', 'Fort St George'],
 		issuers: ['IN'],
 		region: 'asia',
-		years: [1661, 1818],
+		years: [1643, 1818],
 		economy: 'IN',
-		cite: book(
-			'thurston-1890',
-			14,
-			'were coined into pagodas in the Fort mint, of what denomination, however, is not stated.'
-		),
+		// The "new" pagoda is in the Company's accounts for 1640–1643, the first sign of it (R-104).
+		cite: book('love-1913-early', 193, [
+			'was coined at Madras almost from',
+			'The earliest reference to the latter occurs in the'
+		]),
 		article: wiki(
 			'Pagoda (coin)',
 			'The most valuable was the star pagoda, 100 of them were worth 350 rupees, issued by the English East India Company at Chennai.'

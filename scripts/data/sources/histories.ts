@@ -162,6 +162,13 @@ export const HISTORIES: History[] = [
 		id: 'X-INH',
 		excerpts: [
 			en(
+				book(
+					'love-1913-early',
+					193,
+					'It is inferred that the new pagoda, which was worth considerably less than the old, was coined at Madras almost from the outset.'
+				)
+			),
+			en(
 				book('thurston-1890', 14, [
 					'consignments of bullion despatched to Fort St. George on the appointment of Sir George Winter as Governor in 1661 were coined into pagodas in the Fort mint, of what denomination, however, is not stated.',
 					'in 1688 a proclamation was issued forbidding the introduction into the factory of a counterfeit pagoda, fabricated at the Dutch mint of Pulicat'

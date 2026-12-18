@@ -25,6 +25,16 @@ export const ENDINGS: Ending[] = [
 		]
 	},
 	{
+		id: 'X-UAO',
+		text: 'Nothing was exchanged for it: after the Soviet return in 1944 the notes were declared invalid and destroyed, and people who held them were prosecuted as collaborators. The Soviet rouble came back into use.',
+		cites: [
+			doc(
+				'dewiki-karbowanez',
+				'Nach der sowjetischen Machtübernahme der Ukraine wurden die Karbowanez- und Reichsmarkscheine außer Kurs gesetzt und vernichtet.'
+			)
+		]
+	},
+	{
 		// R-095.
 		id: 'X-MMJ',
 		text: 'Nothing was exchanged for it: in 1945 the occupation currency was declared worthless, and Burma went back to its own rupee at its pre-war value.',

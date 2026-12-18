@@ -3065,23 +3065,16 @@ export const LINEAGE: LineageLink[] = [
 		note: '“Until World War II, the New Hebrides used the French franc and the British and Australian pounds”; the Free French notes of 1941 were New Caledonian franc notes, overprinted. No source read states a rate: one for one is inferred from the shared franc, which the Pacific colonies left only with the CFP franc of December 1945.'
 	}),
 	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
-	link('X-INM', 'X-NIG', '1817', 1, 'D', {
-		...OFFICIAL(
-			'X-INM → X-NIG (the guilder)',
-			doc(
-				'nlwiki-ni-gulden',
-				'Door inflatie zakte de verdeling tot 1 gulden = 30 stuivers = 120 duiten.'
-			)
-		),
+	link('X-INM', 'X-NIG', '1817-01-14', 1, 'B', {
 		...OFFICIAL(
 			'X-INM → X-NIG',
-			doc('nlwiki-javaanse-roepie', [
-				'De Javaanse roepie was de munteenheid van Java tot 1816, toen hij werd vervangen door de Nederlands-Indische gulden.',
-				'De roepie was onderverdeeld in 30 stuivers'
+			doc('wmp-nederlandsch-indie', [
+				'Bij publicatie van 14 januari 1817 (Indisch Staatsblad no. 4) werd de Nederlandse zilveren gulden tot standpenning verklaard',
+				'Javase, Surat en Arcot ropij'
 			])
 		),
 		informational: true,
-		note: 'The Java rupee, “identical in weight to the Surat rupee of the Mughal Empire” and valued at 30 stuivers (English Wikipedia, “Netherlands Indies gulden”), gave way in 1816 to the Indies guilder, which inflation had brought to 30 stuivers or 120 duiten (Dutch Wikipedia): one for one (derived). The Java rupee is not in the catalogue; the Mughal rupee stands for it. Each converts by its own value, not through this link.'
+		note: 'The publication of 14 January 1817 made the guilder the standard coin of the Indies and rated the coins passing in Java: the guilder and the rupees of Java, Surat and Arcot at 120 duits each, so one for one. The Java rupee is not in the catalogue; the Mughal rupee, which Surat’s was, stands for it. Each converts by its own value, not through this link.'
 	}),
 	link('X-GHA', 'GBP', '1889-04-12', 40 / 9, 'B', {
 		...OFFICIAL('X-GHA → GBP', book('chalmers-1893', 215, 'to demonetise gold dust and nuggets')),

@@ -734,6 +734,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nl.wikipedia.org/w/index.php?title=Javaanse_roepie&action=render',
 		html: true
 	},
+	// R-104: the tariff of 14 January 1817 for the Indies, from the coin encyclopaedia's own wiki.
+	'wmp-nederlandsch-indie': {
+		citation: 'Wiki Munten en papiergeld, “Nederlandsch-Indië”',
+		url: 'https://wiki.muntenenpapiergeld.nl/index.php?title=Nederlandsch-Indi%C3%AB',
+		text: 'https://wiki.muntenenpapiergeld.nl/index.php?title=Nederlandsch-Indi%C3%AB',
+		html: true
+	},
+	'dewiki-karbowanez': {
+		citation: 'Wikipedia (Deutsch), “Karbowanez” (Internet Archive copy, 2026-02-08)',
+		url: 'https://web.archive.org/web/20260208185721/https://de.wikipedia.org/wiki/Karbowanez',
+		text: 'https://web.archive.org/web/20260208185721id_/https://de.wikipedia.org/wiki/Karbowanez',
+		html: true
+	},
 	'nlwiki-ni-gulden': {
 		citation: 'Wikipedia (Nederlands), “Nederlands-Indische gulden”',
 		url: 'https://nl.wikipedia.org/wiki/Nederlands-Indische_gulden',
@@ -1985,6 +1998,20 @@ export const BOOKS = {
 	// (1916). Google's scan has no text layer; the page cited is read by OCR. Printed pages; the scan lacks
 	// pp. 248–249, so the offset (15) holds only from p. 250 to about p. 260.
 	// The same scan's Appendix A on Porto Rico, pp. 235–236 (PDF pages 254–255): the table read by OCR.
+	// R-104: the Madras pagoda's early weight and fineness. Public domain (1913). Unnumbered plates shift the
+	// pages: the offset is 25 about p. 190 and 47 about p. 505. Fractions are read from the page images.
+	'love-1913-early': {
+		citation: 'Love, H. D. (1913). Vestiges of Old Madras, 1640–1800 (Vol. 1). London: John Murray',
+		url: 'https://archive.org/details/in.ernet.dli.2015.33659',
+		file: '.cache/books/love-1913-1.pdf',
+		offset: 25
+	},
+	'love-1913': {
+		citation: 'Love, H. D. (1913). Vestiges of Old Madras, 1640–1800 (Vol. 1). London: John Murray',
+		url: 'https://archive.org/details/in.ernet.dli.2015.33659',
+		file: '.cache/books/love-1913-1.pdf',
+		offset: 47
+	},
 	'kemmerer-1905': {
 		// Only the table, pp. 23–27, from the library's page images; its fractions are read by eye. Public
 		// domain (1905).

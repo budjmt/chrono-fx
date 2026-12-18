@@ -387,6 +387,15 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
+	it('the Madras pagoda’s gold by the mint’s table of 1692 (R-104)', () => {
+		const grains = (year: number) =>
+			(amount(run(1, 'X-INH', year, 'XAU', year, 'cti')) * 31.1034768) / 0.06479891;
+		near(grains(1692), 52.85 * 0.8625, 1e-3);
+		near(grains(1680), 46, 1e-3);
+		expect(run(1, 'X-INH', 1692, 'XAU', 1692, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-INH', 1650, 'XAU', 1650, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the star pagoda’s gold from 1741, as a guess before 1800 (R-104)', () => {
 		near(amount(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')) * 31.1034768, 42.048 * 0.06479891, 1e-4);
 		expect(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')).toMatchObject({ tier: 'D' });

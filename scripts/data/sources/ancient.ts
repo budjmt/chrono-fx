@@ -9075,6 +9075,58 @@ const rixdollar = (
  * the Court of Directors' review of 1806, 2.725 g (derived). Before 1806 its content isn't stated.
  */
 const STAR_PAGODA: Standard[] = [
+	// R-104 (2026-12-18): the pagoda before the star type, from Love's extracts of the Company's records.
+	{
+		years: [1643, 1672],
+		grams: 52.85 * 0.8625 * 0.06479891,
+		tier: 'D',
+		how: 'The Madras mint’s standard of 1692 for its old pagoda, 45.6 grains of fine gold (2.954 g, derived), carried back to 1643. No weight or fineness of these years has been found; in 1656 ten new pagodas fetched about 18 Spanish dollars, which fits it.',
+		cites: [
+			book('love-1913-early', 194, 'hardly put them off at 18 for 10 new pagodas'),
+			book('love-1913', 509, 'Standard Weight and Mintage')
+		],
+		source: 'love-1913'
+	},
+	{
+		years: [1673, 1691],
+		grams: 53.3333 * 0.8625 * 0.06479891,
+		tier: 'C',
+		how: 'The traveller Fryer’s figures of 1673 for the pagoda of Fort St George: 53⅓ grains at 8⅝ parts of gold in ten, 46 grains of fine gold (2.981 g, derived). The mint’s own table of 1692 gives 45.6.',
+		cites: [book('love-1913', 504, ['Fryer, writing of Fort St. George', 'of a pagoda was'])],
+		source: 'love-1913'
+	},
+	{
+		years: [1692, 1692],
+		grams: 52.85 * 0.8625 * 0.06479891,
+		tier: 'B',
+		how: 'The mint’s table of 15 September 1692: the old Madras pagoda of 2 dwt 4.85 grains at 8⅝ parts of gold in ten, 45.6 grains of fine gold (2.954 g, derived). The new pagoda in Aurangzeb’s name, 46 grains at 9⅞, held 45.4.',
+		cites: [book('love-1913', 509, 'Standard Weight and Mintage')],
+		source: 'love-1913'
+	},
+	{
+		years: [1693, 1701],
+		grams: 52.85 * 0.8625 * 0.06479891,
+		tier: 'C',
+		how: 'The mint’s standard of 1692 for the old Madras pagoda, 45.6 grains of fine gold (2.954 g, derived), held to 1701, when the Madras council still took that pagoda as its standard and had others of equal weight and fineness recoined into it.',
+		cites: [
+			book('love-1913', 509, 'Standard Weight and Mintage'),
+			book('love-1913', 510, 'a great Scarcity of Madrass Pagodas')
+		],
+		source: 'love-1913'
+	},
+	{
+		years: [1702, 1740],
+		grams: 52.85 * 0.8625 * 0.06479891,
+		low: 42.048 * 0.06479891,
+		high: 52.85 * 0.8625 * 0.06479891,
+		tier: 'D',
+		how: 'The mint’s standard of 1692, 45.6 grains of fine gold (2.954 g, derived), carried on to the star pagoda of 1741. The range runs down to the star pagoda’s later 42.048 grains; when the gold was cut is not known.',
+		cites: [
+			book('love-1913', 509, 'Standard Weight and Mintage'),
+			CHALMERS(343, 'the star pagoda contains of fine gold')
+		],
+		source: 'love-1913'
+	},
 	{
 		years: [1741, 1799],
 		grams: 42.048 * 0.06479891,

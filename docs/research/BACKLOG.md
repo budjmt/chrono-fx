@@ -1593,9 +1593,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    _Monnaie et crédit en économie coloniale_ (1979; his article of that year in the Bulletin, no. 39, was read and has
    no rates beyond the rise to 30% in 1897); the banks' yearly reports. The convention of 12 November 1926 was
    meant to end the exchange risk; no rate under it was found.
-4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
-   the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
-   guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it).
+4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
+   publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
+   duits each (Wiki Munten en papiergeld).
    Done 2026-12-18, display only: the Uruguayan peso (1862), one Spanish dollar, from article 8 of law no. 723 (El Sitio
    54, 2025, pp. 4–6; the old peso of account of 800 centésimos was 0.8 of it); the Albanian gold franc (1926), 22 to the
    Turkish lira, the state's reckoning from 25 June 1921 (Bank of Albania, p. 15), there being no Albanian money before
@@ -1604,7 +1604,10 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    alongside the Portuguese real").
 5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
    find no date for the star type; since 2026-12-18 carried back at D to 9 April 1741, when it was declared the standard
-   pagoda (Noble Numismatics, sale 63, lot 6790), at its later legal gold, no assay being found; 1661–1740 has none; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
+   pagoda (Noble Numismatics, sale 63, lot 6790), at its later legal gold, no assay being found; before that, done 2026-12-18 from the
+   Company's records in Love, Vestiges of Old Madras I (1913): 46 grains fine in 1673 (Fryer, p. 504, C), 45.6 by the
+   mint's table of 15 September 1692 (p. 509, B; C to 1701), carried back to 1643 and on to 1740 at D; the pagoda now starts
+   in 1643, the "new" pagoda being in the accounts for 1640–1643 (p. 193); 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
    1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar before 1801 (`X-LKR`): done 2026-12-17 from Codrington,
    Ceylon Coins and Currency (1924), p. 145's table of the rix-dollar in pence by the coins it was reckoned against
    (42.2d in 1784, 31.0 in 1787, 31.3–31.7 in 1788, 26.8–27.7 in 1791, 27.4 in 1792, 28.1–28.9 in 1793, 27.4 in 1795,
@@ -1613,8 +1616,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    London in Kemmerer's Second Annual Report as Chief of the Division of the Currency (1905), pp. 23–27 (National
    Library of the Philippines, page images), each checked against its months, B; 1877–1889 has none.
 
-- **Left:** the years without a value in item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso of
-  1877–1889 (item 5). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
+- **Left:** the years without a value in item 3; and the Spanish-Filipino peso of
+  1877–1889 (item 5; W. G. Wolters's paper, "From Silver Currency to the Gold Standard
+  in the Philippine Islands", Philippine Studies, plots Manila's rate by half-years; its two hosts refuse automated readers). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
   automated readers.
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
