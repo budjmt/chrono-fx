@@ -461,7 +461,15 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-RIC': '£',
 			'X-NCC': '£',
 			'X-GAC': '£',
-			'X-DEC': '£'
+			'X-DEC': '£',
+			'X-TTD': '$',
+			'X-ZAR': 'Rds.',
+			'X-LKR': 'Rds.',
+			'X-HTL': 'liv.',
+			'X-ITM': 'lir.',
+			'X-PHF': '$',
+			'X-AOM': '$',
+			'X-CVR': '$'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -500,6 +508,14 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-NCC')?.notation).toMatchObject({ position: 'before' });
 		expect(index.get('X-GAC')?.notation).toMatchObject({ position: 'before' });
 		expect(index.get('X-DEC')?.notation).toMatchObject({ position: 'before' });
+		expect(index.get('X-TTD')?.notation).toMatchObject({ position: 'before', space: false });
+		expect(index.get('X-ZAR')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-LKR')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-HTL')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-ITM')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-PHF')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-AOM')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
+		expect(index.get('X-CVR')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

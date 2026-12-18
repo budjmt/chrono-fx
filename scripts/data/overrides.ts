@@ -9239,6 +9239,80 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'To Honbl. John Dickinson, President, for 35 days attendance and mileage, £.33 3 4'
 		)
 	},
+	'X-TTD': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'The Trinidad and Tobago Year Book 1937 (Port of Spain), p. 20, advertisement of the Trinidad Co-operative Bank',
+			'https://archive.org/details/trinidad-year-book-1937/page/n26',
+			'Interest 3% per annum on sums below $100.00, 2% per annum on sums above $100.00.'
+		)
+	},
+	'X-ZAR': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'The South African Commercial Advertiser, condensed edition of the numbers of 1824 (Cape Town, G. Greig, 1826), p. 49, a subscriber’s letter',
+			'https://archive.org/details/condensededition00sout/page/n60',
+			'in this Colony, the lime only would cost Rds. 75'
+		)
+	},
+	'X-LKR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'The Ceylon Calendar for 1827 (Colombo, N. Bergman), p. 220, the stamp duties',
+			'https://archive.org/details/b28742680/page/n273',
+			'On every Amount not exceeding 10 Rds.—no Stamp required'
+		)
+	},
+	'X-HTL': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Courrier national de Saint-Domingue (Port-au-Prince), no. 48, 24 April 1791, p. 6, a notice of lost bills',
+			'https://archive.org/details/dimanche24avrilm00unkn/page/n9',
+			'un billet à ordre, de M. Pasquet de Layde, de 3300 liv.'
+		)
+	},
+	'X-ITM': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Tariffa per gl’ingegneri, ed architetti collegiati della città, e ducato di Milano (1762), “Autenticazione delle Relazioni”',
+			'https://archive.org/details/tariffaperglinge00mila/page/n7',
+			'Se Definitive nel merito, di cui si tratti lir. 7.'
+		)
+	},
+	'X-PHF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Memoria complementaria de la sección 2.ª del programa (Manila, Colegio de Santo Tomás, 1887), p. 33 of the part on the copper mines of Lepanto',
+			'https://archive.org/details/aqw2840.0001.001.umich.edu/page/n424',
+			'debe quedar un sobrante mayor de $ 50000, como me propongo demostrar'
+		)
+	},
+	'X-AOM': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: read(
+			'Indice do Boletim official da provincia d’Angola, 1845–1862 (Luanda, Imprensa do Governo, 1864), p. 46',
+			'https://archive.org/details/bub_gb_FZ4LAAAAIAAJ/page/n51',
+			'de 300$000 réis e não de 200$000 réis'
+		)
+	},
+	'X-CVR': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: read(
+			'Julio José Maria Feijóo, As arbitrariedades e illegalidades do actual Governo da provincia de Cabo Verde (1901), p. 74, a Cape Verdean court’s judgment',
+			'https://archive.org/details/asarbitrariedad00feijgoog/page/n82',
+			'20$000 réis cada um como incursos na sancção da ultima parte do mesmo artigo'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10491,6 +10565,72 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/MinutesOfTheConventionOfTheDelawareState/page/n70',
 			'To Honbl. John Dickinson, President, for 35 days attendance and mileage, £.33 3 4'
 		)
+	},
+	'X-TTD': {
+		symbol: '$',
+		cite: read(
+			'The Trinidad and Tobago Year Book 1937 (Port of Spain), p. 20, advertisement of the Trinidad Co-operative Bank',
+			'https://archive.org/details/trinidad-year-book-1937/page/n26',
+			'Interest 3% per annum on sums below $100.00, 2% per annum on sums above $100.00.'
+		)
+	},
+	'X-ZAR': {
+		symbol: 'Rds.',
+		cite: read(
+			'The South African Commercial Advertiser, condensed edition of the numbers of 1824 (Cape Town, G. Greig, 1826), p. 49, a subscriber’s letter',
+			'https://archive.org/details/condensededition00sout/page/n60',
+			'in this Colony, the lime only would cost Rds. 75'
+		)
+	},
+	'X-LKR': {
+		symbol: 'Rds.',
+		cite: read(
+			'The Ceylon Calendar for 1827 (Colombo, N. Bergman), p. 220, the stamp duties',
+			'https://archive.org/details/b28742680/page/n273',
+			'On every Amount not exceeding 10 Rds.—no Stamp required'
+		)
+	},
+	'X-HTL': {
+		symbol: 'liv.',
+		cite: read(
+			'Courrier national de Saint-Domingue (Port-au-Prince), no. 48, 24 April 1791, p. 6, a notice of lost bills',
+			'https://archive.org/details/dimanche24avrilm00unkn/page/n9',
+			'un billet à ordre, de M. Pasquet de Layde, de 3300 liv.'
+		)
+	},
+	'X-ITM': {
+		symbol: 'lir.',
+		cite: read(
+			'Tariffa per gl’ingegneri, ed architetti collegiati della città, e ducato di Milano (1762), “Autenticazione delle Relazioni”',
+			'https://archive.org/details/tariffaperglinge00mila/page/n7',
+			'Se Definitive nel merito, di cui si tratti lir. 7.'
+		)
+	},
+	'X-PHF': {
+		symbol: '$',
+		cite: read(
+			'Memoria complementaria de la sección 2.ª del programa (Manila, Colegio de Santo Tomás, 1887), p. 33 of the part on the copper mines of Lepanto',
+			'https://archive.org/details/aqw2840.0001.001.umich.edu/page/n424',
+			'debe quedar un sobrante mayor de $ 50000, como me propongo demostrar'
+		)
+	},
+	'X-AOM': {
+		symbol: '$',
+		cite: read(
+			'Indice do Boletim official da provincia d’Angola, 1845–1862 (Luanda, Imprensa do Governo, 1864), p. 46',
+			'https://archive.org/details/bub_gb_FZ4LAAAAIAAJ/page/n51',
+			'de 300$000 réis e não de 200$000 réis'
+		),
+		note: 'Below a thousand it writes the amount with “r.ˢ”: “200 r.ˢ por libra” (p. 13).'
+	},
+	'X-CVR': {
+		symbol: '$',
+		cite: read(
+			'Julio José Maria Feijóo, As arbitrariedades e illegalidades do actual Governo da provincia de Cabo Verde (1901), p. 74, a Cape Verdean court’s judgment',
+			'https://archive.org/details/asarbitrariedad00feijgoog/page/n82',
+			'20$000 réis cada um como incursos na sancção da ultima parte do mesmo artigo'
+		),
+		note: 'By the mayor of the island of Brava; printed in Porto.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
