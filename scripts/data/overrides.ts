@@ -756,6 +756,10 @@ export const FILED_UNDER: Record<string, string[]> = {
  * above and the catalog's aliases.
  */
 export const PLACES: Record<string, string[]> = {
+	'X-VNQ': ['Annam', 'Tonkin', 'Cochinchina'], // R-124
+	'X-UZB': ['Bukhara', 'Бухар'],
+	'X-UZV': ['Khiva', 'Хив'],
+	'X-UZQ': ['Kokand', 'Khokand'],
 	'X-INO': ['Hyderabad'], // R-119
 	'X-TZS': ['Zanzibar'],
 	'X-TZZ': ['Zanzibar'],
@@ -3837,6 +3841,30 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-124
+	'X-VNQ': {
+		file: 'Gia Long Thong Bao Hai Mat.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Zinc cash coin of the Gia Long emperor (1802–1820), one of 600 to the quan'
+	},
+	'X-UZB': {
+		file: 'Buxoro kumush tangasi. silver coin.jpg',
+		shape: 'coin',
+		crop: { x: 0.04, y: 0.23, width: 0.41, height: 0.53 },
+		alt: 'Silver tenga of Amir Haydar, Bukhara (1800–1826)'
+	},
+	'X-UZV': {
+		file: '500 Tingov or 100 Rubles - Khiva Khanate (1918) 01.jpg',
+		shape: 'note',
+		alt: '500 tenga note of the Khanate of Khiva, 1918'
+	},
+	'X-UZQ': {
+		file: 'Silver tenga of Muhammad Khudayar.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver tenga of Muhammad Khudayar Khan, Kokand, 1279 AH (1862–63)'
+	},
 	// R-119
 	'X-INO': {
 		file: 'Hyderabad - One Rupee - Osman Ali Khan - 1335 AH Silver - Kolkata 2016-06-29 5351-5352.png',
@@ -4952,6 +4980,15 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-124
+	'X-VNQ': [
+		{
+			file: '6van TuDuc Hanoi 1ar85 (8561828944).jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Cash coin of the Tự Đức emperor (1848–1883), Hanoi mint'
+		}
+	],
 	// R-119
 	SAR: [
 		{
@@ -10257,6 +10294,10 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-VNQ': 'the Nguyễn empire, not the Socialist Republic', // R-124
+	'X-UZB': 'the Emirate of Bukhara, not Uzbekistan',
+	'X-UZV': 'the Khanate of Khiva, not Uzbekistan',
+	'X-UZQ': 'the Khanate of Kokand, not Uzbekistan',
 	'X-INO': 'Hyderabad State, not the Republic of India', // R-119
 	'X-TZS': 'the Sultanate of Zanzibar, not Tanzania',
 	'X-TZZ': 'the Sultanate of Zanzibar, not Tanzania',

@@ -812,6 +812,53 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ethiopian birr'
 	},
 	{
+		id: 'X-UZB',
+		name: 'Bukharan tenga',
+		aliases: ['tanga', 'таньга', 'теньга', 'tenge', 'Bukhara', 'Bokhara', 'Emirate of Bukhara'],
+		minorUnits: 2,
+		// R-124. From the emirate of 1785 to its end in September 1920.
+		issuers: ['UZ'],
+		region: 'asia',
+		validFrom: 1785,
+		validTo: 1920,
+		kind: 'national',
+		wiki: 'Bukharan tenga'
+	},
+	{
+		id: 'X-UZV',
+		name: 'Khivan tenga',
+		aliases: [
+			'Khwarazmi tenga',
+			'Khorezm tenga',
+			'tanga',
+			'теньга',
+			'Khiva',
+			'Khwarazm',
+			'Khanate of Khiva'
+		],
+		minorUnits: 2,
+		// R-124. 1819 is the first year with a value (data-starts.ts). Wikipedia ends the old coin in 1873, but it was still in use in 1913.
+		issuers: ['UZ'],
+		region: 'asia',
+		validFrom: 1819,
+		validTo: 1920,
+		kind: 'national',
+		wiki: 'Khwarazmi tenga'
+	},
+	{
+		id: 'X-UZQ',
+		name: 'Kokandi tenga',
+		aliases: ['kokan', 'кокан', 'tanga', 'Kokand', 'Khokand', 'Khoqand', 'Khanate of Kokand'],
+		minorUnits: 2,
+		// R-124. 1862 is the date on the coin pictured (data-starts.ts); Russia annexed the khanate in 1876.
+		issuers: ['UZ'],
+		region: 'asia',
+		validFrom: 1862,
+		validTo: 1876,
+		kind: 'national',
+		wiki: 'Kokand tenga'
+	},
+	{
 		id: 'X-XTB',
 		name: 'Tibetan tangka',
 		aliases: ['trangka', 'tam', 'Gaden tangka', 'Lhasa', 'Tibet'],

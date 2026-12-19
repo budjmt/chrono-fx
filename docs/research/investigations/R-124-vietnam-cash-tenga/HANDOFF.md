@@ -107,3 +107,15 @@ On integration: `m0-data-sources.md` (a dated pass), `data-backlog.md`, `TODO.md
 None needed. If the quan is added, the _Bulletin économique de l'Indochine_ (1898 on) could fill in yearly rates for Tonkin.
 
 ## Review (filled in by Claude Code)
+
+**Integrated 2026-12-19,** all four, as the user decided ("All four, but strengthen the khiva and kokand"). Departures from the proposal:
+
+- **Khiva** has four more dates, from a second search: 1819 (C, by silver), 1858 (C, 7d.) and 1873–75 (C). 1903–13 is raised to B, since three accounts agree. The rate for 1840 is dropped: its source
+  repeats Muravyov's of 1819.
+- **Kokand** is B for 1869–76, by the Russian decree of 1869. 1866–68 stays C. It starts in 1862, the date on the coin pictured; Khiva starts in 1819. Both are in `data-starts.ts`.
+- **Bukhara's** 20 kopeks starts in 1869, with the decree, not in 1873. 1841 is taken through the silver rouble at 3½ paper roubles, as assignat values aren't rates a peg can use.
+- **Issuer:** Uzbekistan for the three tengas, as recommended. The flags of today's states are not shown.
+- **Sub-units:** 64 pul in Bukhara and 32 in Khiva, about 1913. None for Kokand, whose copper had no fixed rate.
+- **No value for the quan in 1941:** Wikipedia has 4 strings to the piastre by the ordinance of 24 August 1941, but the app has no piastre rate that year.
+- **No link from the quan to the piastre.** They ran side by side, and no changeover was found.
+- **Checks:** `pnpm data:citations` passes. The rates through the rouble show the lower of two tiers, so Kokand's dollar values are C.

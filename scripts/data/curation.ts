@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import {
+	becker1968,
 	book,
 	BOOKS,
 	citeText,
@@ -14,7 +15,11 @@ import {
 	doc,
 	factbook,
 	lemkin,
+	logofet1911,
+	masalsky1913,
 	read,
+	sapequesPress,
+	schroeder1905,
 	wiki,
 	type Citation
 } from './cite.js';
@@ -1086,6 +1091,261 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-124: Vietnam's quan of 600 zinc cash, and the tengas of Bukhara, Khiva and Kokand.
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 5 / (37.75 / 31.1034768),
+		years: [1839, 1839],
+		tier: 'D',
+		note: 'Derived from 5 strings of zinc cash to the ounce (lượng) of silver at Huế in 1839, the ounce taken as 37.75 g of fine silver.',
+		cite: schroeder1905(337, 'L’once d’argent était estimée cinq ligatures de zinc.')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1863, 1868],
+		tier: 'C',
+		note: 'Derived from the French Treasury’s rate in Cochinchina from 1 July 1863 to the end of 1868: 1 franc to the string. The market had 4½ to 6½ strings to the Mexican dollar in 1862–63.',
+		cite: read(
+			'Lacroix, D. (1900). Numismatique annamite. Saigon, p. 209',
+			'https://archive.org/details/india.history.resource.110904',
+			'entrerait dans les caisses publiques ou en sortirait au taux invariable de 1 franc'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 6.5,
+		years: [1872, 1874],
+		tier: 'C',
+		note: 'Derived from the middle of 6 to 7 strings of zinc cash to the silver dollar, in Bình Thuận (Annam). It moved with the province and the season.',
+		cite: schroeder1905('281–282', 's’échangeait contre six à sept ligatures de zinc')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 7,
+		years: [1879, 1879],
+		tier: 'C',
+		note: 'Derived from the middle of 6½ to 7½ strings to the silver dollar, in Saigon. It moved with the province and the season.',
+		cite: schroeder1905(
+			'312–313',
+			'En 1879, le change était de six et demie à sept, et parfois même sept ligatures et demie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 46.8 / 7,
+		years: [1885, 1885],
+		tier: 'C',
+		note: 'Derived from the mean of seven towns of Tonkin, 6.1 to 7.1 strings to the silver dollar. It moved with the province and the season.',
+		cite: read(
+			'Paulus, A. (1885). L’Indo-Chine française contemporaine, vol. II, p. 617',
+			'https://archive.org/details/lindochinefrana00paulgoog',
+			'Il est actuellement de 6,1 à Bac-Ninh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 106 / 15,
+		years: [1890, 1890],
+		tier: 'C',
+		note: 'Derived from the mean of 15 places in Tonkin in early March, 5 to 7.7 strings to the piastre. It moved with the province and the season.',
+		cite: sapequesPress('L’Avenir du Tonkin, 1 March 1890', 'Hanoï 7,3')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 8,
+		years: [1894, 1894],
+		tier: 'C',
+		note: 'Derived from 7 to 8 strings to the piastre in Tonkin, at the upper figure: Hanoi gave 8.2 to 8.4 that August. In Annam it was 8 to 10.',
+		cite: read(
+			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
+			'Sept à huit ligatures équivalent à une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6,
+		years: [1898, 1898],
+		tier: 'C',
+		note: 'Derived from Hanoi’s 6 strings to the piastre. Thái Bình had 5.3 that winter. It moved with the province and the season.',
+		cite: schroeder1905(
+			312,
+			'Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 4.9,
+		years: [1904, 1904],
+		tier: 'C',
+		note: 'Derived from Thái Bình’s mean for July and August, 4 strings 9 tiền to the piastre. Zinc coin had grown scarce.',
+		cite: schroeder1905(647, 'était de quatre ligatures neuf tiền de sapèques de zinc')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7,
+		years: [1933, 1933],
+		tier: 'C',
+		note: 'Derived from Annam’s 7 strings to the piastre, paid in copper coins of 6 or 10 zinc cash.',
+		cite: sapequesPress(
+			'L’Éveil économique de l’Indochine, 5 February 1933',
+			'la piastre qui vaut sept ligatures, représente la valeur de 420 grandes sapèques ou de 700 petites'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6.5,
+		years: [1934, 1934],
+		tier: 'C',
+		note: 'Derived from the rate fixed for Annam by royal ordinance on 21 February 1934. The market gave 7½ to over 8 strings.',
+		cite: sapequesPress(
+			'L’Éveil économique de l’Indochine, 1 April 1934',
+			'est fixé à six ligatures et demie'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: (21 * 3.5) / 14.35,
+		years: [1841, 1841],
+		tier: 'C',
+		note: 'Derived from 21 tenga to the tilla of 14 rubles 35 kopeks in paper, at 3½ paper rubles to the silver one: 19½ kopeks.',
+		cite: read(
+			'Khanikoff, N. (1845). Bokhara: its Amir and its People. London: Madden, p. 147',
+			'https://archive.org/details/india.history.resource.40316',
+			['1 tillah = 21 tanga.', '14 rubles 35 kopecs']
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1869, 1889],
+		tier: 'C',
+		note: 'Derived from 20 kopeks, the value Russia gave the tenga in Turkestan in 1869 and its usual rate until the early 1890s.',
+		cite: doc(
+			'schuyler-turkistan-1',
+			'By a decree of the Ministry of Finance in 1869 the value of a tenga was fixed at twenty kopeks'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 16,
+		years: [1894, 1894],
+		tier: 'C',
+		note: 'Derived from the rate by 1894. The market moved between 14½ and 20 kopeks from 1893 to 1900.',
+		cite: becker1968(158, 'drove the tanga’s rate of exchange down to 16 kopeks by 1894')
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 14.5,
+		years: [1895, 1895],
+		tier: 'C',
+		note: 'Derived from the market’s 14½ kopeks or more, when the State Bank offered 12.',
+		cite: becker1968(159, 'the current rate was 14.5 kopeks and higher')
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
+		years: [1899, 1899],
+		tier: 'C',
+		note: 'Derived from the State Bank’s 15 kopeks. The market had 15.4.',
+		cite: becker1968(159, 'In 1899 the State Bank raised its purchase price to 15 kopeks')
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
+		years: [1901, 1913],
+		tier: 'B',
+		note: 'Derived from 15 kopeks, fixed for the whole khanate in April 1901 at Russia’s demand.',
+		cite: logofet1911(71, 'обязательно исчислялась во всемъ Ханствѣ въ 15 коп.')
+	},
+	{
+		id: 'X-UZV',
+		to: 'XAG',
+		ratio: 31.1034768 / (17.996 / 7),
+		years: [1819, 1819],
+		tier: 'C',
+		note: 'Derived from a tilla of 28 tenga worth 4 silver rubles of 17.996 g of fine silver: 2.57 g, or 14.3 kopeks. The Russian original of 1822 gives the rubles, and “almost fifteen” kopeks to the tenga; the translation has 5.375 pence.',
+		cite: read(
+			'Muraviev, N. (1871). Journey to Khiva through the Turcoman Country, 1819–20. Calcutta, part II, ch. III',
+			'https://archive.org/details/dli.csl.8787',
+			['The tilla contains 14 “Abass,”', 'Two tengas make a Khivan Abass']
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'GBP',
+		ratio: 240 / 7,
+		years: [1858, 1858],
+		tier: 'C',
+		note: 'Derived from about 7 pence, reported by the Russian mission of 1858: about 20 kopeks.',
+		cite: read(
+			'Kühlewein, E., Narrative of a Journey to Khiva, in Michell, J. and R. (1865). The Russians in Central Asia, p. 42',
+			'https://archive.org/details/cu31924023159621',
+			'the tenga, equal to about sevenpence'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1873, 1875],
+		tier: 'C',
+		note: 'Derived from 20 kopeks, at which Russian silver passed in 1873. In 1875 a tilla of 9 tenga was worth about 1.80 rubles, the same.',
+		cite: doc(
+			'macgahan-1874',
+			'twenty kopecks, about sevenpence of English money, passed readily for one'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1903, 1913],
+		note: 'Derived from the market’s rate, about 20 kopeks (19 to 20½ in one account). Russian treasuries took it at 15.',
+		cite: masalsky1913('серебряная теньга, стоимостью на наши деньги около 20 коп.')
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1866, 1868],
+		tier: 'C',
+		note: 'Derived from a tilla of 20 tenga at 3.80 to 4 rubles: 19 to 20 kopeks.',
+		cite: read(
+			'Пашино, П. И. (1868). Туркестанский край в 1866 году, p. 155',
+			'https://archive.org/details/1866-1868',
+			['равняется 20 серебрянымъ', '3 р. 80 к. и 4 руб.']
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1869, 1876],
+		note: 'Derived from 20 kopeks, fixed by Russia’s Ministry of Finance in 1869, at which its treasury took the coin. The silver was worth only 16¾ kopeks.',
+		cite: doc(
+			'schuyler-turkistan-1',
+			'By a decree of the Ministry of Finance in 1869 the value of a tenga was fixed at twenty kopeks'
+		)
+	},
 	// R-119: Asia and Africa.
 	{
 		id: 'X-INO',

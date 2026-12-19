@@ -1630,6 +1630,37 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-ETM', 1913, 'GBP', 1913, 'cti')), 0.1, 0.06);
 	});
 
+	it('values Vietnam’s quan and the tengas of Bukhara, Khiva and Kokand (R-124)', () => {
+		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
+		const none = (id: string, y: number) => expect(at(history.fx[id]!, y) ?? null).toBeNull();
+		const usd = (id: string, y: number) => run(100, id, y, 'USD', y, 'cti');
+		// Strings to the piastre: they fell and rose, and the years between have no value.
+		near(of('X-VNQ', 1865), of('X-FRR', 1865), 1e-5);
+		near(of('X-VNQ', 1894) / of('X-ICP', 1894), 8, 1e-4);
+		near(of('X-VNQ', 1904) / of('X-ICP', 1904), 4.9, 1e-4);
+		near(of('X-VNQ', 1934) / of('X-ICP', 1934), 6.5, 1e-4);
+		expect(usd('X-VNQ', 1839)).toMatchObject({ tier: 'D' });
+		expect(usd('X-VNQ', 1894)).toMatchObject({ tier: 'C' });
+		for (const y of [1850, 1897, 1920]) none('X-VNQ', y);
+		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
+		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
+		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
+		near(kopeks('X-UZB', 1880), 20, 1e-4);
+		near(kopeks('X-UZB', 1895), 14.5, 1e-4);
+		near(kopeks('X-UZB', 1910), 15, 1e-4);
+		expect(usd('X-UZB', 1910)).toMatchObject({ tier: 'B' });
+		near(kopeks('X-UZV', 1858), 20, 0.03); // from 7 pence, another source
+		near(kopeks('X-UZV', 1873), 20, 1e-4);
+		near(kopeks('X-UZV', 1910), 20, 1e-4);
+		near(amount(run(1, 'X-UZV', 1819, 'XAG', 1819, 'cti')) * 31.1034768, 2.571, 1e-3);
+		near(kopeks('X-UZQ', 1866), 20, 1e-4);
+		near(kopeks('X-UZQ', 1874), 20, 1e-4);
+		// Fixed by Russia (B), but the ruble's own rate that year is C.
+		expect(usd('X-UZQ', 1874)).toMatchObject({ tier: 'C' });
+		none('X-UZB', 1915);
+		none('X-UZV', 1890);
+	});
+
 	it('takes the Saudi riyal back to 1928 by dated rates (R-119)', () => {
 		const sar = history.fx.SAR!;
 		near(at(sar, 1928)! / at(history.fx.GBP!, 1928)!, 10, 1e-4);

@@ -10,7 +10,7 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { book, daiIchi1909, doc, read, wiki, type Citation } from './cite.js';
+import { book, daiIchi1909, doc, read, schroeder1905, wiki, type Citation } from './cite.js';
 
 interface Successor {
 	to: string;
@@ -2693,6 +2693,46 @@ export const OLDER: OlderCurrency[] = [
 		years: [1937, 1945],
 		economy: 'CN',
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
+	},
+	{
+		// R-124. A unit of account counted in zinc cash: copper coins passed for a set number of them, 6 or 10
+		// in the end. The zinc coin starts with Gia Long's of 1812. Values in curation.ts (FX_PEGS).
+		id: 'X-VNQ',
+		name: 'Vietnamese quan',
+		aliases: [
+			'string of cash',
+			'ligature',
+			'sapèque',
+			'sapeque',
+			'zinc cash',
+			'Vietnamese cash',
+			'văn',
+			'tiền',
+			'Nguyễn dynasty',
+			'Đại Nam',
+			'Annam',
+			'Tonkin',
+			'Cochinchina',
+			'Vietnam'
+		],
+		issuers: ['VN'],
+		region: 'asia',
+		years: [1812, 1945],
+		economy: 'VN',
+		cite: schroeder1905(279, [
+			'Ces pièces furent émises en 1812 seulement.',
+			'Cent ligatures de cuivre de six phân valaient cent vingt ligatures de zinc.'
+		]),
+		article: wiki('Vietnamese cash', 'the basic units of Vietnamese currency were quan'),
+		units: {
+			units: [u(10, 'tiền', 'tiền'), u(600, 'zinc cash', 'zinc cash')],
+			quote: 'Composée de 600 sapèques en zinc',
+			cite: read(
+				'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), pp. 34–35',
+				'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
+				['Composée de 600 sapèques en zinc', 'Elle se divise en dix tiens de 60 sapèques.']
+			)
+		}
 	},
 	// R-119: Asia and Africa. Values in curation.ts (FX_PEGS); the Ethiopian birr and Tibet's tangka are in
 	// sources/ancient.ts.

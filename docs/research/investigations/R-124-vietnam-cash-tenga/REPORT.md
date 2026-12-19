@@ -18,7 +18,10 @@ Conventions: tiers as the app's. **Derived** marks arithmetic of mine; the sums 
 5. **There is a Russian measure fixing the rate.** Russia's memorandum of 8 April 1901 set 15 kopeks for the whole khanate, and the emir's minister agreed on 23 April.
 6. **Khiva's tenga was still about 20 kopeks in 1903–1913,** though Russian treasuries took it at 15.
 
-**Recommendation:** add the quan and the Bukharan tenga. Khiva's and Kokand's tengas can be added too, but each rests on one or two dates.
+7. **Added the same day, second pass:** Khiva's tenga has rates for 1819, 1858 and 1873–75 too, and Russia's Ministry of Finance fixed the tenga at 20 kopeks in Turkestan in 1869, which
+   covers Kokand. Four or more sources now stand behind each.
+
+**Recommendation:** add all four. The user chose that on 2026-12-19.
 
 ## Sources found
 
@@ -40,6 +43,12 @@ Archive.org items are given by identifier (`https://archive.org/details/<identif
 | KHO  | Khoroshkhin, A. P., _Сборник статей_ (1876)                                                                          | `1876_20250920`                                                                        | image of PDF p. 306       |
 | MAT  | _Материалы для статистики Туркестанского края_, II (1873)                                                            | `1873_20220416`                                                                        | text                      |
 | PAS  | Pashino, P. I., _Туркестанский край в 1866 году_ (1868)                                                              | `1866-1868`                                                                            | text                      |
+| SCH1 | Schuyler, E., _Turkistan_, vol. I (1876), pp. 203–204                                                                | `india.history.resource.90400`                                                         | image p. 203; p. 204 text |
+| MUR  | Muravyov, N. N., _Путешествие в Туркмению и Хиву в 1819 и 1820 годах_ (1822); English edition, 1871                  | [web text](http://kungrad.com/history/biblio/mur/mur23/); `dli.csl.8787`               | transcription; image      |
+| KUH  | Kühlewein's account of the mission of 1858, in Michell, _The Russians in Central Asia_ (1865)                        | `cu31924023159621`                                                                     | image                     |
+| MCG  | MacGahan, J. A., _Campaigning on the Oxus_ (1874)                                                                    | `campaigningonox00unkngoog`                                                            | image                     |
+| TRO  | Trotter, _Western Turkestan_ (1882), pp. 44–45, quoting Schmidt                                                       | `dli.pahar.1022`                                                                       | text                      |
+| BRO  | Brockhaus and Efron, "Хивинское ханство"                                                                             | [Wikisource](https://ru.wikisource.org/wiki/ЭСБЕ/Хивинское_ханство)                     | transcription             |
 | KHI  | _Географическое и статистическое описание Хивинского ханства_ (Moscow, 1840), compiled from other writers            | `hivailigeograficheskoeistatisticheskoeo35`                                            | image                     |
 | SEM  | Semenov's note 375 to Munshi Muhammad Yusuf                                                                          | [vostlit](https://vostlit.narod.ru/Texts/rus11/Munschi_Yusuf/primtext4.htm)                                                    | transcription             |
 
@@ -135,11 +144,17 @@ In 1863 the two bases agree within 10%: 5 to the Mexican dollar gives 3.215. Lac
 
 | Date          | Kopeks                          | Source              | Quote                                                                                                                                  |
 | ------------- | ------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1819          | 14.3 (derived), "almost 15"     | MUR                 | a tilla of 14 abaz, each 2 tenga, "равняется четырем нашим серебренным рублям"; "почти пятнадцати серебренным копейкам нашим"     |
+| 1858          | 7d., 19.6 (derived)             | KUH p. 42           | "the tenga, equal to about sevenpence"                                                                                                 |
+| 1873          | 20, or 7d.                      | MCG p. 181          | "A piece of twenty kopecks, about sevenpence of English money, passed readily for one “tenga,” a silver coin of the Khivans."           |
+| 1875          | 20 (derived: 1.80 ÷ 9)          | Schmidt, in TRO; SCH1 p. 203 | the small tilla was worth about 1.80 roubles, and held nine tenga                                                             |
+| about 1900    | 20                              | BRO                 | "серебряная — теньга, 20 коп."                                                                                                         |
 | about 1840    | 57 in paper (derived: 1600 ÷ 28) | KHI p. 76           | "на наши ассигнаціи до шестнадцати рублей. Тиллъ дѣлится на четырнадцать абазовъ … Абазъ состоитъ изъ двухъ тенегъ"                     |
 | after 1903    | treasury 15; market 19 to 20½   | BEC p. 161          | "but the current free rate was 19 to 20.5 kopeks"                                                                                      |
 | 1913          | about 20                        | MAS p. 554          | "серебряная теньга, стоимостью на наши деньги около 20 коп.; въ теньгѣ содержится 32 мѣдныхъ пулы"                                      |
 
-- 57 paper kopeks are about 16 in silver at 3½ to 1 (derived). The book agrees: the coin is "почти съ нашъ пяти-алтынный", almost the Russian 15-kopek piece.
+- The book of 1840 is not a separate witness. Its passage on money follows Muravyov's closely, with his 4 silver roubles turned into 16 of paper. It is not used.
+- The rate for 1819 rests on gold: a tilla of 4 silver roubles of 17.996 g of fine silver, or 2.57 g a tenga (derived).
 - Its tilla was 9 tenga in 1913 (MAS) and 28 in 1840 (KHI), so a gold price in tillas can't be carried from one date to the other.
 - The khan was forbidden to strike silver in 1892 (MAS). Paper and copper tengas came out in 1918–1920 (Liganda), and roubles followed in 1920.
 - English Wikipedia's "until 1873" for the old coin is contradicted by Becker and Masalsky.
@@ -150,9 +165,13 @@ In 1863 the two bases agree within 10%: 5 to the Mexican dollar gives 3.215. Lac
 | ------- | ---------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
 | 1866    | 19 to 20 (derived)     | PAS p. 155 (text)   | a tilla is 20 silver tenga, and "въ послѣднее время тилля стоилъ 3 р. 80 к. и 4 руб."           |
 | 1873    | 20                     | MAT, glossary (text) | "Коканъ — серебряная монета, цѣнностью въ 20 к. с."                                            |
+| 1869 on | 20, fixed by Russia    | SCH1 p. 203         | "By a decree of the Ministry of Finance in 1869 the value of a _tenga_ was fixed at twenty kopeks" |
+| 1874    | 16¾ by its silver      | SCH1 pp. 203–204    | 3,750,000 tengas taken in at 750,000 roubles "were really worth only" 628,906                  |
 | 1874    | 5½d.                   | SCY II, p. 57       | "a tax of two _tengas_ (11_d._) a day for each man"                                            |
 
-- 20 kopeks in 1874 are 6.65d. at the app's rouble (derived), 21% above Schuyler's 5½d. Schuyler's round pence are not a quotation, but the gap keeps the tier at C.
+- Schuyler's 5½d. is the coin's silver, 16¾ kopeks, not what it passed for (SCH1 p. 203). It passed at 20: the Treasury took it so, and Russian money was at only 1% premium in Kokand. That is why the
+  rate of 1869–1876 is tier B.
+- A Kokandi tilla was 19 tenga in Kokand (SCH1) and worth 3.60 to 4 roubles in the late 1860s (KHO, text): 19 to 21 kopeks (derived).
 - Russia annexed the khanate in 1876, which ended the coinage.
 
 ## Pictures

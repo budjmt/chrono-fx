@@ -5,7 +5,7 @@
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
-import { factbook, read, wiki, type Citation } from './cite.js';
+import { factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
 import { OLDER_SUBUNITS } from './older-currencies.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
@@ -187,6 +187,15 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			unit(100, 'metonnya', 'metonnyas', undefined, { years: 'from 1931' })
 		],
 		cite: wiki('Ethiopian birr', 'the birr becoming equal to 100 metonnyas')
+	},
+	// The copper coin's rate moved: 44 to 64 to the tenga in Bukhara, 35 to 70 in Khiva (Schuyler, 1876).
+	'X-UZB': {
+		units: [unit(64, 'pul', 'pul', undefined, { years: 'about 1913' })],
+		cite: masalsky1913('въ теньгѣ 64 пулы')
+	},
+	'X-UZV': {
+		units: [unit(32, 'pul', 'pul', undefined, { years: 'about 1913' })],
+		cite: masalsky1913('въ теньгѣ содержится 32 мѣдныхъ пулы')
 	},
 	'X-XTB': {
 		units: [unit(15, 'skar')],

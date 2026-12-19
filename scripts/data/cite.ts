@@ -1513,6 +1513,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',
 		html: true
 	},
+	// R-124: the Central Asian tenga. Pages read from the scans' images too.
+	'schuyler-turkistan-1': {
+		citation: 'Schuyler, E. (1876). Turkistan, vol. I. London: Sampson Low, pp. 203–204',
+		url: 'https://archive.org/details/india.history.resource.90400',
+		text: 'https://archive.org/download/india.history.resource.90400/90400_djvu.txt'
+	},
+	'macgahan-1874': {
+		citation:
+			'MacGahan, J. A. (1874). Campaigning on the Oxus, and the Fall of Khiva. London: Sampson Low, p. 181',
+		url: 'https://archive.org/details/campaigningonox00unkngoog',
+		text: 'https://archive.org/download/campaigningonox00unkngoog/campaigningonox00unkngoog_djvu.txt'
+	},
 	// R-119: Hyderabad, Zanzibar, Ethiopia, East Africa, Saudi Arabia and Tibet. Pages read from the scans' images.
 	'igi-hyderabad-1909': {
 		citation: 'Imperial Gazetteer of India, Provincial Series: Hyderabad State (1909), pp. 57–58',
@@ -5952,6 +5964,43 @@ export const lemkin = (page: number, quote: string | string[]): Citation =>
 	read(`${LEMKIN_1944.citation}, p. ${page}`, LEMKIN_1944.url, quote);
 
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
+const archive = (id: string) => `https://archive.org/details/${id}`;
+/**
+ * Books read from their page images for Vietnam's quan and the Central Asian tenga: their text layers
+ * misread the figures, so the quotes aren't checked again when the data is built (R-124).
+ */
+export const schroeder1905 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Schroeder, A. (1905). Annam. Études numismatiques. Paris: Imprimerie nationale, p. ${page}`,
+		archive('annamtudesnumis00schrgoog'),
+		quote
+	);
+export const logofet1911 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Логофет, Д. Н. (1911). Бухарское ханство под русским протекторатом, vol. II, p. ${page}`,
+		archive('logofetdnbuharskoehanstvopodrusskimpro6'),
+		quote
+	);
+export const masalsky1913 = (quote: string | string[]): Citation =>
+	read(
+		'Масальский, В. И. (1913). Туркестанский край (Россия, vol. 19), p. 554',
+		archive('rossijat19turkestanskijkraj6'),
+		quote
+	);
+export const becker1968 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Becker, S. (1968). Russia’s Protectorates in Central Asia: Bukhara and Khiva, 1865–1924. Harvard University Press, p. ${page}`,
+		archive('dli.pahar.3354'),
+		quote
+	);
+/** Press cuttings of 1890–1942 on the sapèque, typed out by the site; its pages, not the papers'. */
+export const sapequesPress = (paper: string, quote: string | string[]): Citation =>
+	read(
+		`${paper}, as transcribed by Entreprises coloniales françaises, “Sapèques, tiêns et ligatures”`,
+		'https://www.entreprises-coloniales.fr/inde-indochine/Sapeques_et_ligatures.pdf',
+		quote
+	);
+
 /** The Dai-Ichi Bank's report on Korea's currency, read from the page images: its text layer is poor (R-119). */
 export const daiIchi1909 = (page: number, quote: string | string[]): Citation =>
 	read(

@@ -395,8 +395,9 @@ const periods = new Map<string, Period[]>();
 			if (v?.validTo !== undefined) p.to = v.validTo;
 		}
 	// Money of a part of today's country, beside the country's own: Newfoundland's dollar, the Azores'
-	// real, Hyderabad's rupee (India) and Zanzibar's ryal and rupee (Tanzania).
-	const local = new Set(['X-NFD', 'X-PTI', 'X-INO', 'X-TZS', 'X-TZZ']);
+	// real, Hyderabad's rupee (India), Zanzibar's ryal and rupee (Tanzania) and Vietnam's strings of
+	// cash, beside the piastre.
+	const local = new Set(['X-NFD', 'X-PTI', 'X-INO', 'X-TZS', 'X-TZZ', 'X-VNQ']);
 	for (const c of PRE_ISO)
 		for (const area of local.has(c.id) ? [] : c.issuers)
 			periods.set(area, [

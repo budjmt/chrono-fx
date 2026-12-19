@@ -6,7 +6,20 @@
  * where a footnote mark or some words are left out.
  */
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
-import { book, daiIchi1909, doc, lemkin, read, wiki, type Citation } from '../cite.js';
+import {
+	becker1968,
+	book,
+	daiIchi1909,
+	doc,
+	lemkin,
+	logofet1911,
+	masalsky1913,
+	read,
+	sapequesPress,
+	schroeder1905,
+	wiki,
+	type Citation
+} from '../cite.js';
 
 interface Excerpt {
 	cite: Citation;
@@ -5214,6 +5227,90 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Livre tournois',
 					'In France, the livre was worth 240 deniers (the "Tours penny"). These deniers were first minted by the abbey of Saint Martin, in the province of Touraine. Soon after Philip II of France seized the counties of Anjou and Touraine in 1203 and standardized the use of the livre tournois there, the livre tournois began to supersede the livre parisis (Paris pound) which had been up to that point the official currency of the Capetian dynasty.'
+				)
+			)
+		]
+	},
+	// R-124
+	{
+		id: 'X-VNQ',
+		excerpts: [
+			fr(
+				schroeder1905(
+					312,
+					'Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures, alors qu’autrefois (1883) elle se changeait facilement contre huit ligatures et quelques tiền'
+				)
+			),
+			fr(
+				schroeder1905(
+					313,
+					'Les sapèques de zinc manquent de solidité, elles sont très cassantes et se brisent comme du verre'
+				)
+			),
+			fr(
+				sapequesPress(
+					'L’Éveil économique de l’Indochine, 5 February 1933',
+					'la ligature vaut 60 grandes sapèques ou 100 petites, ou encore 600 sapèques de zinc'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-UZB',
+		excerpts: [
+			en(
+				becker1968(
+					158,
+					'Since the rate of exchange on Bukharan tangas was usually around 20 kopeks, speculators in the early nineties would buy silver bullion in Russia, have it minted into tangas in Bukhara, and then exchange the tangas in Russia for rubles'
+				)
+			),
+			ru(
+				logofet1911(
+					71,
+					'обязательно исчислялась во всемъ Ханствѣ въ 15 коп., а вѣсъ ее равнялся бы 60 долямъ серебра'
+				)
+			),
+			ru(
+				logofet1911(
+					72,
+					'въ Ханствѣ многія сдѣлки даже въ самой Бухарѣ между русскими и бухарскими купцами производятся на теньгу'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-UZV',
+		excerpts: [
+			en(
+				doc(
+					'macgahan-1874',
+					'twenty kopecks, about sevenpence of English money, passed readily for one'
+				)
+			),
+			en(
+				doc('schuyler-turkistan-1', 'the large, worth eighteen tengas, and the small, worth nine')
+			),
+			ru(
+				masalsky1913(
+					'Основной монетной единицей въ Хивинскомъ ханствѣ служитъ серебряная теньга, стоимостью на наши деньги около 20 коп.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-UZQ',
+		excerpts: [
+			en(wiki('Kokand tenga', 'There was no fixed relationship between the three denominations.')),
+			en(
+				doc('schuyler-turkistan-1', [
+					'The monetary unit in Central Asia is a small silver coin called a tenga',
+					'By a decree of the Ministry of Finance in 1869 the value of a tenga was fixed at twenty kopeks'
+				])
+			),
+			en(
+				doc(
+					'schuyler-turkistan-1',
+					'the government by the autumn of 1874 had accumulated 3,750,000 tengas for the purpose of recoining at the value of 750,000 rubles'
 				)
 			)
 		]

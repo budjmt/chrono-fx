@@ -17,6 +17,9 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// Liganda's silver standards begin in 1753 and about 1755; both scudi are centuries older (R-120).
 	'X-ITR', // Roman scudo
 	'X-MTS', // Maltese scudo
+	// The first year with a value, and the oldest coin seen: both khanates struck silver before (R-124).
+	'X-UZV', // Khivan tenga
+	'X-UZQ', // Kokandi tenga
 	// Series that begin in a year of the source's choosing.
 	'X-ESB', // Catalan lliura: Feliu's series, 1491–1808
 	'X-BEB', // Brabant groot: Van der Wee's series

@@ -2543,6 +2543,19 @@ Evidence in `docs/research/investigations/R-131-neapolitan-ducat/`; the figures 
 - **Limits:** the value is the coin's; from 1795 the banks' paper was worth far less. The years 1749–1783 also look low, but their sources disagree, so they are unchanged.
 - **Licences:** Kelly is in the public domain; Liganda and Carboneri are cited for facts.
 
+### Vietnam's quan and the tengas of Bukhara, Khiva and Kokand (2026-12-19, R-124)
+
+Added as the user decided; evidence in `docs/research/investigations/R-124-vietnam-cash-tenga/`. Rates are in `FX_PEGS` (`scripts/data/curation.ts`).
+
+- **Vietnamese quan** (`X-VNQ`, 1812–1945): a string of 600 zinc cash, in which copper coins passed for a set number. Dated strings to the dollar or piastre, all C: 1 franc in Cochinchina, 1863–68; 6.5
+  in 1872–74; 7 in 1879; 6.69 in 1885; 7.07 in 1890; 8 in 1894; 6 in 1898; 4.9 in 1904; 7 in 1933; 6.5 in 1934. 1839 is by silver (D). Each is one region's, and the rate moved with the season, so the
+  years between have no value. 1896–97 and 1903 are left out: the sources differ by 1 to 3 strings.
+- **Bukharan tenga** (`X-UZB`, 1785–1920): 19½ kopeks in 1841, 20 in 1869–89, 16 in 1894, 14½ in 1895, 15 in 1899 (C); 15 in 1901–13, fixed at Russia's demand (B).
+- **Khivan tenga** (`X-UZV`, 1819–1920): 2.57 g of silver in 1819, 7d. in 1858, 20 kopeks in 1873–75 (C) and 1903–13 (B).
+- **Kokandi tenga** (`X-UZQ`, 1862–1876): 20 kopeks, C to 1868, and B from 1869, when Russia's Ministry of Finance fixed it. Its silver was worth 16¾.
+- **Limits:** no prices in any of these years, so no purchasing power. Nothing after 1913 for the tenga, when the rouble was falling. The press rates of 1890, 1933 and 1934 are from a typed copy.
+- **Licences:** books of 1913 or earlier, cited for facts; Becker (1968) and the press transcriptions are in copyright or unstated, cited for facts with short quotes.
+
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 
 `ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the

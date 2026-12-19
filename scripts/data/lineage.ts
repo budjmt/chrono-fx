@@ -4915,6 +4915,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Seychelles’ own notes date from the Paper Currency Ordinance of 1914: “In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10.” Before then the islands used Indian and Mauritian rupees. Each converts by its own value, not through this link.'
 	}),
+	link('X-UZQ', 'X-RUE', '1876', 5, 'C', {
+		...WIKI('Kokand tenga', '2026-12-19'),
+		informational: true,
+		note: 'Russia annexed Kokand in 1876, and “The Russian ruble replaced the Pul, Tenga and Tilla”. Its Ministry of Finance had fixed the tenga at 20 kopeks in 1869. Each converts by its own value, not through this link.'
+	}),
 	link('X-INO', 'INR', '1959', 7 / 6, 'B', {
 		...WIKI('Hyderabadi rupee', '2026-12-19'),
 		informational: true,
