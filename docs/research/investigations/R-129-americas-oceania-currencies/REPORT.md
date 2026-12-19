@@ -1,5 +1,8 @@
 # R-129 report: currencies still missing, the Americas and Oceania
 
+**Superseded in part:** New France after 1717, Suriname before 1811, Texas's link and Prince Edward Island's code were settled differently on integration; see the review in
+[HANDOFF.md](HANDOFF.md#review-filled-in-by-claude-code).
+
 2026-12-19, Claude Code (Claude Opus 5.5). Every figure in §§1–7 was read on the page image, except where a line says "text layer" or "Wikipedia".
 "Derived" marks arithmetic of this report ([data/derive.mjs](data/derive.mjs)).
 

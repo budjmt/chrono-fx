@@ -762,6 +762,12 @@ export const CONTEXT: Record<
 		context:
 			'The currencies of Barbados, Jamaica, Antigua, St Christopher, Nevis, Grenada and Bermuda, 1675–1775: McCusker’s yearly average rates of exchange on London, in pounds of the colony’s currency per £100 sterling. D where a year rests on one quotation.'
 	},
+	'shortt-1925': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'New France’s livre against France’s, 1662–1759, from the colony’s own ordinances: four to three until the declaration of 1717, then equal.'
+	},
 	'deyell-1990': {
 		group: 'fx',
 		tier: 'C',

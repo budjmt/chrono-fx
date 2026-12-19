@@ -21,7 +21,19 @@ import {
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { worstTier } from '../../../src/lib/domain/reliability.js';
-import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
+import {
+	book,
+	bookText,
+	citeText,
+	doc,
+	read,
+	wiki,
+	type Citation,
+	type DocId,
+	mccullough1983,
+	shortt1925,
+	wolbers1861
+} from '../cite.js';
 import {
 	WEST_INDIES,
 	WEST_INDIES_CITES,
@@ -11946,6 +11958,73 @@ function peggedAnchors(base: AncientAnchor[], rows: PegRow[], source: string): A
 	return out;
 }
 
+/** The livre of New France in livres tournois, to the conquest (R-129). */
+export const NEW_FRANCE: PegRow[] = [
+	{
+		years: [1662, 1679],
+		units: 4 / 3,
+		tier: 'C',
+		note: 'Derived from a fixed rate. French coins were rated a third higher in Canada than in France from 1662, so four livres of the country were three of France. Sources differ on these years: the premium may have been an eighth or a quarter for part of them.',
+		cite: shortt1925(5, 'hereafter the silver écu shall be rated at four francs')
+	},
+	{
+		years: [1680, 1717],
+		units: 4 / 3,
+		tier: 'B',
+		note: 'Derived from a fixed rate. Four livres of the country to three of France. The card money itself was cut to half its face in 1717, so this overstates a card in its last years.',
+		cite: shortt1925(
+			399,
+			'a card of four livres, money of the country, shall circulate for only two livres, of the same money, and shall be worth only one livre ten sols, money of France'
+		)
+	},
+	{
+		years: [1718, 1759],
+		units: 1,
+		tier: 'B',
+		note: 'Derived from a fixed rate. The declaration of 5 July 1717 abolished the money of the country: a livre in Canada was then a livre of France. The colony’s paper fell below this in the 1750s.',
+		cite: mccullough1983(
+			85,
+			'from 1720 to 1760 the money of account of New France and France were the same'
+		)
+	}
+];
+
+/** The livre as a money of account under British rule, by the Spanish dollar's silver, until the US dollar (R-129). */
+const QUEBEC_LIVRE: Standard[] = [
+	{ years: [1765, 1771] as [number, number], silver: 24.809 },
+	{ years: [1772, 1791] as [number, number], silver: 24.443 }
+].map(({ years, silver }) => ({
+	years,
+	grams: silver / 6,
+	tier: 'C' as Tier,
+	how: `Derived from a fixed rate. From 1 January 1765 the law took six livres for a Spanish dollar, of ${silver} g of silver.`,
+	cites: [
+		mccullough1983(
+			86,
+			'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency'
+		)
+	],
+	source: 'wiki-spdollar'
+}));
+
+/** Suriname's card money, by the Spanish dollar's silver, until the US dollar (R-129). */
+const SURINAME_CARDS: Standard[] = [
+	{ years: [1761, 1771] as [number, number], silver: 24.809 },
+	{ years: [1772, 1791] as [number, number], silver: 24.443 }
+].map(({ years, silver }) => ({
+	years,
+	grams: silver / 2.75,
+	tier: 'D' as Tier,
+	how: `Rough. A Spanish dollar, of ${silver} g of silver, “formerly never” cost more than 55 stuivers (2.75 guilders) in card money. Wolbers gives no years for it, so it is taken for all of them; the cards may have been worth a little more.`,
+	cites: [
+		wolbers1861(
+			483,
+			'vroeger gold de zilveren spaansche daalder of piaster nooit meer dan 55 stuivers papieren geld'
+		)
+	],
+	source: 'wiki-spdollar'
+}));
+
 /** The livre of Saint-Domingue in livres tournois (McCusker 1978, pp. 280–290). */
 export const SAINT_DOMINGUE: PegRow[] = [
 	{
@@ -12763,6 +12842,16 @@ export const ANCIENT_FX: AncientSeries[] = [
 		reach: 0,
 		anchors: peggedAnchors(livreAnchors(), SAINT_DOMINGUE, 'mccusker-1978')
 	},
+	{
+		id: 'X-CAL',
+		hub: 'XAG',
+		reach: 0,
+		anchors: [
+			...peggedAnchors(livreAnchors(), NEW_FRANCE, 'shortt-1925'),
+			...anchorsOf(QUEBEC_LIVRE)
+		]
+	},
+	{ id: 'X-SRC', hub: 'XAG', reach: 0, anchors: anchorsOf(SURINAME_CARDS) },
 	{
 		id: 'X-INP',
 		hub: 'XAG',

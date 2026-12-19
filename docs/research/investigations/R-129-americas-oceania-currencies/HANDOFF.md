@@ -144,3 +144,19 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
 - The Curaçao piece of eight and the Dominican peso (1844–1905): dates, and rates for the paper of the 1860s and 1890s.
 
 ## Review (filled in by Claude Code)
+
+**Integrated 2026-12-19,** all seven, as the user decided. Departures from the proposal:
+
+- **Code:** Prince Edward Island's pound is `X-PEC`, not `X-PIC`, at the user's suggestion: the rule for the colonies' pounds. The tables above keep the old code.
+- **New France's livre** doesn't end in 1717. The user asked that it end when it stopped being used. It is at par with France's livre in 1718–59, then six to the Spanish dollar from 1 January 1765, by the
+  ordinance of 14 September 1764 (Chalmers p. 178). McCullough (1983, p. 86) has livres "in some accounts into the 1840s", so it ends in 1840, the last year that surely covers. 1760–64 have no
+  value: the French paper was worthless or nearly so. It is tied to the Canadian pound at 24 livres, for reading only.
+- **Suriname before 1811** has values after all. The proposal left them out because Wolbers's "par for a time" and Kelly's 20% disagree. It had missed Wolbers p. 483: the Spanish dollar "formerly never" cost
+  more than 55 stuivers in cards. That gives 2.75 guilders to the dollar for 1761–91, at D since no year is given. In 1799 the same rate was fixed under British protection (p. 490), at C.
+  55 stuivers is 7 to 8% above the Dutch price of the dollar, between the two statements (derived).
+- **Texas** now joins the US dollar. Gouge prints the customs' values of exchequer bills: 60 cents at Galveston in late 1843, 75½ on average to July 1844, 89 from August 1844 to October 1845 (pp. 279–280). On
+  13 May 1846 the state took them for taxes beside US coin (p. 286): one to one, B. So the Texas dollar ends in 1846. The older notes were settled from 1848 at par, 50 cents or 25 cents (pp. 191–192).
+- **Nova Scotia's pound** starts in 1750, by Wikipedia; its values start in 1789, with the pound's rate to the dollar. McCullough (p. 89) confirms the par of £125, complete in 1837.
+- **Links for reading only:** New France to the Canadian pound, Suriname to the Dutch guilder and Texas to the US dollar, since each newer money is the older of the two.
+- **Where the values are:** all in `FX_PEGS`, one year at a time for Buenos Aires, so that nothing is filled in between; the years before the US dollar in `sources/ancient.ts`.
+- **Still open:** as "Not checked" above. The silver pesos of Peru, Central America and Colombia are [R-136](../../BACKLOG.md#r-136).

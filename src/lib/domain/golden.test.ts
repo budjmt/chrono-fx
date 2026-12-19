@@ -1605,6 +1605,59 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(rus, 1918) ?? null).toBeNull();
 	});
 
+	it('values the missing American currencies (R-129)', () => {
+		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
+		const none = (id: string, y: number) =>
+			expect(at(history.fx[id]!, y) ?? null, `${id} ${y}`).toBeNull();
+		const one = (from: string, y: number, to: string) => amount(run(1, from, y, to, y, 'cti'));
+		const tier = (id: string, y: number, t: string) =>
+			expect(run(100, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier: t });
+		const link = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to)!;
+
+		// Nova Scotia: the sovereign at 25 shillings, then at five dollars.
+		near(of('X-NSC', 1800) / of('GBP', 1800), 10 / 9, 1e-4);
+		near(of('X-NSC', 1850) / of('GBP', 1850), 1.25, 1e-4);
+		near(of('X-NSD', 1865) / of('GBP', 1865), 5, 1e-4);
+		expect(link('X-NSC', 'X-NSD')).toMatchObject({ ratio: 0.25, tier: 'A' });
+		expect(link('X-NSD', 'CAD')).toMatchObject({ ratio: 75 / 73, date: '1871-07-01' });
+		// Prince Edward Island: not Wikipedia's 4.866 dollars, which is the pound sterling.
+		near(of('X-PEC', 1850) / of('GBP', 1850), 1.5, 1e-4);
+		none('X-PEC', 1830);
+		near(1 / link('X-PEC', 'CAD').ratio, 3.24, 1e-6);
+
+		// New France: four livres of the country to three of France, then par, then six to the dollar.
+		near(one('X-CAL', 1700, 'X-XLT'), 0.75, 1e-3);
+		near(one('X-CAL', 1740, 'X-XLT'), 1, 1e-3);
+		near(1 / one('X-CAL', 1780, 'X-XSD'), 6, 1e-3);
+		near(of('X-CAL', 1830), 6, 1e-6);
+		expect(run(1, 'X-CAL', 1762, 'GBP', 1762, 'cti').ok).toBe(false);
+		// 24 to the Halifax pound, near the market rate of the Canadian pound.
+		near(one('X-CAP', 1830, 'X-CAL'), 24, 0.1);
+
+		// Buenos Aires: 500 paper pesos to the gold onza in 1840, 122.5 to the pound from 1867.
+		near(of('X-ARC', 1840) / of('GBP', 1840), 154.97, 1e-3);
+		near(of('X-ARC', 1870) / of('GBP', 1870), 122.5, 1e-4);
+		for (const y of [1832, 1842, 1848, 1855, 1863, 1878]) none('X-ARC', y);
+		expect(link('X-ARC', 'ARM')).toMatchObject({ ratio: 25, date: '1881-11-04' });
+
+		// Suriname: 55 stuivers to the Spanish dollar, then the cards' fall.
+		near(1 / one('X-SRC', 1780, 'X-XSD'), 2.75, 1e-3);
+		tier('X-SRC', 1799, 'C');
+		near(of('X-SRC', 1811) / of('GBP', 1811), 48, 1e-4);
+		near(of('X-SRC', 1826) / of('NLG', 1826), 3.1, 1e-4);
+		none('X-SRC', 1805);
+
+		// Texas: the notes' price in cents, then taken for taxes at par in the Union.
+		near(of('X-TXD', 1839), 1 / 0.375, 1e-4);
+		near(of('X-TXD', 1844), 1 / 0.755, 1e-4);
+		near(of('X-TXD', 1846), 1, 1e-6);
+		near(one('X-TXD', 1839, 'USD'), 0.375, 1e-4);
+		tier('X-TXD', 1842, 'D');
+		none('X-TXD', 1840);
+		expect(link('X-TXD', 'USD')).toMatchObject({ ratio: 1, informational: true });
+	});
+
 	it('values the missing Asian and African currencies (R-119)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
 		const usd = (id: string, y: number) => run(100, id, y, 'USD', y, 'cti');

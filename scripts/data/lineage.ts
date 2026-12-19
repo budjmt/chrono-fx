@@ -26,7 +26,10 @@ import {
 	LEMKIN_1944,
 	wiki,
 	type BookId,
-	type Citation
+	type Citation,
+	gouge1852,
+	mccullough1983,
+	wolbers1861
 } from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
@@ -910,13 +913,19 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 ];
 const OFFICIAL = (label: string, cite: Citation, page?: number, retrieved = '2026-12-10') => {
 	LINEAGE_CITES.push({ label, cite });
-	const src = cite.book ? BOOKS[cite.book as BookId] : DOCS[cite.doc!]!;
+	// A book read by hand (cite.ts, `read`) is in neither list: its own citation and address serve.
+	const byHand = !cite.book && !cite.doc;
+	const src = byHand
+		? { citation: cite.citation.replace(/, p\. \d+$/, ''), url: cite.url! }
+		: cite.book
+			? BOOKS[cite.book as BookId]
+			: DOCS[cite.doc!]!;
 	const url =
 		page && cite.book
 			? `${src.url}#page=${page + ((BOOKS[cite.book as BookId] as { offset?: number }).offset ?? 0)}`
 			: src.url;
 	// Each document is a source of its own, so that its listing links to it.
-	const id = `lineage-${cite.book ?? cite.doc}`;
+	const id = `lineage-${cite.book ?? cite.doc ?? src.url.split('/').at(-1)}`;
 	if (!LINEAGE_SOURCES.some((s) => s.id === id))
 		LINEAGE_SOURCES.push({
 			id,
@@ -926,7 +935,7 @@ const OFFICIAL = (label: string, cite: Citation, page?: number, retrieved = '202
 		});
 	return {
 		source: id,
-		citation: `${src.citation}${page ? `, p. ${page}` : ''}`,
+		citation: byHand ? cite.citation : `${src.citation}${page ? `, p. ${page}` : ''}`,
 		url,
 		ref: { type: 'webpage', title: src.citation, url, retrieved } satisfies Reference
 	};
@@ -4914,6 +4923,47 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Seychellois rupee', '2026-12-15'),
 		informational: true,
 		note: 'The Seychelles’ own notes date from the Paper Currency Ordinance of 1914: “In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10.” Before then the islands used Indian and Mauritian rupees. Each converts by its own value, not through this link.'
+	}),
+	// R-129
+	link('X-XSD', 'X-NSC', '1750', 4, 'C', {
+		...WIKI('Nova Scotian pound', '2026-12-19'),
+		informational: true,
+		note: 'The pound was a unit of account; the coins were mostly Spanish dollars, rated at five shillings: four dollars to the pound. Each converts by its own value, not through this link.'
+	}),
+	link('X-XLT', 'X-CAL', '1662', 0.75, 'B', {
+		...WIKI('New France livre', '2026-12-19'),
+		informational: true,
+		note: 'French coins were rated a third higher in Canada: “hereafter the silver écu shall be rated at four francs” (20 March 1662; Shortt 1925, p. 5), where France had it at three. The declaration of 5 July 1717 abolished the difference. Each converts by its own value, not through this link.'
+	}),
+	link('X-CAL', 'X-CAP', '1840', 24, 'B', {
+		...OFFICIALS(
+			'X-CAL → X-CAP',
+			mccullough1983(
+				86,
+				'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency; hence 24 livres was equal to £1 Halifax currency'
+			)
+		),
+		informational: true,
+		note: 'The livre had no day on which it ended. The ordinance of 14 September 1764 set it at a shilling of Quebec’s currency, six to the dollar, and some accounts were still kept in livres “into the 1840s” beside the Canadian pound. Each converts by its own value, not through this link.'
+	}),
+	link('X-SRC', 'NLG', '1827-01-01', 3.1, 'B', {
+		...OFFICIALS(
+			'X-SRC → NLG',
+			wolbers1861(626, 'drie honderd tien Surinaamsch tot honderd gulden Nederlandsch Courant-geld')
+		),
+		informational: true,
+		note: 'The Dutch guilder became the colony’s money on 1 January 1827, at 310 guilders of card money to 100. The Dutch guilder is much older, so each converts by its own value, not through this link.'
+	}),
+	link('X-TXD', 'USD', '1846-05-13', 1, 'B', {
+		...OFFICIALS(
+			'X-TXD → USD',
+			gouge1852(
+				286,
+				'All coins made current by the laws of the United States, and the exchequer bills of the Republic of Texas, declared to be receivable in payment of all taxes and revenues.'
+			)
+		),
+		informational: true,
+		note: 'Texas joined the United States at the end of 1845. On 13 May 1846 the new state took the Republic’s exchequer bills for taxes beside US coin, a dollar for a dollar. The older treasury notes were settled for less from 1848: the first printed ones at par, the engraved ones at 50 cents in the dollar and the “red backs” at 25 (Gouge, pp. 191–192). The US dollar is older, so each converts by its own value, not through this link.'
 	}),
 	link('X-UZQ', 'X-RUE', '1876', 5, 'C', {
 		...WIKI('Kokand tenga', '2026-12-19'),

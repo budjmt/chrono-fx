@@ -10,7 +10,19 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { book, daiIchi1909, doc, read, schroeder1905, wiki, type Citation } from './cite.js';
+import {
+	book,
+	daiIchi1909,
+	doc,
+	gouge1852,
+	mccullough1983,
+	novaScotia1864,
+	read,
+	schroeder1905,
+	wiki,
+	wolbers1861,
+	type Citation
+} from './cite.js';
 
 interface Successor {
 	to: string;
@@ -3396,6 +3408,229 @@ export const OLDER: OlderCurrency[] = [
 		),
 		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents.' },
 		successors: [{ to: 'CAD', date: '1949-04-01', ratio: 1, article: 'Newfoundland dollar' }]
+	},
+	// R-129: the Americas. Values in curation.ts (FX_PEGS); New France's livre and Suriname's first years also in
+	// sources/ancient.ts.
+	{
+		// The unit is older (about 1750); its legal ratings begin in 1787.
+		id: 'X-NSC',
+		name: 'Nova Scotian pound',
+		aliases: ['Halifax currency', 'pound currency', 'Nova Scotia', 'Canada'],
+		symbol: '£',
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1750, 1860],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki(
+			'Nova Scotian pound',
+			'was the currency of the British province of Nova Scotia from the 1750s until 1860'
+		),
+		lsd: 'It was subdivided into 20 shillings (sign: s or /–), each of 12 pence (sign: d).',
+		successors: [
+			{
+				to: 'X-NSD',
+				date: '1860',
+				ratio: 0.25,
+				tier: 'A',
+				article: 'Nova Scotian dollar',
+				official: {
+					cites: [
+						novaScotia1864(
+							320,
+							'The treasury notes for twenty shillings each shall hereafter be computed at the public departments at four dollars each.'
+						)
+					]
+				}
+			}
+		]
+	},
+	{
+		id: 'X-NSD',
+		name: 'Nova Scotian dollar',
+		aliases: ['Nova Scotia', 'Canada'],
+		symbol: '$',
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1860, 1871],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki(
+			'Nova Scotian dollar',
+			'The dollar was the currency of Nova Scotia between 1860 and 1871.'
+		),
+		units: {
+			units: [u(100, 'cent')],
+			quote: 'at a rate of 73 Canadian cents = 75 Nova Scotian cents'
+		},
+		successors: [
+			{
+				to: 'CAD',
+				date: '1871-07-01',
+				ratio: 75 / 73,
+				article: 'Nova Scotian dollar',
+				official: {
+					cites: [
+						book('chalmers-1893', 191, 'old debts were to be paid at the rate of 73'),
+						mccullough1983(
+							91,
+							'The difference was not eliminated until 1 July 1871 when the Nova Scotia dollar was abolished and the Canadian system was extended to Nova Scotia.'
+						)
+					]
+				}
+			}
+		]
+	},
+	{
+		// 1785 is the first rating; the island's treasury notes date from 1790.
+		id: 'X-PEC',
+		name: 'Prince Edward Island pound',
+		aliases: ['island currency', 'Prince Edward Island', 'Island of St. John', 'Canada'],
+		symbol: '£',
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1785, 1871],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki(
+			'Prince Edward Island pound',
+			'The pound was the currency of Prince Edward Island until 1871.'
+		),
+		lsd: 'It was divided into 20 shillings, each of 12 pence.',
+		successors: [
+			{
+				to: 'CAD',
+				date: '1871',
+				ratio: 1 / 3.24,
+				article: 'Prince Edward Island pound',
+				official: { cites: [book('chalmers-1893', 197, 'Pound currency')] },
+				note: 'The act of 1871 rated the island’s pound at 3 dollars 24 cents. The island’s dollar was equal to Canada’s, which it joined in 1873.'
+			}
+		]
+	},
+	{
+		// Money of the country, dearer than France's until 1717, at par to 1759, then a money of account
+		// at six livres to the Spanish dollar, "into the 1840s" (McCullough): 1840 is the last year given.
+		id: 'X-CAL',
+		name: 'New France livre',
+		aliases: [
+			'livre',
+			'monnaie du pays',
+			'money of the country',
+			'monnaie de carte',
+			'card money',
+			'livre ancien cours',
+			'New France',
+			'Nouvelle-France',
+			'Lower Canada',
+			'Quebec',
+			'Canada'
+		],
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1662, 1840],
+		economy: 'CA',
+		economyProxy: true,
+		cite: mccullough1983(
+			86,
+			'Dollars and cents and livres and sols also continued to be used in some accounts into the 1840s'
+		),
+		article: wiki(
+			'New France livre',
+			'The livre was the currency of New France, the French colony in modern-day Canada.'
+		),
+		units: {
+			units: [u(20, 'sol'), u(240, 'denier')],
+			quote: 'It was subdivided into 20 sols, each of 12 deniers.',
+			cite: wiki('New France livre', 'It was subdivided into 20 sols, each of 12 deniers.')
+		}
+	},
+	{
+		id: 'X-ARC',
+		name: 'Buenos Aires paper peso',
+		aliases: [
+			'peso moneda corriente',
+			'peso papel',
+			'peso corriente',
+			'Buenos Aires',
+			'Buenos Ayres',
+			'Argentina'
+		],
+		issuers: ['AR'],
+		region: 'americas',
+		years: [1826, 1881],
+		economy: 'AR',
+		economyProxy: true,
+		cite: wiki(
+			'Argentine peso moneda corriente',
+			'which circulated between 9 January 1826, and 4 November 1881'
+		),
+		units: { units: [u(8, 'real', 'reales')], quote: 'It was worth eight reales.' },
+		successors: [
+			{
+				to: 'ARM',
+				date: '1881-11-04',
+				ratio: 25,
+				tier: 'C',
+				article: 'Argentine peso moneda corriente'
+			}
+		]
+	},
+	{
+		id: 'X-SRC',
+		name: 'Suriname guilder (card money)',
+		aliases: [
+			'kaartengeld',
+			'card money',
+			'Surinaamsch courant',
+			'Surinam guilder',
+			'Dutch Guiana',
+			'Surinam',
+			'Suriname'
+		],
+		issuers: ['SR'],
+		region: 'americas',
+		years: [1761, 1826],
+		economy: 'SR',
+		cite: wolbers1861(
+			265,
+			'In de vergadering van het Hof van 19 Mei 1761 werd tot de eerste uitgifte van dit kaartengeld besloten'
+		),
+		units: {
+			units: [u(20, 'stuiver', 'stuivers')],
+			quote:
+				'een piaster werd gesteld op 55 stuivers, de wigtige Johannes houdende 8 engels op f 22',
+			cite: wolbers1861(
+				490,
+				'een piaster werd gesteld op 55 stuivers, de wigtige Johannes houdende 8 engels op f 22'
+			)
+		}
+	},
+	{
+		id: 'X-TXD',
+		name: 'Republic of Texas dollar',
+		aliases: [
+			'Texas dollar',
+			'Texan dollar',
+			'red backs',
+			'redback',
+			'star money',
+			'exchequer bills',
+			'Republic of Texas',
+			'Texas'
+		],
+		issuers: ['US'],
+		region: 'americas',
+		years: [1837, 1846],
+		economy: 'US',
+		economyProxy: true,
+		cite: gouge1852(229, 'The first issues of treasury notes were in November, 1837'),
+		article: wiki('Texas dollar', 'The Texas dollar was the currency of the Republic of Texas.'),
+		units: {
+			units: [u(100, 'cent')],
+			quote: 'they were worth thirty-seven and a-half cents in the dollar',
+			cite: gouge1852(229, 'they were worth thirty-seven and a-half cents in the dollar')
+		}
 	}
 ];
 

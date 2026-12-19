@@ -11,7 +11,7 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 import { SUBUNITS } from '../../src/lib/format/subunits.js';
-import { book, doc, factbook, read, wiki, type Citation } from './cite.js';
+import { book, doc, factbook, read, wiki, type Citation, novaScotia1864 } from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
@@ -756,6 +756,13 @@ export const FILED_UNDER: Record<string, string[]> = {
  * above and the catalog's aliases.
  */
 export const PLACES: Record<string, string[]> = {
+	'X-NSC': ['Nova Scotia', 'Halifax'], // R-129
+	'X-NSD': ['Nova Scotia', 'Halifax'],
+	'X-PEC': ['Prince Edward Island'],
+	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
+	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
+	'X-SRC': ['Surinam', 'Paramaribo', 'Dutch Guiana'],
+	'X-TXD': ['Texas'],
 	'X-VNQ': ['Annam', 'Tonkin', 'Cochinchina'], // R-124
 	'X-UZB': ['Bukhara', 'Бухар'],
 	'X-UZV': ['Khiva', 'Хив'],
@@ -3841,6 +3848,43 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-129
+	'X-NSC': {
+		file: 'NOVA SCOTIA, VICTORIA, 1856 -HALFPENNY TOKEN b - Flickr - woody1778a.jpg',
+		shape: 'coin',
+		alt: 'Halfpenny token of Nova Scotia, 1856'
+	},
+	'X-NSD': {
+		file: 'NOVA SCOTIA, VICTORIA, 1861 -ONE CENT a - Flickr - woody1778a.jpg',
+		shape: 'coin',
+		alt: '1 cent of Nova Scotia, 1861'
+	},
+	'X-PEC': {
+		file: '½ Penny Speed the Plough (52777823294).jpg',
+		shape: 'coin',
+		alt: 'Halfpenny token, “Success to the Fisheries” (reverse: “Speed the Plough”), Prince Edward Island'
+	},
+	'X-CAL': {
+		file: 'Monnaie de carte, Canada, 1714.jpg',
+		shape: 'note',
+		alt: 'Card money of 50 livres, Canada, 1714 (a later painted copy)'
+	},
+	'X-ARC': {
+		file: 'Cinco pesos moneda corriente.jpg',
+		shape: 'note',
+		alt: '5 pesos moneda corriente, Province of Buenos Aires, 1 January 1869'
+	},
+	'X-SRC': {
+		file: 'Dutch Guiana-Suriname-1 Guilder (1801) card money.jpg',
+		shape: 'note',
+		crop: { x: 0.508, y: 0, width: 0.492, height: 1 },
+		alt: 'Card money of 1 guilder, Suriname, 1801: the playing card’s face (National Numismatic Collection)'
+	},
+	'X-TXD': {
+		file: 'Republic of Texas 1839 five dollar bill.jpg',
+		shape: 'note',
+		alt: '5 dollar note of the Republic of Texas, 1839'
+	},
 	// R-124
 	'X-VNQ': {
 		file: 'Gia Long Thong Bao Hai Mat.jpg',
@@ -4980,6 +5024,14 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-129
+	'X-NSD': [
+		{
+			file: 'NOVA SCOTIA, VICTORIA, 1861 -ONE CENT b - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Queen Victoria on the 1 cent of Nova Scotia, 1861'
+		}
+	],
 	// R-124
 	'X-VNQ': [
 		{
@@ -10294,6 +10346,10 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-PEC': 'Prince Edward Island, which joined Canada in 1873',
+	'X-CAL': 'New France, then a British province, not today’s Canada', // R-129
+	'X-SRC': 'the Dutch colony, not independent Suriname',
+	'X-TXD': 'the Republic of Texas, not the United States',
 	'X-VNQ': 'the Nguyễn empire, not the Socialist Republic', // R-124
 	'X-UZB': 'the Emirate of Bukhara, not Uzbekistan',
 	'X-UZV': 'the Khanate of Khiva, not Uzbekistan',
@@ -10313,8 +10369,12 @@ export const NO_FLAG: Record<string, string> = {
  * Pictures in a currency's Wikipedia infobox that are left out (spec D15): photographs taken from a
  * dealer's or collector's site.
  * - Phoenix coin.jpg: the Greek phoenix (X-GRP), a Classical Numismatic Group photograph.
+ * - Cinco pesos moneda corriente.jpg: X-ARC's own curated picture, a note, which its infobox lists as a coin.
  */
-export const EXCLUDED_INFOBOX_FILES = new Set(['Phoenix coin.jpg']);
+export const EXCLUDED_INFOBOX_FILES = new Set([
+	'Phoenix coin.jpg',
+	'Cinco pesos moneda corriente.jpg'
+]);
 
 /**
  * The Commons file of a current flag (flag-icons code) where Wikidata doesn't give a usable one,
@@ -10454,6 +10514,16 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-129
+	'X-ARC': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Memoria del Departamento de Escuelas de la Provincia de Buenos Aires, 1873 (Buenos Aires, 1874), decree of 30 October 1873',
+			'https://archive.org/details/memoriadeldepar00provgoog/page/n292',
+			'contribuyendo con 150,000 $ m|c. para la obra de la Casa Municipal'
+		)
+	},
 	// R-120
 	'X-PLD': {
 		position: 'after',
@@ -12144,6 +12214,35 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-129
+	'X-NSC': {
+		symbol: '£',
+		cite: read(
+			'The Revised Statutes of Nova Scotia, second series (Halifax, 1859), the tariff',
+			'https://archive.org/details/cu31924016981395',
+			'For every £100 of the value'
+		)
+	},
+	'X-NSD': {
+		symbol: '$',
+		cite: novaScotia1864(20, 'Apples, fresh or dried, per barrel, … $1 00')
+	},
+	'X-PEC': {
+		symbol: '£',
+		cite: read(
+			'The Acts of the General Assembly of Prince Edward Island (1868), 31 Vict. c. 2, § 6, p. 26',
+			'https://archive.org/details/actsgeneralasse07islagoog',
+			'For writing and posting notices, £0 2 6'
+		)
+	},
+	'X-ARC': {
+		symbol: '$ m/c',
+		cite: read(
+			'Memoria del Departamento de Escuelas de la Provincia de Buenos Aires, 1873 (Buenos Aires, 1874), decree of 30 October 1873',
+			'https://archive.org/details/memoriadeldepar00provgoog/page/n292',
+			'contribuyendo con 150,000 $ m|c. para la obra de la Casa Municipal'
+		)
+	},
 	// R-119
 	'X-INO': {
 		symbol: 'O.S. Rs.',

@@ -1571,6 +1571,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/moneyexchangeine0000mccu'
 		}
 	},
+	'shortt-1925': {
+		id: 'shortt-1925',
+		name: 'Shortt, Documents relating to Canadian Currency during the French Period (1925): the livre of New France',
+		url: 'https://archive.org/details/trent_0199900041989_1',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Shortt, A.',
+			date: '1925',
+			title:
+				'Documents relating to Canadian Currency, Exchange and Finance during the French Period',
+			detail: 'vol. 1, pp. 5, 399',
+			publisher: 'F. A. Acland, Ottawa',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/trent_0199900041989_1'
+		}
+	},
 	'deyell-1990': {
 		id: 'deyell-1990',
 		name: 'Deyell, Living Without Silver (1990): the silver of early medieval North India’s coins',

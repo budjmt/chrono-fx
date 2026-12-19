@@ -18,7 +18,13 @@ import {
 	sapequesPress,
 	schroeder1905,
 	wiki,
-	type Citation
+	type Citation,
+	casarino1922,
+	gouge1852,
+	mccullough1983,
+	mulhall1869,
+	shortt1925,
+	wolbers1861
 } from '../cite.js';
 
 interface Excerpt {
@@ -5311,6 +5317,142 @@ export const HISTORIES: History[] = [
 				doc(
 					'schuyler-turkistan-1',
 					'the government by the autumn of 1874 had accumulated 3,750,000 tengas for the purpose of recoining at the value of 750,000 rubles'
+				)
+			)
+		]
+	},
+	// R-129
+	{
+		id: 'X-NSC',
+		excerpts: [
+			en(
+				wiki(
+					'Nova Scotian pound',
+					"The Halifax rating of five shillings represented a sixpence increase in the valuation as compared to a dollar's value in sterling, thus creating an exchange rate of 9:10 between sterling and Nova Scotia currency (or £100 sterling = £111.11 Nova Scotian). This valuation was gradually replaced in the mid-1830s by a 100:125 exchange rate, which stood until the Nova Scotian dollar replaced it in 1860 at a rate of $4 = £1 (or $1 = 5/–)."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NSD',
+		excerpts: [
+			en(
+				wiki(
+					'Nova Scotian dollar',
+					'Consequently the Nova Scotian dollar was worth less than the New Brunswick and Canadian dollars, which were each worth 4s 1.3d sterling. The Nova Scotian dollar was replaced by the Canadian dollar in 1871 at a rate of 73 Canadian cents = 75 Nova Scotian cents, thus reconciling the difference between the two currencies.'
+				)
+			),
+			en(
+				wiki(
+					'Nova Scotian dollar',
+					'A half-cent coin was required because British six-pence coins in circulation were valued at 12½ Nova Scotian cents.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PEC',
+		excerpts: [
+			en(
+				wiki(
+					'Prince Edward Island pound',
+					'In 1790, the Island of St. Jean (as Prince Edward Island was then known) issued Treasury notes in denominations of 1/–, 1/6, 2/6, 5/–, 10/–, 20/– and 40/–.'
+				)
+			),
+			en(
+				read(
+					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, p. 195',
+					'https://archive.org/details/historyofcurrenc00chaluoft',
+					'The money of account was depreciated by the excessive issue of irredeemable Treasury notes, 5 l., 2 l., 1 l., 10 s., and 5 s. each.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CAL',
+		excerpts: [
+			en(
+				wiki(
+					'New France livre',
+					'In order to encourage coins into the colony, those circulating in New France were valued at a premium, creating a monnoye de pays (French monnaie de pays in Modern French) worth less than the French currency (monnoye de France, monnaie de France in Modern French).'
+				)
+			),
+			en(
+				shortt1925(
+					399,
+					'a card of four livres, money of the country, shall circulate for only two livres, of the same money, and shall be worth only one livre ten sols, money of France'
+				)
+			),
+			en(
+				read(
+					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, p. 178, the ordinance of 14 September 1764',
+					'https://archive.org/details/historyofcurrenc00chaluoft',
+					'in all agreements prior to, or since the Conquest, which have been made in livres according to the method of computation in use, the livre shall be estimated equal to one shilling of the currency hereby established, the dollar to be equal to six livres, or 6 s.'
+				)
+			),
+			en(
+				mccullough1983(
+					86,
+					'Dollars and cents and livres and sols also continued to be used in some accounts into the 1840s'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ARC',
+		excerpts: [
+			en(
+				mulhall1869(
+					71,
+					'The emissions of 1837-39 amounted to 24,000,000, and in November of the latter year the currency stood at $300'
+				)
+			),
+			es(casarino1922(78, 'Las oscilaciones del cambio eran notables y escapaban a todo cálculo.')),
+			en(
+				wiki(
+					'Argentine peso moneda corriente',
+					'There was an exception: the period from January 3, 1867, to May 17, 1876, in which it was convertible at the rate of $m/c 25 = $F 1 at the Exchange Office of the Banco de la Provincia de Buenos Aires.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SRC',
+		excerpts: [
+			nl(
+				wolbers1861(
+					265,
+					'In de vergadering van het Hof van 19 Mei 1761 werd tot de eerste uitgifte van dit kaartengeld besloten'
+				)
+			),
+			nl(
+				wolbers1861(
+					483,
+					'Deze massa van papieren geld was veel te groot voor de kolonie; als een eerste gevolg hiervan had zij het weinige goud en zilver geld, dat in circulatie was, doen verdwijnen'
+				)
+			),
+			nl(wolbers1861(625, 'in 1821 werd de verhouding als: 182 Surinaamsch tot 100 Holl. Courant'))
+		]
+	},
+	{
+		id: 'X-TXD',
+		excerpts: [
+			en(
+				wiki(
+					'Texas dollar',
+					'The republic accepted the standard gold and silver coins of the United States, but never minted its own coins.'
+				)
+			),
+			en(
+				gouge1852(
+					229,
+					'When first issued, in the spring of 1839, they were worth thirty-seven and a-half cents in the dollar, but in 1841 they were worth no more than twelve to fifteen cents. In the winter of 1841–42, they fell to ten cents, to five cents, to four, to three, to two cents in the dollar. Finally, they became worth nothing in many parts of Texas.'
+				)
+			),
+			en(
+				gouge1852(
+					286,
+					'All coins made current by the laws of the United States, and the exchequer bills of the Republic of Texas, declared to be receivable in payment of all taxes and revenues.'
 				)
 			)
 		]

@@ -167,15 +167,16 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | done       | Claude Code | R-100, R-116                                 |
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | done       | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
-| [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | handed-off | Claude Code | R-024                                        |
+| [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | done       | Claude Code | R-024                                        |
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | handed-off | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | open       |             | R-131                                        |
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
+| [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | open       |             | R-129                                        |
 
-Next free ID: **R-136**.
+Next free ID: **R-137**.
 
 ---
 
@@ -5130,6 +5131,9 @@ P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Clai
 user decides so: Nova Scotia's dollar and pound, Buenos Aires's paper peso, Prince Edward Island's pound, New France's livre to 1717, Suriname's
 card-money guilder and the Republic of Texas's dollar. The silver pesos of Peru, Central America and Colombia need more work. Nothing usable was found for Samoa, Tahiti or French Guiana.
 
+**Integrated 2026-12-19 by Claude Code** (commit `R-129: …`), all seven, as the user decided: Nova Scotia's pound (`X-NSC`) and dollar (`X-NSD`), Prince Edward Island's pound (`X-PEC`), New France's livre
+(`X-CAL`, to 1840), Buenos Aires's paper peso (`X-ARC`), Suriname's card money (`X-SRC`, from 1761) and the Republic of Texas's dollar (`X-TXD`, joined to the US dollar in 1846). The pesos go on as [R-136](#r-136).
+
 R-119 and R-120 covered Asia, Africa and Europe. A search of the catalogue's names and aliases on 2026-12-19 found
 none of these. Their details are leads, all unverified: New France's card money and livre; the Republic of Texas's
 dollar; the Central American Republic's real; Gran Colombia's and New Granada's money; Buenos Aires's paper peso; the
@@ -5234,3 +5238,18 @@ P1 · Suited to: Claude Code · Origin: [R-115](#r-115) (2026-12-19), where Nica
 
 **Researched 2026-12-19 by Claude Code; blocked on the user's decision** ([report](investigations/R-135-clio-prices-1948-2005/REPORT.md)). Most of about 45 economies agree. Wrong: Bolivia 1960 (prices before it 2.7 times too low),
 Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuela 1946–51 and 1964, Nigeria 1958–59 and Ghana 1962–63. Mauritius 1946–57 can be joined to its later prices.
+
+<a id="r-136"></a>
+
+### R-136 · The silver pesos of Peru, Central America and Colombia
+
+P3 · Suited to: Claude Code, Deep Research · Origin: [R-129](#r-129) (2026-12-19), by the user's decision
+
+The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and
+Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([report, "Gaps"](investigations/R-129-americas-oceania-currencies/REPORT.md#gaps-not-proposed)).
+
+- **Question:** what was each peso's legal weight and fineness, in which years, and what did it become, at what ratio?
+- **Leads:** 10 reales of the peso to Peru's sol in 1863 (unverified); Central America's states after about 1838; more than one coin called a peso in Colombia between 1819 and 1839 (17.17, 24.59 and 15.69 g, derived).
+- **Also:** the Curaçao piece of eight and the Dominican peso (1844–1905), which lack dates or rates.
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding any is the user's decision.

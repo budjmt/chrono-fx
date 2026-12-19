@@ -148,6 +148,7 @@ import { ONS_FROM, onsCpi } from './sources/ons.js';
 import {
 	ancientSeries,
 	barleyRatios,
+	NEW_FRANCE,
 	SAINT_DOMINGUE,
 	scotsPerSterling,
 	wageRatios,
@@ -396,8 +397,20 @@ const periods = new Map<string, Period[]>();
 		}
 	// Money of a part of today's country, beside the country's own: Newfoundland's dollar, the Azores'
 	// real, Hyderabad's rupee (India), Zanzibar's ryal and rupee (Tanzania) and Vietnam's strings of
-	// cash, beside the piastre.
-	const local = new Set(['X-NFD', 'X-PTI', 'X-INO', 'X-TZS', 'X-TZZ', 'X-VNQ']);
+	// cash, beside the piastre; the other colonies of British North America, and Texas.
+	const local = new Set([
+		'X-NFD',
+		'X-PTI',
+		'X-INO',
+		'X-TZS',
+		'X-TZZ',
+		'X-VNQ',
+		'X-NSC',
+		'X-NSD',
+		'X-PEC',
+		'X-CAL',
+		'X-TXD'
+	]);
 	for (const c of PRE_ISO)
 		for (const area of local.has(c.id) ? [] : c.issuers)
 			periods.set(area, [
@@ -2105,8 +2118,11 @@ async function main() {
 			market[p.id] = { start: anchors[0]!.year, values: [], segments: [], anchors, hub: 'GBP' };
 	}
 	// Currencies pegged to one with a market rate take the same rate times the peg, so the two stay at
-	// their par under every method (the livre of Saint-Domingue to the livre tournois, R-024).
-	for (const [id, base, rows] of [['X-HTL', 'X-XLT', SAINT_DOMINGUE]] as const) {
+	// their par under every method (the livres of Saint-Domingue and New France to the livre tournois, R-024, R-129).
+	for (const [id, base, rows] of [
+		['X-HTL', 'X-XLT', SAINT_DOMINGUE],
+		['X-CAL', 'X-XLT', NEW_FRANCE]
+	] as const) {
 		const b = market[base];
 		if (!b) continue;
 		const anchors: SeriesAnchor[] = [];

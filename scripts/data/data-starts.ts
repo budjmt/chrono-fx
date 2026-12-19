@@ -7,6 +7,8 @@
  * entry itself, with its quotation, and take the currency off this list (R-091).
  */
 export const DATA_STARTS: ReadonlySet<string> = new Set([
+	// The first rating known; the pound of account is probably older (R-129).
+	'X-PEC', // Prince Edward Island pound
 	// Malanima's Italian series begin in 1252; the lira of 240 pence was reckoned long before.
 	'X-ITM', // Milanese lira
 	'X-ITP', // Pisan lira

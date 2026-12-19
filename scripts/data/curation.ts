@@ -7,21 +7,28 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import {
+	BOOKS,
 	becker1968,
 	book,
-	BOOKS,
+	casarino1922,
 	citeText,
 	daiIchi1909,
 	doc,
 	factbook,
+	gouge1852,
 	lemkin,
 	logofet1911,
 	masalsky1913,
+	mccullough1983,
+	mulhall1869,
+	novaScotia1864,
+	pillado1901,
 	read,
 	sapequesPress,
 	schroeder1905,
+	type Citation,
 	wiki,
-	type Citation
+	wolbers1861
 } from './cite.js';
 import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
@@ -1078,6 +1085,9 @@ const GUADELOUPE_PREMIUM: {
 	}
 ];
 
+/** The gold onza in pounds sterling (R-129): 27 g at 875 thousandths against the sovereign's 7.32238 g fine. */
+const ONZA = (27 * 0.875) / 7.32238;
+
 /**
  * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
  * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
@@ -1091,6 +1101,341 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-129 (2026-12-19): the Americas. Buenos Aires's paper is valued from the gold onza, 27 g at 875 thousandths
+	// (Casarino, p. 107), which is 3.22638 sovereigns of 7.32238 g fine. Years between quotations get none: it moved too much.
+	{
+		id: 'X-NSC',
+		to: 'GBP',
+		ratio: 240 / 216,
+		years: [1789, 1833],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The Halifax rating, 5 shillings to the Spanish dollar of 4s 6d sterling: 1.111 to the pound sterling. A par of account, not a market rate.',
+		cite: book('chalmers-1893', 188, 'the Halifax rating of 5')
+	},
+	{
+		id: 'X-NSC',
+		to: 'GBP',
+		ratio: 1.25,
+		years: [1834, 1859],
+		tier: 'B',
+		note: 'Derived from a fixed rate. £125 of Nova Scotia’s currency to £100 sterling: the sovereign was rated at 25 shillings by the act of 1836. The change came in by steps from 1834 and was complete in 1837.',
+		cite: mccullough1983(
+			89,
+			'The change was apparently complete in 1837 and from that date until Nova Scotia adopted decimal currency in 1860 the par was £125'
+		)
+	},
+	{
+		id: 'X-NSD',
+		to: 'GBP',
+		ratio: 5,
+		years: [1860, 1870],
+		tier: 'A',
+		note: 'Derived from a fixed rate. The colony’s law made the sovereign five dollars.',
+		cite: novaScotia1864(
+			320,
+			'a sovereign, being of full weight at the rate of one pound sterling or five dollars'
+		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 240 / 216,
+		years: [1789, 1824],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Five shillings to the Spanish dollar of 4s 6d sterling: 1.111 to the pound sterling. A par of account, not a market rate.',
+		cite: book('chalmers-1893', 195, 'lawful money of this island')
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.5,
+		years: [1839, 1848],
+		tier: 'C',
+		note: 'Derived from a fixed rate. After the treasury notes of 1825 on had lost value, 20 British shillings passed for 30 shillings of the island’s currency. When it fell between 1825 and 1838 isn’t known, so those years have no rate.',
+		cite: book('chalmers-1893', 195, '30 s. island currency')
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.5,
+		years: [1849, 1870],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The act of 1849 rated the sovereign at 30 shillings.',
+		cite: mccullough1983(84, 'in 1848 Prince Edward Island adopted a par of £150 currency')
+	},
+	{
+		id: 'X-CAL',
+		to: 'USD',
+		ratio: 6,
+		years: [1792, 1840],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Livres went on as a money of account in Lower Canada, at six to the Spanish dollar, to which the US dollar was equal.',
+		cite: mccullough1983(
+			86,
+			'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency; hence 24 livres was equal to £1 Halifax currency'
+		)
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 18 / ONZA,
+		years: [1826, 1826],
+		tier: 'C',
+		note: '18 paper pesos to the gold onza in February; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: mulhall1869(
+			71,
+			'the exchange being quoted in February of that year at $18 to the doubloon'
+		)
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 108 / ONZA,
+		years: [1829, 1829],
+		tier: 'C',
+		note: '108 paper pesos to the gold onza in October. In August it was about 78 (Pillado), so one figure for the year is rough; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: mulhall1869(71, 'In October 1829 the rate was 108 to the doubloon')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 118 / ONZA,
+		years: [1836, 1836],
+		tier: 'C',
+		note: '118 paper pesos to the gold onza, the year’s average; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en el año 1836 la onza de oro valía, término medio, 118 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 130 / ONZA,
+		years: [1837, 1837],
+		tier: 'C',
+		note: '130 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1837 valía 130 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 180 / ONZA,
+		years: [1838, 1838],
+		tier: 'C',
+		note: '180 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1838 valía 180 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 300 / ONZA,
+		years: [1839, 1839],
+		tier: 'C',
+		note: '300 paper pesos to the gold onza in November. In April it was about 226 (Pillado), so one figure for the year is rough; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: mulhall1869(71, 'in November of the latter year the currency stood at $300')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 500 / ONZA,
+		years: [1840, 1840],
+		tier: 'C',
+		note: '500 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1840 valía 500 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 200 / ONZA,
+		years: [1844, 1844],
+		tier: 'C',
+		note: '200 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1844 valía 200 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 300 / ONZA,
+		years: [1851, 1851],
+		tier: 'C',
+		note: '300 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1851 valía 300 pesos')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 279.5 / ONZA,
+		years: [1852, 1852],
+		tier: 'C',
+		note: 'From 273 to 286 paper pesos to the gold onza: the middle is used; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: casarino1922(78, 'en 1852 osciló desde 273 hasta 286')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 320 / ONZA,
+		years: [1859, 1859],
+		tier: 'C',
+		note: '2,000 paper pesos to 100 silver pesos on 31 December, so 320 to the gold onza of 16; the onza held the gold of 3.2264 sovereigns (derived).',
+		cite: pillado1901(33, 'la cotización del billete 2000 %')
+	},
+	{
+		id: 'X-ARC',
+		to: 'GBP',
+		ratio: 122.5,
+		years: [1867, 1875],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From 1867 until May 1876 the province’s bank changed 25 paper pesos for a gold peso, and the sovereign was 4.90 gold pesos.',
+		cite: mulhall1869(156, 'the sovereign being taken for $4 90c. silver, or for $122½ paper')
+	},
+	{
+		id: 'X-SRC',
+		to: 'USD',
+		ratio: 2.75,
+		years: [1799, 1799],
+		tier: 'C',
+		note: 'The rate fixed when Britain took the colony under its protection: 55 stuivers, 2.75 guilders, to the Spanish dollar, to which the US dollar was equal. Coin had already been fetching 30% more than the cards.',
+		cite: wolbers1861(490, 'een piaster werd gesteld op 55 stuivers')
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio: 48,
+		years: [1811, 1811],
+		tier: 'C',
+		note: '48 guilders of card money to the pound sterling. Wolbers also gives 45 for the same time, and a quick recovery to 25.',
+		cite: wolbers1861(
+			625,
+			'dat ƒ48 kaartengeld gelijk stond met een pond sterling of ƒ12 dus als 4 tot 1'
+		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 1.25,
+		years: [1816, 1816],
+		tier: 'C',
+		note: 'A premium of 25% on Dutch money when the colony went back to the Netherlands (1816).',
+		cite: wolbers1861(
+			625,
+			'de agio op het kaartengeld slechts 25 procent bedroeg, dus 1¼ Surinaamsch tot 1 Hollandsch Courant'
+		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 1.82,
+		years: [1821, 1821],
+		tier: 'C',
+		note: '182 guilders of Suriname to 100 Dutch guilders.',
+		cite: wolbers1861(625, 'in 1821 werd de verhouding als: 182 Surinaamsch tot 100 Holl. Courant')
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 3.1,
+		years: [1826, 1826],
+		tier: 'B',
+		note: '310 guilders of Suriname to 100 Dutch guilders, the rate at which the cards were exchanged from 1 January 1827. In 1826 it also touched 327.',
+		cite: wolbers1861(
+			626,
+			'drie honderd tien Surinaamsch tot honderd gulden Nederlandsch Courant-geld'
+		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1,
+		years: [1837, 1837],
+		tier: 'C',
+		note: 'The Republic’s first treasury notes stood at or near par with coin for some months.',
+		cite: gouge1852(
+			229,
+			'these notes were kept at par with specie, or nearly at par, for several months'
+		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1 / 0.8,
+		years: [1838, 1838],
+		tier: 'C',
+		note: 'The treasury notes stood at 80 cents in the dollar in November.',
+		cite: gouge1852(118, 'in November, 1838, the notes were at eighty cents in the dollar')
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1 / 0.375,
+		years: [1839, 1839],
+		tier: 'C',
+		note: 'The new notes, the “red backs”, were worth 37½ cents in the dollar in the spring.',
+		cite: gouge1852(
+			229,
+			'When first issued, in the spring of 1839, they were worth thirty-seven and a-half cents in the dollar'
+		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1 / 0.135,
+		years: [1841, 1841],
+		tier: 'C',
+		note: 'The “red backs” were worth 12 to 15 cents in the dollar: the middle is used. That winter they fell to 2.',
+		cite: gouge1852(229, 'in 1841 they were worth no more than twelve to fifteen cents')
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1 / 0.3,
+		years: [1842, 1842],
+		tier: 'D',
+		note: 'Exchequer bills, which replaced the “red backs”, were worth 30 cents in the dollar for much of the year.',
+		cite: gouge1852(
+			119,
+			'never above fifty cents, and for a great part of the year was worth but thirty cents in the dollar'
+		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1 / 0.6,
+		years: [1843, 1843],
+		tier: 'C',
+		note: 'Exchequer bills at Galveston stood at 60 cents in the dollar in the quarter to 31 October. Elsewhere they stood at 60 to 100.',
+		cite: gouge1852(279, 'RATES OF VALUE OF EXCHEQUER BILLS, JULY 31, 1843, TO JULY 31, 1844')
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 10 / (1 + 0.8 + 1 + 0.8 + 0.7 + 0.6 + 0.5 + 0.6 + 0.75 + 0.8),
+		years: [1844, 1844],
+		tier: 'C',
+		note: 'Exchequer bills at Galveston: the mean of the ten values given for the three quarters to 31 July, from 50 to 100 cents in the dollar.',
+		cite: gouge1852(279, 'RATES OF VALUE OF EXCHEQUER BILLS, JULY 31, 1843, TO JULY 31, 1844')
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 6 / (0.8 + 0.9 + 0.8 + 0.9 + 0.95 + 1),
+		years: [1845, 1845],
+		tier: 'C',
+		note: 'Exchequer bills at Galveston: the mean of the six values given for August 1844 to October 1845, from 80 to 100 cents in the dollar.',
+		cite: gouge1852(
+			280,
+			'From August 1, 1844, to October 31, 1845 (fifteen months), the value of exchequer bills was as follows'
+		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 1,
+		years: [1846, 1846],
+		tier: 'B',
+		note: 'On 13 May 1846 the new state made exchequer bills receivable for all taxes, beside the coins of the United States: a dollar for a dollar.',
+		cite: gouge1852(
+			286,
+			'All coins made current by the laws of the United States, and the exchequer bills of the Republic of Texas, declared to be receivable in payment of all taxes and revenues.'
+		)
+	},
 	// R-124: Vietnam's quan of 600 zinc cash, and the tengas of Bukhara, Khiva and Kokand.
 	{
 		id: 'X-VNQ',

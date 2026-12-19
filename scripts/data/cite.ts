@@ -5963,6 +5963,59 @@ export const LEMKIN_1944 = {
 export const lemkin = (page: number, quote: string | string[]): Citation =>
 	read(`${LEMKIN_1944.citation}, p. ${page}`, LEMKIN_1944.url, quote);
 
+/**
+ * Books and laws read from their page images for the missing American currencies (R-129): their text
+ * layers are poor, so the quotes aren't checked again when the data is built.
+ */
+export const novaScotia1864 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`The Revised Statutes of Nova Scotia, third series (Halifax, 1864), p. ${page}`,
+		archive('cu31924016981379'),
+		quote
+	);
+export const mccullough1983 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`McCullough, A. B. (1983). Currency Conversion in British North America, 1760–1900. Archivaria 16, p. ${page}`,
+		'https://archivaria.ca/index.php/archivaria/article/view/12649',
+		quote
+	);
+export const shortt1925 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Shortt, A. (1925). Documents relating to Canadian Currency, Exchange and Finance during the French Period, vol. 1. Ottawa, p. ${page}`,
+		archive('trent_0199900041989_1'),
+		quote
+	);
+export const wolbers1861 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Wolbers, J. (1861). Geschiedenis van Suriname. Amsterdam: H. de Hoogh, p. ${page}`,
+		archive('bub_gb_9VdVAAAAcAAJ'),
+		quote
+	);
+export const gouge1852 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Gouge, W. M. (1852). The Fiscal History of Texas. Philadelphia: Lippincott, Grambo, p. ${page}`,
+		archive('fiscalhisttexas00gougrich'),
+		quote
+	);
+export const casarino1922 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Casarino, N. (1922). El Banco de la Provincia de Buenos Aires en su primer centenario. Buenos Aires, p. ${page}`,
+		archive('elbancodelaprovi00casauoft'),
+		quote
+	);
+export const mulhall1869 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Mulhall, M. G. and E. T. (1869). Handbook of the River Plate. Buenos Aires: Standard, second series of pages, p. ${page}`,
+		archive('handbookofriverp00mulhrich'),
+		quote
+	);
+export const pillado1901 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Pillado, J. El papel moneda argentino. Buenos Aires, p. ${page}`,
+		archive('el-papel-moneda-argentino-1810-1900-jorge-pillado'),
+		quote
+	);
+
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
 const archive = (id: string) => `https://archive.org/details/${id}`;
 /**
