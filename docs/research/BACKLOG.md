@@ -168,7 +168,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | claimed    | Claude Code | R-024                                        |
-| [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | claimed    | Claude Code | R-043                                        |
+| [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | handed-off | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | open       |             | R-131                                        |
 
@@ -5122,7 +5122,13 @@ Dutch West Indies' guilders before the Antillean one; German Samoa's mark; Tahit
 
 ### R-130 · Currencies still missing: before 1800
 
-P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19
+
+**Handed off 2026-12-19 by Claude Code** ([report](investigations/R-130-before-1800-currencies/REPORT.md), [handoff](investigations/R-130-before-1800-currencies/HANDOFF.md)).
+Eight currencies are drafted in full, ranked: Yuan paper money, the Reichsthaler, the Lübeck mark, the lion dollar,
+the Prague groschen, the Prussian mark, the Almoravid dinar and the Vijayanagara pagoda. The Conventionsthaler is
+already covered by `X-ATT` and `X-AHG`. Aegina, Corinth and Tyre wait for a published fineness. Which to add is the
+user's decision.
 
 The catalogue's older money follows a few chains (Rome, Byzantium, the caliphates, England, France, Italy, Spain). A
 search of its names and aliases on 2026-12-19 found none of these. Their details are leads, all unverified: the Prague

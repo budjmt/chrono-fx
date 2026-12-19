@@ -1,0 +1,77 @@
+code,from,to,value,unit,tier,source,how
+X-CNZ,1260,1278,18.650,g silver per guan of Zhongtong notes,C,von Glahn 1996 p. 61; Peng 1994 p. 523,2 guan to the liang; 37.3 / 2
+X-CNZ,1279,1286,7.460,g silver per guan of Zhongtong notes,D,Peng 1994 p. 523,5 guan to the liang; 37.3 / 5
+X-CNZ,1287,1302,3.730,g silver per guan of Zhongtong notes,C,von Glahn 1996 p. 63; Peng 1994 p. 480,10 guan to the liang; 37.3 / 10
+X-CNZ,1309,1311,1.492,g silver per guan of Zhongtong notes,D,von Glahn 1996 p. 66; Peng 1994 p. 523,25 guan to the liang; 37.3 / 25
+X-CNZ,1312,1312,1.865,g silver per guan of Zhongtong notes,D,Peng 1994 p. 523,20 guan to the liang; 37.3 / 20
+X-CNZ,1330,1330,1.243,g silver per guan of Zhongtong notes,D,Peng 1994 p. 523,30 guan to the liang; 37.3 / 30
+X-CNZ,1346,1346,1.243,g silver per guan of Zhongtong notes,D,Peng 1994 p. 523,30 guan to the liang; 37.3 / 30
+X-DEI,1566,1621,25.984,g silver,B,Shaw 1895 p. 367,"8 to the mark, 14 loth 4 grän fine"
+X-DEI,1622,1750,25.746,g silver,C,Shaw 1895 p. 386,"9 thalers 2 groschen to the fine mark, 24 groschen a thaler"
+X-DEL,1226,1226,110.050,g silver,D,Shaw 1895 p. 384,2-2-0 (m-s-d) to the mark of fine silver
+X-DEL,1255,1255,90.343,g silver,D,Shaw 1895 p. 384,2-9-5 (m-s-d) to the mark of fine silver
+X-DEL,1293,1293,89.801,g silver,D,Shaw 1895 p. 384,2-9-8 (m-s-d) to the mark of fine silver
+X-DEL,1305,1305,78.911,g silver,D,Shaw 1895 p. 384,2-15-5 (m-s-d) to the mark of fine silver
+X-DEL,1325,1325,76.753,g silver,D,Shaw 1895 p. 384,3-0-9 (m-s-d) to the mark of fine silver
+X-DEL,1350,1350,64.563,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1379,1379,53.821,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1384,1384,53.216,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1392,1392,49.239,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1398,1398,47.262,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1403,1403,45.681,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1406,1406,42.959,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1410,1410,42.100,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1411,1411,40.481,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1423,1423,33.413,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1424,1424,31.324,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1432,1432,25.423,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1433,1433,24.620,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1439,1439,23.866,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1441,1441,24.112,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1461,1461,20.048,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1467,1467,22.523,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1469,1469,20.338,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1496,1496,21.246,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1501,1501,19.067,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1506,1506,18.272,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1512,1512,16.305,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1515,1515,17.663,g silver,C,"LSE, The Mark of Luebeck",quoted
+X-DEL,1539,1562,13.411,g silver,D,"LSE (0.5161 taler a mark, 1539-1562); Shaw 1895 p. 367",31 schillings to the thaler of 25.984 g
+X-DEL,1725,1875,6.878,g silver,C,"Shaw 1895 pp. 385, 387",34 marks to the mark of fine silver
+X-NLL,1575,1605,20.760,g silver,C,JMP 49 (1962) p. 42; JMP 89 (2002) p. 55,27.68 g at 0.750
+X-NLL,1606,1713,20.571,g silver,B,Shaw 1895 pp. 356-357,428.0 azen fine
+X-CZG,1300,1305,3.660,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1311,1327,3.390,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1328,1340,3.230,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1341,1345,3.080,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1346,1360,2.950,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1361,1377,3.290,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1380,1383,2.130,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1384,1407,1.760,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1408,1419,1.600,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1471,1484,1.680,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-CZG,1485,1526,1.260,g silver,D,Commons chart after Żabiński 1981 p. 43,read off the chart
+X-PLT,1374,1374,86.074,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1380,1380,74.232,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1382,1382,78.191,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1398,1398,69.541,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1404,1404,76.353,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1408,1408,69.986,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1409,1409,66.387,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1411,1411,38.941,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1414,1414,18.146,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1416,1416,55.144,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1442,1442,48.931,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1450,1450,30.971,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1454,1454,21.295,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1467,1467,19.866,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1477,1477,16.171,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1489,1489,19.795,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1502,1502,19.003,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1513,1513,14.506,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1515,1515,14.053,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1519,1519,13.882,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1520,1520,9.066,g silver,C,"LSE, The Mark of Prussia",quoted
+X-PLT,1528,1528,15.444,g silver,C,"LSE, The Mark of Prussia",quoted
+X-XAM,1058,1147,3.687,g gold,C,"Sci Rep 2024, doi 10.1038/s41598-024-53981-6",4.078 g at 90.4%
+X-INY,1510,1565,2.887,g gold,C,Codrington 1924 pp. 92-93,52.8 grains at 84.375 touch
