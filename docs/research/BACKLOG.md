@@ -4961,13 +4961,15 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
 - **Deliverables:** `also` entries (it takes a list). If the documents disagree, the most usual form becomes the sign, and `note`
   names the other.
 - **Acceptance:** S1, S4, S5; the page image checked, not only the text layer.
-- **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK, X-LTS, X-CSO, X-CSR, X-DET, X-DES, BOL, X-RSN and X-RUE, and three for
-  X-LVT and X-FIR, which still lack an official one. Two for:
+- **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK, X-LTS, X-CSO, X-CSR, X-DET, X-DES, BOL, X-RSN, X-RUE,
+  X-SUL and X-NOR, and three for X-LVT, X-FIR, X-YUA and X-ROE, which still lack an official one. Two for:
   - X-SOR, whose official port charges head the column "R. b." but write "Rp. 0,25" in a sentence;
-  - X-PLD, X-PLO, X-YUF, X-GTP and X-NIR, which have an official source, and need another private one;
+  - X-PLD, X-PLO, X-YUF, X-GTP, X-NIR and X-DKR, which have an official source, and need another private one;
   - X-PYP and X-UYN, both sources official;
-  - X-EER, which needs an official one.
-- **Leads:** X-SUL, whose Novyi Mir of 1949 writes "Цена 4 р.", not `руб.`; X-YUA, written "din." in `graficki_almanah_1926-jakov_keimel`
-  and `da_se_zna_1938-micun_m_pavicevic`, not `Din`. Neither page image has been checked.
+  - X-EER and X-SER, which need an official one.
+- **Checked 2026-12-19, no change:** X-SUL stays `руб.`; "р." is the short form of price lists, and Krokodil no. 8 of 1949 prints
+  both. X-YUA stays `Din`; "din." is the rarer form (5 to 64 in Socijalna misao, 11 to 37 in the congress book of 1937).
+- **Beware:** the sermons of Petar Danov on the Internet Archive (`Besedi-Petar-Danov-1937`) are a modern resetting, not print of the
+  1930s; `graficki_almanah_1926-jakov_keimel` gives wages of 1933, so it isn't of 1926.
 - **Not counted:** Stern's _Die Arbitrage_ (Leipzig, 1911) for X-AHK and the Gazeta Lwowska of 1831 for X-PLO, printed abroad;
   Paraguay's Revista mensual of 1896, whose trade figures are in gold pesos.

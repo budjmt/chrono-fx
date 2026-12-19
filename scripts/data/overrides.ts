@@ -12141,7 +12141,20 @@ export const CITED_SYMBOLS: Record<
 			'Spomenica I. kongresa ekonomista Kraljevine Jugoslavije u Zagrebu (1937), p. 256',
 			'https://archive.org/details/spomenica_i_kongresa_ekonomista_kraljevine_jugoslavije_u_zagrebu_1937/page/n264',
 			'ulošci kod slovenskih štedionica (29) iznosili su Din 1.031,130.476.—'
-		)
+		),
+		also: [
+			read(
+				'Vrelo (Zagreb), a children’s magazine, 1929–1930, its subscription price; image 3',
+				'https://archive.org/details/vrelo_casopis_za_djecu_1-5_1929-1930/page/n3',
+				'Na godinu dana Din 12.—. Na pol godine Din 6.—.'
+			),
+			read(
+				'Nedelja (Maribor), 6 January 1935, its subscription price; image 5',
+				'https://archive.org/details/nedelja_tednik_za_versko_zivljenje_1934/page/n5',
+				'celoletno 24 Din, polletno 12 Din, mesečno 2 Din'
+			)
+		],
+		note: '“din.”, after the amount, also appears, but less often: the Zagreb review Socijalna misao (1928–31) has it 5 times in the scanned text and “Din” 64.'
 	},
 	'X-PLO': {
 		symbol: 'złp.',
@@ -12445,6 +12458,11 @@ export const CITED_SYMBOLS: Record<
 			'A. F. Bergsøe, Den danske stats statistik (Copenhagen, 1844), p. 187',
 			'https://archive.org/details/dendanskestatss01berggoog/page/n195',
 			'for en Karl 24—28 Rbd.'
+		),
+		also: read(
+			'Lovsamling for Island (Copenhagen, 1853), a farm sold by royal resolution in 1848; image 364',
+			'https://archive.org/details/lovsamlingforis00denmgoog/page/n364',
+			'for 500 Rbd.'
 		)
 	},
 	'X-SER': {
@@ -12453,7 +12471,13 @@ export const CITED_SYMBOLS: Record<
 			'Wermlands-Posten (Carlstad), no. 1, 1853, last page, commercial notices',
 			'https://archive.org/details/wermlands-posten-1853/page/n5',
 			'Godt Hwete gäller 24 rdr'
-		)
+		),
+		also: read(
+			'Ställningar och förhållanden (Stockholm), January 1854, food prices; image 30',
+			'https://archive.org/details/s1166id1376051/page/n30',
+			'1 rdr 12 sk. å ett lispund Ost'
+		),
+		note: '“R:dr” was also printed, as in Ställningar och förhållanden of February 1853.'
 	},
 	'X-RSN': {
 		symbol: 'дин.',
@@ -12529,7 +12553,19 @@ export const CITED_SYMBOLS: Record<
 			'Almueskole-Tidende, 8th year (1868), p. 15',
 			'https://archive.org/details/almueskoletidende08/page/n20',
 			'til Andenlæreren 180 Spd.'
-		)
+		),
+		also: [
+			read(
+				'Samling af forskjellige Love, Resolutioner, Circulærer m.v. (Norway’s Interior Department, 1861), a customs fine; image 25',
+				'https://archive.org/details/samlingafforskj00indrgoog/page/n25',
+				'straffes med en Mulct til Statskassen af 5—100 Spd.'
+			),
+			read(
+				'Norsk Retstidende, the price of its volumes; image 21',
+				'https://archive.org/details/norskretstidend00sagfgoog/page/n21',
+				'Bind koster 6 Spd.'
+			)
+		]
 	},
 	'X-LTA': {
 		symbol: 'auks.',
@@ -12593,7 +12629,19 @@ export const CITED_SYMBOLS: Record<
 			'Filatelia (Bucharest), 1945, pp. 8–9, “1944 în filatelia română”',
 			'https://archive.org/details/revista-filatelia-1945/page/n5',
 			'— 10 lei + 40 lei suprataxă, de culoare violet deschis.'
-		)
+		),
+		also: [
+			read(
+				'Boeriu, Compendiu de exploatarea telegrafică și telefonică (Cluj, 1921), telegraph charges; image 15',
+				'https://archive.org/details/compendiudeexplo00boer/page/n15',
+				'un depozit de 300—500 lei'
+			),
+			read(
+				'Gândirea (Cluj), no. 1, 1 May 1921, its price; front page',
+				'https://archive.org/details/RevistaGandirea1921-1922/page/n0',
+				'Numărul 2 lei 50 b.'
+			)
+		]
 	},
 	'X-ITN': {
 		symbol: 'D.',
@@ -12740,7 +12788,20 @@ export const CITED_SYMBOLS: Record<
 			'Крокодил (Moscow), no. 15, 1949, last page, imprint',
 			'https://archive.org/details/1949-15/page/n14',
 			'Подписная цена на журнал — 3 руб. 60 коп. в месяц.'
-		)
+		),
+		also: [
+			read(
+				'Советское фото (Moscow), no. 3, 1957, its price; image 97',
+				'https://archive.org/details/sovphoto_v1_1957_03/page/n97',
+				'Цена номера 3 руб. 50 коп.'
+			),
+			read(
+				'Пирогов and Стеркин, Товарное производство, закон стоимости и деньги при социализме (1960), social spending; image 40',
+				'https://archive.org/details/tovarnoye_proizvodstvo_zakon_stoimosti_i_dengi_pri_sotsializme/page/n40',
+				'составят около 3800 руб. на каждого работника'
+			)
+		],
+		note: 'Lists of books and prices often shorten it to “р.”, as in Новый мир of 1949: “Цена 4 р.”.'
 	},
 	'X-SUA': {
 		symbol: 'руб.',
