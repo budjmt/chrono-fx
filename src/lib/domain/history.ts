@@ -43,18 +43,37 @@ export function hubAt(s: AnnualSeries | undefined, year: Year): CurrencyId {
 }
 
 /**
+ * `find`, with its answer for each series and year kept: a conversion asks for the same year of a
+ * long list of anchors several times, and the summary build (build-summary.ts) for every year of
+ * them all. A series isn't changed once it is read from history.json, nor is a point.
+ */
+function remembered(
+	find: (s: AnnualSeries, year: Year) => Readonly<SeriesPoint> | undefined
+): typeof find {
+	const known = new WeakMap<AnnualSeries, Map<Year, Readonly<SeriesPoint> | undefined>>();
+	return (s, year) => {
+		if (!s.anchors?.length) return undefined;
+		let years = known.get(s);
+		if (!years) known.set(s, (years = new Map()));
+		let point = years.get(year);
+		if (!point && !years.has(year)) years.set(year, (point = find(s, year)));
+		return point;
+	};
+}
+
+/**
  * The anchor whose own span takes `year` (the nearest, if several do): what fills a year the
  * yearly values leave empty, where a point covers it. Never estimated between points, so a gap
  * the yearly values leave on purpose stays one unless a source covers it.
  */
-function coveringAnchor(s: AnnualSeries, year: Year): SeriesPoint | undefined {
+const coveringAnchor = remembered((s, year) => {
 	let best: NonNullable<AnnualSeries['anchors']>[number] | undefined;
 	for (const a of s.anchors ?? []) {
 		const d = Math.abs(year - a.year);
 		if (d <= a.span && (!best || d < Math.abs(year - best.year))) best = a;
 	}
 	return best && pointOf(best);
-}
+});
 
 /** A series' anchors less those that stand alone, worked out once for each list. */
 const joinableCache = new WeakMap<object, NonNullable<AnnualSeries['anchors']>>();
@@ -73,9 +92,8 @@ function joinableAnchors(list: NonNullable<AnnualSeries['anchors']>) {
  * the year (the nearest, if several do), else one interpolated geometrically between the points
  * either side when they are within `reach` years, rated E, with its range interpolated likewise.
  */
-export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
-	const list = s.anchors;
-	if (!list?.length) return undefined;
+export const anchorAt = remembered((s, year) => {
+	const list = s.anchors!;
 	const covering = coveringAnchor(s, year);
 	if (covering) return covering;
 	// A point that stands alone covers only its own span: it is no one's neighbour, so the points
@@ -101,7 +119,7 @@ export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 		...range,
 		...(a.hub ? { hub: a.hub } : {})
 	};
-}
+});
 
 const pointOf = (a: NonNullable<AnnualSeries['anchors']>[number]): SeriesPoint => ({
 	value: a.value,
@@ -112,7 +130,10 @@ const pointOf = (a: NonNullable<AnnualSeries['anchors']>[number]): SeriesPoint =
 	...(a.hub ? { hub: a.hub } : {})
 });
 
-export function pointAt(s: AnnualSeries | undefined, year: Year): SeriesPoint | undefined {
+export function pointAt(
+	s: AnnualSeries | undefined,
+	year: Year
+): Readonly<SeriesPoint> | undefined {
 	if (!s) return undefined;
 	// Before the yearly values (or a series of anchors alone): the anchors.
 	if (year < s.start || !s.values.length) return anchorAt(s, year);

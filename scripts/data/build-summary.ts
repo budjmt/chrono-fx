@@ -226,7 +226,8 @@ const inputs = () =>
 async function buildInParallel(): Promise<Omit<Summary, 'version' | 'generatedAt'>> {
 	const [catalog] = inputs();
 	const ids = catalog.currencies.map((c) => c.id);
-	const n = Math.max(1, Math.min(availableParallelism(), 8));
+	// Eight take about as long as four, competing with each other, and use 70% more processor time.
+	const n = Math.max(1, Math.min(availableParallelism(), 4));
 	// Dealt out in turn, so slow currencies (the oldest, converted over the most years) spread.
 	const shares = Array.from({ length: n }, (_, i) => ids.filter((_, j) => j % n === i));
 	const parts = await Promise.all(

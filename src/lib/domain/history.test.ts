@@ -26,6 +26,13 @@ describe('series anchors (sparse data)', () => {
 		expect(pointAt(sparse, 1405)).toMatchObject({ value: 80, tier: 'C' });
 	});
 
+	it('give the same answer when asked again, and each series its own', () => {
+		for (const year of [150, 1345, 0]) expect(anchorAt(sparse, year)).toBe(anchorAt(sparse, year));
+		const other = { ...sparse, anchors: [{ ...sparse.anchors![1]!, value: 3 }] };
+		expect(anchorAt(other, 150)).toMatchObject({ value: 3 });
+		expect(anchorAt(sparse, 150)).toMatchObject({ value: 2 });
+	});
+
 	it('join two points within reach, geometrically, rated E', () => {
 		// 1300 (40) and the edge of 1400's span, 1390 (80): halfway in log terms at 1345.
 		const p = anchorAt(sparse, 1345)!;
