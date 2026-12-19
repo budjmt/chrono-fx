@@ -40,6 +40,10 @@ A dealer's own photographs may be used where the dealer licenses them freely its
 "Numismatic Coins & History" on Flickr (the user's decision, 2026-12-19). Where this file says that a dealer's photographs
 were rejected before that date, they may be looked at again if the dealer gave the licence.
 
+Commons's "Attribution" licence allows any use with credit (accepted by the user, 2026-12-19). The credit must name the
+holder, so a file under it needs an entry in `COMMONS_AUTHORS` (`scripts/data/overrides.ts`), read from the file's page.
+Without one the build refuses a curated file and leaves out any other.
+
 Before 2026-12-12 a curated picture also had to pass the currency section of the country's page in
 [Commons:Copyright rules by territory](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory).
 The pictures that test kept out are now used: the Bulgarian levs of 1952 and 1962, the Chilean
@@ -559,8 +563,8 @@ Collection's) and Continental currency (a 20 dollars of 10 May 1775, the Univers
 icon, and a 1 dollar of 9 May 1776, Harvard Business School's Baker Library). The Massachusetts-Bay 20 dollars of
 1780 on Commons, a note of the "new emission", is credited to a dealer's site and is not used.
 
-Added on 2026-12-18 (R-121): a second picture for 72 currencies that had one, 49 of them from Commons. Each file, its licence and
-what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 16 currencies
+Added on 2026-12-18 (R-121): a second picture for 73 currencies that had one, 50 of them from Commons. Each file, its licence and
+what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 15 currencies
 left with one picture and what was searched.
 
 ## Pictures from outside Commons

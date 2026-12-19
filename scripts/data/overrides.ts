@@ -1702,6 +1702,14 @@ export interface RestrictedUse {
 	specimen?: boolean;
 }
 
+/**
+ * Who to credit for a Commons file under its "Attribution" license, as the file's page asks (the
+ * template's parameter). Without an entry the build doesn't show such a file (D13).
+ */
+export const COMMONS_AUTHORS: Record<string, string> = {
+	'Guinee-25Sylis.jpg': 'עוזי ו.'
+};
+
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	// Used as fair use (D15) through other Wikipedias' non-free copies, and from the issuer's site (2026-12-14).
 	'Syrian pound 100 note of 2025, front (Arabic Wikipedia)': {
@@ -10146,6 +10154,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Equatorial Guinea 1,000 ekuele, 1975 (Flickr, Vintage Printery)',
 			shape: 'note',
 			alt: '1,000 ekuele note of the Banco Popular, 1975, both sides: President Macías Nguema'
+		}
+	],
+	GNS: [
+		{
+			file: 'Guinee-25Sylis.jpg',
+			shape: 'note',
+			alt: '25 sylis note of the Banque centrale de la République de Guinée, 1980'
 		}
 	]
 };

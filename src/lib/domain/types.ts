@@ -334,7 +334,10 @@ export interface ImageCredit {
 	url: string;
 	license: string;
 	licenseUrl?: string;
-	/** Who made it, for a picture from outside Commons (Commons credits link to the file's page). */
+	/**
+	 * Who made it, for a picture from outside Commons or under Commons's "Attribution" license (other
+	 * Commons credits link to the file's page).
+	 */
 	author?: string;
 	/** The collection it comes from, when that isn't Wikimedia Commons. */
 	via?: string;

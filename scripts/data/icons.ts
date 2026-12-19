@@ -32,6 +32,7 @@ import type {
 	ImageCredit
 } from '../../src/lib/domain/types.js';
 import {
+	COMMONS_AUTHORS,
 	CURRENCY_IMAGES,
 	EXCLUDED_FLAG_FILES,
 	EXCLUDED_INFOBOX_FILES,
@@ -48,6 +49,7 @@ import {
 	commonsFiles,
 	commonsThumb,
 	flagStatements,
+	isAttributionOnly,
 	isFreeLicense,
 	isNoDerivatives,
 	outsideImage,
@@ -698,6 +700,10 @@ function dominant(raw: Buffer): string {
 	return `#${hex(r)}${hex(g)}${hex(b)}`;
 }
 
+/** Whether a file's license lets it be shown (D13): an attribution-only one needs its holder's name. */
+export const mayShow = (file: string, license: string) =>
+	isFreeLicense(license) || (isAttributionOnly(license) && COMMONS_AUTHORS[file] !== undefined);
+
 export interface IconResult {
 	icons: Map<string, CurrencyIcon>;
 	images: Map<string, CurrencyImage[]>;
@@ -726,7 +732,7 @@ export async function buildIcons(
 	const usable = (id: string, p: Plan) => {
 		if (!('file' in p)) return true;
 		const f = info.get(p.file);
-		if (!f || (!isFreeLicense(f.license) && !isRestricted(p.file))) {
+		if (!f || (!mayShow(p.file, f.license) && !isRestricted(p.file))) {
 			if (p.kind !== 'era-flag' && !('infobox' in p && p.infobox) && !('found' in p && p.found))
 				throw new Error(`${id}: ${p.file} is ${f ? `licensed ${f.license}` : 'not on Commons'}`);
 			return false;
@@ -741,6 +747,12 @@ export async function buildIcons(
 				url: f.url,
 				license: f.license,
 				...(f.licenseUrl ? { licenseUrl: f.licenseUrl } : {}),
+				...(isAttributionOnly(f.license)
+					? {
+							author: COMMONS_AUTHORS[p.file],
+							licenseUrl: 'https://commons.wikimedia.org/wiki/Template:Attribution'
+						}
+					: {}),
 				...(outside ? { author: outside.author, via: outside.via, local: localName(p.file) } : {})
 			});
 		}

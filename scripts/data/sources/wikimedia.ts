@@ -460,6 +460,12 @@ export const isFreeLicense = (license: string) =>
 		license.trim()
 	);
 
+/**
+ * Commons's "Attribution" license (Template:Attribution): any use, if the holder is credited as they ask
+ * (D13, accepted 2026-12-19). The build shows such a file only when `COMMONS_AUTHORS` names the holder.
+ */
+export const isAttributionOnly = (license: string) => /^attribution$/i.test(license.trim());
+
 /** A license that allows no derivatives (ND): the picture is shown whole, never cropped or masked (D13). */
 export const isNoDerivatives = (license: string) => /^cc[ -]by(-nc)?-nd\b/i.test(license.trim());
 

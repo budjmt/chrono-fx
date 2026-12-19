@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
-import { choosePictures, flagIn, flagOver, infoboxImages, jpegInPdf, objectBox } from './icons.js';
+import {
+	choosePictures,
+	flagIn,
+	flagOver,
+	infoboxImages,
+	jpegInPdf,
+	mayShow,
+	objectBox
+} from './icons.js';
 import type { Currency } from '../../src/lib/domain/types.js';
 import type { FlagStatement } from './sources/wikimedia.js';
 
@@ -220,5 +228,18 @@ describe('jpegInPdf', () => {
 	it('refuses a size it does not hold', async () => {
 		const pdf = Buffer.concat([Buffer.from('%PDF-1.5\n'), object(1, 3, 2, await jpeg(3, 2))]);
 		expect(() => jpegInPdf(pdf, 4, 4)).toThrow(/0 JPEGs of 4×4/);
+	});
+});
+
+describe('mayShow', () => {
+	it('accepts an attribution-only file only when its holder is named', () => {
+		expect(mayShow('Guinee-25Sylis.jpg', 'Attribution')).toBe(true);
+		expect(mayShow('Nobody named.jpg', 'Attribution')).toBe(false);
+	});
+
+	it('accepts the free licenses and no others', () => {
+		expect(mayShow('a.jpg', 'CC BY-SA 4.0')).toBe(true);
+		expect(mayShow('a.jpg', 'Attribution-NoDerivs')).toBe(false);
+		expect(mayShow('a.jpg', 'Fair use')).toBe(false);
 	});
 });

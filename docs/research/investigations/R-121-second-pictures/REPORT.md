@@ -1,6 +1,6 @@
 # R-121: a second picture for currencies that have only one
 
-2026-12-18, Claude Code. Of the 89 currencies, 72 gained a picture. The Afghan rupee (X-AFR) is [R-086](../../BACKLOG.md#r-086)'s. 16 are left with one.
+2026-12-18, Claude Code. Of the 89 currencies, 73 gained a picture. The Afghan rupee (X-AFR) is [R-086](../../BACKLOG.md#r-086)'s. 15 are left with one.
 
 Every picture was looked at. Values and dates in the captions were read off the pictures or come from the source's record. The entries are in
 `GALLERY_IMAGES` and `OUTSIDE_FILES` (`scripts/data/overrides.ts`), under "R-121". Five currencies whose icon would have changed keep theirs through
@@ -61,6 +61,7 @@ The licence is the file page's, read through Commons's API; the build checks it 
 | RHD | 10 dollars note of the Reserve Bank of Rhodesia, 1976 | [Rhodesia $10 1976 Obverse.png](https://commons.wikimedia.org/wiki/File:Rhodesia_%2410_1976_Obverse.png) | Public domain |
 | X-NGP | 1 pound note of the Central Bank of Nigeria, in a display case | [One Pound Used in Nigeria during colonial rule.jpg](https://commons.wikimedia.org/wiki/File:One_Pound_Used_in_Nigeria_during_colonial_rule.jpg) | CC BY-SA 4.0 |
 | X-SOR | 1 rupia coin of Italian Somaliland, 1912, both sides: Victor Emmanuel III | [1 rupia somala, 1912.jpg](https://commons.wikimedia.org/wiki/File:1_rupia_somala,_1912.jpg) | CC BY-SA 2.5 |
+| GNS | 25 sylis note, 1980 | [Guinee-25Sylis.jpg](https://commons.wikimedia.org/wiki/File:Guinee-25Sylis.jpg) | Attribution (credit: עוזי ו.) |
 
 ## From elsewhere
 
@@ -114,7 +115,6 @@ The Andorran note of 1936 was captioned 2 pessetes. It reads *deu pessetes*, ten
 | BGN, Bulgarian lev of 1999 | Nothing anywhere. |
 | MLF, Malian franc | The ANS has the same 1,000 francs note; the Smithsonian has eleven coins, none photographed. |
 | SDG, Sudanese pound of 2007 | Commons has only the coins already shown, and photographs of cash in bags. |
-| GNS, Guinean syli | A 25 sylis note on Commons has its "Attribution" licence, which the build refuses. |
 | X-TTD, Trinidad and Tobago dollar of 1935–1949 | Commons has only notes of 1905 and 1964. |
 | AON, Angolan new kwanza | Only the 500 novos kwanzas already shown. |
 
@@ -122,7 +122,7 @@ Searched: a harvest of Commons's currency categories (2 December), Openverse, KE
 the Smithsonian (it has records, none with a picture), DigitalNZ and Europeana for most. "Nothing anywhere" means in those, as far as they answered.
 
 Not finished: Commons's full-text search was "too busy" or refused for too many requests. On a second try, slowly, it answered for X-STR, X-TTD, SDG,
-AON and X-BMC, one query each, and gave nothing new. It failed again for GWE, MLF, BGM, BGL, MZN and GNS.
+AON and X-BMC, one query each, and gave nothing new. It failed again for GWE, MLF, BGM, BGL and MZN.
 The categories for Guinea, Bulgaria, Equatorial Guinea, Angola, Bermuda and
 Mozambique were not listed again after 2 December.
 The German Digital Library has a bot check, which was not got round.
@@ -130,9 +130,9 @@ The German Digital Library has a bot check, which was not got round.
 ## Not used, though free
 
 The user decided on 2026-12-19 that a dealer's photographs may be used where the dealer licenses them freely itself. GQE and X-SOR were added after that.
+The same day the user accepted Commons's "Attribution" licence, and GNS was added. The build needs the holder's name for it (`COMMONS_AUTHORS`) and shows it in the credit.
 
 - The dealer edelweisscoins' 5 ekuele coin of 1975 (Flickr, CC BY-NC-ND 2.0): it has the shop's address across it, and GQE already showed coins.
 - The dealer CNG's Somali 4 bese of 1909 (Commons, CC BY-SA 2.5): its rupia of 1912 was used.
-- Files with Commons's "Attribution" licence. They would add GNS.
 - Cuba's 1 peso coin of 1994 (ANS 2004.33.7): it looks like the ordinary peso, not the convertible one (not verified).
 - Cambodia's riel of 1970 (KENOM 159517): its record says it was never issued.

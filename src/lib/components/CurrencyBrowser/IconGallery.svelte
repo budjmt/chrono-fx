@@ -431,7 +431,7 @@
 					<a href={credit.url} target="_blank" rel="noopener noreferrer">
 						{credit.file}
 					</a>.
-					{#if credit.author}{credit.author},{/if}
+					{#if credit.author}<bdi>{credit.author}</bdi>,{/if}
 					{#if credit.licenseUrl}<a
 							href={credit.licenseUrl}
 							target="_blank"
