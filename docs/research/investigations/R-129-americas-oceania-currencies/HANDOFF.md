@@ -1,0 +1,146 @@
+# R-129 handoff: currencies still missing, the Americas and Oceania
+
+| Field                 | Value                                                                   |
+| --------------------- | ----------------------------------------------------------------------- |
+| Task                  | R-129                                                                   |
+| From                  | Claude Code (Claude Opus 5.5)                                           |
+| Date                  | 2026-12-19                                                              |
+| Checkout and baseline | `main` at `4d4a6168`; committed data; no changes to the app or its data |
+| Report                | [REPORT.md](REPORT.md)                                                  |
+
+## Outcome
+
+Seven currencies are drafted in full: Nova Scotia's dollar and pound, Buenos Aires's paper peso, Prince Edward Island's pound, New France's livre, Suriname's card-money guilder and the
+Republic of Texas's dollar. Five silver pesos are ranked below them with what each still lacks. **Nothing is to be added until the user decides.**
+
+## Acceptance criteria
+
+| Criterion                           | Met?   | Evidence                                                                                                     |
+| ----------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+| Ranked list                         | yes    | REPORT.md, "Ranked list"                                                                                     |
+| At least five proposed in full      | yes    | Seven, REPORT.md §§1–7                                                                                       |
+| Others found on the way             | yes    | Nova Scotia, Prince Edward Island, the Peruvian and Dominican pesos, the Peruvian libra                      |
+| Searches that failed are recorded   | yes    | REPORT.md, "Searched without result"                                                                         |
+| Every figure read on the page image | partly | All proposed values. Not Shortt's introduction, the 1859 statutes' `£`, or what is listed under Gaps from a text layer        |
+| A symbol only from its own country  | yes    | Four proposed; Suriname, Texas and New France go without                                                     |
+| S1–S5                               | partly | As above; Wikipedia alone gives Buenos Aires's first and last days and the 25 to 1 link                      |
+
+## Proposed changes
+
+Entries are suggestions, to be checked against the code when integrating. All the codes are free. New `cite.ts` ids are needed for NS1864, PEI1868, Casarino, Pillado, Mulhall, Escuelas, Shortt,
+Wolbers and Gouge, after a check that none is there already.
+
+1. **Currencies.** `scripts/data/older-currencies.ts`, in `OLDER`. Region `americas`.
+
+   | Id      | Name                           | Years     | Issuer | Symbol  | Units                     | Aliases                                                                   |
+   | ------- | ------------------------------ | --------- | ------ | ------- | ------------------------- | ------------------------------------------------------------------------- |
+   | `X-NSC` | Nova Scotian pound             | 1787–1860 | CA     | `£`     | 20 shillings of 12 pence  | Halifax currency, Nova Scotia, pound currency                             |
+   | `X-NSD` | Nova Scotian dollar            | 1860–1871 | CA     | `$`     | 100 cents                 | Nova Scotia                                                               |
+   | `X-ARC` | Buenos Aires paper peso        | 1826–1881 | AR     | `$ m/c` | 8 reales                  | peso moneda corriente, peso papel, Argentina, Buenos Ayres                |
+   | `X-PIC` | Prince Edward Island pound     | 1785–1871 | CA     | `£`     | 20 shillings of 12 pence  | island currency, Prince Edward Island                                     |
+   | `X-CAL` | New France livre               | 1662–1717 | CA     | none    | 20 sols of 12 deniers     | monnaie du pays, money of the country, card money, monnaie de carte, Canada, Quebec |
+   | `X-SRC` | Suriname guilder (card money)  | 1761–1826 | SR     | none    | 20 stuivers               | kaartengeld, Surinaamsch courant, Dutch Guiana                            |
+   | `X-TXD` | Republic of Texas dollar       | 1837–1845 | US     | none    | 100 cents                 | red backs, exchequer bills, Texas                                         |
+
+   `X-NSC`, `X-NSD`, `X-PIC`, `X-CAL` and `X-TXD` must not become their country's main currency: add them to the `local` set in `scripts/data/build-history.ts`, as `X-NFD` is. Check `X-ARC` and
+   `X-SRC` too: each was the only money of its place, but a province's and a colony's.
+
+2. **Values**, with hub GBP unless stated. Quotes are in REPORT.md.
+
+   | Id      | Where                        | Values                                                                                                                                                    |
+   | ------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `X-NSC` | `curation.ts`, fixed rates   | 1.11111, 1787–1833, C; 1.25, 1834–1859, B                                                                                                                 |
+   | `X-NSD` | `curation.ts`, fixed rate    | 5, 1860–1870, A                                                                                                                                           |
+   | `X-ARC` | `sources/ancient.ts`, anchors | 1826 5.58; 1829 33.47; 1836 36.57; 1837 40.29; 1838 55.79; 1839 92.98; 1840 154.97; 1844 61.99; 1851 92.98; 1852 86.63; 1859 99.18, all C                   |
+   | `X-ARC` | `curation.ts`, fixed rate    | 122.5, 1867–1875, B                                                                                                                                       |
+   | `X-PIC` | `curation.ts`, fixed rates   | 1.11111, 1785–1824, C; 1.5, 1839–1848, C; 1.5, 1849–1870, B                                                                                               |
+   | `X-CAL` | as `X-HTL`, on `X-XLT`       | 4/3, 1662–1679, C; 4/3, 1680–1717, B                                                                                                                      |
+   | `X-SRC` | anchors                      | 1811 48 per GBP, C. On `NLG`: 1816 1.25, C; 1821 1.82, C; 1826 3.1, B. One hub is needed, so turn the last three into GBP at the app's own rates            |
+   | `X-TXD` | anchors, per USD             | 1837 1, C; 1838 1.25, C; 1839 2.667, C; 1841 7.41, C; 1842 3.33, D                                                                                         |
+
+   `X-ARC` moved tenfold within a few years. Don't interpolate across 1829–36, 1840–44, 1844–51 or 1852–67.
+
+3. **Links.** `scripts/data/lineage.ts`, or `successors` in the entry. Ratios are old units per new.
+
+   | From    | To      | Date       | Ratio            | Tier | Basis                                             |
+   | ------- | ------- | ---------- | ---------------- | ---- | ------------------------------------------------- |
+   | `X-XSD` | `X-NSC` | 1787       | 4, informational | C    | dollar at 5 s.; as the app's link to `X-CAP`      |
+   | `X-NSC` | `X-NSD` | 1860       | 0.25             | A    | NS1864 p. 320                                     |
+   | `X-NSD` | `CAD`   | 1871       | 75/73            | B    | Chalmers pp. 191–192                              |
+   | `X-ARC` | `ARM`   | 1881-11-04 | 25               | C    | Wikipedia; Pillado p. 47 has par at 25 in 1881    |
+   | `X-PIC` | `CAD`   | 1871       | 1/3.24           | B    | Chalmers p. 197                                   |
+   | `X-XLT` | `X-CAL` | 1662       | 0.75, informational | B | Shortt pp. 5, 399                                 |
+   | `X-CAL` | `X-XLT` | 1717       | 4/3              | B    | Shortt p. 399, art. 3                             |
+   | `X-SRC` | `NLG`   | 1827-01-01 | 3.1              | B    | Wolbers p. 626                                    |
+
+   `X-TXD` gets none. If a link in both directions between `X-XLT` and `X-CAL` is refused as a loop, keep the second.
+
+4. **Histories.** `scripts/data/sources/histories.ts`, quoted.
+   - `X-NSD` and `X-NSC`: NS1864 p. 320, §3: "The treasury notes for twenty shillings each shall hereafter be computed at the public departments at four dollars each." And Chalmers pp. 191–192: "When Nova
+     Scotia was incorporated in the Dominion of Canada, old debts were to be paid at the rate of 73 cents of the new Canadian currency for every 75 cents of Nova Scotia currency."
+   - `X-ARC`: Mulhall p. 71: "The emissions of 1837-39 amounted to 24,000,000, and in November of the latter year the currency stood at $300"; and Casarino p. 78: "Las oscilaciones del cambio eran notables y escapaban a todo cálculo."
+   - `X-PIC`: Chalmers p. 195: "The money of account was depreciated by the excessive issue of irredeemable Treasury notes, 5 l., 2 l., 1 l., 10 s., and 5 s. each."
+   - `X-CAL`: Shortt p. 399, art. 3, as in REPORT.md §5.
+   - `X-SRC`: Wolbers p. 265 and p. 625, as in REPORT.md §6, with a translation.
+   - `X-TXD`: Gouge p. 229: "When first issued, in the spring of 1839, they were worth thirty-seven and a-half cents in the dollar, but in 1841 they were worth no more than twelve to fifteen cents. In the winter
+     of 1841–42, they fell to ten cents, to five cents, to four, to three, to two cents in the dollar. Finally, they became worth nothing in many parts of Texas."
+
+5. **Pictures.** `scripts/data/overrides.ts`; links and licences in REPORT.md.
+
+   | Id      | File                                                                        | Licence       | Shape |
+   | ------- | --------------------------------------------------------------------------- | ------------- | ----- |
+   | `X-NSC` | `NOVA SCOTIA, VICTORIA, 1856 -HALFPENNY TOKEN b - Flickr - woody1778a.jpg`  | CC BY-SA 2.0  | coin  |
+   | `X-NSD` | `NOVA SCOTIA, VICTORIA, 1861 -ONE CENT a - Flickr - woody1778a.jpg`         | CC BY-SA 2.0  | coin  |
+   | `X-ARC` | `Cinco pesos moneda corriente.jpg`                                          | public domain | note  |
+   | `X-PIC` | `½ Penny Speed the Plough (52777823294).jpg`                                | CC BY 2.0     | coin  |
+   | `X-CAL` | `Monnaie de carte, Canada, 1714.jpg` (captioned as a later copy)            | public domain | note  |
+   | `X-SRC` | `Dutch Guiana-Suriname-1 Guilder (1801) card money.jpg`                     | public domain | note  |
+   | `X-TXD` | `Republic of Texas 1839 five dollar bill.jpg`                               | public domain | note  |
+
+## Proposed golden tests
+
+All derived from the app's rates of 2026-12-19 ([data/derive.mjs](data/derive.mjs)). Units per US dollar in the same year.
+
+| Case               | Expected           | Tolerance | Tier |
+| ------------------ | ------------------ | --------- | ---- |
+| 1 `X-NSC` → `X-NSD`, 1860 | 4           | exact     | A    |
+| 1 GBP → `X-NSD`, 1865 | 5               | exact     | A    |
+| 75 `X-NSD` → `CAD` by the link, 1871 | 73 | exact  | B    |
+| 1 GBP → `X-PIC`, 1850 | 1.5             | exact     | B    |
+| 1 GBP → `X-ARC`, 1840 | 154.97          | 0.5%      | C    |
+| 1 USD → `X-ARC`, 1870 | 21.94           | 0.5%      | B    |
+| 4 `X-CAL` → `X-XLT`, 1700 | 3           | exact     | B    |
+| 310 `X-SRC` → `NLG` by the link, 1827 | 100 | exact | B    |
+| 1 USD → `X-TXD`, 1839 | 2.667           | 0.5%      | C    |
+
+## Quantitative impact
+
+Seven new series and eight links; no present value changes. Not built, so not measured. The risk is in the country defaults: Canada has one main currency before 1858 (`X-CAP`) and must keep it. Building with the entries and
+comparing `economies` before and after would settle it.
+
+## Decisions needed
+
+1. **Which to add.** Recommended: all seven. If fewer, take them in the order of the ranked list.
+2. **Codes.** Recommended: those above. `X-PIC` avoids `PE`, which is Peru's ISO code; the rule for colonies would give `X-PEC`. `X-CAL` and `X-SRC` follow the rule of country code and letter.
+3. **New France after 1717.** Recommended: end it in 1717. The other choice is to go on to 1763 at par with France's livre, with the collapse of the cards as an event.
+4. **Suriname before 1811.** Recommended: no value. The other choice is par with the Dutch guilder from 1761, tier D, with Kelly's 20% against it.
+5. **The silver pesos of Peru, Central America and Colombia.** Recommended: a separate task, since the three share one question, what stood between the Spanish dollar and the later national units.
+
+## Documents to update
+
+On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources and a dated pass), `scripts/pictures/README.md`, and the note in R-030 that proposes a Buenos Aires peso for 1826–81.
+
+## Not checked
+
+- Agote's exchange table for 1873–83 (_Informe_, 1881, pp. 336–344), which would fill 1876–81 for `X-ARC`, and any source for 1853–58 and 1860–66.
+- The day Nova Scotia's dollar ended, and the statute behind 73 to 75 cents.
+- The years when New France's premium was an eighth or a quarter, 1664–80.
+- A Texan or Surinamese page showing `$` or `ƒ`; the copyright status of Shortt (1925).
+- No builder, test or app run was made: nothing in the app changed.
+
+## Follow-up tasks
+
+- The silver pesos of Peru (1822–63), Central America (1824 on) and Colombia (1819–37): their legal weights, and their links to the sol and the later pesos.
+- The Curaçao piece of eight and the Dominican peso (1844–1905): dates, and rates for the paper of the 1860s and 1890s.
+
+## Review (filled in by Claude Code)
