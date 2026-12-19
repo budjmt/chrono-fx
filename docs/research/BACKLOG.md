@@ -4905,13 +4905,12 @@ P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-18 · Clai
 On 2026-12-18, 148 currencies had a single picture of their money (flags aside), and 89 of those were in use for ten years or more: the UAE
 dirham, taka, Barbadian dollar, Turkish lira and South Korean hwan among them.
 
-**Done 2026-12-18 by Claude Code** (commit `R-121: …`; [report](investigations/R-121-second-pictures/REPORT.md)): 70 of the 89 have a second picture. X-AFR is
-R-086's. 18 are left with one, and the report says what was searched for each: X-EGG, X-BMC, X-GWR, X-STR, X-STE, GWE, MZN, MZM, BGL, BGM, BGN, MLF, SDG, X-SOR, GNS, X-TTD, GQE, AON.
+**Done 2026-12-18 by Claude Code** (commit `R-121: …`; [report](investigations/R-121-second-pictures/REPORT.md)): 72 of the 89 have a second picture. X-AFR is
+R-086's. 16 are left with one, and the report says what was searched for each: X-EGG, X-BMC, X-GWR, X-STR, X-STE, GWE, MZN, MZM, BGL, BGM, BGN, MLF, SDG, GNS, X-TTD, AON.
 
-- **Left for later:** the Technoseum's CC0 coins of 1952, 1962 and 1974 for BGM and BGL, when its server answers; Commons's full-text search for GWE, MLF, BGM, BGL, MZN, GQE and GNS, which was too busy twice.
-- **Decided by the user, 2026-12-19:** photographs a dealer licenses itself stay out, even where nothing else exists (GQE, X-SOR).
-- **For the user:** whether to accept Commons's "Attribution" licence (GNS); whether the four photographs of a dealer already in use (GWE's only picture,
-  three of XEU's nine) go too.
+- **Left for later:** the Technoseum's CC0 coins of 1952, 1962 and 1974 for BGM and BGL, when its server answers; Commons's full-text search for GWE, MLF, BGM, BGL, MZN and GNS, which was too busy twice.
+- **Decided by the user, 2026-12-19:** photographs that a dealer licenses freely itself may be used. GQE and X-SOR were added after that.
+- **For the user:** whether to accept Commons's "Attribution" licence (GNS).
 - **Question:** for each of the 89, longest in use first, a second picture that shows something else: a coin where there is a note, or another period.
 - **Scope:** the rules of [scripts/pictures/README.md](../../scripts/pictures/README.md) and decision D15 (docs/spec.md). Out: currencies
   with no picture, and missing centuries, which are R-086's; R-086's dead ends.

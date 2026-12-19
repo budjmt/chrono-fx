@@ -3800,6 +3800,14 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
 		author: 'Šiauliai Aušros Museum',
 		via: 'Europeana'
+	},
+	'Equatorial Guinea 1,000 ekuele, 1975 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/338/20177730391_3baf12f9e7.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/20177730391',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
 	}
 };
 
@@ -9571,6 +9579,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: "Banca d'Italia 1 rupia for Italian Somaliland, 1920 (KENOM 383249)",
 			shape: 'note',
 			alt: "1 rupia note of the Banca d'Italia for Italian Somaliland, 1920"
+		},
+		{
+			file: '1 rupia somala, 1912.jpg',
+			shape: 'coin',
+			alt: '1 rupia coin of Italian Somaliland, 1912, both sides: Victor Emmanuel III'
 		}
 	],
 	'X-VEV': [
@@ -10126,6 +10139,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Guinea 25 francs, 1962 (Šiauliai Aušros Museum)',
 			shape: 'coin',
 			alt: '25 francs coin, 1962: President Sékou Touré'
+		}
+	],
+	GQE: [
+		{
+			file: 'Equatorial Guinea 1,000 ekuele, 1975 (Flickr, Vintage Printery)',
+			shape: 'note',
+			alt: '1,000 ekuele note of the Banco Popular, 1975, both sides: President Macías Nguema'
 		}
 	]
 };

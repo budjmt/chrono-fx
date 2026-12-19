@@ -36,9 +36,9 @@ picture is shown whole: the build refuses a crop for one and draws its icon with
 A collection's own terms are kept as well. Photos copied from dealers' and catalogue sites are not
 used, since their makers gave no licence. A picture is removed on request.
 
-A dealer's own photographs are not used either, even under a free licence and where a currency has no other picture
-(the user's decision, 2026-12-19). Four known ones from before it are still in use: the Portuguese Guinean escudo's only picture
-and three of the European Currency Unit's, all by "Numismatic Coins & History" on Flickr.
+A dealer's own photographs may be used where the dealer licenses them freely itself, as CNG does on Commons and
+"Numismatic Coins & History" on Flickr (the user's decision, 2026-12-19). Where this file says that a dealer's photographs
+were rejected before that date, they may be looked at again if the dealer gave the licence.
 
 Before 2026-12-12 a curated picture also had to pass the currency section of the country's page in
 [Commons:Copyright rules by territory](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory).
@@ -559,8 +559,8 @@ Collection's) and Continental currency (a 20 dollars of 10 May 1775, the Univers
 icon, and a 1 dollar of 9 May 1776, Harvard Business School's Baker Library). The Massachusetts-Bay 20 dollars of
 1780 on Commons, a note of the "new emission", is credited to a dealer's site and is not used.
 
-Added on 2026-12-18 (R-121): a second picture for 70 currencies that had one, 48 of them from Commons. Each file, its licence and
-what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 18 currencies
+Added on 2026-12-18 (R-121): a second picture for 72 currencies that had one, 49 of them from Commons. Each file, its licence and
+what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 16 currencies
 left with one picture and what was searched.
 
 ## Pictures from outside Commons
@@ -624,6 +624,7 @@ was read, since a collection's own site may refuse automated requests.
 | British West Indies dollar | Proof coin, 10 cents, British Caribbean Territories, 1955 (Museums Victoria 74389) | CC BY 4.0 | Openverse's record. |
 | German New Guinean mark | German New Guinea 5 marks, 1894 (Museums Victoria 64418) | CC BY 4.0 | Openverse's record. |
 | Guinean franc (1960–1972) | Guinea 25 francs, 1962 (Šiauliai Aušros Museum) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | Europeana's record. |
+| Equatorial Guinean ekwele | 1,000 ekuele, 1975 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
 
 Searched on 2026-12-12, outside Commons, for the currencies still without a picture:
 
