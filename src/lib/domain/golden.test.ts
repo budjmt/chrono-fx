@@ -1623,7 +1623,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(link('X-NSD', 'CAD')).toMatchObject({ ratio: 75 / 73, date: '1871-07-01' });
 		// Prince Edward Island: not Wikipedia's 4.866 dollars, which is the pound sterling.
 		near(of('X-PEC', 1850) / of('GBP', 1850), 1.5, 1e-4);
-		none('X-PEC', 1830);
+		near(of('X-PEC', 1830) / of('GBP', 1830), 1.1556, 1e-3);
+		tier('X-PEC', 1830, 'D');
+		near(of('X-PEC', 1833) / of('GBP', 1833), 1.325, 1e-4);
+		none('X-PEC', 1834);
+		near(of('X-PEC', 1837) / of('GBP', 1837), 1.45, 1e-4);
 		near(1 / link('X-PEC', 'CAD').ratio, 3.24, 1e-6);
 
 		// New France: four livres of the country to three of France, then par, then six to the dollar.
@@ -1631,14 +1635,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(one('X-CAL', 1740, 'X-XLT'), 1, 1e-3);
 		near(1 / one('X-CAL', 1780, 'X-XSD'), 6, 1e-3);
 		near(of('X-CAL', 1830), 6, 1e-6);
-		expect(run(1, 'X-CAL', 1762, 'GBP', 1762, 'cti').ok).toBe(false);
+		near(1 / one('X-CAL', 1762, 'X-XSD'), 6, 1e-3); // the governor's tariff of October 1760
 		// 24 to the Halifax pound, near the market rate of the Canadian pound.
 		near(one('X-CAP', 1830, 'X-CAL'), 24, 0.1);
 
-		// Buenos Aires: 500 paper pesos to the gold onza in 1840, 122.5 to the pound from 1867.
-		near(of('X-ARC', 1840) / of('GBP', 1840), 154.97, 1e-3);
+		// Buenos Aires: the exchange's yearly price of the gold onza (Agote 1887), 122.5 to the pound from 1867.
+		const onza = (y: number) => (of('X-ARC', y) / of('GBP', y)) * 3.22638;
+		near(onza(1830), 118, 1e-3);
+		near(onza(1840), 374.06, 1e-3);
+		near(onza(1841), 308.1, 1e-3); // the months' mean: the printed 353 doesn't fit them
+		near(onza(1863), 427, 1e-3);
+		near(of('X-ARC', 1878) / of('GBP', 1878), 31.97 * 4.9, 1e-3);
+		near(of('X-ARC', 1880) / of('GBP', 1880), 30.17 * 4.9, 1e-3); // not Clio Infra's 1.04, in gold pesos
+		tier('X-ARC', 1855, 'B');
 		near(of('X-ARC', 1870) / of('GBP', 1870), 122.5, 1e-4);
-		for (const y of [1832, 1842, 1848, 1855, 1863, 1878]) none('X-ARC', y);
+		for (let y = 1826; y <= 1881; y++) expect(of('X-ARC', y), `X-ARC ${y}`).toBeGreaterThan(0);
 		expect(link('X-ARC', 'ARM')).toMatchObject({ ratio: 25, date: '1881-11-04' });
 
 		// Suriname: 55 stuivers to the Spanish dollar, then the cards' fall.
@@ -1646,6 +1657,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		tier('X-SRC', 1799, 'C');
 		near(of('X-SRC', 1811) / of('GBP', 1811), 48, 1e-4);
 		near(of('X-SRC', 1826) / of('NLG', 1826), 3.1, 1e-4);
+		near(of('X-SRC', 1807) / of('GBP', 1807), 24, 1e-4);
+		near(of('X-SRC', 1813) / of('GBP', 1813), 25, 1e-4);
+		near(of('X-SRC', 1824) / of('NLG', 1824), 3, 1e-4);
 		none('X-SRC', 1805);
 
 		// Texas: the notes' price in cents, then taken for taxes at par in the Union.
@@ -1654,7 +1668,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-TXD', 1846), 1, 1e-6);
 		near(one('X-TXD', 1839, 'USD'), 0.375, 1e-4);
 		tier('X-TXD', 1842, 'D');
-		none('X-TXD', 1840);
+		near(one('X-TXD', 1840, 'USD'), 0.1889, 1e-3);
 		expect(link('X-TXD', 'USD')).toMatchObject({ ratio: 1, informational: true });
 	});
 

@@ -2548,11 +2548,14 @@ Added as the user decided; evidence in `docs/research/investigations/R-129-ameri
 `scripts/data/sources/ancient.ts`.
 
 - **Nova Scotian pound** (`X-NSC`, 1750–1860): 1.111 to the pound sterling to 1833 (C), 1.25 from 1834 (B). **Dollar** (`X-NSD`, 1860–71): 5 to the pound by law (A); 75 cents to Canada's 73 in 1871.
-- **Prince Edward Island pound** (`X-PEC`, 1785–1871): 1.111 to 1824 (C), 1.5 from 1839 (C) and 1849 (B). None for 1825–38, when it fell at unknown dates. It became 3.24 dollars, not Wikipedia's 4.866.
-- **New France livre** (`X-CAL`, 1662–1840): four to three of France's to 1717, par to 1759, six to the Spanish dollar from 1765. It ends in 1840, since some accounts used it "into the 1840s".
-- **Buenos Aires paper peso** (`X-ARC`, 1826–81): paper pesos to the gold onza in eleven years from 1826 to 1859 (C); 122.5 to the pound in 1867–75 (B). Years between have no value: it moved up to tenfold.
-- **Suriname card money** (`X-SRC`, 1761–1826): 2.75 to the Spanish dollar to 1791 (D) and in 1799 (C); 48 to the pound in 1811; 1.25, 1.82 and 3.1 to the Dutch guilder in 1816, 1821 and 1826.
-- **Republic of Texas dollar** (`X-TXD`, 1837–46): the price of its notes in US money by year, none for 1840; par in May 1846, when the state took exchequer bills for taxes. 1842 is D.
+- **Prince Edward Island pound** (`X-PEC`, 1785–1871): 1.111 to 1824 (C), 1.5 from 1839 (C) and 1849 (B). In between, as it fell: 1.156 for 1825–32 (D), 1.325 in 1833 and 1.45 in 1835–38 (C). None for 1834. It became 3.24 dollars, not Wikipedia's 4.866.
+- **New France livre** (`X-CAL`, 1662–1840): four to three of France's to 1717, par to 1759, six to the Spanish dollar from 1760. It ends in 1840, since some accounts used it "into the 1840s".
+- **Buenos Aires paper peso** (`X-ARC`, 1826–81): the exchange's yearly price of the gold onza, or of the gold peso, in paper pesos, from Agote's _Informe_ of 1887, pp. 378–380 (B), for every year but
+  1867–75, when the bank changed notes at 25 (122.5 to the pound, B). His yearly means agree with his months within 2.5% but in 1826, 1841 and 1866, where the months' mean is used. 1876 and 1881 are
+  derived from months. Clio Infra's 1879–81 is in gold pesos and is excluded.
+- **Suriname card money** (`X-SRC`, 1761–1826): 2.75 to the Spanish dollar to 1791 (D) and in 1799 (C). To the pound: 24 in 1807, 48 in 1811, 40 in 1812 (D), 25 in 1813.
+  To the Dutch guilder: 1.2 in 1814 (D), 1.25 in 1816, 1.82 in 1821, 3 in 1824 (B, a government tariff) and 3.1 in 1826. The other years have no value.
+- **Republic of Texas dollar** (`X-TXD`, 1837–46): the price of its notes in US money by year, 1840 by the auditor's scale (Gouge p. 269); par in May 1846, when the state took exchequer bills for taxes. 1842 is D.
 - **Limits:** the British colonies' rates are pars, not market rates. Other economies' prices stand in for a colony's or a province's.
 - **Licences:** the books are in the public domain, or, for Shortt (1925) and McCullough (1983), cited for facts with short quotes.
 

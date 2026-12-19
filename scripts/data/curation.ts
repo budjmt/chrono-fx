@@ -10,7 +10,6 @@ import {
 	BOOKS,
 	becker1968,
 	book,
-	casarino1922,
 	citeText,
 	daiIchi1909,
 	doc,
@@ -22,13 +21,17 @@ import {
 	mccullough1983,
 	mulhall1869,
 	novaScotia1864,
-	pillado1901,
 	read,
 	sapequesPress,
 	schroeder1905,
 	type Citation,
 	wiki,
-	wolbers1861
+	wolbers1861,
+	agote1887,
+	lewellin1833,
+	macgregor1833,
+	surinameOrdinances,
+	lans1842
 } from './cite.js';
 import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
@@ -499,6 +502,12 @@ export const FX_EXCLUDE: {
 		years: [1918, 1924],
 		source: 'clio-fx',
 		why: 'Clio Infra has 7.32 to the dollar for 1918 and 7.14 for 1919, steady through the civil war. No source checked confirms that anyone could trade at it.'
+	},
+	{
+		id: 'X-ARC',
+		years: [1879, 1881],
+		source: 'clio-fx',
+		why: 'Clio Infra gives gold pesos (1.04 to the dollar). Gold stood at about 30 paper pesos to one of them (Agote 1887, p. 379).'
 	},
 	{
 		id: 'ARM',
@@ -1088,11 +1097,7 @@ const GUADELOUPE_PREMIUM: {
 /** The gold onza in pounds sterling (R-129): 27 g at 875 thousandths against the sovereign's 7.32238 g fine. */
 const ONZA = (27 * 0.875) / 7.32238;
 
-/**
- * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
- * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
- */
-export const FX_PEGS: {
+type Peg = {
 	id: CurrencyId;
 	to: CurrencyId;
 	ratio: number;
@@ -1100,9 +1105,91 @@ export const FX_PEGS: {
 	tier?: Tier;
 	note: string;
 	cite: Citation;
-}[] = [
+};
+
+/** Paper pesos of Buenos Aires to the gold onza, mean for the year, as Agote prints it (R-129). */
+const PESOS_PER_ONZA: Record<number, number> = {
+	...{ 1827: 56.5, 1828: 50, 1829: 79 + 1 / 6, 1830: 118, 1831: 111.5, 1832: 111.875 },
+	...{ 1833: 120.375, 1834: 118.5, 1835: 118.625, 1836: 118.75, 1837: 130.875, 1838: 147 },
+	...{ 1839: 254, 1840: 374.0625, 1842: 277.25, 1843: 265.25, 1844: 224.25, 1845: 248.75 },
+	...{ 1846: 362.5, 1847: 350.75, 1848: 353.125, 1849: 306, 1850: 247.5, 1851: 299.125 },
+	...{ 1852: 274.25, 1853: 311.375, 1854: 321.25, 1855: 339.5, 1856: 347, 1857: 336.5 },
+	...{ 1858: 364.75, 1859: 351.5, 1860: 344.5, 1861: 386, 1862: 409, 1863: 427 }
+};
+/** The same for the gold peso, a sixteenth of an onza, in which gold was quoted from November 1863. */
+const PESOS_PER_FUERTE: Record<number, number> = {
+	...{ 1864: 28.81, 1865: 27.41, 1877: 30.37, 1878: 31.97, 1879: 32.3, 1880: 30.17 }
+};
+const AGOTE_TITLE = 'Cotizaciones de onzas de oro y pesos fuertes en la Bolsa de Buenos Aires';
+const onzaNote = (pesos: string) =>
+	`${pesos} paper pesos to the gold onza on the Buenos Aires exchange, the year’s average; the onza held the gold of 3.2264 sovereigns (derived).`;
+const fuerteNote = (pesos: string) =>
+	`${pesos} paper pesos to the gold peso on the Buenos Aires exchange, the year’s average; the sovereign was 4.90 gold pesos (derived).`;
+
+/** Agote's yearly means; his months' mean where the printed one is more than 2.5% from it: 1826, 1841 and 1866. */
+const BUENOS_AIRES_PAPER: Peg[] = [
+	...Object.entries(PESOS_PER_ONZA).map(([y, pesos]) => ({
+		year: Number(y),
+		ratio: pesos / ONZA,
+		tier: 'B' as Tier,
+		note: onzaNote(String(Math.round(pesos * 10) / 10))
+	})),
+	...Object.entries(PESOS_PER_FUERTE).map(([y, pesos]) => ({
+		year: Number(y),
+		ratio: pesos * 4.9,
+		tier: 'B' as Tier,
+		note: fuerteNote(String(pesos))
+	})),
+	{
+		year: 1826,
+		ratio: 28.9 / ONZA,
+		tier: 'C' as Tier,
+		note: `${onzaNote('28.9')} The average is of the twelve months (derived), as the printed one, 30, doesn’t fit them. The price rose from 17 in January to 51 in December.`
+	},
+	{
+		year: 1841,
+		ratio: 308.1 / ONZA,
+		tier: 'C' as Tier,
+		note: `${onzaNote('308.1')} The average is of the eleven months given (derived), as the printed one, 353, doesn’t fit them.`
+	},
+	{
+		year: 1866,
+		ratio: 25.06 * 4.9,
+		tier: 'B' as Tier,
+		note: `${fuerteNote('25.06')} The average is of the twelve months (derived), as the printed one, 24.35, doesn’t fit them.`
+	},
+	{
+		year: 1876,
+		ratio: 28.6 * 4.9,
+		tier: 'C' as Tier,
+		note: `${fuerteNote('28.6')} The average is derived: 25 for January to April, when the bank still changed notes for gold, and the quoted months from May.`
+	},
+	{
+		year: 1881,
+		ratio: 27.4 * 4.9,
+		tier: 'B' as Tier,
+		note: `${fuerteNote('27.4')} The average is of the daily prices by month, January to October (derived). The peso was replaced on 4 November, at 25.`
+	}
+].map(({ year, ratio, tier, note }) => ({
+	id: 'X-ARC',
+	to: 'GBP',
+	ratio,
+	years: [year, year],
+	tier,
+	note,
+	cite:
+		year === 1881
+			? agote1887(380, ['Precio del oro', '1881'])
+			: agote1887(year < 1849 ? 378 : 379, AGOTE_TITLE)
+}));
+
+/**
+ * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
+ * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
+ */
+export const FX_PEGS: Peg[] = [
 	// R-129 (2026-12-19): the Americas. Buenos Aires's paper is valued from the gold onza, 27 g at 875 thousandths
-	// (Casarino, p. 107), which is 3.22638 sovereigns of 7.32238 g fine. Years between quotations get none: it moved too much.
+	// (Casarino, p. 107), which is 3.22638 sovereigns of 7.32238 g fine.
 	{
 		id: 'X-NSC',
 		to: 'GBP',
@@ -1148,10 +1235,46 @@ export const FX_PEGS: {
 	{
 		id: 'X-PEC',
 		to: 'GBP',
+		ratio: (10 / 9 + 6 / 5) / 2,
+		years: [1825, 1832],
+		tier: 'D',
+		note: 'Rough. The currency was worth a tenth to a sixth less than sterling, so 1.11 to 1.2 to the pound: the middle is used for all these years. The treasury notes of 1825 on were losing value.',
+		cite: macgregor1833(
+			545,
+			'These prices are in Halifax currency, nominally more, but always one tenth, and sometimes one sixth, less in value than British sterling'
+		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.325,
+		years: [1833, 1833],
+		tier: 'C',
+		note: 'The sovereign fetched 26 to 27 shillings of the island’s currency: the middle is used.',
+		cite: lewellin1833(
+			26,
+			'Sovereigns, also, answer well, yielding twenty-six to twenty-seven shillings currency'
+		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.45,
+		years: [1835, 1838],
+		tier: 'C',
+		note: 'By about 1835 the commercial rate was £140 to £150 of the island’s currency to £100 sterling: the middle is used until it settled at £150.',
+		cite: mccullough1983(
+			90,
+			'about 1835 the commercial exchange rate was about £140-50 currency to £100 sterling'
+		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
 		ratio: 1.5,
 		years: [1839, 1848],
 		tier: 'C',
-		note: 'Derived from a fixed rate. After the treasury notes of 1825 on had lost value, 20 British shillings passed for 30 shillings of the island’s currency. When it fell between 1825 and 1838 isn’t known, so those years have no rate.',
+		note: 'Derived from a fixed rate. After the treasury notes of 1825 on had lost value, 20 British shillings passed for 30 shillings of the island’s currency.',
 		cite: book('chalmers-1893', 195, '30 s. island currency')
 	},
 	{
@@ -1175,108 +1298,7 @@ export const FX_PEGS: {
 			'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency; hence 24 livres was equal to £1 Halifax currency'
 		)
 	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 18 / ONZA,
-		years: [1826, 1826],
-		tier: 'C',
-		note: '18 paper pesos to the gold onza in February; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: mulhall1869(
-			71,
-			'the exchange being quoted in February of that year at $18 to the doubloon'
-		)
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 108 / ONZA,
-		years: [1829, 1829],
-		tier: 'C',
-		note: '108 paper pesos to the gold onza in October. In August it was about 78 (Pillado), so one figure for the year is rough; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: mulhall1869(71, 'In October 1829 the rate was 108 to the doubloon')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 118 / ONZA,
-		years: [1836, 1836],
-		tier: 'C',
-		note: '118 paper pesos to the gold onza, the year’s average; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en el año 1836 la onza de oro valía, término medio, 118 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 130 / ONZA,
-		years: [1837, 1837],
-		tier: 'C',
-		note: '130 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1837 valía 130 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 180 / ONZA,
-		years: [1838, 1838],
-		tier: 'C',
-		note: '180 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1838 valía 180 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 300 / ONZA,
-		years: [1839, 1839],
-		tier: 'C',
-		note: '300 paper pesos to the gold onza in November. In April it was about 226 (Pillado), so one figure for the year is rough; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: mulhall1869(71, 'in November of the latter year the currency stood at $300')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 500 / ONZA,
-		years: [1840, 1840],
-		tier: 'C',
-		note: '500 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1840 valía 500 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 200 / ONZA,
-		years: [1844, 1844],
-		tier: 'C',
-		note: '200 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1844 valía 200 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 300 / ONZA,
-		years: [1851, 1851],
-		tier: 'C',
-		note: '300 paper pesos to the gold onza; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1851 valía 300 pesos')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 279.5 / ONZA,
-		years: [1852, 1852],
-		tier: 'C',
-		note: 'From 273 to 286 paper pesos to the gold onza: the middle is used; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: casarino1922(78, 'en 1852 osciló desde 273 hasta 286')
-	},
-	{
-		id: 'X-ARC',
-		to: 'GBP',
-		ratio: 320 / ONZA,
-		years: [1859, 1859],
-		tier: 'C',
-		note: '2,000 paper pesos to 100 silver pesos on 31 December, so 320 to the gold onza of 16; the onza held the gold of 3.2264 sovereigns (derived).',
-		cite: pillado1901(33, 'la cotización del billete 2000 %')
-	},
+	...BUENOS_AIRES_PAPER,
 	{
 		id: 'X-ARC',
 		to: 'GBP',
@@ -1298,6 +1320,18 @@ export const FX_PEGS: {
 	{
 		id: 'X-SRC',
 		to: 'GBP',
+		ratio: 24,
+		years: [1807, 1807],
+		tier: 'C',
+		note: '24 guilders of card money to the pound sterling, by the customs officers’ account; it had been 12.',
+		cite: wolbers1861(
+			555,
+			'in plaats van ƒ12,— voor een pond sterling thans ƒ24.— moest worden betaald'
+		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
 		ratio: 48,
 		years: [1811, 1811],
 		tier: 'C',
@@ -1306,6 +1340,36 @@ export const FX_PEGS: {
 			625,
 			'dat ƒ48 kaartengeld gelijk stond met een pond sterling of ƒ12 dus als 4 tot 1'
 		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio: 40,
+		years: [1812, 1812],
+		tier: 'D',
+		note: 'About 40 guilders of card money to the pound sterling (derived): in October, 10,000 guilders were “not much more” than £250.',
+		cite: wolbers1861(
+			566,
+			'dat evenwel bij den toenmaligen wisselkoers niet veel meer dan 250 pond sterling bedroeg'
+		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio: 25,
+		years: [1813, 1813],
+		tier: 'C',
+		note: '25 guilders of card money to the pound sterling. Wolbers says it fell “in a short time” to this; his source is letters of October 1812 and July 1813.',
+		cite: wolbers1861(564, 'daalde in korten tijd tot ƒ25')
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 1.2,
+		years: [1814, 1814],
+		tier: 'D',
+		note: 'A premium of 20% on Dutch money, 14 years before 1828.',
+		cite: lans1842(178, 'de agio, die in 14 jaren tijds van 20 % tot op 215 % gestegen was')
 	},
 	{
 		id: 'X-SRC',
@@ -1327,6 +1391,18 @@ export const FX_PEGS: {
 		tier: 'C',
 		note: '182 guilders of Suriname to 100 Dutch guilders.',
 		cite: wolbers1861(625, 'in 1821 werd de verhouding als: 182 Surinaamsch tot 100 Holl. Courant')
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 3,
+		years: [1824, 1824],
+		tier: 'B',
+		note: 'A premium of 200% on Dutch money: the “present value” in a tariff set by the government on 9 December.',
+		cite: surinameOrdinances(
+			1092,
+			'volgens de tegenwoordige geldswaarde of tegen eene Agio van 200 percent'
+		)
 	},
 	{
 		id: 'X-SRC',
@@ -1372,6 +1448,15 @@ export const FX_PEGS: {
 			229,
 			'When first issued, in the spring of 1839, they were worth thirty-seven and a-half cents in the dollar'
 		)
+	},
+	{
+		id: 'X-TXD',
+		to: 'USD',
+		ratio: 12 / (2 * 0.25 + 3 * 0.2 + 7 / 6),
+		years: [1840, 1840],
+		tier: 'C',
+		note: 'About 19 cents in the dollar: the year’s average (derived) of the auditor’s scale for treasury notes, 25 cents to March, 20 to June, then 16⅔.',
+		cite: gouge1852(269, ['March, 1840, to June, 1840', 'After June, 1840'])
 	},
 	{
 		id: 'X-TXD',

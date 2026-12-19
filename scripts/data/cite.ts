@@ -6071,6 +6071,42 @@ export const pillado1901 = (page: number, quote: string | string[]): Citation =>
 		archive('el-papel-moneda-argentino-1810-1900-jorge-pillado'),
 		quote
 	);
+export const agote1887 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Agote, P. (1887). Informe del Presidente del Crédito Público Nacional, book 4. Buenos Aires, p. ${page}`,
+		archive('informedelpresi02nacigoog'),
+		quote
+	);
+export const lewellin1833 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Lewellin, J. L. (1833). Emigration: Prince Edward Island. London: Knight, p. ${page}`,
+		archive('cihm_24317'),
+		quote
+	);
+export const macgregor1833 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`MacGregor, J. (1833). British America, 2nd ed., vol. 1. Edinburgh: Blackwood, p. ${page}`,
+		archive('britishamerica01macggoog'),
+		quote
+	);
+export const regneMilitaire1870 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Règne militaire en Canada (Montreal, 1870), p. ${page}`,
+		archive('rgnemilitaireenc01vige'),
+		quote
+	);
+export const surinameOrdinances = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Gouvernements-Bladen van de Kolonie Suriname, 1816–1826, p. ${page}`,
+		archive('bub_gb_LPlUAAAAcAAJ'),
+		quote
+	);
+export const lans1842 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Lans, W. H. (1842). Bijdrage tot de kennis der kolonie Suriname, p. ${page}`,
+		archive('bub_gb_9Lk0AAAAIAAJ'),
+		quote
+	);
 
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
 const archive = (id: string) => `https://archive.org/details/${id}`;

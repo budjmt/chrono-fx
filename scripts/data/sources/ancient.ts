@@ -30,6 +30,7 @@ import {
 	wiki,
 	type Citation,
 	type DocId,
+	regneMilitaire1870,
 	mccullough1983,
 	shortt1925,
 	wolbers1861
@@ -11991,21 +11992,31 @@ export const NEW_FRANCE: PegRow[] = [
 
 /** The livre as a money of account under British rule, by the Spanish dollar's silver, until the US dollar (R-129). */
 const QUEBEC_LIVRE: Standard[] = [
-	{ years: [1765, 1771] as [number, number], silver: 24.809 },
-	{ years: [1772, 1791] as [number, number], silver: 24.443 }
-].map(({ years, silver }) => ({
-	years,
-	grams: silver / 6,
-	tier: 'C' as Tier,
-	how: `Derived from a fixed rate. From 1 January 1765 the law took six livres for a Spanish dollar, of ${silver} g of silver.`,
-	cites: [
-		mccullough1983(
-			86,
-			'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency'
-		)
-	],
-	source: 'wiki-spdollar'
-}));
+	{
+		years: [1760, 1764],
+		grams: 24.809 / 6,
+		tier: 'C',
+		how: 'Derived from a fixed rate. After the conquest the British governor at Trois-Rivières took a Spanish dollar, of 24.809 g of silver, for six livres (October 1760). The French paper money was worth far less.',
+		cites: [regneMilitaire1870(154, ['Le piastre', '64 schelings', '48 livres'])],
+		source: 'wiki-spdollar'
+	},
+	...[
+		{ years: [1765, 1771] as [number, number], silver: 24.809 },
+		{ years: [1772, 1791] as [number, number], silver: 24.443 }
+	].map(({ years, silver }) => ({
+		years,
+		grams: silver / 6,
+		tier: 'C' as Tier,
+		how: `Derived from a fixed rate. From 1 January 1765 the law took six livres for a Spanish dollar, of ${silver} g of silver.`,
+		cites: [
+			mccullough1983(
+				86,
+				'Six livres, money of account, was equal to one dollar in both Halifax currency and Quebec currency'
+			)
+		],
+		source: 'wiki-spdollar'
+	}))
+];
 
 /** Suriname's card money, by the Spanish dollar's silver, until the US dollar (R-129). */
 const SURINAME_CARDS: Standard[] = [

@@ -159,4 +159,19 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
 - **Nova Scotia's pound** starts in 1750, by Wikipedia; its values start in 1789, with the pound's rate to the dollar. McCullough (p. 89) confirms the par of £125, complete in 1837.
 - **Links for reading only:** New France to the Canadian pound, Suriname to the Dutch guilder and Texas to the US dollar, since each newer money is the older of the two.
 - **Where the values are:** all in `FX_PEGS`, one year at a time for Buenos Aires, so that nothing is filled in between; the years before the US dollar in `sources/ancient.ts`.
-- **Still open:** as "Not checked" above. The silver pesos of Peru, Central America and Colombia are [R-136](../../BACKLOG.md#r-136).
+- **Still open:** as "Not checked" above, but for the rates, below. The silver pesos of Peru, Central America and Colombia are [R-136](../../BACKLOG.md#r-136).
+
+**The missing years, 2026-12-19,** at the user's request. All read from page images.
+
+- **Buenos Aires:** Agote's _Informe del Presidente del Crédito Público Nacional_, book 4 (1887, archive.org `informedelpresi02nacigoog`), pp. 378–379, has the onza's price by month and year for
+  1826–63, and the gold peso's for 1863–67 and 1876–80; p. 380 has each day of 1881. It replaces the single quotations used before, some of which were year-ends or peaks: 1840 is 374, not 500.
+  Every yearly mean was checked against its months. The printed 353⅓ for 1841 doesn't fit (308), nor do 30 for 1826 (28.9) and 24.35 for 1866 (25.06).
+- **A mistake corrected:** the first version had 1.04 to the dollar for 1879 and 1880. That is Clio Infra's gold peso. It is now excluded.
+- **Prince Edward Island:** MacGregor (1833, vol. 1, p. 545), "always one tenth, and sometimes one sixth, less in value than British sterling", for 1825–32 (D); Lewellin (1833, p. 26), the sovereign at 26 to
+  27 shillings; McCullough (1983, p. 90), £140–50 by about 1835. Baldwin (_Acadiensis_) says the currency "was devalued at 38½ per cent" between 1829 and 1836, which can be read two ways, so it isn't used.
+- **Suriname:** Wolbers pp. 555 (f 24, petition of March 1807), 566 (about f 40, October 1812) and 564 (f 25, letters to July 1813); Lans (1842, p. 178), 20% fourteen years before 1828; the colony's
+  tariff of 9 December 1824 (_Gouvernements-Bladen_, p. 1092), 200%. The decree of 20 December 1826 (p. 273) confirms 210%.
+- **Texas, 1840:** the auditor and comptroller's scale (Gouge p. 269): 25, 20 and 16⅔ cents, about 19 for the year.
+- **New France, 1760–64:** Burton's placard for Trois-Rivières, October 1760 (_Règne militaire en Canada_, p. 154), has the dollar at six livres.
+- **Still without a value:** Prince Edward Island in 1834; Suriname in 1792–98, 1800–06, 1808–10, 1815, 1817–20, 1822–23 and 1825. Sack (1821), _Suriname in deszelfs tegenwoordigen toestand_ (1823) and the Gouvernementsblad of 1816 had no rate.
+  McCullough's _Money and Exchange in Canada to 1900_ (1984) and Graham's _The Currency and Medals of Prince Edward Island_ (1988) may have Prince Edward Island's; archive.org only lends them, so they weren't read.
