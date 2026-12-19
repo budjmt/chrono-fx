@@ -163,8 +163,14 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | handed-off | Claude Code | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 | [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | open       |             | R-119                                        |
+| [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | claimed    | Claude Code | R-100, R-116                                 |
+| [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | claimed    | Claude Code | R-100, R-116                                 |
+| [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
+| [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | claimed    | Claude Code | R-118                                        |
+| [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | claimed    | Claude Code | R-024                                        |
+| [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | claimed    | Claude Code | R-043                                        |
 
-Next free ID: **R-125**.
+Next free ID: **R-131**.
 
 ---
 
@@ -4997,3 +5003,124 @@ metal and year, all from Wikipedia. The Bukharan tenga has 5d., 20 kopeks and 15
 - **Leads (unverified):** the _Note sur la circulation monétaire_ of 1894 for the cash; Russian sources for the tenga of Bukhara, Khiva and Kokand.
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding either is the user's decision.
+
+<a id="r-125"></a>
+
+### R-125 · Events for European currencies that have ended
+
+P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+On 2026-12-19, 76 European currencies that ended in 1800 or later had no event on the lineage timeline: ADP, ALK, BAD,
+BAN, BGM, BYB, CSD, DDM, HRD, LTT, LVR, MCF, MDC, MKN, MTP, SUR, UAK, X-AHK, X-ALF, X-ATK, X-ATT, X-CZB, X-DEA, X-DEG,
+X-DEH, X-DEP, X-DES, X-DET, X-DKC, X-DKR, X-EEM, X-ESB, X-ESE, X-ESV, X-ESY, X-EUA, X-GRP, X-HRN, X-HUK, X-HUP, X-ITH,
+X-ITM, X-ITN, X-ITR, X-ITS, X-ITV, X-LTA, X-LTS, X-LVU, X-MTS, X-NOR, X-PLB, X-PLD, X-PLG, X-PLM, X-PLO, X-PTI, X-ROU,
+X-ROW, X-RSO, X-RUA, X-SER, X-SKS, X-SUA, X-SUB, X-SUC, X-SUD, X-UAO, X-XFL, X-XTF, X-XVL, X-YUA, X-YUG, X-YUO, XEU,
+YUR.
+
+- **Question:** for each, when was it pegged, devalued, revalued, floated, made inconvertible or moved to another
+  standard, where that made no new currency?
+- **Scope:** In: each one's whole life, the best known first. Out: changes of currency, which are the lineage's; a
+  kind of event the app doesn't have.
+- **Acceptance:** S1–S5; each has an event with a checked quote, or a line saying why it has none.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
+  findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
+  question or a choice between two defensible sources goes to the user first.
+
+<a id="r-126"></a>
+
+### R-126 · Events for Asian and African currencies that have ended
+
+P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+On 2026-12-19, 106 Asian and African currencies that ended in 1800 or later had no event on the lineage timeline: AOK,
+AZM, GEK, GNS, GQE, GWE, KRH, KRO, MVP, MZE, RHD, SDD, TJR, TPE, X-AFR, X-AOE, X-AOG, X-AOM, X-AOP, X-CNF, X-CNG,
+X-CNJ, X-CNL, X-CNM, X-CNN, X-CNR, X-CNT, X-CNU, X-CNW, X-CVR, X-DZF, X-EAF, X-EAS, X-EGQ, X-ERT, X-ETM, X-GBP-ZA,
+X-GHA, X-GNR, X-GUR, X-GWR, X-HKJ, X-IDP, X-INE, X-INF, X-INH, X-INM, X-INO, X-INP, X-INW, X-IRQ, X-IRT, X-JPM, X-JPR,
+X-KER, X-KHL, X-KPA, X-KRJ, X-KRW, X-KRY, X-LAL, X-LKR, X-LRK, X-LSP, X-MAR, X-MLC, X-MMJ, X-MUD, X-MYD, X-MYJ, X-MZR,
+X-NGC, X-NIG, X-NPM, X-OMS, X-OTK, X-PHF, X-PHJ, X-REF, X-RHP, X-RNP, X-RUS, X-SKD, X-SOM, X-SOR, X-SRP, X-STE, X-STR,
+X-SVP, X-THS, X-TNR, X-TWL, X-TWY, X-TZR, X-TZS, X-TZZ, X-USD-ZW, X-VNL, X-XMB, X-XTB, X-XWP, X-ZAR, X-ZWF, YDD, ZRN,
+ZWR. Another 57 in the Americas and Oceania are left for a later task.
+
+- **Question:** as R-125.
+- **Scope:** as R-125. The colonial and occupation currencies were mostly pegged, so their pegs come first.
+- **Acceptance:** as R-125.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
+  findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
+  question or a choice between two defensible sources goes to the user first.
+
+<a id="r-127"></a>
+
+### R-127 · Coins and banknotes of the currencies in use
+
+P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+The app lists a currency's coins and notes from its Wikipedia infobox (`scripts/data/denominations.ts`). On
+2026-12-19, 69 currencies in use had no list: AFN, ALL, AWG, BIF, BOB, BRL, BWP, BZD, CDF, CHF, CLP, CRC, CUP, DJF,
+DKK, EGP, ERN, ETB, FKP, GMD, GNF, GTQ, GYD, HNL, ILS, ISK, JMD, JOD, KES, KMF, KRW, LAK, LKR, LSL, MUR, NAD, NGN,
+OMR, PAB, PGK, PHP, PLN, PYG, QAR, RSD, RWF, SCR, SDG, SHP, SOS, SRD, SSP, STN, SYP, SZL, THB, TTD, TZS, UAH, UGX,
+UYU, VES, WST, XAF, XCD, XCG, XOF, XPF, YER.
+
+- **Question:** which coins and notes does each have now, and which are common, rare or withdrawn?
+- **Scope:** In: today's coins and notes, from the central bank or mint first. Find out first why each is missing: the
+  builder may fail to read an infobox that has them. Out: commemorative pieces; ended currencies.
+- **Acceptance:** S1–S5; each has a list with its source and the date it was read, or a line saying why not.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
+  findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
+  question or a choice between two defensible sources goes to the user first.
+
+<a id="r-128"></a>
+
+### R-128 · Fuller histories for the next 57 shortest
+
+P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+On 2026-12-19, 187 currencies had no quoted passage of their own. Of these, 57 have under 700 characters of text: KWD,
+SVC, ARM, HRK, ARL, X-MWP, X-HUP, SRD, TPE, X-HTA, X-HTB, X-PTR, X-NGP, X-XWD, DDM, BSD, X-SKS, KRW, X-KPA, LVL, SSP,
+X-CLS, JOD, GNS, X-NYC, EGP, TRL, TRY, X-EGQ, BND, MGA, LSL, MTL, AFA, AFN, ETB, ILS, PTE, STD, X-ZAP, XPF, X-PGM,
+X-LKR, LBP, BYB, BYN, BYR, MOP, X-CNR, CSD, RSD, X-RSN, X-RSO, BBD, TOP, X-SCC, MMK.
+
+- **Question:** as R-118: why each was made, what it replaced, what happened to its value and how it ended.
+- **Scope:** as R-118, in `scripts/data/sources/histories.ts`, in the sources' own words. Central banks and laws
+  first; Wikipedia only where nothing better is open.
+- **Acceptance:** S1, S4, S5; each covered, or listed with what was searched; licences recorded.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
+  findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
+  question or a choice between two defensible sources goes to the user first.
+
+<a id="r-129"></a>
+
+### R-129 · Currencies still missing: the Americas and Oceania
+
+P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+R-119 and R-120 covered Asia, Africa and Europe. A search of the catalogue's names and aliases on 2026-12-19 found
+none of these. Their details are leads, all unverified: New France's card money and livre; the Republic of Texas's
+dollar; the Central American Republic's real; Gran Colombia's and New Granada's money; Buenos Aires's paper peso; the
+Dutch West Indies' guilders before the Antillean one; German Samoa's mark; Tahiti's money.
+
+- **Question:** for each, its dates, units, issuer, what it came from and became, and what it was worth: by its metal,
+  a rate or prices. Check first that an existing currency doesn't already stand for it.
+- **Deliverables:** a list ranked by the evidence; for the best supported, proposed catalogue entries, links, values
+  with tiers, a history, a symbol if one was in use, and a picture whose licence allows it. Add others found on the
+  way.
+- **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their
+  codes, is the user's decision: propose a ranked list with evidence before changing the catalogue.
+
+<a id="r-130"></a>
+
+### R-130 · Currencies still missing: before 1800
+
+P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19 · Claimed 2026-12-19 by Claude Code
+
+The catalogue's older money follows a few chains (Rome, Byzantium, the caliphates, England, France, Italy, Spain). A
+search of its names and aliases on 2026-12-19 found none of these. Their details are leads, all unverified: the Prague
+groschen; the Reichsthaler and the Conventionsthaler; the Lübeck and Teutonic Order's marks; Ragusa's money; the Swiss
+cantons' money; the Almoravid and Almohad dinars; the crusader states' bezants; Trebizond's aspers; the Visigothic
+tremissis; the coins of Aegina and Corinth; the Vijayanagara pagoda; the Yuan dynasty's paper money.
+
+- **Question:** as R-129.
+- **Deliverables:** as R-129. Read R-043's verdicts first, and prefer open sources for weight and fineness.
+- **Acceptance:** as R-129.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their
+  codes, is the user's decision: propose a ranked list with evidence before changing the catalogue.
