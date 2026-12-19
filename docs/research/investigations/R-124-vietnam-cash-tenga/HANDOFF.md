@@ -119,3 +119,8 @@ None needed. If the quan is added, the _Bulletin économique de l'Indochine_ (18
 - **No value for the quan in 1941:** Wikipedia has 4 strings to the piastre by the ordinance of 24 August 1941, but the app has no piastre rate that year.
 - **No link from the quan to the piastre.** They ran side by side, and no changeover was found.
 - **Checks:** `pnpm data:citations` passes. The rates through the rouble show the lower of two tiers, so Kokand's dollar values are C.
+
+**The limits, 2026-12-19,** at the user's request ("try to address limits"). What was added is in the report's last section. Not used:
+
+- **Local prices for the quan's own years.** No yearly rice prices in quan were found. The index is for the piastre.
+- **The Bukharan chronicle's rates and prices for 1917–20,** until the edition it comes from is found.

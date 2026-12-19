@@ -1722,7 +1722,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-VNQ', 1934) / of('X-ICP', 1934), 6.5, 1e-4);
 		expect(usd('X-VNQ', 1839)).toMatchObject({ tier: 'D' });
 		expect(usd('X-VNQ', 1894)).toMatchObject({ tier: 'C' });
-		for (const y of [1850, 1897, 1920]) none('X-VNQ', y);
+		near(of('X-VNQ', 1896) / of('X-ICP', 1896), 7.375, 1e-4);
+		expect(usd('X-VNQ', 1896)).toMatchObject({ tier: 'D' });
+		for (const y of [1850, 1903, 1920]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -1738,8 +1740,39 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(kopeks('X-UZQ', 1874), 20, 1e-4);
 		// Fixed by Russia (B), but the ruble's own rate that year is C.
 		expect(usd('X-UZQ', 1874)).toMatchObject({ tier: 'C' });
-		none('X-UZB', 1915);
+		// The gaps filled from travellers, Becker and the khanate's notes.
+		near((240 * of('GBP', 1840)) / of('X-UZV', 1840), 6, 1e-4); // pence
+		near(of('X-FRR', 1863) / of('X-UZV', 1863), 0.75, 1e-4); // francs
+		near(kopeks('X-UZV', 1918), 20, 1e-4);
+		near(kopeks('X-UZB', 1916), 15, 1e-4);
+		for (const [id, y] of [
+			['X-UZB', 1834],
+			['X-UZB', 1897],
+			['X-UZV', 1915]
+		] as const)
+			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier: 'D' });
+		none('X-UZB', 1918);
 		none('X-UZV', 1890);
+	});
+
+	it('follows local prices in Indochina 1910–42 and at Katta-Kurgan 1862–71 (R-124)', () => {
+		const vn = history.cpi.VN!;
+		// Saigon's 1942 is 1.59 times its 1929 (League of Nations), 1931 0.93 times.
+		near(at(vn, 1942)! / at(vn, 1931)!, 159 / 93, 1e-4);
+		near(at(vn, 1925)! / at(vn, 1914)!, 1.59, 1e-4);
+		near(at(vn, 1922)! / at(vn, 1910)!, 138 / 99, 1e-4);
+		expect(run(100, 'X-ICP', 1925, 'X-ICP', 1934)).toMatchObject({ ok: true, tier: 'C' });
+		// Indochina's prices are in piastres: the quan is converted first, never inflated on its own.
+		expect(run(100, 'X-VNQ', 1933, 'X-VNQ', 1934)).toMatchObject({ ok: false });
+		expect(run(100, 'X-VNQ', 1933, 'X-ICP', 1940, 'cti')).toMatchObject({ ok: true });
+		const uz = history.cpi.UZ!;
+		near(
+			at(uz, 1871)! / at(uz, 1862)!,
+			((8 / 1.6) * (4 / 1.4) * (11.2 / 7) * (2.8 / 2.2) * (7.2 / 3.3)) ** (1 / 5),
+			1e-4
+		);
+		expect(run(100, 'X-UZB', 1862, 'X-UZB', 1871)).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(100, 'X-UZB', 1871, 'UZS', 2020)).toMatchObject({ ok: false });
 	});
 
 	it('takes the Saudi riyal back to 1928 by dated rates (R-119)', () => {

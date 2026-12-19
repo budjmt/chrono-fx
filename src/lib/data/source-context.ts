@@ -2046,11 +2046,23 @@ export const CONTEXT: Record<
 		context:
 			'Egypt’s cost of living for 1929–1938 (Cairo), replacing Clio Infra’s figures, which fall far below the index after 1920; transcribed from the printed table and chained at 1939, where Clio Infra rejoins it. Egypt’s earlier years are moved to join the index at 1920. Also Danzig’s cost of living, 1935–1938.'
 	},
+	'asi-cost-of-living': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'French Indochina’s prices 1910–1930, in piastres: the cost of living of Hanoi’s working class to 1925, then Saigon’s, joined at 1925. One city stands in for the country, so C. 1923 and 1924 aren’t printed and are filled between their neighbours. Carried on to 1942 with the League of Nations’ figures for Saigon. A run of its own: nothing links it to Vietnam’s prices from 1980.'
+	},
+	'schuyler-1876': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Prices for the Bukharan tenga 1862–1871: the mean of wheat, barley, rice, mutton and mutton tallow at Katta-Kurgan, near Samarkand, compiled by a Russian officer. Five foods in one town, so D. 1870 was a year of famine. A run of its own: nothing links it to Uzbekistan’s prices today.'
+	},
 	'lon-syb-1942-44': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; and the link between Egypt’s 1938 and 1939. Transcribed from the printed table.'
+			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; the link between Egypt’s 1938 and 1939; and Indochina 1931–1942 (Saigon), at C. Transcribed from the printed table.'
 	},
 	'oenb-cpi': {
 		group: 'prices',

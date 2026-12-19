@@ -52,7 +52,8 @@ interface OlderCurrency {
 	issuers: string[];
 	region: Currency['region'];
 	years: [from: number, to: number];
-	economy: string;
+	/** Null where its issuer's prices are in another currency, against which it floated. */
+	economy: string | null;
 	symbol?: string;
 	minorUnits?: number;
 	kind?: Currency['kind'];
@@ -2730,7 +2731,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['VN'],
 		region: 'asia',
 		years: [1812, 1945],
-		economy: 'VN',
+		// Vietnam's index is in piastres, and the string's price in piastres moved: convert first, then follow prices.
+		economy: null,
 		cite: schroeder1905(279, [
 			'Ces pièces furent émises en 1812 seulement.',
 			'Cent ligatures de cuivre de six phân valaient cent vingt ligatures de zinc.'
@@ -3645,7 +3647,7 @@ export const OLDER_CURRENCIES: Currency[] = OLDER.map((o) => ({
 	validFrom: o.years[0],
 	validTo: o.years[1],
 	kind: o.kind ?? 'national',
-	economy: o.economy,
+	...(o.economy === null ? {} : { economy: o.economy }),
 	...(o.economyProxy ? { economyProxy: true } : {})
 }));
 

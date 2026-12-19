@@ -3418,6 +3418,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf'
 		}
 	},
+	'asi-cost-of-living': {
+		id: 'asi-cost-of-living',
+		name: 'Annuaire statistique de l’Indochine, cost of living of the working class, 1910–1930',
+		url: 'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
+		license: 'Official statistics (Hanoi, 1927 and 1931); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Gouvernement général de l’Indochine',
+			date: '1931',
+			title: 'Annuaire statistique de l’Indochine, 1923–1929',
+			detail: 'Pp. 266–267; for 1910–1922, the volume for 1913–1922, p. 197',
+			url: 'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF'
+		}
+	},
+	'schuyler-1876': {
+		id: 'schuyler-1876',
+		name: 'Schuyler, Turkistan (1876), vol. I: average prices at Katta-Kurgan, 1862–1871, p. 285',
+		url: 'https://archive.org/details/india.history.resource.90400',
+		license: 'Public domain (1876)',
+		ref: {
+			type: 'book',
+			author: 'Schuyler, E.',
+			date: '1876',
+			title: 'Turkistan: Notes of a Journey in Russian Turkistan, Khokand, Bukhara, and Kuldja',
+			detail: 'Vol. I, p. 285',
+			publisher: 'Sampson Low',
+			url: 'https://archive.org/details/india.history.resource.90400'
+		}
+	},
 	'lon-syb-1942-44': {
 		id: 'lon-syb-1942-44',
 		name: 'League of Nations, Statistical Year-Book 1942/44, table 95',

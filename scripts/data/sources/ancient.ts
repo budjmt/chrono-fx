@@ -834,6 +834,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1785,
 		validTo: 1920,
 		kind: 'national',
+		// Prices at Katta-Kurgan, 1862–71 (YEARBOOK_CPI).
+		economy: 'UZ',
 		wiki: 'Bukharan tenga'
 	},
 	{

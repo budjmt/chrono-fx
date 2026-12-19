@@ -5019,7 +5019,10 @@ Khiva's and Kokand's were about 20, on thinner evidence.
 
 **Integrated 2026-12-19 by Claude Code** (commit `R-124: …`), all four, as the user decided: the quan (`X-VNQ`) and the tengas of Bukhara (`X-UZB`), Khiva (`X-UZV`) and Kokand (`X-UZQ`).
 A second search gave Khiva rates for 1819, 1858 and 1873–75, and found the Russian decree of 1869 that fixed the tenga at 20 kopeks. Still open: the quan's yearly rates, from the
-_Bulletin économique de l'Indochine_ (1898 on), and the tenga after 1913.
+_Bulletin économique de l'Indochine_ (1898 on), and Bukhara's tenga after 1916.
+
+**The limits, 2026-12-19:** more rates for all but Kokand, at C and D; prices for the piastre 1910–42 and for Bukhara's tenga 1862–71; a coin for Khiva ([report](investigations/R-124-vietnam-cash-tenga/REPORT.md#third-pass-the-gaps-prices-and-khivas-coin-2026-12-19)).
+Lead: the edition of a Bukharan chronicle with prices and the tenga's rate for 1901–22.
 
 R-119 found no usable rate for either ([report, "Gaps"](investigations/R-119-asia-africa-currencies/REPORT.md#gaps-not-proposed)). The cash passed at 4 to 12 strings a piastre by
 metal and year, all from Wikipedia. The Bukharan tenga has 5d., 20 kopeks and 15 kopeks, undated.

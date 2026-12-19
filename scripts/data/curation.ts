@@ -1628,6 +1628,18 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'MXP',
+		ratio: 8,
+		years: [1883, 1883],
+		tier: 'D',
+		note: 'Derived from Hanoi’s “eight strings and some tiền” to the silver dollar, taken as 8, as a book of 1905 recalled it. Towns of Tonkin gave 6.1 to 7.1 about two years later.',
+		cite: schroeder1905(
+			312,
+			'autrefois (1883) elle se changeait facilement contre huit ligatures et quelques tiền'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
 		ratio: 46.8 / 7,
 		years: [1885, 1885],
 		tier: 'C',
@@ -1658,6 +1670,30 @@ export const FX_PEGS: Peg[] = [
 			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
 			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
 			'Sept à huit ligatures équivalent à une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (6.75 + 8) / 2,
+		years: [1896, 1896],
+		tier: 'D',
+		note: 'Derived from the middle of two regions’ rates: 6.7 to 6.8 strings of zinc cash to the piastre in Tonkin in March, and 8 strings, in copper, at Huế in June.',
+		cite: sapequesPress(
+			'L’Avenir du Tonkin, 18 March 1896',
+			'elle ne vaut que six ligatures sept ou huit tiêns'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (7.4 + 5.3) / 2,
+		years: [1897, 1897],
+		tier: 'D',
+		note: 'Derived from the middle of two rates in Tonkin: 7.4 strings to the piastre, the official rate for early May, and 5.3 at Thái Bình that winter. The piastre was falling fast.',
+		cite: sapequesPress(
+			'L’Extrême-Orient, 13 May 1897',
+			'est fixé pour la première quinzaine du mois de mai 1897 à 7 ligatures 4 tiêns'
 		)
 	},
 	{
@@ -1707,6 +1743,19 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-UZB',
+		to: 'XAG',
+		ratio: 31.1034768 / ((0.72 / 3.59) * 17.996),
+		years: [1834, 1834],
+		tier: 'D',
+		note: 'Derived from 72 kopeks in paper, in a Russian envoy’s report of 1834, at 3.59 paper rubles to the silver one (the app’s value for that year): 20 kopeks in silver, 3.61 g.',
+		cite: read(
+			'Демезон, П. И. (1834). Отчет о поездке в Бухару, as published in Записки о Бухарском ханстве (1983)',
+			'https://vostlit.narod.ru/Texts/rus4/Demeson/text2.htm',
+			'В 1 тилла—21 таньга'
+		)
+	},
+	{
+		id: 'X-UZB',
 		to: 'X-RUE',
 		ratio: (21 * 3.5) / 14.35,
 		years: [1841, 1841],
@@ -1733,6 +1782,15 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZB',
 		to: 'X-RUE',
+		ratio: 5,
+		years: [1890, 1892],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the usual rate, which speculators in silver were starting to drive down: it was 16 by 1894.',
+		cite: becker1968(158, 'the rate of exchange on Bukharan tangas was usually around 20 kopeks')
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
 		ratio: 100 / 16,
 		years: [1894, 1894],
 		tier: 'C',
@@ -1752,6 +1810,18 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-UZB',
 		to: 'X-RUE',
 		ratio: 100 / 15,
+		years: [1896, 1898],
+		tier: 'D',
+		note: 'Derived from 15 kopeks, between the 14½ of 1895 and the 15 to 15.4 of 1899. No rate was found for these years. A later account has the market anywhere from 14½ to 20 kopeks between 1893 and 1900.',
+		cite: logofet1911(
+			70,
+			'съ 1893 и по 1900 годъ колебаніе теньги на Бухарскомъ рынкѣ достигало отъ 14½ до 20 коп.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
 		years: [1899, 1899],
 		tier: 'C',
 		note: 'Derived from the State Bank’s 15 kopeks. The market had 15.4.',
@@ -1761,10 +1831,34 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-UZB',
 		to: 'X-RUE',
 		ratio: 100 / 15,
+		years: [1900, 1900],
+		tier: 'C',
+		note: 'Derived from 15 kopeks, the State Bank’s price from 1899 and “approximately the current rate” in April 1901.',
+		cite: becker1968(
+			160,
+			'a fixed rate of exchange for the tanga at 15 kopeks, approximately the current rate'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
 		years: [1901, 1913],
 		tier: 'B',
 		note: 'Derived from 15 kopeks, fixed for the whole khanate in April 1901 at Russia’s demand.',
 		cite: logofet1911(71, 'обязательно исчислялась во всемъ Ханствѣ въ 15 коп.')
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
+		years: [1914, 1916],
+		tier: 'C',
+		note: 'Derived from 15 kopeks, at which Russia bought and sold the tenga from 1901. No rate dated in these years was found, and the ruble was falling, so the silver coin may have passed for more.',
+		cite: becker1968(
+			161,
+			'After 1901 the tanga was stable as a result of Russia’s buying and selling of Bukharan currency at the fixed price'
+		)
 	},
 	{
 		id: 'X-UZV',
@@ -1782,6 +1876,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'GBP',
+		ratio: 40,
+		years: [1840, 1840],
+		tier: 'C',
+		note: 'Derived from 6 pence, as a British officer sent to Khiva in 1840 valued it. He counted a tilla, 28 tenga, as 13 to 14 shillings: 5½ to 6 pence.',
+		cite: read(
+			'Abbott, J. (1843). Narrative of a Journey from Heraut to Khiva, Moscow, and St. Petersburgh, vol. I, p. 338',
+			'https://archive.org/details/narrativeofjourn01abbouoft',
+			'silver coins of the value of 6d. each'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'GBP',
 		ratio: 240 / 7,
 		years: [1858, 1858],
 		tier: 'C',
@@ -1790,6 +1897,19 @@ export const FX_PEGS: Peg[] = [
 			'Kühlewein, E., Narrative of a Journey to Khiva, in Michell, J. and R. (1865). The Russians in Central Asia, p. 42',
 			'https://archive.org/details/cu31924023159621',
 			'the tenga, equal to about sevenpence'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-FRR',
+		ratio: 1 / 0.75,
+		years: [1863, 1863],
+		tier: 'C',
+		note: 'Derived from 75 centimes, as a traveller in Khiva in 1863 valued it: about 7 pence.',
+		cite: read(
+			'Vámbéry, A. (1868). Sketches of Central Asia, p. 239',
+			'https://archive.org/details/sketchesofcentra00vm',
+			'one tenge, seventy-five cent.'
 		)
 	},
 	{
@@ -1811,6 +1931,32 @@ export const FX_PEGS: Peg[] = [
 		years: [1903, 1913],
 		note: 'Derived from the market’s rate, about 20 kopeks (19 to 20½ in one account). Russian treasuries took it at 15.',
 		cite: masalsky1913('серебряная теньга, стоимостью на наши деньги около 20 коп.')
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1914, 1917],
+		tier: 'D',
+		note: 'Derived from 5 tenga to the ruble, the rate about 1913 and again on the khanate’s notes of 1918. No rate dated in these years was found, and the ruble was falling, so the silver coin may have passed for more.',
+		cite: read(
+			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
+			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
+			'5 таньга приравнивались 1 российскому рублю'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1918, 1919],
+		tier: 'C',
+		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin.',
+		cite: read(
+			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
+			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
+			'5 таньга приравнивались 1 российскому рублю'
+		)
 	},
 	{
 		id: 'X-UZQ',

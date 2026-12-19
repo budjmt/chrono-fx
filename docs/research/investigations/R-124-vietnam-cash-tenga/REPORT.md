@@ -221,3 +221,31 @@ Central Asia none, so these currencies would convert but have no purchasing powe
 | UNESCO, _History of Civilizations of Central Asia_, vol. V, chapter on money; an article by Alimdjanov (St Petersburg) | The links gave a web page and "not found"                             |
 | Bukhara's rate, 1914–1920                                                                     | One web search; nothing                                                                |
 | Commons: a silver coin of Khiva                                                               | Category lists only: Commons's full-text search was too busy                           |
+
+## Third pass: the gaps, prices and Khiva's coin (2026-12-19)
+
+| What | Evidence | Read as | Used |
+| --- | --- | --- | --- |
+| Bukhara, 1834 | Demaison's report: 21 tenga to the tilla, the tenga "равняется 72 коп." in paper ([vostlit](https://vostlit.narod.ru/Texts/rus4/Demeson/text2.htm)) | transcription | D, through silver at 3.59 paper roubles to the silver one (derived) |
+| Bukhara, 1890–92 | Becker p. 158: usually about 20, until speculators in the "early nineties" drove it to 16 by 1894 | text | D |
+| Bukhara, 1896–98 | Between 14½ in 1895 and 15 in 1899; Logofet p. 70 has 14½ to 20 for 1893–1900 | image (Logofet) | D, interpolated |
+| Bukhara, 1900 | Becker p. 160: 15 kopeks "approximately the current rate" in April 1901 | text | C |
+| Bukhara, 1914–16 | Becker p. 161: "After 1901 the tanga was stable as a result of Russia's buying and selling" | text | C; not dated to these years |
+| Khiva, 1840 | Abbott I, p. 338: "Tungas (silver coins of the value of 6d. each)"; 2 tillas are 28 shillings on p. 71 | image | C |
+| Khiva, 1863 | Vámbéry, _Sketches_ p. 239: "one tenge, seventy-five cent."; _Travels_: two tenghe, about 1 franc 50 | image | C |
+| Khiva, 1914–17 | 5 tenga to the rouble before and after | — | D, interpolated |
+| Khiva, 1918–19 | Bogoslovskaya and Golender (2009): 5 tenga to the rouble, on notes marked in both | web text | C |
+| Quan, 1883, 1896, 1897 | Figures already in the table above, between sources that differ | — | D |
+| Prices, Indochina 1910–42 | _Annuaire statistique_ 1913–22, p. 197; 1923–29, pp. 266–267; League of Nations 1942/44, p. 197 | image | C |
+| Prices, Katta-Kurgan 1862–71 | Schuyler I, p. 285, five foods in roubles, compiled by Grebenkin | image | D |
+| Khiva's coin | [A gold half tilla of 1271 AH](https://commons.wikimedia.org/wiki/Category:Khanate_of_Khiva), CNG, CC BY-SA 3.0 | — | gallery picture |
+
+**Found and not used**
+
+- **A Bukharan chronicle's prices, 1901–22,** quoted without a source in a [collectors' forum](https://coins.su/forum/topic/160621-buhara-seid-alim-han-10-i-20-tanga/). It has 400 roubles as 2,666 tenga in 1919–20, so still 15
+  kopeks; a silver tenga at 80 roubles late in 1920; and a man of wheat at 64¼ tenga, then 3,500 in 1916–17 and 20,000 in 1919–20. Its edition must be found first. It may be Mirza Salimbek's (a guess).
+- **Helmersen, "Khiva in its present state" (1830s):** 8 tenga to the silver rouble, 28 to the tilla, 3 to 4 tenga for a pud of wheat. The year isn't given. 12½ kopeks, against 14.3 in 1819.
+- **Vámbéry's five tenghe as three shillings** is a tax in Chinese Tartary, not Kokand.
+- **Taga (2023)** has Huế rice at 900–960 cash a phương in 1826: one famine price.
+- **Bassino and van der Eng (2021)** describe a Saigon index from 1880 but don't print it. The GPIH file states no licence and was not used.
+- **Still missing:** dated rates for Khiva in 1876–1902, Kokand before 1866, Bukhara in 1835–40, 1842–68, 1893 and after 1916, and the quan in most years.

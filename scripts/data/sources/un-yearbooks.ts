@@ -33,6 +33,8 @@ export interface YearbookCpi {
 		| 'lon-syb-1934-35'
 		| 'lon-syb-1938-39'
 		| 'lon-syb-1942-44'
+		| 'asi-cost-of-living'
+		| 'schuyler-1876'
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
 		| 'nicb-1927'
@@ -119,6 +121,41 @@ function bulgaria(): Record<number, number> {
 /** Index values for consecutive years from `first`. */
 const from = (first: number, ...values: number[]): Record<number, number> =>
 	Object.fromEntries(values.map((v, i) => [first + i, v]));
+
+/** R-124: the general index for Hanoi's working class on 1910–14 = 100, then Saigon's from 1925. */
+const INDOCHINA: Record<number, number> = (() => {
+	const hanoi = from(1910, 99, 100, 104, 99, 97, 98, 113, 111, 115, 134, 151, 140, 138);
+	const at1925 = (159 * hanoi[1914]!) / 100;
+	const saigon = from(1925, 100, 99, 103, 106, 113, 121);
+	return {
+		...hanoi,
+		...Object.fromEntries(Object.entries(saigon).map(([y, v]) => [y, (v * at1925) / 100]))
+	};
+})();
+
+/**
+ * R-124: average prices at Katta-Kurgan in roubles, 1862–71 (Schuyler 1876, vol. I, p. 285, from Grebenkin):
+ * wheat, barley and rice a batman, mutton and mutton tallow a pud. The index is the geometric mean of the
+ * five, 1862 = 100. The tenga was about 20 kopeks throughout, so it serves for the tenga.
+ */
+const KATTA_KURGAN_PRICES: Record<number, number[]> = {
+	1862: [1.6, 1.4, 7, 2.2, 3.3],
+	1863: [2.4, 2, 6.4, 2.4, 3.6],
+	1864: [2.8, 2.2, 6.8, 2.4, 4],
+	1865: [2.8, 2.4, 7.2, 2.4, 4],
+	1866: [3.2, 2.2, 7.6, 2.4, 4.4],
+	1867: [3.2, 2.4, 8, 2.4, 4.4],
+	1868: [4, 2.6, 9.2, 2.4, 4.4],
+	1869: [3.2, 2.4, 9.6, 2.8, 4.8],
+	1870: [14.4, 11.2, 18, 7.2, 25.6],
+	1871: [8, 4, 11.2, 2.8, 7.2]
+};
+const KATTA_KURGAN: Record<number, number> = Object.fromEntries(
+	Object.entries(KATTA_KURGAN_PRICES).map(([y, p]) => [
+		y,
+		100 * p.reduce((m, v, i) => m * (v / KATTA_KURGAN_PRICES[1862]![i]!), 1) ** (1 / p.length)
+	])
+);
 
 /**
  * R-114: prices in the capitals of Portugal's African colonies. Portugal's overseas yearbook to 1953,
@@ -262,6 +299,37 @@ const PORTUGUESE_AFRICA: YearbookCpi[] = [
 ];
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	{
+		// R-124: Hanoi's working class, then Saigon's. The yearbook's 1913–22 volume has 1910–14 = 100, and its
+		// 1923–29 volume 159 for 1925 on 1914 = 100. 1923 and 1924 aren't printed.
+		area: 'VN',
+		source: 'asi-cost-of-living',
+		where:
+			'working class, Hanoi to 1925 (1913–22 volume, p. 197, and 1923–29 volume, p. 267), then Saigon (1923–29 volume, p. 266), chained at 1925',
+		values: INDOCHINA,
+		separate: [1910, 1930],
+		tier: () => 'C',
+		scope: () => 'Prices in piastres, for one city’s workers.'
+	},
+	{
+		area: 'VN',
+		source: 'lon-syb-1942-44',
+		where: 'table 95, p. 197 (cost of living, Saigon, 1929 = 100)',
+		values: from(1930, 107, 93, 81, 75, 69, 69, 70, 83, 95, 97, 113, 124, 159),
+		separate: [1930, 1942],
+		tier: () => 'C',
+		scope: () => 'Prices in piastres, for one city: food, rent and other costs.'
+	},
+	{
+		area: 'UZ',
+		source: 'schuyler-1876',
+		where: 'p. 285 (average prices at Katta-Kurgan)',
+		values: KATTA_KURGAN,
+		separate: [1862, 1871],
+		tier: () => 'D',
+		scope: (y) =>
+			`The mean of five foods in one town of the Zarafshan valley, Bukhara’s until 1868 (derived).${y === 1870 ? ' 1870 was a year of famine.' : ''}`
+	},
 	// R-020: state prices. Nothing joins them to the years before (CPI_BREAKS).
 	{
 		area: 'RU',
@@ -1449,7 +1517,10 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	JP: [1791],
 	RO: [1961],
 	DJ: [1989],
-	ZW: [2009]
+	ZW: [2009],
+	// R-124: Bukhara's prices of 1862–71 in roubles and tenga, and Indochina's to 1942 in piastres.
+	UZ: [1991],
+	VN: [1980]
 };
 
 /**

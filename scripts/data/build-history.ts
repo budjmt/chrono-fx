@@ -332,6 +332,8 @@ const SHORT: Record<string, string> = {
 	'lon-syb-1934-35': 'the League of Nations Statistical Year-Book 1934/35',
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
 	'lon-syb-1942-44': 'the League of Nations Statistical Year-Book 1942/44',
+	'asi-cost-of-living': 'the Annuaire statistique de l’Indochine',
+	'schuyler-1876': 'Schuyler, Turkistan (1876)',
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
 	'imf-cr-96-104': 'the IMF report on Bosnia (1996)',
 	'wb-arm-1996': 'Armenia’s statistics office',
@@ -1634,6 +1636,15 @@ const PLACE_OF: Record<
 	'un-syb-1968': portugueseAfrica,
 	'un-syb-1974': portugueseAfrica,
 	'un-syb-1979': portugueseAfrica,
+	// R-124.
+	'asi-cost-of-living': (y) => ({
+		place: y < 1926 ? 'Hanoi' : 'Saigon',
+		kind: 'city',
+		measure: 'basket'
+	}),
+	'lon-syb-1942-44': (_y, e) =>
+		e === 'VN' ? { place: 'Saigon', kind: 'city', measure: 'basket' } : undefined,
+	'schuyler-1876': () => ({ place: 'Katta-Kurgan', kind: 'city', measure: 'basket' }),
 	// Britain's index inside Scotland's series (R-040).
 	'clio-cpi': (_y, e) =>
 		e === 'GB-SCT' ? { place: 'Britain', kind: 'region', measure: 'basket' } : undefined

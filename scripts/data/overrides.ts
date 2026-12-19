@@ -5033,6 +5033,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	// R-124
+	'X-UZV': [
+		{
+			file: 'Inaqids (Khanate of Khiva). Qutlugh Murad. AH 1271-1272 AD 1856. AV Half Tilla (17mm, 2.22 g, 5h). Khwarezm mint. Dated AH 1271 (AD 1856).jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Gold half tilla of Qutlugh Murad Khan, Khiva, 1271 AH (about 1855), a coin worth several silver tenga'
+		}
+	],
 	'X-VNQ': [
 		{
 			file: '6van TuDuc Hanoi 1ar85 (8561828944).jpg',
