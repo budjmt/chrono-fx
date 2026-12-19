@@ -1650,8 +1650,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    (`scripts/data/island-premiums.ts`, with each volume's ark). They replace the estimates for 1883–1924 and give 1925–37: the
    premium stayed within about 2% of par from 1910. "1908" (bpt6k1424695g) holds 1908–09 to 1920–21 without 1911–12 and 1913–14,
    "1921" (bpt6k1424696w) 1921–22 to 1936–37 without 1930–31. The volumes for 1873–74, 1875–76, 1876–79, 1880–81 and 1882–83 state no rate.
-   Not checked on the page images: Martinique's table for 1914–15 and the figures after 1910, which no other source read
-   repeats. For Réunion the reports give 7¼–10¼% in 1903–04 and 13–17¾% in 1905–06, Ceccaldi's table 7¼–18 and 15–20¾%: the
+   The figures the text garbles were read on the page images on 2026-12-19: Martinique's for 1890–93, 1901–02 (2½ then 1½%, where
+   Ceccaldi has 2 and 1½) and 1914–15, Réunion's for 1885–86 and 1892–93, which are printed without dates. The other figures after 1910 rest on the text alone, and no other
+   source read repeats them. For Réunion the reports give 7¼–10¼% in 1903–04 and 13–17¾% in 1905–06, Ceccaldi's table 7¼–18 and 15–20¾%: the
    reports are used. Lead for 1938–43: the Journal officiel's later reports, if any were printed. Read without result: Laporte (1908), Zay (1892), the Comité de
    l'Amérique française's paper on the banks, the Banque de la Guadeloupe's report on its privilege. It has no symbol or picture yet.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the

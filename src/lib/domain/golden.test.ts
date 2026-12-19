@@ -399,7 +399,11 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-REF', 1882), 1.025, 1e-4);
 		near(perFranc('X-MQF', 1859), 1.15, 1e-4);
 		near(perFranc('X-MQF', 1897), 1.115, 1e-4);
+		// 1% to June 1901, then 2½ and 1½% without dates.
+		near(perFranc('X-MQF', 1901), 1 + (181 * 0.01 + 184 * 0.02) / 365, 1e-5);
 		near(perFranc('X-MQF', 1904), 1.015, 1e-4);
+		// ¼%, ½% from 18 September 1914, par from 9 April 1915.
+		near(perFranc('X-MQF', 1914), 1 + (260 * 0.0025 + 105 * 0.005) / 365, 1e-5);
 		near(perFranc('X-MQF', 1905), 1 + (80 * 0.015 + 285 * 0.0025) / 365, 1e-5);
 		// Réunion: 13–17¾% in 1905–06 and 4¼–17¾% in 1906–07.
 		near(perFranc('X-REF', 1906), 1 + (181 * 0.15375 + 184 * 0.11) / 365, 1e-4);

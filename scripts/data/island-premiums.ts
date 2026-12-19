@@ -4,7 +4,8 @@
  *
  * Gallica refuses automated readers: the reports were read in the user's browser, in Gallica's own text of
  * the scans, on 2026-12-18. So their passages aren't checked again when the data is built (`read`), except
- * the two the user downloaded (1893–94 and 1904–05). "go" for 90 and broken spacing are put right in them.
+ * the two the user downloaded (1893–94 and 1904–05). The figures the text garbles were read on the page images
+ * on 2026-12-19: Martinique's for 1890–93, 1901–02 and 1914–15, Réunion's for 1885–86 and 1892–93. "go" for 90 and broken spacing are put right in them.
  *
  * Rates are the bank's price for bills on Paris at 90 days, and from the years marked "at sight", at sight:
  * the later reports give no other. The two differ by about a point.
@@ -179,7 +180,14 @@ export const MARTINIQUE: Step[] = [
 		percent: 1,
 		cite: report(1900, undefined, 'a été maintenu à 1 p. 0/0 pendant tout l’exercice')
 	},
-	{ from: '1901-07-01', percent: 1.75, tier: 'C', cite: CECCALDI },
+	// Saint-Pierre and the bank's accounts were destroyed in May 1902: the summary table alone gives a rate.
+	// Ceccaldi's table has 2 and 1½.
+	{
+		from: '1901-07-01',
+		percent: 2,
+		tier: 'C',
+		cite: report(1901, 46, '2 1/2 puis 1 1/2 p. 0/0.')
+	},
 	{
 		from: '1902-07-01',
 		percent: 1.5,
@@ -223,15 +231,10 @@ export const MARTINIQUE: Step[] = [
 			"Au cours de l'exercice, le taux du change a subi les modifications suivantes"
 		)
 	},
-	{
-		from: '1914-09-18',
-		percent: 0.5,
-		tier: 'C'
-	},
+	{ from: '1914-09-18', percent: 0.5 },
 	{
 		from: '1915-04-09',
 		percent: 0,
-		tier: 'C',
 		cite: report(1915, 9, 'le taux du change a été au pair pour les traites à 90 jours de vue')
 	},
 	{
