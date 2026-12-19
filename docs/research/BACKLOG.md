@@ -164,7 +164,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 | [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | handed-off | Claude Code | R-119                                        |
 | [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | done       | Claude Code | R-100, R-116                                 |
-| [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | claimed    | Claude Code | R-100, R-116                                 |
+| [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | done       | Claude Code | R-100, R-116                                 |
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | handed-off | Claude Code | R-024                                        |
@@ -5058,6 +5058,10 @@ ZWR. Another 57 in the Americas and Oceania are left for a later task.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
+
+**Done 2026-12-19 by Claude Code** (commit `R-126: …`): [report](investigations/R-126-asia-africa-events/REPORT.md). 180 events for 85 of the 106 are in the
+app, in `scripts/data/currency-events-asia-africa.ts` (28 at A, 147 at B, 5 at C). The report says why each of the other 21 has none, and where the main
+source, Schuler's tables, was found wrong. Still open: tier A for the currency boards' pegs, if a person can download the Johns Hopkins papers.
 
 <a id="r-127"></a>
 

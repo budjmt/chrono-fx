@@ -2498,6 +2498,22 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://fr.wikipedia.org/w/index.php?title=Livre_tournois&action=render',
 		html: true
 	},
+	// Kurt Schuler's tables of exchange-rate arrangements, country by country, with their laws (R-126).
+	// Both pages call themselves works in progress, and have left the web: read in the Wayback Machine.
+	'schuler-africa-2005': {
+		citation:
+			'Schuler, K. (2005). Tables of modern monetary history: Africa (3rd version, work in progress). Currency boards and dollarization',
+		url: 'https://web.archive.org/web/20060113084951/http://users.erols.com/kurrency/africa.htm',
+		text: 'https://web.archive.org/web/20060113084951id_/http://users.erols.com/kurrency/africa.htm',
+		html: true
+	},
+	'schuler-asia-2005': {
+		citation:
+			'Schuler, K. (2005). Tables of modern monetary history: Asia (3rd version, work in progress). Currency boards and dollarization',
+		url: 'https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/asia.htm',
+		text: 'https://web.archive.org/web/20060113080122id_/http://users.erols.com/kurrency/asia.htm',
+		html: true
+	},
 	// The debased coins of the Seven Years' War, and Prussian courant as their measure to 1820.
 	'dewiki-ephraimiten': {
 		citation: 'Wikipedia (Deutsch), „Ephraimiten“',

@@ -265,6 +265,38 @@ describe('currency events (R-100)', () => {
 			expect(CURRENCY_EVENTS.filter((e) => e.currency === code)).toEqual([]);
 	});
 
+	it('gives the ended Asian and African currencies their pegs and devaluations (R-126)', () => {
+		// Sterling colonies: the IMF's schedules of 1947 and 1950.
+		for (const [id, first, second] of [
+			['X-XWP', 0.248139, 0.357143],
+			['X-SRP', 0.248139, 0.357143],
+			['X-EAS', 4.96278, 7.14286]
+		] as const) {
+			expect(find(id, '1946-12-18')).toMatchObject({ kind: 'peg', rate: first, tier: 'A' });
+			expect(find(id, '1949-09-18')).toMatchObject({
+				kind: 'devaluation',
+				rate: second,
+				against: 'USD',
+				tier: 'A',
+				source: 'event-imf'
+			});
+		}
+		expect(find('X-MYD', '1946-12-18')!.rate).toBeCloseTo(2.1269, 4);
+		expect(find('AOK', '1977-01-08')).toMatchObject({ rate: 29.918, tier: 'A' });
+		expect(find('GQE', '1980-06-21')).toMatchObject({ rate: 2, against: 'ESP', tier: 'A' });
+		// The month is the League's; the mark rate of 1904 is 15 rupien to 20 marks, not the reverse.
+		expect(find('X-CNU', '1935-11-03')).toMatchObject({ kind: 'peg', source: 'event-league' });
+		expect(find('X-TZR', '1904')).toMatchObject({ rate: 0.75, against: 'X-DEG' });
+		expect(find('KRH', '1955-08-15')).toMatchObject({ rate: 500, tier: 'A' });
+		expect(find('X-IDP', '1952-02-04')).toMatchObject({ rate: 11.4, tier: 'A' });
+		expect(find('RHD', '1975-09-22')).toMatchObject({ tier: 'B', source: 'event-schuler' });
+		expect(find('X-ZAR', '1826-01-01')!.rate).toBeCloseTo(13.3333, 4);
+		// UN rates put the riel's fall in 1969, with the franc's, not in 1968.
+		expect(find('X-KHL', '1969')).toMatchObject({ kind: 'devaluation', rate: 55.54 });
+		expect(find('X-KHL', '1968-08-18')).toBeUndefined();
+		expect(find('X-HKJ', '1942')).toMatchObject({ kind: 'revaluation', rate: 0.25 });
+	});
+
 	it('takes the years since 2000, and the currencies that had none, from central banks and the IMF (R-117)', () => {
 		expect(find('ALL', '1992-01-20')).toMatchObject({ kind: 'devaluation', rate: 62, tier: 'A' });
 		expect(find('ARS', '2002-01-10')).toMatchObject({ rate: 1.4, against: 'USD', tier: 'A' });

@@ -101,7 +101,7 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'A',
 		context:
-			'Pegs, devaluations, revaluations and floats, most of them since 1990, each from the central bank or government that made the change, marked on the currencies’ lines in the lineage timeline. Where only a study or a market report dates the change, the event is rated B.'
+			'Pegs, devaluations, revaluations and floats, most of them since 1990, each from the central bank or government that made the change, marked on the currencies’ lines in the lineage timeline. Where only a study, a history or a market report dates the change, the event is rated B.'
 	},
 	'event-world-bank': {
 		group: 'lineage',
@@ -115,11 +115,17 @@ export const CONTEXT: Record<
 		context:
 			'The dates when some changes of parity took effect, from the footnotes to its exchange-rate tables, and the Reichsmark’s gold parity of 1924, from the 1914–1941 volume’s rates for gold reserves; marked on the currencies’ lines in the lineage timeline.'
 	},
+	'event-schuler': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Pegs, devaluations, revaluations and floats of African and Asian currencies that have ended, with their dates, from an economist’s draft tables of each country’s exchange-rate arrangements and the laws behind them, marked on the currencies’ lines in the lineage timeline.'
+	},
 	'event-league': {
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The returns to gold of 1925–1929, from the notes to the 1929 year-book’s exchange table, and when about thirty currencies left the gold standard in 1929–1934, from the 1934/35 year-book’s table of currency depreciation; and, from the editions to 1941/42, changes of parity in central and eastern Europe in 1931–1940, marked on their lines in the lineage timeline.'
+			'The returns to gold of 1925–1929, from the notes to the 1929 year-book’s exchange table, and when about thirty currencies left the gold standard in 1929–1934, from the 1934/35 year-book’s table of currency depreciation; and, from the editions to 1941/42, changes of parity in central and eastern Europe in 1931–1940 and the pegs of China and occupied China in 1935–1941, marked on their lines in the lineage timeline.'
 	},
 	'event-conant-1915': {
 		group: 'lineage',

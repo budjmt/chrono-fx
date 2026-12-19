@@ -1,0 +1,181 @@
+currency,date,kind,rate,against,tier,sources,text
+AOK,1977-01-08,peg,29.918,USD,A,imf-areaer-1990 p. 10; bundesbank-metadata p. 8,"Introduced at the escudo’s peg of 29.918 to the US dollar, which the kwanza kept to its end."
+AZM,1994-05-24,float,,,B,bundesbank-metadata p. 18,"Left to float, after its peg to the Russian rouble."
+GEK,1993-04-05,peg,1,RUR,B,bundesbank-metadata p. 94,"Introduced at par with the rouble, beside which it circulated."
+GEK,1993-08-03,float,,,B,bundesbank-metadata p. 94,Left to float when it became the only legal tender.
+GNS,1972-10-02,peg,22.736,USD,B,schuler-africa-2005; bundesbank-metadata p. 105,"Introduced at 22.736 to the US dollar, the Guinean franc’s rate in the new unit."
+GNS,1973-02-13,revaluation,20.463,USD,B,schuler-africa-2005,Kept its value in gold when the US dollar was devalued: from 22.736 to 20.463 sylis to the dollar.
+GNS,1975-06-11,peg,,,A,imf-areaer-1983 p. 224; bundesbank-metadata p. 105,"Pegged to the IMF’s special drawing right, at 24.6853 sylis, instead of the US dollar."
+GQE,1975,peg,1,ESP,A,imf-areaer-1981 p. 152,Introduced at par with the Spanish peseta.
+GQE,1977-07-12,peg,,,A,imf-areaer-1981 p. 152,"Left the peseta, which Spain had devalued, for a basket of currencies. Most exchange dealings stopped."
+GQE,1979-04-09,peg,,,A,imf-areaer-1981 p. 152,Pegged to the IMF’s special drawing right at 90 ekuele.
+GQE,1979-08-06,peg,1,ESP,A,imf-areaer-1981 p. 152,"Pegged to the Spanish peseta again, at par."
+GQE,1980-06-21,devaluation,2,ESP,A,imf-areaer-1981 p. 153,"Devalued by half, from 1 to 2 ekuele to the Spanish peseta."
+GWE,1914-01-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
+KRH,1953-02-15,peg,60,USD,B,schuler-asia-2005,"Introduced at 60 to the US dollar, the won’s rate in the new unit."
+KRH,1953-12-15,devaluation,180,USD,A,imf-ar-1954 p. 99; schuler-asia-2005,Devalued from 60 to 180 to the US dollar.
+KRH,1955-08-15,devaluation,500,USD,A,imf-ar-1956 p. 109,Devalued from 180 to 500 to the US dollar.
+KRH,1960-02-23,devaluation,650,USD,A,imf-ar-1960 p. 131,Devalued from 500 to 650 to the US dollar.
+KRH,1961-01-01,devaluation,1000,USD,B,schuler-asia-2005,"Devalued from 650 to 1,000 to the US dollar, and the rates unified."
+KRH,1961-02-02,devaluation,1250,USD,B,schuler-asia-2005; imf-ar-1962 p. 206,"Devalued from 1,000 to 1,250 to the US dollar."
+KRO,1945,peg,15,USD,B,schuler-asia-2005,"Pegged to the US dollar at 15, in October."
+KRO,1947-07-15,devaluation,50,USD,B,schuler-asia-2005,Devalued from 15 to 50 to the US dollar.
+KRO,1948-10-01,devaluation,450,USD,B,schuler-asia-2005,Devalued from 50 to 450 to the US dollar.
+KRO,1950-05-01,devaluation,1800,USD,B,schuler-asia-2005,"Official rate devalued from 450 to 1,800 to the US dollar."
+KRO,1950-11-01,devaluation,2500,USD,B,schuler-asia-2005,"Devalued from 1,800 to 2,500 to the US dollar, in the Korean War."
+KRO,1951-04-01,devaluation,6000,USD,B,schuler-asia-2005,"Devalued from 2,500 to 6,000 to the US dollar."
+MVP,1947,peg,13.33333,GBP,B,schuler-asia-2005,"Introduced at 13⅓ to the pound, the Indian and Ceylonese rupees’ rate."
+MVP,1967-11-22,revaluation,11.4286,GBP,B,schuler-asia-2005,Did not follow sterling down: from 13⅓ to 11.4286 to the pound.
+MVP,1979,devaluation,7.5,USD,B,schuler-asia-2005,Steadied at about 7.50 to the US dollar from April. The old official rate of 3.93 was kept for government accounts.
+MZE,1914-01-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo. It passed below par in the 1920s.
+MZE,1977-03-11,peg,,,B,bundesbank-metadata p. 168,"Pegged to a basket of currencies, in place of par with the Portuguese escudo."
+RHD,1970-02-17,peg,0.7142857,USD,B,schuler-africa-2005,"Introduced at 1.40 US dollars, half the Rhodesian pound."
+RHD,1971,peg,1,ZAR,B,schuler-africa-2005,"Pegged to the South African rand at par, in August."
+RHD,1971-12-20,peg,0.6578947,USD,B,schuler-africa-2005,"Pegged to the US dollar again, at 1.52 dollars, after the dollar was devalued."
+RHD,1972-06-30,float,,,B,schuler-africa-2005,"Left to float, a week after sterling. Pegged again at 1.52 US dollars in October."
+RHD,1973-02-14,revaluation,0.591716,USD,B,schuler-africa-2005,Kept its value in gold when the US dollar was devalued: from 1.52 to 1.69 dollars.
+RHD,1973-06-05,revaluation,0.5640158,USD,B,schuler-africa-2005,"Revalued with the South African rand, from 1.69 to 1.773 US dollars."
+RHD,1975-09-22,devaluation,0.625,USD,B,schuler-africa-2005,"Devalued the same day as the South African rand, but by less: from 1.773 to 1.60 US dollars."
+RHD,1977-10-13,devaluation,0.6666667,USD,B,schuler-africa-2005,Devalued from 1.60 to 1.50 US dollars.
+RHD,1978-04-03,devaluation,0.6798097,USD,B,schuler-africa-2005,Devalued from 1.50 to 1.471 US dollars.
+RHD,1980-03-07,peg,,,B,schuler-africa-2005,"Pegged to a basket of six currencies, in place of the US dollar and the rand."
+SDD,1998-10-21,float,,,B,schuler-africa-2005; bundesbank-metadata p. 229,"The official rate unified with the free one, and left to float."
+SDD,1999,peg,258,USD,B,schuler-africa-2005,"Held at about 258 to the US dollar, the rate it kept until 2004."
+TJR,1995-05-10,float,,,B,bundesbank-metadata p. 237,"Introduced with a floating rate, in place of the Russian rouble."
+TPE,1959,peg,1,PTE,B,Wikipedia: Portuguese Timorese escudo,Introduced at par with the Portuguese escudo.
+X-AOE,1958-12-31,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
+X-AOE,1976,peg,29.918,USD,A,imf-areaer-1990 p. 10; schuler-africa-2005,"Pegged to the US dollar at 29.918 in May, in place of the Portuguese escudo, after independence."
+X-AOG,1928-08-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
+X-AOM,1861,devaluation,,,B,schuler-africa-2005,"The old paper reals were called in at 62.5% of their face value, and the real was put at par with Portugal’s."
+X-AOP,1914-01-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo. From about 1922 it passed below par.
+X-CNF,1938,peg,1,JPY,B,lon-yearbook-1941-42 p. 186,"Introduced at par with the Japanese yen, in March."
+X-CNG,1948-08-19,peg,,,B,schuler-asia-2005,"Introduced at 0.2217 g of gold, about a quarter of a US dollar, though never paid in gold."
+X-CNG,1948-11-11,devaluation,20,USD,B,schuler-asia-2005,"Devalued to 20 to the US dollar, a fifth of its value three months before."
+X-CNJ,1937,peg,1,JPY,B,Wikipedia: History of Chinese currency,Introduced at par with the Japanese yen.
+X-CNM,1935,peg,1,JPY,B,lon-yearbook-1941-42 p. 186; Wikipedia: History of Chinese currency,"Taken off silver and pegged to the Japanese yen at par, by September."
+X-CNN,1941,peg,4,JPY,B,lon-yearbook-1941-42 p. 186,Held at a quarter of a Japanese yen in December.
+X-CNU,1935-11-03,peg,3.361345,USD,B,lon-yearbook-1941-42 p. 185,"China left the silver standard, and fixed the yuan at 14½ pence sterling and 29¾ US cents."
+X-CNU,1938,float,,,B,lon-yearbook-1941-42 p. 185,"The fixed rate given up in March, in the war with Japan."
+X-CNU,1941-08-18,peg,18.82353,USD,B,schuler-asia-2005,Pegged at 5.3125 US cents (18.82 to the dollar) by the Stabilization Board.
+X-CNU,1942-07-10,devaluation,20,USD,B,schuler-asia-2005,Pegged to the US dollar at 20.
+X-CNU,1946-03-08,devaluation,2020,USD,B,schuler-asia-2005,"Devalued to 2,020 to the US dollar, after the wartime inflation."
+X-CNU,1946-08-19,devaluation,3350,USD,B,schuler-asia-2005,"Devalued from 2,020 to 3,350 to the US dollar."
+X-CNU,1947-02-17,devaluation,12000,USD,B,schuler-asia-2005,"Devalued from 3,350 to 12,000 to the US dollar. An open market rate ran beside it from August."
+X-CVR,1853-10-19,peg,1,X-PTR,B,schuler-africa-2005,"A decree gave coins the same values in Cape Verde as in Portugal, so the real was at par with Portugal’s."
+X-DZF,1960-01-01,peg,1,FRF,B,schuler-africa-2005,"Introduced with the new French franc, at par with it."
+X-EAF,1920,peg,10,GBP,B,schuler-africa-2005,"Introduced at 2 shillings sterling, at par with the rupee it replaced."
+X-EAS,1922-01-01,peg,20,GBP,B,schuler-africa-2005,"Introduced at par with the British shilling, under a currency board."
+X-EAS,1946-12-18,peg,4.96278,USD,A,imf-ar-1947 p. 76,"First par value agreed with the IMF, at 20 shillings to the pound sterling."
+X-EAS,1949-09-18,devaluation,7.14286,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
+X-EGQ,1834-04-09,peg,,,B,schuler-africa-2005; pamuk-2000 p. 177,"Put on both gold and silver by Muhammad Ali’s reform, after decades of debasement."
+X-ERT,1890-08-10,peg,0.2,ITL,B,schuler-africa-2005,"Introduced at 5 Italian lire, to pass for the Maria Theresa thaler. It held less silver, and people refused it."
+X-ETM,1894,peg,1,X-ATT,B,schuler-africa-2005,Introduced at par with the silver Maria Theresa thaler.
+X-ETM,1931,peg,,,B,schuler-africa-2005,"Tied to sterling in August, to end the swings between silver and gold. Britain left gold in September."
+X-GNR,1960-03-01,peg,50,FRF,B,schuler-africa-2005,Introduced at the CFA franc’s rate of 50 to the new French franc.
+X-GNR,1972-01-01,revaluation,227.36,USD,B,schuler-africa-2005,Kept its value in gold when the US dollar was devalued: from 246.853 to 227.36 francs to the dollar.
+X-GUR,1959,peg,1,INR,B,schuler-asia-2005,"Introduced at par with the Indian rupee, for use only in the Gulf."
+X-GUR,1966-06-06,peg,13.33333,GBP,B,schuler-asia-2005,Held at its old rate of 13⅓ to the pound when India devalued its own rupee.
+X-GWR,1853-10-19,peg,1,X-PTR,B,schuler-africa-2005,"A decree brought in Portugal’s values for coins, so the real was at par with Portugal’s."
+X-HKJ,1942,revaluation,0.25,HKD,B,schuler-asia-2005,"Raised from 2 to 4 Hong Kong dollars in the summer, by order."
+X-HKJ,1942-01-02,peg,0.5,HKD,B,schuler-asia-2005,"Set at 2 Hong Kong dollars, and nominally at par with the Japanese yen."
+X-IDP,1949-11-02,peg,1,NLG,B,schuler-asia-2005,"Set at par with the Dutch guilder, at independence."
+X-IDP,1952-02-04,devaluation,11.4,USD,A,imf-ar-1952 p. 73,"Official rate devalued from 3.80 to 11.40 to the US dollar, and the exchange certificates of 1950 ended."
+X-IDP,1959-08-25,devaluation,45,USD,B,schuler-asia-2005,Devalued from 11.40 to 45 to the US dollar.
+X-INE,1959-01-02,peg,1,PTE,B,schuler-asia-2005,"Introduced at par with the Portuguese escudo, as in Portugal’s other colonies."
+X-INF,1946-12-18,peg,3.30852,USD,A,imf-ar-1947 p. 75,"First par value agreed with the IMF, at 36 French francs, level with the Indian rupee."
+X-INF,1949-09-18,devaluation,4.7619,USD,A,imf-ar-1950 p. 148,"Devalued with the Indian rupee, from 3.30852 to 4.7619 to the US dollar."
+X-INO,1918,peg,1.166667,INR,C,schuler-asia-2005,"Fixed by Hyderabad’s currency act at 7 to 6 Indian rupees, a rate kept to its end."
+X-INP,1881,peg,1,INR,C,Wikipedia: Portuguese Indian rupia; schuler-asia-2005,"New silver coins struck by British India for Goa, equal to the Indian rupee."
+X-IRQ,1930-03-01,peg,59.75,GBP,B,schuler-asia-2005,"Fixed at 59.75 to the pound, after a fall in the price of silver."
+X-JPM,1609,peg,50,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate set at 50 monme of silver to the gold ryō. The market rate moved around it.
+X-JPM,1700,devaluation,60,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate changed from 50 to 60 monme of silver to the gold ryō.
+X-JPR,1860,devaluation,,,B,schuler-asia-2005,"Recoined with less gold (2.0 g), to stop gold flowing abroad after Japan opened to foreign trade."
+X-JPR,1868-05-25,inconvertible,,,B,schuler-asia-2005,"The new Meiji government issued paper money to pay for the civil war, and it passed for less than gold."
+X-KER,1920-03-02,revaluation,10,GBP,B,Wikipedia: East African rupee; schuler-africa-2005,"Fixed at 2 shillings sterling, up from 1s 4d (15 rupees to the pound), after silver rose in the First World War."
+X-KHL,1956-03-26,peg,35,USD,B,schuler-asia-2005,"Defined in gold, at 35 to the US dollar. It had been tied only to the French franc."
+X-KHL,1969,devaluation,55.54,USD,B,un-syb-26 p. 673; schuler-asia-2005,"Devalued from 35 to 55.54 to the US dollar, in August."
+X-KHL,1971-10-29,devaluation,140,USD,B,schuler-asia-2005,"Devalued from 55.54 to 140 to the US dollar, in the civil war, and the rates unified."
+X-KHL,1972,devaluation,187,USD,B,schuler-asia-2005,"Official rate devalued to 187 to the US dollar in November, from 130. It was cut again in 1973, and then crept down."
+X-KPA,1958,peg,,,C,schuler-asia-2005,Tied to the Soviet rouble.
+X-KRW,1905-06-01,peg,1,JPY,B,schuler-asia-2005,"Put on gold, at par with the Japanese yen, on the advice of a Japanese financial adviser."
+X-KRY,1917-09-16,inconvertible,,,B,schuler-asia-2005,"Left gold with Japan in the First World War, and stayed at par with the Japanese yen."
+X-LAL,1976-06-15,peg,200,USD,B,schuler-asia-2005,Introduced at an official 200 to the US dollar.
+X-LAL,1978-05-01,devaluation,400,USD,B,schuler-asia-2005,"Official rate devalued from 200 to 400 to the US dollar, one rate for all dealings."
+X-LKR,1812-03-10,peg,11.42857,GBP,B,chalmers-1893 p. 354; schuler-asia-2005,Rated at 1s 9d sterling. The paper money passed for less within two years.
+X-LKR,1825,devaluation,13.33333,GBP,B,chalmers-1893 p. 355,"Cut from 1s 9d to 1s 6d sterling, as sterling became Ceylon’s money."
+X-LRK,1957-08-05,peg,35,USD,B,schuler-asia-2005,Official rates set at 35 to the US dollar and 98 to the pound. It had been tied only to the French franc.
+X-LRK,1958-10-10,devaluation,80,USD,B,schuler-asia-2005,"Devalued from 35 to 80 to the US dollar, its anchor from then on."
+X-LRK,1964-01-01,devaluation,240,USD,B,schuler-asia-2005,"Official rate devalued from 80 to 240 to the US dollar, beside a free rate of about 500."
+X-LRK,1972-04-03,devaluation,600,USD,B,schuler-asia-2005,Rates unified at 600 to the US dollar; the official rate had been 240.
+X-LRK,1975-03-31,devaluation,750,USD,B,schuler-asia-2005,Devalued from 600 to 750 to the US dollar.
+X-LSP,1920-05-01,peg,0.05,X-FRR,B,schuler-asia-2005,"Pegged at 20 French francs, in place of the Egyptian pound."
+X-LSP,1941-11-12,peg,8.83125,GBP,B,schuler-asia-2005,"Tied to sterling, at 8.83 to the pound, under the Free French."
+X-LSP,1947-07-29,peg,2.19148,USD,B,schuler-asia-2005,First par value agreed with the IMF.
+X-MAR,1902,devaluation,,,B,schuler-africa-2005,The silver in the rial was cut to match five Spanish pesetas or French francs.
+X-MAR,1917,peg,0.248,X-FRR,B,schuler-africa-2005,Held at 1.24 pesetas hassani (0.248 rial) to the French franc from January.
+X-MAR,1917-09-18,revaluation,0.22,X-FRR,B,schuler-africa-2005,"Raised to 1.10 pesetas hassani (0.22 rial) to the French franc, as silver rose."
+X-MAR,1917-10-08,revaluation,0.2,X-FRR,B,schuler-africa-2005,Raised to par: 1 peseta hassani (0.2 rial) to the French franc.
+X-MAR,1919-10-16,revaluation,0.125,X-FRR,B,schuler-africa-2005,"Raised to 0.625 peseta hassani (0.125 rial) to the French franc, as silver rose and the franc fell."
+X-MMJ,1942-03-15,peg,1,JPY,B,schuler-asia-2005; huff-2020 p. 85,Issued at par with the Japanese yen and the Burmese rupee.
+X-MUD,1826-01-01,peg,5,GBP,B,chalmers-1893 p. 364,Set at 4 shillings sterling by law. In practice a dollar went on meaning two Indian rupees.
+X-MYD,1946-12-18,peg,2.126905,USD,A,imf-ar-1947 p. 77,"First par value agreed with the IMF, at 2s 4d sterling."
+X-MYD,1949-09-18,devaluation,3.06122,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
+X-MYJ,1942-02-23,peg,1,JPY,B,schuler-asia-2005; huff-2020 p. 85,Issued at par with the Japanese yen and the Malayan dollar.
+X-MZR,1854,peg,1,X-PTR,C,schuler-africa-2005,"A decree of 1852, in force by 1854 or 1856, gave coins the same values in Mozambique as in Portugal, so the real was at par with Portugal’s."
+X-NIG,1846-03-26,inconvertible,,,B,schuler-asia-2005,The Javasche Bank was let off paying its notes in silver.
+X-NIG,1877-06-01,peg,1,NLG,B,schuler-asia-2005,"Went from silver to gold at par with the Dutch guilder, at 0.6048 g of fine gold."
+X-NIG,1914-08-05,inconvertible,,,B,schuler-asia-2005,"The Javasche Bank’s notes made forced tender, as the First World War began. Payment in gold resumed in 1926."
+X-NIG,1936-09-26,inconvertible,,,B,schuler-asia-2005,Left the gold standard with the Netherlands.
+X-NIG,1940-05-15,peg,1.88,USD,B,schuler-asia-2005,"Pegged to the US dollar at 1.88, after Germany invaded the Netherlands."
+X-NIG,1940-05-25,peg,7.6,GBP,B,schuler-asia-2005,"Tied to sterling, at 7.60 to the pound."
+X-NIG,1946-03-07,peg,1,NLG,B,schuler-asia-2005,"At par with the Dutch guilder again, after the war."
+X-NIG,1949-09-20,devaluation,3.8,USD,A,imf-ar-1950 p. 54; schuler-asia-2005,"Devalued with the Dutch guilder, to 3.80 to the US dollar."
+X-OMS,1970-05-07,peg,1,GBP,B,schuler-asia-2005,Introduced at par with sterling.
+X-OMS,1972-06-26,peg,0.3837726,USD,B,schuler-asia-2005,"Pegged to the US dollar, at 2.60571 dollars, after sterling floated."
+X-OTK,1789,devaluation,,,B,pamuk-2000 p. 193,"Debased to 5.90 g of silver, where it stayed until 1808."
+X-OTK,1810,devaluation,,,B,pamuk-2000 p. 191,"Debased from 4.42 to 3.74 g of silver, early in the Great Debasement of Mahmud II."
+X-OTK,1829,devaluation,,,B,pamuk-2000 p. 191,"Debased by half, from 1.47 to 0.72 g of silver."
+X-OTK,1832,revaluation,,,B,pamuk-2000 p. 191,"Raised from 0.53 to 0.94 g of silver, which ended the Great Debasement."
+X-PHF,1898-08-19,peg,2,USD,B,schuler-asia-2005,"Held at 2 to the US dollar, with the Mexican silver dollar, by the American army and the banks."
+X-PHF,1902-01-01,devaluation,2.1,USD,B,schuler-asia-2005,"Official rate cut from 2 to 2.10 to the US dollar, as silver fell. From then on it followed the price of silver."
+X-PHJ,1942-01-03,peg,1,JPY,B,schuler-asia-2005; huff-2020 p. 85,Issued at par with the Japanese yen and the Philippine peso.
+X-REF,1839,peg,1,X-FRR,B,schuler-africa-2005,"Introduced at par with the French franc, in place of the colonial livre."
+X-REF,1943-02-03,devaluation,200,GBP,B,schuler-africa-2005,"Devalued from 176.625 to 200 francs to the pound, by agreement between Britain and the Free French."
+X-REF,1945-12-26,revaluation,0.5882353,X-FRR,B,schuler-africa-2005,"Became a CFA franc, worth 1.70 French francs, which spared it most of the French franc’s devaluation."
+X-REF,1948-10-17,revaluation,0.5,X-FRR,B,schuler-africa-2005,"Raised from 1.70 to 2 French francs, as the French franc was devalued."
+X-RHP,1964-11-16,peg,1,GBP,B,schuler-africa-2005,Introduced at par with sterling.
+X-RHP,1965,peg,0.357143,USD,B,schuler-africa-2005; imf-ar-1968 p. 96,Held at 2.80 US dollars after Britain expelled Rhodesia from the sterling area in November. It did not follow sterling down in 1967.
+X-RNP,1956-04-01,peg,1,GBP,B,schuler-africa-2005; Wikipedia: Rhodesia and Nyasaland pound,"Kept at par with sterling by the new central bank, which replaced a currency board."
+X-SKD,1880,peg,,,B,schuler-asia-2005,Government notes issued at par with the Straits dollar.
+X-SKD,1946-12-18,peg,2.126905,USD,A,imf-ar-1947 p. 77,"First par value agreed with the IMF, at par with the Malayan dollar."
+X-SKD,1949-09-18,devaluation,3.06122,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
+X-SOM,1950-05-22,peg,20,GBP,B,schuler-africa-2005,"Introduced at 20 to the pound sterling, at par with the East African shilling it replaced."
+X-SOR,1910-12-08,peg,1,INR,B,schuler-africa-2005,"Fixed at par with the Indian rupee, at 1.68 Italian lire."
+X-SOR,1919-09-19,peg,0.5952381,ITL,B,schuler-africa-2005,"Cut loose from the Indian rupee, which was rising, and held at 1.68 Italian lire."
+X-SRP,1940-03-01,peg,1,GBP,B,schuler-africa-2005,"Introduced at par with sterling, under a currency board."
+X-SRP,1946-12-18,peg,0.248139,USD,A,imf-ar-1947 p. 75,"First par value agreed with the IMF, at par with sterling."
+X-SRP,1949-09-18,devaluation,0.357143,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 148,"Devalued with sterling, by 30.5% against the US dollar."
+X-STE,1914-01-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
+X-STR,1859-10-25,peg,1,X-PTR,B,schuler-africa-2005,"A decree brought in Portugal’s values for coins, so the real was at par with Portugal’s."
+X-SVP,1955-11-17,peg,35,USD,B,schuler-asia-2005,"Pegged to the US dollar at 35, on leaving the French franc zone."
+X-SVP,1966-06-18,devaluation,80,USD,B,schuler-asia-2005,"Official rate devalued from 35 to 80 to the US dollar. With a premium, most dealings were at 118."
+X-SVP,1972-07-08,devaluation,425,USD,B,schuler-asia-2005,"Devalued to 425 to the US dollar, the first of many small devaluations."
+X-THS,1857,peg,,,B,schuler-asia-2005,"A proclamation made foreign silver dollars legal tender, at 0.60 dollar to the tical."
+X-TNR,1855-10-23,peg,,,B,schuler-africa-2005,A decree fixed the rial in both silver (2.7873 g) and gold (0.17716 g).
+X-TWL,1946-05-22,peg,95.7,USD,B,schuler-asia-2005,"Introduced at 30 to the mainland yuan, or 95.70 to the US dollar. The rate was cut many times before 1949."
+X-TWY,1904,peg,1,JPY,B,conant-1915 p. 567; schuler-asia-2005,Taiwan went from silver to gold in July: its notes became payable in gold and the silver yen stopped being legal tender.
+X-TZR,1904,peg,0.75,X-DEG,B,Wikipedia: German East African rupie,"Fixed at 15 rupien to 20 German marks. Before, it was worth an Indian rupee."
+X-TZZ,1908-01-01,peg,1,INR,B,schuler-africa-2005,Introduced at par with the Indian rupee.
+X-USD-ZW,2016-10-31,peg,1,USD,A,imf-areaer-2017 p. 5,"The Reserve Bank allowed to issue bond notes and coins, legal tender at par with the US dollar."
+X-VNL,1976-01-16,devaluation,1.875,USD,C,schuler-asia-2005,Devalued from 1.51 to 1.875 to the US dollar. The IMF recorded no change.
+X-XMB,1962-07-20,peg,3.06122,USD,B,schuler-asia-2005,"Malaya’s first par value of its own agreed with the IMF, still at 2s 4d sterling."
+X-XWP,1913-06-26,peg,1,GBP,B,schuler-africa-2005,"Put at par with sterling, under the West African Currency Board."
+X-XWP,1946-12-18,peg,0.248139,USD,A,imf-ar-1947 p. 75,"First par value agreed with the IMF, at par with sterling."
+X-XWP,1949-09-18,devaluation,0.357143,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 148,"Devalued with sterling, by 30.5% against the US dollar."
+X-ZAR,1806-01-23,peg,5,GBP,B,schuler-africa-2005,"Rated at 4 shillings sterling by the British, who had just taken the Cape. The paper money soon passed for less."
+X-ZAR,1826-01-01,devaluation,13.33333,GBP,B,chalmers-1893 p. 235,"Cut from 4 shillings to 1s 6d sterling, about what the paper money passed for, as sterling became the Cape’s money."
+YDD,1965-04-01,peg,1,GBP,B,schuler-asia-2005,Introduced at par with sterling. It fell with sterling in 1967.
+YDD,1972-01-12,revaluation,0.3837726,USD,B,schuler-asia-2005,"A central rate of 2.60571 US dollars set, up from 2.40, as the dollar was devalued."
+YDD,1972-06-23,peg,0.3837726,USD,B,schuler-asia-2005,"Pegged to the US dollar instead of sterling, which had been floated."
+YDD,1973-02-16,revaluation,0.3453945,USD,A,imf-areaer-1981 p. 451; schuler-asia-2005,Kept its value in gold when the US dollar was devalued: from 2.60571 to 2.89524 dollars.
+YDD,1990-05-04,peg,0.03846154,YER,A,imf-areaer-1991 p. 547,"Fixed at 26 Yemeni rials, as the two Yemens prepared to merge."

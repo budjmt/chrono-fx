@@ -12,13 +12,19 @@
  */
 import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
 import { BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
+import { ASIA_AFRICA_EVENTS } from './currency-events-asia-africa.js';
 import { EARLY_EVENTS } from './currency-events-early.js';
 import { ENDED_EUROPE_EVENTS } from './currency-events-ended-europe.js';
 import { MODERN_EVENTS } from './currency-events-modern.js';
 import { OFFICIAL_EVENTS as R100_EVENTS } from './currency-events-official.js';
 
-/** R-100's, R-117's and R-125's, which share a shape. */
-const OFFICIAL_EVENTS = [...R100_EVENTS, ...MODERN_EVENTS, ...ENDED_EUROPE_EVENTS];
+/** R-100's, R-117's, R-125's and R-126's, which share a shape. */
+const OFFICIAL_EVENTS = [
+	...R100_EVENTS,
+	...MODERN_EVENTS,
+	...ENDED_EUROPE_EVENTS,
+	...ASIA_AFRICA_EVENTS
+];
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
 	event: {
@@ -2724,6 +2730,20 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-18'
 		}
 	},
+	schuler: {
+		id: 'event-schuler',
+		name: 'Schuler, K., Tables of modern monetary history: Africa and Asia (2005, work in progress)',
+		url: DOCS['schuler-africa-2005']!.url,
+		ref: {
+			type: 'webpage',
+			author: 'Schuler, K.',
+			date: '2005',
+			title: 'Tables of modern monetary history: Africa; Asia',
+			detail: '3rd version, work in progress; read in the Wayback Machine',
+			url: DOCS['schuler-africa-2005']!.url,
+			retrieved: '2026-12-19'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 to 1941/42',
@@ -2746,6 +2766,7 @@ const officialSource = (cite: Citation): string => {
 	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
 	if (id.startsWith('bundesbank-metadata')) return OFFICIAL_SOURCES.bundesbank!.id;
 	if (id.startsWith('imf-')) return OFFICIAL_SOURCES.imf!.id;
+	if (id.startsWith('schuler-')) return OFFICIAL_SOURCES.schuler!.id;
 	if (id.startsWith('fed-bms')) return OFFICIAL_SOURCES['fed-bms']!.id;
 	if (id.startsWith('lon-')) return OFFICIAL_SOURCES.league!.id;
 	if (/^(wb|world-bank)-/.test(id)) return OFFICIAL_SOURCES.worldBank!.id;
