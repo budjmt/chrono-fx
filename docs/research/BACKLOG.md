@@ -5080,8 +5080,8 @@ ZWR. Another 57 in the Americas and Oceania are left for a later task.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
-**Done 2026-12-19 by Claude Code** (commit `R-126: …`): [report](investigations/R-126-asia-africa-events/REPORT.md). 180 events for 85 of the 106 are in the
-app, in `scripts/data/currency-events-asia-africa.ts` (28 at A, 147 at B, 5 at C). The report says why each of the other 21 has none, and where the main
+**Done 2026-12-19 by Claude Code** (commit `R-126: …`): [report](investigations/R-126-asia-africa-events/REPORT.md). 183 events for 85 of the 106 are in the
+app, in `scripts/data/currency-events-asia-africa.ts` (29 at A, 152 at B, 2 at C). The report says why each of the other 21 has none, and where the main
 source, Schuler's tables, was found wrong. Still open: tier A for the currency boards' pegs, if a person can download the Johns Hopkins papers.
 
 <a id="r-127"></a>

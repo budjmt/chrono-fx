@@ -334,6 +334,13 @@ describe('currency events (R-100)', () => {
 		expect(find('X-KHL', '1969')).toMatchObject({ kind: 'devaluation', rate: 55.54 });
 		expect(find('X-KHL', '1968-08-18')).toBeUndefined();
 		expect(find('X-HKJ', '1942')).toMatchObject({ kind: 'revaluation', rate: 0.25 });
+		// The League has the Nanking yuan in yen: 0.18, not 18 yuan to the yen. The IMF has 1.85 đồng.
+		expect(find('X-CNN', '1942')!.rate).toBeCloseTo(5.5556, 4);
+		expect(find('X-VNL', '1976-01-16')).toMatchObject({ rate: 1.85, tier: 'B' });
+		expect(find('X-INP', '1881-05-01')).toMatchObject({ rate: 1, against: 'INR', tier: 'B' });
+		expect(find('X-XMB', '1967')!.rate).toBeCloseTo(3.5714, 4);
+		// Hyderabad's rate was held from 1904; it still swung in 1901–1902.
+		expect(find('X-INO', '1904')).toMatchObject({ kind: 'peg', tier: 'A' });
 	});
 
 	it('takes the years since 2000, and the currencies that had none, from central banks and the IMF (R-117)', () => {

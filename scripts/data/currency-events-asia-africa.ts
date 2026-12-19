@@ -139,13 +139,16 @@ const AFRICA: OfficialEvent[] = [
 		'X-MZR',
 		'1854',
 		'peg',
-		'C',
+		'B',
 		[1, 'X-PTR'],
-		'A decree of 1852, in force by 1854 or 1856, gave coins the same values in Mozambique as in Portugal, so the real was at par with Portugal’s.',
+		'A decree of 1852, in force from 1854, gave coins the same values in Mozambique as in Portugal, so the real was at par with Portugal’s.',
 		africa(
 			'26 May 1854 -28 February 1909 pegged; 1 local real = 1 Portuguese real',
 			'The 1852 decree established the same ratings for coins in Mozambique as in Portugal.'
-		)
+		),
+		doc('liganda-mozambique', [
+			'29.12.1852 Portuguese ordinance on the introduction of Portuguese coins for circulation at the same rate as in Portugal; effective 26.04.1854'
+		])
 	),
 	on(
 		'X-STR',
@@ -1070,11 +1073,15 @@ const ASIA: OfficialEvent[] = [
 	),
 	on(
 		'X-INP',
-		'1881',
+		'1881-05-01',
 		'peg',
-		'C',
+		'B',
 		[1, 'INR'],
-		'New silver coins struck by British India for Goa, equal to the Indian rupee.',
+		'Put on British India’s standard by a law of 1880, with new coins equal to the Indian rupee, which became legal tender.',
+		doc('liganda-portuguese-india', [
+			'12.04.1880 Currency law on the adoption of the (British) Indian standard; effective 01.05.1881',
+			'(British) Indian coins obtained legal tender status'
+		]),
 		w('Portuguese Indian rupia', 'The rupia was equal in value to the Indian rupee.'),
 		asia(
 			'The British government made coins for Goa by the 1881 act and they were legal tender in India.'
@@ -1091,15 +1098,26 @@ const ASIA: OfficialEvent[] = [
 	),
 	on(
 		'X-INO',
-		'1918',
+		'1868',
 		'peg',
 		'C',
-		[7 / 6, 'INR'],
-		'Fixed by Hyderabad’s currency act at 7 to 6 Indian rupees, a rate kept to its end.',
-		asia(
-			'hard peg; 7 hali sicca (osmania sicca) rupees = 6 Indian rupees',
-			'Hyderabad Currency Act, No. 2 of 1917-1918'
-		)
+		undefined,
+		'An official rate fixed against the Indian rupee, about 117 Hyderabad rupees to 100. The market’s rate still moved, and swung widely in 1901–1902.',
+		doc('modern-hyderabad-1914', [
+			'fixed the official rate of exchange between it and the British Government rupee at Rs. 16-14-6'
+		])
+	),
+	on(
+		'X-INO',
+		'1904',
+		'peg',
+		'A',
+		undefined,
+		'Held steady, at 115 to 116 for 100 Indian rupees, by limiting the supply of a new coin. It settled at 7 to 6.',
+		doc('igi-hyderabad-1909', [
+			'since this new rupee was issued, the supply has been regulated so as to prevent serious fluctuations of exchange',
+			'The rate now stands at between 115 and 116 to'
+		])
 	),
 	on(
 		'X-LKR',
@@ -1228,6 +1246,18 @@ const ASIA: OfficialEvent[] = [
 		[3.06122, 'USD'],
 		'Malaya’s first par value of its own agreed with the IMF, still at 2s 4d sterling.',
 		asia('20 July 1962 -15 September 1963 fixed', 'Malaya registered a gold parity with the IMF.')
+	),
+	on(
+		'X-XMB',
+		'1967',
+		'devaluation',
+		'B',
+		[60 / 7 / 2.4, 'USD'],
+		'Its notes, still legal tender beside the new dollars of Malaysia, Singapore and Brunei, fell with sterling in November, to 85 cents of the new money.',
+		w(
+			'Malaysian ringgit',
+			'but earlier notes of the Malaya and British Borneo dollar were devalued from US$2.80 to US$2.40 for 8.57 dollars; consequently these notes were reduced in value to 85 cents per dollar.'
+		)
 	),
 	on(
 		'X-LRK',
@@ -1377,13 +1407,14 @@ const ASIA: OfficialEvent[] = [
 		'X-VNL',
 		'1976-01-16',
 		'devaluation',
-		'C',
-		[1.875, 'USD'],
-		'Devalued from 1.51 to 1.875 to the US dollar. The IMF recorded no change.',
-		asia(
-			'"representative rate" 1.875 South Vietnamese dong = US$1',
-			'the IMF source lists no change'
-		)
+		'B',
+		[1.85, 'USD'],
+		'Devalued from 1.51 to 1.85 to the US dollar.',
+		b('imf-ar-1976', 72, 'South Viet-Nam dong 1.85'),
+		doc('liganda-south-vietnam', [
+			'22.09.1975 Fixed US Dollar at 1 : 1.51',
+			'16.01.1976 Fixed US Dollar at 1 : 1.85'
+		])
 	),
 	on(
 		'TPE',
@@ -1556,10 +1587,9 @@ const ASIA: OfficialEvent[] = [
 		'revaluation',
 		'B',
 		[0.25, 'HKD'],
-		'Raised from 2 to 4 Hong Kong dollars in the summer, by order.',
-		asia(
-			'August 1942 -31 May 1943 hard peg; Hong Kong $4 = 1 Japanese military yen (= 1 Japanese yen)'
-		)
+		'Raised from 2 to 4 Hong Kong dollars in July, by order.',
+		b('lon-yearbook-1942-44', 202, 'H.- K. dollar = Military yen 0.50 0.25'),
+		asia('Hong Kong $4 = 1 Japanese military yen (= 1 Japanese yen)')
 	),
 	on(
 		'X-MYJ',
@@ -1725,8 +1755,17 @@ const ASIA: OfficialEvent[] = [
 		'peg',
 		'B',
 		[4, 'JPY'],
-		'Held at a quarter of a Japanese yen in December.',
-		b('lon-yearbook-1941-42', 186, 'Nanking yuan = Yen 0.25')
+		'Held at a quarter of a Japanese military yen from March.',
+		b('lon-yearbook-1942-44', 202, 'Nanking yuan = Military yen 0.25')
+	),
+	on(
+		'X-CNN',
+		'1942',
+		'devaluation',
+		'B',
+		[1 / 0.18, 'JPY'],
+		'Lowered to 0.20 of a Japanese military yen in March and 0.18 in May.',
+		b('lon-yearbook-1942-44', 202, 'Nanking yuan = Military yen 0.20 0.18')
 	),
 	on(
 		'X-TWY',
@@ -1905,12 +1944,10 @@ const ASIA: OfficialEvent[] = [
 		'1958',
 		'peg',
 		'C',
-		undefined,
-		'Tied to the Soviet rouble.',
-		asia(
-			'1 North Korean won = 1 Soviet ruble',
-			'Officially became attached to the Soviet currency bloc.'
-		)
+		[30, 'X-SUL'],
+		'Pegged to the Soviet rouble, its first official rate since 1947.',
+		doc('liganda-north-korea', ['??.??.1958 Fixed Soviet Ruble (1947) at 1 : 30']),
+		asia('Officially became attached to the Soviet currency bloc.')
 	),
 	on(
 		'X-JPM',

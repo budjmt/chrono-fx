@@ -125,7 +125,7 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The returns to gold of 1925–1929, from the notes to the 1929 year-book’s exchange table, and when about thirty currencies left the gold standard in 1929–1934, from the 1934/35 year-book’s table of currency depreciation; and, from the editions to 1941/42, changes of parity in central and eastern Europe in 1931–1940 and the pegs of China and occupied China in 1935–1941, marked on their lines in the lineage timeline.'
+			'The returns to gold of 1925–1929, from the notes to the 1929 year-book’s exchange table, and when about thirty currencies left the gold standard in 1929–1934, from the 1934/35 year-book’s table of currency depreciation; and, from the editions to 1942/44, changes of parity in central and eastern Europe in 1931–1940 and the pegs of China and occupied China in 1935–1942, marked on their lines in the lineage timeline.'
 	},
 	'event-conant-1915': {
 		group: 'lineage',

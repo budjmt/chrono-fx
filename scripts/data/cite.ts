@@ -2668,6 +2668,37 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://fr.wikipedia.org/w/index.php?title=Livre_tournois&action=render',
 		html: true
 	},
+	// Currency units, laws and rates by country, compiled by one author from laws and central banks (R-126).
+	'liganda-portuguese-india': {
+		citation: 'Liganda, Monetary History: Portuguese India, currency units (liganda.ch)',
+		url: 'https://liganda.ch/ligmohi/INPT_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/INPT_ccyunit.html',
+		html: true
+	},
+	'liganda-mozambique': {
+		citation: 'Liganda, Monetary History: Mozambique, currency units (liganda.ch)',
+		url: 'https://liganda.ch/ligmohi/MZ_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/MZ_ccyunit.html',
+		html: true
+	},
+	'liganda-south-vietnam': {
+		citation: 'Liganda, Monetary History: South Vietnam, currency units (liganda.ch)',
+		url: 'https://liganda.ch/ligmohi/VNVS_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/VNVS_ccyunit.html',
+		html: true
+	},
+	'liganda-north-korea': {
+		citation: 'Liganda, Monetary History: North Korea, currency units (liganda.ch)',
+		url: 'https://liganda.ch/ligmohi/KP_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/KP_ccyunit.html',
+		html: true
+	},
+	'modern-hyderabad-1914': {
+		citation: 'Law, J. (1914). Modern Hyderabad (Deccan), p. 142, in Wikisource',
+		url: 'https://en.wikisource.org/wiki/Page:Modern_Hyderabad_(Deccan).djvu/154',
+		text: 'https://en.wikisource.org/wiki/Page:Modern_Hyderabad_(Deccan).djvu/154',
+		html: true
+	},
 	// Kurt Schuler's tables of exchange-rate arrangements, country by country, with their laws (R-126).
 	// Both pages call themselves works in progress, and have left the web: read in the Wayback Machine.
 	'schuler-africa-2005': {

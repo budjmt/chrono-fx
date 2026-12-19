@@ -5,8 +5,8 @@ For ChronoFX, task [R-126](../../BACKLOG.md#r-126). Builds on R-100, R-116 and R
 
 ## Answer
 
-85 of the 106 currencies now have an event: 180 events in all (103 pegs, 51 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
-28 are tier A, 147 tier B and 5 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+85 of the 106 currencies now have an event: 183 events in all (104 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
+29 are tier A, 152 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-asia-africa.ts`. The other 21 are explained below.
 
 ## Why 21 have no event
@@ -53,27 +53,37 @@ No change was found for these in the sources below. That isn't proof there was n
     and the French franc fell in August 1969. The app has 1969.
   - The **German East African rupie** is given as 1.33⅓ rupees to the mark. It was the reverse: 15 rupien to 20 marks.
   - The **gold yuan** is given as 4.05 to the US dollar. Its gold content of 0.2217 g makes 4.01 (**derived**, 0.888671 ÷ 0.2217), so no rate is stored.
-  - **Mozambique's** order is dated both 26 May 1854 and 1856. The event is 1854, at C.
+  - **Mozambique's** order is dated both 26 May 1854 and 1856. A second compiler has 26 April 1854, by local proclamation 55. The event has the year.
+  - The **South Vietnamese đồng** is given as 1.875 to the US dollar from January 1976. The IMF has 1.85 (Annual Report 1976, p. 72), which is used.
+  - **Hyderabad's** rate is given as fixed at 7 to 6 from 1858. The _Imperial Gazetteer_ (1909, pp. 57–58) has it "fluctuating violently in 1901 and 1902".
   - The **Cape's** 1s 6d rate is dated 1 December 1826. Chalmers has 1 January 1826 (p. 235), which is used.
-- **Central Reserve Bank yuan:** Wong (2025, p. 70) has 18 yuan to the yen from 1942. Against the League's 4 yuan to the yen in December 1941, that looks like
-  18 yen to 100 yuan the wrong way round (an inference, not checked in another source). The 1942 change is left out.
-- **Hyderabad:** the currency act's year is 1917–18, and whether 7 to 6 was already the rate then isn't stated, so C.
-- **North Korean won (1958) and the South Vietnamese đồng (1976)** rest on Schuler alone, who doubts the second, so C.
-- **Portuguese India (1881)** rests on Wikipedia for the rate and Schuler for the year, so C.
-- **The military yen in Hong Kong** rose to 4 dollars in July (Wikipedia) or August 1942 (Schuler). The event has the year only.
-- **The Malaya and British Borneo dollar** may have fallen with sterling in November 1967. No source at hand says so, so it isn't in.
+- **North Korean won (1958), C:** Schuler has 1 won to the rouble until 1959, then 0.30 new won, each worth 100 old. Liganda's 30 old won fits the second, and is used.
+  Its page names Schuler among its sources, so it isn't independent.
+- **Hyderabad (1868), C:** Law (1914) gives the official rate as "Rs. 16-14-6". Read here as the premium on 100 Indian rupees, so 116.9 (an inference);
+  no rate is stored.
+
+## Settled on a second look (2026-12-19)
+
+- **Central Reserve Bank yuan:** the League's year-book for 1942/44 (p. 202, read on the page image) has the Nanking yuan at 0.25 military yen in March 1941, 0.20 in
+  March 1942 and 0.18 in May. So Wong's "1 yen equalled 18 CRB yuan" (2025, p. 70) is the wrong way round. The fall is now in.
+- **Hong Kong's military yen** rose to 4 dollars in July 1942 (the same page), not August.
+- **The Malaya and British Borneo dollar** did fall with sterling in November 1967, beside new dollars that didn't. Now in, dated 1967, since its line ends that June.
+- **Goa's rupia** went onto the Indian standard on 1 May 1881, by a law of 12 April 1880. Now B.
+- **Hyderabad:** the event of 1918 is withdrawn, as nothing dates a rate to the currency act. The Gazetteer dates the steady rate to 1904 (A).
 
 ## Sources
 
 | Source | Used for | Terms |
 | ------ | -------- | ----- |
-| IMF, Annual Reports, 1947–1968, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Yemen, Zimbabwe | © IMF; short quotes |
+| IMF, Annual Reports, 1947–1976, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Yemen, Zimbabwe | © IMF; short quotes |
 | Schuler, _Tables of modern monetary history: Africa_ and _Asia_ (3rd versions, December 2005), read in the Wayback Machine | Most pegs and devaluations, with days and laws, B | © the author; short quotes. Cited as work in progress, as it asks |
-| League of Nations, _Statistical Year-Book_ 1941/42 | China and the occupation yuan, B | As recorded for R-100 |
+| League of Nations, _Statistical Year-Books_ 1941/42 and 1942/44 | China and the occupation yuan, B | As recorded for R-100 |
 | Chalmers (1893), Conant (1915) | The Cape, Ceylon, Mauritius; Taiwan, B | Public domain |
 | Pamuk (2000), Huff (2020) | The kuruş, Egypt; Japanese occupation money, B | ©; short quotes |
 | UN, _Statistical Yearbook_ 1974; Deutsche Bundesbank, _Metadata on the exchange rate statistics_ (2025) | The riel; single days, B | As recorded before |
-| Wikipedia | Where nothing else was found: the rupie, the ryō, Mengjiang, Timor, Goa, B or C | CC BY-SA; quoted |
+| Liganda, _Monetary History_ (liganda.ch), pages on Portuguese India, Mozambique, South Vietnam and North Korea | Laws and days, B or C | No licence stated; short quotes |
+| _Imperial Gazetteer of India_ (1909); Law, _Modern Hyderabad_ (1914) | Hyderabad, A and C | Public domain |
+| Wikipedia | Where nothing else was found: the rupie, the ryō, Mengjiang, Timor, the old Malayan dollar in 1967, B | CC BY-SA; quoted |
 
 **Not read:** the papers of Johns Hopkins's Institute for Applied Economics on African and Asian currency boards (sites.krieger.jhu.edu refused
 the download, HTTP 403, and wasn't tried again). They print the boards' own laws and reports, and would give tier A for the pegs of West and East Africa, Malaya, Southern

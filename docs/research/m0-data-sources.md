@@ -2413,7 +2413,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   From the BIS's annual reports (1936–1942 and 1954), the League's year-books to 1941/42, the IMF's reports, central banks' own histories, Conant, and
   Wikipedia last. A rouble rate in francs is in units of the rouble, so 3 francs to the rouble is ⅓. Wikipedia's 9.52 leva to the dollar in 1957 and 250
   Serbian dinars to the Reichsmark in 1941 conflict with better sources and were not used ([report](investigations/R-125-ended-europe-events/REPORT.md)).
-- **Ended currencies of Asia and Africa (2026-12-19, R-126):** 180 events for 85 currencies (28 at A, 147 at B, 5 at C), in
+- **Ended currencies of Asia and Africa (2026-12-19, R-126):** 183 events for 85 currencies (29 at A, 152 at B, 2 at C), in
   `currency-events-asia-africa.ts`. From the IMF's reports, and, at B, Schuler's _Tables of modern monetary history_ for Africa and Asia (2005, a draft under
   copyright, quoted as work in progress, `schuler-africa-2005` and `schuler-asia-2005`), the League's year-book for 1941/42, Chalmers (1893) and Pamuk (2000).
   Schuler's riel of 1968 is corrected to 1969 from the UN's rates, and his rupie rate is the wrong way up ([report](investigations/R-126-asia-africa-events/REPORT.md)).

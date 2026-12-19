@@ -53,7 +53,8 @@ X-CNG,1948-08-19,peg,,,B,schuler-asia-2005,"Introduced at 0.2217 g of gold, abou
 X-CNG,1948-11-11,devaluation,20,USD,B,schuler-asia-2005,"Devalued to 20 to the US dollar, a fifth of its value three months before."
 X-CNJ,1937,peg,1,JPY,B,Wikipedia: History of Chinese currency,Introduced at par with the Japanese yen.
 X-CNM,1935,peg,1,JPY,B,lon-yearbook-1941-42 p. 186; Wikipedia: History of Chinese currency,"Taken off silver and pegged to the Japanese yen at par, by September."
-X-CNN,1941,peg,4,JPY,B,lon-yearbook-1941-42 p. 186,Held at a quarter of a Japanese yen in December.
+X-CNN,1941,peg,4,JPY,B,lon-yearbook-1942-44 p. 202,Held at a quarter of a Japanese military yen from March.
+X-CNN,1942,devaluation,5.555556,JPY,B,lon-yearbook-1942-44 p. 202,Lowered to 0.20 of a Japanese military yen in March and 0.18 in May.
 X-CNU,1935-11-03,peg,3.361345,USD,B,lon-yearbook-1941-42 p. 185,"China left the silver standard, and fixed the yuan at 14½ pence sterling and 29¾ US cents."
 X-CNU,1938,float,,,B,lon-yearbook-1941-42 p. 185,"The fixed rate given up in March, in the war with Japan."
 X-CNU,1941-08-18,peg,18.82353,USD,B,schuler-asia-2005,Pegged at 5.3125 US cents (18.82 to the dollar) by the Stabilization Board.
@@ -76,7 +77,7 @@ X-GNR,1972-01-01,revaluation,227.36,USD,B,schuler-africa-2005,Kept its value in 
 X-GUR,1959,peg,1,INR,B,schuler-asia-2005,"Introduced at par with the Indian rupee, for use only in the Gulf."
 X-GUR,1966-06-06,peg,13.33333,GBP,B,schuler-asia-2005,Held at its old rate of 13⅓ to the pound when India devalued its own rupee.
 X-GWR,1853-10-19,peg,1,X-PTR,B,schuler-africa-2005,"A decree brought in Portugal’s values for coins, so the real was at par with Portugal’s."
-X-HKJ,1942,revaluation,0.25,HKD,B,schuler-asia-2005,"Raised from 2 to 4 Hong Kong dollars in the summer, by order."
+X-HKJ,1942,revaluation,0.25,HKD,B,lon-yearbook-1942-44 p. 202; schuler-asia-2005,"Raised from 2 to 4 Hong Kong dollars in July, by order."
 X-HKJ,1942-01-02,peg,0.5,HKD,B,schuler-asia-2005,"Set at 2 Hong Kong dollars, and nominally at par with the Japanese yen."
 X-IDP,1949-11-02,peg,1,NLG,B,schuler-asia-2005,"Set at par with the Dutch guilder, at independence."
 X-IDP,1952-02-04,devaluation,11.4,USD,A,imf-ar-1952 p. 73,"Official rate devalued from 3.80 to 11.40 to the US dollar, and the exchange certificates of 1950 ended."
@@ -84,8 +85,9 @@ X-IDP,1959-08-25,devaluation,45,USD,B,schuler-asia-2005,Devalued from 11.40 to 4
 X-INE,1959-01-02,peg,1,PTE,B,schuler-asia-2005,"Introduced at par with the Portuguese escudo, as in Portugal’s other colonies."
 X-INF,1946-12-18,peg,3.30852,USD,A,imf-ar-1947 p. 75,"First par value agreed with the IMF, at 36 French francs, level with the Indian rupee."
 X-INF,1949-09-18,devaluation,4.7619,USD,A,imf-ar-1950 p. 148,"Devalued with the Indian rupee, from 3.30852 to 4.7619 to the US dollar."
-X-INO,1918,peg,1.166667,INR,C,schuler-asia-2005,"Fixed by Hyderabad’s currency act at 7 to 6 Indian rupees, a rate kept to its end."
-X-INP,1881,peg,1,INR,C,Wikipedia: Portuguese Indian rupia; schuler-asia-2005,"New silver coins struck by British India for Goa, equal to the Indian rupee."
+X-INO,1868,peg,,,C,modern-hyderabad-1914,"An official rate fixed against the Indian rupee, about 117 Hyderabad rupees to 100. The market’s rate still moved, and swung widely in 1901–1902."
+X-INO,1904,peg,,,A,igi-hyderabad-1909,"Held steady, at 115 to 116 for 100 Indian rupees, by limiting the supply of a new coin. It settled at 7 to 6."
+X-INP,1881-05-01,peg,1,INR,B,liganda-portuguese-india; Wikipedia: Portuguese Indian rupia; schuler-asia-2005,"Put on British India’s standard by a law of 1880, with new coins equal to the Indian rupee, which became legal tender."
 X-IRQ,1930-03-01,peg,59.75,GBP,B,schuler-asia-2005,"Fixed at 59.75 to the pound, after a fall in the price of silver."
 X-JPM,1609,peg,50,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate set at 50 monme of silver to the gold ryō. The market rate moved around it.
 X-JPM,1700,devaluation,60,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate changed from 50 to 60 monme of silver to the gold ryō.
@@ -96,7 +98,7 @@ X-KHL,1956-03-26,peg,35,USD,B,schuler-asia-2005,"Defined in gold, at 35 to the U
 X-KHL,1969,devaluation,55.54,USD,B,un-syb-26 p. 673; schuler-asia-2005,"Devalued from 35 to 55.54 to the US dollar, in August."
 X-KHL,1971-10-29,devaluation,140,USD,B,schuler-asia-2005,"Devalued from 55.54 to 140 to the US dollar, in the civil war, and the rates unified."
 X-KHL,1972,devaluation,187,USD,B,schuler-asia-2005,"Official rate devalued to 187 to the US dollar in November, from 130. It was cut again in 1973, and then crept down."
-X-KPA,1958,peg,,,C,schuler-asia-2005,Tied to the Soviet rouble.
+X-KPA,1958,peg,30,X-SUL,C,liganda-north-korea; schuler-asia-2005,"Pegged to the Soviet rouble, its first official rate since 1947."
 X-KRW,1905-06-01,peg,1,JPY,B,schuler-asia-2005,"Put on gold, at par with the Japanese yen, on the advice of a Japanese financial adviser."
 X-KRY,1917-09-16,inconvertible,,,B,schuler-asia-2005,"Left gold with Japan in the First World War, and stayed at par with the Japanese yen."
 X-LAL,1976-06-15,peg,200,USD,B,schuler-asia-2005,Introduced at an official 200 to the US dollar.
@@ -121,7 +123,7 @@ X-MUD,1826-01-01,peg,5,GBP,B,chalmers-1893 p. 364,Set at 4 shillings sterling by
 X-MYD,1946-12-18,peg,2.126905,USD,A,imf-ar-1947 p. 77,"First par value agreed with the IMF, at 2s 4d sterling."
 X-MYD,1949-09-18,devaluation,3.06122,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
 X-MYJ,1942-02-23,peg,1,JPY,B,schuler-asia-2005; huff-2020 p. 85,Issued at par with the Japanese yen and the Malayan dollar.
-X-MZR,1854,peg,1,X-PTR,C,schuler-africa-2005,"A decree of 1852, in force by 1854 or 1856, gave coins the same values in Mozambique as in Portugal, so the real was at par with Portugal’s."
+X-MZR,1854,peg,1,X-PTR,B,schuler-africa-2005; liganda-mozambique,"A decree of 1852, in force from 1854, gave coins the same values in Mozambique as in Portugal, so the real was at par with Portugal’s."
 X-NIG,1846-03-26,inconvertible,,,B,schuler-asia-2005,The Javasche Bank was let off paying its notes in silver.
 X-NIG,1877-06-01,peg,1,NLG,B,schuler-asia-2005,"Went from silver to gold at par with the Dutch guilder, at 0.6048 g of fine gold."
 X-NIG,1914-08-05,inconvertible,,,B,schuler-asia-2005,"The Javasche Bank’s notes made forced tender, as the First World War began. Payment in gold resumed in 1926."
@@ -167,8 +169,9 @@ X-TWY,1904,peg,1,JPY,B,conant-1915 p. 567; schuler-asia-2005,Taiwan went from si
 X-TZR,1904,peg,0.75,X-DEG,B,Wikipedia: German East African rupie,"Fixed at 15 rupien to 20 German marks. Before, it was worth an Indian rupee."
 X-TZZ,1908-01-01,peg,1,INR,B,schuler-africa-2005,Introduced at par with the Indian rupee.
 X-USD-ZW,2016-10-31,peg,1,USD,A,imf-areaer-2017 p. 5,"The Reserve Bank allowed to issue bond notes and coins, legal tender at par with the US dollar."
-X-VNL,1976-01-16,devaluation,1.875,USD,C,schuler-asia-2005,Devalued from 1.51 to 1.875 to the US dollar. The IMF recorded no change.
+X-VNL,1976-01-16,devaluation,1.85,USD,B,imf-ar-1976 p. 72; liganda-south-vietnam,Devalued from 1.51 to 1.85 to the US dollar.
 X-XMB,1962-07-20,peg,3.06122,USD,B,schuler-asia-2005,"Malaya’s first par value of its own agreed with the IMF, still at 2s 4d sterling."
+X-XMB,1967,devaluation,3.571429,USD,B,Wikipedia: Malaysian ringgit,"Its notes, still legal tender beside the new dollars of Malaysia, Singapore and Brunei, fell with sterling in November, to 85 cents of the new money."
 X-XWP,1913-06-26,peg,1,GBP,B,schuler-africa-2005,"Put at par with sterling, under the West African Currency Board."
 X-XWP,1946-12-18,peg,0.248139,USD,A,imf-ar-1947 p. 75,"First par value agreed with the IMF, at par with sterling."
 X-XWP,1949-09-18,devaluation,0.357143,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 148,"Devalued with sterling, by 30.5% against the US dollar."
