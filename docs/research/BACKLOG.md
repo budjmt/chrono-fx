@@ -169,8 +169,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | claimed    | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | claimed    | Claude Code | R-024                                        |
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | claimed    | Claude Code | R-043                                        |
+| [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | handed-off | Claude Code | R-122                                        |
 
-Next free ID: **R-131**.
+Next free ID: **R-132**.
 
 ---
 
@@ -5124,3 +5125,14 @@ tremissis; the coins of Aegina and Corinth; the Vijayanagara pagoda; the Yuan dy
 - **Acceptance:** as R-129.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their
   codes, is the user's decision: propose a ranked list with evidence before changing the catalogue.
+
+<a id="r-131"></a>
+
+### R-131 · The Neapolitan ducat's silver, 1784–1817
+
+P3 · Suited to: Claude Code · Origin: [R-122](#r-122)
+
+The app gives the ducat 18.5 g of fine silver for 1759–1817. Liganda and Carboneri give more from 1784. Find which is right, against an independent assay.
+
+**Handed off 2026-12-19 by Claude Code** ([report](investigations/R-131-neapolitan-ducat/REPORT.md), [handoff](investigations/R-131-neapolitan-ducat/HANDOFF.md)). The app is 2.4% to 3.2% too low.
+The standards give 18.957 g for 1784–1794 and 19.119 g for 1795–1817, both tier B, and Kelly's assays of 1821 agree. Not yet applied. The years 1749–1783 also look low, but their sources disagree; no change is proposed for them.
