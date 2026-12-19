@@ -163,7 +163,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | handed-off | Claude Code | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 | [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | handed-off | Claude Code | R-119                                        |
-| [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | claimed    | Claude Code | R-100, R-116                                 |
+| [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | done       | Claude Code | R-100, R-116                                 |
 | [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | claimed    | Claude Code | R-100, R-116                                 |
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
@@ -5032,6 +5032,10 @@ YUR.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
+
+**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 65 events for 44 of the 76
+currencies are in the app, in `scripts/data/currency-events-ended-europe.ts` (16 at A, 49 at B). The report gives the reason for each of the other 32:
+14 have nothing to mark, and for 18 nothing was found. Still open: Yugoslavia's official rates of 1992–94, and days for the pegs of 1939–42.
 
 <a id="r-126"></a>
 

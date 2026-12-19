@@ -6,17 +6,19 @@
  * lineage's Wikipedia links are). Research task R-100 added the IMF's par values of 1946–1972 and
  * the suspensions of the gold standard in 1929–1934 (currency-events-official.ts), which correct
  * some of these: there the official date, rate and tier win, and both quotes are checked. R-117 added
- * the currencies in use that had none and the years since 2000 (currency-events-modern.ts). The events
+ * the currencies in use that had none and the years since 2000 (currency-events-modern.ts), and R-125 the
+ * European currencies that have ended (currency-events-ended-europe.ts). The events
  * before 1914 are R-116's, in currency-events-early.ts.
  */
 import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
 import { BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
 import { EARLY_EVENTS } from './currency-events-early.js';
+import { ENDED_EUROPE_EVENTS } from './currency-events-ended-europe.js';
 import { MODERN_EVENTS } from './currency-events-modern.js';
 import { OFFICIAL_EVENTS as R100_EVENTS } from './currency-events-official.js';
 
-/** R-100's and R-117's, which share a shape. */
-const OFFICIAL_EVENTS = [...R100_EVENTS, ...MODERN_EVENTS];
+/** R-100's, R-117's and R-125's, which share a shape. */
+const OFFICIAL_EVENTS = [...R100_EVENTS, ...MODERN_EVENTS, ...ENDED_EUROPE_EVENTS];
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
 	event: {
@@ -2699,12 +2701,12 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 	},
 	releases: {
 		id: 'event-central-banks',
-		name: 'Documents on single changes: central banks’ and governments’ releases, laws and histories, and a few studies (each event names its own)',
+		name: 'Documents on single changes: central banks’ and governments’ releases, laws and histories, the BIS’s annual reports, and a few studies (each event names its own)',
 		url: 'https://www.bis.org/cbanks.htm',
 		ref: {
 			type: 'webpage',
 			title:
-				'Documents on single changes: central banks’ and governments’ releases, laws and histories, and a few studies',
+				'Documents on single changes: central banks’ and governments’ releases, laws and histories, the BIS’s annual reports, and a few studies',
 			detail: 'each event names and links its own; the central banks’ sites are listed by the BIS',
 			url: 'https://www.bis.org/cbanks.htm',
 			retrieved: '2026-12-18'
@@ -2724,14 +2726,14 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 	},
 	league: {
 		id: 'event-league',
-		name: 'League of Nations, Statistical Year-Books 1929 and 1934/35',
+		name: 'League of Nations, Statistical Year-Books 1929 to 1941/42',
 		url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf',
 		ref: {
 			type: 'book',
 			author: 'League of Nations',
 			date: '1935',
 			title: 'Statistical year-book of the League of Nations',
-			detail: '1929 and 1934/35',
+			detail: 'the editions from 1929 to 1941/42; each event names its own',
 			url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf'
 		}
 	}
@@ -2739,7 +2741,8 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 const officialSource = (cite: Citation): string => {
 	if (cite.article) return 'wikipedia';
 	const id = cite.doc ?? cite.book ?? '';
-	if (id.startsWith('wikipedia-')) return 'wikipedia';
+	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
+	if (id === 'conant-1915') return `event-${id}`;
 	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
 	if (id.startsWith('bundesbank-metadata')) return OFFICIAL_SOURCES.bundesbank!.id;
 	if (id.startsWith('imf-')) return OFFICIAL_SOURCES.imf!.id;

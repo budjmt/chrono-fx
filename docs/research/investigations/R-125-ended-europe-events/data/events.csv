@@ -1,0 +1,66 @@
+currency,date,kind,rate,against,tier,sources,text
+ALK,1947,peg,50,USD,A,bank-of-albania-history p. 88,"The new lek was set at 50 to the US dollar, in July."
+BAN,1994,peg,100,DEM,A,imf-areaer-1996 p. 63,"The new dinar was pegged at 100 to the Deutsche Mark when it was introduced, in the summer."
+BGM,1952-05-12,peg,6.8,USD,B,Wikipedia “Bulgarian lev”,The new lev was pegged at 6.80 to the US dollar.
+DDM,1953-10-29,peg,0.5555555555555556,X-SUL,B,bis-ar-1954 p. 131,"East Germany’s mark was given a gold content, 0.399902 g, and a rate of 1.80 roubles."
+HRD,1993-10-22,float,,,A,imf-areaer-1994 p. 136,The rate was left to the market: an interbank market replaced the rate the National Bank set.
+LTT,1992-10-01,float,,,A,imf-areaer-1993 p. 302,"The rouble became foreign money, and the talonas’s rate was left to supply and demand."
+LVR,1992-07-20,float,,,B,bundesbank-metadata p. 142,"The Latvian rouble left its peg to the Soviet rouble, and floated."
+MDC,1993-08-09,float,,,B,bundesbank-metadata p. 164; imf-areaer-1994 p. 334,"The Moldovan rouble left its peg to the Russian rouble, at first at 1.3 to it, and floated."
+MKN,1992,devaluation,,,B,Wikipedia “Macedonian denar”,"Devalued twice, in October, when it was pegged to a basket of currencies instead, and in December."
+MKN,1992-04-26,peg,360,DEM,B,Wikipedia “Macedonian denar”,The new denar was pegged at 360 to the Deutsche Mark.
+MTP,1949-09-18,devaluation,0.357143,USD,A,imf-pr-1949-09 p. 2,"Devalued with sterling, from 0.248 to the US dollar."
+MTP,1967-11-18,devaluation,0.416667,USD,B,imf-ar-1968 p. 39; imf-ar-1970 p. 135,"Devalued with sterling, from 0.357143 to the US dollar: the two stayed at par. The IMF agreed the same rate as Malta’s first par value in 1969."
+SUR,1961-01-01,peg,0.9,USD,A,ru-prlib-1961,"The new rouble of 10 old ones was set at 0.90 to the US dollar. In gold it was worth only 4.44 old roubles, so it was devalued abroad."
+SUR,1990-11-01,devaluation,1.8,USD,B,moscow-times-1990-rate; Wikipedia “Soviet ruble”,"A commercial rate for foreign trade, 1.80 to the US dollar, about a third of the official rouble’s value."
+UAK,1993-08-16,peg,5970,USD,A,imf-areaer-1994 p. 529,"The official rate was split from the auctions’ and fixed at 5,970 to the US dollar."
+UAK,1993-11-01,devaluation,6975,USD,A,imf-areaer-1994 p. 529,"Devalued, from 5,970 to the US dollar. The currency auctions were suspended."
+UAK,1993-12-05,devaluation,12600,USD,A,imf-areaer-1994 p. 529,"Devalued again, from 6,975 to the US dollar."
+X-AHK,1914-08-04,float,,,B,mises-1922-austria,"At the outbreak of war the Bank Act was suspended, and with it the bank’s duty to hold the krone at its gold parity. Its notes had never been payable in gold by law."
+X-ALF,1939,peg,0.16,ITL,B,lon-yearbook-1941-42 p. 186,"After Italy’s invasion, in April, pegged to the Italian lira, at 6.25 lire to the franc."
+X-ATK,1922,peg,14400,X-AHK,B,Wikipedia “Austro-Hungarian krone”; lon-memorandum-1926 p. 55,"The inflation ended with a loan through the League of Nations: the krone was held steady at 14,400 to the old gold krone."
+X-CZB,1939,peg,10,X-DER,B,bis-ar-1941 p. 29,"In March, the koruna was fixed at 10 to the Reichsmark, instead of 11.62. Other currencies kept their old rates."
+X-CZB,1940-10-01,revaluation,,,B,bis-ar-1941 p. 30,"Raised by 17% against currencies other than the Reichsmark, when the customs border with Germany was abolished."
+X-DEG,1907-10-01,standard,,,B,Wikipedia “German mark (1871)”,"Germany dropped the last of its full legal-tender silver: the old thaler coins, good until then for 3 marks in any sum, stopped being money."
+X-DEH,1813-11-05,inconvertible,,,B,conant-1915 p. 199,"French troops seized the bank of Hamburg, with the silver that backed the mark banco."
+X-DEH,1814,peg,,,B,conant-1915 p. 199,"The bank of Hamburg opened again, on silver as before, after the French left in June."
+X-DEP,1923-11-15,peg,4200000000000,USD,B,Wikipedia “Papiermark”,"The inflation ended: the Papiermark was held at 10¹² to the new Rentenmark, so 4.2 × 10¹² to the US dollar."
+X-DES,1837,peg,1.75,X-DET,B,Wikipedia “South German gulden”,"The states of the south agreed one gulden, of 9.545 g of silver, at 1¾ to the Prussian thaler."
+X-DET,1857,peg,0.6666666666666666,X-AHG,B,Wikipedia “German mark (1871)”; Wikipedia “Vereinsthaler”,A convention with Austria set the thaler at 16⅔ g of silver (it had 16.704 g) and at 1½ Austrian gulden: the Vereinsthaler.
+X-DKC,1757,inconvertible,,,A,dk-nationalbank-200-app p. 3,"The Kurantbank’s notes stopped being convertible into silver, for good."
+X-DKR,1845,peg,,,A,dk-nationalbank-200-app p. 10,On the silver standard: the central bank’s notes could be exchanged for silver coin.
+X-EEM,1924,peg,100,SEK,B,Wikipedia “Estonian mark”; Wikipedia “Estonian kroon”,"Foreign trade was reckoned in kroons of 100 marks, set at par with the Swedish krona, so 100 marks to the krona."
+X-GRP,1831,inconvertible,,,B,Wikipedia “Phoenix (currency)”,"Greece, short of silver, issued 300,000 phoenixes in paper with nothing behind them. The public refused them."
+X-HRN,1941,peg,20,X-DER,B,bis-ar-1942 p. 25; bis-ar-1942 p. 24,"Set in July in gold, at 20 to the Reichsmark, and at 100 kunas to 38 lire."
+X-HUK,1924-08-01,peg,346000,GBP,B,lon-memorandum-1926 p. 31,"The korona was stabilised at 346,000 to the pound sterling."
+X-HUP,1927-01-01,peg,,,B,Wikipedia “Hungarian pengő”,"The new pengő was set in gold, 3,800 to the kilogram, though its notes could not be exchanged for it."
+X-HUP,1935,devaluation,,,B,lon-yearbook-1936-37 p. 222,"In December, foreign money came to cost about half as much again as the official rate: a fixed premium of 50% to exporters and 53% from importers, in trade outside clearing agreements."
+X-ITR,1848,inconvertible,,,B,chigi-diario-1848,"The Pope’s finance minister gave the notes of the Banca Romana forced currency, at first for three months."
+X-ITS,1848,inconvertible,,,B,conant-1915 p. 18,War with Austria: the Bank of Genoa’s notes were made legal tender and no longer paid in coin.
+X-ITS,1849,peg,,,B,conant-1915 p. 18,"The bank paid its notes in coin again, at the end of the year."
+X-ITS,1859-04-27,inconvertible,,,B,conant-1915 p. 18; conant-1915 p. 19,"War with Austria again: payments in coin were suspended, for some months."
+X-LTS,1922-10-02,peg,10,USD,B,ltwiki-litas,"The new litas was set at 10 to the US dollar, with gold behind it."
+X-NOR,1818-08-13,inconvertible,,,A,no-norges-bank-history,"An act suspended the right to exchange the notes for silver, promised for 1819."
+X-NOR,1823-01-01,peg,,,A,no-norges-bank-history; conant-1915 p. 297,"The notes could be exchanged for silver again, below their face value: at first 190 in paper for 100 in silver."
+X-NOR,1842-04-23,peg,,,A,no-norges-bank-1842,"The notes were at last exchanged for silver at their face value, by law."
+X-PLB,1946-04-20,peg,100,USD,A,nbp-of-2022-4 p. 22; fed-rfd-37-1946 p. 16,The first official rate after the war: 100 to the US dollar.
+X-PLB,1947-09-01,devaluation,400,USD,A,nbp-of-2022-4 p. 22,The National Bank’s rate was cut from 100 to 400 to the US dollar.
+X-PLD,1923,peg,25,GBP,B,Wikipedia “Danzig gulden”,The new gulden was set at 25 to the pound sterling.
+X-PLD,1935-05-02,devaluation,1,X-PLL,B,lon-yearbook-1934-35 p. 220,"Devalued by 42.37%, to par with the Polish złoty."
+X-PLG,1940,peg,2,X-DER,B,bis-ar-1940 p. 33,Pegged at 2 to the Reichsmark in trade between occupied Poland and Germany.
+X-PLO,1815-12-01,peg,6.666666666666667,X-RUE,B,Wikipedia “Polish złoty”,"A law of Congress Poland pegged the złoty at 15 kopecks, a little over a seventh of a rouble."
+X-ROU,1947-08-15,peg,150,USD,B,Wikipedia “Romanian leu”,The new leu was set at 150 to the US dollar.
+X-RSO,1941,peg,20,X-DER,B,bis-ar-1942 p. 25,"A new parity, in June, made 20 occupation dinars a Reichsmark (it had been 17.82)."
+X-RUA,1839,peg,3.5,X-RUE,B,conant-1915 p. 253,"A decree fixed the paper rouble at 3½ to the silver rouble, near its market value (1 July, as printed)."
+X-SER,1809,inconvertible,,,B,edvinsson-2010 p. 187,"The Riksbank’s notes stopped being convertible into silver, after the war of 1808 swelled their number."
+X-SER,1834,peg,,,B,edvinsson-2010 p. 187,"Back on the silver standard, at less silver than before: 4 riksdaler riksgälds, or 2⅔ riksdaler banco, to the silver riksdaler."
+X-SKS,1939,peg,10,X-DER,B,Wikipedia “Slovak koruna (1939–1945)”,Pegged at 10 to the Reichsmark when it was created.
+X-SKS,1940-10-01,devaluation,11.62,X-DER,B,Wikipedia “Slovak koruna (1939–1945)”; lon-yearbook-1941-42 p. 186,"Devalued, from 10 to 11.62 to the Reichsmark."
+X-SUB,1936-04-01,devaluation,0.3333333333333333,X-FRR,B,lon-yearbook-1936-37 p. 222; bis-ar-1936 p. 13,"Devalued by 77%: the rate for all foreign trade was set at 3 French francs to the rouble, instead of 13.13. Tourists had it from January."
+X-SUB,1936-10-27,peg,0.23529411764705882,X-FRR,B,lon-yearbook-1936-37 p. 222; bis-ar-1937 p. 21,Set at 4.25 French francs after the franc was devalued.
+X-SUB,1937-07-17,peg,5.3,USD,B,fed-rfd-37-1946 p. 15,"The State Bank’s rate was set in US dollars, at 5.30 to the dollar."
+X-UAO,1942,peg,10,X-DER,B,Wikipedia “Karbovanets”,Pegged at 10 to the Reichsmark under the German occupation.
+X-YUA,1931-05-13,peg,,,B,lon-yearbook-1932-33 p. 264,"A law put the dinar on gold, at 10.96 to the old gold dinar."
+X-YUA,1932,devaluation,,,B,lon-yearbook-1934-35 p. 222,"From October, foreign money cost a premium of 20% over the official rate, in trade outside clearing agreements."
+X-YUA,1933,devaluation,,,B,lon-yearbook-1934-35 p. 222,"The premium on foreign money was raised to 28½% in January, for every country: the dinar was worth 22.2% less than its parity."
+X-YUA,1939,peg,55,USD,B,bis-ar-1940 p. 34,"Pegged to the US dollar instead of sterling, at 55 to the dollar, at the end of August."

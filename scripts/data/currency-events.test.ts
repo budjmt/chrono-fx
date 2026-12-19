@@ -200,6 +200,7 @@ describe('currency events (R-100)', () => {
 			'NLG 1847-11-26',
 			'USD 1873-02-12',
 			'X-AHG 1879',
+			'X-DEG 1907-10-01',
 			'X-FRR 1876-08-06',
 			'X-GRR 1878-11-05',
 			'X-OTL 1881',
@@ -213,6 +214,55 @@ describe('currency events (R-100)', () => {
 		// Silver to gold at a parity is a peg.
 		expect(find('NLG', '1875-06-06')).toMatchObject({ kind: 'peg' });
 		expect(find('JPY', '1897-10-01')).toMatchObject({ kind: 'peg' });
+	});
+
+	it('marks the European currencies that have ended and had none (R-125)', () => {
+		// The rouble's two rates in francs, then one in US dollars.
+		expect(find('X-SUB', '1936-04-01')).toMatchObject({
+			kind: 'devaluation',
+			rate: 1 / 3,
+			against: 'X-FRR',
+			tier: 'B',
+			source: 'event-league'
+		});
+		expect(find('X-SUB', '1936-10-27')).toMatchObject({ kind: 'peg', rate: 1 / 4.25 });
+		expect(find('X-SUB', '1937-07-17')).toMatchObject({ rate: 5.3, against: 'USD' });
+		expect(find('SUR', '1961-01-01')).toMatchObject({ rate: 0.9, against: 'USD', tier: 'A' });
+		expect(find('DDM', '1953-10-29')).toMatchObject({
+			kind: 'peg',
+			rate: 1 / 1.8,
+			against: 'X-SUL',
+			source: 'event-central-banks'
+		});
+		// Occupation pegs: units of the currency to the Reichsmark.
+		for (const [code, date, rate] of [
+			['X-CZB', '1939', 10],
+			['X-SKS', '1940-10-01', 11.62],
+			['X-PLG', '1940', 2],
+			['X-RSO', '1941', 20],
+			['X-HRN', '1941', 20],
+			['X-UAO', '1942', 10]
+		] as const)
+			expect(find(code, date), code).toMatchObject({ rate, against: 'X-DER', tier: 'B' });
+		expect(find('X-PLD', '1935-05-02')).toMatchObject({ rate: 1, against: 'X-PLL' });
+		expect(find('X-PLB', '1947-09-01')).toMatchObject({ rate: 400, against: 'USD', tier: 'A' });
+		expect(find('X-YUA', '1939')).toMatchObject({ kind: 'peg', rate: 55, against: 'USD' });
+		expect(find('X-HUK', '1924-08-01')).toMatchObject({ rate: 346000, against: 'GBP' });
+		expect(find('X-LTS', '1922-10-02')).toMatchObject({ rate: 10, source: 'wikipedia' });
+		expect(find('UAK', '1993-12-05')).toMatchObject({
+			rate: 12600,
+			tier: 'A',
+			source: 'event-imf'
+		});
+		expect(find('MTP', '1949-09-18')).toMatchObject({ rate: 0.357143, tier: 'A' });
+		expect(find('X-NOR', '1842-04-23')).toMatchObject({ kind: 'peg', tier: 'A' });
+		expect(find('X-RUA', '1839')).toMatchObject({ rate: 3.5, source: 'event-conant-1915' });
+		// The krone's notes were never payable in gold by law: the bank's duty to hold its rate ended.
+		expect(find('X-AHK', '1914-08-04')).toMatchObject({ kind: 'float' });
+		// No event of their own: at par with another currency throughout (the lineage shows it), or a
+		// basket. The report of R-125 gives the reason for each.
+		for (const code of ['ADP', 'MCF', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'YUR', 'X-SUD'])
+			expect(CURRENCY_EVENTS.filter((e) => e.currency === code)).toEqual([]);
 	});
 
 	it('takes the years since 2000, and the currencies that had none, from central banks and the IMF (R-117)', () => {

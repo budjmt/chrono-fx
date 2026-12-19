@@ -1,0 +1,941 @@
+/**
+ * Currency events of European currencies that ended in 1800 or later and had none, research task
+ * R-125: pegs, devaluations, floats, payments in coin suspended and resumed.
+ *
+ * The rules are those of R-100, R-116 and R-117 (docs/research/investigations/R-125-ended-europe-events
+ * has the reason for each currency that still has none). Laws, central banks and the IMF are tier A;
+ * the League’s year-books, the BIS’s reports on other countries, histories and Wikipedia are B. Where
+ * a source gives only the month, the event has the year and the text names the month. Russia’s are
+ * dated by the year, as its calendar was the Julian one.
+ */
+import { book, doc, wiki } from './cite.js';
+import type { CurrencyEvent } from '../../src/lib/domain/types.js';
+import type { OfficialEvent } from './currency-events-official.js';
+
+const b = (id: Parameters<typeof book>[0], page: number, ...quote: string[]) =>
+	book(id, page, quote);
+const d = (id: string, ...quote: string[]) => doc(id, quote);
+const w = (article: string, ...quote: string[]) => wiki(article, quote);
+
+const ended = (
+	currency: string,
+	date: string,
+	kind: CurrencyEvent['kind'],
+	tier: CurrencyEvent['tier'],
+	text: string,
+	cites: OfficialEvent['cites'],
+	at?: { rate: number; against: string }
+): OfficialEvent => ({
+	record: `R125-${currency}-${date}-${kind}`,
+	event: { currency, date, kind, tier, ...at, text },
+	cites
+});
+
+export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
+	// Scandinavia before the krone.
+	ended(
+		'X-DKC',
+		'1757',
+		'inconvertible',
+		'A',
+		'The Kurantbank’s notes stopped being convertible into silver, for good.',
+		[b('dk-nationalbank-200-app', 3, 'the silver convertibility was abolished permanently in 1757')]
+	),
+	ended(
+		'X-DKR',
+		'1845',
+		'peg',
+		'A',
+		'On the silver standard: the central bank’s notes could be exchanged for silver coin.',
+		[
+			b(
+				'dk-nationalbank-200-app',
+				10,
+				'introduced convertibility of its banknotes to silver coins in 1845, meaning that Denmark joined the silver standard'
+			)
+		]
+	),
+	ended(
+		'X-NOR',
+		'1818-08-13',
+		'inconvertible',
+		'A',
+		'An act suspended the right to exchange the notes for silver, promised for 1819.',
+		[d('no-norges-bank-history', 'by Act of 13 August 1818, the right of redemption was suspended')]
+	),
+	ended(
+		'X-NOR',
+		'1823-01-01',
+		'peg',
+		'A',
+		'The notes could be exchanged for silver again, below their face value: at first 190 in paper for 100 in silver.',
+		[
+			d(
+				'no-norges-bank-history',
+				'silver redemption at rates below the previously decided par value should begin from January 1, 1823'
+			),
+			b('conant-1915', 297, '190 in paper should be redeemed in the proportion of 100 in silver')
+		]
+	),
+	ended(
+		'X-NOR',
+		'1842-04-23',
+		'peg',
+		'A',
+		'The notes were at last exchanged for silver at their face value, by law.',
+		[
+			d(
+				'no-norges-bank-1842',
+				'En speciedalerseddel fikk lovfestet samme verdi som en speciedaler',
+				'lvmynt den 23. april 1842'
+			)
+		]
+	),
+	ended(
+		'X-SER',
+		'1809',
+		'inconvertible',
+		'B',
+		'The Riksbank’s notes stopped being convertible into silver, after the war of 1808 swelled their number.',
+		[
+			b(
+				'edvinsson-2010',
+				187,
+				'In 1809, the banco notes were finally made inconvertible',
+				'The fiat standard prevailed until 1834'
+			)
+		]
+	),
+	ended(
+		'X-SER',
+		'1834',
+		'peg',
+		'B',
+		'Back on the silver standard, at less silver than before: 4 riksdaler riksgälds, or 2⅔ riksdaler banco, to the silver riksdaler.',
+		[
+			b(
+				'edvinsson-2010',
+				187,
+				'when the mono-currency, silver specie standard was reintroduced once more',
+				'1 riksdaler specie = 2⅔ riksdaler banco = 4 riksdaler riksgälds'
+			)
+		]
+	),
+
+	// The German states and the empire.
+	ended(
+		'X-DEH',
+		'1813-11-05',
+		'inconvertible',
+		'B',
+		'French troops seized the bank of Hamburg, with the silver that backed the mark banco.',
+		[
+			b(
+				'conant-1915',
+				199,
+				'when the French on November 5, 1813, took possession of the bank',
+				'They removed a large part of the treasure'
+			)
+		]
+	),
+	ended(
+		'X-DEH',
+		'1814',
+		'peg',
+		'B',
+		'The bank of Hamburg opened again, on silver as before, after the French left in June.',
+		[b('conant-1915', 199, 'the bank resumed business with unimpaired credit')]
+	),
+	ended(
+		'X-DES',
+		'1837',
+		'peg',
+		'B',
+		'The states of the south agreed one gulden, of 9.545 g of silver, at 1¾ to the Prussian thaler.',
+		[
+			w(
+				'South German gulden',
+				'resolved by the Munich Coinage Treaty of 1837 which redefined the Gulden at 2⁄49 Cologne mark or 9.545 g of silver. This allowed for an exchange rate of 1+3⁄4 Gulden to 1 Prussian Thaler'
+			)
+		],
+		{ rate: 1.75, against: 'X-DET' }
+	),
+	ended(
+		'X-DET',
+		'1857',
+		'peg',
+		'B',
+		'A convention with Austria set the thaler at 16⅔ g of silver (it had 16.704 g) and at 1½ Austrian gulden: the Vereinsthaler.',
+		[
+			w(
+				'German mark (1871)',
+				'A larger currency convention in 1857 replaced the Prussian thaler with the Vereinsthaler of 16+2⁄3 g fine silver'
+			),
+			w('Vereinsthaler', 'with 1+1⁄2 florins = 1 Vereinsthaler')
+		],
+		{ rate: 1 / 1.5, against: 'X-AHG' }
+	),
+	ended(
+		'X-DEG',
+		'1907-10-01',
+		'standard',
+		'B',
+		'Germany dropped the last of its full legal-tender silver: the old thaler coins, good until then for 3 marks in any sum, stopped being money.',
+		[
+			w(
+				'German mark (1871)',
+				'German one-thaler pieces remained unlimited legal tender for 3 gold marks until 30 September 1907',
+				'They ceased to be legal tender on 1 October 1907'
+			)
+		]
+	),
+	ended(
+		'X-DEP',
+		'1923-11-15',
+		'peg',
+		'B',
+		'The inflation ended: the Papiermark was held at 10¹² to the new Rentenmark, so 4.2 × 10¹² to the US dollar.',
+		[
+			w(
+				'Papiermark',
+				'On 15 November 1923 the Papiermark was replaced by the Rentenmark at RM4.2 Rentenmark = US$1, or 1 trillion-ℳ︁ = RM1'
+			)
+		],
+		{ rate: 4.2e12, against: 'USD' }
+	),
+	ended(
+		'DDM',
+		'1953-10-29',
+		'peg',
+		'B',
+		'East Germany’s mark was given a gold content, 0.399902 g, and a rate of 1.80 roubles.',
+		[
+			b(
+				'bis-ar-1954',
+				131,
+				'was given a gold content of 0.399902 grammes',
+				'the rate of exchange being 1 Mark = 1.8 Roubles'
+			)
+		],
+		{ rate: 1 / 1.8, against: 'X-SUL' }
+	),
+
+	// Austria, Hungary and Czechoslovakia.
+	ended(
+		'X-AHK',
+		'1914-08-04',
+		'float',
+		'B',
+		'At the outbreak of war the Bank Act was suspended, and with it the bank’s duty to hold the krone at its gold parity. Its notes had never been payable in gold by law.',
+		[
+			d(
+				'mises-1922-austria',
+				'On Aug. 4 1914 the Bank Act was suspended by imperial ordinance having the force of law',
+				'The suspension of cash payment by the Austro-Hungarian Bank was continued, but the bank was bound to provide, by every means at its disposal, that the value of its notes as quoted on foreign bourses should be permanently secured'
+			)
+		]
+	),
+	ended(
+		'X-ATK',
+		'1922',
+		'peg',
+		'B',
+		'The inflation ended with a loan through the League of Nations: the krone was held steady at 14,400 to the old gold krone.',
+		[
+			w(
+				'Austro-Hungarian krone',
+				'This stabilized the currency at a rate of 14,400 paper Kronen to 1 gold Krone'
+			),
+			b(
+				'lon-memorandum-1926',
+				55,
+				'the Krone has been kept stable with the dollar since the end of 1922'
+			)
+		],
+		{ rate: 14400, against: 'X-AHK' }
+	),
+	ended(
+		'X-HUK',
+		'1924-08-01',
+		'peg',
+		'B',
+		'The korona was stabilised at 346,000 to the pound sterling.',
+		[
+			b(
+				'lon-memorandum-1926',
+				31,
+				'when it was stabilised at the rate of 346,000 kr. to the £ paper'
+			)
+		],
+		{ rate: 346000, against: 'GBP' }
+	),
+	ended(
+		'X-HUP',
+		'1927-01-01',
+		'peg',
+		'B',
+		'The new pengő was set in gold, 3,800 to the kilogram, though its notes could not be exchanged for it.',
+		[
+			w(
+				'Hungarian pengő',
+				'defined as 3,800 to one kilogram of fine gold – which meant that the pengő was pegged to the gold standard, but was not convertible to gold'
+			)
+		]
+	),
+	ended(
+		'X-HUP',
+		'1935',
+		'devaluation',
+		'B',
+		'In December, foreign money came to cost about half as much again as the official rate: a fixed premium of 50% to exporters and 53% from importers, in trade outside clearing agreements.',
+		[
+			b(
+				'lon-yearbook-1936-37',
+				222,
+				'This system was replaced in December 1935 by premiums and surtaxes fixed at a uniform rate for all goods',
+				'the export premiums are fixed at 50 % and the import surcharges at 53 % of the official rate of the pengo'
+			)
+		]
+	),
+	ended(
+		'X-CZB',
+		'1939',
+		'peg',
+		'B',
+		'In March, the koruna was fixed at 10 to the Reichsmark, instead of 11.62. Other currencies kept their old rates.',
+		[
+			b(
+				'bis-ar-1941',
+				29,
+				'when the rate between the Czecho-Slovak crown and the Reichsmark was fixed at K. 10= RM 1 (instead of the previous quotation of K. 11.62= RM 1)'
+			)
+		],
+		{ rate: 10, against: 'X-DER' }
+	),
+	ended(
+		'X-CZB',
+		'1940-10-01',
+		'revaluation',
+		'B',
+		'Raised by 17% against currencies other than the Reichsmark, when the customs border with Germany was abolished.',
+		[
+			b(
+				'bis-ar-1941',
+				30,
+				'as from 1st October 1940: in relation to other currencies than the Reichsmark the exchange value of the Protectorate currency was raised by 17 per cent'
+			)
+		]
+	),
+	ended(
+		'X-SKS',
+		'1939',
+		'peg',
+		'B',
+		'Pegged at 10 to the Reichsmark when it was created.',
+		[w('Slovak koruna (1939–1945)', 'with 10 korunas = 1 Reichsmark')],
+		{ rate: 10, against: 'X-DER' }
+	),
+	ended(
+		'X-SKS',
+		'1940-10-01',
+		'devaluation',
+		'B',
+		'Devalued, from 10 to 11.62 to the Reichsmark.',
+		[
+			w(
+				'Slovak koruna (1939–1945)',
+				'It was devalued, on 1 October 1940, to a rate of 11.62 Slovak korunas to one Reichsmark'
+			),
+			b(
+				'lon-yearbook-1941-42',
+				186,
+				'“ Protectorate ” crown and the Slovakian currency was fixed, however, in X.1940, at 1: 1.162'
+			)
+		],
+		{ rate: 11.62, against: 'X-DER' }
+	),
+
+	// Italy.
+	ended(
+		'X-ITR',
+		'1848',
+		'inconvertible',
+		'B',
+		'The Pope’s finance minister gave the notes of the Banca Romana forced currency, at first for three months.',
+		[
+			d(
+				'chigi-diario-1848',
+				'si ordina il corso forzato dei Biglietti della Banca Romana per tre mesi'
+			)
+		]
+	),
+	ended(
+		'X-ITS',
+		'1848',
+		'inconvertible',
+		'B',
+		'War with Austria: the Bank of Genoa’s notes were made legal tender and no longer paid in coin.',
+		[b('conant-1915', 18, 'Forced legal tender character was given to the bank-notes')]
+	),
+	ended(
+		'X-ITS',
+		'1849',
+		'peg',
+		'B',
+		'The bank paid its notes in coin again, at the end of the year.',
+		[b('conant-1915', 18, 'specie payments were resumed at the end of 1849')]
+	),
+	ended(
+		'X-ITS',
+		'1859-04-27',
+		'inconvertible',
+		'B',
+		'War with Austria again: payments in coin were suspended, for some months.',
+		[
+			b(
+				'conant-1915',
+				18,
+				'with suspension of cash payments on April 27, 1859, on the occasion of the war with Austria'
+			),
+			b('conant-1915', 19, 'The bank resumed specie payments')
+		]
+	),
+
+	// Poland and Danzig.
+	ended(
+		'X-PLO',
+		'1815-12-01',
+		'peg',
+		'B',
+		'A law of Congress Poland pegged the złoty at 15 kopecks, a little over a seventh of a rouble.',
+		[
+			w(
+				'Polish złoty',
+				'(1 December N.S.) 1815, the law regarding the monetary system of Congress Poland (in Russia) was passed, which pegged the złoty at 15 kopecks'
+			)
+		],
+		{ rate: 1 / 0.15, against: 'X-RUE' }
+	),
+	ended(
+		'X-PLD',
+		'1923',
+		'peg',
+		'B',
+		'The new gulden was set at 25 to the pound sterling.',
+		[w('Danzig gulden', 'The gulden was introduced at a value of 25 gulden = 1 pound sterling')],
+		{ rate: 25, against: 'GBP' }
+	),
+	ended(
+		'X-PLD',
+		'1935-05-02',
+		'devaluation',
+		'B',
+		'Devalued by 42.37%, to par with the Polish złoty.',
+		[
+			b(
+				'lon-yearbook-1934-35',
+				220,
+				'a new gold parity has been fixed on 2/V/35 to 1 gulden = 0.1687923 g of fine gold = 1 Polish zloty, involving a devaluation of 42.37 %'
+			)
+		],
+		{ rate: 1, against: 'X-PLL' }
+	),
+	ended(
+		'X-PLG',
+		'1940',
+		'peg',
+		'B',
+		'Pegged at 2 to the Reichsmark in trade between occupied Poland and Germany.',
+		[b('bis-ar-1940', 33, 'an exchange rate of 1 Reichsmark to 2 zlotys was fixed')],
+		{ rate: 2, against: 'X-DER' }
+	),
+	ended(
+		'X-PLB',
+		'1946-04-20',
+		'peg',
+		'A',
+		'The first official rate after the war: 100 to the US dollar.',
+		[
+			b('nbp-of-2022-4', 22, 'kurs 1 dolar = 100 złotych'),
+			b(
+				'fed-rfd-37-1946',
+				16,
+				'was not established until April 20 of this',
+				'100 zlotys to tho dollar and 403 zlotys'
+			)
+		],
+		{ rate: 100, against: 'USD' }
+	),
+	ended(
+		'X-PLB',
+		'1947-09-01',
+		'devaluation',
+		'A',
+		'The National Bank’s rate was cut from 100 to 400 to the US dollar.',
+		[
+			b(
+				'nbp-of-2022-4',
+				22,
+				'Od 1 września 1947 r. kurs NBP wynosił już zatem 1 dolar = 400 złotych'
+			)
+		],
+		{ rate: 400, against: 'USD' }
+	),
+
+	// The Baltic states.
+	ended(
+		'X-EEM',
+		'1924',
+		'peg',
+		'B',
+		'Foreign trade was reckoned in kroons of 100 marks, set at par with the Swedish krona, so 100 marks to the krona.',
+		[
+			w(
+				'Estonian mark',
+				'The mark was replaced in 1924 in foreign trade and 1928 in daily use by the Estonian kroon at a rate of 1 kroon = 100 marka'
+			),
+			w('Estonian kroon', 'In 1924, the kroon was pegged to the Swedish krona at par')
+		],
+		{ rate: 100, against: 'SEK' }
+	),
+	ended(
+		'X-LTS',
+		'1922-10-02',
+		'peg',
+		'B',
+		'The new litas was set at 10 to the US dollar, with gold behind it.',
+		[
+			d(
+				'ltwiki-litas',
+				'1922 m. spalio 2 d. lito kursas su JAV doleriu buvo nustatytas santykiu 10:1'
+			)
+		],
+		{ rate: 10, against: 'USD' }
+	),
+	ended(
+		'LVR',
+		'1992-07-20',
+		'float',
+		'B',
+		'The Latvian rouble left its peg to the Soviet rouble, and floated.',
+		[
+			b(
+				'bundesbank-metadata',
+				142,
+				'7 May 1992 - 19 July 1992: Pegged to the Soviet rouble',
+				'20 July 1992 - 31 January 1994: Independ'
+			)
+		]
+	),
+	ended(
+		'LTT',
+		'1992-10-01',
+		'float',
+		'A',
+		'The rouble became foreign money, and the talonas’s rate was left to supply and demand.',
+		[
+			b(
+				'imf-areaer-1993',
+				302,
+				'On October 1, 1992, the Russian ruble was declared a foreign currency',
+				'The exchange rate of the talonas for the U.S. dollar is determined by supply and demand conditions in the foreign exchange market'
+			)
+		]
+	),
+
+	// Russia and the Soviet Union.
+	ended(
+		'X-RUA',
+		'1839',
+		'peg',
+		'B',
+		'A decree fixed the paper rouble at 3½ to the silver rouble, near its market value (1 July, as printed).',
+		[
+			b(
+				'conant-1915',
+				253,
+				'that the paper roubles should be valued at three and a half to a rouble of silver'
+			)
+		],
+		{ rate: 3.5, against: 'X-RUE' }
+	),
+	ended(
+		'X-SUB',
+		'1936-04-01',
+		'devaluation',
+		'B',
+		'Devalued by 77%: the rate for all foreign trade was set at 3 French francs to the rouble, instead of 13.13. Tourists had it from January.',
+		[
+			b('lon-yearbook-1936-37', 222, 'ce qui implique une devaluation de 77,2 %'),
+			b(
+				'bis-ar-1936',
+				13,
+				'a rate of one rouble equal to three French francs (instead of the previous legal rate of one rouble to 13.13 francs)',
+				'the new rate was adopted for all foreign business'
+			)
+		],
+		{ rate: 1 / 3, against: 'X-FRR' }
+	),
+	ended(
+		'X-SUB',
+		'1936-10-27',
+		'peg',
+		'B',
+		'Set at 4.25 French francs after the franc was devalued.',
+		[
+			b(
+				'lon-yearbook-1936-37',
+				222,
+				'the value of the rouble was fixed at 4.25 francs on October 27th, 1936'
+			),
+			b('bis-ar-1937', 21, 'to a rate of 4.25 francs to a rouble')
+		],
+		{ rate: 1 / 4.25, against: 'X-FRR' }
+	),
+	ended(
+		'X-SUB',
+		'1937-07-17',
+		'peg',
+		'B',
+		'The State Bank’s rate was set in US dollars, at 5.30 to the dollar.',
+		// The typescript’s OCR is poor; the page reads “The same rate (5.30 rubles to the dollar) has been
+		// quoted for the ruble by the Russian State Bank since July 17, 1937.”
+		[b('fed-rfd-37-1946', 15, '5.30 rubles to the dollar', 'July 17, 1937')],
+		{ rate: 5.3, against: 'USD' }
+	),
+	ended(
+		'SUR',
+		'1961-01-01',
+		'peg',
+		'A',
+		'The new rouble of 10 old ones was set at 0.90 to the US dollar. In gold it was worth only 4.44 old roubles, so it was devalued abroad.',
+		[
+			d(
+				'ru-prlib-1961',
+				'лишь в 4,44 раза и после реформы составил 90 копеек за 1 доллар',
+				'0,987412'
+			)
+		],
+		{ rate: 0.9, against: 'USD' }
+	),
+	ended(
+		'SUR',
+		'1990-11-01',
+		'devaluation',
+		'B',
+		'A commercial rate for foreign trade, 1.80 to the US dollar, about a third of the official rouble’s value.',
+		[
+			d(
+				'moscow-times-1990-rate',
+				'on Nov. 1, 1990, the Soviet Union established a commercial rate for the ruble against foreign currencies'
+			),
+			w(
+				'Soviet ruble',
+				'In November 1990 a new commercial exchange rate of Rbls 1.80 per dollar was introduced'
+			)
+		],
+		{ rate: 1.8, against: 'USD' }
+	),
+	ended(
+		'X-UAO',
+		'1942',
+		'peg',
+		'B',
+		'Pegged at 10 to the Reichsmark under the German occupation.',
+		[
+			w(
+				'Karbovanets',
+				'It was pegged to the Reichsmark at a rate of 10 karbovantsiv = 1 Reichsmark'
+			)
+		],
+		{ rate: 10, against: 'X-DER' }
+	),
+	ended(
+		'UAK',
+		'1993-08-16',
+		'peg',
+		'A',
+		'The official rate was split from the auctions’ and fixed at 5,970 to the US dollar.',
+		[
+			b(
+				'imf-areaer-1994',
+				529,
+				'The official exchange rate was differentiated from the auction rate and fixed at Krb 5,970 per US$1'
+			)
+		],
+		{ rate: 5970, against: 'USD' }
+	),
+	ended(
+		'UAK',
+		'1993-11-01',
+		'devaluation',
+		'A',
+		'Devalued, from 5,970 to the US dollar. The currency auctions were suspended.',
+		[
+			b(
+				'imf-areaer-1994',
+				529,
+				'the official rate for the U.S. dollar was changed to Krb 6,975 per US$1'
+			)
+		],
+		{ rate: 6975, against: 'USD' }
+	),
+	ended(
+		'UAK',
+		'1993-12-05',
+		'devaluation',
+		'A',
+		'Devalued again, from 6,975 to the US dollar.',
+		[
+			b(
+				'imf-areaer-1994',
+				529,
+				'The official rate of the U.S. dollar was changed to Krb 12,600 per US$1'
+			)
+		],
+		{ rate: 12600, against: 'USD' }
+	),
+	ended(
+		'MDC',
+		'1993-08-09',
+		'float',
+		'B',
+		'The Moldovan rouble left its peg to the Russian rouble, at first at 1.3 to it, and floated.',
+		[
+			b('bundesbank-metadata', 164, '9 August 1993 - 29 June 2002: Independently floating'),
+			b(
+				'imf-areaer-1994',
+				334,
+				'The NBM began to quote the exchange rate of 1.3 Moldovan rubles against 1 Russian ruble'
+			)
+		]
+	),
+
+	// The Balkans.
+	ended(
+		'X-GRP',
+		'1831',
+		'inconvertible',
+		'B',
+		'Greece, short of silver, issued 300,000 phoenixes in paper with nothing behind them. The public refused them.',
+		[
+			w(
+				'Phoenix (currency)',
+				'issued an additional 300,000 phoenixes as paper currency with no underlying assets to back them'
+			)
+		]
+	),
+	ended(
+		'X-ROU',
+		'1947-08-15',
+		'peg',
+		'B',
+		'The new leu was set at 150 to the US dollar.',
+		[w('Romanian leu', 'At the time of its introduction, 150 new lei equalled 1 US dollar')],
+		{ rate: 150, against: 'USD' }
+	),
+	ended(
+		'BGM',
+		'1952-05-12',
+		'peg',
+		'B',
+		'The new lev was pegged at 6.80 to the US dollar.',
+		[
+			w(
+				'Bulgarian lev',
+				'The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar'
+			)
+		],
+		{ rate: 6.8, against: 'USD' }
+	),
+	ended(
+		'X-ALF',
+		'1939',
+		'peg',
+		'B',
+		'After Italy’s invasion, in April, pegged to the Italian lira, at 6.25 lire to the franc.',
+		[b('lon-yearbook-1941-42', 186, 'Albanie IV.39', 'Lire 6.25 (6.19)')],
+		{ rate: 1 / 6.25, against: 'ITL' }
+	),
+	ended(
+		'ALK',
+		'1947',
+		'peg',
+		'A',
+		'The new lek was set at 50 to the US dollar, in July.',
+		[
+			b(
+				'bank-of-albania-history',
+				88,
+				'Kursi i këmbimit të valutave të huaja në lekë u caktua për 1 dollar amerikan 50 lekë'
+			)
+		],
+		{ rate: 50, against: 'USD' }
+	),
+	ended(
+		'X-YUA',
+		'1931-05-13',
+		'peg',
+		'B',
+		'A law put the dinar on gold, at 10.96 to the old gold dinar.',
+		[b('lon-yearbook-1932-33', 264, 'Yugoslavia: 13.V.1931 (1 old dinar = 10.96 new dinars)')]
+	),
+	ended(
+		'X-YUA',
+		'1932',
+		'devaluation',
+		'B',
+		'From October, foreign money cost a premium of 20% over the official rate, in trade outside clearing agreements.',
+		[
+			b(
+				'lon-yearbook-1934-35',
+				222,
+				'the National Bank fixed, in X/32, a premium of 20 % on foreign exchange'
+			)
+		]
+	),
+	ended(
+		'X-YUA',
+		'1933',
+		'devaluation',
+		'B',
+		'The premium on foreign money was raised to 28½% in January, for every country: the dinar was worth 22.2% less than its parity.',
+		[
+			b(
+				'lon-yearbook-1934-35',
+				222,
+				'In 1/33, the premium was raised to',
+				'which corresponds to a depreciation of 22.2 %'
+			)
+		]
+	),
+	ended(
+		'X-YUA',
+		'1939',
+		'peg',
+		'B',
+		'Pegged to the US dollar instead of sterling, at 55 to the dollar, at the end of August.',
+		[
+			b(
+				'bis-ar-1940',
+				34,
+				'At the end of August the dinar was detached from sterling and linked to the dollar at a rate of Din. 55 to the dollar'
+			)
+		],
+		{ rate: 55, against: 'USD' }
+	),
+	ended(
+		'X-RSO',
+		'1941',
+		'peg',
+		'B',
+		'A new parity, in June, made 20 occupation dinars a Reichsmark (it had been 17.82).',
+		[
+			b(
+				'bis-ar-1942',
+				25,
+				'At the new parity the Reichsmark became equal to Din. 20 (and Kunas 20) instead of Din. 17.82 as previously'
+			)
+		],
+		{ rate: 20, against: 'X-DER' }
+	),
+	ended(
+		'X-HRN',
+		'1941',
+		'peg',
+		'B',
+		'Set in July in gold, at 20 to the Reichsmark, and at 100 kunas to 38 lire.',
+		[
+			b(
+				'bis-ar-1942',
+				25,
+				'At the new parity the Reichsmark became equal to Din. 20 (and Kunas 20)'
+			),
+			b(
+				'bis-ar-1942',
+				24,
+				'In July 1941 the gold contents of both the new Serbian dinar and the new kuna in Croatia were fixed'
+			)
+		],
+		{ rate: 20, against: 'X-DER' }
+	),
+	ended(
+		'HRD',
+		'1993-10-22',
+		'float',
+		'A',
+		'The rate was left to the market: an interbank market replaced the rate the National Bank set.',
+		[
+			b(
+				'imf-areaer-1994',
+				136,
+				'An interbank market in which the exchange rates are determined by market conditions was introduced'
+			)
+		]
+	),
+	ended(
+		'MKN',
+		'1992-04-26',
+		'peg',
+		'B',
+		'The new denar was pegged at 360 to the Deutsche Mark.',
+		[
+			w(
+				'Macedonian denar',
+				'The denar was introduced with a fixed exchange rate of 360 denars to the Deutsche Mark'
+			)
+		],
+		{ rate: 360, against: 'DEM' }
+	),
+	ended(
+		'MKN',
+		'1992',
+		'devaluation',
+		'B',
+		'Devalued twice, in October, when it was pegged to a basket of currencies instead, and in December.',
+		[
+			w(
+				'Macedonian denar',
+				'There was a devaluation in October 1992 and change to the basket peg, new devaluation in December 1992'
+			)
+		]
+	),
+	ended(
+		'BAN',
+		'1994',
+		'peg',
+		'A',
+		'The new dinar was pegged at 100 to the Deutsche Mark when it was introduced, in the summer.',
+		[
+			b(
+				'imf-areaer-1996',
+				63,
+				'which has been pegged to the deutsche mark at BDin 100 per DM 1 since its introduction in July 1994'
+			)
+		],
+		{ rate: 100, against: 'DEM' }
+	),
+
+	// Malta, whose pound was sterling’s equal.
+	ended(
+		'MTP',
+		'1949-09-18',
+		'devaluation',
+		'A',
+		'Devalued with sterling, from 0.248 to the US dollar.',
+		[b('imf-pr-1949-09', 2, 'Maltese Pound', '0.357143')],
+		{ rate: 0.357143, against: 'USD' }
+	),
+	ended(
+		'MTP',
+		'1967-11-18',
+		'devaluation',
+		'B',
+		'Devalued with sterling, from 0.357143 to the US dollar: the two stayed at par. The IMF agreed the same rate as Malta’s first par value in 1969.',
+		[
+			b('imf-ar-1968', 39, 'The 14.3 per cent devaluation of the pound sterling on November 18'),
+			b('imf-ar-1970', 135, 'This did not involve any change in the existing rate of exchange')
+		],
+		{ rate: 0.416667, against: 'USD' }
+	)
+];

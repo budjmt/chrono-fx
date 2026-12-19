@@ -644,6 +644,38 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nbg.gov.ge/en/media/news/natia-turnava-i-congratulate-the-entire-nation-on-the-30th-anniversary-of-the-lari-our',
 		html: true
 	},
+	'no-norges-bank-history': {
+		citation: 'Norges Bank, “History of Norges Bank”',
+		url: 'https://www.norges-bank.no/en/topics/about/history/history-of-norges-bank/',
+		text: 'https://www.norges-bank.no/en/topics/about/history/history-of-norges-bank/',
+		html: true
+	},
+	'no-norges-bank-1842': {
+		citation: 'Norges Bank, “Sølvinnløsning til pari kurs først i 1842”',
+		url: 'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e2-artikkel2/1842-/',
+		text: 'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e2-artikkel2/1842-/',
+		html: true
+	},
+	'mises-1922-austria': {
+		citation:
+			'Mises, L. von, “Austrian Empire: finance and banking”, Encyclopædia Britannica, 12th ed. (1922), in the Library of Economics and Liberty',
+		url: 'https://www.econlib.org/library/Mises/msEnc.html?chapter_num=1',
+		text: 'https://www.econlib.org/library/Mises/msEnc.html?chapter_num=1',
+		html: true
+	},
+	'chigi-diario-1848': {
+		citation:
+			'Chigi Albani, A., Diario del principe Agostino Chigi, vol. 2, p. 26 (1848), in Wikisource',
+		url: 'https://it.wikisource.org/wiki/Pagina:Diario_del_principe_Agostino_Chigi_Albani_II.djvu/26',
+		text: 'https://it.wikisource.org/wiki/Pagina:Diario_del_principe_Agostino_Chigi_Albani_II.djvu/26',
+		html: true
+	},
+	'moscow-times-1990-rate': {
+		citation: 'The Moscow Times, “Today in History, Nov. 1” (2013)',
+		url: 'https://www.themoscowtimes.com/2013/11/01/today-in-history-nov-1-a29159',
+		text: 'https://www.themoscowtimes.com/2013/11/01/today-in-history-nov-1-a29159',
+		html: true
+	},
 	'ru-prlib-1961': {
 		citation: 'Presidential Library (Russia), “Денежная реформа 1961 г.”',
 		url: 'https://www.prlib.ru/history/618911',
@@ -5379,6 +5411,49 @@ export const BOOKS = {
 		offset: 0
 	},
 	// R-011: the Austrian schilling's rates in 1949–50. Quoted only.
+	// The exchange rates of central and eastern Europe in 1935–1954 (R-125).
+	'bis-ar-1936': {
+		citation: 'Bank for International Settlements, 6th Annual Report, 1936',
+		url: 'https://www.bis.org/publications/annual-report-1936.pdf',
+		file: '.cache/books/bis-ar-1936.pdf',
+		offset: -2
+	},
+	'bis-ar-1937': {
+		citation: 'Bank for International Settlements, 7th Annual Report, 1937',
+		url: 'https://www.bis.org/publications/annual-report-1937.pdf',
+		file: '.cache/books/bis-ar-1937.pdf',
+		offset: -2
+	},
+	'bis-ar-1940': {
+		citation: 'Bank for International Settlements, 10th Annual Report, 1940',
+		url: 'https://www.bis.org/publications/annual-report-1940.pdf',
+		file: '.cache/books/bis-ar-1940.pdf',
+		offset: -2
+	},
+	'bis-ar-1941': {
+		citation: 'Bank for International Settlements, 11th Annual Report, 1941',
+		url: 'https://www.bis.org/publications/annual-report-1941.pdf',
+		file: '.cache/books/bis-ar-1941.pdf',
+		offset: -2
+	},
+	'bis-ar-1942': {
+		citation: 'Bank for International Settlements, 12th Annual Report, 1942',
+		url: 'https://www.bis.org/publications/annual-report-1942.pdf',
+		file: '.cache/books/bis-ar-1942.pdf',
+		offset: -2
+	},
+	'bis-ar-1954': {
+		citation: 'Bank for International Settlements, 24th Annual Report, 1954',
+		url: 'https://www.bis.org/publications/annual-report-1954.pdf',
+		file: '.cache/books/bis-ar-1954.pdf',
+		offset: 6
+	},
+	'dk-nationalbank-200-app': {
+		citation: 'Danmarks Nationalbank, Danmarks Nationalbank 1818–2018, web appendix (2018)',
+		url: 'https://www.nationalbanken.dk/media/14xdu45n/nationalbanken-1818-2018-webappendix-en.pdf',
+		file: '.cache/books/dk-nationalbank-200-app.pdf',
+		offset: 0
+	},
 	'bis-ar-1950': {
 		citation: 'Bank for International Settlements, 20th Annual Report, 1950',
 		url: 'https://www.bis.org/publications/annual-report-1950.pdf',

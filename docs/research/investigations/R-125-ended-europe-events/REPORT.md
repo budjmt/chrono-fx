@@ -1,0 +1,100 @@
+# R-125: Events for European currencies that have ended (report, 2026-12-19)
+
+For ChronoFX, task [R-125](../../BACKLOG.md#r-125). Builds on R-100, R-116 and R-117. Researched and integrated by Claude Code (Opus 5.5) the
+same day. **Derived** marks arithmetic of mine.
+
+## Answer
+
+The app gains 65 events in 44 of the 76 currencies: 37 pegs, 13 devaluations, 8 suspensions of payment in coin, 5 floats, a revaluation and a
+change of standard. Of these, 16 are tier A and 49 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+`scripts/data/currency-events-ended-europe.ts`.
+
+The other 32 have none. The reasons are below: for 14 the source or the lineage shows there is nothing to mark, and for 18 I found nothing, which
+isn't proof.
+
+## How the rules were applied
+
+- **Pegs at the start count** (R-117), so the wartime currencies have theirs: 10, 2 or 20 to the Reichsmark.
+- **Parity with a currency the lineage links at that rate** is not an event (R-117's rule for the Saint Helena pound).
+- **`standard`** is used once: Germany's old silver thalers stopped being legal tender on 1 October 1907, and no parity changed.
+- **A premium on foreign money** is a `devaluation` where the central bank fixed it for nearly all trade: Yugoslavia 1932 and 1933, Hungary
+  1935. Exchange control by itself is not an event.
+- **The Austro-Hungarian krone, 1914,** is a `float`, not `inconvertible`. Its notes were never payable in gold by law. What was suspended on 4
+  August 1914 was the bank's duty to hold their value at the gold parity.
+- **Russia's date** (1839) is the year, with the printed day in the text, as in R-116.
+
+## Where sources disagree
+
+| Currency | Point | What I did |
+| -------- | ----- | ---------- |
+| BGM | Wikipedia has the lev falling from 6.80 to 9.52 to the dollar on 29 July 1957. The statistical yearbooks the app uses keep 6.80 to 1961. | Left 1957 out. The 9.52 may be a rate for some payments only (inference). |
+| X-RSO | Wikipedia has 250 Serbian dinars to the Reichsmark. The BIS (1942, p. 25) and Lemkin have 20. | 20 |
+| X-HUP | Hungary set premiums from December 1932, by goods and country. They became uniform in December 1935. | Marked 1935 only |
+| X-SUB | The decree of 1936 is dated 29 February (BIS) or 1 March (League). | Dated by its effect, 1 April 1936 (League) |
+| X-SUB | The League calls the change of October 1936 a new rate after the franc's devaluation. Against the dollar the rouble hardly moved. | `peg`, not `revaluation` |
+| UAK | The IMF's yearly report has an official rate fixed from August 1993. The Bundesbank's list has the karbovanets floating to 1995. | Followed the IMF's dated entries |
+| BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
+| HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
+
+## Why 32 have no event
+
+Nothing to mark:
+
+| Code | Why none |
+| ---- | -------- |
+| ADP | At par with the Spanish peseta throughout, which the lineage shows |
+| MCF | At par with the French franc throughout, which the lineage shows |
+| X-LTA | The German ostmark under a local name, at par; the lineage shows it |
+| X-LVU | The rates of 27 March 1919, 2 papiermarks and 1½ tsarist roubles, are its two links |
+| X-ITH | Set equal to the French franc at its start in 1866; its link to the scudo carries the rate. None found in its four years |
+| X-SUA, X-SUC | Paper units of 1922–24, defined only by the notes they replaced, which the lineage shows |
+| X-SUD | Set at 10 gold roubles at its start and passed on at that rate, which the lineage shows |
+| XEU, X-EUA | Baskets. Changes of a basket's weights are not events (R-100) |
+| CSD | The same dinar as YUM and RSD under a new name; managed throughout |
+| BYB | Managed from before its start in the catalogue to its end. Its cash and non-cash rates were unified on 1 January 1995, which is not a kind of event |
+| X-ATT | A trade coin worth its silver. Rates for it are other currencies' (Ethiopia's, Oman's) |
+| X-ITM | Ended in 1807; a coin and unit of account worth its silver |
+
+Nothing found:
+
+| Code | What was looked at |
+| ---- | ------------------ |
+| YUR, X-YUO, X-YUG | Devalued many times in the hyperinflation of 1992–94. No source I could open dates the changes: the country was outside the IMF, and one article refused the request (403). The best next step is the National Bank of Yugoslavia's own bulletins |
+| BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor |
+| X-PLM | Wikipedia. It began equal to the German mark and lost its value in inflation; no dated act found. The złoty's rate of 1924 is the lineage's |
+| X-DEA, X-XFL, X-XTF, X-XVL, X-ITN, X-MTS | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800 |
+| X-ITV | Treasury notes were issued in 1849 and the florin replaced it in 1858. I found no source saying its coin or notes were made inconvertible |
+| X-ESB, X-ESV, X-ESY | Units of account of Catalonia, Valencia and Majorca. The sources the app already cites for them give no dated change; nothing else was read |
+| X-ESE | Lasted four years (1864–68); no change found |
+| X-ROW | A unit of account. Wikipedia and Cojocărescu (1971), whose scan reads badly, gave no dated change |
+| X-PTI | The Azores' money at a quarter above Portugal's, which its link shows. The sources the app already cites give no dated change between 1794 and 1931; nothing else was read |
+
+## Sources
+
+| Source | Used for | Terms |
+| ------ | -------- | ----- |
+| BIS, annual reports 1936, 1937, 1940, 1941, 1942 and 1954 | The rouble, the dinar, wartime rates, East Germany | © BIS; short quotes |
+| League of Nations, _Statistical Year-Book_, editions 1932/33 to 1941/42; _Memorandum on Currency_ (1926) | Central and eastern Europe between the wars | As recorded for R-100 |
+| IMF, exchange-arrangements reports 1993, 1994 and 1996, annual reports 1968 and 1970, and the press release of September 1949 | Ukraine, Moldova, Lithuania, Croatia, Bosnia, Malta | © IMF; short quotes |
+| Norges Bank, its history pages; Danmarks Nationalbank, web appendix to its history (2018); Bank of Albania, its history (2003); NBP, _Obserwator Finansowy_ (2022) | Their own currencies, A | Each bank's; short quotes |
+| Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
+| Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
+| Mises, in _Encyclopædia Britannica_, 12th ed. (1922) | Austria-Hungary, 1914 | Short quotes |
+| Chigi, _Diario_, vol. 2, p. 26, in Italian Wikisource | The Papal States, 1848 | Public domain |
+| Deutsche Bundesbank, _Metadata on the exchange rate statistics_ | Latvia, Moldova, at B as in R-117 | As recorded for R-100 |
+| Federal Reserve, _Review of Foreign Developments_ no. 37 (1946) | Poland 1946, the rouble of 1937 | US government work |
+| Wikipedia, English and Lithuanian; The Moscow Times (2013); Presidential Library, Russia | Where nothing better was found | CC BY-SA; short quotes |
+
+Not reached: the IMF's working paper 17/274, on the Banca Romana, and a Mises Institute article on Yugoslavia both refused the request (403).
+The BIS's reports for 1932 and 1952 are not at the address the others follow (404).
+
+## What would improve it
+
+- Days for the events dated by year, above all the pegs of 1939–42, from the _Reichsgesetzblatt_ and the occupation gazettes.
+- When the Banca Romana paid its notes in coin again after 1848.
+- The National Bank of Yugoslavia's official rates for 1992–94.
+
+## Checks
+
+Every quote was checked against its source (`pnpm data:citations`). The unit tests, `data:validate`, lint and `pnpm check` pass. The golden test
+is in `scripts/data/currency-events.test.ts`. The rebuild added these 65 events and changed no price, rate or link.
