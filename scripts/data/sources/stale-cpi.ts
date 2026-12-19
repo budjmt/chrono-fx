@@ -144,7 +144,9 @@ export interface CpiRates {
 		| 'ins-gn-2015'
 		| 'cso-lc'
 		| 'bceao-prix-2019'
-		| 'imf-weo';
+		| 'imf-weo'
+		| 'bcn-50-anios'
+		| 'wb-uga-1995';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
@@ -380,6 +382,61 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 		tier: 'D',
 		note: 'Prices in Zimbabwe dollars rose 193% in 2022, by the IMF’s yearly figures and the statistics office’s monthly ones. The World Bank’s index has 105%: from February 2022 it mixes in prices in US dollars.'
 	},
+	// R-115, the user's decision of 2026-12-19. Clio Infra, used before, has 25-29% a year in 1964-72, and 1987-91 a year early.
+	// From 2000 the World Bank has the national index; the bank's 11.55% for 2000 is Managua's.
+	NI: {
+		source: 'bcn-50-anios',
+		rates: {
+			1961: 0.3,
+			1962: 0.5,
+			1963: 0.8,
+			1964: 4.7,
+			1965: 2.9,
+			1966: 3.3,
+			1967: 2.1,
+			1968: 6.1,
+			1969: 1.5,
+			1970: 3.1,
+			1971: 1.9,
+			1972: 1.3,
+			1973: 27,
+			1974: 13.3,
+			1975: 7.54,
+			1976: 2.81,
+			1977: 11.4,
+			1978: 4.57,
+			1979: 48.18,
+			1980: 35.3,
+			1981: 23.41,
+			1982: 25.26,
+			1983: 31.07,
+			1984: 35.45,
+			1985: 219.46,
+			1986: 681.63,
+			1987: 911.22,
+			1988: 14315.78,
+			1989: 4708.99,
+			1990: 7485.24,
+			1991: 2945.02,
+			1992: 23.67,
+			1993: 20.39,
+			1994: 7.77,
+			1995: 10.94,
+			1996: 11.62,
+			1997: 9.22,
+			1998: 13.05,
+			1999: 11.21
+		},
+		tier: 'A',
+		note: 'Average yearly inflation in Managua, from Nicaragua’s central bank.'
+	},
+	// R-115, the user's decision of 2026-12-19. The World Bank's index starts with 1993; Clio Infra has 30.8% and 0.2%.
+	UG: {
+		source: 'wb-uga-1995',
+		rates: { 1992: 54.7, 1993: 5.2 },
+		tier: 'A',
+		note: 'Uganda’s average inflation by its statistics department’s index for the whole country: 54.7% in 1992 and 5.2% in 1993, printed by the World Bank in 1995. The UN’s yearbook agrees. Clio Infra has 30.8%, then 0.2%.'
+	},
 	// The UN's two indices have 3.0 and 4.0.
 	MM: {
 		source: 'imf-cpi',
@@ -554,5 +611,33 @@ export const CPI_RATES_CITES = [
 			2,
 			'The index measures the combined price changes of goods and services in both the USD and ZWL'
 		)
+	},
+	{
+		label: 'CPI NI 1961–1999 (Banco Central de Nicaragua)',
+		cite: book('bcn-50-anios', 42, [
+			'1964 4.70 5.02',
+			'1979 48.18 63.43',
+			'1987 911.22 993.77',
+			'1988 14,315.78',
+			'1989 4,708.99 4,334.94',
+			'1990 7,485.24 6,499.01',
+			'1991 2,945.02 2,636.87',
+			'1999 11.21 5.45'
+		])
+	},
+	{
+		label: 'CPI NI 1961–1999, yearly averages (Banco Central de Nicaragua)',
+		cite: book(
+			'bcn-50-anios',
+			43,
+			'la promedio recoge la evolución de los precios en todo el período analizado y no solo en los extremos del período'
+		)
+	},
+	{
+		label: 'CPI UG 1992–1993 (Statistics Department, in World Bank 1995)',
+		cite: doc('wb-uga-1995', [
+			'1992 223.6 248.4 226.2 294.7 221.1 272.5 300.1 241.6 54.7',
+			'1993 214.8 285.3 238.2 338.9 233.5 288.4 375.2 254.1 5.2'
+		])
 	}
 ];

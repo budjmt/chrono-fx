@@ -12,9 +12,11 @@ Bank's index and the IMF's outlook (WEO) differ by over 4%. Checked against the 
 | 5    | Open: Malawi 1991, Libya 1990 and 1994, DR Congo 2000 and 2002                                           |
 
 Following Nicaragua's and Uganda's rows into the neighbouring years found two faults that the screen could not see. Both come from Clio Infra's
-rates, which the app uses before the World Bank's index starts. **Neither is corrected yet: the choice of source is the user's.**
+rates, which the app uses before the World Bank's index starts. Both are corrected, by the user's decision of 2026-12-19.
 
-## Proposed corrections
+## Corrections (done)
+
+In the tables below, "app" is the figure before the correction.
 
 ### Nicaragua 1961–1999: the central bank's yearly averages
 

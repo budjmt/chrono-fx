@@ -1849,6 +1849,18 @@ export const CONTEXT: Record<
 		context:
 			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong.'
 	},
+	'bcn-50-anios': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Average yearly inflation in Managua for 1961–1999, from Nicaragua’s central bank. Used instead of Clio Infra’s rates, which are far too high in the 1960s and put the hyperinflation about a year early.'
+	},
+	'wb-uga-1995': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Uganda’s inflation in 1992 and 1993 by its statistics department’s index, printed in a World Bank report of 1995. Used instead of Clio Infra’s rates, which show a fifth less inflation over the two years.'
+	},
 	'bsl-2023': {
 		group: 'prices',
 		tier: 'A',

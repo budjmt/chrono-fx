@@ -1593,6 +1593,10 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   repeat earlier ones in reverse). St Lucia 2020–25 takes its statistics office's revised 0.1, 3.8, 9.7, 3.9, −0.8 and 0.7%, A (was −1.8, 2.4, 9.7, 3.8, −0.7 and 2.0); the site reserves all rights, so only the six rates are
   cited. Mali 2018–19 takes the BCEAO's 1.9 and −3.0%, B (was 0.3 and −1.7). Zimbabwe 2022 takes the IMF outlook's 193.4%, D (was 104.7), which the statistics office's Zimbabwe-dollar index confirms; amounts before
   2022 rise by 43% in today's money. Its months from February 2022 to January 2023 are that index, and the IMF's mixed months after it are left out. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-from-2015.md).
+- **Prices in Nicaragua and Uganda (2026-12-19, R-115; the user's decision):** Nicaragua 1961–99 takes the yearly averages of its central bank's index for Managua, A, and D in 1985–91, when prices more than doubled each year
+  (_50 años de Estadísticas Macroeconómicas_, table II-3). Clio Infra, used before, has 25–29% a year in 1964–72 (official: 1.3 to 6.1%) and the hyperinflation about a year early: the price level was 73 times too
+  high in 1987. From 2000 the World Bank's national index is kept. Uganda 1992–93 takes its statistics department's 54.7 and 5.2%, A (was 30.8 and 0.2); amounts before 1992 rise by 24% in today's
+  money. No licence is stated for the bank's book: 39 figures are cited. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-19-smaller-differences.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

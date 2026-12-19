@@ -5744,6 +5744,35 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		for (let y = 1986; y <= 1989; y++) expect(tierAt(history.cpi.SD!, y)).toBe('C');
 	});
 
+	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {
+		const rate = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		};
+		for (const [e, y, r, tier] of [
+			['NI', 1961, 0.3, 'A'],
+			['NI', 1968, 6.1, 'A'], // was 26.9
+			['NI', 1979, 48.18, 'A'], // was 75.7
+			['NI', 1987, 911.22, 'D'], // was 13,109.5
+			['NI', 1988, 14315.78, 'D'], // was 4,775.2
+			['NI', 1989, 4708.99, 'D'], // was 7,428.7
+			['NI', 1990, 7485.24, 'D'], // was 3,004.1
+			['NI', 1991, 2945.02, 'D'], // was 116.6
+			['NI', 1998, 13.05, 'A'], // was 18.5
+			['NI', 1999, 11.21, 'A'], // was 7.2
+			['UG', 1992, 54.7, 'A'], // was 30.8
+			['UG', 1993, 5.2, 'A'] // was 0.2
+		] as const) {
+			expect(rate(e, y) / r, `${e} ${y}`).toBeCloseTo(1, 2);
+			expect(tierAt(history.cpi[e]!, y), `${e} ${y}`).toBe(tier);
+		}
+		// The years on either side keep their growth.
+		expect(rate('NI', 1960)).toBeCloseTo(-3, 1);
+		expect(rate('NI', 2000)).toBeCloseTo(7.07, 1);
+		expect(rate('UG', 1991)).toBeCloseTo(28.1, 1);
+		expect(rate('UG', 1994)).toBeCloseTo(10, 1);
+	});
+
 	it('takes official inflation for Guinea 2014–2015, St Lucia 2020–2025, Mali 2018–2019 and Zimbabwe 2022 (R-115)', () => {
 		const rate = (e: string, y: number) => {
 			const c = history.cpi[e]!;

@@ -406,6 +406,11 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.tilleke.com/insights/myanmar-increases-official-exchange-rates-and-clarifies-currency-conversion-rules-for-exporters/',
 		html: true
 	},
+	'wb-uga-1995': {
+		citation: 'World Bank, Uganda: The challenge of growth and poverty reduction, 1995',
+		url: 'https://documents.worldbank.org/curated/en/262601468760239747/text/multi0page.txt',
+		text: 'https://documents.worldbank.org/curated/en/262601468760239747/text/multi0page.txt'
+	},
 	'wb-iran-monitor-2018': {
 		citation: 'World Bank, Iran Economic Monitor, Fall 2018',
 		url: 'https://documents.worldbank.org/curated/en/676781543436287317/text/Iran-Economic-Monitor-Weathering-Economic-Challenges.txt',
@@ -5515,6 +5520,14 @@ export const BOOKS = {
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB33.pdf',
 		file: '.cache/books/un-syb-33.pdf',
 		offset: 0
+	},
+	'bcn-50-anios': {
+		citation: 'Banco Central de Nicaragua, 50 años de Estadísticas Macroeconómicas 1960–2009',
+		url: 'https://www.bcn.gob.ni/sites/default/files/documentos/informe_50_anios.pdf',
+		file: '.cache/books/bcn-50-anios.pdf',
+		offset: 9,
+		// Tables whose text layer gives each number one digit at a time.
+		ocrPages: [42]
 	},
 	'bsl-2023': {
 		citation:

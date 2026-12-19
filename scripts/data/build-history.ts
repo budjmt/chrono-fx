@@ -299,6 +299,8 @@ const SHORT: Record<string, string> = {
 	'bceao-prix-2019': 'the BCEAO',
 	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
 	'bsl-2023': 'the Bank of Sierra Leone',
+	'bcn-50-anios': 'the Banco Central de Nicaragua',
+	'wb-uga-1995': 'Ugandan statistics department',
 	'un-state-prices': 'the UN Statistical Yearbook',
 	'destatis-ddr': 'the Federal Statistical Office',
 	'clio-cpi': 'Clio Infra',

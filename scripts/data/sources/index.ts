@@ -178,6 +178,33 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf'
 		}
 	},
+	'bcn-50-anios': {
+		id: 'bcn-50-anios',
+		name: 'Banco Central de Nicaragua, 50 años de Estadísticas Macroeconómicas 1960–2009, table II-3, p. 42',
+		url: 'https://www.bcn.gob.ni/sites/default/files/documentos/informe_50_anios.pdf',
+		license: 'No licence stated. 39 figures cited',
+		ref: {
+			type: 'report',
+			author: 'Banco Central de Nicaragua',
+			title: '50 años de Estadísticas Macroeconómicas 1960–2009',
+			detail: 'table II-3, p. 42',
+			url: 'https://www.bcn.gob.ni/sites/default/files/documentos/informe_50_anios.pdf'
+		}
+	},
+	'wb-uga-1995': {
+		id: 'wb-uga-1995',
+		name: 'World Bank, Uganda: The challenge of growth and poverty reduction, table VIII.2, p. 134',
+		url: 'https://documents.worldbank.org/curated/en/262601468760239747/text/multi0page.txt',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1995',
+			title: 'Uganda: The challenge of growth and poverty reduction',
+			detail: 'table VIII.2, p. 134',
+			url: 'https://documents.worldbank.org/curated/en/262601468760239747/text/multi0page.txt'
+		}
+	},
 	'bsl-2023': {
 		id: 'bsl-2023',
 		name: 'Bank of Sierra Leone, yearly inflation 2008–2014 and monthly prices of 2015',

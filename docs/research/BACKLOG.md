@@ -4783,7 +4783,7 @@ rates for 2008–14 and 8.1% for 2015 are in, by the user's decision.
 need no change. Corrected, by the user's decision: Guinea 2014–15, St Lucia 2020–25, Mali 2018–19 and Zimbabwe 2022, with Zimbabwe's months.
 
 **The 82 unexamined rows, checked 2026-12-19 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-19-smaller-differences.md)): no change needed in the rows themselves; Malawi 1991,
-Libya 1990 and 1994 and DR Congo 2000 and 2002 have no second source that settles them. Two faults found beside them, both from Clio Infra, wait for the user's decision: Nicaragua 1961–99 (the
+Libya 1990 and 1994 and DR Congo 2000 and 2002 have no second source that settles them. Two faults found beside them, both from Clio Infra, are corrected by the user's decision: Nicaragua 1961–99 (the
 central bank's own yearly averages) and Uganda 1992–93 (the statistics department's composite index).
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
