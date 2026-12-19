@@ -36,6 +36,10 @@ picture is shown whole: the build refuses a crop for one and draws its icon with
 A collection's own terms are kept as well. Photos copied from dealers' and catalogue sites are not
 used, since their makers gave no licence. A picture is removed on request.
 
+A dealer's own photographs are not used either, even under a free licence and where a currency has no other picture
+(the user's decision, 2026-12-19). Four known ones from before it are still in use: the Portuguese Guinean escudo's only picture
+and three of the European Currency Unit's, all by "Numismatic Coins & History" on Flickr.
+
 Before 2026-12-12 a curated picture also had to pass the currency section of the country's page in
 [Commons:Copyright rules by territory](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory).
 The pictures that test kept out are now used: the Bulgarian levs of 1952 and 1962, the Chilean

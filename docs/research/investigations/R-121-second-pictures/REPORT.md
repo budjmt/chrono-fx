@@ -129,6 +129,8 @@ The German Digital Library has a bot check, which was not got round.
 
 ## Not used, though free
 
+The user decided on 2026-12-19 that dealers' photographs stay out, even those a dealer licenses itself and where nothing else exists.
+
 - Photographs the dealer edelweisscoins licenses on Flickr ("Numismatic Coins & History", CC BY-NC-ND 2.0). The repository has four from before 18 December. It would add GQE.
 - CNG's photographs on Commons. They would add X-SOR.
 - Files with Commons's "Attribution" licence. They would add GNS.
