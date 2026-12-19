@@ -153,7 +153,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | done       | Claude Code |                                              |
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
-| [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
+| [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | done       | Claude Code | R-109                                        |
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | done       | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | done       | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
@@ -173,8 +173,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | open       |             | R-131                                        |
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
+| [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
 
-Next free ID: **R-135**.
+Next free ID: **R-136**.
 
 ---
 
@@ -4786,6 +4787,9 @@ need no change. Corrected, by the user's decision: Guinea 2014–15, St Lucia 20
 Libya 1990 and 1994 and DR Congo 2000 and 2002 have no second source that settles them. Two faults found beside them, both from Clio Infra, are corrected by the user's decision: Nicaragua 1961–99 (the
 central bank's own yearly averages) and Uganda 1992–93 (the statistics department's composite index).
 
+**Done 2026-12-19 by Claude Code** (commits `R-115: …`). Left as they are, for want of a second source: Haiti 1993–97 and Sudan 1986–89 (C), Malawi 1991, Libya 1990 and 1994, DR Congo 2000 and 2002 and Uganda 1989. The notes
+say what would settle each. Clio Infra's later years are [R-135](#r-135).
+
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
 - **In code (Claude Code):** done. The World Bank file isn't refreshed: the new one drops Nepal 2017–2025 (see the note).
@@ -5217,3 +5221,16 @@ infobox shared with older currencies unless `INFOBOX_IS_ABOUT` names the currenc
 - **Question:** do those infoboxes give the right sub-units for today's currency?
 - **Acceptance:** each has its sub-units, checked, or a line saying why not; a unit test; no other currency's sub-units change.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+<a id="r-135"></a>
+
+### R-135 · Clio Infra's prices from 1948 against the UN's yearbooks
+
+P1 · Suited to: Claude Code · Origin: [R-115](#r-115) (2026-12-19), where Nicaragua's hyperinflation was a year early; [R-102](#r-102) stopped in the mid-1940s
+
+- **Question:** where do the years the app takes from Clio Infra after 1948 disagree with an independent series, and which is right?
+- **Acceptance:** S1–S5; the economies compared, the disagreements, and a proposal for each.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+**Researched 2026-12-19 by Claude Code; blocked on the user's decision** ([report](investigations/R-135-clio-prices-1948-2005/REPORT.md)). Most of about 45 economies agree. Wrong: Bolivia 1960 (prices before it 2.7 times too low),
+Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuela 1946–51 and 1964 and Nigeria 1958–59. Mauritius 1946–57 can be joined to its later prices.
