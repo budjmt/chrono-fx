@@ -1,0 +1,6 @@
+currency,from,to,value,unit,kind,tier,source,locator,note
+X-MEP,1906,1914,1,perper per Austro-Hungarian krone,quoted,C,Fabris 2015; Statesman's Year-Book 1913,p. 9; p. 1054,coin and paper
+X-MEP,1915,1915,,,,,Novakovic (quoting Vucinic 1921),part on the exchange of perpera,"left out: only late-1915 prices of 30 and 31.5 paper perpera a napoleon (7.77 and 8.16 to the US dollar, derived)"
+X-MEP,1916,1917,2,paper perpera per Austro-Hungarian krone,quoted,C,voucher for 1 perper dated 5 July 1917; Novakovic,face of the note; part on the occupation,in force from the order of 16 June 1916; coin stayed at 1
+X-MEP,1918,1918,2,paper perpera per Austro-Hungarian krone,quoted,C,as 1916-1917,,not usable now: the app's krone has no value for 1918
+X-ITO,1785,1820,57.789,g fine silver per onza,derived,B,Carboneri 1915 (transcription),"part on Sicily, within pp. 66-73","1,240 cocci at 10 ounces 3 sterlini; range 56.41 to 58.36"
