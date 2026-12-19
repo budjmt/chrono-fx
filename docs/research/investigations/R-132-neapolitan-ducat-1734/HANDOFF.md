@@ -1,6 +1,8 @@
 # R-132 handoff: the Neapolitan ducat's silver, 1734–1783
 
-Evidence: [REPORT.md](REPORT.md). Nothing in the app has been changed.
+Evidence: [REPORT.md](REPORT.md).
+
+**Integration status:** integrated 2026-12-19 by Claude Code, as proposed; nothing was rejected.
 
 ## Proposed change
 

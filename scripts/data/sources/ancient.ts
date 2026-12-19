@@ -10360,35 +10360,28 @@ const NEAPOLITAN_ACINO = 320.759 / 7200;
 
 /** The ducat of the Two Sicilies, by the law of 20 April 1818 (R-024, 2026-12-14). */
 const TWO_SICILIES_STANDARDS: Standard[] = [
+	// R-132: 18 and 18.5 g before, from Italian Wikipedia. The range is Kelly's assay to Liganda's figure.
 	{
-		years: [1734, 1758],
-		grams: 18,
+		years: [1734, 1783],
+		grams: (((570 * NEAPOLITAN_ACINO * 10.9) / 12) * 10) / 12,
+		low: 18.92,
+		high: 19.57,
 		tier: 'B',
-		how: 'Under Charles III the carlino of 10 grana was 2 g of silver at 900 thousandths, 1.8 g fine; the ducat of account, 100 grana, 18 g (derived).',
+		how: 'The piastra of 12 carlini weighed 570 acini, 25.39 g, at 10 ounces 18 sterlini fine in 12, the “usual” fineness of the decree of 20 December 1756: 19.22 g of silver a ducat (derived). Kelly’s assay of one such coin (1821) gives 18.92 g (derived). The first coins of 1734 may be 1% finer.',
 		cites: [
+			book('prammatiche-1804-v7', 367, 'bontà di carate dieci'),
+			book('galiani-1915', 329, 'si battettero di once dieci e sterlini 18'),
 			doc(
-				'itwiki-grano',
-				'Sotto Carlo III non fu coniato il tarì da 20 grana, ma solo il carlino da 10 grana: era d’argento a 900/... e pesava 2 grammi.'
+				'carboneri-sicilia',
+				'Pezza o piastra nuova anteriore al 1784 del peso di 28 trappesi e 10 acini'
 			),
+			book('kelly-cambist-1821-v2', 165, 'Piece of 12 Carlini (before 1784)'),
 			wiki(
 				'Two Sicilies ducat',
 				'Accounts were kept in ducats, each of 100 grana or 200 tornesels.'
 			)
 		],
-		source: 'itwiki-two-sicilies-ducat'
-	},
-	{
-		years: [1759, 1783],
-		grams: 18.5,
-		tier: 'B',
-		how: 'From 1759 Ferdinand IV’s carlino weighed 2.22 g at 833 thousandths, 1.85 g fine: 18.5 g a ducat (derived).',
-		cites: [
-			doc(
-				'itwiki-grano',
-				'Il carlino da 10 grana passò da 2 g a 2,22. Il titolo cambiò in 833/... ma il peso totale del fino salì da 1,8 g a 1,85.'
-			)
-		],
-		source: 'itwiki-two-sicilies-ducat'
+		source: 'prammatiche-1804-v7'
 	},
 	{
 		years: [1784, 1794],

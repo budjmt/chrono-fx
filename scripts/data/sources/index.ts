@@ -3323,6 +3323,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-18'
 		}
 	},
+	'prammatiche-1804-v7': {
+		id: 'prammatiche-1804-v7',
+		name: 'Nuova collezione delle prammatiche del Regno di Napoli, vol. 7 (1804): the fineness of Naples’s silver, decree of 1756',
+		url: 'https://archive.org/details/bub_gb_A9m2H-WMJAoC',
+		license: 'Public domain (published 1804)',
+		ref: {
+			type: 'book',
+			date: '1804',
+			title: 'Nuova collezione delle prammatiche del Regno di Napoli (Vol. 7)',
+			detail: 'De monetis, Prammatica LXVIII (20 December 1756), p. 367',
+			publisher: 'Stamperia Simoniana',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/bub_gb_A9m2H-WMJAoC'
+		}
+	},
 	'kelly-cambist-1821': {
 		id: 'kelly-cambist-1821',
 		name: 'Kelly, The Universal Cambist (1821): the silver of the Maltese scudo',

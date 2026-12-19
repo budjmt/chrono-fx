@@ -2539,7 +2539,7 @@ Evidence in `docs/research/investigations/R-131-neapolitan-ducat/`; the figures 
 - **What was wrong:** 18.5 g of fine silver a ducat, from Italian Wikipedia's carlino of 1759, was carried to 1817. It missed the mint's changes of 1784 and 1794.
 - **Now:** 18.957 g for 1784–1794 and 19.119 g for 1795–1817, both B (derived from Liganda's and Carboneri's weights). The law of 1818 kept the second, so the step of 3.3% in 1818 is gone.
 - **Check:** Kelly's assays (1821, vol. 2, p. 165) of coins of 1791 to 1805 give 19.11 to 19.22 g.
-- **Limits:** the value is the coin's; from 1795 the banks' paper was worth far less. The years 1749–1783 also look low, but their sources disagree, so they are unchanged.
+- **Limits:** the value is the coin's; from 1795 the banks' paper was worth far less. For 1734–1783 see R-132, below.
 - **Licences:** Kelly is in the public domain; Liganda and Carboneri are cited for facts.
 
 ### Seven American currencies (2026-12-19, R-129)
@@ -2578,6 +2578,16 @@ Added as the user decided; evidence in `docs/research/investigations/R-124-vietn
 - **The quan has no price index.** Indochina's is in piastres, against which the quan moved, so it has no `economy`: convert it to piastres first, then follow prices.
 - **Limits:** no local prices for Khiva or Kokand, nor for the quan before 1910. Nothing for Bukhara after 1916. The press rates of 1890, 1896, 1897, 1933 and 1934 are from a typed copy.
 - **Licences:** books of 1913 or earlier, cited for facts; Becker (1968) and the press transcriptions are in copyright or unstated, cited for facts with short quotes.
+
+### The Neapolitan ducat's silver, 1734–1783 (2026-12-19, R-132)
+
+Evidence in `docs/research/investigations/R-132-neapolitan-ducat-1734/`; the figure is in `TWO_SICILIES_STANDARDS` (`scripts/data/sources/ancient.ts`).
+
+- **What was wrong:** 18 g of fine silver a ducat for 1734–1758 and 18.5 g for 1759–1783, from Italian Wikipedia. No other source supports either, or a change in 1759.
+- **Now:** 19.22 g (18.92–19.57) for 1734–1783, B, derived from a piastra of 570 acini (Carboneri) at 10 ounces 18 sterlini fine in 12 (the decree of 20 December 1756, and Galiani).
+- **Check:** Kelly's assay of one coin struck before 1784 gives 18.92 g, 1.6% less.
+- **Limits:** the first coins of 1734 may be 1% finer. No text gives the fineness after 1756.
+- **Licences:** the decrees (1804) and Kelly are in the public domain; Galiani's edition of 1915 and Carboneri are cited for facts.
 
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 

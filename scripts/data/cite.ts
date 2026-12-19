@@ -1959,12 +1959,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
-	'itwiki-grano': {
-		citation: 'Wikipedia (Italiano), “Grano (moneta)”',
-		url: 'https://it.wikipedia.org/wiki/Grano_(moneta)',
-		text: 'https://it.wikipedia.org/w/index.php?title=Grano_(moneta)&action=render',
-		html: true
-	},
 	'itwiki-ducato-due-sicilie': {
 		citation: 'Wikipedia (Italiano), “Ducato delle Due Sicilie”',
 		url: 'https://it.wikipedia.org/wiki/Ducato_delle_Due_Sicilie',
@@ -5871,6 +5865,20 @@ export const BOOKS = {
 		url: 'https://archive.org/details/b22012060_0001',
 		file: '.cache/books/kelly-cambist-1821.pdf',
 		offset: 46
+	},
+	// R-132: the fineness of Naples's silver. The text layer garbles "sterlini dieciotto"; read from the page image.
+	'prammatiche-1804-v7': {
+		citation:
+			'Nuova collezione delle prammatiche del Regno di Napoli (1804), vol. 7. Naples: Stamperia Simoniana',
+		url: 'https://archive.org/details/bub_gb_A9m2H-WMJAoC',
+		file: '.cache/books/nuova-collezione-prammatiche-7.pdf',
+		offset: 1
+	},
+	'galiani-1915': {
+		citation: 'Galiani, F. (1915). Della moneta (ed. F. Nicolini). Bari: Laterza',
+		url: 'https://archive.org/details/dellamoneta00galiuoft',
+		file: '.cache/books/galiani-moneta-1915.pdf',
+		offset: 10
 	},
 	// R-131: assays of Naples's coins. The text layer garbles the figures; read from the page image.
 	'kelly-cambist-1821-v2': {
