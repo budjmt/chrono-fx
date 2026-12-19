@@ -1315,6 +1315,62 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',
 		html: true
 	},
+	// R-119: Hyderabad, Zanzibar, Ethiopia, East Africa, Saudi Arabia and Tibet. Pages read from the scans' images.
+	'igi-hyderabad-1909': {
+		citation: 'Imperial Gazetteer of India, Provincial Series: Hyderabad State (1909), pp. 57–58',
+		url: 'https://archive.org/details/in.ernet.dli.2015.207369',
+		text: 'https://archive.org/download/in.ernet.dli.2015.207369/2015.207369.The-Imperial_djvu.txt'
+	},
+	'census-hyderabad-1931': {
+		citation:
+			'Census of India 1931, vol. XXIII, H.E.H. the Nizam’s Dominions, Part I: Report (1933), title page',
+		url: 'https://archive.org/details/in.ernet.dli.2015.56049',
+		text: 'https://archive.org/download/in.ernet.dli.2015.56049/2015.56049.Census-Of-India-1931-Vol23-Heh-The-Nizams-Dominions-hyderabad-State-Pt1--Report_djvu.txt'
+	},
+	'hyderabad-bulletin-1949': {
+		citation:
+			'The Hyderabad Government Bulletin on Economic Affairs, October–December 1949, p. 1082',
+		url: 'https://archive.org/details/in.ernet.dli.2015.107261',
+		text: 'https://archive.org/download/in.ernet.dli.2015.107261/2015.107261.The-Hyderabad-Government-Bulletin-On-Economic-Affairs-Oct-To-Dec-1949_djvu.txt'
+	},
+	'syb-1896': {
+		citation: 'The Statesman’s Year-Book 1896, Zanzibar; Corea, p. 443',
+		url: 'https://archive.org/details/statesmansyearbo1896londuoft',
+		text: 'https://archive.org/download/statesmansyearbo1896londuoft/statesmansyearbo1896londuoft_djvu.txt'
+	},
+	'syb-1913': {
+		citation: 'The Statesman’s Year-Book 1913, Uganda, pp. 179–180; Abyssinia, pp. 593–594',
+		url: 'https://archive.org/details/statesmansyearbo1913newy',
+		text: 'https://archive.org/download/statesmansyearbo1913newy/statesmansyearbo1913newy_djvu.txt'
+	},
+	'syb-1930': {
+		citation: 'The Statesman’s Year-Book 1930, Hejaz and Nejd, pp. 648–649',
+		url: 'https://archive.org/details/staesmansyearboo0000vari',
+		text: 'https://archive.org/download/staesmansyearboo0000vari/staesmansyearboo0000vari_djvu.txt'
+	},
+	'syb-1934': {
+		citation: 'The Statesman’s Year-Book 1934, Saudi Arabia',
+		url: 'https://archive.org/details/in.ernet.dli.2015.532841',
+		text: 'https://archive.org/download/in.ernet.dli.2015.532841/2015.532841.statesmans-year_djvu.txt'
+	},
+	'walsh-1906': {
+		citation:
+			'Walsh, E. H. C. (read 1906). The Coinage of Tibet. Memoirs of the Asiatic Society of Bengal, p. 11',
+		url: 'https://archive.org/details/dli.pahar.1750',
+		text: 'https://archive.org/download/dli.pahar.1750/1906%20The%20Coinage%20of%20Tibet%20by%20Walsh%20from%20MASBv2%20s_djvu.txt'
+	},
+	'bell-1928': {
+		citation: 'Bell, C. (1928). The People of Tibet. Oxford: Clarendon Press, p. 117',
+		url: 'https://archive.org/details/in.ernet.dli.2015.43819',
+		text: 'https://archive.org/download/in.ernet.dli.2015.43819/2015.43819.People-Of-Tibet_djvu.txt'
+	},
+	'frus-1943-v4-983': {
+		citation:
+			'US Department of State, Foreign Relations of the United States 1943, vol. IV, document 983 (15 December 1943)',
+		url: 'https://history.state.gov/historicaldocuments/frus1943v04/d983',
+		text: 'https://history.state.gov/historicaldocuments/frus1943v04/d983',
+		html: true
+	},
 	// Djibouti's franc at par with the French franc until March 1949 (R-024).
 	'liganda-dj': {
 		citation: 'Liganda, “Monetary History: Djibouti”',
@@ -5623,6 +5679,14 @@ export const lemkin = (page: number, quote: string | string[]): Citation =>
 	read(`${LEMKIN_1944.citation}, p. ${page}`, LEMKIN_1944.url, quote);
 
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
+/** The Dai-Ichi Bank's report on Korea's currency, read from the page images: its text layer is poor (R-119). */
+export const daiIchi1909 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Dai-Ichi Ginko (1909). Report on Currency Adjustment in Korea. Tokyo, p. ${page}`,
+		'https://archive.org/details/dai-ichiginkolimited_reportoncurrencyadjustmentinkorea_1909',
+		quote
+	);
+
 export const citeText = (c: Citation) =>
 	`Source: ${c.citation}: ${quotes(c)
 		.map((q) => `“${q}”`)

@@ -181,6 +181,17 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			}
 		])
 	),
+	'X-ETM': {
+		units: [
+			unit(16, 'gersh', undefined, undefined, { years: 'to 1931' }),
+			unit(100, 'metonnya', 'metonnyas', undefined, { years: 'from 1931' })
+		],
+		cite: wiki('Ethiopian birr', 'the birr becoming equal to 100 metonnyas')
+	},
+	'X-XTB': {
+		units: [unit(15, 'skar')],
+		cite: wiki('Tibetan tangka', 'It was subdivided into 15 skar')
+	},
 	AOK: {
 		units: [unit(100, 'lwei')],
 		cite: wiki('Angolan kwanza', 'which was then subdivided into 100 lwei')

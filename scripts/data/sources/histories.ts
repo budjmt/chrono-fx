@@ -6,7 +6,7 @@
  * where a footnote mark or some words are left out.
  */
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
-import { book, doc, read, wiki, type Citation } from '../cite.js';
+import { book, daiIchi1909, doc, read, wiki, type Citation } from '../cite.js';
 
 interface Excerpt {
 	cite: Citation;
@@ -5214,6 +5214,141 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	// R-119
+	{
+		id: 'X-INO',
+		excerpts: [
+			en(doc('igi-hyderabad-1909', 'Free coinage was allowed in the mint up to 1893')),
+			en(
+				wiki(
+					'Hyderabadi rupee',
+					'The acute shortage of silver during the First World War and the contributions of Hyderabad to the British war effort led them to accept, in 1918, paper currency in denominations of 10 and 100 rupees issued under the Hyderabad Currency Act.'
+				)
+			),
+			en(
+				wiki(
+					'Hyderabadi rupee',
+					'In 1950, the Indian rupee was introduced alongside the local currency, with the relationship of 7 Hyderabadi rupees = 6 Indian rupees being used. In 1951, the Hyderabadi rupee ceased to be issued and the Indian rupee became the main circulating currency, although the Hyderabadi rupee was not demonetised until 1959.'
+				)
+			),
+			en(
+				doc(
+					'hyderabad-bulletin-1949',
+					'The buying and selling exchange rates in July, 1949 stood unchanged at Rs. 116-8-0 and Rs. 116-12-0'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-KRJ',
+		excerpts: [
+			en(
+				daiIchi1909(
+					3,
+					'In the 11th year of King In-cho (1633 A.D.) an order was given to the Sang pyong chung, which was a kind of famine relief office, to manufacture a copper coin, circular in form, with a square hole in the centre'
+				)
+			),
+			en(
+				daiIchi1909(
+					6,
+					'It was a new system fairly well organized on a silver standard, but poorly carried out.'
+				)
+			),
+			en(
+				daiIchi1909(
+					107,
+					'on the 4th of June, the same amount of Japanese currency could buy no less than 250 won of nickels. Such depreciation of nickels had never before been witnessed'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-KRW',
+		excerpts: [
+			en(
+				daiIchi1909(
+					108,
+					'From October 1906, it maintained its legal rate of 200 won per one hundred yen.'
+				)
+			),
+			en(
+				wiki(
+					'Korean Empire won',
+					'As a part of the reforms of Korea during the colonial period Korean coinage was suspended'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TZS',
+		excerpts: [
+			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')),
+			en(wiki('Zanzibari ryal', 'circulated alongside the Indian rupee and Maria Theresa thaler'))
+		]
+	},
+	{
+		id: 'X-TZZ',
+		excerpts: [
+			en(
+				wiki(
+					'Zanzibari rupee',
+					'In 1908, banknotes were introduced by the government of Zanzibar in denominations of 5, 10, 20, and 100 rupees.'
+				)
+			),
+			en(wiki('Zanzibari rupee', 'All Zanzibari notes were withdrawn in 1936.'))
+		]
+	},
+	{
+		id: 'X-ETM',
+		excerpts: [
+			en(
+				wiki(
+					'Ethiopian birr',
+					'The first coins were struck the following year, but in small quantities: only 20,000 dollars or birr were struck in 1894, and a mere 200 in 1896; no more than 51,200 coins of smaller denominations were issued.'
+				)
+			),
+			en(
+				wiki(
+					'Ethiopian birr',
+					'The Ethiopian coinage gained acceptance only gradually, and the Bank of Abyssinia imported Maria Theresa thalers.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-KER',
+		excerpts: [
+			en(
+				wiki(
+					'East African rupee',
+					'In 1920, the rupee was revalued against sterling to a peg of 1 rupee = 2 shillings (1 florin). In East Africa, this was followed in the same year by the replacement of the rupee with the East African florin at par and then in 1921 by the East African shilling at 2 shillings per florin or rupee.'
+				)
+			),
+			en(
+				wiki(
+					'East African rupee',
+					"The currency is noteworthy for including the world's first aluminium coin, the 1907 1 cent coin."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XTB',
+		excerpts: [
+			en(
+				doc(
+					'walsh-1906',
+					'the value of which is nominally six annas, though three of them exchange for an Indian rupee'
+				)
+			),
+			en(
+				doc(
+					'bell-1928',
+					'During the last five years the Tibetan trang-ka has risen as high as three and a third and fallen as low as seven per rupee'
+				)
+			)
+		]
+	},
 	// R-120
 	{
 		id: 'X-PLD',
@@ -5462,6 +5597,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'SAR',
 		excerpts: [
+			en(doc('syb-1930', 'On January 22, 1928, a new silver currency the Riyal')),
+			en(
+				doc(
+					'syb-1934',
+					'Ten Riyals = £1 (gold) at par, but the Riyal, in December, 1933, was quoted at 23 to the £ sterling'
+				)
+			),
 			en(
 				wiki(
 					'Saudi riyal',

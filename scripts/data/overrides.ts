@@ -598,6 +598,11 @@ export const WITHDRAWN_TERRITORIES: Record<
  * Italy). The codes are the app's own: ISO 3166 has none for them.
  */
 export const HISTORICAL_POLITIES: Record<string, { name: string; cite: Citation }> = {
+	// The user's decision (R-119, 2026-12-19), though Tibet lies within one of today's countries.
+	'X-TIB': {
+		name: 'Tibet',
+		cite: wiki('Tibetan tangka', 'was a currency of Tibet until 1941')
+	},
 	'X-BAB': {
 		name: 'Babylonia',
 		cite: wiki(
@@ -751,6 +756,10 @@ export const FILED_UNDER: Record<string, string[]> = {
  * above and the catalog's aliases.
  */
 export const PLACES: Record<string, string[]> = {
+	'X-INO': ['Hyderabad'], // R-119
+	'X-TZS': ['Zanzibar'],
+	'X-TZZ': ['Zanzibar'],
+	'X-XTB': ['Tibet'],
 	'X-XAR': ['Athens', 'Attica'],
 	'X-RUS': ['Сибирь'], // R-079: Pogrebetsky writes in Russian
 	'X-XEP': ['England'],
@@ -3828,6 +3837,53 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-119
+	'X-INO': {
+		file: 'Hyderabad - One Rupee - Osman Ali Khan - 1335 AH Silver - Kolkata 2016-06-29 5351-5352.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver rupee of Mir Osman Ali Khan with the Charminar, Hyderabad, 1335 AH (1916–17)'
+	},
+	'X-KRJ': {
+		file: 'Sangpyeongtongbo 02.jpg',
+		shape: 'coin',
+		alt: 'Sangpyeong Tongbo cash coin of the Joseon kingdom, reverse'
+	},
+	'X-KRW': {
+		file: '½ Won of Korea Empire 1905.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver half won of the Korean Empire, 1905'
+	},
+	'X-TZS': {
+		file: '1ryal1299Zanzibar.jpg',
+		shape: 'coin',
+		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+		alt: 'Silver ryal of Sultan Barghash, Zanzibar, 1299 AH (1882)'
+	},
+	'X-TZZ': {
+		file: 'Zanzibar 1 Rupee banknote 1920.jpg',
+		shape: 'note',
+		alt: '1 rupee note of the Zanzibar Government, 1 September 1920'
+	},
+	'X-ETM': {
+		file: '1932EthioBIrr.JPG',
+		shape: 'note',
+		crop: 'top',
+		alt: '100 thalers note of the Bank of Ethiopia, 1932'
+	},
+	'X-KER': {
+		file: '1cent BritishEastAfrica 1913.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 cent of the East Africa and Uganda Protectorates, 1913'
+	},
+	'X-XTB': {
+		file: 'Tibetan Gaden Tangka.jpg',
+		shape: 'coin',
+		crop: { x: 0.265, y: 0.2, width: 0.405, height: 0.6 },
+		alt: 'Silver Gaden tangka, Tibet, about 1840'
+	},
 	// R-120
 	'X-PLD': {
 		file: '5guldenow gdansk.jpg',
@@ -4896,6 +4952,30 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-119
+	SAR: [
+		{
+			file: '1 Riyal - Abd al-Azīz Saudi Arabia 1935.png',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Silver riyal of King Abdulaziz, 1935'
+		}
+	],
+	'X-KRJ': [
+		{
+			file: 'Sangpyeong Tongbo (常平通寶) – All denominations (一文, 二文, 五文, 百文) 01.jpg',
+			shape: 'object',
+			alt: 'Sangpyeong Tongbo cash coins of 1, 2, 5 and 100 mun'
+		}
+	],
+	'X-KRW': [
+		{
+			file: 'Korea 1907 20 Won.jpg',
+			shape: 'coin',
+			crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+			alt: 'Gold 20 won of the Korean Empire, 1907'
+		}
+	],
 	// R-120
 	'X-PLD': [
 		{
@@ -10177,6 +10257,9 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-INO': 'Hyderabad State, not the Republic of India', // R-119
+	'X-TZS': 'the Sultanate of Zanzibar, not Tanzania',
+	'X-TZZ': 'the Sultanate of Zanzibar, not Tanzania',
 	// The General Government's bank of issue under German occupation; Poland's flag was the
 	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
 	'X-PLG': 'the General Government, 1940–1945',
@@ -12020,6 +12103,19 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-119
+	'X-INO': {
+		symbol: 'O.S. Rs.',
+		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7')
+	},
+	'X-TZZ': {
+		symbol: 'Rs.',
+		cite: read(
+			'Zanzibar Protectorate, Blue Book for the Year 1919, p. R 2',
+			'https://archive.org/details/blue-book-zanzibar-1919',
+			'Currency notes of the denominations Rs. 5, 10, 20, 50, 100 and 500.'
+		)
+	},
 	// R-120
 	'X-PLD': {
 		symbol: 'G',

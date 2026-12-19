@@ -2499,6 +2499,22 @@ Added as the user decided; evidence in `docs/research/investigations/R-120-europ
   sourced, not where they began (`data-starts.ts`).
 - **Licences:** Liganda is cited for facts; Kelly is in the public domain; the League's volumes as before.
 
+### Eight Asian and African currencies, and the riyal from 1928 (2026-12-19, R-119)
+
+Added as the user decided; evidence in `docs/research/investigations/R-119-asia-africa-currencies/`. Rates are in `FX_PEGS` (`scripts/data/curation.ts`) unless said.
+
+- **Hyderabad rupee** (`X-INO`, 1854–1959): 7 to 6 Indian rupees, C for 1904–30 and B for 1931–50. Dated figures of 1909, 1931 and 1949 agree within 1.5%. None before 1904:
+  the rate swung "violently in 1901 and 1902". India's prices stand in for the state's.
+- **Korean yang** (`X-KRJ`, 1633–1905) and **won** (`X-KRW`, 1905–1910): 5 yang to the yen in 1894–96, 10.175 in January 1905 in nickel coin (both C); the won at par (B). The
+  Dai-Ichi Bank's report of 1909 puts the change in 1905, where Wikipedia has 1902. The old "won" of 5 yang is not the new one.
+- **Zanzibar ryal** (`X-TZS`, 1882–1908), 2⅛ Indian rupees (C); **Zanzibar rupee** (`X-TZZ`, 1908–1935), at par (B). **East African rupee** (`X-KER`, 1906–1920), at par (C).
+- **Ethiopian birr, 1894–1936** (`X-ETM`): 23.44 g of fine silver (C; `sources/ancient.ts`), 5% under the "about 2s." of 1913.
+- **Tibetan tangka** (`X-XTB`, 1763–1941): 3 to the Indian rupee, 1906–19 (C). In the 1920s it moved between 3⅓ and 7, so no one rate is given. Its issuer is Tibet (`X-TIB`), by the
+  user's decision of 2026-12-19, an exception to filing a state under the country it lies in.
+- **Saudi riyal:** `SAR` now starts in 1928. Values for 1928 (the par of 10 to the gold pound, C), 1933 (December's 23 to the pound, at the Federal Reserve's 5.1159 dollars for that month, C)
+  and 1943 (30 US cents, B). Other years before 1952 have none.
+- **Licences:** the books are cited for facts with short quotes; the 1943 document and the Federal Reserve's tables are US government work.
+
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 
 `ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the

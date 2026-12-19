@@ -10,7 +10,7 @@
 
 ## Outcome
 
-Answered. Nine proposals are drafted in full; the rest are recorded with the reason. Nothing is integrated: the user chooses which to add.
+Answered. Nine proposals are drafted in full; the rest are recorded with the reason. The user chose all nine on 2026-12-19, and they are integrated (see Review).
 **Recommended: ranks 1 to 6**, which are seven new currencies and the longer Saudi riyal. Tibet can join them: the user settled its issuer on 2026-12-19.
 
 ## Acceptance criteria
@@ -107,4 +107,16 @@ On integration: the M0 notes (a dated pass), BACKLOG.md and TODO.md if it lists 
 
 ## Review (filled in by Claude Code)
 
-Waiting on the user's decision.
+2026-12-19: integrated, all nine, as the user decided. Departures from the proposal:
+
+- **Pictures of the yang:** the 5 yang comes from an institute's website and the ¼ yang from an eBay dealer, whose photographs stay out (the user's decision, R-121). Cash coins photographed
+  by Commons users are used instead. The won has a CC0 half won of 1905, and Hyderabad a clean photograph of both sides (CC BY 3.0).
+- **The riyal in December 1933:** 23 to the pound at that month's 5.1159 dollars (Federal Reserve, _Banking and Monetary Statistics_, p. 681), 4.496 to the dollar.
+- **Links:** Japan's yen to the Korean yen is now shown and not used to convert; the won leads into it instead.
+- **Hyderabad and the Indian rupee:** the link between them is shown and not used to convert. The Indian rupee is much older, so it isn't Hyderabad's under a new name.
+- **Local money:** the builder takes the newest currency in use as a country's own, so Hyderabad's rupee would have taken over India's published rates for 1916–1958. It and
+  Zanzibar's two are now exempt, as Newfoundland's dollar was (`scripts/data/build-history.ts`). No existing currency's rates changed, apart from the riyal's new years.
+- **Tibet:** its tangka starts in 1763, when the first were struck in Tibet, and lists no economy.
+
+The text-layer quotes were looked up in their sources again: census, bulletin, year-books, Walsh and Bell all read as quoted. PARK is not cited in the app. Printed page numbers are still
+missing for the year-books' Zanzibar (1896) and Saudi Arabia (1934).

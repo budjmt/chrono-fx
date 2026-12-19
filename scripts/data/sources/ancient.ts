@@ -797,6 +797,35 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maltese scudo'
 	},
 	{
+		id: 'X-ETM',
+		name: 'Ethiopian birr (1894–1936)',
+		aliases: ['talari', 'thaler', 'Menelik dollar', 'Menelik talari', 'Abyssinia', 'Ethiopia'],
+		minorUnits: 2,
+		issuers: ['ET'],
+		region: 'africa',
+		// R-119. From Menelik's first coins to Italy's lira.
+		validFrom: 1894,
+		validTo: 1936,
+		kind: 'national',
+		economy: 'ET',
+		metal: 'XAG',
+		wiki: 'Ethiopian birr'
+	},
+	{
+		id: 'X-XTB',
+		name: 'Tibetan tangka',
+		aliases: ['trangka', 'tam', 'Gaden tangka', 'Lhasa', 'Tibet'],
+		minorUnits: 2,
+		// R-119. Its issuer is Tibet, by the user's decision (2026-12-19).
+		issuers: ['X-TIB'],
+		region: 'asia',
+		// “In 1763/4 and 1785 the first tangkas were minted in Tibet”; Nepal had struck them for it from about 1640.
+		validFrom: 1763,
+		validTo: 1941,
+		kind: 'national',
+		wiki: 'Tibetan tangka'
+	},
+	{
 		id: 'X-BEB',
 		name: 'Brabant groot',
 		aliases: [
@@ -10443,6 +10472,18 @@ const MALTESE_SCUDO_STANDARDS: Standard[] = [
 	}
 ];
 
+/** Menelik's birr by its silver (R-119, 2026-12-19). */
+const MENELIK_BIRR_STANDARDS: Standard[] = [
+	{
+		years: [1894, 1936],
+		grams: 28.075 * 0.835,
+		tier: 'C',
+		how: '28.075 g of silver at 835 thousandths, 23.44 g fine (derived), a little more than the Maria Theresa thaler’s 23.39 g. It passed above its silver: about 2 shillings in 1913, 5% more than this. At first few were struck, and many people preferred the thaler.',
+		cites: [doc('syb-1913', ['worth about 2s.', 'Menelik piastres (16 to the dollar)'])],
+		source: 'syb-1913'
+	}
+];
+
 /** The Brazilian real from 1747, when the gold peça was raised to 7,040 réis in Brazil (R-024). */
 const BRAZIL_PEÇA_STANDARDS: Standard[] = [
 	{
@@ -12597,6 +12638,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
 	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
+	{ id: 'X-ETM', hub: 'XAG', reach: 0, anchors: anchorsOf(MENELIK_BIRR_STANDARDS) },
 	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
 	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },

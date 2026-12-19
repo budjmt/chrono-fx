@@ -3281,6 +3281,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/b22012060_0001'
 		}
 	},
+	'syb-1913': {
+		id: 'syb-1913',
+		name: 'The Statesman’s Year-Book 1913: the silver of Menelik’s dollar',
+		url: 'https://archive.org/details/statesmansyearbo1913newy',
+		license: 'Public domain (published 1913)',
+		ref: {
+			type: 'book',
+			date: '1913',
+			title: 'The statesman’s year-book 1913',
+			detail: 'Abyssinia, pp. 593–594',
+			publisher: 'Macmillan',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/statesmansyearbo1913newy'
+		}
+	},
 	'lon-memorandum-1926': {
 		id: 'lon-memorandum-1926',
 		name: 'League of Nations, Memorandum on Currency and Central Banks 1913–1925: the Danzig gulden in New York',

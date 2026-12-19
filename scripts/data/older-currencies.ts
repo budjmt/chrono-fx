@@ -10,7 +10,7 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { book, doc, read, wiki, type Citation } from './cite.js';
+import { book, daiIchi1909, doc, read, wiki, type Citation } from './cite.js';
 
 interface Successor {
 	to: string;
@@ -2693,6 +2693,140 @@ export const OLDER: OlderCurrency[] = [
 		years: [1937, 1945],
 		economy: 'CN',
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
+	},
+	// R-119: Asia and Africa. Values in curation.ts (FX_PEGS); the Ethiopian birr and Tibet's tangka are in
+	// sources/ancient.ts.
+	{
+		// The Hali sicca of 1854 and the Osmania sicca of 1918 were one unit.
+		id: 'X-INO',
+		name: 'Hyderabad rupee',
+		aliases: [
+			'Hyderabadi rupee',
+			'Hali sicca',
+			'Hali sikka',
+			'Osmania sicca',
+			'Mahbubia rupee',
+			'Nizam',
+			'Hyderabad State'
+		],
+		issuers: ['IN'],
+		region: 'asia',
+		years: [1854, 1959],
+		economy: 'IN',
+		economyProxy: true,
+		cite: doc('igi-hyderabad-1909', ['sikka began in 1854', 'known as the Mahbubia rupee']),
+		article: wiki('Hyderabadi rupee', 'was the currency of the Hyderabad State from 1918 to 1959'),
+		units: {
+			units: [u(16, 'anna', 'annas'), u(192, 'pai', 'pai')],
+			quote: 'it was divided into 16 annas, each of 12 pai',
+			cite: wiki('Hyderabadi rupee', 'it was divided into 16 annas, each of 12 pai')
+		}
+	},
+	{
+		// 100 mun (cash) to the yang, before and after the coins of 1892–94. Wikipedia's article on the yang covers
+		// only those coins' years.
+		id: 'X-KRJ',
+		name: 'Korean yang',
+		aliases: [
+			'nyang',
+			'mun',
+			'fun',
+			'yeopjeon',
+			'yopchon',
+			'sangpyeong tongbo',
+			'cash',
+			'Joseon',
+			'Korea'
+		],
+		issuers: ['KR', 'KP'],
+		region: 'asia',
+		years: [1633, 1905],
+		economy: 'KR',
+		cite: daiIchi1909(3, 'In the 11th year of King In-cho (1633 A.D.) an order was given'),
+		article: wiki(
+			'Korean yang',
+			'was the currency of the Korean states Joseon and the Korean Empire'
+		),
+		units: {
+			units: [u(100, 'mun', 'mun')],
+			quote: '1 yang, silver, equal in value to 100 old coins.',
+			cite: daiIchi1909(6, '1 yang, silver, equal in value to 100 old coins.')
+		},
+		successors: [
+			{
+				to: 'X-KRW',
+				date: '1905',
+				ratio: 10,
+				article: 'Korean Empire won',
+				note: 'Wikipedia dates the won to 1902, at the same 10 yang. The law of 1901 was put in force in January 1905, and the exchange began on 1 July 1905 (Dai-Ichi Ginko, 1909, p. 107): “ten yang of silver or two won were made equivalent to one whan of the new coin” (p. 40). The “won” in the old nickel coin was 5 yang, half the new won.'
+			}
+		]
+	},
+	{
+		id: 'X-KRW',
+		name: 'Korean won (1905–1910)',
+		aliases: ['Korean Empire won', 'whan', 'hwan', 'Korean Empire', 'Daehan Empire', 'Korea'],
+		issuers: ['KR', 'KP'],
+		region: 'asia',
+		years: [1905, 1910],
+		economy: 'KR',
+		cite: wiki('Korean Empire won', 'The won was equivalent to the Japanese yen'),
+		units: { units: [u(100, 'jeon', 'jeon')], quote: 'It was subdivided into 100 jeon' },
+		successors: [
+			{ to: 'X-KRY', date: '1910', ratio: 1, article: 'Korean Empire won', primary: true }
+		]
+	},
+	{
+		id: 'X-TZS',
+		name: 'Zanzibar ryal',
+		aliases: ['Zanzibari ryal', 'riyal', 'Zanzibar dollar', 'Sultanate of Zanzibar'],
+		issuers: ['TZ'],
+		region: 'africa',
+		years: [1882, 1908],
+		economy: 'TZ',
+		economyProxy: true,
+		cite: wiki('Zanzibari ryal', 'was the currency of Zanzibar between 1882 and 1908'),
+		units: { units: [u(136, 'pysa', 'pysa')], quote: 'It was subdivided into 136 pysa' },
+		successors: [
+			{
+				to: 'X-TZZ',
+				date: '1908',
+				ratio: 1 / 2.125,
+				article: 'Zanzibari rupee',
+				note: 'The rupee replaced the ryal at 2⅛ rupees, the “2 rupees 2 annas” the Statesman’s Year-Book gives in 1896.'
+			}
+		]
+	},
+	{
+		id: 'X-TZZ',
+		name: 'Zanzibar rupee',
+		aliases: ['Zanzibari rupee', 'Sultanate of Zanzibar'],
+		issuers: ['TZ'],
+		region: 'africa',
+		years: [1908, 1935],
+		economy: 'TZ',
+		economyProxy: true,
+		cite: wiki('Zanzibari rupee', 'was the currency of Zanzibar from 1908 to 31 December 1935'),
+		units: { units: [u(100, 'cent', 'cents')], quote: 'It was subdivided into 100 cents' },
+		successors: [{ to: 'X-EAS', date: '1936-01-01', ratio: 1 / 1.5, article: 'Zanzibari rupee' }]
+	},
+	{
+		id: 'X-KER',
+		name: 'East African rupee',
+		aliases: ['rupee', 'British East Africa', 'East Africa Protectorate', 'Kenya', 'Uganda'],
+		issuers: ['KE', 'UG'],
+		region: 'africa',
+		years: [1906, 1920],
+		economy: 'KE',
+		economyProxy: true,
+		cite: wiki(
+			'East African rupee',
+			"was the currency of Britain's East African colonies and protectorates between 1906 and 1920"
+		),
+		units: { units: [u(100, 'cent', 'cents')], quote: 'It was divided into 100 cents.' },
+		successors: [
+			{ to: 'X-EAF', date: '1920', ratio: 1, article: 'East African rupee', primary: true }
+		]
 	},
 	{
 		// R-120: the Free City of Danzig's gulden. Rates: sources/danzig.ts, curation.ts (1925–27) and

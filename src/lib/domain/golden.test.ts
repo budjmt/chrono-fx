@@ -1605,6 +1605,42 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(rus, 1918) ?? null).toBeNull();
 	});
 
+	it('values the missing Asian and African currencies (R-119)', () => {
+		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
+		const usd = (id: string, y: number) => run(100, id, y, 'USD', y, 'cti');
+		near(of('X-INO', 1909) / of('INR', 1909), 7 / 6, 1e-4); // 115 to 116 for 100 in 1909
+		near(of('X-INO', 1949) / of('INR', 1949), 1.16625, 2e-3); // 116-8-0 to 116-12-0, from another source
+		expect(usd('X-INO', 1909)).toMatchObject({ tier: 'C' });
+		// The Indian rupee isn't Hyderabad's under a new name: its own rate goes on before 1959.
+		near(of('INR', 1949), 3.6093, 1e-3);
+		// The Gazetteer says the rate swung violently in 1901 and 1902: no value before 1904.
+		expect(at(history.fx['X-INO']!, 1902) ?? null).toBeNull();
+		near(of('X-KRJ', 1895) / of('JPY', 1895), 5, 1e-4);
+		near(of('X-KRJ', 1905) / of('JPY', 1905), 10.175, 1e-4);
+		expect(at(history.fx['X-KRJ']!, 1900) ?? null).toBeNull();
+		near(of('X-KRW', 1907), of('JPY', 1907), 1e-5);
+		near(of('INR', 1896) / of('X-TZS', 1896), 2.125, 1e-4); // 2 rupees 2 annas
+		near(of('X-TZZ', 1920), of('INR', 1920), 1e-5);
+		near(of('X-KER', 1913), of('INR', 1913), 1e-5);
+		near(of('X-XTB', 1906) / of('INR', 1906), 3, 1e-4);
+		expect(at(history.fx['X-XTB']!, 1925) ?? null).toBeNull(); // 3⅓ to 7: no one rate
+		// Menelik's dollar by its silver: “about 2s.” in 1913, within 6%.
+		const grams = amount(run(1, 'X-ETM', 1913, 'XAG', 1913, 'cti')) * 31.1034768;
+		near(grams, 23.442625, 1e-4);
+		near(amount(run(1, 'X-ETM', 1913, 'GBP', 1913, 'cti')), 0.1, 0.06);
+	});
+
+	it('takes the Saudi riyal back to 1928 by dated rates (R-119)', () => {
+		const sar = history.fx.SAR!;
+		near(at(sar, 1928)! / at(history.fx.GBP!, 1928)!, 10, 1e-4);
+		near(at(sar, 1933)!, 23 / 5.11589, 1e-4); // December's pound, not the year's
+		near(at(sar, 1943)!, 1 / 0.3, 1e-4);
+		expect(run(100, 'SAR', 1943, 'USD', 1943, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(100, 'SAR', 1928, 'USD', 1928, 'cti')).toMatchObject({ tier: 'C' });
+		near(at(sar, 1952)!, 3.75, 1e-9); // unchanged
+		for (const y of [1930, 1938, 1946]) expect(at(sar, y) ?? null).toBeNull();
+	});
+
 	it('values the Danzig gulden by the League’s rates, with its own prices (R-120)', () => {
 		const pld = history.fx['X-PLD']!;
 		near(at(pld, 1924)!, 5.6667, 1e-4); // the mean of twelve months

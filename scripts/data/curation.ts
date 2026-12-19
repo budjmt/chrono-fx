@@ -6,7 +6,18 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { book, BOOKS, citeText, doc, factbook, lemkin, read, wiki, type Citation } from './cite.js';
+import {
+	book,
+	BOOKS,
+	citeText,
+	daiIchi1909,
+	doc,
+	factbook,
+	lemkin,
+	read,
+	wiki,
+	type Citation
+} from './cite.js';
 import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
@@ -1075,6 +1086,118 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-119: Asia and Africa.
+	{
+		id: 'X-INO',
+		to: 'INR',
+		ratio: 7 / 6,
+		years: [1904, 1930],
+		tier: 'C',
+		note: 'Derived from 7 Hyderabad rupees to 6 Indian, 116⅔ to 100. The Imperial Gazetteer has “between 115 and 116” in 1909, after the new coin of 1904 steadied the rate.',
+		cite: doc('igi-hyderabad-1909', 'The rate now stands at between 115 and 116 to')
+	},
+	{
+		id: 'X-INO',
+		to: 'INR',
+		ratio: 7 / 6,
+		years: [1931, 1950],
+		tier: 'B',
+		note: 'Derived from 7 Hyderabad rupees to 6 Indian, the rate of an official double price in 1931 and the legal one of 1950. The market had 116½ to 116¾ for 100 in July 1949.',
+		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7')
+	},
+	{
+		id: 'X-KRJ',
+		to: 'JPY',
+		ratio: 5,
+		years: [1894, 1896],
+		tier: 'C',
+		note: 'Derived from the coinage law of August 1894: 5 yang to the silver yen. The Statesman’s Year-Book of 1896 has the same, about 500 cash to the yen.',
+		cite: daiIchi1909(6, '1 yang to the 20 sen silver piece, and 5 yang to the 1 yen silver')
+	},
+	{
+		id: 'X-KRJ',
+		to: 'JPY',
+		ratio: (203.5 * 5) / 100,
+		years: [1905, 1905],
+		tier: 'C',
+		note: 'Derived from January 1905: 203 or 204 “won” of nickel coin, of 5 yang each, to 100 yen. Nickel fell to 250 in June and was back at 203 in August. The old copper cash was worth about twice as much: 1.8 to 2 rin each.',
+		cite: daiIchi1909(107, 'could purchase no more than 203 or 204 won of the nickel coin')
+	},
+	{
+		id: 'X-KRW',
+		to: 'JPY',
+		ratio: 1,
+		years: [1905, 1910],
+		note: 'Derived from a fixed rate. One won was one Japanese yen.',
+		cite: wiki('Korean Empire won', 'The won was equivalent to the Japanese yen')
+	},
+	{
+		id: 'X-TZS',
+		to: 'INR',
+		ratio: 1 / 2.125,
+		years: [1882, 1907],
+		tier: 'C',
+		note: 'Derived from a fixed value: 2 rupees 2 annas to the dollar (ryal), as the Statesman’s Year-Book has it in 1896.',
+		cite: doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')
+	},
+	{
+		id: 'X-TZZ',
+		to: 'INR',
+		ratio: 1,
+		years: [1908, 1935],
+		note: 'Derived from a fixed rate. One Zanzibar rupee was one Indian rupee, which was legal tender there without limit (Blue Book 1919).',
+		cite: wiki('Zanzibari rupee', 'The Zanzibari rupee remained equal to the Indian rupee')
+	},
+	{
+		id: 'X-KER',
+		to: 'INR',
+		ratio: 1,
+		years: [1906, 1920],
+		tier: 'C',
+		note: 'Taken at par with the Indian rupee, on which it was based. In 1920 it was fixed at 2 shillings.',
+		cite: doc(
+			'syb-1913',
+			'The currency is based on the Indian rupee, and consists of silver rupees'
+		)
+	},
+	{
+		id: 'X-XTB',
+		to: 'INR',
+		ratio: 3,
+		years: [1906, 1919],
+		tier: 'C',
+		note: 'Derived from 3 tangkas to the Indian rupee, in 1906. The rate moved later: between 3⅓ and 7 in the 1920s (Bell, 1928).',
+		cite: doc('walsh-1906', 'three of them exchange for an Indian rupee')
+	},
+	{
+		id: 'SAR',
+		to: 'GBP',
+		ratio: 10,
+		years: [1928, 1928],
+		tier: 'C',
+		note: 'Derived from the par of 1928: 10 riyals to the gold pound. It was not a market rate: the coin’s silver was worth about half as much.',
+		cite: doc('syb-1934', 'Ten Riyals = £1 (gold) at par')
+	},
+	{
+		id: 'SAR',
+		to: 'USD',
+		ratio: 23 / 5.11589,
+		years: [1933, 1933],
+		tier: 'C',
+		note: 'Derived from December 1933: 23 riyals to the pound, then 5.1159 US dollars (Federal Reserve, Banking and Monetary Statistics, p. 681).',
+		cite: doc('syb-1934', 'in December, 1933, was quoted at 23 to the £ sterling')
+	},
+	{
+		id: 'SAR',
+		to: 'USD',
+		ratio: 1 / 0.3,
+		years: [1943, 1943],
+		note: 'Derived from the price the United States and Britain agreed on for riyals: 30 US cents each.',
+		cite: doc(
+			'frus-1943-v4-983',
+			'Payment for the riyals would be made at the rate of 30 U.S. cents per riyal'
+		)
+	},
 	// R-120: Danzig's gulden was a twenty-fifth of a pound by law; the League's yearly rates start in 1928.
 	{
 		id: 'X-PLD',

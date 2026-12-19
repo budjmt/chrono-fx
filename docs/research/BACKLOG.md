@@ -157,13 +157,14 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | done       | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | done       | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
-| [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
+| [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | done       | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | done       | Claude Code | R-086                                        |
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | open       |             | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
+| [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | open       |             | R-119                                        |
 
-Next free ID: **R-124**.
+Next free ID: **R-125**.
 
 ---
 
@@ -4876,11 +4877,12 @@ Netherlands Indies (R-095 has the doubtful figures).
 - **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their codes, is
   the user's decision: propose a ranked list with evidence before changing the catalogue.
-- **Researched 2026-12-18 by Claude Code**, waiting on the user's decision. Nine proposals in seven places: Hyderabad's rupee; the Saudi riyal
-  from 1928; Korea's yang and won; Zanzibar's ryal and rupee; Ethiopia's birr of 1894–1936; the East African rupee; Tibet's tangka.
-  Recommended: the first six places. Not proposed, for want of a usable rate: Vietnam's cash, the Central Asian tenga, Travancore's rupee,
-  Kutch's kori, Katanga's franc, Biafra's pound and the Japanese issue of the Netherlands Indies. Nothing in the catalogue has changed.
+- **Researched 2026-12-18 by Claude Code.** Nine proposals in seven places. Not proposed, for want of a usable rate: Vietnam's cash, the Central Asian
+  tenga, Travancore's rupee, Kutch's kori, Katanga's franc, Biafra's pound and the Japanese issue of the Netherlands Indies.
   [Report](investigations/R-119-asia-africa-currencies/REPORT.md) · [Handoff](investigations/R-119-asia-africa-currencies/HANDOFF.md).
+- **Integrated 2026-12-19 by Claude Code** (commit `R-119: …`), all nine, as the user decided: the rupees of Hyderabad (`X-INO`), Zanzibar (`X-TZZ`) and East Africa
+  (`X-KER`), Zanzibar's ryal (`X-TZS`), Korea's yang (`X-KRJ`) and won (`X-KRW`), Ethiopia's birr of 1894–1936 (`X-ETM`), Tibet's tangka (`X-XTB`, issuer Tibet) and the
+  Saudi riyal from 1928. Vietnam's cash and the Central Asian tenga go on as [R-124](#r-124).
 
 <a id="r-120"></a>
 
@@ -4973,3 +4975,17 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   1930s; `graficki_almanah_1926-jakov_keimel` gives wages of 1933, so it isn't of 1926.
 - **Not counted:** Stern's _Die Arbitrage_ (Leipzig, 1911) for X-AHK and the Gazeta Lwowska of 1831 for X-PLO, printed abroad;
   Paraguay's Revista mensual of 1896, whose trade figures are in gold pesos.
+
+<a id="r-124"></a>
+
+### R-124 · Vietnam's cash and the Central Asian tenga
+
+P3 · Suited to: Claude Code, Deep Research · Origin: [R-119](#r-119) (2026-12-19)
+
+R-119 found no usable rate for either ([report, "Gaps"](investigations/R-119-asia-africa-currencies/REPORT.md#gaps-not-proposed)). The cash passed at 4 to 12 strings a piastre by
+metal and year, all from Wikipedia. The Bukharan tenga has 5d., 20 kopeks and 15 kopeks, undated.
+
+- **Question:** what were they worth, in which years and which metal?
+- **Leads (unverified):** the _Note sur la circulation monétaire_ of 1894 for the cash; Russian sources for the tenga of Bukhara, Khiva and Kokand.
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding either is the user's decision.

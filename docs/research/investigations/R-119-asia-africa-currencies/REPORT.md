@@ -1,7 +1,7 @@
 # R-119: Currencies still missing, Asia and Africa (research report, 2026-12-18)
 
-For ChronoFX, task [R-119](../../BACKLOG.md#r-119). Researched by Claude Code (Opus 5.5). Nothing in the catalogue has changed: which
-currencies to add, and their codes, is the user's decision ([HANDOFF.md](HANDOFF.md)).
+For ChronoFX, task [R-119](../../BACKLOG.md#r-119). Researched by Claude Code (Opus 5.5). The user chose
+to add all nine on 2026-12-19; [HANDOFF.md](HANDOFF.md) says what changed on integration.
 
 Conventions: tiers as the app's. **Derived** marks my arithmetic. "Image" means read from the page image, "Tesseract" means my own
 OCR of the page image, "text layer" means the scan's own OCR, not checked against the image. Downloads are in the gitignored

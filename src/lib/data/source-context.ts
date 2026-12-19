@@ -1986,6 +1986,12 @@ export const CONTEXT: Record<
 		context:
 			'The Maltese scudo, 1801–1825: two fifths of the Sicilian dollar, whose silver a London handbook for merchants gives in 1821.'
 	},
+	'syb-1913': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Ethiopia’s birr of 1894–1936 by its silver: the weight and fineness of Menelik’s dollar, as a London yearbook gave them in 1913.'
+	},
 	'lon-memorandum-1926': {
 		group: 'fx',
 		tier: 'B',

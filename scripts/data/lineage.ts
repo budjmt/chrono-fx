@@ -4889,7 +4889,11 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Burma used the Indian rupee from 1852 and had its own notes, at par, from 1937.'
 	}),
 	link('JPY', 'X-TWY', '1895', 1, 'B', WIKI('Taiwanese yen', '2026-12-15')),
-	link('JPY', 'X-KRY', '1910', 1, 'B', WIKI('Korean yen', '2026-12-15')),
+	link('JPY', 'X-KRY', '1910', 1, 'B', {
+		...WIKI('Korean yen', '2026-12-15'),
+		informational: true,
+		note: 'Korea’s yen was the Japanese yen’s equal, under Japanese rule. It took the place of the Korean won. Each converts by its own value, not through this link.'
+	}),
 	link('GBP', 'X-XWD', '1949', 1 / 4.8, 'B', WIKI('British West Indies dollar', '2026-12-15')),
 	link('X-PTR', 'MOP', '1901', 450, 'B', {
 		...WIKI('Macanese pataca', '2026-12-15'),
@@ -4911,10 +4915,25 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Seychelles’ own notes date from the Paper Currency Ordinance of 1914: “In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10.” Before then the islands used Indian and Mauritian rupees. Each converts by its own value, not through this link.'
 	}),
-	link('INR', 'X-EAF', '1920', 1, 'C', {
-		...WIKI('East African florin', '2026-12-15'),
+	link('X-INO', 'INR', '1959', 7 / 6, 'B', {
+		...WIKI('Hyderabadi rupee', '2026-12-19'),
 		informational: true,
-		note: 'The florin “replaced the East African rupee at par”; the East African rupee, which is not in the catalogue, is taken as the Indian rupee there (an inference). Each converts by its own value, not through this link.'
+		note: '“7 Hyderabadi rupees = 6 Indian rupees” from 1950. No more were issued from 1951, and they stopped being valid after 30 June 1959. The Indian rupee is much older, so each converts by its own value, not through this link.'
+	}),
+	link('INR', 'X-KER', '1906', 1, 'C', {
+		...WIKI('East African rupee', '2026-12-19'),
+		informational: true,
+		note: '“The rupee replaced the Indian rupee, which had previously circulated.” Each converts by its own value, not through this link.'
+	}),
+	link('X-ATT', 'X-ETM', '1894', 1, 'C', {
+		...WIKI('Ethiopian birr', '2026-12-19'),
+		informational: true,
+		note: 'The thaler was known in Ethiopia as the birr. Menelik’s coin had “nominally the same value” (Statesman’s Year-Book 1913, p. 593), and the thaler went on beside it. Each converts by its own value, not through this link.'
+	}),
+	link('X-ETM', 'ITL', '1936', 1 / 3, 'C', {
+		...WIKI('Italian East African lira', '2026-12-19'),
+		informational: true,
+		note: 'Italy “decided upon a rate of 3 lire = 1 thaler”, raised to 4.5 in 1938 and 5 in 1939; few people gave up their silver. Each converts by its own value, not through this link.'
 	}),
 	link('GBP', 'BMD', '1970-02-06', 100 / 240, 'A', {
 		...OFFICIALS(
@@ -4950,10 +4969,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The thaler was Ethiopia’s money, “known locally as the birr”. Under British occupation thalers “were allowed to circulate with a value of 1 shilling and 10+1⁄2 pence”, and the birr of 1945 was 2 shillings: about 1.07 thalers to the birr (derived). The thaler went on in rural use.'
 	}),
-	link('X-ATT', 'SAR', '1952', 0.4572, 'D', {
+	link('X-ATT', 'SAR', '1928', (24.055 * 0.83) / 23.39, 'D', {
 		...WIKI('Maria Theresa thaler', '2026-12-16'),
 		informational: true,
-		note: 'The thaler “was therefore the predecessor to, among others, the Saudi riyal and the Ethiopian birr”. The riyal had no fixed rate to it; by silver (the riyal of 1935 “equivalent, in silver content, to the Indian rupee”, 10.69 g, against the thaler’s 23.386 g) about 0.46 thaler to the riyal (derived).'
+		note: 'The thaler “was therefore the predecessor to, among others, the Saudi riyal and the Ethiopian birr”. The riyal had no fixed rate to it; by silver (the riyal of 1928 weighed 24.055 g, .830 fine, says the Statesman’s Year-Book 1930: 19.97 g, against the thaler’s 23.39 g) about 0.85 thaler to the riyal (derived). The lighter riyal of 1935 was about 0.46.'
 	}),
 	link('X-ATT', 'X-OMS', '1970-05-07', 5.8435, 'D', {
 		...WIKI('Omani rial', '2026-12-16'),
@@ -5763,6 +5782,9 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
+	// “On January 22, 1928, a new silver currency the Riyal … was introduced in place of the Turkish
+	// Mejidie currency” (Statesman's Year-Book 1930, p. 648); CLDR has 1952 (R-119, the user's decision).
+	SAR: { validFrom: 1928 },
 	// R-079 (2026-12-16), by the user's decision: CLDR's years are when a code was used in a place.
 	// Law 84 “sobre moneda” of 28 June 1904 (Panama, Gaceta Oficial 33); “The balboa replaced the
 	// Colombian peso in 1904” (“Panamanian balboa”). CLDR has 1903, independence.
