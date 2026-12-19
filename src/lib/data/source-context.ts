@@ -1849,6 +1849,24 @@ export const CONTEXT: Record<
 		context:
 			'Malawi’s average inflation in 2018, used instead of the World Bank’s own index, which is about 3 points higher that year.'
 	},
+	'ins-gn-2015': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Average inflation in Conakry in 2014 and 2015, from Guinea’s statistics office. Used instead of the World Bank’s index, whose months for late 2014 repeat earlier ones in reverse order.'
+	},
+	'cso-lc': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'St Lucia’s yearly inflation for 2020–2025, as its statistics office revised it. Used instead of the World Bank’s, which is about 3% lower by 2021.'
+	},
+	'bceao-prix-2019': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Mali’s average inflation in 2018 and 2019, reported by the region’s central bank from the statistics office. Used instead of the World Bank’s, which is 1.6% lower in 2018.'
+	},
 	'wb-gha-2019': {
 		group: 'prices',
 		tier: 'B',

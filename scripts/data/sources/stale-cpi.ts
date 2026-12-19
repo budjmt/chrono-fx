@@ -140,7 +140,11 @@ export interface CpiRates {
 		| 'gus-cpi'
 		| 'un-syb-1979'
 		| 'un-syb-53'
-		| 'bsl-2023';
+		| 'bsl-2023'
+		| 'ins-gn-2015'
+		| 'cso-lc'
+		| 'bceao-prix-2019'
+		| 'imf-weo';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
@@ -342,11 +346,39 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 		note: 'From the UN yearbook. The IMF’s months, which the World Bank’s yearly index follows, repeat the same figures in two years running.'
 	},
 	// 249.6, 306.6, 362.9.
-	GN: {
-		source: 'un-syb-53',
-		rates: { 2007: 22.84, 2008: 18.36 },
+	GN: [
+		{
+			source: 'un-syb-53',
+			rates: { 2007: 22.84, 2008: 18.36 },
+			tier: 'B',
+			note: 'Consumer prices in Conakry, from the UN yearbook; the IMF’s yearly figures agree. The World Bank’s index has 18.2%, then 23.1%.'
+		},
+		{
+			source: 'ins-gn-2015',
+			rates: { 2014: 9.7, 2015: 8.2 },
+			tier: 'A',
+			note: 'Average inflation in Conakry from Guinea’s statistics office: 9.7% in 2014 and 8.2% in 2015. The World Bank’s index has 6.2%, then 11.8%: in the IMF’s months, June to December 2014 repeat earlier months in reverse order.'
+		}
+	],
+	// The office's revised table. 2019 is 0.5 in its older one, as in the World Bank's index.
+	LC: {
+		source: 'cso-lc',
+		rates: { 2020: 0.1, 2021: 3.8, 2022: 9.7, 2023: 3.9, 2024: -0.8, 2025: 0.7 },
+		tier: 'A',
+		note: 'St Lucia’s yearly inflation as its statistics office revised it. The World Bank’s index has −1.8% in 2020, 2.4% in 2021 and 2.0% in 2025.'
+	},
+	ML: {
+		source: 'bceao-prix-2019',
+		rates: { 2018: 1.9, 2019: -3 },
 		tier: 'B',
-		note: 'Consumer prices in Conakry, from the UN yearbook; the IMF’s yearly figures agree. The World Bank’s index has 18.2%, then 23.1%.'
+		note: 'Mali’s average inflation as the region’s central bank reports it, from the statistics office. The World Bank’s index has 0.3%, then −1.7%, for a reason not found.'
+	},
+	// ZIMSTAT's index and monthly rates of January 2023 give 193.5; 2021 is the same in both series (ZW_MONTHS).
+	ZW: {
+		source: 'imf-weo',
+		rates: { 2022: 193.4 },
+		tier: 'D',
+		note: 'Prices in Zimbabwe dollars rose 193% in 2022, by the IMF’s yearly figures and the statistics office’s monthly ones. The World Bank’s index has 105%: from February 2022 it mixes in prices in US dollars.'
 	},
 	// The UN's two indices have 3.0 and 4.0.
 	MM: {
@@ -355,6 +387,18 @@ export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 		tier: 'A',
 		note: 'The average of the IMF’s monthly index; the UN yearbooks agree. The World Bank’s yearly index, −0.1%, does not match its own months.'
 	}
+};
+/**
+ * Zimbabwe's index in its own dollars, February 2019 = 100. The IMF's months change to one that mixes in US-dollar prices from
+ * February 2022 on. January and December 2022 and January 2023 are printed; the months between follow from the printed monthly rates.
+ */
+export const ZW_MONTHS = {
+	from: '2022-01',
+	first: 4189.97,
+	/** Percent on the month before, February to November 2022. */
+	rates: [7, 6.3, 15.5, 21, 30.7, 25.6, 12.4, 3.5, 3.2, 1.8],
+	last: [13672.91, 13819.67],
+	note: 'From February 2022, the statistics office’s index of prices in Zimbabwe dollars, worked out from its monthly rates. The IMF’s months change then to an index that mixes in US-dollar prices.'
 };
 export const CPI_RATES_CITES = [
 	{
@@ -449,5 +493,33 @@ export const CPI_RATES_CITES = [
 	// Seen in the page image: its text layer has gaps.
 	{ label: 'CPI SY 1974–1977 (UN)', cite: book('un-syb-1979', 748, ['146', '170', '195', '218']) },
 	{ label: 'CPI NP 2005–2008 (UN)', cite: book('un-syb-53', 333, '123.2 132.6 140.5 156.9') },
-	{ label: 'CPI GN 2006–2008 (UN)', cite: book('un-syb-53', 330, '249.6 306.6 362.9') }
+	{ label: 'CPI GN 2006–2008 (UN)', cite: book('un-syb-53', 330, '249.6 306.6 362.9') },
+	{
+		label: 'CPI GN 2014–2015 (Institut National de la Statistique)',
+		cite: book('gn-ihpc-2015', 2, 'En moyenne annuelle, la variation est de 8,2% contre 9,7%')
+	},
+	{
+		label: 'CPI LC 2020–2025 (Central Statistical Office of Saint Lucia)',
+		cite: doc('cso-lc', '2025 0.7% 2024 -0.8% 2023 3.9% 2022 9.7% 2021 3.8% 2020 0.1%')
+	},
+	{
+		label: 'CPI ML 2018–2019 (BCEAO)',
+		cite: book('bceao-prix-2019', 7, ['Pays 2017 2018 2019', 'Mali 2,4 1,9 -3,0'])
+	},
+	{
+		label: 'CPI ZW 2022, months (ZIMSTAT)',
+		cite: book('zimstat-2023-01', 1, '13,672.91 in December 2022 and 4,189.97 in January 2022')
+	},
+	{
+		label: 'CPI ZW 2022, monthly rates (ZIMSTAT)',
+		cite: book('zimstat-2023-01', 2, '5.3 7.0 6.3 15.5 21.0 30.7 25.6 12.4 3.5 3.2 1.8 2.4 1.1')
+	},
+	{
+		label: 'CPI ZW 2022, the mixed index (ZIMSTAT)',
+		cite: book(
+			'zimstat-2023-02',
+			2,
+			'The index measures the combined price changes of goods and services in both the USD and ZWL'
+		)
+	}
 ];

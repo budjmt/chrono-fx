@@ -1588,6 +1588,10 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   follows, and a break keeps it from the years before. East Germany's, 1955–86, wait for 1987–90. Sierra Leone 2008–14 now takes the Bank of Sierra Leone's yearly rates, A, in place of the UN's set earlier the same day (14.84, 9.25, 17.76, 18.53, 13.34, 10.43 and
   7.15%), and 2015 is 8.08%, B, worked out from its monthly table (was 6.7). The Austrian schilling is 21.36 to the dollar in 1950, C (was 19.996), from the BIS; 1949, and the Taiwan dollar in 1958, are C (were B). Evidence:
   [R-020](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md), [R-115](investigations/R-115-yearly-prices/2026-12-18-sierra-leone-and-last-cases.md), [R-011](investigations/R-011-doubtful-midcentury-rates/2026-12-18-austria-1950-taiwan-1958.md).
+- **Prices in Guinea, St Lucia, Mali and Zimbabwe (2026-12-18, R-115; the user's decision):** Guinea 2014–15 takes its statistics office's 9.7 and 8.2%, A (was 6.2 and 11.8: the IMF's months for June to December 2014
+  repeat earlier ones in reverse). St Lucia 2020–25 takes its statistics office's revised 0.1, 3.8, 9.7, 3.9, −0.8 and 0.7%, A (was −1.8, 2.4, 9.7, 3.8, −0.7 and 2.0); the site reserves all rights, so only the six rates are
+  cited. Mali 2018–19 takes the BCEAO's 1.9 and −3.0%, B (was 0.3 and −1.7). Zimbabwe 2022 takes the IMF outlook's 193.4%, D (was 104.7), which the statistics office's Zimbabwe-dollar index confirms; amounts before
+  2022 rise by 43% in today's money. Its months from February 2022 to January 2023 are that index, and the IMF's mixed months after it are left out. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-from-2015.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

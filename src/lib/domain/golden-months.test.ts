@@ -165,6 +165,20 @@ describe('golden: months', () => {
 		near(amount(run(1e10, 'X-ZWN@2008-07', 'ZWR@2008-08')), 4.685e9 / 1e8, 0.01);
 	});
 
+	it('keeps Zimbabwe’s 2022 months in its own dollars (R-115)', () => {
+		const zw = monthly.cpi.ZW!;
+		const at = (m: string) => {
+			const n = (t: string) => Number(t.slice(0, 4)) * 12 + Number(t.slice(5));
+			return zw.values[n(m) - n(zw.start)];
+		};
+		// ZIMSTAT, January 2023: 4,189.97 in January 2022, 13,672.91 in December, and 7.0% in February.
+		expect(at('2022-12')! / at('2022-01')!).toBeCloseTo(13672.91 / 4189.97, 3);
+		expect(at('2022-02')! / at('2022-01')!).toBeCloseTo(1.07, 3); // was 1.031
+		expect(at('2022-01')! / at('2021-12')!).toBeCloseTo(1.053, 2);
+		// The index that mixes in US-dollar prices is left out.
+		expect(at('2023-02') ?? null).toBeNull();
+	});
+
 	it('peaks elsewhere match published ones', () => {
 		near(rise('ARA', '1989-06', '1989-07') - 1, 1.966, 0.01);
 		near(rise('PEI', '1990-07', '1990-08') - 1, 3.97, 0.01);

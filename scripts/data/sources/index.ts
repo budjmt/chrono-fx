@@ -341,6 +341,47 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://documents.worldbank.org/curated/en/707811468294348121'
 		}
 	},
+	'ins-gn-2015': {
+		id: 'ins-gn-2015',
+		name: 'Institut National de la Statistique (Guinea), consumer prices in Conakry, December 2015, p. 2',
+		url: 'https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPC/IHPC_Dec_2015.pdf',
+		license: 'No licence stated. Two figures cited',
+		ref: {
+			type: 'report',
+			author: 'Institut National de la Statistique (Guinée)',
+			date: '2016',
+			title: 'Indice harmonisé des prix à la consommation, décembre 2015',
+			detail: 'p. 2',
+			url: 'https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPC/IHPC_Dec_2015.pdf'
+		}
+	},
+	'cso-lc': {
+		id: 'cso-lc',
+		name: 'Central Statistical Office of Saint Lucia, Inflation Rates (Revised), 2020 to 2026 Q2',
+		url: 'https://stats.gov.lc/subjects/economy/prices-and-price-indices/inflation-rates-revised-2020-to-2026-q2/',
+		license: 'All rights reserved. Six figures cited',
+		ref: ds({
+			author: 'Central Statistical Office of Saint Lucia',
+			title: 'Inflation Rates (Revised), 2020 to 2026 Q2',
+			container: 'Central Statistical Office of Saint Lucia',
+			url: 'https://stats.gov.lc/subjects/economy/prices-and-price-indices/inflation-rates-revised-2020-to-2026-q2/'
+		})
+	},
+	'bceao-prix-2019': {
+		id: 'bceao-prix-2019',
+		name: 'BCEAO, report on consumer prices in the West African monetary union in 2019, table 1, p. 7',
+		url: 'https://www.bceao.int/sites/default/files/2020-03/Rapport%20annuel%20sur%20l%27%C3%A9volution%20des%20prix%20%C3%A0%20la%20consommation%20dans%20l%27UEMOA%20en%202019.pdf',
+		license: 'No licence stated. Two figures cited',
+		ref: {
+			type: 'report',
+			author: 'Banque Centrale des États de l’Afrique de l’Ouest',
+			date: '2020',
+			title:
+				'Rapport sur l’évolution des prix à la consommation dans l’UEMOA en 2019 et perspectives',
+			detail: 'table 1, p. 7',
+			url: 'https://www.bceao.int/sites/default/files/2020-03/Rapport%20annuel%20sur%20l%27%C3%A9volution%20des%20prix%20%C3%A0%20la%20consommation%20dans%20l%27UEMOA%20en%202019.pdf'
+		}
+	},
 	'imf-weo': {
 		id: 'imf-weo',
 		name: 'IMF, World Economic Outlook: consumer prices (PCPI), actual years only',

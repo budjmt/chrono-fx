@@ -344,6 +344,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/',
 		html: true
 	},
+	'cso-lc': {
+		citation:
+			'Central Statistical Office of Saint Lucia, Inflation Rates (Revised), 2020 to 2026 Q2',
+		url: 'https://stats.gov.lc/subjects/economy/prices-and-price-indices/inflation-rates-revised-2020-to-2026-q2/',
+		text: 'https://stats.gov.lc/subjects/economy/prices-and-price-indices/inflation-rates-revised-2020-to-2026-q2/',
+		html: true
+	},
 	'wb-ethiopia-1999': {
 		citation: 'World Bank, Ethiopia: Structural Adjustment Credit Project, 16 March 1999',
 		url: 'https://documents.worldbank.org/curated/en/216421506445632798/text/multi-page.txt',
@@ -5337,6 +5344,32 @@ export const BOOKS = {
 		url: 'https://documents.worldbank.org/curated/en/395721560318628665',
 		file: '.cache/books/wb-gha-2019.pdf',
 		offset: 14
+	},
+	'gn-ihpc-2015': {
+		citation:
+			'Institut National de la Statistique (Guinée), Indice harmonisé des prix à la consommation, décembre 2015',
+		url: 'https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPC/IHPC_Dec_2015.pdf',
+		file: '.cache/books/gn-ihpc-2015-12.pdf',
+		offset: 0
+	},
+	'bceao-prix-2019': {
+		citation:
+			'Banque Centrale des États de l’Afrique de l’Ouest, Rapport sur l’évolution des prix à la consommation dans l’UEMOA en 2019 et perspectives',
+		url: 'https://www.bceao.int/sites/default/files/2020-03/Rapport%20annuel%20sur%20l%27%C3%A9volution%20des%20prix%20%C3%A0%20la%20consommation%20dans%20l%27UEMOA%20en%202019.pdf',
+		file: '.cache/books/bceao-prix-2019.pdf',
+		offset: 1
+	},
+	'zimstat-2023-01': {
+		citation: 'ZIMSTAT, Consumer Price Index, January 2023',
+		url: 'https://zimstat.co.zw/wp-content/uploads/Macro/Prices/CPI/2023/CPI_01_2023.pdf',
+		file: '.cache/books/zimstat-cpi-2023-01.pdf',
+		offset: 0
+	},
+	'zimstat-2023-02': {
+		citation: 'ZIMSTAT, Weighted Consumer Price Index, February 2023',
+		url: 'https://zimstat.co.zw/wp-content/uploads/Macro/Prices/CPI/2023/CPI_02_2023.pdf',
+		file: '.cache/books/zimstat-cpi-2023-02.pdf',
+		offset: 0
 	},
 	// R-076: Jamaica's exchange on London. Out of copyright.
 	'bullion-report-1810': {

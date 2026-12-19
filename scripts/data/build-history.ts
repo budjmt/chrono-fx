@@ -187,7 +187,7 @@ import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { CN_RETAIL, CN_RETAIL_NOTE } from './sources/china-inflation.js';
 import { checkPriceYears, suspectPriceYears } from './price-check.js';
-import { CPI_RATES, CPI_TAILS } from './sources/stale-cpi.js';
+import { CPI_RATES, CPI_TAILS, ZW_MONTHS } from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
@@ -292,6 +292,9 @@ const SHORT: Record<string, string> = {
 	'wb-mwi-2020': 'the World Bank’s 2020 report',
 	'wb-gha-2019': 'the World Bank’s 2019 report',
 	'gus-cpi': 'Statistics Poland',
+	'ins-gn-2015': 'Guinea’s statistics office',
+	'cso-lc': 'the Central Statistical Office of Saint Lucia',
+	'bceao-prix-2019': 'the BCEAO',
 	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
 	'bsl-2023': 'the Bank of Sierra Leone',
 	'un-state-prices': 'the UN Statistical Yearbook',
@@ -1175,6 +1178,16 @@ function fixMonths(monthly: MonthObs[], yearly: Obs[][], bis: MonthObs[]) {
 	return fixed(monthly);
 }
 
+/** The IMF's months in Zimbabwe dollars to January 2023, in place of its mixed ones, which are left out. */
+function zimbabweDollarMonths(values: Map<number, number>) {
+	const from = monthOf(ZW_MONTHS.from);
+	const scale = values.get(from)! / ZW_MONTHS.first;
+	for (const m of [...values.keys()]) if (m > from) values.delete(m);
+	let v = ZW_MONTHS.first;
+	const index = [...ZW_MONTHS.rates.map((r) => (v *= 1 + r / 100)), ...ZW_MONTHS.last];
+	index.forEach((x, i) => values.set(from + 1 + i, x * scale));
+}
+
 /** Each economy's monthly price indices, the one to prefer first. */
 function monthlyPriceSources(bis: MonthObs[], imf: MonthObs[]) {
 	const out = new Map<EconomyId, MonthlyPrices[]>();
@@ -1186,13 +1199,17 @@ function monthlyPriceSources(bis: MonthObs[], imf: MonthObs[]) {
 			tier: (y) => (y >= 1960 ? 'A' : 'B'),
 			wrong: new Set(CPI_MONTH_FIXES[e]?.map(monthOf))
 		});
-	for (const [e, values] of monthsByArea(imf))
+	for (const [e, values] of monthsByArea(imf)) {
+		const zw = e === 'ZW';
+		if (zw) zimbabweDollarMonths(values);
 		add(e, {
 			source: 'imf-cpi',
 			values,
-			tier: () => 'A',
-			wrong: new Set(CPI_MONTH_FIXES[e]?.map(monthOf))
+			tier: (y) => (zw && y >= 2022 ? 'B' : 'A'),
+			wrong: new Set(CPI_MONTH_FIXES[e]?.map(monthOf)),
+			...(zw ? { note: (y: number) => (y >= 2022 ? ZW_MONTHS.note : undefined) } : {})
 		});
+	}
 	for (const h of HYPERINFLATIONS) add(h.economy, h.prices);
 	return out;
 }

@@ -5702,6 +5702,35 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		for (let y = 1986; y <= 1989; y++) expect(tierAt(history.cpi.SD!, y)).toBe('C');
 	});
 
+	it('takes official inflation for Guinea 2014–2015, St Lucia 2020–2025, Mali 2018–2019 and Zimbabwe 2022 (R-115)', () => {
+		const rate = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		};
+		for (const [e, y, r, tier] of [
+			['GN', 2014, 9.7, 'A'], // was 6.2
+			['GN', 2015, 8.2, 'A'], // was 11.8
+			['LC', 2020, 0.1, 'A'], // was -1.8
+			['LC', 2021, 3.8, 'A'], // was 2.4
+			['LC', 2022, 9.7, 'A'],
+			['LC', 2023, 3.9, 'A'],
+			['LC', 2024, -0.8, 'A'],
+			['LC', 2025, 0.7, 'A'], // was 2.0
+			['ML', 2018, 1.9, 'B'], // was 0.3
+			['ML', 2019, -3, 'B'], // was -1.7
+			['ZW', 2022, 193.4, 'D'] // was 104.7
+		] as const) {
+			expect(rate(e, y), `${e} ${y}`).toBeCloseTo(r, 1);
+			expect(tierAt(history.cpi[e]!, y), `${e} ${y}`).toBe(tier);
+		}
+		// The years on either side keep their growth.
+		expect(rate('GN', 2016)).toBeCloseTo(8.17, 1);
+		expect(rate('LC', 2019)).toBeCloseTo(0.54, 1);
+		expect(rate('ML', 2020)).toBeCloseTo(0.44, 1);
+		expect(rate('ZW', 2021)).toBeCloseTo(98.55, 1);
+		expect(rate('ZW', 2023)).toBeCloseTo(667.36, 1);
+	});
+
 	it('has the official prices of the USSR, Bulgaria and Romania, as C (R-020)', () => {
 		const c = (e: string, y: number) => {
 			const s = history.cpi[e]!;
