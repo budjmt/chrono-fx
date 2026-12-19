@@ -699,5 +699,21 @@ export const EARLY_EVENTS: EarlyEvent[] = [
 			),
 			bookText('conant-1915', ['by the law of March 2, 1890'])
 		]
+	),
+	early(
+		'ESP',
+		'1891',
+		'inconvertible',
+		'The Bank of Spain stopped paying its notes in gold for good; they could still be exchanged for silver. Gold payments had dwindled since the crisis of 1882–1883, and 1883 is often given as the date.',
+		[
+			b(
+				'bde-estudios-66',
+				28,
+				'la literatura ha considerado el año 1883 como el momento',
+				'Se trata de una fecha simbólica',
+				'pasando de un 7 % en 1884 a un 3 % en 1891, momento a partir del cual dejó definitivamente de convertir los billetes por oro'
+			),
+			b('bde-estudios-66', 37, 'cuyos billetes eran convertibles solo en plata de facto')
+		]
 	)
 ];

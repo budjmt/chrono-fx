@@ -133,6 +133,12 @@ export const CONTEXT: Record<
 		context:
 			'The Bank of England’s suspension of payments in cash in 1797 and their return in 1821, marked on sterling’s line.'
 	},
+	'event-bde-estudios-66': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The year the Bank of Spain stopped paying its notes in gold, 1891, from its own study of Spain’s exchange crises, marked on the peseta’s line.'
+	},
 	'event-laughlin-1895': {
 		group: 'lineage',
 		tier: 'B',

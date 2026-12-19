@@ -154,7 +154,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
-| [R-116](#r-116) | Currency events before 1914                                                      | P2  | handed-off | Claude Code | R-100                                        |
+| [R-116](#r-116) | Currency events before 1914                                                      | P2  | done       | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | done       | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
@@ -4792,7 +4792,7 @@ catalogue has 233 currencies that start before 1900, and 187 of them have no eve
   follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
   two defensible sources goes to the user first.
 
-**Handed off 2026-12-18 by Claude Code** (commits `R-116: …`): [report and handoff](investigations/R-116-early-events/REPORT.md). 65 events
+**Handed off 2026-12-18 by Claude Code** (commits `R-116: …`): [report and handoff](investigations/R-116-early-events/REPORT.md). 66 events
 for 30 currencies are in the app, tier B, in `scripts/data/currency-events-early.ts`.
 
 **The user's decision, 2026-12-18:** a new event kind, `standard`, labelled "changed standard" in the timeline ("USD changed standard, 1873").
@@ -4800,7 +4800,8 @@ It is used only where a metal was dropped or added and no new parity was set (th
 India 1893). Where a new parity was set, including a move from silver to gold, the kind is `peg`, as for returns to gold. Each event's text
 says which metal was dropped or added.
 
-**Waits for the user:** whether Spain left gold in 1883 or 1891 (1891 recommended).
+**Done 2026-12-19 by Claude Code** (commit `R-116: …`): Spain left gold in 1891, by the user's decision, from the Banco de España's study. 1883,
+which Wikipedia gives and the study calls symbolic, is named in the event's text.
 
 <a id="r-117"></a>
 

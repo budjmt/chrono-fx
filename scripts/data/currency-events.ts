@@ -2759,6 +2759,12 @@ const OVERTURNS = new Set(['IMF62-PHP', 'R117-SKK-2008-05-29', 'R117-UAH-2000-02
 /** The histories behind the events before 1914 (R-116), each a source of its own. */
 const EARLY_SOURCES: Source[] = (
 	[
+		[
+			'bde-estudios-66',
+			'Martínez-Ruiz, E., & Nogues-Marco, P.',
+			'2014',
+			'Crisis cambiarias y políticas de intervención en España, 1880–1975'
+		],
 		['cannan-1919-intro', 'Cannan, E. (Ed.)', '1919', 'The paper pound of 1797–1821'],
 		['conant-1915', 'Conant, C. A.', '1915', 'A history of modern banks of issue'],
 		['kemmerer-1916-text', 'Kemmerer, E. W.', '1916', 'Modern currency reforms'],

@@ -2,11 +2,12 @@
 
 For ChronoFX, task [R-116](../../BACKLOG.md#r-116). Builds on R-100. Researched by Claude Code (Opus 5.5). Baseline: `2e26324c`.
 **Integrated 2026-12-18:** the events below, then the changes of
-metal standard. **Open:** one decision for the user, Spain's exit from gold, at the end. **Derived** marks arithmetic of mine.
+metal standard. Spain's exit from gold was
+added on 2026-12-19. Nothing is open. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app had two events before 1900 and one from the 1910s. It now has 65 more, for 30 currencies, all before 1914 and all tier B. They are in
+The app had two events before 1900 and one from the 1910s. It now has 66 more, for 30 currencies, all before 1914 and all tier B. They are in
 `scripts/data/currency-events-early.ts`, each with its quotes, and listed in [data/events.csv](data/events.csv).
 
 | Region | Currencies with events |
@@ -88,13 +89,11 @@ returns to gold. Each event's text says which metal was dropped or added.
 - **India, 1899:** Kemmerer says the Act made the sovereign legal tender and that the committee behind it favoured 16d. He doesn't quote the
   Act's rate.
 
-## For the user to decide
-
-### Spain: 1883 or 1891?
+## Spain: 1883 or 1891?
 
 - Wikipedia: "In 1883 the peseta went off the gold standard".
 - Martínez-Ruiz and Nogues-Marco for the Banco de España (`bde-estudios-66`, PDF p. 30): notes paid in gold fell "de un 7 % en 1884 a un 3 %
   en 1891", after which the bank "dejó definitivamente de convertir los billetes por oro". They call 1883 symbolic (PDF p. 96).
 
-Recommended: one `inconvertible` event in 1891 from the Banco de España's study, tier B, its text saying that 1883 is often given. Spain has no event for
-leaving gold until this is settled.
+**The user's decision, 2026-12-19:** 1891. The app has one `inconvertible` event in that year from the Banco de España's study, tier B, and its text
+says that 1883 is often given.

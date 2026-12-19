@@ -169,6 +169,9 @@ describe('currency events (R-100)', () => {
 		});
 		expect(find('USD', '1879-01-01')).toMatchObject({ kind: 'peg' });
 		expect(find('X-FRR', '1870-08-12')).toMatchObject({ kind: 'inconvertible' });
+		// Not 1883, which the Banco de España's study calls symbolic (the user's decision).
+		expect(find('ESP', '1891')).toMatchObject({ kind: 'inconvertible', tier: 'B' });
+		expect(find('ESP', '1883')).toBeUndefined();
 		expect(find('ITL', '1866-04-30')).toMatchObject({ kind: 'inconvertible' });
 		// Pence to the unit: India 16, the Straits 28, Chile 18, Brazil 27 to 1,000 réis.
 		for (const [c, d, p] of [
