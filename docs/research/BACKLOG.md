@@ -170,7 +170,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | done       | Claude Code | R-024                                        |
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | handed-off | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
-| [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | open       |             | R-131                                        |
+| [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | handed-off | Claude Code | R-131                                        |
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
@@ -5201,6 +5201,9 @@ The standards give 18.957 g for 1784–1794 and 19.119 g for 1795–1817, both t
 ### R-132 · The Neapolitan ducat's silver, 1734–1783
 
 P3 · Suited to: Codex, Deep Research, Claude Code · Origin: [R-131](#r-131)
+
+**Handed off 2026-12-19 by Claude Code** ([report](investigations/R-132-neapolitan-ducat-1734/REPORT.md), [handoff](investigations/R-132-neapolitan-ducat-1734/HANDOFF.md)). One standard held: 19.22 g a ducat, B, from 570 acini at the
+fineness the decree of 20 December 1756 calls usual. The app is 3.8% to 6.4% too low. Nothing supports a change in 1759. Not yet applied.
 
 The app has 18 g of fine silver a ducat for 1734–1758 and 18.5 g for 1759–1783, from Italian Wikipedia ("Grano (moneta)"). Other evidence is higher but disagrees
 ([R-131's report, §4](investigations/R-131-neapolitan-ducat/REPORT.md)): Liganda has 19.568 g from the decree of 21 November 1749, Kelly's assay of the 12 carlini "before 1784" gives 18.916 g, and Carboneri, as
