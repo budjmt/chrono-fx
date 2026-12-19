@@ -529,7 +529,10 @@
 			// Dated by its year only, in the year the currency starts or ends: just inside its line
 			// (the won pegged in 1962, the year it came back).
 			const yearOnly = e.date.length === 4;
-			if (at < lo && yearOnly && timeline.rows[s.start.row]!.event.year === year)
+			// Nor before its line where it falls on or just after the currency's first day: a
+			// successor's line starts below its date on the axis, by the drop of its branch.
+			const start = timeline.rows[s.start.row]!.event;
+			if (at < lo && (yearOnly ? start.year === year : yearOf(year, e.date) >= dateYear(start)))
 				at = lo + 0.7 * rem;
 			else if (at > hi && yearOnly && timeline.rows[s.end.row]!.event.year === year)
 				at = hi - 0.7 * rem;

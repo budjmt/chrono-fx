@@ -85,6 +85,23 @@ test(
 	}
 );
 
+test('an event of a currency’s first days is marked on its line, though its branch drops', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	// On the day the Singapore dollar began, and six days after the somalo took over.
+	for (const [name, pattern] of [
+		['Singapore Dollar', /^SGD pegged, Jun 12, 1967:/],
+		['Somalo', /^SOM pegged, May 22, 1950:/]
+	] as const) {
+		await dialog.getByRole('searchbox').fill(name);
+		await expect(await reveal(dialog, pattern)).toBeVisible();
+	}
+});
+
 test('events after a family’s last date are spread down its line, each to be clicked', async ({
 	page
 }) => {
