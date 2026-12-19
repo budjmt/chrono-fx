@@ -4987,11 +4987,12 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   names the other.
 - **Acceptance:** S1, S4, S5; the page image checked, not only the text layer.
 - **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK, X-LTS, X-CSO, X-CSR, X-DET, X-DES, BOL, X-RSN, X-RUE,
-  X-SUL and X-NOR, and three for X-LVT, X-FIR, X-YUA and X-ROE, which still lack an official one. Two for:
+  X-SUL, X-NOR, X-ITS, X-PLB, X-SUB and BGM; three for X-LVT, X-FIR, X-YUA, X-ROE and X-HUK, which still lack an official one.
+  Two for:
   - X-SOR, whose official port charges head the column "R. b." but write "Rp. 0,25" in a sentence;
-  - X-PLD, X-PLO, X-YUF, X-GTP, X-NIR and X-DKR, which have an official source, and need another private one;
-  - X-PYP and X-UYN, both sources official;
-  - X-EER and X-SER, which need an official one.
+  - X-PLD, X-PLO, X-YUF, X-GTP, X-NIR, X-DKR and X-PLG, which have an official source, and need another private one;
+  - X-PYP, X-UYN and X-LUR, both sources official;
+  - X-EER, X-SER, BGO and X-GRR, which need an official one.
 - **Checked 2026-12-19, no change:** X-SUL stays `руб.`; "р." is the short form of price lists, and Krokodil no. 8 of 1949 prints
   both. X-YUA stays `Din`; "din." is the rarer form (5 to 64 in Socijalna misao, 11 to 37 in the congress book of 1937).
 - **Beware:** the sermons of Petar Danov on the Internet Archive (`Besedi-Petar-Danov-1937`) are a modern resetting, not print of the

@@ -12281,7 +12281,19 @@ export const CITED_SYMBOLS: Record<
 			'20 lire of Charles Albert, 1849, reverse',
 			'https://commons.wikimedia.org/wiki/File:20_Lire_CAlberto_1849.jpg',
 			'L. 20'
-		)
+		),
+		also: [
+			read(
+				'Raccolta degli atti del governo di Sua Maestà il Re di Sardegna, a law on the land survey; image 17',
+				'https://archive.org/details/bub_gb_FoMrAQAAMAAJ/page/n17',
+				'È approvata la spesa straordinaria di L. 306,947. 25'
+			),
+			read(
+				'L’Opinione (Turin), 1 January 1856, its subscription price; front page',
+				'https://archive.org/details/opinione-1856-01-04/page/n0',
+				'Un anno L. 12 — Sei mesi L. 7 — Tre mesi L. 4.'
+			)
+		]
 	},
 	// Ancient units' own signs, as encoded in Unicode.
 	'X-XRD': {
@@ -12349,6 +12361,11 @@ export const CITED_SYMBOLS: Record<
 			'Mémorial du Grand-Duché de Luxembourg, no. 32, 11 May 1935, p. 414',
 			'https://data.legilux.public.lu/file/eli-etat-leg-memorial-1935-32-fr-pdf.pdf',
 			'La tranche de l’emprunt correspondant à l’exercice 1935 est fixée à 13.000.000 fr.'
+		),
+		also: read(
+			'Mémorial du Grand-Duché de Luxembourg, 1862, prizes; image 37',
+			'https://archive.org/details/bub_gb_DVxAAAAAcAAJ/page/n37',
+			'les neuf primes à décerner s’élèvent ensemble à 3100 fr.'
 		)
 	},
 	'X-AHG': {
@@ -12366,6 +12383,11 @@ export const CITED_SYMBOLS: Record<
 			'Δ. Λ. Δαναλη, Γενική Λογιστική, Βιβλίον Πρώτον (1926), p. 46',
 			'https://archive.org/details/1926_20261028/page/n47',
 			'«Ἐπληρώσαμεν δι᾿ ἔξοδα μεταφορᾶς δρχ. 455»'
+		),
+		also: read(
+			'Ὁ Εἰκοστὸς Αἰών (Athens), April–May 1942, its price; image 1',
+			'https://archive.org/details/eikostos-aion-1942-teuxos-3-4/page/n1',
+			'Τιμὴ ἑκάστου τεύχους Δρχ. 100.—'
 		)
 	},
 	BGO: {
@@ -12374,6 +12396,11 @@ export const CITED_SYMBOLS: Record<
 			'Училищен преглед, year XXI (1922), p. 328',
 			'https://archive.org/details/uchilishtenpregl2141bulg/page/n227',
 			'Сжпрузи и други разкази от Д. Т. Калфов, цена 10 лв.'
+		),
+		also: read(
+			'Никола Станев, Васил Левски (Sofia, 1923), the series’ price list; image 211',
+			'https://archive.org/details/vasillevskizhivo0000stan/page/n211',
+			'Цена 15 лв.'
 		)
 	},
 	'X-YUA': {
@@ -12439,6 +12466,11 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/dlibra.kul.pl.43689_V-17448_Mitteilungsblatt-der/page/n21',
 			'Grube krupy i kasza . zł 40,— zł —,50 zł —,55'
 		),
+		also: read(
+			'Verordnungsblatt für das Generalgouvernement – Dziennik Rozporządzeń, 28 July 1943, a tax rule; image 15',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.0058_NDIGCZAS040179_103451087/page/n15',
+			'przekracza kwotę 20 000 zł'
+		),
 		note: 'The bulletin’s German column writes Zl.'
 	},
 	'X-HUK': {
@@ -12447,7 +12479,19 @@ export const CITED_SYMBOLS: Record<
 			'Weinert Győző, Magyarország levélbélyegeinek katalogusa 1850–1925 (1925), p. 11',
 			'https://archive.org/details/weinert-gyozo-magyarorszag-levelbelyegeinek-katalogusa-1850-1925/page/n14',
 			'E tekintetben az ár 60 és 90 K közt ingadozik.'
-		)
+		),
+		also: [
+			read(
+				'Révay Mór János, Írók, könyvek, kiadók, vol. 2 (Budapest, 1920), a contract; image 263',
+				'https://archive.org/details/irkknyvekkia02rvuoft/page/n263',
+				'legalább 30.000 K, azaz Harmincezer korona'
+			),
+			read(
+				'Venetianer, A magyar zsidóság története (Budapest, 1922), school costs; image 309',
+				'https://archive.org/details/magyarzsidosagto00vene/page/n309',
+				'1904-től kezdve csak 10.000 K'
+			)
+		]
 	},
 	'X-YUF': {
 		symbol: 'din.',
@@ -12541,7 +12585,19 @@ export const CITED_SYMBOLS: Record<
 			'Gazeta Urzędowa Zarządu Miejskiego w Krakowie, 1948, no. 1, p. 2',
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS002329_1948/page/n13',
 			'w poz. d/2 »Konserwacja instalacyj« z kwoty zł 150.000 o kwotę zł 70.000 do kwoty zł 80.000'
-		)
+		),
+		also: [
+			read(
+				'Rachunkowość – Podatki, 30 April 1949, an association’s accounts; image 21',
+				'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS092635_1949_004/page/n21',
+				'nadwyżkę za rok 1948 w kwocie zł 346.383,—'
+			),
+			read(
+				'Nasza Myśl, an officers’ monthly, 13 January 1948, the army’s budget; image 13',
+				'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS101067_1948_001/page/n13',
+				'po stronie wydatków kwotą 29 000 000 000 zł.'
+			)
+		]
 	},
 	'X-SVP': {
 		symbol: 'đ',
@@ -12766,7 +12822,19 @@ export const CITED_SYMBOLS: Record<
 			'Огонёк (Moscow), no. 11, 1927, advertisements on the last page',
 			'https://archive.org/details/1927-11/page/n17',
 			'Цена 2 руб. 50 коп.'
-		)
+		),
+		also: [
+			read(
+				'Книжная летопись (Moscow), January 1925, no. 2, the price of a book; image 0',
+				'https://archive.org/details/knizhnaya-letopis-osnovnoy-vypusk-1978_1925-01_2/page/n0',
+				'384 стр. 1 руб.'
+			),
+			read(
+				'Педагогическая энциклопедия, vol. 2, the cost of a nursery place; image 15',
+				'https://archive.org/details/pedagogicheskaya_encyclopaedia_vol2/page/n15',
+				'в среднем составляет от 30 до 35 руб. в месяц'
+			)
+		]
 	},
 	BOL: {
 		symbol: 'Bs.',
@@ -14229,7 +14297,19 @@ export const CITED_SYMBOLS: Record<
 			'Central Statistical Office of Bulgaria, Statistical Yearbook 1956',
 			'https://www.nsi.bg/file/17457/God1956.pdf',
 			'До 100 лв.'
-		)
+		),
+		also: [
+			read(
+				'Каталог на изданията на БАН (Sofia, 1956), the Academy of Sciences’ terms of sale; image 14',
+				'https://archive.org/details/bulgaria-016.68-b871k/page/n14',
+				'за суми над 400 лв.'
+			),
+			read(
+				'Маньо Стоянов, Българска възрожденска книжнина, vol. 2 (1959), its price; image 2',
+				'https://archive.org/details/bulgaria-015.497-so23b/page/n2',
+				'Подвързия 3,30 лв. Цена 51,95 лв.'
+			)
+		]
 	},
 	DOP: {
 		symbol: 'RD$',
