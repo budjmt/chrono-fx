@@ -307,6 +307,23 @@ export const MARTINIQUE: Step[] = [
 	{ from: '1937-07-01', percent: 1, tier: 'C' }
 ];
 
+/**
+ * Martinique from 1938: not the bank's rate, which no source read gives, but the "taux du change" the governor
+ * set on money orders to France. It followed the bank's in 1937: 2% to 1% by an order of 12 May, the bank's
+ * from 11 May. No order after 1941 was found, nor looked for in two issues of 1942.
+ */
+const ORDER_1941 = read(
+	'Journal officiel de la Martinique, 29 March 1941, p. 372, arrêté no. 675 of 28 March 1941',
+	'https://gallica.bnf.fr/ark:/12148/bpt6k8352582x/f30',
+	'La taxe additionnelle de change fixée par l’arrêté du 30 juin 1938 est ramenée de soixante-quinze centimes à cinq décimes pour cent'
+);
+export const MARTINIQUE_ORDERS: Step[] = [
+	{ from: '1937-05-12', percent: 1, tier: 'C', cite: ORDER_1941 },
+	{ from: '1938-06-30', percent: 0.75, tier: 'C' },
+	{ from: '1941-04-01', percent: 0.5, tier: 'C' },
+	{ from: '1942-01-01', percent: 0.5, tier: 'D' }
+];
+
 /** From 1905: the years before are in curation.ts, from the bank's own minutes. */
 export const GUADELOUPE: Step[] = [
 	{
