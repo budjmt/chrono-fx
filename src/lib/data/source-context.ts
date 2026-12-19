@@ -1963,6 +1963,12 @@ export const CONTEXT: Record<
 		context:
 			'The Roman scudo from 1753 and the Papal lira of 1866 by their silver, as Liganda works it out from the mint laws; within 2% of Kelly’s figure of 1821.'
 	},
+	'liganda-itsz': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Neapolitan ducat by its silver, 1784–1817: the mint’s standards of 1784 and 1794, which assays printed in London in 1821 confirm.'
+	},
 	'liganda-itsa': {
 		group: 'fx',
 		tier: 'C',

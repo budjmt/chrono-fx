@@ -1291,6 +1291,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://liganda.ch/ligmohi/ITPP_ccyunit.html',
 		html: true
 	},
+	// R-131: the Neapolitan ducat's silver, 1784–1817. Its page on Sicily covers Naples too.
+	'liganda-itsz': {
+		citation: 'Liganda, “Monetary History: Sicily (Italy)”',
+		url: 'https://liganda.ch/ligmohi/ITSZ_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/ITSZ_ccyunit.html',
+		html: true
+	},
+	'carboneri-sicilia': {
+		citation:
+			'Carboneri, G. (1915). La circolazione monetaria nei diversi Stati, vol. 1. Rome (extract transcribed by Alta Terra di Lavoro)',
+		url: 'https://www.altaterradilavoro.com/la-circolazione-monetaria-nel-regno-di-napoli-e-sicilia/',
+		text: 'https://www.altaterradilavoro.com/la-circolazione-monetaria-nel-regno-di-napoli-e-sicilia/',
+		html: true
+	},
 	'liganda-itsa': {
 		citation: 'Liganda, “Monetary History: Sardinia-Piedmont (Italy)”',
 		url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
@@ -5487,6 +5501,14 @@ export const BOOKS = {
 		url: 'https://archive.org/details/b22012060_0001',
 		file: '.cache/books/kelly-cambist-1821.pdf',
 		offset: 46
+	},
+	// R-131: assays of Naples's coins. The text layer garbles the figures; read from the page image.
+	'kelly-cambist-1821-v2': {
+		citation:
+			'Kelly, P. (1821). The Universal Cambist, and Commercial Instructor (2nd ed., Vol. 2). London',
+		url: 'https://archive.org/details/b22012060_0002',
+		file: '.cache/books/kelly-cambist-1821-v2.pdf',
+		offset: 28
 	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',

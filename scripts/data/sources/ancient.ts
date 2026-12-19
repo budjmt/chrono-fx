@@ -10294,6 +10294,9 @@ const SOUTH_GERMAN_STANDARDS: Standard[] = [
 	}
 ];
 
+/** The Neapolitan acino in grams: 7,200 to the pound of 320.759 g (Liganda). */
+const NEAPOLITAN_ACINO = 320.759 / 7200;
+
 /** The ducat of the Two Sicilies, by the law of 20 April 1818 (R-024, 2026-12-14). */
 const TWO_SICILIES_STANDARDS: Standard[] = [
 	{
@@ -10314,7 +10317,7 @@ const TWO_SICILIES_STANDARDS: Standard[] = [
 		source: 'itwiki-two-sicilies-ducat'
 	},
 	{
-		years: [1759, 1799],
+		years: [1759, 1783],
 		grams: 18.5,
 		tier: 'B',
 		how: 'From 1759 Ferdinand IV’s carlino weighed 2.22 g at 833 thousandths, 1.85 g fine: 18.5 g a ducat (derived).',
@@ -10327,17 +10330,34 @@ const TWO_SICILIES_STANDARDS: Standard[] = [
 		source: 'itwiki-two-sicilies-ducat'
 	},
 	{
-		years: [1800, 1817],
-		grams: 18.5,
-		tier: 'C',
-		how: 'After 1799 coinage resumed on the same pattern, though little silver was struck; Ferdinand’s 18.5 g a ducat is carried on to the law of 1818 (C). Murat’s lira of 1812 is not used: the piastra of 12 carlini went on being struck.',
+		years: [1784, 1794],
+		grams: (510.625 * NEAPOLITAN_ACINO * 10) / 12,
+		tier: 'B',
+		how: 'The decree of 21 May 1784: a ducat of 510⅝ acini, 22.75 g, at 10 twelfths fine: 18.957 g of silver (derived). Kelly’s assays (1821) of the new ducat and the 12 carlini of 1791 give 19.14 and 19.22 g (derived).',
 		cites: [
 			doc(
-				'itwiki-grano',
-				'Le monetazione riprese secondo lo schema precedente, anche se l’instabilità politica internazionale limitò notevolmente la monetazione d’argento ed escluse quella aurea.'
-			)
+				'carboneri-sicilia',
+				'Ducato del 1784 e seg del peso di 25 trappesi e 10 5/8 acini al titolo di oncie 10'
+			),
+			doc('liganda-itsz', 'Piastre of 1.2 Ducats at 612¾ Neapolitan acini of 10-deniers silver'),
+			book('kelly-cambist-1821-v2', 165, 'Piece of 12 Carlini of 1791')
 		],
-		source: 'itwiki-two-sicilies-ducat'
+		source: 'liganda-itsz'
+	},
+	{
+		years: [1795, 1817],
+		grams: (515 * NEAPOLITAN_ACINO * 10) / 12,
+		tier: 'B',
+		how: 'From November 1794 the piastra of 12 carlini weighed 618 acini, 27.53 g, at 10 twelfths fine: 19.119 g of silver a ducat (derived), kept by the law of 1818. Kelly’s assays (1821) of the coins of 1796, 1799 and 1805 give 19.11 to 19.18 g (derived), and Joseph Bonaparte’s kept the same weight. The value is the coin’s: the banks’ paper, forced currency from 1795, fell far below it.',
+		cites: [
+			doc('liganda-itsz', 'Piastre of 1.2 Ducats at 618 Neapolitan acini of 10-deniers silver'),
+			book('kelly-cambist-1821-v2', 165, 'Ditto of the Neapolitan Republic (1799)'),
+			doc('carboneri-sicilia', [
+				'corrispondono per titolo, peso e diametro a quelle borboniche',
+				'decretando il corso forzoso'
+			])
+		],
+		source: 'liganda-itsz'
 	},
 	{
 		years: [1818, 1860],

@@ -3226,6 +3226,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-18'
 		}
 	},
+	'liganda-itsz': {
+		id: 'liganda-itsz',
+		name: 'Liganda — Monetary History: Sicily (Italy) (silver of the Neapolitan ducat, 1784 and 1794)',
+		url: 'https://liganda.ch/ligmohi/ITSZ_ccyunit.html',
+		license: 'Facts, cited (Liganda)',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Sicily (Italy)',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/ITSZ_ccyunit.html',
+			retrieved: '2026-12-19'
+		}
+	},
 	'liganda-itsa': {
 		id: 'liganda-itsa',
 		name: 'Liganda — Monetary History: Sardinia-Piedmont (Italy) (silver of the lira of 1816)',

@@ -2682,6 +2682,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-DES', 1840, 'XAG', 1840, 'cti')) * OZ, 9.545, 1e-4);
 		near(amount(run(1, 'X-ITN', 1830, 'XAG', 1830, 'cti')) * OZ, 22.943 * 0.83333, 1e-4);
 		near(amount(run(1, 'X-ITN', 1780, 'XAG', 1780, 'cti')) * OZ, 18.5, 1e-4);
+		// R-131: the mint's standards of 1784 and 1794; the second is the law of 1818's.
+		const ducat = (y: number) => run(1, 'X-ITN', y, 'XAG', y, 'cti');
+		for (const y of [1784, 1794]) near(amount(ducat(y)) * OZ, 18.957, 1e-4);
+		for (const y of [1795, 1805, 1817]) near(amount(ducat(y)) * OZ, 19.119, 1e-4);
+		expect(ducat(1790)).toMatchObject({ tier: 'B' });
+		expect(ducat(1805)).toMatchObject({ tier: 'B' });
 		const br = run(7040, 'X-BRS', 1780, 'XAU', 1780, 'cti');
 		near(amount(br) * OZ, 13.145, 1e-4);
 		expect(br).toMatchObject({ tier: 'B' });

@@ -2515,6 +2515,16 @@ Added as the user decided; evidence in `docs/research/investigations/R-119-asia-
   and 1943 (30 US cents, B). Other years before 1952 have none.
 - **Licences:** the books are cited for facts with short quotes; the 1943 document and the Federal Reserve's tables are US government work.
 
+### The Neapolitan ducat's silver, 1784–1817 (2026-12-19, R-131)
+
+Evidence in `docs/research/investigations/R-131-neapolitan-ducat/`; the figures are in `TWO_SICILIES_STANDARDS` (`scripts/data/sources/ancient.ts`).
+
+- **What was wrong:** 18.5 g of fine silver a ducat, from Italian Wikipedia's carlino of 1759, was carried to 1817. It missed the mint's changes of 1784 and 1794.
+- **Now:** 18.957 g for 1784–1794 and 19.119 g for 1795–1817, both B (derived from Liganda's and Carboneri's weights). The law of 1818 kept the second, so the step of 3.3% in 1818 is gone.
+- **Check:** Kelly's assays (1821, vol. 2, p. 165) of coins of 1791 to 1805 give 19.11 to 19.22 g.
+- **Limits:** the value is the coin's; from 1795 the banks' paper was worth far less. The years 1749–1783 also look low, but their sources disagree, so they are unchanged.
+- **Licences:** Kelly is in the public domain; Liganda and Carboneri are cited for facts.
+
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 
 `ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the
