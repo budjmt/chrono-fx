@@ -772,6 +772,23 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		],
 		{ rate: 50, against: 'USD' }
 	),
+	// The National Bank's official rate. Its later steps are in the page's chart but not in its text,
+	// so they have no quote to check (R-125's report lists them).
+	ended(
+		'YUR',
+		'1992-07-01',
+		'devaluation',
+		'B',
+		'Devalued as the new dinar of ten old ones began: 130.91 to the Deutsche Mark, where the old rate of 200 would have been 20.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency',
+				'01/07/1992 10:1dinar (July 1992-Sept 1993) 200.00 130.91'
+			)
+		],
+		{ rate: 130.91, against: 'DEM' }
+	),
 	ended(
 		'X-YUA',
 		'1931-05-13',

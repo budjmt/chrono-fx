@@ -246,6 +246,13 @@ describe('currency events (R-100)', () => {
 			expect(find(code, date), code).toMatchObject({ rate, against: 'X-DER', tier: 'B' });
 		expect(find('X-PLD', '1935-05-02')).toMatchObject({ rate: 1, against: 'X-PLL' });
 		expect(find('X-PLB', '1947-09-01')).toMatchObject({ rate: 400, against: 'USD', tier: 'A' });
+		expect(find('YUR', '1992-07-01')).toMatchObject({
+			kind: 'devaluation',
+			rate: 130.91,
+			against: 'DEM',
+			tier: 'B',
+			source: 'nby-lists'
+		});
 		expect(find('X-YUA', '1939')).toMatchObject({ kind: 'peg', rate: 55, against: 'USD' });
 		expect(find('X-HUK', '1924-08-01')).toMatchObject({ rate: 346000, against: 'GBP' });
 		expect(find('X-LTS', '1922-10-02')).toMatchObject({ rate: 10, source: 'wikipedia' });
@@ -261,7 +268,7 @@ describe('currency events (R-100)', () => {
 		expect(find('X-AHK', '1914-08-04')).toMatchObject({ kind: 'float' });
 		// No event of their own: at par with another currency throughout (the lineage shows it), or a
 		// basket. The report of R-125 gives the reason for each.
-		for (const code of ['ADP', 'MCF', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'YUR', 'X-SUD'])
+		for (const code of ['ADP', 'MCF', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'X-SUD'])
 			expect(CURRENCY_EVENTS.filter((e) => e.currency === code)).toEqual([]);
 	});
 

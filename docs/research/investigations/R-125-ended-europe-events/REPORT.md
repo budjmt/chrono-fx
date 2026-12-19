@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 65 events in 44 of the 76 currencies: 37 pegs, 13 devaluations, 8 suspensions of payment in coin, 5 floats, a revaluation and a
-change of standard. Of these, 16 are tier A and 49 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 66 events in 45 of the 76 currencies: 37 pegs, 14 devaluations, 8 suspensions of payment in coin, 5 floats, a revaluation and a
+change of standard. Of these, 16 are tier A and 50 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 32 have none. The reasons are below: for 14 the source or the lineage shows there is nothing to mark, and for 18 I found nothing, which
+The other 31 have none. The reasons are below: for 14 the source or the lineage shows there is nothing to mark, and for 17 I found nothing, which
 isn't proof.
 
 ## How the rules were applied
@@ -36,7 +36,7 @@ isn't proof.
 | BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 32 have no event
+## Why 31 have no event
 
 Nothing to mark:
 
@@ -59,7 +59,7 @@ Nothing found:
 
 | Code | What was looked at |
 | ---- | ------------------ |
-| YUR, X-YUO, X-YUG | Devalued many times in the hyperinflation of 1992–94. No source I could open dates the changes: the country was outside the IMF, and one article refused the request (403). The best next step is the National Bank of Yugoslavia's own bulletins |
+| X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great step, for X-YUO on 10 November 1993, is dated below but has no text to quote |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor |
 | X-PLM | Wikipedia. It began equal to the German mark and lost its value in inflation; no dated act found. The złoty's rate of 1924 is the lineage's |
 | X-DEA, X-XFL, X-XTF, X-XVL, X-ITN, X-MTS | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800 |
@@ -88,13 +88,23 @@ Nothing found:
 Not reached: the IMF's working paper 17/274, on the Banca Romana, and a Mises Institute article on Yugoslavia both refused the request (403).
 The BIS's reports for 1932 and 1952 are not at the address the others follow (404).
 
+## Yugoslavia's official rates, 1992–93
+
+Kursna Lista republishes the National Bank's daily lists (`kursna-yu`, CC BY 4.0). The page's text gives the rates on each side of a
+redenomination, so YUR's devaluation of 1 July 1992 has a quote and is in the app. The other steps are only in the series behind its chart, which
+the citation check can't see. They are in [data/yugoslav-official-steps.csv](data/yugoslav-official-steps.csv), read 2026-12-19, and not in the app: an event needs a
+checked quote, and to accept a chart's series instead is the user's decision. The dates are the first list at each rate.
+
+The converter uses the black market's rate for 1991–94, so these official rates belong only on the timeline. The same series has the rate of 13
+dinars from 21 April 1991, where the app's event says 19 April.
+
 ## What would improve it
 
 - Days for the events dated by year, above all the pegs of 1939–42, from the _Reichsgesetzblatt_ and the occupation gazettes.
 - When the Banca Romana paid its notes in coin again after 1848.
-- The National Bank of Yugoslavia's official rates for 1992–94.
+- A text that states the National Bank of Yugoslavia's rate changes of 1992–93 (see below), such as its bulletin or the official gazette.
 
 ## Checks
 
 Every quote was checked against its source (`pnpm data:citations`). The unit tests, `data:validate`, lint and `pnpm check` pass. The golden test
-is in `scripts/data/currency-events.test.ts`. The rebuild added these 65 events and changed no price, rate or link.
+is in `scripts/data/currency-events.test.ts`. The rebuild added these 66 events and changed no price, rate or link.
