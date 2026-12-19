@@ -11,7 +11,7 @@
 ## Outcome
 
 Answered. Nine proposals are drafted in full; the rest are recorded with the reason. Nothing is integrated: the user chooses which to add.
-**Recommended: ranks 1 to 6**, which are seven new currencies and the longer Saudi riyal. Leave Tibet until its issuer is decided.
+**Recommended: ranks 1 to 6**, which are seven new currencies and the longer Saudi riyal. Tibet can join them: the user settled its issuer on 2026-12-19.
 
 ## Acceptance criteria
 
@@ -36,7 +36,7 @@ Codes are suggestions and free at the baseline. All entries go in `OLDER` in `sc
 | `X-TZZ` | Zanzibar rupee                 | TZ     | 1908–1935 | 100 cents            | `X-TZS`               | `X-EAS` 1936, 1/1.5, B               |
 | `X-ETM` | Ethiopian birr (1894–1936)     | ET     | 1894–1936 | 16 gersh; 100 metonnyas from 1931 | –        | `ITL` 1936, 1/3, C; `ETB` informational |
 | `X-KER` | East African rupee             | KE, UG | 1906–1920 | 100 cents            | –                     | `X-EAF` 1920, 1, B                   |
-| `X-XTB` | Tibetan tangka (if approved)   | to decide | to 1941 | 15 skar            | –                     | none                                 |
+| `X-XTB` | Tibetan tangka                 | Tibet (`X-TIB`) | to 1941 | 15 skar            | –                     | none                                 |
 
 1. **Values at a fixed rate:** entries in the pegs list of `scripts/data/curation.ts` (ratio: units per unit of `to`).
 
@@ -86,7 +86,8 @@ Tolerance 1%: 100 `X-INO` in 1909 = 27.85 USD (C); 100 `SAR` in 1943 = 30.00 USD
 1. **Which to add.** Recommended: ranks 1 to 6.
 2. **Codes.** Recommended: as in the table. `X-KRW` is close to `KRW`; `X-KRE` is free if that would confuse.
 3. **The riyal:** extend `SAR` (recommended) or add a separate currency to 1951.
-4. **Tibet:** `X-XTB` with no present country, or China as issuer with a code in `X-CN`. No recommendation: it is a question of policy, not evidence.
+4. **Tibet: decided by the user, 2026-12-19.** Its issuer is Tibet. That needs an issuer code of the app's own, `X-TIB`, named "Tibet", beside `X-BYZ` and `X-BAB`
+   in `scripts/data/overrides.ts`. The currency's code stays `X-XTB`.
 
 ## Documents to update
 
