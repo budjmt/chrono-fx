@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import { monthNumber, utcStamp, yearOf } from '../../../src/lib/domain/period.js';
 import type { Reference, Source } from '../../../src/lib/domain/types.js';
+import { parseCsv } from './csv.js';
 import { cached, cachedJson, cacheRetrievalDate, cachedText } from './fetch.js';
 import { readFirstSheet } from './xlsx.js';
 
@@ -4903,34 +4904,15 @@ export async function worldBank(indicator: string): Promise<Obs[]> {
 
 // ── BIS ───────────────────────────────────────────────────────────────────────
 
-function parseCsv(text: string): Record<string, string>[] {
-	const [head, ...lines] = text.trim().split(/\r?\n/);
-	const cols = head!.split(',');
-	return lines.map((line) => {
-		// BIS titles contain commas only inside quotes; split respecting quotes.
-		const cells: string[] = [];
-		let cur = '';
-		let q = false;
-		for (const ch of line) {
-			if (ch === '"') q = !q;
-			else if (ch === ',' && !q) {
-				cells.push(cur);
-				cur = '';
-			} else cur += ch;
-		}
-		cells.push(cur);
-		return Object.fromEntries(cols.map((c, i) => [c, cells[i] ?? '']));
-	});
-}
-
 export async function bisFx(): Promise<Obs[]> {
 	const rows = parseCsv(
-		await cachedText('bis-xru.csv', 'https://stats.bis.org/api/v1/data/WS_XRU/A....?format=csv')
+		await cachedText('bis-xru.csv', 'https://stats.bis.org/api/v1/data/WS_XRU/A....?format=csv'),
+		['COLLECTION', 'REF_AREA', 'CURRENCY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	return rows
 		.filter((r) => r.COLLECTION === 'A' && r.OBS_VALUE && r.OBS_VALUE !== 'NaN')
 		.map((r) => ({
-			area: r.REF_AREA!,
+			area: r.REF_AREA,
 			year: Number(r.TIME_PERIOD),
 			value: Number(r.OBS_VALUE),
 			unit: r.CURRENCY
@@ -4955,21 +4937,22 @@ const printedDigits = (s: string) =>
  */
 export async function bisCpi(): Promise<Obs[]> {
 	const rows = parseCsv(
-		await cachedText('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv')
+		await cachedText('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv'),
+		['REF_AREA', 'UNIT_MEASURE', 'TIME_PERIOD', 'OBS_VALUE']
 	).filter((r) => r.OBS_VALUE && r.OBS_VALUE !== 'NaN');
 	const rates = new Map<string, Map<number, number>>();
 	for (const r of rows.filter((r) => r.UNIT_MEASURE === '771')) {
-		const m = rates.get(r.REF_AREA!) ?? new Map<number, number>();
+		const m = rates.get(r.REF_AREA) ?? new Map<number, number>();
 		m.set(Number(r.TIME_PERIOD), Number(r.OBS_VALUE));
-		rates.set(r.REF_AREA!, m);
+		rates.set(r.REF_AREA, m);
 	}
 	const levels = rows
 		.filter((r) => r.UNIT_MEASURE === '628')
 		.map((r) => ({
-			area: r.REF_AREA!,
+			area: r.REF_AREA,
 			year: Number(r.TIME_PERIOD),
 			value: Number(r.OBS_VALUE),
-			digits: printedDigits(r.OBS_VALUE!)
+			digits: printedDigits(r.OBS_VALUE)
 		}))
 		.filter((o) => o.value > 0);
 	const byArea = new Map<string, typeof levels>();
@@ -5016,12 +4999,13 @@ export async function imfFx(): Promise<Obs[]> {
 			'imf-er-1948-1962.csv',
 			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.A?startPeriod=1948&endPeriod=1962',
 			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		)
+		),
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	const a2 = alpha3Index();
 	return rows
 		.map((r) => ({
-			area: a2.get(r.COUNTRY!) ?? r.COUNTRY!,
+			area: a2.get(r.COUNTRY) ?? r.COUNTRY,
 			year: Number(r.TIME_PERIOD),
 			value: Number(r.OBS_VALUE)
 		}))
@@ -5043,11 +5027,14 @@ const readMonth = (s: string) => {
 	return m ? monthNumber(Number(m[1]), Number(m[2])) : NaN;
 };
 
-const monthRows = (rows: Record<string, string>[], area: (r: Record<string, string>) => string) =>
+const monthRows = <R extends { TIME_PERIOD: string; OBS_VALUE: string; CURRENCY?: string }>(
+	rows: R[],
+	area: (r: R) => string
+): MonthObs[] =>
 	rows
 		.map((r) => ({
 			area: area(r),
-			month: readMonth(r.TIME_PERIOD!),
+			month: readMonth(r.TIME_PERIOD),
 			value: Number(r.OBS_VALUE || NaN),
 			...(r.CURRENCY ? { unit: r.CURRENCY } : {})
 		}))
@@ -5059,11 +5046,12 @@ export async function bisCpiMonthly(): Promise<MonthObs[]> {
 		await cachedText(
 			'bis-cpi-monthly.csv',
 			'https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..?format=csv'
-		)
+		),
+		['REF_AREA', 'UNIT_MEASURE', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	return monthRows(
 		rows.filter((r) => r.UNIT_MEASURE === '628'),
-		(r) => r.REF_AREA!
+		(r) => r.REF_AREA
 	);
 }
 
@@ -5073,9 +5061,10 @@ export async function bisFxMonthly(): Promise<MonthObs[]> {
 		await cachedText(
 			'bis-xru-monthly.csv',
 			'https://stats.bis.org/api/v1/data/WS_XRU/M...A?format=csv'
-		)
+		),
+		['REF_AREA', 'CURRENCY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
-	return monthRows(rows, (r) => r.REF_AREA!);
+	return monthRows(rows, (r) => r.REF_AREA);
 }
 
 /**
@@ -5089,9 +5078,10 @@ export async function imfCpiMonthly(): Promise<MonthObs[]> {
 			'imf-cpi-monthly.csv',
 			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,CPI/.CPI._T.SRP_IX.M?detail=dataonly',
 			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		)
+		),
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
-	return monthRows(rows, (r) => a2.get(r.COUNTRY!) ?? r.COUNTRY!);
+	return monthRows(rows, (r) => a2.get(r.COUNTRY) ?? r.COUNTRY);
 }
 
 /** Monthly average exchange rates (IMF), national currency per US dollar. */
@@ -5102,9 +5092,10 @@ export async function imfFxMonthly(): Promise<MonthObs[]> {
 			'imf-er-monthly.csv',
 			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.M?detail=dataonly',
 			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		)
+		),
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
-	return monthRows(rows, (r) => a2.get(r.COUNTRY!) ?? r.COUNTRY!);
+	return monthRows(rows, (r) => a2.get(r.COUNTRY) ?? r.COUNTRY);
 }
 
 /**
@@ -5131,17 +5122,18 @@ export async function imfWeoCpi(): Promise<(Obs & { fiscal: boolean })[]> {
 			'imf-weo-pcpi.csv',
 			'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.PCPI.A?startPeriod=1980',
 			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		)
+		),
+		['COUNTRY', 'LATEST_ACTUAL_ANNUAL_DATA', 'METHODOLOGY_NOTES', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	const a2 = alpha3Index();
 	return rows
 		.map((r) => ({
 			r,
-			last: weoLastYear(r.LATEST_ACTUAL_ANNUAL_DATA ?? '', r.METHODOLOGY_NOTES ?? '')
+			last: weoLastYear(r.LATEST_ACTUAL_ANNUAL_DATA, r.METHODOLOGY_NOTES)
 		}))
 		.filter(({ r, last }) => Number(r.TIME_PERIOD) <= last.year)
 		.map(({ r, last }) => ({
-			area: a2.get(r.COUNTRY!) ?? r.COUNTRY!,
+			area: a2.get(r.COUNTRY) ?? r.COUNTRY,
 			year: Number(r.TIME_PERIOD),
 			value: Number(r.OBS_VALUE),
 			fiscal: last.fiscal

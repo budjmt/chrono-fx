@@ -12,6 +12,7 @@ import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
+import { parseCsv } from './csv.js';
 import { cached } from './fetch.js';
 import { metzCologneAlbus } from './metz.js';
 
@@ -39,45 +40,12 @@ export const POUND_SILVER_CITES = [
 	)
 ];
 
-/**
- * Rows of a CSV file, by column name: quoted fields may hold commas, line breaks and doubled
- * quotes. The file is Latin-1 ("ç" in French names).
- */
-function parseCsv(text: string): Record<string, string>[] {
-	const rows: string[][] = [];
-	let row: string[] = [];
-	let cell = '';
-	let quoted = false;
-	for (let i = 0; i < text.length; i++) {
-		const ch = text[i]!;
-		if (quoted) {
-			if (ch === '"' && text[i + 1] === '"') {
-				cell += '"';
-				i++;
-			} else if (ch === '"') quoted = false;
-			else cell += ch;
-		} else if (ch === '"') quoted = true;
-		else if (ch === ',') {
-			row.push(cell);
-			cell = '';
-		} else if (ch === '\n' || ch === '\r') {
-			if (ch === '\r' && text[i + 1] === '\n') i++;
-			row.push(cell);
-			rows.push(row);
-			row = [];
-			cell = '';
-		} else cell += ch;
-	}
-	if (cell || row.length) rows.push([...row, cell]);
-	const [head, ...body] = rows;
-	return body
-		.filter((r) => r.length > 1)
-		.map((r) => Object.fromEntries(head!.map((c, i) => [c, r[i] ?? ''])));
-}
-
 const tables = new Map<string, Promise<readonly Readonly<Record<string, string>>[]>>();
 
-/** A cached table's rows, parsed once: the series read the same two files many times. */
+/**
+ * A cached table's rows, parsed once: the series read the same two files many times. The files are
+ * Latin-1 ("ç" in French names).
+ */
 function tableRows(
 	file: string,
 	url: string

@@ -2,12 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { EXPLAINED_MOVES } from './curation.js';
 import { checkContinuity, loadDataFiles, validateData } from './validate.js';
 
+/** A full check takes about half a second alone, but many times that on a busy machine. */
+const FULL_CHECK = 30_000;
+
 describe('committed data', () => {
 	const files = loadDataFiles();
 
-	it('passes every invariant', () => {
-		expect(validateData(files)).toEqual([]);
-	});
+	it(
+		'passes every invariant',
+		() => {
+			expect(validateData(files)).toEqual([]);
+		},
+		FULL_CHECK
+	);
 
 	it('only explains moves that are still in the data', () => {
 		for (const key of Object.keys(EXPLAINED_MOVES)) {
@@ -37,17 +44,25 @@ describe('validateData', () => {
 		}
 	});
 
-	it('catches a unit error (rate ×10¹²)', () => {
-		expect(validateData(withFx([4.2, 4.2e12]))).toContain(
-			'fx.USD[2001]: rate moved ×1.00e+12 in a year (unit error?)'
-		);
-	});
+	it(
+		'catches a unit error (rate ×10¹²)',
+		() => {
+			expect(validateData(withFx([4.2, 4.2e12]))).toContain(
+				'fx.USD[2001]: rate moved ×1.00e+12 in a year (unit error?)'
+			);
+		},
+		FULL_CHECK
+	);
 
-	it('catches a value no segment covers', () => {
-		expect(validateData(withFx([1, 1, 1]))).toContain(
-			'fx.USD[2002]: value not covered by any segment'
-		);
-	});
+	it(
+		'catches a value no segment covers',
+		() => {
+			expect(validateData(withFx([1, 1, 1]))).toContain(
+				'fx.USD[2002]: value not covered by any segment'
+			);
+		},
+		FULL_CHECK
+	);
 });
 
 describe('checkContinuity', () => {
@@ -57,45 +72,53 @@ describe('checkContinuity', () => {
 		currencies: catalog.currencies.filter((c) => !ids.includes(c.id))
 	});
 
-	it('finds no gap from 211 BCE to today', () => {
-		expect(checkContinuity(catalog, history)).toEqual([]);
-	});
+	it(
+		'finds no gap from 211 BCE to today',
+		() => {
+			expect(checkContinuity(catalog, history)).toEqual([]);
+		},
+		FULL_CHECK
+	);
 
-	it('names the years a missing link in the chain leaves uncovered', () => {
-		// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
-		// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
-		// and the kārṣāpaṇa to 1 BCE (R-024), so those are left out too.
-		expect(checkContinuity(without('X-XRD', 'X-XPA'), history)).toEqual([
-			'continuity: no currency converts to today in 9–94'
-		]);
-		expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 9–94'
-		]);
-		expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 29 BCE–94'
-		]);
-		// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
-		// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574.
-		expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA'), history)).toEqual([
-			'continuity: no currency converts to today in 468–574'
-		]);
-		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
-		// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal
-		// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
-		// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
-		// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
-		// left out as well.
-		expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
-		expect(
-			checkContinuity(
-				without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC', 'X-IEB'),
-				history
-			)
-		).toEqual(['continuity: no currency converts to today in 1093–1170']);
-		// Eight full continuity checks over the whole history: about 5 s alone, more under load.
-	}, 30_000);
+	it(
+		'names the years a missing link in the chain leaves uncovered',
+		() => {
+			// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
+			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
+			// and the kārṣāpaṇa to 1 BCE (R-024), so those are left out too.
+			expect(checkContinuity(without('X-XRD', 'X-XPA'), history)).toEqual([
+				'continuity: no currency converts to today in 9–94'
+			]);
+			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN'), history)).toEqual([
+				'continuity: no currency converts to today in 9–94'
+			]);
+			expect(
+				checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN'), history)
+			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
+			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
+			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574.
+			expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
+			expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
+			expect(checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA'), history)).toEqual([
+				'continuity: no currency converts to today in 468–574'
+			]);
+			// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
+			// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal
+			// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
+			// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
+			// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
+			// left out as well.
+			expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
+			expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
+			expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
+			expect(
+				checkContinuity(
+					without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC', 'X-IEB'),
+					history
+				)
+			).toEqual(['continuity: no currency converts to today in 1093–1170']);
+			// Eight full continuity checks over the whole history: about 5 s alone, more under load.
+		},
+		FULL_CHECK
+	);
 });
