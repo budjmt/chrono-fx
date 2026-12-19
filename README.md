@@ -49,7 +49,7 @@ The data in `static/data/` is committed. Regenerate it by hand and review the di
 | `pnpm data:details` | `core/details.json`, Wikipedia summaries and sub-units |
 | `pnpm data:citations` | Checks curated quotes against their cited sources: those new or changed since they last passed (`--all`: every one) |
 | `pnpm data:macrohistory` | Checks prices against the Macrohistory database (downloaded to `.cache/`, never shipped): a drift over 25% in a span fails |
-| `pnpm data` | All of the above except citations, plus `data:grades`, then `data:validate` |
+| `pnpm data` | All of the above except citations, plus `data:grades`, then `data:validate`. Steps run side by side where they can, and one whose code, sources and output haven't changed since it last ran is skipped (`--force`: none is) |
 
 ## Project structure
 

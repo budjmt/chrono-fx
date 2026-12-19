@@ -45,6 +45,15 @@ function readManifest(): Manifest {
 		: { files: {} };
 }
 
+/** The stamps of a data file's text: none if it isn't there or can't be read. */
+function stampsOf(text: string | undefined): Partial<Stamps> {
+	try {
+		return text ? (JSON.parse(text) as Partial<Stamps>) : {};
+	} catch {
+		return {};
+	}
+}
+
 /**
  * Write `data` to `path` with `version: "<prefix>-<hash>"` and a `generatedAt` that only moves
  * when the content does. Returns whether the file changed.
@@ -56,14 +65,17 @@ export function writeDataFile<T extends Stamps>(
 ): { changed: boolean; json: string } {
 	const body = content(data);
 	const version = `${prefix}-${contentHash(body)}`;
-	const old: Partial<Stamps> = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
-	const changed = old.version !== version;
+	const before = existsSync(path) ? readFileSync(path, 'utf8') : undefined;
+	const old = stampsOf(before);
+	const same = old.version === version;
 	const out = {
 		version,
-		generatedAt: changed ? utcStamp().now : (old.generatedAt ?? utcStamp().now),
+		generatedAt: (same ? old.generatedAt : undefined) ?? utcStamp().now,
 		...body
 	};
 	const json = JSON.stringify(out);
+	// By the whole text: a file edited or damaged under its old version is put right.
+	const changed = before !== json + '\n';
 	if (changed) {
 		mkdirSync(dirname(path), { recursive: true });
 		writeFileSync(path, json + '\n');
