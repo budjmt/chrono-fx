@@ -1,0 +1,204 @@
+# R-124: Vietnam's cash and the Central Asian tenga (research report, 2026-12-19)
+
+For ChronoFX, task R-124 from `BACKLOG.md`. Builds on [R-119](../R-119-asia-africa-currencies/REPORT.md#gaps-not-proposed), whose searches are not repeated.
+Researched by: Claude Code (Claude Opus 5.5).
+
+Conventions: tiers as the app's. **Derived** marks arithmetic of mine; the sums are in [data/derive.mjs](data/derive.mjs). How each passage was read is marked:
+**image** (the page image), **text** (an OCR text layer only), **transcription** (someone else's typed copy). Downloads are in `.cache/research/R-124/` and are not committed.
+
+## Headline findings
+
+1. **Vietnam's cash can be added, as one currency: the quan, a string of 600 zinc cash.** Copper fits the same unit. A copper coin passed for a
+   fixed number of zinc cash, so 100 coins of six or 60 coins of ten also made one quan.
+2. **The 4 to 12 strings a piastre are different years, provinces and seasons.** The piastre was worth 5 in Saigon in 1863, about 7 there in 1879 and in Tonkin in
+   1885–90, about 8 in 1894, 6 in Hanoi in 1898 and 4.9 at Thái Bình in 1904. It was 7 in Annam in 1933, and 6.5 by royal ordinance in 1934.
+3. **The Bukharan, Khivan and Kokandi tengas were three currencies,** each struck by its own khan and with its own rate.
+4. **Bukhara's 20 and 15 kopeks are different years.** It was about 20 until the 1880s, between 14½ and 20 in the 1890s, and 15 from April 1901, when Russia fixed it. Schuyler's
+   pence, 5½d. for Kokand and about 7d. for Bukhara, are from 1873–74.
+5. **There is a Russian measure fixing the rate.** Russia's memorandum of 8 April 1901 set 15 kopeks for the whole khanate, and the emir's minister agreed on 23 April.
+6. **Khiva's tenga was still about 20 kopeks in 1903–1913,** though Russian treasuries took it at 15.
+
+**Recommendation:** add the quan and the Bukharan tenga. Khiva's and Kokand's tengas can be added too, but each rests on one or two dates.
+
+## Sources found
+
+Archive.org items are given by identifier (`https://archive.org/details/<identifier>`).
+
+| Key  | Source                                                                                                              | Where                                                                                  | Read as                   |
+| ---- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------- |
+| SCH  | Schroeder, A., _Annam. Études numismatiques_ (Paris, 1905)                                                           | `annamtudesnumis00schrgoog`                                                            | image, but p. 280 text    |
+| NOTE | _Note sur la circulation monétaire … dans les colonies françaises et pays de protectorat_ (Melun, 1894)              | [Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k1473560)                               | image, in a browser       |
+| GRA  | Grammont, L. de, _Onze mois de sous-préfecture en Basse-Cochinchine_ (1863)                                          | `onzemoisdesousp00gramgoog`                                                            | image                     |
+| LAC  | Lacroix, D., _Numismatique annamite_ (Saigon, 1900)                                                                  | `india.history.resource.110904`                                                        | image p. 209; rest text   |
+| PAU  | Paulus, A., _L'Indo-Chine française contemporaine_ (1885)                                                            | `lindochinefrana00paulgoog`                                                            | image                     |
+| EC   | Press cuttings of 1890–1942 on sapèques and ligatures, collected by Entreprises coloniales françaises                | [Sapeques_et_ligatures.pdf](https://www.entreprises-coloniales.fr/inde-indochine/Sapeques_et_ligatures.pdf)   | transcription             |
+| KHA  | Khanykov, _Bokhara: its Amir and its people_ (London, 1845)                                                          | `india.history.resource.40316`                                                         | image                     |
+| LOG  | Logofet, D. N., _Бухарское ханство под русским протекторатом_, vol. II (1911)                                        | `logofetdnbuharskoehanstvopodrusskimpro6`                                              | image                     |
+| MAS  | Masalsky, V. I., _Туркестанский край_ (_Россия_, vol. 19, 1913)                                                      | `rossijat19turkestanskijkraj6`                                                         | image                     |
+| BEC  | Becker, S., _Russia's Protectorates in Central Asia_ (1968; copyright, facts and short quotes only)                  | `dli.pahar.3354`                                                                       | image, but p. 160 text    |
+| SCY  | Schuyler, E., _Turkistan_, vol. II (1876)                                                                            | `turkistannotes02schu`                                                                 | image                     |
+| KHO  | Khoroshkhin, A. P., _Сборник статей_ (1876)                                                                          | `1876_20250920`                                                                        | image of PDF p. 306       |
+| MAT  | _Материалы для статистики Туркестанского края_, II (1873)                                                            | `1873_20220416`                                                                        | text                      |
+| PAS  | Pashino, P. I., _Туркестанский край в 1866 году_ (1868)                                                              | `1866-1868`                                                                            | text                      |
+| KHI  | _Географическое и статистическое описание Хивинского ханства_ (Moscow, 1840), compiled from other writers            | `hivailigeograficheskoeistatisticheskoeo35`                                            | image                     |
+| SEM  | Semenov's note 375 to Munshi Muhammad Yusuf                                                                          | [vostlit](https://vostlit.narod.ru/Texts/rus11/Munschi_Yusuf/primtext4.htm)                                                    | transcription             |
+
+Licence: the older books are quoted for facts. Nothing is copied into the app except the short quotes.
+
+## 1. Vietnam's cash
+
+### The unit
+
+- 600 zinc cash, in ten tiền of 60, made one quan, _ligature_ in French. NOTE p. 35: "Elle se divise en dix tiens de 60 sapèques."
+- Copper passed for zinc at a set number. It was 1.2 under Gia Long: "Cent ligatures de cuivre de six phân valaient cent vingt ligatures de zinc" (SCH p. 279). It was 2 or 3 under
+  Minh Mạng (SCH p. 279), and 4, later 6, under Tự Đức (SCH p. 280, text).
+- So Annam's "string" of 100 copper cash (NOTE pp. 8, 35) is the same quan: 100 × 6 = 600 zinc (derived). In 1933 "la ligature vaut 60 grandes sapèques ou 100 petites, ou encore 600
+  sapèques de zinc" (_L'Éveil économique_, 5 February 1933, EC).
+- Cochinchina also had a French bronze sapèque from 1879, and Tonkin a French zinc one, 1/600 of a piastre, by a decree of 29 December 1904 (SCH p. 647). Those are parts of the piastre, not of the quan.
+
+### Dated rates, in quan to the piastre unless stated
+
+| Date                    | Region                     | Rate                               | Metal  | Source                                    | Quote                                                                                                                              |
+| ----------------------- | -------------------------- | ---------------------------------- | ------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1808                    | Tonkin, Annam              | 1.3                                | brass  | La Bissachère, in SCH p. 327              | "En 1808, la piastre ne valait qu'une ligature et trois dixièmes."                                                                 |
+| about 1807              | the same                   | 2 (derived: 28 ÷ 14)               | brass  | the same                                  | "La barre d'argent vaut communément vingt-huit ligatures"; the bar was 14 piastres                                                 |
+| 1839                    | Huế                        | 5 to the ounce of silver           | zinc   | SCH p. 337                                | "L'once d'argent était estimée cinq ligatures de zinc."                                                                            |
+| 1862–63                 | Cochinchina                | 5 at par; 4½ to 6½                 | zinc   | GRA p. 191                                | "au pair, il en faut cinq pour faire une piastre"                                                                                  |
+| from 1 July 1863        | Cochinchina, official      | 1 franc a quan                     | zinc   | LAC p. 209                                | "entrerait dans les caisses publiques ou en sortirait au taux invariable de 1 franc"                                               |
+| 1872–74                 | Bình Thuận (Annam)         | 6 to 7                             | zinc   | Aymonier, in SCH pp. 281–282              | "s'échangeait contre six à sept ligatures de zinc"                                                                                 |
+| 1879                    | Saigon                     | 6½ to 7½                           | zinc   | SCH pp. 312–313, note                     | "En 1879, le change était de six et demie à sept, et parfois même sept ligatures et demie"                                         |
+| 1883                    | Hanoi                      | 8 and some tiền                    | zinc   | SCH p. 312                                | "autrefois (1883) elle se changeait facilement contre huit ligatures et quelques tiền"                                            |
+| about 1885              | Tonkin, 7 places           | 6.1 to 7.1; mean 6.69 (derived)    | zinc   | PAU p. 617                                | "Il est actuellement de 6,1 à Bac-Ninh … de 7,1 à Nam-Dinh, de 6,5 à Hanoï et à Sontay"                                            |
+| 1–15 March 1890         | Tonkin, 15 places          | 5 to 7.7; mean 7.07 (derived)      | zinc   | _L'Avenir du Tonkin_, 1 March 1890, EC    | "Hanoï 7,3 … Nam-dinh 7,7 … Lang-son 5"                                                                                            |
+| by 1894                 | Cochinchina                | 6                                  | either | NOTE p. 31                                | "Six ligatures correspondent à la valeur d'une piastre."                                                                           |
+| by 1894                 | Tonkin                     | 7 to 8                             | zinc   | NOTE p. 34                                | "Sept à huit ligatures équivalent à une piastre."                                                                                  |
+| by 1894                 | Annam                      | 8 to 10                            | copper | NOTE pp. 8, 35                            | "huit à dix ligatures représentent une piastre"                                                                                    |
+| August 1894             | Hanoi                      | 8.2 Mexican, 8.4 French            | zinc   | _L'Avenir du Tonkin_, 11 August 1894, EC  | "huit ligatures et deux tiêns pour une piastre mexicaine et huit ligatures quatre tiêns pour une piastre congai"                   |
+| March 1896              | Tonkin                     | 6.7 to 6.8                         | zinc   | the same, 18 March 1896, EC               | "elle ne vaut que six ligatures sept ou huit tiêns"                                                                                |
+| June 1896               | Huế                        | 8                                  | copper | letter of 25 June 1896, EC                | "La piastre, c'est-à-dire 8 ligatures de sapèques"                                                                                 |
+| 1–15 May 1897           | Tonkin, official           | 7.4                                | zinc   | _L'Extrême-Orient_, 13 May 1897, EC       | "est fixé pour la première quinzaine du mois de mai 1897 à 7 ligatures 4 tiêns"                                                    |
+| late 1897, early 1898   | Thái Bình                  | 5.3                                | zinc   | SCH p. 312, note                          | "tombé à cinq ligatures trois tiền"                                                                                                |
+| 1898                    | Hanoi                      | 6                                  | zinc   | SCH p. 312                                | "Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures"                                              |
+| 1898                    | Tonkin                     | at most 500 copper coins           | copper | SCH p. 313                                | "cinq cents sapèques de cuivre, tandis qu'actuellement une piastre se change contre trois mille six cents sapèques de zinc"        |
+| about 1903              | Tonkin                     | 3 or 4; officials paid at 6        | zinc   | EC                                        | "au change, il ne reçoit que 3 ou 4 ligatures par piastre"                                                                         |
+| July–August 1904        | Thái Bình                  | 4.9                                | zinc   | _Bulletin économique_ 1904, in SCH p. 647 | "le cours moyen de la piastre à Thái bình était de quatre ligatures neuf tiền de sapèques de zinc"                                 |
+| February 1933           | Annam                      | 7                                  | copper | _L'Éveil économique_, 5 February 1933, EC | "la piastre qui vaut sept ligatures, représente la valeur de 420 grandes sapèques ou de 700 petites"                               |
+| from 21 February 1934   | Annam, royal ordinance     | 6½; market 7½ to over 8            | copper | _L'Éveil_, 1 April 1934, EC               | "le taux de change des sapèques par rapport à la piastre indochinoise est fixé à six ligatures et demie"                           |
+| September 1939          | North Annam                | 600, then 450, then 350 coins      | copper | _L'Avenir du Tonkin_, 11 September 1939, EC | coins, not strings: not proposed                                                                                                   |
+
+**Why the rate moved.** The piastre rose when taxes fell due in silver, to over ten strings at Nam Định (SCH p. 313). It fell as zinc coins broke and were not replaced. No year's
+figure is an average of the year, and most are one province's. Tier C is the highest they can bear.
+
+**Left out of the proposal:** 1896 and 1897, when the sources are 1.3 to 2 quan apart; 1903, for the same reason; and the brass rates of about 1808, which come before zinc coin.
+
+### What the proposed years come to (derived)
+
+| Year | Basis                 | Quan to the US dollar | Silver in a quan, g |
+| ---- | --------------------- | --------------------- | ------------------- |
+| 1839 | 5 to 37.75 g of silver | 3.104                 | 7.55                |
+| 1863 | 1 franc               | 3.523                 | 4.46                |
+| 1868 | 1 franc               | 3.698                 | 4.53                |
+| 1873 | 6.5 Mexican dollars   | 5.596                 | 3.76                |
+| 1879 | 7                     | 7.950                 | 3.49                |
+| 1885 | 6.69                  | 7.980                 | 3.66                |
+| 1890 | 7.07 piastres         | 8.712                 | 3.41                |
+| 1894 | 8                     | 15.389                | 3.17                |
+| 1898 | 6                     | 12.977                | 4.07                |
+| 1904 | 4.9                   | 10.991                | 4.89                |
+| 1933 | 7                     | 14.219                | 6.25                |
+| 1934 | 6.5                   | 9.916                 | 6.50                |
+
+In 1863 the two bases agree within 10%: 5 to the Mexican dollar gives 3.215. Lacroix calls 5 "évidemment exagéré" as a value for the quan, so the franc is used.
+
+## 2. The tenga of Bukhara
+
+| Date              | Kopeks                      | Source                       | Quote                                                                                                                                              |
+| ----------------- | --------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1841–42           | 68⅓ in paper, 19 in silver  | KHA p. 147; SEM              | 1 tilla = 21 tanga = 14 rubles 35 kopeks; 14.35 ÷ 21 = 0.6833 (derived)                                                                            |
+| 1873              | about 7d.                   | SCY II, p. 101               | "more than 1,000 _tengas_ (30_l._), which I gradually reduced to 850 _tengas_ (25_l._)"                                                           |
+| 1873–76           | 20                          | MAT (text); KHO              | "Теньга = 20 коп."; "до 300 кокановъ, т. е. до 60 рублей" (KHO, on a district once under Bukhara)                                               |
+| 1880s             | 20                          | BEC p. 158                   | "the rate of exchange on Bukharan tangas was usually around 20 kopeks"                                                                                                                  |
+| 1893–1900         | 14½ to 20 in the market     | LOG p. 70                    | "съ 1893 и по 1900 годъ колебаніе теньги на Бухарскомъ рынкѣ достигало отъ 14½ до 20 коп."                                                          |
+| 1894              | 16                          | BEC p. 158                   | "drove the tanga's rate of exchange down to 16 kopeks by 1894"                                                                                                   |
+| 1895              | State Bank 12; market 14½   | LOG p. 71; BEC p. 159               | "не менѣе 14½ коп."                                                                                                                                |
+| 1899              | 15; 15.4                    | LOG p. 71; BEC p. 159        | bought and sold at 15 by the State Bank                                                                                                            |
+| from April 1901   | 15, fixed                   | LOG p. 71; MAS p. 554; BEC p. 161 | "Въ 1901 году Русское правительство потребовало, черезъ Эмира, чтобы Бухарская теньга … обязательно исчислялась во всемъ Ханствѣ въ 15 коп., а вѣсъ ее равнялся бы 60 долямъ серебра" |
+| 1911, 1913        | 15; worn coins 11           | LOG p. 72; MAS p. 554        | "новая по 15 коп., а стертая по 11 коп."                                                                                                           |
+
+- **R-119's undated figures are explained.** 20 kopeks is before 1890 and 15 is from 1901. 20 kopeks come to 6.5d. at the app's rouble of 1873 (derived), near Schuyler's 7d.
+- **Silver, as a check.** At its 1841 rate the tenga was worth 2.68 g of silver (derived), close to the 2.88 g Becker (p. 158) gives as its content. From 1901 it was a token: 60 doli are 2.67 g
+  (derived), and 15 kopeks bought about 4 g.
+- **The fixing.** Becker dates the memorandum 8 April 1901 and the reply 23 April, and says the rate held from then. Zhukovskii prints the letter (appendix VII); that was not read.
+- **The end.** Paper tengas were printed from 1918, and roubles followed in 1920 (Wikipedia, Liganda). No rate was found after 1913.
+
+## 3. The tenga of Khiva
+
+| Date          | Kopeks                          | Source              | Quote                                                                                                                                  |
+| ------------- | ------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| about 1840    | 57 in paper (derived: 1600 ÷ 28) | KHI p. 76           | "на наши ассигнаціи до шестнадцати рублей. Тиллъ дѣлится на четырнадцать абазовъ … Абазъ состоитъ изъ двухъ тенегъ"                     |
+| after 1903    | treasury 15; market 19 to 20½   | BEC p. 161          | "but the current free rate was 19 to 20.5 kopeks"                                                                                      |
+| 1913          | about 20                        | MAS p. 554          | "серебряная теньга, стоимостью на наши деньги около 20 коп.; въ теньгѣ содержится 32 мѣдныхъ пулы"                                      |
+
+- 57 paper kopeks are about 16 in silver at 3½ to 1 (derived). The book agrees: the coin is "почти съ нашъ пяти-алтынный", almost the Russian 15-kopek piece.
+- Its tilla was 9 tenga in 1913 (MAS) and 28 in 1840 (KHI), so a gold price in tillas can't be carried from one date to the other.
+- The khan was forbidden to strike silver in 1892 (MAS). Paper and copper tengas came out in 1918–1920 (Liganda), and roubles followed in 1920.
+- English Wikipedia's "until 1873" for the old coin is contradicted by Becker and Masalsky.
+
+## 4. The tenga of Kokand
+
+| Date    | Kopeks                 | Source              | Quote                                                                                          |
+| ------- | ---------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| 1866    | 19 to 20 (derived)     | PAS p. 155 (text)   | a tilla is 20 silver tenga, and "въ послѣднее время тилля стоилъ 3 р. 80 к. и 4 руб."           |
+| 1873    | 20                     | MAT, glossary (text) | "Коканъ — серебряная монета, цѣнностью въ 20 к. с."                                            |
+| 1874    | 5½d.                   | SCY II, p. 57       | "a tax of two _tengas_ (11_d._) a day for each man"                                            |
+
+- 20 kopeks in 1874 are 6.65d. at the app's rouble (derived), 21% above Schuyler's 5½d. Schuyler's round pence are not a quotation, but the gap keeps the tier at C.
+- Russia annexed the khanate in 1876, which ended the coinage.
+
+## Pictures
+
+Licences read from Commons on 2026-12-19, and each picture looked at.
+
+| Currency | File                                                                                                                                  | Licence      | Shows                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| Quan     | [Gia Long Thong Bao Hai Mat.jpg](https://commons.wikimedia.org/wiki/File:Gia_Long_Thong_Bao_Hai_Mat.jpg), Jean-Michel Moullec, 3768×1936 | CC BY 2.0    | Zinc cash of Gia Long, both sides; sharp. Best                                                   |
+| Quan     | `6van TuDuc Hanoi 1ar85 (8561828944).jpg`, same photographer, 4510×2286                                                              | CC BY 2.0    | Cash of Tự Đức, Hanoi mint, both sides; the back is hard to read                                |
+| Bukhara  | `Buxoro kumush tangasi. silver coin.jpg`, Mahmud Hamrayev, 1240×956                                                                  | CC BY-SA 4.0 | Two silver coins of Amir Haydar (1800–1826); clear. Best                                        |
+| Bukhara  | `Бухарская таньга.jpg`, `Таньга.jpg`, KrokoDrill                                                                                     | CC BY-SA 4.0 | Abd al-Ahad's coin (1885–1910), the right date, but dark and blurred                            |
+| Khiva    | `500 Tingov or 100 Rubles - Khiva Khanate (1918) 01.jpg`, 600×417                                                                    | public domain | A note on cloth, 1918; no free picture of the silver coin was found                             |
+| Kokand   | `Silver tenga of Muhammad Khudayar.jpg`, 800×387, credited to Classical Numismatic Group                                              | CC BY-SA 2.5 | Kokand mint, 1862/3, both sides, 2.81 g; clear                                                  |
+
+## Symbols
+
+None proposed. The coins bear no sign for the unit, and French and Russian books write the words out. Vietnamese, Persian and Chagatai accounts of the time were not searched.
+
+## Comparison with the app
+
+None of the four is in the catalogue. The piastre (`X-ICP`, from 1888), Mexican dollar, franc, rouble and assignat rouble are, with values for every year proposed. Vietnam has prices in the app only from 1980, and
+Central Asia none, so these currencies would convert but have no purchasing power.
+
+## Problems found in sources
+
+- The 1894 _Note_ divides the Tonkin quan "en 60 tiens" (p. 34) and into "tiens de dix sapèques" (p. 8). It is ten tiền of 60, as its p. 35 says.
+- Its Cambodian table (pp. 32–33) values a sapèque at 0 fr. 011 and 1/3600 piastre. The two differ by ten times.
+- Logofet's OCR text gives "16" for 15 kopeks and "165" for 15 thousand. Only the page image is safe.
+- Khanykov's English edition calls the kopeks of 1841 silver. They were paper: Semenov makes 68⅓ equal to 19 in silver.
+
+## Unverified leads
+
+- Zhukovskii's appendix VII, with the Bukharan letter of 1901; _Туркестанские ведомости_ 1906, no. 86 (cited by Logofet).
+- An article on inlibrary.uz giving Khiva's tenga as 14 kopeks in 1898. Seen in a search result only.
+- The _Bulletin économique de l'Indochine_ from 1898 seems to have printed provincial rates of the piastre. Schroeder cites 1904, p. 1018.
+- Abbott, _Narrative of a Journey from Heraut to Khiva_ (1843), has five tungas as one shilling and nine pence, near Herat. Which tunga is not said.
+
+## Searched without result, or closed
+
+| Searched                                                                                      | Result                                                                                 |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Gallica by script                                                                             | Refused (403). The 1894 _Note_ was read in the user's browser, where the check cleared itself |
+| _Bulletin économique de l'Indochine_, September 1903 (Cirad)                                  | No ligature or sapèque in the text; no index of issues found                           |
+| Bassino and Nakagawa on Vietnamese prices and money                                           | Nothing on cash                                                                        |
+| inlibrary.uz; neliti.com                                                                      | Refused to a script; not pursued                                                       |
+| UNESCO, _History of Civilizations of Central Asia_, vol. V, chapter on money; an article by Alimdjanov (St Petersburg) | The links gave a web page and "not found"                             |
+| Bukhara's rate, 1914–1920                                                                     | One web search; nothing                                                                |
+| Commons: a silver coin of Khiva                                                               | Category lists only: Commons's full-text search was too busy                           |

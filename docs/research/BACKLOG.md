@@ -162,7 +162,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | done       | Claude Code | R-086                                        |
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | handed-off | Claude Code | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
-| [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | open       |             | R-119                                        |
+| [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | handed-off | Claude Code | R-119                                        |
 | [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | claimed    | Claude Code | R-100, R-116                                 |
 | [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | claimed    | Claude Code | R-100, R-116                                 |
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
@@ -4997,6 +4997,11 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
 ### R-124 · Vietnam's cash and the Central Asian tenga
 
 P3 · Suited to: Claude Code, Deep Research · Origin: [R-119](#r-119) (2026-12-19)
+
+**Handed off 2026-12-19 by Claude Code** ([report](investigations/R-124-vietnam-cash-tenga/REPORT.md), [handoff](investigations/R-124-vietnam-cash-tenga/HANDOFF.md)). Both can be added, if the
+user decides so. The cash is one currency, the quan of 600 zinc cash, with dated rates for 1839 to 1934: its 4 to 12 strings were different years,
+provinces and seasons. The tenga is three currencies. Bukhara's was about 20 kopeks to the 1880s and 15 from April 1901, when Russia fixed it.
+Khiva's and Kokand's were about 20, on thinner evidence.
 
 R-119 found no usable rate for either ([report, "Gaps"](investigations/R-119-asia-africa-currencies/REPORT.md#gaps-not-proposed)). The cash passed at 4 to 12 strings a piastre by
 metal and year, all from Wikipedia. The Bukharan tenga has 5d., 20 kopeks and 15 kopeks, undated.
