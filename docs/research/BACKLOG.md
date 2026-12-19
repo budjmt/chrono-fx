@@ -1334,7 +1334,7 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   [Handoff](investigations/R-095-occupation-currencies/HANDOFF.md).
 - **Integrated in part 2026-12-16 by Claude Code** (commit `R-095: …`), as the user decided: `X-CZB` (the
   Bohemian and Moravian koruna) and `X-SKS` (the Slovak koruna, 1939–1945), pegged to the Reichsmark in `FX_PEGS`
-  at C (10; Slovakia 10, 10.407 for 1940, then 11.62), with display-only links at par from `X-CSO` and to `X-CSR`.
+  at C (10; Slovakia 10, 10.407 for 1940, then 11.62, corrected to 11.62 throughout by R-125), with display-only links at par from `X-CSO` and to `X-CSR`.
   Their 1942–1944 rates are D, the Reichsmark's own. `X-MMR` has no rate for 1942–1944 (its peg to the rupee is
   split, and the gap is not filled as steady). Still open: the Japanese issues, the Croatian kuna and the Serbian
   dinar, which need price or market series.
@@ -5054,9 +5054,9 @@ YUR.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
-**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 75 events are in the app, for 45 of the 76
-currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (16 at A, 59 at B). The report gives the reason for each of the other 31:
-14 have nothing to mark, and for 17 nothing was found. Still open: days for five pegs of 1939–42.
+**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 75 events are in the app, for 46 of the 76
+currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (18 at A, 57 at B). The report gives the reason for each of the other 30:
+14 have nothing to mark, and for 16 nothing firm was found. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: the Serbian dinar's day in June 1941.
 
 <a id="r-126"></a>
 

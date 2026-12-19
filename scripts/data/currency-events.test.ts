@@ -237,13 +237,26 @@ describe('currency events (R-100)', () => {
 		// Occupation pegs: units of the currency to the Reichsmark.
 		for (const [code, date, rate] of [
 			['X-CZB', '1939-03-22', 10],
-			['X-SKS', '1940-10-01', 11.62],
-			['X-PLG', '1940', 2],
+			['X-PLG', '1940-04-08', 2],
 			['X-RSO', '1941', 20],
 			['X-HRN', '1941-07-07', 20],
-			['X-UAO', '1942', 10]
+			['X-UAO', '1942-07-06', 10]
 		] as const)
 			expect(find(code, date), code).toMatchObject({ rate, against: 'X-DER', tier: 'B' });
+		// Slovakia kept the old parity from the start, and was never devalued in 1940.
+		expect(find('X-SKS', '1939-04-04')).toMatchObject({
+			kind: 'peg',
+			rate: 11.62,
+			against: 'X-DER',
+			tier: 'A'
+		});
+		expect(find('X-SKS', '1940-10-01')).toBeUndefined();
+		expect(find('X-ALF', '1939-04-20')).toMatchObject({
+			rate: 1 / 6.25,
+			against: 'ITL',
+			tier: 'A'
+		});
+		expect(find('X-ROW', '1831-07-13')).toMatchObject({ kind: 'peg', tier: 'B' });
 		expect(find('X-PLD', '1935-05-02')).toMatchObject({ rate: 1, against: 'X-PLL' });
 		expect(find('X-PLB', '1947-09-01')).toMatchObject({ rate: 400, against: 'USD', tier: 'A' });
 		// The National Bank of Yugoslavia's official rate, by the day of its first list.

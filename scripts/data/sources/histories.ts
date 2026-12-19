@@ -7175,15 +7175,16 @@ export const HISTORIES: History[] = [
 		id: 'X-CZB',
 		excerpts: [
 			en(
-				wiki(
-					'Bohemian and Moravian koruna',
-					'The Bohemian and Moravian koruna replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at par. It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna and was initially equal in value to the Slovak koruna, although this currency was devalued in 1940.'
-				)
+				// The rest of its last sentence has the Slovak koruna devalued in 1940, which R-125 found wrong.
+				wiki('Bohemian and Moravian koruna', [
+					'The Bohemian and Moravian koruna replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at par.',
+					'It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna'
+				])
 			),
 			en(
 				wiki(
 					'Bohemian and Moravian koruna',
-					'In 1940, zinc 10, 20 and 50 haléřů coins were introduced, followed by 1 koruna in 1941. The coins were minted until 1944.'
+					'In 1940, zinc 10, 20 and 50 haléřů coins were introduced, followed by 1 koruna in 1941. The coins were minted until 1944. The reverse designs were very similar to the earlier Czechoslovak coins.'
 				)
 			)
 		]

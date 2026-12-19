@@ -332,28 +332,17 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-SKS',
-		'1939',
+		'1939-04-04',
 		'peg',
-		'B',
-		'Pegged at 10 to the Reichsmark when it was created.',
-		[w('Slovak koruna (1939–1945)', 'with 10 korunas = 1 Reichsmark')],
-		{ rate: 10, against: 'X-DER' }
-	),
-	ended(
-		'X-SKS',
-		'1940-10-01',
-		'devaluation',
-		'B',
-		'Devalued, from 10 to 11.62 to the Reichsmark.',
+		'A',
+		'Fixed at 11.62 to the Reichsmark, Czechoslovakia’s old parity, when the currency was created. A rate of 10, as in the Protectorate, had been considered.',
 		[
-			w(
-				'Slovak koruna (1939–1945)',
-				'It was devalued, on 1 October 1940, to a rate of 11.62 Slovak korunas to one Reichsmark'
-			),
 			b(
-				'lon-yearbook-1941-42',
-				186,
-				'“ Protectorate ” crown and the Slovakian currency was fixed, however, in X.1940, at 1: 1.162'
+				'nbs-central-banking-2013',
+				121,
+				'in the rate of 1 RM:11.62 Ks',
+				'rate of 1:10 was considered',
+				'On 4 April the German party, however, left the old Czechoslovak gold parity'
 			)
 		],
 		{ rate: 11.62, against: 'X-DER' }
@@ -454,11 +443,19 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-PLG',
-		'1940',
+		'1940-04-08',
 		'peg',
 		'B',
-		'Pegged at 2 to the Reichsmark in trade between occupied Poland and Germany.',
-		[b('bis-ar-1940', 33, 'an exchange rate of 1 Reichsmark to 2 zlotys was fixed')],
+		'Fixed at 2 to the Reichsmark from the day its bank of issue opened in Kraków, the rate the occupation had already set for the old złoty.',
+		[
+			b(
+				'bis-ar-1941',
+				30,
+				'mark and the zloty was fixed at RM 1 = ZI. 2. On 8th April 1940',
+				'a new Bank of Issue for the Governor-Generalship'
+			),
+			b('bis-ar-1940', 33, 'an exchange rate of 1 Reichsmark to 2 zlotys was fixed')
+		],
 		{ rate: 2, against: 'X-DER' }
 	),
 	ended(
@@ -650,11 +647,18 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-UAO',
-		'1942',
+		'1942-07-06',
 		'peg',
 		'B',
-		'Pegged at 10 to the Reichsmark under the German occupation.',
+		'Fixed at 10 to the Reichsmark, at par with the rouble, by an occupation decree of 4 July. Roubles were exchanged from the 6th.',
 		[
+			d(
+				'geldscheine-ukraine',
+				'Auf Grund der Verordnung über die Währung im Reichskommissariat Ukraine vom 4. Juli 1942',
+				'Die neue Währung war wertgleich mit dem Rubel',
+				'Der Umtausch erfolgte westlich des Dnjepr zwischen dem 6. und 25. Juli 1942',
+				'bei einem amtlichen Umrechnungskurs von 1:10'
+			),
 			w(
 				'Karbovanets',
 				'It was pegged to the Reichsmark at a rate of 10 karbovantsiv = 1 Reichsmark'
@@ -762,12 +766,39 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-ALF',
-		'1939',
+		'1939-04-20',
+		'peg',
+		'A',
+		'After Italy’s invasion, fixed at 6.25 Italian lire to the franc by a convention in force from its signature.',
+		[
+			b(
+				'gazzetta-ufficiale-1939-178',
+				3547,
+				'ad una parità fissa di lire italiane 6,25 per ogni franco albanese'
+			),
+			b(
+				'gazzetta-ufficiale-1939-178',
+				3548,
+				'entra in vigore alla data della sua firma',
+				'Fatto a Tirana, in doppio esemplare, il 20 aprile 1939'
+			)
+		],
+		{ rate: 1 / 6.25, against: 'ITL' }
+	),
+	// Wallachia.
+	ended(
+		'X-ROW',
+		'1831-07-13',
 		'peg',
 		'B',
-		'After Italy’s invasion, in April, pegged to the Italian lira, at 6.25 lire to the franc.',
-		[b('lon-yearbook-1941-42', 186, 'Albanie IV.39', 'Lire 6.25 (6.19)')],
-		{ rate: 1 / 6.25, against: 'ITL' }
+		'The Organic Regulation fixed what coins were worth in lei: 31½ to the gold ducat and 2¼ to the Austrian silver 20 kreuzer.',
+		[
+			w(
+				'United Principalities romanat',
+				'The gold ducat was equivalent to 31 lei and 20 parale, and the Austrian 20 kreutzer silver coin was equivalent to 2 lei and 10 parale'
+			),
+			w('Regulamentul Organic', 'on 13 July 1831 (July 1, OS) in Wallachia')
+		]
 	),
 	ended(
 		'ALK',

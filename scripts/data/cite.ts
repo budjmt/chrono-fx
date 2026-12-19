@@ -814,6 +814,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.geldscheine-online.com/post/die-slowakische-republik-ein-staat-von-hitlers-gnaden',
 		html: true
 	},
+	'geldscheine-ukraine': {
+		citation:
+			'Bronnert, U., “Zum Geldwesen der von der Wehrmacht besetzten sowjetischen Gebiete, Teil 3”, Geldscheine-Online',
+		url: 'https://www.geldscheine-online.com/post/zum-geldwesen-der-von-der-wehrmacht-besetzten-sowjetischen-gebiete-teil-3',
+		text: 'https://www.geldscheine-online.com/post/zum-geldwesen-der-von-der-wehrmacht-besetzten-sowjetischen-gebiete-teil-3',
+		html: true
+	},
 	'chigi-diario-1848': {
 		citation:
 			'Chigi Albani, A., Diario del principe Agostino Chigi, vol. 2, p. 26 (1848), in Wikisource',
@@ -5634,6 +5641,19 @@ export const BOOKS = {
 		url: 'https://www.bis.org/publications/annual-report-1954.pdf',
 		file: '.cache/books/bis-ar-1954.pdf',
 		offset: 6
+	},
+	'nbs-central-banking-2013': {
+		citation:
+			'Národná banka Slovenska (2013), Dejiny centrálneho bankovníctva na Slovensku – A History of Central Banking in Slovakia',
+		url: 'https://nbs.sk/dokument/1504c480-51d3-4291-a759-34fa956ff962/stiahnut/?force=true',
+		file: '.cache/books/nbs-central-banking-2013.pdf',
+		offset: 0
+	},
+	'gazzetta-ufficiale-1939-178': {
+		citation: 'Gazzetta Ufficiale del Regno d’Italia, no. 178, 1 August 1939 (law no. 1046)',
+		url: 'https://www.gazzettaufficiale.it/eli/gu/1939/08/01/178/sg/pdf',
+		file: '.cache/books/gazzetta-ufficiale-1939-178.pdf',
+		offset: -3544
 	},
 	'matic-2023': {
 		citation: 'Matić, B. (2023), “Jedan neobjavljen otkov 1 kune iz 1941. godine”',

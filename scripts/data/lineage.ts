@@ -2177,10 +2177,10 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Replaced from late 1944 by the Yugoslav dinar of the Partisans, set in April 1945 at 20 Serbian (“Neditch”) dinars to the dinar. Each converts by its own value, not through this link.'
 	}),
 	// R-095: the karbovanets replaced the Soviet rouble at par in the Reichskommissariat Ukraine.
-	link('X-SUB', 'X-UAO', '1942-07-25', 1, 'C', {
+	link('X-SUB', 'X-UAO', '1942-07-06', 1, 'C', {
 		...WIKI('Karbovanets', '2026-12-17'),
 		informational: true,
-		note: 'The Central Bank of Ukraine at Rivne issued karbovanets from 25 July 1942, at par with the Soviet rouble; Soviet notes above 5 roubles had to be surrendered, against receipts never paid (German Wikipedia, “Karbowanez”). After retaking Ukraine in 1944 the Soviet authorities annulled the karbovanets, and its holders were prosecuted as collaborators. Each converts by its own value, not through this link.'
+		note: 'The Central Bank of Ukraine at Rivne exchanged Soviet roubles for karbovanets at par from 6 to 25 July 1942 (Bronnert, Geldscheine-Online); Soviet notes above 5 roubles had to be surrendered, against receipts never paid (German Wikipedia, “Karbowanez”). After retaking Ukraine in 1944 the Soviet authorities annulled the karbovanets, and its holders were prosecuted as collaborators. Each converts by its own value, not through this link.'
 	}),
 	link('X-YUA', 'ITL', '1941-04-16', 100 / 30, 'B', {
 		...LEMKIN('X-YUA → ITL', 577, [
@@ -2248,7 +2248,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-CSO', 'X-SKS', '1939-03-14', 1, 'B', {
 		...WIKI('Slovak koruna (1939–1945)', '2026-12-16'),
 		informational: true,
-		note: 'The Slovak koruna replaced the Czechoslovak koruna at par, at 10 to the Reichsmark until it was devalued to 11.62 on 1 October 1940.'
+		note: 'The Slovak koruna replaced the Czechoslovak koruna at par, and kept its parity of 11.62 to the Reichsmark. The Protectorate’s koruna, set at 10, was worth 1.162 Slovak ones from 1 October 1940.'
 	}),
 	link('X-CZB', 'X-CSR', '1945-11-01', 1, 'A', {
 		...OFFICIALS(

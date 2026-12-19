@@ -1330,11 +1330,13 @@ describe('golden: data backlog (2026-11-30)', () => {
 	});
 
 	it('values the two korunas of 1939–1945 at their pegs to the Reichsmark (R-095)', () => {
-		// The Protectorate's at 10 throughout; Slovakia's at 10, devalued to 11.62 on 1 October 1940.
+		// The Protectorate's at 10 throughout; Slovakia's at 11.62 (R-125: the central bank's
+		// history, p. 121; Wikipedia's 10 until October 1940 was only considered).
 		near(amount(run(100, 'X-CZB', 1942, 'X-DER', 1942, 'cti')), 10, 1e-6);
 		expect(run(100, 'X-CZB', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'C' });
 		near(amount(run(100, 'X-SKS', 1942, 'X-DER', 1942, 'cti')), 100 / 11.62, 1e-6);
-		near(amount(run(100, 'X-SKS', 1940, 'X-DER', 1940, 'cti')), 100 / 10.407, 1e-6);
+		near(amount(run(100, 'X-SKS', 1940, 'X-DER', 1940, 'cti')), 100 / 11.62, 1e-6);
+		near(amount(run(100, 'X-SKS', 1939, 'X-DER', 1939, 'cti')), 100 / 11.62, 1e-6);
 		near(amount(run(100, 'X-CZB', 1942, 'USD', 1942, 'cti')), 100 / 25, 1e-4);
 		// The Reichsmark's own rate for 1942–1944 is D, and the pegs take it.
 		expect(run(100, 'X-SKS', 1942, 'USD', 1942, 'cti')).toMatchObject({ tier: 'D' });

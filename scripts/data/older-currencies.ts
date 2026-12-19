@@ -3073,7 +3073,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		// R-095: the Slovak Republic's koruna, pegged to the Reichsmark and devalued in 1940; at par
+		// R-095: the Slovak Republic's koruna, pegged to the Reichsmark at 11.62; at par
 		// with the Czechoslovak koruna at both ends (lineage.ts).
 		id: 'X-SKS',
 		name: 'Slovak koruna (1939–1945)',

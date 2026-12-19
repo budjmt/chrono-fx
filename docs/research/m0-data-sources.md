@@ -1908,8 +1908,8 @@ the user decided), with display-only links at par from the currency each replace
 - **`X-CZB`**, the Bohemian and Moravian koruna (1939–1945), 10 to the Reichsmark: Wikipedia ("Bohemian and
   Moravian koruna") and, from 1 October 1940, the League of Nations' _Money and Banking 1942/44_, p. 107 ("at
   the rate of 1 crown = RM 0.10").
-- **`X-SKS`**, the Slovak koruna (1939–1945): 10 to the Reichsmark, 11.62 from 1 October 1940 (1940's mean 10.407,
-  derived).
+- **`X-SKS`**, the Slovak koruna (1939–1945): 11.62 to the Reichsmark throughout, from the Slovak central bank's history (2013), p. 121. Corrected
+  2026-12-19 (R-125): it had been 10 until 1 October 1940, from Wikipedia.
 - **`X-HRN`**, the Croatian kuna (1941–1945): from 26 July 1941, at par with the Yugoslav dinar (Wikipedia,
   "Independent State of Croatia kuna"; League, p. 220, "equivalent to the Yugoslav dinar"); "one fixed at 20
   kuna = 1 RM", the other, "state-stimulated", 25 to 120 (in the note). Exchanged in June–July 1945 at 40 to the
@@ -2409,7 +2409,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   releases and laws, and, at B, the Bundesbank's metadata on its exchange-rate statistics, World Bank and CEPAL reports, and Wikipedia last. 25
   replace an event held before. Two of those were wrong: the koruna's ERM II rate of 2008 is 30.1260, and Ukraine confirmed a float in February
   2000 rather than devaluing. The IMF's changes of label are not events ([report](investigations/R-117-modern-events/REPORT.md)).
-- **European currencies that have ended (2026-12-19, R-125):** 75 events for 47 currencies (16 at A, 59 at B), in `currency-events-ended-europe.ts`.
+- **European currencies that have ended (2026-12-19, R-125):** 75 events for 48 currencies (18 at A, 57 at B), in `currency-events-ended-europe.ts`.
   From the BIS's annual reports (1936–1942 and 1954), the League's year-books to 1941/42, the IMF's reports, central banks' own histories, Conant, and
   Wikipedia last. A rouble rate in francs is in units of the rouble, so 3 francs to the rouble is ⅓. Wikipedia's 9.52 leva to the dollar in 1957 and 250
   Serbian dinars to the Reichsmark in 1941 conflict with better sources and were not used ([report](investigations/R-125-ended-europe-events/REPORT.md)).

@@ -2897,34 +2897,21 @@ export const FX_PEGS: Peg[] = [
 			'since October 1st, 1940, at the rate of 1 crown = RM 0.10'
 		)
 	},
-	...(
-		[
-			[
-				1939,
-				1939,
-				10,
-				'The official rate, 10 korunas to the Reichsmark, at par with the Bohemian and Moravian koruna.'
-			],
-			[
-				1940,
-				1940,
-				10.407,
-				'The year’s mean (derived, by days) of 10 korunas to the Reichsmark to 30 September and 11.62 from the devaluation of 1 October.'
-			],
-			[1941, 1944, 11.62, 'The official rate from 1 October 1940, 11.62 korunas to the Reichsmark.']
-		] as const
-	).map(([from, to, ratio, note]) => ({
+	// R-125: 11.62 from the start, by the Slovak central bank's history; Wikipedia's 10 until October
+	// 1940 was only considered in Berlin. What changed on 1 October 1940 was the Protectorate's koruna,
+	// from 1 to 1.162 Slovak ones (BIS 1941, p. 30).
+	{
 		id: 'X-SKS',
 		to: 'X-DER',
-		ratio,
-		years: [from, to] as [number, number],
-		tier: 'C' as const,
-		note,
-		cite: wiki(
-			'Slovak koruna (1939–1945)',
-			'Initially, the Slovak koruna was at par with the Bohemian and Moravian koruna, with 10 korunas = 1 Reichsmark. It was devalued, on 1 October 1940, to a rate of 11.62 Slovak korunas to one Reichsmark'
-		)
-	})),
+		ratio: 11.62,
+		years: [1939, 1944],
+		tier: 'C',
+		note: 'The official clearing rate, 11.62 korunas to the Reichsmark. It overvalued the mark: in Slovakia’s own prices a Reichsmark was worth far fewer korunas.',
+		cite: book('nbs-central-banking-2013', 121, [
+			'in the rate of 1 RM:11.62 Ks',
+			'the overvalued clearing rate of the mark'
+		])
+	},
 	// Older currencies (older-currencies.ts).
 	...(
 		[
