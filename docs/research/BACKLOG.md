@@ -5096,7 +5096,7 @@ UYU, VES, WST, XAF, XCD, XCG, XOF, XPF, YER.
 
 **Done 2026-12-19 by Claude Code** (commit `R-127: …`): [report](investigations/R-127-coins-and-notes/REPORT.md). All 69 have a list. The builder did not read two of the
 infobox's fields, nor infoboxes shared with older currencies; 33 older lists gained the half they lacked. 16 currencies have lists read from the issuer or Wikipedia's text, in
-`scripts/data/sources/coins-and-notes.ts`. For the user: commemoratives in ten older lists, and the coins of NGN and LKR.
+`scripts/data/sources/coins-and-notes.ts`. The user settled the rest on 2026-12-19: commemoratives have a heading of their own, and NGN's 1 and 10 kobo are listed with a note.
 
 <a id="r-128"></a>
 

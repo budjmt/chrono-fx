@@ -1,7 +1,7 @@
 /**
  * Today's coins and banknotes read from the issuer's own pages, or the next best source, where the
  * currency's Wikipedia infobox has none or is out of date (R-127). Each list replaces the infobox's
- * (scripts/data/denominations.ts). Commemorative pieces are left out. A group is `common`, `rare`
+ * (scripts/data/denominations.ts). Commemorative pieces are in COMMEMORATIVES. A group is `common`, `rare`
  * or `past` only where the source says so, and otherwise `current`.
  */
 import type { CurrencyId, DenominationGroup } from '../../../src/lib/domain/types.js';
@@ -23,11 +23,119 @@ const list = (groups: DenominationGroup[], ...cites: Citation[]): CuratedList =>
 /** In use, the source not saying how commonly. */
 const inUse = (...items: string[]): DenominationGroup => ({ use: 'current', items });
 
-/** Pieces an infobox names as commemorative among those in use; commemoratives are left out (R-127). */
-export const COMMEMORATIVES: Partial<Record<CurrencyId, string[]>> = {
-	DJF: ['40 (commemorative)'],
-	QAR: ['QR 22 (commemorative)'],
-	UYU: ['$50 (commemorative)']
+export interface CommemorativeList {
+	items: string[];
+	/** The group's heading, in place of "Commemorative". */
+	note?: string;
+	cites: Citation[];
+	read: string;
+}
+const commemorative = (items: string[], cites: Citation[], note?: string): CommemorativeList => ({
+	items,
+	cites,
+	read: READ,
+	...(note ? { note } : {})
+});
+
+/**
+ * Commemorative pieces the infobox doesn't mark as such, or a list above it lacks. Shown under a
+ * heading of their own, before those it does mark ("$70 (commemorative)").
+ */
+export const COMMEMORATIVES: Partial<
+	Record<CurrencyId, Partial<Record<'banknotes' | 'coins', CommemorativeList>>>
+> = {
+	FJD: {
+		banknotes: commemorative(
+			['88c', '100c', '$7', '$2000'],
+			[
+				wiki('Fijian dollar', [
+					'2,000 Dollars – Millennium',
+					'2017 7 Dollars – Victory of the Fijian rugby sevens team',
+					'2022 88 Cents - Chinese God of Wealth',
+					'2023 100 Cents - Lunar New Year and the Year of the Dragon'
+				])
+			]
+		)
+	},
+	KHR: {
+		banknotes: commemorative(
+			['15,000៛', '30,000៛', '200,000៛'],
+			[
+				wiki(
+					'Cambodian riel',
+					'Commemorative issue; 2012-2024: 1,000 riels, 2,000 riels, 15,000 riels, 30,000 riels, 200,000 riels'
+				)
+			]
+		)
+	},
+	KRW: {
+		banknotes: commemorative(
+			['₩2,000'],
+			[
+				doc(
+					'bok-commemorative',
+					'The Olympic Winter Games PyeongChang 2018 Commemorative Banknote(2,000-won note)'
+				)
+			]
+		)
+	},
+	// Made to be spent, so the bank's pages count them both among commemoratives and in circulation.
+	LKR: {
+		banknotes: commemorative(
+			['2000 rupees'],
+			[
+				doc('lakdiva-2000r', [
+					'50 Million Notes or 100 Billion Rupees',
+					'These notes will come into circulation only gradually as replacement to damaged notes'
+				])
+			],
+			'Commemorative, but issued for circulation'
+		),
+		coins: commemorative(
+			['20 rupees'],
+			[
+				doc('sundaytimes-lk-rs20', [
+					'issued into circulation a new Rs.20 commemorative coin to mark the 70th Anniversary of the CB',
+					'Five million coins have been minted'
+				])
+			],
+			'Commemorative, but issued for circulation'
+		)
+	},
+	MYR: {
+		banknotes: commemorative(
+			['RM60', 'RM600'],
+			[
+				wiki(
+					'Malaysian ringgit',
+					'The banknotes were in the denominations of 60 ringgit and 600 ringgit.'
+				)
+			]
+		)
+	},
+	NAD: {
+		banknotes: commemorative(
+			['N$30', 'N$60'],
+			[
+				doc(
+					'bon-n30',
+					'The once-off print commemorative banknote is the first of its kind to be issued by the Bank of Namibia'
+				),
+				wiki('Namibian dollar', 'N$60 (commemorative)')
+			]
+		)
+	},
+	XCD: {
+		banknotes: commemorative(
+			['EC$2'],
+			[
+				wiki(
+					'Eastern Caribbean dollar',
+					'In 2023, a 2 dollar commemorative note was issued to celebrate the 40th anniversary of Eastern Caribbean Central Bank'
+				)
+			]
+		)
+	}
 };
 
 export const COINS_AND_NOTES: Partial<
@@ -211,6 +319,27 @@ export const COINS_AND_NOTES: Partial<
 			])
 		)
 	},
+	// The bank contradicts itself on 1 and 10 kobo: its legal tender page has them among five coins.
+	NGN: {
+		coins: list(
+			[
+				inUse('50 kobo', '₦1', '₦2'),
+				{
+					use: 'past',
+					note: 'Withdrawn in 2007, though the central bank’s list of legal tender still has them',
+					items: ['1 kobo', '10 kobo']
+				}
+			],
+			doc(
+				'cbn-legal-tender',
+				'The currency structure comprises of five coin denominations (1k, 10k, 50k, ₦1, and ₦2)'
+			),
+			doc('cbn-1991-issue', [
+				'Ten Kobo Material: Nickel Withdrawn: 2007',
+				'One Kobo Material: Copper Withdrawn: 2007'
+			])
+		)
+	},
 	SCR: {
 		banknotes: list(
 			[inUse('R25', 'R50', 'R100', 'R500'), { use: 'past', items: ['R10'] }],
@@ -321,9 +450,18 @@ export const COINS_AND_NOTES: Partial<
 	}
 };
 
+type Lists = Partial<
+	Record<CurrencyId, Partial<Record<'banknotes' | 'coins', { cites: Citation[] }>>>
+>;
+const citesOf = (name: string, all: Lists) =>
+	Object.entries(all).flatMap(([id, lists]) =>
+		Object.entries(lists!).flatMap(([of, list]) =>
+			list!.cites.map((cite) => ({ label: `${name}.${id} ${of}`, cite }))
+		)
+	);
+
 /** For the citation check. */
-export const COINS_AND_NOTES_CITES = Object.entries(COINS_AND_NOTES).flatMap(([id, lists]) =>
-	Object.entries(lists!).flatMap(([of, list]) =>
-		list!.cites.map((cite) => ({ label: `COINS_AND_NOTES.${id} ${of}`, cite }))
-	)
-);
+export const COINS_AND_NOTES_CITES = [
+	...citesOf('COINS_AND_NOTES', COINS_AND_NOTES),
+	...citesOf('COMMEMORATIVES', COMMEMORATIVES)
+];

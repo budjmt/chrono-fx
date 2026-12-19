@@ -127,7 +127,11 @@
 	/** Which of its lists of coins and notes are the infobox's: "Coins", beside notes read elsewhere. */
 	const denominationsFromInfobox = $derived(
 		(['banknotes', 'coins'] as const)
-			.filter((k) => denominations?.[k]?.length && !denominations.sources?.some((s) => s.of === k))
+			.filter(
+				(k) =>
+					denominations?.[k]?.length &&
+					!denominations.sources?.some((s) => s.of === k && !s.commemorative)
+			)
 			.map((k) => (k === 'coins' ? 'coins' : 'Banknotes'))
 			.join(' and ')
 			.replace(/^c/, 'C')
@@ -148,8 +152,12 @@
 			timeZone: 'UTC'
 		});
 	/** A group's heading: none for those in common use. */
-	const groupLabel = (g: DenominationGroup) =>
-		g.note ?? (g.use === 'rare' ? 'Rarely used' : g.use === 'past' ? 'Withdrawn' : undefined);
+	const GROUP_LABELS: Partial<Record<DenominationGroup['use'], string>> = {
+		rare: 'Rarely used',
+		past: 'Withdrawn',
+		commemorative: 'Commemorative'
+	};
+	const groupLabel = (g: DenominationGroup) => g.note ?? GROUP_LABELS[g.use];
 	const articleUrl = (title: string) =>
 		`https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
 	const wikiUrl = $derived(
@@ -554,7 +562,7 @@
 			{/if}
 			{#each denominations.sources ?? [] as s, i (i)}
 				<p>
-					{s.of === 'coins' ? 'Coins' : 'Banknotes'}:
+					{s.commemorative ? `Commemorative ${s.of}` : s.of === 'coins' ? 'Coins' : 'Banknotes'}:
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={s.url} target="_blank" rel="noopener noreferrer">{s.citation}</a>, read {dayOf(
 						s.read

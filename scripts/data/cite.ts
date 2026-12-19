@@ -75,6 +75,30 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.bon.com.na/Currency/Namibian-notes.aspx',
 		html: true
 	},
+	'cbn-legal-tender': {
+		citation: 'Central Bank of Nigeria, Legal Tender',
+		url: 'https://www.cbn.gov.ng/currency/legaltender.html',
+		text: 'https://www.cbn.gov.ng/currency/legaltender.html',
+		html: true
+	},
+	'cbn-1991-issue': {
+		citation: 'Central Bank of Nigeria, 1991 Currency Issue',
+		url: 'https://www.cbn.gov.ng/currency/Oldnotes/1991.html',
+		text: 'https://www.cbn.gov.ng/currency/Oldnotes/1991.html',
+		html: true
+	},
+	'lakdiva-2000r': {
+		citation: 'Lakdiva, Sri Lanka 2025: Rs 2000, 75th anniversary of the Central Bank',
+		url: 'https://www.notes.lakdiva.org.lk/commemorative/2025_cbsl75_2000r.html',
+		text: 'https://www.notes.lakdiva.org.lk/commemorative/2025_cbsl75_2000r.html',
+		html: true
+	},
+	'sundaytimes-lk-rs20': {
+		citation: 'The Sunday Times (Sri Lanka), “New Rs. 20 coin to replace Rs.20 note”, 7 March 2021',
+		url: 'https://www.sundaytimes.lk/210307/business-times/new-rs-20-coin-to-replace-rs-20-note-434302.html',
+		text: 'https://www.sundaytimes.lk/210307/business-times/new-rs-20-coin-to-replace-rs-20-note-434302.html',
+		html: true
+	},
 	'bon-n30': {
 		citation: 'Bank of Namibia, N$30 note',
 		url: 'https://www.bon.com.na/Currency/Namibian-notes/30-Dollar-Note.aspx',

@@ -643,10 +643,10 @@ export interface CurrencySubunit {
  */
 export interface DenominationGroup {
 	/**
-	 * In common use, rarely used, withdrawn (no longer issued, or demonetised), or current: in use,
-	 * where the source doesn't say how commonly.
+	 * In common use, rarely used, withdrawn (no longer issued, or demonetised), current: in use,
+	 * where the source doesn't say how commonly; or commemorative, whether collected or spent.
 	 */
-	use: 'common' | 'rare' | 'past' | 'current';
+	use: 'common' | 'rare' | 'past' | 'current' | 'commemorative';
 	/** How the article puts it, when more than `use`: "Discontinued, but still legal tender". */
 	note?: string;
 	/** As written: "$1", "25¢ (quarter)", "1,000 som". */
@@ -662,9 +662,15 @@ export interface CurrencyDenominations {
 	coinArticle?: string;
 	/**
 	 * Where a list comes from when not from the infobox, with the day it was read
-	 * (scripts/data/sources/coins-and-notes.ts).
+	 * (scripts/data/sources/coins-and-notes.ts). `commemorative`: of its commemoratives only.
 	 */
-	sources?: { of: 'banknotes' | 'coins'; citation: string; url: string; read: string }[];
+	sources?: {
+		of: 'banknotes' | 'coins';
+		citation: string;
+		url: string;
+		read: string;
+		commemorative?: true;
+	}[];
 }
 
 /** Longer context for the detail view (scripts/data/build-details.ts). */

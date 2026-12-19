@@ -173,6 +173,15 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(notes).toContainText('Rarely used: £1, £100');
 	});
 
+	test('commemorative notes have a heading of their own (R-127)', async ({ page }) => {
+		await ready(page, '/?from=HKD&to=USD&amount=100');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox').fill('HKD');
+		await dialog.getByRole('button', { name: 'Details of Hong Kong Dollar', exact: true }).click();
+		await expect(dialog.locator('.denominations').first()).toContainText('Commemorative: HK$150');
+	});
+
 	test('a sub-unit period lists each of its sources (R-074)', async ({ page }) => {
 		await ready(page, '/?from=X-SER&fromYear=1800&to=USD&amount=1');
 		await page.getByRole('button', { name: 'Browse currencies' }).click();

@@ -116,14 +116,19 @@ No item was removed from any of them.
 
 Quotes and addresses for the curated lists are in the code. Where the issuer could not be read, the list rests on Wikipedia, as the app's other lists do.
 
-## Left for the user
+## Settled by the user, 2026-12-19
 
-1. **Commemoratives in the older lists.** This task's lists leave them out. Ten older ones still show them, marked: BND, DDM, HKD, IDR, KHR, KYD, MXN,
-   MYR, SGD and VND. Recommended: leave them out there too. FJD's 88c, 100c, $7 and $2000 notes look commemorative as well, but the infobox doesn't say so.
-2. **NGN coins.** The Central Bank of Nigeria's [legal tender page](https://www.cbn.gov.ng/currency/legaltender.html) says "five coin denominations (1k, 10k, 50k, ₦1,
-   and ₦2)". Wikipedia says that the bank withdrew the ½ to 25 kobo coins on 28 February 2007. The app keeps the infobox's 50 kobo, ₦1 and ₦2. Recommended: keep them.
-3. **LKR.** The Central Bank of Sri Lanka's [FAQ](https://www.cbsl.gov.lk/en/faq/currency) (archived 16 April 2026) counts the Rs 20 coin and Rs 2,000 note as in circulation, with coins down to 1 cent.
-   Its page of current notes has no Rs 2,000, and it calls the Rs 20 "a circulation standard commemorative coin". The app keeps the infobox's list. Recommended: keep it.
+1. **Commemoratives have a heading of their own** in every list, old and new, so none is left out. The builder moves there those an infobox marks
+   "(commemorative)". `COMMEMORATIVES` in `scripts/data/sources/coins-and-notes.ts` names, with a source, those it doesn't mark or that a curated list lacks:
+   FJD, KHR, KRW, LKR, MYR, NAD and XCD.
+2. **NGN's 1 and 10 kobo are listed, with a note.** The Central Bank of Nigeria contradicts itself. Its
+   [legal tender page](https://www.cbn.gov.ng/currency/legaltender.html) says "five coin denominations (1k, 10k, 50k , ₦1 , and ₦2 )"; its
+   [page on the 1991 issue](https://www.cbn.gov.ng/currency/Oldnotes/1991.html) has both as "Withdrawn : 2007". A Commons photograph of the 10 kobo of 1973 and 1991
+   is in the gallery. No freely licensed picture of the 1 kobo was found; the search of Commons was cut short by its rate limit.
+3. **LKR's Rs 20 coin and Rs 2,000 note are commemoratives made to be spent**, which explains why the bank's pages seemed to disagree. The coin marks the bank's
+   70th anniversary: "issued into circulation", "Five million coins have been minted" (The Sunday Times, 7 March 2021). The note marks its 75th, in August 2025: "50
+   Million Notes", which "will come into circulation only gradually as replacement to damaged notes" (Lakdiva). They are headed "Commemorative, but issued for
+   circulation". The bank's own press release on the note refused the request (HTTP 403).
 
 ## A sample of the older lists against their issuers
 

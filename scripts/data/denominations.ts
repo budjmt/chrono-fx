@@ -11,7 +11,12 @@ import type {
 	Details
 } from '../../src/lib/domain/types.js';
 import { INFOBOX_IS_ABOUT } from './subunits.js';
-import { COINS_AND_NOTES, COMMEMORATIVES, type CuratedList } from './sources/coins-and-notes.js';
+import {
+	COINS_AND_NOTES,
+	COMMEMORATIVES,
+	type CommemorativeList,
+	type CuratedList
+} from './sources/coins-and-notes.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
 /** No longer issued or no longer legal tender. */
@@ -294,24 +299,40 @@ export function infoboxDenominations(
 	};
 }
 
-/** Lists less the items in `out`, and any group that leaves empty. */
-export function without(
+/** "$70 (commemorative)", "HK$150 (Commemorative note)". */
+const COMMEMORATIVE = /\s*\(commemorative(?: note| coin)?\)$/i;
+
+/**
+ * Commemoratives in a group of their own, last: those a list marks, and those `named` for the
+ * currency, taken out of the group they were in if it has them.
+ */
+export function withCommemoratives(
 	d: CurrencyDenominations | undefined,
-	out: string[] | undefined
+	named: Partial<Record<'banknotes' | 'coins', CommemorativeList>> | undefined
 ): CurrencyDenominations | undefined {
-	if (!d || !out) return d;
-	const less = (groups?: DenominationGroup[]) =>
-		groups
-			?.map((g) => ({ ...g, items: g.items.filter((i) => !out.includes(i)) }))
+	if (!d) return d;
+	const out: CurrencyDenominations = { ...d };
+	const sources = [...(d.sources ?? [])];
+	for (const of of ['banknotes', 'coins'] as const) {
+		const extra = named?.[of];
+		const groups = d[of] ?? [];
+		const marked = groups.flatMap((g) => g.items.filter((i) => COMMEMORATIVE.test(i)));
+		const items = [
+			...new Set([...(extra?.items ?? []), ...marked.map((i) => i.replace(COMMEMORATIVE, ''))])
+		];
+		if (!items.length) continue;
+		const others = groups
+			.map((g) => ({
+				...g,
+				items: g.items.filter((i) => !marked.includes(i) && !extra?.items.includes(i))
+			}))
 			.filter((g) => g.items.length);
-	const { banknotes, coins, ...rest } = d;
-	const notes = less(banknotes);
-	const pieces = less(coins);
-	return {
-		...(notes?.length ? { banknotes: notes } : {}),
-		...(pieces?.length ? { coins: pieces } : {}),
-		...rest
-	};
+		const note = extra?.note ? { note: extra.note } : {};
+		out[of] = [...others, { use: 'commemorative', ...note, items }];
+		for (const { citation, url } of extra?.cites ?? [])
+			sources.push({ of, citation, url, read: extra!.read, commemorative: true });
+	}
+	return sources.length ? { ...out, sources } : out;
 }
 
 /** The infobox's lists, with those read from another source in place of its own. */
@@ -371,7 +392,7 @@ export function denominationsByCurrency(
 		const about = INFOBOX_IS_ABOUT.has(c.id) || (inUse && !!c.iso && box?.iso_code === c.iso);
 		const own = !!c.wiki && (readers.get(c.wiki)!.length === 1 || about);
 		const read = own ? infoboxDenominations(box, inUse) : undefined;
-		const found = withCurated(without(read, COMMEMORATIVES[c.id]), curated);
+		const found = withCommemoratives(withCurated(read, curated), COMMEMORATIVES[c.id]);
 		if (!found) continue;
 		// A section of the article the page already links says nothing more.
 		if (found.banknoteArticle === c.wiki) delete found.banknoteArticle;

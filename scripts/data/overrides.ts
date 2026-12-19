@@ -6361,6 +6361,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Early 20 Naira Note used in Nigeria.jpg',
 			shape: 'note',
 			alt: '20 naira note of the Central Bank of Nigeria: Murtala Mohammed'
+		},
+		{
+			file: 'Nigerian Kobo coins (20930).jpg',
+			shape: 'object',
+			alt: 'Coins of Nigeria, both sides: 2 naira of 2006, and 10 kobo of 1973 and 1991'
 		}
 	],
 	PKR: [

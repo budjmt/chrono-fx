@@ -5,10 +5,10 @@ import {
 	denominationsByCurrency,
 	infoboxDenominations,
 	singular,
-	withCurated,
-	without
+	withCommemoratives,
+	withCurated
 } from './denominations.js';
-import { COINS_AND_NOTES } from './sources/coins-and-notes.js';
+import { COINS_AND_NOTES, COMMEMORATIVES } from './sources/coins-and-notes.js';
 
 describe('denominationGroups', () => {
 	it('reads links, footnotes and a withdrawn line of its own', () => {
@@ -224,19 +224,53 @@ describe('withCurated', () => {
 	});
 });
 
-describe('without', () => {
-	it('drops the pieces named, and a group with none left', () => {
+describe('withCommemoratives', () => {
+	const cite = { citation: 'Bank', url: 'https://bank.example', quote: 'q' };
+
+	it('gives those a list marks a group of their own, and drops a group left empty', () => {
 		expect(
-			without(
+			withCommemoratives(
 				{
 					banknotes: [
-						{ use: 'common', items: ['QR 1'] },
-						{ use: 'rare', items: ['QR 22 (commemorative)'] }
+						{ use: 'common', items: ['$20'] },
+						{ use: 'rare', items: ['$20 (Commemorative)', '$150 (Commemorative note)'] }
 					]
 				},
-				['QR 22 (commemorative)']
+				undefined
 			)
-		).toEqual({ banknotes: [{ use: 'common', items: ['QR 1'] }] });
+		).toEqual({
+			banknotes: [
+				{ use: 'common', items: ['$20'] },
+				{ use: 'commemorative', items: ['$20', '$150'] }
+			]
+		});
+	});
+
+	it('moves or adds those named, with their note and source', () => {
+		const named = {
+			items: ['20 rupees'],
+			note: 'Issued for circulation',
+			cites: [cite],
+			read: 'd'
+		};
+		const group = { use: 'commemorative', note: 'Issued for circulation', items: ['20 rupees'] };
+		const sources = [
+			{ of: 'coins', citation: 'Bank', url: cite.url, read: 'd', commemorative: true }
+		];
+		expect(
+			withCommemoratives(
+				{ coins: [{ use: 'current', items: ['10 rupees', '20 rupees'] }] },
+				{ coins: named }
+			)
+		).toEqual({ coins: [{ use: 'current', items: ['10 rupees'] }, group], sources });
+		expect(
+			withCommemoratives({ coins: [{ use: 'current', items: ['1 rupee'] }] }, { coins: named })
+		).toEqual({ coins: [{ use: 'current', items: ['1 rupee'] }, group], sources });
+	});
+
+	it('leaves a list with none as it is', () => {
+		const d = { coins: [{ use: 'common' as const, items: ['5c'] }] };
+		expect(withCommemoratives(d, undefined)).toEqual(d);
 	});
 });
 
@@ -244,5 +278,6 @@ describe('COINS_AND_NOTES', () => {
 	it('leaves out the notes withdrawn in Sudan and Korea’s Olympic note', () => {
 		expect(COINS_AND_NOTES.SDG!.banknotes!.groups[0]!.items).not.toContain('LS 50');
 		expect(COINS_AND_NOTES.KRW!.banknotes!.groups[0]!.items).not.toContain('₩2,000');
+		expect(COMMEMORATIVES.KRW!.banknotes!.items).toEqual(['₩2,000']);
 	});
 });
