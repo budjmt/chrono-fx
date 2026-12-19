@@ -4949,12 +4949,13 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
 - **Deliverables:** `also` entries (it takes a list). If the documents disagree, the most usual form becomes the sign, and `note`
   names the other.
 - **Acceptance:** S1, S4, S5; the page image checked, not only the text layer.
-- **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK, X-LTS and X-CSO. Two for:
+- **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK, X-LTS, X-CSO, X-CSR, X-DET, X-DES, BOL, X-RSN and X-RUE, and three for
+  X-LVT and X-FIR, which still lack an official one. Two for:
   - X-SOR, whose official port charges head the column "R. b." but write "Rp. 0,25" in a sentence;
-  - X-CSR, X-PLD, X-PLO and X-YUF, which have an official source, and need another private one;
-  - X-DET, BOL and X-EER, which need an official one.
-- **Found, page images not yet checked:** X-LVT `Ls`, bank notices in the Riga address books of 1925 (`1925RGasAdresuGrMata19251925`)
-  and 1928 (`RigaAddressReferenceBook1928`), both private; X-FIR `mk`, `frhandlingaroch01finlgoog` image 21 and
-  `finsktidskrift00grangoog` image 138; X-DES `fl.`, Münchener Tagblatt 1847 (`bub_gb_QNhFAAAAcAAJ`) and Wochenblatt der
-  Stadt Nördlingen 1847 (`bub_gb_sO5EAAAAcAAJ`, a fine); X-SUL, whose Novyi Mir of 1949 writes "Цена 4 р.", not `руб.`.
-- **Not counted:** Stern's _Die Arbitrage_ (Leipzig, 1911) for X-AHK and the Gazeta Lwowska of 1831 for X-PLO, printed abroad.
+  - X-PLD, X-PLO, X-YUF, X-GTP and X-NIR, which have an official source, and need another private one;
+  - X-PYP and X-UYN, both sources official;
+  - X-EER, which needs an official one.
+- **Leads:** X-SUL, whose Novyi Mir of 1949 writes "Цена 4 р.", not `руб.`; X-YUA, written "din." in `graficki_almanah_1926-jakov_keimel`
+  and `da_se_zna_1938-micun_m_pavicevic`, not `Din`. Neither page image has been checked.
+- **Not counted:** Stern's _Die Arbitrage_ (Leipzig, 1911) for X-AHK and the Gazeta Lwowska of 1831 for X-PLO, printed abroad;
+  Paraguay's Revista mensual of 1896, whose trade figures are in gold pesos.

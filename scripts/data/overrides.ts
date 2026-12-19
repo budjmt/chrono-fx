@@ -12053,7 +12053,19 @@ export const CITED_SYMBOLS: Record<
 			'Latvijas Lauksaimnieks, no. 21, 1 November 1933, p. 1 (masthead)',
 			'https://archive.org/details/latvijas-lauksaimnieks_1933-11-01_27_21/page/n2',
 			'par pusgadu (12 burtn.) Ls 4,50, par gadu (24 burtn.) Ls 9.—'
-		)
+		),
+		also: [
+			read(
+				'Riga Address Book 1925, theatre prices; image 119',
+				'https://archive.org/details/1925RGasAdresuGrMata19251925/page/n119',
+				'Vietu cenas no Ls 0.80 līdz Ls 5.—.'
+			),
+			read(
+				'Address Reference Book of the City of Riga for 1928, a bank’s notice; image 8',
+				'https://archive.org/details/RigaAddressReferenceBook1928/page/n8',
+				'kapitāls uz 1. janvari, 1928. g. Ls 520.070.24'
+			)
+		]
 	},
 	'X-LUR': {
 		symbol: 'fr.',
@@ -12227,6 +12239,11 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/anuarioestadsti14estagoog/page/n72',
 			'una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480'
 		),
+		also: read(
+			'Diario Oficial (Montevideo), 4 September 1920, front page',
+			'https://archive.org/details/DiarioOficialUruguay_19200904/page/n0',
+			'cincuenta mil pesos ($ 50.000.00)'
+		),
 		note: 'One stroke or two: the yearbook for 1886 (p. XLV, archive.org anuarioestadsti13estagoog) prints the $ with two strokes, like the cifrão, but the Diario Oficial of 1916, 1936 and 1956 has one, so the plain $ stands.'
 	},
 	'X-PLB': {
@@ -12251,6 +12268,11 @@ export const CITED_SYMBOLS: Record<
 			'Monografía de Managua (1964), advertisement of the Instituto Nacional de Seguridad Social',
 			'https://archive.org/details/monografiamanagua/page/n315',
 			'Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00.'
+		),
+		also: read(
+			'Silvio Campos Meléndez, Un pueblo y su conductor (1973), on a tax decree; image 93',
+			'https://archive.org/details/un-pueblo-y-su-conductor-1973/page/n93',
+			'sueldo no mayor de C$ 1,500.00'
 		)
 	},
 	// Read from a copy in the user's cache; the site's PDFs are not for automated download.
@@ -12349,11 +12371,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/per_kreuz-zeitung_neue-preuische-zeitung_1851-08-23_195/page/n0',
 			'fiel ein Gewinn von 200 Thlr. auf Nr. 38,914'
 		),
-		also: read(
-			'Neue Berliner Musikzeitung, 1862, its subscription price; image 10',
-			'https://archive.org/details/bub_gb_MeIsAAAAYAAJ/page/n10',
-			'Halbjährlich 3 Thlr.'
-		)
+		also: [
+			read(
+				'Neue Berliner Musikzeitung, 1862, its subscription price; image 10',
+				'https://archive.org/details/bub_gb_MeIsAAAAYAAJ/page/n10',
+				'Halbjährlich 3 Thlr.'
+			),
+			read(
+				'Gesetzsammlung für das Herzogthum Anhalt, 1870, tax rates; image 81',
+				'https://archive.org/details/bub_gb_cRtGAAAAcAAJ/page/n81',
+				'Beträge über 300 Thlr. bis zu 600 Thlr.'
+			)
+		]
 	},
 	'X-DES': {
 		symbol: 'fl.',
@@ -12361,7 +12390,19 @@ export const CITED_SYMBOLS: Record<
 			'Münchener Tages-Anzeiger, 1865, no. 58, p. 870, market prices',
 			'https://archive.org/details/bub_gb_xH9EAAAAcAAJ/page/n11',
 			'Kapaunen 1 fl. 42 kr.'
-		)
+		),
+		also: [
+			read(
+				'Königlich-Bayerisches Kreis-Amtsblatt von Niederbayern, 1860, a gift; image 17',
+				'https://archive.org/details/bub_gb_-P5EAAAAcAAJ/page/n17',
+				'geschenktes Kapital ad 2000 fl.'
+			),
+			read(
+				'Wochenblatt der Stadt Nördlingen, 1847, a fine; image 7',
+				'https://archive.org/details/bub_gb_sO5EAAAAcAAJ/page/n7',
+				'die verordnete Strafe von 1 fl. 30 kr. für jedes verkaufte Schaff Getreid'
+			)
+		]
 	},
 	'X-DKR': {
 		symbol: 'Rbd.',
@@ -12385,7 +12426,19 @@ export const CITED_SYMBOLS: Record<
 			'Доситеј Обрадовић, Басне (Belgrade, Српска књижевна задруга, 1895), the society’s list of its books',
 			'https://archive.org/details/basneobr02obrauoft/page/n5',
 			'свеска II. Цена 2 дин.'
-		)
+		),
+		also: [
+			read(
+				'Српска краљевска академија, Годишњак (Belgrade, State Printing House, 1906), its price; image 5',
+				'https://archive.org/details/godinjak00akadgoog/page/n5',
+				'Цена 1·50 дин.'
+			),
+			read(
+				'Дело (Belgrade), 1894, on Serbia’s exports; image 60',
+				'https://archive.org/details/delolistzanaukuk61beoguoft/page/n60',
+				'вредност нашег извоза попела се од 40,300.000 дин.'
+			)
+		]
 	},
 	'X-RUE': {
 		symbol: 'руб.',
@@ -12393,7 +12446,19 @@ export const CITED_SYMBOLS: Record<
 			'Приморский хозяин (Vladivostok), January–February 1916, advertisements',
 			'https://archive.org/details/2.003.1916.001.170/page/n137',
 			'въ Петроградѣ на годъ 12 руб.'
-		)
+		),
+		also: [
+			read(
+				'Законы о печати (1875), the press laws, postal charges; image 296',
+				'https://archive.org/details/zakonyopechati83/page/n296',
+				'взимать по 2 руб. въ годъ за каждый экземпляръ'
+			),
+			read(
+				'Иезбера, Всероссийский музей (1879), the rent of Cossack fisheries; image 62',
+				'https://archive.org/details/vserossijskijmuzejilisobraniepredmetov69/page/n62',
+				'отдаются на откупъ за 82,000 руб. въ годъ'
+			)
+		]
 	},
 	'X-SUB': {
 		symbol: 'руб.',
@@ -12410,11 +12475,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/el-diario-16065/page/n0',
 			'Edición de 12 páginas — Precio del ejemplar Bs. 5.—'
 		),
-		also: read(
-			'La Calle (La Paz), no. 279, 15 June 1937, a small advertisement; image 1',
-			'https://archive.org/details/la-calle-279/page/n1',
-			'Bs. 12,000 SE OFRECE EN anticresis'
-		)
+		also: [
+			read(
+				'La Calle (La Paz), no. 279, 15 June 1937, a small advertisement; image 1',
+				'https://archive.org/details/la-calle-279/page/n1',
+				'Bs. 12,000 SE OFRECE EN anticresis'
+			),
+			read(
+				'Bolivia, Ministerio de Gobierno, Memoria (La Paz, 1906), a payment ordered; image 12',
+				'https://archive.org/details/memoria02gobigoog/page/n12',
+				'ordene el pago de la suma de Bs. 466 adeudada por gastos de imprenta'
+			)
+		]
 	},
 	'X-NOR': {
 		symbol: 'Spd.',
@@ -12459,11 +12531,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/kam_letos_na_dovolenou-zeme_moravskoslezska/page/n30',
 			'denní pense včetně ubytování 100 Kčs, snídaně 18 Kčs, oběd 25 Kčs'
 		),
-		also: read(
-			'Práce výzkumných ústavů lesnických ČSR, 1953, vol. 2, the cost of a power saw; image 22',
-			'https://archive.org/details/prace-vyzkumneho-ustavu-lesniho-hospodarstvi-a-myslivosti_1953_2/page/n22',
-			'30 Kčs/směnu'
-		)
+		also: [
+			read(
+				'Práce výzkumných ústavů lesnických ČSR, 1953, vol. 2, the cost of a power saw; image 22',
+				'https://archive.org/details/prace-vyzkumneho-ustavu-lesniho-hospodarstvi-a-myslivosti_1953_2/page/n22',
+				'30 Kčs/směnu'
+			),
+			read(
+				'Naše řeč (Prague), vol. 34, 1949, nos. 7–8, its subscription price; image 1',
+				'https://archive.org/details/nase-rec_1949_34_7-8/page/n1',
+				'Předplatné Kčs 70,— ročně (10 čísel)'
+			)
+		]
 	},
 	'X-MMR': {
 		symbol: 'Rs.',
@@ -12503,6 +12582,11 @@ export const CITED_SYMBOLS: Record<
 			'Guillermo Rodríguez, Guatemala en 1919 (Guatemala, Tip. Sánchez & de Guise, 1920), p. 106',
 			'https://archive.org/details/guatemalaen191900rodrrich/page/n107',
 			'De los $ 30,000 recibidos paga a los indios $ 2,500'
+		),
+		also: read(
+			'Recopilación de las leyes de la República de Guatemala, vol. 17 (1908), the pay of a military band; image 21',
+			'https://archive.org/details/recopilacinde17unseguat/page/n21',
+			'Un Director … $100.00'
 		)
 	},
 	'X-SVO': {
@@ -12543,6 +12627,11 @@ export const CITED_SYMBOLS: Record<
 			'Recopilación de leyes y disposiciones fiscales de la República del Paraguay (Asunción, Tip. de La República, 1891), p. 299',
 			'https://archive.org/details/recopilaciondel00unkngoog/page/n307',
 			'Corresponde á la primera categoría, las que tengan una venta, sueldo, profesion, negocio ó industria, que pueda proporcionarle $ 100 al mes.'
+		),
+		also: read(
+			'Banco Agrícola del Paraguay, Memoria (Asunción, 1909), its loans; image 20',
+			'https://archive.org/details/memoria1909banc_0/page/n20',
+			'montan á $ 1.261.259:41 curso legal'
 		),
 		note: 'Printed with two strokes, like the cifrão.'
 	},
@@ -13726,7 +13815,19 @@ export const CITED_SYMBOLS: Record<
 			'K. Merikoski, Laskuharjoituksia kansakoulun jatko-opetusta varten (Valistus, 1944), p. 42',
 			'https://archive.org/details/laskuharjoituksia/page/n45',
 			'Kuinka paljon korkoa tuottaa 300 mk 1 vuodessa 7 %:n mukaan?'
-		)
+		),
+		also: [
+			read(
+				'Förhandlingar och uppsatser (Svenska litteratursällskapet i Finland, Helsinki), a prize, January 1899; image 12',
+				'https://archive.org/details/frhandlingaroch02finlgoog/page/n12',
+				'pris af 2,000 mk för forskningsarbeten rörande svenska språket'
+			),
+			read(
+				'Terra, the journal of the Geographical Society of Finland (Helsinki, 1913), rails for the Karelian railway; image 116',
+				'https://archive.org/details/terrasuomenmaan03helsgoog/page/n116',
+				'skenor till ett pris af 1 490 000 mk'
+			)
+		]
 	},
 	ZMK: {
 		symbol: 'K',
