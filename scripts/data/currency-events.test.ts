@@ -236,16 +236,35 @@ describe('currency events (R-100)', () => {
 		});
 		// Occupation pegs: units of the currency to the Reichsmark.
 		for (const [code, date, rate] of [
-			['X-CZB', '1939', 10],
+			['X-CZB', '1939-03-22', 10],
 			['X-SKS', '1940-10-01', 11.62],
 			['X-PLG', '1940', 2],
 			['X-RSO', '1941', 20],
-			['X-HRN', '1941', 20],
+			['X-HRN', '1941-07-07', 20],
 			['X-UAO', '1942', 10]
 		] as const)
 			expect(find(code, date), code).toMatchObject({ rate, against: 'X-DER', tier: 'B' });
 		expect(find('X-PLD', '1935-05-02')).toMatchObject({ rate: 1, against: 'X-PLL' });
 		expect(find('X-PLB', '1947-09-01')).toMatchObject({ rate: 400, against: 'USD', tier: 'A' });
+		// The National Bank of Yugoslavia's official rate, by the day of its first list.
+		for (const [code, date, rate, against] of [
+			['YUN', '1992-01-26', 65, 'DEM'],
+			['YUN', '1992-02-04', 84.2, 'DEM'],
+			['YUN', '1992-04-14', 200, 'DEM'],
+			['YUR', '1992-11-17', 750, 'USD'],
+			['YUR', '1993-04-11', 29716, 'DEM'],
+			['YUM', '1995-11-26', 3.3, 'DEM'],
+			['YUM', '1998-04-02', 6, 'DEM']
+		] as const)
+			expect(find(code, date), `${code} ${date}`).toMatchObject({
+				kind: 'devaluation',
+				rate,
+				against,
+				tier: 'B',
+				source: 'nby-lists'
+			});
+		expect(find('YUM', '1994-01-24')).toMatchObject({ kind: 'peg', rate: 1, against: 'DEM' });
+		expect(find('X-ITR', '1865')).toMatchObject({ kind: 'inconvertible', tier: 'B' });
 		expect(find('YUR', '1992-07-01')).toMatchObject({
 			kind: 'devaluation',
 			rate: 130.91,

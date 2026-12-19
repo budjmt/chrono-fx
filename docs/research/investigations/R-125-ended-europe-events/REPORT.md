@@ -5,8 +5,8 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 66 events in 45 of the 76 currencies: 37 pegs, 14 devaluations, 8 suspensions of payment in coin, 5 floats, a revaluation and a
-change of standard. Of these, 16 are tier A and 50 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 75 events: 69 in 45 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 38 pegs, 21 devaluations, 9 suspensions of payment in coin, 5 floats, a revaluation and a
+change of standard. Of these, 16 are tier A and 59 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
 The other 31 have none. The reasons are below: for 14 the source or the lineage shows there is nothing to mark, and for 17 I found nothing, which
@@ -59,7 +59,7 @@ Nothing found:
 
 | Code | What was looked at |
 | ---- | ------------------ |
-| X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great step, for X-YUO on 10 November 1993, is dated below but has no text to quote |
+| X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great jump, for X-YUO on 10 November 1993, has no text to quote |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor |
 | X-PLM | Wikipedia. It began equal to the German mark and lost its value in inflation; no dated act found. The złoty's rate of 1924 is the lineage's |
 | X-DEA, X-XFL, X-XTF, X-XVL, X-ITN, X-MTS | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800 |
@@ -80,31 +80,48 @@ Nothing found:
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
 | Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
 | Mises, in _Encyclopædia Britannica_, 12th ed. (1922) | Austria-Hungary, 1914 | Short quotes |
+| Kursna Lista; Kunalipa.com; Sudskivestak.rs (2016, read in the Web Archive, as the site gave an error) | Yugoslavia, 1992–98 | CC BY 4.0 for the first; short quotes |
+| Matić (2023); Bronnert, Geldscheine-Online | The days of the kuna's and the Protectorate koruna's pegs | Short quotes |
+| De Matteo (2004), _Storia economica_ | The Papal States, 1865 | Short quotes |
 | Chigi, _Diario_, vol. 2, p. 26, in Italian Wikisource | The Papal States, 1848 | Public domain |
 | Deutsche Bundesbank, _Metadata on the exchange rate statistics_ | Latvia, Moldova, at B as in R-117 | As recorded for R-100 |
 | Federal Reserve, _Review of Foreign Developments_ no. 37 (1946) | Poland 1946, the rouble of 1937 | US government work |
 | Wikipedia, English and Lithuanian; The Moscow Times (2013); Presidential Library, Russia | Where nothing better was found | CC BY-SA; short quotes |
 
-Not reached: the IMF's working paper 17/274, on the Banca Romana, and a Mises Institute article on Yugoslavia both refused the request (403).
+Not reached: the IMF's working paper 17/274, on the Banca Romana, and a Mises Institute article on Yugoslavia both refused the request (403). So did UPI's reports of April 1992 and June and July 1993.
 The BIS's reports for 1932 and 1952 are not at the address the others follow (404).
 
-## Yugoslavia's official rates, 1992–93
+## Yugoslavia's official rates, 1992–98
 
-Kursna Lista republishes the National Bank's daily lists (`kursna-yu`, CC BY 4.0). The page's text gives the rates on each side of a
-redenomination, so YUR's devaluation of 1 July 1992 has a quote and is in the app. The other steps are only in the series behind its chart, which
-the citation check can't see. They are in [data/yugoslav-official-steps.csv](data/yugoslav-official-steps.csv), read 2026-12-19, and not in the app: an event needs a
-checked quote, and to accept a chart's series instead is the user's decision. The dates are the first list at each rate.
+Kursna Lista republishes the National Bank's daily lists (`kursna-yu`, CC BY 4.0). The steps of 1992 and 1993 are in the series behind its chart,
+not in its text, so each has a second source that states the rate: a court expert's table of devaluations (Sudskivestak.rs) or Kunalipa's table.
+[data/yugoslav-official-steps.csv](data/yugoslav-official-steps.csv) has the steps and what was done with each.
 
-The converter uses the black market's rate for 1991–94, so these official rates belong only on the timeline. The same series has the rate of 13
-dinars from 21 April 1991, where the app's event says 19 April.
+- **Dates** are those of the bank's first list at the new rate. The two tables differ by up to four days either way. Sudskivestak.rs has 13 April and 13
+  November 1992 and 10 April 1993; Kunalipa has 14 April, 17 November and 13 April.
+- **Left out:** 11 March 1992, a move of 1% against the mark; and the jumps from June 1993 on, when the rate was lowered almost daily. R-100 leaves
+  out the small moves of a crawl, and these jumps have no text.
+- **YUM** gains its peg of 1994 and the devaluations of 1995 and 1998, which Kursna Lista's text states. Sudskivestak.rs dates them a day or two
+  earlier, and Kunalipa ends the rate of 3.3 on 14 February 1998.
+- **YUN, 1991:** the app has 19 April, from the IMF. Sudskivestak.rs has 20 April and the bank's lists have 21 April. Left as it is, as the IMF is tier A.
+
+The converter uses the black market's rate for 1991–94, so these official rates belong only on the timeline.
+
+## The Banca Romana after 1848
+
+No day of resumption was found, and there may be none. De Matteo (2004, p. 379) says forced currency was confirmed in August 1849, and that the Banca
+dello Stato Pontificio was then set up in April 1850. De Cesare, _Roma e lo Stato del Papa_, ch. III (Italian Wikisource), says the bank's paper was
+"riconosciuta alla pari, e cambiata in parte con buoni del tesoro": accepted at par, and exchanged in part for treasury bonds. De Matteo (p. 380)
+also gives a period of forced currency in 1865, now an event.
 
 ## What would improve it
 
-- Days for the events dated by year, above all the pegs of 1939–42, from the _Reichsgesetzblatt_ and the occupation gazettes.
-- When the Banca Romana paid its notes in coin again after 1848.
-- A text that states the National Bank of Yugoslavia's rate changes of 1992–93 (see below), such as its bulletin or the official gazette.
+- Days for the pegs still dated by year: the Slovak koruna (1939), the Kraków złoty (1940), the Serbian dinar (June 1941) and the Ukrainian
+  karbovanets (1942). Searches on 2026-12-19 found no decree for these rates.
+- Albania, 1939: a US telegram of 22 April 1939 (_FRUS_ 1939, II, doc. 359) says the convention was signed "last night", the 21st. A search result quoted
+  a central bank chronology with 20 April; its page no longer has the file. Neither says when the rate took effect, so the event keeps the year.
 
 ## Checks
 
 Every quote was checked against its source (`pnpm data:citations`). The unit tests, `data:validate`, lint and `pnpm check` pass. The golden test
-is in `scripts/data/currency-events.test.ts`. The rebuild added these 66 events and changed no price, rate or link.
+is in `scripts/data/currency-events.test.ts`. The rebuild added these 75 events and changed no price, rate or link.

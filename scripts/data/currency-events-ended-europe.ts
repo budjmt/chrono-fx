@@ -1,6 +1,6 @@
 /**
- * Currency events of European currencies that ended in 1800 or later and had none, research task
- * R-125: pegs, devaluations, floats, payments in coin suspended and resumed.
+ * Currency events of European currencies that ended in 1800 or later and had none, with more for
+ * the Yugoslav dinars of 1990–2003, research task R-125: pegs, devaluations, floats, payments in coin suspended and resumed.
  *
  * The rules are those of R-100, R-116 and R-117 (docs/research/investigations/R-125-ended-europe-events
  * has the reason for each currency that still has none). Laws, central banks and the IMF are tier A;
@@ -299,15 +299,19 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-CZB',
-		'1939',
+		'1939-03-22',
 		'peg',
 		'B',
-		'In March, the koruna was fixed at 10 to the Reichsmark, instead of 11.62. Other currencies kept their old rates.',
+		'Fixed at 10 to the Reichsmark, instead of 11.62, by a decree of the day before. Other currencies kept their old rates.',
 		[
 			b(
 				'bis-ar-1941',
 				29,
 				'when the rate between the Czecho-Slovak crown and the Reichsmark was fixed at K. 10= RM 1 (instead of the previous quotation of K. 11.62= RM 1)'
+			),
+			d(
+				'geldscheine-slowakei',
+				'vom 21. März 1939 legte den Wert der Krone ab dem folgenden Tag auf zehn Reichspfennig fest'
 			)
 		],
 		{ rate: 10, against: 'X-DER' }
@@ -368,6 +372,14 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'si ordina il corso forzato dei Biglietti della Banca Romana per tre mesi'
 			)
 		]
+	),
+	ended(
+		'X-ITR',
+		'1865',
+		'inconvertible',
+		'B',
+		'The notes of the Banca dello Stato Pontificio had forced currency for a time.',
+		[b('de-matteo-2004', 380, 'Dopo un periodo di corso forzoso dei biglietti nel 1865')]
 	),
 	ended(
 		'X-ITS',
@@ -772,8 +784,57 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		],
 		{ rate: 50, against: 'USD' }
 	),
-	// The National Bank's official rate. Its later steps are in the page's chart but not in its text,
-	// so they have no quote to check (R-125's report lists them).
+	// The National Bank's official rate. The day is the first of its lists at the new rate; the lists
+	// are in the page's chart, so a second source gives the rate in its text (R-125's report).
+	ended(
+		'YUN',
+		'1992-01-26',
+		'devaluation',
+		'B',
+		'Devalued, from 13 to 65 dinars to the Deutsche Mark.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
+			),
+			d('sudskivestak-devalvacije', 'Devalvacije dinara', '26. januar 1992. 104,78 65,00')
+		],
+		{ rate: 65, against: 'DEM' }
+	),
+	ended(
+		'YUN',
+		'1992-02-04',
+		'devaluation',
+		'B',
+		'Devalued again, from 65 to 84.2 dinars to the Deutsche Mark.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
+			),
+			d('sudskivestak-devalvacije', 'Devalvacije dinara', '4. februar 1992. 104,14 84,20')
+		],
+		{ rate: 84.2, against: 'DEM' }
+	),
+	ended(
+		'YUN',
+		'1992-04-14',
+		'devaluation',
+		'B',
+		'Devalued, from 85 to 200 dinars to the Deutsche Mark.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
+			),
+			d(
+				'kunalipa-srj',
+				'od 14.4. do 31.6.1992. fiksni tečaj 1 DEM = 200 dinara',
+				'14.4.1992. 328,50 200,00'
+			)
+		],
+		{ rate: 200, against: 'DEM' }
+	),
 	ended(
 		'YUR',
 		'1992-07-01',
@@ -788,6 +849,86 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 			)
 		],
 		{ rate: 130.91, against: 'DEM' }
+	),
+	ended(
+		'YUR',
+		'1992-11-17',
+		'devaluation',
+		'B',
+		'Devalued, from 200 to 750 dinars to the US dollar.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
+			),
+			d(
+				'kunalipa-srj',
+				'od 1.7. do 14.11.1992. fiksni tečaj 1 USD = 200 dinara',
+				'17.11.1992. 750,00 475,37'
+			)
+		],
+		{ rate: 750, against: 'USD' }
+	),
+	ended(
+		'YUR',
+		'1993-04-11',
+		'devaluation',
+		'B',
+		'The fixed rate of 750 to the US dollar given up: devalued, from 464 to 29,716 dinars to the Deutsche Mark, and lowered almost daily from then on.',
+		[
+			d(
+				'kursna-yu',
+				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
+			),
+			d(
+				'kunalipa-srj',
+				'13.4.1993. devalvacija i prestanak fiksnog tečaja',
+				'13.4.1993. 48.480,00 29.716,00'
+			)
+		],
+		{ rate: 29716, against: 'DEM' }
+	),
+	ended(
+		'YUM',
+		'1994-01-24',
+		'peg',
+		'B',
+		'The new dinar was introduced at par with the Deutsche Mark, which ended the hyperinflation.',
+		[
+			d(
+				'kursna-yu',
+				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
+			)
+		],
+		{ rate: 1, against: 'DEM' }
+	),
+	ended(
+		'YUM',
+		'1995-11-26',
+		'devaluation',
+		'B',
+		'Devalued, from 1 to 3.3 dinars to the Deutsche Mark.',
+		[
+			d(
+				'kursna-yu',
+				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
+			)
+		],
+		{ rate: 3.3, against: 'DEM' }
+	),
+	ended(
+		'YUM',
+		'1998-04-02',
+		'devaluation',
+		'B',
+		'Devalued, from 3.3 to 6 dinars to the Deutsche Mark.',
+		[
+			d(
+				'kursna-yu',
+				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
+			)
+		],
+		{ rate: 6, against: 'DEM' }
 	),
 	ended(
 		'X-YUA',
@@ -858,10 +999,10 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-HRN',
-		'1941',
+		'1941-07-07',
 		'peg',
 		'B',
-		'Set in July in gold, at 20 to the Reichsmark, and at 100 kunas to 38 lire.',
+		'A decree set the kuna’s value in gold, which made 20 a Reichsmark.',
 		[
 			b(
 				'bis-ar-1942',
@@ -872,6 +1013,12 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'bis-ar-1942',
 				24,
 				'In July 1941 the gold contents of both the new Serbian dinar and the new kuna in Croatia were fixed'
+			),
+			b(
+				'matic-2023',
+				109,
+				'Zakonska odredba od 7. srpnja 1941.',
+				'1 kuna odgovara vrijednosti od 17,921 miligrama čistoga zlata'
 			)
 		],
 		{ rate: 20, against: 'X-DER' }

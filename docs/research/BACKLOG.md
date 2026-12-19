@@ -5044,9 +5044,9 @@ YUR.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
-**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 66 events for 45 of the 76
-currencies are in the app, in `scripts/data/currency-events-ended-europe.ts` (16 at A, 50 at B). The report gives the reason for each of the other 31:
-14 have nothing to mark, and for 17 nothing was found. Still open: a text to quote for Yugoslavia's other official rates of 1992–93, which the report dates, and days for the pegs of 1939–42.
+**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 75 events are in the app, for 45 of the 76
+currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (16 at A, 59 at B). The report gives the reason for each of the other 31:
+14 have nothing to mark, and for 17 nothing was found. Still open: days for five pegs of 1939–42.
 
 <a id="r-126"></a>
 

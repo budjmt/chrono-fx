@@ -795,6 +795,25 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.econlib.org/library/Mises/msEnc.html?chapter_num=1',
 		html: true
 	},
+	'sudskivestak-devalvacije': {
+		citation: 'Sudskivestak.rs (2016), “Denominacije i devalvacije dinara”',
+		url: 'https://web.archive.org/web/20220707170259/http://blog.sudskivestak.rs/denominacije-i-devalvacije-dinara/',
+		text: 'https://web.archive.org/web/20220707170259id_/http://blog.sudskivestak.rs/denominacije-i-devalvacije-dinara/',
+		html: true
+	},
+	'kunalipa-srj': {
+		citation: 'Kunalipa.com, “Povijesne tečajne liste: Dinar SR Jugoslavije 1991.–1997.”',
+		url: 'https://www.kunalipa.com/katalog/tecaj/srj-dinar-1991-1997.php',
+		text: 'https://www.kunalipa.com/katalog/tecaj/srj-dinar-1991-1997.php',
+		html: true
+	},
+	'geldscheine-slowakei': {
+		citation:
+			'Bronnert, U., “Die Slowakische Republik – ein Staat von Hitlers Gnaden”, Geldscheine-Online',
+		url: 'https://www.geldscheine-online.com/post/die-slowakische-republik-ein-staat-von-hitlers-gnaden',
+		text: 'https://www.geldscheine-online.com/post/die-slowakische-republik-ein-staat-von-hitlers-gnaden',
+		html: true
+	},
 	'chigi-diario-1848': {
 		citation:
 			'Chigi Albani, A., Diario del principe Agostino Chigi, vol. 2, p. 26 (1848), in Wikisource',
@@ -5615,6 +5634,19 @@ export const BOOKS = {
 		url: 'https://www.bis.org/publications/annual-report-1954.pdf',
 		file: '.cache/books/bis-ar-1954.pdf',
 		offset: 6
+	},
+	'matic-2023': {
+		citation: 'Matić, B. (2023), “Jedan neobjavljen otkov 1 kune iz 1941. godine”',
+		url: 'https://hrcak.srce.hr/file/463469',
+		file: '.cache/books/matic-2023-kuna.pdf',
+		offset: -107
+	},
+	'de-matteo-2004': {
+		citation:
+			'De Matteo, L. (2004), “Gli sviluppi del sistema creditizio”, Storia economica 7(2–3)',
+		url: 'https://www.storiaeconomica.it/pdf/2004.2-3.369.pdf',
+		file: '.cache/books/de-matteo-2004.pdf',
+		offset: -364
 	},
 	'dk-nationalbank-200-app': {
 		citation: 'Danmarks Nationalbank, Danmarks Nationalbank 1818–2018, web appendix (2018)',
