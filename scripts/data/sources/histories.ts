@@ -24,7 +24,8 @@ import {
 	mccullough1983,
 	mulhall1869,
 	shortt1925,
-	wolbers1861
+	wolbers1861,
+	surinaamscheAlmanak1827
 } from '../cite.js';
 
 interface Excerpt {
@@ -5431,7 +5432,13 @@ export const HISTORIES: History[] = [
 					'Deze massa van papieren geld was veel te groot voor de kolonie; als een eerste gevolg hiervan had zij het weinige goud en zilver geld, dat in circulatie was, doen verdwijnen'
 				)
 			),
-			nl(wolbers1861(625, 'in 1821 werd de verhouding als: 182 Surinaamsch tot 100 Holl. Courant'))
+			nl(
+				surinaamscheAlmanak1827(147, [
+					'Kours der Wissel-Agio, sedert 1816',
+					'den 1sten April 1820 100 pCt.',
+					'den 1sten September 1824 200 pCt.'
+				])
+			)
 		]
 	},
 	{

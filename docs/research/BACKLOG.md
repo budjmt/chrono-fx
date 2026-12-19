@@ -5143,7 +5143,7 @@ card-money guilder and the Republic of Texas's dollar. The silver pesos of Peru,
 
 **Integrated 2026-12-19 by Claude Code** (commit `R-129: …`), all seven, as the user decided: Nova Scotia's pound (`X-NSC`) and dollar (`X-NSD`), Prince Edward Island's pound (`X-PEC`), New France's livre
 (`X-CAL`, to 1840), Buenos Aires's paper peso (`X-ARC`), Suriname's card money (`X-SRC`, from 1761) and the Republic of Texas's dollar (`X-TXD`, joined to the US dollar in 1846). The pesos go on as [R-136](#r-136).
-The missing years were filled the same day, all but some of Suriname's ([handoff, "Review"](investigations/R-129-americas-oceania-currencies/HANDOFF.md)).
+The missing years were filled the same day, all but Suriname's 1803–06, 1808–10 and 1815 ([handoff, "Review"](investigations/R-129-americas-oceania-currencies/HANDOFF.md)).
 
 R-119 and R-120 covered Asia, Africa and Europe. A search of the catalogue's names and aliases on 2026-12-19 found
 none of these. Their details are leads, all unverified: New France's card money and livre; the Republic of Texas's

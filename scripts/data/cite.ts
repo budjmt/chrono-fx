@@ -6047,6 +6047,24 @@ export const graham1988 = (page: number, quote: string | string[]): Citation =>
 		archive('currencymedalsof0000grah'),
 		quote
 	);
+export const stipriaan1993 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`van Stipriaan, A. (1993). Surinaams contrast: roofbouw en overleven in een Caraïbische plantagekolonie, 1750–1863. Leiden: KITLV, p. ${page}`,
+		archive('oapen-20.500.12657-34669'),
+		quote
+	);
+export const eyma1802 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Eyma, W. H. (December 1802), letter, in Oudschans Dentz, F. (1941). Een blik op den toestand van Suriname in 1802. De West-Indische Gids, p. ${page}`,
+		archive('DLOC-DIG-NWIG-00025'),
+		quote
+	);
+export const surinaamscheAlmanak1827 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Surinaamsche Almanak voor het Jaar 1827 (1826). Paramaribo, p. ${page}`,
+		'https://www.dbnl.org/tekst/_sur001182701_01/_sur001182701_01_0016.php',
+		quote
+	);
 export const shortt1925 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Shortt, A. (1925). Documents relating to Canadian Currency, Exchange and Finance during the French Period, vol. 1. Ottawa, p. ${page}`,

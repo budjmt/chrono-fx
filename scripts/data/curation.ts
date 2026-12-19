@@ -28,6 +28,8 @@ import {
 	type Citation,
 	wiki,
 	wolbers1861,
+	stipriaan1993,
+	eyma1802,
 	agote1887,
 	lewellin1833,
 	macgregor1833,
@@ -1116,6 +1118,12 @@ type Peg = {
 	cite: Citation;
 };
 
+/** Guilders of Suriname's card money to 100 Dutch guilders, by year (van Stipriaan 1993, R-129). */
+const SURINAME_PER_100: Record<number, number> = {
+	...{ 1816: 158, 1817: 175, 1818: 173, 1819: 185, 1820: 200, 1821: 250, 1822: 260, 1823: 280 },
+	1825: 301
+};
+
 /** Paper pesos of Buenos Aires to the gold onza, mean for the year, as Agote prints it (R-129). */
 const PESOS_PER_ONZA: Record<number, number> = {
 	...{ 1827: 56.5, 1828: 50, 1829: 79 + 1 / 6, 1830: 118, 1831: 111.5, 1832: 111.875 },
@@ -1370,12 +1378,33 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-SRC',
+		to: 'NLG',
+		ratio: 1.2,
+		years: [1792, 1798],
+		tier: 'D',
+		note: 'Rough. 120 guilders of Suriname to 100 Dutch guilders, one figure given for all of 1750–99. The cards were falling by the end: before 1799 coin cost 30% more than they did.',
+		cite: stipriaan1993(441, ['Nf. 100 = Sf …', '1750-1799 120'])
+	},
+	{
+		id: 'X-SRC',
 		to: 'USD',
 		ratio: 2.75,
 		years: [1799, 1799],
 		tier: 'C',
 		note: 'The rate fixed when Britain took the colony under its protection: 55 stuivers, 2.75 guilders, to the Spanish dollar, to which the US dollar was equal. Coin had already been fetching 30% more than the cards.',
 		cite: wolbers1861(490, 'een piaster werd gesteld op 55 stuivers')
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio: 12 * 1.05,
+		years: [1800, 1802],
+		tier: 'C',
+		note: 'Bills on London cost 12 guilders to the pound sterling and 5% more, 12.6 in all, under the British protectorate of 1799–1802. From a letter by a councillor of the colony, written when it ended.',
+		cite: eyma1802(
+			382,
+			'De wisselkoers was aanstonds f 12— met 5 pc Agio en in Amsterdam circa f 10—10 zodat de Eygenaaren meer dan f 2— p. r £ stg verloren'
+		)
 	},
 	{
 		id: 'X-SRC',
@@ -1431,27 +1460,15 @@ export const FX_PEGS: Peg[] = [
 		note: 'A premium of 20% on Dutch money, 14 years before 1828.',
 		cite: lans1842(178, 'de agio, die in 14 jaren tijds van 20 % tot op 215 % gestegen was')
 	},
-	{
+	...Object.entries(SURINAME_PER_100).map(([y, n]): Peg => ({
 		id: 'X-SRC',
 		to: 'NLG',
-		ratio: 1.25,
-		years: [1816, 1816],
-		tier: 'C',
-		note: 'A premium of 25% on Dutch money when the colony went back to the Netherlands (1816).',
-		cite: wolbers1861(
-			625,
-			'de agio op het kaartengeld slechts 25 procent bedroeg, dus 1¼ Surinaamsch tot 1 Hollandsch Courant'
-		)
-	},
-	{
-		id: 'X-SRC',
-		to: 'NLG',
-		ratio: 1.82,
-		years: [1821, 1821],
-		tier: 'C',
-		note: '182 guilders of Suriname to 100 Dutch guilders.',
-		cite: wolbers1861(625, 'in 1821 werd de verhouding als: 182 Surinaamsch tot 100 Holl. Courant')
-	},
+		ratio: n / 100,
+		years: [Number(y), Number(y)],
+		tier: 'B',
+		note: `${n} guilders of Suriname to 100 Dutch guilders, for the year. A colonial almanac’s dated rates and a book of 1823 agree closely where they have the year.`,
+		cite: stipriaan1993(441, ['Nf. 100 = Sf …', `${y} ${n}`])
+	})),
 	{
 		id: 'X-SRC',
 		to: 'NLG',

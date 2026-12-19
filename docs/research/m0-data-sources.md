@@ -2553,11 +2553,12 @@ Added as the user decided; evidence in `docs/research/investigations/R-129-ameri
 - **Buenos Aires paper peso** (`X-ARC`, 1826–81): the exchange's yearly price of the gold onza, or of the gold peso, in paper pesos, from Agote's _Informe_ of 1887, pp. 378–380 (B), for every year but
   1867–75, when the bank changed notes at 25 (122.5 to the pound, B). His yearly means agree with his months within 2.5% but in 1826, 1841 and 1866, where the months' mean is used. 1876 and 1881 are
   derived from months. Clio Infra's 1879–81 is in gold pesos and is excluded.
-- **Suriname card money** (`X-SRC`, 1761–1826): 2.75 to the Spanish dollar to 1791 (D) and in 1799 (C). To the pound: 24 in 1807, 48 in 1811, 40 in 1812 (D), 25 in 1813.
-  To the Dutch guilder: 1.2 in 1814 (D), 1.25 in 1816, 1.82 in 1821, 3 in 1824 (B, a government tariff) and 3.1 in 1826. The other years have no value.
+- **Suriname card money** (`X-SRC`, 1761–1826): 2.75 to the Spanish dollar to 1791 (D) and in 1799 (C). To the pound: 12.6 in 1800–02 (Eyma's letter of 1802, C), 24 in 1807, 48 in 1811, 40 in 1812 (D), 25 in 1813.
+  To the Dutch guilder: 1.2 in 1792–98 and 1814 (D); by year from 1.58 in 1816 to 2.8 in 1823 and 3.01 in 1825 (van Stipriaan 1993, p. 441, B); 3 in 1824 (B, a government tariff) and 3.1 in 1826. In dollars these are C, as the Dutch guilder's own rate is. 1803–06,
+  1808–10 and 1815 have no value.
 - **Republic of Texas dollar** (`X-TXD`, 1837–46): the price of its notes in US money by year, 1840 by the auditor's scale (Gouge p. 269); par in May 1846, when the state took exchequer bills for taxes. 1842 is D.
 - **Limits:** the British colonies' rates are pars, not market rates, but for Prince Edward Island in 1827–48. Other economies' prices stand in for a colony's or a province's.
-- **Licences:** the books are in the public domain, or, for Shortt (1925), McCullough (1983, 1984) and Graham (1988), cited for facts with short quotes.
+- **Licences:** the books are in the public domain, or, for Shortt (1925), McCullough (1983, 1984), Graham (1988) and van Stipriaan (1993, open access), cited for facts with short quotes.
 
 ### Vietnam's quan and the tengas of Bukhara, Khiva and Kokand (2026-12-19, R-124)
 

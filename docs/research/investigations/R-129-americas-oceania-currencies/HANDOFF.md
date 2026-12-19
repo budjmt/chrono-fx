@@ -182,4 +182,15 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
   tariff of 9 December 1824 (_Gouvernements-Bladen_, p. 1092), 200%. The decree of 20 December 1826 (p. 273) confirms 210%.
 - **Texas, 1840:** the auditor and comptroller's scale (Gouge p. 269): 25, 20 and 16⅔ cents, about 19 for the year.
 - **New France, 1760–64:** Burton's placard for Trois-Rivières, October 1760 (_Règne militaire en Canada_, p. 154), has the dollar at six livres.
-- **Still without a value:** Suriname in 1792–98, 1800–06, 1808–10, 1815, 1817–20, 1822–23 and 1825. Sack (1821), _Suriname in deszelfs tegenwoordigen toestand_ (1823) and the Gouvernementsblad of 1816 had no rate.
+- **Suriname, second pass:**
+  - 1816–23 and 1825: van Stipriaan, _Surinaams contrast_ (1993), appendix 6, p. 441 (archive.org `oapen-20.500.12657-34669`): 158, 175, 173, 185, 200, 250, 260, 280 and 301 to 100 Dutch guilders (B).
+    The _Surinaamsche Almanak_ for 1827, p. 147 (dbnl.org), has 32 dated rates for 1816–27. Their yearly means (**derived**) are 158, 175, 172½, 185, 200, 250, 300 (1824) and 305 (1825). _Beyträge zur Kenntniß …
+    der Kolonie Suriname_ (1823), p. 65, has 260 "im Laufe 1822".
+  - These replace two of Wolbers's. His 25% at the handover of February 1816 was 45% on 1 March by the almanac. His 182 for 1821 was 250 in June.
+  - 1824 stays at the government's 300; van Stipriaan has 308.
+  - 1800–02: 12.6 to the pound, **derived** as 12 × 1.05. W. H. Eyma, a councillor, wrote in December 1802: "De wisselkoers was aanstonds ƒ 12— met 5 pc Agio en in Amsterdam circa ƒ 10—10", a loss of "meer dan
+    ƒ 2" a pound (_West-Indische Gids_, 1941, p. 382). 12.60 less 10.50 is 2.10, so the reading holds. Teenstra (1835, vol. 1, p. 66) has the Spanish dollar at 2½ guilders and 2½% in 1800, about 8% less.
+  - 1792–98: 1.2 (D), van Stipriaan's one figure for 1750–99. Friderici's report has coin 30% dearer than the cards by about 1798.
+- **Still without a value:** Suriname in 1803–06, 1808–10 and 1815. Van Stipriaan says the rate for 1800–09 "niet bekend is". Nothing in the _West-Indische Gids_, volumes 1–41, Sack (1810, 1821), Kunitz (1805), Teenstra (1835),
+  _Suriname in deszelfs tegenwoordigen toestand_ (1823) or the Gouvernementsblad of 1816. The _Surinaamsche Courant_ on dloc.com (`AA00098218`) has issues of 1808 and 1811 on, none found for 1809–10. The army
+  commissary sold sterling bills by tender in February 1808, but the few pages read give no price. Its downloads are behind a human check and its text search finds little, so a full read by eye remains.
