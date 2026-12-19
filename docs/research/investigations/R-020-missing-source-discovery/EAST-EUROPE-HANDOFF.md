@@ -168,3 +168,8 @@ The risk is that official prices in Bulgaria look firmer than they were.
 image), and the derivation script reproduces the example results. The other sources weren't re-read. Decisions 2, 3 and 4 are open.
 
 Integrated the same day in part: changes 1, 2, 4 and 7. Changes 3, 5 and 6 wait for the user’s decisions (4, 2 and 3). `BACKLOG.md` has the status.
+
+2026-12-19, with the user's decisions (2: leave blank until the authors answer; 3 and 4: yes): changes 3 and 6 integrated. I re-read the NICB table (p. 207),
+the UN's Warsaw figures (1948, p. 368; 1951, p. 429) on the page images and Botos's tables 6–9 in the text layer, and the script gives the same averages. Departures:
+Hungary is two entries, so that 1922–24 cite Botos, and the app's rule for years when prices more than double makes those years D, not C.
+Change 5 is dropped for 1948–52; the UN's figures already cover 1953–79.

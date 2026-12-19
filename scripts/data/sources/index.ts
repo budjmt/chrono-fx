@@ -3871,6 +3871,35 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-03'
 		}
 	},
+	'botos-2015': {
+		id: 'botos-2015',
+		name: 'Botos, A fizetőeszköz inflációja az első világháború alatt és után 1914–1924',
+		url: 'https://www.multunk.hu/wp-content/uploads/2017/01/botosj_15_3.pdf',
+		ref: {
+			type: 'report',
+			author: 'Botos, J.',
+			date: '2015',
+			title: 'A fizetőeszköz inflációja az első világháború alatt és után 1914–1924',
+			container: 'Múltunk',
+			detail: '2015(3), pp. 70–138; tables 6–9 (pp. 118–132), after Benő Gál',
+			url: 'https://www.multunk.hu/wp-content/uploads/2017/01/botosj_15_3.pdf'
+		}
+	},
+	'nicb-1927': {
+		id: 'nicb-1927',
+		name: 'National Industrial Conference Board, The Cost of Living in Foreign Countries, table 43',
+		url: 'https://archive.org/details/costoflivinginfo0000vari',
+		license: 'Public domain in the United States (published 1927)',
+		ref: {
+			type: 'book',
+			author: 'National Industrial Conference Board',
+			date: '1927',
+			title: 'The cost of living in foreign countries',
+			detail: 'table 43, p. 207',
+			publisher: 'National Industrial Conference Board',
+			url: 'https://archive.org/details/costoflivinginfo0000vari'
+		}
+	},
 	'botos-2016': {
 		id: 'botos-2016',
 		name: 'Botos, A pengő megsemmisülése, a forint születése',

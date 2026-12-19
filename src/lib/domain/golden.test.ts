@@ -5882,3 +5882,30 @@ describe('golden: prices integrated on 2026-12-18 (R-109)', () => {
 		expect(r.ok && r.tier).toBe('B');
 	});
 });
+
+describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19)', () => {
+	const at = (e: string, y: number) => {
+		const c = history.cpi[e]!;
+		return c.values[y - c.start] ?? null;
+	};
+
+	it('has Budapest’s prices through the korona’s inflation, at D', () => {
+		near(amount(run(1000, 'X-HUK', 1924, 'X-HUK', 1925)), 1222.4, 1e-3); // was 939
+		near(amount(run(1000, 'X-HUK', 1922, 'X-HUK', 1923)), 15_913, 1e-3);
+		near(amount(run(100, 'X-HUK', 1920, 'X-HUK', 1921)), 143.46, 1e-3);
+		expect(run(1000, 'X-HUK', 1923, 'HUF', 2025)).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1000, 'X-HUK', 1925, 'X-HUK', 1926)).toMatchObject({ ok: true, tier: 'B' });
+		near(at('HU', 1918)! / at('HU', 1914)!, 554.1 / 107.8, 1e-4);
+	});
+
+	it('joins Poland’s prices across the war, at D, and leaves 1940–44 blank', () => {
+		near(at('PL', 1945)! / at('PL', 1938)!, 7597 / 98, 1e-4);
+		expect(history.cpi.PL!.breaks).toBeUndefined();
+		expect(history.cpi.PL!.segments.find((s) => s[0] === 1945)?.[3]).toBe('D');
+		for (let y = 1940; y <= 1944; y++) expect(at('PL', y)).toBeNull();
+	});
+
+	it('leaves Bulgaria’s prices of 1948–52 blank (the user’s decision)', () => {
+		for (let y = 1948; y <= 1952; y++) expect(at('BG', y)).toBeNull();
+	});
+});

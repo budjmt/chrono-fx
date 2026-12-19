@@ -2406,6 +2406,18 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   replace an event held before. Two of those were wrong: the koruna's ERM II rate of 2008 is 30.1260, and Ukraine confirmed a float in February
   2000 rather than devaluing. The IMF's changes of label are not events ([report](investigations/R-117-modern-events/REPORT.md)).
 
+### Hungary 1914–24 and Poland across the war (2026-12-19, R-020)
+
+- **`botos-2015`** (no licence stated; figures cited as facts by the user's decision): Botos, _Múltunk_ 2015(3), tables 6–9, pp. 118–132. Monthly changes
+  of Benő Gál's index for Budapest, 1922–24. Only yearly averages (**derived**) are shipped. The chain for 1923 ends 12% below the printed December, and
+  the difference is spread over the months.
+- **`nicb-1927`** (public domain in the United States): National Industrial Conference Board, table 43, p. 207. The same index at each year's end from 1914
+  (1 July 1914 = 100). The averages for 1914–21 are **derived** from a steady rise between those levels. Rent was frozen and many prices controlled.
+- Both chain at 1925 to the League's index. Clio Infra's 1924 was December's level, 30% above the year's average.
+- **Poland:** the UN's index for Warsaw, 1937 = 100, has 98 in 1938 (1951 edition, p. 429) and 7,597 in 1945 (1948 edition, p. 368, part of the year), so 77.5
+  times (**derived**). The Polish office's free-market index has 87. 1940–44 stay blank.
+- **Bulgaria 1948–52** has only a chart, so it stays blank.
+
 ### Prices: indices that stopped, eastern Europe, the WEO and China (2026-12-17, R-009, R-020, R-022, R-078)
 
 Full evidence, licences and checks are in each investigation's report. In short:

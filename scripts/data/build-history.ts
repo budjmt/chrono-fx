@@ -275,6 +275,8 @@ const SHORT: Record<string, string> = {
 	'destatis-1972': 'the Federal Statistical Office',
 	'panic-2023': 'the Yugoslav statistical office (Panić 2023)',
 	'hanke-kwok-2009': 'Hanke and Kwok (2009)',
+	'botos-2015': 'Benő Gál’s index (Botos 2015)',
+	'nicb-1927': 'Benő Gál’s index (National Industrial Conference Board 1927)',
 	'botos-2016': 'Varga’s price index (Botos 2016)',
 	'nielsen-2004': 'Nielsen (2004)',
 	'danyi-2022': 'Danyi (2022)',
@@ -1436,7 +1438,7 @@ function addPriceRun(
 	const note = [
 		run.joined
 			? `Extended year by year with Clio Infra's annual inflation rates from ${next}.`
-			: `Built from Clio Infra's annual inflation rates for ${from}–${to}. No source links these prices to later ones, so they can only be compared with each other.`,
+			: `Built from Clio Infra's annual inflation rates for ${from}–${to}.${CPI_JOINS[run.economy]?.at === next ? '' : ' No source links these prices to later ones, so they can only be compared with each other.'}`,
 		run.why,
 		run.rebase?.why,
 		blanks.length
@@ -2632,7 +2634,8 @@ async function main() {
 		}
 		repairCpi(e, base);
 		doubtCpi(e, base);
-		joinRuns(e, base);
+		// Poland's earlier run is added further down, and joined there.
+		if (e !== 'PL') joinRuns(e, base);
 		const splits = splitCpi(e, base);
 		// Italy 1895–1901, blank in Clio Infra: Istat's index, scaled to Clio's 1902 (R-020).
 		if (e === 'IT') {
@@ -2713,14 +2716,16 @@ async function main() {
 			(a, b) => b.years[0] - a.years[0]
 		))
 			splits.push(...addPriceRun(base, clio, run));
-		// Warsaw in 1939, on the index of 1938 (R-020).
-		if (e === 'PL')
+		// Warsaw in 1939, on the index of 1938, and the join across the war (R-020).
+		if (e === 'PL') {
 			base.set(1939, {
 				value: (base.get(1938)!.value * 97) / 98,
 				source: 'un-syb-1951',
 				tier: 'C',
 				note: 'Warsaw, part of the year, chained at 1938. Source: the UN Statistical Yearbook 1951, table 155, p. 429.'
 			});
+			joinRuns(e, base);
+		}
 		if (splits.length)
 			curatedBreaks.set(
 				e,

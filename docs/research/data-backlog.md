@@ -270,8 +270,9 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        (_International Labour Review_, 1945). It would join 1833–1941 to today.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
-       **No file found:** Romania 1948–69, Poland 1940–44, and Bulgaria 1948–79 (a chart only for 1948–51 and 1960–79). Romania 1941–47, Bulgaria
-       1942–47 and Poland 1939 were filled 2026-12-17 (R-020), which also has averages for Hungary 1914–24 awaiting a decision.
+       **No file found:** Romania 1948–69, Poland 1940–44, and Bulgaria 1948–52 (a chart only; left blank by the user's decision, 2026-12-19, until its
+       authors give the numbers, [OUTREACH](OUTREACH.md) 14). Romania 1941–47, Bulgaria 1942–47 and Poland 1939 were filled 2026-12-17 and Hungary 1914–24
+       on 2026-12-19, when Poland's prices were also joined across the war (R-020).
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
      (a silver currency until then; its rates match silver within about 3%, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across

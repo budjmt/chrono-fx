@@ -1591,6 +1591,18 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar cost in pengő each day from March 1945 to July 1946, among private dealers and then on the black market. D from 14 July 1946, when it was quoted in tax pengő and is converted by estimate.'
 	},
+	'botos-2015': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices in Budapest month by month, 1922 to 1924, from the trade unions’ index by Benő Gál. The app uses each year’s average. Rents were held down.'
+	},
+	'nicb-1927': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'The same index of prices in Budapest at the end of each year from 1914. The yearly averages for 1914–1921 are estimated from those levels. Rents were frozen and many prices controlled.'
+	},
 	'botos-2016': {
 		group: 'prices',
 		tier: 'C',
@@ -2039,12 +2051,13 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Consumer prices in Bulgaria 1942–1947 and Bucharest 1941–1947, from the first UN yearbook, joined to the years before. Official prices, at a time of shortage and black markets.'
+			'Consumer prices in Bulgaria 1942–1947 and Bucharest 1941–1947, from the first UN yearbook, joined to the years before. Official prices, at a time of shortage and black markets. Also Warsaw’s prices in 1945 against 1937, which join Poland’s across the war.'
 	},
 	'un-syb-1951': {
 		group: 'prices',
 		tier: 'C',
-		context: 'Warsaw’s cost of living in 1939, for part of the year, joined to 1938.'
+		context:
+			'Warsaw’s cost of living in 1938 and 1939 (part of the year). With the 1948 yearbook’s figure for 1945, it joins Poland’s prices across the war.'
 	},
 	'faostat-cp': {
 		group: 'prices',

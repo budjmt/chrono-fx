@@ -35,6 +35,8 @@ export interface YearbookCpi {
 		| 'lon-syb-1942-44'
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
+		| 'nicb-1927'
+		| 'botos-2015'
 		| 'un-state-prices'
 		| 'destatis-ddr'
 		| 'un-syb-1961'
@@ -1044,6 +1046,44 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		scope: () => 'The index covers Budapest only, and excludes miscellaneous items.'
 	},
 	{
+		// R-020, the user's decision of 2026-12-19. Benő Gál's index for the trade unions, in paper korona.
+		// Yearly averages worked out from Botos's monthly changes, chained between the year-end levels in the
+		// entry below, with the closing error (1%, 12% and 3%) spread evenly. 1925: December 1924, June 1925
+		// and Botos's fall of 9.5% over the year. The arithmetic is in R-020's derive-east-europe.py.
+		// It replaces Clio Infra's 1924, which is the level of December, after prices had tripled.
+		area: 'HU',
+		source: 'botos-2015',
+		where:
+			'tables 6–9, pp. 118–132 (monthly changes), between the year-end levels in The Cost of Living in Foreign Countries (1927), table 43, p. 207',
+		values: { 1922: 13_932.3, 1923: 221_704.6, 1924: 1_636_329.4, 1925: 2_000_184 },
+		separate: [1922, 1925],
+		tier: () => 'C',
+		scope: () =>
+			'Budapest only. This year’s average is worked out from monthly changes. Rents were held down, so anyone outside rent control paid more.'
+	},
+	{
+		// The same index, from its levels at each year's end (July 1914 = 100). 1915–20: the mean of a steady
+		// rise between two Decembers; 1914 from July; 1921 through July (Botos: −7.82%, then +47.54%).
+		area: 'HU',
+		source: 'nicb-1927',
+		where: 'table 43, p. 207 (Budapest, July 1914 = 100)',
+		values: {
+			1914: 107.8,
+			1915: 159.4,
+			1916: 227.8,
+			1917: 351.1,
+			1918: 554.1,
+			1919: 1264,
+			1920: 3072.3,
+			1921: 4407.5,
+			1922: 13_932.3
+		},
+		separate: [1914, 1922],
+		tier: () => 'D',
+		scope: () =>
+			'Budapest only. This year’s average is estimated from year-end figures. Rents were frozen and many prices controlled, so people often paid more.'
+	},
+	{
 		// Southern Rhodesia, 6 towns, shifted to 1929 = 100 (original base Aug. 1939; the 1938/39
 		// yearbook's provisional 1938 is 89.0). Footnote 2: food, fuel and light, and rent until
 		// June 1941, all items from July 1941. No database has Rhodesian prices before 1980 except
@@ -1390,6 +1430,7 @@ export const EXPAT =
  *     joined below (CPI_JOINS).
  *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars, and from 2009 in US dollars. The two are
  *     joined below (CPI_JOINS).
+ *   - Bulgaria: nothing printed covers 1948–52, only a chart (R-020); the user chose to leave them blank.
  */
 export const CPI_BREAKS: Record<string, number[]> = {
 	AL: [1989],
@@ -1438,6 +1479,14 @@ const ZW_DOLLAR_PRICES = (0.5201 / 0.5383) * (103.1568 / 71.9312);
 const ZW_UNITS = 1000 * 1e10 * 1e12 * 250;
 
 export const CPI_JOINS: Record<string, CpiJoin> = {
+	// R-020, the user's decision of 2026-12-19. Warsaw, 1937 = 100: 98 in 1938 (un-syb-1951, p. 429) and 7,597 in
+	// 1945 (un-syb-1948, p. 368, footnote 11: "1937–1948: original base 1937 = 100"), in złoty throughout.
+	PL: {
+		at: 1945,
+		years: [1938, 1945],
+		ratio: 7597 / 98,
+		note: 'No index covers Poland in 1940–44. Prices up to 1939 are joined to those from 1945 by the UN’s index for Warsaw, which has both sides of the war on one base: 1945 was 77.5 times 1938. Its 1945 covers part of the year. The Polish statistical office’s index of free-market prices has 87 times.'
+	},
 	// R-078: the geometric mean over 22 goods priced in Shanghai in both years (19,135.9 old renminbi for
 	// one fabi of 1937), in fabi. The user chose to join them, at D (2026-12-17).
 	CN: {

@@ -754,11 +754,19 @@ P3 · Suited to: Deep Research · Origin: as R-019
 **Handed off 2026-12-17 by Claude Code:** [handoff for the four series](investigations/R-020-missing-source-discovery/EAST-EUROPE-HANDOFF.md).
 Bulgaria 1942–47, Romania 1941–47 and Poland 1939 are ready. The user chose 25 to 1 for Bulgaria's 1952 link.
 **Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). All four are added at C, by the user's decision; East Germany's to 1980 only (R-021).
-Open decisions: Bulgaria 1948–52 from a chart, Poland's join across the war, Botos's monthly figures for Hungary. Still without a
-source: Romania 1948–60, Poland 1940–44.
+Still without a source: Romania 1948–60, Poland 1940–44, Bulgaria 1948–52.
+
+**Integrated in part 2026-12-19 by Claude Code** (commit `R-020: …`), the user's decisions on the three open questions:
+
+- **Hungary 1914–24:** yearly averages of Gál's index for Budapest, from Botos's monthly changes (`botos-2015`) and the year-end levels (`nicb-1927`). Rated D:
+  1914–21 as estimates, 1922–24 because prices more than doubled each year. 1924 replaces Clio Infra's December level and is 23% lower.
+- **Poland:** joined at 1945, 77.5 times 1938 (`CPI_JOINS`), at D. The złoty's exchanges of 1940 and 1945 stay informational.
+- **Bulgaria 1948–52:** blank until the chart's authors give the numbers. The request is [OUTREACH](OUTREACH.md) 14; the user sends it.
+
+The task stays open for the years without a source.
 
 **Integrated in part 2026-12-17 by Claude Code** (commit `R-009, R-020, R-022, R-078: …`): Bulgaria 1942–47, Romania 1941–47, Poland 1939 and
-Bulgaria’s 1952 link at 25 to 1. Hungary 1914–24 waits for the decision on Botos's figures, which shape its averages and its join. Open: the three decisions above, and sources for Romania 1948–69 and Poland 1940–44.
+Bulgaria’s 1952 link at 25 to 1. The rest followed on 2026-12-19 (above).
 
 **Integrated in part 2026-12-10 by Claude Code** (commit `R-020: …`):
 
