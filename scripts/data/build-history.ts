@@ -298,6 +298,7 @@ const SHORT: Record<string, string> = {
 	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
 	'bsl-2023': 'the Bank of Sierra Leone',
 	'un-state-prices': 'the UN Statistical Yearbook',
+	'destatis-ddr': 'the Federal Statistical Office',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',

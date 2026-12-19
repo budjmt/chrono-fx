@@ -193,7 +193,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'un-state-prices': {
 		id: 'un-state-prices',
-		name: 'United Nations, Statistical Yearbook, issues 14–37: official prices in the USSR, Bulgaria and Romania',
+		name: 'United Nations, Statistical Yearbook, issues 14–37: official prices in the USSR, Bulgaria, Romania and East Germany',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
 		license: 'United Nations publication',
 		ref: {
@@ -201,7 +201,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			title: 'Statistical yearbook',
 			detail:
-				'Issues 14, 20, 22, 23, 26, 31, 33 and 37, consumer price indices (from the International Labour Office)',
+				'Issues 14, 20, 22, 23, 26, 31, 33, 35 and 37, consumer price indices (from the International Labour Office)',
 			publisher: 'United Nations',
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf'
 		}
@@ -3783,6 +3783,22 @@ export const SOURCES: Record<string, Source> = {
 			detail:
 				'Sonderheft 1 zu Wirtschaft und Statistik, 5. Jahrgang; tables I (p. 5), II.1 (p. 6) and IV.1 (p. 33)',
 			url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001667/WiSta-Sonderheft-01.pdf'
+		}
+	},
+	'destatis-ddr': {
+		id: 'destatis-ddr',
+		name: 'Statistisches Bundesamt, cost of living in East Germany 1985–1990',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1990/pdf/514402342_0667.pdf',
+		license:
+			'Reproduction allowed with the source named, except for commercial purposes. Thirteen figures cited',
+		ref: {
+			type: 'book',
+			author: 'Statistisches Bundesamt',
+			date: '1990',
+			title: 'Statistisches Jahrbuch 1990 für die Bundesrepublik Deutschland',
+			detail:
+				'Table 17.2, p. 667; for 1990, Fachserie 17, Reihe 7, December 1991, table 9.1, p. 66',
+			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1990/pdf/514402342_0667.pdf'
 		}
 	},
 	'destatis-1972': {

@@ -490,6 +490,39 @@ export const CPI_RATES_CITES = [
 		cite: book('un-syb-23', 574, ['Romania - Roumanie', '99 98 101 101 101 101'])
 	},
 	{ label: 'CPI RO 1963–1973 (UN)', cite: book('un-syb-26', 616, 'Romania - Roumanie') },
+	{ label: 'CPI DD 1955–1958 (UN)', cite: book('un-syb-14', 482, 'Germany, Eastern') },
+	{ label: 'CPI DD 1958–1963 (UN)', cite: book('un-syb-20', 543, '102 100 99 99 100 100') },
+	{
+		label: 'CPI DD 1963–1973 (UN)',
+		cite: book('un-syb-26', 613, '101 100 100 100 100 100 100 100 99 99')
+	},
+	{ label: 'CPI DD 1974–1982 (UN)', cite: book('un-syb-33', 239, '98 98 98 98 98 98') },
+	{ label: 'CPI DD 1977–1986 (UN)', cite: book('un-syb-35', 142, '99 99 100 100 100') },
+	{
+		label: 'CPI DD 1985–1989 (Statistisches Bundesamt)',
+		cite: book('destatis-yb-1990', 667, ['107,1', '106,9', '107,4', '109,8', '112,3'])
+	},
+	{
+		label: 'CPI DD May–December 1990 (Statistisches Bundesamt)',
+		cite: book('destatis-fs17-1991-12', 66, [
+			'1990 Mai 98,9',
+			'Juni 90,2',
+			'Juli 98,0',
+			'August 97,8',
+			'September 99,0',
+			'Oktober 100,6',
+			'November 100,7',
+			'Dezember 101,9'
+		])
+	},
+	{
+		label: 'CPI DD, indices not comparable (Statistisches Bundesamt)',
+		cite: book(
+			'destatis-fs17-1992',
+			13,
+			'können daher zu einer durchgehend langen Reihe nicht verkettet werden'
+		)
+	},
 	// Seen in the page image: its text layer has gaps.
 	{ label: 'CPI SY 1974–1977 (UN)', cite: book('un-syb-1979', 748, ['146', '170', '195', '218']) },
 	{ label: 'CPI NP 2005–2008 (UN)', cite: book('un-syb-53', 333, '123.2 132.6 140.5 156.9') },

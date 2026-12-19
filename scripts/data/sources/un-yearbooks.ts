@@ -13,7 +13,12 @@ import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { seemhn } from './seemhn.js';
 import { YU_PRICES } from './hyperinflations.js';
-import { STATE_PRICES, STATE_PRICES_NOTE } from './state-prices.js';
+import {
+	EAST_GERMANY_CPI,
+	eastGermanyNote,
+	STATE_PRICES,
+	STATE_PRICES_NOTE
+} from './state-prices.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
 export interface YearbookCpi {
@@ -31,6 +36,7 @@ export interface YearbookCpi {
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
 		| 'un-state-prices'
+		| 'destatis-ddr'
 		| 'un-syb-1961'
 		| 'un-syb-1964'
 		| 'un-syb-1968'
@@ -279,6 +285,17 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		values: STATE_PRICES.RO,
 		tier: () => 'C',
 		scope: () => STATE_PRICES_NOTE
+	},
+	// R-021: no database covers East Germany.
+	{
+		area: 'DD',
+		source: 'destatis-ddr',
+		where: 'consumer prices in East Germany, 1980 = 100',
+		values: EAST_GERMANY_CPI,
+		seed: true,
+		sourceOf: (y) => (y <= 1980 ? 'un-state-prices' : undefined),
+		tier: () => 'C',
+		scope: eastGermanyNote
 	},
 	...PORTUGUESE_AFRICA,
 	// R-112: nothing joins Macau's old index to the one from 1988, so it stands alone (CPI_BREAKS).

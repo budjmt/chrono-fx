@@ -5763,6 +5763,27 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
 	});
 
+	it('has East German prices 1955–80 and 1985–90, as C (R-021)', () => {
+		const s = history.cpi.DD!;
+		const c = (y: number) => s.values[y - s.start];
+		// The UN's list prices, then the Federal Statistical Office's index, both 1980 = 100.
+		for (const [y, v] of [
+			[1970, 101.01],
+			[1980, 100],
+			[1985, 107.1],
+			[1989, 112.3],
+			[1990, 110.489] // 98.4% of 1989: May to December
+		] as const) {
+			expect(c(y), `${y}`).toBeCloseTo(v, 2);
+			expect(tierAt(s, y)).toBe('C');
+		}
+		for (const y of [1981, 1982, 1983, 1984]) expect(c(y) ?? null).toBeNull();
+		const r = run(100, 'DDM', 1980, 'EUR', 2025);
+		expect(amount(r)).toBeCloseTo(122.27, 1);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(100, 'DDM', 1952, 'EUR', 2025).ok).toBe(false);
+	});
+
 	it('has the schilling’s trade rate for 1950, and 1949 as C (R-011)', () => {
 		const r = run(2136, 'ATS', 1950, 'USD', 1950, 'cti');
 		expect(amount(r)).toBeCloseTo(100, 6); // was 106.8

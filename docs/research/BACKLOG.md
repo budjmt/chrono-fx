@@ -753,7 +753,7 @@ P3 · Suited to: Deep Research · Origin: as R-019
 
 **Handed off 2026-12-17 by Claude Code:** [handoff for the four series](investigations/R-020-missing-source-discovery/EAST-EUROPE-HANDOFF.md).
 Bulgaria 1942–47, Romania 1941–47 and Poland 1939 are ready. The user chose 25 to 1 for Bulgaria's 1952 link.
-**Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). The first three are added at C, by the user's decision; East Germany waits for 1987–90.
+**Official price indices found 2026-12-18 by Claude Code** ([note](investigations/R-020-missing-source-discovery/2026-12-18-un-state-prices.md)): the UN yearbooks print the USSR 1953–89, Bulgaria 1953–82, Romania 1961–81 and East Germany 1955–86 (R-021). All four are added at C, by the user's decision; East Germany's to 1980 only (R-021).
 Open decisions: Bulgaria 1948–52 from a chart, Poland's join across the war, Botos's monthly figures for Hungary. Still without a
 source: Romania 1948–60, Poland 1940–44.
 
@@ -791,7 +791,9 @@ the 1974–91 and 2014–26 cells the review couldn't read) with a standard-libr
 match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2024 is 102.82 in 2025; of 1974,
 1,013.30.
 
-**Still open:** East Germany (official prices 1955–86 found 2026-12-18, see [R-020](#r-020); 1985–89 and May to December 1990 found the same day, [note](investigations/R-021-economies-without-prices/2026-12-18-east-germany-1985-90.md); the join is for the user's decision), the Falklands and Saint Helena after the printed
+**East Germany integrated 2026-12-18 by Claude Code** ([note](investigations/R-021-economies-without-prices/2026-12-18-east-germany-1985-90.md)): 1955–80 and 1985–90 at C, joined at 1980 by the user's decision.
+
+**Still open:** East Germany before 1955, 1981–84 on the household index, and January to April 1990, the Falklands and Saint Helena after the printed
 yearbooks, from 2004 and 2012 (check-only until each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
 **Other sources searched 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`), for openly licensed copies

@@ -1,9 +1,9 @@
 /**
- * The official (state) prices of the USSR, Bulgaria and Romania, from the UN's Statistical Yearbooks,
+ * The official (state) prices of the USSR, Bulgaria, Romania and East Germany, from the UN's Statistical Yearbooks,
  * which take them from the International Labour Office (R-020, the user's decision of 2026-12-18).
  * Read from the page images. Each table prints whole numbers on its own base; they are joined here,
  * the newest first, at `join`: a year both tables have, or nothing where the base is the same.
- * East Germany's, 1955–86, are in the investigation's CSV: 1987–90 are missing.
+ * East Germany's are used to 1980 only; a household index follows (R-021, the user's decision of 2026-12-18).
  */
 interface Table {
 	/** UN yearbook issue and PDF page. */
@@ -73,6 +73,23 @@ const ROMANIA: Table[] = [
 	{ at: 'issue 26, p. 616', from: 1963, values: [97, 98, 98, 98, 98, 99, 100, 100] }
 ];
 
+const EAST_GERMANY: Table[] = [
+	{ at: 'issue 14, p. 482', from: 1955, join: 1958, values: [105, 103, 102, 100] },
+	{ at: 'issue 20, p. 543', from: 1958, join: 1963, values: [102, 100, 99, 99, 100, 100] },
+	{
+		at: 'issue 26, p. 613',
+		from: 1963,
+		values: [101, 100, 100, 100, 100, 100, 100, 100, 100, 99, 99]
+	},
+	{
+		at: 'issue 33, p. 239',
+		from: 1974,
+		join: 1980,
+		values: [98, 98, 98, 98, 98, 98, 99, 99, 99]
+	},
+	{ at: 'issue 35, p. 142', from: 1977, values: [99, 99, 100, 100] }
+];
+
 /** One index from the tables, on the newest one's base; a newer table's own years stand. */
 export function joinTables(tables: Table[]): Record<number, number> {
 	const out: Record<number, number> = {};
@@ -95,6 +112,42 @@ export const STATE_PRICES = {
 	BG: joinTables(BULGARIA),
 	RO: joinTables(ROMANIA)
 };
+
+/** May to December 1990, 1989 = 100: Fachserie 17, Reihe 7, December 1991, p. 66. */
+const EAST_GERMANY_1990 = [98.9, 90.2, 98.0, 97.8, 99.0, 100.6, 100.7, 101.9];
+const DD_1989 = 112.3;
+
+/**
+ * East Germany, 1980 = 100: the list prices to 1980, then the Federal Statistical Office's index for
+ * households (Statistisches Jahrbuch 1990, p. 667), which counts dearer new goods. It has no figures
+ * for 1981–84. 1990 is the mean of the months printed; January to April were not found.
+ */
+export const EAST_GERMANY_CPI: Record<number, number> = {
+	...Object.fromEntries(
+		Object.entries(joinTables(EAST_GERMANY)).filter(([y]) => Number(y) <= 1980)
+	),
+	1985: 107.1,
+	1986: 106.9,
+	1987: 107.4,
+	1988: 109.8,
+	1989: DD_1989,
+	1990: (DD_1989 * EAST_GERMANY_1990.reduce((a, b) => a + b)) / EAST_GERMANY_1990.length / 100
+};
+
+const DD_JOIN =
+	'Germany’s statistics office says the country’s old price indices can’t be compared or joined. They are joined here at 1980 all the same, so treat comparisons across it as rough.';
+export const eastGermanyNote = (y: number): string =>
+	y <= 1980
+		? `${STATE_PRICES_NOTE} ${DD_JOIN}`
+		: [
+				'Prices paid by four-person households of workers and employees with middle incomes, with dearer new goods counted.',
+				y === 1990
+					? 'This year is the average of May to December, for all employee households; no figures were found for January to April.'
+					: undefined,
+				DD_JOIN
+			]
+				.filter(Boolean)
+				.join(' ');
 
 export const STATE_PRICES_NOTE =
 	'Official prices set by the state. Shortages and private markets are not counted, so money lost more value than this shows.';

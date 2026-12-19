@@ -1549,6 +1549,12 @@ export const CONTEXT: Record<
 		context:
 			'Germany’s statistical office on the inflation it had just lived through: the dollar’s average price in Berlin for 1914–1922, and the national cost-of-living index for 1920–1922. Transcribed from the printed tables.'
 	},
+	'destatis-ddr': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What East German households paid, 1985–1990, from Germany’s statistics office. It is joined to the official prices up to 1980, though the office says the country’s old indices can’t be compared.'
+	},
 	'destatis-1972': {
 		group: 'prices',
 		tier: 'C',
@@ -1829,7 +1835,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Official prices in the USSR (1953–88), Bulgaria (1953–79) and Romania (1961–69). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
+			'Official prices in the USSR (1953–88), Bulgaria (1953–79), Romania (1961–69) and East Germany (1955–80). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
 	},
 	'statssa-cpi': {
 		group: 'prices',

@@ -5295,6 +5295,32 @@ export const BOOKS = {
 		file: '.cache/books/un-syb-1979.pdf',
 		offset: 0
 	},
+	'un-syb-35': {
+		citation: 'United Nations, Statistical Yearbook (35th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB35.pdf',
+		file: '.cache/books/un-syb-35.pdf',
+		offset: 0
+	},
+	// R-021: East Germany's cost of living. Quoted only. The yearbook's page is a single-page scan.
+	'destatis-yb-1990': {
+		citation: 'Statistisches Bundesamt, Statistisches Jahrbuch 1990, p. 667',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1990/pdf/514402342_0667.pdf',
+		file: '.cache/books/destatis-yb-1990-667.pdf',
+		offset: -666,
+		ocrPages: [667]
+	},
+	'destatis-fs17-1991-12': {
+		citation: 'Statistisches Bundesamt, Fachserie 17, Reihe 7, December 1991',
+		url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00080904/FS-17-7-M-1991-12.pdf',
+		file: '.cache/books/destatis-fs17-1991-12.pdf',
+		offset: 0
+	},
+	'destatis-fs17-1992': {
+		citation: 'Statistisches Bundesamt, Fachserie 17, Reihe 7, 1992',
+		url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00063737/FS-17-7-J-1992.pdf',
+		file: '.cache/books/destatis-fs17-1992.pdf',
+		offset: 0
+	},
 	'un-syb-37': {
 		citation: 'United Nations, Statistical Yearbook (37th issue)',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
