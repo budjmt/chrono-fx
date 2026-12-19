@@ -642,8 +642,11 @@ export interface CurrencySubunit {
  * used: $2", or "discontinued, but still legal tender: $500, $1,000".
  */
 export interface DenominationGroup {
-	/** In common use, rarely used, or withdrawn (no longer issued, or demonetised). */
-	use: 'common' | 'rare' | 'past';
+	/**
+	 * In common use, rarely used, withdrawn (no longer issued, or demonetised), or current: in use,
+	 * where the source doesn't say how commonly.
+	 */
+	use: 'common' | 'rare' | 'past' | 'current';
 	/** How the article puts it, when more than `use`: "Discontinued, but still legal tender". */
 	note?: string;
 	/** As written: "$1", "25¢ (quarter)", "1,000 som". */
@@ -657,6 +660,11 @@ export interface CurrencyDenominations {
 	/** Wikipedia articles about them: "Banknotes of the United States dollar". */
 	banknoteArticle?: string;
 	coinArticle?: string;
+	/**
+	 * Where a list comes from when not from the infobox, with the day it was read
+	 * (scripts/data/sources/coins-and-notes.ts).
+	 */
+	sources?: { of: 'banknotes' | 'coins'; citation: string; url: string; read: string }[];
 }
 
 /** Longer context for the detail view (scripts/data/build-details.ts). */
@@ -682,7 +690,7 @@ export interface Details {
 		CurrencyId,
 		{ units: CurrencySubunit[]; source?: { citation: string; url: string } }
 	>;
-	/** Coins and banknotes, current and past, as the infobox of its article lists them. */
+	/** Coins and banknotes, current and past, as the infobox of its article or `sources` list them. */
 	denominations?: Record<CurrencyId, CurrencyDenominations>;
 	/** Series found and cited but kept out of conversions, with the reason (scripts/data/sources/unused.ts). */
 	unused?: Record<CurrencyId, UnusedSeries[]>;

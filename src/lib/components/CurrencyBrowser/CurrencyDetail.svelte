@@ -124,6 +124,14 @@
 	const subunits = $derived(details?.subunits?.[c.id]);
 	const divided = $derived(dividedInto(c, subunits?.units, locale));
 	const denominations = $derived(details?.denominations?.[c.id]);
+	/** Which of its lists of coins and notes are the infobox's: "Coins", beside notes read elsewhere. */
+	const denominationsFromInfobox = $derived(
+		(['banknotes', 'coins'] as const)
+			.filter((k) => denominations?.[k]?.length && !denominations.sources?.some((s) => s.of === k))
+			.map((k) => (k === 'coins' ? 'coins' : 'Banknotes'))
+			.join(' and ')
+			.replace(/^c/, 'C')
+	);
 	/** Series found but kept out of conversions, with why. */
 	const unused = $derived(details?.unused?.[c.id] ?? []);
 	const notes = $derived(details?.notes?.[c.id] ?? []);
@@ -535,11 +543,24 @@
 		{/if}
 		{#if denominations}
 			<h5>Banknotes and coins</h5>
-			<p>
-				Which are in use, rarely used or withdrawn:
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={wikiUrl} target="_blank" rel="noopener noreferrer">Wikipedia, “{c.wiki}”</a> (infobox).
-			</p>
+			{#if denominationsFromInfobox}
+				<p>
+					{denominations.sources?.length
+						? `${denominationsFromInfobox}:`
+						: 'Which are in use, rarely used or withdrawn:'}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={wikiUrl} target="_blank" rel="noopener noreferrer">Wikipedia, “{c.wiki}”</a> (infobox).
+				</p>
+			{/if}
+			{#each denominations.sources ?? [] as s, i (i)}
+				<p>
+					{s.of === 'coins' ? 'Coins' : 'Banknotes'}:
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={s.url} target="_blank" rel="noopener noreferrer">{s.citation}</a>, read {dayOf(
+						s.read
+					)}.
+				</p>
+			{/each}
 		{/if}
 		<h5>Pictures and catalog</h5>
 		<ul class="credits">

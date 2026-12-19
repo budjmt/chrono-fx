@@ -44,6 +44,109 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+	// R-127: issuers' pages on the coins and notes in circulation. Quoted only.
+	'snb-notes': {
+		citation: 'Swiss National Bank, The current banknote series',
+		url: 'https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9',
+		text: 'https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9',
+		html: true
+	},
+	'snb-coins': {
+		citation: 'Swiss National Bank, Coins',
+		url: 'https://www.snb.ch/en/the-snb/mandates-goals/cash/coins',
+		text: 'https://www.snb.ch/en/the-snb/mandates-goals/cash/coins',
+		html: true
+	},
+	'swissmint-circulation': {
+		citation: 'Federal Mint Swissmint, Circulation coins',
+		url: 'https://www.swissmint.ch/en/circulation-coins',
+		text: 'https://www.swissmint.ch/en/circulation-coins',
+		html: true
+	},
+	'bcc-billets': {
+		citation: 'Banque Centrale du Congo, Connaître le franc congolais',
+		url: 'https://www.bcc.cd/la-banque/billets-et-monnaie/connaitre-le-franc-congolais',
+		text: 'https://www.bcc.cd/la-banque/billets-et-monnaie/connaitre-le-franc-congolais',
+		html: true
+	},
+	'bon-notes': {
+		citation: 'Bank of Namibia, Namibian notes',
+		url: 'https://www.bon.com.na/Currency/Namibian-notes.aspx',
+		text: 'https://www.bon.com.na/Currency/Namibian-notes.aspx',
+		html: true
+	},
+	'bon-n30': {
+		citation: 'Bank of Namibia, N$30 note',
+		url: 'https://www.bon.com.na/Currency/Namibian-notes/30-Dollar-Note.aspx',
+		text: 'https://www.bon.com.na/Currency/Namibian-notes/30-Dollar-Note.aspx',
+		html: true
+	},
+	'bon-coins': {
+		citation: 'Bank of Namibia, Namibian coins',
+		url: 'https://www.bon.com.na/Currency/Namibian-coins.aspx',
+		text: 'https://www.bon.com.na/Currency/Namibian-coins.aspx',
+		html: true
+	},
+	'cbs-notes-coins': {
+		citation: 'Central Bank of Seychelles, Notes and coins',
+		url: 'https://web.archive.org/web/20261214000000/https://www.cbs.sc/Currency/NotesAndCoins.html',
+		text: 'https://web.archive.org/web/20261214000000id_/https://www.cbs.sc/Currency/NotesAndCoins.html',
+		html: true
+	},
+	'nation-sc-old-notes': {
+		citation: 'Seychelles Nation, 8 February 2018',
+		url: 'https://www.nation.sc/article.html?id=257591',
+		text: 'https://www.nation.sc/article.html?id=257591',
+		html: true
+	},
+	'mri-sudan-notes': {
+		citation: 'MRI Bankers’ Guide, Sudan – Low value notes demonetized, 17 August 2026',
+		url: 'https://mriguide.com/sudan-low-value-notes-demonetized/',
+		text: 'https://mriguide.com/sudan-low-value-notes-demonetized/',
+		html: true
+	},
+	'cbe-currency': {
+		citation: 'Central Bank of Eswatini, Currency',
+		url: 'https://www.centralbank.org.sz/currency/',
+		text: 'https://www.centralbank.org.sz/currency/',
+		html: true
+	},
+	'cbj-coins': {
+		citation: 'Central Bank of Jordan, Coins (المسكوكات)',
+		url: 'https://www.cbj.gov.jo/AR/List/%D8%A7%D9%84%D9%85%D8%B3%D9%83%D9%88%D9%83%D8%A7%D8%AA',
+		text: 'https://www.cbj.gov.jo/AR/List/%D8%A7%D9%84%D9%85%D8%B3%D9%83%D9%88%D9%83%D8%A7%D8%AA',
+		html: true
+	},
+	'bok-notes': {
+		citation: 'Bank of Korea, Introduction to banknotes',
+		url: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400053',
+		text: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400053',
+		html: true
+	},
+	'bok-commemorative': {
+		citation: 'Bank of Korea, Commemorative currency',
+		url: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400358',
+		text: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400358',
+		html: true
+	},
+	'cbi-coins': {
+		citation: 'Central Bank of Iceland, Valid coins in circulation',
+		url: 'https://cb.is/payments/banknotes-and-coin/valid-coins-in-circulation/',
+		text: 'https://web.archive.org/web/20260412164152id_/https://cb.is/payments/banknotes-and-coin/valid-coins-in-circulation/',
+		html: true
+	},
+	'cbtt-coins': {
+		citation: 'Central Bank of Trinidad and Tobago, Current coins',
+		url: 'https://www.central-bank.org.tt/currency/current-coins',
+		text: 'https://web.archive.org/web/20250326213456id_/https://www.central-bank.org.tt/currency/current-coins',
+		html: true
+	},
+	'cbi-notes': {
+		citation: 'Central Bank of Iceland, Valid banknotes in circulation',
+		url: 'https://cb.is/payments/banknotes-and-coin/valid-banknotes-in-circulation/',
+		text: 'https://web.archive.org/web/20260811143945id_/https://cb.is/payments/banknotes-and-coin/valid-banknotes-in-circulation/',
+		html: true
+	},
 	// R-117 regional DOCS: documents on single changes of rate. Quoted only.
 	'bank-of-botswana-chronology': {
 		citation: 'Bank of Botswana, Exchange Rate Chronology',

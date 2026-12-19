@@ -165,14 +165,16 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | handed-off | Claude Code | R-119                                        |
 | [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | done       | Claude Code | R-100, R-116                                 |
 | [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | done       | Claude Code | R-100, R-116                                 |
-| [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
+| [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | done       | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | handed-off | Claude Code | R-024                                        |
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | handed-off | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | open       |             | R-131                                        |
+| [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
+| [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 
-Next free ID: **R-133**.
+Next free ID: **R-135**.
 
 ---
 
@@ -5083,6 +5085,10 @@ UYU, VES, WST, XAF, XCD, XCG, XOF, XPF, YER.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
+**Done 2026-12-19 by Claude Code** (commit `R-127: …`): [report](investigations/R-127-coins-and-notes/REPORT.md). All 69 have a list. The builder did not read two of the
+infobox's fields, nor infoboxes shared with older currencies; 33 older lists gained the half they lacked. 16 currencies have lists read from the issuer or Wikipedia's text, in
+`scripts/data/sources/coins-and-notes.ts`. For the user: commemoratives in ten older lists, and the coins of NGN and LKR.
+
 <a id="r-128"></a>
 
 ### R-128 · Fuller histories for the next 57 shortest
@@ -5180,4 +5186,30 @@ transcribed, gives a fineness that Kelly's assay contradicts.
 - **Question:** what did the piastra and the ducat weigh, and how fine were they, from 1734 to 1783? Did anything change in 1759?
 - **Leads (unverified):** the decree of 1749 itself; Carboneri's printed pages (1915, pp. 66–73), where the transcription's "oncie 10" may be 11.
 - **Acceptance:** each standard with its dates, weight and fineness from a named source, read on the page and checked against an assay or a coin; or the reason it can't be settled.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+<a id="r-133"></a>
+
+### R-133 · Coins and banknotes of currencies that have ended
+
+P3 · Suited to: Claude Code · Origin: [R-127](#r-127)
+
+On 2026-12-19, 151 ended currencies had coins or notes in their article's infobox, in the fields `used_coins` and `used_banknotes`, which the app reads only for currencies in use.
+
+- **Question:** for which is the infobox about that currency, and over which years were the pieces used?
+- **Scope:** In: ended currencies whose infobox has either field. Out: infoboxes about another currency sharing the article (the złoty's, for the złoty of 1832).
+- **Acceptance:** each has a list, or a line saying why not; the page doesn't present the pieces as in use today.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+<a id="r-134"></a>
+
+### R-134 · Sub-units of currencies whose article is shared
+
+P3 · Suited to: Claude Code · Origin: [R-127](#r-127)
+
+16 currencies in use have no "Divided into" line: ALL, EGP, ETB, GNF, GYD, KMF, LAK, OMR, PHP, PLN, QAR, RSD, SYP, THB, TTD, UYU. `subunitsByCurrency` (`scripts/data/subunits.ts`) skips an
+infobox shared with older currencies unless `INFOBOX_IS_ABOUT` names the currency. R-127 gave the coins and notes a wider rule: the infobox is about the currency in use whose ISO code it carries.
+
+- **Question:** do those infoboxes give the right sub-units for today's currency?
+- **Acceptance:** each has its sub-units, checked, or a line saying why not; a unit test; no other currency's sub-units change.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.

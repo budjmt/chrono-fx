@@ -11,6 +11,7 @@ import type {
 	Details
 } from '../../src/lib/domain/types.js';
 import { INFOBOX_IS_ABOUT } from './subunits.js';
+import { COINS_AND_NOTES, COMMEMORATIVES, type CuratedList } from './sources/coins-and-notes.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
 /** No longer issued or no longer legal tender. */
@@ -21,6 +22,22 @@ const FRACTIONS: Record<string, string> = { '1/2': '½', '1/4': '¼', '3/4': '¾
 
 /** Templates that write a currency's sign: {{INR}}10 is ₹10, 20{{Cifrão}} is 20$. */
 const SIGN_TEMPLATES: Record<string, string> = { inr: '₹', cifrão: '$', cifrao: '$' };
+
+/** Templates that write an amount, as Wikipedia shows them: {{KRW|1,000}} is ₩1,000. */
+const AMOUNT_TEMPLATES: Record<string, (n: string) => string> = {
+	krw: (n) => `₩${n}`,
+	rub: (n) => `₽${n}`,
+	shilingi: (n) => `${n}/=`
+};
+
+/** {{val|p=$|1000}} is $1000, {{val|10000|u=pesos}} 10,000 pesos: it groups five digits or more. */
+function val(params: string): string {
+	const parts = params.split('|').map((x) => x.trim());
+	const named = (k: string) => parts.find((x) => x.startsWith(`${k}=`))?.slice(k.length + 1) ?? '';
+	const n = parts.find((x) => /^[\d.,]+$/.test(x)) ?? '';
+	const unit = named('u');
+	return `${named('p')}${/^\d{5,}$/.test(n) ? n.replace(/\B(?=(?:\d{3})+$)/g, ',') : n}${unit ? ` ${unit}` : ''}`;
+}
 
 /**
  * List templates as plain lists: {{cslist | £5 | £10}} is "£5, £10". Their items are split at
@@ -56,25 +73,34 @@ function unlisted(s: string): string {
 
 /** Templates that stand for numbers, as text: {{frac|1|2}} ½, {{gaps|1|000}} 1,000. */
 function numbers(s: string): string {
-	return s
-		.replace(
-			/\{\{\s*([^{}|]+?)\s*\}\}/g,
-			(all, name: string) => SIGN_TEMPLATES[name.toLowerCase()] ?? all
-		)
-		.replace(/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\}\}/gi, '$1 $2/$3')
-		.replace(/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\}\}/gi, (_, a, b) => {
-			const f = `${a}/${b}`;
-			return FRACTIONS[f] ?? f;
-		})
-		.replace(
-			/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\}\}/gi,
-			(_, b) => FRACTIONS[`1/${b}`] ?? `1/${b}`
-		)
-		.replace(/\{\{\s*gaps\s*\|([^{}]*)\}\}/gi, (_, g: string) => g.split('|').join(','))
-		.replace(
-			/<sup>(\d+)<\/sup>\s*⁄\s*<sub>(\d+)<\/sub>/g,
-			(_, a, b) => FRACTIONS[`${a}/${b}`] ?? `${a}/${b}`
-		);
+	return (
+		s
+			.replace(
+				/\{\{\s*([^{}|]+?)\s*\}\}/g,
+				(all, name: string) => SIGN_TEMPLATES[name.toLowerCase()] ?? FRACTIONS[name] ?? all
+			)
+			.replace(/\{\{\s*val\s*\|([^{}]*)\}\}/gi, (_, params: string) => val(params))
+			.replace(
+				/\{\{\s*(\w+)\s*\|\s*([\d.,]+)\s*\}\}/g,
+				(all, name: string, n: string) => AMOUNT_TEMPLATES[name.toLowerCase()]?.(n) ?? all
+			)
+			// {{Currency|10|RSD|linked=no}}: the code; the symbol is withSymbol's to add.
+			.replace(/\{\{\s*currency\s*\|\s*([\d.,]+)\s*\|[^{}]*\}\}/gi, '$1')
+			.replace(/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\}\}/gi, '$1 $2/$3')
+			.replace(/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\}\}/gi, (_, a, b) => {
+				const f = `${a}/${b}`;
+				return FRACTIONS[f] ?? f;
+			})
+			.replace(
+				/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\}\}/gi,
+				(_, b) => FRACTIONS[`1/${b}`] ?? `1/${b}`
+			)
+			.replace(/\{\{\s*gaps\s*\|([^{}]*)\}\}/gi, (_, g: string) => g.split('|').join(','))
+			.replace(
+				/<sup>(\d+)<\/sup>\s*⁄\s*<sub>(\d+)<\/sub>/g,
+				(_, a, b) => FRACTIONS[`${a}/${b}`] ?? `${a}/${b}`
+			)
+	);
 }
 
 /** Notes, references and footnotes, which aren't denominations. */
@@ -130,12 +156,16 @@ const IRREGULAR: Record<string, string> = {
 	kroner: 'krone',
 	kronor: 'krona',
 	lire: 'lira',
-	stotinki: 'stotinka'
+	stotinki: 'stotinka',
+	lisente: 'sente',
+	pence: 'penny',
+	quetzales: 'quetzal',
+	'piastres/qirsh': 'piastre/qirsh'
 };
 
 /** "1 rials" is 1 rial, "½ dinars" ½ dinar; "1 pesos dominicanos" 1 peso dominicano. */
 export function singular(item: string): string {
-	const m = /^(1|½|¼|¾|⅓|0\.\d+)\s+(.+)$/.exec(item);
+	const m = /^(1|½|¼|¾|⅓|1\/\d+|0\.\d+)\s+(.+)$/.exec(item);
 	if (!m) return item;
 	const words = m[2]!.split(' ');
 	const out: string[] = [];
@@ -157,6 +187,8 @@ const SCALE = /^(?:thousand|million|milliard|billion|trillion|quadrillion|quinti
 /**
  * Bare numbers take the unit of the next item that has one: "1, 10, 50 tyiyn, 1, 5 som" is 1
  * tyiyn, 10 tyiyn, 50 tyiyn, 1 som, 5 som. A scale word ("1 million b.-P") isn't the unit.
+ * With none to come, they take the sign before them: "c.10, 20, 50; Bs1, 2, 5" is c.10, c.20,
+ * c.50, Bs1, Bs2, Bs5.
  */
 function withUnits(items: string[]): string[] {
 	const out = [...items];
@@ -170,17 +202,25 @@ function withUnits(items: string[]): string[] {
 		const m = /^[\d.,½¼¾⅓/]+\s+(\D.*)$/.exec(item);
 		unit = m ? m[1]!.replace(SCALE, '').replace(/\s*\(.*\)$/, '') : undefined;
 	}
+	let sign = '';
+	for (const [i, item] of out.entries()) {
+		if (BARE.test(item)) out[i] = `${sign}${item.trim()}`;
+		else sign = /^([^\d½¼¾⅓]+)[\d.,½¼¾⅓/]+$/.exec(item)?.[1] ?? '';
+	}
 	return out;
 }
 
 /** The groups of one infobox field: a line each, with its own heading where it has one. */
 export function denominationGroups(
 	raw: string | undefined,
-	use: 'common' | 'rare'
+	use: 'common' | 'rare' | 'current'
 ): DenominationGroup[] {
 	if (!raw?.trim()) return [];
 	const groups: DenominationGroup[] = [];
-	const lines = numbers(unlisted(unnoted(raw))).split(/<br\s*\/?>|\n\s*[*:]?/i);
+	// A line broken after a comma runs on: "5, 10,⏎20, 50 francs".
+	const lines = numbers(unlisted(unnoted(raw)))
+		.replace(/,[ \t]*\n\s*(?![*:\s])/g, ', ')
+		.split(/<br\s*\/?>|\n\s*[*:]?/i);
 	for (const line of lines) {
 		let text = plainWikitext(line)
 			.replace(/\s+/g, ' ')
@@ -200,6 +240,8 @@ export function denominationGroups(
 		}
 		const items = withUnits(split(text))
 			.filter((i) => /[\d½¼¾⅓]/.test(i))
+			// "1.000 ouguiya": a thousand.
+			.map((i) => i.replace(/^(\d{1,3})\.000(?=\s)/, '$1,000'))
 			.map(singular);
 		if (!items.length) continue;
 		const past = note ? WITHDRAWN.test(note) : false;
@@ -219,14 +261,23 @@ export function denominationGroups(
 const tidy = (note: string) => note[0]!.toUpperCase() + note.slice(1).replace(/[.:]+$/, '');
 
 const articleOf = (raw: string | undefined) => {
-	const t = raw && plainWikitext(raw).trim();
+	// Without a section: "Zimbabwean bond coins#Banknotes".
+	const t = raw && plainWikitext(raw).replace(/#.*/, '').trim();
 	return t && !/\s{2,}|[|{}[\]]/.test(t) ? t : undefined;
 };
 
-/** One infobox's coins and banknotes; undefined when it lists none. */
-export function infoboxDenominations(box: Infobox | undefined): CurrencyDenominations | undefined {
+/**
+ * One infobox's coins and banknotes; undefined when it lists none. For a currency `inUse`, also
+ * those it gives as used without saying how commonly (used_coins, used_banknotes). An ended
+ * currency's are left out: there the field may mean any of its history.
+ */
+export function infoboxDenominations(
+	box: Infobox | undefined,
+	inUse = false
+): CurrencyDenominations | undefined {
 	if (!box) return undefined;
 	const kind = (name: 'coins' | 'banknotes') => [
+		...(inUse ? denominationGroups(box[`used_${name}`], 'current') : []),
 		...denominationGroups(box[`frequently_used_${name}`], 'common'),
 		...denominationGroups(box[`rarely_used_${name}`], 'rare')
 	];
@@ -241,6 +292,44 @@ export function infoboxDenominations(box: Infobox | undefined): CurrencyDenomina
 		...(banknoteArticle ? { banknoteArticle } : {}),
 		...(coinArticle ? { coinArticle } : {})
 	};
+}
+
+/** Lists less the items in `out`, and any group that leaves empty. */
+export function without(
+	d: CurrencyDenominations | undefined,
+	out: string[] | undefined
+): CurrencyDenominations | undefined {
+	if (!d || !out) return d;
+	const less = (groups?: DenominationGroup[]) =>
+		groups
+			?.map((g) => ({ ...g, items: g.items.filter((i) => !out.includes(i)) }))
+			.filter((g) => g.items.length);
+	const { banknotes, coins, ...rest } = d;
+	const notes = less(banknotes);
+	const pieces = less(coins);
+	return {
+		...(notes?.length ? { banknotes: notes } : {}),
+		...(pieces?.length ? { coins: pieces } : {}),
+		...rest
+	};
+}
+
+/** The infobox's lists, with those read from another source in place of its own. */
+export function withCurated(
+	found: CurrencyDenominations | undefined,
+	curated: Partial<Record<'banknotes' | 'coins', CuratedList>> | undefined
+): CurrencyDenominations | undefined {
+	if (!curated) return found;
+	const out: CurrencyDenominations = { ...found };
+	const sources: NonNullable<CurrencyDenominations['sources']> = [];
+	for (const of of ['banknotes', 'coins'] as const) {
+		const list = curated[of];
+		if (!list) continue;
+		out[of] = list.groups;
+		for (const { citation, url } of list.cites)
+			sources.push({ of, citation, url, read: list.read });
+	}
+	return { ...out, sources };
 }
 
 /** Numbers with no unit at all ("10, 20, 50"), written with the currency's symbol: ₹10. */
@@ -263,7 +352,9 @@ function withSymbol(d: CurrencyDenominations, c: Currency): CurrencyDenomination
 
 /**
  * Every currency's coins and banknotes, for `Details.denominations`: only where its article is
- * its own, or its infobox speaks of it (as for sub-units).
+ * its own, or its infobox speaks of it (as for sub-units). An infobox shared with older
+ * currencies (the złoty's, with those of 1832 and 1919) speaks of the one in use whose code it gives.
+ * Lists in COINS_AND_NOTES replace the infobox's.
  */
 export function denominationsByCurrency(
 	currencies: readonly Currency[],
@@ -273,10 +364,19 @@ export function denominationsByCurrency(
 	const readers = Map.groupBy(entries, (c) => c.wiki);
 	const out: NonNullable<Details['denominations']> = {};
 	for (const c of entries) {
-		if (!c.wiki) continue;
-		if (readers.get(c.wiki)!.length > 1 && !INFOBOX_IS_ABOUT.has(c.id)) continue;
-		const found = infoboxDenominations(boxes.get(c.wiki));
-		if (found) out[c.id] = withSymbol(found, c);
+		const curated = COINS_AND_NOTES[c.id];
+		if (!c.wiki && !curated) continue;
+		const box = c.wiki ? boxes.get(c.wiki) : undefined;
+		const inUse = c.validTo === undefined;
+		const about = INFOBOX_IS_ABOUT.has(c.id) || (inUse && !!c.iso && box?.iso_code === c.iso);
+		const own = !!c.wiki && (readers.get(c.wiki)!.length === 1 || about);
+		const read = own ? infoboxDenominations(box, inUse) : undefined;
+		const found = withCurated(without(read, COMMEMORATIVES[c.id]), curated);
+		if (!found) continue;
+		// A section of the article the page already links says nothing more.
+		if (found.banknoteArticle === c.wiki) delete found.banknoteArticle;
+		if (found.coinArticle === c.wiki) delete found.coinArticle;
+		out[c.id] = withSymbol(found, c);
 	}
 	return out;
 }

@@ -2523,6 +2523,12 @@ Added as the user decided; evidence in `docs/research/investigations/R-119-asia-
   and 1943 (30 US cents, B). Other years before 1952 have none.
 - **Licences:** the books are cited for facts with short quotes; the 1943 document and the Federal Reserve's tables are US government work.
 
+### Coins and banknotes in use (2026-12-19, R-127)
+
+Every currency in use has a list in its details. The default is its Wikipedia infobox (CC BY-SA 4.0); lists in `scripts/data/sources/coins-and-notes.ts` replace it where the issuer's own
+page, or the article's text, shows it wrong or it has none. Only the denominations are taken from central banks' and mints' pages, with a short quote. Commemoratives are left out of
+the 69 lists added. See the [report](investigations/R-127-coins-and-notes/REPORT.md).
+
 ### The Neapolitan ducat's silver, 1784–1817 (2026-12-19, R-131)
 
 Evidence in `docs/research/investigations/R-131-neapolitan-ducat/`; the figures are in `TWO_SICILIES_STANDARDS` (`scripts/data/sources/ancient.ts`).

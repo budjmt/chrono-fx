@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { denominationGroups, infoboxDenominations, singular } from './denominations.js';
+import type { Currency } from '../../src/lib/domain/types.js';
+import {
+	denominationGroups,
+	denominationsByCurrency,
+	infoboxDenominations,
+	singular,
+	withCurated,
+	without
+} from './denominations.js';
+import { COINS_AND_NOTES } from './sources/coins-and-notes.js';
 
 describe('denominationGroups', () => {
 	it('reads links, footnotes and a withdrawn line of its own', () => {
@@ -64,6 +73,60 @@ describe('denominationGroups', () => {
 			)[0]!.items
 		).toEqual(['£5', '£10']);
 	});
+
+	it('reads the templates that write an amount', () => {
+		const items = (raw: string) => denominationGroups(raw, 'current')[0]!.items;
+		expect(items('1, 25 cents, {{val|p=$|1}}, {{val|p=$|1000}}, ₡{{val|20000}}')).toEqual([
+			'1 cent',
+			'25 cents',
+			'$1',
+			'$1000',
+			'₡20,000'
+		]);
+		expect(items('{{shilingi|50}}, {{shilingi|1,000}}')).toEqual(['50/=', '1,000/=']);
+		expect(items('{{KRW|1,000}}, {{RUB|5}}')).toEqual(['₩1,000', '₽5']);
+		// Left bare, for the currency's symbol.
+		expect(items('{{Currency|10|RSD|linked=no}}, {{Currency|1,000|RSD|linked=no}}')).toEqual([
+			'10',
+			'1,000'
+		]);
+		expect(items('1 and 5 centésimos, {{frac|1|10}}, {{1/4}}, and 1 balboa')).toEqual([
+			'1 centésimo',
+			'5 centésimos',
+			'1/10 balboa',
+			'¼ balboa',
+			'1 balboa'
+		]);
+	});
+
+	it('gives numbers with no unit to come the sign before them', () => {
+		expect(denominationGroups('c.10, 20, 50; Bs1, 2, 5', 'current')[0]!.items).toEqual([
+			'c.10',
+			'c.20',
+			'c.50',
+			'Bs1',
+			'Bs2',
+			'Bs5'
+		]);
+	});
+
+	it('reads on over a line broken after a comma', () => {
+		expect(denominationGroups('1, 5 centimes, 1, 5,\n20, 50 francs', 'current')).toEqual([
+			{
+				use: 'current',
+				items: ['1 centime', '5 centimes', '1 franc', '5 francs', '20 francs', '50 francs']
+			}
+		]);
+		// Not into the next item of a list.
+		expect(denominationGroups('\n* 1 cent,\n* $1', 'common')[0]!.items).toEqual(['1 cent', '$1']);
+	});
+
+	it('reads a thousand written with a point', () => {
+		expect(denominationGroups('500, 1.000 ouguiya', 'current')[0]!.items).toEqual([
+			'500 ouguiya',
+			'1,000 ouguiya'
+		]);
+	});
 });
 
 describe('singular', () => {
@@ -73,6 +136,9 @@ describe('singular', () => {
 		expect(singular('½ dinars')).toBe('½ dinar');
 		expect(singular('1 fils')).toBe('1 fils');
 		expect(singular('5 rials')).toBe('5 rials');
+		expect(singular('1 pence')).toBe('1 penny');
+		expect(singular('1 lisente')).toBe('1 sente');
+		expect(singular('1 quetzales')).toBe('1 quetzal');
 	});
 });
 
@@ -88,5 +154,95 @@ describe('infoboxDenominations', () => {
 			banknoteArticle: 'Banknotes of the Japanese yen'
 		});
 		expect(infoboxDenominations({ rarely_used_coins: '' })).toBeUndefined();
+	});
+
+	it('reads those used, not said how commonly, of a currency in use only', () => {
+		const box = {
+			used_coins: '5, 10 cents',
+			used_banknotes: '$1',
+			rarely_used_banknotes: '$2'
+		};
+		expect(infoboxDenominations(box, true)).toEqual({
+			banknotes: [
+				{ use: 'current', items: ['$1'] },
+				{ use: 'rare', items: ['$2'] }
+			],
+			coins: [{ use: 'current', items: ['5 cents', '10 cents'] }]
+		});
+		expect(infoboxDenominations(box)).toEqual({ banknotes: [{ use: 'rare', items: ['$2'] }] });
+	});
+
+	it('links an article, not a section of one', () => {
+		expect(
+			infoboxDenominations({
+				frequently_used_coins: '1',
+				coin_article: '[[Zimbabwean bond coins#Banknotes]]'
+			})!.coinArticle
+		).toBe('Zimbabwean bond coins');
+	});
+});
+
+describe('denominationsByCurrency', () => {
+	const currency = (id: string, more: Partial<Currency>) =>
+		({ id, code: id, name: id, issuers: [], eras: [], wiki: 'Polish złoty', ...more }) as Currency;
+
+	it('gives a shared infobox to the currency in use whose code it carries', () => {
+		const boxes = new Map([['Polish złoty', { iso_code: 'PLN', used_coins: '1 gr, 1 zł' }]]);
+		const out = denominationsByCurrency(
+			[currency('PLN', { iso: 'PLN' }), currency('X-PLO', { validTo: 1841 })],
+			boxes
+		);
+		expect(Object.keys(out)).toEqual(['PLN']);
+	});
+});
+
+describe('withCurated', () => {
+	const cite = { citation: 'Bank', url: 'https://bank.example', quote: 'q' };
+
+	it('replaces the list it has, says where it is from, and keeps the other', () => {
+		expect(
+			withCurated(
+				{
+					banknotes: [{ use: 'common', items: ['$1', '$5'] }],
+					coins: [{ use: 'common', items: ['5 cents'] }]
+				},
+				{
+					banknotes: {
+						groups: [{ use: 'current', items: ['$5'] }],
+						cites: [cite],
+						read: '2026-12-19'
+					}
+				}
+			)
+		).toEqual({
+			banknotes: [{ use: 'current', items: ['$5'] }],
+			coins: [{ use: 'common', items: ['5 cents'] }],
+			sources: [
+				{ of: 'banknotes', citation: 'Bank', url: 'https://bank.example', read: '2026-12-19' }
+			]
+		});
+	});
+});
+
+describe('without', () => {
+	it('drops the pieces named, and a group with none left', () => {
+		expect(
+			without(
+				{
+					banknotes: [
+						{ use: 'common', items: ['QR 1'] },
+						{ use: 'rare', items: ['QR 22 (commemorative)'] }
+					]
+				},
+				['QR 22 (commemorative)']
+			)
+		).toEqual({ banknotes: [{ use: 'common', items: ['QR 1'] }] });
+	});
+});
+
+describe('COINS_AND_NOTES', () => {
+	it('leaves out the notes withdrawn in Sudan and Korea’s Olympic note', () => {
+		expect(COINS_AND_NOTES.SDG!.banknotes!.groups[0]!.items).not.toContain('LS 50');
+		expect(COINS_AND_NOTES.KRW!.banknotes!.groups[0]!.items).not.toContain('₩2,000');
 	});
 });
