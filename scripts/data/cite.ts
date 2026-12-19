@@ -6035,6 +6035,18 @@ export const mccullough1983 = (page: number, quote: string | string[]): Citation
 		'https://archivaria.ca/index.php/archivaria/article/view/12649',
 		quote
 	);
+export const mccullough1984 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`McCullough, A. B. (1984). Money and Exchange in Canada to 1900. Toronto: Dundurn, p. ${page}`,
+		archive('moneyexchangeinc0000mccu'),
+		quote
+	);
+export const graham1988 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Graham, R. J., Kennedy, E. K. & Becker, J. R. (1988). The Currency and Medals of Prince Edward Island. Willowdale: Numismatic Education Society of Canada, p. ${page}`,
+		archive('currencymedalsof0000grah'),
+		quote
+	);
 export const shortt1925 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Shortt, A. (1925). Documents relating to Canadian Currency, Exchange and Finance during the French Period, vol. 1. Ottawa, p. ${page}`,

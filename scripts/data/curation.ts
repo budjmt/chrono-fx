@@ -19,6 +19,7 @@ import {
 	logofet1911,
 	masalsky1913,
 	mccullough1983,
+	mccullough1984,
 	mulhall1869,
 	novaScotia1864,
 	read,
@@ -31,7 +32,8 @@ import {
 	lewellin1833,
 	macgregor1833,
 	surinameOrdinances,
-	lans1842
+	lans1842,
+	graham1988
 } from './cite.js';
 import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
@@ -1236,13 +1238,40 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-PEC',
 		to: 'GBP',
 		ratio: (10 / 9 + 6 / 5) / 2,
-		years: [1825, 1832],
+		years: [1825, 1826],
 		tier: 'D',
-		note: 'Rough. The currency was worth a tenth to a sixth less than sterling, so 1.11 to 1.2 to the pound: the middle is used for all these years. The treasury notes of 1825 on were losing value.',
+		note: 'Rough. The currency was worth a tenth to a sixth less than sterling, so 1.11 to 1.2 to the pound: the middle is used.',
 		cite: macgregor1833(
 			545,
 			'These prices are in Halifax currency, nominally more, but always one tenth, and sometimes one sixth, less in value than British sterling'
 		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 5.5 / (50 / 12),
+		years: [1827, 1827],
+		tier: 'C',
+		note: 'The market took the Spanish dollar of 4s 2d sterling at 5s 6d of the island’s currency from 1826 or 1827: 1.32 to the pound sterling. Official books kept it at five shillings.',
+		cite: mccullough1984(192, 'rose to 5s. 6d. currency in 1826 or 1827')
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: (10 / 9) * 1.2,
+		years: [1828, 1828],
+		tier: 'C',
+		note: 'Bills on England cost 20% over the par of 1.111 to the pound sterling.',
+		cite: mccullough1984(191, 'Bills of exchange on England brought a 20% premium')
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 5.5 / (50 / 12),
+		years: [1829, 1832],
+		tier: 'C',
+		note: 'The market took the Spanish dollar of 4s 2d sterling at 5s 6d of the island’s currency from 1826 or 1827: 1.32 to the pound sterling. Official books kept it at five shillings.',
+		cite: mccullough1984(192, 'rose to 5s. 6d. currency in 1826 or 1827')
 	},
 	{
 		id: 'X-PEC',
@@ -1259,10 +1288,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-PEC',
 		to: 'GBP',
-		ratio: 1.45,
-		years: [1835, 1838],
+		ratio: 6 / (50 / 12),
+		years: [1834, 1834],
 		tier: 'C',
-		note: 'By about 1835 the commercial rate was £140 to £150 of the island’s currency to £100 sterling: the middle is used until it settled at £150.',
+		note: 'The dollar of 4s 2d sterling was raised to six shillings of the island’s currency in 1833 or 1834: 1.44 to the pound sterling.',
+		cite: graham1988(13, 'In 1833 or 1834 the dollar was again raised, to 6s currency')
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.45,
+		years: [1835, 1835],
+		tier: 'C',
+		note: 'By about 1835 the commercial rate was £140 to £150 of the island’s currency to £100 sterling: the middle is used.',
 		cite: mccullough1983(
 			90,
 			'about 1835 the commercial exchange rate was about £140-50 currency to £100 sterling'
@@ -1271,11 +1309,26 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-PEC',
 		to: 'GBP',
-		ratio: 1.5,
-		years: [1839, 1848],
+		ratio: (10 / 9) * 1.3,
+		years: [1836, 1843],
 		tier: 'C',
-		note: 'Derived from a fixed rate. After the treasury notes of 1825 on had lost value, 20 British shillings passed for 30 shillings of the island’s currency.',
-		cite: book('chalmers-1893', 195, '30 s. island currency')
+		note: 'Bills on England cost about 30% over the par of 1.111 to the pound sterling. The sovereign passed at 29 to 30 shillings.',
+		cite: mccullough1984(
+			193,
+			'From 1836 to 1848 sterling bills on England traded at about a 30% premium which, added to the par of one-ninth, amounted to a 44% difference'
+		)
+	},
+	{
+		id: 'X-PEC',
+		to: 'GBP',
+		ratio: 1.5,
+		years: [1844, 1848],
+		tier: 'C',
+		note: 'The sovereign settled at 30 shillings of the island’s currency about 1844. Bills on England cost a little less, about 1.44 to the pound.',
+		cite: graham1988(
+			14,
+			'The market rate of sovereigns fluctuated between 29s and 30s currency until settling at the higher rate about 1844'
+		)
 	},
 	{
 		id: 'X-PEC',

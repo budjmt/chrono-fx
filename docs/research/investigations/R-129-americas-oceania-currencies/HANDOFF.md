@@ -167,11 +167,19 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
   1826–63, and the gold peso's for 1863–67 and 1876–80; p. 380 has each day of 1881. It replaces the single quotations used before, some of which were year-ends or peaks: 1840 is 374, not 500.
   Every yearly mean was checked against its months. The printed 353⅓ for 1841 doesn't fit (308), nor do 30 for 1826 (28.9) and 24.35 for 1866 (25.06).
 - **A mistake corrected:** the first version had 1.04 to the dollar for 1879 and 1880. That is Clio Infra's gold peso. It is now excluded.
-- **Prince Edward Island:** MacGregor (1833, vol. 1, p. 545), "always one tenth, and sometimes one sixth, less in value than British sterling", for 1825–32 (D); Lewellin (1833, p. 26), the sovereign at 26 to
-  27 shillings; McCullough (1983, p. 90), £140–50 by about 1835. Baldwin (_Acadiensis_) says the currency "was devalued at 38½ per cent" between 1829 and 1836, which can be read two ways, so it isn't used.
+- **Prince Edward Island:** read in McCullough (1984) and Graham (1988) on archive.org, on loan to the user. Both follow the provincial treasurer's evidence to the currency commission of 1847.
+  - 1825–26: 1.156 (D), the middle of MacGregor's range (1833, vol. 1, p. 545), "always one tenth, and sometimes one sixth, less in value than British sterling".
+  - 1827 and 1829–32: 1.32, **derived** as 5s 6d ÷ 4s 2d. The dollar "rose to 5s. 6d. currency in 1826 or 1827" (McCullough 1984, p. 192). Graham's table (p. 14) has the dollar at 4s 2d sterling.
+  - 1828: 1.333, **derived** as 10/9 × 1.2. "Bills of exchange on England brought a 20% premium" (McCullough 1984, p. 191).
+  - 1833: 1.325, from Lewellin (1833, p. 26), the sovereign at 26 to 27 shillings. McCullough (1984, p. 193) has the dollar at 6s from 1833, which would give 1.44.
+  - 1834: 1.44, **derived** as 6s ÷ 4s 2d. "In 1833 or 1834 the dollar was again raised, to 6s currency" (Graham, p. 13).
+  - 1835: 1.45, from McCullough (1983, p. 90), £140–50. Graham's table (p. 14) has £150 for a bill in October 1835, but says its rates "may represent some exceptional cases" (p. 13).
+  - 1836–43: 1.444, **derived** as 10/9 × 1.3, from bills at "about a 30% premium" (McCullough 1984, p. 193). 1844–48: 1.5, the sovereign at 30 shillings (Graham, p. 14).
+  - **Against it:** the Blue Books kept the dollar at 5s to at least 1835. McCullough takes that as the customary par, and 5s 6d as "the market exchange rate" (p. 192). A petition of 1829 asked for the
+    sovereign at 22s 6d (Graham, p. 13). So these years are C.
+  - Baldwin (_Acadiensis_) says the currency "was devalued at 38½ per cent" between 1829 and 1836, which can be read two ways, so it isn't used.
 - **Suriname:** Wolbers pp. 555 (f 24, petition of March 1807), 566 (about f 40, October 1812) and 564 (f 25, letters to July 1813); Lans (1842, p. 178), 20% fourteen years before 1828; the colony's
   tariff of 9 December 1824 (_Gouvernements-Bladen_, p. 1092), 200%. The decree of 20 December 1826 (p. 273) confirms 210%.
 - **Texas, 1840:** the auditor and comptroller's scale (Gouge p. 269): 25, 20 and 16⅔ cents, about 19 for the year.
 - **New France, 1760–64:** Burton's placard for Trois-Rivières, October 1760 (_Règne militaire en Canada_, p. 154), has the dollar at six livres.
-- **Still without a value:** Prince Edward Island in 1834; Suriname in 1792–98, 1800–06, 1808–10, 1815, 1817–20, 1822–23 and 1825. Sack (1821), _Suriname in deszelfs tegenwoordigen toestand_ (1823) and the Gouvernementsblad of 1816 had no rate.
-  McCullough's _Money and Exchange in Canada to 1900_ (1984) and Graham's _The Currency and Medals of Prince Edward Island_ (1988) may have Prince Edward Island's; archive.org only lends them, so they weren't read.
+- **Still without a value:** Suriname in 1792–98, 1800–06, 1808–10, 1815, 1817–20, 1822–23 and 1825. Sack (1821), _Suriname in deszelfs tegenwoordigen toestand_ (1823) and the Gouvernementsblad of 1816 had no rate.

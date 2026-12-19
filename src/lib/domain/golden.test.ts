@@ -1623,11 +1623,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(link('X-NSD', 'CAD')).toMatchObject({ ratio: 75 / 73, date: '1871-07-01' });
 		// Prince Edward Island: not Wikipedia's 4.866 dollars, which is the pound sterling.
 		near(of('X-PEC', 1850) / of('GBP', 1850), 1.5, 1e-4);
-		near(of('X-PEC', 1830) / of('GBP', 1830), 1.1556, 1e-3);
-		tier('X-PEC', 1830, 'D');
+		near(of('X-PEC', 1825) / of('GBP', 1825), 1.1556, 1e-3);
+		tier('X-PEC', 1825, 'D');
+		near(of('X-PEC', 1828) / of('GBP', 1828), 4 / 3, 1e-4);
+		near(of('X-PEC', 1830) / of('GBP', 1830), 1.32, 1e-4);
+		tier('X-PEC', 1830, 'C');
 		near(of('X-PEC', 1833) / of('GBP', 1833), 1.325, 1e-4);
-		none('X-PEC', 1834);
-		near(of('X-PEC', 1837) / of('GBP', 1837), 1.45, 1e-4);
+		near(of('X-PEC', 1834) / of('GBP', 1834), 1.44, 1e-4);
+		near(of('X-PEC', 1835) / of('GBP', 1835), 1.45, 1e-4);
+		near(of('X-PEC', 1837) / of('GBP', 1837), 13 / 9, 1e-4);
+		near(of('X-PEC', 1845) / of('GBP', 1845), 1.5, 1e-4);
 		near(1 / link('X-PEC', 'CAD').ratio, 3.24, 1e-6);
 
 		// New France: four livres of the country to three of France, then par, then six to the dollar.
