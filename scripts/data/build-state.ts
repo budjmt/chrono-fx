@@ -130,6 +130,8 @@ export class BuildState {
 			// Packages are covered by the lockfile (build.ts settings), and the manifest, which every
 			// step writes to, by each data file's own entry.
 			if (/(^|\/)node_modules(\/|$)/.test(rel) || rel === MANIFEST) continue;
+			// What steps keep here is checked against its own sources each time it is used.
+			if (rel.startsWith('.cache/build-state/')) continue;
 			// Looks outside the project are tsx's own (its cache, whether names here ignore case).
 			if (rel.startsWith('../') && !uses.has('content')) continue;
 			if (

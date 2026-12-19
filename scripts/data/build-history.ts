@@ -342,7 +342,8 @@ const SHORT: Record<string, string> = {
 	'ea-synthetic': 'the synthetic index'
 };
 const code = (id: CurrencyId) => id.replace(/^X-/, '');
-const num = (v: number) => v.toLocaleString('en-US', { maximumSignificantDigits: 7 });
+const sevenDigits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 7 });
+const num = (v: number) => sevenDigits.format(v);
 
 function unitNote(source: string, unit: CurrencyId, now: CurrencyId, f: number) {
 	return `${SHORT[source] ?? source} reports this year in ${code(unit)}; converted to ${code(now)}, the currency in use then, at the lineage ratio 1 ${code(unit)} = ${num(f)} ${code(now)}.`;
@@ -651,8 +652,9 @@ const AREA_UNITS: {
 		note: `${r.note} ${citeText(r.cite)}`
 	}))
 ];
+const unitsByArea = Map.groupBy(AREA_UNITS, (u) => u.area);
 const areaUnit = (area: string, year: number) =>
-	AREA_UNITS.find((u) => u.area === area && year >= (u.from ?? -Infinity) && year <= u.until);
+	unitsByArea.get(area)?.find((u) => year >= (u.from ?? -Infinity) && year <= u.until);
 
 /** What one `id` is worth in each currency of its economy at a fixed ratio to it. */
 const unitsOf = (id: CurrencyId): number[] =>
@@ -1052,9 +1054,10 @@ function extendWithRates(
 	tier: (y: number) => Tier,
 	note: (y: number) => string
 ) {
+	const years = [...rates.keys()].sort((a, b) => a - b);
 	for (let changed = true; changed;) {
 		changed = false;
-		for (const y of [...rates.keys()].sort((a, b) => a - b)) {
+		for (const y of years) {
 			const r = 1 + rates.get(y)! / 100;
 			if (!(r > 0)) continue;
 			const prev = base.get(y - 1);

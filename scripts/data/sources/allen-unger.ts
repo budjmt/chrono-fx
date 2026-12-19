@@ -12,8 +12,7 @@ import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
-import { parseCsv } from './csv.js';
-import { cached } from './fetch.js';
+import { cachedCsv } from './csv.js';
 import { metzCologneAlbus } from './metz.js';
 
 /** The DANS edition's Currencies table (CC0): doi:10.17026/dans-zsu-xavf. */
@@ -40,23 +39,36 @@ export const POUND_SILVER_CITES = [
 	)
 ];
 
-const tables = new Map<string, Promise<readonly Readonly<Record<string, string>>[]>>();
+/** The Currencies table's rows. The files are Latin-1 ("ç" in French names). */
+const currencyRows = () =>
+	cachedCsv(
+		'allen-unger-currencies.tab',
+		ALLEN_UNGER_URL,
+		['Geography', 'Name', 'Year', 'Factor', 'Metal', 'Source Location'],
+		undefined,
+		'latin1'
+	);
 
-/**
- * A cached table's rows, parsed once: the series read the same two files many times. The files are
- * Latin-1 ("ç" in French names).
- */
-function tableRows(
-	file: string,
-	url: string
-): Promise<readonly Readonly<Record<string, string>>[]> {
-	let rows = tables.get(file);
-	if (!rows) {
-		rows = cached(file, url).then((b) => parseCsv(b.toString('latin1')));
-		tables.set(file, rows);
-	}
-	return rows;
-}
+/** The Commodities table's rows. */
+const commodityRows = () =>
+	cachedCsv(
+		'allen-unger-commodities.tab',
+		COMMODITIES_URL,
+		[
+			'Commodity',
+			'Variety',
+			'Market',
+			'Standard Measure',
+			'Original Currency',
+			'Standard Currency',
+			'Item_Years',
+			'Item_Value_Original',
+			'Item_Value_Standardized',
+			'Source_Raw'
+		],
+		undefined,
+		'latin1'
+	);
 
 /**
  * The pound's grams of silver, 1209–1791, as anchors in ounces of silver: one per run of years at
@@ -201,7 +213,7 @@ async function runsOf(o: {
 	/** For a year listed twice, the value to keep (the other being the source's alternative). */
 	keep?: Partial<Record<Year, number>>;
 }): Promise<Run[]> {
-	const years = (await tableRows('allen-unger-currencies.tab', ALLEN_UNGER_URL))
+	const years = (await currencyRows())
 		.filter(
 			(r) => r.Geography === o.geography && r.Name === o.name && (!o.metal || r.Metal === o.metal)
 		)
@@ -1040,7 +1052,7 @@ const COMMODITIES_URL = 'https://ssh.datastations.nl/api/access/datafile/183974?
  * 32s. a quarter in 1750: 63 g of silver a hectolitre; Mitchell's 66 g).
  */
 export async function englishWheat(): Promise<AncientAnchor[]> {
-	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
+	const rows = await commodityRows();
 	const byYear = new Map<Year, { pence?: number; gramsPerLitre: number; rogers: boolean }>();
 	for (const r of rows) {
 		if (r.Commodity !== 'Wheat' || r.Market !== 'Southern England') continue;
@@ -1129,7 +1141,7 @@ const CLARK_WHEAT_LAST: Year = 1259;
  * a jump. C: one series' level carried back along another, with its unit and years corrected.
  */
 export async function clarkWheat(): Promise<AncientAnchor[]> {
-	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
+	const rows = await commodityRows();
 	const clark = new Map<Year, number>();
 	const rogers = new Map<Year, number>();
 	// Clark's earlier years, from his file, on Allen–Unger's terms (grams a litre, before the ×12).
@@ -1241,27 +1253,35 @@ type Observation = { item: string; year: Year; log: number };
  * fits until they settle. Returns each year's log level.
  */
 function fitIndex(obs: Observation[], weight: Map<string, number>): Map<Year, number> {
-	const items = [...weight.keys()];
-	let level = new Map(items.map((i) => [i, 0]));
-	let year = new Map<Year, number>();
-	for (let round = 0; round < 300; round++) {
-		const num = new Map<Year, number>();
-		const den = new Map<Year, number>();
-		for (const o of obs) {
-			const w = weight.get(o.item)!;
-			num.set(o.year, (num.get(o.year) ?? 0) + w * (o.log - level.get(o.item)!));
-			den.set(o.year, (den.get(o.year) ?? 0) + w);
-		}
-		year = new Map([...num].map(([y, n]) => [y, n / den.get(y)!]));
-		const sum = new Map<string, number>();
-		const count = new Map<string, number>();
-		for (const o of obs) {
-			sum.set(o.item, (sum.get(o.item) ?? 0) + o.log - year.get(o.year)!);
-			count.set(o.item, (count.get(o.item) ?? 0) + 1);
-		}
-		level = new Map(items.map((i) => [i, sum.get(i)! / count.get(i)!]));
+	// Items and years by number, so that the rounds run over plain arrays.
+	const items = new Map([...weight.keys()].map((item, i) => [item, i]));
+	const years = new Map<Year, number>();
+	for (const o of obs) if (!years.has(o.year)) years.set(o.year, years.size);
+	const itemOf = obs.map((o) => items.get(o.item)!);
+	const yearOf = obs.map((o) => years.get(o.year)!);
+	const weightOf = obs.map((o) => weight.get(o.item)!);
+	const den = new Float64Array(years.size);
+	const count = new Float64Array(items.size);
+	for (let i = 0; i < obs.length; i++) {
+		den[yearOf[i]!]! += weightOf[i]!;
+		count[itemOf[i]!]! += 1;
 	}
-	return year;
+	const level = new Float64Array(items.size);
+	const year = new Float64Array(years.size);
+	const sum = new Float64Array(items.size);
+	for (let round = 0; round < 300; round++) {
+		year.fill(0);
+		for (let i = 0; i < obs.length; i++)
+			year[yearOf[i]!]! += weightOf[i]! * (obs[i]!.log - level[itemOf[i]!]!);
+		for (let y = 0; y < year.length; y++) year[y]! /= den[y]!;
+		sum.fill(0);
+		for (let i = 0; i < obs.length; i++) {
+			const at = itemOf[i]!;
+			sum[at] = sum[at]! + obs[i]!.log - year[yearOf[i]!]!;
+		}
+		for (let k = 0; k < level.length; k++) level[k] = sum[k]! / count[k]!;
+	}
+	return new Map([...years].map(([y, i]) => [y, year[i]!]));
 }
 
 /**
@@ -1271,7 +1291,7 @@ function fitIndex(obs: Observation[], weight: Map<string, number>): Map<Year, nu
  * (fourteen before 1245) are left out.
  */
 export async function englishPrices(): Promise<Map<Year, number>> {
-	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
+	const rows = await commodityRows();
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(BASKET))
 		for (const i of items) groupOf.set(i.join('|'), group);
@@ -1327,7 +1347,7 @@ export const JAPAN_RICE_FROM: Year = 1818;
  * 1818–1871 (25–28% in the 1860s). 1713 stands alone and is left out.
  */
 export async function japanPrices(): Promise<Map<Year, number>> {
-	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
+	const rows = await commodityRows();
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(JAPAN_BASKET))
 		for (const i of items) groupOf.set(i, group);
@@ -1397,7 +1417,7 @@ export const PARIS_GROUP_COUNT = Object.keys(PARIS_BASKET).length;
  * 13% a decade.
  */
 export async function parisPrices(): Promise<Map<Year, { value: number; groups: number }>> {
-	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
+	const rows = await commodityRows();
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(PARIS_BASKET))
 		for (const i of items) groupOf.set(i, group);

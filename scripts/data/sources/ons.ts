@@ -12,7 +12,7 @@
  */
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { cached } from './fetch.js';
-import { readSheets } from './xlsx.js';
+import { cachedSheets } from './xlsx.js';
 
 const D7BT_URL =
 	'https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23';
@@ -34,7 +34,7 @@ async function official(): Promise<Map<number, number>> {
 
 /** JFDN's monthly values, averaged by calendar year (full years only). */
 async function modelled(): Promise<Map<number, number>> {
-	const sheets = readSheets(await cached('ons-cpi-1950-1988.xlsx', ONS_HISTORICAL_URL));
+	const sheets = await cachedSheets('ons-cpi-1950-1988.xlsx', ONS_HISTORICAL_URL);
 	const table = sheets.find((rows) => /^Table 6: CPI: All items index/.test(String(rows[0]?.A)));
 	if (!table) throw new Error('ONS historical CPI: Table 6 not found');
 	if (!table.some((r) => r.B === 'JFDN')) throw new Error('ONS historical CPI: JFDN not found');

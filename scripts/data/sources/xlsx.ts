@@ -2,7 +2,9 @@
  * Minimal .xlsx reader: first worksheet → rows of cell values keyed by column letter.
  * Enough for the Clio Infra files (shared strings + numbers); not a general parser.
  */
+import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
+import { cachedParsed } from './fetch.js';
 
 function unzip(buf: Buffer): Map<string, Buffer> {
 	// Locate the end-of-central-directory record, then walk the central directory.
@@ -39,6 +41,12 @@ const decode = (s: string) =>
 export type Row = Record<string, string>;
 
 export const readFirstSheet = (buf: Buffer): Row[] => readSheets(buf, 1)[0]!;
+
+/** The first `most` sheets of a downloaded workbook, kept once read (fetch.ts cachedParsed). */
+export const cachedSheets = (name: string, url: string, most = Infinity): Promise<Row[][]> =>
+	cachedParsed(name, url, fileURLToPath(import.meta.url), `${most}`, (file) =>
+		readSheets(file, most)
+	);
 
 /** The first `most` sheets, in file order. */
 export function readSheets(buf: Buffer, most = Infinity): Row[][] {

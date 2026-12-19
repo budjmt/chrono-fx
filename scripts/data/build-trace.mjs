@@ -26,6 +26,9 @@ function note(path, use) {
 	of.add(use);
 }
 
+/** For a step whose result rests on a file it found no need to read (fetch.ts cachedParsed). */
+Object.assign(globalThis, { noteRead: (/** @type {string} */ path) => note(path, 'content') });
+
 const real = { ...fs };
 /**
  * Has a function of `target` note its path arguments first.

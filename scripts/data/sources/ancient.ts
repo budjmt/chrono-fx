@@ -59,10 +59,9 @@ import {
 } from './phillips.js';
 import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './seine.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
-import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
-import { readSheets } from './xlsx.js';
+import { cachedSheets } from './xlsx.js';
 
 /** Years apart two points may be and still be joined (E): the denarius's debasement of 100–300 CE. */
 export const REACH = 100;
@@ -2591,7 +2590,7 @@ export async function babylonBarleyAll(): Promise<AncientAnchor[]> {
 	return [...jursaBarley(new Set(data.map((a) => a.year))), ...data];
 }
 export async function babylonBarley(): Promise<AncientAnchor[]> {
-	const rows = readSheets(await cached('babylon-prices.xlsx', BABYLON_URL), 1)[0]!;
+	const rows = (await cachedSheets('babylon-prices.xlsx', BABYLON_URL, 1))[0]!;
 	const byYear = new Map<Year, number[]>();
 	for (const r of rows) {
 		const year = Number(r.A);
@@ -2658,7 +2657,7 @@ export const US_FARM_DISCOUNT = 1.118;
  * farm gate's discount, so it joins the market prices either side; rated C for that.
  */
 async function usFarmWheat(): Promise<BullionRatio[]> {
-	const sheets = readSheets(await cached('ers-wheat-data-all-years.xlsx', ERS_WHEAT_URL), 60);
+	const sheets = await cachedSheets('ers-wheat-data-all-years.xlsx', ERS_WHEAT_URL, 60);
 	const table = sheets.find((s) => String(s[0]?.A ?? '').startsWith('Table 1-Wheat'));
 	if (!table) throw new Error('ERS wheat data: no Table 1');
 	const head = table[1] ?? {};
@@ -2704,7 +2703,7 @@ const WHEAT_FEW = 3;
  * per ounce of silver, the denarius's own hub, so a denarius buys wheat through silver.
  */
 export async function harperWheat(): Promise<AncientAnchor[]> {
-	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
+	const sheets = await cachedSheets('harper-2016-egypt-prices.xlsx', HARPER_URL, 40);
 	const sheet = sheets.find((s) => s[0]?.B === 'Silver_grams_per_hectoliter');
 	if (!sheet) throw new Error('Harper: no sheet of silver grams per hectolitre');
 	// His solidus-era sheet states its conversion in its header: undone, its groups are in gold.
@@ -2849,7 +2848,7 @@ export const OBOL_CITE = book('harper-2016', 814, [
  * not silver; they are left out rather than turned back into silver through the wheat prices.
  */
 export async function harperWages(): Promise<AncientAnchor[]> {
-	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
+	const sheets = await cachedSheets('harper-2016-egypt-prices.xlsx', HARPER_URL, 40);
 	const sheet = sheets.find((s) => s[0]?.C === 'grams_silver_per_day');
 	if (!sheet || sheet[0]?.B !== 'Amount_Value')
 		throw new Error('Harper: no sheet of wages in obols a day');
@@ -4712,7 +4711,7 @@ const goldInSilver = (year: Year) => {
  * denarii. Rated D: prices from a few papyri, and gold in silver estimated between 301 and 350.
  */
 async function harperGoldDenarius(): Promise<Standard[]> {
-	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
+	const sheets = await cachedSheets('harper-2016-egypt-prices.xlsx', HARPER_URL, 40);
 	const sheet = sheets.find((s) => s[0]?.C === 'Denarii_per_pound_gold');
 	if (!sheet) throw new Error("Harper's database: no sheet of gold prices in talents");
 	const byYear = new Map<Year, { papyrus: string; text: string; drachmas: number }[]>();

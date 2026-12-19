@@ -7,7 +7,13 @@ import type { Currency, CurrencyId, LineageLink, Step, Year } from './types.js';
 
 export type { When };
 
-export const linkYear = (l: LineageLink): Year => yearOf(l.date);
+/** Years by date: conversions ask for the same few hundred links' over and over. */
+const years = new Map<string, Year>();
+export function linkYear(l: LineageLink): Year {
+	let y = years.get(l.date);
+	if (y === undefined) years.set(l.date, (y = yearOf(l.date)));
+	return y;
+}
 
 /**
  * The first month (as a `monthNumber`) that belongs to the currency a link leads to: the month of
@@ -57,6 +63,8 @@ export class Lineage {
 	/** First and last month in use (as `monthNumber`s), where a dated changeover gives them. */
 	readonly #first = new Map<CurrencyId, number>();
 	readonly #last = new Map<CurrencyId, number>();
+	/** Families already worked out: the links don't change. */
+	readonly #families = new Map<CurrencyId, ReadonlySet<CurrencyId>>();
 
 	constructor(
 		readonly links: readonly LineageLink[],
@@ -191,7 +199,9 @@ export class Lineage {
 	}
 
 	/** The currencies `id` descends from or turns into (including itself). */
-	family(id: CurrencyId): Set<CurrencyId> {
+	family(id: CurrencyId): ReadonlySet<CurrencyId> {
+		const known = this.#families.get(id);
+		if (known) return known;
 		const out = new Set<CurrencyId>([id]);
 		for (const direction of ['forward', 'back'] as const) {
 			const stack = [id];
@@ -210,6 +220,7 @@ export class Lineage {
 				}
 			}
 		}
+		this.#families.set(id, out);
 		return out;
 	}
 

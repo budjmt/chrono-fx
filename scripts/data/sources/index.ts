@@ -5,9 +5,9 @@
 import { createRequire } from 'node:module';
 import { monthNumber, utcStamp, yearOf } from '../../../src/lib/domain/period.js';
 import type { Reference, Source } from '../../../src/lib/domain/types.js';
-import { parseCsv } from './csv.js';
-import { cached, cachedJson, cacheRetrievalDate, cachedText } from './fetch.js';
-import { readFirstSheet } from './xlsx.js';
+import { cachedCsv } from './csv.js';
+import { cachedJson, cacheRetrievalDate } from './fetch.js';
+import { cachedSheets } from './xlsx.js';
 
 export interface Obs {
 	/** ISO 3166 alpha-2, or an aggregate: "XC" (WB euro area), "XM" (BIS euro area), "EA". */
@@ -4922,8 +4922,9 @@ export async function worldBank(indicator: string): Promise<Obs[]> {
 // ── BIS ───────────────────────────────────────────────────────────────────────
 
 export async function bisFx(): Promise<Obs[]> {
-	const rows = parseCsv(
-		await cachedText('bis-xru.csv', 'https://stats.bis.org/api/v1/data/WS_XRU/A....?format=csv'),
+	const rows = await cachedCsv(
+		'bis-xru.csv',
+		'https://stats.bis.org/api/v1/data/WS_XRU/A....?format=csv',
 		['COLLECTION', 'REF_AREA', 'CURRENCY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	return rows
@@ -4953,9 +4954,13 @@ const printedDigits = (s: string) =>
  * where a rate is missing, the printed level stays.
  */
 export async function bisCpi(): Promise<Obs[]> {
-	const rows = parseCsv(
-		await cachedText('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv'),
-		['REF_AREA', 'UNIT_MEASURE', 'TIME_PERIOD', 'OBS_VALUE']
+	const rows = (
+		await cachedCsv('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv', [
+			'REF_AREA',
+			'UNIT_MEASURE',
+			'TIME_PERIOD',
+			'OBS_VALUE'
+		])
 	).filter((r) => r.OBS_VALUE && r.OBS_VALUE !== 'NaN');
 	const rates = new Map<string, Map<number, number>>();
 	for (const r of rows.filter((r) => r.UNIT_MEASURE === '771')) {
@@ -5011,13 +5016,11 @@ function alpha3Index(): Map<string, string> {
  * 160 economies from 1950 (versus ~25 in Clio Infra), filling the post-war gap.
  */
 export async function imfFx(): Promise<Obs[]> {
-	const rows = parseCsv(
-		await cachedText(
-			'imf-er-1948-1962.csv',
-			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.A?startPeriod=1948&endPeriod=1962',
-			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		),
-		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
+	const rows = await cachedCsv(
+		'imf-er-1948-1962.csv',
+		'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.A?startPeriod=1948&endPeriod=1962',
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE'],
+		{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
 	);
 	const a2 = alpha3Index();
 	return rows
@@ -5045,7 +5048,7 @@ const readMonth = (s: string) => {
 };
 
 const monthRows = <R extends { TIME_PERIOD: string; OBS_VALUE: string; CURRENCY?: string }>(
-	rows: R[],
+	rows: readonly R[],
 	area: (r: R) => string
 ): MonthObs[] =>
 	rows
@@ -5059,11 +5062,9 @@ const monthRows = <R extends { TIME_PERIOD: string; OBS_VALUE: string; CURRENCY?
 
 /** Monthly consumer prices (BIS): the series behind the yearly ones, for about 60 economies. */
 export async function bisCpiMonthly(): Promise<MonthObs[]> {
-	const rows = parseCsv(
-		await cachedText(
-			'bis-cpi-monthly.csv',
-			'https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..?format=csv'
-		),
+	const rows = await cachedCsv(
+		'bis-cpi-monthly.csv',
+		'https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..?format=csv',
 		['REF_AREA', 'UNIT_MEASURE', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	return monthRows(
@@ -5074,11 +5075,9 @@ export async function bisCpiMonthly(): Promise<MonthObs[]> {
 
 /** Monthly average exchange rates (BIS). */
 export async function bisFxMonthly(): Promise<MonthObs[]> {
-	const rows = parseCsv(
-		await cachedText(
-			'bis-xru-monthly.csv',
-			'https://stats.bis.org/api/v1/data/WS_XRU/M...A?format=csv'
-		),
+	const rows = await cachedCsv(
+		'bis-xru-monthly.csv',
+		'https://stats.bis.org/api/v1/data/WS_XRU/M...A?format=csv',
 		['REF_AREA', 'CURRENCY', 'TIME_PERIOD', 'OBS_VALUE']
 	);
 	return monthRows(rows, (r) => r.REF_AREA);
@@ -5090,13 +5089,11 @@ export async function bisFxMonthly(): Promise<MonthObs[]> {
  */
 export async function imfCpiMonthly(): Promise<MonthObs[]> {
 	const a2 = alpha3Index();
-	const rows = parseCsv(
-		await cachedText(
-			'imf-cpi-monthly.csv',
-			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,CPI/.CPI._T.SRP_IX.M?detail=dataonly',
-			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		),
-		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
+	const rows = await cachedCsv(
+		'imf-cpi-monthly.csv',
+		'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,CPI/.CPI._T.SRP_IX.M?detail=dataonly',
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE'],
+		{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
 	);
 	return monthRows(rows, (r) => a2.get(r.COUNTRY) ?? r.COUNTRY);
 }
@@ -5104,13 +5101,11 @@ export async function imfCpiMonthly(): Promise<MonthObs[]> {
 /** Monthly average exchange rates (IMF), national currency per US dollar. */
 export async function imfFxMonthly(): Promise<MonthObs[]> {
 	const a2 = alpha3Index();
-	const rows = parseCsv(
-		await cachedText(
-			'imf-er-monthly.csv',
-			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.M?detail=dataonly',
-			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		),
-		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE']
+	const rows = await cachedCsv(
+		'imf-er-monthly.csv',
+		'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.M?detail=dataonly',
+		['COUNTRY', 'TIME_PERIOD', 'OBS_VALUE'],
+		{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
 	);
 	return monthRows(rows, (r) => a2.get(r.COUNTRY) ?? r.COUNTRY);
 }
@@ -5134,13 +5129,11 @@ export function weoLastYear(label: string, notes: string): { year: number; fisca
 }
 
 export async function imfWeoCpi(): Promise<(Obs & { fiscal: boolean })[]> {
-	const rows = parseCsv(
-		await cachedText(
-			'imf-weo-pcpi.csv',
-			'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.PCPI.A?startPeriod=1980',
-			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
-		),
-		['COUNTRY', 'LATEST_ACTUAL_ANNUAL_DATA', 'METHODOLOGY_NOTES', 'TIME_PERIOD', 'OBS_VALUE']
+	const rows = await cachedCsv(
+		'imf-weo-pcpi.csv',
+		'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.PCPI.A?startPeriod=1980',
+		['COUNTRY', 'LATEST_ACTUAL_ANNUAL_DATA', 'METHODOLOGY_NOTES', 'TIME_PERIOD', 'OBS_VALUE'],
+		{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
 	);
 	const a2 = alpha3Index();
 	return rows
@@ -5224,8 +5217,17 @@ function countryNameIndex(): Map<string, string> {
 	return map;
 }
 
-async function clioSheet(file: string, url: string): Promise<Map<string, Map<number, number>>> {
-	const rows = readFirstSheet(await cached(file, url));
+type ClioSheet = ReadonlyMap<string, ReadonlyMap<number, number>>;
+const clioSheets = new Map<string, Promise<ClioSheet>>();
+/** A Clio Infra sheet by area and year, read once: several steps use the same one. */
+function clioSheet(file: string, url: string): Promise<ClioSheet> {
+	let sheet = clioSheets.get(file);
+	if (!sheet) clioSheets.set(file, (sheet = readClioSheet(file, url)));
+	return sheet;
+}
+
+async function readClioSheet(file: string, url: string): Promise<ClioSheet> {
+	const rows = (await cachedSheets(file, url, 1))[0]!;
 	const headerIdx = rows.findIndex((r) => Object.values(r).some((v) => /^1900(\.0)?$/.test(v)));
 	const header = rows[headerIdx]!;
 	const yearCols = Object.entries(header)
@@ -5271,7 +5273,7 @@ export async function clioFx(): Promise<Obs[]> {
 }
 
 /** Units per pound sterling, as published: which years are usable, and in what unit, is in CLIO_POUND. */
-export async function clioPoundFx(): Promise<Map<string, Map<number, number>>> {
+export async function clioPoundFx(): Promise<ClioSheet> {
 	return clioSheet('clio-fx-gbp.xlsx', dataverseFile(575905));
 }
 

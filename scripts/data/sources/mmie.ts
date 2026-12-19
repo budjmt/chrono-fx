@@ -22,8 +22,7 @@
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { citeText, wiki } from '../cite.js';
 import type { AncientAnchor } from './ancient.js';
-import { cached } from './fetch.js';
-import { readSheets } from './xlsx.js';
+import { cachedSheets } from './xlsx.js';
 
 const SITE = 'https://medievalislamiceconomy.uwo.ca';
 const FILES = {
@@ -47,7 +46,7 @@ const FILES = {
 } as const;
 type Row = Record<string, unknown>;
 const rowsOf = async (k: keyof typeof FILES): Promise<Row[]> =>
-	readSheets(await cached(FILES[k][0], encodeURI(SITE + FILES[k][1]))).flat();
+	(await cachedSheets(FILES[k][0], encodeURI(SITE + FILES[k][1]))).flat();
 
 /** The dinar's 4.25 g and the dirham's 2.97 g (coins of 698–704 averaging 2.71 g). */
 export const DINAR_DIRHAM_CITES = [

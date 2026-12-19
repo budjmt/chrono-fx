@@ -6,8 +6,7 @@
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 import { book, doc, type Citation } from '../cite.js';
-import { cached } from './fetch.js';
-import { readSheets } from './xlsx.js';
+import { cachedSheets } from './xlsx.js';
 
 const URL = 'https://unstats.un.org/unsd/amaapi/api/file/30';
 
@@ -176,7 +175,7 @@ export const UN_FILLS: {
 
 /** Every fill, in the UN's unit. */
 export async function unAmaFx() {
-	const sheets = readSheets(await cached('un-ama-rates.xlsx', URL));
+	const sheets = await cachedSheets('un-ama-rates.xlsx', URL);
 	const rows = sheets.find((s) => s.some((r) => r.D === 'IMF based exchange rate'));
 	const years = rows?.find((r) => r.A === 'CountryID');
 	if (!rows || !years) throw new Error('UN exchange rates: unexpected layout');

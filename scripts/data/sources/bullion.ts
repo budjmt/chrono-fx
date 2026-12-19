@@ -23,9 +23,8 @@
  */
 import type { Currency, Tier } from '../../../src/lib/domain/types.js';
 import { book, BOOKS, citeText, wiki, type Citation } from '../cite.js';
-import { cached } from './fetch.js';
 import { DOLLAR, DOLLAR_GRAMS, FROM, GOLD_DOLLARS_PER_POUND } from './us-mint.js';
-import { readSheets } from './xlsx.js';
+import { cachedSheets } from './xlsx.js';
 
 /**
  * The metals as catalog entries: a troy ounce each, issued by no one. No price index of their
@@ -422,7 +421,7 @@ export const WB_CMO_URL =
  * ("Gold", "Silver" in dollars an ounce; "Wheat, US HRW" in dollars a tonne).
  */
 export async function pinkSheetYearly(name: string): Promise<Map<number, number>> {
-	const rows = readSheets(await cached('wb-cmo-monthly.xlsx', WB_CMO_URL), 2)[1]!;
+	const rows = (await cachedSheets('wb-cmo-monthly.xlsx', WB_CMO_URL, 2))[1]!;
 	const header = rows.find((r) => Object.values(r).includes('Gold'));
 	if (!header) throw new Error('Pink Sheet: no Gold column');
 	const c = Object.entries(header).find(([, v]) => v === name)?.[0];

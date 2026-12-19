@@ -33,6 +33,7 @@ import {
 	GOODS_METHODS,
 	seriesResult
 } from '../../src/lib/data/coverage-series.js';
+import { KEYED, KeptResults, Reads, summaryInputs, type Worked } from './summary-reuse.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -69,7 +70,9 @@ export function buildSummary(
 	history: History,
 	snapshot: RateSnapshot,
 	/** Only these currencies (the others still take part in their conversions). */
-	only?: ReadonlySet<string>
+	only?: ReadonlySet<string>,
+	/** Told each currency before it is worked out. */
+	onStart?: (id: string) => void
 ): Omit<Summary, 'version' | 'generatedAt'> {
 	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
 	const lineage = new Lineage(history.lineage, (id) => byId.get(id));
@@ -150,6 +153,7 @@ export function buildSummary(
 	const entryOf = (id: string) => byId.get(id)?.familyOf ?? id;
 	for (const c of catalog.currencies) {
 		if (only && !only.has(c.id)) continue;
+		onStart?.(c.id);
 		const own = codesOf(c);
 		const links = (
 			f: (id: string) => Iterable<LineageLink>,
@@ -211,21 +215,15 @@ export function buildSummary(
 	return { currencies };
 }
 
-const inputs = () =>
-	[
-		read<Catalog>('static/data/core/catalog.json'),
-		read<History>('static/data/core/history.json'),
-		read<RateSnapshot>('static/data/rates/latest.json')
-	] as const;
+/** Below this many currencies, starting workers takes longer than they save. */
+const FEW = 60;
 
 /**
- * The summary built across worker threads, a share of the currencies each: every currency is
- * converted in every year, which takes a while on one thread. In the catalog's order, as one
- * thread builds it.
+ * Those `ids` worked out, across worker threads if there are many: every currency is converted in
+ * every year, which takes a while on one thread.
  */
-async function buildInParallel(): Promise<Omit<Summary, 'version' | 'generatedAt'>> {
-	const [catalog] = inputs();
-	const ids = catalog.currencies.map((c) => c.id);
+async function workOut(ids: string[]): Promise<Record<string, Worked>> {
+	if (ids.length <= FEW) return workOutHere(ids);
 	// Eight take about as long as four, competing with each other, and use 70% more processor time.
 	const n = Math.max(1, Math.min(availableParallelism(), 4));
 	// Dealt out in turn, so slow currencies (the oldest, converted over the most years) spread.
@@ -233,7 +231,7 @@ async function buildInParallel(): Promise<Omit<Summary, 'version' | 'generatedAt
 	const parts = await Promise.all(
 		shares.map(
 			(share) =>
-				new Promise<Summary['currencies']>((done, fail) => {
+				new Promise<Record<string, Worked>>((done, fail) => {
 					const w = new Worker(new URL(import.meta.url), { workerData: { summaryShare: share } });
 					w.once('message', done);
 					w.once('error', fail);
@@ -241,24 +239,47 @@ async function buildInParallel(): Promise<Omit<Summary, 'version' | 'generatedAt
 				})
 		)
 	);
-	const merged = Object.assign({}, ...parts) as Summary['currencies'];
-	return { currencies: Object.fromEntries(ids.map((id) => [id, merged[id]!])) };
+	return Object.assign({}, ...parts) as Record<string, Worked>;
 }
 
-/** In a worker of buildInParallel: its share. Not any worker thread: tests run in them too. */
+function workOutHere(ids: string[]): Record<string, Worked> {
+	const { catalog, history, snapshot } = summaryInputs(read);
+	const reads = new Reads();
+	const { currencies } = buildSummary(
+		catalog,
+		reads.watch('history', history, KEYED),
+		reads.watch('snapshot', snapshot, ['rates']),
+		new Set(ids),
+		(id) => reads.start(id)
+	);
+	return Object.fromEntries(
+		ids.map((id) => [id, { result: currencies[id]!, reads: reads.of(id) }])
+	);
+}
+
+/** In a worker of workOut: its share. Not any worker thread: tests run in them too. */
 const share = (workerData as { summaryShare?: string[] } | null)?.summaryShare;
 
-if (share) {
-	parentPort!.postMessage(buildSummary(...inputs(), new Set(share)).currencies);
-} else if (import.meta.url === `file://${process.argv[1]}`) {
-	void buildInParallel().then((summary) => {
-		const out = resolve(root, 'static/data/core/summary.json');
-		const { changed } = writeDataFile<Summary>(out, 'summary', summary);
-		const n = Object.values(summary.currencies);
-		console.log(
-			`${changed ? 'Wrote' : 'Unchanged:'} summary for ${n.length} currencies ` +
-				`(${n.filter((s) => s.prices.length).length} with price data, ` +
-				`${n.filter((s) => s.fx.length).length} with exchange rates) → static/data/core/summary.json`
-		);
-	});
+async function main() {
+	const inputs = summaryInputs(read);
+	const kept = new KeptResults(
+		resolve(root, '.cache/build-state/summary'),
+		inputs,
+		process.argv.includes('--force')
+	);
+	const ids = inputs.catalog.currencies.map((c) => c.id);
+	const stale = ids.filter((id) => !kept.get(id));
+	if (stale.length) kept.add(await workOut(stale));
+	const summary = { currencies: Object.fromEntries(ids.map((id) => [id, kept.get(id)!])) };
+	const out = resolve(root, 'static/data/core/summary.json');
+	const { changed } = writeDataFile<Summary>(out, 'summary', summary);
+	const n = Object.values(summary.currencies);
+	console.log(
+		`${changed ? 'Wrote' : 'Unchanged:'} summary for ${n.length} currencies, ${stale.length} worked out again ` +
+			`(${n.filter((s) => s.prices.length).length} with price data, ` +
+			`${n.filter((s) => s.fx.length).length} with exchange rates) → static/data/core/summary.json`
+	);
 }
+
+if (share) parentPort!.postMessage(workOutHere(share));
+else if (import.meta.url === `file://${process.argv[1]}`) await main();

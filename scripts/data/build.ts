@@ -78,7 +78,9 @@ async function run(name: string, { script, always }: Step): Promise<boolean> {
 				[
 					...['--import', 'tsx'],
 					...['--import', pathToFileURL(resolve(root, 'scripts/data/build-trace.mjs')).href],
-					resolve(root, script)
+					resolve(root, script),
+					// For what a step keeps itself (summary-reuse.ts).
+					...(force ? ['--force'] : [])
 				],
 				{
 					cwd: root,
