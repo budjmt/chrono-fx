@@ -412,6 +412,11 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-MQF', 1922), 1 + (181 * 0.00125 + 184 * 0.005) / 365, 1e-5);
 		// 1% to 27 February 1936, then 2%.
 		near(perFranc('X-MQF', 1936), 1 + (58 * 0.01 + 308 * 0.02) / 366, 1e-5);
+		// From 1938 by the governor's charge on money orders: 1%, 0.75% from 30 June 1938, 0.5% from April 1941.
+		near(perFranc('X-MQF', 1938), 1 + (180 * 0.01 + 185 * 0.0075) / 365, 1e-5);
+		near(perFranc('X-MQF', 1941), 1 + (90 * 0.0075 + 275 * 0.005) / 365, 1e-5);
+		expect(run(1, 'X-MQF', 1939, 'X-FRR', 1939, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-MQF', 1943, 'X-FRR', 1943, 'cti')).toMatchObject({ tier: 'D' });
 		near(perFranc('X-GPF', 1932), 1.0075, 1e-5);
 		near(perFranc('X-REF', 1935), 1.01, 1e-5);
 		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });

@@ -35,7 +35,14 @@ import {
 	lans1842,
 	graham1988
 } from './cite.js';
-import { GUADELOUPE, MARTINIQUE, REUNION, stepAverage, yearlyPremiums } from './island-premiums.js';
+import {
+	GUADELOUPE,
+	MARTINIQUE,
+	MARTINIQUE_ORDERS,
+	REUNION,
+	stepAverage,
+	yearlyPremiums
+} from './island-premiums.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -4089,6 +4096,15 @@ export const FX_PEGS: Peg[] = [
 			cite
 		}))
 	),
+	...yearlyPremiums(MARTINIQUE_ORDERS, 1938, 1943).map(({ year, percent, tier, cite }) => ({
+		id: 'X-MQF',
+		to: 'X-FRR',
+		ratio: 1 + percent / 100,
+		years: [year, year] as [number, number],
+		tier,
+		note: `The exchange charged in Martinique on money orders to France, set by the governor, averaged over ${year} by days: ${percent.toFixed(2)}%. The bank’s own rate isn’t known for these years; in May 1937 both went from 2% to 1%.${tier === 'D' ? ' The rate of April 1941, carried on: no later order was found.' : ''} A French franc cost ${(1 + percent / 100).toFixed(4)} Martinique francs (derived).`,
+		cite
+	})),
 	// Réunion's, the same way to 1945; then the CFA franc's rates, which its own franc kept to the end of 1974.
 	...REUNION_PREMIUM.map(({ years, percent, tier, how, cite }) => ({
 		id: 'X-REF',

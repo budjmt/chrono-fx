@@ -1640,7 +1640,7 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1894/95–1909/10 in Mingot (1912, p. 171; it gives Réunion too) and Vally (1924, pp. 56 and 63: at or near par in the war,
    never above 3% after it). Guadeloupe's 2% for 1910 was wrong: the bank dropped its premium on 20 January 1910 (Mingot
    p. 113). Légier (1905, p. 32) also says that only Guadeloupe then had an exchange to speak of. Still without a value:
-   Guadeloupe 1855–57, 1861–82 and 1938–43; Martinique 1854, 1856–57, 1861–81 and 1938–43. Of the
+   Guadeloupe 1855–57, 1861–82 and 1938–43; Martinique 1854, 1856–57 and 1861–81. Of the
    surveillance commission's yearly reports, the user downloaded 1893–94 and 1904–05 (the rest are below): Martinique 3% in 1893–94 and 1.5% cut to 0.25% on 22 March 1905. The convention of 12 November
    1926 was meant to end the exchange risk; no rate set by it was found. Réunion's franc
    (`X-REF`, 1839–1974) added 2026-12-18: the premium from Ceccaldi's table and the 1893–94 report, single dates from Renaud
@@ -1653,7 +1653,12 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    The figures the text garbles were read on the page images on 2026-12-19: Martinique's for 1890–93, 1901–02 (2½ then 1½%, where
    Ceccaldi has 2 and 1½) and 1914–15, Réunion's for 1885–86 and 1892–93, which are printed without dates. The other figures after 1910 rest on the text alone, and no other
    source read repeats them. For Réunion the reports give 7¼–10¼% in 1903–04 and 13–17¾% in 1905–06, Ceccaldi's table 7¼–18 and 15–20¾%: the
-   reports are used. Lead for 1938–43: the Journal officiel's later reports, if any were printed. Read without result: Laporte (1908), Zay (1892), the Comité de
+   reports are used. **1938–43, searched 2026-12-19** on Gallica in the user's browser: the last report found is 1936–37's (Journal officiel,
+   13 August 1939, annexes pp. 1053–1060); none for 1937–38 or later, nor any rate in Le Pour et le Contre (27 November 1938 opened; others by extract only).
+   Martinique now has the governor's charge on money orders to France: 1% from 12 May 1937 (the gazette's yearly table, extract only),
+   0.75% from 30 June 1938 and 0.5% from 1 April 1941 (Journal officiel de la Martinique, 29 March 1941, p. 372), C; 0.5% carried over 1942–43, D.
+   Left there, Gallica having asked for a captcha: two issues of that gazette of 1942 and two of 1945 (8 November, 27 December) naming the charge, the orders of 1937 and
+   1938 themselves, and any gazette of Guadeloupe or Réunion for these years. The chapter on the Banque de la Guadeloupe, 1900–1945 (Presses du Septentrion, open) gives no rate. Read without result: Laporte (1908), Zay (1892), the Comité de
    l'Amérique française's paper on the banks, the Banque de la Guadeloupe's report on its privilege. It has no symbol or picture yet.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
    publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
