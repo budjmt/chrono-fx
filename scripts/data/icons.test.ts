@@ -1,6 +1,10 @@
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import {
+	cachedPicture,
 	choosePictures,
 	flagIn,
 	flagOver,
@@ -241,5 +245,22 @@ describe('mayShow', () => {
 		expect(mayShow('a.jpg', 'CC BY-SA 4.0')).toBe(true);
 		expect(mayShow('a.jpg', 'Attribution-NoDerivs')).toBe(false);
 		expect(mayShow('a.jpg', 'Fair use')).toBe(false);
+	});
+});
+
+describe('cachedPicture', () => {
+	it('makes a picture once, and leaves no partial file', async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'pictures-'));
+		try {
+			const path = join(dir, 'new', 'a.png');
+			let made = 0;
+			const make = async () => Buffer.from(`picture ${++made}`);
+			expect((await cachedPicture(path, make)).toString()).toBe('picture 1');
+			expect((await cachedPicture(path, make)).toString()).toBe('picture 1');
+			expect(made).toBe(1);
+			expect(readdirSync(join(dir, 'new'))).toEqual(['a.png']);
+		} finally {
+			rmSync(dir, { recursive: true });
+		}
 	});
 });

@@ -23,6 +23,25 @@ const CAP = 714;
 /** Space either side of a sign, in font units. */
 const SIDE = 70;
 
+/**
+ * The dates every build gives the font: 2026-01-01, in seconds since 1904 as fonts count them.
+ * opentype.js writes the time of the build, which changed the file each time.
+ */
+const FONT_DATE = BigInt(Date.UTC(2026, 0, 1) / 1000 + 2082844800);
+
+/** Set the created and modified dates in an OpenType font's `head` table, in place. */
+function setDates(otf: Buffer): void {
+	for (let i = 0; i < otf.readUInt16BE(4); i++) {
+		const record = 12 + 16 * i;
+		if (otf.toString('latin1', record, record + 4) !== 'head') continue;
+		const head = otf.readUInt32BE(record + 8);
+		otf.writeBigInt64BE(FONT_DATE, head + 20);
+		otf.writeBigInt64BE(FONT_DATE, head + 28);
+		return;
+	}
+	throw new Error('The font has no head table');
+}
+
 /** The font as WOFF2, from each sign's character and SVG source. */
 export async function buildSignFont(signs: { char: string; svg: string }[]): Promise<Buffer> {
 	const stream = new SVGIcons2SVGFontStream({
@@ -60,6 +79,8 @@ export async function buildSignFont(signs: { char: string; svg: string }[]): Pro
 		g.advanceWidth = (g.advanceWidth ?? 0) + 2 * SIDE;
 	}
 	const otf = Buffer.from(font.toArrayBuffer());
+	// Before subsetting, which works out the checksums again.
+	setDates(otf);
 	return subsetFont(otf, signs.map((s) => s.char).join(''), { targetFormat: 'woff2' });
 }
 

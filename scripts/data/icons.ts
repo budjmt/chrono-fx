@@ -20,7 +20,15 @@
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	readdirSync,
+	renameSync,
+	rmSync,
+	writeFileSync
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newestFirst } from './picture-year.js';
@@ -61,6 +69,9 @@ import {
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const FLAG_ICONS = resolve(dirname(require.resolve('flag-icons/package.json')), 'flags/4x3');
+const flagIconPath = (territory: string) => resolve(FLAG_ICONS, `${territory.toLowerCase()}.svg`);
+/** Width in pixels of the pictures cells are drawn from: flags of the time, and photos. */
+const [FLAG_WIDTH, PHOTO_WIDTH] = [240, 480];
 export const SPRITE_PATH = resolve(root, 'src/lib/assets/icons.webp');
 /** Copies of pictures from outside Commons, shown in the gallery in their place (OUTSIDE_FILES). */
 export const PICTURES_DIR = resolve(root, 'static/pictures');
@@ -93,6 +104,24 @@ async function mapLimit<T, R>(
  * Not under .cache/catalog, whose time of last change dates the sources (catalogRetrievalDate).
  */
 const COPY_CACHE = resolve(root, '.cache/outside-copy');
+/** Drawn cells, as raw RGBA, by a hash of what makes them (cellKey). */
+const CELL_CACHE = resolve(root, '.cache/cells');
+/** Encoded sprites, by a hash of their cells, the settings and sharp's version. */
+const SPRITE_CACHE = resolve(root, '.cache/sprite');
+
+/**
+ * The picture cached at `path`, made and kept there the first time. Written under another name,
+ * then renamed, so a build running beside this one never reads half a file.
+ */
+export async function cachedPicture(path: string, make: () => Promise<Buffer>): Promise<Buffer> {
+	if (existsSync(path)) return readFileSync(path);
+	const made = await make();
+	mkdirSync(dirname(path), { recursive: true });
+	const partial = `${path}.${process.pid}`;
+	writeFileSync(partial, made);
+	renameSync(partial, path);
+	return made;
+}
 
 /** A picture used without a free license (D15): the icon only where no free one is, stored small. */
 export const isRestricted = (file: string) => OUTSIDE_FILES[file]?.use !== undefined;
@@ -510,18 +539,19 @@ export function objectBox(
 		const v = edge.map((i) => pixels[i + c]!).sort((a, b) => a - b);
 		return v[v.length >> 1]!;
 	};
-	const bg = [0, 1, 2].map(median);
+	const [r, g, b] = [median(0), median(1), median(2)];
 	const ink = new Uint8Array(width * height);
-	for (let y = 0; y < height; y++)
-		for (let x = 0; x < width; x++) {
-			const i = at(x, y);
-			if (alpha && pixels[i + 3]! < 128) continue;
-			if (clearEdge) ink[y * width + x] = 1;
-			else {
-				const d = Math.max(...[0, 1, 2].map((c) => Math.abs(pixels[i + c]! - bg[c]!)));
-				if (d > 40) ink[y * width + x] = 1;
-			}
-		}
+	// Plain arithmetic, with no arrays made: this runs for every pixel of every picture.
+	for (let k = 0, i = 0; k < ink.length; k++, i += channels) {
+		if (alpha && pixels[i + 3]! < 128) continue;
+		if (
+			clearEdge ||
+			Math.abs(pixels[i]! - r) > 40 ||
+			Math.abs(pixels[i + 1]! - g) > 40 ||
+			Math.abs(pixels[i + 2]! - b) > 40
+		)
+			ink[k] = 1;
+	}
 
 	let box: Box = { left: 0, top: 0, width, height };
 	/**
@@ -590,15 +620,56 @@ const CRISP = { sigma: 1, saturation: 1.2, contrast: 1.15, offset: -18 };
 
 /** One sprite cell for `p`, as raw RGBA. */
 async function render(p: Plan): Promise<Buffer> {
-	const raw = await draw(p);
-	return p.kind === 'flag' || p.kind === 'era-flag' ? raw : crisp(raw);
+	return cachedPicture(resolve(CELL_CACHE, `${await cellKey(p)}.raw`), async () => {
+		const raw = await draw(p);
+		return p.kind === 'flag' || p.kind === 'era-flag' ? raw : crisp(raw);
+	});
+}
+
+/** The flag-icons file `p` is drawn from, if it is: a current flag, or a flag of the time still in use. */
+const flagIconOf = (p: Plan): string | undefined =>
+	p.kind === 'flag'
+		? p.territory
+		: p.kind === 'era-flag' && p.current && hasCurrentFlag(p.current)
+			? p.current
+			: undefined;
+
+/**
+ * A hash of what makes a cell: the picture's bytes, how the plan has it cut, the settings, sharp's
+ * version, and the functions that draw it, so a change to any of them draws it again.
+ */
+async function cellKey(p: Plan): Promise<string> {
+	const flag = flagIconOf(p);
+	let source: Buffer;
+	if (flag) source = readFileSync(flagIconPath(flag));
+	else {
+		const { file } = p as Extract<Plan, { file: string }>;
+		const outside = OUTSIDE_FILES[file];
+		source = outside
+			? await outsideBytes(outside)
+			: await commonsThumb(file, p.kind === 'era-flag' ? FLAG_WIDTH : PHOTO_WIDTH);
+	}
+	const cut = {
+		kind: flag ? 'flag' : p.kind,
+		...('crop' in p ? { crop: p.crop } : {}),
+		...('round' in p ? { round: p.round } : {}),
+		...('trim' in p ? { trim: p.trim } : {}),
+		whole: 'file' in p && mustStayWhole(p.file)
+	};
+	const code = [draw, pictureAt, objectBox, crisp].map(String);
+	return createHash('sha256')
+		.update(
+			JSON.stringify({ cut, CELL, CRISP, FLAG_WIDTH, PHOTO_WIDTH, sharp: sharp.versions, code })
+		)
+		.update(source)
+		.digest('hex');
 }
 
 async function draw(p: Plan): Promise<Buffer> {
 	const [W, H] = CELL;
 	const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
 	if (p.kind === 'flag') {
-		return sharp(resolve(FLAG_ICONS, `${p.territory.toLowerCase()}.svg`), { density: 300 })
+		return sharp(flagIconPath(p.territory), { density: 300 })
 			.resize(W, H, { fit: 'cover' })
 			.ensureAlpha()
 			.raw()
@@ -607,16 +678,16 @@ async function draw(p: Plan): Promise<Buffer> {
 	// A flag of the time that is still in use shares its cell with the current flag (pictureKey),
 	// so it is drawn the same way, or whichever came first would decide both: BOB showed BOL's
 	// state flag with the coat of arms.
-	if (p.kind === 'era-flag' && p.current && hasCurrentFlag(p.current))
-		return draw({ kind: 'flag', territory: p.current, alt: p.alt });
+	const current = flagIconOf(p);
+	if (current) return draw({ kind: 'flag', territory: current, alt: p.alt });
 	if (p.kind === 'era-flag') {
-		return sharp(await pictureAt(p.file, 240))
+		return sharp(await pictureAt(p.file, FLAG_WIDTH))
 			.resize(W, H, { fit: 'cover' })
 			.ensureAlpha()
 			.raw()
 			.toBuffer();
 	}
-	let img = sharp(await pictureAt(p.file, 480));
+	let img = sharp(await pictureAt(p.file, PHOTO_WIDTH));
 	if (mustStayWhole(p.file))
 		return img
 			.resize(W, H, { fit: 'contain', background: transparent })
@@ -840,26 +911,29 @@ export async function buildIcons(
 			top: Math.floor(c.index / COLUMNS) * PH
 		}))
 	);
-	const sprite = await sharp({
-		create: {
-			width: COLUMNS * PW,
-			height: rows * PH,
-			channels: 4,
-			background: { r: 0, g: 0, b: 0, alpha: 0 }
-		}
-	})
-		.composite(placed)
-		// Near-lossless: flags' flat colours and fine patterns stay crisp, without lossy
-		// compression's blocks and fringes, at a fraction of fully lossless size.
-		.webp({ nearLossless: true, quality: SPRITE_QUALITY, effort: 6 })
-		.toBuffer();
+	const canvas = {
+		width: COLUMNS * PW,
+		height: rows * PH,
+		channels: 4 as const,
+		background: { r: 0, g: 0, b: 0, alpha: 0 }
+	};
+	// Near-lossless: flags' flat colours and fine patterns stay crisp, without lossy
+	// compression's blocks and fringes, at a fraction of fully lossless size.
+	const encoding = { nearLossless: true, quality: SPRITE_QUALITY, effort: 6 };
+	// Encoding takes one thread several seconds, so it is done only when a cell has changed.
+	const hash = createHash('sha256').update(
+		JSON.stringify({ canvas, encoding, cell: [PW, PH], sharp: sharp.versions })
+	);
+	for (const p of placed) hash.update(p.input);
+	const sprite = await cachedPicture(resolve(SPRITE_CACHE, `${hash.digest('hex')}.webp`), () =>
+		sharp({ create: canvas }).composite(placed).webp(encoding).toBuffer()
+	);
 	mkdirSync(dirname(SPRITE_PATH), { recursive: true });
 	const old = existsSync(SPRITE_PATH) ? readFileSync(SPRITE_PATH) : undefined;
 	if (!old?.equals(sprite)) writeFileSync(SPRITE_PATH, sprite);
 
 	// The gallery's copies of pictures from outside Commons; any no longer used are removed.
 	mkdirSync(PICTURES_DIR, { recursive: true });
-	mkdirSync(COPY_CACHE, { recursive: true });
 	const kept = new Set<string>();
 	const copies = credits.flatMap((c) => {
 		const outside = OUTSIDE_FILES[c.file];
@@ -876,19 +950,15 @@ export async function buildIcons(
 			)
 			.update(source)
 			.digest('hex');
-		const cached = resolve(COPY_CACHE, `${key}.webp`);
-		let copy: Buffer;
-		if (existsSync(cached)) copy = readFileSync(cached);
-		else {
+		const copy = await cachedPicture(resolve(COPY_CACHE, `${key}.webp`), async () => {
 			const resized = await sharp(source)
 				.resize(size, size, { fit: 'inside', withoutEnlargement: true })
 				.png()
 				.toBuffer();
-			copy = await sharp(settings.specimen ? await overprintSpecimen(resized) : resized)
+			return sharp(settings.specimen ? await overprintSpecimen(resized) : resized)
 				.webp({ quality: settings.quality, effort: settings.effort })
 				.toBuffer();
-			writeFileSync(cached, copy);
-		}
+		});
 		const path = resolve(PICTURES_DIR, local);
 		if (!(existsSync(path) && readFileSync(path).equals(copy))) writeFileSync(path, copy);
 	});

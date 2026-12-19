@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import opentype from 'opentype.js';
 import subsetFont from 'subset-font';
 import { buildSignFont } from './sign-font.js';
@@ -20,5 +20,17 @@ describe('buildSignFont', () => {
 		expect(font.charToGlyphIndex('⃁')).toBeGreaterThan(0);
 		expect(font.charToGlyphIndex('⃂')).toBeGreaterThan(0);
 		expect(font.charToGlyphIndex('⃃')).toBe(0);
+	});
+
+	afterEach(() => vi.useRealTimers());
+	it('makes the same bytes whenever it is built', async () => {
+		const sign = {
+			char: '⃁',
+			svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>'
+		};
+		vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2026, 5, 1) });
+		const before = await buildSignFont([sign]);
+		vi.setSystemTime(Date.UTC(2027, 5, 1));
+		expect((await buildSignFont([sign])).equals(before)).toBe(true);
 	});
 });
