@@ -166,7 +166,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | claimed    | Claude Code | R-100, R-116                                 |
 | [R-126](#r-126) | Events for Asian and African currencies that have ended                          | P2  | claimed    | Claude Code | R-100, R-116                                 |
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | claimed    | Claude Code |                                              |
-| [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | claimed    | Claude Code | R-118                                        |
+| [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | claimed    | Claude Code | R-024                                        |
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | claimed    | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
@@ -5085,6 +5085,10 @@ On 2026-12-19, 187 currencies had no quoted passage of their own. Of these, 57 h
 SVC, ARM, HRK, ARL, X-MWP, X-HUP, SRD, TPE, X-HTA, X-HTB, X-PTR, X-NGP, X-XWD, DDM, BSD, X-SKS, KRW, X-KPA, LVL, SSP,
 X-CLS, JOD, GNS, X-NYC, EGP, TRL, TRY, X-EGQ, BND, MGA, LSL, MTL, AFA, AFN, ETB, ILS, PTE, STD, X-ZAP, XPF, X-PGM,
 X-LKR, LBP, BYB, BYN, BYR, MOP, X-CNR, CSD, RSD, X-RSN, X-RSO, BBD, TOP, X-SCC, MMK.
+
+**Done 2026-12-19 by Claude Code** (commit `R-128: …`; [report](investigations/R-128-fuller-histories/REPORT.md)): each of the 57 has passages
+of its own in `scripts/data/sources/histories.ts`. Their text goes from 33,623 characters to 80,058; the shortest is the Timorese escudo's (912).
+Central banks, laws, the IMF and published histories are quoted where open; 23 rest on Wikipedia alone.
 
 - **Question:** as R-118: why each was made, what it replaced, what happened to its value and how it ended.
 - **Scope:** as R-118, in `scripts/data/sources/histories.ts`, in the sources' own words. Central banks and laws

@@ -1235,6 +1235,50 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
 		html: true
 	},
+	'frwiki-gourde': {
+		citation: 'Wikipédia (French), “Gourde (monnaie)”',
+		url: 'https://fr.wikipedia.org/wiki/Gourde_(monnaie)',
+		text: 'https://fr.wikipedia.org/w/index.php?title=Gourde_(monnaie)&action=render',
+		html: true
+	},
+	'dewiki-neuguinea-mark': {
+		citation: 'Wikipedia (German), “Neuguinea-Mark”',
+		url: 'https://de.wikipedia.org/wiki/Neuguinea-Mark',
+		text: 'https://de.wikipedia.org/w/index.php?title=Neuguinea-Mark&action=render',
+		html: true
+	},
+	'skwiki-koruna-1939': {
+		citation: 'Wikipédia (Slovak), “Koruna slovenská” (1939–1945)',
+		url: 'https://sk.wikipedia.org/wiki/Koruna_slovensk%C3%A1',
+		text: 'https://sk.wikipedia.org/w/index.php?title=Koruna_slovensk%C3%A1&action=render',
+		html: true
+	},
+	'cswiki-koruna-1939': {
+		citation: 'Wikipedie (Czech), “Koruna slovenská” (1939–1945)',
+		url: 'https://cs.wikipedia.org/wiki/Koruna_slovensk%C3%A1',
+		text: 'https://cs.wikipedia.org/w/index.php?title=Koruna_slovensk%C3%A1&action=render',
+		html: true
+	},
+	'cbn-currency-history': {
+		citation: 'Central Bank of Nigeria, History of Nigerian Currency',
+		url: 'https://www.cbn.gov.ng/currency/historycur.html',
+		text: 'https://www.cbn.gov.ng/currency/historycur.html',
+		html: true
+	},
+	'ccpl-cash-credit': {
+		citation:
+			'Butler, N. (2024). Cash and Credit in South Carolina before the U.S. Dollar. Charleston County Public Library, Charleston Time Machine',
+		url: 'https://www.ccpl.org/charleston-time-machine/cash-and-credit-south-carolina-us-dollar',
+		text: 'https://www.ccpl.org/charleston-time-machine/cash-and-credit-south-carolina-us-dollar',
+		html: true
+	},
+	/** The scan's text layer; public domain. */
+	'hickcox-1866': {
+		citation:
+			'Hickcox, J. H. (1866). A History of the Bills of Credit or Paper Money Issued by New York, from 1709 to 1789. Albany: J. H. Hickcox & Co.',
+		url: 'https://archive.org/details/historyofbillsof00hick',
+		text: 'https://archive.org/download/historyofbillsof00hick/historyofbillsof00hick_djvu.txt'
+	},
 	// The ordinance of 1776 dividing every riksdaler into 48 skilling (R-074).
 	'svwiki-skilling': {
 		citation: 'Wikipedia (Swedish), “Skilling”',

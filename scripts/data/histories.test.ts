@@ -21,6 +21,16 @@ describe('histories', () => {
 			expect(text.join('').length, id).toBeGreaterThan(400);
 		}
 	});
+	it('cover the 57 currencies whose articles open with under 700 characters (R-128)', () => {
+		const short =
+			'KWD SVC ARM HRK ARL X-MWP X-HUP SRD TPE X-HTA X-HTB X-PTR X-NGP X-XWD DDM BSD X-SKS KRW X-KPA LVL SSP X-CLS JOD GNS X-NYC EGP TRL TRY X-EGQ BND MGA LSL MTL AFA AFN ETB ILS PTE STD X-ZAP XPF X-PGM X-LKR LBP BYB BYN BYR MOP X-CNR CSD RSD X-RSN X-RSO BBD TOP X-SCC MMK';
+		for (const id of short.split(' ')) {
+			const h = HISTORIES.filter((x) => x.id === id);
+			expect(h, id).toHaveLength(1);
+			const text = quotations(h[0]!).flatMap((q) => q.paragraphs);
+			expect(text.join('').length, id).toBeGreaterThan(400);
+		}
+	});
 	it('have one entry per currency', () => {
 		const ids = HISTORIES.map((h) => h.id);
 		expect(new Set(ids).size).toBe(ids.length);
