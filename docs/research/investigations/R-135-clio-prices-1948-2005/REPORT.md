@@ -16,7 +16,7 @@ The indices are whole numbers, so a yearly rate worked out from them (all **deri
 
 ## Result
 
-About 45 economies were compared. Most agree within rounding, year by year. Seven do not, and an eighth can be joined up.
+About 45 economies were compared. Most agree within rounding, year by year. Eight do not, and Mauritius can be joined up.
 
 | Economy     | Years          | App, %                                             | UN, %                                             | Price level before, app ÷ UN |
 | ----------- | -------------- | -------------------------------------------------- | ------------------------------------------------- | ---------------------------- |
@@ -28,20 +28,22 @@ About 45 economies were compared. Most agree within rounding, year by year. Seve
 | Venezuela   | 1946–51        | 10.8, 10.4, 7.1, −2.7, −1.1, 6.3                   | 4.4, 9.9, 9.0, 8.2, 1.1, 7.5                      | 1.01 (with 1964)             |
 | Venezuela   | 1964           | 10.5                                               | 2.0                                               | 0.92                         |
 | Nigeria     | 1958–59        | −6.8, 1.8                                          | 0.0, 4.0                                          | 1.10                         |
+| Ghana | 1962–63 | −0.8, 17.4 | 9.1, 4.2 | 0.98 |
 | Mauritius   | 1957–60        | not joined                                         | 2.0 over the three years (99 to 101)              | –                            |
 
 - **Bolivia.** The worst: amounts from before 1960 come out 2.7 times too high in today's money. The app's 1961–69 match the UN. The 198% is where Clio Infra's rates meet the World Bank's index (no cause found).
 - **Haiti.** The UN has 99 in 1948, 101 in 1951 (fewer than 12 months), 108 in 1952 and 100 in 1953. The app has 210, 145, 121 and 100. Amounts of 1948 come out at less than half. The UN has nothing for 1949 and 1950.
 - **Uruguay.** The app repeats 1950's fall in 1951 and then runs a year late to 1959 (an inference from the pattern), so the 40% of 1959 is lost. Amounts from before 1951 come out 31% too low.
 - **Iran.** 1954's rise is in 1953. Only 1953's own level is wrong, 15% too high.
+- **Ghana.** 1962's rise is in 1963, so 1962's own level is 11% too low. The UN's table marks a break between 1962 and 1964.
 - **Venezuela.** The UN has a new index from 1962, so 1964's 2% is safe (100 to 102). To 1944 it has food only.
 - **Mauritius.** The app says no source links its prices of 1946–57 to later ones. The UN's table does: 104, 103, 101, 100, 99, 100, 99, 101 and 100 for 1953–61, within three points of the app's to 1957 on the same base.
 
 ## Agreeing with the UN
 
 Within two points a year, or the same over the period: Algeria, Argentina, Bolivia to 1959, Burma, Ceylon, Chile, Colombia, Costa Rica, Côte d'Ivoire, Cyprus, the Dominican Republic, Ecuador, Egypt, El Salvador, Finland,
-France, Ghana, Greece, Guatemala, India, Iraq, Israel, Jamaica, Kenya, Malaya, Malta, Mexico, Morocco, Mozambique, Pakistan, Panama, Paraguay, Peru, the Philippines, Poland, Rhodesia (North and South), Sierra Leone, Surinam
-and Syria. Tunisia is within 3% over 1958–62.
+France, Ghana to 1961, Greece, Guatemala, India, Iraq, Israel, Jamaica, Kenya, Malaya, Malta, Mexico, Morocco, Mozambique, Pakistan, Panama, Paraguay, Peru, the Philippines, Poland, Rhodesia (North and South), Sierra Leone, Surinam,
+Syria and Thailand. Two differ in single years and then meet again: Paraguay (1954: 28.9% and 20%) and Tunisia (up to 7% apart in 1959–61, 3% by 1962).
 
 - **Brazil:** the app and the UN's São Paulo index differ in single years (1959: 25% and 37%) but reach the same level by 1960–69. Cities may differ; no change.
 - **After 1970:** Mozambique 1996–2002, Sierra Leone 1981–89 and 1996–2005, Tunisia 1981–83, Venezuela 1981–84 and 2000–07, Zambia 1981–85 and Zimbabwe 1981–2001 match.

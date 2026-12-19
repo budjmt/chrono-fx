@@ -5233,4 +5233,4 @@ P1 · Suited to: Claude Code · Origin: [R-115](#r-115) (2026-12-19), where Nica
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
 
 **Researched 2026-12-19 by Claude Code; blocked on the user's decision** ([report](investigations/R-135-clio-prices-1948-2005/REPORT.md)). Most of about 45 economies agree. Wrong: Bolivia 1960 (prices before it 2.7 times too low),
-Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuela 1946–51 and 1964 and Nigeria 1958–59. Mauritius 1946–57 can be joined to its later prices.
+Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuela 1946–51 and 1964, Nigeria 1958–59 and Ghana 1962–63. Mauritius 1946–57 can be joined to its later prices.
