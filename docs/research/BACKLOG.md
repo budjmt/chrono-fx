@@ -3390,6 +3390,9 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     and the National Library's newspapers didn't answer.
   - MDC: legis.md, Moldova's register of laws, has a bot check.
 
+  A twentieth pass, 2026-12-20: X-VNQ `q.`, from an arithmetic printed at Tân Định in 1885, read on the image. The same page
+  has "của chú Cam 167 q." (image 37).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

@@ -175,7 +175,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-VCC    | St Vincent pound                          | D (4)  | A (9)  |                                               | its country in the text                                           |
 | X-VEP    | Venezuelan peso                           | B (7)  | A (9)  | History                                       | its years in the text                                             |
 | X-VNL    | Vietnamese đồng (1975–1978)               | B (8)  | A (9)  |                                               | 600+ characters of text                                           |
-| X-VNQ    | Vietnamese quan                           | B (7)  | A (9)  |                                               | a symbol                                                          |
 | X-XAR    | Athenian drachma                          | C (6)  | A (9)  | Athenian coinage                              | price or exchange-rate data                                       |
 | X-XBS    | Babylonian shekel (of silver)             | C (5)  | A (9)  |                                               | price or exchange-rate data                                       |
 | X-XEP    | English penny (before 1209)               | B (8)  | A (9)  |                                               | a symbol                                                          |
@@ -559,6 +558,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-VGC    | Virgin Islands pound                      | D (4)  | A (10) |                                               |                                                                   |
 | X-VID    | Danish West Indian daler                  | B (8)  | A (10) |                                               |                                                                   |
 | X-VIR    | Danish West Indian rigsdaler              | B (8)  | A (10) |                                               |                                                                   |
+| X-VNQ    | Vietnamese quan                           | B (8)  | A (10) |                                               |                                                                   |
 | X-WSP    | Western Samoan pound                      | B (8)  | A (10) |                                               |                                                                   |
 | X-XCA    | Central American peso                     | B (8)  | A (10) |                                               |                                                                   |
 | X-XCD    | Confederate States dollar                 | A (10) | A (10) |                                               |                                                                   |

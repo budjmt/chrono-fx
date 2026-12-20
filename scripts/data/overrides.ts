@@ -12650,6 +12650,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-VNQ': {
+		symbol: 'q.',
+		cite: read(
+			'Bổn dạy phép toán (Éléments d’arithmétique), second edition (Tân Định: Imprimerie de la Mission, 1885), exercise 15; image 36',
+			'https://archive.org/details/bon-day-phep-toan_202509/page/n36',
+			'2 người ăn 168 quan tiền công; còn 3 người kia ăn hết 223 q.'
+		),
+		note: 'For “quan”, after the amount.'
+	},
+	// R-057
 	'X-OTK': {
 		symbol: 'غروش',
 		cite: read(
