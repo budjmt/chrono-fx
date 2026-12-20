@@ -12617,6 +12617,139 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-057
+	'X-ITH': {
+		symbol: 'L.',
+		cite: read(
+			'Giornale di Roma, July 1868, a legal notice; image 7',
+			'https://archive.org/details/giornale-di-roma-1868-07-images/page/n7',
+			'pari a L. 439 03 8'
+		)
+	},
+	'X-ITR': {
+		symbol: 'sc.',
+		cite: read(
+			'Raccolta delle leggi e disposizioni di pubblica amministrazione nello Stato Pontificio (Rome, 1840), a prize; image 42',
+			'https://archive.org/details/bub_gb_hk_yh7bxcXoC/page/n42',
+			'un premio di sc.3 per ogni cantajo'
+		)
+	},
+	'X-ITV': {
+		symbol: 'A. L.',
+		cite: read(
+			'Gazzetta Uffiziale di Venezia, November 1857, a gift to charity; image 5',
+			'https://archive.org/details/GUV1857-11/page/n5',
+			'sulla Cassa di risparmio in Pavia, A. L. 8000.'
+		),
+		note: 'For “austriache lire”. The same gazette more often prints “austr. L.”, and an engineer’s reply of 1841 has “L. A.”.'
+	},
+	'X-MTS': {
+		symbol: 'Sc.',
+		cite: read(
+			'Malta’s salaries on 1 January 1816, in the Malta papers printed for Parliament, 1802–1854; image 193',
+			'https://archive.org/details/gibraltar-and-malta-miscellaneous-papers_1802-1854/page/n193',
+			'2 Clerks, at Sc. 1,080 each'
+		),
+		also: read(
+			'George Mitrovich, The Cause of the People of Malta (London, 1836), a merchants’ letter; image 56',
+			'https://archive.org/details/causepeoplemalt00mitrgoog/page/n56',
+			'duty of Sc. 3. 7. 4. to Sc. 3. 10. 16. of Malta'
+		),
+		note: 'Both were printed in London after the scudo had given way to sterling; the first copies a return from Malta.'
+	},
+	'X-ESR': {
+		symbol: 'rs.',
+		cite: read(
+			'Gaceta de Madrid, 12 January 1828, a sum turned into reales; image 24',
+			'https://archive.org/details/bub_gb_88CcexDIPxkC/page/n24',
+			'esto es, unos 46.545,600 rs.'
+		),
+		also: read(
+			'Boletín Oficial de la provincia de Soria, 16 January 1843, its subscription price; front page',
+			'https://archive.org/details/BoletinOficialProvinciaSoria_18430116/page/n0',
+			'Precio de suscripcion, 5 rs. al mes'
+		)
+	},
+	'X-DEI': {
+		symbol: 'Rthlr.',
+		cite: read(
+			'Paul Jacob Marperger, Das in Natur- und Kunst-Sachen neu-eröffnete Kauffmanns-Magazin (Hamburg, 1708), a worked sum; image 1382',
+			'https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382',
+			'1500. Rthlr. bleiben 1185. Rthlr.'
+		),
+		note: 'The same page also prints “Rthl.”, “Rtlr.” and “Rtl.”.'
+	},
+	'X-SRC': {
+		symbol: 'ƒ',
+		cite: read(
+			'Geprivilegeerde Surinaamsche Courant, 17 February 1825, notes issued; front page',
+			'https://archive.org/details/ddd_010941788_mpeg21/page/n0',
+			'Stuks á ƒ 10:—'
+		)
+	},
+	'X-CWP': {
+		symbol: 'Ps.',
+		cite: read(
+			'De Curaçaosche Courant, 15 August 1818, the price of gin; image 1',
+			'https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1818-08-15/page/n1',
+			'Jenever in pypen . . . . . Ps. 12 0 0'
+		),
+		also: read(
+			'Journal of the government of Curaçao, 14 October 1823, in manuscript; image 17',
+			'https://archive.org/details/NL-HaNA_2.10.01_3640/page/n17',
+			'Ps. 10,124.7.2'
+		)
+	},
+	'X-VEP': {
+		symbol: '$',
+		cite: read(
+			'Libro amarillo de la República de Venezuela (Ministry of Foreign Affairs, 1861), merchants’ losses; image 78',
+			'https://archive.org/details/libroamarillode05extegoog/page/n78',
+			'una pérdida de $ 10.000'
+		)
+	},
+	'X-PEP': {
+		symbol: 'ps.',
+		cite: read(
+			'Rejistro oficial: Coleccion diplomatica (Lima, 1858), Peru’s debt to Colombia; image 31',
+			'https://archive.org/details/rejistrooficial00perugoog/page/n31',
+			'(633,694 ps. 15/100.)'
+		)
+	},
+	'X-XCA': {
+		symbol: 'ps.',
+		cite: read(
+			'Gaceta de Guatemala, August 1854, food prices; image 8',
+			'https://archive.org/details/gac17unseguat/page/n8',
+			'Harina, á 8 ps. 4 rs.'
+		),
+		also: read(
+			'Gaceta de Guatemala, 1855, the sale of an estate; image 9',
+			'https://archive.org/details/gacetad53unseguat/page/n9',
+			'Esta valuada en 4,280 ps. 2 rs'
+		)
+	},
+	'X-DOS': {
+		symbol: '$',
+		cite: read(
+			'La República Dominicana en la Exposición Internacional de Bruselas (Santo Domingo, 1897), a charge on ore; image 78',
+			'https://archive.org/details/larepublicadomi00goog/page/n78',
+			'con $ 5 oro y $ 1.25 plata, por tonelada de mineral'
+		)
+	},
+	'X-KER': {
+		symbol: 'Rs.',
+		cite: read(
+			'Department of Agriculture, British East Africa, Annual Report 1917–1918, the price of potatoes; image 11',
+			'https://archive.org/details/annual-report-colony-protectorate-kenya_1917-1918/page/n11',
+			'prices as high as Rs. 15/- per load of 60 lbs.'
+		),
+		also: read(
+			'T. J. O’Shea, Farming and Planting in British East Africa (Nairobi, 1917), an estate’s accounts; image 86',
+			'https://archive.org/details/farmingplantingi00osherich/page/n86',
+			'3,000 acres @ Rs. 30 per acre'
+		)
+	},
 	// R-122
 	'X-ITO': {
 		symbol: 'onʒ',

@@ -3343,6 +3343,23 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
 
   TJS then went from `сомонӣ` to `с.`, which Tajik shops write after the price (alifshop.tj, 2022; somon.tj, 2024).
 
+  A sixteenth pass, 2026-12-20 (13 signs, each read on the page image): X-ITH `L.`, X-ITR `sc.`, X-ITV `A. L.`, X-MTS `Sc.`,
+  X-ESR `rs.`, X-DEI `Rthlr.`, X-SRC `ƒ`, X-CWP `Ps.`, X-VEP `$`, X-PEP `ps.`, X-XCA `ps.`, X-DOS `$` and X-KER `Rs.`. Notes:
+  - X-ITV: four issues of 1849 to 1857 print "austr. L." or "austr. Lire" far more often than "A. L."; the short form was
+    taken because it is the gazette's own.
+  - X-ITR: the _Giornale di Roma_ also prints a joined sign for the scudo ("pari a L. 439 03 8", July 1868, image 7). Unicode
+    may not have it; not followed up.
+  - X-TXD: the laws of 1838 and 1840 on the Internet Archive (`texas-republic-4th-congress-2nd-session-1840-laws`, "$100") are
+    modern retypings, so not used. A scan is wanted. The Portal to Texas History disallows Claude's crawler in robots.txt.
+  - X-DOR, X-DOT: García's _Compendio_ (Santo Domingo, 1893, `compendiodelahis03garc`) prints "$ 1.097,332", but for an earlier
+    year than its own; a document of 1844–61 or 1865–70 is wanted.
+  - X-PEP: "$ 2.965,569" in a Lima book of 1863 (`coleccindedocume11odri`) reprints an older text, so `ps.` was taken.
+  - X-KER: "Rs. 15 a year" in Hutchins's forest report of 1909 is German East Africa's rupee.
+  - X-IRT: `تومان` is in two histories of Iran (`in.ernet.dli.2015.491292`, `dli.ernet.470963`), but both look like modern
+    printings; a paper of before 1932 is wanted.
+  - X-ITD: nothing found but the word "lire", in a Turin arithmetic of 1814 (`TO0E041810_TO0324_PNI-2788_000000`).
+  - X-CAL, X-GRP, X-LVU, X-OTK, X-DEL: one full-text search each, nothing usable.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
