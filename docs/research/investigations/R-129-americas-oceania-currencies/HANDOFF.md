@@ -197,3 +197,51 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
 - **Still without a value:** Suriname in 1803–05, 1808–10 and 1815. Van Stipriaan says the rate for 1800–09 "niet bekend is". Nothing in the _West-Indische Gids_, volumes 1–41, Sack (1810, 1821), Kunitz (1805), Teenstra (1835),
   _Suriname in deszelfs tegenwoordigen toestand_ (1823) or the Gouvernementsblad of 1816. The _Surinaamsche Courant_ on dloc.com (`AA00098218`) was read by eye on 2026-12-19 and gives no rate. The English column of dLOC's issues 2–100 (1 January to 30 December 1808) was read, with the supplements; issue 1 did not load. In a few January and February scans the edge of that column was cut off. The scans hold nothing for 1809–10 (issue 100 is 30 December 1808, issue 101 is 1 January 1811) or for 1815 (issue 428 is 30 December 1814, issue 429 is 2 January 1816).
   The British commissary and Ordnance Office asked for cash against sterling bills all through 1808 (for example £3,000 on 24 February, £2,000 on 1 June and 29 September, £700 on 26 November), but always by sealed tender, and no accepted price was printed. A Barbados oat contract of 29 February 1808 takes the dollar at 4s 8d sterling, without a guilder price. Unread leads: the commissary's and Ordnance accounts in the British archives, and Einaar's thesis on the British interregnum, 1804–1816 (1934), not found online (Internet Archive, Delpher, Google Books).
+
+**Oceania revisited, 2026-12-19,** at the user's request. Quotations were read from page images, but for the BIS's, from its text layer.
+
+- **Fijian pound, filled and corrected.** Source: Knapman, _Fiji's economic history, 1874–1939_ (ANU, 1987, open access).
+  - 1930: equal to the Australian pound (C). It "depreciated with the Australian pound throughout 1930" (p. 109). The app had par with sterling.
+  - 1931–32: £F111 to £100 sterling (B). "For two years, the Fiji exchange rate stayed at £F111:£stg100" (p. 103). It was 125 from 14 January 1931 and settled at 111 after 29 January (pp. 109, 111).
+  - 1933: 1.136 (C), **derived** by days: (298 × 1.11 + 67 × 1.25) ÷ 365. 125 was announced on 20 January (p. 114) and 111 fixed on 28 March (p. 116). The banks followed by 19 April, so the mean may be slightly low.
+  - 1934–66: 1.11, not Wikipedia's £1 2s 3d (1.1125). It "would last for thirty-four years" (p. 119). The IMF's 0.396429 to the dollar for 1950–67 is 1.11 ÷ 2.80 (derived).
+- **New Hebrides franc, 1941–45, filled** (C). Sources: the BIS's annual reports. 176.625 to the pound was fixed for French Oceania in March 1941 (report for 1940–41, p. 40) and kept in "New Caledonia and other South Sea
+  possessions" after February 1943 (1943–44, p. 32). The agreement of February 1944 made it 200 (p. 270). C, because the New Hebrides are not named; their notes were New Caledonia's, overprinted.
+  January 1944 is not weighted. It meets the CFP franc of December 1945, which "conserva sa parité antérieure vis-à-vis du dollar", 49.6 (IEOM, _Le franc CFP_, 2014, chapter 1).
+- **Against our Réunion event:** `X-REF` falls to 200 on 3 February 1943 by the Africa handbook, "Anglo-Free French agreement of 2 February 1943". The BIS puts that agreement in February 1944 for the Free French territories, and gives 1943 only for
+  North and West Africa. It lists Madagascar but doesn't name Réunion. Not changed here.
+- **Tonga, 1936:** still empty. The pound fell to 16s sterling that year. Notes with "sterling" crossed out are dated 16 December 1936 in a collectors' list (search extract, unverified), which is not the date of the change. Open lead: the study of
+  Tonga's currency board at Johns Hopkins, whose site refuses scripts.
+- **Samoa:** it issued no money of its own before 1914. The consular board's customs tariff of 1890 took the pound at $4.86, 20 marks at $4.76 and 7 Chilean dollars at 5 US dollars (_Foreign Relations of the United States_, 1894, appendix I).
+  Nothing to add.
+- **Tahiti:** Chile's peso was the usual coin, at about a US dollar until about 1885; then it fell fast and gave way to the franc, at 4.20 francs in a sale of 1889 (_Journal of Pacific History_ 40:2, 2005, search extract only, unverified).
+  _L'Océanie française_ has the merchants fixing it at 3.50 francs (search extract; Gallica refuses scripts). It was Chile's coin, not a currency of Tahiti's own.
+- **Japan's Oceania pound, 1942–45:** no rate found. Collectors' lists say only that it was tied to the yen. It can't be valued yet.
+
+### Proposed: New South Wales currency
+
+Not added; a new currency is the user's decision. Source: S. J. Butlin, _Foundations of the Australian Monetary System 1788–1851_ (1953; University of Sydney Library's e-text of the 1968 printing, whose own page numbers are used here). The site allows
+no commercial use, so it is cited for facts with short quotes.
+
+- **What it was:** the colony reckoned in two pounds. "Sterling" was Treasury bills and what could be changed for them. "Currency" was private notes, copper and, from the 1820s, dollars at 5s. "The pound “currency” was the pound Australian"
+  (p. 100). The app has nothing for Australia before 1825.
+- **Suggested entry:** `X-AUC`, "New South Wales currency", £, 20 shillings of 12 pence, issuer AU, about 1800–1830. It ends by giving way to sterling (`X-GBP-AU`). In late 1829 the dollar fell, and currency reckoning "declined rapidly" (p. 165).
+- **Values,** in currency pounds to the pound sterling. The yearly means are **derived**:
+
+| Years   | Value  | From                                                                                                                         | Tier |
+| ------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1811    | 1.20   | the Sydney Hospital contractors' rates, 20% premium on sterling in September and December only (p. 100)                        | C    |
+| 1812    | 1.3375 | the same, by quarters: 20, 25, 40, 50                                                                                        | C    |
+| 1813    | 1.4375 | 50, 50, 50, 25                                                                                                               | C    |
+| 1814    | 1.25   | 25 in each quarter                                                                                                           | C    |
+| 1815    | 1.4375 | 25, 50, 50, 50                                                                                                               | C    |
+| 1823    | 1.25   | May only, 25% (p. 179, from Chalmers p. 247)                                                                                 | D    |
+| 1824    | 1.150  | premiums on London: July 15¾, October 14⅜, November 15 (p. 179)                                                            | C    |
+| 1825    | 1.146  | March 14, April 13⅔, July 13⅓, October 14¾, November 17⅓ (p. 179)                                                        | C    |
+| 1826–28 | 1.1538 | the dollar at 5s currency and 4s 4d sterling: "a premium of 15.38 per cent" (p. 179); the government took it so to August 1829 | B    |
+
+- **No value:** before 1811 (Bligh speaks of 25 to 40%, p. 73, without a year); 1816, when the premium rose "throughout"; 1817–21; 1822, when it went from 2½% in June to 8–10% in November; and 1829, when the dollar fell in the last months.
+- **Prices:** Clio Infra's for Australia start in 1818. They would serve from then (`economy: 'AU'`), but whether they are in currency or sterling has to be checked first.
+- **For:** well sourced and local. It gives Australia seven more years and shows what wages and shop prices were quoted in. **Against:** it was notes of many issuers at different discounts, and Butlin warns that his rates "are not _the_ rate of
+  exchange but the average rates at which the contractors made their payments" (p. 100).
+- **Recommended:** add it, with the holey dollar of 1813 (5s) and the dump (15d) as its coins.

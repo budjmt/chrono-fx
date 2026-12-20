@@ -257,6 +257,8 @@ dated 1839. The 40 cents is left out.
 
 ## Searched without result
 
+Fiji's pound, Samoa and Tahiti were looked at again later: see the [handoff](HANDOFF.md), "Oceania revisited".
+
 - **German Samoa's mark:** no source found with a rate apart from the German mark.
 - **Tahiti:** the colonial yearbooks and the _Statesman's Year-Book_ read gave nothing usable.
 - **French Guiana's franc:** the _Banques coloniales_ reports for 1893–94 and 1904–05 give no Cayenne exchange.

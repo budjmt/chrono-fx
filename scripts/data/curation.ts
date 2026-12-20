@@ -31,6 +31,8 @@ import {
 	stipriaan1993,
 	eyma1802,
 	fabius1917,
+	bisReport,
+	knapman1987,
 	agote1887,
 	lewellin1833,
 	macgregor1833,
@@ -4652,7 +4654,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-FJP',
 		to: 'GBP',
 		ratio: 1,
-		years: [1873, 1930],
+		years: [1873, 1929],
 		note: 'Derived from a fixed rate. One Fijian pound was one pound sterling.',
 		cite: wiki(
 			'Fijian pound',
@@ -4662,10 +4664,44 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-FJP',
 		to: 'GBP',
-		ratio: 1.1125,
+		ratio: 1.11,
 		years: [1934, 1966],
-		note: 'Derived from a fixed rate. The Fijian pound was fixed at £1 2s 3d to the pound sterling.',
-		cite: wiki('Fijian pound', 'in 1933 the Fiji pound was devalued to £1/2/3 Fijian = £1 stg')
+		note: 'Derived from a fixed rate. £111 Fijian to £100 sterling, fixed in 1933 and kept for 34 years.',
+		cite: knapman1987('116, 119', [
+			'a sterling exchange system with a fixed rate of £F111:£stg100',
+			'the exchange rate so legitimated in fact would last for thirty-four years'
+		])
+	},
+	{
+		id: 'X-FJP',
+		to: 'X-AUP',
+		ratio: 1,
+		years: [1930, 1930],
+		tier: 'C',
+		note: 'The banks in Fiji let its pound fall with the Australian pound all through 1930. Taken as equal to it.',
+		cite: knapman1987(109, 'The Fiji pound depreciated with the Australian pound throughout 1930')
+	},
+	{
+		id: 'X-FJP',
+		to: 'GBP',
+		ratio: 1.11,
+		years: [1931, 1932],
+		tier: 'B',
+		note: 'The banks’ rate, £111 Fijian to £100 sterling. It settled there after 29 January 1931; it had been £125 for two weeks before.',
+		cite: knapman1987(103, 'For two years, the Fiji exchange rate stayed at £F111:£stg100.')
+	},
+	{
+		id: 'X-FJP',
+		to: 'GBP',
+		ratio: (298 * 1.11 + 67 * 1.25) / 365,
+		years: [1933, 1933],
+		tier: 'C',
+		note: 'Our mean by days, 1.136: £125 Fijian to £100 sterling from 20 January to 27 March, and £111 for the rest of the year.',
+		cite: knapman1987('103, 114, 116', [
+			'on 20 January a new rate on London of £F125:£stg100 was announced',
+			'From March 1933, £F111 again exchanged for £stg100.',
+			'On 28 March'
+		])
 	},
 	{
 		id: 'X-TON',
@@ -4698,6 +4734,32 @@ export const FX_PEGS: Peg[] = [
 		cite: wiki(
 			'Western Samoan pound',
 			'the Samoan unit followed the same course as the New Zealand pound'
+		)
+	},
+	{
+		id: 'X-NHF',
+		to: 'GBP',
+		ratio: 176.625,
+		years: [1941, 1943],
+		tier: 'C',
+		note: 'The Free French franc, held at 176.625 to the pound in New Caledonia and the other French possessions of the South Seas. The New Hebrides used New Caledonia’s notes.',
+		cite: bisReport('Fourteenth', 1944, 32, [
+			'New Caledonia and other South Sea possessions',
+			'the rate of Fr.fcs 176.625 = £1 (and a dollar rate of Fr.fcs 43.80 = $1) was maintained even after February 1943'
+		])
+	},
+	{
+		id: 'X-NHF',
+		to: 'GBP',
+		ratio: 200,
+		years: [1944, 1945],
+		tier: 'C',
+		note: 'The Free French franc, 200 to the pound from February 1944; January was still at 176.625. The CFP franc kept this value in December 1945.',
+		cite: bisReport(
+			'Fourteenth',
+			1944,
+			270,
+			'By the new Franco-British agreement of February 1944 this rate was changed to 200 francs to the £'
 		)
 	},
 	{

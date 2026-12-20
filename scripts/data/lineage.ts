@@ -3318,7 +3318,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-FRR', 'X-NHF', '1941', 1, 'D', {
 		...WIKI('New Hebrides franc', '2026-12-18'),
 		informational: true,
-		note: '“Until World War II, the New Hebrides used the French franc and the British and Australian pounds”; the Free French notes of 1941 were New Caledonian franc notes, overprinted. No source read states a rate: one for one is inferred from the shared franc, which the Pacific colonies left only with the CFP franc of December 1945.'
+		note: '“Until World War II, the New Hebrides used the French franc and the British and Australian pounds”; the Free French notes of 1941 were New Caledonian franc notes, overprinted. One for one is inferred: both francs were kept at about 43.80 to the US dollar in 1941 (Bank for International Settlements, annual reports for 1941 and 1944). They parted later: 176.625 to the pound was kept in the Pacific until February 1944.'
 	}),
 	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
 	link('X-INM', 'X-NIG', '1817-01-14', 1, 'B', {

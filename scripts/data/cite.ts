@@ -6410,6 +6410,24 @@ export const eyma1802 = (page: number, quote: string | string[]): Citation =>
 		archive('DLOC-DIG-NWIG-00025'),
 		quote
 	);
+export const knapman1987 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Knapman, B. (1987). Fiji’s economic history, 1874–1939: studies of capitalist colonial development. Pacific Research Monograph 15. Canberra: Australian National University, p. ${page}`,
+		'https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/dfdb9aff-8e26-4b80-a5d6-1b0c130d9b87/content',
+		quote
+	);
+/** The BIS's annual report published in `year`; the quotation's printed page. */
+export const bisReport = (
+	ordinal: string,
+	year: number,
+	page: number | string,
+	quote: string | string[]
+): Citation =>
+	read(
+		`Bank for International Settlements (${year}). ${ordinal} Annual Report. Basle, p. ${page}`,
+		`https://www.bis.org/publications/annual-report-${year}.pdf`,
+		quote
+	);
 export const fabius1917 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Fabius, G. J., Muntwezen, in Benjamins, H. D. & Snelleman, J. F. (eds) (1914–1917). Encyclopaedie van Nederlandsch West-Indië, p. ${page}`,

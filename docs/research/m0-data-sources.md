@@ -2560,6 +2560,14 @@ Added as the user decided; evidence in `docs/research/investigations/R-129-ameri
 - **Limits:** the British colonies' rates are pars, not market rates, but for Prince Edward Island in 1827–48. Other economies' prices stand in for a colony's or a province's.
 - **Licences:** the books are in the public domain, or, for Shortt (1925), McCullough (1983, 1984), Graham (1988) and van Stipriaan (1993, open access), cited for facts with short quotes.
 
+### The Fijian pound and the New Hebrides franc (2026-12-19, R-129)
+
+Rates are in `FX_PEGS` (`scripts/data/curation.ts`); evidence in R-129's handoff, "Oceania revisited".
+
+- **Fijian pound** (`X-FJP`): the Australian pound's value in 1930 (C); £F111 to £100 sterling in 1931–32 (B) and from 1934 to 1966, not Wikipedia's 111¼; 1.136 to the pound in 1933, our mean by days (C). From Knapman, _Fiji's economic history_ (1987).
+- **New Hebrides franc** (`X-NHF`): the Free French franc, 176.625 to the pound in 1941–43 and 200 in 1944–45 (C). From the Bank for International Settlements' annual reports for 1940–41 and 1943–44.
+- **Licences:** Knapman is open access at the ANU and the BIS's reports are free to read; both are cited for facts with short quotes.
+
 ### Eight currencies from before 1800 (2026-12-19, R-130)
 
 Added as the user decided; evidence in `docs/research/investigations/R-130-before-1800-currencies/`. Values are in `scripts/data/sources/before-1800.ts`, all by metal.

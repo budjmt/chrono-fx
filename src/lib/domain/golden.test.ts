@@ -1616,6 +1616,26 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(rus, 1918) ?? null).toBeNull();
 	});
 
+	it('values the Fijian pound and the New Hebrides franc through their devaluations (R-129)', () => {
+		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
+		const tier = (id: string, y: number, t: string) =>
+			expect(run(100, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier: t });
+		// Fiji: with the Australian pound in 1930, then £F111 to £100 but for ten weeks of 1933.
+		near(of('X-FJP', 1929) / of('GBP', 1929), 1, 1e-4);
+		near(of('X-FJP', 1930) / of('X-AUP', 1930), 1, 1e-4);
+		tier('X-FJP', 1930, 'C');
+		for (const y of [1931, 1932, 1934, 1940, 1945, 1948])
+			near(of('X-FJP', y) / of('GBP', y), 1.11, 1e-4);
+		tier('X-FJP', 1932, 'B');
+		near(of('X-FJP', 1933) / of('GBP', 1933), 1.1357, 1e-4);
+		tier('X-FJP', 1933, 'C');
+		// The New Hebrides: the Free French franc, and the CFP franc's 49.6 to the dollar.
+		for (const y of [1941, 1943]) near(of('X-NHF', y) / of('GBP', y), 176.625, 1e-4);
+		for (const y of [1944, 1945]) near(of('X-NHF', y) / of('GBP', y), 200, 1e-4);
+		near(of('X-NHF', 1945), of('XPF', 1946), 2e-3);
+		tier('X-NHF', 1941, 'C');
+	});
+
 	it('values the missing American currencies (R-129)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
 		const none = (id: string, y: number) =>
