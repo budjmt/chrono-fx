@@ -2054,6 +2054,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(beside('X-XFF', 'X-XVD')).toBe(true);
 		expect(beside('X-XSD', 'X-CAP')).toBe(true);
 		expect(beside('INR', 'X-KER')).toBeUndefined();
+		// Where no source names an heir, the region's next currency stands in (the florin's lira).
+		const florin = history.lineage.find((l) => l.from === 'X-XFF' && l.to === 'X-XFL');
+		expect(florin).toMatchObject({ informational: true, regional: true, tier: 'D' });
 		// Twenty reales to the dollar from 1737: two units in use together, neither replacing the other.
 		expect(history.lineage.find((l) => l.from === 'X-XSD' && l.to === 'X-ESR')).toMatchObject({
 			ratio: 0.05,

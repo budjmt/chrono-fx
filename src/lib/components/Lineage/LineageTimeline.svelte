@@ -1597,8 +1597,8 @@
 										{ratioText(l.ratio, code(l.from), code(l.to), num, l.tier)}
 									</strong>{#if l.regional}
 										(a regional successor: the next currency in the catalogue for the region. No
-										source names it as the heir or gives a rate between the two, so this ratio is
-										only an estimate and isn't used to convert){:else if l.alongside}
+										source names it as the heir, so this ratio is only for comparison and isn't used
+										to convert){:else if l.alongside}
 										(for reference: each converts by its own value){:else if l.informational}
 										(for reference: the data doesn't cover these years yet, so it isn't used to
 										convert){/if}.

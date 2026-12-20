@@ -65,6 +65,38 @@ describe('validateData', () => {
 	);
 });
 
+describe('the lineage checks', () => {
+	const files = loadDataFiles();
+	const withLink = (l: object) => ({
+		...files,
+		history: { ...files.history, lineage: [...files.history.lineage, l as never] }
+	});
+	const link = (from: string, to: string) =>
+		files.history.lineage.find((l) => l.from === from && l.to === to)!;
+
+	it(
+		'still catch a pair linked twice, though a side-by-side one may have a regional successor too',
+		() => {
+			expect(validateData(withLink({ ...link('X-XFF', 'X-XFL'), date: '1500' }))).toContain(
+				'lineage X-XFF→X-XFL: linked twice'
+			);
+			expect(validateData(withLink({ ...link('X-XSD', 'X-ESR'), date: '1740' }))).toContain(
+				'lineage X-XSD→X-ESR: linked twice'
+			);
+		},
+		FULL_CHECK
+	);
+
+	it(
+		'still catch a loop that does not run forward in time',
+		() => {
+			const back = { ...link('X-XFF', 'X-XFL'), from: 'X-XFL', to: 'X-XFF' };
+			expect(validateData(withLink(back)).some((p) => p.startsWith('lineage cycle'))).toBe(true);
+		},
+		FULL_CHECK
+	);
+});
+
 describe('checkContinuity', () => {
 	const { catalog, history } = loadDataFiles();
 	const without = (...ids: string[]) => ({

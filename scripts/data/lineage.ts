@@ -3278,6 +3278,184 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'Baghdad fell to the Mongols in 1258, and the Abbasid caliphs were restored in Mamluk Cairo; the Mamluk dinar is the catalogue’s next currency for the region (the Mamluk dirham is not in it). A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dirham’s silver (c. 875) with the Mamluk dinar’s gold, at the app’s gold–silver ratio of about 10.7 to 1 for 1258 (derived).'
 	}),
+	// 2026-12-20: regional successors for the ended currencies whose cards had no “Became”, at the user's word.
+	link('X-XGA', 'X-XAR', '-0430', 0.35714, 'D', {
+		...OFFICIAL(
+			'X-XGA → X-XAR',
+			doc(
+				'head-1911-aegina',
+				'in B.C. 431 the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs'
+			)
+		),
+		informational: true,
+		regional: true,
+		note: 'Athens took Aegina in 431 BCE: “the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 430 BCE (derived).'
+	}),
+	link('X-XGK', 'X-XAR', '-0242', 0.53942, 'D', {
+		...OFFICIAL(
+			'X-XGK → X-XAR',
+			doc('head-1911-corinth', 'until it became a member of the Achaean League')
+		),
+		informational: true,
+		regional: true,
+		note: 'Corinth struck its staters “until it became a member of the Achaean League”, in 243 BCE. Athens’s drachma is the catalogue’s next currency for Greece; the League’s own coins are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 243 BCE (derived).'
+	}),
+	link('X-XTY', 'X-XRD', '0066', 0.20703, 'D', {
+		...WIKI('Tyrian shekel', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The shekels “were replaced by the First Jewish Revolt coinage in 66 AD”, which is not in the catalogue; the denarius, the money of Roman Syria and Judaea, is its next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 66 CE (derived).'
+	}),
+	link('X-XVT', 'X-XUD', '0711', 3.9248, 'D', {
+		...WIKI('Visigothic coinage', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The kings’ coinage went on until “Visigothic rule was ended by the Islamic conquest of Iberia”, then ruled from Damascus. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tremissis’s gold (c. 710) with the Umayyad dinar’s (from 697) (derived).'
+	}),
+	link('X-XFD', 'X-XLT', '1203', 50.156, 'D', {
+		...WIKI('Livre tournois', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'France’s next currency in the catalogue, whose pound of 240 deniers followed the Frankish one: “The livre tournois was, in common with the original livre of Charlemagne, divided into 20 sols”. The deniers of the years between are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the denier’s silver (c. 870) with the livre’s (1258) (derived).'
+	}),
+	link('X-XAK', 'X-ESM', '1269', 0.0687, 'D', {
+		...WIKI('Almohad dinar', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Spain’s next currency in the catalogue; Morocco’s, under the Marinids, is not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dinar’s gold with the maravedí’s silver at its first point (1312), at the app’s gold–silver ratio of about 10.7 to 1 for 1269 (derived).'
+	}),
+	link('X-XCB', 'X-EGM', '1291', 1.8222, 'D', {
+		...WIKI('Bezant', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The Mamluks of Egypt took Acre, the kingdom’s last city, in 1291. The crusaders’ bezants “were modelled on the Fatimid dinar”, and the Mamluk dinar is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ gold in the app’s data for 1270 (derived).'
+	}),
+	link('X-XFF', 'X-XFL', '1533', 0.1321, 'D', {
+		...WIKI('Florentine florin', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Florence reckoned in both: “the lira was used for smaller transactions (wages, food purchases), the florin was for larger transactions”. The lira went on after the florin’s last coins in 1533. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1533, about 7½ lire to the florin (derived).'
+	}),
+	link('X-CNZ', 'X-CNW', '1368', 0.030001, 'D', {
+		...WIKI('Jiaochao', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The Yuan dynasty fell in 1368. Copper cash, which the notes had been counted in, is the catalogue’s next currency for China; the Ming’s own notes are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of notes was worth at its last point (1346) with the cash’s in 1368 (derived), about 33 cash to the guan.'
+	}),
+	link('X-XVD', 'X-XVL', '1797', 0.044167, 'D', {
+		...WIKI('Ducat', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The Republic of Venice ended in 1797; the lira, which Venice had long counted in, went on until 1848. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1797, about 22.6 lire to the ducat (derived).'
+	}),
+	link('X-BEG', 'NLG', '1484', 0.16799, 'D', {
+		...WIKI('Dutch guilder', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The guilder was made the Low Countries’ unit in 1434, at 6 to the Flemish pound, and is the catalogue’s next currency for Flanders. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1484 (derived).'
+	}),
+	link('X-BEB', 'NLG', '1601', 63.444, 'D', {
+		...WIKI('Dutch guilder', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The guilder was made the Low Countries’ unit in 1434, at 60 Brabant groats, and is the catalogue’s next currency for Brabant. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1601 (derived).'
+	}),
+	link('X-CZG', 'X-DEI', '1566', 20.622, 'D', {
+		...WIKI('Prague groschen', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Ferdinand I “abruptly ended the minting of Prague groschen” in 1547. Bohemia’s own tolar “replaced the Prague groschen both internally and abroad”; the Reichsthaler, the Empire’s standard thaler from 1566, stands for it here. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the groschen’s silver at its last point (1485–1526) with the Reichsthaler’s (derived).'
+	}),
+	link('X-XRG', 'X-DEI', '1626', 0.73559, 'D', {
+		...WIKI('Reichsthaler', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The Empire’s standard silver coin, introduced “in 1566 for use in all German states”, went on after the gold gulden. A regional successor shown for the lineage, not a changeover. The ratio compares the gulden’s gold with the thaler’s silver in the app’s data for 1626 (derived).'
+	}),
+	link('X-NLL', 'NLG', '1713', 0.46716, 'D', {
+		...WIKI('Dutch guilder', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The lion dollar was a coin rated in guilders, which went on as the Republic’s unit. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1713, about 2.14 guilders to the dollar (derived).'
+	}),
+	link('X-USW', 'X-NJC', '1710', 1440, 'D', {
+		...WIKI('Wampum', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The colonies’ pounds took wampum’s place; New Jersey’s stands for them, as its proclamation set “the rate at six white or three black to one penny”. A regional successor shown for the lineage, not a changeover. The ratio is that rate, 1,440 white beads to the pound (derived), not one of 1710.'
+	}),
+	link('X-XTB', 'CNY', '1959', 1000 / 3, 'D', {
+		...WIKI('Tibetan srang', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Tibet’s srang, of 10 sho, went on beside the tangka of 1½ sho until “In 1959, the Chinese central government replaced the srang with the renminbi at a rate of 50 paper srang per yuan”. The srang is not in the catalogue. A regional successor shown for the lineage, not a changeover. The ratio is that rate in tangkas, 333⅓ to the yuan (derived).'
+	}),
+	link('X-UZB', 'X-SUB', '1924', 91.799, 'D', {
+		...WIKI('Soviet ruble', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Bukhara’s lands became part of the Soviet Union in 1924, whose rouble of that year is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tenga’s value in US dollars in 1918, the last it has, with the rouble’s in 1924 (derived).'
+	}),
+	link('X-UZV', 'X-SUB', '1924', 1544.2, 'D', {
+		...WIKI('Soviet ruble', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Khiva’s lands became part of the Soviet Union in 1924, whose rouble of that year is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tenga’s value in US dollars in 1919, the last it has and far below that of 1918, with the rouble’s in 1924 (derived).'
+	}),
+	link('X-VNQ', 'X-ICP', '1945', 4.5, 'D', {
+		...WIKI('Vietnamese cash', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Cash was official “until the Nguyễn dynasty in 1945, and remained in circulation in North Vietnam until 1948”. The French piastre, used beside it from 1885, is the catalogue’s currency for Vietnam after it. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1939, the quan’s last (derived).'
+	}),
+	link('X-DOR', 'X-DOT', '1865', 404.6, 'D', {
+		...WIKI('Dominican peso', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'Spain ruled again from 1861 to 1865; the restored republic’s paper is the catalogue’s next currency for the country. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two papers’ values in US dollars in 1861 and 1865 (derived).'
+	}),
+	link('X-DOT', 'X-DOS', '1877', 400, 'D', {
+		...WIKI('Dominican peso', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The paper had left circulation by the time “The Dominican Republic decimalized in 1877”. A regional successor shown for the lineage, not a changeover. The ratio is the paper’s last legal rate, 400 to the hard peso (García, Compendio, vol. 4); the silver peso of 1877 stands for that coin.'
+	}),
+	link('X-RUS', 'X-SUA', '1922', 1.8236, 'D', {
+		...OFFICIAL(
+			'X-RUS → X-SUA',
+			doc('pogrebetsky-1924', 'аннулированы, без какой-либо компенсации держателей')
+		),
+		informational: true,
+		regional: true,
+		note: 'The Soviet government annulled the Siberian notes in February 1920, “without any compensation to the holders” (Pogrebetsky, translated). The Soviet rouble of 1922 is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares their values in US dollars in 1920 and 1922 (derived).'
+	}),
+	link('X-CNM', 'X-CNU', '1945', 0.22654, 'D', {
+		...WIKI('History of Chinese currency', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: '“It was replaced by the Northeastern Provinces Yuan issued by the Central Bank of China”, which is not in the catalogue; the Nationalist yuan, China’s currency then, is. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ values in the app’s data for 1941, the Manchukuo yuan’s last (derived); both fell far before 1945.'
+	}),
+	link('X-CNJ', 'X-CNU', '1945', 0.22654, 'D', {
+		...WIKI('Mengjiang Bank', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The bank’s notes ended with the Japanese occupation; the Nationalist yuan is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ values in the app’s data for 1941, the Mengjiang yuan’s last (derived); both fell far before 1945.'
+	}),
+	link('X-PEB', 'PES', '1887', 26.13, 'D', {
+		...OFFICIALS(
+			'X-PEB → PES',
+			dargent2021(180, 'el cambio libre era de un sol metálico por 33.33 de papel')
+		),
+		informational: true,
+		regional: true,
+		note: 'The silver sol, which the paper had parted from in 1875, went on as Peru’s money. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1886 (derived). Dargent gives two other rates for the paper’s last days: 33.33 to the silver sol in the market and 25.50 officially.'
+	}),
+	link('X-MYJ', 'X-MYD', '1945', 52.725, 'D', {
+		...WIKI('Japanese government–issued dollar in Malaya and Borneo', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The occupation’s notes were not exchanged: “After the surrender of Japan, the currency became entirely worthless”. The Malayan dollar, which they had displaced, came back. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1945 (derived), not a rate at which anyone could change them.'
+	}),
 	link('X-ESN', 'X-XSD', '1524', 1088, 'C', {
 		...OFFICIAL(
 			'X-ESN → X-XSD',
@@ -3517,8 +3695,8 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ESM', 'X-ESR', '1497', 34, 'B', {
 		...WIKI('Spanish real', '2026-12-20'),
 		informational: true,
-		alongside: true,
-		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account; the app’s own figures for it stop in 1496, and from then it is a 34th of the real. Each converts by its own value, not through this link.'
+		regional: true,
+		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account; the app’s own figures for it stop in 1496, and from then it is a 34th of the real. A regional successor shown for the lineage, not a changeover. Each converts by its own value, not through this link.'
 	}),
 	link('X-XSD', 'X-ESR', '1737', 1 / 20, 'B', {
 		...WIKI('Spanish real', '2026-12-20'),

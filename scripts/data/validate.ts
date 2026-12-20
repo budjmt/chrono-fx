@@ -251,9 +251,16 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 	const pairs = new Set<string>();
 	for (const l of history.lineage) {
 		const name = `lineage ${l.from}→${l.to}`;
-		// One link a pair: a second, added separately, would show twice and may disagree.
-		if (pairs.has(name)) problems.push(`${name}: linked twice`);
-		pairs.add(name);
+		// One link a pair: a second, added separately, would show twice and may disagree. Two units
+		// used side by side may have one more, where the second is later the first's regional successor.
+		const pair = `${name}${l.alongside ? ' alongside' : ''}`;
+		const other = history.lineage.find((o) => o !== l && o.from === l.from && o.to === l.to);
+		if (
+			pairs.has(pair) ||
+			(other && !(l.alongside ? other.regional : l.regional && other.alongside))
+		)
+			problems.push(`${name}: linked twice`);
+		pairs.add(pair);
 		if (!ids.has(l.from) || !ids.has(l.to)) problems.push(`${name}: endpoint not in the catalog`);
 		if (!(Number.isFinite(l.ratio) && l.ratio > 0)) problems.push(`${name}: ratio ${l.ratio}`);
 		try {
@@ -297,7 +304,10 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		if (done.has(id)) return;
 		if (visiting.has(id)) {
 			const loop = path.slice(path.findIndex((l) => l.from === id));
-			const years = loop.map((l) => yearOf(l.date));
+			// From its earliest changeover, wherever the walk happened to enter it.
+			const all = loop.map((l) => yearOf(l.date));
+			const first = all.indexOf(Math.min(...all));
+			const years = [...all.slice(first), ...all.slice(0, first)];
 			if (!years.every((y, i) => i === 0 || y > years[i - 1]!))
 				problems.push(`lineage cycle: ${[...loop.map((l) => l.from), id].join(' → ')}`);
 			return;

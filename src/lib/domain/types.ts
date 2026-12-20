@@ -368,7 +368,7 @@ export interface LineageLink {
 	informational?: true;
 	/**
 	 * With `informational`: a regional successor, the next currency in the catalogue for the
-	 * region, which no source names as the heir; no source gives a rate between the two either.
+	 * region, which no source names as the heir; mostly no source gives a rate between the two either.
 	 * Drawn fainter than a changeover the sources record (the Egyptian debens to the Ptolemaic
 	 * drachm).
 	 */
