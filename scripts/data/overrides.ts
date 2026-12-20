@@ -3110,6 +3110,21 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			'Hepburn & Jeanes, in George E. Cory, The Rise of South Africa, vol. 1 (1910), plate facing p. 161',
 		via: 'the Internet Archive (University of Pretoria)'
 	},
+	// Cut from p. 32 of the museum's book of 2011 (a scan of the whole page); the notes are out of copyright.
+	'Dominican 2 pesos note, 1867 (Banco Central, Museo Numismático)': {
+		image: 'scripts/pictures/originals/dominican-2-pesos-note-1867-banco-central.png',
+		page: 'https://repositoriocultural.bancentral.gov.do/items/26ac348c-aa68-4aef-8c95-37b5651b7b71',
+		license: 'Public domain',
+		author: 'Comisión de Hacienda, República Dominicana',
+		via: 'the Museo Numismático y Filatélico, Banco Central de la República Dominicana'
+	},
+	'Dominican 5 centavos fuertes note, 1866 (Banco Central, Museo Numismático)': {
+		image: 'scripts/pictures/originals/dominican-5-centavos-fuertes-note-1866-banco-central.png',
+		page: 'https://repositoriocultural.bancentral.gov.do/items/26ac348c-aa68-4aef-8c95-37b5651b7b71',
+		license: 'Public domain',
+		author: 'Comisión de Hacienda, República Dominicana',
+		via: 'the Museo Numismático y Filatélico, Banco Central de la República Dominicana'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -9171,6 +9186,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cape 20 rix-dollars note, 1814 (Cory 1910)',
 			shape: 'note',
 			alt: '20 rix-dollars note of the Cape of Good Hope, 1814 (Cory, The Rise of South Africa, 1910)'
+		}
+	],
+	'X-DOT': [
+		{
+			file: 'Dominican 2 pesos note, 1867 (Banco Central, Museo Numismático)',
+			shape: 'note',
+			alt: '2 pesos note of the Dominican Republic, 1867'
+		},
+		{
+			file: 'Dominican 5 centavos fuertes note, 1866 (Banco Central, Museo Numismático)',
+			shape: 'note',
+			alt: '5 centavos fuertes note of the Dominican Republic, by the decree of 29 July 1866'
 		}
 	],
 	'X-ITM': [

@@ -515,6 +515,12 @@ which its Act of 1788 rated at 8 shillings. The museum's site is behind a bot ch
 and saved both sides by hand, 500 pixels wide; they are kept in `scripts/pictures/originals`, which an
 `OUTSIDE_FILES` entry's `image` may name in place of an address. The Bahamian pound has the Bank of Nassau's 5 shillings specimen of the 1800s, also from the Society.
 
+The Dominican paper peso of 1865–1870 has a 2 pesos note of 1867 and a 5 centavos note of 1866 (2026-12-20), from
+_Billetes y monedas del siglo XIX e inicios de la reforma monetaria_ (Banco Central de la República Dominicana, 2011),
+p. 32, in the bank's online repository. The book forbids reproducing it without permission; only the two notes were cut
+from the page, and they are out of copyright by age. The cuttings are in `scripts/pictures/originals`. Commons's 25 pesos
+of 1864 was not used: it is the Spanish province's, and comes from a forum.
+
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
 1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).

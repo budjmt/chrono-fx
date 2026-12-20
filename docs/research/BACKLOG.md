@@ -4266,6 +4266,9 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   République d'Haïti's site, its museum page and its archived banknote page show modern notes only. Not answered or not
   readable by script: the Library of Congress, dLOC, the New York Public Library, and DigitaltMuseum without an owner
   filter.
+- **Found, 2026-12-20:** the Dominican paper peso (`X-DOT`) has notes of 1867 and 1866 from the central bank's museum. Its
+  [repository](https://repositoriocultural.bancentral.gov.do/) holds the book they come from, which also pictures
+  Dominican notes and coins of 1844–1899 (pp. 15–47). On 2026-12-20 only `X-SOM` and `X-HTB` had no coin or note.
 - **Still open:** `X-SOM`, `X-HTB`, the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown

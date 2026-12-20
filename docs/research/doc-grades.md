@@ -14,7 +14,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-BEG    | Flemish pound                             | D (1)  | B (7)  |                                               | a symbol; what it became; price or exchange-rate data              |
 | X-CNZ    | Yuan paper money (guan)                   | D (3)  | B (7)  |                                               | its years in the text; what it became; price or exchange-rate data |
 | X-CZG    | Prague groschen                           | B (7)  | B (7)  |                                               | 600+ characters of text; a symbol; what it became                  |
-| X-DOT    | Dominican paper peso (1865–1870)          | D (1)  | B (7)  |                                               | a symbol; a banknote or coin picture; what it became               |
 | X-EGB    | Egyptian deben (of copper)                | D (2)  | B (7)  |                                               | a symbol; a banknote or coin picture; price or exchange-rate data  |
 | X-EGG    | Egyptian deben (of gold)                  | D (2)  | B (7)  |                                               | a symbol; a banknote or coin picture; price or exchange-rate data  |
 | X-ESN    | Navarrese penny                           | D (2)  | B (7)  |                                               | its years in the text; a symbol; price or exchange-rate data       |
@@ -44,6 +43,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-CNB    | Cowrie (Yunnan)                           | D (4)  | B (8)  |                                               | a symbol; a banknote or coin picture                               |
 | X-DEL    | Lübeck mark                               | D (3)  | B (8)  |                                               | its years in the text; a symbol                                    |
 | X-DOR    | Dominican peso (1844–1861)                | B (7)  | B (8)  | First peso, 1844–1905                         | a symbol; what it became                                           |
+| X-DOT    | Dominican paper peso (1865–1870)          | D (2)  | B (8)  |                                               | a symbol; what it became                                           |
 | X-EGD    | Ptolemaic drachm                          | C (5)  | B (8)  |                                               | a symbol; price or exchange-rate data                              |
 | X-EGF    | Fatimid dinar                             | C (5)  | B (8)  |                                               | a symbol; price or exchange-rate data                              |
 | X-EGM    | Ayyubid and Mamluk dinar (mithqal)        | D (2)  | B (8)  |                                               | a symbol; price or exchange-rate data                              |
