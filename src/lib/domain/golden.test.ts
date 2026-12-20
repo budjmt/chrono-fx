@@ -331,6 +331,15 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('Peru’s silver sol, and the paper one that fell to 26 of it (R-136)', () => {
+		near(amount(run(240, 'PES', 1876, 'GBP', 1876)), 27.67 * 1.37, 1e-3);
+		near(amount(run(240, 'PES', 1890, 'GBP', 1890)), 36.7, 1e-3);
+		near(amount(run(240, 'X-PEB', 1885, 'GBP', 1885)), 2.01, 1e-3);
+		near(amount(run(1, 'PES', 1886, 'X-PEB', 1886)), 26.13, 1e-3);
+		expect(run(1, 'PES', 1881, 'GBP', 1881)).toMatchObject({ tier: 'D' });
+		expect(run(1, 'PES', 1890, 'GBP', 1890)).toMatchObject({ tier: 'B' });
+	});
+
 	it('the pesos of Venezuela, the pound of Newfoundland and the libra of Peru (R-136)', () => {
 		near(amount(run(1, 'USD', 1840, 'X-VEP', 1840)), 1.25, 1e-4);
 		near(amount(run(1, 'USD', 1856, 'X-VEP', 1856)), 1.34375, 1e-4);

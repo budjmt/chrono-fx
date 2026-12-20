@@ -6676,6 +6676,28 @@ export const commercialRelations = (
 		),
 		quote
 	);
+/**
+ * Yearly series of Peru's central bank, BCRPData, free to reuse with the source named. Read in the Wayback
+ * Machine's copies: on 2026-12-20 the live pages and the bank's API gave the years without the values (R-136).
+ */
+const BCRP_SERIES = {
+	CD12047DA: ['Cambio Soles Plata Billetes', '20260712002643'],
+	CD12048DA: ['Letras sobre Londres 90 d/v (peniques)', '20260720013913'],
+	CD12049DA: ['Letras sobre Londres 90 d/v Soles Plata (peniques)', '20250523061242']
+} as const;
+export const bcrpSeries = (id: keyof typeof BCRP_SERIES, quote: string | string[]): Citation =>
+	read(
+		`Banco Central de Reserva del Perú, BCRPData, series ${id}, “${BCRP_SERIES[id][0]}”`,
+		`https://web.archive.org/web/${BCRP_SERIES[id][1]}/https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/${id}/html`,
+		quote
+	);
+/** Armas Asín on Peru's war finance, 1879–80. Read in the journal's open copy (R-136). */
+export const armas2001 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Armas Asín, F. (2001). Financiar la guerra: planes fiscales, lucha política y crisis inflacionaria en el Perú (1879–1880). Histórica 25(2), p. ${page}`,
+		'https://revistas.pucp.edu.pe/index.php/historica/article/download/8713/9090',
+		quote
+	);
 /** Newfoundland's act on “sterling” and “currency”, 1862. Read in the University of New Brunswick's copy (R-136). */
 export const newfoundlandAct1862 = (quote: string | string[]): Citation =>
 	read(

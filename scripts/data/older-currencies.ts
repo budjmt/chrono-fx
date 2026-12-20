@@ -11,6 +11,7 @@
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
+	dargent2021,
 	commercialRelations1856,
 	garciaModerna,
 	book,
@@ -1332,6 +1333,26 @@ export const OLDER: OlderCurrency[] = [
 				note: 'Derived: the law of 1848 put the French 5-franc piece at 1.25 pesos, and the venezolano was worth 5 francs. Wikipedia’s “at par” is for the peso fuerte, the full silver coin.'
 			}
 		]
+	},
+	{
+		// The notes, once they could not be changed for silver. The silver sol is PES throughout.
+		id: 'X-PEB',
+		name: 'Peruvian paper sol (1875–1887)',
+		aliases: ['sol billete', 'billete fiscal', 'sol', 'Peru'],
+		issuers: ['PE'],
+		region: 'americas',
+		years: [1875, 1887],
+		economy: 'PE',
+		article: wiki('Peruvian sol (1863–1985)', 'was the currency of Peru between 1863 and 1985'),
+		cite: dargent2021(
+			180,
+			'El curso del billete fiscal no es forzoso; luego su recepción es facultativa'
+		),
+		units: {
+			units: [u(100, 'centavo', 'centavos')],
+			quote: 'It was subdivided into 10 dineros or 100 centavos.',
+			cite: wiki('Peruvian sol (1863–1985)', 'It was subdivided into 10 dineros or 100 centavos.')
+		}
 	},
 	{
 		// Beside the sol, at 10 soles. The sol is PES.

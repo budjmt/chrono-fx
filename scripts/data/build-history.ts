@@ -414,6 +414,7 @@ const periods = new Map<string, Period[]>();
 		'X-NFD',
 		'X-NFP',
 		'X-PEL', // Peru's gold pound, beside the sol
+		'X-PEB', // and its paper sol
 		'X-PTI',
 		'X-INO',
 		'X-TZS',

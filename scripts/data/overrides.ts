@@ -3967,6 +3967,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Copper centavo of Venezuela, 1843'
 	},
+	'X-PEB': {
+		file: '20 soles de 1879.JPG',
+		shape: 'note',
+		alt: '20 soles note of Peru, 1879'
+	},
 	'X-PEL': {
 		file: 'Una libra oro 1918.jpg',
 		shape: 'coin',

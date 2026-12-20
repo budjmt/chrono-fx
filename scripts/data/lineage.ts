@@ -18,6 +18,7 @@
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
 import {
+	dargent2021,
 	schoenrich1918,
 	book,
 	BOOKS,
@@ -5040,6 +5041,11 @@ export const LINEAGE: LineageLink[] = [
 	link('X-OTK', 'X-GRP', '1828', 1 / 6, 'C', {
 		...WIKI('Phoenix (currency)', '2026-12-15'),
 		note: '“The phoenix replaced the Ottoman kuruş (called grosi γρόσι, plural γρόσια grosia by the Greeks) at a rate of 6 phoenixes = 1 kuruş”, so a sixth of a kuruş to the phoenix (derived). Few were minted, and most trade went on in foreign coin.'
+	}),
+	link('PES', 'X-PEB', '1875-08-01', 1, 'B', {
+		...OFFICIALS('PES → X-PEB', dargent2021(159, 'un decreto del 1 de agosto de 1875')),
+		informational: true,
+		note: 'The banks’ notes for soles could no longer be changed for silver. They started at the same face value, and fell to 26 for a silver sol by 1886.'
 	}),
 	link('X-PEL', 'PES', '1931', 0.1, 'C', {
 		...WIKI('Peruvian libra', '2026-12-20'),

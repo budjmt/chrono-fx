@@ -5912,6 +5912,17 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-PEB',
+		excerpts: [
+			es(
+				dargent2021(
+					180,
+					'el cambio libre era de un sol metálico por 33.33 de papel mientras que el oficial era de 25.50'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-PEL',
 		excerpts: [
 			en(

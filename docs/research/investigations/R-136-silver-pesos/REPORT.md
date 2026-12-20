@@ -256,4 +256,28 @@ The volumes date the law both March and 30 May 1848. The venezolano (5 francs) w
 
 **Not added: Peru's inca, 1880–1882.** No source for its value was read. The places to look are _Legislación monetaria del Perú_ (1913; [archive.org](https://archive.org/details/legislacinmoneta00unse), lending only) and the central bank's _Historia de la moneda en el Perú_ (its site refuses automated reading).
 
-**Found on the way:** the app has no exchange rate for the Peruvian sol in 1875–1900.
+**Found on the way:** the app had no exchange rate for the Peruvian sol in 1875–1900. Filled the same day (§9).
+
+## 9. Peru's sol, 1875–1900 (2026-12-20)
+
+On 1 August 1875 the banks' notes stopped being changed for silver (Dargent 2021, p. 159). From then there were two soles. `PES` stays on the silver one, which joins its rates of 1874 and 1901. The paper one is a new entry, **`X-PEB`, 1875–1887**; its forced currency ended on 18 November 1887 (Dargent 2021, p. 180).
+
+The rates are yearly series of Peru's central bank (BCRPData), in pence for 90-day bills on London. The bank's terms allow reuse with the source named ("Puede reproducirse total o parcialmente, sin autorización expresa, siempre y cuando se cite la fuente").
+
+| Money          | Years     | Source                                                                                                                                                    | Tier |
+| -------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| Paper, `X-PEB` | 1875–1885 | [CD12048DA](https://web.archive.org/web/20260720013913/https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/CD12048DA/html): 37.00 pence down to 2.01                                                                                                               | B    |
+|                | 1886      | derived: 26.13 paper to the silver sol ([CD12047DA](https://web.archive.org/web/20260712002643/https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/CD12047DA/html)), and that at 34.71 pence                                                                       | C    |
+|                | 1887      | none found                                                                                                                                                |      |
+| Silver, `PES`  | 1875–1879 | derived: the paper rate times the paper price of the silver sol (CD12048DA × CD12047DA), as the silver series has no figures ("n.d.")                     | C    |
+|                | 1880      | 39 pence in March: [Armas Asín 2001](https://revistas.pucp.edu.pe/index.php/historica/article/download/8713/9090), p. 76                                  | C    |
+|                | 1881      | the same, carried                                                                                                                                         | D    |
+|                | 1882–1900 | [CD12049DA](https://web.archive.org/web/20250523061242/https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/CD12049DA/html): 40.00 down to 22.73 (1896), and 23.98 in 1900                                                                                          | B    |
+
+**Where the figures were read.** On 2026-12-20 the bank's pages and its public API gave the years of these series without the values. The values are from the Wayback Machine's copies of the same pages.
+
+**Checks.** The silver sol held 22.5 g of fine silver. At the US Mint's yearly silver prices that is within 10% of every rate used for 1875–1900 (derived). The official rate of October 1886 was 25.50 paper to one silver, and the free one 33.33 (Dargent 2021, p. 180), against the year's 26.13. Armas Asín has the paper sol at 14 to 15 pence late in 1879 and 4.5 in August 1880, against 16.78 and 5.61 for the years.
+
+**Not used:** the paper rate times the paper price for 1880–1883. It gives 44.7, 35.9, 33.1 and 32.2 pence, which do not fit the silver rates around them; the paper fell too fast for yearly figures to be multiplied.
+
+**The inca can now be valued.** Armas Asín (2001, p. 76) gives it 48 pence by the decree of March 1880, and the state changed it at 8 paper soles. Not added yet.

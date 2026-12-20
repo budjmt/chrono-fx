@@ -38,6 +38,8 @@ import {
 	commercialRelations,
 	garciaCompendio,
 	garciaModerna,
+	armas2001,
+	bcrpSeries,
 	newfoundlandAct1862,
 	schoenrich1918,
 	statesman1899,
@@ -1137,6 +1139,100 @@ const SURINAME_PER_100: Record<number, number> = {
 	...{ 1816: 158, 1817: 175, 1818: 173, 1819: 185, 1820: 200, 1821: 250, 1822: 260, 1823: 280 },
 	1825: 301
 };
+
+/** Pence sterling for a paper sol, 90-day bills on London, yearly (Banco Central de Reserva del Perú, R-136). */
+const PENCE_PER_PAPER_SOL: Record<number, number> = {
+	...{ 1875: 37, 1876: 27.67, 1877: 22.45, 1878: 25.51, 1879: 16.78, 1880: 5.61 },
+	...{ 1881: 2.63, 1882: 2.31, 1883: 2.15, 1884: 2.06, 1885: 2.01 }
+};
+/** Paper soles for a silver one, yearly (the same). */
+const PAPER_PER_SILVER_SOL: Record<number, number> = {
+	...{ 1875: 1.11, 1876: 1.37, 1877: 1.75, 1878: 1.59, 1879: 2.37, 1886: 26.13 }
+};
+/** Pence sterling for a silver sol, as the paper one (the same). */
+const PENCE_PER_SILVER_SOL: Record<number, number> = {
+	...{ 1882: 40, 1883: 38.28, 1884: 38.29, 1885: 36.53, 1886: 34.71, 1887: 34.56, 1888: 34.61 },
+	...{ 1889: 33.05, 1890: 36.7, 1891: 35.21, 1892: 30.44, 1893: 25.88, 1894: 23.63, 1895: 23.93 },
+	...{ 1896: 22.73, 1897: 22.86, 1898: 23.09, 1899: 23.09, 1900: 23.98 }
+};
+/** A row as the bank prints it: “1882 40,00”. */
+const bcrpRow = (year: number | string, value: number) =>
+	`${year} ${value.toFixed(2).replace('.', ',')}`;
+const solPeg = (
+	id: string,
+	year: number,
+	pence: number,
+	tier: Tier,
+	note: string,
+	cite: Citation
+): Peg => ({
+	id,
+	to: 'GBP',
+	ratio: 240 / pence,
+	years: [year, year],
+	tier,
+	note,
+	cite
+});
+/** Peru's silver sol (PES) from the end of the franc rate to the gold standard, and the paper sol beside it. */
+const PERU_SOLES: Peg[] = [
+	...Object.entries(PENCE_PER_PAPER_SOL).map(([y, pence]) =>
+		solPeg(
+			'X-PEB',
+			Number(y),
+			pence,
+			'B',
+			`${pence} pence for a paper sol in 90-day bills on London, the year’s figure.`,
+			bcrpSeries('CD12048DA', bcrpRow(y, pence))
+		)
+	),
+	solPeg(
+		'X-PEB',
+		1886,
+		34.71 / 26.13,
+		'C',
+		'Derived: 26.13 paper soles to the silver sol, which was 34.71 pence. In October 1886 the official rate was 25.50 and the free one 33.33.',
+		bcrpSeries('CD12047DA', bcrpRow(1886, 26.13))
+	),
+	...[1875, 1876, 1877, 1878, 1879]
+		.map((y) => [y, PENCE_PER_PAPER_SOL[y]!, PAPER_PER_SILVER_SOL[y]!] as const)
+		.map(([y, paper, agio]) =>
+			solPeg(
+				'PES',
+				y,
+				paper * agio,
+				'C',
+				`The silver sol. Derived: ${agio} paper soles to the silver one, at ${paper} pence each. The paper sol is listed separately.`,
+				bcrpSeries('CD12047DA', bcrpRow(y, agio))
+			)
+		),
+	solPeg(
+		'PES',
+		1880,
+		39,
+		'C',
+		'The silver sol, at 39 pence in March 1880. The paper sol is listed separately.',
+		armas2001(76, 'sol de plata se cotizaba a 39 peniques')
+	),
+	solPeg(
+		'PES',
+		1881,
+		39,
+		'D',
+		'The silver sol. The rate of March 1880 carried on: no rate for 1881 was found, and the next one is 40 pence. The paper sol is listed separately.',
+		armas2001(76, 'sol de plata se cotizaba a 39 peniques')
+	),
+	...Object.entries(PENCE_PER_SILVER_SOL).map(([y, pence]) =>
+		solPeg(
+			'PES',
+			Number(y),
+			pence,
+			'B',
+			`${pence} pence for a silver sol in 90-day bills on London, the year’s figure.${Number(y) < 1888 ? ' The paper sol is listed separately.' : ''}`,
+			bcrpSeries('CD12049DA', bcrpRow(y, pence))
+		)
+	)
+];
 
 /** Paper pesos of Buenos Aires to the gold onza, mean for the year, as Agote prints it (R-129). */
 const PESOS_PER_ONZA: Record<number, number> = {
@@ -4372,6 +4468,7 @@ export const FX_PEGS: Peg[] = [
 		note: 'The law of 1848: the sovereign at 6.50 pesos. The US consul at La Guaira quoted 6.60 for 90-day bills on London in 1867, and still put the peso at 74.42 cents in silver.',
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
+	...PERU_SOLES,
 	// R-136: Peru's gold pound, beside the sol.
 	{
 		id: 'X-PEL',
