@@ -2948,6 +2948,26 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'KHM-Museumsverband',
 		via: 'Kunsthistorisches Museum Wien, Münzkabinett'
 	},
+	// Found through a browser (2026-12-20): the collection's site is behind a bot check, and its image server
+	// leaves out its intermediate certificate. Its one photograph shows both sides; each is cut from it.
+	'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, front (British Museum 1984,0605.1699)':
+		{
+			image: 'scripts/pictures/originals/somalia-10-somali-note-1950-british-museum-front.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_1984-0605-1699',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, back (British Museum 1984,0605.1699)':
+		{
+			image: 'scripts/pictures/originals/somalia-10-somali-note-1950-british-museum-back.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_1984-0605-1699',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
 	// Saved from the page by hand (2026-12-18): the site answers automated requests with a bot check.
 	'Bahamas penny, 1806, reverse (Museums Victoria 82759)': {
 		image: 'scripts/pictures/originals/bahamas-penny-1806-reverse-museums-victoria-82759.png',
@@ -10177,6 +10197,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Eritrea 5 lire (tallero), 1891 (KENOM 391589)',
 			shape: 'coin',
 			alt: 'Silver tallero (5 lire) of Umberto I for the colony of Eritrea, 1891 (Leipzig University Library)'
+		}
+	],
+	'X-SOM': [
+		{
+			file: 'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, front (British Museum 1984,0605.1699)',
+			shape: 'note',
+			alt: '10 somali note of the Cassa per la Circolazione Monetaria della Somalia, 1950'
+		},
+		{
+			file: 'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, back (British Museum 1984,0605.1699)',
+			shape: 'note',
+			alt: '10 somali note of the Cassa per la Circolazione Monetaria della Somalia: the back, dated “1950 Roma”'
 		}
 	],
 	'X-SOR': [

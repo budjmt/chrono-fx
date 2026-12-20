@@ -521,6 +521,15 @@ p. 32, in the bank's online repository. The book forbids reproducing it without 
 from the page, and they are out of copyright by age. The cuttings are in `scripts/pictures/originals`. Commons's 25 pesos
 of 1864 was not used: it is the Spanish province's, and comes from a forum.
 
+The somalo has the 10 somali note of 1950 of the Cassa per la Circolazione Monetaria della Somalia (2026-12-20), from
+the British Museum (1984,0605.1699, CC BY-NC-SA 4.0), whose collection a browser opened. The museum's one photograph
+shows both sides, one above the other; each side is cut from its 925 × 1300 copy and kept in `scripts/pictures/originals`,
+since the museum's image server leaves out its intermediate certificate and the build can't fetch from it. The back is
+dated "1950 ROMA". The museum's other notes of the Cassa (5, 20 and 100 somali) and its coins of 1950 have no photograph,
+nor do the American Numismatic Society's coins of 1950 (1950.143.14–18). For the gourde of 1870–1872, the British Museum
+has a 20 gourdes of 1871 (1984,0605.1302) without a photograph; the Society's Haitian notes are of 1827 and 1868, and the
+Rijksmuseum has none.
+
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
 1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).
@@ -598,6 +607,7 @@ was read, since a collection's own site may refuse automated requests.
 | Uruguayan peso of 1975–1993 | 500 nuevos pesos, 1991 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
 | Angolan angolar | 10 and 5 angolares, 1947 (ANS 1992.117.31 and .30) | CC BY-NC 4.0 (**NC**) | The record's NUDS/XML (`<license for="images">`), as for every ANS picture here. |
 | Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
+| Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Chinese gold yuan | (Commons) 100,000 and 1,000 gold yuan, 1949 | Public domain | Commons. |
 | Zambian pound | 1 shilling, 1964 (Museums Victoria 79479, photo: Heath Warwick) | CC BY 4.0 | Openverse's record. |

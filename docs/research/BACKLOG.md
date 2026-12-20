@@ -4306,7 +4306,13 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   d'Italia's museum page on its overseas issues ends with the lira of Italian East Africa (1938–1941) and has no
   pictures; Strangio's chapter on the Cassa per la Circolazione Monetaria della Somalia (2021, Sapienza's repository)
   has a diagram only. The Smithsonian's open-access records have nothing for either currency.
-- **Still open:** `X-SOM`, `X-HTB`, the Azorean real's 1700s, and the other
+- **Found, 2026-12-20:** the somalo (`X-SOM`) has the Cassa's 10 somali note of 1950, both sides, from the British Museum
+  (1984,0605.1699, CC BY-NC-SA 4.0), searched through the user's browser. Its 5, 20 and 100 somali and its coins of 1950
+  have no photograph; nor do the American Numismatic Society's coins of 1950 (1950.143.14–18). For the gourde of
+  1870–1872, the British Museum has a 20 gourdes of 1871 (1984,0605.1302) without a photograph: a photograph could be
+  asked of the museum. The Society's Haitian notes are of 1827 and 1868 (the southern government's), and the
+  Rijksmuseum has none. Now only `X-HTB` has no coin or note.
+- **Still open:** `X-HTB`, the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
   rights (both through DigitalNZ).
