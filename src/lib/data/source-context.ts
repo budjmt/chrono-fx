@@ -971,11 +971,17 @@ export const CONTEXT: Record<
 		context:
 			'The Aksumite gold coin, 270–600: half an aureus (2.725 g) at first, 1.70 g after Constantine’s reform, 1.5 g under Israel; taken at 90% gold, the lowest purity recorded.'
 	},
-	'wiki-kushan-empire': {
+	'tandon-swabi-2023': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
 		context:
-			'The Kushan gold dinara, c. 95–229: a coin of 8 g (120 grains), its fineness not given and taken as fine. The gold was debased from about 230 (Bracey, 2016), with no figure, so there is no value after that.'
+			'The Kushan gold dinara, c. 95–189: 7.95 g unworn, from a hoard of 120 coins, at 97–99% gold, as Blet-Lemarquand measured it by proton activation and Tandon reports it. The dates of the reigns are still argued over.'
+	},
+	'bracey-kushan-production': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Kushan gold dinara’s fineness by reign, c. 190–375, from the density of more than 100 coins: about 96% under Vasudeva I, 88–93% to about 311, then down to 9% (E). Density gives gold only roughly, since the copper in the alloy is not known. The figures come from the author’s draft, and from about 282 the years follow his reign lengths (D).'
 	},
 	'wiki-ptolemaic-coinage': {
 		group: 'fx',

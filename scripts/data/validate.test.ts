@@ -83,7 +83,7 @@ describe('checkContinuity', () => {
 	it(
 		'names the years a missing link in the chain leaves uncovered',
 		() => {
-			// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–229,
+			// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–375,
 			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
 			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137)
 			// and Roman Egypt's drachma, valued by the denarius, 20–296 CE (R-138), so those are left out too.
@@ -92,19 +92,13 @@ describe('checkContinuity', () => {
 			]);
 			expect(
 				checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN', 'X-XTY', 'X-EGR'), history)
-			).toEqual([
-				'continuity: no currency converts to today in 9–94',
-				'continuity: no currency converts to today in 230–269'
-			]);
+			).toEqual(['continuity: no currency converts to today in 9–94']);
 			expect(
 				checkContinuity(
 					without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN', 'X-XTY', 'X-EGR'),
 					history
 				)
-			).toEqual([
-				'continuity: no currency converts to today in 29 BCE–94',
-				'continuity: no currency converts to today in 230–269'
-			]);
+			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574.
 			expect(checkContinuity(without('X-XRS'), history)).toEqual([]);

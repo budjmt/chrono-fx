@@ -8922,11 +8922,10 @@ const CACAO_STANDARDS: Standard[] = [
 	}
 ];
 /**
- * The Kushan gold dinara (R-024, 2026-12-14), from Wikipedia ("Kushan Empire", an Internet Archive
- * copy): first struck by Vima Kadphises (c. 95 – c. 127), on a standard of "8 gms/120 grains" (a
- * note quoting Vanaja, Indian Coinage, 1983), its fineness not given: taken as fine, D. The Eastern
- * Kushans' gold was debased later. Bracey (2016) dates the debasement from Kanishka II (c. 230), with
- * no figure, so no value after 229 (R-128, 2026-12-20; it was 269).
+ * The Kushan gold dinara (R-024, 2026-12-14; R-128, 2026-12-20): about 8 g, struck from Vima
+ * Kadphises, at the fineness measured for each reign. To Huvishka it is Blet-Lemarquand's, by proton
+ * activation, as Tandon (2023) gives it; from Vasudeva it is Bracey's, from the coins' density. The reigns
+ * to 300 are Bracey's (2016); after that the years follow his reign lengths, so they are derived.
  */
 const KUSHAN = (quote: string | string[]) => doc('enwiki-kushan-empire', quote);
 /**
@@ -10090,25 +10089,216 @@ const AKSUM_STANDARDS: Standard[] = [
 	]),
 	aksum([570, 600], 1.5, 'The issue of Israel', 'The issue of Israel (570-600) weighed 1.5 grams')
 ];
+/** As struck: Tandon's weight for an unworn coin, 7.95 g; the standard of 120 grains to 8 g is the range. */
+const KUSHAN_STRUCK = 7.95;
+/** Shaka's coins: between Mahi's 7.74 g and Kipunadha's 7.40 g, the nearest coins weighed (derived). */
+const KUSHAN_SHAKA = 7.57;
+const kushanGold = (quote: string | string[]) => book('bracey-kushan-production', 4, quote);
+const SWABI_WEIGHT = book('tandon-swabi-2023', 145, 'Initial Weight 7.951549');
+const SWABI_GOLD = book('tandon-swabi-2023', 143, [
+	'Swabi 99.383 98.966 97.471',
+	'Lemarquand 98.900 98.233 97.320'
+]);
+const KUSHAN_REIGNS = book(
+	'bracey-kushan-2016',
+	5,
+	'The coins of Kanishka I (127-150 CE), Huvishka (150-190 CE), and Vasudeva (190-230 CE) use a wide variety of types but retain the gold dinar/stater of about 8 g'
+);
+const KUSHAN_LATE_REIGNS = book(
+	'bracey-kushan-2016',
+	7,
+	'The coinage of Kanishka II (ca. 230-247 CE) and Vasishka (ca. 247-67 CE)'
+);
+const VASUDEVA_II = book(
+	'bracey-kushan-2016',
+	13,
+	'issued under Vasudeva II, MK569 (267-300 CE), 7.89 g'
+);
+const KUSHAN_DENSITY = book('bracey-oddy-2010', 4, [
+	'the actual gold content will lie somewhere between the value calculated',
+	'assuming that only gold and silver are present in the alloy, and a value which is about 3% higher.'
+]);
+const KUSHAN_LATE_WEIGHTS = book('bracey-kushan-2016', 13, [
+	'issued under Mahi (c.300 CE), 7.74 g',
+	'issued under Kipunadha (mid 4th century) early in his reign, 7.40 g',
+	'issued under Kipunadha (mid-late 4th century) late in his reign, 7.15 g'
+]);
+const SHAKA = book(
+	'oddy-cribb-1998',
+	278,
+	'The coinage of SHAKA seems to have been struck at three different standards'
+);
+const KIPUNADHA = book('oddy-cribb-1998', 280, [
+	'After SHAKA, the coinage runs naturally into that of KIPUNADA at a fineness of about 48 % fine',
+	'fall gradually away to zero.'
+]);
 const KUSHAN_STANDARDS: Standard[] = [
 	{
-		years: [95, 229],
-		grams: 8,
-		low: 120 * GRAIN_G,
-		high: 8,
-		tier: 'D',
-		how: 'A gold coin of 8 g (120 grains, 7.78 g), its fineness not given and taken as fine (derived), from Vima Kadphises’s first gold coins to the end of Vasudeva’s reign. Kanishka II (from about 230) began to debase the gold, by how much the source does not say.',
+		years: [95, 126],
+		grams: KUSHAN_STRUCK * 0.989,
+		low: 120 * GRAIN_G * 0.98,
+		high: 8 * 0.994,
+		tier: 'C',
+		how: 'Vima Kadphises: 98.9% gold by proton activation (98% by density, 99.4% by X-ray fluorescence). The reign began about 113 by Bracey’s dates and about 95 by others. 7.95 g × 98.9%: 7.86 g of gold (derived).',
 		cites: [
-			KUSHAN([
-				'He issued gold coins in addition to the existing copper and silver coinage.',
-				'their gold coinage was based on the weight standard of the Kushans i.e. 8 gms/120 grains.'
-			]),
-			book('bracey-kushan-2016', 7, [
-				'the gold coinage, which had remained stable throughout the 2nd century, begins to show signs of debasement.',
-				'the debasement begins in the reign of Kanishka II and continues under Vasishka.'
-			])
+			SWABI_WEIGHT,
+			SWABI_GOLD,
+			kushanGold('Wima Kadphises 27 19.1 ± 0.06 98'),
+			KUSHAN('He issued gold coins in addition to the existing copper and silver coinage.')
 		],
-		source: 'wiki-kushan-empire'
+		source: 'tandon-swabi-2023'
+	},
+	{
+		years: [127, 149],
+		grams: KUSHAN_STRUCK * 0.982,
+		low: 120 * GRAIN_G * 0.98,
+		high: 8 * 0.99,
+		tier: 'C',
+		how: 'Kanishka I: 98.2% gold by proton activation (98% by density, 99.0% by X-ray fluorescence). 7.95 g × 98.2%: 7.81 g of gold (derived).',
+		cites: [SWABI_WEIGHT, SWABI_GOLD, kushanGold('Kanishka 19 19.0 ± 0.07 98 23'), KUSHAN_REIGNS],
+		source: 'tandon-swabi-2023'
+	},
+	{
+		years: [150, 189],
+		grams: KUSHAN_STRUCK * 0.973,
+		low: 120 * GRAIN_G * 0.96,
+		high: 8 * 0.975,
+		tier: 'C',
+		how: 'Huvishka: 97.3% gold by proton activation (96% by density, 97.5% by X-ray fluorescence). 7.95 g × 97.3%: 7.74 g of gold (derived).',
+		cites: [SWABI_WEIGHT, SWABI_GOLD, kushanGold('Huvishka 38 18.7 ± 0.19 96 40'), KUSHAN_REIGNS],
+		source: 'tandon-swabi-2023'
+	},
+	{
+		years: [190, 229],
+		grams: KUSHAN_STRUCK * 0.96,
+		low: 120 * GRAIN_G * 0.96,
+		high: 8 * 0.99,
+		tier: 'C',
+		how: 'Vasudeva I: about 96% gold, from the density of 33 coins. 7.95 g × 96%: 7.63 g of gold (derived).',
+		cites: [
+			SWABI_WEIGHT,
+			kushanGold('Vasudeva I 33 18.7 ± 0.20 96 40'),
+			KUSHAN_DENSITY,
+			KUSHAN_REIGNS
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [230, 246],
+		grams: 7.85 * 0.88,
+		low: 7.85 * 0.88,
+		high: 7.85 * 0.91,
+		tier: 'C',
+		how: 'Kanishka II: about 88% gold, from the density of 5 coins, in a coin of 7.85 g. 7.85 g × 88%: 6.91 g of gold (derived).',
+		cites: [
+			kushanGold('Kanishka II 5 17.2 ± 0.49 88 10'),
+			KUSHAN_DENSITY,
+			KUSHAN_LATE_REIGNS,
+			book('bracey-kushan-2016', 13, 'issued under Kanishka II, MK 541 (230-247 CE), 7.85 g')
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [247, 266],
+		grams: 7.83 * 0.9,
+		low: 7.83 * 0.88,
+		high: 7.83 * 0.93,
+		tier: 'C',
+		how: 'Vasishka: about 90% gold, 88% at the end, from the density of 13 coins, in a coin of 7.83 g. 7.83 g × 90%: 7.05 g of gold (derived).',
+		cites: [
+			kushanGold(['Vasishka 9 17.9 ± 0.15 90 15', 'Vasishka Phase 3 4 17.2 ± 0.23 88 10']),
+			KUSHAN_DENSITY,
+			KUSHAN_LATE_REIGNS,
+			book('bracey-kushan-2016', 13, 'issued under Vasishka, MK 568A (247-267 CE), 7.83 g')
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [267, 281],
+		grams: 7.89 * 0.93,
+		low: 7.89 * 0.92,
+		high: 7.89 * 0.97,
+		tier: 'C',
+		how: 'Kanishka III and Vasudeva II’s early coins, which overlap: 92–94% gold, from the density of 19 coins, taken as 93%, in a coin of 7.89 g. 7.89 g × 93%: 7.34 g of gold (derived).',
+		cites: [
+			kushanGold([
+				'Kanishka III 8 18.1 ± 0.45 92',
+				'Main Mint 3 18.1 ± 0.12 92 15',
+				'Early Subsid Mint 8 18.4 ± 0.13 94 10'
+			]),
+			KUSHAN_DENSITY,
+			VASUDEVA_II
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [282, 311],
+		grams: 7.89 * 0.88,
+		low: 7.89 * 0.88,
+		high: 7.89 * 0.91,
+		tier: 'D',
+		how: 'Vasudeva II’s late coins, and Mahi’s, which no one has measured and Bracey takes to be alike: about 88% gold, from the density of 16 coins, in a coin of 7.89 g. 7.89 g × 88%: 6.94 g of gold (derived). The years follow Bracey’s reign lengths (derived).',
+		cites: [
+			kushanGold([
+				'Late 16 17.1 ± 1.01 88 30',
+				'As we don’t have test on Mahi coins it is assumed the gold content is similar to late Vasudeva II.'
+			]),
+			KUSHAN_DENSITY,
+			VASUDEVA_II
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [312, 326],
+		grams: KUSHAN_SHAKA * 0.79,
+		low: KUSHAN_SHAKA * 0.75,
+		high: KUSHAN_SHAKA * 0.82,
+		tier: 'D',
+		how: 'Shaka’s early coins: about 79% gold, from the density of 10 coins; Oddy and Cribb make it about 75%. 7.57 g × 79%: 5.98 g of gold (derived). The years follow Bracey’s reign lengths (derived).',
+		cites: [
+			kushanGold('Shaka Early 10 16.1 ± 0.12 79 15'),
+			SHAKA,
+			KUSHAN_DENSITY,
+			KUSHAN_LATE_WEIGHTS
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [327, 346],
+		grams: KUSHAN_SHAKA * 0.58,
+		low: KUSHAN_SHAKA * 0.5,
+		high: KUSHAN_SHAKA * 0.784,
+		tier: 'D',
+		how: 'Shaka’s late coins: about 58% gold, from the density of 19 coins. Oddy and Cribb make it 60% falling to 50%. How much copper was added is not known, and a coin of this density could hold up to 78%. 7.57 g × 58%: 4.39 g of gold (derived). The years follow Bracey’s reign lengths (derived).',
+		cites: [
+			kushanGold('Shaka Late 19 14.0 ± 0.41 58 20'),
+			SHAKA,
+			book(
+				'bracey-oddy-2010',
+				6,
+				'has an SG of 14.21 and will contain between 56.8% and 78.4% gold'
+			),
+			KUSHAN_LATE_WEIGHTS
+		],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [347, 361],
+		grams: 7.4 * 0.45,
+		low: 7.4 * 0.45,
+		high: 7.4 * 0.48,
+		tier: 'D',
+		how: 'Kipunadha’s early coins: about 45% gold, from the density of 9 coins (48% by Oddy and Cribb), in a coin of 7.40 g. 7.40 g × 45%: 3.33 g of gold (derived). The years follow Bracey’s reign lengths (derived).',
+		cites: [kushanGold('Kipunadha Early 9 13.0 ± 0.80 45 15'), KIPUNADHA, KUSHAN_LATE_WEIGHTS],
+		source: 'bracey-kushan-production'
+	},
+	{
+		years: [362, 375],
+		grams: 7.15 * 0.09,
+		tier: 'E',
+		how: 'Kipunadha’s late coins: about 9% gold on average, from the density of 15 coins, and falling to almost none, in a coin of 7.15 g. 7.15 g × 9%: 0.64 g of gold (derived). The years follow Bracey’s reign lengths (derived).',
+		cites: [kushanGold('second mint 15 10.5 ± 1.23 9 15'), KIPUNADHA, KUSHAN_LATE_WEIGHTS],
+		source: 'bracey-kushan-production'
 	}
 ];
 /**

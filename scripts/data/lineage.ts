@@ -3227,11 +3227,11 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'Babylonia’s money after its last price records: “The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 60 BCE (derived).'
 	}),
-	link('X-INA', 'X-INK', '0095', 26.45, 'D', {
+	link('X-INA', 'X-INK', '0095', 26, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
 		regional: true,
-		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (162 CE), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
+		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (95 CE, 7.86 g), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
 	}),
 	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
@@ -3454,10 +3454,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“Following the Arab conquest of Iran, the Umayyad Caliphate copied Sasanian coinage”, and Abd al-Malik’s dirham of 698 kept its silver fabric. By silver, the last Sasanian drachm’s 4.0 g against the dirham’s 2.79 g, about 0.70 drachm to the dirham (derived).'
 	}),
-	link('X-INK', 'X-ING', '0320', 0.9, 'D', {
+	link('X-INK', 'X-ING', '0320', 1.2, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
-		note: '“The extensive coinage of the Kushan Empire (1st–3rd centuries CE) continued to influence the coinage of the Guptas (320 to 550 CE)”. By gold, the Kushan dinara’s 8.0 g against the Gupta dinar’s 7.2 g, 0.9 to the Gupta dinar (derived).'
+		note: '“The extensive coinage of the Kushan Empire (1st–3rd centuries CE) continued to influence the coinage of the Guptas (320 to 550 CE)”. By gold, 1.2 to the Gupta dinar: Shaka’s dinara of about 320 held about 6.0 g, the Gupta dinar 7.2 g (derived).'
 	}),
 	link('X-ETA', 'X-XUD', '0697', 3.085, 'D', {
 		...WIKI('Aksumite currency', '2026-12-16'),

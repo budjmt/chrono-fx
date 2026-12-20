@@ -3393,15 +3393,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(gold(450)).toMatchObject({ tier: 'D' });
 	});
 
-	it('weighs the Kushan dinara by its gold (R-024)', () => {
+	it('weighs the Kushan dinara by its gold, reign by reign (R-024, R-128)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-INK', y, 'XAU', y, 'cti');
-		near(amount(gold(150)) * OZ, 8, 1e-5);
-		expect(gold(150)).toMatchObject({ tier: 'D' });
-		expect(gold(229)).toMatchObject({ tier: 'D' });
-		// Debased from Kanishka II (c. 230), by an amount no source gives (Bracey, 2016; R-128).
-		expect(gold(230).ok).toBe(false);
-		expect(gold(300).ok).toBe(false);
+		for (const [year, grams, tier] of [
+			[110, 7.95 * 0.989, 'C'], // Vima Kadphises, 98.9% (Blet-Lemarquand, in Tandon 2023, p. 143)
+			[140, 7.95 * 0.982, 'C'], // Kanishka I
+			[229, 7.95 * 0.96, 'C'], // Vasudeva I, by density (Bracey, table 2)
+			[230, 7.85 * 0.88, 'C'], // Kanishka II, where the debasement starts
+			[320, 7.57 * 0.79, 'D'], // Shaka, early
+			[350, 7.4 * 0.45, 'D'], // Kipunadha, early
+			[370, 7.15 * 0.09, 'E'] // Kipunadha, late: hardly any gold
+		] as const) {
+			near(amount(gold(year)) * OZ, grams, 1e-5);
+			expect(gold(year)).toMatchObject({ tier });
+		}
 	});
 
 	it('weighs the Ptolemaic drachm by its silver (R-024)', () => {

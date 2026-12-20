@@ -5163,6 +5163,35 @@ export const BOOKS = {
 		file: '.cache/books/dialnet-78976.pdf',
 		offset: -174
 	},
+	'bracey-kushan-production': {
+		citation: 'Bracey, R. A Model of Kushan Coin Production (the author’s draft, c. 2015)',
+		url: 'https://www.researchgate.net/publication/282333415_A_Model_of_Kushan_Coin_Production',
+		file: '.cache/books/bracey-kushan-production.pdf',
+		offset: 0
+	},
+	'bracey-oddy-2010': {
+		citation:
+			'Bracey, R., & Oddy, W. A. (2010). The Analysis of Kushan Period Gold Coins by Specific Gravity. Gandharan Studies 4 (the authors’ copy, with its own page numbers)',
+		url: 'https://www.academia.edu/2078793/The_Analysis_of_Kushan_Period_Gold_Coins_by_Specific_Gravity',
+		file: '.cache/books/bracey-oddy-2010.pdf',
+		offset: 0
+	},
+	// A scan without a text layer, read by OCR. Printed page p is PDF page p - 274.
+	'oddy-cribb-1998': {
+		citation:
+			'Oddy, W. A., & Cribb, J. (1998). Debasement and Sequence of Late Kushana Gold Coins. In A. K. Jha & S. Garg (Eds.), Ex Moneta: Essays on Numismatics in Honour of Dr David W. MacDowall',
+		url: 'https://www.academia.edu/31680094',
+		file: '.cache/books/cribb-oddy-1998.pdf',
+		offset: -274
+	},
+	// Printed page p is PDF page p - 127.
+	'tandon-swabi-2023': {
+		citation:
+			'Tandon, P. (2023). A Hoard of Kushan Gold Coins from Swabi. In H. Wang & R. Bracey (Eds.), Look at the Coins! Oxford: Archaeopress',
+		url: 'https://coinindia.com/Swabi%20Hoard.pdf',
+		file: '.cache/books/tandon-swabi-2023.pdf',
+		offset: -127
+	},
 	'bracey-kushan-2016': {
 		citation:
 			'Bracey, R. (2016). Kushan Dynasty iv. Coinage of the Kushans. Encyclopædia Iranica (PDF of the online article)',

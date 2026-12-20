@@ -2331,7 +2331,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2025-12-28): first gold under Vima Kadphises (c. 95 – c. 127), on the Kushan standard of "8 gms/120 grains" (a note
   quoting Vanaja, _Indian Coinage_, 1983), fineness not given, taken as fine: D, 95–269. The Little Kushans' debased
   gold (270–350) has no figure, so no value then. Still open: an assay of Kushan gold. 2026-12-20
-  (R-128): the value now ends in 229, since Bracey (2016) dates the debasement from about 230.
+  (R-128): the gold is now measured, reign by reign to 375, from Tandon (2023) and Bracey's densities, so the assay is found.
 - 2026-12-14: the Aksumite gold coin (`X-ETA`, 270–600) added from Wikipedia ("Aksumite currency", Internet Archive
   copy of 2025-12-19): half an aureus of 2.725 g (Endybis, 270–329), 1.70 g after Constantine's reform of 324 (from 330),
   1.5 g under Israel (570–600), each at 90% gold, the lowest purity recorded, pure the high end: D. Still open: assays

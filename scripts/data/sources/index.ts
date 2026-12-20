@@ -4722,17 +4722,35 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
-	'wiki-kushan-empire': {
-		id: 'wiki-kushan-empire',
-		name: 'Wikipedia — Kushan Empire (the gold dinara of 8 g)',
-		url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
-		license: 'CC BY-SA 4.0',
+	'tandon-swabi-2023': {
+		id: 'tandon-swabi-2023',
+		name: 'Tandon, A Hoard of Kushan Gold Coins from Swabi (2023): the dinara’s weight and gold to 190',
+		url: 'https://coinindia.com/Swabi%20Hoard.pdf',
+		license: 'Copyright; figures cited, text quoted only',
 		ref: {
-			type: 'webpage',
-			title: 'Kushan Empire',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
-			retrieved: '2026-12-14'
+			type: 'chapter',
+			author: 'Tandon, P.',
+			date: '2023',
+			title: 'A Hoard of Kushan Gold Coins from Swabi',
+			container: 'Look at the Coins! Papers in Honour of Joe Cribb on his 75th Birthday',
+			publisher: 'Archaeopress',
+			detail: 'pp. 143 and 145',
+			url: 'https://coinindia.com/Swabi%20Hoard.pdf',
+			retrieved: '2026-12-20'
+		}
+	},
+	'bracey-kushan-production': {
+		id: 'bracey-kushan-production',
+		name: 'Bracey, A Model of Kushan Coin Production (draft, c. 2015): the dinara’s gold by reign, from the coins’ density',
+		url: 'https://www.researchgate.net/publication/282333415_A_Model_of_Kushan_Coin_Production',
+		license: 'Copyright; figures cited, text quoted only',
+		ref: {
+			type: 'article',
+			author: 'Bracey, R.',
+			date: '2015',
+			title: 'A Model of Kushan Coin Production (the author’s draft), table 2',
+			url: 'https://www.researchgate.net/publication/282333415_A_Model_of_Kushan_Coin_Production',
+			retrieved: '2026-12-20'
 		}
 	},
 	'wiki-ptolemaic-coinage': {

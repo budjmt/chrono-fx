@@ -2734,9 +2734,13 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
   Bracey's "Coinage of the Kushans" (Encyclopædia Iranica, 2016). Both are quoted briefly. The catalogue's PDF names neither its journal nor its year.
   Zaratiegui (2014) on Cruzat's proposal of 1551 (Dialnet, article 4812152) was read and not used: it is about Castile's money, a century after the
   penny's figures end.
-- **The dinara's gold now ends in 229, not 269** (the user's decision). Bracey dates the debasement from Kanishka II (c. 230–247), on studies of the
-  coins' density, where Wikipedia dates it to the "Little Kushans" of 270. He gives no percentages, so 230–375 have no value. He also dates Wima
-  Kadphises, who struck the first gold, to 113–127; the start in 95 is kept, since the dynasty's dates are disputed.
+- **The dinara's gold, reign by reign:** measured fineness replaces "taken as fine, 95–269", read from copies in the user's cache. To Huvishka it is
+  Blet-Lemarquand's (98.9, 98.2 and 97.3%, proton activation), as Tandon (2023, p. 143) reports it, on his unworn weight of 7.95 g. From Vasudeva I it
+  is Bracey's table 2 (a draft, c. 2015), from the density of 139 coins: 96, 88, 90, 93 and 88% to about 311, then 79, 58, 45 and 9%. C to 281, D to 361, E after.
+- **Its limits:** density gives gold only roughly, because the copper is not known (Bracey and Oddy, 2010). Mahi's coins are unmeasured. Reigns to 300 are
+  Bracey's (2016). Later years follow his reign lengths: Shaka 312–346, Kipunadha 347–375 (derived). Shaka's weight, 7.57 g, lies between
+  Mahi's and Kipunadha's (derived). Bracey dates the first gold to 113–127; the start in 95 is kept, since the dates are disputed.
+- **Rejected:** the percentages in Maity (1970). Each is the coin's density divided by gold's, which overstates the gold in a debased coin.
 - **Not read:** Encyclopædia Iranica on Arsacid coins and the University of Murcia on Navarre's (HTTP 403).
 
 ## Gaps to plan around (M2)
