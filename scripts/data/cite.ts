@@ -1965,6 +1965,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://it.wikipedia.org/w/index.php?title=Ducato_delle_Due_Sicilie&action=render',
 		html: true
 	},
+	'itwiki-lira-austriaca': {
+		citation: 'Wikipedia (Italiano), “Lira austriaca”',
+		url: 'https://it.wikipedia.org/wiki/Lira_austriaca',
+		text: 'https://it.wikipedia.org/w/index.php?title=Lira_austriaca&action=render',
+		html: true
+	},
+	'metrologia-napoli': {
+		citation: '“La metrologia nel Regno di Napoli”, Nuovo Monitore Napoletano',
+		url: 'https://nuovomonitorenapoletano.it/index.php?Itemid=28&catid=38%3Astoria-miscellanea&id=2852%3Ala-metrologia-nel-regno-di-napoli&option=com_content&view=article',
+		text: 'https://nuovomonitorenapoletano.it/index.php?Itemid=28&catid=38%3Astoria-miscellanea&id=2852%3Ala-metrologia-nel-regno-di-napoli&option=com_content&view=article',
+		html: true
+	},
 	'enwiki-genoese-lira': {
 		citation: 'Wikipedia, “Genoese lira” (Internet Archive copy, 2025-11-13)',
 		url: 'https://en.wikipedia.org/wiki/Genoese_lira',
@@ -5726,6 +5738,20 @@ export const BOOKS = {
 		url: 'https://www.bis.org/publications/annual-report-1954.pdf',
 		file: '.cache/books/bis-ar-1954.pdf',
 		offset: 6
+	},
+	'chiaruttini-2018-lira': {
+		citation:
+			'Chiaruttini, M. S. (2018), The Lira: Token of National (Dis)union (1814–74) (EUI Working Paper HEC 2018/01)',
+		url: 'https://cadmus.eui.eu/bitstreams/1f3be579-2d64-51b2-87ca-393523d524a5/download',
+		file: '.cache/books/chiaruttini-2018-lira.pdf',
+		offset: 6
+	},
+	'pegrari-brescia': {
+		citation:
+			'Pegrari, M., “Le reti del credito e della finanza dalla Repubblica di Venezia all’Unità” (Ateneo di Brescia)',
+		url: 'https://www.ateneo.brescia.it/controlpanel/uploads/altre-pubblicazioni/A-II-10%20Pegrari.pdf',
+		file: '.cache/books/pegrari-brescia.pdf',
+		offset: -266
 	},
 	'nbp-wp-366': {
 		citation:

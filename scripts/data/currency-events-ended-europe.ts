@@ -8,7 +8,7 @@
  * a source gives only the month, the event has the year and the text names the month. Russia’s are
  * dated by the year, as its calendar was the Julian one.
  */
-import { book, doc, wiki } from './cite.js';
+import { book, bookText, doc, wiki } from './cite.js';
 import type { CurrencyEvent } from '../../src/lib/domain/types.js';
 import type { OfficialEvent } from './currency-events-official.js';
 
@@ -802,6 +802,76 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'equivalent to 9.329 million Polish marks to the dollar'
 			)
 		]
+	),
+	// Italy before its union. Naples dropped gold as the Netherlands did in 1847 (R-116).
+	ended(
+		'X-ITN',
+		'1818-04-20',
+		'standard',
+		'B',
+		'The new united kingdom dropped gold as money: by law the silver ducat was the only measure of value, and gold coins passed at the market’s price.',
+		[
+			b(
+				'chiaruttini-2018-lira',
+				3,
+				'privates could freely trade gold – which was not legal tender – at its market value'
+			),
+			d(
+				'metrologia-napoli',
+				'legge di riforma borbonica del 20 aprile 1818, che statuì l’ultimo sistema monetario del regno',
+				'non era vietato l’aggio del cambio dell’oro in argento e viceversa'
+			)
+		]
+	),
+	ended(
+		'X-XVL',
+		'1807',
+		'peg',
+		'B',
+		'Napoleon’s Kingdom of Italy set the old lira at 0.5116 of its own Italian lira. The old one stayed in use beside it.',
+		[
+			bookText('shaw-1895', [
+				'the Venetian lira was computed at .5116 of the Italian, i.e. 51.16 centesimi',
+				'the Venetian lira did not totally thereupon disappear from use'
+			]),
+			b(
+				'pegrari-brescia',
+				267,
+				'La tariffa del 1807 indica il valore della lira di piccoli, o lira veneziana, in lire italiane 0,5116'
+			)
+		]
+	),
+	ended(
+		'X-ITV',
+		'1823-11-01',
+		'peg',
+		'B',
+		'A patent put the new lira into use at a third of an Austrian florin. It was worth 87 centesimi of the Italian lira it replaced.',
+		[
+			d(
+				'itwiki-lira-austriaca',
+				'entrò in circolazione solo il 1º novembre 1823, quando con una patente sovrana Francesco I definì la nuova moneta',
+				'corrispondevano ad ⅓ di fiorino austriaco',
+				'gli 87 centesimi della lira austriaca'
+			)
+		]
+	),
+	// “After the 24th June”. Sterling replaced the scudo at the same rate from 25 December.
+	ended(
+		'X-MTS',
+		'1825-06-25',
+		'peg',
+		'B',
+		'British coins were let pass after 24 June, at 1s. 8d. to the scudo: 12 scudi to the pound.',
+		[
+			b(
+				'chalmers-1893',
+				312,
+				'On the 9th of June 1825 the Governor of Malta proclaimed the rates in Maltese currency at which the British coins should pass current after the 24th June'
+			),
+			b('chalmers-1893', 310, 'The ratings of 1825 assumed its sterling value as')
+		],
+		{ rate: 12, against: 'GBP' }
 	),
 	// The Azores, where the law valued the British sovereign as Portugal’s did in 1854 (R-116).
 	ended(

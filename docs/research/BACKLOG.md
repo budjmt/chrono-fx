@@ -5055,9 +5055,9 @@ YUR.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
-**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 78 events are in the app, for 48 of the 76
-currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (18 at A, 60 at B). The report gives the reason for each of the other 28:
-15 have nothing to mark, and for 13 nothing firm was found. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: the Serbian dinar's day in June 1941.
+**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 82 events are in the app, for 52 of the 76
+currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (18 at A, 64 at B). The report gives the reason for each of the other 24:
+15 have nothing to mark, and for 9 nothing firm was found. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: the Serbian dinar's day in June 1941.
 
 <a id="r-126"></a>
 

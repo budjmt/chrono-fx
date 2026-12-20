@@ -2762,7 +2762,7 @@ const officialSource = (cite: Citation): string => {
 	if (cite.article) return 'wikipedia';
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
-	if (id === 'conant-1915') return `event-${id}`;
+	if (id === 'conant-1915' || id === 'shaw-1895') return `event-${id}`;
 	if (id === 'kursna-yu') return 'nby-lists';
 	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
 	if (id.startsWith('bundesbank-metadata')) return OFFICIAL_SOURCES.bundesbank!.id;

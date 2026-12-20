@@ -5,18 +5,18 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 78 events: 72 in 48 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 42 pegs, 20 devaluations, 9 suspensions of payment in coin, 5 floats, a revaluation and a
-change of standard. Of these, 18 are tier A and 60 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 82 events: 76 in 52 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 20 devaluations, 9 suspensions of payment in coin, 5 floats, a revaluation and two
+changes of standard. Of these, 18 are tier A and 64 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 28 have none. The reasons are below: for 15 the source or the lineage shows there is nothing to mark, and for 13 I found nothing firm, which
+The other 24 have none. The reasons are below: for 15 the source or the lineage shows there is nothing to mark, and for 9 I found nothing firm, which
 isn't proof.
 
 ## How the rules were applied
 
 - **Pegs at the start count** (R-117), so the wartime currencies have theirs: 10, 2 or 20 to the Reichsmark.
 - **Parity with a currency the lineage links at that rate** is not an event (R-117's rule for the Saint Helena pound).
-- **`standard`** is used once: Germany's old silver thalers stopped being legal tender on 1 October 1907, and no parity changed.
+- **`standard`** is used twice. Naples dropped gold in 1818 (below). And Germany's old silver thalers stopped being legal tender on 1 October 1907, and no parity changed.
 - **A premium on foreign money** is a `devaluation` where the central bank fixed it for nearly all trade: Yugoslavia 1932 and 1933, Hungary
   1935. Exchange control by itself is not an event.
 - **The Austro-Hungarian krone, 1914,** is a `float`, not `inconvertible`. Its notes were never payable in gold by law. What was suspended on 4
@@ -38,7 +38,7 @@ isn't proof.
 | BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 28 have no event
+## Why 24 have no event
 
 Nothing to mark:
 
@@ -64,8 +64,7 @@ Nothing found:
 | ---- | ------------------ |
 | X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great jump, for X-YUO on 10 November 1993, has no text to quote |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor. One website's table (liganda.ch) has it fixed at 30,000 to the Deutsche Mark on 11 April 1993 and 650,000 on 17 June 1993. It names no source for them and nothing confirms them, so they are a lead only |
-| X-DEA, X-XFL, X-XTF, X-XVL, X-ITN, X-MTS | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800 |
-| X-ITV | Treasury notes dated 1 April 1849 were withdrawn between 1850 and 1853, and the florin replaced the lira in 1858. The history of these notes in _Paper Money_ no. 58 (1975) calls only the issues of 1859 and 1866 forced currency, after the lira's end |
+| X-DEA, X-XFL, X-XTF | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800. The Tuscan lira is put at 0.84 of a franc in 1803 (Wikipedia), which is a comparison, and no law setting a rate was found for 1808–14. Searches for a French tariff of the Cologne albus found none |
 | X-ESB, X-ESV, X-ESY | Units of account of Catalonia, Valencia and Majorca. The sources the app already cites for them give no dated change; nothing else was read |
 
 ## Sources
@@ -87,6 +86,9 @@ Nothing found:
 | Allen (2024), NBP Working Paper 366 | Poland, 1924 | © NBP; short quotes. The views are the author's, so B |
 | Sousa, "A unificação monetária em Portugal" (University of Lisbon repository) | The Azores | Short quotes |
 | Ródenas and Bru, "La convertibilidad de la peseta en el siglo XIX", _Revista de Historia Económica_ | Why the Spanish escudo has none | Short quote, read in the Carlos III repository |
+| Chiaruttini (2018), EUI working paper HEC 2018/01; "La metrologia nel Regno di Napoli", Nuovo Monitore Napoletano | Naples, 1818 | Short quotes |
+| Shaw (1895), p. 314; Pegrari (Ateneo di Brescia), p. 267 | Venice, 1807 | Public domain; short quote |
+| Chalmers (1893), ch. XXXII | Malta, 1825 | Public domain |
 | De Matteo (2004), _Storia economica_ | The Papal States, 1865 | Short quotes |
 | Chigi, _Diario_, vol. 2, p. 26, in Italian Wikisource | The Papal States, 1848 | Public domain |
 | Deutsche Bundesbank, _Metadata on the exchange rate statistics_ | Latvia, Moldova, at B as in R-117 | As recorded for R-100 |
@@ -156,6 +158,18 @@ devaluation is shortened.
   one, as Portugal's of 1854 is: 5,175 réis by a decree of 16 March 1830, and 5,600 by a law of 16 April 1859. The dates are those of the decree and the law. Sousa gives no date of effect.
   In November 1833 the sovereign, the Spanish dollar and the Brazilian coin of three patacas lost forced currency. The silver ones had it back in March 1834. An order of 10
   October 1848 put the pataca at 1,200 réis against the mainland's 920, about 30%. It is left out, as 1,200 was already its value in 1833.
+
+## Italy before its union, and Malta
+
+- **Naples, 20 April 1818, `standard`:** the law's silver ducat became the only measure of value. Chiaruttini (p. 3) says the government still published a value for gold coins, but gold
+  "was not legal tender". It follows the Netherlands' event of 1847. A law of 19 May 1811 had ordered accounts in lire, with "il rapporto del ducato con la lira [...] di 100 a 23", until
+  17 August 1814. It is left out: it replaced the ducat rather than valuing it, and only public offices followed it.
+- **Venice, 1807:** 0.5116 of the Italian lira. Shaw puts this in the reform that began in 1806, and Pegrari in "la tariffa del 1807". A book of tables of the time names a decree of 21 December 1807 in its
+  title, which Shaw also cites for the zecchino. Dated by the year. The rate is in the text only, as the app has no Napoleonic lira.
+- **Lombardy-Venetia, 1 November 1823:** the patent is listed by Lombardia Beni Culturali, with its tariff, but not its text. The values come from Italian Wikipedia. Pegrari has 0.8662 Italian lire where
+  it has 0.87. The florin is the old convention one, heavier than the one in the app, so there is no rate field. The lira's treasury notes of 1849 (_Paper Money_ no. 58, 1975) were never forced currency before 1859.
+- **Malta, June 1825:** the crown was set at 3 scudi, so 12 to the pound (derived), "after the 24th June". Sterling became the money of account on 25 December at the same rate. Left out, as they changed
+  one coin's value only: the Sicilian dollar at 30 tarì (Chalmers is unsure of the decrees, dated 1797) and the Spanish dollar at 31½ tarì on 10 June 1824.
 
 ## What would improve it
 

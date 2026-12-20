@@ -203,6 +203,7 @@ describe('currency events (R-100)', () => {
 			'X-DEG 1907-10-01',
 			'X-FRR 1876-08-06',
 			'X-GRR 1878-11-05',
+			'X-ITN 1818-04-20',
 			'X-OTL 1881',
 			'X-ROE 1890'
 		]);
@@ -257,6 +258,10 @@ describe('currency events (R-100)', () => {
 			tier: 'A'
 		});
 		expect(find('X-ROW', '1831-07-13')).toMatchObject({ kind: 'peg', tier: 'B' });
+		expect(find('X-ITN', '1818-04-20')).toMatchObject({ kind: 'standard', tier: 'B' });
+		expect(find('X-XVL', '1807')).toMatchObject({ kind: 'peg', source: 'event-shaw-1895' });
+		expect(find('X-ITV', '1823-11-01')).toMatchObject({ kind: 'peg', source: 'wikipedia' });
+		expect(find('X-MTS', '1825-06-25')).toMatchObject({ rate: 12, against: 'GBP', tier: 'B' });
 		expect(find('X-PLM', '1924-01-08')).toMatchObject({ kind: 'peg', tier: 'B' });
 		// The sovereign in the Azores’ weaker réis (Portugal’s own had it at 4,500 from 1854).
 		expect(find('X-PTI', '1830-03-16')).toMatchObject({ rate: 5175, against: 'GBP' });
