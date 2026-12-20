@@ -48,6 +48,8 @@
 		max: Year;
 		/** Coverage tier per year from `min` to `max`; undefined while history loads. */
 		tiers?: YearData[];
+		/** The result's tier, when it uses the year: it has data, whatever `tiers` says. */
+		used?: Tier;
 		/** The month or day chosen in the year, and its reliability. */
 		within?: { text: string; tier: Tier | null };
 		/** The years at a level (null: no data) and why, for the legend's flyouts. */
@@ -66,6 +68,7 @@
 		min,
 		max,
 		tiers,
+		used,
 		within,
 		explain,
 		marks = [],
@@ -167,7 +170,17 @@
 		if (!editing) draft = year === undefined ? '' : formatYear(year);
 	});
 
-	const tierAt = (y: Year) => tiers?.[y - min] ?? null;
+	/** A year's level: for the year in use, the result's where `tiers` (or a track starting later) has none. */
+	const tierAt = (y: Year): YearData => {
+		const t = tiers?.[y - min] ?? null;
+		return used && y === year && (t === null || t === 'months') ? used : t;
+	};
+	/** `tiers` with the year in use as above. The scale keeps to `tiers`: it mustn't move. */
+	const rated = $derived(
+		tiers && year !== undefined && year >= min && year <= max && tierAt(year) !== tiers[year - min]
+			? tiers.with(year - min, tierAt(year))
+			: tiers
+	);
 	const currentTier = $derived(year === undefined ? null : tierAt(year));
 	/** What the line below tells of: the month or day chosen, or else the year. */
 	const told = $derived(within ?? { text: formatYear(year!), tier: currentTier });
@@ -292,7 +305,7 @@
 		drag = undefined;
 	}
 
-	const bands = $derived(tiers ? trackBands(tiers, edges) : []);
+	const bands = $derived(rated ? trackBands(rated, edges) : []);
 	const labelOf = (t: Tier | null) => (t ? TIER_INFO[t].label : 'No data');
 	/** The tiers on this track, in order, for the legend. Not "months only": too few years to see. */
 	const present = $derived(TIERS.filter((t) => bands.some((b) => b.tier === t)));

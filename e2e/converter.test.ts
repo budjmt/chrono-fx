@@ -519,6 +519,29 @@ test.describe('time dimension (M2)', () => {
 	});
 });
 
+test.describe('years with data (U2)', () => {
+	test.beforeEach(async ({ page }) => stubLiveRates(page));
+
+	test('a year the conversion uses has data, with money that has ended', async ({ page }) => {
+		for (const [link, year] of [
+			['from=X-ITO&fromYear=1800&to=X-ITN&toYear=1800', 1800],
+			['from=X-MEP&fromYear=1913&to=USD&toYear=1913', 1913],
+			// 1679 is before the escudo's track: known from the result itself.
+			['from=BMD&fromYear=1695&to=GWE&toYear=1679', 1695]
+		] as const) {
+			await page.goto(`/?${link}&amount=54`);
+			const pins = page.getByRole('group', { name: /^Year for the/ });
+			await expect(pins).toHaveCount(2);
+			await expect(pins.first().getByText(new RegExp(`data for ${year}$`))).toBeVisible();
+			await expect(pins.getByRole('slider')).toHaveCount(2);
+			await expect(pins.nth(1).getByText(/ data for \d+$/)).toBeVisible();
+			await expect(pins.getByText(/No data for/)).toHaveCount(0);
+			for (const slider of await pins.getByRole('slider').all())
+				await expect(slider).toHaveAttribute('aria-valuetext', /, data /);
+		}
+	});
+});
+
 test.describe('months of high inflation (F11)', () => {
 	test('says so when only a year’s months have data', async ({ page }) => {
 		await page.goto('/?from=USD&to=ZWG&toYear=2008-03&amount=1');

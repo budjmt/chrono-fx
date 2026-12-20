@@ -230,9 +230,10 @@
 
 	/**
 	 * Slider coverage per side (U2), from SLIDER_FIRST_YEAR to the current year. Each side is
-	 * shaded by its own data alone: its years converted against the other currency today, so
-	 * moving one slider never reshades the other. A conversion between two pinned years uses
-	 * only data both sweeps cover, so it is rated at least as well as the weaker side.
+	 * shaded by its own data alone: its years converted against the other currency today (or, if it
+	 * has ended, in its last year with data), so moving one slider never reshades the other. A
+	 * conversion between two pinned years uses only data both sweeps cover, so it is rated at least
+	 * as well as the weaker side.
 	 */
 	/**
 	 * The slider's marks for a side's currency: its changeovers (cited lineage: its own code
@@ -361,7 +362,7 @@
 			from: e.from,
 			to: e.to,
 			months: conv.monthsOn(side).length > 0,
-			yearTier: cov?.tiers[year - cov.min] ?? null,
+			yearTier: cov?.tiers[year - cov.min] ?? usedTier(side) ?? null,
 			// Only a year this side can be converted in; named when its money was another.
 			stable:
 				s !== undefined && cov?.tiers[s - cov.min]
@@ -400,6 +401,15 @@
 	const fromMarks = $derived(conv.fromYear !== undefined ? marksFor('from') : []);
 	const toMarks = $derived(conv.toYear !== undefined ? marksFor('to') : []);
 
+	/**
+	 * The result's tier, where it uses a side's whole year: the year has data, even when the other
+	 * side's money gives it none in the years `coverage` tries.
+	 */
+	function usedTier(side: Side) {
+		const pin = conv.pin(side);
+		return pin && !pin.month && conv.result.ok ? conv.result.tier : undefined;
+	}
+
 	function coverage(side: Side) {
 		if (!conv.history || !conv.lineage) return undefined;
 		const entry = side === 'from' ? fromCurrency : toCurrency;
@@ -411,7 +421,7 @@
 			base < SLIDER_FIRST_YEAR && entry?.validTo !== undefined && entry.validTo < SLIDER_FIRST_YEAR
 				? entry.validTo
 				: conv.currentYear;
-		const swept = conv.sweep(side, base, last, { otherYear: undefined });
+		const swept = conv.coverage(side, base, last);
 		const pad = Array.from({ length: conv.currentYear - last }, () => null);
 		const sweep = {
 			tiers: [...swept.tiers, ...pad],
@@ -441,13 +451,19 @@
 			/** Some year has data (otherwise there is nowhere better to move the year to). */
 			covered: !!covered,
 			/** Which years have `tier`, and why (computed when a legend flyout opens). */
-			explain: (tier: YearData) =>
-				rangesAt(
+			explain: (tier: YearData) => {
+				const used = usedTier(side);
+				const i = (conv.pin(side)?.year ?? start) - start;
+				const patch = used !== undefined && tiers[i] === null;
+				return rangesAt(
 					tier,
 					start,
-					shown,
-					results.map((r) => (r.ok && r.tier === tier ? ratingKey(r, why) : undefined))
-				)
+					patch ? shown.with(i, used) : shown,
+					(patch ? results.with(i, conv.result) : results).map((r) =>
+						r.ok && r.tier === tier ? ratingKey(r, why) : undefined
+					)
+				);
+			}
 		};
 	}
 	// Depend on whether a side is pinned, not on its year, so dragging a slider doesn't recompute
@@ -1367,6 +1383,7 @@
 							min={fromCoverage?.min ?? 1900}
 							max={conv.currentYear}
 							tiers={fromCoverage?.shown}
+							used={usedTier('from')}
 							within={withinYear('from')}
 							explain={fromCoverage?.explain}
 							marks={fromMarks}
@@ -1460,6 +1477,7 @@
 							min={toCoverage?.min ?? 1900}
 							max={conv.currentYear}
 							tiers={toCoverage?.shown}
+							used={usedTier('to')}
 							within={withinYear('to')}
 							explain={toCoverage?.explain}
 							marks={toMarks}

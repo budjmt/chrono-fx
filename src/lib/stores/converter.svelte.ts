@@ -136,6 +136,12 @@ export interface LinkState {
 	problems: LinkProblem[];
 }
 
+/** Each year's tier (null: can't be computed), and the result it comes from. */
+interface Sweep {
+	tiers: (Tier | null)[];
+	results: ConversionResult[];
+}
+
 /**
  * Converter UI state (F1–F4, F9, U4). The side the user last typed in is the source of truth;
  * the other side is derived and formatted.
@@ -335,7 +341,7 @@ export class ConverterState {
 	}
 
 	#yearHasRate(side: Side, year: Year): boolean {
-		return this.sweep(side, year, year, { otherYear: undefined }).tiers[0] !== null;
+		return this.coverage(side, year, year).tiers[0] !== null;
 	}
 
 	/** A pinned year in a period with months: they are offered, and rated. */
@@ -708,17 +714,31 @@ export class ConverterState {
 	}
 
 	/** Each year's tier, and the result it comes from (for saying why). */
-	sweep(
-		side: Side,
-		from: Year,
-		to: Year,
-		opts?: { otherYear: Year | undefined }
-	): { tiers: (Tier | null)[]; results: ConversionResult[] } {
+	sweep(side: Side, from: Year, to: Year, opts?: { otherYear: Year | undefined }): Sweep {
 		const otherYear = opts ? opts.otherYear : side === 'from' ? this.toYear : this.fromYear;
-		// Built without reading this side's own year, so dragging its slider doesn't recompute.
-		const other = side === 'from' ? 'to' : 'from';
-		// A sweep runs one conversion per year (3–5 ms on a desktop), so keep recent ones.
-		const key = [
+		// Under an automatic choice, each year shows the tier of the method picked for it.
+		return this.#kept(this.#sweepKey(side, from, to, otherYear), () => {
+			const results: ConversionResult[] = [];
+			for (let y = from; y <= to; y++) results.push(this.#inYear(side, y, otherYear));
+			return { tiers: results.map((r) => (r.ok ? r.tier : null)), results };
+		});
+	}
+
+	/** A side in `year`, whatever its own pin, against the other in `otherYear` (undefined: today). */
+	#inYear(side: Side, year: Year, otherYear: Year | undefined): ConversionResult {
+		const at = (id: CurrencyId, y: Year | undefined) => ({
+			currency: this.#eraOf(id, y),
+			...(y === undefined ? {} : { pin: { year: y } })
+		});
+		return this.#better({
+			from: at(this.from, side === 'from' ? year : otherYear),
+			to: at(this.to, side === 'to' ? year : otherYear)
+		});
+	}
+
+	// Built without reading the side's own year, so dragging its slider doesn't recompute.
+	#sweepKey(side: Side, from: Year, to: Year, otherYear: Year | undefined): string {
+		return [
 			side,
 			this.from,
 			this.to,
@@ -729,39 +749,66 @@ export class ConverterState {
 			this.history?.version,
 			this.snapshot?.date
 		].join('|');
+	}
+
+	/** A sweep runs one conversion per year (3–5 ms on a desktop), so recent ones are kept. */
+	#kept(key: string, run: () => Sweep): Sweep {
 		const hit = this.#tierCache.get(key);
 		if (hit) return hit;
-		const base = {
-			[other]: {
-				currency: this.#eraOf(other === 'from' ? this.from : this.to, otherYear),
-				...(otherYear === undefined ? {} : { pin: { year: otherYear } })
-			}
-		};
-		const ctx = this.#context();
-		const currency = side === 'from' ? this.from : this.to;
-		// Under an automatic choice, each year shows the tier of the method picked for it.
-		const out: (Tier | null)[] = [];
-		const all: ConversionResult[] = [];
-		for (let y = from; y <= to; y++) {
-			const r = this.#better(
-				{
-					...base,
-					[side]: { currency: this.#eraOf(currency, y), pin: { year: y } }
-				} as Pick<ConversionRequest, Side>,
-				ctx
-			);
-			out.push(r.ok ? r.tier : null);
-			all.push(r);
-		}
-		const sweep = { tiers: out, results: all };
+		const sweep = run();
 		this.#tierCache.set(key, sweep);
 		if (this.#tierCache.size > 32) this.#tierCache.delete(this.#tierCache.keys().next().value!);
 		return sweep;
 	}
 
+	/**
+	 * A side's years by its own data, whatever year the other side is in (U2): each converted
+	 * against the other currency today. One that has ended may have no way to today (the Sicilian
+	 * onza), which says nothing of this side's years, so those left without a result are converted
+	 * against the last year it has data for. Reads neither side's year, so dragging a slider
+	 * doesn't recompute it.
+	 */
+	coverage(side: Side, from: Year, to: Year): Sweep {
+		const today = this.sweep(side, from, to, { otherYear: undefined });
+		if (!today.tiers.includes(null)) return today;
+		const id = side === 'from' ? this.from : this.to;
+		const key = ['coverage', this.#sweepKey(side, from, to, undefined)].join('|');
+		return this.#kept(key, () => {
+			const otherYear = this.#lastYearOf(side === 'from' ? 'to' : 'from');
+			if (otherYear === undefined) return today;
+			const results = today.results.map((r, i) => {
+				const y = from + i;
+				// Not the years before its money: most of a track can be those.
+				if (r.ok || !this.lineage?.resolve(this.#eraOf(id, y), { year: y }).ok) return r;
+				const then = this.#inYear(side, y, otherYear);
+				return then.ok ? then : r;
+			});
+			return { tiers: results.map((r) => (r.ok ? r.tier : null)), results };
+		});
+	}
+
+	/** The last year of a side's currency that converts to US dollars today; undefined: in use, or none. */
+	#lastYearOf(side: Side): Year | undefined {
+		const c = this.#index.get(side === 'from' ? this.from : this.to);
+		if (!c || c.validTo === undefined) return undefined;
+		const key = [c.id, this.method, this.history?.version, this.snapshot?.date].join('|');
+		if (this.#lastYears.has(key)) return this.#lastYears.get(key);
+		const ctx = this.#context();
+		let year: Year | undefined;
+		for (let y = c.validTo; y >= (c.validFrom ?? c.validTo) && year === undefined; y--) {
+			const from = { currency: this.#eraOf(c.id, y), pin: { year: y } };
+			if (this.#better({ from, to: { currency: 'USD' } }, ctx).ok) year = y;
+		}
+		this.#lastYears.set(key, year);
+		return year;
+	}
+	/** Not reactive state. */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	readonly #lastYears = new Map<string, Year | undefined>();
+
 	/** Recent tiersByYear sweeps (insertion order, oldest first evicted). Not reactive state. */
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
-	readonly #tierCache = new Map<string, { tiers: (Tier | null)[]; results: ConversionResult[] }>();
+	readonly #tierCache = new Map<string, Sweep>();
 
 	/** The method only matters when both the periods and the currencies differ. */
 	get methodMatters(): boolean {
