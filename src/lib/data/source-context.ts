@@ -1020,6 +1020,12 @@ export const CONTEXT: Record<
 		context:
 			'The Prague groschen’s silver, 1300–1526, read off a chart to about 0.03 g. The Polish handbook behind the chart was not seen, so D. The chart has nothing for 1420–1470.'
 	},
+	'posvar-1981': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A study of Bohemia’s mint laws. It gives the Prague groschen’s silver under Wenceslas IV, which backs the chart’s figure for 1384–1407, and under the ordinance of 1469 (C). The figures for 1424–1426 and 1483–1484 are worked out from what it says of the fineness (D).'
+	},
 	'scirep-almoravid-2024': {
 		group: 'fx',
 		tier: 'C',

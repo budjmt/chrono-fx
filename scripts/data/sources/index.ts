@@ -4829,6 +4829,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-19'
 		}
 	},
+	'posvar-1981': {
+		id: 'posvar-1981',
+		name: 'Pošvář, the mint laws of Bohemia to 1528 (1981): the Prague groschen’s silver',
+		url: 'https://karolinum.cz/data/clanek/17504/PHS_24_1_0019.pdf',
+		license: 'CC BY 4.0 (the journal’s licence); cited for facts',
+		ref: {
+			type: 'article',
+			author: 'Pošvář, J.',
+			date: '1981',
+			title: 'Vývoj mincovního práva v Čechách do tolarových mincovních řádů (1520–1528)',
+			container: 'Právněhistorické studie',
+			volume: '24',
+			pages: '31–36',
+			url: 'https://karolinum.cz/data/clanek/17504/PHS_24_1_0019.pdf',
+			retrieved: '2026-12-19'
+		}
+	},
 	'scirep-almoravid-2024': {
 		id: 'scirep-almoravid-2024',
 		name: 'Scientific Reports (2024): 58 Almoravid dinars weighed and analysed',

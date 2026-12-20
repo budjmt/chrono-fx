@@ -5182,7 +5182,7 @@ already covered by `X-ATT` and `X-AHG`. Aegina, Corinth and Tyre wait for a publ
 
 **Integrated 2026-12-19 by Claude Code** (commit `R-130: …`): the user chose all eight, `X-CNZ`, `X-DEI`, `X-DEL`, `X-NLL`,
 `X-CZG`, `X-PLT`, `X-XAM` and `X-INY`. The Prussian mark's units, sign, end and picture were settled first. Still open, in the
-handoff's review: the Prague groschen's silver rests on a chart, with no value for 1420–70. The Lübeck mark's 1609–1724 was added later the same day, by Hamburg's
+handoff's review: the Prague groschen's silver rests on a chart, with no value for 1427–68; Pošvář (1981) backs it for 1384–1407 and 1469. The Lübeck mark's 1609–1724 was added later the same day, by Hamburg's
 thaler rate and standards.
 
 The catalogue's older money follows a few chains (Rome, Byzantium, the caliphates, England, France, Italy, Spain). A

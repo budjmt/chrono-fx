@@ -5780,6 +5780,14 @@ export const BOOKS = {
 	},
 	// Pisa's denaro and Florence's money of account before the florin (R-079). Open access
 	// (CC BY-NC-ND), read from a copy in the user's cache.
+	// Open access. A typescript with a text layer; pp. 32, 35 and 36 were also read as page images (R-130).
+	'posvar-1981': {
+		citation:
+			'Pošvář, J. (1981). Vývoj mincovního práva v Čechách do tolarových mincovních řádů (1520–1528). Právněhistorické studie, 24',
+		url: 'https://karolinum.cz/data/clanek/17504/PHS_24_1_0019.pdf',
+		file: '.cache/books/posvar-1981.pdf',
+		offset: -18
+	},
 	'locatelli-2025': {
 		citation:
 			'Locatelli, S. (2025). The Florentine Florin: The Politics and Culture of Money in the Middle Ages. Manchester: Manchester University Press',

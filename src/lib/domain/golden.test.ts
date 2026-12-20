@@ -1913,6 +1913,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-DEL', 1670), 233.856 / 31.5, 1e-3); // the Zinna standard
 		near(of('X-NLL', 1606) / of('NLG', 1606), 1.9, 2e-2); // the tariff's 38 stuivers
 		near(60 * of('X-CZG', 1400), 105.6, 1e-3);
+		near(of('X-CZG', 1425), 1.504, 1e-3); // 6% worse than before
+		near(of('X-CZG', 1469), 1.67, 1e-3); // King George's ordinance
+		near(of('X-CZG', 1483), 1.44, 1e-3); // 8 loth against 7
 		near(of('X-PLT', 1409), 66.387, 1e-3);
 		near(of('X-XAM', 1100, 'XAU'), 3.687, 1e-3);
 		near(of('X-INY', 1550, 'XAU'), 2.887, 1e-3);
@@ -1921,7 +1924,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-DEI', 1600, 'B'],
 			['X-DEL', 1403, 'C'],
 			['X-DEL', 1620, 'D'],
-			['X-CZG', 1400, 'D'],
+			['X-CZG', 1400, 'C'],
+			['X-CZG', 1410, 'D'],
+			['X-CZG', 1469, 'C'],
 			['X-PLT', 1409, 'C']
 		] as const)
 			expect(run(1, id, y, 'XAG', y, 'cti')).toMatchObject({ tier });

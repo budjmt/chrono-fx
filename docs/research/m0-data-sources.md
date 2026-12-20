@@ -2579,7 +2579,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-130-befor
   (Shaw, pp. 104 and 385; D, Hamburg's mark taken for Lübeck's), 34 marks to the mark of fine silver from 1725 (C). 1563–1608 and 1623–66 are joined across. LSE's
   coins of 1543 and 1551 are left out: they held more silver than the mark was worth.
 - **Lion dollar** (`X-NLL`, 1575–1713): 27.68 g at 0.750 (C), then 428 azen from the ordinances of 1606–38 (B).
-- **Prague groschen** (`X-CZG`, 1300–1547): read off a Commons chart after Żabiński (1981), not seen; D. No value for 1420–70 or after 1526. Check only (Spufford): his groschen to the florin imply 9.3 to 14.6 of silver to one of gold in every period.
+- **Prague groschen** (`X-CZG`, 1300–1547): read off a Commons chart after Żabiński (1981), not seen; D. Pošvář (1981, `posvar-1981`, open access) backs it for 1384–1407 (C) and gives 1.67 g for 1469–70 (C); 1424–26 and 1483–84 are worked out from his fineness (D). No value for 1427–68 or after 1526. Check only (Spufford): his groschen to the florin imply 9.3 to 14.6 of silver to one of gold in every period.
 - **Prussian mark** (`X-PLT`, 1374–1528): LSE's sheet, 22 dates, C. By Foltz's weights for the schilling it follows the good mark in 1416 and the light one from 1450. Units (60 schillings, 720 pfennigs), the sign “m.” and the mint laws of 1528
   are from Foltz, _Geschichte des Danziger Stadthaushalts_ (1912), pp. 17, 57 and 119.
 - **Almoravid dinar** (`X-XAM`, 1058–1147): 3.687 g of gold, the means of 58 coins weighed and 57 analysed (_Scientific Reports_ 14, 2024); C, as one standard for the whole period. Locatelli (2025), p. 33, gives 22 carats and 4.10 g in theory, 3.76 g of gold; survivors of 3.86–3.96 g hold 3.54–3.63 g.

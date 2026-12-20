@@ -334,32 +334,69 @@ const GROSCHEN_CHART = read(
 	'https://commons.wikimedia.org/wiki/File:Prague_groschen_silver_content.png',
 	'Prague groschen silver content'
 );
-/**
- * Read off a chart to about 0.03 g. The museum at Prague's weights for the first coins and for
- * Wenceslas IV's, and Shaw's for 1296, agree to 1–8%.
- */
-export const PRAGUE_GROSCHEN_STANDARDS: Standard[] = (
-	[
-		[1300, 1305, 3.66],
-		[1311, 1327, 3.39],
-		[1328, 1340, 3.23],
-		[1341, 1345, 3.08],
-		[1346, 1360, 2.95],
-		[1361, 1377, 3.29],
-		[1380, 1383, 2.13],
-		[1384, 1407, 1.76],
-		[1408, 1419, 1.6],
-		[1471, 1484, 1.68],
-		[1485, 1526, 1.26]
-	] as [Year, Year, number][]
-).map(([from, to, grams]) => ({
+const POSVAR = (page: number, quote: string | string[]) => book('posvar-1981', page, quote);
+const GROSCHEN_1469 = POSVAR(35, ['cca 2.7g a jakosti 620/1000 se rovnal', '(cca 1.77g)']);
+const charted = ([from, to, grams]: [Year, Year, number]): Standard => ({
 	years: [from, to],
 	grams,
 	tier: 'D',
-	how: `${grams} g of fine silver, read off a chart to about 0.03 g; the handbook behind it was not seen. Weights of surviving coins agree to within 8%. The figure is missing for 1420–1470, the Hussite wars and after, and from 1527.`,
+	how: `${grams} g of fine silver, read off a chart to about 0.03 g; the handbook behind it was not seen. Weights of surviving coins agree to within 8%.`,
 	cites: [GROSCHEN_CHART],
 	source: 'zabinski-groschen'
-}));
+});
+/**
+ * Read off a chart to about 0.03 g, with Pošvář's figures from the mint laws beside it. The museum at
+ * Prague's weights for the first coins and for Wenceslas IV's, and Shaw's for 1296, agree to 1–8%.
+ * Nothing for 1427–1468, when few or no groschen were struck, or from 1527.
+ */
+export const PRAGUE_GROSCHEN_STANDARDS: Standard[] = [
+	...(
+		[
+			[1300, 1305, 3.66],
+			[1311, 1327, 3.39],
+			[1328, 1340, 3.23],
+			[1341, 1345, 3.08],
+			[1346, 1360, 2.95],
+			[1361, 1377, 3.29],
+			[1380, 1383, 2.13]
+		] as [Year, Year, number][]
+	).map(charted),
+	{
+		years: [1384, 1407],
+		grams: 1.76,
+		tier: 'C',
+		how: '1.76 g of fine silver, read off a chart to about 0.03 g. Pošvář gives about 1.77 g for the groschen of Wenceslas IV.',
+		cites: [GROSCHEN_CHART, GROSCHEN_1469],
+		source: 'zabinski-groschen'
+	},
+	charted([1408, 1419, 1.6]),
+	{
+		years: [1424, 1426],
+		grams: 1.6 * 0.94,
+		tier: 'D',
+		how: 'In the Hussite wars the citizens of Prague ran the mint at Kutná Hora and struck coin about 6% worse than before: 0.94 of 1.60 g, 1.50 g (derived). From 1427 others ran it, and the coin was poor. Nothing is sourced until the ordinance of 1469.',
+		cites: [POSVAR(32, 'asi o 6 procent')],
+		source: 'posvar-1981'
+	},
+	{
+		years: [1469, 1470],
+		grams: 1.67,
+		tier: 'C',
+		how: 'King George’s ordinance of 5 June 1469: a new groschen of about 2.7 g at 620/1000, about 1.67 g of fine silver.',
+		cites: [GROSCHEN_1469],
+		source: 'posvar-1981'
+	},
+	charted([1471, 1482, 1.68]),
+	{
+		years: [1483, 1484],
+		grams: (1.26 * 8) / 7,
+		tier: 'D',
+		how: 'The mint’s registers have the groschen at 8 loth of 16 in 1483 and 7 loth in 1485. Eight sevenths of the 1.26 g from 1485 is 1.44 g (derived), if the weight stayed the same.',
+		cites: [POSVAR(36, '500/1000')],
+		source: 'posvar-1981'
+	},
+	charted([1485, 1526, 1.26])
+];
 
 // ── The Prussian mark ──
 

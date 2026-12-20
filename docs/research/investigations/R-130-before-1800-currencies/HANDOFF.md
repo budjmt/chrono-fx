@@ -161,8 +161,8 @@ Integrated: the user chose all eight, and accepted the decisions above as recomm
 Added later on 2026-12-19:
 
 - **Lübeck mark, 1609–1724 (D):** Shaw's table of the thaler at Hamburg (p. 104, page image) and Hamburg's standards of 1667 and 1690–1724 (p. 385). Hamburg's mark stands in for Lübeck's. The years between are joined across.
-- **Prague groschen:** the chart was tested against Spufford's florin rates, check only, and holds (REPORT.md §5).
+- **Prague groschen:** the chart was tested against Spufford's florin rates, check only, and holds. Pošvář (1981) then gave the silver of 1469, backed the chart for 1384–1407, and corrected 1483–84 (REPORT.md §5).
 - **Almoravid dinar:** Locatelli (2025), p. 33, gives 22 carats and 4.10 g in theory, or 3.76 g of gold, and 3.54–3.63 g for survivors. The app's 3.69 g lies between.
 
-Still open: Żabiński or Smolík for the Prague groschen, which no free copy was found of; its value in 1420–1470; a source for Lübeck's own mark in the 17th century (a study of the schilling's revaluation of 1622 is a lead, not seen); its weight before 1350; and a
+Still open: Żabiński or Smolík for the Prague groschen's other years, which no free copy was found of; its value in 1427–1468; a source for Lübeck's own mark in the 17th century (a study of the schilling's revaluation of 1622 is a lead, not seen); its weight before 1350; and a
 citable rate tying the groschen or the dinar to another currency, as MEMDB is for checking only.

@@ -28,7 +28,7 @@ Downloads: `.cache/research/R-130/`, one folder per source (not committed). Book
 | 2    | Reichsthaler                  | 1566–1750      | Imperial mint law; matches the early Maria Theresa thaler to 1%                 | yes     | Add                  |
 | 3    | Lübeck mark                   | 1226–1875      | 23 dated standards 1350–1515, two sources within 3%; 1609–1724 by Hamburg      | yes     | Add                  |
 | 4    | Lion dollar (leeuwendaalder)  | 1575–1713      | Dutch mint ordinances; two sources within 1%                                    | yes     | Add                  |
-| 5    | Prague groschen               | 1300–1547      | A chart from Żabiński (1981), supported by four coin weights; gap 1420–1470     | yes     | Add, at D            |
+| 5    | Prague groschen               | 1300–1547      | A chart from Żabiński (1981), supported by four coin weights; gap 1427–1468     | yes     | Add, at D            |
 | 6    | Prussian mark                 | 1374–1528      | 22 dated standards from one project; implied gold ratios plausible              | none    | Add if a picture is found |
 | 7    | Almoravid dinar               | 1058–1147      | 58 coins weighed and analysed (2024)                                            | yes     | Add                  |
 | 8    | Vijayanagara pagoda           | 1336–1646      | Goa's S. Thomé, struck to equal it; within 3% of the Madras pagoda              | weak    | Add, values 1510–1565 |
@@ -184,7 +184,14 @@ Twelve parvi to the groschen; 60 groschen made a _kopa_, or threescore. Values a
 A coin of 2.8 g at 0.62 about 1400 holds 1.74 g, 1% below. At the 437/1000 stated for 1486 on (lovecpokladu.cz, secondary), a coin of 2.9 g holds 1.27 g, 1% above.
 Check only (Spufford through MEMDB, the user's decision of 2026-12-13): the median groschen to the florin of 3.54 g in each period, at the chart's silver, implies 9.3 to 14.6 of silver to one of gold. That is plausible throughout, so no chart figure is far out. He
 also quotes the groschen in 1421–1470, at 24 to 70 to the florin, when none was struck: money of account, and not for use here.
-**Gaps:** 1420–1470 (Hussite wars and after) and 1527–1547. Shaw's table cannot fill them: from 1341 it mixes Bohemian and Meissen groschen.
+**Added later on 2026-12-19:** J. Pošvář, "Vývoj mincovního práva v Čechách do tolarových mincovních řádů (1520–1528)", _Právněhistorické studie_ 24 (1981), <https://karolinum.cz/data/clanek/17504/PHS_24_1_0019.pdf>, pp. 32, 35 and 36 read as page images.
+
+- p. 35, the ordinance of 5 June 1469: "Nový pražský groš o váze cca 2.7g a jakosti 620/1000 se rovnal obsahem stříbra (cca 1.67g) groši Václava IV. (cca 1.77g)". The chart has 1.68 g from 1471 and 1.76 g for 1384–1407.
+- p. 36, from the mint's registers: 9 loth to 1482, 8 loth in 1483, 7 loth in 1485. The chart keeps 1.68 g to 1484, so 1483–84 is now 8/7 of 1.26 g, 1.44 g (derived). He prints 7 loth as 483/1000; seven sixteenths is 437.5.
+- p. 32: after Korybut left, Prague's citizens struck coin "asi o 6 procent horší", so 1.50 g for 1424–26 (derived; the years are this report's reading). In 1427 the Taborites and Orphans took the mint, "kvalita ražeb však byla nevalná".
+- p. 30, the ordinance of 2 November 1378: 12 marks of copper to 100 of silver, 70 groschen to the mark. At 253.14 g that is 3.23 g (derived), 2% below the chart's 3.29 g to 1377. Not used: Castelin doubted it was kept, and the chart has 2.13 g from 1380.
+
+**Gaps:** 1427–1468 (Hussite wars and after) and 1527–1547. Shaw's table cannot fill them: from 1341 it mixes Bohemian and Meissen groschen.
 **Picture:** _Prague Groschen, Bohemia, 14th century - Bode-Museum - DSC02611.JPG_, CC0. Looked at: the lion side. _Pražský groš (1).jpg_ is a coin on a necklace cord: not used.
 
 ## 6. Prussian mark (Teutonic Order)
