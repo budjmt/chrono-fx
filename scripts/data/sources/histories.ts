@@ -109,6 +109,72 @@ const LATER_LEEWARDS = en(
 );
 
 export const HISTORIES: History[] = [
+	// R-138
+	{
+		id: 'X-ESR',
+		excerpts: [
+			en(
+				wiki('Spanish real', [
+					'The various financial crises under King Philip II gave rise starting in 1600 to the real de vellón (made of billon, or less than half silver).',
+					'The monetary confusion would not be resolved until the real de vellón was fixed at 20 reales to the dollar in 1737.'
+				])
+			),
+			en(
+				book(
+					'kelly-cambist-1821',
+					316,
+					'The most general mode of keeping accounts in Spain is in Reals of 34 Maravedis'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PLK',
+		excerpts: [
+			en(
+				wiki(
+					'Kraków grosz',
+					'the coin was introduced in 1367 during the reign of King Casimir III of Poland.'
+				)
+			),
+			en(
+				book('paszkiewicz-2025', 128, [
+					'Finds and coin collections show that the early years of King Casimir II Jagiellon (1447–1492) reign were a long period of very modest emission of silver half-groschen.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-ITD',
+		excerpts: [
+			en(
+				wiki('Piedmontese scudo', [
+					'It was subdivided into 6 lire (singular: lira), each of 20 soldi or 240 denari.',
+					'During the Subalpine Republic and French occupation (1800–1814), the French franc circulated, supplemented by a small number of locally produced coins.'
+				])
+			),
+			en(
+				book('kelly-cambist-1821', 339, [
+					'Accounts are kept here in Lire, Soldi, and Denari, Piedmontese currency.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-EGR',
+		excerpts: [
+			en(
+				book('howgego-2010', 3, [
+					'In the Antonine period the coinage produced in Egypt consisted of base silver tetradrachms, equivalent in value to one denarius each, and fractional coinages in bronze.'
+				])
+			),
+			en(
+				book('howgego-2010', 12, [
+					'It initially dropped the tetradrachm to a quarter of the silver of the denarius, and left it with only half as much silver as the denarius even after the recovery in 169/170 to 10% fine.'
+				])
+			)
+		]
+	},
 	// R-137: older currencies whose fineness was found later.
 	{
 		id: 'X-XGA',

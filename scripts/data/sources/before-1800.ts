@@ -2,6 +2,8 @@
  * Currencies from before 1800 that the catalogue lacked. Six of R-137 (2026-12-20), whose fineness was
  * found later, are near the end: see docs/research/investigations/R-137-older-fineness/REPORT.md.
  *
+ * Four of R-138 (2026-12-20) come last: docs/research/investigations/R-138-pre-1800-second/REPORT.md.
+ *
  * Eight currencies from before 1800 that the catalogue lacked (R-130, 2026-12-19): the Yuan
  * dynasty's paper money, the Reichsthaler, the Lübeck mark, the lion dollar, the Prague groschen,
  * the Teutonic Order's Prussian mark, the Almoravid dinar and the Vijayanagara pagoda. Each is
@@ -9,7 +11,7 @@
  * docs/research/investigations/R-130-before-1800-currencies/REPORT.md.
  */
 import type { Currency, Region, Year } from '../../../src/lib/domain/types.js';
-import { book, doc, read } from '../cite.js';
+import { book, doc, read, wiki } from '../cite.js';
 import type { Standard } from './ancient.js';
 
 /** The Cologne mark of fine silver. */
@@ -669,6 +671,101 @@ export const TREMISSIS_STANDARDS: Standard[] = [
 
 // ── The catalogue ──
 
+// ── R-138: real de vellón, grosz, Piedmontese lira and Roman Egypt's drachma ──
+
+/**
+ * The Spanish real of 34 maravedís, outside the years of Hamilton's series (allen-unger.ts): the silver
+ * real at first, and from 1737 a twentieth of the dollar. The file's own figure for 1814–1864, 1.19 g,
+ * is 3% below the dollar's twentieth.
+ */
+export const VELLON_STANDARDS: Standard[] = [
+	{
+		years: [1497, 1500],
+		grams: 3.195,
+		tier: 'C',
+		how: 'The silver real of 1497, worth 34 maravedís: 3.195 g of fine silver. The coin and the unit of account were still one.',
+		cites: [wiki('Spanish real', 'fine silver of 3.195 grams) subdivided into 34 maravedíes')],
+		source: 'kelly-vellon'
+	},
+	{
+		years: [1801, 1813],
+		grams: 24.443 / 20,
+		tier: 'C',
+		how: 'A twentieth of the Spanish dollar of 24.443 g of silver: 1.222 g (derived).',
+		cites: [
+			book('kelly-cambist-1821', 316, [
+				'twentieth part of the Hard Dollar (Peso Duro)',
+				'17 Ochavos, or 34 Maravedis Vellon.'
+			])
+		],
+		source: 'kelly-vellon'
+	}
+];
+
+const PELC = read(
+	'Pelc, J. (1935). Ceny w Krakowie w latach 1369–1600. Lwów (Global Price and Income History Group data file, transcribed by D. Jacks and P. Lindert, sheet “Currencies”)',
+	'https://gpih.ucdavis.edu/Datafilelist.htm',
+	'Currency ratios in Krakow, 1369-1600'
+);
+/** Grams of silver in a grosz of account, by run of years, to the złoty's start in 1497. */
+const PELC_GROSZ: [Year, Year, number][] = [
+	[1369, 1370, 1.479],
+	[1371, 1384, 1.7],
+	[1385, 1388, 1.625],
+	[1389, 1396, 1.433],
+	[1397, 1405, 1.386],
+	[1406, 1410, 1.385],
+	[1411, 1430, 1.136],
+	[1431, 1455, 0.943],
+	[1456, 1467, 0.991],
+	[1468, 1478, 1.032],
+	[1479, 1492, 0.834],
+	[1493, 1496, 0.754]
+];
+/** Lighter than the grosz coin of 1367, of which few were struck: the small coin counted as groszy. */
+export const KRAKOW_GROSZ_STANDARDS: Standard[] = PELC_GROSZ.map(([from, to, grams]) => ({
+	years: [from, to],
+	grams,
+	tier: 'C',
+	how: `The grosz as counted in Kraków held ${grams} g of silver${from === to ? '' : ' in these years'}. The coin of 1367 held more, but few were struck, and the money in use was lighter.`,
+	cites: [PELC],
+	source: 'gpih-pelc'
+}));
+
+const PIEDMONT = (years: [Year, Year], tier: Standard['tier'], more: string): Standard => ({
+	years,
+	grams: 5.31121,
+	tier,
+	how: `A sixth of the silver scudo, by the edict of 15 February 1755: 5.311 g of silver. Kelly’s 492 grains to the scudo make 5.314 g (derived).${more}`,
+	cites: [
+		doc('liganda-itsa', "5'311.21mg AG fine"),
+		book('kelly-cambist-1821', 340, 'It therefore contains 492 troy Grains of fine silver')
+	],
+	source: 'liganda-piedmont'
+});
+export const PIEDMONTESE_LIRA_STANDARDS: Standard[] = [
+	PIEDMONT([1755, 1793], 'B', ''),
+	PIEDMONT(
+		[1794, 1815],
+		'C',
+		' The full-weight coin’s silver: base coins of up to 20 soldi were added in the 1790s, and how far they fell below it was not found.'
+	)
+];
+
+/**
+ * Roman Egypt's drachma, a quarter of a denarius: by the rate at which Alexandria's tetradrachm passed,
+ * as the user decided (2026-12-20), not by the silver in it. Egypt's wheat and wages are put into
+ * silver by the same rate.
+ */
+export const EGYPT_TETRADRACHM_CITES = [
+	book('howgego-2010', 3, 'base silver tetradrachms, equivalent in value to one denarius each'),
+	book(
+		'butcher-ponting-2005',
+		111,
+		"present a good case for the Alexandrian tetradrachm's equivalence with the denarius."
+	)
+];
+
 const coin = (
 	id: string,
 	name: string,
@@ -974,5 +1071,91 @@ export const BEFORE_1800: Currency[] = [
 		[584, 711],
 		'XAU',
 		'Visigothic coinage'
+	),
+	// R-138. From the ordinance of 1497; replaced by the silver escudo of 10 reales in 1864.
+	{
+		...coin(
+			'X-ESR',
+			'Spanish real (de vellón)',
+			[
+				'real',
+				'reales',
+				'real de vellón',
+				'real de vellon',
+				'vellón',
+				'maravedí',
+				'maravedis',
+				'Castile',
+				'Spain',
+				'Spanish Empire'
+			],
+			'europe',
+			[1497, 1864],
+			'XAG',
+			'Spanish real',
+			['ES']
+		),
+		economy: 'ES'
+	},
+	// From the first year of Pelc's table, two after the coin's, to the złoty of 30 grosz (data-starts.ts).
+	coin(
+		'X-PLK',
+		'Kraków grosz',
+		[
+			'grosz',
+			'groszy',
+			'grosz krakowski',
+			'półgrosz',
+			'half-grosz',
+			'kwartnik',
+			'Cracow',
+			'Krakow',
+			'Kingdom of Poland',
+			'Poland'
+		],
+		'europe',
+		[1369, 1496],
+		'XAG',
+		'Kraków grosz'
+	),
+	// From the edict of 1755 to the new lira of 1816. Savoy counted in lire before (data-starts.ts).
+	coin(
+		'X-ITD',
+		'Piedmontese lira',
+		[
+			'lira',
+			'lire',
+			'lira di Piemonte',
+			'lira vecchia',
+			'scudo',
+			'Piedmont',
+			'Savoy',
+			'Turin',
+			'Kingdom of Sardinia',
+			'Italy'
+		],
+		'europe',
+		[1755, 1815],
+		'XAG',
+		'Piedmontese scudo'
+	),
+	// From Tiberius's first tetradrachms, of his 7th year, to Diocletian's closing of Egypt's own coinage.
+	coin(
+		'X-EGR',
+		'Roman Egyptian drachma',
+		[
+			'drachma',
+			'drachm',
+			'tetradrachm',
+			'Alexandrian tetradrachm',
+			'obol',
+			'Alexandria',
+			'Roman Egypt',
+			'Aegyptus',
+			'Egypt'
+		],
+		'africa',
+		[20, 296],
+		'XAG'
 	)
 ];

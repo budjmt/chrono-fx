@@ -2587,6 +2587,15 @@ Added as the user decided; evidence in `docs/research/investigations/R-137-older
 - **Almohad dinar** (`X-XAK`, 1147–1269, 2.277 g of gold) **and crusader bezant** (`X-XCB`, 1190–1270, 2.332 g): Locatelli (2025), open access; C.
 - **Visigothic tremissis** (`X-XVT`, 584–711): 1.516 g at 75%, 50%, 70–75%, 30% and 70% gold by reign, from Yoon (2026), Kurt (2019) and Tomasini (1964), all open access; C and D, joined between.
 
+### Four more currencies from before 1800 (2026-12-20, R-138)
+
+Added as the user decided; evidence in `docs/research/investigations/R-138-pre-1800-second/`. Values are in `before-1800.ts` and `allen-unger.ts` (`scripts/data/sources/`).
+
+- **Spanish real de vellón** (`X-ESR`, 1497–1864): Hamilton's New Castile maravedí, times 34, 1501–1800, and the file's "Spanish Real" 1814–1864 (Allen–Unger, CC0); the silver real to 1500; a twentieth of the dollar 1801–1813 (Kelly, 1821). C.
+- **Kraków grosz** (`X-PLK`, 1369–1496): Pelc (1935), from the Global Price and Income History Group's file; no licence stated, cited as facts. C.
+- **Piedmontese lira** (`X-ITD`, 1755–1815): 5.311 g of silver, Liganda's account of the edict of 1755, with Kelly; B, and C from 1794.
+- **Roman Egypt's drachma** (`X-EGR`, 20–296 CE): four to the denarius, by the official rate, not the coin's silver (Butcher and Ponting, 2005; Howgego and others, 2010; Harper, 2016). C, and weaker where the denarius is.
+
 ### Eight currencies from before 1800 (2026-12-19, R-130)
 
 Added as the user decided; evidence in `docs/research/investigations/R-130-before-1800-currencies/`. Values are in `scripts/data/sources/before-1800.ts`, all by metal.

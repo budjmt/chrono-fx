@@ -208,6 +208,19 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 		units: [unit(15, 'skar')],
 		cite: wiki('Tibetan tangka', 'It was subdivided into 15 skar')
 	},
+	// R-138
+	'X-ESR': {
+		units: [unit(34, 'maravedí', 'maravedís')],
+		cite: book('kelly-cambist-1821', 316, '17 Ochavos, or 34 Maravedis Vellon.')
+	},
+	'X-ITD': {
+		units: [unit(20, 'soldo', 'soldi'), unit(240, 'denaro', 'denari')],
+		cite: wiki('Piedmontese scudo', 'each of 20 soldi or 240 denari')
+	},
+	'X-EGR': {
+		units: [unit(7, 'obol')],
+		cite: book('harper-2016', 814, '7 obols = 1 drachma')
+	},
 	// R-137
 	'X-XGA': {
 		units: [unit(2, 'drachm'), unit(12, 'obol')],

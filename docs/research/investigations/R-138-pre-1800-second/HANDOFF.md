@@ -39,4 +39,12 @@ Sub-units: the real 34 maravedís; the lira 20 soldi, 240 denari; the drachma 7 
 - The existing link `X-ESM` → `X-XSD` (272) stays.
 - R-130's report is wrong about the Kraków grosz's source; see finding 4.
 
-**Download (manual step):** <https://www.e-periodica.ch/digbib/view?pid=snr-003:2005:84>, the article by Butcher and Ponting (pp. 93–124), to `.cache/research/R-138/`. Useful, not required.
+## Integration review (Claude Code, 2026-12-20)
+
+The user accepted all four, with Roman Egypt by its rate to the denarius. All were added that day. Departures from the proposal:
+
+- Roman Egypt's series is quoted in denarii (`hub: 'X-XRD'`), so it follows the app's denarius exactly.
+- `X-ESR` takes Spain's price index (from 1500). The index falls by half in 1680–82, as the real's own silver rises, so it is in the same money.
+- `X-ITD` ends in 1815, the year before the new lira.
+- Kelly's pp. 316 and 340 were read as page images, and the quotations agree.
+- Pictures: a silver real of 1721 (which passed for two reales de vellón), a half-grosz of Jagiełło, a Savoy coin of 1755 and a tetradrachm of Hadrian. No symbol was sought: R-123 covers those.

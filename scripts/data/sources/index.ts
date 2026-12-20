@@ -4819,6 +4819,87 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/dieausgabendera00schgoog'
 		}
 	},
+	// R-138
+	'allen-unger-vellon': {
+		id: 'allen-unger-vellon',
+		name: 'Allen–Unger Global Commodity Prices database: the Spanish real de vellón in silver (Hamilton, to 1800)',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail: 'Currencies: New Castile vellon maravedis, Spanish Real (grams of silver); Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-14'
+		}
+	},
+	'kelly-vellon': {
+		id: 'kelly-vellon',
+		name: 'Kelly, The Universal Cambist (1821), and Wikipedia: the Spanish real as silver coin and as a twentieth of the dollar',
+		url: 'https://archive.org/details/b22012060_0001',
+		license: 'Public domain (1821); CC BY-SA 4.0 (Wikipedia)',
+		ref: {
+			type: 'book',
+			author: 'Kelly, P.',
+			date: '1821',
+			title: 'The Universal Cambist, and Commercial Instructor',
+			detail: 'Vol. 1, p. 316; with Wikipedia, “Spanish real”',
+			publisher: 'London',
+			url: 'https://archive.org/details/b22012060_0001'
+		}
+	},
+	'gpih-pelc': {
+		id: 'gpih-pelc',
+		name: 'Pelc, Ceny w Krakowie w latach 1369–1600 (GPIH file): the silver in a grosz',
+		url: 'https://gpih.ucdavis.edu/Datafilelist.htm',
+		license: 'No licence stated (GPIH, checked 2026-12-20); the figures are cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Pelc, J.',
+			date: '1935',
+			title: 'Ceny w Krakowie w latach 1369–1600',
+			detail:
+				'File “Krakow prices, 1369-1600”, sheet “Currencies”; transcribed by D. Jacks and P. H. Lindert',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/Datafilelist.htm',
+			retrieved: '2026-12-20'
+		}
+	},
+	'liganda-piedmont': {
+		id: 'liganda-piedmont',
+		name: 'Liganda, Monetary History: Sardinia-Piedmont, and Kelly (1821): the Piedmontese lira’s silver',
+		url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Sardinia-Piedmont (Italy)',
+			container: 'Liganda',
+			detail: 'with Kelly, P. (1821), The Universal Cambist, vol. 1, p. 340',
+			url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+			retrieved: '2026-12-20'
+		}
+	},
+	'egypt-tetradrachm': {
+		id: 'egypt-tetradrachm',
+		name: 'Butcher and Ponting (2005), Howgego and others (2010) and Harper (2016): Alexandria’s tetradrachm and the denarius',
+		url: 'https://doi.org/10.5169/seals-175929',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Butcher, K., & Ponting, M.',
+			date: '2005',
+			title:
+				'The Egyptian billon tetradrachm under the Julio-Claudian emperors: fiduciary or intrinsic?',
+			container: 'Schweizerische Numismatische Rundschau, 84',
+			detail:
+				'pp. 93–124, at p. 111; with Howgego and others (2010), pp. 3 and 11, and Harper (2016), p. 814',
+			url: 'https://doi.org/10.5169/seals-175929',
+			retrieved: '2026-12-20'
+		}
+	},
 	// R-137: older currencies that lacked a fineness.
 	'hill-1899-staters': {
 		id: 'hill-1899-staters',

@@ -1979,6 +1979,36 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-ITR', 1740, 'XAG', 1740, 'cti').ok).toBe(false);
 	});
 
+	it('values the four further currencies from before 1800 (R-138)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		for (const [y, grams] of [
+			[1498, 3.195],
+			[1550, 3.196],
+			[1642, 1.449],
+			[1679, 0.965],
+			[1683, 2.13],
+			[1790, 1.198],
+			[1805, 1.222],
+			[1850, 1.19]
+		] as const) {
+			near(of('X-ESR', y), grams, 1e-3);
+			expect(run(1, 'X-ESR', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'C' });
+		}
+		near(of('X-XSD', 1750) / of('X-ESR', 1750), 20, 0.01); // twenty to the dollar from 1737
+		near(of('X-PLK', 1380), 1.7, 1e-3);
+		near(of('X-PLK', 1420), 1.136, 1e-3);
+		near(of('X-PLO', 1497) / of('X-PLK', 1496), 30, 0.03);
+		near(of('X-ITD', 1780), 5.311, 1e-3);
+		near(of('X-ITS', 1816) / of('X-ITD', 1815), 0.842, 0.01); // the rating of 1816
+		expect(run(1, 'X-ITD', 1780, 'XAG', 1780, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-ITD', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'C' });
+		// Roman Egypt's drachma follows the denarius, not its own coin's silver.
+		for (const y of [30, 120, 168, 238, 296])
+			near(amount(run(4, 'X-EGR', y, 'X-XRD', y, 'cti')), 1, 1e-6);
+		expect(run(1, 'X-EGR', 10, 'XAG', 10, 'cti').ok).toBe(false);
+	});
+
 	it('values the older currencies whose fineness was found later (R-137)', () => {
 		const OZ = 31.1034768;
 		const of = (id: string, y: number, metal = 'XAG') =>

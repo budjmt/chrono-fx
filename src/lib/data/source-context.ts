@@ -1019,6 +1019,36 @@ export const CONTEXT: Record<
 		context:
 			'The staters of Aegina (580–431 BCE) and Corinth (570–243 BCE) by their silver: the usual full weight in grains, from Head, at the fineness Hill gives from old analyses, 0.960 for Aegina and 0.936–0.961 for Corinth. One figure stands for each whole period.'
 	},
+	'allen-unger-vellon': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Spanish real of 34 maravedís in grams of silver: 1501–1800 from Earl J. Hamilton’s study of Spanish prices (1934), within 2.6% of another scholar’s yearly figures for 1620–1680; 1814–1864 from a series whose own source was not traced.'
+	},
+	'kelly-vellon': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Spanish real as the silver coin of 1497 (1497–1500), and as a twentieth of the Spanish dollar (1801–1813), from a London handbook of 1821. The years between and after come from the Allen–Unger database.'
+	},
+	'gpih-pelc': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver in a grosz as counted in Kraków, 1369–1496, year by year, from Julian Pelc’s study of the city’s prices (1935). It is the money of everyday accounts, lighter than the grosz coin of 1367.'
+	},
+	'liganda-piedmont': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Piedmontese lira, 1755–1815, by the silver in the scudo of six lire: a royal edict of 1755, which a London handbook of 1821 matches within 0.1%. From 1794 it stands for the good coin only, so C.'
+	},
+	'egypt-tetradrachm': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The drachma of Roman Egypt, 20–296 CE, at four to the denarius: the rate its tetradrachm passed at, not the silver in it, which was less, and from the 160s far less. Its value follows the denarius’s, with the same doubts.'
+	},
 	'ponting-butcher-tyre': {
 		group: 'fx',
 		tier: 'C',

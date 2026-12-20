@@ -1,7 +1,7 @@
 # R-138: four more currencies from before 1800 (research report, 2026-12-20)
 
 For ChronoFX, task R-138 from `BACKLOG.md`. Builds on: R-120 (the Piedmontese lira, a lead there), R-130 and R-137.
-Researched by: Claude Code (Claude Opus 5.5). Adding any currency is the user's decision.
+Researched by: Claude Code (Claude Opus 5.5). The user chose all four on 2026-12-20, and Roman Egypt by its rate; all were added that day.
 
 Tiers are the app's. **Derived** marks arithmetic of mine. Everything was read as text or as a data file, not from page images.
 
@@ -64,10 +64,9 @@ The everyday unit of account, 34 maravedís. Until 1602 it was the silver real. 
 
 | Years              | Fineness | Weight, g | Silver, g | Denarius's silver, g | Source                                        |
 | ------------------ | -------- | --------- | --------- | -------------------- | --------------------------------------------- |
-| Tiberius, 20–37    | 25.3%    | 13.3      | 3.3       |                      | Ponting and Butcher's data, 9 coins           |
-| Claudius, 41–54    | 21.3%    | not given | about 2.7 |                      | the same, 18 coins; weight taken as 12.9      |
-| Nero, 54–68        | 17.2%    | not given | about 2.2 |                      | the same, 39 coins; weight taken as 12.9      |
-| Vespasian, 69–79   | 18.7%    | not given | about 2.4 |                      | the same, 12 coins; weight taken as 12.9      |
+| Tiberius, 20–37    | 25.6%    | 13.3      | 3.40      | about 3.7            | Butcher and Ponting (2005), pp. 102, 111      |
+| Claudius, 41–54    | 23.4%    | 13.3      | 3.11      |                      | the same, p. 111                              |
+| Nero, 54–68        | 18.4%    | 13.3      | 2.45      |                      | the same, p. 111                              |
 | to 155             | 18%      | 12.9      | 2.3       | 2.7                  | Howgego and others, p. 11, tables 2 and 3     |
 | 155–167            | 18%      | 12.9      | 2.3       | 2.4                  | the same                                      |
 | 164/5, 167/8–168/9 | 5%       | 12.9      | 0.6       | 2.4                  | the same                                      |
@@ -75,7 +74,9 @@ The everyday unit of account, 34 maravedís. Until 1602 it was the silver real. 
 | 180/1              | 10%      | 11.9      | 1.2       | 2.1                  | the same                                      |
 | 185/6–192          | to 5%    | 11.9      | 0.6       | 1.9                  | the same                                      |
 
-  Ponting and Butcher's data: Archaeology Data Service, doi:10.5284/1035238, the Provincial spreadsheet; averages are derived.
+  The first three rows count the lead, gold and bismuth with the silver, as the mint would have. The user downloaded the article on 2026-12-20.
+- **The rate in ancient writers:** the same article, p. 111: an Attic drachm was "considered equivalent to a denarius", and "An Attic tetradrachm was also worth four Alexandrian tetradrachms", which "present a good case for the
+  Alexandrian tetradrachm's equivalence with the denarius".
 - **Recommendation: use the rate.** Egypt's coinage was closed, and the state set what it passed for. The app's Egyptian wheat and wages are already turned into silver at one tetradrachm to the denarius, so the rate keeps a
   drachma price and its silver consistent. By its own silver, the drachma would lose three quarters of its value in 167 and double in 169, while it went on passing for a quarter of a denarius.
 - **Show the gap:** say in the note that the coin held less silver than the denarius, from slightly less in 155–167 to a quarter in 167–169 and a half to a third afterwards.
@@ -85,7 +86,5 @@ The everyday unit of account, 34 maravedís. Until 1602 it was the silver real. 
 
 ## Sources that could not be read
 
-- Butcher and Ponting, "The Egyptian billon tetradrachm under the Julio-Claudian emperors: fiduciary or intrinsic?", _Schweizerische Numismatische Rundschau_ 84 (2005), doi:10.5169/seals-175929. Free, but E-Periodica
-  checks for a bot before the PDF. A person can open it. It should give the weights missing from the table above.
 - Wójtowicz, "The Origin and History of the Polish Money" (National Bank of Poland, 2006): refused automated access. An article on the half-grosz's fineness at journals.ub.uni-heidelberg.de and one at yadda.icm.edu.pl: the same.
 - Howgego and others: the address at Oxford returned "not found" to a script; read from the Internet Archive's copy.

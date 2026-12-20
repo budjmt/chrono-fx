@@ -66,6 +66,10 @@ import {
 	BEFORE_1800,
 	CORINTH_STANDARDS,
 	CRUSADER_BEZANT_STANDARDS,
+	EGYPT_TETRADRACHM_CITES,
+	KRAKOW_GROSZ_STANDARDS,
+	PIEDMONTESE_LIRA_STANDARDS,
+	VELLON_STANDARDS,
 	LION_DOLLAR_STANDARDS,
 	LUBECK_MARK_STANDARDS,
 	PRAGUE_GROSCHEN_STANDARDS,
@@ -3318,7 +3322,8 @@ export interface AncientAnchor {
 
 export interface AncientSeries {
 	id: string;
-	hub: 'XAG' | 'XAU' | 'GBP';
+	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138). */
+	hub: 'XAG' | 'XAU' | 'GBP' | 'X-XRD';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -4654,7 +4659,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 							reach: REACH,
 							anchors: [...s.anchors, ...anchorsOf(ZLOTY_STANDARDS)].sort(byYear)
 						}
-					: s
+					: s.id === 'X-ESR'
+						? { ...s, anchors: [...s.anchors, ...anchorsOf(VELLON_STANDARDS)].sort(byYear) }
+						: s
 		),
 		{
 			id: 'X-XWT',
@@ -13065,6 +13072,20 @@ const PUERTO_RICO_PESO: Standard[] = [
 	}
 ];
 
+/** Four drachmas to the denarius, in which the point is quoted (R-138; before-1800.ts). */
+function egyptianDrachma(): AncientAnchor {
+	const cites = [...EGYPT_TETRADRACHM_CITES, OBOL_CITE];
+	checked('ANCIENT Egyptian drachma', cites);
+	return {
+		year: (20 + 296) / 2,
+		span: (296 - 20) / 2,
+		value: 4,
+		tier: 'C',
+		source: 'egypt-tetradrachm',
+		note: `Four drachmas, the tetradrachm of Alexandria, passed for one denarius. The coin held less silver than the denarius: 3.4 g under Tiberius, 2.45 g under Nero, and 0.6 g in 167–169 and again by 192, when the denarius held about 2 g. Egypt’s coinage was closed, so the rate is what it bought. ${cites.map(citeText).join(' ')}`
+	};
+}
+
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
@@ -13111,6 +13132,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XCB', hub: 'XAU', reach: 0, anchors: anchorsOf(CRUSADER_BEZANT_STANDARDS) },
 	// Its longest gap, 609 to 636, is a gradual decline.
 	{ id: 'X-XVT', hub: 'XAU', reach: 30, anchors: anchorsOf(TREMISSIS_STANDARDS) },
+	// R-138
+	{ id: 'X-PLK', hub: 'XAG', reach: 0, anchors: anchorsOf(KRAKOW_GROSZ_STANDARDS) },
+	{ id: 'X-ITD', hub: 'XAG', reach: 0, anchors: anchorsOf(PIEDMONTESE_LIRA_STANDARDS) },
+	{ id: 'X-EGR', hub: 'X-XRD', reach: 0, anchors: [egyptianDrachma()] },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },

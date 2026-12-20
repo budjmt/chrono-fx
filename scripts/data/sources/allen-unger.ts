@@ -139,6 +139,16 @@ export const ZLOTY_GROSZ_CITES = [
 	)
 ];
 
+/** The real of account, 34 maravedís, as it parted from silver (R-138). */
+export const VELLON_CITES = [
+	wiki(
+		'Spanish real',
+		'The various financial crises under King Philip II gave rise starting in 1600 to the real de vellón'
+	),
+	book('garcia-de-paso-2000', 60, 'Premio de la plata (cociente maravedí de vellón')
+];
+export const VELLON_DOLLAR_CITES = [wiki('Spanish real', 'was finally fixed in 1737 at')];
+
 /** The guilder's silver: Wikipedia's 1434 gulden, the 1541 Karolusgulden and the 1680 gulden. */
 export const GUILDER_SILVER_CITES = [
 	wiki(
@@ -790,6 +800,8 @@ const EUROPEAN_UNITS: {
 	tier?: Tier;
 	/** Years listed twice: the value to keep. */
 	keep?: Partial<Record<Year, number>>;
+	/** 'allen-unger-europe' unless given. */
+	source?: string;
 	describe: (grams: number, years: string) => string;
 }[] = [
 	{
@@ -863,6 +875,29 @@ const EUROPEAN_UNITS: {
 		factor: 30,
 		describe: (g, y) =>
 			`The Polish złoty of 30 grosz held ${g.toFixed(2)} g of silver, ${y} (30 times Lwów’s grosz, derived): Jacks, Silver content of currencies 1258–1979 (Allen–Unger, Global Commodity Prices, “Lwow Grosz”). ${ZLOTY_GROSZ_CITES.map(citeText).join(' ')}`
+	},
+	{
+		// R-138: the Spanish real of 34 maravedís. García de Paso's yearly premiums of silver over vellón,
+		// 1620–1680, give the same silver within 2.6%. Other years are in before-1800.ts.
+		id: 'X-ESR',
+		source: 'allen-unger-vellon',
+		geography: 'New Castile',
+		name: 'New Castile vellon maravedis',
+		ranges: [[1501, 1800]],
+		factor: 34,
+		describe: (g, y) =>
+			`The Spanish real of 34 maravedís in billon (vellón) was worth ${g.toFixed(3)} g of silver, ${y} (34 times the maravedí’s, derived): Hamilton’s figures for New Castile, as Allen–Unger give them (Global Commodity Prices, “New Castile vellon maravedis”). ${VELLON_CITES.map(citeText).join(' ')}`
+	},
+	{
+		// The source the database names for this one doesn't seem to be where it comes from (R-138).
+		id: 'X-ESR',
+		source: 'allen-unger-vellon',
+		geography: 'Granada',
+		name: 'Spanish Real',
+		ranges: [[1814, 1864]],
+		factor: 1,
+		describe: (g, y) =>
+			`The Spanish real de vellón held ${g.toFixed(2)} g of silver, ${y}: Allen–Unger, Global Commodity Prices, “Spanish Real”, whose own source was not traced. A twentieth of the old Spanish dollar would be 1.22 g. ${VELLON_DOLLAR_CITES.map(citeText).join(' ')}`
 	},
 	{
 		// R-024, 2026-12-15: the Valencian lliura before Feliu, from Hamilton's penny, 240 to the
@@ -1022,7 +1057,7 @@ export async function europeanUnits(): Promise<AncientSeries[]> {
 						tierOf: () => u.tier ?? 'C',
 						value: (run) => TROY_OUNCE / (run.grams * u.factor),
 						describe: (run) => u.describe(run.grams * u.factor, span(run)),
-						source: 'allen-unger-europe'
+						source: u.source ?? 'allen-unger-europe'
 					});
 				})
 			);

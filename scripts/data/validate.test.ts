@@ -85,16 +85,22 @@ describe('checkContinuity', () => {
 		() => {
 			// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–229,
 			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
-			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137), so those are left out too.
-			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XTY'), history)).toEqual([
+			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137)
+			// and Roman Egypt's drachma, valued by the denarius, 20–296 CE (R-138), so those are left out too.
+			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XTY', 'X-EGR'), history)).toEqual([
 				'continuity: no currency converts to today in 9–94'
 			]);
-			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN', 'X-XTY'), history)).toEqual([
+			expect(
+				checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN', 'X-XTY', 'X-EGR'), history)
+			).toEqual([
 				'continuity: no currency converts to today in 9–94',
 				'continuity: no currency converts to today in 230–269'
 			]);
 			expect(
-				checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN', 'X-XTY'), history)
+				checkContinuity(
+					without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN', 'X-XTY', 'X-EGR'),
+					history
+				)
 			).toEqual([
 				'continuity: no currency converts to today in 29 BCE–94',
 				'continuity: no currency converts to today in 230–269'

@@ -3499,6 +3499,47 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
 	}),
+	// R-138: display only.
+	link('X-ESM', 'X-ESR', '1497', 34, 'B', {
+		...WIKI('Spanish real', '2026-12-20'),
+		informational: true,
+		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account. Each converts by its own value, not through this link.'
+	}),
+	link('X-ESR', 'X-ESE', '1864', 10, 'B', {
+		...WIKI('Spanish escudo', '2026-12-20'),
+		informational: true,
+		note: '“The escudo replaced the real at a rate of 10 reales = 1 escudo.” Each converts by its own value, not through this link.'
+	}),
+	link('X-PLK', 'X-PLO', '1497', 30, 'C', {
+		...WIKI('Polish złoty', '2026-12-20'),
+		informational: true,
+		note: 'The złoty was 30 grosz: “An exchange rate of 30 grosz was imposed for one gold piece, which remained the traditional subdivision until the 19th century.” Each converts by its own value, not through this link.'
+	}),
+	link('X-ITD', 'X-ITS', '1816-08-06', 0.842, 'B', {
+		...OFFICIALS('X-ITD → X-ITS', doc('liganda-itsa', '0.842 Piedmontese Lira')),
+		informational: true,
+		note: 'The new lira, equal to the French franc, was rated at 0.842 of the old. By silver it was 0.847 (4.5 g against 5.311 g, derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-EGD', 'X-EGR', '0020', 0.782, 'D', {
+		...OFFICIALS(
+			'X-EGD → X-EGR',
+			book(
+				'butcher-ponting-2005',
+				104,
+				'replacing each Ptolemaic tetradrachm with a debased Neronian one'
+			)
+		),
+		informational: true,
+		note: 'Rome’s tetradrachms of Alexandria, from 20 CE, replaced the Ptolemies’ slowly: their coins leave the hoards only under Nero. No rate is known; by the app’s values half a century apart, about 0.78 Ptolemaic drachm to the Roman Egyptian (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-EGR', 'X-XRD', '0296', 4, 'C', {
+		...OFFICIALS(
+			'X-EGR → X-XRD',
+			book('harper-2016', 814, ['4 drachmai = 1 tetradrachm', '1 tetradrachm = 1 denarius'])
+		),
+		informational: true,
+		note: 'Four drachmas, a tetradrachm, were a denarius. Egypt’s own coinage ended about 296 CE, and the empire’s took its place; accounts went on counting in drachmas at the same rate.'
+	}),
 	// R-137: display only.
 	link('X-XAM', 'X-XAK', '1147', 2.277 / 3.687, 'D', {
 		...OFFICIALS(

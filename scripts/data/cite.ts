@@ -3335,6 +3335,44 @@ export const BOOKS = {
 	// R-104: the Ceylon rix-dollar under the Dutch, valued in pence, and the first British years. Public
 	// domain (Codrington died in 1942). The Tamil Virtual Academy's scan; its text layer is Tamil OCR, so the
 	// pages cited are read by OCR in English. Printed pages.
+	// R-138: Roman Egypt's tetradrachm. The scan has no text layer, so its pages are read by OCR.
+	'butcher-ponting-2005': {
+		citation:
+			'Butcher, K., & Ponting, M. (2005). The Egyptian billon tetradrachm under the Julio-Claudian emperors: fiduciary or intrinsic? Schweizerische Numismatische Rundschau, 84, 93–124',
+		url: 'https://doi.org/10.5169/seals-175929',
+		file: '.cache/books/butcher-ponting-2005.pdf',
+		offset: -92
+	},
+	'howgego-2010': {
+		citation:
+			'Howgego, C., Butcher, K., Ponting, M., & Heuchert, V. (2010). Coinage and the Roman Economy in the Antonine Period: the view from Egypt. Oxford Roman Economy Project working paper',
+		url: 'https://web.archive.org/web/2024/https://oxrep.web.ox.ac.uk/sites/default/files/oxrep/documents/media/howgego_2010_oxrep-wp_antonine_coinage_and_economy_egypt.pdf',
+		file: '.cache/books/howgego-2010.pdf',
+		offset: 0
+	},
+	// R-138: the Kraków grosz.
+	'paszkiewicz-2008': {
+		citation:
+			'Paszkiewicz, B. (2008). De moneta in Regno currente: Kazimierz Wielki i pieniądz. Roczniki Historyczne, 74, 25–54',
+		url: 'https://www.wbc.poznan.pl/Content/333770/PDF/02-Paszkiewicz_RH_74_2008.pdf',
+		file: '.cache/books/paszkiewicz-2008.pdf',
+		offset: -24
+	},
+	'paszkiewicz-2025': {
+		citation:
+			'Paszkiewicz, B. (2025). Habebanturne in Regno Polonie montana argenti? Silver mining versus coinage and power in medieval Poland. Wiadomości Numizmatyczne, 69',
+		url: 'https://doi.org/10.23858/WN69.2025.005',
+		file: '.cache/books/paszkiewicz-2025.pdf',
+		offset: -94
+	},
+	// R-138: the premium of silver over vellón, 1603–1686.
+	'garcia-de-paso-2000': {
+		citation:
+			'García de Paso, J. I. (2000). La estabilización monetaria en Castilla bajo Carlos II. Revista de Historia Económica, 18(1), 49–77',
+		url: 'https://e-archivo.uc3m.es/handle/10016/2127',
+		file: '.cache/books/garcia-de-paso-2000.pdf',
+		offset: -48
+	},
 	// R-137: the silver of Aegina's and Corinth's staters. Public domain (1899).
 	'hill-1899': {
 		citation: 'Hill, G. F. (1899). A Handbook of Greek and Roman Coins. London: Macmillan',

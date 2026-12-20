@@ -720,6 +720,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
 	'X-ITO': ['IT'], // the Kingdom of Sicily (R-122)
+	// R-138
+	'X-PLK': ['PL'],
+	'X-ITD': ['IT'],
+	'X-EGR': ['EG'],
 	// R-137
 	'X-XGA': ['GR'],
 	'X-XGK': ['GR'],
@@ -833,6 +837,9 @@ export const PLACES: Record<string, string[]> = {
 	'X-DES': ['Frankfurt', 'Bavaria', 'Baden', 'Württemberg'],
 	'X-ESN': ['Navarre'],
 	'X-ITP': ['Pisa'],
+	'X-PLK': ['Kraków'], // R-138
+	'X-ITD': ['Piedmont', 'Savoy'],
+	'X-EGR': ['Roman Egypt', 'Alexandria'],
 	'X-XGA': ['Aegina'], // R-137
 	'X-XGK': ['Corinth'],
 	'X-XTY': ['Tyre'],
@@ -4064,6 +4071,28 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Silver 5 gulden of the Free City of Danzig, 1923'
+	},
+	// R-138
+	'X-ESR': {
+		file: 'Monnaie - Espagne, Philippe V, 1 réal, 1721, Ségovie - btv1b11336013g (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver real of Philip V, Segovia, 1721, which later passed for two reales de vellón'
+	},
+	'X-PLK': {
+		file: 'Półgrosz koronny Władysław Jagiełło bez znaków.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Half-grosz of Władysław II Jagiełło, Kraków, with the crown, about 1394–1434'
+	},
+	'X-ITD': {
+		file: 'Carlo Emanuele III di Savoia, 1755.jpg',
+		shape: 'coin',
+		alt: 'Silver coin of Charles Emmanuel III of Sardinia, 1755, the year of the new coinage'
+	},
+	'X-EGR': {
+		file: 'Billon Tetradrachm of Hadrian, Alexandria, 124–125. 1944.100.56605 (Obverse).jpg',
+		shape: 'coin',
+		alt: 'Billon tetradrachm (four drachmas) of Hadrian, Alexandria, 124–125 (American Numismatic Society)'
 	},
 	// R-137
 	'X-XGA': {
