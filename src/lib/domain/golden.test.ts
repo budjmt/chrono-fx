@@ -341,12 +341,14 @@ describe('golden: historical exchange rates', () => {
 		near(g('X-CWP', 1820), 13.031, 1e-3);
 		near(amount(run(1, 'GBP', 1840, 'X-PEP', 1840)), 240 / 46, 1e-3);
 		near(amount(run(1, 'GBP', 1861, 'X-PEP', 1861)), 240 / 37, 1e-3);
-		// No rate was found for 1841–1856.
-		for (const y of [1841, 1850, 1856])
-			for (const to of ['XAG', 'GBP'])
-				expect(run(1, 'X-PEP', y, to, y, 'cti'), `X-PEP ${y} ${to}`).toMatchObject({ ok: false });
+		// The consuls' values in US cents, and 1840's rate carried to 1853.
+		near(amount(run(1, 'X-PEP', 1854, 'USD', 1854)), 0.9, 1e-4);
+		near(amount(run(1, 'X-PEP', 1856, 'USD', 1856)), 0.825, 1e-4);
+		expect(run(1, 'X-PEP', 1854, 'USD', 1854)).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'GBP', 1850, 'X-PEP', 1850)), 240 / 46, 1e-3);
+		expect(run(1, 'X-PEP', 1850, 'GBP', 1850)).toMatchObject({ tier: 'D' });
 		expect(run(1, 'X-PEP', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'B' });
-		expect(run(1, 'X-XCA', 1855, 'XAG', 1855, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XCA', 1855, 'XAG', 1855, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('the Sarawak dollar before 1898 at the Mexican dollar', () => {

@@ -46,4 +46,12 @@ The user's decision: add all three, extend `COP` to 1819 and correct its value.
 - **Changed:** Curaçao's peso leads to the Dutch guilder (`NLG`), not `ANG`, which the app starts in 1940. The decree of 1826 brought in the Dutch coin system itself.
 - **Checked on the page images:** every figure from a scan. The second book by Eckfeldt and Du Bois is cited to p. 2.
 - **The pegs meet the silver:** 18.0 g, the value for 1862, was worth about 38 pence (derived, at 60.8 pence to the ounce of sterling silver), against the 37 that Flatt gives for July 1861.
-- **Still open:** Peru's exchange in 1841–1856, shown as a gap; the text of Central America's law of 1824; a figure for 1850–1858 there, carried at D; the Dominican peso's rates.
+- **Still open:** the text of Central America's law of 1824. The other gaps were filled the same day, below.
+
+## Gaps filled (2026-12-20)
+
+Evidence in [REPORT.md §7](REPORT.md#7-the-gaps-second-pass).
+
+- **`X-PEP`:** 90 US cents in 1854 and 82.5 in 1855–56 (C); 1841–53 carries 1840's 46 pence (D).
+- **`X-XCA`:** the range for 1840–58 now goes from worn cut silver, 19.5 g, to the full dollar, 24.1 g. 1850–58 is C, not D.
+- **For the user's decision:** add the first Dominican peso, 1844–1861. Its rates are in the report.

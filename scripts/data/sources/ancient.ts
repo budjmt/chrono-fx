@@ -36,6 +36,8 @@ import {
 	wolbers1861,
 	colombiaLaws1826,
 	dargent2021,
+	dunlop1847,
+	squier1858,
 	eckfeldt1842,
 	eckfeldt1852,
 	flatt1988,
@@ -12661,32 +12663,54 @@ const CENTRAL_AMERICA_PESO: Standard[] = [
 	{
 		years: [1840, 1846],
 		grams: 415 * 0.06479891 * 0.887,
+		low: FULL_PESO * 0.8,
+		high: 415 * 0.06479891 * 0.896,
 		tier: 'C',
-		how: 'Dollars of 1840–42 were 0.887 fine; at the older coins’ 415 grains, which is assumed, 23.85 g of silver (derived).',
-		cites: [eckfeldt1852(2, 'those of 1840 to 1842 averaged 887')],
+		how: 'Dollars of 1840–42 were 0.887 fine; at the older coins’ 415 grains, which is assumed, 23.85 g of silver (derived). Worn cut silver, the commonest coin, was a fifth lighter than a dollar but passed for the same: 19.5 g.',
+		cites: [
+			eckfeldt1852(2, 'those of 1840 to 1842 averaged 887'),
+			dunlop1847(
+				323,
+				'eight reals of the current money being one-fifth lighter than a new hard dollar, which passes for the same value'
+			)
+		],
 		source: 'eckfeldt-1842'
 	},
 	{
 		years: [1847, 1849],
 		grams: 415 * 0.06479891 * 0.85,
-		low: 415 * 0.06479891 * 0.82,
-		high: 415 * 0.06479891 * 0.88,
+		low: FULL_PESO * 0.8,
+		high: 415 * 0.06479891 * 0.896,
 		tier: 'C',
-		how: 'Dollars of 1847 were 0.82 to 0.88 fine: the middle, at 415 grains, which is assumed, is 22.86 g of silver (derived). The US Mint advised paying 92 to 95 cents for one.',
+		how: 'Dollars of 1847 were 0.82 to 0.88 fine: the middle, at 415 grains, which is assumed, is 22.86 g of silver (derived). The US Mint advised paying 92 to 95 cents for one. Cut silver, a fifth lighter than a dollar, is the bottom of the range.',
 		cites: [
-			eckfeldt1852(2, 'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness')
+			eckfeldt1852(
+				2,
+				'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness'
+			),
+			dunlop1847(
+				323,
+				'eight reals of the current money being one-fifth lighter than a new hard dollar, which passes for the same value'
+			)
 		],
 		source: 'eckfeldt-1842'
 	},
 	{
 		years: [1850, 1858],
 		grams: 415 * 0.06479891 * 0.85,
-		low: 415 * 0.06479891 * 0.82,
-		high: 415 * 0.06479891 * 0.88,
-		tier: 'D',
-		how: 'No figure was found for these years. The coins of 1847 are carried on, at 22.86 g of silver (derived); the states’ own small silver was often worse.',
+		low: FULL_PESO * 0.8,
+		high: 415 * 0.06479891 * 0.896,
+		tier: 'C',
+		how: 'The coins of 1847, at 22.86 g of silver (derived): no later assay was found. Squier, in 1858, has the same money still in use in Honduras, with foreign coin at its true value: full dollars, and cut silver a fifth lighter (the range).',
 		cites: [
-			eckfeldt1852(2, 'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness')
+			eckfeldt1852(
+				2,
+				'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness'
+			),
+			squier1858(271, [
+				'the macaco, or cut money of the old kingdom, a portion of its coinage and that of the Federal Republic',
+				'The foreign coins pass at their true valuation'
+			])
 		],
 		source: 'eckfeldt-1842'
 	}

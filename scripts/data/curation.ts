@@ -34,6 +34,7 @@ import {
 	bisReport,
 	butlin1953,
 	flatt1988,
+	commercialRelations1856,
 	little2017,
 	pacificIslandsMonthly,
 	knapman1987,
@@ -4005,6 +4006,44 @@ export const FX_PEGS: Peg[] = [
 		tier: 'C',
 		note: 'The peso in debased coin was valued at 46 pence sterling, so 5.22 to the pound (derived). A full peso was 48.',
 		cite: flatt1988('in 1840 a peso of moneda feble was valued at 46 pence')
+	},
+	{
+		id: 'X-PEP',
+		to: 'GBP',
+		ratio: 240 / 46,
+		years: [1841, 1853],
+		tier: 'D',
+		note: 'No rate was found for these years. The 46 pence of 1840 is carried on: the coin was the same, its value fell only towards the end of the 1850s, and in 1854 it was still about 44 (derived). Its silver alone was worth about 38.',
+		cite: flatt1988([
+			'Toward the end of the decade, the value of moneda feble began to decline.',
+			'in 1840 a peso of moneda feble was valued at 46 pence'
+		])
+	},
+	{
+		id: 'X-PEP',
+		to: 'USD',
+		ratio: 1 / 0.9,
+		years: [1854, 1854],
+		tier: 'C',
+		note: 'The United States consul at Arica, in November 1854: about 90 US cents, so 1.11 to the dollar (derived).',
+		cite: commercialRelations1856(
+			3,
+			464,
+			'A Peruvian dollar varies but very little from 90 cents federal currency at any time in the year.'
+		)
+	},
+	{
+		id: 'X-PEP',
+		to: 'USD',
+		ratio: 1 / 0.825,
+		years: [1855, 1856],
+		tier: 'C',
+		note: 'The United States consul at Callao, soon after the end of 1855: 80 to 85 US cents. The middle, 82.5, makes 1.21 to the dollar (derived).',
+		cite: commercialRelations1856(
+			1,
+			695,
+			'The dollar of Peru, in invoices of export to the United States, is now usually valued at from 80 to 85 cents of United States currency.'
+		)
 	},
 	{
 		id: 'X-PEP',

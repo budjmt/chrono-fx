@@ -50,7 +50,7 @@ So the feble passed at nearly the good peso's value in 1840, and at its silver b
 | 1822–1835 | 24.43 g of silver               | B    | The legal standard, and assays within 1%                                             |
 | 1836–1839 | 24.43 g, low 18.04              | C    | Good coin in Lima; feble in the south, and everywhere by early 1839                  |
 | 1840      | 46 pence sterling               | C    | Flatt                                                                                |
-| 1841–1856 | none, or between 1840 and 1857  | D    | No rate found. Gootenberg (1990) says the period "lacks decent exchange rate data"   |
+| 1841–1856 | filled by the second pass, §7     | C, D | No rate was found at first. Gootenberg (1990) says the period "lacks decent exchange rate data" |
 | 1857–1860 | 42 pence, low 37                | C    | The government's rate for drafts. The market's was lower "toward the end of the decade" |
 | 1861      | 37 pence                        | B    | July and September 1861                                                              |
 | 1862–1863 | 18.00 g                         | B    | 0.8 of the sol                                                                       |
@@ -163,4 +163,34 @@ The figures from Eckfeldt and Du Bois (1842 and 1852), Colombia's laws of 1821, 
 
 - The Banco de la República's and the Peruvian central bank's sites turned scripts away as bots. Torres García's _Historia de la moneda en Colombia_ opens in a browser at the [Banco's repository](https://repositorio.banrep.gov.co/items/2665c571-b38b-4e59-b644-60ce22a41d78) and was not read. The laws it describes were read instead.
 - The federal law of 1824, and Barriga Villalba's history of the Bogotá mint (quoted through Dargent).
-- Exchange rates on Lima for 1841–56.
+- Exchange rates on Lima for 1841–53 (1854–56 found in the second pass, §7).
+
+## 7. The gaps, second pass
+
+2026-12-20. Every quotation here from a scan was read on the page image.
+
+**Peru, 1841–1856.** Two United States consuls give the peso in US cents, in the _Report on the Commercial Relations of the United States with All Foreign Nations_ (1856):
+
+- Arica, 18 November 1854: "A Peruvian dollar varies but very little from 90 cents federal currency at any time in the year" ([vol. 3](https://archive.org/details/commercialrelations03statrich), pp. 463–464). About 44 pence (derived).
+- Callao, soon after the end of 1855: "now usually valued at from 80 to 85 cents of United States currency" ([vol. 1](https://archive.org/details/commercialrelations01statrich), p. 695). The middle is about 41 pence (derived).
+
+They fall between the 46 pence of 1840 and the 37 of 1861. No rate was found for 1841–53. Flatt puts the fall "Toward the end of the decade", the 1850s, so 46 pence is carried on, at D. Mitre also has 46 pence in 1840, and 36 in 1860 (_El monedero de los Andes_, 1986; text layer, page not checked).
+
+**Central America, 1840–1858.** [Dunlop](https://archive.org/details/travelsincentra00dunlgoog), there in 1844–46, found the worn cut silver that was the commonest coin "one-fifth lighter than a new hard dollar, which passes for the same value" (p. 323). [Squier](https://archive.org/details/statescentralam00squigoog) has the same money in Honduras in 1858, with foreign coins "at their true valuation" (p. 271). So a peso was worth between 19.5 and 24.1 g of silver (derived).
+
+**Colombia.** Dunlop (p. 323) names New Granada among the states that had lately debased their small silver, which supports the correction in §3.
+
+**The Dominican peso, 1844–1861: rates found.** [García, _Compendio de la historia de Santo Domingo_](https://archive.org/details/compendiodelahi00garcgoog), gives the state's own rates, in paper pesos to the silver peso (_peso fuerte_):
+
+| From                | Paper to one silver peso | García        | Note                                                                          |
+| ------------------- | ------------------------ | ------------- | ----------------------------------------------------------------------------- |
+| by 1848             | 10                       | pp. 68 and 73 | Customs. He calls it "ínfimo é ilusorio": the paper was already worth less     |
+| 3 May 1850          | 20                       | p. 68         | Customs, for three quarters of the duty                                        |
+| 2 June 1851         | 40                       | p. 73         | Customs; again in the law of 13 June 1853 (p. 120)                             |
+| 15 September 1854   | 50                       | p. 140        | Customs                                                                       |
+| 1859                | 500                      | p. 356        | What the state gave for Báez's repudiated notes; it had offered 2,000 to 1     |
+| 16 March 1861       | 250                      | p. 400        | The price at which all the paper was to be called in, as Spain took over       |
+
+Customs rates lag behind the market, so C at best, and D before 1850. 1855–58 and 1860 have no rate. The paper of 1865 and 1867 is other money (§5), and is not covered.
+
+**Proposed, for the user's decision:** one currency, the Dominican peso of 1844–1861, at par with Haiti's gourde at the start (Wikipedia) and ending at 250 to the silver peso.

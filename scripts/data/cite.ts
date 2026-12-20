@@ -6538,6 +6538,30 @@ export const dargent2021 = (page: number, quote: string | string[]): Citation =>
 		'https://www.tesorillo.com/articulos/libro/Peru_vol_2.pdf',
 		quote
 	);
+/** The US consuls' reports on trade, 1856. Read on the page images (R-136). */
+export const commercialRelations1856 = (
+	vol: 1 | 3,
+	page: number,
+	quote: string | string[]
+): Citation =>
+	read(
+		`US Department of State (1856). Report on the Commercial Relations of the United States with All Foreign Nations, vol. ${vol}. Washington, p. ${page}`,
+		archive(`commercialrelations0${vol}statrich`),
+		quote
+	);
+/** Dunlop, who was in Central America in 1844–46. Read on the page image (R-136). */
+export const dunlop1847 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Dunlop, R. G. (1847). Travels in Central America. London: Longman, p. ${page}`,
+		archive('travelsincentra00dunlgoog'),
+		quote
+	);
+export const squier1858 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Squier, E. G. (1858). The States of Central America. New York: Harper, p. ${page}`,
+		archive('statescentralam00squigoog'),
+		quote
+	);
 /** Colombia's laws of 1826, and New Granada's in force in 1845. Read on the page images (R-136). */
 export const colombiaLaws1826 = (page: number, quote: string | string[]): Citation =>
 	read(

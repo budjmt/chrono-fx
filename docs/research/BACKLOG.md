@@ -5280,7 +5280,7 @@ P3 · Suited to: Claude Code, Deep Research · Origin: [R-129](#r-129) (2026-12-
 Peru and Colombia each had two silver pesos, of about 24.4 g and 18 g; the law of 1863 gave 0.8 of a sol to the lighter. The app's `COP` for 1837–1846 looks about a third too high. The Dominican peso still lacks rates.
 
 **Integrated 2026-12-20 by Claude Code** (commit `R-136: …`), as the user decided: `X-PEP` (Peru, 1822–1863), `X-XCA` (Central America, 1824–1858) and `X-CWP` (Curaçao, 1799–1826) added; `COP` begins in 1819, and is 18.11 g of silver for 1826–1846, not 24.443.
-Open: Peru's exchange in 1841–1856 (a gap), Central America in 1850–1858 (carried, D), and the Dominican peso's rates.
+The gaps were filled the same day: Peru's 1854–56 from US consuls (C), 1841–53 carried (D), and Central America to 1858 (C). Open: whether to add the first Dominican peso, 1844–1861, whose rates were found ([report, §7](investigations/R-136-silver-pesos/REPORT.md#7-the-gaps-second-pass)).
 
 The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and
 Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([report, "Gaps"](investigations/R-129-americas-oceania-currencies/REPORT.md#gaps-not-proposed)).
