@@ -93,6 +93,7 @@ X-JPM,1609,peg,50,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate set at 5
 X-JPM,1700,devaluation,60,X-JPR,B,Wikipedia: Ryō (Japanese coin),Official rate changed from 50 to 60 monme of silver to the gold ryō.
 X-JPR,1860,devaluation,,,B,schuler-asia-2005,"Recoined with less gold (2.0 g), to stop gold flowing abroad after Japan opened to foreign trade."
 X-JPR,1868-05-25,inconvertible,,,B,schuler-asia-2005,"The new Meiji government issued paper money to pay for the civil war, and it passed for less than gold."
+X-KER,1906,peg,15,GBP,A,east-africa-currency-1905 p. 25; schuler-africa-2005,"Issued under an order of 1905 that made the gold sovereign legal tender at 15 rupees, as in India."
 X-KER,1920-03-02,revaluation,8.5,GBP,A,eacb-1921 p. 2; schuler-africa-2005,"Fixed provisionally at 8½ to the pound (about 2s 4d), up from 15, after silver rose in the First World War. The florin replaced it that year, at 2s."
 X-KHL,1956-03-26,peg,35,USD,B,schuler-asia-2005,"Defined in gold, at 35 to the US dollar. It had been tied only to the French franc."
 X-KHL,1969,devaluation,55.54,USD,B,un-syb-26 p. 673; schuler-asia-2005,"Devalued from 35 to 55.54 to the US dollar, in August."
@@ -154,7 +155,7 @@ X-SKD,1904-11-30,peg,1,X-SSD,B,zou-kim-2022 p. 5; schuler-asia-2005,"The Straits
 X-SKD,1906-01-29,peg,8.571429,GBP,B,zou-kim-2022 p. 4,"Put at 2s 4d sterling with the Straits dollar, a rate kept until the Japanese invasion of 1941."
 X-SKD,1946-12-18,peg,2.126905,USD,A,imf-ar-1947 p. 77,"First par value agreed with the IMF, at par with the Malayan dollar."
 X-SKD,1949-09-18,devaluation,3.06122,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
-X-SOM,1950-05-22,peg,20,GBP,B,schuler-africa-2005,"Introduced at 20 to the pound sterling, at par with the East African shilling it replaced."
+X-SOM,1950-05-22,peg,20,GBP,A,cassa-somalia-1966 p. 63; cassa-somalia-1966 p. 56; schuler-africa-2005,"Introduced at par with the East African shilling it replaced, 20 to the pound sterling, with a gold parity of 0.124414 grams."
 X-SOR,1910-12-08,peg,1,INR,B,schuler-africa-2005,"Fixed at par with the Indian rupee, at 1.68 Italian lire."
 X-SOR,1919-09-19,peg,0.5952381,ITL,B,schuler-africa-2005,"Cut loose from the Indian rupee, which was rising, and held at 1.68 Italian lire."
 X-SRP,1940-03-01,peg,1,GBP,A,srhodesia-currency-1938 p. 5; schuler-africa-2005,"Introduced at par with sterling, under a currency board set up by an Act of 1938."
@@ -173,6 +174,7 @@ X-TZR,1904,peg,0.75,X-DEG,B,Wikipedia: German East African rupie,"Fixed at 15 ru
 X-TZZ,1908-03-11,peg,1,INR,A,zanzibar-currency-1908 p. 4; schuler-africa-2005,"A decree made British India’s silver rupee the standard coin, and provided for notes payable in it."
 X-USD-ZW,2016-10-31,peg,1,USD,A,imf-areaer-2017 p. 5,"The Reserve Bank allowed to issue bond notes and coins, legal tender at par with the US dollar."
 X-VNL,1976-01-16,devaluation,1.85,USD,B,imf-ar-1976 p. 72; liganda-south-vietnam,Devalued from 1.51 to 1.85 to the US dollar.
+X-XMB,1953,peg,8.571429,GBP,A,malaya-borneo-currency-1951 p. 1265; schuler-asia-2005,"Issued at 2s 4d sterling, the Malayan dollar’s rate, by a currency board for Malaya, Singapore, Sarawak, North Borneo and Brunei."
 X-XMB,1962-07-20,peg,3.06122,USD,B,schuler-asia-2005,"Malaya’s first par value of its own agreed with the IMF, still at 2s 4d sterling."
 X-XMB,1967,devaluation,3.571429,USD,B,Wikipedia: Malaysian ringgit,"Its notes, still legal tender beside the new dollars of Malaysia, Singapore and Brunei, fell with sterling in November, to 85 cents of the new money."
 X-XWP,1913-06-26,peg,1,GBP,A,wacb-1914 p. 7; wacb-1914 p. 8; schuler-africa-2005,"Coins of its own, at par with sterling, under the West African Currency Board."

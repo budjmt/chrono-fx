@@ -494,9 +494,16 @@ const AFRICA: OfficialEvent[] = [
 		'X-SOM',
 		'1950-05-22',
 		'peg',
-		'B',
+		'A',
 		[20, 'GBP'],
-		'Introduced at 20 to the pound sterling, at par with the East African shilling it replaced.',
+		'Introduced at par with the East African shilling it replaced, 20 to the pound sterling, with a gold parity of 0.124414 grams.',
+		b(
+			'cassa-somalia-1966',
+			63,
+			'al tasso di un somalo per uno scellino E.A.',
+			'si intendono convertite in somali'
+		),
+		b('cassa-somalia-1966', 56, 'La parità aurea del somalo è di grammi 0,124414 di oro'),
 		africa(
 			'22 May 1950 -25 June 1961 fixed; 20 Somali somali = UK',
 			'introduced the somalo, equal to the East African shilling'
@@ -529,6 +536,21 @@ const AFRICA: OfficialEvent[] = [
 			'Zanzibar according to the standard coin'
 		),
 		africa('1 January 1908 -31 December 1935 pegged; 1 Zanzibar rupee = 1 Indian rupee')
+	),
+	on(
+		'X-KER',
+		'1906',
+		'peg',
+		'A',
+		[15, 'GBP'],
+		'Issued under an order of 1905 that made the gold sovereign legal tender at 15 rupees, as in India.',
+		b(
+			'east-africa-currency-1905',
+			25,
+			'tender in payment or on account at the rate of fifteen rupees for',
+			'one sovereign'
+		),
+		africa('set an exchange rate of 15 Indian silver rupees = 1 British gold sovereign')
 	),
 	on(
 		'X-KER',
@@ -1291,6 +1313,16 @@ const ASIA: OfficialEvent[] = [
 		WITH_STERLING,
 		DEVALUED_1949,
 		b('imf-ar-1950', 149, 'have the same value', '3.061 22')
+	),
+	on(
+		'X-XMB',
+		'1953',
+		'peg',
+		'A',
+		[60 / 7, 'GBP'],
+		'Issued at 2s 4d sterling, the Malayan dollar’s rate, by a currency board for Malaya, Singapore, Sarawak, North Borneo and Brunei.',
+		b('malaya-borneo-currency-1951', 1265, 'rate of one dollar for two shillings and four pence'),
+		asia('Malayan $1 = UK 2 shillings 4 pence')
 	),
 	on(
 		'X-XMB',

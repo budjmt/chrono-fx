@@ -2884,6 +2884,30 @@ export const BOOKS = {
 		file: '.cache/books/straits-currency-1938.pdf',
 		offset: -2838
 	},
+	'east-africa-currency-1905': {
+		citation:
+			'The East Africa and Uganda (Currency) Order in Council, 10 February 1905, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/east-africa-currency-1905.pdf',
+		offset: -19
+	},
+	'malaya-borneo-currency-1951': {
+		citation:
+			'Colony of Singapore, Currency Ordinance, No. 42 of 1951, in the Government Gazette Supplement, 2 November 1951, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/malaya-borneo-currency-1951.pdf',
+		offset: -1262,
+		fixes: [['€ dollar for two shillings', 'rate of one dollar for two shillings']]
+	},
+	// Two printed pages to a PDF page, so cited by PDF page. Its appendices reprint the ordinances of 1950.
+	'cassa-somalia-1966': {
+		citation:
+			'La Cassa per la circolazione monetaria della Somalia (1966). Roma: Istituto Poligrafico dello Stato, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/cassa-somalia-1966.pdf',
+		offset: 0,
+		ocrLang: 'ita'
+	},
 	'zou-kim-2022': {
 		citation:
 			'Zou, J., & Kim, G. (2022). Analyzing the monetary system of Sarawak, 1927–1941. Studies in Applied Economics 225. Johns Hopkins University',

@@ -334,13 +334,17 @@ describe('currency events (R-100)', () => {
 			['X-XWP', '1913-06-26', 1, 'GBP'],
 			['X-SRP', '1940-03-01', 1, 'GBP'],
 			['YDD', '1965-04-01', 1, 'GBP'],
+			['X-KER', '1906', 15, 'GBP'],
 			['X-KER', '1920-03-02', 8.5, 'GBP'],
+			['X-SOM', '1950-05-22', 20, 'GBP'],
 			['X-EAF', '1920', 10, 'GBP'],
 			['X-TZZ', '1908-03-11', 1, 'INR']
 		] as const)
 			expect(find(id, date), id).toMatchObject({ rate, against, tier: 'A' });
 		expect(find('X-MYD', '1939')).toMatchObject({ against: 'GBP', tier: 'A' });
 		expect(find('X-MYD', '1939')!.rate).toBeCloseTo(8.5714, 4);
+		expect(find('X-XMB', '1953')).toMatchObject({ against: 'GBP', tier: 'A' });
+		expect(find('X-XMB', '1953')!.rate).toBeCloseTo(8.5714, 4);
 		// Sarawak's first notes were payable in Mexican dollars; the Straits dollar came in 1904.
 		expect(find('X-SKD', '1880')).toMatchObject({ rate: 1, against: 'MXP', tier: 'B' });
 		expect(find('X-SKD', '1904-11-30')).toMatchObject({ rate: 1, against: 'X-SSD' });

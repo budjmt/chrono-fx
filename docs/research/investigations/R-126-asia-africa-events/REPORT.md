@@ -5,8 +5,8 @@ For ChronoFX, task [R-126](../../BACKLOG.md#r-126). Builds on R-100, R-116 and R
 
 ## Answer
 
-85 of the 106 currencies now have an event: 186 events in all (107 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
-36 are tier A, 148 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+85 of the 106 currencies now have an event: 188 events in all (109 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
+39 are tier A, 147 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-asia-africa.ts`. The other 21 are explained below.
 
 ## Why 21 have no event
@@ -73,7 +73,7 @@ No change was found for these in the sources below. That isn't proof there was n
 
 ## The currency boards' own laws (2026-12-19)
 
-The user opened Johns Hopkins's Digital Archive on Currency Boards in a browser and approved the downloads. Its folder "Currency Board Laws" holds
+The user opened Johns Hopkins's Digital Archive on Currency Boards in a browser and approved the downloads (eight files, then six more). Its folder "Currency Board Laws" holds
 photographs of the laws. They have no text layer, so the quotes are read by OCR and were compared with the page images.
 
 | Event | What the law or report says | Change |
@@ -85,10 +85,17 @@ photographs of the laws. They have no text layer, so the quotes are read by OCR 
 | YDD 1965 | Law No. 10 of 1964, s. 3: "a parity of one pound sterling". The day is Schuler's | B to A |
 | X-TZZ 1908 | Decree No. 3 of 11 March 1908, art. 11: the Indian silver rupee is the standard coin. The coin part was to start on a day to be named, which wasn't found | Date corrected from 1 January; B to A |
 | X-MYD 1939 | Straits Ordinance No. 23 of 1938, s. 5: a dollar for 2s 4d. In force 21 October 1938, before the catalog's first year for this dollar | New, A |
+| X-KER 1906 | Order in Council of 10 February 1905, art. 13: sovereigns legal tender at 15 rupees. It was to start on a day to be proclaimed, not found; dated from the currency's first year | New, A |
+| X-XMB 1953 | Singapore Ordinance No. 42 of 1951, s. 5: a dollar for 2s 4d. Schuler has the board at work from 1 January 1952; dated from the catalog's first year | New, A |
+| X-SOM 1950 | Ordinances of 16 May 1950, reprinted in the Cassa's history (Rome, 1966): No. 14, art. 2, a gold parity of 0.124414 g; that on the exchange, arts. 5 and 7, one somalo for one East African shilling, with debts converted on 22 May. The same book's table (p. 42) has 20 to the pound and 7.14286 to the US dollar | B to A |
 
 - **Sarawak** (Zou and Kim, 2022, B): the notes of 1880 were payable in Mexican dollars. The Straits dollar became the standard coin on 30 November 1904,
   and the rate was 2s 4d from 29 January 1906. Schuler's par with the Straits dollar from 1880 is kept only from 1904: the Straits had no dollar of their own in 1880.
-- **Somalia stays B.** The agreement of 1950 (Italian law No. 677 of 1954) leaves the somalo's rate to a later proclamation.
+- **Somalia:** the agreement of 1950 (Italian law No. 677 of 1954) and the decree of 1958 (No. 1131) give no rate. The ordinances do, as above.
+- **The Straits dollar's peg of January 1906 stays B.** Ordinance No. I of 29 January 1906 lets notes be issued for gold "at a rate of exchange to be notified by an Order
+  of the Governor in Council". The Order itself, which holds the rate of 2s 4d, isn't in the file.
+- **Lead:** the order of 1905 (art. 4 on) also makes the Indian rupee the standard coin of East Africa. It could support a better tier for X-KER's rates, held at par
+  with the Indian rupee at C.
 - **The East African shilling of 1922 stays B.** The report to June 1921 gives the decision to replace the florin, not the shilling's rate or day.
 - The Rhodesian pounds of 1956 and 1964 were central banks' currencies. The archive has the earlier board's law of 1954, unread.
 
@@ -99,7 +106,7 @@ photographs of the laws. They have no text layer, so the quotes are read by OCR 
 | IMF, Annual Reports, 1947–1976, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Yemen, Zimbabwe | © IMF; short quotes |
 | Schuler, _Tables of modern monetary history: Africa_ and _Asia_ (3rd versions, December 2005), read in the Wayback Machine | Most pegs and devaluations, with days and laws, B | © the author; short quotes. Cited as work in progress, as it asks |
 | League of Nations, _Statistical Year-Books_ 1941/42 and 1942/44 | China and the occupation yuan, B | As recorded for R-100 |
-| Laws and first reports of the currency boards, in the Johns Hopkins Digital Archive on Currency Boards | West and East Africa, Southern Rhodesia, South Arabia, Zanzibar, Malaya, A | The archive says public domain, or posted with permission; short quotes |
+| Laws and first reports of the currency boards, in the Johns Hopkins Digital Archive on Currency Boards | West and East Africa, Southern Rhodesia, South Arabia, Zanzibar, Malaya, Somalia, A | The archive says public domain, or posted with permission; short quotes |
 | Zou and Kim (2022), _Studies in Applied Economics_ 225 | Sarawak, B | © the authors; short quotes |
 | Chalmers (1893), Conant (1915) | The Cape, Ceylon, Mauritius; Taiwan, B | Public domain |
 | Pamuk (2000), Huff (2020) | The kuruş, Egypt; Japanese occupation money, B | ©; short quotes |
