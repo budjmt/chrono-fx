@@ -785,6 +785,56 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		],
 		{ rate: 1 / 6.25, against: 'ITL' }
 	),
+	// Poland’s mark, steadied like the Austrian krone and the Hungarian korona. The rate it opened at (10
+	// to 10.25 million) isn’t the one it settled at, so there is no rate field.
+	ended(
+		'X-PLM',
+		'1924-01-08',
+		'peg',
+		'B',
+		'The inflation was stopped: the state loan bank was told to sell foreign money at fixed prices without limit. The mark then held steady until the złoty replaced it in April, at 9.33 million marks to the dollar.',
+		[
+			b(
+				'nbp-wp-366',
+				14,
+				'Grabski instructed the PKKP to support the exchange rate of the Polish mark by selling foreign currencies at fixed prices in unlimited amounts',
+				'until the Bank Polski was established in April',
+				'equivalent to 9.329 million Polish marks to the dollar'
+			)
+		]
+	),
+	// The Azores, where the law valued the British sovereign as Portugal’s did in 1854 (R-116).
+	ended(
+		'X-PTI',
+		'1830-03-16',
+		'peg',
+		'B',
+		'A decree made the British sovereign legal tender at 5,175 réis of island money (4,150 of Portugal’s). This was suspended in November 1833.',
+		[
+			b(
+				'sousa-unificacao-monetaria',
+				8,
+				'O decreto de 16 de Março de 1830 deu curso legal ao soberano sendo o seu valor de 4150 em moeda forte e de 5175 em moeda fraca',
+				'em 16 de Novembro de 1833 foi suspenso o curso forçado aos soberanos de ouro'
+			)
+		],
+		{ rate: 5175, against: 'GBP' }
+	),
+	ended(
+		'X-PTI',
+		'1859-04-16',
+		'peg',
+		'B',
+		'A law made the British sovereign legal tender again, at 5,600 réis of island money.',
+		[
+			b(
+				'sousa-unificacao-monetaria',
+				8,
+				'A Lei de 16 de Abril de 1859 declara que os soberanos de ouro teriam curso legal nos Açores pelo valor de 5 600 réis'
+			)
+		],
+		{ rate: 5600, against: 'GBP' }
+	),
 	// Wallachia.
 	ended(
 		'X-ROW',

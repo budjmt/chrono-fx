@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 75 events: 69 in 46 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 39 pegs, 20 devaluations, 9 suspensions of payment in coin, 5 floats, a revaluation and a
-change of standard. Of these, 18 are tier A and 57 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 78 events: 72 in 48 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 42 pegs, 20 devaluations, 9 suspensions of payment in coin, 5 floats, a revaluation and a
+change of standard. Of these, 18 are tier A and 60 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 30 have none. The reasons are below: for 14 the source or the lineage shows there is nothing to mark, and for 16 I found nothing firm, which
+The other 28 have none. The reasons are below: for 15 the source or the lineage shows there is nothing to mark, and for 13 I found nothing firm, which
 isn't proof.
 
 ## How the rules were applied
@@ -38,7 +38,7 @@ isn't proof.
 | BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 30 have no event
+## Why 28 have no event
 
 Nothing to mark:
 
@@ -55,6 +55,7 @@ Nothing to mark:
 | CSD | The same dinar as YUM and RSD under a new name; managed throughout |
 | BYB | Managed from before its start in the catalogue to its end. Its cash and non-cash rates were unified on 1 January 1995, which is not a kind of event |
 | X-ATT | A trade coin worth its silver. Rates for it are other currencies' (Ethiopia's, Oman's) |
+| X-ESE | Spain never made notes inconvertible by law. In the crisis of 1866 the Bank of Spain limited the exchange of its notes to Madrid's ordinary needs, with the government's leave. Ródenas and Bru (p. 563): "No se impuso la circulación forzosa y siguió habiendo convertibilidad, pero racionada por el Banco". Another paper (AEHE DT 1614) says notes at times in the early 1860s "dejaron de ser convertibles de hecho", with no date. The suspension in ECB working paper 1561 (p. 15) is the Bank of Seville's |
 | X-ITM | Ended in 1807; a coin and unit of account worth its silver |
 
 Nothing found:
@@ -63,12 +64,9 @@ Nothing found:
 | ---- | ------------------ |
 | X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great jump, for X-YUO on 10 November 1993, has no text to quote |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor. One website's table (liganda.ch) has it fixed at 30,000 to the Deutsche Mark on 11 April 1993 and 650,000 on 17 June 1993. It names no source for them and nothing confirms them, so they are a lead only |
-| X-PLM | Wikipedia. It began equal to the German mark and lost its value in inflation; no dated act found. Polish accounts have it steady near 9.3 million to the dollar from February 1924, through intervention; none says a rate was fixed. The złoty's rate of 1924 is the lineage's |
 | X-DEA, X-XFL, X-XTF, X-XVL, X-ITN, X-MTS | Coin and accounting units worth their silver. Wikipedia and Conant gave no dated change of value after 1800 |
 | X-ITV | Treasury notes dated 1 April 1849 were withdrawn between 1850 and 1853, and the florin replaced the lira in 1858. The history of these notes in _Paper Money_ no. 58 (1975) calls only the issues of 1859 and 1866 forced currency, after the lira's end |
 | X-ESB, X-ESV, X-ESY | Units of account of Catalonia, Valencia and Majorca. The sources the app already cites for them give no dated change; nothing else was read |
-| X-ESE | Lasted four years (1864–68); no change found. Studies of the crisis of 1866 were seen only as search results, and none stated a suspension |
-| X-PTI | The Azores' money at a quarter above Portugal's, which its link shows. The sources the app already cites give no dated change between 1794 and 1931. The University of the Azores' repository, which has papers on it, checks for bots and was not read |
 
 ## Sources
 
@@ -86,6 +84,9 @@ Nothing found:
 | Národná banka Slovenska, _A History of Central Banking in Slovakia_ (2013) | The Slovak koruna | © NBS; short quotes |
 | _Gazzetta Ufficiale del Regno d'Italia_, no. 178 (1939) | Albania, 1939 | An official text; short quotes |
 | Bronnert, Geldscheine-Online, part 3 on occupied Soviet territory | The karbovanets | Short quotes |
+| Allen (2024), NBP Working Paper 366 | Poland, 1924 | © NBP; short quotes. The views are the author's, so B |
+| Sousa, "A unificação monetária em Portugal" (University of Lisbon repository) | The Azores | Short quotes |
+| Ródenas and Bru, "La convertibilidad de la peseta en el siglo XIX", _Revista de Historia Económica_ | Why the Spanish escudo has none | Short quote, read in the Carlos III repository |
 | De Matteo (2004), _Storia economica_ | The Papal States, 1865 | Short quotes |
 | Chigi, _Diario_, vol. 2, p. 26, in Italian Wikisource | The Papal States, 1848 | Public domain |
 | Deutsche Bundesbank, _Metadata on the exchange rate statistics_ | Latvia, Moldova, at B as in R-117 | As recorded for R-100 |
@@ -145,11 +146,22 @@ devaluation is shortened.
 - **Wallachia's leu, 13 July 1831:** the Organic Regulation's official values, 31½ lei to the ducat and 2¼ to the 20 kreuzer. Both come from Wikipedia. The National Bank of
   Romania's page with the same figures was seen only as a search result, as its address now opens the bank's front page.
 
+## Poland's mark and the Azores
+
+- **Polish mark, 8 January 1924:** the app already counts the Austrian and Hungarian stabilisations of 1922–24 as pegs, so this is one too. Allen (p. 14) gives the day and the order
+  to sell foreign money "at fixed prices in unlimited amounts". The League's memorandum (1926) says the exchange "was not stabilised till February". Both fit: the dollar was quoted at
+  10 to 10.25 million on 8 January and settled near 9.3 million. So the event has no rate of its own, and its text gives the parity of April. Two Polish papers print 9.35 milliard
+  for what must be 9.35 million.
+- **Azores:** the island money's 25% premium, which a decree of 2 July 1833 confirmed for silver, is its link to Portugal's real, so it is not an event. The sovereign's legal value is
+  one, as Portugal's of 1854 is: 5,175 réis by a decree of 16 March 1830, and 5,600 by a law of 16 April 1859. The dates are those of the decree and the law. Sousa gives no date of effect.
+  In November 1833 the sovereign, the Spanish dollar and the Brazilian coin of three patacas lost forced currency. The silver ones had it back in March 1834. An order of 10
+  October 1848 put the pataca at 1,200 réis against the mainland's 920, about 30%. It is left out, as 1,200 was already its value in 1833.
+
 ## What would improve it
 
-- The Serbian dinar's day in June 1941. The BIS has the month only. The German army already used 20 to the Reichsmark on 27 May 1941 (Panzerworld, from a Wehrmacht list),
+- The Serbian dinar's day in June 1941. The BIS has the month only, and so does Geldscheine-Online's page on Slovenia. No text of the decree was found. The German army already used 20 to the Reichsmark on 27 May 1941 (Panzerworld, from a Wehrmacht list),
   and for the Yugoslav dinar in April.
-- A source for Bosnia's rates of 1993.
+- A source for Bosnia's rates of 1993. A second search found none; infobiro.ba, which has Bosnian news of the time, could not be reached.
 
 ## Checks
 

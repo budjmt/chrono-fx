@@ -5727,6 +5727,20 @@ export const BOOKS = {
 		file: '.cache/books/bis-ar-1954.pdf',
 		offset: 6
 	},
+	'nbp-wp-366': {
+		citation:
+			'Allen, W. A. (2024), The Hilton Young mission of ‘money doctors’ from Britain to Poland, 1923–1924 (NBP Working Paper No. 366)',
+		url: 'https://static.nbp.pl/publikacje/materialy-i-studia/366_en.pdf',
+		file: '.cache/books/nbp-wp-366.pdf',
+		offset: 1,
+		ocrPages: [14]
+	},
+	'sousa-unificacao-monetaria': {
+		citation: 'Sousa, R. Martins de, “A unificação monetária em Portugal” (ISEG/UTL)',
+		url: 'https://repositorio.ulisboa.pt/server/api/core/bitstreams/9a4032d2-77ae-4125-a3a6-680369d14302/content',
+		file: '.cache/books/sousa-unificacao-monetaria.pdf',
+		offset: 0
+	},
 	'nbs-central-banking-2013': {
 		citation:
 			'Národná banka Slovenska (2013), Dejiny centrálneho bankovníctva na Slovensku – A History of Central Banking in Slovakia',

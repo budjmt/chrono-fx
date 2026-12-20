@@ -257,6 +257,10 @@ describe('currency events (R-100)', () => {
 			tier: 'A'
 		});
 		expect(find('X-ROW', '1831-07-13')).toMatchObject({ kind: 'peg', tier: 'B' });
+		expect(find('X-PLM', '1924-01-08')).toMatchObject({ kind: 'peg', tier: 'B' });
+		// The sovereign in the Azores’ weaker réis (Portugal’s own had it at 4,500 from 1854).
+		expect(find('X-PTI', '1830-03-16')).toMatchObject({ rate: 5175, against: 'GBP' });
+		expect(find('X-PTI', '1859-04-16')).toMatchObject({ rate: 5600, against: 'GBP', tier: 'B' });
 		expect(find('X-PLD', '1935-05-02')).toMatchObject({ rate: 1, against: 'X-PLL' });
 		expect(find('X-PLB', '1947-09-01')).toMatchObject({ rate: 400, against: 'USD', tier: 'A' });
 		// The National Bank of Yugoslavia's official rate, by the day of its first list.
@@ -300,7 +304,7 @@ describe('currency events (R-100)', () => {
 		expect(find('X-AHK', '1914-08-04')).toMatchObject({ kind: 'float' });
 		// No event of their own: at par with another currency throughout (the lineage shows it), or a
 		// basket. The report of R-125 gives the reason for each.
-		for (const code of ['ADP', 'MCF', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'X-SUD'])
+		for (const code of ['ADP', 'MCF', 'X-ESE', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'X-SUD'])
 			expect(CURRENCY_EVENTS.filter((e) => e.currency === code)).toEqual([]);
 	});
 
