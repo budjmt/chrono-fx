@@ -2583,7 +2583,7 @@ Rates are in `FX_PEGS` (`scripts/data/curation.ts`), the coins in `multiples.ts`
 Added as the user decided; evidence in `docs/research/investigations/R-137-older-fineness/`. Values are in `scripts/data/sources/before-1800.ts`.
 
 - **Staters of Aegina** (`X-XGA`, 580–431 BCE, 12.07 g of silver) **and Corinth** (`X-XGK`, 570–243 BCE, 7.99 g): Head's weights at Hill's finenesses (1899), both public domain; C. Dates from Kroll and Waggoner (1984).
-- **Tyrian shekel** (`X-XTY`, 126 BCE – 66 CE, 13.39 g of silver): 14.17 g at the middle of 92% (Ajdler) and 94–97% (Wikipedia); C. The Archaeology Data Service's measurements (doi:10.5284/1035238) were not seen.
+- **Tyrian shekel** (`X-XTY`, 126 BCE – 66 CE, 13.60 g of silver): 14.17 g (Ajdler) at 96.0%, the mean of eight coins of 12 BCE – 52 CE drilled and measured by Ponting and Butcher (Archaeology Data Service, doi:10.5284/1035238; figures cited as facts, files not committed); C.
 - **Almohad dinar** (`X-XAK`, 1147–1269, 2.277 g of gold) **and crusader bezant** (`X-XCB`, 1190–1270, 2.332 g): Locatelli (2025), open access; C.
 - **Visigothic tremissis** (`X-XVT`, 584–711): 1.516 g at 75%, 50%, 70–75%, 30% and 70% gold by reign, from Yoon (2026), Kurt (2019) and Tomasini (1964), all open access; C and D, joined between.
 

@@ -1019,11 +1019,11 @@ export const CONTEXT: Record<
 		context:
 			'The staters of Aegina (580–431 BCE) and Corinth (570–243 BCE) by their silver: the usual full weight in grains, from Head, at the fineness Hill gives from old analyses, 0.960 for Aegina and 0.936–0.961 for Corinth. One figure stands for each whole period.'
 	},
-	'ajdler-tyre': {
+	'ponting-butcher-tyre': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Tyrian shekel, 126 BCE – 66 CE: 14.17 g on average, at 94.5% silver, the middle of two accounts (about 92%, and 94–97%). The laboratory measurements were not seen.'
+			'The Tyrian shekel, 126 BCE – 66 CE: 14.17 g on average, at 96.0% silver, the mean of eight coins of 12 BCE – 52 CE drilled and measured for a university study (95.5–96.9%). One figure stands for the whole period, though no coin before 12 BCE was measured.'
 	},
 	'locatelli-2025-dinars': {
 		group: 'fx',

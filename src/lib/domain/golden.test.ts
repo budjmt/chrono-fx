@@ -1967,7 +1967,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-XGA', -479), 12.068, 1e-3);
 		near(of('X-XGK', -399), 7.99, 1e-3);
 		near(of('X-XGK', -399) / of('X-XAR', -399), 2, 0.1); // passed as two Attic drachmas
-		near(of('X-XTY', 30), 13.39, 1e-3);
+		near(of('X-XTY', 30), 13.603, 1e-3);
 		near(of('X-XAK', 1200, 'XAU'), 2.277, 1e-3);
 		near(of('X-XCB', 1250, 'XAU'), 2.332, 1e-3);
 		for (const [y, grams, tier] of [

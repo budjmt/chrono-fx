@@ -9,7 +9,7 @@
  * docs/research/investigations/R-130-before-1800-currencies/REPORT.md.
  */
 import type { Currency, Region, Year } from '../../../src/lib/domain/types.js';
-import { book, doc, read, wiki } from '../cite.js';
+import { book, doc, read } from '../cite.js';
 import type { Standard } from './ancient.js';
 
 /** The Cologne mark of fine silver. */
@@ -518,23 +518,31 @@ export const CORINTH_STANDARDS: Standard[] = [
 	}
 ];
 
-/** Two reports 5% apart, so their middle. The laboratory data at York that would settle it was not seen. */
+/**
+ * The mean of eight dated coins, drilled and measured: 95.5–96.9% silver. An undated ninth (98.8%) is left
+ * out. Ajdler's "about 92 %" is set aside. The low figure takes the five weighed coins' mean, 13.60 g.
+ */
+const TYRE_FINENESS = 0.96;
 export const TYRE_STANDARDS: Standard[] = [
 	{
 		years: [-125, 66],
-		grams: 14.17 * 0.945,
-		low: 14.17 * 0.92,
-		high: 14.17 * 0.97,
+		grams: 14.17 * TYRE_FINENESS,
+		low: 13.6 * TYRE_FINENESS,
+		high: 14.17 * 0.969,
 		tier: 'C',
-		how: '14.17 g on average. One account puts the silver at about 92%, another at 94–97%, so the middle of the whole range, 94.5%: 13.39 g of silver (derived), give or take 3%.',
+		how: '14.17 g on average, at 96.0% silver, the mean of eight coins of 12 BCE – 52 CE, drilled and measured: 13.60 g of silver (derived). The earlier coins were not measured; they are said to be of the same standard.',
 		cites: [
+			read(
+				'Ponting, M., & Butcher, K. (2015). Analysis of Roman Silver coins, Augustus to the reform of Trajan (27 BC – AD 100) [Data set], Provincial sheet, coins A35–A39 and KB22–KB24. Archaeology Data Service',
+				'https://doi.org/10.5284/1035238',
+				'95.9751781110442'
+			),
 			book('ajdler-metrology-4', 8, [
-				'These shekels were issued from 126 BCE until 65-66 CE. They had an average weight of 14.17 gr.',
-				'Their silver fineness was about 92 %.'
-			]),
-			wiki('Tyrian shekel', 'with a purity level approaching 94-97%')
+				'They had an average weight of 14.17 gr.',
+				'with a constant weight, quality and fineness during a period of 191 years.'
+			])
 		],
-		source: 'ajdler-tyre'
+		source: 'ponting-butcher-tyre'
 	}
 ];
 

@@ -4835,18 +4835,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/handbookofgreekr00hillrich'
 		}
 	},
-	'ajdler-tyre': {
-		id: 'ajdler-tyre',
-		name: 'Ajdler, Talmudic Metrology IV, and Wikipedia: the Tyrian shekel’s weight and silver',
-		url: 'https://web.archive.org/web/20260913205651/http://www.ajdler.com/jjajdler/shiracoins7.pdf',
-		license: 'Copyright; figures cited as facts, with short quotes',
+	'ponting-butcher-tyre': {
+		id: 'ponting-butcher-tyre',
+		name: 'Ponting and Butcher, Analysis of Roman Silver coins (2015), and Ajdler: the Tyrian shekel’s silver and weight',
+		url: 'https://doi.org/10.5284/1035238',
+		license: 'Archaeology Data Service terms of use; figures cited as facts',
 		ref: {
-			type: 'article',
-			author: 'Ajdler, J. J.',
-			title: 'Talmudic Metrology IV: The Halakhic Currency',
-			detail: 'author’s copy, p. 8; with Wikipedia, “Tyrian shekel”',
-			retrieved: '2026-12-20',
-			url: 'https://web.archive.org/web/20260913205651/http://www.ajdler.com/jjajdler/shiracoins7.pdf'
+			type: 'dataset',
+			author: 'Ponting, M., & Butcher, K.',
+			date: '2015',
+			title: 'Analysis of Roman Silver coins, Augustus to the reform of Trajan (27 BC – AD 100)',
+			detail:
+				'Provincial sheet, coins of Tyre; weight from Ajdler, J. J., Talmudic Metrology IV, p. 8',
+			container: 'Archaeology Data Service, York',
+			url: 'https://doi.org/10.5284/1035238',
+			retrieved: '2026-12-20'
 		}
 	},
 	'locatelli-2025-dinars': {

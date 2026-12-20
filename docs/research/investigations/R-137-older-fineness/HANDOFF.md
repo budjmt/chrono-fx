@@ -46,4 +46,5 @@ The user chose all six on 2026-12-20. They are in `scripts/data/sources/before-1
 - **Changed from the first proposal:** the tremissis follows Yoon (2026), reign by reign. The Corinthian stater starts about 570 BCE, not 500, by Kroll and Waggoner.
 - **Left out:** "thirty pieces of silver" as an alias, as no source was found for it.
 - **All six pictures were looked at.** Tyre's is the half-shekel and the Almohads' is the double dinar; their captions say so.
-- **Still open:** Tyre's silver, 92% or 97%. The York archive's Downloads page would settle it.
+- **Tyre's silver settled later the same day:** the user downloaded the York archive's spreadsheets, and the value went from 13.39 to 13.60 g (REPORT.md §5).
+

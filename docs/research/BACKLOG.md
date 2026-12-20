@@ -5298,8 +5298,8 @@ Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([repo
 P3 · Suited to: Deep Research, Claude Code · Origin: [R-130](#r-130) (2026-12-20)
 
 **Done 2026-12-20 by Claude Code** ([report](investigations/R-137-older-fineness/REPORT.md), [handoff](investigations/R-137-older-fineness/HANDOFF.md)). The user chose all six that a fineness was found for: the crusader bezant, the Almohad dinar,
-the staters of Aegina and Corinth, the Tyrian shekel and the Visigothic tremissis. Trebizond, Ragusa and the Song and Jin notes still lack a usable figure. Tyre's silver is the middle of two accounts (92% and 94–97%) until the York archive's
-measurements are read.
+the staters of Aegina and Corinth, the Tyrian shekel and the Visigothic tremissis. Trebizond, Ragusa and the Song and Jin notes still lack a usable figure. Tyre's silver was
+settled the same day from the York archive's measurements: 96.0%.
 
 R-130 looked at these and could not propose them, mostly for want of one figure. What was found for each is in its
 [report, "Not proposed"](investigations/R-130-before-1800-currencies/REPORT.md#not-proposed).

@@ -12,7 +12,7 @@ Six of the currencies can now be proposed; five cannot.
 | 2    | Almohad dinar                   | 1147–1269 CE    | 2.277 gold              | C       | yes                             |
 | 3    | Aegina stater                   | 580–431 BCE     | 12.07 silver            | C       | yes                             |
 | 4    | Corinthian stater               | 570–243 BCE     | 7.99 silver (7.88–8.10) | C       | yes                             |
-| 5    | Tyrian shekel                   | 126 BCE – 66 CE | 13.39 silver (13.0–13.7) | C      | yes, though its sources are weak |
+| 5    | Tyrian shekel                   | 126 BCE – 66 CE | 13.60 silver (13.1–13.7) | C      | yes |
 | 6    | Visigothic tremissis | 584–711 CE | 1.137 falling to 0.455 gold, and back | C, D | yes: sourced by reign |
 
 ## 1. Crusader bezant
@@ -52,14 +52,14 @@ Locatelli, p. 33: the "Almohad dinars, also known as masmudini or massamutini in
 
 ## 5. Tyrian shekel
 
-- **Weight and fineness:** J. J. Ajdler, "Talmudic Metrology IV" (the author's copy), p. 8: issued "from 126 BCE until 65–66 CE. They had an average weight of 14.17 gr. … Their silver fineness was about 92 %."
-- **Against that:** 97%, with 94% in 44–15 BCE, from X-ray tests of 833 coins by M. Notis and A. Shugar in 2007, as a guide who supplied the coins' database reports on his own website. Their paper was not found. X-rays read the surface, which is often richer in silver than the core.
-  A search summary also gave 97% for Butcher and Ponting (_Levant_ 41, 2009); the article is not open and was not read.
-- **Value:** 14.17 × 0.945 = 13.39 g of silver, 13.04 to 13.74 (derived). The middle is a choice between two reports, 5% apart.
+- **Fineness:** M. Ponting and K. Butcher, _Analysis of Roman Silver coins, Augustus to the reform of Trajan_ (Archaeology Data Service, 2015, doi:10.5284/1035238), the Provincial spreadsheet, which the user downloaded on 2026-12-20. Eight dated coins of
+  12 BCE – 52 CE have 95.5 to 96.9% silver, mean 96.0% (derived; [data/tyre-coins.csv](data/tyre-coins.csv)). A ninth, at 98.8%, has no date or denomination and is left out.
+- **Why it is preferred:** the metal was drilled from inside the coin, so it does not have the surface error of older X-ray tests. The archive's introduction says those gave figures "far too high" for alloyed coins.
+- **Set aside:** J. J. Ajdler, "Talmudic Metrology IV" (the author's copy), p. 8: "about 92 %". Wikipedia's 94–97% agrees with the measurements, as does 97% (94% in 44–15 BCE) from surface tests of 833 coins by M. Notis and A. Shugar, reported on a guide's website.
+- **Weight:** Ajdler, p. 8: "an average weight of 14.17 gr.", "with a constant weight, quality and fineness during a period of 191 years". Five of the measured coins have weights, mean 13.60 g.
+- **Value:** 14.17 × 0.960 = 13.60 g of silver (derived), 13.06 to 13.73. C, not B: the weight rests on one account, and no coin before 12 BCE was measured.
 - **Where the last ones were struck** (Tyre or Jerusalem) is disputed and does not change the value.
 - **Picture:** _TyrianHalfShekel102-101-BNF-Gallica.jpg_, CC0: the half, of the same design. The _Sicle, Tyr_ from the same library is a Persian-period coin, not this one.
-- **The York archive** (Archaeology Data Service): the user saved its introduction on 2026-12-20. It has no figure for Tyre; the measurements are on its Downloads page, not seen. It warns that older surface X-ray tests read "far too high" where coins were
-  alloyed with copper, which is a reason not to take 97% as it stands.
 
 ## 6. Visigothic tremissis
 
@@ -81,7 +81,7 @@ Locatelli, p. 33: the "Almohad dinars, also known as masmudini or massamutini in
 
 ## Searches that failed or were refused
 
-- The Archaeology Data Service (Ponting and Butcher's data, doi:10.5284/1035238) and Taylor & Francis show a browser check. Neither was got round. The first should settle Tyre.
+- The Archaeology Data Service and Taylor & Francis show a browser check. Neither was got round; the user downloaded the first's files by hand.
 - Gale, Gentner and Wagner (1980) on Aegina's silver is print only. A copy of Kurt's 2020 book on a file-sharing site was not opened.
 - Commons answered few searches, so more pictures may exist.
 
