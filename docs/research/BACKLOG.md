@@ -3400,6 +3400,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-EGD, X-EGR, X-XSE, X-XPA, X-XSN and the other ancient coins: Unicode has the papyri's drachma sign 𐅻 (U+1017B) and
     the obol's 𐅼, as X-XAR uses. Whether the Unicode chart is enough, or a photograph of a papyrus is needed, is for the user.
 
+  A twenty-second pass, 2026-12-20: X-KRJ `兩`, from a judgment in the Korean government gazette of 1896, read on the image of
+  Asea Munhwasa's facsimile (`aseamunhwasa_kwanbo_v_1_1910` to `_v_22_`; the archive dates them all 1910, but they run from
+  1894). Vol. 8 has "千三百五十五兩" (1899, image 40).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

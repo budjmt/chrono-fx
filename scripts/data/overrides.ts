@@ -12650,6 +12650,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-KRJ': {
+		symbol: '兩',
+		cite: read(
+			'官報 (Kwanbo), the Korean government gazette, a court judgment of 建陽元年 (1896); in Asea Munhwasa’s photographic facsimile, vol. 5, image 24',
+			'https://archive.org/details/aseamunhwasa_kwanbo_v_5_1910/page/n24',
+			'僧錢八千五百兩을計索'
+		),
+		note: 'The character itself, after the amount.'
+	},
+	// R-057
 	'X-ETM': {
 		symbol: 'ብር',
 		cite: read(

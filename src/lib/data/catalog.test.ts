@@ -402,6 +402,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 	it('quote a document of the time', () => {
 		const signs = {
 			'X-AHK': 'K',
+			'X-KRJ': '兩',
 			'X-ETM': 'ብር',
 			'X-VNQ': 'q.',
 			'X-OTK': 'غروش',
