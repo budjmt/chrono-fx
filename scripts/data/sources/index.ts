@@ -4787,7 +4787,7 @@ export const SOURCES: Record<string, Source> = {
 	'lse-late-medieval': {
 		id: 'lse-late-medieval',
 		name: 'Boerner and Volckart (LSE), Late medieval financial markets: the marks of Lübeck and Prussia',
-		url: 'https://www.lse.ac.uk/Economic-History/Assets/Documents/Late-Medieval/markofluebeck.xls',
+		url: 'https://www.lse.ac.uk/Economic-History/Research3/Late-Medieval-Financial-Markets/Late-Medieval-Financial-Market.aspx',
 		license: 'None stated; figures cited as facts',
 		ref: {
 			type: 'dataset',
@@ -4795,7 +4795,7 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Late medieval financial markets',
 			detail: 'data sheets “The Mark of Luebeck” and “The Mark of Prussia”',
 			container: 'London School of Economics',
-			url: 'https://www.lse.ac.uk/Economic-History/Assets/Documents/Late-Medieval/markofluebeck.xls',
+			url: 'https://www.lse.ac.uk/Economic-History/Research3/Late-Medieval-Financial-Markets/Late-Medieval-Financial-Market.aspx',
 			retrieved: '2026-12-19'
 		}
 	},

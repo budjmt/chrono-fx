@@ -3522,7 +3522,7 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		informational: true,
-		note: 'Prussia kept the name Reichsthaler for a lighter coin, with “only about two-thirds” of the silver: 16.704 g against 25.75 g (derived). Each converts by its own value, not through this link.'
+		note: 'Prussia kept the name Reichsthaler for a lighter coin, with about two-thirds of the silver: 16.704 g against 25.75 g (derived). Each converts by its own value, not through this link.'
 	}),
 	link('X-DEL', 'X-DEG', '1875', 2.5 / 3, 'D', {
 		...OFFICIALS('X-DEL → X-DEG', book('shaw-1895', 385, 'marks Hamburger courant')),
