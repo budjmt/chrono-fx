@@ -12650,6 +12650,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-OTK': {
+		symbol: 'غروش',
+		cite: read(
+			'تقویم وقایع (Takvim-i Vekayi), the Ottoman official gazette, no. 1 (Istanbul, 1247 AH, 1831), introduction, the yearly subscription; image 0',
+			'https://archive.org/details/Takvim-i-Vekayi48-56/01-1247/page/n0',
+			'ییلده بردفعه یوز یکرمی غروش'
+		),
+		note: 'The word itself, “guruş”: no shorter sign was found.'
+	},
+	// R-057
 	'X-KRW': {
 		symbol: '圓',
 		cite: read(

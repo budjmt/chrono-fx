@@ -159,7 +159,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-NLL    | Lion dollar (leeuwendaalder)              | C (6)  | A (9)  |                                               | a symbol                                                          |
 | X-NPM    | Nepalese mohar                            | C (6)  | A (9)  |                                               | a symbol                                                          |
 | X-OTA    | Ottoman akçe                              | C (5)  | A (9)  |                                               | a symbol                                                          |
-| X-OTK    | Ottoman kuruş (1688–1844)                 | B (7)  | A (9)  |                                               | a symbol                                                          |
 | X-PEC    | Prince Edward Island pound                | B (8)  | A (9)  |                                               | 600+ characters of text                                           |
 | X-PEP    | Peruvian peso                             | C (6)  | A (9)  |                                               | 600+ characters of text                                           |
 | X-PLD    | Danzig gulden                             | B (8)  | A (9)  |                                               | 600+ characters of text                                           |
@@ -507,6 +506,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-NYC    | New York pound                            | A (10) | A (10) |                                               |                                                                   |
 | X-NZP    | New Zealand pound                         | A (9)  | A (10) |                                               |                                                                   |
 | X-OMS    | Saidi rial                                | C (5)  | A (10) | History                                       |                                                                   |
+| X-OTK    | Ottoman kuruş (1688–1844)                 | B (8)  | A (10) |                                               |                                                                   |
 | X-OTL    | Ottoman lira                              | A (10) | A (10) |                                               |                                                                   |
 | X-PAC    | Pennsylvania pound                        | A (9)  | A (10) |                                               |                                                                   |
 | X-PAP    | Palestine pound                           | A (10) | A (10) |                                               |                                                                   |

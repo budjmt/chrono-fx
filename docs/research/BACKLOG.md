@@ -3384,6 +3384,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-PEB: _El Perú Ilustrado_ (Lima, 1887) prints its prices as bare figures ("3 50").
   - X-ETM: Heruy's book on Japan (Addis Ababa, 1931, `haile-selassie-visit-to-japan`) has no amounts in ብር.
 
+  A nineteenth pass, 2026-12-20: X-OTK, the word `غروش`, from the first issue of the _Takvim-i Vekayi_ (1831), read on the
+  image. The gazette's issues of 1247 to 1256 AH are in `Takvim-i-Vekayi48-56` on the Internet Archive, one file per issue.
+  - X-GRP: no Greek printing of 1828–1832 on the Internet Archive but the classics. The University of Crete's Anemi library
+    and the National Library's newspapers didn't answer.
+  - MDC: legis.md, Moldova's register of laws, has a bot check.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
