@@ -188,7 +188,13 @@ import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { CN_RETAIL, CN_RETAIL_NOTE } from './sources/china-inflation.js';
 import { checkPriceYears, suspectPriceYears } from './price-check.js';
-import { CPI_RATES, CPI_TAILS, ZW_MONTHS } from './sources/stale-cpi.js';
+import {
+	CLIO_REPLACED,
+	CPI_RATES,
+	CPI_TAILS,
+	ZW_MONTHS,
+	type ClioReplaced
+} from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
@@ -299,6 +305,9 @@ const SHORT: Record<string, string> = {
 	'cso-lc': 'the Central Statistical Office of Saint Lucia',
 	'bceao-prix-2019': 'the BCEAO',
 	'un-syb-53': 'the UN Statistical Yearbook, 53rd issue',
+	'un-syb-1955': 'the UN Statistical Yearbook 1955',
+	'un-syb-1962': 'the UN Statistical Yearbook 1962',
+	'un-syb-1970': 'the UN Statistical Yearbook 1970',
 	'bsl-2023': 'the Bank of Sierra Leone',
 	'bcn-50-anios': 'the Banco Central de Nicaragua',
 	'wb-uga-1995': 'Ugandan statistics department',
@@ -1076,6 +1085,24 @@ function extendWithRates(
 	}
 }
 
+/** Clio Infra's rates with the printed indices' in their place; years an index skips take an even share (`blank`). */
+function withPrinted(clio: Map<number, number> | undefined, runs: ClioReplaced[]) {
+	const rates = new Map(clio);
+	const blank = new Set<number>();
+	for (const { index } of runs) {
+		const years = Object.keys(index).map(Number);
+		for (let i = 1; i < years.length; i++) {
+			const [a, b] = [years[i - 1]!, years[i]!];
+			const rate = 100 * ((index[b]! / index[a]!) ** (1 / (b - a)) - 1);
+			for (let y = a + 1; y <= b; y++) {
+				rates.set(y, rate);
+				if (y < b) blank.add(y);
+			}
+		}
+	}
+	return { rates, blank };
+}
+
 const byArea = (obs: Obs[]) => {
 	const m = new Map<string, Map<number, number>>();
 	for (const o of obs) {
@@ -1585,7 +1612,7 @@ function joinRuns(e: EconomyId, base: Points) {
 	if (!a || !b || !first) throw new Error(`CPI ${e}: nothing to join at ${join.at}`);
 	const scale = b / join.ratio / a;
 	for (const [y, p] of base) if (y < join.at) base.set(y, { ...p, value: p.value * scale });
-	downgrade(first, 'D', join.note);
+	downgrade(first, join.tier ?? 'D', join.note);
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
@@ -1601,6 +1628,18 @@ const portugueseAfrica = (_y: Year, e: EconomyId): Omit<PricePlace, 'from' | 'to
 		GW: 'Bissau',
 		MZ: 'Lourenço Marques (now Maputo)',
 		ST: 'the city of São Tomé'
+	}[e as string];
+	return place ? { place, kind: 'city', measure: 'basket' } : undefined;
+};
+/** The cities of the UN indices in CLIO_REPLACED; Iran's covers seven towns. */
+const unCapital = (_y: Year, e: EconomyId): Omit<PricePlace, 'from' | 'to'> | undefined => {
+	const place = {
+		GH: 'Accra',
+		HN: 'Tegucigalpa',
+		HT: 'Port-au-Prince',
+		NG: 'Lagos',
+		UY: 'Montevideo',
+		VE: 'Caracas'
 	}[e as string];
 	return place ? { place, kind: 'city', measure: 'basket' } : undefined;
 };
@@ -1637,6 +1676,10 @@ const PLACE_OF: Record<
 	'un-syb-1968': portugueseAfrica,
 	'un-syb-1974': portugueseAfrica,
 	'un-syb-1979': portugueseAfrica,
+	// R-135.
+	'un-syb-1955': unCapital,
+	'un-syb-1962': unCapital,
+	'un-syb-1970': unCapital,
 	// R-124.
 	'asi-cost-of-living': (y) => ({
 		place: y < 1926 ? 'Hanoi' : 'Saigon',
@@ -2368,7 +2411,9 @@ async function main() {
 					tier: 'C',
 					note: 'No consumer price index was found. These are the prices of everything the economy produces (the GDP deflator), which can move differently from what households pay.'
 				});
-		const clio = clioC.get(e);
+		const printed = CLIO_REPLACED[e] ?? [];
+		const { rates: withUN, blank } = withPrinted(clioC.get(e), printed);
+		const clio = clioC.get(e) && withUN;
 		if (clio && base.size) {
 			// Clio's export leaves zero-inflation years blank (checked against BIS: the blanks fall on
 			// years of 0.00%), so gaps of up to two years are filled with 0%. Everything that depends
@@ -2415,6 +2460,19 @@ async function main() {
 				(y) => (assumedFor(y).length || y < 1900 ? 'C' : 'B'),
 				(y) => (y < lo ? loNote : hiNote)
 			);
+			for (const { source, index, note } of printed) {
+				const years = Object.keys(index).map(Number);
+				for (const y of years.slice(1)) {
+					const p = base.get(y)!;
+					if (p.source === 'clio-cpi') base.set(y, { ...p, source, note });
+					// The year itself is another source's; only the step to it is the yearbook's.
+					else {
+						const before = base.get(y - 1)!;
+						base.set(y - 1, { ...before, note: [note, before.note].filter(Boolean).join(' ') });
+					}
+				}
+			}
+			for (const y of blank) base.delete(y);
 		}
 		// A run before the main series, kept apart by a break (CPI_BREAKS) or chained to it: the
 		// yearbook's values, extended with Clio Infra's rates within the years `separate` allows.
@@ -2670,8 +2728,8 @@ async function main() {
 		}
 		repairCpi(e, base);
 		doubtCpi(e, base);
-		// Poland's earlier run is added further down, and joined there.
-		if (e !== 'PL') joinRuns(e, base);
+		// The earlier runs of Poland and Mauritius are added further down, and joined there.
+		if (e !== 'PL' && e !== 'MU') joinRuns(e, base);
 		const splits = splitCpi(e, base);
 		// Italy 1895–1901, blank in Clio Infra: Istat's index, scaled to Clio's 1902 (R-020).
 		if (e === 'IT') {
@@ -2762,6 +2820,7 @@ async function main() {
 			});
 			joinRuns(e, base);
 		}
+		if (e === 'MU') joinRuns(e, base);
 		if (splits.length)
 			curatedBreaks.set(
 				e,

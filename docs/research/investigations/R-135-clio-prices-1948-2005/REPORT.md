@@ -1,7 +1,7 @@
 # R-135: Clio Infra's prices from 1948 against the UN's yearbooks
 
 **Claude Code, 2026-12-19.** The app extends many economies' prices back with Clio Infra's yearly inflation rates. [R-102](../R-102-clio-prices-audit/REPORT.md) checked them to the mid-1940s.
-Nicaragua's fault ([R-115](../R-115-yearly-prices/2026-12-19-smaller-differences.md)) lay after that. This compares the later years. **Nothing is changed yet: the corrections below wait for the user's decision.**
+Nicaragua's fault ([R-115](../R-115-yearly-prices/2026-12-19-smaller-differences.md)) lay after that. This compares the later years. **The corrections below were made on 2026-12-20, by the user's decision.**
 
 ## Sources
 
@@ -51,7 +51,10 @@ Syria and Thailand. Two differ in single years and then meet again: Paraguay (19
 
 **Not compared:** Cuba and Romania (no usable row), Brazil 1970–79, and Uganda 1981–88 (see R-115).
 
-## Proposal
+## Proposal (accepted and applied 2026-12-20)
 
 Replace the years in the table with the UN's rates, tier B (D where prices more than doubled), through `CPI_RATES` in `scripts/data/sources/stale-cpi.ts`. Leave Haiti's 1949 and 1950 blank. Join Mauritius at 1957 and 1960.
 Amounts before the first corrected year move by the last column.
+
+**As applied.** The printed indices are in `CLIO_REPLACED` (`scripts/data/sources/stale-cpi.ts`), a new table, because `CPI_RATES` works only on years the World Bank covers. Venezuela's years stay at C, like the rates
+around them, which rest on an assumed 0% in 1967. Mauritius is joined at C through `CPI_JOINS`. The IMF's monthly index for Bolivia, which starts in 1957, confirms the correction: its 1957 average now matches the yearly index.

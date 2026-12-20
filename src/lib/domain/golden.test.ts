@@ -6185,6 +6185,38 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		for (let y = 1986; y <= 1989; y++) expect(tierAt(history.cpi.SD!, y)).toBe('C');
 	});
 
+	it('takes the UN yearbooks’ prices where Clio Infra’s are wrong, 1946–1964 (R-135)', () => {
+		const value = (e: string, y: number) => history.cpi[e]!.values[y - history.cpi[e]!.start];
+		const ratio = (e: string, a: number, b: number) => value(e, b)! / value(e, a)!;
+		for (const [e, a, b, r] of [
+			['BO', 1959, 1960, 134 / 120], // was 2.98
+			['HT', 1948, 1951, 101 / 99], // was 0.69
+			['HT', 1948, 1953, 100 / 99], // was 0.48
+			['UY', 1950, 1953, 100 / 72], // was 1.25
+			['UY', 1953, 1959, 140 / 57], // was 1.87
+			['UY', 1958, 1959, 1.4], // was 1.17
+			['NG', 1957, 1959, 1.04], // was 0.95
+			['HN', 1950, 1953, 100 / 91], // was 1.13
+			['HN', 1953, 1959, 101 / 90], // was 1.18
+			['IR', 1952, 1953, 100 / 94], // was 1.21
+			['IR', 1953, 1954, 85 / 72], // was 1.03
+			['GH', 1961, 1962, 96 / 88], // was 0.99
+			['GH', 1962, 1963, 100 / 96], // was 1.17
+			['VE', 1945, 1951, 100 / 68], // was 1.34
+			['VE', 1963, 1964, 1.02], // was 1.10
+			['MU', 1957, 1960, 101 / 99] // was not joined
+		] as const)
+			expect(ratio(e, a, b) / r, `${e} ${a}–${b}`).toBeCloseTo(1, 3);
+		for (const y of [1949, 1950]) expect(value('HT', y)).toBeNull();
+		expect(tierAt(history.cpi.HT!, 1952)).toBe('B');
+		expect(tierAt(history.cpi.BO!, 1960)).toBe('A');
+		expect(tierAt(history.cpi.MU!, 1960)).toBe('C');
+		// Years outside the runs keep Clio Infra's growth.
+		expect(ratio('HT', 1953, 1954)).toBeCloseTo(1.045, 2);
+		expect(ratio('UY', 1948, 1949)).toBeCloseTo(1.045, 2);
+		expect(ratio('VE', 1951, 1952)).toBeCloseTo(0.989, 2);
+	});
+
 	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {
 		const rate = (e: string, y: number) => {
 			const c = history.cpi[e]!;

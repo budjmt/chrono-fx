@@ -179,6 +179,48 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB53.pdf'
 		}
 	},
+	'un-syb-1955': {
+		id: 'un-syb-1955',
+		name: 'United Nations, Statistical Yearbook 1955, table 155',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1955',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook 1955',
+			detail: '7th issue, table 155, pp. 444–452',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/united-nations-statistical-yearbook_1955'
+		}
+	},
+	'un-syb-1962': {
+		id: 'un-syb-1962',
+		name: 'United Nations, Statistical Yearbook 1962, table 161',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB14.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook 1962',
+			detail: '14th issue, table 161, pp. 480–486',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB14.pdf'
+		}
+	},
+	'un-syb-1970': {
+		id: 'un-syb-1970',
+		name: 'United Nations, Statistical Yearbook 1970, table 177',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB22.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook 1970',
+			detail: '22nd issue, table 177, pp. 565–571',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB22.pdf'
+		}
+	},
 	'bcn-50-anios': {
 		id: 'bcn-50-anios',
 		name: 'Banco Central de Nicaragua, 50 años de Estadísticas Macroeconómicas 1960–2009, table II-3, p. 42',

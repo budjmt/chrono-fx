@@ -1986,6 +1986,24 @@ export const CONTEXT: Record<
 		context:
 			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong.'
 	},
+	'un-syb-1955': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Port-au-Prince 1951–1953, Caracas 1946–1951, Montevideo and Tegucigalpa 1951–1953, and seven towns of Iran in 1953. Used instead of Clio Infra’s rates, which are wrong in those years. Printed as whole numbers, so a year’s change can be a point out.'
+	},
+	'un-syb-1962': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Montevideo and Tegucigalpa 1954–1959, Lagos 1958–1959, and Iran in 1954, used instead of Clio Infra’s rates. The same table joins Bolivia’s earlier prices to 1960, and Mauritius’s prices of 1957 and 1960. Printed as whole numbers, so a year’s change can be a point out.'
+	},
+	'un-syb-1970': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Accra in 1962 and 1963, and in Caracas in 1964, used instead of Clio Infra’s rates, which have a rise in the wrong year or too large. Printed as whole numbers, so a year’s change can be a point out.'
+	},
 	'bcn-50-anios': {
 		group: 'prices',
 		tier: 'A',

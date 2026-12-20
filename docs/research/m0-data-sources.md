@@ -2743,6 +2743,10 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
   Mahi's and Kipunadha's (derived). Bracey dates the first gold to 113–127; the start in 95 is kept, since the dates are disputed.
 - **Rejected:** the percentages in Maity (1970). Each is the coin's density divided by gold's, which overstates the gold in a debased coin.
 - **Not read:** Encyclopædia Iranica on Arsacid coins and the University of Murcia on Navarre's (HTTP 403).
+- **Clio Infra's prices, 1946–1964 (R-135, 2026-12-20, the user's decision).** The UN yearbooks' printed indices replace Clio Infra's rates for Bolivia 1960, Haiti 1949–53 (1949 and 1950 blank), Uruguay 1951–59, Nigeria 1958–59,
+  Honduras 1951–59, Iran 1953–54, Ghana 1962–63 and Venezuela 1946–51 and 1964 (`CLIO_REPLACED` in `sources/stale-cpi.ts`). Tier B; Venezuela's stay C with the rates around them. Earlier prices move with them: Bolivia's
+  2.67 times up, Haiti's of 1948 to 0.47 and Uruguay's to 0.69. Mauritius's prices of 1946–57 are joined to those from 1960 (`CPI_JOINS`, C). Sources: `un-syb-1955`, `un-syb-1962` (14th issue) and `un-syb-1970` (22nd).
+- **A check on Bolivia:** the IMF's monthly index runs from 1957, and its average for that year now matches the yearly index, which it missed by 2.7 times before. The app now uses those months.
 
 ## Gaps to plan around (M2)
 

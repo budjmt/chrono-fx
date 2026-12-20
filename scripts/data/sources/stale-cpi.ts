@@ -457,6 +457,93 @@ export const ZW_MONTHS = {
 	last: [13672.91, 13819.67],
 	note: 'From February 2022, the statistics office’s index of prices in Zimbabwe dollars, worked out from its monthly rates. The IMF’s months change then to an index that mixes in US-dollar prices.'
 };
+/**
+ * Years in which Clio Infra's yearly inflation is wrong and a UN yearbook's printed index takes its place (R-135, the user's
+ * decision of 2026-12-20). Each run holds the index as printed: the rates are worked out from it, and years it skips stay blank.
+ */
+export interface ClioReplaced {
+	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970';
+	index: Record<number, number>;
+	note: string;
+}
+export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
+	BO: [
+		{
+			source: 'un-syb-1962',
+			index: { 1959: 120, 1960: 134 },
+			note: 'Joined to the World Bank’s index for 1960 by the UN’s index for La Paz, up 12% that year. Clio Infra’s rate has prices almost tripling.'
+		}
+	],
+	HT: [
+		{
+			source: 'un-syb-1955',
+			index: { 1948: 99, 1951: 101, 1952: 108, 1953: 100 },
+			note: 'From the UN’s index for Port-au-Prince, which is blank for 1949 and 1950; its 1951 covers part of the year. Clio Infra has prices halving between 1948 and 1953.'
+		}
+	],
+	UY: [
+		{
+			source: 'un-syb-1955',
+			index: { 1950: 72, 1951: 82, 1952: 94, 1953: 100 },
+			note: 'From the UN’s index for Montevideo. Clio Infra’s rates for 1951–59 miss much of the rise.'
+		},
+		{
+			source: 'un-syb-1962',
+			index: { 1953: 57, 1954: 64, 1955: 69, 1956: 74, 1957: 85, 1958: 100, 1959: 140 },
+			note: 'From the UN’s index for Montevideo. Clio Infra’s rates for 1951–59 miss much of the rise.'
+		}
+	],
+	NG: [
+		{
+			source: 'un-syb-1962',
+			index: { 1957: 100, 1958: 100, 1959: 104 },
+			note: 'From the UN’s index for Lagos. Clio Infra has prices falling 7% in 1958.'
+		}
+	],
+	HN: [
+		{
+			source: 'un-syb-1955',
+			index: { 1950: 91, 1951: 100, 1952: 98, 1953: 100 },
+			note: 'From the UN’s index for Tegucigalpa. Clio Infra’s rates for 1951–59 differ from it in most years.'
+		},
+		{
+			source: 'un-syb-1962',
+			index: { 1953: 90, 1954: 95, 1955: 103, 1956: 99, 1957: 97, 1958: 100, 1959: 101 },
+			note: 'From the UN’s index for Tegucigalpa. Clio Infra’s rates for 1951–59 differ from it in most years.'
+		}
+	],
+	IR: [
+		{
+			source: 'un-syb-1955',
+			index: { 1952: 94, 1953: 100 },
+			note: 'From the UN’s index for seven towns. Clio Infra has the large rise in 1953, not 1954.'
+		},
+		{
+			source: 'un-syb-1962',
+			index: { 1953: 72, 1954: 85 },
+			note: 'From the UN’s index. Clio Infra has the large rise in 1953, not 1954.'
+		}
+	],
+	GH: [
+		{
+			source: 'un-syb-1970',
+			index: { 1961: 88, 1962: 96, 1963: 100 },
+			note: 'From the UN’s index for Accra. Clio Infra has the large rise in 1963, not 1962.'
+		}
+	],
+	VE: [
+		{
+			source: 'un-syb-1955',
+			index: { 1945: 68, 1946: 71, 1947: 78, 1948: 85, 1949: 92, 1950: 93, 1951: 100 },
+			note: 'From the UN’s index for Caracas. Clio Infra has prices rising faster to 1948, then falling.'
+		},
+		{
+			source: 'un-syb-1970',
+			index: { 1963: 100, 1964: 102 },
+			note: 'From the UN’s index for Caracas. Clio Infra has a rise of 10.5%.'
+		}
+	]
+};
 export const CPI_RATES_CITES = [
 	{
 		label: 'CPI ZA 2004–2008 (Statistics South Africa)',
@@ -639,5 +726,46 @@ export const CPI_RATES_CITES = [
 			'1992 223.6 248.4 226.2 294.7 221.1 272.5 300.1 241.6 54.7',
 			'1993 214.8 285.3 238.2 338.9 233.5 288.4 375.2 254.1 5.2'
 		])
-	}
+	},
+	// R-135. Read in the page images; the text layers split the rows or columns, so these are pieces of them.
+	{
+		label: 'CPI HT 1948–1953, HN 1950–1953 (UN)',
+		cite: book('un-syb-1955', 446, ['96 67 83 99 83 72 71', '91 79 79 93', '101 94 97 108 98 99'])
+	},
+	{
+		label: 'CPI UY 1950–1953, VE 1945–1951 (UN)',
+		cite: book('un-syb-1955', 448, [
+			'4 33 55 68',
+			'36 61 71',
+			'46 70 78 104 88',
+			'60 71 85 96 91',
+			'69 75 92',
+			'78 72 93 110 95',
+			'86 82 100 108 99',
+			'92 94 101 103 98'
+		])
+	},
+	{ label: 'CPI IR 1952–1953 (UN)', cite: book('un-syb-1955', 449, '94 115 78 94 69 74') },
+	{
+		label: 'CPI BO 1959–1960 (UN)',
+		cite: book('un-syb-14', 480, '16 45 197 100 120 134 144')
+	},
+	{
+		label: 'CPI IR 1953–1954, HN 1953–1959 (UN)',
+		cite: book('un-syb-14', 482, ['39 72 83 92 90', '41 85 95 90 88', '103 99 97 100'])
+	},
+	{
+		label: 'CPI MU 1957–1960 (UN)',
+		cite: book('un-syb-14', 483, ['101 100 99 100 102 100 99 100', '99 101 100 99 99 98'])
+	},
+	{
+		label: 'CPI NG 1957–1959 (UN)',
+		cite: book('un-syb-14', 484, ['91 98 100 100 93 100 102 100', '104 111'])
+	},
+	{
+		label: 'CPI UY 1953–1959 (UN)',
+		cite: book('un-syb-14', 486, ['41 57 37 51', '64 69 74 85 100', '140 194 237'])
+	},
+	{ label: 'CPI GH 1961–1963 (UN)', cite: book('un-syb-22', 566, '82 88 96') },
+	{ label: 'CPI VE 1963–1964 (UN)', cite: book('un-syb-22', 570, '102 104 106 106 107 110') }
 ];

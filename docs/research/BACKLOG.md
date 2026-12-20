@@ -173,7 +173,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | done       | Claude Code | R-131                                        |
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
-| [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
+| [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | done       | Claude Code | R-102, R-115                                 |
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | done       | Claude Code | R-129                                        |
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
 | [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | done       | Claude Code | R-130                                        |
@@ -5269,7 +5269,7 @@ P1 · Suited to: Claude Code · Origin: [R-115](#r-115) (2026-12-19), where Nica
 - **Acceptance:** S1–S5; the economies compared, the disagreements, and a proposal for each.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
 
-**Researched 2026-12-19 by Claude Code; blocked on the user's decision** ([report](investigations/R-135-clio-prices-1948-2005/REPORT.md)). Most of about 45 economies agree. Wrong: Bolivia 1960 (prices before it 2.7 times too low),
+**Done 2026-12-20 by Claude Code** (commits `R-135: …`; the user chose to apply all the corrections; [report](investigations/R-135-clio-prices-1948-2005/REPORT.md)). Most of about 45 economies agree. Wrong: Bolivia 1960 (prices before it 2.7 times too low),
 Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuela 1946–51 and 1964, Nigeria 1958–59 and Ghana 1962–63. Mauritius 1946–57 can be joined to its later prices.
 
 <a id="r-136"></a>
