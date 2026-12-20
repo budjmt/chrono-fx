@@ -6396,6 +6396,12 @@ export const eyma1802 = (page: number, quote: string | string[]): Citation =>
 		archive('DLOC-DIG-NWIG-00025'),
 		quote
 	);
+export const fabius1917 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Fabius, G. J., Muntwezen, in Benjamins, H. D. & Snelleman, J. F. (eds) (1914–1917). Encyclopaedie van Nederlandsch West-Indië, p. ${page}`,
+		'https://www.dbnl.org/tekst/benj004ency01_01/benj004ency01_01_0016.php',
+		quote
+	);
 export const surinaamscheAlmanak1827 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Surinaamsche Almanak voor het Jaar 1827 (1826). Paramaribo, p. ${page}`,

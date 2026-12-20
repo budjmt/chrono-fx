@@ -30,6 +30,7 @@ import {
 	wolbers1861,
 	stipriaan1993,
 	eyma1802,
+	fabius1917,
 	agote1887,
 	lewellin1833,
 	macgregor1833,
@@ -1427,6 +1428,15 @@ export const FX_PEGS: Peg[] = [
 			382,
 			'De wisselkoers was aanstonds f 12— met 5 pc Agio en in Amsterdam circa f 10—10 zodat de Eygenaaren meer dan f 2— p. r £ stg verloren'
 		)
+	},
+	{
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio: 24,
+		years: [1806, 1806],
+		tier: 'D',
+		note: 'Rough. 24 guilders of card money to the pound sterling. A later scholar gives the year 1806 to the customs officers’ figure, which comes from papers of early 1807.',
+		cite: fabius1917(486, 'In 1806 moest voor een pond sterling reeds ƒ24.- papier gegeven worden')
 	},
 	{
 		id: 'X-SRC',

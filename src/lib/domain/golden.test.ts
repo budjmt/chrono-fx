@@ -1673,6 +1673,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		tier('X-SRC', 1799, 'C');
 		near(of('X-SRC', 1811) / of('GBP', 1811), 48, 1e-4);
 		near(of('X-SRC', 1826) / of('NLG', 1826), 3.1, 1e-4);
+		near(of('X-SRC', 1806) / of('GBP', 1806), 24, 1e-4);
+		tier('X-SRC', 1806, 'D'); // the year is a later scholar's reading
 		near(of('X-SRC', 1807) / of('GBP', 1807), 24, 1e-4);
 		near(of('X-SRC', 1813) / of('GBP', 1813), 25, 1e-4);
 		near(of('X-SRC', 1824) / of('NLG', 1824), 3, 1e-4);
@@ -1683,7 +1685,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-SRC', 1821) / of('NLG', 1821), 2.5, 1e-4); // not Wolbers's 1.82
 		near(of('X-SRC', 1823) / of('NLG', 1823), 2.8, 1e-4);
 		tier('X-SRC', 1823, 'C'); // B to the Dutch guilder, whose own rate is C
-		for (const y of [1803, 1804, 1805, 1806, 1808, 1809, 1810, 1815]) none('X-SRC', y);
+		for (const y of [1803, 1804, 1805, 1808, 1809, 1810, 1815]) none('X-SRC', y);
 
 		// Texas: the notes' price in cents, then taken for taxes at par in the Union.
 		near(of('X-TXD', 1839), 1 / 0.375, 1e-4);
