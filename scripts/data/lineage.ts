@@ -4553,9 +4553,22 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Libyan pound'),
 		note: 'The pound replaced the lira at 480 lire and the franc used in the Fezzan at 980 francs, and was equal to £1'
 	}),
-	link('MOP', 'TPE', '1959', 1 / 5.6, 'B', {
-		...WIKI('Portuguese Timorese escudo'),
-		note: 'The escudo replaced the pataca in Timor “at a rate of 5.6 escudos = 1 pataca”'
+	link('MOP', 'TPE', '1960-01-02', 1 / 6.25, 'A', {
+		...OFFICIALS(
+			'MOP → TPE',
+			book(
+				'pt-dg-277-1957',
+				1278,
+				'e a actual pataca será feita à base do câmbio de 6$25 por pataca'
+			),
+			book(
+				'pt-dg-287-1959',
+				1943,
+				'com início em 2 de Janeiro próximo futuro, o novo regime monetário aprovado pelo Decreto n.º 41 428.'
+			)
+		),
+		informational: true,
+		note: 'The escudo replaced Timor’s pataca at 6.25 escudos. Macau’s pataca, which went on, was 5 escudos. Each converts by its own value, not through this link.'
 	}),
 	link('USD', 'LRD', '1943', 1, 'B', {
 		...WIKI('Liberian dollar'),
@@ -5889,8 +5902,8 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	NPR: { validFrom: 1932 },
 	// “The tögrög was introduced on December 9, 1925” (“Mongolian tögrög”); CLDR has 1915.
 	MNT: { validFrom: 1925 },
-	// “The escudo was the currency of Portuguese Timor between 1959 and 1976” (“Portuguese Timorese escudo”); CLDR has 2002.
-	TPE: { validTo: 1976 },
+	// From 2 January 1960 (Portaria 17 464); until 1976 (“Portuguese Timorese escudo”); CLDR has 2 January 1959 to 2002.
+	TPE: { validFrom: 1960, validTo: 1976 },
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
 	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.

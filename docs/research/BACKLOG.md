@@ -5124,8 +5124,9 @@ X-CLS, JOD, GNS, X-NYC, EGP, TRL, TRY, X-EGQ, BND, MGA, LSL, MTL, AFA, AFN, ETB,
 X-LKR, LBP, BYB, BYN, BYR, MOP, X-CNR, CSD, RSD, X-RSN, X-RSO, BBD, TOP, X-SCC, MMK.
 
 **Done 2026-12-19 by Claude Code** (commit `R-128: …`; [report](investigations/R-128-fuller-histories/REPORT.md)): each of the 57 has passages
-of its own in `scripts/data/sources/histories.ts`. Their text goes from 33,623 characters to 80,058; the shortest is the Timorese escudo's (912).
-Central banks, laws, the IMF and published histories are quoted where open; 23 rest on Wikipedia alone.
+of its own in `scripts/data/sources/histories.ts`. Their text goes from 33,623 characters to 86,653; the shortest is the Argentine Peso Ley (1970–1983)'s (993).
+Each has at least one source other than Wikipedia. Timor's escudo was corrected from Portugal's decrees: from 2 January 1960 at 6.25 to the pataca,
+not 1959 at 5.6.
 
 - **Question:** as R-118: why each was made, what it replaced, what happened to its value and how it ended.
 - **Scope:** as R-118, in `scripts/data/sources/histories.ts`, in the sources' own words. Central banks and laws

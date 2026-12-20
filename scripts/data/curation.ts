@@ -5370,9 +5370,13 @@ export const FX_PEGS: Peg[] = [
 		id: 'TPE',
 		to: 'PTE',
 		ratio: 1,
-		years: [1959, 1975],
+		years: [1960, 1975],
 		note: 'Derived from a fixed rate. One Timorese escudo was one Portuguese escudo.',
-		cite: wiki('Portuguese Timorese escudo', 'was equivalent to the Portuguese escudo.')
+		cite: book(
+			'pt-dg-277-1957',
+			1278,
+			'A unidade monetária da província de Timor é o escudo, trocável ao par pelo escudo da metrópole'
+		)
 	},
 	{
 		id: 'SCR',

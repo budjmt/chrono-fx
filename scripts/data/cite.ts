@@ -2728,6 +2728,28 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20060113080122id_/http://users.erols.com/kurrency/asia.htm',
 		html: true
 	},
+	// R-128: better sources for the currencies whose histories rested on Wikipedia alone.
+	'schuler-australia-2005': {
+		citation:
+			'Schuler, K. (2005). Tables of modern monetary history: Australia (3rd version, work in progress). Currency boards and dollarization',
+		url: 'https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/australia.htm',
+		text: 'https://web.archive.org/web/20060113080122id_/http://users.erols.com/kurrency/australia.htm',
+		html: true
+	},
+	'frus-1873-205': {
+		citation:
+			'Bassett to Fish, No. 160, Port-au-Prince, 6 November 1872. Papers Relating to the Foreign Relations of the United States, 1873, Part I, vol. I, document 205',
+		url: 'https://history.state.gov/historicaldocuments/frus1873p1v1/d205',
+		text: 'https://history.state.gov/historicaldocuments/frus1873p1v1/d205',
+		html: true
+	},
+	'frus-1873-208': {
+		citation:
+			'Bassett to Fish, No. 166, Port-au-Prince, 12 December 1872. Papers Relating to the Foreign Relations of the United States, 1873, Part I, vol. I, document 208',
+		url: 'https://history.state.gov/historicaldocuments/frus1873p1v1/d208',
+		text: 'https://history.state.gov/historicaldocuments/frus1873p1v1/d208',
+		html: true
+	},
 	// The debased coins of the Seven Years' War, and Prussian courant as their measure to 1820.
 	'dewiki-ephraimiten': {
 		citation: 'Wikipedia (Deutsch), „Ephraimiten“',
@@ -4591,6 +4613,55 @@ export const BOOKS = {
 		url: 'https://air.unimi.it/retrieve/handle/2434/59613/90643/Deas2008_11wp.pdf',
 		file: '.cache/books/mauri-ethiopia-2008.pdf',
 		offset: 1
+	},
+	// R-128: Timor's escudo, at 6$25 to the pataca from 2 January 1960.
+	'pt-dg-277-1957': {
+		citation:
+			'Portugal, Decreto n.º 41 428 (monetary reform of Timor), Diário do Governo, 1.ª série, n.º 277, 6 December 1957',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1957/12/27700.pdf',
+		file: '.cache/books/pt-dg-277-1957.pdf',
+		offset: -1276,
+		ocrPages: [1278],
+		ocrLang: 'ita',
+		// OCR drops accents and runs the two columns together; each checked against the page image.
+		fixes: [
+			[
+				'efectiva a substituigào da pa- de 1$ e $60 serào serrilhadas e terdo: de um lado, os\ntaca de Timor pelo escudo e, com o intuito de facilitar  djstintivos aprovados.para a Ordem do Império, com\na transigào para o novo sistema, manda cunhar moedas a legenda «Repiblica Portuguesa» e a era; do outro,\ndo valor aproximado à pataca actual (6$)',
+				'efectiva a substituição da pataca de Timor pelo escudo e, com o intuito de facilitar a transição para o novo sistema, manda cunhar moedas do valor aproximado à pataca actual (6$)'
+			],
+			[
+				'A unidade monetaria da provincia de\nMINISTÉERIO DO ULTRAMAR Timor é o escudo, troc&vel ao par pelo escudo da me-\n. . trépole',
+				'A unidade monetária da província de Timor é o escudo, trocável ao par pelo escudo da metrópole'
+			],
+			[
+				'e a actual pataca serà feita à base\n\nPresentemente circulam na provincia notas de 20, do càmbio de ',
+				'e a actual pataca será feita à base do câmbio de '
+			]
+		]
+	},
+	'pt-dg-287-1959': {
+		citation:
+			'Portugal, Portaria n.º 17 464 (the escudo in Timor), summary, Diário do Governo, 1.ª série, n.º 287, 15 December 1959',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1959/12/28700.pdf',
+		file: '.cache/books/pt-dg-287-1959.pdf',
+		offset: -1942,
+		ocrPages: [1943],
+		ocrLang: 'ita',
+		// OCR drops accents and runs the two columns together; each checked against the page image.
+		fixes: [
+			[
+				'Manda pòr em execuglio na provincia ultramar:na de Timor,\nd blicacà inad com inicio em 2 de Janeiro pròximo futuro, o novo regime\na competente ordem de publicagào, assinada e auten- monetàtio aprovado pelo Decreto n.° 41428.',
+				'Manda pôr em execução na província ultramarina de Timor, com início em 2 de Janeiro próximo futuro, o novo regime monetário aprovado pelo Decreto n.º 41 428.'
+			]
+		]
+	},
+	// Pages of the PDF.
+	'bccb-1961': {
+		citation:
+			'Board of Commissioners of Currency, British Caribbean Territories (Eastern Group), Report of the Executive Commissioner for 1961',
+		url: 'https://www.parliament.gov.gy/documents/documents-laid/20110-report_of_the_executive_commisioner_1961_.pdf',
+		file: '.cache/books/bccb-1961.pdf',
+		offset: 0
 	},
 	'pt-dg-122-1911': {
 		citation:

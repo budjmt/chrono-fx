@@ -1504,15 +1504,18 @@ const ASIA: OfficialEvent[] = [
 	),
 	on(
 		'TPE',
-		'1959',
+		'1960-01-02',
 		'peg',
-		'B',
+		'A',
 		[1, 'PTE'],
-		'Introduced at par with the Portuguese escudo.',
-		w(
-			'Portuguese Timorese escudo',
-			'It replaced the pataca at a rate of 5.6 escudos = 1 pataca and was equivalent to the Portuguese escudo.'
-		)
+		'Introduced at par with the Portuguese escudo, at 6.25 to the pataca.',
+		b(
+			'pt-dg-277-1957',
+			1278,
+			'A unidade monetária da província de Timor é o escudo, trocável ao par pelo escudo da metrópole',
+			'e a actual pataca será feita à base do câmbio de 6$25 por pataca'
+		),
+		b('pt-dg-287-1959', 1943, 'com início em 2 de Janeiro próximo futuro')
 	),
 	// The Netherlands Indies and Indonesia
 	on(

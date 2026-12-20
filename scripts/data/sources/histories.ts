@@ -9125,27 +9125,29 @@ export const HISTORIES: History[] = [
 	{
 		id: 'TPE',
 		excerpts: [
+			pt(
+				book('pt-dg-277-1957', 1278, [
+					'O presente diploma efectiva a substituição da pataca de Timor pelo escudo e, com o intuito de facilitar a transição para o novo sistema, manda cunhar moedas do valor aproximado à pataca actual (6$)',
+					'A unidade monetária da província de Timor é o escudo, trocável ao par pelo escudo da metrópole',
+					'e a actual pataca será feita à base do câmbio de 6$25 por pataca'
+				])
+			),
+			pt(
+				book('pt-dg-287-1959', 1943, [
+					'Manda pôr em execução na província ultramarina de Timor, com início em 2 de Janeiro próximo futuro, o novo regime monetário aprovado pelo Decreto n.º 41 428.'
+				])
+			),
 			en(
-				wiki(
-					'Portuguese Timorese pataca',
-					'When the pataca was reintroduced in 1945, it was pegged to the Portuguese escudo at a rate of 5.5 escudos = 1 pataca (changed to 5 escudos = 1 pataca in 1949)'
-				)
+				doc('schuler-australia-2005', [
+					"East Timor's currency was renamed the escudo as part of a Portuguese undertaking to establish a more uniform colonial monetary policy."
+				])
 			),
 			en(
 				wiki(
 					'Portuguese Timorese pataca',
-					'In 1958, the pataca was replaced by the escudo at the rate of 1 pataca = 5.60 escudos.'
+					'In 1975, Portuguese Timor was invaded by Indonesia, and Indonesian currency was introduced. When this territory was established as an independent state in 2002, the US dollar was made the official currency.'
 				)
-			),
-			{
-				...en(
-					wiki(
-						'Portuguese Timorese pataca',
-						'In 1975, Portuguese Timor was invaded by Indonesia, and Indonesian currency was introduced. When this territory was established as an independent state in 2002, the US dollar was made the official currency.'
-					)
-				),
-				follows: true
-			}
+			)
 		]
 	},
 	{
@@ -9163,12 +9165,24 @@ export const HISTORIES: History[] = [
 					"En 1855, il faut 12 gourdes papier pour un dollar (ou piastre d'argent), contre 3 dix ans plus tôt. En 1867, il en faut 30 et les émissions papier s'élèvent à 130 millions de gourdes. Au moment de la révolution en décembre 1869, le volume de papier atteint son pic, soit 450 millions."
 				])
 			),
-			en(wiki('Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.'))
+			en(wiki('Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.')),
+			en(
+				doc('frus-1873-205', [
+					'The revolutions that followed from 1843 necessitated the continual yearly emission of paper money, and caused it to steadily decline in value so as to be worth but twenty gourdes to the American silver dollar at the fall of Soulouque, in 1859; but thirty gourdes to the American silver dollar at the fall of Geffrard, in 1867',
+					'After the triumph of the revolution, in 1870, one of the first steps of the victorious government was to force the Salnave paper out of circulation, by exchanging it against the revolutionary paper at ten gourdes'
+				])
+			)
 		]
 	},
 	{
 		id: 'X-HTB',
 		excerpts: [
+			en(
+				doc('frus-1873-208', [
+					'even at the low rate of three hundred paper dollars to one dollar specie, which has been fixed by the government.',
+					'after a delay of four months from the 15th of December instant, the paper currency shall cease entirely to be a legal tender in this republic'
+				])
+			),
 			en(
 				wiki('Haitian gourde', [
 					'In 1870 the gourde was revalued at a rate of ten to one. Only banknotes were issued for this second gourde, with the government issuing notes of G 10 and G 25.',
@@ -9206,7 +9220,18 @@ export const HISTORIES: History[] = [
 					)
 				),
 				follows: true
-			}
+			},
+			en(
+				book('conant-1915', 320, [
+					'The Bank of Portugal has been from the beginning little more than a gigantic paper-money machine for meeting the necessities of the state.'
+				])
+			),
+			pt(
+				book('pt-dg-122-1911', 2185, [
+					'a unidade monetaria é o escudo de ouro',
+					'de 1$000 réis, ouro, por um escudo'
+				])
+			)
 		]
 	},
 	{
@@ -9231,6 +9256,17 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XWD',
 		excerpts: [
+			en(
+				book('bccb-1961', 3, [
+					'A Currency Conference was held in Barbados in May, 1946 under the Chairmanship of the Controller of Development and Welfare to consider whether it was desirable and practicable to establish a unified currency for the Eastern Group of British West Indian Territories and British Guiana.',
+					'Jamaica, Bermuda, the Bahamas and British Honduras had displayed no desire to join in any combined currency scheme for the British West Indies.'
+				])
+			),
+			en(
+				book('bccb-1961', 4, [
+					'Currency notes were issued by the Board for the first time on 15th August, 1951, and coins on 15th November, 1955.'
+				])
+			),
 			en(
 				wiki(
 					'British West Indies dollar',
@@ -9265,6 +9301,12 @@ export const HISTORIES: History[] = [
 					'East German mark',
 					'On 1 July 1990, under the currency union preparatory to German reunification, the Deutsche Mark replaced the Mark der DDR as sole legal tender.'
 				)
+			),
+			en(
+				book('bundesbank-metadata', 96, [
+					'1 August 1964: Introduction of the Mark of the German central bank; conversion rate: 1 Deutsche Mark of the German central bank = 1 Mark of the German central bank 1 January 1968: Introduction of the Mark of the German Democratic Republic',
+					'1 July 1990: Introduction of the Deutsche Mark; general conversion rate: 2 Mark of the German Democratic Republic = 1 Deutsche Mark'
+				])
 			)
 		]
 	},
@@ -9406,6 +9448,26 @@ export const HISTORIES: History[] = [
 					'Beginning in 1932, the value of the peso began to gradually decline, and by the 1940s, inflation began to increase rapidly',
 					'In the context of a policy of national economic sanitation and inflationary control undertaken by the government of Jorge Alessandri, between 1960 and 1975 the peso was replaced by the escudo (Eº). The conversion rate was 1000 pesos for 1 escudo.'
 				])
+			),
+			en(
+				book('conant-1915', 513, [
+					'The suspension of specie payments in Chile was decreed in 1865, but was brought to an end on August 31, 1866.'
+				])
+			),
+			en(
+				book('subercaseaux-1922', 118, [
+					'the law of July 31, 1898, re-established the regime of paper currency'
+				])
+			),
+			en(
+				book('conant-1915', 515, [
+					'The paper fever once in the blood, the monetary history of Chile for the next ten years was a record of constant new infusions of the drug as the effect of the earlier ones became deadened.'
+				])
+			),
+			en(
+				book('bundesbank-metadata', 51, [
+					'1 January 1960: Introduction of the Chilean escudo; conversion rate: 1,000 Chilean pesos = 1 Chilean escudo'
+				])
 			)
 		]
 	},
@@ -9534,6 +9596,12 @@ export const HISTORIES: History[] = [
 		id: 'X-EGQ',
 		excerpts: [
 			en(
+				book('pamuk-2000', 177, [
+					'Against the Austrian (Maria Theresa) thaler, a stable silver coin, the para lost more than 80 percent of its value between 1798 and 1834',
+					'Egypt adopted the bimetallic standard in 1834, ten years ahead of the Ottomans in Istanbul.'
+				])
+			),
+			en(
 				wiki(
 					'Egyptian pound',
 					'under Muhammad Ali, Egypt started to issue its own coinage, and in 1834, by which time Egypt was now nominally independent from Ottoman rule, a decree was issued, adopting an exclusively Egyptian monetary system whereby Egypt went into a silver and gold bimetallic standard based on the Maria Theresa thaler rated at 20 piastres.'
@@ -9552,6 +9620,11 @@ export const HISTORIES: History[] = [
 		id: 'TRL',
 		excerpts: [
 			en(
+				doc('schuler-asia-2005', [
+					'The Ottoman pound (lira) was renamed the Turkish lira when the Republic of Turkey was proclaimed.'
+				])
+			),
+			en(
 				wiki(
 					'Turkish lira',
 					'After periods of the lira pegged to sterling and the franc, a peg of TL 2.8 = US$1 was adopted in 1946 and maintained until 1960, when the currency was devalued to TL 9 = US$1. From 1970, a series of hard, then soft pegs to the dollar operated as the value of the Turkish lira began to fall.'
@@ -9568,6 +9641,11 @@ export const HISTORIES: History[] = [
 					'Turkish lira',
 					'On 28 January 2004, the Grand National Assembly of Turkey passed a law that allowed for redenomination by the removal of six zeros from the Turkish lira, and the creation of a new currency.'
 				)
+			),
+			en(
+				book('bundesbank-metadata', 249, [
+					'1 January 2005: Introduction of the New Turkish lira (TRY); conversion rate: 1,000,000 Turkish lira = 1 New Turkish lira'
+				])
 			)
 		]
 	},
@@ -9598,6 +9676,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'BND',
 		excerpts: [
+			en(
+				doc('schuler-asia-2005', [
+					'Brunei joined the currency board that issued the Malayan dollar.',
+					'Brunei uses the Singapore dollar as its anchor currency, and Brunei and Singapore have a currency interchangeability agreement. The Brunei dollar was a decimal currency from the start.'
+				])
+			),
 			en(
 				wiki(
 					'Brunei–Singapore Currency Interchangeability Agreement',
@@ -9669,6 +9753,11 @@ export const HISTORIES: History[] = [
 		id: 'MTL',
 		excerpts: [
 			en(
+				book('bundesbank-metadata', 158, [
+					'1 January 1983: Change of currency name from the Maltese pound (MTP) to the Maltese lira (MTL) 1 January 2008: Introduction of the euro; conversion rate: 0.429300 Maltese lira = 1 euro'
+				])
+			),
+			en(
 				wiki(
 					'Maltese lira',
 					'Although exclusively using British coins at that time, Malta did not decimalise with the UK in 1971. Instead, decimalisation occurred a year later, on the "pound and mil" system, dividing the pound into 1,000 mils and 100 cents. The Maltese name "lira" and the English name "pound" were used concurrently on banknotes until 1986, when "lira" became the official name of the currency in both languages.'
@@ -9692,6 +9781,12 @@ export const HISTORIES: History[] = [
 		id: 'AFA',
 		excerpts: [
 			en(
+				doc('schuler-asia-2005', [
+					'The decimalized Afghan afghani replaced the Kabuli rupee at 1 afghani = 1.10 Kabuli rupees. As time passed, the government debased the coinage.',
+					'The afghani has never had a sustained period of exchange rate stability since its introduction.'
+				])
+			),
+			en(
 				wiki('Afghan afghani', [
 					'The original afghani (ISO 4217 code: AFA) was introduced in 1923 during the era of King Amanullah Khan, replacing the Afghan rupee that was used since 1891.',
 					'The afghani initially contained 9 grams of silver.'
@@ -9714,6 +9809,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'AFN',
 		excerpts: [
+			en(
+				book('bundesbank-metadata', 2, [
+					'7 October 2002: Introduction of the new afghani (AFN); conversion rate: 1,000 afghani (old) = 1 afghani (new)'
+				])
+			),
 			en(
 				wiki(
 					'Afghan afghani',
@@ -9788,6 +9888,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'PTE',
 		excerpts: [
+			pt(
+				book('pt-dg-122-1911', 2185, [
+					'a unidade monetaria é o escudo de ouro',
+					'de 1$000 réis, ouro, por um escudo'
+				])
+			),
 			en(
 				wiki('Portuguese escudo', [
 					'The escudo (gold) was again introduced on 22 May 1911, after the 1910 Republican revolution, to replace the real at the rate of 1,000 réis to 1 escudo.',
@@ -9808,7 +9914,12 @@ export const HISTORIES: History[] = [
 					)
 				),
 				follows: true
-			}
+			},
+			en(
+				book('bundesbank-metadata', 197, [
+					'1 January 1999: Introduction of the euro (EUR); conversion rate: 200.482 escudos = 1 euro (initially only as book money, from 2002 onwards also in cash form)'
+				])
+			)
 		]
 	},
 	{
@@ -9856,6 +9967,16 @@ export const HISTORIES: History[] = [
 					'South African pound',
 					'The South African pound was replaced during decimalisation by the rand on 14 February 1961 at a rate of R 2 = £SA 1.'
 				)
+			),
+			en(
+				doc('schuler-africa-2005', [
+					'Gold redeemability of bank notes in effect apparently ceased at this point, which is also when it can be said that a separate South African pound came into existence. The name of the currency comes from the pound sterling.'
+				])
+			),
+			en(
+				doc('sarb-history', [
+					'South Africa abandoned the gold standard in 1932, choosing to link the value of the local currency to the pound sterling as the new monetary policy framework. South Africa introduced the rand on 14 February 1961'
+				])
 			)
 		]
 	},
@@ -9890,6 +10011,12 @@ export const HISTORIES: History[] = [
 					'dewiki-neuguinea-mark',
 					'1887 wurde in Deutsch-Neuguinea offiziell die Goldmark eingeführt. Nach längeren Verhandlungen wurde 1894 der Neuguinea-Kompagnie die Erlaubnis erteilt, eigene Münzen zu prägen. Diese Neuguineamünzen waren fortan neben den Reichsmünzen erlaubtes Zahlungsmittel mit gleichem Wert. Als am 1. April 1899 die Verwaltung der Kolonie auf Neuguinea vom Deutschen Reich übernommen wurde, beschloss man, keine weiteren Neuguineamünzen herzustellen. Am 15. April 1911 wurden diese Münzen schließlich außer Kurs gesetzt.'
 				)
+			),
+			en(
+				doc('schuler-australia-2005', [
+					'The Australian Treasury issued a special series of notes denominated in marks as a temporary measure after New Guinea was captured by British and Australian troops during First World War.',
+					'The Australian pound replaced the mark as the unit of account. However, German currency continued to be used.'
+				])
 			)
 		]
 	},
@@ -9921,6 +10048,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'LBP',
 		excerpts: [
+			en(
+				doc('schuler-asia-2005', [
+					'The Syrian pound became the Lebanese-Syrian pound to recognize Lebanon explicitly',
+					'Lebanon separated its note issue from that of Syria by making Lebanese-marked note issues of the Banque de Syrie et du Liban sole legal tender, so by this point the Lebanese and Syrian pounds were distinct currencies.'
+				])
+			),
 			en(
 				wiki(
 					'Lebanese pound',
@@ -9977,6 +10110,11 @@ export const HISTORIES: History[] = [
 		id: 'BYR',
 		excerpts: [
 			en(
+				book('bundesbank-metadata', 25, [
+					'1 January 2000: Introduction of the new Belarusian rouble (BYR); conversion rate: 1,000 Belarusian rouble (old) = 1 Belarusian rouble (new)'
+				])
+			),
+			en(
 				wiki(
 					'Belarusian ruble',
 					'In 2000, a new ruble was introduced (ISO 4217 code BYR), replacing the first at a rate of 1 BYR = 1,000 BYB. This was redenomination with three zeros removed. Only banknotes were issued; coins were minted solely as commemorative collectibles.'
@@ -9999,6 +10137,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'BYN',
 		excerpts: [
+			en(
+				book('bundesbank-metadata', 25, [
+					'1 July 2016: Introduction of the new Belarusian rouble (BYN); conversion rate: 10,000 Belarusian rouble (old) = 1 Belarusian rouble (new)'
+				])
+			),
 			en(
 				wiki(
 					'Belarusian ruble',
@@ -10030,6 +10173,17 @@ export const HISTORIES: History[] = [
 					'In 1935, when Hong Kong and China abandoned the silver standard, the Hong Kong unit was pegged to sterling at a rate of 1 shilling and 3 pence, while the Macau pataca was pegged to the Portuguese escudo at a rate of MOP 1 = Esc 5$50.',
 					'In 1980, the Macau government set up the Issuing Institute of Macau (Instituto Emissor de Macau; abbr. as IEM), which was given the monopoly right to issue pataca notes.'
 				])
+			),
+			en(
+				doc('schuler-asia-2005', [
+					'Officially detached the pataca from the Portuguese escudo and pegged it to the Hong Kong dollar.',
+					'Revalued the pataca slightly during the currency crisis Hong Kong was suffering at the time.'
+				])
+			),
+			en(
+				book('bundesbank-metadata', 150, [
+					'The Hong Kong dollar, to which the pataca is pegged at a rate of HKD 100 = MOP 103, is in circulation as a common currency alongside the pataca.'
+				])
 			)
 		]
 	},
@@ -10041,12 +10195,22 @@ export const HISTORIES: History[] = [
 					'Renminbi',
 					"The renminbi was introduced by the People's Bank of China in December 1948, about a year before the establishment of the People's Republic of China. It was issued only in paper form at first, and replaced the various currencies circulating in the areas controlled by the Communists. One of the first tasks of the new government was to end the hyperinflation that had plagued China in the final years of the Kuomintang (KMT) era. That achieved, a revaluation occurred in 1955 at the rate of 1 new yuan = 10,000 old yuan."
 				)
+			),
+			en(
+				book('bundesbank-metadata', 53, [
+					'1 March 1955: Introduction of the new jen min pi; conversion rate: 10,000 jen min pi (old) = 1 jen min pi (new)'
+				])
 			)
 		]
 	},
 	{
 		id: 'CSD',
 		excerpts: [
+			en(
+				book('bundesbank-metadata', 214, [
+					'With effect from 4 February 2003, the Federal Republic of Yugoslavia was reconstituted as "Serbia and Montenegro". At the same time, the dinar, which remained legal tender only in Serbia, was renamed from "Yugoslav new dinar" to "Serbian dinar" (ISO code: CSD); in Montenegro, the euro has been the sole legal tender since 1 April 2002.'
+				])
+			),
 			en(
 				wiki('Serbian dinar', [
 					'The Serbian dinar replaced the Yugoslav dinar in 2003 when the Federal Republic of Yugoslavia was transformed into the State Union of Serbia and Montenegro.',
@@ -10129,6 +10293,11 @@ export const HISTORIES: History[] = [
 				wiki('Barbadian dollar', [
 					'From 1949, with the introduction of the British West Indies dollar, the currency of Barbados became officially tied with those of the British Eastern Caribbean territories in general.',
 					'In 1965, the Eastern Caribbean dollar replaced the British West Indies dollar in Barbados.'
+				])
+			),
+			en(
+				book('bundesbank-metadata', 24, [
+					'3 December 1973: Introduction of the Barbados dollar (BBD); conversion rate: 1 East Caribbean dollar = 1 Barbados dollar'
 				])
 			)
 		]

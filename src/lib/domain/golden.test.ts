@@ -5703,7 +5703,13 @@ describe('golden: changeovers from Wikipedia (R-024, 2026-12-12)', () => {
 		expect(link('X-EAS', 'YDD')).toMatchObject({ ratio: 20 });
 		expect(link('GBP', 'LKR')).toMatchObject({ ratio: 0.1125 });
 		expect(link('ITL', 'X-LYP')).toMatchObject({ ratio: 480 });
-		expect(link('MOP', 'TPE').ratio).toBeCloseTo(1 / 5.6, 9);
+		// 6$25 to the pataca from 2 January 1960 (Decreto 41 428, art. 6; Portaria 17 464), not 5.6 in 1959 (R-128).
+		expect(link('MOP', 'TPE')).toMatchObject({
+			ratio: 0.16,
+			date: '1960-01-02',
+			tier: 'A',
+			informational: true
+		});
 		expect(link('USD', 'LRD')).toMatchObject({ ratio: 1, date: '1943' });
 	});
 });
