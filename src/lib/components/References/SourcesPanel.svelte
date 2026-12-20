@@ -191,7 +191,8 @@
 				const u = usages[0]!;
 				const context = `Ratio and date for ${u.links.map(linkLine).join('; ')}.`;
 				out.push({
-					key: `lineage:${u.key}`,
+					// By source too: two sources may each rest on the same book.
+					key: `lineage:${source}:${u.key}`,
 					group: 'lineage',
 					...(u.ref ? { ref: u.ref } : {}),
 					name: u.name,
