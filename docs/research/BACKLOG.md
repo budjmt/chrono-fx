@@ -3393,6 +3393,13 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   A twentieth pass, 2026-12-20: X-VNQ `q.`, from an arithmetic printed at Tân Định in 1885, read on the image. The same page
   has "của chú Cam 167 q." (image 37).
 
+  A twenty-first pass, 2026-12-20: X-ETM, the word `ብር`, from Heruy Wolde Selassie's book on his mission to Japan (Addis Ababa,
+  1931–32), read on the image.
+  - X-XTB: the _Tibet Mirror_ (`ldpd_6981643_018` and later volumes) prints prices in ཊམ་, but at Kalimpong, in India.
+  - X-ATT: no Austrian print with the thaler as an amount was found.
+  - X-EGD, X-EGR, X-XSE, X-XPA, X-XSN and the other ancient coins: Unicode has the papyri's drachma sign 𐅻 (U+1017B) and
+    the obol's 𐅼, as X-XAR uses. Whether the Unicode chart is enough, or a photograph of a papyrus is needed, is for the user.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

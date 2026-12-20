@@ -12650,6 +12650,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-ETM': {
+		symbol: 'ብር',
+		cite: read(
+			'ኅሩይ ወልደ ሥላሴ (Heruy Wolde Selassie), ማኅደረ ብርሃን ሀገረ ጃፓን (Addis Ababa: Goha Tsibah press, 1924 in the Ethiopian calendar, 1931–32), the yen’s value; image 58',
+			'https://archive.org/details/haile-selassie-visit-to-japan/page/n58',
+			'አንዱ ፡ ዬን ፡ በዛሬው ፡ ምንዛሬ ፡ ፪ ብር ፡ ተኩል'
+		),
+		note: 'The word itself, after the amount: no shorter sign was found.'
+	},
+	// R-057
 	'X-VNQ': {
 		symbol: 'q.',
 		cite: read(
