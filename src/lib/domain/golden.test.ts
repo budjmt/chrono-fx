@@ -1633,13 +1633,13 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const y of [1941, 1943]) near(of('X-NHF', y) / of('GBP', y), 176.625, 1e-4);
 		for (const y of [1944, 1945]) near(of('X-NHF', y) / of('GBP', y), 200, 1e-4);
 		near(of('X-NHF', 1945), of('XPF', 1946), 2e-3);
-		// Tonga: a nominal par until the devaluation of 1936, whose month isn't known.
+		// Tonga: a nominal par, then fixed to the Australian pound under the act of 1935.
 		near(of('X-TON', 1930) / of('GBP', 1930), 1, 1e-4);
 		tier('X-TON', 1930, 'C');
 		near(of('X-TON', 1932) / of('GBP', 1932), 1, 1e-4);
 		tier('X-TON', 1932, 'D');
 		near(of('X-TON', 1936) / of('GBP', 1936), 1.25, 1e-4);
-		tier('X-TON', 1936, 'D');
+		tier('X-TON', 1936, 'C');
 		near(of('X-TON', 1940) / of('GBP', 1940), 1.25, 1e-4);
 		// New South Wales currency: one plus the premium on sterling, then dollars of 5s for 4s 4d.
 		for (const [y, rate] of [

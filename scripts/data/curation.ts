@@ -33,6 +33,7 @@ import {
 	fabius1917,
 	bisReport,
 	butlin1953,
+	little2017,
 	pacificIslandsMonthly,
 	knapman1987,
 	agote1887,
@@ -3963,7 +3964,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1921, 1930],
 		tier: 'C',
-		note: 'Derived from a fixed rate. Tonga’s notes from 1921 were sterling notes, the Tongan pound, until it was devalued to 16 shillings sterling in 1936.',
+		note: 'Derived from a fixed rate. Tonga’s notes from 1921 were sterling notes, the Tongan pound, at par until it followed the Australian pound down.',
 		cite: wiki('Tongan pound', [
 			'This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.',
 			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling, setting the Tongan pound equal to the Australian pound.'
@@ -3975,7 +3976,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1931, 1935],
 		tier: 'D',
-		note: 'A nominal par, not its real worth. The notes were still sterling notes, but the Treasury paid them in Australian silver, which Tonga took as equal to British. In 1932, 20 Australian shillings were worth about 14 shillings in Britain.',
+		note: 'A nominal par, not its real worth. The notes were still sterling notes, but the Treasury paid them in Australian silver, which Tonga took as equal to British. In 1932, 20 Australian shillings were worth about 14 shillings in Britain. During 1935 the pound was fixed to Australia’s; the month isn’t known.',
 		cite: pacificIslandsMonthly('26 August 1932', 6, 'nla.obj-311004145', [
 			'Australian silver (which has been ranking at par with British silver)',
 			'usually proves to be 20 Australian shillings, which are worth only 16½ shillings in New Zealand, and 14 shillings in Britain'
@@ -3986,13 +3987,13 @@ export const FX_PEGS: Peg[] = [
 		to: 'GBP',
 		ratio: 1.25,
 		years: [1936, 1936],
-		tier: 'D',
-		note: 'The devalued rate, 1.25 to the pound sterling, taken for the whole year. The pound was devalued in 1936, but the month isn’t known: part of the year may have been at the old par. The Treasury Notes Act of 1935 had already based the notes on Australian currency.',
-		cite: read(
-			'National Reserve Bank of Tonga, History of the Tongan paʻanga: 1936',
-			'https://www.reservebank.to/index.php/banknotes/history-of-the-tongan-paanga',
-			'Tongan pound was devalued to 1.25 Tonga pounds = 1 pound sterling.'
-		)
+		tier: 'C',
+		note: 'The Australian pound’s rate, 1.25 to the pound sterling. Under the Treasury Notes Act of 1935 Tonga’s currency board fixed its pound to Australia’s, and by 2 February 1936 its terms for changing money were in the government gazette. The Reserve Bank dates the devaluation to 1936, so January may have been at par.',
+		cite: little2017('3–4', [
+			'the Commissioners of Currency decided to fix the Tongan pound to the Australian pound',
+			'It took 1.25 Australian pounds to buy a pound sterling.',
+			'Tongan government gazette, February 2, 1936: 5'
+		])
 	},
 	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:
 	// the Sydney Hospital contractors' quarters (Butlin, p. 100), then Sydney's rates on London (pp. 179–180).

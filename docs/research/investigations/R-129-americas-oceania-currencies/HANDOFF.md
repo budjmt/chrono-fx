@@ -210,13 +210,15 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
   January 1944 is not weighted. It meets the CFP franc of December 1945, which "conserva sa parité antérieure vis-à-vis du dollar", 49.6 (IEOM, _Le franc CFP_, 2014, chapter 1).
 - **Against our Réunion event:** `X-REF` falls to 200 on 3 February 1943 by the Africa handbook, "Anglo-Free French agreement of 2 February 1943". The BIS puts that agreement in February 1944 for the Free French territories, and gives 1943 only for
   North and West Africa. It lists Madagascar but doesn't name Réunion. Not changed here.
-- **Tonga, 1931–36:** no source gives the month of the devaluation. 1936 is filled at 1.25 to the pound sterling, D, because part of the year may have been at par.
+- **Tonga, 1931–36:** 1936 is filled at 1.25 to the pound sterling, C. Read 2026-12-19: C. C. Little, _The Tongan Board of Commissioners of Currency (1935–1989)_ (Studies in Applied Economics 89, 2017), saved through Chrome from Johns Hopkins's library.
+  - After the Treasury Notes Act of 1935, "the Commissioners of Currency decided to fix the Tongan pound to the Australian pound" (p. 3, from Tonga's annual report for 1935, p. 22). "It took 1.25 Australian pounds to buy a pound sterling." Their terms for changing
+    money are in the government gazette of 2 February 1936 (p. 4). So all or nearly all of 1936 was at 1.25.
+  - Little thinks it "possible" that the pound "in practice followed the Australian pound" from 1929 (p. 3). That supports the D for 1931–35.
   - The National Reserve Bank of Tonga: "Tongan pound was devalued to 1.25 Tonga pounds = 1 pound sterling", under 1936, without a month.
   - _The Dominions Office and Colonial Office List_ for 1939, p. 516 (page image, nla.obj-831729787): "The Treasury Notes Act, 1935, adopts the exchange standard system based on Australian currency." So the basis changed before the rate.
   - 1931–35 stays at par but goes from C to D. The par was nominal: _Pacific Islands Monthly_, 26 August 1932, p. 6 (nla.obj-311004145), says the Treasury paid its notes in Australian shillings, 20 of them "worth only 16½ shillings in New Zealand, and
     14 shillings in Britain". The issue of 25 January 1933, p. 9, says British, Australian and New Zealand money "remained at the same value for a surprisingly long time", and that silver imports were limited from 7 December 1932.
-  - Would complete it: the Act and its notices of 1935–36, or C. Little's study of Tonga's currency board (_Studies in Applied Economics_ 89, 2017). Johns Hopkins's site refuses scripts and its viewer can't be read; a copy saved into `.cache/` by the user would do.
-    Papers Past (New Zealand) stops readers with a bot check, so it was left alone.
+  - Still open: the day in 1935, which would settle 1935 itself. It should be in Tonga's annual report for 1935, p. 22, or the gazette. No scan was found. Papers Past (New Zealand) stops readers with a bot check, so it was left alone.
 - **Samoa:** it issued no money of its own before 1914. The consular board's customs tariff of 1890 took the pound at $4.86, 20 marks at $4.76 and 7 Chilean dollars at 5 US dollars (_Foreign Relations of the United States_, 1894, appendix I).
   Nothing to add.
 - **Tahiti:** Chile's peso was the usual coin, at about a US dollar until about 1885; then it fell fast and gave way to the franc, at 4.20 francs in a sale of 1889 (_Journal of Pacific History_ 40:2, 2005, search extract only, unverified).

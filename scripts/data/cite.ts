@@ -6428,6 +6428,13 @@ export const butlin1953 = (page: number | string, quote: string | string[]): Cit
 		'https://ses.library.usyd.edu.au/bitstream/handle/2123/7702/sup0003.pdf',
 		quote
 	);
+/** Little's study of Tonga's currency board: free to reproduce without a fee, if credited (R-129). */
+export const little2017 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Little, C. C. (2017). The Tongan Board of Commissioners of Currency (1935–1989): Not an Orthodox Currency Board. Studies in Applied Economics 89. Johns Hopkins University, p. ${page}`,
+		'https://jscholarship.library.jhu.edu/handle/1774.2/44562',
+		quote
+	);
 /** Pacific Islands Monthly, read from the page images in the National Library of Australia's Trove. */
 export const pacificIslandsMonthly = (
 	date: string,

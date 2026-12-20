@@ -2574,7 +2574,7 @@ Rates are in `FX_PEGS` (`scripts/data/curation.ts`), the coins in `multiples.ts`
 
 - **New South Wales currency** (`X-AUC`, 1800–1829): the colony's local pound, below sterling. One plus the premium on sterling: 1.25 in 1809 (D, one shop), 1.20 to 1.44 in 1811–15 (C, our means of the Sydney Hospital contractors' rates), 1.25 in 1823 (D, one month),
   1.15 in 1824–25 (C, our means of quoted premiums), and 60/52 in 1826–28 (B, the dollar at 5s currency and 4s 4d sterling). No value for other years. Prices are Australia's, standing in.
-- **Tongan pound** (`X-TON`): par with sterling to 1930 (C) and, in name only, to 1935 (D); 1.25 from 1936 (D for 1936, whose month isn't known; B after).
+- **Tongan pound** (`X-TON`): par with sterling to 1930 (C) and, in name only, to 1935 (D); 1.25 from 1936 (C for 1936, B after). It was fixed to the Australian pound under an act of 1935 (Little 2017, _Studies in Applied Economics_ 89, free to reproduce without a fee if credited).
 - **Licences:** Butlin (1953) is in copyright and the University of Sydney's e-text is for non-commercial use, so it is cited for facts with short quotes. Chalmers (1893) is out of copyright. _Pacific Islands Monthly_ and the National Reserve Bank of Tonga are cited the same way as Butlin.
 - **Pictures:** the State Library of New South Wales's photographs on Wikimedia Commons, CC BY-SA 3.0 Australia.
 
