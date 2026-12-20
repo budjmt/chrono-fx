@@ -59,6 +59,11 @@ export const UNION_ECONOMIES: Record<string, Override> = {
 };
 
 export const OVERRIDES: Record<string, Override> = {
+	// R-136: places whose own names for these currencies were only local issues or plans at par.
+	NZD: { aliases: ['Cook Islands dollar', 'Niue dollar', 'Pitcairn Islands dollar'] },
+	AUD: { aliases: ['Kiribati dollar', 'Tuvaluan dollar'] },
+	DKK: { aliases: ['Greenlandic krone', 'grønlandsk krone'] },
+	CAD: { aliases: ['New Brunswick dollar', 'British Columbia'] },
 	// Named after a country code that no longer exists; prices are in the successor's data.
 	BUK: { economy: 'MM' },
 	TPE: { economy: 'TL' },
@@ -3987,6 +3992,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Copper centavo of Venezuela, 1843'
 	},
+	'X-BMP': {
+		file: '1952 £1 banknote of Bermuda.png',
+		shape: 'note',
+		alt: '1 pound note of the Bermuda Government, 1952'
+	},
+	'X-CWG': {
+		file: '2½ Gulden - Wilhelmina of Curacao 1944.jpg',
+		shape: 'coin',
+		alt: 'Silver 2½ gulden of Curaçao, 1944'
+	},
 	'X-PEI': {
 		file: '1 Inca.jpg',
 		shape: 'note',
@@ -5330,6 +5345,20 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 Real de Peso Fuerte 1858.jpg',
 			shape: 'coin',
 			alt: 'Silver real of Venezuela, 1858, a tenth of a peso fuerte'
+		}
+	],
+	'X-BMP': [
+		{
+			file: '1941 £5 brown Bermuda banknote.jpg',
+			shape: 'note',
+			alt: '5 pounds note of the Bermuda Government, 1941'
+		}
+	],
+	'X-CWG': [
+		{
+			file: 'Moneda de Curaçao 1944 000.jpg',
+			shape: 'coin',
+			alt: 'Tenth of a gulden of Curaçao, 1944'
 		}
 	],
 	'X-PEI': [

@@ -340,6 +340,22 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'PES', 1890, 'GBP', 1890)).toMatchObject({ tier: 'B' });
 	});
 
+	it('colonial units at par: Bermuda, Curaçao, British Columbia, New Guinea, the Solomons (R-136)', () => {
+		near(amount(run(1, 'X-BMP', 1900, 'GBP', 1900)), 1, 1e-4);
+		near(amount(run(1, 'X-CWG', 1900, 'NLG', 1900)), 1, 1e-4);
+		near(amount(run(1, 'X-BCD', 1868, 'CAD', 1868)), 1, 1e-4);
+		near(amount(run(1, 'X-PGP', 1950, 'X-AUP', 1950)), 1, 1e-4);
+		near(amount(run(1, 'X-SBP', 1920, 'GBP', 1920)), 1, 1e-4);
+		near(amount(run(1, 'X-SBP', 1950, 'X-AUP', 1950)), 1, 1e-4);
+		expect(run(1, 'X-SBP', 1932, 'X-AUP', 1932)).toMatchObject({ tier: 'C' });
+	});
+
+	it('British Honduras’s dollar, and the islands’ dollar of account (R-136)', () => {
+		near(amount(run(5, 'X-BZH', 1860, 'GBP', 1860)), 1, 1e-4);
+		near(amount(run(1, 'X-BZH', 1890, 'X-GTP', 1890)), 1, 1e-4);
+		near(amount(run(4.8, 'X-XWA', 1900, 'GBP', 1900)), 1, 1e-4);
+	});
+
 	it('Peru’s inca: 48 pence, then 10 paper soles (R-136)', () => {
 		near(amount(run(5, 'X-PEI', 1880, 'GBP', 1880)), 1, 1e-4);
 		near(amount(run(1, 'X-PEI', 1881, 'X-PEB', 1881)), 10, 1e-4);

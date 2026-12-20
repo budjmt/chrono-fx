@@ -581,7 +581,7 @@ export const OLDER: OlderCurrency[] = [
 	{
 		id: 'X-DKR',
 		name: 'Danish rigsdaler (1813–1874)',
-		aliases: ['rigsbankdaler', 'rixdollar', 'Denmark'],
+		aliases: ['Greenlandic rigsdaler', 'Greenland', 'rigsbankdaler', 'rixdollar', 'Denmark'],
 		issuers: ['DK'],
 		region: 'europe',
 		years: [1813, 1874],
@@ -1389,6 +1389,146 @@ export const OLDER: OlderCurrency[] = [
 		units: {
 			units: [u(10, 'sol', 'soles')],
 			quote: 'It was fixed in value to 10 soles de plata'
+		}
+	},
+	// R-136: the last of the Americas and Oceania, at fixed rates.
+	{
+		id: 'X-BMP',
+		name: 'Bermudian pound (1842–1970)',
+		aliases: ['Bermuda pound', 'pound', 'Bermuda'],
+		issuers: ['BM'],
+		region: 'americas',
+		years: [1842, 1970],
+		economy: 'GB',
+		economyProxy: true,
+		cite: wiki('Bermudian pound', 'The pound was the currency of Bermuda until 1970.'),
+		units: {
+			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
+			quote: 'was similarly divided into 20 shillings each of 12 pence'
+		},
+		successors: [{ to: 'BMD', date: '1970-02-06', ratio: 100 / 240, article: 'Bermudian pound' }]
+	},
+	{
+		id: 'X-CWG',
+		name: 'Curaçao guilder (1827–1940)',
+		aliases: [
+			'gulden',
+			'Curaçaose gulden',
+			'Curaçao',
+			'Aruba',
+			'Bonaire',
+			'Sint Maarten',
+			'Sint Eustatius',
+			'Saba'
+		],
+		issuers: ['CW', 'AW', 'BQ', 'SX'],
+		region: 'americas',
+		years: [1827, 1940],
+		economy: 'NL',
+		economyProxy: true,
+		cite: wiki(
+			'Netherlands Antillean guilder',
+			'The Dutch guilder was reintroduced in 1828, subdivided into 100 cents.'
+		),
+		units: {
+			units: [u(100, 'cent', 'cents')],
+			quote: 'The Dutch guilder was reintroduced in 1828, subdivided into 100 cents.'
+		},
+		successors: [{ to: 'ANG', date: '1940', ratio: 1, article: 'Netherlands Antillean guilder' }]
+	},
+	{
+		id: 'X-BCD',
+		name: 'British Columbia dollar',
+		aliases: ['Vancouver Island', 'British Columbia', 'Canada'],
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1865, 1871],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki(
+			'British Columbia dollar',
+			'The dollar was the currency of the Colony of British Columbia between 1865 and 1871.'
+		),
+		units: { units: [u(100, 'cent', 'cents')], quote: 'The dollar was subdivided into 100 cents.' },
+		successors: [{ to: 'CAD', date: '1871-07-20', ratio: 1, article: 'British Columbia dollar' }]
+	},
+	{
+		id: 'X-PGP',
+		name: 'New Guinean pound',
+		aliases: ['Territory of New Guinea', 'Papua New Guinea', 'New Guinea'],
+		issuers: ['PG'],
+		region: 'oceania',
+		years: [1915, 1966],
+		economy: 'AU',
+		economyProxy: true,
+		cite: wiki(
+			'New Guinean pound',
+			'The pound was the currency of the Australian Territory of New Guinea between 1915 and 1966'
+		),
+		units: {
+			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
+			quote: 'The New Guinean pound was subdivided into 20 shillings, each of 12 pence'
+		},
+		successors: [{ to: 'AUD', date: '1966-02-14', ratio: 0.5, article: 'Australian dollar' }]
+	},
+	{
+		id: 'X-SBP',
+		name: 'Solomon Islands pound',
+		aliases: ['British Solomon Islands', 'Solomon Islands'],
+		issuers: ['SB'],
+		region: 'oceania',
+		years: [1899, 1966],
+		economy: 'AU',
+		economyProxy: true,
+		cite: wiki(
+			'Solomon Islands pound',
+			'The pound was the currency of the British Solomon Islands Protectorate between 1899 and 1966.'
+		),
+		units: {
+			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
+			quote: 'It was divided into 20 shillings, each of 12 pence.'
+		},
+		successors: [{ to: 'AUD', date: '1966-02-14', ratio: 0.5, article: 'Australian dollar' }]
+	},
+	{
+		// Chalmers (1893), pp. 139–146: rials and dollars at 4s from 1855, then whatever silver dollar the merchants took.
+		id: 'X-BZH',
+		name: 'British Honduras dollar (1855–1894)',
+		aliases: ['British Honduras', 'Belize', 'dollar', 'Guatemalan dollar'],
+		issuers: ['BZ'],
+		region: 'americas',
+		years: [1855, 1894],
+		economy: 'GT',
+		economyProxy: true,
+		cite: book('chalmers-1893', 142, 'to alter and define the currency of this Settlement'),
+		units: {
+			units: [u(8, 'rial', 'rials', 'to 1864'), u(100, 'cent', 'cents', 'from 1864')],
+			quote: 'should be reckoned in',
+			cite: book('chalmers-1893', 143, 'should be reckoned in')
+		}
+	},
+	{
+		// The dollar the merchants of Barbados, Trinidad and Grenada kept their books in, while sterling was the legal money.
+		id: 'X-XWA',
+		name: 'West Indian dollar of account (1838–1949)',
+		aliases: [
+			'dollar of account',
+			'dollars and cents',
+			'Barbados',
+			'Trinidad',
+			'Grenada',
+			'British West Indies'
+		],
+		issuers: ['BB', 'TT', 'GD'],
+		region: 'americas',
+		years: [1838, 1949],
+		economy: 'GB',
+		economyProxy: true,
+		cite: book('chalmers-1893', 59, 'mercantile accounts are kept in'),
+		units: {
+			units: [u(100, 'cent', 'cents')],
+			quote: 'mercantile accounts are kept in',
+			cite: book('chalmers-1893', 59, 'mercantile accounts are kept in')
 		}
 	},
 	{
@@ -3750,6 +3890,8 @@ export const OLDER: OlderCurrency[] = [
 		id: 'X-CAP',
 		name: 'Canadian pound',
 		aliases: [
+			'New Brunswick',
+			'New Brunswick pound',
 			'Halifax currency',
 			'pound currency',
 			'Lower Canada',

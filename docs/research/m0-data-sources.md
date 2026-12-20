@@ -2800,3 +2800,7 @@ The documentation score now also reads a year written with the era first, as Hea
 - Wikidata Query Service: <https://query.wikidata.org/>
 - Euro conversion rates: Council Regulation (EC) No 2866/98, <https://eur-lex.europa.eu/eli/reg/1998/2866/oj>
 - ISO 4217 maintenance agency (SIX): <https://www.six-group.com/en/products-services/financial-information/data-standards.html>
+
+### The last missing currencies of the Americas and Oceania (2026-12-20, R-136)
+
+Bermuda's pound, Curaçao's guilder, British Columbia's dollar, New Guinea's and the Solomon Islands' pounds at par with the money each equalled (Wikipedia, B). British Honduras's dollar (1855–94) and the West Indian dollar of account (1838–1949) from Chalmers, _A History of Currency in the British Colonies_ (1893, public domain; pp. 59, 123, 139–146). The French franc lists Guadeloupe, Martinique and French Guiana from 1944. Details in [R-136's report, §12](investigations/R-136-silver-pesos/REPORT.md#12-the-rest-of-11-2026-12-20).

@@ -2125,7 +2125,7 @@ export const LINEAGE: LineageLink[] = [
 		alongside: true,
 		note: 'The colony used German money, its own coins from 1894 at par: “It was equal to the German Mark, which was also legal tender in the colony.”'
 	}),
-	link('X-PGM', 'X-AUP', '1915', 20.43, 'D', {
+	link('X-PGM', 'X-PGP', '1915', 20.43, 'D', {
 		...WIKI('New Guinean mark', '2026-12-17'),
 		informational: true,
 		note: '“In 1915, the Mark was replaced by the Australian pound”, at a rate no source read gives. 20.43 marks to the pound is the gold par of the mark and sterling, the Australian pound being at par with sterling (derived).'
@@ -3974,9 +3974,9 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The Bahamas’ Act of November 1838 made sterling the money of account, old debts payable at 4s 2d sterling for every 8s of the old currency: 1.92 to the pound'
 	}),
-	link('X-BMC', 'GBP', '1842-01-01', 5 / 3, 'A', {
+	link('X-BMC', 'X-BMP', '1842-01-01', 5 / 3, 'A', {
 		...OFFICIAL(
-			'X-BMC → GBP',
+			'X-BMC → X-BMP',
 			book('chalmers-1893', 159, [
 				'on and after 1st January 1842 the currency of the United Kingdom',
 				'should be the equivalent of 100'
@@ -5226,6 +5226,26 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The banks’ notes for soles could no longer be changed for silver. They started at the same face value, and fell to 26 for a silver sol by 1886.'
 	}),
+	link('GBP', 'X-BCD', '1865', 1 / 4.866, 'B', {
+		...WIKI('British Columbia dollar', '2026-12-20'),
+		informational: true,
+		note: 'The dollar “replaced the British pound at a rate of 1 pound per 4.866 dollars”, the gold par of the Canadian dollar.'
+	}),
+	link('X-BZH', 'BZD', '1894', 1.9, 'D', {
+		...WIKI('Belize dollar', '2026-12-20'),
+		informational: true,
+		note: 'In 1894 the colony went “from the silver Guatemalan peso to the gold U.S. dollar”. No rate for the change was read; 1.9 is the Guatemalan peso’s to the US dollar in 1894 (derived).'
+	}),
+	link('X-XWA', 'X-TTD', '1935', 1, 'B', {
+		...WIKI('Trinidad and Tobago dollar', '2026-12-20'),
+		informational: true,
+		note: 'Trinidad’s government notes of 1935 were in the same dollar of 4s 2d.'
+	}),
+	link('X-XWA', 'X-XWD', '1949', 1, 'B', {
+		...WIKI('Grenadian dollar', '2026-12-20'),
+		informational: true,
+		note: '“From 1949, with the introduction of the British West Indies dollar, the currency of Grenada became officially” dollars: the same 4s 2d, now the legal money.'
+	}),
 	link('X-PEB', 'X-PEI', '1880-11-13', 8, 'B', {
 		...OFFICIALS(
 			'X-PEB → X-PEI',
@@ -5363,9 +5383,9 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The first Dominican peso “replaced the Haitian gourde at par” when the country left Haiti in 1844. The gourde went on in Haiti, and the two papers then fell separately.'
 	}),
-	link('X-CWP', 'NLG', '1827-01-01', 0.75, 'C', {
+	link('X-CWP', 'X-CWG', '1827-01-01', 0.75, 'C', {
 		...OFFICIALS(
-			'X-CWP → NLG',
+			'X-CWP → X-CWG',
 			simons1868(125, [
 				'Met den 1 sten Januari 1827 werd daarop het Nederl. muntstelsel',
 				'De vijfde deelen van den ronden Spaanschen daalder = f 0.50.'
@@ -5784,10 +5804,19 @@ export const PRE_ISO: Currency[] = [
 	{
 		id: 'X-FRR',
 		name: 'French franc (1795–1959)',
-		aliases: ['old franc', 'ancien franc', 'France'],
+		aliases: [
+			'old franc',
+			'ancien franc',
+			'France',
+			'French Antilles franc',
+			'franc des Antilles',
+			'Guadeloupe',
+			'Martinique',
+			'French Guiana'
+		],
 		symbol: 'F',
 		minorUnits: 2,
-		issuers: ['FR'],
+		issuers: ['FR', 'GP', 'MQ', 'GF'], // R-136: the Antilles and Guiana, at par from July 1944 (R-104)
 		region: 'europe',
 		validFrom: 1795,
 		validTo: 1959,

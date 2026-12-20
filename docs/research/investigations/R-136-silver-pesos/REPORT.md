@@ -311,4 +311,25 @@ Wikipedia's list of historical currencies, its navboxes and its "Currencies of �
 | British West Indies islands | 1840–1949 | sterling, reckoned in dollars at 4s 2d; Trinidad's notes from 1905 | needs a decision on how to show it |
 | Nicaragua, Honduras | 1858–1878, 1858–1862 | reales of the old federation | no rates found yet |
 
-Left out as not currencies: units of account (Chile's UF, Brazil's URV), plans, scrip, tokens, cryptocurrencies and currencies only proposed. New Brunswick, Greenland and the Pacific dollars at par (Cook Islands, Niue, Kiribati, Tuvalu, Pitcairn) are aliases of the currencies they equalled. Early commodity money (rai stones, quachtli, axe-monies) is for R-130.
+Left out for now: index units of account (Chile's UF, Brazil's URV, and other ISO fund codes, which the catalogue build skips; see §12), plans, scrip, tokens, cryptocurrencies and currencies only proposed. New Brunswick, Greenland and the Pacific dollars at par (Cook Islands, Niue, Kiribati, Tuvalu, Pitcairn) are aliases of the currencies they equalled. Early commodity money (rai stones, quachtli, axe-monies) is for R-130.
+
+## 12. The rest of §11 (2026-12-20)
+
+Added as the user asked, at par with the money each equalled. Sources and pictures are in the code; Chalmers is *A History of Currency in the British Colonies* (1893).
+
+| Code | Currency | Years | Value | Tier |
+| --- | --- | --- | --- | --- |
+| `X-BMP` | Bermudian pound | 1842–1970 | sterling; 2.40 dollars to it in 1970 | B |
+| `X-CWG` | Curaçao guilder | 1827–1940 | the Dutch guilder | B |
+| `X-BCD` | British Columbia dollar | 1865–1871 | the Canadian dollar | B |
+| `X-PGP` | New Guinean pound | 1915–1966 | the Australian pound | B |
+| `X-SBP` | Solomon Islands pound | 1899–1966 | sterling to 1929; the Australian pound from 1930 (C to 1934, when the islands were unsure which) | B, C |
+| `X-BZH` | British Honduras dollar | 1855–1894 | 4s sterling to 1875 (Chalmers p. 142); the Guatemalan dollar 1876–78; the Mexican 1879–84; the Peruvian sol 1885–86; the Guatemalan dollar by proclamation 1887–93 (pp. 144–145) | B, C |
+| `X-XWA` | West Indian dollar of account | 1838–1949 | 4s 2d sterling, the merchants' dollar in Barbados, Trinidad and Grenada while sterling was the legal money (p. 59; Trinidad p. 123) | B |
+
+- **Lineage.** The Bermuda and Curaçao predecessors (`X-BMC`, `X-CWP`) and New Guinea's mark now lead to these, not to sterling, the Dutch guilder and the Australian pound. British Honduras's dollar leads to the Belize dollar in 1894 at 1.9 (D, derived from the Guatemalan peso's rate; no rate for the change was read). The dollar of account leads to Trinidad's dollar (1935) and the BWI dollar (1949).
+- **French Antilles.** After 1 July 1944, when R-104 ends the islands' francs, the French franc itself circulated in Guadeloupe, Martinique and French Guiana, with notes of the Caisse centrale for the three (Wikipedia, "Guadeloupe franc", "French Guianan franc"). Unlike Réunion, they did not take the CFA franc. So no new currency: the old French franc (`X-FRR`) now lists the three as issuers, with "French Antilles franc" as an alias.
+- **Central America.** No rate or assay was found for the federation's reales in Honduras (to 1861), El Salvador (to 1876) or Nicaragua (to 1877), so these years stay empty. Carrying the Central American peso (`X-XCA`) past 1858 was tried and dropped: the build then reads it as a denomination of Guatemala's peso from 1871, which no source supports. Leads: Squier (1858) for Honduras; Nicaragua's and El Salvador's laws creating their pesos.
+- **Aliases.** New Brunswick (`X-CAP`, `CAD`), Greenland (`X-DKR`, `DKK`), the Cook Islands, Niue and Pitcairn (`NZD`), Kiribati and Tuvalu (`AUD`).
+- **Units of account.** The catalogue takes ISO 4217 codes from CLDR but skips the non-tender ones, apart from the ECU (`INCLUDE_NON_TENDER` in `overrides.ts`). That leaves out Chile's UF (`CLF`), Mexico's UDI (`MXV`), Colombia's UVR (`COU`), Uruguay's UI (`UYI`, `UYW`), Bolivia's Mvdol (`BOV`), Ecuador's UVC (`ECV`), the SDR (`XDR`) and settlement codes (`USN`, `CHE`, `CHW`). Spec D3 promises all ISO codes. Whether to add them is the user's decision.
+

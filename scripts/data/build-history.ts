@@ -413,6 +413,7 @@ const periods = new Map<string, Period[]>();
 	const local = new Set([
 		'X-NFD',
 		'X-NFP',
+		'X-BCD',
 		'X-PEL', // Peru's gold pound, beside the sol
 		'X-PEB', // and its paper sol
 		'X-PEI', // and the inca of 1880–82

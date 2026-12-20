@@ -4462,6 +4462,141 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	// R-136: British Honduras's dollar, from Chalmers (1893).
+	{
+		id: 'X-BZH',
+		to: 'GBP',
+		ratio: 5,
+		years: [1855, 1875],
+		tier: 'B',
+		note: 'The act of 1855 kept accounts in dollars at 4 shillings sterling, the doubloon’s sixteenth, as the colony had reckoned since 1825.',
+		cite: book('chalmers-1893', 142, [
+			'shall be computed at the rate of',
+			'of sterling money of Great Britain for each dollar'
+		])
+	},
+	{
+		id: 'X-BZH',
+		to: 'X-GTP',
+		ratio: 1,
+		years: [1876, 1878],
+		tier: 'C',
+		note: 'Gold had left the colony, and its dollars were silver, mostly Guatemalan and Peruvian, worth 3s 4d at most. Taken as the Guatemalan dollar.',
+		cite: book('chalmers-1893', 144, 'the Guatemalan dollar sank to be worth scarcely')
+	},
+	{
+		id: 'X-BZH',
+		to: 'MXP',
+		ratio: 1,
+		years: [1879, 1884],
+		tier: 'C',
+		note: 'The merchants’ agreement of 1879 took the Mexican dollar as 100 cents, and the Guatemalan and Chilean dollars and the Peruvian sol at 87½.',
+		cite: book('chalmers-1893', 144, 'whilst the Mexican dollar should be taken as 100 cents')
+	},
+	{
+		id: 'X-BZH',
+		to: 'PES',
+		ratio: 1,
+		years: [1885, 1886],
+		tier: 'C',
+		note: 'From May 1885 the merchants took the Peruvian, Chilean and Honduran dollars at 100 cents, and the Mexican at 106¼.',
+		cite: book('chalmers-1893', 144, 'would receive and pay the Peruvian and Chilian and')
+	},
+	{
+		id: 'X-BZH',
+		to: 'X-GTP',
+		ratio: 1,
+		years: [1887, 1893],
+		tier: 'B',
+		note: 'The Royal Proclamation of 15 September 1887 made the Guatemalan dollar the standard, with the Chilean dollar and the Peruvian sol equal to it.',
+		cite: book('chalmers-1893', 145, 'the Guatemalan dollar was made the standard of value')
+	},
+	// R-136: the islands' dollar of account, 4s 2d sterling.
+	{
+		id: 'X-XWA',
+		to: 'GBP',
+		ratio: 4.8,
+		years: [1838, 1948],
+		tier: 'B',
+		note: 'The dollar of account, 4s 2d sterling: the rating of the order in council of 1838, which merchants kept after sterling became the legal money. Trinidad’s private accounts were kept only in dollars.',
+		cite: book('chalmers-1893', 59, 'the dollar of account being 4 s. 2d. sterling')
+	},
+	// R-136: colonial units at par with the money of their mother country.
+	{
+		id: 'X-BMP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1842, 1969],
+		tier: 'B',
+		note: 'Equal to sterling, which circulated beside it.',
+		cite: wiki('Bermudian pound', 'It was equivalent to sterling, alongside which it circulated')
+	},
+	{
+		id: 'X-CWG',
+		to: 'NLG',
+		ratio: 1,
+		years: [1827, 1939],
+		tier: 'B',
+		note: 'The Dutch guilder itself, with notes for Curaçao from 1892 and coins from 1900, until the German occupation of the Netherlands broke the link.',
+		cite: wiki(
+			'Netherlands Antillean guilder',
+			'the first banknotes and coins, denominated in the Dutch currency, introduced in 1892 and 1900'
+		)
+	},
+	{
+		id: 'X-BCD',
+		to: 'CAD',
+		ratio: 1,
+		years: [1865, 1871],
+		tier: 'B',
+		note: 'Equal to the Canadian dollar, whose coins circulated.',
+		cite: wiki(
+			'British Columbia dollar',
+			'was equivalent to the Canadian dollar, which replaced it'
+		)
+	},
+	{
+		id: 'X-PGP',
+		to: 'X-AUP',
+		ratio: 1,
+		years: [1915, 1965],
+		tier: 'B',
+		note: 'Equal to the Australian pound, whose notes circulated; New Guinea had its own coins in 1929–45.',
+		cite: wiki('New Guinean pound', 'was equal to the Australian pound')
+	},
+	{
+		id: 'X-SBP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1899, 1929],
+		tier: 'B',
+		note: 'Sterling coin, with local notes from 1916 and Australian money from 1920, while the Australian pound equalled sterling.',
+		cite: wiki(
+			'Solomon Islands pound',
+			'Initially, sterling coin circulated, supplemented by local banknotes from 1916.'
+		)
+	},
+	{
+		id: 'X-SBP',
+		to: 'X-AUP',
+		ratio: 1,
+		years: [1930, 1934],
+		tier: 'C',
+		note: 'When the Australian pound left sterling, the islands were unsure for some years which of the two their pound was. The Australian one is assumed, as the outcome was.',
+		cite: wiki('Solomon Islands pound', 'This uncertainty prevailed into the mid-1930s')
+	},
+	{
+		id: 'X-SBP',
+		to: 'X-AUP',
+		ratio: 1,
+		years: [1935, 1965],
+		tier: 'B',
+		note: 'The Australian pound, by the King’s regulations.',
+		cite: wiki(
+			'Solomon Islands pound',
+			'As such, the British Solomon Islands Protectorate followed the course of Australia.'
+		)
+	},
 	// R-136: Peru's inca, a gold unit on paper.
 	{
 		id: 'X-PEI',
