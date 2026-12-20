@@ -1937,6 +1937,30 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-ITR', 1740, 'XAG', 1740, 'cti').ok).toBe(false);
 	});
 
+	it('values the older currencies whose fineness was found later (R-137)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number, metal = 'XAG') =>
+			amount(run(1, id, y, metal, y, 'cti')) * OZ;
+		near(of('X-XGA', -479), 12.068, 1e-3);
+		near(of('X-XGK', -399), 7.99, 1e-3);
+		near(of('X-XGK', -399) / of('X-XAR', -399), 2, 0.1); // passed as two Attic drachmas
+		near(of('X-XTY', 30), 13.39, 1e-3);
+		near(of('X-XAK', 1200, 'XAU'), 2.277, 1e-3);
+		near(of('X-XCB', 1250, 'XAU'), 2.332, 1e-3);
+		for (const [y, grams, tier] of [
+			[600, 1.137, 'C'],
+			[640, 0.758, 'D'],
+			[660, 1.099, 'C'],
+			[695, 0.455, 'D']
+		] as const) {
+			near(of('X-XVT', y, 'XAU'), grams, 1e-3);
+			expect(run(1, 'X-XVT', y, 'XAU', y, 'cti')).toMatchObject({ tier });
+		}
+		// Falling between 609 and 636, not a step.
+		expect(of('X-XVT', 622, 'XAU')).toBeGreaterThan(0.8);
+		expect(of('X-XVT', 622, 'XAU')).toBeLessThan(1.1);
+	});
+
 	it('values the currencies from before 1800 by their metal (R-130)', () => {
 		const OZ = 31.1034768;
 		const of = (id: string, y: number, metal = 'XAG') =>

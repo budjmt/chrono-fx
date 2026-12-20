@@ -1,4 +1,7 @@
 /**
+ * Currencies from before 1800 that the catalogue lacked. Six of R-137 (2026-12-20), whose fineness was
+ * found later, are near the end: see docs/research/investigations/R-137-older-fineness/REPORT.md.
+ *
  * Eight currencies from before 1800 that the catalogue lacked (R-130, 2026-12-19): the Yuan
  * dynasty's paper money, the Reichsthaler, the Lübeck mark, the lion dollar, the Prague groschen,
  * the Teutonic Order's Prussian mark, the Almoravid dinar and the Vijayanagara pagoda. Each is
@@ -6,7 +9,7 @@
  * docs/research/investigations/R-130-before-1800-currencies/REPORT.md.
  */
 import type { Currency, Region, Year } from '../../../src/lib/domain/types.js';
-import { book, doc, read } from '../cite.js';
+import { book, doc, read, wiki } from '../cite.js';
 import type { Standard } from './ancient.js';
 
 /** The Cologne mark of fine silver. */
@@ -476,6 +479,186 @@ export const VIJAYANAGARA_STANDARDS: Standard[] = [
 	}
 ];
 
+// ── R-137: staters, shekel, dinar, bezant and tremissis ──
+
+const HILL = book('hill-1899', 13, [
+	'The staters of Aegina average ·960 fine',
+	'those of Corinth ·961 to ·936.'
+]);
+const HILL_STATERS = 'hill-1899-staters';
+
+/** Head has no staters from 456 BCE, when Athens took the island; those after 404 are not valued. */
+export const AEGINA_STANDARDS: Standard[] = [
+	{
+		years: [-579, -430],
+		grams: 194 * GRAIN * 0.96,
+		tier: 'C',
+		how: '194 grains troy (12.57 g) at 0.960 fine, an average of analyses published in 1899: 12.07 g of silver (derived).',
+		cites: [doc('head-1911-aegina', 'Stater, 194 grs. Drachm, 97 grs.'), HILL],
+		source: HILL_STATERS
+	}
+];
+
+/** Hill gives a range without dates, so its middle stands for the whole period. */
+export const CORINTH_STANDARDS: Standard[] = [
+	{
+		years: [-569, -242],
+		grams: (130 * GRAIN * (0.961 + 0.936)) / 2,
+		low: 130 * GRAIN * 0.936,
+		high: 130 * GRAIN * 0.961,
+		tier: 'C',
+		how: '130 grains troy (8.42 g) at 0.936 to 0.961 fine, the middle taken for the whole period: 7.99 g of silver (derived).',
+		cites: [
+			doc('head-1911-corinth', [
+				'Thus the Corinthian stater of about 130 grs. would pass as a didrachm side by side with the tetradrachms of Athens'
+			]),
+			HILL
+		],
+		source: HILL_STATERS
+	}
+];
+
+/** Two reports 5% apart, so their middle. The laboratory data at York that would settle it was not seen. */
+export const TYRE_STANDARDS: Standard[] = [
+	{
+		years: [-125, 66],
+		grams: 14.17 * 0.945,
+		low: 14.17 * 0.92,
+		high: 14.17 * 0.97,
+		tier: 'C',
+		how: '14.17 g on average. One account puts the silver at about 92%, another at 94–97%, so the middle of the whole range, 94.5%: 13.39 g of silver (derived), give or take 3%.',
+		cites: [
+			book('ajdler-metrology-4', 8, [
+				'These shekels were issued from 126 BCE until 65-66 CE. They had an average weight of 14.17 gr.',
+				'Their silver fineness was about 92 %.'
+			]),
+			wiki('Tyrian shekel', 'with a purity level approaching 94-97%')
+		],
+		source: 'ajdler-tyre'
+	}
+];
+
+const LOCATELLI = (page: number, quote: string | string[]) => book('locatelli-2025', page, quote);
+const LOCATELLI_DINARS = 'locatelli-2025-dinars';
+
+/** The single dinar or masmudina; the dobla of about 4.6 g is two. */
+export const ALMOHAD_STANDARDS: Standard[] = [
+	{
+		years: [1147, 1269],
+		grams: 2.3 * 0.99,
+		tier: 'C',
+		how: '2.30 g at 99%: 2.277 g of gold (derived). This is the dinar of account and small coin; the large coin, the dobla, was two.',
+		cites: [
+			LOCATELLI(
+				33,
+				'weighed only 2.30 g and were made of nearly pure gold (99 per cent), although not quite 24 carats.'
+			)
+		],
+		source: LOCATELLI_DINARS
+	}
+];
+
+export const CRUSADER_BEZANT_STANDARDS: Standard[] = [
+	{
+		years: [1190, 1270],
+		grams: 3.44 * 0.678,
+		tier: 'C',
+		how: '3.44 g at 16.27 carats (67.8%): 2.33 g of gold (derived). The bezants of the 12th century were better, but no figure for them is sourced.',
+		cites: [
+			LOCATELLI(34, 'called Saracen bezants of c. 3.44 g and 16.27 carats (67.8 per cent)'),
+			LOCATELLI(
+				43,
+				'with the same fineness of 16.27 carats (67.8 per cent) up to c. 1270, but that was already the consequence of a twelfth-century decline.'
+			)
+		],
+		source: LOCATELLI_DINARS
+	}
+];
+
+/** The weight in theory, kept through all the changes of fineness. */
+const TREMISSIS_G = 1.516;
+const TREMISSIS_WEIGHT = doc('tomasini-1964', [
+	'were of 18 carat gold, and that until the reign of Egica (ca. 698) the tremissis was struck with the theoretical weight of 1.516 gms.'
+]);
+const YOON = (page: number, quote: string | string[]) => book('yoon-2026', page, quote);
+const tremissis = (
+	years: [Year, Year],
+	fineness: [number, number],
+	tier: Standard['tier'],
+	how: string,
+	cites: Standard['cites']
+): Standard => {
+	const grams = (TREMISSIS_G * (fineness[0] + fineness[1])) / 2;
+	return {
+		years,
+		grams,
+		...(fineness[0] < fineness[1]
+			? { low: TREMISSIS_G * fineness[0], high: TREMISSIS_G * fineness[1] }
+			: {}),
+		tier,
+		how: `${how} At 1.516 g in theory, ${grams.toFixed(2)} g of gold (derived); single coins vary.`,
+		cites: [...cites, TREMISSIS_WEIGHT],
+		source: 'yoon-2026-tremissis'
+	};
+};
+/** Between these the gold fell, or was restored, at an unknown pace: the years between are estimates. */
+export const TREMISSIS_STANDARDS: Standard[] = [
+	tremissis(
+		[584, 609],
+		[0.75, 0.75],
+		'C',
+		'Leovigild’s standard of 18 carats, 75% gold, kept for a generation.',
+		[
+			YOON(
+				46,
+				'The coinage remained stable for a generation, until the time of Gundemar (r. 610–612)'
+			)
+		]
+	),
+	tremissis(
+		[636, 641],
+		[0.5, 0.5],
+		'D',
+		'About 50% gold by the 640s, at the low point under Chintila and Tulga.',
+		[
+			YOON(47, 'Fineness declined to around 50% by the 640s'),
+			YOON(
+				48,
+				'during the reigns of Chintila (r. 636–639), Tulga (r. 639–642), and Egica (r. 687–702)'
+			)
+		]
+	),
+	tremissis(
+		[649, 672],
+		[0.7, 0.75],
+		'C',
+		'Restored by Chindaswinth to 70–75% gold, and steady under Recceswinth.',
+		[
+			YOON(47, [
+				'when it was restored to around 70% to 75%. After stability under Recceswinth (r. 649–672)'
+			])
+		]
+	),
+	tremissis(
+		[687, 701],
+		[0.3, 0.3],
+		'D',
+		'About 30% gold on average under Egica, the lowest point.',
+		[book('kurt-2019', 189, 'to an average of around 30%')]
+	),
+	tremissis(
+		[710, 710],
+		[0.7, 0.7],
+		'D',
+		'Toledo’s mint was back at about 70% gold at some point in Wittiza’s reign (702–710), placed at its end; other mints are not given.',
+		[
+			YOON(47, [
+				'At some point during the sole reign of Wittiza (r. 702–710), the mint of Toleto (present-day Toledo, in central Spain) returned to a fineness around 70%.'
+			])
+		]
+	)
+];
+
 // ── The catalogue ──
 
 const coin = (
@@ -658,5 +841,130 @@ export const BEFORE_1800: Currency[] = [
 		[1336, 1646],
 		'XAU',
 		'Vijayanagara coinage'
+	),
+	// R-137. From the first staters, about 580 or 570 BCE (Kroll and Waggoner 1984, p. 339), to the
+	// expulsion of the Aeginetans in 431 BCE (Head, p. 397). Coins after their return in 404 are left out.
+	coin(
+		'X-XGA',
+		'Aegina stater',
+		[
+			'stater',
+			'turtle',
+			'Aeginetan',
+			'Aeginetan stater',
+			'Aeginetic',
+			'Aigina',
+			'drachm',
+			'obol',
+			'ancient Greece'
+		],
+		'europe',
+		[-579, -430],
+		'XAG',
+		'Coinage of Aegina'
+	),
+	// From about 570–560 BCE, Kraay's "most probable time" (Kroll and Waggoner 1984, p. 335), to Head's
+	// last silver, before Aratus took the city in 243 BCE.
+	coin(
+		'X-XGK',
+		'Corinthian stater',
+		[
+			'stater',
+			'pegasus',
+			'Pegasi',
+			'colt',
+			'polos',
+			'Corinth',
+			'Korinthos',
+			'drachm',
+			'ancient Greece'
+		],
+		'europe',
+		[-569, -242],
+		'XAG',
+		'Stater'
+	),
+	// Dated by the city's era, year 1 (126/5 BCE) to 191 (65/66 CE).
+	coin(
+		'X-XTY',
+		'Tyrian shekel',
+		[
+			'shekel',
+			'sheqel',
+			'Tyre',
+			'Tyrian tetradrachm',
+			'tetradrachm',
+			'half-shekel',
+			'Temple tax',
+			'Phoenicia',
+			'Jerusalem',
+			'Judaea'
+		],
+		'asia',
+		[-125, 66],
+		'XAG',
+		'Tyrian shekel'
+	),
+	// From the taking of Marrakesh, 1147, to the dynasty's end there, 1269 (Locatelli, pp. 33 and 42).
+	coin(
+		'X-XAK',
+		'Almohad dinar',
+		[
+			'dinar',
+			'masmudina',
+			'massamutino',
+			'mazmudina',
+			'obole',
+			'dobla',
+			'Almohads',
+			'al-Andalus',
+			'Morocco'
+		],
+		'africa',
+		[1147, 1269],
+		'XAU',
+		'Almohad dinar'
+	),
+	// The years its weight and fineness are sourced for; the kingdom struck bezants earlier too (data-starts.ts).
+	coin(
+		'X-XCB',
+		'Crusader bezant',
+		[
+			'bezant',
+			'Saracen bezant',
+			'besantius saracenatus',
+			'dinar suri',
+			'Crusaders',
+			'Kingdom of Jerusalem',
+			'Acre',
+			'County of Tripoli',
+			'Outremer'
+		],
+		'asia',
+		[1190, 1270],
+		'XAU',
+		'Bezant'
+	),
+	// The royal coinage with Leovigild's facing busts, of about 584, to the conquest of 711. The kingdom
+	// struck tremisses in the emperors' names before, of no settled fineness.
+	coin(
+		'X-XVT',
+		'Visigothic tremissis',
+		[
+			'tremissis',
+			'tremis',
+			'triens',
+			'Visigoths',
+			'Visigothic Kingdom',
+			'Toledo',
+			'Hispania',
+			'Leovigild',
+			'Spain',
+			'Portugal'
+		],
+		'europe',
+		[584, 711],
+		'XAU',
+		'Visigothic coinage'
 	)
 ];

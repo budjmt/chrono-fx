@@ -85,15 +85,15 @@ describe('checkContinuity', () => {
 		() => {
 			// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
 			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
-			// and the kārṣāpaṇa to 1 BCE (R-024), so those are left out too.
-			expect(checkContinuity(without('X-XRD', 'X-XPA'), history)).toEqual([
+			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137), so those are left out too.
+			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XTY'), history)).toEqual([
 				'continuity: no currency converts to today in 9–94'
 			]);
-			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN'), history)).toEqual([
+			expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN', 'X-XTY'), history)).toEqual([
 				'continuity: no currency converts to today in 9–94'
 			]);
 			expect(
-				checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN'), history)
+				checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN', 'X-XTY'), history)
 			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574.
@@ -107,13 +107,24 @@ describe('checkContinuity', () => {
 			// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
 			// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
 			// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
-			// left out as well, and so is the Almoravid dinar (1058–1147, R-130).
+			// left out as well, and so are the Almoravid (1058–1147, R-130) and Almohad dinars (1147–1269, R-137).
 			expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
 			expect(
 				checkContinuity(
-					without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC', 'X-IEB', 'X-XAM'),
+					without(
+						'X-XEP',
+						'X-XBH',
+						'X-CNW',
+						'X-RUG',
+						'X-EGF',
+						'X-IND',
+						'X-INC',
+						'X-IEB',
+						'X-XAM',
+						'X-XAK'
+					),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 1093–1170']);

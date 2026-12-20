@@ -719,6 +719,13 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
 	'X-ITO': ['IT'], // the Kingdom of Sicily (R-122)
+	// R-137
+	'X-XGA': ['GR'],
+	'X-XGK': ['GR'],
+	'X-XTY': ['LB', 'IL', 'PS'], // Tyre, and Jerusalem, where it paid the Temple tax
+	'X-XAK': ['MA', 'ES', 'DZ', 'TN'],
+	'X-XCB': ['IL', 'LB', 'PS'],
+	'X-XVT': ['ES', 'PT'],
 	// R-130
 	'X-DEI': ['DE', 'AT', 'CZ'], // the Holy Roman Empire
 	'X-DEL': ['DE'],
@@ -823,6 +830,11 @@ export const PLACES: Record<string, string[]> = {
 	'X-DES': ['Frankfurt', 'Bavaria', 'Baden', 'Württemberg'],
 	'X-ESN': ['Navarre'],
 	'X-ITP': ['Pisa'],
+	'X-XGA': ['Aegina'], // R-137
+	'X-XGK': ['Corinth'],
+	'X-XTY': ['Tyre'],
+	'X-XCB': ['Jerusalem', 'Crusader'],
+	'X-XVT': ['Visigothic Kingdom', 'Hispania'],
 	'X-DEI': ['Holy Roman Empire'],
 	'X-DEL': ['Lübeck'],
 	'X-NLL': ['Dutch Republic'],
@@ -4029,6 +4041,46 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Silver 5 gulden of the Free City of Danzig, 1923'
+	},
+	// R-137
+	'X-XGA': {
+		file: 'Aigina - 480-457 BC - silver stater - turtle - incusum - Berlin MK AM.jpg',
+		shape: 'coin',
+		crop: { x: 0.172, y: 0.13, width: 0.655, height: 0.735 },
+		trim: false,
+		alt: 'Stater of Aegina with its turtle, about 480–457 BCE'
+	},
+	'X-XGK': {
+		file: 'Corinth - 350-338 BC - silver stater - Pegasos - head of Athena - Berlin MK AM.jpg',
+		shape: 'coin',
+		crop: { x: 0.157, y: 0.137, width: 0.688, height: 0.672 },
+		trim: false,
+		alt: 'Stater of Corinth with Pegasus, about 350–338 BCE'
+	},
+	'X-XTY': {
+		file: 'TyrianHalfShekel102-101-BNF-Gallica.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Half-shekel of Tyre, Melqart’s head, 102–101 BCE'
+	},
+	'X-XAK': {
+		file: "Abu Muhammad 'Abd Allah - Almohad AV Dinar 10401144.jpg",
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Double dinar (dobla) of the Almohad caliph Abu Muhammad, 1224–1227'
+	},
+	'X-XCB': {
+		file: 'Two crusader gold bezants minted in the Kingdom of Jerusalem in the 1250s.jpg',
+		shape: 'coin',
+		crop: { x: 0.037, y: 0.13, width: 0.4, height: 0.74 },
+		trim: false,
+		alt: 'Gold bezant of the Kingdom of Jerusalem, 1250s'
+	},
+	'X-XVT': {
+		file: 'Chindaswinth tremissis 642 76001708.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Tremissis of King Chindaswinth, struck at Seville, 642–653'
 	},
 	// R-130. The note's print, beside its printing plate.
 	'X-CNZ': {

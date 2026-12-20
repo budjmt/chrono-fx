@@ -51,13 +51,19 @@ import {
 	SHAHI_STANDARDS
 } from './deyell.js';
 import {
+	AEGINA_STANDARDS,
+	ALMOHAD_STANDARDS,
 	ALMORAVID_STANDARDS,
 	BEFORE_1800,
+	CORINTH_STANDARDS,
+	CRUSADER_BEZANT_STANDARDS,
 	LION_DOLLAR_STANDARDS,
 	LUBECK_MARK_STANDARDS,
 	PRAGUE_GROSCHEN_STANDARDS,
 	PRUSSIAN_MARK_STANDARDS,
 	REICHSTHALER_STANDARDS,
+	TREMISSIS_STANDARDS,
+	TYRE_STANDARDS,
 	VIJAYANAGARA_STANDARDS,
 	YUAN_PAPER_STANDARDS
 } from './before-1800.js';
@@ -12891,6 +12897,14 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-PLT', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRUSSIAN_MARK_STANDARDS) },
 	{ id: 'X-XAM', hub: 'XAU', reach: 0, anchors: anchorsOf(ALMORAVID_STANDARDS) },
 	{ id: 'X-INY', hub: 'XAU', reach: 0, anchors: anchorsOf(VIJAYANAGARA_STANDARDS) },
+	// R-137
+	{ id: 'X-XGA', hub: 'XAG', reach: 0, anchors: anchorsOf(AEGINA_STANDARDS) },
+	{ id: 'X-XGK', hub: 'XAG', reach: 0, anchors: anchorsOf(CORINTH_STANDARDS) },
+	{ id: 'X-XTY', hub: 'XAG', reach: 0, anchors: anchorsOf(TYRE_STANDARDS) },
+	{ id: 'X-XAK', hub: 'XAU', reach: 0, anchors: anchorsOf(ALMOHAD_STANDARDS) },
+	{ id: 'X-XCB', hub: 'XAU', reach: 0, anchors: anchorsOf(CRUSADER_BEZANT_STANDARDS) },
+	// Its longest gap, 609 to 636, is a gradual decline.
+	{ id: 'X-XVT', hub: 'XAU', reach: 30, anchors: anchorsOf(TREMISSIS_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },

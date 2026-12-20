@@ -990,6 +990,30 @@ export const CONTEXT: Record<
 		context:
 			'The florin’s price in silver coins, from the papal accounts Schäfer gathered: 12 gros tournois in 1302 (D) and 24 Venetian grossi in 1309, 1317 and 1321–1323 (C). They put gold at 13.5 and 14.4 times its weight in silver. Years between are interpolated (E).'
 	},
+	'hill-1899-staters': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The staters of Aegina (580–431 BCE) and Corinth (570–243 BCE) by their silver: the usual full weight in grains, from Head, at the fineness Hill gives from old analyses, 0.960 for Aegina and 0.936–0.961 for Corinth. One figure stands for each whole period.'
+	},
+	'ajdler-tyre': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Tyrian shekel, 126 BCE – 66 CE: 14.17 g on average, at 94.5% silver, the middle of two accounts (about 92%, and 94–97%). The laboratory measurements were not seen.'
+	},
+	'locatelli-2025-dinars': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Almohad dinar (2.30 g at 99%) and the crusaders’ Saracen bezant (3.44 g at 67.8%, about 1190–1270), by their gold, from a history of the florin.'
+	},
+	'yoon-2026-tremissis': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Visigothic tremissis by its gold, 584–710: 1.516 g in theory, at 75% gold at first, about 50% by 640, 70–75% again under Recceswinth, about 30% under Egica, and 70% at Toledo at the end. Measured by specific gravity, which errs low. The years between are estimates.'
+	},
 	'peng-1994-yuan': {
 		group: 'fx',
 		tier: 'C',

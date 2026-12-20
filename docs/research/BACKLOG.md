@@ -175,7 +175,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | handed-off | Claude Code | R-129                                        |
-| [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | handed-off | Claude Code | R-130                                        |
+| [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
 
 Next free ID: **R-138**.
 
@@ -5294,9 +5294,9 @@ Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([repo
 
 P3 · Suited to: Deep Research, Claude Code · Origin: [R-130](#r-130) (2026-12-20)
 
-**Handed off 2026-12-20 by Claude Code** ([report](investigations/R-137-older-fineness/REPORT.md), [handoff](investigations/R-137-older-fineness/HANDOFF.md)).
-Six can now be proposed: the crusader bezant, the Almohad dinar, the staters of Aegina and Corinth, the Tyrian shekel and the Visigothic tremissis. Which to add is
-the user's decision. Trebizond, Ragusa and the Song and Jin notes still lack a usable figure.
+**Done 2026-12-20 by Claude Code** ([report](investigations/R-137-older-fineness/REPORT.md), [handoff](investigations/R-137-older-fineness/HANDOFF.md)). The user chose all six that a fineness was found for: the crusader bezant, the Almohad dinar,
+the staters of Aegina and Corinth, the Tyrian shekel and the Visigothic tremissis. Trebizond, Ragusa and the Song and Jin notes still lack a usable figure. Tyre's silver is the middle of two accounts (92% and 94–97%) until the York archive's
+measurements are read.
 
 R-130 looked at these and could not propose them, mostly for want of one figure. What was found for each is in its
 [report, "Not proposed"](investigations/R-130-before-1800-currencies/REPORT.md#not-proposed).

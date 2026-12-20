@@ -3498,6 +3498,19 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
 	}),
+	// R-137: display only.
+	link('X-XAM', 'X-XAK', '1147', 2.277 / 3.687, 'D', {
+		...OFFICIALS(
+			'X-XAM → X-XAK',
+			book(
+				'locatelli-2025',
+				42,
+				'when the Almohads succeeded in conquering the Almoravid territories and introduced their own gold dinars.'
+			)
+		),
+		informational: true,
+		note: 'The Almohads “introduced their own gold dinars” as they took the Almoravids’ lands, between 1147 and 1172. By gold, 2.28 g against 3.69 g: 0.62 of an Almoravid dinar (derived); no official rate is known. Each converts by its own value, not through this link.'
+	}),
 	// R-130: currencies from before 1800. All display only.
 	link('X-CNW', 'X-CNZ', '1260', 1000, 'D', {
 		...WIKI('Jiaochao', '2026-12-19'),

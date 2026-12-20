@@ -4752,6 +4752,67 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/dieausgabendera00schgoog'
 		}
 	},
+	// R-137: older currencies that lacked a fineness.
+	'hill-1899-staters': {
+		id: 'hill-1899-staters',
+		name: 'Hill, A Handbook of Greek and Roman Coins (1899), and Head, Historia Numorum (1911): staters of Aegina and Corinth',
+		url: 'https://archive.org/details/handbookofgreekr00hillrich',
+		license: 'Public domain (1899 and 1911)',
+		ref: {
+			type: 'book',
+			author: 'Hill, G. F.',
+			date: '1899',
+			title: 'A Handbook of Greek and Roman Coins',
+			detail: 'p. 13; with Head, B. V. (1911), Historia Numorum, pp. 396 and 399',
+			publisher: 'Macmillan, London',
+			url: 'https://archive.org/details/handbookofgreekr00hillrich'
+		}
+	},
+	'ajdler-tyre': {
+		id: 'ajdler-tyre',
+		name: 'Ajdler, Talmudic Metrology IV, and Wikipedia: the Tyrian shekel’s weight and silver',
+		url: 'https://web.archive.org/web/20260913205651/http://www.ajdler.com/jjajdler/shiracoins7.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Ajdler, J. J.',
+			title: 'Talmudic Metrology IV: The Halakhic Currency',
+			detail: 'author’s copy, p. 8; with Wikipedia, “Tyrian shekel”',
+			retrieved: '2026-12-20',
+			url: 'https://web.archive.org/web/20260913205651/http://www.ajdler.com/jjajdler/shiracoins7.pdf'
+		}
+	},
+	'locatelli-2025-dinars': {
+		id: 'locatelli-2025-dinars',
+		name: 'Locatelli, The Florentine Florin (2025): the Almohad dinar and the crusader bezant',
+		url: 'https://library.oapen.org/handle/20.500.12657/101219',
+		license: 'Open access; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Locatelli, S.',
+			date: '2025',
+			title: 'The Florentine Florin: The Politics and Culture of Money in the Middle Ages',
+			detail: 'pp. 33–34 and 42–43',
+			publisher: 'Manchester University Press',
+			url: 'https://library.oapen.org/handle/20.500.12657/101219'
+		}
+	},
+	'yoon-2026-tremissis': {
+		id: 'yoon-2026-tremissis',
+		name: 'Yoon (2026), Kurt (2019) and Tomasini (1964): the Visigothic tremissis’s gold',
+		url: 'https://doi.org/10.22618/TP.CEVKB.2026.246.003',
+		license: 'Open access; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Yoon, D.',
+			date: '2026',
+			title: 'Innovation and Adaptation in Visigothic Coinage',
+			container: 'Coinage and Economy in the Visigothic Kingdom and Beyond',
+			detail: 'pp. 46–48; with Kurt (2019), p. 189, and Tomasini (1964)',
+			retrieved: '2026-12-20',
+			url: 'https://doi.org/10.22618/TP.CEVKB.2026.246.003'
+		}
+	},
 	// R-130: currencies from before 1800.
 	'peng-1994-yuan': {
 		id: 'peng-1994-yuan',

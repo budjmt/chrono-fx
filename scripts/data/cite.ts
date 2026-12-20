@@ -2763,6 +2763,28 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://de.wikipedia.org/w/index.php?title=Ephraimiten&action=render',
 		html: true
 	},
+	// R-137: older currencies that lacked a fineness.
+	'head-1911-aegina': {
+		citation:
+			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 394–398',
+		url: 'https://snible.org/coins/hn/aegina.html',
+		text: 'https://snible.org/coins/hn/aegina.html',
+		html: true
+	},
+	'head-1911-corinth': {
+		citation:
+			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 398–405',
+		url: 'https://snible.org/coins/hn/corinthia.html',
+		text: 'https://snible.org/coins/hn/corinthia.html',
+		html: true
+	},
+	'tomasini-1964': {
+		citation:
+			'Tomasini, W. J. (1964). The Barbaric Tremissis in Spain and Southern France: Anastasius to Leovigild. New York: American Numismatic Society',
+		url: 'https://numismatics.org/digitallibrary/ark:/53695/nnan67399',
+		text: 'https://numismatics.org/digitallibrary/ark:/53695/nnan67399',
+		html: true
+	},
 	// R-130: currencies from before 1800.
 	'scirep-almoravid-2024': {
 		citation:
@@ -3300,6 +3322,40 @@ export const BOOKS = {
 	// R-104: the Ceylon rix-dollar under the Dutch, valued in pence, and the first British years. Public
 	// domain (Codrington died in 1942). The Tamil Virtual Academy's scan; its text layer is Tamil OCR, so the
 	// pages cited are read by OCR in English. Printed pages.
+	// R-137: the silver of Aegina's and Corinth's staters. Public domain (1899).
+	'hill-1899': {
+		citation: 'Hill, G. F. (1899). A Handbook of Greek and Roman Coins. London: Macmillan',
+		url: 'https://archive.org/details/handbookofgreekr00hillrich',
+		file: '.cache/books/hill-1899.pdf',
+		offset: 22,
+		// p. 13, checked on the page image: the raised points before the figures are lost.
+		fixes: [
+			['average 960 fine', 'average ·960 fine'],
+			['Corinth 961 to\n936', 'Corinth ·961 to ·936']
+		]
+	},
+	// R-137: the Visigothic tremissis's gold by reign. Both open access.
+	'kurt-2019': {
+		citation:
+			'Kurt, A. (2019). Visigothic Currency in its Making and Movement: A Varying State of Circumstances. Visigothic Symposia 3, 165–197',
+		url: 'https://visigothicsymposia.org/wp-content/uploads/2019/06/kurt-visigothic-currency-visigothic-symposia-3-2019-165-197.pdf',
+		file: '.cache/books/kurt-2019.pdf',
+		offset: -164
+	},
+	'yoon-2026': {
+		citation:
+			'Yoon, D. (2026). Innovation and Adaptation in Visigothic Coinage. In A. Kurt (Ed.), Coinage and Economy in the Visigothic Kingdom and Beyond. Budapest: Trivent',
+		url: 'https://doi.org/10.22618/TP.CEVKB.2026.246.003',
+		file: '.cache/books/yoon-2026.pdf',
+		offset: -42
+	},
+	// R-137: the Tyrian shekel. The author's own copy; cited for facts with short quotes.
+	'ajdler-metrology-4': {
+		citation: 'Ajdler, J. J. Talmudic Metrology IV: The Halakhic Currency (author’s copy)',
+		url: 'https://web.archive.org/web/20260913205651/http://www.ajdler.com/jjajdler/shiracoins7.pdf',
+		file: '.cache/books/ajdler-metrology-4.pdf',
+		offset: 0
+	},
 	// R-130: the Yuan's paper money. Under copyright: short quotes.
 	'von-glahn-1996': {
 		citation:

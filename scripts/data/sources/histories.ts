@@ -103,6 +103,101 @@ const LATER_LEEWARDS = en(
 );
 
 export const HISTORIES: History[] = [
+	// R-137: older currencies whose fineness was found later.
+	{
+		id: 'X-XGA',
+		excerpts: [
+			en(
+				book('kroll-waggoner-1984', 339, [
+					'points to a sixth century date for the earliest coinage of Aegina as well.'
+				])
+			),
+			en(
+				wiki('Coinage of Aegina', [
+					'The front has a sea turtle design, while the back has a punch mark, found on most coins at that time.',
+					'The coins with \'turtle\' design are considered "an important early trading currency".'
+				])
+			),
+			en(
+				doc('head-1911-aegina', [
+					'In B.C. 456 Aegina was made tributary to Athens; and in B.C. 431 the inhabitants were expelled en masse'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XGK',
+		excerpts: [
+			en(
+				book('kroll-waggoner-1984', 335, [
+					'Kraay has suggested ca. 570-560 as the most probable time for the start of Group I'
+				])
+			),
+			en(
+				doc('head-1911-corinth', [
+					'Thus the Corinthian stater of about 130 grs. would pass as a didrachm side by side with the tetradrachms of Athens, while the Corinthian drachm (1/3 stater) of about 44 grs. was practically equivalent to an Aeginetic hemidrachm.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XTY',
+		excerpts: [
+			en(
+				book('ajdler-metrology-4', 8, [
+					'The tradition of the Phoenician shekel was adopted by the city of Tyre when it gained its independence in 126 BCE and began to issue shekels.',
+					'In particular, the yearly obligation of payment of the half shekel was expressed in the Tyrian shekel.'
+				])
+			),
+			en(wiki('Tyrian shekel', 'They were replaced by the First Jewish Revolt coinage in 66 AD.'))
+		]
+	},
+	{
+		id: 'X-XAK',
+		excerpts: [
+			en(
+				wiki('Almohad dinar', [
+					'The Almohad dinar is the gold coin minted in the Muslim West under Almohad rule.',
+					'It includes a square motif on the obverse'
+				])
+			),
+			en(
+				LOCATELLI(33, [
+					'The Almohad dinars, also known as masmudini or massamutini in Christian Europe, weighed only 2.30 g'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XCB',
+		excerpts: [
+			en(
+				wiki('Bezant', [
+					'the gold coins minted in the Kingdom of Jerusalem and County of Tripoli were termed "Saracen bezants" (besantius saracenatus), or "fake dinars" (dīnār ṣūrī), since they were modelled on the Fatimid dinar.'
+				])
+			),
+			en(
+				LOCATELLI(43, [
+					'Saracen bezants continued to be produced in the Crusader states with the same fineness of 16.27 carats (67.8 per cent) up to c. 1270'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XVT',
+		excerpts: [
+			en(
+				wiki('Visigothic coinage', [
+					'Only tremisses were minted in this period, and the purity of the gold used diminished over time. The coins bear the name of the king and also the name of the mint where they were struck.'
+				])
+			),
+			en(
+				book('yoon-2026', 48, [
+					'At moments of royal attention, they could achieve highly controlled results, but most of the time the standards of weight and fineness were variable and prone to gradual decay.'
+				])
+			)
+		]
+	},
 	// R-130: currencies from before 1800.
 	{
 		id: 'X-CNZ',

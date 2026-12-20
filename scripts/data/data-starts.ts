@@ -25,6 +25,8 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).
 	'X-PLT', // Prussian mark
 	'X-DEL', // Lübeck mark
+	// The first years its gold is sourced for; better ones were struck before (R-137).
+	'X-XCB', // Crusader bezant
 	// The first year with a value, and the oldest coin seen: both khanates struck silver before (R-124).
 	'X-UZV', // Khivan tenga
 	'X-UZQ', // Kokandi tenga

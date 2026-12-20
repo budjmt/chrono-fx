@@ -1,6 +1,6 @@
 # R-137: older currencies that lack a published fineness
 
-Claude Code, 2026-12-20. Years in the CSV are astronomical (1 BCE = 0). Arithmetic is marked derived. A grain is 0.06479891 g.
+Claude Code, 2026-12-20; revised the same day when the six were added. Years in the CSV are astronomical (1 BCE = 0). Arithmetic is marked derived. A grain is 0.06479891 g.
 
 ## Summary
 
@@ -11,9 +11,9 @@ Six of the currencies can now be proposed; five cannot.
 | 1    | Crusader (Saracen) bezant       | 1190–1270 CE    | 2.332 gold              | C       | yes                             |
 | 2    | Almohad dinar                   | 1147–1269 CE    | 2.277 gold              | C       | yes                             |
 | 3    | Aegina stater                   | 580–431 BCE     | 12.07 silver            | C       | yes                             |
-| 4    | Corinthian stater               | 500–243 BCE     | 7.99 silver (7.88–8.10) | C       | yes                             |
+| 4    | Corinthian stater               | 570–243 BCE     | 7.99 silver (7.88–8.10) | C       | yes                             |
 | 5    | Tyrian shekel                   | 126 BCE – 66 CE | 13.39 silver (13.0–13.7) | C      | yes, though its sources are weak |
-| 6    | Visigothic tremissis            | 584–711 CE      | 1.137 falling to 0.455 gold | C, D | your choice: rough after 611    |
+| 6    | Visigothic tremissis | 584–711 CE | 1.137 falling to 0.455 gold, and back | C, D | yes: sourced by reign |
 
 ## 1. Crusader bezant
 
@@ -34,9 +34,9 @@ Locatelli, p. 33: the "Almohad dinars, also known as masmudini or massamutini in
 ## 3. Aegina stater
 
 - **Weight:** Head, _Historia Numorum_, p. 396: "Stater, 194 grs. Drachm, 97 grs. … Obol, 16 grs."; 12.57 g.
-- **Fineness:** G. F. Hill, _A Handbook of Greek and Roman Coins_ (1899), p. 13 (page image): "The staters of Aegina average ·960 fine; those of Corinth ·961 to ·936." G. Bransbourg (Yale working paper, 2024, PDF p. 27) has them "generally over 98% purity".
-- **Value:** 12.571 × 0.960 = 12.07 g of silver; at 0.98, 12.32 g (derived). Hill is used because his is an average of analyses; the other is the high side.
-- **Dates:** Bransbourg: "probably 580–570 BCE". Head has no staters from 456 to 431, and in 431 "the inhabitants were expelled en masse". Coins resumed after 404, not proposed.
+- **Fineness:** G. F. Hill, _A Handbook of Greek and Roman Coins_ (1899), p. 13 (page image): "The staters of Aegina average ·960 fine; those of Corinth ·961 to ·936."
+- **Value:** 12.571 × 0.960 = 12.07 g of silver (derived). Newer analyses (Gale, Gentner and Wagner 1980) are in print only, not seen.
+- **Dates:** J. H. Kroll and N. M. Waggoner (_AJA_ 88, 1984), p. 339, place the first coins "around 580 or 570". Head has no staters from 456 to 431, and in 431 "the inhabitants were expelled en masse". Coins resumed after 404, not proposed.
 - **Units:** 2 drachms, 12 obols.
 - **Against the app:** the Aeginetan drachm would hold 6.03 g against the Athenian drachma's 4.31 g, 1.40 to one.
 - **Picture:** _Aigina - 480-457 BC - silver stater - turtle - incusum - Berlin MK AM.jpg_, CC BY-SA 4.0 (looked at for R-130).
@@ -47,24 +47,30 @@ Locatelli, p. 33: the "Almohad dinars, also known as masmudini or massamutini in
 - **Fineness:** Hill, as above. He gives a range without dates, so its middle, 0.9485, is used for the whole period.
 - **Value:** 8.424 × 0.9485 = 7.99 g of silver, 7.88 to 8.10 (derived). Two Athenian drachmas in the app are 8.62 g, 7% more.
 - **Units:** 3 drachms: Head gives the Corinthian drachm as "1/3 stater".
-- **Dates:** Head's dated classes run from "Circ. B.C. 500–430" to "300–243". Earlier coins exist and are left out.
-- **Pictures:** Commons has several staters of about 350 BCE (CC BY-SA 4.0), only some 500 pixels wide.
+- **Dates:** Kroll and Waggoner, p. 335: "Kraay has suggested ca. 570-560 as the most probable time for the start of Group I". Head's dated classes end with "300–243".
+- **Picture:** _Corinth - 350-338 BC - silver stater - Pegasos - head of Athena - Berlin MK AM.jpg_, CC BY-SA 4.0.
 
 ## 5. Tyrian shekel
 
-- **Weight and fineness:** J. J. Ajdler, "Talmudic Metrology IV" (_B.D.D._ 22, 2009), PDF p. 8: issued "from 126 BCE until 65–66 CE. They had an average weight of 14.17 gr. … Their silver fineness was about 92 %."
+- **Weight and fineness:** J. J. Ajdler, "Talmudic Metrology IV" (the author's copy), p. 8: issued "from 126 BCE until 65–66 CE. They had an average weight of 14.17 gr. … Their silver fineness was about 92 %."
 - **Against that:** 97%, with 94% in 44–15 BCE, from X-ray tests of 833 coins by M. Notis and A. Shugar in 2007, as a guide who supplied the coins' database reports on his own website. Their paper was not found. X-rays read the surface, which is often richer in silver than the core.
   A search summary also gave 97% for Butcher and Ponting (_Levant_ 41, 2009); the article is not open and was not read.
 - **Value:** 14.17 × 0.945 = 13.39 g of silver, 13.04 to 13.74 (derived). The middle is a choice between two reports, 5% apart.
 - **Where the last ones were struck** (Tyre or Jerusalem) is disputed and does not change the value.
-- **Picture:** not searched successfully: Commons's search was failing.
+- **Picture:** _TyrianHalfShekel102-101-BNF-Gallica.jpg_, CC0: the half, of the same design. The _Sicle, Tyr_ from the same library is a Persian-period coin, not this one.
+- **The York archive** (Archaeology Data Service): the user saved its introduction on 2026-12-20. It has no figure for Tyre; the measurements are on its Downloads page, not seen. It warns that older surface X-ray tests read "far too high" where coins were
+  alloyed with copper, which is a reason not to take 97% as it stands.
 
 ## 6. Visigothic tremissis
 
 - **Standard:** W. J. Tomasini, _The Barbaric Tremissis in Spain and Southern France_ (American Numismatic Society, 1964), reporting Grierson (1953): "Leovigild's facing busts, as all later Visigothic national coinage, were of 18 carat gold, and … until the reign of Egica (ca. 698) the tremissis was struck with the theoretical weight of 1.516 gms." The facing busts date from 584.
-- **What was struck:** A. Kurt, "Visigothic Currency in its Making and Movement" (_Visigothic Symposia_ 3, 2018–19), p. 188: in "the three decades before Chindaswinth … weights swung wildly and fineness dipped to approximately 50% on average"; he then tightened the fineness. Page 189: under Ervig and Egica it "begins the drop to its lowest point, to an average of around 30%".
-- **Values (derived):** 1.137 g of gold in 584–611 (C); 0.758 in 612–641 (D); 1.137 in 642–679 (D, the standard, with no test of it); 0.455 in 687–711 (D). The two scholars disagree about 612–641: Kurt, later and from tests, is followed. The years given to each step are this report's reading.
-- **Weak point:** weights varied too, so a real coin could be well off. The name of the unit could also be the solidus of three tremisses.
+- **What was struck:** D. Yoon, "Innovation and Adaptation in Visigothic Coinage" (2026, open access, doi:10.22618/TP.CEVKB.2026.246.003), from specific-gravity tests in a set of 627 coins. Page 46: around 75%, and "stable for a generation, until
+  the time of Gundemar (r. 610–612)". Page 47: "around 50% by the 640s", then under Chindaswinth "restored to around 70% to 75%", with "stability under Recceswinth"; late in the kingdom Toledo "returned to a fineness around 70%". Page 48: lowest under
+  Chintila, Tulga and Egica. A. Kurt, "Visigothic Currency in its Making and Movement" (_Visigothic Symposia_ 3, 2019), p. 189, has "an average of around 30%" at the last low point.
+- **Values (derived):** 1.137 g of gold in 584–609 (C), 0.758 in 636–641 (D), 1.099 in 649–672 (C), 0.455 in 687–701 (D), 1.061 in 710 (D, Toledo only). The years between are joined: the first decline was gradual, by Yoon's account.
+- **Where the two differ:** Kurt (p. 188) has 50% as the average of "the three decades before Chindaswinth"; Yoon has a gradual fall to it. Yoon is later and gives it reign by reign, so is followed.
+- **Limits:** Yoon's note 8 gives 78–83% by X-ray and 70–75% by specific gravity for the first standard. Weights varied too. The kingdom struck tremisses in the emperors' names before 584, of no settled fineness.
+- **Picture:** _Chindaswinth tremissis 642 76001708.jpg_, CC BY-SA 3.0.
 
 ## Not proposed
 
@@ -75,13 +81,13 @@ Locatelli, p. 33: the "Almohad dinars, also known as masmudini or massamutini in
 
 ## Searches that failed or were refused
 
-- The Archaeology Data Service (Wood, Ponting and Butcher's data, doi:10.5284/1035238) and Taylor & Francis show a browser check. Neither was got round. The first should settle Tyre.
+- The Archaeology Data Service (Ponting and Butcher's data, doi:10.5284/1035238) and Taylor & Francis show a browser check. Neither was got round. The first should settle Tyre.
 - Gale, Gentner and Wagner (1980) on Aegina's silver is print only. A copy of Kurt's 2020 book on a file-sharing site was not opened.
 - Commons answered few searches, so more pictures may exist.
 
 ## Unverified leads
 
-Gordus and Metcalf on the crusader bezants before 1187; Bartlett, Yoon and Pliego (2017) on the tremissis; Notis and Shugar (2007) on Tyre.
+Gordus and Metcalf on the crusader bezants before 1187; Bartlett, Yoon and Pliego (2017) on the tremissis before 584 (open on Zenodo, record 18762004, not read); Notis and Shugar (2007) on Tyre.
 
 ## Licences
 

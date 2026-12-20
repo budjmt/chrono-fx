@@ -5,7 +5,7 @@
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
-import { book, factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
+import { book, doc, factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
 import { OLDER_SUBUNITS } from './older-currencies.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
@@ -207,6 +207,15 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	'X-XTB': {
 		units: [unit(15, 'skar')],
 		cite: wiki('Tibetan tangka', 'It was subdivided into 15 skar')
+	},
+	// R-137
+	'X-XGA': {
+		units: [unit(2, 'drachm'), unit(12, 'obol')],
+		cite: doc('head-1911-aegina', ['Stater, 194 grs. Drachm, 97 grs.', 'Obol, 16 grs.'])
+	},
+	'X-XGK': {
+		units: [unit(3, 'drachm')],
+		cite: doc('head-1911-corinth', 'the Corinthian drachm (1/3 stater) of about 44 grs.')
 	},
 	// R-130
 	'X-CZG': {
