@@ -11,6 +11,7 @@
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
+	garciaModerna,
 	book,
 	daiIchi1909,
 	doc,
@@ -1211,6 +1212,57 @@ export const OLDER: OlderCurrency[] = [
 		units: {
 			units: [u(8, 'real', 'reales')],
 			quote: 'It replaced the Haitian gourde at par and was divided into 8 reales.'
+		}
+	},
+	{
+		// One paper money: the decree of 11 February 1870 names its issues and retires them all at one rate.
+		id: 'X-DOT',
+		name: 'Dominican paper peso (1865–1870)',
+		aliases: [
+			'peso',
+			'papel moneda',
+			'billetes del tesoro',
+			'junta de crédito',
+			'Dominican Republic',
+			'República Dominicana',
+			'Santo Domingo'
+		],
+		issuers: ['DO'],
+		region: 'americas',
+		years: [1865, 1870],
+		economy: 'DO',
+		cite: garciaModerna(
+			34,
+			'disponiendo el 23 la emisión por el tesoro de la República, bajo la garantía de la junta de crédito nacional, de un valor de cien mil pesos fuertes en billetes'
+		),
+		units: {
+			units: [u(100, 'centavo', 'centavos')],
+			quote: 'billetes de los tipos de cinco, diez, veinte y cuarenta centavos'
+		}
+	},
+	{
+		id: 'X-DOS',
+		name: 'Dominican silver peso (1877–1905)',
+		aliases: [
+			'peso',
+			'peso plata',
+			'clavao',
+			'papeletas de Lilís',
+			'Dominican Republic',
+			'República Dominicana',
+			'Santo Domingo'
+		],
+		issuers: ['DO'],
+		region: 'americas',
+		years: [1877, 1905],
+		economy: 'DO',
+		cite: wiki(
+			'Dominican peso',
+			'The Dominican Republic decimalized in 1877, subdividing the peso into 100 centavos.'
+		),
+		units: {
+			units: [u(100, 'centavo', 'centavos')],
+			quote: 'The Dominican Republic decimalized in 1877, subdividing the peso into 100 centavos.'
 		}
 	},
 	{

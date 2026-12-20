@@ -2721,6 +2721,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
 - **Colombia (`COP`, now from 1819):** 17.17 g, and 18.11 g from 1826, by the small coin of 8 dineros that people used; the full peso of 24.43 g, the app's figure before, is the top of the range. C, D from 1822.
 - **Dominican Republic (`X-DOR`, 1844–1861):** paper pesos to the silver peso, from García's _Compendio_: the customs' rates, 10 in 1848 to 50 in 1854 (D to 1850, then C), market rates in 1856–58 (C, 1857 D), and 250
   at the end in 1861 (B). No rate for 1844–47 and 1859–60.
+- **Dominican Republic after 1865:** the Treasury's paper (`X-DOT`, 1865–1870) from García, vol. 4, and a US consul, per Mexican silver peso: 7.14 in 1867 (C, derived), 400 from 1868 (D, C in 1869, B in 1870). The peso of 1877–1905 (`X-DOS`): the Mexican dollar to 1896 (D, but C for 1889–94), US consuls' rates in 1897–98 (C), and 5 to the US dollar from 1899 (C), by law in 1905 (B; Schoenrich 1918).
 - **Licences:** the 19th-century books and laws are in the public domain. Flatt (`flatt-1988`, American Numismatic Society) is CC BY-NC, and Dargent is in copyright: figures with short quotations only.
 
 ### Histories: the ten weakest pages (2026-12-20, R-128)

@@ -22,7 +22,10 @@ import {
 	type Citation,
 	butlin1953,
 	dargent2021,
+	commercialRelations,
 	garciaCompendio,
+	garciaModerna,
+	schoenrich1918,
 	eckfeldt1852,
 	flatt1988,
 	simons1868,
@@ -5766,6 +5769,41 @@ export const HISTORIES: History[] = [
 				eckfeldt1852(
 					2,
 					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DOT',
+		excerpts: [
+			es(
+				garciaModerna(
+					149,
+					'las oficinas fiscales aceptarían como metálico el papel moneda circulante, al cambio de cinco unidades de papel por una en dinero fuerte'
+				)
+			),
+			es(
+				garciaModerna(
+					169,
+					'el papel moneda, que por la voluntad de los tenedores había desaparecido de la circulación'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DOS',
+		excerpts: [
+			en(
+				commercialRelations(
+					'1896–97',
+					763,
+					'The currency of the country consists of the depreciated paper of the National Bank, and of Dominican silver money. The new Dominican silver dollar is so much cheaper than the Mexican dollar, that this last has in consequence been promptly driven out of the country.'
+				)
+			),
+			en(
+				schoenrich1918(
+					384,
+					'In 1895 and 1897 President Heureaux issued more silver coins or, rather, coins washed over with silver, to the nominal amount of $2,250,000'
 				)
 			)
 		]

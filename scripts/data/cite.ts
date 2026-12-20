@@ -6638,6 +6638,44 @@ export const garciaCompendio = (page: number, quote: string | string[]): Citatio
 		archive('compendiodelahi00garcgoog'),
 		quote
 	);
+/** García's history of the Dominican Republic after 1865. Read on the page images (R-136). */
+export const garciaModerna = (page: number, quote: string | string[]): Citation =>
+	read(
+		`García, J. G. (1906). Compendio de la historia de Santo Domingo, 3rd ed., vol. 4, Historia moderna. Santo Domingo, p. ${page}`,
+		archive('compendiodelahis04garc'),
+		quote
+	);
+/** Schoenrich, who went with Hollander on his inquiry into the Dominican debt. Read on the page images (R-136). */
+export const schoenrich1918 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Schoenrich, O. (1918). Santo Domingo: A Country with a Future. New York: Macmillan, p. ${page}`,
+		archive('santodomingocoun00scho'),
+		quote
+	);
+/** The US consuls' yearly reports on trade. Read on the page images (R-136). */
+export const commercialRelations = (
+	year: '1866–67' | '1896–97' | '1898',
+	page: number,
+	quote: string | string[]
+): Citation =>
+	read(
+		`US Department of State. Commercial Relations of the United States with Foreign Countries, ${year}${year === '1866–67' ? '' : ', vol. 1'}. Washington, p. ${page}`,
+		archive(
+			{
+				'1866–67': 'commercialrelati1866unit',
+				'1896–97': 'commercialrelat15unkngoog',
+				'1898': 'commercialrelat06unkngoog'
+			}[year]
+		),
+		quote
+	);
+/** The Statesman's Year-Book, 1899, on Santo Domingo. Read on the page image (R-136). */
+export const statesman1899 = (quote: string | string[]): Citation =>
+	read(
+		'The Statesman’s Year-Book, American Edition (1899). New York: Macmillan, p. 986',
+		'https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1899_American_Edition.djvu/1342',
+		quote
+	);
 /** Dunlop, who was in Central America in 1844–46. Read on the page image (R-136). */
 export const dunlop1847 = (page: number, quote: string | string[]): Citation =>
 	read(

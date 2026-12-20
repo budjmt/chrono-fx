@@ -35,7 +35,11 @@ import {
 	butlin1953,
 	flatt1988,
 	commercialRelations1856,
+	commercialRelations,
 	garciaCompendio,
+	garciaModerna,
+	schoenrich1918,
+	statesman1899,
 	little2017,
 	pacificIslandsMonthly,
 	knapman1987,
@@ -4157,6 +4161,136 @@ export const FX_PEGS: Peg[] = [
 		cite: garciaCompendio(
 			400,
 			'al precio de doscientos cincuenta pesos nacionales por un peso fuerte'
+		)
+	},
+	// R-136: the Dominican paper of 1865–70, per silver peso. Tied to the Mexican silver peso, not to the US dollar,
+	// which was itself paper in these years.
+	{
+		id: 'X-DOT',
+		to: 'MXP',
+		ratio: 1,
+		years: [1865, 1865],
+		tier: 'D',
+		note: 'The face value: the decree of 23 October 1865 issued the notes in silver pesos. No market rate was found, and older paper had already lost nearly all its value. The silver peso (peso fuerte) is taken as the Mexican one.',
+		cite: garciaModerna(34, 'de un valor de cien mil pesos fuertes en billetes')
+	},
+	{
+		id: 'X-DOT',
+		to: 'MXP',
+		ratio: 1_250_000 / 175_000,
+		years: [1867, 1867],
+		tier: 'C',
+		note: 'The US consul’s figures of October 1867: $1,250,000 of paper could be redeemed for $150,000 to $200,000, so about 7 to one (derived, from the middle). The customs took it at 5 to one from July. The silver peso (peso fuerte) is taken as the Mexican one.',
+		cite: commercialRelations(
+			'1866–67',
+			723,
+			'The total amount of paper currency afloat is $1,250,000, nominally, and I suppose it could be redeemed to the entire satisfaction of the country to from $150,000 to $200,000.'
+		)
+	},
+	{
+		id: 'X-DOT',
+		to: 'MXP',
+		ratio: 400,
+		years: [1868, 1869],
+		tier: 'C',
+		note: 'The rate the merchants of the capital agreed on 14 May 1868, when people no longer took the paper: 400 to the silver peso, for customs duties. The silver peso (peso fuerte) is taken as the Mexican one.',
+		cite: garciaModerna(
+			169,
+			'se convino en que se admitiría el papel moneda en pago de derechos de importación y exportación, á razón de cuatrocientas unidades por un peso fuerte'
+		)
+	},
+	{
+		id: 'X-DOT',
+		to: 'MXP',
+		ratio: 400,
+		years: [1870, 1870],
+		tier: 'B',
+		note: 'The final rate, fixed by the decree of 11 February 1870 for all the issues of 1865 to 1867: 400 to the silver peso. The “bank notes” of August 1867 were worth more, at 30. The silver peso (peso fuerte) is taken as the Mexican one.',
+		cite: garciaModerna(
+			190,
+			'el decreto de 11 de febrero fijando definitivamente el cambio de cuatrocientas unidades papel por un peso fuerte'
+		)
+	},
+	// R-136: the Dominican peso of 1877–1905: the Mexican silver dollar, then the country's own debased silver and paper.
+	{
+		id: 'X-DOS',
+		to: 'MXP',
+		ratio: 1,
+		years: [1877, 1888],
+		tier: 'D',
+		note: 'The Mexican silver dollar, the main coin in use. Its exact standing in these years is not stated; carried back from the silver standard that ended in 1894.',
+		cite: schoenrich1918(
+			383,
+			'coins of many countries, principally Mexican silver and Spanish gold, were in circulation'
+		)
+	},
+	{
+		id: 'X-DOS',
+		to: 'MXP',
+		ratio: 1,
+		years: [1889, 1894],
+		tier: 'C',
+		note: 'The silver standard based on the Mexican dollar, until 1 July 1894.',
+		cite: statesman1899(
+			'On July 1st, 1894, the silver standard based on the Mexican dollar was abandoned, and the United States gold dollar was adopted as the standard'
+		)
+	},
+	{
+		id: 'X-DOS',
+		to: 'MXP',
+		ratio: 1,
+		years: [1895, 1896],
+		tier: 'D',
+		note: 'Still taken as the Mexican silver dollar: the gold standard of 1894 was never coined, and the country’s own cheap silver, first struck in 1895, had driven the Mexican coin out by July 1897.',
+		cite: statesman1899(
+			'but no national money has yet (September, 1896) been coined in accordance with this law'
+		)
+	},
+	{
+		id: 'X-DOS',
+		to: 'USD',
+		ratio: (2.27 + 2.5 + 2.32) / 3,
+		years: [1897, 1897],
+		tier: 'C',
+		note: 'The mean of three rates the US consul gave for July to September 1897 (derived): $2.27, $2.50 and $2.32 in Dominican money for $1 in gold.',
+		cite: commercialRelations(
+			'1896–97',
+			764,
+			'it has risen to 150 per cent—i. e., it took $2.50 in Dominican current money to buy $1 in American gold. To-day, the rate has dropped to 132 per cent'
+		)
+	},
+	{
+		id: 'X-DOS',
+		to: 'USD',
+		ratio: 3,
+		years: [1898, 1898],
+		tier: 'C',
+		note: 'The rate the US consul gave in 1898: a premium of 200 per cent on gold, so $3 in Dominican money for $1.',
+		cite: commercialRelations(
+			'1898',
+			753,
+			'Notwithstanding the instability of the currency and the high rate of exchange (now 200 per cent)'
+		)
+	},
+	{
+		id: 'X-DOS',
+		to: 'USD',
+		ratio: 5,
+		years: [1899, 1904],
+		tier: 'C',
+		note: 'The rate to which the peso fell after the debased coins and paper of 1895 to 1899: 5 to the gold dollar. Schoenrich gives no year for the fall; 1899, when President Heureaux was killed and his paper called in, is from a later history of the notes.',
+		cite: schoenrich1918(384, 'The rate of exchange fell to five pesos for one dollar gold')
+	},
+	{
+		id: 'X-DOS',
+		to: 'USD',
+		ratio: 5,
+		years: [1905, 1905],
+		tier: 'B',
+		note: 'The legal rate: the law of 19 June 1905 made the US gold dollar the standard, at 5 pesos.',
+		cite: schoenrich1918(
+			384,
+			'this is the rate legalized by the law of June 19, 1905, which made the American gold dollar the standard of the Dominican Republic'
 		)
 	},
 	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:

@@ -200,6 +200,37 @@ Market rates, found on integration in the same book:
 | September 1858 | 133 (derived)            | p. 308  | Santana: 40 million in paper worth about 300,000 silver pesos                             |
 
 Customs rates lag behind the market, so C at best, and D to 1850. 1844–47, 1859 and 1860 have no usable rate. The silver peso was one US dollar ("1 piastre = $1 = 100 cents, United States currency",
-_Commercial Relations_, [vol. 2](https://archive.org/details/commercialrelations02statrich), p. 341). The paper of 1865 and 1867 is other money (§5), and is not covered.
+_Commercial Relations_, [vol. 2](https://archive.org/details/commercialrelations02statrich), p. 341). The later money is in the next part.
 
 **Added 2026-12-20** as `X-DOR`, 1844–1861, by the user's decision.
+
+### The Dominican Republic after 1865
+
+Two more moneys, both added on 2026-12-20. This replaces §5's "not ready".
+
+**`X-DOT`, the Treasury's paper, 1865–1870.** García, [vol. 4](https://archive.org/details/compendiodelahis04garc), names the issues of 1865–67 in the decree that retired them (p. 190), so they are one money.
+
+| When             | Paper to one silver peso | Source                                                                                                                                                                    | Tier |
+| ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 23 October 1865  | 1, the face value        | García, p. 34                                                                                                                                                             | D    |
+| October 1867     | 7.14 (derived)           | US consul: $1,250,000 worth $150,000 to $200,000; [_Commercial Relations_ 1866–67](https://archive.org/details/commercialrelati1866unit), p. 723. The customs' 5: García, p. 149 | C    |
+| 14 May 1868      | 400                      | agreed with the merchants; García, p. 169                                                                                                                                 | C    |
+| 11 February 1870 | 400                      | decree; García, p. 190. The "billetes de banco" of August 1867 at 30 (p. 191)                                                                                             | B    |
+
+It is tied to the Mexican silver peso, because the US dollar was paper too in those years. An OCR copy of the consul's report reads $1,350,000; the page image has $1,250,000. No rate was found for 1866. The app shows 1868 as D, by its rule for a fall of more than tenfold in one year.
+
+**`X-DOS`, the peso of 1877–1905.**
+
+| Years     | Value                           | Source                                                                                                                                    | Tier |
+| --------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1877–1888 | the Mexican dollar              | Schoenrich (1918), [p. 383](https://archive.org/details/santodomingocoun00scho): mainly Mexican silver in circulation                      | D    |
+| 1889–1894 | the Mexican dollar              | [_Statesman's Year-Book_ 1899](https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1899_American_Edition.djvu/1342), p. 986         | C    |
+| 1895–1896 | the Mexican dollar, carried on  | the same: no national money yet coined in September 1896                                                                                  | D    |
+| 1897      | 2.36 to the US dollar (derived) | US consul: 2.27, 2.50 and 2.32; [_Commercial Relations_ 1896–97](https://archive.org/details/commercialrelat15unkngoog), vol. 1, pp. 763–764 | C    |
+| 1898      | 3                               | US consul: a premium of 200 per cent; [_Commercial Relations_ 1898](https://archive.org/details/commercialrelat06unkngoog), vol. 1, p. 753  | C    |
+| 1899–1904 | 5                               | Schoenrich, p. 384; the year 1899 from Schaaf, [_Paper Money of the Dominican Republic_](https://archive.org/details/dominicanpapermoney) (2012) | C    |
+| 1905      | 5, by the law of 19 June        | Schoenrich, p. 384                                                                                                                        | B    |
+
+The National Bank's notes fell further than the silver: in 1901 $5,000 in gold bought $36,113 of them, 7.2 to one (_Commercial Relations_ 1901, read in OCR only).
+
+Not added: the paper of the Cibao's war government, 1863–65, taken at 5,000 to the silver peso in September 1865 (García, vol. 4; OCR only); Spain's notes of 1862; the Dominican franco of 1891, which never replaced the peso. Schaaf says the government's first rate in 1859 was 2,000 to the dollar, then 500, which agrees with García. The text of the law of 1905 was not found.

@@ -54,4 +54,5 @@ Evidence in [REPORT.md §7](REPORT.md#7-the-gaps-second-pass).
 
 - **`X-PEP`:** 90 US cents in 1854 and 82.5 in 1855–56 (C); 1841–53 carries 1840's 46 pence (D).
 - **`X-XCA`:** the range for 1840–58 now goes from worn cut silver, 19.5 g, to the full dollar, 24.1 g. 1850–58 is C, not D.
-- **`X-DOR`:** the first Dominican peso, 1844–1861, added by the user's decision, from 10 paper pesos to the silver peso in 1848 to 250 in 1861. Gaps in 1844–47 and 1859–60. It has no successor in the app: Spain took over in 1861, and the republic restored in 1865 issued new paper.
+- **`X-DOR`:** the first Dominican peso, 1844–1861, added by the user's decision, from 10 paper pesos to the silver peso in 1848 to 250 in 1861. Gaps in 1844–47 and 1859–60. It has no successor in the app: Spain took over in 1861.
+- **`X-DOT` and `X-DOS`:** the Dominican paper of 1865–1870 and the peso of 1877–1905, added the same day (report, §7). The first is tied to the Mexican silver peso, the second to it until 1896 and then to the US dollar, which replaced it at 5 pesos in 1905.

@@ -18,6 +18,7 @@
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
 import {
+	schoenrich1918,
 	book,
 	BOOKS,
 	doc,
@@ -5116,6 +5117,16 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Central American Republic real', '2026-12-20'),
 		informational: true,
 		note: '“The Central American Republic’s real replaced the Spanish colonial real at par”: the peso of 8 reales was the Spanish dollar.'
+	}),
+	link('X-DOS', 'USD', '1905-06-19', 5, 'B', {
+		...OFFICIALS(
+			'X-DOS → USD',
+			schoenrich1918(
+				384,
+				'five pesos for one dollar gold and this is the rate legalized by the law of June 19, 1905'
+			)
+		),
+		note: 'The law of 19 June 1905 made the US gold dollar the standard of the Dominican Republic, at 5 pesos. The old silver stayed as small change, worth 20 US cents to the peso.'
 	}),
 	link('X-HTA', 'X-DOR', '1844', 1, 'C', {
 		...WIKI('Dominican peso', '2026-12-20'),

@@ -3942,6 +3942,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 8 reales of the Central American Republic, Guatemala, 1824'
 	},
+	'X-DOS': {
+		file: '1 peso Dominican - 1897.png',
+		shape: 'coin',
+		alt: 'Silver peso of the Dominican Republic, 1897'
+	},
 	'X-DOR': {
 		file: 'DOM-9-Republica Dominica-1 peso (1849).jpg',
 		shape: 'note',
@@ -5248,6 +5253,18 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// R-129
+	'X-DOS': [
+		{
+			file: '2 y medio centavos.jpg',
+			shape: 'coin',
+			alt: '2½ centavos of the Dominican Republic, 1877'
+		},
+		{
+			file: '5 centavos 1877.jpg',
+			shape: 'coin',
+			alt: '5 centavos of the Dominican Republic, 1877'
+		}
+	],
 	'X-DOR': [
 		{
 			file: 'Cuarto de Real 1844.jpg',

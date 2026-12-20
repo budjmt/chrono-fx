@@ -331,6 +331,28 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('the Dominican paper of 1865–70 and silver peso of 1877–1905 (R-136)', () => {
+		for (const [y, rate, tier] of [
+			[1867, 1_250_000 / 175_000, 'C'],
+			[1868, 400, 'D'], // a fall of more than tenfold in a year, on one source
+			[1870, 400, 'C']
+		] as const) {
+			near(amount(run(1, 'MXP', y, 'X-DOT', y)), rate, 1e-4);
+			expect(run(1, 'MXP', y, 'X-DOT', y), `${y}`).toMatchObject({ tier });
+		}
+		expect(run(1, 'X-DOT', 1866, 'USD', 1866)).toMatchObject({ ok: false });
+		near(amount(run(1, 'MXP', 1890, 'X-DOS', 1890)), 1, 1e-4);
+		for (const [y, rate, tier] of [
+			[1897, 7.09 / 3, 'C'],
+			[1898, 3, 'C'],
+			[1904, 5, 'C'],
+			[1905, 5, 'B']
+		] as const) {
+			near(amount(run(1, 'USD', y, 'X-DOS', y)), rate, 1e-4);
+			expect(run(1, 'USD', y, 'X-DOS', y), `${y}`).toMatchObject({ tier });
+		}
+	});
+
 	it('the first Dominican peso, falling from 10 to 250 to the silver peso (R-136)', () => {
 		for (const [y, rate, tier] of [
 			[1849, 10, 'D'],
