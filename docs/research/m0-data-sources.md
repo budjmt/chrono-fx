@@ -2748,6 +2748,26 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
   2.67 times up, Haiti's of 1948 to 0.47 and Uruguay's to 0.69. Mauritius's prices of 1946–57 are joined to those from 1960 (`CPI_JOINS`, C). Sources: `un-syb-1955`, `un-syb-1962` (14th issue) and `un-syb-1970` (22nd).
 - **A check on Bolivia:** the IMF's monthly index runs from 1957, and its average for that year now matches the yearly index, which it missed by 2.7 times before. The app now uses those months.
 
+### Histories: eleven more pages (2026-12-20, R-128)
+
+Passages added from sources the app already cites; no new licence arises.
+
+- **Dominican paper peso (`X-DOT`):** García (1906), vol. 4, pp. 34, 156 and 190, read on the page images: the first
+  issue of 23 October 1865, the people's refusal of the paper by January 1868, and the decree of 11 February 1870
+  with the dates of every issue.
+- **Roman Egyptian drachma (`X-EGR`):** Howgego and others (2010), pp. 3 and 8: whose coinage it was, the closed
+  currency system, and its silver from Nero to Hadrian.
+- **Aegina and Corinth staters (`X-XGA`, `X-XGK`):** Head (1911). He has Aegina strike again from 404 BCE, with a
+  land-tortoise for the turtle. The app's stater ends in 431 BCE; that later coinage is quoted, not valued.
+- **Tyrian shekel (`X-XTY`):** Ajdler, pp. 8 and 26: why it was needed, and its types.
+- **Bahamas, St Lucia and St Vincent pounds (`X-BSC`, `X-LCC`, `X-VCC`):** Chalmers (1893), pp. 85–91 and 161–165:
+  the ratings of the dollar, the cut money, and the acts that ended each currency.
+- **Lübeck mark, lion dollar and Tibetan tangka (`X-DEL`, `X-NLL`, `X-XTB`):** Shaw (1895), pp. 383–384; the Dutch
+  Wikipedia's dates; Walsh (1906).
+
+The documentation score now also reads a year written with the era first, as Head writes it ("B.C. 431", "B.C.
+338-243"). Any page whose text states its years that way gains the point.
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

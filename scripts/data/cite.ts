@@ -3684,6 +3684,12 @@ export const BOOKS = {
 		file: '.cache/books/shaw-1895.pdf',
 		fixes: [
 			['the  ItaHan  peninsula', 'the  Italian  peninsula'],
+			// pp. 383 and 384, checked on the page images (R-128).
+			['standard  of  Liibeck \nand', 'standard  of  Lübeck \nand'],
+			[
+				'Hamburg-Lubeck  treaty  by  Wismar  and \nLUneburg.',
+				'Hamburg-Lübeck  treaty  by  Wismar  and \nLüneburg.'
+			],
 			// p. 385, checked on the page image (R-130).
 			['Liibeck  standard  (i  mark  fine=  34  marks)', 'Lübeck standard (1 mark fine = 34 marks)']
 		]
@@ -6346,6 +6352,7 @@ export const BOOKS = {
 		offset: 12,
 		// The scan's text layer: a footnote mark read as j, 8 as K, and spaced or braced pence.
 		fixes: [
+			['Peior  to  the  year  1750', 'Prior  to  the  year  1750'],
 			['Sir  Ealph  Woodford', 'Sir  Ralph  Woodford'],
 			['coins  in.  the', 'coins  in  the'],
 			['cowriesj  were', 'cowries  were'],

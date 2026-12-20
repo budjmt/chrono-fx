@@ -25,7 +25,7 @@ const ORDINAL = (n: number) =>
 /**
  * Whether lowercased text states an astronomical year: a year of the common era as its digits, one before it
  * (0 is 1 BCE) as "211 BCE", "211 BC" or "211 B.C.", also as the first year of a range ("c. 2700 – c. 2200
- * BC") or an archon year ("42/1 B.C."). A year of the common era that opens or closes a century (1001, 1399)
+ * BC") or an archon year ("42/1 B.C."), or with the era first ("B.C. 431", "B.C. 338-243"). A year of the common era that opens or closes a century (1001, 1399)
  * also counts when the text names that century ("from the 11th century"): a catalog year set from a
  * century.
  */
@@ -38,9 +38,14 @@ export function yearInText(year: number, lower: string): boolean {
 			`(?<![0-9])${ORDINAL(Math.ceil((r === 99 ? year + 1 : year) / 100))}[ -]century`
 		).test(lower);
 	}
-	return new RegExp(
-		`(?<![0-9])${1 - year}(?:/\\d+)?(?:\\s?[–-]\\s?(?:c\\.\\s?)?\\d+)?\\s?b\\.?\\s?c`
-	).test(lower);
+	const y = 1 - year;
+	return (
+		new RegExp(`(?<![0-9])${y}(?:/\\d+)?(?:\\s?[–-]\\s?(?:c\\.\\s?)?\\d+)?\\s?b\\.?\\s?c`).test(
+			lower
+		) ||
+		// Head's form, the era first: "in B.C. 431", "from B.C. 338-243".
+		new RegExp(`(?<![0-9] ?)b\\.c\\. (?:\\d+\\s?[–-]\\s?)?${y}(?![0-9])`).test(lower)
+	);
 }
 
 /**

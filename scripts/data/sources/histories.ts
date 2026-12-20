@@ -168,7 +168,24 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				book('howgego-2010', 3, [
+					'The coinage in use in Roman Egypt is routinely, but misleadingly, described as Alexandrian. It is not in fact a civic coinage of Alexandria.',
+					'Rather, it is a Roman provincial coinage for Egypt, in continuity with Ptolemaic royal coinage.'
+				])
+			),
+			en(
+				book('howgego-2010', 3, [
 					'In the Antonine period the coinage produced in Egypt consisted of base silver tetradrachms, equivalent in value to one denarius each, and fractional coinages in bronze.'
+				])
+			),
+			en(
+				book('howgego-2010', 3, [
+					'Again in continuity with Ptolemaic coinage practice, Roman Egypt operated a closed currency system, with the important proviso that imperial gold may have circulated there too'
+				])
+			),
+			en(
+				book('howgego-2010', 8, [
+					'Egyptian tetradrachms from Tiberius onwards were composed mainly of copper with silver added.',
+					'Between Nero and Hadrian the standards varied between about 12% and 20% fine.'
 				])
 			),
 			en(
@@ -201,6 +218,11 @@ export const HISTORIES: History[] = [
 				book('kroll-waggoner-1984', 339, [
 					'points to a sixth century date for the earliest coinage of Aegina as well.'
 				])
+			),
+			en(
+				doc('head-1911-aegina', [
+					'In B.C. 404, after the great defeat of the Athenians, Lysander restored the remnant of the Aeginetan population to their old homes, when they seem to have begun again to strike money. For some unexplained reason, however, the Sea-turtle, the obverse type of all previous coins, was at this time replaced by the Land-tortoise'
+				])
 			)
 		]
 	},
@@ -210,6 +232,11 @@ export const HISTORIES: History[] = [
 			en(
 				book('kroll-waggoner-1984', 335, [
 					'Kraay has suggested ca. 570-560 as the most probable time for the start of Group I'
+				])
+			),
+			en(
+				doc('head-1911-corinth', [
+					'were the principal medium of exchange along all the coasts of the Corinthian Gulf, and even beyond the seas in Italy and Sicily, where the largest hoards of them have been brought to light.'
 				])
 			),
 			en(
@@ -247,6 +274,17 @@ export const HISTORIES: History[] = [
 					8,
 					'In particular, the yearly obligation of payment of the half shekel was expressed in the Tyrian shekel.'
 				)
+			),
+			en(
+				book('ajdler-metrology-4', 8, [
+					'The need for high quality silver coinage was thus based on a religious rather than an economic reason.'
+				])
+			),
+			en(
+				book('ajdler-metrology-4', 26, [
+					'One side of the Tyrian shekel depicts the head of Herakles, the most celebrated heir of Greek mythology',
+					'An eagle standing on the prow of a ship is represented on the reverse.'
+				])
 			),
 			en(wiki('Tyrian shekel', 'They were replaced by the First Jewish Revolt coinage in 66 AD.'))
 		]
@@ -361,6 +399,16 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				book('shaw-1895', 383, [
+					'The origin of the common Mint standard of Lübeck and Hamburg was the division of the mark into 16'
+				])
+			),
+			en(
+				book('shaw-1895', 384, [
+					'The Wendish standard was established by the adoption in 1325 of the Hamburg-Lübeck treaty by Wismar and Lüneburg.'
+				])
+			),
+			en(
 				book('shaw-1895', 384, [
 					'The Mint Union of the Wendish states continued until the beginning of the seventeenth century, when it expired unperceived.'
 				])
@@ -372,8 +420,10 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			nl(
 				doc('nlwiki-leeuwendaalder', [
+					'Hij werd ingevoerd met een resolutie van 25 augustus 1575. Het portret van koning Philips II ontbrak, evenals diens wapen en zijn lijfspreuk.',
 					'De munt had een koers van 32 stuivers, drie stuivers boven de intrinsieke waarde van het zilver. Het verschil, dat in de staatskas vloeide, werd beschouwd als een belasting ten bate van de oorlogvoering.',
 					'In de zeventiende eeuw werd hij vooral gebruikt in de overzeese handel, speciaal in de Levant.',
+					'De aanmaak van leeuwendaalders werd gestaakt in 1713.',
 					'De namen van de Bulgaarse lev en de Roemeense en Moldavische leu zijn afgeleid van de leeuwendaalder.'
 				])
 			)
@@ -1113,9 +1163,26 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				CHALMERS(85, [
+					'By the various regulations adopted, the money of one Island is not current in another, each Government having affixed a particular stamp.'
+				])
+			),
+			en(
+				CHALMERS(85, [
+					'A plan was adopted a few years ago of taking out from the centre of each Dollar a circular piece equal to half its weight and stamping both the ring and the central piece'
+				])
+			),
+			en(
 				CHALMERS(89, [
 					'The gold coins in circulation are exclusively Spanish and Portuguese',
 					'formerly this coin was the most common throughout the islands'
+				])
+			),
+			en(
+				CHALMERS(90, [
+					'The next step was to dispense with the inconveniences of',
+					'and adopt sterling denominations of account.',
+					'was readily carried out by the passing of a local Act on 16th December 1839 by St. Vincent'
 				])
 			)
 		]
@@ -1128,7 +1195,27 @@ export const HISTORIES: History[] = [
 					'The currency of St. Lucia is complicated by the fact that the denominations used were the French livre, sol, and denier'
 				])
 			),
-			en(CHALMERS(91, ['which abolished the French denominations of account']))
+			en(
+				CHALMERS(88, [
+					'the Act of 1817 gave to the Spanish dollar in St. Lucia a currency value',
+					'a rating which marked the first rise of a Windward, as opposed to a Leeward, currency.'
+				])
+			),
+			en(
+				CHALMERS(88, [
+					'St. Lucia had established by 1823 the final Windward Islands rating of the dollar at 10'
+				])
+			),
+			en(
+				CHALMERS(91, [
+					'on 5th June 1840 Governor Everard took the matter into his own hands, dispensed with livres by Proclamation'
+				])
+			),
+			en(
+				CHALMERS(91, [
+					'passed an Order in Council on 1st April 1841, which abolished the French denominations of account (livres, sous, and deniers), and ordered that the currency of the United Kingdom, known under the denominations of pounds, shillings, and pence sterling, should be the sole and exclusive currency and money of account to be recognised as legal within the Island of St. Lucia.'
+				])
+			)
 		]
 	},
 	{
@@ -1163,12 +1250,31 @@ export const HISTORIES: History[] = [
 		id: 'X-BSC',
 		excerpts: [
 			en(
+				CHALMERS(161, [
+					'Prior to the year 1750 there is little evidence of the state of the currency in these islands'
+				])
+			),
+			en(CHALMERS(161, ['a peice of eight in the Bahamy Islands being about five shillings.'])),
+			en(
+				CHALMERS(162, [
+					'It is, however, certain that these troubled years witnessed that change from a silver to a gold standard of value, which was characteristic of the currency history of all the West Indian Colonies in the early part of the eighteenth century.'
+				])
+			),
+			en(
+				CHALMERS(164, [
+					'A supply of these pence',
+					"was ordered in 1806, and was struck in the same and the following years at Boulton's Mint at Birmingham."
+				])
+			),
+			en(
 				CHALMERS(164, [
 					'In 1816 the Colonial Agent stated that the current silver coins were dollars and their fractional parts'
 				])
 			),
 			en(
 				CHALMERS(165, [
+					'When, on 7th September 1838, the Imperial Government passed the remedial measures',
+					'the Bahamas legislature, recognising that the day of Spanish currency was over, hastened to enact in November of the same year, that sterling should thenceforth be the local money of account, and that old debts should be paid at the rate of 4',
 					'The Bahamas have the credit of being the first among the Colonies to take this sensible step.'
 				])
 			)
@@ -5777,16 +5883,29 @@ export const HISTORIES: History[] = [
 		id: 'X-DOT',
 		excerpts: [
 			es(
-				garciaModerna(
-					149,
-					'las oficinas fiscales aceptarían como metálico el papel moneda circulante, al cambio de cinco unidades de papel por una en dinero fuerte'
-				)
+				garciaModerna(34, [
+					'disponiendo el 23 la emisión por el tesoro de la República, bajo la garantía de la junta de crédito nacional, de un valor de cien mil pesos fuertes en billetes de los tipos de cinco, diez, veinte y cuarenta centavos'
+				])
 			),
 			es(
-				garciaModerna(
-					169,
+				garciaModerna(149, [
+					'las oficinas fiscales aceptarían como metálico el papel moneda circulante, al cambio de cinco unidades de papel por una en dinero fuerte'
+				])
+			),
+			es(
+				garciaModerna(156, [
+					'reducido á las transacciones de cambalache por haberse el pueblo negado á recibir el papel moneda en circulación'
+				])
+			),
+			es(
+				garciaModerna(169, [
 					'el papel moneda, que por la voluntad de los tenedores había desaparecido de la circulación'
-				)
+				])
+			),
+			es(
+				garciaModerna(190, [
+					'el decreto de 11 de febrero fijando definitivamente el cambio de cuatrocientas unidades papel por un peso fuerte, de las emisiones correspondientes á las decretadas el 23 de octubre de 1865, el 12 de marzo, 13 de abril y 29 de julio de 1866; el 31 de mayo, 20 de octubre y 30 de noviembre de 1867'
+				])
 			)
 		]
 	},
@@ -6101,11 +6220,12 @@ export const HISTORIES: History[] = [
 		id: 'X-XTB',
 		excerpts: [
 			en(
-				doc(
-					'walsh-1906',
-					'the value of which is nominally six annas, though three of them exchange for an Indian rupee'
-				)
+				doc('walsh-1906', [
+					'the coinage of Tibet is very simple, consisting of a single coin, the tang-ka, the value of which is nominally six annas, though three of them exchange for an Indian rupee.',
+					'Its weight, however, varies'
+				])
 			),
+			en(doc('walsh-1906', ['the Nepal Government stopped the coining of silver for Tibet.'])),
 			en(
 				doc(
 					'bell-1928',

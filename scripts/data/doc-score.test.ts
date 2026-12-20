@@ -25,6 +25,12 @@ describe('yearInText', () => {
 		expect(yearInText(-210, 'in 1211 bce')).toBe(false);
 		expect(yearInText(-210, 'in 211 ce')).toBe(false);
 	});
+	it('finds a year written with the era first, as Head writes it', () => {
+		expect(yearInText(-430, 'and in b.c. 431 the inhabitants were expelled')).toBe(true);
+		expect(yearInText(-242, 'garrison from b.c. 338-243, when')).toBe(true);
+		expect(yearInText(-42, 'in b.c. 431')).toBe(false);
+		expect(yearInText(-145, 'in 200 b.c. 146 coins')).toBe(false);
+	});
 	it('reads the first year of a range before the common era', () => {
 		expect(yearInText(-2699, 'the period spanning c. 2700 – c. 2200 bc.')).toBe(true);
 		expect(yearInText(-1548, 'new kingdom (1549–1069 bc)')).toBe(true);
