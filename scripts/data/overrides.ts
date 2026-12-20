@@ -681,6 +681,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
+	'X-XCA': ['GT', 'SV', 'HN', 'NI', 'CR'], // R-136: the Federal Republic of Central America
 	'X-USC': ['US'], // R-093: the Continental Congress
 	'X-USN': ['US'], // R-093: the states, under Congress's guarantee
 	'X-FRA': ['FR'], // R-094: revolutionary France
@@ -785,6 +786,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-NSD': ['Nova Scotia', 'Halifax'],
 	'X-PEC': ['Prince Edward Island'],
 	'X-AUC': ['New South Wales', 'Sydney', 'Port Jackson'],
+	'X-XCA': ['Central America', 'Centro de América', 'New Guatemala'], // R-136
+	'X-CWP': ['Curaçao', 'Curaçou'],
 	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
 	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
 	'X-SRC': ['Surinam', 'Paramaribo', 'Dutch Guiana'],
@@ -3922,6 +3925,21 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: '1 cent of Nova Scotia, 1861'
 	},
+	'X-PEP': {
+		file: 'R.7517 R.14216 Ocho reales (52614937455).jpg',
+		shape: 'coin',
+		alt: 'Silver 8 reales of Peru, Lima, 1822'
+	},
+	'X-XCA': {
+		file: 'Central American Republic 8 Reales Coin 1824 Guatemala.png',
+		shape: 'coin',
+		alt: 'Silver 8 reales of the Central American Republic, Guatemala, 1824'
+	},
+	'X-CWP': {
+		file: 'Driekantje van 5 realen Curacao circa 1818.jpg',
+		shape: 'coin',
+		alt: 'Third of a Spanish dollar, stamped for 5 realen, Curaçao, about 1818'
+	},
 	'X-AUC': {
 		file: 'Holey dollar coinage NSW 1813 a128577 01.jpg',
 		shape: 'coin',
@@ -5196,6 +5214,23 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// R-129
+	'X-PEP': [
+		{
+			file: 'Monnaie - Pérou, Cuzco, République, 8 réaux, 1831 - btv1b11346943f (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 8 reales of Peru, Cuzco, 1831 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Pérou, Cuzco, République, 8 réaux, 1838 - btv1b11346945b (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 8 reales of South Peru, Cuzco, 1838 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Pérou, République, 1 réal, 1860 - btv1b113468773 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 1 real of Peru, 1860 (Bibliothèque nationale de France)'
+		}
+	],
 	'X-AUC': [
 		{
 			file: 'Holey dollar coinage NSW 1813 a128577 02.jpg',
@@ -7329,6 +7364,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	ESP: [{ file: 'ESP-5ptas1871.jpg', shape: 'coin', alt: '5 pesetas coin, 1871' }],
 	BEF: [{ file: 'Belgie 1 frank 1922.JPG', shape: 'coin', alt: '1 franc coin, 1922' }],
 	COP: [
+		{
+			file: 'Kolumbien (Neugranada)- 1819 - Münzkabinett, Berlin - 5497442.jpg',
+			shape: 'coin',
+			alt: 'Silver 8 reales of New Granada, 1819 (Münzkabinett, Berlin)'
+		},
+		{
+			file: 'Colombia 8 Reales 1846.jpg',
+			shape: 'coin',
+			alt: 'Silver 8 reales of New Granada, “ley ocho dineros”, 1846'
+		},
 		{
 			file: '1 peso colombiano papel moneda de 1914 - Anverso.jpg',
 			shape: 'coin',
@@ -10577,6 +10622,7 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  */
 export const NO_FLAG: Record<string, string> = {
 	'X-AUC': 'the British colony of New South Wales, not the Commonwealth of Australia',
+	'X-CWP': 'the Dutch colony, not the Curaçao of 2010', // R-136
 	'X-PEC': 'Prince Edward Island, which joined Canada in 1873',
 	'X-CAL': 'New France, then a British province, not today’s Canada', // R-129
 	'X-SRC': 'the Dutch colony, not independent Suriname',

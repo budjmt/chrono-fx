@@ -751,6 +751,73 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'eckfeldt-1842': {
+		id: 'eckfeldt-1842',
+		name: 'Eckfeldt and Du Bois, A Manual of Gold and Silver Coins (assays at the US Mint)',
+		url: 'https://archive.org/details/manualofgoldsilv00eckfuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Eckfeldt, J. R., & Du Bois, W. E.',
+			date: '1842',
+			title: 'A Manual of Gold and Silver Coins of All Nations',
+			publisher: 'Assay Office of the Mint',
+			detail:
+				'Pp. 43, 48 and 98; coins of 1840–47 from New Varieties of Gold and Silver Coins (1852), p. 2',
+			url: 'https://archive.org/details/manualofgoldsilv00eckfuoft',
+			retrieved: '2026-12-20'
+		}
+	},
+	'flatt-1988': {
+		id: 'flatt-1988',
+		name: 'Flatt, Moneda Feble in Peru, 1830–1867',
+		url: 'https://numismatics.org/digitallibrary/ark:/53695/nnan75697',
+		license: 'CC BY-NC; figures cited, the text not redistributed',
+		ref: {
+			type: 'book',
+			author: 'Flatt, H. P.',
+			date: '1988',
+			title: 'Moneda Feble in Peru, 1830–1867, in The Coinage of El Perú',
+			publisher: 'American Numismatic Society',
+			detail: 'Peru’s debased coin, its exchange on London, and the law of 1863',
+			url: 'https://numismatics.org/digitallibrary/ark:/53695/nnan75697',
+			retrieved: '2026-12-20'
+		}
+	},
+	'colombia-laws': {
+		id: 'colombia-laws',
+		name: 'Laws of Colombia and New Granada on silver coin, 1826–1839',
+		url: 'https://archive.org/details/recopilacindele00plazgoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Nueva Granada',
+			date: '1845',
+			title: 'Recopilacion de leyes de la Nueva Granada',
+			publisher: 'Bogotá',
+			detail:
+				'The laws of 1836 and 1839 (p. 375); the law of 14 March 1826 from the Coleccion de las leyes, p. 286',
+			url: 'https://archive.org/details/recopilacindele00plazgoog',
+			retrieved: '2026-12-20'
+		}
+	},
+	'simons-1868': {
+		id: 'simons-1868',
+		name: 'Simons, Beschrijving van het eiland Curaçou',
+		url: 'https://www.dbnl.org/tekst/simo041besc01_01/simo041besc01_01_0011.php',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Simons, G. J.',
+			date: '1868',
+			title: 'Beschrijving van het eiland Curaçou',
+			publisher: 'Oosterwolde',
+			detail:
+				'The island’s money (pp. 124–125), with the dollar’s ratings from Wikipedia, “Curaçao reaal”',
+			url: 'https://www.dbnl.org/tekst/simo041besc01_01/simo041besc01_01_0011.php',
+			retrieved: '2026-12-20'
+		}
+	},
 	'mitre-1986': {
 		id: 'mitre-1986',
 		name: 'Mitre, El monedero de los Andes (Bolivia’s sol and the moneda feble, 1827–1863)',

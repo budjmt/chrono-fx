@@ -20,6 +20,10 @@ import {
 	wiki,
 	type Citation,
 	butlin1953,
+	dargent2021,
+	eckfeldt1852,
+	flatt1988,
+	simons1868,
 	casarino1922,
 	gouge1852,
 	mccullough1983,
@@ -5531,6 +5535,61 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Nova Scotian dollar',
 					'A half-cent coin was required because British six-pence coins in circulation were valued at 12½ Nova Scotian cents.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PEP',
+		excerpts: [
+			es(
+				dargent2021(
+					55,
+					'Las monedas venían acuñándose con los pesos y leyes que se heredaron del virreinato'
+				)
+			),
+			en(
+				flatt1988(
+					'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.'
+				)
+			),
+			en(
+				flatt1988(
+					'No provision was made for recall of the existing moneda feble, but the debased peso’s value was established as 80 centavos worth of the new coins.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XCA',
+		excerpts: [
+			en(
+				wiki(
+					'Central American Republic real',
+					'Federation coins were minted in Guatemala, Costa Rica, and Honduras, while additional provisional issues were minted at various points in Costa Rica, Honduras, and El Salvador.'
+				)
+			),
+			en(
+				eckfeldt1852(
+					2,
+					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CWP',
+		excerpts: [
+			nl(
+				simons1868(
+					124,
+					'De boeken werden gehouden in peso’s, realen en stuivers. De peso op acht realen en de reaal op zes stuivers gerekend.'
+				)
+			),
+			nl(
+				simons1868(
+					125,
+					'zoodat de Nederl. gulden met zijn onderdeelen en koperstukken de standpenning werd'
 				)
 			)
 		]

@@ -33,7 +33,14 @@ import {
 	regneMilitaire1870,
 	mccullough1983,
 	shortt1925,
-	wolbers1861
+	wolbers1861,
+	colombiaLaws1826,
+	dargent2021,
+	eckfeldt1842,
+	eckfeldt1852,
+	flatt1988,
+	newGranadaLaws1845,
+	simons1868
 } from '../cite.js';
 import {
 	WEST_INDIES,
@@ -12589,20 +12596,191 @@ const CHILE_REALES: Standard[] = [
 		source: 'wiki-spdollar'
 	}
 ];
-/** Colombia's peso of 8 reales, 1837–1846 (R-024, 2026-12-17), at the Spanish dollar's silver. */
-const COLOMBIA_REALES: Standard[] = [
+/**
+ * Peru's peso of 8 reales (R-136, 2026-12-20): the Spanish standard, kept by the regulation of 1830, until the
+ * debased coin of Bolivia and southern Peru had driven it out; then exchange rates (FX_PEGS); then the sol's law.
+ */
+const FULL_PESO = (542 + 2 / 17) * (230.0465 / 4608) * (130 / 144);
+const FEBLE_PESO = (542 + 2 / 17) * (230.0465 / 4608) * (8 / 12);
+const PERU_PESO: Standard[] = [
 	{
-		years: [1837, 1846],
-		grams: 24.443,
-		tier: 'D',
-		how: 'Colombia’s peso of 1837 replaced the Colombian real at 8 reales, continuing the coins struck before 1837, until the decimal reform of 1847; taken at the Spanish dollar of 1772’s 24.443 g of silver.',
+		years: [1822, 1835],
+		grams: FULL_PESO,
+		tier: 'B',
+		how: 'The Spanish standard, which the republic kept: 542 2⁄17 granos at 10 dineros 20 granos, 24.43 g of silver (derived). Lima’s dollars of 1822–35, assayed at the US Mint, held 24.29 g.',
 		cites: [
-			wiki('Colombian peso', [
-				'In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales and was initially subdivided into 8 reales.',
-				'These were mostly continuations of coins issued before 1837 in the name of the Republic of Colombia'
+			dargent2021(55, [
+				'reglamento del 24 de abril de 1830',
+				'las de plata tenían 10 dineros 20 granos'
+			]),
+			eckfeldt1842(98, 'Dollar … 1822–35 … 416 … 901')
+		],
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1836, 1839],
+		grams: FULL_PESO,
+		low: FEBLE_PESO,
+		high: FULL_PESO,
+		tier: 'C',
+		how: 'The full peso, still struck: 24.43 g of silver (derived). The south was using debased half and quarter pesos of two-thirds silver, 18.04 g to the peso, and by early 1839 so was the whole country.',
+		cites: [
+			flatt1988(
+				'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.'
+			),
+			eckfeldt1842(97, 'The pieces are generally about two-thirds fine')
+		],
+		source: 'flatt-1988'
+	},
+	{
+		years: [1862, 1863],
+		grams: 18,
+		tier: 'B',
+		how: 'The peso in use was put at 80 centavos of the new sol, which held 22.5 g of silver: 18 g (derived). The debased coin itself held 18.04 g. The old full peso was worth about a sol.',
+		cites: [
+			flatt1988('the debased peso’s value was established as 80 centavos worth of the new coins')
+		],
+		source: 'flatt-1988'
+	}
+];
+/** The Central American Republic's peso (R-136), by assays at the US Mint. A grain is 0.06479891 g. */
+const CENTRAL_AMERICA_PESO: Standard[] = [
+	{
+		years: [1824, 1839],
+		grams: 415 * 0.06479891 * 0.896,
+		tier: 'B',
+		how: 'Dollars of 1824–36 averaged 415 grains, 0.896 fine, at the US Mint: 24.09 g of silver (derived). The standard was Spain’s, 10 dineros 20 granos, as the coins say.',
+		cites: [
+			eckfeldt1842(43, [
+				'The monetary system continues the same as that of the mother country.',
+				'The dollars, 1824–36, average 415 grains in weight, and 896 thousandths fine'
 			])
 		],
-		source: 'wiki-spdollar'
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1840, 1846],
+		grams: 415 * 0.06479891 * 0.887,
+		tier: 'C',
+		how: 'Dollars of 1840–42 were 0.887 fine; at the older coins’ 415 grains, which is assumed, 23.85 g of silver (derived).',
+		cites: [eckfeldt1852(2, 'those of 1840 to 1842 averaged 887')],
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1847, 1849],
+		grams: 415 * 0.06479891 * 0.85,
+		low: 415 * 0.06479891 * 0.82,
+		high: 415 * 0.06479891 * 0.88,
+		tier: 'C',
+		how: 'Dollars of 1847 were 0.82 to 0.88 fine: the middle, at 415 grains, which is assumed, is 22.86 g of silver (derived). The US Mint advised paying 92 to 95 cents for one.',
+		cites: [
+			eckfeldt1852(2, 'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness')
+		],
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1850, 1858],
+		grams: 415 * 0.06479891 * 0.85,
+		low: 415 * 0.06479891 * 0.82,
+		high: 415 * 0.06479891 * 0.88,
+		tier: 'D',
+		how: 'No figure was found for these years. The coins of 1847 are carried on, at 22.86 g of silver (derived); the states’ own small silver was often worse.',
+		cites: [
+			eckfeldt1852(2, 'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness')
+		],
+		source: 'eckfeldt-1842'
+	}
+];
+/** Curaçao's peso of 8 reaal, a money of account below the Spanish dollar (R-136). */
+const CURACAO_PESO: Standard[] = (
+	[
+		[1799, 1814, 12, 'Between 1799 and 1815, 12 reaal were equal to a Spanish dollar (8 reales).'],
+		[1815, 1826, 15, 'From 1815 until 1828, 15 reaal were equal to a Spanish dollar.']
+	] as const
+).map(([from, to, reaal, quote]) => ({
+	years: [from, to],
+	grams: (FULL_PESO * 8) / reaal,
+	tier: 'C',
+	how: `The peso was 8 reaal, and the Spanish dollar passed for ${reaal}: 8⁄${reaal} of its 24.43 g of silver, ${((FULL_PESO * 8) / reaal).toFixed(2)} g (derived). Kelly, in 1821, has the dollar at 11 reaal, probably an older rating.`,
+	cites: [
+		wiki('Curaçao reaal', quote),
+		simons1868(124, 'De peso op acht realen en de reaal op zes stuivers gerekend.')
+	],
+	source: 'simons-1868'
+}));
+/** Nearly all the silver struck at Bogotá and Popayán was below standard. */
+const COLOMBIA_STRUCK = dargent2021(101, [
+	'en moneda de buena ley fue apenas de $ 112,672',
+	'(0,666) se acuñaron $ 2’583,972. Y en la de siete dineros (0.583) – de la China - $ 277,832.'
+]);
+/**
+ * Colombia's peso of 8 reales, 1819–1846 (R-136, 2026-12-20; R-024 had the Spanish dollar's silver). A full peso
+ * kept the Spanish standard in law, but few were struck: nearly all the coin was of 8 dineros, two-thirds silver.
+ */
+const COLOMBIA_REALES: Standard[] = [
+	{
+		years: [1819, 1821],
+		grams: 363 * 0.06479891 * 0.73,
+		tier: 'C',
+		how: 'Dollars of 8 reales of 1819–21 averaged 363 grains, 0.730 fine, at the US Mint: 17.17 g of silver (derived). They varied widely.',
+		cites: [
+			eckfeldt1842(48, [
+				'Dollar, of 8 reals … 1819–21 … 363 … 730',
+				'This dollar varies from 707 to 770 in fineness'
+			])
+		],
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1822, 1825],
+		grams: 363 * 0.06479891 * 0.73,
+		low: 363 * 0.06479891 * 0.73,
+		high: FULL_PESO,
+		tier: 'D',
+		how: 'The coins of 1819–21 went on, at 17.17 g of silver to 8 reales (derived). A law of 1821 called for recoining at the Spanish standard, 24.43 g, but little good silver was struck: 96% of the silver of 1820–35 was of 7 or 8 dineros (derived).',
+		cites: [COLOMBIA_STRUCK],
+		source: 'eckfeldt-1842'
+	},
+	{
+		years: [1826, 1838],
+		grams: 8 * 68 * (230.0465 / 4608) * (8 / 12),
+		low: 8 * 68 * (230.0465 / 4608) * (8 / 12),
+		high: FULL_PESO,
+		tier: 'D',
+		how: 'The small coins in use: the law of 1826 made the real 68 granos at 8 dineros, so 18.11 g of silver to 8 reales (derived). A full peso of the Spanish standard, kept by the laws of 1826 and 1836, held 24.43 g, but few were struck.',
+		cites: [
+			colombiaLaws1826(
+				286,
+				'serà de solo ocho dineros; y el peso del real de sesenta y ocho granos'
+			),
+			newGranadaLaws1845(375, 'tendrán la lei de diez dineros i veinte granos'),
+			COLOMBIA_STRUCK
+		],
+		source: 'colombia-laws'
+	},
+	{
+		years: [1839, 1846],
+		grams: 8 * 68 * (230.0465 / 4608) * (8 / 12),
+		low: (230.0465 / 10) * (8 / 12),
+		high: FULL_PESO,
+		tier: 'D',
+		how: 'The small coins in use, 18.11 g of silver to 8 reales (derived). The new pesos of 1839 were a tenth of the mark at 8 dineros, 15.34 g; the few full pesos of the law of 1836 held 24.43 g. The old pesos were later taken at a fifth below the new one of five francs: 18 g.',
+		cites: [
+			colombiaLaws1826(
+				286,
+				'serà de solo ocho dineros; y el peso del real de sesenta y ocho granos'
+			),
+			newGranadaLaws1845(375, [
+				'Permitiendo la acuñacion de monedas de plata con la lei de ocho dineros.',
+				'á un décimo del marco'
+			]),
+			read(
+				'Tate’s Modern Cambist (1874), p. 182',
+				'https://archive.org/details/tatesmoderncamb00tategoog',
+				'The old pesos, or pesos Macuquina, which are 20% less in value'
+			)
+		],
+		source: 'colombia-laws'
 	}
 ];
 const PH = (quote: string | string[]) => wiki('Philippine peso', quote);
@@ -13046,6 +13224,9 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-AOM', hub: 'XAU', reach: 0, anchors: anchorsOf(ANGOLAN_REAL) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
 	{ id: 'COP', hub: 'XAG', reach: 0, anchors: anchorsOf(COLOMBIA_REALES) },
+	{ id: 'X-PEP', hub: 'XAG', reach: 0, anchors: anchorsOf(PERU_PESO) },
+	{ id: 'X-XCA', hub: 'XAG', reach: 0, anchors: anchorsOf(CENTRAL_AMERICA_PESO) },
+	{ id: 'X-CWP', hub: 'XAG', reach: 0, anchors: anchorsOf(CURACAO_PESO) },
 	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },
 	{ id: 'MNT', hub: 'XAG', reach: 0, anchors: anchorsOf(TOGROG_SILVER) },
 	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },

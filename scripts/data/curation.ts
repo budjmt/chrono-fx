@@ -33,6 +33,7 @@ import {
 	fabius1917,
 	bisReport,
 	butlin1953,
+	flatt1988,
 	little2017,
 	pacificIslandsMonthly,
 	knapman1987,
@@ -3993,6 +3994,40 @@ export const FX_PEGS: Peg[] = [
 			'the Commissioners of Currency decided to fix the Tongan pound to the Australian pound',
 			'It took 1.25 Australian pounds to buy a pound sterling.',
 			'Tongan government gazette, February 2, 1936: 5'
+		])
+	},
+	// R-136: Peru's peso on London, in pence. Debased coin was the only money in use.
+	{
+		id: 'X-PEP',
+		to: 'GBP',
+		ratio: 240 / 46,
+		years: [1840, 1840],
+		tier: 'C',
+		note: 'The peso in debased coin was valued at 46 pence sterling, so 5.22 to the pound (derived). A full peso was 48.',
+		cite: flatt1988('in 1840 a peso of moneda feble was valued at 46 pence')
+	},
+	{
+		id: 'X-PEP',
+		to: 'GBP',
+		ratio: 240 / 42,
+		years: [1857, 1860],
+		tier: 'C',
+		note: 'The government sold its bills on London at 42 pence to the peso, 5.71 to the pound (derived), the value the law of 1857 gave it. The market’s rate was lower by the end of the decade.',
+		cite: flatt1988([
+			'The value of the Peruvian peso set by the law of 1857 was 42 pence',
+			'the government maintained this value for the purchase of drafts'
+		])
+	},
+	{
+		id: 'X-PEP',
+		to: 'GBP',
+		ratio: 240 / 37,
+		years: [1861, 1861],
+		tier: 'B',
+		note: 'The market’s rate in July, 37 pence sterling to the peso, so 6.49 to the pound (derived). In September, when the government stopped selling bills at 42 pence, it was 36½.',
+		cite: flatt1988([
+			'In July 1861, the actual value in exchange was usually 37 pence',
+			'That month the value of the debased peso fell to 36 1/2 pence.'
 		])
 	},
 	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:

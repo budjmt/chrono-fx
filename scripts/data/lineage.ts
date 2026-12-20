@@ -29,7 +29,8 @@ import {
 	type Citation,
 	gouge1852,
 	mccullough1983,
-	wolbers1861
+	wolbers1861,
+	simons1868
 } from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
@@ -3400,10 +3401,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The rigsdaler specie, “renamed as the speciedaler in 1816”, was worth 120 skilling, “and the lower-valued Rigsdaler courant worth 4⁄5th of specie or 96 skillings”: 1.25 rigsdaler courant to the speciedaler.'
 	}),
-	link('X-XSD', 'X-CRP', '1850', 1, 'C', {
+	link('X-XCA', 'X-CRP', '1850', 1, 'C', {
 		...WIKI('Costa Rican peso', '2026-12-16'),
 		informational: true,
-		note: 'The Costa Rican peso of 1850 “was initially subdivided into 8 reales and circulated alongside the earlier currency, the real”: the peso of 8 reales, at par.'
+		note: 'The Costa Rican peso of 1850 “was initially subdivided into 8 reales and circulated alongside the earlier currency, the real”: the Central American peso of 8 reales, at par.'
 	}),
 	link('X-KRY', 'X-KPA', '1947-12-06', 1, 'B', {
 		...WIKI('Korean yen', '2026-12-16'),
@@ -4930,25 +4931,25 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
-	link('X-XSD', 'COP', '1837', 1, 'C', {
+	link('X-XSD', 'COP', '1819', 1, 'C', {
 		...WIKI('Colombian peso', '2026-12-15'),
 		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The peso of 8 reales was counted before 1837 too: the republic’s own were struck from 1819.'
 	}),
 	link('X-XSD', 'X-BOS', '1827', 1 / 8, 'C', {
 		...WIKI('Bolivian sol', '2026-12-15'),
 		informational: true,
 		note: 'The sol “replaced the real at par”: one real, an eighth of the dollar of 8 reales (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
-	link('X-XSD', 'X-HNP', '1862', 1, 'C', {
+	link('X-XCA', 'X-HNP', '1862', 1, 'C', {
 		...WIKI('Honduran peso', '2026-12-15'),
 		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the real at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+		note: '“The peso replaced the real at a rate of 1 peso = 8 reales.” The reales were the Central American Republic’s, then each state’s own, often of worse silver, so each converts by its own value, not through this link.'
 	}),
-	link('X-XSD', 'X-SVO', '1877', 1, 'C', {
+	link('X-XCA', 'X-SVO', '1877', 1, 'C', {
 		...WIKI('Salvadoran peso', '2026-12-15'),
 		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+		note: '“The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.” The reales were the Central American Republic’s, then each state’s own, often of worse silver, so each converts by its own value, not through this link.'
 	}),
 	link('X-XSD', 'X-ECP', '1856', 1, 'C', {
 		...WIKI('Ecuadorian peso', '2026-12-15'),
@@ -4965,10 +4966,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The peseta of 1868 replaced the silver escudos and reales “at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón”, so two escudos to the dollar (derived). The catalogue ends the Spanish dollar in 1821; in Spain the peso duro went on as the reckoning. This silver escudo is not the gold escudo of 1537–1833, a coin of 16 reales: “The later silver escudo was worth one quarter of the earlier, gold escudo.” The app counts that coin among the Spanish dollar’s, as the escudo and the doubloon (two escudos).'
 	}),
-	link('X-XSD', 'X-NIP', '1878', 1, 'C', {
+	link('X-XCA', 'X-NIP', '1878', 1, 'C', {
 		...WIKI('Nicaraguan peso', '2026-12-15'),
 		informational: true,
-		note: '“It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales”: one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+		note: '“It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales”: the Central American peso of 8 reales. That money had long been mixed with foreign coin, so each converts by its own value, not through this link.'
 	}),
 	link('X-OTK', 'X-GRP', '1828', 1 / 6, 'C', {
 		...WIKI('Phoenix (currency)', '2026-12-15'),
@@ -4983,16 +4984,6 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Paraguayan peso', '2026-12-15'),
 		informational: true,
 		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “It replaced the real at a rate of 8 reales = 1 peso.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
-	}),
-	link('X-XSD', 'X-GTP', '1859', 1, 'C', {
-		...WIKI('Guatemalan peso', '2026-12-15'),
-		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the real, with 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
-	}),
-	link('X-XSD', 'PES', '1863', 1.25, 'C', {
-		...WIKI('Peruvian sol (1863–1985)', '2026-12-15'),
-		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “replacing the real at a rate of 1 sol = 10 reales.” So 1.25 dollars of 8 reales to the sol (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
 	link('X-XSD', 'ARM', '1881', 1, 'C', {
 		...WIKI('Argentine peso moneda nacional', '2026-12-15'),
@@ -5074,6 +5065,27 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The livre had no day on which it ended. The ordinance of 14 September 1764 set it at a shilling of Quebec’s currency, six to the dollar, and some accounts were still kept in livres “into the 1840s” beside the Canadian pound. Each converts by its own value, not through this link.'
+	}),
+	link('X-XSD', 'X-PEP', '1822', 1, 'C', {
+		...WIKI('Peruvian real', '2026-12-20'),
+		informational: true,
+		note: 'Peru’s own coins replaced the Spanish ones at the same weight and fineness from 1822: the peso of 8 reales was the Spanish dollar.'
+	}),
+	link('X-XSD', 'X-XCA', '1824', 1, 'C', {
+		...WIKI('Central American Republic real', '2026-12-20'),
+		informational: true,
+		note: '“The Central American Republic’s real replaced the Spanish colonial real at par”: the peso of 8 reales was the Spanish dollar.'
+	}),
+	link('X-CWP', 'NLG', '1827-01-01', 0.75, 'C', {
+		...OFFICIALS(
+			'X-CWP → NLG',
+			simons1868(125, [
+				'Met den 1 sten Januari 1827 werd daarop het Nederl. muntstelsel',
+				'De vijfde deelen van den ronden Spaanschen daalder = f 0.50.'
+			])
+		),
+		informational: true,
+		note: 'The decree of 1826 took the fifth of a Spanish dollar, which had passed for 3 reaal, at half a guilder: 6 reaal to the guilder, so 1⅓ guilders to the peso (derived). By the Curaçao stuiver, at 2½ cents, it would be 1.20. Wikipedia’s 3⅓ reaal to the guilder counts the Curaçao stuiver as a Dutch one. The Dutch guilder is much older, so each converts by its own value, not through this link.'
 	}),
 	link('X-SRC', 'NLG', '1827-01-01', 3.1, 'B', {
 		...OFFICIALS(
@@ -5996,8 +6008,9 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	TPE: { validFrom: 1960, validTo: 1976 },
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
-	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.
-	COP: { validFrom: 1837 },
+	// The republic's first pesos of 8 reales are dated 1819 (Eckfeldt and Du Bois 1842, p. 48). Accounts were kept in
+	// them rather than in reales from 1837 (“Colombian peso”), the same money (R-136, the user's decision).
+	COP: { validFrom: 1819 },
 	// “The schilling was reintroduced after World War II on 30 November 1945” (“Austrian schilling”).
 	ATS: { validFrom: 1945 },
 	// “In 1894, the government introduced notes” (“Belize dollar”), the British Honduras dollar then.

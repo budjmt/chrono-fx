@@ -15,7 +15,7 @@ Claude Code, 2026-12-20. Nothing in the app was changed. Gram figures are **deri
 Two findings matter beyond the new entries:
 
 - **Two silver pesos ran side by side in Peru and in Colombia.** The full peso of the Spanish standard held 24.43 g. The small coin in daily use was struck at 8 dineros (two thirds fine) and held about 18 g to 8 reales.
-- **The app's `COP` for 1837–1846 (24.443 g, D) is probably about a quarter too high.** See [Colombia](#3-colombia).
+- **The app's `COP` for 1837–1846 (24.443 g, D) is probably about a third too high** (24.443 against 18.11). See [Colombia](#3-colombia).
 
 ## 1. Peru
 
@@ -137,7 +137,7 @@ Missing: 1844–60, 1862–66 and 1871–1904. The annexation study and Dominica
 
 - **Codes** (the user's choice). By the catalogue's rules: `X-PEP` for Peru's peso, `X-CWP` for Curaçao's, and `X-XCA` for Central America's, since the country no longer exists. All three are free.
 - **Signs:** no writing of the time with a sign was found for any of them. Leave them without one.
-- **Pictures:** Central America has one on Commons, "Central American Republic 8 Reales Coin 1824 Guatemala.png" (CC0). Commons refused further searches for too many requests, so Peru and Colombia were **not fully checked**. "Category:Coins of Curaçao" exists and was not opened.
+- **Pictures:** Central America has one on Commons, "Central American Republic 8 Reales Coin 1824 Guatemala.png" (CC0). Found on integration (2026-12-20): Lima's 8 reales of 1822 (CC BY 2.0), Cuzco's of 1831 and 1838 from the Bibliothèque nationale de France, New Granada's of 1819 (public domain) and 1846 (CC BY-SA 4.0), and Curaçao's third of a dollar stamped 5, about 1818 (CC BY-SA 4.0).
 
 ## 7. Sources and licences
 
@@ -157,7 +157,7 @@ Missing: 1844–60, 1862–66 and 1871–1904. The annexation study and Dominica
 | _Dominican Republic. Report of the Commission of Inquiry_ (1871). [Scan](https://archive.org/details/cu31924021083344)                                                                                                                                 | Dominican peso      | Public domain          |
 | J. G. García, _Compendio de la historia de Santo Domingo_, vol. 4. [Scan](https://archive.org/details/compendiodelahis04garc)                                                                                                                          | Dominican peso      | Public domain          |
 
-Texts were read in the scans' text layers, not on the page images. Check each quoted figure on its page image when the citations are made.
+The figures from Eckfeldt and Du Bois (1842 and 1852), Colombia's laws of 1821, 1826, 1836 and 1839, and Tate were checked on the page images on 2026-12-20 and agree. Flatt, Dargent and Simons were read in the publishers' own texts, which are not scans.
 
 ## 8. Not reached
 

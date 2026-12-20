@@ -2698,6 +2698,17 @@ Report: [R-017, second pass](investigations/R-017-thailand-colombia-prices/SECON
 - **Where they disagree:** Joyce makes a cow equal to an ounce of gold. The app keeps Kelly's ounce of silver (p. 587), from the law texts.
   Joyce's clause is left out of the passage, marked "[…]".
 
+### The silver pesos (2026-12-20, R-136)
+
+Added as the user decided; evidence in `docs/research/investigations/R-136-silver-pesos/`. Silver values are in `scripts/data/sources/ancient.ts`, Peru's rates on London in `FX_PEGS`.
+
+- **Peru (`X-PEP`, 1822–1863):** 24.43 g of silver (B) to 1835, then C while debased coin spread from the south. From 1840 the debased peso: 46 pence in 1840 and 42 in 1857–60 (C), 37 in 1861 (B), and 0.8 of the
+  new sol, 18 g, in 1862–63 (B). 1841–56 is a gap.
+- **Central America (`X-XCA`, 1824–1858):** assays at the US Mint (`eckfeldt-1842`), 24.09 g falling to 22.86 g. B, C from 1840, D from 1850.
+- **Curaçao (`X-CWP`, 1799–1826):** a peso of account of 8 reaal, the Spanish dollar being 12 and from 1815 15. C.
+- **Colombia (`COP`, now from 1819):** 17.17 g, and 18.11 g from 1826, by the small coin of 8 dineros that people used; the full peso of 24.43 g, the app's figure before, is the top of the range. C, D from 1822.
+- **Licences:** the 19th-century books and laws are in the public domain. Flatt (`flatt-1988`, American Numismatic Society) is CC BY-NC, and Dargent is in copyright: figures with short quotations only.
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

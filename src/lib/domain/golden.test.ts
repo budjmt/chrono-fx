@@ -321,9 +321,32 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-GRP', 1830, 'X-FRR', 1830)).toMatchObject({ tier: 'D' });
 	});
 
-	it('Colombia’s peso of 8 reales, 1837–1846, at the Spanish dollar’s silver', () => {
-		near(amount(run(1, 'COP', 1840, 'XAG', 1840, 'cti')) * 31.1034768, 24.443, 1e-3);
-		expect(run(1, 'COP', 1840, 'XAG', 1840, 'cti')).toMatchObject({ tier: 'D' });
+	it('Colombia’s peso of 8 reales, 1819–1846, at the silver of the small coin in use (R-136)', () => {
+		const g = (y: number) => run(1, 'COP', y, 'XAG', y, 'cti');
+		near(amount(g(1820)) * 31.1034768, 17.171, 1e-3);
+		expect(g(1820)).toMatchObject({ tier: 'C' });
+		for (const y of [1830, 1840]) {
+			near(amount(g(y)) * 31.1034768, 18.106, 1e-3);
+			expect(g(y)).toMatchObject({ tier: 'D' });
+		}
+	});
+
+	it('the pesos of Peru, Central America and Curaçao by their silver; Peru’s on London (R-136)', () => {
+		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g('X-PEP', 1830), 24.433, 1e-3);
+		near(g('X-PEP', 1862), 18, 1e-3);
+		near(g('X-XCA', 1830), 24.095, 1e-3);
+		near(g('X-XCA', 1848), 22.858, 1e-3);
+		near(g('X-CWP', 1805), 16.289, 1e-3);
+		near(g('X-CWP', 1820), 13.031, 1e-3);
+		near(amount(run(1, 'GBP', 1840, 'X-PEP', 1840)), 240 / 46, 1e-3);
+		near(amount(run(1, 'GBP', 1861, 'X-PEP', 1861)), 240 / 37, 1e-3);
+		// No rate was found for 1841–1856.
+		for (const y of [1841, 1850, 1856])
+			for (const to of ['XAG', 'GBP'])
+				expect(run(1, 'X-PEP', y, to, y, 'cti'), `X-PEP ${y} ${to}`).toMatchObject({ ok: false });
+		expect(run(1, 'X-PEP', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-XCA', 1855, 'XAG', 1855, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
 	it('the Sarawak dollar before 1898 at the Mexican dollar', () => {

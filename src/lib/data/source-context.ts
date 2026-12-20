@@ -409,6 +409,29 @@ export const CONTEXT: Record<
 		context:
 			'Nepal’s silver mohar by its weight (about 5.4 g) and the fineness of dated assays, 1650–1834, through the debasements of 1735–1753 and 1808–1820; then 2.4 mohars to the Indian rupee, the Kathmandu rate.'
 	},
+	'eckfeldt-1842': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Coins of Peru, Central America and Colombia from the 1820s to the 1840s, weighed and assayed at the US Mint.'
+	},
+	'flatt-1988': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Peru’s peso: its debased coin, what it fetched in London, and the rate at which the sol replaced it in 1863.'
+	},
+	'colombia-laws': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What Colombia’s coins of 1826 to 1846 were to weigh, and how fine they were to be.'
+	},
+	'simons-1868': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Curaçao’s money of account, a peso of 8 reaal, until the Dutch guilder replaced it in 1827.'
+	},
 	'mitre-1986': {
 		group: 'fx',
 		tier: 'D',

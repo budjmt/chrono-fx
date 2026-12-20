@@ -6491,6 +6491,58 @@ export const little2017 = (page: number | string, quote: string | string[]): Cit
 		'https://jscholarship.library.jhu.edu/handle/1774.2/44562',
 		quote
 	);
+/**
+ * Eckfeldt and Du Bois of the US Mint: assays of the coins of all nations. Read on the page images (R-136).
+ */
+export const eckfeldt1842 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Eckfeldt, J. R., & Du Bois, W. E. (1842). A Manual of Gold and Silver Coins of All Nations. Philadelphia: Assay Office of the Mint, p. ${page}`,
+		archive('manualofgoldsilv00eckfuoft'),
+		quote
+	);
+export const eckfeldt1852 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Eckfeldt, J. R., & Du Bois, W. E. (1852). New Varieties of Gold and Silver Coins, Counterfeit Coins, and Bullion (3rd ed.). New York: G. P. Putnam, p. ${page}`,
+		archive('newvarietiesgol00boisgoog'),
+		quote
+	);
+/**
+ * Flatt's study of Peru's debased coin, from the American Numismatic Society's open text, which has no page
+ * numbers (it begins on p. 191). CC BY-NC, so cited for facts with short quotes (R-136).
+ */
+export const flatt1988 = (quote: string | string[]): Citation =>
+	read(
+		'Flatt, H. P. (1988). Moneda Feble in Peru, 1830–1867. In W. L. Bischoff (Ed.), The Coinage of El Perú. New York: American Numismatic Society, pp. 191 ff.',
+		'https://numismatics.org/digitallibrary/ark:/53695/nnan75697',
+		quote
+	);
+/** Dargent's history of Peru's money, vol. 2: the Republic. In copyright; facts with short quotes (R-136). */
+export const dargent2021 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Dargent Chamot, E. (2021). La moneda en el Perú: 450 años de historia, vol. 2, La República. Lima, p. ${page}`,
+		'https://www.tesorillo.com/articulos/libro/Peru_vol_2.pdf',
+		quote
+	);
+/** Colombia's laws of 1826, and New Granada's in force in 1845. Read on the page images (R-136). */
+export const colombiaLaws1826 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Coleccion de las leyes dadas por el Congreso Constitucional de la Republica de Colombia (Bogotá, 1826–27), p. ${page}`,
+		archive('colecciondelasle01colo'),
+		quote
+	);
+export const newGranadaLaws1845 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Recopilacion de leyes de la Nueva Granada (Bogotá, 1845), p. ${page}`,
+		archive('recopilacindele00plazgoog'),
+		quote
+	);
+/** Simons's description of Curaçao, in the DBNL's text (R-136). */
+export const simons1868 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Simons, G. J. (1868). Beschrijving van het eiland Curaçou. Oosterwolde, p. ${page}`,
+		'https://www.dbnl.org/tekst/simo041besc01_01/simo041besc01_01_0011.php',
+		quote
+	);
 /** Pacific Islands Monthly, read from the page images in the National Library of Australia's Trove. */
 export const pacificIslandsMonthly = (
 	date: string,

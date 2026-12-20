@@ -16,6 +16,8 @@ import {
 	doc,
 	gouge1852,
 	butlin1953,
+	flatt1988,
+	simons1868,
 	mccullough1983,
 	novaScotia1864,
 	read,
@@ -1071,6 +1073,118 @@ export const OLDER: OlderCurrency[] = [
 				note: 'Sometimes quoted as 1 afghani = 1 rupee 6 paisas, from the coins’ silver: 1.1 rupees (derived, 60 paisas to the rupee).'
 			}
 		]
+	},
+	{
+		id: 'X-PEP',
+		name: 'Peruvian peso',
+		aliases: [
+			'peso',
+			'peso feble',
+			'peso fuerte',
+			'moneda feble',
+			'Peruvian real',
+			'reales',
+			'Peru',
+			'Lima',
+			'Cuzco'
+		],
+		issuers: ['PE'],
+		region: 'americas',
+		years: [1822, 1863],
+		economy: 'PE',
+		cite: wiki('Peruvian real', 'The silver coin of 8 reales was also known as the peso.'),
+		units: {
+			units: [u(8, 'real', 'reales')],
+			quote: 'The silver coin of 8 reales was also known as the peso.'
+		},
+		successors: [
+			{
+				to: 'PES',
+				date: '1863-02-14',
+				ratio: 1.25,
+				article: 'Peruvian real',
+				tier: 'B',
+				official: {
+					cites: [
+						flatt1988([
+							'the debased peso’s value was established as 80 centavos worth of the new coins',
+							'The signing of this law on February 14'
+						])
+					]
+				},
+				note: 'The law put the peso then in use at 80 centavos, so 1.25 pesos, or 10 reales, to the sol. That peso was counted in debased coin of two-thirds silver; an old peso of full silver was worth about a sol.'
+			}
+		]
+	},
+	{
+		// The federation broke up in 1838–40, but its coins went on being struck to about 1849, and used until
+		// each state had its own peso. Guatemala's, the last mint's, is of 1859.
+		id: 'X-XCA',
+		name: 'Central American peso',
+		aliases: [
+			'peso',
+			'Central American Republic real',
+			'reales',
+			'Federal Republic of Central America',
+			'Centro de América',
+			'Guatemala',
+			'Costa Rica',
+			'Honduras',
+			'El Salvador',
+			'Nicaragua'
+		],
+		issuers: ['GT', 'SV', 'HN', 'NI', 'CR'],
+		region: 'americas',
+		years: [1824, 1858],
+		economy: 'GT',
+		economyProxy: true,
+		cite: wiki(
+			'Central American Republic real',
+			'Sixteen silver reales equaled one gold escudo, and a coin of eight reales was called a peso.'
+		),
+		units: {
+			units: [u(8, 'real', 'reales')],
+			quote: 'a coin of eight reales was called a peso'
+		},
+		successors: [
+			{
+				to: 'X-GTP',
+				date: '1859',
+				ratio: 1,
+				article: 'Guatemalan peso',
+				tier: 'C',
+				primarySuccessor: true,
+				note: '“The peso replaced the real, with 1 peso = 8 reales.” The federation’s coins, struck at Guatemala, were used there until then.'
+			}
+		]
+	},
+	{
+		// The first year of the first rating; the books were kept in pesos long before.
+		id: 'X-CWP',
+		name: 'Curaçao peso',
+		aliases: [
+			'peso',
+			'piece of eight',
+			'reaal',
+			'stuiver',
+			'driekantje',
+			'Curaçao',
+			'Curaçou',
+			'Bonaire',
+			'Aruba'
+		],
+		issuers: ['CW', 'AW', 'BQ'],
+		region: 'americas',
+		years: [1799, 1826],
+		economy: 'CW',
+		economyProxy: true,
+		cite: simons1868(124, 'De boeken werden gehouden in peso’s, realen en stuivers.'),
+		article: wiki('Curaçao reaal', 'The reaal was the currency of Curaçao until 1828.'),
+		units: {
+			units: [u(8, 'reaal', 'realen'), u(48, 'stuiver', 'stuivers')],
+			quote: 'De peso op acht realen en de reaal op zes stuivers gerekend.',
+			cite: simons1868(124, 'De peso op acht realen en de reaal op zes stuivers gerekend.')
+		}
 	},
 	{
 		id: 'X-BOS',

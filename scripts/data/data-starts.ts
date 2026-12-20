@@ -8,6 +8,7 @@
  */
 export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// The first rating known; the pound of account is probably older (R-129).
+	'X-CWP', // Curaçao peso: the first rating of the dollar (R-136)
 	'X-AUC', // New South Wales currency: the first table of coins; its notes were older
 	'X-PEC', // Prince Edward Island pound
 	// Malanima's Italian series begin in 1252; the lira of 240 pence was reckoned long before.

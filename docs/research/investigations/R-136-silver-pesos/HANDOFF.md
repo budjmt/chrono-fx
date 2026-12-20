@@ -1,6 +1,6 @@
 # R-136 handoff: the silver pesos
 
-Evidence: [REPORT.md](REPORT.md). **Integration status:** awaiting the user's decision. No data, code or builder was touched.
+Evidence: [REPORT.md](REPORT.md). **Integration status:** integrated 2026-12-20, as the user decided; see [Integration](#integration-2026-12-20).
 
 ## Decisions for the user
 
@@ -26,7 +26,7 @@ The Dominican peso is not ready.
 | `X-XCA` | `X-HNP` | 1862       | 1           | C    | Replaces `X-XSD` → `X-HNP`; Honduras's own reales were far worse: informational |
 | `X-XCA` | `X-SVO` | 1877       | 1           | C    | Replaces `X-XSD` → `X-SVO`; informational                                   |
 | `X-XCA` | `X-NIP` | 1878       | 1           | C    | Replaces `X-XSD` → `X-NIP`; informational                                   |
-| `X-CWP` | `ANG`   | 1827-01-01 | 0.75        | C    | 1⅓ guilders to the peso (derived); Wikipedia's 3⅓ reaal is wrong, report §4 |
+| `X-CWP` | `NLG`   | 1827-01-01 | 0.75        | C    | 1⅓ guilders to the peso (derived); Wikipedia's 3⅓ reaal is wrong, report §4 |
 
 If `COP` is extended, date its link from `X-XSD` 1819.
 
@@ -37,3 +37,13 @@ If `COP` is extended, date its link from `X-XSD` 1819.
 - Look again on Commons for coins of Peru, Colombia and Curaçao.
 - Golden tests: `X-PEP` 1830, 1840 and 1861; `X-XCA` 1830 and 1847; `COP` 1830 and 1840; `X-CWP` 1805 and 1820.
 - Follow the sourcing guide's checks. No builder was run here.
+
+## Integration (2026-12-20)
+
+The user's decision: add all three, extend `COP` to 1819 and correct its value.
+
+- **Added** as proposed: the standards, pegs and links above, with pictures. None has a sign: no writing of the time was found with one.
+- **Changed:** Curaçao's peso leads to the Dutch guilder (`NLG`), not `ANG`, which the app starts in 1940. The decree of 1826 brought in the Dutch coin system itself.
+- **Checked on the page images:** every figure from a scan. The second book by Eckfeldt and Du Bois is cited to p. 2.
+- **The pegs meet the silver:** 18.0 g, the value for 1862, was worth about 38 pence (derived, at 60.8 pence to the ounce of sterling silver), against the 37 that Flatt gives for July 1861.
+- **Still open:** Peru's exchange in 1841–1856, shown as a gap; the text of Central America's law of 1824; a figure for 1850–1858 there, carried at D; the Dominican peso's rates.
