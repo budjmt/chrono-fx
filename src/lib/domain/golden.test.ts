@@ -1861,6 +1861,37 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-ITR', 1740, 'XAG', 1740, 'cti').ok).toBe(false);
 	});
 
+	it('values the currencies from before 1800 by their metal (R-130)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number, metal = 'XAG') =>
+			amount(run(1, id, y, metal, y, 'cti')) * OZ;
+		near(2 * of('X-CNZ', 1265), 37.3, 1e-3); // two guan to the liang
+		near(10 * of('X-CNZ', 1290), 37.3, 1e-3); // ten, from 1287
+		near(of('X-DEI', 1600), 25.984, 1e-3);
+		near(of('X-DEI', 1745) / of('X-ATT', 1745), 0.991, 5e-3); // the same coin
+		near(of('X-DEL', 1403), 45.681, 1e-3);
+		near(of('X-NLL', 1606) / of('NLG', 1606), 1.9, 2e-2); // the tariff's 38 stuivers
+		near(60 * of('X-CZG', 1400), 105.6, 1e-3);
+		near(of('X-PLT', 1409), 66.387, 1e-3);
+		near(of('X-XAM', 1100, 'XAU'), 3.687, 1e-3);
+		near(of('X-INY', 1550, 'XAU'), 2.887, 1e-3);
+		for (const [id, y, tier] of [
+			['X-CNZ', 1265, 'C'],
+			['X-DEI', 1600, 'B'],
+			['X-DEL', 1403, 'C'],
+			['X-CZG', 1400, 'D'],
+			['X-PLT', 1409, 'C']
+		] as const)
+			expect(run(1, id, y, 'XAG', y, 'cti')).toMatchObject({ tier });
+		// No standard is sourced for these years.
+		for (const [id, y] of [
+			['X-DEL', 1650],
+			['X-CZG', 1450],
+			['X-INY', 1600]
+		] as const)
+			expect(run(1, id, y, 'XAG', y, 'cti').ok).toBe(false);
+	});
+
 	it('carries the occupation yuans of North and Central China back by Beijing’s and Shanghai’s prices (R-095)', () => {
 		// The Bank of Japan's Table 56 (1947) and Wong's Table 6 (1936 = 100): Beijing from August 1939,
 		// 1940's mean; 1942's mean in Shanghai.

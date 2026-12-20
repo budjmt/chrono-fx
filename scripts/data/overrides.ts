@@ -710,6 +710,14 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
 	'X-ITO': ['IT'], // the Kingdom of Sicily (R-122)
+	// R-130
+	'X-DEI': ['DE', 'AT', 'CZ'], // the Holy Roman Empire
+	'X-DEL': ['DE'],
+	'X-NLL': ['NL'],
+	'X-CZG': ['CZ'],
+	'X-PLT': ['PL'], // the Teutonic Order's state: Marienburg, Danzig, Thorn
+	'X-XAM': ['MA', 'ES', 'DZ', 'MR'],
+	'X-INY': ['IN'],
 	// R-120: the Papal States, the Kingdom of Sardinia, Lombardy–Venetia, the Knights' Malta, Danzig
 	'X-ITR': ['IT'],
 	'X-ITH': ['IT'],
@@ -805,6 +813,12 @@ export const PLACES: Record<string, string[]> = {
 	'X-DES': ['Frankfurt', 'Bavaria', 'Baden', 'Württemberg'],
 	'X-ESN': ['Navarre'],
 	'X-ITP': ['Pisa'],
+	'X-DEI': ['Holy Roman Empire'],
+	'X-DEL': ['Lübeck'],
+	'X-NLL': ['Dutch Republic'],
+	'X-CZG': ['Bohemia'],
+	'X-PLT': ['Teutonic Order', 'Prussia'],
+	'X-INY': ['Vijayanagar'],
 	'X-ROW': ['Wallachia'],
 	'X-BEB': ['Brabant'],
 	'X-ITN': ['Two Sicilies', 'Naples'],
@@ -958,6 +972,31 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			)
 		}
 	],
+	// R-130
+	'X-DEL': {
+		system: {
+			main: 'marks',
+			units: [
+				{ name: 'schilling', plural: 'schilling', sign: 'ß', also: ['schillings', 's'], per: 16 },
+				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige', 'pfennigs'], per: 12 }
+			],
+			prefixes: ['mk lüb.', 'mk']
+		},
+		subdivision: '1 mark = 16 schilling = 192 pfennig',
+		cite: doc('dewiki-luebische-mark', '1 Mark lübisch = 16 Schilling = 48 Witten = 192 Pfennige')
+	},
+	'X-PLT': {
+		system: {
+			main: 'marks',
+			units: [
+				{ name: 'schilling', plural: 'schilling', sign: 'sch', also: ['schillings', 's'], per: 60 },
+				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige', 'pfennigs'], per: 12 }
+			],
+			prefixes: ['mk']
+		},
+		subdivision: '1 mark = 60 schilling = 720 pfennig',
+		cite: doc('foltz-1912', 'galt die Mark gleich 60 Schilling zu 12 Pfennig')
+	},
 	'X-THS': {
 		until: 1896,
 		system: {
@@ -3976,6 +4015,58 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: 'left',
 		alt: 'Silver 5 gulden of the Free City of Danzig, 1923'
 	},
+	// R-130. The note's print, beside its printing plate.
+	'X-CNZ': {
+		file: 'Yuan dynasty banknote with its printing plate 1287.jpg',
+		shape: 'note',
+		crop: { x: 0.506, y: 0.04, width: 0.477, height: 0.937 },
+		trim: false,
+		alt: 'Zhiyuan note for 2 guan, first issued in 1287'
+	},
+	'X-DEI': {
+		file: 'Kurfürst August, Reichstaler 1575.JPG',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Reichsthaler of Augustus, Elector of Saxony, 1575'
+	},
+	'X-DEL': {
+		file: '48 Schilling of Lübeck 1752.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '48 schilling (3 marks) of Lübeck, 1752'
+	},
+	'X-NLL': {
+		file: 'Holland Leeuwendaalder 1480529.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Lion dollar (leeuwendaalder) of Holland, 1585'
+	},
+	'X-CZG': {
+		file: 'Prague Groschen, Bohemia, 14th century - Bode-Museum - DSC02611.JPG',
+		shape: 'coin',
+		crop: { x: 0.072, y: 0.058, width: 0.845, height: 0.868 },
+		trim: false,
+		alt: 'Prague groschen, 14th century, the Bohemian lion'
+	},
+	'X-PLT': {
+		file: '1 Schilling - Michael Kuchmeister of Sternberg, 1414-1422.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Schilling of Grand Master Michael Küchmeister, 1414–1422'
+	},
+	'X-XAM': {
+		file: 'Coin of Almoravid ruler Ali ibn Yusuf, struck at the Isbiliya (Seville) mint.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Dinar of Ali ibn Yusuf, struck at Seville'
+	},
+	'X-INY': {
+		file: 'Vijayanagara Coins 1.jpg',
+		shape: 'object',
+		crop: { x: 0.085, y: 0.27, width: 0.29, height: 0.105 },
+		trim: false,
+		alt: 'Coin of Vijayanagara, both sides, from a plate of 1936'
+	},
 	'X-ITR': {
 		file: 'Scudo pontificio, 1846.jpg',
 		shape: 'coin',
@@ -5107,6 +5198,20 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'DAN-63-Bank von Danzig-20 Gulden (1937) (cropped).jpg',
 			shape: 'note',
 			alt: '20 gulden note of the Bank of Danzig, 1937'
+		}
+	],
+	'X-PLT': [
+		{
+			file: 'Deutscher Orden- Winrich von Kniprode - Münzkabinett, Berlin - 5534712.jpg',
+			shape: 'coin',
+			alt: 'Halbschoter of the Teutonic Order, from about 1360–1370'
+		}
+	],
+	'X-XAM': [
+		{
+			file: 'Monnaies almoravide, 1056-1145.jpg',
+			shape: 'object',
+			alt: 'Seven Almoravid coins in a museum at Algiers, 1056–1145'
 		}
 	],
 	'X-ITR': [
@@ -10557,6 +10662,20 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-130
+	'X-CNZ': {
+		position: 'after',
+		cite: read(
+			'The Yuan’s Zhiyuan note for two guan (1287), its face, on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Yuan_dynasty_banknote_with_its_printing_plate_1287.jpg',
+			'貳貫'
+		)
+	},
+	'X-PLT': {
+		position: 'after',
+		space: true,
+		cite: doc('foltz-1912', 'so sullen si geben 6 m.')
+	},
 	// R-129
 	'X-ARC': {
 		position: 'after',
@@ -12257,6 +12376,20 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-130
+	'X-CNZ': {
+		symbol: '貫',
+		cite: read(
+			'The Yuan’s Zhiyuan note for two guan (1287), its face, on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Yuan_dynasty_banknote_with_its_printing_plate_1287.jpg',
+			'貳貫'
+		)
+	},
+	'X-PLT': {
+		symbol: 'm.',
+		cite: doc('foltz-1912', 'so sullen si geben 6 m.'),
+		note: 'From Danzig’s records of 1419, as a history of 1912 prints them; the manuscript was not seen.'
+	},
 	// R-129
 	'X-NSC': {
 		symbol: '£',

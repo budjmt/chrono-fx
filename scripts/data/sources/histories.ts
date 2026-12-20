@@ -102,6 +102,83 @@ const LATER_LEEWARDS = en(
 );
 
 export const HISTORIES: History[] = [
+	// R-130: currencies from before 1800.
+	{
+		id: 'X-CNZ',
+		excerpts: [
+			en(
+				wiki('Jiaochao', [
+					'The second was in October which used the silver standard. It was the first paper currency to be used as the predominant circulating medium in the history of China.',
+					'They too suffered from devaluation and hyperinflation. In 1350 the final series of banknotes, the Zhizheng Jiaochao (至正交鈔) was issued. Unlike earlier notes, this was a fiat currency and was widely rejected.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-DEI',
+		excerpts: [
+			en(
+				wiki('Reichsthaler', [
+					'a standard thaler silver coin introduced by the Holy Roman Empire in 1566 for use in all German states, minted in various versions for the next 300 years, and containing 25–26 grams fine silver.',
+					'referring to the full-valued coin as the Reichsthaler specie and the lower-valued currency unit as the Reichsthaler currency (courant, kurant).'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-DEL',
+		excerpts: [
+			de(
+				doc('dewiki-luebische-mark', [
+					'war ab 1502 eine einheitliche Münzregelung für die wendischen (slawischen) Hansestädte Lübeck, Hamburg, Wismar, Lüneburg, Rostock, Stralsund, Anklam',
+					'Im Laufe der Zeit verringerte sich der Wert einer Mark lübisch. Waren 1403 noch fast 42 g Feinsilber in einer Mark vorhanden, verringerte sich dieser Wert bis 1502 bereits um mehr als die Hälfte auf ca. 18 g.'
+				])
+			),
+			en(
+				book('shaw-1895', 384, [
+					'The Mint Union of the Wendish states continued until the beginning of the seventeenth century, when it expired unperceived.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-NLL',
+		excerpts: [
+			nl(
+				doc('nlwiki-leeuwendaalder', [
+					'De munt had een koers van 32 stuivers, drie stuivers boven de intrinsieke waarde van het zilver. Het verschil, dat in de staatskas vloeide, werd beschouwd als een belasting ten bate van de oorlogvoering.',
+					'In de zeventiende eeuw werd hij vooral gebruikt in de overzeese handel, speciaal in de Levant.',
+					'De namen van de Bulgaarse lev en de Roemeense en Moldavische leu zijn afgeleid van de leeuwendaalder.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-PLT',
+		excerpts: [
+			de(
+				doc('foltz-1912', [
+					'In den Kriegsjahren 1520 und 1521 sank der Wert einer preußischen Mark bis auf 8 Reichspfennig.',
+					'daß seitdem die polnischen und die preußischen Münzen nach einerlei Schrot und Korn geschlagen wurden. Die Mark wurde von nun an auch in Polen gleich 20 Groschen zu 3 Schillingen gerechnet, während 30 Groschen einen polnischen Gulden ausmachten'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-INY',
+		excerpts: [
+			en(
+				wiki('Vijayanagara coinage', [
+					'The standard unit of coin issued by the Karnata Empire was the gold Pagoda or Varaha of 3.4g.'
+				])
+			),
+			en(
+				book('codrington-1924', 93, [
+					'led to the coinage of pagodas by its late feudatories with a consequent variation and diminution of fineness'
+				])
+			)
+		]
+	},
 	{
 		// R-079 (2026-12-17): the colonial moneys R-097 added, from Chalmers.
 		id: 'X-GHA',

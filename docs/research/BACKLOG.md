@@ -168,7 +168,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-127](#r-127) | Coins and banknotes of the currencies in use                                     | P2  | done       | Claude Code |                                              |
 | [R-128](#r-128) | Fuller histories for the next 57 shortest                                        | P2  | done       | Claude Code | R-118                                        |
 | [R-129](#r-129) | Currencies still missing: the Americas and Oceania                               | P3  | done       | Claude Code | R-024                                        |
-| [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | handed-off | Claude Code | R-043                                        |
+| [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | done       | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | done       | Claude Code | R-131                                        |
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
@@ -5173,8 +5173,11 @@ P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-19
 **Handed off 2026-12-19 by Claude Code** ([report](investigations/R-130-before-1800-currencies/REPORT.md), [handoff](investigations/R-130-before-1800-currencies/HANDOFF.md)).
 Eight currencies are drafted in full, ranked: Yuan paper money, the Reichsthaler, the Lübeck mark, the lion dollar,
 the Prague groschen, the Prussian mark, the Almoravid dinar and the Vijayanagara pagoda. The Conventionsthaler is
-already covered by `X-ATT` and `X-AHG`. Aegina, Corinth and Tyre wait for a published fineness. Which to add is the
-user's decision.
+already covered by `X-ATT` and `X-AHG`. Aegina, Corinth and Tyre wait for a published fineness.
+
+**Integrated 2026-12-19 by Claude Code** (commit `R-130: …`): the user chose all eight, `X-CNZ`, `X-DEI`, `X-DEL`, `X-NLL`,
+`X-CZG`, `X-PLT`, `X-XAM` and `X-INY`. The Prussian mark's units, sign, end and picture were settled first. Still open, in the
+handoff's review: the Prague groschen's silver rests on a chart, and the Lübeck mark has no value for 1563–1724.
 
 The catalogue's older money follows a few chains (Rome, Byzantium, the caliphates, England, France, Italy, Spain). A
 search of its names and aliases on 2026-12-19 found none of these. Their details are leads, all unverified: the Prague

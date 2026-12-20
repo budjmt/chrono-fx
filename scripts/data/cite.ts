@@ -2757,6 +2757,37 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://de.wikipedia.org/w/index.php?title=Ephraimiten&action=render',
 		html: true
 	},
+	// R-130: currencies from before 1800.
+	'scirep-almoravid-2024': {
+		citation:
+			'“Unveiling origins, composition, and appearance of ancient Islamic gold coins through elemental and smartphone-based colorimetric studies”, Scientific Reports, 14 (2024)',
+		url: 'https://doi.org/10.1038/s41598-024-53981-6',
+		text: 'https://www.nature.com/articles/s41598-024-53981-6',
+		html: true
+	},
+	'foltz-1912': {
+		citation: 'Foltz, M. (1912). Geschichte des Danziger Stadthaushalts. Danzig: A. W. Kafemann',
+		url: 'https://archive.org/details/geschichtedesdan00foltuoft',
+		text: 'https://archive.org/download/geschichtedesdan00foltuoft/geschichtedesdan00foltuoft_djvu.txt'
+	},
+	'dewiki-luebische-mark': {
+		citation: 'Wikipedia (Deutsch), „Lübische Mark“',
+		url: 'https://de.wikipedia.org/wiki/L%C3%BCbische_Mark',
+		text: 'https://de.wikipedia.org/w/index.php?title=L%C3%BCbische_Mark&action=render',
+		html: true
+	},
+	'dewiki-reichstaler': {
+		citation: 'Wikipedia (Deutsch), „Reichstaler“',
+		url: 'https://de.wikipedia.org/wiki/Reichstaler',
+		text: 'https://de.wikipedia.org/w/index.php?title=Reichstaler&action=render',
+		html: true
+	},
+	'nlwiki-leeuwendaalder': {
+		citation: 'Wikipedia (Nederlands), “Leeuwendaalder”',
+		url: 'https://nl.wikipedia.org/wiki/Leeuwendaalder',
+		text: 'https://nl.wikipedia.org/w/index.php?title=Leeuwendaalder&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
@@ -3236,11 +3267,25 @@ export const BOOKS = {
 	// R-104: the Ceylon rix-dollar under the Dutch, valued in pence, and the first British years. Public
 	// domain (Codrington died in 1942). The Tamil Virtual Academy's scan; its text layer is Tamil OCR, so the
 	// pages cited are read by OCR in English. Printed pages.
+	// R-130: the Yuan's paper money. Under copyright: short quotes.
+	'von-glahn-1996': {
+		citation:
+			'von Glahn, R. (1996). Fountain of fortune: Money and monetary policy in China, 1000–1700. University of California Press',
+		url: 'https://archive.org/details/fountainoffortun0000vong',
+		file: '.cache/books/von-glahn-1996.pdf',
+		offset: 15
+	},
 	'codrington-1924': {
 		citation: 'Codrington, H. W. (1924). Ceylon Coins and Currency. Colombo: Colombo Museum',
 		url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
 		file: '.cache/books/codrington-1924.pdf',
 		offset: 13,
+		// p. 93, checked on the page image (R-130).
+		fixes: [
+			['84-375 touch', '84·375 touch'],
+			['52°8 grains', '52·8 grains'],
+			['late fendatories', 'late feudatories']
+		],
 		ocrPages: [145, 147]
 	},
 	// R-079: when the leu became Wallachia's money of account. Bucharest's city museum's journal,
@@ -3497,7 +3542,11 @@ export const BOOKS = {
 		citation: 'Shaw, W. A. (1895). The history of currency, 1252 to 1894. Wilsons & Milne',
 		url: 'https://archive.org/details/cu31924032520243',
 		file: '.cache/books/shaw-1895.pdf',
-		fixes: [['the  ItaHan  peninsula', 'the  Italian  peninsula']]
+		fixes: [
+			['the  ItaHan  peninsula', 'the  Italian  peninsula'],
+			// p. 385, checked on the page image (R-130).
+			['Liibeck  standard  (i  mark  fine=  34  marks)', 'Lübeck standard (1 mark fine = 34 marks)']
+		]
 	},
 	'cannan-1919-intro': {
 		citation:

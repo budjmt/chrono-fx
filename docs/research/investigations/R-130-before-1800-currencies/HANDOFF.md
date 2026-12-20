@@ -11,7 +11,7 @@
 ## Outcome
 
 Eight currencies are drafted in full, in ranked order. Recommended: places 1 to 5 and 7 now, 8 with a thin value range, and 6 once its units and a picture are confirmed. The Conventionsthaler needs only an alias. **Nothing is to be
-added until the user decides.**
+added until the user decides.** (The user chose all eight on 2026-12-19: see the review at the end.)
 
 ## Acceptance criteria
 
@@ -143,4 +143,19 @@ On integration: m0-data-sources.md (a dated pass, with LSE, the 2024 Almoravid s
 
 None opened. Candidates: the Swiss cantons' money; Aegina, Corinth and Tyre once a fineness is found; the Jin and Song paper money; the Swedish riksdaler before 1776.
 
-## Review (filled in by Claude Code)
+## Review (Claude Code, 2026-12-19)
+
+Integrated: the user chose all eight, and accepted the decisions above as recommended. Departures from the proposal:
+
+- **Prussian mark, units:** confirmed. "galt die Mark gleich 60 Schilling zu 12 Pfennig oder 48 Groschen zu 15 Pfennig, also gleich 720 Pfennig" (M. Foltz, _Geschichte des Danziger Stadthaushalts_, 1912, p. 17, page
+  image; <https://archive.org/details/geschichtedesdan00foltuoft>). The groschen later changed to 20 to the mark, so only the schilling and pfennig are given.
+- **Prussian mark, end:** 1528 ended its separate standard, not the mark. Foltz, p. 119: from then Prussian and Polish coins were of one standard, the mark 20 groschen and the złoty 30. So there is a link to `X-PLO` at 1½ marks (B).
+  Danzig still paid in marks in the 1550s (p. 139).
+- **Prussian mark, good and light:** the report's inference that LSE follows the good mark fails from 1450. Sixty times Foltz's schilling gives 54 g for 1416, and 31 and 21 g for the 1450s, against LSE's 55, 31 and 21; the schillings of
+  the 1450s were the light money. The entry says so.
+- **Prussian mark, symbol and picture:** "m." after the number, from Danzig's records of 1419 as Foltz prints them (p. 57); the manuscript was not seen. The icon is a schilling of Michael Küchmeister (CC BY-SA 4.0), with a halbschoter for the gallery (public domain).
+- **Lion dollar link:** cited to Dutch Wikipedia's 38 stuivers, whose text can be checked, with Shaw's same figure in the note.
+- **Pagoda:** only the pratapa is given as a unit. The fanam's number rests on one traveller of 1443.
+- **Pagoda picture:** the plate of 1936 is used. `Coins of history Andhra Pradesh (Vijayanagara era).JPG`, now seen, is a photograph of an exhibition poster: not used.
+
+Still open: Żabiński or Smolík for the Prague groschen; the Lübeck mark's silver for 1563–1724 and before 1350; a rate tying the Prague groschen or the Almoravid dinar to another currency.

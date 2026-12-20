@@ -186,8 +186,8 @@ Silver in LSE's sheet, quoted, tier C: 86.07 g in 1374, 69.54 in 1398, 66.39 in 
 
 **Checks (derived):** with LSE's marks per Hungarian ducat, gold comes out at 10.2 times silver in 1409, 9.8 in 1454 and 13.2 in 1528–1529. The first two fit the time; the last is high.
 **Cautions:** from 1416 there were a good and a light mark. LSE lists the light one's rate apart for 1422–1453. Its silver sheet appears to follow the good mark; this is an inference.
-**Units, dates and end:** 60 schillings to the mark and the reform of 1528 to Poland's standard are from general knowledge. I have no quote for either: confirm before adding.
-**Picture:** none found. Commons's category for the Order's coins came back empty, and its search was too busy to answer.
+**Units, dates, end and picture:** settled after this report; see the review in [HANDOFF.md](HANDOFF.md), which also corrects the inference about the good mark.
+**Picture search:** Commons's category for the Order's coins came back empty, and its search was too busy to answer.
 
 ## 7. Almoravid dinar
 

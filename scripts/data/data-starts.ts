@@ -21,6 +21,9 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	'X-MTS', // Maltese scudo
 	// The silver standard of 1785; onze were counted in Sicily long before (R-122).
 	'X-ITO', // Sicilian onza
+	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).
+	'X-PLT', // Prussian mark
+	'X-DEL', // Lübeck mark
 	// The first year with a value, and the oldest coin seen: both khanates struck silver before (R-124).
 	'X-UZV', // Khivan tenga
 	'X-UZQ', // Kokandi tenga

@@ -4753,6 +4753,115 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/dieausgabendera00schgoog'
 		}
 	},
+	// R-130: currencies from before 1800.
+	'peng-1994-yuan': {
+		id: 'peng-1994-yuan',
+		name: 'Peng, A Monetary History of China (1994), and von Glahn, Fountain of Fortune (1996): Yuan paper money in silver',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Peng, X.',
+			date: '1994',
+			title: 'A Monetary History of China',
+			detail: 'trans. E. H. Kaplan, pp. 517 and 523; with von Glahn (1996), pp. 61–66',
+			publisher: 'Center for East Asian Studies, Western Washington University',
+			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+		}
+	},
+	'shaw-1895-coins': {
+		id: 'shaw-1895-coins',
+		name: 'Shaw, The History of Currency, 1252 to 1894 (1895): German and Dutch coins by their silver',
+		url: 'https://archive.org/details/cu31924032520243',
+		license: 'Public domain (1895)',
+		ref: {
+			type: 'book',
+			author: 'Shaw, W. A.',
+			date: '1895',
+			title: 'The History of Currency, 1252 to 1894',
+			detail: 'Appendices IV and V, pp. 356–357, 367 and 384–387',
+			publisher: 'Wilsons & Milne, London',
+			url: 'https://archive.org/details/cu31924032520243'
+		}
+	},
+	'lse-late-medieval': {
+		id: 'lse-late-medieval',
+		name: 'Boerner and Volckart (LSE), Late medieval financial markets: the marks of Lübeck and Prussia',
+		url: 'https://www.lse.ac.uk/Economic-History/Assets/Documents/Late-Medieval/markofluebeck.xls',
+		license: 'None stated; figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Boerner, L., & Volckart, O.',
+			title: 'Late medieval financial markets',
+			detail: 'data sheets “The Mark of Luebeck” and “The Mark of Prussia”',
+			container: 'London School of Economics',
+			url: 'https://www.lse.ac.uk/Economic-History/Assets/Documents/Late-Medieval/markofluebeck.xls',
+			retrieved: '2026-12-19'
+		}
+	},
+	'jmp-leeuwendaalder': {
+		id: 'jmp-leeuwendaalder',
+		name: 'Jaarboek voor Munt- en Penningkunde: the leeuwendaalder’s weight and fineness',
+		url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/1962/1962c.pdf',
+		license: 'Free to read; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'van der Wiel, H. J.',
+			date: '1962',
+			title: 'Utrecht’s leeuwendaalders',
+			container: 'Jaarboek voor Munt- en Penningkunde',
+			volume: '49',
+			detail: 'p. 42; with volume 89 (2002), p. 55',
+			url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/1962/1962c.pdf',
+			retrieved: '2026-12-19'
+		}
+	},
+	'zabinski-groschen': {
+		id: 'zabinski-groschen',
+		name: 'Wikimedia Commons, chart of the Prague groschen’s silver, after Żabiński (1981)',
+		url: 'https://commons.wikimedia.org/wiki/File:Prague_groschen_silver_content.png',
+		license: 'CC BY-SA 3.0',
+		ref: {
+			type: 'webpage',
+			title: 'Prague groschen silver content.png',
+			detail: 'after Żabiński, Z. (1981), Systemy pieniężne na ziemiach polskich, p. 43',
+			container: 'Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Prague_groschen_silver_content.png',
+			retrieved: '2026-12-19'
+		}
+	},
+	'scirep-almoravid-2024': {
+		id: 'scirep-almoravid-2024',
+		name: 'Scientific Reports (2024): 58 Almoravid dinars weighed and analysed',
+		url: 'https://doi.org/10.1038/s41598-024-53981-6',
+		license: 'Open access; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			date: '2024',
+			title:
+				'Unveiling origins, composition, and appearance of ancient Islamic gold coins through elemental and smartphone-based colorimetric studies',
+			container: 'Scientific Reports',
+			volume: '14',
+			url: 'https://doi.org/10.1038/s41598-024-53981-6',
+			retrieved: '2026-12-19'
+		}
+	},
+	'codrington-1924-pagoda': {
+		id: 'codrington-1924-pagoda',
+		name: 'Codrington, Ceylon Coins and Currency (1924): the pagoda and Goa’s S. Thomé, pp. 92–93',
+		url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
+		license: 'Public domain (1924; author died 1942)',
+		ref: {
+			type: 'book',
+			author: 'Codrington, H. W.',
+			date: '1924',
+			title: 'Ceylon Coins and Currency',
+			publisher: 'Colombo Museum',
+			detail: 'pp. 92–93',
+			url: 'https://archive.org/details/tdl.19191-ceylon-coins-and-currency',
+			retrieved: '2026-12-19'
+		}
+	},
 	'shaw-1895': {
 		id: 'shaw-1895',
 		name: 'Shaw, The History of Currency, 1252 to 1894 (1895): the Castilian maravedí’s silver, p. 321',

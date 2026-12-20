@@ -50,6 +50,17 @@ import {
 	PRATIHARA_STANDARDS,
 	SHAHI_STANDARDS
 } from './deyell.js';
+import {
+	ALMORAVID_STANDARDS,
+	BEFORE_1800,
+	LION_DOLLAR_STANDARDS,
+	LUBECK_MARK_STANDARDS,
+	PRAGUE_GROSCHEN_STANDARDS,
+	PRUSSIAN_MARK_STANDARDS,
+	REICHSTHALER_STANDARDS,
+	VIJAYANAGARA_STANDARDS,
+	YUAN_PAPER_STANDARDS
+} from './before-1800.js';
 import { CONFEDERATE, CONFEDERATE_CITES } from './schwab.js';
 import {
 	CONTINENTAL,
@@ -68,6 +79,7 @@ export const REACH = 100;
 
 export const ANCIENT: Currency[] = [
 	...DEYELL_CURRENCIES,
+	...BEFORE_1800,
 	...WEST_INDIES,
 	...CONFEDERATE,
 	...CONTINENTAL,
@@ -2048,6 +2060,8 @@ export const ANCIENT: Currency[] = [
 			'taler',
 			'talari',
 			'Maria Theresia Taler',
+			'Conventionsthaler',
+			'Konventionstaler',
 			'Levant dollar',
 			'Ethiopia',
 			'Yemen',
@@ -2075,7 +2089,6 @@ export const ANCIENT: Currency[] = [
 			'Reichsthaler banco',
 			'Hamburger Bank',
 			'Hamburg',
-			'Lübeck',
 			'Germany'
 		],
 		minorUnits: 2,
@@ -12843,6 +12856,15 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },
 	{ id: 'X-ITV', hub: 'XAG', reach: 0, anchors: anchorsOf(LOMBARDO_VENETIAN_STANDARDS) },
 	{ id: 'X-MTS', hub: 'XAG', reach: 0, anchors: anchorsOf(MALTESE_SCUDO_STANDARDS) },
+	{ id: 'X-CNZ', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUAN_PAPER_STANDARDS) },
+	{ id: 'X-DEI', hub: 'XAG', reach: REACH, anchors: anchorsOf(REICHSTHALER_STANDARDS) },
+	{ id: 'X-DEL', hub: 'XAG', reach: REACH, anchors: anchorsOf(LUBECK_MARK_STANDARDS) },
+	{ id: 'X-NLL', hub: 'XAG', reach: REACH, anchors: anchorsOf(LION_DOLLAR_STANDARDS) },
+	// The silver fell and rose in the Hussite wars, so 1419 and 1471 are not joined.
+	{ id: 'X-CZG', hub: 'XAG', reach: 10, anchors: anchorsOf(PRAGUE_GROSCHEN_STANDARDS) },
+	{ id: 'X-PLT', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRUSSIAN_MARK_STANDARDS) },
+	{ id: 'X-XAM', hub: 'XAU', reach: 0, anchors: anchorsOf(ALMORAVID_STANDARDS) },
+	{ id: 'X-INY', hub: 'XAU', reach: 0, anchors: anchorsOf(VIJAYANAGARA_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },

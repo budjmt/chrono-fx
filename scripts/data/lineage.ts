@@ -35,6 +35,16 @@ import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
+	// R-130
+	[
+		'Conventionsthaler',
+		'as the successor to the Reichsthaler on 7 November 1750 in the Austrian crown lands'
+	],
+	['Vijayanagara coinage', 'even after they ceased to exist'],
+	[
+		'Jiaochao',
+		'It was the first paper currency to be used as the predominant circulating medium in the history of China.'
+	],
 	[
 		'Mughal currency',
 		'The company would continue to issue coins in the name of the Mughal emperors until 1835.'
@@ -3482,6 +3492,68 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Dutch guilder', '2026-12-16'),
 		informational: true,
 		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
+	}),
+	// R-130: currencies from before 1800. All display only.
+	link('X-CNW', 'X-CNZ', '1260', 1000, 'D', {
+		...WIKI('Jiaochao', '2026-12-19'),
+		informational: true,
+		note: 'The notes were counted in guan (strings), nominally 1,000 cash, but were set against silver and not paid out in coin, so the ratio is nominal. Each converts by its own value, not through this link.'
+	}),
+	link('X-XRG', 'X-DEI', '1566', 68 / 75, 'C', {
+		...OFFICIALS(
+			'X-XRG → X-DEI',
+			book('shaw-1895', 367, 'the gold gulden was put at 75 kreutzers'),
+			doc('dewiki-reichstaler', 'im Wert von 68 Kreuzer als offizielles Geld des Reiches')
+		),
+		informational: true,
+		note: 'The Reichsthaler was set at 68 kreuzer in 1566, against 75 for the gold gulden in the ordinance of 1559: 0.91 gold gulden to the thaler (derived, from two ordinances seven years apart). Each converts by its own value, not through this link.'
+	}),
+	link('X-DEI', 'X-ATT', '1750', 23.39 / 25.746, 'C', {
+		...WIKI('Conventionsthaler', '2026-12-19'),
+		informational: true,
+		note: 'The Conventionsthaler was introduced “as the successor to the Reichsthaler on 7 November 1750 in the Austrian crown lands”. By silver, 23.39 g against 25.75 g: 0.91 of the old thaler (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-DEI', 'X-DET', '1750', 16.704 / 25.746, 'C', {
+		...OFFICIALS(
+			'X-DEI → X-DET',
+			doc(
+				'dewiki-reichstaler',
+				'Ab 1750 prägte Preußen eine mit der Beschriftung „Reichsthaler“ versehene Münze im Graumannschen 14-Taler-Fuß, die nur etwa zwei Drittel des eigentlich erforderlichen Feinsilbers enthielt.'
+			)
+		),
+		informational: true,
+		note: 'Prussia kept the name Reichsthaler for a lighter coin, with “only about two-thirds” of the silver: 16.704 g against 25.75 g (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-DEL', 'X-DEG', '1875', 2.5 / 3, 'D', {
+		...OFFICIALS('X-DEL → X-DEG', book('shaw-1895', 385, 'marks Hamburger courant')),
+		informational: true,
+		note: 'Prussian thalers passed at 2½ marks courant by 1850, and the thaler became three marks of the Empire: 0.83 mark courant to the new mark (derived). The year is Hamburg’s; Lübeck’s own last day is not sourced. Each converts by its own value, not through this link.'
+	}),
+	link('NLG', 'X-NLL', '1606', 1.9, 'B', {
+		...OFFICIALS(
+			'NLG → X-NLL',
+			doc(
+				'nlwiki-leeuwendaalder',
+				"Bij de munthervorming van 1606 werd de leeuwendaalder geaccepteerd als een van de 'generaliteitsmunten'. De waarde steeg naar 38 stuivers, en in 1659 werd de koers op 42 stuivers gebracht."
+			)
+		),
+		informational: true,
+		note: 'The tariff of 1606 set the lion dollar at 38 stuivers, 1.9 guilders of 20 stuivers; Shaw (p. 356) has the same. It passed at 32 stuivers in 1575 and 42 from 1659. The two went on side by side, so each converts by its own value, not through this link.'
+	}),
+	link('X-INY', 'X-INH', '1643', 1, 'D', {
+		...WIKI('Vijayanagara coinage', '2026-12-19'),
+		informational: true,
+		note: 'Vijayanagara’s coins were used “even after they ceased to exist”, and the Madras pagoda was the same kind of coin, struck by a later mint. Nothing was exchanged between the two, so the ratio is nominal. Each converts by its own value, not through this link.'
+	}),
+	link('X-PLT', 'X-PLO', '1528', 1.5, 'B', {
+		...OFFICIALS(
+			'X-PLT → X-PLO',
+			doc('foltz-1912', [
+				'Die Mark wurde von nun an auch in Polen gleich 20 Groschen zu 3 Schillingen gerechnet, während 30 Groschen einen polnischen Gulden ausmachten'
+			])
+		),
+		informational: true,
+		note: 'The mint laws of 1528 and 1529 put Prussia’s coins on Poland’s standard. The mark was 20 groschen and the złoty (“Polish gulden”) 30: 1½ marks to the złoty. Danzig still paid in marks in the 1550s. Each converts by its own value, not through this link.'
 	}),
 	link('X-XRG', 'X-DES', '1559', 0.8, 'C', {
 		...WIKI('Goldgulden', '2026-12-16'),

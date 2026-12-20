@@ -658,7 +658,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
+			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan used paper money, which has its own entry.'
 	},
 	'enwiki-tunisian-rial': {
 		group: 'fx',
@@ -989,6 +989,48 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The florin’s price in silver coins, from the papal accounts Schäfer gathered: 12 gros tournois in 1302 (D) and 24 Venetian grossi in 1309, 1317 and 1321–1323 (C). They put gold at 13.5 and 14.4 times its weight in silver. Years between are interpolated (E).'
+	},
+	'peng-1994-yuan': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Yuan dynasty’s paper money by the silver it was priced at, in guan of Zhongtong notes to the liang of 37.3 g, 1260–1346: 2 at first, 5 after the conquest of the south, 10 from 1287, 30 by 1330. The first price and that of 1287 have two scholars behind them (C); the others rest on one reading or an official price (D). Nothing after 1346.'
+	},
+	'shaw-1895-coins': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Shaw’s tables of mint standards: the Reichsthaler from the imperial edict of 1566 (B) and as altered in 1622 (C), the Dutch lion dollar’s from 1606 (B), and the Lübeck mark’s for 1226–1325 (D, its weight uncertain) and from 1725 (C). Grams are worked out from the Cologne mark of 233.856 g and the Dutch mark of 246.0839 g.'
+	},
+	'lse-late-medieval': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The marks of Lübeck (1350–1515) and Prussia (1374–1528) by the silver in the largest coin of the year. A research project’s figures, so C. The Lübeck mark of 1539–1562 is worked out from the thaler’s rate on the same sheet (D), as its coins held more silver than it was worth.'
+	},
+	'jmp-leeuwendaalder': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Dutch lion dollar of 1575–1605: 27.68 g at 0.750 fine, from two articles in the Dutch numismatic yearbook.'
+	},
+	'zabinski-groschen': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Prague groschen’s silver, 1300–1526, read off a chart to about 0.03 g. The Polish handbook behind the chart was not seen, so D. The chart has nothing for 1420–1470.'
+	},
+	'scirep-almoravid-2024': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Almoravid dinar’s gold: the mean weight of 58 coins and the mean fineness of 57, taken as the standard for the whole period.'
+	},
+	'codrington-1924-pagoda': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Vijayanagara pagoda’s gold, 1510–1565, from the coin Goa struck to equal it: 52.8 grains troy at 20¼ carats.'
 	},
 	'shaw-1895': {
 		group: 'fx',

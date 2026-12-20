@@ -518,6 +518,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-TWY': '圓',
 			'X-CNT': '兩',
 			'X-CNW': '文',
+			'X-CNZ': '貫',
+			'X-PLT': 'm.',
 			'X-CNJ': '圓',
 			'X-CNL': '兩',
 			'X-JPC': '文',
@@ -651,6 +653,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-TWY')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-CNT')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-CNW')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-CNZ')?.notation).toMatchObject({ position: 'after' });
+		expect(index.get('X-PLT')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-CNJ')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-CNL')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-JPC')?.notation).toMatchObject({ position: 'after' });

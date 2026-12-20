@@ -208,6 +208,15 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 		units: [unit(15, 'skar')],
 		cite: wiki('Tibetan tangka', 'It was subdivided into 15 skar')
 	},
+	// R-130
+	'X-CZG': {
+		units: [unit(12, 'parvus', 'parvi')],
+		cite: wiki('Prague groschen', 'The groschen was subdivided into twelve parvus ("small") coins')
+	},
+	'X-INY': {
+		units: [unit(2, 'pratapa')],
+		cite: wiki('Vijayanagara coinage', '1 gold Varaha = 2 Pratapas')
+	},
 	AOK: {
 		units: [unit(100, 'lwei')],
 		cite: wiki('Angolan kwanza', 'which was then subdivided into 100 lwei')
