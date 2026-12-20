@@ -141,7 +141,7 @@ On integration: m0-data-sources.md (a dated pass, with LSE, the 2024 Almoravid s
 
 ## Follow-up tasks
 
-None opened. Candidates: the Swiss cantons' money; Aegina, Corinth and Tyre once a fineness is found; the Jin and Song paper money; the Swedish riksdaler before 1776.
+[R-137](../../BACKLOG.md#r-137), opened 2026-12-20, for the currencies that lacked a fineness. The books to request are in [OUTREACH.md](../../OUTREACH.md), 15 and 16. Candidates when this was handed over: the Swiss cantons' money; Aegina, Corinth and Tyre once a fineness is found; the Jin and Song paper money; the Swedish riksdaler before 1776.
 
 ## Review (Claude Code, 2026-12-19)
 

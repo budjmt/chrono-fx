@@ -175,8 +175,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | open       |             | R-129                                        |
+| [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | open       |             | R-130                                        |
 
-Next free ID: **R-137**.
+Next free ID: **R-138**.
 
 ---
 
@@ -5281,5 +5282,22 @@ Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([repo
 - **Question:** what was each peso's legal weight and fineness, in which years, and what did it become, at what ratio?
 - **Leads:** 10 reales of the peso to Peru's sol in 1863 (unverified); Central America's states after about 1838; more than one coin called a peso in Colombia between 1819 and 1839 (17.17, 24.59 and 15.69 g, derived).
 - **Also:** the Curaçao piece of eight and the Dominican peso (1844–1905), which lack dates or rates.
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding any is the user's decision.
+
+<a id="r-137"></a>
+
+### R-137 · Older currencies that lack a published fineness
+
+P3 · Suited to: Deep Research, Claude Code · Origin: [R-130](#r-130) (2026-12-20)
+
+R-130 looked at these and could not propose them, mostly for want of one figure. What was found for each is in its
+[report, "Not proposed"](investigations/R-130-before-1800-currencies/REPORT.md#not-proposed).
+
+- **Question:** what fine metal did each hold, in which years, from a source that can be cited?
+- **Wanting only a fineness:** the Aegina stater (12.57 g) and the Corinthian stater (8.42 g), both from Head; the Tyrian shekel (Wood, Ponting and Butcher, 2023, whose data archive may have it, not checked); the Almohad dinar (4.6 to 4.7 g).
+- **Wanting weight and fineness:** the crusader states' bezants (Gordus and Metcalf), the Visigothic tremissis (Bartlett, Yoon and Pliego, 2017, not open), Ragusa's ducat before 1800, and Trebizond's aspers.
+- **Not looked into:** the paper money of the Song and the Jin, before the Yuan's `X-CNZ`.
+- **Left out:** the Swiss cantons' money, which R-120 set aside because `CHF` covers the main one.
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding any is the user's decision.
