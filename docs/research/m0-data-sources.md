@@ -2712,6 +2712,16 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
 - **Colombia (`COP`, now from 1819):** 17.17 g, and 18.11 g from 1826, by the small coin of 8 dineros that people used; the full peso of 24.43 g, the app's figure before, is the top of the range. C, D from 1822.
 - **Licences:** the 19th-century books and laws are in the public domain. Flatt (`flatt-1988`, American Numismatic Society) is CC BY-NC, and Dargent is in copyright: figures with short quotations only.
 
+### Histories: the ten weakest pages (2026-12-20, R-128)
+
+- **Passages replaced or added** for the Almohad dinar, Kushan dinara, Parthian drachm, Yuan paper money, Nepalese mohar, Trinidad pound, Khivan tenga,
+  Aegina and Corinthian staters and Tyrian shekel. The sources are Head (1911), Chalmers (1893), Peng (1994), Locatelli (2025), MacGahan (1874),
+  Schuyler (1876), Walsh (1908), Rhodes et al. (1989), Ajdler, and Bank Al-Maghrib's museum.
+- **Kushan dinara:** its article is now Wikipedia's "Kushan coinage".
+- **Licences:** Head, Chalmers, MacGahan, Schuyler and Walsh are in the public domain. Bank Al-Maghrib's terms were not looked up: one short quotation.
+- **Not read:** Encyclopædia Iranica on Kushan and Arsacid coins and the University of Murcia on Navarre's (HTTP 403), and Dialnet's two papers on
+  Navarre (connection closed). The Navarrese penny's passages are unchanged.
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

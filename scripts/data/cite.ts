@@ -1582,6 +1582,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/campaigningonox00unkngoog',
 		text: 'https://archive.org/download/campaigningonox00unkngoog/campaigningonox00unkngoog_djvu.txt'
 	},
+	'macgahan-1874-money': {
+		citation:
+			'MacGahan, J. A. (1874). Campaigning on the Oxus, and the Fall of Khiva. London: Sampson Low, p. 308',
+		url: 'https://archive.org/details/campaigningonox00unkngoog',
+		text: 'https://archive.org/download/campaigningonox00unkngoog/campaigningonox00unkngoog_djvu.txt'
+	},
 	// R-119: Hyderabad, Zanzibar, Ethiopia, East Africa, Saudi Arabia and Tibet. Pages read from the scans' images.
 	'igi-hyderabad-1909': {
 		citation: 'Imperial Gazetteer of India, Provincial Series: Hyderabad State (1909), pp. 57–58',
@@ -2770,6 +2776,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 398–405',
 		url: 'https://snible.org/coins/hn/corinthia.html',
 		text: 'https://snible.org/coins/hn/corinthia.html',
+		html: true
+	},
+	'head-1911-parthia': {
+		citation:
+			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 817–818',
+		url: 'https://snible.org/coins/hn/parthia.html',
+		text: 'https://snible.org/coins/hn/parthia.html',
+		html: true
+	},
+	'bkam-gold-empires': {
+		citation: 'Bank Al-Maghrib Museum, “The great gold empires”',
+		url: 'https://www.bkam.ma/museum/content/view/full/299899',
+		text: 'https://www.bkam.ma/museum/content/view/full/299899',
 		html: true
 	},
 	'tomasini-1964': {
@@ -6245,6 +6264,8 @@ export const BOOKS = {
 		offset: 12,
 		// The scan's text layer: a footnote mark read as j, 8 as K, and spaced or braced pence.
 		fixes: [
+			['Sir  Ealph  Woodford', 'Sir  Ralph  Woodford'],
+			['coins  in.  the', 'coins  in  the'],
 			['cowriesj  were', 'cowries  were'],
 			['In  1K59  Governor', 'In  1859  Governor'],
 			['6  d.  per  "  head  "  of', '6d.  per  "head"  of'],

@@ -113,19 +113,23 @@ export const HISTORIES: History[] = [
 		id: 'X-XGA',
 		excerpts: [
 			en(
-				book('kroll-waggoner-1984', 339, [
-					'points to a sixth century date for the earliest coinage of Aegina as well.'
-				])
-			),
-			en(
-				wiki('Coinage of Aegina', [
-					'The front has a sea turtle design, while the back has a punch mark, found on most coins at that time.',
-					'The coins with \'turtle\' design are considered "an important early trading currency".'
+				doc('head-1911-aegina', [
+					'The island of Aegina was the earliest state in European Greece to adopt the use of coined money.'
 				])
 			),
 			en(
 				doc('head-1911-aegina', [
-					'In B.C. 456 Aegina was made tributary to Athens; and in B.C. 431 the inhabitants were expelled en masse'
+					'Throughout Peloponnesus the coinage of Aegina was, down to the time of the Peloponnesian war, the only universally recognized medium of exchange.'
+				])
+			),
+			en(
+				doc('head-1911-aegina', [
+					'In B.C. 456 Aegina was made tributary to Athens; and in B.C. 431 the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs. During this period of semi-independence it would seem that no staters were issued.'
+				])
+			),
+			en(
+				book('kroll-waggoner-1984', 339, [
+					'points to a sixth century date for the earliest coinage of Aegina as well.'
 				])
 			)
 		]
@@ -142,6 +146,11 @@ export const HISTORIES: History[] = [
 				doc('head-1911-corinth', [
 					'Thus the Corinthian stater of about 130 grs. would pass as a didrachm side by side with the tetradrachms of Athens, while the Corinthian drachm (1/3 stater) of about 44 grs. was practically equivalent to an Aeginetic hemidrachm.'
 				])
+			),
+			en(
+				doc('head-1911-corinth', [
+					'Corinth, although occupied by a Macedonian garrison from B.C. 338-243, when it was delivered by Aratus, does not seem to have been deprived of the right of coinage, for its Pegasos staters continued to be struck, though much less plentifully than of old, until it became a member of the Achaean League.'
+				])
 			)
 		]
 	},
@@ -149,10 +158,25 @@ export const HISTORIES: History[] = [
 		id: 'X-XTY',
 		excerpts: [
 			en(
-				book('ajdler-metrology-4', 8, [
-					'The tradition of the Phoenician shekel was adopted by the city of Tyre when it gained its independence in 126 BCE and began to issue shekels.',
+				book(
+					'ajdler-metrology-4',
+					8,
+					'The tradition of the Phoenician shekel was adopted by the city of Tyre when it gained its independence in 126 BCE and began to issue shekels.'
+				)
+			),
+			en(
+				book(
+					'ajdler-metrology-4',
+					8,
+					'The Tyrian shekels were issued without discontinuity from 125-126 BCE until 65-66 CE, with a constant weight, quality and fineness during a period of 191 years.'
+				)
+			),
+			en(
+				book(
+					'ajdler-metrology-4',
+					8,
 					'In particular, the yearly obligation of payment of the half shekel was expressed in the Tyrian shekel.'
-				])
+				)
 			),
 			en(wiki('Tyrian shekel', 'They were replaced by the First Jewish Revolt coinage in 66 AD.'))
 		]
@@ -162,14 +186,27 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki('Almohad dinar', [
-					'The Almohad dinar is the gold coin minted in the Muslim West under Almohad rule.',
-					'It includes a square motif on the obverse'
+					'Abd al-Mumin fixed the weight at 2.3 g instead of the 4.72 g then in force according to the Abbasid standard.',
+					"the weight was simply halved. This policy of monetary reform was continued by Abd al-Mumin's successors."
 				])
 			),
 			en(
-				LOCATELLI(33, [
-					'The Almohad dinars, also known as masmudini or massamutini in Christian Europe, weighed only 2.30 g'
-				])
+				doc(
+					'bkam-gold-empires',
+					'Unlike the Almoravids who tolerated the circulation of other currencies in the territories they invaded, the first Almohad Monarch “Abd Al-Moumin Ibn Ali” (1130-1163) only permitted the use of his own currency. This monetary unification made it easier to collect taxes and to pay the army salaries.'
+				)
+			),
+			en(
+				LOCATELLI(
+					33,
+					'The Almohad dinars, also known as masmudini or massamutini in Christian Europe, weighed only 2.30 g and were made of nearly pure gold (99 per cent), although not quite 24 carats.'
+				)
+			),
+			en(
+				LOCATELLI(
+					42,
+					'The Almoravid dinars, although in use until the end of the twelfth century or shortly after, ceased to be issued between 1147 and 1172, when the Almohads succeeded in conquering the Almoravid territories and introduced their own gold dinars.'
+				)
 			)
 		]
 	},
@@ -208,9 +245,27 @@ export const HISTORIES: History[] = [
 		id: 'X-CNZ',
 		excerpts: [
 			en(
-				wiki('Jiaochao', [
-					'The second was in October which used the silver standard. It was the first paper currency to be used as the predominant circulating medium in the history of China.',
-					'They too suffered from devaluation and hyperinflation. In 1350 the final series of banknotes, the Zhizheng Jiaochao (至正交鈔) was issued. Unlike earlier notes, this was a fiat currency and was widely rejected.'
+				PENG(
+					474,
+					'One string of Treasure Certificates was equal to 1 ounce of Exchange Certificates, and 2-strings was equal to 1 ounce of silver.'
+				)
+			),
+			en(
+				PENG(477, [
+					'If there were too many notes on the market, they would immediately put out silver to redeem them.',
+					'Southern Song, however, still had copper cash in circulation, whereas Yuan used paper money exclusively.'
+				])
+			),
+			en(
+				wiki(
+					'Jiaochao',
+					'In 1350 the final series of banknotes, the Zhizheng Jiaochao (至正交鈔) was issued. Unlike earlier notes, this was a fiat currency and was widely rejected.'
+				)
+			),
+			en(
+				PENG(523, [
+					'during the last eighteen years of Yuan, paper money’s purchasing power fell to',
+					'one-eightieth of that of silver. During the century of the Yuan Dynasty, prices had risen by nearly a thousand fold.'
 				])
 			)
 		]
@@ -1009,10 +1064,27 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-TTC',
 		excerpts: [
-			en(CHALMERS(115, ['Trinidad adopted the convenient'])),
 			en(
-				CHALMERS(123, [
-					'As no ordinance has ever been passed in this island prescribing sterling denominations of account'
+				CHALMERS(115, [
+					'With the first few years of British occupation, the denomination of the money of account was assimilated to that of other British colonies in the West Indies',
+					'for the local rating of the dollar, Trinidad adopted the convenient " Leeward Islands currency," which prevailed at this time throughout the British West Indies, with the exception of Jamaica and Barbados. This change was introduced in 1804'
+				])
+			),
+			en(
+				CHALMERS(117, [
+					'a great scarcity of current silver specie prevails in this colony, arising from the large exportations of dollars made from hence'
+				])
+			),
+			en(
+				CHALMERS(
+					118,
+					"It was not till 1814 that Sir Ralph Woodford's Proclamation of 14 September of that year fixed the legal value of the silver dollar at 10 s. currency."
+				)
+			),
+			en(
+				CHALMERS(121, [
+					'In 1838',
+					'the Imperial Government introduced its remedial measures, whereby the dollar was rated at 4 s. 2 d., and the doubloon at 64 s., for concurrent circulation with sterling coins in the West Indies.'
 				])
 			)
 		]
@@ -2583,10 +2655,14 @@ export const HISTORIES: History[] = [
 		id: 'X-INK',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-kushan-empire',
-					'The Kushans adopted elements of the Hellenistic culture of Bactria. They adopted the Greek alphabet to suit their own language (with the additional development of the letter Þ "sh", as in "Kushan") and soon began minting coinage on the Greek model.'
-				)
+				wiki('Kushan coinage', [
+					'Vima Kadphises issued three denominations of for this metal, a two of 15.75 grams, one of 7.8 grams and a quarter dinar piece of 1.95 grams.'
+				])
+			),
+			en(
+				wiki('Kushan coinage', [
+					'Towards the end of Kushan rule, the first coinage of the Gupta Empire was also derived from the coinage of the Kushan Empire, adopting its weight standard, techniques and designs, following the conquests of Samudragupta in the northwest.'
+				])
 			),
 			en(
 				doc(
@@ -2623,9 +2699,26 @@ export const HISTORIES: History[] = [
 		id: 'X-NPM',
 		excerpts: [
 			en(
+				read(
+					'Walsh, E. H. C. (1908). The Coinage of Nepal. Journal of the Royal Asiatic Society, July 1908, p. 683',
+					'https://archive.org/details/coinageofnepal00wals',
+					'The value of the mohar was eight annas, and two of them were equivalent to the Mogul rupee.'
+				)
+			),
+			en(
+				read(
+					'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+					'https://archive.org/details/coinageofnepalfr0000ngrh',
+					[
+						'After AD 1728 the fineness reduced slightly to 92.5 per cent, but about AD 1735 all the Malla silver coins were dramatically debased to about 67 per cent fine',
+						'After AD 1753, all coins struck in the Valley once again reverted to about 95 per cent fine.'
+					]
+				)
+			),
+			en(
 				doc(
 					'enwiki-nepalese-mohur',
-					'The mohur was the currency of the Kingdom of Nepal from the second half of the 17th century until 1932. Silver and gold mohurs were issued, each subdivided into 128 dams. Copper dams were also issued, together with copper paisa worth 4 copper dams. The values of the copper, silver and gold coinages relative to one another were not fixed until 1903. In that year, the silver mohur became the standard currency, divided into 50 paisa. It was replaced in 1932 by the rupee, also called the mohru (Moru), at a rate of 2 mohurs = 1 rupee.'
+					'The mohur was the currency of the Kingdom of Nepal from the second half of the 17th century until 1932.'
 				)
 			)
 		]
@@ -2731,35 +2824,22 @@ export const HISTORIES: History[] = [
 		id: 'X-XPA',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-parthian-coinage',
-					'Parthian coinage was produced within the domains of the Parthian Empire (247 BC – 224 AD). The coins struck by the Parthians were mainly made of silver,'
-				)
+				doc('head-1911-parthia', [
+					'The coinage of the Arsacid dynasty of the Parthian Empire covers a period of more than 450 years',
+					'The coins are of silver and bronze, the former struck at first on the Attic standard, which was afterwards reduced, or, it may be, superseded by the Phoenician. The chief denomination is the drachm (67-58 grains).'
+				])
 			),
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-parthian-coinage',
-					'with the main currencies being the drachm and tetradrachm.'
-				)
-			},
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-parthian-coinage',
-					'The tetradrachm, which generally weighed around 16 g, was only minted in Seleucia, first conquered by the Parthians in 141 BC.'
-				)
-			},
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-parthian-coinage',
-					'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.'
-				)
-			}
+			en(
+				doc('head-1911-parthia', [
+					'The principal type (found, throughout, on the drachms) consists of a Parthian warrior in mail-armour',
+					'seated, at first on an omphalos, afterwards on a throne, and holding a bow, the pride of the Parthian soldier.'
+				])
+			),
+			en(
+				doc('head-1911-parthia', [
+					'The legends are in Greek, which becomes almost unintelligible on the later drachms. From the time of Volagases I the king’s name is sometimes written in Pehlvi characters.'
+				])
+			)
 		]
 	},
 	{
@@ -5483,13 +5563,16 @@ export const HISTORIES: History[] = [
 		id: 'X-UZV',
 		excerpts: [
 			en(
-				doc(
-					'macgahan-1874',
-					'twenty kopecks, about sevenpence of English money, passed readily for one'
-				)
+				doc('macgahan-1874-money', [
+					'The standard of money in Khiva is the silver kokan, or tenga, which is worth twenty kopeks. Nine kokans make a tilla, a gold coin, worth one ruble and eighty silver kopeks, or two paper rubles.',
+					'There is a small copper coin, the pul or cheka'
+				])
 			),
 			en(
-				doc('schuyler-turkistan-1', 'the large, worth eighteen tengas, and the small, worth nine')
+				doc(
+					'schuyler-turkistan-1',
+					'In Khiva there are two kinds of tillus, the large, worth eighteen tengas, and the small, worth nine.'
+				)
 			),
 			ru(
 				masalsky1913(

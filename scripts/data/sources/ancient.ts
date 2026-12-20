@@ -1569,8 +1569,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 95,
 		validTo: 375,
 		kind: 'national',
-		metal: 'XAU'
-		// No article: Wikipedia's "Kushan Empire" is about the state, not its money.
+		metal: 'XAU',
+		wiki: 'Kushan coinage'
 	},
 	{
 		id: 'X-EGD',
