@@ -8,7 +8,7 @@
  * a source gives only the month, the event has the year and the text names the month. Russia’s are
  * dated by the year, as its calendar was the Julian one.
  */
-import { book, bookText, doc, wiki } from './cite.js';
+import { book, bookText, doc, read, wiki } from './cite.js';
 import type { CurrencyEvent } from '../../src/lib/domain/types.js';
 import type { OfficialEvent } from './currency-events-official.js';
 
@@ -346,6 +346,33 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 			)
 		],
 		{ rate: 11.62, against: 'X-DER' }
+	),
+
+	// Montenegro (R-122).
+	ended(
+		'X-MEP',
+		'1906-08-28',
+		'peg',
+		'B',
+		'The first coins came out, equal to the Austro-Hungarian krone’s.',
+		[b('fabris-2015', 9, 'tion on 28 August 1906', 'being 100 Para = 100 Hellers, i.e. 1 Krone')],
+		{ rate: 1, against: 'X-AHK' }
+	),
+	ended(
+		'X-MEP',
+		'1916-06-16',
+		'devaluation',
+		'B',
+		'The Austro-Hungarian army, occupying Montenegro, set paper perpera at two to the krone. Coins stayed at one.',
+		[
+			read(
+				'K.u.k. Militärverwaltung in Montenegro, voucher for 1 perper, Cetinje, 5 July 1917, front',
+				'https://web.archive.org/web/20251117132250/https://banknote.ws/COLLECTION/countries/EUR/MNG/MNGM0148.htm',
+				'Nach dem in § 1 der Verordnung des Armeeoberkommandanten vom 16. Juni 1916, Nr. 8 V. Bl., festgesetzten Wertverhältnis beträgt der Wert dieser Anweisung FÜNFZIG PARA IN MÜNZEN oder FÜNFZIG HELLER'
+			),
+			d('novakovic-perper', 'ili dva papirna perpera')
+		],
+		{ rate: 2, against: 'X-AHK' }
 	),
 
 	// Italy.

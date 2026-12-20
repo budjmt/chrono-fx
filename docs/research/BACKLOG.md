@@ -160,7 +160,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | done       | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | done       | Claude Code | R-086                                        |
-| [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | handed-off | Claude Code | R-120                                        |
+| [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | done       | Claude Code | R-120                                        |
 | [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 | [R-124](#r-124) | Vietnam's cash and the Central Asian tenga                                       | P3  | done       | Claude Code | R-119                                        |
 | [R-125](#r-125) | Events for European currencies that have ended                                   | P2  | done       | Claude Code | R-100, R-116                                 |
@@ -4963,6 +4963,8 @@ P3 · Suited to: Claude Code, Deep Research · Origin: [R-120](#r-120), left for
 **Handed off 2026-12-19 by Claude Code** ([report](investigations/R-122-perper-onza/REPORT.md), [handoff](investigations/R-122-perper-onza/HANDOFF.md)). Both can be
 added, if the user decides so. The onza held about 57.8 g of fine silver; Liganda's 62 g is an error, and Commons has a free picture. Paper perpera went at two to the krone from 16 June
 1916, by the occupation army's order. No yearly value was found for 1915. Found on the way: the app's Neapolitan ducat may be 2.4% to 3.3% low in silver for 1784–1817.
+
+**Integrated 2026-12-19 by Claude Code** (commit `R-122: …`), both, as the user decided: the onza (`X-ITO`), 57.79 g of silver, B; the perper (`X-MEP`), C, with no value for 1915 or 1918.
 
 R-120 drafted both entries ([report, §§6–7](investigations/R-120-europe-currencies/REPORT.md)); neither was added. The perper (1906–1918) can be
 valued only to 1914, at par with the Austrian krone. The onza (1785–1820) has two sources for about 57 g of silver and one, Liganda, for 62 g, and no

@@ -1999,6 +1999,12 @@ export const CONTEXT: Record<
 		context:
 			'The Neapolitan ducat by its silver, 1784–1817: the mint’s standards of 1784 and 1794, which assays printed in London in 1821 confirm.'
 	},
+	'carboneri-1915': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Sicilian onza by its silver, 1785–1820: the mint’s standard of 1785, which an assay printed in London in 1821 puts 2.4% lower.'
+	},
 	'liganda-itsa': {
 		group: 'fx',
 		tier: 'C',

@@ -5,7 +5,7 @@
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
-import { factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
+import { book, factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
 import { OLDER_SUBUNITS } from './older-currencies.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
@@ -196,6 +196,13 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	'X-UZV': {
 		units: [unit(32, 'pul', 'pul', undefined, { years: 'about 1913' })],
 		cite: masalsky1913('въ теньгѣ содержится 32 мѣдныхъ пулы')
+	},
+	'X-ITO': {
+		units: [unit(30, 'tarì', 'tarì'), unit(600, 'grano', 'grani')],
+		cite: book('kelly-cambist-1821', 313, [
+			'Accounts are kept in Onzie, of 30 Tari',
+			'each Taro being subdivided into 20'
+		])
 	},
 	'X-XTB': {
 		units: [unit(15, 'skar')],

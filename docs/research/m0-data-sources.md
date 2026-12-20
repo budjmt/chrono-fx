@@ -2588,6 +2588,18 @@ Evidence in `docs/research/investigations/R-132-neapolitan-ducat-1734/`; the fig
 - **Limits:** the first coins of 1734 may be 1% finer. No text gives the fineness after 1756.
 - **Licences:** the decrees (1804) and Kelly are in the public domain; Galiani's edition of 1915 and Carboneri are cited for facts.
 
+### The Sicilian onza and the Montenegrin perper (2026-12-19, R-122)
+
+Added as the user decided; evidence in `docs/research/investigations/R-122-perper-onza/`.
+
+- **Sicilian onza** (`X-ITO`, 1785–1820): 57.79 g of fine silver (56.41–58.36), B, derived from the mint's standard of 1785 (`carboneri-1915`): 2 ounces, 17 trappesi and 8 cocci at 10 ounces 3 sterlini fine in 12. It is in
+  `SICILIAN_ONZA_STANDARDS` (`scripts/data/sources/ancient.ts`). Kelly's assay of scudi gives 56.41 g. Liganda's 61.9 g is not used: it comes out exactly if the gold coins' fineness is applied to the silver.
+- **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one.
+- **No value for the perper in 1915 or 1918.** Two prices of gold from late 1915 make about 8 paper perpera to the dollar, which is no yearly mean. The app's krone has no rate for 1918.
+- **Links, shown and not used to convert:** the onza to the Neapolitan ducat (3 ducats, 31 December 1820) and the perper to the Yugoslav dinar (8 September 1921; one for one to 5,000 perpera, two for one above).
+- **Limits:** the sterlino's size is taken from medieval Naples. The order of 1916 was read through a voucher of 1917 and Novaković, who cite it. No prices for Montenegro are known for these years.
+- **Licences:** Kelly (1821) is in the public domain; Carboneri (a web transcription), Novaković and Fabris are cited for facts with short quotes. The onza's photographs are the International Numismatic Club's, CC BY-SA 4.0.
+
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 
 `ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the

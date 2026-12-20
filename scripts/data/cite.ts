@@ -1539,6 +1539,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.altaterradilavoro.com/la-circolazione-monetaria-nel-regno-di-napoli-e-sicilia/',
 		html: true
 	},
+	// R-122: the Montenegrin perper's rates to the krone and the dinar. Unpaginated.
+	'novakovic-perper': {
+		citation: 'Novaković, P. V. Perper, crnogorski novac (as serialised by Montenegrina)',
+		url: 'https://montenegrina.net/perper-crnogorski-novac-pavle-v-novakovic/',
+		text: 'https://montenegrina.net/perper-crnogorski-novac-pavle-v-novakovic/',
+		html: true
+	},
 	'liganda-itsa': {
 		citation: 'Liganda, “Monetary History: Sardinia-Piedmont (Italy)”',
 		url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
@@ -5973,6 +5980,14 @@ export const BOOKS = {
 		url: 'https://archive.org/details/bub_gb_A9m2H-WMJAoC',
 		file: '.cache/books/nuova-collezione-prammatiche-7.pdf',
 		offset: 1
+	},
+	// R-122: the Montenegrin perper. The copy has no pages 1–4.
+	'fabris-2015': {
+		citation:
+			'Fabris, N. (2015). The History of Money in Montenegro. Journal of Central Banking Theory and Practice, 4(1), 5–18',
+		url: 'https://reference-global.com/article/10.1515/jcbtp-2015-0001',
+		file: '.cache/books/fabris-2015.pdf',
+		offset: -4
 	},
 	'galiani-1915': {
 		citation: 'Galiani, F. (1915). Della moneta (ed. F. Nicolini). Bari: Laterza',

@@ -732,6 +732,19 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-YUA', date: '1920', ratio: 1, article: 'Serbian dinar' }]
 	},
 	{
+		// R-122. Rates: curation.ts (1906–14 and 1916–17); none found for 1915 or 1918.
+		id: 'X-MEP',
+		name: 'Montenegrin perper',
+		aliases: ['перпер', 'перпера', 'perpera', 'perpers', 'Montenegro', 'Crna Gora'],
+		issuers: ['ME'],
+		region: 'europe',
+		years: [1906, 1918],
+		// No index of Montenegro's prices is known for these years.
+		economy: null,
+		cite: wiki('Montenegrin perper', 'was the currency of Montenegro between 1906 and 1918'),
+		units: { units: [u(100, 'para', 'para')], quote: 'it was divided into 100 para' }
+	},
+	{
 		id: 'X-ALF',
 		name: 'Albanian gold franc',
 		aliases: ['Albania', 'franga ari', 'lek'],

@@ -721,6 +721,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Two Sicilies ducat'
 	},
 	{
+		id: 'X-ITO',
+		name: 'Sicilian onza',
+		aliases: [
+			'onza siciliana',
+			'oncia',
+			'oncia siciliana',
+			'onze',
+			'onzie',
+			'tarì',
+			'scudo siciliano',
+			'Kingdom of Sicily',
+			'Sicily',
+			'Palermo'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-122. From the silver of 1785 (data-starts.ts) to 31 December 1820, when Sicily’s old names for money ended.
+		validFrom: 1785,
+		validTo: 1820,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-ITR',
 		name: 'Roman scudo',
 		aliases: [
@@ -10428,6 +10452,29 @@ const TWO_SICILIES_STANDARDS: Standard[] = [
 	}
 ];
 
+/** The Sicilian coccio in grams: 5,760 to the pound of 317.368 g (Liganda). */
+const SICILIAN_COCCIO = 317.368 / 5760;
+
+/** Sicily's onza of 30 tarì, a coin and money of account (R-122, the user's choice, 2026-12-19). */
+const SICILIAN_ONZA_STANDARDS: Standard[] = [
+	// Liganda's own figure for the ducat, 61.9 g an onza, applies the gold coins' fineness to the silver: an error.
+	{
+		years: [1785, 1820],
+		grams: (1240 * SICILIAN_COCCIO * 10.15) / 12,
+		low: 56.41,
+		high: 58.36,
+		tier: 'B',
+		how: 'The silver onza of 1785 weighed 2 ounces, 17 trappesi and 8 cocci of Sicily, 68.32 g, at 10 ounces 3 sterlini fine in 12: 57.79 g of silver (derived). Kelly’s assay of 12-tarì scudi (1821) gives 56.41 g (derived).',
+		cites: [
+			doc('carboneri-sicilia', 'del peso di oncie 2, trappesi 17 e coccia 8'),
+			doc('liganda-itsz', '317.368 grams'),
+			book('kelly-cambist-1821', 313, 'Accounts are kept in Onzie, of 30 Tari'),
+			book('kelly-cambist-1821-v2', 167, 'Scudo (4 in proportion)')
+		],
+		source: 'carboneri-1915'
+	}
+];
+
 /** Rome's scudo and the Papal lira by their silver (R-120, 2026-12-18). */
 const ROMAN_SCUDO_STANDARDS: Standard[] = [
 	{
@@ -12789,6 +12836,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
 	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
+	{ id: 'X-ITO', hub: 'XAG', reach: 0, anchors: anchorsOf(SICILIAN_ONZA_STANDARDS) },
 	{ id: 'X-ETM', hub: 'XAG', reach: 0, anchors: anchorsOf(MENELIK_BIRR_STANDARDS) },
 	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
@@ -13175,6 +13223,7 @@ export const ANCIENT_CITES = [
 		...BRAZIL_PEÇA_STANDARDS,
 		...SOUTH_GERMAN_STANDARDS,
 		...TWO_SICILIES_STANDARDS,
+		...SICILIAN_ONZA_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,

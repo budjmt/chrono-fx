@@ -709,6 +709,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-SED': ['SE', 'FI'], // Sweden–Finland
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
+	'X-ITO': ['IT'], // the Kingdom of Sicily (R-122)
 	// R-120: the Papal States, the Kingdom of Sardinia, Lombardy–Venetia, the Knights' Malta, Danzig
 	'X-ITR': ['IT'],
 	'X-ITH': ['IT'],
@@ -807,6 +808,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-ROW': ['Wallachia'],
 	'X-BEB': ['Brabant'],
 	'X-ITN': ['Two Sicilies', 'Naples'],
+	'X-ITO': ['Sicily'],
 	'X-ITR': ['Papal States', 'Rome'],
 	'X-ITH': ['Papal States', 'Rome'],
 	'X-ITS': ['Sardinia', 'Piedmont'],
@@ -3956,6 +3958,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.265, y: 0.2, width: 0.405, height: 0.6 },
 		alt: 'Silver Gaden tangka, Tibet, about 1840'
 	},
+	// R-122
+	'X-ITO': {
+		file: 'INC-435-r Тридцать тари Сицилия Фердинанд III 1793 г. (реверс).png',
+		shape: 'coin',
+		alt: 'Silver onza of 30 tarì of Ferdinand III, Palermo, 1793: a phoenix on its pyre'
+	},
+	'X-MEP': {
+		file: '1 Perper (1912). Kingdom of Montenegro.jpg',
+		shape: 'note',
+		alt: '1 perper treasury note of the Kingdom of Montenegro, 1912'
+	},
 	// R-120
 	'X-PLD': {
 		file: '5guldenow gdansk.jpg',
@@ -5071,6 +5084,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
 			alt: 'Gold 20 won of the Korean Empire, 1907'
+		}
+	],
+	// R-122
+	'X-ITO': [
+		{
+			file: 'INC-435-a Тридцать тари Сицилия Фердинанд III 1793 г. (аверс).png',
+			shape: 'coin',
+			alt: 'The other side of the silver onza of 1793: Ferdinand III, and “T. 30” for its value'
+		}
+	],
+	'X-MEP': [
+		{
+			file: '20Perper(Montenegro).jpg',
+			shape: 'note',
+			alt: '20 perpera treasury note of the Kingdom of Montenegro, 1914'
 		}
 	],
 	// R-120
@@ -10373,6 +10401,8 @@ export const NO_FLAG: Record<string, string> = {
 	// The General Government's bank of issue under German occupation; Poland's flag was the
 	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
 	'X-PLG': 'the General Government, 1940–1945',
+	// Its own flag is in FLAG_ERAS (R-122).
+	'X-MEP': 'the principality and kingdom, not the Montenegro of 2006',
 	// Colonies filed under the country they later joined, whose flag was never theirs.
 	'X-INF': 'French India, not British India',
 	'X-VIR': 'the Danish West Indies, not the United States Virgin Islands (1917)'
@@ -14857,6 +14887,19 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 				'třemi vodorovnými pruhy: bílým, červeným a modrým',
 				'Nová vlajka byla přijata na základě zákonného nařízení protektorátní vlády č. 222/1939 Sb. dne 19. září 1939.'
 			])
+		}
+	],
+	// The kingdom's tricolour, not the flag of 2004 that the code ME finds (R-122).
+	'X-MEP': [
+		{
+			file: 'Flag of Montenegro (1905–1918).svg',
+			of: 'Montenegro',
+			from: 1905,
+			to: 1918,
+			cite: wiki(
+				'Flag of Montenegro',
+				'According to the 1905 constitution, the national flag was a tricolour of red-bluish-white'
+			)
 		}
 	],
 	// Not the Weimar tricolour, which is today's flag (the Deutsche Mark's), nor the swastika flag

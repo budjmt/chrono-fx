@@ -110,3 +110,12 @@ Numismatic Club as a source of CC BY-SA 4.0 coin photographs).
 - **The Neapolitan ducat's silver, 1784–1817.** The app has 18.5 g; Liganda and Carboneri have about 18.95 g from 1784, and Liganda 19.12 g from 1794. A change of 2.4% to 3.3% (REPORT.md, "Problems found").
 
 ## Review (filled in by Claude Code)
+
+**Integrated 2026-12-19,** both, as the user decided ("Add both"). Departures from the proposal:
+
+- **The perper has no `economy`:** no index of Montenegro's prices is known for these years.
+- **The onza is in `data-starts.ts`:** onze were counted in Sicily long before 1785, the first year with a silver standard.
+- **Two dated events for the perper:** par with the krone on 28 August 1906 (Fabris, p. 9), and two paper perpera to the krone on 16 June 1916 (a voucher of 1917, which cites the order).
+- **The alias "Sicily" stays on the Neapolitan ducat too,** which was Sicily's money from 1821.
+- **The perper has Montenegro's flag of 1905–1918,** not today's.
+- **The onza's silver is computed** from 1,240 cocci, not typed as 57.789.

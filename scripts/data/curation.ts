@@ -1205,6 +1205,28 @@ const BUENOS_AIRES_PAPER: Peg[] = [
  * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
  */
 export const FX_PEGS: Peg[] = [
+	// R-122: the Montenegrin perper. No rate for 1915, when its paper began to fall, or for 1918.
+	{
+		id: 'X-MEP',
+		to: 'X-AHK',
+		ratio: 1,
+		years: [1906, 1914],
+		tier: 'C',
+		note: 'Taken at par with the Austro-Hungarian krone, to which its coins were made equal in 1906. A par, not a market rate.',
+		cite: book('fabris-2015', 9, 'being 100 Para = 100 Hellers, i.e. 1 Krone')
+	},
+	{
+		id: 'X-MEP',
+		to: 'X-AHK',
+		ratio: 2,
+		years: [1916, 1917],
+		tier: 'C',
+		note: 'Paper money. Austria-Hungary, occupying Montenegro, set two paper perpera to the krone on 16 June 1916; coins stayed at one krone. An official rate: the paper’s real worth was probably lower.',
+		cite: doc(
+			'novakovic-perper',
+			'predviđen je kurs u odnosu 1 kruna = 1 kovani perper (srebrni, nikleni, bakarni novac) ili dva papirna perpera'
+		)
+	},
 	// R-129 (2026-12-19): the Americas. Buenos Aires's paper is valued from the gold onza, 27 g at 875 thousandths
 	// (Casarino, p. 107), which is 3.22638 sovereigns of 7.32238 g fine.
 	{

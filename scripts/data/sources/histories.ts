@@ -5606,6 +5606,45 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	// R-122
+	{
+		id: 'X-MEP',
+		excerpts: [
+			en(
+				book(
+					'fabris-2015',
+					9,
+					'the value of Montenegrin and Austrian coins was equalised, being 100 Para = 100 Hellers, i.e. 1 Krone'
+				)
+			),
+			en(
+				wiki(
+					'Montenegrin perper',
+					'In 1917, the Austrian army issued convertible vouchers denominated in perpera, perpera coins (Münzperper) and Kronen, with 2 perpera = 1 coin perper = 1 Krone.'
+				)
+			),
+			en(
+				book(
+					'fabris-2015',
+					13,
+					'1 Perper coin would be exchanged by 1 Dinar for those who had 5000 Perpers, while those who had over 5000 Perpers exchanged 2 Perpers for 1 Dinar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITO',
+		excerpts: [
+			en(book('kelly-cambist-1821', 313, 'Accounts are kept in Onzie, of 30 Tari')),
+			en(
+				wiki(
+					'Sicilian piastra',
+					'The Sicilian piastra was subdivided into 12 tarì, each of 20 grana or 120 piccoli. The oncia was worth 30 tarì'
+				)
+			),
+			it(doc('carboneri-sicilia', 'l’oncia o onza di 30 tarì pari a lire ital. 12.75'))
+		]
+	},
 	// R-120
 	{
 		id: 'X-PLD',
