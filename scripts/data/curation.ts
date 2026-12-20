@@ -1201,6 +1201,14 @@ const BUENOS_AIRES_PAPER: Peg[] = [
 			: agote1887(year < 1849 ? 378 : 379, AGOTE_TITLE)
 }));
 
+/** R-124: the Bulletin économique de l'Indochine, read page by page in HathiTrust's viewer. */
+const indochinaBulletin = (year: number, page: number, id: string, seq: number, quote: string) =>
+	read(
+		`Bulletin économique de l’Indochine, ${year}, p. ${page}`,
+		`https://babel.hathitrust.org/cgi/pt?id=${id}&seq=${seq}`,
+		quote
+	);
+
 /**
  * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
  * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
@@ -1751,7 +1759,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 6,
 		years: [1898, 1898],
 		tier: 'C',
-		note: 'Derived from Hanoi’s 6 strings to the piastre. Thái Bình had 5.3 that winter. It moved with the province and the season.',
+		note: 'Derived from Hanoi’s 6 strings to the piastre. Thái Bình had 5.3 that winter, and Hưng Yên 7.2. It moved with the province and the season.',
 		cite: schroeder1905(
 			312,
 			'Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures'
@@ -1760,11 +1768,194 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
+		ratio: 6,
+		years: [1899, 1899],
+		tier: 'D',
+		note: 'Derived from Tonkin’s 6 strings in 1898 and early 1900; no rate there was found for 1899. In Annam it was about 8.',
+		cite: indochinaBulletin(
+			1900,
+			592,
+			'hvd.32044106343288',
+			334,
+			'Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6,
+		years: [1900, 1900],
+		tier: 'C',
+		note: 'Derived from Tonkin’s mean early in the year, 6 strings of zinc cash to the piastre.',
+		cite: indochinaBulletin(
+			1900,
+			592,
+			'hvd.32044106343288',
+			334,
+			'Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 5,
+		years: [1901, 1901],
+		tier: 'C',
+		note: 'Derived from Tonkin’s 5 strings to the piastre, in a study of sugar cane.',
+		cite: indochinaBulletin(
+			1901,
+			119,
+			'coo.31924079442236',
+			147,
+			'soit au taux de 5 ligatures et de 2 fr. 40 par piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 200 / 34,
+		years: [1902, 1902],
+		tier: 'D',
+		note: 'Derived from one price given both ways at Thái Bình: 200 strings, 34 piastres.',
+		cite: indochinaBulletin(
+			1902,
+			737,
+			'coo.31924079442244',
+			841,
+			'Engrais, 200 ligatures, ci. 34 $ 00'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 4,
+		years: [1903, 1903],
+		tier: 'D',
+		note: 'Derived from the rate a commission at Hanoi gave at the turn of the year, 4 strings to the piastre. Officials were paid at 6, and Bà Rịa in Cochinchina had 7½.',
+		cite: indochinaBulletin(
+			1905,
+			36,
+			'coo.31924079442202',
+			68,
+			'Même avec le change actuel de 4 ligatures à la piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
 		ratio: 4.9,
 		years: [1904, 1904],
 		tier: 'C',
-		note: 'Derived from Thái Bình’s mean for July and August, 4 strings 9 tiền to the piastre. Zinc coin had grown scarce.',
+		note: 'Derived from Thái Bình’s mean for July and August, 4 strings 9 tiền to the piastre. Tonkin had 4 in January. Zinc coin had grown scarce.',
 		cite: schroeder1905(647, 'était de quatre ligatures neuf tiền de sapèques de zinc')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 4.7,
+		years: [1905, 1905],
+		tier: 'C',
+		note: 'Derived from 4 strings 7 tiền to the piastre at Thanh Ba, in Tonkin.',
+		cite: indochinaBulletin(
+			1905,
+			605,
+			'coo.31924079442202',
+			657,
+			'1 piastre = 2 fr. 40 = 4 ligatures 7 tiền'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 4.8,
+		years: [1906, 1906],
+		tier: 'C',
+		note: 'Derived from the mean near Thanh Ba, in Tonkin, 4 strings 8 tiền to the piastre. Other prices that year give 4 to 5.',
+		cite: indochinaBulletin(
+			1906,
+			401,
+			'coo.31924079442277',
+			413,
+			'La piastre (2 fr. 40) vaut moyennement 4 ligatures, 8 tiền'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (4.8 + 4.5) / 2,
+		years: [1907, 1907],
+		tier: 'D',
+		note: 'Derived from the middle of Tonkin’s 4.8 strings in 1906 and 4.5 in 1908; no rate was found for 1907.',
+		cite: indochinaBulletin(1908, 167, 'coo.31924079442194', 181, '4 ligatures 50 = 1 piastre')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 4.5,
+		years: [1908, 1908],
+		tier: 'C',
+		note: 'Derived from 4½ strings to the piastre, in a study of tobacco. Prices at Thái Bình in Tonkin give the same.',
+		cite: indochinaBulletin(1908, 167, 'coo.31924079442194', 181, '4 ligatures 50 = 1 piastre')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 15 / 3.48,
+		years: [1909, 1909],
+		tier: 'D',
+		note: 'Derived from a price in the Tonkin delta after the floods of September, 15 strings or 3.48 piastres. The sentence is garbled, but also has 4.3 strings for 1 piastre.',
+		cite: indochinaBulletin(
+			1909,
+			570,
+			'coo.31924079432120',
+			614,
+			'15 ligatures à 4 lig. 3 (soit de 1 $ à 3 $ 48)'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (15 / 3.48 + 4.35) / 2,
+		years: [1910, 1910],
+		tier: 'D',
+		note: 'Derived from the middle of Tonkin’s 4.3 strings in 1909 and 4.35 in 1911; no rate there was found for 1910. At Thanh Hóa, in Annam, it was 7.',
+		cite: indochinaBulletin(
+			1913,
+			117,
+			'coo.31924079432104',
+			133,
+			'en 1911, le taux moyen d’une piastre de commerce était de 4 ligatures 2, à 4 ligatures 5'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (4.2 + 4.5) / 2,
+		years: [1911, 1911],
+		tier: 'D',
+		note: 'Derived from the middle of Thái Bình’s 4.2 to 4.5 strings to the piastre, in Tonkin. At Thanh Hóa, in Annam, about 7 was normal.',
+		cite: indochinaBulletin(
+			1913,
+			117,
+			'coo.31924079432104',
+			133,
+			'en 1911, le taux moyen d’une piastre de commerce était de 4 ligatures 2, à 4 ligatures 5'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (3.2 + 3.5) / 2,
+		years: [1912, 1912],
+		tier: 'D',
+		note: 'Derived from the middle of 3.2 to 3.5 strings to the piastre at Thái Bình, in Tonkin, in what is taken to be 1912. At Bồng Sơn, in Annam, it was 8.',
+		cite: indochinaBulletin(
+			1913,
+			117,
+			'coo.31924079432104',
+			133,
+			'durant le cours de cette année le change a oscillé entre 3 ligatures 2, et 3 ligatures 5'
+		)
 	},
 	{
 		id: 'X-VNQ',

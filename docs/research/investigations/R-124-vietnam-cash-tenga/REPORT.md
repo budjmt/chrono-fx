@@ -275,3 +275,31 @@ Filling the years between would invent the path of a rise of 200 times.
 
 **Not used:** the forum's chronicle is another work, as its prices and dates differ from Salimbek's, and it goes on to 1922, where he stops in January 1920. Its 2,666 tenga for 400 roubles in 1919–20 is
 the same 15 kopeks. Khakimova also has the Kokandi tenga at 13 kopeks (n. 25), undated.
+
+## Fifth pass: the quan in Tonkin, 1899–1912 (2026-12-19)
+
+The _Bulletin économique de l'Indochine_ is in full view on HathiTrust for 1898–1930, except the second half of 1907. It was read in the viewer by a browser agent, by searching each volume for "ligatures", and "sapèques" in some; the figures below were compared with the page image unless marked "text". It has no table of rates: they are asides in articles.
+
+| Year | Place | Strings to the piastre | Volume, scan, page | Quotation | Used |
+| --- | --- | --- | --- | --- | --- |
+| 1898 | Hưng Yên | 7.2 | hvd.32044106343270, 60, p. 46 | "à 7 ligatures 2 tiền la piastre" | note; Hanoi's 6 kept |
+| 1899 | Annam | about 8 | hvd.32044106343304, 108, p. 300 | "Soit en piastres 65/8 = 8 piastres environ" | note |
+| early 1900 | Tonkin, zinc | 6 | hvd.32044106343288, 334, p. 592 | "Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre" | C; and 1899, D |
+| 1901 | Tonkin | 5 | coo.31924079442236, 147, p. 119 | "soit au taux de 5 ligatures et de 2 fr. 40 par piastre" | C |
+| 1902 | Thái Bình | 5.9 (derived, 200/34) | coo.31924079442244, 841, p. 737 | "Engrais, 200 ligatures, ci. 34 $ 00" | D |
+| 1903 | Bà Rịa, Cochinchina | 7.5 | coo.31924079442251, 265, p. 233 | "7 ligatures 1/2 = 1 $" | note |
+| January 1904 | Tonkin, zinc | 4 | coo.31924079442202, 68 and 73, pp. 36, 41 | "Même avec le change actuel de 4 ligatures à la piastre" | 1903, D |
+| 1904 | Thái Bình | 4.9 | coo.31924079442269, 1138, p. 1018 | "cours moyen de la piastre: quatre ligatures et neuf tiền" | C, already in |
+| 1905 | Thanh Ba, Hưng Hóa | 4.7 | coo.31924079442202, 657, p. 605 | "1 piastre = 2 fr. 40 = 4 ligatures 7 tiền" | C |
+| 1906 | near Thanh Ba | 4.8 | coo.31924079442277, 413, p. 401 | "La piastre (2 fr. 40) vaut moyennement 4 ligatures, 8 tiền" | C |
+| 1908 | Indochina; Thái Bình | 4.5 | coo.31924079442194, 181 and 190, pp. 167, 176 | "4 ligatures 50 = 1 piastre"; "450 ligatures = 100 $" | C |
+| September 1909 | Tonkin delta | 4.3 (derived, 15/3.48) | coo.31924079432120, 614, p. 570 | "a passé de 15 ligatures à 4 lig. 3 (soit de 1 $ à 3 $ 48)" | D; the sentence is garbled |
+| 1910 | Thanh Hóa, Annam | 7 | coo.31924079432070, 630, p. 576 | "la piastre valant sept ligatures en moyenne" | note |
+| about 1911 | Thanh Hóa, Annam | 7 | coo.31924079432088, 556, p. 528 | "7 ligatures environ à la piastre" | note |
+| 1911 | Thái Bình | 4.2 to 4.5 | coo.31924079432104, 133, p. 117 | "le taux moyen d'une piastre de commerce était de 4 ligatures 2, à 4 ligatures 5" | D |
+| "cette année", taken as 1912 | Thái Bình | 3.2 to 3.5 | the same | "durant le cours de cette année le change a oscillé entre 3 ligatures 2, et 3 ligatures 5" | D |
+| 1912 | Bồng Sơn, Annam | 8 | coo.31924079432096, 753, p. 729 (text) | "1 $ 00 = 8 ligatures" | note |
+
+**Tonkin and Annam parted.** By 1911 the piastre bought about 4.35 strings at Thái Bình and 7 in Thanh Hóa. The app follows Tonkin from 1898 to 1912. 1907 and 1910 lie between Tonkin's figures (derived). The years when Annam is known to have differed this much, 1909–12 and 1899, are D.
+
+**Nothing found** in 1914–18, 1920, 1922, 1923 (part 1), 1925 and 1928 (part 2). The volume for 1919 repeats the sentence of 1905. Not searched: 1921, 1923 part 2, 1924, 1926–27, 1928 part 1, 1929–30. Not reached: no. 68 (1907), p. 849, "La question des sapèques au Tonkin". The commission's report of 4 January 1904 gives no rates for earlier years.
