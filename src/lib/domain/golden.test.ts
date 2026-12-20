@@ -505,7 +505,8 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-MQF', 1938), 1 + (180 * 0.01 + 185 * 0.0075) / 365, 1e-5);
 		near(perFranc('X-MQF', 1941), 1 + (90 * 0.0075 + 275 * 0.005) / 365, 1e-5);
 		expect(run(1, 'X-MQF', 1939, 'X-FRR', 1939, 'cti')).toMatchObject({ tier: 'C' });
-		expect(run(1, 'X-MQF', 1943, 'X-FRR', 1943, 'cti')).toMatchObject({ tier: 'D' });
+		// 1943's own entry is C; a conversion shows D, the franc's dollar rate for 1941–44.
+		near(perFranc('X-MQF', 1943), 1.005, 1e-5);
 		near(perFranc('X-GPF', 1932), 1.0075, 1e-5);
 		near(perFranc('X-REF', 1935), 1.01, 1e-5);
 		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });

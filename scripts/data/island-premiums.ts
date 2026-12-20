@@ -309,19 +309,44 @@ export const MARTINIQUE: Step[] = [
 
 /**
  * Martinique from 1938: not the bank's rate, which no source read gives, but the "taux du change" the governor
- * set on money orders to France. It followed the bank's in 1937: 2% to 1% by an order of 12 May, the bank's
- * from 11 May. No order after 1941 was found, nor looked for in two issues of 1942.
+ * set on money orders to France, on the paymaster's proposal. Its changes fell with the bank's: 2% from 28 February
+ * 1936 and 1% from 12 May 1937 (the bank's 1% from 11 May). The order of 1945 that ended it names that of 1941 as
+ * the last.
  */
-const ORDER_1941 = read(
-	'Journal officiel de la Martinique, 29 March 1941, p. 372, arrêté no. 675 of 28 March 1941',
-	'https://gallica.bnf.fr/ark:/12148/bpt6k8352582x/f30',
-	'La taxe additionnelle de change fixée par l’arrêté du 30 juin 1938 est ramenée de soixante-quinze centimes à cinq décimes pour cent'
-);
+const order = (citation: string, url: string, quote: string) =>
+	read(`Journal officiel de la Martinique, ${citation}`, url, quote);
 export const MARTINIQUE_ORDERS: Step[] = [
-	{ from: '1937-05-12', percent: 1, tier: 'C', cite: ORDER_1941 },
-	{ from: '1938-06-30', percent: 0.75, tier: 'C' },
+	{
+		from: '1937-05-12',
+		percent: 1,
+		tier: 'C',
+		cite: order(
+			'15 May 1937, p. 336, arrêté no. 615 of 12 May 1937',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k6047140b/f18',
+			'La taxe additionnelle de change fixée par l’arrêté du 28 février 1936 est ramenée de deux francs à un franc pour cent'
+		)
+	},
+	{
+		from: '1938-06-30',
+		percent: 0.75,
+		tier: 'C',
+		cite: order(
+			'29 March 1941, p. 372, arrêté no. 675 of 28 March 1941',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k8352582x/f30',
+			'La taxe additionnelle de change fixée par l’arrêté du 30 juin 1938 est ramenée de soixante-quinze centimes à cinq décimes pour cent'
+		)
+	},
 	{ from: '1941-04-01', percent: 0.5, tier: 'C' },
-	{ from: '1942-01-01', percent: 0.5, tier: 'D' }
+	{
+		from: '1942-01-01',
+		percent: 0.5,
+		tier: 'C',
+		cite: order(
+			'8 November 1945, p. 885, arrêté of 6 November 1945',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k83258340/f11',
+			'du 28 mars 1941 fixant à cinq décimes pour cent'
+		)
+	}
 ];
 
 /** From 1905: the years before are in curation.ts, from the bank's own minutes. */

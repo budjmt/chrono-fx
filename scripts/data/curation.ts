@@ -5174,7 +5174,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1 + percent / 100,
 		years: [year, year] as [number, number],
 		tier,
-		note: `The exchange charged in Martinique on money orders to France, set by the governor, averaged over ${year} by days: ${percent.toFixed(2)}%. The bank’s own rate isn’t known for these years; in May 1937 both went from 2% to 1%.${tier === 'D' ? ' The rate of April 1941, carried on: no later order was found.' : ''} A French franc cost ${(1 + percent / 100).toFixed(4)} Martinique francs (derived).`,
+		note: `The exchange charged in Martinique on money orders to France, set by the governor, averaged over ${year} by days: ${percent.toFixed(2)}%. The bank’s own rate isn’t known for these years; the charge changed on the same days as the bank’s in 1936 and 1937. A French franc cost ${(1 + percent / 100).toFixed(4)} Martinique francs (derived).`,
 		cite
 	})),
 	// Réunion's, the same way to 1945; then the CFA franc's rates, which its own franc kept to the end of 1974.

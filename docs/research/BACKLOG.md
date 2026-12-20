@@ -1657,10 +1657,14 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    source read repeats them. For Réunion the reports give 7¼–10¼% in 1903–04 and 13–17¾% in 1905–06, Ceccaldi's table 7¼–18 and 15–20¾%: the
    reports are used. **1938–43, searched 2026-12-19** on Gallica in the user's browser: the last report found is 1936–37's (Journal officiel,
    13 August 1939, annexes pp. 1053–1060); none for 1937–38 or later, nor any rate in Le Pour et le Contre (27 November 1938 opened; others by extract only).
-   Martinique now has the governor's charge on money orders to France: 1% from 12 May 1937 (the gazette's yearly table, extract only),
-   0.75% from 30 June 1938 and 0.5% from 1 April 1941 (Journal officiel de la Martinique, 29 March 1941, p. 372), C; 0.5% carried over 1942–43, D.
-   Left there, Gallica having asked for a captcha: two issues of that gazette of 1942 and two of 1945 (8 November, 27 December) naming the charge, the orders of 1937 and
-   1938 themselves, and any gazette of Guadeloupe or Réunion for these years. The chapter on the Banque de la Guadeloupe, 1900–1945 (Presses du Septentrion, open) gives no rate. Read without result: Laporte (1908), Zay (1892), the Comité de
+   Martinique now has the governor's charge on money orders to France (Journal officiel de la Martinique, read 2026-12-19 and -20):
+   2% from 28 February 1936 and 1% from 12 May 1937 (15 May 1937, p. 336), the bank's own changes within a day; 0.75% from 30 June 1938
+   and 0.5% from 1 April 1941 (29 March 1941, p. 372), still the last order when the charge was ended from 10 November 1945
+   (8 November 1945, p. 885), all C. The two issues of 1942 naming money orders set postal fees only. Gallica holds no gazette of
+   Guadeloupe (its Journal officiel only for 1882, 1896, 1902–05 and 1936) or of Réunion (to 1909) for 1937–44. Le Pour et le Contre
+   (27 November 1938) gives the banks' dividends, no rate. The chapter on the Banque de la Guadeloupe, 1900–1945 (Presses du
+   Septentrion, open) gives none either. Leads for Guadeloupe and Réunion 1938–43: their archives (AD 971, Archives de La Réunion), the
+   Banque de France's historical archives. Read without result: Laporte (1908), Zay (1892), the Comité de
    l'Amérique française's paper on the banks, the Banque de la Guadeloupe's report on its privilege. It has no symbol or picture yet.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
    publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
