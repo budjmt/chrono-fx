@@ -374,8 +374,9 @@ export interface LineageLink {
 	 */
 	regional?: true;
 	/**
-	 * With `informational`: a rate set between two units that both stayed in use, not one replacing
-	 * the other (the Spanish dollar at 20 reales de vellón, 1737). Shown in the lineage view and the
+	 * With `informational`: two units in use side by side, not one replacing the other: rated in each
+	 * other (the Spanish dollar at 20 reales de vellón, 1737), or one coin modelled on another that
+	 * went on (the florin and the ducat). Shown in the lineage view and the
 	 * sources, but in neither's "Replaced" or "Became".
 	 */
 	alongside?: true;

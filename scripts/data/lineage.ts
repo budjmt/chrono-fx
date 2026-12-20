@@ -2120,6 +2120,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-DEG', 'X-PGM', '1884', 1, 'B', {
 		...WIKI('New Guinean mark', '2026-12-17'),
 		informational: true,
+		alongside: true,
 		note: 'The colony used German money, its own coins from 1894 at par: “It was equal to the German Mark, which was also legal tender in the colony.”'
 	}),
 	link('X-PGM', 'X-AUP', '1915', 20.43, 'D', {
@@ -2538,6 +2539,7 @@ export const LINEAGE: LineageLink[] = [
 			url: 'https://archive.org/details/cu31924032520243'
 		} satisfies Reference,
 		informational: true,
+		alongside: true,
 		note: 'The ordinance of Medina del Campo (1497) set the silver real at 34 maravedís (“it was issued at an equivalence of 34 maravedis, at which it ever after remained”), and the dollar was eight reales: 272 maravedís (derived). The maravedí stayed Castile’s money of account; the app converts both by their silver, not through this link (R-024).'
 	}),
 	link('X-RUM', 'X-RUE', '1704', 1, 'C', {
@@ -2876,11 +2878,13 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XFF', 'X-XVD', '1284', 1, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
+		alongside: true,
 		note: 'Venice’s ducat copied Florence’s florin, about 3.5 g of gold each: “Issued in 1284 in imitation of the Florentine florin and containing around 3.5 g fine gold”. The florin went on until 1533.'
 	}),
 	link('X-XFF', 'X-XRG', '1354', 1, 'B', {
 		...WIKI('Florin', '2026-12-07'),
 		informational: true,
+		alongside: true,
 		note: 'The Rhine mints copied the florin: “A variant of the florin was the Rhenish gulden … initially at a standard practically identical to the Florentine florin”. It was debased after; the florin went on unchanged.'
 	}),
 	link('X-XFL', 'X-XTF', '1826', 5 / 3, 'B', {
@@ -2896,6 +2900,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XVD', 'X-XVL', '1750', 1 / 22, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
+		alongside: true,
 		note: 'Venice counted in lire; after 1750 the gold ducat (zecchino) passed for 22 lire: “Gold Zecchino (or sequin, ducat; also in multiples): 22 lire”. The lira outlived the ducat (1797).'
 	}),
 	link('X-XVL', 'ITL', '1848', 1 / 0.5116, 'B', {
@@ -2906,6 +2911,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XFD', 'X-XEP', '0765', 1, 'D', {
 		...WIKI('Penny (English coin)', '2026-12-07'),
 		informational: true,
+		alongside: true,
 		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
 	}),
 	{
@@ -3173,6 +3179,7 @@ export const LINEAGE: LineageLink[] = [
 			doc('ruwiki-assignat', 'ассигнации имеют хождение наравне с монетой')
 		),
 		informational: true,
+		alongside: true,
 		note: 'The manifesto of 1769 issued the assignats to circulate “on a par with coin” and to be exchanged for it on demand; the assignat stayed at par with the silver ruble until 1785. Each converts by its own value, not through this link.'
 	}),
 	// R-024 (2026-12-16): Switzerland's franc and the Balkan currencies that followed Ottoman money.
@@ -3353,6 +3360,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XSD', 'X-CAP', '1760', 4, 'C', {
 		...WIKI('Canadian pound', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'The pound was a unit of account; the coins were mostly Spanish dollars, rated by the Halifax rating, “which set the value of one Spanish dollar equal to five shillings”: four dollars to the pound.'
 	}),
 	link('EGP', 'X-LSP', '1919', 0.3844, 'D', {
@@ -3363,11 +3371,13 @@ export const LINEAGE: LineageLink[] = [
 	link('X-DEP', 'X-LVU', '1919-03-27', 2, 'B', {
 		...WIKI('Latvian ruble', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'Ostmarks, papiermarks and rubles circulated in Latvia; “On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.”'
 	}),
 	link('X-RUE', 'X-LVU', '1919-03-27', 1.5, 'B', {
 		...WIKI('Latvian ruble', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: '“On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.”'
 	}),
 	// R-097 (2026-12-16): predecessors of the colonial currencies, shown only.
@@ -3493,18 +3503,21 @@ export const LINEAGE: LineageLink[] = [
 	link('X-BEG', 'NLG', '1434', 1 / 6, 'B', {
 		...WIKI('Dutch guilder', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: the Flemish pound of 240 groats was 6 gulden.'
 	}),
 	link('X-BEB', 'NLG', '1434', 60, 'B', {
 		...WIKI('Dutch guilder', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
 	}),
 	// R-138: display only.
 	link('X-ESM', 'X-ESR', '1497', 34, 'B', {
 		...WIKI('Spanish real', '2026-12-20'),
 		informational: true,
-		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account. Each converts by its own value, not through this link.'
+		alongside: true,
+		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account; the app’s own figures for it stop in 1496, and from then it is a 34th of the real. Each converts by its own value, not through this link.'
 	}),
 	link('X-XSD', 'X-ESR', '1737', 1 / 20, 'B', {
 		...WIKI('Spanish real', '2026-12-20'),
@@ -3573,6 +3586,7 @@ export const LINEAGE: LineageLink[] = [
 			doc('dewiki-reichstaler', 'im Wert von 68 Kreuzer als offizielles Geld des Reiches')
 		),
 		informational: true,
+		alongside: true,
 		note: 'The Reichsthaler was set at 68 kreuzer in 1566, against 75 for the gold gulden in the ordinance of 1559: 0.91 gold gulden to the thaler (derived, from two ordinances seven years apart). Each converts by its own value, not through this link.'
 	}),
 	link('X-DEI', 'X-ATT', '1750', 23.39 / 25.746, 'C', {
@@ -3605,6 +3619,7 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		informational: true,
+		alongside: true,
 		note: 'The tariff of 1606 set the lion dollar at 38 stuivers, 1.9 guilders of 20 stuivers; Shaw (p. 356) has the same. It passed at 32 stuivers in 1575 and 42 from 1659. The two went on side by side, so each converts by its own value, not through this link.'
 	}),
 	link('X-INY', 'X-INH', '1643', 1, 'D', {
@@ -3625,6 +3640,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XRG', 'X-DES', '1559', 0.8, 'C', {
 		...WIKI('Goldgulden', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'The imperial ordinance of 1559 set the gold gulden “at 75 Kreuzer”, against a gulden of account of 60 kreuzer, the South German gulden’s division: 0.8 gold gulden to the gulden of account. The South German gulden here starts in 1690.'
 	}),
 	link('X-HUD', 'X-AHG', '1754', 0.2319, 'D', {
@@ -4955,6 +4971,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XRS', 'X-XMS', '0575', 1, 'C', {
 		...WIKI('Solidus (coin)', '2026-12-15'),
 		informational: true,
+		alongside: true,
 		note: 'The Frankish solidus copied the Roman one. Each converts by its own gold, not through this link.'
 	}),
 	link('X-XRS', 'X-XUD', '0697', 1, 'C', {
@@ -4965,6 +4982,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XFF', 'X-HUD', '1325', 1, 'B', {
 		...WIKI('Hungarian forint', '2026-12-15'),
 		informational: true,
+		alongside: true,
 		note: 'Hungary’s florin copied Florence’s. Each converts by its own gold, not through this link.'
 	}),
 	link('GBP', 'GIP', '1898', 1, 'B', {
@@ -5052,6 +5070,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XAR', 'X-XSE', '-0311', 1, 'C', {
 		...WIKI('Tetradrachm', '2026-12-15'),
 		informational: true,
+		alongside: true,
 		note: 'The Seleucid drachm kept the Attic standard of Alexander’s coinage. Each converts by its own silver, not through this link.'
 	}),
 	link('X-XPA', 'X-XSN', '0224', 1, 'C', {
@@ -5096,6 +5115,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XSD', 'X-NSC', '1750', 4, 'C', {
 		...WIKI('Nova Scotian pound', '2026-12-19'),
 		informational: true,
+		alongside: true,
 		note: 'The pound was a unit of account; the coins were mostly Spanish dollars, rated at five shillings: four dollars to the pound. Each converts by its own value, not through this link.'
 	}),
 	link('X-XLT', 'X-CAL', '1662', 0.75, 'B', {
@@ -5187,6 +5207,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ATT', 'X-ETM', '1894', 1, 'C', {
 		...WIKI('Ethiopian birr', '2026-12-19'),
 		informational: true,
+		alongside: true,
 		note: 'The thaler was known in Ethiopia as the birr. Menelik’s coin had “nominally the same value” (Statesman’s Year-Book 1913, p. 593), and the thaler went on beside it. Each converts by its own value, not through this link.'
 	}),
 	link('X-ETM', 'ITL', '1936', 1 / 3, 'C', {
@@ -5221,6 +5242,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ATT', 'X-AHG', '1754', 0.5, 'B', {
 		...WIKI('Austro-Hungarian gulden', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'The thaler is a Conventionsthaler, and from the convention of 1754 “The Gulden was defined as half of a Conventionsthaler”: 2 gulden to the thaler. The thaler is older (1741) and outlived the gulden as a trade coin; it “lost its status as a currency in Austria” on 31 October 1858.'
 	}),
 	link('X-ATT', 'ETB', '1945-07-23', 24 / 22.5, 'D', {
@@ -5251,6 +5273,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-USW', 'X-NJC', '1681', 6 * 240, 'D', {
 		...WIKI('Wampum', '2026-12-16'),
 		informational: true,
+		alongside: true,
 		note: 'New Jersey’s proclamation set “the rate at six white or three black to one penny”, which also applied in Delaware: 1,440 white beads to the New Jersey pound (derived). Wampum was legal tender in New England to 1661 and in New York to 1673.'
 	}),
 	link('X-MXC', 'MXP', '1822', 1152, 'D', {

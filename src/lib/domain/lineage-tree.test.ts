@@ -33,6 +33,18 @@ describe('lineageTimeline', () => {
 		expect(t.rows[0]!.event).toMatchObject({ kind: 'split', from: ['CSK'], to: ['CZK', 'SKK'] });
 	});
 
+	it('keeps units used side by side apart from a changeover on the same date', () => {
+		const t = lineageTimeline([
+			link('A', 'C', '1754'),
+			link('B', 'C', '1754'),
+			link('T', 'C', '1754', { informational: true, alongside: true })
+		]);
+		expect(t.rows.map((r) => [r.event.kind, r.event.from, r.event.to])).toEqual([
+			['merge', ['A', 'B'], ['C']],
+			['beside', ['T'], ['C']]
+		]);
+	});
+
 	it('creates a currency before replacing it, though the year alone sorts first', () => {
 		const t = lineageTimeline([link('RUR', 'LVR', '1992'), link('SUR', 'RUR', '1992-01-01')]);
 		expect(t.rows.map((r) => r.event.to)).toEqual([['RUR'], ['LVR']]);

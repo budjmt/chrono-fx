@@ -18,7 +18,8 @@ export interface LineageEvent {
 	/** Predecessors and successors, each once, in the order of the links. */
 	from: CurrencyId[];
 	to: CurrencyId[];
-	kind: 'merge' | 'split' | 'change' | 'start' | 'end';
+	/** `beside`: units in use together, none replacing another (LineageLink.alongside). */
+	kind: 'merge' | 'split' | 'change' | 'beside' | 'start' | 'end';
 	/** A start that is only where the currency's data begins: it was in use before. */
 	fromData?: true;
 	/** Where a commodity's figures begin (`LineageSpan.commodity`). */
@@ -151,8 +152,9 @@ function eventOf(links: LineageLink[]): LineageEvent {
 		links,
 		from,
 		to,
-		kind:
-			from.length > 1 && to.length === 1
+		kind: links[0]!.alongside
+			? 'beside'
+			: from.length > 1 && to.length === 1
 				? 'merge'
 				: from.length === 1 && to.length > 1
 					? 'split'
@@ -183,9 +185,15 @@ function ordered(events: LineageEvent[]): LineageEvent[] {
 	return out;
 }
 
-/** Changeovers from links: those on a date that share a predecessor or a successor are one. */
+/**
+ * Changeovers from links: those on a date that share a predecessor or a successor are one. Links
+ * between units used side by side are kept apart from those where one replaced the other.
+ */
 const changeovers = (links: readonly LineageLink[]) =>
-	groups(links, (l) => [`${l.date} from ${l.from}`, `${l.date} to ${l.to}`]).map(eventOf);
+	groups(links, (l) => {
+		const on = `${l.date}${l.alongside ? ' beside' : ''}`;
+		return [`${on} from ${l.from}`, `${on} to ${l.to}`];
+	}).map(eventOf);
 const eventsOf = (links: readonly LineageLink[]) => ordered(changeovers(links));
 
 /**

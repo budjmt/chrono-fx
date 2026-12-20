@@ -2039,6 +2039,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const y of [30, 120, 168, 238, 296])
 			near(amount(run(4, 'X-EGR', y, 'X-XRD', y, 'cti')), 1, 1e-6);
 		expect(run(1, 'X-EGR', 10, 'XAG', 10, 'cti').ok).toBe(false);
+		// Others in use side by side are marked so too; a currency replaced in one place only is not.
+		const beside = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to)?.alongside;
+		expect(beside('X-XFF', 'X-XVD')).toBe(true);
+		expect(beside('X-XSD', 'X-CAP')).toBe(true);
+		expect(beside('INR', 'X-KER')).toBeUndefined();
 		// Twenty reales to the dollar from 1737: two units in use together, neither replacing the other.
 		expect(history.lineage.find((l) => l.from === 'X-XSD' && l.to === 'X-ESR')).toMatchObject({
 			ratio: 0.05,

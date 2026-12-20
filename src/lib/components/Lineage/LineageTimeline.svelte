@@ -463,6 +463,7 @@
 		if (e.kind === 'end') return code(e.from[0]!);
 		if (e.kind === 'change')
 			return e.links.map((l) => `${code(l.from)} → ${code(l.to)}`).join('; ');
+		if (e.kind === 'beside') return [...e.from, ...e.to].map(code).join(' & ');
 		return `${e.from.map(code).join(' + ')} → ${e.to.map(code).join(' + ')}`;
 	}
 	const and = (xs: string[]) => new Intl.ListFormat('en', { type: 'conjunction' }).format(xs);
@@ -475,14 +476,13 @@
 		if (e.kind === 'start') return `${n(e.to[0]!)} comes into use`;
 		if (e.kind === 'end') return `${n(e.from[0]!)} goes out of use`;
 		if (e.kind === 'split') return `${n(e.from[0]!)} split into ${and(e.to.map(n))}`;
+		if (e.kind === 'beside') return `${and([...e.from, ...e.to].map(n))} were in use side by side`;
 		if (e.kind === 'merge') return `${and(e.from.map(n))} merged into ${n(e.to[0]!)}`;
 		return e.links
 			.map((l) =>
 				l.regional
 					? `${n(l.to)} followed ${n(l.from)} in the region`
-					: l.alongside
-						? `${n(l.from)} was set at a fixed rate to ${n(l.to)}; both stayed in use`
-						: `${n(l.from)} was replaced by ${n(l.to)}`
+					: `${n(l.from)} was replaced by ${n(l.to)}`
 			)
 			.join('; ');
 	}
@@ -1573,16 +1573,18 @@
 							{@render currency(e.from[0]!)} goes out of use.
 						{:else if e.kind === 'split'}
 							{@render currency(e.from[0]!)} split into {@render listed(e.to)}.
+						{:else if e.kind === 'beside'}
+							{@render listed([...e.from, ...e.to])} were in use side by side; {e.from.length +
+								e.to.length >
+							2
+								? 'none replaced another'
+								: 'neither replaced the other'}.
 						{:else if e.kind === 'merge'}
 							{@render listed(e.from)} merged into {@render currency(e.to[0]!)}.
 						{:else}
 							{#each e.links as l, i (i)}{i ? '; ' : ''}{#if l.regional}{@render currency(l.to)} followed
-									{@render currency(l.from)} in the region{:else if l.alongside}{@render currency(
-										l.from
-									)}
-									was set at a fixed rate to {@render currency(l.to)}; both stayed in use{:else}{@render currency(
-										l.from
-									)} was replaced by {@render currency(l.to)}{/if}{/each}.
+									{@render currency(l.from)} in the region{:else}{@render currency(l.from)} was replaced
+									by {@render currency(l.to)}{/if}{/each}.
 						{/if}
 					</p>
 					<!-- Links with one rating and source together: the euro's thirteen are three blocks, not thirteen. -->
