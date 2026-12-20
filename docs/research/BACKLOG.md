@@ -174,7 +174,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
 | [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
-| [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | open       |             | R-129                                        |
+| [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | handed-off | Claude Code | R-129                                        |
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | handed-off | Claude Code | R-130                                        |
 
 Next free ID: **R-138**.
@@ -5275,6 +5275,9 @@ Haiti 1949–53, Uruguay 1951–59, Iran 1953–54, Honduras 1951–59, Venezuel
 ### R-136 · The silver pesos of Peru, Central America and Colombia
 
 P3 · Suited to: Claude Code, Deep Research · Origin: [R-129](#r-129) (2026-12-19), by the user's decision
+
+**Handed off 2026-12-20 by Claude Code** ([report](investigations/R-136-silver-pesos/REPORT.md), [handoff](investigations/R-136-silver-pesos/HANDOFF.md)). Peru's, Central America's and Curaçao's pesos are ready to add, and Colombia's by extending `COP` back to 1819.
+Peru and Colombia each had two silver pesos, of about 24.4 g and 18 g; the law of 1863 gave 0.8 of a sol to the lighter. The app's `COP` for 1837–1846 looks about a quarter too high. The Dominican peso still lacks rates. The user decides what to add.
 
 The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and
 Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([report, "Gaps"](investigations/R-129-americas-oceania-currencies/REPORT.md#gaps-not-proposed)).

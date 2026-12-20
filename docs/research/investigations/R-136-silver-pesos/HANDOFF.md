@@ -1,0 +1,39 @@
+# R-136 handoff: the silver pesos
+
+Evidence: [REPORT.md](REPORT.md). **Integration status:** awaiting the user's decision. No data, code or builder was touched.
+
+## Decisions for the user
+
+1. Add `X-PEP` (Peruvian peso, 1822–1863), `X-XCA` (Central American peso, 1824–1858) and `X-CWP` (Curaçao peso, 1799–1826)?
+2. Colombia: extend `COP` back to 1819 (recommended), or add a separate currency?
+3. Correct `COP` for 1837–1846 from 24.443 g to 18.11 g, with a range of 15.34 to 24.43 g?
+
+The Dominican peso is not ready.
+
+## Proposed entries
+
+- **Silver standards**, in `scripts/data/sources/ancient.ts`: the tables in the report for Peru (1822–1839, 1862–1863), Central America, Colombia and Curaçao, as `Standard[]` lists with a market series each, `hub: 'XAG'`, `reach: 0`.
+- **Pegs to sterling**, in `FX_PEGS`, `scripts/data/curation.ts`, for `X-PEP`: 240/46 to the pound in 1840 (C), 240/42 in 1857–1860 (C), 240/37 in 1861 (B). Leave 1841–1856 empty.
+- **Links**, in `scripts/data/lineage.ts`:
+
+| From    | To      | Date       | Old per new | Tier | Note                                                                        |
+| ------- | ------- | ---------- | ----------- | ---- | --------------------------------------------------------------------------- |
+| `X-XSD` | `X-PEP` | 1822       | 1           | C    | Replaces `X-XSD` → `PES`                                                    |
+| `X-PEP` | `PES`   | 1863-02-14 | 1.25        | B    | The law's 80 centavos to the debased peso                                   |
+| `X-XSD` | `X-XCA` | 1824       | 1           | C    | The Spanish standard kept                                                   |
+| `X-XCA` | `X-CRP` | 1850       | 1           | C    | Replaces `X-XSD` → `X-CRP`; 8 reales to the peso                            |
+| `X-XCA` | `X-GTP` | 1859       | 1           | C    | Replaces `X-XSD` → `X-GTP`                                                  |
+| `X-XCA` | `X-HNP` | 1862       | 1           | C    | Replaces `X-XSD` → `X-HNP`; Honduras's own reales were far worse: informational |
+| `X-XCA` | `X-SVO` | 1877       | 1           | C    | Replaces `X-XSD` → `X-SVO`; informational                                   |
+| `X-XCA` | `X-NIP` | 1878       | 1           | C    | Replaces `X-XSD` → `X-NIP`; informational                                   |
+| `X-CWP` | `ANG`   | 1827-01-01 | 0.75        | C    | 1⅓ guilders to the peso (derived); Wikipedia's 3⅓ reaal is wrong, report §4 |
+
+If `COP` is extended, date its link from `X-XSD` 1819.
+
+## Checks when integrating
+
+- Read each quoted figure on its page image, above all the laws of 1826, 1836 and 1839 and Flatt's pence.
+- Check that the pegs meet the silver values: 37 pence in 1861 against 18.0 g in 1862.
+- Look again on Commons for coins of Peru, Colombia and Curaçao.
+- Golden tests: `X-PEP` 1830, 1840 and 1861; `X-XCA` 1830 and 1847; `COP` 1830 and 1840; `X-CWP` 1805 and 1820.
+- Follow the sourcing guide's checks. No builder was run here.

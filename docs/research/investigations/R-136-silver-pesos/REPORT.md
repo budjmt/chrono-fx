@@ -1,0 +1,166 @@
+# R-136: the silver pesos of Peru, Central America and Colombia
+
+Claude Code, 2026-12-20. Nothing in the app was changed. Gram figures are **derived**, by [data/derive.mjs](data/derive.mjs).
+
+## Result
+
+| Money                       | Years     | Fine silver a peso                                       | What it became                        | Ready to add              |
+| --------------------------- | --------- | -------------------------------------------------------- | ------------------------------------- | ------------------------- |
+| Peru's peso                 | 1822–1863 | 24.43 g, falling to 18.0 g, with exchange rates          | 0.8 of a sol, 1863                    | Yes                       |
+| Central American peso       | 1824–1858 | 24.1 g, 22.9 g by 1847                                   | each state's peso, at par             | Yes                       |
+| Colombia's peso before 1837 | 1819–1836 | 17.2 g, then 18.1 g in most coin; 24.43 g in a full peso | the peso of 1837, unchanged           | Yes, by extending `COP`   |
+| Curaçao's peso              | 1799–1826 | 16.3 g, then 13.0 g                                      | the Dutch guilder, on 1 January 1827  | Yes                       |
+| The Dominican peso          | 1844–1905 | paper, with scattered rates                              | 5 to the US dollar, 1905              | No                        |
+
+Two findings matter beyond the new entries:
+
+- **Two silver pesos ran side by side in Peru and in Colombia.** The full peso of the Spanish standard held 24.43 g. The small coin in daily use was struck at 8 dineros (two thirds fine) and held about 18 g to 8 reales.
+- **The app's `COP` for 1837–1846 (24.443 g, D) is probably about a quarter too high.** See [Colombia](#3-colombia).
+
+## 1. Peru
+
+### The standard
+
+- The coins kept the colonial weight and fineness, and the regulation of 24 April 1830 confirmed it: "las de plata tenían 10 dineros 20 granos lo que equivale a 0.900 fino" (Dargent 2021, p. 55).
+  A decree of 30 September 1840 repeated it (p. 88). At the ordinance's 27.06 g this is 24.43 g fine.
+- Assays agree. Lima dollars of 1822–35 averaged 416 grains at 901, 24.29 g; those of 1841, 415 at 899, 24.18 g (Eckfeldt and Du Bois 1842, pp. 97–98).
+- A law of 2 June 1855 cut the peso to 480 granos, and one of 2 October 1857 to 475 at nine tenths, 21.34 g (Flatt). Few were struck, and the good coin was exported: the last regular 8 reales are of 1855.
+
+### The money in use
+
+Debased coin of 8 dineros, the _moneda feble_, was struck in Bolivia from 1830 and in southern Peru from 1835. Flatt, "Moneda Feble in Peru, 1830–1867":
+
+- "by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru."
+- "The peso fuerte was valued at 48 British pence; in 1840 a peso of moneda feble was valued at 46 pence. In July 1861, the actual value in exchange was usually 37 pence".
+- The government sold drafts on London at 42 pence, "set by the law of 1857", until September 1861. "That month the value of the debased peso fell to 36 1/2 pence."
+
+So the feble passed at nearly the good peso's value in 1840, and at its silver by 1861: 36.5 ÷ 48 is 0.760, and its silver is 0.738 of the good peso's.
+
+### The sol
+
+- The law was passed on 31 January 1863 and signed on 14 February. "the debased peso's value was established as 80 centavos worth of the new coins" (Flatt). That is 10 reales to the sol, as Wikipedia has it ("Peruvian real").
+- 0.8 of a sol is 18.00 g fine. The feble peso held 18.04 g. **The two figures agree within 0.3%, so the ratio of 1863 is the feble's, and not the good peso's.**
+- Zegarra's working paper on Lima's loans uses the same two rates: "One feeble peso was equivalent to 0.8 soles and one silver peso was equivalent to one silver sol" (WP 39, p. 23).
+- Wikipedia, "Peruvian sol (1863–1985)", says the sol replaced the Bolivian peso at par. That is the good peso or the boliviano, not the feble.
+
+### Proposed values
+
+| Years     | Value                           | Tier | Basis                                                                                |
+| --------- | ------------------------------- | ---- | ------------------------------------------------------------------------------------ |
+| 1822–1835 | 24.43 g of silver               | B    | The legal standard, and assays within 1%                                             |
+| 1836–1839 | 24.43 g, low 18.04              | C    | Good coin in Lima; feble in the south, and everywhere by early 1839                  |
+| 1840      | 46 pence sterling               | C    | Flatt                                                                                |
+| 1841–1856 | none, or between 1840 and 1857  | D    | No rate found. Gootenberg (1990) says the period "lacks decent exchange rate data"   |
+| 1857–1860 | 42 pence, low 37                | C    | The government's rate for drafts. The market's was lower "toward the end of the decade" |
+| 1861      | 37 pence                        | B    | July and September 1861                                                              |
+| 1862–1863 | 18.00 g                         | B    | 0.8 of the sol                                                                       |
+
+The peso of 48 pence is 5 to the pound. The pence convert through the app's sterling.
+
+## 2. Central America
+
+- A federal law of 19 March 1824 gave the coins their types; the mint at Guatemala struck them from that year (Wikipedia, "Central American Republic real"; Banco de Guatemala gives a decree of 19 April 1824). I did not find the law's text.
+- The standard stayed Spain's: "The monetary system continues the same as that of the mother country" (Eckfeldt and Du Bois 1842, p. 42).
+- Assays: dollars of 1824–36 averaged 415 grains at 896, **24.09 g** (1842, pp. 42–43). Later, "the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness ; those of 1840 to 1842 averaged 887" (Du Bois and Eckfeldt 1852, under "Central America").
+  At 415 grains, which is assumed for these years, that is 23.85 g and about 22.86 g. Their own price for the coin of 1847, 92 to 95 cents, agrees.
+- The United States made these dollars legal tender at 100 cents, by the act of 25 June 1834, if of 415 grains.
+- **The end.** The federation broke up in 1838–40, and its coinage went on: dollars to about 1849 (CoinWeek, after Krause). Costa Rica's own silver of 1846 was of 550 to 637 fine.
+  Each state's peso followed at 8 reales to the peso: Costa Rica 1850, Guatemala 1859, Honduras 1862, El Salvador 1877, Nicaragua 1878.
+  Guatemala's decree of 27 June 1859 says its earlier one of 11 April "altera el peso de la de plata", which is the change to its own standard.
+
+| Years     | Silver                    | Tier | Basis                                        |
+| --------- | ------------------------- | ---- | -------------------------------------------- |
+| 1824–1839 | 24.09 g                   | B    | Assays of 1824–36, carried to 1839           |
+| 1840–1846 | 23.85 g                   | C    | Assays of 1840–42, weight assumed            |
+| 1847–1849 | 22.86 g, 22.05 to 23.66   | C    | Assay of 1847, weight assumed                |
+| 1850–1858 | 22.86 g                   | D    | Carried on; no source found for these years  |
+
+The provisional coins of Honduras, El Salvador and Costa Rica were worse and are not covered: Honduras's own reales began at a third silver in 1832 (Wikipedia, "Honduran real", unverified).
+
+## 3. Colombia
+
+The laws were read in the official collections.
+
+- **1821.** Law of 29 September 1821, art. 2: all silver except Spanish milled coin and old cobs "se reacuñará con la misma ley y peso que asigna la ordenanza española, pero solamente se acuñarán pecetas, reales y medios reales" (_Cuerpo de leyes_, p. 152).
+- **1826.** Law of 14 March 1826, art. 6: the small coins "será de solo ocho dineros ; y el peso del real de sesenta y ocho granos" (_Colección de las leyes_, p. 286). Eight reales hold **18.11 g**. Art. 7 keeps the Spanish standard for pesos, halves and quarters.
+- **1836.** Law of 20 April 1836, art. 1: pesos of "diez dineros i veinte granos", and of 542 2/17 granos (_Recopilación de leyes de la Nueva Granada_, p. 375). **24.43 g.**
+- **1839.** Law of 9 April 1839, arts. 1–2: pesos of 8 dineros, weighing "un décimo del marco" (p. 375). **15.34 g.** The coins carry "ley ocho dineros", "vale ocho reales". The small coins kept the standard of 1826.
+
+The assays fit: 17.17 g for 1819–21, 24.59 g for 1835–36, and 15.69 g for 1839 (Eckfeldt and Du Bois 1842, pp. 46–48).
+
+**The full peso was hardly struck.** Barriga Villalba, quoted by Dargent (p. 101): silver coined "entre 1820 a 1835 en moneda de buena ley fue apenas de $ 112,672", against $2,583,972 of 8 dineros and $277,832 of 7. So 96% of the silver struck was below standard (derived).
+
+**The later peso confirms it.** Tate (1874, p. 182) says the old pesos were "20% less in value" than the new one of 5 francs, and were called "pesos of 8 decimos". Four fifths of 22.5 g is 18.0 g.
+
+### A correction to propose for COP, 1837–1846
+
+`COLOMBIA_REALES` has 24.443 g, from the Spanish dollar. That is the peso of the law of 1836, but the coin in use held 18.1 g, and from 1839 the new pesos held 15.3 g. I recommend 18.11 g with a range of 15.34 to 24.43 g, tier D.
+
+### Extend COP, or add a currency
+
+Nothing changed in 1837 except the unit that accounts were kept in: the reales went on at 8 to the peso. The laws of 1826 and 1836 already speak of _pesos_. I recommend extending `COP` back to 1819, with no new currency and no new link.
+
+| Years     | Silver                       | Tier | Basis                                                                     |
+| --------- | ---------------------------- | ---- | ------------------------------------------------------------------------- |
+| 1819–1821 | 17.17 g                      | C    | Assay                                                                     |
+| 1822–1825 | 17.17 g, high 24.43          | D    | Old coin; the law of 1821 struck only small pieces, and some at 7 dineros |
+| 1826–1836 | 18.11 g, high 24.43          | D    | The law of 1826; the full peso rarely struck                              |
+| 1837–1838 | 18.11 g, high 24.43          | D    | The same                                                                  |
+| 1839–1846 | 18.11 g, from 15.34 to 24.43 | D    | The laws of 1836 and 1839 together                                        |
+
+## 4. Curaçao
+
+- Accounts: "De boeken werden gehouden in peso's, realen en stuivers. De peso op acht realen en de reaal op zes stuivers gerekend" (Simons 1868, p. 124). Kelly (1821, p. 365) says the same.
+- The peso of account was below the Spanish dollar. 12 reaal made a dollar in 1799–1815 and 15 in 1815–28 (Wikipedia, "Curaçao reaal"). Kelly has 11, probably an older figure.
+  The peso of 8 reaal is then 8/12 and 8/15 of a dollar: **16.29 g** and **13.04 g**.
+- The end: a royal decree of 10 May 1826 withdrew the local coins, and Dutch money came in "Met den 1 sten Januari 1827" (Simons, p. 125). Wikipedia's 1828 is wrong or means the last withdrawals.
+- **The ratio to the guilder is disputed.** Wikipedia has 3⅓ reaal to the guilder, or 2.4 guilders to the peso. That treats a Curaçao stuiver as a Dutch one. The decree did not: it made the Curaçao stuiver 2½ cents, the fifth of a dollar (3 reaal) 50 cents, and the dollar 2.50 guilders.
+  These give 1.20 guilders by the stuiver and **1.33** by the silver (derived). I recommend 1 peso = 1⅓ guilders, tier C, with the other figures in the note.
+
+| Years     | Silver  | Tier | Basis                  |
+| --------- | ------- | ---- | ---------------------- |
+| 1799–1814 | 16.29 g | C    | 12 reaal to the dollar |
+| 1815–1826 | 13.04 g | C    | 15 reaal to the dollar |
+
+## 5. The Dominican peso: not ready
+
+It began in 1844 at par with Haiti's gourde (Wikipedia). It was paper, reissued and repudiated several times, so one series would join several different moneys. Rates found:
+
+- Early 1861: 500 to the peso fuerte, redeemed by Spain at 250 (a study of the annexation's finances, seen only in a search result; **unverified**).
+- 1867: a gold doubloon, $16.50 at par, "became worth $125 in 1867", and later "Four thousand dollars were paid for a gold doubloon" (US Commission of Inquiry 1871, a witness). That is 7.6, then about 242, to the dollar (derived).
+- 1 July 1867: the customs took paper “al cambio de cinco unidades de papel por una en dinero fuerte” (García, vol. 4, p. 149).
+- 1870: old treasury notes "400 for one dollar, (silver,)" and credit notes 30 (the same, the government's statement of its debt).
+
+Missing: 1844–60, 1862–66 and 1871–1904. The annexation study and Dominican central bank publications are the next places to look.
+
+## 6. Codes, signs and pictures
+
+- **Codes** (the user's choice). By the catalogue's rules: `X-PEP` for Peru's peso, `X-CWP` for Curaçao's, and `X-XCA` for Central America's, since the country no longer exists. All three are free.
+- **Signs:** no writing of the time with a sign was found for any of them. Leave them without one.
+- **Pictures:** Central America has one on Commons, "Central American Republic 8 Reales Coin 1824 Guatemala.png" (CC0). Commons refused further searches for too many requests, so Peru and Colombia were **not fully checked**. "Category:Coins of Curaçao" exists and was not opened.
+
+## 7. Sources and licences
+
+| Source                                                                                                                                                                                                                                              | Used for            | Licence                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ---------------------- |
+| H. P. Flatt, "Moneda Feble in Peru, 1830–1867", in _The Coinage of El Perú_ (American Numismatic Society), from p. 191. [Text](http://numismatics.org/digitallibrary/ark:/53695/nnan75697), which carries no page numbers                             | Peru                | CC BY-NC; facts cited  |
+| E. Dargent Chamot, _La moneda en el Perú_, vol. 2 (2021). [PDF](https://www.tesorillo.com/articulos/libro/Peru_vol_2.pdf)                                                                                                                              | Peru, Colombia      | In copyright           |
+| L. F. Zegarra, Peruvian Economic Association WP 39. [PDF](https://perueconomics.org/wp-content/uploads/2014/01/WP-39.pdf)                                                                                                                              | Peru                | In copyright           |
+| P. Gootenberg, "Carneros y Chuño", _HAHR_ 70:1 (1990). [Article](https://read.dukeupress.edu/hahr/article/70/1/1/146641/Carneros-y-Chuno-Price-Levels-in-Nineteenth)                                                                                  | Peru                | In copyright           |
+| J. R. Eckfeldt and W. E. Du Bois, _A Manual of Gold and Silver Coins_ (1842). [Scan](https://archive.org/details/manualofgoldsilv00eckfuoft)                                                                                                           | Assays              | Public domain          |
+| The same, _New Varieties of Gold and Silver Coins_ (1852). [Scan](https://archive.org/details/newvarietiesgol00boisgoog)                                                                                                                               | Central America     | Public domain          |
+| _Cuerpo de leyes de la República de Colombia_, vol. 1 (1822). [Scan](https://archive.org/details/cuerpodeleyesdel00colo)                                                                                                                               | Law of 1821         | Public domain          |
+| _Colección de las leyes dadas por el Congreso_ (laws of 1825–26). [Scan](https://archive.org/details/colecciondelasle01colo)                                                                                                                           | Law of 1826         | Public domain          |
+| _Recopilación de leyes de la Nueva Granada_ (1845). [Scan](https://archive.org/details/recopilacindele00plazgoog)                                                                                                                                      | Laws of 1836, 1839  | Public domain          |
+| _Tate's Modern Cambist_ (1874). [Scan](https://archive.org/details/tatesmoderncamb00tategoog)                                                                                                                                                         | Colombia            | Public domain          |
+| G. J. Simons, _Beschrijving van het eiland Curaçou_ (1868). [DBNL](https://www.dbnl.org/tekst/simo041besc01_01/simo041besc01_01_0011.php)                                                                                                              | Curaçao             | Public domain          |
+| _Dominican Republic. Report of the Commission of Inquiry_ (1871). [Scan](https://archive.org/details/cu31924021083344)                                                                                                                                 | Dominican peso      | Public domain          |
+| J. G. García, _Compendio de la historia de Santo Domingo_, vol. 4. [Scan](https://archive.org/details/compendiodelahis04garc)                                                                                                                          | Dominican peso      | Public domain          |
+
+Texts were read in the scans' text layers, not on the page images. Check each quoted figure on its page image when the citations are made.
+
+## 8. Not reached
+
+- The Banco de la República's and the Peruvian central bank's sites turned scripts away as bots. Torres García's _Historia de la moneda en Colombia_ opens in a browser at the [Banco's repository](https://repositorio.banrep.gov.co/items/2665c571-b38b-4e59-b644-60ce22a41d78) and was not read. The laws it describes were read instead.
+- The federal law of 1824, and Barriga Villalba's history of the Bogotá mint (quoted through Dargent).
+- Exchange rates on Lima for 1841–56.
