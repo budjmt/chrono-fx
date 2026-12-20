@@ -320,6 +320,21 @@ describe('currency events (R-100)', () => {
 				source: 'event-imf'
 			});
 		}
+		// The boards' own laws and reports. The rupee's order of 2 March 1920 was 8½ to the pound; 2s was the florin's.
+		for (const [id, date, rate, against] of [
+			['X-XWP', '1913-06-26', 1, 'GBP'],
+			['X-SRP', '1940-03-01', 1, 'GBP'],
+			['YDD', '1965-04-01', 1, 'GBP'],
+			['X-KER', '1920-03-02', 8.5, 'GBP'],
+			['X-EAF', '1920', 10, 'GBP'],
+			['X-TZZ', '1908-03-11', 1, 'INR']
+		] as const)
+			expect(find(id, date), id).toMatchObject({ rate, against, tier: 'A' });
+		expect(find('X-MYD', '1939')).toMatchObject({ against: 'GBP', tier: 'A' });
+		expect(find('X-MYD', '1939')!.rate).toBeCloseTo(8.5714, 4);
+		// Sarawak's first notes were payable in Mexican dollars; the Straits dollar came in 1904.
+		expect(find('X-SKD', '1880')).toMatchObject({ rate: 1, against: 'MXP', tier: 'B' });
+		expect(find('X-SKD', '1904-11-30')).toMatchObject({ rate: 1, against: 'X-SSD' });
 		expect(find('X-MYD', '1946-12-18')!.rate).toBeCloseTo(2.1269, 4);
 		expect(find('AOK', '1977-01-08')).toMatchObject({ rate: 29.918, tier: 'A' });
 		expect(find('GQE', '1980-06-21')).toMatchObject({ rate: 2, against: 'ESP', tier: 'A' });

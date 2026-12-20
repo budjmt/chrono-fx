@@ -517,23 +517,31 @@ const AFRICA: OfficialEvent[] = [
 	),
 	on(
 		'X-TZZ',
-		'1908-01-01',
+		'1908-03-11',
 		'peg',
-		'B',
+		'A',
 		[1, 'INR'],
-		'Introduced at par with the Indian rupee.',
+		'A decree made British India’s silver rupee the standard coin, and provided for notes payable in it.',
+		b(
+			'zanzibar-currency-1908',
+			4,
+			'silver rupee of British India',
+			'Zanzibar according to the standard coin'
+		),
 		africa('1 January 1908 -31 December 1935 pegged; 1 Zanzibar rupee = 1 Indian rupee')
 	),
 	on(
 		'X-KER',
 		'1920-03-02',
 		'revaluation',
-		'B',
-		[10, 'GBP'],
-		'Fixed at 2 shillings sterling, up from 1s 4d (15 rupees to the pound), after silver rose in the First World War.',
-		w(
-			'East African rupee',
-			'In 1920, the rupee was revalued against sterling to a peg of 1 rupee = 2 shillings (1 florin).'
+		'A',
+		[8.5, 'GBP'],
+		'Fixed provisionally at 8½ to the pound (about 2s 4d), up from 15, after silver rose in the First World War. The florin replaced it that year, at 2s.',
+		b(
+			'eacb-1921',
+			2,
+			'was passed on the 2nd March, 1920 fixing the value of the Indian rupee',
+			'at the rate of 8½ rupees to the £. sterling'
 		),
 		africa('East Africa and Uganda (Currency) Order in Council, 2 March 1920')
 	),
@@ -541,9 +549,10 @@ const AFRICA: OfficialEvent[] = [
 		'X-EAF',
 		'1920',
 		'peg',
-		'B',
+		'A',
 		[10, 'GBP'],
 		'Introduced at 2 shillings sterling, at par with the rupee it replaced.',
+		b('eacb-1921', 3, 'in March, 1920, been stabilised at 2s. sterling'),
 		africa(
 			'31 July 1920 -31 December 1921 fixed (as part of a currency union); 10 East African rupees/florins = UK'
 		)
@@ -583,9 +592,11 @@ const AFRICA: OfficialEvent[] = [
 		'X-XWP',
 		'1913-06-26',
 		'peg',
-		'B',
+		'A',
 		[1, 'GBP'],
-		'Put at par with sterling, under the West African Currency Board.',
+		'Coins of its own, at par with sterling, under the West African Currency Board.',
+		b('wacb-1914', 7, 'fineness as corresponding coins of the United'),
+		b('wacb-1914', 8, 'to exchange into British coin', 'at par coins of the new currency'),
 		africa('26 June 1913 -30 June 1959 fixed (as part of a currency union); West African')
 	),
 	on(
@@ -611,9 +622,10 @@ const AFRICA: OfficialEvent[] = [
 		'X-SRP',
 		'1940-03-01',
 		'peg',
-		'B',
+		'A',
 		[1, 'GBP'],
-		'Introduced at par with sterling, under a currency board.',
+		'Introduced at par with sterling, under a currency board set up by an Act of 1938.',
+		b('srhodesia-currency-1938', 5, 'of the same face value as the sums in sterling lodged'),
 		africa(
 			'The Southern Rhodesian pound was created when a regional currency board came into existence.'
 		)
@@ -1010,9 +1022,14 @@ const ASIA: OfficialEvent[] = [
 		'YDD',
 		'1965-04-01',
 		'peg',
-		'B',
+		'A',
 		[1, 'GBP'],
 		'Introduced at par with sterling. It fell with sterling in 1967.',
+		b(
+			'south-arabia-currency-1964',
+			25,
+			'The unit of currency shall be the Dinar with a parity of one pound sterling'
+		),
 		asia('1 April 1965 -August 1968 fixed; 1 South Arabian dinar = UK')
 	),
 	on(
@@ -1187,6 +1204,16 @@ const ASIA: OfficialEvent[] = [
 			'Straits Settlements silver $0.60'
 		)
 	),
+	// The ordinance came into force on 21 October 1938; the catalog's year is Wikipedia's.
+	on(
+		'X-MYD',
+		'1939',
+		'peg',
+		'A',
+		[60 / 7, 'GBP'],
+		'Introduced at 2s 4d sterling, the Straits dollar’s rate, under a currency board shared by Malaya’s governments.',
+		b('straits-currency-1938', 2842, 'at the rate of one dollar for two shillings and fourpence')
+	),
 	on(
 		'X-MYD',
 		'1946-12-18',
@@ -1215,9 +1242,36 @@ const ASIA: OfficialEvent[] = [
 		'1880',
 		'peg',
 		'B',
-		undefined,
-		'Government notes issued at par with the Straits dollar.',
+		[1, 'MXP'],
+		'Government notes issued in September, payable in Mexican silver dollars, the standard coin.',
+		b(
+			'zou-kim-2022',
+			5,
+			'They were convertible into Mexican dollars, which were recognized as the standard coin in Sarawak'
+		)
+	),
+	on(
+		'X-SKD',
+		'1904-11-30',
+		'peg',
+		'B',
+		[1, 'X-SSD'],
+		'The Straits dollar became the standard coin, in place of the Mexican.',
+		b(
+			'zou-kim-2022',
+			5,
+			'the Rajah proclaimed that no dollar except the Straits dollar would be accepted by the Treasury'
+		),
 		asia('September 1880 -September 1927 hard peg; Sarawak $1 = Straits $1')
+	),
+	on(
+		'X-SKD',
+		'1906-01-29',
+		'peg',
+		'B',
+		[60 / 7, 'GBP'],
+		'Put at 2s 4d sterling with the Straits dollar, a rate kept until the Japanese invasion of 1941.',
+		b('zou-kim-2022', 4, '29 January 1906', '$8.57 = £1 sterling')
 	),
 	on(
 		'X-SKD',

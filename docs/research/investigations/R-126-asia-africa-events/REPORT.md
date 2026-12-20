@@ -5,8 +5,8 @@ For ChronoFX, task [R-126](../../BACKLOG.md#r-126). Builds on R-100, R-116 and R
 
 ## Answer
 
-85 of the 106 currencies now have an event: 183 events in all (104 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
-29 are tier A, 152 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+85 of the 106 currencies now have an event: 186 events in all (107 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
+36 are tier A, 148 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-asia-africa.ts`. The other 21 are explained below.
 
 ## Why 21 have no event
@@ -71,6 +71,27 @@ No change was found for these in the sources below. That isn't proof there was n
 - **Goa's rupia** went onto the Indian standard on 1 May 1881, by a law of 12 April 1880. Now B.
 - **Hyderabad:** the event of 1918 is withdrawn, as nothing dates a rate to the currency act. The Gazetteer dates the steady rate to 1904 (A).
 
+## The currency boards' own laws (2026-12-19)
+
+The user opened Johns Hopkins's Digital Archive on Currency Boards in a browser and approved the downloads. Its folder "Currency Board Laws" holds
+photographs of the laws. They have no text layer, so the quotes are read by OCR and were compared with the page images.
+
+| Event | What the law or report says | Change |
+| ----- | --------------------------- | ------ |
+| X-XWP 1913 | The Board's notice of June 1913: coins of British weight and fineness, changed at par | B to A |
+| X-KER 1920-03-02 | The order fixed the rupee provisionally at 8½ to the pound, about 2s 4d (Board's report to June 1921, p. 2) | **Corrected** from 10 to the pound; B to A |
+| X-EAF 1920 | Stabilised at 2s (p. 3) | B to A |
+| X-SRP 1940 | Act No. 32 of 1938, s. 17: notes for sterling "of the same face value". The day is Schuler's | B to A |
+| YDD 1965 | Law No. 10 of 1964, s. 3: "a parity of one pound sterling". The day is Schuler's | B to A |
+| X-TZZ 1908 | Decree No. 3 of 11 March 1908, art. 11: the Indian silver rupee is the standard coin. The coin part was to start on a day to be named, which wasn't found | Date corrected from 1 January; B to A |
+| X-MYD 1939 | Straits Ordinance No. 23 of 1938, s. 5: a dollar for 2s 4d. In force 21 October 1938, before the catalog's first year for this dollar | New, A |
+
+- **Sarawak** (Zou and Kim, 2022, B): the notes of 1880 were payable in Mexican dollars. The Straits dollar became the standard coin on 30 November 1904,
+  and the rate was 2s 4d from 29 January 1906. Schuler's par with the Straits dollar from 1880 is kept only from 1904: the Straits had no dollar of their own in 1880.
+- **Somalia stays B.** The agreement of 1950 (Italian law No. 677 of 1954) leaves the somalo's rate to a later proclamation.
+- **The East African shilling of 1922 stays B.** The report to June 1921 gives the decision to replace the florin, not the shilling's rate or day.
+- The Rhodesian pounds of 1956 and 1964 were central banks' currencies. The archive has the earlier board's law of 1954, unread.
+
 ## Sources
 
 | Source | Used for | Terms |
@@ -78,6 +99,8 @@ No change was found for these in the sources below. That isn't proof there was n
 | IMF, Annual Reports, 1947–1976, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Yemen, Zimbabwe | © IMF; short quotes |
 | Schuler, _Tables of modern monetary history: Africa_ and _Asia_ (3rd versions, December 2005), read in the Wayback Machine | Most pegs and devaluations, with days and laws, B | © the author; short quotes. Cited as work in progress, as it asks |
 | League of Nations, _Statistical Year-Books_ 1941/42 and 1942/44 | China and the occupation yuan, B | As recorded for R-100 |
+| Laws and first reports of the currency boards, in the Johns Hopkins Digital Archive on Currency Boards | West and East Africa, Southern Rhodesia, South Arabia, Zanzibar, Malaya, A | The archive says public domain, or posted with permission; short quotes |
+| Zou and Kim (2022), _Studies in Applied Economics_ 225 | Sarawak, B | © the authors; short quotes |
 | Chalmers (1893), Conant (1915) | The Cape, Ceylon, Mauritius; Taiwan, B | Public domain |
 | Pamuk (2000), Huff (2020) | The kuruş, Egypt; Japanese occupation money, B | ©; short quotes |
 | UN, _Statistical Yearbook_ 1974; Deutsche Bundesbank, _Metadata on the exchange rate statistics_ (2025) | The riel; single days, B | As recorded before |
@@ -85,6 +108,5 @@ No change was found for these in the sources below. That isn't proof there was n
 | _Imperial Gazetteer of India_ (1909); Law, _Modern Hyderabad_ (1914) | Hyderabad, A and C | Public domain |
 | Wikipedia | Where nothing else was found: the rupie, the ryō, Mengjiang, Timor, the old Malayan dollar in 1967, B | CC BY-SA; quoted |
 
-**Not read:** the papers of Johns Hopkins's Institute for Applied Economics on African and Asian currency boards (sites.krieger.jhu.edu refused
-the download, HTTP 403, and wasn't tried again). They print the boards' own laws and reports, and would give tier A for the pegs of West and East Africa, Malaya, Southern
-Rhodesia and Yemen. The copies of Schuler's pages are in the gitignored `.cache/research/R-126/`.
+The archive refuses scripts (HTTP 403) but opens in a browser. It also has the laws of Burma, Iraq, Qatar and Dubai, the Straits Settlements, Sudan
+and others, unread here. The copies of Schuler's pages are in the gitignored `.cache/research/R-126/`, and the laws in `.cache/books/`.

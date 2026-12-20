@@ -2812,6 +2812,66 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-126: the colonial currency boards' own laws and first reports, photographed for Johns Hopkins's
+	// Digital Archive on Currency Boards, which says they are in the public domain or posted with permission.
+	// No text layer: read by OCR, its slips put right against the page images. Printed pages.
+	'wacb-1914': {
+		citation:
+			'West African Currency Board (1915). Report for the period ended 30th June, 1914, Cd. 7791, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/wacb-1914.pdf',
+		offset: -5
+	},
+	'eacb-1921': {
+		citation:
+			'East African Currency Board (1922). Report for the period ended 30th June, 1921, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/eacb-1921.pdf',
+		offset: 0,
+		fixes: [
+			['84 rupees to the £. sterling', '8½ rupees to the £. sterling'],
+			['stabilised at 28, sterling', 'stabilised at 2s. sterling']
+		]
+	},
+	'srhodesia-currency-1938': {
+		citation:
+			'Southern Rhodesia, Coinage and Currency Act, No. 32 of 1938, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/srhodesia-currency-1938.pdf',
+		offset: 0
+	},
+	'south-arabia-currency-1964': {
+		citation:
+			'Federation of South Arabia, Federal Currency Law, No. 10 of 1964, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/south-arabia-currency-1964.pdf',
+		offset: -24
+	},
+	'zanzibar-currency-1908': {
+		citation:
+			'Zanzibar, Currency Decree, No. 3 of 1908, in the Gazette for Zanzibar and East Africa, 11 March 1908, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/zanzibar-currency-1908.pdf',
+		offset: 1,
+		fixes: [
+			['silver rupe ¢ British [ndia, or tbls', 'silver rupee of British India, of the'],
+			['according to the stundard coin', 'according to the standard coin']
+		]
+	},
+	'straits-currency-1938': {
+		citation:
+			'Straits Settlements, Currency Ordinance, No. 23 of 1938, in the Government Gazette, 14 October 1938, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/straits-currency-1938.pdf',
+		offset: -2838
+	},
+	'zou-kim-2022': {
+		citation:
+			'Zou, J., & Kim, G. (2022). Analyzing the monetary system of Sarawak, 1927–1941. Studies in Applied Economics 225. Johns Hopkins University',
+		url: 'https://sites.krieger.jhu.edu/iae/files/2022/12/Sarawak-Working-Paper.pdf',
+		file: '.cache/books/zou-kim-2022.pdf',
+		offset: 1
+	},
 	// R-006: laws and official publications behind changeovers. Offset 0: cited by PDF page. Quoted only.
 	'sk-26-1993': {
 		citation: 'Slovakia, Act No. 26/1993 Z. z.',

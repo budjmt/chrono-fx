@@ -2067,7 +2067,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1906, 1920],
 		tier: 'C',
-		note: 'Taken at par with the Indian rupee, on which it was based. In 1920 it was fixed at 2 shillings.',
+		note: 'Taken at par with the Indian rupee, on which it was based. In March 1920 it was fixed at about 2s 4d, before the florin replaced it at 2s.',
 		cite: doc(
 			'syb-1913',
 			'The currency is based on the Indian rupee, and consists of silver rupees'
