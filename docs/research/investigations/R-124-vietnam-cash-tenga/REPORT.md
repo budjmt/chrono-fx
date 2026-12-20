@@ -284,7 +284,7 @@ The _Bulletin économique de l'Indochine_ is in full view on HathiTrust for 1898
 | --- | --- | --- | --- | --- | --- |
 | 1898 | Hưng Yên | 7.2 | hvd.32044106343270, 60, p. 46 | "à 7 ligatures 2 tiền la piastre" | note; Hanoi's 6 kept |
 | 1899 | Annam | about 8 | hvd.32044106343304, 108, p. 300 | "Soit en piastres 65/8 = 8 piastres environ" | note |
-| early 1900 | Tonkin, zinc | 6 | hvd.32044106343288, 334, p. 592 | "Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre" | C; and 1899, D |
+| early 1900 | Tonkin, zinc | 6 | hvd.32044106343288, 334, p. 592 | "Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre" | C |
 | 1901 | Tonkin | 5 | coo.31924079442236, 147, p. 119 | "soit au taux de 5 ligatures et de 2 fr. 40 par piastre" | C |
 | 1902 | Thái Bình | 5.9 (derived, 200/34) | coo.31924079442244, 841, p. 737 | "Engrais, 200 ligatures, ci. 34 $ 00" | D |
 | 1903 | Bà Rịa, Cochinchina | 7.5 | coo.31924079442251, 265, p. 233 | "7 ligatures 1/2 = 1 $" | note |
@@ -303,3 +303,30 @@ The _Bulletin économique de l'Indochine_ is in full view on HathiTrust for 1898
 **Tonkin and Annam parted.** By 1911 the piastre bought about 4.35 strings at Thái Bình and 7 in Thanh Hóa. The app follows Tonkin from 1898 to 1912. 1907 and 1910 lie between Tonkin's figures (derived). The years when Annam is known to have differed this much, 1909–12 and 1899, are D.
 
 **Nothing found** in 1914–18, 1920, 1922, 1923 (part 1), 1925 and 1928 (part 2). The volume for 1919 repeats the sentence of 1905. Not searched: 1921, 1923 part 2, 1924, 1926–27, 1928 part 1, 1929–30. Not reached: no. 68 (1907), p. 849, "La question des sapèques au Tonkin". The commission's report of 4 January 1904 gives no rates for earlier years.
+
+## Sixth pass: the quan in 1899, 1913–14, 1932 and 1938–39 (2026-12-19)
+
+From full-text searches of HathiTrust, read in its viewer, and from the press cuttings already used (EC, a typed copy).
+
+| Year | Place | Strings to the piastre | Source | Quotation | Used |
+| --- | --- | --- | --- | --- | --- |
+| 1899 | Tonkin | 7.5 | Brenier, _Essai d'atlas statistique_ (1914), p. 67, coo.31924012227926, scan 85, image | "7 ligatures 1/2 (1899)" | D; replaces 6, which was only between 1898 and 1900 |
+| 1903 on | Annam's court, accounts | 7, fixed | Huỳnh Côn, _Revue indo-chinoise_ 1924, p. 235, uc1.b2895699, scan 269, image | "on décompterait la piastre à sept ligatures" | no: an accounting rate, and the run is Tonkin's |
+| April 1912 | Tonkin | 3 | EC, _L'Avenir du Tonkin_, 26 April 1912 | "une piastre que la veille ils n'avaient payée que trois ligatures" | supports 1912 |
+| 1912 | Tonkin | 3.5 | Brenier, p. 67 (the fraction is small in the image) | "1 piastre vaut 3 ligatures 1/2 (1912)" | supports 1912 |
+| 1913 | Tonkin, zinc | 3.5 to 4 | Brenier, p. 65, scan 83, image | "elle ne vaut plus maintenant (1913) que de 3 1/2 à 4 ligatures" | D |
+| 1914 | Tonkin | 2.5 | _Rapport sur la situation du Tonkin_, 1914, p. 43, coo.31924084054604, scan 47, image | "elle ne s'échange plus aujourd'hui qu'à raison de 2, 5" | D |
+| 1932 | Thanh Hóa, Annam | 7, a maximum at tax time | EC, _L'Éveil économique_, 6 November 1932 | "on a dû établir un maximum de 7 ligatures pour une piastre" | D |
+| 1938–39 | Sầm Sơn, Annam | 4.5 (derived, 450 × 6 / 600) | EC, _L'Avenir du Tonkin_, 11 September 1939 | "Il y a déjà un an et plus qu'il est tombé à quatre cent cinquante sapèques" | D |
+| 8 September 1939 | Sầm Sơn | 3.5 (derived) | the same | "la piastre ne vaut plus que trois cent cinquante sapèques" | note |
+
+The sapèques of 1938–39 are taken as Annam's brass coins, each worth 6 zinc cash: the official 600 of them is then 6 strings, near the 6½ of 1934. This is an inference.
+
+**Not used**
+
+- Brenier has 7½ to 8 strings for 1896, against 6.7 to 6.8 in Tonkin's press that March and 8 at Huế. The 7.4 in the app lies between.
+- Brenier, p. 68, has a string at 0.062 piastre in 1913, which would be 16 to the piastre. It contradicts his p. 65; perhaps half a string was meant.
+- _Le Courrier colonial_, 28 January 1921: Annam's zinc cash "oscille plus généralement entre 3 et 5 millimes". The unit isn't clear.
+- _L'Éveil économique_, 30 October 1932: "Dans les dernières années, un sou valait tantôt 12, tantôt 8, tantôt 6 sapèques". That is 2, 1.3 and 1 strings to the piastre in Tonkin, with no years.
+
+**Nothing dated for 1915–31.** Fourteen more volumes of the _Bulletin_ (1921, 1923–24, 1926–30) have no string of cash as money. The yearly _Bulletin administratif de l'Annam_ should have the official rate; HathiTrust has no volume of it in full view. Works seen but not opened: _Les impôts en Annam_ (1910), _L'Annam d'autrefois_ (1929), and the _Revue indo-chinoise_ of 1921 and 1925.

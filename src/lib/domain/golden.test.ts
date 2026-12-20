@@ -1757,17 +1757,23 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-VNQ', 1896)).toMatchObject({ tier: 'D' });
 		// Tonkin's run from the Bulletin économique: the string rose as zinc coin grew scarce.
 		for (const [y, strings, tier] of [
+			[1899, 7.5, 'D'],
 			[1900, 6, 'C'],
 			[1901, 5, 'C'],
 			[1903, 4, 'D'],
 			[1905, 4.7, 'C'],
 			[1908, 4.5, 'C'],
-			[1912, 3.35, 'D']
+			[1912, 3.35, 'D'],
+			[1913, 3.75, 'D'],
+			[1914, 2.5, 'D'],
+			// Annam's, as in 1933 and 1934.
+			[1932, 7, 'D'],
+			[1939, 4.5, 'D']
 		] as const) {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1850, 1914, 1920]) none('X-VNQ', y);
+		for (const y of [1850, 1915, 1920, 1936]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);

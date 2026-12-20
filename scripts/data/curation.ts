@@ -1770,16 +1770,14 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: 6,
+		ratio: 7.5,
 		years: [1899, 1899],
 		tier: 'D',
-		note: 'Derived from Tonkin’s 6 strings in 1898 and early 1900; no rate there was found for 1899. In Annam it was about 8.',
-		cite: indochinaBulletin(
-			1900,
-			592,
-			'hvd.32044106343288',
-			334,
-			'Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre'
+		note: 'Derived from 7½ strings to the piastre in Tonkin, on a chart in an official atlas. Hanoi had 6 in 1898, and Tonkin 6 early in 1900. In Annam it was about 8.',
+		cite: read(
+			'Brenier, H. (1914). Essai d’atlas statistique de l’Indochine française, p. 67',
+			'https://babel.hathitrust.org/cgi/pt?id=coo.31924012227926&seq=85',
+			'7 ligatures 1/2 (1899)'
 		)
 	},
 	{
@@ -1950,13 +1948,51 @@ export const FX_PEGS: Peg[] = [
 		ratio: (3.2 + 3.5) / 2,
 		years: [1912, 1912],
 		tier: 'D',
-		note: 'Derived from the middle of 3.2 to 3.5 strings to the piastre at Thái Bình, in Tonkin, in what is taken to be 1912. At Bồng Sơn, in Annam, it was 8.',
+		note: 'Derived from the middle of 3.2 to 3.5 strings to the piastre at Thái Bình, in Tonkin, in what is taken to be 1912. An official atlas has 3½ for Tonkin, and a letter of that April 3. At Bồng Sơn, in Annam, it was 8.',
 		cite: indochinaBulletin(
 			1913,
 			117,
 			'coo.31924079432104',
 			133,
 			'durant le cours de cette année le change a oscillé entre 3 ligatures 2, et 3 ligatures 5'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (3.5 + 4) / 2,
+		years: [1913, 1913],
+		tier: 'D',
+		note: 'Derived from the middle of 3½ to 4 strings of zinc cash to the piastre in Tonkin, from an official atlas. The rate changed from province to province, and was about 7 in Annam.',
+		cite: read(
+			'Brenier, H. (1914). Essai d’atlas statistique de l’Indochine française, p. 65',
+			'https://babel.hathitrust.org/cgi/pt?id=coo.31924012227926&seq=83',
+			'elle ne vaut plus maintenant (1913) que de 3 1/2 à 4 ligatures'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 2.5,
+		years: [1914, 1914],
+		tier: 'D',
+		note: 'Derived from the government’s yearly report on Tonkin, 2½ strings to the piastre. Zinc coin was no longer cast and was running out. In Annam the string was worth much less.',
+		cite: read(
+			'Rapport sur la situation du Tonkin, 1914, p. 43',
+			'https://babel.hathitrust.org/cgi/pt?id=coo.31924084054604&seq=47',
+			'elle ne s’échange plus aujourd’hui qu’à raison de 2, 5'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7,
+		years: [1932, 1932],
+		tier: 'D',
+		note: 'Derived from the most allowed at Thanh Hóa, in Annam, when taxes were paid: 7 strings to the piastre. The market would have gone to 9 or 10.',
+		cite: sapequesPress(
+			'L’Éveil économique de l’Indochine, 6 November 1932',
+			'on a dû établir un maximum de 7 ligatures pour une piastre'
 		)
 	},
 	{
@@ -1981,6 +2017,18 @@ export const FX_PEGS: Peg[] = [
 		cite: sapequesPress(
 			'L’Éveil économique de l’Indochine, 1 April 1934',
 			'est fixé à six ligatures et demie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (450 * 6) / 600,
+		years: [1938, 1939],
+		tier: 'D',
+		note: 'Derived from 450 brass coins, of 6 zinc cash each, to the piastre near Thanh Hóa, in Annam, for over a year before September 1939. The official rate was 600. When war broke out it fell to 350.',
+		cite: sapequesPress(
+			'L’Avenir du Tonkin, 11 September 1939',
+			'Il y a déjà un an et plus qu’il est tombé à quatre cent cinquante sapèques'
 		)
 	},
 	{
