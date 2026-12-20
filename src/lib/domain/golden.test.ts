@@ -3368,6 +3368,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const gold = (y: number) => run(1, 'X-INK', y, 'XAU', y, 'cti');
 		near(amount(gold(150)) * OZ, 8, 1e-5);
 		expect(gold(150)).toMatchObject({ tier: 'D' });
+		expect(gold(229)).toMatchObject({ tier: 'D' });
+		// Debased from Kanishka II (c. 230), by an amount no source gives (Bracey, 2016; R-128).
+		expect(gold(230).ok).toBe(false);
 		expect(gold(300).ok).toBe(false);
 	});
 

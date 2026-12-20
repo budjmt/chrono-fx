@@ -975,7 +975,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The Kushan gold dinara, c. 95–269: a coin of 8 g (120 grains), its fineness not given and taken as fine. The later, debased gold of the Little Kushans has no figure.'
+			'The Kushan gold dinara, c. 95–229: a coin of 8 g (120 grains), its fineness not given and taken as fine. The gold was debased from about 230 (Bracey, 2016), with no figure, so there is no value after that.'
 	},
 	'wiki-ptolemaic-coinage': {
 		group: 'fx',

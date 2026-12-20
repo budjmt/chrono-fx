@@ -2725,9 +2725,9 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
   Bracey's "Coinage of the Kushans" (Encyclopædia Iranica, 2016). Both are quoted briefly. The catalogue's PDF names neither its journal nor its year.
   Zaratiegui (2014) on Cruzat's proposal of 1551 (Dialnet, article 4812152) was read and not used: it is about Castile's money, a century after the
   penny's figures end.
-- **Open, the dinara's gold:** Bracey dates the debasement from Kanishka II (c. 230–247), on studies of the coins' density. The app takes the coin as
-  fine until 269, from Wikipedia's "Little Kushans". He also dates Wima Kadphises, who struck the first gold, to 113–127, where the app starts in 95.
-  The figures are unchanged.
+- **The dinara's gold now ends in 229, not 269** (the user's decision). Bracey dates the debasement from Kanishka II (c. 230–247), on studies of the
+  coins' density, where Wikipedia dates it to the "Little Kushans" of 270. He gives no percentages, so 230–375 have no value. He also dates Wima
+  Kadphises, who struck the first gold, to 113–127; the start in 95 is kept, since the dynasty's dates are disputed.
 - **Not read:** Encyclopædia Iranica on Arsacid coins and the University of Murcia on Navarre's (HTTP 403).
 
 ## Gaps to plan around (M2)

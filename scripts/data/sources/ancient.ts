@@ -8918,7 +8918,8 @@ const CACAO_STANDARDS: Standard[] = [
  * The Kushan gold dinara (R-024, 2026-12-14), from Wikipedia ("Kushan Empire", an Internet Archive
  * copy): first struck by Vima Kadphises (c. 95 – c. 127), on a standard of "8 gms/120 grains" (a
  * note quoting Vanaja, Indian Coinage, 1983), its fineness not given: taken as fine, D. The Eastern
- * Kushans' gold was debased later, with no figure, so no value after 269.
+ * Kushans' gold was debased later. Bracey (2016) dates the debasement from Kanishka II (c. 230), with
+ * no figure, so no value after 229 (R-128, 2026-12-20; it was 269).
  */
 const KUSHAN = (quote: string | string[]) => doc('enwiki-kushan-empire', quote);
 /**
@@ -10084,17 +10085,20 @@ const AKSUM_STANDARDS: Standard[] = [
 ];
 const KUSHAN_STANDARDS: Standard[] = [
 	{
-		years: [95, 269],
+		years: [95, 229],
 		grams: 8,
 		low: 120 * GRAIN_G,
 		high: 8,
 		tier: 'D',
-		how: 'A gold coin of 8 g (120 grains, 7.78 g), its fineness not given and taken as fine (derived), from Vima Kadphises’s first gold coins to the Little Kushans (from 270), whose gold was debased.',
+		how: 'A gold coin of 8 g (120 grains, 7.78 g), its fineness not given and taken as fine (derived), from Vima Kadphises’s first gold coins to the end of Vasudeva’s reign. Kanishka II (from about 230) began to debase the gold, by how much the source does not say.',
 		cites: [
 			KUSHAN([
 				'He issued gold coins in addition to the existing copper and silver coinage.',
-				'their gold coinage was based on the weight standard of the Kushans i.e. 8 gms/120 grains.',
-				'gold coinage was debased'
+				'their gold coinage was based on the weight standard of the Kushans i.e. 8 gms/120 grains.'
+			]),
+			book('bracey-kushan-2016', 7, [
+				'the gold coinage, which had remained stable throughout the 2nd century, begins to show signs of debasement.',
+				'the debasement begins in the reign of Kanishka II and continues under Vasishka.'
 			])
 		],
 		source: 'wiki-kushan-empire'

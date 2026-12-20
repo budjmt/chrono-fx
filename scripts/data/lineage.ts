@@ -3231,7 +3231,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
 		regional: true,
-		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (182 CE), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
+		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (162 CE), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
 	}),
 	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
