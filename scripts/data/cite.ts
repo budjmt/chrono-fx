@@ -2619,12 +2619,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		html: true
 	},
 	// R-079: first uses of silver, gold, wheat, barley and wages, for the pages without years.
-	'enwiki-wheat': {
-		citation: 'Wikipedia, “Wheat” (Internet Archive copy, 2026-12-02)',
-		url: 'https://en.wikipedia.org/wiki/Wheat',
-		text: 'https://web.archive.org/web/20261202031642id_/https://en.wikipedia.org/wiki/Wheat',
-		html: true
-	},
 	'enwiki-barley': {
 		citation: 'Wikipedia, “Barley” (Internet Archive copy, 2026-12-06)',
 		url: 'https://en.wikipedia.org/wiki/Barley',

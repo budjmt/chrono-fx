@@ -2697,6 +2697,9 @@ Report: [R-017, second pass](investigations/R-017-thailand-colombia-prices/SECON
   now Joyce's (1913, vol. 2, pp. 385–386, public domain) and one sentence of Kelly's (1997, p. 598).
 - **Where they disagree:** Joyce makes a cow equal to an ounce of gold. The app keeps Kelly's ounce of silver (p. 587), from the law texts.
   Joyce's clause is left out of the passage, marked "[…]".
+- **Five more articles removed**, by the user's decision (2026-12-20), being about the crop or the state rather than its money: wheat, barley, the
+  Navarrese penny, the Pisan lira and the Kushan dinara. Wheat, left with no passage, now quotes Rathbone and von Reden (2015) on Ptolemaic Egypt
+  and Chalmers (1893, p. 175) on New France, where it was legal tender from 1669.
 
 ### The silver pesos (2026-12-20, R-136)
 

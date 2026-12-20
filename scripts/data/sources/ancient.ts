@@ -1029,8 +1029,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1351,
 		validTo: 1451,
 		kind: 'national',
-		metal: 'XAG',
-		wiki: 'Kingdom of Navarre'
+		metal: 'XAG'
+		// No article: Wikipedia's "Kingdom of Navarre" is about the state, not its money.
 	},
 	{
 		id: 'X-ITP',
@@ -1043,8 +1043,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1252,
 		validTo: 1406,
 		kind: 'national',
-		metal: 'XAG',
-		wiki: 'Republic of Pisa'
+		metal: 'XAG'
+		// No article: Wikipedia's "Republic of Pisa" is about the state, not its money.
 	},
 	{
 		id: 'X-RUA',
@@ -1569,8 +1569,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 95,
 		validTo: 375,
 		kind: 'national',
-		metal: 'XAU',
-		wiki: 'Kushan Empire'
+		metal: 'XAU'
+		// No article: Wikipedia's "Kushan Empire" is about the state, not its money.
 	},
 	{
 		id: 'X-EGD',
@@ -2330,8 +2330,8 @@ export const ANCIENT: Currency[] = [
 		// No sign of its own: a sheaf of grain (Noto Emoji; drawn by the app's font).
 		symbol: '🌾',
 		symbolSource: 'emoji',
-		kind: 'other',
-		wiki: 'Wheat'
+		kind: 'other'
+		// No article: Wikipedia's is about the crop, not its use as money.
 	},
 	// The good method 'barley' keeps: Babylon's staple, where its prices are barley's.
 	{
@@ -2344,8 +2344,8 @@ export const ANCIENT: Currency[] = [
 		// No sign of its own: a sheaf of grain, as for wheat (Unicode has no barley emoji).
 		symbol: '🌾',
 		symbolSource: 'emoji',
-		kind: 'other',
-		wiki: 'Barley'
+		kind: 'other'
+		// No article: Wikipedia's is about the crop, not its use as money.
 	},
 	// The good method 'labour' keeps: what money was worth in days of unskilled work.
 	{

@@ -9,6 +9,7 @@ import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.
 import {
 	becker1968,
 	book,
+	bookText,
 	daiIchi1909,
 	doc,
 	lemkin,
@@ -2886,22 +2887,27 @@ export const HISTORIES: History[] = [
 		id: 'X-XWT',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-wheat',
-					'The archaeological record suggests that wheat was first cultivated in the regions of the Fertile Crescent around 9600 BC.'
+				bookText(
+					'rathbone-vonreden-2015',
+					'Particularly in Egypt we have much evidence that wheat was used as a currency to pay rents and taxes, and to buy labour and commodities in the market.'
 				)
+			),
+			en(
+				bookText('rathbone-vonreden-2015', [
+					'For grain was not just a medium of exchange, but the artaba of wheat functioned also as a standard of value and an accounting unit with a stable relationship of value to other grains and metal. Under the Ptolemies it was tariffed at an official relationship to the value of Ptolemaic coin units.'
+				])
+			),
+			en(
+				CHALMERS(175, [
+					'alike in Canada and in the New England Colonies, dearth of coin led to the prevalence of barter in early years. The commodities used as currency were mainly furs and grain in both cases',
+					'In 1669 the Council declared wheat a legal tender at four francs'
+				])
 			)
 		]
 	},
 	{
 		id: 'X-XBL',
 		excerpts: [
-			en(
-				doc(
-					'enwiki-barley',
-					'One of the first cultivated grains, it was domesticated in the Fertile Crescent around 9000 BC, giving it nonshattering spikelets and making it much easier to harvest.'
-				)
-			),
 			en(
 				// Only the first clause: barley was counted by volume, not weighed in shekels (below).
 				doc('enwiki-barley', 'In ancient Mesopotamia, barley was used as a form of money')
