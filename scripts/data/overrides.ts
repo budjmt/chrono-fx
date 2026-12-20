@@ -11,7 +11,16 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 import { SUBUNITS } from '../../src/lib/format/subunits.js';
-import { book, doc, factbook, read, wiki, type Citation, novaScotia1864 } from './cite.js';
+import {
+	book,
+	doc,
+	factbook,
+	read,
+	wiki,
+	type Citation,
+	novaScotia1864,
+	butlin1953
+} from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
@@ -768,6 +777,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-NSC': ['Nova Scotia', 'Halifax'], // R-129
 	'X-NSD': ['Nova Scotia', 'Halifax'],
 	'X-PEC': ['Prince Edward Island'],
+	'X-AUC': ['New South Wales', 'Sydney', 'Port Jackson'],
 	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
 	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
 	'X-SRC': ['Surinam', 'Paramaribo', 'Dutch Guiana'],
@@ -3900,6 +3910,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: '1 cent of Nova Scotia, 1861'
 	},
+	'X-AUC': {
+		file: 'Holey dollar coinage NSW 1813 a128577 01.jpg',
+		shape: 'coin',
+		alt: 'Holey dollar of New South Wales, 1813 (State Library of New South Wales)'
+	},
 	'X-PEC': {
 		file: '½ Penny Speed the Plough (52777823294).jpg',
 		shape: 'coin',
@@ -5129,6 +5144,23 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// R-129
+	'X-AUC': [
+		{
+			file: 'Holey dollar coinage NSW 1813 a128577 02.jpg',
+			shape: 'coin',
+			alt: 'The other side of the holey dollar, 1813'
+		},
+		{
+			file: 'Holey dollar coinage NSW 1813 a128577 03.jpg',
+			shape: 'coin',
+			alt: 'Dump of New South Wales, 1813: the crown'
+		},
+		{
+			file: 'Holey dollar coinage NSW 1813 a128577 04.jpg',
+			shape: 'coin',
+			alt: 'Dump of New South Wales, 1813: “Fifteen pence”'
+		}
+	],
 	'X-NSD': [
 		{
 			file: 'NOVA SCOTIA, VICTORIA, 1861 -ONE CENT b - Flickr - woody1778a.jpg',
@@ -10492,6 +10524,7 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-AUC': 'the British colony of New South Wales, not the Commonwealth of Australia',
 	'X-PEC': 'Prince Edward Island, which joined Canada in 1873',
 	'X-CAL': 'New France, then a British province, not today’s Canada', // R-129
 	'X-SRC': 'the Dutch colony, not independent Suriname',
@@ -12438,6 +12471,10 @@ export const CITED_SYMBOLS: Record<
 	'X-NSD': {
 		symbol: '$',
 		cite: novaScotia1864(20, 'Apples, fresh or dried, per barrel, … $1 00')
+	},
+	'X-AUC': {
+		symbol: '£',
+		cite: butlin1953(216, '£9 5s. currency or $37')
 	},
 	'X-PEC': {
 		symbol: '£',

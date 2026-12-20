@@ -6418,6 +6418,24 @@ export const eyma1802 = (page: number, quote: string | string[]): Citation =>
 		archive('DLOC-DIG-NWIG-00025'),
 		quote
 	);
+/**
+ * Butlin's history of early Australian money: read in the University of Sydney's e-text of 2002, whose own
+ * page numbers are given. In copyright, so cited for facts with short quotes (R-129).
+ */
+export const butlin1953 = (page: number | string, quote: string | string[]): Citation =>
+	read(
+		`Butlin, S. J. (1953). Foundations of the Australian Monetary System 1788–1851. Melbourne University Press; University of Sydney Library e-text (2002), p. ${page}`,
+		'https://ses.library.usyd.edu.au/bitstream/handle/2123/7702/sup0003.pdf',
+		quote
+	);
+/** Pacific Islands Monthly, read from the page images in the National Library of Australia's Trove. */
+export const pacificIslandsMonthly = (
+	date: string,
+	page: number,
+	object: string,
+	quote: string | string[]
+): Citation =>
+	read(`Pacific Islands Monthly, ${date}, p. ${page}`, `https://nla.gov.au/${object}`, quote);
 export const knapman1987 = (page: number | string, quote: string | string[]): Citation =>
 	read(
 		`Knapman, B. (1987). Fiji’s economic history, 1874–1939: studies of capitalist colonial development. Pacific Research Monograph 15. Canberra: Australian National University, p. ${page}`,

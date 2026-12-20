@@ -19,6 +19,7 @@ import {
 	schroeder1905,
 	wiki,
 	type Citation,
+	butlin1953,
 	casarino1922,
 	gouge1852,
 	mccullough1983,
@@ -5431,6 +5432,30 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Nova Scotian dollar',
 					'A half-cent coin was required because British six-pence coins in circulation were valued at 12½ Nova Scotian cents.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AUC',
+		excerpts: [
+			en(
+				wiki(
+					'Currency lads and lasses',
+					'Owing to a shortage of sterling, "currency" circulated freely, but was not always accepted'
+				)
+			),
+			en(
+				butlin1953(
+					72,
+					'Before 1810 it meant primarily copper coin, promissory notes and at times wheat. Under Macquarie it was perhaps more restricted, usually signifying promissory notes, while by the middle 1820’s it had come to include dollars when these were reckoned as equivalent to 5s.'
+				)
+			),
+			en(
+				book(
+					'chalmers-1893',
+					244,
+					'a currency, consisting principally of personal promissory notes, was established in the colony'
 				)
 			)
 		]

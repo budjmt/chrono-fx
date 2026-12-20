@@ -301,6 +301,13 @@ const PRUSSIA_PROPER = wiki(
 	'Prussian thaler',
 	'In Prussia proper, it was subdivided into 3 Polish Gulden = FL = Zloty , each of 30 Groschen (each Groschen = 18 Pfennige) or 90 Schilling.'
 );
+/** New South Wales currency per pound sterling, the years the 1813 coins were rated in sterling (R-129, curation.ts). */
+const NSW_PREMIUMS = [
+	[1813, 1.4375],
+	[1814, 1.25],
+	[1815, 1.4375]
+] as const;
+
 export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	GBP: [
 		guinea,
@@ -1042,6 +1049,58 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	],
 	// "Doubloon" meant the two-escudo coin in Spain, the 8-dollar one in English and the 16-dollar one
 	// in America: each has its own name here, and the note says which was read.
+	// R-129. Until 1822 the two coins were rated in sterling, so their worth in currency moved with the premium.
+	'X-AUC': [
+		{
+			name: 'holey dollar',
+			plural: 'holey dollars',
+			also: ['ring dollar', 'ring dollars'],
+			values: [
+				...NSW_PREMIUMS.map(([year, rate]) => ({
+					from: year,
+					to: year,
+					value: 0.25 * rate,
+					tier: 'C' as const,
+					basis: 'five shillings sterling, at the year’s premium on sterling',
+					cite: book('chalmers-1893', 245, 'for the sum of Five Shillings lawful money')
+				})),
+				{
+					from: 1823,
+					to: 1829,
+					value: 3 / 16,
+					tier: 'B',
+					basis: 'three-quarters of the Spanish dollar of five shillings',
+					cite: book('chalmers-1893', 247, 'for three-fourths of the Spanish')
+				}
+			]
+		},
+		{
+			name: 'dump',
+			plural: 'dumps',
+			values: [
+				...NSW_PREMIUMS.map(([year, rate]) => ({
+					from: year,
+					to: year,
+					value: 0.0625 * rate,
+					tier: 'C' as const,
+					basis: 'fifteen pence sterling, at the year’s premium on sterling',
+					cite: book(
+						'chalmers-1893',
+						245,
+						'shall be current within the territory for the sum of fifteen pence'
+					)
+				})),
+				{
+					from: 1823,
+					to: 1829,
+					value: 1 / 16,
+					tier: 'B',
+					basis: 'a quarter of the Spanish dollar of five shillings',
+					cite: book('chalmers-1893', 247, 'for one-fourth part only of the Spanish')
+				}
+			]
+		}
+	],
 	'X-XSD': [
 		{
 			name: 'escudo',

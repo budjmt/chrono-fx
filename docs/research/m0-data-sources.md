@@ -2568,6 +2568,16 @@ Rates are in `FX_PEGS` (`scripts/data/curation.ts`); evidence in R-129's handoff
 - **New Hebrides franc** (`X-NHF`): the Free French franc, 176.625 to the pound in 1941–43 and 200 in 1944–45 (C). From the Bank for International Settlements' annual reports for 1940–41 and 1943–44.
 - **Licences:** Knapman is open access at the ANU and the BIS's reports are free to read; both are cited for facts with short quotes.
 
+### New South Wales currency and Tonga in the 1930s (2026-12-19, R-129)
+
+Rates are in `FX_PEGS` (`scripts/data/curation.ts`), the coins in `multiples.ts`; evidence in R-129's handoff.
+
+- **New South Wales currency** (`X-AUC`, 1800–1829): the colony's local pound, below sterling. One plus the premium on sterling: 1.25 in 1809 (D, one shop), 1.20 to 1.44 in 1811–15 (C, our means of the Sydney Hospital contractors' rates), 1.25 in 1823 (D, one month),
+  1.15 in 1824–25 (C, our means of quoted premiums), and 60/52 in 1826–28 (B, the dollar at 5s currency and 4s 4d sterling). No value for other years. Prices are Australia's, standing in.
+- **Tongan pound** (`X-TON`): par with sterling to 1930 (C) and, in name only, to 1935 (D); 1.25 from 1936 (D for 1936, whose month isn't known; B after).
+- **Licences:** Butlin (1953) is in copyright and the University of Sydney's e-text is for non-commercial use, so it is cited for facts with short quotes. Chalmers (1893) is out of copyright. _Pacific Islands Monthly_ and the National Reserve Bank of Tonga are cited the same way as Butlin.
+- **Pictures:** the State Library of New South Wales's photographs on Wikimedia Commons, CC BY-SA 3.0 Australia.
+
 ### Eight currencies from before 1800 (2026-12-19, R-130)
 
 Added as the user decided; evidence in `docs/research/investigations/R-130-before-1800-currencies/`. Values are in `scripts/data/sources/before-1800.ts`, all by metal.

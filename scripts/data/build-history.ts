@@ -400,7 +400,7 @@ const periods = new Map<string, Period[]>();
 		}
 	// Money of a part of today's country, beside the country's own: Newfoundland's dollar, the Azores'
 	// real, Hyderabad's rupee (India), Zanzibar's ryal and rupee (Tanzania) and Vietnam's strings of
-	// cash, beside the piastre; the other colonies of British North America, and Texas.
+	// cash, beside the piastre; the other colonies of British North America, Texas, and New South Wales.
 	const local = new Set([
 		'X-NFD',
 		'X-PTI',
@@ -411,6 +411,7 @@ const periods = new Map<string, Period[]>();
 		'X-NSC',
 		'X-NSD',
 		'X-PEC',
+		'X-AUC',
 		'X-CAL',
 		'X-TXD'
 	]);

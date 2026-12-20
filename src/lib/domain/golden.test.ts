@@ -1633,6 +1633,38 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const y of [1941, 1943]) near(of('X-NHF', y) / of('GBP', y), 176.625, 1e-4);
 		for (const y of [1944, 1945]) near(of('X-NHF', y) / of('GBP', y), 200, 1e-4);
 		near(of('X-NHF', 1945), of('XPF', 1946), 2e-3);
+		// Tonga: a nominal par until the devaluation of 1936, whose month isn't known.
+		near(of('X-TON', 1930) / of('GBP', 1930), 1, 1e-4);
+		tier('X-TON', 1930, 'C');
+		near(of('X-TON', 1932) / of('GBP', 1932), 1, 1e-4);
+		tier('X-TON', 1932, 'D');
+		near(of('X-TON', 1936) / of('GBP', 1936), 1.25, 1e-4);
+		tier('X-TON', 1936, 'D');
+		near(of('X-TON', 1940) / of('GBP', 1940), 1.25, 1e-4);
+		// New South Wales currency: one plus the premium on sterling, then dollars of 5s for 4s 4d.
+		for (const [y, rate] of [
+			[1809, 1.25],
+			[1811, 1.2],
+			[1812, 1.3375],
+			[1813, 1.4375],
+			[1814, 1.25],
+			[1815, 1.4375],
+			[1823, 1.25],
+			[1824, 1.1504],
+			[1825, 1.1462],
+			[1827, 60 / 52]
+		] as const)
+			near(of('X-AUC', y) / of('GBP', y), rate, 1e-4);
+		tier('X-AUC', 1809, 'D');
+		tier('X-AUC', 1812, 'C');
+		tier('X-AUC', 1823, 'D');
+		for (const y of [1805, 1810, 1816, 1822, 1829])
+			expect(at(history.fx['X-AUC']!, y) ?? null, `X-AUC ${y}`).toBeNull();
+		expect(history.lineage.find((l) => l.from === 'X-AUC' && l.to === 'X-GBP-AU')).toMatchObject({
+			ratio: 60 / 52,
+			date: '1829-08-15',
+			tier: 'C'
+		});
 		tier('X-NHF', 1941, 'C');
 	});
 

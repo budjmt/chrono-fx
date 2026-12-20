@@ -32,6 +32,8 @@ import {
 	eyma1802,
 	fabius1917,
 	bisReport,
+	butlin1953,
+	pacificIslandsMonthly,
 	knapman1987,
 	agote1887,
 	lewellin1833,
@@ -3959,13 +3961,114 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-TON',
 		to: 'GBP',
 		ratio: 1,
-		years: [1921, 1935],
+		years: [1921, 1930],
 		tier: 'C',
 		note: 'Derived from a fixed rate. Tonga’s notes from 1921 were sterling notes, the Tongan pound, until it was devalued to 16 shillings sterling in 1936.',
 		cite: wiki('Tongan pound', [
 			'This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.',
 			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling, setting the Tongan pound equal to the Australian pound.'
 		])
+	},
+	{
+		id: 'X-TON',
+		to: 'GBP',
+		ratio: 1,
+		years: [1931, 1935],
+		tier: 'D',
+		note: 'A nominal par, not its real worth. The notes were still sterling notes, but the Treasury paid them in Australian silver, which Tonga took as equal to British. In 1932, 20 Australian shillings were worth about 14 shillings in Britain.',
+		cite: pacificIslandsMonthly('26 August 1932', 6, 'nla.obj-311004145', [
+			'Australian silver (which has been ranking at par with British silver)',
+			'usually proves to be 20 Australian shillings, which are worth only 16½ shillings in New Zealand, and 14 shillings in Britain'
+		])
+	},
+	{
+		id: 'X-TON',
+		to: 'GBP',
+		ratio: 1.25,
+		years: [1936, 1936],
+		tier: 'D',
+		note: 'The devalued rate, 1.25 to the pound sterling, taken for the whole year. The pound was devalued in 1936, but the month isn’t known: part of the year may have been at the old par. The Treasury Notes Act of 1935 had already based the notes on Australian currency.',
+		cite: read(
+			'National Reserve Bank of Tonga, History of the Tongan paʻanga: 1936',
+			'https://www.reservebank.to/index.php/banknotes/history-of-the-tongan-paanga',
+			'Tongan pound was devalued to 1.25 Tonga pounds = 1 pound sterling.'
+		)
+	},
+	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:
+	// the Sydney Hospital contractors' quarters (Butlin, p. 100), then Sydney's rates on London (pp. 179–180).
+	...(
+		[
+			[1811, 1.2, 'two quarters: 20 and 20'],
+			[1812, 1.3375, 'the quarters: 20, 25, 40 and 50'],
+			[1813, 1.4375, 'the quarters: 50, 50, 50 and 25'],
+			[1814, 1.25, 'all four quarters: 25'],
+			[1815, 1.4375, 'the quarters: 25, 50, 50 and 50']
+		] as const
+	).map(([year, ratio, quarters]): Peg => ({
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio,
+		years: [year, year],
+		tier: 'C',
+		note: `Our mean of the premium per cent on sterling paid by the contractors of Sydney Hospital, ${quarters}. Other bargains differed.`,
+		cite: butlin1953(100, [
+			'These rates, it must be repeated, are not the rate of exchange but the average rates at which the contractors made their payments.',
+			`${year} ${year === 1811 ? '30 September' : '1st Quarter'}`
+		])
+	})),
+	{
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio: 1.25,
+		years: [1809, 1809],
+		tier: 'D',
+		note: 'Rough: one Sydney shopkeeper took a fifth off prices for those who paid in sterling, so 1.25 of currency to the pound sterling.',
+		cite: butlin1953(
+			72,
+			'In 1809 a shopkeeper gave 4s. in the pound discount to those who would pay “sterling”'
+		)
+	},
+	{
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio: 1.25,
+		years: [1823, 1823],
+		tier: 'D',
+		note: 'Rough: the premium on bills on London in one month, May, 25 per cent. It began in 1822 at 5 or less.',
+		cite: book('chalmers-1893', 247, [
+			'the merchant was compelled to offer a high premium for these bills',
+			'at 25 per cent.'
+		])
+	},
+	{
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio: 1 + (15.75 + 14.375 + 15) / 300,
+		years: [1824, 1824],
+		tier: 'C',
+		note: 'Our mean of three premiums on London quoted in Sydney: 15¾ per cent in July, 14⅜ in October and 15 in November.',
+		cite: butlin1953('179–180', ['Premiums on sterling, Sydney on London were', '1824 July'])
+	},
+	{
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio: 1 + (14 + 13 + 2 / 3 + 13 + 1 / 3 + 14.75 + 17 + 1 / 3) / 500,
+		years: [1825, 1825],
+		tier: 'C',
+		note: 'Our mean of five premiums on London quoted in Sydney, from 13⅓ to 17⅓ per cent.',
+		cite: butlin1953('179–180', ['Premiums on sterling, Sydney on London were', '1825 March'])
+	},
+	{
+		id: 'X-AUC',
+		to: 'GBP',
+		ratio: 60 / 52,
+		years: [1826, 1828],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Spanish dollar was five shillings of currency, and the government took it at 4s 4d sterling: 1.154 to the pound sterling.',
+		cite: butlin1953(
+			179,
+			'At 4s. 4d. sterling per dollar the local valuation of 5s. “currency” represented a premium of 15.38 per cent.'
+		)
 	},
 	// R-024 (2026-12-16, the user's choice): Mauritius's colonial dollar at two rupees, as Chalmers says it was
 	// reckoned, not the legal 4 shillings of 1826, which he says did not hold. Before 1835 by the Mughal
@@ -4756,10 +4859,14 @@ export const FX_PEGS: Peg[] = [
 		to: 'GBP',
 		ratio: 1.25,
 		years: [1937, 1966],
-		note: 'Derived from a fixed rate. One Tongan pound was 16 shillings sterling.',
-		cite: wiki(
-			'Tongan pound',
-			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling'
+		note: 'Derived from a fixed rate. 1.25 Tongan pounds to the pound sterling: one was 16 shillings.',
+		cite: read(
+			'National Reserve Bank of Tonga, History of the Tongan paʻanga: 1936',
+			'https://www.reservebank.to/index.php/banknotes/history-of-the-tongan-paanga',
+			[
+				'Tongan pound was devalued to 1.25 Tonga pounds = 1 pound sterling.',
+				'Tongan pound equal to the Australian pound'
+			]
 		)
 	},
 	{

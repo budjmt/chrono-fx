@@ -15,6 +15,7 @@ import {
 	daiIchi1909,
 	doc,
 	gouge1852,
+	butlin1953,
 	mccullough1983,
 	novaScotia1864,
 	read,
@@ -3234,6 +3235,56 @@ export const OLDER: OlderCurrency[] = [
 
 	// ── Sterling in the colonies ──────────────────────────────────────────────
 	// The same pound as Britain's, with each country's own prices (as for US dollars in Zimbabwe).
+	{
+		// King's table of coins, 1800, is the first; notes passed below sterling before it. The reckoning
+		// "declined rapidly" from the end of 1829, when the government stopped taking foreign coins.
+		id: 'X-AUC',
+		name: 'New South Wales currency',
+		aliases: [
+			'currency pound',
+			'colonial currency',
+			'pound currency',
+			'holey dollar',
+			'dump',
+			'New South Wales',
+			'Sydney',
+			'Australia'
+		],
+		symbol: '£',
+		issuers: ['AU'],
+		region: 'oceania',
+		years: [1800, 1829],
+		economy: 'AU',
+		economyProxy: true,
+		cite: butlin1953(100, 'The pound “currency” was the pound Australian'),
+		article: wiki(
+			'Holey dollar',
+			'creating the first official currency produced specifically for circulation in NSW'
+		),
+		units: {
+			units: [u(20, 'shilling'), u(240, 'penny', 'pence')],
+			quote: 'two systems of reckoning, both in pounds, shillings and pence',
+			cite: butlin1953(99, 'two systems of reckoning, both in pounds, shillings and pence')
+		},
+		successors: [
+			{
+				to: 'X-GBP-AU',
+				date: '1829-08-15',
+				ratio: 60 / 52,
+				article: 'Holey dollar',
+				tier: 'C',
+				official: {
+					cites: [
+						butlin1953('164, 179', [
+							'from 15 August 1829 no foreign coins should be received in official payments',
+							'At 4s. 4d. sterling per dollar the local valuation of 5s. “currency” represented a premium of 15.38 per cent.'
+						])
+					]
+				},
+				note: 'No law changed currency into sterling. On 15 August 1829 the government stopped taking the dollars that were five shillings of currency and 4s 4d sterling, and reckoning in currency soon declined. The rate is the last one at which the government took them.'
+			}
+		]
+	},
 	{
 		id: 'X-GBP-AU',
 		name: 'British pound in Australia (to 1910)',

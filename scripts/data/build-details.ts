@@ -90,6 +90,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-USN': 'Continental currency',
 	// Not its list of coins.
 	'X-GBS': 'Medieval development',
+	'X-AUC': 'British colony of New South Wales (Australia)', // R-129
 	// Currencies an article covers in one section only (ARTICLES): the heading's year is the
 	// article's, which pickSection would read as another period.
 	'X-LRK': 'Royal Kip (1953)',

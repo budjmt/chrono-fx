@@ -210,17 +210,31 @@ On adding: BACKLOG.md (R-129), INDEX.md, `m0-data-sources.md` (the new sources a
   January 1944 is not weighted. It meets the CFP franc of December 1945, which "conserva sa parité antérieure vis-à-vis du dollar", 49.6 (IEOM, _Le franc CFP_, 2014, chapter 1).
 - **Against our Réunion event:** `X-REF` falls to 200 on 3 February 1943 by the Africa handbook, "Anglo-Free French agreement of 2 February 1943". The BIS puts that agreement in February 1944 for the Free French territories, and gives 1943 only for
   North and West Africa. It lists Madagascar but doesn't name Réunion. Not changed here.
-- **Tonga, 1936:** still empty. The pound fell to 16s sterling that year. Notes with "sterling" crossed out are dated 16 December 1936 in a collectors' list (search extract, unverified), which is not the date of the change. Open lead: the study of
-  Tonga's currency board at Johns Hopkins, whose site refuses scripts.
+- **Tonga, 1931–36:** no source gives the month of the devaluation. 1936 is filled at 1.25 to the pound sterling, D, because part of the year may have been at par.
+  - The National Reserve Bank of Tonga: "Tongan pound was devalued to 1.25 Tonga pounds = 1 pound sterling", under 1936, without a month.
+  - _The Dominions Office and Colonial Office List_ for 1939, p. 516 (page image, nla.obj-831729787): "The Treasury Notes Act, 1935, adopts the exchange standard system based on Australian currency." So the basis changed before the rate.
+  - 1931–35 stays at par but goes from C to D. The par was nominal: _Pacific Islands Monthly_, 26 August 1932, p. 6 (nla.obj-311004145), says the Treasury paid its notes in Australian shillings, 20 of them "worth only 16½ shillings in New Zealand, and
+    14 shillings in Britain". The issue of 25 January 1933, p. 9, says British, Australian and New Zealand money "remained at the same value for a surprisingly long time", and that silver imports were limited from 7 December 1932.
+  - Would complete it: the Act and its notices of 1935–36, or C. Little's study of Tonga's currency board (_Studies in Applied Economics_ 89, 2017). Johns Hopkins's site refuses scripts and its viewer can't be read; a copy saved into `.cache/` by the user would do.
+    Papers Past (New Zealand) stops readers with a bot check, so it was left alone.
 - **Samoa:** it issued no money of its own before 1914. The consular board's customs tariff of 1890 took the pound at $4.86, 20 marks at $4.76 and 7 Chilean dollars at 5 US dollars (_Foreign Relations of the United States_, 1894, appendix I).
   Nothing to add.
 - **Tahiti:** Chile's peso was the usual coin, at about a US dollar until about 1885; then it fell fast and gave way to the franc, at 4.20 francs in a sale of 1889 (_Journal of Pacific History_ 40:2, 2005, search extract only, unverified).
   _L'Océanie française_ has the merchants fixing it at 3.50 francs (search extract; Gallica refuses scripts). It was Chile's coin, not a currency of Tahiti's own.
 - **Japan's Oceania pound, 1942–45:** no rate found. Collectors' lists say only that it was tied to the yen. It can't be valued yet.
 
-### Proposed: New South Wales currency
+### New South Wales currency
 
-Not added; a new currency is the user's decision. Source: S. J. Butlin, _Foundations of the Australian Monetary System 1788–1851_ (1953; University of Sydney Library's e-text of the 1968 printing, whose own page numbers are used here). The site allows
+Integrated 2026-12-19 as the user decided ("Add it"), as `X-AUC`. Departures from the proposal below:
+
+- **Years 1800–1829,** not 1830. It starts with King's table of coins of 19 November 1800 (Chalmers, p. 243), which is the first date known, not a beginning (`data-starts.ts`). It ends on 15 August 1829, when the government stopped taking foreign coin
+  (Butlin, p. 164). The link to sterling is 60/52, C: no law converted it.
+- **1809 added:** 1.25, D. "In 1809 a shopkeeper gave 4s. in the pound discount to those who would pay “sterling”" (p. 72).
+- **The coins are not a plain 5s and 15d.** The proclamation of 1 July 1813 rated both in sterling (Chalmers, pp. 244–245). Their worth in currency for 1813–15 is therefore **derived**: 0.25 and 0.0625 of a pound, times the year's rate (C).
+  From the end of 1822 they passed for three-quarters and a quarter of a Spanish dollar (p. 247), which is 3s 9d and 1s 3d of currency at 5s to the dollar (B).
+- **Prices:** Australia's index from 1818, marked as standing in (`economyProxy`). Whether its early years are in currency or sterling is still not known; the two differ by about 15 to 25 per cent.
+
+The proposal, as written. Source: S. J. Butlin, _Foundations of the Australian Monetary System 1788–1851_ (1953; University of Sydney Library's e-text of the 1968 printing, whose own page numbers are used here). The site allows
 no commercial use, so it is cited for facts with short quotes.
 
 - **What it was:** the colony reckoned in two pounds. "Sterling" was Treasury bills and what could be changed for them. "Currency" was private notes, copper and, from the 1820s, dollars at 5s. "The pound “currency” was the pound Australian"
@@ -244,4 +258,3 @@ no commercial use, so it is cited for facts with short quotes.
 - **Prices:** Clio Infra's for Australia start in 1818. They would serve from then (`economy: 'AU'`), but whether they are in currency or sterling has to be checked first.
 - **For:** well sourced and local. It gives Australia seven more years and shows what wages and shop prices were quoted in. **Against:** it was notes of many issuers at different discounts, and Butlin warns that his rates "are not _the_ rate of
   exchange but the average rates at which the contractors made their payments" (p. 100).
-- **Recommended:** add it, with the holey dollar of 1813 (5s) and the dump (15d) as its coins.

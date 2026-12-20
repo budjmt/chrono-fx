@@ -5152,8 +5152,8 @@ card-money guilder and the Republic of Texas's dollar. The silver pesos of Peru,
 (`X-CAL`, to 1840), Buenos Aires's paper peso (`X-ARC`), Suriname's card money (`X-SRC`, from 1761) and the Republic of Texas's dollar (`X-TXD`, joined to the US dollar in 1846). The pesos go on as [R-136](#r-136).
 The missing years were filled the same day, all but Suriname's 1803–05, 1808–10 and 1815 ([handoff, "Review"](investigations/R-129-americas-oceania-currencies/HANDOFF.md)).
 
-**Oceania revisited 2026-12-19:** the Fijian pound (1930–66) and the New Hebrides franc (1941–45) filled and corrected. Samoa and Tahiti used foreign coin, so neither needs a currency. New South Wales currency is drafted in the handoff,
-for the user to decide. Tonga's 1936 and a rate for Japan's Oceania pound were not found.
+**Oceania revisited 2026-12-19:** the Fijian pound (1930–66) and the New Hebrides franc (1941–45) filled and corrected. Samoa and Tahiti used foreign coin, so neither needs a currency. New South Wales currency
+(1800–1829, `X-AUC`) added as the user decided, with the holey dollar and the dump. Tonga's 1936 is filled roughly (D), as no source gives the month of its devaluation. A rate for Japan's Oceania pound was not found.
 
 R-119 and R-120 covered Asia, Africa and Europe. A search of the catalogue's names and aliases on 2026-12-19 found
 none of these. Their details are leads, all unverified: New France's card money and livre; the Republic of Texas's
