@@ -2567,8 +2567,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-124-vietn
 - **Vietnamese quan** (`X-VNQ`, 1812–1945): a string of 600 zinc cash, in which copper coins passed for a set number. Dated strings to the dollar or piastre, all C: 1 franc in Cochinchina, 1863–68; 6.5
   in 1872–74; 7 in 1879; 6.69 in 1885; 7.07 in 1890; 8 in 1894; 6 in 1898; 4.9 in 1904; 7 in 1933; 6.5 in 1934. 1839 is by silver, and 1883 (8), 1896 (7.4) and 1897 (6.35) lie between sources that differ (all D). Each is one region's, and the rate moved with the season, so the
   other years have no value. 1903 is left out: the sources differ by 3 strings.
-- **Bukharan tenga** (`X-UZB`, 1785–1920): 20 kopeks in 1834 (D), 19½ in 1841, 20 in 1869–89 (C) and 1890–92 (D), 16 in 1894, 14½ in 1895, 15 in 1896–98 (D) and 1899–1900 (C); 15 in 1901–13, fixed at
-  Russia's demand (B), and to 1916 (C), by Becker's statement that Russia's buying and selling kept it there.
+- **Bukharan tenga** (`X-UZB`, 1785–1920): 20 kopeks in 1834 (D), 19½ in 1841, 20 in 1869–89 (C) and 1890–92 (D), 16 in 1894, 14½ in 1895, 16 in 1896 (C), 15½ in 1897–98 (D), 15 in 1899–1900 (C); 15 in 1901–13, fixed at Russia's demand (B), and to 1916 (C), by Becker's statement that Russia's buying and selling kept it there. In 1917–18 (C) 100 paper roubles were 667 tenga, by Mirza Salimbek (pp. 225–226): the tenga of account stayed at 15 kopeks and fell with the rouble, while the silver coin passed for ten of them.
 - **Khivan tenga** (`X-UZV`, 1819–1920): 2.57 g of silver in 1819, 6d. in 1840, 7d. in 1858, 75 centimes in 1863, 20 kopeks in 1873–75 (C) and 1903–13 (B), 5 tenga to the rouble on the khanate's notes of
   1918–19 (C), and the same in 1914–17 (D, no dated rate).
 - **Kokandi tenga** (`X-UZQ`, 1862–1876): 20 kopeks, C to 1868, and B from 1869, when Russia's Ministry of Finance fixed it. Its silver was worth 16¾.
@@ -2576,7 +2575,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-124-vietn
   that for 1923–29; then Saigon's, p. 266, joined at 1925, and the League's table 95 from 1931. Read from the page images. Its base is “1914” on p. 267 and 1910–14 on p. 197; taken as printed. Katta-Kurgan 1862–71
   (`schuyler-1876`, p. 285; D): the geometric mean of five foods (derived), for Bukhara's tenga. Each is a run of its own (`CPI_BREAKS`).
 - **The quan has no price index.** Indochina's is in piastres, against which the quan moved, so it has no `economy`: convert it to piastres first, then follow prices.
-- **Limits:** no local prices for Khiva or Kokand, nor for the quan before 1910. Nothing for Bukhara after 1916. The press rates of 1890, 1896, 1897, 1933 and 1934 are from a typed copy.
+- **Limits:** no local prices for Khiva or Kokand, nor for the quan before 1910. Nothing for Bukhara after 1918. The press rates of 1890, 1896, 1897, 1933 and 1934 are from a typed copy.
 - **Licences:** books of 1913 or earlier, cited for facts; Becker (1968) and the press transcriptions are in copyright or unstated, cited for facts with short quotes.
 
 ### The Neapolitan ducat's silver, 1734–1783 (2026-12-19, R-132)

@@ -1754,13 +1754,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-FRR', 1863) / of('X-UZV', 1863), 0.75, 1e-4); // francs
 		near(kopeks('X-UZV', 1918), 20, 1e-4);
 		near(kopeks('X-UZB', 1916), 15, 1e-4);
+		near(kopeks('X-UZB', 1896), 16, 1e-4);
+		near(of('X-UZB', 1918) / of('X-RUE', 1918), 6.67, 1e-3); // Salimbek: 100 rubles, 667 tenga
+		expect(usd('X-UZB', 1918)).toMatchObject({ tier: 'C' });
 		for (const [id, y] of [
 			['X-UZB', 1834],
 			['X-UZB', 1897],
 			['X-UZV', 1915]
 		] as const)
 			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier: 'D' });
-		none('X-UZB', 1918);
+		none('X-UZB', 1919);
 		none('X-UZV', 1890);
 	});
 

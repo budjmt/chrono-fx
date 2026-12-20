@@ -243,9 +243,35 @@ Central Asia none, so these currencies would convert but have no purchasing powe
 **Found and not used**
 
 - **A Bukharan chronicle's prices, 1901–22,** quoted without a source in a [collectors' forum](https://coins.su/forum/topic/160621-buhara-seid-alim-han-10-i-20-tanga/). It has 400 roubles as 2,666 tenga in 1919–20, so still 15
-  kopeks; a silver tenga at 80 roubles late in 1920; and a man of wheat at 64¼ tenga, then 3,500 in 1916–17 and 20,000 in 1919–20. Its edition must be found first. It may be Mirza Salimbek's (a guess).
+  kopeks; a silver tenga at 80 roubles late in 1920; and a man of wheat at 64¼ tenga, then 3,500 in 1916–17 and 20,000 in 1919–20. Its edition must be found first. It isn't Mirza Salimbek's: see the fourth pass.
 - **Helmersen, "Khiva in its present state" (1830s):** 8 tenga to the silver rouble, 28 to the tilla, 3 to 4 tenga for a pud of wheat. The year isn't given. 12½ kopeks, against 14.3 in 1819.
 - **Vámbéry's five tenghe as three shillings** is a tax in Chinese Tartary, not Kokand.
 - **Taga (2023)** has Huế rice at 900–960 cash a phương in 1826: one famine price.
 - **Bassino and van der Eng (2021)** describe a Saigon index from 1880 but don't print it. The GPIH file states no licence and was not used.
-- **Still missing:** dated rates for Khiva in 1876–1902, Kokand before 1866, Bukhara in 1835–40, 1842–68, 1893 and after 1916, and the quan in most years.
+- **Still missing:** dated rates for Khiva in 1876–1902, Kokand before 1866, Bukhara in 1835–40, 1842–68, 1893 and after 1918, and the quan in most years.
+
+## Fourth pass: Bukhara in 1896 and 1917–18 (2026-12-19)
+
+| What | Evidence | Read as | Used |
+| --- | --- | --- | --- |
+| 1896 | Khakimova (1984), p. 222, n. 14, from the state archive (ЦГА УзССР, ф. И-3, оп. 1, д. 140): "В 1896 г. танга стоила 16 коп." ([PDF](https://www.orientalstudies.ru/rus/images/pdf/journals/PPV_1976-1977_1984_12_khakimova.pdf)) | image | C, in place of 15 (D) |
+| 1897–98 | Between 16 in 1896 and 15 in 1899 | — | D, 15½ |
+| 1917–18 | Mirza Salimbek, _Тарих-и Салими_ (Russian translation, Tashkent 2009), p. 225: a tilla is taken "за сто русских рублей, то есть за шестьсот шестдесят семь тенег"; p. 226: 100 "Russian tenga" are 15 roubles ([archive.org](https://archive.org/details/2009_20261107)) | image | C |
+
+**Two tengas by 1917.** Prices were counted in "Russian" or paper tenga, at 15 paper kopeks. The silver coin passed at the money-changers for ten of them (p. 225), so for 1½ paper roubles. The app's
+figure is the tenga of account. The passage isn't dated: it follows the copper coins of 1335 AH (1916–17) and "three years of war", and gives the famine prices he elsewhere dates to 1336 AH (1917–18).
+
+**Salimbek's prices, not used as an index.** They are in tenga a man (8 pud in Bukhara), for different places and months, with years between them:
+
+| When | Wheat or grain, a man | Page |
+| --- | --- | --- |
+| 1288 AH (1871), a famine | 100 | 102 |
+| 1311 AH (1893–94) | 11½ (200 man for 2,300; derived) | 102 |
+| "Three or four years ago" (about 1914) | 40 to 50, in the provinces | 226 |
+| Wartime, before 1335 AH | 200 | 222 |
+| 1335–36 AH (1917–18) | 10,000 to 12,000 | 102, 222, 226 |
+
+Filling the years between would invent the path of a rise of 200 times.
+
+**Not used:** the forum's chronicle is another work, as its prices and dates differ from Salimbek's, and it goes on to 1922, where he stops in January 1920. Its 2,666 tenga for 400 roubles in 1919–20 is
+the same 15 kopeks. Khakimova also has the Kokandi tenga at 13 kopeks (n. 25), undated.

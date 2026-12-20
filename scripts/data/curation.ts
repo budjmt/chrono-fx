@@ -1826,10 +1826,23 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZB',
 		to: 'X-RUE',
-		ratio: 100 / 15,
-		years: [1896, 1898],
+		ratio: 100 / 16,
+		years: [1896, 1896],
+		tier: 'C',
+		note: 'Derived from 16 kopeks, from a file of the Russian administration in Uzbekistan’s state archive.',
+		cite: read(
+			'Хакимова, К. З. (1984). Фонд «Канцелярии кушбеги эмира Бухарского», Письменные памятники Востока 1976–1977, p. 222',
+			'https://www.orientalstudies.ru/rus/images/pdf/journals/PPV_1976-1977_1984_12_khakimova.pdf',
+			'В 1896 г. танга стоила 16 коп.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15.5,
+		years: [1897, 1898],
 		tier: 'D',
-		note: 'Derived from 15 kopeks, between the 14½ of 1895 and the 15 to 15.4 of 1899. No rate was found for these years. A later account has the market anywhere from 14½ to 20 kopeks between 1893 and 1900.',
+		note: 'Derived from 15½ kopeks, between the 16 of 1896 and the 15 to 15.4 of 1899. No rate was found for these years. A later account has the market anywhere from 14½ to 20 kopeks between 1893 and 1900.',
 		cite: logofet1911(
 			70,
 			'съ 1893 и по 1900 годъ колебаніе теньги на Бухарскомъ рынкѣ достигало отъ 14½ до 20 коп.'
@@ -1871,10 +1884,23 @@ export const FX_PEGS: Peg[] = [
 		ratio: 100 / 15,
 		years: [1914, 1916],
 		tier: 'C',
-		note: 'Derived from 15 kopeks, at which Russia bought and sold the tenga from 1901. No rate dated in these years was found, and the ruble was falling, so the silver coin may have passed for more.',
+		note: 'Derived from 15 kopeks, at which Russia bought and sold the tenga from 1901. The tenga of account was still worth that in 1917, but the silver coin had come to pass for more.',
 		cite: becker1968(
 			161,
 			'After 1901 the tanga was stable as a result of Russia’s buying and selling of Bukharan currency at the fixed price'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 15,
+		years: [1917, 1918],
+		tier: 'C',
+		note: 'Derived from 100 paper rubles as 667 tenga, by a Bukharan official writing after three years of war. This is the tenga prices were counted in: the silver coin passed for ten of them.',
+		cite: read(
+			'Мирза Салимбек, Тарих-и Салими, transl. Н. К. Норкулов (Tashkent, 2009), p. 225',
+			'https://archive.org/details/2009_20261107',
+			'за сто русских рублей, то есть за шестьсот шестдесят семь тенег'
 		)
 	},
 	{

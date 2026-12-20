@@ -124,3 +124,4 @@ None needed. If the quan is added, the _Bulletin économique de l'Indochine_ (18
 
 - **Local prices for the quan's own years.** No yearly rice prices in quan were found. The index is for the piastre.
 - **The Bukharan chronicle's rates and prices for 1917–20,** until the edition it comes from is found.
+- **Mirza Salimbek's prices,** for the reason in the report's fourth pass. His rate for 1917–18 is used.
