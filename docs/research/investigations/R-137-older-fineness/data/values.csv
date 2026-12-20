@@ -1,0 +1,10 @@
+code,currency,from,to,metal,grams,low,high,tier,formula,source
+X-XGA,Aegina stater,-579,-430,XAG,12.07,12.07,12.32,C,194 gr x 0.06479891 x 0.960 (high 0.98),Head p. 396; Hill p. 13; Bransbourg p. 27 (PDF)
+X-XGK,Corinthian stater,-499,-242,XAG,7.99,7.88,8.10,C,130 gr x 0.06479891 x 0.9485 (0.936 to 0.961),Head pp. 399-403; Hill p. 13
+X-XTY,Tyrian shekel,-125,65,XAG,13.39,13.04,13.74,C,14.17 x 0.945 (0.92 to 0.97),Ajdler p. 8 (PDF); Wikipedia
+X-XAK,Almohad dinar,1147,1269,XAU,2.277,,,C,2.30 x 0.99,Locatelli pp. 33 and 42
+X-XCB,Crusader (Saracen) bezant,1190,1270,XAU,2.332,,,C,3.44 x 0.678,Locatelli pp. 34 and 43
+X-XVT,Visigothic tremissis,584,611,XAU,1.137,,,C,1.516 x 0.75,Tomasini (1964)
+X-XVT,Visigothic tremissis,612,641,XAU,0.758,,,D,1.516 x 0.50,Tomasini; Kurt p. 188
+X-XVT,Visigothic tremissis,642,679,XAU,1.137,,,D,1.516 x 0.75,Tomasini; Kurt p. 188
+X-XVT,Visigothic tremissis,687,711,XAU,0.455,,,D,1.516 x 0.30,Tomasini; Kurt p. 189
