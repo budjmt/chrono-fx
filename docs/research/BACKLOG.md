@@ -4277,6 +4277,11 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 - **Found, 2026-12-20:** the Dominican paper peso (`X-DOT`) has notes of 1867 and 1866 from the central bank's museum. Its
   [repository](https://repositoriocultural.bancentral.gov.do/) holds the book they come from, which also pictures
   Dominican notes and coins of 1844–1899 (pp. 15–47). On 2026-12-20 only `X-SOM` and `X-HTB` had no coin or note.
+- **Searched without result, 2026-12-20:** the user found that Pagani's _Monete italiane_ can't be borrowed from the
+  Internet Archive, and that dLOC's results for "gourdes 1871" are newspaper scans without pictures of notes. The Banca
+  d'Italia's museum page on its overseas issues ends with the lira of Italian East Africa (1938–1941) and has no
+  pictures; Strangio's chapter on the Cassa per la Circolazione Monetaria della Somalia (2021, Sapienza's repository)
+  has a diagram only. The Smithsonian's open-access records have nothing for either currency.
 - **Still open:** `X-SOM`, `X-HTB`, the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
