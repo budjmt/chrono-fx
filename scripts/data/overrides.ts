@@ -12618,6 +12618,40 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-TXD': {
+		symbol: '$',
+		cite: read(
+			'The Treasurer of the Republic of Texas, a draft signed by the Auditor (Houston, 27 May 1837), front',
+			'https://commons.wikimedia.org/wiki/File:Republic_of_Texas_$20.00_(twenty_dollars)_audited_draft_(8518746941).jpg',
+			'$ 20,00'
+		)
+	},
+	'X-CAL': {
+		symbol: 'liv.',
+		cite: read(
+			'Edits, Ordonnances Royaux, Déclarations et Arrêts du Conseil d’Etat du Roi, concernant le Bas-Canada, vol. 1 (Quebec, 1803), a gift of the King; image 24',
+			'https://archive.org/details/McGillLibrary-rbsc_lc_concernant-le-bas-canada_lande00250-v1-16538/page/n24',
+			'la somme de 3000 liv. par an, à prendre sur son Domaine de la Nouvelle France'
+		)
+	},
+	'X-RUS': {
+		symbol: 'руб.',
+		cite: read(
+			'Труды 1-го съезда бухгалтеров Сибирских кооперативных союзов (Novonikolaevsk, 1919), members’ shares; image 87',
+			'https://archive.org/details/trudy1gosezdabuhgalterovsibirskihkoope97/page/n87',
+			'около 14 руб.'
+		)
+	},
+	'X-IRT': {
+		symbol: 'تومان',
+		cite: read(
+			'Laws passed by the National Consultative Assembly of Iran in its first four terms, 1906–1923, a penalty; image 396',
+			'https://archive.org/details/ldpd_in00033985292_002/page/n396',
+			'از ده تومان الی هزار تومان'
+		),
+		note: 'The word itself: no shorter sign was found.'
+	},
+	// R-057
 	'X-ITH': {
 		symbol: 'L.',
 		cite: read(

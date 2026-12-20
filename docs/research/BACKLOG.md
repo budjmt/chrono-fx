@@ -3360,6 +3360,22 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-ITD: nothing found but the word "lire", in a Turin arithmetic of 1814 (`TO0E041810_TO0324_PNI-2788_000000`).
   - X-CAL, X-GRP, X-LVU, X-OTK, X-DEL: one full-text search each, nothing usable.
 
+  A seventeenth pass, 2026-12-20, beyond the Internet Archive's search (4 signs, each read on the image): X-TXD `$`, from a
+  treasury draft of 1837 on Wikimedia Commons; X-CAL `liv.`; X-RUS `руб.`; and X-IRT, the word `تومان`. Notes:
+  - X-IRT: the book is under a wrong title on the Internet Archive (an Arabic collection of laws printed in Beirut). Its own title
+    page says laws of Iran's National Consultative Assembly, 1324 to 1341 AH.
+  - X-IRT: _Kashf al-hiyal_ (`kashful-heel-part-3`), dated 1930 there, is a website's retyping.
+  - X-ITV: five more issues of the Venetian gazette, 1852 to 1857, and the _Foglio di Verona_ of 1849 agree: "austr. L." or
+    "austr. Lire" most often, "A. L." less.
+  - X-DEL: Schröder's topography of Holstein and Lübeck (1841, `bub_gb_vdwwAAAAYAAJ`) prints a joined sign before "ß"
+    (image 188), but it may be the thaler's. No amount in Lübeck's own money was found.
+  - X-DOR: the peso note of 1849 and Santo Domingo's 25 pesos of 1864, both on Commons, have words only.
+  - X-LVU: the National Library of Latvia has _Valdības Vēstnesis_ as PDFs (`dom.lndb.lv/data/obj/file/1372854.pdf` and
+    others of 1920), but they didn't finish downloading.
+  - Closed to this project's automated reading (robots.txt or a refusal, 2026-12-20): the Portal to Texas History, BAnQ, the
+    Korean History Database, the Hemeroteca Digital of Spain, Cologne's library, Delpher, Europeana, HathiTrust and
+    Chronicling America. Open: the Munich library's search inside a given book (`api.digitale-sammlungen.de`).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
