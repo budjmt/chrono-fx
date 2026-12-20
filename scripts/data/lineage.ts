@@ -5023,10 +5023,10 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Phoenix (currency)', '2026-12-15'),
 		note: '“The phoenix replaced the Ottoman kuruş (called grosi γρόσι, plural γρόσια grosia by the Greeks) at a rate of 6 phoenixes = 1 kuruş”, so a sixth of a kuruş to the phoenix (derived). Few were minted, and most trade went on in foreign coin.'
 	}),
-	link('GBP', 'X-NFD', '1865', 50 / 240, 'B', {
-		...WIKI('Newfoundland pound', '2026-12-15'),
+	link('X-PEL', 'PES', '1931', 0.1, 'C', {
+		...WIKI('Peruvian libra', '2026-12-20'),
 		informational: true,
-		note: '“The Newfoundland pound was equal to sterling”, and “In 1865, the dollar was introduced at a rate of 1 dollar = 4s.2d., or 1 dollar = 50d”, so 50 pence sterling to the dollar (derived). The Newfoundland pound itself is not in the catalogue.'
+		note: 'The libra was “fixed in value to 10 soles de plata”, and went out of use when Peru left the gold standard. The sol had gone on beside it.'
 	}),
 	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
 		...WIKI('Paraguayan peso', '2026-12-15'),

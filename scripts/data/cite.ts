@@ -6676,6 +6676,13 @@ export const commercialRelations = (
 		),
 		quote
 	);
+/** Newfoundland's act on “sterling” and “currency”, 1862. Read in the University of New Brunswick's copy (R-136). */
+export const newfoundlandAct1862 = (quote: string | string[]): Citation =>
+	read(
+		'Newfoundland (1862). An Act to declare the Intention or Meaning of the Words “British Sterling,” and “Sterling”, 25 Vict. c. 10',
+		'https://bnald.lib.unb.ca/sites/default/files/NL_1862_cap%2010_edited.pdf',
+		quote
+	);
 /** The Statesman's Year-Book, 1899, on Santo Domingo. Read on the page image (R-136). */
 export const statesman1899 = (quote: string | string[]): Citation =>
 	read(

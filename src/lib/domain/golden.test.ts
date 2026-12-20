@@ -331,6 +331,16 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('the pesos of Venezuela, the pound of Newfoundland and the libra of Peru (R-136)', () => {
+		near(amount(run(1, 'USD', 1840, 'X-VEP', 1840)), 1.25, 1e-4);
+		near(amount(run(1, 'USD', 1856, 'X-VEP', 1856)), 1.34375, 1e-4);
+		near(amount(run(1, 'GBP', 1867, 'X-VEP', 1867)), 6.5, 1e-4);
+		// £100 sterling was £120 currency (25 Vict. c. 10), not £100.
+		near(amount(run(100, 'GBP', 1860, 'X-NFP', 1860)), 120, 1e-4);
+		near(amount(run(1, 'X-PEL', 1910, 'PES', 1910)), 10, 1e-4);
+		near(amount(run(1, 'GBP', 1910, 'X-PEL', 1910)), 1, 1e-4);
+	});
+
 	it('the Dominican paper of 1865–70 and silver peso of 1877–1905 (R-136)', () => {
 		for (const [y, rate, tier] of [
 			[1867, 1_250_000 / 175_000, 'C'],

@@ -11,6 +11,7 @@
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
+	commercialRelations1856,
 	garciaModerna,
 	book,
 	daiIchi1909,
@@ -1263,6 +1264,88 @@ export const OLDER: OlderCurrency[] = [
 		units: {
 			units: [u(100, 'centavo', 'centavos')],
 			quote: 'The Dominican Republic decimalized in 1877, subdividing the peso into 100 centavos.'
+		}
+	},
+	{
+		id: 'X-NFP',
+		name: 'Newfoundland pound',
+		aliases: ['Newfoundland', 'Newfoundland currency', 'Canada'],
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1825, 1864],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki('Newfoundland pound', 'The pound was the currency of Newfoundland until 1865.'),
+		units: {
+			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
+			quote: 'It was subdivided into 20 shillings, each of 12 pence.'
+		},
+		successors: [
+			{
+				to: 'X-NFD',
+				date: '1865',
+				ratio: 0.25,
+				article: 'Newfoundland pound',
+				tier: 'B',
+				official: {
+					cites: [
+						book(
+							'chalmers-1893',
+							172,
+							'The old 5 s. rating of the dollar was retained as the basis of the main Colonial Act'
+						)
+					]
+				},
+				note: 'Derived: the act of 1863 kept “the old 5 s. rating of the dollar”, so a quarter of a pound to the dollar.'
+			}
+		]
+	},
+	{
+		// The peso of account, in worn silver (macuquina). The peso fuerte, the full silver dollar, was 1.25 to 1.34 of it.
+		id: 'X-VEP',
+		name: 'Venezuelan peso',
+		aliases: ['peso sencillo', 'peso macuquino', 'macuquina', 'Venezuela'],
+		issuers: ['VE'],
+		region: 'americas',
+		years: [1830, 1871],
+		economy: 'VE',
+		article: wiki('Venezuelan peso', 'was a currency of Venezuela until 1874'),
+		cite: wiki(
+			'Currency of Venezuela',
+			'After this, peso or peso sencillo (current peso) indicated payment in macuquina; peso fuerte indicated payment in standard silver pesos.'
+		),
+		units: {
+			units: [u(8, 'real', 'reales'), u(100, 'centavo', 'centavos')],
+			quote: 'Peso (Peso sencillo) = 8 Reales = 100 Centavos',
+			cite: wiki('Currency of Venezuela', 'Peso (Peso sencillo) = 8 Reales = 100 Centavos')
+		},
+		successors: [
+			{
+				to: 'X-VEV',
+				date: '1872-01-01',
+				ratio: 1.25,
+				article: 'Venezuelan venezolano',
+				tier: 'C',
+				official: {
+					cites: [commercialRelations1856(3, 441, 'the French 5 franc piece is worth $1 25')]
+				},
+				note: 'Derived: the law of 1848 put the French 5-franc piece at 1.25 pesos, and the venezolano was worth 5 francs. Wikipedia’s “at par” is for the peso fuerte, the full silver coin.'
+			}
+		]
+	},
+	{
+		// Beside the sol, at 10 soles. The sol is PES.
+		id: 'X-PEL',
+		name: 'Peruvian libra',
+		aliases: ['libra peruana de oro', 'Peruvian gold pound', 'Lp', 'Peru'],
+		issuers: ['PE'],
+		region: 'americas',
+		years: [1898, 1931],
+		economy: 'PE',
+		cite: wiki('Peruvian libra', 'was a unit of currency issued in Peru between 1898 and 1931'),
+		units: {
+			units: [u(10, 'sol', 'soles')],
+			quote: 'It was fixed in value to 10 soles de plata'
 		}
 	},
 	{

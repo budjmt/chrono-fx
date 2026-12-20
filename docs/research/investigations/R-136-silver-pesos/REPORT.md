@@ -234,3 +234,26 @@ It is tied to the Mexican silver peso, because the US dollar was paper too in th
 The National Bank's notes fell further than the silver: in 1901 $5,000 in gold bought $36,113 of them, 7.2 to one (_Commercial Relations_ 1901, read in OCR only).
 
 Not added: the paper of the Cibao's war government, 1863–65, taken at 5,000 to the silver peso in September 1865 (García, vol. 4; OCR only); Spain's notes of 1862; the Dominican franco of 1891, which never replaced the peso. Schaaf says the government's first rate in 1859 was 2,000 to the dollar, then 500, which agrees with García. The text of the law of 1905 was not found.
+
+## 8. Venezuela, Newfoundland and Peru's libra (2026-12-20)
+
+Three more currencies from R-129's list, all added.
+
+**`X-VEP`, Venezuela's peso, 1830–1871.** The unit of account was the peso of 8 reales in worn silver (macuquina), not the peso fuerte.
+
+| Years     | Value                           | Source                                                                                                                                                                                                  | Tier |
+| --------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1830–1831 | 1.25 to the US dollar, carried  | the table of December 1830 was not found                                                                                                                                                                | D    |
+| 1832–1847 | 1.25 (derived)                  | peso fuerte at 10 reales of macuquina, the peso 8; Wikipedia, "Currency of Venezuela"                                                                                                                   | C    |
+| 1848–1861 | 1.34⅜                           | law of 1848; [_Commercial Relations_ 1856](https://archive.org/details/commercialrelations03statrich), vol. 2, p. 390, vol. 3, pp. 437 and 441                                                          | B    |
+| 1862–1871 | 6.50 to the pound               | the same law (vol. 3, p. 441). 6.60 for 90-day bills in 1867, and the peso still at 74.42 cents in silver ([1866–67](https://archive.org/details/commercialrelati1866unit), p. 762); the same to 1872 (OCR) | B    |
+
+The volumes date the law both March and 30 May 1848. The venezolano (5 francs) was 1.25 pesos by the law's rate for the 5-franc piece (derived).
+
+**`X-NFP`, Newfoundland's pound, 1825–1864.** 1.2 to the pound sterling: Chalmers (1893), pp. 170–171 (C to 1844, B to 1855), then the act of 1856, as the colony's [act of 1862](https://bnald.lib.unb.ca/sites/default/files/NL_1862_cap%2010_edited.pdf) states it (A). Local accounts also used 115.38, from the dollar's official overrating. **A correction:** the app's link from sterling to the Newfoundland dollar repeated Wikipedia's "equal to sterling". It is replaced by a link from this pound, at 4 dollars.
+
+**`X-PEL`, Peru's gold libra, 1898–1931.** The sovereign's equal, and 10 soles from 1901 (Wikipedia; the app's own sol has the same peg). It has no value where the sol has none (1915–18).
+
+**Not added: Peru's inca, 1880–1882.** No source for its value was read. The places to look are _Legislación monetaria del Perú_ (1913; [archive.org](https://archive.org/details/legislacinmoneta00unse), lending only) and the central bank's _Historia de la moneda en el Perú_ (its site refuses automated reading).
+
+**Found on the way:** the app has no exchange rate for the Peruvian sol in 1875–1900.

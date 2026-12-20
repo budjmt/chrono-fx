@@ -412,6 +412,8 @@ const periods = new Map<string, Period[]>();
 	// cash, beside the piastre; the other colonies of British North America, Texas, and New South Wales.
 	const local = new Set([
 		'X-NFD',
+		'X-NFP',
+		'X-PEL', // Peru's gold pound, beside the sol
 		'X-PTI',
 		'X-INO',
 		'X-TZS',

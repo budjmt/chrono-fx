@@ -3942,6 +3942,21 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 8 reales of the Central American Republic, Guatemala, 1824'
 	},
+	'X-NFP': {
+		file: 'Union Bank of Newfoundland 1 Pound.png',
+		shape: 'note',
+		alt: '1 pound note of the Union Bank of Newfoundland, payable in “one pound currency in specie”'
+	},
+	'X-VEP': {
+		file: '1 de Centavo de Peso Fuerte 1843.jpg',
+		shape: 'coin',
+		alt: 'Copper centavo of Venezuela, 1843'
+	},
+	'X-PEL': {
+		file: 'Una libra oro 1918.jpg',
+		shape: 'coin',
+		alt: 'Gold libra of Peru, 1918'
+	},
 	'X-DOS': {
 		file: '1 peso Dominican - 1897.png',
 		shape: 'coin',
@@ -5253,6 +5268,32 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// R-129
+	'X-NFP': [
+		{
+			file: 'Commerical Bank of Newfoundland 1 Pound.png',
+			shape: 'note',
+			alt: '1 pound note of the Commercial Bank of Newfoundland'
+		}
+	],
+	'X-VEP': [
+		{
+			file: '5 Reales de Peso Fuerte (Bamba) 1858.jpg',
+			shape: 'coin',
+			alt: 'Silver 5 reales of Venezuela, 1858, half a peso fuerte'
+		},
+		{
+			file: '1 Real de Peso Fuerte 1858.jpg',
+			shape: 'coin',
+			alt: 'Silver real of Venezuela, 1858, a tenth of a peso fuerte'
+		}
+	],
+	'X-PEL': [
+		{
+			file: 'Reverso libra oro 1918.jpg',
+			shape: 'coin',
+			alt: 'Back of the gold libra of Peru, 1918'
+		}
+	],
 	'X-DOS': [
 		{
 			file: '2 y medio centavos.jpg',

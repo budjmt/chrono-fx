@@ -23,6 +23,7 @@ import {
 	butlin1953,
 	dargent2021,
 	commercialRelations,
+	commercialRelations1856,
 	garciaCompendio,
 	garciaModerna,
 	schoenrich1918,
@@ -5875,6 +5876,48 @@ export const HISTORIES: History[] = [
 				eckfeldt1852(
 					2,
 					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NFP',
+		excerpts: [
+			en(
+				CHALMERS(
+					170,
+					'So far as can be gathered now, the early metallic standard of Newfoundland, as of other British Colonies on the mainland of America, was the Spanish dollar, rated at 5 s. currency, and forming almost the entire metallic currency.'
+				)
+			),
+			en(CHALMERS(172, 'By 1860 the Spanish dollar had ceased to circulate'))
+		]
+	},
+	{
+		id: 'X-VEP',
+		excerpts: [
+			en(
+				commercialRelations1856(
+					3,
+					441,
+					'Venezuela has no coin of her own except copper. She has, by a law of March, 1848, permitted gold and silver coin of most nations to be introduced, and fixed their value'
+				)
+			),
+			en(
+				commercialRelations(
+					'1866–67',
+					762,
+					'The dollar currency of Venezuela is equal to 74 42-100 cents, estimated in American or Spanish silver dollars.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PEL',
+		excerpts: [
+			en(
+				wiki(
+					'Peruvian libra',
+					'Between 1914 and 1918, Cheques Circulares were issued redeemable by six banks for Lp. 1⁄2, Lp. 1, Lp. 5 and Lp. 10. The Reserve Bank of Peru took over the production of paper money in 1922, introducing notes for the same denominations as the earlier cheques.'
 				)
 			)
 		]

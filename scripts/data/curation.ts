@@ -38,6 +38,7 @@ import {
 	commercialRelations,
 	garciaCompendio,
 	garciaModerna,
+	newfoundlandAct1862,
 	schoenrich1918,
 	statesman1899,
 	little2017,
@@ -4291,6 +4292,106 @@ export const FX_PEGS: Peg[] = [
 		cite: schoenrich1918(
 			384,
 			'this is the rate legalized by the law of June 19, 1905, which made the American gold dollar the standard of the Dominican Republic'
+		)
+	},
+	// R-136: Newfoundland's pound currency, the Spanish dollar at 5s. Wikipedia calls it equal to sterling; Chalmers and the
+	// colony's own act of 1862 do not.
+	{
+		id: 'X-NFP',
+		to: 'GBP',
+		ratio: 1.2,
+		years: [1825, 1844],
+		tier: 'C',
+		note: 'Chalmers’s “real par”, 120 pounds currency for 100 sterling. The nominal par was 115 pounds 7s 8d, because the dollar was officially overrated.',
+		cite: book('chalmers-1893', 170, 'making the real par roughly 120')
+	},
+	{
+		id: 'X-NFP',
+		to: 'GBP',
+		ratio: 1.2,
+		years: [1845, 1855],
+		tier: 'B',
+		note: 'The sovereign at 24 shillings currency, in use from 1845 although the act that set it was disallowed.',
+		cite: book('chalmers-1893', 171, 'the sovereign being regarded as equalling 24 s. currency')
+	},
+	{
+		id: 'X-NFP',
+		to: 'GBP',
+		ratio: 1.2,
+		years: [1856, 1864],
+		tier: 'A',
+		note: 'The legal rate: the sovereign at 24 shillings by the act of May 1856, which is 120 pounds currency for 100 sterling, as the act of 1862 says.',
+		cite: newfoundlandAct1862(
+			'One Hundred and Twenty Pounds Currency for every One Hundred Pounds Sterling'
+		)
+	},
+	// R-136: Venezuela's peso of account. Tied to the pound from 1862, when the US dollar was paper.
+	{
+		id: 'X-VEP',
+		to: 'USD',
+		ratio: 1.25,
+		years: [1830, 1831],
+		tier: 'D',
+		note: 'The rate of December 1832, carried back: the government had fixed the values of foreign coins in December 1830, but that table was not found.',
+		cite: wiki(
+			'Currency of Venezuela',
+			'The government published a table December 30, 1830 fixing the value of foreign coin in terms of local macuquina.'
+		)
+	},
+	{
+		id: 'X-VEP',
+		to: 'USD',
+		ratio: 1.25,
+		years: [1832, 1847],
+		tier: 'C',
+		note: 'Derived: the government took the silver peso fuerte at 10 reales of worn silver (macuquina), and the peso was 8 reales. From 1834 the US dollar was legal tender as a peso fuerte.',
+		cite: wiki(
+			'Currency of Venezuela',
+			'ordered customs houses and finance offices to receive and pay out the silver peso fuerte as equivalent to 10 reales of silver macuquina'
+		)
+	},
+	{
+		id: 'X-VEP',
+		to: 'USD',
+		ratio: 1.34375,
+		years: [1848, 1861],
+		tier: 'B',
+		note: 'The law of 1848: the US dollar at 1.34⅜ pesos. The US consul in Maracaibo gave the same rate, with bills on the United States between 1.31 and 1.37.',
+		cite: commercialRelations1856(
+			2,
+			390,
+			'By a law of May 30, 1848, the dollar of the United States is made equal to $1 34⅜ Venezuelan currency.'
+		)
+	},
+	{
+		id: 'X-VEP',
+		to: 'GBP',
+		ratio: 6.5,
+		years: [1862, 1871],
+		tier: 'B',
+		note: 'The law of 1848: the sovereign at 6.50 pesos. The US consul at La Guaira quoted 6.60 for 90-day bills on London in 1867, and still put the peso at 74.42 cents in silver.',
+		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
+	},
+	// R-136: Peru's gold pound, beside the sol.
+	{
+		id: 'X-PEL',
+		to: 'GBP',
+		ratio: 1,
+		years: [1898, 1900],
+		tier: 'C',
+		note: 'The libra was struck to the standard of the British sovereign.',
+		cite: wiki('Peruvian libra', 'The gold pound was equal to the British sovereign.')
+	},
+	{
+		id: 'X-PEL',
+		to: 'PES',
+		ratio: 0.1,
+		years: [1901, 1930],
+		tier: 'B',
+		note: 'Ten soles to the libra, by the gold standard of 1901.',
+		cite: wiki(
+			'Peruvian libra',
+			'In 1901, Peru adopted a gold standard based on the pound worth 10 soles.'
 		)
 	},
 	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:
