@@ -3376,6 +3376,14 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     Korean History Database, the Hemeroteca Digital of Spain, Cologne's library, Delpher, Europeana, HathiTrust and
     Chronicling America. Open: the Munich library's search inside a given book (`api.digitale-sammlungen.de`).
 
+  An eighteenth pass, 2026-12-20: X-KRW `圓`, from the price list of the magazine _Sonyeon_ (Seoul, 1908), read on the image.
+  - X-ITV: the user decided on 2026-12-20 to keep `A. L.`, with the note on "austr. L.".
+  - X-LVU: the National Library of Latvia's PDFs time out, for the user too. An art catalogue (Riga, 1920,
+    `frick-31072003197540`) has no prices.
+  - X-KRJ: nothing found. The Seoul papers of 1905 on the Internet Archive (`kjnp-…`) are Japanese.
+  - X-PEB: _El Perú Ilustrado_ (Lima, 1887) prints its prices as bare figures ("3 50").
+  - X-ETM: Heruy's book on Japan (Addis Ababa, 1931, `haile-selassie-visit-to-japan`) has no amounts in ብር.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

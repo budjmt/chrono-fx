@@ -12650,6 +12650,15 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-KRW': {
+		symbol: '圓',
+		cite: read(
+			'少年 (Seoul: 新文館), vol. 1 no. 1, November 1908, inside cover, the price list; image 1',
+			'https://archive.org/details/sonyeon-1-1-1908.11.01/page/n1',
+			'一圓五十錢'
+		)
+	},
+	// R-057
 	'X-TXD': {
 		symbol: '$',
 		cite: read(

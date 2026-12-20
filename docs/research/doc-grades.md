@@ -149,7 +149,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-KNC    | St Christopher pound                      | D (4)  | A (9)  |                                               | its country in the text                                           |
 | X-KNN    | Nevis pound                               | D (4)  | A (9)  |                                               | 600+ characters of text                                           |
 | X-KRJ    | Korean yang                               | C (6)  | A (9)  |                                               | a symbol                                                          |
-| X-KRW    | Korean won (1905–1910)                    | B (7)  | A (9)  | History                                       | a symbol                                                          |
 | X-LAL    | Lao kip (1976–1979)                       | B (7)  | A (9)  | Pathet Lao Kip (1976)                         | a symbol                                                          |
 | X-LRK    | Royal Lao kip                             | C (5)  | A (9)  | Royal Kip (1953)                              | a symbol                                                          |
 | X-LVU    | Latvian ruble (1919–1922)                 | B (7)  | A (9)  |                                               | a symbol                                                          |
@@ -473,6 +472,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-JPM    | Japanese silver monme                     | B (7)  | A (10) |                                               |                                                                   |
 | X-JPR    | Japanese ryō                              | C (5)  | A (10) |                                               |                                                                   |
 | X-KER    | East African rupee                        | A (10) | A (10) |                                               |                                                                   |
+| X-KRW    | Korean won (1905–1910)                    | B (8)  | A (10) | History                                       |                                                                   |
 | X-KRY    | Korean yen                                | A (9)  | A (10) |                                               |                                                                   |
 | X-LCC    | St Lucia pound                            | D (4)  | A (10) |                                               |                                                                   |
 | X-LKR    | Ceylon rix-dollar                         | B (7)  | A (10) |                                               |                                                                   |
