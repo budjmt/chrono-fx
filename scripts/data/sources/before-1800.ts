@@ -124,6 +124,8 @@ const shawTable = (page: string, quote: string | string[]) =>
 
 /** 14 loth 4 grän of 16 loth, eight to the mark: exactly nine to the mark of fine silver. */
 const REICHSTHALER_1566 = ((MARK / 8) * (14 + 4 / 18)) / 16;
+/** 9 thalers 2 groschen to the mark of fine silver. */
+const REICHSTHALER_1622 = MARK / (9 + 2 / 24);
 export const REICHSTHALER_STANDARDS: Standard[] = [
 	{
 		years: [1566, 1621],
@@ -140,7 +142,7 @@ export const REICHSTHALER_STANDARDS: Standard[] = [
 	},
 	{
 		years: [1622, 1750],
-		grams: MARK / (9 + 2 / 24),
+		grams: REICHSTHALER_1622,
 		tier: 'C',
 		how: 'From 1622, 9 thalers 2 groschen to the mark of fine silver. At 24 groschen to the thaler (the app’s reading of “grs.”), 25.75 g (derived). The coin only: the thaler of account in small money was worth less.',
 		cites: [SHAW(386, 'Altered in 1622, so that 9 thalers 2 grs.')],
@@ -184,6 +186,20 @@ const quoted =
 		cites: [cite],
 		source: LSE
 	});
+/** The thaler at Hamburg in schillings, each year the mean of the months quoted (Shaw, p. 104). */
+const HAMBURG_THALER = SHAW(104, 'At Hamburg the thaler, which had gradually risen');
+const thalerAt = ([from, to, schillings, quotes]: [Year, Year, number, string]): Standard => {
+	const thaler = from < 1622 ? REICHSTHALER_1566 : REICHSTHALER_1622;
+	const grams = (thaler * 16) / schillings;
+	return {
+		years: [from, to],
+		grams,
+		tier: 'D',
+		how: `The thaler passed at Hamburg at ${quotes}. At the Reichsthaler’s ${thaler.toFixed(2)} g of fine silver, ${grams.toFixed(2)} g to the mark of 16 schillings (derived). Hamburg’s mark is taken for Lübeck’s: the two kept one standard.`,
+		cites: [HAMBURG_THALER],
+		source: SHAW_COINS
+	};
+};
 /** 34 marks to the mark of fine silver: the "Lübeck standard". */
 const LUBECK_34 = SHAW(385, [
 	'the State adopted in 1725 the so-called Lübeck standard (1 mark fine = 34 marks), as the Hamburger courant.',
@@ -192,7 +208,7 @@ const LUBECK_34 = SHAW(385, [
 
 /**
  * LSE's figures for 1543 and 1551 are left out: they follow a mark coin that the thaler's rate and
- * gold's both show above the mark's value. Nothing between 1562 and 1725, which are too far apart to join.
+ * gold's both show above the mark's value. 1609–1622 and 1667–1724 are Hamburg's, whose mark was the same.
  */
 export const LUBECK_MARK_STANDARDS: Standard[] = [
 	lubeckEarly(1226, 2, 2, 0),
@@ -235,11 +251,44 @@ export const LUBECK_MARK_STANDARDS: Standard[] = [
 		cites: [LSE_LUBECK],
 		source: LSE
 	},
+	...(
+		[
+			[1609, 1609, 36, '36 schillings in October 1609, after 33 earlier in the year'],
+			[1610, 1613, 37, '37 schillings in 1610–13'],
+			[1614, 1614, 37.5, '37½ schillings in December 1614'],
+			[1615, 1615, 38.75, '38¾ schillings in August 1615'],
+			[1616, 1616, 40.5, '40 and 41 schillings in 1616, 40½ on average'],
+			[1617, 1617, 41.25, '40½ to 42 schillings in 1617, 41¼ on average'],
+			[1618, 1618, 129.5 / 3, '42½ to 44 schillings in 1618, 43.17 on average'],
+			[1619, 1619, 47.25, '46½ and 48 schillings in 1619, 47¼ on average'],
+			[1620, 1620, 52, '52 schillings in August 1620'],
+			[1621, 1621, 161.5 / 3, '53 to 54½ schillings in 1621, 53.83 on average'],
+			[1622, 1622, 48, '48 schillings (3 marks) in May 1622']
+		] as [Year, Year, number, string][]
+	).map(thalerAt),
+	{
+		years: [1667, 1689],
+		grams: MARK / 31.5,
+		tier: 'D',
+		how: 'Hamburg joined the Zinna standard in 1667: 31 marks 8 schillings to the mark of fine silver, 7.42 g (derived). Hamburg’s mark is taken for Lübeck’s.',
+		cites: [SHAW(385, 'marks 8 schillingen, Hamburger courant')],
+		source: SHAW_COINS
+	},
+	{
+		years: [1690, 1724],
+		grams: MARK / 32.25,
+		low: MARK / 34.5,
+		high: MARK / 30,
+		tier: 'D',
+		how: 'Hamburg’s standard wandered between 30 marks and 34 marks 8 schillings to the mark of fine silver, 7.80 to 6.78 g. The middle, 32¼ marks, gives 7.25 g (derived). Hamburg’s mark is taken for Lübeck’s.',
+		cites: [SHAW(385, 'from 30 marks to 34 marks 8 schillingen per mark fine of silver')],
+		source: SHAW_COINS
+	},
 	{
 		years: [1725, 1875],
 		grams: MARK / 34,
 		tier: 'C',
-		how: 'Thirty-four marks courant to the mark of fine silver: 6.88 g (derived). By 1850 Prussian thalers at 2½ marks were the coin in use, about 35 marks to the mark of silver. Between 1562 and 1725 no standard is sourced.',
+		how: 'Thirty-four marks courant to the mark of fine silver: 6.88 g (derived). By 1850 Prussian thalers at 2½ marks were the coin in use, about 35 marks to the mark of silver.',
 		cites: [LUBECK_34],
 		source: SHAW_COINS
 	}
@@ -352,6 +401,11 @@ const ALMORAVID = doc('scirep-almoravid-2024', [
 	'mass of the coin is 4.078 ± 0.020 g',
 	'(90.4 ± 2.5% w/w, mean and standard deviation)'
 ]);
+const MORABITINO = book(
+	'locatelli-2025',
+	33,
+	'The Almoravid dinars, or morabitinos, were made of 22'
+);
 export const ALMORAVID_STANDARDS: Standard[] = [
 	{
 		years: [1058, 1147],
@@ -359,8 +413,8 @@ export const ALMORAVID_STANDARDS: Standard[] = [
 		low: 4.078 * 0.879,
 		high: 4.078 * 0.929,
 		tier: 'C',
-		how: 'The mean of 58 coins weighed, 4.078 g, at the mean of 57 analysed, 90.4% gold: 3.69 g (derived). The coins span part of the period; earlier analyses found 92 to 94%. One standard is assumed throughout.',
-		cites: [ALMORAVID],
+		how: 'The mean of 58 coins weighed, 4.078 g, at the mean of 57 analysed, 90.4% gold: 3.69 g (derived). The coins span part of the period; earlier analyses found 92 to 94%. Locatelli gives 22 carats and a theoretical 4.10 g, 3.76 g of gold, with surviving coins lighter. One standard is assumed throughout.',
+		cites: [ALMORAVID, MORABITINO],
 		source: 'scirep-almoravid-2024'
 	}
 ];

@@ -1000,7 +1000,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Shaw’s tables of mint standards: the Reichsthaler from the imperial edict of 1566 (B) and as altered in 1622 (C), the Dutch lion dollar’s from 1606 (B), and the Lübeck mark’s for 1226–1325 (D, its weight uncertain) and from 1725 (C). Grams are worked out from the Cologne mark of 233.856 g and the Dutch mark of 246.0839 g.'
+			'Shaw’s tables of mint standards: the Reichsthaler from the imperial edict of 1566 (B) and as altered in 1622 (C), the Dutch lion dollar’s from 1606 (B), and the Lübeck mark’s for 1226–1325 (D, its weight uncertain), for 1609–1724 by Hamburg’s thaler rate and standards (D) and from 1725 (C). Grams are worked out from the Cologne mark of 233.856 g and the Dutch mark of 246.0839 g.'
 	},
 	'lse-late-medieval': {
 		group: 'fx',

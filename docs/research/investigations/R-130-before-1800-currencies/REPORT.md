@@ -26,7 +26,7 @@ Downloads: `.cache/research/R-130/`, one folder per source (not committed). Book
 | ---- | ----------------------------- | -------------- | ------------------------------------------------------------------------------- | ------- | -------------------- |
 | 1    | Yuan paper money (chao)       | 1260–1368      | Official and market price in silver, two scholars, 7 dates                      | yes     | Add                  |
 | 2    | Reichsthaler                  | 1566–1750      | Imperial mint law; matches the early Maria Theresa thaler to 1%                 | yes     | Add                  |
-| 3    | Lübeck mark                   | 1226–1875      | 23 dated standards 1350–1515, two sources within 3%; gap 1563–1724              | yes     | Add                  |
+| 3    | Lübeck mark                   | 1226–1875      | 23 dated standards 1350–1515, two sources within 3%; 1609–1724 by Hamburg      | yes     | Add                  |
 | 4    | Lion dollar (leeuwendaalder)  | 1575–1713      | Dutch mint ordinances; two sources within 1%                                    | yes     | Add                  |
 | 5    | Prague groschen               | 1300–1547      | A chart from Żabiński (1981), supported by four coin weights; gap 1420–1470     | yes     | Add, at D            |
 | 6    | Prussian mark                 | 1374–1528      | 22 dated standards from one project; implied gold ratios plausible              | none    | Add if a picture is found |
@@ -126,6 +126,10 @@ Sixteen schillings of twelve pfennigs: "1 Mark lübisch = 16 Schilling = 48 Witt
 | 1226–1325 | 110.05 falling to 76.75 (5 dates)    | D    | shaw p. 384, marks-schillings-pfennigs to the mark of fine silver (derived) |
 | 1350–1515 | 64.56 falling to 17.66 (23 dates)    | C    | lse-l, quoted                                                               |
 | 1539–1562 | 13.41                                | D    | derived: 25.984 × 16 / 31, from lse-l's 0.5161 taler a mark                 |
+| 1609–1621 | 11.55 falling to 7.72 (10 dates)     | D    | derived: 25.984 × 16 / the thaler in schillings at Hamburg, shaw p. 104     |
+| 1622      | 8.58                                 | D    | derived: 25.746 × 16 / 48, shaw p. 104                                      |
+| 1667–1689 | 7.424                                | D    | derived: 233.856 / 31.5, Hamburg's Zinna standard, shaw p. 385              |
+| 1690–1724 | 7.25 (6.78–7.80)                     | D    | derived: 233.856 / 32.25, the middle of 30 to 34½ marks, shaw p. 385        |
 | 1725–1875 | 6.878                                | C    | derived: 233.856 / 34, shaw pp. 385, 387                                    |
 
 - Shaw, p. 385 (image-checked): "the State adopted in 1725 the so-called Lübeck standard (1 mark fine = 34 marks), as the Hamburger courant. This standard had existed in Holstein from 1693."
@@ -134,7 +138,9 @@ Sixteen schillings of twelve pfennigs: "1 Mark lübisch = 16 Schilling = 48 Witt
 
 **Checks:** Shaw's table against LSE's sheet: 1353/1350 −1.6%, 1403 0.0%, 1411 0.0%, 1461 +1.0%, 1506 +2.4%. They may share sources. In 1562 LSE has 2.2396 marks to the Rhenish gulden. With the coin
 of 1551 (17.60 g) gold would be 15.8 times silver, which is too high for the time; at 31 schillings to the thaler it is 12.0. So LSE's coins of 1543 and 1551 are left out.
-**Gaps:** 1563–1724. German Wikipedia says "unter 10 g" in the 17th century and "zwischen etwa 7,8 und 6,7 g" from its last third. Before 1433 Shaw's mark weight was not yet Cologne's, hence D.
+**Added later on 2026-12-19:** Shaw, p. 104 (image-checked): "At Hamburg the thaler, which had gradually risen from an equivalence of 24 schillingen to 33 schillingen in 1609, had a correspondingly excited course", with a table from October 1609
+(36) to May 1622 (48). Years with several months take their mean. Hamburg's mark stands in for Lübeck's: Shaw gives them one standard (p. 384), and the _Cambist_ calls the two moneys the same.
+**Gaps:** 1563–1608 and 1623–1666 have no dated figure and are joined across. As a check, German Wikipedia says "unter 10 g" in the 17th century and "zwischen etwa 7,8 und 6,7 g" from its last third. Before 1433 Shaw's mark weight was not yet Cologne's, hence D.
 **Other uses:** Shaw's text puts 1255 at 38 schillings 10 pfennigs, his table at 2-9-5. The table is used. The end in 1875 follows the app's `X-DEH`; I have no quote for Lübeck's own last day.
 **Picture:** _48 Schilling of Lübeck 1752.jpg_, CC0, own work. Looked at: both sides, dated 1752; three marks.
 **Symbol:** none proposed. The sign ₻ is given for Denmark and Norway in the 17th and 18th centuries, not for Lübeck.
@@ -176,6 +182,8 @@ Twelve parvi to the groschen; 60 groschen made a _kopa_, or threescore. Values a
 
 **Checks:** a first coin of 3.6 g at 0.933 holds 3.36 g, 8% below the chart; the legal 3.95 g would hold 3.69 g, 1% above it. Shaw, p. 30 (image-checked): 63½ to the mark at 15 loth in 1296, 3.45 g, 6% below.
 A coin of 2.8 g at 0.62 about 1400 holds 1.74 g, 1% below. At the 437/1000 stated for 1486 on (lovecpokladu.cz, secondary), a coin of 2.9 g holds 1.27 g, 1% above.
+Check only (Spufford through MEMDB, the user's decision of 2026-12-13): the median groschen to the florin of 3.54 g in each period, at the chart's silver, implies 9.3 to 14.6 of silver to one of gold. That is plausible throughout, so no chart figure is far out. He
+also quotes the groschen in 1421–1470, at 24 to 70 to the florin, when none was struck: money of account, and not for use here.
 **Gaps:** 1420–1470 (Hussite wars and after) and 1527–1547. Shaw's table cannot fill them: from 1341 it mixes Bohemian and Meissen groschen.
 **Picture:** _Prague Groschen, Bohemia, 14th century - Bode-Museum - DSC02611.JPG_, CC0. Looked at: the lion side. _Pražský groš (1).jpg_ is a coin on a necklace cord: not used.
 

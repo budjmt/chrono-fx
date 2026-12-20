@@ -4778,7 +4778,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Shaw, W. A.',
 			date: '1895',
 			title: 'The History of Currency, 1252 to 1894',
-			detail: 'Appendices IV and V, pp. 356–357, 367 and 384–387',
+			detail: 'pp. 104, 356–357, 367 and 384–387',
 			publisher: 'Wilsons & Milne, London',
 			url: 'https://archive.org/details/cu31924032520243'
 		}

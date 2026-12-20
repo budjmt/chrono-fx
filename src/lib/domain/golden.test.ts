@@ -1888,6 +1888,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-DEI', 1600), 25.984, 1e-3);
 		near(of('X-DEI', 1745) / of('X-ATT', 1745), 0.991, 5e-3); // the same coin
 		near(of('X-DEL', 1403), 45.681, 1e-3);
+		near(of('X-DEL', 1620), (25.984 * 16) / 52, 1e-3); // the thaler at 52 schillings
+		near(of('X-DEL', 1622), 25.746 / 3, 1e-3); // at three marks
+		near(of('X-DEL', 1670), 233.856 / 31.5, 1e-3); // the Zinna standard
 		near(of('X-NLL', 1606) / of('NLG', 1606), 1.9, 2e-2); // the tariff's 38 stuivers
 		near(60 * of('X-CZG', 1400), 105.6, 1e-3);
 		near(of('X-PLT', 1409), 66.387, 1e-3);
@@ -1897,13 +1900,13 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CNZ', 1265, 'C'],
 			['X-DEI', 1600, 'B'],
 			['X-DEL', 1403, 'C'],
+			['X-DEL', 1620, 'D'],
 			['X-CZG', 1400, 'D'],
 			['X-PLT', 1409, 'C']
 		] as const)
 			expect(run(1, id, y, 'XAG', y, 'cti')).toMatchObject({ tier });
 		// No standard is sourced for these years.
 		for (const [id, y] of [
-			['X-DEL', 1650],
 			['X-CZG', 1450],
 			['X-INY', 1600]
 		] as const)

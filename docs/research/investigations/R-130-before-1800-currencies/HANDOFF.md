@@ -158,4 +158,11 @@ Integrated: the user chose all eight, and accepted the decisions above as recomm
 - **Pagoda:** only the pratapa is given as a unit. The fanam's number rests on one traveller of 1443.
 - **Pagoda picture:** the plate of 1936 is used. `Coins of history Andhra Pradesh (Vijayanagara era).JPG`, now seen, is a photograph of an exhibition poster: not used.
 
-Still open: Żabiński or Smolík for the Prague groschen; the Lübeck mark's silver for 1563–1724 and before 1350; a rate tying the Prague groschen or the Almoravid dinar to another currency.
+Added later on 2026-12-19:
+
+- **Lübeck mark, 1609–1724 (D):** Shaw's table of the thaler at Hamburg (p. 104, page image) and Hamburg's standards of 1667 and 1690–1724 (p. 385). Hamburg's mark stands in for Lübeck's. The years between are joined across.
+- **Prague groschen:** the chart was tested against Spufford's florin rates, check only, and holds (REPORT.md §5).
+- **Almoravid dinar:** Locatelli (2025), p. 33, gives 22 carats and 4.10 g in theory, or 3.76 g of gold, and 3.54–3.63 g for survivors. The app's 3.69 g lies between.
+
+Still open: Żabiński or Smolík for the Prague groschen, which no free copy was found of; its value in 1420–1470; a source for Lübeck's own mark in the 17th century (a study of the schilling's revaluation of 1622 is a lead, not seen); its weight before 1350; and a
+citable rate tying the groschen or the dinar to another currency, as MEMDB is for checking only.

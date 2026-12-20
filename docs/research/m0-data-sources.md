@@ -2567,13 +2567,14 @@ Added as the user decided; evidence in `docs/research/investigations/R-130-befor
 - **Yuan paper money** (`X-CNZ`, 1260–1368): a guan of Zhongtong notes by its price in silver, 2 guan to the liang of 37.3 g at first, 5 in 1279–86, 10 in 1287–1302, 25 in 1309–11, 30 in 1330 and 1346 (`peng-1994-yuan`, with
   von Glahn; C where the two agree, otherwise D). Peng's 1303 rests on a rule, not a price, and is left out. Nothing after 1346.
 - **Reichsthaler** (`X-DEI`, 1566–1750): 25.984 g of silver from the edict of 1566 (B), 25.746 g from 1622 (C), both derived from Shaw. It is the coin, not the thaler of account.
-- **Lübeck mark** (`X-DEL`, 1226–1875): Shaw's table to 1325 (D), LSE's sheet for 1350–1515 (C), 31 schillings to the thaler in 1539–62 (D), 34 marks to the mark of fine silver from 1725 (C). No value for 1563–1724. LSE's
+- **Lübeck mark** (`X-DEL`, 1226–1875): Shaw's table to 1325 (D), LSE's sheet for 1350–1515 (C), 31 schillings to the thaler in 1539–62 (D), Hamburg's thaler rate for 1609–22 and its standards for 1667–1724
+  (Shaw, pp. 104 and 385; D, Hamburg's mark taken for Lübeck's), 34 marks to the mark of fine silver from 1725 (C). 1563–1608 and 1623–66 are joined across. LSE's
   coins of 1543 and 1551 are left out: they held more silver than the mark was worth.
 - **Lion dollar** (`X-NLL`, 1575–1713): 27.68 g at 0.750 (C), then 428 azen from the ordinances of 1606–38 (B).
-- **Prague groschen** (`X-CZG`, 1300–1547): read off a Commons chart after Żabiński (1981), not seen; D. No value for 1420–70 or after 1526.
+- **Prague groschen** (`X-CZG`, 1300–1547): read off a Commons chart after Żabiński (1981), not seen; D. No value for 1420–70 or after 1526. Check only (Spufford): his groschen to the florin imply 9.3 to 14.6 of silver to one of gold in every period.
 - **Prussian mark** (`X-PLT`, 1374–1528): LSE's sheet, 22 dates, C. By Foltz's weights for the schilling it follows the good mark in 1416 and the light one from 1450. Units (60 schillings, 720 pfennigs), the sign “m.” and the mint laws of 1528
   are from Foltz, _Geschichte des Danziger Stadthaushalts_ (1912), pp. 17, 57 and 119.
-- **Almoravid dinar** (`X-XAM`, 1058–1147): 3.687 g of gold, the means of 58 coins weighed and 57 analysed (_Scientific Reports_ 14, 2024); C, as one standard for the whole period.
+- **Almoravid dinar** (`X-XAM`, 1058–1147): 3.687 g of gold, the means of 58 coins weighed and 57 analysed (_Scientific Reports_ 14, 2024); C, as one standard for the whole period. Locatelli (2025), p. 33, gives 22 carats and 4.10 g in theory, 3.76 g of gold; survivors of 3.86–3.96 g hold 3.54–3.63 g.
 - **Vijayanagara pagoda** (`X-INY`, 1336–1646): 2.887 g of gold for 1510–65 only, from the S. Thomé Goa struck to equal it (Codrington, pp. 92–93); C.
 - **Links** are all shown and not used to convert.
 - **Licences:** Shaw, Codrington and Foltz are in the public domain. LSE's sheets state no licence, so only their figures are used, with a citation. Peng, von Glahn and the Dutch yearbooks are cited for facts with short quotes.
