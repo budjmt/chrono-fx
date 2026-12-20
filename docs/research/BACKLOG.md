@@ -176,8 +176,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | blocked    | Claude Code | R-102, R-115                                 |
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | done       | Claude Code | R-129                                        |
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
+| [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | handed-off | Claude Code | R-130                                        |
 
-Next free ID: **R-138**.
+Next free ID: **R-139**.
 
 ---
 
@@ -5311,3 +5312,17 @@ R-130 looked at these and could not propose them, mostly for want of one figure.
 - **Left out:** the Swiss cantons' money, which R-120 set aside because `CHF` covers the main one.
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding any is the user's decision.
+
+<a id="r-138"></a>
+
+### R-138 · Four more currencies from before 1800
+
+P3 · Suited to: Claude Code · Origin: the user, after [R-137](#r-137) (2026-12-20)
+
+**Handed off 2026-12-20 by Claude Code** ([report](investigations/R-138-pre-1800-second/REPORT.md), [handoff](investigations/R-138-pre-1800-second/HANDOFF.md)). All four can be added: the Spanish real de
+vellón (1497–1864), the Kraków grosz (1369–1496), the Piedmontese lira (1755–1816) and the drachma of Roman Egypt (20–296 CE). Adding any is the user's decision.
+
+- **Question:** what was each worth in metal, in which years, from a source that can be cited?
+- **Correction:** the Kraków grosz's silver is in Pelc's tables (Global Price and Income History Group), not in Allen and Unger's file, as R-130 had it.
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
