@@ -18,6 +18,7 @@
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
 import {
+	armas2001,
 	dargent2021,
 	schoenrich1918,
 	book,
@@ -5224,6 +5225,25 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIALS('PES → X-PEB', dargent2021(159, 'un decreto del 1 de agosto de 1875')),
 		informational: true,
 		note: 'The banks’ notes for soles could no longer be changed for silver. They started at the same face value, and fell to 26 for a silver sol by 1886.'
+	}),
+	link('X-PEB', 'X-PEI', '1880-11-13', 8, 'B', {
+		...OFFICIALS(
+			'X-PEB → X-PEI',
+			armas2001(81, 'El 13 se estableció su cambio a 8 billetes soles por inca billete')
+		),
+		informational: true,
+		note: 'The paper soles were to be replaced by the inca at 8 to one. By the end of December the market took 15.'
+	}),
+	link('X-PEI', 'X-PEB', '1881', 0.1, 'C', {
+		...OFFICIALS(
+			'X-PEI → X-PEB',
+			dargent2021(
+				171,
+				'se dispuso que los Incas fueran convertidos en soles a razón de 10 soles por Inca'
+			)
+		),
+		informational: true,
+		note: 'The incas were turned back into paper soles at 10 to one, and withdrawn by 1883.'
 	}),
 	link('X-PEL', 'PES', '1931', 0.1, 'C', {
 		...WIKI('Peruvian libra', '2026-12-20'),

@@ -340,6 +340,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'PES', 1890, 'GBP', 1890)).toMatchObject({ tier: 'B' });
 	});
 
+	it('Peru’s inca: 48 pence, then 10 paper soles (R-136)', () => {
+		near(amount(run(5, 'X-PEI', 1880, 'GBP', 1880)), 1, 1e-4);
+		near(amount(run(1, 'X-PEI', 1881, 'X-PEB', 1881)), 10, 1e-4);
+		expect(run(1, 'X-PEI', 1880, 'GBP', 1880)).toMatchObject({ tier: 'C' });
+	});
+
 	it('the pesos of Venezuela, the pound of Newfoundland and the libra of Peru (R-136)', () => {
 		near(amount(run(1, 'USD', 1840, 'X-VEP', 1840)), 1.25, 1e-4);
 		near(amount(run(1, 'USD', 1856, 'X-VEP', 1856)), 1.34375, 1e-4);

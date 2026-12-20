@@ -2725,6 +2725,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
 - **Venezuela (`X-VEP`, 1830–1871):** 1.25 pesos to the US dollar (C, derived), from 1848 the law's 1.34⅜, and 6.50 to the pound from 1862 (B), from _Commercial Relations_ 1856 and 1866–67.
 - **Newfoundland (`X-NFP`, 1825–1864):** 120 pounds currency to 100 sterling, from Chalmers and the act of 1862 (C, B, then A). It was not equal to sterling, as Wikipedia says.
 - **Peru's sol, 1875–1900 (`PES`, and the paper sol `X-PEB`, 1875–1887):** the central bank's yearly rates on London (BCRPData; free to reuse with the source named), read in the Wayback Machine because the live pages had lost their values (B; C where derived; D for 1881).
+- **Peru's inca (`X-PEI`, 1880–1882):** 48 pence by the decree of 1880, then 10 paper soles, from Armas Asín (2001) and Dargent (2021) (C).
 - **Peru's libra (`X-PEL`, 1898–1931):** the sovereign's equal, 10 soles (C, then B).
 - **Licences:** the 19th-century books and laws are in the public domain. Flatt (`flatt-1988`, American Numismatic Society) is CC BY-NC, and Dargent is in copyright: figures with short quotations only.
 

@@ -3967,6 +3967,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Copper centavo of Venezuela, 1843'
 	},
+	'X-PEI': {
+		file: '1 Inca.jpg',
+		shape: 'note',
+		alt: '1 inca note of Peru, 1880, payable “en moneda de oro”'
+	},
 	'X-PEB': {
 		file: '20 soles de 1879.JPG',
 		shape: 'note',
@@ -5305,6 +5310,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 Real de Peso Fuerte 1858.jpg',
 			shape: 'coin',
 			alt: 'Silver real of Venezuela, 1858, a tenth of a peso fuerte'
+		}
+	],
+	'X-PEI': [
+		{
+			file: 'Billetes de 100 Incas Anv.png',
+			shape: 'note',
+			alt: '100 incas note of Peru'
+		},
+		{
+			file: '5 pesetas 1880 rev.jpg',
+			shape: 'coin',
+			alt: 'Silver 5 pesetas of Peru, 1880, struck for the inca'
 		}
 	],
 	'X-PEL': [

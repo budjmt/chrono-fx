@@ -7,6 +7,7 @@
  */
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
+	armas2001,
 	becker1968,
 	book,
 	bookText,
@@ -5907,6 +5908,17 @@ export const HISTORIES: History[] = [
 					'1866–67',
 					762,
 					'The dollar currency of Venezuela is equal to 74 42-100 cents, estimated in American or Spanish silver dollars.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PEI',
+		excerpts: [
+			es(
+				armas2001(
+					81,
+					'le dio el carácter de curso forzoso y estableció su paridad con el oro y la plata'
 				)
 			)
 		]

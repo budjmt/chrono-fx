@@ -58,3 +58,4 @@ Evidence in [REPORT.md §7](REPORT.md#7-the-gaps-second-pass).
 - **`X-DOT` and `X-DOS`:** the Dominican paper of 1865–1870 and the peso of 1877–1905, added the same day (report, §7). The first is tied to the Mexican silver peso, the second to it until 1896 and then to the US dollar, which replaced it at 5 pesos in 1905.
 - **`X-VEP`, `X-NFP` and `X-PEL`:** Venezuela's peso, Newfoundland's pound and Peru's libra, added the same day (report, §8).
 - **`PES` 1875–1900 and `X-PEB`:** the silver sol's missing rates, and the paper sol beside it, from the central bank's series (report, §9).
+- **`X-PEI`:** Peru's inca of 1880–1882 (report, §10).

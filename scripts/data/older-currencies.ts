@@ -11,6 +11,7 @@
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
+	armas2001,
 	dargent2021,
 	commercialRelations1856,
 	garciaModerna,
@@ -1352,6 +1353,27 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'centavo', 'centavos')],
 			quote: 'It was subdivided into 10 dineros or 100 centavos.',
 			cite: wiki('Peruvian sol (1863–1985)', 'It was subdivided into 10 dineros or 100 centavos.')
+		}
+	},
+	{
+		// Piérola's unit of 1880, in notes only: the gold incas were never struck.
+		id: 'X-PEI',
+		name: 'Peruvian inca',
+		aliases: ['inca', 'inca billete', 'Peru'],
+		issuers: ['PE'],
+		region: 'americas',
+		years: [1880, 1882],
+		economy: 'PE',
+		article: wiki(
+			'Peruvian inca',
+			'The inca was a unit of currency in Peru between 1881 and 1882.'
+		),
+		cite: armas2001(75, 'establecer el Inca como moneda'),
+		units: {
+			units: [u(10, 'real', 'reales'), u(100, 'centavo', 'centavos')],
+			quote:
+				'The inca was issued in banknote form only and was subdivided into 10 reales de inca or 100 centavos de inca.',
+			cite: wiki('Peruvian inca', 'subdivided into 10 reales de inca or 100 centavos de inca')
 		}
 	},
 	{

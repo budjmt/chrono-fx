@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import {
+	dargent2021,
 	BOOKS,
 	becker1968,
 	book,
@@ -4469,6 +4470,28 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	// R-136: Peru's inca, a gold unit on paper.
+	{
+		id: 'X-PEI',
+		to: 'GBP',
+		ratio: 5,
+		years: [1880, 1880],
+		tier: 'C',
+		note: 'The decree of March 1880: 48 pence, five to the pound. The notes came out in November. On 28 December the government changed paper soles for them at 15.40, which at 12.5 paper soles to the silver one is still about 48 pence (derived).',
+		cite: armas2001(75, 'de 48 peniques dividido en cinco pesetas')
+	},
+	{
+		id: 'X-PEI',
+		to: 'X-PEB',
+		ratio: 0.1,
+		years: [1881, 1882],
+		tier: 'C',
+		note: 'The government of García Calderón changed the incas into paper soles, ten to the inca, and stamped them “emisión fiscal”.',
+		cite: dargent2021(
+			171,
+			'se dispuso que los Incas fueran convertidos en soles a razón de 10 soles por Inca'
+		)
+	},
 	// R-136: Peru's gold pound, beside the sol.
 	{
 		id: 'X-PEL',

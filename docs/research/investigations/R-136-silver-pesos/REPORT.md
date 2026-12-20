@@ -280,4 +280,15 @@ The rates are yearly series of Peru's central bank (BCRPData), in pence for 90-d
 
 **Not used:** the paper rate times the paper price for 1880–1883. It gives 44.7, 35.9, 33.1 and 32.2 pence, which do not fit the silver rates around them; the paper fell too fast for yearly figures to be multiplied.
 
-**The inca can now be valued.** Armas Asín (2001, p. 76) gives it 48 pence by the decree of March 1880, and the state changed it at 8 paper soles. Not added yet.
+**The inca can now be valued.** Armas Asín (2001, p. 76) gives it 48 pence by the decree of March 1880, and the state changed it at 8 paper soles. Added the same day (§10).
+
+## 10. Peru's inca, 1880–1882 (2026-12-20)
+
+**`X-PEI`.** Piérola's decree of March 1880 made the inca the unit, at 48 pence and five pesetas (Armas Asín 2001, p. 75). The gold incas were never struck (Dargent 2021, p. 168); the money was notes, issued from November 1880 to January 1881.
+
+| Years     | Value                                                                                                                                                               | Tier |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1880      | 48 pence, by the decree. Paper soles were changed for incas at 15.40 on 28 December (Armas Asín, p. 82), which at 12.5 paper soles to the silver one is about 48 pence (derived) | C    |
+| 1881–1882 | 10 paper soles, the rate at which García Calderón's government turned them back into soles (Dargent 2021, p. 171)                                                  | C    |
+
+The first rate for paper soles, 8 to the inca from 13 November 1880 (Armas Asín, p. 81), is a link in the lineage, not a value: by the end of December the market took 15. Wikipedia dates the inca 1881–1882; the decree and the first notes are of 1880.
