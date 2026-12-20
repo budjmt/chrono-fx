@@ -74,6 +74,6 @@ describe('web page citations, checked against the page’s text', () => {
 		expect(text).toContain('the aurelianus, the weight of which had been raised to 1/80');
 		expect(text).toMatch(/1\/80\s+Next/);
 		expect(text).not.toContain('var a');
-		expect(text).toContain('’20 for 1’');
+		expect(text).toContain('Café ’20 for 1’');
 	});
 });

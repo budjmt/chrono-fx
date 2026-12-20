@@ -1972,6 +1972,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://it.wikipedia.org/w/index.php?title=Ducato_delle_Due_Sicilie&action=render',
 		html: true
 	},
+	'bancaditalia-cronologia': {
+		citation: 'Banca d’Italia, “Cronologia” (exhibition on money)',
+		url: 'https://www.bancaditalia.it/servizi-cittadino/mostre-ed-eventi/mostra-moneta/esplora/stanza-a/cronologia/index.html',
+		text: 'https://www.bancaditalia.it/servizi-cittadino/mostre-ed-eventi/mostra-moneta/esplora/stanza-a/cronologia/index.html',
+		html: true
+	},
 	'itwiki-lira-austriaca': {
 		citation: 'Wikipedia (Italiano), “Lira austriaca”',
 		url: 'https://it.wikipedia.org/wiki/Lira_austriaca',
@@ -2818,6 +2824,19 @@ export function pageText(html: string): string {
 		apos: "'",
 		nbsp: ' '
 	};
+	// Accented letters by name (&agrave;), composed from the letter and its mark.
+	const marks: Record<string, string> = {
+		grave: '\u0300',
+		acute: '\u0301',
+		circ: '\u0302',
+		tilde: '\u0303',
+		uml: '\u0308',
+		cedil: '\u0327'
+	};
+	const accented = (e: string) => {
+		const [, letter, mark] = /^([a-z])(grave|acute|circ|tilde|uml|cedil)$/i.exec(e) ?? [];
+		return letter && mark ? (letter + marks[mark]).normalize('NFC') : undefined;
+	};
 	return html
 		.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
 		.replace(
@@ -2830,7 +2849,7 @@ export function pageText(html: string): string {
 				? String.fromCodePoint(
 						e[1]?.toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1))
 					)
-				: (entities[e.toLowerCase()] ?? m)
+				: (entities[e.toLowerCase()] ?? accented(e) ?? m)
 		);
 }
 

@@ -2409,7 +2409,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   releases and laws, and, at B, the Bundesbank's metadata on its exchange-rate statistics, World Bank and CEPAL reports, and Wikipedia last. 25
   replace an event held before. Two of those were wrong: the koruna's ERM II rate of 2008 is 30.1260, and Ukraine confirmed a float in February
   2000 rather than devaluing. The IMF's changes of label are not events ([report](investigations/R-117-modern-events/REPORT.md)).
-- **European currencies that have ended (2026-12-19, R-125):** 82 events for 54 currencies (18 at A, 64 at B), in `currency-events-ended-europe.ts`.
+- **European currencies that have ended (2026-12-19, R-125):** 84 events for 55 currencies (18 at A, 66 at B), in `currency-events-ended-europe.ts`.
   From the BIS's annual reports (1936–1942 and 1954), the League's year-books to 1941/42, the IMF's reports, central banks' own histories, Conant, and
   Wikipedia last. A rouble rate in francs is in units of the rouble, so 3 francs to the rouble is ⅓. Wikipedia's 9.52 leva to the dollar in 1957 and 250
   Serbian dinars to the Reichsmark in 1941 conflict with better sources and were not used ([report](investigations/R-125-ended-europe-events/REPORT.md)).

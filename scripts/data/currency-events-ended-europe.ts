@@ -847,6 +847,23 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'metrologia-napoli',
 				'legge di riforma borbonica del 20 aprile 1818, che statuì l’ultimo sistema monetario del regno',
 				'non era vietato l’aggio del cambio dell’oro in argento e viceversa'
+			),
+			d(
+				'bancaditalia-cronologia',
+				'si ritorna nel 1818 al monometallismo argenteo pre-decimale con il ducato quale moneta di conto'
+			)
+		]
+	),
+	ended(
+		'X-XFL',
+		'1815',
+		'standard',
+		'B',
+		'The restored Grand Duchy dropped gold, which the French franc had paired with silver: the silver lira was its only standard, and older coins went on without being legal tender.',
+		[
+			d(
+				'bancaditalia-cronologia',
+				'Nel Granducato di Toscana si sceglie un monometallismo argenteo puro incentrato sulla lira toscana d’argento decimale, mentre le monete preesistenti circolano senza corso legale'
 			)
 		]
 	),
@@ -880,6 +897,19 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'entrò in circolazione solo il 1º novembre 1823, quando con una patente sovrana Francesco I definì la nuova moneta',
 				'corrispondevano ad ⅓ di fiorino austriaco',
 				'gli 87 centesimi della lira austriaca'
+			)
+		]
+	),
+	ended(
+		'X-ITV',
+		'1848',
+		'inconvertible',
+		'B',
+		'In the year of revolutions, the payment of banknotes in coin was suspended by decree. Paper money spread.',
+		[
+			d(
+				'bancaditalia-cronologia',
+				'Si decreta la sospensione della convertibilità nel Regno di Sardegna e nel Lombardo-Veneto; ciò conduce a una maggiore diffusione della carta moneta'
 			)
 		]
 	),
