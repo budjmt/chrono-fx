@@ -2029,6 +2029,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const y of [30, 120, 168, 238, 296])
 			near(amount(run(4, 'X-EGR', y, 'X-XRD', y, 'cti')), 1, 1e-6);
 		expect(run(1, 'X-EGR', 10, 'XAG', 10, 'cti').ok).toBe(false);
+		// Twenty reales to the dollar from 1737: two units in use together, neither replacing the other.
+		expect(history.lineage.find((l) => l.from === 'X-XSD' && l.to === 'X-ESR')).toMatchObject({
+			ratio: 0.05,
+			informational: true,
+			alongside: true
+		});
 	});
 
 	it('values the older currencies whose fineness was found later (R-137)', () => {

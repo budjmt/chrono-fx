@@ -158,7 +158,12 @@ export function buildSummary(
 		const links = (
 			f: (id: string) => Iterable<LineageLink>,
 			main: 'primary' | 'primarySuccessor'
-		) => [...own].flatMap((id) => [...f(id)]).sort(byRelevance(main));
+		) =>
+			[...own]
+				.flatMap((id) => [...f(id)])
+				// Both stayed in use: neither replaced the other.
+				.filter((l) => !l.alongside)
+				.sort(byRelevance(main));
 		// Every link, informational ones included (Venezuela's): what a card lists, not what
 		// conversions follow.
 		const predecessors = [

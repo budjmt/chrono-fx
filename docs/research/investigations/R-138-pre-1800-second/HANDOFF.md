@@ -48,3 +48,4 @@ The user accepted all four, with Roman Egypt by its rate to the denarius. All we
 - `X-ITD` ends in 1815, the year before the new lira.
 - Kelly's pp. 316 and 340 were read as page images, and the quotations agree.
 - Pictures: a silver real of 1721 (which passed for two reales de vellón), a half-grosz of Jagiełło, a Savoy coin of 1755 and a tetradrachm of Hadrian. No symbol was sought: R-123 covers those.
+- A display-only link from the Spanish dollar to the real, 20 to 1 from 1737, was added at the user's word, since the two are easily taken for one unit.

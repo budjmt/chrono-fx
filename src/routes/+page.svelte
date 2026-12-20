@@ -253,8 +253,9 @@
 		const num = (n: number) => n.toLocaleString(conv.locale, { maximumSignificantDigits: 6 });
 		const short = (n: number) => n.toLocaleString(conv.locale, { maximumSignificantDigits: 4 });
 		const marks: SliderMark[] = [];
-		const preds = h.lineage.filter((l) => own.has(l.to) && !own.has(l.from));
+		const preds = h.lineage.filter((l) => own.has(l.to) && !own.has(l.from) && !l.alongside);
 		for (const l of h.lineage) {
+			if (l.alongside) continue; // neither replaced the other
 			const internal = own.has(l.from) && own.has(l.to);
 			const out = own.has(l.from) && !own.has(l.to);
 			// Its main predecessor only (the euro's ECU, not every national currency).

@@ -480,7 +480,9 @@
 			.map((l) =>
 				l.regional
 					? `${n(l.to)} followed ${n(l.from)} in the region`
-					: `${n(l.from)} was replaced by ${n(l.to)}`
+					: l.alongside
+						? `${n(l.from)} was set at a fixed rate to ${n(l.to)}; both stayed in use`
+						: `${n(l.from)} was replaced by ${n(l.to)}`
 			)
 			.join('; ');
 	}
@@ -1127,9 +1129,15 @@
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const by = new Map<string, LineageLink[]>();
 		for (const l of links) {
-			const key = [l.tier, l.citation, l.url, l.note, !!l.informational, !!l.regional].join(
-				'\u0000'
-			);
+			const key = [
+				l.tier,
+				l.citation,
+				l.url,
+				l.note,
+				!!l.informational,
+				!!l.regional,
+				!!l.alongside
+			].join('\u0000');
 			(by.get(key) ?? by.set(key, []).get(key)!).push(l);
 		}
 		return [...by.values()];
@@ -1569,8 +1577,12 @@
 							{@render listed(e.from)} merged into {@render currency(e.to[0]!)}.
 						{:else}
 							{#each e.links as l, i (i)}{i ? '; ' : ''}{#if l.regional}{@render currency(l.to)} followed
-									{@render currency(l.from)} in the region{:else}{@render currency(l.from)} was replaced
-									by {@render currency(l.to)}{/if}{/each}.
+									{@render currency(l.from)} in the region{:else if l.alongside}{@render currency(
+										l.from
+									)}
+									was set at a fixed rate to {@render currency(l.to)}; both stayed in use{:else}{@render currency(
+										l.from
+									)} was replaced by {@render currency(l.to)}{/if}{/each}.
 						{/if}
 					</p>
 					<!-- Links with one rating and source together: the euro's thirteen are three blocks, not thirteen. -->
@@ -1584,7 +1596,8 @@
 									</strong>{#if l.regional}
 										(a regional successor: the next currency in the catalogue for the region. No
 										source names it as the heir or gives a rate between the two, so this ratio is
-										only an estimate and isn't used to convert){:else if l.informational}
+										only an estimate and isn't used to convert){:else if l.alongside}
+										(for reference: each converts by its own value){:else if l.informational}
 										(for reference: the data doesn't cover these years yet, so it isn't used to
 										convert){/if}.
 								</p>

@@ -441,7 +441,11 @@
 					<li>
 						<p>
 							<span class="mono">{l.date}</span>
-							{#if l.from === c.id}
+							{#if l.alongside}
+								{@const other = l.from === c.id ? l.to : l.from}
+								Used alongside
+								<TextButton onclick={() => onjump(other)}>{nameOf(other)}</TextButton>
+							{:else if l.from === c.id}
 								Became
 								<TextButton onclick={() => onjump(l.to)}>{nameOf(l.to)}</TextButton>
 							{:else}

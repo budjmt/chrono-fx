@@ -374,6 +374,12 @@ export interface LineageLink {
 	 */
 	regional?: true;
 	/**
+	 * With `informational`: a rate set between two units that both stayed in use, not one replacing
+	 * the other (the Spanish dollar at 20 reales de vellón, 1737). Shown in the lineage view and the
+	 * sources, but in neither's "Replaced" or "Became".
+	 */
+	alongside?: true;
+	/**
 	 * Converts, but makes no yearly rates for `from` out of `to`'s (build-history.ts), and a `from`
 	 * with no price index of its own is valued with `to`'s prices on a path through it: the Spanish
 	 * dollar into the US dollar it defined, so money of the colonies reaches US prices before 1792

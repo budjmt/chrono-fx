@@ -3506,6 +3506,12 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account. Each converts by its own value, not through this link.'
 	}),
+	link('X-XSD', 'X-ESR', '1737', 1 / 20, 'B', {
+		...WIKI('Spanish real', '2026-12-20'),
+		informational: true,
+		alongside: true,
+		note: 'Two units side by side, not one replacing the other. The dollar was a coin of eight silver reales; the real de vellón, the money of account, parted from silver after 1600 and “was finally fixed in 1737 at 1⁄20 dollar”. Before then, by the app’s silver values, the dollar was worth 8 reales in 1550, about 12 in 1640 and 26 in 1679 (derived). Each converts by its own value, not through this link.'
+	}),
 	link('X-ESR', 'X-ESE', '1864', 10, 'B', {
 		...WIKI('Spanish escudo', '2026-12-20'),
 		informational: true,

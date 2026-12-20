@@ -265,6 +265,9 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			problems.push(`${name}: source ${l.source} not in history.sources`);
 		// A regional successor has no rate between the two, so nothing may convert through it.
 		if (l.regional && !l.informational) problems.push(`${name}: regional but not informational`);
+		// Both units stayed in use, each with its own value, so nothing converts through it either.
+		if (l.alongside && (!l.informational || l.regional))
+			problems.push(`${name}: alongside needs informational, and can't be regional`);
 		// The note's wording and the flag say the same thing; keep them together.
 		if (/regional successor shown for the lineage/.test(l.note ?? '') !== Boolean(l.regional))
 			problems.push(
