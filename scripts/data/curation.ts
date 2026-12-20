@@ -1215,14 +1215,6 @@ const PERU_SOLES: Peg[] = [
 		'The silver sol, at 39 pence in March 1880. The paper sol is listed separately.',
 		armas2001(76, 'sol de plata se cotizaba a 39 peniques')
 	),
-	solPeg(
-		'PES',
-		1881,
-		39,
-		'D',
-		'The silver sol. The rate of March 1880 carried on: no rate for 1881 was found, and the next one is 40 pence. The paper sol is listed separately.',
-		armas2001(76, 'sol de plata se cotizaba a 39 peniques')
-	),
 	...Object.entries(PENCE_PER_SILVER_SOL).map(([y, pence]) =>
 		solPeg(
 			'PES',

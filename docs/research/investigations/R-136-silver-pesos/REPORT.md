@@ -271,7 +271,7 @@ The rates are yearly series of Peru's central bank (BCRPData), in pence for 90-d
 |                | 1887      | none found                                                                                                                                                |      |
 | Silver, `PES`  | 1875–1879 | derived: the paper rate times the paper price of the silver sol (CD12048DA × CD12047DA), as the silver series has no figures ("n.d.")                     | C    |
 |                | 1880      | 39 pence in March: [Armas Asín 2001](https://revistas.pucp.edu.pe/index.php/historica/article/download/8713/9090), p. 76                                  | C    |
-|                | 1881      | the same, carried                                                                                                                                         | D    |
+| | 1881 | worked out from the sol's 22.5 g of silver (25 g at nine-tenths, by the law of 1863: Dargent 2021, p. 110) at the year's silver price (US Mint): 40.4 pence | C |
 |                | 1882–1900 | [CD12049DA](https://web.archive.org/web/20250523061242/https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/CD12049DA/html): 40.00 down to 22.73 (1896), and 23.98 in 1900                                                                                          | B    |
 
 **Where the figures were read.** On 2026-12-20 the bank's pages and its public API gave the years of these series without the values. The values are from the Wayback Machine's copies of the same pages.
@@ -292,3 +292,23 @@ The rates are yearly series of Peru's central bank (BCRPData), in pence for 90-d
 | 1881–1882 | 10 paper soles, the rate at which García Calderón's government turned them back into soles (Dargent 2021, p. 171)                                                  | C    |
 
 The first rate for paper soles, 8 to the inca from 13 November 1880 (Armas Asín, p. 81), is a link in the lineage, not a value: by the end of December the market took 15. Wikipedia dates the inca 1881–1882; the decree and the first notes are of 1880.
+
+## 11. A last check for missing currencies (2026-12-20)
+
+The silver sol's 1881 is now worked out from its silver (§9), so it is C, not D.
+
+Wikipedia's list of historical currencies, its navboxes and its "Currencies of …" categories for the Americas and Oceania (270 articles) were compared with the catalogue, and each country's years were checked for gaps. The currencies still missing:
+
+| Currency | Years | What it was | State |
+| --- | --- | --- | --- |
+| Bermudian pound | 1842–1970 | equal to sterling; 2.40 Bermudian dollars to it in 1970 | one fixed rate |
+| Curaçao guilder | 1828–1940 | the Dutch guilder, with local notes from 1892 | one fixed rate |
+| British Columbia dollar | 1865–1871 | equal to the Canadian dollar | one fixed rate |
+| New Guinean pound | 1915–1966 | equal to the Australian pound | one fixed rate |
+| Solomon Islands pound | 1899–1966 | sterling, then the Australian pound | one fixed rate, a change in the 1930s |
+| French Antilles franc | 1945–1959 | Guadeloupe, Martinique and French Guiana between their francs and the French franc | needs a source for the rate |
+| British Honduras | 1825–1894 | sterling, then Guatemala's silver peso after 1873 | needs sources |
+| British West Indies islands | 1840–1949 | sterling, reckoned in dollars at 4s 2d; Trinidad's notes from 1905 | needs a decision on how to show it |
+| Nicaragua, Honduras | 1858–1878, 1858–1862 | reales of the old federation | no rates found yet |
+
+Left out as not currencies: units of account (Chile's UF, Brazil's URV), plans, scrip, tokens, cryptocurrencies and currencies only proposed. New Brunswick, Greenland and the Pacific dollars at par (Cook Islands, Niue, Kiribati, Tuvalu, Pitcairn) are aliases of the currencies they equalled. Early commodity money (rai stones, quachtli, axe-monies) is for R-130.

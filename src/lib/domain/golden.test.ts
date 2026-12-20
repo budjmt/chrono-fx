@@ -336,7 +336,7 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(240, 'PES', 1890, 'GBP', 1890)), 36.7, 1e-3);
 		near(amount(run(240, 'X-PEB', 1885, 'GBP', 1885)), 2.01, 1e-3);
 		near(amount(run(1, 'PES', 1886, 'X-PEB', 1886)), 26.13, 1e-3);
-		expect(run(1, 'PES', 1881, 'GBP', 1881)).toMatchObject({ tier: 'D' });
+		expect(run(1, 'PES', 1881, 'GBP', 1881)).toMatchObject({ tier: 'C' });
 		expect(run(1, 'PES', 1890, 'GBP', 1890)).toMatchObject({ tier: 'B' });
 	});
 

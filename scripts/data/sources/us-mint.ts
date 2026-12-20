@@ -5,7 +5,7 @@
  * through the pound, which was gold throughout, because US dollars were paper from 1862 to 1878.
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, wiki, type Citation } from '../cite.js';
+import { citeText, dargent2021, wiki, type Citation } from '../cite.js';
 
 /** The first year of `DOLLAR`. */
 export const FROM = 1837;
@@ -51,6 +51,13 @@ const COINS: {
 			'Japanese yen',
 			'with the yen defined as 1.5 g (0.048 troy ounces) of gold, or 24.26 g (0.780 troy ounces) of silver'
 		)
+	},
+	{
+		// Peru's silver sol, in 1881 only: no market rate was found between March 1880 and 1882 (R-136).
+		id: 'PES',
+		years: [[1881, 1881]],
+		grams: 22.5,
+		cite: dargent2021(110, 'Su peso será de 25 gramos')
 	},
 	{
 		id: 'ECS',
