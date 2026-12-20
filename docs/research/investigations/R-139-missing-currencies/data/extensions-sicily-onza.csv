@@ -1,0 +1,7 @@
+from,to,grams_fine_silver_per_onza,low,high,tier,basis,source
+1466,1530,85.46,,,D,"tarì of 70.5 acini (3 trappesi 10.5 acini) before 1531; fineness 11/12 assumed; start year is when the onza was first reckoned in silver tarì (gold reale = 10 tarì d'argento, 1466)",Bianchini 1841 vol. 1 pp. 330 and 333
+1531,1544,81.22,,,B,"prammatica of 15 June 1531: tarì of 3 trappesi 7 acini at 11 parts fine in 12; 30 tarì",Bianchini 1841 vol. 1 p. 333
+1545,1564,74.94,74.94,81.22,C,"fineness lowered in 1545; printed 'dodici once e tre sterlini', read as 10 once 3 sterlini (the 1735 fineness); weight assumed unchanged",Bianchini 1841 vol. 1 p. 334
+1565,1606,81.22,,,C,"return to the system of 1531",Bianchini 1841 vol. 1 pp. 334-335
+1607,1696,,62.41,74.94,,"gap: the 1545 fineness again from 1607; weight of the recoinage of 1607 not found",Bianchini 1841 vol. 1 pp. 335-336
+1697,1734,62.41,60.5,62.41,C,"Charles VI's silver onza coin, 2 oncie 23 trappesi 14 acini at 10 once 3 sterlini (about 1733); gold cross-check: trionfo = sequin at 25 tarì (1697), 26 tarì (1732)",Bianchini 1841 vol. 1 pp. 334 and 339

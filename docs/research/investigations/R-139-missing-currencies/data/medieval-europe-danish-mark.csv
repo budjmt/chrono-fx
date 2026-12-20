@@ -1,0 +1,19 @@
+year_from,year_to,stated_relation,stated_value,unit,derived_g_fine_silver_per_danish_mark,derivation,source_in_edvinsson_2010_table_a3_3,printed_page,proposed_tier
+1231,1231,Danish marks per mark silver,3,marks,65.7,197/3 (Edvinsson's 197 g silver mark),Fauerholdt Jensen (1980 p. 88),117,D
+1240,1240,Danish marks penningar per mark silver [older coins],2,marks,98.5,197/2,Fauerholdt Jensen (1980 p. 88),117,E
+1256,1256,Danish marks per mark silver,3.71,marks,53.1,197/3.71,KHL 'Myntförsämring',117,D
+1263,1266,Danish marks per mark silver,4.44,marks,44.4,197/4.44,KHL 'Myntförsämring',117,D
+1274,1282,Danish marks per mark silver of Danish weight (1.04 Swedish),5,marks,41.0,197*1.04/5,Fauerholdt Jensen (1980 pp. 30 and 81-86) and SDhk 1207,117,D
+1296,1296,Danish marks per mark silver,6.67,marks,29.5,197/6.67,KHL 'Myntförsämring',117,D
+1298,1298,Danish marks per mark silver,5.33,marks,37.0,197/5.33,KHL 'Myntförsämring',117,D
+1306,1306,Danish marks per mark silver,8,marks,24.6,197/8,KHL 'Myntförsämring',117,D
+1313,1314,Danish marks per mark silver,10-10.67,marks,18.5-19.7,197/10.67 to 197/10,KHL 'Myntförsämring',117,D
+1338,1338,Danish marks per mark silver,10,marks,19.7,197/10,KHL 'Myntförsämring',117,D
+1357,1357,Lübeck schillings per Danish mark,10,schillings,40.4,10/16 x X-DEL 1350 (64.563),Spufford (1986 p. 283),117,D
+1386,1386,Lübeck schillings per Danish mark,10,schillings,33.3,10/16 x X-DEL 1384 (53.216),Spufford (1986 p. 283),118,D
+1406,1406,Lübeck schillings per Danish mark,12,schillings,32.2,12/16 x X-DEL 1406 (42.959),Spufford (1986 p. 283),118,D
+1424,1424,Lübeck marks per Danish mark,0.5,mark,15.7,0.5 x X-DEL 1424 (31.324),Lundholm (1956 p. 212),118,D
+1480,1480,Danish marks ('kung Kristians vita') per mark lödig,13.5-14,marks,13.6-14.0,191/14 and 191/13.6 (Edvinsson's 191 g for 1479),Dovring (1947 p. 197),118,D
+1493,1493,Danish old white marks per Rhenish gulden,2,marks,,a rate to X-XRG: 0.5 gulden,Arvid Trolles jordebok 1498 (p. 249 no. 174),118,D
+1539,1539,Swedish öre per Danish mark,6,öre,6.75,0.75 x Swedish mark 1539 (9.0 g Table A3.1),Hallenberg (1798 p. 150),118,D
+1541,1541,Danish marks per joakimsdaler,3,marks,,(check only; X-DKM begins 1541 at 8.83 g),SS O:1 f. 74,118,

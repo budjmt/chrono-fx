@@ -1,0 +1,9 @@
+id,from,to,value,unit,tier,basis,source
+X-XTA,1238,1297,2.79,g fine silver,C,"10 comnenati = 16 baricati at Caffa 1288-90; baricato 1.74 g (derived); coin highest 2.89-2.97 g","Grierson, DOC 5 (1999), p. 37; Wroth (1911), p. lxxxiii"
+X-XTA,1297,1330,2.77,g coin (upper bound),D,"Alexius II aspers 32.8-42.8 grains (2.13-2.77 g); fineness unknown","Wroth (1911), p. lxxxiv"
+X-XTA,1314,1314,0.0667,X-XBH,D,"15 aspers to the hyperpyron","Wroth (1911), p. lxxxvi, from Heyd"
+X-XTA,1315,1315,0.0714,X-XBH,D,"1/14 hyperpyron","Morrisson and Cheynet (2002), table 1"
+X-XTA,1330,1349,1.94,g coin (upper bound),D,"hardly more than 30 grains","Wroth (1911), p. lxxxiv"
+X-XTA,1349,1390,2.14,g coin (upper bound),D,"usually 31-33 grains (2.01-2.14 g)","Wroth (1911), p. lxxxv"
+X-XTA,1375,1375,0.1667,hyperpyron of account,D,"1/6 hyperpyron","Morrisson and Cheynet (2002), table 1"
+X-XTA,1430,1440,0.025-0.03,hyperpyron of account,D,"33 1/3 to 40 to the hyperpyron (Badoer); coin about 1.3 g, debased","Grierson, DOC 5 (1999), p. 38"

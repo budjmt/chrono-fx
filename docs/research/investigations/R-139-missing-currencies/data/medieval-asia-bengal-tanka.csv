@@ -1,0 +1,4 @@
+id,from,to,grams_fine_silver,low,high,tier,basis,source
+X-BDT,1338,1389,10.64,10.56,10.68,C,"166 grains (10.757 g) at 989/1000 (assays 982-993)","Thomas (1866), pp. 12-13; Wright (1907), Bengal introduction"
+X-BDT,1390,1410,10.5,10.35,10.64,C,"166 grains at 962-989/1000 (Aazam Shah's assays)","Thomas (1866), p. 13"
+X-BDT,1411,1576,10.6,,,D,"166 grains; 14th-century fineness assumed held","Thomas (1866), p. 12; Wright (1907)"

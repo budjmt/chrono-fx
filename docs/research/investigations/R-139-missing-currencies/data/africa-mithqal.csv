@@ -1,0 +1,5 @@
+date,value,unit,hub,tier,source,page,derived,note
+1800,1.25,mithqal per hub unit,X-XSD,C,"Jackson, An account of the empire of Marocco (1809)",247,1/0.8,"c. 1800-1808; 'worth eighth-tenths [sic] of a Mexico dollar, or 3s. 8d. sterling'"
+1817,1.25,mithqal per hub unit,X-XSD,C,"Meakin, The land of the Moors (1901)",193,12.5/10,"Saffi; 'the dollar was worth only 12½ okiat'"
+1879-01,1.0,mithqal per hub unit,X-FRR,B,"Mathews, Tangier, 1879-07-09, FRUS 1879 doc. 401",843,50/10/5,"5-franc piece for 50 copper ounces"
+1879-07,1.1,mithqal per hub unit,X-FRR,B,"Mathews, Tangier, 1879-07-09, FRUS 1879 doc. 401",843,55/50,"'The exchange of these coins now are 55 ounces'"

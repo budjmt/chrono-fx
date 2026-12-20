@@ -1,0 +1,4 @@
+date,value,unit,hub,tier,source,page,derived,note
+1540,1.5,nzimbu per real,X-PTR,E,"African History Extra citing Thornton, Afonso I correspondence p. 110 n. 48 (not read)",,150*20000/(5000*400),"assumes kofu = 20,000 shells and cruzado = 400 réis; unverified"
+1575,10,nzimbu per real,X-PTR,D,"African History Extra citing Garcia de Orta, Série de geografia vols 10-13 p. 29 (not read)",,1000/100,"funda of 1,000 = 100 réis; unverified"
+1667,200,nzimbu per real,X-PTR,C,"Angelo and Carli, in Pinkerton vol. 16 (1814)",157-158,2000/10,"Luanda; 2,000 zimbi = 1 maccute; 10 maccutes = 100 réis"

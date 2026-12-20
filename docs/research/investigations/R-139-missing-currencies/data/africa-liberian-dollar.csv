@@ -1,0 +1,5 @@
+date,value,unit,hub,tier,source,page,derived,note
+1847,1,X-LRL per USD,USD,C,"Gardner, Econ. Hist. Rev. 67(4) 2014, accepted ms.",4,,"'initially issued at par with the American dollar'"
+1876,1.438,X-LRL per USD,USD,C,"Statesman's Year-Book 1876 via Gardner (ms.)",14,7/4.8665,"paper currency at $7 to the pound"
+1884,1.027,X-LRL per USD,USD,C,"Statesman's Year-Book 1884 via Gardner (ms.)",14,5/4.8665,"$5 in Liberian paper money to the pound"
+1893,4,X-LRL per USD,USD,D,"Brown, Economic History of Liberia p. 335, via Gardner (ms.)",14,1/(1-0.75),"paper 'fell 75 per cent below par' after the 1893 issue; date of the low not given"

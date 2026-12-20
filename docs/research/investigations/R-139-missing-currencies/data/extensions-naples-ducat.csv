@@ -1,0 +1,8 @@
+from,to,grams_fine_silver_per_ducat,low,high,tier,basis,source
+1442,1509,33.28,33.28,33.81,C,"carlino of 81.5 acini (4 trappesi 1.5 acini), fineness 11/12 assumed; high = Galiani's 18 grana of 1750",Galiani 1915 ed. pp. 324 and 333
+1510,1541,32.87,,,C,"carlino one acino lighter, 80.5 acini, fineness 11/12 assumed",Galiani 1915 ed. p. 333
+1542,1595,28.79,28.79,30.06,C,"carlino of 70.5 acini (3 trappesi 10.5 acini), fineness 11/12 assumed; high = Galiani's 16 grana",Galiani 1915 ed. p. 326
+1596,1683,27.40,25.93,27.40,D,"silver ducat of 1596, 671 acini (1 oncia 3 trappesi 11 acini), fineness 11/12 assumed; said to fall continuously to 1684",Galiani 1915 ed. p. 333
+1684,1687,25.93,,,B,"ducat of the marquis del Carpio, 635 acini (1 oncia 1 trappeso 15 acini), alloy one twelfth",Galiani 1915 ed. p. 334 and p. 329
+1688,1690,23.57,,,C,"the same coin raised 10%: 25.93/1.10 (derived)",Galiani 1915 ed. p. 334
+1691,1733,19.65,18.79,19.65,B,"raised a further 22%, 32% in all: 25.93/1.32 (derived); low = carlini of Charles II and Philip V, 46 acini at 11/12",Galiani 1915 ed. pp. 324 and 334; Liganda itsz (1749: 19.568)

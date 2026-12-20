@@ -1,0 +1,11 @@
+year_from,year_to,coins_per_guan_low,coins_per_guan_high,written_cash_per_guan_derived,source,page,tier,note
+1168,1172,770,770,1000,von Glahn 1996,51,D,"'circulated at very close to their face value' down to 1190; face = short string of 770"
+1173,1173,600,600,779,Peng 1994,411,D,"'600 cash full of copper coins' (qiandao 9)"
+1185,1186,750,750,974,Peng 1994 / von Glahn 1996,411 / 53,D,"Peng chunxi 12 (1185), Lin'an; von Glahn 1186"
+1195,1195,620,620,805,Peng 1994 / von Glahn 1996,411 / 53,D,qingyuan 1
+1210,1210,300,400,390-519,Peng 1994 / von Glahn 1996,411 / 53,D,"Peng 300-400; von Glahn 300"
+1233,1233,500,500,649,Peng 1994,423,E,"old notes, 'in some localities', year before the 16th/17th terms"
+1234,1234,330,429,429-557,Peng 1994,423,E,"old 330; new 429 (1 new = 1.3 old)"
+1230,1239,50,50,65,von Glahn 1996,53,E,"'At their nadir in the 1230s'; term not stated"
+1264,1276,51,257,66-334,Peng 1994,424-425,E,"Peng's reckoning: 18th term 257, 17th term 51, guanzi 770"
+1276,1276,,,,Peng 1994,425,D,"50 strings of the old notes (guanzi) = 1 string Zhongtong; 100 strings = 1 oz silver"
