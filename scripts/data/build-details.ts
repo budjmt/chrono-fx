@@ -21,7 +21,7 @@ import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
 import { notesByCurrency } from './sources/notes.js';
 import { endingsByCurrency } from './sources/endings.js';
-import { historiesByCurrency } from './sources/histories.js';
+import { historiesByCurrency, repeats, sentencesOf } from './sources/histories.js';
 import { unusedByCurrency } from './sources/unused.js';
 import { writeDataFile } from './write.js';
 
@@ -177,9 +177,15 @@ export async function buildDetails(
 			: page.extract;
 		articles[t] = { lead: leadParagraphs(extract) };
 	}
+	// What a currency's page shows of its article: a passage quoted above it doesn't say it again.
+	const extra: NonNullable<Details['extra']> = {};
+	const wikiOf = new Map(catalog.currencies.map((c) => [c.id, c.wiki]));
+	const shown = (id: string): string[] => [
+		...(articles[wikiOf.get(id) ?? '']?.lead ?? []),
+		...(extra[id]?.paragraphs ?? [])
+	];
 	// Pages short of an A (docs/doc-scoring.md): add a further section of the article to one graded C or D,
 	// and to one graded B if the section makes it an A.
-	const extra: NonNullable<Details['extra']> = {};
 	if (summary) {
 		const names = new Intl.DisplayNames(['en'], { type: 'region' });
 		const issuerName = (t: string) => catalog.territoryNames?.[t] ?? names.of(t) ?? t;
@@ -190,7 +196,7 @@ export async function buildDetails(
 			retrieved: '',
 			articles,
 			endings: endingsByCurrency(),
-			histories: historiesByCurrency()
+			histories: historiesByCurrency(shown)
 		};
 		for (const c of catalog.currencies) {
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
@@ -212,9 +218,16 @@ export async function buildDetails(
 						words
 					});
 			if (!pick) continue;
-			const paragraphs = leadParagraphs(pick.body, 1100);
-			const lead = articles[c.wiki]!.lead.join(' ');
-			if (!paragraphs.length || paragraphs.every((p) => lead.includes(p))) continue;
+			// Less the paragraphs the lead or a passage has: those passages were chosen for this
+			// currency, and are shown first.
+			const before = [
+				...articles[c.wiki]!.lead,
+				...(base.histories?.[c.id]?.quotes.flatMap((q) => q.paragraphs) ?? [])
+			];
+			const paragraphs = leadParagraphs(pick.body, 1100).filter(
+				(p) => !sentencesOf(p).every((s) => repeats(s, before))
+			);
+			if (!paragraphs.length) continue;
 			const section = { section: pick.heading, paragraphs };
 			if (!heading && grade === 'B') {
 				const withIt = { ...base, extra: { [c.id]: section } };
@@ -239,7 +252,7 @@ export async function buildDetails(
 		unused: unusedByCurrency(),
 		notes: notesByCurrency(),
 		endings: endingsByCurrency(),
-		histories: historiesByCurrency()
+		histories: historiesByCurrency(shown)
 	};
 }
 

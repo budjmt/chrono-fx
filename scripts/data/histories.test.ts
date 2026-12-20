@@ -1,6 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { Catalog, Details } from '../../src/lib/domain/types.js';
 import { book } from './cite.js';
-import { excerptText, HISTORIES, marked, quotations } from './sources/histories.js';
+import {
+	excerptText,
+	HISTORIES,
+	marked,
+	quotations,
+	repeats,
+	sentencesOf,
+	withoutRepeats
+} from './sources/histories.js';
 
 describe('histories', () => {
 	it('show the source’s words alone, parts joined where some are left out', () => {
@@ -62,5 +72,52 @@ describe('marked', () => {
 	});
 	it('joins a passage that follows straight on, with no mark', () => {
 		expect(marked([at('A b.'), at('C d.', true)])).toEqual(['A b. C d.']);
+	});
+});
+
+describe('withoutRepeats', () => {
+	const A = 'The peso replaced the real in 1857 at a rate of eight reales to one peso.';
+	const B = 'Paper money was issued from 1881 and soon lost half of its value.';
+	const C = 'A law of 1903 ended the peso and its last notes were burnt.';
+	const history = (...quotes: (string | string[])[]) => ({
+		id: 'X-XXX',
+		excerpts: quotes.map((q) => ({ cite: book('blet-lemarquand-2010', 179, q) }))
+	});
+	const left = (h: ReturnType<typeof history>, shown: string[]) =>
+		quotations(withoutRepeats(h, shown)).flatMap((q) => q.paragraphs);
+
+	it('drops what the article shows, and marks the gap', () => {
+		expect(left(history(`${A} ${B} ${C}`), [B])).toEqual([`${A} […] ${C}`]);
+		expect(left(history(A, B), [A])).toEqual([B]);
+		expect(left(history(A), [A])).toEqual([]);
+	});
+	it('drops a sentence that differs only a little, and keeps one that shares a few words', () => {
+		expect(left(history(A), [A.replace('The peso', 'The new peso')])).toEqual([]);
+		expect(left(history(A), ['The peso replaced the dollar in 1857.'])).toEqual([A]);
+	});
+	it('drops what an earlier passage says', () => {
+		expect(left(history(A, [A, C]), [])).toEqual([A, `[…] ${C}`]);
+	});
+	it('leaves no sentence twice on a page of the built data', () => {
+		const load = (f: string) =>
+			JSON.parse(
+				readFileSync(new URL(`../../static/data/core/${f}.json`, import.meta.url), 'utf8')
+			);
+		const details = load('details') as Details;
+		const twice: string[] = [];
+		for (const c of (load('catalog') as Catalog).currencies) {
+			const quoted = details.histories?.[c.id]?.quotes.flatMap((q) => q.paragraphs) ?? [];
+			const shown = [
+				...((c.wiki && details.articles[c.wiki]?.lead) || []),
+				...(details.extra?.[c.id]?.paragraphs ?? [])
+			];
+			for (const p of quoted) {
+				for (const part of p.split(/\s*\[…\]\s*/))
+					for (const s of sentencesOf(part))
+						if (s && repeats(s, shown)) twice.push(`${c.id}: ${s.slice(0, 80)}`);
+				shown.push(p);
+			}
+		}
+		expect(twice).toEqual([]);
 	});
 });

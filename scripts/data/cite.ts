@@ -1821,6 +1821,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/socialhistory2nd02joycuoft',
 		text: 'https://archive.org/download/socialhistory2nd02joycuoft/socialhistory2nd02joycuoft_djvu.txt'
 	},
+	'joyce-1913-2-cattle': {
+		citation:
+			'Joyce, P. W. (1913). A Social History of Ancient Ireland, 2nd ed., vol. 2. Dublin: Gill, pp. 385–386',
+		url: 'https://archive.org/details/socialhistory2nd02joycuoft',
+		text: 'https://archive.org/download/socialhistory2nd02joycuoft/socialhistory2nd02joycuoft_djvu.txt'
+	},
 	'celt-au-1106': {
 		citation:
 			'The Annals of Ulster (to A.D. 1131), ed. and trans. S. Mac Airt and G. Mac Niocaill (1983), s.a. 1106 §4, CELT edition',
@@ -2180,12 +2186,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		citation: 'Wikipedia (Nederlands), “Groot (munt)” (Internet Archive copy, 2026-02-08)',
 		url: 'https://nl.wikipedia.org/wiki/Groot_(munt)',
 		text: 'https://web.archive.org/web/20260208215052id_/https://nl.wikipedia.org/wiki/Groot_(munt)',
-		html: true
-	},
-	'enwiki-early-irish-law': {
-		citation: 'Wikipedia, “Early Irish law” (Internet Archive copy, 2026-10-15)',
-		url: 'https://en.wikipedia.org/wiki/Early_Irish_law',
-		text: 'https://web.archive.org/web/20261015205638id_/https://en.wikipedia.org/wiki/Early_Irish_law',
 		html: true
 	},
 	'eswiki-sanchete': {

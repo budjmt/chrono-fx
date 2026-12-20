@@ -1369,8 +1369,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 600,
 		validTo: 1500,
 		kind: 'national',
-		metal: 'XAG',
-		wiki: 'Early Irish law'
+		// No article: Wikipedia's "Early Irish law" says nothing of the cow as money.
+		metal: 'XAG'
 	},
 	{
 		id: 'X-INW',

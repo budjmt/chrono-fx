@@ -2687,6 +2687,17 @@ Report: [R-114](investigations/R-114-portuguese-africa-prices/REPORT.md).
 
 Report: [R-017, second pass](investigations/R-017-thailand-colombia-prices/SECOND-PASS-REPORT.md).
 
+### Histories: no repeats, and the Irish milch cow (2026-12-20, R-128)
+
+- **Repeats:** 53 pages quoted sentences that the Wikipedia article below them, or an earlier passage, also showed. `data:details` now leaves out a
+  quoted sentence when at least half its runs of eight words are already on the page (`withoutRepeats`, `scripts/data/sources/histories.ts`), and
+  a further section's paragraph when the passages have it. A test checks the built data. Seven passages that said the same in other words, or no
+  longer read on their own, were shortened or removed by hand.
+- **Milch cow (`X-IEB`):** its article was Wikipedia's "Early Irish law", which says nothing of cattle as money, and is no longer used. Its passages are
+  now Joyce's (1913, vol. 2, pp. 385–386, public domain) and one sentence of Kelly's (1997, p. 598).
+- **Where they disagree:** Joyce makes a cow equal to an ounce of gold. The app keeps Kelly's ounce of silver (p. 587), from the law texts.
+  Joyce's clause is left out of the passage, marked "[…]".
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

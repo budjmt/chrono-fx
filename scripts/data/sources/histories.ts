@@ -2091,23 +2091,33 @@ export const HISTORIES: History[] = [
 		id: 'X-IEB',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-early-irish-law',
-					'The laws discuss slaves, both male and female, and the term for a female slave, Cumhall, became a broader currency term.'
-				)
-			),
-			en(
-				doc(
-					'enwiki-early-irish-law',
-					'Much depended on status, and each rank was assigned an honour that was quantified in an honour-price to be paid to them if their honour was violated by certain crimes.'
-				)
-			),
-			en(
-				doc('enwiki-early-irish-law', [
-					'There are two main ranks of commoners, the ócaire (lit. "young lord") and bóaire ("cow lord"), though Binchy thinks the ócaire is a recent offshoot of the latter, who had less property but was still a freeman. In addition are the bóaire febsa (a bóaire of quality who had an honour-price of 5 séts).',
-					'According to Críth Gablach, each grade of lord increase by 5 séts for each rank, and also increased the number of clients.',
-					'The basic king had an honour price of seven cumals, and higher kings had yet a higher status.'
+				doc('joyce-1913-2-cattle', [
+					'A full-grown cow, or ox, was in ancient times a very general standard of value, not only in Ireland, but all over the civilised world',
+					'a cow was in Ireland generally called a sed [shade]. Cows or seds were very often used both in actual payments and in estimating amounts. Next above the sed was the cumal, which was originally applied to a bondmaid : but the word came to be used very generally to signify the'
 				])
+			),
+			{
+				...en(doc('joyce-1913-2-cattle', 'value of a bondmaid, which was counted as three seds.')),
+				follows: true
+			},
+			en(
+				doc(
+					'joyce-1913-2-cattle',
+					'in all ordinary statements of value in these standards, a sed may be taken as a cow, and a cumal as three seds.'
+				)
+			),
+			en(
+				doc(
+					'joyce-1913-2-cattle',
+					'For general convenience it was laid down that where the payment for anything was half a cumal or less, it might be legally made in one kind of goods — cows, or horses, or silver : from half a cumal to a cumal, it should be in two kinds : above a cumal, in three.'
+				)
+			),
+			en(
+				read(
+					'Kelly, F. (1997). Early Irish Farming. Dublin Institute for Advanced Studies, p. 598',
+					'https://archive.org/details/earlyirishfarmin0000kell',
+					'The reference in the Annals of Ulster of the year 1497 to a milch cow worth a shilling (an loilgech . . . ar sgilling) belongs therefore to the period before the shilling coin.'
+				)
 			)
 		]
 	},
@@ -2280,12 +2290,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Albanian lek',
 					"From 1926 to 1939, the Albanian leke adhered to the gold standard de jure, with leke banknotes being convertible to gold. The leke's conversion to gold was guaranteed and the issue of gold francs was limited to three million units. Due to the gold standard, until 1939, the leke did not undergo significant inflation, and the amount of currency in circulation remained relatively constant. Following the Italian invasion of Albania, the entire gold reserves of Albania, totaling 300,000 gold francs, were confiscated and sent to the Reichsbank in Berlin."
-				)
-			),
-			en(
-				wiki(
-					'Albanian lek',
-					'Before then, Albania was a country without a currency, using a gold standard to fix commercial values.'
 				)
 			)
 		]
@@ -3757,7 +3761,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Luxembourg franc',
-					'Between 1944 and 2002, 1 Luxembourg franc was equal to 1 Belgian franc. Belgian francs were legal tender in Luxembourg, and Luxembourg francs were legal tender in Belgium. Nevertheless, payments in Luxembourg banknotes were commonly refused by shopkeepers in Belgium, either through ignorance or from fear that their other customers would refuse the banknotes (again, either through ignorance or from fear of being denied payment with it later), forcing them to go through the hassle of a trip to their bank to redeem the value of the banknote.'
+					'Belgian francs were legal tender in Luxembourg, and Luxembourg francs were legal tender in Belgium. Nevertheless, payments in Luxembourg banknotes were commonly refused by shopkeepers in Belgium, either through ignorance or from fear that their other customers would refuse the banknotes (again, either through ignorance or from fear of being denied payment with it later), forcing them to go through the hassle of a trip to their bank to redeem the value of the banknote.'
 				)
 			)
 		]
@@ -4476,7 +4480,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Brazilian cruzeiro (1967–1986)',
-					'Such banknotes, together with those issued in the previous standard, were replaced by coins in the values of 1, 2, 5, 10, 20 and 50 centavos that began to be issued in 1967, as well a new coin of 1 cruzeiro and new banknotes that came to be issued mainly by Casa da Moeda do Brasil in amounts of 1, 5, 10, 50 and 100 cruzeiros from 1970 to 1980. At the time the word "novo" was absent from the coins and banknotes launched, as already anticipated in Resolution 47, which would establish the new currency.'
+					'coins in the values of 1, 2, 5, 10, 20 and 50 centavos that began to be issued in 1967, as well a new coin of 1 cruzeiro and new banknotes that came to be issued mainly by Casa da Moeda do Brasil in amounts of 1, 5, 10, 50 and 100 cruzeiros from 1970 to 1980.'
 				)
 			)
 		]
@@ -4899,10 +4903,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Polish złoty',
-					'After the fall of communism in 1989 and resulting hyperinflation in 1990, the złoty was again redenominated. On 11 May 1994, a redenomination project from the NBP was approved; the act allowing the project to come into force was ratified on 7 July 1994. Thus, on 1 January 1995, the PLN was introduced at a rate of 1 PLN to 10,000 PLZ. Redesigned coins and banknotes were released featuring Polish monarchs, which were printed by De La Rue in London (until 1997) and PWPW in Warsaw (from 1997).'
-				)
+				wiki('Polish złoty', [
+					'After the fall of communism in 1989 and resulting hyperinflation in 1990, the złoty was again redenominated. On 11 May 1994, a redenomination project from the NBP was approved; the act allowing the project to come into force was ratified on 7 July 1994.',
+					'Redesigned coins and banknotes were released featuring Polish monarchs, which were printed by De La Rue in London (until 1997) and PWPW in Warsaw (from 1997).'
+				])
 			)
 		]
 	},
@@ -7612,7 +7616,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Somali somalo',
-					'The "Somalo" was authorized by Trusteeship Administration Ordinance No. 14 of 16 May 1950. A currency exchange was scheduled to last from 16 May until 22 July, but was eventually extended until 22 August. The somalo replaced the East African shilling at par and remained equal to it.'
+					'A currency exchange was scheduled to last from 16 May until 22 July, but was eventually extended until 22 August. The somalo replaced the East African shilling at par and remained equal to it.'
 				)
 			),
 			en(
@@ -9657,7 +9661,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki('Chilean peso (1817–1960)', [
 					'Beginning in 1932, the value of the peso began to gradually decline, and by the 1940s, inflation began to increase rapidly',
-					'In the context of a policy of national economic sanitation and inflationary control undertaken by the government of Jorge Alessandri, between 1960 and 1975 the peso was replaced by the escudo (Eº). The conversion rate was 1000 pesos for 1 escudo.'
+					'In the context of a policy of national economic sanitation and inflationary control undertaken by the government of Jorge Alessandri, between 1960 and 1975 the peso was replaced by the escudo (Eº).'
 				])
 			),
 			en(
@@ -9979,12 +9983,6 @@ export const HISTORIES: History[] = [
 					'Maltese lira',
 					'Although the Maltese pound was initially equal to its sterling counterpart, this parity did not survive long after the floating of sterling on 22 June 1972.'
 				)
-			),
-			en(
-				wiki(
-					'Maltese lira',
-					'The Maltese lira was replaced by the euro as the official currency of Malta at the irrevocable fixed exchange rate of Lm 0.429300 per €1'
-				)
 			)
 		]
 	},
@@ -10172,12 +10170,6 @@ export const HISTORIES: History[] = [
 					'In 1920, the Treasury issued gold certificate notes. The following year, the South African Reserve Bank was established as the sole note issuing authority. Coins were issued from 1923. The South African pound remained equal to sterling throughout its existence, except for a short period following the abandonment of the gold standard in the United Kingdom in 1931.',
 					'By 1933, Hertzog abandoned the gold standard and the South African pound returned to parity with sterling.'
 				])
-			),
-			en(
-				wiki(
-					'South African pound',
-					'The South African pound was replaced during decimalisation by the rand on 14 February 1961 at a rate of R 2 = £SA 1.'
-				)
 			),
 			en(
 				doc('schuler-africa-2005', [
@@ -10648,7 +10640,89 @@ export function quotations(h: History): CurrencyHistory['quotes'] {
 	});
 }
 
-/** For the details file. */
-export function historiesByCurrency(): Record<CurrencyId, CurrencyHistory> {
-	return Object.fromEntries(HISTORIES.map((h) => [h.id, { quotes: quotations(h) }]));
+const wordsOf = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+
+/** Runs of this many words are compared; a shorter sentence is compared whole. */
+const RUN = 8;
+const runs = (words: string[]): string[] =>
+	words.length <= RUN
+		? [words.join(' ')]
+		: words.slice(RUN - 1).map((_, i) => words.slice(i, i + RUN).join(' '));
+
+/**
+ * Whether `sentence` is already in `shown`, texts on the same page: at least half its runs of words
+ * are. Not only word for word, as an article may have been edited since the passage was copied.
+ */
+export function repeats(sentence: string, shown: string[]): boolean {
+	const own = runs(wordsOf(sentence));
+	if (!own[0]) return false;
+	const page = shown.map((t) => ` ${wordsOf(t).join(' ')} `);
+	return own.filter((r) => page.some((t) => t.includes(` ${r} `))).length >= own.length / 2;
+}
+
+/**
+ * Split after a sentence's end, where the next starts with a capital, a figure or a quotation mark.
+ * A piece under five words stays with the one before: it is mostly an abbreviation's ("No. 14").
+ */
+export function sentencesOf(text: string): string[] {
+	const out: string[] = [];
+	for (const s of text.split(/(?<=[.!?]["”’)]?)\s+(?=["“‘(]?[\p{Lu}\p{N}])/u))
+		if (out.length && (wordsOf(s).length < 5 || /\b(No|\p{Lu})\.$/u.test(out.at(-1)!)))
+			out[out.length - 1] += ` ${s}`;
+		else out.push(s);
+	return out;
+}
+
+/**
+ * A currency's passages without the sentences its page shows already: in `shown` (the article's
+ * opening, a further section) or an earlier passage. What is left out is marked "[…]", as any gap.
+ */
+export function withoutRepeats(h: History, shown: string[]): History {
+	const seen = [...shown];
+	const excerpts: Excerpt[] = [];
+	let cut = false;
+	for (const e of h.excerpts) {
+		const parts: string[] = [];
+		let last = false;
+		for (const part of [e.cite.quote ?? ''].flat()) {
+			let run: string[] = [];
+			const close = () => {
+				if (run.length) parts.push(run.join(' '));
+				run = [];
+			};
+			for (const s of sentencesOf(part)) {
+				last = repeats(s, seen);
+				if (last) close();
+				else run.push(s);
+			}
+			close();
+		}
+		seen.push(excerptText(e.cite));
+		if (parts.length) {
+			const { follows, ...rest } = e;
+			const unbroken = follows && !cut && excerptText(e.cite).startsWith(parts[0]!);
+			const quote = parts.length === 1 ? parts[0]! : parts;
+			excerpts.push({
+				...rest,
+				cite: { ...e.cite, quote },
+				...(unbroken ? { follows } : {})
+			});
+		}
+		cut = last;
+	}
+	return { ...h, excerpts };
+}
+
+/**
+ * For the details file: each currency's passages, less what `shown` says its page has already. A
+ * currency whose passages are all there has none.
+ */
+export function historiesByCurrency(
+	shown: (id: CurrencyId) => string[] = () => []
+): Record<CurrencyId, CurrencyHistory> {
+	return Object.fromEntries(
+		HISTORIES.map(
+			(h) => [h.id, { quotes: quotations(withoutRepeats(h, shown(h.id))) }] as const
+		).filter(([, h]) => h.quotes.length)
+	);
 }
