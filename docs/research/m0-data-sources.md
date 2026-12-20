@@ -2719,8 +2719,14 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
   Schuyler (1876), Walsh (1908), Rhodes et al. (1989), Ajdler, and Bank Al-Maghrib's museum.
 - **Kushan dinara:** its article is now Wikipedia's "Kushan coinage".
 - **Licences:** Head, Chalmers, MacGahan, Schuyler and Walsh are in the public domain. Bank Al-Maghrib's terms were not looked up: one short quotation.
-- **Not read:** Encyclopædia Iranica on Kushan and Arsacid coins and the University of Murcia on Navarre's (HTTP 403), and Dialnet's two papers on
-  Navarre (connection closed). The Navarrese penny's passages are unchanged.
+- **Navarrese penny and Kushan dinara, from copies in the user's cache:** Ibáñez Artica's catalogue of Navarre's coins (Dialnet, article 78976) and
+  Bracey's "Coinage of the Kushans" (Encyclopædia Iranica, 2016). Both are quoted briefly. The catalogue's PDF names neither its journal nor its year.
+  Zaratiegui (2014) on Cruzat's proposal of 1551 (Dialnet, article 4812152) was read and not used: it is about Castile's money, a century after the
+  penny's figures end.
+- **Open, the dinara's gold:** Bracey dates the debasement from Kanishka II (c. 230–247), on studies of the coins' density. The app takes the coin as
+  fine until 269, from Wikipedia's "Little Kushans". He also dates Wima Kadphises, who struck the first gold, to 113–127, where the app starts in 95.
+  The figures are unchanged.
+- **Not read:** Encyclopædia Iranica on Arsacid coins and the University of Murcia on Navarre's (HTTP 403).
 
 ## Gaps to plan around (M2)
 

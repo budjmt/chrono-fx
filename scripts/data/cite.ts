@@ -5117,6 +5117,21 @@ export const BOOKS = {
 	},
 	// The publisher's own scan, on Western Washington University's repository (R-043). Printed page
 	// p is PDF page p + 52.
+	// Printed page p is PDF page p - 174. The PDF names neither its journal nor its year.
+	'ibanez-navarra-2': {
+		citation:
+			'Ibáñez Artica, M. Catálogo numismático de Navarra II: Monetarios (Dialnet, article 78976)',
+		url: 'https://dialnet.unirioja.es/descarga/articulo/78976.pdf',
+		file: '.cache/books/dialnet-78976.pdf',
+		offset: -174
+	},
+	'bracey-kushan-2016': {
+		citation:
+			'Bracey, R. (2016). Kushan Dynasty iv. Coinage of the Kushans. Encyclopædia Iranica (PDF of the online article)',
+		url: 'https://www.iranicaonline.org/articles/kushan-dynasty-04',
+		file: '.cache/books/iranica-kushan-coinage.pdf',
+		offset: 0
+	},
 	'peng-1994': {
 		citation:
 			'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.). Center for East Asian Studies, Western Washington University',

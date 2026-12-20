@@ -2234,19 +2234,40 @@ export const HISTORIES: History[] = [
 			es(
 				doc(
 					'eswiki-sanchete',
-					'Sanchete fue una moneda de vellón, del tipo “dinero”, acuñada en el Reino de Navarra a partir de Sancho VI el Sabio y Sancho VII el Fuerte, de quienes toma el nombre.'
-				)
-			),
-			es(
-				doc(
-					'eswiki-sanchete',
 					'«El sistema monetario se hallaba basado en el sueldo y la libra, común a toda la Europa del siglo XI, como recuerdo del sistema carolingio. La base del sueldo era el dinero, moneda efectiva, de vellón, con un divisor, su mitad, llamado óbolo o miaja; la suma de doce dineros integraban el sueldo, unidad de cuenta, llamado sueldo jaqués; la suma de 20 sueldos jaqueses era la libra, unidad también de cuenta, la mayor.»'
 				)
 			),
 			es(
-				doc('eswiki-sanchete', [
-					'Con la entrada de la Casa de Evreux en el trono navarro, especialmente durante el reinado de Carlos II de Navarra, se produce nueva acuñación de moneda dando paso al carlín (1351).',
-					'Sin embargo, poco a poco, «el viejo dinero sanchete se sustituye por el tornés negro y 13 de aquéllos equivalían a un tornés de plata.» Para 1355 «la moneda menuda está representada por el dinero carlín con cruz en un lado y el típico motivo tornés en el otro.»'
+				book(
+					'ibanez-navarra-2',
+					176,
+					'Sancho VII acuña abundantes monedas (dineros y óbolos) de un único tipo (S-X) con dos variantes de leyenda: NAVARRE (S-X.A) y NAVARRORVM (S-X.B), estas monedas fueron denominadas «sanchetes».'
+				)
+			),
+			es(
+				book(
+					'ibanez-navarra-2',
+					178,
+					'con la llegada al trono de Carlos II apodado «el malo», se preparan las cecas de Pamplona y Saint Palais que comienzan a emitir los dineros carlines que sustituyen los dineros torneses franceses que circulaban con anterioridad'
+				)
+			),
+			es(
+				book('ibanez-navarra-2', 178, [
+					'Desde el primer momento se ordena el empleo exclusivo del carlín',
+					'En 1352 se prohíbe el uso de moneda de vellón de reinos extranjeros, debiéndose usar solamente la moneda del rey.'
+				])
+			),
+			es(
+				book('ibanez-navarra-2', 179, [
+					'el carlín prieto acuñado en esta época tenía una ley del 18.75%, con un peso de 1.09 g. (225 piezas por marco). Debido a la orden real, se acuñaron carlines de mejor ley, llamados blancos',
+					'Estos carlines comenzaron a circular oficialmente a partir del día uno de junio de 1355'
+				])
+			),
+			es(
+				book('ibanez-navarra-2', 180, [
+					'A partir de 1362 debieron desaparecer (o bajaron sustancialmente de ley) los carlines blancos',
+					'quedando durante este tiempo en circulación únicamente el carlín prieto.',
+					'La moneda de referencia en Navarra durante la mayor parte del reinado de Carlos II fue el Carlín prieto o negro.'
 				])
 			)
 		]
@@ -2655,19 +2676,35 @@ export const HISTORIES: History[] = [
 		id: 'X-INK',
 		excerpts: [
 			en(
-				wiki('Kushan coinage', [
-					'Vima Kadphises issued three denominations of for this metal, a two of 15.75 grams, one of 7.8 grams and a quarter dinar piece of 1.95 grams.'
+				book('bracey-kushan-2016', 4, [
+					'Wima’s reign also marked the introduction of gold coinage',
+					'this was initially a prestige issue too small to serve any economic purpose and produced at discrete moments. Only with the end of Wima’s reign',
+					'did a mint begin to produce a regular coinage'
 				])
 			),
 			en(
-				wiki('Kushan coinage', [
+				book(
+					'bracey-kushan-2016',
+					5,
+					'The coins of Kanishka I (127-150 CE), Huvishka (150-190 CE), and Vasudeva (190-230 CE) use a wide variety of types but retain the gold dinar/stater of about 8 g and a copper tetradrachm, initially of about 16 g, as the two principle denominations.'
+				)
+			),
+			en(
+				book('bracey-kushan-2016', 7, [
+					'the gold coinage, which had remained stable throughout the 2nd century, begins to show signs of debasement.',
+					'the debasement begins in the reign of Kanishka II and continues under Vasishka. It is temporarily reversed by their successors before the gold content falls again rapidly.'
+				])
+			),
+			en(
+				book('bracey-kushan-2016', 9, [
+					'the remaining mint making Kipunadha coins rapidly debases the coins until they have virtually no gold content',
+					'probably in the third quarter of the 4th century.'
+				])
+			),
+			en(
+				wiki(
+					'Kushan coinage',
 					'Towards the end of Kushan rule, the first coinage of the Gupta Empire was also derived from the coinage of the Kushan Empire, adopting its weight standard, techniques and designs, following the conquests of Samudragupta in the northwest.'
-				])
-			),
-			en(
-				doc(
-					'enwiki-kushan-empire',
-					'Coins of the Kushans are found in abundance as far as Bengal, and the ancient Bengali state of Samatata issued coins copied from the coinage of Kanishka I, although probably only as a result of commercial influence.'
 				)
 			)
 		]
