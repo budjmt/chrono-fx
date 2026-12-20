@@ -331,6 +331,23 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('the first Dominican peso, falling from 10 to 250 to the silver peso (R-136)', () => {
+		for (const [y, rate, tier] of [
+			[1849, 10, 'D'],
+			[1850, 20, 'D'],
+			[1852, 40, 'C'],
+			[1855, 50, 'C'],
+			[1856, 68.75, 'C'],
+			[1858, 400 / 3, 'C'],
+			[1861, 250, 'B']
+		] as const) {
+			near(amount(run(1, 'USD', y, 'X-DOR', y)), rate, 1e-4);
+			expect(run(1, 'USD', y, 'X-DOR', y), `${y}`).toMatchObject({ tier });
+		}
+		for (const y of [1845, 1860])
+			expect(run(1, 'X-DOR', y, 'USD', y), `${y}`).toMatchObject({ ok: false });
+	});
+
 	it('the pesos of Peru, Central America and Curaçao by their silver; Peru’s on London (R-136)', () => {
 		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
 		near(g('X-PEP', 1830), 24.433, 1e-3);

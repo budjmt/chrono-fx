@@ -35,6 +35,7 @@ import {
 	butlin1953,
 	flatt1988,
 	commercialRelations1856,
+	garciaCompendio,
 	little2017,
 	pacificIslandsMonthly,
 	knapman1987,
@@ -4068,6 +4069,95 @@ export const FX_PEGS: Peg[] = [
 			'In July 1861, the actual value in exchange was usually 37 pence',
 			'That month the value of the debased peso fell to 36 1/2 pence.'
 		])
+	},
+	// R-136: the paper peso of the first Dominican Republic, per silver peso (peso fuerte). The silver peso is a US
+	// dollar: “1 piastre = $1 = 100 cents, United States currency” (Commercial Relations, 1856, vol. 2, p. 341).
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 10,
+		years: [1848, 1849],
+		tier: 'D',
+		note: 'The customs’ rate, 10 paper pesos to the silver one. García calls it illusory: the paper was worth less. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(73, 'al ínfimo é ilusorio cambio de diez pesos nacionales por uno fuerte')
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 20,
+		years: [1850, 1850],
+		tier: 'D',
+		note: 'The customs’ rate from 3 May 1850, 20 paper pesos to the silver one. It was soon too low, and was doubled a year later. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(68, 'en moneda nacional al respecto de veinte pesos por cada peso fuerte')
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 40,
+		years: [1851, 1853],
+		tier: 'C',
+		note: 'The customs’ rate from 2 June 1851, 40 paper pesos to the silver one, kept by the law of 13 June 1853. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(73, 'en moneda nacional, á razón de cuarenta por uno')
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 50,
+		years: [1854, 1855],
+		tier: 'C',
+		note: 'The customs’ rate from 15 September 1854, 50 paper pesos to the silver one. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			140,
+			'fijando el valor de la moneda extrangera á razon de cincuenta pesos nacionales por un peso fuerte'
+		)
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 68.75,
+		years: [1856, 1856],
+		tier: 'C',
+		note: 'The market’s rate when President Báez took office in 1856: 68¾ paper pesos to the silver one, or 1,100 to the gold ounce. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			240,
+			'Cuando el presidente Baez ingresó al poder en 1856, circulaba el peso fuerte en la república á razon de 68¾ unidades'
+		)
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 68.75,
+		years: [1857, 1857],
+		tier: 'D',
+		note: 'The price at which Báez’s government sold its new notes from May 1857: 1,100 to the gold ounce, or 68¾ to the silver peso. The paper stood at 50 before, and collapsed after. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			242,
+			'ofrecerlos al público al precio fijo de 1.100 unidades por una onza'
+		)
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 400 / 3,
+		years: [1858, 1858],
+		tier: 'C',
+		note: 'General Santana’s figures of September 1858: 40 million in paper were worth about 300,000 silver pesos, so 133 to one (derived). The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			308,
+			'la suma total de papel moneda reconocida por el gobierno ascendía á cuarenta millones, que representaban poco mas ó menos trescientos mil pesos fuertes'
+		)
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 250,
+		years: [1861, 1861],
+		tier: 'B',
+		note: 'The price at which all the paper was to be called in, by the decree of 16 March 1861, as Spain prepared to annex the country: 250 to the silver peso. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			400,
+			'al precio de doscientos cincuenta pesos nacionales por un peso fuerte'
+		)
 	},
 	// R-129: New South Wales currency, the local pound beside sterling. Premiums per cent, so 1 + the premium:
 	// the Sydney Hospital contractors' quarters (Butlin, p. 100), then Sydney's rates on London (pp. 179–180).

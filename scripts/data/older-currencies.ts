@@ -1187,6 +1187,33 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// Ends with Spain's annexation in 1861. The republic restored in 1865 issued new paper.
+		id: 'X-DOR',
+		name: 'Dominican peso (1844–1861)',
+		aliases: [
+			'peso',
+			'peso nacional',
+			'pesos nacionales',
+			'papeletas',
+			'papel moneda',
+			'Dominican Republic',
+			'República Dominicana',
+			'Santo Domingo'
+		],
+		issuers: ['DO'],
+		region: 'americas',
+		years: [1844, 1861],
+		economy: 'DO',
+		cite: wiki(
+			'Dominican peso',
+			'The first Dominican peso was introduced with the country’s independence from Haiti in 1844.'
+		),
+		units: {
+			units: [u(8, 'real', 'reales')],
+			quote: 'It replaced the Haitian gourde at par and was divided into 8 reales.'
+		}
+	},
+	{
 		id: 'X-BOS',
 		name: 'Bolivian sol',
 		aliases: ['sol', 'soles', 'escudo', 'Bolivia', 'Potosí'],

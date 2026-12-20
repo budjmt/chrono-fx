@@ -6555,13 +6555,20 @@ export const dargent2021 = (page: number, quote: string | string[]): Citation =>
 	);
 /** The US consuls' reports on trade, 1856. Read on the page images (R-136). */
 export const commercialRelations1856 = (
-	vol: 1 | 3,
+	vol: 1 | 2 | 3,
 	page: number,
 	quote: string | string[]
 ): Citation =>
 	read(
 		`US Department of State (1856). Report on the Commercial Relations of the United States with All Foreign Nations, vol. ${vol}. Washington, p. ${page}`,
 		archive(`commercialrelations0${vol}statrich`),
+		quote
+	);
+/** García's history of Santo Domingo, part 7: 1848 to 1861. Read on the page images (R-136). */
+export const garciaCompendio = (page: number, quote: string | string[]): Citation =>
+	read(
+		`García, J. G. (1893–1906). Compendio de la historia de Santo Domingo, part 7. Santo Domingo, p. ${page}`,
+		archive('compendiodelahi00garcgoog'),
 		quote
 	);
 /** Dunlop, who was in Central America in 1844–46. Read on the page image (R-136). */

@@ -22,6 +22,7 @@ import {
 	type Citation,
 	butlin1953,
 	dargent2021,
+	garciaCompendio,
 	eckfeldt1852,
 	flatt1988,
 	simons1868,
@@ -5699,6 +5700,23 @@ export const HISTORIES: History[] = [
 				eckfeldt1852(
 					2,
 					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DOR',
+		excerpts: [
+			es(
+				garciaCompendio(
+					242,
+					'el aumento repentino de esta especie funesta y perjudicial vino á destruir el equilibrio mercantil, porque la desconfianza alejó por de pronto el metálico de todos los mercados'
+				)
+			),
+			es(
+				garciaCompendio(
+					400,
+					'el gobierno recogería el papel moneda circulante en un término que no exedería de un año'
 				)
 			)
 		]

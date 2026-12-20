@@ -2710,6 +2710,8 @@ Added as the user decided; evidence in `docs/research/investigations/R-136-silve
 - **Central America (`X-XCA`, 1824–1858):** assays at the US Mint (`eckfeldt-1842`), 24.09 g falling to 22.86 g. B, C from 1840, with worn cut silver (19.5 g, Dunlop 1847) as the bottom of the range.
 - **Curaçao (`X-CWP`, 1799–1826):** a peso of account of 8 reaal, the Spanish dollar being 12 and from 1815 15. C.
 - **Colombia (`COP`, now from 1819):** 17.17 g, and 18.11 g from 1826, by the small coin of 8 dineros that people used; the full peso of 24.43 g, the app's figure before, is the top of the range. C, D from 1822.
+- **Dominican Republic (`X-DOR`, 1844–1861):** paper pesos to the silver peso, from García's _Compendio_: the customs' rates, 10 in 1848 to 50 in 1854 (D to 1850, then C), market rates in 1856–58 (C, 1857 D), and 250
+  at the end in 1861 (B). No rate for 1844–47 and 1859–60.
 - **Licences:** the 19th-century books and laws are in the public domain. Flatt (`flatt-1988`, American Numismatic Society) is CC BY-NC, and Dargent is in copyright: figures with short quotations only.
 
 ### Histories: the ten weakest pages (2026-12-20, R-128)

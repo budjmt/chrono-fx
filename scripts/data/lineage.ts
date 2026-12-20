@@ -5076,6 +5076,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“The Central American Republic’s real replaced the Spanish colonial real at par”: the peso of 8 reales was the Spanish dollar.'
 	}),
+	link('X-HTA', 'X-DOR', '1844', 1, 'C', {
+		...WIKI('Dominican peso', '2026-12-20'),
+		informational: true,
+		note: 'The first Dominican peso “replaced the Haitian gourde at par” when the country left Haiti in 1844. The gourde went on in Haiti, and the two papers then fell separately.'
+	}),
 	link('X-CWP', 'NLG', '1827-01-01', 0.75, 'C', {
 		...OFFICIALS(
 			'X-CWP → NLG',

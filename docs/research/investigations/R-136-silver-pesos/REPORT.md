@@ -191,6 +191,15 @@ They fall between the 46 pence of 1840 and the 37 of 1861. No rate was found for
 | 1859                | 500                      | p. 356        | What the state gave for Báez's repudiated notes; it had offered 2,000 to 1     |
 | 16 March 1861       | 250                      | p. 400        | The price at which all the paper was to be called in, as Spain took over       |
 
-Customs rates lag behind the market, so C at best, and D before 1850. 1855–58 and 1860 have no rate. The paper of 1865 and 1867 is other money (§5), and is not covered.
+Market rates, found on integration in the same book:
 
-**Proposed, for the user's decision:** one currency, the Dominican peso of 1844–1861, at par with Haiti's gourde at the start (Wikipedia) and ending at 250 to the silver peso.
+| When           | Paper to one silver peso | García  | Note                                                                                      |
+| -------------- | ------------------------ | ------- | ----------------------------------------------------------------------------------------- |
+| 1856           | 68¾                      | p. 240  | When Báez took office; 1,100 to the gold ounce. It then rose to 50 before the tobacco crop |
+| May 1857       | 68¾                      | p. 242  | The government's price for its new notes, after which the paper collapsed                 |
+| September 1858 | 133 (derived)            | p. 308  | Santana: 40 million in paper worth about 300,000 silver pesos                             |
+
+Customs rates lag behind the market, so C at best, and D to 1850. 1844–47, 1859 and 1860 have no usable rate. The silver peso was one US dollar ("1 piastre = $1 = 100 cents, United States currency",
+_Commercial Relations_, [vol. 2](https://archive.org/details/commercialrelations02statrich), p. 341). The paper of 1865 and 1867 is other money (§5), and is not covered.
+
+**Added 2026-12-20** as `X-DOR`, 1844–1861, by the user's decision.

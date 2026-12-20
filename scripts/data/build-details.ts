@@ -94,6 +94,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	// Currencies an article covers in one section only (ARTICLES): the heading's year is the
 	// article's, which pickSection would read as another period.
 	'X-LRK': 'Royal Kip (1953)',
+	'X-DOR': 'First peso, 1844–1905', // R-136
 	'X-LAL': 'Pathet Lao Kip (1976)',
 	'X-CNG': 'Gold yuan',
 	// "1975 to 1978" reads as 1975, the year the currency begins.
