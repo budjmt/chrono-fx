@@ -19,7 +19,7 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// Liganda's silver standards begin in 1753 and about 1755; both scudi are centuries older (R-120).
 	'X-ITR', // Roman scudo
 	'X-MTS', // Maltese scudo
-	// The silver standard of 1785; onze were counted in Sicily long before (R-122).
+	// Charles of Bourbon's coins of 1735; onze were counted in Sicily long before (R-122).
 	'X-ITO', // Sicilian onza
 	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).
 	'X-PLT', // Prussian mark

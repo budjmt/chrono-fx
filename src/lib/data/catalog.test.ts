@@ -698,4 +698,11 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
+
+	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
+		for (const c of catalog.currencies) {
+			const urls = [c.symbolCite, ...(c.symbolAlso ?? [])].flatMap((x) => (x ? [x.url] : []));
+			expect(new Set(urls).size, c.id).toBe(urls.length);
+		}
+	});
 });

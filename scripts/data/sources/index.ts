@@ -3284,19 +3284,18 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-19'
 		}
 	},
-	'carboneri-1915': {
-		id: 'carboneri-1915',
-		name: 'Carboneri, La circolazione monetaria nei diversi Stati (1915): the silver of the Sicilian onza',
-		url: 'https://www.altaterradilavoro.com/la-circolazione-monetaria-nel-regno-di-napoli-e-sicilia/',
-		license: 'Facts, cited (Carboneri, 1915, as transcribed by Alta Terra di Lavoro)',
+	'bianchini-sicilia-1841': {
+		id: 'bianchini-sicilia-1841',
+		name: 'Bianchini, Della storia economico-civile di Sicilia, vol. 2 (1841): the silver of the Sicilian onza',
+		url: 'https://archive.org/details/bub_gb_I0xwUoye7pAC',
+		license: 'Public domain (1841)',
 		ref: {
 			type: 'book',
-			author: 'Carboneri, G.',
-			date: '1915',
-			title: 'La circolazione monetaria nei diversi Stati (Vol. 1)',
-			publisher: 'Rome',
-			container: 'Alta Terra di Lavoro (transcribed extract)',
-			url: 'https://www.altaterradilavoro.com/la-circolazione-monetaria-nel-regno-di-napoli-e-sicilia/',
+			author: 'Bianchini, L.',
+			date: '1841',
+			title: 'Della storia economico-civile di Sicilia (Vol. 2)',
+			publisher: 'Palermo: Francesco Lao',
+			url: 'https://archive.org/details/bub_gb_I0xwUoye7pAC',
 			retrieved: '2026-12-19'
 		}
 	},

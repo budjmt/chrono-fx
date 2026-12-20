@@ -4966,6 +4966,8 @@ added, if the user decides so. The onza held about 57.8 g of fine silver; Ligand
 
 **Integrated 2026-12-19 by Claude Code** (commit `R-122: …`), both, as the user decided: the onza (`X-ITO`), 57.79 g of silver, B; the perper (`X-MEP`), C, with no value for 1915 or 1918.
 
+**Strengthened 2026-12-19 by Claude Code:** Bianchini (1841) extends the onza to 1735–1839 and confirms its fineness, and both currencies have a sign from their own country's writing. Still no value for the perper in 1915 or 1918.
+
 R-120 drafted both entries ([report, §§6–7](investigations/R-120-europe-currencies/REPORT.md)); neither was added. The perper (1906–1918) can be
 valued only to 1914, at par with the Austrian krone. The onza (1785–1820) has two sources for about 57 g of silver and one, Liganda, for 62 g, and no
 picture with a free licence.

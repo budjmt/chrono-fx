@@ -1830,8 +1830,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const onza = run(1, 'X-ITO', 1800, 'XAG', 1800, 'cti');
 		near(amount(onza) * OZ, 57.789, 1e-4); // not the 61.9 g of Liganda's ducat
 		expect(onza).toMatchObject({ tier: 'B' });
+		// One standard from Charles of Bourbon's coins of 1735.
+		near(amount(run(1, 'X-ITO', 1735, 'XAG', 1735, 'cti')) * OZ, 57.789, 1e-4);
 		near(amount(run(1, 'X-ITO', 1819, 'X-ITN', 1819, 'cti')), 3.0226, 1e-3); // 3 by law
-		expect(run(1, 'X-ITO', 1780, 'XAG', 1780, 'cti').ok).toBe(false);
+		for (const y of [1821, 1839]) near(amount(run(1, 'X-ITO', y, 'X-ITN', y, 'cti')), 3, 1e-5);
+		for (const y of [1734, 1840])
+			expect(run(1, 'X-ITO', y, 'XAG', y, 'cti').ok, `${y}`).toBe(false);
 		for (const [y, kronen] of [
 			[1906, 100],
 			[1913, 100],

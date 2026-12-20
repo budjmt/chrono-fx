@@ -119,3 +119,6 @@ Numismatic Club as a source of CC BY-SA 4.0 coin photographs).
 - **The alias "Sicily" stays on the Neapolitan ducat too,** which was Sicily's money from 1821.
 - **The perper has Montenegro's flag of 1905–1918,** not today's.
 - **The onza's silver is computed** from 1,240 cocci, not typed as 57.789.
+
+**Strengthened later on 2026-12-19,** as the user asked; evidence in the report's [addendum](REPORT.md#addendum-bianchini-and-the-signs-2026-12-19). The onza now runs 1735–1839, its
+range is 56.41–57.79 g, and its source is Bianchini (1841). Signs: `onʒ` and `perp.`.

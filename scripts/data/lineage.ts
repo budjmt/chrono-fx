@@ -2676,17 +2676,22 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// R-122: the Sicilian onza and the Montenegrin perper, shown and not used to convert: the first has its
 	// own silver, and the perper had two rates to the dinar.
-	link('X-ITO', 'X-ITN', '1820-12-31', 1 / 3, 'B', {
+	link('X-ITO', 'X-ITN', '1839-12-31', 1 / 3, 'B', {
 		...OFFICIALS(
 			'X-ITO → X-ITN',
 			doc(
 				'liganda-itsz',
 				'abolition of previous Neapolitan and Sicilian (insular) currency names (other than Ducato, Grana and Carlino)'
 			),
+			book(
+				'bianchini-sicilia-v2',
+				220,
+				'venne ingiunto non è guari mandarsi ad effetto dal 1 gennaro 1840'
+			),
 			doc('carboneri-sicilia', 'di 30 tari o di 3 ducati')
 		),
 		informational: true,
-		note: 'A decree of 6 March 1820 ended Sicily’s own names for money from 31 December, leaving the ducat. An onza was 3 ducats by law; by silver it is 3.02 (derived). Each converts by its own value, not through this link.'
+		note: 'A decree of 6 March 1820 ended Sicily’s own names for money from 31 December, leaving the ducat, but was not carried out until 1 January 1840. An onza was 3 ducats by law. Each converts by its own value, not through this link.'
 	}),
 	link('X-MEP', 'X-YUA', '1921-09-08', 1, 'C', {
 		...OFFICIALS(

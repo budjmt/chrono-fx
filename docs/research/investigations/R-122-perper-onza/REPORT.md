@@ -161,3 +161,30 @@ Only new currencies are proposed, so no existing figure should change. No builde
 - `cbcg.me` still shows a check for human visitors, and was left alone. It isn't needed: Fabris's paper is open at the journal's publisher.
 - `eleaml.org`, the source of the Carboneri transcription, did not answer. The Internet Archive's copy of it returned an error three times.
 - Commons: "perper 1917" and the category "Banknotes of Montenegro" (no occupation note); eleven searches for the onza, some of which the server failed to answer.
+
+## Addendum: Bianchini and the signs (2026-12-19)
+
+Main source: L. Bianchini, _Della storia economico-civile di Sicilia_, vol. 2 (Palermo, 1841), public domain,
+[Internet Archive](https://archive.org/details/bub_gb_I0xwUoye7pAC). Pages 206, 209, 210, 214 and 220 were image-checked; p. 219 was read in the text layer.
+
+**Fineness, confirmed.** From Charles of Bourbon's coins of 1735, a pound held "oncie dieci e sterline tre di puro argento", the rest, "oncie e sterlini diciassette", being copper (p. 209). The two
+make 12 ounces only if 20 sterlini make an ounce, so the sterlino's size is no longer an inference. Liganda's 10¼ deniers is set aside: Bianchini and Carboneri both give 10 ounces 3 sterlini.
+
+**The same standard from 1735.** The scudo of 12 tarì weighed "oncia una ed acini venti". The smaller coins' weights (2 tarì at 5 trappesi 3⅓ acini; 3 at 7 and 15; 4 at 10 and 6⅔; 6 at 15 and 10) all
+make 620 acini a scudo, at 20 acini to the trappeso: 31 trappesi, or 496 cocci, which is Carboneri's and Liganda's scudo of 1785 (derived). "Siffatta proporzione non venne alterata" (p. 209); "Sotto
+Re Ferdinando non fu cangiato in Sicilia il sistema" (p. 214). Before 1735 it was heavier: Charles VI's silver onza of about 1733 weighed 2 ounces, 23 trappesi and 14 acini at the same fineness
+(vol. 1, p. 339), 8% more (derived). Bianchini calls that coin "straordinaria", so it is no basis for earlier years.
+
+**Three ducats by law.** The law of 29 December 1745 made 30 Neapolitan carlini one Sicilian onza (p. 210).
+
+**Until 1840, not 1820.** The decree of 6 March 1820 moved accounts to ducats from 1 January 1821, but "non essendo stata eseguita venne ingiunto non è guari mandarsi ad effetto dal 1 gennaro 1840" (p. 220).
+The accounts of Sicily's roads for 1824–1838 are in onze, with 150,000 ducats entered as 50,000 onze (p. 206). Palermo struck no silver after 1815 (p. 219). For 1821–1839 the onza is therefore valued at three ducats of 1818.
+
+**The onza's sign.** Sicilian printers set it as "on7", before the amount: an n and a z with a tail, for which the figure 7 served. Seen on the page image in G. Russo, _Sulle leggi fondamentali annonarie_ (Palermo,
+1813), images 49 and 91; _Istruzione per lo Real Ospedale di Baida_ (Palermo, 1833), image 37; _Indice generale alfabetico delle leggi e decreti_ (1840), image 122; and Bianchini, p. 206. Also in the text
+layers of the _Giornale di scienze, letteratura ed arti per la Sicilia_ (1824 and 1838). Reading it as a tailed z is my inference. The app shows `onʒ`, since "on7 54" could be read as 754.
+
+**The perper's sign.** Novaković prints three finance papers of January 1914: "perp. 71.000", "71000. perp." and "P 70.999,67". `perp.` is used, as the commoner. The originals were not seen.
+
+**Still missing:** the perper in 1915 and 1918. Further searches in Serbian, Italian and German found no rate, and the texts of four accounts by travellers and soldiers of 1915–16 have none. The Admiralty's _Handbook of Serbia,
+Montenegro, Albania_ (1916) has no text on the Internet Archive and was not read.

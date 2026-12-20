@@ -2601,19 +2601,22 @@ Evidence in `docs/research/investigations/R-132-neapolitan-ducat-1734/`; the fig
 - **What was wrong:** 18 g of fine silver a ducat for 1734–1758 and 18.5 g for 1759–1783, from Italian Wikipedia. No other source supports either, or a change in 1759.
 - **Now:** 19.22 g (18.92–19.57) for 1734–1783, B, derived from a piastra of 570 acini (Carboneri) at 10 ounces 18 sterlini fine in 12 (the decree of 20 December 1756, and Galiani).
 - **Check:** Kelly's assay of one coin struck before 1784 gives 18.92 g, 1.6% less.
-- **Limits:** the first coins of 1734 may be 1% finer. No text gives the fineness after 1756.
+- **Limits:** the first coins of 1734 may be 1% finer. Bianchini (1841, vol. 2, p. 209) also gives 10 ounces 18 sterlini for Naples under Charles (R-122).
 - **Licences:** the decrees (1804) and Kelly are in the public domain; Galiani's edition of 1915 and Carboneri are cited for facts.
 
 ### The Sicilian onza and the Montenegrin perper (2026-12-19, R-122)
 
 Added as the user decided; evidence in `docs/research/investigations/R-122-perper-onza/`.
 
-- **Sicilian onza** (`X-ITO`, 1785–1820): 57.79 g of fine silver (56.41–58.36), B, derived from the mint's standard of 1785 (`carboneri-1915`): 2 ounces, 17 trappesi and 8 cocci at 10 ounces 3 sterlini fine in 12. It is in
+- **Sicilian onza** (`X-ITO`, 1735–1839): 57.79 g of fine silver (56.41–57.79), B, in 1735–1820 (`bianchini-sicilia-1841`): 1,240 cocci (2 ounces, 17 trappesi, 8 cocci) at 10 ounces 3 sterlini fine in 12. Then 57.36 g, B, three ducats of 1818. It is in
   `SICILIAN_ONZA_STANDARDS` (`scripts/data/sources/ancient.ts`). Kelly's assay of scudi gives 56.41 g. Liganda's 61.9 g is not used: it comes out exactly if the gold coins' fineness is applied to the silver.
 - **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one.
 - **No value for the perper in 1915 or 1918.** Two prices of gold from late 1915 make about 8 paper perpera to the dollar, which is no yearly mean. The app's krone has no rate for 1918.
-- **Links, shown and not used to convert:** the onza to the Neapolitan ducat (3 ducats, 31 December 1820) and the perper to the Yugoslav dinar (8 September 1921; one for one to 5,000 perpera, two for one above).
-- **Limits:** the sterlino's size is taken from medieval Naples. The order of 1916 was read through a voucher of 1917 and Novaković, who cite it. No prices for Montenegro are known for these years.
+- **Why 1735 and 1839:** Bianchini (1841, vol. 2, p. 209) gives the weights and fineness from 1735, the same as Carboneri's for 1785, and says that Ferdinand's reign changed nothing (p. 214). The decree of 1820 that ended
+  onze in accounts was not carried out, and a second order took effect on 1 January 1840 (p. 220). Liganda's 10¼ deniers (58.36 g) is no longer used as the upper bound.
+- **Signs:** `onʒ`, which Sicilian printers set as "on7" (Palermo, 1813, 1833 and 1840; page images read). Its ʒ is one glyph of Noto Sans, `signs-latin.woff2`. `perp.`, from Montenegrin finance papers of 1914 as Novaković prints them.
+- **Links, shown and not used to convert:** the onza to the Neapolitan ducat (3 ducats, 31 December 1839) and the perper to the Yugoslav dinar (8 September 1921; one for one to 5,000 perpera, two for one above).
+- **Limits:** the order of 1916 was read through a voucher of 1917 and Novaković, who cite it. No prices for Montenegro are known for these years.
 - **Licences:** Kelly (1821) is in the public domain; Carboneri (a web transcription), Novaković and Fabris are cited for facts with short quotes. The onza's photographs are the International Numismatic Club's, CC BY-SA 4.0.
 
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)

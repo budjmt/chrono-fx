@@ -2903,6 +2903,20 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-122. Read on the page images; the fixes put right slips in the text layer.
+	'bianchini-sicilia-v2': {
+		citation:
+			'Bianchini, L. (1841). Della storia economico-civile di Sicilia, vol. 2. Palermo: Francesco Lao',
+		url: 'https://archive.org/details/bub_gb_I0xwUoye7pAC',
+		file: '.cache/books/bianchini-sicilia-1841-v2.pdf',
+		offset: 5,
+		fixes: [
+			['cangialo', 'cangiato'],
+			['lutti\ni\nregistri', 'tutti\ni\nregistri'],
+			['gennaio 1821', 'gennaro 1821'],
+			['veune ingiunto', 'venne ingiunto']
+		]
+	},
 	// R-126: the colonial currency boards' own laws and first reports, photographed for Johns Hopkins's
 	// Digital Archive on Currency Boards, which says they are in the public domain or posted with permission.
 	// No text layer: read by OCR, its slips put right against the page images. Printed pages.

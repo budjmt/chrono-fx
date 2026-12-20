@@ -5719,6 +5719,20 @@ export const HISTORIES: History[] = [
 					'The Sicilian piastra was subdivided into 12 tarì, each of 20 grana or 120 piccoli. The oncia was worth 30 tarì'
 				)
 			),
+			it(
+				book(
+					'bianchini-sicilia-v2',
+					210,
+					'con legge del 29 dicembre 1745 il Sovrano venne più solennemente a fare siffatto ragguaglio tra la siciliana e la napolitana moneta'
+				)
+			),
+			it(
+				book(
+					'bianchini-sicilia-v2',
+					220,
+					'Aveva il Re con decreto del 6 marzo 1820 disposto che dal 1 gennaro 1821 tutti i registri e conti di valutazioni monetarie si facessero come in Napoli in ducati, grana e cavalli abolito il sistema di conteggiare in once , tari , e piccioli. La quale disposizione non essendo stata eseguita venne ingiunto non è guari mandarsi ad effetto dal 1 gennaro 1840'
+				)
+			),
 			it(doc('carboneri-sicilia', 'l’oncia o onza di 30 tarì pari a lire ital. 12.75'))
 		]
 	},

@@ -750,9 +750,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// R-122. From the silver of 1785 (data-starts.ts) to 31 December 1820, when Sicily’s old names for money ended.
-		validFrom: 1785,
-		validTo: 1820,
+		// R-122. From Charles of Bourbon’s coins of 1735 (data-starts.ts) to 1839: Sicily was to count in ducats from
+		// 1821, but still counted in onze until a second order took effect on 1 January 1840.
+		validFrom: 1735,
+		validTo: 1839,
 		kind: 'national',
 		metal: 'XAG'
 	},
@@ -10472,19 +10473,44 @@ const SICILIAN_COCCIO = 317.368 / 5760;
 const SICILIAN_ONZA_STANDARDS: Standard[] = [
 	// Liganda's own figure for the ducat, 61.9 g an onza, applies the gold coins' fineness to the silver: an error.
 	{
-		years: [1785, 1820],
+		// Its 10¼ deniers (58.36 g) is set aside too: Bianchini and Carboneri both give 10 ounces 3 sterlini.
+		years: [1735, 1820],
 		grams: (1240 * SICILIAN_COCCIO * 10.15) / 12,
 		low: 56.41,
-		high: 58.36,
+		high: 57.79,
 		tier: 'B',
-		how: 'The silver onza of 1785 weighed 2 ounces, 17 trappesi and 8 cocci of Sicily, 68.32 g, at 10 ounces 3 sterlini fine in 12: 57.79 g of silver (derived). Kelly’s assay of 12-tarì scudi (1821) gives 56.41 g (derived).',
+		how: 'From 1735 the scudo of 12 tarì weighed 1 ounce and 20 acini of Sicily, and the onza of 1785 in the same proportion 2 ounces, 17 trappesi and 8 cocci, 68.32 g, at 10 ounces 3 sterlini fine in 12: 57.79 g of silver (derived). Kelly’s assay of scudi (1821) gives 56.41 g (derived).',
 		cites: [
+			book('bianchini-sicilia-v2', 209, [
+				'oncie dieci e sterline tre di puro argento',
+				'ossia scudo di oncia una ed acini venti'
+			]),
+			book(
+				'bianchini-sicilia-v2',
+				214,
+				'Sotto Re Ferdinando non fu cangiato in Sicilia il sistema'
+			),
 			doc('carboneri-sicilia', 'del peso di oncie 2, trappesi 17 e coccia 8'),
 			doc('liganda-itsz', '317.368 grams'),
 			book('kelly-cambist-1821', 313, 'Accounts are kept in Onzie, of 30 Tari'),
 			book('kelly-cambist-1821-v2', 167, 'Scudo (4 in proportion)')
 		],
-		source: 'carboneri-1915'
+		source: 'bianchini-sicilia-1841'
+	},
+	{
+		years: [1821, 1839],
+		grams: 3 * 22.943 * 0.83333,
+		tier: 'B',
+		how: 'Three ducats of 1818, 57.36 g of silver (derived). Palermo struck no silver after 1815, and 30 Neapolitan carlini, 3 ducats, had made an onza by law since 1745. Sicily still kept accounts in onze until 1840: those of its roads for 1824–1838 put 150,000 ducats at 50,000 onze.',
+		cites: [
+			book('bianchini-sicilia-v2', 210, 'trenta carlini napolitani formassero un’ oncia siciliana'),
+			book('bianchini-sicilia-v2', 219, 'inoperosa restò la zecca di Palermo dal 1815 in poi'),
+			book('bianchini-sicilia-v2', 220, [
+				'Aveva il Re con decreto del 6 marzo 1820 disposto che dal 1 gennaro 1821',
+				'venne ingiunto non è guari mandarsi ad effetto dal 1 gennaro 1840'
+			])
+		],
+		source: 'bianchini-sicilia-1841'
 	}
 ];
 

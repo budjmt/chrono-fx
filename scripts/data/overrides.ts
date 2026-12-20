@@ -10662,6 +10662,12 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-122: before the amount in two of the three papers Novaković prints.
+	'X-MEP': {
+		position: 'before',
+		space: true,
+		cite: doc('novakovic-perper', 'u nominalnoj vrijednosti od perp. 71.000')
+	},
 	// R-130
 	'X-CNZ': {
 		position: 'after',
@@ -12376,6 +12382,36 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-122
+	'X-ITO': {
+		symbol: 'onʒ',
+		cite: read(
+			'Gaetano Russo, Sulle leggi fondamentali annonarie che alla Sicilia convengono (Palermo, 1813), the price of grain; image 49',
+			'https://archive.org/details/bub_gb_9Kxj1judSfMC/page/n49',
+			'popolazioni ad on7 sedici , e on7 diciotto la Salma'
+		),
+		also: [
+			read(
+				'Istruzione per lo Real Ospedale di Baida (Palermo, 1833), a clerk’s pay; image 37',
+				'https://archive.org/details/bub_gb_0mqUAi08jb0C/page/n37',
+				'soldo di on7 due al mese'
+			),
+			read(
+				'Indice generale alfabetico delle leggi e decreti riguardanti la Sicilia (1840), the land tax; image 122',
+				'https://archive.org/details/bub_gb_hZapWQGfkgMC/page/n122',
+				'è fissata ad annue on7 480,000'
+			)
+		],
+		note: 'An old short z with a tail, which Sicilian printers set with a figure 7: “on7”. Shown here as onʒ, so that it isn’t read as part of the amount.'
+	},
+	'X-MEP': {
+		symbol: 'perp.',
+		cite: doc('novakovic-perper', [
+			'u nominalnoj vrijednosti od perp. 71.000',
+			'u iznosu od P 70.999,67'
+		]),
+		note: 'From Montenegrin finance papers of January 1914, as Novaković prints them in Latin letters; the originals, probably in Cyrillic, were not seen. One of them has “P”.'
+	},
 	// R-130
 	'X-CNZ': {
 		symbol: '貫',
