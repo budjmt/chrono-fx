@@ -1728,21 +1728,37 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maravedí'
 	},
 	{
-		id: 'X-RUG',
-		name: 'Grivna of silver',
+		id: 'X-RUK',
+		name: 'Grivna of kuna',
 		aliases: [
+			'grivna kun',
 			'grivna',
-			'hryvnia',
+			'kuna',
+			'kuny',
+			'nogata',
+			'rezana',
+			'veksha',
+			'marten',
 			'Kievan Rus',
 			'Kyivan Rus',
 			'Novgorod',
-			'Rus',
-			'silver ingot',
-			'grivna of kuna',
-			'kuna',
-			'nogata',
-			'rezan'
+			'Rus'
 		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The reckoning in kuny beside the grivna of silver: 25 kuny of 2 g in the tenth and eleventh
+		// centuries, 50 of half the weight in the twelfth, as long as dirhams and denarii came.
+		validFrom: 1001,
+		validTo: 1199,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: "Money of Kievan Rus'"
+	},
+	{
+		id: 'X-RUG',
+		name: 'Grivna of silver',
+		aliases: ['grivna', 'hryvnia', 'Kievan Rus', 'Kyivan Rus', 'Novgorod', 'Rus', 'silver ingot'],
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
@@ -11580,6 +11596,36 @@ const FLEMISH_STANDARDS: Standard[] = [
 	flemish([1483, 1484], 0.4663, '1482-7', 46, '1482-7 3 3.00 26.042% 131.000 0.4663')
 ];
 
+const KIEVAN_RUS = (quote: string | string[]) => wiki("Money of Kievan Rus'", quote);
+/** The grivna of kuna: 25 kuny of 2 g, then 50 of 1 g (Wikipedia, "Money of Kievan Rus'"). */
+const GRIVNA_KUN_STANDARDS: Standard[] = [
+	{
+		years: [1001, 1100],
+		grams: 50,
+		tier: 'D',
+		how: '25 kuny of 2 g of silver: “1 kuna = 2 g of silver = 1/25 grivna” in the tenth and eleventh centuries, 50 g (derived). The silver’s fineness is not given and is taken as fine.',
+		cites: [
+			KIEVAN_RUS([
+				'The early grivna could be divided into 20 nogatÿ, 25 kunÿ, or 50 rezanÿ.',
+				"As the currency of Kievan Rus', kuna was 1/25 grivna in the 10th–11th centuries, 1/50 grivna before the beginning of the 13th century.",
+				'1 kuna = 2 g of silver = 1/25 grivna = 2 rezanas = 6 vekshas.'
+			])
+		],
+		source: 'wiki-kievan-rus-money'
+	},
+	{
+		years: [1101, 1199],
+		grams: 50,
+		tier: 'E',
+		how: 'In the twelfth century the kuna “became twice as light and was not 1/25, but 1/50 grivna”: 50 kuny of about 1 g, still about 50 g (derived), as the rezana, half the old kuna, came to equal the kuna.',
+		cites: [
+			KIEVAN_RUS([
+				'in the 12th century equated to kuna due to the fact that kuna became twice as light and was not 1/25, but 1/50 grivna.'
+			])
+		],
+		source: 'wiki-kievan-rus-money'
+	}
+];
 const GRIVNA_STANDARDS: Standard[] = [
 	{
 		years: [1001, 1399],
@@ -13667,6 +13713,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: anchorsOf([...MUSCOVY_EARLY, ...MUSCOVY_STANDARDS])
 	},
 	{ id: 'X-RUG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GRIVNA_STANDARDS) },
+	{ id: 'X-RUK', hub: 'XAG', reach: 0, anchors: anchorsOf(GRIVNA_KUN_STANDARDS) },
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
 	{ id: 'X-BEG', hub: 'XAG', reach: 0, anchors: anchorsOf(FLEMISH_STANDARDS) },
 	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },

@@ -1295,6 +1295,12 @@ export const CONTEXT: Record<
 		context:
 			'The Spanish dollar’s silver at each reform: 25.561 g from 1497, 24.809 g from 1728, 24.443 g from 1772 (perhaps less: its true fineness then is believed to have been 0.89). Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-kievan-rus-money': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The grivna of kuna: 25 kuny of 2 g of silver in the tenth and eleventh centuries, 50 g; in the twelfth, 50 kuny of half the weight, taken as the same 50 g (rough). Converted by weight of silver, and through silver into wheat and wages.'
+	},
 	'wiki-tuscan-fiorino': {
 		group: 'fx',
 		tier: 'C',

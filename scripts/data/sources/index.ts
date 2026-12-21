@@ -2955,6 +2955,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'wiki-kievan-rus-money': {
+		id: 'wiki-kievan-rus-money',
+		name: 'Wikipedia — Money of Kievan Rus’ (the kuna and the grivna of kuna)',
+		url: 'https://en.wikipedia.org/wiki/Money_of_Kievan_Rus%27',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Money of Kievan Rus’',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Money_of_Kievan_Rus%27',
+			retrieved: '2026-12-20'
+		}
+	},
 	'wiki-tuscan-fiorino': {
 		id: 'wiki-tuscan-fiorino',
 		name: 'Wikipedia — Tuscan fiorino (the lira of 1859)',

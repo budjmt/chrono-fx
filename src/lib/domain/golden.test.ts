@@ -3696,6 +3696,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1500)).toMatchObject({ tier: 'D' });
 		expect(silver(1450)).toMatchObject({ tier: 'E' });
 		near(amount(run(1, 'X-RUG', 1200, 'XAG', 1200, 'cti')) * OZ, 204, 1e-5);
+		// The grivna of kuna beside it: 25 kuny of 2 g, 50 g (D); in the twelfth century 50 of 1 g (E).
+		near(amount(run(1, 'X-RUK', 1050, 'XAG', 1050, 'cti')) * OZ, 50, 1e-5);
+		expect(run(1, 'X-RUK', 1050, 'XAG', 1050, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-RUK', 1150, 'XAG', 1150, 'cti')).toMatchObject({ tier: 'E' });
 	});
 
 	it('weighs the Persian daric and the Sasanian drachm by their metal (R-024)', () => {

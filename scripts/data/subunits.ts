@@ -204,6 +204,13 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			'each Taro being subdivided into 20'
 		])
 	},
+	'X-RUK': {
+		units: [unit(20, 'nogata', 'nogaty'), unit(25, 'kuna', 'kuny'), unit(50, 'rezana', 'rezany')],
+		cite: wiki(
+			"Money of Kievan Rus'",
+			'The early grivna could be divided into 20 nogatÿ, 25 kunÿ, or 50 rezanÿ.'
+		)
+	},
 	'X-XTB': {
 		units: [unit(15, 'skar')],
 		cite: wiki('Tibetan tangka', 'It was subdivided into 15 skar')

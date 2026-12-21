@@ -2855,3 +2855,13 @@ Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Ba
 ### The last gaps of the Americas and Oceania (2026-12-20, R-136)
 
 Saint Pierre and Miquelon's franc (1890–1959, Wikipedia), British Honduras's Jamaica currency (1784–1854, Chalmers 1893), the Japanese Oceanian pound (1942–45, without a value), sterling in the Leeward and Windward Islands from their acts of 1840–64 (Chalmers), and the Spanish dollar to 1826. Details in [R-136's report, §14](investigations/R-136-silver-pesos/REPORT.md#14-the-last-gaps-in-the-americas-and-oceania-2026-12-20).
+
+### The grivna of kuna (2026-12-20)
+
+- **Grivna of kuna (`X-RUK`, 1001–1199):** Kievan Rus' reckoned in kuny beside the grivna of silver. The kuna was first
+  the dirham, then also the Western denarius, and the word had meant a marten skin. Wikipedia, "Money of Kievan Rus'":
+  "1 kuna = 2 g of silver = 1/25 grivna" in the tenth and eleventh centuries, so the grivna of kuna is 50 g (derived),
+  tier D; in the twelfth century the kuna "became twice as light and was not 1/25, but 1/50 grivna", still about 50 g,
+  tier E. Fineness not given, taken as fine. Sub-units 20 nogaty, 25 kuny, 50 rezany. It ends when the flow of foreign
+  coin dried up, which the article puts in the twelfth century; no link joins it to the grivna of silver, which ran
+  beside it. The aliases "kuna", "nogata" and "rezan" move to it from the grivna of silver. No picture yet.

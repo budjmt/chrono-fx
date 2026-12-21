@@ -85,6 +85,8 @@ const SHARED: Record<string, CurrencyId[]> = {
 	'Argentine peso': ['ARM', 'ARL', 'ARP', 'ARS'],
 	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
 	// Beside the Italian lira of 1862 (its own name): Napoleon's, Venice's of 1848, Tuscany's of 1859.
+	// Rus' reckoned in grivnas of silver and of kuna; "the grivna" on the kuna's page is its own.
+	grivna: ['X-RUG', 'X-RUK'],
 	'Italian lira': ['X-ITK', 'X-ITE', 'X-ITT']
 };
 

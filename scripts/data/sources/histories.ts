@@ -2125,6 +2125,18 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-RUK',
+		excerpts: [
+			en(
+				wiki("Money of Kievan Rus'", [
+					'The early grivna could be divided into 20 nogatÿ, 25 kunÿ, or 50 rezanÿ. It has been thought that these names derived from various types of fur that these coins could be exchanged for, as the word kuna (Church Slavonic: кѹна́, modern Russian and Ukrainian: ку́на) originally meant a marten-skin.',
+					"Kuna is a weight and monetary unit, as well as the name of the coins used in Kievan Rus' and the Russian lands from the 10th to 15th centuries. The circulation of money in Rus' arose at the beginning of the 9th century due to the massive penetration into the Rus' lands of the eastern dirham weighing 2.73 g which gets the name \"Kuna\".",
+					"As the currency of Kievan Rus', kuna was 1/25 grivna in the 10th–11th centuries, 1/50 grivna before the beginning of the 13th century. A “Kuna system” has taken shape: 1 kuna = 2 g of silver = 1/25 grivna = 2 rezanas = 6 vekshas."
+				])
+			)
+		]
+	},
+	{
 		id: 'X-RUG',
 		excerpts: [
 			en(

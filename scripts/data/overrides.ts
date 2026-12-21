@@ -659,6 +659,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XDH': ['SY', 'IQ', 'EG', 'IR', 'SA', 'ES', 'TN', 'MA'],
 	'X-RUM': ['RU'],
 	'X-RUG': ['RU', 'UA', 'BY'], // Kievan Rus' and Novgorod
+	'X-RUK': ['RU', 'UA', 'BY'],
 	'X-ESM': ['ES'],
 	'X-INT': ['IN', 'PK', 'BD'], // the Delhi Sultanate
 	'X-ING': ['IN'], // the Gupta empire
@@ -833,6 +834,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-XMS': ['Francia'],
 	'X-XUD': ['Damascus'],
 	'X-RUG': ["Kievan Rus'", 'Novgorod'],
+	'X-RUK': ["Kievan Rus'", 'Novgorod'],
 	'X-INT': ['Delhi'],
 	'X-IND': ['Delhi'],
 	'X-INC': ['Gujarat'],
