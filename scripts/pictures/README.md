@@ -565,8 +565,9 @@ have only a Canadian note's photograph, filed with them by mistake, as are Canad
 Columbia has the crown side of the Government's gold 10 dollars of 1862, a trial issue (1864,1203.2); the museum has no
 photograph of its other side, only of the coin's ticket, and its 20 dollars (1864,1203.1) is "not available for
 download". The Bank of Canada Museum photographs both sides of notes issued at Victoria by Macdonald & Co. (1863) and
-the Bank of British North America (1859–1860), but states no licence; the Royal BC Museum's three Macdonald notes are
-licensed only on application. Neither was used.
+the Bank of British North America (1859–1860); its pages state no licence, but each image is stamped "© Bank of Canada /
+Banque du Canada" across the note, and the user decided (2026-12-21) not to use them. The Royal BC Museum's three
+Macdonald notes are licensed only on application. Neither was used.
 
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's

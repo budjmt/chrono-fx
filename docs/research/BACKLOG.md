@@ -4429,9 +4429,11 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   Musée de l'Arche has no online catalogue.
   The Bank of Canada Museum photographs both sides of Victoria notes of Macdonald & Co. (6 September 1863; 1, 5 and
   10 dollars) and the Bank of British North America (1859–1860, 1867), and gilded-silver patterns of the 1862 10 and
-  20 dollars, at 800 pixels, but states no licence and has no terms page. The Royal BC Museum's three Macdonald notes
-  (981.160.1A–C) are licensed only on application. Neither was used: whether the Bank of Canada Museum's scans of
-  these notes may be used is for the user.
+  20 dollars, at 800 pixels. Its pages state no licence and it has no terms page, but the images carry a large
+  "© Bank of Canada / Banque du Canada" watermark over the note (seen on the 1 dollar of 1863, 1963.0053.00046.000;
+  scripts are refused with 403). The Royal BC Museum's three Macdonald notes (981.160.1A–C) are licensed only on
+  application. **Decided by the user, 2026-12-21:** the Bank of Canada Museum's scans aren't used, for the watermark's
+  copyright claim; neither are the Royal BC Museum's.
   Also without result that day: the Berlin Münzkabinett's catalogue (ikmk.smb.museum; Somalia, Somaliland, Gambia,
   Saint-Pierre, Miquelon, Salomonen, Solomon, Gourdes, Haiti), Dresden's Münzkabinett (SKD, the same words; its
   Haitian items are coins), the Kunsthistorisches Museum (khm.at/kunstwerke) and the Rijksmuseum (its Haitian coins
