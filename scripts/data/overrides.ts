@@ -35,6 +35,8 @@ export interface Override {
 	economyProxy?: boolean;
 	/** Currency.goldStandard. */
 	goldStandard?: { from: number; to: number; note: string };
+	/** Territories that used the currency but that CLDR doesn't list for it (R-136). */
+	moreIssuers?: string[];
 }
 
 /** Monetary unions and shared currencies. */
@@ -63,7 +65,7 @@ export const OVERRIDES: Record<string, Override> = {
 	NZD: { aliases: ['Cook Islands dollar', 'Niue dollar', 'Pitcairn Islands dollar'] },
 	AUD: { aliases: ['Kiribati dollar', 'Tuvaluan dollar'] },
 	DKK: { aliases: ['Greenlandic krone', 'grønlandsk krone'] },
-	CAD: { aliases: ['New Brunswick dollar', 'British Columbia'] },
+	CAD: { aliases: ['New Brunswick dollar', 'British Columbia', 'Prince Edward Island dollar'] },
 	// Named after a country code that no longer exists; prices are in the successor's data.
 	BUK: { economy: 'MM' },
 	TPE: { economy: 'TL' },
@@ -111,6 +113,9 @@ export const OVERRIDES: Record<string, Override> = {
 	BRR: { name: 'Brazilian Cruzeiro Real' },
 	GBP: {
 		aliases: ['sterling', 'quid', 'pound'],
+		// R-136: the Leeward and Windward Islands, which made sterling their money of account in
+		// 1840–64 (Chalmers 1893, pp. 78 and 91).
+		moreIssuers: ['AG', 'DM', 'KN', 'LC', 'MS', 'VC'],
 		// "By weight of metal" follows history, not the data's metal: the pound's figures before
 		// 1789 are in silver (Allen–Unger), but Newton's guinea of 1717 overvalued gold and put
 		// Britain on gold in practice; it left gold in 1931. Decided 2026-12-07.
@@ -781,7 +786,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XFL': ['IT'],
 	'X-XLT': ['FR'], // the kingdom of France
 	'X-XRG': ['DE'], // the Rhineland electors
-	'X-XSD': ['ES', 'MX', 'PE', 'BO'], // Spain, and its mints at Mexico City, Lima and Potosí
+	'X-XSD': ['ES', 'MX', 'PE', 'BO', 'GT', 'SV', 'HN', 'NI', 'CR'], // Spain, and its mints at Mexico City, Lima, Potosí and Guatemala
 	'X-XTF': ['IT'], // Tuscany
 	'X-XVD': ['IT'], // Venice
 	'X-XVL': ['IT'],

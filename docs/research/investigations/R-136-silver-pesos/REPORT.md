@@ -357,3 +357,21 @@ The catalogue takes ISO 4217 codes from CLDR but skips those CLDR marks as not l
 
 **Ecuador, added later the same day.** The user saved Suárez Giordano's article (*Ecuador Debate* 31, April 1994, pp. 165–168). It gives the UVC's rule, not its values: each day it rose with the consumer price index of the month before last, UVC(t) = UVC(end of last month) × (IPC(t−1) / IPC(t−2))^(d/m) (p. 166, the formula partly garbled in the scan). From 10,000 sucres on 28 May 1993 (Wikipedia), on the IMF's monthly index for Ecuador, it comes to 10,957 sucres in October 1993. The article has 100 UVC at "cerca de S/.1.100.000" that month. `ECV` is entered for 1993–1999 as yearly averages so derived, C. A lag of two months instead gives 11,184 for October 1993 and averages 1–2% higher. The UVC ended with dollarisation on 9 January 2000. Its last value, about 64,500 sucres (derived), would come to about 2.58 US dollars at 25,000 sucres to the dollar; no source for its conversion was read.
 
+## 14. The last gaps in the Americas and Oceania (2026-12-20)
+
+Each country's years were checked against the catalogue, and Wikipedia's currency articles for the region again. Added as the user decided:
+
+| Change | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| `X-PMF`, Saint Pierre and Miquelon franc | 1890–1959 | the French franc to 1945, then the CFA franc; 50 to the new franc in 1960 | B (C, D where the franc is) | Wikipedia |
+| `X-BZC`, British Honduras's Jamaica currency | 1784–1854 | £1 10s 9d to sterling (derived from the dollar at 6s 8d and 4s 4d), then £1 13s 4d from 1825; 3 dollars to its pound in 1855 | C, B | Chalmers (1893), pp. 140–143 |
+| `X-XOP`, the Japanese Oceanian pound | 1942–1945 | no value | – | Wikipedia |
+| Sterling in the Leeward and Windward Islands | St Vincent 1840, St Lucia 1841, Dominica 1842, Antigua 1847, St Kitts 1849, Montserrat 1864, to 1948 | issuers of `GBP` | – | Chalmers, pp. 78 and 91 |
+| Montserrat in the BWI dollar | 1949–1965 | issuer of `X-XWD` | – | – |
+| The Spanish dollar to 1826 | Bolivia, and Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica | `X-XSD` ends in 1826, not 1821 | – | Potosí struck it to 1825 |
+| The Prince Edward Island dollar (1871–1873) | – | an alias of `CAD` | – | Wikipedia |
+
+- **Sterling.** CLDR doesn't list the islands for sterling, so the catalogue's overrides gained `moreIssuers`, and `EXTRA_PERIODS` gives the history the same years.
+- **The Oceanian pound.** No source read gives its value. Malaya's occupation dollar was issued at par with the Malayan dollar (Wikipedia), but nothing read says the same of this one.
+- **Still open.** Honduras's and Nicaragua's years between the federation's reales and their own pesos (1859–61, 1859–77), and the years with a currency but no rate: Colombia 1847–70 and 1886–1906, Paraguay 1856–1922, Uruguay 1862–70 and 1875–85, Nicaragua 1930–45.
+

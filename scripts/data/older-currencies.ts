@@ -1532,6 +1532,76 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// R-136: Saint Pierre and Miquelon's franc: local notes from 1890, the CFA franc's value from 1945.
+		id: 'X-PMF',
+		name: 'Saint Pierre and Miquelon franc',
+		aliases: ['franc', 'Saint-Pierre-et-Miquelon', 'Saint Pierre and Miquelon'],
+		issuers: ['PM'],
+		region: 'americas',
+		years: [1890, 1959],
+		economy: 'FR',
+		economyProxy: true,
+		cite: wiki(
+			'Saint Pierre and Miquelon franc',
+			'These were supplemented with local banknotes of the Banque des Îles Saint-Pierre-et-Miquelon from 1890.'
+		),
+		units: {
+			units: [u(100, 'centime', 'centimes')],
+			quote: 'aluminium 1 and 2 francs coins',
+			cite: wiki('Saint Pierre and Miquelon franc', 'aluminium 1 and 2 francs coins struck in 1948')
+		}
+	},
+	{
+		// R-136: British Honduras kept Jamaica currency, £sd with the dollar at 6s 8d, from 1784 to 1855 (Chalmers 1893, pp. 140–143).
+		id: 'X-BZC',
+		name: 'British Honduras currency (1784–1855)',
+		aliases: ['Jamaica currency', 'Bay currency', 'British Honduras', 'Belize', 'pound'],
+		issuers: ['BZ'],
+		region: 'americas',
+		years: [1784, 1854],
+		economy: 'GB',
+		economyProxy: true,
+		cite: book(
+			'chalmers-1893',
+			140,
+			'Jamaica currency, and all former debts contracted in Bay currency'
+		),
+		units: {
+			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
+			quote: 'the basis of',
+			cite: book('chalmers-1893', 140, 'the basis of')
+		}
+	},
+	{
+		// R-136: the Japanese government's pound for occupied Oceania. No source gives its value.
+		id: 'X-XOP',
+		name: 'Japanese government-issued Oceanian pound',
+		aliases: [
+			'Japanese invasion money',
+			'Oceania',
+			'Guam',
+			'Gilbert Islands',
+			'Solomon Islands',
+			'New Guinea',
+			'Palau',
+			'Caroline Islands',
+			'Mariana Islands'
+		],
+		issuers: ['PG', 'SB', 'KI', 'GU', 'PW', 'FM', 'MP', 'NR'],
+		region: 'oceania',
+		years: [1942, 1945],
+		economy: 'AU',
+		economyProxy: true,
+		cite: wiki(
+			'Japanese government–issued Oceanian pound',
+			'The pound was one of several issues of'
+		),
+		units: {
+			units: [u(20, 'shilling', 'shillings')],
+			quote: 'One pound was subdivided into 20 shillings.'
+		}
+	},
+	{
 		id: 'X-BOS',
 		name: 'Bolivian sol',
 		aliases: ['sol', 'soles', 'escudo', 'Bolivia', 'Potosí'],

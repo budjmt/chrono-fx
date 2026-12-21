@@ -5300,6 +5300,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The URV “was converted to a new currency, the real, at parity (i.e., 1 real = 1 URV = CR$2,750)”.'
 	}),
+	link('X-PMF', 'FRF', '1960-01-01', 50, 'B', {
+		...WIKI('Saint Pierre and Miquelon franc', '2026-12-20'),
+		note: 'The islands “adopted the new franc, with 50 old francs = 1 new franc”.'
+	}),
+	link('X-BZC', 'X-BZH', '1855-02-21', 1 / 3, 'B', {
+		...OFFICIAL(
+			'X-BZC → X-BZH',
+			book('chalmers-1893', 142, 'A further provision of the Act abolished the old Jamaica')
+		),
+		note: 'The act of 1855 kept accounts in dollars and rials and abolished the old Jamaica currency, in which the dollar was 6s 8d: three dollars to its pound.'
+	}),
 	link('X-PEB', 'X-PEI', '1880-11-13', 8, 'B', {
 		...OFFICIALS(
 			'X-PEB → X-PEI',
@@ -6005,11 +6016,12 @@ export const PRE_ISO: Currency[] = [
 			'franc des Antilles',
 			'Guadeloupe',
 			'Martinique',
-			'French Guiana'
+			'French Guiana',
+			'Saint Pierre and Miquelon'
 		],
 		symbol: 'F',
 		minorUnits: 2,
-		issuers: ['FR', 'GP', 'MQ', 'GF'], // R-136: the Antilles and Guiana, at par from July 1944 (R-104)
+		issuers: ['FR', 'GP', 'MQ', 'GF', 'PM'], // R-136: the Antilles and Guiana, at par from July 1944 (R-104); Saint Pierre before 1890
 		region: 'europe',
 		validFrom: 1795,
 		validTo: 1959,
@@ -6161,7 +6173,7 @@ export const PRE_ISO: Currency[] = [
 		],
 		symbol: 'BWI$',
 		minorUnits: 2,
-		issuers: ['TT', 'BB', 'GY', 'GD', 'LC', 'VC', 'DM', 'KN', 'AG'],
+		issuers: ['TT', 'BB', 'GY', 'GD', 'LC', 'VC', 'DM', 'KN', 'AG', 'MS'],
 		region: 'americas',
 		validFrom: 1949,
 		validTo: 1965,
@@ -6583,6 +6595,18 @@ export const PRE_ISO: Currency[] = [
  * 1975, Burkina Faso 1984, Central Africa 1993). `to` undefined = still in use.
  */
 export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: number }[] = [
+	// R-136: the islands' sterling, from the acts making it their money of account to the BWI dollar.
+	...(
+		[
+			['VC', 1840],
+			['LC', 1841],
+			['DM', 1842],
+			['AG', 1847],
+			['KN', 1849],
+			['MS', 1864]
+		] as const
+	).map(([area, from]) => ({ area, id: 'GBP', from, to: 1948 })),
+	{ area: 'MS', id: 'X-XWD', from: 1949, to: 1965 },
 	...['SN', 'CI', 'BJ', 'BF', 'NE', 'TG'].map((area) => ({ area, id: 'XOF', from: 1945 })),
 	{ area: 'ML', id: 'XOF', from: 1945, to: 1962 },
 	{ area: 'MR', id: 'XOF', from: 1945, to: 1973 },

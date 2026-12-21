@@ -2851,3 +2851,7 @@ Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Ba
   It ends with Tuscany's annexation by Sardinia after the plebiscite of March 1860 (Wikipedia, "United Provinces of
   Central Italy"); no source dates the change of money itself, so the link to the Sardinian lira takes the
   annexation's month. Named so as not to join the Italian lira's entry. Picture: 5 centesimi of 1859 (CC BY-SA 3.0).
+
+### The last gaps of the Americas and Oceania (2026-12-20, R-136)
+
+Saint Pierre and Miquelon's franc (1890–1959, Wikipedia), British Honduras's Jamaica currency (1784–1854, Chalmers 1893), the Japanese Oceanian pound (1942–45, without a value), sterling in the Leeward and Windward Islands from their acts of 1840–64 (Chalmers), and the Spanish dollar to 1826. Details in [R-136's report, §14](investigations/R-136-silver-pesos/REPORT.md#14-the-last-gaps-in-the-americas-and-oceania-2026-12-20).

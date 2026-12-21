@@ -490,7 +490,7 @@ export function buildCatalog(): Catalog {
 		// ISO 4217 codes start with the issuing country's ISO 3166 code (JPY → JP), so use it as
 		// the primary issuer when present; it is listed first and determines the region.
 		const primary = a.issuers.has(code.slice(0, 2)) ? code.slice(0, 2) : undefined;
-		const issuers = [...a.issuers].sort((x, y) =>
+		const issuers = [...new Set([...a.issuers, ...(o.moreIssuers ?? [])])].sort((x, y) =>
 			x === primary ? -1 : y === primary ? 1 : x.localeCompare(y)
 		);
 		const stillCurrent = a.to.some((t) => t === undefined);

@@ -4596,6 +4596,49 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	// R-136: Saint Pierre and Miquelon's franc, and British Honduras's Jamaica currency.
+	{
+		id: 'X-PMF',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1890, 1945],
+		tier: 'B',
+		note: 'The French franc, with local notes in francs; Canadian dollars circulated at 5.4 francs.',
+		cite: wiki(
+			'Saint Pierre and Miquelon franc',
+			'The exchange rate of 5.4 francs = 1 dollar was used on the island'
+		)
+	},
+	{
+		id: 'X-PMF',
+		to: 'XOF',
+		ratio: 1,
+		years: [1946, 1959],
+		tier: 'B',
+		note: 'A franc tied to the CFA franc, as in Réunion, which spared it some of the French franc’s devaluations.',
+		cite: wiki(
+			'Saint Pierre and Miquelon franc',
+			'Saint Pierre and Miquelon adopted a franc tied to the'
+		)
+	},
+	{
+		id: 'X-BZC',
+		to: 'GBP',
+		ratio: (6 + 8 / 12) / (4 + 4 / 12),
+		years: [1784, 1824],
+		tier: 'C',
+		note: 'Jamaica currency, in which the Spanish dollar was 6s 8d, against the dollar’s 4s 4d in sterling, the rating the order of 1825 used: £1 10s 9d currency to the pound sterling (derived).',
+		cite: book('chalmers-1893', 140, 'the basis of')
+	},
+	{
+		id: 'X-BZC',
+		to: 'GBP',
+		ratio: 5 / 3,
+		years: [1825, 1854],
+		tier: 'B',
+		note: 'From 1825 the colony, like Jamaica, rated the British shilling at a quarter-dollar, 1s 8d currency: £1 13s 4d currency to the pound sterling.',
+		cite: book('chalmers-1893', 141, 'British Honduras copied Jamaica in this proceeding.')
+	},
 	...INDEX_UNIT_PEGS,
 	...UVC_PEGS,
 	// R-136: the URV, at par with the dollar.

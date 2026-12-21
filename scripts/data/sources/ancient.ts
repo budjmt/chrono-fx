@@ -2394,9 +2394,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'international',
-		// From the reform of 1497 to Mexico's independence (1821), whose peso carried it on.
+		// From the reform of 1497 to Mexico's independence (1821), whose peso carried it on; Potosí
+		// struck it to 1825, and Bolivia and Central America used it until their own coins (R-136).
 		validFrom: 1497,
-		validTo: 1821,
+		validTo: 1826,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Spanish dollar'
@@ -7109,6 +7110,20 @@ const SPDOLLAR_STANDARDS: Standard[] = [
 		high: 24.443,
 		tier: 'B',
 		how: 'The Spanish dollar of 1772: 8½ to a mark, 0.9028 fine, 24.443 g of silver (perhaps 0.89 fine in fact).',
+		cites: [
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'wiki-spdollar'
+	},
+	{
+		years: [1822, 1826],
+		grams: 24.443,
+		low: (24.443 * 0.89) / 0.9028,
+		high: 24.443,
+		tier: 'C',
+		how: 'The dollar of 1772 carried on in Bolivia and Central America until their own coins (R-136): 24.443 g of silver.',
 		cites: [
 			SPANISH(
 				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
