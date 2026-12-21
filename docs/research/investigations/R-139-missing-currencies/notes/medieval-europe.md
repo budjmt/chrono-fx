@@ -323,7 +323,7 @@ Problems:
 ### Cross-checks
 
 - Á. da Veiga Coimbra, "Noções de numismática ibérica (III)", _Revista de História_ (São Paulo), no. 35 (year not
-  checked), p. 247, https://revistas.usp.br/revhistoria/article/download/107066/105636/189351 : "D. Duarte fêz
+  checked), p. 245, https://revistas.usp.br/revhistoria/article/download/107066/105636/189351 : "D. Duarte fêz
   cunhar em ouro os escudos; em prata os riais ou liais; em bilhão os riais brancos; em cobre os ceitis e riais
   pretos ... riais pretos também em cobre, com o valor computado em 3 1/2 libras." And (p. 242, list of João I's
   coins): "Reaes de 10 soldos", "Reaes de 3 1/2 libras", "Meios reaes cruzados de 35 soldos". The faces agree with
@@ -349,7 +349,7 @@ Problems:
 - **Sub-units:** Wikipedia "Portuguese dinheiro": "For accounting purposes, twelve dinheiros equalled one soldo and
   twenty soldos equal one libra (pound)." Henriques p. 55–56 (l. s. d.).
 - **Link:** `X-PTL` → `X-PTR`, 1435, ratio 35 (libras per real branco), tier C. Henriques p. 184 n. 8 and p. 185;
-  Coimbra p. 247 for the real preto of 3½ libras. Note that `X-PTR` itself has no values between 1430 and 1688 in
+  Coimbra p. 245 for the real preto of 3½ libras. Note that `X-PTR` itself has no values between 1430 and 1688 in
   `ancient.ts` (`PEÇA_STANDARDS` starts 1688). The leal gives the real branco 0.263 g of silver in 1436 (derived,
   2.63 / 10), a starting value for `X-PTR` if wanted; and `X-PTR`'s start year should then move to 1435.
 

@@ -591,6 +591,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
 		'East African shilling',
 		'replacing the short-lived East African florin at a rate of 2 shillings to 1 florin'
+	],
+	// R-139
+	[
+		'Myanmar kyat',
+		'The silver kyat was equivalent to the Indian rupee, which replaced the kyat after Burma was conquered by the British.'
 	]
 ];
 
@@ -3785,10 +3790,21 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Prussia kept the name Reichsthaler for a lighter coin, with about two-thirds of the silver: 16.704 g against 25.75 g (derived). Each converts by its own value, not through this link.'
 	}),
-	link('X-DEL', 'X-DEG', '1875', 2.5 / 3, 'D', {
-		...OFFICIALS('X-DEL → X-DEG', book('shaw-1895', 385, 'marks Hamburger courant')),
+	// R-139: the rate is the statute's, not derived.
+	link('X-DEL', 'X-DEG', '1875', 1 / 1.2, 'A', {
+		...OFFICIALS(
+			'X-DEL → X-DEG',
+			doc(
+				'de-reichsgoldmuenzen-1871',
+				'8 Mark 5⅓ Schilling lübischer und hamburgischer Kurant-Währung'
+			),
+			doc(
+				'de-muenzgesetz-1873',
+				'die Mark lübischer oder hamburgischer Kurantwährung zum Werthe von 1'
+			)
+		),
 		informational: true,
-		note: 'Prussian thalers passed at 2½ marks courant by 1850, and the thaler became three marks of the Empire: 0.83 mark courant to the new mark (derived). The year is Hamburg’s; Lübeck’s own last day is not sourced. Each converts by its own value, not through this link.'
+		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 8 marks 5⅓ schillings in Lübeck and Hamburg courant, and the Coinage Act of 9 July 1873 the courant mark at 1⅕ marks: 0.833 mark courant to the new mark (derived). Hamburg’s and Lübeck’s courant coins were withdrawn in 1875. Each converts by its own value, not through this link.'
 	}),
 	link('NLG', 'X-NLL', '1606', 1.9, 'B', {
 		...OFFICIALS(
@@ -5621,7 +5637,146 @@ export const LINEAGE: LineageLink[] = [
 			...(x.primarySuccessor ? { primarySuccessor: true } : {}),
 			...(x.primary ? { primary: true } : {})
 		}))
-	)
+	),
+	// R-139: display only.
+	link('X-CNW', 'X-CNH', '1160', 1000, 'D', {
+		...OFFICIALS(
+			'X-CNW → X-CNH',
+			book('von-glahn-1996', 53, 'Officially valued at the short-string rate of 770 cash'),
+			book('von-glahn-1996', 51, 'The new paper monies created in 1160, known as huizi')
+		),
+		informational: true,
+		note: 'The notes of 1160 were counted in guan, strings of a thousand cash as prices were written, at the short count of 770 coins. They were not paid out in coin after the first years, so the ratio is nominal. Each converts by its own value, not through this link.'
+	}),
+	link('X-CNH', 'X-CNZ', '1276', 50, 'D', {
+		...OFFICIALS(
+			'X-CNH → X-CNZ',
+			book('peng-1994', 425, [
+				'When the Mongols occupied the south in 1276, they used their zhongtong era notes to redeem the old vouchers.',
+				'The exchange price then was 1 string of zhongtong notes for 50 strings of the old vouchers.'
+			])
+		),
+		informational: true,
+		note: 'The Mongols redeemed the last Song paper money at fifty to a guan of Zhongtong notes. Peng takes the old notes to be Jia Sidao’s guanzi of 1264, each worth three huizi of the 18th term, so 150 huizi to the guan (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-CNZ', 'X-CNP', '1375', 30, 'D', {
+		...WIKI('Great Ming Treasure Note', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The Ming issued its own notes from 1375; the Yuan’s were not exchanged for them. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of Yuan notes was worth at its last point (1346, 1.243 g) with a string of Ming notes at issue (37.3 g) (derived), thirty to one.'
+	}),
+	link('X-CNP', 'X-CNW', '1505', 1.0717, 'D', {
+		...OFFICIALS(
+			'X-CNP → X-CNW',
+			book('peng-1994', 577, [
+				'Therefore a 1-string Certificate was equal to 1 copper cash.',
+				'after the hongzhi period [1488-1506], Treasure Certificates no longer had any significance in the monetary economy'
+			])
+		),
+		informational: true,
+		regional: true,
+		note: 'After the Hongzhi reign the notes no longer counted in trade; silver and copper cash took their place, and cash is the catalogue’s next currency for China. A regional successor shown for the lineage, not a changeover. The ratio is the two currencies’ values in the app’s data for 1505, about one string to the cash (derived); Peng has a string worth one cash in 1488.'
+	}),
+	// R-139: display only.
+	link('X-DEB', 'X-DEG', '1872-07-01', (3 + 1 / 93) / 10, 'A', {
+		...OFFICIALS(
+			'X-DEB → X-DEG',
+			doc('de-reichsgoldmuenzen-1871', '3 1/93 Thaler Gold bremer Rechnung')
+		),
+		informational: true,
+		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 3 1/93 thalers gold, 0.301 thaler to the mark (derived); Wikipedia gives the same as “1 Thaler = 3+9⁄28 mark”. Bremen’s thaler stopped being legal tender on 1 July 1872. Each converts by its own value, not through this link.'
+	}),
+	link('X-CHG', 'CHF', '1839-01-01', 2.1, 'B', {
+		...OFFICIALS(
+			'X-CHG → CHF',
+			doc('liganda-chge', [
+				'Law on the adoption of a decimal currency in the French silver standard; effective 01.01.1839',
+				'10 : 21'
+			])
+		),
+		informational: true,
+		note: 'Geneva went over to the Genevan franc, equal to the French franc of 4.5 g of silver, on 1 January 1839: 10 francs for 21 florins. It became the Swiss franc at par in 1851. Geneva never took the Swiss franc of 1804, so the app’s franc of those years (6⅔ g) does not apply to it. Each converts by its own value, not through this link.'
+	}),
+	// R-139: display only.
+	link('X-MMS', 'X-MMR', '1886', 1, 'C', {
+		...WIKI('Myanmar kyat', '2026-12-20'),
+		informational: true,
+		note: 'Mindon’s silver kyat “was equivalent to the Indian rupee, which replaced the kyat after Burma was conquered by the British” in 1885. Each converts by its own value, not through this link.'
+	}),
+	// R-139: display only.
+	link('X-SEM', 'X-SED', '1534', 4, 'C', {
+		...OFFICIALS(
+			'X-SEM → X-SED',
+			book(
+				'edvinsson-2010',
+				142,
+				'The minted daler or riksdaler must be distinguished from the daler as the unit of account, which was set equal to 4 marks from the 1570s onwards.'
+			),
+			book('edvinsson-2010', 142, 'In the 1530s, one silver daler was worth between 3 and 4 marks')
+		),
+		informational: true,
+		note: 'The daler of account was 4 marks. Edvinsson dates the fixed count to the 1570s; in the 1530s the silver daler went for 3 to 4 marks. The app counts the daler as 4 marks from 1534. Each converts by its own value, not through this link.'
+	}),
+	link('X-PTL', 'X-PTR', '1435', 35, 'C', {
+		...OFFICIALS(
+			'X-PTL → X-PTR',
+			book(
+				'henriques-2008',
+				185,
+				'From 1435 onwards, the real (or real branco) replaced the libra as the money of account.'
+			),
+			book('henriques-2008', 186, 'Branco or de dez reais 1415 35 0.796 0.254'),
+			book(
+				'coimbra-1958',
+				245,
+				'riais pretos também em cobre, com o valor computado em 3 1/2 libras.'
+			)
+		),
+		informational: true,
+		note: 'From 1435 the real branco replaced the libra as the money of account. It was struck at 35 libras, as ten reais of three and a half; the copper real preto, a tenth of it, was 3½ libras. Each converts by its own value, not through this link.'
+	}),
+	// R-139: display only.
+	link('X-AMT', 'X-OTA', '1375', 1.335, 'D', {
+		...WIKI('Armenian Kingdom of Cilicia', '2026-12-20'),
+		informational: true,
+		regional: true,
+		note: 'The kingdom’s silver, “called dram and tagvorin”, ended with the fall of Sis to the Mamluks in 1375. Cilicia passed to the Mamluks and the Ramazanids, and to the Ottomans in the 16th century; the akçe is the catalogue’s next silver unit for the land. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ silver in the app’s data for 1375 (derived; the takvorin’s figure is a rough bound).'
+	}),
+	link('X-XTA', 'X-OTA', '1461', 2.746, 'D', {
+		...OFFICIALS(
+			'X-XTA → X-OTA',
+			book('grierson-doc5-1999', 38, [
+				'they were reckoned between 30 and 40 to the hyperpyron',
+				'they were reckoned 14 to the hyperpyron instead of 16'
+			])
+		),
+		informational: true,
+		regional: true,
+		note: 'The Ottomans took Trebizond in 1461. In the 1430s its aspers went 30 to 40 to the hyperpyron, and the Ottoman akçe 14, so an akçe was worth 2 to 3 of them (derived). A regional successor shown for the lineage, not a changeover: no source gives a rate at the conquest. The ratio is the two units’ silver in the app’s data for 1461 (derived).'
+	}),
+	link('X-INT', 'X-BDT', '1338', 0.95, 'D', {
+		...OFFICIALS(
+			'X-INT → X-BDT',
+			doc(
+				'thomas-1866',
+				'The standard of the Bengal coinage was necessarily, like the pieces themselves, a mere imitation of imperial mint quantities'
+			)
+		),
+		informational: true,
+		note: 'Bengal’s governors struck the Delhi Sultanate’s tanka until Fakhruddin Mubarak Shah made himself independent in 1338; the sultans kept its form, at 166 grains. No source gives a rate between the two. By silver, about 0.95 Delhi tanka to Bengal’s (derived).'
+	}),
+	link('X-BDT', 'X-INM', '1576', 1.0772, 'D', {
+		...OFFICIALS(
+			'X-BDT → X-INM',
+			doc('wright-1907', [
+				'Bengal was subdued by Munim',
+				'and was absorbed into the Mughal Empire.'
+			])
+		),
+		informational: true,
+		regional: true,
+		note: 'In 1576 Bengal was conquered by Akbar’s general and absorbed into the Mughal Empire. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two coins’ silver in the app’s data for 1576 (derived).'
+	})
 ];
 
 /**

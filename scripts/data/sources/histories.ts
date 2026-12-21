@@ -9909,10 +9909,17 @@ export const HISTORIES: History[] = [
 		id: 'X-PTR',
 		excerpts: [
 			en(
-				wiki('Portuguese real', [
-					'The first real was introduced by King Fernando I around 1380.',
-					'By the beginning of the reign of King Duarte I in 1433, the real branco (equivalent to 840 dinheiros) had become the unit of account in Portugal. From the reign of King Manuel I (1495–1521), the name was simplified to real, coinciding with the switch to minting real coins from copper.'
-				])
+				book(
+					'henriques-2008',
+					185,
+					'By the years 1435 and 1436, Duarte I tried to halt the degradation of the coinage by constructing a wholly new system comprising strong gold and silver coins (escudo and leal, respectively), bullion (the real branco) and fiduciary copper currency (the real preto, worth 3,5 libras). From 1435 onwards, the real (or real branco) replaced the libra as the money of account.'
+				)
+			),
+			en(
+				wiki(
+					'Portuguese real',
+					'From the reign of King Manuel I (1495–1521), the name was simplified to real, coinciding with the switch to minting real coins from copper.'
+				)
 			),
 			en(
 				wiki('Portuguese real', [
@@ -11065,6 +11072,201 @@ export const HISTORIES: History[] = [
 					'imf-areaer-2012',
 					20,
 					'Effective April 2, 2012, the de jure exchange rate arrangement was reclassified to a managed float from a conventional peg to the Special Drawing Right (SDR) at K 8.50847 per SDR, with the elimination of the official exchange rate.'
+				)
+			)
+		]
+	},
+	// R-139
+	{
+		id: 'X-CNH',
+		excerpts: [
+			en(
+				wiki(
+					'Huizi (currency)',
+					'The Huizi (simplified Chinese: 会子; traditional Chinese: 會子; pinyin: huì zi), issued in the year 1160, was the official paper money of the Chinese Southern Song dynasty.'
+				)
+			),
+			en(
+				book('von-glahn-1996', 248, [
+					'The new paper currency (huizi) instituted in 1160 linked the monetary system to silver'
+				])
+			),
+			en(
+				book('von-glahn-1996', 53, [
+					'Officially valued at the short-string rate of 770 cash, the market rate of huizi declined from 750 cash in 1186 to 620 cash in 1195, and then to 300 cash by 1210.',
+					'At their nadir in the 1230s, huizi traded at a mere 50 cash.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CNP',
+		excerpts: [
+			en(
+				wiki('Great Ming Treasure Note', 'They were first issued in 1375 under the Hongwu Emperor.')
+			),
+			en(book('von-glahn-1996', 71, 'from the first the Ming baochao were nonconvertible.')),
+			en(
+				book(
+					'von-glahn-1996',
+					72,
+					'In 1390, officials reported that in the markets of Jiangnan the one-guan note had an exchange value of only 250 cash, a mere one-fourth of its nominal value.'
+				)
+			),
+			en(
+				book(
+					'von-glahn-1996',
+					74,
+					"At the time of Yongle's death in 1425 the baochao circulated at less than 2 percent of their face value."
+				)
+			)
+		]
+	},
+	// R-139
+	{
+		id: 'X-DEB',
+		excerpts: [
+			de(
+				doc('dewiki-taler-gold', [
+					'Bremen war im 18. und 19. Jahrhundert das einzige Gebiet innerhalb des Heiligen Römischen Reichs bzw. des Deutschen Bundes, in dem bereits vor 1872 ein Goldstandard galt.',
+					'Tatsächlich in Gold geprägte Taler Gold wurden als offizielle Währungsmünzen in Bremen nie ausgegeben.'
+				])
+			),
+			en(
+				wiki('Bremen thaler', [
+					'French and North German gold pistoles were easily available and of stable quality & value.',
+					'Hence Bremen accepted the gold standard at 5 Thaler Gold to the 6.0-gram pistole, and retained it until 1873 even after the other North German states switched to the Conventionsthaler.'
+				])
+			),
+			en(
+				book('shaw-1895', 388, [
+					'the merchants of Mecklenburg, Hanover, and Brunswick kept their accounts in gold pistoles'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CHG',
+		excerpts: [
+			en(
+				book(
+					'kelly-cambist-1821',
+					152,
+					'merchants and bankers carry on foreign trade and the business of exchange in Livres of 20 Sols, or 240 Deniers, which is called current money; but shopkeepers and other local traders mostly keep their accounts in Florins, each consisting of 12 Sous or Sols, and each Sol of 4 Quarts, or 12 Deniers.'
+				)
+			),
+			en(
+				doc('liganda-chge-history', [
+					'As the Swiss constitution of that time did not foresee a common monetary standard, Geneva did not adopt the Swiss Franc as accounting unit but restored the Genevan Florin in the pre-Napoleonic standard.'
+				])
+			)
+		]
+	},
+	// R-139
+	{
+		id: 'X-MMS',
+		excerpts: [
+			en(
+				doc('yule-ava-1858', [
+					'It is well known that the Burmese have no coinage.',
+					'Silver bullion is, according to a system at once rude and complicated, the medium of their transactions'
+				])
+			),
+			en(
+				wiki(
+					'Konbaung dynasty',
+					"In 1857, the crown inaugurated a full-fledged system of cash taxes and salaries, assisted by the country's first standardised silver coinage."
+				)
+			)
+		]
+	},
+	// R-139
+	{
+		id: 'X-SEM',
+		excerpts: [
+			en(
+				book(
+					'edvinsson-2010-ch3',
+					73,
+					'Due to successive debasement of the coin, the mark penningar deteriorated relative to the silver mark during the Middle Ages, from 1:3 in the second half of the 13th century to 1:16 in the late 1510s.'
+				)
+			),
+			en(
+				book(
+					'edvinsson-2010-ch3',
+					82,
+					'During this period the örtug was struck as a coin for the first time, copying the German Witten.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PTL',
+		excerpts: [
+			en(
+				book(
+					'henriques-2008',
+					184,
+					'Successive, gradually poorer coins were issued depriving the Portuguese libra of nearly all its metallic content.'
+				)
+			),
+			en(
+				wiki(
+					'Portuguese dinheiro',
+					'The first Portuguese coins were issued by the first king, Afonso I. Some time after 1179, he ordered the issue of coins in denominations of half a dinheiro (called a mealha) and one dinheiro.'
+				)
+			)
+		]
+	},
+	// R-139
+	{
+		id: 'X-AMT',
+		excerpts: [
+			en(
+				wiki('Armenian Kingdom of Cilicia', [
+					'Gold and silver coins, called dram and tagvorin, were struck at the royal mints of Sis and Tarsus.',
+					'Het’um also struck coins with his figure on one side, and with the name of the sultan on the other.'
+				])
+			),
+			en(
+				doc(
+					'anj-1978',
+					'The Armenian national coinage was modelled instead on the Islamic dirham, adopting its traditional weight and fineness, but achieving a higher standard of reliability'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XTA',
+		excerpts: [
+			en(
+				wiki('Empire of Trebizond', [
+					'He was the first ruler to issue silver coins, which were known as aspers.',
+					'the export of its own rich natural resources—notably Pontic silver, alum, and agricultural goods like wine and hazelnuts'
+				])
+			),
+			en(
+				book(
+					'grierson-doc5-1999',
+					37,
+					'The aspri comnenati are the coins of Trebizond, a city in a position to exploit important silver mines lying on the route to Erzurum'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BDT',
+		excerpts: [
+			en(
+				wiki('Bengal Sultanate', [
+					'Bengal was more successful in perpetuating purely silver coinage than Delhi and other contemporary Asian and European governments.',
+					'All large business transactions were done in terms of silver taka. Smaller purchases involved shell currency.'
+				])
+			),
+			en(
+				doc(
+					'rockhill-1915',
+					'In their dealings they use cowrie shells, 10.520 odd being exchanged for a small coin (i. e., a tangka).'
 				)
 			)
 		]

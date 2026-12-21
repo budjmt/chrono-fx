@@ -345,6 +345,59 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			'The zaire was subdivided into 100 makuta (singular: likuta, symbol: "K"',
 			'each of 100 sengi (symbol: "s"'
 		])
+	},
+	// R-139
+	'X-CNH': {
+		units: [unit(1000, 'wén', 'wén')],
+		cite: wiki('Huizi (currency)', 'dào (道, equal to a guàn or 1000 wén)')
+	},
+	'X-CNP': {
+		units: [unit(1000, 'wén', 'wén')],
+		cite: book(
+			'peng-1994',
+			537,
+			'Each string was equated with 1,000 copper cash or 1 ounce of silver.'
+		)
+	},
+	// R-139
+	'X-DEB': {
+		units: [unit(72, 'grote', 'grote'), unit(360, 'schwaren', 'schwaren')],
+		cite: wiki('Bremen thaler', 'It was divided into 72 Grote, each of 5 Schwaren.')
+	},
+	'X-CHG': {
+		units: [unit(12, 'sol', 'sols'), unit(144, 'denier', 'deniers')],
+		cite: doc('liganda-chge', 'Florin / 12 Sols / 12 Deniers')
+	},
+	// R-139
+	'X-MMS': {
+		units: [unit(16, 'pe', 'pe'), unit(64, 'pya', 'pyas')],
+		cite: wiki(
+			'Myanmar kyat',
+			'It was divided into 16 pe, each of 4 pya, with the mu and mat worth 2 and 4 pe, respectively.'
+		)
+	},
+	// R-139
+	'X-SEM': {
+		units: [unit(8, 'öre', 'öre'), unit(24, 'örtug', 'örtugar'), unit(192, 'penning', 'penningar')],
+		cite: book('edvinsson-2010-ch3', 70, [
+			'The following relation: 1 mark = 8 öre = 24 örtug, held everywhere in Sweden.',
+			'one mark was equal to 192 Swedish pennies or penning'
+		])
+	},
+	'X-PTL': {
+		units: [unit(20, 'soldo', 'soldos'), unit(240, 'dinheiro', 'dinheiros')],
+		cite: wiki(
+			'Portuguese dinheiro',
+			'For accounting purposes, twelve dinheiros equalled one soldo and twenty soldos equal one libra (pound).'
+		)
+	},
+	// R-139
+	'X-AMT': {
+		units: [unit(10, 'denaro', 'denari'), unit(40, 'follaro', 'folleri')],
+		cite: doc(
+			'pegolotti-evans-1936',
+			'Il bisante di Romania si conta 10 taccolini d’argento, e il taccolino vale denari 10 d’Erminia, e ’l denaro vale 4 folleri.'
+		)
 	}
 };
 

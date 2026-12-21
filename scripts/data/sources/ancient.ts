@@ -67,6 +67,18 @@ import {
 	CORINTH_STANDARDS,
 	CRUSADER_BEZANT_STANDARDS,
 	EGYPT_TETRADRACHM_CITES,
+	BENGAL_TANKA_STANDARDS,
+	TREBIZOND_ASPER_STANDARDS,
+	TRAM_STANDARDS,
+	PORTUGUESE_LIBRA_STANDARDS,
+	SWEDISH_MARK_STANDARDS,
+	KYAT_STANDARDS,
+	GENEVAN_FLORIN_STANDARDS,
+	BREMEN_THALER_STANDARDS,
+	BAOCHAO_STANDARDS,
+	HUIZI_END_CITES,
+	HUIZI_STRING,
+	HUIZI_POINTS,
 	KRAKOW_GROSZ_STANDARDS,
 	PIEDMONTESE_LIRA_STANDARDS,
 	VELLON_STANDARDS,
@@ -743,9 +755,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The ducat of account of 100 grana, from Charles III's coinage of 1734 (earlier ducats not yet
-		// sourced); the Kingdom of the Two Sicilies from 1816, the silver standard of 1818.
-		validFrom: 1734,
+		// The ducat of account of 10 carlini, 100 grana: from Alfonso I's carlino of 1442, the first standard Galiani
+		// gives (R-139; data-starts.ts); the Kingdom of the Two Sicilies from 1816, the silver standard of 1818.
+		validFrom: 1442,
 		validTo: 1861,
 		kind: 'national',
 		metal: 'XAG',
@@ -769,9 +781,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// R-122. From Charles of Bourbon’s coins of 1735 (data-starts.ts) to 1839: Sicily was to count in ducats from
-		// 1821, but still counted in onze until a second order took effect on 1 January 1840.
-		validFrom: 1735,
+		// R-122, R-139. From the pragmatic of 1531 (data-starts.ts), with no value for 1607–1696, to 1839: Sicily was
+		// to count in ducats from 1821, but still counted in onze until a second order took effect on 1 January 1840.
+		validFrom: 1531,
 		validTo: 1839,
 		kind: 'national',
 		metal: 'XAG'
@@ -3322,8 +3334,8 @@ export interface AncientAnchor {
 
 export interface AncientSeries {
 	id: string;
-	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138). */
-	hub: 'XAG' | 'XAU' | 'GBP' | 'X-XRD';
+	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
+	hub: 'XAG' | 'XAU' | 'GBP' | 'X-XRD' | 'X-CNW';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -10613,6 +10625,113 @@ const SOUTH_GERMAN_STANDARDS: Standard[] = [
 const NEAPOLITAN_ACINO = 320.759 / 7200;
 
 /** The ducat of the Two Sicilies, by the law of 20 April 1818 (R-024, 2026-12-14). */
+/** Galiani’s carlino and ducat before 1734, in grams of fine silver a ducat of 10 carlini (R-139). */
+const NAPLES_FINE = 11 / 12;
+const GALIANI_CARLINO = book('galiani-1915', 324, [
+	'ogni carlino pesava trappesi quattro ed acino uno e mezzo, e si spendeva per grana dieci',
+	'pesarono trappesi due ed acini sei',
+	'il carlino di Alfonso valesse quanto diciotto grana attuali'
+]);
+const GALIANI_1684 = book('galiani-1915', 334, [
+	"Gli batté del peso d'un'oncia, un trappeso",
+	'quindici acini, con lega di un duodecimo',
+	"Tutte queste nel 1688 furono alzate d'un dieci per cento, ed indi nel 1691 d'un altro ventidue per cento: in tutto d'un trentadue per cento",
+	'siegue a tenersi il conto in carlini'
+]);
+const GALIANI_ELEVEN = book(
+	'galiani-1915',
+	329,
+	'era di undici once di puro a libra. Su questo piede si è battuta fino al 1735'
+);
+/** The ducat of del Carpio’s coinage of 1684: 635 acini, a twelfth alloy. */
+const CARPIO_DUCAT = 635 * NEAPOLITAN_ACINO * NAPLES_FINE;
+const NAPLES_BEFORE_1734: Standard[] = [
+	{
+		years: [1442, 1509],
+		grams: 81.5 * NEAPOLITAN_ACINO * NAPLES_FINE * 10,
+		low: 33.28,
+		high: 33.81,
+		tier: 'C',
+		how: 'Alfonso I’s carlino of 10 grana weighed 4 trappesi 1½ acini, 3.631 g. At the eleven twelfths fine of later coins, ten carlini held 33.28 g of silver (derived); Galiani’s “18 grana” of his own day make 33.81 g. The old alloy’s fineness is not given.',
+		cites: [GALIANI_CARLINO, GALIANI_ELEVEN],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1510, 1541],
+		grams: 80.5 * NEAPOLITAN_ACINO * NAPLES_FINE * 10,
+		tier: 'C',
+		how: 'From 1510 the carlino was one acino lighter, 80½ acini: 32.87 g of silver a ducat at eleven twelfths fine (derived; the fineness is assumed).',
+		cites: [
+			book(
+				'galiani-1915',
+				333,
+				'Cosi restarono fino al 1510, che sotto Ferdinando il cattolico furono mancati di un acino'
+			)
+		],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1542, 1595],
+		grams: 70.5 * NEAPOLITAN_ACINO * NAPLES_FINE * 10,
+		low: 28.79,
+		high: 30.06,
+		tier: 'C',
+		how: 'From 1542 the carlino weighed 3 trappesi 10½ acini: 28.79 g of silver a ducat at eleven twelfths fine (derived; the fineness is assumed). Galiani values it at about 16 grana of his day, 30.06 g.',
+		cites: [
+			book(
+				'galiani-1915',
+				326,
+				"nell'anno 1542 si erano cominciati a battere del peso di trappesi tre, acini dieci e mezzo"
+			)
+		],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1596, 1683],
+		grams: 671 * NEAPOLITAN_ACINO * NAPLES_FINE,
+		low: 25.93,
+		high: 27.4,
+		tier: 'D',
+		how: 'The silver ducat first struck in 1596 weighed 1 ounce 3 trappesi 11 acini: 27.40 g of silver at eleven twelfths fine (derived; the fineness is assumed). The coins grew lighter until 1684, when the ducat held 25.93 g.',
+		cites: [
+			book('galiani-1915', 333, [
+				"Fu cominciato nel 1596 a batterne d'argento, del peso di un'oncia, trappesi tre ed acini undici",
+				'andarono diminuendosi'
+			])
+		],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1684, 1687],
+		grams: CARPIO_DUCAT,
+		tier: 'B',
+		how: 'The marquis del Carpio’s silver ducat of 1684 weighed 1 ounce 1 trappeso 15 acini, a twelfth alloy: 25.93 g of fine silver (derived).',
+		cites: [GALIANI_1684, GALIANI_ELEVEN],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1688, 1690],
+		grams: CARPIO_DUCAT / 1.1,
+		tier: 'C',
+		how: 'In 1688 the silver coins were raised 10% in value, so a ducat of account was 25.93 ÷ 1.1 = 23.57 g of silver (derived).',
+		cites: [GALIANI_1684],
+		source: 'galiani-naples'
+	},
+	{
+		years: [1691, 1733],
+		grams: CARPIO_DUCAT / 1.32,
+		low: 18.79,
+		high: 19.65,
+		tier: 'B',
+		how: 'In 1691 they were raised a further 22%, 32% in all: 25.93 ÷ 1.32 = 19.65 g of silver a ducat (derived). The carlini of Charles II and Philip V, 2 trappesi 6 acini at eleven twelfths, make 18.79 g; the pragmatic of 1749, 19.57 g.',
+		cites: [
+			GALIANI_1684,
+			GALIANI_CARLINO,
+			doc('liganda-itsz', 'Piastre of 1.2 Ducats at 575 Neapolitan acini of 11-deniers silver')
+		],
+		source: 'galiani-naples'
+	}
+];
 const TWO_SICILIES_STANDARDS: Standard[] = [
 	// R-132: 18 and 18.5 g before, from Italian Wikipedia. The range is Kelly's assay to Liganda's figure.
 	{
@@ -10686,6 +10805,86 @@ const TWO_SICILIES_STANDARDS: Standard[] = [
 const SICILIAN_COCCIO = 317.368 / 5760;
 
 /** Sicily's onza of 30 tarì, a coin and money of account (R-122, the user's choice, 2026-12-19). */
+/** The Sicilian acino in grams: 20 to the trappeso, 7,200 to the pound of 317.368 g (R-122). */
+const SICILIAN_ACINO = 317.368 / 7200;
+/** The tarì of the pragmatic of 1531: 3 trappesi 7 acini, 67 acini. */
+const TARI_1531 = 67 * SICILIAN_ACINO;
+const PRAMMATICA_1531 = book(
+	'bianchini-sicilia-v1',
+	333,
+	'in ogni tari fossero di argento tre trappesi e acini sette, con bontà di undici parti di argento puro ed una di liga in ogni libbra'
+);
+const SICILY_1545 = book('bianchini-sicilia-v1', 334, [
+	'nel 1545 la bontà dell’argento puro fu minorata in essi a dodici once',
+	'Nel 1565 si ritornò al sistema'
+]);
+
+/** The onza of 30 tarì by its silver before 1735 (R-139). None is given for 1607–1696. */
+const SICILIAN_ONZA_BEFORE_1735: Standard[] = [
+	{
+		years: [1531, 1544],
+		grams: TARI_1531 * (11 / 12) * 30,
+		tier: 'B',
+		how: 'The pragmatic of 15 June 1531: a tarì of 3 trappesi 7 acini, eleven parts fine in twelve. Thirty tarì held 81.22 g of silver (derived).',
+		cites: [
+			PRAMMATICA_1531,
+			book(
+				'bianchini-sicilia-v1',
+				333,
+				'mentre prima ogni tari costava di trappesi tre ed acini dieci e mezzo'
+			)
+		],
+		source: 'bianchini-sicilia-1841-v1'
+	},
+	{
+		years: [1545, 1564],
+		grams: TARI_1531 * (10.15 / 12) * 30,
+		low: 74.94,
+		high: 81.22,
+		tier: 'C',
+		how: 'In 1545 the fineness was lowered. The book prints “twelve ounces and three sterlini”, finer than pure silver; read as ten ounces three sterlini, the fineness of 1735, the onza held 74.94 g (derived; the weight is taken as unchanged).',
+		cites: [SICILY_1545],
+		source: 'bianchini-sicilia-1841-v1'
+	},
+	{
+		years: [1565, 1606],
+		grams: TARI_1531 * (11 / 12) * 30,
+		tier: 'C',
+		how: 'From 1565 the standard of 1531 again: 81.22 g of silver an onza (derived). A new silver coinage of 1607, whose weight is not given, and the lower fineness again from 1609 end it.',
+		cites: [
+			SICILY_1545,
+			book(
+				'bianchini-sicilia-v1',
+				335,
+				'ma di poi nel 1609 si adottò di nuovo la minorazione del 1545'
+			),
+			book(
+				'bianchini-sicilia-v1',
+				336,
+				'rifar nuova moneta di argento sotto il Viceré Vigliena nel 1607'
+			)
+		],
+		source: 'bianchini-sicilia-1841-v1'
+	},
+	{
+		years: [1697, 1734],
+		grams: 1674 * SICILIAN_ACINO * (10.15 / 12),
+		low: 60.5,
+		high: 62.41,
+		tier: 'C',
+		how: 'Charles VI’s silver onza of 30 tarì weighed 2 ounces 23 trappesi 14 acini at ten ounces three sterlini fine: 62.41 g of silver (derived). Gold agrees: the Venetian sequin passed for 25 tarì in 1697 and 26 in 1732, 60.5–62.9 g of silver an onza at fifteen of silver to one of gold.',
+		cites: [
+			book('bianchini-sicilia-v1', 339, [
+				'anche l’oncia uguale a trenta tari',
+				'Il peso di tale straordinaria ed incomoda moneta è di once due, trappesi ventitré e acini quattordici secondo il titolo di once dieci e sterlini tre di argento puro per ogni libbra',
+				'il corso per tari venticinque d’argento'
+			]),
+			book('bianchini-sicilia-v1', 334, 'nel 1732 giunse a ventisei'),
+			book('galiani-1915', 333, 'è saltata ad essere di uno a quindici')
+		],
+		source: 'bianchini-sicilia-1841-v1'
+	}
+];
 const SICILIAN_ONZA_STANDARDS: Standard[] = [
 	// Liganda's own figure for the ducat, 61.9 g an onza, applies the gold coins' fineness to the silver: an error.
 	{
@@ -13276,6 +13475,45 @@ function egyptianDrachma(): AncientAnchor {
 	};
 }
 
+/**
+ * The Song huizi in written cash (R-139; before-1800.ts): guan of notes per cash, 770 / (1,000 × coins),
+ * as a guan was a short string of 770 coins and the app's Song cash is written cash. The last point,
+ * of 1276, is in guan of Zhongtong notes (X-CNZ), so it is never joined to the others.
+ */
+function huiziAnchors(): AncientAnchor[] {
+	const perCash = (coins: number) => 770 / (1000 * coins);
+	const points = HUIZI_POINTS.map(({ years: [from, to], coins, low, high, tier, how, cites }) => {
+		const all = [...cites, ...HUIZI_STRING];
+		checked(`ANCIENT huizi ${from}–${to}`, all);
+		const written = Math.round((1000 * coins) / 770);
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value: perCash(coins),
+			// More coins to the note is fewer notes to the cash.
+			...(low !== undefined && high !== undefined
+				? { low: perCash(high), high: perCash(low) }
+				: {}),
+			tier,
+			source: 'peng-1994-huizi',
+			note: `${how} A guan of notes was a short string of 770 coins, and Song prices were written in such strings, so ${coins} coins are ${written} cash as written (1,000 × ${coins} / 770, derived). ${all.map(citeText).join(' ')}`
+		};
+	});
+	checked('ANCIENT huizi 1276', HUIZI_END_CITES);
+	return [
+		...points,
+		{
+			year: 1276,
+			span: 0,
+			// 50 guanzi to the Zhongtong guan, 3 huizi of the 18th term to the guanzi (derived).
+			value: 150,
+			tier: 'E',
+			source: 'peng-1994-huizi',
+			hub: 'X-CNZ',
+			note: `In 1276 the Mongols redeemed the last Song notes, Jia Sidao’s guanzi of 1264, at fifty to a guan of their Zhongtong notes. A guanzi was three huizi of the 18th term, so 150 huizi to the Zhongtong guan (50 × 3, derived), worth about a quarter of a gram of silver. ${HUIZI_END_CITES.map(citeText).join(' ')}`
+		}
+	];
+}
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
@@ -13297,8 +13535,18 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-SED', hub: 'XAG', reach: 0, anchors: anchorsOf(SWEDISH_DALER_STANDARDS) },
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
-	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
-	{ id: 'X-ITO', hub: 'XAG', reach: 0, anchors: anchorsOf(SICILIAN_ONZA_STANDARDS) },
+	{
+		id: 'X-ITN',
+		hub: 'XAG',
+		reach: 0,
+		anchors: anchorsOf([...NAPLES_BEFORE_1734, ...TWO_SICILIES_STANDARDS])
+	},
+	{
+		id: 'X-ITO',
+		hub: 'XAG',
+		reach: 0,
+		anchors: anchorsOf([...SICILIAN_ONZA_BEFORE_1735, ...SICILIAN_ONZA_STANDARDS])
+	},
 	{ id: 'X-ETM', hub: 'XAG', reach: 0, anchors: anchorsOf(MENELIK_BIRR_STANDARDS) },
 	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
@@ -13326,6 +13574,24 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-PLK', hub: 'XAG', reach: 0, anchors: anchorsOf(KRAKOW_GROSZ_STANDARDS) },
 	{ id: 'X-ITD', hub: 'XAG', reach: 0, anchors: anchorsOf(PIEDMONTESE_LIRA_STANDARDS) },
 	{ id: 'X-EGR', hub: 'X-XRD', reach: 0, anchors: [egyptianDrachma()] },
+	// R-139
+	// Points 23 years apart (1210–1233) are joined; 1234 and 1264 are not.
+	{ id: 'X-CNH', hub: 'X-CNW', reach: 25, anchors: huiziAnchors() },
+	// R-139. Its ranges meet end to end.
+	{ id: 'X-CNP', hub: 'XAG', reach: 0, anchors: anchorsOf(BAOCHAO_STANDARDS) },
+	// R-139
+	{ id: 'X-DEB', hub: 'XAU', reach: 0, anchors: anchorsOf(BREMEN_THALER_STANDARDS) },
+	{ id: 'X-CHG', hub: 'XAG', reach: 0, anchors: anchorsOf(GENEVAN_FLORIN_STANDARDS) },
+	// R-139
+	{ id: 'X-MMS', hub: 'XAG', reach: 0, anchors: anchorsOf(KYAT_STANDARDS) },
+	// R-139. A value every year, so nothing to join.
+	{ id: 'X-SEM', hub: 'XAG', reach: 0, anchors: anchorsOf(SWEDISH_MARK_STANDARDS) },
+	// R-139. João I's coins are given at their first and last emissions; 1415 to 1434 is the longest gap.
+	{ id: 'X-PTL', hub: 'XAG', reach: 20, anchors: anchorsOf(PORTUGUESE_LIBRA_STANDARDS) },
+	// R-139
+	{ id: 'X-AMT', hub: 'XAG', reach: 0, anchors: anchorsOf(TRAM_STANDARDS) },
+	{ id: 'X-XTA', hub: 'XAG', reach: 0, anchors: anchorsOf(TREBIZOND_ASPER_STANDARDS) },
+	{ id: 'X-BDT', hub: 'XAG', reach: 0, anchors: anchorsOf(BENGAL_TANKA_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },
@@ -13708,7 +13974,9 @@ export const ANCIENT_CITES = [
 		...SWEDISH_DALER_STANDARDS,
 		...BRAZIL_PEÇA_STANDARDS,
 		...SOUTH_GERMAN_STANDARDS,
+		...NAPLES_BEFORE_1734,
 		...TWO_SICILIES_STANDARDS,
+		...SICILIAN_ONZA_BEFORE_1735,
 		...SICILIAN_ONZA_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,

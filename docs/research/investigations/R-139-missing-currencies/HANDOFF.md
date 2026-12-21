@@ -83,3 +83,26 @@ Sub-units:
 - Afghanistan, 1747–1890: Masson, Burnes and the consular reports.
 - Serbia: a weight standard (Ivanišević).
 - Sichuan iron cash, which would allow the jiaozi to be added.
+
+## Integration review (Claude Code, 2026-12-20)
+
+The user chose all twelve, with the recommended answers to the decisions above. Each research subagent drafted the
+code for its own currencies (values, sources, links, sub-units, history, picture, golden tests), checking each
+quotation on its page; Claude Code fitted the drafts in, built the data and ran the checks.
+
+Departures from the proposals above:
+
+- **Song huizi:** valued in written cash, its hub `X-CNW`, from 1166 (no figure for 1160–1165). Points 23 years apart are joined (1210–1233); 1234 and 1264 stand alone. The last point, 150 huizi to the Zhongtong guan in 1276, is quoted in `X-CNZ`. No picture: the one on Commons has no provenance.
+- **Ming baochao:** Peng's official 0.0476 oz of 1413 is left out (four times the market price of the same reign), and so is the "0.9" of 1465 and 1487. C runs to 1447, as that range rests on the market price of 1436. The symbol 貫 is read from a Hongwu note.
+- **Bremen thaler:** the Act's 1.1905 g from 1863, the year Bremen rated the krone at 8.4 thalers, not 1857.
+- **Burmese kyat:** 13.52 g of flowered silver to 1856, then the rupee's 165 grains from Mindon's coinage of 1857.
+- **Sicilian onza:** the lower fineness returned in 1609 (p. 335, page image); the gap still starts with the recoinage of 1607.
+- **Trebizond asper:** 1349–1429 is left blank, as the coins' fineness is unknown; 1298–1348 and 1430–1461 come from rates to the hyperpyron (D).
+- **Cilician tram:** 1351–1364 is blank.
+- **Bengal tanka:** after 1410 the fineness of the earlier sultans is assumed (D). The Delhi tanka (`X-INT`) is shown as its predecessor, display only.
+- **Portuguese libra:** João I's coins at their first and last emission, the years between interpolated (E).
+- **Constants:** medieval Asia's Venetian and Genoese marks are no longer used; the Armenian mark comes from Pegolotti and Grierson.
+
+Also done: `X-PTR`'s history now quotes Henriques on the reform of 1435–36 instead of Wikipedia's 840 dinheiros, and
+the link `X-DEL` → `X-DEG` is tier A from the Coinage Act of 1871.
+

@@ -781,7 +781,16 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XSD': ['ES', 'MX', 'PE', 'BO'], // Spain, and its mints at Mexico City, Lima and Potosí
 	'X-XTF': ['IT'], // Tuscany
 	'X-XVD': ['IT'], // Venice
-	'X-XVL': ['IT']
+	'X-XVL': ['IT'],
+	'X-MMS': ['MM'], // R-139
+	// R-139
+	'X-DEB': ['DE'],
+	'X-CHG': ['CH'],
+	'X-SEM': ['SE', 'FI'], // R-139: Sweden, with Finland
+	'X-PTL': ['PT'], // R-139 (FILED_UNDER)
+	'X-AMT': ['TR', 'AM'], // Cilicia lies in Turkey; the kingdom was Armenian (R-139)
+	'X-XTA': ['TR'], // the Empire of Trebizond, on Turkey's Black Sea coast (R-139)
+	'X-BDT': ['BD', 'IN'] // the Bengal Sultanate: Bangladesh and West Bengal (R-139)
 };
 
 /**
@@ -884,7 +893,15 @@ export const PLACES: Record<string, string[]> = {
 	'X-AGC': ['Antigua'],
 	'X-KNN': ['Nevis'],
 	'X-KNC': ['St Christopher', 'St Kitts', 'Saint Kitts'],
-	'X-VGC': ['Virgin Islands', 'Tortola']
+	'X-VGC': ['Virgin Islands', 'Tortola'],
+	'X-MMS': ['Burma', 'Ava', 'Mandalay'], // R-139
+	'X-DEB': ['Bremen'], // R-139
+	'X-CHG': ['Geneva'],
+	'X-SEM': ['Sweden', 'Finland'], // R-139
+	'X-PTL': ['Portugal'], // R-139 (PLACES)
+	'X-AMT': ['Cilicia', 'Sis'], // R-139
+	'X-XTA': ['Trebizond'], // R-139
+	'X-BDT': ['Bengal', 'Gaur', 'Sonargaon'] // R-139
 };
 
 /** Every former name of `territory`. */
@@ -5241,6 +5258,59 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'CHI-TAI-1921-Bank of Taiwan Limited-1 Yen (1915).jpg',
 		shape: 'note',
 		alt: '1 yen banknote'
+	},
+	// R-139. A one-guan note of the Hongwu reign (1368–1398).
+	'X-CNP': {
+		file: '1 Guàn (1000 wén) - Treasury of the Ming Dynasty (1368-1399) 01.jpg',
+		shape: 'note',
+		alt: 'Ming one-guan note of the Hongwu reign (1368–1398), with the Ministry of Revenue’s red seals'
+	},
+	// R-139
+	'X-MMS': {
+		file: 'Burma (Myanmar), 1853 - 1 kyat, Mindon Min.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver kyat of Mindon, dated 1214 of the Burmese era (1852–53), struck at Mandalay'
+	},
+	// R-139
+	'X-DEB': {
+		file: 'Thaler gold 1865 obverse.jpg',
+		shape: 'coin',
+		alt: 'Silver thaler of Bremen, 1865, struck as “Ein Thaler Gold”, the city’s gold unit of account'
+	},
+	'X-CHG': {
+		file: 'GE - 1SOL 6D(1825).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Billon 1 sol 6 deniers of the Republic and Canton of Geneva, 1825, in the florin’s sols and deniers'
+	},
+	// R-139
+	'X-SEM': {
+		file: 'Örtug, Albrekt av Mecklenburg Stockholm obverse.jpg',
+		shape: 'coin',
+		alt: 'Silver örtug of Albert of Mecklenburg, Stockholm, 1364–1389: a third of an öre, 8 penningar'
+	},
+	'X-PTL': {
+		file: 'Real Joao I Lisboa.jpg',
+		shape: 'coin',
+		alt: 'Real branco of João I, Lisbon, 1415–1433: ten reais, 35 libras (Museu do Dinheiro, Lisbon)'
+	},
+	// R-139
+	'X-AMT': {
+		file: 'Silver takvorin of Levon III, Sis, 1301 - 1307. 1965.72.51 (Obverse).jpg',
+		shape: 'coin',
+		alt: 'Silver takvorin of Levon III, Sis, 1301–1307 (American Numismatic Society)'
+	},
+	'X-XTA': {
+		file: 'Trapezunt- Manuel I. - Münzkabinett, Berlin - 5530503.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver asper of Manuel I of Trebizond, 1238–1263, the emperor standing (Münzkabinett, Berlin)'
+	},
+	'X-BDT': {
+		file: 'Silver Tanka of Fakhruddin Mubarak Shah, Bengal, 749 H. 1920.153.376 (Obverse).jpg',
+		shape: 'coin',
+		alt: 'Silver tanka of Fakhruddin Mubarak Shah, Sonargaon, 749 H (1348–49) (American Numismatic Society)'
 	}
 };
 
@@ -12646,6 +12716,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Myanmar kyat',
 			'The typical notation for the kyat is "K" (singular) and "Ks." (plural), placed before the numerals followed by "/-".'
 		)
+	},
+	// R-139
+	'X-CNP': {
+		position: 'after',
+		cite: read(
+			'A Ming one-guan note of the Hongwu reign (1368–1398), its face, on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:1_Gu%C3%A0n_(1000_w%C3%A9n)_-_Treasury_of_the_Ming_Dynasty_(1368-1399)_01.jpg',
+			'壹貫'
+		)
 	}
 };
 
@@ -15437,6 +15516,15 @@ export const CITED_SYMBOLS: Record<
 			'Sudan Notes and Records, vol. 39 (Khartoum, 1958), p. 47',
 			'https://archive.org/details/sudan-notes-and-records_1958_39/page/n66',
 			'the total amount of loans in 1956 amounted to over L.S. 750,000 in the whole country'
+		)
+	},
+	// R-139
+	'X-CNP': {
+		symbol: '貫',
+		cite: read(
+			'A Ming one-guan note of the Hongwu reign (1368–1398), its face, on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:1_Gu%C3%A0n_(1000_w%C3%A9n)_-_Treasury_of_the_Ming_Dynasty_(1368-1399)_01.jpg',
+			'壹貫'
 		)
 	}
 };

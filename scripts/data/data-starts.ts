@@ -21,8 +21,20 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// Liganda's silver standards begin in 1753 and about 1755; both scudi are centuries older (R-120).
 	'X-ITR', // Roman scudo
 	'X-MTS', // Maltese scudo
-	// Charles of Bourbon's coins of 1735; onze were counted in Sicily long before (R-122).
+	// The pragmatic of 1531, the first silver standard found; onze were counted in Sicily long before (R-122, R-139).
 	'X-ITO', // Sicilian onza
+	// Bengal's own sultans from 1338; its governors struck Delhi's tanka before (R-139).
+	'X-BDT', // Bengal Sultanate tanka
+	// Afonso III's accession; Portugal's dinheiros are older, the reckoning's first year unsourced (R-139).
+	'X-PTL', // Portuguese libra
+	// The first year of Edvinsson's table of the silver mark in marks penningar; the mark is older (R-139).
+	'X-SEM', // Swedish mark
+	// Alfonso I's carlino of 1442, the first standard Galiani gives; carlini were struck from Charles I of Anjou (R-139).
+	'X-ITN', // Neapolitan ducat
+	// The Konbaung dynasty's first year; the kyat of silver was reckoned long before (R-139).
+	'X-MMS', // Burmese kyat (silver)
+	// The 18th-century standard, from a handbook of 1821; Geneva counted in florins long before (R-139).
+	'X-CHG', // Genevan florin
 	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).
 	'X-PLT', // Prussian mark
 	'X-DEL', // Lübeck mark

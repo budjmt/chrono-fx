@@ -115,7 +115,7 @@ Quotes:
   vuoisi avvertire che il peso venne diminuito di tre acini e mezzo, mentre prima ogni tari costava di trappesi tre ed
   acini dieci e mezzo."
 - p. 334 (image checked): "Devi però avvertire che nel 1545 la bontà dell'argento puro fu minorata in essi a dodici once
-  e tre sterlini essendo il resto liga. Nel 1565 si ritornò al sistema" (p. 335) "del 1531, ma di poi nel 1607 si adottò
+  e tre sterlini essendo il resto liga. Nel 1565 si ritornò al sistema" (p. 335) "del 1531, ma di poi nel 1609 si adottò
   di nuovo la minorazione del 1545." Also p. 334: the Venetian ducat "nel 1451 valeva sette tari, nel 1458 valse otto,
   poi insieme col trionfo di Sicilia crebbe a dieci, in seguito a quattordici, quindici, diciotto, venti, e a poco a
   poco nel 1732 giunse a ventisei."
@@ -134,7 +134,7 @@ Quotes:
 | 1531–1544 | tarì of 67 acini at 11/12, by law | 81.22 g | B |
 | 1545–1564 | fineness lowered; weight assumed the same | 74.94 g (if 10 once 3 sterlini) | C |
 | 1565–1606 | back to 1531 | 81.22 g | C |
-| 1607–1696 | the 1545 fineness again; weight unknown | gap | — |
+| 1607–1696 | a new coinage of 1607 (weight unknown); the 1545 fineness again from 1609 | gap | — |
 | 1697–1734 | Charles VI's onza coin of 1674 acini at 10.15/12 | 62.41 g | C |
 
 - **The 1545 fineness is a misprint.** "Dodici once e tre sterlini" would be finer than pure silver. The likeliest reading
@@ -294,3 +294,10 @@ and trade reports of the 1870s–1880s, for dated Kabul–Indian rupee rates.
 
 All in `.cache/research/R-139/extensions/`: the archive.org OCR texts named by identifier, the Bianchini vol. 1 text
 (`bianchini-v1.json`, `b1.txt`), the image of vol. 1 p. 334 (`b1-343.png`), and the Wikipedia wikitext files.
+
+## Correction, 2026-12-20 (integration drafts)
+
+The text layer of vol. 1 p. 335 reads "i6oy"; the page image reads **1609**: "ma di poi nel 1609 si adottò di nuovo la
+minorazione del 1545". The quote in §2 is corrected. The recoinage of 1607 (p. 336) is a separate event; the gap still
+starts in 1607, as its coins' weight is unknown. The drafts for `X-ITN`, `X-ITO` and `X-MMS` are in the session
+scratchpad of Claude Code, not in the repository.

@@ -5359,6 +5359,239 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'derived from World Bank FP.CPI.TOTL and NY.GDP.MKTP.CD',
 			url: '#source-ea-synthetic'
 		}
+	},
+	// R-139
+	'peng-1994-huizi': {
+		id: 'peng-1994-huizi',
+		name: 'Peng, A Monetary History of China (1994), and von Glahn, Fountain of Fortune (1996): the Song huizi in copper cash',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Peng, X.',
+			date: '1994',
+			title: 'A Monetary History of China',
+			detail: 'trans. E. H. Kaplan, pp. 371, 411 and 423–425; with von Glahn (1996), pp. 51 and 53',
+			publisher: 'Center for East Asian Studies, Western Washington University',
+			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+		}
+	},
+	'peng-1994-baochao': {
+		id: 'peng-1994-baochao',
+		name: 'Peng, A Monetary History of China (1994), and von Glahn, Fountain of Fortune (1996): the Ming paper money in silver',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Peng, X.',
+			date: '1994',
+			title: 'A Monetary History of China',
+			detail:
+				'trans. E. H. Kaplan, pp. 537, 574–578 (the price table, p. 578) and 597; with von Glahn (1996), pp. 72–82',
+			publisher: 'Center for East Asian Studies, Western Washington University',
+			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+		}
+	},
+	// R-139
+	'kelly-bremen': {
+		id: 'kelly-bremen',
+		name: 'Kelly, The Universal Cambist (1821), with Shaw (1895): the Bremen thaler as a fifth of the gold pistole',
+		url: 'https://archive.org/details/b22012060_0001',
+		license: 'Public domain (1821, 1895)',
+		ref: {
+			type: 'book',
+			author: 'Kelly, P.',
+			date: '1821',
+			title: 'The Universal Cambist, and Commercial Instructor',
+			detail: 'Vol. 1, pp. 48–49; with Shaw, W. A. (1895), The History of Currency, p. 388',
+			publisher: 'London',
+			url: 'https://archive.org/details/b22012060_0001'
+		}
+	},
+	'reichsgoldmuenzen-1871': {
+		id: 'reichsgoldmuenzen-1871',
+		name: 'German Empire, Gesetz betreffend die Ausprägung von Reichsgoldmünzen (4 December 1871), § 8: the old currencies in gold marks',
+		url: 'https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Ausprägung_von_Reichsgoldmünzen',
+		license: 'Public domain (statute)',
+		ref: {
+			type: 'legislation',
+			title: 'Gesetz, betreffend die Ausprägung von Reichsgoldmünzen',
+			date: '1871',
+			legal: 'Reichs-Gesetzblatt 1871, Nr. 47, pp. 404–406, §§ 1 and 8',
+			url: 'https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Ausprägung_von_Reichsgoldmünzen'
+		}
+	},
+	'kelly-geneva': {
+		id: 'kelly-geneva',
+		name: 'Kelly, The Universal Cambist (1821): the Genevan florin by the silver of the écu of 10½ florins',
+		url: 'https://archive.org/details/b22012060_0001',
+		license: 'Public domain (1821)',
+		ref: {
+			type: 'book',
+			author: 'Kelly, P.',
+			date: '1821',
+			title: 'The Universal Cambist, and Commercial Instructor',
+			detail: 'Vol. 1, pp. 152–153',
+			publisher: 'London',
+			url: 'https://archive.org/details/b22012060_0001'
+		}
+	},
+	'liganda-geneva': {
+		id: 'liganda-geneva',
+		name: 'Liganda, Monetary History: Geneva, the florin of 1816–1838 and the franc of 1839',
+		url: 'https://liganda.ch/ligmohi/CHGE_ccyunit.html',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Swiss Cantons (Geneva)',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/CHGE_ccyunit.html',
+			retrieved: '2026-12-20'
+		}
+	},
+	// R-139
+	'yule-crawfurd-kyat': {
+		id: 'yule-crawfurd-kyat',
+		name: 'Yule, Mission to the Court of Ava in 1855 (1858), and Crawfurd, Embassy to the Court of Ava in 1827 (1829): the kyat of silver',
+		url: 'https://archive.org/details/narrativeofmissi00yulerich',
+		license: 'Public domain (1858, 1829)',
+		ref: {
+			type: 'book',
+			author: 'Yule, H.',
+			date: '1858',
+			title:
+				'A Narrative of the Mission sent by the Governor-General of India to the Court of Ava in 1855',
+			detail:
+				'pp. 21, 144, 258–261; with Crawfurd, J. (1829), Journal of an Embassy to the Court of Ava, pp. 91, 433',
+			publisher: 'London: Smith, Elder',
+			url: 'https://archive.org/details/narrativeofmissi00yulerich',
+			retrieved: '2026-12-20'
+		}
+	},
+	// R-139
+	'galiani-naples': {
+		id: 'galiani-naples',
+		name: 'Galiani, Della moneta (2nd ed., 1780; ed. Nicolini, 1915): the carlino’s weight, 1442–1733',
+		url: 'https://archive.org/details/dellamoneta00galiuoft',
+		license: 'Public domain (Galiani died in 1787; the 1915 edition’s notes quoted are his)',
+		ref: {
+			type: 'book',
+			author: 'Galiani, F.',
+			date: '1915',
+			title: 'Della moneta',
+			detail: 'ed. F. Nicolini; notes added to the second edition, pp. 324, 326, 329, 333–334',
+			publisher: 'Bari: Laterza',
+			url: 'https://archive.org/details/dellamoneta00galiuoft',
+			retrieved: '2026-12-20'
+		}
+	},
+	// R-139
+	'bianchini-sicilia-1841-v1': {
+		id: 'bianchini-sicilia-1841-v1',
+		name: 'Bianchini, Della storia economico-civile di Sicilia, vol. 1 (1841): the Sicilian tarì, 1531–1734',
+		url: 'https://archive.org/details/bub_gb_OtUTwxJCsS4C',
+		license: 'Public domain (1841)',
+		ref: {
+			type: 'book',
+			author: 'Bianchini, L.',
+			date: '1841',
+			title: 'Della storia economico-civile di Sicilia (Vol. 1)',
+			detail: 'Part 4, chapter 1, pp. 333–339',
+			publisher: 'Palermo: Francesco Lao',
+			url: 'https://archive.org/details/bub_gb_OtUTwxJCsS4C',
+			retrieved: '2026-12-20'
+		}
+	},
+	// R-139
+	'edvinsson-2010-a31': {
+		id: 'edvinsson-2010-a31',
+		name: 'Edvinsson, Franzén and Söderberg, Swedish payment systems 995–1534 (Sveriges Riksbank, 2010): the mark penningar in silver, 1277–1533',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/3.pdf',
+		license: 'Facts from a published book (Sveriges Riksbank’s copy)',
+		ref: {
+			type: 'report',
+			author: 'Edvinsson, R., Franzén, B., & Söderberg, J.',
+			date: '2010',
+			title: 'Swedish payment systems 995–1534',
+			container:
+				'Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden I)',
+			detail: 'Table A3.1, pp. 106–113',
+			publisher: 'Sveriges Riksbank',
+			url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/3.pdf',
+			retrieved: '2026-12-20'
+		}
+	},
+	'henriques-portuguese-libra': {
+		id: 'henriques-portuguese-libra',
+		name: 'Henriques, State Finance, War and Redistribution in Portugal, 1249–1527 (thesis, York, 2008): the silver in the libra, after Gomes Marques',
+		url: 'https://etheses.whiterose.ac.uk/14207/',
+		license: 'Copyright (open-access thesis); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Henriques, A. M. B. de M. de C.',
+			date: '2008',
+			title: 'State Finance, War and Redistribution in Portugal, 1249–1527',
+			detail:
+				'Doctoral thesis, University of York; Fig. 2 (p. 53), Fig. 5 (p. 72), p. 161 n. 39, p. 186 n. 14',
+			publisher: 'University of York',
+			url: 'https://etheses.whiterose.ac.uk/14207/',
+			retrieved: '2026-12-20'
+		}
+	},
+	// R-139
+	'cilicia-tram': {
+		id: 'cilicia-tram',
+		name: 'Armenian Numismatic Journal (Metcalf 1978; Saryan 1994; Nercessian 1994) and Pegolotti (ed. Evans, 1936): the silver of Cilician Armenia’s tram',
+		url: 'https://archive.org/details/ANJ1994v20',
+		license:
+			'Copyright; figures cited as facts, with short quotes. Pegolotti’s text is medieval; Evans’s edition (1936) is quoted briefly.',
+		ref: {
+			type: 'article',
+			author: 'Saryan, L. A.',
+			date: '1994',
+			title: 'A Silver Coin Hoard of Levon III and Oshin',
+			container: 'Armenian Numismatic Journal, 20',
+			detail:
+				'p. 31; with Saryan and Dragen (same volume), p. 46; Nercessian (same volume), p. 60; Metcalf, ANJ Ser. I vol. 4 (1978), pp. 57–66; and Pegolotti, La pratica della mercatura, ed. A. Evans (1936), pp. 30, 59–60',
+			url: 'https://archive.org/details/ANJ1994v20',
+			retrieved: '2026-12-20'
+		}
+	},
+	'trebizond-asper': {
+		id: 'trebizond-asper',
+		name: 'Grierson, Dumbarton Oaks Catalogue 5 (1999), Wroth (1911), Morrisson and Cheynet (2002) and Pegolotti (ed. Evans, 1936): the asper of Trebizond',
+		url: 'https://archive.org/details/docoins-5',
+		license:
+			'Grierson: CC BY-NC-ND 4.0 (Internet Archive); Wroth: public domain (1911); others quoted briefly',
+		ref: {
+			type: 'book',
+			author: 'Grierson, P.',
+			date: '1999',
+			title:
+				'Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 5',
+			detail:
+				'pp. 11, 34, 37–38, 43; with Wroth, BMC Vandals … Trebizond (1911), pp. lxxxiii–lxxxvi; Morrisson and Cheynet (2002), table 1; Pegolotti, ed. Evans (1936), pp. 25, 27, 30–31',
+			publisher: 'Dumbarton Oaks',
+			url: 'https://archive.org/details/docoins-5',
+			retrieved: '2026-12-20'
+		}
+	},
+	'bengal-tanka': {
+		id: 'bengal-tanka',
+		name: 'Thomas, The Initial Coinage of Bengal (1866), and Wright, Catalogue of the Coins in the Indian Museum, Calcutta, vol. 2 (1907): the Bengal tanka’s weight and assays',
+		url: 'https://archive.org/details/initialcoinageb00thomgoog',
+		license: 'Public domain (1866, 1907)',
+		ref: {
+			type: 'book',
+			author: 'Thomas, E.',
+			date: '1866',
+			title: 'The Initial Coinage of Bengal',
+			detail:
+				'pp. 12–13 (the hoard’s weights and assays); with Wright, Catalogue of the Coins in the Indian Museum, Calcutta, vol. 2 (1907), introduction to Bengal',
+			publisher: 'Asiatic Society of Bengal',
+			url: 'https://archive.org/details/initialcoinageb00thomgoog',
+			retrieved: '2026-12-20'
+		}
 	}
 };
 

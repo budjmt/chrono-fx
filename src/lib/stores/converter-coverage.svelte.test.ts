@@ -32,7 +32,7 @@ describe('coverage', () => {
 		}
 		// Not the years before the money itself.
 		const s = make('from=X-ITO&fromYear=1800&to=X-ITN&toYear=1800');
-		expect(s.coverage('from', 1600, 1600).tiers).toEqual([null]);
+		expect(s.coverage('from', 1500, 1500).tiers).toEqual([null]);
 	});
 
 	it('doesn’t depend on either side’s year, nor work it out again', () => {

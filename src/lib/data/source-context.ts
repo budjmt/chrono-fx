@@ -2384,6 +2384,90 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'A',
 		context: 'GDP weights for the synthetic euro-area index.'
+	},
+	'peng-1994-huizi': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Southern Song’s paper money, a guan of notes in copper coins at market, 1166–1264: about its face of 770 coins to 1190, then 620 in 1195, 300–400 in 1210 and less after, with the new notes of each term. The figures of 1186, 1195 and 1210 have two scholars behind them; those after 1210 are single figures or a reckoning (E). The last notes were redeemed in 1276 at fifty to a guan of Yuan notes.'
+	},
+	'peng-1994-baochao': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Ming dynasty’s paper money by the silver a string fetched, 1375–1505, from Peng’s table of official and market prices: an ounce at issue, a fifth by 1386, an eightieth by 1407, about a thousandth from 1436. Market prices where he gives them, otherwise the rate the state paid and took the notes at. To 1436 another scholar’s figures agree (C); after it, single figures (D).'
+	},
+	'kelly-bremen': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Bremen’s thaler of account, 1750–1862, as a fifth of a gold pistole: 18½ grains of fine gold, from a London handbook of 1821. A history of 1895 gives the pistole’s weight and fineness, which agree within 0.2%.'
+	},
+	'reichsgoldmuenzen-1871': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'The German Coinage Act of 1871 set what the new ten-mark gold piece was worth in each old currency, Bremen’s thaler gold among them. Bremen had rated gold at the same value from 1863.'
+	},
+	'kelly-geneva': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Genevan florin before the French annexation of 1798, by the silver in the écu of 10½ florins, from a London handbook of 1821. When the standard began is not known, and the florin is older.'
+	},
+	'liganda-geneva': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Genevan florin of 1816–1838 by the law that restored it: the livre of 3½ florins at 137 Paris grains of fine silver. Its rating of French coin agrees within 0.1%. Geneva did not take the Swiss franc of 1804.'
+	},
+	'yule-crawfurd-kyat': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Burmese kyat: a weight of 16.56 g of “flowered silver”, about 82% pure, in which Burmese accounts were kept, as two British missions to Ava described it in 1827 and 1855: about 13.5 g of silver, a rupee and a quarter. From 1857 the king’s coins made it equal to the rupee. Before 1795 the same standard is assumed (D).'
+	},
+	'galiani-naples': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Neapolitan ducat by its silver, 1442–1733: the carlino’s weight from a mint report of the 1620s, as Galiani quotes it in 1780, and the silver ducat of 1684, raised in value in 1688 and 1691. Before 1684 the fineness is taken to be eleven twelfths, the later coins’.'
+	},
+	'bianchini-sicilia-1841-v1': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Sicilian onza by its silver before 1735: the law of 1531 on the tarì (B), its lower fineness of 1545–1564, and a silver onza coin of the 1730s, which the gold sequin’s rate in tarì confirms. A Palermo historian’s summary of the laws, 1841. No value for 1607–1696.'
+	},
+	'edvinsson-2010-a31': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Swedish mark of 192 penningar, 1277–1533, year by year, in silver: the rate of the silver mark in marks, from about 800 charters, and the silver of that mark at an assumed fineness. Interpolated years are D. From the 1360s the mark’s own coins held less silver than this.'
+	},
+	'henriques-portuguese-libra': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Portuguese libra of 240 dinheiros, 1248–1434, by the silver in its coins, from a doctoral thesis that draws on the standard history of medieval Portuguese coinage: about 16 g under Afonso III, falling through Fernando I’s wars and João I’s to under a hundredth of a gram. Each of João I’s coins is given at its first and last striking; the years between are estimated, E. Before 1367, D.'
+	},
+	'cilicia-tram': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver tram of Cilician Armenia, 1198–1375: coin weights and X-ray analyses to 1271, about 94% silver; the debasements of 1272–1300, rougher; and from 1301 the takvorin at the Armenian mint’s standard as a Florentine merchant’s handbook records it, which matches hoard weights. 1351–1364 has no figure, and the last decade is a bound.'
+	},
+	'trebizond-asper': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver asper of the Empire of Trebizond: 1238–1297 by its rate at Caffa to the Golden Horde’s asper, which a coin of nearly 3 g supports; 1298–1348 and 1430–1461 by its rate to the Byzantine hyperpyron, roughly, as the coin was being debased and its fineness is not known. 1349–1429 has no figure.'
+	},
+	'bengal-tanka': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver tanka of the sultans of Bengal, 1338–1576: 166 grains, from the weights of a large hoard, at the fineness of nineteenth-century assays of its coins, nearly pure to 1389 and a little debased under Aʿzam Shah. No assays of the later sultans were found, so 1411–1576 holds the earlier figures, roughly.'
 	}
 };
 

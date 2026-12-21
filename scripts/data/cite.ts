@@ -2834,6 +2834,94 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
 		text: 'https://de.wikipedia.org/w/index.php?title=Rheinischer_Gulden&action=render',
 		html: true
+	},
+	// R-139: the Coinage Act of 1871, § 8, rates the old currencies in gold marks.
+	'de-reichsgoldmuenzen-1871': {
+		citation:
+			'German Empire, Gesetz, betreffend die Ausprägung von Reichsgoldmünzen (4 December 1871), Reichs-Gesetzblatt 1871, pp. 404–406, as transcribed by Wikisource',
+		url: 'https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Ausprägung_von_Reichsgoldmünzen',
+		text: 'https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Ausprägung_von_Reichsgoldmünzen',
+		html: true
+	},
+	'dewiki-taler-gold': {
+		citation: 'Wikipedia (Deutsch), „Taler Gold“',
+		url: 'https://de.wikipedia.org/wiki/Taler_Gold',
+		text: 'https://de.wikipedia.org/w/index.php?title=Taler_Gold&action=render',
+		html: true
+	},
+	// R-139: Geneva's florin and franc.
+	'liganda-chge': {
+		citation: 'Liganda, “Monetary History: Swiss Cantons (Geneva)”, currency units',
+		url: 'https://liganda.ch/ligmohi/CHGE_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/CHGE_ccyunit.html',
+		html: true
+	},
+	'liganda-chge-history': {
+		citation: 'Liganda, “Monetary History: Geneva (Switzerland)”, overview',
+		url: 'https://liganda.ch/ligmohi/CHGE_monhist.html',
+		text: 'https://liganda.ch/ligmohi/CHGE_monhist.html',
+		html: true
+	},
+	// R-139: the Burmese kyat. Archive.org OCR texts; the quotes are from clean lines.
+	'yule-ava-1858': {
+		citation:
+			'Yule, H. (1858). A Narrative of the Mission sent by the Governor-General of India to the Court of Ava in 1855. London (public domain), archive.org text',
+		url: 'https://archive.org/details/narrativeofmissi00yulerich',
+		text: 'https://archive.org/download/narrativeofmissi00yulerich/narrativeofmissi00yulerich_djvu.txt'
+	},
+	'crawfurd-ava-1829': {
+		citation:
+			'Crawfurd, J. (1829). Journal of an Embassy from the Governor-General of India to the Court of Ava in the Year 1827. London: Henry Colburn (public domain), archive.org text',
+		url: 'https://archive.org/details/india.history.resource.35506',
+		text: 'https://archive.org/download/india.history.resource.35506/35506_djvu.txt'
+	},
+	// R-139: Cilician Armenia's tram. The Internet Archive's text layer; the quotes keep its words.
+	'anj-1978': {
+		citation:
+			'Metcalf, D. M. (1978). The Alloy of the Thirteenth-Century Silver Coinage of Cilician Armenia. Armenian Numismatic Journal, Series I, 4, 57–66',
+		url: 'https://archive.org/details/1978armeniannumismatic',
+		text: 'https://archive.org/download/1978armeniannumismatic/1978armeniannumismatic-ACCESS_djvu.txt'
+	},
+	'anj-1994': {
+		citation:
+			'Armenian Numismatic Journal, 20 (1994): Saryan, A Silver Coin Hoard of Levon III and Oshin (p. 31); Saryan and Dragen, A Microchemical Investigation of Suspected Plating on Thirteenth-Century Armenian Silver Trams (p. 46); Nercessian, Copper-Surfaced Armenian Coins (p. 60)',
+		url: 'https://archive.org/details/ANJ1994v20',
+		text: 'https://archive.org/download/ANJ1994v20/ANJ1994v20_djvu.txt'
+	},
+	// R-139: Pegolotti's handbook (about 1340), in Evans's edition; the Medieval Academy's page. Quotes avoid
+	// the footnote numbers, which the page's text runs into the words.
+	'pegolotti-evans-1936': {
+		citation:
+			'Pegolotti, F. B. (about 1340). La pratica della mercatura, ed. A. Evans. Cambridge, Mass.: Mediaeval Academy of America, 1936',
+		url: 'https://cdn.ymaws.com/www.medievalacademy.org/resource/resmgr/maa_books_online/evans_0024.htm',
+		text: 'https://cdn.ymaws.com/www.medievalacademy.org/resource/resmgr/maa_books_online/evans_0024.htm',
+		html: true
+	},
+	// R-139: the asper of Trebizond. Public domain (1911); the Internet Archive's text layer prints decimal points as hyphens.
+	'wroth-1911': {
+		citation:
+			'Wroth, W. (1911). Catalogue of the Coins of the Vandals, Ostrogoths and Lombards, and of the Empires of Thessalonica, Nicaea and Trebizond in the British Museum. London: British Museum',
+		url: 'https://archive.org/details/cu31924029792722',
+		text: 'https://archive.org/download/cu31924029792722/cu31924029792722_djvu.txt'
+	},
+	// R-139: the Bengal tanka. Public domain; the Internet Archive's text layer, whose OCR slips the quotes keep.
+	'thomas-1866': {
+		citation:
+			'Thomas, E. (1866). The Initial Coinage of Bengal. Journal of the Asiatic Society of Bengal (offprint)',
+		url: 'https://archive.org/details/initialcoinageb00thomgoog',
+		text: 'https://archive.org/download/initialcoinageb00thomgoog/initialcoinageb00thomgoog_djvu.txt'
+	},
+	'wright-1907': {
+		citation:
+			'Wright, H. N. (1907). Catalogue of the Coins in the Indian Museum, Calcutta, vol. 2: The Sultáns of Dehli and their contemporaries in Bengal, … Oxford: Clarendon Press',
+		url: 'https://archive.org/details/india.history.resource.84733',
+		text: 'https://archive.org/download/india.history.resource.84733/84733_djvu.txt'
+	},
+	'rockhill-1915': {
+		citation:
+			'Rockhill, W. W. (1915). Notes on the Relations and Trade of China with the Eastern Archipelago and the Coast of the Indian Ocean during the Fourteenth Century, part II, IV. T’oung Pao, 16, 435–437',
+		url: 'https://archive.org/details/part-ii-iv-notes-on-the-relations-and-trade-of-china',
+		text: 'https://archive.org/download/part-ii-iv-notes-on-the-relations-and-trade-of-china/%28part%20II%29%20IV%20Notes%20on%20the%20relations%20and%20trade%20of%20China%20with%20the%20eastern%20archipelago%20and%20the%20coast%20of%20the%20Indian%20Ocean%20during%20the%20fourteenth%20century_djvu.txt'
 	}
 };
 export type DocId = string;
@@ -3691,7 +3779,15 @@ export const BOOKS = {
 				'Hamburg-Lübeck  treaty  by  Wismar  and \nLüneburg.'
 			],
 			// p. 385, checked on the page image (R-130).
-			['Liibeck  standard  (i  mark  fine=  34  marks)', 'Lübeck standard (1 mark fine = 34 marks)']
+			[
+				'Liibeck  standard  (i  mark  fine=  34  marks)',
+				'Lübeck standard (1 mark fine = 34 marks)'
+			],
+			// p. 388, checked on the page image (R-139).
+			[
+				'mostly  35-t  to  the  mark, \n2  1 1  carats  fine',
+				'mostly  35⅙  to  the  mark, \n21⅔  carats  fine'
+			]
 		]
 	},
 	'cannan-1919-intro': {
@@ -6308,12 +6404,33 @@ export const BOOKS = {
 		offset: 22
 	},
 	// R-120: Rome, Malta, Sicily and Turin. The text layer garbles fractions; read from the page images.
+	// R-139: p. 49 (Bremen) and pp. 152–153 (Geneva), checked on the page images; the fixes restore
+	// the fractions and drop the margin notes the text layer runs into the sentences.
 	'kelly-cambist-1821': {
 		citation:
 			'Kelly, P. (1821). The Universal Cambist, and Commercial Instructor (2nd ed., Vol. 1). London',
 		url: 'https://archive.org/details/b22012060_0001',
 		file: '.cache/books/kelly-cambist-1821.pdf',
-		offset: 46
+		offset: 46,
+		fixes: [
+			[
+				'to 25 German Asen, or 18|\nValue ot\nEnglish Grains of fine gold',
+				'to 25 German Asen, or 18½\nEnglish Grains of fine gold'
+			],
+			[
+				'Rills of exchange are commonly paid in Brunswick',
+				'Bills of exchange are commonly paid in Brunswick'
+			],
+			['1 Livre equals 3§ Florins', '1 Livre equals 3½ Florins'],
+			[
+				'is a real coin worth\n3\nI.ivres, or 10^ Florins.',
+				'is a real coin worth\n3\nLivres, or 10½ Florins.'
+			],
+			[
+				'and the Ecu, 346£ Value of\nEnglish Grains of fine silver',
+				'and the Ecu, 346½\nEnglish Grains of fine silver'
+			]
+		]
 	},
 	// R-132: the fineness of Naples's silver. The text layer garbles "sterlini dieciotto"; read from the page image.
 	'prammatiche-1804-v7': {
@@ -6489,7 +6606,66 @@ export const BOOKS = {
 	'lon-yearbook-1939-40': lon('1939/40', '191253875', 4),
 	'lon-yearbook-1940-41': lon('1940/41', '191253878', 4),
 	'lon-yearbook-1941-42': lon('1941/42', '191253881', 86),
-	'lon-yearbook-1942-44': lon('1942/44', '191253905', 6)
+	'lon-yearbook-1942-44': lon('1942/44', '191253905', 6),
+	// R-139: the Sicilian tarì before 1735. Google's text layer; its slips in the quoted lines are put right
+	// against the page images (pp. 334, 335 and 339 image-checked).
+	'bianchini-sicilia-v1': {
+		citation:
+			'Bianchini, L. (1841). Della storia economico-civile di Sicilia, vol. 1. Palermo: Francesco Lao',
+		url: 'https://archive.org/details/bub_gb_OtUTwxJCsS4C',
+		file: '.cache/books/bianchini-sicilia-1841-v1.pdf',
+		offset: 10,
+		fixes: [
+			['es,si a dodici', 'essi a dodici'],
+			['nel i545\nla', 'nel 1545\nla'],
+			['Nel l565', 'Nel 1565'],
+			['poi nel\ni6oy', 'poi nel\n1609'],
+			['si adoUÒ di', 'si adottò di'],
+			['norazione\ndel\n1645', 'norazione\ndel\n1545'],
+			['sette , con', 'sette, con'],
+			['tari.\n11\npeso', 'tari.\nIl\npeso'],
+			['otice due', 'once due'],
+			['trappcsi', 'trappesi'],
+			['once\nilieci e\nsteriini', 'once\ndieci e\nsterlini'],
+			['nel\n11732\ngiunse a ven—\nlisci', 'nel\n1732\ngiunse a ven-\ntisei'],
+			['anche\n1’ oncia', 'anche\nl’oncia']
+		]
+	},
+	// R-139: the mark penningar, 1277–1533. The Riksbank's copy; PDF page 1 is printed page 67.
+	'edvinsson-2010-ch3': {
+		citation:
+			'Edvinsson, R., Franzén, B., & Söderberg, J. (2010). “Swedish payment systems 995–1534”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden I, Sveriges Riksbank), ch. 3',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/3.pdf',
+		file: '.cache/books/edvinsson-2010-ch3.pdf',
+		offset: -66
+	},
+	// R-139: the Portuguese libra. The thesis's scan has an OCR text layer: the fixes restore what the
+	// page images show. PDF page = printed page + 1.
+	'henriques-2008': {
+		citation:
+			'Henriques, A. M. B. de M. de Castro (2008). State Finance, War and Redistribution in Portugal, 1249–1527 (doctoral thesis, University of York)',
+		url: 'https://etheses.whiterose.ac.uk/14207/1/508450.pdf',
+		file: '.cache/books/henriques-2008.pdf',
+		offset: 1,
+		fixes: [
+			['g Ag per I.', 'g Ag per l.'],
+			['Ag per I ..', 'Ag per l..'],
+			['real pre to,', 'real preto,'],
+			['reckoning in I. s. and d.', 'reckoning in l. s. and d.'],
+			['De uss libras e meia', 'De três libras e meia'],
+			['Maio real cruzado', 'Meio real cruzado'],
+			['real de tres libras', 'real de três libras'],
+			['~.159', '0.159']
+		]
+	},
+	// R-139: the real preto of 3½ libras.
+	'coimbra-1958': {
+		citation:
+			'Coimbra, Á. da V. Noções de numismática ibérica (III). Revista de História (São Paulo), 35, 239–',
+		url: 'https://revistas.usp.br/revhistoria/article/download/107066/105636/189351',
+		file: '.cache/books/coimbra-1958.pdf',
+		offset: -238
+	}
 } as const satisfies Record<string, Book>;
 export type BookId = keyof typeof BOOKS;
 /** Each book's pages as text (pdf_text.py's output), by id. */

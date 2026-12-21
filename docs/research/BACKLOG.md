@@ -177,9 +177,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | done       | Claude Code | R-129                                        |
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
 | [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | done       | Claude Code | R-130                                        |
-| [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | handed-off | Claude Code | R-130, R-138                                 |
+| [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | done       | Claude Code | R-130, R-138                                 |
+| [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | open       |             | R-139                                        |
 
-Next free ID: **R-140**.
+Next free ID: **R-141**.
 
 ---
 
@@ -5414,11 +5415,33 @@ vellón (1497–1864), the Kraków grosz (1369–1496), the Piedmontese lira (17
 
 P3 · Suited to: Claude Code · Origin: the user, after [R-138](#r-138) (2026-12-20)
 
-**Handed off 2026-12-20 by Claude Code** ([report](investigations/R-139-missing-currencies/REPORT.md), [handoff](investigations/R-139-missing-currencies/HANDOFF.md)). Six research subagents took one group each; a
-sample of their figures was checked against the sources. Twelve units are ready to add, among them Song and Ming paper money, the Bremen thaler, the
-Swedish mark, the Cilician tram, the Bengal tanka, and the Neapolitan ducat and Sicilian onza extended back; nine need a named source first. Which
-to add is the user's decision.
+**Done 2026-12-20 by Claude Code** ([report](investigations/R-139-missing-currencies/REPORT.md), [handoff](investigations/R-139-missing-currencies/HANDOFF.md)). The twelve ready units were added at the
+user's word: the Song huizi, the Ming baochao, the Bremen thaler, the Genevan florin, the Burmese kyat, the Swedish mark, the Portuguese libra,
+the Cilician tram, the Trebizond asper and the Bengal tanka, and the Neapolitan ducat and Sicilian onza reach back to 1442 and 1531. The rest
+are [R-140](#r-140).
 
 - **Question:** for each unit in [TASK.md](investigations/R-139-missing-currencies/TASK.md), what was it worth in metal or at a rate to a catalogue currency, in which years, from a source that can be cited?
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+### R-140 · R-139's currencies that need another source
+
+P3 · Suited to: Claude Code, Codex or Deep Research · Origin: [R-139](#r-139) (2026-12-20)
+
+R-139 found too little to add these; its [handoff](investigations/R-139-missing-currencies/HANDOFF.md) and notes record what was searched.
+
+- **Question:** for each, a cited value series, from the source named:
+  - the Moroccan mithqal, 1820–1878: Schroeter, _Merchants of Essaouira_;
+  - the Liberian dollar, 1847–1942: the Statesman's Year-Books, read directly;
+  - the Transvaal paper pound of the 1860s and 1870s: dated discounts and its redemption;
+  - the Kongo's nzimbu: rates beyond the one of 1666–67;
+  - the Danish mark before 1541: a mint-standard table;
+  - the Zurich gulden: the start of its standard;
+  - the Golden Horde's silver by khan: Fedorov-Davydov or Petrov;
+  - the Ilkhanid dinar: Ghazan's dirham, from Smith (JESHO 1969);
+  - the Sichuan jiaozi: Sichuan's iron cash;
+  - the Serbian dinar: a weight standard (Ivanišević);
+  - the Afghan rupee, 1747–1890: Masson, Burnes and the consular reports;
+  - the Bengal tanka after 1410: assays (Deyell, Karim).
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.

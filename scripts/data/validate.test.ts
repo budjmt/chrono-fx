@@ -153,6 +153,7 @@ describe('checkContinuity', () => {
 						'X-XEP',
 						'X-XBH',
 						'X-CNW',
+						'X-CNH',
 						'X-RUG',
 						'X-EGF',
 						'X-IND',

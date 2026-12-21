@@ -2008,8 +2008,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-ITO', 1735, 'XAG', 1735, 'cti')) * OZ, 57.789, 1e-4);
 		near(amount(run(1, 'X-ITO', 1819, 'X-ITN', 1819, 'cti')), 3.0226, 1e-3); // 3 by law
 		for (const y of [1821, 1839]) near(amount(run(1, 'X-ITO', y, 'X-ITN', y, 'cti')), 3, 1e-5);
-		for (const y of [1734, 1840])
+		// R-139: from 1531, with no value for 1607–1696.
+		for (const y of [1530, 1607, 1650, 1696, 1840])
 			expect(run(1, 'X-ITO', y, 'XAG', y, 'cti').ok, `${y}`).toBe(false);
+		const onzaG = (y: number) => amount(run(1, 'X-ITO', y, 'XAG', y, 'cti')) * OZ;
+		for (const [y, grams] of [
+			[1531, 81.2154],
+			[1544, 81.2154],
+			[1550, 74.9396],
+			[1600, 81.2154],
+			[1697, 62.4124],
+			[1734, 62.4124]
+		] as const)
+			near(onzaG(y), grams, 1e-3);
+		expect(run(1, 'X-ITO', 1540, 'XAG', 1540, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-ITO', 1600, 'XAG', 1600, 'cti')).toMatchObject({ tier: 'C' });
 		for (const [y, kronen] of [
 			[1906, 100],
 			[1913, 100],
@@ -2096,6 +2109,103 @@ describe('golden: data backlog (2026-11-30)', () => {
 			informational: true,
 			alongside: true
 		});
+	});
+
+	it('values the Bremen thaler and the Genevan florin (R-139)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number, metal = 'XAG') =>
+			amount(run(1, id, y, metal, y, 'cti')) * OZ;
+		near(of('X-DEB', 1800, 'XAU'), 1.1988, 1e-3); // Kelly's 18½ grains
+		near(of('X-DEB', 1865, 'XAU'), 1.1905, 1e-3); // the Coinage Act of 1871
+		expect(run(1, 'X-DEB', 1800, 'XAU', 1800, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-DEB', 1865, 'XAU', 1865, 'cti')).toMatchObject({ tier: 'A' });
+		expect(history.lineage.find((l) => l.from === 'X-DEB' && l.to === 'X-DEG')).toMatchObject({
+			informational: true,
+			tier: 'A'
+		});
+		near(of('X-CHG', 1780), 2.138, 1e-3); // Kelly's écu of 10½ florins
+		near(of('X-CHG', 1830), 2.079, 1e-3); // the law of 1816
+		expect(run(1, 'X-CHG', 1780, 'XAG', 1780, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-CHG', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-CHG', 1805, 'XAG', 1805, 'cti').ok).toBe(false); // French years: no value
+	});
+
+	it('values the Burmese kyat by its silver (R-139)', () => {
+		const OZ = 31.1034768;
+		const of = (y: number) => amount(run(1, 'X-MMS', y, 'XAG', y, 'cti')) * OZ;
+		near(of(1760), 13.5157, 1e-3);
+		near(of(1830), 13.5157, 1e-3);
+		near(of(1870), 10.6918, 1e-3); // the rupee's 165 grains
+		expect(run(1, 'X-MMS', 1760, 'XAG', 1760, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-MMS', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-MMS', 1751, 'XAG', 1751, 'cti').ok).toBe(false);
+		expect(history.lineage.find((l) => l.from === 'X-MMS' && l.to === 'X-MMR')).toMatchObject({
+			ratio: 1,
+			informational: true
+		});
+	});
+
+	it('values the Swedish mark and the Portuguese libra (R-139)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(of('X-SEM', 1290), 50.6, 1e-3);
+		near(of('X-SEM', 1430), 21.6, 1e-3);
+		near(of('X-SEM', 1523), 3.6, 1e-3);
+		near(of('X-SEM', 1533), 9.0, 1e-3);
+		expect(run(1, 'X-SEM', 1290, 'XAG', 1290, 'cti')).toMatchObject({ tier: 'D' }); // italic in the table
+		expect(run(1, 'X-SEM', 1430, 'XAG', 1430, 'cti')).toMatchObject({ tier: 'C' });
+		near(of('X-SED', 1534) / of('X-SEM', 1533), 3.94, 0.02); // the daler of 4 marks, by the two series
+		near(of('X-PTL', 1300), 15.84, 1e-3);
+		near(of('X-PTL', 1367), 11.08, 1e-3);
+		near(of('X-PTL', 1375), 8.9, 1e-3);
+		near(of('X-PTL', 1384), 4.78, 1e-3);
+		near(of('X-PTL', 1410), 0.159 / 1.75, 1e-3);
+		near(of('X-PTL', 1390), 1.0023, 1e-3); // between 1384's 4.78 and 1397's 0.162, geometrically
+		expect(run(1, 'X-PTL', 1300, 'XAG', 1300, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-PTL', 1375, 'XAG', 1375, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-PTL', 1390, 'XAG', 1390, 'cti')).toMatchObject({ tier: 'E' });
+	});
+
+	it('values the tram, the Trebizond asper and the Bengal tanka (R-139)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(of('X-AMT', 1250), 2.726, 1e-3);
+		expect(run(1, 'X-AMT', 1250, 'XAG', 1250, 'cti')).toMatchObject({ tier: 'C' });
+		near(of('X-AMT', 1280), 2.0445, 1e-3);
+		near(of('X-AMT', 1320), 1.653, 1e-3); // Pegolotti's 91 to a mark of 225.6 g, 8/12 fine
+		expect(run(1, 'X-AMT', 1357, 'XAG', 1357, 'cti').ok).toBe(false); // no figure for 1351–1364
+		near(of('X-XTA', 1260), 2.7877, 1e-3);
+		expect(run(1, 'X-XTA', 1260, 'XAG', 1260, 'cti')).toMatchObject({ tier: 'C' });
+		near(of('X-XTA', 1314), 1.4803, 1e-3);
+		near(of('X-XTA', 1440), 0.3496, 1e-3);
+		expect(run(1, 'X-XTA', 1400, 'XAG', 1400, 'cti').ok).toBe(false); // 1349–1429 blank
+		near(of('X-BDT', 1350), 10.6383, 1e-3);
+		expect(run(1, 'X-BDT', 1350, 'XAG', 1350, 'cti')).toMatchObject({ tier: 'C' });
+		near(of('X-BDT', 1400), 10.5307, 1e-3);
+		near(of('X-BDT', 1500), 10.5845, 1e-3);
+		expect(run(1, 'X-BDT', 1500, 'XAG', 1500, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('values the Song huizi in cash (R-139)', () => {
+		const cash = (y: number) => amount(run(1, 'X-CNH', y, 'X-CNW', y, 'cti'));
+		near(cash(1170), 1000, 1e-6); // at its face, a short string of 770 coins
+		near(cash(1195), (1000 * 620) / 770, 1e-3); // 805.2
+		near(cash(1210), (1000 * 350) / 770, 1e-3); // 454.5, between 300 and 400 coins
+		expect(run(1, 'X-CNH', 1195, 'X-CNW', 1195, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(150, 'X-CNH', 1276, 'X-CNZ', 1276, 'cti')), 1, 1e-6); // the redemption of 1276
+		expect(run(1, 'X-CNH', 1250, 'X-CNW', 1250, 'cti').ok).toBe(false); // 1234 and 1264 are not joined
+	});
+
+	it('values the Ming baochao in silver (R-139)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(of('X-CNP', 1380), 37.3, 1e-3); // a string, an ounce of silver at issue
+		near(of('X-CNP', 1400), 37.3 * 0.07153, 1e-3); // 2.668 g, the official price of 1397
+		near(of('X-CNP', 1440), 37.3 * 0.0009, 1e-3); // 0.0336 g, the market of 1436
+		near(of('X-CNP', 1500), 37.3 * 0.001333, 1e-3); // 0.0497 g, about one cash a string
+		expect(run(1, 'X-CNP', 1440, 'XAG', 1440, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-CNP', 1500, 'XAG', 1500, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-CNP', 1510, 'XAG', 1510, 'cti').ok).toBe(false);
 	});
 
 	it('values the older currencies whose fineness was found later (R-137)', () => {
@@ -3181,6 +3291,23 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		for (const y of [1795, 1805, 1817]) near(amount(ducat(y)) * OZ, 19.119, 1e-4);
 		expect(ducat(1790)).toMatchObject({ tier: 'B' });
 		expect(ducat(1805)).toMatchObject({ tier: 'B' });
+		// R-139: Galiani's carlino and ducat before 1734.
+		for (const [y, grams] of [
+			[1442, 33.2825],
+			[1509, 33.2825],
+			[1520, 32.8741],
+			[1550, 28.7903],
+			[1600, 27.4019],
+			[1685, 25.9317],
+			[1689, 23.5743],
+			[1700, 19.6453],
+			[1733, 19.6453]
+		] as const)
+			near(amount(ducat(y)) * OZ, grams, 1e-3);
+		expect(ducat(1500)).toMatchObject({ tier: 'C' });
+		expect(ducat(1650)).toMatchObject({ tier: 'D' });
+		expect(ducat(1700)).toMatchObject({ tier: 'B' });
+		expect(ducat(1441).ok).toBe(false);
 		const br = run(7040, 'X-BRS', 1780, 'XAU', 1780, 'cti');
 		near(amount(br) * OZ, 13.145, 1e-4);
 		expect(br).toMatchObject({ tier: 'B' });
