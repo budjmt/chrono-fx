@@ -33,7 +33,8 @@ import {
 	gouge1852,
 	mccullough1983,
 	wolbers1861,
-	simons1868
+	simons1868,
+	read
 } from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
@@ -5262,6 +5263,18 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“From 1949, with the introduction of the British West Indies dollar, the currency of Grenada became officially” dollars: the same 4s 2d, now the legal money.'
 	}),
+	link('X-COA', 'COU', '2000-01-01', 16611.85 / 103.3396, 'B', {
+		...OFFICIAL(
+			'X-COA → COU',
+			read(
+				'Banco de la República, series 90 and 850: the UPAC on 31 December 1999 and the UVR on 1 January 2000',
+				'https://suameca.banrep.gov.co/descarga-multiple-de-datos/',
+				'Unidad de poder adquisitivo constante (UPAC)'
+			)
+		),
+		informational: true,
+		note: 'Housing loans in UPAC were restated in UVR from 2000. The UPAC’s last value, 16,611.85 pesos, over the UVR’s first, 103.3396, is 160.75 (derived).'
+	}),
 	link('BRR', 'X-BRU', '1994-06-30', 2750, 'A', {
 		...WIKI('Unidade real de valor', '2026-12-20'),
 		informational: true,
@@ -6497,6 +6510,30 @@ export const PRE_ISO: Currency[] = [
 		kind: 'account',
 		economy: 'US',
 		economyProxy: true
+	},
+	{
+		id: 'COU',
+		iso: 'COU',
+		name: 'Colombian Real Value Unit (UVR)',
+		aliases: ['UVR', 'unidad de valor real', 'Colombia'],
+		minorUnits: 4,
+		issuers: ['CO'],
+		region: 'americas',
+		validFrom: 2000,
+		kind: 'account',
+		economy: 'CO'
+	},
+	{
+		id: 'X-COA',
+		name: 'Colombian Constant Purchasing Power Unit (UPAC)',
+		aliases: ['UPAC', 'unidad de poder adquisitivo constante', 'Colombia'],
+		minorUnits: 2,
+		issuers: ['CO'],
+		region: 'americas',
+		validFrom: 1972,
+		validTo: 1999,
+		kind: 'account',
+		economy: 'CO'
 	},
 	{
 		id: 'X-BRU',

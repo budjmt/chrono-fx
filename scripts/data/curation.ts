@@ -1319,13 +1319,13 @@ const indochinaBulletin = (year: number, page: number, id: string, seq: number, 
  * R-136: index units of account, by the yearly average of their daily values in the national
  * currency (US dollars per SDR for the SDR), from each issuer's own series. The averages are in
  * sources/index-units.json, derived from the series named in each citation. A first year with only
- * part of a year's values (the UF from August 1977, the UDI from April 1995, the UI from June
+ * part of a year's values (the UF from August 1977, the UPAC from September 1972, the UDI from April 1995, the UI from June
  * 2002, the UP from May 2018) is the average of those months, against the currency's average for
  * the whole year.
  */
 const INDEX_UNITS = JSON.parse(
 	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'sources/index-units.json'), 'utf8')
-) as Record<'CLF' | 'MXV' | 'UYI' | 'UYW' | 'XDR', Record<string, number>>;
+) as Record<'CLF' | 'MXV' | 'UYI' | 'UYW' | 'XDR' | 'COU' | 'X-COA', Record<string, number>>;
 const INDEX_UNIT_SOURCES = {
 	CLF: {
 		to: 'CLP',
@@ -1365,6 +1365,26 @@ const INDEX_UNIT_SOURCES = {
 			'Instituto Nacional de Estadística (Uruguay), Unidad Previsional (UP), daily from 30 April 2018',
 			'https://www.gub.uy/instituto-nacional-estadistica/datos-y-estadisticas/estadisticas/series-historicas-up',
 			'Unidad Previsional - UP'
+		)
+	},
+	COU: {
+		to: 'COP',
+		first: 2000,
+		local: 'pesos',
+		cite: read(
+			'Banco de la República (Colombia), series 850, “Unidad de Valor Real (UVR)”, pesos per UVR, daily from 1 January 2000',
+			'https://suameca.banrep.gov.co/descarga-multiple-de-datos/',
+			'Unidad de Valor Real (UVR)'
+		)
+	},
+	'X-COA': {
+		to: 'COP',
+		first: 1972,
+		local: 'pesos',
+		cite: read(
+			'Banco de la República (Colombia), series 90, “Unidad de poder adquisitivo constante (UPAC)”, pesos per UPAC, daily from 15 September 1972 to 31 December 1999',
+			'https://suameca.banrep.gov.co/descarga-multiple-de-datos/',
+			'Unidad de poder adquisitivo constante (UPAC)'
 		)
 	},
 	XDR: {

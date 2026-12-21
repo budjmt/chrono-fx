@@ -347,9 +347,11 @@ The catalogue takes ISO 4217 codes from CLDR but skips those CLDR marks as not l
 | `X-BRU` | Brazil's URV | 1994 | at par with the dollar, March to June 1994 (Wikipedia); became the real at CR$2,750 | B |
 
 **Not added:**
-- **Colombia's UVR (`COU`, from 2000) and its forerunner, the UPAC (1972–1999):** the Banco de la República's site put up a bot check, so I stopped. Its statistics portal (suameca) serves the series only through an embedded dashboard. Its certificate chain is also incomplete, so it needed the missing intermediate certificate supplied, with verification kept on. The data could be got by the user downloading the daily series from the portal.
-- **Ecuador's UVC (`ECV`, 1993–2000):** worth 10,000 sucres at its start on 28 May 1993 (Wikipedia). No series of its later values was found. Leads: the Banco Central del Ecuador's monthly bulletins; Giordano (1994), *Ecuador Debate* 31.
+- **Colombia's UVR and UPAC:** added afterwards (below).
+- **Ecuador's UVC (`ECV`, 1993–2000):** worth 10,000 sucres at its start on 28 May 1993 (Wikipedia). No series of its later values was found. Leads: the Banco Central del Ecuador's monthly bulletins; Giordano (1994), *Ecuador Debate* 31, whose open copy at FLACSO refuses automated readers (403).
 - **Bolivia's Mvdol (`BOV`):** a unit kept at the official dollar rate, so in effect the dollar. Not added.
 - **Settlement and fund codes (`USN`, `CHE`, `CHW`):** prices are never quoted in them.
 - **Chile's UF before 1977:** monthly from 1967, not in the central bank's daily series.
+
+**Colombia, added later the same day.** The Banco de la República's statistics portal (suameca) has an open search service behind its multiple-download page. The site's certificate chain lacks its intermediate (GeoTrust EV RSA CA G2), which was supplied, so verification stayed on. Its series 850 (UVR, daily from 1 January 2000) and 90 (UPAC, daily from 15 September 1972 to 31 December 1999), in pesos, give `COU` for 2000–2025 and `X-COA` for 1972–1999, both A. The UPAC's last value over the UVR's first is 160.75 (derived), shown as an informational link. The bank's data are CC BY-SA 4.0 (its listing on datos.gov.co).
 
