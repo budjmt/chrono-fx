@@ -3456,6 +3456,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   report printed by Trinidad's Government Printing Office. Leads: Port of Spain's and Bridgetown's government printers
   have more reports on the archive (publisher search); nothing printed in Belize before 1895 or in Zanzibar was found.
 
+  A thirtieth pass, 2026-12-21: the index units, by their own laws' acronyms (the user ruled these acceptable even where
+  close to the ISO code). MXV `UDI` (Banco de México, DOF 4 April 1995), UYI `UI` (Ley 17.761, 2004), UYW `UP` (Ley
+  19.608, 2018), X-BRU `URV` (Lei 8.880, 1994) and X-COA `UPAC` (Decreto 1222 of 1976, in the Revista del Banco de la
+  República, read on the scan). Brazil's planalto.gov.br and Mexico's dof.gob.mx refuse connections from here; banrep.gov.co
+  has a bot check, so the Revista is read on publicaciones.banrepcultural.org. Each still wants a newspaper use (R-123).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

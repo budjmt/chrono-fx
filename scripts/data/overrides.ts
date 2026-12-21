@@ -13170,6 +13170,58 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	MXV: {
+		symbol: 'UDI',
+		cite: read(
+			'Banco de México, “Procedimiento para el cálculo y publicación del valor en moneda nacional de la Unidad de Inversión”, Diario Oficial de la Federación, 4 April 1995; with the decree of 1 April 1995, in the federal legal order’s copy',
+			'https://www.ordenjuridico.gob.mx/Federal/OA/BM/Decretos/DECRETO%20POR%20EL%20QUE%20SE%20ESTABLECEN%20LAS%20OBLIGACIONES.pdf',
+			'las variaciones de valor de la Unidad de Inversión (UDI) deben corresponder a las del Indice Nacional de Precios al Consumidor (INPC)'
+		),
+		also: read(
+			'Comisión Nacional Bancaria, Circular 1234, 24 April 1995, on restructuring loans; the bankers’ association’s copy',
+			'https://www.abm.org.mx/legislacion-y-regulacion/juridico/cnbv/circulares/Circular1234.pdf',
+			'Disposiciones aplicables a las reestructuraciones de créditos en Unidades de Inversión (UDIS)'
+		),
+		note: 'The law writes the acronym after the name; plural “UDIS”.'
+	},
+	UYI: {
+		symbol: 'UI',
+		cite: read(
+			'Ley N° 17.761, “Creación de la Unidad Indexada (UI)”, 12 May 2004, article 1, in IMPO, the official printer’s register of laws',
+			'https://www.impo.com.uy/bases/leyes/17761-2004',
+			'Créase la Unidad Indexada (UI) la que tendrá un valor de $ 1,2841'
+		)
+	},
+	UYW: {
+		symbol: 'UP',
+		cite: read(
+			'Ley N° 19.608, “Creación de la Unidad Previsional (UP)”, 13 April 2018, article 1, in IMPO, the official printer’s register of laws',
+			'https://www.impo.com.uy/bases/leyes/19608-2018',
+			'Créase la Unidad Previsional (UP) la que tendrá un valor inicial de $ 1,00'
+		)
+	},
+	'X-BRU': {
+		symbol: 'URV',
+		cite: read(
+			'Lei nº 8.880, 27 May 1994, article 1, as first published (Diário Oficial da União, 28 May 1994), in the Chamber of Deputies’ legislation database',
+			'https://www2.camara.leg.br/legin/fed/lei/1994/lei-8880-27-maio-1994-372593-publicacaooriginal-1-pl.html',
+			'Fica instituída a Unidade Real de Valor (URV), dotada de curso legal para servir exclusivamente como padrão de valor monetário'
+		)
+	},
+	'X-COA': {
+		symbol: 'UPAC',
+		cite: read(
+			'Decreto 1222 of 16 June 1976, article 18, printed in the Revista del Banco de la República 49, no. 584 (June 1976), p. 719',
+			'https://publicaciones.banrepcultural.org/index.php/banrep/article/view/17118',
+			'La cuantía de los contratos y títulos en unidades de poder adquisitivo constante (UPAC)'
+		),
+		also: read(
+			'Revista del Banco de la República 47, no. 558 (April 1974), the heading over Decreto 120 of 28 January 1974',
+			'https://publicaciones.banrepcultural.org/index.php/banrep/article/view/17211',
+			'UPAC: Es deducible el mayor valor pagado por concepto del reajuste'
+		)
+	},
+	// R-057
 	'X-SAH': {
 		symbol: 'ريال',
 		cite: read(
