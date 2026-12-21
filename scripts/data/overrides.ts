@@ -13253,6 +13253,22 @@ const PTAS = {
  * time and country from two or more publishers, official and private (R-123). `note`: shown to
  * readers, e.g. why the symbol differs from the one Wikipedia gives.
  */
+// The deben as the Old Kingdom wrote it, for copper and gold alike (R-057).
+const DEBEN_SIGN = {
+	symbol: '𓄲𓈖',
+	cite: read(
+		'Ägyptisches Museum und Papyrussammlung, Berlin, ÄM 8032: a calcite weight labelled 50 deben, Old Kingdom (2504–2347 BCE); photograph by Sandra Steiß (CC BY-NC-SA), the second view, on museum-digital',
+		'https://smb.museum-digital.de/object/246',
+		'𓄲𓈖'
+	),
+	also: read(
+		'Alan H. Gardiner, Egyptian Grammar (Oxford, 1927), sign-list F 46, p. 466, n. 1',
+		'https://archive.org/details/bwb_S0-BTW-081/page/n512',
+		'dbn ‘deben-weight’, O.K., Berl. ÄI. i. 72 (no. 8032)'
+	),
+	note: 'The weight writes the coiled intestine (Gardiner F 46) over water (N 35), followed by ∩ and a small ring; Gardiner gives the ring as the early determinative of deben, later replaced by a stone block, and cites this weight for the reading.'
+};
+
 export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
@@ -15584,6 +15600,9 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: wiki('Solidus (coin)', "The solidus (Latin 'solid'; pl.: solidi) or nomisma")
 	},
+	// The deben as the Old Kingdom wrote it on a weight: dbn, the intestine sign over water.
+	'X-EGB': DEBEN_SIGN,
+	'X-EGG': DEBEN_SIGN,
 	// The logogram Babylonian scribes wrote for the shekel (Sumerian gín, Akkadian šiqlu).
 	'X-XBS': {
 		symbol: '𒂆',

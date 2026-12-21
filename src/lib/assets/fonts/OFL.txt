@@ -7,6 +7,7 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/egyptian-hieroglyphs)
 Copyright 2013 Google LLC (https://github.com/googlefonts/noto-emoji)
 Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made from its letters
   S, C and I (renamed, as the licence asks).
@@ -15,8 +16,9 @@ Subsets of Noto Sans: currency-signs.woff2 (U+20A0-20C0, latin-greek-cyrillic) a
 signs-*.woff2 (one currency sign each, from the script named; signs-latin.woff2 holds
 U+0292, latin-greek-cyrillic; signs-symbols-2.woff2 holds
 U+1017B, U+1018E, U+10196 and U+2609 from Noto Sans Symbols 2, signs-symbols.woff2 U+263D from
-Noto Sans Symbols, signs-cuneiform.woff2 U+12086 from Noto Sans Cuneiform, and signs-emoji.woff2
-U+1F33E and U+2692 from Noto Emoji). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
+Noto Sans Symbols, signs-cuneiform.woff2 U+12086 from Noto Sans Cuneiform, signs-hieroglyphs.woff2
+U+13132 and U+13216 from Noto Sans Egyptian Hieroglyphs, and signs-emoji.woff2 U+1F33E, U+2692,
+U+1F41A, U+1F4FF, U+1F404 and U+1FAD8 from Noto Emoji). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
 official sign of the National Bank of the Kyrgyz Republic; Noto draws it at x-height.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

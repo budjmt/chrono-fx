@@ -1299,9 +1299,6 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-EGB',
 		name: 'Egyptian deben (of copper)',
-		// No sign of its own: a weight, so scales (Noto Emoji; drawn by the app's font).
-		symbol: '⚖',
-		symbolSource: 'emoji',
 		aliases: [
 			'deben',
 			'dbn',
@@ -1328,9 +1325,6 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-EGG',
 		name: 'Egyptian deben (of gold)',
-		// No sign of its own: a weight, so scales (Noto Emoji; drawn by the app's font).
-		symbol: '⚖',
-		symbolSource: 'emoji',
 		aliases: [
 			'gold deben',
 			'deben',

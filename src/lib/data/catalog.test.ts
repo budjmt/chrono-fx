@@ -405,6 +405,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 	it('quote a document of the time', () => {
 		const signs = {
 			'X-AHK': 'K',
+			'X-EGB': '𓄲𓈖',
+			'X-EGG': '𓄲𓈖',
 			ECV: 'UVC',
 			'X-TZS': 'ريال',
 			'X-UAO': 'KARBOWANEZ',
@@ -753,9 +755,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MLC': '🐚',
 			'X-NGC': '🐚',
 			'X-GHA': '☉',
-			'X-MXC': '🫘',
-			'X-EGB': '⚖',
-			'X-EGG': '⚖'
+			'X-MXC': '🫘'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
 		expect(index.get('X-MXC')?.drawn).toContain('Matrícula de Tributos');

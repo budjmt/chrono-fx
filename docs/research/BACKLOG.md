@@ -3498,10 +3498,16 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   ends, two bands and herringbone weave, with the bean on its middle drawn as the Matrícula draws it, an oval split by
   three strokes. B. E. Dahlgren's Cacao (Field Museum, 1923), fig. 1, redraws the same glyph from that book.
 
-  The deben (X-EGB, X-EGG) takes the pictograph ⚖ (U+2696, scales), as the user decided the same day: it was a weight,
-  and no photograph was found that spells it in hieroglyphs. The Met's inscribed deben weights (35.9.5, 15.3.233 and
-  others, CC0) mark a number and a ring or signs not readable on the photographs; Turin's (S 9651, S 9659) are written
-  in hieratic; Petrie's Ancient Weights and Measures (1926) tabulates weights without drawing their marks.
+  The deben (X-EGB, X-EGG) took the pictograph ⚖ and then, at the user's request the same day, its hieroglyphic
+  spelling 𓄲𓈖 (dbn: the intestine, Gardiner F 46, over water, N 35), from the Old Kingdom weight Berlin ÄM 8032
+  (labelled 50 deben, 2504–2347 BCE), read on Sandra Steiß's photograph on museum-digital (smb.museum-digital.de/object/246,
+  CC BY-NC-SA, cited, not hosted). Gardiner's Egyptian Grammar (1927), sign-list F 46, n. 1, cites this same weight for
+  "dbn 'deben-weight', O.K.", and §266.4 gives the spelling with a ring determinative early and a stone block later
+  (𓊌, left out of the sign). The font is a new Noto Sans Egyptian Hieroglyphs subset (signs-hieroglyphs.woff2). Searched
+  without result first: the Met's inscribed weights (35.9.5 has a circle and strokes; 15.3.233 writes gold, 𓋞, after its
+  70), Turin's hieratic weights (S 9651, S 9659), the Walters' weight of Senusret I (titulary only), the Juridical Stela
+  (photograph too small), and the Louvre's blocks of Thutmose III's Annals (Gary Todd's CC0 photographs; the Annals
+  regularly write dbn with F 47, Urk. IV 699, 718, but the group was not found on the photographed blocks).
 
   The drachma signs were checked against the proposal behind them, the TLG's "Proposal to add Greek numerical
   characters" (WG2 N2612, 2003). It describes U+1017B 𐅻 as the drachma of weight in the metrologists ("1 Drachma is
