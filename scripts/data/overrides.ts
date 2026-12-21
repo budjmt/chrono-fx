@@ -13076,6 +13076,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-EGF': {
+		symbol: 'دينار',
+		cite: read(
+			'Cambridge University Library, T-S Misc.22.280 verso: a receipt for land tax (kharāj), Egypt, 4 Shaʿbān 438 AH (3 February 1047), line 5, read on the image with Geoffrey Khan’s transcription (Princeton Geniza Project, document 35282)',
+			'https://cudl.lib.cam.ac.uk/view/MS-TS-MISC-00022-00280/2',
+			'ومبلغه من العين اثنا عشر دينارا'
+		),
+		note: 'The word itself, after the number: “twelve dinars”. No shorter sign was found.'
+	},
+	// R-057
 	'X-EGD': {
 		symbol: '𐅂',
 		cite: read(

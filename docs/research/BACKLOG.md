@@ -3423,6 +3423,13 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   ΔΔΔ⊢⊢⊢ΙΙ, 33 drachmas 2 obols, the quota of a 2,000-drachma tribute. 𐅻 stays an accepted prefix when amounts are typed.
   A UBC squeeze of the lists on Commons is mirror-reversed, and the Met's fragment (26.60.5) has only talents.
 
+  A twenty-fifth pass, 2026-12-21: X-EGF, the word `دينار`, from a Fatimid land-tax receipt of 1047 in the Cairo Geniza (T-S
+  Misc.22.280 verso, line 5: "اثنا عشر دينارا"), read on Cambridge's IIIF image with Khan's transcription. The Princeton
+  Geniza Project's tables and transcriptions are on GitHub (princetongenizalab/pgp-metadata and pgp-text) and list many more
+  dated Arabic-script documents. Cambridge's viewer pages refuse scripts, but its IIIF image server answers. The ANS's
+  Umayyad dinar of 78 AH (1971.49.1) has public-domain photographs, but its Kufic margin could not be read with confidence.
+  The British Museum's collection pages have a bot check.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
