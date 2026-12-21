@@ -184,15 +184,18 @@ test('an event with one point is one target: the point and its box', async ({ pa
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
-	// The Belize dollar, with no predecessor or successor (the Swiss franc has had one since ac284d3).
-	await dialog.getByRole('searchbox').fill('Belize');
-	const start = dialog.getByRole('button', { name: /Belize Dollar comes into use/ });
-	await expect(start).toHaveText('BZD');
-	await expect(dialog.getByRole('button', { name: /^BZD · Belize Dollar/ })).toHaveCount(0);
+	// The Confederate States dollar, 1861–65, with no predecessor or successor (the Swiss franc
+	// has had one since ac284d3, the Belize dollar since R-136).
+	await dialog.getByRole('searchbox').fill('Confederate');
+	const start = dialog.getByRole('button', { name: /Confederate States dollar comes into use/ });
+	await expect(start).toHaveText('XCD');
+	await expect(
+		dialog.getByRole('button', { name: /^XCD · Confederate States dollar/ })
+	).toHaveCount(0);
 	await start.click();
 	const pop = page.locator('.card-pop');
-	await expect(pop.locator('.about')).toContainText('Belize Dollar comes into use.');
-	await expect(pop.getByRole('heading', { name: /Belize Dollar/ })).toBeVisible();
+	await expect(pop.locator('.about')).toContainText('Confederate States dollar comes into use.');
+	await expect(pop.getByRole('heading', { name: /Confederate States dollar/ })).toBeVisible();
 });
 
 test('an arrow on a long line goes to its other end', async ({ page }) => {
