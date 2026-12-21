@@ -3462,6 +3462,13 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   República, read on the scan). Brazil's planalto.gov.br and Mexico's dof.gob.mx refuse connections from here; banrep.gov.co
   has a bot check, so the Revista is read on publicaciones.banrepcultural.org. Each still wants a newspaper use (R-123).
 
+  A thirty-first pass, 2026-12-21: X-CNK `關平`, from the Maritime Customs' Returns of Trade for 1915 (Shanghai), whose
+  tables print "值關平" beside the English "Hk.Tls."; X-CWG `fl.`, from the masthead of Amigoe di Curaçao (Willemstad,
+  1890; issues 1884 on are on the archive as `AMIGOE-YYYY-MM-DD`). X-SAN is still open: Umm al-Qura (Mecca, issues of
+  1924–1925 as `UmAlquraNewspaper_NNN`) prices its subscription in جنيه and قرش, not riyals. X-ECV is open: the one
+  contemporary article found, Leonardo Suárez, "La unidad de valor constante", Ecuador Debate 31 (1994), sits behind a
+  bot check on repositorio.flacsoandes.edu.ec.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

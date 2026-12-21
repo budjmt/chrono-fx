@@ -13170,6 +13170,25 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-CNK': {
+		symbol: '關平',
+		cite: read(
+			'China, Maritime Customs, Returns of Trade and Trade Reports, 1915, vol. 5 (Shanghai), Tatungkow, articles imported, the classifier column',
+			'https://archive.org/details/returnsoftrade1915chin/page/n268',
+			'值關平 Value, Hk.Tls.'
+		),
+		note: 'Guanping, the customs tael, in the Chinese column; the English beside it abbreviates “Hk.Tls.”'
+	},
+	'X-CWG': {
+		symbol: 'fl.',
+		cite: read(
+			'Amigoe di Curaçao, no. 353, Willemstad, 4 October 1890, the subscription price in the masthead',
+			'https://archive.org/details/AMIGOE-1890-10-04/page/n0',
+			'Abonnementsprijs voor Curaçao, Bonaire en Aruba per drie maanden fl. 2.— met vooruitbetaling.'
+		),
+		note: 'Before the amount; the Papiamentu column beside it also writes “fl. 2.—”.'
+	},
+	// R-057
 	MXV: {
 		symbol: 'UDI',
 		cite: read(
