@@ -3,6 +3,11 @@
 For Claude Cowork in the Claude app, where it can use a browser. ChatGPT Deep Research can do the searching, but
 not the saving of images.
 
+**Update, 2026-12-21 (later):** Claude Code did part of this brief through the user's browser. Task 1 is done: both
+files were fetched, and the second is the coin's ticket, not its other side. Saint Pierre and Miquelon now has its
+own notes (British Museum 2005,1212.1–.3), so drop it from task 2. The places searched that day, with no result for
+the other currencies, are listed in R-086's entry in BACKLOG.md; don't search them again.
+
 ## Project context
 
 ChronoFX converts money across currencies and time, and shows each currency with pictures of its coins and notes.

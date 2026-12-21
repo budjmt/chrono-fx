@@ -4432,6 +4432,12 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   20 dollars, at 800 pixels, but states no licence and has no terms page. The Royal BC Museum's three Macdonald notes
   (981.160.1A–C) are licensed only on application. Neither was used: whether the Bank of Canada Museum's scans of
   these notes may be used is for the user.
+  Also without result that day: the Berlin Münzkabinett's catalogue (ikmk.smb.museum; Somalia, Somaliland, Gambia,
+  Saint-Pierre, Miquelon, Salomonen, Solomon, Gourdes, Haiti), Dresden's Münzkabinett (SKD, the same words; its
+  Haitian items are coins), the Kunsthistorisches Museum (khm.at/kunstwerke) and the Rijksmuseum (its Haitian coins
+  are of 1817–1905; no notes). museum-digital stopped answering part-way: its global site has no Somalian money and
+  nothing Gambian on the first page of results; Salomonen, Haiti and Saint-Pierre there, and the Landesmuseum
+  Württemberg's bawue site, were not searched.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
