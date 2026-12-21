@@ -13170,6 +13170,34 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	MDC: {
+		symbol: 'CUPON',
+		cite: read(
+			'Banca Naţională a Moldovei, 200-cupon note, 1992, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:200_cupon._Moldova,_1992_a.jpg',
+			'CUPON 200'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed.'
+	},
+	TMM: {
+		symbol: 'MANAT',
+		cite: read(
+			'Türkmenistanyň Merkezi Döwlet Banky, 10-manat note, 1993, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:10_manat._T%C3%BCrkmenistan,_1993_a.jpg',
+			'ON MANAT'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed: “on manat”, ten manat.'
+	},
+	TJR: {
+		symbol: 'рубл',
+		cite: read(
+			'Бонки миллии Ҷумҳурии Тоҷикистон, 100-ruble note, 1994, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:TajikistanP6-100Rubl-1994_f-donated.jpg',
+			'Сад рубл'
+		),
+		note: 'The Tajik form of the word, as the note writes it: “sad rubl”, a hundred rubles.'
+	},
+	// R-057
 	'X-CNK': {
 		symbol: '關平',
 		cite: read(

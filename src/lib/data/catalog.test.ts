@@ -405,6 +405,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 	it('quote a document of the time', () => {
 		const signs = {
 			'X-AHK': 'K',
+			MDC: 'CUPON',
+			TMM: 'MANAT',
+			TJR: 'рубл',
 			'X-CNK': '關平',
 			'X-CWG': 'fl.',
 			MXV: 'UDI',
@@ -735,8 +738,6 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			expect(index.get(id)?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-VID')?.notation).toMatchObject({ position: 'before', space: false });
 		expect(index.get('KRO')?.notation).toMatchObject({ position: 'after' });
-		// No document of its years found yet (R-057).
-		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
 
 	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
