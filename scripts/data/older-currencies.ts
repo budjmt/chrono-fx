@@ -62,6 +62,8 @@ interface OlderCurrency {
 	/** Null where its issuer's prices are in another currency, against which it floated. */
 	economy: string | null;
 	symbol?: string;
+	/** `emoji` for a pictograph this app chose (Currency.symbolSource). */
+	symbolSource?: 'emoji';
 	minorUnits?: number;
 	kind?: Currency['kind'];
 	/** The economy's prices stand in for a territory that isn't it. */
@@ -2102,6 +2104,9 @@ export const OLDER: OlderCurrency[] = [
 	{
 		id: 'X-GHA',
 		name: 'Gold Coast ackie (gold dust)',
+		// No sign of its own: the old sign for gold, as gold's own (XAU) has.
+		symbol: '☉',
+		symbolSource: 'emoji',
 		aliases: ['ackie', 'akey', 'taku', 'benda', 'periquin', 'gold dust', 'Gold Coast', 'Ashanti'],
 		issuers: ['GH'],
 		region: 'africa',
@@ -4524,6 +4529,7 @@ export const OLDER_CURRENCIES: Currency[] = OLDER.map((o) => ({
 	name: o.name,
 	aliases: o.aliases,
 	...(o.symbol ? { symbol: o.symbol } : {}),
+	...(o.symbolSource ? { symbolSource: o.symbolSource } : {}),
 	minorUnits: o.minorUnits ?? 2,
 	issuers: o.issuers,
 	region: o.region,

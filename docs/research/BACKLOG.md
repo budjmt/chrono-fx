@@ -3481,6 +3481,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   of an Italian Somaliland lira coin or note (the "Lire 5 anno 1927" file is the Kingdom of Italy's), none of the Japanese
   occupation guilder, and none of a Hejaz and Nejd riyal.
 
+  A thirty-fifth pass, 2026-12-21: the user decided that money with no sign of its own takes a pictograph, as wheat's 🌾
+  does. The four cowrie currencies take 🐚 (Unicode has no cowrie; Noto draws a conch), wampum 📿, the Irish milch cow 🐄
+  and Gold Coast gold dust ☉, gold's old sign. The emoji subset now carries U+1F41A, U+1F4FF and U+1F404. Still to do
+  under that decision: the cacao bean (X-MXC), for which Unicode has no Aztec glyph, so the Codex Mendoza's is to be
+  drawn into the sign font; and the deben (X-EGB, X-EGG), which is to take its hieroglyphic spelling from a photograph.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

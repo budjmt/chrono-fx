@@ -622,7 +622,7 @@
 						</a>{/each}.
 					{#if c.symbolNote}{c.symbolNote}{/if}
 				{:else if c.symbol && c.symbolSource === 'emoji'}Symbol: a pictograph chosen by this
-					converter (Noto Emoji), as the unit has no sign of its own.
+					converter, as the unit has no sign of its own.
 				{:else if c.symbol}Symbol: {c.symbolSource === 'wikidata'
 						? 'Wikidata (unit symbol)'
 						: c.symbolSource === 'wikipedia'

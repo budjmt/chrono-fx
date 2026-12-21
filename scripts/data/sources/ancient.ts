@@ -1243,6 +1243,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-USW',
 		name: 'Wampum (white bead)',
+		// No sign of its own: strung beads (Unicode has no wampum) (Noto Emoji; drawn by the app's font).
+		symbol: '📿',
+		symbolSource: 'emoji',
 		aliases: [
 			'wampum',
 			'peag',
@@ -1435,6 +1438,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-IEB',
 		name: 'Milch cow (Ireland)',
+		// No sign of its own: a cow (Noto Emoji; drawn by the app's font).
+		symbol: '🐄',
+		symbolSource: 'emoji',
 		aliases: [
 			'cow',
 			'bó',
@@ -1464,6 +1470,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-INW',
 		name: 'Cowrie (Bengal)',
+		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
+		symbol: '🐚',
+		symbolSource: 'emoji',
 		aliases: [
 			'cowrie',
 			'cowries',
@@ -1494,6 +1503,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-CNB',
 		name: 'Cowrie (Yunnan)',
+		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
+		symbol: '🐚',
+		symbolSource: 'emoji',
 		aliases: ['cowrie', 'cowries', 'cowry', 'shell money', 'bazi', 'haiba', 'Yunnan', 'Dali'],
 		minorUnits: 0,
 		issuers: [],
@@ -1511,6 +1523,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-NGC',
 		name: 'Cowrie (Guinea coast)',
+		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
+		symbol: '🐚',
+		symbolSource: 'emoji',
 		aliases: [
 			'cowrie',
 			'cowries',
@@ -1540,6 +1555,9 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-MLC',
 		name: 'Cowrie (Niger Bend)',
+		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
+		symbol: '🐚',
+		symbolSource: 'emoji',
 		aliases: [
 			'cowrie',
 			'cowries',

@@ -743,6 +743,17 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			expect(index.get(id)?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-VID')?.notation).toMatchObject({ position: 'before', space: false });
 		expect(index.get('KRO')?.notation).toMatchObject({ position: 'after' });
+		// Units that never had a sign take a pictograph (decided 2026-12-21).
+		for (const [id, symbol] of Object.entries({
+			'X-USW': '📿',
+			'X-IEB': '🐄',
+			'X-CNB': '🐚',
+			'X-INW': '🐚',
+			'X-MLC': '🐚',
+			'X-NGC': '🐚',
+			'X-GHA': '☉'
+		}))
+			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
 	});
 
 	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
