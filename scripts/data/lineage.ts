@@ -5275,6 +5275,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Housing loans in UPAC were restated in UVR from 2000. The UPAC’s last value, 16,611.85 pesos, over the UVR’s first, 103.3396, is 160.75 (derived).'
 	}),
+	link('ECS', 'ECV', '1993-05-28', 10000, 'B', {
+		...WIKI('Unidad de Valor Constante', '2026-12-20'),
+		informational: true,
+		note: 'The UVC “was specified at its introduction (May 28, 1993) to equal 10,000 sucres”.'
+	}),
 	link('BRR', 'X-BRU', '1994-06-30', 2750, 'A', {
 		...WIKI('Unidade real de valor', '2026-12-20'),
 		informational: true,
@@ -6534,6 +6539,19 @@ export const PRE_ISO: Currency[] = [
 		validTo: 1999,
 		kind: 'account',
 		economy: 'CO'
+	},
+	{
+		id: 'ECV',
+		iso: 'ECV',
+		name: 'Ecuadorian Unit of Constant Value (UVC)',
+		aliases: ['UVC', 'unidad de valor constante', 'Ecuador'],
+		minorUnits: 2,
+		issuers: ['EC'],
+		region: 'americas',
+		validFrom: 1993,
+		validTo: 1999,
+		kind: 'account',
+		economy: 'EC'
 	},
 	{
 		id: 'X-BRU',

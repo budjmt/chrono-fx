@@ -1419,6 +1419,36 @@ const INDEX_UNIT_PEGS: Peg[] = (
 	});
 });
 
+/**
+ * R-136: Ecuador's UVC, worked out from its rule: each day it rose with the consumer price index of
+ * the month before last, UVC(t) = UVC(end of last month) × (IPC(t−1) / IPC(t−2))^(d/m), from 10,000
+ * sucres on 28 May 1993 (Suárez Giordano 1994, p. 166; Wikipedia), on the IMF's monthly index for
+ * Ecuador. Yearly averages of the daily values (derived); 1993 from June. The result for October
+ * 1993, 10,957, agrees with the article's “cerca de S/.1.100.000” for 100 UVC that month.
+ */
+const UVC_SUCRES: [year: number, sucres: number][] = [
+	[1993, 10864.65],
+	[1994, 13093.01],
+	[1995, 16131.41],
+	[1996, 20001.34],
+	[1997, 26040.27],
+	[1998, 35005.33],
+	[1999, 52681.21]
+];
+const UVC_PEGS: Peg[] = UVC_SUCRES.map(([year, sucres]) => ({
+	id: 'ECV',
+	to: 'ECS',
+	ratio: 1 / sucres,
+	years: [year, year] as [number, number],
+	tier: 'C' as Tier,
+	note: `Derived from the UVC’s rule and the IMF’s consumer price index for Ecuador: ${Math.round(sucres).toLocaleString('en')} sucres on average in ${year}${year === 1993 ? ', from June' : ''}. No published series of its values was found.`,
+	cite: read(
+		'Suárez Giordano, L. (1994). La unidad de valor constante (UVC). Ecuador Debate 31, pp. 165–168',
+		'https://repositorio.flacsoandes.edu.ec/bitstream/10469/6613/1/RFLACSO-ED31-11-Suarez.pdf',
+		'La Unidad de Valor Constante (UVC) es una medida que'
+	)
+}));
+
 export const FX_PEGS: Peg[] = [
 	// R-122: the Montenegrin perper. No rate for 1915, when its paper began to fall, or for 1918.
 	{
@@ -4567,6 +4597,7 @@ export const FX_PEGS: Peg[] = [
 	},
 	...PERU_SOLES,
 	...INDEX_UNIT_PEGS,
+	...UVC_PEGS,
 	// R-136: the URV, at par with the dollar.
 	{
 		id: 'X-BRU',

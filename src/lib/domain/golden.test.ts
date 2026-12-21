@@ -363,6 +363,8 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'UYW', 2025, 'UYU', 2025)), 1.689, 0.01);
 		near(amount(run(1, 'XDR', 2025, 'USD', 2025)), 1 / 0.740956, 0.001);
 		near(amount(run(1, 'X-BRU', 1994, 'USD', 1994)), 1, 1e-4);
+		near(amount(run(1, 'ECV', 1996, 'ECS', 1996)), 20001.3, 1);
+		expect(run(1, 'ECV', 1996, 'ECS', 1996)).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'COU', 2025, 'COP', 2025)), 389.635, 0.01);
 		near(amount(run(1, 'X-COA', 1999, 'COP', 1999)), 15577.04, 0.1);
 		expect(run(1, 'CLF', 2020, 'CLP', 2020)).toMatchObject({ tier: 'A' });

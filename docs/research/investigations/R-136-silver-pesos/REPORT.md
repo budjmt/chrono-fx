@@ -348,10 +348,12 @@ The catalogue takes ISO 4217 codes from CLDR but skips those CLDR marks as not l
 
 **Not added:**
 - **Colombia's UVR and UPAC:** added afterwards (below).
-- **Ecuador's UVC (`ECV`, 1993–2000):** worth 10,000 sucres at its start on 28 May 1993 (Wikipedia). No series of its later values was found. Leads: the Banco Central del Ecuador's monthly bulletins; Giordano (1994), *Ecuador Debate* 31, whose open copy at FLACSO refuses automated readers (403).
+- **Ecuador's UVC:** added afterwards (below).
 - **Bolivia's Mvdol (`BOV`):** a unit kept at the official dollar rate, so in effect the dollar. Not added.
 - **Settlement and fund codes (`USN`, `CHE`, `CHW`):** prices are never quoted in them.
 - **Chile's UF before 1977:** monthly from 1967, not in the central bank's daily series.
 
 **Colombia, added later the same day.** The Banco de la República's statistics portal (suameca) has an open search service behind its multiple-download page. The site's certificate chain lacks its intermediate (GeoTrust EV RSA CA G2), which was supplied, so verification stayed on. Its series 850 (UVR, daily from 1 January 2000) and 90 (UPAC, daily from 15 September 1972 to 31 December 1999), in pesos, give `COU` for 2000–2025 and `X-COA` for 1972–1999, both A. The UPAC's last value over the UVR's first is 160.75 (derived), shown as an informational link. The bank's data are CC BY-SA 4.0 (its listing on datos.gov.co).
+
+**Ecuador, added later the same day.** The user saved Suárez Giordano's article (*Ecuador Debate* 31, April 1994, pp. 165–168). It gives the UVC's rule, not its values: each day it rose with the consumer price index of the month before last, UVC(t) = UVC(end of last month) × (IPC(t−1) / IPC(t−2))^(d/m) (p. 166, the formula partly garbled in the scan). From 10,000 sucres on 28 May 1993 (Wikipedia), on the IMF's monthly index for Ecuador, it comes to 10,957 sucres in October 1993. The article has 100 UVC at "cerca de S/.1.100.000" that month. `ECV` is entered for 1993–1999 as yearly averages so derived, C. A lag of two months instead gives 11,184 for October 1993 and averages 1–2% higher. The UVC ended with dollarisation on 9 January 2000. Its last value, about 64,500 sucres (derived), would come to about 2.58 US dollars at 25,000 sucres to the dollar; no source for its conversion was read.
 
