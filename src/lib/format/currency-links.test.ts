@@ -153,6 +153,17 @@ describe('currencies named in text', () => {
 				'X-DER'
 			)
 		).toEqual([]);
+		// The one its page's country used, and the nearest in time a few years off.
+		expect(found('In 1997 Guinea-Bissau adopted the CFA franc.', [], 'GWP')).toEqual([
+			'CFA franc=XOF'
+		]);
+		expect(found('Madagascar left the CFA franc zone in 1972.', [], 'MGF')).toEqual([
+			'CFA franc=X-MGC'
+		]);
+		expect(
+			found('In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira.')
+		).toEqual(['Tuscan lira=X-XFL', 'French francs=FRF', 'Italian lira=X-ITK']);
+		expect(found('paper bills and a few Lyon dollars')).toEqual(['Lyon dollars=X-NLL']);
 		// A word of its own name settles it: the German gold mark's parity of 4.20 to the dollar.
 		expect(
 			found(

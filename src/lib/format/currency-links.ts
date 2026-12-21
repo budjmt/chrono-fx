@@ -17,6 +17,13 @@ export interface TextPart {
 /** Names in common use that the catalog doesn't have as a currency's name or article title. */
 const NAMES: Record<CurrencyId, string[]> = {
 	USD: ['American dollar'],
+	LUF: ['Luxembourgish franc'],
+	'X-ITM': ['Milanese scudo'],
+	'X-MMJ': ['Japanese rupee'],
+	'X-NLL': ['Lyon dollar'],
+	'X-PHJ': ['Japanese peso'],
+	'X-TTD': ['Trinidadian dollar'],
+	'X-XOP': ['Japanese pound', 'Oceanian pound'],
 	CNY: ['renminbi'],
 	DEM: ['Deutsche Mark', 'Deutschmark', 'D-Mark'],
 	XEU: ['European Currency Unit'],
@@ -84,6 +91,8 @@ const SHARED: Record<string, CurrencyId[]> = {
 	'Yugoslav dinar': ['X-YUA', 'X-YUF', 'YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'YUM'],
 	'Argentine peso': ['ARM', 'ARL', 'ARP', 'ARS'],
 	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
+	// Settled by the page's country: Guinea-Bissau's is the West African, Madagascar's its own.
+	'CFA franc': ['XOF', 'XAF', 'X-MGC', 'X-REF'],
 	// Beside the Italian lira of 1862 (its own name): Napoleon's, Venice's of 1848, Tuscany's of 1859.
 	// Rus' reckoned in grivnas of silver and of kuna; "the grivna" on the kuna's page is its own.
 	grivna: ['X-RUG', 'X-RUK'],
@@ -285,6 +294,8 @@ export class CurrencyNames {
 	readonly #names = new Map<string, Map<CurrencyId, Kind>>();
 	readonly #codes = new Map<string, CurrencyId>();
 	readonly #entry: (id: CurrencyId) => CurrencyId;
+	/** Where each currency was used. */
+	readonly #issuers: (id: CurrencyId) => readonly string[];
 	/** The common words of each currency's name ("gold" of "German gold mark"), not its places. */
 	readonly #words: (id: CurrencyId) => string[];
 	/** Each entry's years, its earlier codes' included. */
@@ -293,6 +304,7 @@ export class CurrencyNames {
 
 	constructor(index: CurrencyIndex) {
 		this.#entry = (id) => index.entry(id)?.id ?? id;
+		this.#issuers = (id) => index.get(id)?.issuers ?? [];
 		this.#words = (id) =>
 			wordsOf((index.get(id)?.name ?? '').replace(NAME_YEARS, ''))
 				.filter((w) => /^\p{Ll}/u.test(w.raw))
@@ -578,7 +590,23 @@ export class CurrencyNames {
 								this.#words(c.id).some((w) => w.length > 3 && !named.has(w) && words.has(w))
 						)
 					);
-				})()
+				})() ??
+				// The one its page's country used ("Guinea-Bissau adopted the CFA franc").
+				(page !== undefined && cands.every(([, c]) => c.kind === 'base')
+					? one(
+							cands.filter(([e]) => this.#issuers(e).some((i) => this.#issuers(page).includes(i)))
+						)
+					: undefined) ??
+				// The nearest in time, a few years off: "in 1803 … 0.84 French francs, 0.84 Italian lira"
+				// is Napoleon's lira of 1806, the franc's equal.
+				(ys.length
+					? (() => {
+							const off = (e: CurrencyId) =>
+								Math.min(...ys.map((y) => Math.max(span(e)[0] - y, y - span(e)[1], 0)));
+							const best = Math.min(...cands.map(([e]) => off(e)));
+							return best <= 5 ? one(cands.filter(([e]) => off(e) === best)) : undefined;
+						})()
+					: undefined)
 			);
 		};
 		// Its owner's, where the others only had it as an article's title and its years fit.
