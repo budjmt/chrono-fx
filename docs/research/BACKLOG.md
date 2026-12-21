@@ -3498,6 +3498,18 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   ends, two bands and herringbone weave, with the bean on its middle drawn as the Matrícula draws it, an oval split by
   three strokes. B. E. Dahlgren's Cacao (Field Museum, 1923), fig. 1, redraws the same glyph from that book.
 
+  The deben (X-EGB, X-EGG) takes the pictograph ⚖ (U+2696, scales), as the user decided the same day: it was a weight,
+  and no photograph was found that spells it in hieroglyphs. The Met's inscribed deben weights (35.9.5, 15.3.233 and
+  others, CC0) mark a number and a ring or signs not readable on the photographs; Turin's (S 9651, S 9659) are written
+  in hieratic; Petrie's Ancient Weights and Measures (1926) tabulates weights without drawing their marks.
+
+  The drachma signs were checked against the proposal behind them, the TLG's "Proposal to add Greek numerical
+  characters" (WG2 N2612, 2003). It describes U+1017B 𐅻 as the drachma of weight in the metrologists ("1 Drachma is
+  c.4.3g. Not the same as the currency symbol. Example: Heiberg 2.29"), and says the papyri's year sign 𐅹 "May also be
+  used as … Drachma (but not in texts with Greek Drachma Symbol)" (Kenyon). So 𐅻 is not the papyri's currency sign,
+  whatever general accounts say. X-XAR and X-EGD keep 𐅂, which their photographs show; X-EGR's S-shaped stroke
+  (SB XXII 15454) is neither 𐅻 nor 𐅹 and stays unencoded.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

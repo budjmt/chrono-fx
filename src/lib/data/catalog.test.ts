@@ -753,7 +753,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MLC': '🐚',
 			'X-NGC': '🐚',
 			'X-GHA': '☉',
-			'X-MXC': '🫘'
+			'X-MXC': '🫘',
+			'X-EGB': '⚖',
+			'X-EGG': '⚖'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
 		expect(index.get('X-MXC')?.drawn).toContain('Matrícula de Tributos');
