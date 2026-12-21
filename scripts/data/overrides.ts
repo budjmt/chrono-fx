@@ -13076,6 +13076,16 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-EGM': {
+		symbol: 'دينار',
+		cite: read(
+			'Cambridge University Library, T-S Ar.42.171 recto: a record for the Ayyubid emir Bahāʾ al-Dīn Qarāqūsh of gold handed over at Manūf al-ʿUlyā, Egypt, Rabīʿ II 595 AH (February 1199), line 9, read on the image with Geoffrey Khan’s transcription (Princeton Geniza Project, document 8293)',
+			'https://cudl.lib.cam.ac.uk/view/MS-TS-AR-00042-00171/1',
+			'واخرجت منها ذهبا عدده مائة وسبعين دينارا'
+		),
+		note: 'The word itself, after the number: “a hundred and seventy dinars”. No shorter sign was found.'
+	},
+	// R-057
 	'X-EGF': {
 		symbol: 'دينار',
 		cite: read(

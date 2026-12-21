@@ -3430,6 +3430,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Umayyad dinar of 78 AH (1971.49.1) has public-domain photographs, but its Kufic margin could not be read with confidence.
   The British Museum's collection pages have a bot check.
 
+  A twenty-sixth pass, 2026-12-21: X-EGM, the word `دينار`, from an Ayyubid record of 1199 in the Cairo Geniza (T-S
+  Ar.42.171, line 9: "ذهبا عدده مائة وسبعين دينارا"), read the same way. The Geniza tables list no Arabic-script document
+  that names the ashrafi (X-EGA, 1425–1517).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
