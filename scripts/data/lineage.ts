@@ -2900,10 +2900,15 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Leopold II replaced the Tuscan lira with the fiorino: “The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino.”'
 	}),
-	link('X-XTF', 'ITL', '1859', 1 / 1.4, 'B', {
+	link('X-XTF', 'X-ITT', '1859', 1 / 1.4, 'B', {
 		...WIKI('Tuscan fiorino', '2026-12-07'),
 		informational: true,
-		note: 'Tuscany moved to the Italian lira: the fiorino “was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire”. The Italian lira here starts in 1862.'
+		note: 'Tuscany moved to a lira: the fiorino “was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire”.'
+	}),
+	link('X-ITT', 'X-ITS', '1860-03', 1, 'C', {
+		...WIKI('United Provinces of Central Italy', '2026-12-20'),
+		informational: true,
+		note: '“Following a plebiscite in March 1860 … the United Provinces of Central Italy were formally annexed by Sardinia”, Tuscany with them; its lira was already equal to the Sardinian. No source gives the change of money a date of its own: it is taken as the annexation’s. Each converts by its own value, not through this link.'
 	}),
 	link('X-XVD', 'X-XVL', '1750', 1 / 22, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
@@ -2911,10 +2916,10 @@ export const LINEAGE: LineageLink[] = [
 		alongside: true,
 		note: 'Venice counted in lire; after 1750 the gold ducat (zecchino) passed for 22 lire: “Gold Zecchino (or sequin, ducat; also in multiples): 22 lire”. The lira outlived the ducat (1797).'
 	}),
-	link('X-XVL', 'ITL', '1848', 1 / 0.5116, 'B', {
+	link('X-XVL', 'X-ITE', '1848', 1 / 0.5116, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
-		note: 'The Italian lira replaced it in 1848, “with the latter valued at 0.5116 Italian lira”. Venice joined Italy, and its lira, in 1866; the Italian lira here starts in 1862.'
+		note: 'The Republic of San Marco’s Italian lira replaced it in 1848, “with the latter valued at 0.5116 Italian lira”. Austria returned in 1849 and demonetised the republic’s coins without compensation (Liganda); Venice joined Italy, and its lira, in 1866.'
 	}),
 	link('X-XFD', 'X-XEP', '0765', 1, 'D', {
 		...WIKI('Penny (English coin)', '2026-12-07'),

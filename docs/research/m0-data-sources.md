@@ -2838,3 +2838,16 @@ Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Ba
   it replaced. It now shows "Zimbabwean bond notes", with passages from the old article's section on the dollar's
   abandonment: foreign money made legal in January 2009, the currencies accepted from 2014, and the demonetisation of 2015. The Zimbabwean dollar's entry (`X-ZWF`) is dated 2009 because it carries the fourth dollar's code; its eras
   give 1980–2009, as for the other 20 entries that join codes.
+
+### The Italian lire of 1848–49 and 1859–60 (2026-12-20)
+
+- **Italian lira of 1848–1849 (`X-ITE`):** the lira the provisional governments of Venice (the Republic of San Marco)
+  and Lombardy coined "in the Sardinian (Italian) standard", demonetised without compensation when Austria returned
+  (Liganda, "Monetary History: Lombardy-Venice", already cited). 4.5 g of fine silver, at par with the franc
+  (Wikipedia, "Venetian lira"), tier C. The Venetian lira's link of 1848, at 0.5116, now leads to it instead of the
+  lira of 1862. Picture: a coin of the provisional government, Museo archeologico del Finale (CC BY-SA 4.0).
+- **Tuscan provisional lira (`X-ITT`, 1859–1860):** the "provisional currency denominated in 'Italian lira', equal to
+  the Sardinian lira" that replaced the fiorino in 1859, 1.4 to the fiorino (Wikipedia, "Tuscan fiorino"), tier C.
+  It ends with Tuscany's annexation by Sardinia after the plebiscite of March 1860 (Wikipedia, "United Provinces of
+  Central Italy"); no source dates the change of money itself, so the link to the Sardinian lira takes the
+  annexation's month. Named so as not to join the Italian lira's entry. Picture: 5 centesimi of 1859 (CC BY-SA 3.0).

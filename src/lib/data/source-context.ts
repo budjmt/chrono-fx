@@ -1295,6 +1295,12 @@ export const CONTEXT: Record<
 		context:
 			'The Spanish dollar’s silver at each reform: 25.561 g from 1497, 24.809 g from 1728, 24.443 g from 1772 (perhaps less: its true fineness then is believed to have been 0.89). Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-tuscan-fiorino': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Tuscany’s provisional lira of 1859–60, “equal to the Sardinian lira”: 4.5 g of fine silver, the French franc’s. Converted by weight of silver, and through silver into wheat and wages.'
+	},
 	'wiki-achaemenid': {
 		group: 'fx',
 		tier: 'D',

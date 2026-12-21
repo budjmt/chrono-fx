@@ -155,6 +155,42 @@ describe('currencies named in text', () => {
 		).toEqual([]);
 	});
 
+	it('settles the Italian lire, an ended currency, a present tense and a name used earlier', () => {
+		expect(found('Venice until 1848, when it was replaced by the Italian lira.')).toEqual([
+			'Italian lira=X-ITE'
+		]);
+		expect(found('replaced in 1859 by a provisional currency, the Italian lira')).toEqual([
+			'Italian lira=X-ITT'
+		]);
+		expect(found('The Sardinian lira was replaced at par by the Italian lira in 1861.')).toEqual([
+			'Sardinian lira=X-ITS',
+			'Italian lira=ITL'
+		]);
+		// The dinar of 1990–1992 ended in 1992; that of 1992–1993 did not.
+		expect(found('On 30 April 1992, the Yugoslav dinar ceased to be legal tender.')).toEqual([
+			'Yugoslav dinar=YUN'
+		]);
+		expect(found('replaced by the 1944 issue of the Yugoslav dinar')).toEqual([
+			'Yugoslav dinar=X-YUF'
+		]);
+		// "Yen", with no year, on the page of the ryō it followed.
+		expect(
+			found('It was eventually replaced with a system based on the yen.', [], 'X-JPR')
+		).toEqual(['yen=JPY']);
+		expect(
+			found(
+				'The yuan is the base unit of many currencies, such as the renminbi in China.',
+				[],
+				'X-CNU'
+			)
+		).toEqual(['renminbi=CNY']);
+		expect(
+			found(
+				'Tuscany adopted the franc and its satellite Italian lira in 1808. Then the new Italian lira.'
+			)
+		).toEqual(['Italian lira=X-ITK', 'Italian lira=X-ITK']);
+	});
+
 	it('takes a unit its page’s own currency carried as that currency', () => {
 		expect(found('the kuna was introduced', [], 'X-HRN')).toEqual([]);
 		expect(found('the kroon was pegged', [], 'X-EER')).toEqual([]);

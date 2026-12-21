@@ -864,6 +864,46 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Italian lira'
 	},
 	{
+		id: 'X-ITE',
+		name: 'Italian lira (1848–1849)',
+		aliases: [
+			'lira italiana',
+			'lire',
+			'Republic of San Marco',
+			'Venetian Republic',
+			'Venice',
+			'Venetia',
+			'Lombardy',
+			'Milan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The lira the provisional governments of Venice and Lombardy coined in the revolution of
+		// 1848–49, demonetised when Austria returned (Liganda).
+		validFrom: 1848,
+		validTo: 1849,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Republic of San Marco'
+	},
+	{
+		id: 'X-ITT',
+		// Not "Italian lira (1859–1861)": that would join the Italian lira's entry as an earlier code.
+		name: 'Tuscan provisional lira (1859–1860)',
+		aliases: ['Italian lira', 'lira italiana', 'lire', 'Tuscany', 'Florence'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Tuscany's provisional lira, equal to the Sardinian, from the fiorino of 1859 to Tuscany's
+		// annexation by Sardinia in March 1860.
+		validFrom: 1859,
+		validTo: 1860,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Italian lira'
+	},
+	{
 		id: 'X-ITV',
 		name: 'Lombardo-Venetian lira',
 		aliases: [
@@ -11044,6 +11084,44 @@ const NAPOLEONIC_LIRA_STANDARDS: Standard[] = [
 	}
 ];
 
+/** The revolutionary lira of Venice and Lombardy, 1848–49: the Sardinian standard. */
+const REVOLUTIONARY_LIRA_STANDARDS: Standard[] = [
+	{
+		years: [1848, 1849],
+		grams: 4.5,
+		tier: 'C',
+		how: 'The provisional governments coined gold and silver in the Sardinian standard, the lira of 4.5 g of fine silver, at par with the French franc.',
+		cites: [
+			doc(
+				'liganda-itlv',
+				'the provisional governments ordered the issuance of gold and silver coins in the Sardinian (Italian) standard'
+			),
+			wiki(
+				'Venetian lira',
+				'The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc'
+			)
+		],
+		source: 'liganda-itlv'
+	}
+];
+
+/** Tuscany's provisional lira, 1859–60: the Sardinian lira's silver. */
+const TUSCAN_LIRA_STANDARDS: Standard[] = [
+	{
+		years: [1859, 1860],
+		grams: 4.5,
+		tier: 'C',
+		how: 'Equal to the Sardinian lira, 4.5 g of fine silver.',
+		cites: [
+			wiki(
+				'Tuscan fiorino',
+				'the fiorino was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira'
+			)
+		],
+		source: 'wiki-tuscan-fiorino'
+	}
+];
+
 /** The lira austriaca: a sixth of the convention thaler (R-120). */
 const LOMBARDO_VENETIAN_STANDARDS: Standard[] = [
 	{
@@ -13597,6 +13675,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
 	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },
 	{ id: 'X-ITK', hub: 'XAG', reach: 0, anchors: anchorsOf(NAPOLEONIC_LIRA_STANDARDS) },
+	{ id: 'X-ITE', hub: 'XAG', reach: 0, anchors: anchorsOf(REVOLUTIONARY_LIRA_STANDARDS) },
+	{ id: 'X-ITT', hub: 'XAG', reach: 0, anchors: anchorsOf(TUSCAN_LIRA_STANDARDS) },
 	{ id: 'X-ITV', hub: 'XAG', reach: 0, anchors: anchorsOf(LOMBARDO_VENETIAN_STANDARDS) },
 	{ id: 'X-MTS', hub: 'XAG', reach: 0, anchors: anchorsOf(MALTESE_SCUDO_STANDARDS) },
 	{ id: 'X-CNZ', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUAN_PAPER_STANDARDS) },

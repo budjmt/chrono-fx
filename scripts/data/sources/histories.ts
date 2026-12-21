@@ -6433,6 +6433,33 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-ITE',
+		excerpts: [
+			en(
+				wiki(
+					'Venetian lira',
+					'The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc, which finally replaced all previous currencies as well as the lira piccola, with the latter valued at 0.5116 Italian lira.'
+				)
+			),
+			en(
+				doc('liganda-itlv', [
+					'1848-1849 Pro-Italian revolution in Lombardy-Venice; the provisional governments ordered the issuance of gold and silver coins in the Sardinian (Italian) standard. The coins were demonetized without compensation after the end of the rebellion'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-ITT',
+		excerpts: [
+			en(
+				wiki(
+					'Tuscan fiorino',
+					'After a brief revolutionary coinage, the fiorino was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire.'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-XVL',
 		excerpts: [
 			en(

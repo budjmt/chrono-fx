@@ -749,6 +749,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ITH': ['IT'],
 	'X-ITS': ['IT'],
 	'X-ITK': ['IT'],
+	'X-ITE': ['IT'],
+	'X-ITT': ['IT'],
 	'X-ITV': ['IT'],
 	'X-MTS': ['MT'],
 	'X-PLD': ['PL'],
@@ -874,6 +876,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-ITH': ['Papal States', 'Rome'],
 	'X-ITS': ['Sardinia', 'Piedmont'],
 	'X-ITK': ['Lombardy', 'Venetia', 'Kingdom of Italy'],
+	'X-ITE': ['Venice', 'Venetia', 'Lombardy'],
+	'X-ITT': ['Tuscany'],
 	'X-ITV': ['Lombardy', 'Venetia'],
 	'X-MTS': ['Malta'],
 	'X-PLD': ['Danzig'],
@@ -4326,6 +4330,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Pièce de 5 lires en argent de Napoléon, 1809, NM2837.jpg',
 		shape: 'coin',
 		alt: 'Silver 5 lire of Napoleon as King of Italy, Milan, 1809'
+	},
+	'X-ITE': {
+		file: 'Moneta di Venezia del governo provvisorio (1848-1849) - Finalborgo.jpg',
+		shape: 'coin',
+		alt: 'Coin of the provisional government of Venice, 1848–1849'
+	},
+	'X-ITT': {
+		file: '5-Centesimi-Toscana-1859-Front.jpg',
+		shape: 'coin',
+		alt: '5 centesimi of Tuscany, 1859'
 	},
 	'X-ITV': {
 		file: 'Svanzica reverse.jpg',

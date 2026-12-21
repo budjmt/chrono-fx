@@ -83,7 +83,9 @@ const NAMESAKES: Record<string, CurrencyId[]> = {
 const SHARED: Record<string, CurrencyId[]> = {
 	'Yugoslav dinar': ['X-YUA', 'X-YUF', 'YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'YUM'],
 	'Argentine peso': ['ARM', 'ARL', 'ARP', 'ARS'],
-	'Danish rigsdaler': ['X-DKC', 'X-DKR']
+	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
+	// Beside the Italian lira of 1862 (its own name): Napoleon's, Venice's of 1848, Tuscany's of 1859.
+	'Italian lira': ['X-ITK', 'X-ITE', 'X-ITT']
 };
 
 /** Written in capitals, and read as nothing else here. */
@@ -147,7 +149,7 @@ const UNITS: Record<string, CurrencyId> = {
 };
 
 /** Article titles about a coin in general, not the currency they are given for. */
-const NOT_NAMES = new Set(['Gold dinar']);
+const NOT_NAMES = new Set(['Gold dinar', 'Republic of San Marco']);
 
 /** Codes of this app's own that also stand for something else (the Philippines' central bank). */
 const NOT_CODES = new Set(['BSP']);
@@ -220,7 +222,10 @@ const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth'];
 
 /** What came before a name says it is the one a change ended ("replaced the …") or began. */
 const BEGAN =
-	/\b(?:replaced|succeeded|superseded|followed)\s+(?:by|with)\s+(?:the\s+|an?\s+)?$|\bpreceded\s+(?:the\s+)?$/i;
+	/\b(?:replaced|succeeded|superseded|followed)(?:\s+(?:at\s+par|in\s+\d{4}))?\s+(?:by|with)\s+(?:the\s+|an?\s+)?$|\bpreceded\s+(?:the\s+)?$/i;
+/** After a name: what a change ended ("the Yugoslav dinar ceased to be legal tender"). */
+const ENDED_AFTER =
+	/^\s+(?:ceased|was\s+(?:withdrawn|abolished|demoneti[sz]ed|replaced)|went\s+out\s+of)\b/i;
 /** "The 1990 version of the Yugoslav dinar": the one that began that year. */
 const VERSION = /\b(\d{4})\s+(?:\([^()]*\)\s+)?(?:version|issue|series)\s+of\s+(?:the\s+)?$/i;
 /** "The current Brazilian real": the one still in use. */
@@ -372,9 +377,11 @@ export class CurrencyNames {
 	split(text: string, near: readonly CurrencyId[] = [], except?: CurrencyId): TextPart[] {
 		const words = wordsOf(text);
 		const out: TextPart[] = [];
+		// What each name was taken as earlier in the text, for where it can't be settled again.
+		const earlier = new Map<Map<CurrencyId, Kind>, CurrencyId>();
 		let done = 0;
 		for (let i = 0; i < words.length;) {
-			const hit = this.#at(text, words, i, near, except);
+			const hit = this.#at(text, words, i, near, except, earlier);
 			if (!hit) {
 				i++;
 				continue;
@@ -496,12 +503,18 @@ export class CurrencyNames {
 			if (!context.change) return undefined;
 			const at = year ?? (page === undefined ? undefined : context.change === 'ended' ? from : to);
 			if (at === undefined) return undefined;
-			// What a change ended was in use then; what it began, from then or a year before.
-			return one(
-				cands.filter(([e]) => {
-					const [a, b] = span(e);
-					return context.change === 'ended' ? b >= at && b <= at + 1 : a >= at - 1 && a <= at;
-				})
+			// What a change ended was in use then; what it began, from about then. The
+			// one whose year it is exactly first ("on 30 April 1992 … ceased").
+			const edge = (e: CurrencyId) => span(e)[context.change === 'ended' ? 1 : 0];
+			return (
+				one(cands.filter(([e]) => edge(e) === at)) ??
+				one(
+					cands.filter(([e]) => {
+						const [a, b] = span(e);
+						// A currency's first year here can be a year late (the Italian lira's 1862).
+						return context.change === 'ended' ? b >= at && b <= at + 1 : a >= at - 1 && a <= at + 1;
+					})
+				)
 			);
 		};
 		const onlyFitting = (list: number[], slack: number) =>
@@ -517,7 +530,8 @@ export class CurrencyNames {
 				one(cands.filter(([e]) => about.has(e))) ??
 				(own ? best.get(page)!.id : undefined) ??
 				(context.version !== undefined
-					? one(cands.filter(([e]) => span(e)[0] === context.version))
+					? (one(cands.filter(([e]) => span(e)[0] === context.version)) ??
+						one(cands.filter(([e]) => Math.abs(span(e)[0] - context.version!) <= 1)))
 					: undefined) ??
 				// "In 1914 … replaced the German mark", not "between 1991 and 1994, replacing".
 				(said.length === 1 ? byChange(closest) : undefined) ??
@@ -525,9 +539,19 @@ export class CurrencyNames {
 				// The year nearest the name ("In 1945 … replaced … the kuna, … withdrawn in 1945"),
 				// then a year or two off ("in 1992 … would be replaced by … the litas", of 1993).
 				(closest !== undefined ? onlyFitting([closest], 0) : undefined) ??
+				// A currency's first year here can be a year late ("in 1861" for the Italian lira).
+				(said.length
+					? one(cands.filter(([e]) => said.some((y) => y >= span(e)[0] - 1 && y <= span(e)[1])))
+					: undefined) ??
 				(said.length ? onlyFitting(said, 2) : undefined) ??
 				byOrder ??
 				(context.current ? one(cands.filter(([e]) => span(e)[1] === Infinity)) : undefined) ??
+				// "Is the base unit … such as the renminbi in the People's Republic": in use today.
+				(!said.length &&
+				/\b(?:is|are)\b/.test(sentence()) &&
+				!/\b(?:was|were|had)\b/.test(sentence())
+					? one(cands.filter(([e]) => span(e)[1] === Infinity))
+					: undefined) ??
 				byChange(undefined) ??
 				(near_ !== undefined ? (onlyFitting([near_], 0) ?? onlyFitting([near_], 2)) : undefined) ??
 				(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#about(e, y)))) : undefined)
@@ -558,11 +582,22 @@ export class CurrencyNames {
 			(() => {
 				// A unit the others only shared ("yen"), where a year in or near the text fits it.
 				const own = cands.filter(([, c]) => c.kind === 'own');
-				return own.length === 1 &&
-					cands.every(([, c]) => c.kind === 'own' || c.kind === 'namesake' || c.kind === 'title') &&
-					ys.length &&
-					ys.every((y) => this.#fits(own[0]![0], y, 5))
-					? own[0]![1].id
+				if (
+					own.length !== 1 ||
+					!cands.every(([, c]) => c.kind === 'own' || c.kind === 'namesake' || c.kind === 'title')
+				)
+					return undefined;
+				const [o, { id }] = own[0]!;
+				// Without a year, where the page's years meet its own ("a system based on the yen"
+				// on the ryō's page).
+				const [a, b] = span(o);
+				return (ys.length && ys.every((y) => this.#fits(o, y, 5))) ||
+					(!ys.length &&
+						context.which === undefined &&
+						page !== undefined &&
+						a <= to + 1 &&
+						b >= from)
+					? id
 					: undefined;
 			})()
 		);
@@ -573,7 +608,8 @@ export class CurrencyNames {
 		words: Word[],
 		i: number,
 		near: readonly CurrencyId[],
-		except: CurrencyId | undefined
+		except: CurrencyId | undefined,
+		earlier: Map<Map<CurrencyId, Kind>, CurrencyId>
 	): { id: CurrencyId; count: number } | undefined {
 		// The longest name that starts here.
 		let last = i;
@@ -609,7 +645,11 @@ export class CurrencyNames {
 				which:
 					WHICH.exec(before.slice(-12))?.[0].trim() ??
 					(/\b(?:previously|formerly)\b/i.test(before) ? 'previously' : undefined),
-				change: BEGAN.test(before) ? 'began' : ENDED.test(before) ? 'ended' : undefined,
+				change: BEGAN.test(before)
+					? 'began'
+					: ENDED.test(before) || ENDED_AFTER.test(text.slice(words[end]!.end))
+						? 'ended'
+						: undefined,
 				version: ((v) => (v ? Number(v[1]) : undefined))(VERSION.exec(before)),
 				current: CURRENT.test(before),
 				gloss: /^\s*\((?:\p{Lu}[\p{Ll}-]+:|;|alternative|lit\.|sign)/u.test(
@@ -624,7 +664,10 @@ export class CurrencyNames {
 				}
 			});
 			// Unsettled: nothing shorter inside it is meant either.
-			return id === undefined ? undefined : { id, count };
+			// "… its satellite Italian lira. … the old Tuscan lira and the new Italian lira."
+			const taken = id ?? earlier.get(ids);
+			if (id !== undefined) earlier.set(ids, id);
+			return taken === undefined ? undefined : { id: taken, count };
 		}
 		const w = words[i]!;
 		const code = this.#codes.get(w.raw);

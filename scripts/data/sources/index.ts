@@ -2955,6 +2955,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'wiki-tuscan-fiorino': {
+		id: 'wiki-tuscan-fiorino',
+		name: 'Wikipedia — Tuscan fiorino (the lira of 1859)',
+		url: 'https://en.wikipedia.org/wiki/Tuscan_fiorino',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Tuscan fiorino',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Tuscan_fiorino',
+			retrieved: '2026-12-20'
+		}
+	},
 	'wiki-shekel': {
 		id: 'wiki-shekel',
 		name: 'Wikipedia — Shekel and Talent (measurement) (weight and Hammurabi’s wage)',

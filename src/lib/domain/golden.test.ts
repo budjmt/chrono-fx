@@ -2063,6 +2063,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-AHG', 1780) / of('X-ITV', 1840), 3, 2e-3); // three lire to the convention gulden
 		near(of('X-ITH', 1868), 4.5, 1e-4);
 		near(of('X-ITK', 1810), 4.5, 1e-4); // the Napoleonic lira, the franc's silver
+		near(of('X-ITE', 1848), 4.5, 1e-4); // Venice and Lombardy in 1848–49
+		near(of('X-ITT', 1860), 4.5, 1e-4); // Tuscany's provisional lira
 		near(of('X-ITV', 1840) / of('X-ITK', 1820), 0.87, 5e-3);
 		near(of('X-MTS', 1790), 9.89378, 1e-4);
 		near(of('X-MTS', 1820), 9.1004, 1e-4);
@@ -4705,7 +4707,7 @@ describe('golden: the hyperpyron and the Venetian lira (M5)', () => {
 		for (const [from, to] of [
 			['X-XRS', 'X-XBH'],
 			['X-XVD', 'X-XVL'],
-			['X-XVL', 'ITL']
+			['X-XVL', 'X-ITE'] // the Republic of San Marco's lira of 1848
 		])
 			expect(
 				history.lineage.find((l) => l.from === from && l.to === to),
@@ -4825,7 +4827,8 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 		near(amount(run(1, 'X-XTF', 1859, 'X-FRR', 1859, 'cti')), 1.4, 0.02);
 		for (const [from, to] of [
 			['X-XFL', 'X-XTF'],
-			['X-XTF', 'ITL']
+			['X-XTF', 'X-ITT'], // Tuscany's provisional lira of 1859
+			['X-ITT', 'X-ITS']
 		])
 			expect(
 				history.lineage.find((l) => l.from === from && l.to === to),
