@@ -4331,7 +4331,7 @@ P3 · Suited to: Deep Research (licence question for the user) · Origin: R-034,
 
 ### R-086 · Pictures not found: a Gambian pound, and missing centuries
 
-P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pictures/README.md](../../scripts/pictures/README.md))
+P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigations/R-086-pictures-not-found/DEEP-RESEARCH-PROMPT.md) · Origin: the picture passes of 2026-12-14 ([scripts/pictures/README.md](../../scripts/pictures/README.md))
 
 - **Gap:** the Gambian pound (`X-GMP`, 1965–71) has no picture of its coins or notes: Commons's only one, the 4
   shillings of 1966, was copied from a collector's site. And these currencies lack a picture from a century of
