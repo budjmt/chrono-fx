@@ -81,7 +81,7 @@ describe('currencies named in text', () => {
 		]);
 	});
 
-	it('takes the nearest year where the sentence has none, unless the name says which', () => {
+	it('takes the nearest year where the sentence has none, and an ordinal by the years', () => {
 		expect(
 			found('independence in 1991. At the time, the country used the Yugoslav dinar.')
 		).toEqual(['Yugoslav dinar=YUN']);
@@ -91,10 +91,68 @@ describe('currencies named in text', () => {
 				[],
 				'SDD'
 			)
-		).toEqual([]);
+		).toEqual(['Sudanese pound=SDP', 'Sudanese pound=SDG']);
 		expect(found('600 millions of Assignats and 1200 millions besides')).toEqual([
 			'Assignats=X-FRA'
 		]);
+	});
+
+	it('reads which one a change ended or began, and a year beside a colon', () => {
+		// The gold mark ended in 1914, as the papiermark began.
+		expect(found('In 1914 the pound sterling replaced the German mark in Samoa.')).toEqual([
+			'pound sterling=GBP',
+			'German mark=X-DEG'
+		]);
+		// Without a year, by the page's own: the syli of 1972–1985 replaced the franc of 1959–1972.
+		expect(found('The syli replaced the Guinean franc at 1 syli = 10 francs.', [], 'GNS')).toEqual([
+			'Guinean franc=X-GNR'
+		]);
+		// A year before a colon is read; on the peso ley's page its own name stays its own.
+		expect(found('1 June 1984: the Argentine peso')).toEqual(['Argentine peso=ARP']);
+		expect(found('1 June 1983: from the peso ley to the Argentine peso', [], 'ARL')).toEqual([]);
+		expect(found('In 2003 the Serbian dinar replaced the Yugoslav dinar.', [], 'CSD')).toEqual([
+			'Yugoslav dinar=YUM'
+		]);
+	});
+
+	it('reads a version’s year, "current", "until" and "since", and leaves founding years out', () => {
+		expect(
+			found('It replaced the 1990 (Convertible) version of Yugoslav dinar at parity.')
+		).toEqual(['Yugoslav dinar=YUN']);
+		expect(found('The cruzeiro real was replaced with the current Brazilian real.')).toEqual([
+			'Brazilian real=BRL'
+		]);
+		expect(found('The system used until 1813 was the Danish rigsdaler.')).toEqual([
+			'Danish rigsdaler=X-DKC'
+		]);
+		// Out of use since 2009, not the dollar of 2019.
+		expect(found('In June 2015 the bank began to demonetise the Zimbabwean dollar.')).toEqual([
+			'Zimbabwean dollar=X-ZWF'
+		]);
+		// The kip of today's page, in use since 1953; not the royal kip of 1955.
+		expect(found('The kip is the currency of Laos since 1953.', [], 'LAK')).toEqual([]);
+		// Not the złoty of before 1842, though the mint was founded in 1766.
+		expect(
+			found(
+				'The mint of złoty coins is Mennica Polska, founded in Warsaw on 10 February 1766.',
+				[],
+				'PLN'
+			)
+		).toEqual([]);
+	});
+
+	it('takes a word explained in brackets as the page’s, and its own name in other years as another’s', () => {
+		expect(found('or zloty (Polish: złoty reński; Czech: zlatý)', [], 'X-AHG')).toEqual([]);
+		expect(
+			found('On 1 January 1995, 10,000 old złoty (PLZ) became one new złoty (PLN).', [], 'X-PLO')
+		).toEqual(['złoty=PLN', 'PLZ=PLZ', 'złoty=PLN', 'PLN=PLN']);
+		expect(
+			found(
+				'The Reichsmark took the rate previously used by the German mark, 4.20 to the dollar.',
+				[],
+				'X-DER'
+			)
+		).toEqual([]);
 	});
 
 	it('takes a unit its page’s own currency carried as that currency', () => {
@@ -105,7 +163,8 @@ describe('currencies named in text', () => {
 
 	it('leaves a name the sentence’s years rule out', () => {
 		expect(found('the Korean won in 1962')).toEqual([]);
-		expect(found('replaced in 1806 by the Italian lira')).toEqual([]);
+		expect(found('replaced in 1806 by the Italian lira')).toEqual(['Italian lira=X-ITK']);
+		expect(found('replaced in 1720 by the Italian lira')).toEqual([]);
 		expect(found('replaced in 1861 by the Italian lira')).toEqual(['Italian lira=ITL']);
 		expect(found('like the (post-1953) Japanese yen and the Tajikistani ruble')).toEqual([
 			'Japanese yen=JPY',

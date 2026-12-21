@@ -44,7 +44,7 @@ const NAMES: Record<CurrencyId, string[]> = {
 	SEK: ['Swedish crown'],
 	UGX: ['Uganda shilling'],
 	'X-AFR': ['Kabuli rupee'],
-	'X-AHG': ['Austro-Hungarian florin'],
+	'X-AHG': ['Austro-Hungarian florin', 'złoty reński'],
 	'X-DEP': ['paper mark'],
 	'X-DET': ['Prussian thaler'],
 	'X-INM': ['Mogul rupee', 'Moghul rupee'],
@@ -77,6 +77,13 @@ const NAMESAKES: Record<string, CurrencyId[]> = {
 	'Taiwan dollar': ['TWD', 'X-TWL'],
 	'Bosnian dinar': ['BAD', 'BAN'],
 	'Mexican dollar': ['MXP']
+};
+
+/** Names several currencies carried, none of them more than the others: settled only by years. */
+const SHARED: Record<string, CurrencyId[]> = {
+	'Yugoslav dinar': ['X-YUA', 'X-YUF', 'YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'YUM'],
+	'Argentine peso': ['ARM', 'ARL', 'ARP', 'ARS'],
+	'Danish rigsdaler': ['X-DKC', 'X-DKR']
 };
 
 /** Written in capitals, and read as nothing else here. */
@@ -205,10 +212,44 @@ const RANK: Record<Kind, number> = { own: 4, base: 3, wiki: 2, namesake: 1, titl
 
 /** A year written out, 1100–2099, not an amount ("1000 réis", "= 1012 ℳ"). */
 const YEAR =
-	/(?<![\d.,]|[=×]\s?)(1[1-9]\d{2}|20\d{2})(?![\d.,]\d|\s?[=×:]|\s(?:hundred|thousand|millions?|billions?)\b)/g;
+	/(?<![\d.,]|[=×]\s?)(1[1-9]\d{2}|20\d{2})(?![\d.,]\d|\s?[=×]|:\d|\s(?:hundred|thousand|millions?|billions?)\b)/g;
 
 /** Words before a name that say which of several of that name it is, which only years can settle. */
 const WHICH = /\b(?:first|second|third|fourth|fifth|old|new|later|earlier|previous)\s+$/i;
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth'];
+
+/** What came before a name says it is the one a change ended ("replaced the …") or began. */
+const BEGAN =
+	/\b(?:replaced|succeeded|superseded|followed)\s+(?:by|with)\s+(?:the\s+|an?\s+)?$|\bpreceded\s+(?:the\s+)?$/i;
+/** "The 1990 version of the Yugoslav dinar": the one that began that year. */
+const VERSION = /\b(\d{4})\s+(?:\([^()]*\)\s+)?(?:version|issue|series)\s+of\s+(?:the\s+)?$/i;
+/** "The current Brazilian real": the one still in use. */
+const CURRENT = /\b(?:current|present|present-day|modern|today['’]s)\s+$/i;
+const ENDED =
+	/\b(?:replac(?:ed|es|ing)|succeed(?:ed|s|ing)|supersed(?:ed|es|ing))\s+(?:the\s+|an?\s+)?$/i;
+
+/**
+ * The years `text` gives for what it names, where each is written: "until 1813" is 1812, "since
+ * 1953" is to this year, and the year something else was founded or born isn't one.
+ */
+function yearsIn(text: string): { year: number; at: number }[] {
+	const other = /\b(?:founded|established|built|born|died)\b[^.;,]*?$/;
+	return [...text.matchAll(YEAR)].flatMap((m) => {
+		const before = text.slice(Math.max(0, m.index - 40), m.index);
+		if (other.test(before)) return [];
+		const year = Number(m[1]);
+		// Not "until 1944, when the Yugoslav dinar was reintroduced".
+		const when = /^\d{4},?\s+when\b/.test(text.slice(m.index));
+		if (/\b(?:until|till)\s+$/i.test(before) && !when) return [{ year: year - 1, at: m.index }];
+		if (/\bsince\s+$/i.test(before))
+			return [
+				{ year, at: m.index },
+				{ year: NOW, at: m.index }
+			];
+		return [{ year, at: m.index }];
+	});
+}
+const NOW = new Date().getUTCFullYear();
 
 /** The year written nearest before `at` in `text`, or else nearest after it. */
 function nearestYear(text: string, at: number): number | undefined {
@@ -257,7 +298,10 @@ export class CurrencyNames {
 		};
 		const own = new Set<string>();
 		/** The last word of each currency's name, without its years: "dinar" for the Serbian dinars. */
-		const unitOf = (name: string) => keyOf(name.replace(NAME_YEARS, '')).split(' ').at(-1) ?? '';
+		const unitOf = (name: string) =>
+			keyOf(name.replace(NAME_YEARS, '').replace(/\s*\((?:to|before) \d{1,4}\)$/, ''))
+				.split(' ')
+				.at(-1) ?? '';
 		const units = new Map<string, number>();
 		for (const c of all) units.set(unitOf(c.name), (units.get(unitOf(c.name)) ?? 0) + 1);
 		for (const c of all) {
@@ -293,6 +337,8 @@ export class CurrencyNames {
 			add(c.wiki, c.id, own.has(keyOf(c.wiki)) ? 'title' : 'wiki');
 		}
 		const known = (id: CurrencyId) => index.get(id) !== undefined;
+		for (const [name, ids] of Object.entries(SHARED))
+			for (const id of ids) if (known(id)) add(name, id, 'base');
 		for (const [id, names] of Object.entries(NAMES))
 			if (known(id)) for (const n of names) add(n, id, 'own');
 		for (const [name, ids] of Object.entries(NAMESAKES)) {
@@ -356,6 +402,15 @@ export class CurrencyNames {
 	}
 
 	/**
+	 * Whether `year` may still be about entry `id`: a year before it began, or ten after it
+	 * ended ("in 2015 … began to demonetise the Zimbabwean dollar", out of use since 2009).
+	 */
+	#about(id: CurrencyId, year: number): boolean {
+		const [from, to] = this.#span.get(id) ?? [-Infinity, Infinity];
+		return year >= from - 1 && year <= to + 10;
+	}
+
+	/**
 	 * The currency a name stands for here. One currency's own name is its own; a name some carry
 	 * is settled, in turn, by the currencies the text is about, the page's own currency, the
 	 * years in its sentence, the page's years, and the one whose own name it is where the others
@@ -366,7 +421,18 @@ export class CurrencyNames {
 		sentence: () => string,
 		near: readonly CurrencyId[],
 		except: CurrencyId | undefined,
-		context: { nearest: () => number | undefined; which: boolean }
+		context: {
+			nearest: () => number | undefined;
+			which: string | undefined;
+			change: 'began' | 'ended' | undefined;
+			/** The year of "the 1990 version of", and whether it is "the current" one. */
+			version: number | undefined;
+			current: boolean;
+			/** A word explained in brackets ("The złoty (Polish: …"): the page's, or nothing. */
+			gloss: boolean;
+			/** The sentence's years, the nearest to the name first. */
+			closest: () => number[];
+		}
 	): CurrencyId | undefined {
 		const best = new Map<CurrencyId, { id: CurrencyId; kind: Kind }>();
 		for (const [id, kind] of ids) {
@@ -375,7 +441,7 @@ export class CurrencyNames {
 			if (!had || RANK[kind] > RANK[had.kind]) best.set(e, { id, kind });
 		}
 		const cands = [...best.entries()];
-		const years = () => [...sentence().matchAll(YEAR)].map((m) => Number(m[1]));
+		const years = () => yearsIn(sentence()).map((y) => y.year);
 		const fitting = (e: CurrencyId, slack: number) => {
 			const ys = years();
 			return !ys.length || ys.some((y) => this.#fits(e, y, slack));
@@ -404,7 +470,7 @@ export class CurrencyNames {
 		const said = years();
 		// Where the sentence gives no year, the nearest in the passage ("…in 1991. At the time,
 		// the country was using the Yugoslav dinar"), unless the name says which ("the second").
-		const near_ = said.length || context.which ? undefined : context.nearest();
+		const near_ = said.length || context.which !== undefined ? undefined : context.nearest();
 		const ys = near_ === undefined ? said : [near_];
 		const [from, to] = page === undefined ? [0, 0] : (this.#span.get(page) ?? [0, 0]);
 		const overlaps = (e: CurrencyId) => {
@@ -415,16 +481,88 @@ export class CurrencyNames {
 		// The page's own article, where its title is another's name, is about that other: the
 		// Mexican silver peso's page shows "Mexican peso", today's peso.
 		const real = cands.filter(([e, c]) => c.kind !== 'title' || e !== page);
+		const span = (e: CurrencyId) => this.#span.get(e) ?? [-Infinity, Infinity];
+		// "The first South Korean won": the first of that name by its years.
+		const nth = context.which ? ORDINALS.indexOf(context.which.toLowerCase()) : -1;
+		const byOrder =
+			nth >= 0 && nth < cands.length
+				? [...cands].sort(([a], [b]) => span(a)[0] - span(b)[0])[nth]![1].id
+				: undefined;
+		/**
+		 * "Replaced the German mark" in 1914: the one that ended then; "replaced by" one that
+		 * began. Without a year, the page's: "it replaced the Guinean franc" ended as it began.
+		 */
+		const byChange = (year: number | undefined) => {
+			if (!context.change) return undefined;
+			const at = year ?? (page === undefined ? undefined : context.change === 'ended' ? from : to);
+			if (at === undefined) return undefined;
+			// What a change ended was in use then; what it began, from then or a year before.
+			return one(
+				cands.filter(([e]) => {
+					const [a, b] = span(e);
+					return context.change === 'ended' ? b >= at && b <= at + 1 : a >= at - 1 && a <= at;
+				})
+			);
+		};
+		const onlyFitting = (list: number[], slack: number) =>
+			one(cands.filter(([e]) => list.some((y) => this.#fits(e, y, slack))));
+		const pick = (): CurrencyId | undefined => {
+			const closest = said.length ? context.closest()[0]! : undefined;
+			// Not where the sentence's years are another's ("in 1995 … one new złoty").
+			const own =
+				page !== undefined &&
+				real.some(([e]) => e === page) &&
+				(!said.length || said.some((y) => this.#fits(page, y, 5)));
+			return (
+				one(cands.filter(([e]) => about.has(e))) ??
+				(own ? best.get(page)!.id : undefined) ??
+				(context.version !== undefined
+					? one(cands.filter(([e]) => span(e)[0] === context.version))
+					: undefined) ??
+				// "In 1914 … replaced the German mark", not "between 1991 and 1994, replacing".
+				(said.length === 1 ? byChange(closest) : undefined) ??
+				(said.length ? onlyFitting(said, 0) : undefined) ??
+				// The year nearest the name ("In 1945 … replaced … the kuna, … withdrawn in 1945"),
+				// then a year or two off ("in 1992 … would be replaced by … the litas", of 1993).
+				(closest !== undefined ? onlyFitting([closest], 0) : undefined) ??
+				(said.length ? onlyFitting(said, 2) : undefined) ??
+				byOrder ??
+				(context.current ? one(cands.filter(([e]) => span(e)[1] === Infinity)) : undefined) ??
+				byChange(undefined) ??
+				(near_ !== undefined ? (onlyFitting([near_], 0) ?? onlyFitting([near_], 2)) : undefined) ??
+				(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#about(e, y)))) : undefined)
+			);
+		};
+		// Its owner's, where the others only had it as an article's title and its years fit.
+		const owner = () => {
+			const owners = cands.filter(([, c]) => c.kind !== 'title');
+			return owners.length === 1 && owners[0]![1].kind === 'own' && fitting(owners[0]![0], 5)
+				? owners[0]![1].id
+				: undefined;
+		};
+		if (context.gloss)
+			return (
+				one(cands.filter(([e]) => about.has(e))) ??
+				(page !== undefined && real.some(([e]) => e === page) ? best.get(page)!.id : undefined) ??
+				owner()
+			);
+		const picked = pick();
+		if (picked !== undefined) return picked;
+		// Years in or near the text that none of them fits: not one guessed from the page.
+		if (ys.length && !cands.some(([e]) => ys.some((y) => this.#about(e, y)))) return undefined;
 		return (
-			one(cands.filter(([e]) => about.has(e))) ??
-			(page !== undefined && real.some(([e]) => e === page) ? best.get(page)!.id : undefined) ??
-			(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#fits(e, y, 0)))) : undefined) ??
-			(page !== undefined && !context.which ? one(real.filter(([e]) => overlaps(e))) : undefined) ??
-			// Its owner's, where the others only had it as an article's title and its years fit.
+			(page !== undefined && context.which === undefined
+				? one(real.filter(([e]) => overlaps(e)))
+				: undefined) ??
+			owner() ??
 			(() => {
-				const owners = cands.filter(([, c]) => c.kind !== 'title');
-				return owners.length === 1 && owners[0]![1].kind === 'own' && fitting(owners[0]![0], 5)
-					? owners[0]![1].id
+				// A unit the others only shared ("yen"), where a year in or near the text fits it.
+				const own = cands.filter(([, c]) => c.kind === 'own');
+				return own.length === 1 &&
+					cands.every(([, c]) => c.kind === 'own' || c.kind === 'namesake' || c.kind === 'title') &&
+					ys.length &&
+					ys.every((y) => this.#fits(own[0]![0], y, 5))
+					? own[0]![1].id
 					: undefined;
 			})()
 		);
@@ -464,9 +602,26 @@ export class CurrencyNames {
 				return undefined;
 			const count = end + 1 - i;
 			const sentence = () => sentenceOf(text, words[i]!.start, words[end]!.end);
+			const before = text.slice(Math.max(0, words[i]!.start - 40), words[i]!.start);
 			const id = this.#settle(ids, sentence, near, except, {
 				nearest: () => nearestYear(text, words[i]!.start),
-				which: WHICH.test(text.slice(Math.max(0, words[i]!.start - 12), words[i]!.start))
+				// "The rate previously used by the German mark" says which no more than its years do.
+				which:
+					WHICH.exec(before.slice(-12))?.[0].trim() ??
+					(/\b(?:previously|formerly)\b/i.test(before) ? 'previously' : undefined),
+				change: BEGAN.test(before) ? 'began' : ENDED.test(before) ? 'ended' : undefined,
+				version: ((v) => (v ? Number(v[1]) : undefined))(VERSION.exec(before)),
+				current: CURRENT.test(before),
+				gloss: /^\s*\((?:\p{Lu}[\p{Ll}-]+:|;|alternative|lit\.|sign)/u.test(
+					text.slice(words[end]!.end)
+				),
+				closest: () => {
+					const s = sentence();
+					const at = s.indexOf(text.slice(words[i]!.start, words[end]!.end));
+					return yearsIn(s)
+						.sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at))
+						.map((y) => y.year);
+				}
 			});
 			// Unsettled: nothing shorter inside it is meant either.
 			return id === undefined ? undefined : { id, count };

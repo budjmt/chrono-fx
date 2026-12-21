@@ -748,6 +748,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ITR': ['IT'],
 	'X-ITH': ['IT'],
 	'X-ITS': ['IT'],
+	'X-ITK': ['IT'],
 	'X-ITV': ['IT'],
 	'X-MTS': ['MT'],
 	'X-PLD': ['PL'],
@@ -872,6 +873,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-ITR': ['Papal States', 'Rome'],
 	'X-ITH': ['Papal States', 'Rome'],
 	'X-ITS': ['Sardinia', 'Piedmont'],
+	'X-ITK': ['Lombardy', 'Venetia', 'Kingdom of Italy'],
 	'X-ITV': ['Lombardy', 'Venetia'],
 	'X-MTS': ['Malta'],
 	'X-PLD': ['Danzig'],
@@ -1746,7 +1748,11 @@ export const ARTICLES: Record<string, Citation> = {
 	),
 	'X-ZWN': zimDollar,
 	'X-ZWF': zimDollar,
-	'X-USD-ZW': zimDollar,
+	// Not the Zimbabwean dollar's article, which is about the money the US dollar replaced.
+	'X-USD-ZW': wiki(
+		'Zimbabwean bond notes',
+		'the notes were stated to not be a currency in itself but rather legal tender near money pegged equally against the U.S. dollar'
+	),
 	ZWD: zimDollar,
 	ZWR: zimDollar,
 	ZWL: wiki(
@@ -4315,6 +4321,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Silver lira of Charles Felix, Genoa, 1828'
+	},
+	'X-ITK': {
+		file: 'Pièce de 5 lires en argent de Napoléon, 1809, NM2837.jpg',
+		shape: 'coin',
+		alt: 'Silver 5 lire of Napoleon as King of Italy, Milan, 1809'
 	},
 	'X-ITV': {
 		file: 'Svanzica reverse.jpg',

@@ -2825,3 +2825,16 @@ Bermuda's pound, Curaçao's guilder, British Columbia's dollar, New Guinea's and
 ### Index units of account (2026-12-20, R-136)
 
 Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Banco de México, SIE series SP68257, 1995–2025), Uruguay's UI and UP (INE, 2002–2025 and 2018–2025) and the IMF's SDR (IMF Exchange Rates, `XDR_USD` period average, 1970–2025), as yearly averages of the daily values in `scripts/data/sources/index-units.json`. Brazil's URV (1994) at par with the dollar. Colombia's UVR (2000–2025) and UPAC (1972–1999) from the Banco de la República's series 850 and 90 (suameca; CC BY-SA 4.0). Ecuador's UVC (1993–1999) derived from its rule in Suárez Giordano (1994) and the IMF's monthly CPI, C; see [R-136's report, §13](investigations/R-136-silver-pesos/REPORT.md#13-index-units-of-account-2026-12-20).
+
+### The Napoleonic Italian lira, and Zimbabwe's US dollar page (2026-12-20)
+
+- **Italian lira of 1806–1823 (`X-ITK`):** the Napoleonic Kingdom of Italy's lira, by the decree of 21 March 1806,
+  kept in Lombardy–Venetia until Austria's lira of 1 November 1823. Valued at 4.5 g of fine silver, the franc's
+  (Liganda, "Monetary History: Lombardy-Venice", already cited; Wikipedia, "Italian lira"), tier C as the Sardinian
+  lira. Links, shown only: Milanese lira → it at 27 to 20.723 (the informational link from the Milanese lira to the
+  lira of 1862 now ends here), and it → the Lombardo-Venetian lira at 87 to 100 (Liganda). Its picture is a 5 lire
+  of 1809, Paris Musées, CC0. The text links had read "Italian lira" in Napoleonic passages as the lira of 1862.
+- **US dollar in Zimbabwe (`X-USD-ZW`):** its page showed the article on the Zimbabwean dollar of 1980–2009, the money
+  it replaced. It now shows "Zimbabwean bond notes", with passages from the old article's section on the dollar's
+  abandonment: foreign money made legal in January 2009, the currencies accepted from 2014, and the demonetisation of 2015. The Zimbabwean dollar's entry (`X-ZWF`) is dated 2009 because it carries the fourth dollar's code; its eras
+  give 1980–2009, as for the other 20 entries that join codes.

@@ -3908,10 +3908,15 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The grivna “was replaced by the ruble as the primary accounting unit” in the 14th and 15th centuries. A Novgorod birch-bark letter of the 13th century gives both as 204 g of silver, “The weight of one ruble was equal to the weight of one grivna”; another account has the ruble as a quarter of the grivna.'
 	}),
-	link('X-ITM', 'ITL', '1807', 270 / 207.23, 'B', {
-		...WIKI('Italian lira', '2026-12-16'),
+	link('X-ITM', 'X-ITK', '1806-03-21', 27 / 20.723, 'B', {
+		...OFFICIALS('X-ITM → X-ITK', doc('liganda-itlv', '20.723 Italian Lire : 27 Milan Lire')),
 		informational: true,
-		note: 'The Napoleonic Kingdom of Italy introduced the lira in 1807; the Milanese lira was replaced “at the rate of 270 Milanese lire = 45 Milanese scudi = 405 Venetian lire = 855 Parman lire = 207.23 Italian lire”, 1.303 Milanese lire to the lira. The Italian lira here starts in 1862.'
+		note: 'The Napoleonic Kingdom of Italy adopted the French currency by the decree of 21 March 1806; the Milanese lira was replaced “at the rate of 270 Milanese lire = 45 Milanese scudi = 405 Venetian lire = 855 Parman lire = 207.23 Italian lire” (Wikipedia, “Italian lira”), 1.303 Milanese lire to the lira. Each converts by its own value, not through this link.'
+	}),
+	link('X-ITK', 'X-ITV', '1823-11-01', 0.87, 'B', {
+		...OFFICIALS('X-ITK → X-ITV', doc('liganda-itlv', '100 : 87 Italian Lire')),
+		informational: true,
+		note: 'Austria’s lira of 1 November 1823 was rated at 87 Italian lire to 100; the 5 lire piece passed for 4.35 Austrian lire. The Italian coins were demonetised on 30 April 1829. Each converts by its own value, not through this link.'
 	}),
 	link('X-ITG', 'ITL', '1800', 1.233, 'D', {
 		...WIKI('Italian lira', '2026-12-16'),

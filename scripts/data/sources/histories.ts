@@ -5651,16 +5651,11 @@ export const HISTORIES: History[] = [
 		id: 'X-USD-ZW',
 		excerpts: [
 			en(
-				wiki(
-					'Zimbabwean dollar (1980–2009)',
-					'The Zimbabwean dollar was introduced in 1980 to directly replace the Rhodesian dollar (which had been introduced in 1970) at par (1:1), at a similar value to the US dollar. In the 20th century the dollar functioned as a normal currency, but in the early 21st century hyperinflation in Zimbabwe reduced the Zimbabwean dollar to one of the lowest valued currency units in the world. It was redenominated three times (in 2006, 2008 and 2009), with denominations up to a $100 trillion banknote issued. The final redenomination produced the "fourth dollar" (ZWL), which was worth 1025 ZWD (first dollars).'
-				)
-			),
-			en(
-				wiki(
-					'Zimbabwean dollar (1980–2009)',
-					'On 2 February 2009, the RBZ announced that a further 12 zeros were to be taken off the currency, with 1,000,000,000,000 third Zimbabwean dollars being exchanged for 1 new fourth dollar. New banknotes were introduced with face values of Z$1, Z$5, Z$10, Z$20, Z$50, Z$100 and Z$500. The banknotes of the fourth dollar circulated alongside the third dollar, which remained legal tender until 30 June 2009. The new ISO currency code was ZWL.'
-				)
+				wiki('Zimbabwean dollar (1980–2009)', [
+					'The use of foreign currencies was legalised in January 2009, causing general consumer prices to stabilise again after years of hyperinflation and price speculation. The move led to a sharp drop in the usage of the Zimbabwean dollar, as hyperinflation rendered even the highest denominations worthless. The Zimbabwean dollar was effectively abandoned as an official currency on 12 April 2009, when the Economic Planning Minister Elton Mangoma confirmed the suspension of the national currency for at least a year.',
+					'On 29 January 2014, the Zimbabwe central bank announced that the US dollar, South African rand, Botswana pula, pound sterling, Euro, Australian dollar, Chinese yuan (renminbi), Indian rupee, and Japanese yen would all be accepted as legal currency within the country.',
+					'In June 2015, the Reserve Bank of Zimbabwe began to formally demonetise the Zimbabwean dollar, reducing its value steadily to zero in order to complete a switch to the US dollar by the end of September 2015.'
+				])
 			)
 		]
 	},

@@ -2062,8 +2062,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-ITV', 1840) / of('X-ITS', 1840), 0.87, 5e-3); // 100 = 87 Italian lire
 		near(of('X-AHG', 1780) / of('X-ITV', 1840), 3, 2e-3); // three lire to the convention gulden
 		near(of('X-ITH', 1868), 4.5, 1e-4);
+		near(of('X-ITK', 1810), 4.5, 1e-4); // the Napoleonic lira, the franc's silver
+		near(of('X-ITV', 1840) / of('X-ITK', 1820), 0.87, 5e-3);
 		near(of('X-MTS', 1790), 9.89378, 1e-4);
 		near(of('X-MTS', 1820), 9.1004, 1e-4);
+		expect(run(1, 'X-ITK', 1815, 'XAG', 1815, 'cti')).toMatchObject({ tier: 'C' });
 		for (const id of ['X-ITR', 'X-ITS', 'X-ITV'])
 			expect(run(1, id, 1840, 'XAG', 1840, 'cti')).toMatchObject({ tier: 'C' });
 		// No silver is sourced for the scudo before 1753.

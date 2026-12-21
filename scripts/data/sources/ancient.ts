@@ -840,6 +840,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Sardinian lira'
 	},
 	{
+		id: 'X-ITK',
+		name: 'Italian lira (1806–1823)',
+		aliases: [
+			'Napoleonic lira',
+			'lira italiana',
+			'lire',
+			'Kingdom of Italy',
+			'Lombardy',
+			'Venetia',
+			'Milan',
+			'Venice'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The Napoleonic Kingdom of Italy's lira, by the decree of 21 March 1806, kept in
+		// Lombardy–Venetia until the Austrian lira of 1 November 1823 (Liganda).
+		validFrom: 1806,
+		validTo: 1823,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Italian lira'
+	},
+	{
 		id: 'X-ITV',
 		name: 'Lombardo-Venetian lira',
 		aliases: [
@@ -10999,6 +11023,27 @@ const SARDINIAN_LIRA_STANDARDS: Standard[] = [
 	}
 ];
 
+/** The Napoleonic Kingdom of Italy's lira: the French franc's silver. */
+const NAPOLEONIC_LIRA_STANDARDS: Standard[] = [
+	{
+		years: [1806, 1823],
+		grams: 4.5,
+		tier: 'C',
+		how: 'The decree of 21 March 1806 adopted the French currency: 200 lire to the kilogram of silver 900 thousandths fine, 4.5 g fine, as the franc.',
+		cites: [
+			doc('liganda-itlv', [
+				"Metallic Lira: 290.32mg AU fine & 4'500.00mg AG fine",
+				'200 Lire to the kilogram of 0.900 silver'
+			]),
+			wiki(
+				'Italian lira',
+				'It was introduced by the Napoleonic Kingdom of Italy in 1807 at par with the French franc'
+			)
+		],
+		source: 'liganda-itlv'
+	}
+];
+
 /** The lira austriaca: a sixth of the convention thaler (R-120). */
 const LOMBARDO_VENETIAN_STANDARDS: Standard[] = [
 	{
@@ -13551,6 +13596,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
 	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },
+	{ id: 'X-ITK', hub: 'XAG', reach: 0, anchors: anchorsOf(NAPOLEONIC_LIRA_STANDARDS) },
 	{ id: 'X-ITV', hub: 'XAG', reach: 0, anchors: anchorsOf(LOMBARDO_VENETIAN_STANDARDS) },
 	{ id: 'X-MTS', hub: 'XAG', reach: 0, anchors: anchorsOf(MALTESE_SCUDO_STANDARDS) },
 	{ id: 'X-CNZ', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUAN_PAPER_STANDARDS) },
