@@ -9,8 +9,8 @@
  * - the old Israeli shekel's sign, never encoded in Unicode, as a ligature of "IS" (its usual
  *   written form), so the text stays "IS" when copied. Drawn from the public-domain
  *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg";
- * - the cacao bean's load from the Codex Mendoza's tribute lists, for 🫘 (U+1FAD8, beans), as
- *   Unicode has no Aztec glyphs (cacaoLoad).
+ * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
+ *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad).
  *
  * Run: `pnpm fonts:derived` (writes src/lib/assets/fonts/derived.woff2).
  */
@@ -198,40 +198,133 @@ function ellipse(path: Path, cx: number, cy: number, rx: number, ry: number, ccw
 	path.closePath();
 }
 
+/** A closed polygon, turned anticlockwise (filled) or clockwise (a hole). */
+function polygon(path: Path, pts: [number, number][], ccw: boolean) {
+	let area = 0;
+	pts.forEach(([x, y], i) => {
+		const [u, v] = pts[(i + 1) % pts.length]!;
+		area += x * v - u * y;
+	});
+	const ring = area > 0 === ccw ? pts : [...pts].reverse();
+	path.moveTo(...ring[0]!);
+	for (const p of ring.slice(1)) path.lineTo(...p);
+	path.closePath();
+}
+
+/** A rectangle whose top and bottom corners are rounded by rTop and rBottom. */
+function roundedBox(
+	path: Path,
+	[x0, y0, x1, y1]: [number, number, number, number],
+	rTop: number,
+	rBottom: number,
+	ccw: boolean
+) {
+	// Drawn anticlockwise; mirrored left to right, the same box runs clockwise.
+	const X = (x: number) => (ccw ? x : x0 + x1 - x);
+	const k = 0.5523;
+	const [t, b] = [rTop, rBottom];
+	path.moveTo(X(x0 + b), y0);
+	path.lineTo(X(x1 - b), y0);
+	if (b) path.curveTo(X(x1 - b + b * k), y0, X(x1), y0 + b - b * k, X(x1), y0 + b);
+	path.lineTo(X(x1), y1 - t);
+	if (t) path.curveTo(X(x1), y1 - t + t * k, X(x1 - t + t * k), y1, X(x1 - t), y1);
+	path.lineTo(X(x0 + t), y1);
+	if (t) path.curveTo(X(x0 + t - t * k), y1, X(x0), y1 - t + t * k, X(x0), y1 - t);
+	path.lineTo(X(x0), y0 + b);
+	if (b) path.curveTo(X(x0), y0 + b - b * k, X(x0 + b - b * k), y0, X(x0 + b), y0);
+	path.closePath();
+}
+
 /**
- * The cacao bean: a load of cacao as the Codex Mendoza's tribute lists draw it (folio 47r,
- * “cient cargas de cacao”), an oval pack woven in herringbone with a bean at its middle. Drawn
- * here, not traced: a ring, the bean, and two chevrons above and below it, none touching.
+ * The cacao bean as the Aztec tribute lists draw it (Matrícula de Tributos, sheet 25): an oval
+ * split by three strokes that meet near its middle, to the top, the bottom and the right. Here a
+ * ring and the three strokes as one outline, stopping short of the ring so nothing overlaps.
+ */
+function cacaoBean(path: Path, cx: number, cy: number, rx: number, ry: number) {
+	const [RING, HALF, GAP] = [24, 12, 9];
+	ellipse(path, cx, cy, rx, ry, true);
+	const [ix, iy] = [rx - RING, ry - RING];
+	ellipse(path, cx, cy, ix, iy, false);
+	const J: [number, number] = [cx - 0.12 * ix, cy - 0.08 * iy];
+	const inside = ([x, y]: [number, number]) =>
+		((x - cx) / (ix - GAP)) ** 2 + ((y - cy) / (iy - GAP)) ** 2 <= 1;
+	const at = (u: number[], n: number[], t: number, s: number): [number, number] => [
+		J[0] + t * u[0]! + s * n[0]!,
+		J[1] + t * u[1]! + s * n[1]!
+	];
+	// Right, top and bottom, anticlockwise; each arm runs as far as its corners stay inside.
+	const arms = [8, 100, 262].map((deg) => {
+		const a = (deg * Math.PI) / 180;
+		const u = [Math.cos(a), Math.sin(a)];
+		const n = [-u[1]!, u[0]!];
+		let L = 0;
+		while (inside(at(u, n, L + 1, -HALF)) && inside(at(u, n, L + 1, HALF))) L++;
+		return { u, n, L };
+	});
+	const pts: [number, number][] = [];
+	arms.forEach(({ u, n, L }, i) => {
+		pts.push(at(u, n, L, -HALF), at(u, n, L, HALF));
+		// Where this arm's left edge meets the next arm's right edge.
+		const next = arms[(i + 1) % arms.length]!;
+		const p = at(u, n, 0, HALF);
+		const q = at(next.u, next.n, 0, -HALF);
+		const det = -u[0]! * next.u[1]! + u[1]! * next.u[0]!;
+		const t = (-(q[0] - p[0]) * next.u[1]! + (q[1] - p[1]) * next.u[0]!) / det;
+		pts.push([p[0] + t * u[0]!, p[1] + t * u[1]!]);
+	});
+	polygon(path, pts, true);
+}
+
+/**
+ * The cacao bean on its load, as the Aztec tribute lists draw a load of cacao (Matrícula de
+ * Tributos, sheet 25, “Carga de Cacao”; the Codex Mendoza copies it): a bale with rounded ends,
+ * tied round with two bands, woven in herringbone, with the bean on its middle. Drawn here after
+ * that page, not traced. The bale is one outline with three openings (the bands are what is left
+ * between them); the weave is rows of chevrons in each opening, round the bean in the middle one,
+ * and nothing touches.
  */
 function cacaoLoad(): Path {
 	const path = new opentype.Path();
-	const [cx, cy] = [320, 340];
-	ellipse(path, cx, cy, 250, 340, true);
-	ellipse(path, cx, cy, 180, 270, false);
-	ellipse(path, cx, cy, 55, 70, true);
-	const [RISE, T, W] = [40, 38, 90];
-	// Each chevron's arms at y, its point RISE beyond them (up above the bean, down below it).
-	for (const [y, up] of [
-		[450, true],
-		[530, true],
-		[230, false],
-		[150, false]
-	] as const) {
-		const d = up ? 1 : -1;
-		const pts: [number, number][] = [
-			[cx - W, y],
-			[cx, y + d * RISE],
-			[cx + W, y],
-			[cx + W, y - d * T],
-			[cx, y + d * (RISE - T)],
-			[cx - W, y - d * T]
-		];
-		// The same turn as the ring's outside.
-		if (up) pts.reverse();
-		path.moveTo(...pts[0]!);
-		for (const p of pts.slice(1)) path.lineTo(...p);
-		path.closePath();
-	}
+	const [X0, X1, Y0, Y1, R, B, BAND] = [70, 530, 0, 720, 150, 44, 36];
+	roundedBox(path, [X0, Y0, X1, Y1], R, R, true);
+	const [x0, x1] = [X0 + B, X1 - B];
+	const r = R - B;
+	const [lo, hi] = [222, 498]; // the bands' inner edges
+	const top: [number, number, number, number] = [x0, hi + BAND, x1, Y1 - B];
+	const bottom: [number, number, number, number] = [x0, Y0 + B, x1, lo - BAND];
+	roundedBox(path, top, r, 0, false);
+	roundedBox(path, [x0, lo, x1, hi], 0, 0, false);
+	roundedBox(path, bottom, 0, r, false);
+	// The weave: rows of chevrons pointing down, kept clear of the openings' edges and the bean.
+	const weave = ([a, b, c, d]: [number, number, number, number], cols: number, rows: number) => {
+		const PAD = 16;
+		const [w, h] = [(c - a - 2 * PAD) / cols, (d - b - 2 * PAD) / rows];
+		const T = Math.min(18, w * 0.3); // narrow chevrons get thinner strokes, so they stay open
+		for (let j = 0; j < rows; j++)
+			for (let i = 0; i < cols; i++) {
+				const [l, rr] = [a + PAD + i * w + 5, a + PAD + (i + 1) * w - 5];
+				const [yTip, yTop] = [b + PAD + j * h + 4, b + PAD + (j + 1) * h - 4];
+				const m = (l + rr) / 2;
+				polygon(
+					path,
+					[
+						[l, yTop],
+						[m, yTip],
+						[rr, yTop],
+						[rr - T, yTop],
+						[m, yTip + T * 1.8],
+						[l + T, yTop]
+					],
+					true
+				);
+			}
+	};
+	const [beanX, beanY, beanRx, beanRy] = [(x0 + x1) / 2, (lo + hi) / 2, 86, 122];
+	weave([top[0] + 30, top[1], top[2] - 30, top[3]], 3, 2);
+	weave([bottom[0] + 30, bottom[1], bottom[2] - 30, bottom[3]], 3, 2);
+	weave([x0, lo, beanX - beanRx - 6, hi], 1, 3);
+	weave([beanX + beanRx + 6, lo, x1, hi], 1, 3);
+	cacaoBean(path, beanX, beanY, beanRx, beanRy);
 	return path;
 }
 
@@ -341,7 +434,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 			advanceWidth: S.advanceWidth! + 2 * SIDE,
 			path: small
 		}),
-		new opentype.Glyph({ name: 'u1FAD8', unicode: 0x1fad8, advanceWidth: 640, path: cacaoLoad() })
+		new opentype.Glyph({ name: 'u1FAD8', unicode: 0x1fad8, advanceWidth: 600, path: cacaoLoad() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',

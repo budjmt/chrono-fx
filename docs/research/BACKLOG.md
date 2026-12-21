@@ -3493,6 +3493,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Aztec glyphs. X-ECV `UVC`, from Leonardo Suárez Giordano, "La unidad de valor constante (UVC)", Ecuador Debate 31
   (Quito, 1994), p. 166, read from a copy in the user's cache, as the repository has a bot check.
 
+  The same day the cacao glyph was redrawn after the Matrícula de Tributos (about 1520), sheet 25, "Carga de Cacao"
+  (public-domain photograph on Commons), as the user found the first drawing unlike the Aztec glyph: a bale with rounded
+  ends, two bands and herringbone weave, with the bean on its middle drawn as the Matrícula draws it, an oval split by
+  three strokes. B. E. Dahlgren's Cacao (Field Museum, 1923), fig. 1, redraws the same glyph from that book.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

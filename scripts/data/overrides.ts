@@ -13143,11 +13143,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	// Unicode has no Aztec glyphs: the tribute lists' load of cacao, drawn by the app (2026-12-21).
 	'X-MXC': {
 		drawn:
-			'the load of cacao in the Codex Mendoza’s tribute lists, an oval pack woven in herringbone with a bean at its middle, drawn for this app after folio 47r (the text is 🫘, beans)',
+			'a load of cacao as the Aztec tribute lists draw it, a bale tied with two bands and woven in herringbone, with the cacao bean (an oval split by three strokes) on its middle; drawn for this app after the Matrícula de Tributos, sheet 25 (the text is 🫘, beans)',
 		cite: read(
-			'Codex Mendoza (Mexico, about 1541), folio 47r, the tribute of the province of Xoconochco; photograph by the Bodleian Libraries, University of Oxford (MS. Arch. Selden. A. 1), on Wikimedia Commons (CC BY 4.0)',
-			'https://commons.wikimedia.org/wiki/File:Bodl_Arch.Selden.A.1_roll113D_frame50.jpg',
-			'cient cargas de cacao'
+			'Matrícula de Tributos (Mexico, about 1520), sheet 25, a load of cacao glossed in Spanish; the manuscript of Mexico’s Instituto Nacional de Antropología e Historia through the World Digital Library, on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_de_tributos_-_25.tif',
+			'Carga de Cacao'
 		)
 	},
 	ILR: {

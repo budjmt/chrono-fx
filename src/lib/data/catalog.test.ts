@@ -756,7 +756,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MXC': '🫘'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
-		expect(index.get('X-MXC')?.drawn).toContain('Codex Mendoza');
+		expect(index.get('X-MXC')?.drawn).toContain('Matrícula de Tributos');
 	});
 
 	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
