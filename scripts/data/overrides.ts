@@ -13170,6 +13170,25 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-PLF': {
+		symbol: 'M',
+		cite: read(
+			'Senat der Freien Stadt Danzig, Notgeldschein der Stadtgemeinde Danzig, 100 Mark, 31 October 1922, front; National Museum of American History photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:DAN-13-Danzig-100_Mark_(1922).jpg',
+			'100 M'
+		),
+		note: 'The corner numerals set the letter M under the amount; the text says “hundert Mark”.'
+	},
+	'X-MMJ': {
+		symbol: 'RUPEE',
+		cite: read(
+			'The Japanese Government, one-rupee note for Burma, 1942, front; National Museum of American History photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_(1942).jpg',
+			'ONE RUPEE'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed; the notes carry no shorter sign.'
+	},
+	// R-057
 	MDC: {
 		symbol: 'CUPON',
 		cite: read(

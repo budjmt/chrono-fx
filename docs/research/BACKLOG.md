@@ -3473,6 +3473,9 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   on Commons, public domain): MDC `CUPON` (1992), TMM `MANAT` (1993), TJR `рубл` (1994). X-ITT is open: the Tuscan
   government's Atti e documenti (1860) write "lire italiane" in full, and their "L." means the old Tuscan lira.
 
+  A thirty-third pass, 2026-12-21: X-PLF `M`, from the Danzig Senate's 100-Mark note of 1922; X-MMJ `RUPEE`, from the
+  Japanese Government's one-rupee note for Burma (both National Museum of American History photographs on Commons).
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
