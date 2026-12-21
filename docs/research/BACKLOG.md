@@ -3434,6 +3434,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Ar.42.171, line 9: "ذهبا عدده مائة وسبعين دينارا"), read the same way. The Geniza tables list no Arabic-script document
   that names the ashrafi (X-EGA, 1425–1517).
 
+  Leads for the Umayyad and Abbasid dinars and dirhams (X-XUD, X-XDH, X-XAD, X-XAH), 2026-12-21: the Arabic Papyrology
+  Database (apd.gwi.uni-muenchen.de, open to scripts; search form `asearch.jsp`, word table 601) finds 22 papyri of 750–900
+  with "دينار", e.g. CPR XXVI 37 (P.Vindob. A.P. 3346), line 3 "من سدس دينار", and P.Hamb.Arab. II 2 (Idfu), line 15. Their
+  images are behind Hamburg's bot check, Michigan's Cloudflare check, or Vienna's viewer (viewer.onb.ac.at), whose IIIF
+  address was not found. The Geniza tables have only untranscribed Arabic documents before 960.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
