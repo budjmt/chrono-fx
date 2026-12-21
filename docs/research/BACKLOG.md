@@ -3446,6 +3446,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   for among 500 papyri with Nakala photographs: only P.Rein. I 45 (Soknopaiou Nesos, 173 CE, line 3) has it, and its hand is
   too cursive to read the letters with confidence, so X-EGR stays without a sign.
 
+  A twenty-eighth pass, 2026-12-21: X-SBP `£`, from the protectorate's annual report for 1938 (the Colonial Office series,
+  written for the protectorate's government), read on the image of its import table. X-PMF `fr.`, from the 1931 colonial
+  exhibition volume, whose part on Saint-Pierre et Miquelon is by the colony's own administration. The archive's full-text
+  search timed out on every query this pass; items were found through its metadata search instead.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
