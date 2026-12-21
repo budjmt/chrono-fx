@@ -540,6 +540,15 @@ Library of Congress, Gallica, the National Museum of Denmark, the American Numis
 Newman Numismatic Portal's image records; NYPL (checked by the user), the Fitzwilliam and Penn could not be searched by
 script or browser. A free photograph should replace them.
 
+Twelve currencies added on 2026-12-19 and 2026-12-20 had no picture of their money; on 2026-12-21 they got
+these. From the American Numismatic Society: Tobago's moco of 1798, Trinidad's holed dollar and shilling of 1811, Costa
+Rica's countermarked 8 reales of 1846, Colombia's 2 reales of 1823 and 8 reales of 1821 (public domain mark), and
+Honduras's 1 real of 1832 (CC BY-NC 4.0). The Society marks its Trinidad 9 shillings 1969.222.3430 and Bogotá 8 reales
+1985.51.79 as forgeries; they weren't used. From Commons: grivna ingots for the grivna of kuna, the BnF's deniers parisis
+for the livre parisis, the National Numismatic Collection's 1 pound for the Japanese Oceanian pound and 1,000 mark for
+the Papiermark, New Guinea's penny of 1936, British Honduras's cent of 1889 and a Spanish dollar countermarked for the
+Hejaz. Commons's "Silver Rupee Madras Presidency.JPG" has no source or description, so the Arcot rupee has none yet.
+
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
 1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).

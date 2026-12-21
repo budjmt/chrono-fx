@@ -3202,6 +3202,62 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Trésor public, République d’Haïti',
 		via: 'Bernard Schaaf, Paper Money of Haïti (2011), p. 33, on the Internet Archive (Newman Numismatic Portal)'
 	},
+	'Tobago moco, 1798 (ANS 1969.222.3399)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3399.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3399',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3399. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Trinidad holed dollar, 1811 (ANS 1969.222.3429)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3429.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3429',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3429. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Trinidad shilling, 1811 (ANS 1969.118.152)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.118.152.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.118.152',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.118.152. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Costa Rica countermarked 8 reales, 1846 (ANS 1932.999.372)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1932/1932.999.372.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1932.999.372',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1932.999.372. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Honduras 1 real, Tegucigalpa, 1832 (ANS 1916.100.31)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1916/1916.100.31.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1916.100.31',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1916.100.31. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Colombia 2 reales, Bogotá, 1823 (ANS 1950.190.184)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1950/1950.190.184.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1950.190.184',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1950.190.184. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Colombia 8 reales, Bogotá, 1821 (ANS 1942.92.2)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1942/1942.92.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1942.92.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1942.92.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -9431,6 +9487,129 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 
+	'X-TTB': [
+		{
+			file: 'Tobago moco, 1798 (ANS 1969.222.3399)',
+			shape: 'coin',
+			alt: 'Centre of a Spanish dollar, cut and stamped for Tobago: a moco, 1798'
+		}
+	],
+	'X-TTS': [
+		{
+			file: 'Trinidad holed dollar, 1811 (ANS 1969.222.3429)',
+			shape: 'coin',
+			alt: 'Mexican dollar of 1795 with its centre cut out in Trinidad, 1811'
+		},
+		{
+			file: 'Trinidad shilling, 1811 (ANS 1969.118.152)',
+			shape: 'coin',
+			alt: 'Centre cut from a Spanish dollar and stamped T: a Trinidad shilling, 1811'
+		}
+	],
+	'X-CRR': [
+		{
+			file: 'Costa Rica countermarked 8 reales, 1846 (ANS 1932.999.372)',
+			shape: 'coin',
+			alt: 'Guatemalan 8 reales countermarked in Costa Rica, 1846'
+		}
+	],
+	'X-HNR': [
+		{
+			file: 'Honduras 1 real, Tegucigalpa, 1832 (ANS 1916.100.31)',
+			shape: 'coin',
+			alt: '1 real of Honduras, Tegucigalpa, 1832'
+		}
+	],
+	'X-COR': [
+		{
+			file: 'Colombia 2 reales, Bogotá, 1823 (ANS 1950.190.184)',
+			shape: 'coin',
+			alt: '2 reales of the Republic of Colombia, Bogotá, 1823'
+		},
+		{
+			file: 'Colombia 8 reales, Bogotá, 1821 (ANS 1942.92.2)',
+			shape: 'coin',
+			alt: '8 reales of the Republic of Colombia, Bogotá, 1821'
+		}
+	],
+	'X-RUK': [
+		{
+			file: 'Чернігівська гривня ХІ ст.jpg',
+			shape: 'object',
+			crop: { x: 0.02, y: 0.02, width: 0.96, height: 0.64 },
+			alt: 'Silver grivna ingot of the 1000s, from Chernihiv'
+		},
+		{
+			file: 'Гривна (древнерусская).jpg',
+			shape: 'object',
+			alt: 'Silver grivna ingot of Rus'
+		}
+	],
+	'X-XLP': [
+		{
+			file: 'Monnaie - France, Philippe IV, denier parisis - btv1b11294550k (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Denier parisis of Philip IV, 1285–1314'
+		},
+		{
+			file: 'Monnaie - France, Charles V, denier parisis - btv1b112948767 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Denier parisis of Charles V, 1364–1380'
+		}
+	],
+	'X-XOP': [
+		{
+			file: 'OCE-4a-Oceania-Japanese Occupation-One Pound ND (1942).jpg',
+			shape: 'note',
+			crop: 'top',
+			alt: '1 pound note of the Japanese government for Oceania, 1942'
+		},
+		{
+			file: 'Image-Japanese 1sｈ note- Occupation currency Oceania.jpg',
+			shape: 'note',
+			alt: '1 shilling note of the Japanese government for Oceania, 1942'
+		}
+	],
+	'X-DEP': [
+		{
+			file: 'GER-76-Reichsbanknote-1000 Mark (1922).jpg',
+			shape: 'note',
+			crop: 'top',
+			alt: '1,000 mark Reichsbank note, 1922'
+		},
+		{
+			file: 'Zwanzig Millionen Mark 1923.jpg',
+			shape: 'note',
+			crop: 'top',
+			alt: '20 million mark Reichsbank note, 1923'
+		}
+	],
+	'X-PGP': [
+		{
+			file: '1 penny 1936 new guinea.jpg',
+			shape: 'coin',
+			alt: 'Holed penny of the Territory of New Guinea, 1936'
+		},
+		{
+			file: 'New Guinea penny 1936 Edward VIII.jpg',
+			shape: 'coin',
+			alt: 'Penny of New Guinea in the name of Edward VIII, 1936'
+		}
+	],
+	'X-BZH': [
+		{
+			file: 'British Honduras, 1 cent 1889.jpg',
+			shape: 'coin',
+			alt: '1 cent of British Honduras, 1889'
+		}
+	],
+	'X-SAH': [
+		{
+			file: 'Hejaz.jpg',
+			shape: 'coin',
+			alt: 'Spanish 8 reales of 1820 countermarked “al-Hijaz”'
+		}
+	],
 	'X-ITM': [
 		{
 			file: 'Monnaie - Italie, Duché de Milan, Joseph II de Lorraine, Lire, 1781, Milan - btv1b113121952 (1 of 2).jpg',
