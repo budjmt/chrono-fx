@@ -298,6 +298,20 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	await expect(history).toContainText('From Wikipedia');
 });
 
+test('a currency a quotation names opens its details, by the years it is about', async ({
+	page
+}) => {
+	// "The initial exchange rate of 175 auksinas for 1 litas…" (1922): the first litas, not today's.
+	const dialog = await details(page, 'X-LTA', /^Details of Lithuanian auksinas/);
+	const quote = dialog.locator('section.history blockquote');
+	await quote
+		.locator('.currency-link', { hasText: /^litas$/ })
+		.first()
+		.click();
+	// Its heading leaves its years out; today's is "Lithuanian Litas", CLDR's name.
+	await expect(dialog.getByRole('heading', { level: 3 })).toHaveText(/^Lithuanian litas$/);
+});
+
 /** A stand-in for the browser's Translator API, `state` being what `availability` answers. */
 const fakeTranslator = (page: Page, state: string) =>
 	page.addInitScript((state) => {

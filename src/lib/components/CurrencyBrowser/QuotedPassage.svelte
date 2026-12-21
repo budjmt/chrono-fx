@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import { quoteHash } from '#lib/format/quote-page.js';
+	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
+	import type { CurrencyId } from '#lib/domain/types.js';
 	import {
 		browserCan,
 		languageName,
@@ -19,16 +21,20 @@
 	 * answered, and always for one in the reader's own language) on a page of the quotation alone in its language (static/quote.html, given
 	 * the quotation in its address), which the browser offers to translate as it would any page. It
 	 * opens in the same tab: browsers inside apps often ignore a link to a new one. The
-	 * translation is shown as the machine's, under the original, and never kept.
+	 * translation is shown as the machine's, under the original, and never kept. Each currency
+	 * the original names opens its details, as in the article.
 	 */
 	let {
 		paragraphs,
 		lang = 'en',
-		source
+		source,
+		except
 	}: {
 		paragraphs: string[];
 		lang?: string;
 		source: { citation: string; url: string };
+		/** The currency whose details these are: not marked. */
+		except?: CurrencyId;
 	} = $props();
 
 	/** The template page; the single-file build can't open files beside it, so the live site's. */
@@ -63,7 +69,7 @@
 </script>
 
 <blockquote class="excerpt">
-	{#each paragraphs as p, i (i)}<p {lang}>{p}</p>{/each}
+	{#each paragraphs as p, i (i)}<p {lang}><CurrencyText text={p} {except} /></p>{/each}
 	{#if translation}
 		{#each translation as t, i (i)}<p class="translation" lang={reader}>{t}</p>{/each}
 	{/if}

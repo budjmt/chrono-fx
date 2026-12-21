@@ -21,7 +21,62 @@ const NAMES: Record<CurrencyId, string[]> = {
 	DEM: ['Deutsche Mark', 'Deutschmark', 'D-Mark'],
 	XEU: ['European Currency Unit'],
 	'X-DEG': ['goldmark'],
-	'X-DER': ['Reichsmark']
+	'X-DER': ['Reichsmark'],
+	// Other forms of a catalog name, as the articles write them.
+	AED: ['Emirati dirham', 'UAE dirham'],
+	AWG: ['Aruban guilder'],
+	BBD: ['Barbados dollar'],
+	BIF: ['Burundi franc'],
+	BSD: ['Bahamas dollar'],
+	BYB: ['Belarussian ruble'],
+	BZD: ['Belizean dollar'],
+	DKK: ['Danish crown'],
+	FKP: ['Falkland Island pound'],
+	JMD: ['Jamaica dollar'],
+	JOD: ['Jordan dinar'],
+	KYD: ['Cayman dollar'],
+	LBP: ['Lebanese lira'],
+	LKR: ['Ceylon rupee', 'Ceylonese rupee'],
+	MVP: ['Maldive rupee'],
+	MYR: ['Malaysian dollar'],
+	NLG: ['Dutch gulden'],
+	NOK: ['Norwegian crown'],
+	SEK: ['Swedish crown'],
+	UGX: ['Uganda shilling'],
+	'X-AFR': ['Kabuli rupee'],
+	'X-AHG': ['Austro-Hungarian florin'],
+	'X-DEP': ['paper mark'],
+	'X-DET': ['Prussian thaler'],
+	'X-INM': ['Mogul rupee', 'Moghul rupee'],
+	'X-ITV': ['Lombardy-Venetian lira'],
+	'X-OTK': ['Ottoman piastre'],
+	'X-SKD': ['Sarawakian dollar'],
+	'X-TWY': ['Taiwan yen'],
+	'X-XBS': ['Babylonian shekel'],
+	'X-XRS': ['Roman solidus', 'Byzantine solidus'],
+	'X-XSD': ['Spanish peso', 'Spanish-American dollar'],
+	'X-ICP': ['Indo-Chinese piastre'],
+	'X-OTL': ['Ottoman pound'],
+	'X-PAP': ['Palestinian pound', 'Palestine lira'],
+	'X-RUE': ['Imperial rouble'],
+	'X-USC': ['Continental dollar'],
+	'X-XLT': ['French livre', 'Tours pound'],
+	'X-XWP': ['West African pound']
+};
+
+/**
+ * Names that more than one currency has carried: the first's unless the text or its page is
+ * about another's years ("German mark" in 1900 is the gold mark).
+ */
+const NAMESAKES: Record<string, CurrencyId[]> = {
+	'Finnish mark': ['FIM'],
+	'German mark': ['DEM', 'X-DEG', 'X-DEP'],
+	'Icelandic crown': ['ISK'],
+	'Slovak crown': ['SKK', 'X-SKS'],
+	'Syrian lira': ['SYP', 'X-LSP'],
+	'Taiwan dollar': ['TWD', 'X-TWL'],
+	'Bosnian dinar': ['BAD', 'BAN'],
+	'Mexican dollar': ['MXP']
 };
 
 /** Written in capitals, and read as nothing else here. */
@@ -84,6 +139,9 @@ const UNITS: Record<string, CurrencyId> = {
 	zloty: 'PLN'
 };
 
+/** Article titles about a coin in general, not the currency they are given for. */
+const NOT_NAMES = new Set(['Gold dinar']);
+
 /** Codes of this app's own that also stand for something else (the Philippines' central bank). */
 const NOT_CODES = new Set(['BSP']);
 
@@ -99,51 +157,158 @@ interface Word {
 const wordsOf = (text: string): Word[] =>
 	[...text.matchAll(WORD)].map((m) => ({
 		raw: m[0],
-		// "U.S." and "US" are one word.
-		key: normalize(m[0]).replace(/[.ʻ]/g, ''),
+		// "U.S." and "US" are one word; "rouble" and "ruble" too.
+		key: normalize(m[0])
+			.replace(/[.ʻ]/g, '')
+			.replace(/^rouble/, 'ruble'),
 		start: m.index,
 		end: m.index + m[0].length
 	}));
+
+/** Plurals not made with -s: "lire", "kroner", "denarii", "dinara". */
+const PLURALS: [RegExp, string][] = [
+	[/^lire$/, 'lira'],
+	[/^leva$/, 'lev'],
+	[/^lei$/, 'leu'],
+	[/^kroner$/, 'krone'],
+	[/^kronor$/, 'krona'],
+	[/^kronur$/, 'krona'],
+	[/^koruny$/, 'koruna'],
+	[/^dinara$/, 'dinar'],
+	[/^denarii$/, 'denarius'],
+	[/^solidi$/, 'solidus'],
+	[/^drachmae$/, 'drachma'],
+	[/^(.+)ies$/, '$1y']
+];
+
+/** A name's key with its last word in the singular, where that is spelt otherwise. */
+const singular = (key: string) => {
+	const i = key.lastIndexOf(' ') + 1;
+	const last = key.slice(i);
+	for (const [re, to] of PLURALS) if (re.test(last)) return key.slice(0, i) + last.replace(re, to);
+	return undefined;
+};
 
 const keyOf = (name: string) =>
 	wordsOf(name)
 		.map((w) => w.key)
 		.join(' ');
 
+/**
+ * How a name came to stand for a currency, strongest first: its own name (or one told by hand),
+ * its name without its years or an earlier code's, its article's title, a namesake's (another
+ * currency's name or unit, which it also carried), and its article's title where that is another
+ * currency's own name (the Andorran peseta's "Spanish peseta").
+ */
+type Kind = 'own' | 'base' | 'wiki' | 'namesake' | 'title';
+const RANK: Record<Kind, number> = { own: 4, base: 3, wiki: 2, namesake: 1, title: 0 };
+
+/** A year written out, 1100–2099, not an amount ("1000 réis", "= 1012 ℳ"). */
+const YEAR =
+	/(?<![\d.,]|[=×]\s?)(1[1-9]\d{2}|20\d{2})(?![\d.,]\d|\s?[=×:]|\s(?:hundred|thousand|millions?|billions?)\b)/g;
+
+/** Words before a name that say which of several of that name it is, which only years can settle. */
+const WHICH = /\b(?:first|second|third|fourth|fifth|old|new|later|earlier|previous)\s+$/i;
+
+/** The year written nearest before `at` in `text`, or else nearest after it. */
+function nearestYear(text: string, at: number): number | undefined {
+	let before: number | undefined;
+	let after: number | undefined;
+	for (const m of text.matchAll(YEAR)) {
+		if (m.index < at) before = Number(m[1]);
+		else if (after === undefined) after = Number(m[1]);
+	}
+	return before ?? after;
+}
+
+/** The sentence of `text` around `start`–`end`. */
+function sentenceOf(text: string, start: number, end: number): string {
+	const before = text.slice(0, start);
+	// A full stop before a capital, or "[…]", where a quotation leaves words out.
+	const stop = /[.!?;]\s+(?=[\p{Lu}“"([\d])|\s*\[…\]\s*/gu;
+	let from = 0;
+	for (const m of before.matchAll(stop)) from = m.index + m[0].length;
+	stop.lastIndex = end;
+	const next = stop.exec(text);
+	return text.slice(from, next ? next.index + 1 : text.length);
+}
+
 export class CurrencyNames {
-	readonly #names = new Map<string, Set<CurrencyId>>();
+	readonly #names = new Map<string, Map<CurrencyId, Kind>>();
 	readonly #codes = new Map<string, CurrencyId>();
 	readonly #entry: (id: CurrencyId) => CurrencyId;
+	/** Each entry's years, its earlier codes' included. */
+	readonly #span = new Map<CurrencyId, [number, number]>();
 	#longest = 1;
 
 	constructor(index: CurrencyIndex) {
 		this.#entry = (id) => index.entry(id)?.id ?? id;
 		const all = index.all;
-		const add = (name: string, id: CurrencyId) => {
-			const key = keyOf(name);
-			const ids = this.#names.get(key);
-			if (ids) ids.add(id);
-			else this.#names.set(key, new Set([id]));
-			this.#longest = Math.max(this.#longest, key.split(' ').length);
+		const add = (name: string, id: CurrencyId, kind: Kind) => {
+			// "Trinidad & Tobago Dollar" is also written with "and".
+			for (const n of new Set([name, name.replace(/\s&\s/g, ' and ')])) {
+				const key = keyOf(n);
+				let ids = this.#names.get(key);
+				if (!ids) this.#names.set(key, (ids = new Map()));
+				const had = ids.get(id);
+				if (had === undefined || RANK[kind] > RANK[had]) ids.set(id, kind);
+				this.#longest = Math.max(this.#longest, key.split(' ').length);
+			}
 		};
 		const own = new Set<string>();
+		/** The last word of each currency's name, without its years: "dinar" for the Serbian dinars. */
+		const unitOf = (name: string) => keyOf(name.replace(NAME_YEARS, '')).split(' ').at(-1) ?? '';
+		const units = new Map<string, number>();
+		for (const c of all) units.set(unitOf(c.name), (units.get(unitOf(c.name)) ?? 0) + 1);
 		for (const c of all) {
-			add(c.name, c.id);
-			if (!NAME_YEARS.test(c.name)) own.add(keyOf(c.name));
-			else add(c.name.replace(NAME_YEARS, ''), c.id);
+			const years = [c, ...(c.eras ?? []).map((e) => index.get(e.id))].flatMap((e) =>
+				e ? [e.validFrom ?? -Infinity, e.validTo ?? Infinity] : []
+			);
+			this.#span.set(c.id, [Math.min(...years), Math.max(...years)]);
+			if (!NAME_YEARS.test(c.name)) {
+				add(c.name, c.id, 'own');
+				own.add(keyOf(c.name));
+			} else {
+				add(c.name, c.id, 'own');
+				add(c.name.replace(NAME_YEARS, ''), c.id, 'base');
+			}
 			// An earlier code's own name ("Indonesian rupiah (1946–1965)") is its currency's too.
-			for (const e of c.eras ?? []) add(index.get(e.id)?.name ?? c.name, c.id);
+			for (const e of c.eras ?? []) add(index.get(e.id)?.name ?? c.name, c.id, 'base');
 		}
-		// An article's title also names its currency, unless it is another's own name (the Mexican
-		// silver peso is told in "Mexican peso").
+		// An article's title also names its currency. Where it is another's own name (the Mexican
+		// silver peso is told in "Mexican peso"), it is a namesake, the other's unless the years
+		// say otherwise. A title of one word that other currencies' names end in is about the
+		// coin in general ("Thaler", "Dirham"), not this currency.
 		for (const c of all) {
-			if (!c.wiki || own.has(keyOf(c.wiki))) continue;
-			add(c.wiki, c.id);
+			// Not the article on wages or silver for a day's wage or an ounce of silver.
+			if (
+				!c.wiki ||
+				NOT_NAMES.has(c.wiki) ||
+				(c.validFrom === undefined && c.validTo === undefined)
+			)
+				continue;
+			const key = keyOf(c.wiki.replace(/\s*\([^()]*\)$/, ''));
+			const others = (units.get(key) ?? 0) - (unitOf(c.name) === key ? 1 : 0);
+			if (!key.includes(' ') && others > 0) continue;
+			add(c.wiki, c.id, own.has(keyOf(c.wiki)) ? 'title' : 'wiki');
 		}
 		const known = (id: CurrencyId) => index.get(id) !== undefined;
 		for (const [id, names] of Object.entries(NAMES))
-			if (known(id)) for (const n of names) this.#names.set(keyOf(n), new Set([id]));
-		for (const [unit, id] of Object.entries(UNITS)) if (known(id)) add(unit, id);
+			if (known(id)) for (const n of names) add(n, id, 'own');
+		for (const [name, ids] of Object.entries(NAMESAKES)) {
+			const known_ = ids.filter(known);
+			this.#names.set(
+				keyOf(name),
+				new Map(known_.map((id, i) => [id, i === 0 ? 'own' : ('namesake' as Kind)]))
+			);
+		}
+		// A unit stands for its currency (UNITS), or for an older one of that name where the text
+		// or its page is about that one's years: "kuna" in the 1941 kuna's own article.
+		for (const [unit, id] of Object.entries(UNITS)) {
+			if (!known(id)) continue;
+			add(unit, id, 'own');
+			for (const c of all) if (c.id !== id && unitOf(c.name) === unit) add(unit, c.id, 'namesake');
+		}
 		for (const c of all)
 			for (const id of [c.id, ...(c.eras ?? []).map((e) => e.id)]) {
 				const code = displayCode(id);
@@ -155,14 +320,15 @@ export class CurrencyNames {
 
 	/**
 	 * `text` in parts, each currency named in it apart. `near`: the currencies it is about, to
-	 * settle a shared name. `except`: one not to mark (its own details).
+	 * settle a shared name. `except`: one not to mark (its own details), whose years also settle
+	 * a name shared by currencies of different years.
 	 */
 	split(text: string, near: readonly CurrencyId[] = [], except?: CurrencyId): TextPart[] {
 		const words = wordsOf(text);
 		const out: TextPart[] = [];
 		let done = 0;
 		for (let i = 0; i < words.length;) {
-			const hit = this.#at(text, words, i, near);
+			const hit = this.#at(text, words, i, near, except);
 			if (!hit) {
 				i++;
 				continue;
@@ -183,11 +349,93 @@ export class CurrencyNames {
 		return out;
 	}
 
+	/** Whether entry `id` was in use within `slack` years of `year`. */
+	#fits(id: CurrencyId, year: number, slack: number): boolean {
+		const [from, to] = this.#span.get(id) ?? [-Infinity, Infinity];
+		return year >= from - slack && year <= to + slack;
+	}
+
+	/**
+	 * The currency a name stands for here. One currency's own name is its own; a name some carry
+	 * is settled, in turn, by the currencies the text is about, the page's own currency, the
+	 * years in its sentence, the page's years, and the one whose own name it is where the others
+	 * had it only as an article's title.
+	 */
+	#settle(
+		ids: Map<CurrencyId, Kind>,
+		sentence: () => string,
+		near: readonly CurrencyId[],
+		except: CurrencyId | undefined,
+		context: { nearest: () => number | undefined; which: boolean }
+	): CurrencyId | undefined {
+		const best = new Map<CurrencyId, { id: CurrencyId; kind: Kind }>();
+		for (const [id, kind] of ids) {
+			const e = this.#entry(id);
+			const had = best.get(e);
+			if (!had || RANK[kind] > RANK[had.kind]) best.set(e, { id, kind });
+		}
+		const cands = [...best.entries()];
+		const years = () => [...sentence().matchAll(YEAR)].map((m) => Number(m[1]));
+		const fitting = (e: CurrencyId, slack: number) => {
+			const ys = years();
+			return !ys.length || ys.some((y) => this.#fits(e, y, slack));
+		};
+		/**
+		 * Not a currency the sentence's years all come long before ("replaced in 1806 by the
+		 * Italian lira"). Years in brackets are left out: they are often another's ("the
+		 * (post-1953) Japanese yen and the Tajikistani ruble").
+		 */
+		const begun = (e: CurrencyId) => {
+			const ys = [
+				...sentence()
+					.replace(/\([^()]*\)/g, '')
+					.matchAll(YEAR)
+			].map((m) => Number(m[1]));
+			return !ys.length || ys.some((y) => y >= (this.#span.get(e)?.[0] ?? -Infinity) - 30);
+		};
+		if (cands.length === 1) {
+			const [e, { id, kind }] = cands[0]!;
+			// A name without its years ("Korean won") isn't that currency in another period's text.
+			return (kind === 'base' && !fitting(e, 5)) || !begun(e) ? undefined : id;
+		}
+		const one = (list: typeof cands) => (list.length === 1 ? list[0]![1].id : undefined);
+		const about = new Set(near.map(this.#entry));
+		const page = except === undefined ? undefined : this.#entry(except);
+		const said = years();
+		// Where the sentence gives no year, the nearest in the passage ("…in 1991. At the time,
+		// the country was using the Yugoslav dinar"), unless the name says which ("the second").
+		const near_ = said.length || context.which ? undefined : context.nearest();
+		const ys = near_ === undefined ? said : [near_];
+		const [from, to] = page === undefined ? [0, 0] : (this.#span.get(page) ?? [0, 0]);
+		const overlaps = (e: CurrencyId) => {
+			const [a, b] = this.#span.get(e) ?? [-Infinity, Infinity];
+			// Strictly: not one that only ends as the page's begins (the renminbi for the yuan).
+			return page === undefined || (a < to && b > from);
+		};
+		// The page's own article, where its title is another's name, is about that other: the
+		// Mexican silver peso's page shows "Mexican peso", today's peso.
+		const real = cands.filter(([e, c]) => c.kind !== 'title' || e !== page);
+		return (
+			one(cands.filter(([e]) => about.has(e))) ??
+			(page !== undefined && real.some(([e]) => e === page) ? best.get(page)!.id : undefined) ??
+			(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#fits(e, y, 0)))) : undefined) ??
+			(page !== undefined && !context.which ? one(real.filter(([e]) => overlaps(e))) : undefined) ??
+			// Its owner's, where the others only had it as an article's title and its years fit.
+			(() => {
+				const owners = cands.filter(([, c]) => c.kind !== 'title');
+				return owners.length === 1 && owners[0]![1].kind === 'own' && fitting(owners[0]![0], 5)
+					? owners[0]![1].id
+					: undefined;
+			})()
+		);
+	}
+
 	#at(
 		text: string,
 		words: Word[],
 		i: number,
-		near: readonly CurrencyId[]
+		near: readonly CurrencyId[],
+		except: CurrencyId | undefined
 	): { id: CurrencyId; count: number } | undefined {
 		// The longest name that starts here.
 		let last = i;
@@ -205,15 +453,23 @@ export class CurrencyNames {
 			const ids =
 				this.#names.get(key) ??
 				(key.endsWith('s') ? this.#names.get(key.slice(0, -1)) : undefined) ??
-				(key.endsWith('es') ? this.#names.get(key.slice(0, -2)) : undefined);
+				(key.endsWith('es') ? this.#names.get(key.slice(0, -2)) : undefined) ??
+				this.#names.get(singular(key) ?? '');
 			if (!ids) continue;
+			// Part of a longer term ("Syro-Lebanese pound", "Indo-Sasanian") is not this name.
+			if (
+				/\p{L}-$/u.test(text.slice(0, words[i]!.start)) ||
+				/^-\p{L}/u.test(text.slice(words[end]!.end))
+			)
+				return undefined;
 			const count = end + 1 - i;
-			if (ids.size === 1) return { id: [...ids][0]!, count };
-			const about = new Set(near.map(this.#entry));
-			const [one, ...more] = [...ids].filter((id) => about.has(id));
-			if (one && !more.length) return { id: one, count };
-			// Shared: nothing shorter inside it is meant either.
-			return undefined;
+			const sentence = () => sentenceOf(text, words[i]!.start, words[end]!.end);
+			const id = this.#settle(ids, sentence, near, except, {
+				nearest: () => nearestYear(text, words[i]!.start),
+				which: WHICH.test(text.slice(Math.max(0, words[i]!.start - 12), words[i]!.start))
+			});
+			// Unsettled: nothing shorter inside it is meant either.
+			return id === undefined ? undefined : { id, count };
 		}
 		const w = words[i]!;
 		const code = this.#codes.get(w.raw);

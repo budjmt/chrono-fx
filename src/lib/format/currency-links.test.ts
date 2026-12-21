@@ -26,9 +26,9 @@ describe('currencies named in text', () => {
 			'U.S. dollar=USD',
 			'Swiss francs=CHF'
 		]);
-		expect(found('the pound sterling, the Polish złoty and forints')).toEqual([
+		expect(found('in 2000 the pound sterling, the Polish złoty and forints')).toEqual([
 			'pound sterling=GBP',
-			'złoty=PLN',
+			'Polish złoty=PLN',
 			'forints=HUF'
 		]);
 	});
@@ -64,6 +64,83 @@ describe('currencies named in text', () => {
 		expect(found('the Brazilian cruzeiro', ['BRE', 'BRZ'])).toEqual([]);
 	});
 
+	it('settles a name several currencies carried by the years in its sentence or page', () => {
+		expect(found('the Serbian dinar was replaced in 1920 by the Yugoslav dinar')).toEqual([
+			'Serbian dinar=X-RSN',
+			'Yugoslav dinar=X-YUA'
+		]);
+		expect(found('a Mexican peso in 1894')).toEqual(['Mexican peso=MXP']);
+		expect(found('the Mexican peso today')).toEqual(['Mexican peso=MXN']);
+		expect(found('Russian rubles circulated', [], 'X-EEM')).toEqual(['Russian rubles=X-RUE']);
+		expect(found('The Mexican peso is the currency of Mexico', [], 'MXP')).toEqual([
+			'Mexican peso=MXN'
+		]);
+		expect(found('worth 2 papiermarks and 1.5 imperial rubles in 1919')).toEqual([
+			'papiermarks=X-DEP',
+			'imperial rubles=X-RUE'
+		]);
+	});
+
+	it('takes the nearest year where the sentence has none, unless the name says which', () => {
+		expect(
+			found('independence in 1991. At the time, the country used the Yugoslav dinar.')
+		).toEqual(['Yugoslav dinar=YUN']);
+		expect(
+			found(
+				'It replaced the first Sudanese pound and was replaced by the second Sudanese pound.',
+				[],
+				'SDD'
+			)
+		).toEqual([]);
+		expect(found('600 millions of Assignats and 1200 millions besides')).toEqual([
+			'Assignats=X-FRA'
+		]);
+	});
+
+	it('takes a unit its page’s own currency carried as that currency', () => {
+		expect(found('the kuna was introduced', [], 'X-HRN')).toEqual([]);
+		expect(found('the kroon was pegged', [], 'X-EER')).toEqual([]);
+		expect(found('the kuna was introduced in 1994')).toEqual(['kuna=HRK']);
+	});
+
+	it('leaves a name the sentence’s years rule out', () => {
+		expect(found('the Korean won in 1962')).toEqual([]);
+		expect(found('replaced in 1806 by the Italian lira')).toEqual([]);
+		expect(found('replaced in 1861 by the Italian lira')).toEqual(['Italian lira=ITL']);
+		expect(found('like the (post-1953) Japanese yen and the Tajikistani ruble')).toEqual([
+			'Japanese yen=JPY',
+			'Tajikistani ruble=TJR'
+		]);
+		expect(found('1000 réis = 1 Cape Verdean escudo')).toEqual(['Cape Verdean escudo=CVE']);
+	});
+
+	it('doesn’t take articles on a coin in general, or on wages', () => {
+		for (const text of [
+			'a thaler',
+			'the dirham',
+			'the shekel',
+			'a pfennig',
+			'a gold dinar',
+			'wages'
+		])
+			expect(found(text), text).toEqual([]);
+	});
+
+	it('reads plurals not made with -s', () => {
+		expect(found('six Italian lire in 1900, ten Danish kroner and two Roman denarii')).toEqual([
+			'Italian lire=ITL',
+			'Danish kroner=DKK',
+			'Roman denarii=X-XRD'
+		]);
+	});
+
+	it('reads "and" for "&", and "rouble" for "ruble"', () => {
+		expect(found('the Trinidad and Tobago dollar in 2000')).toEqual([
+			'Trinidad and Tobago dollar=TTD'
+		]);
+		expect(found('the Belarusian rouble in 2020')).toEqual(['Belarusian rouble=BYN']);
+	});
+
 	it('doesn’t take parts of other terms', () => {
 		for (const text of [
 			'EUR-Lex',
@@ -72,7 +149,9 @@ describe('currencies named in text', () => {
 			'at 3 PM',
 			'RM 5',
 			'to try all',
-			'the BSP'
+			'the BSP',
+			'the Syro-Lebanese pound',
+			'Indo-Sasanian coinage'
 		])
 			expect(found(text), text).toEqual([]);
 	});
@@ -93,7 +172,15 @@ describe('currencies named in text', () => {
 
 	it('knows every currency it is told of by hand', () => {
 		const index = new CurrencyIndex(catalog.currencies);
-		for (const text of ['renminbi', 'DM', 'ECU', 'RMB', 'goldmark', 'D-Mark', 'Reichsmarks'])
+		for (const text of [
+			'renminbi in 2000',
+			'DM',
+			'ECU',
+			'RMB',
+			'goldmark',
+			'D-Mark',
+			'Reichsmarks'
+		])
 			expect(found(text), text).toHaveLength(1);
 		for (const c of index.all) expect(found(c.name, [c.id]), c.name).toEqual([`${c.name}=${c.id}`]);
 	});
