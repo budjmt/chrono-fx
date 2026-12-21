@@ -170,14 +170,15 @@
 	unicode-range: U+12086;
 }
 /* Units with no sign of their own: wheat's and barley's 🌾, a day's wage's ⚒, the cowries' 🐚,
-   wampum's 📿 and the Irish milch cow's 🐄, from Noto Emoji, drawn in outline in the text's colour like every other sign (not a colour emoji). */
+   wampum's 📿, the Irish milch cow's 🐄 and cacao's 🫘 (where the app's own drawing isn't used), from
+   Noto Emoji, drawn in outline in the text's colour like every other sign (not a colour emoji). */
 @font-face {
 	font-family: 'Currency Signs';
 	font-style: normal;
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-emoji.woff2') format('woff2');
-	unicode-range: U+1F33E, U+2692, U+1F41A, U+1F4FF, U+1F404;
+	unicode-range: U+1F33E, U+2692, U+1F41A, U+1F4FF, U+1F404, U+1FAD8;
 }
 /* The Sri Lankan rupee's රු (Sinhala ra with u). */
 @font-face {
@@ -207,7 +208,7 @@
  * Signs drawn to match IBM Plex Sans, made from its letters (scripts/data/derived-glyphs.ts).
  * The cedi's is used everywhere, over the Noto subset's slanted one (a later face wins where
  * ranges overlap). The others stand for ordinary characters ($ as the cifrão, "IS" as the old
- * shekel's sign), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
+ * shekel's sign, 🫘 as the Codex Mendoza's load of cacao), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
  */
 @font-face {
 	font-family: 'Currency Signs';
@@ -223,5 +224,5 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+0024, U+0049, U+0053;
+	unicode-range: U+0024, U+0049, U+0053, U+1FAD8;
 }

@@ -1270,6 +1270,10 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-MXC',
 		name: 'Mesoamerican cacao bean',
+		// No sign in Unicode: 🫘, which the app's font draws as the Codex Mendoza's load of cacao
+		// (NOTATIONS, derived-glyphs.ts).
+		symbol: '🫘',
+		symbolSource: 'emoji',
 		aliases: [
 			'cacao',
 			'cocoa bean',

@@ -3487,6 +3487,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   under that decision: the cacao bean (X-MXC), for which Unicode has no Aztec glyph, so the Codex Mendoza's is to be
   drawn into the sign font; and the deben (X-EGB, X-EGG), which is to take its hieroglyphic spelling from a photograph.
 
+  A thirty-sixth pass, 2026-12-21: X-MXC, the cacao bean, takes 🫘 (U+1FAD8, beans), which the app's derived font
+  draws as the load of cacao in the Codex Mendoza's tribute lists (folio 47r, "cient cargas de cacao"; the Bodleian's
+  photograph on Commons): an oval pack in herringbone with a bean at its middle, drawn, not traced. Unicode has no
+  Aztec glyphs. X-ECV `UVC`, from Leonardo Suárez Giordano, "La unidad de valor constante (UVC)", Ecuador Debate 31
+  (Quito, 1994), p. 166, read from a copy in the user's cache, as the repository has a bot check.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

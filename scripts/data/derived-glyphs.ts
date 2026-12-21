@@ -8,7 +8,9 @@
  *   allows "C with a short vertical stroke");
  * - the old Israeli shekel's sign, never encoded in Unicode, as a ligature of "IS" (its usual
  *   written form), so the text stays "IS" when copied. Drawn from the public-domain
- *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg".
+ *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg";
+ * - the cacao bean's load from the Codex Mendoza's tribute lists, for 🫘 (U+1FAD8, beans), as
+ *   Unicode has no Aztec glyphs (cacaoLoad).
  *
  * Run: `pnpm fonts:derived` (writes src/lib/assets/fonts/derived.woff2).
  */
@@ -181,6 +183,58 @@ const copy = (from: Path, to: Path) => {
 	for (const c of from.commands as Cmd[]) to.commands.push({ ...c });
 };
 
+/**
+ * An ellipse as four cubic quarters, anticlockwise (`ccw`) or clockwise, in font units (y up).
+ * k = 0.5523 puts the control points where a circle's would be.
+ */
+function ellipse(path: Path, cx: number, cy: number, rx: number, ry: number, ccw: boolean) {
+	const k = 0.5523;
+	const [sx, sy] = [rx, ccw ? ry : -ry];
+	path.moveTo(cx + sx, cy);
+	path.curveTo(cx + sx, cy + sy * k, cx + sx * k, cy + sy, cx, cy + sy);
+	path.curveTo(cx - sx * k, cy + sy, cx - sx, cy + sy * k, cx - sx, cy);
+	path.curveTo(cx - sx, cy - sy * k, cx - sx * k, cy - sy, cx, cy - sy);
+	path.curveTo(cx + sx * k, cy - sy, cx + sx, cy - sy * k, cx + sx, cy);
+	path.closePath();
+}
+
+/**
+ * The cacao bean: a load of cacao as the Codex Mendoza's tribute lists draw it (folio 47r,
+ * “cient cargas de cacao”), an oval pack woven in herringbone with a bean at its middle. Drawn
+ * here, not traced: a ring, the bean, and two chevrons above and below it, none touching.
+ */
+function cacaoLoad(): Path {
+	const path = new opentype.Path();
+	const [cx, cy] = [320, 340];
+	ellipse(path, cx, cy, 250, 340, true);
+	ellipse(path, cx, cy, 180, 270, false);
+	ellipse(path, cx, cy, 55, 70, true);
+	const [RISE, T, W] = [40, 38, 90];
+	// Each chevron's arms at y, its point RISE beyond them (up above the bean, down below it).
+	for (const [y, up] of [
+		[450, true],
+		[530, true],
+		[230, false],
+		[150, false]
+	] as const) {
+		const d = up ? 1 : -1;
+		const pts: [number, number][] = [
+			[cx - W, y],
+			[cx, y + d * RISE],
+			[cx + W, y],
+			[cx + W, y - d * T],
+			[cx, y + d * (RISE - T)],
+			[cx - W, y - d * T]
+		];
+		// The same turn as the ring's outside.
+		if (up) pts.reverse();
+		path.moveTo(...pts[0]!);
+		for (const p of pts.slice(1)) path.lineTo(...p);
+		path.closePath();
+	}
+	return path;
+}
+
 export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
 		targetFormat: 'truetype',
@@ -286,7 +340,8 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 			name: 'dollar.small',
 			advanceWidth: S.advanceWidth! + 2 * SIDE,
 			path: small
-		})
+		}),
+		new opentype.Glyph({ name: 'u1FAD8', unicode: 0x1fad8, advanceWidth: 640, path: cacaoLoad() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -300,7 +355,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	font.substitution.add('liga', { sub: [3, 4], by: 5 });
 	font.substitution.add('ss01', { sub: 1, by: 6 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS', { targetFormat: 'woff2', keepFeatures: ['liga', 'ss01'] });
+	return subsetFont(otf, '$₵IS🫘', { targetFormat: 'woff2', keepFeatures: ['liga', 'ss01'] });
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

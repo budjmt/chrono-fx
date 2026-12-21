@@ -13140,6 +13140,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'on the annual lease rent of 60$00 (Rs. 10-00-00)'
 		)
 	},
+	// Unicode has no Aztec glyphs: the tribute lists' load of cacao, drawn by the app (2026-12-21).
+	'X-MXC': {
+		drawn:
+			'the load of cacao in the Codex Mendoza’s tribute lists, an oval pack woven in herringbone with a bean at its middle, drawn for this app after folio 47r (the text is 🫘, beans)',
+		cite: read(
+			'Codex Mendoza (Mexico, about 1541), folio 47r, the tribute of the province of Xoconochco; photograph by the Bodleian Libraries, University of Oxford (MS. Arch. Selden. A. 1), on Wikimedia Commons (CC BY 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Bodl_Arch.Selden.A.1_roll113D_frame50.jpg',
+			'cient cargas de cacao'
+		)
+	},
 	ILR: {
 		drawn:
 			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',
@@ -13247,6 +13257,15 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-057
+	ECV: {
+		symbol: 'UVC',
+		cite: read(
+			'Leonardo Suárez Giordano, “La unidad de valor constante (UVC)”, Ecuador Debate 31 (Quito: Centro Andino de Acción Popular, 1994), p. 166',
+			'https://repositorio.flacsoandes.edu.ec/bitstream/10469/6613/1/RFLACSO-ED31-11-Suarez.pdf',
+			'el monto mínimo de capacitación en UVC es de 100 UVC, o sea, cerca de S/.1.100.000 en la actualidad (octubre de 1993)'
+		)
+	},
 	// R-057
 	'X-TZS': {
 		symbol: 'ريال',

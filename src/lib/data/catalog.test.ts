@@ -405,6 +405,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 	it('quote a document of the time', () => {
 		const signs = {
 			'X-AHK': 'K',
+			ECV: 'UVC',
 			'X-TZS': 'ريال',
 			'X-UAO': 'KARBOWANEZ',
 			GQE: 'EKUELE',
@@ -751,9 +752,11 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-INW': '🐚',
 			'X-MLC': '🐚',
 			'X-NGC': '🐚',
-			'X-GHA': '☉'
+			'X-GHA': '☉',
+			'X-MXC': '🫘'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
+		expect(index.get('X-MXC')?.drawn).toContain('Codex Mendoza');
 	});
 
 	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
