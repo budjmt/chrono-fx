@@ -4434,6 +4434,24 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   scripts are refused with 403). The Royal BC Museum's three Macdonald notes (981.160.1A–C) are licensed only on
   application. **Decided by the user, 2026-12-21:** the Bank of Canada Museum's scans aren't used, for the watermark's
   copyright claim; neither are the Royal BC Museum's.
+- **Found but all rights reserved, 2026-12-21 (evening):** the Royal Mint Museum photographs both sides of the Italian
+  Somaliland 5 and 10 lire of 1925 (RMM 38204–38207, "Presented by Italian Government, 1.2.1926") and of The Gambia's
+  penny, threepence, sixpence, shilling, two shillings and four shillings of 1966 and eight shillings of 1970 (RMM
+  37202–37228); its terms allow personal use only, not distribution "except with our express written permission". The
+  Powerhouse Museum photographs both sides of a British Solomon Islands 10 shillings of 2 January 1926 (90/620), whose
+  image copyright it holds ("Please submit an Image Licensing Enquiry"); its Gambian £1 of 1965–1970 (2008/194/1-14)
+  has no image. Permission is asked of both in [OUTREACH.md](OUTREACH.md) (17, 18), and a photograph of the British
+  Museum's 20 gourdes of 1871 (19).
+  Rejected: Commons's "Italian somaliland-5-lire-1925" and "-10-lire-1925" files and their "(1)" copies (from uCoin);
+  the Internet Archive's "Coins of The Gambia" (no licence; some files are eBay photographs).
+  Searched without result that day: the Central Bank of Solomon Islands' site (current notes only), Openverse, the
+  Internet Archive, Italy's Catalogo generale dei beni culturali (its one Somalian coin is a 2 bese), Gallica (Haitian
+  coins of 1811 and 1881 only; results pages opened directly are blocked, its search box works), the Ashmolean, the
+  Hunterian, Princeton's catalogue and DPUL, Paris Musées, Trove and the National Library of Australia's catalogue
+  (only the Powerhouse note), the US National Archives' catalogue (State Department files, no single notes), and the
+  Bank of England Museum (no searchable catalogue). Not searched: the State Library of New South Wales and Queensland
+  Museum (checks that need a click), and the Western Australian Museum (site under maintenance). Manioc has a 1 gourde
+  note photographed from a schoolbook (PAP110770290i1), undated.
   Also without result that day: the Berlin Münzkabinett's catalogue (ikmk.smb.museum; Somalia, Somaliland, Gambia,
   Saint-Pierre, Miquelon, Salomonen, Solomon, Gourdes, Haiti), Dresden's Münzkabinett (SKD, the same words; its
   Haitian items are coins), the Kunsthistorisches Museum (khm.at/kunstwerke) and the Rijksmuseum (its Haitian coins
