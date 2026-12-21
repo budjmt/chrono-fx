@@ -2994,16 +2994,16 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-21'
 		}
 	},
-	'wiki-luccan-lira': {
-		id: 'wiki-luccan-lira',
-		name: 'Wikipedia — Luccan lira (of 1826–1847)',
-		url: 'https://en.wikipedia.org/wiki/Luccan_lira',
+	'itwiki-lira-lucchese': {
+		id: 'itwiki-lira-lucchese',
+		name: 'Wikipedia (Italiano) — Lira lucchese (the lira of 1826–1847)',
+		url: 'https://it.wikipedia.org/wiki/Lira_lucchese',
 		license: 'CC BY-SA 4.0',
 		ref: {
 			type: 'webpage',
-			title: 'Luccan lira',
+			title: 'Lira lucchese',
 			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Luccan_lira',
+			url: 'https://it.wikipedia.org/wiki/Lira_lucchese',
 			retrieved: '2026-12-21'
 		}
 	},

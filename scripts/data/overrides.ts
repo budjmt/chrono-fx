@@ -4340,6 +4340,33 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 5 lire of Napoleon as King of Italy, Milan, 1809'
 	},
+	'X-ITQ': {
+		file: 'Murat mezza lira 1813 768769.jpg',
+		shape: 'coin',
+		alt: 'Half lira of Joachim Murat, Naples, 1813'
+	},
+	'X-ITU': {
+		file: 'Lira di Lucca 1838.jpg',
+		shape: 'coin',
+		alt: 'Lira of Lucca, 1838'
+	},
+	'X-PLF': {
+		file: 'DAN-13-Danzig-100 Mark (1922).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.49 },
+		alt: '100 mark emergency note of the city of Danzig, 1922'
+	},
+	'X-IDJ': {
+		file: 'NI-123-Netherlands Indies-Japanese Occupation-1 Gulden (1942).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.49 },
+		alt: '1 gulden Japanese occupation note for the Netherlands Indies, 1942'
+	},
+	'X-XTR': {
+		file: 'Banknot-zakaukazie-rubel.jpg',
+		shape: 'note',
+		alt: '100,000 ruble note of the Transcaucasian Soviet Federative Socialist Republic'
+	},
 	'X-ITE': {
 		file: 'Moneta di Venezia del governo provvisorio (1848-1849) - Finalborgo.jpg',
 		shape: 'coin',

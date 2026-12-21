@@ -2874,7 +2874,7 @@ Nicaragua's córdoba for 1930–45, from its decrees in La Gaceta (as Justia tra
 
 Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real and the Indies' Japanese guilder are valued by
 one fixed rate: to silver or a currency with yearly values in curation.ts `FX_PEGS`, or to a coin valued by its silver
-(the Spanish dollar, the livre tournois, the Tuscan fiorino, the Central American peso) in ancient.ts. None has a
+(the Spanish dollar, the livre tournois, the Central American peso) in ancient.ts. None has a
 market series.
 
 | Code    | Currency                      | Years     | Value                                                                    | Tier |
@@ -2884,7 +2884,7 @@ market series.
 | `X-COR` | Colombian real                | 1820–1837 | 8 to the peso, the peso taken as the Spanish dollar; to 1826 only        | D    |
 | `X-PLF` | Danzig mark                   | 1914–1923 | the Papiermark at par                                                    | B    |
 | `X-ITQ` | Neapolitan lira (Murat's)     | 1812–1813 | the franc at par                                                         | B    |
-| `X-ITU` | Luccan lira                   | 1826–1847 | 2 to the Tuscan fiorino, the rate of 1847 taken throughout               | C    |
+| `X-ITU` | Luccan lira                   | 1826–1847 | 4.72 g at .666, 3.14 g fine (Wikipedia in Italian, “Lira lucchese”)      | B    |
 | `X-SOL` | Italian Somaliland lira       | 1925–1941 | the Italian lira at par                                                  | B    |
 | `X-CRR` | Costa Rican real              | 1842–1850 | 8 to the Central American peso                                           | C    |
 | `X-HNR` | Honduran real                 | 1832–1862 | none: debased to copper; links only                                      | –    |
@@ -2907,5 +2907,17 @@ articles' own, but for these:
 
 The Italian Somaliland rupia now leads to the Somaliland lira (8 lire to the rupia) instead of straight to the Italian
 lira. "Trinidadian dollar", which the last pass took for the Trinidad and Tobago dollar of 1935, is the dollar of
-before 1814. Still not in the catalogue: the Hejaz and Nejd riyal of 1925–1928, the Danzig mark's rate into the gulden,
-and the Republic of Lucca's lira before 1800.
+before 1814. Added on 2026-12-21 too:
+
+- **Hejaz and Nejd riyal (`X-SAN`, 1925–1927):** “the first Saudi riyal had the same specifications as the Hejaz riyal”
+  (Wikipedia, “Saudi riyal”), valued as its silver, tier C. The Hejaz riyal passed into it at par in 1925. Its link
+  to the riyal of 22 January 1928 (24.055 g at .830, SYB 1930) is one for one and only informational: no source gives
+  the rate.
+- **Luccan lira:** now valued by its own silver, 4.72 g at 666 thousandths (3.14 g fine), against the 3.15 g that half a
+  fiorino gives. The article says the coinage of 1826 largely took up the old republic's, but gives no weight for it,
+  so the republic's lira before 1800 stays out.
+- **Pictures** for Murat's lira (a half lira of 1813), the Luccan lira (1838), the Danzig mark (100 marks, 1922), the
+  Indies' Japanese guilder (1 gulden, 1942) and the Transcaucasian ruble (100,000 rubles, 1923–24).
+
+Not found: the rate at which the Danzig gulden replaced the mark (the gulden's article gives only its pound value,
+25 to £1), and pictures for the others.

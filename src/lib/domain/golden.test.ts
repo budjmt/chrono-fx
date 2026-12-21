@@ -6691,6 +6691,9 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(grams('X-SAH', 1920), 24.055 * 0.917, 1e-4); // the mejidie's weight, .917
 		near(grams('X-INQ', 1810), 166.477 * 0.06479891, 1e-4); // Chalmers, 166.477 grains
 		near(grams('X-CNK', 1900), 37.8, 1e-4);
+		near(grams('X-SAN', 1926), 24.055 * 0.917, 1e-4); // the Hejaz riyal's silver
+		near(grams('X-ITU', 1840), 4.72 * 0.666, 1e-4); // 4.72 g at 666 thousandths
+		expect(run(1, 'X-ITU', 1840, 'XAG', 1840, 'cti')).toMatchObject({ ok: true });
 		expect(run(1, 'X-CNK', 1900, 'XAG', 1900, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
@@ -6698,7 +6701,6 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(grams('X-COR', 1825), 24.443 / 8, 1e-4); // an eighth of the Spanish dollar
 		near(rate('X-PLF', 'X-DEP', 1920), 1, 1e-4);
 		near(rate('X-ITQ', 'X-FRR', 1812), 1, 1e-4);
-		near(rate('X-ITU', 'X-XTF', 1840), 2, 1e-4);
 		near(rate('X-SOL', 'ITL', 1930), 1, 1e-4);
 		near(rate('X-CRR', 'X-XCA', 1845), 8, 1e-4);
 		near(rate('X-TTS', 'X-XSD', 1805), 1, 1e-4);
@@ -6710,6 +6712,8 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 	it('links them to what came before and after', () => {
 		for (const [from, to] of [
 			['X-SOR', 'X-SOL'],
+			['X-SAH', 'X-SAN'],
+			['X-SAN', 'SAR'],
 			['X-COR', 'COP'],
 			['X-ITU', 'X-XTF'],
 			['X-CRR', 'X-CRP'],

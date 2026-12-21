@@ -3772,7 +3772,35 @@ export const OLDER: OlderCurrency[] = [
 		years: [1916, 1925],
 		economy: 'SA',
 		cite: wiki('Hejaz riyal', 'was the currency of the Kingdom of Hejaz between 1916 and 1925'),
-		units: { units: [u(20, 'qirsh')], quote: 'It was subdivided into 20 qirsh' }
+		units: { units: [u(20, 'qirsh')], quote: 'It was subdivided into 20 qirsh' },
+		successors: [
+			{
+				to: 'X-SAN',
+				date: '1925',
+				ratio: 1,
+				article: 'Hejaz riyal',
+				tier: 'B',
+				note: '“The Hejaz riyal was replaced by the Hejaz and Nejd riyal in 1925 at par.”'
+			}
+		]
+	},
+	{
+		// Ibn Saud's riyal, of the Hejaz riyal's silver, until the riyal of 1928 (SAR).
+		id: 'X-SAN',
+		name: 'Hejaz and Nejd riyal',
+		aliases: ['riyal', 'qirsh', 'ghirsh', 'Kingdom of Hejaz and Nejd', 'Hejaz', 'Nejd'],
+		issuers: ['SA'],
+		region: 'asia',
+		years: [1925, 1927],
+		economy: 'SA',
+		cite: wiki(
+			'Saudi riyal',
+			'Thus, because the first Saudi riyal had the same specifications as the Hejaz riyal and circulated alongside Ottoman coins, it came to be worth 22 Ottoman kuruş and was consequently subdivided into 22 ghirsh when coins denominated in qirsh were issued from 1925.'
+		),
+		units: {
+			units: [u(22, 'ghirsh')],
+			quote: 'it came to be worth 22 Ottoman kuruş and was consequently subdivided into 22 ghirsh'
+		}
 	},
 	{
 		id: 'X-XTR',

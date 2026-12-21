@@ -1467,6 +1467,18 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-SAN',
+		to: 'XAG',
+		ratio: OZ_G / (24.055 * 0.917),
+		years: [1925, 1927],
+		tier: 'C',
+		note: 'Derived from its silver, the Hejaz riyal’s (24.055 g at .917, 22.06 g fine).',
+		cite: wiki(
+			'Saudi riyal',
+			'because the first Saudi riyal had the same specifications as the Hejaz riyal'
+		)
+	},
+	{
 		id: 'X-XTR',
 		to: 'X-RUE',
 		ratio: 1,

@@ -12683,16 +12683,15 @@ const COSTA_RICAN_REAL: PegRow[] = [
 		)
 	}
 ];
-const LUCCAN_LIRA: PegRow[] = [
+/** The Luccan lira of 1826: 4.72 g at 666 thousandths (Wikipedia in Italian). */
+const LUCCAN_LIRA_STANDARDS: Standard[] = [
 	{
 		years: [1826, 1847],
-		units: 2,
-		tier: 'C',
-		note: 'Two Luccan lire to the fiorino, the rate of 1847 taken for its whole life; it “contained less silver than the Tuscan lira had”.',
-		cite: wiki(
-			'Luccan lira',
-			'the Luccan lira was replaced by the Tuscan fiorino at a rate of 1 fiorino = 1+2⁄3 Tuscan lire = 2 Luccan lire'
-		)
+		grams: 4.72 * 0.666,
+		tier: 'B',
+		how: 'The lira of 1826: 4.72 g at 666 thousandths, 3.14 g of fine silver (derived). Half a Tuscan fiorino, the rate of 1847, comes to almost the same, 3.15 g.',
+		cites: [doc('itwiki-lira-lucchese', 'Pesava 4,72 g con un titolo di 666/1000')],
+		source: 'itwiki-lira-lucchese'
 	}
 ];
 const TRINIDADIAN_DOLLAR: PegRow[] = [
@@ -14001,7 +14000,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		id: 'X-ITU',
 		hub: 'XAG',
 		reach: 0,
-		anchors: peggedAnchors(anchorsOf(TUSFIORINO_STANDARDS), LUCCAN_LIRA, 'wiki-luccan-lira')
+		anchors: anchorsOf(LUCCAN_LIRA_STANDARDS)
 	},
 	{
 		id: 'X-TTS',

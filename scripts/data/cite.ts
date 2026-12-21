@@ -2019,6 +2019,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.bancaditalia.it/servizi-cittadino/mostre-ed-eventi/mostra-moneta/esplora/stanza-a/cronologia/index.html',
 		html: true
 	},
+	'itwiki-lira-lucchese': {
+		citation: 'Wikipedia (Italiano), “Lira lucchese”',
+		url: 'https://it.wikipedia.org/wiki/Lira_lucchese',
+		text: 'https://it.wikipedia.org/w/index.php?title=Lira_lucchese&action=render',
+		html: true
+	},
 	'itwiki-lira-austriaca': {
 		citation: 'Wikipedia (Italiano), “Lira austriaca”',
 		url: 'https://it.wikipedia.org/wiki/Lira_austriaca',

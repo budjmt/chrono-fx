@@ -1313,11 +1313,11 @@ export const CONTEXT: Record<
 		context:
 			'Costa Rica’s real of 1842–1850 at eight to the Central American peso’s silver. Converted by weight of silver, and through silver into wheat and wages.'
 	},
-	'wiki-luccan-lira': {
+	'itwiki-lira-lucchese': {
 		group: 'fx',
-		tier: 'C',
+		tier: 'B',
 		context:
-			'The Luccan lira of 1826–1847 at two to the Tuscan fiorino, the rate of 1847, through the fiorino’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+			'The Luccan lira of 1826–1847: 4.72 g at 666 thousandths, 3.14 g of fine silver. Converted by weight of silver, and through silver into wheat and wages.'
 	},
 	'wiki-trinidadian-dollar': {
 		group: 'fx',

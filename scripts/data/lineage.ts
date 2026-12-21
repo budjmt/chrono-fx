@@ -3526,6 +3526,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'From 11 March 1942 “the only valid currency in the region were military banknotes and existing colonial guilder”; the occupiers “had begun replacing the pre-war currency at par”. The guilder went on in Dutch hands and came back in 1946.'
 	}),
+	link('X-SAN', 'SAR', '1928-01-22', 1, 'D', {
+		...WIKI('Saudi riyal', '2026-12-21'),
+		informational: true,
+		note: 'The riyal of 22 January 1928, 24.055 g at .830, “was introduced in place of the Turkish Mejidie currency” (Statesman’s Year-Book 1930); no source gives its rate to the riyal of 1925–27, which was finer. One for one, as the one riyal; by silver about 1.1 (derived).'
+	}),
 	link('X-RUE', 'X-XTR', '1918', 1, 'C', {
 		...WIKI('Transcaucasian ruble', '2026-12-20'),
 		informational: true,
