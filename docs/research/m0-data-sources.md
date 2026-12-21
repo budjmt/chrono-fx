@@ -2856,7 +2856,6 @@ Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Ba
 
 Saint Pierre and Miquelon's franc (1890–1959, Wikipedia), British Honduras's Jamaica currency (1784–1854, Chalmers 1893), the Japanese Oceanian pound (1942–45, without a value), sterling in the Leeward and Windward Islands from their acts of 1840–64 (Chalmers), and the Spanish dollar to 1826. Details in [R-136's report, §14](investigations/R-136-silver-pesos/REPORT.md#14-the-last-gaps-in-the-americas-and-oceania-2026-12-20).
 
-<<<<<<< ours
 ### The grivna of kuna (2026-12-20)
 
 - **Grivna of kuna (`X-RUK`, 1001–1199):** Kievan Rus' reckoned in kuny beside the grivna of silver. The kuna was first
@@ -2866,8 +2865,7 @@ Saint Pierre and Miquelon's franc (1890–1959, Wikipedia), British Honduras's J
   tier E. Fineness not given, taken as fine. Sub-units 20 nogaty, 25 kuny, 50 rezany. It ends when the flow of foreign
   coin dried up, which the article puts in the twelfth century; no link joins it to the grivna of silver, which ran
   beside it. The aliases "kuna", "nogata" and "rezan" move to it from the grivna of silver. No picture yet.
-=======
+
 ### Years without a rate in the Americas (2026-12-20, R-136)
 
 Nicaragua's córdoba for 1930–45, from its decrees in La Gaceta (as Justia transcribes them) and the League of Nations' Money and Banking 1942/44, Table IX; Uruguay's gold peso for 1862–70 and 1875–85 at 4.70 to the pound (Díaz 2018); Guatemala's peso for 1859–69, Salvador's for 1877–82 and Costa Rica's colón for 1896–99 from their silver (Young 1925). Details in [R-136's report, §15](investigations/R-136-silver-pesos/REPORT.md#15-years-without-a-rate-2026-12-20).
->>>>>>> theirs
