@@ -10,7 +10,8 @@
  *   written form), so the text stays "IS" when copied. Drawn from the public-domain
  *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg";
  * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
- *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad).
+ *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad);
+ * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
  * Run: `pnpm fonts:derived` (writes src/lib/assets/fonts/derived.woff2).
  */
@@ -28,6 +29,7 @@ export const DERIVED_FONT_PATH = resolve(root, 'src/lib/assets/fonts/derived.wof
 const PLEX =
 	require.resolve('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2');
 export const OLD_SHEQEL_FILE = 'Old Sheqel sign.svg';
+const HIEROGLYPHS = resolve(root, 'src/lib/assets/fonts/signs-hieroglyphs.woff2');
 
 type Cmd = {
 	type: string;
@@ -328,6 +330,59 @@ function cacaoLoad(): Path {
 	return path;
 }
 
+/** `path` scaled by `k` and moved by (dx, dy), as a new path. */
+function placed(path: Path, k: number, dx: number, dy: number): Path {
+	const out = new opentype.Path();
+	for (const c of path.commands as Cmd[]) {
+		const t = { ...c };
+		for (const [x, y] of [
+			['x', 'y'],
+			['x1', 'y1'],
+			['x2', 'y2']
+		] as const)
+			if (t[x] !== undefined) {
+				t[x] = t[x]! * k + dx;
+				t[y] = t[y]! * k + dy;
+			}
+		out.commands.push(t as never);
+	}
+	return out;
+}
+
+/**
+ * The deben's dbn as one group, the intestine (F 46) over water (N 35), as hieroglyphs stack in
+ * a square: Noto Sans Egyptian Hieroglyphs' two signs (the app's subset), scaled to the same
+ * width, water on the baseline. Unicode writes the stacking with VERTICAL JOINER (U+13430),
+ * which Noto's font does not lay out, so the app's font draws the group as a ligature.
+ */
+async function debenGroup(): Promise<{ path: Path; advance: number }> {
+	const src = await subsetFont(readFileSync(HIEROGLYPHS), '\u{13132}\u{13216}', {
+		targetFormat: 'truetype'
+	});
+	const eg = opentype.parse(src.buffer.slice(src.byteOffset, src.byteOffset + src.byteLength));
+	const [K, GAP, SIDE] = [1.05, 100, 40]; // about the digits' height
+	const path = new opentype.Path();
+	let top = 0;
+	for (const [ch, at] of [
+		['\u{13216}', 0],
+		['\u{13132}', null]
+	] as const) {
+		const g = eg.charToGlyph(ch);
+		const b = g.getBoundingBox();
+		const y = at ?? top + GAP;
+		for (const c of placed(g.path, K, SIDE - b.x1 * K, y - b.y1 * K).commands)
+			path.commands.push(c);
+		top = y + (b.y2 - b.y1) * K;
+	}
+	const widest = Math.max(
+		...['\u{13132}', '\u{13216}'].map((ch) => {
+			const b = eg.charToGlyph(ch).getBoundingBox();
+			return (b.x2 - b.x1) * K;
+		})
+	);
+	return { path, advance: Math.round(widest + 2 * SIDE) };
+}
+
 export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
 		targetFormat: 'truetype',
@@ -396,6 +451,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 		sheqel.commands.push(t);
 	}
 
+	const deben = await debenGroup();
 	const notdef = new opentype.Glyph({
 		name: '.notdef',
 		advanceWidth: 600,
@@ -434,7 +490,27 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 			advanceWidth: S.advanceWidth! + 2 * SIDE,
 			path: small
 		}),
-		new opentype.Glyph({ name: 'u1FAD8', unicode: 0x1fad8, advanceWidth: 600, path: cacaoLoad() })
+		new opentype.Glyph({ name: 'u1FAD8', unicode: 0x1fad8, advanceWidth: 600, path: cacaoLoad() }),
+		// The deben: its two signs and the joiner, which the ligature below replaces.
+		new opentype.Glyph({
+			name: 'u13132',
+			unicode: 0x13132,
+			advanceWidth: deben.advance,
+			path: new opentype.Path()
+		}),
+		new opentype.Glyph({
+			name: 'u13430',
+			unicode: 0x13430,
+			advanceWidth: 0,
+			path: new opentype.Path()
+		}),
+		new opentype.Glyph({
+			name: 'u13216',
+			unicode: 0x13216,
+			advanceWidth: 0,
+			path: new opentype.Path()
+		}),
+		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -447,8 +523,13 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	// "IS" → the old shekel sign.
 	font.substitution.add('liga', { sub: [3, 4], by: 5 });
 	font.substitution.add('ss01', { sub: 1, by: 6 });
+	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
+	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘', { targetFormat: 'woff2', keepFeatures: ['liga', 'ss01'] });
+	return subsetFont(otf, '$₵IS🫘\u{13132}\u{13430}\u{13216}', {
+		targetFormat: 'woff2',
+		keepFeatures: ['liga', 'ss01']
+	});
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

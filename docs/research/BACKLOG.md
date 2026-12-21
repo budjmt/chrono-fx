@@ -3503,7 +3503,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   (labelled 50 deben, 2504–2347 BCE), read on Sandra Steiß's photograph on museum-digital (smb.museum-digital.de/object/246,
   CC BY-NC-SA, cited, not hosted). Gardiner's Egyptian Grammar (1927), sign-list F 46, n. 1, cites this same weight for
   "dbn 'deben-weight', O.K.", and §266.4 gives the spelling with a ring determinative early and a stone block later
-  (𓊌, left out of the sign). The font is a new Noto Sans Egyptian Hieroglyphs subset (signs-hieroglyphs.woff2). Searched
+  (𓊌, left out of the sign). The font is a new Noto Sans Egyptian Hieroglyphs subset (signs-hieroglyphs.woff2).
+  The signs stand one over the other, so the text joins them with U+13430 (EGYPTIAN HIEROGLYPH VERTICAL JOINER);
+  Noto's font (v2.002, the latest) has no layout for the joiners, so the app's derived font stacks the pair as a
+  ligature (a drawn notation, like the old shekel's). Searched
   without result first: the Met's inscribed weights (35.9.5 has a circle and strokes; 15.3.233 writes gold, 𓋞, after its
   70), Turin's hieratic weights (S 9651, S 9659), the Walters' weight of Senusret I (titulary only), the Juridical Stela
   (photograph too small), and the Louvre's blocks of Thutmose III's Annals (Gary Todd's CC0 photographs; the Annals

@@ -11517,6 +11517,16 @@ export interface CuratedNotation extends Notation {
 	drawn?: string;
 	cite: Citation;
 }
+// R-057: the deben's dbn stacked, as Berlin ÄM 8032 writes it.
+const DEBEN_NOTATION: CuratedNotation = {
+	drawn:
+		'dbn as one group, the intestine over water, as the Old Kingdom weight Berlin ÄM 8032 writes it; the app stacks Noto Sans Egyptian Hieroglyphs’ two signs, which Unicode joins with U+13430 (the text is 𓄲, the joiner and 𓈖)',
+	cite: read(
+		'Ägyptisches Museum und Papyrussammlung, Berlin, ÄM 8032: a calcite weight labelled 50 deben, Old Kingdom (2504–2347 BCE); photograph by Sandra Steiß (CC BY-NC-SA), the second view, on museum-digital',
+		'https://smb.museum-digital.de/object/246',
+		'𓄲𓐰𓈖'
+	)
+};
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-122: before the amount in two of the three papers Novaković prints.
 	'X-MEP': {
@@ -13150,6 +13160,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Carga de Cacao'
 		)
 	},
+	// The joiner stacks dbn's two signs, which no font in use lays out, so the app draws the group.
+	'X-EGB': DEBEN_NOTATION,
+	'X-EGG': DEBEN_NOTATION,
 	ILR: {
 		drawn:
 			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',
@@ -13255,11 +13268,12 @@ const PTAS = {
  */
 // The deben as the Old Kingdom wrote it, for copper and gold alike (R-057).
 const DEBEN_SIGN = {
-	symbol: '𓄲𓈖',
+	// 𓄲 over 𓈖: Unicode's vertical joiner (U+13430) stacks them, as the weight does.
+	symbol: '𓄲𓐰𓈖',
 	cite: read(
 		'Ägyptisches Museum und Papyrussammlung, Berlin, ÄM 8032: a calcite weight labelled 50 deben, Old Kingdom (2504–2347 BCE); photograph by Sandra Steiß (CC BY-NC-SA), the second view, on museum-digital',
 		'https://smb.museum-digital.de/object/246',
-		'𓄲𓈖'
+		'𓄲𓐰𓈖'
 	),
 	also: read(
 		'Alan H. Gardiner, Egyptian Grammar (Oxford, 1927), sign-list F 46, p. 466, n. 1',

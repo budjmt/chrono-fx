@@ -169,7 +169,8 @@
 	src: url('../assets/fonts/signs-cuneiform.woff2') format('woff2');
 	unicode-range: U+12086;
 }
-/* The deben's 𓄲𓈖 (dbn, the intestine sign over water), from Noto Sans Egyptian Hieroglyphs. */
+/* The deben's 𓄲 and 𓈖 (dbn, the intestine sign over water), from Noto Sans Egyptian Hieroglyphs;
+   the app's own font stacks them where the currency is drawn (below). */
 @font-face {
 	font-family: 'Currency Signs';
 	font-style: normal;
@@ -217,7 +218,7 @@
  * Signs drawn to match IBM Plex Sans, made from its letters (scripts/data/derived-glyphs.ts).
  * The cedi's is used everywhere, over the Noto subset's slanted one (a later face wins where
  * ranges overlap). The others stand for ordinary characters ($ as the cifrão, "IS" as the old
- * shekel's sign, 🫘 as the Codex Mendoza's load of cacao), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
+ * shekel's sign, 🫘 as the Matrícula's load of cacao, 𓄲 + joiner + 𓈖 as the deben's stacked group), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
  */
 @font-face {
 	font-family: 'Currency Signs';
@@ -225,7 +226,8 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+20B5;
+	/* And the hieroglyphs' vertical joiner, blank, where the deben isn't drawn stacked. */
+	unicode-range: U+20B5, U+13430;
 }
 @font-face {
 	font-family: 'Drawn Signs';
@@ -233,5 +235,5 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+0024, U+0049, U+0053, U+1FAD8;
+	unicode-range: U+0024, U+0049, U+0053, U+1FAD8, U+13132, U+13216, U+13430;
 }
