@@ -13195,14 +13195,14 @@ export const CITED_SYMBOLS: Record<
 		cite: read(
 			'SB XIV 11965 (Inv. Sorb. 2393), an account for rearing five calves, Ghoran in the Arsinoite nome, about 232 BCE; photograph by the Institut de papyrologie, Sorbonne Université, on Nakala (CC BY 4.0), line 11',
 			'https://nakala.fr/10.34847/nkl.ff9f57xu#54c53ec947717bc5165bd9db9bf5f14d5d177a06',
-			'χρόνον 𐅂 κδ'
+			'ΧΡΟΝΟΝ 𐅂 ΚΔ'
 		),
 		also: read(
 			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
 			'https://www.unicode.org/charts/PDF/U10140.pdf',
 			'10142 𐅂 GREEK ACROPHONIC ATTIC ONE DRACHMA'
 		),
-		note: 'The papyrus writes the sign as ⊢ before the number: 24 drachmas.'
+		note: 'The papyrus writes the sign as ⊢ before the number: ΚΔ, 24 drachmas. The quote gives the letters as written, in capitals, without accents; the edition prints “(δραχμαὶ) κδ”.'
 	},
 	// R-057
 	'X-KRJ': {

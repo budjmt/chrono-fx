@@ -3412,9 +3412,9 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
 
   A twenty-third pass, 2026-12-21: the ancient signs. The user ruled that a papyrus photograph using a Unicode sign is enough.
   X-EGD `𐅂`, from SB XIV 11965 (Ghoran, about 232 BCE), read on the Sorbonne's photograph on Nakala: line 11 has the sign
-  ⊢ before κδ, as the edition's "(δραχμαὶ) κδ" says. That is U+10142, GREEK ACROPHONIC ATTIC ONE DRACHMA, not U+1017B (𐅻,
+  ⊢ before ΚΔ, which the edition prints in its lowercase convention as "(δραχμαὶ) κδ". That is U+10142, GREEK ACROPHONIC ATTIC ONE DRACHMA, not U+1017B (𐅻,
   drawn "<·" in the chart); the font subset now carries it. The Roman form differs: SB XXII 15454, an ostracon from Maximianon
-  (2nd century CE; photograph on Nakala), line 10, writes "(δραχμὰς) δ" with a large S-shaped stroke that
+  (2nd century CE; photograph on Nakala), line 10, writes a large S-shaped stroke and then Δ (the edition: "(δραχμὰς) δ"), a stroke that
   matches no Unicode character, so X-EGR stays without a sign. papyri.info has a bot check and Michigan's images a
   Cloudflare check; the texts are read from papyri/idp.data on GitHub, the images from Nakala and the Duke Papyrus Archive.
 
@@ -3439,6 +3439,12 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   with "دينار", e.g. CPR XXVI 37 (P.Vindob. A.P. 3346), line 3 "من سدس دينار", and P.Hamb.Arab. II 2 (Idfu), line 15. Their
   images are behind Hamburg's bot check, Michigan's Cloudflare check, or Vienna's viewer (viewer.onb.ac.at), whose IIIF
   address was not found. The Geniza tables have only untranscribed Arabic documents before 960.
+
+  A twenty-seventh pass, 2026-12-21: the user accepted `𐅂` for X-EGD and X-XAR, and asked that quotes keep the delta's case as
+  written. The papyrus quote for X-EGD was "χρόνον 𐅂 κδ", the edition's lowercase and accents; it is now "ΧΡΟΝΟΝ 𐅂 ΚΔ", as
+  written. X-XAR's "ΔΔΔ𐅂𐅂𐅂ΙΙ" was already as carved (Greek capital delta and iota). For X-EGR, the abbreviation δρ was looked
+  for among 500 papyri with Nakala photographs: only P.Rein. I 45 (Soknopaiou Nesos, 173 CE, line 3) has it, and its hand is
+  too cursive to read the letters with confidence, so X-EGR stays without a sign.
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
