@@ -13170,6 +13170,25 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-SBP': {
+		symbol: '£',
+		cite: read(
+			'Colonial Reports—Annual: British Solomon Islands Protectorate, report for 1938 (London: HMSO, 1939), p. 9, the import and export table',
+			'https://archive.org/details/colonial-reports-1938-1908/page/n17',
+			'Imports. £ 150,163'
+		),
+		note: 'The sign heads the column of amounts.'
+	},
+	'X-PMF': {
+		symbol: 'fr.',
+		cite: read(
+			'Exposition coloniale internationale de Paris, Guadeloupe, Guyane, Martinique, Saint-Pierre et Miquelon (Paris, 1931); the part on Saint-Pierre et Miquelon “par l’Administration locale”, the harbour tariffs',
+			'https://archive.org/details/ExpositionColoniale1831/page/n263',
+			'appliqué avec un maximum de 1 000 fr. quelle que soit la jauge'
+		),
+		note: 'After the amount; the same part also writes “francs” in full.'
+	},
+	// R-057
 	'X-EGM': {
 		symbol: 'دينار',
 		cite: read(
