@@ -4449,8 +4449,11 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   coins of 1811 and 1881 only; results pages opened directly are blocked, its search box works), the Ashmolean, the
   Hunterian, Princeton's catalogue and DPUL, Paris Musées, Trove and the National Library of Australia's catalogue
   (only the Powerhouse note), the US National Archives' catalogue (State Department files, no single notes), and the
-  Bank of England Museum (no searchable catalogue). Not searched: the State Library of New South Wales and Queensland
-  Museum (checks that need a click), and the Western Australian Museum (site under maintenance). Manioc has a 1 gourde
+  Bank of England Museum (no searchable catalogue). Then, after the user cleared their checks: the State Library of New
+  South Wales (`collection.sl.nsw.gov.au/search?search=…`, objects filter: its Solomon Islands, Gambian, Somalian and
+  Haitian items are stamps and papers) and Queensland Museum ("Solomon Islands", "paper money", "ten shillings",
+  Gambia, Somalia, Haiti, shillings; searched by the user, whose browser it checks again after a search or two). Not
+  searched: the Western Australian Museum (site under maintenance). Manioc has a 1 gourde
   note photographed from a schoolbook (PAP110770290i1), undated.
   Also without result that day: the Berlin Münzkabinett's catalogue (ikmk.smb.museum; Somalia, Somaliland, Gambia,
   Saint-Pierre, Miquelon, Salomonen, Solomon, Gourdes, Haiti), Dresden's Münzkabinett (SKD, the same words; its
