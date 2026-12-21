@@ -283,12 +283,18 @@ export class CurrencyNames {
 	readonly #names = new Map<string, Map<CurrencyId, Kind>>();
 	readonly #codes = new Map<string, CurrencyId>();
 	readonly #entry: (id: CurrencyId) => CurrencyId;
+	/** The common words of each currency's name ("gold" of "German gold mark"), not its places. */
+	readonly #words: (id: CurrencyId) => string[];
 	/** Each entry's years, its earlier codes' included. */
 	readonly #span = new Map<CurrencyId, [number, number]>();
 	#longest = 1;
 
 	constructor(index: CurrencyIndex) {
 		this.#entry = (id) => index.entry(id)?.id ?? id;
+		this.#words = (id) =>
+			wordsOf((index.get(id)?.name ?? '').replace(NAME_YEARS, ''))
+				.filter((w) => /^\p{Ll}/u.test(w.raw))
+				.map((w) => w.key);
 		const all = index.all;
 		const add = (name: string, id: CurrencyId, kind: Kind) => {
 			// "Trinidad & Tobago Dollar" is also written with "and".
@@ -429,6 +435,8 @@ export class CurrencyNames {
 		near: readonly CurrencyId[],
 		except: CurrencyId | undefined,
 		context: {
+			/** The name as read ("german mark"). */
+			name: string;
 			nearest: () => number | undefined;
 			which: string | undefined;
 			change: 'began' | 'ended' | undefined;
@@ -554,7 +562,21 @@ export class CurrencyNames {
 					: undefined) ??
 				byChange(undefined) ??
 				(near_ !== undefined ? (onlyFitting([near_], 0) ?? onlyFitting([near_], 2)) : undefined) ??
-				(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#about(e, y)))) : undefined)
+				(ys.length ? one(cands.filter(([e]) => ys.some((y) => this.#about(e, y)))) : undefined) ??
+				// A word of one's own name that the sentence also has: "the gold standard at the rate
+				// previously used by the German mark" is the German gold mark.
+				(() => {
+					const words = new Set(keyOf(sentence()).split(' '));
+					const named = new Set(context.name.split(' '));
+					return one(
+						cands.filter(
+							([e, c]) =>
+								c.kind !== 'title' &&
+								e !== page &&
+								this.#words(c.id).some((w) => w.length > 3 && !named.has(w) && words.has(w))
+						)
+					);
+				})()
 			);
 		};
 		// Its owner's, where the others only had it as an article's title and its years fit.
@@ -640,6 +662,7 @@ export class CurrencyNames {
 			const sentence = () => sentenceOf(text, words[i]!.start, words[end]!.end);
 			const before = text.slice(Math.max(0, words[i]!.start - 40), words[i]!.start);
 			const id = this.#settle(ids, sentence, near, except, {
+				name: key,
 				nearest: () => nearestYear(text, words[i]!.start),
 				// "The rate previously used by the German mark" says which no more than its years do.
 				which:

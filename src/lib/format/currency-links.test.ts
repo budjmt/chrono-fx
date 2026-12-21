@@ -153,6 +153,14 @@ describe('currencies named in text', () => {
 				'X-DER'
 			)
 		).toEqual([]);
+		// A word of its own name settles it: the German gold mark's parity of 4.20 to the dollar.
+		expect(
+			found(
+				'The Reichsmark was put on the gold standard at the rate previously used by the German mark.',
+				[],
+				'X-DER'
+			)
+		).toEqual(['German mark=X-DEG']);
 	});
 
 	it('settles the Italian lire, an ended currency, a present tense and a name used earlier', () => {
