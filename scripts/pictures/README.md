@@ -547,7 +547,14 @@ Honduras's 1 real of 1832 (CC BY-NC 4.0). The Society marks its Trinidad 9 shill
 1985.51.79 as forgeries; they weren't used. From Commons: grivna ingots for the grivna of kuna, the BnF's deniers parisis
 for the livre parisis, the National Numismatic Collection's 1 pound for the Japanese Oceanian pound and 1,000 mark for
 the Papiermark, New Guinea's penny of 1936, British Honduras's cent of 1889 and a Spanish dollar countermarked for the
-Hejaz. Commons's "Silver Rupee Madras Presidency.JPG" has no source or description, so the Arcot rupee has none yet.
+Hejaz. Commons's "Silver Rupee Madras Presidency.JPG" has no source or description; the Arcot rupee has a Madras half
+rupee from the Society instead (its 1940.160.1236 is a French rupee of Pondicherry). Then: the Society's Mexican dollars
+stamped GR for British Honduras; a bronze plate for printing huizi (National Museum of China); Morse's diagram of the
+Haikwan tael (1918), a unit of account; the Nejd countermark for the Hejaz and Nejd riyal; and, for currencies that used
+another country's money, an Australian penny (Solomon Islands), an Italian 20 centesimi (Italian Somaliland), a French
+note (Saint Pierre and Miquelon) and a Canadian 5 cents (British Columbia). Rejected: Commons's ½ qirsh of 1925 (from
+uCoin) and the same uploader's ¼ qirsh, a 27 francs of Saint Pierre (from cgb) and a 20 francs (from a collector's
+blog). The West Indian dollar of account has none: it was never a coin or note.
 
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's

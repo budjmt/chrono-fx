@@ -3258,6 +3258,30 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1942.92.2. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'British Honduras countermarked dollar, 1817 (ANS 1913.130.43)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1913/1913.130.43.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1913.130.43',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1913.130.43. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'British Honduras countermarked dollar, 1807 (ANS 1913.129.12)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1913/1913.129.12.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1913.129.12',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1913.129.12. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Madras half Arcot rupee (ANS 1920.999.380)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.999.380.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.999.380',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1920.999.380. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -9608,6 +9632,76 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Hejaz.jpg',
 			shape: 'coin',
 			alt: 'Spanish 8 reales of 1820 countermarked “al-Hijaz”'
+		}
+	],
+	'X-BZC': [
+		{
+			file: 'British Honduras countermarked dollar, 1817 (ANS 1913.130.43)',
+			shape: 'coin',
+			alt: 'Mexican dollar of 1817 stamped with a crowned GR for British Honduras'
+		},
+		{
+			file: 'British Honduras countermarked dollar, 1807 (ANS 1913.129.12)',
+			shape: 'coin',
+			alt: 'Mexican dollar of 1807 stamped with a crowned GR for British Honduras'
+		}
+	],
+	'X-INQ': [
+		{
+			file: 'Madras half Arcot rupee (ANS 1920.999.380)',
+			shape: 'coin',
+			alt: 'Half Arcot rupee of the East India Company, Madras, in the name of Alamgir II, 1759–1809'
+		}
+	],
+	'X-CNH': [
+		{
+			file: '20251026 Bronze Plate for Printing Huizi.jpg',
+			shape: 'object',
+			crop: { x: 0.1, y: 0.2, width: 0.8, height: 0.7 },
+			alt: 'Bronze plate for printing huizi (National Museum of China)'
+		}
+	],
+	'X-CNK': [
+		{
+			file: 'Diagram showing the average annual equivalent of the Haikwan tael of silver in English Gold currency and in Chinese copper cash 1870-1904.tif',
+			shape: 'object',
+			alt: 'The Haikwan tael in gold and in copper cash, 1870–1904: a diagram in Morse, The International Relations of the Chinese Empire (1918)'
+		}
+	],
+	'X-SAN': [
+		{
+			file: 'Nedj.jpg',
+			shape: 'coin',
+			alt: 'Spanish 8 reales of 1778 countermarked “Nejd”'
+		}
+	],
+	'X-SBP': [
+		{
+			file: 'Proof Coin - 1 Penny, Australia, 1945.jpg',
+			shape: 'coin',
+			crop: { x: 0, y: 0, width: 1, height: 0.8 },
+			alt: 'Australian penny, 1945: the Solomon Islands used Australian money from 1920'
+		}
+	],
+	'X-SOL': [
+		{
+			file: "20 Centesimi del Regno d'Italia - 1940.png",
+			shape: 'coin',
+			alt: 'Italian 20 centesimi, 1940: Italian Somaliland used Italy’s coins beside its own 5 and 10 lire'
+		}
+	],
+	'X-PMF': [
+		{
+			file: 'France 5 Francs-1922.jpg',
+			shape: 'note',
+			alt: 'French 5 francs note, 1922: Saint Pierre and Miquelon used the French franc'
+		}
+	],
+	'X-BCD': [
+		{
+			file: 'Monnaie - Canada, Victoria, 5 cents, Heaton, 1858 - btv1b11337504r (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Canadian 5 cents, 1858: British Columbia used Canada’s coins'
 		}
 	],
 	'X-ITM': [
