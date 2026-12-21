@@ -3446,11 +3446,6 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   for among 500 papyri with Nakala photographs: only P.Rein. I 45 (Soknopaiou Nesos, 173 CE, line 3) has it, and its hand is
   too cursive to read the letters with confidence, so X-EGR stays without a sign.
 
-  A twenty-eighth pass, 2026-12-21: X-SBP `£`, from the protectorate's annual report for 1938 (the Colonial Office series,
-  written for the protectorate's government), read on the image of its import table. X-PMF `fr.`, from the 1931 colonial
-  exhibition volume, whose part on Saint-Pierre et Miquelon is by the colony's own administration. The archive's full-text
-  search timed out on every query this pass; items were found through its metadata search instead.
-
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
@@ -4363,7 +4358,17 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   Newman Numismatic Portal's image records and NYPL (the user); the Fitzwilliam (certificate error) and Penn (403) could
   not be read. Their Haitian notes are of 1827, 1904 or later. Leads: the British Museum's unphotographed 20 gourdes of
   1871 (1984,0605.1302); the auction catalogues of Almanzar's (5 December 1977, the Arthur Phillips collection) and
-  Ponterio (sale 119, April 2002), not opened, whose pictures would be a dealer's. Now every currency has a coin or note.
+  Ponterio (sale 119, April 2002), not opened, whose pictures would be a dealer's. That covered the currencies then in the catalog.
+- **Found, 2026-12-21:** 21 currencies added since had no picture of their money (commits 86f7c3f0 and a3418424);
+  the sources are in `scripts/pictures/README.md`. Four have another country's money as a stand-in, as they used it:
+  `X-SBP` (an Australian penny), `X-SOL` (an Italian 20 centesimi), `X-PMF` (a French note) and `X-BCD` (a Canadian
+  5 cents). `X-XWA`, a dollar of account, has none. Searched without result that day for their own money (the
+  Italian Somaliland 5 and 10 lire of 1925, the Solomon Islands government notes of 1916–1932, the Saint Pierre
+  notes of the Banque des Îles and the 1 and 2 francs of 1948, and the British Columbia gold of 1862): Commons, the
+  American Numismatic Society, Europeana, the Smithsonian and Te Papa (shell and feather money only). The APIs of
+  Museums Victoria and Auckland Museum refused the requests (403).
+  Rejected: Commons's 27 francs of Saint Pierre (from cgb, a dealer), its 20 francs (from a collector's blog),
+  "SPM001.JPG" (no source), the Hejaz and Nejd qirsh of 1925 (from uCoin) and an unsourced Madras rupee.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
