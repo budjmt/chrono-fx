@@ -16,7 +16,13 @@ export interface TextPart {
 
 /** Names in common use that the catalog doesn't have as a currency's name or article title. */
 const NAMES: Record<CurrencyId, string[]> = {
-	USD: ['American dollar'],
+	USD: [
+		'American dollar',
+		'American silver dollar',
+		'US silver dollar',
+		'United States silver dollar'
+	],
+	MXP: ['Mexican silver dollar', 'Mexican silver peso'],
 	LUF: ['Luxembourgish franc'],
 	'X-ITM': ['Milanese scudo'],
 	'X-MMJ': ['Japanese rupee'],
@@ -60,7 +66,7 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-TWY': ['Taiwan yen'],
 	'X-XBS': ['Babylonian shekel'],
 	'X-XRS': ['Roman solidus', 'Byzantine solidus'],
-	'X-XSD': ['Spanish peso', 'Spanish-American dollar'],
+	'X-XSD': ['Spanish peso', 'Spanish-American dollar', 'Spanish silver dollar'],
 	'X-ICP': ['Indo-Chinese piastre'],
 	'X-OTL': ['Ottoman pound'],
 	'X-PAP': ['Palestinian pound', 'Palestine lira'],
@@ -90,6 +96,8 @@ const SHARED: Record<string, CurrencyId[]> = {
 	'Yugoslav dinar': ['X-YUA', 'X-YUF', 'YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'YUM'],
 	'Argentine peso': ['ARM', 'ARL', 'ARP', 'ARS'],
 	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
+	// Muscovy's ruble to 1703, the Empire's from Peter's reform of 1704.
+	'silver ruble': ['X-RUM', 'X-RUE'],
 	// Settled by the page's country: Guinea-Bissau's is the West African, Madagascar's its own.
 	'CFA franc': ['XOF', 'XAF', 'X-MGC', 'X-REF'],
 	// Beside the Italian lira of 1862 (its own name): Napoleon's, Venice's of 1848, Tuscany's of 1859.

@@ -164,6 +164,13 @@ describe('currencies named in text', () => {
 			found('In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira.')
 		).toEqual(['Tuscan lira=X-XFL', 'French francs=FRF', 'Italian lira=X-ITK']);
 		expect(found('paper bills and a few Lyon dollars')).toEqual(['Lyon dollars=X-NLL']);
+		// "Silver" inside a name.
+		expect(found('the late Qing dynasty, to refer to Mexican silver dollars')).toEqual([
+			'Mexican silver dollars=MXP'
+		]);
+		expect(found('in 1839 the relationship was fixed at 1 silver ruble = 3½ paper ones')).toEqual([
+			'silver ruble=X-RUE'
+		]);
 		// A word of its own name settles it: the German gold mark's parity of 4.20 to the dollar.
 		expect(
 			found(
