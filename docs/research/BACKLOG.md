@@ -3410,6 +3410,14 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Asea Munhwasa's facsimile (`aseamunhwasa_kwanbo_v_1_1910` to `_v_22_`; the archive dates them all 1910, but they run from
   1894). Vol. 8 has "千三百五十五兩" (1899, image 40).
 
+  A twenty-third pass, 2026-12-21: the ancient signs. The user ruled that a papyrus photograph using a Unicode sign is enough.
+  X-EGD `𐅂`, from SB XIV 11965 (Ghoran, about 232 BCE), read on the Sorbonne's photograph on Nakala: line 11 has the sign
+  ⊢ before κδ, as the edition's "(δραχμαὶ) κδ" says. That is U+10142, GREEK ACROPHONIC ATTIC ONE DRACHMA, not U+1017B (𐅻,
+  drawn "<·" in the chart); the font subset now carries it. The Roman form differs: SB XXII 15454, an ostracon from Maximianon
+  (2nd century CE; photograph on Nakala), line 10, writes "(δραχμὰς) δ" with a large S-shaped stroke that
+  matches no Unicode character, so X-EGR stays without a sign. papyri.info has a bot check and Michigan's images a
+  Cloudflare check; the texts are read from papyri/idp.data on GitHub, the images from Nakala and the Duke Papyrus Archive.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
