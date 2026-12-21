@@ -2434,7 +2434,7 @@ export const OLDER: OlderCurrency[] = [
 		),
 		successors: [
 			{
-				to: 'ITL',
+				to: 'X-SOL',
 				date: '1925-07-01',
 				ratio: 0.125,
 				article: 'Italian Somaliland lira',
@@ -3759,6 +3759,264 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki(
 			'Netherlands Indies gulden',
 			"which issued silver 'Netherlands Indies' guilder and fractional silver and copper coins until Indonesian independence in 1945"
+		)
+	},
+
+	// ── Currencies named in other currencies' articles (2026-12-20) ────────────
+	{
+		id: 'X-SAH',
+		name: 'Hejaz riyal',
+		aliases: ['riyal', 'qirsh', 'Kingdom of Hejaz', 'Hejaz', 'Mecca'],
+		issuers: ['SA'],
+		region: 'asia',
+		years: [1916, 1925],
+		economy: 'SA',
+		cite: wiki('Hejaz riyal', 'was the currency of the Kingdom of Hejaz between 1916 and 1925'),
+		units: { units: [u(20, 'qirsh')], quote: 'It was subdivided into 20 qirsh' }
+	},
+	{
+		id: 'X-XTR',
+		name: 'Transcaucasian ruble',
+		aliases: ['manat', 'maneti', 'Transcaucasia', 'Transcaucasian Federation', 'Tiflis'],
+		issuers: ['AM', 'AZ', 'GE'],
+		region: 'asia',
+		years: [1918, 1924],
+		economy: 'RU',
+		economyProxy: true,
+		cite: wiki(
+			'Transcaucasian ruble',
+			'was the currency of both Transcaucasian states, the Transcaucasian Democratic Federative Republic and the Transcaucasian Soviet Federal Socialist Republic'
+		)
+	},
+	{
+		id: 'X-COR',
+		name: 'Colombian real',
+		aliases: ['real', 'reales', 'Gran Colombia', 'New Granada', 'Colombia'],
+		issuers: ['CO'],
+		region: 'americas',
+		years: [1820, 1837],
+		economy: 'CO',
+		cite: wiki('Colombian real', 'The real was the currency of Colombia until 1837.'),
+		successors: [
+			{
+				to: 'COP',
+				date: '1837',
+				ratio: 8,
+				article: 'Colombian real',
+				tier: 'B',
+				note: '“In 1837, the peso, worth 8 reales, became the primary unit of currency.” The real went on as an eighth of a peso until 1847.'
+			}
+		]
+	},
+	{
+		id: 'X-PLF',
+		name: 'Danzig mark',
+		aliases: ['Danzig Papiermark', 'Danziger Mark', 'Free City of Danzig', 'Danzig', 'Gdańsk'],
+		issuers: [],
+		region: 'europe',
+		years: [1914, 1923],
+		economy: 'PL-DZ',
+		cite: wiki('Papiermark', 'The Papiermark was issued by Danzig from 1914 to 1923.')
+	},
+	{
+		id: 'X-ITQ',
+		name: 'Neapolitan lira',
+		aliases: ['lira', 'lire', 'centesimi', 'Joachim Murat', 'Kingdom of Naples', 'Naples'],
+		issuers: ['IT'],
+		region: 'europe',
+		years: [1812, 1813],
+		economy: 'IT',
+		cite: wiki(
+			'Neapolitan lira',
+			'The lira was the currency of the mainland part of the Kingdom of the Two Sicilies, known as the Kingdom of Naples, between 1812 and 1813.'
+		),
+		units: {
+			units: [u(100, 'centesimo', 'centesimi')],
+			quote: 'It was subdivided into 100 centesimi'
+		}
+	},
+	{
+		id: 'X-ITU',
+		name: 'Luccan lira',
+		aliases: ['lira', 'lire', 'Duchy of Lucca', 'Lucca'],
+		issuers: ['IT'],
+		region: 'europe',
+		// Its second life; until 1800 the Republic of Lucca's lira, which no source here values.
+		years: [1826, 1847],
+		economy: 'IT',
+		cite: wiki(
+			'Luccan lira',
+			'The Luccan lira reappeared in 1826 by order of Duke Charles Louis, replacing all circulating currencies.'
+		),
+		units: {
+			units: [u(20, 'soldo', 'soldi'), u(60, 'quattrino', 'quattrini'), u(240, 'denaro', 'denari')],
+			quote: 'It was subdivided into 20 soldi, each of 3 quattrini or 12 denari.'
+		},
+		successors: [
+			{
+				to: 'X-XTF',
+				date: '1847',
+				ratio: 2,
+				article: 'Luccan lira',
+				tier: 'B',
+				note: '“Lucca was absorbed by Tuscany in 1847 and the Luccan lira was replaced by the Tuscan fiorino at a rate of 1 fiorino = 1+2⁄3 Tuscan lire = 2 Luccan lire.”'
+			}
+		]
+	},
+	{
+		id: 'X-SOL',
+		name: 'Italian Somaliland lira',
+		aliases: ['Somali lira', 'lira somala', 'Italian Somaliland', 'Mogadishu'],
+		issuers: ['SO'],
+		region: 'africa',
+		// Its coins, “a special version of the Italian lira”, circulated until 1941.
+		years: [1925, 1941],
+		economy: 'SO',
+		cite: wiki(
+			'Italian Somaliland lira',
+			'was a special version of the Italian lira minted in Italian Somaliland between 1925 and 1926'
+		)
+	},
+	{
+		id: 'X-CRR',
+		name: 'Costa Rican real',
+		aliases: ['real', 'reales', 'escudo', 'Costa Rica'],
+		issuers: ['CR'],
+		region: 'americas',
+		// From Costa Rica's first coins of 1842; before them the Central American Republic's real.
+		years: [1842, 1850],
+		economy: 'CR',
+		cite: wiki(
+			'Costa Rican real',
+			'The real was the currency of Costa Rica until 1850 and continued to circulate until 1864.'
+		),
+		successors: [
+			{
+				to: 'X-CRP',
+				date: '1850',
+				ratio: 8,
+				article: 'Costa Rican real',
+				tier: 'B',
+				note: '“The real was replaced by the peso at a rate of 1 peso = 8 reales.”'
+			}
+		]
+	},
+	{
+		id: 'X-HNR',
+		name: 'Honduran real',
+		aliases: ['real', 'reales', 'Honduras'],
+		issuers: ['HN'],
+		region: 'americas',
+		// Its own coins from 1832, debased to copper by 1855; no source gives a value year by year.
+		years: [1832, 1862],
+		economy: 'HN',
+		cite: wiki('Honduran real', "Honduras's own real was introduced in 1832."),
+		successors: [
+			{
+				to: 'X-HNP',
+				date: '1862',
+				ratio: 8,
+				article: 'Honduran real',
+				tier: 'B',
+				note: '“The real was replaced by the peso at a rate of 8 reales = 1 peso.” The real continued as the peso’s eighth until 1871.'
+			}
+		]
+	},
+	{
+		id: 'X-IDJ',
+		name: 'Japanese occupation guilder (Netherlands Indies)',
+		aliases: [
+			'Japanese guilder',
+			'Japanese gulden',
+			'roepiah',
+			'oeang Djepang',
+			'banana money',
+			'Japanese invasion money',
+			'Dutch East Indies',
+			'Indonesia'
+		],
+		issuers: ['ID', 'TL'],
+		region: 'asia',
+		years: [1942, 1946],
+		economy: 'ID',
+		cite: wiki(
+			'Japanese government–issued currency in the Dutch East Indies',
+			'was the currency issued by the Japanese occupiers in the Dutch East Indies between 1942 and 1945'
+		),
+		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' },
+		successors: [
+			{
+				to: 'X-NIG',
+				date: '1946-03-06',
+				ratio: 100 / 3,
+				article: 'Japanese government–issued currency in the Dutch East Indies',
+				tier: 'B',
+				note: '“On 6 March 1946, Dutch-controlled areas replaced the Japanese-issue roepiah with the NICA-issued guilder, giving an official exchange rate of 3 NICA guilder to 100 Japanese roepiah.” The Republic replaced it on 30 October 1946 with its own money, 50 roepiah to 1 ORI.'
+			}
+		]
+	},
+	{
+		id: 'X-TTS',
+		name: 'Trinidadian dollar',
+		aliases: ['dollar', 'Spanish dollar', 'holey dollar', 'Trinidad'],
+		issuers: ['TT'],
+		region: 'americas',
+		// From its first coins, cut from pieces of eight between 1798 and 1801.
+		years: [1798, 1814],
+		economy: 'TT',
+		cite: wiki('Trinidadian dollar', 'The dollar was the currency of Trinidad until 1814.')
+	},
+	{
+		id: 'X-TTB',
+		name: 'Tobagonian dollar',
+		aliases: ['dollar', 'Spanish dollar', 'bit', 'Tobago'],
+		issuers: ['TT'],
+		region: 'americas',
+		// From its first countermarked coins of 1798.
+		years: [1798, 1814],
+		economy: 'TT',
+		cite: wiki('Tobagonian dollar', 'The dollar was the currency of Tobago until 1814.'),
+		units: {
+			units: [u(11, 'bit')],
+			quote: 'The dollar was subdivided into 11 bits, each of nine pence.'
+		}
+	},
+	{
+		id: 'X-INQ',
+		name: 'Arcot rupee',
+		aliases: ['rupee', 'Madras rupee', 'Madras', 'Fort St George', 'Arcot', 'Carnatic'],
+		issuers: ['IN'],
+		region: 'asia',
+		// From 1806, the first year a source gives its silver, to the Madras rupee of 1818.
+		years: [1806, 1818],
+		economy: 'IN',
+		cite: book('chalmers-1893', 337, 'and  the  Arcot  rupee  in  Madras.'),
+		units: {
+			units: [u(12, 'fanam')],
+			quote: 'The Company reckon twelre fimams to the Arcot rupee',
+			cite: doc('prinsep-1858-2', 'The Company reckon twelre fimams to the Arcot rupee')
+		}
+	},
+	{
+		id: 'X-CNK',
+		name: 'Haikwan tael',
+		aliases: [
+			'customs tael',
+			'Haikwan liang',
+			'Haiguan liang',
+			'海關兩',
+			'Imperial Maritime Customs',
+			'China'
+		],
+		issuers: ['CN'],
+		region: 'asia',
+		// The Maritime Customs' unit of account, from the service's founding in 1854 until the
+		// Republic abolished the liang in 1933.
+		years: [1854, 1933],
+		economy: 'CN',
+		cite: wiki(
+			'Liang (currency)',
+			'The Imperial Maritime Customs Service developed the Haikwan liang (海關兩), this new form of measurement was an abstract unit of silver liang that would become the nationwide standard unit of account in silver for any form of Customs tax.'
 		)
 	},
 

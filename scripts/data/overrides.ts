@@ -760,6 +760,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ITV': ['IT'],
 	'X-MTS': ['MT'],
 	'X-PLD': ['PL'],
+	'X-PLF': ['PL'],
 	'X-BEG': ['BE', 'NL', 'FR'], // Flanders: Belgium, Zeeland Flanders, French Flanders
 	'X-ESB': ['ES'], // Catalonia
 	'X-ESV': ['ES'], // the Kingdom of Valencia
@@ -888,6 +889,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-ITV': ['Lombardy', 'Venetia'],
 	'X-MTS': ['Malta'],
 	'X-PLD': ['Danzig'],
+	'X-PLF': ['Danzig'],
 	'X-BEG': ['Flanders'],
 	'X-ESB': ['Catalonia'],
 	'X-ESV': ['Valencia'],

@@ -3520,6 +3520,37 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“Until World War II, the New Hebrides used the French franc and the British and Australian pounds”; the Free French notes of 1941 were New Caledonian franc notes, overprinted. One for one is inferred: both francs were kept at about 43.80 to the US dollar in 1941 (Bank for International Settlements, annual reports for 1941 and 1944). They parted later: 176.625 to the pound was kept in the Pacific until February 1944.'
 	}),
+	// Currencies named in other currencies' articles (2026-12-20).
+	link('X-NIG', 'X-IDJ', '1942-03-11', 1, 'B', {
+		...WIKI('Japanese government–issued currency in the Dutch East Indies', '2026-12-20'),
+		informational: true,
+		note: 'From 11 March 1942 “the only valid currency in the region were military banknotes and existing colonial guilder”; the occupiers “had begun replacing the pre-war currency at par”. The guilder went on in Dutch hands and came back in 1946.'
+	}),
+	link('X-RUE', 'X-XTR', '1918', 1, 'C', {
+		...WIKI('Transcaucasian ruble', '2026-12-20'),
+		informational: true,
+		note: 'The Transcaucasian Commissariat’s notes of 1918 were “equivalent to the Russian ruble”.'
+	}),
+	link('X-XCA', 'X-CRR', '1842', 1 / 8, 'C', {
+		...WIKI('Costa Rican real', '2026-12-20'),
+		informational: true,
+		note: 'Costa Rica used the Central American Republic’s real from 1824; its own coins began in 1842. One real for one, 8 to the peso (derived).'
+	}),
+	link('X-XCA', 'X-HNR', '1832', 1 / 8, 'C', {
+		...WIKI('Honduran real', '2026-12-20'),
+		informational: true,
+		note: 'Honduras used the Central American Republic’s real until “Honduras’s own real was introduced in 1832”. One real for one, 8 to the peso (derived); the Honduran real was soon debased.'
+	}),
+	link('X-ITN', 'X-ITQ', '1812', 1, 'D', {
+		...WIKI('Neapolitan lira', '2026-12-20'),
+		informational: true,
+		note: 'Murat’s lira “replaced the piastra, which circulated again following the restoration of Bourbon rule”. No source here gives the rate; the ratio is nominal.'
+	}),
+	link('X-XLP', 'X-XLT', '1667', 0.8, 'C', {
+		...WIKI('Livre parisis', '2026-12-20'),
+		informational: true,
+		note: 'The livre parisis, worth 1¼ livres tournois, “was finally abolished as a unit of account by Louis XIV in 1667”.'
+	}),
 	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
 	link('X-INM', 'X-NIG', '1817-01-14', 1, 'B', {
 		...OFFICIAL(

@@ -1728,6 +1728,29 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maravedí'
 	},
 	{
+		id: 'X-XLP',
+		name: 'Livre parisis',
+		aliases: [
+			'Paris pound',
+			'Parisian livre',
+			'sol parisis',
+			'denier parisis',
+			'Paris',
+			'Capetian',
+			'France'
+		],
+		minorUnits: 2,
+		issuers: ['FR'],
+		region: 'europe',
+		// The Capetians' money, overtaken by the livre tournois after 1203 and kept for accounts around
+		// Paris until Louis XIV abolished it in 1667. From 1203, the first year a source here rates it.
+		validFrom: 1203,
+		validTo: 1667,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Livre parisis'
+	},
+	{
 		id: 'X-RUK',
 		name: 'Grivna of kuna',
 		aliases: [
@@ -12638,6 +12661,77 @@ function peggedAnchors(base: AncientAnchor[], rows: PegRow[], source: string): A
 	return out;
 }
 
+/** Currencies named in other currencies' articles (2026-12-21), valued through the coin they were rated in. */
+const COLOMBIAN_REAL: PegRow[] = [
+	{
+		years: [1820, 1826],
+		units: 8,
+		tier: 'D',
+		note: 'Eight reales to the peso, the peso taken as the Spanish dollar it followed; to 1826, the last year the dollar is valued here.',
+		cite: wiki('Colombian real', 'However, 8 reales = 1 peso and 16 reales = 1 escudo.')
+	}
+];
+const COSTA_RICAN_REAL: PegRow[] = [
+	{
+		years: [1842, 1850],
+		units: 8,
+		tier: 'C',
+		note: 'Taken as the Central American real it followed, eight to the peso, the rate at which Costa Rica’s peso replaced it.',
+		cite: wiki(
+			'Costa Rican real',
+			'The real was replaced by the peso at a rate of 1 peso = 8 reales.'
+		)
+	}
+];
+const LUCCAN_LIRA: PegRow[] = [
+	{
+		years: [1826, 1847],
+		units: 2,
+		tier: 'C',
+		note: 'Two Luccan lire to the fiorino, the rate of 1847 taken for its whole life; it “contained less silver than the Tuscan lira had”.',
+		cite: wiki(
+			'Luccan lira',
+			'the Luccan lira was replaced by the Tuscan fiorino at a rate of 1 fiorino = 1+2⁄3 Tuscan lire = 2 Luccan lire'
+		)
+	}
+];
+const TRINIDADIAN_DOLLAR: PegRow[] = [
+	{
+		years: [1798, 1814],
+		units: 1,
+		tier: 'C',
+		note: 'Spanish dollars, cut and countermarked.',
+		cite: wiki(
+			'Trinidadian dollar',
+			'The currency comprised various cut Spanish dollars and other Spanish colonial coins.'
+		)
+	}
+];
+const TOBAGONIAN_DOLLAR: PegRow[] = [
+	{
+		years: [1798, 1814],
+		units: 1,
+		tier: 'C',
+		note: 'Spanish dollars, cut and countermarked.',
+		cite: wiki(
+			'Tobagonian dollar',
+			'The currency comprised various cut Spanish dollars and countermarked French colonial coins.'
+		)
+	}
+];
+const LIVRE_PARISIS: PegRow[] = [
+	{
+		years: [1203, 1667],
+		units: 0.8,
+		tier: 'C',
+		note: 'Four livres parisis to five tournois: the Parisian coins were “notionally worth 125%” of those of Tours. A notional rate.',
+		cite: wiki(
+			'Livre parisis',
+			'Although the Parisian coins were notionally worth 125% of their Tournais counterparts'
+		)
+	}
+];
+
 /** The livre of New France in livres tournois, to the conquest (R-129). */
 export const NEW_FRANCE: PegRow[] = [
 	{
@@ -13887,6 +13981,54 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-CRP', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_SILVER_PESO) },
 	{ id: 'X-NIP', hub: 'XAG', reach: 0, anchors: anchorsOf(NICARAGUA_SILVER_PESO) },
 	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },
+	{
+		id: 'X-COR',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(SPDOLLAR_STANDARDS), COLOMBIAN_REAL, 'wiki-colombian-real')
+	},
+	{
+		id: 'X-CRR',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(
+			anchorsOf(CENTRAL_AMERICA_PESO),
+			COSTA_RICAN_REAL,
+			'wiki-costa-rican-real'
+		)
+	},
+	{
+		id: 'X-ITU',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(TUSFIORINO_STANDARDS), LUCCAN_LIRA, 'wiki-luccan-lira')
+	},
+	{
+		id: 'X-TTS',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(
+			anchorsOf(SPDOLLAR_STANDARDS),
+			TRINIDADIAN_DOLLAR,
+			'wiki-trinidadian-dollar'
+		)
+	},
+	{
+		id: 'X-TTB',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(
+			anchorsOf(SPDOLLAR_STANDARDS),
+			TOBAGONIAN_DOLLAR,
+			'wiki-tobagonian-dollar'
+		)
+	},
+	{
+		id: 'X-XLP',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(livreAnchors(), LIVRE_PARISIS, 'wiki-livre-parisis')
+	},
 	{
 		id: 'X-HTL',
 		hub: 'XAG',

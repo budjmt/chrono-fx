@@ -1301,6 +1301,42 @@ export const CONTEXT: Record<
 		context:
 			'The grivna of kuna: 25 kuny of 2 g of silver in the tenth and eleventh centuries, 50 g; in the twelfth, 50 kuny of half the weight, taken as the same 50 g (rough). Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-colombian-real': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Colombian real of 1820–1837 at eight to the peso, the peso taken as the Spanish dollar’s silver (rough), to 1826. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-costa-rican-real': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Costa Rica’s real of 1842–1850 at eight to the Central American peso’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-luccan-lira': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Luccan lira of 1826–1847 at two to the Tuscan fiorino, the rate of 1847, through the fiorino’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-trinidadian-dollar': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Trinidad’s dollar of 1798–1814: Spanish dollars, cut and countermarked, valued by the dollar’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-tobagonian-dollar': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Tobago’s dollar of 1798–1814: Spanish dollars, cut and countermarked, valued by the dollar’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-livre-parisis': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The livre parisis at 1¼ livres tournois, a notional rate, through the livre tournois’s silver. Converted by weight of silver, and through silver into wheat and wages.'
+	},
 	'wiki-tuscan-fiorino': {
 		group: 'fx',
 		tier: 'C',

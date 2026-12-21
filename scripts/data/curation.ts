@@ -1449,7 +1449,89 @@ const UVC_PEGS: Peg[] = UVC_SUCRES.map(([year, sucres]) => ({
 	)
 }));
 
+/** Grams in a troy ounce and in a grain. */
+const OZ_G = 31.1034768;
+const GRAIN_G = 0.06479891;
 export const FX_PEGS: Peg[] = [
+	// Currencies named in other currencies' articles (2026-12-20).
+	{
+		id: 'X-SAH',
+		to: 'XAG',
+		ratio: OZ_G / (24.055 * 0.917),
+		years: [1916, 1925],
+		tier: 'C',
+		note: 'Derived from its silver: the weight of the Ottoman 20 kuruş, at .917 fine. The Saudi riyal of 1928, which replaced the mejidie, weighed 24.055 g (Statesman’s Year-Book 1930); 22.06 g fine (derived).',
+		cite: wiki(
+			'Hejaz riyal',
+			'The riyal was a silver coin the same weight as the Ottoman 20 kuruş coin but was minted in .917 fineness rather than .830 fineness.'
+		)
+	},
+	{
+		id: 'X-XTR',
+		to: 'X-RUE',
+		ratio: 1,
+		years: [1918, 1918],
+		tier: 'C',
+		note: 'At par with the Russian ruble, as the first notes of 1918 were. A par, not a market rate; the Armenian, Azerbaijani and Georgian rubles replaced it at par from 1919.',
+		cite: wiki('Transcaucasian ruble', 'This ruble was equivalent to the Russian ruble.')
+	},
+	{
+		id: 'X-PLF',
+		to: 'X-DEP',
+		ratio: 1,
+		years: [1914, 1923],
+		tier: 'B',
+		note: 'Danzig’s notes were Papiermark, at par with Germany’s until the gulden replaced them in October 1923.',
+		cite: wiki(
+			'Papiermark',
+			'The Papiermark was also used in the Free City of Danzig until it was replaced by the Danzig Gulden in late 1923.'
+		)
+	},
+	{
+		id: 'X-ITQ',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1812, 1813],
+		tier: 'B',
+		note: 'Equal to the French franc and the Italian lira.',
+		cite: wiki('Neapolitan lira', 'was equal to the Italian lira and French franc')
+	},
+	{
+		id: 'X-SOL',
+		to: 'ITL',
+		ratio: 1,
+		years: [1926, 1941],
+		tier: 'B',
+		note: 'A version of the Italian lira, its coins circulating beside Italy’s.',
+		cite: wiki(
+			'Italian Somaliland lira',
+			'Only coins of £5 and £10 were issued, which circulated alongside Italian coins and banknotes.'
+		)
+	},
+	{
+		id: 'X-INQ',
+		to: 'XAG',
+		ratio: OZ_G / (166.477 * GRAIN_G),
+		years: [1806, 1818],
+		tier: 'B',
+		note: 'Derived from its silver: the Madras Arcot rupee of the Fort St George mint held 166.477 grains of fine silver (10.79 g) until the Madras rupee of 1818.',
+		cite: book('chalmers-1893', 337, [
+			'Prior  to  1818  the  Madras  Arcot  rupee,  of  the  Fort  St.  George  Mint',
+			'contained  166.477  grains  of  fine  silver'
+		])
+	},
+	{
+		id: 'X-CNK',
+		to: 'XAG',
+		ratio: OZ_G / 37.8,
+		years: [1854, 1933],
+		tier: 'C',
+		note: 'Derived from its weight, 37.8 g of silver, taken as fine.',
+		cite: wiki(
+			'Liang (currency)',
+			"the Haiguan (海關; hǎiguān; 'customs') liang 37.8 grams (1.22 ozt)"
+		)
+	},
 	// R-122: the Montenegrin perper. No rate for 1915, when its paper began to fall, or for 1918.
 	{
 		id: 'X-MEP',

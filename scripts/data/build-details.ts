@@ -95,6 +95,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	// article's, which pickSection would read as another period.
 	'X-LRK': 'Royal Kip (1953)',
 	'X-DOR': 'First peso, 1844–1905', // R-136
+	'X-PLF': 'Danzig', // the Danzig mark, in the Papiermark's article
 	'X-DOT': 'First peso, 1844–1905',
 	'X-DOS': 'First peso, 1844–1905',
 	'X-LAL': 'Pathet Lao Kip (1976)',

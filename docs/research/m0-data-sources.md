@@ -2869,3 +2869,43 @@ Saint Pierre and Miquelon's franc (1890–1959, Wikipedia), British Honduras's J
 ### Years without a rate in the Americas (2026-12-20, R-136)
 
 Nicaragua's córdoba for 1930–45, from its decrees in La Gaceta (as Justia transcribes them) and the League of Nations' Money and Banking 1942/44, Table IX; Uruguay's gold peso for 1862–70 and 1875–85 at 4.70 to the pound (Díaz 2018); Guatemala's peso for 1859–69, Salvador's for 1877–82 and Costa Rica's colón for 1896–99 from their silver (Young 1925). Details in [R-136's report, §15](investigations/R-136-silver-pesos/REPORT.md#15-years-without-a-rate-2026-12-20).
+
+### Currencies named in other currencies' articles (2026-12-21)
+
+Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real and the Indies' Japanese guilder are valued by
+one fixed rate: to silver or a currency with yearly values in curation.ts `FX_PEGS`, or to a coin valued by its silver
+(the Spanish dollar, the livre tournois, the Tuscan fiorino, the Central American peso) in ancient.ts. None has a
+market series.
+
+| Code    | Currency                      | Years     | Value                                                                    | Tier |
+| ------- | ----------------------------- | --------- | ------------------------------------------------------------------------ | ---- |
+| `X-SAH` | Hejaz riyal                   | 1916–1925 | 24.055 g at .917 (the mejidie's weight, SYB 1930), 22.06 g fine, derived | C    |
+| `X-XTR` | Transcaucasian ruble          | 1918–1924 | the Russian ruble at par, 1918 only                                      | C    |
+| `X-COR` | Colombian real                | 1820–1837 | 8 to the peso, the peso taken as the Spanish dollar; to 1826 only        | D    |
+| `X-PLF` | Danzig mark                   | 1914–1923 | the Papiermark at par                                                    | B    |
+| `X-ITQ` | Neapolitan lira (Murat's)     | 1812–1813 | the franc at par                                                         | B    |
+| `X-ITU` | Luccan lira                   | 1826–1847 | 2 to the Tuscan fiorino, the rate of 1847 taken throughout               | C    |
+| `X-SOL` | Italian Somaliland lira       | 1925–1941 | the Italian lira at par                                                  | B    |
+| `X-CRR` | Costa Rican real              | 1842–1850 | 8 to the Central American peso                                           | C    |
+| `X-HNR` | Honduran real                 | 1832–1862 | none: debased to copper; links only                                      | –    |
+| `X-IDJ` | Japanese guilder (the Indies) | 1942–1946 | none: links only; 100 to 3 NICA guilders in 1946                         | –    |
+| `X-TTS` | Trinidadian dollar            | 1798–1814 | the Spanish dollar                                                       | C    |
+| `X-TTB` | Tobagonian dollar             | 1798–1814 | the Spanish dollar                                                       | C    |
+| `X-INQ` | Arcot rupee (Madras)          | 1806–1818 | 166.477 grains fine (Chalmers 1893, p. 337)                              | B    |
+| `X-CNK` | Haikwan tael                  | 1854–1933 | 37.8 g of silver, taken as fine                                          | C    |
+| `X-XLP` | Livre parisis                 | 1203–1667 | 1¼ livres tournois, a notional rate                                      | C    |
+
+The sources are each currency's Wikipedia article (Papiermark for Danzig's; "Liang (currency)" for the Haikwan tael;
+"Japanese government–issued currency in the Dutch East Indies"), with Chalmers for the Arcot rupee. Years are the
+articles' own, but for these:
+
+- **Arcot rupee:** it is older; 1806 is the first year a source here gives its silver.
+- **Luccan lira:** its first life, until 1800, is left out; no source here values it.
+- **Livre parisis:** the Capetians' money before 1203; it begins here when the livre tournois does.
+- **Trinidadian and Tobagonian dollars:** from the first local coins, 1798.
+- **Haikwan tael:** from the Maritime Customs' founding in 1854 (its article) until the liang was abolished in 1933.
+
+The Italian Somaliland rupia now leads to the Somaliland lira (8 lire to the rupia) instead of straight to the Italian
+lira. "Trinidadian dollar", which the last pass took for the Trinidad and Tobago dollar of 1935, is the dollar of
+before 1814. Still not in the catalogue: the Hejaz and Nejd riyal of 1925–1928, the Danzig mark's rate into the gulden,
+and the Republic of Lucca's lira before 1800.

@@ -204,6 +204,16 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			'each Taro being subdivided into 20'
 		])
 	},
+	'X-XLP': {
+		units: [
+			unit(20, 'sol parisis', 'sols parisis'),
+			unit(240, 'denier parisis', 'deniers parisis')
+		],
+		cite: wiki(
+			'Livre parisis',
+			'the Paris livre was divided into 20 Paris sols (sols parisis) based on the Roman solidus or 240 Paris deniers (deniers parisis) based on the Roman denarius, 12 deniers to each sol'
+		)
+	},
 	'X-RUK': {
 		units: [unit(20, 'nogata', 'nogaty'), unit(25, 'kuna', 'kuny'), unit(50, 'rezana', 'rezany')],
 		cite: wiki(

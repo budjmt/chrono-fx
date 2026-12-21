@@ -2968,6 +2968,84 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-20'
 		}
 	},
+	'wiki-colombian-real': {
+		id: 'wiki-colombian-real',
+		name: 'Wikipedia — Colombian real (the real of 1820–1837)',
+		url: 'https://en.wikipedia.org/wiki/Colombian_real',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Colombian real',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Colombian_real',
+			retrieved: '2026-12-21'
+		}
+	},
+	'wiki-costa-rican-real': {
+		id: 'wiki-costa-rican-real',
+		name: 'Wikipedia — Costa Rican real (to 1850)',
+		url: 'https://en.wikipedia.org/wiki/Costa_Rican_real',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Costa Rican real',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Costa_Rican_real',
+			retrieved: '2026-12-21'
+		}
+	},
+	'wiki-luccan-lira': {
+		id: 'wiki-luccan-lira',
+		name: 'Wikipedia — Luccan lira (of 1826–1847)',
+		url: 'https://en.wikipedia.org/wiki/Luccan_lira',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Luccan lira',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Luccan_lira',
+			retrieved: '2026-12-21'
+		}
+	},
+	'wiki-trinidadian-dollar': {
+		id: 'wiki-trinidadian-dollar',
+		name: 'Wikipedia — Trinidadian dollar (to 1814)',
+		url: 'https://en.wikipedia.org/wiki/Trinidadian_dollar',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Trinidadian dollar',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Trinidadian_dollar',
+			retrieved: '2026-12-21'
+		}
+	},
+	'wiki-tobagonian-dollar': {
+		id: 'wiki-tobagonian-dollar',
+		name: 'Wikipedia — Tobagonian dollar (to 1814)',
+		url: 'https://en.wikipedia.org/wiki/Tobagonian_dollar',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Tobagonian dollar',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Tobagonian_dollar',
+			retrieved: '2026-12-21'
+		}
+	},
+	'wiki-livre-parisis': {
+		id: 'wiki-livre-parisis',
+		name: 'Wikipedia — Livre parisis (the Paris pound)',
+		url: 'https://en.wikipedia.org/wiki/Livre_parisis',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Livre parisis',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Livre_parisis',
+			retrieved: '2026-12-21'
+		}
+	},
 	'wiki-tuscan-fiorino': {
 		id: 'wiki-tuscan-fiorino',
 		name: 'Wikipedia — Tuscan fiorino (the lira of 1859)',

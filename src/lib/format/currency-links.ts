@@ -22,7 +22,6 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-MMJ': ['Japanese rupee'],
 	'X-NLL': ['Lyon dollar'],
 	'X-PHJ': ['Japanese peso'],
-	'X-TTD': ['Trinidadian dollar'],
 	'X-XOP': ['Japanese pound', 'Oceanian pound'],
 	CNY: ['renminbi'],
 	DEM: ['Deutsche Mark', 'Deutschmark', 'D-Mark'],

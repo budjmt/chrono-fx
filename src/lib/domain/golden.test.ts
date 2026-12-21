@@ -6681,3 +6681,46 @@ describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19
 		for (let y = 1948; y <= 1952; y++) expect(at('BG', y)).toBeNull();
 	});
 });
+
+describe('golden: currencies named in other currencies’ articles (2026-12-21)', () => {
+	const OZ = 31.1034768;
+	const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+	const rate = (id: string, to: string, y: number) => amount(run(1, to, y, id, y, 'cti'));
+
+	it('values the silver ones by their silver', () => {
+		near(grams('X-SAH', 1920), 24.055 * 0.917, 1e-4); // the mejidie's weight, .917
+		near(grams('X-INQ', 1810), 166.477 * 0.06479891, 1e-4); // Chalmers, 166.477 grains
+		near(grams('X-CNK', 1900), 37.8, 1e-4);
+		expect(run(1, 'X-CNK', 1900, 'XAG', 1900, 'cti')).toMatchObject({ tier: 'C' });
+	});
+
+	it('puts the others at their fixed rates', () => {
+		near(grams('X-COR', 1825), 24.443 / 8, 1e-4); // an eighth of the Spanish dollar
+		near(rate('X-PLF', 'X-DEP', 1920), 1, 1e-4);
+		near(rate('X-ITQ', 'X-FRR', 1812), 1, 1e-4);
+		near(rate('X-ITU', 'X-XTF', 1840), 2, 1e-4);
+		near(rate('X-SOL', 'ITL', 1930), 1, 1e-4);
+		near(rate('X-CRR', 'X-XCA', 1845), 8, 1e-4);
+		near(rate('X-TTS', 'X-XSD', 1805), 1, 1e-4);
+		near(rate('X-TTB', 'X-XSD', 1805), 1, 1e-4);
+		near(rate('X-XTR', 'X-RUE', 1918), 1, 1e-4);
+		near(rate('X-XLP', 'X-XLT', 1400), 0.8, 1e-4);
+	});
+
+	it('links them to what came before and after', () => {
+		for (const [from, to] of [
+			['X-SOR', 'X-SOL'],
+			['X-COR', 'COP'],
+			['X-ITU', 'X-XTF'],
+			['X-CRR', 'X-CRP'],
+			['X-HNR', 'X-HNP'],
+			['X-IDJ', 'X-NIG'],
+			['X-NIG', 'X-IDJ'],
+			['X-XLP', 'X-XLT']
+		])
+			expect(
+				history.lineage.some((l) => l.from === from && l.to === to),
+				`${from} → ${to}`
+			).toBe(true);
+	});
+});
