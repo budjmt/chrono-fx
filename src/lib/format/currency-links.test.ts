@@ -164,6 +164,15 @@ describe('currencies named in text', () => {
 			found('In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira.')
 		).toEqual(['Tuscan lira=X-XFL', 'French francs=FRF', 'Italian lira=X-ITK']);
 		expect(found('paper bills and a few Lyon dollars')).toEqual(['Lyon dollars=X-NLL']);
+		// A list that shares the last one's noun.
+		expect(found('Spanish, Mexican, and Colombian silver dollars continued to circulate')).toEqual([
+			'Spanish=X-XSD',
+			'Mexican=MXP',
+			'Colombian silver dollars=COP'
+		]);
+		expect(
+			found('the New Hebrides used the French franc and the British and Australian pounds')
+		).toEqual(['French franc=FRF', 'British=GBP', 'Australian pounds=X-AUP']);
 		// "Silver" inside a name.
 		expect(found('the late Qing dynasty, to refer to Mexican silver dollars')).toEqual([
 			'Mexican silver dollars=MXP'

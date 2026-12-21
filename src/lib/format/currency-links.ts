@@ -23,6 +23,10 @@ const NAMES: Record<CurrencyId, string[]> = {
 		'United States silver dollar'
 	],
 	MXP: ['Mexican silver dollar', 'Mexican silver peso'],
+	// The peso of 8 soles, Bolivia's silver coin before the boliviano.
+	'X-BOS': ['Bolivian silver peso'],
+	COP: ['Colombian silver dollar'],
+	'X-DOS': ['Dominican silver dollar'],
 	LUF: ['Luxembourgish franc'],
 	'X-ITM': ['Milanese scudo'],
 	'X-MMJ': ['Japanese rupee'],
@@ -728,6 +732,22 @@ export class CurrencyNames {
 			const taken = id ?? earlier.get(ids);
 			if (id !== undefined) earlier.set(ids, id);
 			return taken === undefined ? undefined : { id: taken, count };
+		}
+		// The first of a list that shares the last one's noun: "Spanish, Mexican, and Colombian
+		// silver dollars". The list's last name gives the noun.
+		const list = /^\p{Lu}[\p{L}-]*((?:,\s+\p{Lu}[\p{L}-]*)*),?\s+(?:and|or)\s+(?=\p{Lu})/u.exec(
+			text.slice(words[i]!.start)
+		);
+		if (list) {
+			const at = words[i]!.start + list[0].length;
+			const k = words.findIndex((w) => w.start === at);
+			const tail = k > i ? this.#at(text, words, k, near, except, new Map()) : undefined;
+			if (tail && tail.count > 1) {
+				const rest = text.slice(words[k + 1]!.start, words[k + tail.count - 1]!.end);
+				const alone = `${words[i]!.raw} ${rest}`;
+				const hit = this.#at(alone, wordsOf(alone), 0, near, except, earlier);
+				if (hit && hit.count === wordsOf(alone).length) return { id: hit.id, count: 1 };
+			}
 		}
 		const w = words[i]!;
 		const code = this.#codes.get(w.raw);
