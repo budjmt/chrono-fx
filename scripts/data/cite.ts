@@ -259,6 +259,35 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.cnb.cz/en/faq/What-was-the-exchange-rate-commitment',
 		html: true
 	},
+	// R-136: Nicaragua's córdoba in 1930–45, from La Gaceta as Justia transcribes it.
+	'nic-aduanas-1932': {
+		citation:
+			'Nicaragua, Valor en córdobas de monedas extranjeras, No. 174, La Gaceta No. 22, 28 January 1932',
+		url: 'https://nicaragua.justia.com/nacionales/resoluciones/valor-en-cordobas-de-monedas-extranjeras-5-jan-28-1932/gdoc/',
+		text: 'https://nicaragua.justia.com/nacionales/resoluciones/valor-en-cordobas-de-monedas-extranjeras-5-jan-28-1932/gdoc/',
+		html: true
+	},
+	'nic-decreto-15-1936': {
+		citation:
+			'Nicaragua, Decreto No. 15 sobre las divisas extranjeras provenientes de la exportación, La Gaceta No. 227, 16 October 1936',
+		url: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/decreto-sobre-las-divisas-extranjeras-provenientes-de-la-exportacion-de-productos-nacionales-oct-16-1936/gdoc/',
+		text: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/decreto-sobre-las-divisas-extranjeras-provenientes-de-la-exportacion-de-productos-nacionales-oct-16-1936/gdoc/',
+		html: true
+	},
+	'nic-cambio-1937': {
+		citation:
+			'Nicaragua, Comisión de Control de Operaciones de Cambio, resolution of 16 March 1937, La Gaceta No. 60, 17 March 1937',
+		url: 'https://nicaragua.justia.com/nacionales/resoluciones/reformase-el-decreto-ejecutivo-de-15-octubre-de-1936-sobre-tipo-de-cambio-mar-17-1937/gdoc/',
+		text: 'https://nicaragua.justia.com/nacionales/resoluciones/reformase-el-decreto-ejecutivo-de-15-octubre-de-1936-sobre-tipo-de-cambio-mar-17-1937/gdoc/',
+		html: true
+	},
+	'nic-divisas-1945': {
+		citation:
+			'Nicaragua, Decreto Ejecutivo No. 16 fixing the buying and selling rates of the dollar, La Gaceta No. 50, 6 March 1945',
+		url: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/fijase-tipos-de-compras-y-venta-de-divisas-dolares-mar-6-1945/gdoc/',
+		text: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/fijase-tipos-de-compras-y-venta-de-divisas-dolares-mar-6-1945/gdoc/',
+		html: true
+	},
 	'convenio-cambiario-2-2003': {
 		citation: 'Venezuela, Convenio Cambiario N° 2, Gaceta Oficial 37.625, 5 February 2003',
 		url: 'https://venezuela.justia.com/federales/convenios-cambiarios/convenio-cambiario-n-2/gdoc/',

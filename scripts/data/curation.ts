@@ -4596,6 +4596,113 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	// R-136: Uruguay's gold peso of the law of 1862, 4.70 to the pound sterling.
+	{
+		id: 'X-UYN',
+		to: 'GBP',
+		ratio: 4.7,
+		years: [1862, 1870],
+		tier: 'C',
+		note: 'The gold peso of the monetary law of 1862, 4.70 to the pound sterling (derived from Díaz’s 10 million pesos, £2,127,660). Bank notes were declared inconvertible four times between 1865 and 1868, the last for twenty months.',
+		cite: read(
+			'Díaz, G. (2018). The Uruguayan monetary and banking system, 1857–1913. Universidad de la República, p. 5',
+			'https://www.cienciassociales.edu.uy/wp-content/uploads/2019/09/Uruguayan-monetary-and-banking-system-G.-D%C3%ADaz-2.pdf',
+			'almost 10 million pesos (2,127,660 pounds)'
+		)
+	},
+	{
+		id: 'X-UYN',
+		to: 'GBP',
+		ratio: 4.7,
+		years: [1875, 1875],
+		tier: 'C',
+		note: 'The gold peso, 4.70 to the pound sterling (derived). Convertibility was suspended in March 1875, but the main banks and merchants agreed to refuse the inconvertible notes and deal only in gold.',
+		cite: read(
+			'Díaz, G. (2018). The Uruguayan monetary and banking system, 1857–1913. Universidad de la República, p. 5',
+			'https://www.cienciassociales.edu.uy/wp-content/uploads/2019/09/Uruguayan-monetary-and-banking-system-G.-D%C3%ADaz-2.pdf',
+			'almost 10 million pesos (2,127,660 pounds)'
+		)
+	},
+	{
+		id: 'X-UYN',
+		to: 'GBP',
+		ratio: 4.7,
+		years: [1876, 1885],
+		tier: 'B',
+		note: 'The gold peso, 4.70 to the pound sterling (derived): from 1876 Uruguay kept to the gold standard.',
+		cite: read(
+			'Díaz, G. (2018). The Uruguayan monetary and banking system, 1857–1913. Universidad de la República, p. 5',
+			'https://www.cienciassociales.edu.uy/wp-content/uploads/2019/09/Uruguayan-monetary-and-banking-system-G.-D%C3%ADaz-2.pdf',
+			'almost 10 million pesos (2,127,660 pounds)'
+		)
+	},
+	// R-136: Nicaragua's córdoba under exchange control, 1930–45: the official rates.
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: 1,
+		years: [1930, 1932],
+		tier: 'B',
+		note: 'At par with the dollar, as the law of 1912 made it. Exchange control began on 13 November 1931, but the customs still rated the dollar at C$1.00 throughout 1932.',
+		cite: doc('nic-aduanas-1932', 'Estados Unidos Dollar C$ 1.00')
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: 1,
+		years: [1933, 1935],
+		tier: 'D',
+		note: 'Taken as still at par: the decree of October 1936 fixed an official rate of 110%, and the rates the exchange commission set for export drafts from November 1934 were not found.',
+		cite: doc('nic-decreto-15-1936', 'a tipo oficial de cambio del 110% de córdoba a dólar')
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: (9.5 * 1 + 2.5 * 1.1) / 12,
+		years: [1936, 1936],
+		tier: 'C',
+		note: 'Par until the decree of 15 October 1936, then an official rate of 110% (1.10 córdobas to the dollar): the year’s mean (derived).',
+		cite: doc('nic-decreto-15-1936', 'a tipo oficial de cambio del 110% de córdoba a dólar')
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: (2.5 * 1.1 + 9.5 * 2) / 12,
+		years: [1937, 1937],
+		tier: 'C',
+		note: '1.10 córdobas to the dollar until 16 March 1937, then 198% buying and 200% selling at the Banco Nacional: the year’s mean at the selling rate (derived). The rate was declared free for most dealings in December.',
+		cite: doc(
+			'nic-cambio-1937',
+			'Se fija el 200% como tipo de cambio de Córdoba a Dólar para las ventas'
+		)
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: Math.sqrt(2 * 5),
+		years: [1938, 1938],
+		tier: 'D',
+		note: 'Between 2 córdobas to the dollar, before the rate was declared free in December 1937, and the official 5 of December 1938: the geometric mean (derived). No rate for the year itself was found.',
+		cite: book('lon-money-banking-1945', 75, 'Cordoba 20.00 20.00')
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: 5,
+		years: [1939, 1944],
+		tier: 'B',
+		note: 'The official rate, 20 US cents a córdoba each December from 1938 to 1944 (League of Nations, Money and Banking, Table IX); the law of 1940 valued the córdoba at 0.17773 g of gold, 5 to the dollar.',
+		cite: book('lon-money-banking-1945', 75, 'Cordoba 20.00 20.00')
+	},
+	{
+		id: 'X-NIR',
+		to: 'USD',
+		ratio: 5,
+		years: [1945, 1945],
+		tier: 'B',
+		note: 'From March 1945 the banks bought dollars at 500 córdobas for 100 and sold them at 503.75.',
+		cite: doc('nic-divisas-1945', 'Compra - C$ 500.00 X US$ 100.00')
+	},
 	// R-136: Saint Pierre and Miquelon's franc, and British Honduras's Jamaica currency.
 	{
 		id: 'X-PMF',

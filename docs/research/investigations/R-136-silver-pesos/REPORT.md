@@ -375,3 +375,32 @@ Each country's years were checked against the catalogue, and Wikipedia's currenc
 - **The Oceanian pound.** No source read gives its value. Malaya's occupation dollar was issued at par with the Malayan dollar (Wikipedia), but nothing read says the same of this one.
 - **Still open.** Honduras's and Nicaragua's years between the federation's reales and their own pesos (1859–61, 1859–77), and the years with a currency but no rate: Colombia 1847–70 and 1886–1906, Paraguay 1856–1922, Uruguay 1862–70 and 1875–85, Nicaragua 1930–45.
 
+## 15. Years without a rate (2026-12-20)
+
+The years in which a currency of the Americas had no value, found by checking each currency's years against `history.json`. Filled:
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Nicaraguan córdoba (`X-NIR`) | 1930–1932 | par with the dollar; the customs still rated the dollar at C$1.00 throughout 1932, after exchange control began on 13 November 1931 | B | customs resolution No. 174 of January 1932 (La Gaceta No. 22) |
+| | 1933–1935 | taken as par | D | the decree of October 1936 set an "official" 110%; the commission's rates for export drafts from November 1934 were not found |
+| | 1936 | 1.02 (derived: par, then 1.10 from 15 October) | C | Decreto No. 15, La Gaceta No. 227 |
+| | 1937 | 1.81 (derived: 1.10, then 2.00 from 16 March) | C | the exchange commission's resolution, La Gaceta No. 60 |
+| | 1938 | 3.16, the geometric mean of 2 and 5 (derived) | D | the rate was declared free in December 1937 (La Gaceta No. 281); the official 5 by December 1938 |
+| | 1939–1944 | 5.00 | B | League of Nations, Money and Banking 1942/44, Table IX (p. 75): 20 US cents each December 1938–44; the 1940 law's 0.17773 g of gold (p. 157) |
+| | 1945 | 5.00 (banks bought at 500 for 100 dollars, sold at 503.75) | B | Decreto Ejecutivo No. 16, La Gaceta No. 50 |
+| Uruguayan peso (`X-UYN`) | 1862–1870, 1875 | the gold peso of 1862, 4.70 to the pound (derived from 10 million pesos = £2,127,660) | C | Díaz (2018), p. 5; inconvertible notes in 1865–70 and 1875 |
+| | 1876–1885 | the same | B | Díaz: the gold standard from 1876 |
+| Guatemalan peso (`X-GTP`) | 1859–1869 | the Central American peso's silver, 22.86 g, cut silver a fifth lighter as the low end | C | Young (1925), p. 22; Eckfeldt and Du Bois (1852) |
+| Salvadoran peso (`X-SVO`) | 1877–1882 | foreign silver pesos of 25 g at .900, 22.5 g of silver | C | Young, p. 64 |
+| Costa Rican colón (`CRC`) | 1896–1899 | the silver peso still in use until gold was paid out in July 1900, 22.5 g of silver; £1 cost 12.79 colones in January 1900 | D | Young, p. 196 |
+
+The Nicaraguan decrees are read from Justia's transcriptions of La Gaceta. The resolution of August 1939 that set 400% for customs duties is not used: by then the League of Nations has the official rate at 5.
+
+Still open, with what was found:
+
+- **Colombia, 1847–1870** (silver, the peso of 10 reales from 1847, the decimal peso later) and **1886–1906** (paper money, which fell to about a hundredth of its value): no assay of the coins after 1847 and no yearly series of the paper's rate was found. Leads: the laws of 1847 and 1857 on the peso's standard; Urrutia and Arrubla's historical statistics.
+- **Paraguay, 1856–1922** and **1935–1943**: the paper peso. Reinhart and Rogoff's workbook has nothing before 1946.
+- **Uruguay, 1949–1951**: Reinhart and Rogoff give an official 3.49 and a parallel 2.2–2.6, while the app has 1.52 (Clio Infra) for 1946–48 and 2.75 for 1952: which rate is wanted is a choice, not filled.
+- **Honduras, 1862–1878**: copper and nickel provisional money that fell out of use (Young, p. 92), then foreign silver; no rate or date was found for the change.
+- **Costa Rica, 1914, 1917, 1919–1920**, and **Colombia, 1915–1918**: wartime years without a rate.
+

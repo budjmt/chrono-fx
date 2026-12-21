@@ -12945,6 +12945,27 @@ const NICARAGUA_PESO_SILVER = read(
 	'https://archive.org/details/bwb_W9-DEE-197',
 	'The silver peso was one of about 25 grams .900 fine.'
 );
+const COSTA_RICA_COLON_SILVER: Standard[] = [
+	{
+		years: [1896, 1899],
+		grams: 22.5,
+		tier: 'D',
+		how: 'The colón of the law of October 1896 was gold, but gold was paid out only from July 1900: until then the money in use was the silver peso and the notes redeemable in it, 22.5 g of silver (derived), and debts were settled at one gold colón for each silver peso. In January 1900 a pound cost 12.79 colones, against a gold par of 10.45.',
+		cites: [
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 196',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'all obligations contracted in national money should be settled after that date on the basis of one gold colon for each silver peso'
+			),
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 196',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'In January 1900 there were needed 12.79 colones to purchase a pound.'
+			)
+		],
+		source: 'young-1925'
+	}
+];
 const COSTA_RICA_SILVER_PESO: Standard[] = [
 	{
 		years: [1850, 1885],
@@ -12974,6 +12995,25 @@ const NICARAGUA_SILVER_PESO: Standard[] = [
 	}
 ];
 const SALVADOR_SILVER_PESO: Standard[] = [
+	{
+		years: [1877, 1882],
+		grams: 22.5,
+		tier: 'C',
+		how: 'Before the law of 1883 Salvador had no monetary law of its own: its money was foreign silver, chiefly of Spain, Mexico, Peru and Bolivia, and the peso the law then adopted, 25 g at .900 (22.5 g of silver, derived), was the customary weight of the time.',
+		cites: [
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 64',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'The money was chiefly from Spain, Mexico, Peru and Bolivia.'
+			),
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 64',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'which was the customary weight for pesos of other countries at this time'
+			)
+		],
+		source: 'young-1925'
+	},
 	{
 		years: [1883, 1898],
 		grams: 22.5,
@@ -13297,6 +13337,25 @@ const CENTRAL_AMERICA_PESO: Standard[] = [
 			])
 		],
 		source: 'eckfeldt-1842'
+	}
+];
+const GUATEMALA_PESO: Standard[] = [
+	{
+		years: [1859, 1869],
+		grams: 415 * 0.06479891 * 0.85,
+		low: FULL_PESO * 0.8,
+		high: 415 * 0.06479891 * 0.896,
+		tier: 'C',
+		how: 'The Central American peso of 8 reales went on until the decimal law of 1869–70 made the unit 25 g at .900. Guatemala’s mint struck about 2,455,000 silver pesos in 1859–70; no assay of them was found, so the coins of 1847, at 22.86 g of silver (derived), are kept, with cut silver a fifth lighter as the low end.',
+		cites: [
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 22',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'From 1859 to 1870 the mint in Guatemala coined about'
+			),
+			eckfeldt1852(2, 'the dollar of 1847 is found to vary from 880 to 820 thousandths in fineness')
+		],
+		source: 'young-1925'
 	}
 ];
 /** Curaçao's peso of 8 reaal, a money of account below the Spanish dollar (R-136). */
@@ -13823,6 +13882,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
 	{ id: 'X-SVO', hub: 'XAG', reach: 0, anchors: anchorsOf(SALVADOR_SILVER_PESO) },
+	{ id: 'X-GTP', hub: 'XAG', reach: 0, anchors: anchorsOf(GUATEMALA_PESO) },
+	{ id: 'CRC', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_COLON_SILVER) },
 	{ id: 'X-CRP', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_SILVER_PESO) },
 	{ id: 'X-NIP', hub: 'XAG', reach: 0, anchors: anchorsOf(NICARAGUA_SILVER_PESO) },
 	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },

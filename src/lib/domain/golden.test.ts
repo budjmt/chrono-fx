@@ -370,6 +370,19 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'CLF', 2020, 'CLP', 2020)).toMatchObject({ tier: 'A' });
 	});
 
+	it('Nicaragua’s córdoba, 1930–45, and the silver pesos before Young’s rates (R-136)', () => {
+		near(amount(run(1, 'USD', 1932, 'X-NIR', 1932)), 1, 1e-4);
+		near(amount(run(1, 'USD', 1937, 'X-NIR', 1937)), 1.8125, 1e-3);
+		near(amount(run(1, 'USD', 1941, 'X-NIR', 1941)), 5, 1e-4);
+		near(amount(run(4.7, 'X-UYN', 1880, 'GBP', 1880)), 1, 1e-4);
+		for (const [id, y] of [
+			['X-GTP', 1865],
+			['X-SVO', 1880],
+			['CRC', 1898]
+		] as const)
+			expect(run(1, id, y, 'USD', y).ok).toBe(true);
+	});
+
 	it('Saint Pierre’s franc, British Honduras’s Jamaica currency (R-136)', () => {
 		near(amount(run(1, 'X-PMF', 1920, 'X-FRR', 1920)), 1, 1e-4);
 		near(amount(run(1, 'X-PMF', 1955, 'XOF', 1955)), 1, 1e-4);
