@@ -556,6 +556,18 @@ note (Saint Pierre and Miquelon) and a Canadian 5 cents (British Columbia). Reje
 uCoin) and the same uploader's ¼ qirsh, a 27 francs of Saint Pierre (from cgb) and a 20 francs (from a collector's
 blog). The West Indian dollar of account has none: it was never a coin or note.
 
+Later on 2026-12-21, two of those got their own money, from the British Museum (CC BY-NC-SA 4.0), whose image server
+leaves out its intermediate certificate; the files were fetched with the certificate its issuer publishes added, and
+kept in `scripts/pictures/originals`. Saint Pierre and Miquelon has the 5, 10 and 20 francs of the Caisse Centrale de
+la France d'Outre-Mer for the islands (2005,1212.1–.3), which the museum dates 1950–1960; each photograph shows both
+sides, and each side is cut from it. Its 2005,1212.4 and .5 (1 franc 50 of 1947 and 2 francs 100 of 1963, countermarked)
+have only a Canadian note's photograph, filed with them by mistake, as are Canadian notes among .1–.3's images. British
+Columbia has the crown side of the Government's gold 10 dollars of 1862, a trial issue (1864,1203.2); the museum has no
+photograph of its other side, only of the coin's ticket, and its 20 dollars (1864,1203.1) is "not available for
+download". The Bank of Canada Museum photographs both sides of notes issued at Victoria by Macdonald & Co. (1863) and
+the Bank of British North America (1859–1860), but states no licence; the Royal BC Museum's three Macdonald notes are
+licensed only on application. Neither was used.
+
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
 1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).
@@ -634,6 +646,8 @@ was read, since a collection's own site may refuse automated requests.
 | Angolan angolar | 10 and 5 angolares, 1947 (ANS 1992.117.31 and .30) | CC BY-NC 4.0 (**NC**) | The record's NUDS/XML (`<license for="images">`), as for every ANS picture here. |
 | Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
+| Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
+| British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Chinese gold yuan | (Commons) 100,000 and 1,000 gold yuan, 1949 | Public domain | Commons. |
 | Zambian pound | 1 shilling, 1964 (Museums Victoria 79479, photo: Heath Warwick) | CC BY 4.0 | Openverse's record. |

@@ -4410,6 +4410,28 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   Museums Victoria and Auckland Museum refused the requests (403).
   Rejected: Commons's 27 francs of Saint Pierre (from cgb, a dealer), its 20 francs (from a collector's blog),
   "SPM001.JPG" (no source), the Hejaz and Nejd qirsh of 1925 (from uCoin) and an unsourced Madras rupee.
+- **Found, 2026-12-21 (later), by Claude Code with the user's browser, taking over the Cowork brief:** Saint Pierre and
+  Miquelon (`X-PMF`) has the 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer for the islands
+  (British Museum 2005,1212.1–.3, dated by the museum 1950–1960, CC BY-NC-SA 4.0), and British Columbia (`X-BCD`) the
+  crown side of the Government's gold 10 dollars of 1862, a trial issue (1864,1203.2, CC BY-NC-SA 4.0; task 1 of the
+  brief). The museum's image server leaves out its intermediate certificate; adding the certificate its issuer
+  publishes (Sectigo's "Corporation Service Company RSA OV SSL CA 2") lets a script fetch the files. The museum has no
+  photograph of the 10 dollars' other side, only of its ticket; its 20 dollars (1864,1203.1) is "not available for
+  download"; its Saint Pierre 2005,1212.4 and .5 have only a Canadian note's photograph, filed by mistake.
+  Searched without result that day: the British Museum for Gambia Currency Board money (1999,0903.266–.268, specimens
+  of 1964, no photograph; its Gambian coins of 1971 are not available for download), Solomon Islands notes of before
+  1977, Somalia's coins of 1909–1925 (1935,0401.9403–.9409, .9411 and others, no photograph), the Saint Pierre 1 and
+  2 francs of 1948 (no photograph) and Haitian notes of 1871; Museums Victoria (its Gambian 4 shillings of 1966,
+  83102, is all rights reserved), Auckland Museum, the National Museum of Australia, the Reserve Bank of Australia's
+  museum (no object catalogue), the Australian War Memorial (only Japanese occupation notes), Library and Archives
+  Canada (no pictures) and Citéco. Not readable: the Fitzwilliam (certificate for the wrong name), Penn Museum (403),
+  BC Archives (502; closed from 22 November) and the Archives de Saint-Pierre-et-Miquelon (connection refused); the
+  Musée de l'Arche has no online catalogue.
+  The Bank of Canada Museum photographs both sides of Victoria notes of Macdonald & Co. (6 September 1863; 1, 5 and
+  10 dollars) and the Bank of British North America (1859–1860, 1867), and gilded-silver patterns of the 1862 10 and
+  20 dollars, at 800 pixels, but states no licence and has no terms page. The Royal BC Museum's three Macdonald notes
+  (981.160.1A–C) are licensed only on application. Neither was used: whether the Bank of Canada Museum's scans of
+  these notes may be used is for the user.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown

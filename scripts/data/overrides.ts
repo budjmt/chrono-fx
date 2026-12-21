@@ -3009,6 +3009,59 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			author: 'The Trustees of the British Museum',
 			via: 'the British Museum'
 		},
+	// Found through a browser (2026-12-21) and fetched with the image server's missing intermediate certificate
+	// added. The museum's 1862 gold 10 dollars has a photograph of its crown side only; the other is its ticket.
+	'Government of British Columbia 10 dollars, 1862, gold trial issue (British Museum 1864,1203.2)':
+		{
+			image:
+				'scripts/pictures/originals/british-columbia-10-dollars-1862-british-museum-1864-1203-2.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_1864-1203-2',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	// The museum dates these notes 1950–1960. Each photograph shows both sides, one above the other; the sides shown are cut from it.
+	'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.1)':
+		{
+			image:
+				'scripts/pictures/originals/saint-pierre-5-francs-note-caisse-centrale-british-museum-front.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_2005-1212-1',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, back (British Museum 2005,1212.1)':
+		{
+			image:
+				'scripts/pictures/originals/saint-pierre-5-francs-note-caisse-centrale-british-museum-back.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_2005-1212-1',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	'Caisse Centrale de la France d’Outre-Mer 10 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.2)':
+		{
+			image:
+				'scripts/pictures/originals/saint-pierre-10-francs-note-caisse-centrale-british-museum-front.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_2005-1212-2',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	'Caisse Centrale de la France d’Outre-Mer 20 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.3)':
+		{
+			image:
+				'scripts/pictures/originals/saint-pierre-20-francs-note-caisse-centrale-british-museum-front.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_2005-1212-3',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
 	// Saved from the page by hand (2026-12-18): the site answers automated requests with a bot check.
 	'Bahamas penny, 1806, reverse (Museums Victoria 82759)': {
 		image: 'scripts/pictures/originals/bahamas-penny-1806-reverse-museums-victoria-82759.png',
@@ -9692,12 +9745,37 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-PMF': [
 		{
+			file: 'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.1)',
+			shape: 'note',
+			alt: '5 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon, with Bougainville, 1950s'
+		},
+		{
+			file: 'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, back (British Museum 2005,1212.1)',
+			shape: 'note',
+			alt: '5 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon: the back, a woman with a basket of fruit'
+		},
+		{
+			file: 'Caisse Centrale de la France d’Outre-Mer 10 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.2)',
+			shape: 'note',
+			alt: '10 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon, with Colbert, 1950s'
+		},
+		{
+			file: 'Caisse Centrale de la France d’Outre-Mer 20 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.3)',
+			shape: 'note',
+			alt: '20 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon, with Émile Gentil, 1950s'
+		},
+		{
 			file: 'France 5 Francs-1922.jpg',
 			shape: 'note',
 			alt: 'French 5 francs note, 1922: Saint Pierre and Miquelon used the French franc'
 		}
 	],
 	'X-BCD': [
+		{
+			file: 'Government of British Columbia 10 dollars, 1862, gold trial issue (British Museum 1864,1203.2)',
+			shape: 'coin',
+			alt: 'Gold 10 dollars of the Government of British Columbia, 1862, a trial issue'
+		},
 		{
 			file: 'Monnaie - Canada, Victoria, 5 cents, Heaton, 1858 - btv1b11337504r (1 of 2).jpg',
 			shape: 'coin',
