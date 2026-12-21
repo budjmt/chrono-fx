@@ -530,6 +530,16 @@ nor do the American Numismatic Society's coins of 1950 (1950.143.14–18). For t
 has a 20 gourdes of 1871 (1984,0605.1302) without a photograph; the Society's Haitian notes are of 1827 and 1868, and the
 Rijksmuseum has none.
 
+The gourde of 1870–1872 has its two notes, 20 and 10 gourdes under the law of 22 July 1871 (2026-12-20), cut from p. 33 of
+Bernard Schaaf, _Paper Money of Haïti: A Pictorial History for the Non-Numismatist_ (Dartos Enterprises, 2011), which the
+Internet Archive and the Newman Numismatic Portal hold (`haitipapermoney`). The book forbids reproducing it without
+permission and doesn't say where its pictures of notes come from; Schaaf was a collector. The user allowed using them
+because no other picture was found, and the notes are out of copyright by age. The 10 gourdes is a poor copy. Searched
+without result first: Te Papa, Auckland Museum, Powerhouse, Museums Victoria, DigitaltMuseum, Finna, Yale, Harvard, the
+Library of Congress, Gallica, the National Museum of Denmark, the American Numismatic Society, the Rijksmuseum and the
+Newman Numismatic Portal's image records; NYPL (checked by the user), the Fitzwilliam and Penn could not be searched by
+script or browser. A free photograph should replace them.
+
 The francs of Guadeloupe, Martinique and Réunion (2026-12-18) have their own coins of 1903, 1897 and 1922, and
 1955, from the BnF, the American Numismatic Society and a Commons photographer; the Guadeloupe Colonial Treasury's
 1 franc note of 1863 (National Numismatic Collection); and a 25 centimes token of 1920 (Musée Carnavalet, CC0).

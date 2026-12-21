@@ -3167,6 +3167,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Comisión de Hacienda, República Dominicana',
 		via: 'the Museo Numismático y Filatélico, Banco Central de la República Dominicana'
 	},
+	// Cut from p. 33 of Schaaf's book of 2011 (the Internet Archive's scan of the whole page), as the user
+	// decided on 2026-12-20: no other picture of these notes was found, and they are out of copyright.
+	'Haitian 20 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)': {
+		image: 'scripts/pictures/originals/haiti-20-gourdes-note-1871-schaaf-p33.jpg',
+		page: 'https://archive.org/details/haitipapermoney/page/n38/mode/1up',
+		license: 'Public domain',
+		author: 'Trésor public, République d’Haïti',
+		via: 'Bernard Schaaf, Paper Money of Haïti (2011), p. 33, on the Internet Archive (Newman Numismatic Portal)'
+	},
+	'Haitian 10 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)': {
+		image: 'scripts/pictures/originals/haiti-10-gourdes-note-1871-schaaf-p33.jpg',
+		page: 'https://archive.org/details/haitipapermoney/page/n38/mode/1up',
+		license: 'Public domain',
+		author: 'Trésor public, République d’Haïti',
+		via: 'Bernard Schaaf, Paper Money of Haïti (2011), p. 33, on the Internet Archive (Newman Numismatic Portal)'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -9341,6 +9357,19 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '5 centavos fuertes note of the Dominican Republic, by the decree of 29 July 1866'
 		}
 	],
+	'X-HTB': [
+		{
+			file: 'Haitian 20 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)',
+			shape: 'note',
+			alt: '20 gourdes note of the Republic of Haiti, under the law of 22 July 1871'
+		},
+		{
+			file: 'Haitian 10 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)',
+			shape: 'note',
+			alt: '10 gourdes note of the Republic of Haiti, under the law of 22 July 1871, on green paper'
+		}
+	],
+
 	'X-ITM': [
 		{
 			file: 'Monnaie - Italie, Duché de Milan, Joseph II de Lorraine, Lire, 1781, Milan - btv1b113121952 (1 of 2).jpg',

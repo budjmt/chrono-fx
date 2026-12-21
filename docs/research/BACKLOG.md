@@ -4314,7 +4314,16 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   1870–1872, the British Museum has a 20 gourdes of 1871 (1984,0605.1302) without a photograph: a photograph could be
   asked of the museum. The Society's Haitian notes are of 1827 and 1868 (the southern government's), and the
   Rijksmuseum has none. Now only `X-HTB` has no coin or note.
-- **Still open:** `X-HTB`, the Azorean real's 1700s, and the other
+- **Found, 2026-12-20 (later):** the gourde of 1870–1872 (`X-HTB`) has its 20 and 10 gourdes of the law of 22 July 1871
+  (Pick 65 and 64), cut from p. 33 of Schaaf's _Paper Money of Haïti_ (2011; Internet Archive `haitipapermoney`), a
+  collector's book whose pictures have no stated source. The user allowed it on 2026-12-20, since nothing else was found;
+  a free photograph should replace it. Searched without result that day: Te Papa, Auckland Museum, Powerhouse, Museums
+  Victoria, DigitaltMuseum, Finna, Yale, Harvard, the Library of Congress, Gallica, the National Museum of Denmark, the
+  Newman Numismatic Portal's image records and NYPL (the user); the Fitzwilliam (certificate error) and Penn (403) could
+  not be read. Their Haitian notes are of 1827, 1904 or later. Leads: the British Museum's unphotographed 20 gourdes of
+  1871 (1984,0605.1302); the auction catalogues of Almanzar's (5 December 1977, the Arthur Phillips collection) and
+  Ponterio (sale 119, April 2002), not opened, whose pictures would be a dealer's. Now every currency has a coin or note.
+- **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
   rights (both through DigitalNZ).
