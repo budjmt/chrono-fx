@@ -3476,6 +3476,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   A thirty-third pass, 2026-12-21: X-PLF `M`, from the Danzig Senate's 100-Mark note of 1922; X-MMJ `RUPEE`, from the
   Japanese Government's one-rupee note for Burma (both National Museum of American History photographs on Commons).
 
+  A thirty-fourth pass, 2026-12-21: the unit's name as its own coins or notes give it. X-TZS `ريال` (Zanzibar ryal of
+  1299 AH), X-UAO `KARBOWANEZ` (Zentralnotenbank Ukraine, 1942), GQE `EKUELE` (coins of 1975). Commons has no photograph
+  of an Italian Somaliland lira coin or note (the "Lire 5 anno 1927" file is the Kingdom of Italy's), none of the Japanese
+  occupation guilder, and none of a Hejaz and Nejd riyal.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British

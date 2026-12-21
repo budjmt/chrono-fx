@@ -13170,6 +13170,34 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-TZS': {
+		symbol: 'ريال',
+		cite: read(
+			'Sultan Barghash of Zanzibar, one-ryal coin, 1299 AH (1882), reverse; photograph by Leopold.verbist on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:1ryal1299Zanzibar.jpg',
+			'ريال سكة سعيدية عام ١٢٩٩'
+		),
+		note: 'The coin names itself: “ryal, Saʿīdī coinage, year 1299”.'
+	},
+	'X-UAO': {
+		symbol: 'KARBOWANEZ',
+		cite: read(
+			'Zentralnotenbank Ukraine, 100-karbovanets note, Rowno, 10 March 1942, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:100Karbowanez-1942_a.jpg',
+			'HUNDERT KARBOWANEZ'
+		),
+		note: 'The occupation bank’s own spelling, in capitals as printed.'
+	},
+	GQE: {
+		symbol: 'EKUELE',
+		cite: read(
+			'República de Guinea Ecuatorial, 1, 5 and 10 ekuele coins, 1975; photograph by Faerie ixi on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Coins_of_the_Equatorial_Guinean_Ekwele.jpg',
+			'10 EKUELE'
+		),
+		note: 'The coins’ own spelling, in capitals as struck.'
+	},
+	// R-057
 	'X-PLF': {
 		symbol: 'M',
 		cite: read(
