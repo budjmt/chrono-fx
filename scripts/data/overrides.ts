@@ -13170,6 +13170,24 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-057
+	'X-SAH': {
+		symbol: 'ريال',
+		cite: read(
+			'القبلة (al-Qibla), the Hashemite government’s newspaper, no. 51, Mecca, 15 Rabīʿ II 1335 (7 February 1917), printed at the Amīriyya press, Shiʿb Jiyād; the subscription price in the masthead',
+			'https://archive.org/details/AlqiblaNewspaper_051/page/n0',
+			'قيمة الاشتراك ريال مجيدي ونصف في الحجاز'
+		),
+		note: 'The word itself, “riyal”; here the majidi riyal, the Hejaz’s coin before the kingdom struck its own.'
+	},
+	'X-XWA': {
+		symbol: '$',
+		cite: read(
+			'Annual Report of the Public Health Department of the City of Port-of-Spain for 1937 (Port of Spain: Government Printing Office), on the Gonzales Place workers’ homes',
+			'https://archive.org/details/b31487427/page/n21',
+			'at a cost of $64,531.67'
+		)
+	},
+	// R-057
 	'X-SBP': {
 		symbol: '£',
 		cite: read(

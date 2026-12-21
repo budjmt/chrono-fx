@@ -3451,6 +3451,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   exhibition volume, whose part on Saint-Pierre et Miquelon is by the colony's own administration. The archive's full-text
   search timed out on every query this pass; items were found through its metadata search instead.
 
+  A twenty-ninth pass, 2026-12-21: X-SAH, the word `ريال`, from the masthead of al-Qibla (Mecca, 1917), whose issues of
+  1916–1924 are on the archive as `AlqiblaNewspaper_NNN` (Arabic OCR poor; read on the images). X-XWA `$`, from a 1937
+  report printed by Trinidad's Government Printing Office. Leads: Port of Spain's and Bridgetown's government printers
+  have more reports on the archive (publisher search); nothing printed in Belize before 1895 or in Zanzibar was found.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
