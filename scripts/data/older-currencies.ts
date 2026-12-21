@@ -1406,7 +1406,9 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(20, 'shilling', 'shillings'), u(240, 'penny', 'pence')],
 			quote: 'was similarly divided into 20 shillings each of 12 pence'
 		},
-		successors: [{ to: 'BMD', date: '1970-02-06', ratio: 100 / 240, article: 'Bermudian pound' }]
+		successors: [
+			{ to: 'BMD', date: '1970-02-06', ratio: 100 / 240, article: 'Bermudian pound', primary: true }
+		]
 	},
 	{
 		id: 'X-CWG',

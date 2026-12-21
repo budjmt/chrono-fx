@@ -363,9 +363,10 @@ test.describe('time dimension (M2)', () => {
 		// Every Wikipedia article counts, once, however many changes cite it.
 		const count = page.locator('.sources .count');
 		await expect(count).toContainText(/^\s*\d{3} unique sources, \d{3,} citations/);
-		await search.fill('Costa Rican peso wikipedia');
+		// The year leaves out the Costa Rican real, whose article also names the peso.
+		await search.fill('Costa Rican peso 1896 wikipedia');
 		await expect(count).toContainText('1 unique source, ');
-		await search.fill('Costa Rican peso');
+		await search.fill('Costa Rican peso 1896');
 		// Wikipedia citations sit under one Wikipedia heading, each with its own link.
 		const wiki = page.locator('#source-lineage-source-wikipedia');
 		await expect(wiki.locator('.cite')).toContainText('Wikipedia');
