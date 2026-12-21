@@ -1231,7 +1231,7 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 					per: 8
 				}
 			],
-			prefixes: ['𐅻']
+			prefixes: ['𐅂', '𐅻']
 		},
 		// Athens's eight chalkoi; other cities had twelve.
 		subdivision: '1 drachma = 6 obols = 48 chalkoi, at Athens',
@@ -15167,13 +15167,18 @@ export const CITED_SYMBOLS: Record<
 		]
 	},
 	'X-XAR': {
-		symbol: '𐅻',
+		symbol: '𐅂',
 		cite: read(
+			'The first stele of the Athenian tribute lists (IG I³ 259–272, 454/3–440/39 BCE), Epigraphic Museum, Athens; photograph by Marsyas on Wikimedia Commons (CC BY-SA 3.0), lower left fragment',
+			'https://commons.wikimedia.org/wiki/File:EPMA-IGI(3)259-272-Tribute_list-3.JPG',
+			'ΔΔΔ𐅂𐅂𐅂ΙΙ'
+		),
+		also: read(
 			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
 			'https://www.unicode.org/charts/PDF/U10140.pdf',
-			'1017B 𐅻 GREEK DRACHMA SIGN'
+			'10142 𐅂 GREEK ACROPHONIC ATTIC ONE DRACHMA'
 		),
-		note: 'The sign for drachmas in the acrophonic numerals of Attic inscriptions.'
+		note: 'The stone writes each drachma as ⊢: here 33 drachmas 2 obols, a sixtieth of a tribute of 2,000 drachmas.'
 	},
 	// The solidus's Greek name: nomisma.
 	'X-XRS': {

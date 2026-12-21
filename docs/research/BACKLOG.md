@@ -3418,6 +3418,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   matches no Unicode character, so X-EGR stays without a sign. papyri.info has a bot check and Michigan's images a
   Cloudflare check; the texts are read from papyri/idp.data on GitHub, the images from Nakala and the Duke Papyrus Archive.
 
+  A twenty-fourth pass, 2026-12-21: X-XAR changes from `𐅻` to `𐅂`. Its note said 𐅻 was the drachma of Attic inscriptions, but the
+  stones write ⊢: on the first tribute-list stele (Marsyas's photograph on Commons, lower left fragment) a row reads
+  ΔΔΔ⊢⊢⊢ΙΙ, 33 drachmas 2 obols, the quota of a 2,000-drachma tribute. 𐅻 stays an accepted prefix when amounts are typed.
+  A UBC squeeze of the lists on Commons is mirror-reversed, and the Met's fragment (26.60.5) has only talents.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
