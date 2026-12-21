@@ -1315,6 +1315,90 @@ const indochinaBulletin = (year: number, page: number, id: string, seq: number, 
  * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
  * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
  */
+/**
+ * R-136: index units of account, by the yearly average of their daily values in the national
+ * currency (US dollars per SDR for the SDR), from each issuer's own series. The averages are in
+ * sources/index-units.json, derived from the series named in each citation. A first year with only
+ * part of a year's values (the UF from August 1977, the UDI from April 1995, the UI from June
+ * 2002, the UP from May 2018) is the average of those months, against the currency's average for
+ * the whole year.
+ */
+const INDEX_UNITS = JSON.parse(
+	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'sources/index-units.json'), 'utf8')
+) as Record<'CLF' | 'MXV' | 'UYI' | 'UYW' | 'XDR', Record<string, number>>;
+const INDEX_UNIT_SOURCES = {
+	CLF: {
+		to: 'CLP',
+		first: 1977,
+		local: 'pesos',
+		cite: read(
+			'Banco Central de Chile, Indicadores diarios: Unidad de Fomento (UF), daily values 1977–2025',
+			'https://si3.bcentral.cl/Indicadoressiete/secure/IndicadoresDiarios.aspx?Idioma=es-es',
+			'Unidad de Fomento (UF)'
+		)
+	},
+	MXV: {
+		to: 'MXN',
+		first: 1995,
+		local: 'pesos',
+		cite: read(
+			'Banco de México, Sistema de Información Económica, cuadro CP150, series SP68257, “Valor de UDIS”, daily from 4 April 1995',
+			'https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=8&accion=consultarCuadro&idCuadro=CP150&locale=es',
+			'Valor de UDIS'
+		)
+	},
+	UYI: {
+		to: 'UYU',
+		first: 2002,
+		local: 'pesos',
+		cite: read(
+			'Instituto Nacional de Estadística (Uruguay), Serie histórica de la Unidad Indexada (UI), daily from June 2002',
+			'https://www.gub.uy/instituto-nacional-estadistica/datos-y-estadisticas/estadisticas/series-historicas-ui',
+			'Unidad Indexada'
+		)
+	},
+	UYW: {
+		to: 'UYU',
+		first: 2018,
+		local: 'pesos',
+		cite: read(
+			'Instituto Nacional de Estadística (Uruguay), Unidad Previsional (UP), daily from 30 April 2018',
+			'https://www.gub.uy/instituto-nacional-estadistica/datos-y-estadisticas/estadisticas/series-historicas-up',
+			'Unidad Previsional - UP'
+		)
+	},
+	XDR: {
+		to: 'USD',
+		first: 1970,
+		local: '',
+		cite: read(
+			'International Monetary Fund, Exchange Rates (ER): United States, SDRs per US dollar, period average (XDR_USD, PA_RT)',
+			'https://data.imf.org/en/datasets/IMF.STA:ER',
+			'historical exchange rate data between the US Dollar, Special Drawing Rights (SDR)'
+		)
+	}
+} as const;
+const INDEX_UNIT_PEGS: Peg[] = (
+	Object.keys(INDEX_UNIT_SOURCES) as (keyof typeof INDEX_UNIT_SOURCES)[]
+).flatMap((id) => {
+	const { to, first, local, cite } = INDEX_UNIT_SOURCES[id];
+	return Object.entries(INDEX_UNITS[id]).map(([y, value]) => {
+		const year = Number(y);
+		return {
+			id,
+			to,
+			ratio: id === 'XDR' ? value : 1 / value,
+			years: [year, year] as [number, number],
+			tier: 'A' as Tier,
+			note:
+				id === 'XDR'
+					? `The IMF’s average for ${year}: ${value.toFixed(4)} SDR to the US dollar.`
+					: `The average of the daily values in ${year}${year === first ? ', from the first' : ''}: ${value.toLocaleString('en', { maximumFractionDigits: 4 })} ${local} (derived).`,
+			cite
+		};
+	});
+});
+
 export const FX_PEGS: Peg[] = [
 	// R-122: the Montenegrin perper. No rate for 1915, when its paper began to fall, or for 1918.
 	{
@@ -4462,6 +4546,20 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	...INDEX_UNIT_PEGS,
+	// R-136: the URV, at par with the dollar.
+	{
+		id: 'X-BRU',
+		to: 'USD',
+		ratio: 1,
+		years: [1994, 1994],
+		tier: 'B',
+		note: 'The URV was set each day at par with the dollar’s rate in cruzeiros reais, from 1 March to 30 June 1994.',
+		cite: wiki(
+			'Unidade real de valor',
+			'had a fixed parity of 1-to-1 to the daily U.S. dollar exchange rate'
+		)
+	},
 	// R-136: British Honduras's dollar, from Chalmers (1893).
 	{
 		id: 'X-BZH',

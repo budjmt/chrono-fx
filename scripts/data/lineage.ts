@@ -5246,6 +5246,16 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“From 1949, with the introduction of the British West Indies dollar, the currency of Grenada became officially” dollars: the same 4s 2d, now the legal money.'
 	}),
+	link('BRR', 'X-BRU', '1994-06-30', 2750, 'A', {
+		...WIKI('Unidade real de valor', '2026-12-20'),
+		informational: true,
+		note: 'The URV was quoted daily in cruzeiros reais; its last value was CR$2,750.'
+	}),
+	link('X-BRU', 'BRL', '1994-07-01', 1, 'A', {
+		...WIKI('Unidade real de valor', '2026-12-20'),
+		informational: true,
+		note: 'The URV “was converted to a new currency, the real, at parity (i.e., 1 real = 1 URV = CR$2,750)”.'
+	}),
 	link('X-PEB', 'X-PEI', '1880-11-13', 8, 'B', {
 		...OFFICIALS(
 			'X-PEB → X-PEI',
@@ -6270,6 +6280,80 @@ export const PRE_ISO: Currency[] = [
 		validTo: 1978,
 		kind: 'account',
 		economy: 'EA'
+	},
+	// R-136: index units of account, which ISO lists as fund codes and CLDR as not legal tender.,
+	{
+		id: 'CLF',
+		iso: 'CLF',
+		name: 'Chilean Unidad de Fomento (UF)',
+		aliases: ['UF', 'unidad de fomento', 'Chilean Unit of Account (UF)', 'Chile'],
+		minorUnits: 4,
+		issuers: ['CL'],
+		region: 'americas',
+		validFrom: 1977,
+		kind: 'account',
+		economy: 'CL'
+	},
+	{
+		id: 'MXV',
+		iso: 'MXV',
+		name: 'Mexican Investment Unit (UDI)',
+		aliases: ['UDI', 'UDIS', 'unidades de inversión', 'Mexico'],
+		minorUnits: 2,
+		issuers: ['MX'],
+		region: 'americas',
+		validFrom: 1995,
+		kind: 'account',
+		economy: 'MX'
+	},
+	{
+		id: 'UYI',
+		iso: 'UYI',
+		name: 'Uruguayan Indexed Unit (UI)',
+		aliases: ['UI', 'unidad indexada', 'Uruguayan Peso (Indexed Units)', 'Uruguay'],
+		minorUnits: 0,
+		issuers: ['UY'],
+		region: 'americas',
+		validFrom: 2002,
+		kind: 'account',
+		economy: 'UY'
+	},
+	{
+		id: 'UYW',
+		iso: 'UYW',
+		name: 'Uruguayan Pension Unit (UP)',
+		aliases: ['UP', 'unidad previsional', 'Uruguayan Nominal Wage Index Unit', 'Uruguay'],
+		minorUnits: 4,
+		issuers: ['UY'],
+		region: 'americas',
+		validFrom: 2018,
+		kind: 'account',
+		economy: 'UY'
+	},
+	{
+		id: 'XDR',
+		iso: 'XDR',
+		name: 'Special Drawing Right (SDR)',
+		aliases: ['SDR', 'special drawing rights', 'IMF', 'International Monetary Fund', 'basket'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'international',
+		validFrom: 1970,
+		kind: 'account',
+		economy: 'US',
+		economyProxy: true
+	},
+	{
+		id: 'X-BRU',
+		name: 'Brazilian Real Value Unit (URV)',
+		aliases: ['URV', 'unidade real de valor', 'Plano Real', 'Brazil'],
+		minorUnits: 2,
+		issuers: ['BR'],
+		region: 'americas',
+		validFrom: 1994,
+		validTo: 1994,
+		kind: 'account',
+		economy: 'BR'
 	}
 ];
 

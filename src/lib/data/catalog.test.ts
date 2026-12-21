@@ -113,7 +113,10 @@ describe('CurrencyIndex.search (S1)', () => {
 
 describe('issuers', () => {
 	it('gives every currency an issuer: only commodities and units of value have none', () => {
-		const none = catalog.currencies.filter((c) => !c.issuers.length && c.kind !== 'other');
+		// The SDR's issuer is the IMF, which has no country code.
+		const none = catalog.currencies.filter(
+			(c) => !c.issuers.length && c.kind !== 'other' && c.id !== 'XDR'
+		);
 		expect(none.map((c) => c.id)).toEqual([]);
 		expect(index.get('X-XBS')!.issuers).toEqual(['X-BAB']);
 	});

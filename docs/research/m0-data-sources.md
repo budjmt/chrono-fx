@@ -2804,3 +2804,7 @@ The documentation score now also reads a year written with the era first, as Hea
 ### The last missing currencies of the Americas and Oceania (2026-12-20, R-136)
 
 Bermuda's pound, Curaçao's guilder, British Columbia's dollar, New Guinea's and the Solomon Islands' pounds at par with the money each equalled (Wikipedia, B). British Honduras's dollar (1855–94) and the West Indian dollar of account (1838–1949) from Chalmers, _A History of Currency in the British Colonies_ (1893, public domain; pp. 59, 123, 139–146). The French franc lists Guadeloupe, Martinique and French Guiana from 1944. Details in [R-136's report, §12](investigations/R-136-silver-pesos/REPORT.md#12-the-rest-of-11-2026-12-20).
+
+### Index units of account (2026-12-20, R-136)
+
+Chile's UF (Banco Central de Chile, daily values, 1977–2025), Mexico's UDI (Banco de México, SIE series SP68257, 1995–2025), Uruguay's UI and UP (INE, 2002–2025 and 2018–2025) and the IMF's SDR (IMF Exchange Rates, `XDR_USD` period average, 1970–2025), as yearly averages of the daily values in `scripts/data/sources/index-units.json`. Brazil's URV (1994) at par with the dollar. Colombia's UVR and Ecuador's UVC are not yet in; see [R-136's report, §13](investigations/R-136-silver-pesos/REPORT.md#13-index-units-of-account-2026-12-20).

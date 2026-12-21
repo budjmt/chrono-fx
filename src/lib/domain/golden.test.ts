@@ -356,6 +356,16 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(4.8, 'X-XWA', 1900, 'GBP', 1900)), 1, 1e-4);
 	});
 
+	it('index units of account: the UF, the UDI, the UI, the UP, the SDR and the URV (R-136)', () => {
+		near(amount(run(1, 'CLF', 2020, 'CLP', 2020)), 28678.8, 1);
+		near(amount(run(1, 'MXV', 2025, 'MXN', 2025)), 8.495, 0.01);
+		near(amount(run(1, 'UYI', 2025, 'UYU', 2025)), 6.333, 0.01);
+		near(amount(run(1, 'UYW', 2025, 'UYU', 2025)), 1.689, 0.01);
+		near(amount(run(1, 'XDR', 2025, 'USD', 2025)), 1 / 0.740956, 0.001);
+		near(amount(run(1, 'X-BRU', 1994, 'USD', 1994)), 1, 1e-4);
+		expect(run(1, 'CLF', 2020, 'CLP', 2020)).toMatchObject({ tier: 'A' });
+	});
+
 	it('Peru’s inca: 48 pence, then 10 paper soles (R-136)', () => {
 		near(amount(run(5, 'X-PEI', 1880, 'GBP', 1880)), 1, 1e-4);
 		near(amount(run(1, 'X-PEI', 1881, 'X-PEB', 1881)), 10, 1e-4);

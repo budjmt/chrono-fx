@@ -331,5 +331,25 @@ Added as the user asked, at par with the money each equalled. Sources and pictur
 - **French Antilles.** After 1 July 1944, when R-104 ends the islands' francs, the French franc itself circulated in Guadeloupe, Martinique and French Guiana, with notes of the Caisse centrale for the three (Wikipedia, "Guadeloupe franc", "French Guianan franc"). Unlike Réunion, they did not take the CFA franc. So no new currency: the old French franc (`X-FRR`) now lists the three as issuers, with "French Antilles franc" as an alias.
 - **Central America.** No rate or assay was found for the federation's reales in Honduras (to 1861), El Salvador (to 1876) or Nicaragua (to 1877), so these years stay empty. Carrying the Central American peso (`X-XCA`) past 1858 was tried and dropped: the build then reads it as a denomination of Guatemala's peso from 1871, which no source supports. Leads: Squier (1858) for Honduras; Nicaragua's and El Salvador's laws creating their pesos.
 - **Aliases.** New Brunswick (`X-CAP`, `CAD`), Greenland (`X-DKR`, `DKK`), the Cook Islands, Niue and Pitcairn (`NZD`), Kiribati and Tuvalu (`AUD`).
-- **Units of account.** The catalogue takes ISO 4217 codes from CLDR but skips the non-tender ones, apart from the ECU (`INCLUDE_NON_TENDER` in `overrides.ts`). That leaves out Chile's UF (`CLF`), Mexico's UDI (`MXV`), Colombia's UVR (`COU`), Uruguay's UI (`UYI`, `UYW`), Bolivia's Mvdol (`BOV`), Ecuador's UVC (`ECV`), the SDR (`XDR`) and settlement codes (`USN`, `CHE`, `CHW`). Spec D3 promises all ISO codes. Whether to add them is the user's decision.
+- **Units of account.** Added later the same day as the user decided (§13).
+
+## 13. Index units of account (2026-12-20)
+
+The catalogue takes ISO 4217 codes from CLDR but skips those CLDR marks as not legal tender, apart from the ECU. The user decided to add the index units that prices and contracts are written in. They are entries of their own, of kind `account`, each linked to its currency by the yearly average of its daily values (derived) from the issuer's own series. The averages are in `scripts/data/sources/index-units.json`.
+
+| Code | Unit | Years | Series | Tier |
+| --- | --- | --- | --- | --- |
+| `CLF` | Chile's Unidad de Fomento | 1977–2025 | Banco Central de Chile, daily values (from August 1977) | A |
+| `MXV` | Mexico's UDI | 1995–2025 | Banco de México, SIE series SP68257 (from 4 April 1995) | A |
+| `UYI` | Uruguay's Unidad Indexada | 2002–2025 | INE, historical series (from June 2002) | A |
+| `UYW` | Uruguay's Unidad Previsional | 2018–2025 | INE (from 30 April 2018) | A |
+| `XDR` | The IMF's special drawing right | 1970–2025 | IMF Exchange Rates, SDRs per US dollar, period average | A |
+| `X-BRU` | Brazil's URV | 1994 | at par with the dollar, March to June 1994 (Wikipedia); became the real at CR$2,750 | B |
+
+**Not added:**
+- **Colombia's UVR (`COU`, from 2000) and its forerunner, the UPAC (1972–1999):** the Banco de la República's site put up a bot check, so I stopped. Its statistics portal (suameca) serves the series only through an embedded dashboard. Its certificate chain is also incomplete, so it needed the missing intermediate certificate supplied, with verification kept on. The data could be got by the user downloading the daily series from the portal.
+- **Ecuador's UVC (`ECV`, 1993–2000):** worth 10,000 sucres at its start on 28 May 1993 (Wikipedia). No series of its later values was found. Leads: the Banco Central del Ecuador's monthly bulletins; Giordano (1994), *Ecuador Debate* 31.
+- **Bolivia's Mvdol (`BOV`):** a unit kept at the official dollar rate, so in effect the dollar. Not added.
+- **Settlement and fund codes (`USN`, `CHE`, `CHW`):** prices are never quoted in them.
+- **Chile's UF before 1977:** monthly from 1967, not in the central bank's daily series.
 
