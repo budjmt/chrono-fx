@@ -32,6 +32,7 @@ pnpm dev
 | `pnpm test:e2e` | End-to-end tests (Playwright). First run: `pnpm exec playwright install --with-deps chromium firefox`. Set `E2E_PORT` if 4173 is taken. |
 | `pnpm lint && pnpm check` | Prettier, ESLint and svelte-check |
 | `pnpm build` | Static site in `build/` (serve over HTTP, e.g. `pnpm preview`) |
+| `pnpm perf:budget` | Checks the first page's scripts and data against the budget (spec N1), after `pnpm build` |
 | `pnpm build:file` | One self-contained `build-file/index.html` that opens from disk |
 | `pnpm preview:with <cmd>` | Run `<cmd>` against a temporary preview server (`PREVIEW_URL` is set) |
 | `pnpm preview:stop` | Stop any preview servers started from this project |
@@ -51,6 +52,17 @@ The data in `static/data/` is committed. Regenerate it by hand and review the di
 | `pnpm data:citations` | Checks curated quotes against their cited sources: those new or changed since they last passed (`--all`: every one) |
 | `pnpm data:macrohistory` | Checks prices against the Macrohistory database (downloaded to `.cache/`, never shipped): a drift over 25% in a span fails |
 | `pnpm data` | All of the above except citations, plus `data:grades`, then `data:validate`. Steps run side by side where they can, and one whose code, sources and output haven't changed since it last ran is skipped (`--force`: none is) |
+
+#### Refreshing the historical data
+
+There is no scheduled refresh (spec N5, §8). Yearly series gain a year at most once a year, so do this by hand, two or three times a year, or when a source publishes something wanted:
+
+1. In `.cache/sources/`, move aside the files of the sources that publish new years: `wb-*` (World Bank), `bis-*` (BIS), `eurostat-*`, `imf-cpi-monthly.csv`, `imf-er-monthly.csv`, `imf-weo-pcpi.csv` and `ons-d7bt.csv`. A file that isn't there is downloaded again. Leave the rest: many were saved by hand, from sites that refuse scripts, and `--refresh`, which downloads them all again, stops at the first such site.
+2. Run `pnpm data`. It fetches the current rates, rebuilds what changed and validates it. If a source won't download, put its file back.
+3. Read the diff of `static/data/` and the build's output, looking for past years that changed: a source may have restated them. Run `pnpm test`: a golden test that fails names a figure that moved. Find out why before changing the test.
+4. Record the pass, with its date, in `docs/research/m0-data-sources.md`, and commit the data with it.
+
+A late refresh does no harm: current rates are always live, and where prices for the newest year are missing, the latest year with data stands in and the calculation says so.
 
 ## Project structure
 
