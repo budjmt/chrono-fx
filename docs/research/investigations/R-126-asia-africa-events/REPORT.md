@@ -6,7 +6,7 @@ For ChronoFX, task [R-126](../../BACKLOG.md#r-126). Builds on R-100, R-116 and R
 ## Answer
 
 85 of the 106 currencies now have an event: 188 events in all (109 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
-39 are tier A, 147 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+42 are tier A, 144 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-asia-africa.ts`. The other 21 are explained below.
 
 ## Why 21 have no event
@@ -94,10 +94,14 @@ photographs of the laws. They have no text layer, so the quotes are read by OCR 
 - **Somalia:** the agreement of 1950 (Italian law No. 677 of 1954) and the decree of 1958 (No. 1131) give no rate. The ordinances do, as above.
 - **The Straits dollar's peg of January 1906 stays B.** Ordinance No. I of 29 January 1906 lets notes be issued for gold "at a rate of exchange to be notified by an Order
   of the Governor in Council". The Order itself, which holds the rate of 2s 4d, isn't in the file.
-- **Lead:** the order of 1905 (art. 4 on) also makes the Indian rupee the standard coin of East Africa. It could support a better tier for X-KER's rates, held at par
-  with the Indian rupee at C.
-- **The East African shilling of 1922 stays B.** The report to June 1921 gives the decision to replace the florin, not the shilling's rate or day.
-- The Rhodesian pounds of 1956 and 1964 were central banks' currencies. The archive has the earlier board's law of 1954, unread.
+- **The East African rupee's rates** are now B for 1906–1919: the order of 1905 (art. 4, p. 22) makes the Indian rupee the standard coin. 1920 stays C, as the rupee was
+  revalued in March and replaced within the year.
+- **The East African shilling (added 2026-12-24)** is now A. Zanzibar's Currency Decree, No. 21 of 1935, s. 4 (p. 103), has "twenty shillings to the pound or pound sterling",
+  and its preamble (p. 101) names the Order in Council of 10 August 1921 that made the shilling the standard coin of Kenya and Uganda. The day, 1 January 1922, is Schuler's.
+  The same section has 1½ shillings to the Zanzibar rupee, and is now cited for that changeover. The decree's own first day was left to a notice, not found.
+- **The Rhodesia and Nyasaland pound (added 2026-12-24)** is now A: the IMF's schedule of 30 June 1958 has it at parity with sterling (Annual Report 1958, p. 205). The day is Schuler's.
+- **The Rhodesian pound of 1964 stays B.** The IMF's reports of 1965–1969 print no rate for it. The Board of Trade's _The Commonwealth and the Sterling Area_, No. 87 (1967), p. 78,
+  lists the currencies that weren't at parity with sterling, without Rhodesia. That implies parity but doesn't state it. Read in the archive's preview only.
 
 ## Sources
 

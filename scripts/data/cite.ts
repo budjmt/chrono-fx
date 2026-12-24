@@ -3182,6 +3182,13 @@ export const BOOKS = {
 		file: '.cache/books/south-arabia-currency-1964.pdf',
 		offset: -24
 	},
+	'zanzibar-currency-1935': {
+		citation:
+			'Zanzibar, Currency Decree, No. 21 of 1935, in Zanzibar Legislation 1935, photographed in the Johns Hopkins Digital Archive on Currency Boards',
+		url: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		file: '.cache/books/zanzibar-currency-1935.pdf',
+		offset: -99
+	},
 	'zanzibar-currency-1908': {
 		citation:
 			'Zanzibar, Currency Decree, No. 3 of 1908, in the Gazette for Zanzibar and East Africa, 11 March 1908, photographed in the Johns Hopkins Digital Archive on Currency Boards',

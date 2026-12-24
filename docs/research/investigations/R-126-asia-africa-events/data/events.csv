@@ -42,7 +42,7 @@ RHD,1980-03-07,peg,,,B,schuler-africa-2005,"Pegged to a basket of six currencies
 SDD,1998-10-21,float,,,B,schuler-africa-2005; bundesbank-metadata p. 229,"The official rate unified with the free one, and left to float."
 SDD,1999,peg,258,USD,B,schuler-africa-2005,"Held at about 258 to the US dollar, the rate it kept until 2004."
 TJR,1995-05-10,float,,,B,bundesbank-metadata p. 237,"Introduced with a floating rate, in place of the Russian rouble."
-TPE,1959,peg,1,PTE,B,Wikipedia: Portuguese Timorese escudo,Introduced at par with the Portuguese escudo.
+TPE,1960-01-02,peg,1,PTE,A,pt-dg-277-1957 p. 1278; pt-dg-287-1959 p. 1943,"Introduced at par with the Portuguese escudo, at 6.25 to the pataca."
 X-AOE,1958-12-31,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
 X-AOE,1976,peg,29.918,USD,A,imf-areaer-1990 p. 10; schuler-africa-2005,"Pegged to the US dollar at 29.918 in May, in place of the Portuguese escudo, after independence."
 X-AOG,1928-08-01,peg,1,PTE,B,schuler-africa-2005,Introduced at par with the Portuguese escudo.
@@ -65,7 +65,7 @@ X-CNU,1947-02-17,devaluation,12000,USD,B,schuler-asia-2005,"Devalued from 3,350 
 X-CVR,1853-10-19,peg,1,X-PTR,B,schuler-africa-2005,"A decree gave coins the same values in Cape Verde as in Portugal, so the real was at par with Portugal’s."
 X-DZF,1960-01-01,peg,1,FRF,B,schuler-africa-2005,"Introduced with the new French franc, at par with it."
 X-EAF,1920,peg,10,GBP,A,eacb-1921 p. 3; schuler-africa-2005,"Introduced at 2 shillings sterling, at par with the rupee it replaced."
-X-EAS,1922-01-01,peg,20,GBP,B,schuler-africa-2005,"Introduced at par with the British shilling, under a currency board."
+X-EAS,1922-01-01,peg,20,GBP,A,zanzibar-currency-1935 p. 103; zanzibar-currency-1935 p. 101; schuler-africa-2005,"Introduced at par with the British shilling, under a currency board."
 X-EAS,1946-12-18,peg,4.96278,USD,A,imf-ar-1947 p. 76,"First par value agreed with the IMF, at 20 shillings to the pound sterling."
 X-EAS,1949-09-18,devaluation,7.14286,USD,A,imf-ar-1950 p. 31; imf-ar-1950 p. 149,"Devalued with sterling, by 30.5% against the US dollar."
 X-EGQ,1834-04-09,peg,,,B,schuler-africa-2005; pamuk-2000 p. 177,"Put on both gold and silver by Muhammad Ali’s reform, after decades of debasement."
@@ -149,7 +149,7 @@ X-REF,1945-12-26,revaluation,0.5882353,X-FRR,B,schuler-africa-2005,"Became a CFA
 X-REF,1948-10-17,revaluation,0.5,X-FRR,B,schuler-africa-2005,"Raised from 1.70 to 2 French francs, as the French franc was devalued."
 X-RHP,1964-11-16,peg,1,GBP,B,schuler-africa-2005,Introduced at par with sterling.
 X-RHP,1965,peg,0.357143,USD,B,schuler-africa-2005; imf-ar-1968 p. 96,Held at 2.80 US dollars after Britain expelled Rhodesia from the sterling area in November. It did not follow sterling down in 1967.
-X-RNP,1956-04-01,peg,1,GBP,B,schuler-africa-2005; Wikipedia: Rhodesia and Nyasaland pound,"Kept at par with sterling by the new central bank, which replaced a currency board."
+X-RNP,1956-04-01,peg,1,GBP,A,imf-ar-1958 p. 205; schuler-africa-2005; Wikipedia: Rhodesia and Nyasaland pound,"Kept at par with sterling by the new central bank, which replaced a currency board."
 X-SKD,1880,peg,1,MXP,B,zou-kim-2022 p. 5,"Government notes issued in September, payable in Mexican silver dollars, the standard coin."
 X-SKD,1904-11-30,peg,1,X-SSD,B,zou-kim-2022 p. 5; schuler-asia-2005,"The Straits dollar became the standard coin, in place of the Mexican."
 X-SKD,1906-01-29,peg,8.571429,GBP,B,zou-kim-2022 p. 4,"Put at 2s 4d sterling with the Straits dollar, a rate kept until the Japanese invasion of 1941."

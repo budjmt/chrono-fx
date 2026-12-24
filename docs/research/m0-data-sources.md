@@ -2413,7 +2413,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   From the BIS's annual reports (1936–1942 and 1954), the League's year-books to 1941/42, the IMF's reports, central banks' own histories, Conant, and
   Wikipedia last. A rouble rate in francs is in units of the rouble, so 3 francs to the rouble is ⅓. Wikipedia's 9.52 leva to the dollar in 1957 and 250
   Serbian dinars to the Reichsmark in 1941 conflict with better sources and were not used ([report](investigations/R-125-ended-europe-events/REPORT.md)).
-- **Ended currencies of Asia and Africa (2026-12-19, R-126):** 188 events for 85 currencies (39 at A, 147 at B, 2 at C), in
+- **Ended currencies of Asia and Africa (2026-12-19, R-126):** 188 events for 85 currencies (42 at A, 144 at B, 2 at C), in
   `currency-events-asia-africa.ts`. From the IMF's reports, and, at B, Schuler's _Tables of modern monetary history_ for Africa and Asia (2005, a draft under
   copyright, quoted as work in progress, `schuler-africa-2005` and `schuler-asia-2005`), the League's year-book for 1941/42, Chalmers (1893) and Pamuk (2000).
   Schuler's riel of 1968 is corrected to 1969 from the UN's rates, and his rupie rate is the wrong way up. The currency boards' laws are in Johns Hopkins's Digital Archive on Currency Boards (public domain or posted with permission; a browser only) ([report](investigations/R-126-asia-africa-events/REPORT.md)).
@@ -2519,7 +2519,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-119-asia-
   the rate swung "violently in 1901 and 1902". India's prices stand in for the state's.
 - **Korean yang** (`X-KRJ`, 1633–1905) and **won** (`X-KRW`, 1905–1910): 5 yang to the yen in 1894–96, 10.175 in January 1905 in nickel coin (both C); the won at par (B). The
   Dai-Ichi Bank's report of 1909 puts the change in 1905, where Wikipedia has 1902. The old "won" of 5 yang is not the new one.
-- **Zanzibar ryal** (`X-TZS`, 1882–1908), 2⅛ Indian rupees (C); **Zanzibar rupee** (`X-TZZ`, 1908–1935), at par (B). **East African rupee** (`X-KER`, 1906–1920), at par (C).
+- **Zanzibar ryal** (`X-TZS`, 1882–1908), 2⅛ Indian rupees (C); **Zanzibar rupee** (`X-TZZ`, 1908–1935), at par (B). **East African rupee** (`X-KER`, 1906–1920), at par (B; C in 1920).
 - **Ethiopian birr, 1894–1936** (`X-ETM`): 23.44 g of fine silver (C; `sources/ancient.ts`), 5% under the "about 2s." of 1913.
 - **Tibetan tangka** (`X-XTB`, 1763–1941): 3 to the Indian rupee, 1906–19 (C). In the 1920s it moved between 3⅓ and 7, so no one rate is given. Its issuer is Tibet (`X-TIB`), by the
   user's decision of 2026-12-19, an exception to filing a state under the country it lies in.

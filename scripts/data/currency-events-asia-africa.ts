@@ -583,9 +583,21 @@ const AFRICA: OfficialEvent[] = [
 		'X-EAS',
 		'1922-01-01',
 		'peg',
-		'B',
+		'A',
 		[20, 'GBP'],
 		'Introduced at par with the British shilling, under a currency board.',
+		b(
+			'zanzibar-currency-1935',
+			103,
+			'may be made in shillings at the rate of twenty shillings',
+			'to the pound or pound sterling'
+		),
+		b(
+			'zanzibar-currency-1935',
+			101,
+			'a British East African shilling to be the',
+			'standard coin of the said Colony and Protectorates'
+		),
 		africa(
 			'1 January 1922 -1956 fixed (as part of a currency union); 20 East African shillings = UK'
 		)
@@ -675,9 +687,10 @@ const AFRICA: OfficialEvent[] = [
 		'X-RNP',
 		'1956-04-01',
 		'peg',
-		'B',
+		'A',
 		[1, 'GBP'],
 		'Kept at par with sterling by the new central bank, which replaced a currency board.',
+		b('imf-ar-1958', 205, 'Rhodesia and Nyasaland Pound', 'Parity with sterling.'),
 		africa(
 			'replaced its currency board with a central bank, so the exchange rate changed from fixed to pegged'
 		),

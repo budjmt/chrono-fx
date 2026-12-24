@@ -3427,7 +3427,24 @@ export const OLDER: OlderCurrency[] = [
 		economyProxy: true,
 		cite: wiki('Zanzibari rupee', 'was the currency of Zanzibar from 1908 to 31 December 1935'),
 		units: { units: [u(100, 'cent', 'cents')], quote: 'It was subdivided into 100 cents' },
-		successors: [{ to: 'X-EAS', date: '1936-01-01', ratio: 1 / 1.5, article: 'Zanzibari rupee' }]
+		successors: [
+			{
+				to: 'X-EAS',
+				date: '1936-01-01',
+				ratio: 1 / 1.5,
+				article: 'Zanzibari rupee',
+				// The decree has the ratio, and leaves its first day to a notice.
+				official: {
+					cites: [
+						book('zanzibar-currency-1935', 103, [
+							'rupees there were substituted references to one and',
+							'a half times that number of shillings'
+						])
+					],
+					dayOnly: true
+				}
+			}
+		]
 	},
 	{
 		id: 'X-KER',

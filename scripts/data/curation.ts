@@ -2692,7 +2692,18 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-KER',
 		to: 'INR',
 		ratio: 1,
-		years: [1906, 1920],
+		years: [1906, 1919],
+		note: 'Derived from a fixed rate. An order of 1905 made the silver rupee of British India the standard coin of East Africa and Uganda.',
+		cite: book('east-africa-currency-1905', 22, [
+			'The silver rupee of British India, of the standard weight',
+			'shall be the standard coin of the Protectorates'
+		])
+	},
+	{
+		id: 'X-KER',
+		to: 'INR',
+		ratio: 1,
+		years: [1920, 1920],
 		tier: 'C',
 		note: 'Taken at par with the Indian rupee, on which it was based. In March 1920 it was fixed at about 2s 4d, before the florin replaced it at 2s.',
 		cite: doc(
