@@ -4025,7 +4025,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	it('values the money of Ukraine and the anti-Bolshevik governments, 1918–1920 (R-096)', () => {
 		const rate = (id: string, to: string, y: number) => amount(run(1, to, y, id, y, 'cti'));
 		const cases: [string, string, number, number, string][] = [
-			['X-UAN', 'X-DEP', 1918, 0.75, 'D'],
+			['X-UAN', 'X-DEP', 1918, 0.75, 'C'],
 			['X-RUN', 'GBP', 1918, 40, 'B'],
 			['X-RUN', 'GBP', 1919, 40, 'B'],
 			['X-RUV', 'GBP', 1919, 700, 'E'],

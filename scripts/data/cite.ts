@@ -1309,8 +1309,8 @@ export const DOCS: Record<
 	'hai-nyzhnyk-2013': {
 		citation:
 			'Гай-Нижник П. П. (2013). Фінансова політика уряду Директорії Української Народної Республіки (грудень 1918 – 1921 рр.). Гілея 77, pp. 48–57 (the author’s web copy)',
-		url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
-		text: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		url: 'https://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		text: 'https://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
 		html: true
 	},
 	'hansard-1927-12-08': {

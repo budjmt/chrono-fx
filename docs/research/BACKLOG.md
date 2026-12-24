@@ -1451,7 +1451,7 @@ the Continental dollar ("not worth a Continental"), is not.
 
 - **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): the Continental has its own prices for 1775–1780, C: series Z 557 of _Historical
   Statistics of the United States_ (1975), p. 1196, an index of **wholesale** prices whose war years rest on Philadelphia alone (p. 1166). 78.0, 108.0, 329.6, 598.1, 2,969.1, 10,544.1
-  (1850–59 = 100). 1781 (5,085.8) mixes two moneys and is left out. Economy `US-CON`, not joined to later prices.
+  (1850–59 = 100). 1781 (5,085.8) mixes two moneys and is left out. 1777, 1779 and 1780 show at D, as high-inflation years do (spec §6.4). Economy `US-CON`, not joined to later prices.
   The new emission of 1780: no Philadelphia quotation of the bills was found; Webster (1791, pp. 174, 179 and 183) gives a near check, Pennsylvania's own bills at 3 to one in coin on 2 May 1781 and 4 a week
   later, now in the note; the value for 1781 stays 3.09, D.
   **Blocked:** monthly values need a monthly price index, and the only one known is Bezanson, _Prices and Inflation during the American Revolution_ (1951). It is on archive.org on loan only

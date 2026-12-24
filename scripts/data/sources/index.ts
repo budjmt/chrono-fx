@@ -4579,7 +4579,7 @@ export const SOURCES: Record<string, Source> = {
 	'hai-nyzhnyk-2013': {
 		id: 'hai-nyzhnyk-2013',
 		name: 'Hai-Nyzhnyk, on the finances of the Directory, 1918–1921 (2013): the karbovanets in gold',
-		url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		url: 'https://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
 		license: '© the author; figures cited as facts, with short quotes',
 		ref: {
 			type: 'article',
@@ -4589,7 +4589,7 @@ export const SOURCES: Record<string, Source> = {
 				'Finansova polityka uriadu Dyrektorii Ukrainskoi Narodnoi Respubliky (hruden 1918 – 1921 rr.)',
 			container: 'Hileia 77',
 			detail: 'pp. 48–57',
-			url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php'
+			url: 'https://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php'
 		}
 	},
 	'frus-1918-russia': {
