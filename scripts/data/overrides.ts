@@ -102,6 +102,8 @@ export const OVERRIDES: Record<string, Override> = {
 		economy: 'RU',
 		economyProxy: true
 	},
+	// The central bank's list of old notes writes “m$n” (CITED_SYMBOLS has the sign of its years).
+	ARM: { aliases: ['m$n'] },
 	XEU: {
 		symbol: '₠',
 		aliases: ['ECU', 'European Currency Unit', 'basket'],
@@ -11571,6 +11573,36 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-056
+	HTG: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Haïti, Code d’hygiène, d’assistance publique et sociale (Port-au-Prince: Impr. de l’État, 1954), image 59',
+			'https://archive.org/details/codedhyginedas00hait/page/n59',
+			'la somme de G. 1.500.000 (somme qui au taux d’échange de 5 Gourdes'
+		)
+	},
+	// R-056
+	CYP: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Cyprus, Annual medical and sanitary report for 1936 (Nicosia: Government Printing Office), image 10',
+			'https://archive.org/details/b31481188/page/n10',
+			'resulted in £1,933. 16s. 6p. being paid into revenue'
+		)
+	},
+	// R-056
+	'X-TNF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'L’évolution économique de la Tunisie (Tunis: Imprimerie Rapide, 1921), image 35',
+			'https://archive.org/details/IA41546425_0051/page/n35',
+			'la somme de 851.827 fr. contre 22.896 fr.'
+		)
+	},
 	// R-059: beside the pence of an exchequer account.
 	'X-XEP': {
 		position: 'after',
@@ -15706,7 +15738,24 @@ export const CITED_SYMBOLS: Record<
 	},
 	'X-IDP': {
 		symbol: 'Rp',
-		cite: wiki('Indonesian rupiah', 'Its symbol, Rp, is placed before the amount.')
+		cite: read(
+			'Sedjarah pemerintahan kota Djakarta (Djakarta: Kotapradja Djakarta Raja, 1958), image 201',
+			'https://archive.org/details/SedjarahpemerintahankotaDjakarta/page/n201',
+			'Tahun 1950 — Rp. 35.583.545,—'
+		),
+		also: [
+			read(
+				'Mingguan Djaja (Djakarta), 16 September 1965, image 6',
+				'https://archive.org/details/MingguanDjaja/page/n6',
+				'sumbangan sedikitnja Rp. 1 miljar'
+			),
+			read(
+				'Tan Thiam H., Ichtiar kearah standardisasi tjara-tjara pemeriksaan laboratorium mengenai Mycobacterium tuberculosis (Djakarta, 1957), image 97',
+				'https://archive.org/details/IA40154818_0024/page/n97',
+				'kurang dari Rp. 500,— sebulan'
+			)
+		],
+		note: 'Print of its years adds a full stop: “Rp. 500,—”.'
 	},
 	// Pakistani papers print Rs, not the ligature ₨.
 	PKR: {
@@ -15829,7 +15878,14 @@ export const CITED_SYMBOLS: Record<
 			'Preço — Moçambique: 75,00 MT'
 		)
 	},
-	SLL: { symbol: 'Le', cite: wiki('Sierra Leonean leone', 'The leone is abbreviated as Le') },
+	SLL: {
+		symbol: 'Le',
+		cite: read(
+			'Bank of Sierra Leone, Annual report 2015 (Freetown), p. 5 of the file',
+			'https://bsl.gov.sl/BSL%20ANNUAL%20REPORT%20-%202015.pdf',
+			'government allocated Le45.9bn to support recovery in this sector'
+		)
+	},
 	STD: {
 		symbol: 'Dbs',
 		cite: read(
@@ -15864,13 +15920,22 @@ export const CITED_SYMBOLS: Record<
 	},
 	ZMK: {
 		symbol: 'K',
-		cite: wiki('Zambian kwacha', "During this period, the old currency was denoted by 'K'")
+		cite: read(
+			'Zambia, Budget address for 2008 to the National Assembly (Lusaka, 25 January 2008), p. 2',
+			'https://www.parliament.gov.zm/sites/default/files/images/publication_docs/2008%20Budget%20Speech.pdf',
+			'domestic borrowing amounted to K437 billion'
+		),
+		also: read(
+			'Zambia, Ministry of Finance and National Planning, Economic report 2008 (Lusaka, February 2009), p. 10 of the file',
+			'https://www.istmat.org/files/uploads/63541/2008_zambia_annual_economic_report.pdf',
+			'grew by 6.0 percent to K3,777.2 billion in 2008'
+		)
 	},
 	// As written in the countries themselves, where CLDR's English data has another form (₤, RF, USh,
 	// ZK, CFPF, ₯) or none. Each was seen in at least two documents
 	// (docs/currency-audit-progress.json lists them); one is quoted here.
-	// Where documents write only the code (SRD, MOP), CLDR's symbol in the home locale is used
-	// instead ($, MOP$); a symbol that is just the ISO code is a last resort (SIT).
+	// Where documents write only the code (SRD), CLDR's symbol in the home locale is used
+	// instead ($); a symbol that is just the ISO code is a last resort (SIT).
 	DJF: {
 		symbol: 'FDJ',
 		cite: read(
@@ -16303,6 +16368,642 @@ export const CITED_SYMBOLS: Record<
 			'https://commons.wikimedia.org/wiki/File:1_Gu%C3%A0n_(1000_w%C3%A9n)_-_Treasury_of_the_Ming_Dynasty_(1368-1399)_01.jpg',
 			'壹貫'
 		)
+	},
+	// R-056, 2026-12-24: writing of each currency’s own years and country, read on the page images.
+	CLE: {
+		symbol: 'Eº',
+		cite: read(
+			'La Nación (Santiago), 25 September 1971, p. 8',
+			'https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0633.pdf',
+			'fijó en Eº 12,50 el precio máximo de venta al público del kilo de tomates'
+		),
+		also: [
+			read(
+				'La Nación (Santiago), 30 December 1971, p. 4',
+				'https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0729.pdf',
+				'entregue al de Vivienda la suma de Eº 390.972.090'
+			),
+			read(
+				'La Nación (Santiago), 26 January 1972, p. 1 (masthead)',
+				'https://arpa.udp.cl/uploads/r/cenfoto-udp/6/f/4/6f406682a1077320fb0218d71dbf0291a57d304e2b5ce67179a04345e2903edc/LN_1972_01_26_flat.pdf',
+				'Provincia Santiago: Eº 2,30'
+			)
+		]
+	},
+	ARP: {
+		symbol: '$a',
+		cite: read(
+			'Banco Central de la República Argentina, Comunicación “A” 450, 10 February 1984, p. 1',
+			'https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A0450.pdf',
+			'Comunicación “A” 399 en $a 600.000'
+		),
+		also: read(
+			'K64 Computación (Buenos Aires), no. 1, April 1985, image 2',
+			'https://archive.org/details/K64Computacion/page/n2',
+			'Precio de este ejemplar: $a 800'
+		)
+	},
+	ARA: {
+		symbol: '₳',
+		cite: read(
+			'Banco Central de la República Argentina, Comunicación “A” 1600, 3 January 1990, p. 3',
+			'https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A1600.pdf',
+			'Ventas anuales (sin IVA ni Impuestos Internos): ₳ 157.200.000.-'
+		)
+	},
+	BRB: {
+		symbol: 'Cr$',
+		cite: read(
+			'Banco Central do Brasil, Resolução nº 330, 16 July 1975, p. 1',
+			'https://www.bcb.gov.br/pre/normativos/res/1975/pdf/res_0330_v1_O.pdf',
+			'no valor de Cr$600.000.000,00 (seiscentos milhões de cruzeiros)'
+		),
+		also: [
+			read(
+				'Revista Monitor de Rádio e Televisão, no. 296 (São Paulo, December 1972), advertisement, image 23',
+				'https://archive.org/details/MRTV296Dez1972/page/n23',
+				'Cr$ 18,50'
+			),
+			read(
+				'Boletim do Banco Central do Brasil, July 1970, subscription price, image 127',
+				'https://archive.org/details/boletimdobancoce0000banc_1_julhd1970/page/n127',
+				'Brasil — Cr$ 30,00'
+			)
+		]
+	},
+	BRC: {
+		symbol: 'Cz$',
+		cite: read(
+			'Secretaria da Receita Federal, Imposto de Renda, Pessoas Jurídicas, exercício 1988 (Brasília: Imprensa Nacional), image 429',
+			'https://archive.org/details/imrendapessjur1988minif/page/n429',
+			'VALORES EM CZ$ 1.000'
+		),
+		also: read(
+			'Brasil Açucareiro (Rio de Janeiro: Instituto do Açúcar e do Álcool, January 1987), image 3',
+			'https://archive.org/details/brasilacuca1987jan/page/n3',
+			'ao preço de Cz$ 100,00 por exemplar'
+		)
+	},
+	BRN: {
+		symbol: 'NCz$',
+		cite: read(
+			'Almanaque Disney no. 213 (São Paulo: Editora Abril, February 1989), cover price',
+			'https://archive.org/details/almanaque-disney-213-fevereiro-1989/page/n0',
+			'NCz$ 0,63'
+		),
+		also: read(
+			'Almanaque Disney no. 218 (São Paulo: Editora Abril, July 1989), cover price',
+			'https://archive.org/details/almanaque-disney-218-julho-1989/page/n0',
+			'NCz$ 1,80'
+		)
+	},
+	BRR: {
+		symbol: 'CR$',
+		cite: read(
+			'Eletrônica Total no. 68 (São Paulo, May 1994), advertisement, image 12',
+			'https://archive.org/details/eletr-total-68/page/n12',
+			'Até 28/05/94 - CR$ 69.500,00'
+		)
+	},
+	BRE: {
+		symbol: 'Cr$',
+		cite: read(
+			'Ação Games no. 12 (São Paulo, April 1992), advertisement, image 50',
+			'https://archive.org/details/acao-games-12-abril-1992/page/n50',
+			'vale postal no valor de Cr$ 35.000,00'
+		),
+		also: [
+			read(
+				'Games’ Feras no. 1 (Rio de Janeiro: Manchete, 1992), advertisement, image 66',
+				'https://archive.org/details/games-feras-1/page/n66',
+				'Este preço de Cr$ 30.000,00 é válido até o dia 03/02/92'
+			),
+			read(
+				'Balanços Gerais da União, exercício de 1990, vol. 1 (Brasília: Imprensa Nacional, 1991), image 59',
+				'https://archive.org/details/BalanosberaisdalRooo_2_oooBasbrazGerunV11990/page/n59',
+				'cujos salários não excedessem Cr$ 23.017,30'
+			)
+		]
+	},
+	BRZ: {
+		symbol: 'Cr$',
+		cite: read(
+			'Manaus Magazine, October–December 1965, advertisement, image 111',
+			'https://archive.org/details/manaus-magazine-1965-out-dez/page/n111',
+			'Preço — Cr$ 69.000'
+		),
+		also: [
+			read(
+				'Balanços Gerais da União relativos ao exercício de 1952 (Rio de Janeiro: Departamento de Imprensa Nacional, 1953), image 24',
+				'https://archive.org/details/balger1952vol1uni/page/n24',
+				'a despender Cr$ 28.565.846.641,80'
+			),
+			read(
+				'Banco Central da República do Brasil, Resolução nº 5, 26 August 1965, p. 1',
+				'https://www.bcb.gov.br/pre/normativos/res/1965/pdf/res_0005_v1_O.pdf',
+				'crédito rural de valor até Cr$3.300.000 (três milhões e trezentos mil cruzeiros)'
+			)
+		]
+	},
+	HTG: {
+		symbol: 'G.',
+		cite: read(
+			'Haïti, Code d’hygiène, d’assistance publique et sociale (Port-au-Prince: Impr. de l’État, 1954), image 59',
+			'https://archive.org/details/codedhyginedas00hait/page/n59',
+			'la somme de G. 1.500.000 (somme qui au taux d’échange de 5 Gourdes'
+		),
+		also: [
+			read(
+				'Recueil des lois et actes de la République d’Haïti de 1887 à 1904 (Port-au-Prince: chez l’auteur, 1912), image 63',
+				'https://archive.org/details/recueildesloiset00hait/page/n63',
+				's’élevant par mois à la somme de G.1,385.65'
+			),
+			read(
+				'Banque de la République d’Haïti, Législation des banques et des institutions financières (Port-au-Prince, 1985), image 68',
+				'https://archive.org/details/lgislationdesb00hait/page/n68',
+				'billets à Gdes 750.000.000,00'
+			)
+		],
+		note: '“Gdes” is also printed, and “G” in the finance ministry’s tables of 2026.'
+	},
+	CUP: {
+		symbol: '$',
+		cite: read(
+			'Código de Defensa Social (La Habana: J. Montero, 1939), the publisher’s price list, image 7',
+			'https://archive.org/details/codigodedefensas00cuba/page/n7',
+			['465 págs.', '$4.00']
+		)
+	},
+	VEB: {
+		symbol: 'Bs.',
+		cite: read(
+			'Venezuela al día (Caracas: Imprenta Bolívar, 1928), image 237',
+			'https://archive.org/details/venezuelaaldaven00viva/page/n237',
+			['Departamento de Relaciones Interiores', 'Bs. 13.791.302,84']
+		)
+	},
+	'X-BRS': {
+		symbol: '$',
+		cite: read(
+			'A Lavoura: boletim da Sociedade Nacional de Agricultura (Rio de Janeiro), January–February 1908, price list, image 66',
+			'https://archive.org/details/lavouraboletimda12soci/page/n66',
+			['Dito 2ª', '1$700']
+		),
+		also: read(
+			'Relatorio da Directoria Provisoria da Companhia Mogyana (Mogi Mirim, Typographia do Progresso, 1873), p. 4',
+			'https://archive.org/details/ciamogiana1873set/page/n3',
+			'entrando para o cofre da Companhia a quantia de Rs. 107:910$000'
+		),
+		note: 'The $ stands between the thousands and the units, often with “Rs.” before the amount.'
+	},
+	CYP: {
+		symbol: '£',
+		cite: read(
+			'Cyprus, Annual medical and sanitary report for 1936 (Nicosia: Government Printing Office), image 10',
+			'https://archive.org/details/b31481188/page/n10',
+			'resulted in £1,933. 16s. 6p. being paid into revenue'
+		),
+		also: read(
+			'Cyprus, Annual medical and sanitary report for 1944 (Nicosia: Government Printing Office), image 2',
+			'https://archive.org/details/b31481267/page/n2',
+			'£26,232 .. £25,803 .. £25,576'
+		)
+	},
+	'X-NIG': {
+		symbol: 'ƒ',
+		cite: read(
+			'K. Heyne, De nuttige planten van Nederlandsch-Indië (Batavia, 1922), image 62',
+			'https://archive.org/details/denuttigeplanten1922heyn/page/n62',
+			'voor ƒ 20'
+		),
+		also: read(
+			'K. Heyne, De nuttige planten van Nederlandsch-Indië, vol. 2 (Batavia: Ruygrok, 1916; for the government’s Museum voor Economische Botanie), image 49',
+			'https://archive.org/details/denuttigeplanten02heyn/page/n49',
+			'dan ƒ 3.— pp. voor te maken is'
+		)
+	},
+	'X-ICP': {
+		symbol: '$',
+		cite: read(
+			'Bulletin économique de l’Indochine (Hanoi; volume printed 1901), image 12',
+			'https://archive.org/details/bulletinconomiq00forgoog/page/n12',
+			'ne dépasseront par 6,286 $ 71'
+		),
+		also: read(
+			'P. Doumer, Situation de l’Indo-Chine (1897–1901) (Hanoi: F. H. Schneider, 1902), table, image 160',
+			'https://archive.org/details/situationdelind00doumgoog/page/n160',
+			'4.889.672 $ 40'
+		)
+	},
+	'X-CLS': {
+		symbol: '$',
+		cite: read(
+			'Diccionario personal de Chile, con el suplemento de 1924 (Santiago), image 57',
+			'https://archive.org/details/diccionarioperso00unse/page/n57',
+			'avaluado en $ 450,000'
+		),
+		also: read(
+			'Revista chilena de historia natural, vol. 25 (Santiago), publisher’s notice, image 5',
+			'https://archive.org/details/revistachilenade25muse/page/n5',
+			'Empastada en tela $ 10.00'
+		)
+	},
+	ARM: {
+		symbol: '$ m/n',
+		cite: read(
+			'Don Quijote (Buenos Aires), 16 February 1884, subscription price, image 346',
+			'https://archive.org/details/3944954.1/page/n346',
+			'Suscrición por trimestre adelantado. $ m/n 1.00'
+		),
+		also: read(
+			'Censo general de la ciudad de Buenos Aires, vol. 3 (Buenos Aires, 1910), table head, image 302',
+			'https://archive.org/details/censogeneraldep00martgoog/page/n302',
+			'Valor efectivo $ m/n.'
+		),
+		note: 'Short for pesos moneda nacional. The central bank’s list of old notes writes “m$n”.'
+	},
+	PEI: {
+		symbol: 'I/.',
+		cite: read(
+			'Oiga no. 405 (Lima), 11 July 1988, image 103',
+			'https://archive.org/details/oiga07111988/page/n103',
+			'Las entradas para el público cuestan I/. 500 y para los socios y alumnos I/. 350'
+		),
+		also: read(
+			'Actualidad Sanmarquina, January–February 1990 (Lima: Universidad Nacional Mayor de San Marcos), schedule of fees, image 18',
+			'https://archive.org/details/actualidad_202405/page/n18',
+			'I/. 3,000.oo'
+		),
+		note: 'Peruvian print of its years puts a stroke before the full stop: “I/. 500”.'
+	},
+	'X-NFD': {
+		symbol: '$',
+		cite: read(
+			'The Newfoundland Quarterly, vol. 4 (St. John’s), advertisement, image 39',
+			'https://archive.org/details/v4t6newfoundlandquar04stjouoft/page/n39',
+			['5 lb. boxes', '$1.50']
+		),
+		also: read(
+			'Report of the Newfoundland seal-fishery from 1863 to 1894 (St. John’s, 1894), image 11',
+			'https://archive.org/details/cihm_13163/page/n11',
+			'Net value $94,927.35'
+		)
+	},
+	'X-SKD': {
+		symbol: '$',
+		cite: read(
+			'Annual report of the Sarawak Government Medical Department for 1924 (Kuching: Government Printing Office), image 13',
+			'https://archive.org/details/b31478657/page/n13',
+			'Salaries $8,223.50'
+		),
+		also: [
+			read(
+				'Annual report of the Sarawak Medical Department for 1948 (Kuching: Government Printing Office), image 11',
+				'https://archive.org/details/b31717317/page/n11',
+				'Medical and Health Services was $1,040,176'
+			),
+			read(
+				'The Sarawak Museum Journal, vol. 1 (Kuching, 1911–13), image 284',
+				'https://archive.org/details/sarawakmuseu119111913kuch/page/n284',
+				'With prices of $60 and more per pikul for white pepper'
+			)
+		]
+	},
+	'X-NFP': {
+		symbol: '£',
+		cite: read(
+			'Fourteenth annual report of the Newfoundland Church Society, 3 July 1855 (St. John’s), image 11',
+			'https://archive.org/details/cihm_40002/page/n11',
+			'contributing £30 per annum to the Society’s funds'
+		),
+		also: [
+			read(
+				'M. H. Warren, Lecture on Newfoundland and its fisheries (St. John’s, 1853), image 10',
+				'https://archive.org/details/cihm_34141/page/n10',
+				'the exports from Newfoundland sold for £2,830,000'
+			),
+			read(
+				'Select cases from the records of the Supreme Court of Newfoundland (St. John’s, 1829), image 60',
+				'https://archive.org/details/cihm_94106/page/n60',
+				'amounting to the sum of £3,420 had become due'
+			)
+		]
+	},
+	'X-MYN': {
+		symbol: '$',
+		cite: read(
+			'Report on the “birds’ nest” caves and industry of British North Borneo (Jesselton, 1931), image 10',
+			'https://archive.org/details/Reportonquotbir00Chas/page/n10',
+			['1926', '$39,497.00']
+		),
+		also: read(
+			'North Borneo, Annual report of the Medical Department for 1937 (Sandakan: Government Printing Office), image 20',
+			'https://archive.org/details/b31480871/page/n20',
+			'$18,960.45 compared with $13,988.90'
+		)
+	},
+	'X-TNF': {
+		symbol: 'fr.',
+		cite: read(
+			'L’évolution économique de la Tunisie (Tunis: Imprimerie Rapide, 1921), image 35',
+			'https://archive.org/details/IA41546425_0051/page/n35',
+			'la somme de 851.827 fr. contre 22.896 fr.'
+		),
+		also: [
+			read(
+				'Prix courant … de graines & horticulture (Tunis: Établissement d’horticulture de Saint-Henry, winter 1922 – spring 1923), image 15',
+				'https://archive.org/details/CAT109916848736607426/page/n15',
+				'le cent, 20 fr.'
+			),
+			read(
+				'Les allocations familiales en Tunisie (Tunis, 1953), image 62',
+				'https://archive.org/details/IA41553217_0009/page/n62',
+				'fixé à 12.000 frs de salaire par trimestre'
+			)
+		],
+		note: '“frs” is also printed.'
+	},
+	'X-DZR': {
+		symbol: 'fr.',
+		cite: read(
+			'Bulletin officiel du gouvernement général de l’Algérie, 1874 (Alger), image 240',
+			'https://archive.org/details/bulletinofficie13algegoog/page/n240',
+			'De 2,400 fr. au sieur Pisier'
+		),
+		also: [
+			read(
+				'Grammaire bambara (Maison-Carrée, Algiers: imprimerie des missionnaires d’Afrique, 1913), image 78',
+				'https://archive.org/details/grammairebambar00sauvgoog/page/n78',
+				'40 pièces de 5 fr.) 200 fr.'
+			),
+			read(
+				'Documents pour servir à l’étude du nord ouest africain, gathered by order of the governor general (Algiers, 1894), a table headed fr., image 596',
+				'https://archive.org/details/documentspourser00lama/page/n596',
+				'fr. 80.000'
+			)
+		]
+	},
+	'X-HUP': {
+		symbol: 'P',
+		cite: read(
+			'Zsidó évkönyv for 1929 (Budapest), cover price',
+			'https://archive.org/details/zsidoevkonyv3192unse/page/n0',
+			'Ára P 7.50'
+		)
+	},
+	'X-CZB': {
+		symbol: 'K',
+		cite: read(
+			'Stavba českých dálnic (Praha: Spolek inženýrů, 1939), table headed K, image 26',
+			'https://archive.org/details/stavba_ceskych_dalnic/page/n26',
+			['K', 'Hrabě a Lozovský, Praha 16,197.685,40']
+		),
+		also: read(
+			'Z vývoje české technické tvorby (Praha: Spolek českých inženýrů, 1940), advertisement, image 395',
+			'https://archive.org/details/z_vyvoje_ceske_technicke_tvorby/page/n395',
+			'Akciový kapitál K 54,000.000·—'
+		)
+	},
+	'X-DER': {
+		symbol: 'RM',
+		cite: read(
+			'Wilhelm Reuter, Magdeburg, wireless wholesaler’s catalogue 1935/36, image 3',
+			'https://archive.org/details/wilhelmreutermagdeburgkatalog19351936/page/n3',
+			'Mikrophon K. M. 1 . RM 86.—'
+		),
+		also: read(
+			'Duden italiano (Leipzig: Bibliographisches Institut, 1939), publisher’s notice, image 986',
+			'https://archive.org/details/dudenitalianodizweit/page/n986',
+			'Jeder Band 1.80 RM.'
+		),
+		note: 'The documents cited print the plain letters RM, before or after the amount, not the script ℛℳ.'
+	},
+	'X-HIP': {
+		symbol: '$',
+		cite: read(
+			'All about Hawaii: Thrum’s Hawaiian Annual (Honolulu, 1896), image 5',
+			'https://archive.org/details/acp0143.1896.001.umich.edu/page/n5',
+			'over $100,000 in lots have been sold'
+		),
+		also: read(
+			'Reports of decisions rendered by the Supreme Court of the Hawaiian Islands, terms to October 1886, with the rules in effect from April 1887 (Honolulu), image 9',
+			'https://archive.org/details/reportsdecision07courgoog/page/n9',
+			'in the sum of $50 for costs to accrue'
+		)
+	},
+	'X-FJP': {
+		symbol: '£',
+		cite: read(
+			'Report of the Commission appointed to inquire into the decrease of the native population (Suva: Government Printer, 1896), image 110',
+			'https://archive.org/details/b24399401/page/n110',
+			'sugar-cane, £4,768; cotton, £733; copra, £17,048'
+		),
+		also: read(
+			'Fiji, Annual medical and health report for 1937 (Suva: Government Printer), image 9',
+			'https://archive.org/details/b31481322/page/n9',
+			['£40,468 7 4', '£41,028 0 2']
+		)
+	},
+	FJD: {
+		symbol: '$',
+		cite: read(
+			'Fiji, Report of the Medical Department for 1970 (Suva: Government Printing Department), table 3.7.4, image 12',
+			'https://archive.org/details/b31481620/page/n12',
+			['Budgetary provision and expenditure on health in Fijian dollars', '$ 2,209,335']
+		)
+	},
+	'X-MWP': {
+		symbol: '£',
+		cite: read(
+			'Malawi, Ministry of Natural Resources, Development policies and plans, 1965–1969 (Zomba), image 42',
+			'https://archive.org/details/developmentpolic00mala/page/n42',
+			'£85,580'
+		)
+	},
+	XEU: {
+		symbol: 'ECU',
+		cite: read(
+			'Official Journal of the European Communities, C 1, 4 January 1990, price of an Office publication, p. 33 of the file',
+			'https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C:1990:001:FULL',
+			'per single-language volume: ECU 33,75'
+		),
+		also: read(
+			'Court of Auditors of the European Communities, Special Report No 3/90, Official Journal C 160, 29 June 1990, para. 1.1, p. 3 of the file',
+			'https://www.eca.europa.eu/lists/ecadocuments/sr90_03/sr90_03_en.pdf',
+			'The balance of borrowings outstanding at 31 December 1989 was almost 16 000 Mio ECU.'
+		),
+		note: 'The Communities’ own documents print ECU, before or after the amount, not ₠.'
+	},
+	'X-GBP-AU': {
+		symbol: '£',
+		cite: read(
+			'The pastoral possessions of New South Wales (Sydney, 1889), image 106',
+			'https://archive.org/details/pastoralpossessi00hans/page/n106',
+			'Annual rent, £165 19s. 0d. Rate per acre, 3d.'
+		),
+		also: [
+			read(
+				'J. Quick and R. R. Garran, The annotated constitution of the Australian Commonwealth (Sydney, 1901), image 105',
+				'https://archive.org/details/annotatedconstit00quicuoft/page/n105',
+				'the annual value of £15 or leasehold'
+			),
+			read(
+				'The Cyclopedia of Victoria (Melbourne, 1903), image 13',
+				'https://archive.org/details/cyclopediavicto00smitgoog/page/n13',
+				'The civic revenue is £37,895'
+			)
+		]
+	},
+	'X-AUP': {
+		symbol: '£',
+		cite: read(
+			'Australia, Department of Home Affairs, Digest no. 25 (Melbourne, 1916), image 18',
+			'https://archive.org/details/digestno25issued00austrich/page/n18',
+			'Remount Depôt—£1,500—authorized'
+		),
+		also: [
+			read(
+				'The Commonwealth of Australia (Melbourne: Government Printer, 1914), image 422',
+				'https://archive.org/details/commonwealthofau00britrich/page/n422',
+				'many herds are returning £14, £15, and even £20'
+			),
+			read(
+				'E. J. Brady, Australia Unlimited (Melbourne: George Robertson, 1918), image 213',
+				'https://archive.org/details/australiaunlimit00bradrich/page/n213',
+				'price of a ton of potatoes is £3 in Grafton'
+			)
+		]
+	},
+	'X-GBP-NZ': {
+		symbol: '£',
+		cite: read(
+			'New Zealand Official Year-Book 1906 (Wellington: Government Printer), image 41',
+			'https://archive.org/details/newzealandoffic12deptgoog/page/n41',
+			'His salary is £5,000'
+		),
+		also: read(
+			'Reminiscences of the early settlement of Dunedin and South Otago (Dunedin, 1912), image 82',
+			'https://archive.org/details/reminiscencesofe00duneiala/page/n82',
+			'but then it cost £80'
+		)
+	},
+	'X-NZP': {
+		symbol: '£',
+		cite: read(
+			'Yates’ annual, 1939 (Auckland: Arthur Yates & Co.), seed price list, image 66',
+			'https://archive.org/details/CAT31354502/page/n66',
+			['Aberbrothock', '13/6 £13/-/-']
+		)
+	},
+	'X-ZAP': {
+		symbol: '£',
+		cite: read(
+			'Union of South Africa, Minutes of evidence of the Eastern Transvaal Natives Land Committee (Cape Town: Cape Times, government printers, 1918), image 125',
+			'https://archive.org/details/minuteseastern00sout/page/n125',
+			'more than £20 a morgen'
+		),
+		also: read(
+			'Journal of the Department of Agriculture, Union of South Africa, vol. 2 (Pretoria: Government Printing and Stationery Office), image 93',
+			'https://archive.org/details/journalofdepartm02sout/page/n93',
+			'the price was as low as £5 per ton'
+		)
+	},
+	'X-BMP': {
+		symbol: '£',
+		cite: read(
+			'O. A. Reade, Plants of the Bermudas (Hamilton: Royal Gazette Office, 1885), image 94',
+			'https://archive.org/details/plantsofbermudas00read/page/n94',
+			'representing a total value of £50,000'
+		)
+	},
+	'X-JMC': {
+		symbol: '£',
+		cite: read(
+			'The consolidated slave law, passed the 22d December, 1826 (Jamaica, 1827), image 11',
+			'https://archive.org/details/consolidatedslav00jama/page/n11',
+			'Imposes a penalty of £100 on the owner'
+		)
+	},
+	'X-GBP-ZA': {
+		symbol: '£',
+		cite: read(
+			'“Cape Times” Law Reports, cases of 1907 in the Supreme Court of the Cape of Good Hope (Cape Town), image 36',
+			'https://archive.org/details/capetimeslawrep07courgoog/page/n36',
+			'damages in the sum of £500'
+		)
+	},
+	'X-JMP': {
+		symbol: '£',
+		cite: read(
+			'The Handbook of Jamaica for 1903 (Kingston: Government Printing Office), image 98',
+			'https://archive.org/details/handbookjamaica03unkngoog/page/n98',
+			'of the Auditor General is £800'
+		)
+	},
+	'X-XWD': {
+		symbol: '$',
+		cite: read(
+			'Trinidad and Tobago, Medical and sanitary report for 1952 (Trinidad: Government Printing Office, 1954), image 6',
+			'https://archive.org/details/b31483379/page/n6',
+			'expenditure will be reduced by nearly $17,540'
+		),
+		also: read(
+			'Port of Spain, Administration report of the Public Health Department for 1951, image 47',
+			'https://archive.org/details/b31487555/page/n47',
+			'Average cost per cesspit emptied : $13.73'
+		),
+		note: 'Trinidad’s own reports write a plain $, not BWI$.'
+	},
+	'X-PEL': {
+		symbol: 'Lp.',
+		cite: read(
+			'Mercurio peruano, vol. 1 (Lima, 1918), image 105',
+			'https://archive.org/details/a1mercurioperua01limauoft/page/n105',
+			'cerca de Lp.3.000,000'
+		),
+		also: read(
+			'Loreto: apuntes geográficos, históricos, estadísticos, políticos y sociales (Lima: La Revista, 1908), image 263',
+			'https://archive.org/details/loretoapuntesge00fuengoog/page/n263',
+			'Lp. 148,000:0:00'
+		)
+	},
+	'X-CAP': {
+		symbol: '£',
+		cite: read(
+			'The Canada directory (Montreal: John Lovell, 1851), image 172',
+			'https://archive.org/details/canadadirectoryc00montuoft/page/n172',
+			'Board and Education, £25 to £30 per Annum'
+		)
+	},
+	UZS: {
+		symbol: 'soʻm',
+		cite: read(
+			'Lex.uz, Uzbekistan’s national database of legislation, the base calculation amount for 2026',
+			'https://www.lex.uz/ru/bhm',
+			'440 000 so‘m'
+		)
+	},
+	MOP: {
+		symbol: 'MOP$',
+		cite: read(
+			'Court of Final Appeal, Macao, case 32/2018, judgment, p. 4',
+			'https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf',
+			'每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金'
+		),
+		also: read(
+			'Court of Second Instance, Macao, case 553/2021, judgment, p. 3',
+			'https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf',
+			'MOP$7,000.00'
+		)
+	},
+	ALL: {
+		symbol: 'Lek',
+		cite: read(
+			'Albagame, an Albanian games shop, its price list, read in December 2026',
+			'https://www.albagame.al/',
+			'7,999 Lek'
+		),
+		note: 'Shops print “Lek”, “Lekë” (the plural) and “L”.'
 	}
 };
 

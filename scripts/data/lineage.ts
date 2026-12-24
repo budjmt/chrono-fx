@@ -6354,7 +6354,7 @@ export const PRE_ISO: Currency[] = [
 			'Grenada',
 			'Saint Lucia'
 		],
-		symbol: 'BWI$',
+		symbol: '$',
 		minorUnits: 2,
 		issuers: ['TT', 'BB', 'GY', 'GD', 'LC', 'VC', 'DM', 'KN', 'AG', 'MS'],
 		region: 'americas',

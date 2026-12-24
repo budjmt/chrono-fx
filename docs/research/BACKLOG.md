@@ -3411,6 +3411,25 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   where documents write the symbol differently.
 - **Acceptance:** S1, S4, S5; results in the shape of the progress file's `symbols` entries, so they can be merged.
 
+- **Batch of 2026-12-24 by Claude Code:** signs for 51 currencies cited to writing of their own years and country, read on
+  the page images or, for shops and databases of today, on the page. The Internet Archive's full-text search was down, so items
+  were found by place and date of printing. The audit's list now has 390 pairs: 233 verified, 84 uncertain, 73 unchecked.
+  - Signs changed: PEI `I/.`, ARM `$ m/n` (too long for a badge, which shows ARM), HTG `G.`, X-XWD `$`, X-DER `RM`, XEU
+    `ECU`, X-BRS `$` (amounts still read "Rs 1$700"), X-DZR and X-TNF `fr.`, ALL `Lek`. HTG and CYP now stand before the
+    amount and X-TNF after it, as printed. X-IDP keeps `Rp`; print of its years has "Rp.".
+  - Still wanted: a third document for HTG, ARM, PEI, X-TNF, X-HIP, X-CLS, X-NFD, X-GBP-NZ, X-PEL and FJD; a second
+    publisher for XEU, X-NIG, X-ICP, X-MYN, X-FJP, X-ZAP and X-CZB; two more documents for ARA, CUP, X-HUP, X-MWP, X-NZP,
+    X-BMP, X-JMC, X-GBP-ZA, X-JMP and X-CAP. X-SKD, X-MYN, X-FJP, X-MWP and X-XWD rest on colonial government reports, to be
+    replaced or joined by local people's writing.
+  - Leads, signs unchanged: TZS "Shs. 5/-" (_Darlite_, Dar es Salaam, 1969, `sim_darlite_1969_3_index`, image 2); MTP
+    "£12,000" (Zammit, _Malta_, Valletta, 1926, image 319); SVC "¢ 100.000" (Legislative Assembly's decree 504 of 1993,
+    tariff, p. 2); X-PAP "£P.319,555" (Jewish Agency, _Statistical handbook of Middle Eastern countries_, Jerusalem, 1945,
+    p. 26). X-ICP's documents set `$` between the piastres and the cents ("6,286 $ 71"), which the app doesn't.
+  - Unread leads, seen in the text layer only: X-XMB `$` (`b31833792`, 1953; `b31415738`, 1964); X-BCD `$` (`cihm_14501`,
+    1870); X-GHN `£G` (`b31841545`); X-PLM `mk.`; X-BCF `fr.`.
+  - Rejected: an Irish school society's report catalogued as 1813 (X-IEO), whose page is in the fifteenth report, of 1827;
+    "Ltq." for X-OTL, printed in London; the web text of the Brazilian central bank's Resolução 2010, which swaps CR$ and cr$.
+
 <a id="r-057"></a>
 
 ### R-057 · Symbols for codes that have none
@@ -3866,6 +3885,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - **Settled:** X-KPA takes the word `원`, as MDL takes "lei" (the user, 2026-12-17).
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
+
+- **2026-12-24 by Claude Code:** the last three of the first list are cited: UZS `soʻm` (Lex.uz), MOP `MOP$` (judgments of
+  Macao's courts; the press and hotels write the code, MOP) and ALL `Lek`, short enough for a badge, with "Lekë" and "L" in
+  its note. ALL has one shop's list only. Left: the currencies that still have no sign, mostly ancient and medieval, and
+  the leads above.
 
 <a id="r-058"></a>
 
@@ -5648,6 +5672,10 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   1930s; `graficki_almanah_1926-jakov_keimel` gives wages of 1933, so it isn't of 1926.
 - **Not counted:** Stern's _Die Arbitrage_ (Leipzig, 1911) for X-AHK and the Gazeta Lwowska of 1831 for X-PLO, printed abroad;
   Paraguay's Revista mensual of 1896, whose trade figures are in gold pesos.
+
+- **2026-12-24 by Claude Code:** the batch in R-056 came in with three documents each for CLE, BRB, BRE, BRZ, HTG, X-SKD,
+  X-NFP, X-GBP-AU, X-AUP, X-IDP, X-DZR and X-TNF. CLE's are all from _La Nación_, so it needs another publisher. The entries
+  that had one source before that day, about 200, are still to do.
 
 <a id="r-124"></a>
 

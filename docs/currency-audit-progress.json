@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 97,
-		"verified": 217,
-		"uncertain": 67
+		"unchecked": 73,
+		"verified": 233,
+		"uncertain": 84
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -278,33 +278,23 @@
 			}
 		},
 		{
-			"id": "symbol:ALL:Lekë",
+			"id": "symbol:ALL:Lek",
 			"kind": "symbol",
 			"currency": "ALL",
 			"country": "AL",
 			"name": "Albanian Lek",
-			"symbol": "Lekë",
+			"symbol": "Lek",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://www.foleja.al/GOG-200001601/Cante-shopper-per-femra-Armani-Exchange-XW001481-AF17290-e-zeze",
-					"written": "400 Lekë",
-					"quote": "nueshmëria: 4 Transporti: FALAS Brendi 11,800 L Përfshinë TVSH 20% 14,200 L Ju kurseni: 2 400 Lekë -17 % Data e dorëzimit llogaritet nga momenti kur stoku i p"
-				},
-				{
-					"url": "https://www.adrionltd.com/",
-					"written": "2.490 Lekë",
-					"quote": "S 1977-1984 shkenca shoqërore dhe zhvillimi individual sociologji dhe psikologji filozofi 2.490 Lekë 2.241 Lekë -10% Shtoje në Shportë EROS AND CIVILIZATION: A"
-				},
-				{
-					"url": "https://www.adrionltd.com/al/p/xfrwrcjzxx",
-					"written": "2.990 Lekë",
-					"quote": "026-2027 18M WEEKLY NOTEBOOK LARGE S.RED SOFT kancelari dhe dhurata kalendarë dhe axhenda 2.990 Lekë 2.691 Lekë -10% Shtoje në Shportë 2026-2027 18M LORD OF THE"
+					"url": "https://www.albagame.al/",
+					"written": "7,999 Lek",
+					"quote": "7,999 Lek"
 				}
 			],
-			"status": "verified",
+			"status": "uncertain",
 			"written_instead": {
 				"lekë": [
 					{
@@ -316,6 +306,23 @@
 						"url": "https://euronews.al/",
 						"written": "120 lekë",
 						"quote": "Calja: Ëndrra mbetet suksesi në Lojërat Olimpike Një produkt i shportës bazë që kushtonte 120 lekë me TVSH 20% do të kushtonte 106 lekë me TVSH 6% All you nee"
+					}
+				],
+				"Lekë": [
+					{
+						"url": "https://www.foleja.al/GOG-200001601/Cante-shopper-per-femra-Armani-Exchange-XW001481-AF17290-e-zeze",
+						"written": "400 Lekë",
+						"quote": "nueshmëria: 4 Transporti: FALAS Brendi 11,800 L Përfshinë TVSH 20% 14,200 L Ju kurseni: 2 400 Lekë -17 % Data e dorëzimit llogaritet nga momenti kur stoku i p"
+					},
+					{
+						"url": "https://www.adrionltd.com/",
+						"written": "2.490 Lekë",
+						"quote": "S 1977-1984 shkenca shoqërore dhe zhvillimi individual sociologji dhe psikologji filozofi 2.490 Lekë 2.241 Lekë -10% Shtoje në Shportë EROS AND CIVILIZATION: A"
+					},
+					{
+						"url": "https://www.adrionltd.com/al/p/xfrwrcjzxx",
+						"written": "2.990 Lekë",
+						"quote": "026-2027 18M WEEKLY NOTEBOOK LARGE S.RED SOFT kancelari dhe dhurata kalendarë dhe axhenda 2.990 Lekë 2.691 Lekë -10% Shtoje në Shportë 2026-2027 18M LORD OF THE"
 					}
 				]
 			}
@@ -467,9 +474,15 @@
 			"symbol": "₳",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A1600.pdf",
+					"written": "₳ 157.200.000.",
+					"quote": "Ventas anuales (sin IVA ni Impuestos Internos): ₳ 157.200.000.-"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
 				"A": [
 					{
@@ -500,24 +513,37 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:ARM:m$n",
+			"id": "symbol:ARM:$ m/n",
 			"kind": "symbol",
 			"currency": "ARM",
 			"country": "AR",
 			"name": "Argentine Peso (1881–1970)",
-			"symbol": "m$n",
+			"symbol": "$ m/n",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
-					"url": "https://www.bcra.gob.ar/en/banknotes-and-coins-previous-issues/",
-					"written": "1 m$n",
-					"quote": "1/1966 01/07/1966 20 cents 1896 31/01/1967 01/04/1967 50 cents 1941 31/01/1969 29/03/1978 1 m$n 1957 01/10/1974 29/03/1978 5 m$n 1961 12/04/1976 29/03/1978"
+					"url": "https://archive.org/details/3944954.1/page/n346",
+					"written": "$ m/n 1.00",
+					"quote": "Suscrición por trimestre adelantado. $ m/n 1.00"
+				},
+				{
+					"url": "https://archive.org/details/censogeneraldep00martgoog/page/n302",
+					"written": "$ m/n",
+					"quote": "Valor efectivo $ m/n."
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"m$n": [
+					{
+						"url": "https://www.bcra.gob.ar/en/banknotes-and-coins-previous-issues/",
+						"written": "1 m$n",
+						"quote": "1/1966 01/07/1966 20 cents 1896 31/01/1967 01/04/1967 50 cents 1941 31/01/1969 29/03/1978 1 m$n 1957 01/10/1974 29/03/1978 5 m$n 1961 12/04/1976 29/03/1978"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:ARP:$a",
@@ -528,7 +554,7 @@
 			"symbol": "$a",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.argentina.gob.ar/normativa/nacional/norma-27033/texto",
@@ -539,9 +565,19 @@
 					"url": "https://www.argentina.gob.ar/normativa/nacional/norma-179678/texto",
 					"written": "$a 300",
 					"quote": "– El suplemento instituido en el artículo anterior será de trescientos pesos argentinos ($a 300) para las jubilaciones y pensiones mínimas a cargo de las C"
+				},
+				{
+					"url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A0450.pdf",
+					"written": "$a 600.000",
+					"quote": "Comunicación “A” 399 en $a 600.000"
+				},
+				{
+					"url": "https://archive.org/details/K64Computacion/page/n2",
+					"written": "$a 800",
+					"quote": "Precio de este ejemplar: $a 800"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1384,9 +1420,25 @@
 			"symbol": "Cr$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.bcb.gov.br/pre/normativos/res/1975/pdf/res_0330_v1_O.pdf",
+					"written": "Cr$600.000.000,00",
+					"quote": "no valor de Cr$600.000.000,00 (seiscentos milhões de cruzeiros)"
+				},
+				{
+					"url": "https://archive.org/details/MRTV296Dez1972/page/n23",
+					"written": "Cr$ 18,50",
+					"quote": "Cr$ 18,50"
+				},
+				{
+					"url": "https://archive.org/details/boletimdobancoce0000banc_1_julhd1970/page/n127",
+					"written": "Cr$ 30,00",
+					"quote": "Brasil — Cr$ 30,00"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1398,7 +1450,7 @@
 			"symbol": "Cz$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://www2.camara.leg.br/legin/fed/declei/1980-1987/decreto-lei-2284-10-marco-1986-367002-publicacaooriginal-1-pe.html",
@@ -1419,6 +1471,16 @@
 					"url": "https://legis.senado.leg.br/norma/527179/publicacao/15709750",
 					"written": "Cz$800,00",
 					"quote": "alários, pensões e proventos Art . 19. A partir desta data o salário mínimo passa a valer Cz$800,00 (oitocentos cruzados), incluído o abono supletivo de que tr"
+				},
+				{
+					"url": "https://archive.org/details/imrendapessjur1988minif/page/n429",
+					"written": "Cz$",
+					"quote": "VALORES EM CZ$ 1.000"
+				},
+				{
+					"url": "https://archive.org/details/brasilacuca1987jan/page/n3",
+					"written": "Cz$ 100,00",
+					"quote": "ao preço de Cz$ 100,00 por exemplar"
 				}
 			],
 			"status": "verified",
@@ -1433,7 +1495,7 @@
 			"symbol": "Cr$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://legis.senado.leg.br/norma/570700/publicacao/15647377",
@@ -1449,9 +1511,24 @@
 					"url": "https://legis.senado.leg.br/norma/550054/publicacao/15755762",
 					"written": "Cr$3.000,00",
 					"quote": "cruzeiros, do custo da cesta básica, entre os meses de março e maio de 1991, acrescida de Cr$3.000,00 (três mil cruzeiros); III - no mês de agosto de 1991, a var"
+				},
+				{
+					"url": "https://archive.org/details/acao-games-12-abril-1992/page/n50",
+					"written": "Cr$ 35.000,00",
+					"quote": "vale postal no valor de Cr$ 35.000,00"
+				},
+				{
+					"url": "https://archive.org/details/games-feras-1/page/n66",
+					"written": "Cr$ 30.000,00",
+					"quote": "Este preço de Cr$ 30.000,00 é válido até o dia 03/02/92"
+				},
+				{
+					"url": "https://archive.org/details/BalanosberaisdalRooo_2_oooBasbrazGerunV11990/page/n59",
+					"written": "Cr$ 23.017,30",
+					"quote": "cujos salários não excedessem Cr$ 23.017,30"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1498,7 +1575,7 @@
 			"symbol": "NCz$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://legis.senado.leg.br/norma/520482/publicacao/15805623",
@@ -1509,9 +1586,19 @@
 					"url": "https://www2.camara.leg.br/legin/fed/lei/1989/lei-7730-31-janeiro-1989-363762-publicacaooriginal-1-pl.html",
 					"written": "NCz$ 6,17",
 					"quote": "go a partir de 17 de janeiro de 1989, será efetuada tomando-se por base o valor da OTN de NCz$ 6,17 (seis cruzados novos e dezessete centavos). Art. 26 O impos"
+				},
+				{
+					"url": "https://archive.org/details/almanaque-disney-213-fevereiro-1989/page/n0",
+					"written": "NCz$ 0,63",
+					"quote": "NCz$ 0,63"
+				},
+				{
+					"url": "https://archive.org/details/almanaque-disney-218-julho-1989/page/n0",
+					"written": "NCz$ 1,80",
+					"quote": "NCz$ 1,80"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1523,7 +1610,7 @@
 			"symbol": "CR$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://portal.trt3.jus.br/internet/informe-se/downloads/salario-minimo/portaria-interministerial-n-15-de-1o-de-outubro-de-1993.pdf",
@@ -1554,6 +1641,11 @@
 					"url": "https://www2.camara.leg.br/legin/fed/medpro/1994/medidaprovisoria-457-29-marco-1994-373896-publicacaooriginal-1-pe.html",
 					"written": "CR$ 647,50",
 					"quote": "ormidade com o disposto no art. 3º. § 2º A URV, no dia 1º de março de 1994, corresponde a CR$ 647,50 (seiscentos e quarenta e sete cruzeiros reais e cinqüenta c"
+				},
+				{
+					"url": "https://archive.org/details/eletr-total-68/page/n12",
+					"written": "CR$ 69.500,00",
+					"quote": "Até 28/05/94 - CR$ 69.500,00"
 				}
 			],
 			"status": "verified",
@@ -1568,7 +1660,7 @@
 			"symbol": "Cr$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 5,
 			"examples": [
 				{
 					"url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5979-10-novembro-1943-416058-anexo-pe.pdf",
@@ -1589,6 +1681,21 @@
 					"url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5976-10-novembro-1943-416055-publicacaooriginal-1-pe.html",
 					"written": "Cr$ 350,00",
 					"quote": "drão Vencimento mensal Vencimento anual A................................................ Cr$ 350,00 Cr$ 4.200,00 B............................................."
+				},
+				{
+					"url": "https://archive.org/details/manaus-magazine-1965-out-dez/page/n111",
+					"written": "Cr$ 69.000",
+					"quote": "Preço — Cr$ 69.000"
+				},
+				{
+					"url": "https://archive.org/details/balger1952vol1uni/page/n24",
+					"written": "Cr$ 28.565.846.641,80",
+					"quote": "a despender Cr$ 28.565.846.641,80"
+				},
+				{
+					"url": "https://www.bcb.gov.br/pre/normativos/res/1965/pdf/res_0005_v1_O.pdf",
+					"written": "Cr$3.300.000",
+					"quote": "crédito rural de valor até Cr$3.300.000 (três milhões e trezentos mil cruzeiros)"
 				}
 			],
 			"status": "verified",
@@ -2052,7 +2159,7 @@
 			"symbol": "Eº",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.bcn.cl/laborparlamentaria/documento?id=595428",
@@ -2063,9 +2170,24 @@
 					"url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=29188",
 					"written": "Eº 3,75",
 					"quote": "O 76º El salario mínimo para todos los obreros será, a partir del 1º de enero de 1972, de Eº 3,75 por hora. A partir del 1º de enero de 1972, el sueldo mínim"
+				},
+				{
+					"url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0633.pdf",
+					"written": "Eº 12,50",
+					"quote": "fijó en Eº 12,50 el precio máximo de venta al público del kilo de tomates"
+				},
+				{
+					"url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0729.pdf",
+					"written": "Eº 390.972.090",
+					"quote": "entregue al de Vivienda la suma de Eº 390.972.090"
+				},
+				{
+					"url": "https://arpa.udp.cl/uploads/r/cenfoto-udp/6/f/4/6f406682a1077320fb0218d71dbf0291a57d304e2b5ce67179a04345e2903edc/LN_1972_01_26_flat.pdf",
+					"written": "Eº 2,30",
+					"quote": "Provincia Santiago: Eº 2,30"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -2294,9 +2416,15 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/codigodedefensas00cuba/page/n7",
+					"written": "$4.00",
+					"quote": "465 págs. ... $4.00"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
 				"CUP": [
 					{
@@ -2349,15 +2477,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://digitallibrary.un.org/record/201316/files/e-nl-1994-09-e.pdf",
 					"written": "£1000",
 					"quote": "but not £500 30 days An amount exceeding £500 but not £1.000 60 days An amount exceeding £1000 but not £2.000 90 days An amount exceeding £2000 but not £5"
+				},
+				{
+					"url": "https://archive.org/details/b31481188/page/n10",
+					"written": "£1,933.",
+					"quote": "resulted in £1,933. 16s. 6p. being paid into revenue"
+				},
+				{
+					"url": "https://archive.org/details/b31481267/page/n2",
+					"written": "£26,232",
+					"quote": "£26,232 .. £25,803 .. £25,576"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -4162,12 +4300,17 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://fijivillage.com/",
 					"written": "$9,200",
 					"quote": "E) Ltd Celebrates Global Handwashing Day 2026 50 days ago More News Father of three seeks $9,200 for surgery in India after five years bedridden A father of"
+				},
+				{
+					"url": "https://archive.org/details/b31481620/page/n12",
+					"written": "$ 2,209,335",
+					"quote": "Budgetary provision and expenditure on health in Fijian dollars ... $ 2,209,335"
 				}
 			],
 			"status": "uncertain",
@@ -5027,25 +5170,25 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:HTG:G",
+			"id": "symbol:HTG:G.",
 			"kind": "symbol",
 			"currency": "HTG",
 			"country": "HT",
 			"name": "Haitian Gourde",
-			"symbol": "G",
+			"symbol": "G.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
-					"url": "https://mef.gouv.ht/storage/app/uploads/public/69c/391/56a/69c39156af73c017107950.pdf",
-					"written": "130.8601 G",
-					"quote": "X DU BARIL PETROLE Mercredi 18 mars 2026 WTI 99.05 USD Brent 103.66 USD Taux de réf. BRH :130.8601 G/USD Variation jour précédent : - 0.02% Prix des produits pé"
+					"url": "https://archive.org/details/codedhyginedas00hait/page/n59",
+					"written": "G. 1.500.000",
+					"quote": "la somme de G. 1.500.000 (somme qui au taux d’échange de 5 Gourdes"
 				},
 				{
-					"url": "https://mail.mef.gouv.ht/storage/app/uploads/public/69c/292/a6a/69c292a6a7251174736703.pdf",
-					"written": "130.7892 G",
-					"quote": "PRIX DU BARIL PETROLE Jeudi 12 mars 2026 WTI 96.26 USD Brent 101.10 USD Taux de réf. BRH :130.7892 G/USD Variation jour précédent : - 0.10% Prix à la Pompe : -G"
+					"url": "https://archive.org/details/recueildesloiset00hait/page/n63",
+					"written": "G.1,385.65",
+					"quote": "s’élevant par mois à la somme de G.1,385.65"
 				}
 			],
 			"status": "uncertain",
@@ -5099,6 +5242,25 @@
 						"url": "https://www.globalpetrolprices.com/Haiti/diesel_prices/",
 						"written": "HTG 184.921",
 						"quote": "ntacts Languages Haiti Diesel prices, liter, 30-Nov-2026 Haiti Diesel prices Liter Gallon HTG 184.921 699.925985 USD 1.409 5.333065 EUR 1.298 4.91293 Haiti: The"
+					}
+				],
+				"G": [
+					{
+						"url": "https://mef.gouv.ht/storage/app/uploads/public/69c/391/56a/69c39156af73c017107950.pdf",
+						"written": "130.8601 G",
+						"quote": "X DU BARIL PETROLE Mercredi 18 mars 2026 WTI 99.05 USD Brent 103.66 USD Taux de réf. BRH :130.8601 G/USD Variation jour précédent : - 0.02% Prix des produits pé"
+					},
+					{
+						"url": "https://mail.mef.gouv.ht/storage/app/uploads/public/69c/292/a6a/69c292a6a7251174736703.pdf",
+						"written": "130.7892 G",
+						"quote": "PRIX DU BARIL PETROLE Jeudi 12 mars 2026 WTI 96.26 USD Brent 101.10 USD Taux de réf. BRH :130.7892 G/USD Variation jour précédent : - 0.10% Prix à la Pompe : -G"
+					}
+				],
+				"Gdes": [
+					{
+						"url": "https://archive.org/details/lgislationdesb00hait/page/n68",
+						"written": "Gdes 750.000.000,00",
+						"quote": "billets à Gdes 750.000.000,00"
 					}
 				]
 			}
@@ -7077,49 +7239,62 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:MOP:MOP",
+			"id": "symbol:MOP:MOP$",
 			"kind": "symbol",
 			"currency": "MOP",
 			"country": "MO",
 			"name": "Macanese Pataca",
-			"symbol": "MOP",
+			"symbol": "MOP$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 4,
+			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://macaubusiness.com/",
-					"written": "MOP160",
-					"quote": "ants before Channel crossing Macau 4 Dec 2026 Gov’t unit transfers to save public coffers MOP160 mln Finance 5 Dec 2026 Global economic growth projected at"
+					"url": "https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf",
+					"written": "MOP$22,000.00",
+					"quote": "每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金"
 				},
 				{
-					"url": "https://www.gcs.gov.mo/news/home/en",
-					"written": "MOP10",
-					"quote": "residents can redeem various ticket stubs within the same week on site at the Event for a MOP10 cash voucher to be used upon purchase at Tipsy Glow. The ty"
-				},
-				{
-					"url": "https://macaudailytimes.com.mo/grand-theft-auto-vi-the-album-is-overstuffed-and-chaotic-but-there-are-also-gems.html",
-					"written": "MOP119",
-					"quote": "logged in to post a comment. Macau Woman found dead in park Macau Travel agencies record MOP119m deficit in 2021 Business Headlines Shares in CATL, world’s"
-				},
-				{
-					"url": "https://hk.trip.com/blog/jackson-wang-concert-macao/",
-					"written": "MOP 3,888",
-					"quote": "pia 帳戶並出示電子門票二維碼。紙質打印或截圖的電子門票二維碼將無法入場。 售出門票不設退換。 王嘉爾澳門演唱會2025 | 票價 VIP \"Magic 1\" Package: MOP 3,888 （站票） VIP \"Magic 2\" Package: MOP 3,188（站票） VIP Standing: MOP"
-				},
-				{
-					"url": "https://macaudailytimes.com.mo/animal-welfare-macau-anima-slams-canidrome-management-avoiding-debate.html",
-					"written": "MOP235",
-					"quote": "NV energy for a price Friday, December 4, 2015 By - Macau Foreign exchange reserves reach MOP235 billion Friday, January 17, 2025 By - Headlines Macau Brief"
-				},
-				{
-					"url": "https://hk.trip.com/guide/transport/macau-taxi-fare.html",
-					"written": "MOP 35",
-					"quote": "飛航船票優惠 金光飛航船票優惠 港澳碼頭出發 以下整理由港澳碼頭乘搭澳門的士前往熱門景點的大概車程及費用。 目的地 車程時間 澳門的士車費（參考） 大三巴牌坊 約 10 分鐘 約 MOP 35–45 官也街 約 15–20 分鐘 約 MOP 60–80 威尼斯人 約 15 分鐘 約 MOP 65–85 關閘 約"
+					"url": "https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf",
+					"written": "MOP$7,000.00",
+					"quote": "MOP$7,000.00"
 				}
 			],
-			"status": "verified",
-			"written_instead": {}
+			"status": "uncertain",
+			"written_instead": {
+				"MOP": [
+					{
+						"url": "https://macaubusiness.com/",
+						"written": "MOP160",
+						"quote": "ants before Channel crossing Macau 4 Dec 2026 Gov’t unit transfers to save public coffers MOP160 mln Finance 5 Dec 2026 Global economic growth projected at"
+					},
+					{
+						"url": "https://www.gcs.gov.mo/news/home/en",
+						"written": "MOP10",
+						"quote": "residents can redeem various ticket stubs within the same week on site at the Event for a MOP10 cash voucher to be used upon purchase at Tipsy Glow. The ty"
+					},
+					{
+						"url": "https://macaudailytimes.com.mo/grand-theft-auto-vi-the-album-is-overstuffed-and-chaotic-but-there-are-also-gems.html",
+						"written": "MOP119",
+						"quote": "logged in to post a comment. Macau Woman found dead in park Macau Travel agencies record MOP119m deficit in 2021 Business Headlines Shares in CATL, world’s"
+					},
+					{
+						"url": "https://hk.trip.com/blog/jackson-wang-concert-macao/",
+						"written": "MOP 3,888",
+						"quote": "pia 帳戶並出示電子門票二維碼。紙質打印或截圖的電子門票二維碼將無法入場。 售出門票不設退換。 王嘉爾澳門演唱會2025 | 票價 VIP \"Magic 1\" Package: MOP 3,888 （站票） VIP \"Magic 2\" Package: MOP 3,188（站票） VIP Standing: MOP"
+					},
+					{
+						"url": "https://macaudailytimes.com.mo/animal-welfare-macau-anima-slams-canidrome-management-avoiding-debate.html",
+						"written": "MOP235",
+						"quote": "NV energy for a price Friday, December 4, 2015 By - Macau Foreign exchange reserves reach MOP235 billion Friday, January 17, 2025 By - Headlines Macau Brief"
+					},
+					{
+						"url": "https://hk.trip.com/guide/transport/macau-taxi-fare.html",
+						"written": "MOP 35",
+						"quote": "飛航船票優惠 金光飛航船票優惠 港澳碼頭出發 以下整理由港澳碼頭乘搭澳門的士前往熱門景點的大概車程及費用。 目的地 車程時間 澳門的士車費（參考） 大三巴牌坊 約 10 分鐘 約 MOP 35–45 官也街 約 15–20 分鐘 約 MOP 60–80 威尼斯人 約 15 分鐘 約 MOP 65–85 關閘 約"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:MRO:UM",
@@ -8265,17 +8440,28 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:PEI:I.",
+			"id": "symbol:PEI:I/.",
 			"kind": "symbol",
 			"currency": "PEI",
 			"country": "PE",
 			"name": "Peruvian Inti",
-			"symbol": "I.",
+			"symbol": "I/.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/oiga07111988/page/n103",
+					"written": "I/. 500",
+					"quote": "Las entradas para el público cuestan I/. 500 y para los socios y alumnos I/. 350"
+				},
+				{
+					"url": "https://archive.org/details/actualidad_202405/page/n18",
+					"written": "I/. 3,000.oo",
+					"quote": "I/. 3,000.oo"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -9671,7 +9857,7 @@
 			"symbol": "Le",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.awokonewspaper.sl/mining-companies-pay-over-le-30bn-as-community-development-fund/",
@@ -9684,9 +9870,14 @@
 					"written": "Le10,000",
 					"quote": "increased from ten thousand Leones (Le10,000) to twelve thousand Leones (Le12,000)",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://bsl.gov.sl/BSL%20ANNUAL%20REPORT%20-%202015.pdf",
+					"written": "Le45.9",
+					"quote": "government allocated Le45.9bn to support recovery in this sector"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11432,7 +11623,7 @@
 			"symbol": "Bs.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://venezuela.justia.com/federales/reglamentos/reglamento-n-2-para-promover-y-proteger-el-ejercicio-de-la-libre-competencia/gdoc",
@@ -11443,9 +11634,14 @@
 					"url": "https://www.wipo.int/wipolex/en/legislation/details/10246",
 					"written": "Bs. 10.000,00",
 					"quote": "para que cumpla lo ordenado. Cada multa podrá tener un monto de hasta diez mil bolívares (Bs. 10.000,00), salvo que otra ley establezca una mayor, caso en el cual"
+				},
+				{
+					"url": "https://archive.org/details/venezuelaaldaven00viva/page/n237",
+					"written": "Bs. 13.791.302,84",
+					"quote": "Departamento de Relaciones Interiores ... Bs. 13.791.302,84"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11687,9 +11883,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/digestno25issued00austrich/page/n18",
+					"written": "£1,500",
+					"quote": "Remount Depôt—£1,500—authorized"
+				},
+				{
+					"url": "https://archive.org/details/commonwealthofau00britrich/page/n422",
+					"written": "£14,",
+					"quote": "many herds are returning £14, £15, and even £20"
+				},
+				{
+					"url": "https://archive.org/details/australiaunlimit00bradrich/page/n213",
+					"written": "£3",
+					"quote": "price of a ton of potatoes is £3 in Grafton"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11707,35 +11919,44 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-BRS:Rs$",
+			"id": "symbol:X-BRS:$",
 			"kind": "symbol",
 			"currency": "X-BRS",
 			"country": "BR",
 			"name": "Brazilian real (to 1942)",
-			"symbol": "Rs$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www2.camara.leg.br/legin/fed/lei/1930-1939/lei-35-9-marco-1935-556920-publicacaooriginal-77125-pl.html",
+					"written": "000$000",
+					"quote": "gnação n. 10. Material de consumo, podendo applicar-se até seiscentos contos de réis (600:000$000) para prompto pagamento, pela Thesouraria, nos termos do §"
+				},
+				{
+					"url": "https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-102-11-outubro-1935-557357-publicacaooriginal-77723-pl.html",
+					"written": "000$000",
+					"quote": "bém: Dados da Norma DECRETO Nº 102, DE 11 DE OUTUBRO DE 1935 Abre o credito especial de 9:000$000 para pagamento de ajuda de custo devida aos ex-deputados Or"
+				},
+				{
+					"url": "https://www2.camara.leg.br/legin/fed/lei/1930-1939/lei-130-7-dezembro-1935-557622-publicacaooriginal-78103-pl.html",
+					"written": "003$000",
+					"quote": "......................................................................................200:003$000 Verba 4ª - Instrução - Militar - Consignação Pessoal: 19. P"
+				},
+				{
+					"url": "https://archive.org/details/lavouraboletimda12soci/page/n66",
+					"written": "1$700",
+					"quote": "Dito 2ª ... 1$700"
+				},
+				{
+					"url": "https://archive.org/details/ciamogiana1873set/page/n3",
+					"written": "910$000",
+					"quote": "entrando para o cofre da Companhia a quantia de Rs. 107:910$000"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"$000": [
-					{
-						"url": "https://www2.camara.leg.br/legin/fed/lei/1930-1939/lei-35-9-marco-1935-556920-publicacaooriginal-77125-pl.html",
-						"written": "000$000",
-						"quote": "gnação n. 10. Material de consumo, podendo applicar-se até seiscentos contos de réis (600:000$000) para prompto pagamento, pela Thesouraria, nos termos do §"
-					},
-					{
-						"url": "https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-102-11-outubro-1935-557357-publicacaooriginal-77723-pl.html",
-						"written": "000$000",
-						"quote": "bém: Dados da Norma DECRETO Nº 102, DE 11 DE OUTUBRO DE 1935 Abre o credito especial de 9:000$000 para pagamento de ajuda de custo devida aos ex-deputados Or"
-					},
-					{
-						"url": "https://www2.camara.leg.br/legin/fed/lei/1930-1939/lei-130-7-dezembro-1935-557622-publicacaooriginal-78103-pl.html",
-						"written": "003$000",
-						"quote": "......................................................................................200:003$000 Verba 4ª - Instrução - Militar - Consignação Pessoal: 19. P"
-					}
-				],
 				"Rs.": [
 					{
 						"url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-804-4-outubro-1890-517346-exposicaodemotivos-pe.doc",
@@ -11774,26 +11995,34 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-XWD:BWI$",
+			"id": "symbol:X-XWD:$",
 			"kind": "symbol",
 			"currency": "X-XWD",
 			"country": "TT",
 			"name": "British West Indies dollar",
-			"symbol": "BWI$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"$": [
-					{
-						"url": "https://www.parliament.gov.gy/documents/documents-laid/18944-15._report_of_the_executive_commissioner_for_the_year_1960.pdf",
-						"written": "$ 5,548,473",
-						"quote": "Notes Circulation on 31st December of Years 1952-1960 - 1952 1953 1954 1955 1956 s s $ s $ 5,548,473 5,599,400 5,621,651 5,663,105 5,910,165 12,062,162 13,325,6"
-					}
-				]
-			}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.parliament.gov.gy/documents/documents-laid/18944-15._report_of_the_executive_commissioner_for_the_year_1960.pdf",
+					"written": "$ 5,548,473",
+					"quote": "Notes Circulation on 31st December of Years 1952-1960 - 1952 1953 1954 1955 1956 s s $ s $ 5,548,473 5,599,400 5,621,651 5,663,105 5,910,165 12,062,162 13,325,6"
+				},
+				{
+					"url": "https://archive.org/details/b31483379/page/n6",
+					"written": "$17,540",
+					"quote": "expenditure will be reduced by nearly $17,540"
+				},
+				{
+					"url": "https://archive.org/details/b31487555/page/n47",
+					"written": "$13.73",
+					"quote": "Average cost per cesspit emptied : $13.73"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:X-CLS:$",
@@ -11804,9 +12033,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/diccionarioperso00unse/page/n57",
+					"written": "$ 450,000",
+					"quote": "avaluado en $ 450,000"
+				},
+				{
+					"url": "https://archive.org/details/revistachilenade25muse/page/n5",
+					"written": "$ 10.00",
+					"quote": "Empastada en tela $ 10.00"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -11852,17 +12092,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-DZR:F",
+			"id": "symbol:X-DZR:fr.",
 			"kind": "symbol",
 			"currency": "X-DZR",
 			"country": "DZ",
 			"name": "Algerian franc (1848–1959)",
-			"symbol": "F",
+			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bulletinofficie13algegoog/page/n240",
+					"written": "2,400 fr.",
+					"quote": "De 2,400 fr. au sieur Pisier"
+				},
+				{
+					"url": "https://archive.org/details/grammairebambar00sauvgoog/page/n78",
+					"written": "5 fr.",
+					"quote": "40 pièces de 5 fr.) 200 fr."
+				},
+				{
+					"url": "https://archive.org/details/documentspourser00lama/page/n596",
+					"written": "fr. 80.000",
+					"quote": "fr. 80.000"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11961,9 +12217,20 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b24399401/page/n110",
+					"written": "£4,768",
+					"quote": "sugar-cane, £4,768; cotton, £733; copra, £17,048"
+				},
+				{
+					"url": "https://archive.org/details/b31481322/page/n9",
+					"written": "£40,468",
+					"quote": "£40,468 7 4 ... £41,028 0 2"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -11989,9 +12256,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/pastoralpossessi00hans/page/n106",
+					"written": "£165",
+					"quote": "Annual rent, £165 19s. 0d. Rate per acre, 3d."
+				},
+				{
+					"url": "https://archive.org/details/annotatedconstit00quicuoft/page/n105",
+					"written": "£15",
+					"quote": "the annual value of £15 or leasehold"
+				},
+				{
+					"url": "https://archive.org/details/cyclopediavicto00smitgoog/page/n13",
+					"written": "£37,895",
+					"quote": "The civic revenue is £37,895"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12003,9 +12286,20 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/newzealandoffic12deptgoog/page/n41",
+					"written": "£5,000",
+					"quote": "His salary is £5,000"
+				},
+				{
+					"url": "https://archive.org/details/reminiscencesofe00duneiala/page/n82",
+					"written": "£80",
+					"quote": "but then it cost £80"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12017,9 +12311,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/capetimeslawrep07courgoog/page/n36",
+					"written": "£500",
+					"quote": "damages in the sum of £500"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12131,9 +12431,15 @@
 			"symbol": "P",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/zsidoevkonyv3192unse/page/n0",
+					"written": "Ára P 7.50",
+					"quote": "Ára P 7.50"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12145,9 +12451,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bulletinconomiq00forgoog/page/n12",
+					"written": "6,286 $",
+					"quote": "ne dépasseront par 6,286 $ 71"
+				},
+				{
+					"url": "https://archive.org/details/situationdelind00doumgoog/page/n160",
+					"written": "4.889.672 $",
+					"quote": "4.889.672 $ 40"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12159,16 +12476,31 @@
 			"symbol": "Rp",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://resolver.kb.nl/resolve?urn=ddd:010865611:mpeg21:a0079:ocr",
 					"written": "Rp. 0.75",
 					"quote": "kartupos bergambar (berwarna) dari harga Rp. 0.75 dan Rp. 0.50 DALAM PERSEDIAAN",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://archive.org/details/SedjarahpemerintahankotaDjakarta/page/n201",
+					"written": "Rp. 35.583.545,",
+					"quote": "Tahun 1950 — Rp. 35.583.545,—"
+				},
+				{
+					"url": "https://archive.org/details/MingguanDjaja/page/n6",
+					"written": "Rp. 1",
+					"quote": "sumbangan sedikitnja Rp. 1 miljar"
+				},
+				{
+					"url": "https://archive.org/details/IA40154818_0024/page/n97",
+					"written": "Rp. 500,",
+					"quote": "kurang dari Rp. 500,— sebulan"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"rupiah": [
 					{
@@ -12189,9 +12521,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/handbookjamaica03unkngoog/page/n98",
+					"written": "£800",
+					"quote": "of the Auditor General is £800"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12245,9 +12583,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/developmentpolic00mala/page/n42",
+					"written": "£85,580",
+					"quote": "£85,580"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12259,9 +12603,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/v4t6newfoundlandquar04stjouoft/page/n39",
+					"written": "$1.50",
+					"quote": "5 lb. boxes ... $1.50"
+				},
+				{
+					"url": "https://archive.org/details/cihm_13163/page/n11",
+					"written": "$94,927.35",
+					"quote": "Net value $94,927.35"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12317,9 +12672,20 @@
 			"symbol": "ƒ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/denuttigeplanten1922heyn/page/n62",
+					"written": "voor ƒ 20",
+					"quote": "voor ƒ 20"
+				},
+				{
+					"url": "https://archive.org/details/denuttigeplanten02heyn/page/n49",
+					"written": "ƒ 3.",
+					"quote": "dan ƒ 3.— pp. voor te maken is"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12331,9 +12697,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/CAT31354502/page/n66",
+					"written": "6 £13",
+					"quote": "Aberbrothock ... 13/6 £13/-/-"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12511,26 +12883,34 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-DER:ℛℳ",
+			"id": "symbol:X-DER:RM",
 			"kind": "symbol",
 			"currency": "X-DER",
 			"country": "DE",
 			"name": "German Reichsmark",
-			"symbol": "ℛℳ",
+			"symbol": "RM",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"RM": [
-					{
-						"url": "https://bundesbank.de/resource/blob/607868/195d1b540a2053d42fe9f2b735835115/472B63F073F071307366337C94F8C870/das-papiergeld-im-deutschen-reich-data.pdf",
-						"written": "500000 RM",
-						"quote": "ne 50-Pf-Schei ne Gesamt Angaben über Aufteilung auf einzelne Wertstufen liegen nicht vor 500000 RM 150 000 550 000 300 000 1 000 000 RM 100000 350 000 50000 5"
-					}
-				]
-			}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://bundesbank.de/resource/blob/607868/195d1b540a2053d42fe9f2b735835115/472B63F073F071307366337C94F8C870/das-papiergeld-im-deutschen-reich-data.pdf",
+					"written": "500000 RM",
+					"quote": "ne 50-Pf-Schei ne Gesamt Angaben über Aufteilung auf einzelne Wertstufen liegen nicht vor 500000 RM 150 000 550 000 300 000 1 000 000 RM 100000 350 000 50000 5"
+				},
+				{
+					"url": "https://archive.org/details/wilhelmreutermagdeburgkatalog19351936/page/n3",
+					"written": "RM 86.",
+					"quote": "Mikrophon K. M. 1 . RM 86.—"
+				},
+				{
+					"url": "https://archive.org/details/dudenitalianodizweit/page/n986",
+					"written": "1.80 RM",
+					"quote": "Jeder Band 1.80 RM."
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:X-RNP:£",
@@ -12593,18 +12973,37 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-TNF:F",
+			"id": "symbol:X-TNF:fr.",
 			"kind": "symbol",
 			"currency": "X-TNF",
 			"country": "TN",
 			"name": "Tunisian franc",
-			"symbol": "F",
+			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/IA41546425_0051/page/n35",
+					"written": "851.827 fr.",
+					"quote": "la somme de 851.827 fr. contre 22.896 fr."
+				},
+				{
+					"url": "https://archive.org/details/CAT109916848736607426/page/n15",
+					"written": "20 fr.",
+					"quote": "le cent, 20 fr."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"frs": [
+					{
+						"url": "https://archive.org/details/IA41553217_0009/page/n62",
+						"written": "12.000 frs",
+						"quote": "fixé à 12.000 frs de salaire par trimestre"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-TON:£",
@@ -12685,9 +13084,20 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/minuteseastern00sout/page/n125",
+					"written": "£20",
+					"quote": "more than £20 a morgen"
+				},
+				{
+					"url": "https://archive.org/details/journalofdepartm02sout/page/n93",
+					"written": "£5",
+					"quote": "the price was as low as £5 per ton"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -13441,26 +13851,34 @@
 			}
 		},
 		{
-			"id": "symbol:XEU:₠",
+			"id": "symbol:XEU:ECU",
 			"kind": "symbol",
 			"currency": "XEU",
 			"country": "EU",
 			"name": "European Currency Unit",
-			"symbol": "₠",
+			"symbol": "ECU",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"ECU": [
-					{
-						"url": "https://eur-lex.europa.eu/eli/reg/1985/1061/oj",
-						"written": "000 ECU",
-						"quote": "ticle 1 Regulation (EEC) No 3749/83 is hereby amended as follows: 1. In Article 7 (2), '2 000 ECU' is replaced by '2 355 ECU'. 2. The footnote to Article 7 ("
-					}
-				]
-			}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://eur-lex.europa.eu/eli/reg/1985/1061/oj",
+					"written": "000 ECU",
+					"quote": "ticle 1 Regulation (EEC) No 3749/83 is hereby amended as follows: 1. In Article 7 (2), '2 000 ECU' is replaced by '2 355 ECU'. 2. The footnote to Article 7 ("
+				},
+				{
+					"url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C:1990:001:FULL",
+					"written": "ECU 33,75",
+					"quote": "per single-language volume: ECU 33,75"
+				},
+				{
+					"url": "https://www.eca.europa.eu/lists/ecadocuments/sr90_03/sr90_03_en.pdf",
+					"written": "000 Mio ECU",
+					"quote": "The balance of borrowings outstanding at 31 December 1989 was almost 16 000 Mio ECU."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:XOF:SN:FCFA",
@@ -14245,16 +14663,26 @@
 			"symbol": "K",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.parliament.gov.zm/node/1441",
 					"written": "K4,846.27.",
 					"quote": "Kwacha was weaker by 4.4 per cent against the United States Dollar, at K4,846.27.",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www.parliament.gov.zm/sites/default/files/images/publication_docs/2008%20Budget%20Speech.pdf",
+					"written": "K437",
+					"quote": "domestic borrowing amounted to K437 billion"
+				},
+				{
+					"url": "https://www.istmat.org/files/uploads/63541/2008_zambia_annual_economic_report.pdf",
+					"written": "K3,777.2",
+					"quote": "grew by 6.0 percent to K3,777.2 billion in 2008"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -14480,6 +14908,226 @@
 			"publishers": 0,
 			"examples": [],
 			"status": "unchecked",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-SKD:$",
+			"kind": "symbol",
+			"currency": "X-SKD",
+			"country": "MY",
+			"name": "Sarawak dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b31478657/page/n13",
+					"written": "$8,223.50",
+					"quote": "Salaries $8,223.50"
+				},
+				{
+					"url": "https://archive.org/details/b31717317/page/n11",
+					"written": "$1,040,176",
+					"quote": "Medical and Health Services was $1,040,176"
+				},
+				{
+					"url": "https://archive.org/details/sarawakmuseu119111913kuch/page/n284",
+					"written": "$60",
+					"quote": "With prices of $60 and more per pikul for white pepper"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NFP:£",
+			"kind": "symbol",
+			"currency": "X-NFP",
+			"country": "CA",
+			"name": "Newfoundland pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/cihm_40002/page/n11",
+					"written": "£30",
+					"quote": "contributing £30 per annum to the Society’s funds"
+				},
+				{
+					"url": "https://archive.org/details/cihm_34141/page/n10",
+					"written": "£2,830,000",
+					"quote": "the exports from Newfoundland sold for £2,830,000"
+				},
+				{
+					"url": "https://archive.org/details/cihm_94106/page/n60",
+					"written": "£3,420",
+					"quote": "amounting to the sum of £3,420 had become due"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-MYN:$",
+			"kind": "symbol",
+			"currency": "X-MYN",
+			"country": "MY",
+			"name": "British North Borneo dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/Reportonquotbir00Chas/page/n10",
+					"written": "$39,497.00",
+					"quote": "1926 ... $39,497.00"
+				},
+				{
+					"url": "https://archive.org/details/b31480871/page/n20",
+					"written": "$18,960.45",
+					"quote": "$18,960.45 compared with $13,988.90"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CZB:K",
+			"kind": "symbol",
+			"currency": "X-CZB",
+			"country": "CZ",
+			"name": "Bohemian and Moravian koruna",
+			"symbol": "K",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/stavba_ceskych_dalnic/page/n26",
+					"written": "K",
+					"quote": "K ... Hrabě a Lozovský, Praha 16,197.685,40"
+				},
+				{
+					"url": "https://archive.org/details/z_vyvoje_ceske_technicke_tvorby/page/n395",
+					"written": "K 54,000.000",
+					"quote": "Akciový kapitál K 54,000.000·—"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-HIP:$",
+			"kind": "symbol",
+			"currency": "X-HIP",
+			"country": "US",
+			"name": "Hawaiian dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/acp0143.1896.001.umich.edu/page/n5",
+					"written": "$100,000",
+					"quote": "over $100,000 in lots have been sold"
+				},
+				{
+					"url": "https://archive.org/details/reportsdecision07courgoog/page/n9",
+					"written": "$50",
+					"quote": "in the sum of $50 for costs to accrue"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-BMP:£",
+			"kind": "symbol",
+			"currency": "X-BMP",
+			"country": "BM",
+			"name": "Bermudian pound (1842–1970)",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/plantsofbermudas00read/page/n94",
+					"written": "£50,000",
+					"quote": "representing a total value of £50,000"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-JMC:£",
+			"kind": "symbol",
+			"currency": "X-JMC",
+			"country": "JM",
+			"name": "Jamaica pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/consolidatedslav00jama/page/n11",
+					"written": "£100",
+					"quote": "Imposes a penalty of £100 on the owner"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PEL:Lp.",
+			"kind": "symbol",
+			"currency": "X-PEL",
+			"country": "PE",
+			"name": "Peruvian libra",
+			"symbol": "Lp.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/a1mercurioperua01limauoft/page/n105",
+					"written": "Lp.3.000,000",
+					"quote": "cerca de Lp.3.000,000"
+				},
+				{
+					"url": "https://archive.org/details/loretoapuntesge00fuengoog/page/n263",
+					"written": "Lp. 148,000",
+					"quote": "Lp. 148,000:0:00"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CAP:£",
+			"kind": "symbol",
+			"currency": "X-CAP",
+			"country": "CA",
+			"name": "Canadian pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/canadadirectoryc00montuoft/page/n172",
+					"written": "£25",
+					"quote": "Board and Education, £25 to £30 per Annum"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		}
 	],

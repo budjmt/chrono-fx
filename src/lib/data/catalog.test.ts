@@ -4,7 +4,8 @@ import type { Catalog } from '#lib/domain/types.js';
 import { CurrencyIndex, eraAt, firstYear, isValidIn, normalize } from './catalog.js';
 import { multipleValue } from '#lib/format/multiples.js';
 import { formatSubunits, readSubunits, subunitsOf } from '#lib/format/subunits.js';
-import { subdivisionNotes } from '#lib/format/currency.js';
+import { moneyOf, shortSymbol, subdivisionNotes } from '#lib/format/currency.js';
+import { formatMoney } from '#lib/format/number.js';
 
 const catalog = JSON.parse(
 	readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
@@ -412,6 +413,57 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 describe('older currencies’ signs, from writing of their own years (CITED_SYMBOLS)', () => {
 	it('quote a document of the time', () => {
 		const signs = {
+			CLE: 'Eº',
+			ARP: '$a',
+			ARA: '₳',
+			BRB: 'Cr$',
+			BRC: 'Cz$',
+			BRN: 'NCz$',
+			BRR: 'CR$',
+			BRE: 'Cr$',
+			BRZ: 'Cr$',
+			HTG: 'G.',
+			CUP: '$',
+			VEB: 'Bs.',
+			'X-BRS': '$',
+			CYP: '£',
+			'X-NIG': 'ƒ',
+			'X-ICP': '$',
+			'X-CLS': '$',
+			ARM: '$ m/n',
+			PEI: 'I/.',
+			'X-NFD': '$',
+			'X-SKD': '$',
+			'X-NFP': '£',
+			'X-MYN': '$',
+			'X-TNF': 'fr.',
+			'X-DZR': 'fr.',
+			'X-HUP': 'P',
+			'X-CZB': 'K',
+			'X-DER': 'RM',
+			'X-HIP': '$',
+			'X-FJP': '£',
+			FJD: '$',
+			'X-MWP': '£',
+			XEU: 'ECU',
+			SLL: 'Le',
+			ZMK: 'K',
+			'X-GBP-AU': '£',
+			'X-AUP': '£',
+			'X-GBP-NZ': '£',
+			'X-NZP': '£',
+			'X-ZAP': '£',
+			'X-BMP': '£',
+			'X-JMC': '£',
+			'X-GBP-ZA': '£',
+			'X-JMP': '£',
+			'X-XWD': '$',
+			'X-IDP': 'Rp',
+			'X-PEL': 'Lp.',
+			'X-CAP': '£',
+			UZS: 'soʻm',
+			MOP: 'MOP$',
+			ALL: 'Lek',
 			'X-AHK': 'K',
 			'X-EGB': '𓄲𓐰𓈖',
 			'X-EGG': '𓄲𓐰𓈖',
@@ -771,6 +823,39 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
 		expect(index.get('X-MXC')?.drawn).toContain('Matrícula de Tributos');
 		for (const id of ['X-EGB', 'X-EGG']) expect(index.get(id)?.drawn, id).toContain('ÄM 8032');
+	});
+
+	it('shows the changed signs beside an amount and in the badge (R-056)', () => {
+		const shown = (id: string, v = 1234.5, year?: number) =>
+			formatMoney(v, moneyOf(index.get(id)!, year), 'en-US').replaceAll('\u00a0', ' ');
+		expect(shown('PEI')).toBe('I/. 1,234.50');
+		expect(shown('ARM')).toBe('$ m/n 1,234.50');
+		expect(shown('HTG')).toBe('G. 1,234.50');
+		expect(shown('X-XWD')).toBe('$1,234.50');
+		expect(shown('X-DER')).toBe('1,234.50 RM');
+		expect(shown('XEU')).toBe('ECU 1,234.50');
+		expect(shown('X-BRS', 1700)).toBe('Rs 1$700');
+		expect(shown('X-DZR')).toBe('1,234.50 fr.');
+		expect(shown('X-TNF')).toBe('1,234.50 fr.');
+		expect(shown('CYP')).toBe('£1,234.50');
+		expect(shown('ALL')).toBe('1,235 Lek');
+		const badge = (id: string) => shortSymbol(index.get(id)?.symbol);
+		expect(['PEI', 'HTG', 'X-XWD', 'X-DER', 'XEU', 'X-BRS', 'X-DZR', 'ALL'].map(badge)).toEqual([
+			'I/',
+			'G',
+			'$',
+			'RM',
+			'ECU',
+			'$',
+			'fr',
+			'Lek'
+		]);
+		// Too long for a badge, which shows the code instead.
+		expect(badge('ARM')).toBeUndefined();
+		// The signs they replace still find them.
+		expect(index.get('ARM')?.aliases).toContain('m$n');
+		expect(index.get('X-DER')?.aliases).toContain('ℛℳ');
+		expect(index.get('X-XWD')?.aliases).toContain('BWI$');
 	});
 
 	it('cites each page once per sign, as the lists of sources are keyed by it (R-122)', () => {
