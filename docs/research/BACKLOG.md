@@ -138,7 +138,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | done       | Claude Code |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
-| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
+| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       | Claude Code |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
@@ -151,7 +151,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | done       | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | done       | Claude Code |                                              |
-| [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
+| [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       | Claude Code | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | done       | Claude Code | R-109                                        |
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | done       | Claude Code | R-100                                        |
@@ -195,6 +195,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-155**.
+| [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
+
+Next free ID: **R-156**.
 
 ---
 
@@ -2083,6 +2086,14 @@ sterling's, the franc's and the Deutsche Mark's.
     on 16 October 1959 and calls it "a new currency unit, equal to 100 Moroccan francs"; Wikipedia dates its
     introduction 16 October 1960, the same day a year later. The user chose the IMF's year: the MAF → MAD link is
     now 1959-10-16, tier A.
+
+- **Days from central banks and laws (Claude Code, 2026-12-24):** 27 events added, dated or re-cited, mostly from Danmarks Nationalbank's chronology (Working Paper 12), with
+  Australia 1974, Hong Kong 1972–74, Japan 1949, the United States 1934, Britain 1925, Nicaragua 2024, Nigeria 2015, Viet Nam 2009 and Costa Rica 2006. Hong Kong's
+  float is 25 November 1974 by the Monetary Authority; the _Hong Kong Yearbook 2000_ has the 26th. Nigeria's day is that of the release's file name.
+- **Days still open:** `X-AUP` and `X-ZAP` 1925, `ZMK` 1971, `LYD` and `BSD` 1973, `ZAR` 1974, `FJD` and `IRR` 1975, `ATS` 1976, `GHC` 1978 and 1990, `CLP` 1979 and 1999, `BHD` 1980,
+  `SAR` 1986, `CNY` and `LBP` 1997, `BWP` 2004 and 2005.
+- **Leads (unverified):** Turkey's lira went to 9 to the US dollar on 4 August 1958, by a search result; the app has the par of 1960. Danmarks Nationalbank's paper has
+  Norway leaving gold on 27 and Sweden on 28 September 1931; the app has the 29th for both, from the League.
 
 ## Deep history (M5)
 
@@ -5413,6 +5424,20 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
 - **Acceptance:** S1, S4, S5.
 
+- **Twelfth packet (Claude Code, 2026-12-24): laws and central banks.** All 190 links still below A were looked at; the verdicts, with quotes, are in
+  [verdicts.csv](investigations/R-113-lineage-citations/data/verdicts.csv) ([report](investigations/R-113-lineage-citations/REPORT.md)). 34 rise to A: `X-SUL→SUR`, `X-ROE→X-ROU`, `BGM→BGL`, `RUR→LVR`, `GEK→GEL`, `RUR→GEK`, `X-SUC→X-SUB`, `RUR→UAK`, `MCF→EUR`, `X-REF→FRF`, `X-UYN→UYP`, `XCD→BBD`, `X-BMP→BMD`, `X-PTI→PTE`, `GBP→X-XWD`, `X-INP→X-INE`, `XOF→MLF`, `X-GHN→X-GHD`, `X-TNF→TND`, `X-XWP→X-GHN`, `ZWL→ZWG`, `X-USD-ZW→ZWL`, `X-AOP→X-AOG`, `X-EAS→ETB`, `ZAR→SZL`, `X-EAS→TZS`, `MGF→MGA`, `X-CNR→CNY`, `X-CNU→X-CNG`, `X-CNT→X-CNU`, `X-TWL→TWD`, `ILP→ILR`, `X-GUR→X-OMS`, `X-LYP→LYD`.
+- **Corrected on the way:** `X-GUR→X-OMS` is 13⅓ Gulf rupees, not 21: Oman's decree gives 75 new baiza for each rupee, and the Gulf rupee now keeps
+  13⅓ to the pound to May 1970 (it followed Kuwait's dinar before). `ITL→X-LYP` is shown and no longer converts: the law's 480 is for the British
+  Military Authority's lira ([R-155](#r-155)). The West Indian dollar starts on 1 August 1951, the day its notes became legal tender; Trinidad's, British Guiana's and
+  the dollar of account run to that day at the same 4s 2d. Days moved, at B: `X-INE→INR` (15 May 1962), `X-PMF→FRF` (1 January 1973), `SDP→SDD`
+  (March 1992), `GBP→FKP` (16 October 1899), `X-MGC→KMF` (1976), `X-SUD→X-SUB` (10 March 1924).
+- **Held:** 14 more have a source for both the day and the ratio, but not one that counts (`held_because` in the table). The World Bank does not count as the IMF does,
+  so `X-BCF→ZRZ` stays at B.
+- **Left as they are, with new evidence:** `X-RHP→RHD`: a World Bank report (PU-44) has 16 February 1970, not 17 (OCR, not
+  read on the page). `X-DOS→USD`: the law passed on 19 June 1905, was signed on the 21st and took force when published (_Foreign Relations of the United States_ 1905, doc. 373). `X-PAP→JOD`: Law 35 of 1949
+  sets 1 January 1950; the order that put it off to July was not found.
+- **Closest to A among what is left:** `X-GRC→GRD` (Law 2824/1954, FEK A 79), `RUR→LTT` (the Bank of Lithuania's page refuses scripts) and `ADP→EUR`.
+
 ### R-114 · Retail prices in Portugal's African colonies, 1939–53
 
 P2 · Suited to: Codex or Claude Code · Origin: [R-112](#r-112) (2026-12-18)
@@ -6273,3 +6298,13 @@ P3 · Suited to: Claude Code · Origin: R-020, 2026-12-24
 
 - **Question:** What did prices do in Czechoslovakia before 1990?
 - **Acceptance:** S1–S5, with no join across 1949–52 unless a source spans it.
+### R-155 · The British Military Authority’s lira in Tripolitania, 1943–1952
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-113](#r-113) (2026-12-24)
+
+Libya's Law no. 4 of 1951 exchanged “480 ليرة عسكرية” (military lire) for the Libyan pound, from 24 March 1952. The app linked
+the Italian lira to the pound at that rate; the link is now shown only. The Military Authority's lira is not in the catalogue.
+
+- **Question:** Is it worth a currency of its own? Its first and last days, its fixed rate to sterling (480 to the pound by the law of 1951;
+  earlier rates unread), and its relation to the Italian lira and to the francs used in the Fezzan (Algerian, 980 to the pound by the same law).
+- **Acceptance:** S1–S5; the proclamations or notices that set its rate, with the days, and a recommendation.

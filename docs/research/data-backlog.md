@@ -79,10 +79,10 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 Done 2026-12-18 (R-006): the Czech and Slovak par is in each state's act of 1993, and ISO amendments 106 and 107 stand, their
 years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2000). Better sources for 65 links; 50 rose to A.
 
-| Item              | Problem                                                                         | Better source                                                                   |
-| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `MGF→MGA` (2005)  | B: a Treasury circular and the African central banks' association, not the law. | Law 2003-004, to be saved by hand from the National Assembly's site (HTTP 403). |
-| 218 further links | Below A, from 1900 on, not looked at (R-113).                                   | See R-006's `weak-links.csv`.                                                   |
+| Item             | Problem                                                                                | Better source                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `MGF→MGA` (2005) | B: a Treasury circular and the African central banks' association, not the law.        | Law 2003-004, to be saved by hand from the National Assembly's site (HTTP 403). |
+| Links below A    | From 1900 on, all looked at by 2026-12-24 (R-113); most lack an official day or ratio. | See `verdicts.csv` in R-113’s folder.                                           |
 
 ## 5. Coverage gaps
 

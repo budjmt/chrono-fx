@@ -3147,7 +3147,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['IN'],
 		region: 'asia',
 		symbol: '$',
-		years: [1959, 1961],
+		// To 15 May 1962 (R-113).
+		years: [1959, 1962],
 		economy: 'IN',
 		cite: wiki('Portuguese Indian escudo', [
 			'The escudo was the currency of Portuguese India between 1959 and 1961.',

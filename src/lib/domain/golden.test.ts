@@ -6264,10 +6264,10 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['GWE', 'GWP', '1976-02-28', 1, 'A'],
 			['BRZ', 'BRB', '1967-02-13', 1000, 'A'],
 			['X-MWP', 'MWK', '1971-02-15', 0.5, 'A'],
-			['MGF', 'MGA', '2005-01-01', 5, 'B'],
+			['MGF', 'MGA', '2005-01-01', 5, 'A'],
 			['UGS', 'UGX', '1987-05-15', 100, 'B'],
-			['X-LYP', 'LYD', '1971-09-01', 1, 'B'],
-			['X-CNR', 'CNY', '1955-03-01', 10_000, 'B'],
+			['X-LYP', 'LYD', '1971-09-01', 1, 'A'],
+			['X-CNR', 'CNY', '1955-03-01', 10_000, 'A'],
 			['X-SUB', 'X-SUL', '1947-12-16', 10, 'C']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, ratio, tier });
@@ -6351,7 +6351,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-EAS', 'YDD', '1965-04-01', 20, 'B'],
 			['X-GUR', 'BHD', '1965-10-16', 10, 'B'],
 			['X-PAP', 'JOD', '1950-07-01', 1, 'B'],
-			['RUR', 'LVR', '1992', 1, 'B'],
+			['RUR', 'LVR', '1992', 1, 'A'],
 			['RUR', 'BYB', '1994', 10, 'B']
 		] as const) {
 			expect(link(from, to)).toMatchObject({ date, ratio, tier });
@@ -6402,7 +6402,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-SRP', 'X-RNP', '1956', 'B'],
 			['MTP', 'MTL', '1972-05-16', 'B'],
 			['SDD', 'SDG', '2007-01-10', 'A'],
-			['SDP', 'SDD', '1992-06-08', 'B']
+			['SDP', 'SDD', '1992-03', 'B']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, tier });
 		expect(link('BRB', 'BRC').source).toBe('lineage-br-dl-2283-1986');
@@ -6973,7 +6973,7 @@ describe('golden: the abolition of the tael (R-024, 2026-12-12)', () => {
 		expect(history.lineage.find((x) => x.from === 'X-CNT' && x.to === 'X-CNU')).toMatchObject({
 			ratio: 0.715,
 			date: '1933-04-06',
-			tier: 'B'
+			tier: 'A'
 		});
 	});
 });
@@ -6991,7 +6991,8 @@ describe('golden: changeovers from Wikipedia (R-024, 2026-12-12)', () => {
 		expect(link('X-GUR', 'KWD').ratio).toBeCloseTo(13.3333, 4);
 		expect(link('X-EAS', 'YDD')).toMatchObject({ ratio: 20 });
 		expect(link('GBP', 'LKR')).toMatchObject({ ratio: 0.1125 });
-		expect(link('ITL', 'X-LYP')).toMatchObject({ ratio: 480 });
+		// The law's 480 is for the Military Authority's lira, so the link is shown and not converted (R-113).
+		expect(link('ITL', 'X-LYP')).toMatchObject({ ratio: 480, informational: true });
 		// 6$25 to the pataca from 2 January 1960 (Decreto 41 428, art. 6; Portaria 17 464), not 5.6 in 1959 (R-128).
 		expect(link('MOP', 'TPE')).toMatchObject({
 			ratio: 0.16,
@@ -7666,5 +7667,81 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			date: '1923-12-30',
 			tier: 'B'
 		});
+	});
+});
+
+describe('golden: links from laws and central banks (R-113, 2026-12-24)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((x) => x.from === from && x.to === to)!;
+
+	it('rates the links whose law or central bank gives the day and the ratio at A', () => {
+		for (const [from, to, date, ratio] of [
+			['X-SUL', 'SUR', '1961-01-01', 10],
+			['X-ROE', 'X-ROU', '1947-08-16', 20_000],
+			['BGM', 'BGL', '1962-01-01', 10],
+			['GEK', 'GEL', '1995-10-02', 1e6],
+			['RUR', 'GEK', '1993-04-05', 1],
+			['X-SUC', 'X-SUB', '1924-03-10', 50_000],
+			['RUR', 'UAK', '1992-01-10', 1],
+			['MCF', 'EUR', '1999-01-01', 6.55957],
+			['X-REF', 'FRF', '1975-01-01', 50],
+			['X-UYN', 'UYP', '1975-07-01', 1000],
+			['XCD', 'BBD', '1973-12-03', 1],
+			['X-BMP', 'BMD', '1970-02-06', 100 / 240],
+			['GBP', 'X-XWD', '1951-08-01', 1 / 4.8],
+			['X-INP', 'X-INE', '1959-01-01', 1 / 6],
+			['XOF', 'MLF', '1962-07-01', 1],
+			['X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4],
+			['X-TNF', 'TND', '1958-11-01', 1000],
+			['X-XWP', 'X-GHN', '1958-07-14', 1],
+			['ZWL', 'ZWG', '2024-04-05', 2498.7242],
+			['X-USD-ZW', 'ZWL', '2019-02-22', 1],
+			['X-AOP', 'X-AOG', '1928-08-01', 1.25],
+			['X-EAS', 'ETB', '1945-07-23', 2],
+			['ZAR', 'SZL', '1974-09-06', 1],
+			['X-EAS', 'TZS', '1966-06-14', 1],
+			['X-CNU', 'X-CNG', '1948-08-19', 3e6],
+			['X-TWL', 'TWD', '1949-06-15', 40_000],
+			['ILP', 'ILR', '1980-02-24', 10]
+		] as const) {
+			expect(link(from, to), `${from} → ${to}`).toMatchObject({ date, tier: 'A' });
+			expect(link(from, to).ratio, `${from} → ${to}`).toBeCloseTo(ratio, 6);
+		}
+	});
+
+	it('gives Oman’s rial 13⅓ Gulf rupees, by its decree of 1970, not 21', () => {
+		expect(link('X-GUR', 'X-OMS')).toMatchObject({ date: '1970-05-07', tier: 'A' });
+		expect(link('X-GUR', 'X-OMS').ratio).toBeCloseTo(40 / 3, 6);
+		near(amount(run(1000, 'X-GUR', 1970, 'X-OMS', 1970, 'cti')), 75, 1e-3);
+	});
+
+	it('keeps the Gulf rupee at 13⅓ to the pound to 1970, through sterling’s devaluation', () => {
+		for (const year of [1965, 1967, 1968, 1969, 1970])
+			near(amount(run(1, 'GBP', year, 'X-GUR', year)), 40 / 3, 1e-3);
+		near(amount(run(1, 'USD', 1969, 'X-GUR', 1969)), 5.5556, 0.005);
+	});
+
+	it('starts the West Indian dollar in August 1951, after the colonies’ own at the same 4s 2d', () => {
+		expect(history.fx['X-XWD']!.start).toBe(1951);
+		for (const id of ['X-TTD', 'X-GYB', 'X-XWA']) {
+			expect(link(id, 'X-XWD')).toMatchObject({ date: '1951-08-01', ratio: 1 });
+			for (const year of [1948, 1949, 1950, 1951])
+				near(amount(run(4.8, id, year, 'GBP', year)), 1, 0.005);
+		}
+		// Money of 1940 and of 1960 is still one line.
+		expect(run(100, 'X-TTD', 1940, 'X-XWD', 1960).ok).toBe(true);
+	});
+
+	it('ends the Azores’ real on 1 July 1932, at 1,250 to the escudo', () => {
+		expect(link('X-PTI', 'PTE')).toMatchObject({ date: '1932-07-01', ratio: 1250, tier: 'A' });
+		near(amount(run(1250, 'X-PTI', 1932, 'PTE', 1932, 'cti')), 1, 1e-4);
+	});
+
+	it('ends Saint Pierre’s franc in 1972, the Portuguese Indian escudo in May 1962', () => {
+		expect(link('X-PMF', 'FRF')).toMatchObject({ date: '1973-01-01', ratio: 50, tier: 'B' });
+		near(amount(run(50, 'X-PMF', 1970, 'FRF', 1970, 'cti')), 1, 0.01);
+		expect(link('X-INE', 'INR')).toMatchObject({ date: '1962-05-15', tier: 'B' });
+		expect(link('X-MGC', 'KMF')).toMatchObject({ date: '1976', tier: 'B' });
+		expect(link('GBP', 'FKP')).toMatchObject({ date: '1899-10-16', tier: 'B' });
 	});
 });

@@ -106,7 +106,7 @@ const SHARED: Record<string, CurrencyId[]> = {
 	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
 	// Muscovy's ruble to 1703, the Empire's from Peter's reform of 1704.
 	'silver ruble': ['X-RUM', 'X-RUE'],
-	// The dollar of account to 1949, the British West Indies dollar after.
+	// The dollar of account to 1951, the British West Indies dollar after.
 	'West Indian dollar': ['X-XWA', 'X-XWD'],
 	// Settled by the page's country: Guinea-Bissau's is the West African, Madagascar's its own.
 	'CFA franc': ['XOF', 'XAF', 'X-MGC', 'X-REF'],

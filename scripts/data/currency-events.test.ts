@@ -140,8 +140,8 @@ describe('currency events (R-100)', () => {
 			tier: 'A',
 			source: 'event-mof-japan'
 		});
-		expect(find('HKD', '1972')).toMatchObject({ kind: 'peg', rate: 5.65, against: 'USD' });
-		expect(find('HKD', '1974')).toMatchObject({ kind: 'float' });
+		expect(find('HKD', '1972-07-06')).toMatchObject({ kind: 'peg', rate: 5.65, against: 'USD' });
+		expect(find('HKD', '1974-11-25')).toMatchObject({ kind: 'float' });
 		expect(find('BZD', '1976-05-11')).toMatchObject({ kind: 'peg', rate: 2, tier: 'A' });
 		expect(find('BZD', '1978')).toBeUndefined();
 		expect(find('BWP', '1979')).toBeUndefined();
@@ -433,5 +433,24 @@ describe('currency events (R-100)', () => {
 		expect(new Set(keys).size).toBe(keys.length);
 		for (const e of CURRENCY_EVENTS)
 			expect(e.citation && e.url, `${e.currency} ${e.date}`).toBeTruthy();
+	});
+
+	it('dates events from central banks’ own accounts and laws (R-100, R-113)', () => {
+		expect(find('HKD', '1973-02-14')).toMatchObject({ rate: 5.085, against: 'USD', tier: 'A' });
+		expect(find('HKD', '1973-02-14')!.text).toMatch(/US dollar was devalued/);
+		expect(find('JPY', '1949-04-25')).toMatchObject({ rate: 360, against: 'USD', tier: 'A' });
+		expect(find('USD', '1934-01-31')).toMatchObject({ rate: 35, against: 'XAU', tier: 'A' });
+		expect(find('GBP', '1925-04-28')!.rate).toBeCloseTo(4.24773, 5);
+		expect(find('AUD', '1974-09-25')).toMatchObject({ kind: 'devaluation', tier: 'A' });
+		expect(find('SEK', '1977')).toBeUndefined();
+		for (const [c, d] of [
+			['SEK', '1977-08-29'],
+			['NOK', '1978-02-13'],
+			['DKK', '1933-01-31'],
+			['NGN', '2015-02-18']
+		] as const)
+			expect(find(c, d)).toMatchObject({ kind: 'devaluation', tier: 'A' });
+		expect(find('VND', '2009-11-26')).toMatchObject({ rate: 17_961, tier: 'B' });
+		expect(find('CRC', '2006-10-17')).toMatchObject({ kind: 'peg', tier: 'B' });
 	});
 });
