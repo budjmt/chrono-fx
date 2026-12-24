@@ -5,12 +5,12 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 100 events: 94 in 58 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 36 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
-changes of standard. Of these, 30 are tier A and 70 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 102 events: 96 in 59 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 46 pegs, 37 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
+changes of standard. Of these, 30 are tier A, 70 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 18 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and for 2 I found nothing firm, which
-isn't proof.
+The other 17 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
+no one step stands out.
 
 ## How the rules were applied
 
@@ -64,7 +64,6 @@ Nothing found:
 | Code | What was looked at |
 | ---- | ------------------ |
 | X-YUG | In its 23 days, 1 to 23 January 1994, the National Bank's official rate moved nearly every day, by up to fivefold. No one step stands out from the rest |
-| BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor. One website's table (liganda.ch) has it fixed at 30,000 to the Deutsche Mark on 11 April 1993 and 650,000 on 17 June 1993. It names no source for them and nothing confirms them, so they are a lead only |
 
 ## Sources
 
@@ -74,6 +73,7 @@ Nothing found:
 | League of Nations, _Statistical Year-Book_, editions 1932/33 to 1941/42; _Memorandum on Currency_ (1926) | Central and eastern Europe between the wars | As recorded for R-100 |
 | IMF, exchange-arrangements reports 1993, 1994 and 1996, annual reports 1968 and 1970, and the press release of September 1949 | Ukraine, Moldova, Lithuania, Croatia, Bosnia, Malta | © IMF; short quotes |
 | Norges Bank, its history pages; Danmarks Nationalbank, web appendix to its history (2018); Bank of Albania, its history (2003); NBP, _Obserwator Finansowy_ (2022) | Their own currencies, A | Each bank's; short quotes |
+| Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
 | Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
 | Mises, in _Encyclopædia Britannica_, 12th ed. (1922) | Austria-Hungary, 1914 | Short quotes |
@@ -195,9 +195,23 @@ debased by law. None has a rate field, as none is against another currency of th
   hardly used; and 1718, whose rate Feliu's table does not carry into the pound's silver. Catalonia's lighter croats of about 1619–36: Mateos Royo says the croat was not officially depreciated then.
 - **Serbia, now 29 May 1941:** Geldscheine-Online gives the ordinance's date and its gold value, 0.017921 g, a twentieth of the Reichsmark's 0.358423 g (derived). The BIS has the new parity by June.
 
+## Bosnia's rates of 1993 (added 2026-12-24)
+
+Two events for the first Bosnian dinar (BAD) rest on Liganda's table alone: 30,000 to the Deutsche Mark from 11 April 1993 and 650,000 from 17 June
+1993. The table names no source for them, so they are tier C, as R-126's North Korean peg of 1958 is.
+
+- **Why use them:** the app already takes Liganda's 650,000 for BAD's rate in 1994, at C. Its other Bosnian dates hold up: the Constitutional Court
+  (AP 991/14, _Službeni glasnik BiH_ 20/17) quotes the money law of July 1992 and the decree on the new dinar, applied from 15 July 1994; the IMF has the peg
+  of 100 to the mark from July 1994.
+- **What tells against them:** the World Bank (_Toward Economic Recovery_, 1996, p. 21) says only that the dinar depreciated rapidly "throughout 1993 and early
+  1994", and names no fixed rate. The two can both hold if the official rate stood while the market's fell (inference).
+- **Searched without success:** the World Bank's three other reports of 1996–97, the US Treasury's quarterly rates for March 1993 and December 1993 to
+  September 1994, the European Commission's rates (none before mid-1994), court practice, the official gazette's site, and a journal article on the dinar's
+  name. The Treasury's lists for June and September 1993 gave a server error.
+
 ## What would improve it
 
-- A source for Bosnia's rates of 1993. A second search found none; infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
+- An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403); infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks
 

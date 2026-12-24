@@ -290,6 +290,14 @@ describe('currency events (R-100)', () => {
 				tier: 'A',
 				source: 'event-nbs-official'
 			});
+		// Liganda's table alone, which names no source: C.
+		expect(find('BAD', '1993-04-11')).toMatchObject({ kind: 'peg', rate: 30_000, tier: 'C' });
+		expect(find('BAD', '1993-06-17')).toMatchObject({
+			kind: 'devaluation',
+			rate: 650_000,
+			against: 'DEM',
+			tier: 'C'
+		});
 		expect(find('YUM', '1994-01-24')).toMatchObject({ kind: 'peg', rate: 1, against: 'DEM' });
 		expect(find('X-ITR', '1865')).toMatchObject({ kind: 'inconvertible', tier: 'B' });
 		expect(find('YUR', '1992-07-01')).toMatchObject({

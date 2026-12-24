@@ -1,5 +1,7 @@
 currency,date,kind,rate,against,tier,sources,text
 ALK,1947,peg,50,USD,A,bank-of-albania-history p. 88,"The new lek was set at 50 to the US dollar, in July."
+BAD,1993-04-11,peg,30000,DEM,C,liganda-ba,"Officially fixed at 30,000 to the Deutsche Mark. It had started level with the Yugoslav dinar."
+BAD,1993-06-17,devaluation,650000,DEM,C,liganda-ba,"Officially devalued from 30,000 to 650,000 to the Deutsche Mark, in the hyperinflation of the war."
 BAN,1994,peg,100,DEM,A,imf-areaer-1996 p. 63,"The new dinar was pegged at 100 to the Deutsche Mark when it was introduced, in the summer."
 BGM,1952-05-12,peg,6.8,USD,B,Wikipedia “Bulgarian lev”,"The new lev was pegged at 6.80 to the US dollar."
 DDM,1953-10-29,peg,0.5555555555555556,X-SUL,B,bis-ar-1954 p. 131,"East Germany’s mark was given a gold content, 0.399902 g, and a rate of 1.80 roubles."

@@ -2764,6 +2764,12 @@ export const DOCS: Record<
 		text: 'https://liganda.ch/ligmohi/VNVS_ccyunit.html',
 		html: true
 	},
+	'liganda-ba': {
+		citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
+		url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
+		html: true
+	},
 	'liganda-north-korea': {
 		citation: 'Liganda, Monetary History: North Korea, currency units (liganda.ch)',
 		url: 'https://liganda.ch/ligmohi/KP_ccyunit.html',

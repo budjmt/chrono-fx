@@ -4,8 +4,8 @@
  *
  * The rules are those of R-100, R-116 and R-117 (docs/research/investigations/R-125-ended-europe-events
  * has the reason for each currency that still has none). Laws, central banks and the IMF are tier A;
- * the League’s year-books, the BIS’s reports on other countries, histories and Wikipedia are B. Where
- * a source gives only the month, the event has the year and the text names the month. Russia’s are
+ * the League’s year-books, the BIS’s reports on other countries, histories and Wikipedia are B, and a
+ * website’s table that names no source is C. Where a source gives only the month, the event has the year and the text names the month. Russia’s are
  * dated by the year, as its calendar was the Julian one.
  */
 import { book, bookText, doc, read, wiki } from './cite.js';
@@ -1380,6 +1380,37 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'There was a devaluation in October 1992 and change to the basket peg, new devaluation in December 1992'
 			)
 		]
+	),
+	// C: Liganda names no source for its rates. A court and the IMF bear out its other Bosnian dates.
+	ended(
+		'BAD',
+		'1993-04-11',
+		'peg',
+		'C',
+		'Officially fixed at 30,000 to the Deutsche Mark. It had started level with the Yugoslav dinar.',
+		[
+			d(
+				'liganda-ba',
+				'01.07.1992 Fixed Yugoslav Dinar (1992) at 1 : 1',
+				"11.04.1993 Fixed German Mark at 1 : 30'000"
+			)
+		],
+		{ rate: 30_000, against: 'DEM' }
+	),
+	ended(
+		'BAD',
+		'1993-06-17',
+		'devaluation',
+		'C',
+		'Officially devalued from 30,000 to 650,000 to the Deutsche Mark, in the hyperinflation of the war.',
+		[
+			d(
+				'liganda-ba',
+				"11.04.1993 Fixed German Mark at 1 : 30'000",
+				"17.06.1993 Fixed German Mark at 1 : 650'000"
+			)
+		],
+		{ rate: 650_000, against: 'DEM' }
 	),
 	ended(
 		'BAN',
