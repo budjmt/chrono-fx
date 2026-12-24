@@ -86,6 +86,11 @@ export function stepReasons(
 				text: `Price index interpolated for ${step.interpolated.join(', ')}, across a gap in the data.`
 			});
 	}
+	if (step.operation === 'reprice' && tier === step.tier)
+		out.push({
+			text: `Average price of ${step.product}, ${span(step.fromYear, step.toYear)}: ${step.sources.map((id) => short(ctx.sourceName(id))).join(', ')}`,
+			detail: 'The brands and sizes behind the average change over the years.'
+		});
 	if (step.operation === 'redenominate' && step.link.tier === tier)
 		out.push({
 			text: `${displayCode(step.link.from)} → ${displayCode(step.link.to)} changeover: ${step.link.citation}`,

@@ -1,7 +1,7 @@
 /**
  * Plain-language explanations for conversions that can't be computed (F6, F7).
  */
-import { formatPeriod, formatYears } from '#lib/domain/period.js';
+import { formatPeriod, formatYear, formatYears } from '#lib/domain/period.js';
 import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
 
 export interface FailureContext {
@@ -34,5 +34,9 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 			return `No ${formatPeriod(f)} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
 		case 'no-price-index':
 			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : formatYears(f.from, f.to)}.`;
+		case 'no-quantity-price':
+			return f.year === undefined
+				? `The prices of ${f.measure} are in US dollars, in the United States: they compare dollars with dollars only.`
+				: `There isn’t a complete year of US prices of ${f.measure} for ${formatYear(f.year)}.`;
 	}
 }

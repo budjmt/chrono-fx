@@ -55,6 +55,7 @@ import {
 } from '#lib/format/subunits.js';
 import type { LinkProblem } from '#lib/format/summary.js';
 import { readMultiple, type MultipleReading } from '#lib/format/multiples.js';
+import { QUANTITY_MEASURES, quantityPrices } from '#lib/domain/quantity.js';
 import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
 export type { LinkProblem };
@@ -73,6 +74,7 @@ export type Side = 'from' | 'to';
  * is pinned before 1915 (`labourEra`, as wheat); each where it gives a
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
+ * So are bread, rice and electricity (R-149), for dollars against dollars (`quantityOffered`).
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
@@ -83,7 +85,8 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'wheat',
 	'barley',
 	'labour',
-	'metal'
+	'metal',
+	...QUANTITY_MEASURES
 ];
 export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 	m === 'accurate' || m === 'supported';
@@ -427,6 +430,16 @@ export class ConverterState {
 		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < WHEAT_BEFORE);
 	}
 
+	/** Both sides are the money bread, rice and electricity are priced in, and one is pinned. */
+	get quantityOffered(): boolean {
+		const h = this.history;
+		return (
+			!!h &&
+			(this.fromYear !== undefined || this.toYear !== undefined) &&
+			QUANTITY_MEASURES.some((m) => quantityPrices(h, m, this.from, this.to))
+		);
+	}
+
 	/** One currency across time is about its own prices: another country's would say nothing. */
 	get #mayUseReference(): boolean {
 		return this.from !== this.to;
@@ -630,7 +643,21 @@ export class ConverterState {
 		const labour = this.method === 'labour' || this.labourEra ? this.#run('labour') : undefined;
 		// In barley: Babylon's prices, so only before 1500; picked by itself where wheat has none.
 		const barley = this.method === 'barley' || this.deep ? this.#run('barley') : undefined;
-		return { itc, cti, ref, metal, wheat, barley, labour };
+		// By one product's price: when chosen, or to know whether to offer it; never picked by itself.
+		const byProduct = (m: (typeof QUANTITY_MEASURES)[number]) =>
+			this.method === m || this.quantityOffered ? this.#run(m) : undefined;
+		return {
+			itc,
+			cti,
+			ref,
+			metal,
+			wheat,
+			barley,
+			labour,
+			bread: byProduct('bread'),
+			rice: byProduct('rice'),
+			electricity: byProduct('electricity')
+		};
 	});
 
 	/** Whether either price method gives a result: not for money older than any price index. */

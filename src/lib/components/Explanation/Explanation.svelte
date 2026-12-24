@@ -73,7 +73,7 @@
 			if (ref && !out.has(workKey(ref))) out.set(workKey(ref), { id: anchor(ref), ref });
 		};
 		for (const step of steps) {
-			if (step.operation === 'fx' || step.operation === 'inflate')
+			if (step.operation === 'fx' || step.operation === 'inflate' || step.operation === 'reprice')
 				for (const id of step.sources) add(sourceRef(id));
 			if (step.operation === 'redenominate') {
 				add(linkRef(step.link));
@@ -121,6 +121,9 @@
 	// Scientific notation for extreme factors (a 1923 mark is ~1e-12 of a dollar), never "0.0000".
 	const fmtRate = (r: number) =>
 		formatAmount(r, 4, locale, { scientific: true, names: numberNames });
+	/** A unit price, to the tenth of a cent its source gives. */
+	const fmtPrice = (v: number) =>
+		new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(v);
 	const andList = (xs: (string | number)[]) =>
 		new Intl.ListFormat('en', { type: 'conjunction' }).format(xs.map(String));
 	/** Rates far from 1 read better the other way round (1 EUR = 1.95583 DEM). */
@@ -404,6 +407,36 @@
 						</p>
 						{#if step.note}
 							<p class="note">{step.note}</p>
+						{/if}
+					{:else if step.operation === 'reprice'}
+						<p>
+							The same quantity of {step.product},
+							<strong>
+								{formatYear(step.fromYear)} → {formatYear(step.toYear)}
+							</strong>: a {step.unit} cost
+							<code>
+								{fmtPrice(step.fromPrice)}
+								<CurrencyLink id={step.currency} text={dc(step.currency)} />
+							</code>, then
+							<code>
+								{fmtPrice(step.toPrice)}
+								<CurrencyLink id={step.currency} text={dc(step.currency)} />
+							</code>
+							<code>× {fmtRate(step.factor)}</code>
+						</p>
+						<p class="meta">
+							{@render cites(step.sources)}
+							{@render stepBadge(step, i)}
+						</p>
+						<p class="note">
+							{step.place}, the mean of the year’s twelve monthly prices. This follows the price of
+							one product, not prices in general, and the brands and sizes behind the average change
+							over the years.
+						</p>
+						{#if step.latest}
+							<p class="note">
+								{formatYear(step.latest)} is the latest year with all twelve prices.
+							</p>
 						{/if}
 					{:else if step.operation === 'identity'}
 						<p>

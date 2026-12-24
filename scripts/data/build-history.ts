@@ -13,6 +13,7 @@
  *
  * Run: pnpm data:history  (add --refresh to re-download sources)
  */
+import { QUANTITY_PRICES } from './sources/bls-average-prices.js';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -3078,6 +3079,7 @@ async function main() {
 	for (const s of monthly.data.sources) srcIdx(s.id);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
+	for (const q of QUANTITY_PRICES) srcIdx(q.source);
 
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 	const economyNames: History['economies'] = {};
@@ -3102,7 +3104,8 @@ async function main() {
 		notes,
 		episodes,
 		places: placesOf(cpi, usedSources),
-		market
+		market,
+		quantities: QUANTITY_PRICES
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);

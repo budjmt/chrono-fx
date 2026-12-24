@@ -19,6 +19,36 @@ const make = (link: string) => {
 	return s;
 };
 
+describe('bread, rice and electricity (R-149)', () => {
+	it('are offered for dollars against dollars, and never picked by themselves', () => {
+		const s = make('from=USD&fromYear=1980&to=USD');
+		expect(s.quantityOffered).toBe(true);
+		expect(s.gives('bread')).toBe(true);
+		expect(s.gives('rice')).toBe(true);
+		expect(s.gives('electricity')).toBe(true);
+		expect(s.effectiveMethod).toBe('itc');
+	});
+
+	it('leave out a product without a price that year', () => {
+		const s = make('from=USD&fromYear=2001&to=USD');
+		expect(s.gives('bread')).toBe(true);
+		expect(s.gives('rice')).toBe(false);
+	});
+
+	it('are not offered for other money, or with no year', () => {
+		expect(make('from=GBP&fromYear=1980&to=USD').quantityOffered).toBe(false);
+		expect(make('from=GBP&fromYear=1980&to=GBP').quantityOffered).toBe(false);
+		expect(make('from=USD&to=USD').quantityOffered).toBe(false);
+	});
+
+	it('are kept in a link', () => {
+		const s = make('from=USD&fromYear=1980&to=USD&method=bread');
+		expect(s.effectiveMethod).toBe('bread');
+		expect(s.result.ok && s.result.tier).toBe('C');
+		expect(s.toSearchParams().get('method')).toBe('bread');
+	});
+});
+
 describe('which methods give a result before 1500', () => {
 	it('a medieval pound: English prices, silver, wheat and wages', () => {
 		// 1330: Curtler's labourer, 2d for 1261–1350 (D), before the Statute of Labourers' 1342–50.

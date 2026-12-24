@@ -3,6 +3,7 @@ import { hubAt } from './history.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
 import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
 import { yearOf as isoYear, sameWhen, yearOfWhen, type When } from './period.js';
+import { isQuantity, lastPriced, priceIn, quantityPrices } from './quantity.js';
 import { worstTier } from './reliability.js';
 import type {
 	ConversionFailure,
@@ -15,6 +16,7 @@ import type {
 	LineageLink,
 	Monthly,
 	Period,
+	QuantityMeasure,
 	RateSnapshot,
 	SourceId,
 	Step,
@@ -50,7 +52,7 @@ function factorOf(steps: Step[]): number {
 	let f = 1;
 	for (const s of steps) {
 		if (s.operation === 'fx' || s.operation === 'redenominate') f *= s.rate;
-		else if (s.operation === 'inflate') f *= s.factor;
+		else if (s.operation === 'inflate' || s.operation === 'reprice') f *= s.factor;
 	}
 	return f;
 }
@@ -324,6 +326,67 @@ export function metalFor(
 }
 
 /**
+ * By the price of one product (R-149): both sides in the money it is priced in, each in a year with
+ * a complete average. "Now" is the last such year, which the step names. C at best: the average's
+ * mix of brands and sizes changes.
+ */
+function reprice(
+	req: ConversionRequest,
+	ctx: ConversionContext,
+	measure: QuantityMeasure,
+	w1: When,
+	w2: When
+): ConversionResult {
+	if (!ctx.history) return { ok: false, reason: 'history-loading' };
+	const q = quantityPrices(ctx.history, measure, req.from.currency, req.to.currency);
+	if (!q) return { ok: false, reason: 'no-quantity-price', measure };
+	if (w1 === 'now' && w2 === 'now')
+		return {
+			ok: true,
+			amount: req.amount,
+			factor: 1,
+			steps: [{ operation: 'identity', currency: q.currency, tier: 'A' }],
+			tier: 'A'
+		};
+	const last = lastPriced(q);
+	const [fromYear, toYear] = [w1, w2].map((w) => (w === 'now' ? last : w.year)) as [Year, Year];
+	// A year's average isn't a month's price.
+	const priceAt = (w: When, year: Year) => (w !== 'now' && w.month ? undefined : priceIn(q, year));
+	const fromPrice = priceAt(w1, fromYear);
+	if (fromPrice === undefined)
+		return { ok: false, reason: 'no-quantity-price', measure, year: fromYear };
+	const toPrice = priceAt(w2, toYear);
+	if (toPrice === undefined)
+		return { ok: false, reason: 'no-quantity-price', measure, year: toYear };
+	const factor = toPrice / fromPrice;
+	const { currency, place, product, unit, source } = q;
+	return {
+		ok: true,
+		amount: req.amount * factor,
+		factor,
+		steps: [
+			{
+				operation: 'reprice',
+				measure,
+				currency,
+				place,
+				product,
+				unit,
+				fromYear,
+				toYear,
+				fromPrice,
+				toPrice,
+				factor,
+				...(w1 === 'now' || w2 === 'now' ? { latest: last } : {}),
+				sources: [source],
+				tier: 'C'
+			}
+		],
+		tier: 'C'
+	};
+}
+
+/**
  * Orchestrates a conversion (docs/spec.md §4.2), in either order:
  * - "inflate then convert" (itc): move the amount through time in the source's own economy
  *   (following its lineage), then convert at the target period's rate.
@@ -337,6 +400,7 @@ export function metalFor(
  * or in barley ("barley"), where barley was the staple (Babylon).
  * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
  * worth to the people who earned it.
+ * Or by one product ("bread", "rice", "electricity"): see `reprice`.
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
@@ -344,6 +408,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	const w2 = whenOf(req.to, ctx);
 	if (!ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
 		return { ok: false, reason: 'history-loading' };
+	if (isQuantity(req.method)) return reprice(req, ctx, req.method, w1, w2);
 	const X = req.from.currency;
 	const Z = req.to.currency;
 	const family = (id: CurrencyId) => ctx.lineage?.family(id);

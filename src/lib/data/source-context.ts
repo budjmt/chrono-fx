@@ -291,6 +291,12 @@ export const CONTEXT: Record<
 		context:
 			'The assignat and the mandat territorial, 1791–1796: the Seine department’s official table of the value in coin of 100 paper livres, by ten or five days, drawn up in 1797 for settling private debts; the year’s mean, valued at the coin livre’s silver.'
 	},
+	'bls-average-prices': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What a pound of white bread, a pound of long-grain white rice and a kilowatt-hour cost in the United States: city averages, the mean of a year’s twelve months, in years that have them all (bread and rice from 1980, electricity from 1979). Used only by “In bread”, “In rice” and “In electricity”, for dollars against dollars.'
+	},
 	'gregory-1982': {
 		group: 'prices',
 		tier: 'B',

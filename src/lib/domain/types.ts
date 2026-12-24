@@ -512,6 +512,31 @@ export interface History {
 	 * that follow exchange rates (R-054). "By weight of metal" keeps the metal.
 	 */
 	market?: Record<CurrencyId, AnnualSeries>;
+	/** Average prices of single products, read only by the methods named after them (R-149). */
+	quantities?: QuantityPrices[];
+}
+
+/** A product whose average price compares two amounts: what it cost then, and later (R-149). */
+export type QuantityMeasure = 'bread' | 'rice' | 'electricity';
+
+/**
+ * Yearly average prices of one product in one place. Price levels, not an index or an exchange
+ * rate: only amounts of `currency` compare, and only between years that both have a price.
+ */
+export interface QuantityPrices {
+	measure: QuantityMeasure;
+	/** The money it is priced in. */
+	currency: CurrencyId;
+	/** Where the prices are from: "US city average". */
+	place: string;
+	/** What is priced: "white pan bread". */
+	product: string;
+	/** What one price buys: "pound". */
+	unit: string;
+	start: Year;
+	/** `null`: no complete year of prices. Never interpolated. */
+	values: (number | null)[];
+	source: SourceId;
 }
 
 /** A change in how a currency was valued that made no new currency (History.events). */
@@ -907,6 +932,26 @@ export type Step =
 			note?: string;
 	  }
 	| {
+			/** The same quantity of one product, at its average price in each year (R-149). */
+			operation: 'reprice';
+			measure: QuantityMeasure;
+			currency: CurrencyId;
+			place: string;
+			product: string;
+			unit: string;
+			fromYear: Year;
+			toYear: Year;
+			/** Price of one unit in each year. */
+			fromPrice: number;
+			toPrice: number;
+			/** toPrice / fromPrice. */
+			factor: number;
+			/** The last complete year of prices, where it stands in for now. */
+			latest?: Year;
+			sources: SourceId[];
+			tier: Tier;
+	  }
+	| {
 			operation: 'identity';
 			currency: CurrencyId;
 			tier: Tier;
@@ -918,7 +963,8 @@ export type Step =
  * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
  * Or in wheat, or in days of unskilled work, the same way (M5).
  */
-export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour';
+export type ConversionMethod =
+	'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour' | QuantityMeasure;
 
 /** The methods that value an amount by a good rather than by prices or exchange rates. */
 export type GoodsMethod = Extract<ConversionMethod, 'metal' | 'wheat' | 'barley' | 'labour'>;
@@ -944,6 +990,8 @@ export type ConversionFailure =
 	| { reason: 'not-in-use'; currency: CurrencyId; year: Year; month?: Month; day?: number }
 	| { reason: 'no-history-rate'; currency: CurrencyId; year: Year; month?: Month; day?: number }
 	| { reason: 'no-price-index'; economy: EconomyId; from: Year; to: Year; missing: Year[] }
+	/** Without a year: the two sides aren't both the money the product is priced in. */
+	| { reason: 'no-quantity-price'; measure: QuantityMeasure; year?: Year }
 	| { reason: 'invalid-amount' };
 
 export type ConversionResult =

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isQuantity } from '#lib/domain/quantity.js';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -123,6 +124,12 @@
 	};
 	const invalid = $derived(!empty && Number.isNaN(conv.parsed));
 
+	/** The year whose price stands in for today's, by one product's price (R-149). */
+	const pricedIn = $derived.by(() => {
+		const step = conv.result.ok ? conv.result.steps[0] : undefined;
+		return step?.operation === 'reprice' ? step.latest : undefined;
+	});
+
 	/**
 	 * The price year, after the code so it can't be read as part of the amount ("₹24.04 INR at
 	 * 2000 prices", as statistical offices write "USD, 2015 prices"): "at today’s prices" for an
@@ -141,10 +148,14 @@
 						? `price of ${metalName}`
 						: conv.effectiveMethod === 'labour'
 							? 'wage for a day’s work'
-							: '';
+							: isQuantity(conv.effectiveMethod)
+								? `price of ${conv.effectiveMethod}`
+								: '';
 		if (conv.result.ok && good && pinned) {
-			const at = p ? `the ${formatPeriod(p)}` : 'today’s';
-			return later ? `at ${at} ${good}` : p ? `in ${formatPeriod(p)}` : 'today';
+			// Prices of one product name the year used, which isn't this one.
+			const q = p ?? (pricedIn === undefined ? undefined : { year: pricedIn });
+			const at = q ? `the ${formatPeriod(q)}` : 'today’s';
+			return later ? `at ${at} ${good}` : q ? `in ${formatPeriod(q)}` : 'today';
 		}
 		return p ? `at ${formatPeriod(p)} prices` : pinned ? 'at today’s prices' : '';
 	};
@@ -826,10 +837,31 @@
 	 * chosen method always stays, so a link that names one keeps it.
 	 */
 	const offered = (id: string) => {
-		if (isAutomatic(id as MethodChoice) || conv.method === id) return true;
+		if (conv.method === id || id === 'accurate') return true;
+		// One currency across time: the two orders are the same, so there is nothing to pick between.
+		if (conv.from === conv.to && ['supported', 'itc', 'cti'].includes(id)) return false;
+		if (isAutomatic(id as MethodChoice)) return true;
 		if (id === 'itc' || id === 'cti') return !conv.deep || conv.pricesReach;
-		return conv.gives(id as 'wheat' | 'barley' | 'labour' | 'metal');
+		return conv.gives(id as Exclude<MethodChoice, 'accurate' | 'supported'>);
 	};
+	/** One product's price, for dollars against dollars (R-149). */
+	const PRODUCTS = [
+		{
+			id: 'bread',
+			label: 'In bread',
+			hint: 'What the same weight of white bread cost: US city average prices, not prices in general'
+		},
+		{
+			id: 'rice',
+			label: 'In rice',
+			hint: 'What the same weight of long-grain white rice cost: US city average prices, not prices in general'
+		},
+		{
+			id: 'electricity',
+			label: 'In electricity',
+			hint: 'What the same household electricity cost: US city average prices, not prices in general'
+		}
+	] as const;
 	const goodMethods = $derived([
 		...(conv.wheatEra
 			? [
@@ -866,7 +898,8 @@
 						hint: `Bought as ${metalName} then, kept, and sold later: what the same ${metalName} is worth, not what it would buy`
 					}
 				]
-			: [])
+			: []),
+		...(conv.quantityOffered || isQuantity(conv.method) ? PRODUCTS : [])
 	]);
 	const methodOptions = $derived([...METHODS, ...goodMethods].filter((m) => offered(m.id)));
 	const methodLabel = (m: string) => methodOptions.find((o) => o.id === m)?.label ?? m;
@@ -879,9 +912,22 @@
 	const tierColor = (r: ConversionResult | undefined) =>
 		r?.ok ? `var(--tier-${r.tier.toLowerCase()})` : undefined;
 
+	/**
+	 * Whether there is a method to choose: the price methods differ, or one product's price is another
+	 * (dollars across time, R-149). A product already chosen can always be left again.
+	 */
+	const methodOpen = $derived(
+		conv.methodMatters ||
+			isQuantity(conv.method) ||
+			(conv.quantityOffered &&
+				(conv.fromYear ?? conv.currentYear) !== (conv.toYear ?? conv.currentYear))
+	);
+
 	/** Wherever a year is pinned, so dragging a slider doesn't make it come and go. */
 	const methodShown = $derived(
-		conv.from !== conv.to && (conv.fromYear !== undefined || conv.toYear !== undefined)
+		conv.quantityOffered ||
+			isQuantity(conv.method) ||
+			(conv.from !== conv.to && (conv.fromYear !== undefined || conv.toYear !== undefined))
 	);
 	/** Likewise for currencies that are ever written their own way. */
 	const styleShown = $derived(
@@ -1582,7 +1628,7 @@
 					options={methodOptions}
 					value={conv.method}
 					onchange={(m) => (conv.method = m)}
-					disabled={!conv.methodMatters}
+					disabled={!methodOpen}
 					inUse={conv.methodMatters && isAutomatic(conv.method) && conv.effectiveMethod !== 'ref'
 						? conv.effectiveMethod
 						: undefined}
@@ -1631,7 +1677,7 @@
 				</OverflowRow>
 				{#if methodShown}
 					<!-- Below them all: in the method's own group, a long reason would widen it. -->
-					{#if !conv.methodMatters}<p class="best-reason">
+					{#if !methodOpen}<p class="best-reason">
 							Both sides are in the same {conv.pin('from')?.day
 								? 'day'
 								: conv.pin('from')?.month

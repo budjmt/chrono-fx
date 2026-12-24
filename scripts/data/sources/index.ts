@@ -62,6 +62,21 @@ const bnj = (
 
 export const SOURCES: Record<string, Source> = {
 	definition: { id: 'definition', name: 'Base currency (USD = 1)', url: '' },
+	'bls-average-prices': {
+		id: 'bls-average-prices',
+		name: 'US Bureau of Labor Statistics, Average price data (APU0000702111, APU0000701312, APU000072610)',
+		url: 'https://www.bls.gov/cpi/factsheets/average-prices.htm',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'dataset',
+			author: 'U.S. Bureau of Labor Statistics',
+			date: '2026',
+			title: 'Average price data, U.S. city average',
+			detail: 'APU0000702111, APU0000701312, APU000072610',
+			url: 'https://www.bls.gov/cpi/factsheets/average-prices.htm',
+			retrieved: '2026-12-22'
+		}
+	},
 	'wb-fx': {
 		id: 'wb-fx',
 		name: 'World Bank, Official exchange rate (PA.NUS.FCRF)',

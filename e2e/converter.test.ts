@@ -928,4 +928,22 @@ test.describe('year sliders', () => {
 		await barley.check();
 		await expect(page.getByText('at today’s price of barley')).toBeVisible();
 	});
+
+	test('offers bread, rice and electricity for dollars across time, in years with a price', async ({
+		page
+	}) => {
+		await page.goto('/?from=USD&fromYear=1980&to=USD&amount=10');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const bread = page.getByRole('radio', { name: /^In bread/ });
+		await expect(page.getByRole('radio', { name: /^In rice/ })).toBeVisible();
+		await expect(page.getByRole('radio', { name: /^In electricity/ })).toBeVisible();
+		await bread.check();
+		// BLS: a pound of white bread was $0.50875 in 1980 and $1.97042 in 2024.
+		await expect(page.locator('.summary')).toContainText('38.73');
+		await expect(page.locator('.summary')).toContainText('at the 2024 price of bread');
+		// Rice has no complete year in 2001.
+		await page.goto('/?from=USD&fromYear=2001&to=USD&amount=10');
+		await expect(page.getByRole('radio', { name: /^In bread/ })).toBeVisible();
+		await expect(page.getByRole('radio', { name: /^In rice/ })).toHaveCount(0);
+	});
 });

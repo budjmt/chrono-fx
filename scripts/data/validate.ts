@@ -332,6 +332,22 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		if (!used.has(id) && !['frankfurter', 'fawazahmed0'].includes(id))
 			problems.push(`CONTEXT.${id}: describes a source no data file uses`);
 
+	// Prices of single products: one series a product and currency, positive, sourced, trimmed.
+	const products = new Set<string>();
+	for (const q of history.quantities ?? []) {
+		const name = `quantities.${q.measure}.${q.currency}`;
+		if (products.has(name)) problems.push(`${name}: twice`);
+		products.add(name);
+		if (!ids.has(q.currency)) problems.push(`${name}: no such currency`);
+		if (!sourceIds.has(q.source)) problems.push(`${name}: source ${q.source} not listed`);
+		if (q.values[0] == null || q.values.at(-1) == null)
+			problems.push(`${name}: starts or ends with a year without a price`);
+		q.values.forEach((v, i) => {
+			if (v !== null && !(Number.isFinite(v) && v > 0))
+				problems.push(`${name}[${q.start + i}]: value ${v} not positive`);
+		});
+	}
+
 	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
 
 	// Catalog: validity years in order.

@@ -64,6 +64,80 @@ describe('golden: through US prices', () => {
 	});
 });
 
+describe('golden: the same quantity of one product (R-149, R-150)', () => {
+	it.each([
+		// BLS average prices, USD a unit: the mean of twelve months in 1980 and in 2024.
+		['rice', 0.511583333, 1.03425, 20.22],
+		['bread', 0.50875, 1.970416667, 38.73],
+		['electricity', 0.06, 0.175666667, 29.28]
+	] as const)('$10 of %s in 1980, in 2024', (measure, then, later, expected) => {
+		const r = run(10, 'USD', 1980, 'USD', 2024, measure);
+		expect(amount(r)).toBeCloseTo(expected, 2);
+		near(amount(r), (10 * later) / then, 1e-8);
+		expect(r.ok && r.tier).toBe('C');
+		expect(amount(run(amount(r), 'USD', 2024, 'USD', 1980, measure))).toBeCloseTo(10, 9);
+	});
+
+	it('leaves the ordinary result as it was', () => {
+		expect(amount(run(10, 'USD', 1980, 'USD', 2024))).toBeCloseTo(38.07, 2);
+	});
+
+	it.each([
+		['rice', 2000],
+		['rice', 2001],
+		['rice', 2002],
+		['rice', 2020],
+		['rice', 1979],
+		['bread', 2025],
+		['electricity', 1978],
+		['electricity', 1985]
+	] as const)('has no %s price for %i, and fills none in', (measure, year) => {
+		const missing = { ok: false, reason: 'no-quantity-price', measure, year };
+		expect(run(10, 'USD', year, 'USD', 2024, measure)).toEqual(missing);
+		expect(run(10, 'USD', 2024, 'USD', year, measure)).toEqual(missing);
+	});
+
+	it('compares dollars with dollars only, never through an exchange rate', () => {
+		for (const [from, to] of [
+			['EUR', 'USD'],
+			['USD', 'GBP'],
+			['EUR', 'EUR']
+		] as const)
+			expect(run(10, from, 2010, to, 2020, 'bread')).toEqual({
+				ok: false,
+				reason: 'no-quantity-price',
+				measure: 'bread'
+			});
+	});
+
+	it('takes the last complete year for now, and says which', () => {
+		const r = convert(
+			{
+				amount: 10,
+				from: { currency: 'USD', pin: { year: 1980 } },
+				to: { currency: 'USD' },
+				method: 'bread'
+			},
+			ctx
+		);
+		expect(amount(r)).toBeCloseTo(38.73, 2);
+		expect(r.ok && r.steps).toMatchObject([{ operation: 'reprice', toYear: 2024, latest: 2024 }]);
+	});
+
+	it('gives no price for a month', () => {
+		const r = convert(
+			{
+				amount: 10,
+				from: { currency: 'USD', pin: { year: 1980, month: 6 } },
+				to: { currency: 'USD', pin: { year: 2024 } },
+				method: 'bread'
+			},
+			{ ...ctx, monthly: { version: '', generatedAt: '', sources: [], notes: [], cpi: {}, fx: {} } }
+		);
+		expect(r.ok).toBe(false);
+	});
+});
+
 describe('golden: inflation calculators', () => {
 	it('US CPI-U 1970 → 2020 (BLS: 38.8 → 258.811)', () => {
 		near(amount(run(100, 'USD', 1970, 'USD', 2020)), (100 * 258.811) / 38.8, 0.01);

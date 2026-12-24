@@ -2921,3 +2921,23 @@ before 1814. Added on 2026-12-21 too:
 
 Not found: the rate at which the Danzig gulden replaced the mark (the gulden's article gives only its pound value,
 25 to £1), and pictures for the others.
+
+## US average prices of bread, rice and electricity (2026-12-23, R-149)
+
+The Bureau of Labor Statistics' average price data, US city average, for "In bread", "In rice" and "In electricity"
+(spec F9, §4.2). A US government work in the public domain; BLS is credited. The monthly prices are in
+`scripts/data/sources/bls-average-prices.ts`, from Codex's extract of the API
+([R-149](investigations/R-149-rice-bread/REPORT.md)), in thousandths of a dollar.
+
+| Series          | Product                        | Unit | Complete years                       | 1980     | 2024     |
+| --------------- | ------------------------------ | ---- | ------------------------------------ | -------- | -------- |
+| `APU0000702111` | White pan bread                | lb   | 1980–2024 (45)                       | $0.50875 | $1.97042 |
+| `APU0000701312` | Uncooked long-grain white rice | lb   | 1980–1999, 2003–2019, 2021–2024 (41) | $0.51158 | $1.03425 |
+| `APU000072610`  | Household electricity          | kWh  | 1979–1984, 1986–2024 (45)            | $0.06000 | $0.17567 |
+
+A year's price is the mean of its twelve months, and a year without all twelve has none. October 2025 was never
+collected, so 2025 has none for any of the three. Comparisons are rated C: BLS warns that product specifications
+change. $10 of 1980 is $38.73 of 2024 in bread, $20.22 in rice and $29.28 in electricity, against $38.07 by the CPI.
+
+Not taken yet: the matched eleven months that would reach 2025, the quarters, and the longer reference timelines of
+[R-150](investigations/R-150-comparable-measures/GAPS.md), which cross markets and need their sources' terms checked.
