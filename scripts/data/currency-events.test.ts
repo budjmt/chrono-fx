@@ -277,6 +277,9 @@ describe('currency events (R-100)', () => {
 			['YUN', '1992-04-14', 200, 'DEM'],
 			['YUR', '1992-11-17', 750, 'USD'],
 			['YUR', '1993-04-11', 29716, 'DEM'],
+			['YUR', '1993-06-17', 667555, 'DEM'],
+			['YUR', '1993-07-24', 7986828, 'DEM'],
+			['X-YUO', '1993-11-10', 416170.29, 'DEM'],
 			['YUM', '1995-11-26', 3.3, 'DEM'],
 			['YUM', '1998-04-02', 6, 'DEM']
 		] as const)
@@ -284,8 +287,8 @@ describe('currency events (R-100)', () => {
 				kind: 'devaluation',
 				rate,
 				against,
-				tier: 'B',
-				source: 'nby-lists'
+				tier: 'A',
+				source: 'event-nbs-official'
 			});
 		expect(find('YUM', '1994-01-24')).toMatchObject({ kind: 'peg', rate: 1, against: 'DEM' });
 		expect(find('X-ITR', '1865')).toMatchObject({ kind: 'inconvertible', tier: 'B' });
@@ -293,8 +296,8 @@ describe('currency events (R-100)', () => {
 			kind: 'devaluation',
 			rate: 130.91,
 			against: 'DEM',
-			tier: 'B',
-			source: 'nby-lists'
+			tier: 'A',
+			source: 'event-nbs-official'
 		});
 		expect(find('X-YUA', '1939')).toMatchObject({ kind: 'peg', rate: 55, against: 'USD' });
 		expect(find('X-HUK', '1924-08-01')).toMatchObject({ rate: 346000, against: 'GBP' });

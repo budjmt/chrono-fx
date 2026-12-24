@@ -2744,6 +2744,19 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-19'
 		}
 	},
+	nbs: {
+		id: 'event-nbs-official',
+		name: 'National Bank of Serbia, official exchange rates 1990–2001',
+		url: DOCS['nbs-official-1990-2001']!.url,
+		ref: {
+			type: 'report',
+			author: 'National Bank of Serbia',
+			title: 'Званични курсеви 1990–2001',
+			detail: 'official rates of the Deutsche Mark and the US dollar by the day each took effect',
+			url: DOCS['nbs-official-1990-2001']!.url,
+			retrieved: '2026-12-24'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 to 1942/44',
@@ -2764,6 +2777,7 @@ const officialSource = (cite: Citation): string => {
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
 	if (id === 'conant-1915' || id === 'shaw-1895') return `event-${id}`;
 	if (id === 'kursna-yu') return 'nby-lists';
+	if (id === 'nbs-official-1990-2001') return OFFICIAL_SOURCES.nbs!.id;
 	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
 	if (id.startsWith('bundesbank-metadata')) return OFFICIAL_SOURCES.bundesbank!.id;
 	if (id.startsWith('imf-')) return OFFICIAL_SOURCES.imf!.id;

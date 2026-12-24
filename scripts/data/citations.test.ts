@@ -10,7 +10,8 @@ import {
 	pageText,
 	quotes,
 	readBooks,
-	WIKI_CACHE
+	WIKI_CACHE,
+	workbookText
 } from './cite.js';
 import { allCitations } from './citations.js';
 
@@ -75,5 +76,17 @@ describe('web page citations, checked against the page’s text', () => {
 		expect(text).toMatch(/1\/80\s+Next/);
 		expect(text).not.toContain('var a');
 		expect(text).toContain('Café ’20 for 1’');
+	});
+
+	it('writes a workbook a line per row, with its day numbers as dates', () => {
+		expect(
+			workbookText(
+				[
+					{ B: 'Date', C: 'Rate' },
+					{ B: '34283', C: '416170.29' }
+				],
+				'B'
+			)
+		).toBe('Date Rate\n1993-11-10 416170.29');
 	});
 });

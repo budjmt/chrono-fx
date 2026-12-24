@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 84 events: 78 in 53 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 20 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
-changes of standard. Of these, 18 are tier A and 66 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 87 events: 81 in 54 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 23 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
+changes of standard. Of these, 30 are tier A and 57 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 23 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and for 7 I found nothing firm, which
+The other 22 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and for 6 I found nothing firm, which
 isn't proof.
 
 ## How the rules were applied
@@ -38,7 +38,7 @@ isn't proof.
 | BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 23 have no event
+## Why 22 have no event
 
 Nothing to mark:
 
@@ -63,7 +63,7 @@ Nothing found:
 
 | Code | What was looked at |
 | ---- | ------------------ |
-| X-YUO, X-YUG | The National Bank's official rate moved nearly every day. Its one great jump, for X-YUO on 10 November 1993, has no text to quote |
+| X-YUG | In its 23 days, 1 to 23 January 1994, the National Bank's official rate moved nearly every day, by up to fivefold. No one step stands out from the rest |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor. One website's table (liganda.ch) has it fixed at 30,000 to the Deutsche Mark on 11 April 1993 and 650,000 on 17 June 1993. It names no source for them and nothing confirms them, so they are a lead only |
 | X-DEA | Coin and accounting unit worth its silver. Searches for a French tariff of the Cologne albus found none |
 | X-ESB, X-ESV, X-ESY | Units of account of Catalonia, Valencia and Majorca. The sources the app already cites for them give no dated change; nothing else was read |
@@ -108,11 +108,15 @@ not in its text, so each has a second source that states the rate: a court exper
 
 - **Dates** are those of the bank's first list at the new rate. The two tables differ by up to four days either way. Sudskivestak.rs has 13 April and 13
   November 1992 and 10 April 1993; Kunalipa has 14 April, 17 November and 13 April.
-- **Left out:** 11 March 1992, a move of 1% against the mark; and the jumps from June 1993 on, when the rate was lowered almost daily. R-100 leaves
-  out the small moves of a crawl, and these jumps have no text.
+- **The bank's own file, found on 2026-12-24:** the National Bank of Serbia publishes the [official rates of 1990–2001](https://www.nbs.rs/export/sites/NBS_site/documents/statistika/kursevi/1990_2001_zvanicni_kursevi.xlsx)
+  by the day each took effect ("Датум важења"). All nine events here match it to the day and the rate, so they are now tier A and cite it first.
+- **Three jumps added from it, at A:** 17 June 1993 (ninefold), 24 July 1993 (5.7-fold, after three weeks at 2,394,259 to the US dollar) and, for X-YUO, 10 November 1993 (75-fold).
+  The rate was lowered almost daily that year, and R-100 leaves out the small moves of a crawl. These are not small: the steps in the days before were of 0 to 16%.
+- **Left out:** 11 March 1992, a move of 1% against the mark; 19 August 1993, when the rate slightly less than doubled, among steps of 5 to 10%; and the steps of December
+  1993 and January 1994, when a doubling in a day was common. Where to draw the line is a judgement.
 - **YUM** gains its peg of 1994 and the devaluations of 1995 and 1998, which Kursna Lista's text states. Sudskivestak.rs dates them a day or two
   earlier, and Kunalipa ends the rate of 3.3 on 14 February 1998.
-- **YUN, 1991:** the app has 19 April, from the IMF. Sudskivestak.rs has 20 April and the bank's lists have 21 April. Left as it is, as the IMF is tier A.
+- **YUN, 1991:** the app has 19 April, from the IMF. Sudskivestak.rs has 20 April and the bank's lists have 21 April. Left as it is: the IMF is tier A too, and the bank's day is that of its list.
 
 The converter uses the black market's rate for 1991–94, so these official rates belong only on the timeline.
 

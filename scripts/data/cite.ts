@@ -43,7 +43,10 @@ export interface Citation {
  * cited; `text` the file fetched: plain text (a Project Gutenberg mirror), or a web page (`html`),
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
-export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+export const DOCS: Record<
+	string,
+	{ citation: string; url: string; text: string; html?: true; workbook?: string }
+> = {
 	// R-127: issuers' pages on the coins and notes in circulation. Quoted only.
 	'snb-notes': {
 		citation: 'Swiss National Bank, The current banknote series',
@@ -1394,6 +1397,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://legis.senado.leg.br/norma/527179',
 		text: 'https://legis.senado.leg.br/norma/527179',
 		html: true
+	},
+	// The bank's own rates by the day each took effect, for R-125. `workbook` names the column of dates.
+	'nbs-official-1990-2001': {
+		citation: 'National Bank of Serbia, “Званични курсеви 1990–2001” (official exchange rates)',
+		url: 'https://www.nbs.rs/export/sites/NBS_site/documents/statistika/kursevi/1990_2001_zvanicni_kursevi.xlsx',
+		text: 'https://www.nbs.rs/export/sites/NBS_site/documents/statistika/kursevi/1990_2001_zvanicni_kursevi.xlsx',
+		workbook: 'B'
 	},
 	'kursna-yu': {
 		citation: 'Kursna Lista, “Yugoslav dinar exchange rates 1967–1999”',
@@ -7494,6 +7504,21 @@ export function readBooks(cites: Citation[]): void {
 	}
 }
 
+/** A sheet as text, a line per row, with the day numbers of its column of dates written YYYY-MM-DD. */
+export function workbookText(rows: Record<string, string>[], dates: string): string {
+	return rows
+		.map((row) =>
+			Object.entries(row)
+				.map(([column, value]) =>
+					column === dates && /^\d+$/.test(value)
+						? new Date(Date.UTC(1899, 11, 30 + Number(value))).toISOString().slice(0, 10)
+						: value
+				)
+				.join(' ')
+		)
+		.join('\n');
+}
+
 /** Fetch the articles and documents `cites` refer to that aren't cached yet, politely. */
 export async function fetchMissing(cites: Citation[]): Promise<void> {
 	readBooks(cites);
@@ -7505,6 +7530,13 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 			headers: { 'user-agent': USER_AGENT }
 		});
 		if (!res.ok) throw new Error(`${d}: HTTP ${res.status}`);
+		if (source.workbook) {
+			const { readFirstSheet } = await import('./sources/xlsx.js');
+			const rows = readFirstSheet(Buffer.from(await res.arrayBuffer()));
+			writeFileSync(docFile(d), workbookText(rows, source.workbook));
+			console.log(`  ↓ ${d}`);
+			continue;
+		}
 		// In the charset the server gives (older pages are windows-1250 and the like), not always UTF-8.
 		const charset = /charset=([\w-]+)/i.exec(res.headers.get('content-type') ?? '')?.[1] ?? 'utf-8';
 		const body = new TextDecoder(charset).decode(await res.arrayBuffer());

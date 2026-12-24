@@ -121,6 +121,12 @@ export const CONTEXT: Record<
 		context:
 			'Pegs, devaluations, revaluations and floats of African and Asian currencies that have ended, with their dates, from an economist’s draft tables of each country’s exchange-rate arrangements and the laws behind them, marked on the currencies’ lines in the lineage timeline.'
 	},
+	'event-nbs-official': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The devaluations of the Yugoslav dinars in 1992–1998 and the peg of 1994, from the central bank’s file of official rates by the day each took effect, marked on their lines in the lineage timeline. In 1993 the rate was lowered almost daily; only the great jumps are marked.'
+	},
 	'event-league': {
 		group: 'lineage',
 		tier: 'B',

@@ -998,9 +998,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUN',
 		'1992-01-26',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued, from 13 to 65 dinars to the Deutsche Mark.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1992-01-25 13 20.9559',
+				'1992-01-26 65 104.7799'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
@@ -1013,9 +1019,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUN',
 		'1992-02-04',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued again, from 65 to 84.2 dinars to the Deutsche Mark.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1992-02-01 65 105.0462',
+				'1992-02-04 84.2 135.35149999999999'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
@@ -1028,9 +1040,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUN',
 		'1992-04-14',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued, from 85 to 200 dinars to the Deutsche Mark.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1992-04-11 85 137.89519999999999',
+				'1992-04-14 200 328.49930000000001'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
@@ -1047,9 +1065,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUR',
 		'1992-07-01',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued as the new dinar of ten old ones began: 130.91 to the Deutsche Mark, where the old rate of 200 would have been 20.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1992-06-30 200 305.69929999999999',
+				'1992-07-01 130.906892 200'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency',
@@ -1062,9 +1086,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUR',
 		'1992-11-17',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued, from 200 to 750 dinars to the US dollar.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1992-11-14 126.86301899999999 200',
+				'1992-11-17 475.37447600000002 750'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
@@ -1081,9 +1111,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUR',
 		'1993-04-11',
 		'devaluation',
-		'B',
+		'A',
 		'The fixed rate of 750 to the US dollar given up: devalued, from 464 to 29,716 dinars to the Deutsche Mark, and lowered almost daily from then on.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1993-04-10 464.30898999999999 750',
+				'1993-04-11 29716 48000'
+			),
 			d(
 				'kursna-yu',
 				'Official rate lists of the National Bank of Yugoslavia · middle rate per 1 unit of foreign currency'
@@ -1097,12 +1133,67 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		{ rate: 29716, against: 'DEM' }
 	),
 	ended(
+		'YUR',
+		'1993-06-17',
+		'devaluation',
+		'A',
+		'Devalued ninefold in a day, from 70,773 to 667,555 dinars to the Deutsche Mark.',
+		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1993-06-16 70773 115084',
+				'1993-06-17 667555 1100000'
+			)
+		],
+		{ rate: 667555, against: 'DEM' }
+	),
+	ended(
+		'YUR',
+		'1993-07-24',
+		'devaluation',
+		'A',
+		'Devalued nearly sixfold, from 1,406,069 to 7,986,828 dinars to the Deutsche Mark, after three weeks at one rate to the US dollar.',
+		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1993-07-03 1413624 2394259',
+				'1993-07-23 1406069 2394259',
+				'1993-07-24 7986828 13600000'
+			)
+		],
+		{ rate: 7986828, against: 'DEM' }
+	),
+	ended(
+		'X-YUO',
+		'1993-11-10',
+		'devaluation',
+		'A',
+		'Devalued 75-fold in a day, from 5,549 to 416,170 dinars to the Deutsche Mark.',
+		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1993-11-09 5548.84 9372.02',
+				'1993-11-10 416170.29 700000'
+			)
+		],
+		{ rate: 416170.29, against: 'DEM' }
+	),
+	ended(
 		'YUM',
 		'1994-01-24',
 		'peg',
-		'B',
+		'A',
 		'The new dinar was introduced at par with the Deutsche Mark, which ended the hyperinflation.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1994-01-22 13373454 23257826',
+				'1994-01-24 1 1.7391000000000001'
+			),
 			d(
 				'kursna-yu',
 				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
@@ -1114,9 +1205,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUM',
 		'1995-11-26',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued, from 1 to 3.3 dinars to the Deutsche Mark.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1995-11-25 1 1.4123000000000001',
+				'1995-11-26 3.3 4.6605999999999996'
+			),
 			d(
 				'kursna-yu',
 				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
@@ -1128,9 +1225,15 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'YUM',
 		'1998-04-02',
 		'devaluation',
-		'B',
+		'A',
 		'Devalued, from 3.3 to 6 dinars to the Deutsche Mark.',
 		[
+			d(
+				'nbs-official-1990-2001',
+				'Датум важења DEM/RSD USD/RSD',
+				'1998-04-01 3.3 6.1132999999999997',
+				'1998-04-02 6 11.085000000000001'
+			),
 			d(
 				'kursna-yu',
 				'The new dinar was introduced at 1 DEM = 1 dinar. The rate held until 26/11/1995, when it was set at 3.30 dinars, and from 02/04/1998 it was 6.00 dinars'
