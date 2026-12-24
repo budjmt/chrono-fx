@@ -6163,6 +6163,10 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 The user approved Bitcoin (BTC), ether (ETH), Dogecoin (DOGE), Litecoin (LTC), XRP, Solana (SOL), USD Coin (USDC) and Tether (USDT) for research on 2026-12-22. [Eight-asset checks](investigations/R-148-digital-assets/data/pilot.csv)
 
+**Implemented 2026-12-24 by Claude Code** (approved by the user that day; spec §2, §4.2, D8): the eight assets, in an
+optional pack of their own. How: [m0-data-sources.md](m0-data-sources.md#digital-assets-2026-12-24-r-148). Left out, as the handoff
+says: aliases for tokens on other networks.
+
 - **Question:** How could the app value a holding through rapid price rises and falls without assigning a consumer price index to a token?
 - **Acceptance:** S1–S5. Deliver a coverage and rights matrix and examples of gains and losses. Separate asset price, issuance and consumer inflation. No automatic CPI episodes. Test USDC and USDT at their separate observed prices, including departures from dollar parity.
 

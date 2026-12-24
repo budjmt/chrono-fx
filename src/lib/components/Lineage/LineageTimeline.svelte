@@ -86,7 +86,7 @@
 		const linked = lineageFamilies(links);
 		const seen = new Set(linked.flatMap((f) => f.currencies));
 		const alone = index.all
-			.filter((c) => !seen.has(c.id))
+			.filter((c) => !seen.has(c.id) && !c.asset)
 			.map((c) => ({ id: c.id, currencies: [c.id], links: [] }));
 		return [...linked, ...alone];
 	});

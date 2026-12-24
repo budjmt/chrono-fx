@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import { firstYear } from '#lib/data/catalog.js';
-	import { formatYear, formatYears } from '#lib/domain/period.js';
+	import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 	import type { Currency, CurrencyKind, Region } from '#lib/domain/types.js';
 
 	export const REGION_LABELS: Record<Region, string> = {
@@ -16,11 +16,14 @@
 		union: 'Monetary union',
 		colonial: 'Colonial',
 		account: 'Unit of account',
-		other: 'Other'
+		other: 'Other',
+		digital: 'Digital asset'
 	};
 
 	/** "1948–2002", "Since 1999", "Current". */
 	export function yearsInUse(c: Currency): string {
+		// When it began isn't what its data says.
+		if (c.asset) return `Prices from ${formatPeriod(parsePeriod(c.asset.pricesFrom)!)}`;
 		const from = firstYear(c);
 		return c.validTo !== undefined
 			? formatYears(from, c.validTo)
@@ -54,7 +57,7 @@
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
 	import type { CurrencyId, CurrencySummary } from '#lib/domain/types.js';
-	import { isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
+	import { codeNote, isIsoCode } from '#lib/format/currency.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -133,11 +136,7 @@
 	<div class="head">
 		<CurrencyIcon currency={c} size="2rem" labelled view="button" />
 		<div class="ids">
-			<span
-				class="code"
-				class:non-iso={!isIsoCode(c)}
-				title={isIsoCode(c) ? undefined : NON_ISO_NOTE}
-			>
+			<span class="code" class:non-iso={!isIsoCode(c)} title={codeNote(c)}>
 				{code}
 			</span>
 			{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>

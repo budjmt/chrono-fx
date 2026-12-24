@@ -4,7 +4,7 @@
  */
 import type { SourceId, Tier } from '#lib/domain/types.js';
 
-export type SourceGroup = 'rates' | 'catalog' | 'fx' | 'prices' | 'lineage';
+export type SourceGroup = 'rates' | 'catalog' | 'fx' | 'assets' | 'prices' | 'lineage';
 
 export const GROUPS: { id: SourceGroup; title: string; blurb: string }[] = [
 	{ id: 'rates', title: 'Current exchange rates', blurb: 'Fetched live when the page opens.' },
@@ -17,6 +17,11 @@ export const GROUPS: { id: SourceGroup; title: string; blurb: string }[] = [
 		id: 'fx',
 		title: 'Historical exchange rates',
 		blurb: 'Annual average rates against the US dollar, for pinned years.'
+	},
+	{
+		id: 'assets',
+		title: 'Digital asset prices',
+		blurb: 'Daily closing prices in US dollars, loaded only when one of these assets is chosen.'
 	},
 	{
 		id: 'prices',
@@ -48,6 +53,14 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Fallback for current rates when Frankfurter is unavailable or lacks a currency. Its upstream sources are undocumented.'
+	},
+	'coin-metrics': {
+		group: 'assets',
+		tier: 'B',
+		tierNote:
+			'C for the average of a month or a year. D for today, where the last close is over a week older than the other rates.',
+		context:
+			'Closing prices of Bitcoin, Ether, Dogecoin, Litecoin, XRP, Solana, USD Coin and Tether, each day at 00:00 UTC of the next. Coin Metrics Community Data, licensed CC BY-NC 4.0: non-commercial use only. Averages and cross rates are worked out by ChronoFX.'
 	},
 	'rate-sudan-parallel-usd': {
 		group: 'rates',

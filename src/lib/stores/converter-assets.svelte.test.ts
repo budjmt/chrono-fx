@@ -1,0 +1,136 @@
+/** Digital assets in the converter (R-148): listing, loading, links, dates and methods. */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
+import { CurrencyIndex } from '#lib/data/catalog.js';
+import type { AssetPack } from '#lib/domain/assets.js';
+import type { Catalog, History, Monthly } from '#lib/domain/types.js';
+import { snapshot } from '#lib/test/fixtures.js';
+import { ConverterState } from './converter.svelte.js';
+import { AppSession, ASSETS_ERROR } from './session.svelte.js';
+
+const read = <T>(p: string) => JSON.parse(readFileSync(resolve('static/data', p), 'utf8')) as T;
+const catalog = read<Catalog>('core/catalog.json').currencies;
+const index = new CurrencyIndex([...catalog, ...DIGITAL_ASSETS]);
+const history = read<History>('core/history.json');
+const monthly = read<Monthly>('core/monthly.json');
+const assets = read<AssetPack>('packs/digital-assets.json');
+const flush = () => new Promise((r) => setTimeout(r, 0));
+
+const make = (link: string) => {
+	const s = new ConverterState(index, snapshot, 'en-US');
+	s.applyLink(new URLSearchParams(link));
+	s.history = history;
+	s.monthly = monthly;
+	s.assets = assets;
+	return s;
+};
+
+describe('digital assets in the converter', () => {
+	it('are found by code and name, under codes no currency has', () => {
+		for (const c of DIGITAL_ASSETS) {
+			expect(catalog.some((x) => x.id === c.id)).toBe(false);
+			expect(index.search(c.id)[0]?.id).toBe(c.id);
+			expect(index.search(c.name)[0]?.id).toBe(c.id);
+			expect(c.economy).toBeUndefined();
+		}
+		expect(index.search('usd')[0]?.id).toBe('USD');
+		expect(index.search('stavraton')[0]?.id).toBe('X-XBT');
+	});
+
+	it('leave links to the Somali lira’s own code alone', () => {
+		expect(make('from=X-SOL&to=USD').from).toBe('X-SOL');
+		expect(make('from=SOL&to=USD').from).toBe('SOL');
+	});
+
+	it('keep their dates and small amounts through a link', () => {
+		const link =
+			'from=DOGE&fromYear=2025-06-01&to=BTC&toYear=2025-06-01&amount=0.00000123&method=cti';
+		const s = make(link);
+		expect(s.pin('from')).toEqual({ year: 2025, month: 6, day: 1 });
+		expect(s.parsed).toBe(0.00000123);
+		expect(new URLSearchParams(s.toSearchParams()).toString()).toBe(
+			new URLSearchParams(link).toString()
+		);
+		const again = make(s.toSearchParams().toString());
+		expect(again.result).toEqual(s.result);
+	});
+
+	it('offer the months and days that have prices, on both sides', () => {
+		const s = make('from=BTC&fromYear=2010&to=USD&toYear=2010');
+		expect(s.monthsOn('from')).toEqual([7, 8, 9, 10, 11, 12]);
+		expect(s.monthsOn('to')).toEqual([7, 8, 9, 10, 11, 12]);
+		s.setMonth('from', 7);
+		expect(s.daysOn('from')[0]).toBe(18);
+		expect(s.episode('from')).toBeUndefined();
+		expect(s.needsMonthly).toBe(false);
+		// The dollar's own years are as they were without an asset.
+		s.setCurrency('from', 'EUR');
+		expect(s.monthsOn('to')).toEqual([]);
+	});
+
+	it('leave the other side’s high inflation flagged as before', () => {
+		const s = make('from=ARS&fromYear=1989&to=BTC');
+		expect(s.episode('from')).toMatchObject({ economy: 'AR' });
+		expect(s.monthsOn('from')).toHaveLength(12);
+		expect(s.needsMonthly).toBe(true);
+	});
+
+	it('don’t swap one question for the other when a price is missing', () => {
+		const s = make('from=BTC&fromYear=2015&to=USD&toYear=2009');
+		expect(s.effectiveMethod).toBe('itc');
+		expect(s.result).toMatchObject({ ok: false, reason: 'no-asset-price' });
+		const old = make('from=BTC&fromYear=2015&to=USD&method=wheat');
+		expect(old.result).toMatchObject({ ok: false, reason: 'asset-method' });
+	});
+
+	it('compare keeping with selling', () => {
+		const s = make('from=BTC&fromYear=2015&to=USD');
+		expect(s.result.ok && s.result.steps[0]).toMatchObject({ operation: 'hold' });
+		expect(s.alternative?.ok && s.alternative.steps.map((x) => x.operation)).toEqual([
+			'fx',
+			'inflate'
+		]);
+	});
+
+	it('are rated on the cards, beside the summary’s own', () => {
+		const s = withAssets({ version: 'v', generatedAt: '', currencies: {} }, 2026);
+		expect(s.currencies.BTC).toEqual({ prices: [[2010, 2026, 'B']], fx: [[2011, 2025, 'C']] });
+	});
+});
+
+describe('the pack', () => {
+	const session = (loadAssets: () => Promise<AssetPack>) =>
+		new AppSession(index, snapshot, { hasTemporal: () => false, loadAssets });
+
+	it('loads only once an asset is chosen', async () => {
+		const load = vi.fn(() => Promise.resolve(assets));
+		const s = session(load);
+		await s.start(new URLSearchParams('from=USD&to=EUR'), 'en-US');
+		s.syncAssets();
+		expect(load).not.toHaveBeenCalled();
+		s.conv.setCurrency('from', 'BTC');
+		expect(s.conv.result).toMatchObject({ reason: 'history-loading' });
+		s.syncAssets();
+		s.syncAssets();
+		await flush();
+		expect(load).toHaveBeenCalledTimes(1);
+		expect(s.conv.result.ok).toBe(true);
+	});
+
+	it('says when it can’t be loaded, and tries again when asked', async () => {
+		const load = vi
+			.fn<() => Promise<AssetPack>>()
+			.mockRejectedValueOnce(new Error('offline'))
+			.mockResolvedValue(assets);
+		const s = session(load);
+		await s.start(new URLSearchParams('from=BTC&to=USD'), 'en-US');
+		s.syncAssets();
+		await flush();
+		expect(s.blockingError).toBe(ASSETS_ERROR);
+		s.retryHistory();
+		await flush();
+		expect(s.conv.result.ok).toBe(true);
+	});
+});

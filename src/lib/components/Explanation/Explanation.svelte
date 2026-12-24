@@ -133,6 +133,14 @@
 	/** Legal ratios are exact, so show every significant digit (1.95583, not 1.9558). */
 	const fmtExact = (r: number) =>
 		new Intl.NumberFormat(locale, { maximumSignificantDigits: 12 }).format(r);
+	/** A digital asset's price: "its closing price of 11 March 2023" (R-148). */
+	const quoteText = (step: Extract<Step, { operation: 'fx' }>) => {
+		if (step.period === 'current') return 'the last closing price';
+		const when = formatPeriod(step.period);
+		return step.quote?.kind === 'average'
+			? `the average of ${step.quote.days} closing prices in ${when}`
+			: `the closing price of ${when}`;
+	};
 	const ratio = (from: string, to: string, rate: number) =>
 		rate < 1
 			? `1 ${dc(to)} = ${fmtExact(1 / rate)} ${dc(from)}`
@@ -240,9 +248,13 @@
 								→
 								<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
 								at
-								{step.period === 'current'
-									? 'the current'
-									: `the ${formatPeriod(step.period)} average`} rate:
+								{#if step.quote}
+									{quoteText(step)}:
+								{:else}
+									{step.period === 'current'
+										? 'the current'
+										: `the ${formatPeriod(step.period)} average`} rate:
+								{/if}
 								<code>
 									1 <CurrencyLink id={step.from} text={dc(step.from)} /> = {fmtRate(step.rate)}
 									<CurrencyLink id={step.to} text={dc(step.to)} />
@@ -276,6 +288,9 @@
 								for {formatPeriod({ year: step.period.year, month: step.period.month })} stands in.
 							</p>
 						{/if}
+						{#each new Set((step.quote && step.basis?.flatMap((b) => b.note ?? [])) || []) as n (n)}
+							<p class="note">{n}</p>
+						{/each}
 						{@render adjustments(step.notes)}
 					{:else if step.operation === 'inflate'}
 						<p>
@@ -376,6 +391,20 @@
 						{#if step.link.note}<p class="note">
 								<CurrencyText text={step.link.note} near={[step.from, step.to]} glossary />
 							</p>{/if}
+					{:else if step.operation === 'hold' && step.held}
+						<p>
+							Keep the <span class="ccy">
+								<CurrencyLink id={step.good} text={dc(step.good)} />
+							</span>
+							from {step.held.from ? formatPeriod(step.held.from) : 'today'} to {step.held.to
+								? formatPeriod(step.held.to)
+								: 'today'}: the same amount of it
+							{@render stepBadge(step, i)}
+						</p>
+						<p class="note">
+							No fees, interest or staking rewards are counted. A change in its price is not
+							inflation or deflation: no economy’s prices are set in it.
+						</p>
 					{:else if step.operation === 'hold'}
 						{@const good = GOODS[step.good] ?? step.good}
 						<p>

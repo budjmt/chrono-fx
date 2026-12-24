@@ -113,6 +113,14 @@ export function isIsoCode(c: Currency): boolean {
 
 export const NON_ISO_NOTE = 'Not an ISO 4217 code: this converter’s own label for the currency.';
 
+/** What a code is, where it isn't ISO 4217's: this app's own, or a digital asset's usual ticker. */
+export const codeNote = (c: Currency): string | undefined =>
+	isIsoCode(c)
+		? undefined
+		: c.asset
+			? 'The asset’s usual ticker, not an ISO 4217 code.'
+			: NON_ISO_NOTE;
+
 /** "Until 1970: ", "1821–1873: ", "From 1821: " or nothing, for a period of sub-units. */
 function periodLabel(p: { from?: Year; until?: Year }, sep: string): string {
 	const from = p.from === undefined ? undefined : formatYear(p.from);

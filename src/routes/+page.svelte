@@ -31,6 +31,7 @@
 	import ReliabilityGuide from '#lib/components/References/ReliabilityGuide.svelte';
 	import SourcesPanel from '#lib/components/References/SourcesPanel.svelte';
 	import { BUNDLED_DATA } from '#lib/data/loader.js';
+	import { ASSET_LICENCE, ASSET_SOURCE, DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
 	import { bestTierIn } from '#lib/data/browse.js';
 	import {
 		COMMON,
@@ -69,7 +70,7 @@
 		hasOwnStyle,
 		isIsoCode,
 		moneyOf,
-		NON_ISO_NOTE,
+		codeNote,
 		subunitNote
 	} from '#lib/format/currency.js';
 	import { describeFailure } from '#lib/format/failure.js';
@@ -102,7 +103,7 @@
 
 	// The catalog is static for the page's lifetime; rates may refresh after load.
 	// svelte-ignore state_referenced_locally
-	const index = new CurrencyIndex(data.catalog.currencies);
+	const index = new CurrencyIndex([...data.catalog.currencies, ...DIGITAL_ASSETS]);
 	// svelte-ignore state_referenced_locally
 	const session = new AppSession(index, data.rates);
 	const conv = session.conv;
@@ -135,7 +136,7 @@
 	 * 2000 prices", as statistical offices write "USD, 2015 prices"): "at today’s prices" for an
 	 * unpinned side when the other is pinned; nothing when neither is.
 	 */
-	const when = (p?: Period, later = false) => {
+	const when = (p?: Period, later = false, asset = false) => {
 		const pinned = conv.fromYear !== undefined || conv.toYear !== undefined;
 		// By weight of metal, the amount is the metal's worth, not a price level: "1 denarius in
 		// 50 CE ≈ $5.38 at today’s price of silver".
@@ -151,6 +152,7 @@
 							: isQuantity(conv.effectiveMethod)
 								? `price of ${conv.effectiveMethod}`
 								: '';
+		if (asset) return p ? `${p.day ? 'on' : 'in'} ${formatPeriod(p)}` : pinned ? 'today' : '';
 		if (conv.result.ok && good && pinned) {
 			// Prices of one product name the year used, which isn't this one.
 			const q = p ?? (pricedIn === undefined ? undefined : { year: pricedIn });
@@ -186,7 +188,8 @@
 			// Without a symbol, nothing else would say what the number is.
 			code: showCodes || !value.symbol ? displayCode(c.id) : undefined,
 			iso: isIsoCode(c),
-			when: when(p, later)
+			note: codeNote(c),
+			when: when(p, later, !!c.asset)
 		};
 	};
 
@@ -237,6 +240,7 @@
 	// ── History (M2): loaded on demand ─────────────────────────────────────────
 	$effect(() => session.syncHistory());
 	$effect(() => session.syncMonthly());
+	$effect(() => session.syncAssets());
 	$effect(() => session.checkLinkMonths());
 
 	/**
@@ -254,7 +258,7 @@
 	function marksFor(side: Side): SliderMark[] {
 		const h = conv.history;
 		const entry = side === 'from' ? fromCurrency : toCurrency;
-		if (!h || !entry) return [];
+		if (!h || !entry || entry.asset) return [];
 		const codes = entry.eras ? entry.eras.map((e) => e.id) : [entry.id];
 		const own = new Set(codes);
 		const name = (id: CurrencyId) => {
@@ -362,6 +366,18 @@
 	const toSpans = $derived(conv.toYear !== undefined && conv.history ? spansFor('to') : []);
 
 	/** What the month row and the prompt below a side's slider show; undefined in calm years. */
+	/** A year with months to choose from: high inflation, or a digital asset's prices. */
+	function datedFor(side: Side) {
+		const year = side === 'from' ? conv.fromYear : conv.toYear;
+		if (year === undefined || !conv.monthsOn(side).length) return undefined;
+		const cov = side === 'from' ? fromCoverage : toCoverage;
+		return { yearTier: cov?.tiers[year - cov.min] ?? usedTier(side) ?? null };
+	}
+	/** The year a side is first pinned to: 1990, or the last whole one where that has no price. */
+	const pinStart = (side: Side): Year =>
+		conv.needsAssets
+			? ((side === 'from' ? conv.toYear : conv.fromYear) ?? conv.currentYear - 1)
+			: 1990;
 	function inflationFor(side: Side) {
 		const year = side === 'from' ? conv.fromYear : conv.toYear;
 		const e = conv.episode(side);
@@ -423,7 +439,7 @@
 	}
 
 	function coverage(side: Side) {
-		if (!conv.history || !conv.lineage) return undefined;
+		if (!conv.history || !conv.lineage || (conv.needsAssets && !conv.assets)) return undefined;
 		const entry = side === 'from' ? fromCurrency : toCurrency;
 		const first = entry && firstYear(entry);
 		// Money older than 1500 (the denarius) starts the track at its own first year. A sweep runs
@@ -517,11 +533,14 @@
 	 * lists everything, grouped current / historical (S2). Historical ones convert through
 	 * their successor at the fixed ratio.
 	 */
+	const coverageSummary = $derived(
+		session.summary && withAssets(session.summary, conv.currentYear)
+	);
 	function scopeFor(year: Year | undefined) {
 		// U9: with a minimum tier set, also hide currencies whose data (that year, or at best)
 		// falls below it, once the per-currency summary is in.
 		const min = prefs.settings.minTier;
-		const summary = session.summary;
+		const summary = coverageSummary;
 		const reliable =
 			min === LOWEST_TIER || !summary
 				? undefined
@@ -744,6 +763,7 @@
 
 	const allSources = $derived([
 		...(conv.snapshot?.sources ?? []),
+		ASSET_SOURCE,
 		...(conv.history?.sources ?? [])
 	]);
 
@@ -756,6 +776,8 @@
 	/** Why a stretch of a coverage line in the browse dialog has its tier (CoverageLines). */
 	const coverageWhy: CoverageWhy = {
 		explain: (c, series, from, to, tier) => {
+			// Said without its prices, which load only when it is chosen.
+			if (c.asset) return [{ from, to, reasons: [{ text: CONTEXT[ASSET_SOURCE.id]!.context }] }];
 			const { history, lineage, snapshot } = conv;
 			if (!history || !lineage || !snapshot) return undefined;
 			const ctx = { snapshot, history, lineage };
@@ -790,6 +812,7 @@
 			// The price year is said once, after the second amount.
 			low: { ...money(cur, roundForTier(low, tier), pin, tier), when: '' },
 			high: money(cur, roundForTier(high, tier), pin, tier),
+			other: money(cur, roundForTier(c.amount, tier), pin, tier),
 			diff: formatPercentChange(c.change, conv.locale)
 		};
 	});
@@ -826,6 +849,35 @@
 			hint: 'Exchanged at the time, then valued in the target’s economy'
 		}
 	] as const;
+
+	/** What the two price methods do where a side is a digital asset (R-148). */
+	const assetMethods = $derived.by(() => {
+		const selling = !!fromCurrency?.asset;
+		const itc = selling
+			? {
+					label: 'Keep, then sell',
+					hint: 'The same holding, at its price in the target’s year or day'
+				}
+			: {
+					label: 'Inflate, then buy',
+					hint: 'What the money’s worth in its own economy would buy later'
+				};
+		const cti = toCurrency?.asset
+			? { label: 'Buy, then keep', hint: 'Bought at the time, and kept' }
+			: {
+					label: 'Sell, then inflate',
+					hint: 'Sold at the time: what the proceeds would buy later, by the prices of their own economy'
+				};
+		return [
+			{
+				id: 'accurate' as const,
+				label: 'Usual',
+				hint: `“${itc.label}”, whatever the data: the two methods answer different questions`
+			},
+			{ id: 'itc' as const, ...itc },
+			{ id: 'cti' as const, ...cti }
+		];
+	});
 
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
@@ -896,7 +948,14 @@
 			: []),
 		...(conv.quantityOffered || isQuantity(conv.method) ? products : [])
 	]);
-	const methodOptions = $derived([...METHODS, ...goodMethods].filter((m) => offered(m.id)));
+	const methodOptions = $derived(
+		[
+			...(conv.needsAssets
+				? [...assetMethods, ...METHODS.filter((m) => m.id === 'supported' && conv.method === m.id)]
+				: METHODS),
+			...goodMethods
+		].filter((m) => offered(m.id))
+	);
 	const methodLabel = (m: string) => methodOptions.find((o) => o.id === m)?.label ?? m;
 
 	const CODES = [
@@ -931,6 +990,8 @@
 
 	/** Under "Most accurate" and "Most supported": why the method in use was picked. */
 	const bestReason = $derived.by(() => {
+		if (conv.needsAssets)
+			return `“${methodLabel('itc')}” and “${methodLabel('cti')}” answer different questions, so neither stands in for the other.`;
 		if (!isAutomatic(conv.method)) return undefined;
 		if (conv.effectiveMethod === 'ref')
 			return 'Neither method has the data here, so this goes through US prices: a rough guide only.';
@@ -972,6 +1033,7 @@
 		conv.result.ok
 			? usedSources(conv.result.steps, [
 					...(conv.snapshot?.sources ?? []),
+					ASSET_SOURCE,
 					...(conv.history?.sources ?? [])
 				])
 			: []
@@ -1089,9 +1151,10 @@
 {#snippet highInflation(side: Side, e: ReturnType<typeof inflationFor>)}
 	{@const year = side === 'from' ? conv.fromYear : conv.toYear}
 	{@const name = side === 'from' ? 'source' : 'target'}
-	{#if e && year !== undefined}
+	{@const dated = datedFor(side)}
+	{#if (e || dated) && year !== undefined}
 		{@const month = conv.pin(side)?.month}
-		{#if e.months}
+		{#if dated}
 			{@const days = conv.dayTiers(side)}
 			<PickerDisclosure
 				label="Month"
@@ -1105,7 +1168,7 @@
 					{month}
 					tiers={conv.monthTiers(side)}
 					withDays={conv.monthsWithDays(side)}
-					yearTier={e.yearTier}
+					yearTier={dated.yearTier}
 					onchange={(m) => conv.setMonth(side, m)}
 				/>
 			</PickerDisclosure>
@@ -1133,7 +1196,7 @@
 					<button type="button" class="retry" onclick={() => session.retryHistory()}>Retry</button>
 				</p>{/if}
 		{/if}
-		{#if month === undefined}
+		{#if e && month === undefined}
 			<InflationPrompt
 				economy={e.economy}
 				from={e.from}
@@ -1152,6 +1215,7 @@
 	id: CurrencyId;
 	code: string | undefined;
 	iso: boolean;
+	note: string | undefined;
 	when: string;
 	drawn?: boolean;
 })}
@@ -1182,7 +1246,7 @@
 					{m.value.symbol}
 				</span>{/if}{m.value.suffix ?? ''}{/if}
 	</bdi>{#if m.code}&nbsp;<span class="ccy" class:non-iso={!m.iso}>
-			<CurrencyLink id={m.id} text={m.code} note={m.iso ? undefined : NON_ISO_NOTE} />
+			<CurrencyLink id={m.id} text={m.code} note={m.note} />
 		</span>{/if}<!-- A space that may break: the price year goes to the next line rather than the
 	     figures being split. -->{m.when &&
 		' '}{#if m.when}<span class="when">{m.when}</span>{/if}
@@ -1293,7 +1357,7 @@
 			detail={browseOpen ? browseDetail : undefined}
 			{index}
 			{prefs}
-			summary={session.summary}
+			summary={coverageSummary}
 			summaryError={session.summaryError}
 			details={session.details}
 			detailsError={session.detailsError}
@@ -1413,7 +1477,7 @@
 						<PinButton
 							side="source"
 							pinned={conv.fromYear !== undefined}
-							onpin={() => conv.setYear('from', 1990)}
+							onpin={() => conv.setYear('from', pinStart('from'))}
 							onunpin={() => conv.setYear('from', undefined)}
 						/>
 					{/snippet}
@@ -1507,7 +1571,7 @@
 						<PinButton
 							side="target"
 							pinned={conv.toYear !== undefined}
-							onpin={() => conv.setYear('to', 1990)}
+							onpin={() => conv.setYear('to', pinStart('to'))}
 							onunpin={() => conv.setYear('to', undefined)}
 						/>
 					{/snippet}
@@ -1589,8 +1653,14 @@
 					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
 					{#if comparison}
 						<p class="compare">
-							Depending on the method, {@render moneyText(comparison.low)} to
-							{@render moneyText(comparison.high)} (the other method gives {comparison.diff}).
+							{#if conv.needsAssets}
+								To another question, “{methodLabel(
+									conv.effectiveMethod === 'itc' ? 'cti' : 'itc'
+								)}”, the answer is {@render moneyText(comparison.other)} ({comparison.diff}).
+							{:else}
+								Depending on the method, {@render moneyText(comparison.low)} to
+								{@render moneyText(comparison.high)} (the other method gives {comparison.diff}).
+							{/if}
 						</p>
 					{/if}
 				{:else if empty}
@@ -1627,7 +1697,7 @@
 					inUse={conv.methodMatters && isAutomatic(conv.method) && conv.effectiveMethod !== 'ref'
 						? conv.effectiveMethod
 						: undefined}
-					suggested={conv.methodMatters && !isAutomatic(conv.method)
+					suggested={conv.methodMatters && !isAutomatic(conv.method) && !conv.needsAssets
 						? {
 								// Going through US prices isn't a choice of its own, but what "Most accurate" does.
 								id: conv.bestMethod === 'ref' ? 'accurate' : conv.bestMethod,
@@ -1724,12 +1794,21 @@
 			The sources of the result above, for information only. “How this was calculated” cites each
 			step’s in full, in APA style (7th ed.).
 		</p>
+		{#if conv.needsAssets}
+			<p class="muted">
+				Digital asset prices: Coin Metrics, licensed
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={ASSET_LICENCE.url} target="_blank" rel="noopener noreferrer">
+					{ASSET_LICENCE.name}
+				</a>, for non-commercial use only. Averages and cross rates are ChronoFX’s own.
+			</p>
+		{/if}
 		<Methodology />
 		<ReliabilityGuide />
 		<Glossary />
 		<SourcesPanel
 			locale={conv.locale}
-			sources={[...data.catalog.sources, ...(conv.snapshot?.sources ?? [])]}
+			sources={[...data.catalog.sources, ...(conv.snapshot?.sources ?? []), ASSET_SOURCE]}
 			history={conv.history}
 			onopen={() => (session.wantHistory = true)}
 		/>

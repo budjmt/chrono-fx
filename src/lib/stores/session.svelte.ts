@@ -7,6 +7,7 @@
 /* eslint-disable svelte/prefer-svelte-reactivity */
 import type { CurrencyIndex } from '#lib/data/catalog.js';
 import {
+	loadAssets as defaultLoadAssets,
 	loadHistory as defaultLoadHistory,
 	loadMonthly as defaultLoadMonthly,
 	loadDetails as defaultLoadDetails,
@@ -15,6 +16,7 @@ import {
 import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
 import { readSavedRates, saveRates } from '#lib/data/rates/saved.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
+import type { AssetPack } from '#lib/domain/assets.js';
 import type {
 	CurrencyId,
 	Details,
@@ -32,6 +34,7 @@ export interface SessionDeps {
 	fetch: Fetch;
 	loadHistory: (fetch: Fetch) => Promise<History>;
 	loadMonthly: (fetch: Fetch) => Promise<Monthly>;
+	loadAssets: (fetch: Fetch) => Promise<AssetPack>;
 	loadSummary: (fetch: Fetch) => Promise<Summary>;
 	loadDetails: (fetch: Fetch) => Promise<Details>;
 	loadLiveRates: typeof defaultLoadLiveRates;
@@ -40,6 +43,8 @@ export interface SessionDeps {
 
 export const HISTORY_ERROR = 'Couldn’t load historical data. Check your connection and try again.';
 export const MONTHLY_ERROR = 'Couldn’t load monthly data. Check your connection and try again.';
+export const ASSETS_ERROR =
+	'Couldn’t load digital asset prices. Check your connection and try again.';
 export const SUMMARY_ERROR = 'Couldn’t load data coverage. Check your connection and try again.';
 export const DETAILS_ERROR = 'Couldn’t load the article. Check your connection and try again.';
 
@@ -96,6 +101,8 @@ export class AppSession {
 	#historyLoading = false;
 
 	readonly #monthly: Lazy<Monthly>;
+	/** Prices of digital assets, once one is chosen (R-148). */
+	readonly #assets: Lazy<AssetPack>;
 	/** Coverage and lineage per currency, for browsing and the reliability filter. */
 	readonly #summary: Lazy<Summary>;
 	readonly #details: Lazy<Details>;
@@ -109,6 +116,7 @@ export class AppSession {
 			fetch: (...a) => fetch(...a),
 			loadHistory: defaultLoadHistory,
 			loadMonthly: defaultLoadMonthly,
+			loadAssets: defaultLoadAssets,
 			loadSummary: defaultLoadSummary,
 			loadDetails: defaultLoadDetails,
 			loadLiveRates: defaultLoadLiveRates,
@@ -123,6 +131,14 @@ export class AppSession {
 					return m;
 				}),
 			MONTHLY_ERROR
+		);
+		this.#assets = new Lazy(
+			() =>
+				d.loadAssets(d.fetch).then((a) => {
+					this.conv.assets = a;
+					return a;
+				}),
+			ASSETS_ERROR
 		);
 		this.#summary = new Lazy(() => d.loadSummary(d.fetch), SUMMARY_ERROR);
 		this.#details = new Lazy(() => d.loadDetails(d.fetch), DETAILS_ERROR);
@@ -219,12 +235,18 @@ export class AppSession {
 		void this.#monthly.get();
 	}
 
+	/** Load the digital assets' prices once one is chosen. Reactive, and waits after a failure. */
+	syncAssets(): void {
+		if (!this.conv.needsAssets || this.conv.assets || this.#assets.error) return;
+		void this.#assets.get();
+	}
+
 	/**
 	 * A link's month that isn't on offer: said once the history shows it, and the year stands. The
 	 * same for a day, once the months are in.
 	 */
 	checkLinkMonths(): void {
-		if (!this.conv.history || !this.ready) return;
+		if (!this.conv.history || !this.ready || (this.conv.needsAssets && !this.conv.assets)) return;
 		for (const side of ['from', 'to'] as const) {
 			const [year, month] =
 				side === 'from'
@@ -270,13 +292,18 @@ export class AppSession {
 		this.historyError = undefined;
 		this.#historyAttempt++;
 		if (this.#monthly.error) void this.#monthly.get();
+		if (this.#assets.error) void this.#assets.get();
 	}
 
 	/** Why the conversion's data isn't in: only while it is waiting for it. */
 	get blockingError(): string | undefined {
 		const r = this.conv.result;
 		if (r.ok || r.reason !== 'history-loading') return undefined;
-		return this.historyError ?? this.#monthly.error;
+		return (
+			(this.conv.needsAssets ? this.#assets.error : undefined) ??
+			this.historyError ??
+			this.#monthly.error
+		);
 	}
 
 	get monthlyError(): string | undefined {

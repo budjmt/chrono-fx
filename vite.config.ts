@@ -20,7 +20,13 @@ const manifest: Record<string, { version: string }> = existsSync(MANIFEST)
 	? (JSON.parse(readFileSync(MANIFEST, 'utf8')) as { files: Record<string, { version: string }> })
 			.files
 	: {};
-const LAZY = ['core/history.json', 'core/monthly.json', 'core/summary.json', 'core/details.json'];
+const LAZY = [
+	'core/history.json',
+	'core/monthly.json',
+	'core/summary.json',
+	'core/details.json',
+	'packs/digital-assets.json'
+];
 const dataVersions = Object.fromEntries(
 	LAZY.map((f) => {
 		const path = `static/data/${f}`;

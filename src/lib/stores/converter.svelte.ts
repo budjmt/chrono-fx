@@ -1,3 +1,4 @@
+import { isAsset, isPriced, type AssetPack } from '#lib/domain/assets.js';
 import { convert, convertInverse, metalOf, type ConversionContext } from '#lib/domain/convert.js';
 import { dayPointAt } from '#lib/domain/history.js';
 import { dailyOf } from '#lib/domain/inflation.js';
@@ -174,6 +175,8 @@ export class ConverterState {
 	history = $state.raw<History>();
 	/** Loaded on demand (see `needsMonthly`). */
 	monthly = $state.raw<Monthly>();
+	/** Loaded on demand (see `needsAssets`). */
+	assets = $state.raw<AssetPack>();
 	/** BCP 47 locale for parsing/formatting; undefined = runtime default. */
 	locale = $state<string>();
 	/** Whether amounts in old sub-units are written in them; they are always read. */
@@ -211,7 +214,21 @@ export class ConverterState {
 		);
 	}
 
-	// ── Months (F11): only for years of high inflation ─────────────────────────
+	// ── Digital assets (R-148) ─────────────────────────────────────────────────
+
+	/** A side is a digital asset: its prices are in a pack of their own. */
+	get needsAssets(): boolean {
+		return isAsset(this.from) || isAsset(this.to);
+	}
+
+	/** Whether some of `when` has prices of the asset a side is, or is converted with. */
+	#assetDated(side: Side, when: Period): boolean {
+		const ids = side === 'from' ? [this.from, this.to] : [this.to, this.from];
+		const s = this.assets?.assets[ids.find(isAsset) ?? ''];
+		return !!s && isPriced(s, when);
+	}
+
+	// ── Months (F11): only for years of high inflation, or of a digital asset ───
 
 	/** The period of high inflation a side's year falls in, in the currency used then. */
 	episode(side: Side): InflationEpisode | undefined {
@@ -255,6 +272,16 @@ export class ConverterState {
 	}
 
 	monthsIn(side: Side, year: Year): Month[] {
+		if (this.needsAssets) {
+			const all = Array.from({ length: 12 }, (_, i) => (i + 1) as Month);
+			const priced = all.filter((month) => this.#assetDated(side, { year, month }));
+			if (priced.length) return priced;
+		}
+		return this.#inflationMonths(side, year);
+	}
+
+	/** The months with monthly prices and rates, in a period of high inflation. */
+	#inflationMonths(side: Side, year: Year): Month[] {
 		const e = this.episodeIn(side, year);
 		if (!e?.months) return [];
 		const [a, b] = e.months.map((m) => {
@@ -292,8 +319,10 @@ export class ConverterState {
 		if (year === undefined) return undefined;
 		// Until the history is in, what's on offer isn't known: the month stands, and waits. So does
 		// the day, until the months are.
-		if (!month || (this.history && !this.monthsOn(side).includes(month))) return { year };
-		return day && (!this.monthly || this.daysOn(side).includes(day))
+		const known = this.history && (!this.needsAssets || this.assets);
+		if (!month || (known && !this.monthsOn(side).includes(month))) return { year };
+		const daysKnown = this.needsAssets ? this.assets : this.monthly;
+		return day && (!daysKnown || this.daysOn(side).includes(day))
 			? { year, month, day }
 			: { year, month };
 	}
@@ -302,6 +331,11 @@ export class ConverterState {
 	daysOn(side: Side): number[] {
 		const [year, month] =
 			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
+		if (this.needsAssets && year !== undefined && month) {
+			const all = Array.from({ length: daysIn(year, month) }, (_, i) => i + 1);
+			const priced = all.filter((day) => this.#assetDated(side, { year, month, day }));
+			if (priced.length) return priced;
+		}
 		const e = this.episode(side);
 		if (year === undefined || !month || !e || !this.monthsOn(side).includes(month)) return [];
 		const daily =
@@ -314,6 +348,8 @@ export class ConverterState {
 
 	/** The months of a side's year with days to choose from, known before the days are loaded. */
 	monthsWithDays(side: Side): Month[] {
+		// Every month of a digital asset's prices has days, which saying so on each would only repeat.
+		if (this.needsAssets) return [];
 		const days = this.episode(side)?.days;
 		const year = side === 'from' ? this.fromYear : this.toYear;
 		if (!days || year === undefined) return [];
@@ -354,13 +390,20 @@ export class ConverterState {
 
 	/** A pinned year in a period with months: they are offered, and rated. */
 	get needsMonthly(): boolean {
-		return this.monthsOn('from').length > 0 || this.monthsOn('to').length > 0;
+		return (['from', 'to'] as const).some((side) => {
+			const year = side === 'from' ? this.fromYear : this.toYear;
+			if (year === undefined) return false;
+			// Other money than the dollar needs its own rate of an asset's day.
+			const id = side === 'from' ? this.from : this.to;
+			if (this.needsAssets && !isAsset(id) && id !== 'USD' && this.pin(side)?.month) return true;
+			return this.#inflationMonths(side, year).length > 0;
+		});
 	}
 
 	/** Each month's reliability for a side's year (null: no data), as `tiersByYear` for years. */
 	monthTiers(side: Side): (Tier | null)[] | undefined {
 		const year = side === 'from' ? this.fromYear : this.toYear;
-		if (year === undefined || !this.monthly) return undefined;
+		if (year === undefined || !(this.needsAssets ? this.assets : this.monthly)) return undefined;
 		const on = this.monthsOn(side);
 		return Array.from({ length: 12 }, (_, i) => {
 			const month = (i + 1) as Month;
@@ -403,6 +446,8 @@ export class ConverterState {
 		const run = (method: ConversionMethod) => convert({ ...sides, method, amount: 1 }, ctx);
 		if (!isAutomatic(this.method)) return run(this.method);
 		const itc = run('itc');
+		// Keeping an asset and selling it are two questions: neither stands in for the other.
+		if (isAsset(sides.from.currency) || isAsset(sides.to.currency)) return itc;
 		const accurate = this.method === 'accurate';
 		// Unless it is rough or worse, when the other method may be better supported.
 		if (accurate && itc.ok && isAtLeast(itc.tier, 'C')) return itc;
@@ -607,7 +652,8 @@ export class ConverterState {
 			snapshot: this.snapshot!,
 			history: this.history,
 			lineage: this.lineage,
-			monthly: this.monthly
+			monthly: this.monthly,
+			assets: this.assets
 		};
 	}
 
@@ -682,6 +728,7 @@ export class ConverterState {
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
 		const { itc, cti, ref, metal, wheat, barley } = this.#runs;
+		if (this.needsAssets) return 'itc';
 		if (ref?.ok) return 'ref';
 		// No prices: what the money would buy in wheat or barley, else what its metal is worth.
 		if (!itc.ok && !cti?.ok && wheat?.ok) return 'wheat';
@@ -695,6 +742,7 @@ export class ConverterState {
 	/** The method in use: the one chosen, or the one picked for this conversion. */
 	effectiveMethod: ConversionMethod = $derived.by(() => {
 		if (!isAutomatic(this.method)) return this.method;
+		if (this.needsAssets) return 'itc';
 		const { itc, cti } = this.#runs;
 		return this.method === 'accurate' && keepsPayersPrices(itc, cti) ? 'itc' : this.bestMethod;
 	});
@@ -779,6 +827,7 @@ export class ConverterState {
 			from,
 			to,
 			this.history?.version,
+			this.assets?.version,
 			this.snapshot?.date
 		].join('|');
 	}

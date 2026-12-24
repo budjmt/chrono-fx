@@ -1,7 +1,7 @@
 /**
  * Plain-language explanations for conversions that can't be computed (F6, F7).
  */
-import { formatPeriod, formatYear, formatYears } from '#lib/domain/period.js';
+import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
 
 export interface FailureContext {
@@ -34,6 +34,16 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 			return `No ${formatPeriod(f)} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
 		case 'no-price-index':
 			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : formatYears(f.from, f.to)}.`;
+		case 'no-asset-price': {
+			const name = ctx.currencyName(f.currency);
+			const last = parsePeriod(f.last)!;
+			const span = `${formatPeriod(parsePeriod(f.first)!)} to ${formatPeriod(last)}`;
+			return f.day
+				? `No closing price of ${name} is available for ${formatPeriod(f)}. Its prices run from ${span}.`
+				: `${name} has no price for every day of ${formatPeriod(f)}, so there is no average. Its prices run from ${span}: try a ${f.month ? 'day' : 'month or a day'}, or another year.`;
+		}
+		case 'asset-method':
+			return `This method says nothing of ${ctx.currencyName(f.currency)}, a digital asset. Choose another.`;
 		case 'no-quantity-price':
 			return f.year === undefined
 				? `Prices of ${f.measure} compare one currency with itself${f.measure === 'rice' ? ': US dollars, or Japan’s silver monme' : ', US dollars'}.`

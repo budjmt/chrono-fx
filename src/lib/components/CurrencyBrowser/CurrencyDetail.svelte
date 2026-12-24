@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ASSET_LICENCE, ASSET_SOURCE } from '#lib/data/assets.js';
 	import { displayCode, listName } from '#lib/data/catalog.js';
 	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type {
@@ -14,7 +15,7 @@
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import { denominationHeading } from '#lib/format/denominations.js';
-	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNotes } from '#lib/format/currency.js';
+	import { dividedInto, codeNote, isIsoCode, subdivisionNotes } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { colourOf } from '#lib/domain/currency-colour.js';
@@ -248,11 +249,7 @@
 			{/if}
 			<div class="title">
 				<p class="ids">
-					<span
-						class="code"
-						class:non-iso={!isIsoCode(c)}
-						title={isIsoCode(c) ? undefined : NON_ISO_NOTE}
-					>
+					<span class="code" class:non-iso={!isIsoCode(c)} title={codeNote(c)}>
 						{code}
 					</span>
 					{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>
@@ -419,6 +416,14 @@
 				</p>
 			{:else if c.wiki}
 				<p class="muted">Loading…</p>
+			{:else if c.asset}
+				<p>
+					A digital asset, not issued by any country. It has no consumer prices of its own, so a
+					rise or fall in its price says nothing of inflation. Its value here is the closing price
+					of each day in US dollars{c.aliases.includes('stablecoin')
+						? ', as observed, never assumed to be one dollar'
+						: ''}.
+				</p>
 			{:else if !story}
 				<p class="muted">No article found for this currency.</p>
 			{/if}
@@ -474,7 +479,16 @@
 
 	<section aria-labelledby="detail-data">
 		<h4 id="detail-data">Data sources</h4>
-		{#if !history}
+		{#if c.asset}
+			<h5>Price in US dollars</h5>
+			<p>{@render cite(refFor(ASSET_SOURCE), ASSET_SOURCE.name)}</p>
+			<p>
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={ASSET_LICENCE.url} target="_blank" rel="noopener noreferrer">
+					{ASSET_LICENCE.name}
+				</a>. {ASSET_LICENCE.terms}
+			</p>
+		{:else if !history}
 			<p class="muted">Loading citations…</p>
 		{:else}
 			<h5>

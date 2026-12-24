@@ -35,6 +35,7 @@ export const TIER_INFO: Record<
 		usedFor: [
 			'Current rates from the fawazahmed0 fallback.',
 			'Exchange rates and inflation from Clio Infra (1900 on), and BIS price data before 1960.',
+			'Daily closing prices of digital assets (Coin Metrics).',
 			'Changeover ratios checked against encyclopedia articles.',
 			'Official figures with a caveat, e.g. a year with missing quotations (Mexico 1948).'
 		]
@@ -47,6 +48,7 @@ export const TIER_INFO: Record<
 			'Data before 1900 from Clio Infra.',
 			'The Sudanese pound’s current rate, an indicative parallel-market quote (Rate Sudan).',
 			'Current rates of the Malawian kwacha, the Yemeni rial and the South Sudanese pound, monthly market surveys (World Food Programme, CC BY 3.0 IGO).',
+			'Average prices of digital assets over a month or a year.',
 			'The synthetic euro-area price index before 1990.',
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',
 			'Price indices extended across years Clio Infra leaves blank, taken as 0% inflation.',

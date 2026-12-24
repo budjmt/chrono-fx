@@ -22,7 +22,7 @@ The source of truth for scope, behaviour and data rules. Code comments cite it b
 ## 2. Non-goals (v1)
 
 - Real-time / intraday rates or trading use cases. Daily granularity is enough for "current". **Yearly** granularity is enough for historical, except for high-inflation periods (see F11).
-- Cryptocurrencies. These are out of scope.
+- Cryptocurrencies, except eight digital assets (BTC, ETH, DOGE, LTC, XRP, SOL, USDC, USDT) in an optional data pack of their own (D8, R-148). No others, no token on another network, no live prices.
 - User accounts, saved history synced across devices. Local persistence only.
 - Sub-national or private currencies (company scrip, local currencies), unless trivially available.
 - Financial-grade accuracy guarantees. Historical figures are estimates based on the most reliable data and are presented as such.
@@ -92,6 +92,21 @@ This needs an exchange rate at both ends and no price index of either side's. It
 2. Multiply `A` by the later price over the earlier one.
 
 This answers "what did the same quantity of this product cost?", not what money was worth in general. The prices are levels, kept in `History.quantities`, apart from exchange rates and price indices. The comparison never goes through an exchange rate, so both sides must be the money the product is priced in: US dollars, at US city average prices (BLS, 1979–2024), or silver monme, for Higo rice in Osaka (1701–1867, R-143). A year without a full year's price has no result, and nothing is interpolated. An unpinned side takes the last complete year, which the result names, where the prices are still published; Osaka's need a year on both sides. Rated C.
+
+**Digital assets** (R-148, D8)
+
+No economy's prices are set in a digital asset, so it has no price index, lineage or high-inflation episode. Its price is a price, and a fall in it isn't inflation. The two methods ask two questions:
+
+- **"Keep, then sell"** ("inflate then convert"): the holding stays the same, and is exchanged at its price at `P2`.
+- **"Sell, then inflate"** ("convert then inflate"): it is exchanged at its price at `P1`, and the proceeds move from the sale to `P2` with the price index of the economy whose money they are in.
+
+With an asset as the target, they are "Inflate, then buy" and "Buy, then keep". The automatic choices take the first and never turn to the other when a price is missing. "Through US prices", metal, grain, products and days of work don't apply.
+
+- A day's price is its close, the price at 00:00 UTC of the next day (B). A month's or year's is the average of all its daily closes, and says so (C). "Now" is the last close, with its date (B, or D when it is more than 7 days older than the other rates).
+- Nothing is carried forward or estimated. A day without a price has no result, nor has a month or year that lacks one of its days.
+- USD Coin and Tether go by their own observed prices, never an assumed dollar.
+- Two assets are exchanged by their two prices of the same time. Other money goes through the dollar, at a rate of the same day, month or year. A yearly rate never stands in for a day's, so most money other than the dollar has no result for a single day.
+- A day or month of the current year is itself, not "now", as it has a price. Consumer prices of that year aren't out, so the proceeds aren't moved within it.
 
 **Why a range, and not an error that compounds with the years:** the gap between the two methods doesn't grow steadily with time (median ×1.27 for 1913, ×1.61 for 1960 and ×1.19 for 2000, against today's dollar), and much of it is a real change in relative prices, not bad data. So the result shows the range, and the tiers speak for the data.
 
@@ -519,7 +534,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 | D5 | Hyperinflation | Curated episodes, a stable-anchor suggestion, and monthly data inside episodes, in one file loaded when needed; days only where an episode is illustrated by them. Annual and monthly data are used together, whichever exists (F11, §6.4, [spec](m6-spec.md)). |
 | D6 | Live rates provider | Live client-side fetch from Frankfurter → fawazahmed0/exchange-api → build-time bundled snapshot (§6.5). No scheduled job, no paid services. Keyed providers are not used. |
 | D7 | Icon sourcing | Flags + generated glyph badges for everything. Banknotes and coins chosen for about 20 notable legacy currencies, plus those in the infobox of a Wikipedia article about that currency alone. Symbols from CLDR (English, then the issuer's official languages), then Wikidata, then that Wikipedia infobox. |
-| D8 | Crypto | Out of scope. |
+| D8 | Crypto | Out of scope, with one exception. **Decided 2026-12-24 (R-148):** Bitcoin, Ether, Dogecoin, Litecoin, XRP, Solana, USD Coin and Tether, at their daily closing prices in US dollars from Coin Metrics Community Data. That data is licensed CC BY-NC 4.0, which D11 allows. It is kept apart in `static/data/packs/digital-assets.json`, with its licence and credit, and loaded only when one of the eight is chosen. The licence and credit are shown with every such conversion and in “All sources”. |
 | D9 | Merge predecessors | Use the source currency's own lineage first, otherwise the `primary` link. For EUR, the primary is the ECU/EUA series with a synthetic Eurozone index. It is shown in the explanation and can be overridden (§4.2). |
 | D10 | Icon layout | A glyph badge is always shown. A primary icon (flag, flag of the time, banknote or coin; see I1) leads when available, with the badge as a small mark in its corner (I1). Glyphs are centered by their measured ink and scaled to fit, since currency symbols differ widely in width, depth and font (see M3). |
 | D11 | Commercial status | The app is **non-commercial**. Data licensing is chosen on that basis (§6.2). |

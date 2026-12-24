@@ -1,8 +1,9 @@
+import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
 import { hubAt } from './history.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
 import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
-import { yearOf as isoYear, sameWhen, yearOfWhen, type When } from './period.js';
+import { yearOf as isoYear, periodText, sameWhen, yearOfWhen, type When } from './period.js';
 import { isQuantity, lastPriced, priceIn, quantityPrices } from './quantity.js';
 import { worstTier } from './reliability.js';
 import type {
@@ -31,6 +32,8 @@ export interface ConversionContext {
 	lineage?: Lineage;
 	/** Needed once a month is pinned. */
 	monthly?: Monthly;
+	/** Needed once a side is a digital asset (R-148). */
+	assets?: AssetPack;
 }
 
 type Fail = { ok: false } & ConversionFailure;
@@ -38,8 +41,12 @@ type Leg = { ok: true; id: CurrencyId; steps: Step[] } | Fail;
 
 const nowYear = (ctx: ConversionContext): Year => isoYear(ctx.snapshot.date);
 
-/** A pin in the current year (or later) means "now": current rates, latest price data. */
-export function whenOf(side: ConversionSideInput, ctx: ConversionContext): When {
+/**
+ * A pin in the current year (or later) means "now": current rates, latest price data. With `dated`
+ * (a digital asset's conversions), a month or day of the current year is itself: it has a price.
+ */
+export function whenOf(side: ConversionSideInput, ctx: ConversionContext, dated = false): When {
+	if (dated && side.pin?.month) return side.pin;
 	return !side.pin || side.pin.year >= nowYear(ctx) ? 'now' : side.pin;
 }
 
@@ -64,6 +71,8 @@ function resolveAt(
 	when: When,
 	prefer?: ReadonlySet<CurrencyId>
 ): Leg {
+	// No lineage: a digital asset is itself at any time.
+	if (isAsset(id)) return { ok: true, id, steps: [] };
 	const c = ctx.lineage?.currency(id);
 	if (when === 'now' && (!ctx.lineage || c?.validTo === undefined)) {
 		return { ok: true, id, steps: [] };
@@ -85,6 +94,7 @@ function fxAt(
 	when: When,
 	market = false
 ): Leg {
+	if (a !== b && (isAsset(a) || isAsset(b))) return assetRateAt(ctx, a, b, when);
 	// Currencies joined by fixed ratios (DEM and FRF after 1999) convert exactly.
 	const fixed = a !== b ? ctx.lineage?.fixedPath(a, b, when) : undefined;
 	if (fixed?.length) return { ok: true, id: b, steps: fixed };
@@ -98,6 +108,84 @@ function fxAt(
 	if (!cross.ok)
 		return { ok: false, reason: 'no-history-rate', currency: cross.missing, ...at(when, ctx) };
 	return { ok: true, id: b, steps: [cross.step] };
+}
+
+/** No price of a digital asset at `when`, with the days it has prices for. */
+function noAssetPrice(ctx: ConversionContext, id: CurrencyId, when: When): Leg {
+	const s = ctx.assets?.assets[id];
+	if (!s) return { ok: false, reason: 'history-loading' };
+	return { ok: false, reason: 'no-asset-price', currency: id, ...at(when, ctx), ...pricedDays(s) };
+}
+
+/**
+ * Exchange a digital asset at its price in US dollars at `when` (R-148), and those dollars for the
+ * other side's money at a rate of the same day, month or year. Two assets go by their two prices. A
+ * stablecoin's is its own observed price, like any other's. A yearly rate never stands in for a day.
+ */
+function assetRateAt(ctx: ConversionContext, a: CurrencyId, b: CurrencyId, when: When): Leg {
+	if (!ctx.assets) return { ok: false, reason: 'history-loading' };
+	const pack = ctx.assets;
+	const source = pack.sources[0]!.id;
+	const price = (id: CurrencyId) => assetPrice(pack.assets[id], when, ctx.snapshot.date);
+	const [pa, pb] = [isAsset(a) ? price(a) : undefined, isAsset(b) ? price(b) : undefined];
+	if (isAsset(a) && !pa) return noAssetPrice(ctx, a, when);
+	if (isAsset(b) && !pb) return noAssetPrice(ctx, b, when);
+	const used = [...(pa ? [{ id: a, p: pa }] : []), ...(pb ? [{ id: b, p: pb }] : [])];
+	const [from, to] = [pa ? a : REFERENCE, pb ? b : REFERENCE];
+	// The staler of two last closes, as for current rates.
+	const dates = used.flatMap(({ p }) => p.date ?? []).sort();
+	const quoted: Step = {
+		operation: 'fx',
+		from,
+		to,
+		rate: (pa?.usd ?? 1) / (pb?.usd ?? 1),
+		...(pa && pb ? { via: REFERENCE } : {}),
+		period: when === 'now' ? 'current' : when,
+		...(dates[0] ? { date: dates[0] } : {}),
+		sources: [source],
+		basis: used.map(({ id, p }) => ({
+			series: 'fx' as const,
+			key: id,
+			...(when === 'now' ? {} : { from: when.year, to: when.year }),
+			...(when !== 'now' && when.month ? { month: periodText(when) } : {}),
+			source,
+			tier: p.tier,
+			...(p.note ? { note: p.note } : {})
+		})),
+		quote: used.reduce((x, y) => ((y.p.quote.stale ?? 0) > (x.p.quote.stale ?? 0) ? y : x)).p.quote,
+		tier: worstTier(used.map(({ p }) => p.tier))
+	};
+	const money = pa ? b : a;
+	if ((pa && pb) || money === REFERENCE) return { ok: true, id: b, steps: [quoted] };
+
+	if (when !== 'now' && when.month && !ctx.monthly) return { ok: false, reason: 'history-loading' };
+	const rate = pa ? fxAt(ctx, REFERENCE, b, when, true) : fxAt(ctx, a, REFERENCE, when, true);
+	if (!rate.ok) return rate;
+	const coarser = (s: Step) =>
+		s.operation === 'fx' &&
+		(!!s.yearly?.length ||
+			!!s.wholeMonth?.length ||
+			(s.period !== 'current' && when !== 'now' && !sameWhen(s.period, when)));
+	if (rate.steps.some(coarser))
+		return { ok: false, reason: 'no-history-rate', currency: money, ...at(when, ctx) };
+	return { ok: true, id: b, steps: pa ? [quoted, ...rate.steps] : [...rate.steps, quoted] };
+}
+
+/** Keep a digital asset from one time to another: one bitcoin stays one bitcoin. */
+function holdAsset(ctx: ConversionContext, id: CurrencyId, from: When, to: When): Leg {
+	const s = ctx.assets?.assets[id];
+	if (!s) return { ok: false, reason: 'history-loading' };
+	for (const w of [from, to]) if (!isPriced(s, w)) return noAssetPrice(ctx, id, w);
+	const held = {
+		...(from === 'now' ? {} : { from }),
+		...(to === 'now' ? {} : { to })
+	};
+	const [fromYear, toYear] = [yearOf(from, ctx), yearOf(to, ctx)];
+	return {
+		ok: true,
+		id,
+		steps: [{ operation: 'hold', good: id, fromYear, toYear, tier: 'A', held }]
+	};
 }
 
 /**
@@ -133,6 +221,10 @@ function travel(
 	to: When,
 	prefer?: ReadonlySet<CurrencyId>
 ): Leg {
+	if (isAsset(start) && !sameWhen(from, to)) return holdAsset(ctx, start, from, to);
+	// Prices of the current year aren't out: a day in it (whenOf's `dated`) is priced as now.
+	const settled = (w: When): When => (w !== 'now' && w.year >= nowYear(ctx) ? 'now' : w);
+	[from, to] = [settled(from), settled(to)];
 	const y1 = yearOf(from, ctx);
 	const y2 = yearOf(to, ctx);
 	if (sameWhen(from, to)) return { ok: true, id: start, steps: [] };
@@ -406,12 +498,20 @@ function reprice(
  * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
  * worth to the people who earned it.
  * Or by one product ("bread", "rice", "electricity"): see `reprice`.
+ * A digital asset has no prices of its own to move with: it is kept (`holdAsset`), and exchanged at
+ * its price of a day, month or year (`assetRateAt`).
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
-	const w1 = whenOf(req.from, ctx);
-	const w2 = whenOf(req.to, ctx);
-	if (!ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
+	// Digital assets have their own dated prices, and only the two price methods say anything of them:
+	// "inflate then convert" keeps the asset and sells it later, "convert then inflate" sells it at
+	// once and moves the proceeds through time with the prices of the money they are in (R-148).
+	const asset = [req.from.currency, req.to.currency].find(isAsset);
+	if (asset && req.method !== 'itc' && req.method !== 'cti')
+		return { ok: false, reason: 'asset-method', currency: asset };
+	const w1 = whenOf(req.from, ctx, !!asset);
+	const w2 = whenOf(req.to, ctx, !!asset);
+	if (!asset && !ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
 		return { ok: false, reason: 'history-loading' };
 	if (isQuantity(req.method)) return reprice(req, ctx, req.method, w1, w2);
 	const X = req.from.currency;
@@ -565,5 +665,10 @@ export function convertInverse(
  */
 export function isOneToOne(r: ConversionResult): boolean {
 	// The factor of rates that cancel out (1.95583 ÷ 1.95583) can be off by a rounding error.
-	return r.ok && Math.abs(r.factor - 1) < 1e-9 && r.steps.every((s) => s.operation !== 'inflate');
+	// A stablecoin quoted at one dollar is still a price observed, not the same money.
+	return (
+		r.ok &&
+		Math.abs(r.factor - 1) < 1e-9 &&
+		r.steps.every((s) => s.operation !== 'inflate' && !(s.operation === 'fx' && s.quote))
+	);
 }

@@ -3,7 +3,7 @@
 	import { displayCode, firstYear, listName, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
-	import { currencySymbol, isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
+	import { currencySymbol, codeNote, isIsoCode } from '#lib/format/currency.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { Layer } from '#lib/stores/layers.svelte.js';
 
@@ -99,7 +99,8 @@
 		const rest = results.filter((c) => !seen.has(c.id));
 		return [
 			...top,
-			{ label: 'Current', items: rest.filter((c) => c.validTo === undefined) },
+			{ label: 'Current', items: rest.filter((c) => c.validTo === undefined && !c.asset) },
+			{ label: 'Digital assets', items: rest.filter((c) => c.asset) },
 			{ label: 'Historical', items: rest.filter((c) => c.validTo !== undefined) }
 		].filter((g) => g.items.length);
 	});
@@ -354,11 +355,7 @@
 				view="inside"
 			/>
 			<span class="trigger-text" id="{id}-value">
-				<span
-					class="code"
-					class:non-iso={!isIsoCode(shownCode)}
-					title={isIsoCode(shownCode) ? undefined : NON_ISO_NOTE}
-				>
+				<span class="code" class:non-iso={!isIsoCode(shownCode)} title={codeNote(shownCode)}>
 					{displayCode(shownCode.id)}
 				</span>
 				<span class="name">{selected.name}</span>
@@ -447,7 +444,7 @@
 								class="code"
 								class:non-iso={!isIsoCode(c)}
 								class:long={displayCode(c.id).length > 5}
-								title={isIsoCode(c) ? undefined : NON_ISO_NOTE}
+								title={codeNote(c)}
 							>
 								{displayCode(c.id)}
 							</span>

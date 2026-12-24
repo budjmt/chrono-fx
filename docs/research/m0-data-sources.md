@@ -3284,3 +3284,33 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **The colonial banks' francs and Puerto Rico's peso (2026-12-24, R-104):** Martinique 1856 (7%), 1861 (1%) and 1862–81 (1%, a ceiling, D); Guadeloupe 1861 (1%) and 1862–82
   (1%, E, no quotation); Réunion 1874 (7½%), 1875 (8½%) and 1879 (10%, D), from Basiège (1860), Denizet (1899) and the _Revue maritime et coloniale_ (1876). Puerto Rico 1878: 1.05
   pesos to the US gold dollar, C (Úbeda y Delgado 1878, pp. 90–91).
+
+## Digital assets (2026-12-24, R-148)
+
+Daily closing prices in US dollars of eight assets, from Coin Metrics Community Data (`PriceUSD`,
+`community-api.coinmetrics.io/v4`), read 2026-12-24 through the close of 2026-12-23. Scope and method: spec D8 and §4.2.
+
+| Code | Source's key and name   | First price | Closes |
+| ---- | ----------------------- | ----------- | ------ |
+| BTC  | `btc`, Bitcoin          | 2010-07-18  | 6,003  |
+| ETH  | `eth`, Ethereum         | 2015-08-08  | 4,156  |
+| DOGE | `doge`, Dogecoin        | 2014-01-23  | 4,718  |
+| LTC  | `ltc`, Litecoin         | 2013-04-01  | 5,015  |
+| XRP  | `xrp`, XRP              | 2014-08-15  | 4,514  |
+| SOL  | `sol`, Solana           | 2020-04-10  | 2,449  |
+| USDC | `usdc`, USDC (USD Coin) | 2018-09-28  | 3,009  |
+| USDT | `usdt`, Tether          | 2014-10-06  | 4,462  |
+
+- **Licence:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit Coin Metrics, non-commercial use only (D11). The
+  prices are in one file of their own, `static/data/packs/digital-assets.json`, which records the licence and credit. No price is in the
+  catalogue, history, summary or code. The averages and cross rates are ChronoFX's.
+- **What a price is:** the source labels a close with the day it ends. The close of 21 December is taken at 00:00 UTC on the 22nd.
+- **Tiers:** a day's close B (a compiled price, not an official one); the average of a whole month or year C; a last close more than 7 days
+  older than the other rates D.
+- **Refresh:** `pnpm data:assets` reads each whole history again. An asset is updated only if its name is still the one above and its days
+  run unbroken from the first price to the last closed UTC day, each with a positive price. If an earlier price has changed, the committed
+  ones are kept and the change is reported; `--accept-corrections` takes it.
+- **Checked against the handoff:** its 1,118 monthly and 82 yearly sums and last closes, and its 54 sample prices, are equal to
+  the pack's to every published digit. So are the eight counts through 2026-12-21.
+- **Golden tests** (`src/lib/domain/assets.test.ts`): US$100 held from 2025-01-01, for each asset, to the cent; 11 March 2023, when
+  100 USDT was $100.78 and 100 USDC $97.06; every monthly and yearly average.

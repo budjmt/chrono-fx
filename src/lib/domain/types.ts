@@ -18,7 +18,7 @@ export type Tier = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'international';
 
-export type CurrencyKind = 'national' | 'union' | 'colonial' | 'account' | 'other';
+export type CurrencyKind = 'national' | 'union' | 'colonial' | 'account' | 'other' | 'digital';
 
 export type SourceId = string;
 
@@ -287,6 +287,15 @@ export interface Currency {
 	images?: CurrencyImage[];
 	/** English Wikipedia article about the currency (for its history and the detail view). */
 	wiki?: string;
+	/** A digital asset: its prices are in a pack of their own (AssetPack in assets.ts; R-148). */
+	asset?: {
+		/** What the price source calls it ("btc"), apart from the app's own code. */
+		key: string;
+		/** The name the source gives it, checked at each build. */
+		sourceName: string;
+		/** The day of its first price (YYYY-MM-DD). It may have existed before. */
+		pricesFrom: string;
+	};
 }
 
 /**
@@ -852,6 +861,15 @@ export interface RateSnapshot {
 	sources: Source[];
 }
 
+/** What an asset's price is: one day's close, the last one known, or the average of a period's. */
+export interface AssetQuote {
+	kind: 'close' | 'last-close' | 'average';
+	/** For an average: how many daily closes it is of (every day of the period). */
+	days?: number;
+	/** For the last close: how many days older than the other rates it is, when more than a week. */
+	stale?: number;
+}
+
 /** A single step in a calculation path (docs/spec.md §4.2, F5). */
 /**
  * One run of data a step rests on (a series segment, or a current rate), so the UI can say why
@@ -889,6 +907,8 @@ export type Step =
 			/** How the underlying data was adjusted (unit conversions, derivations). */
 			notes?: string[];
 			basis?: StepBasis[];
+			/** Set for a digital asset's price: what kind it is (R-148). */
+			quote?: AssetQuote;
 			tier: Tier;
 	  }
 	| {
@@ -956,6 +976,8 @@ export type Step =
 			tier: Tier;
 			/** Why this metal, where it isn't what the data is quoted in (Currency.goldStandard). */
 			note?: string;
+			/** For a digital asset, the periods it is held between; absent end: today (R-148). */
+			held?: { from?: Period; to?: Period };
 	  }
 	| {
 			/** The same quantity of one product, at its average price in each year (R-149). */
@@ -1020,6 +1042,18 @@ export type ConversionFailure =
 	| { reason: 'no-price-index'; economy: EconomyId; from: Year; to: Year; missing: Year[] }
 	/** Without a year: the two sides aren't both the money the product is priced in. */
 	| { reason: 'no-quantity-price'; measure: QuantityMeasure; year?: Year }
+	/** No price of a digital asset then; `first` and `last`: the days its prices run between. */
+	| {
+			reason: 'no-asset-price';
+			currency: CurrencyId;
+			year: Year;
+			month?: Month;
+			day?: number;
+			first: string;
+			last: string;
+	  }
+	/** A method that says nothing of a digital asset (wheat, a weight of metal). */
+	| { reason: 'asset-method'; currency: CurrencyId }
 	| { reason: 'invalid-amount' };
 
 export type ConversionResult =

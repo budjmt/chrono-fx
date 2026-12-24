@@ -52,6 +52,15 @@
 			<CurrencyText text="through US prices" glossary />, a rough guide only.
 		</p>
 
+		<h3>Digital assets</h3>
+		<p>
+			No economy’s prices are set in Bitcoin or the like, so they are never inflated. “Keep, then
+			sell” follows a holding: one bitcoin stays one bitcoin, and only its price at the later date
+			counts. “Sell, then inflate” takes its price at the earlier date and moves the proceeds
+			through time with the prices of the money they are in. A stablecoin goes by its own observed
+			price, not an assumed dollar.
+		</p>
+
 		<h3>Reference currencies and gold</h3>
 		<p>
 			<CurrencyText

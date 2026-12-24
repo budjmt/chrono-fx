@@ -1,4 +1,5 @@
 import { asset } from '$app/paths';
+import type { AssetPack } from '#lib/domain/assets.js';
 import type {
 	Catalog,
 	Details,
@@ -16,6 +17,7 @@ export const HISTORY_PATH = 'data/core/history.json' as const;
 export const MONTHLY_PATH = 'data/core/monthly.json' as const;
 export const SUMMARY_PATH = 'data/core/summary.json' as const;
 export const DETAILS_PATH = 'data/core/details.json' as const;
+export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
 
 type DataPath =
 	| typeof CATALOG_PATH
@@ -23,7 +25,8 @@ type DataPath =
 	| typeof HISTORY_PATH
 	| typeof MONTHLY_PATH
 	| typeof SUMMARY_PATH
-	| typeof DETAILS_PATH;
+	| typeof DETAILS_PATH
+	| typeof ASSETS_PATH;
 
 /** `?v=<content hash>` for a lazily loaded file, from the data manifest (vite.config.ts). */
 const versioned = (path: DataPath) => `?v=${__DATA_VERSIONS__[path.replace(/^data\//, '')]}`;
@@ -88,4 +91,13 @@ export async function loadDetails(fetch: Fetch): Promise<Details> {
 		return (await import('../../../static/data/core/details.json')).default as unknown as Details;
 	}
 	return getJson<Details>(fetch, DETAILS_PATH, versioned(DETAILS_PATH));
+}
+
+/** Daily closes of digital assets, once one is chosen (scripts/data/build-assets.ts; CC BY-NC 4.0). */
+export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
+	if (BUNDLED_DATA) {
+		return (await import('../../../static/data/packs/digital-assets.json'))
+			.default as unknown as AssetPack;
+	}
+	return getJson<AssetPack>(fetch, ASSETS_PATH, versioned(ASSETS_PATH));
 }

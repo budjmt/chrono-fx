@@ -11,6 +11,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIGITAL_ASSETS } from '../../src/lib/data/assets.js';
+import { ASSET_IDS, daysApart, pricedDays, type AssetPack } from '../../src/lib/domain/assets.js';
 import { CONTEXT } from '../../src/lib/data/source-context.js';
 import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './curation.js';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
@@ -37,6 +39,7 @@ export interface DataFiles {
 	rates?: RateSnapshot;
 	summary?: Summary;
 	monthly?: Monthly;
+	assets?: AssetPack;
 }
 
 export function loadDataFiles(): DataFiles {
@@ -46,7 +49,8 @@ export function loadDataFiles(): DataFiles {
 		history: read<History>('static/data/core/history.json'),
 		rates: read<RateSnapshot>('static/data/rates/latest.json'),
 		summary: read<Summary>('static/data/core/summary.json'),
-		monthly: read<Monthly>('static/data/core/monthly.json')
+		monthly: read<Monthly>('static/data/core/monthly.json'),
+		assets: read<AssetPack>('static/data/packs/digital-assets.json')
 	};
 }
 
@@ -177,7 +181,43 @@ export function checkMonthly(m: Monthly, h: History, catalog: Catalog): string[]
 	return problems;
 }
 
-export function validateData({ catalog, history, rates, summary, monthly }: DataFiles): string[] {
+/**
+ * The digital assets' pack (R-148): each asset listed, under a code no currency has, with a positive
+ * price every day from the first it is listed with to the pack's last or before; and none of it in
+ * the exchange rates, prices, lineage or summary, whose licences differ.
+ */
+export function checkAssets(pack: AssetPack, { catalog, history, summary }: DataFiles): string[] {
+	const problems: string[] = [];
+	const listed = DIGITAL_ASSETS.map((c) => c.id);
+	if (listed.join() !== ASSET_IDS.join() || listed.join() !== Object.keys(pack.assets).join())
+		problems.push(`assets: listed ${listed}, priced ${Object.keys(pack.assets)}`);
+	if (!pack.licence?.url || !pack.sources[0]?.license) problems.push('assets: no licence');
+	for (const c of DIGITAL_ASSETS) {
+		const s = pack.assets[c.id];
+		if (!s) continue;
+		if (c.economy) problems.push(`assets ${c.id}: has a price index`);
+		if (s.key !== c.asset!.key || s.start !== c.asset!.pricesFrom)
+			problems.push(`assets ${c.id}: priced as ${s.key} from ${s.start}`);
+		if (daysApart(pricedDays(s).last, pack.through) < 0)
+			problems.push(`assets ${c.id}: prices after ${pack.through}`);
+		s.values.forEach((v, i) => {
+			if (v !== null && !(Number.isFinite(v) && v > 0))
+				problems.push(`assets ${c.id}: price ${v} on day ${i + 1}`);
+		});
+		if (s.values.at(-1) == null) problems.push(`assets ${c.id}: ends without a price`);
+		if (
+			catalog.currencies.some((x) => x.id === c.id) ||
+			history.fx[c.id] ||
+			summary?.currencies[c.id] ||
+			history.lineage.some((l) => l.from === c.id || l.to === c.id)
+		)
+			problems.push(`assets ${c.id}: also in the core data`);
+	}
+	return problems;
+}
+
+export function validateData(files: DataFiles): string[] {
+	const { catalog, history, rates, summary, monthly, assets } = files;
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 
@@ -326,7 +366,8 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 	const used = new Set([
 		...catalog.sources.map((s) => s.id),
 		...history.sources.map((s) => s.id),
-		...(rates?.sources.map((s) => s.id) ?? [])
+		...(rates?.sources.map((s) => s.id) ?? []),
+		...(assets?.sources.map((s) => s.id) ?? [])
 	]);
 	for (const id of used)
 		if (!lineageSources.has(id) && !CONTEXT[id]) problems.push(`source ${id}: no CONTEXT entry`);
@@ -350,6 +391,7 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		});
 	}
 
+	if (assets) problems.push(...checkAssets(assets, files));
 	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
 
 	// Catalog: validity years in order.

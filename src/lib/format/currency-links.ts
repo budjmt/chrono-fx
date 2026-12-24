@@ -326,7 +326,8 @@ export class CurrencyNames {
 			wordsOf((index.get(id)?.name ?? '').replace(NAME_YEARS, ''))
 				.filter((w) => /^\p{Ll}/u.test(w.raw))
 				.map((w) => w.key);
-		const all = index.all;
+		// Not the digital assets: "SOL" and "Tether" in a text about old money are something else.
+		const all = index.all.filter((c) => !c.asset);
 		const add = (name: string, id: CurrencyId, kind: Kind) => {
 			// "Trinidad & Tobago Dollar" is also written with "and".
 			for (const n of new Set([name, name.replace(/\s&\s/g, ' and ')])) {

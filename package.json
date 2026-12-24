@@ -27,6 +27,7 @@
 		"test:e2e": "playwright test",
 		"data:catalog": "tsx scripts/data/build-catalog.ts",
 		"data:rates": "tsx scripts/rates/fetch-rates.ts",
+		"data:assets": "tsx scripts/data/build-assets.ts",
 		"data": "tsx scripts/data/build.ts",
 		"data:details": "tsx scripts/data/build-details.ts",
 		"data:summary": "tsx scripts/data/build-summary.ts",
