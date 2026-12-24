@@ -5290,7 +5290,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Fijian pound', '2026-12-15'),
 		note: 'Fiji became a colony in 1874; the catalogue starts its pound in 1873.'
 	}),
-	link('GBP', 'FKP', '1899-10-16', 1, 'B', {
+	link('GBP', 'FKP', '1901', 1, 'B', {
 		...WIKI('Falkland Islands pound', '2026-12-15'),
 		seeAlso: ALSO(
 			'GBP → FKP',
@@ -5299,7 +5299,7 @@ export const LINEAGE: LineageLink[] = [
 				'The Falkland Islands Currency Note Order, 1899 came into operation 16 October 1899'
 			)
 		),
-		note: 'The colony’s first notes were issued under the Currency Note Order, in operation from 16 October 1899'
+		note: 'The Currency Note Order came into operation on 16 October 1899. The link stays at 1901, where the app’s years for the pound begin, because no Falkland prices reach the years before'
 	}),
 	link('GBP', 'X-XWP', '1912', 1, 'B', WIKI('British West African pound', '2026-12-15')),
 	link('GBP', 'CYP', '1914', 1, 'B', {
@@ -6994,10 +6994,7 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
-	// R-113 (2026-12-24): “The Falkland Islands Currency Note Order, 1899 came into operation 16 October
-	// 1899” (Jane Cameron National Archives); CLDR has 1901. B.
-	FKP: { validFrom: 1899 },
-	// “A partir de 1976 1 KMF = 0,02 FRF” (Banque de France, from the Comoros' central bank); CLDR has 1975,
+	// R-113 (2026-12-24): “A partir de 1976 1 KMF = 0,02 FRF” (Banque de France, from the Comoros' central bank); CLDR has 1975,
 	// independence, when the Madagascar–Comores franc still ran. B.
 	KMF: { validFrom: 1976 },
 	// “On January 22, 1928, a new silver currency the Riyal … was introduced in place of the Turkish

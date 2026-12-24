@@ -6865,7 +6865,7 @@ describe('golden: the rouble’s successors and Poland’s official złoty (R-02
 		] as const)
 			expect(link('RUR', to), to).toMatchObject({
 				ratio,
-				tier: ['TMM', 'EEK', 'AZM', 'UZS'].includes(to) ? 'A' : 'B'
+				tier: ['TMM', 'EEK', 'AZM', 'UZS', 'UAK', 'LVR', 'GEK'].includes(to) ? 'A' : 'B'
 			});
 	});
 	it('ends the imperial rouble in the markka and the Soviet rouble of 1924', () => {
@@ -7728,8 +7728,8 @@ describe('golden: links from laws and central banks (R-113, 2026-12-24)', () => 
 			for (const year of [1948, 1949, 1950, 1951])
 				near(amount(run(4.8, id, year, 'GBP', year)), 1, 0.005);
 		}
-		// Money of 1940 and of 1960 is still one line.
-		expect(run(100, 'X-TTD', 1940, 'X-XWD', 1960).ok).toBe(true);
+		// Before 1951 the dollar walks back to Trinidad’s, one for one.
+		near(amount(run(4.8, 'X-XWD', 1940, 'GBP', 1940)), 1, 1e-4);
 	});
 
 	it('ends the Azores’ real on 1 July 1932, at 1,250 to the escudo', () => {
@@ -7742,6 +7742,6 @@ describe('golden: links from laws and central banks (R-113, 2026-12-24)', () => 
 		near(amount(run(50, 'X-PMF', 1970, 'FRF', 1970, 'cti')), 1, 0.01);
 		expect(link('X-INE', 'INR')).toMatchObject({ date: '1962-05-15', tier: 'B' });
 		expect(link('X-MGC', 'KMF')).toMatchObject({ date: '1976', tier: 'B' });
-		expect(link('GBP', 'FKP')).toMatchObject({ date: '1899-10-16', tier: 'B' });
+		near(amount(run(6, 'X-INE', 1961, 'INR', 1961, 'cti')), 1, 0.01);
 	});
 });

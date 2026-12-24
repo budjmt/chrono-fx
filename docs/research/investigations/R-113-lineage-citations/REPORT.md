@@ -12,6 +12,6 @@ states, the tier it supports, its quote and page, and what is still missing.
 
 What contradicted the app, and was changed: `X-GUR→X-OMS` (13⅓ rupees to the rial, not 21), `ITL→X-LYP` (the law's 480 lire are the British Military
 Authority's; now shown only), and the days of `X-PTI→PTE`, `GBP→X-XWD`, `ZWL→ZWG`, `X-ROE→X-ROU`, `X-SUC→X-SUB`, `X-INE→INR`, `X-PMF→FRF`,
-`SDP→SDD`, `GBP→FKP` and `X-MGC→KMF`.
+`SDP→SDD` and `X-MGC→KMF`.
 
 `integrated_2026_12_24` says what was applied. Quotes in the table may be shorter or longer than those the app checks (`pnpm data:citations`).

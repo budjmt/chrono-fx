@@ -7298,7 +7298,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'FKP',
 		to: 'GBP',
 		ratio: 1,
-		years: [1899, 2025],
+		years: [1901, 2025],
 		note: 'Derived from a fixed rate. One Falkland Islands pound is one pound sterling.',
 		cite: wiki(
 			'Falkland Islands pound',

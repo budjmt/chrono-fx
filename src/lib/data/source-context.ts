@@ -80,12 +80,6 @@ export const CONTEXT: Record<
 		context:
 			'The date the yen was left to float, 14 February 1973, from the Japanese finance ministry’s history of its policy, marked on the currency’s line.'
 	},
-	'event-hkma-fx-history': {
-		group: 'lineage',
-		tier: 'A',
-		context:
-			'The Hong Kong dollar’s peg to the US dollar in 1972, its new rate of 1973 and its float of 1974, from the territory’s monetary authority, marked on the currency’s line.'
-	},
 	'event-cbbelize-peg-50': {
 		group: 'lineage',
 		tier: 'A',

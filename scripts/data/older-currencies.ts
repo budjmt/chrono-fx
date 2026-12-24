@@ -3147,8 +3147,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['IN'],
 		region: 'asia',
 		symbol: '$',
-		// To 15 May 1962 (R-113).
-		years: [1959, 1962],
+		// Legal tender to 15 May 1962 (R-113); the years stop at 1961, or India's own rates for 1962 would be read as the escudo's.
+		years: [1959, 1961],
 		economy: 'IN',
 		cite: wiki('Portuguese Indian escudo', [
 			'The escudo was the currency of Portuguese India between 1959 and 1961.',

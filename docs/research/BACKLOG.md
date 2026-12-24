@@ -5430,10 +5430,12 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   13⅓ to the pound to May 1970 (it followed Kuwait's dinar before). `ITL→X-LYP` is shown and no longer converts: the law's 480 is for the British
   Military Authority's lira ([R-155](#r-155)). The West Indian dollar starts on 1 August 1951, the day its notes became legal tender; Trinidad's, British Guiana's and
   the dollar of account run to that day at the same 4s 2d. Days moved, at B: `X-INE→INR` (15 May 1962), `X-PMF→FRF` (1 January 1973), `SDP→SDD`
-  (March 1992), `GBP→FKP` (16 October 1899), `X-MGC→KMF` (1976), `X-SUD→X-SUB` (10 March 1924).
+  (March 1992), `X-MGC→KMF` (1976), `X-SUD→X-SUB` (10 March 1924).
 - **Held:** 14 more have a source for both the day and the ratio, but not one that counts (`held_because` in the table). The World Bank does not count as the IMF does,
   so `X-BCF→ZRZ` stays at B.
-- **Left as they are, with new evidence:** `X-RHP→RHD`: a World Bank report (PU-44) has 16 February 1970, not 17 (OCR, not
+- **Left as they are, with new evidence:** `GBP→FKP`: the Currency Note Order, 1899, was in operation from 16 October 1899, but starting the pound then
+  would lose the conversions of 1899–1900, which borrow Britain’s prices. `X-INE` keeps its last year, 1961, though it was legal tender to May 1962: with 1962, the builder reads
+  India’s own rate as the escudo’s. `X-RHP→RHD`: a World Bank report (PU-44) has 16 February 1970, not 17 (OCR, not
   read on the page). `X-DOS→USD`: the law passed on 19 June 1905, was signed on the 21st and took force when published (_Foreign Relations of the United States_ 1905, doc. 373). `X-PAP→JOD`: Law 35 of 1949
   sets 1 January 1950; the order that put it off to July was not found.
 - **Closest to A among what is left:** `X-GRC→GRD` (Law 2824/1954, FEK A 79), `RUR→LTT` (the Bank of Lithuania's page refuses scripts) and `ADP→EUR`.
