@@ -330,3 +330,28 @@ The sapèques of 1938–39 are taken as Annam's brass coins, each worth 6 zinc c
 - _L'Éveil économique_, 30 October 1932: "Dans les dernières années, un sou valait tantôt 12, tantôt 8, tantôt 6 sapèques". That is 2, 1.3 and 1 strings to the piastre in Tonkin, with no years.
 
 **Nothing dated for 1915–31.** Fourteen more volumes of the _Bulletin_ (1921, 1923–24, 1926–30) have no string of cash as money. The yearly _Bulletin administratif de l'Annam_ should have the official rate; HathiTrust has no volume of it in full view. Works seen but not opened: _Les impôts en Annam_ (1910), _L'Annam d'autrefois_ (1929), and the _Revue indo-chinoise_ of 1921 and 1925.
+
+## Seventh pass: the quan in 1921–29, and Khiva in 1870 and 1902 (2026-12-24)
+
+The two statistical yearbooks were already held for the piastre; the others are from full-text searches of HathiTrust, read in its viewer. "Image" means the figure was read on the page image.
+
+| Year | Place | Rate | Source | Quotation | Used |
+| --- | --- | --- | --- | --- | --- |
+| 1921–29 | Indochina | 2 strings to the piastre | _Annuaire statistique de l'Indochine_, 1923–1929 (1931), p. 200, image | "en fait le change est resté de 2 ligatures pour une piastre [...] valeur qui lui a été assignée à l'émission" | D |
+| about 1927 | Indochina | 2 | the same, 1913–1922 (1927), p. 152, image | "Le change actuel est de 2 ligatures pour 1 piastre" | supports |
+| 1928 | Hanoi | 2 (derived, 200 × 6 / 600) | _Bulletin de l'Agence économique de l'Indochine_, 1928, p. 196, coo.31924079457192, text | "avec ses deux cents pièces de laiton" | supports |
+| 1906, May to mid-September | Hanoi market | 4.6 to 5.1; mean 4.89 (derived) | Détieux, _La question monétaire en Indo-Chine_ (1907), p. 304, uc1.b3056210, scan 324, image | "les oscillations suivantes": nine half-months | C; replaces 4.8 at Thanh Ba |
+| winter 1902–03 | Hanoi | 4.5, a low | Détieux, pp. 306–307, scan 326, image (the figure itself, p. 307, text) | "a pu tomber à Hanoï pendant l'hiver 1902-1903 à 4 ligatures 5 tièns" | 1903, D; replaces the 4 of January 1904 |
+| about 1870 | Khiva | 21.9 kopeks (derived, 350 / 16) | Kostenko, _Srednyaya Aziya_ (1870), pp. 246–247, njp.32101068579067, scans 268–269, image | "Хивинская тилля еще меньше и цѣнится въ 3 р. 50 к."; "въ одной тиллѣ считается 16 тенегъ" | C |
+| 1902 | Khivan Karakalpaks, Amu Darya delta | 18 kopeks (derived, 90 / 5); 17.8 (160 / 9) | A. E. Rossikova in _Russkii vestnik_ 280 (1902), p. 588, coo.31924106787983, scan 672, image | "принимается за 5 хивинскихъ тенегъ, т. е. до 90 коп." | C |
+
+1921–29 is D. The yearbook's sentence is general, not a yearly quotation, and _L'Éveil économique_ (sixth pass) says small change moved between 2 and 1 strings. In 1932 Annam had 7, so the rate may not hold there. The run stops at 1929, where the yearbook does.
+1907 lies between 1906 and 1908, so it moves from 4.65 to 4.7.
+
+**Not used**
+
+- The yearbooks give 8 strings in 1896 and 3½ in 1913, against 7.4 and 3.75 in the app, both within the sources already weighed.
+- Lecocq, _La piastre indochinoise_ (1929), p. 51: about 8 strings in Tonkin "vers 1880" and 6 in 1900. Thiollier, _Le régime monétaire de l'Indo-Chine française_ (1930), p. 50: 7 to 8 about 1880.
+- _Revue indo-chinoise_ 1925, pp. 73–78: prices and silver in strings under the Lê, before the quan's first year here (1812).
+
+**Nothing found** in the _Revue indo-chinoise_ of 1921, Bagot's _La situation financière de l'Annam_ (1928) or Rouilly's _La commune annamite_ (1929). _Les impôts en Annam_ (1910) did not open under the number noted. Searches for the Khivan and Kokandi tenga in Russian gave nothing else dated in full view. _Trudy Vostochnago otdeleniya_, vol. 2, has Saveliev's list of Khudayar's coins (pp. 125–127), without values.

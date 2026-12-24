@@ -2112,12 +2112,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1899, 7.5, 'D'],
 			[1900, 6, 'C'],
 			[1901, 5, 'C'],
-			[1903, 4, 'D'],
+			[1903, 4.5, 'D'],
 			[1905, 4.7, 'C'],
+			[1906, 44 / 9, 'C'], // nine half-months at Hanoi
+			[1907, 4.7, 'D'],
 			[1908, 4.5, 'C'],
 			[1912, 3.35, 'D'],
 			[1913, 3.75, 'D'],
 			[1914, 2.5, 'D'],
+			// The brass coin of 6 zinc cash, issued at 200 to the piastre.
+			[1921, 2, 'D'],
+			[1929, 2, 'D'],
 			// Annam's, as in 1933 and 1934.
 			[1932, 7, 'D'],
 			[1939, 4.5, 'D']
@@ -2125,7 +2130,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1850, 1915, 1920, 1936]) none('X-VNQ', y);
+		for (const y of [1850, 1915, 1920, 1930, 1936]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -2144,6 +2149,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The gaps filled from travellers, Becker and the khanate's notes.
 		near((240 * of('GBP', 1840)) / of('X-UZV', 1840), 6, 1e-4); // pence
 		near(of('X-FRR', 1863) / of('X-UZV', 1863), 0.75, 1e-4); // francs
+		near(kopeks('X-UZV', 1870), 350 / 16, 1e-4);
+		near(kopeks('X-UZV', 1902), 18, 1e-4);
 		near(kopeks('X-UZV', 1918), 20, 1e-4);
 		near(kopeks('X-UZB', 1916), 15, 1e-4);
 		near(kopeks('X-UZB', 1896), 16, 1e-4);

@@ -5297,12 +5297,12 @@ provinces and seasons. The tenga is three currencies. Bukhara's was about 20 kop
 Khiva's and Kokand's were about 20, on thinner evidence.
 
 **Integrated 2026-12-19 by Claude Code** (commit `R-124: …`), all four, as the user decided: the quan (`X-VNQ`) and the tengas of Bukhara (`X-UZB`), Khiva (`X-UZV`) and Kokand (`X-UZQ`).
-A second search gave Khiva rates for 1819, 1858 and 1873–75, and found the Russian decree of 1869 that fixed the tenga at 20 kopeks. Still open: the quan in 1915–31, and Bukhara's tenga after 1918.
+A second search gave Khiva rates for 1819, 1858 and 1873–75, and found the Russian decree of 1869 that fixed the tenga at 20 kopeks. Still open: the quan in 1915–20 and 1930–31, and Bukhara's tenga after 1918.
 
 **The limits, 2026-12-19:** more rates for all but Kokand, at C and D; prices for the piastre 1910–42 and for Bukhara's tenga 1862–71; a coin for Khiva ([report](investigations/R-124-vietnam-cash-tenga/REPORT.md#third-pass-the-gaps-prices-and-khivas-coin-2026-12-19)).
 Mirza Salimbek's chronicle then gave Bukhara's rate for 1917–18, and an archive file that for 1896.
 Lead: the edition of another Bukharan chronicle, with prices and the tenga's rate for 1901–22. It isn't Salimbek's.
-The _Bulletin économique de l'Indochine_ then gave the quan's rate in Tonkin for 1900–1912, and other books and press cuttings 1899, 1913–14, 1932 and 1938–39. Nothing dated was found for 1915–31. Lead: its no. 68 (1907), p. 849, "La question des sapèques au Tonkin", which HathiTrust doesn't have.
+The _Bulletin économique de l'Indochine_ then gave the quan's rate in Tonkin for 1900–1912, and other books and press cuttings 1899, 1913–14, 1932 and 1938–39. The yearbooks of statistics then gave 2 strings for 1921–29, and Kostenko (1870) and _Russkii vestnik_ (1902) two more years for Khiva. Nothing dated was found for 1915–20 or 1930–31. Lead: its no. 68 (1907), p. 849, "La question des sapèques au Tonkin", which HathiTrust doesn't have.
 
 R-119 found no usable rate for either ([report, "Gaps"](investigations/R-119-asia-africa-currencies/REPORT.md#gaps-not-proposed)). The cash passed at 4 to 12 strings a piastre by
 metal and year, all from Wikipedia. The Bukharan tenga has 5d., 20 kopeks and 15 kopeks, undated.

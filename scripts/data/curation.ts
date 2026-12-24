@@ -2156,16 +2156,14 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: 4,
+		ratio: 4.5,
 		years: [1903, 1903],
 		tier: 'D',
-		note: 'Derived from the rate a commission at Hanoi gave at the turn of the year, 4 strings to the piastre. Officials were paid at 6, and Bà Rịa in Cochinchina had 7½.',
-		cite: indochinaBulletin(
-			1905,
-			36,
-			'coo.31924079442202',
-			68,
-			'Même avec le change actuel de 4 ligatures à la piastre'
+		note: 'Derived from Hanoi’s 4½ strings to the piastre in the winter of 1902–03, a low point. Tonkin had 4 in January 1904, and Bà Rịa in Cochinchina 7½. Officials were paid at 6.',
+		cite: read(
+			'Détieux, M. (1907). La question monétaire en Indo-Chine, pp. 306–307',
+			'https://babel.hathitrust.org/cgi/pt?id=uc1.b3056210&seq=326',
+			'le change de la piastre en ligatures a pu tomber à Hanoï pendant l’hiver 1902-1903 à 4 ligatures 5 tièns'
 		)
 	},
 	{
@@ -2195,25 +2193,23 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: 4.8,
+		ratio: (4.6 + 4.8 + 4.8 + 4.9 + 4.9 + 5.1 + 5 + 5 + 4.9) / 9,
 		years: [1906, 1906],
 		tier: 'C',
-		note: 'Derived from the mean near Thanh Ba, in Tonkin, 4 strings 8 tiền to the piastre. Other prices that year give 4 to 5.',
-		cite: indochinaBulletin(
-			1906,
-			401,
-			'coo.31924079442277',
-			413,
-			'La piastre (2 fr. 40) vaut moyennement 4 ligatures, 8 tiền'
+		note: 'Derived from the mean of the Hanoi market’s nine half-monthly rates, May to mid-September: 4.6 to 5.1 strings to the piastre. Near Thanh Ba, in Tonkin, the mean was 4.8.',
+		cite: read(
+			'Détieux, M. (1907). La question monétaire en Indo-Chine, p. 304',
+			'https://babel.hathitrust.org/cgi/pt?id=uc1.b3056210&seq=324',
+			'son change en ligatures a présenté sur le marché de Hanoï les oscillations suivantes'
 		)
 	},
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: (4.8 + 4.5) / 2,
+		ratio: (4.9 + 4.5) / 2,
 		years: [1907, 1907],
 		tier: 'D',
-		note: 'Derived from the middle of Tonkin’s 4.8 strings in 1906 and 4.5 in 1908; no rate was found for 1907.',
+		note: 'Derived from the middle of Tonkin’s 4.9 strings in 1906 and 4.5 in 1908; no rate was found for 1907.',
 		cite: indochinaBulletin(1908, 167, 'coo.31924079442194', 181, '4 ligatures 50 = 1 piastre')
 	},
 	{
@@ -2309,6 +2305,19 @@ export const FX_PEGS: Peg[] = [
 			'Rapport sur la situation du Tonkin, 1914, p. 43',
 			'https://babel.hathitrust.org/cgi/pt?id=coo.31924084054604&seq=47',
 			'elle ne s’échange plus aujourd’hui qu’à raison de 2, 5'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 2,
+		years: [1921, 1929],
+		tier: 'D',
+		note: 'Derived from 2 strings to the piastre, the rate at which brass coins of 6 zinc cash were issued from 1921. The official yearbook says it stayed there in practice. Small change moved around it, and no rate for Annam was found.',
+		cite: read(
+			'Gouvernement général de l’Indochine (1931). Annuaire statistique de l’Indochine, 1923–1929, p. 200',
+			'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
+			'en fait le change est resté de 2 ligatures pour une piastre'
 		)
 	},
 	{
@@ -2559,6 +2568,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
+		ratio: 16 / 3.5,
+		years: [1870, 1870],
+		tier: 'C',
+		note: 'Derived from a tilla of 16 tenga valued at 3.50 rubles: 21.9 kopeks. A Russian officer’s book of 1870 gives it, and says the coin was a little larger than Bukhara’s, which passed at 20.',
+		cite: read(
+			'Костенко, Л. Ф. (1870). Средняя Азия и водворение в ней русской гражданственности, pp. 246–247',
+			'https://babel.hathitrust.org/cgi/pt?id=njp.32101068579067&seq=268',
+			'Хивинская тилля еще меньше и цѣнится въ 3 р. 50 к.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
 		ratio: 5,
 		years: [1873, 1875],
 		tier: 'C',
@@ -2566,6 +2588,19 @@ export const FX_PEGS: Peg[] = [
 		cite: doc(
 			'macgahan-1874',
 			'twenty kopecks, about sevenpence of English money, passed readily for one'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5 / 0.9,
+		years: [1902, 1902],
+		tier: 'C',
+		note: 'Derived from the price of fish near the Aral Sea: 5 tenga, “that is, 90 kopeks”, or 18 each. Another price there gives 17.8.',
+		cite: read(
+			'Россикова, А. Е., in Русский вестник, vol. 280 (1902), p. 588',
+			'https://babel.hathitrust.org/cgi/pt?id=coo.31924106787983&seq=672',
+			'принимается за 5 хивинскихъ тенегъ, т. е. до 90 коп.'
 		)
 	},
 	{
