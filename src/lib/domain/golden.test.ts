@@ -3475,6 +3475,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1000, 'X-OTA', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
+	it('doubts Turkey’s prices of 1918, half of Pamuk’s for Istanbul, without changing them (R-151)', () => {
+		const tr = history.cpi.TR!;
+		const at = (y: number) => tr.values[y - tr.start]!;
+		near(at(1918) / at(1914), 9.29062, 1e-4);
+		const seg = (y: number) => tr.segments.find(([from, to]) => from <= y && y <= to)!;
+		expect([seg(1918)[3], seg(1919)[3]]).toEqual(['D', 'B']);
+		expect(history.notes![seg(1918)[4]!]).toContain('18.0 times');
+	});
+
 	it('weighs the kuruş by its silver after Pamuk, and links it to the akçe for reading (R-041)', () => {
 		const grams = (year: number) => amount(run(1, 'X-OTK', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1700), 15.8, 1e-3);

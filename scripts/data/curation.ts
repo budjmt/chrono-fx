@@ -8467,6 +8467,19 @@ export const CPI_DOUBTS: {
 		tier: 'C',
 		why: 'During the war of 1990–91 the index covered only some months of each year.',
 		cite: book('un-syb-1997', 338, 'Average of less than twelve months.')
+	},
+	// R-151: 5536.57 ÷ 307.59 in Pamuk's table, against 9.29 here. The years from 1919 are chained
+	// to 1918 by Clio's rates, so its value stays until those years have been checked too.
+	{
+		economy: 'TR',
+		years: [1918, 1918],
+		tier: 'D',
+		why: 'The sources disagree on prices during the war. Here they are 9.3 times those of 1914; Pamuk’s index for Istanbul has 18.0 times.',
+		cite: read(
+			'Pamuk, Ş. İstanbul tüketici fiyatları endeksi, 1469-1918 (consumer price index for Istanbul), table 1.1, p. 7, on the author’s page at Boğaziçi University, archived by the Internet Archive',
+			'https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf',
+			['1914 307,59', '1918 5536,57']
+		)
 	}
 ];
 

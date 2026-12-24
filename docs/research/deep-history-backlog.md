@@ -158,13 +158,14 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.2 Exchange rates before 1790 (so other countries join the spine)
 
-- [ ] **Spufford, _Handbook of Medieval Exchange_** (Royal Historical Society, 1986): quoted rates between medieval
-      currencies, 12th–15th century. The main source for 1200–1500. Check reuse terms.
-- [ ] **Denzel, _Handbook of World Exchange Rates, 1590–1914_** (2010; spec §6.2). Print.
+- [x] **Spufford, _Handbook of Medieval Exchange_** (Royal Historical Society, 1986): quoted rates between medieval
+      currencies, 12th–15th century. Check only (R-077): the online copy's terms forbid use in another database.
+- [x] **Denzel, _Handbook of World Exchange Rates, 1590–1914_** (2010; spec §6.2). Print, in copyright: check only
+      (R-037, 2026-12-24). Clio Infra's CC0 rates to the pound, partly from Denzel, are in the app.
 - [ ] **Allen–Unger Global Commodity Prices database**: prices in grams of silver for dozens of cities from the
       13th century, with the silver content of each money. Gives the bullion bridge for many currencies at once.
       Check licence.
-- [ ] Clio Infra's "Silver content of currencies" (CC0, if as the others) for the grams-per-unit series.
+- [x] Clio Infra's "Silver content of currencies": there is no such dataset in its index (R-037, 2026-12-24).
 
 ### 2.3 English penny, c. 780–1209: silver and sparse prices
 

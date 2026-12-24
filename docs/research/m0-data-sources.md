@@ -3067,3 +3067,15 @@ notes), which need a decision on scope (spec §2).
   "irrégularité du poids et de l'aloi, dépréciation lente et inégale du denier" and the loss of royal control of minting. A
   search on 2026-12-24 (web, and the books already held) found no royal weight or fineness for 877–987, only dealers'
   weights of single coins and general accounts. The Nevers assays (about 975–985, 1.05 g fine) are one local group.
+
+## The penny's sign, Turkey in 1918, and five tasks closed (2026-12-24, R-037, R-039, R-042, R-043, R-059)
+
+- **The English penny (`X-XEP`) shows `đ.`**, after the amount, from the Pipe Roll of 1170–71 as printed by the Pipe Roll Society
+  (vol. 16, 1893, p. 31; out of copyright; page image read). It is an edition, not the manuscript, and one roll stands for 765–1208. The
+  denier stays without a sign: its best example comes from a later copy.
+- **Turkey's prices in 1918 go from B to D.** They are 9.3 times those of 1914 here (Clio Infra), and 18.0 times in Pamuk's index for
+  Istanbul (table 1.1, p. 7; 5,536.57 ÷ 307.59, derived). The value is unchanged until the years after are checked (R-151).
+- **Clio Infra has no silver-content dataset.** Its index (doi:10.34894/G7NZ87) has only the two exchange-rate files and "Gold Standard"
+  under Finance. Denzel (2010) is for checking only; its copyright page was not seen.
+- **Leads, not used yet:** Hamilton's nominal Spanish prices in the Allen–Unger file (CC0; R-152), and Venice's price indices for 1390–1790
+  in Buscemi and Ridolfi 2026 (doi:10.1093/ereh/heag002, CC BY 4.0; the numbers are in a supplement that refuses scripts; R-153).

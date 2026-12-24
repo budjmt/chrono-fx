@@ -557,6 +557,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-INH': 'Pags.',
 			UGS: 'Shs.',
 			'X-XVD': 'duc.',
+			'X-XEP': 'đ.',
 			'X-DEA': 'Alb.',
 			'X-ESB': 'll.',
 			'X-ESV': 'lib.',
@@ -736,6 +737,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-DKM',
 			'X-MAR',
 			'X-QDR',
+			'X-XEP',
 			'TJS'
 		])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'after', space: true });

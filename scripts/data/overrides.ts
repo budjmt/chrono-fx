@@ -11553,6 +11553,16 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-059: beside the pence of an exchequer account.
+	'X-XEP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'The Great Roll of the Pipe for the Seventeenth Year of the Reign of King Henry the Second, A.D. 1170–1171 (Pipe Roll Society, vol. 16, 1893), p. 31, Lancaster: a printed edition of the manuscript roll that keeps its abbreviations',
+			'https://archive.org/details/piperollsociety16pipeuoft/page/n50',
+			'In tħro .lxvi. li. 7 .xiii. s̃. 7 .iiii. đ.'
+		)
+	},
 	// R-122: before the amount in two of the three papers Novaković prints.
 	'X-MEP': {
 		position: 'before',
@@ -13312,6 +13322,16 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-059
+	'X-XEP': {
+		symbol: 'đ.',
+		cite: read(
+			'The Great Roll of the Pipe for the Seventeenth Year of the Reign of King Henry the Second, A.D. 1170–1171 (Pipe Roll Society, vol. 16, 1893), p. 31, Lancaster: a printed edition of the manuscript roll that keeps its abbreviations',
+			'https://archive.org/details/piperollsociety16pipeuoft/page/n50',
+			'In tħro .lxvi. li. 7 .xiii. s̃. 7 .iiii. đ.'
+		),
+		note: 'Short for denarii, with a stroke through the d for the letters left out. Read in a printed edition of the exchequer’s roll of 1170–71, not in the manuscript; this one roll stands for the whole period, 765–1208.'
+	},
 	// R-057
 	ECV: {
 		symbol: 'UVC',

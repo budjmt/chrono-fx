@@ -75,13 +75,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | done       | Claude Code |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | done       | Claude Code |                                              |
-| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
+| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | done       | Claude Code |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | done       |             |                                              |
-| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | open       |             |                                              |
+| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | done       | Claude Code |                                              |
 | [R-040](#r-040) | The pound Scots                                                                  | P2  | done       | Claude Code |                                              |
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
-| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | open       |             |                                              |
-| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
+| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | done       | Claude Code |                                              |
+| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | done       | Claude Code |                                              |
 | [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       | Claude Code |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | done       | Claude Code | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | done       | Claude Code |                                              |
@@ -97,7 +97,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
 | [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | done       | Claude Code |                                              |
-| [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
+| [R-059](#r-059) | How older money was written in accounts                                          | P3  | done       | Claude Code |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | done       | Claude Code |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | done       | Claude Code |                                              |
@@ -189,8 +189,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | handed-off | Codex       |                                              |
 | [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | handed-off | Codex       |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
+| [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | open       |             | R-041                                        |
+| [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
+| [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | open       |             | R-043                                        |
 
-Next free ID: **R-151**.
+Next free ID: **R-154**.
 
 ---
 
@@ -2099,6 +2102,19 @@ Codex checked the [Deep Research report](investigations/R-037-early-exchange-and
 - **Acceptance:** S1, S4, S5; each source's terms quoted; a recommendation on which may be shipped and which used
   only to check.
 
+**Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). The terms and a recommendation were all that was missing.
+
+- **Spufford (1986) and its MEMDB copy: check only**, as the user decided on 2026-12-13 ([R-077](#r-077)). MEMDB's terms forbid
+  use "as part of any other website, online database".
+- **Denzel (2010): check only, no transcription.** No open copy was found, and its copyright page was not seen. Its publisher,
+  now Routledge, sends anyone wishing "to use or republish a small selection of text, chapters, figures, tables" to the
+  Copyright Clearance Center. The app already has rates that Clio Infra took partly from Denzel, under CC0 (version 3.1):
+  the guilder for 1638–1775, the livre tournois for 1663–1788 and others, in `History.market`.
+- **Clio Infra has no "Silver content of currencies" dataset.** Its index of datasets (doi:10.34894/G7NZ87, `topics.xlsx`) lists
+  under Finance only the two exchange-rate files and "Gold Standard", a yes-or-no variable. So there is nothing to
+  compare with Allen–Unger.
+- **Recommendation:** ship Allen–Unger for silver and Clio's CC0 version for market rates; use Spufford and Denzel only to check.
+
 <a id="r-038"></a>
 
 ### R-038 · The Japanese ryō
@@ -2168,6 +2184,11 @@ p. 79, the bills behind Clio's series, and why the Figshare replication switches
   `scripts/data/sources/notes.ts`; Morse 1910 registered as `morse-1910-1`). "Shanghai tael" added as an alias. No
   silver anchor: the 33.60 g stays in the research notes. Still open: paper 287 p. 79 (needs a Parliamentary
   Papers copy).
+
+**Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). Before 1857 Shanghai's foreign trade was reckoned in Carolus dollars,
+so there was no Shanghai tael of foreign trade to measure. The sources, the note and the start in 1856 are in. The one page not
+read, p. 79 of paper 287, is already quoted in LSE Working Paper 357 (pp. 15–16, n. 24) and would only confirm this, so it is no
+longer sought.
 
 <a id="r-040"></a>
 
@@ -2290,6 +2311,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
     coin, and joining it to Bombay's would show a fall that is a change of mint. Still open: the rupees of the
     separate mints after 1754, and Bengal's sicca.
   - prices: the Ā'īn's and Habib's are single benchmarks, not a series.
+
+**Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). Weight and fineness are in for 1540–1835, each with its source and tier.
+
+- **Prices: none to add.** The Ā'īn's and Habib's are single benchmarks, the app's Indian index starts in 1800, and the
+  earliest Indian prices in the Allen–Unger file are of 1861.
+- **The separate mints after 1754: left out.** Their coins differ, so they can't make one series. 1755–99 stays
+  interpolated (E); a new assay would refine it but isn't needed here.
 
 <a id="r-043"></a>
 
@@ -2843,6 +2871,24 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Thompson, "Notes on the Use of Cacao in Middle America" (1956), Gibson's source for eighteenth-century prices
   (pp. 97 ff.), for 1701–1802; and Pradeau's _Numismatic History of Mexico_, Seeger's source for 1555.
   <a id="r-044"></a>
+
+**Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:
+
+1. **Muscovite denga and kopek: added.** `X-RUM` for 1400–1703 and `X-RUG` before it, with a link for reading only to `X-RUE` in 1704. Prices: not now, as Mironov's and Korchmina's workbooks state no licence.
+2. **Chinese cash and tael: added.** `X-CNW`, `X-CNL` and `X-CNT`. Without a value: 9–712, 756–835 and 860–959, where Peng
+   gives no usable price of metal.
+3. **Maria Theresa thaler: added.** `X-ATT`, 1741–1945. The State Bank of Ethiopia's bullion price of 1945 was not found and isn't
+   needed, as that link is for reading only.
+4. **Islamic dinar and dirham: added as separate regional coins, not one chain.** `X-XUD`, `X-XDH`, `X-XAD`, `X-XAH`, `X-EGF`,
+   `X-EGM`, `X-EGA`, `X-XAM` and `X-XAK`. No price index;
+   the wheat prices found for Egypt are in "In wheat" ([R-088](#r-088)).
+5. **The Rhenish gulden's successors: added.** `X-DEI`, `X-DEF` and `X-DES`, with links for reading only from `X-XRG`.
+6. **Spanish prices (Hamilton): later, and no longer blocked.** Hamilton's nominal prices are in the Allen–Unger file the
+   project already uses under CC0. Now [R-152](#r-152).
+7. **The Venetian ducat's prices: later, and now open.** A paper of 2026 under CC BY 4.0 has yearly indices for 1390–1790; its
+   numbers are in a supplement that has to be downloaded by hand. Now [R-153](#r-153).
+
+The open points above about weights and assays would refine currencies already added; none is needed for these verdicts.
 
 ### R-044 · The English penny: estimated stretches and prices
 
@@ -3639,6 +3685,18 @@ corrected (commit `R-059: …`).
   of Oliver Pollock's letter of 1778 from New Orleans, made by English speakers out of the ps. The `$` stays, now cited
   to Cajori with that note; `ps.`, `ps` and `p.` were already accepted when amounts are typed. Still open: the penny
   and denier marks and the Venetian legend.
+
+**Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`).
+
+- **The English penny (`X-XEP`) shows `đ.` after the amount.** The Pipe Roll for 1170–71 (Pipe Roll Society, vol. 16, 1893,
+  p. 31; page image read) has "In tħro .lxvi. li. 7 .xiii. s̃. 7 .iiii. đ.". It is a printed edition "from the original" that keeps
+  the roll's abbreviations; the manuscript was not seen. One roll stands for all of 765–1208, and the sign's note says so.
+  Volumes 25 and 26 are no evidence: they are spelled out, and rule 3 of vol. 26 sets "L. s. d." in italic.
+- **The Frankish denier (`X-XFD`) stays without a sign.** The best example found, "den. xxv" in the polyptych of
+  Saint-Remi (Guérard, _Polyptyque de l'abbé Irminon_, 1844, appendix, p. 288), is printed from Du Chesne's later copy, so the
+  abbreviation may be the copyist's. Others are later than 877, where the denier ends.
+- **The Venetian ducat** keeps `duc.`, from Pacioli (1494). No witness was found for `Dꝭ`, and the later hash-like sign rests on
+  German printed lists of 1795 and 1848: both dropped.
 
 <a id="r-060"></a>
 
@@ -5821,3 +5879,60 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 - **Question:** Which units and evidence let a comparison survive a change in place, product definition or technology?
 - **Acceptance:** S1–S5. Deliver a decision brief with cases that pass and fail for all four, candidate sources, proposed labels, safeguards, a validation prototype and an integration sequence. No universal series assumed.
+
+## Tasks added by integration and audits, 2026-12-24
+
+<a id="r-151"></a>
+
+### R-151 · Turkey’s prices, 1915–1923
+
+P1 · Suited to: Claude Code, Codex or Deep Research · Origin: [R-041](#r-041) (2026-12-24)
+
+The app’s prices, from Clio Infra’s yearly rates, are 1.49, 4.46, 10.69 and 9.29 times those of 1914 in 1915–18. Pamuk’s index for
+Istanbul ([table 1.1](https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf),
+p. 7) has 1.20, 2.50, 7.50 and 18.00 (**derived** from 307.59 in 1914, and 369.10, 768.97, 2,306.90 and 5,536.57). His chapter on
+the war (table 4.4) gives 130, 212, 1,465 and 2,205 at the end of each year, with 1914 as 100. So the app’s 1918 is about half
+of Pamuk’s. It has been D, with a note, since 2026-12-24; 1916 and 1917 already were, for high inflation.
+
+A lead: Pamuk's [table 1.3](https://web.archive.org/web/20240514010716/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.3._tablo_gecmis_yillara_ait_parasal_buyukluklerin_esdegerleri.pdf)
+puts one kuruş of 1914 at 148,106 lira of the end of 1998, a rise of 14.8 million times (**derived**, 100 kuruş to the lira). The app has 9.7
+million to the average of 1998, which was below the year's end. So the long span looks sound, and the doubt is about the war and the years
+just after it. The table's note names the chapter with its sources for the years after 1914, not read yet.
+
+- **Question:** which prices are right for 1915–18, and what joins 1918 to 1919 and later? Conversions from 1914 or before to
+  today cross these years.
+- **Acceptance:** S1–S5. A source that covers 1918 and at least one year from 1919 to 1923 on one base, or a reasoned break.
+- **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
+
+<a id="r-152"></a>
+
+### R-152 · A Spanish price index from Hamilton’s nominal prices
+
+P3 · Suited to: Claude Code · Origin: [R-043](#r-043) (2026-12-24)
+
+Spain’s prices for 1500–1810 are Clio Infra’s (C), with its blank years taken as 0%. The Allen–Unger file the project already
+uses (CC0) has Hamilton’s nominal prices: New Castile, 6 goods, 1501–1799 (284 years with data); Valencia, 6 goods,
+1501–1650 (150); Old Castile, León and Andalusia to 1650; Aragon 1381–1498; Navarre 1351–1451.
+
+- **Question:** does a basket from New Castile’s goods give a better index than Clio’s, and can Valencia and Navarre have prices of
+  their own?
+- **Acceptance:** S1–S5. The basket and its weights stated; years with too few goods left out; a comparison with Clio’s series; a
+  join to the prices from 1800.
+- **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
+
+<a id="r-153"></a>
+
+### R-153 · Venice’s prices, 1390–1790
+
+P3 · Suited to: Claude Code, once the user has downloaded the supplement · Origin: [R-043](#r-043) (2026-12-24)
+
+Buscemi and Ridolfi, “The Decline of a Fully Matured Economy” (_European Review of Economic History_, 2026,
+doi:10.1093/ereh/heag002, CC BY 4.0), build yearly price indices for Venice and the Terraferma, 1390–1790 (§3.2, figure 3). The
+numbers are in the journal’s supplement, which refuses scripts (HTTP 403), so the user has to download it in a browser. No value
+has been read off the figure.
+
+- **Question:** can the index price the Venetian lira and ducat? It is in grams of silver, so it would join through `X-XVL`’s
+  silver.
+- **Acceptance:** S1–S5. The supplement’s own terms checked; nominal and silver prices kept apart; the ducat’s prices only where its
+  rate in lire is known.
+- **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
