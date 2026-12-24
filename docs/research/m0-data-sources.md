@@ -2938,16 +2938,22 @@ Added on 2026-12-24:
   read on the page image), so 1.1 to the Florentine lira, tier D. Kelly doesn't date the rate; the start in 1781 is a
   choice. The link to the franc of 1800 is by silver (derived) and informational.
 
-| Code    | Currency                    | Years     | Value                                                                           | Tier |
-| ------- | --------------------------- | --------- | ------------------------------------------------------------------------------- | ---- |
-| `X-ITF` | Luccan franc                | 1805–1808 | the French franc at par (Wikipedia in Italian, “Franco di Lucca”)               | B    |
-| `X-ARE` | Argentine real              | 1813–1881 | 8 to the Spanish dollar; to 1826 only                                           | D    |
-| `X-SVR` | Salvadoran real             | 1828–1877 | 8 to the Central American peso; to 1858 only                                    | D    |
-| `X-MYN` | British North Borneo dollar | 1882–1953 | the Mexican peso to 1897 (C), then the Straits and Malayan dollars at par       | B    |
-| `X-MNZ` | Mongolian dollar            | 1921–1925 | none: meant to equal the Chinese yuan, but little used; no rate into the tögrög | –    |
-| `X-DEN` | North German thaler         | 1667–1857 | its mint standards: 22.27, 19.49, 18.15 (gold, in silver), 17.54, 16.70 g       | B–D  |
+| Code    | Currency                    | Years     | Value                                                                     | Tier |
+| ------- | --------------------------- | --------- | ------------------------------------------------------------------------- | ---- |
+| `X-ITF` | Luccan franc                | 1805–1808 | the French franc at par (Wikipedia in Italian, “Franco di Lucca”)         | B    |
+| `X-ARE` | Argentine real              | 1813–1881 | 8 to the Spanish dollar; to 1826 only                                     | D    |
+| `X-SVR` | Salvadoran real             | 1828–1877 | 8 to the Central American peso; to 1858 only                              | D    |
+| `X-MYN` | British North Borneo dollar | 1882–1953 | the Mexican peso to 1897 (C), then the Straits and Malayan dollars at par | B    |
+| `X-MNZ` | Mongolian dollar            | 1921–1925 | the Chinese yuan at par, its intended rate                                | D    |
+| `X-DEN` | North German thaler         | 1667–1857 | its mint standards: 22.27, 19.49, 18.15 (gold, in silver), 17.54, 16.70 g | B–D  |
 
 All but the Luccan franc are from the currency's own Wikipedia article.
+
+**Mongolian dollar to tögrög:** 1 to 1, the rate at which the old moneys were demonetised on 31 December 1926 (Liganda,
+“Monetary History: Mongolia”). Liganda also defines the dollar as 0.7 Chinese tael of fine silver; that is not used, as
+it doesn't say which tael. Liganda and the Bank of Mongolia disagree on the Chinese dollar's own rate: Liganda has 1
+Chinese dollar to 0.88 tögrög, while the Bank's history has the tögrög rising from “1:0.88” to 1:1 by the end of 1926,
+which makes the tögrög the smaller unit, as its 18 g of silver does. Neither figure is used.
 
 ## US average prices of bread, rice and electricity (2026-12-23, R-149)
 

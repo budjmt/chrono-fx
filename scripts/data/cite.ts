@@ -1610,6 +1610,12 @@ export const DOCS: Record<
 		text: 'https://liganda.ch/ligmohi/MT_ccyunit.html',
 		html: true
 	},
+	'liganda-mn': {
+		citation: 'Liganda, “Monetary History: Mongolia”',
+		url: 'https://liganda.ch/ligmohi/MN_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/MN_ccyunit.html',
+		html: true
+	},
 	'liganda-pldz': {
 		citation: 'Liganda, “Monetary History: Danzig (Poland)”',
 		url: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',

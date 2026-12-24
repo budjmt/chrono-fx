@@ -4053,7 +4053,25 @@ export const OLDER: OlderCurrency[] = [
 		region: 'asia',
 		years: [1921, 1925],
 		economy: 'MN',
-		cite: wiki('Mongolian dollar', 'was the currency of Mongolia between 1921 and 1925')
+		cite: wiki('Mongolian dollar', 'was the currency of Mongolia between 1921 and 1925'),
+		successors: [
+			{
+				to: 'MNT',
+				date: '1925-12-09',
+				ratio: 1,
+				article: 'Mongolian dollar',
+				tier: 'B',
+				official: {
+					cites: [
+						doc(
+							'liganda-mn',
+							'31.12.1926: Demonetization of the circulating currencies at a rate of 1 "Mongolian Dollar" = 1 Mongolian Tögrög'
+						)
+					]
+				},
+				note: 'The tögrög was issued from 9 December 1925; the old moneys could be changed until the end of 1926, the Mongolian dollar one for one.'
+			}
+		]
 	},
 	{
 		id: 'X-DEN',

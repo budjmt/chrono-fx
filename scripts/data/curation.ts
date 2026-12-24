@@ -1882,6 +1882,15 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-MNZ',
+		to: 'X-CNU',
+		ratio: 1,
+		years: [1921, 1925],
+		tier: 'D',
+		note: 'Its intended rate, at par with the Chinese silver dollar. Few of the notes circulated, and travellers reported them of little use in trade, so its market value may have been lower.',
+		cite: wiki('Mongolian dollar', 'It was intended to replace the Chinese yuan at par')
+	},
+	{
 		id: 'X-SOL',
 		to: 'ITL',
 		ratio: 1,

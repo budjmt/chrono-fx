@@ -5691,7 +5691,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-SUB', 'MNT', '1925-12-09', 1, 'C', {
 		...WIKI('Mongolian tögrög', '2026-12-16'),
 		informational: true,
-		note: 'The tögrög was introduced “at a value equal to one Soviet ruble”. It replaced the Mongolian dollar and other currencies, which are not in the catalogue, and was Mongolia’s only legal currency from 1 April 1928. Each converts by its own value, not through this link.'
+		note: 'The tögrög was introduced “at a value equal to one Soviet ruble”. It replaced the Mongolian dollar and other currencies, and was Mongolia’s only legal currency from 1 April 1928. Each converts by its own value, not through this link.'
 	}),
 	link('BEF', 'X-BCF', '1887', 1, 'C', {
 		...WIKI('Congolese franc', '2026-12-16'),

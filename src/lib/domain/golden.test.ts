@@ -6976,6 +6976,12 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(grams('X-ARE', 1820), 24.443 / 8, 1e-4); // an eighth of the Spanish dollar
 		near(rate('X-SVR', 'X-XCA', 1835), 8, 1e-4);
 		near(rate('X-MYN', 'X-SSD', 1910), 1, 1e-4);
+		near(rate('X-MNZ', 'X-CNU', 1922), 1, 1e-4);
+		expect(run(1, 'X-MNZ', 1922, 'X-CNU', 1922, 'cti')).toMatchObject({ tier: 'D' });
+		expect(history.lineage.find((l) => l.from === 'X-MNZ' && l.to === 'MNT')).toMatchObject({
+			ratio: 1,
+			date: '1925-12-09'
+		});
 		near(rate('X-MYN', 'X-MYD', 1950), 1, 1e-4);
 		near(grams('X-DEN', 1700), 19.488, 1e-4); // Leipzig, 12 to the Cologne mark
 		near(grams('X-DEN', 1780), 17.5392, 1e-4); // the Convention, 13⅓
