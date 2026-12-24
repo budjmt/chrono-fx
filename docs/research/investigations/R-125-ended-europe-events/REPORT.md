@@ -203,6 +203,7 @@ Two events for the first Bosnian dinar (BAD) rest on Liganda's table alone: 30,0
 - **Why use them:** the app already takes Liganda's 650,000 for BAD's rate in 1994, at C. Its other Bosnian dates hold up: the Constitutional Court
   (AP 991/14, _Službeni glasnik BiH_ 20/17) quotes the money law of July 1992 and the decree on the new dinar, applied from 15 July 1994; the IMF has the peg
   of 100 to the mark from July 1994.
+- **Found on the way:** the decree dates the link from BAD to BAN to 15 July 1994. The app had August 1994, from Wikipedia; corrected, and now tier A.
 - **What tells against them:** the World Bank (_Toward Economic Recovery_, 1996, p. 21) says only that the dinar depreciated rapidly "throughout 1993 and early
   1994", and names no fixed rate. The two can both hold if the official rate stood while the market's fell (inference).
 - **Searched without success:** the World Bank's three other reports of 1996–97, the US Treasury's quarterly rates for March 1993 and December 1993 to

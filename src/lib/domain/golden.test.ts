@@ -1057,6 +1057,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 			'BAN→BAM': undefined
 		});
 		expect(history.lineage.find((l) => l.from === 'YUD' && l.to === 'YUN')?.ratio).toBe(10_000);
+		// The decree in Službeni list RBiH 16/94, quoted by the Constitutional Court: from 15 July, not August.
+		expect(history.lineage.find((l) => l.from === 'BAD' && l.to === 'BAN')).toMatchObject({
+			date: '1994-07-15',
+			ratio: 10_000,
+			tier: 'A'
+		});
 		// 1.2 × 10²³ convertible dinars of 1990 to the new one of 1994, and prices across all four.
 		const yu = history.cpi.YU!;
 		near(at(yu, 1992)! / at(yu, 1991)!, 95.4, 0.001);

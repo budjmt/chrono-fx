@@ -96,6 +96,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   added 2026-12-03, and are all used to convert.
   X-YUF (1945–65), X-YUO and X-YUG (October 1993, January 1994) are this app's own entries: neither CLDR
   nor ISO List Three has them. X-YUG→YUM is rated B at 12 million to 1: Bogetić, Dragutinović and Petrović (2022, _Panoeconomicus_ 69(2)) and Dušanić agree; the 13 million also quoted is the Deutsche Mark's rate on the day.
+  BAD→BAN is dated 15 July 1994 and rated A since 2026-12-24, from the decree itself; it had been August 1994, from Wikipedia.
   BAN→BAM (100:1) is rated B: Liganda states it and the Deutsche Mark pegs agree. **Still open:** TWD (1949, 40,000:1), CNY
   (1955, 10,000:1), IDR (1965) and MYR/SGD/BND (from the Malaya and British Borneo dollar, 1967), whose
   predecessors weren't in the catalog: added 2026-12-02 as X-TWL, X-CNR, X-IDP and X-XMB,

@@ -2434,7 +2434,18 @@ export const LINEAGE: LineageLink[] = [
 			}
 		]
 	}),
-	link('BAD', 'BAN', '1994-08', 10_000, 'B', WIKI('Bosnia and Herzegovina dinar', '2026-12-03')),
+	// The decree itself, as the Constitutional Court quotes it. Wikipedia's August is when the notes came out.
+	link('BAD', 'BAN', '1994-07-15', 10_000, 'A', {
+		...OFFICIALS(
+			'BAD → BAN',
+			doc('ba-ap-991-14', [
+				'žiralni novac vrijedi 10.000 postojećih dinara',
+				'a primjenjivat će se od 15. jula 1994. godine'
+			]),
+			doc('liganda-ba', '15.08.1994: Start of issuance of the new banknotes')
+		),
+		note: 'The decree applied from 15 July 1994. The new notes came out in August.'
+	}),
 	// Liganda states the ratio ("Transition 1 : 100") and the dinar's peg (100 to the Deutsche Mark
 	// from 15 July 1994). The Office of the High Representative describes "a straight exchange" of
 	// dinars "fully backed by DM reserves"; the central bank dates the first notes 22 June 1998.

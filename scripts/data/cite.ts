@@ -2764,6 +2764,13 @@ export const DOCS: Record<
 		text: 'https://liganda.ch/ligmohi/VNVS_ccyunit.html',
 		html: true
 	},
+	'ba-ap-991-14': {
+		citation:
+			'Constitutional Court of Bosnia and Herzegovina, decision AP 991/14, Službeni glasnik BiH 20/17, quoting the decree on the dinar’s new value, Službeni list RBiH 16/94',
+		url: 'https://sluzbenilist.ba/page/akt/xxyEtyj7D2g=',
+		text: 'https://sluzbenilist.ba/page/akt/xxyEtyj7D2g=',
+		html: true
+	},
 	'liganda-ba': {
 		citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
 		url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
