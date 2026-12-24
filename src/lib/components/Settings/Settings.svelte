@@ -7,6 +7,8 @@
 	import { SUBUNITS } from '#lib/format/subunits.js';
 	import type { Preferences, Settings, Theme } from '#lib/stores/prefs.svelte.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
+	import { BUNDLED_DATA } from '#lib/data/loader.js';
+	import OfflineSettings from '#lib/offline/OfflineSettings.svelte';
 
 	/** U9: settings, kept in this browser (U5). */
 	let {
@@ -201,6 +203,9 @@
 				pinned). “Show all” in a list still shows them.
 			</span>
 		</label>
+
+		<!-- The single-file build has all its data with it. -->
+		{#if open && !BUNDLED_DATA}<OfflineSettings locale={s.numberLocale || browserLocale} />{/if}
 
 		<fieldset>
 			<legend>Stored in this browser</legend>
