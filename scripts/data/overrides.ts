@@ -688,6 +688,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
+	'X-XOX': ['GR'], // Athens under Solon (R-089)
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
 	'X-EGB': ['EG'], // pharaonic Egypt
@@ -858,6 +859,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-NGC': ['Guinea coast'],
 	'X-CNB': ['Yunnan'],
 	'X-INW': ['Bengal', 'Orissa'],
+	'X-XOX': ['Athens', 'Attica'],
 	'X-TNC': ['Carthage'],
 	'X-MXC': ['Mesoamerica'],
 	'X-USW': ['New England', 'New Netherland', 'New York'],
@@ -5252,6 +5254,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Latvia 1rublis.jpg',
 		shape: 'note',
 		alt: '1 rublis treasury note of Latvia, 1919'
+	},
+	'X-XOX': {
+		file: 'Greek - Geometric Statuette of a Bull - Walters 542379.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'A bronze bull of the Geometric period, a votive offering of a kind common at Olympia (Walters Art Museum)'
 	},
 	'X-IEB': {
 		file: 'Kerry cow and calf in Killarney National Park.jpg',
@@ -13165,26 +13173,24 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Citemos agora os valores em contos, relativos apenas a algumas culturas principais, em 1963: Açúcar … 59 999 000$00'
 		)
 	},
-	// R-082.
+	// R-082; the note is the colony's own money (R-081), read by eye on both sides.
 	'X-AOP': escudoRead(
-		'Angola: notas e comentários dum colono (Lisbon, 1926), p. 99',
-		'https://archive.org/details/angolanotasecome00ferr/page/n140',
-		'um quilo de milho por $60 (ou mesmo por Esc. 1$00, como aconteceu êste ano em certa altura)'
+		'Banco Nacional Ultramarino, Angola, 2$50 note, 1 January 1921, on Wikimedia Commons',
+		'https://commons.wikimedia.org/wiki/File:Banco_Nacional_Ultramarino,_Angola_(1921)_-_2.50_Escudos,_Front_(Proof).jpg',
+		'2$50'
 	),
 	'X-STE': escudoRead(
 		'S. Tomé e Príncipe (Lisbon, Tipografia da Cooperativa Militar, 1918), p. 69',
 		'https://archive.org/details/dli.ernet.535202/page/n34',
 		'Em 1905, exportaram-se 126.601 k. de quina no valor de 29.320$20'
 	),
-	// One stroke, in Goa's gazette of February 1962, with sums still in escudos; its 1959 note has no sign (R-081).
-	'X-INE': {
-		decimal: '$',
-		cite: read(
-			'Boletim Oficial / Government Gazette (Goa), series III, no. 6, 8 February 1962',
-			'https://archive.org/details/in.goa.egaz.6162-6.SIII',
-			'on the annual lease rent of 60$00 (Rs. 10-00-00)'
-		)
-	},
+	// Two strokes on its own coin of 1959. Goa's gazette of February 1962, after the annexation, prints one,
+	// and the 1959 note has no sign (R-081).
+	'X-INE': escudoRead(
+		'Estado da Índia, 1$00 coin, 1959, on Wikimedia Commons',
+		'https://commons.wikimedia.org/wiki/File:1_Escudo_(1959).jpg',
+		'1$00'
+	),
 	// Unicode has no Aztec glyphs: the tribute lists' load of cacao, drawn by the app (2026-12-21).
 	'X-MXC': {
 		drawn:

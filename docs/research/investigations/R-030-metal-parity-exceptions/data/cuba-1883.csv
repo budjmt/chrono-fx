@@ -1,0 +1,19 @@
+quote_date,newspaper,issue,notes_per_100_gold_low,high,read_from,remark
+1883-02-23,Savannah Morning News,1883-02-26,198,198.25,page image,
+1883-03-30,Savannah Morning News,1883-03-31,194.5,194.75,page image,
+1883-04-05,Savannah Morning News,1883-04-06,196,196,OCR only,fraction illegible in OCR; left off
+1883-05-07,Savannah Morning News,1883-05-08,198,198,page image,
+1883-05-21,Savannah Morning News,1883-05-22,200,200,page image,
+1883-06-09,Portland Daily Press,1883-06-11,200,200,page image,quote day inferred from the Monday issue
+1883-06-16,Portland Daily Press,1883-06-18,201.5,201.5,page image,quote day inferred from the Monday issue
+1883-07-20,Memphis Daily Appeal,1883-07-21,214,214.25,page image,
+1883-07-21,Portland Daily Press,1883-07-23,213,213,page image,quote day inferred from the Monday issue
+1883-08-02,Savannah Morning News,1883-08-03,204,204.5,page image,upper figure lost in the gutter; 204.5 assumed
+1883-09-12,Memphis Daily Appeal,1883-09-13,210.25,210.25,page image,fraction could be 1/2
+1883-09-29,Portland Daily Press,1883-10-01,212,212,page image,quote day inferred from the Monday issue
+1883-10-27,Portland Daily Press,1883-10-29,214,214,page image,quote day inferred from the Monday issue
+1883-11-24,Portland Daily Press,1883-11-26,225,225,page image,quote day inferred from the Monday issue
+1883-12-11,Savannah Morning News,1883-12-12,228.25,228.25,page image,
+1883-12-14,Savannah Morning News,1883-12-15,225.25,225.5,page image,
+1883-12-15,Savannah Morning News,1883-12-17,225.5,225.5,page image,
+1883-12-20,Savannah Morning News,1883-12-21,226,226,page image,upper figure lost in the gutter

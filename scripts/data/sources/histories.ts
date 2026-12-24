@@ -2389,6 +2389,29 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-XOX',
+		excerpts: [
+			en(
+				doc(
+					'ridgeway-1892',
+					'in Homer, all values are expressed in so many oxen, as “golden arms for brazen, those worth one hundred beeves, for those worth nine beeves'
+				)
+			),
+			en(
+				doc(
+					'ridgeway-1892',
+					'in the laws of Draco there is the expression, to pay back the price of twenty kine'
+				)
+			),
+			en(
+				doc(
+					'perrin-solon',
+					'For although the prices which Solon fixes in his sixteenth table are for choice victims, and naturally many times as great as those for ordinary ones, still, even these are low in comparison with present prices.'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-INW',
 		excerpts: [
 			en(

@@ -31,7 +31,7 @@ From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 - [x] Sub-units as data: any chain of named units and ratios with their years, in place of the four systems in
       `format/subunits.ts`, so that the older systems of [R-074](docs/research/BACKLOG.md#r-074) need only their
       citations (2026-12-11)
-- [ ] Named multiples ([m6-spec §6.1](docs/m6-spec.md#61-named-multiples-r-071)): the values still missing
+- [x] Named multiples ([m6-spec §6.1](docs/m6-spec.md#61-named-multiples-r-071)): the missing values
       ([R-072](docs/research/BACKLOG.md#r-072), [R-073](docs/research/BACKLOG.md#r-073),
       [R-075](docs/research/BACKLOG.md#r-075))
 

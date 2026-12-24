@@ -362,7 +362,8 @@ Bengal in 1669–1860, so the Bengal cowrie shows a Pala-period hoard of 242 cow
 (8th–12th century, CC BY-SA 4.0), the Maldivian beach, a money cowrie in the University of
 Chittagong's museum, and a money changer with cowries photographed by Shepherd and Robertson in
 northern India before 1876 (public domain). The Irish milch cow shows Kerry cattle, the old Irish
-breed (CC BY 2.0 and EB1911), and a cattle raid from Derricke's Image of Irelande (1581). The
+breed (CC BY 2.0 and EB1911), and a cattle raid from Derricke's Image of Irelande (1581). Athens's ox
+(added 2026-12-24) has a Geometric bronze bull from the Walters Art Museum (public domain). The
 Nepalese mohar has seven mohars of 1696–1847 (CC BY-SA and Jean-Michel Moullec's CC BY 2.0); Scott
 Semans's and MA-Shops' photographs were left out (D15). The Burmese rupee has a British Indian
 rupee of 1862, an Imperial Bank of India promissory note from Rangoon (1926) and the Military

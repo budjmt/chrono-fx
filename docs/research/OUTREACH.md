@@ -30,6 +30,7 @@ investigation reports.
 | 17  | Royal Mint Museum                                                                                                                     | Permission to show its photographs of the Italian Somaliland 5 and 10 lire of 1925 (RMM 38204–38207) and The Gambia's coins of 1966 and 8 shillings of 1970 (RMM 37202–37228) in the app's galleries, non-commercially, with credit                      | The somalo's predecessor and the Gambian pound get pictures of their own coins (now an Italian 20 centesimi and a fair-use £5 from a collector's site)           | R-086             | The site's [Copyright Use](https://www.royalmintmuseum.org.uk/quick-links/copyright-use/) page ("except with our express written permission"); objects at royalmintmuseum.collectionsindex.com/object-rmm-NNNNN                                                                                                                                                                                                                                                                                                                                                                                 |
 | 18  | Powerhouse Museum (Sydney)                                                                                                            | Permission to show its photographs of the British Solomon Islands 10 shillings note of 2 January 1926 (90/620), front and back, non-commercially, with credit                                                                                            | The Solomon Islands pound's own money (now an Australian penny)                                                                                                  | R-086             | The object's [page](https://collection.powerhouse.com.au/object/108670) asks for an Image Licensing Enquiry (form linked there)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 19  | The British Museum                                                                                                                    | A photograph of its 20 gourdes note of 1871 (1984,0605.1302), which has none online, under its usual CC BY-NC-SA 4.0                                                                                                                                     | A museum's picture of the gourde of 1870–1872 in place of the one cut from Schaaf's book                                                                         | R-086             | The collection's image requests; [BACKLOG R-086](BACKLOG.md#r-086)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 20  | IMF (data questions) and World Bank (data help desk)                                                                                  | Where the factor of about 2,310.78 in Brazil's period-average exchange rates before June 1994 comes from, and whether they will be corrected                                                                                                             | The cause of the 19% error in the IMF's and World Bank's rates; the app uses the central bank's and needs no change                                              | R-012             | The IMF's data help, https://datahelp.imf.org, and the World Bank's, https://datahelpdesk.worldbank.org; draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ## Drafts
 
@@ -71,6 +72,37 @@ To the authors of the paper. Fill in the sender before sending.
 >
 > Could you send us the yearly index behind that figure, at least for 1947–53, and tell us which sources it uses for those years? Would you
 > permit us to publish the yearly values on the site, citing your paper?
+>
+> With thanks,
+> [name, project role and contact]
+
+### 20. Brazil's exchange rates before June 1994 (drafted 2026-12-24)
+
+To the IMF's and the World Bank's data help desks; the same text serves both. Fill in the sender before sending.
+
+> Subject: Brazil, period-average exchange rate before June 1994: conversion factor
+>
+> The period-average and end-of-period rates for Brazil in the IMF Exchange Rates dataset seem to be converted to reais by different
+> factors before June 1994.
+>
+> The end-of-period series, BRA.XDC_USD.EOP_RT.M, equals the Banco Central do Brasil's closing selling rate divided by 2,750, the number of
+> cruzeiros reais per real at the reform of 1 July 1994. The period-average series, BRA.XDC_USD.PA_RT.M, equals the central bank's monthly
+> average selling rate (SGS series 3698) divided by about 2,310.7785 in each month from January 1993 to May 1994. For June 1994 the factor is
+> 2,750. The earlier averages are therefore about 19% too high (2,750 / 2,310.7785 = 1.19007).
+>
+> Two examples:
+>
+> - December 1993: the central bank's average is 279.385 cruzeiros reais per US dollar. Divided by 2,750 this is 0.101595; the dataset gives
+>   0.120905. The end-of-period figure is 0.118584, so the published average is above the month's close although the currency fell all month.
+> - May 1994: the central bank's average is 1,585.475. Divided by 2,750 this is 0.576536; the dataset gives 0.686122.
+>
+> The World Bank's WDI series PA.NUS.FCRF and PA.NUS.ATLS show the same excess (1993: 0.038277), while its DPANUSSPB does not (1993: 0.032091).
+>
+> Could you tell us:
+>
+> 1. where the factor of about 2,310.78 comes from, and whether it is documented;
+> 2. whether the averages before June 1994 should be corrected, by multiplying them by 2,310.7785 / 2,750 = 0.84028;
+> 3. what the observation status "T" means for June 1994 in this series?
 >
 > With thanks,
 > [name, project role and contact]

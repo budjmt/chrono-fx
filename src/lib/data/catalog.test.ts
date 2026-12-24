@@ -232,6 +232,14 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('GBP', 'guinea', undefined)).toMatchObject({ value: 1.05, tier: 'A' });
 		expect(at('AUD', 'guinea', undefined)?.value).toBe(2.1);
 	});
+	it('give the purse of 500 kuruş and the peso fuerte of 25 paper pesos (R-075, R-030)', () => {
+		expect(at('X-OTK', 'kese', 1701)).toMatchObject({ value: 500, tier: 'D' });
+		expect(at('X-OTK', 'kese', 1768)).toMatchObject({ value: 500, tier: 'C' });
+		expect(at('X-OTL', 'kese', 1890)).toMatchObject({ value: 5, tier: 'C' });
+		expect(at('X-OTL', 'kese', 1891)).toBeUndefined();
+		expect(at('X-ARC', 'peso fuerte', 1867)).toMatchObject({ value: 25, tier: 'B' });
+		expect(at('X-ARC', 'peso fuerte', 1876)).toBeUndefined();
+	});
 	it('give Mexico’s escudo at 2 pesos until decimalisation (R-075)', () => {
 		expect(at('MXP', 'escudo', 1840)).toMatchObject({ value: 2, tier: 'C' });
 		expect(at('MXP', 'escudo', 1863)).toBeUndefined();
@@ -327,10 +335,10 @@ describe('named multiples (multiples.ts)', () => {
 		])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
 		// One stroke on the pages found for these (R-081).
-		for (const id of ['CVE', 'TPE', 'X-AOE', 'X-INE', 'X-AOG'])
+		for (const id of ['CVE', 'TPE', 'X-AOE', 'X-AOG'])
 			expect(index.get(id)?.drawn, id).toBeUndefined();
 		// Two strokes, read on pages of their own years (R-081).
-		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
+		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-INE', 'X-STE'])
 			expect(index.get(id)?.drawn, id).toMatch(/two strokes/);
 		// The $ cited to Cajori's reading of the manuscripts, with the ps it grew from (R-059).
 		expect(index.get('X-XSD')).toMatchObject({ symbol: '$', symbolSource: 'document' });
@@ -752,6 +760,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		for (const [id, symbol] of Object.entries({
 			'X-USW': '📿',
 			'X-IEB': '🐄',
+			'X-XOX': '🐂',
 			'X-CNB': '🐚',
 			'X-INW': '🐚',
 			'X-MLC': '🐚',

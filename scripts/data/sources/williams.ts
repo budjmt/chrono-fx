@@ -31,7 +31,7 @@ const PARITY_YEARS = [
 	...[1883, 1884].map((year) => ({
 		year,
 		tier: 'B' as const,
-		note: 'The paper peso was convertible into gold at par from mid-1883 to January 1885 (Williams 1920, pp. 35 and 49): the gold peso’s mint parity, 1.0365 to the dollar.'
+		note: `The paper peso was convertible into gold at par from mid-1883 to January 1885 (Williams 1920, pp. 35 and 49): the gold peso’s mint parity, 1.0365 to the dollar.${year === 1883 ? ' London’s rate for 1883, about 49.46 pence (Agote 1887, p. 346), is 4% above that parity: it fits the older peso fuerte of Law 733 of 1875 (1.5 g of fine gold, 49.16 pence), not this peso (an inference).' : ''}`
 	}))
 ].map((p) => ({
 	id: 'ARM',

@@ -208,8 +208,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     money of 1917–24 (R-096; Soviet Russia's roubles and the chervonets added 2026-12-16, with prices 1913–23 and
     months from 1918 in R-098, joined to 1885–1912 from Gregory 1982 in R-099; Ukraine and the White governments
     still open).
-  - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
-    reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
+  - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); the
+    query to the IMF and the World Bank is ready to send (R-012, [OUTREACH.md](OUTREACH.md), no. 20). Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
@@ -259,7 +259,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
 
 - **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (spec §4.2). Then, in order:
   1. ~~Clio Infra's rates to the pound~~: done 2026-12-04, see `m0-data-sources.md`, "Clio Infra's rates to the pound".
-     Mexico and Argentina, left out there, are done from other sources. Cuba 1859–71 by the gold peso, 2026-12-13 (R-030); Clio's Cuba mixes units. Still open: Cuba 1872–1914 (depreciated notes, then US money).
+     Mexico and Argentina, left out there, are done from other sources. Cuba 1859–71 by the gold peso, 2026-12-13 (R-030); Clio's Cuba mixes units. Cuba 1872–98 is done too (R-030, 2026-12-24); 1899–1914 stays empty, as US money was official.
   2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
      **Needs files that couldn't be fetched from here:**
      - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg

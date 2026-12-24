@@ -4032,7 +4032,7 @@ export const FX_PEGS: Peg[] = [
 			[1879, 111.5, 136.25],
 			[1880, 126.125, 106.25],
 			[1881, 93.5, 73],
-			// Cuadro VI.1 (p. 118) from 1882; 1883 has no figure ("s.d."). The war notes were all
+			// Cuadro VI.1 (p. 118) from 1882; 1883 has no figure ("s.d.") and is below. The war notes were all
 			// withdrawn at the end of 1892.
 			[1882, 69.5, 88.75],
 			[1884, 122.5, 137],
@@ -4061,10 +4061,26 @@ export const FX_PEGS: Peg[] = [
 						'122 1/2'
 					])
 	})),
+	// R-030: 1883 from Havana's telegraphed quotations of "Spanish gold" in three US newspapers, 18 of them,
+	// February to December; the mean of eleven monthly means (R-030's data/cuba-1883.csv; derived). June and
+	// December alone, as the other years are reckoned, would give 213.5.
+	{
+		id: 'CUP',
+		to: 'GBP',
+		ratio: ((7.988052 * 11) / 12 / (1.52160681 * 0.9)) * 2.0752,
+		years: [1883, 1883],
+		tier: 'C',
+		note: 'The Banco Español de La Habana’s notes: 100 gold pesos (a gold peso was about 5.35 to the pound) cost about 198 pesos in notes in February, 201 in June and 226 in December, 207.5 on average (the mean of eleven months’ quotations telegraphed from Havana; derived).',
+		cite: read(
+			'Savannah Morning News, 12 December 1883, p. 3, Library of Congress, Chronicling America',
+			'https://www.loc.gov/resource/sn82015137/1883-12-12/ed-1/?sp=3',
+			'Havana, Dec. 11.—Spanish gold, 228¼.'
+		)
+	},
 	// R-030: 1893–95, after the war notes were withdrawn at the end of 1892, the peso was coin, so by its
-	// gold again, as for 1859–71. From 1896 the war's notes (gold, then silver) fell by 20–50% within
-	// months (Roldán pp. 173–177), with no yearly series, and from 1899 Cuba had no currency of its own
-	// until 1915: left empty.
+	// gold again, as for 1859–71. In 1896–98 the war's notes (gold, then silver) fell by 20–50% within months
+	// (Roldán pp. 173–177), but trade reckoned in gold pesos, so those years keep the gold peso, D. From
+	// 1899 US money was the official money until the peso of 1915: left empty.
 	{
 		id: 'CUP',
 		to: 'GBP',
@@ -4076,6 +4092,18 @@ export const FX_PEGS: Peg[] = [
 			'roldan-2004',
 			24,
 			'El peso fuerte, con 1.52160681 gramos de peso y ley de 900 milésimas, era la unidad monetaria.'
+		)
+	},
+	{
+		id: 'CUP',
+		to: 'GBP',
+		ratio: (7.988052 * 11) / 12 / (1.52160681 * 0.9),
+		years: [1896, 1898],
+		tier: 'D',
+		note: 'Rough. The gold peso of wholesale trade and contracts, about 5.35 to the pound. Retail trade used silver, which passed at a discount: at about 80% of gold in late 1898 (Roldán, p. 182). The war’s notes fell far below both: 44.37% of gold officially in December 1897 (Roldán, p. 177).',
+		cite: doc(
+			'porter-1899',
+			'the established basis is strictly gold, and in any commercial engagement the value is understood to be in Spanish gold, unless there is a specification to the contrary'
 		)
 	},
 	{

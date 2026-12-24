@@ -3148,3 +3148,10 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **1074–1169 CE:** for the early 12th century only barley, in Chalkidike (Morrisson and Cheynet).
 - **1183–1184, 1188 and 1190–1207 CE:** no purchase of wheat alone in vol. 32; vol. 38 (1188) was not found on archive.org, and the rolls from 1191 are not open.
 - **616–615 and 419–416 BCE:** nothing found; still no result.
+- **Cuba 1883 and 1896–98, the kese, the peso fuerte, the Athenian ox and two escudo signs (2026-12-24, R-030, R-075, R-081, R-089):** `CUP` 1883 at 11.10
+  to the pound, C, from Havana's quotations of "Spanish gold" in the Savannah, Portland and Memphis newspapers (Library of Congress, public domain; 207.5 in notes
+  for 100 in gold, the mean of eleven monthly means, derived), and 1896–98 by the gold peso, D, as Porter (1899, public domain) has trade reckoned in Spanish gold.
+  A purse was 500 kuruş: D for 1688–1767 (Tournefort's "crown" is taken for the kuruş), C from 1768 (Porter 1768, Thornton 1807, Kelly 1821), and 5 lira
+  in 1844–90 (Redhouse 1890). The peso fuerte was 25 pesos moneda corriente in 1867–75, B (Mulhall 1869, p. 156). `X-XOX`, the ox at Athens, is 5 drachmas in
+  594 BCE only, 21.55 g of silver, E (Plutarch, _Solon_ 23.3, some 700 years later). `X-INE` takes the cifrão from its 1$00 coin of 1959, and
+  `X-AOP` cites its 2$50 note of 1921. The findings are in each task's entry in [BACKLOG.md](BACKLOG.md).

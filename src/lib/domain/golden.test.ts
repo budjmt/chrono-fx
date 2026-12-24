@@ -1767,12 +1767,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Cuadro IV.2; R-030, 2026-12-14).
 		near(amount(run(1, 'GBP', 1874, 'CUP', 1874)), 5.347 * 2.355, 0.01);
 		expect(run(1, 'GBP', 1874, 'CUP', 1874)).toMatchObject({ tier: 'C' });
-		// To 1892 by Cuadro VI.1 (p. 118); 1883 has no figure, and 1893 on is open.
+		// To 1892 by Cuadro VI.1 (p. 118), but 1883 by Havana's telegraphed quotations: 207.5 in notes for
+		// 100 gold pesos (R-030, 2026-12-24).
 		near(amount(run(1, 'GBP', 1890, 'CUP', 1890)), 5.347 * 3.425, 0.01);
-		expect(at(history.fx.CUP!, 1883) ?? null).toBeNull();
-		// 1893–95 by its gold again, once the war notes were withdrawn; empty from 1896 to 1914.
+		near(amount(run(1, 'GBP', 1883, 'CUP', 1883)), 11.096, 0.001);
+		expect(run(1, 'GBP', 1883, 'CUP', 1883)).toMatchObject({ tier: 'C' });
+		// 1893–95 by its gold again, once the war notes were withdrawn, and 1896–98 too, D, as wholesale
+		// trade reckoned in gold; empty from 1899 to 1914, when US money was official.
 		near(amount(run(1, 'GBP', 1894, 'CUP', 1894)), 5.347, 0.001);
-		expect(at(history.fx.CUP!, 1896) ?? null).toBeNull();
+		for (const year of [1896, 1898]) {
+			near(amount(run(1, 'GBP', year, 'CUP', year)), 5.347, 0.001);
+			expect(run(1, 'GBP', year, 'CUP', year)).toMatchObject({ tier: 'D' });
+		}
+		for (const year of [1899, 1914]) expect(at(history.fx.CUP!, year) ?? null).toBeNull();
 	});
 
 	it('values the two korunas of 1939–1945 at their pegs to the Reichsmark (R-095)', () => {
@@ -4131,6 +4138,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			1e-5
 		);
 		expect(run(1, 'X-IEB', 1200, 'XAG', 1200, 'cti').ok).toBe(false);
+	});
+
+	it('values Athens’s ox at Solon’s five drachmas, E, in 594 BCE only (R-089)', () => {
+		const r = run(1, 'X-XOX', -593, 'XAG', -593, 'cti');
+		near(amount(r), (5 * 4.31) / 31.1034768, 1e-5);
+		expect(r).toMatchObject({ tier: 'E' });
+		for (const year of [-620, -594, -592])
+			expect(run(1, 'X-XOX', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
 	});
 
 	it('values the Yunnan cowrie in silver from Peng: 80 to a string of 0.12 ounce at the start of Yuan (R-024)', () => {

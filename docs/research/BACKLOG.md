@@ -50,7 +50,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
-| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
+| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | blocked    | Claude Code |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open       | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
@@ -113,13 +113,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | done       |             |                                              |
 | [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | done       |             |                                              |
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | done       |             |                                              |
-| [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
+| [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | done       | Claude Code |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | done       | Claude Code |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | done       | Claude Code |                                              |
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
-| [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
+| [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | done       | Claude Code |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
@@ -127,7 +127,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       | Claude Code |                                              |
-| [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
+| [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | done       | Claude Code |                                              |
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       | Claude Code | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
@@ -585,6 +585,14 @@ Codex filed the [review handoff for the Brazil restatement verification and draf
   be reported to the IMF and the World Bank. (Brazil's central bank is already the app's source for 1960–94.)
 - **Deliverables:** the explanation with evidence, and a draft note the user could send.
 - **Acceptance:** S1, S4, S5.
+
+- **Blocked 2026-12-24 on a reply from the IMF or the World Bank** (Claude Code): no document explains the factor. The
+  fault is in the IMF's period averages alone: `BRA.XDC_USD.PA_RT.M` is the BCB's average selling rate (SGS 3698) over 2,310.7785 in every month from
+  January 1993 to May 1994, while the end-of-period series, `EOP_RT`, is over 2,750, as the law has it. So December 1993's average (0.120905) is above
+  its close (0.118584), though the currency fell all month. The World Bank's `PA.NUS.FCRF` and `PA.NUS.ATLS` carry it, its
+  `DPANUSSPB` doesn't. Searched: WDI's metadata, the IMF dataset's methodology fields (blank) and the web. The figure could not be made from June 1994's
+  daily rates. The query is ready for the user to send ([OUTREACH.md, no. 20](OUTREACH.md)); the monthly comparison is in
+  [imf-factor.csv](investigations/R-012-brazil-imf-factor/data/imf-factor.csv). The app takes the BCB's rates and needs no change.
 
 <a id="r-102"></a>
 
@@ -1186,6 +1194,23 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   (Roldán p. 182). Still open: Cuba 1883 and 1896–1914 (the war's gold and silver notes of 1896–98, quoted only at
   scattered dates, 20–50% below silver, pp. 173–177; then US money, and no Cuban currency until 1915); why Agote's 1883 London quotes sit
   3.8% above parity; the peso moneda corriente and peso fuerte as currencies (1826–81).
+
+- **Cuba and Argentina finished 2026-12-24 (Claude Code):**
+  - **Cuba 1883:** 11.10 pesos to the pound, C, from Havana's quotations of "Spanish gold" as telegraphed to US newspapers (Library of Congress, Chronicling America;
+    18 of them, February to December, all but April's read on the page image: [cuba-1883.csv](investigations/R-030-metal-parity-exceptions/data/cuba-1883.csv)).
+    The mean of eleven monthly means is 207.5 in notes for 100 in gold (derived). Roldán has 214 for November (p. 123); the telegrams 214 on 27 October and 225 on
+    24 November. June and December alone, the other years' method, would give 213.5.
+  - **Cuba 1896–98:** the gold peso, 5.35 to the pound, D. Porter (_Industrial Cuba_, 1899, ch. II): "the established basis is strictly gold"; Clark
+    (_Commercial Cuba_, 1898, pp. 139–140): wholesale trade in Spanish gold, retail in silver. Silver was at about 80% of gold in late 1898 (Roldán p. 182) and
+    the war notes at 44.37% in December 1897 (p. 177).
+  - **Cuba 1899–1914:** left empty. "Cuba has no national currency, United States currency being the official money" (US Mint, 1912, p. 130).
+  - **Agote's 1883 quotations** fit the peso fuerte of Law 733 of 29 September 1875, "un gramo y dos tercios" of gold at 900 thousandths (_Bancos y
+    moneda. Recopilación de leyes y decretos_, 1890, p. 34): 49.16 pence (derived), against his mean of 49.458. That they were in that peso is an inference. `ARM`'s
+    note for 1883 says so; its value is unchanged.
+  - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** is a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156). No coin
+    was struck under Law 733, so it has no entry of its own.
+- **Still open: the yen only.** The question is about gold and silver parities, so the 2–6% by which Clio's yen is stronger than its silver in 1871–80 (within
+  about 3% in 1881–96) is still a mismatch without an explanation. Yokohama's quotations with their unit (yen or Mexican dollar) would settle it.
 
 <a id="r-092"></a>
 
@@ -4176,7 +4201,7 @@ P3 · Suited to: Codex · Origin: R-071
   ("Brazilian real (old)": the mil réis "set at 822.076 mg gold", the peça "16,000 Brazilian réis in 1846"; a quarter
   of the peça's 13.145 g over 0.822 g, **derived**). Not struck after the reform of 1848–54; no value after the
   Republic of 1889.
-- **Still open:** the kese in kuruş after 1688. Pamuk (2000, p. 97) gives only the kese-i Rumi (50,000 akçe) and the
+- **The kese in kuruş after 1688** (done 2026-12-24, below): Pamuk (2000, p. 97) gives only the kese-i Rumi (50,000 akçe) and the
   Egyptian kese-i Mısri (25,000 paras); Turkish Wikipedia has no article on the kese (searched 2026-12-14). The escudo
   before 1642 is done from Shaw (above).
 - **Mexico's escudo, 2026-12-11:** 2 pesos for 1822–1862, C (Wikipedia, "Mexican peso": "15 or 16 silver reales were
@@ -4184,6 +4209,14 @@ P3 · Suited to: Codex · Origin: R-071
   After 1863 the gold peso rose against the silver one, so later years have no value.
 - **The moidore, 2026-12-11:** 4$800 réis for 1688–1800, B (Wikipedia, "Moidore": "its real value was 20% higher
   or 4,800 réis from 1688 to 1800"); the dates were found in the article's body.
+
+- **The kese in kuruş, 2026-12-24 (Claude Code):** 500 kuruş (`X-OTK`), D for 1688–1767 and C for 1768–1843, and 5 lira
+  (`X-OTL`) for 1844–90, C. Tournefort in 1701 (_A Voyage into the Levant_, 1718, vol. ii, p. 196): "Each Purse is 500
+  Crowns, as in all the other parts of Turkey"; that his crown is the kuruş is an inference, hence D. Porter (1768, vol. ii,
+  p. 104) has purses "of five hundred dollars each", Thornton (1807, p. 175) bags of "five hundred piastres", Kelly (_Universal
+  Cambist_, 1821, p. 92) "a Chise or Purse is 500 Piastres", the piastre being "mostly called Grouch by the Turks, and Dollar by the
+  English", and Redhouse (1890, p. 164) "(A purse of money) Five Hundred piastres". Egypt's purse was 25,000 paras. All the
+  multiples of the question now have their values; the task is closed.
 
 <a id="r-076"></a>
 
@@ -4383,7 +4416,16 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
   (Rs. 10-00-00)" with one stroke, so `X-INE` takes the standard `$`. It also converts at six escudos to the rupee
   throughout ("45.000$00 (Rs. 7.500/-)", "494$20 (Rs. 82.38 np)"), so the link to INR rises from C, derived, to B. An
   order fixing the rate would make it A. No currency cites Wikipedia for the cifrão now.
-- **Left:** the other currencies' banknotes and coins, not examined.
+- **Notes and coins, 2026-12-24** (Claude Code; pictures on Wikimedia Commons and at the American Numismatic Society, strokes counted by eye):
+  - **Two strokes:** the 2$50 note of the Banco Nacional Ultramarino for Angola, 1 January 1921, on both sides, now cited for `X-AOP`
+    in place of the book of 1926; Portuguese India's 1$00 coin of 1959, so `X-INE` takes the cifrão again: its own coin outweighs a gazette
+    printed after the annexation; Portugal's 2$50 coin of 1981.
+  - **One stroke:** São Tomé's 50$00 coin of 1970, stylised. `X-STE` keeps the two strokes of its page of 1918.
+  - **No sign, only "ESCUDOS":** Portugal's notes of 1920, 1922, 1925, 1933, 1940 and 1965 and its last series; Angola's of 1921 (50 centavos, 1 escudo),
+    1956, 1970 and 1973; Cape Verde's of 1945; Timor's of 1963; Mozambique's of 1972; and Guinea's 1 escudo coin of 1946.
+  - **Too coarse to count:** Timor's coins of 1970 and Mozambique's 2$50 of 1955; both currencies keep the signs of the pages cited above. Angola's 10$00 of
+    1952 seems to have two strokes, but the picture is small and it precedes `X-AOE` (1958). `TPE`, `X-AOE` and `CVE` stay as the user decided.
+    Numista and uCoin are behind bot checks. Sharper photographs of those coins would settle the counts.
 
 <a id="r-082"></a>
 
@@ -4944,7 +4986,13 @@ P3 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12
   "about 432 grains Troy" (1913, vol. 2, p. 378), about 28.0 g, for 600–1105, and ¾ ounce in 1106 from the Annals
   of Ulster's levy (CELT), both D. Kelly's later rates (1497: a cow for a shilling) aren't used. Viking Dublin's
   ounce of about 26.6 g rests on a newspaper summary of Wallace's work; a numismatic source would settle it.
-- **Still open:** Homer's oxen and the cattle money of south-west China (Peng, p. 557), which have no values yet.
+- **Done 2026-12-24 (Claude Code):** the ox at Athens (`X-XOX`), in 594 BCE only, E: 5 drachmas, 21.55 g of silver at the Attic drachma's 4.31 g
+  (derived). Plutarch, _Solon_ 23.3 (Perrin): "the man who brought in a wolf, was given five drachmas, and for a wolf’s whelp, one; the former sum,
+  according to Demetrius the Phalerian, was the price of an ox". Plutarch wrote some 700 years later, through Demetrius, and the drachma's weight before Athens
+  had coins is assumed. Homer's oxen (Il. VI 236) and Draco's "price of twenty kine" have no value in metal; Ridgeway's ox of 130
+  grains of gold is his conjecture, and Delos's two drachmas for an ox a customary sum; neither is used.
+- **Dropped 2026-12-24: the cattle money of south-west China.** Peng (1994, pp. 556–557) says that peoples of the south-west used cattle as a medium of
+  exchange and a measure of value, but gives no price of an ox in metal, and a search in Chinese found none.
 
 <a id="r-105"></a>
 

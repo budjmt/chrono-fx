@@ -1129,6 +1129,19 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/piperollsociety34pipeuoft',
 		text: 'https://archive.org/download/piperollsociety34pipeuoft/piperollsociety34pipeuoft_djvu.txt'
 	},
+	// R-089: cattle as the Greeks' measure of value. Public domain; Project Gutenberg #66160.
+	'ridgeway-1892': {
+		citation:
+			'Ridgeway, W. (1892). The Origin of Metallic Currency and Weight Standards. Cambridge University Press, ch. I',
+		url: 'https://www.gutenberg.org/ebooks/66160',
+		text: 'https://www.gutenberg.org/cache/epub/66160/pg66160.txt'
+	},
+	// R-030: Cuba's money in 1896–98. Public domain; Project Gutenberg #41463.
+	'porter-1899': {
+		citation: 'Porter, R. P. (1899). Industrial Cuba. New York: Putnam, ch. II',
+		url: 'https://www.gutenberg.org/ebooks/41463',
+		text: 'https://www.gutenberg.org/cache/epub/41463/pg41463.txt'
+	},
 	'perrin-solon': {
 		citation:
 			'Plutarch, Solon 23.3, in Lives, vol. I, translated by B. Perrin (1914), Perseus Digital Library (CC BY-SA)',

@@ -7,7 +7,7 @@
  * loose, D for a single observation.
  */
 import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain/types.js';
-import { book, doc, read, wiki, type Citation } from './cite.js';
+import { book, doc, mulhall1869, read, wiki, type Citation } from './cite.js';
 import { HARIGAMI, HSUS } from './sources/crop-units.js';
 import { GUINEA } from './sources/bullion.js';
 
@@ -526,6 +526,83 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					tier: 'C',
 					basis: 'the kese-i Rumi of 50,000 akçe, from the seventeenth century',
 					cite: book('pamuk-2000', 97, 'with the kese-i Rumi equalling 50,000 ak')
+				}
+			]
+		}
+	],
+	// R-075: Pamuk (2000) gives the purse only in akçe and paras. Tournefort (1701) says a purse is "500
+	// Crowns, as in all the other parts of Turkey"; that his crown is the kuruş is an inference, so D
+	// until Porter's "five hundred dollars" of 1768, "dollar" being the English name of the kuruş (Kelly).
+	'X-OTK': [
+		{
+			name: 'kese',
+			plural: 'kese',
+			also: ['purse', 'purses', 'kise', 'chise', 'kesé'],
+			values: [
+				{
+					from: 1688,
+					to: 1767,
+					value: 500,
+					tier: 'D',
+					basis:
+						'a purse of 500 “crowns” in 1701, taken to be the kuruş; Egypt’s purse was another, of 25,000 paras',
+					cite: read(
+						'Tournefort, J. P. de (1718). A Voyage into the Levant, vol. II. London, p. 196',
+						'https://archive.org/details/b30413047_0004/page/n245',
+						'Each Purse is 500 Crowns, as in all the other parts of Turkey'
+					)
+				},
+				{
+					from: 1768,
+					to: 1843,
+					value: 500,
+					tier: 'C',
+					basis: 'a purse of 500 kuruş; Egypt’s purse was another, of 25,000 paras',
+					cite: read(
+						'Kelly, P. (1821). The Universal Cambist, vol. I. London, p. 92',
+						'https://archive.org/details/b22012060_0001/page/n117',
+						'a Chise or Purse is 500 Piastres'
+					)
+				}
+			]
+		}
+	],
+	'X-OTL': [
+		{
+			name: 'kese',
+			plural: 'kese',
+			also: ['purse', 'purses', 'kise', 'kesé'],
+			values: [
+				{
+					from: 1844,
+					to: 1890,
+					value: 5,
+					tier: 'C',
+					basis: 'a purse of 500 kuruş, at 100 to the lira (derived)',
+					cite: read(
+						'Redhouse, J. W. (1890). A Turkish and English Lexicon. Constantinople, p. 164',
+						'https://archive.org/details/redhouse-a-turkish-and-english-lexicon-1890-part-2/page/n176',
+						'(A purse of money) Five Hundred piastres'
+					)
+				}
+			]
+		}
+	],
+	// R-030: the gold peso, at the rate the province's exchange office held from 1867 to May 1876.
+	'X-ARC': [
+		{
+			name: 'peso fuerte',
+			plural: 'pesos fuertes',
+			also: ['hard dollar', 'hard dollars', 'gold peso', 'gold pesos'],
+			values: [
+				{
+					from: 1867,
+					to: 1875,
+					value: 25,
+					tier: 'B',
+					basis:
+						'25 paper pesos, as the sovereign was 4.90 pesos fuertes or 122.50 in paper (derived)',
+					cite: mulhall1869(156, 'the sovereign being taken for $4 90c. silver, or for $122½ paper')
 				}
 			]
 		}

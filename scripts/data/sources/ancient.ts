@@ -1474,6 +1474,22 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XOX',
+		name: 'Ox (Athens)',
+		// No sign of its own: an ox (Noto Emoji; drawn by the app's font).
+		symbol: '🐂',
+		symbolSource: 'emoji',
+		aliases: ['ox', 'oxen', 'bous', 'βοῦς', 'cattle', 'beeves', 'Homer', 'Solon', 'ancient Greece'],
+		minorUnits: 0,
+		issuers: [],
+		region: 'europe',
+		// Only the year of Solon's laws (594 BCE) has a value in metal (R-089).
+		validFrom: -593,
+		validTo: -593,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-INW',
 		name: 'Cowrie (Bengal)',
 		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
@@ -6505,6 +6521,27 @@ const solonGrain = (): AncientAnchor => ({
 	source: 'perrin-solon',
 	note: `Grain in Athens in Solon’s time, early 6th century BCE: a medimnos valued at a drachma for sacrifices, as Plutarch reports six centuries later; ${MEDIMNOS_LITRES} litres a drachma at the classical medimnos (derived), stated in silver at the drachma’s 4.31 g. A valuation, not a price; the grain is not named; the drachma was then a weight of silver, before Athens struck coins. ${SOLON_GRAIN_CITES.map(citeText).join(' ')}`
 });
+/**
+ * The ox at Athens in 594 BCE (R-089): Solon's laws' five drachmas, "the price of an ox", at the 4.31 g
+ * that Solon's grain takes. E: Plutarch wrote some 700 years later and had it from Demetrius of
+ * Phalerum, and the drachma's weight before Athens had coins is assumed. One year only.
+ */
+const ATHENS_OX: Standard[] = [
+	{
+		years: [-593, -593],
+		grams: 5 * ATTIC_DRACHMA_G,
+		tier: 'E',
+		how: `The price of an ox in Solon’s laws, 594 BCE: 5 drachmas, ${(5 * ATTIC_DRACHMA_G).toFixed(2)} g of silver at the later Attic drachma’s 4.31 g (derived). Plutarch wrote some 700 years later and took it from Demetrius of Phalerum. Athens had no coins yet, so the drachma was a weight of silver, and its weight then is assumed. Homer counts worth in oxen, but gives them no value in metal.`,
+		cites: [
+			doc(
+				'perrin-solon',
+				'the man who brought in a wolf, was given five drachmas, and for a wolf’s whelp, one; the former sum, according to Demetrius the Phalerian, was the price of an ox, the latter that of a sheep'
+			),
+			ATTIC
+		],
+		source: 'perrin-solon'
+	}
+];
 /**
  * Wheat and emmer in Babylonia and Persia between Solon and the Attic Stelai: standalone points,
  * each covering only its own years (the user's decision of 2026-12-15; no joins across regions).
@@ -14470,6 +14507,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-CNB', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUNNAN_COWRIES) },
 	{ id: 'X-INW', hub: 'XAG', reach: REACH, anchors: anchorsOf(BENGAL_COWRIES) },
 	{ id: 'X-IEB', hub: 'XAG', reach: REACH, anchors: anchorsOf(IRISH_COW) },
+	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },

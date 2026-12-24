@@ -2820,7 +2820,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'perrin-solon': {
 		id: 'perrin-solon',
-		name: 'Plutarch, Solon 23.3 (Perrin’s translation and text, Perseus): grain in Athens, early 6th century BCE',
+		name: 'Plutarch, Solon 23.3 (Perrin’s translation and text, Perseus): grain and the ox in Athens, early 6th century BCE',
 		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0060%3Achapter%3D23%3Asection%3D3',
 		license: 'CC BY-SA (Perseus Digital Library); short quotes',
 		ref: {

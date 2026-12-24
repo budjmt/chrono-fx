@@ -1778,7 +1778,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Grain in Athens in Solon’s time, early 6th century BCE: Plutarch reports that a medimnos of grain was valued at a drachma for sacrifices. A valuation, not a price, written six centuries later, with the grain unnamed and the drachma a weight of silver before Athens had coins: an order of magnitude, rated E.'
+			'Grain in Athens in Solon’s time, early 6th century BCE: Plutarch reports that a medimnos of grain was valued at a drachma for sacrifices. A valuation, not a price, written six centuries later, with the grain unnamed and the drachma a weight of silver before Athens had coins: an order of magnitude, rated E. Also the ox at 5 drachmas in Solon’s laws, which Plutarch took from Demetrius of Phalerum: E for the same reasons.'
 	},
 	'murray-dem34': {
 		group: 'fx',
