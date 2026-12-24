@@ -7348,6 +7348,23 @@ describe('golden: prices from yearbooks and national offices (2026-12-24)', () =
 		expect([tier('ID', 1950), place('ID', 1957), at('ID', 1949)]).toEqual(['D', 'Jakarta', null]);
 	});
 
+	it('has Czechoslovakia’s prices from 1953, and Prague’s before 1949 (R-154)', () => {
+		near(at('CZ', 1990)! / at('CZ', 1989)!, 124 / 113, 1e-4);
+		near(at('CZ', 1989)! / at('CZ', 1980)!, 1.13, 1e-4);
+		near(at('CZ', 1954)! / at('CZ', 1953)!, 0.97, 1e-4);
+		near(at('CZ', 1980)! / at('CZ', 1965)!, 112 / 91, 1e-4);
+		near(amount(run(100, 'X-CSO', 1929, 'X-CSO', 1938)), (100 * 105) / 106, 1e-4);
+		near(at('CZ', 1948)! / at('CZ', 1937)!, 3.22, 1e-4);
+		expect([at('CZ', 1949), at('CZ', 1952)]).toEqual([null, null]);
+		expect(run(100, 'X-CSR', 1948, 'CSK', 1960).ok).toBe(false);
+		expect(run(100, 'CSK', 1970, 'CZK', 2020)).toMatchObject({ ok: true, tier: 'C' });
+		expect([tier('CZ', 1940), place('CZ', 1940), place('CZ', 1960)]).toEqual([
+			'C',
+			'Prague',
+			undefined
+		]);
+	});
+
 	it('has Aden’s prices for South Yemen, apart from Yemen’s (R-021)', () => {
 		near(amount(run(100, 'YDD', 1970, 'YDD', 1989)), (100 * 366) / 105, 1e-4);
 		near(amount(run(100, 'YDD', 1965, 'YDD', 1967)), (100 * 109) / 104, 1e-4);

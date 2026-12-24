@@ -3229,3 +3229,5 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   From national offices: Belgium 1914 and 1920–39 (`statbel-1980`, B) and 1945 (`ires-leuven-1952`, C), Manila 1935–37 (`bcs-manila-1954`, B). Aden for South Yemen, 1965–67 and 1970–89 (C), from
   five reports. Warsaw 1940–44 as round multiples (`lazowska-gg`, E). China 1912 from a Beijing basket (`allen-china-2011`, D), in place of Clio Infra's halving.
   The UN marks a year where two indices were linked with a dash on each side; such years are joined, not broken. The 14th yearbook's 35 for Saigon in 1949 is 1948's figure.
+- **Czechoslovak prices (2026-12-24, R-154):** `sources/czech-prices.ts`, C. The UN yearbooks' index of state prices, 1953–89, joined at 1990 by the 38th issue
+  (113 and 124, 1980 = 100), and Prague's cost of living, 1929–48, apart from it.

@@ -7,6 +7,7 @@
  * fillGaps), so only year-on-year movements matter, not the base.
  */
 import { DANZIG_CPI, PL_DZ } from './danzig.js';
+import { CZECH_CPI } from './czech-prices.js';
 import { CITY_CPI } from './city-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
@@ -332,6 +333,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		scope: () => 'Prices in piastres, for one city: food, rent and other costs.'
 	},
 	...CITY_CPI,
+	...CZECH_CPI,
 	{
 		area: 'UZ',
 		source: 'schuyler-1876',
@@ -1549,6 +1551,8 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	// R-124: Bukhara's prices of 1862–71 in roubles and tenga, and Saigon's to 1973 in piastres.
 	UZ: [1991],
 	VN: [1980],
+	// R-154: nothing covers 1949–52, and Czechoslovakia changed its money in June 1953.
+	CZ: [1953],
 	// R-021: Aden's index of 1965–67 has a base of its own, and nothing covers 1968 and 1969.
 	YD: [1970]
 };

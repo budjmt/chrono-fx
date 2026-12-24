@@ -1729,9 +1729,11 @@ const PLACE_OF: Record<
 		measure: 'basket'
 	}),
 	'un-syb-1948': (_y, e) =>
-		e === 'VN' || e === 'MM'
-			? { place: e === 'VN' ? 'Saigon' : 'Rangoon', kind: 'city', measure: 'basket' }
-			: undefined,
+		e === 'CZ'
+			? { place: 'Prague', kind: 'city', measure: 'basket' }
+			: e === 'VN' || e === 'MM'
+				? { place: e === 'VN' ? 'Saigon' : 'Rangoon', kind: 'city', measure: 'basket' }
+				: undefined,
 	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
 	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
 	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),

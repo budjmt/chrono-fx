@@ -278,7 +278,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'un-state-prices': {
 		id: 'un-state-prices',
-		name: 'United Nations, Statistical Yearbook, issues of 1957 and 14–37: official prices in the USSR, Bulgaria, Romania and East Germany',
+		name: 'United Nations, Statistical Yearbook, issues of 1957, 1961 and 14–38: official prices in the USSR, Bulgaria, Romania, East Germany and Czechoslovakia',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
 		license: 'United Nations publication',
 		ref: {
@@ -286,7 +286,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			title: 'Statistical yearbook',
 			detail:
-				'Issues of 1957 and 14, 20, 22, 23, 26, 31, 33, 35 and 37, consumer price indices (from the International Labour Office)',
+				'Issues of 1957 and 1961, and 14, 20, 22, 23, 26, 31, 33, 35, 37 and 38, consumer price indices (from the International Labour Office)',
 			publisher: 'United Nations',
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf'
 		}

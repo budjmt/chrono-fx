@@ -2465,7 +2465,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Official prices in the USSR (1953–88), Bulgaria (1953–79), Romania (1961–69) and East Germany (1950–80). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
+			'Official prices in the USSR (1953–88), Bulgaria (1953–79), Romania (1961–69), East Germany (1950–80) and Czechoslovakia (1953–89). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
 	},
 	'statssa-cpi': {
 		group: 'prices',
@@ -2759,7 +2759,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Consumer prices from the first UN yearbook, joined to other years: Bulgaria 1942–47, Bucharest 1941–47, Iran 1936–47, Rangoon 1931–41 and Saigon 1943–48. Official prices, at a time of shortage and black markets. Also Warsaw’s prices in 1945 against 1937, which join Poland’s across the war.'
+			'Consumer prices from the first UN yearbook, joined to other years: Bulgaria 1942–47, Bucharest 1941–47, Iran 1936–47, Rangoon 1931–41, Saigon 1943–48 and Prague 1929–48. Official prices, at a time of shortage and black markets. Also Warsaw’s prices in 1945 against 1937, which join Poland’s across the war.'
 	},
 	'un-syb-1951': {
 		group: 'prices',

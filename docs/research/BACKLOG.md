@@ -192,8 +192,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | open       |             | R-041                                        |
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
 | [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | open       |             | R-043                                        |
+| [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 
-Next free ID: **R-154**.
+Next free ID: **R-155**.
 
 ---
 
@@ -6111,3 +6112,19 @@ has been read off the figure.
 - **Acceptance:** S1–S5. The supplement’s own terms checked; nominal and silver prices kept apart; the ducat’s prices only where its
   rate in lire is known.
 - **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
+
+<a id="r-154"></a>
+
+### R-154 · Czechoslovak prices, 1929–48 and 1953–90
+
+P3 · Suited to: Claude Code · Origin: R-020, 2026-12-24
+
+**Done 2026-12-24 by Claude Code** (commit `R-154: …`), in `sources/czech-prices.ts`, all at C and read on the page images of the UN's yearbooks:
+
+- **1953–89:** the state's price index for Czechoslovakia, from the issues of 1961, 14, 20, 26, 33, 37 and 38, joined to the Czech Republic's at 1990.
+  The 38th issue, p. 349, gives 113 for 1989 and 124 for 1990 (1980 = 100). Its 196 for 1991 is up 58%, against 57% in our Czech series. That covers the
+  split of 1993: both koruny that followed replaced the Czechoslovak one at par, but Slovakia keeps its own index.
+- **Prague 1929–48:** the 1948 yearbook, p. 367. It stands alone. No source spans 1949–52, and the exchange of June 1953 had two rates, so there is a break at 1953.
+
+- **Question:** What did prices do in Czechoslovakia before 1990?
+- **Acceptance:** S1–S5, with no join across 1949–52 unless a source spans it.
