@@ -347,6 +347,15 @@ function travel(
 	return { ok: true, id: cur, steps };
 }
 
+/** Money still in use at `w2`, carried on into `id`'s line where that left it first (leftEarly). */
+function passOn(ctx: ConversionContext, cur: CurrencyId, id: CurrencyId, w1: When, w2: When) {
+	const on =
+		cur !== id && w1 !== 'now' && w2 !== 'now' && w2.year > w1.year
+			? ctx.lineage?.passedOn(cur, id, w1.year, w2)
+			: undefined;
+	return on ?? { id: cur, steps: [] };
+}
+
 /** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
 export const WHEAT: CurrencyId = 'X-XWT';
 /** A hectolitre of barley: the good method 'barley' keeps (Babylon's staple). */
@@ -531,8 +540,11 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	steps.push(...src.steps);
 
 	if (req.method === 'itc') {
-		const moved = travel(ctx, src.id, w1, w2, family(Z));
-		if (!moved.ok) return moved;
+		const travelled = travel(ctx, src.id, w1, w2, family(Z));
+		if (!travelled.ok) return travelled;
+		steps.push(...travelled.steps);
+		// The source's own country may have left this money; failing that, the target's.
+		const moved = passOn(ctx, travelled.id, X === src.id ? Z : X, w1, w2);
 		steps.push(...moved.steps);
 		// D9: when the target didn't exist yet, prefer the predecessor in the source's own
 		// lineage (DEM for EUR), else the primary one (ECU).
@@ -606,8 +618,10 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (!tgt.ok) return tgt;
 		const f = take(fxAt(ctx, src.id, tgt.id, w1, true));
 		if (f) return f;
-		const moved = travel(ctx, tgt.id, w1, w2, family(Z));
-		if (!moved.ok) return moved;
+		const travelled = travel(ctx, tgt.id, w1, w2, family(Z));
+		if (!travelled.ok) return travelled;
+		steps.push(...travelled.steps);
+		const moved = passOn(ctx, travelled.id, Z, w1, w2);
 		steps.push(...moved.steps);
 		if (moved.id !== Z) {
 			const back = resolveAt(ctx, Z, w2, family(moved.id));

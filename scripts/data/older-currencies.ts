@@ -51,6 +51,8 @@ interface Successor {
 	primarySuccessor?: true;
 	/** The successor's main predecessor, where it has several. */
 	primary?: true;
+	/** This currency stayed in use elsewhere (LineageLink.leftEarly). */
+	leftEarly?: true;
 }
 
 interface OlderCurrency {
@@ -2663,6 +2665,7 @@ export const OLDER: OlderCurrency[] = [
 				ratio: 10,
 				article: 'Gulf rupee',
 				primarySuccessor: true,
+				leftEarly: true,
 				official: {
 					cites: [
 						book(
@@ -2679,6 +2682,7 @@ export const OLDER: OlderCurrency[] = [
 				date: '1966',
 				ratio: 1,
 				article: 'Gulf rupee',
+				leftEarly: true,
 				official: {
 					cites: [
 						book('imf-ar-1969', 141, [

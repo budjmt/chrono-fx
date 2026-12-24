@@ -5166,6 +5166,7 @@ export const LINEAGE: LineageLink[] = [
 				'on the first day of April 1961, the first issue was put into circulation, replacing the then circulating'
 			)
 		),
+		leftEarly: true,
 		note: 'The dinar was equal to £1 and the Gulf rupee to 1s 6d, “a conversion rate of Rs. 13⅓ to KD 1”'
 	}),
 	link('X-EAS', 'YDD', '1965-04-01', 20, 'B', {
@@ -6012,6 +6013,7 @@ export const LINEAGE: LineageLink[] = [
 				...(x.note ? { note: x.note } : {})
 			}),
 			...(x.primarySuccessor ? { primarySuccessor: true } : {}),
+			...(x.leftEarly ? { leftEarly: true } : {}),
 			...(x.primary ? { primary: true } : {})
 		}))
 	),

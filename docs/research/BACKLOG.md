@@ -193,8 +193,6 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
 | [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | open       |             | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
-
-Next free ID: **R-155**.
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
 
 Next free ID: **R-156**.
@@ -5427,7 +5425,8 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
 - **Twelfth packet (Claude Code, 2026-12-24): laws and central banks.** All 190 links still below A were looked at; the verdicts, with quotes, are in
   [verdicts.csv](investigations/R-113-lineage-citations/data/verdicts.csv) ([report](investigations/R-113-lineage-citations/REPORT.md)). 34 rise to A: `X-SUL→SUR`, `X-ROE→X-ROU`, `BGM→BGL`, `RUR→LVR`, `GEK→GEL`, `RUR→GEK`, `X-SUC→X-SUB`, `RUR→UAK`, `MCF→EUR`, `X-REF→FRF`, `X-UYN→UYP`, `XCD→BBD`, `X-BMP→BMD`, `X-PTI→PTE`, `GBP→X-XWD`, `X-INP→X-INE`, `XOF→MLF`, `X-GHN→X-GHD`, `X-TNF→TND`, `X-XWP→X-GHN`, `ZWL→ZWG`, `X-USD-ZW→ZWL`, `X-AOP→X-AOG`, `X-EAS→ETB`, `ZAR→SZL`, `X-EAS→TZS`, `MGF→MGA`, `X-CNR→CNY`, `X-CNU→X-CNG`, `X-CNT→X-CNU`, `X-TWL→TWD`, `ILP→ILR`, `X-GUR→X-OMS`, `X-LYP→LYD`.
 - **Corrected on the way:** `X-GUR→X-OMS` is 13⅓ Gulf rupees, not 21: Oman's decree gives 75 new baiza for each rupee, and the Gulf rupee now keeps
-  13⅓ to the pound to May 1970 (it followed Kuwait's dinar before). `ITL→X-LYP` is shown and no longer converts: the law's 480 is for the British
+  13⅓ to the pound to May 1970 (it followed Kuwait's dinar before). Kuwait, Bahrain, Qatar and the Trucial States had left it, so their links are marked
+  `leftEarly`: their money of 1965 passes into their own at the old value, not at Oman's rate of 1967–70. `ITL→X-LYP` is shown and no longer converts: the law's 480 is for the British
   Military Authority's lira ([R-155](#r-155)). The West Indian dollar starts on 1 August 1951, the day its notes became legal tender; Trinidad's, British Guiana's and
   the dollar of account run to that day at the same 4s 2d. Days moved, at B: `X-INE→INR` (15 May 1962), `X-PMF→FRF` (1 January 1973), `SDP→SDD`
   (March 1992), `X-MGC→KMF` (1976), `X-SUD→X-SUB` (10 March 1924).
@@ -6300,6 +6299,7 @@ P3 · Suited to: Claude Code · Origin: R-020, 2026-12-24
 
 - **Question:** What did prices do in Czechoslovakia before 1990?
 - **Acceptance:** S1–S5, with no join across 1949–52 unless a source spans it.
+
 ### R-155 · The British Military Authority’s lira in Tripolitania, 1943–1952
 
 P3 · Suited to: Codex or Claude Code · Origin: [R-113](#r-113) (2026-12-24)

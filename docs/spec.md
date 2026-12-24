@@ -114,6 +114,7 @@ With an asset as the target, they are "Inflate, then buy" and "Buy, then keep". 
 
 - Within a lineage, redenominations are exact fixed ratios. They are never market rates.
 - A link marked `lastDayOnly` holds only on the day of the changeover (the tax pengő's, R-141). It converts into the successor, and never through it into another currency the successor replaced.
+- A link marked `leftEarly` is one where a country left a money that stayed in use elsewhere and later lost value there (the Gulf rupee, which Oman kept to 1970, R-113). Money going on into the successor passes at the ratio on the link's date, with the old money's prices, and the old money is no fixed denomination of the successor afterwards.
 - If `P1 == P2`, there is no inflation step, only the FX step for that period. Both methods give the same result.
 - Historical FX uses **annual average** rates (monthly within high-inflation episodes).
 - When no direct rate exists between two currencies in a period, use a **cross rate via a hub** (USD from the 20th century, GBP in the 19th century, and a bullion bridge before that, see below). The hub used appears in the explanation.

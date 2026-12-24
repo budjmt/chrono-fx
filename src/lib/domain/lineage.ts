@@ -166,6 +166,7 @@ export class Lineage {
 			for (let cur = id, steps: Step[] = []; ;) {
 				const link = this.next(cur, 'forward');
 				if (!link || later(link)) return out;
+				if (link.leftEarly && this.inUse(cur, when)) return out;
 				// Only a currency that ended is a fixed denomination of its successor; the EC
 				// dollar and the Guyanese dollar it became floated apart afterwards.
 				if (this.currency(cur)?.validTo === undefined) return out;
@@ -186,6 +187,30 @@ export class Lineage {
 			return [...meet.steps, ...invertSteps(steps)];
 		}
 		return undefined;
+	}
+
+	/**
+	 * The unit steps by which money of `old` passed into `id`'s line between two years, where its
+	 * country left `old` while others kept it (LineageLink.leftEarly). Undefined where it didn't.
+	 */
+	passedOn(
+		old: CurrencyId,
+		id: CurrencyId,
+		from: Year,
+		to: When
+	): { id: CurrencyId; steps: Step[] } | undefined {
+		const at = this.resolve(id, to);
+		if (!at.ok) return undefined;
+		const links: LineageLink[] = [];
+		for (let cur = at.id; cur !== old;) {
+			const link = this.next(cur, 'back');
+			if (!link || links.includes(link)) return undefined;
+			links.unshift(link);
+			cur = link.from;
+		}
+		const left = links[0];
+		if (!left?.leftEarly || linkYear(left) < from) return undefined;
+		return { id: at.id, steps: links.map((l) => redenominate(l, 'forward')) };
 	}
 
 	/** Whether walking from `id` in `direction` meets any currency in `targets`. */

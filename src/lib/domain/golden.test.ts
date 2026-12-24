@@ -7721,6 +7721,25 @@ describe('golden: links from laws and central banks (R-113, 2026-12-24)', () => 
 		near(amount(run(1, 'USD', 1969, 'X-GUR', 1969)), 5.5556, 0.005);
 	});
 
+	it('takes the Gulf money of 1965 into each country’s own, not at Oman’s later rate', () => {
+		// Bahrain's prices stand in, 17.9657 to 20.0364; Qatar and the Trucial States left at par in 1966.
+		const prices = 20.0364 / 17.9657;
+		for (const method of ['itc', 'cti'] as const) {
+			for (const id of ['X-QDR', 'QAR', 'AED'])
+				near(amount(run(100, id, 1965, id, 1970, method)), 100 * prices, 1e-4);
+			near(amount(run(100, 'X-GUR', 1965, 'X-QDR', 1970, method)), 100 * prices, 1e-4);
+			near(amount(run(100, 'X-GUR', 1965, 'BHD', 1970, method)), 10 * prices, 1e-4);
+			// Oman kept the rupee to May 1970: 13⅓ to the rial.
+			for (const id of ['X-OMS', 'OMR'])
+				near(amount(run(100, id, 1965, id, 1970, method)), 100 * prices, 1e-4);
+		}
+		near(amount(run(100, 'QAR', 1965, 'USD', 1970)), (100 * prices) / 4.7619, 1e-4);
+		near(amount(run(100, 'OMR', 1965, 'USD', 1970)), (100 * prices * 40) / 3 / 5.55556, 1e-4);
+		// In 1969 an Omani's rupee was worth less than Qatar's riyal and a tenth of a Bahraini dinar.
+		near(amount(run(100, 'X-GUR', 1969, 'X-QDR', 1969)), 85.714, 1e-4);
+		near(amount(run(100, 'X-GUR', 1969, 'BHD', 1969)), 8.5714, 1e-4);
+	});
+
 	it('starts the West Indian dollar in August 1951, after the colonies’ own at the same 4s 2d', () => {
 		expect(history.fx['X-XWD']!.start).toBe(1951);
 		for (const id of ['X-TTD', 'X-GYB', 'X-XWA']) {

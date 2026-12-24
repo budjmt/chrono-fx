@@ -407,6 +407,13 @@ export interface LineageLink {
 	 * pengő and the pengő, whose rate went from 1 to 2 × 10²¹ in seven months (R-141).
 	 */
 	lastDayOnly?: true;
+	/**
+	 * Some of the old money's countries left it at this link, while it stayed in use in another and
+	 * later lost value there: the Gulf rupee, which Qatar left at par in 1966 and Oman kept to 1970
+	 * (R-113). Money that goes on into `to` passes at the ratio on this date, and `from` is no
+	 * denomination of `to` in the years after.
+	 */
+	leftEarly?: boolean;
 	/** Reflects the citation's authority (see scripts/data/lineage.ts). */
 	tier: Tier;
 	source: SourceId;
