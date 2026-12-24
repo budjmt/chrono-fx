@@ -282,7 +282,7 @@
 	let names = $state.raw<CurrencyNames>();
 	const loadNames = async () => {
 		const { CurrencyNames } = await import('#lib/format/currency-links.js');
-		names ??= new CurrencyNames(index);
+		names ??= new CurrencyNames(index, () => conv.history?.lineage ?? []);
 	};
 	setCurrencyLinks({
 		get names() {

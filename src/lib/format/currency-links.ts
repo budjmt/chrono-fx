@@ -22,7 +22,9 @@ const NAMES: Record<CurrencyId, string[]> = {
 		'US silver dollar',
 		'United States silver dollar'
 	],
-	MXP: ['Mexican silver dollar', 'Mexican silver peso'],
+	'X-RUA': ['assignat ruble', 'assignation ruble'],
+	GBP: ['English pound', 'English pound sterling'],
+	MXP: ['Mexico dollar', 'Mexican silver dollar', 'Mexican silver peso'],
 	// The peso of 8 soles, Bolivia's silver coin before the boliviano.
 	'X-BOS': ['Bolivian silver peso'],
 	COP: ['Colombian silver dollar'],
@@ -179,8 +181,14 @@ const UNITS: Record<string, CurrencyId> = {
 /** Article titles about a coin in general, not the currency they are given for. */
 const NOT_NAMES = new Set(['Gold dinar', 'Republic of San Marco']);
 
-/** Codes of this app's own that also stand for something else (the Philippines' central bank). */
-const NOT_CODES = new Set(['BSP']);
+/** One currency's name, and another's only in a text about that other: Russia's paper ruble. */
+const WHERE_ABOUT: Record<string, CurrencyId> = { assignat: 'X-RUA', assignats: 'X-RUA' };
+
+/**
+ * Codes that also stand for something else: the Philippines' central bank, the British Museum
+ * Catalogue, "standard" in a wage table. Taken only with an amount or in a text about them.
+ */
+const DOUBTFUL_CODES = new Set(['BSP', 'BMC', 'STD']);
 
 const WORD = /(?:\p{Lu}\.){2,}|\bSt\.|[\p{L}\p{M}\p{N}_]+(?:[.'’ʻ][\p{L}\p{M}\p{N}_]+)*/gu;
 
@@ -259,7 +267,7 @@ const VERSION = /\b(\d{4})\s+(?:\([^()]*\)\s+)?(?:version|issue|series)\s+of\s+(
 /** "The current Brazilian real": the one still in use. */
 const CURRENT = /\b(?:current|present|present-day|modern|today['’]s)\s+$/i;
 const ENDED =
-	/\b(?:replac(?:ed|es|ing)|succeed(?:ed|s|ing)|supersed(?:ed|es|ing))\s+(?:the\s+|an?\s+)?$/i;
+	/\b(?:replac(?:ed|es|ing)|to\s+replace|succeed(?:ed|s|ing)|supersed(?:ed|es|ing))\s+(?:the\s+|an?\s+)?$/i;
 
 /**
  * The years `text` gives for what it names, where each is written: "until 1813" is 1812, "since
@@ -310,6 +318,8 @@ function sentenceOf(text: string, start: number, end: number): string {
 export class CurrencyNames {
 	readonly #names = new Map<string, Map<CurrencyId, Kind>>();
 	readonly #codes = new Map<string, CurrencyId>();
+	/** This app's own codes that show as another currency's ISO code: X-ZAR, the Cape rix-dollar. */
+	readonly #sameCodes = new Map<string, CurrencyId>();
 	readonly #entry: (id: CurrencyId) => CurrencyId;
 	/** Where each currency was used. */
 	readonly #issuers: (id: CurrencyId) => readonly string[];
@@ -319,7 +329,14 @@ export class CurrencyNames {
 	readonly #span = new Map<CurrencyId, [number, number]>();
 	#longest = 1;
 
-	constructor(index: CurrencyIndex) {
+	/** What replaced what, read on each use: the history can load after the names. */
+	readonly #lineage: () => readonly { from: CurrencyId; to: CurrencyId }[];
+
+	constructor(
+		index: CurrencyIndex,
+		lineage: () => readonly { from: CurrencyId; to: CurrencyId }[] = () => []
+	) {
+		this.#lineage = lineage;
 		// Each name is looked up several times below, and reading its words is most of the work.
 		const keys = new Map<string, string>();
 		const keyOf = (name: string) => {
@@ -411,8 +428,10 @@ export class CurrencyNames {
 		for (const c of all)
 			for (const id of [c.id, ...(c.eras ?? []).map((e) => e.id)]) {
 				const code = displayCode(id);
-				// Codes of this app's own that mean other things in a text are left out (NOT_CODES).
-				if (/^[A-Z]{3,}$/.test(code) && !NOT_CODES.has(code)) this.#codes.set(code, id);
+				// Two currencies can show the same letters: the ISO code's own comes first.
+				if (!/^[A-Z]{3,}$/.test(code)) continue;
+				if (code !== id && index.get(code)) this.#sameCodes.set(code, id);
+				else this.#codes.set(code, id);
 			}
 		for (const [a, id] of Object.entries(ABBREVIATIONS)) if (known(id)) this.#codes.set(a, id);
 	}
@@ -514,6 +533,11 @@ export class CurrencyNames {
 					.replace(/\([^()]*\)/g, '')
 					.matchAll(YEAR)
 			].map((m) => Number(m[1]));
+			// No year in the sentence: for a unit's bare name, not "Cape Verdean escudo", the passage's
+			// nearest ("In 1380 … new coins. There were gold dobra"), but not in the present tense.
+			const bare = !context.name.includes(' ') && !/\b(?:is|are)\b/.test(sentence());
+			const near = ys.length || !bare ? undefined : context.nearest();
+			if (near !== undefined) ys.push(near);
 			return !ys.length || ys.some((y) => y >= (this.#span.get(e)?.[0] ?? -Infinity) - 30);
 		};
 		if (cands.length === 1) {
@@ -567,6 +591,17 @@ export class CurrencyNames {
 				)
 			);
 		};
+		/** The one the page's own currency is known to have replaced, or been replaced by. */
+		const byLineage = () => {
+			if (!context.change || page === undefined) return undefined;
+			const ended = context.change === 'ended';
+			const linked = new Set(
+				this.#lineage()
+					.filter((l) => this.#entry(ended ? l.to : l.from) === page)
+					.map((l) => this.#entry(ended ? l.from : l.to))
+			);
+			return one(cands.filter(([e]) => linked.has(e) && fitting(e, 2)));
+		};
 		const onlyFitting = (list: number[], slack: number) =>
 			one(cands.filter(([e]) => list.some((y) => this.#fits(e, y, slack))));
 		const pick = (): CurrencyId | undefined => {
@@ -579,6 +614,7 @@ export class CurrencyNames {
 			return (
 				one(cands.filter(([e]) => about.has(e))) ??
 				(own ? best.get(page)!.id : undefined) ??
+				byLineage() ??
 				(context.version !== undefined
 					? (one(cands.filter(([e]) => span(e)[0] === context.version)) ??
 						one(cands.filter(([e]) => Math.abs(span(e)[0] - context.version!) <= 1)))
@@ -704,7 +740,11 @@ export class CurrencyNames {
 				.slice(i, end + 1)
 				.map((w) => w.key)
 				.join(' ');
+			const other = WHERE_ABOUT[key];
 			const ids =
+				(other !== undefined && (except === other || near.includes(other))
+					? new Map<CurrencyId, Kind>([[other, 'own']])
+					: undefined) ??
 				this.#names.get(key) ??
 				(key.endsWith('s') ? this.#names.get(key.slice(0, -1)) : undefined) ??
 				(key.endsWith('es') ? this.#names.get(key.slice(0, -2)) : undefined) ??
@@ -767,9 +807,29 @@ export class CurrencyNames {
 			}
 		}
 		const w = words[i]!;
-		const code = this.#codes.get(w.raw);
+		const same = this.#sameCodes.get(w.raw);
+		const about = [...near, ...(except === undefined ? [] : [except])];
+		// The ISO code's, but in a text about the other alone.
+		const code =
+			same !== undefined && about.includes(same) && !about.includes(w.raw)
+				? same
+				: this.#codes.get(w.raw);
 		// Part of a longer term ("EUR-Lex") is not a code.
 		const joined = /^-\p{L}/u.test(text.slice(w.end)) || /\p{L}-$/u.test(text.slice(0, w.start));
-		return code && !joined ? { id: code, count: 1 } : undefined;
+		// Nor is a word of an inscription in capitals ("PRIMUS DEI GRATIA REX").
+		const inscribed =
+			/\p{Lu}{4,}\s$/u.test(text.slice(0, w.start)) && /^\s\p{Lu}{4,}/u.test(text.slice(w.end));
+		const after = text.slice(w.end);
+		// Nor is the start of a longer name ("USD Coin") or a volume ("MAD IV").
+		const longer = /^\s(?:Coin|[IVX]+)\b/.test(after);
+		const doubtful =
+			code !== undefined &&
+			DOUBTFUL_CODES.has(w.raw) &&
+			!about.includes(code) &&
+			!/\d\s$/.test(text.slice(0, w.start)) &&
+			!/^\s=/.test(after);
+		return code && !joined && !inscribed && !longer && !doubtful
+			? { id: code, count: 1 }
+			: undefined;
 	}
 }

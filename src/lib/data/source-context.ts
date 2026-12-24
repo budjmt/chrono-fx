@@ -1624,7 +1624,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The paper assignat ruble, 1769–1843: the silver ruble’s 18 g divided by its yearly average price in assignat kopecks, from Russian Wikipedia’s table (after Obruchev and Raeff): at par until 1785, 153 kopecks in 1800, 421 in 1815, and 350 from 1839, when the reform fixed it.'
+			'The paper assignat ruble, 1769–1843: the silver ruble’s 18 g divided by its yearly average price in paper kopecks, from Russian Wikipedia’s table (after Obruchev and Raeff): at par until 1785, 153 kopecks in 1800, 421 in 1815, and 350 from 1839, when the reform fixed it.'
 	},
 	'wiki-croeseid': {
 		group: 'fx',

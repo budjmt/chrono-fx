@@ -5,7 +5,10 @@ import type { Catalog } from '#lib/domain/types.js';
 import { CurrencyNames } from './currency-links.js';
 
 const catalog = JSON.parse(readFileSync('static/data/core/catalog.json', 'utf8')) as Catalog;
-const names = new CurrencyNames(new CurrencyIndex(catalog.currencies));
+const { lineage } = JSON.parse(readFileSync('static/data/core/history.json', 'utf8')) as {
+	lineage: { from: string; to: string }[];
+};
+const names = new CurrencyNames(new CurrencyIndex(catalog.currencies), () => lineage);
 const found = (text: string, ...rest: [near?: string[], except?: string]) =>
 	names
 		.split(text, ...rest)
@@ -19,6 +22,52 @@ describe('currencies named in text', () => {
 			'GHC=GHC',
 			'USD=USD'
 		]);
+	});
+
+	it('takes the one the page’s currency is known to have replaced', () => {
+		// Réunion's franc also ended about then, and Colombia's paper peso in 1905.
+		expect(found('which in turn replaced the CFA franc at 5 francs', [], 'MRO')).toEqual([
+			'CFA franc=XOF'
+		]);
+		expect(found('introduced on 1 March 1960 to replace the CFA franc', [], 'X-GNR')).toEqual([
+			'CFA franc=XOF'
+		]);
+		expect(found('The balboa replaced the Colombian peso in 1904', [], 'PAB')).toEqual([
+			'Colombian peso=COP'
+		]);
+		// Not where its years are far from the sentence's: Muscovy's ruble in 1991.
+		expect(
+			found('in 1991, the Soviet ruble was replaced with the Russian ruble', [], 'X-RUE')
+		).not.toContain('Russian ruble=X-RUM');
+	});
+
+	it('opens an ISO code’s own currency, not an old one shown with the same letters', () => {
+		expect(found('1 USD = 1,300 KRW')).toEqual(['USD=USD', 'KRW=KRW']);
+		expect(found('Its ISO 4217 code was PEI', [], 'PEI')).toEqual([]);
+		// But the old one where the text is about it: the Cape rix-dollar.
+		expect(found('1 GBP = 13.33 ZAR', ['GBP', 'X-ZAR'])).toEqual(['GBP=GBP', 'ZAR=X-ZAR']);
+		expect(found('KAZIMIRVS PRIMUS DEI GRATIA REX')).toEqual([]);
+		// Letters that stand for something else: a catalogue, "standard", a volume, a token.
+		expect(found('p. 52: “BMC type vi (Reformed)”, GRADE 2 - STD WRK')).toEqual([]);
+		expect(found('(Serota Coll. A 10 and MAD IV 4), and USD Coin')).toEqual([]);
+		expect(found('1 STN = 1,000 STD')).toEqual(['STN=STN', 'STD=STD']);
+	});
+
+	it('takes the assignat a note is about', () => {
+		expect(found('fixed the assignat at 3½ to the silver ruble', ['X-RUA', 'X-RUE'])).toContain(
+			'assignat=X-RUA'
+		);
+		expect(found('the assignats of 1792')).toEqual(['assignats=X-FRA']);
+	});
+
+	it('leaves a unit’s bare name in a passage about much earlier years', () => {
+		expect(found('In 1380 there were new coins. There were gold dobra, worth 6 libras.')).toEqual(
+			[]
+		);
+		expect(found('It was coined in 1892. It was worth 5 yang or 1 hwan.', [], 'X-KRJ')).toEqual([]);
+		expect(found('fixed at 1 silver ruble = 3½ assignat rubles in 1839')).toContain(
+			'assignat rubles=X-RUA'
+		);
 	});
 
 	it('finds names, whatever their case, accents or number', () => {

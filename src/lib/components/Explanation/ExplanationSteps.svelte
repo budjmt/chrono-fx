@@ -236,15 +236,19 @@
 				</p>
 				{#if step.yearly?.length && step.period !== 'current'}
 					<p class="note">
-						No monthly rate for <CurrencyText text={andList(step.yearly.map(dc))} />: its average
-						for {formatYear(step.period.year)} stands in.
+						No monthly rate for <CurrencyText
+							text={andList(step.yearly.map(dc))}
+							near={step.yearly}
+						/>: its average for {formatYear(step.period.year)} stands in.
 					</p>
 				{/if}
 				{#if step.wholeMonth?.length && step.period !== 'current'}
 					<p class="note">
-						No daily rate for <CurrencyText text={andList(step.wholeMonth.map(dc))} />: its rate for {formatPeriod(
-							{ year: step.period.year, month: step.period.month }
-						)} stands in.
+						No daily rate for <CurrencyText
+							text={andList(step.wholeMonth.map(dc))}
+							near={step.wholeMonth}
+						/>: its rate for {formatPeriod({ year: step.period.year, month: step.period.month })} stands
+						in.
 					</p>
 				{/if}
 				{#each new Set((step.quote && step.basis?.flatMap((b) => b.note ?? [])) || []) as n (n)}
@@ -307,8 +311,10 @@
 				{/if}
 				{#if step.standIn}
 					<p class="note">
-						<CurrencyText text={dc(step.standIn)} /> has no price index of its own. The years before the
-						currency it defined took over are priced with {economyName(step.economy)}’s prices.
+						<CurrencyText text={dc(step.standIn)} near={[step.standIn]} /> has no price index of its own.
+						The years before the currency it defined took over are priced with {economyName(
+							step.economy
+						)}’s prices.
 					</p>
 				{/if}
 			{:else if step.operation === 'redenominate'}
@@ -320,7 +326,9 @@
 					<span class="ccy"><CurrencyLink id={step.from} text={dc(step.from)} /></span> →
 					<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
 					at the fixed ratio
-					<code><CurrencyText text={ratio(step.from, step.to, step.rate)} /></code>
+					<code>
+						<CurrencyText text={ratio(step.from, step.to, step.rate)} near={[step.from, step.to]} />
+					</code>
 					<span class="muted">
 						(<time datetime={step.link.date} title={step.link.date}>
 							{formatDate(step.link.date, locale)}
