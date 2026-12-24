@@ -15,9 +15,12 @@
  * docs/research/investigations/R-093-continental-currency/.
  */
 import type { Currency, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, doc, wiki } from '../cite.js';
+import { citeText, doc, read, wiki } from '../cite.js';
 import { TROY_OUNCE } from './bullion.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
+
+/** The Continental's own prices (continental-prices.ts). */
+export const US_CON = 'US-CON';
 
 /** Fine silver in the Spanish dollar of 1772, grams. */
 const SPANISH_DOLLAR_GRAMS = 24.443;
@@ -156,6 +159,31 @@ const SETTLED = doc('felt-1839', [
 	'The last paper is to be settled for at the rate of four for one of specie'
 ]);
 
+/** Pennsylvania's own bills of 1780–81 in Philadelphia, a near check; read on the page images. */
+const webster = (page: string, leaf: number, quote: string) =>
+	read(
+		`Webster, P. (1791). Political Essays on the Nature and Operation of Money, Public Finances, and Other Subjects. Philadelphia: Joseph Crukshank, p. ${page}`,
+		`https://archive.org/details/politicalessays00websgoog/page/n${leaf}`,
+		quote
+	);
+const STATE_BILLS = [
+	webster(
+		'174, note',
+		188,
+		'On May 2, 1781, the current exchange of these bills to hard money was 3 for 1'
+	),
+	webster(
+		'179',
+		193,
+		'The exchange for hard money on the 2d instant was 3 for 1; it is now said to be 4 for 1 at least.'
+	),
+	webster(
+		'183, note',
+		197,
+		'if paid in specie, or State money, or new Continental (i. e. 40 for 1 money) they should receive it at the former exchange of 75 for 1'
+	)
+];
+
 export const NEW_EMISSION_SERIES: AncientSeries = {
 	id: 'X-USN',
 	hub: 'XAG',
@@ -175,7 +203,7 @@ export const NEW_EMISSION_SERIES: AncientSeries = {
 			value: NEW_EMISSION_MEAN * SPANISH_DOLLARS_PER_OUNCE,
 			tier: 'D',
 			source: 'felt-1839',
-			note: `New emission bills, 1781: ${NEW_EMISSION_MEAN.toFixed(2)} dollars for one Spanish dollar, the mean over its days of Massachusetts’s scale for them, 27 February – 1 October 1781: 1⅞, then 2¼ from 1 May, 3 from 25 May and 4 from 15 June (Felt, p. 196); at the Spanish dollar’s 24.443 g of silver. Felt calls its first rate “much more favorable than the market price”, so the scale understates the fall. The bills went on passing until after 1790 (Bullock, p. 138); Massachusetts settled for them in 1794 at four for one of specie (Felt, p. 211). ${citeText(MASSACHUSETTS)} ${citeText(BELOW_MARKET)} ${citeText(STILL_PASSING)} ${citeText(SETTLED)} ${citeText(SPANISH_DOLLAR)}`
+			note: `New emission bills, 1781: ${NEW_EMISSION_MEAN.toFixed(2)} dollars for one Spanish dollar, the mean over its days of Massachusetts’s scale for them, 27 February – 1 October 1781: 1⅞, then 2¼ from 1 May, 3 from 25 May and 4 from 15 June (Felt, p. 196); at the Spanish dollar’s 24.443 g of silver. Felt calls its first rate “much more favorable than the market price”, so the scale understates the fall. The bills went on passing until after 1790 (Bullock, p. 138); Massachusetts settled for them in 1794 at four for one of specie (Felt, p. 211). No Philadelphia rate for these bills was found. A near one agrees: Pennsylvania’s own bills, which its tax collectors were to take on the same terms, passed there at 3 to one in coin on 2 May 1781, and at 4 at least a week later. ${citeText(MASSACHUSETTS)} ${citeText(BELOW_MARKET)} ${citeText(STILL_PASSING)} ${citeText(SETTLED)} ${STATE_BILLS.map(citeText).join(' ')} ${citeText(SPANISH_DOLLAR)}`
 		}
 	]
 };
@@ -192,7 +220,8 @@ export const CONTINENTAL_CITES = [
 	QUINCY,
 	MASSACHUSETTS,
 	BELOW_MARKET,
-	SETTLED
+	SETTLED,
+	...STATE_BILLS
 ];
 
 export const CONTINENTAL: Currency[] = [
@@ -216,6 +245,7 @@ export const CONTINENTAL: Currency[] = [
 		validTo: 1781,
 		kind: 'national',
 		metal: 'XAG',
+		economy: US_CON,
 		wiki: 'Early American currency'
 	},
 	{

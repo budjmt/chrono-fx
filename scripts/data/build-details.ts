@@ -89,6 +89,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	// The article covers all early American money; its own section (R-093).
 	'X-USC': 'Continental currency',
 	'X-USN': 'Continental currency',
+	'X-UAN': 'First karbovanets (1917–1920)', // R-096
 	// Not its list of coins.
 	'X-GBS': 'Medieval development',
 	'X-AUC': 'British colony of New South Wales (Australia)', // R-129

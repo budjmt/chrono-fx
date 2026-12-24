@@ -4456,7 +4456,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'pogrebetsky-1924': {
 		id: 'pogrebetsky-1924',
-		name: 'Pogrebetsky, Money and notes of the Russian Far East, 1914–1924 (Harbin, 1924): the yen in Siberian roubles',
+		name: 'Pogrebetsky, Money and notes of the Russian Far East, 1914–1924 (Harbin, 1924): the yen in Siberian and Primorye roubles',
 		url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
 		license: 'Public domain (published 1924)',
 		ref: {
@@ -4465,10 +4465,206 @@ export const SOURCES: Record<string, Source> = {
 			date: '1924',
 			title:
 				'Denezhnoe obrashchenie i denezhnye znaki Dal’nego Vostoka za period voiny i revoliutsii (1914–1924)',
-			detail: 'the yen in Siberian notes, pp. 30 and 124',
+			detail: 'the yen in Siberian notes, pp. 30 and 124; in Primorye’s, pp. 125 and 128',
 			publisher: 'Harbin',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24'
+		}
+	},
+	'slave-trade-evidence-1790': {
+		id: 'slave-trade-evidence-1790',
+		name: 'Evidence on the slave trade to the House of Commons, abridged (1789–1790): the West Indies’ exchange',
+		url: 'https://archive.org/details/abridgementofmin02grea',
+		license: 'Public domain (1789–1790)',
+		ref: {
+			type: 'book',
+			author: 'House of Commons',
+			date: '1789–1790',
+			title: 'Abridgment of the Minutes of the Evidence … to consider of the Slave-Trade',
+			detail: 'Number I, p. 26; Number II, pp. 102 and 201; Number III, p. 79',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/abridgementofmin02grea'
+		}
+	},
+	'luffman-1789': {
+		id: 'luffman-1789',
+		name: 'Luffman, A Brief Account of the Island of Antigua (1789): a rent in both moneys',
+		url: 'https://archive.org/details/bim_eighteenth-century_a-brief-account-of-the-i_luffman-j-john_1789',
+		license: 'Public domain (1789)',
+		ref: {
+			type: 'book',
+			author: 'Luffman, J.',
+			date: '1789',
+			title: 'A Brief Account of the Island of Antigua',
+			detail: 'p. 9',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/bim_eighteenth-century_a-brief-account-of-the-i_luffman-j-john_1789'
+		}
+	},
+	'oliver-1894': {
+		id: 'oliver-1894',
+		name: 'Oliver, The History of the Island of Antigua (1894): sums in both moneys, 1790–1791',
+		url: 'https://archive.org/details/historyofislando01oliv',
+		license: 'Public domain (1894)',
+		ref: {
+			type: 'book',
+			author: 'Oliver, V. L.',
+			date: '1894',
+			title: 'The History of the Island of Antigua, vol. 1',
+			detail: 'p. cxxxix',
+			publisher: 'Mitchell and Hughes',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historyofislando01oliv'
+		}
+	},
+	'grenada-almanac-1787': {
+		id: 'grenada-almanac-1787',
+		name: 'An Almanac, Calculated for the Island of Grenada, for the Year 1787: exchanges in use',
+		url: 'https://archive.org/details/bim_eighteenth-century_an-almanac-calculated-f_1787',
+		license: 'Public domain (1787)',
+		ref: {
+			type: 'book',
+			date: '1787',
+			title: 'An Almanac, Calculated for the Island of Grenada, for the Year 1787',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/bim_eighteenth-century_an-almanac-calculated-f_1787'
+		}
+	},
+	'atwood-1791': {
+		id: 'atwood-1791',
+		name: 'Atwood, The History of the Island of Dominica (1791): the exchange',
+		url: 'https://archive.org/details/historyofislando06037atwo',
+		license: 'Public domain (1791)',
+		ref: {
+			type: 'book',
+			author: 'Atwood, T.',
+			date: '1791',
+			title: 'The History of the Island of Dominica',
+			detail: 'p. 184',
+			publisher: 'J. Johnson',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historyofislando06037atwo'
+		}
+	},
+	'hsus-1975': {
+		id: 'hsus-1975',
+		name: 'Historical Statistics of the United States (1975): wholesale prices in the Revolution',
+		url: 'https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'book',
+			author: 'US Bureau of the Census',
+			date: '1975',
+			title:
+				'Historical Statistics of the United States, Colonial Times to 1970, Bicentennial Edition',
+			detail: 'series Z 557, p. 1196; p. 1166',
+			url: 'https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html'
+		}
+	},
+	'hai-nyzhnyk-1998': {
+		id: 'hai-nyzhnyk-1998',
+		name: 'Hai-Nyzhnyk, on the finances of the Ukrainian State, 1917–1919 (1998): the karbovanets in marks',
+		url: 'https://nasu-periodicals.org.ua/index.php/uhj/article/download/22048/20819/40775',
+		license: '© the author; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Hai-Nyzhnyk, P. P.',
+			date: '1998',
+			title: 'Teoretychni zasady finansovoi systemy Ukrainskoi derzhavy u 1917–1919 rr.',
+			container: 'Ukrainskyi istorychnyi zhurnal, no. 4',
+			detail: 'p. 10',
+			url: 'https://nasu-periodicals.org.ua/index.php/uhj/article/download/22048/20819/40775'
+		}
+	},
+	'hai-nyzhnyk-2013': {
+		id: 'hai-nyzhnyk-2013',
+		name: 'Hai-Nyzhnyk, on the finances of the Directory, 1918–1921 (2013): the karbovanets in gold',
+		url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		license: '© the author; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Hai-Nyzhnyk, P. P.',
+			date: '2013',
+			title:
+				'Finansova polityka uriadu Dyrektorii Ukrainskoi Narodnoi Respubliky (hruden 1918 – 1921 rr.)',
+			container: 'Hileia 77',
+			detail: 'pp. 48–57',
+			url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php'
+		}
+	},
+	'frus-1918-russia': {
+		id: 'frus-1918-russia',
+		name: 'US State Department papers, Russia, 1918: the North Russian rouble',
+		url: 'https://history.state.gov/historicaldocuments/frus1918Russiav03',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'book',
+			author: 'US Department of State',
+			date: '1932',
+			title:
+				'Papers Relating to the Foreign Relations of the United States, 1918, Russia, vol. III',
+			detail: 'documents 111, 112 and 122',
+			url: 'https://history.state.gov/historicaldocuments/frus1918Russiav03'
+		}
+	},
+	'frus-1920-russia': {
+		id: 'frus-1920-russia',
+		name: 'US State Department papers, 1920: the pound in South Russia',
+		url: 'https://history.state.gov/historicaldocuments/frus1920v03',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'book',
+			author: 'US Department of State',
+			date: '1936',
+			title: 'Papers Relating to the Foreign Relations of the United States, 1920, vol. III',
+			detail: 'documents 691, 698 and 710',
+			url: 'https://history.state.gov/historicaldocuments/frus1920v03'
+		}
+	},
+	'bechhofer-1921': {
+		id: 'bechhofer-1921',
+		name: 'Bechhofer, In Denikin’s Russia and the Caucasus (1921): the Don rouble',
+		url: 'https://archive.org/details/in-denikins-russia-and-the-caucasus-1919',
+		license:
+			'Public domain in the United States (published 1921); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bechhofer, C. E.',
+			date: '1921',
+			title: 'In Denikin’s Russia and the Caucasus, 1919–1920',
+			detail: 'pp. 23, 26 and 163',
+			publisher: 'Collins',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/in-denikins-russia-and-the-caucasus-1919'
+		}
+	},
+	'hansard-1919': {
+		id: 'hansard-1919',
+		name: 'Hansard (1919): the rouble in the Caucasus',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1919/aug/18/caucasus-rate-of-exchange',
+		license: 'Open Parliament Licence v3.0',
+		ref: {
+			type: 'webpage',
+			author: 'UK Parliament',
+			date: '1919',
+			title: 'Caucasus (Rate of Exchange)',
+			container: 'Hansard, HC Deb 18 August 1919 vol 119 cc1898–9',
+			url: 'https://api.parliament.uk/historic-hansard/commons/1919/aug/18/caucasus-rate-of-exchange'
+		}
+	},
+	'statesmans-1921': {
+		id: 'statesmans-1921',
+		name: 'The Statesman’s Year-Book 1921: the Georgian rouble',
+		url: 'https://commons.wikimedia.org/wiki/File:Statesman%27s_Year-Book_1921.djvu',
+		license: 'Public domain (published 1921)',
+		ref: {
+			type: 'book',
+			date: '1921',
+			title: 'The Statesman’s Year-Book 1921',
+			detail: 'p. 916',
+			publisher: 'Macmillan',
+			container: 'Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Statesman%27s_Year-Book_1921.djvu'
 		}
 	},
 	'felt-1839': {

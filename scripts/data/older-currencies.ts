@@ -9,6 +9,7 @@
  * same name but no stated rate joins the two (Estonia's, Latvia's and Lithuania's, Poland's złoty,
  * China's yuan), there is no link.
  */
+import { bechhofer, NORTH_FORTY } from './sources/civil-war-roubles.js';
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -3519,6 +3520,93 @@ export const OLDER: OlderCurrency[] = [
 			'на сибирские денежные знаки'
 		])
 	},
+	// R-096: the money of Ukraine and of the other anti-Bolshevik governments (sources/civil-war-roubles.ts).
+	// Each starts and ends with what its sources show; none has prices.
+	{
+		id: 'X-UAN',
+		name: 'Ukrainian karbovanets (1918–1920)',
+		aliases: [
+			'Ukrainian People’s Republic',
+			'Hetmanate',
+			'Ukrainian State',
+			'hryvnia (1918–1920)',
+			'карбованець'
+		],
+		issuers: ['UA'],
+		region: 'europe',
+		years: [1918, 1920],
+		economy: 'UA-UNR',
+		cite: wiki(
+			'Karbovanets',
+			'On 5 January 1918, the first Ukrainian banknote with a value of 100 karbovantsiv was issued.'
+		),
+		units: {
+			units: [u(2, 'hryvnia', 'hryvnias'), u(200, 'shah', 'shahs')],
+			quote: 'was divided into two hryvnias'
+		}
+	},
+	{
+		id: 'X-RUN',
+		name: 'North Russian rouble',
+		aliases: ['Archangel rouble', 'Arkhangelsk', 'Northern Region', 'Murmansk', 'White movement'],
+		issuers: ['RU'],
+		region: 'europe',
+		years: [1918, 1919],
+		economy: 'RU-NO',
+		cite: NORTH_FORTY
+	},
+	{
+		id: 'X-RUV',
+		name: 'South Russian rouble',
+		aliases: [
+			'Don rouble',
+			'Denikin',
+			'Wrangel',
+			'Armed Forces of South Russia',
+			'Crimea',
+			'White movement'
+		],
+		issuers: ['RU', 'UA'],
+		region: 'europe',
+		years: [1919, 1920],
+		economy: 'RU-SO',
+		cite: bechhofer('23', '‘Don roubles’ issued in General Denikin’s territory in South Russia'),
+		units: {
+			units: [u(100, 'kopek')],
+			quote: 'The kopeck, the 1/100th part of a rouble',
+			cite: bechhofer('24', 'The kopeck, the 1/100th part of a rouble')
+		}
+	},
+	{
+		id: 'X-RUP',
+		name: 'Primorye rouble',
+		aliases: ['buferka', 'буферка', 'Vladivostok', 'Maritime Province', 'Russian Far East'],
+		issuers: ['RU'],
+		region: 'asia',
+		years: [1920, 1920],
+		economy: 'RU-PR',
+		cite: doc('pogrebetsky-1924', [
+			'5-го июня 1920 года Временным Правительством Дальнего Востока был принят закон',
+			'менивались за 200 рублей—1 рубль новыми знаками'
+		])
+	},
+	{
+		id: 'X-GEA',
+		name: 'Georgian rouble (1919–1923)',
+		aliases: ['maneti', 'მანეთი', 'Georgian bony', 'Democratic Republic of Georgia', 'Tiflis'],
+		issuers: ['GE'],
+		region: 'asia',
+		years: [1919, 1923],
+		economy: 'GE-DR',
+		cite: wiki(
+			'Georgian maneti',
+			'was the currency of the Democratic Republic of Georgia and the Georgian Soviet Socialist Republic between 1919 and 1923.'
+		),
+		units: {
+			units: [u(100, 'kopek')],
+			quote: 'was subdivided into 100 kopecks'
+		}
+	},
 	{
 		// R-095: the Japanese military yen, Hong Kong's only legal tender in the occupation; valued by
 		// Hong Kong's law of 1948 for settling debts (sources/hongkong-occupation.ts). No prices. From
@@ -4267,7 +4355,7 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['ID', 'TL'],
 		region: 'asia',
 		years: [1942, 1946],
-		economy: 'ID',
+		economy: 'ID-OCC',
 		cite: wiki(
 			'Japanese government–issued currency in the Dutch East Indies',
 			'was the currency issued by the Japanese occupiers in the Dutch East Indies between 1942 and 1945'

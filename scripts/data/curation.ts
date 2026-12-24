@@ -996,6 +996,11 @@ const DENIZET_1860 = book('denizet-1899', 169, [
 	'le taux du change monte à 15 et 18 % à la Martinique, 15 à 16 % à la Guadeloupe',
 	'en 1860, le change est revenu à 2 % aux Antilles'
 ]);
+/** After the banks' treaties of 1860 with the Comptoir d'escompte (R-104). */
+const DENIZET_1861 = book('denizet-1899', 170, [
+	'30 juin 1861, les Banques de la Martinique et la Guadeloupe ont déjà émis',
+	'de mandats, avec moins de 1'
+]);
 /** What the rate was for: later reports give it at sight only. */
 const islandBasis = (id: string, year: number) =>
 	year > (id === 'X-REF' ? 1919 : 1929) ? 'at sight' : 'at 90 days';
@@ -1003,6 +1008,11 @@ const ISLAND_TIER: Partial<Record<Tier, string>> = {
 	C: ' Part of the year rests on the middle of rates the report doesn’t date, or on those of the years beside it.',
 	D: ' The report gives widely different rates without their dates; their middle.'
 };
+const REVUE_MARITIME_1876 = read(
+	'Revue maritime et coloniale, vol. 50 (Paris, 1876), p. 480, Réunion’s report for 1874–75',
+	'https://archive.org/details/revuemaritimeet01goog/page/n490',
+	'Au départ du courrier du mois de juillet, la prime des traites sur France, à 90 jours de vue, était de 8 1/2 p. 100, contre 7 1/2 p. 100 en août 1874.'
+);
 const REUNION_PREMIUM: {
 	years: [number, number];
 	percent: number;
@@ -1030,6 +1040,28 @@ const REUNION_PREMIUM: {
 		tier: 'D',
 		how: 'After the shortage of 1854 the premium fell back to 3%, on silver coin.',
 		cite: book('fuma-1998', 174, 'l’agio de change retombera à 3% sur les monnaies d’argent')
+	},
+	// R-104: the colony's official report for 1874–75, read on the page image.
+	{
+		years: [1874, 1874],
+		percent: 7.5,
+		tier: 'C',
+		how: 'The premium on the bank’s bills on France at 90 days’ sight was 7½% in August 1874; one date, not the year’s average.',
+		cite: REVUE_MARITIME_1876
+	},
+	{
+		years: [1875, 1875],
+		percent: 8.5,
+		tier: 'C',
+		how: 'The premium on the bank’s bills on France at 90 days’ sight was 8½% in July 1875; one date, not the year’s average.',
+		cite: REVUE_MARITIME_1876
+	},
+	{
+		years: [1879, 1879],
+		percent: 10,
+		tier: 'D',
+		how: 'The premium was near 25% until the rupee was demonetised in the spring of 1879, then 2 or 3%: four months at 25% and eight at 2½%, 10% (derived). The month of the turn is taken from the decrees of April and May 1879.',
+		cite: book('denizet-1899', 176, 'A partir de 1879 le change avait baissé à 2 ou 3 %,')
 	},
 	{
 		years: [1878, 1878],
@@ -1099,6 +1131,20 @@ const GUADELOUPE_PREMIUM: {
 		tier: 'C',
 		how: 'After the crisis of 1857–58 the exchange on Paris was back at 2% in 1860.',
 		cite: DENIZET_1860
+	},
+	{
+		years: [1861, 1861],
+		percent: 1,
+		tier: 'C',
+		how: 'By 30 June 1861 the bank had drawn more than 8 million francs on the Comptoir d’escompte at a premium of less than 1%; 1 is the ceiling.',
+		cite: DENIZET_1861
+	},
+	{
+		years: [1862, 1882],
+		percent: 1,
+		tier: 'E',
+		how: 'No quotation is known for 1862–1882: 1% is carried between the 1% of 1861 and that of 1883.',
+		cite: DENIZET_1861
 	},
 	{
 		years: [1883, 1883],
@@ -1813,7 +1859,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1918, 1918],
 		tier: 'C',
-		note: 'At par with the Russian ruble, as the first notes of 1918 were. A par, not a market rate; the Armenian, Azerbaijani and Georgian rubles replaced it at par from 1919.',
+		note: 'At par with the Russian ruble, as the first notes of 1918 were. A par, not a market rate; the Armenian, Azerbaijani and Georgian rubles replaced it at par from 1919, whose rate is the bazaar’s.',
 		cite: wiki('Transcaucasian ruble', 'This ruble was equivalent to the Russian ruble.')
 	},
 	{
@@ -4310,6 +4356,20 @@ export const FX_PEGS: Peg[] = [
 		cite: book('kemmerer-1916-pr', year < 1892 ? 235 : 236, 'Year, average')
 	})),
 	{
+		// R-104: the double eagle's current value, read on the page images; its silver is used on both sides.
+		id: 'X-PRP',
+		to: 'XAU',
+		ratio: 1.05 * 20.671834,
+		years: [1878, 1878],
+		tier: 'C',
+		note: 'The current value of US gold in Puerto Rico in 1878: 21 pesos for the coin of 20 dollars, 10.50 for that of 10 and 5.25 for that of 5, so 1.05 pesos to the gold dollar (the table’s “intrinsic value” is 20), at $20.671834 to the ounce of fine gold (derived).',
+		cite: read(
+			'Úbeda y Delgado, M. (1878). Isla de Puerto Rico: estudio histórico, geográfico y estadístico de la misma. San Juan, pp. 90–91',
+			'https://archive.org/details/la-isla-de-puerto-rico-estudio-historico-y-geografico_202602',
+			['Las monedas más corrientes son', 'La onza california', 'La media onza california']
+		)
+	},
+	{
 		id: 'X-PRP',
 		to: 'ESP',
 		ratio: 0.2,
@@ -6139,6 +6199,16 @@ export const FX_PEGS: Peg[] = [
 				book('basiege-1860', 5, "s'était accrue et avait atteint le taux de 7 p. 100")
 			],
 			[
+				1856,
+				1856,
+				7,
+				'French coin stood at a premium of 7% at the beginning of 1856; one date, not the year’s average.',
+				book('basiege-1860', 5, [
+					"cote l'argent français à 7 p. 100",
+					"Ceci se passait au commencement de l'année 1856."
+				])
+			],
+			[
 				1858,
 				1858,
 				16.5,
@@ -6154,6 +6224,20 @@ export const FX_PEGS: Peg[] = [
 			],
 			[1860, 1860, 2, 'The exchange on Paris was back at 2% in 1860.', DENIZET_1860],
 			[
+				1861,
+				1861,
+				1,
+				'By 30 June 1861 the bank had drawn more than 6 million francs on the Comptoir d’escompte at a premium of less than 1%; 1 is the ceiling.',
+				DENIZET_1861
+			],
+			[
+				1862,
+				1881,
+				1,
+				'The premium on the bank’s bills on Paris is given as not above 1% for the years to 1882–83; 1 is the ceiling, not an average.',
+				book('denizet-1899', 173, 'la prime ne dépassant pas 1 %')
+			],
+			[
 				1882,
 				1882,
 				1,
@@ -6166,7 +6250,7 @@ export const FX_PEGS: Peg[] = [
 		to: 'X-FRR',
 		ratio: 1 + percent / 100,
 		years: [from, to] as [number, number],
-		tier: (from === 1858 ? 'D' : 'C') as Tier,
+		tier: (from === 1858 || from === 1862 ? 'D' : 'C') as Tier,
 		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Martinique francs (derived).` : ' Taken at par.'}`,
 		cite
 	})),

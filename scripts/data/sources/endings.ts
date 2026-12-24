@@ -4,7 +4,7 @@
  * grade counts one as "what it became" (scripts/data/doc-score.ts).
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
-import { book, doc, wiki, type Citation } from '../cite.js';
+import { book, doc, read, wiki, type Citation } from '../cite.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -80,6 +80,38 @@ export const ENDINGS: Ending[] = [
 			doc('nara-amendments-11-27', [
 				'Ratified July 9, 1868.',
 				'But neither the United States nor any State shall assume or pay any debt or obligation incurred in aid of insurrection or rebellion against the United States'
+			])
+		]
+	},
+	{
+		// R-096.
+		id: 'X-UAN',
+		text: 'Nothing was exchanged for it: the Soviet government decreed that Ukrainian money was no longer lawful. In the west of the country the notes passed until 1921.',
+		cites: [
+			read(
+				'Дмитрієнко М. Ф., Лисенко О. Є. Національна валюта України (1918–1919 рр.). Український історичний журнал, 1994, № 6, p. 40',
+				'https://nasu-periodicals.org.ua/index.php/uhj/article/download/21419/20317/39766',
+				'Радянський уряд спеціальним декретом оголосив українські гроші незаконним засобом платежів'
+			)
+		]
+	},
+	{
+		id: 'X-RUV',
+		text: 'The government that issued it ended with the evacuation of Crimea in November 1920. No exchange of its notes for other money was found.',
+		cites: [
+			wiki(
+				'South Russia (1919–1920)',
+				'The Whites were defeated at the Siege of Perekop in November 1920'
+			)
+		]
+	},
+	{
+		id: 'X-RUP',
+		text: 'The Primorye government lived on these notes from 5 June to 19 October 1920, then paid in small silver coin. No exchange for other money was found.',
+		cites: [
+			doc('pogrebetsky-1924', [
+				'в течение периода с 5-го июня по 19 октября 1920 года',
+				'ствовало на кредитные билеты своего выпуска'
 			])
 		]
 	}

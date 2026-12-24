@@ -36,6 +36,7 @@ import {
 	simons1868,
 	read
 } from './cite.js';
+import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
@@ -3555,6 +3556,35 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Transcaucasian ruble', '2026-12-20'),
 		informational: true,
 		note: 'The Transcaucasian Commissariat’s notes of 1918 were “equivalent to the Russian ruble”.'
+	}),
+	// R-096: the roubles of 1918–1923.
+	link('X-RUE', 'X-UAN', '1918', 1, 'C', {
+		...WIKI('Karbovanets', '2026-12-24'),
+		informational: true,
+		note: 'The law of 19 December 1917 gave the karbovanets the Russian rouble’s gold, “17.424 parts of pure gold”; the first notes came out on 5 January 1918. One for one by that gold (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-RUE', 'X-RUN', '1918', 1.2, 'B', {
+		...OFFICIAL('X-RUE → X-RUN', NORTH_OLD),
+		informational: true,
+		note: 'The British plan behind the notes held 40 new roubles, the fixed equivalent of a pound, to be worth 48 old ones, as reported on 30 December 1918. The provisional government at Archangel wanted 45, the State Bank’s own rate. Each converts by its own value, not through this link.'
+	}),
+	link('X-RUS', 'X-RUP', '1920-06-05', 200, 'B', {
+		...OFFICIAL(
+			'X-RUS → X-RUP',
+			doc('pogrebetsky-1924', 'менивались за 200 рублей—1 рубль новыми знаками')
+		),
+		informational: true,
+		note: 'The law of 5 June 1920 exchanged Siberian notes at 200 to the new rouble. Each converts by its own value, not through this link.'
+	}),
+	link('X-XTR', 'X-GEA', '1919', 1, 'C', {
+		...WIKI('Georgian maneti', '2026-12-24'),
+		informational: true,
+		note: 'It “replaced the first Transcaucasian rouble at par”. Each converts by its own value, not through this link.'
+	}),
+	link('X-GEA', 'X-XTR', '1923-01-10', 1, 'C', {
+		...WIKI('Georgian maneti', '2026-12-24'),
+		informational: true,
+		note: 'It “was replaced by the second Transcaucasian rouble”, decreed on 10 January 1923 and based on the Georgian rouble, then worth 100 Azerbaijani and 150 Armenian ones (Javakhishvili). One for one is read from that.'
 	}),
 	link('X-XCA', 'X-CRR', '1842', 1 / 8, 'C', {
 		...WIKI('Costa Rican real', '2026-12-20'),

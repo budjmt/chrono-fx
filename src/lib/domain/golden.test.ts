@@ -806,6 +806,10 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-PRP', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Puerto Rico’s peso at 1.05 to the US gold dollar in 1878 (R-104)', () => {
+		near(amount(run(1, 'XAU', 1878, 'X-PRP', 1878, 'cti')), 1.05 * 20.671834, 1e-4);
+	});
+
 	it('the Azorean real at 1.25 to the Portuguese real, 1,250 to the escudo (R-104)', () => {
 		near(amount(run(300, 'X-PTI', 1850, 'X-PTR', 1850, 'cti')), 240, 1e-4);
 		near(amount(run(1250, 'X-PTI', 1925, 'PTE', 1925, 'cti')), 1, 1e-4);
@@ -859,6 +863,27 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-MQF', 1943), 1.005, 1e-5);
 		near(perFranc('X-GPF', 1932), 1.0075, 1e-5);
 		near(perFranc('X-REF', 1935), 1.01, 1e-5);
+		// After the banks' treaties of 1860, and Réunion's quotations of 1874–75 and 1879.
+		for (const [id, y, value, tier] of [
+			['X-MQF', 1856, 1.07, 'C'],
+			['X-MQF', 1861, 1.01, 'C'],
+			['X-MQF', 1870, 1.01, 'D'],
+			['X-GPF', 1861, 1.01, 'C'],
+			['X-GPF', 1870, 1.01, 'E'],
+			['X-REF', 1874, 1.075, 'C'],
+			['X-REF', 1875, 1.085, 'C'],
+			['X-REF', 1879, 1.1, 'D']
+		] as const) {
+			near(perFranc(id, y), value, 1e-4);
+			expect(run(1, id, y, 'X-FRR', y, 'cti'), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// Left out: only midpoints of our own (Martinique) or nothing (Réunion).
+		for (const [id, y] of [
+			['X-MQF', 1854],
+			['X-MQF', 1857],
+			['X-REF', 1876]
+		] as const)
+			expect(run(1, id, y, 'X-FRR', y, 'cti').ok, `${id} ${y}`).toBe(false);
 		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });
@@ -3960,6 +3985,73 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(per('X-MSC', 1850), 2.25, 1e-5);
 		near(per('X-DMC', 1841), 2.5, 1e-5);
 		near(per('X-VGC', 1845), 2, 1e-5);
+	});
+
+	it('quotes the islands’ exchange from 1776 to 1793 (R-076)', () => {
+		const per = (id: string, y: number) => 1 / amount(run(1, id, y, 'GBP', y, 'cti'));
+		const cases: [string, number, number, string][] = [
+			['X-JMC', 1776, 1.4, 'D'],
+			['X-JMC', 1787, 1.4, 'D'],
+			['X-JMC', 1788, 1.4, 'C'],
+			['X-JMC', 1793, 1.4, 'C'],
+			['X-BBC', 1780, 1.4, 'D'],
+			['X-AGC', 1786, 1.7, 'D'],
+			['X-AGC', 1789, 1.75, 'C'],
+			['X-AGC', 1790, 15068 / 8610, 'C'],
+			['X-AGC', 1791, 1.75, 'C'],
+			['X-KNN', 1790, 1.7375, 'D'],
+			['X-KNC', 1790, 1.7375, 'D'],
+			['X-GDC', 1787, 1.725, 'D'],
+			['X-DMC', 1791, 1.8, 'C']
+		];
+		for (const [id, y, value, tier] of cases) {
+			near(per(id, y), value, 1e-5);
+			expect(run(1, id, y, 'GBP', y, 'cti'), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// The doubloon's par is back from 1794.
+		near(per('X-JMC', 1794), 105 / 64, 1e-5);
+	});
+
+	it('converts Continental money by its own prices, 1775–1780 (R-093)', () => {
+		near(amount(run(1, 'X-USC', 1775, 'X-USC', 1780)), 10544.1 / 78, 1e-6);
+		expect(run(1, 'X-USC', 1776, 'X-USC', 1779)).toMatchObject({ tier: 'C' });
+		// Not joined to the United States' later prices; 1781 is left out.
+		const pts = history.cpi['US-CON']!;
+		expect([pts.start, pts.values.length]).toEqual([1775, 6]);
+	});
+
+	it('values the money of Ukraine and the anti-Bolshevik governments, 1918–1920 (R-096)', () => {
+		const rate = (id: string, to: string, y: number) => amount(run(1, to, y, id, y, 'cti'));
+		const cases: [string, string, number, number, string][] = [
+			['X-UAN', 'X-DEP', 1918, 0.75, 'D'],
+			['X-RUN', 'GBP', 1918, 40, 'B'],
+			['X-RUN', 'GBP', 1919, 40, 'B'],
+			['X-RUV', 'GBP', 1919, 700, 'E'],
+			['X-RUV', 'GBP', 1920, 26_400, 'E'],
+			['X-RUP', 'JPY', 1920, 78.26, 'D'],
+			['X-XTR', 'GBP', 1919, 400, 'D'],
+			['X-GEA', 'GBP', 1920, 1150, 'D']
+		];
+		for (const [id, to, y, value, tier] of cases) {
+			near(rate(id, to, y), value, 1e-4);
+			expect(run(1, id, y, to, y, 'cti'), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// 65 to the gold rouble of 0.774234 g.
+		near(rate('X-UAN', 'XAU', 1919), (65 * 31.1034768) / 0.774234, 1e-4);
+		// The nominal official rate of 1920 is left out.
+		expect(run(1, 'X-UAN', 1920, 'GBP', 1920, 'cti').ok).toBe(false);
+		expect(history.fx['X-RUV']!.anchors!.find((a) => a.year === 1920)).toMatchObject({
+			low: 5000,
+			high: 100_000
+		});
+	});
+
+	it('occupied Java’s prices and its guilder of 1942 (R-095)', () => {
+		const pts = history.cpi['ID-OCC']!;
+		expect(pts.start).toBe(1942);
+		[123.4, 179.1, 768.9, 2189.6].forEach((v, i) => near(pts.values[i]!, v, 1e-3));
+		near(amount(run(1, 'USD', 1942, 'X-IDJ', 1942, 'cti')), 1.87042, 1e-5);
+		expect(run(1, 'X-IDJ', 1942, 'X-IDJ', 1945)).toMatchObject({ tier: 'D' });
 	});
 
 	it('takes the paper pound’s discount off the islands’ coin pars, 1799–1815 (R-076)', () => {

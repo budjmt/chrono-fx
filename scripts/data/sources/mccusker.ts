@@ -877,14 +877,101 @@ export const WEST_INDIES_PAR_CITES: Citation[] = [
  */
 interface Quoted {
 	year: number;
+	/** The last year, where one statement is carried over several. */
+	to?: number;
 	per100: number;
+	/** The range a source gives, where `per100` is its middle. */
+	range?: [low: number, high: number];
 	tier: Tier;
 	source: string;
 	how: string;
 	cite: Citation;
+	/** Further passages that say the same. */
+	also?: Citation[];
 }
+/** The abridged evidence to the House of Commons on the slave trade (R-076), read on its page images. */
+const EVIDENCE = (number: string, date: number, page: number, leaf: string, quote: string) =>
+	read(
+		`Abridgment of the Minutes of the Evidence, taken before a Committee of the Whole House, to whom it was referred to consider of the Slave-Trade, Number ${number} (London, ${date}), p. ${page}`,
+		`https://archive.org/details/${leaf}`,
+		quote
+	);
+const KNOX = EVIDENCE(
+	'I',
+	1789,
+	26,
+	'abridgmentofminu01grea/page/n32',
+	'Believes Antigua currency 175, at Jamaica and Barbadoes always 140.'
+);
+const TOBIN = EVIDENCE(
+	'II',
+	1790,
+	102,
+	'abridgementofmin02grea/page/n106',
+	'Currency varies from 160 to 187½ per cent.'
+);
+const JAMAICA_140: Citation[] = [
+	EVIDENCE(
+		'III',
+		1790,
+		79,
+		'abridgementofmin34grea/page/n85',
+		'140l. Jamaica currency respectively equal to 100l. sterling.'
+	),
+	read(
+		'Beckford, W. (1790). A Descriptive Account of the Island of Jamaica. London, vol. 1, note before the title',
+		'https://archive.org/details/bim_eighteenth-century_a-descriptive-account-of_beckford-william_1790_1',
+		'that sum is supposed to be of the currency of Jamaica, of which £.140 make £.100 sterling.'
+	)
+];
+const OLIVER =
+	'Oliver, V. L. (1894). The History of the Island of Antigua. London: Mitchell and Hughes, vol. 1, p. cxxxix';
+const OLIVER_URL = 'https://archive.org/details/historyofislando01oliv/page/n165';
+const NEVIS_1790 = {
+	year: 1790,
+	per100: 173.75,
+	range: [160, 187.5] as [number, number],
+	tier: 'D' as Tier,
+	source: 'slave-trade-evidence-1790',
+	how: 'the middle (derived) of the range given to the House of Commons by a planter of Nevis who was often in St Christopher, from 160 to 187½',
+	cite: TOBIN
+};
 const QUOTED: Record<string, Quoted[]> = {
 	'X-JMC': [
+		{
+			year: 1776,
+			to: 1787,
+			per100: 140,
+			tier: 'D',
+			source: 'slave-trade-evidence-1790',
+			how: 'a standing rate, carried over the years between McCusker’s last quotation and 1788. A ship’s captain in the African trade from 1782 told the House of Commons in 1789 that it was “always 140”, and a merchant who was in Jamaica from about December 1778 to February or March 1779 gave the same. No dated quotation is known for the war years',
+			cite: KNOX,
+			also: JAMAICA_140
+		},
+		{
+			year: 1788,
+			to: 1793,
+			per100: 140,
+			tier: 'C',
+			source: 'slave-trade-evidence-1790',
+			how: 'as several who knew the island stated it in 1789 and 1790, as a joint committee of its Council and Assembly reckoned (£2,700,000 currency as £1,928,500 sterling) and as Edwards still did in his History of 1793. The doubloon’s par, 1.64, was higher',
+			cite: KNOX,
+			also: [
+				...JAMAICA_140,
+				EVIDENCE(
+					'II',
+					1790,
+					201,
+					'abridgementofmin02grea/page/n205',
+					'is worth 2,700,000l. currency, equal to 1,928,500l. sterling.'
+				),
+				read(
+					'Edwards, B. (1793). The History, Civil and Commercial, of the British Colonies in the West Indies. London: Stockdale, vol. 2, p. 242',
+					'https://archive.org/details/bim_eighteenth-century_the-history-civil-and-c_edwards-bryan_1793_2/page/n249',
+					'fourteen pounds currency, or ten pounds sterling per acre.'
+				)
+			]
+		},
 		{
 			year: 1810,
 			per100: 154,
@@ -917,6 +1004,90 @@ const QUOTED: Record<string, Quoted[]> = {
 				'martin-1839',
 				20,
 				'Course of Exchange paid on Merchants drafts on London, at 90 days, during the year 1836'
+			)
+		}
+	],
+	'X-BBC': [
+		{
+			year: 1776,
+			to: 1790,
+			per100: 140,
+			tier: 'D',
+			source: 'slave-trade-evidence-1790',
+			how: 'a standing rate, carried over the years between McCusker’s last quotation and the par of 1791. A ship’s captain in the African trade from 1782 told the House of Commons in 1789 that it was “always 140”. No dated quotation is known',
+			cite: KNOX
+		}
+	],
+	'X-AGC': [
+		{
+			year: 1786,
+			per100: 170,
+			tier: 'D',
+			source: 'luffman-1789',
+			how: 'from a house’s rent, £85 currency a year “equal to about fifty pounds sterling”, in a letter of 31 May 1786 (85 / 50, derived)',
+			cite: read(
+				'Luffman, J. (1789). A Brief Account of the Island of Antigua. London, p. 9',
+				'https://archive.org/details/bim_eighteenth-century_a-brief-account-of-the-i_luffman-j-john_1789',
+				'eighty-five pounds per year, this currency, equal to about fifty pounds sterling'
+			)
+		},
+		{
+			year: 1789,
+			per100: 175,
+			tier: 'C',
+			source: 'slave-trade-evidence-1790',
+			how: 'as a ship’s captain in the African trade gave it to the House of Commons in 1789',
+			cite: KNOX
+		},
+		{
+			year: 1790,
+			per100: (15068 / 8610) * 100,
+			tier: 'C',
+			source: 'oliver-1894',
+			how: 'from what the legislature spent on Dow’s Hill that year, £15,068 currency or £8,610 sterling (derived)',
+			cite: read(
+				OLIVER,
+				OLIVER_URL,
+				'£8610 sterling or £15,068 currency was this year spent by the Legislature in fortifying Dow’s Hill'
+			)
+		},
+		{
+			year: 1791,
+			per100: (5824 / 3328) * 100,
+			tier: 'C',
+			source: 'oliver-1894',
+			how: 'from a valuation of the hill in January 1791, £5,824 currency or £3,328 sterling (derived)',
+			cite: read(OLIVER, OLIVER_URL, 'It has been valued at £5824 currency or £3328 sterling.')
+		}
+	],
+	'X-KNC': [NEVIS_1790],
+	'X-KNN': [NEVIS_1790],
+	'X-GDC': [
+		{
+			year: 1787,
+			per100: 172.5,
+			range: [165, 180],
+			tier: 'D',
+			source: 'grenada-almanac-1787',
+			how: 'the middle (derived) of the exchanges for which the island’s almanac prints its ready reckoner, 65 to 80 per cent above sterling: the range in use, not the rate of a day',
+			cite: read(
+				'An Almanac, Calculated for the Island of Grenada, for the Year 1787, table',
+				'https://archive.org/details/bim_eighteenth-century_an-almanac-calculated-f_1787',
+				'English Money reduced into Currency, at the different Exchanges of 65, 70, 75, 80 Per Cent.'
+			)
+		}
+	],
+	'X-DMC': [
+		{
+			year: 1791,
+			per100: 180,
+			tier: 'C',
+			source: 'atwood-1791',
+			how: 'the “present rate” in Atwood’s book of that year',
+			cite: read(
+				'Atwood, T. (1791). The History of the Island of Dominica. London: J. Johnson, p. 184',
+				'https://archive.org/details/historyofislando06037atwo',
+				'at eighty per cent. the present rate of exchange of money in that island'
 			)
 		}
 	],
@@ -955,16 +1126,19 @@ const QUOTED: Record<string, Quoted[]> = {
 	]
 };
 export const QUOTED_CITES = Object.entries(QUOTED).flatMap(([id, qs]) =>
-	qs.map((q) => ({ label: `WEST INDIES ${id} ${q.year}`, cite: q.cite }))
+	qs.flatMap((q) =>
+		[q.cite, ...(q.also ?? [])].map((cite) => ({ label: `WEST INDIES ${id} ${q.year}`, cite }))
+	)
 );
 const quotedAnchors = (id: string, colony: string): AncientAnchor[] =>
 	(QUOTED[id] ?? []).map((q) => ({
-		year: q.year,
-		span: 0,
+		year: (q.year + (q.to ?? q.year)) / 2,
+		span: ((q.to ?? q.year) - q.year) / 2,
 		value: q.per100 / 100,
+		...(q.range ? { low: q.range[0] / 100, high: q.range[1] / 100 } : {}),
 		tier: q.tier,
 		source: q.source,
-		note: `${colony}’s exchange on London in ${q.year}, £${+q.per100.toFixed(1)} currency to £100 sterling: ${q.how}. ${citeText(q.cite)}`
+		note: `${colony}’s exchange on London in ${q.year}${q.to ? `–${q.to}` : ''}, £${+q.per100.toFixed(q.range ? 2 : 1)} currency to £100 sterling: ${q.how}. ${[q.cite, ...(q.also ?? [])].map(citeText).join(' ')}`
 	}));
 
 /** The Halifax rating, 5s currency to the Spanish dollar: £111.11 to £100 sterling. */
@@ -1173,7 +1347,9 @@ const parsAndQuoted = (id: string, colony: string, paper: Map<number, number>): 
 			colony,
 			PARS[id] ?? [],
 			paper,
-			(QUOTED[id] ?? []).map((q) => q.year)
+			(QUOTED[id] ?? []).flatMap((q) =>
+				Array.from({ length: (q.to ?? q.year) - q.year + 1 }, (_, i) => q.year + i)
+			)
 		),
 		...quotedAnchors(id, colony)
 	].sort((a, b) => a.year - b.year);
@@ -1259,7 +1435,7 @@ export const WEST_INDIES: Currency[] = [
 	pound('X-GDC', 'Grenada pound', 'Grenada', ['Windward Islands'], 1763, 1840),
 	pound('X-BMC', 'Bermuda pound', 'Bermuda', ['Somers Isles', 'Bermuda money'], 1658, 1841),
 	pound('X-MSC', 'Montserrat pound', 'Montserrat', ['Leeward Islands'], 1799, 1863),
-	pound('X-DMC', 'Dominica pound', 'Dominica', ['Leeward Islands'], 1798, 1841),
+	pound('X-DMC', 'Dominica pound', 'Dominica', ['Leeward Islands'], 1791, 1841),
 	pound(
 		'X-VGC',
 		'Virgin Islands pound',

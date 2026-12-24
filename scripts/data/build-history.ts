@@ -170,6 +170,10 @@ import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js
 import { MM_OCC, MM_OCC_FX, MM_OCC_PRICES } from './sources/burma-occupation.js';
 import { HK_OCC_FX } from './sources/hongkong-occupation.js';
 import { SIBERIA_FX } from './sources/siberia.js';
+import { CIVIL_WAR_FX } from './sources/civil-war-roubles.js';
+import { ID_OCC, ID_OCC_FX, ID_OCC_PRICES } from './sources/java-occupation.js';
+import { US_CON_PRICES } from './sources/continental-prices.js';
+import { US_CON } from './sources/phillips.js';
 import { DANZIG_FX } from './sources/danzig.js';
 import {
 	CN_CC,
@@ -1444,6 +1448,13 @@ const OWN_NAMES: Record<string, string> = {
 	'CN-MC': 'Manchukuo',
 	'CN-CC': 'Japanese-occupied Central China',
 	'RU-SIB': 'Siberia under the Omsk government',
+	'UA-UNR': 'Ukrainian People’s Republic',
+	'RU-NO': 'North Russia, 1918–1919',
+	'RU-SO': 'South Russia, 1919–1920',
+	'RU-PR': 'Primorye, 1920',
+	'GE-DR': 'Georgia, 1919–1923',
+	'US-CON': 'Revolutionary Philadelphia',
+	'ID-OCC': 'Japanese-occupied Java',
 	'PL-DZ': 'Free City of Danzig'
 };
 
@@ -2294,6 +2305,8 @@ async function main() {
 		...MM_OCC_FX,
 		...HK_OCC_FX,
 		...SIBERIA_FX,
+		...CIVIL_WAR_FX,
+		...ID_OCC_FX,
 		...DANZIG_FX
 	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
@@ -3044,6 +3057,26 @@ async function main() {
 			MM_OCC_PRICES.map(({ year, value, tier, note }) => [
 				year,
 				{ value, source: 'boj-1947', tier, note }
+			])
+		)
+	);
+	// Occupied Java, 1942–1945: Batavia's prices in occupation guilders (R-095).
+	cpiPoints.set(
+		ID_OCC,
+		new Map(
+			ID_OCC_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'boj-1947', tier, note }
+			])
+		)
+	);
+	// The Continental's own prices, 1775–1780: Philadelphia's, at wholesale (R-093).
+	cpiPoints.set(
+		US_CON,
+		new Map(
+			US_CON_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'hsus-1975', tier, note }
 			])
 		)
 	);

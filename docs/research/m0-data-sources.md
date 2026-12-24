@@ -3269,3 +3269,18 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
     1945, times 105/79.8 (derived; D).
   - **Yugoslavia 1987–89:** Rocha (1991), World Bank WPS 752, figure 8, p. 24, read off the scan by eye to about a point. The years rise
     2.908 and 13.575 times, against 2.950 and 13.520 in the yearly index (derived).
+- **The West Indies' exchange, 1776–1793 (2026-12-24, R-076):** what contemporaries said the islands' money was worth, from the evidence on the
+  slave trade (House of Commons, 1789–1790), Luffman (1789), Oliver (1894), Grenada's almanac for 1787 and Atwood (1791), all public domain and read on
+  the page images. Jamaica 140 to £100 sterling, 1776–87 D and 1788–93 C, in place of the doubloon's 164; Barbados 140, 1776–90, D; Antigua 170 in 1786 (D) and
+  175 in 1789–91 (C); Nevis and St Christopher 173.75 in 1790 (160–187½, D); Grenada 172.5 in 1787 (165–180, D); Dominica 180 in 1791 (C). No dated quotation is known for the war years.
+- **Continental prices, 1775–1780 (2026-12-24, R-093):** `US-CON`, _Historical Statistics of the United States_ (1975, a US government work), series Z 557, p. 1196, an
+  index of wholesale prices, 1850–59 = 100. The war years rest on Philadelphia alone (p. 1166). C: that it is in paper is read from its level. Not joined to later prices.
+- **The money of 1918–1923 in Ukraine, Russia's anti-Bolshevik governments and Georgia (2026-12-24, R-096, `civil-war-roubles.ts`):** `X-UAN` 1918 C and 1919 E
+  (Hai-Nyzhnyk 1998 and 2013); `X-RUN` 1918–19 at 40 to the pound, B (US State Department papers); `X-RUV` 1919 and 1920, E, 1920 with its twentyfold range (Bechhofer 1921, State
+  Department papers); `X-RUP` 1920, D (Pogrebetsky 1924); `X-XTR` 1919 (Hansard) and `X-GEA` 1920 (_Statesman's Year-Book_ 1921), D. None has prices.
+  Every figure, with those left out: [data](investigations/R-096-russia-1917-1924/data/2026-12-24-white-governments.csv).
+- **Occupied Java (2026-12-24, R-095):** `ID-OCC`, Batavia's prices 1942–45 from the Bank of Japan's Table 57 (p. 161), D, and `X-IDJ` in 1942 at par with the
+  guilder of 1940 (Huff 2020, p. 88), D. Huff's deflators for 1943–45 (7.0, 15.6, 32.0) don't match these means (1.8, 7.7, 21.9).
+- **The colonial banks' francs and Puerto Rico's peso (2026-12-24, R-104):** Martinique 1856 (7%), 1861 (1%) and 1862–81 (1%, a ceiling, D); Guadeloupe 1861 (1%) and 1862–82
+  (1%, E, no quotation); Réunion 1874 (7½%), 1875 (8½%) and 1879 (10%, D), from Basiège (1860), Denizet (1899) and the _Revue maritime et coloniale_ (1876). Puerto Rico 1878: 1.05
+  pesos to the US gold dollar, C (Úbeda y Delgado 1878, pp. 90–91).

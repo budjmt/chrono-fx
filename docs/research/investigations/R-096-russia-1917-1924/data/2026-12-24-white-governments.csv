@@ -1,0 +1,13 @@
+proposed_code,name,year,value,unit,per_usd_derived,tier,basis,used
+X-UAN,Ukrainian karbovanets (1917-1920),1918,1.33333,German marks (X-DEP) per karbovanets,4.51,C,agreement of April 1918: 1 karbovanets = 1 1/3 marks = 2 crowns,yes
+X-UAN,Ukrainian karbovanets (1917-1920),1919,65,karbovantsi per gold rouble,126,E,"mean of 15 (Jan), 60 (Jul), 120 (Nov), black market",yes
+X-UAN,Ukrainian karbovanets (1917-1920),1920,5,karbovantsi per Polish mark (X-PLM),901,E,"official rate, May 1920",no
+X-RUN,North Russian rouble,1918,40,roubles per GBP,8.39,B,fixed; Bank of England reserve,yes
+X-RUN,North Russian rouble,1919,40,roubles per GBP,9.07,B,fixed; exchange facilities withdrawn 1 Nov 1919,yes
+X-RUV,South Russian rouble (Don and Denikin notes),1919,700,roubles per GBP,159,E,"mean of 350-450 (Aug, Caucasus) and 1000 (Christmas, Batum)",yes
+X-RUV,South Russian rouble (Don and Denikin notes),1920,26400,roubles per GBP,7234,E,"mean of 6000 (Feb-Mar), 5000 (29 Apr), 6000 (early May), 15000 (3 Jun), 100000 (31 Aug)",yes
+X-RUP,Primorye rouble (bufferka),1920,78.26,roubles per JPY,157,D,"mean of 19.12 (25-30 Jun), 36.70 (Jul), 84.22 (Aug), 173 (1-9 Sep)",yes
+X-RUC,Chita rouble (Semenov's notes),1920,2342,roubles per gold rouble,4551,E,"mean of 375 (early Apr), 1650 (May), 5000 (early Jun)",no
+X-RUF,Far Eastern Republic rouble,1921,59500,roubles per gold rouble,115500,E,"monthly means Jan-Jul, through small silver at 2.5-3.55 to gold",no
+X-XTR,Transcaucasian ruble,1919,400,roubles per GBP,90.7,D,"bazaar rate 350-450, Hansard 18 Aug 1919",yes
+X-GEA,Georgian rouble (1919-1923),1920,1150,roubles per GBP,315,D,"about 1100-1200, Statesman's Year-Book 1921 p. 916",yes

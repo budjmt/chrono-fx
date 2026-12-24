@@ -1293,6 +1293,26 @@ export const DOCS: Record<
 		text: 'https://api.parliament.uk/historic-hansard/commons/1921/jun/14/agricultural-labourers-wages',
 		html: true
 	},
+	// R-096: the rouble in the Caucasus and in North Russia, 1919; the karbovanets, 1919.
+	'hansard-1919-08-18': {
+		citation: 'Hansard, HC Deb 18 August 1919 vol 119 cc1898–9',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1919/aug/18/caucasus-rate-of-exchange',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1919/aug/18/caucasus-rate-of-exchange',
+		html: true
+	},
+	'hansard-1919-11-19': {
+		citation: 'Hansard, HC Deb 19 November 1919 vol 121 c932W',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1919/nov/19/soldiers-pay',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1919/nov/19/soldiers-pay',
+		html: true
+	},
+	'hai-nyzhnyk-2013': {
+		citation:
+			'Гай-Нижник П. П. (2013). Фінансова політика уряду Директорії Української Народної Республіки (грудень 1918 – 1921 рр.). Гілея 77, pp. 48–57 (the author’s web copy)',
+		url: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		text: 'http://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
+		html: true
+	},
 	'hansard-1927-12-08': {
 		citation: 'Hansard, HC Deb 8 December 1927, written answers',
 		url: 'https://api.parliament.uk/historic-hansard/written-answers/1927/dec/08/wages-statistics',
@@ -1914,7 +1934,7 @@ export const DOCS: Record<
 	// R-096: the Russian Far East's money, 1914–1924; Kolchak's Siberian notes against the yen.
 	'pogrebetsky-1924': {
 		citation:
-			'Погребецкий, М. И. (1924). Денежное обращение и денежные знаки Дальнего Востока за период войны и революции (1914–1924). Харбин, pp. 30 and 124',
+			'Погребецкий, М. И. (1924). Денежное обращение и денежные знаки Дальнего Востока за период войны и революции (1914–1924). Харбин',
 		url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
 		text: 'https://archive.org/download/denezhnoeobraschenieidenezhnyeznakidaln24/denezhnoeobraschenieidenezhnyeznakidaln24_djvu.txt'
 	},

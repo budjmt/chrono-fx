@@ -52,6 +52,7 @@ import {
 	paperDiscounts,
 	westIndiesSeries
 } from './mccusker.js';
+import { SOUTH_RUSSIA } from './civil-war-roubles.js';
 import {
 	DELHI_STANDARDS,
 	DEYELL_CURRENCIES,
@@ -14732,7 +14733,7 @@ const PUERTO_RICO_PESO: Standard[] = [
 		low: (24.443 * 0.89) / 0.9028,
 		high: 24.443,
 		tier: 'D',
-		how: 'After the cut coin was withdrawn in 1857, the peso of full-weight silver, “peso fuerte”, then Mexican dollars: the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). No exchange rate is used.',
+		how: 'After the cut coin was withdrawn in 1857, the peso of full-weight silver, “peso fuerte”, then Mexican dollars: the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). No exchange rate is used, but for 1878, which has one.',
 		cites: [...PUERTO_RICO_DOLLAR, MACUQUINA(109, 'llamado de peso fuerte, 1857 a 1861')],
 		source: 'navarro-macuquina'
 	}
@@ -14792,6 +14793,7 @@ function huiziAnchors(): AncientAnchor[] {
 	];
 }
 export const ANCIENT_FX: AncientSeries[] = [
+	SOUTH_RUSSIA,
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },

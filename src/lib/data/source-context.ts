@@ -318,7 +318,84 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Kolchak’s Siberian rouble, 1919–1920: the yen’s price in it by month in Vladivostok, through the notes’ collapse, as a Harbin economist recorded it in 1924. The year’s mean through the yen.'
+			'Kolchak’s Siberian rouble, 1919–1920: the yen’s price in it by month in Vladivostok, through the notes’ collapse, as a Harbin economist recorded it in 1924; and the Primorye rouble’s that replaced it, June to September 1920. The year’s mean through the yen.'
+	},
+	'slave-trade-evidence-1790': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D for the war years, where a standing rate is carried back, and for the middle of a range.',
+		context:
+			'What witnesses who knew the islands said their currencies were worth in sterling, 1789–1790: Jamaica and Barbados 140 to £100, Antigua 175, Nevis and St Christopher 160 to 187½.'
+	},
+	'luffman-1789': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A house’s rent in Antigua in 1786, given in the island’s currency and, roughly, in sterling.'
+	},
+	'oliver-1894': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Two public sums of Antigua given in the island’s currency and in sterling, 1790 and 1791.'
+	},
+	'grenada-almanac-1787': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A printed table turning sterling into Grenada’s currency at exchanges of 65 to 80 per cent: the range in use.'
+	},
+	'atwood-1791': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Dominica’s “present rate of exchange”, 80 per cent, in a history of the island.'
+	},
+	'hsus-1975': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices in Continental money, 1775–1780: an index of wholesale prices, which for the war years rests on Philadelphia alone.'
+	},
+	'hai-nyzhnyk-1998': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The karbovanets’s fixed rate in German and Austro-Hungarian money, by the agreements of 1918.'
+	},
+	'hai-nyzhnyk-2013': {
+		group: 'fx',
+		tier: 'E',
+		context: 'The gold rouble on Ukraine’s black market in January, July and November 1919.'
+	},
+	'frus-1918-russia': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The notes issued at Archangel from late 1918, fixed at 40 roubles to the pound against sterling in London.'
+	},
+	'frus-1920-russia': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What the pound cost in South Russia’s notes on four dates in 1920, as an American admiral reported it from Crimea.'
+	},
+	'bechhofer-1921': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A traveller’s prices for the pound in South Russia’s notes, Christmas 1919 and early 1920.'
+	},
+	'hansard-1919': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The bazaar’s rate for the rouble in the Caucasus in August 1919, as put to the Secretary of State for War.'
+	},
+	'statesmans-1921': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Georgian rouble’s price in sterling at the end of its fall in 1920.'
 	},
 	'felt-1839': {
 		group: 'fx',
@@ -2294,15 +2371,15 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		tierNote:
-			'D for Burma’s 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and 1945; for Beijing’s 1939, August to December only; and for Hsinking’s 1937, July to December.',
+			'D for Batavia, some of whose digits are hard to read; for Burma’s 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and 1945; for Beijing’s 1939, August to December only; and for Hsinking’s 1937, July to December.',
 		context:
-			'Prices in Manchukuo, occupied China and Burma from the Bank of Japan’s wartime statistics: Hsinking’s, June 1937 = 100, by month from July 1937 to November 1944, in the Manchukuo yuan; Beijing’s wholesale prices, 1936 = 100, by month from August 1939 to November 1944, in the Federal Reserve Bank’s yuan; and Rangoon’s price index, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes, the months between filled log-linearly. From 1945 the Bank’s Chinese figures are gold prices and are left out.'
+			'Prices in Manchukuo, occupied China, Burma and Java from the Bank of Japan’s wartime statistics: Hsinking’s, June 1937 = 100, by month from July 1937 to November 1944, in the Manchukuo yuan; Beijing’s wholesale prices, 1936 = 100, by month from August 1939 to November 1944, in the Federal Reserve Bank’s yuan; and Rangoon’s price index, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes, the months between filled log-linearly; and Batavia’s, on the same base, from March 1942. From 1945 the Bank’s Chinese figures are gold prices and are left out.'
 	},
 	'huff-2020': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Japanese occupation rupee of Burma in 1942: at par with the Burmese rupee, which circulated beside it at par in the occupation’s first year, and so at the rupee’s par of one shilling and sixpence.'
+			'The Japanese occupation rupee of Burma in 1942: at par with the Burmese rupee, which circulated beside it at par in the occupation’s first year, and so at the rupee’s par of one shilling and sixpence. The Netherlands Indies’ occupation guilder that year, at par with the guilder in the same way (D).'
 	},
 	'gibbs-1949': {
 		group: 'fx',

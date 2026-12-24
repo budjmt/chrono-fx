@@ -114,7 +114,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | done       |             |                                              |
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | done       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | done       | Claude Code |                                              |
-| [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
+| [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | done       | Claude Code |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | done       | Claude Code |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | done       | Claude Code |                                              |
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
@@ -131,10 +131,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       | Claude Code | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
-| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
+| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | blocked    | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | done       | Claude Code |                                              |
-| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
-| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
+| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | done       | Claude Code |                                              |
+| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | done       | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | done       | Claude Code |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
@@ -142,7 +142,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
-| [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
+| [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | done       | Claude Code | R-097                                        |
 | [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | done       | Claude Code | R-077                                        |
 | [R-110](#r-110) | The livre tournois 1350–1374 against dated florin prices in France               | P3  | done       | Claude Code | R-105                                        |
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
@@ -1449,6 +1449,14 @@ the Continental dollar ("not worth a Continental"), is not.
   market); a display-only link from `X-USC` at 40. See m0-data-sources.md. **Still open:** the new emission's market
   rates in Philadelphia (Bezanson; Founders Online's letters have scattered quotations), and monthly values.
 
+- **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): the Continental has its own prices for 1775–1780, C: series Z 557 of _Historical
+  Statistics of the United States_ (1975), p. 1196, an index of **wholesale** prices whose war years rest on Philadelphia alone (p. 1166). 78.0, 108.0, 329.6, 598.1, 2,969.1, 10,544.1
+  (1850–59 = 100). 1781 (5,085.8) mixes two moneys and is left out. Economy `US-CON`, not joined to later prices.
+  The new emission of 1780: no Philadelphia quotation of the bills was found; Webster (1791, pp. 174, 179 and 183) gives a near check, Pennsylvania's own bills at 3 to one in coin on 2 May 1781 and 4 a week
+  later, now in the note; the value for 1781 stays 3.09, D.
+  **Blocked:** monthly values need a monthly price index, and the only one known is Bezanson, _Prices and Inflation during the American Revolution_ (1951). It is on archive.org on loan only
+  (`pricesinflationd0000anne`, `pricesinflationd0000unse`), which the user would have to borrow. A search extract puts the index at pp. 332–44 and the exchange at pp. 60–67 (unverified).
+
 <a id="r-094"></a>
 
 ### R-094 · The assignat and the mandat territorial, 1790–1797
@@ -1640,6 +1648,12 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   Table 3.5 (seigniorage in real terms) implies yearly deflators (7.0, 15.6, 32.0 for 1943–1945) that fit no
   reading of Batavia's quarterly figures, so it doesn't settle the doubtful digits.
 
+- **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): the Netherlands Indies. Economy `ID-OCC`, Batavia's prices from the Bank of Japan's Table 57, December
+  1941 = 100: 123.4, 179.1, 768.9 and 2,189.6 for 1942–45, all D. Doubtful digits move a year by 1 to 14%. `X-IDJ` 1942 at 1.87042 to the dollar, the guilder's rate of 1940 at par (Huff, p. 88), D. Huff's
+  deflators (Table 3.5: 7.0, 15.6, 32.0 for 1943–45) don't match the yearly means of 1.8, 7.7 and 21.9; the last two fit December 1944 and August 1945; 7.0 is unexplained.
+  Searched without result: a rate or price for Oceania's occupation pound (`X-XOP`; the Australian archives' war-claims files are unread); the Mengjiang yuan's successor and the
+  Manchukuo yuan's redemption; North China's prices from January 1938 to July 1939 (Takagi's are Tianjin's, not joined); the yuans' rates after 1941, when the yen had none. Closed on that record.
+
 <a id="r-096"></a>
 
 ### R-096 · Russia and Ukraine, 1917–1924: the money between the empire and the chervonets
@@ -1680,6 +1694,15 @@ the White governments' notes.
 - **2026-12-17, Claude Code** (commit `R-096: …`), as the user decided: `X-RUS`, "Siberian rouble", 1919–1920, valued
   through the yen by Vladivostok's monthly means (D), an economy of its own with no prices. See
   m0-data-sources.md. Still open here: Ukraine, the other White governments, and the Primorye notes of 1920–1922.
+
+- **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): the other moneys of 1918–1923 (`sources/civil-war-roubles.ts`), each in its own years only, without prices.
+  Ukraine's karbovanets (`X-UAN`): 1918 at 1⅓ marks, C; 1919 at 65 to the gold rouble, E, though Vienna (about 68 to the pound, March) and Odesa (10–12 to the dollar, autumn) put it higher; 1920 empty,
+  the one figure, 5 to the Polish mark, being official. North Russia (`X-RUN`): 40 to the pound, 1918–19, B. South Russia (`X-RUV`): about 700 to the pound in 1919 and 26,400 in 1920 (5,000–100,000), E.
+  Primorye (`X-RUP`): 78.26 to the yen, June to September 1920, D. The Caucasus (`X-XTR`) 1919: 400 to the pound, D. Georgia (`X-GEA`, 1919–1923): 1,150 to the pound in 1920, D; its end is from Wikipedia, "Georgian maneti".
+- **Left out, with their evidence** ([data](investigations/R-096-russia-1917-1924/data/2026-12-24-white-governments.csv)): Chita's rouble, 1920 (Pogrebetsky, per gold rouble: 350–400 in early April,
+  p. 257; up to 1,300 and 2,000 in May, p. 260; up to 5,000 in early June, p. 262); the Far Eastern Republic's, 1921 (pp. 299–300: 1,000 roubles in small silver from 15 kopecks on 10 January to 4 on
+  30 July, silver at 2.50 then 3.30 to the gold rouble). No rate found for Armenia's or Azerbaijan's. Unread: Martos (1972), Hnatyshak (1973), FRUS 1919 Russia on the south. Lead: Tiflis, 1923, the dollar at 820,000
+  Transcaucasian roubles on 31 March and 1,350,000 on 17 April.
 
 <a id="r-097"></a>
 
@@ -1872,6 +1895,12 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
   automated readers.
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
+
+- **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): most of item 3. Martinique 1856 7% (Basiège, p. 5) and 1861 1% (Denizet, p. 170), C; 1862–81 1%, a ceiling, D (p. 173).
+  Guadeloupe 1861 1%, C; 1862–82 1%, E, as no quotation falls inside those years. Réunion 1874 7½% and 1875 8½%, C (_Revue maritime et coloniale_ 50, 1876, p. 480); 1879 10%, D (Denizet, p. 176: four months at 25, eight at 2½, derived).
+  Item 2: Puerto Rico 1878, 1.05 pesos to the US gold dollar, C (Úbeda y Delgado, pp. 90–91).
+  **Still without a value**, after a search of about 30 volumes of the _Revue maritime et coloniale_ (by keyword) and the theses of 1899–1924: Guadeloupe 1855–57 and 1938–43; Martinique 1854 and 1857 (only midpoints of our own);
+  Réunion 1853, 1856–73, 1876–77 and 1938–43. They need the Archives de La Réunion, AD 971 or the Banque de France's archives. Closed on that record.
 
 <a id="r-106"></a>
 
@@ -4417,6 +4446,15 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   pound has Spanish dollars as its picture (R-086; its copper penny of 1806 would suit better). Still open: exchange for 1776–1787.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
+
+- **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): exchange for 1776–1793, read on the page images. Jamaica 1.40: 1776–87 D,
+  1788–93 C (the par of 1.64 is kept from 1794); Barbados 1776–90 1.40, D; Antigua 1786 1.70 (D), 1789–91 1.75 (C); Nevis and St Christopher 1790 1.7375, the
+  middle of 1.60–1.875 (D); Grenada 1787 1.725, the middle of 1.65–1.80 (D); Dominica from 1791, 1.80 (C). Sources: the abridged evidence to the House of
+  Commons on the slave trade (Number I, p. 26; II, pp. 102 and 201; III, p. 79), Beckford (1790), Edwards (1793, vol. 2, p. 242), Luffman (1789, p. 9),
+  Oliver (1894, vol. 1, p. cxxxix), Grenada's almanac for 1787, Atwood (1791, p. 184). The 1789 witness is printed only as "Knox", a ship's captain in the African trade;
+  no forename is given here, as the page naming one wasn't read. Not used: Dickson (1789), Barbados, "about" 1.33.
+  Searched without result: Bermuda, Montserrat, the Virgin Islands and St Vincent; dated quotations in the war years. Unread leads: a Kingston bill of 12 July 1782 at 40 per cent
+  (Noonans, seen in a search extract); Denzel's _Handbook_ (paywalled). Closed: every series has a source or a record of the search.
 
 <a id="r-077"></a>
 
