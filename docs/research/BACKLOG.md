@@ -5720,7 +5720,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-146-metal-salt/REPORT.md) · [Handoff](investigations/R-146-metal-salt/HANDOFF.md)
 
-**First part implemented 2026-12-24 by Claude Code:** the manilla’s redemption (1948–49) and salt bars at Gondar (1830–1900), as notes on the British West African pound and the Maria Theresa thaler. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). Open: whether they become units with rates, and Naanen (1993), p. 431, for the manilla in 1900–48.
+**Implemented 2026-12-24 by Claude Code:** `X-NGM`, the manilla of south-eastern Nigeria (1900–49), and `X-ETS`, the Ethiopian salt bar at Gondar (1769–1929), as units with rates, at the user’s request. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). Open: Naanen (1993), p. 431, and Martin (1988) for the manilla in 1931–48.
 
 **First part implemented 2026-12-23 by Claude Code:** the frontier salt purchase, as a cited note on `X-ATT`. Manilla redemption waits for the
 schedule's page.

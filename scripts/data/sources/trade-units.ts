@@ -1,7 +1,7 @@
 /**
- * Units that were money without coins of their own (R-144, R-145, R-147): Iceland's ell of
- * homespun, the fur trade's Made Beaver, Robert Owen's labour notes and Comecon's transferable
- * rouble. Each point is a rate stated in a law, a contract, an account or a report, and says which.
+ * Units that were money without coins of their own (R-144 to R-147): Iceland's ell of homespun,
+ * the fur trade's Made Beaver, Robert Owen's labour notes, Comecon's transferable rouble,
+ * Ethiopia's salt bars and Nigeria's manillas. Each point is a rate stated in a law, a contract, an account or a report, and says which.
  * The evidence, with what was left out, is in docs/research/investigations/R-145-clearing-units/
  * EXCHANGE-RATES.md.
  */
@@ -78,6 +78,31 @@ export const TRADE_UNITS: Currency[] = [
 		validFrom: 1964,
 		validTo: 1990,
 		kind: 'national'
+	},
+	{
+		id: 'X-ETS',
+		name: 'Ethiopian salt bar (at Gondar)',
+		aliases: ['amole', 'amolé', 'amoleh', 'salt money', 'sel', 'Gondar', 'Abyssinia', 'Ethiopia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Valued from Bruce's stay to Norden's. It was money by 1520, and in parts of the south into the 1970s.
+		validFrom: 1769,
+		validTo: 1929,
+		kind: 'national'
+	},
+	{
+		id: 'X-NGM',
+		name: 'Manilla (south-eastern Nigeria)',
+		aliases: ['manilla', 'manillas', 'okpoho', 'okpogho', 'bracelet money', 'Bonny', 'Opobo'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Money at New Calabar by the late 17th century; valued from the first yearly rate to the redemption.
+		validFrom: 1900,
+		validTo: 1949,
+		kind: 'national',
+		wiki: 'Manillas'
 	}
 ];
 
@@ -98,6 +123,8 @@ interface Point {
 	hub?: string;
 	/** Joined only to points of the same one (SeriesAnchor.region). */
 	region?: string;
+	/** Never joined to its neighbours (SeriesAnchor.alone). */
+	alone?: true;
 }
 const points = (id: string, list: Point[]): AncientAnchor[] =>
 	list.map(({ years: [from, to], how, cites, ...p }) => {
@@ -369,8 +396,9 @@ const HOPE_BEAVER: [Year, number, boolean][] = [
 	[1801, 10 + 4 / 12, false],
 	[1808, 22 + 1 / 12, true]
 ];
-/** A skin's weight in pounds, at the least: what a price by the pound would be multiplied by. */
+/** A skin's weight in pounds, and the most given for it: what a price by the pound is multiplied by. */
 const SKIN_POUNDS = 1.25;
+const HEAVY_SKIN_POUNDS = 1.5;
 const shillings = (s: number) => {
 	const pence = Math.round(s * 12);
 	return `${Math.floor(pence / 12)}s${pence % 12 ? ` ${pence % 12}d` : ''}`;
@@ -393,14 +421,19 @@ const BEAVER: Point[] = [
 	})),
 	...HOPE_BEAVER.map(([year, s, printed]): Point => ({
 		years: [year, year],
-		value: perPound(s),
-		low: perPound(s * SKIN_POUNDS),
+		value: perPound(s * SKIN_POUNDS),
+		low: perPound(s * HEAVY_SKIN_POUNDS),
 		high: perPound(s),
 		tier: 'D',
 		source: 'hope-2016',
-		how: `Good parchment beaver made ${shillings(s)} at the Hudson’s Bay Company’s sales in London in the season ending in ${year}, ${printed ? 'by a study of its sale books' : 'measured off the graph in a study of its sale books'}. The study says that is for one skin, but the company sold beaver by the pound. If it is for a pound, a skin of 1¼ lb was ${shillings(s * SKIN_POUNDS)} (derived), the end of the range.`,
+		how: `Good parchment beaver made ${shillings(s)} at the Hudson’s Bay Company’s sales in London in the season ending in ${year}, ${printed ? 'by a study of its sale books' : 'measured off the graph in a study of its sale books'}. The study says that is for one skin, but the company counted beaver in skins and priced it by the pound, so it is taken as a pound’s (inference): ${shillings(s * SKIN_POUNDS)} for a skin of 1¼ lb (derived). The range runs from the printed figure, if it is a skin’s, to a skin of 1½ lb.`,
 		cites: [
 			HOPE(174, 'the average price that the Company received for one parchment beaver skin'),
+			read(
+				'Innis, H. A. (1930). The Fur Trade in Canada. New Haven: Yale University Press, p. 131',
+				ia('FURTRADEINCANADA'),
+				'sixteen lots beaver, each two hundred skins, at 11/ per pound to advance 2d. each bidding'
+			),
 			read(
 				'Umfreville, E. (1790). The Present State of Hudson’s Bay. London: Stalker, pp. 88–89',
 				ia('presentstateofhu00umfr'),
@@ -437,6 +470,8 @@ const BEAVER: Point[] = [
 	{
 		years: [1803, 1805],
 		value: perPound((14 * 4 * 0.9) / 3),
+		// Quebec's value: the London prices either side join without it.
+		alone: true,
 		tier: 'D',
 		source: 'gray-1809',
 		how: 'Hugh Gray’s table of exports from Canada to Britain, an average of 1803–05: 99,076 beaver skins of 1⅓ lb each, at 14 shillings a pound in Halifax currency. That is 16s 10d a skin in sterling, at nine-tenths (derived). It is the value at Quebec, before the sale in London.',
@@ -455,8 +490,15 @@ const BEAVER: Point[] = [
 		value: perPound(25),
 		tier: 'D',
 		source: 'ross-fur-hunters',
-		how: 'Alexander Ross, about 1819–20: a beaver skin was worth 25 shillings in the English market.',
-		cites: [doc('ross-fur-hunters', 'worth twenty-five shillings in the Eng')]
+		how: 'Alexander Ross, about 1819–20: a beaver skin was worth 25 shillings in the English market. The line from here to 1827 rises, but in May 1822 the Hudson’s Bay Company wrote that buyers talked of a third less.',
+		cites: [
+			doc('ross-fur-hunters', 'worth twenty-five shillings in the Eng'),
+			read(
+				'Fleming, R. H. (ed.) (1940). Minutes of Council, Northern Department of Rupert Land, 1821–31. Champlain Society for the Hudson’s Bay Record Society, p. 331',
+				ia('31221013145177'),
+				'talk of a reduction of ⅓ on the prices obtained for beaver for some years past'
+			)
+		]
 	},
 	{
 		years: [1827, 1836],
@@ -630,12 +672,17 @@ const LABOUR: Point[] = [
 		high: 240 / 4.5,
 		tier: 'D',
 		source: 'crisis-1833',
-		how: 'In December 1833 G. Simkins, writing in the exchange’s own paper, put the note of an hour at “no more than fourpence-halfpenny” against its face of sixpence: 53⅓ to the pound (derived). It is one member’s estimate for the end of the year, not a sale, and by his words the note may have been worth less. The range runs from the face value.',
+		how: 'In December 1833 G. Simkins, writing in the exchange’s own paper, put the note of an hour at “no more than fourpence-halfpenny” against its face of sixpence: 53⅓ to the pound (derived). It is one member’s estimate for the end of the year, not a sale, and by his words the note may have been worth less. The notes were already below par in January, but no source found says by how much, and the exchange itself still counted one as sixpence in October. The range runs from the face value.',
 		cites: [
 			read(
 				'Simkins, G., “On Valuation”, The Crisis, vol. III, no. 17, 21 December 1833, p. 131',
 				ia('letterpresscris00unkngoog', 'n319'),
 				'I take the hour-note to be actually worth (at present) no more than fourpence-halfpenny, while the nominal value is sixpence.'
+			),
+			read(
+				'Sargant, W. L. (1860). Robert Owen, and his Social Philosophy. London: Smith, Elder, p. 314',
+				ia('robertowenandhi01sarggoog', 'n346'),
+				'by the 3rd of January 1833, only four months after the first opening, the notes had fallen so much below par'
 			),
 			doc('hennell-1844', 'soon put the labour notes to a discount')
 		]
@@ -647,12 +694,17 @@ const LABOUR: Point[] = [
 		high: 240 / 4.5,
 		tier: 'D',
 		source: 'crisis-1833',
-		how: 'The exchange’s own rate, not what others gave: in June 1834, while calling its notes in, it sold a ticket of 1s 6d for a shilling and a note of an hour, so sixpence a note (derived). The range runs to the 4½d of December 1833.',
+		how: 'The exchange’s own rate, not what others gave: in June 1834, while calling its notes in, it sold a ticket of 1s 6d for a shilling and a note of an hour, so sixpence a note (derived). It had done the same in October 1833, so the difference from 1833 is one of basis, not a recovery. The range runs to the 4½d of December 1833.',
 		cites: [
 			read(
 				'The Crisis, vol. IV, 28 June 1834, p. 96',
 				ia('letterpresscris00unkngoog', 'n550'),
 				'Tickets 1s. 6d., or 1s. and a one-hour note each'
+			),
+			read(
+				'The Crisis, vol. III, no. 8, p. 64',
+				ia('letterpresscris00unkngoog', 'n252'),
+				'and one Hour Note each'
 			),
 			doc('eb1911-labour-exchange', 'began to depreciate')
 		]
@@ -780,11 +832,470 @@ const TRANSFERABLE: Point[] = [
 	})
 ];
 
+// ── Ethiopian salt bars ───────────────────────────────────────────────────────
+/**
+ * Bars to the Maria Theresa thaler at Gondar, the market with the most reports. The bars had no
+ * fixed weight and reports years apart disagree, so points are joined only within a `region`:
+ * 1830–43, four reports close together, and 1873–79, two that agree.
+ */
+const SALT: Point[] = [
+	{
+		years: [1769, 1770],
+		value: 8,
+		low: 7.2,
+		high: 8,
+		alone: true,
+		tier: 'C',
+		source: 'bruce-1804',
+		how: 'James Bruce, at Gondar from 1770: salt “at a medium 8 per pataka”, the thaler. His gold prices there agree: 80 bars to a wakea of gold in 1769, and 72 to 76 in ordinary times, at 10 pataka a wakea (derived). In the civil war, in June 1771, a wakea fetched only 34.',
+		cites: [
+			read(
+				'Bruce, J. (1804–05). Travels to Discover the Source of the Nile, 2nd ed., vol. 7. Edinburgh, p. 64',
+				ia('b22012254_0007', 'n77'),
+				['or 10 derims, salt, at a medium 8 per pataka', 'In 1769, the wakea was 80 salts']
+			)
+		]
+	},
+	{
+		years: [1814, 1814],
+		value: 15,
+		low: 10,
+		high: 20,
+		alone: true,
+		tier: 'D',
+		source: 'pearce-1820',
+		how: 'Nathaniel Pearce, who lived in Tigre, wrote about 1814 that at Gondar a bar passed at ten to twenty the dollar. The middle is taken.',
+		cites: [
+			read(
+				'Pearce, N. (1820). A Small but True Account of the Ways and Manners of the Abyssinians. Transactions of the Literary Society of Bombay, vol. 2, p. 57 of the reprint',
+				ia('s6id13658330', 'n70'),
+				'in Gondar it passes from ten to twenty pieces the dollar'
+			)
+		]
+	},
+	{
+		years: [1818, 1818],
+		value: 8,
+		low: 6,
+		high: 10,
+		alone: true,
+		tier: 'D',
+		source: 'pearce-1831',
+		how: 'Pearce again, writing at Adwa in March 1818: at Gondar sometimes only ten to the dollar, and at times six. He was not there. The middle is taken.',
+		cites: [
+			read(
+				'Pearce, N. (1831). The Life and Adventures of Nathaniel Pearce, vol. 2. London: Colburn and Bentley, p. 200',
+				ia('lifeandadventur00coffgoog'),
+				'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
+			)
+		]
+	},
+	{
+		years: [1830, 1830],
+		value: 18.5,
+		low: 15,
+		high: 22,
+		region: '1830s',
+		tier: 'C',
+		source: 'gobat-1834',
+		how: 'Samuel Gobat in March 1830: 22 to the dollar at Gondar, but often not more than 15. The middle is taken.',
+		cites: [
+			read(
+				'Gobat, S. (1834). Journal of a Three Years’ Residence in Abyssinia. London: Hatchard, p. 76',
+				ia('journalathreeye00leegoog'),
+				'At Gondar it is worth twenty-two, but often not more than fifteen.'
+			)
+		]
+	},
+	{
+		years: [1833, 1833],
+		value: 25,
+		low: 22,
+		high: 28,
+		region: '1830s',
+		tier: 'C',
+		source: 'ruppell-1840',
+		how: 'Eduard Rüppell in the spring of 1833: the thaler fell from 28 bars to 22 in Gondar’s market when the salt road was cut. The middle is taken.',
+		cites: [
+			read(
+				'Rüppell, E. (1840). Reise in Abyssinien, vol. 2. Frankfurt, p. 231',
+				ia('reiseinabyssinie02rupp'),
+				'das Verhältniss des Thalers zum Salz von acht und zwanzig auf zwei und zwanzig Stück'
+			)
+		]
+	},
+	{
+		years: [1836, 1836],
+		value: 20,
+		low: 20,
+		high: 20,
+		region: '1830s',
+		tier: 'C',
+		source: 'combes-tamisier-1838',
+		how: 'Combes and Tamisier’s list of prices at Gondar, where they were early in 1836: 20 to the thaler.',
+		cites: [
+			read(
+				'Combes, E. and Tamisier, M. (1838). Voyage en Abyssinie, vol. 4. Paris: Desessart, p. 111',
+				ia('voyageenabyssin03goog'),
+				'Sel à Gondar, pour un talari, 20'
+			)
+		]
+	},
+	{
+		years: [1839, 1843],
+		value: 32.5,
+		low: 28,
+		high: 40,
+		region: '1830s',
+		tier: 'C',
+		source: 'ferret-galinier-1847',
+		how: 'Two French missions at Gondar: 28 to 32 to the thaler in Lefebvre’s table, from 1839–43, and 30 to 40 in Ferret and Galinier’s, from 1840–43. The mean of their middles is taken (derived).',
+		cites: [
+			read(
+				'Ferret, P. V. A. and Galinier, J. G. (1847). Voyage en Abyssinie, vol. 1. Paris: Paulin, p. 453',
+				ia('voyageenabyssin00galigoog'),
+				'Quantité de sels pour un thalaris'
+			),
+			read(
+				'Lefebvre, T. Voyage en Abyssinie, vol. 2, Notice sur le commerce, p. 82',
+				'https://www.e-rara.ch/download/pdf/7911808.pdf',
+				'Le change d’un thaler en sels varie suivant les provinces.'
+			)
+		]
+	},
+	{
+		years: [1862, 1862],
+		value: 30,
+		alone: true,
+		tier: 'C',
+		source: 'heuglin-1868',
+		how: 'Theodor von Heuglin, at Gondar in January and February 1862: 30 to the thaler was the usual price.',
+		cites: [
+			read(
+				'Heuglin, T. von (1868). Reise nach Abessinien. Jena: Costenoble, p. 252',
+				ia('reisenachabessin00heug'),
+				'in Gondar 30 Stücke für einen Thaler'
+			)
+		]
+	},
+	{
+		years: [1873, 1874],
+		value: 9.5,
+		low: 9,
+		high: 10,
+		region: '1870s',
+		tier: 'D',
+		source: 'raffray-1876',
+		how: 'Achille Raffray, in Ethiopia in 1873–74, was told on the road that a thaler bought nine or ten at Gondar, and thirty at Antalo, nearer the salt plain.',
+		cites: [
+			read(
+				'Raffray, A. (1876). Abyssinie. Paris: Plon, p. 188',
+				ia('abyssinie00raff', 'n217'),
+				'à Gondar, neuf à dix'
+			)
+		]
+	},
+	{
+		years: [1879, 1879],
+		value: 10,
+		region: '1870s',
+		tier: 'C',
+		source: 'matteucci-1880',
+		how: 'Pellegrino Matteucci at Gondar’s market, about May 1879: ten bars, of about 400 g each, for a thaler.',
+		cites: [
+			read(
+				'Matteucci, P. (1880). In Abissinia. Milan: Treves, p. 168',
+				ia('inabissiniaviag01mattgoog', 'n193'),
+				['di circa quattrocento grammi', 'e ne vendono dieci pezzi per un tallero']
+			)
+		]
+	},
+	{
+		years: [1881, 1881],
+		value: 20,
+		alone: true,
+		tier: 'C',
+		source: 'rohlfs-1883',
+		how: 'Gerhard Rohlfs at Gondar’s market in February 1881: twenty for a thaler. That is twice Matteucci’s count of 1879, and of heavier bars, so the two are not joined.',
+		cites: [
+			read(
+				'Rohlfs, G. (1883). Meine Mission nach Abessinien. Leipzig: Brockhaus, p. 267',
+				ia('meinemissionnac00rohlgoog'),
+				'Der Thaler hatte hier einen Werth von zwanzig Amolen.'
+			)
+		]
+	},
+	{
+		years: [1900, 1900],
+		value: 5.5,
+		low: 5,
+		high: 6,
+		alone: true,
+		tier: 'C',
+		source: 'powell-cotton-1902',
+		how: 'Percy Powell-Cotton in 1900: five or six to the dollar at Gondar, after raids had ruined its trade.',
+		cites: [
+			read(
+				'Powell-Cotton, P. H. G. (1902). A Sporting Trip through Abyssinia. London: Rowland Ward, p. 301',
+				ia('sportingtripthro00powe'),
+				'so low has the state of trade fallen that only five to six salts go to a dollar'
+			)
+		]
+	},
+	{
+		years: [1929, 1929],
+		value: 6,
+		low: 5,
+		high: 7,
+		alone: true,
+		tier: 'C',
+		source: 'norden-1930',
+		how: 'Hermann Norden, on Gondar’s market: five to seven to a thaler, by the distance from the salt plain. The letters he prints put his visit early in 1929 (inference).',
+		cites: [
+			read(
+				'Norden, H. (c. 1930). Durch Abessinien und Erythräa. Berlin: Scherl, p. 144',
+				'https://digi.econbiz.de/viewer/fullscreen/1835107648/168',
+				'Fünf bis sieben von ihnen haben den Wert eines Talers.'
+			)
+		]
+	}
+];
+
+// ── Manillas ──────────────────────────────────────────────────────────────────
+const AINSLEY = (page: number, quote: string) =>
+	read(
+		`Ainsley, C. (2019). Strategic Regulation of Alternative Currencies. Working paper, p. ${page}`,
+		`https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf#page=${page + 1}`,
+		quote
+	);
+const PRATTEN = (page: number, quote: string) =>
+	read(
+		`Pratten, D. (2007). The Man-Leopard Murders. Edinburgh University Press, p. ${page}`,
+		`https://ora.ox.ac.uk/objects/uuid%3A40f3d06b-1626-4793-b1c4-62265f7c4611/files/m0cfd973d012521057c47ac06c7477e66#page=${page + 13}`,
+		quote
+	);
+const TOBY = (page: number, quote: string) =>
+	read(
+		`Toby, E. (2023). Impact of British Currency in Colonial Annang Society. Uniuyo Journal of Humanities 27 (2), p. ${page}`,
+		`https://www.uujh.org/pdf/664d18c8590e1.pdf#page=${page - 88}`,
+		quote
+	);
+const UKANA = TOBY(94, 'Table 3: The Value of the Manillas and Tax Rate');
+const MANILLA_KIND =
+	'It is a broad average for the region, and the kind of manilla isn’t named: towns, seasons and kinds differed.';
+/** From manillas to the shilling. */
+const manillas = (
+	[from, to]: [Year, Year],
+	perShilling: number,
+	p: Omit<Point, 'years' | 'value' | 'low' | 'high'> & { range?: [number, number] }
+): Point => {
+	const { range, ...rest } = p;
+	return {
+		years: [from, to],
+		value: perShilling * 20,
+		...(range ? { low: range[0] * 20, high: range[1] * 20 } : {}),
+		...rest
+	};
+};
+/** Naanen's (1993) rates as Ainsley's figure 1 plots them: exact, from the drawing's own coordinates. */
+const NAANEN: [Year, Year, number, Tier, [number, number]?, string?, Citation?][] = [
+	[1902, 1902, 16, 'C'],
+	[1903, 1903, 11, 'D', [11, 11.5], 'Another graph of the same table has about 11½.'],
+	[1904, 1905, 16, 'C'],
+	[1906, 1907, 12, 'C'],
+	[1908, 1909, 10.5, 'C'],
+	[1910, 1912, 12, 'C'],
+	[1913, 1914, 10, 'C'],
+	[
+		1915,
+		1919,
+		6.5,
+		'D',
+		undefined,
+		'One figure serves 1915 to 1924, so it is no record of the market.'
+	],
+	[
+		1920,
+		1920,
+		6.5,
+		'D',
+		[3.5, 6.5],
+		'One figure serves 1915 to 1924. In Ikot Ekpene in 1920 a silver shilling was 5, and a brass one or a note 3½.',
+		TOBY(93, '5 Manilla One silver shilling')
+	],
+	[
+		1921,
+		1924,
+		6.5,
+		'D',
+		undefined,
+		'One figure serves 1915 to 1924, so it is no record of the market.'
+	],
+	[1925, 1925, 5.5, 'C'],
+	[1926, 1927, 6.5, 'C'],
+	[1928, 1929, 12.5, 'C', [7, 12.5], 'In Ukana it was 7.', UKANA],
+	[1930, 1930, 12.5, 'C', [8, 12.5], 'In Ukana it was 8.', UKANA]
+];
+/** Measured off Pratten's figure 3.4, but for the years his text gives (`true`). */
+const PRATTEN_RATES: [Year, Year, number, boolean, [number, number]?, string?, Citation?][] = [
+	[1931, 1931, 16.8, false, [12, 16.8], 'In Ukana it was 12.', UKANA],
+	[1932, 1932, 13.4, false],
+	[1933, 1933, 14.7, false],
+	[
+		1934,
+		1934,
+		20,
+		true,
+		undefined,
+		undefined,
+		PRATTEN(179, '1 shilling exchanged for 20 manillas in 1934')
+	],
+	[1935, 1935, 11.4, false],
+	[
+		1936,
+		1936,
+		6.5,
+		false,
+		[5, 6.5],
+		'His text says 5.',
+		PRATTEN(179, '1 shilling was exchanged for 5 manillas')
+	],
+	[1937, 1937, 6.5, false],
+	[
+		1938,
+		1940,
+		13,
+		true,
+		undefined,
+		undefined,
+		PRATTEN(179, 'the exchange rate stood at 13 manillas to the shilling between 1938 and 1940')
+	],
+	[1941, 1941, 11.8, false],
+	[
+		1942,
+		1942,
+		8,
+		false,
+		[6, 13],
+		'Within the year it went from 12 or 13 to between 6 and 8.',
+		PRATTEN(180, 'from 12–13 manillas for a shilling to 6–8 for a shilling')
+	],
+	[
+		1943,
+		1943,
+		8,
+		true,
+		undefined,
+		undefined,
+		PRATTEN(179, 'by 1943 the average exchange rate was 8 manillas per shilling')
+	],
+	[1944, 1944, 7.5, false],
+	[
+		1945,
+		1945,
+		6.5,
+		false,
+		[5, 6.5],
+		'It was 5 by the end of the war.',
+		PRATTEN(179, 'by the end of the war one shilling was exchanged for just 5 manillas')
+	],
+	[
+		1946,
+		1946,
+		5,
+		true,
+		undefined,
+		undefined,
+		PRATTEN(
+			258,
+			'In April 1946 the exchange rate across Ibibio country was 5 manillas to 1 shilling.'
+		)
+	],
+	[
+		1947,
+		1947,
+		5,
+		false,
+		[4, 5],
+		'At its dearest it was 4.',
+		PRATTEN(258, 'to a high of 4 in 1947')
+	],
+	[
+		1948,
+		1948,
+		4.75,
+		false,
+		[4, 4.75],
+		'From 1 October the government paid 3d each, 4 to the shilling.'
+	]
+];
+const BELL = read(
+	'Bell, A. S., “The Manilla Token”, The Numismatist, August 1950, p. 521',
+	ia('Numismatist1950August', 'n55'),
+	'The face values given were used in redeeming the manillas, pegged for the final period of six months.'
+);
+const MANILLA: Point[] = [
+	manillas([1900, 1900], 12 / 1.25, {
+		tier: 'C',
+		source: 'southern-nigeria-1900',
+		how: 'The government’s report for 1900 put a manilla at 1¼d on average: 9.6 to the shilling (derived). It adds that the value varied by district and season. The kind isn’t named.',
+		cites: [
+			read(
+				'Colonial Office. Southern Nigeria: Report for 1900, p. 8',
+				'https://www.wasc.org.uk/Colonial%20reports/Southern%20Nigeria%20colonial%20report%201900.pdf#page=8',
+				'The estimated average value of brass rods is 2½d., of manillas, 1¼d.'
+			)
+		]
+	}),
+	manillas([1901, 1901], 16, {
+		tier: 'C',
+		source: 'southern-nigeria-1901',
+		how: 'The government’s report for 1901 valued manillas at about ¾d: 16 to the shilling (derived). That was later the legal rate of one small kind, the atorni, so the fall from 1900 may be partly a change of kind (inference).',
+		cites: [
+			read(
+				'Colonial Office. Southern Nigeria: Report for 1901, p. 6',
+				'https://www.wasc.org.uk/Nigeria%20history%20docs/Annual%20reports%20SN/SN%20report%201901.pdf#page=7',
+				'valued respectively at, approximately, 3d., ¾d.'
+			)
+		]
+	}),
+	...NAANEN.map(([from, to, rate, tier, range, more, cite]) =>
+		manillas([from, to], rate, {
+			tier,
+			source: 'ainsley-2019',
+			...(range ? { range } : {}),
+			how: `${rate} manillas to the shilling: Naanen’s estimate (1993) from official reports, as a later paper’s graph plots it. ${more ? `${more} ` : ''}${MANILLA_KIND}`,
+			cites: [AINSLEY(17, 'to 1930 as estimated by Naanen (1993)'), ...(cite ? [cite] : [])]
+		})
+	),
+	...PRATTEN_RATES.map(([from, to, rate, stated, range, more, cite]) =>
+		manillas([from, to], rate, {
+			tier: stated ? 'C' : 'D',
+			source: 'pratten-2007',
+			...(range ? { range } : {}),
+			how: `${stated ? `${rate} manillas to the shilling, by David Pratten’s history of the region.` : `About ${rate} manillas to the shilling, measured off a graph in David Pratten’s history of the region, which redraws Naanen’s table (1993).`} ${more ? `${more} ` : ''}${MANILLA_KIND}`,
+			cites: [
+				...(cite ? [cite] : []),
+				...(stated ? [] : [PRATTEN(126, 'Shilling/Manilla exchange rate')]),
+				...(from === 1948 ? [BELL] : [])
+			]
+		})
+	),
+	manillas([1949, 1949], 4, {
+		tier: 'B',
+		source: 'bell-1950',
+		how: 'The government’s redemption, from 1 October 1948 to 31 March 1949: 3d for an Okpoho, by far the most common kind, or 4 to the shilling (derived). It paid 1d for an Okombo and a halfpenny for an Abi. From 1 April manillas were no longer money.',
+		cites: [BELL]
+	})
+];
+
 export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	// 154 years part the copy of Jónsbók's price list from the contracts of the 1470s.
 	{ id: 'X-ISV', hub: 'XAG', reach: 160, anchors: points('X-ISV', VADMAL) },
 	{ id: 'X-MBV', hub: 'GBP', reach: 60, anchors: points('X-MBV', BEAVER) },
 	{ id: 'X-LBN', hub: 'GBP', reach: 0, anchors: points('X-LBN', LABOUR) },
-	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) }
+	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) },
+	{ id: 'X-ETS', hub: 'X-ATT', reach: 10, anchors: points('X-ETS', SALT) },
+	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) }
 ];
 export const TRADE_UNIT_CITES = CITES;

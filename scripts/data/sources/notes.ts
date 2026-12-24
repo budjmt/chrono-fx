@@ -61,47 +61,17 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-ATT',
-		text: 'Bars of black salt (amoles) passed as money in Ethiopia. In 1841–42 merchants, whom Harris describes trading in enslaved people, bought them at twenty-five to a thaler on the Wollo and Argobba frontiers and sold them for more in Shoa. It is one reported purchase, with no weight for the bars, not a rate for the country. Gondar’s market has the most reports, in bars to the thaler: 22, often 15, in 1830; 28, then 22 when the salt road was cut, in 1833; 30 to 40 about 1840–43; 30 in 1861–62; 20 in 1881; and 5 to 6 in 1900, when raids had ruined its trade. The bars differed in weight, and the years between have no figure.',
+		text: 'Bars of black salt (amoles) passed as money in Ethiopia. In 1841–42 merchants, whom Harris describes trading in enslaved people, bought them at twenty-five to a thaler on the Wollo and Argobba frontiers and sold them for more in Shoa. It is one reported purchase, with no weight for the bars, not a rate for the country. Gondar’s market has the most reports, and its bars have an entry of their own, the Ethiopian salt bar.',
 		cites: [
 			doc('harris-1844-1', [
 				'they pass as a currency',
 				'being bought on the frontier at the rate of twenty-five for a German crown'
-			]),
-			read(
-				'Gobat, S. (1834). Journal of a Three Years’ Residence in Abyssinia. London: Hatchard, p. 76',
-				ia('journalathreeye00leegoog'),
-				'At Gondar it is worth twenty-two, but often not more than fifteen.'
-			),
-			read(
-				'Rüppell, E. Reise in Abyssinien, vol. 2, p. 231',
-				ia('reiseinabyssinie02rupp'),
-				'das Verhältniss des Thalers zum Salz von acht und zwanzig auf zwei und zwanzig Stück'
-			),
-			read(
-				'Ferret, P. V. A. and Galinier, J. G. (1847). Voyage en Abyssinie, vol. 1. Paris: Paulin, p. 453',
-				ia('voyageenabyssin00galigoog'),
-				'Quantité de sels pour un thalaris'
-			),
-			read(
-				'Heuglin, T. von (1868). Reise nach Abessinien. Jena: Costenoble, p. 252',
-				ia('reisenachabessin00heug'),
-				'in Gondar 30 Stücke für einen Thaler'
-			),
-			read(
-				'Rohlfs, G. (1883). Meine Mission nach Abessinien. Leipzig: Brockhaus, p. 267',
-				ia('meinemissionnac00rohlgoog'),
-				'Der Thaler hatte hier einen Werth von zwanzig Amolen.'
-			),
-			read(
-				'Powell-Cotton, P. H. G. (1902). A Sporting Trip through Abyssinia. London: Rowland Ward, p. 301',
-				ia('sportingtripthro00powe'),
-				'so low has the state of trade fallen that only five to six salts go to a dollar'
-			)
+			])
 		]
 	},
 	{
 		id: 'X-XWP',
-		text: 'Manillas, rings of copper alloy, were money in south-eastern Nigeria until the government bought them in, from 1 October 1948 to 31 March 1949. It paid 3d for an Okpoho, 1d for an Okombo and a halfpenny for an Abi: 4, 12 and 24 to the shilling (derived). About 32½ million were withdrawn. These are the rates of the redemption. Before it a manilla’s worth moved with the season and the palm-oil trade.',
+		text: 'Manillas, rings of copper alloy, were money in south-eastern Nigeria until the government bought them in, from 1 October 1948 to 31 March 1949. It paid 3d for an Okpoho, 1d for an Okombo and a halfpenny for an Abi: 4, 12 and 24 to the shilling (derived). About 32½ million were withdrawn. Before that a manilla’s worth moved with the season and the palm-oil trade. It has an entry of its own, the Manilla, with rates for 1900–49.',
 		cites: [
 			read(
 				'Bell, A. S., “The Manilla Token”, The Numismatist, August 1950, p. 521',

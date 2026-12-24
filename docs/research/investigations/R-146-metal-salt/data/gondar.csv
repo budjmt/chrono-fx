@@ -1,12 +1,17 @@
 date,bars_low,bars_high,condition,source,page,image_checked,tier
+1769,8,8,"at a medium 8 per pataka; town not named, his Gondar gold prices agree",Bruce 1804 vol 7,64,yes,C
+1814,10,20,general statement; year inferred,Pearce 1820 (Bombay Transactions vol 2),57,yes,D
 1818-03,6,10,"sometimes ten, at times six; hearsay, written in Adwa",Pearce 1831 vol 2,200,yes,D
 1830-03,15,22,"22, often not more than 15; written at Debaree",Gobat 1834,76,yes,C
 1833-03/04,28,28,before the salt road was cut,Rüppell vol 2,231,yes,C
 1833-03/04,22,22,after the salt road was cut,Rüppell vol 2,231,yes,C
-1835–1836,20,20,Gondar price list; year inferred,Combes and Tamisier vol 4,111,yes,C
-1839–1843,28,32,mission table; seen only in Pankhurst,Lefebvre via Pankhurst 1962,226,text only,D
+1836,20,20,Gondar price list; year inferred from the journey,Combes and Tamisier vol 4,111,yes,C
+1839–1843,28,32,mission table,"Lefebvre vol 2, Notice sur le commerce",82,yes,C
 1840–1843,30,40,table by town,Ferret and Galinier vol 1,453,yes,C
-1861–1862,30,30,usual price; year inferred,Heuglin 1868,252,yes,C
-1881-02,20,20,market of Gondar,Rohlfs 1883,267,yes,C
+1862,30,30,usual price; year inferred,Heuglin 1868,252,yes,C
+1873–1874,9,10,told to him on the road,Raffray 1876,188,yes,D
+1879-05,10,10,market of Gondar; month inferred; bars of about 400 g,Matteucci 1880,168,yes,C
 1880–1881,20,30,general statement,Rohlfs 1883,184,text only,D
+1881-02,20,20,market of Gondar,Rohlfs 1883,267,yes,C
 1900,5,6,after the Dervish raids,Powell-Cotton 1902,301,yes,C
+1929,5,7,market of Gondar; year inferred from letters he prints,Norden c. 1930,144,yes,C

@@ -166,7 +166,7 @@ describe('golden: Osaka’s rice in silver monme (R-143)', () => {
 	});
 });
 
-describe('golden: units without coins of their own (R-144, R-145, R-147)', () => {
+describe('golden: units without coins of their own (R-144 to R-147)', () => {
 	const OZ = 31.1034768;
 	const of = (id: string, y: number, to: string, m: 'cti' | 'itc' = 'cti') =>
 		amount(run(1, id, y, to, y, m));
@@ -196,13 +196,17 @@ describe('golden: units without coins of their own (R-144, R-145, R-147)', () =>
 		near(of('X-MBV', 1713, 'GBP'), 5.03 / 20, 1e-4);
 		near(of('X-MBV', 1740, 'GBP'), 7.88 / 20, 1e-4);
 		near(of('X-MBV', 1763, 'GBP'), 16.34 / 20, 1e-4);
-		// The company's sales, then the North West Company's invoices: 19s, 9s 5d, 22s 1d; 18s 4d.
-		near(of('X-MBV', 1784, 'GBP'), 19 / 20, 1e-4);
-		near(of('X-MBV', 1788, 'GBP'), (9 + 5 / 12) / 20, 1e-4);
-		near(of('X-MBV', 1808, 'GBP'), (22 + 1 / 12) / 20, 1e-4);
+		// The company's sales, then the North West Company's invoices. The sales'
+		// 19s, 9s 5d and 22s 1d are taken as a pound's, for skins of 1¼ lb.
+		near(of('X-MBV', 1784, 'GBP'), (19 * 1.25) / 20, 1e-4);
+		near(of('X-MBV', 1788, 'GBP'), ((9 + 5 / 12) * 1.25) / 20, 1e-4);
+		near(of('X-MBV', 1808, 'GBP'), ((22 + 1 / 12) * 1.25) / 20, 1e-4);
 		near(of('X-MBV', 1792, 'GBP'), 35628.55 / 38930, 1e-4);
 		near(of('X-MBV', 1802, 'GBP'), 62 / 3 / 20, 1e-4);
 		near(of('X-MBV', 1804, 'GBP'), 16.8 / 20, 1e-4);
+		// 1806–07 between London's prices of 1802 and 1808, not from Quebec's of 1803–05.
+		const [y1802, y1808] = [62 / 3 / 20, ((22 + 1 / 12) * 1.25) / 20];
+		near(of('X-MBV', 1807, 'GBP'), y1802 * (y1808 / y1802) ** (5 / 6), 1e-4);
 		near(of('X-MBV', 1818, 'GBP'), 30 / 20, 1e-4);
 		near(of('X-MBV', 1820, 'GBP'), 25 / 20, 1e-4);
 		// A skin's price to 1836, and the company's unit after.
@@ -220,6 +224,35 @@ describe('golden: units without coins of their own (R-144, R-145, R-147)', () =>
 		for (const y of [1832, 1834]) near(of('X-LBN', y, 'GBP'), 1 / 40, 1e-6);
 		near(of('X-LBN', 1833, 'GBP'), 4.5 / 240, 1e-4);
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
+	});
+
+	it('Ethiopia’s salt bars at Gondar, in Maria Theresa thalers', () => {
+		const bars = { 1769: 8, 1814: 15, 1818: 8, 1830: 18.5, 1833: 25, 1836: 20, 1841: 32.5 };
+		const later = { 1862: 30, 1874: 9.5, 1879: 10, 1881: 20, 1900: 5.5, 1929: 6 };
+		for (const [y, n] of Object.entries({ ...bars, ...later }))
+			near(of('X-ETS', Number(y), 'X-ATT'), 1 / n, 1e-6);
+		expect(run(1, 'X-ETS', 1833, 'X-ATT', 1833, 'cti')).toMatchObject({ tier: 'C' });
+		// Joined in 1830–43 and 1873–79 only.
+		for (const y of [1831, 1838, 1876])
+			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti')).toMatchObject({ tier: 'E' });
+		for (const y of [1771, 1816, 1825, 1850, 1868, 1880, 1890, 1915])
+			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti').ok).toBe(false);
+	});
+
+	it('Nigeria’s manillas to the shilling', () => {
+		const rates = { 1900: 9.6, 1901: 16, 1905: 16, 1912: 12, 1920: 6.5, 1925: 5.5, 1929: 12.5 };
+		const later = { 1931: 16.8, 1934: 20, 1936: 6.5, 1939: 13, 1943: 8, 1946: 5, 1948: 4.75 };
+		for (const [y, n] of Object.entries({ ...rates, ...later, 1949: 4 }))
+			near(of('X-NGM', Number(y), 'GBP'), 1 / (20 * n), 1e-6);
+		for (const [y, tier] of [
+			[1900, 'C'],
+			[1918, 'D'],
+			[1934, 'C'],
+			[1941, 'D'],
+			[1949, 'B']
+		] as const)
+			expect(run(1, 'X-NGM', y, 'GBP', y, 'cti')).toMatchObject({ tier });
+		for (const y of [1899, 1950]) expect(run(1, 'X-NGM', y, 'GBP', y, 'cti').ok).toBe(false);
 	});
 
 	it('the transferable rouble at the Soviet rouble’s official rate, then the Comecon bank’s', () => {

@@ -75,15 +75,15 @@ clear rights before reuse. No images or prose for redistribution.
   “four rods to one shilling” from five manilla types spanning “four to
   twenty-four”. Tier B for the official summary. No assignments of individual
   manilla types from the extremes. Only applies where previously current.
-* P. [Palm Oil and Protest, p. 43 n. 54](https://cwas.uestc.edu.cn/__local/B/95/5B/E593EB885D7B6C223E98B3FECAB_6FF7F431_7B1A54.pdf?e=.pdf#page=55)
+* P. Palm Oil and Protest, p. 43 n. 54
   gives the Opobo hinterland sequence including “9 per shilling in 1909”.
-  [pp. 49–50 nn. 37–39](https://cwas.uestc.edu.cn/__local/B/95/5B/E593EB885D7B6C223E98B3FECAB_6FF7F431_7B1A54.pdf?e=.pdf#page=61)
+  pp. 49–50 nn. 37–39
   repeat the first figure and add 1913 and Azumini. A bottle priced at 6d
   in Opobo cost three pieces in Azumini in 1912. **Derived** at the local
   quote that is 3 × 12 / 7 ≈ 5.14d. Do not force cross-market parity.
-  [p. 92 n. 7](https://cwas.uestc.edu.cn/__local/B/95/5B/E593EB885D7B6C223E98B3FECAB_6FF7F431_7B1A54.pdf?e=.pdf#page=104)
+  p. 92 n. 7
   gives “from 10 to 7” April to June 1916 in an Opobo discussion. No May
-  observation. [pp. 97–98 nn. 44, 48](https://cwas.uestc.edu.cn/__local/B/95/5B/E593EB885D7B6C223E98B3FECAB_6FF7F431_7B1A54.pdf?e=.pdf#page=109)
+  observation. pp. 97–98 nn. 44, 48
   give Calabar and later regional rates including “6 or 7” in 1924.
   Town unknown in the last three. Tier C for named markets, D for inferred
   locations. The 1929 Ukana figure agrees with one regional alternative.

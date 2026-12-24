@@ -893,6 +893,101 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context: 'Iceland’s homespun in 1782: ells to the specie dollar, in a regulation on rents.'
 	},
+	'bruce-1804': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1769–70: how many a Maria Theresa thaler bought.'
+	},
+	'pearce-1820': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Ethiopia’s salt bars at Gondar, about 1814: how many a Maria Theresa thaler bought.'
+	},
+	'pearce-1831': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Ethiopia’s salt bars at Gondar, 1818: how many a Maria Theresa thaler bought.'
+	},
+	'gobat-1834': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1830: how many a Maria Theresa thaler bought.'
+	},
+	'ruppell-1840': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1833: how many a Maria Theresa thaler bought.'
+	},
+	'combes-tamisier-1838': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1836: how many a Maria Theresa thaler bought.'
+	},
+	'ferret-galinier-1847': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Ethiopia’s salt bars at Gondar, 1839–43, with Lefebvre’s: how many a Maria Theresa thaler bought.'
+	},
+	'heuglin-1868': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1862: how many a Maria Theresa thaler bought.'
+	},
+	'raffray-1876': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Ethiopia’s salt bars at Gondar, 1873–74: how many a Maria Theresa thaler bought.'
+	},
+	'matteucci-1880': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1879: how many a Maria Theresa thaler bought.'
+	},
+	'rohlfs-1883': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1881: how many a Maria Theresa thaler bought.'
+	},
+	'powell-cotton-1902': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, 1900: how many a Maria Theresa thaler bought.'
+	},
+	'norden-1930': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Ethiopia’s salt bars at Gondar, about 1929: how many a Maria Theresa thaler bought.'
+	},
+	'southern-nigeria-1900': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The manilla of south-eastern Nigeria in 1900: its average value in pence, by the government’s report.'
+	},
+	'southern-nigeria-1901': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The manilla of south-eastern Nigeria in 1901: its approximate value in pence, by the government’s report.'
+	},
+	'ainsley-2019': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The manilla of south-eastern Nigeria in 1902–30, to the shilling: Naanen’s estimates (1993), as this paper’s graph plots them.'
+	},
+	'pratten-2007': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The manilla of south-eastern Nigeria in 1931–48, to the shilling: some years stated, the rest measured off a graph.'
+	},
+	'bell-1950': {
+		group: 'fx',
+		tier: 'B',
+		context: 'What the government of Nigeria paid for manillas in 1948–49.'
+	},
 	'hope-2016': {
 		group: 'fx',
 		tier: 'D',

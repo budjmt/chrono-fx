@@ -1868,6 +1868,258 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/LovsamlingforIsl000195669v4IslaReyk'
 		}
 	},
+	'bruce-1804': {
+		id: 'bruce-1804',
+		name: 'Bruce, Travels to Discover the Source of the Nile (1804): salt bars at Gondar, 1769–70',
+		url: 'https://archive.org/details/b22012254_0007',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Bruce, J.',
+			date: '1804',
+			title: 'Travels to Discover the Source of the Nile',
+			detail: '2nd ed., vol. 7, p. 64',
+			url: 'https://archive.org/details/b22012254_0007'
+		}
+	},
+	'pearce-1820': {
+		id: 'pearce-1820',
+		name: 'Pearce, A Small but True Account of the Ways and Manners of the Abyssinians (1820): salt bars at Gondar, about 1814',
+		url: 'https://archive.org/details/s6id13658330',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Pearce, N.',
+			date: '1820',
+			title: 'A Small but True Account of the Ways and Manners of the Abyssinians',
+			detail: 'Transactions of the Literary Society of Bombay, vol. 2, p. 57 of the reprint',
+			url: 'https://archive.org/details/s6id13658330'
+		}
+	},
+	'pearce-1831': {
+		id: 'pearce-1831',
+		name: 'Pearce, The Life and Adventures of Nathaniel Pearce (1831): salt bars at Gondar, 1818',
+		url: 'https://archive.org/details/lifeandadventur00coffgoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Pearce, N.',
+			date: '1831',
+			title: 'The Life and Adventures of Nathaniel Pearce',
+			detail: 'vol. 2, p. 200',
+			url: 'https://archive.org/details/lifeandadventur00coffgoog'
+		}
+	},
+	'gobat-1834': {
+		id: 'gobat-1834',
+		name: 'Gobat, Journal of a Three Years’ Residence in Abyssinia (1834): salt bars at Gondar, 1830',
+		url: 'https://archive.org/details/journalathreeye00leegoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Gobat, S.',
+			date: '1834',
+			title: 'Journal of a Three Years’ Residence in Abyssinia',
+			detail: 'p. 76',
+			url: 'https://archive.org/details/journalathreeye00leegoog'
+		}
+	},
+	'ruppell-1840': {
+		id: 'ruppell-1840',
+		name: 'Rüppell, Reise in Abyssinien (1840): salt bars at Gondar, 1833',
+		url: 'https://archive.org/details/reiseinabyssinie02rupp',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Rüppell, E.',
+			date: '1840',
+			title: 'Reise in Abyssinien',
+			detail: 'vol. 2, p. 231',
+			url: 'https://archive.org/details/reiseinabyssinie02rupp'
+		}
+	},
+	'combes-tamisier-1838': {
+		id: 'combes-tamisier-1838',
+		name: 'Combes, Voyage en Abyssinie (1838): salt bars at Gondar, 1836',
+		url: 'https://archive.org/details/voyageenabyssin03goog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Combes, E. and Tamisier, M.',
+			date: '1838',
+			title: 'Voyage en Abyssinie',
+			detail: 'vol. 4, p. 111',
+			url: 'https://archive.org/details/voyageenabyssin03goog'
+		}
+	},
+	'ferret-galinier-1847': {
+		id: 'ferret-galinier-1847',
+		name: 'Ferret, Voyage en Abyssinie (1847): salt bars at Gondar, 1839–43, with Lefebvre’s',
+		url: 'https://archive.org/details/voyageenabyssin00galigoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Ferret, P. V. A. and Galinier, J. G.',
+			date: '1847',
+			title: 'Voyage en Abyssinie',
+			detail: 'vol. 1, p. 453',
+			url: 'https://archive.org/details/voyageenabyssin00galigoog'
+		}
+	},
+	'heuglin-1868': {
+		id: 'heuglin-1868',
+		name: 'Heuglin, Reise nach Abessinien (1868): salt bars at Gondar, 1862',
+		url: 'https://archive.org/details/reisenachabessin00heug',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Heuglin, T. von',
+			date: '1868',
+			title: 'Reise nach Abessinien',
+			detail: 'p. 252',
+			url: 'https://archive.org/details/reisenachabessin00heug'
+		}
+	},
+	'raffray-1876': {
+		id: 'raffray-1876',
+		name: 'Raffray, Abyssinie (1876): salt bars at Gondar, 1873–74',
+		url: 'https://archive.org/details/abyssinie00raff',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Raffray, A.',
+			date: '1876',
+			title: 'Abyssinie',
+			detail: 'p. 188',
+			url: 'https://archive.org/details/abyssinie00raff'
+		}
+	},
+	'matteucci-1880': {
+		id: 'matteucci-1880',
+		name: 'Matteucci, In Abissinia (1880): salt bars at Gondar, 1879',
+		url: 'https://archive.org/details/inabissiniaviag01mattgoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Matteucci, P.',
+			date: '1880',
+			title: 'In Abissinia',
+			detail: 'p. 168',
+			url: 'https://archive.org/details/inabissiniaviag01mattgoog'
+		}
+	},
+	'rohlfs-1883': {
+		id: 'rohlfs-1883',
+		name: 'Rohlfs, Meine Mission nach Abessinien (1883): salt bars at Gondar, 1881',
+		url: 'https://archive.org/details/meinemissionnac00rohlgoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Rohlfs, G.',
+			date: '1883',
+			title: 'Meine Mission nach Abessinien',
+			detail: 'p. 267',
+			url: 'https://archive.org/details/meinemissionnac00rohlgoog'
+		}
+	},
+	'powell-cotton-1902': {
+		id: 'powell-cotton-1902',
+		name: 'Powell-Cotton, A Sporting Trip through Abyssinia (1902): salt bars at Gondar, 1900',
+		url: 'https://archive.org/details/sportingtripthro00powe',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Powell-Cotton, P. H. G.',
+			date: '1902',
+			title: 'A Sporting Trip through Abyssinia',
+			detail: 'p. 301',
+			url: 'https://archive.org/details/sportingtripthro00powe'
+		}
+	},
+	'norden-1930': {
+		id: 'norden-1930',
+		name: 'Norden, Durch Abessinien und Erythräa (1930): salt bars at Gondar, about 1929',
+		url: 'https://digi.econbiz.de/viewer/fullscreen/1835107648/168',
+		license: 'Rights not evaluated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Norden, H.',
+			date: '1930',
+			title: 'Durch Abessinien und Erythräa',
+			detail: 'p. 144',
+			url: 'https://digi.econbiz.de/viewer/fullscreen/1835107648/168'
+		}
+	},
+	'southern-nigeria-1900': {
+		id: 'southern-nigeria-1900',
+		name: 'Southern Nigeria, Report for 1900: the manilla in pence',
+		url: 'https://www.wasc.org.uk/Colonial%20reports/Southern%20Nigeria%20colonial%20report%201900.pdf',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Colonial Office',
+			date: '1901',
+			title: 'Southern Nigeria: Report for 1900',
+			detail: 'Colonial Reports, Annual, no. 353, p. 8',
+			url: 'https://www.wasc.org.uk/Colonial%20reports/Southern%20Nigeria%20colonial%20report%201900.pdf'
+		}
+	},
+	'southern-nigeria-1901': {
+		id: 'southern-nigeria-1901',
+		name: 'Southern Nigeria, Report for 1901: the manilla in pence',
+		url: 'https://www.wasc.org.uk/Nigeria%20history%20docs/Annual%20reports%20SN/SN%20report%201901.pdf',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Colonial Office',
+			date: '1902',
+			title: 'Southern Nigeria: Report for 1901',
+			detail: 'p. 6',
+			url: 'https://www.wasc.org.uk/Nigeria%20history%20docs/Annual%20reports%20SN/SN%20report%201901.pdf'
+		}
+	},
+	'ainsley-2019': {
+		id: 'ainsley-2019',
+		name: 'Ainsley, Strategic Regulation of Alternative Currencies (2019): Naanen’s manilla rates, 1902–30',
+		url: 'https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Ainsley, C.',
+			date: '2019',
+			title: 'Strategic Regulation of Alternative Currencies',
+			detail: 'working paper, figure 1, p. 18',
+			url: 'https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf'
+		}
+	},
+	'pratten-2007': {
+		id: 'pratten-2007',
+		name: 'Pratten, The Man-Leopard Murders (2007): manillas to the shilling, 1931–48',
+		url: 'https://ora.ox.ac.uk/objects/uuid%3A40f3d06b-1626-4793-b1c4-62265f7c4611/files/m0cfd973d012521057c47ac06c7477e66',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Pratten, D.',
+			date: '2007',
+			title: 'The Man-Leopard Murders',
+			detail: 'figure 3.4, p. 126, and pp. 179–180 and 258',
+			url: 'https://ora.ox.ac.uk/objects/uuid%3A40f3d06b-1626-4793-b1c4-62265f7c4611/files/m0cfd973d012521057c47ac06c7477e66'
+		}
+	},
+	'bell-1950': {
+		id: 'bell-1950',
+		name: 'Bell, The Manilla Token (1950): the redemption of 1948–49',
+		url: 'https://archive.org/details/Numismatist1950August',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bell, A. S.',
+			date: '1950',
+			title: 'The Manilla Token',
+			detail: 'The Numismatist, August 1950, p. 521',
+			url: 'https://archive.org/details/Numismatist1950August'
+		}
+	},
 	'hope-2016': {
 		id: 'hope-2016',
 		name: 'Hope, Britain and the Fur Trade (2016): beaver at the Hudson’s Bay Company’s sales, 1783–1808',

@@ -3000,6 +3000,8 @@ notes), which need a decision on scope (spec §2).
   [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
 - **Their gaps, searched again (2026-12-24):** the transferable rouble at the Comecon bank's own rates for 1985–90 (B; 1990 C), where 1990 had the
   Soviet rouble's; vaðmál for 1496–1571 and 1782; the Made Beaver for 1783–89, 1792–1802, 1808 and 1862–1908, with 1782 dropped; and a labour
-  note's discount in 1833. The manilla's redemption of 1948–49 and salt bars at Gondar are notes (`sources/notes.ts`), not rates.
+  note's discount in 1833.
+- **Manillas and salt bars as units (2026-12-24, R-146):** `X-NGM`, 1900–49, in sterling, and `X-ETS`, at Gondar's market, 1769–1929, in Maria Theresa thalers.
+  The Made Beaver of 1783–89, 1796–1801 and 1808 is now reckoned from a price by the pound, a quarter higher (inference). Evidence in the same file.
 - **The second Bosnian dinar's date (2026-12-24, R-125):** 15 July 1994, not August. The Constitutional Court (AP 991/14, _Službeni glasnik BiH_ 20/17)
   quotes the decree in _Službeni list RBiH_ 16/94: 10,000 old dinars to one new, applied from 15 July. The notes came out in August.

@@ -1,6 +1,6 @@
-# Exchange rates for five units
+# Exchange rates for seven units
 
-Claude Code, 2026-12-24, at the user's request. All five are in the app (`trade-units.ts`, `daily.ts`). **Derived** marks our arithmetic.
+Claude Code, 2026-12-24, at the user's request. All seven are in the app (`trade-units.ts`, `daily.ts`). **Derived** marks our arithmetic.
 "Extract" marks a source read only in a search result.
 
 ## Vaðmál (`X-ISV`), 930–1785
@@ -37,7 +37,7 @@ Claude Code, 2026-12-24, at the user's request. All five are in the app (`trade-
 | Years     | Value                  | Source                                                                                 |
 | --------- | ---------------------- | -------------------------------------------------------------------------------------- |
 | 1713–1763 | 4.55 to 16.34s, yearly | a skin in London ([extract](data/beaver-london.csv); Carlos and Lewis, table 1)           |
-| 1783–89, 1796–1801, 1808 | 9s 5d to 22s 1d, yearly, or up to a quarter more | Hope, _Britain and the Fur Trade_ (2016), pp. 174–175, fig. 4.4: good parchment beaver at the company's sales ([table](data/beaver-1783-1808.csv)) |
+| 1783–89, 1796–1801, 1808 | 11s 9d to 27s 7d, yearly (derived): the printed 9s 5d to 22s 1d a pound at 1¼ lb a skin | Hope, _Britain and the Fur Trade_ (2016), pp. 174–175, fig. 4.4: good parchment beaver at the company's sales ([table](data/beaver-1783-1808.csv)) |
 | 1792–95 | 18s 3d to 18s 10d | _Part of Dispatch from George Simpson_ (1947), pp. 123–126: the North West Company's invoices under one contract (derived) |
 | 1802 | 20s 8d | Davidson, _The North West Company_ (1918), p. 283: shipped in 1801, 15s 6d a pound in London, at Gray's 1⅓ lb a skin (derived) |
 | 1803–05 | 16s 10d | Gray, _Letters from Canada_ (1809), p. 173: 99,076 skins of 1⅓ lb at 14s a pound, Halifax currency, at Quebec (derived at 0.9) |
@@ -56,9 +56,12 @@ Claude Code, 2026-12-24, at the user's request. All five are in the app (`trade-
 - **Two meanings, kept apart.** To 1836 it is a skin, at its price in England. From 1837 it is the company's own unit. Innis (p. 324) has the unit made necessary by the fall in beaver, from 30–32s a pound
   in 1837 to 7–8s in 1854, and values it at 1–2s. A _Washington Historical Quarterly_ article dates the split the same, at 25–50 cents. So the rate drops nineteenfold at 1837, and the two aren't joined.
 - **Page images checked:** Umfreville, Davidson, Gray, McLoughlin, Innis, Russell, and all those of 1783–1808 and 1862–1908 above. The scans' text misreads Gray's total and McLoughlin's average.
-- **Hope's unit is unsettled.** The thesis says "one parchment beaver skin", but the company sold by the pound (Dobbs, 1744, p. 199), and its cub skins, half the weight, fetch as much as whole ones. If it is a
-  pound, a skin of 1¼ lb (Umfreville, p. 89) was a quarter dearer. The printed figure is entered, with that as the end of the range. The Fur Sale Books (HBCA A.48/6-7) would settle it. Only four of its years are printed; the rest are measured off the graph.
-- **Replaced 2026-12-24:** 1782 (9s 1d, Umfreville, p. 75: all furs counted in beaver, not a skin's price); 1788 (9s) and 1789 (10s 2d), Canadian skins of one season (Davidson, p. 270), which agree with the sales' 9s 5d and 11s 3d.
+- **Hope's prices are taken as a pound's, not a skin's (inference, changed 2026-12-24).** The thesis says "one parchment beaver skin". Against it: the company's bidding rule, "sixteen lots beaver, each two hundred skins, at 11/ per pound" (Innis, p. 131), and its
+  accounts of 1738–39, 69,911 pounds at 5s 5¼d, which make exactly the £19,007 stated (p. 144; page images checked). Cub skins, half the weight, beat whole ones in 1799, 1800 and 1808. Its beaver revenue over the skins imported (Poland, 1892, pp. xxii–xxiv)
+  gives about 1.4 units a skin in 1796–1808, but about 1.1 in 1783–88, which fits either (derived). For a skin: Canada's skins at 9s in 1788, and the archive's "price per skin" for all furs in its books of 1762–81. The range runs from the printed figure to 1½ lb a skin.
+  One beaver page of the Fur Sale Books (HBCA A.48/6-7) or of TNA CO 135/4 (1787–89; online by subscription) would settle it. Four of the years are printed; the rest are measured off the graph, and a second measurement agrees within a penny.
+- **Lines between points:** 1806–07 joins London's prices of 1802 and 1808, not Quebec's of 1803–05. 1821–26 rises, though in May 1822 the company wrote that "buyers talk of a reduction of ⅓" (_Minutes of Council, 1821–31_, p. 331). 1764–82 hides nineteen unknown years.
+- **Replaced 2026-12-24:** 1782 (9s 1d, Umfreville, p. 75: all furs counted in beaver, not a skin's price); 1788 (9s) and 1789 (10s 2d), Canadian skins of one season (Davidson, p. 270), which are near the sales' printed 9s 5d and 11s 3d.
 - **Left out:** "fine" beaver in 1804–08, 21s 7d to 28s 7d (Carlos, 1981, n. 28), a higher grade; 1817, £1,121 for 640 skins (Davidson, p. 166), a customs value; 1823, 18–27s for beaver and otter together (_Dispatch_, p. 131).
 - **Conflicts, 1848–75:** 4s "a skin" charged at Methy Portage in June 1848 (Richardson, vol. 1, p. 108), and about a dollar at Long Lake in the mid-1870s (Hunter, p. 260). Districts differed.
 - **Check:** the company's agents had beaver at "upwards of 35/ Stg. p. lb." in London in April 1828, and at 46s 11d a skin for China (_Dispatch from George Simpson_, 1829, pp. 141, 147). McLoughlin
@@ -79,8 +82,9 @@ Claude Code, 2026-12-24, at the user's request. All five are in the app (`trade-
   page image, as the scan's text misreads both sums. C.
 - 1833 at 53⅓, D: "no more than fourpence-halfpenny" for a note of sixpence (Simkins, _The Crisis_ III 131, 21 December 1833). It is one member's estimate, and a ceiling. The app's range stops there, as no lower figure was found.
 - 1834 at 40, D, the exchange's own rate: a ticket of 1s 6d for a shilling and a note (_The Crisis_ IV 96, 28 June 1834). The range runs to 53⅓. No notes were issued after 31 May 1834, and holders were to bring them in by 12 July.
-- The move to Charlotte Street "soon put the labour notes to a discount" (Hennell, 1844, p. 155) and they "began to depreciate" (_Britannica_, 1911).
-- **Gap:** _The Crisis_, vol. II (January to August 1833), was not found.
+- **The exchange itself kept to sixpence:** tickets were a shilling and a note, or 1s 6d, in October 1833 (_The Crisis_ III 64) as in June and August 1834 (IV 96, 136). So 1834 against 1833 is a change of basis, not a recovery.
+- **When the discount began:** "by the 3rd of January 1833 … the notes had fallen so much below par" (Sargant, _Robert Owen_, 1860, p. 314). Hennell (1844, p. 155) puts it after the later move to Charlotte Street. Neither gives a figure, nor does Holyoake (1875, pp. 166–167). No rate was found for the Birmingham exchange.
+- **Gap:** _The Crisis_, vol. II (January to August 1833), is on Google Books (WJQqAAAAMAAJ), which refuses automated requests. A person could open it.
 
 ## Transferable rouble (`X-TRR`), 1964–1990
 
@@ -101,13 +105,53 @@ Claude Code, 2026-12-24, at the user's request. All five are in the app (`trade-
 - The dollar is Danyi's private quotation: in tax pengő for July (C, D from the 25th), and before that in pengő over the index (derived).
 - On 31 July the market's 2.3 thousand million to the dollar and the forint's 2.35 agree.
 
-## Manillas and salt bars (R-146)
+## Manillas (`X-NGM`), 1900–1949 (R-146)
 
-Shown as notes on the British West African pound (`X-XWP`) and the Maria Theresa thaler (`X-ATT`), not as currencies. Whether they become units with rates is open.
+One ordinary market manilla of south-eastern Nigeria, in manillas to the shilling. The kind isn't fixed: the sources before 1948 name none.
 
+| Years | Rate | Tier | Source |
+| --- | --- | --- | --- |
+| 1900 | 9.6 | C | _Southern Nigeria, Report for 1900_, p. 8: 1¼d on average (derived) |
+| 1901 | 16 | C | _Report for 1901_, p. 6: about ¾d (derived) |
+| 1902–30 | 5.5 to 16, yearly | C; D in 1903 and 1915–24 | Naanen's table (1993), exact from the coordinates of Ainsley's vector graph (2019, fig. 1) |
+| 1934, 1938–40, 1943, 1946 | 20, 13, 8, 5 | C | Pratten (2007), pp. 179 and 258 |
+| other years of 1931–48 | 4.75 to 16.8 | D | measured off Pratten's fig. 3.4, p. 126, which redraws Naanen's table |
+| 1949 | 4 | B | the redemption, for the Okpoho |
+
+- **Checks:** the two graphs agree within about 2% in 30 of 31 years; 1903 has 11 in one and 11½ in the other. That checks the copying, not Naanen's rates. Both official reports give his figures for 1900 and 1901.
+- **1900 to 1901** may be partly a change of kind: ¾d was later the legal rate of the small atorni (inference).
+- **1915–24** is one figure, not a market record. Ikot Ekpene had 5 to a silver shilling in 1920, and 3½ to a brass one or a note (Toby, 2023, p. 93).
+- **Local rates differ:** Ukana had 7, 7, 8 and 12 in 1928–31 (Toby, p. 94), against 12½ and 16.8. Pratten's text has 5 for 1936, his graph 6.5.
+- **Before 1900, none.** Hutchinson (1858, p. 255) has 3d at Bonny and Brass, what one cost in trade. Bonny's 40 to an iron bar (1699) is a barter tariff.
+- **Leads:** Naanen, 1993, p. 431, behind a paywall; Martin, _Palm Oil and Protest_ (1988), which may have its own series for 1931–38 (library copy); Cd. 6427 (1912).
 - **Manilla redemption, 1 October 1948 – 31 March 1949, B:** Okpoho 3d, Okombo 1d, Abi ½d, or 4, 12 and 24 to the shilling (derived). Bell, _The Numismatist_, August 1950, p. 521. About 32½ million were
   withdrawn, at a net cost of about £284,000 (_Annual Report on Nigeria_, 1949, p. 37).
 - **Legal rates, 1904:** atorni 16, awirawu 6, abbie 12, ama-ogono 24 and perkule 4 to the shilling (_Southern Nigeria, Report for 1904_, p. 12). Abbie was 12 then and Abi 24 in 1948, so types can't be joined by name.
-- **Not used:** a yearly rate for 1900–48, only as a graph (Pratten, 2007, fig. 3.4, p. 126), a regional average with no type named. Its table is Naanen, 1993, p. 431, behind a paywall.
-- **Salt bars at Gondar, to the thaler** ([table](../R-146-metal-salt/data/gondar.csv)): 6–10 in 1818, 15–22 in 1830, 28 then 22 in 1833, 20 in 1835–36, 30–40 in 1840–43, 30 in 1861–62, 20 in 1881 and 5–6 in 1900. The years between have none.
-- **Corrections to R-146's data:** Sapeto's list looks copied from Lefebvre's of 1839–43 (inference), so isn't of the 1880s; the Entshetqab rows belong to about 1832.
+- **Corrections to R-146's data:** Talbot's rates for the Awarawu and Igbiki are of about 1930, not 1916 (_Tribes of the Niger Delta_, p. 284). Links to a copy of Martin's book that looked unauthorised were removed; its pages want checking in a library copy. Sapeto's list looks copied from Lefebvre's of 1839–43 (inference), so isn't of the 1880s; the Entshetqab rows belong to about 1832.
+
+## Salt bars at Gondar (`X-ETS`), 1769–1929 (R-146)
+
+Bars to the Maria Theresa thaler ([table](../R-146-metal-salt/data/gondar.csv)). Page images checked for every point.
+
+| Year | Bars | Tier | Source |
+| --- | --- | --- | --- |
+| 1769–70 | 8 (7.2–8) | C | Bruce, vol. 7, p. 64. The list names no town, but his gold prices at Gondar agree (derived) |
+| about 1814 | 10–20 | D | Pearce, _Transactions of the Literary Society of Bombay_ 2, p. 57 |
+| 1818 | 6–10 | D | Pearce, _Life_, vol. 2, p. 200, from Adwa |
+| 1830 | 15–22 | C | Gobat, p. 76 |
+| 1833 | 28, then 22 | C | Rüppell, vol. 2, p. 231 |
+| 1836 | 20 | C | Combes and Tamisier, vol. 4, p. 111 |
+| 1839–43 | 28–40 | C | Lefebvre, vol. 2, p. 82 (28–32); Ferret and Galinier, vol. 1, p. 453 (30–40) |
+| 1862 | 30 | C | Heuglin, p. 252 |
+| 1873–74 | 9–10 | D | Raffray, p. 188, told to him on the road |
+| 1879 | 10 | C | Matteucci, p. 168 |
+| 1881 | 20 | C | Rohlfs, p. 267 |
+| 1900 | 5–6 | C | Powell-Cotton, p. 301 |
+| 1929 | 5–7 | C | Norden, p. 144. Others print 1921, the Ethiopian year |
+
+- Where a source gives a range, the middle is entered (derived).
+- **Joined (E) only in 1830–43 and 1873–79.** Elsewhere reports are too far apart or disagree: 10 in 1879 and 20 in 1881, with bars of about 400 g and 750 g.
+- **Gondar only.** In 1900 a thaler bought about 4–5 at Addis Ababa, 15 at Adwa and about 22 at Makale, near the salt (Powell-Cotton; Wylde; scans' text). At Adwa bars were goods, not money (Rohlfs, p. 161).
+- **Left out:** 3.4 in the civil war of June 1771 (Bruce, derived), and Magdala in 1867, 5 (Blanc, pp. 248–249).
+- **No fixed weight:** about 400 g to 1.3 kg. Money by 1520 (Alvarez, in Pankhurst, 1962, p. 214), and in parts of the south into the 1970s (Smidt, 2022, p. 236).
+- **Gaps:** 1771–1813, 1844–61, 1882–99 and 1901–28. Leads: Lejean (1872); Cheesman (1936), p. 184; British consular reports before 1914.

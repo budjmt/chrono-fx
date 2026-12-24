@@ -3463,7 +3463,7 @@ export interface AncientAnchor {
 export interface AncientSeries {
 	id: string;
 	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
-	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW';
+	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT';
 	reach: number;
 	anchors: AncientAnchor[];
 }
