@@ -39,6 +39,8 @@ export interface SessionDeps {
 	loadDetails: (fetch: Fetch) => Promise<Details>;
 	loadLiveRates: typeof defaultLoadLiveRates;
 	hasTemporal: () => boolean;
+	/** Whether the browser has a connection, as far as it knows. */
+	online: () => boolean;
 }
 
 export const HISTORY_ERROR = 'Couldn’t load historical data. Check your connection and try again.';
@@ -91,6 +93,8 @@ export class AppSession {
 	linkProblems = $state.raw<LinkProblem[]>([]);
 	noTemporal = $state(false);
 	ratesNotice = $state<string>();
+	/** Live rates couldn't be fetched for want of a connection (U7). */
+	offline = $state(false);
 	/** Currencies whose live rate was unavailable, served from the bundled snapshot. */
 	staleRates = $state.raw<ReadonlySet<CurrencyId>>(new Set());
 
@@ -121,6 +125,7 @@ export class AppSession {
 			loadDetails: defaultLoadDetails,
 			loadLiveRates: defaultLoadLiveRates,
 			hasTemporal: defaultHasTemporal,
+			online: () => typeof navigator === 'undefined' || navigator.onLine !== false,
 			...deps
 		};
 		const d = this.#deps;
@@ -188,7 +193,11 @@ export class AppSession {
 			this.staleRates = new Set(saved.stale);
 		}
 		this.ready = true;
+		await this.refreshRates(opts.store);
+	}
 
+	/** Fetch live rates: at the start, and again once back online after failing. */
+	async refreshRates(store?: StartOptions['store']): Promise<void> {
 		// D6: live rates straight from the providers; the prerendered snapshot stays as fallback.
 		if (!this.#deps.hasTemporal()) {
 			// Conversion itself doesn't need Temporal; live rates and date features do.
@@ -203,10 +212,15 @@ export class AppSession {
 			});
 			this.conv.snapshot = live.snapshot;
 			this.staleRates = new Set(live.stale);
-			saveRates(opts.store, live);
+			saveRates(store, live);
+			this.ratesNotice = undefined;
+			this.offline = false;
 		} catch {
-			const date = saved?.snapshot.date ?? this.bundled.date;
-			this.ratesNotice = `Couldn’t fetch live rates — showing rates from ${date}.`;
+			const date = (this.conv.snapshot ?? this.bundled).date;
+			this.offline = !this.#deps.online();
+			this.ratesNotice = this.offline
+				? `Rates from ${date} (offline).`
+				: `Couldn’t fetch live rates — showing rates from ${date}.`;
 		}
 	}
 

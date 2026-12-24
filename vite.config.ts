@@ -1,8 +1,14 @@
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
+import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.js';
+
+/**
+ * The data that loads on demand (src/lib/data/packs.ts), with each file's version: appended to its
+ * URL, so a rebuilt file is never served from a stale browser cache (references once vanished that
+ * way), and known to the service worker.
+ */
+const packs = resolvePacks();
 
 /**
  * `vite build --mode file` produces a single self-contained index.html that works when opened
@@ -10,45 +16,17 @@ import { defineConfig } from 'vitest/config';
  * and fetch() across file:// URLs, so the normal split build only works over HTTP.
  * See also `reroute` in src/hooks.ts.
  */
-/**
- * Versions of the lazily loaded data files, appended to their URLs so a rebuilt file is never
- * served from a stale browser cache (references once vanished that way). The pipeline records
- * them, content hashes, in the data manifest; hash a file directly if the manifest lacks it.
- */
-const MANIFEST = 'static/data/index.json';
-const manifest: Record<string, { version: string }> = existsSync(MANIFEST)
-	? (JSON.parse(readFileSync(MANIFEST, 'utf8')) as { files: Record<string, { version: string }> })
-			.files
-	: {};
-const LAZY = [
-	'core/history.json',
-	'core/monthly.json',
-	'core/summary.json',
-	'core/details.json',
-	'packs/digital-assets.json'
-];
-const dataVersions = Object.fromEntries(
-	LAZY.map((f) => {
-		const path = `static/data/${f}`;
-		const v =
-			manifest[f]?.version ||
-			(existsSync(path)
-				? createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 12)
-				: 'dev');
-		return [f, v];
-	})
-);
-
 export default defineConfig(({ mode }) => {
 	const file = mode === 'file';
 	return {
 		define: {
-			__DATA_VERSIONS__: JSON.stringify(dataVersions),
+			__DATA_VERSIONS__: JSON.stringify(dataVersions(packs)),
 			// The deployed site (README), from which the single-file build shows the stored copies
 			// of pictures from outside Commons: inlined, their 12 MB would triple the file.
 			__LIVE_SITE__: JSON.stringify(process.env.LIVE_SITE ?? 'https://budjmt.github.io/chrono-fx')
 		},
 		plugins: [
+			packsPlugin(packs),
 			sveltekit({
 				adapter: adapter({
 					pages: file ? 'build-file' : 'build',
@@ -65,7 +43,13 @@ export default defineConfig(({ mode }) => {
 				},
 				// GitHub Pages serves the site from /<repo>; the deploy job sets this.
 				...(!file && { paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` } }),
-				...(file && { output: { bundleStrategy: 'inline' } })
+				// The page registers it itself (src/lib/offline), once loaded. A file opened from disk
+				// can have none.
+				serviceWorker: { register: false },
+				...(file && {
+					output: { bundleStrategy: 'inline' },
+					files: { serviceWorker: 'src/no-service-worker' }
+				})
 			})
 		],
 		// file:// pages can't load fonts or the icon sprite from sibling files either, so inline them.

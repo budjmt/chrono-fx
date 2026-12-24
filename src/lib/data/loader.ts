@@ -9,6 +9,9 @@ import type {
 	Summary
 } from '#lib/domain/types.js';
 
+import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/store.js';
+import { update } from '#lib/offline/update.svelte.js';
+
 type Fetch = typeof fetch;
 
 export const CATALOG_PATH = 'data/core/catalog.json' as const;
@@ -39,8 +42,18 @@ export const BUNDLED_DATA = import.meta.env.MODE === 'file';
 
 async function getJson<T>(fetch: Fetch, path: DataPath, query = ''): Promise<T> {
 	const res = await fetch(asset(path) + query);
+	const outdated = () => {
+		update.outdated = true;
+		return new OutdatedError(path);
+	};
+	if (res.status === OUTDATED_STATUS) throw outdated();
 	if (!res.ok) throw new Error(`Failed to load ${path}: HTTP ${res.status}`);
-	return (await res.json()) as T;
+	const data = (await res.json()) as T;
+	// The site was updated since this page was loaded: its code may not suit the newer data (U7).
+	// (The service worker checks too, but a first visit has none yet.)
+	if (import.meta.env.PROD && query && query !== `?v=${(data as { version?: string }).version}`)
+		throw outdated();
+	return data;
 }
 
 export async function loadCatalog(fetch: Fetch): Promise<Catalog> {

@@ -21,7 +21,8 @@ export default defineConfig({
 		reuseExistingServer: false,
 		gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 }
 	},
-	use: { baseURL: `http://localhost:${port}` },
+	// No service worker, except in e2e/offline.test.ts: its requests bypass the tests' own routes.
+	use: { baseURL: `http://localhost:${port}`, serviceWorkers: 'block' },
 	projects: [
 		{ name: 'desktop', use: { ...devices['Desktop Chrome'] } },
 		// On a phone, only what a phone changes: the phone and tablet files, the browser's drawing,

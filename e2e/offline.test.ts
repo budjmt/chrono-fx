@@ -1,0 +1,258 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { expect, test as base, type BrowserContext, type Page } from '@playwright/test';
+import { servePages, type PagesServer } from '../scripts/dev/pages-server.js';
+import { bundled, PROVIDERS } from './helpers.js';
+
+/**
+ * Offline use (docs/spec.md U7, U8), with the service worker the other tests go without. Each test
+ * has a server of its own, to go down or to have a new build put on it.
+ */
+const test = base.extend<{ site: PagesServer }>({
+	// eslint-disable-next-line no-empty-pattern
+	site: async ({}, use) => {
+		const site = await servePages('build');
+		await use(site);
+		await site.close();
+	}
+});
+test.use({ serviceWorkers: 'allow' });
+
+test.beforeEach(async ({ context }) => {
+	await context.route(PROVIDERS, (route) => route.abort());
+});
+
+/** The service worker has stored the site and has this page. */
+async function offlineReady(page: Page) {
+	await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 });
+}
+
+/** A data file is in the store. */
+const stored = (page: Page, name: string) =>
+	expect
+		.poll(() =>
+			page.evaluate(async (name) => {
+				const keys = await (await caches.open('chronofx-data-v1')).keys();
+				return keys.some((r) => r.url.includes(name));
+			}, name)
+		)
+		.toBe(true);
+
+const PINNED = '?from=DEM&fromYear=1975&to=USD&amount=50';
+
+test('works offline after the first visit, and says how old the rates are', async ({
+	page,
+	context,
+	site
+}) => {
+	const errors: string[] = [];
+	page.on('pageerror', (e) => errors.push(String(e)));
+	await page.goto(site.url);
+	await offlineReady(page);
+	await context.setOffline(true);
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await expect(page.locator('.summary')).toContainText('EUR');
+	await expect(page.locator('.result')).toContainText(`Rates from ${bundled.date} (offline).`);
+	// The parts of the page that load late, and the icons.
+	await page.getByRole('button', { name: 'Settings' }).click();
+	await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+	expect(errors).toEqual([]);
+});
+
+test('data fetched on the first visit is there offline, and what was not says so', async ({
+	page,
+	context,
+	site
+}) => {
+	// Asked for before the service worker is there to keep it.
+	await page.goto(site.url + PINNED);
+	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	const online = await page.locator('.summary').innerText();
+	await offlineReady(page);
+	await stored(page, 'history.json');
+	await context.setOffline(true);
+	await page.reload();
+	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	expect(await page.locator('.summary').innerText()).toBe(online);
+
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await expect(dialog).toContainText('Couldn’t load data coverage');
+});
+
+test('fetches today’s rates once the connection is back', async ({ page, context, site }) => {
+	await page.goto(site.url);
+	await offlineReady(page);
+	await context.setOffline(true);
+	await page.reload();
+	await expect(page.locator('.result')).toContainText('(offline)');
+	await context.unroute(PROVIDERS);
+	await context.route(PROVIDERS, (route) =>
+		route.request().url().includes('frankfurter')
+			? route.fulfill({
+					json: Object.entries(bundled.rates)
+						.filter(([quote]) => quote !== 'USD')
+						.map(([quote, r]) => ({
+							date: '2026-12-23',
+							base: 'USD',
+							quote,
+							rate: quote === 'EUR' ? 0.5 : r.perUsd
+						}))
+				})
+			: route.abort()
+	);
+	await context.setOffline(false);
+	await expect(page.getByLabel('Amount in Euro')).toHaveValue('50.00');
+	await expect(page.locator('.result')).not.toContainText('(offline)');
+});
+
+/**
+ * Put a new build on the server: another version, other history data, and other names for the
+ * scripts, as a real one has.
+ */
+function newBuild(site: PagesServer) {
+	const old = /<meta name="app-version" content="([^"]+)"/.exec(
+		readFileSync('build/index.html', 'utf8')
+	)![1]!;
+	const history = readFileSync('build/data/core/history.json');
+	const { version } = JSON.parse(history.toString()) as { version: string };
+	const next = Buffer.from(history.toString().replace(version, 'history-newer'));
+	const digest = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+	const text = (body: Buffer) =>
+		Buffer.from(
+			body
+				.toString()
+				.replaceAll(old, `${old}-newer`)
+				.replaceAll(version, 'history-newer')
+				.replaceAll(digest(history), digest(next))
+				.replaceAll('_app/immutable/', '_app/immutable-newer/')
+		);
+	site.deploy((path) => {
+		if (path.endsWith('/history.json')) return { edit: () => next };
+		if (path.startsWith('/_app/immutable/')) return { path: '/gone' };
+		return {
+			path: path.replace('/_app/immutable-newer/', '/_app/immutable/'),
+			...(/\.(js|html|css)$|\/$/.test(path) && { edit: text })
+		};
+	});
+	return `${old}-newer`;
+}
+
+const build = (page: Page) =>
+	page.locator('meta[name="app-version"]').getAttribute('content') as Promise<string>;
+
+/** A new service worker has stored its build and is waiting for this one's pages to close. */
+const updateWaiting = (page: Page) =>
+	page.evaluate(async () => {
+		const r = await navigator.serviceWorker.ready;
+		await r.update();
+		while (!r.waiting) await new Promise((f) => setTimeout(f, 50));
+	});
+
+test('an open page never gets a newer build’s data', async ({ page, site }) => {
+	await page.goto(site.url);
+	await offlineReady(page);
+	const next = newBuild(site);
+	// Needs the history, which only the newer build has now.
+	await page.getByRole('button', { name: 'Pin a year for the source amount' }).click();
+	const notice = page.getByText('ChronoFX has been updated since you opened this page');
+	await expect(notice).toBeVisible();
+	await expect(page.locator('.summary')).not.toContainText('1990');
+	await page.getByRole('button', { name: 'Load again' }).click();
+	await expect.poll(() => build(page)).toBe(next);
+	await expect(page.locator('.summary')).toContainText('1990');
+	await expect(notice).toBeHidden();
+});
+
+test('so too on a first visit, with no service worker yet', async ({ browser, site }) => {
+	const context: BrowserContext = await browser.newContext({ serviceWorkers: 'block' });
+	await context.route(PROVIDERS, (route) => route.abort());
+	const page = await context.newPage();
+	await page.goto(site.url);
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	newBuild(site);
+	await page.getByRole('button', { name: 'Pin a year for the source amount' }).click();
+	await expect(page.getByText('ChronoFX has been updated')).toBeVisible();
+	await expect(page.locator('.summary')).not.toContainText('1990');
+	await context.close();
+});
+
+test('a new build is used from the next load, whole, with the data kept offline renewed', async ({
+	page,
+	context,
+	site
+}) => {
+	await page.goto(site.url + PINNED);
+	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	await offlineReady(page);
+	await stored(page, 'history.json');
+	const old = await build(page);
+	const next = newBuild(site);
+	await updateWaiting(page);
+	expect(await build(page)).toBe(old);
+	await context.setOffline(true);
+	await page.reload();
+	await expect.poll(() => build(page)).toBe(next);
+	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	const kept = await page.evaluate(async () =>
+		(await (await caches.open('chronofx-data-v1')).keys()).map((r) => r.url)
+	);
+	expect(kept).toHaveLength(1);
+	expect(kept[0]).toContain('history-newer');
+});
+
+const settings = async (page: Page) => {
+	await page.getByRole('button', { name: 'Settings' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Settings' });
+	return dialog.getByRole('group', { name: 'Offline use' });
+};
+
+test('downloads everything for offline use, showing the size first, and removes it', async ({
+	page,
+	context,
+	site
+}) => {
+	await page.goto(site.url);
+	await offlineReady(page);
+	const offline = await settings(page);
+	const download = offline.getByRole('button', { name: /^Download everything .*about [\d.]+ MB/ });
+	await download.click();
+	await expect(offline.getByRole('status')).toContainText('now works offline');
+	await expect(download).toBeHidden();
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(4);
+
+	await context.setOffline(true);
+	await page.goto(site.url + PINNED);
+	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await expect(dialog.getByRole('button', { name: /^Details of / }).first()).toBeVisible();
+	await expect(dialog).not.toContainText('Couldn’t load');
+	await page.keyboard.press('Escape');
+
+	const again = await settings(page);
+	await again.getByRole('button', { name: /^Remove offline data/ }).click();
+	await expect(again.getByRole('status')).toContainText('Removed');
+	expect(await page.evaluate(() => caches.has('chronofx-data-v1'))).toBe(true);
+	const left = await page.evaluate(async () =>
+		(await (await caches.open('chronofx-data-v1')).keys()).map((r) => r.url)
+	);
+	expect(left).toEqual([]);
+	await page.reload();
+	await expect(page.locator('.result')).toContainText('Couldn’t load historical data');
+});
+
+test('a download that fails part way keeps what arrived, and can go on', async ({ page, site }) => {
+	await page.goto(site.url);
+	await offlineReady(page);
+	site.deploy((path) => (path.endsWith('/details.json') ? { path: '/gone' } : {}));
+	const offline = await settings(page);
+	await offline.getByRole('button', { name: /^Download everything/ }).click();
+	await expect(offline.getByRole('status')).toContainText('1 of 4 files couldn’t be downloaded');
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(3);
+	site.deploy(() => ({}));
+	await offline.getByRole('button', { name: /^Download everything/ }).click();
+	await expect(offline.getByRole('status')).toContainText('now works offline');
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(4);
+});

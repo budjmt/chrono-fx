@@ -2,6 +2,7 @@
 	import { isQuantity, QUANTITY_MEASURES } from '#lib/domain/quantity.js';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ConversionSide from '#lib/components/ConversionSide/ConversionSide.svelte';
 	import { colourOf } from '#lib/domain/currency-colour.js';
@@ -87,6 +88,8 @@
 	import { isAutomatic, type MethodChoice, type Side } from '#lib/stores/converter.svelte.js';
 	import { inTurn } from '#lib/stores/layers.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
+	import { update } from '#lib/offline/update.svelte.js';
+	import UpdateNotice from '#lib/offline/UpdateNotice.svelte';
 	import { AppSession } from '#lib/stores/session.svelte.js';
 	import { usedSources } from '#lib/format/used-sources.js';
 	import { CONTEXT } from '#lib/data/source-context.js';
@@ -1062,9 +1065,16 @@
 			last: prefs.last,
 			store: browserStorage()
 		});
+		// Offline use (U7), and today's rates once a lost connection is back.
+		update.start(resolve('/'));
+		const online = () => {
+			if (session.offline) void session.refreshRates(browserStorage());
+		};
+		window.addEventListener('online', online);
 		// The link has been read: a marker for tests that must not race hydration.
 		document.documentElement.dataset.hydrated = 'true';
 		arrived = conv.toSearchParams().toString();
+		return () => window.removeEventListener('online', online);
 	});
 
 	/**
@@ -1417,6 +1427,7 @@
 			onupdate={updateSettings}
 		/>{/if}
 
+	<UpdateNotice />
 	{#if session.noTemporal}
 		<p class="browser-warning" role="alert">
 			<strong>Your browser is missing the JavaScript Temporal API.</strong>
@@ -1658,6 +1669,9 @@
 						</p>{/each}
 					{#each nameNotes as note (note)}<p class="substitution">{note}</p>{/each}
 					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
+					{#if session.offline && (conv.fromYear === undefined || conv.toYear === undefined)}
+						<p class="substitution">{session.ratesNotice}</p>
+					{/if}
 					{#if comparison}
 						<p class="compare">
 							{#if conv.needsAssets}
