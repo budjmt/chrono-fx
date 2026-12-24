@@ -2436,14 +2436,23 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// The decree itself, as the Constitutional Court quotes it. Wikipedia's August is when the notes came out.
 	link('BAD', 'BAN', '1994-07-15', 10_000, 'A', {
-		...OFFICIALS(
+		...OFFICIAL(
 			'BAD → BAN',
 			doc('ba-ap-991-14', [
 				'žiralni novac vrijedi 10.000 postojećih dinara',
 				'a primjenjivat će se od 15. jula 1994. godine'
 			]),
-			doc('liganda-ba', '15.08.1994: Start of issuance of the new banknotes')
+			undefined,
+			'2026-12-24'
 		),
+		seeAlso: [
+			OFFICIAL(
+				'BAD → BAN',
+				doc('liganda-ba', '15.08.1994: Start of issuance of the new banknotes'),
+				undefined,
+				'2026-12-24'
+			).ref
+		],
 		note: 'The decree applied from 15 July 1994. The new notes came out in August.'
 	}),
 	// Liganda states the ratio ("Transition 1 : 100") and the dinar's peg (100 to the Deutsche Mark

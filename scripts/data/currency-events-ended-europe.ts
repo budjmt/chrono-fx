@@ -596,6 +596,22 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		{ rate: 3.5, against: 'X-RUE' }
 	),
 	ended(
+		'X-SUD',
+		'1922-10-11',
+		'peg',
+		'B',
+		'Set by decree at 10 gold roubles of the old coinage. Its notes were not payable in gold.',
+		[
+			b('arnold-1937', 147, 'the October 11 decree'),
+			b(
+				'arnold-1937',
+				148,
+				'one chervonetz being equal to ten rubles of the former Russian coinage'
+			)
+		],
+		{ rate: 0.1, against: 'X-RUE' }
+	),
+	ended(
 		'X-SUB',
 		'1936-04-01',
 		'devaluation',
@@ -1381,6 +1397,57 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 			)
 		]
 	),
+	// Belarus. Its peg was the central bank's practice, not a law.
+	ended(
+		'BYB',
+		'1995',
+		'peg',
+		'B',
+		'Held at 11,500 to the US dollar through the year. The rate had hardly moved since January.',
+		[
+			d('nbrb-usd-1995', '"Date":"1995-04-05T00:00:00","Cur_OfficialRate":11500.00'),
+			d(
+				'kommersant-1996-01-18',
+				'с января 1995 года фактически не менялся и держался на отметке 11 500 бел. руб./$'
+			)
+		],
+		{ rate: 11_500, against: 'USD' }
+	),
+	ended(
+		'BYB',
+		'1996-01-17',
+		'peg',
+		'B',
+		'The fixed rate replaced by a band of 11,300 to 13,100 to the US dollar, whose upper limit was later raised.',
+		[
+			b(
+				'imf-areaer-1998',
+				84,
+				'managed within an exchange rate band established in January 1996 with a fixed upper limit through mid-1996 of Rbl 13,100 per dollar'
+			),
+			d(
+				'kommersant-1996-01-18',
+				'Вчера президент Белоруссии Александр Лукашенко ввел собственный валютный коридор',
+				'11 300-13 100 бел. руб./$'
+			)
+		]
+	),
+	ended(
+		'BYB',
+		'1997-02-03',
+		'float',
+		'A',
+		'The official and market rates unified, and the rate left to supply and demand under a managed float.',
+		[
+			b(
+				'imf-areaer-1997',
+				79,
+				'The rates were reunified on February 3, 1997',
+				'After the reunification of the rates, the rate has been established on the basis of supply and demand and the inflation rate'
+			)
+		]
+	),
+
 	// C: Liganda names no source for its rates. A court and the IMF bear out its other Bosnian dates.
 	ended(
 		'BAD',
@@ -1414,18 +1481,36 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'BAN',
-		'1994',
+		'1994-07-15',
 		'peg',
 		'A',
-		'The new dinar was pegged at 100 to the Deutsche Mark when it was introduced, in the summer.',
+		'The new dinar was pegged at 100 to the Deutsche Mark from its start.',
 		[
 			b(
 				'imf-areaer-1996',
 				63,
 				'which has been pegged to the deutsche mark at BDin 100 per DM 1 since its introduction in July 1994'
-			)
+			),
+			d('liganda-ba', '15.07.1994 Fixed German Mark at 1 : 100')
 		],
 		{ rate: 100, against: 'DEM' }
+	),
+
+	// Milan. Mulazzani's other figures are for sample years, not the dates of the edicts.
+	ended(
+		'X-ITM',
+		'1778',
+		'devaluation',
+		'B',
+		'Maria Theresa’s coinage reform: a new lira with 67.7 grains of pure silver, against 69.8 before.',
+		[
+			d(
+				'itwikisource-mulazzani-1888',
+				'la Lira Imperiale corrispose a Grani 69,766 d’argento puro',
+				'Col sistema monetario di questo anno 1778 si creò la Lira Nazionale Milanese',
+				'conteneva di Argento puro Grani 67,712'
+			)
+		]
 	),
 
 	// Malta, whose pound was sterling’s equal.

@@ -169,6 +169,18 @@ export const CONTEXT: Record<
 		context:
 			'The French franc’s suspension of payments in coin in 1870, its end to silver five-franc pieces in 1876 and the end of the notes’ forced currency in 1878, marked on its line.'
 	},
+	'event-arnold-1937': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The gold value the Soviet decree of October 1922 gave the chervonets, from a history of Soviet banking and money, marked on its line in the lineage timeline.'
+	},
+	'event-mulazzani-1888': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The silver in the Milanese lira before and after the coinage reform of 1778, from a numismatist’s study printed in 1888, marked on its line in the lineage timeline.'
+	},
 	'event-feliu-1991': {
 		group: 'lineage',
 		tier: 'B',

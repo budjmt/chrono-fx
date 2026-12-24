@@ -2757,6 +2757,20 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	mulazzani: {
+		id: 'event-mulazzani-1888',
+		name: 'Mulazzani, Studii economici sulle monete di Milano (1888)',
+		url: DOCS['itwikisource-mulazzani-1888']!.url,
+		ref: {
+			type: 'article',
+			author: 'Mulazzani, G.',
+			date: '1888',
+			title: 'Studii economici sulle monete di Milano',
+			container: 'Rivista italiana di numismatica',
+			url: DOCS['itwikisource-mulazzani-1888']!.url,
+			retrieved: '2026-12-24'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 to 1942/44',
@@ -2775,7 +2789,17 @@ const officialSource = (cite: Citation): string => {
 	if (cite.article) return 'wikipedia';
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
-	if (['conant-1915', 'feliu-1991', 'mateos-royo-2011', 'metz-1991', 'shaw-1895'].includes(id))
+	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;
+	if (
+		[
+			'arnold-1937',
+			'conant-1915',
+			'feliu-1991',
+			'mateos-royo-2011',
+			'metz-1991',
+			'shaw-1895'
+		].includes(id)
+	)
 		return `event-${id}`;
 	if (id === 'kursna-yu') return 'nby-lists';
 	if (id === 'nbs-official-1990-2001') return OFFICIAL_SOURCES.nbs!.id;
@@ -2805,6 +2829,7 @@ const EARLY_SOURCES: Source[] = (
 			'2014',
 			'Crisis cambiarias y políticas de intervención en España, 1880–1975'
 		],
+		['arnold-1937', 'Arnold, A. Z.', '1937', 'Banks, credit, and money in Soviet Russia'],
 		['cannan-1919-intro', 'Cannan, E. (Ed.)', '1919', 'The paper pound of 1797–1821'],
 		['conant-1915', 'Conant, C. A.', '1915', 'A history of modern banks of issue'],
 		['feliu-1991', 'Feliu, G.', '1991', 'L’equivalent metàl·lic d’algunes monedes de compte'],

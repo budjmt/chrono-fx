@@ -2777,6 +2777,18 @@ export const DOCS: Record<
 		text: 'https://sluzbenilist.ba/page/akt/xxyEtyj7D2g=',
 		html: true
 	},
+	// The bank's rate for the US dollar on each day; the dates it lists start in March 1995.
+	'nbrb-usd-1995': {
+		citation: 'National Bank of the Republic of Belarus, official rates of the US dollar, 1995',
+		url: 'https://api.nbrb.by/exrates/rates/dynamics/145?startdate=1995-01-01&enddate=1995-12-31',
+		text: 'https://api.nbrb.by/exrates/rates/dynamics/145?startdate=1995-01-01&enddate=1995-12-31'
+	},
+	'kommersant-1996-01-18': {
+		citation: 'Коммерсантъ, “В Белоруссии введен валютный коридор”, 18 January 1996',
+		url: 'https://www.kommersant.ru/doc/124816',
+		text: 'https://www.kommersant.ru/doc/124816',
+		html: true
+	},
 	'liganda-ba': {
 		citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
 		url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',

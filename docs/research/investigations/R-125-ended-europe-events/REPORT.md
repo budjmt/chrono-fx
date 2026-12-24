@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 102 events: 96 in 59 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 46 pegs, 37 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
-changes of standard. Of these, 30 are tier A, 70 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 107 events: 101 in 62 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 49 pegs, 38 devaluations, 10 suspensions of payment in coin, 6 floats, a revaluation and three
+changes of standard. Of these, 31 are tier A, 74 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 17 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
+The other 14 have none. The reasons are below: for 13 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
 no one step stands out.
 
 ## How the rules were applied
@@ -35,10 +35,9 @@ no one step stands out.
 | X-SUB | The decree of 1936 is dated 29 February (BIS) or 1 March (League). | Dated by its effect, 1 April 1936 (League) |
 | X-SUB | The League calls the change of October 1936 a new rate after the franc's devaluation. Against the dollar the rouble hardly moved. | `peg`, not `revaluation` |
 | UAK | The IMF's yearly report has an official rate fixed from August 1993. The Bundesbank's list has the karbovanets floating to 1995. | Followed the IMF's dated entries |
-| BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 18 have no event
+## Why 14 have no event
 
 Nothing to mark:
 
@@ -48,16 +47,13 @@ Nothing to mark:
 | MCF | At par with the French franc throughout, which the lineage shows |
 | X-LTA | The German ostmark under a local name, at par; the lineage shows it |
 | X-LVU | The rates of 27 March 1919, 2 papiermarks and 1½ tsarist roubles, are its two links |
-| X-ITH | Set equal to the French franc at its start in 1866; its link to the scudo carries the rate. None found in its four years |
+| X-ITH | A search of 2026-12-24 for a suspension of its notes found nothing; the one of 1865 is on the scudo. Set equal to the French franc at its start in 1866; its link to the scudo carries the rate. None found in its four years |
 | X-SUA, X-SUC | Paper units of 1922–24, defined only by the notes they replaced, which the lineage shows |
-| X-SUD | Set at 10 gold roubles at its start and passed on at that rate, which the lineage shows |
 | XEU, X-EUA | Baskets. Changes of a basket's weights are not events (R-100) |
-| CSD | The same dinar as YUM and RSD under a new name; managed throughout |
-| BYB | Managed from before its start in the catalogue to its end. Its cash and non-cash rates were unified on 1 January 1995, which is not a kind of event |
+| CSD | The same dinar as YUM and RSD under a new name. A managed float from 2000 to its end by every source found; the inflation target of 2006 is not a kind of event |
 | X-ATT | A trade coin worth its silver. Rates for it are other currencies' (Ethiopia's, Oman's) |
 | X-ESE | Spain never made notes inconvertible by law. In the crisis of 1866 the Bank of Spain limited the exchange of its notes to Madrid's ordinary needs, with the government's leave. Ródenas and Bru (p. 563): "No se impuso la circulación forzosa y siguió habiendo convertibilidad, pero racionada por el Banco". Another paper (AEHE DT 1614) says notes at times in the early 1860s "dejaron de ser convertibles de hecho", with no date. The suspension in ECB working paper 1561 (p. 15) is the Bank of Seville's |
 | X-XTF | Silver from its start in 1826 to its end. The Bank of Italy says the few gold coins struck were "senza corso legale", and the lira that replaced it was legal there in silver only |
-| X-ITM | Ended in 1807; a coin and unit of account worth its silver |
 
 Nothing found:
 
@@ -73,6 +69,9 @@ Nothing found:
 | League of Nations, _Statistical Year-Book_, editions 1932/33 to 1941/42; _Memorandum on Currency_ (1926) | Central and eastern Europe between the wars | As recorded for R-100 |
 | IMF, exchange-arrangements reports 1993, 1994 and 1996, annual reports 1968 and 1970, and the press release of September 1949 | Ukraine, Moldova, Lithuania, Croatia, Bosnia, Malta | © IMF; short quotes |
 | Norges Bank, its history pages; Danmarks Nationalbank, web appendix to its history (2018); Bank of Albania, its history (2003); NBP, _Obserwator Finansowy_ (2022) | Their own currencies, A | Each bank's; short quotes |
+| National Bank of Belarus, official rates of the dollar, 1995; _Kommersant_, 18 January 1996 | The Belarusian ruble | Short quotes |
+| Arnold (1937) | The chervonets | Short quotes |
+| Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
 | Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
 | Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
@@ -210,8 +209,22 @@ Two events for the first Bosnian dinar (BAD) rest on Liganda's table alone: 30,0
   September 1994, the European Commission's rates (none before mid-1994), court practice, the official gazette's site, and a journal article on the dinar's
   name. The Treasury's lists for June and September 1993 gave a server error.
 
+## Five more, from a fresh check of those with nothing to mark (2026-12-24)
+
+Three of the sixteen reasons were wrong.
+
+- **BYB** was put down as "managed throughout". The central bank's own rates have the dollar at 11,500 from 5 April 1995 to the year's end; _Kommersant_ (18 January
+  1996) says it had hardly moved since January 1995. The band of 11,300 to 13,100 came in on 17 January 1996 (the paper's "yesterday"; the IMF has the month). The IMF has the
+  rates unified on 3 February 1997 and then set by supply and demand. The official rate split from the market's again later, but it stayed a managed float.
+- **X-SUD** has the peg of its start, as R-117's rule asks: 10 gold roubles, by the decree of 11 October 1922 (Arnold, pp. 147–148). No link shows it against the old rouble.
+- **X-ITM** was judged only by its last year. Mulazzani (1888) gives the lira's silver at eleven dates from 1354. Only 1778 is a dated legal change: 69.766 grains
+  of Milan before, 67.712 after, 2.9% less (derived). **Left out:** the falls between his other sample years (for example 107.056 in 1582 and 80.500 in 1672), as he
+  gives no edict for them; Gian Galeazzo Visconti's cut of the 12-denaro coin to 8, late in the 14th century, for which only Wikipedia was found, with no year.
+- **BAN**'s peg is now dated 15 July 1994, the day the decree applied.
+
 ## What would improve it
 
+- The Milanese edicts (_gride_) that raised the coins' value in lire, for X-ITM before 1778.
 - An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403); infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks

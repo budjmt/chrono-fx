@@ -290,6 +290,12 @@ describe('currency events (R-100)', () => {
 				tier: 'A',
 				source: 'event-nbs-official'
 			});
+		expect(find('BYB', '1995')).toMatchObject({ kind: 'peg', rate: 11_500, against: 'USD' });
+		expect(find('BYB', '1996-01-17')).toMatchObject({ kind: 'peg', tier: 'B' });
+		expect(find('BYB', '1997-02-03')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('X-SUD', '1922-10-11')).toMatchObject({ rate: 0.1, against: 'X-RUE', tier: 'B' });
+		expect(find('X-ITM', '1778')).toMatchObject({ kind: 'devaluation', tier: 'B' });
+		expect(find('BAN', '1994-07-15')).toMatchObject({ kind: 'peg', rate: 100, against: 'DEM' });
 		// Liganda's table alone, which names no source: C.
 		expect(find('BAD', '1993-04-11')).toMatchObject({ kind: 'peg', rate: 30_000, tier: 'C' });
 		expect(find('BAD', '1993-06-17')).toMatchObject({
@@ -333,7 +339,7 @@ describe('currency events (R-100)', () => {
 		}
 		// No event of their own: at par with another currency throughout (the lineage shows it), or a
 		// basket. The report of R-125 gives the reason for each.
-		for (const code of ['ADP', 'MCF', 'X-ESE', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'X-SUD'])
+		for (const code of ['ADP', 'MCF', 'X-ESE', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD'])
 			expect(CURRENCY_EVENTS.filter((e) => e.currency === code)).toEqual([]);
 	});
 
