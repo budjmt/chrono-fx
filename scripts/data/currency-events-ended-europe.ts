@@ -1295,11 +1295,17 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	),
 	ended(
 		'X-RSO',
-		'1941',
+		'1941-05-29',
 		'peg',
 		'B',
-		'A new parity, in June, made 20 occupation dinars a Reichsmark (it had been 17.82).',
+		'The ordinance that began the occupation’s dinar valued it at 0.017921 g of gold, so 20 to the Reichsmark; the Yugoslav dinar had been at 17.82.',
 		[
+			d(
+				'geldscheine-serbien',
+				'In Serbien wurde durch Verordnung vom 29. Mai 1941 als neue Währungseinheit der Serbische Dinar',
+				'Auf dem Papier entsprach er 0,017921 g Feingold',
+				'1 RM = 20 Serbische Dinara'
+			),
 			b(
 				'bis-ar-1942',
 				25,
@@ -1400,6 +1406,176 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'Devalued with sterling, from 0.248 to the US dollar.',
 		[b('imf-pr-1949-09', 2, 'Maltese Pound', '0.357143')],
 		{ rate: 0.357143, against: 'USD' }
+	),
+	// Before 1800: legal cuts in the silver of a coin whose value in account stayed the same, or a coin
+	// raised in account. No rate: none is against another currency of the app.
+	ended(
+		'X-ESB',
+		'1640',
+		'devaluation',
+		'B',
+		'At the start of the Reapers’ War the silver real was raised from 2 sous to 2⅓.',
+		[
+			b(
+				'feliu-1991',
+				459,
+				"va ser elevat oficialment a 2.33 sous a l'inici de la guerra de Separació"
+			),
+			b('feliu-1991', 461, 'quan el 1640 el ral fou valorat en 2.33 sous')
+		]
+	),
+	ended(
+		'X-ESB',
+		'1654',
+		'devaluation',
+		'B',
+		'After the Reapers’ War the silver real was set at 3½ sous; it had been 2⅓ at the start. In the market it had reached ten in 1653.',
+		[
+			b(
+				'feliu-1991',
+				459,
+				"va ser elevat oficialment a 2.33 sous a l'inici de la guerra de Separació i a 3.5 al final d'aquesta (1654)"
+			)
+		]
+	),
+	ended(
+		'X-ESB',
+		'1674',
+		'devaluation',
+		'B',
+		'Barcelona began to strike a lighter silver real, agreed on in 1673, still at 3½ sous.',
+		[
+			b(
+				'mateos-royo-2011',
+				223,
+				'Se acordó así bajo Carlos II en 1673 la acuñación de una nueva pieza de plata',
+				'(1674-77, 1682, 1693)'
+			),
+			b('feliu-1991', 459, 'es donaria un valor de tres sous i mig')
+		]
+	),
+	ended(
+		'X-ESV',
+		'1522',
+		'devaluation',
+		'B',
+		'The silver real of 18 diners was made lighter: 88 to the marc.',
+		[
+			b(
+				'mateos-royo-2011',
+				212,
+				'reducir el peso del dieciocheno fijado en 1480 un 25,25% en 1522',
+				'sin alterar su valor nominal de 18 dineros'
+			),
+			b('feliu-1991', 462, '1522, 1554, 1609')
+		]
+	),
+	ended(
+		'X-ESV',
+		'1554',
+		'devaluation',
+		'B',
+		'The silver real of 18 diners was made lighter again: 91 to the marc instead of 88.',
+		[
+			b('feliu-1991', 463, "1554, amb una nova rebaixa de l'ordre del 4.7%"),
+			b('mateos-royo-2011', 212, 'frente al emitido desde 1554')
+		]
+	),
+	ended(
+		'X-ESV',
+		'1610',
+		'devaluation',
+		'B',
+		'Philip III made the silver real of 18 diners lighter: 103 to the marc instead of 91.',
+		[b('mateos-royo-2011', 212, 'Felipe III rebajó en 1610 el peso del dieciocheno')]
+	),
+	ended(
+		'X-ESV',
+		'1682',
+		'devaluation',
+		'B',
+		'Charles II made the silver real of 18 diners lighter: 110 to the marc or a little more.',
+		[
+			b(
+				'mateos-royo-2011',
+				216,
+				'Carlos II rebajó en 1682 un 8,13% y un 10,53% en 1693 el peso del dieciocheno'
+			)
+		]
+	),
+	ended(
+		'X-ESV',
+		'1693',
+		'devaluation',
+		'B',
+		'Charles II made the silver real of 18 diners lighter again: 115 to the marc.',
+		[
+			b(
+				'mateos-royo-2011',
+				216,
+				'Carlos II rebajó en 1682 un 8,13% y un 10,53% en 1693 el peso del dieciocheno'
+			)
+		]
+	),
+	ended(
+		'X-ESV',
+		'1733',
+		'devaluation',
+		'B',
+		'Castile’s silver real was raised from 30 diners to 32, so that a diner was worth two maravedís.',
+		[
+			b(
+				'feliu-1991',
+				464,
+				"es va fer coincidir el diner valencià amb l'ochavo",
+				"una rebaixa del 6.66% de l'equivalent plata de la moneda valenciana de compte"
+			)
+		]
+	),
+	ended(
+		'X-ESY',
+		'1562',
+		'devaluation',
+		'B',
+		'The silver real of 2 sous was made lighter: 102 to the marc instead of 96.',
+		[b('feliu-1991', 464, "talla que s'incrementaria fins a 102 el 1562 i 115 el 1600")]
+	),
+	ended(
+		'X-ESY',
+		'1600',
+		'devaluation',
+		'B',
+		'The silver real of 2 sous was made lighter again: 115 to the marc instead of 102.',
+		[b('feliu-1991', 464, "talla que s'incrementaria fins a 102 el 1562 i 115 el 1600")]
+	),
+	ended(
+		'X-DEA',
+		'1454',
+		'devaluation',
+		'B',
+		'The raderalbus, the heavier silver coin in use at Cologne, was officially devalued.',
+		[
+			b(
+				'metz-1991',
+				66,
+				'the raderalbus was also officially devalued on two occasions: namely, in 1454 and 1511'
+			)
+		]
+	),
+	ended(
+		'X-DEA',
+		'1511',
+		'devaluation',
+		'B',
+		'The raderalbus was officially devalued again, in a currency reform that Düren, Jülich and Koblenz shared.',
+		[
+			b(
+				'metz-1991',
+				66,
+				'the raderalbus was also officially devalued on two occasions: namely, in 1454 and 1511',
+				'The currency reform of 1511 was carried out not only in Cologne, but also in Düren, Jülich and Koblenz'
+			)
+		]
 	),
 	ended(
 		'MTP',

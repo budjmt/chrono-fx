@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 87 events: 81 in 54 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 23 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
-changes of standard. Of these, 30 are tier A and 57 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 100 events: 94 in 58 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 45 pegs, 36 devaluations, 10 suspensions of payment in coin, 5 floats, a revaluation and three
+changes of standard. Of these, 30 are tier A and 70 tier B. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 22 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and for 6 I found nothing firm, which
+The other 18 have none. The reasons are below: for 16 the source or the lineage shows there is nothing to mark, and for 2 I found nothing firm, which
 isn't proof.
 
 ## How the rules were applied
@@ -38,7 +38,7 @@ isn't proof.
 | BAN | The IMF has the new dinar from July 1994, the app's lineage from August. | Dated by the year |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 22 have no event
+## Why 18 have no event
 
 Nothing to mark:
 
@@ -65,8 +65,6 @@ Nothing found:
 | ---- | ------------------ |
 | X-YUG | In its 23 days, 1 to 23 January 1994, the National Bank's official rate moved nearly every day, by up to fivefold. No one step stands out from the rest |
 | BAD | Wikipedia and the IMF's reports for 1992–95. The first to have a Bosnian page, for 1995, describes only its successor. One website's table (liganda.ch) has it fixed at 30,000 to the Deutsche Mark on 11 April 1993 and 650,000 on 17 June 1993. It names no source for them and nothing confirms them, so they are a lead only |
-| X-DEA | Coin and accounting unit worth its silver. Searches for a French tariff of the Cologne albus found none |
-| X-ESB, X-ESV, X-ESY | Units of account of Catalonia, Valencia and Majorca. The sources the app already cites for them give no dated change; nothing else was read |
 
 ## Sources
 
@@ -181,10 +179,24 @@ devaluation is shortened.
 - **Malta, June 1825:** the crown was set at 3 scudi, so 12 to the pound (derived), "after the 24th June". Sterling became the money of account on 25 December at the same rate. Left out, as they changed
   one coin's value only: the Sicilian dollar at 30 tarì (Chalmers is unsure of the decrees, dated 1797) and the Spanish dollar at 31½ tarì on 10 June 1824.
 
+## Catalonia, Valencia, Majorca and Cologne before 1800 (2026-12-24)
+
+These four were first left without events after too little reading. Two studies and one the app already cited give 13, all `devaluation` at B. They follow the Ottoman kuruş's event of 1789, a coin
+debased by law. None has a rate field, as none is against another currency of the app. Sources: Feliu (1991), Mateos Royo (2011) and Metz (1991).
+
+- **Cologne, 1454 and 1511:** Metz (p. 66), from "valuation lists and the accounting books of the mintmaster". He warns that his data up to 1454 "should be regarded with scepticism".
+- **Catalonia, 1640, 1654, 1674:** the first two raised the real's official value. The market's was higher in the war (10 sous in 1653), so 1654 set the official value higher but ended an inflation.
+  The lighter real was agreed on in 1673 and struck from 1674.
+- **Valencia, 1522, 1554, 1610, 1682, 1693:** the weight of the 18-diner real. The numbers to the marc are in both studies' tables. Feliu has 1609 where Mateos Royo, citing Hamilton, has Philip III's cut
+  in 1610, after coins of 1604–10 at the old weight; 1610 is used.
+- **Valencia, 1733:** the Castilian real's value in diners, 6.66% less silver to the Valencian pound (Feliu, p. 464, n. 26).
+- **Majorca, 1562 and 1600:** the weight of the 2-sou real (Feliu, p. 464).
+- **Left out:** Valencia in 1502 (Feliu only; Mateos Royo measures the cut of 1522 from 1480) and 1665 (Feliu's text says the real lost weight, his table that it gained); 1706, struck by the Archduke Charles and
+  hardly used; and 1718, whose rate Feliu's table does not carry into the pound's silver. Catalonia's lighter croats of about 1619–36: Mateos Royo says the croat was not officially depreciated then.
+- **Serbia, now 29 May 1941:** Geldscheine-Online gives the ordinance's date and its gold value, 0.017921 g, a twentieth of the Reichsmark's 0.358423 g (derived). The BIS has the new parity by June.
+
 ## What would improve it
 
-- The Serbian dinar's day in June 1941. The BIS has the month only, and so does Geldscheine-Online's page on Slovenia. No text of the decree was found. The German army already used 20 to the Reichsmark on 27 May 1941 (Panzerworld, from a Wehrmacht list),
-  and for the Yugoslav dinar in April.
 - A source for Bosnia's rates of 1993. A second search found none; infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks

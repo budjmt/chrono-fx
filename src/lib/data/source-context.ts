@@ -169,6 +169,24 @@ export const CONTEXT: Record<
 		context:
 			'The French franc’s suspension of payments in coin in 1870, its end to silver five-franc pieces in 1876 and the end of the notes’ forced currency in 1878, marked on its line.'
 	},
+	'event-feliu-1991': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Legal changes to the silver behind the pounds of account of Catalonia, Valencia and Majorca, 1554–1733, from a study of how much metal each pound stood for, marked on their lines in the lineage timeline.'
+	},
+	'event-mateos-royo-2011': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The kings’ cuts in the silver of Valencia’s real, 1522–1693, and Barcelona’s lighter real of 1674, from a study of royal policy on silver coin in the Crown of Aragon, marked on their lines in the lineage timeline.'
+	},
+	'event-metz-1991': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The two official devaluations of the raderalbus, in 1454 and 1511, from a study of Cologne’s money of account based on its valuation lists and mint accounts, marked on the albus’s line in the lineage timeline.'
+	},
 	'event-shaw-1895': {
 		group: 'lineage',
 		tier: 'B',

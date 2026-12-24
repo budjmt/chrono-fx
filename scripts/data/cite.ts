@@ -846,6 +846,13 @@ export const DOCS: Record<
 		text: 'https://www.geldscheine-online.com/post/die-slowakische-republik-ein-staat-von-hitlers-gnaden',
 		html: true
 	},
+	'geldscheine-serbien': {
+		citation:
+			'“Das Geldwesen Serbiens während der deutschen Militärverwaltung 1941–1944”, Geldscheine-Online',
+		url: 'https://www.geldscheine-online.com/post/das-geldwesen-serbiens-w%C3%A4hrend-der-deutschen-milit%C3%A4rverwaltung-1941-1944',
+		text: 'https://www.geldscheine-online.com/post/das-geldwesen-serbiens-w%C3%A4hrend-der-deutschen-milit%C3%A4rverwaltung-1941-1944',
+		html: true
+	},
 	'geldscheine-ukraine': {
 		citation:
 			'Bronnert, U., “Zum Geldwesen der von der Wehrmacht besetzten sowjetischen Gebiete, Teil 3”, Geldscheine-Online',
@@ -6187,6 +6194,21 @@ export const BOOKS = {
 		url: 'https://www.vhghessen.de/inhalt/zhg/ZHG_115/Schneider_Turnosen.pdf',
 		file: '.cache/books/schneider-2010.pdf',
 		offset: -100
+	},
+	// The silver of the pounds of Catalonia, Valencia and Majorca, and the kings' changes to it (R-125).
+	'feliu-1991': {
+		citation:
+			'Feliu, G. (1991). L’equivalent metàl·lic d’algunes monedes de compte a l’edat moderna. Acta Numismàtica 21–23, 455–475',
+		url: 'https://revistes.iec.cat/index.php/actnum/article/download/155320/152760/186969',
+		file: '.cache/books/feliu-1991.pdf',
+		offset: -454
+	},
+	'mateos-royo-2011': {
+		citation:
+			'Mateos Royo, J. A. (2011). Política estatal y circulación monetaria en la Corona de Aragón durante el siglo XVII: la depreciación de la moneda de plata. Studia Historica: Historia Moderna 33, 203–234',
+		url: 'https://revistas.usal.es/index.php/Studia_Historica/article/download/9114/9352',
+		file: '.cache/books/mateos-royo-2011.pdf',
+		offset: -202
 	},
 	'metz-1991': {
 		citation:

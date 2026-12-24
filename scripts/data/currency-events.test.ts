@@ -240,7 +240,7 @@ describe('currency events (R-100)', () => {
 		for (const [code, date, rate] of [
 			['X-CZB', '1939-03-22', 10],
 			['X-PLG', '1940-04-08', 2],
-			['X-RSO', '1941', 20],
+			['X-RSO', '1941-05-29', 20],
 			['X-HRN', '1941-07-07', 20],
 			['X-UAO', '1942-07-06', 10]
 		] as const)
@@ -312,6 +312,17 @@ describe('currency events (R-100)', () => {
 		expect(find('X-RUA', '1839')).toMatchObject({ rate: 3.5, source: 'event-conant-1915' });
 		// The krone's notes were never payable in gold by law: the bank's duty to hold its rate ended.
 		expect(find('X-AHK', '1914-08-04')).toMatchObject({ kind: 'float' });
+		// Before 1800, legal cuts in the silver behind a money of account (as X-OTK 1789).
+		for (const [code, dates] of [
+			['X-DEA', ['1454', '1511']],
+			['X-ESB', ['1640', '1654', '1674']],
+			['X-ESV', ['1522', '1554', '1610', '1682', '1693', '1733']],
+			['X-ESY', ['1562', '1600']]
+		] as const) {
+			const events = CURRENCY_EVENTS.filter((e) => e.currency === code);
+			expect(events.map((e) => e.date)).toEqual(dates);
+			for (const e of events) expect(e).toMatchObject({ kind: 'devaluation', tier: 'B' });
+		}
 		// No event of their own: at par with another currency throughout (the lineage shows it), or a
 		// basket. The report of R-125 gives the reason for each.
 		for (const code of ['ADP', 'MCF', 'X-ESE', 'X-LVU', 'X-LTA', 'XEU', 'X-EUA', 'CSD', 'X-SUD'])

@@ -2775,7 +2775,8 @@ const officialSource = (cite: Citation): string => {
 	if (cite.article) return 'wikipedia';
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
-	if (id === 'conant-1915' || id === 'shaw-1895') return `event-${id}`;
+	if (['conant-1915', 'feliu-1991', 'mateos-royo-2011', 'metz-1991', 'shaw-1895'].includes(id))
+		return `event-${id}`;
 	if (id === 'kursna-yu') return 'nby-lists';
 	if (id === 'nbs-official-1990-2001') return OFFICIAL_SOURCES.nbs!.id;
 	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
@@ -2806,8 +2807,16 @@ const EARLY_SOURCES: Source[] = (
 		],
 		['cannan-1919-intro', 'Cannan, E. (Ed.)', '1919', 'The paper pound of 1797–1821'],
 		['conant-1915', 'Conant, C. A.', '1915', 'A history of modern banks of issue'],
+		['feliu-1991', 'Feliu, G.', '1991', 'L’equivalent metàl·lic d’algunes monedes de compte'],
 		['kemmerer-1916-text', 'Kemmerer, E. W.', '1916', 'Modern currency reforms'],
 		['laughlin-1895', 'Laughlin, J. L.', '1895', 'The history of bimetallism in the United States'],
+		[
+			'mateos-royo-2011',
+			'Mateos Royo, J. A.',
+			'2011',
+			'Política estatal y circulación monetaria en la Corona de Aragón durante el siglo XVII'
+		],
+		['metz-1991', 'Metz, R.', '1991', 'Coins, moneys of account and price movements'],
 		['muhleman-1895', 'Muhleman, M. L.', '1895', 'Monetary systems of the world'],
 		['shaw-1895', 'Shaw, W. A.', '1895', 'The history of currency, 1252 to 1894'],
 		['subercaseaux-1922', 'Subercaseaux, G.', '1922', 'Monetary and banking policy of Chile'],
