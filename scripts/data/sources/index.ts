@@ -1782,48 +1782,6 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://eh.net/encyclopedia/the-economic-history-of-the-fur-trade-1670-to-1870/'
 		}
 	},
-	'coues-1897': {
-		id: 'coues-1897',
-		name: 'Alexander Henry the younger’s journal (Coues, 1897): skins in livres, 1806',
-		url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001',
-		license: 'Public domain',
-		ref: {
-			type: 'book',
-			author: 'Coues, E. (ed.)',
-			date: '1897',
-			title: 'New Light on the Early History of the Greater Northwest',
-			detail: 'vol. 1, pp. 396–397',
-			url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001'
-		}
-	},
-	'slacum-1837': {
-		id: 'slacum-1837',
-		name: 'Slacum’s report on Oregon, 1836–37: a beaver skin on the Columbia',
-		url: 'https://en.wikisource.org/wiki/Page:Oregon_Historical_Quarterly_volume_13.djvu/199',
-		license: 'Public domain',
-		ref: {
-			type: 'book',
-			author: 'Slacum, W. A.',
-			date: '1837',
-			title: 'Slacum’s Report on Oregon, 1836–7',
-			detail: 'Oregon Historical Quarterly 13 (1912), p. 191',
-			url: 'https://en.wikisource.org/wiki/Page:Oregon_Historical_Quarterly_volume_13.djvu/199'
-		}
-	},
-	'ballantyne-1848': {
-		id: 'ballantyne-1848',
-		name: 'Ballantyne, Hudson’s Bay (1848): the castor in shillings',
-		url: 'https://archive.org/details/P000241',
-		license: 'Public domain',
-		ref: {
-			type: 'book',
-			author: 'Ballantyne, R. M.',
-			date: '1848',
-			title: 'Hudson’s Bay; or, Every-Day Life in the Wilds of North America',
-			detail: 'ch. 2',
-			url: 'https://archive.org/details/P000241'
-		}
-	},
 	'sessional-papers-1890': {
 		id: 'sessional-papers-1890',
 		name: 'Canada, Sessional Papers 1890, no. 12: Made Beaver in dollars at Heart Lake, 1889',
@@ -1866,18 +1824,271 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5771/9783845254227_169'
 		}
 	},
-	'belkindas-ivanova-1995': {
-		id: 'belkindas-ivanova-1995',
-		name: 'Belkindas and Ivanova, Foreign Trade Statistics in the USSR (1995): the rouble’s official rate',
-		url: 'https://digitallibrary.un.org/record/195218',
-		license: 'Facts, with short quotes',
+	'icelandic-charters-1496': {
+		id: 'icelandic-charters-1496',
+		name: 'Diplomatarium Islandicum: homespun in silver and daler, 1496–1571',
+		url: 'https://archive.org/details/diplomatariumisl07kaupuoft',
+		license: 'Public domain',
 		ref: {
 			type: 'book',
-			author: 'Belkindas, M. V. and Ivanova, O. V. (eds)',
-			date: '1995',
-			title: 'Foreign Trade Statistics in the USSR and Successor States',
-			detail: 'World Bank, pp. 11–12',
-			url: 'https://digitallibrary.un.org/record/195218'
+			author: 'Hið íslenzka bókmentafélag',
+			date: '1903',
+			title: 'Diplomatarium Islandicum (Íslenzkt fornbréfasafn)',
+			detail: 'vols VII, X, XI, XIII and XIV',
+			url: 'https://archive.org/details/diplomatariumisl07kaupuoft'
+		}
+	},
+	'lovsamling-island': {
+		id: 'lovsamling-island',
+		name: 'Lovsamling for Island: homespun in specie dollars, 1782',
+		url: 'https://archive.org/details/LovsamlingforIsl000195669v4IslaReyk',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Stephensen, O. and Sigurðsson, J. (eds)',
+			date: '1854',
+			title: 'Lovsamling for Island',
+			detail: 'vol. IV, p. 668',
+			url: 'https://archive.org/details/LovsamlingforIsl000195669v4IslaReyk'
+		}
+	},
+	'hope-2016': {
+		id: 'hope-2016',
+		name: 'Hope, Britain and the Fur Trade (2016): beaver at the Hudson’s Bay Company’s sales, 1783–1808',
+		url: 'https://web.archive.org/web/20230404220930/http://nrl.northumbria.ac.uk/id/eprint/31598/1/hope.david_phd.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Hope, D.',
+			date: '2016',
+			title:
+				'Britain and the Fur Trade: Commerce and Consumers in the North-Atlantic World, 1783–1821',
+			detail: 'doctoral thesis, Northumbria University, pp. 174–175, figure 4.4',
+			url: 'https://web.archive.org/web/20230404220930/http://nrl.northumbria.ac.uk/id/eprint/31598/1/hope.david_phd.pdf'
+		}
+	},
+	'simpson-dispatch-1829': {
+		id: 'simpson-dispatch-1829',
+		name: 'Part of Dispatch from George Simpson, 1829 (1947): the North West Company’s beaver in London, 1792–95',
+		url: 'https://archive.org/details/31221012781923',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Rich, E. E. (ed.)',
+			date: '1947',
+			title: 'Part of Dispatch from George Simpson, 1829',
+			detail: 'appendix A, pp. 123–126',
+			url: 'https://archive.org/details/31221012781923'
+		}
+	},
+	'dall-1870': {
+		id: 'dall-1870',
+		name: 'Dall, Alaska and Its Resources (1870), and three others: the Made Beaver in shillings, 1862–68',
+		url: 'https://archive.org/details/cihm_14841',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Dall, W. H.',
+			date: '1870',
+			title: 'Alaska and Its Resources',
+			detail: 'p. 104',
+			url: 'https://archive.org/details/cihm_14841'
+		}
+	},
+	'petitot-1889': {
+		id: 'petitot-1889',
+		name: 'Petitot, Quinze ans sous le cercle polaire (1889): the Made Beaver in francs, 1878',
+		url: 'https://archive.org/details/cihm_15868',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Petitot, É.',
+			date: '1889',
+			title: 'Quinze ans sous le cercle polaire',
+			detail: 'p. 10',
+			url: 'https://archive.org/details/cihm_15868'
+		}
+	},
+	'mcconnell-1891': {
+		id: 'mcconnell-1891',
+		name: 'McConnell, Yukon and Mackenzie Basins (1891): the Made Beaver in dollars, 1888',
+		url: 'https://archive.org/details/cihm_09385',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'McConnell, R. G.',
+			date: '1891',
+			title: 'Report on an Exploration in the Yukon and Mackenzie Basins, N.W.T.',
+			detail: 'Geological Survey of Canada, p. 116 D',
+			url: 'https://archive.org/details/cihm_09385'
+		}
+	},
+	'whitney-1896': {
+		id: 'whitney-1896',
+		name: 'Whitney, On Snow-Shoes to the Barren Grounds (1896): the Made Beaver in cents, 1895',
+		url: 'https://archive.org/details/onsnowshoestobar00whituoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Whitney, C.',
+			date: '1896',
+			title: 'On Snow-Shoes to the Barren Grounds',
+			detail: 'p. 162',
+			url: 'https://archive.org/details/onsnowshoestobar00whituoft'
+		}
+	},
+	'cameron-1909': {
+		id: 'cameron-1909',
+		name: 'Cameron, The New North (1909): skins to the dollar, about 1908',
+		url: 'https://archive.org/details/newnorthbeingsom00cameuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Cameron, A. D.',
+			date: '1909',
+			title: 'The New North',
+			detail: 'p. 70',
+			url: 'https://archive.org/details/newnorthbeingsom00cameuoft'
+		}
+	},
+	'crisis-1833': {
+		id: 'crisis-1833',
+		name: 'The Crisis (1833–34): the labour note at a discount',
+		url: 'https://archive.org/details/letterpresscris00unkngoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Owen, R. and Smith, J. E. (eds)',
+			date: '1833',
+			title: 'The Crisis',
+			detail: 'vol. III, p. 131; vol. IV, p. 96',
+			url: 'https://archive.org/details/letterpresscris00unkngoog'
+		}
+	},
+	'van-brabant-1985': {
+		id: 'van-brabant-1985',
+		name: 'Van Brabant, Exchange Rates in Eastern Europe (1985): the transferable rouble’s basket',
+		url: 'https://documents.worldbank.org/curated/en/246281468750306968/pdf/multi0page.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Van Brabant, J. M.',
+			date: '1985',
+			title: 'Exchange Rates in Eastern Europe: Types, Derivation, and Application',
+			detail: 'World Bank Staff Working Paper 778, pp. 41, 48–49',
+			url: 'https://documents.worldbank.org/curated/en/246281468750306968/pdf/multi0page.pdf'
+		}
+	},
+	'soviet-economy-1991': {
+		id: 'soviet-economy-1991',
+		name: 'IMF, World Bank, OECD and EBRD, A Study of the Soviet Economy (1991): the transferable rouble in dollars, 1985–90',
+		url: 'https://documents1.worldbank.org/curated/en/308201468147582494/pdf/777730PUB0v10Box377312B00OUO060.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'IMF, World Bank, OECD and EBRD',
+			date: '1991',
+			title: 'A Study of the Soviet Economy',
+			detail: 'vol. 1, table III.4.5, p. 450',
+			url: 'https://documents1.worldbank.org/curated/en/308201468147582494/pdf/777730PUB0v10Box377312B00OUO060.pdf'
+		}
+	},
+	'lenid-island-2020': {
+		id: 'lenid-island-2020',
+		name: 'Kristinsdóttir, Lénið Ísland (2020): homespun in rigsdaler in the royal accounts, 1627–46',
+		url: 'https://opinvisindi.is/server/api/core/bitstreams/a22357c1-8781-454a-919a-f61a926704d0/content',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kristinsdóttir, K.',
+			date: '2020',
+			title: 'Lénið Ísland 1541–1683',
+			detail: 'doctoral thesis, University of Iceland, pp. 108, 309–313',
+			url: 'https://opinvisindi.is/server/api/core/bitstreams/a22357c1-8781-454a-919a-f61a926704d0/content'
+		}
+	},
+	'ross-fur-hunters': {
+		id: 'ross-fur-hunters',
+		name: 'Ross, The Fur Hunters of the Far West: beaver skins in England, 1818–20',
+		url: 'https://archive.org/details/furhuntersofthef001819mbp',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Ross, A.',
+			date: '1855',
+			title: 'The Fur Hunters of the Far West',
+			detail: 'ed. M. M. Quaife (1924), pp. 187–188, 248',
+			url: 'https://archive.org/details/furhuntersofthef001819mbp'
+		}
+	},
+	'hbc-select-committee-1857': {
+		id: 'hbc-select-committee-1857',
+		name: 'Select Committee on the Hudson’s Bay Company (1857): the Made Beaver in shillings',
+		url: 'https://archive.org/details/P000347',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'House of Commons',
+			date: '1857',
+			title: 'Report from the Select Committee on the Hudson’s Bay Company',
+			detail: 'evidence of John Rae, 23 February 1857, questions 480–481',
+			url: 'https://archive.org/details/P000347'
+		}
+	},
+	'davidson-1918': {
+		id: 'davidson-1918',
+		name: 'Davidson, The North West Company (1918): beaver from Canada in London, 1802',
+		url: 'https://archive.org/details/northwestcompan00davigoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Davidson, G. C.',
+			date: '1918',
+			title: 'The North West Company',
+			detail: 'appendices C, D and J, pp. 269–270, 283',
+			url: 'https://archive.org/details/northwestcompan00davigoog'
+		}
+	},
+	'gray-1809': {
+		id: 'gray-1809',
+		name: 'Gray, Letters from Canada (1809): beaver skins shipped to Britain, 1803–05',
+		url: 'https://archive.org/details/lettersfromcanad00gray_0',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Gray, H.',
+			date: '1809',
+			title: 'Letters from Canada',
+			detail: 'p. 173',
+			url: 'https://archive.org/details/lettersfromcanad00gray_0'
+		}
+	},
+	'mcloughlin-1941': {
+		id: 'mcloughlin-1941',
+		name: 'The Letters of John McLoughlin (1941): a beaver skin in London, 1827–36',
+		url: 'https://archive.org/details/31221012781840',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Rich, E. E. (ed.)',
+			date: '1941',
+			title: 'The Letters of John McLoughlin, First Series, 1825–38',
+			detail: 'introduction by W. K. Lamb, p. lxxvii',
+			url: 'https://archive.org/details/31221012781840'
+		}
+	},
+	'innis-1930': {
+		id: 'innis-1930',
+		name: 'Innis, The Fur Trade in Canada (1930): the Made Beaver in shillings, 1851',
+		url: 'https://archive.org/details/FURTRADEINCANADA',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Innis, H. A.',
+			date: '1930',
+			title: 'The Fur Trade in Canada',
+			detail: 'pp. 324, 333',
+			url: 'https://archive.org/details/FURTRADEINCANADA'
 		}
 	},
 	'hogendorn-1986': {

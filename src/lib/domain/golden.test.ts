@@ -180,31 +180,65 @@ describe('golden: units without coins of their own (R-144, R-145, R-147)', () =>
 		near(of('X-ISV', 1700, 'XAG'), 25.28 / 24 / OZ, 1e-4);
 		near(of('X-ISV', 1785, 'XAG'), 25.28 / 30 / OZ, 1e-4);
 		expect(run(1, 'X-ISV', 1200, 'XAG', 1200, 'cti')).toMatchObject({ tier: 'C' });
-		// Joined from the law of 1280 to the contracts of 1474, not on to 1700.
-		expect(run(1, 'X-ISV', 1400, 'XAG', 1400, 'cti')).toMatchObject({ tier: 'E' });
-		expect(run(1, 'X-ISV', 1600, 'XAG', 1600, 'cti').ok).toBe(false);
+		// 40 ells to an ounce in 1496–1545; then to a daler of 25.98 g in 1556–71 and 1627, and 30 in the 1640s.
+		for (const y of [1496, 1545]) near(of('X-ISV', y, 'XAG'), 27 / 40 / OZ, 1e-4);
+		for (const y of [1556, 1569]) near(of('X-ISV', y, 'XAG'), 25.98 / 40 / OZ, 1e-4);
+		near(of('X-ISV', 1782, 'XAG'), 25.28 / 30 / OZ, 1e-4);
+		expect(run(1, 'X-ISV', 1560, 'XAG', 1560, 'cti')).toMatchObject({ tier: 'C' });
+		near(of('X-ISV', 1627, 'XAG'), 25.98 / 40 / OZ, 1e-4);
+		near(of('X-ISV', 1643, 'XAG'), 25.98 / 30 / OZ, 1e-4);
+		// Joined between: the law of 1280 to the contracts of 1474, and on.
+		for (const y of [1400, 1488, 1600, 1670])
+			expect(run(1, 'X-ISV', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'E' });
 	});
 
 	it('the Made Beaver in sterling', () => {
 		near(of('X-MBV', 1713, 'GBP'), 5.03 / 20, 1e-4);
 		near(of('X-MBV', 1740, 'GBP'), 7.88 / 20, 1e-4);
 		near(of('X-MBV', 1763, 'GBP'), 16.34 / 20, 1e-4);
-		near(of('X-MBV', 1806, 'GBP'), 9 / 20, 1e-4);
-		near(of('X-MBV', 1845, 'GBP'), 1.5 / 20, 1e-4);
-		near(of('X-MBV', 1889, 'GBP'), 0.5 / 4.8667, 1e-4);
+		// The company's sales, then the North West Company's invoices: 19s, 9s 5d, 22s 1d; 18s 4d.
+		near(of('X-MBV', 1784, 'GBP'), 19 / 20, 1e-4);
+		near(of('X-MBV', 1788, 'GBP'), (9 + 5 / 12) / 20, 1e-4);
+		near(of('X-MBV', 1808, 'GBP'), (22 + 1 / 12) / 20, 1e-4);
+		near(of('X-MBV', 1792, 'GBP'), 35628.55 / 38930, 1e-4);
+		near(of('X-MBV', 1802, 'GBP'), 62 / 3 / 20, 1e-4);
+		near(of('X-MBV', 1804, 'GBP'), 16.8 / 20, 1e-4);
+		near(of('X-MBV', 1818, 'GBP'), 30 / 20, 1e-4);
+		near(of('X-MBV', 1820, 'GBP'), 25 / 20, 1e-4);
+		// A skin's price to 1836, and the company's unit after.
+		for (const y of [1828, 1836]) near(of('X-MBV', y, 'GBP'), (37 + 10 / 12) / 20, 1e-4);
+		for (const y of [1837, 1845, 1851]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
+		for (const y of [1775, 1791, 1812, 1823, 1855, 1873, 1900])
+			expect(run(1, 'X-MBV', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'E' });
+		for (const y of [1862, 1868, 1878]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
+		expect(run(1, 'X-MBV', 1864, 'GBP', 1864, 'cti')).toMatchObject({ tier: 'C' });
+		for (const y of [1888, 1889, 1894, 1895]) near(of('X-MBV', y, 'GBP'), 0.5 / 4.8667, 1e-4);
+		near(of('X-MBV', 1908, 'GBP'), 1 / 3 / 4.8667, 1e-4);
 	});
 
-	it('forty labour notes to the pound', () => {
+	it('forty labour notes to the pound, and a quarter less in 1833', () => {
 		for (const y of [1832, 1834]) near(of('X-LBN', y, 'GBP'), 1 / 40, 1e-6);
+		near(of('X-LBN', 1833, 'GBP'), 4.5 / 240, 1e-4);
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
 	});
 
-	it('the transferable rouble at the Soviet rouble’s official rate', () => {
+	it('the transferable rouble at the Soviet rouble’s official rate, then the Comecon bank’s', () => {
 		near(of('X-TRR', 1964, 'USD'), 1 / 0.9, 1e-4);
-		for (const y of [1972, 1974, 1985, 1989]) near(of('X-TRR', y, 'SUR'), 1, 1e-6);
+		for (const y of [1972, 1974, 1978, 1984]) near(of('X-TRR', y, 'SUR'), 1, 1e-6);
 		expect(run(1, 'X-TRR', 1973, 'USD', 1973, 'cti')).toMatchObject({ tier: 'D' });
-		// Not the Soviet rouble's own average for 1990, which takes in the commercial rate of November.
-		near(of('X-TRR', 1990, 'USD'), 1 / 0.58, 1e-4);
+		// The means of the bank's month-end rates (A Study of the Soviet Economy, table III.4.5).
+		const bank = {
+			1985: 0.8093,
+			1986: 0.7046,
+			1987: 0.642,
+			1988: 0.6323,
+			1989: 0.6597,
+			1990: 0.6295
+		};
+		for (const [y, rate] of Object.entries(bank))
+			near(of('X-TRR', Number(y), 'USD'), 1 / rate, 2e-4);
+		expect(run(1, 'X-TRR', 1988, 'USD', 1988, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-TRR', 1990, 'USD', 1990, 'cti')).toMatchObject({ tier: 'C' });
 	});
 });
 

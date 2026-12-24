@@ -2955,8 +2955,8 @@ Not taken yet: the matched eleven months that would reach 2025, the quarters, an
   barley in two Girsu receipts (R-143). The handoffs proposed files of their own for these; the notes already show
   cited text of this kind.
 
-Not taken: the Worms voucher (its face isn't checked against a specimen), manilla redemption (the schedule's page isn't
-read), and units that are no currency in the catalogue (Made Beaver, cloth ells, the transferable rouble, ACU units, labour
+Not taken: the Worms voucher (its face isn't checked against a specimen), manilla redemption (the schedule's page wasn't
+read; added the next day, below), and units that are no currency in the catalogue (Made Beaver, cloth ells, the transferable rouble, ACU units, labour
 notes), which need a decision on scope (spec §2).
 
 - **The tax pengő's rates (R-141, 2026-12-24):** by month and day, January to July 1946, from the private dollar (Danyi 2022): as quoted in
@@ -2965,3 +2965,6 @@ notes), which need a decision on scope (spec §2).
 - **Units without coins of their own (`trade-units.ts`, R-144, R-145, R-147, 2026-12-24):** Iceland's vaðmál (`X-ISV`), the Made Beaver (`X-MBV`),
   labour notes (`X-LBN`) and the transferable rouble (`X-TRR`). Rates, conflicts and gaps:
   [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+- **Their gaps, searched again (2026-12-24):** the transferable rouble at the Comecon bank's own rates for 1985–90 (B; 1990 C), where 1990 had the
+  Soviet rouble's; vaðmál for 1496–1571 and 1782; the Made Beaver for 1783–89, 1792–1802, 1808 and 1862–1908, with 1782 dropped; and a labour
+  note's discount in 1833. The manilla's redemption of 1948–49 and salt bars at Gondar are notes (`sources/notes.ts`), not rates.

@@ -5693,7 +5693,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-144-fur-textiles/REPORT.md) · [Handoff](investigations/R-144-fur-textiles/HANDOFF.md)
 
-**First part implemented 2026-12-24 by Claude Code:** `X-ISV` (vaðmál, 930–1785) and `X-MBV` (Made Beaver, 1713–1893). Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+**First part implemented 2026-12-24 by Claude Code:** `X-ISV` (vaðmál, 930–1785) and `X-MBV` (Made Beaver, 1713–1908). Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). Gaps searched again the same day: vaðmál of 1496–1571 and 1782, and the beaver of 1783–1802, 1808 and 1862–1908, were added.
 
 - **Question:** Can a Hudson’s Bay Company Made Beaver or an Icelandic vaðmál account be priced at a particular place and date?
 - **Acceptance:** S1–S5. Propose separate entries only for documented post or cloth standards. Give a priced goods example if no cash conversion survives. Do not equate a unit of account, a token and any raw pelt or length of cloth.
@@ -5706,7 +5706,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-145-clearing-units/REPORT.md) · [Handoff](investigations/R-145-clearing-units/HANDOFF.md)
 
-**First part implemented 2026-12-24 by Claude Code:** `X-TRR`, the transferable rouble, 1964–1990. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+**First part implemented 2026-12-24 by Claude Code:** `X-TRR`, the transferable rouble, 1964–1990. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). The Comecon bank’s own rates for 1985–90 were added the same day.
 
 - **Question:** Which settlements can be reconstructed for the Comecon transferable rouble and a second clearing arrangement?
 - **Acceptance:** S1–S5. Demonstrate an authorised settlement in both directions where allowed. A one-way settlement stays one-way. Never route via the domestic Soviet rouble, a gold definition or a retail price index by assumption. Show information alone if the rules prevent a defensible exchange.
@@ -5718,6 +5718,8 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-146-metal-salt/TASK.md)
 
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-146-metal-salt/REPORT.md) · [Handoff](investigations/R-146-metal-salt/HANDOFF.md)
+
+**First part implemented 2026-12-24 by Claude Code:** the manilla’s redemption (1948–49) and salt bars at Gondar (1830–1900), as notes on the British West African pound and the Maria Theresa thaler. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). Open: whether they become units with rates, and Naanen (1993), p. 431, for the manilla in 1900–48.
 
 **First part implemented 2026-12-23 by Claude Code:** the frontier salt purchase, as a cited note on `X-ATT`. Manilla redemption waits for the
 schedule's page.
@@ -5733,7 +5735,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-147-emergency-labour/REPORT.md) · [Handoff](investigations/R-147-emergency-labour/HANDOFF.md)
 
-**First part implemented 2026-12-24 by Claude Code:** `X-LBN`, the labour note, 1832–34. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+**First part implemented 2026-12-24 by Claude Code:** `X-LBN`, the labour note, 1832–34. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md). A discount for December 1833 was added the same day.
 
 - **Question:** When did emergency issues circulate at a distinct value, and what could a labour note actually purchase?
 - **Acceptance:** S1–S5. For each, choose a separate unit, an issue of existing currency, or information only. Show the treatment before and after expiry. Keep a labour credit distinct from a market wage, an elapsed hour and [R-150](#r-150) occupational earnings.

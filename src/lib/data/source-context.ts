@@ -831,31 +831,15 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The Made Beaver, 1713–63: what a beaver skin fetched in London each year.'
 	},
-	'coues-1897': {
-		group: 'fx',
-		tier: 'D',
-		context: 'The Made Beaver in 1806: a trader’s valuation of a skin.'
-	},
-	'slacum-1837': {
-		group: 'fx',
-		tier: 'D',
-		context: 'The Made Beaver in 1836–37: a skin on the Columbia, paid in goods.'
-	},
-	'ballantyne-1848': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'The Made Beaver in 1841–47: the castor of the Hudson’s Bay Company’s accounts, in shillings.'
-	},
 	'sessional-papers-1890': {
 		group: 'fx',
 		tier: 'D',
-		context: 'The Made Beaver in 1889–93, about 50 cents.'
+		context: 'The Made Beaver in 1889–94, about 50 cents.'
 	},
 	'podmore-1907': {
 		group: 'fx',
 		tier: 'C',
-		context: 'Labour notes of 1832–34: what the London exchange took in coin for them.'
+		context: 'Labour notes in 1832: what the London exchange took in coin for them.'
 	},
 	'kalinski-dwilewicz': {
 		group: 'fx',
@@ -863,10 +847,105 @@ export const CONTEXT: Record<
 		context:
 			'The transferable rouble, 1964–89: its gold content, one for one with the Soviet rouble.'
 	},
-	'belkindas-ivanova-1995': {
+	'icelandic-charters-1496': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Iceland’s homespun in 1496–1571: ells to an ounce of silver, then to a daler, in contracts, accounts and judgments.'
+	},
+	'lovsamling-island': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Iceland’s homespun in 1782: ells to the specie dollar, in a regulation on rents.'
+	},
+	'hope-2016': {
 		group: 'fx',
 		tier: 'D',
-		context: 'The transferable rouble in 1990, by the Soviet rouble’s official rate.'
+		context:
+			'The Made Beaver in 1783–89, 1796–1801 and 1808: what beaver made at the company’s sales in London.'
+	},
+	'simpson-dispatch-1829': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Made Beaver in 1792–95: a contract’s price for the North West Company’s skins in London.'
+	},
+	'dall-1870': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The Made Beaver in 1862–68, as the Hudson’s Bay Company’s own unit, in shillings.'
+	},
+	'petitot-1889': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1878: a boatman’s pay in Made Beaver and in francs.'
+	},
+	'mcconnell-1891': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1888: a carrier’s pay in skins and in dollars.'
+	},
+	'whitney-1896': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1895, about 50 cents.'
+	},
+	'cameron-1909': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver about 1908: two to four to the dollar.'
+	},
+	'crisis-1833': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Labour notes in 1833–34: a member’s estimate of their worth, and what the exchange took them for.'
+	},
+	'van-brabant-1985': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The transferable rouble in 1979–84: how far it stood from the Soviet rouble.'
+	},
+	'soviet-economy-1991': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The transferable rouble in 1985–90: the Comecon bank’s own month-end rates to the dollar.'
+	},
+	'lenid-island-2020': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Iceland’s homespun in 1627–46: ells to the rigsdaler in the royal accounts.'
+	},
+	'ross-fur-hunters': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1818–20: a beaver skin’s price in England.'
+	},
+	'hbc-select-committee-1857': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1837–47, as the Hudson’s Bay Company’s own unit, in shillings.'
+	},
+	'davidson-1918': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1802: beaver from Canada at the London sales.'
+	},
+	'gray-1809': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1803–05: a beaver skin’s value at Quebec, bound for Britain.'
+	},
+	'mcloughlin-1941': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1827–36: what a beaver skin averaged in London.'
+	},
+	'innis-1930': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1851, as the Hudson’s Bay Company’s own unit, in shillings.'
 	},
 	'hogendorn-1986': {
 		group: 'fx',

@@ -2995,6 +2995,12 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/skrnirnt84islauoft',
 		text: 'https://archive.org/download/skrnirnt84islauoft/skrnirnt84islauoft_djvu.txt'
 	},
+	'icelandic-charters-2': {
+		citation:
+			'Diplomatarium Islandicum (Íslenzkt fornbréfasafn), vol. II, no. 77 (the price list in Jónsbók), p. 168',
+		url: 'https://archive.org/details/Islenzktfornbref000197700v2JonReyk',
+		text: 'https://archive.org/download/Islenzktfornbref000197700v2JonReyk/Islenzktfornbref000197700v2JonReyk_orig_djvu.txt'
+	},
 	'icelandic-charters-5': {
 		citation:
 			'Diplomatarium Islandicum (Íslenzkt fornbréfasafn), vol. V, no. 671 (3 July 1474), p. 758',
@@ -3013,17 +3019,65 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/Islenzktfornbref000197700v8JonReyk',
 		text: 'https://archive.org/download/Islenzktfornbref000197700v8JonReyk/Islenzktfornbref000197700v8JonReyk_orig_djvu.txt'
 	},
-	'coues-1897-1': {
-		citation:
-			'Coues, E. (ed.) (1897). New Light on the Early History of the Greater Northwest, vol. 1. New York: Harper, pp. 396–397',
-		url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001',
-		text: 'https://archive.org/download/Ayer_1688N8H51897_vol_001/Ayer_1688N8H51897_vol_001_djvu.txt'
-	},
 	'ballantyne-1848': {
 		citation:
 			'Ballantyne, R. M. (1848). Hudson’s Bay; or, Every-Day Life in the Wilds of North America. Edinburgh: Blackwood, ch. 2',
 		url: 'https://archive.org/details/P000241',
 		text: 'https://archive.org/download/P000241/P000241_djvu.txt'
+	},
+	'ross-fur-hunters': {
+		citation:
+			'Ross, A. (1855). The Fur Hunters of the Far West (ed. M. M. Quaife, Chicago: Lakeside Press, 1924)',
+		url: 'https://archive.org/details/furhuntersofthef001819mbp',
+		text: 'https://archive.org/download/furhuntersofthef001819mbp/furhuntersofthef001819mbp_djvu.txt'
+	},
+	'hbc-select-committee-1857': {
+		citation:
+			'House of Commons (1857). Report from the Select Committee on the Hudson’s Bay Company, minutes of evidence',
+		url: 'https://archive.org/details/P000347',
+		text: 'https://archive.org/download/P000347/P000347_djvu.txt'
+	},
+	'davidson-1918': {
+		citation:
+			'Davidson, G. C. (1918). The North West Company. Berkeley: University of California Press, appendices C, D and J, pp. 269–270, 283',
+		url: 'https://archive.org/details/northwestcompan00davigoog',
+		text: 'https://archive.org/download/northwestcompan00davigoog/northwestcompan00davigoog_djvu.txt'
+	},
+	'gray-1809': {
+		citation:
+			'Gray, H. (1809). Letters from Canada, Written during a Residence There in the Years 1806, 1807, and 1808. London: Longman, p. 173',
+		url: 'https://archive.org/details/lettersfromcanad00gray_0',
+		text: 'https://archive.org/download/lettersfromcanad00gray_0/lettersfromcanad00gray_0_djvu.txt'
+	},
+	'mcloughlin-1941': {
+		citation:
+			'Rich, E. E. (ed.) (1941). The Letters of John McLoughlin from Fort Vancouver to the Governor and Committee, First Series, 1825–38. London: Hudson’s Bay Record Society, introduction by W. K. Lamb, p. lxxvii',
+		url: 'https://archive.org/details/31221012781840',
+		text: 'https://archive.org/download/31221012781840/31221012781840_djvu.txt'
+	},
+	'innis-1930': {
+		citation:
+			'Innis, H. A. (1930). The Fur Trade in Canada: An Introduction to Canadian Economic History. New Haven: Yale University Press, p. 333',
+		url: 'https://archive.org/details/FURTRADEINCANADA',
+		text: 'https://archive.org/download/FURTRADEINCANADA/FUR_TRADE_IN_CANADA_djvu.txt'
+	},
+	'russell-1898': {
+		citation:
+			'Russell, F. (1898). Explorations in the Far North. University of Iowa, p. 59, note 1',
+		url: 'https://archive.org/details/explorationsinfa00russ',
+		text: 'https://archive.org/download/explorationsinfa00russ/explorationsinfa00russ_djvu.txt'
+	},
+	'hennell-1844': {
+		citation:
+			'Hennell, M. (1844). An Outline of the Various Social Systems and Communities Which Have Been Founded on the Principle of Co-operation. London: Longman, p. 155',
+		url: 'https://archive.org/details/outlineofvarious00hennuoft',
+		text: 'https://archive.org/download/outlineofvarious00hennuoft/outlineofvarious00hennuoft_djvu.txt'
+	},
+	'eb1911-labour-exchange': {
+		citation: 'Encyclopædia Britannica, 11th edition (1911), “Labour Exchange”',
+		url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Labour_Exchange',
+		text: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Labour_Exchange',
+		html: true
 	},
 	'podmore-1907-2': {
 		citation: 'Podmore, F. (1907). Robert Owen: A Biography, vol. 2. London: Hutchinson, p. 408',
@@ -6801,6 +6855,13 @@ export const BOOKS = {
 		url: 'https://doi.org/10.5771/9783845254227_169',
 		file: '.cache/books/kalinski-dwilewicz.pdf',
 		offset: -168
+	},
+	'lenid-island-2020': {
+		citation:
+			'Kristinsdóttir, K. (2020). Lénið Ísland 1541–1683: valdsmenn á Bessastöðum og skjalasafn þeirra. Doctoral thesis, University of Iceland',
+		url: 'https://opinvisindi.is/server/api/core/bitstreams/a22357c1-8781-454a-919a-f61a926704d0/content',
+		file: '.cache/books/lenid-island-2020.pdf',
+		offset: -4
 	}
 } as const satisfies Record<string, Book>;
 export type BookId = keyof typeof BOOKS;
