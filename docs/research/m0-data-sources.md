@@ -3079,3 +3079,24 @@ notes), which need a decision on scope (spec §2).
   under Finance. Denzel (2010) is for checking only; its copyright page was not seen.
 - **Leads, not used yet:** Hamilton's nominal Spanish prices in the Allen–Unger file (CC0; R-152), and Venice's price indices for 1390–1790
   in Buscemi and Ridolfi 2026 (doi:10.1093/ereh/heag002, CC BY 4.0; the numbers are in a supplement that refuses scripts; R-153).
+- **Single years of the 1940s and 1950s (2026-12-24, R-011, R-014, `sources/midcentury-fx.ts`):**
+  - **Taiwan.** Lin Zi-Xin (林子新), doctoral thesis, National Taiwan University, 2013, appendix table 5, pp. 250–258: monthly rates, read from
+    the page images ([copy](investigations/R-011-doubtful-midcentury-rates/2026-12-24-taiwan-lin2013-monthly.csv)). The Bank of Taiwan's selling
+    rate, averaged, gives TWD 5.00 for 1949 (from June), 9.0125 for 1950 and 16.6933 for 1953, all C; the IMF's 10.30 and 18.78 were December's. The table shades
+    and underlines some months of 1950 and later: they are the prices of the certificates the Bank sold exchange through (note to the table, p. 258), a different kind
+    of rate from January's 5.00. They are averaged together because they are what a buyer paid. The Taipei market's rate gives `X-TWL` for 1946–49, D: prices more than doubled every year. For 1957–60 the IMF's
+    averages, 30.8538, 35.0811, 39.465 (C) and 39.7258 (B), replace the Penn World Table's 24.78 and 36.38, which were the government's own rates.
+  - **Pegs.** The Mauritian rupee at the Indian rupee for 1916–33 and at 1s 6d sterling for 1934–47 (C; the reports read are for 1931 and 1935–38, so 1939–45 is inferred).
+    The pengő at 1.65 to the Reichsmark for 1942–44 (D). The dollars of British Honduras (1.00) and the British West Indies (4.80 to the pound) now run to 1949: BIS, 19th report, p. 257, and IMF, Annual
+    Report 1950, p. 32, "devalued by 30 per cent on December 31, 1949".
+  - **UN Statistical Yearbook 1955, table 159, p. 462:** Ceylon 1948 (30.22 cents, B) and Uruguay 1949 (65.83 cents, the basic buying rate, C; the free rate, 32.26 cents, is in the note).
+  - **Bulgaria.** The National Bank's report for 1945, p. 8: from 14 December 1945 it paid 250% on top of its rates, now an event. The BIS (16th report, p. 38) has a nominal 120 leva from October 1945. The 1945 figure stays 82.40.
+  - **Left empty.** _Germany 1945–48:_ the only official figure, 10 marks to the dollar, was "for purposes of computing pay of troops" (League of Nations, Money and Banking 1942/44, p. 75, note 3), and the market
+    figures disagree tenfold: 300–450 marks (Federal Reserve release, 3 June 1946, p. 6) against 17.5–33 (Reinhart and Rogoff). _The Soviet rouble 1938–49:_ only the official 5.30, "In July 1937
+    the rouble was fixed at the rate of R. 5.30 = $1" (BIS, 18th report, PDF p. 36), still 5.30 on 15 September 1949 and 4.00 on 31 March 1950 (20th report, p. 154); a nominal rate. _Palestine 1948–49:_ it left the sterling
+    area at the end of February 1948 (BIS, 18th report, PDF p. 96), and no source found states a peg after that. The others are in
+    [the list of gaps](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1945-49.csv).
+- **Yugoslavia's prices, 1952–55, and 1994's black market (2026-12-24, R-015):** the UN Statistical Yearbook 1962, table 161, p. 486 (1958 = 100: 78, 77, 86 for 1953–55), joined to the
+  OECD's index at 1956, and the 1955 yearbook, table 155, p. 452, for 1952 (95 on 1953 = 100). C. 1951 is another index and is left out. The World Bank's
+  report of 1960 (table 40) agrees within 1.6%, and 3.5% for 1952. The new dinar's note for 1994 has the black market's premium of 20–30% (Bogetić, Dragutinović and Petrović, _Panoeconomicus_ 69(2), 2022, p. 196). Two searches ended without
+  a gain: the official average for 1990 (11.3203) is the app's 11.3176 to 0.03%, and Petrović and Mladenović's table wasn't found.

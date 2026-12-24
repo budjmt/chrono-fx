@@ -100,7 +100,7 @@ const ROWS: Row[] = [
 		years: [1945, 1945],
 		to: 'USD',
 		tier: 'D',
-		what: 'the official rate, unchanged since 1941 while prices rose several times over'
+		what: 'the official rate, unchanged since 1941 while prices rose several times over. From 14 December the central bank paid a premium of 250% on top, about 286.50 leva to the dollar'
 	},
 	{
 		id: 'X-OTL',

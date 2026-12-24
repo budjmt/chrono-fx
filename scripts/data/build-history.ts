@@ -127,7 +127,7 @@ import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
-import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
+import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { youngFx } from './sources/young.js';
 import { SILVER_FX } from './sources/us-mint.js';
@@ -203,6 +203,7 @@ import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
+import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -252,6 +253,8 @@ const SHORT: Record<string, string> = {
 	'michaely-fx': 'Michaely (Falk Institute)',
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
+	'lin-2013': 'Lin (2013)',
+	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'nbs-compendium': 'the China Compendium of Statistics',
@@ -1866,7 +1869,7 @@ async function main() {
 		pwtTaiwanFx(),
 		'pwt-xr',
 		5,
-		(o) => (TAIWAN_MULTIPLE.has(o.year) ? 'C' : 'B'),
+		() => 'B',
 		() => false,
 		{ detect: false, areaUnits: false }
 	);
@@ -1918,6 +1921,9 @@ async function main() {
 	// The Eastern bloc's official rates, which the databases lack or get wrong (sources/german-yearbooks.ts).
 	for (const { id, year, ...r } of germanYearbookFx())
 		addFx(id, year, { ...r, priority: 0.9, area: 'stjb' });
+	// Single years of the 1940s and 1950s, Taiwan's above all (sources/midcentury-fx.ts).
+	for (const { id, year, ...r } of MIDCENTURY_FX)
+		addFx(id, year, { ...r, priority: 0.9, area: 'midcentury' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
 		addFx(o.id, o.year, {

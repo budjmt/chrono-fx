@@ -37,6 +37,7 @@ export interface YearbookCpi {
 		| 'schuyler-1876'
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
+		| 'un-syb-1962'
 		| 'nicb-1927'
 		| 'botos-2015'
 		| 'un-state-prices'
@@ -571,6 +572,22 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'D',
 		scope: (y) =>
 			`Yearly average of the official monthly index. The step from 1989 to 1990 (×7.06) is our estimate from the OECD’s monthly figures, within about 3%.${y === 1991 ? ' The federation was breaking up during 1991; the source doesn’t say which republics the index covers.' : y > 1991 ? ' From 1992 it covers Serbia and Montenegro.' : ''}`
+	},
+	{
+		// R-015: 1958 = 100, all items, from the 14th issue (78, 77, 86; 92, 95 and 100 follow the OECD's
+		// 83, 85 and 90 step for step). 1952 is the 1955 yearbook's 95 on 1953 = 100 (table 155, p. 452,
+		// 20 towns), whose 1951 is another index. The World Bank's table 40 (1960) and the 1989
+		// retrospective are within 3.5% and 1.1% of all four.
+		area: 'YU',
+		source: 'un-syb-1962',
+		where: 'table 161, p. 486 (1958 = 100)',
+		values: { 1952: 78 * 0.95, 1953: 78, 1954: 77, 1955: 86, 1956: 92 },
+		replaces: [1952, 1955],
+		tier: () => 'C',
+		scope: (y) =>
+			y === 1952
+				? 'This year is from the UN Statistical Yearbook 1955, table 155, p. 452 (cost of living in 20 towns, 1953 = 100), joined at 1953.'
+				: undefined
 	},
 	{
 		// 1956–62 are the 1965 survey's table V (1960 = 100, a worker's family of four), divided by 2.8:

@@ -4592,6 +4592,48 @@ export const FX_PEGS: Peg[] = [
 			'in earlier years regular Dutch coins of ƒ1⁄2, ƒ1 and ƒ2+1⁄2 had circulated alongside the Indies ones'
 		])
 	},
+	// R-014: Mauritius between its silver years and the IMF's par.
+	{
+		id: 'MUR',
+		to: 'INR',
+		ratio: 1,
+		years: [1916, 1933],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The island’s rupee was the Indian rupee until 1934.',
+		cite: read(
+			'Colonial Office, Annual Report on Mauritius for 1931 (London: HMSO, 1932), Currency',
+			'https://archive.org/details/b31411198',
+			'The currency of the island is based on the Indian Rupee'
+		)
+	},
+	{
+		id: 'MUR',
+		to: 'GBP',
+		ratio: 40 / 3,
+		years: [1934, 1947],
+		tier: 'C',
+		note: 'Derived from a fixed rate. From 1934 the rupee of Mauritius was worth 1s 6d sterling, 13⅓ to the pound. The reports read are for 1935 to 1938, and the IMF gives the same par in 1949; for 1939 to 1945 the rate is inferred from the years on either side.',
+		cite: read(
+			'Colonial Office, Annual Report on Mauritius for 1935 (London: HMSO, 1936), pp. 33–34',
+			'https://archive.org/details/b31411228',
+			'The local unit of currency is the Mauritius rupee, equivalent to 1s. 6d. sterling'
+		)
+	},
+	{
+		// R-014: 4.125 to the dollar at the Reichsmark's 2.50. A second check: the BIS's 1942 report has
+		// the pengő raised by 21% in October 1941, and 5.058 ÷ 1.215 is 4.16.
+		id: 'X-HUP',
+		to: 'X-DER',
+		ratio: 1.65,
+		years: [1942, 1944],
+		tier: 'D',
+		note: 'Derived from a fixed rate. Hungary’s wartime clearing rate, 1.65 pengő to the Reichsmark, from a credit of 200 million marks entered as 330 million pengő. Nobody could change it to dollars at that.',
+		cite: read(
+			'League of Nations, Money and Banking 1942/44 (Geneva, 1945), p. 136',
+			'https://archive.org/details/dli.ernet.29662',
+			'the credit of 200 million reichsmarks (equivalent of 330 million pengö)'
+		)
+	},
 	{
 		id: 'LKR',
 		to: 'INR',
@@ -5338,7 +5380,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-XWA',
 		to: 'GBP',
 		ratio: 4.8,
-		years: [1838, 1948],
+		years: [1838, 1949],
 		tier: 'B',
 		note: 'The dollar of account, 4s 2d sterling: the rating of the order in council of 1838, which merchants kept after sterling became the legal money. Trinidad’s private accounts were kept only in dollars.',
 		cite: book('chalmers-1893', 59, 'the dollar of account being 4 s. 2d. sterling')
@@ -6454,8 +6496,8 @@ export const FX_PEGS: Peg[] = [
 		id: 'BZD',
 		to: 'USD',
 		ratio: 1,
-		years: [1894, 1948],
-		note: 'Derived from a fixed rate. One British Honduras dollar was one US dollar.',
+		years: [1894, 1949],
+		note: 'Derived from a fixed rate. One British Honduras dollar was one US dollar, until the devaluation of 31 December 1949.',
 		cite: wiki(
 			'Belize dollar',
 			'The current rate with the US dollar reflects the devaluation of 50% in relation to the original parity with the US dollar in 1885, which last applied in 1949.'
@@ -6529,7 +6571,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 286.5,
 		years: [1946, 1947],
 		tier: 'C',
-		note: 'The official rate, 286.50 leva to the dollar at the end of December 1945 and of March 1947 (the Bank for International Settlements’ table of official rates). The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		note: 'The official rate, 286.50 leva to the dollar at the end of December 1945 and of March 1947 (the Bank for International Settlements’ table of official rates): the central bank’s own rate with the premium of 250% it paid on top. The currency couldn’t be freely exchanged, so it says little about what money was worth.',
 		cite: book('frb-1947-10', 1238, ['OFFICIAL ALTERATIONS IN EXCHANGE RATES', 'Leva', '286.50'])
 	},
 	// R-024: the basic official rates of South Vietnam and royal Laos. Other rates applied to many
@@ -7676,8 +7718,8 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
-			// R-011: the IMF's figures are Taiwan's import rates. 1957 is the Penn World Table's, a
-			// market source, rated C in sources/pwt.ts with the same citation.
+			// R-011: the IMF's figures are Taiwan's import rates. 1949, 1950, 1953 and 1957–60 are in
+			// sources/midcentury-fx.ts, with notes of their own.
 			ids: ['TWD'],
 			from: 1950,
 			to: 1956,

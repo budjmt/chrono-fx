@@ -1,0 +1,27 @@
+currency,years,status,best_source,figure_seen
+ALK,1946,decided,Bank of Albania,user chose a 1947 start
+DDM,1948-1949,open,East German yearbook 1957 p. 532,1 US$ = 3.33 DM from 25 March 1949 to 29 October 1953; nothing for 1948
+JPY,1945,open,BIS 20th report p. 154 note 17,military rate 15 yen from August 1945
+NOK,1945,open,BIS 20th report p. 154,4.965 at 31 December 1945 (one day)
+ATS,1945,open,BIS 20th report p. 154,10.00 at 31 December 1945 (nominal)
+X-CSR/X-CZB/X-SKS,1945,open,BIS 16th report printed p. 38,50 fixed 21 October 1945; belongs to the reformed koruna only
+X-PLG/X-PLB,1945,open,Federal Reserve foreign exchange rates release 3 June 1946 p. 6,100 official in December 1945 against 430 on the black market
+X-GRC,1944-1945,open,LoN Money and Banking 1942/44 p. 75 and BIS 20th report p. 154,0.67 cents (600 to the pound) November 1944; 500 at 31 December 1945; no average
+X-ROE,1942-1944,open,National Bank of Romania in the SEEMHN volume,not printed there
+X-ROE,1947,open,BIS 17th report printed p. 69,"225,195 in March 1947 with premiums; hyperinflation, so no year average"
+X-ROU,1947,open,BIS 20th report p. 154,151.50 from 15 August 1947 (rate of September 1949)
+X-DER,1945-1948,kept empty 2026-12-24,LoN p. 75 note 3; Federal Reserve release 3 June 1946 p. 6,10 military against 300-450 black market
+X-HUP,1945-1946,recommend empty,daily and monthly rates already in the app,no meaningful year average
+X-YUF,1945-1949,decided,user,left without rates
+THB,1946-1947,decided,user,left as a gap
+SAR,1944-1949,open,not found,UN yearbook 1955 table 159 has no Saudi row; one web search gave only undated or conflicting figures
+X-IDP,1946-1949,open,not found,Reinhart-Rogoff's Indonesia rows are the Dutch guilder area's not the Republic's rupiah
+X-KPA,1947-1949,open,not found,
+X-CNU/X-CNG/X-CNR,1945-1949,deferred,R&R parallel rates start September 1949,China before 1950 is a later task
+XAF/XOF/XPF,1945,open,IMF par values of December 1946,CFA and CFP francs were created 26 December 1945 [unverified lead]; 5 days
+X-CLS,1945,open,Federal Reserve Bulletin February 1946 p. 213; LoN Money and Banking 1942/44,"the Bulletin's Chilean quotes end in 1941; the League has November 1944 only. App: 25.03 for 1944, 31 for 1946"
+X-HRN,1945,open,not found,only 120 kuna to the Reichsmark on 6 May 1945 (Wikipedia); no rate for the year
+X-MGC,1945,open,not found,the currency began on 26 December 1945
+X-MMJ,1945,open,"Huff and Majima, Nuffield College economic history paper 109 [unread lead]",declared worthless in 1945; no market rate found
+X-SUB/X-SUL,1938-1949,kept empty 2026-12-24,BIS 18th report p. 32 (PDF p. 36) and 20th report p. 154,"official 5.30 only, a nominal rate; 4.00 from March 1950"
+X-PAP,1948-1949,kept empty 2026-12-24,BIS 18th report (PDF p. 96),left the sterling area at the end of February 1948; no source states a peg after that

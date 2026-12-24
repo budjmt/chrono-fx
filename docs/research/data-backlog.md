@@ -117,8 +117,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     excluded. Rated C, and D for 2000, because black-market rates were weaker.
   - Prices 1956–89: the cost-of-living index in the OECD Economic Surveys of 1965, 1972, 1981 and 1990, joined at
     1963–64. From 1994: the World Bank's index for Serbia.
-  - **Still open:** 1945–54 exchange rates (par 50, then 300 from 1952; free rates of 600 to over 2,000 in 1952–54);
-    prices before 1956; black-market rates for 1994–2000.
+  - Prices 1952–55 were added on 2026-12-24 (R-015, UN yearbooks). **Settled (R-015):** 1946–54 stays without exchange rates, and the black
+    market of 1994–2000 is in the notes only.
   - **1992–93 (used in M6):** monthly retail-price inflation for January 1992 to December 1994 is in Bogetić and others
     (2022), table 1 (Federal Bureau of Statistics; December 1993 and January 1994 are unreliable, says Nielsen 2004).
     Their table 2 has yearly averages for 1991–93 (116.8%, 9,437.9% and 1.145 × 10¹⁴%). The National Bank's lists give
@@ -157,7 +157,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   - Gaps of up to four years between 1935 and 1971 whose rate is the same (within 2%) on both sides, rated C
     (`STEADY_GAP` in `build-history.ts`; the build lists them).
   - Cited fixed rates: the Andorran peseta, the pataca 1942–45 (1936–41 and 1946–49 at par with the Hong Kong dollar, R-107), the Australian pound 1922–27 and South Korea 1945–49.
-  - **Still missing:** Albania 1946–48, Mongolia 1925–42; China before 1950; the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1941–45; South Vietnam's dong 1975 and 1977; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–34; Nepal 1935, 1936 and 1940; Mauritius 1934–47; Yugoslavia 1945–54; Germany 1945–48; Bulgaria 1945; Hungary 1942–46 (pengő). Cambodia 1975–79 had no money, so it has no rate (R-013).
+  - **Still missing:** Albania 1946–48, Mongolia 1925–42; China before 1950; the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1941–45; South Vietnam's dong 1975 and 1977; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–34; Nepal 1935, 1936 and 1940; Hungary 1945–46 (pengő, no meaningful year average). Left empty by decision: Germany 1945–48 (R-014) and Yugoslavia 1945–54 (R-015). Cambodia 1975–79 had no money, so it has no rate (R-013).
   - **Left as they are:** the pengő 1936–40 (Clio Infra includes the official premium, so it is up to a third weaker than
     the League's figure), the lev 1933–37 (New York against Sofia), and Argentina 1940–44 (the BIS's 4.00 lies
     between the buying and selling rates).
@@ -193,9 +193,9 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   - **Austria 1950** (the IMF's 20.00, against 16.3 by the dates of change), **Israel 1953–55** (one of several rates) and the **French franc 1949**
     (Clio Infra's 237, against 289): rated C, B for France. **Settled (2026-12-11, R-011):** France 1946–49 from the
     Fed's table (1948–49 at its free rate, B); Israel 1952–55 at Michaely's weighted formal rates, combined by trade
-    (B). Austria 1950 is still open.
-  - **Taiwan 1950–56:** the IMF's 15.65, 18.78 and 32.28, each for two years, could be year-end rates or one of several; no second
-    source found. (Nepal's are averages; done in the ninth pass.)
+    (B). Austria 1950 was settled on 2026-12-18 (R-011).
+  - ~~**Taiwan 1950–56:** the IMF's 15.65, 18.78 and 32.28, each for two years, could be year-end rates or one of several.~~ **Done
+    2026-12-24 (R-011):** 1950 and 1953 were December's rates; 1949–50, 1953 and 1957–60 are now averages of what trade paid. (Nepal's are averages; done in the ninth pass.)
   - ~~The Argentine peso 1940–59~~ (ninth pass): a choice among several rates rather than rounding; left as it is.
   - **Currencies not in the catalog** that the tables cover: ~~South Vietnam's piastre (35 to 1961, 118 at the end of
     1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966)~~ (added 2026-12-10, R-024, with their

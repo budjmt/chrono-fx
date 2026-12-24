@@ -26,6 +26,7 @@
  * Liganda. The World Bank's 1997–2000 values are year-end rates (5.91, 10.03 and 11.66 are the
  * last lists of 1997, 1998 and 1999), so they are excluded (FX_EXCLUDE).
  */
+import { citeText, read } from '../cite.js';
 import { YU_RATE_NOTE, yugoslavYear } from './hyperinflations.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
@@ -66,6 +67,13 @@ const DEM: Record<number, number> = {
 	1999: 1.83508,
 	2000: 2.11762
 };
+
+/** The black market's premium on the new dinar in 1994 (R-015). */
+export const PREMIUM_1994 = read(
+	'Bogetić, Ž., Dragutinović, D., & Petrović, P. (2022). Hyperinflation and stabilization in FR Yugoslavia: 1992–1994. Panoeconomicus 69(2), p. 196',
+	'https://doi.org/10.2298/PAN2202173B',
+	'The black-market exchange rate premium over the 1:1 parity with the new dinar quickly increased to 20-30% above the official parity'
+);
 
 /** New dinars per Deutsche Mark: [first day, rate]. December 2000: 58.67 per euro. */
 const PEG: [string, number][] = [
@@ -178,7 +186,7 @@ export function yugoslavFx(): YugoslavRate[] {
 			note:
 				year === 2000
 					? 'The official rate: 6 dinars per Deutsche Mark until 5 December 2000, then about 30 (weighted by days). A fivefold devaluation shows how far the official rate had been from the market’s.'
-					: 'The official peg to the Deutsche Mark, weighted by days, at the mark’s average dollar rate. Dinars were often worth less on the black market.'
+					: `The official peg to the Deutsche Mark, weighted by days, at the mark’s average dollar rate. ${year === 1994 ? `In the second half of the year the black market’s mark cost 20–30% more. ${citeText(PREMIUM_1994)}` : 'Dinars were often worth less on the black market.'}`
 		});
 	}
 	// The catalog has both YUM and CSD in use in 2002, and the World Bank's rate goes to CSD alone.

@@ -5702,17 +5702,96 @@ describe('golden: Spain’s weighted official rate, 1939–58 (R-002, R-070, 202
 });
 
 describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () => {
-	it('rates 1950–58 C, values unchanged, and 1959 B', () => {
-		for (const [y, usd] of [
-			[1953, 53.2481],
-			[1957, 40.3551],
-			[1958, 40.3551]
+	it('takes the rate trade paid, averaged over the year: C to 1959, B in 1960', () => {
+		// Changed 2026-12-24: 1953 was the December rate (18.78, $53.25), and 1957–60 the
+		// government's own rates from the Penn World Table (24.78, $40.36; 36.38, $27.49).
+		for (const [y, usd, tier] of [
+			[1949, 200, 'C'], // new: 5.00 from June
+			[1950, 110.957, 'C'], // was the December rate, 10.30
+			[1951, 63.8978, 'C'], // unchanged
+			[1953, 59.904, 'C'],
+			[1957, 32.4109, 'C'],
+			[1958, 28.5054, 'C'],
+			[1959, 25.3389, 'C'],
+			[1960, 25.1726, 'B'],
+			[1961, 25, 'B'] // unchanged
 		] as const) {
 			const r = run(1000, 'TWD', y, 'USD', y, 'cti');
-			expect(amount(r)).toBeCloseTo(usd, 3);
-			expect(r).toMatchObject({ ok: true, tier: 'C' });
+			near(amount(r), usd, 1e-5);
+			expect(r).toMatchObject({ ok: true, tier });
 		}
-		expect(run(1000, 'TWD', 1959, 'USD', 1959, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+	});
+});
+
+describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014, R-015, 2026-12-24)', () => {
+	const at = (id: string, y: number) => {
+		const s = history.fx[id]!;
+		const seg = s.segments.find(([from, to]) => from <= y && y <= to);
+		return {
+			value: s.values[y - s.start] ?? null,
+			tier: seg?.[3],
+			note: history.notes?.[seg?.[4] ?? -1] ?? ''
+		};
+	};
+	it('has Mauritius at the Indian rupee to 1933, then at 1s 6d sterling', () => {
+		near(at('MUR', 1931).value!, at('INR', 1931).value!, 1e-5);
+		near(at('MUR', 1935).value!, 2.72038, 1e-4);
+		near(at('MUR', 1947).value!, 3.30969, 1e-4);
+		// 1939–45 is inferred, and the note says so.
+		expect(at('MUR', 1942)).toMatchObject({ tier: 'C' });
+		expect(at('MUR', 1942).note).toMatch(/1939 to 1945 the rate is inferred/);
+		expect(at('MUR', 1948).value).toBeCloseTo(3.30852, 5); // unchanged
+	});
+	it('has the old Taiwan dollar at the Taipei market’s rate, D', () => {
+		for (const [y, v] of [
+			[1946, 139.429],
+			[1947, 1040.56],
+			[1948, 9554.17],
+			[1949, 114500]
+		] as const) {
+			near(at('X-TWL', y).value!, v, 1e-5);
+			expect(at('X-TWL', y).tier).toBe('D');
+		}
+	});
+	it('fills single years for Hungary, Ceylon, Uruguay and the British dollars', () => {
+		for (const [id, y, v, tier] of [
+			['X-HUP', 1943, 4.125, 'D'],
+			['LKR', 1948, 3.30907, 'B'],
+			['X-UYN', 1949, 1.51906, 'C'],
+			['BZD', 1949, 1, 'B'],
+			['X-XWA', 1949, 1.30179, 'B']
+		] as const) {
+			near(at(id, y).value!, v, 1e-5);
+			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
+		}
+	});
+	it('leaves gaps where the only figure is nominal, contradicted or unsourced', () => {
+		const years: [string, number[]][] = [
+			['X-DER', [1945, 1946, 1947, 1948]],
+			['X-SUB', [1938, 1945]],
+			['X-SUL', [1947, 1949]],
+			['X-PAP', [1948, 1949]]
+		];
+		for (const [id, ys] of years)
+			for (const y of ys) expect(at(id, y).value, `${id} ${y}`).toBeNull();
+	});
+	it('dates Bulgaria’s 250% premium and keeps its 1945 rate', () => {
+		expect(at('BGO', 1945)).toMatchObject({ value: 82.4, tier: 'D' });
+		expect(at('BGO', 1945).note).toMatch(/From 14 December .* premium of 250%/);
+	});
+	it('says how far the black market was from the new dinar’s peg in 1994', () => {
+		expect(at('YUM', 1994).note).toMatch(/20–30% more/);
+		expect(at('YUM', 1995).note).toMatch(/often worth less/);
+	});
+	it('takes Yugoslavia’s prices back to 1952 at C, 1951 left out', () => {
+		const s = history.cpi['YU']!;
+		expect(s.start).toBe(1952);
+		const v = (y: number) => s.values[y - s.start]!;
+		near(v(1953) / v(1956), 78 / 92, 1e-4);
+		near(v(1955) / v(1956), 86 / 92, 1e-4);
+		near(v(1952) / v(1953), 0.95, 1e-4);
+		near(v(1956), 29.6429, 1e-5); // unchanged
+		expect(s.segments[0]![3]).toBe('C');
 	});
 });
 

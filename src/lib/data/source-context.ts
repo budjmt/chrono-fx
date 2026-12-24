@@ -2319,6 +2319,20 @@ export const CONTEXT: Record<
 		context:
 			'The old złoty’s official rate: 100 to the dollar from April 1946, 400 from September 1947 until the reform of 1950. Black-market rates were several times higher.'
 	},
+	'lin-2013': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for the old Taiwan dollar, whose prices more than doubled every year.',
+		context:
+			'Taiwan’s money per US dollar, averaged from monthly figures: the Bank of Taiwan’s selling rate for the new dollar in 1949, 1950 and 1953, and the Taipei market’s for the old dollar, 1946–1949.'
+	},
+	'un-syb-1955-fx': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C for Uruguay, which had several rates.',
+		context:
+			'Ceylon’s rupee in 1948 and Uruguay’s peso in 1949, from the UN’s table of exchange rates, which the IMF supplied.'
+	},
 	'michaely-fx': {
 		group: 'fx',
 		tier: 'B',
@@ -2391,7 +2405,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Montevideo and Tegucigalpa 1954–1959, Lagos 1958–1959, and Iran in 1954, used instead of Clio Infra’s rates. The same table joins Bolivia’s earlier prices to 1960, and Mauritius’s prices of 1957 and 1960. Printed as whole numbers, so a year’s change can be a point out.'
+			'Consumer prices in Montevideo and Tegucigalpa 1954–1959, Lagos 1958–1959, and Iran in 1954, used instead of Clio Infra’s rates. The same table joins Bolivia’s earlier prices to 1960, and Mauritius’s prices of 1957 and 1960, and gives Yugoslavia’s for 1952–1955. Printed as whole numbers, so a year’s change can be a point out.'
 	},
 	'un-syb-1970': {
 		group: 'prices',

@@ -5,7 +5,7 @@
  * docs/research/investigations/R-100-currency-events/findings.json. An entry with `replaces` corrects or
  * re-cites a Wikipedia event in currency-events.ts: its fields win, the rest (and its quote) are kept.
  */
-import { book, wiki, type BookId, type Citation } from './cite.js';
+import { book, read, wiki, type BookId, type Citation } from './cite.js';
 import type { CurrencyEvent } from '../../src/lib/domain/types.js';
 
 export interface OfficialEvent {
@@ -5229,6 +5229,28 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		},
 		cites: [
 			b('lon-yearbook-1929', 236, 'Bulgaria : according to the par fixed on November 22nd, 1928.')
+		]
+	},
+	{
+		// R-014. The BIS's reports of 1946 and 1947 speak of a nominal 120 leva from October 1945, which
+		// the National Bank's own report for the year doesn't mention.
+		record: 'BNB45-BGO',
+		event: {
+			currency: 'BGO',
+			date: '1945-12-14',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 286.5,
+			against: 'USD',
+			text: 'The National Bank began to pay 250% on top of its rates for the dollar and other convertible money.'
+		},
+		cites: [
+			read(
+				'Bulgarian National Bank, report for 1945 (typescript), p. 8',
+				'https://www.bnb.bg/bnbweb/groups/public/documents/bnb_publication/anual_report_1945_bg.pdf',
+				'От 14.XII.1945 г. Банката започна да прилага обща премия от 250% към обявения камбиален курс'
+			),
+			b('frb-1947-10', 1238, 'OFFICIAL ALTERATIONS IN EXCHANGE RATES', 'Leva', '286.50')
 		]
 	},
 	{

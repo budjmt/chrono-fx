@@ -6142,6 +6142,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf'
 		}
 	},
+	'lin-2013': {
+		id: 'lin-2013',
+		name: 'Lin (2013), appendix table 5: Taiwan’s money and exchange rates, 1942–1953',
+		url: 'https://tdr.lib.ntu.edu.tw/bitstream/123456789/6211/1/ntu-102-1.pdf',
+		license: 'Doctoral thesis; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Lin Zi-Xin (林子新)',
+			date: '2013',
+			title:
+				'Encompassing villages with cities: China’s nation-state revolution and Taiwan’s urban-rural reverse (1945–1953)',
+			detail:
+				'Doctoral thesis; appendix table 5 (臺幣戰後的通貨發行、物價指數、與臺幣匯率), pp. 250–258',
+			publisher: 'National Taiwan University',
+			url: 'https://tdr.lib.ntu.edu.tw/bitstream/123456789/6211/1/ntu-102-1.pdf'
+		}
+	},
+	'un-syb-1955-fx': {
+		id: 'un-syb-1955-fx',
+		name: 'United Nations, Statistical Yearbook 1955, table 159 (exchange rates)',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1955',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook 1955',
+			detail: '7th issue, table 159, pp. 461–464, from data supplied by the IMF',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/united-nations-statistical-yearbook_1955'
+		}
+	},
 	'pl-official-fx': {
 		id: 'pl-official-fx',
 		name: 'Poland’s official złoty rate, 1946–1950: Federal Reserve, Review of Foreign Developments no. 37 (1946), and Narodowy Bank Polski, Obserwator Finansowy (March 2022)',

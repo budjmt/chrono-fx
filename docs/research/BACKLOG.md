@@ -49,11 +49,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
-| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open       |             |                                              |
+| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
-| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open       |             |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open       | Claude Code |                                              |
+| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | blocked    | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
@@ -560,6 +560,11 @@ The research behind them:
 - **Acceptance:** S1–S5; a proposed value or tier for each, or a stated reason to leave it.
 - **Handoff:** [Verification and next steps](investigations/R-011-doubtful-midcentury-rates/HANDOFF.md). Partial findings, 2026-12-08. Other currency packets remain open.
 
+**Taiwan integrated 2026-12-24 by Claude Code** (commit `R-011, R-014, R-015: …`): 1949, 1950 and 1953 from the Bank of Taiwan's monthly
+selling rates (Lin 2013), and 1957–60 from the IMF's yearly averages, the rate trade paid, in place of the Penn World Table's government rates.
+The table's shaded and underlined months of 1950 are certificate prices, a different kind of rate from January's 5.00, and are averaged with it as what a buyer paid. `X-TWL` 1946–49 has the Taipei
+market's rate at D. 1951, 1952 and 1954–56 are unchanged. Evidence: m0-data-sources.md, 2026-12-24. Nothing remains open.
+
 <a id="r-012"></a>
 
 ### R-012 · The cause of Brazil's 1.19
@@ -674,6 +679,12 @@ schedules.
 - **Acceptance:** S1–S5.
 - **Handoff:** [Verification and next steps](investigations/R-014-wartime-regional-fx-gaps/HANDOFF.md). Partial findings, 2026-12-08. The regional inventory and other country packets remain open.
 
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-011, R-014, R-015: …`): Mauritius 1916–47, Hungary 1942–44, Ceylon 1948, Uruguay 1949, British Honduras and the British West Indies
+1949, and Bulgaria's 1945 note and event. Germany 1945–48, the Soviet rouble 1938–49 and Palestine 1948–49 stay empty; the reasons are in m0-data-sources.md, 2026-12-24.
+
+- **Remains:** the gaps marked open in [the list for 1945–49](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1945-49.csv), each with its best source. Chile, Croatia,
+  Madagascar and occupied Burma in 1945 had one search each on 2026-12-24, without a year's rate. The 1948 footnote on Bulgaria's clearing rates (West German yearbook 1955, p. 369, note 9) isn't in a note.
+
 <a id="r-015"></a>
 
 ### R-015 · Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000
@@ -687,6 +698,10 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
   1989–90 join; a table from Petrović and Mladenović to replace the black-market mark read from Nielsen's graph.
 - **Acceptance:** S1–S5; transcriptions from page images.
 - **Handoff:** [Verification and next steps](investigations/R-015-yugoslavia-long-series/HANDOFF.md). Partial findings, 2026-12-08. The 1994–2000 market packet remains open.
+
+**Integrated 2026-12-24 by Claude Code** (commit `R-011, R-014, R-015: …`): prices for 1952–55 at C, from the UN's yearbooks, and the black market's premium of 20–30% in the note for 1994. 1946–54 stays without
+rates and the NBS grids aren't shipped, as decided. The official 1990 average (11.3203) agrees with the app's 11.3176. Petrović and Mladenović's table wasn't found; Nielsen's figures stay.
+Evidence: m0-data-sources.md, 2026-12-24.
 
 <a id="r-016"></a>
 

@@ -14,17 +14,14 @@
  */
 import type { Obs } from './index.js';
 import { book, citeText } from '../cite.js';
-import { TAIWAN_MULTIPLE_RATES } from '../curation.js';
 
 /**
- * Taiwan 1957–1983, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
+ * Taiwan 1961–1983, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
+ * Its 24.78 for 1957–58 and 36.38 for 1959–60 were the government's own rates; the rate trade paid is
+ * in midcentury-fx.ts (R-011).
  * From 1984 it agrees with the Federal Reserve's and the BIS's rates to within 0.5%.
  */
 const TAIWAN_XR: Record<number, number> = {
-	1957: 24.78,
-	1958: 24.78,
-	1959: 36.38,
-	1960: 36.38,
 	1961: 40,
 	1962: 40,
 	1963: 40,
@@ -123,15 +120,10 @@ export function pwtFx(): Obs[] {
 	);
 }
 
-/** Penn World Table years when Taiwan still had several official rates, rated C (R-011). */
-export const TAIWAN_MULTIPLE = new Set([1957, 1958]);
-
 export const pwtTaiwanFx = (): Obs[] =>
 	Object.entries(TAIWAN_XR).map(([y, value]) => ({
 		area: 'TW',
 		year: Number(y),
 		value,
-		note: TAIWAN_MULTIPLE.has(Number(y))
-			? `Taiwan’s rate as Penn World Table 11.0 gives it, one of several official rates in use that year, so treat it as a rough guide. ${citeText(TAIWAN_MULTIPLE_RATES)}.`
-			: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1984 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
+		note: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1984 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
 	}));
