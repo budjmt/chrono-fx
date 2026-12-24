@@ -46,6 +46,7 @@ export const TIER_INFO: Record<
 		usedFor: [
 			'Data before 1900 from Clio Infra.',
 			'The Sudanese pound’s current rate, an indicative parallel-market quote (Rate Sudan).',
+			'Current rates of the Malawian kwacha, the Yemeni rial and the South Sudanese pound, monthly market surveys (World Food Programme, CC BY 3.0 IGO).',
 			'The synthetic euro-area price index before 1990.',
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',
 			'Price indices extended across years Clio Infra leaves blank, taken as 0% inflation.',

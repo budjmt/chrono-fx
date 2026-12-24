@@ -11,14 +11,24 @@ import type { CurrencyId, CurrentRate, RateSnapshot, Source, Tier } from '#lib/d
  * street pays several times as much for a dollar, C where it pays two or three times (checked
  * 2026-12-04 against history.json's latest years and the currencies' Wikipedia articles).
  */
-export const OFFICIAL_ONLY: Readonly<Record<CurrencyId, 'C' | 'D'>> = {
+export const OFFICIAL_ONLY: Readonly<Record<CurrencyId, 'B' | 'C' | 'D'>> = {
 	...{ CUP: 'D', ERN: 'D', KPW: 'D', SDG: 'D', SOS: 'D', TMT: 'D', YER: 'D' },
-	...{ BIF: 'C', MMK: 'C', MWK: 'C' }
+	...{ BIF: 'C', MMK: 'C', MWK: 'C' },
+	// R-008, 2026-12-24. South Sudan's is the fallback for its market rate.
+	...{ SSP: 'D', LYD: 'B' }
 };
 export const OFFICIAL_ONLY_NOTES = {
+	B: 'This is the official rate. A dollar costs more on the market.',
 	C: 'This is the official rate. People pay two or three times as much for a dollar.',
 	D: 'This is the official rate. People pay several times as much for a dollar.'
 };
+/** Where the market's price is nearer than those notes say. */
+const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
+	SSP: 'This is the official rate. On the market a dollar cost about a quarter more in November 2026, 7,753 pounds, by the World Food Programme’s survey.',
+	LYD: 'This is the official rate. On the market in Tripoli a dollar cost about half as much again in October 2026, 9.89 dinars, by the World Food Programme’s survey.'
+};
+export const officialNote = (code: CurrencyId, tier: 'B' | 'C' | 'D') =>
+	OWN_NOTES[code] ?? OFFICIAL_ONLY_NOTES[tier];
 
 export interface ProviderRates {
 	source: Source;
@@ -73,7 +83,7 @@ export function mergeRates(opts: MergeOptions): MergeResult {
 				date: r.date,
 				source: p.source.id,
 				...(official
-					? { tier: official, note: OFFICIAL_ONLY_NOTES[official] }
+					? { tier: official, note: officialNote(code, official) }
 					: { tier: p.tier, ...(p.note ? { note: p.note } : {}) })
 			};
 			usedSources.set(p.source.id, p.source);

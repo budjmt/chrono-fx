@@ -6,6 +6,8 @@
  * Primary: Frankfurter (central-bank blend, tier A).
  * Fallback: fawazahmed0/exchange-api (CC0, CDN-served, tier B), gap-fill only.
  * Sudanese pound: Rate Sudan's parallel market (CC BY 4.0, tier C) before either.
+ * Malawi, Yemen, South Sudan, and Sudan if Rate Sudan fails: the World Food Programme's monthly
+ * market rates (CC BY 3.0 IGO, tier C), while no more than 100 days old, before the official ones.
  *
  * Writes static/data/rates/latest.json. Exits non-zero (leaving the existing
  * snapshot untouched) if coverage falls below MIN_COVERAGE.
@@ -17,6 +19,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
 import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
+import { addMonthly } from './monthly.js';
 import { utcStamp } from '../../src/lib/domain/period.js';
 import {
 	fromFawazahmed0,
@@ -72,6 +75,12 @@ async function main() {
 		previous,
 		...stamp
 	});
+
+	for (const w of await addMonthly(fetch, snapshot, previous, stamp.today, {
+		...opts,
+		timeoutMs: 60_000
+	}))
+		console.warn(`⚠ WFP ${w}`);
 
 	const covered = Object.keys(snapshot.rates).length;
 	const coverage = covered / wanted.size;

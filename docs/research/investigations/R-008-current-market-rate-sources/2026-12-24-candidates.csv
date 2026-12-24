@@ -1,0 +1,14 @@
+currency,app_now,app_tier,market_rate,date,source,licence,frequency,verdict
+SOS,570.96,D,31250,2026-10-31,FEWS NET Data Warehouse API (FSNAU/FEWS NET),Public; attribution,monthly,use at C
+MWK,1734.81,C,4291.67,2026-11-15,WFP via HDX wfp_food_prices_mwi.csv,CC BY-IGO,monthly,use at C
+YER,236.47,D,1562.75,2026-10-15,WFP via HDX wfp_food_prices_yem.csv (Aden),CC BY-IGO,monthly,use at C
+SSP,6053,A,7752.87,2026-11-15,WFP via HDX wfp_food_prices_ssd.csv (median of 32 markets),CC BY-IGO,monthly,use at C
+LYD,6.4833,A,9.89,2026-10-15,WFP via HDX wfp_food_prices_lby.csv,CC BY-IGO,irregular (gap March-September 2026),note only
+ETB,161.86,A,155,2025-06-15,WFP via HDX wfp_food_prices_eth.csv,CC BY-IGO,stopped June 2025,not usable
+BIF,3014.87,C,5500,2024-04-15,WFP via HDX wfp_food_prices_bdi.csv,CC BY-IGO,stopped April 2024,not usable
+SDG,12006.225,C,11300,2026-11-15,WFP via HDX wfp_food_prices_sdn.csv,CC BY-IGO,monthly,fallback for Rate Sudan
+CUP,24,D,,,elTOQUE API,free token; no open licence found,daily,out (keyed)
+KPW,130.01,D,,,Daily NK mirror,rights reserved,,out
+MMK,2099.78,C,,,none found,,,open
+ERN,15.1756,D,,,none found,,,open
+TMT,3.5,D,,,none found,,,open

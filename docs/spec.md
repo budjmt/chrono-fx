@@ -470,6 +470,16 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   days earlier and its quotes aren't crossed; then a bundled Rate Sudan quote of the same age; then the official
   rate at tier D. Other currencies are unaffected. The official rate was about 600 pounds to the dollar against a
   street rate near 11,800.
+- **Monthly market rates (R-008, 2026-12-24):** Malawi, Yemen (Aden) and South Sudan take the World Food Programme's
+  "exchange rate (unofficial)", published each month on the
+  [Humanitarian Data Exchange](https://data.humdata.org/organization/wfp) (CC BY 3.0 IGO), tier C, before the official
+  rate. Browsers can't read the files, so they are bundled at build time only (`market` in the snapshot). A figure
+  counts for 100 days from its own date, not from the build's; after that, or if the build got no usable figure, the
+  official rate is used, C for Malawi and D for the other two. Figures out of line with the official rate (under 0.8
+  or over 50 times) or with the month before (more than double or less than half) are refused. The month is in the
+  rate's note. If every live source fails, the bundled snapshot is shown as it is, with its notice, whatever its
+  age. Sudan's figure is used after both forms of Rate Sudan's, whose limit stays at three days. Libya keeps the
+  official rate at B, with a note: the survey had no figure from March to September 2026.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.
 - **Trade-off accepted:** visitors' browsers contact frankfurter.dev (and, on failure, jsDelivr/Cloudflare). This is disclosed on the Attributions & Methodology page. It also removes the earlier advantage of no third-party calls.
 - A keyed provider (§10 Q5) is not possible without a proxy under this design, because keys can't ship to the client. That is another reason not to add one in v1.

@@ -842,6 +842,8 @@ export interface RateSnapshot {
 	generatedAt: string;
 	base: 'USD';
 	rates: Record<CurrencyId, CurrentRate>;
+	/** Monthly market rates, bundled at build only; preferred to live official ones while recent. */
+	market?: Record<CurrencyId, CurrentRate>;
 	sources: Source[];
 }
 

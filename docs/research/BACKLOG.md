@@ -46,7 +46,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | done       | Claude Code |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
-| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
+| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       | Claude Code |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
@@ -470,6 +470,13 @@ two note markets, Ethiopia and Libya, and the other currencies in the question.
 - **Scope:** Out: keyed or paid providers (spec D6).
 - **Deliverables:** candidate sources with licence, update frequency, method, coverage and an API or file URL.
 - **Acceptance:** S1, S4, S5; each candidate's terms quoted.
+
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-008: …`): Malawi, Yemen (Aden) and South Sudan take the World Food Programme's monthly market rate at C (CC BY 3.0 IGO), bundled at build
+time and used for 100 days from the figure's own date, then the official rate; Sudan's stands behind Rate Sudan (spec §6.5). South Sudan's official rate is D, Libya's B with a note.
+[Candidates](investigations/R-008-current-market-rate-sources/2026-12-24-candidates.csv).
+
+- **Remains:** Somalia (FEWS NET has a monthly rate, but whether its Somali partner allows reuse is unclear); no usable free source was found for Cuba, North Korea, Eritrea, Turkmenistan, Burma or Burundi (WFP's rows stop in April
+  2024). Ethiopia's gap has no current quote (WFP's rows stop in June 2025). The bundled figures need `pnpm data:rates` run at least every two months or so to stay within 100 days.
 
 <a id="r-009"></a>
 

@@ -2,10 +2,13 @@
  * Live current rates, fetched from the browser (docs/spec.md §6.5, D6):
  * Frankfurter → fawazahmed0 (only if Frankfurter fails or lacks a currency) → the snapshot
  * bundled at build time, per currency. The Sudanese pound comes first from Rate Sudan's parallel
- * market, live or bundled if recent enough, and only then from the official quotes.
+ * market, live or bundled if recent enough, and only then from the official quotes. A monthly
+ * market rate bundled at build time comes before an official quote while it is recent
+ * (monthly-market.ts).
  */
 import { daysBetween, utcStamp } from '#lib/domain/period.js';
 import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
+import { isFreshMonthly, WFP } from './monthly-market.js';
 import { mergeRates, type ProviderRates } from './merge.js';
 import {
 	fromFawazahmed0,
@@ -86,9 +89,20 @@ export async function loadLiveRates(
 		if (!snapshot.sources.some((s) => s.id === RATE_SUDAN.id)) snapshot.sources.push(RATE_SUDAN);
 		stale.push('SDG');
 	}
+	// So does a recent monthly one, but not Rate Sudan's, which is newer. It isn't marked stale: it is
+	// never fetched live, and its own date is shown.
+	const monthly = Object.entries(opts.fallback?.market ?? {}).filter(
+		([code, r]) =>
+			opts.wanted.has(code) &&
+			snapshot.rates[code]?.source !== RATE_SUDAN.id &&
+			isFreshMonthly(r, stamp.today)
+	);
+	for (const [code, r] of monthly) snapshot.rates[code] = r;
+	if (monthly.length) snapshot.sources.push(WFP);
+
 	const stillMissing: CurrencyId[] = [];
 	const sources = new Map<string, Source>(snapshot.sources.map((s) => [s.id, s]));
-	for (const code of missing.filter((c) => !stale.includes(c))) {
+	for (const code of missing.filter((c) => !snapshot.rates[c])) {
 		const old = opts.fallback?.rates[code];
 		if (!old) {
 			stillMissing.push(code);

@@ -12,7 +12,7 @@ Convert money between currencies **and across time**. Beyond "100 USD in EUR tod
 - **Native sub-units**, e.g. `£2 7s 6d`, in the years that used them.
 - **Browse and identify.** Quick search by code, name, country or symbol; an advanced browser with filters; flags, banknotes and coins for each currency; Wikipedia summaries.
 - **Shareable links**, favourites and recents, light/dark themes, mobile and desktop layouts, and WCAG 2.2 AA accessibility.
-- **No backend.** A static site. Rates are fetched in the browser from Frankfurter, falling back to fawazahmed0 and then a snapshot bundled at build time.
+- **No backend.** A static site. Rates are fetched in the browser from Frankfurter, falling back to fawazahmed0 and then a snapshot bundled at build time. A few currencies with only an official rate there use a monthly market rate from the bundle.
 
 ## Getting started
 

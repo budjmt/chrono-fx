@@ -55,6 +55,12 @@ export const CONTEXT: Record<
 		context:
 			'Current rate of the Sudanese pound only: the midpoint of buy and sell quotes on the parallel market, which the site collects from informants and calls indicative. The official rate, which the other sources give, was a twentieth of it in December 2026. Used if no more than three days old.'
 	},
+	'wfp-market-rates': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on the market in Malawi, Yemen (Aden) and South Sudan, from the World Food Programme’s monthly survey, because the other sources give only the official rate. Also used for the Sudanese pound when Rate Sudan can’t be reached. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+	},
 	'event-mof-japan': {
 		group: 'lineage',
 		tier: 'A',

@@ -330,7 +330,7 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 	for (const id of used)
 		if (!lineageSources.has(id) && !CONTEXT[id]) problems.push(`source ${id}: no CONTEXT entry`);
 	for (const id of Object.keys(CONTEXT))
-		if (!used.has(id) && !['frankfurter', 'fawazahmed0'].includes(id))
+		if (!used.has(id) && CONTEXT[id]!.group !== 'rates')
 			problems.push(`CONTEXT.${id}: describes a source no data file uses`);
 
 	// Prices of single products: one series a product and currency, positive, sourced, trimmed.

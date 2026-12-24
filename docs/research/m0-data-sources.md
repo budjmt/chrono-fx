@@ -3100,3 +3100,11 @@ notes), which need a decision on scope (spec §2).
   OECD's index at 1956, and the 1955 yearbook, table 155, p. 452, for 1952 (95 on 1953 = 100). C. 1951 is another index and is left out. The World Bank's
   report of 1960 (table 40) agrees within 1.6%, and 3.5% for 1952. The new dinar's note for 1994 has the black market's premium of 20–30% (Bogetić, Dragutinović and Petrović, _Panoeconomicus_ 69(2), 2022, p. 196). Two searches ended without
   a gain: the official average for 1990 (11.3203) is the app's 11.3176 to 0.03%, and Petrović and Mladenović's table wasn't found.
+- **Monthly market rates (2026-12-24, R-008, `rates/wfp.ts`):** the World Food Programme's "Exchange rate (unofficial)" in its food-price files on the
+  Humanitarian Data Exchange. Lookup: `https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-malawi` (also `-yemen`, `-south-sudan`, `-sudan`);
+  its file address redirects to a signed one, which isn't kept. Licence, from the listing: "Creative Commons Attribution for Intergovernmental Organisations
+  (CC BY-IGO)", version 3.0 by its link; the build stops using a file whose licence changes. WFP's own terms page answered 403. Taken, at C: Malawi 4,291.67 (Lilongwe, November
+  2026; official 1,735), Yemen 1,562.75 (Aden, October; official 236) and South Sudan 7,752.87 (November, the median of 32 markets, derived; official 6,053). Sudan's 11,300 (Khartoum, November)
+  stands behind Rate Sudan. Aden's figures for 2025 average 2,103 (derived), near the app's 2,091 for that year. Yemen's rows for Sana'a stop at 530 in May 2024. Libya's (9.89 in October, against 6.48) have no
+  figure for March to September 2026, so it keeps the official rate, now B with a note. Don't use the World Bank's "real time" file on the same site: its `exchange_rate_unofficial` is the
+  official rate for most countries.
