@@ -226,7 +226,7 @@ const singular = (key: string) => {
 	return undefined;
 };
 
-const keyOf = (name: string) =>
+const keyFor = (name: string) =>
 	wordsOf(name)
 		.map((w) => w.key)
 		.join(' ');
@@ -320,6 +320,13 @@ export class CurrencyNames {
 	#longest = 1;
 
 	constructor(index: CurrencyIndex) {
+		// Each name is looked up several times below, and reading its words is most of the work.
+		const keys = new Map<string, string>();
+		const keyOf = (name: string) => {
+			let key = keys.get(name);
+			if (key === undefined) keys.set(name, (key = keyFor(name)));
+			return key;
+		};
 		this.#entry = (id) => index.entry(id)?.id ?? id;
 		this.#issuers = (id) => index.get(id)?.issuers ?? [];
 		this.#words = (id) =>
@@ -345,8 +352,10 @@ export class CurrencyNames {
 			keyOf(name.replace(NAME_YEARS, '').replace(/\s*\((?:to|before) \d{1,4}\)$/, ''))
 				.split(' ')
 				.at(-1) ?? '';
+		// Worked out once for each: they are compared with every unit below.
+		const unitById = new Map(all.map((c) => [c.id, unitOf(c.name)]));
 		const units = new Map<string, number>();
-		for (const c of all) units.set(unitOf(c.name), (units.get(unitOf(c.name)) ?? 0) + 1);
+		for (const unit of unitById.values()) units.set(unit, (units.get(unit) ?? 0) + 1);
 		for (const c of all) {
 			const years = [c, ...(c.eras ?? []).map((e) => index.get(e.id))].flatMap((e) =>
 				e ? [e.validFrom ?? -Infinity, e.validTo ?? Infinity] : []
@@ -375,7 +384,7 @@ export class CurrencyNames {
 			)
 				continue;
 			const key = keyOf(c.wiki.replace(/\s*\([^()]*\)$/, ''));
-			const others = (units.get(key) ?? 0) - (unitOf(c.name) === key ? 1 : 0);
+			const others = (units.get(key) ?? 0) - (unitById.get(c.id) === key ? 1 : 0);
 			if (!key.includes(' ') && others > 0) continue;
 			add(c.wiki, c.id, own.has(keyOf(c.wiki)) ? 'title' : 'wiki');
 		}
@@ -396,7 +405,8 @@ export class CurrencyNames {
 		for (const [unit, id] of Object.entries(UNITS)) {
 			if (!known(id)) continue;
 			add(unit, id, 'own');
-			for (const c of all) if (c.id !== id && unitOf(c.name) === unit) add(unit, c.id, 'namesake');
+			for (const c of all)
+				if (c.id !== id && unitById.get(c.id) === unit) add(unit, c.id, 'namesake');
 		}
 		for (const c of all)
 			for (const id of [c.id, ...(c.eras ?? []).map((e) => e.id)]) {
@@ -598,7 +608,7 @@ export class CurrencyNames {
 				// A word of one's own name that the sentence also has: "the gold standard at the rate
 				// previously used by the German mark" is the German gold mark.
 				(() => {
-					const words = new Set(keyOf(sentence()).split(' '));
+					const words = new Set(keyFor(sentence()).split(' '));
 					const named = new Set(context.name.split(' '));
 					return one(
 						cands.filter(

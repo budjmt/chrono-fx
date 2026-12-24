@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import type { Currency } from '#lib/domain/types.js';
 import CurrencyPicker from './CurrencyPicker.svelte';
@@ -25,6 +25,9 @@ const index = new CurrencyIndex([
 ]);
 
 Element.prototype.scrollIntoView = vi.fn();
+
+// The list loads on first use. Load it now, so no test waits on how fast the machine is.
+beforeAll(async () => void (await import('./CurrencyList.svelte')), 30_000);
 
 function setup(filter?: (c: Currency) => boolean) {
 	const onchange = vi.fn();

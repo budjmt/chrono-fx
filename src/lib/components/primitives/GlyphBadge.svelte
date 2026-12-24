@@ -36,7 +36,7 @@
 	};
 	// A cache, invalidated through `epoch`; not itself reactive state.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
-	const fits = new Map<string, Fit>();
+	const fits = new Map<string, { fit: Fit; metrics: string; at: number }>();
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const families = new Map<string, string>();
 	let ctx: CanvasRenderingContext2D | null | undefined;
@@ -45,7 +45,6 @@
 
 	if (typeof document !== 'undefined' && document.fonts) {
 		const remeasure = () => {
-			fits.clear();
 			families.clear();
 			epoch++;
 		};
@@ -62,10 +61,10 @@
 		round = false,
 		drawn = false
 	): Fit | undefined {
-		void epoch;
 		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}${drawn ? 'd' : ''}:${text}`;
+		const at = epoch;
 		const hit = fits.get(key);
-		if (hit) return hit;
+		if (hit?.at === at) return hit.fit;
 		if (typeof document === 'undefined') return undefined;
 		ctx ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 		if (!ctx) return undefined;
@@ -80,6 +79,21 @@
 		ctx.textAlign = 'left';
 		ctx.direction = 'ltr';
 		const m = ctx.measureText(text);
+		// Measured again after other fonts came in, most glyphs are as they were: drawing them all
+		// once more, to weigh their ink, held the page up for a quarter of a second on a phone.
+		const metrics = [
+			m.width,
+			m.actualBoundingBoxLeft,
+			m.actualBoundingBoxRight,
+			m.actualBoundingBoxAscent,
+			m.actualBoundingBoxDescent,
+			m.fontBoundingBoxAscent,
+			m.fontBoundingBoxDescent
+		].join();
+		if (hit?.metrics === metrics) {
+			hit.at = at;
+			return hit.fit;
+		}
 		const inkW = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100;
 		const inkH = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
 		if (!(inkW > 0 && inkH > 0)) return undefined;
@@ -116,7 +130,7 @@
 		const inkMidX = s ? (boxX + (sx / s - ox) / 100) / 2 : boxX;
 		const inkMidY = baseline - (s ? (boxY + (oy - sy / s) / 100) / 2 : boxY);
 		const fit = { k, x: -inkMidX * k, y: -inkMidY * k };
-		fits.set(key, fit);
+		fits.set(key, { fit, metrics, at });
 		return fit;
 	}
 </script>

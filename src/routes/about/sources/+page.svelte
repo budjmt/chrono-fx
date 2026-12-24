@@ -1,4 +1,6 @@
 <script lang="ts">
+	import plex from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2?url';
+	import newsreader from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 	import { resolve } from '$app/paths';
 	import Glossary from '#lib/components/References/Glossary.svelte';
 	import Methodology from '#lib/components/References/Methodology.svelte';
@@ -39,6 +41,14 @@
 
 <svelte:head>
 	<title>Attributions and methodology · ChronoFX</title>
+	<!-- All of the page is text: its typefaces with it, so it doesn't move as they arrive. -->
+	{#each [newsreader, plex] as href (href)}<link
+			rel="preload"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+			{href}
+		/>{/each}
 </svelte:head>
 
 <!-- Every link here leaves the site, but for those by `resolve`. -->
@@ -84,6 +94,7 @@
 		</ul>
 	</nav>
 
+	<h2 class="visually-hidden">How it works</h2>
 	<div class="guides">
 		<Methodology open />
 		<ReliabilityGuide open />

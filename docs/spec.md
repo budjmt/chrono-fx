@@ -2,7 +2,7 @@
 
 The source of truth for scope, behaviour and data rules. Code comments cite it by section (`§6.3`) or requirement ID (`F9`, `U2`, `D6`). Setup and commands are in the [README](../README.md); remaining work is in [TODO.md](../TODO.md).
 
-> **Status:** M0–M3 and M6 implemented. M4 (offline, polish) and M5 (deep history) are next. Decisions made are in [§9](#9-decisions); open items in [§10](#10-open-questions).
+> **Status:** M0–M4 and M6 implemented. M5 (deep history) is under way. Decisions made are in [§9](#9-decisions); open items in [§10](#10-open-questions).
 
 ---
 
@@ -618,6 +618,11 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - PWA offline (U7), data packs infrastructure + "download everything" (U8), theming toggle (U6), performance budget enforcement (N1), Attributions & Methodology page (§6.3).
 - Monthly historical refresh workflow (N5): **closed as not needed** (2026-12-24). CI has no scheduled jobs (§8), current rates are fetched live (D6), and yearly series change once a year. The refresh is by hand: see the [README](../README.md#refreshing-the-historical-data).
 - **Exit:** Lighthouse ≥ 90 across categories on mobile. The offline e2e scenario passes.
+- **Status (2026-12-24): done.**
+  - **Offline (U7):** a service worker (`src/service-worker`) stores each build whole, under its version. A new build waits until the last page of the old one closes or is loaded again. Data is checked against the SHA-256 its build recorded, so code never gets another build's data: an open page that needs some says that the site has been updated. The single-file build has no service worker.
+  - **Packs (U8):** `src/lib/data/packs.ts` is the one list. Add an entry for a new pack, and it is kept, offered in Settings and renewed with the rest. The pictures stored with the site (52 MB) are a separate tick; those on Wikimedia Commons always need a connection.
+  - **Budget (N1):** `pnpm perf:budget` in CI, on the scripts and data the first page needs, gzipped (1 KB = 1000 bytes). Before: 180.7 KB and 252 KB. Now 96.3 KB and 140.6 KB, digital assets included (without them 99.0 KB and 130.1 KB, before the first page's scripts were put in one file: `scripts/build/first-page.ts`). There is little room for more: load what is new after the page. This doesn't depend on splitting history (M5), which loads on demand.
+  - **Lighthouse 13.9.1, mobile, local build served gzipped, three runs each (2026-12-24):** `/`: performance 96, accessibility 100, best practices 96, SEO 90. `/about/sources`: performance 96, the others 100. LCP 2.1–2.3 s, simulated. Performance varies with the machine's load. Best practices loses its points to the RateSudan request, which that site's server blocks from `localhost` (CORS); not checked from the live site.
 
 ### M5: Deep history (deferred)
 - Pre-1900 currencies and units of account. Long-run price indices and FX (Clio Infra, BoE millennium dataset, GPIH, etc.). Bullion bridge. Region-based economies.

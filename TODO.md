@@ -4,12 +4,9 @@ Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec
 
 ## M4: Offline, polish, resilience
 
-- [ ] PWA: work offline after first load, with stale data labelled (U7)
-- [ ] Data packs loaded on demand and cached, plus "Download everything for offline use" in settings, with the size shown first (U8)
-- [ ] Enforce the performance budget in CI (N1)
-- [ ] Attributions & Methodology page at `/about/sources`, generated from the source manifest (§6.3)
-- [ ] Decide on the "monthly historical refresh workflow" (N5): CI has no scheduled jobs by design (§8)
-- [ ] Exit: Lighthouse ≥ 90 in every category on mobile; offline e2e scenario passes
+Done 2026-12-24 (docs/spec.md, M4). Left over:
+
+- [ ] A licence for each source that has none recorded: `/about/sources` says "not recorded" for them
 
 ## M5: Deep history
 
