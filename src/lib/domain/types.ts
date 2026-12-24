@@ -1019,6 +1019,29 @@ export type Step =
 			tier: Tier;
 	  }
 	| {
+			/** What buys the same household goods and services in another place, that year (R-063). */
+			operation: 'household';
+			from: CurrencyId;
+			to: CurrencyId;
+			/** Where each side's money is spent. */
+			fromPlace: string;
+			toPlace: string;
+			year: Year;
+			/** Each side's money per international dollar of household spending. */
+			fromFactor: number;
+			toFactor: number;
+			/** toFactor / fromFactor. */
+			factor: number;
+			/** The latest year of factors, standing in for now. */
+			latest?: boolean;
+			/** The sides are in different years, joined by consumer prices. */
+			acrossYears?: boolean;
+			/** How each factor came about, and what was done to it. */
+			basis: { place: string; text: string; tier: Tier }[];
+			sources: SourceId[];
+			tier: Tier;
+	  }
+	| {
 			operation: 'identity';
 			currency: CurrencyId;
 			tier: Tier;
@@ -1029,9 +1052,10 @@ export type Step =
  * (REFERENCE in convert.ts), for when neither side's own can be followed (docs/spec.md §4.2).
  * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
  * Or in wheat, or in days of unskilled work, the same way (M5).
+ * Or by household purchasing power, between two places (household.ts, R-063).
  */
 export type ConversionMethod =
-	'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour' | QuantityMeasure;
+	'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour' | 'household' | QuantityMeasure;
 
 /** The methods that value an amount by a good rather than by prices or exchange rates. */
 export type GoodsMethod = Extract<ConversionMethod, 'metal' | 'wheat' | 'barley' | 'labour'>;
@@ -1040,6 +1064,8 @@ export interface ConversionSideInput {
 	currency: CurrencyId;
 	/** Undefined means "now". */
 	pin?: Period;
+	/** Where the money is spent (an ISO 3166 code), for method 'household' only. */
+	place?: string;
 }
 
 export interface ConversionRequest {
@@ -1071,6 +1097,20 @@ export type ConversionFailure =
 	  }
 	/** A method that says nothing of a digital asset (wheat, a weight of metal). */
 	| { reason: 'asset-method'; currency: CurrencyId }
+	/** Household purchasing power (R-063): why there is no comparison. */
+	| {
+			reason: 'no-household';
+			why: 'place' | 'unknown-place' | 'no-place' | 'month' | 'money' | 'factor' | 'path';
+			side: 'from' | 'to';
+			currency: CurrencyId;
+			/** The place's name, or its code where it isn't known. */
+			place?: string;
+			year?: Year;
+			/** The money in use there then ('money'). */
+			used?: CurrencyId;
+			/** Why the factor was left out ('factor'). */
+			detail?: string;
+	  }
 	| { reason: 'invalid-amount' };
 
 export type ConversionResult =

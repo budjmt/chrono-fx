@@ -1,6 +1,7 @@
 <script lang="ts">
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import ReferenceList from '#lib/components/References/ReferenceList.svelte';
+	import { inSentence } from '#lib/format/place.js';
 	import { inText, refFor, workKey } from '#lib/format/citation.js';
 	import type { LineageLink, Reference } from '#lib/domain/types.js';
 	import type { EconomyId, Source, Step, Tier } from '#lib/domain/types.js';
@@ -57,7 +58,12 @@
 			if (ref && !out.has(workKey(ref))) out.set(workKey(ref), { id: anchor(ref), ref });
 		};
 		for (const step of steps) {
-			if (step.operation === 'fx' || step.operation === 'inflate' || step.operation === 'reprice')
+			if (
+				step.operation === 'fx' ||
+				step.operation === 'inflate' ||
+				step.operation === 'reprice' ||
+				step.operation === 'household'
+			)
 				for (const id of step.sources) add(sourceRef(id));
 			if (step.operation === 'redenominate') {
 				add(linkRef(step.link));
@@ -415,6 +421,45 @@
 				{#if step.latest}
 					<p class="note">
 						{formatYear(step.latest)} is the latest year with a full year’s price.
+					</p>
+				{/if}
+			{:else if step.operation === 'household'}
+				<p>
+					What buys the same household goods and services in {inSentence(step.fromPlace)} and in {inSentence(
+						step.toPlace
+					)},
+					<strong>{formatYear(step.year)}</strong>: spending that costs
+					<code>
+						{fmtRate(step.fromFactor)}
+						<CurrencyLink id={step.from} text={dc(step.from)} />
+					</code>
+					in {inSentence(step.fromPlace)} costs
+					<code>
+						{fmtRate(step.toFactor)}
+						<CurrencyLink id={step.to} text={dc(step.to)} />
+					</code>
+					in {inSentence(step.toPlace)}: <code>× {fmtRate(step.factor)}</code>
+				</p>
+				<p class="meta">
+					{@render cites(step.sources)}
+					{@render stepBadge(step, i)}
+				</p>
+				{#each step.basis as b (b.place)}
+					<p class="note">{b.place}: {b.text}.</p>
+				{/each}
+				<p class="note">
+					An average over all that households buy, across a whole country. It isn’t an exchange
+					rate, and says nothing of one shop, town or basket.
+				</p>
+				{#if step.latest}
+					<p class="note">
+						{formatYear(step.year)} is the latest year with figures, and stands for today.
+					</p>
+				{/if}
+				{#if step.acrossYears}
+					<p class="note">
+						The places are compared in the later of the two years. The other side’s own consumer
+						prices carry its amount there.
 					</p>
 				{/if}
 			{:else if step.operation === 'identity'}

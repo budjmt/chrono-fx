@@ -9,6 +9,7 @@ import type { CurrencyIndex } from '#lib/data/catalog.js';
 import {
 	loadAssets as defaultLoadAssets,
 	loadHistory as defaultLoadHistory,
+	loadHousehold as defaultLoadHousehold,
 	loadMonthly as defaultLoadMonthly,
 	loadDetails as defaultLoadDetails,
 	loadSummary as defaultLoadSummary
@@ -16,6 +17,7 @@ import {
 import { readSavedRates, saveRates } from '#lib/data/rates/saved.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
 import type { AssetPack } from '#lib/domain/assets.js';
+import type { HouseholdKit } from '#lib/domain/household.js';
 import type {
 	CurrencyId,
 	Details,
@@ -39,6 +41,7 @@ export interface SessionDeps {
 	loadHistory: (fetch: Fetch) => Promise<History>;
 	loadMonthly: (fetch: Fetch) => Promise<Monthly>;
 	loadAssets: (fetch: Fetch) => Promise<AssetPack>;
+	loadHousehold: (fetch: Fetch) => Promise<HouseholdKit>;
 	loadSummary: (fetch: Fetch) => Promise<Summary>;
 	loadDetails: (fetch: Fetch) => Promise<Details>;
 	loadLiveRates: LoadLiveRates;
@@ -51,6 +54,8 @@ export const HISTORY_ERROR = 'Couldn’t load historical data. Check your connec
 export const MONTHLY_ERROR = 'Couldn’t load monthly data. Check your connection and try again.';
 export const ASSETS_ERROR =
 	'Couldn’t load digital asset prices. Check your connection and try again.';
+export const HOUSEHOLD_ERROR =
+	'Couldn’t load household purchasing power. Check your connection and try again.';
 export const SUMMARY_ERROR = 'Couldn’t load data coverage. Check your connection and try again.';
 export const DETAILS_ERROR = 'Couldn’t load the article. Check your connection and try again.';
 
@@ -111,6 +116,7 @@ export class AppSession {
 	readonly #monthly: Lazy<Monthly>;
 	/** Prices of digital assets, once one is chosen (R-148). */
 	readonly #assets: Lazy<AssetPack>;
+	readonly #household: Lazy<HouseholdKit>;
 	/** Coverage and lineage per currency, for browsing and the reliability filter. */
 	readonly #summary: Lazy<Summary>;
 	readonly #details: Lazy<Details>;
@@ -125,6 +131,7 @@ export class AppSession {
 			loadHistory: defaultLoadHistory,
 			loadMonthly: defaultLoadMonthly,
 			loadAssets: defaultLoadAssets,
+			loadHousehold: defaultLoadHousehold,
 			loadSummary: defaultLoadSummary,
 			loadDetails: defaultLoadDetails,
 			loadLiveRates: defaultLoadLiveRates,
@@ -149,6 +156,14 @@ export class AppSession {
 				}),
 			ASSETS_ERROR
 		);
+		this.#household = new Lazy(
+			() =>
+				d.loadHousehold(d.fetch).then((h) => {
+					this.conv.household = h;
+					return h;
+				}),
+			HOUSEHOLD_ERROR
+		);
 		this.#summary = new Lazy(() => d.loadSummary(d.fetch), SUMMARY_ERROR);
 		this.#details = new Lazy(() => d.loadDetails(d.fetch), DETAILS_ERROR);
 	}
@@ -163,6 +178,8 @@ export class AppSession {
 		this.conv.setMonth('from', undefined);
 		this.conv.setMonth('to', undefined);
 		this.conv.method = DEFAULTS.method;
+		this.conv.fromPlace = undefined;
+		this.conv.toPlace = undefined;
 		this.linkProblems = this.conv.applyLink(params);
 	}
 
@@ -259,6 +276,16 @@ export class AppSession {
 		void this.#assets.get();
 	}
 
+	/** Load the household factors once that comparison is chosen. Reactive, and waits as above. */
+	syncHousehold(): void {
+		if (this.conv.method !== 'household' || this.conv.household || this.#household.error) return;
+		void this.#household.get();
+	}
+	/** The same for the list of sources, which names theirs. */
+	loadHousehold(): Promise<void> {
+		return this.#household.get();
+	}
+
 	/**
 	 * A link's month that isn't on offer: said once the history shows it, and the year stands. The
 	 * same for a day, once the months are in.
@@ -311,6 +338,7 @@ export class AppSession {
 		this.#historyAttempt++;
 		if (this.#monthly.error) void this.#monthly.get();
 		if (this.#assets.error) void this.#assets.get();
+		if (this.#household.error) void this.#household.get();
 	}
 
 	/** Why the conversion's data isn't in: only while it is waiting for it. */
@@ -319,6 +347,7 @@ export class AppSession {
 		if (r.ok || r.reason !== 'history-loading') return undefined;
 		return (
 			(this.conv.needsAssets ? this.#assets.error : undefined) ??
+			(this.conv.byHousehold ? this.#household.error : undefined) ??
 			this.historyError ??
 			this.#monthly.error
 		);

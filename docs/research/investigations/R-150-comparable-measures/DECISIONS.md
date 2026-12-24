@@ -28,7 +28,8 @@ Reordered 2026-12-22. This is the investigation sequence. Production changes rem
 
 Use the [revised research handoff](GAPS.md) and [1,743 periods](data/timeline.csv)
 for these four measures. Keep market names, original periods and model flags visible.
-Land, rent and PPP remain at the earlier pilot stage, on hold by request.
+Land and rent remain at the earlier pilot stage, on hold by request. The user lifted the hold on
+household PPP on 2026-12-24, and it is now an option of its own ([R-063](../R-063-alternative-purchasing-power-measures/HANDOFF.md#integration-2026-12-24)).
 
 | Measure | Proposed timeline and region | What the dates mean |
 | --- | --- | --- |
@@ -117,7 +118,7 @@ first price through **2026-12-21**. All eight overlap from **2020-04-10**. The s
 | --- | --- | --- | --- |
 | 1 | What did the same quantity cost? | [Combined series](EXTENSIONS.md) for bread, rice and electricity. Retain [US city prices](../R-149-rice-bread/HANDOFF.md) as a local option. | Show both markets and changes in price basis. Never fill an absent year. |
 | 2 | What did the same local service or asset cost? | Use the [carpenter timeline](EXTENSIONS.md). Hold the 11 England rent years and 14 Spanish land years. Preserve 143 rent months. | Keep rent, outright purchase, billed energy and employee earnings distinct. Show a local quantity alone if the other end is incompatible. |
-| 3 | What would support similar household spending elsewhere? | [R-063](../R-063-alternative-purchasing-power-measures/HANDOFF.md) covers six participating economies in 2021. Require place at each end, including for two euro amounts. | Hold household PPP. Extend to other years only after checking period currency, participation and the release. Keep cross-year PPP off. |
+| 3 | What would support similar household spending elsewhere? | [R-063](../R-063-alternative-purchasing-power-measures/HANDOFF.md) covers six participating economies in 2021. Require place at each end, including for two euro amounts. | Hold lifted by the user, 2026-12-24. Built for 1990–2025 with period currency, participation and release checked, and across years by each place's own consumer prices ([integration](../R-063-alternative-purchasing-power-measures/HANDOFF.md#integration-2026-12-24)). |
 | 4 | What was a fixed digital holding worth at the close? | [R-148](../R-148-digital-assets/HANDOFF.md) covers BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT. Use observed prices for both stablecoins. | Present asset price moves separately from monetary inflation. Review the spec exception and non-commercial distribution terms before integration. |
 | 5 | Which historical comparisons can be demonstrated? | [R-143](../R-143-agricultural-accounts/HANDOFF.md) supports 50 local Osaka observations. [R-141](../R-141-tax-pengo/HANDOFF.md) supports the Hungarian changeover. | Keep rice assessments separate from actual deliveries. Use the central bank value for the changeover. Hold full daily tables for rights review. |
 

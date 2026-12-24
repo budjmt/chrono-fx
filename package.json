@@ -32,6 +32,7 @@
 		"data:details": "tsx scripts/data/build-details.ts",
 		"data:summary": "tsx scripts/data/build-summary.ts",
 		"data:history": "tsx scripts/data/build-history.ts",
+		"data:household": "tsx scripts/data/build-household.ts",
 		"data:validate": "tsx scripts/data/validate.ts",
 		"data:citations": "tsx scripts/data/citations.ts",
 		"data:grades": "tsx scripts/data/grade-docs.ts",

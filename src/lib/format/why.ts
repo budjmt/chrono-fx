@@ -91,6 +91,18 @@ export function stepReasons(
 			text: `Average price of ${step.product}, ${span(step.fromYear, step.toYear)}: ${step.sources.map((id) => short(ctx.sourceName(id))).join(', ')}`,
 			detail: step.basis
 		});
+	if (step.operation === 'household') {
+		for (const b of step.basis)
+			if (b.tier === tier)
+				out.push({
+					text: `Household purchasing power, ${b.place}${years ? `, ${formatYear(step.year)}` : ''}: ${step.sources.map((id) => short(ctx.sourceName(id))).join(', ')}`,
+					detail: `${b.text[0]!.toUpperCase()}${b.text.slice(1)}.`
+				});
+		if (step.acrossYears && tier === 'C')
+			out.push({
+				text: 'The two sides are in different years: consumer prices carry the amount between them.'
+			});
+	}
 	if (step.operation === 'redenominate' && step.link.tier === tier)
 		out.push({
 			text: `${displayCode(step.link.from)} → ${displayCode(step.link.to)} changeover: ${step.link.citation}`,

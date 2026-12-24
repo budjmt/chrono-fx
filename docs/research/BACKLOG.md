@@ -101,7 +101,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | done       | Claude Code |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | done       | Claude Code |                                              |
-| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | handed-off | Codex       |                                              |
+| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | done       | Claude Code |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
@@ -5233,6 +5233,11 @@ P3 · Suited to: Deep Research · Origin: [data-backlog §5, "Next steps", item 
   per person for a "share of income" figure? Licences, coverage and how MeasuringWorth explains its "relative worth".
 - **Acceptance:** S1, S4, S5.
 
+**Done 2026-12-24 by Claude Code** (commit `R-063: …`). The user lifted the hold on household PPP on 2026-12-24 and asked for it to be somewhat robust. "Household
+purchasing power" is an option of its own, never a default: `PA.NUS.PRVT.PP`, household spending only, for a place on each side, 1990–2025 (spec §4.2, D16;
+[integration](investigations/R-063-alternative-purchasing-power-measures/HANDOFF.md#integration-2026-12-24)). `PA.NUS.PPP` isn't used, as it includes government and
+investment. A "share of income" measure isn't built. Land and rent stay on hold (R-150).
+
 <a id="r-089"></a>
 
 ### R-089 · Bengal's cowries (kauri) per rupee, and cattle as a unit of account
@@ -6134,7 +6139,7 @@ value for the Portuguese real before 1688, without which most of the nzimbu's fi
 
 ## Additional currencies and measures requested on 2026-12-22
 
-The user allocated R-141–R-150 for research and handoffs only. PPP continues in [R-063](#r-063).
+The user allocated R-141–R-150 for research and handoffs only. PPP continues in [R-063](#r-063): the user lifted its hold on 2026-12-24, and it is built. Land and rent stay on hold (R-150).
 [Pilot decisions and open questions](investigations/R-150-comparable-measures/DECISIONS.md) · All eleven handoffs await review.
 
 <a id="r-141"></a>

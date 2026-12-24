@@ -3364,6 +3364,52 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
 
+## Household purchasing power (2026-12-24, R-063)
+
+World Bank, _World Development Indicators_, `PA.NUS.PRVT.PP`: local currency per international dollar of spending by households
+and the non-profit bodies serving them. CC BY 4.0. Release of 2026-12-16, recorded in `static/data/core/household.json`. Built by
+`pnpm data:household` (`scripts/data/build-household.ts`; the rules are in `household.ts`), from
+`api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?format=json&per_page=30000&date=1990:2030&footnote=y` and six more series of the same
+release used only for checking. The build stops if their releases differ. `--report` lists every year left out.
+
+**Origin of each figure.** `footnote=y` is needed: `obs_status` is always empty. The footnotes and the tier each gets:
+
+| Footnote                                                                             | Tier                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| "ICP benchmark PPP" (2011, 2017, 2021)                                               | B                                                            |
+| "Eurostat-OECD annual PPP"                                                           | B in those three years, otherwise C                          |
+| "ICP time series PPP estimate", "Interpolated PPP", "experimental ICP participation" | C                                                            |
+| None: carried from a round with consumer prices (World Bank's extrapolation)         | C to ten years from a round, then D                          |
+| "Imputed PPP based on a regression model", "Interpolated PPP from imputed … values"  | D                                                            |
+| None, and no round for that economy                                                  | D. Romania and Kosovo, on the 2021 round's list, C near 2021 |
+
+A year in which prices more than doubled is D.
+
+**Why ten years.** For economies outside Eurostat and the OECD, carrying one round to the next with consumer prices, against those of the
+United States, misses the measured figure by 4% in the middle case over four years (2017 to 2021) and 10% over ten (2011 to 2021), and by
+19% and 37% in the worst tenth. After 2021 the World Bank's own unfootnoted figures match that calculation almost exactly (**derived**, with
+this app's indices).
+
+**Which money.** The World Bank doesn't say. Its rate for each year (household spending in local currency over the same in US dollars, or GDP) is
+compared with the app's market rate for the money in use then, and for each money that one became at a fixed ratio. Only a match counts, and
+a second one that is too close rules it out. Most series are stated in today's money throughout: Germany's 1990 in euros,
+Turkey's 2004 in new lira, Bulgaria's 2025 in euros though the lev was in use. Those are turned back at the fixed ratio, and the
+explanation says so.
+
+**Left out,** with the reason kept in the file and shown to the reader: a unit that can't be matched (49 years) or checked (36); figures in US
+dollars for places with their own money (60: Liberia, the Palestinian Territories, Somalia, El Salvador 1990); no record of the money in use
+(18); a price level below 0.15 or above 2.2 times the United States' (20: Myanmar and the early 1990s in Azerbaijan, Armenia and Bulgaria);
+more than three times out of line with GDP's factor (19: Libya before 2002, Congo – Kinshasa before 1999); and years that rest on a step more than 25% away from
+consumer prices (37: Lebanon 2018–20, Sudan 2018–20, Iraq before 2007, Lesotho before 2009). Japan's 2.09 in 1995 is measured, and kept.
+
+The app gives no figure at all for a year left out.
+
+**Result:** 205 places, 6,117 place-years: 512 B, 4,242 C, 1,363 D. 165 places reach 2025. The step check needs a place's own price index;
+places without one (Senegal, Montenegro) are checked in the other ways only.
+
+**Checks:** the six reviewed figures of 2021, their reverses and a route through a third place (`src/lib/domain/household.test.ts`); the rules on made-up
+series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/data/validate-household.ts`, part of `pnpm data:validate`).
+
 ## Turkey's and Spain's older prices (2026-12-24, R-151, R-152)
 
 - **Turkey 1915–37 (R-151, `sources/turkey-prices.ts`).** Clio Infra dates its Turkish rates a year too early from 1916 to 1963, and its 1915 is the mean of

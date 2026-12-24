@@ -16,6 +16,8 @@ import { ASSET_IDS, daysApart, pricedDays, type AssetPack } from '../../src/lib/
 import { CONTEXT } from '../../src/lib/data/source-context.js';
 import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './curation.js';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
+import type { Household } from '../../src/lib/domain/household.js';
+import { checkHousehold } from './validate-household.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
 import { convert } from '../../src/lib/domain/convert.js';
@@ -40,6 +42,7 @@ export interface DataFiles {
 	summary?: Summary;
 	monthly?: Monthly;
 	assets?: AssetPack;
+	household?: Household;
 }
 
 export function loadDataFiles(): DataFiles {
@@ -50,7 +53,8 @@ export function loadDataFiles(): DataFiles {
 		rates: read<RateSnapshot>('static/data/rates/latest.json'),
 		summary: read<Summary>('static/data/core/summary.json'),
 		monthly: read<Monthly>('static/data/core/monthly.json'),
-		assets: read<AssetPack>('static/data/packs/digital-assets.json')
+		assets: read<AssetPack>('static/data/packs/digital-assets.json'),
+		household: read<Household>('static/data/core/household.json')
 	};
 }
 
@@ -217,7 +221,7 @@ export function checkAssets(pack: AssetPack, { catalog, history, summary }: Data
 }
 
 export function validateData(files: DataFiles): string[] {
-	const { catalog, history, rates, summary, monthly, assets } = files;
+	const { catalog, history, rates, summary, monthly, assets, household } = files;
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 
@@ -367,7 +371,8 @@ export function validateData(files: DataFiles): string[] {
 		...catalog.sources.map((s) => s.id),
 		...history.sources.map((s) => s.id),
 		...(rates?.sources.map((s) => s.id) ?? []),
-		...(assets?.sources.map((s) => s.id) ?? [])
+		...(assets?.sources.map((s) => s.id) ?? []),
+		...(household ? [household.source.id] : [])
 	]);
 	for (const id of used)
 		if (!lineageSources.has(id) && !CONTEXT[id]) problems.push(`source ${id}: no CONTEXT entry`);
@@ -393,6 +398,7 @@ export function validateData(files: DataFiles): string[] {
 
 	if (assets) problems.push(...checkAssets(assets, files));
 	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
+	if (household) problems.push(...checkHousehold(household, history, catalog));
 
 	// Catalog: validity years in order.
 	for (const c of catalog.currencies)

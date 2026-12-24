@@ -2622,6 +2622,14 @@ export const CONTEXT: Record<
 		tier: 'A',
 		context: 'First choice for consumer price indices from 1960.'
 	},
+	'wb-household-ppp': {
+		group: 'prices',
+		tier: 'C',
+		tierNote:
+			'B in a round of the International Comparison Program (2011, 2017, 2021), where the economy took part. D where imputed, more than ten years from a round, or in years when prices more than doubled.',
+		context:
+			'What household spending costs in each economy, for “Household purchasing power” only. Read by no other method.'
+	},
 	'wb-deflator': {
 		group: 'prices',
 		tier: 'C',

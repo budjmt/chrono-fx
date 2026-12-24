@@ -4,7 +4,11 @@
 import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
 
+/** In household.ts, which loads once that comparison is chosen. */
+export type HouseholdFailure = Extract<ConversionFailure, { reason: 'no-household' }>;
+
 export interface FailureContext {
+	household?: (f: HouseholdFailure, ctx: FailureContext) => string;
 	currencyName: (id: CurrencyId) => string;
 	economyName: (id: EconomyId) => string;
 }
@@ -48,5 +52,7 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 			return f.year === undefined
 				? `Prices of ${f.measure} compare one currency with itself${f.measure === 'rice' ? ': US dollars, or Japan’s silver monme' : ', US dollars'}.`
 				: `There isn’t a full year’s price of ${f.measure} for ${formatYear(f.year)}.`;
+		case 'no-household':
+			return ctx.household?.(f, ctx) ?? 'Loading…';
 	}
 }

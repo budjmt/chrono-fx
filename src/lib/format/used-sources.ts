@@ -41,7 +41,11 @@ export function usedSources(steps: readonly Step[], sources: readonly Source[]):
 				]
 	);
 	const prices = named(
-		steps.flatMap((s) => (s.operation === 'inflate' || s.operation === 'reprice' ? s.sources : []))
+		steps.flatMap((s) =>
+			s.operation === 'inflate' || s.operation === 'reprice' || s.operation === 'household'
+				? s.sources
+				: []
+		)
 	);
 	const changes = named(
 		steps.flatMap((s) => (s.operation === 'redenominate' ? [s.link.source] : []))

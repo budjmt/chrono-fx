@@ -12,6 +12,10 @@
 			"version": "history-263c14910bc5",
 			"bytes": 6399473
 		},
+		"core/household.json": {
+			"version": "household-f74f3d0aafe1",
+			"bytes": 147206
+		},
 		"core/monthly.json": {
 			"version": "monthly-db6f0d2f84f4",
 			"bytes": 158754

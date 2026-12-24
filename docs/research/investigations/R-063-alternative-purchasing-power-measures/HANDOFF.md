@@ -22,3 +22,20 @@ Use the [six reviewed 2021 factors](data/benchmark.csv) for the first implementa
 [Benchmark tests and limits](REPORT.md#reviewed-benchmark-subset) cover currency identity,
 vintage and participation. Review question — extend to other years? Default to 2021 only
 until each vintage and local unit has a comparable audit.
+
+## Integration, 2026-12-24
+
+Claude Code. The user lifted the hold on household PPP on 2026-12-24 and asked for it to be somewhat robust.
+Built as an option of its own (spec F9, §4.2, D16); the default results are unchanged. The source, checks and
+counts are in [m0-data-sources.md](../../m0-data-sources.md#household-purchasing-power-2026-12-24-r-063).
+
+Departures from the recommendations above:
+
+- **1990–2025 and 205 places, not 2021 and six.** The API's `footnote=y` gives each figure's origin ("ICP benchmark
+  PPP", "Imputed PPP based on a regression model"), which the first extract lacked. That settles participation year by
+  year. The unit of each year is found by comparing the World Bank's own rate with the app's.
+- **TRL of 2004 is available.** The World Bank states Turkey's whole series in new lira. Its rate for 2004 is a
+  millionth of the app's for TRL, so the factor is turned back at the fixed ratio. 2005 is unaffected.
+- **Different years are compared,** by carrying the earlier side to the later year with its own place's consumer
+  prices. The factors are the later year's in both directions, so the reverse gives the amount back.
+- **"Now" is 2025,** the latest year with factors, and the result names it. A place whose figures end earlier has none.

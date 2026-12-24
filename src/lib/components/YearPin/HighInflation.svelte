@@ -29,7 +29,8 @@
 	const name = $derived(side === 'from' ? 'source' : 'target');
 </script>
 
-{#if (e || dated) && year !== undefined}
+<!-- Household purchasing power is for whole years: a month is shown only to be taken off. -->
+{#if (e || dated) && year !== undefined && (!conv.byHousehold || conv.pin(side)?.month)}
 	{@const month = conv.pin(side)?.month}
 	{#if dated}
 		{@const days = conv.dayTiers(side)}

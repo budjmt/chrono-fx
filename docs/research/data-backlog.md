@@ -284,6 +284,10 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The
      World Bank's purchasing power parities (`PA.NUS.PPP`, from 1990) could give a second figure for recent target years, and
      wages or GDP per person a "share of income" one. Either answers another question, so beside the result and not in place of it.
+     **Household purchasing power done 2026-12-24 (R-063):** the narrower `PA.NUS.PRVT.PP`, household spending only, as an option of its own
+     (m0-data-sources.md, "Household purchasing power"). GDP's factor isn't used: it includes government and investment. **Still open:** Taiwan (in the
+     program, but not in the World Development Indicators); Liberia, Somalia and the Palestinian Territories (given in US dollars); places whose
+     figures end in 2021–24 (Argentina, Nepal and about 35 more); a "share of income" measure.
   6. **Back to Rome (M5, opened 2026-12-05):** an unbroken chain to 211 BCE, and which other ancient currencies and
      commodities to add. Its own list: [deep-history-backlog.md](deep-history-backlog.md).
   - **Decided against (2026-12-04): a dated list of reference currencies.** The hub only joins two rates and cancels out. Where its prices

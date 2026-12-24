@@ -48,6 +48,8 @@
 		max: Year;
 		/** Coverage tier per year from `min` to `max`; undefined while history loads. */
 		tiers?: YearData[];
+		/** The places of household purchasing power are still to choose: no year can be rated. */
+		waiting?: boolean;
 		/** The result's tier, when it uses the year: it has data, whatever `tiers` says. */
 		used?: Tier;
 		/** The month or day chosen in the year, and its reliability. */
@@ -68,6 +70,7 @@
 		min,
 		max,
 		tiers,
+		waiting,
 		used,
 		within,
 		explain,
@@ -550,9 +553,11 @@
 					</div>{/if}
 			</div>
 		{/if}
-		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!told.tier}>
+		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !waiting && !!told.tier}>
 			{#if outOfRange}
 				<span class="warn">Data covers {formatYears(min, max)}.</span>
+			{:else if waiting}
+				Choose the places below to see which years have data
 			{:else if !tiers}
 				Loading coverage…
 			{:else if told.tier === 'months'}

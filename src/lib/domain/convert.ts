@@ -1,6 +1,7 @@
 import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
 import { hubAt } from './history.js';
+import type { HouseholdKit } from './household.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
 import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
 import { yearOf as isoYear, periodText, sameWhen, yearOfWhen, type When } from './period.js';
@@ -34,6 +35,8 @@ export interface ConversionContext {
 	monthly?: Monthly;
 	/** Needed once a side is a digital asset (R-148). */
 	assets?: AssetPack;
+	/** Needed for method 'household' only, with its code (N1). */
+	household?: HouseholdKit;
 }
 
 type Fail = { ok: false } & ConversionFailure;
@@ -508,6 +511,7 @@ function reprice(
  * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
  * worth to the people who earned it.
  * Or by one product ("bread", "rice", "electricity"): see `reprice`.
+ * Or by household purchasing power ("household"), between two places: see household.ts.
  * A digital asset has no prices of its own to move with: it is kept (`holdAsset`), and exchanged at
  * its price of a day, month or year (`assetRateAt`).
  */
@@ -521,6 +525,10 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		return { ok: false, reason: 'asset-method', currency: asset };
 	const w1 = whenOf(req.from, ctx, !!asset);
 	const w2 = whenOf(req.to, ctx, !!asset);
+	// Before anything that takes one currency on both sides for the same money: €100 in Germany
+	// isn't €100 in Portugal.
+	if (req.method === 'household')
+		return ctx.household?.convert(req, ctx, w1, w2) ?? { ok: false, reason: 'history-loading' };
 	if (!asset && !ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
 		return { ok: false, reason: 'history-loading' };
 	if (isQuantity(req.method)) return reprice(req, ctx, req.method, w1, w2);

@@ -29,8 +29,9 @@ view available that rejects modelled endpoints.
 | [R-146](../R-146-metal-salt/LOCAL.md) | Keep place, season, piece type and counter-unit. | Averaging across markets or converting a cattle valuation into cash |
 | [R-147](../R-147-emergency-labour/HANDOFF.md) | Index catalogue examples by issuer. Separate credited labour from wages. | Unverified redemption, inferred expiry, or a universal hourly cash rate |
 
-[Household PPP](../R-063-alternative-purchasing-power-measures/HANDOFF.md),
-land and rent remain on hold as requested. No change to their reviewed examples.
+Land and rent remain on hold as requested. No change to their reviewed examples. The user lifted
+the hold on [household PPP](../R-063-alternative-purchasing-power-measures/HANDOFF.md#integration-2026-12-24)
+on 2026-12-24.
 
 ## Reproduction
 
@@ -81,4 +82,4 @@ review of the findings without deciding publication rights.
 | Treat the regnal account labels as modern dates? | Retain regnal dates. Require a selected edition and chronology before any calendar mapping. |
 | Fill the remaining post, metal, clearing and labour gaps between accounts? | Require dated returns or contracts. Keep the German delivery valuation separate from final debt settlement. Retain gross labour values while fee rules conflict. |
 | Combine seasonal and annual data? | Keep period and grade explicit. Offer complete quarters for US products, separate harvest observations in Korea and complete UTC months for digital assets. |
-| Revisit land, rent or household PPP? | Keep all three on hold as requested. |
+| Revisit land, rent or household PPP? | Keep land and rent on hold as requested. Household PPP: hold lifted by the user on 2026-12-24, and built (R-063). |

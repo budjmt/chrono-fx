@@ -31,6 +31,11 @@ export const PACKS: PackDefinition[] = [
 		files: ['data/core/monthly.json']
 	},
 	{
+		id: 'household',
+		label: 'Household purchasing power',
+		files: ['data/core/household.json']
+	},
+	{
 		id: 'digital-assets',
 		label: 'Prices of digital assets (CC BY-NC 4.0)',
 		files: ['data/packs/digital-assets.json']

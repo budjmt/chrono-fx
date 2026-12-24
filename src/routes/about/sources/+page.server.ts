@@ -3,6 +3,7 @@ import { ASSET_SOURCE } from '#lib/data/assets.js';
 import { attributions, pictureLicences } from '#lib/data/attributions.js';
 import { glossaryParts } from '#lib/components/primitives/glossary.svelte.js';
 import { FAWAZAHMED0, FRANKFURTER, RATE_SUDAN } from '#lib/data/rates/providers.js';
+import type { Household } from '#lib/domain/household.js';
 import type { Catalog, Details, History, Monthly, RateSnapshot } from '#lib/domain/types.js';
 import type { PageServerLoad } from './$types';
 
@@ -18,12 +19,13 @@ export const load: PageServerLoad = async () => {
 	const history = read<History>('core/history.json');
 	const monthly = read<Monthly>('core/monthly.json');
 	const details = read<Details>('core/details.json');
+	const household = read<Household>('core/household.json');
 	const rates = read<RateSnapshot>('rates/latest.json');
 	return {
 		groups: attributions({
 			catalog,
 			rates,
-			live: [FRANKFURTER, FAWAZAHMED0, RATE_SUDAN, ASSET_SOURCE],
+			live: [FRANKFURTER, FAWAZAHMED0, RATE_SUDAN, ASSET_SOURCE, household.source],
 			history,
 			monthly
 		}),
@@ -34,6 +36,11 @@ export const load: PageServerLoad = async () => {
 			{ name: 'Currency catalog', date: catalog.generatedAt, version: catalog.version },
 			{ name: 'Historical data', date: history.generatedAt, version: history.version },
 			{ name: 'Monthly and daily data', date: monthly.generatedAt, version: monthly.version },
+			{
+				name: 'Household purchasing power',
+				date: household.generatedAt,
+				version: household.version
+			},
 			{ name: 'Articles and notes', date: details.generatedAt, version: details.version }
 		]
 	};

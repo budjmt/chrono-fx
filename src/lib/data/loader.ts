@@ -1,5 +1,6 @@
 import { asset, resolve } from '$app/paths';
 import type { AssetPack } from '#lib/domain/assets.js';
+import type { Household, HouseholdKit } from '#lib/domain/household.js';
 import type {
 	Catalog,
 	CatalogPictures,
@@ -22,6 +23,7 @@ export const MONTHLY_PATH = 'data/core/monthly.json' as const;
 export const SUMMARY_PATH = 'data/core/summary.json' as const;
 export const DETAILS_PATH = 'data/core/details.json' as const;
 export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
+export const HOUSEHOLD_PATH = 'data/core/household.json' as const;
 
 type DataPath =
 	| typeof RATES_PATH
@@ -29,7 +31,8 @@ type DataPath =
 	| typeof MONTHLY_PATH
 	| typeof SUMMARY_PATH
 	| typeof DETAILS_PATH
-	| typeof ASSETS_PATH;
+	| typeof ASSETS_PATH
+	| typeof HOUSEHOLD_PATH;
 
 /** `?v=<content hash>` for a lazily loaded file, from the data manifest (vite.config.ts). */
 const versioned = (path: DataPath) => `?v=${__DATA_VERSIONS__[path.replace(/^data\//, '')]}`;
@@ -109,6 +112,19 @@ export async function loadMonthly(fetch: Fetch): Promise<Monthly> {
 		return (await import('../../../static/data/core/monthly.json')).default as unknown as Monthly;
 	}
 	return getJson<Monthly>(fetch, MONTHLY_PATH, versioned(MONTHLY_PATH));
+}
+
+/** Household purchasing-power factors, with the code that reads them, once that is chosen (R-063). */
+export async function loadHousehold(fetch: Fetch): Promise<HouseholdKit> {
+	const [data, { kitOf }] = await Promise.all([
+		BUNDLED_DATA
+			? import('../../../static/data/core/household.json').then(
+					(m) => m.default as unknown as Household
+				)
+			: getJson<Household>(fetch, HOUSEHOLD_PATH, versioned(HOUSEHOLD_PATH)),
+		import('#lib/domain/household.js')
+	]);
+	return kitOf(data);
 }
 
 /** Per-currency coverage and lineage for the browse dialog (scripts/data/build-summary.ts). */

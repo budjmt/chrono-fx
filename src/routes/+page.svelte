@@ -9,6 +9,7 @@
 	import { SPRITE_URL, useSprite } from '#lib/components/primitives/icons.svelte.js';
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import CalculationPanel from '#lib/components/Explanation/CalculationPanel.svelte';
+	import HouseholdChoice from '#lib/components/Household/HouseholdChoice.svelte';
 	import ButtonGroup from '#lib/components/primitives/ButtonGroup.svelte';
 	import OverflowRow from '#lib/components/primitives/OverflowRow.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
@@ -119,7 +120,9 @@
 	 * 2000 prices", as statistical offices write "USD, 2015 prices"): "at today’s prices" for an
 	 * unpinned side when the other is pinned; nothing when neither is.
 	 */
-	const when = (p?: Period, later = false, asset = false) => {
+	const when = (p?: Period, later = false, asset = false, side?: Side) => {
+		if (side && conv.byHousehold && conv.result.ok && household)
+			return household.whenIn(conv, side);
 		const pinned = conv.fromYear !== undefined || conv.toYear !== undefined;
 		// By weight of metal, the amount is the metal's worth, not a price level: "1 denarius in
 		// 50 CE ≈ $5.38 at today’s price of silver".
@@ -158,7 +161,14 @@
 	 * "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. A
 	 * result rated E ("about $40") without decimals it doesn't have (decimalsForTier).
 	 */
-	const money = (c: Currency, v: number, p?: Period, tier: Tier = 'A', later = false) => {
+	const money = (
+		c: Currency,
+		v: number,
+		p?: Period,
+		tier: Tier = 'A',
+		later = false,
+		side?: Side
+	) => {
 		const { amountStyle, extremes, showCodes } = prefs.settings;
 		const names = extremes === 'names';
 		const m = moneyOf(c, p?.year, amountStyle);
@@ -172,7 +182,7 @@
 			code: showCodes || !value.symbol ? displayCode(c.id) : undefined,
 			iso: isIsoCode(c),
 			note: codeNote(c),
-			when: when(p, later, !!c.asset)
+			when: when(p, later, !!c.asset, side)
 		};
 	};
 
@@ -187,9 +197,10 @@
 				a.from,
 				conv.pin('from'),
 				conv.edited === 'from' ? 'A' : tier,
-				isLater('from')
+				isLater('from'),
+				'from'
 			),
-			to: money(toEra, a.to, conv.pin('to'), conv.edited === 'to' ? 'A' : tier, isLater('to'))
+			to: money(toEra, a.to, conv.pin('to'), conv.edited === 'to' ? 'A' : tier, isLater('to'), 'to')
 		};
 	});
 
@@ -224,6 +235,7 @@
 	$effect(() => session.syncHistory());
 	$effect(() => session.syncMonthly());
 	$effect(() => session.syncAssets());
+	$effect(() => session.syncHousehold());
 	$effect(() => session.checkLinkMonths());
 
 	// Depend on whether a side is pinned, not on its year, so dragging a slider doesn't recompute
@@ -231,6 +243,12 @@
 	const fromPinned = $derived(conv.fromYear !== undefined);
 	const toPinned = $derived(conv.toYear !== undefined);
 
+	/** The places and wording of household purchasing power, loaded once that is chosen (R-063). */
+	let household = $state.raw<typeof import('#lib/components/Household/index.js')>();
+	$effect(() => {
+		if (conv.byHousehold && !household)
+			void import('#lib/components/Household/index.js').then((m) => (household = m));
+	});
 	/** What a pinned year shows, loaded after the page (N1), or at once where one is pinned. */
 	let pins = $state.raw<typeof import('#lib/components/YearPin/index.js')>();
 	const loadPins = async () => {
@@ -514,7 +532,8 @@
 				: (assetDayWithoutRate ??
 					describeFailure(conv.result, {
 						currencyName: (id) => index.get(id)?.name ?? id,
-						economyName: (id) => conv.history?.economies[id]?.name ?? id
+						economyName: (id) => conv.history?.economies[id]?.name ?? id,
+						household: household?.describeHousehold
 					}))
 	);
 
@@ -587,7 +606,8 @@
 	const allSources = $derived([
 		...(conv.snapshot?.sources ?? []),
 		ASSET_SOURCE,
-		...(conv.history?.sources ?? [])
+		...(conv.history?.sources ?? []),
+		...(conv.household ? [conv.household.data.source] : [])
 	]);
 
 	/** F9: the range the two methods give for the derived side, and how far off the other one is. */
@@ -657,14 +677,11 @@
 	);
 
 	/** The sources behind the result shown, not every source there is (F8). */
-	const used = $derived(
-		conv.result.ok
-			? usedSources(conv.result.steps, [
-					...(conv.snapshot?.sources ?? []),
-					ASSET_SOURCE,
-					...(conv.history?.sources ?? [])
-				])
-			: []
+	const used = $derived(conv.result.ok ? usedSources(conv.result.steps, allSources) : []);
+
+	/** No year can be rated until both places are known. */
+	const placeWanted = $derived(
+		conv.byHousehold && !!conv.household && !(conv.place('from') && conv.place('to'))
 	);
 	/** Already the address's hash, the link wouldn't open a list since closed. */
 	function openSource(id: string) {
@@ -1063,7 +1080,8 @@
 								year={conv.fromYear}
 								min={fromCoverage?.min ?? 1900}
 								max={conv.currentYear}
-								tiers={fromCoverage?.shown}
+								tiers={placeWanted ? undefined : fromCoverage?.shown}
+								waiting={placeWanted}
 								used={pins.usedTier('from', conv)}
 								within={withinYear('from')}
 								explain={fromCoverage?.explain}
@@ -1163,7 +1181,8 @@
 								year={conv.toYear}
 								min={toCoverage?.min ?? 1900}
 								max={conv.currentYear}
-								tiers={toCoverage?.shown}
+								tiers={placeWanted ? undefined : toCoverage?.shown}
+								waiting={placeWanted}
 								used={pins.usedTier('to', conv)}
 								within={withinYear('to')}
 								explain={toCoverage?.explain}
@@ -1302,7 +1321,10 @@
 			<!-- The method is shown whenever a year is pinned, so dragging a slider through the other side's
 			     year (where the methods agree) doesn't make it vanish and the page jump. -->
 			<div class="choices">
-				<OverflowRow label="Display" first={methodShown ? methodChoice : undefined}>
+				<OverflowRow
+					label="Display"
+					first={methodShown && !conv.byHousehold ? methodChoice : undefined}
+				>
 					{#snippet rest(prefix)}
 						{#if styleShown}
 							<ButtonGroup
@@ -1331,7 +1353,7 @@
 						/>
 					{/snippet}
 				</OverflowRow>
-				{#if methodShown}
+				{#if methodShown && !conv.byHousehold}
 					<!-- Below them all: in the method's own group, a long reason would widen it. -->
 					{#if !methodOpen}<p class="best-reason">
 							Both sides are in the same {conv.pin('from')?.day
@@ -1342,6 +1364,17 @@
 						</p>{:else}{@const reason = pins?.bestReason(conv)}{#if reason}<p class="best-reason">
 								{reason}
 							</p>{/if}{/if}
+				{/if}
+				{#if !conv.needsAssets}
+					<HouseholdChoice on={conv.byHousehold} onchange={(on) => conv.setHousehold(on)}>
+						{#if household}<household.HouseholdPlaces
+								{conv}
+								names={nameOf}
+								money={(side, v, p, tier) =>
+									money((side === 'from' ? fromEra : toEra)!, v, p, tier)}
+								{moneyText}
+							/>{/if}
+					</HouseholdChoice>
 				{/if}
 			</div>
 
@@ -1404,9 +1437,17 @@
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		<ReferencesLater
 			locale={conv.locale}
-			sources={[...data.catalog.sources, ...(conv.snapshot?.sources ?? []), ASSET_SOURCE]}
+			sources={[
+				...data.catalog.sources,
+				...(conv.snapshot?.sources ?? []),
+				ASSET_SOURCE,
+				...(conv.household ? [conv.household.data.source] : [])
+			]}
 			history={conv.history}
-			onopen={() => (session.wantHistory = true)}
+			onopen={() => {
+				session.wantHistory = true;
+				void session.loadHousehold();
+			}}
 		/>
 	</footer>
 </main>

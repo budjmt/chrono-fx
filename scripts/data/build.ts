@@ -23,13 +23,14 @@ interface Step {
 const STEPS: Record<string, Step> = {
 	catalog: { script: 'scripts/data/build-catalog.ts', after: [] },
 	history: { script: 'scripts/data/build-history.ts', after: ['catalog'] },
+	household: { script: 'scripts/data/build-household.ts', after: ['history'] },
 	rates: { script: 'scripts/rates/fetch-rates.ts', after: ['catalog'], always: true },
 	// Kept as it is when the source can't be reached or an answer has a fault.
 	assets: { script: 'scripts/data/build-assets.ts', after: [], always: true },
 	summary: { script: 'scripts/data/build-summary.ts', after: ['history', 'rates'] },
 	details: { script: 'scripts/data/build-details.ts', after: ['summary'] },
 	grades: { script: 'scripts/data/grade-docs.ts', after: ['details'] },
-	validate: { script: 'scripts/data/validate.ts', after: ['summary', 'assets'] }
+	validate: { script: 'scripts/data/validate.ts', after: ['summary', 'assets', 'household'] }
 };
 
 const unknown = process.argv.slice(2).filter((a) => a !== '--force');

@@ -1,7 +1,14 @@
 import { isAsset, isPriced, type AssetPack } from '#lib/domain/assets.js';
-import { convert, convertInverse, metalOf, type ConversionContext } from '#lib/domain/convert.js';
+import {
+	convert,
+	convertInverse,
+	metalOf,
+	whenOf,
+	type ConversionContext
+} from '#lib/domain/convert.js';
 import { dayPointAt } from '#lib/domain/history.js';
 import { dailyOf } from '#lib/domain/inflation.js';
+import type { HouseholdKit } from '#lib/domain/household.js';
 import { Lineage } from '#lib/domain/lineage.js';
 import type {
 	ConversionMethod,
@@ -76,6 +83,8 @@ export type Side = 'from' | 'to';
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
  * So are bread, rice and electricity (R-149), for one money against itself (`quantityOffered`).
+ * Household purchasing power (R-063) compares two places, so it has a control of its own
+ * (`setHousehold`) and is only ever chosen.
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
@@ -87,7 +96,8 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'barley',
 	'labour',
 	'metal',
-	...QUANTITY_MEASURES
+	...QUANTITY_MEASURES,
+	'household'
 ];
 export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 	m === 'accurate' || m === 'supported';
@@ -126,6 +136,9 @@ export interface ConverterInit {
 	/** With a month: one of its days. */
 	fromDay?: number;
 	toDay?: number;
+	/** Where each side's money is spent (ISO 3166), for household purchasing power. */
+	fromPlace?: string;
+	toPlace?: string;
 }
 
 /**
@@ -177,6 +190,11 @@ export class ConverterState {
 	monthly = $state.raw<Monthly>();
 	/** Loaded on demand (see `needsAssets`). */
 	assets = $state.raw<AssetPack>();
+	/** Loaded on demand, once household purchasing power is chosen. */
+	household = $state.raw<HouseholdKit>();
+	/** Where each side's money is spent, as chosen or linked; see `place`. */
+	fromPlace = $state<string>();
+	toPlace = $state<string>();
 	/** BCP 47 locale for parsing/formatting; undefined = runtime default. */
 	locale = $state<string>();
 	/** Whether amounts in old sub-units are written in them; they are always read. */
@@ -207,6 +225,8 @@ export class ConverterState {
 	get needsHistory(): boolean {
 		const historical = (id: CurrencyId) => this.#index.get(id)?.validTo !== undefined;
 		return (
+			// Which money a place used, and how it changed.
+			this.method === 'household' ||
 			this.fromYear !== undefined ||
 			this.toYear !== undefined ||
 			historical(this.era('from')) ||
@@ -299,6 +319,8 @@ export class ConverterState {
 	 * many prices to average. For years already known to have no yearly figure.
 	 */
 	monthsOnly(side: Side, year: Year): boolean {
+		// Household purchasing power is for whole years: a month would be refused too.
+		if (this.byHousehold) return false;
 		return this.monthsIn(side, year).some((month) => {
 			const pin = { year, month };
 			return !!this.lineage?.resolve(this.#sideAt(side, pin).currency, pin).ok;
@@ -433,22 +455,99 @@ export class ConverterState {
 	}
 
 	/** A side of the conversion as it would be at `pin`, with the code of then. */
-	#sideAt(side: Side, pin: Period | undefined): ConversionSideInput {
+	#sideAt(side: Side, pin: Period | undefined, placed = true): ConversionSideInput {
 		const id = side === 'from' ? this.from : this.to;
 		// A month can fall either side of a changeover in its year (Brazil, July 1994).
 		const month =
 			pin?.month && this.#index.get(id)?.eras?.find((e) => this.lineage?.inUse(e.id, pin));
-		return { currency: month ? month.id : this.#eraOf(id, pin?.year), ...(pin ? { pin } : {}) };
+		return {
+			currency: month ? month.id : this.#eraOf(id, pin?.year),
+			...(pin ? { pin } : {}),
+			...(placed ? this.#placeOf(side) : {})
+		};
 	}
+
+	// ── Household purchasing power (R-063) ─────────────────────────────────────
+
+	/** Whether amounts are compared by household purchasing power. */
+	get byHousehold(): boolean {
+		return this.method === 'household';
+	}
+
+	/** Not reactive: what to go back to. */
+	#methodBefore: MethodChoice = DEFAULTS.method;
+
+	/** Turn the comparison on, or back to the method in use before it. */
+	setHousehold(on: boolean) {
+		if (on === this.byHousehold) return;
+		if (on) this.#methodBefore = this.method;
+		this.method = on ? 'household' : this.#methodBefore;
+	}
+
+	/** The places a side's money was in use, in its year. */
+	places(side: Side): { code: string; name: string }[] {
+		return side === 'from' ? this.#fromPlaces : this.#toPlaces;
+	}
+	#fromPlaces = $derived(this.#placesOf('from'));
+	#toPlaces = $derived(this.#placesOf('to'));
+	#placesOf(side: Side) {
+		if (!this.byHousehold || !this.household) return [];
+		const ctx = this.#context();
+		const at = this.#sideAt(side, this.pin(side), false);
+		return this.household.placesFor(ctx, at, whenOf(at, ctx));
+	}
+
+	/** A side's place: the one chosen, or the only one there is. Never picked from several. */
+	place(side: Side): string | undefined {
+		const chosen = side === 'from' ? this.fromPlace : this.toPlace;
+		if (chosen) return chosen;
+		const all = this.places(side);
+		return all.length === 1 ? all[0]!.code : undefined;
+	}
+
+	setPlace(side: Side, code: string | undefined) {
+		if (side === 'from') this.fromPlace = code;
+		else this.toPlace = code;
+	}
+
+	#placeOf(side: Side): { place?: string } {
+		const place = this.byHousehold ? this.place(side) : undefined;
+		return place ? { place } : {};
+	}
+
+	/** The year a side's amount is of, compared by household purchasing power. */
+	householdYear(side: Side): Year | undefined {
+		return this.household?.yearFor(
+			whenOf(this.#sideAt(side, this.pin(side), false), this.#context())
+		);
+	}
+
+	/** The usual conversion of the same amount, to set beside it. */
+	usual: ConversionResult | undefined = $derived.by(() => {
+		if (!this.byHousehold || !this.history) return undefined;
+		const unit = this.#automatic({
+			from: this.#sideAt('from', this.pin('from'), false),
+			to: this.#sideAt('to', this.pin('to'), false)
+		});
+		if (!unit.ok) return unit;
+		const amount = this.edited === 'from' ? this.parsed * unit.factor : this.parsed / unit.factor;
+		return { ...unit, amount };
+	});
 
 	/** The result for a unit amount, by the chosen method, or the one picked for it. */
 	#better(sides: Pick<ConversionRequest, Side>, ctx = this.#context()): ConversionResult {
+		return isAutomatic(this.method)
+			? this.#automatic(sides, ctx)
+			: convert({ ...sides, method: this.method, amount: 1 }, ctx);
+	}
+
+	/** The result for a unit amount, by the method picked for it ("most accurate" unless chosen). */
+	#automatic(sides: Pick<ConversionRequest, Side>, ctx = this.#context()): ConversionResult {
 		const run = (method: ConversionMethod) => convert({ ...sides, method, amount: 1 }, ctx);
-		if (!isAutomatic(this.method)) return run(this.method);
 		const itc = run('itc');
 		// Keeping an asset and selling it are two questions: neither stands in for the other.
 		if (isAsset(sides.from.currency) || isAsset(sides.to.currency)) return itc;
-		const accurate = this.method === 'accurate';
+		const accurate = this.method !== 'supported';
 		// Unless it is rough or worse, when the other method may be better supported.
 		if (accurate && itc.ok && isAtLeast(itc.tier, 'C')) return itc;
 		const cti = run('cti');
@@ -564,6 +663,10 @@ export class ConverterState {
 		if (init.amount !== undefined) this.text = init.amount;
 		if (init.edited) this.edited = init.edited;
 		if (init.method) this.method = init.method;
+		// A digital asset has no country whose prices could be compared.
+		if (this.needsAssets) this.setHousehold(false);
+		if (init.fromPlace) this.fromPlace = init.fromPlace;
+		if (init.toPlace) this.toPlace = init.toPlace;
 		for (const side of ['from', 'to'] as const) {
 			const key = side === 'from' ? 'fromYear' : 'toYear';
 			if (!(key in init)) continue;
@@ -659,7 +762,8 @@ export class ConverterState {
 			history: this.history,
 			lineage: this.lineage,
 			monthly: this.monthly,
-			assets: this.assets
+			assets: this.assets,
+			household: this.household
 		};
 	}
 
@@ -713,7 +817,8 @@ export class ConverterState {
 			labour,
 			bread: byProduct('bread'),
 			rice: byProduct('rice'),
-			electricity: byProduct('electricity')
+			electricity: byProduct('electricity'),
+			household: this.byHousehold ? this.#run('household') : undefined
 		};
 	});
 
@@ -765,7 +870,7 @@ export class ConverterState {
 	 * computed when the method matters, and not for US prices, used when both others fail.
 	 */
 	alternative: ConversionResult | undefined = $derived.by(() => {
-		if (!this.methodMatters || this.effectiveMethod === 'ref') return undefined;
+		if (!this.methodMatters || this.effectiveMethod === 'ref' || this.byHousehold) return undefined;
 		const { itc, cti, metal, barley } = this.#runs;
 		// Barley stands in for wheat where wheat has no price (Babylon).
 		const wheat = this.#runs.wheat?.ok ? this.#runs.wheat : barley;
@@ -817,8 +922,8 @@ export class ConverterState {
 			...(y === undefined ? {} : { pin: { year: y } })
 		});
 		return this.#better({
-			from: at(this.from, side === 'from' ? year : otherYear),
-			to: at(this.to, side === 'to' ? year : otherYear)
+			from: { ...at(this.from, side === 'from' ? year : otherYear), ...this.#placeOf('from') },
+			to: { ...at(this.to, side === 'to' ? year : otherYear), ...this.#placeOf('to') }
 		});
 	}
 
@@ -830,6 +935,9 @@ export class ConverterState {
 			this.to,
 			otherYear,
 			this.method,
+			this.#placeOf('from').place,
+			this.#placeOf('to').place,
+			this.household?.data.version,
 			from,
 			to,
 			this.history?.version,
@@ -935,8 +1043,11 @@ export class ConverterState {
 	setCurrency(side: Side, id: CurrencyId) {
 		const entry = this.#index.get(id)?.familyOf ?? id;
 		this.#keepAmount(() => {
+			// A place goes with its money: German euros' says nothing of rupees.
+			if (entry !== (side === 'from' ? this.from : this.to)) this.setPlace(side, undefined);
 			if (side === 'from') this.from = entry;
 			else this.to = entry;
+			if (this.needsAssets) this.setHousehold(false);
 		});
 	}
 
@@ -974,6 +1085,7 @@ export class ConverterState {
 			[this.fromYear, this.toYear] = [this.toYear, this.fromYear];
 			[this.fromMonth, this.toMonth] = [this.toMonth, this.fromMonth];
 			[this.fromDay, this.toDay] = [this.toDay, this.fromDay];
+			[this.fromPlace, this.toPlace] = [this.toPlace, this.fromPlace];
 		});
 	}
 
@@ -991,6 +1103,11 @@ export class ConverterState {
 		const amount = canonicalAmount(this.parsed);
 		if (amount) p.set(this.edited === 'from' ? 'amount' : 'toAmount', amount);
 		if (this.method !== DEFAULTS.method) p.set('method', this.method);
+		// Said even where there is one to choose: another may use that money later.
+		for (const side of ['from', 'to'] as const) {
+			const place = this.#placeOf(side).place;
+			if (place) p.set(`${side}Place`, place);
+		}
 		return p;
 	}
 
@@ -1017,6 +1134,10 @@ export class ConverterState {
 		// 'best' is what 'supported' was called in older links.
 		const choice = METHOD_CHOICES.find((m) => m === (method === 'best' ? 'supported' : method));
 		if (choice) init.method = choice;
+		for (const key of ['fromPlace', 'toPlace'] as const) {
+			const place = p.get(key)?.toUpperCase();
+			if (place) init[key] = place;
+		}
 		for (const key of ['fromYear', 'toYear'] as const) {
 			const v = p.get(key);
 			if (v === null) continue;

@@ -82,7 +82,7 @@
 			<li>
 				<strong>Price levels between countries.</strong> Where wages are low, food, rent and services
 				usually cost less than the exchange rate suggests, so money goes further there than the result
-				says.
+				says. “Household purchasing power” compares two places by those prices instead.
 			</li>
 			<li>
 				<strong>Incomes.</strong> The result compares what money buys, not how long it took to earn. A

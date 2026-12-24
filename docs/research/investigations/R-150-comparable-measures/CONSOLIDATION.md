@@ -4,7 +4,8 @@ Research proposal · 2026-12-22 · [R-150 baseline](TASK.md) · [Annual observat
 
 **Superseded selection.** The [updated timelines](EXTENSIONS.md) replace the original
 bread, rice, electricity and skilled labour choices below. Keep these first results for
-comparison and source checks. Land, rent and PPP are on hold.
+comparison and source checks. Land and rent are on hold. The hold
+on PPP was lifted on 2026-12-24 (R-063).
 
 Let someone choose **Bread** once. For each date ChronoFX selects the documented market for that
 year, shows how much bread the original sum bought and prices that same weight at the other end.
