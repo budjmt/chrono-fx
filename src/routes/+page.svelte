@@ -104,6 +104,9 @@
 
 	let { data }: PageProps = $props();
 
+	/** The page of every source and licence, on the site: the single-file build has only this page. */
+	const ATTRIBUTIONS = BUNDLED_DATA ? `${__LIVE_SITE__}/about/sources` : resolve('/about/sources');
+
 	// The catalog is static for the page's lifetime; rates may refresh after load.
 	// svelte-ignore state_referenced_locally
 	const index = new CurrencyIndex([...data.catalog.currencies, ...DIGITAL_ASSETS]);
@@ -1824,6 +1827,12 @@
 				</a>, for non-commercial use only. Averages and cross rates are ChronoFX’s own.
 			</p>
 		{/if}
+		<!-- eslint-disable svelte/no-navigation-without-resolve -->
+		<p class="muted">
+			Every source, with its licence:
+			<a href={ATTRIBUTIONS} data-sveltekit-reload>attributions and methodology</a>.
+		</p>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		<Methodology />
 		<ReliabilityGuide />
 		<Glossary />

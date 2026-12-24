@@ -1,9 +1,12 @@
 <script lang="ts">
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
+
+	/** Open from the start, on the Attributions page. */
+	let { open = false }: { open?: boolean } = $props();
 </script>
 
 <!-- What a result means, and how it is worked out (docs/spec.md §4.2). -->
-<details class="method disclosure" id="methodology">
+<details class="method disclosure" id="methodology" {open}>
 	<summary>
 		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
 			<path d="M5 2.5 11 8l-6 5.5z" />

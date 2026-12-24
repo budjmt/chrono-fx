@@ -16,10 +16,13 @@
 		window.addEventListener('hashchange', followHash);
 		return () => window.removeEventListener('hashchange', followHash);
 	});
+
+	/** Open from the start, on the Attributions page. */
+	let { open = false }: { open?: boolean } = $props();
 </script>
 
 <!-- Beside the guide to the reliability levels, which explains those. -->
-<details class="glossary disclosure" id="glossary" bind:this={details}>
+<details class="glossary disclosure" id="glossary" {open} bind:this={details}>
 	<summary>
 		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
 			<path d="M5 2.5 11 8l-6 5.5z" />

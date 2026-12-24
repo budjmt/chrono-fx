@@ -1,10 +1,13 @@
 <script lang="ts">
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
+
+	/** Open from the start, on the Attributions page. */
+	let { open = false }: { open?: boolean } = $props();
 </script>
 
 <!-- What the A–D badges mean and where each level is applied (docs/spec.md §6.3). -->
-<details class="guide disclosure" id="reliability">
+<details class="guide disclosure" id="reliability" {open}>
 	<summary>
 		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
 			<path d="M5 2.5 11 8l-6 5.5z" />

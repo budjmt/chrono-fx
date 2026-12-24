@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { ASSET_SOURCE } from '#lib/data/assets.js';
+import { attributions, pictureLicences } from '#lib/data/attributions.js';
+import { glossaryParts } from '#lib/components/primitives/glossary.svelte.js';
+import { FAWAZAHMED0, FRANKFURTER, RATE_SUDAN } from '#lib/data/rates/providers.js';
+import type { Catalog, Details, History, Monthly, RateSnapshot } from '#lib/domain/types.js';
+import type { PageServerLoad } from './$types';
+
+// Text alone, made when the site is built: it needs no script, and works offline once stored.
+export const prerender = true;
+export const csr = false;
+
+const read = <T>(path: string) => JSON.parse(readFileSync(`static/data/${path}`, 'utf8')) as T;
+
+export const load: PageServerLoad = async () => {
+	await glossaryParts.load();
+	const catalog = read<Catalog>('core/catalog.json');
+	const history = read<History>('core/history.json');
+	const monthly = read<Monthly>('core/monthly.json');
+	const details = read<Details>('core/details.json');
+	const rates = read<RateSnapshot>('rates/latest.json');
+	return {
+		groups: attributions({
+			catalog,
+			rates,
+			live: [FRANKFURTER, FAWAZAHMED0, RATE_SUDAN, ASSET_SOURCE],
+			history,
+			monthly
+		}),
+		names: Object.fromEntries(catalog.currencies.map((c) => [c.id, c.name])),
+		pictures: pictureLicences(catalog.imageCredits ?? []),
+		articles: { license: details.license, retrieved: details.retrieved },
+		datasets: [
+			{ name: 'Currency catalog', date: catalog.generatedAt, version: catalog.version },
+			{ name: 'Historical data', date: history.generatedAt, version: history.version },
+			{ name: 'Monthly and daily data', date: monthly.generatedAt, version: monthly.version },
+			{ name: 'Articles and notes', date: details.generatedAt, version: details.version }
+		]
+	};
+};
