@@ -873,8 +873,8 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 
 - **Source `allen-unger-paris`:** Allen and Unger's Global Commodity Prices (DANS edition, CC0 1.0), Paris
   commodity rows in "Paris Livra" to 1790 and francs from 1797: Hoffman, Baulant and Meuvret, Hauser, Labrousse,
-  Romano and Dreyfus, Lachiver, Husson, Chabert, Singer-Kérel and the Archives nationales. D'Avenel's rows are left
-  out (prices restated by their silver). Item values are per litre or kilogram on both sides of 1795.
+  Romano and Dreyfus, Lachiver, Husson, Chabert, Singer-Kérel and the Archives nationales. D'Avenel's beef and
+  wine are included since 2026-12-24 (below). Item values are per litre or kilogram on both sides of 1795.
 - **Method:** `parisPrices` in `sources/allen-unger.ts`, the fit used for England and Japan: each source's good is an
   item; groups weighted grain 4, drink 1.5, dairy 1, meat 1, fuel 1, other 0.5. Francs × 1.0125 livres.
   `parisBeforeClio` in `build-history.ts` chains it to Clio Infra's France over 1798–1870 by the geometric mean of
@@ -1044,6 +1044,13 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   1560 and 1603 ratios. Its terms allow non-commercial private study only, so it is quoted as a check, not used as
   the source.
 - The flag is Scotland's saltire (public domain), first recorded c. 1542, not the United Kingdom's flag of 1707.
+
+- **The English angel in Scots money, 1475–1555 (2026-12-24, R-040):** Cochran-Patrick vol. 1, read from the page images, over
+  the angel's sterling value (Wikipedia, "Angel (coin)": 6s 8d, 7s 6d from 1526, 10s from 1550), all derived: 23s in
+  1475 (p. 38; 3.45, D), 28s in a deed of 1521 (p. 67; 4.2, C), 30s in 1524 (p. 54; 4.5, C), 28s about 1539 (p. 95; 3.73,
+  D, as the chronicle gives no year) and 36s in 1555 (p. 98; 3.6, C). They replace a flat 4 (E). Page 98 also prices fine
+  silver at 32s an ounce, which implies a rate nearer 6; the chronicle has 24s for 1561, so it may be an error and isn't
+  used. Scotland's prices before 1556 are Britain's in Scots money, so they move with these.
 
 ### The Irish pound of 1701–1826 (2026-12-11, R-072)
 
@@ -1529,7 +1536,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   eighth" (sec. 49, p. 380). Ratios at a pure dirham of 2.97 g and the app's Fatimid dinar of 4.25 g: 11.8, 8.0,
   8.2 and 8.8 (8.7–8.9), derived. E: fineness assumed, local markets, scarce silver at Alexandria. With the joins
   (E) the gold–silver link now runs without a gap from 650 to 1147, and silver money has days of work and wheat for
-  984–1146. Not used: sec. 24 (Qayrawan 1045–1057, about 17, a damaged reading), sec. 4 (Tunisia 1029, "1:12?").
+  984–1146. Not used: sec. 24 (Qayrawan 1045–1057, about 17, a damaged reading), sec. 4 (Tunisia 1029, "1:12?"). **Correction
+  (2026-12-24):** the appendix prices nuqra in more places than these four: sec. 28 (al-Mahdiyya, 22 dirhams a dinar,
+  p. 377), sec. 85 (Fustat about 1034, 25, p. 387) and sec. 89 (Fustat about 1053, "Nuqra 1:17-17½", sold slightly
+  under 17, p. 387), or 15.4, 17.5 and 11.9–12.2 (derived). Whether sec. 89 should replace the 8.0 of 1040–1070 is
+  the user's to decide (R-032). Goitein calls the full coin "nuqra, pure silver" (p. 360) and gives no assay.
+- **Gold against silver, 1130: a western check (2026-12-24, R-032).** The Exchequer took £6 for a mark of gold in the Pipe
+  Roll of 31 Henry I: "In thauro .vj. li. p .j. m. auri", for the weavers of Lincoln (ed. Hunter 1833, p. 109, public
+  domain, read from the page image). That is 1,440 pence to 160 pennyweights, 9 to 1 by tale; at the app's penny of 1.279 g
+  and a mark of 233.3 g (assumed), about 7.9 to 1 in fine silver (derived). The app has 8.8 for 1125–1145 (E). A check,
+  not a point: an Exchequer reckoning, not a market price. No Byzantine market ratio was found. Against MMIE's 10.5–13.0
+  for 698–1065 (check only), 1005–1035 (11.8) is inside and 1040–1070 (8.0) is below.
 - **Gold against silver 1291–1323, from the florin in good silver coin (2026-12-17, R-077; the user's choice):** C and
   D, joined years E. Cipolla's ratio for Florence, 10.0 (1296–1301) and 10.8 (1302–1323) held flat, put the florin at
   28 pence where English records have 37½, and at 18 Venetian grossi where the papal accounts have 24. Replaced by the
@@ -3013,3 +3030,40 @@ notes), which need a decision on scope (spec §2).
 - **Coins and notes of ended currencies, and sub-units in shared articles (2026-12-24, R-133, R-134):** 128 ended currencies list their coins
   and notes, with the years they were used; COP, DOP, SAR and the 16 currencies of R-134 have their sub-units. From Wikipedia's infoboxes
   and text. Reports: [R-133](investigations/R-133-ended-coins-and-notes/REPORT.md), [R-134](investigations/R-134-shared-subunits/REPORT.md).
+
+## The English penny, Paris's prices and the denier: what was left (2026-12-24)
+
+- **The penny's weight and silver by type, 976–1152 (`X-XEP`, R-044):** weights from Lyon 2012 (Winchester's medians, pp. 17–22
+  and Tables 9–12; CC BY-NC-ND, figures as facts), Lyon 2006 and Nightingale 2008; silver from Metcalf and Northover's assays
+  (BNJ 56, pp. 52–63), our medians of each type, in
+  [the investigation's data](investigations/R-044-english-penny-evidence/data/metcalf-northover-1986-ag.csv). Grams of silver
+  (derived, all D): 976–978 1.38; 979–984 1.47; 985–990 1.28; 991–1002 1.59; 1003–1008 1.35; 1009–1016 1.26; 1017–1051 1.10;
+  1052 1.57; 1053–1065 1.22; 1088–1100 1.26; 1101–1124 1.21; 1125–1135 1.28; 1136–1152 1.26. The old entry for
+  990–1019 (1.55 g) took the heaviest issues throughout, so 1003–1016 was 15–23% too heavy. The weighed and assayed coins are
+  different ones, and Winchester struck heavier than most mints in some issues. Crux and Last Small Cross weren't
+  assayed: they take Long Cross's and Helmet's silver. 1088–1152 keeps the one assayed penny of William I. Not shipped:
+  797–839 at about 1.17 g (MacKay 2015, p. 131, "c.90%" silver), as its weight would be Offa's carried on.
+- **D'Avenel's Paris prices are in livres (R-046):** the reason given for leaving them out was wrong. His tables print the old
+  money ("prix en monnaie de l'époque") beside his francs (_Histoire économique de la propriété_, vol. IV, archive.org
+  `histoireconomi04avenuoft`). Nine beef rows of the database equal the old price exactly (Paris 1680, "5 s." for 489 g,
+  p. 140), and six wine rows are his livres times 0.4235, Hoffman's splice to Lachiver's wholesale prices
+  ([rows](investigations/R-046-livre-tournois-prices/data/r046-avenel-rows.csv)). His beef and wine are now in the index: 25-year
+  means move by under 2%, single years by up to 18% (1601 +18%, 1708 −18%). 1708 and 1709 are D, as the beef price changes
+  source between them (Dupré de Saint-Maur's 2s 6d, Bienaymé's 6s). France's period of high inflation in 1708 is gone for the same
+  reason: that year's rise falls from 106% to 68%, under the doubling that marks one. His pepper and vinegar rows are unchecked and left out.
+- **Paris against Hoffman et al.'s baskets (R-046; check only):** their Table 4B (2002, p. 345), in silver, 1750s = 1. The index
+  before d'Avenel's rows was within 2% of the urban worker's basket in the 1550s and 1600s, 13% below in the 1500s and 21%
+  above in the 1650s; it is further from the Duke of Saulx-Tavanes's. Many of the prices are the same, so this tests the weights.
+- **English prices before 1330 (R-036):** missing meat, ale and rent don't explain why the index runs below Clark's. Without meat
+  or drink Clark's own early index rises; without rent it falls 5% at most. Without herring and wine ours goes from 11.2%
+  below to level over 1250–1329. Rogers's decennial salt, eggs and cheese (1866, vol. I) agree with the app's items; his cider
+  and faggots don't. Tables in [the investigation's data](investigations/R-036-medieval-english-cpi/data/). No data change.
+- **The denier's recorded prices as checks (R-045):** through silver, gold and Constantinople's wheat a denier buys 5.27 l of
+  wheat in 806 and 4.83 l in 829. The famine maximum of 806 (6 d. a modius of 40–55 l) gives 6.67–9.17 l, and the free price
+  the Council of Paris reported in 829 (12 d.) 3.33–4.58 l (derived). The records lie on both sides, so they stay checks:
+  a point in one year would displace Constantinople's price, and neither is an ordinary market price. Reims's 4 d. a
+  year or 9 days (0.44 d. a day) commutes a service; it isn't a wage.
+- **The denier after 877 (R-045):** not extended. Devroey (p. 204) describes the coins of Charles the Bald's successors by
+  "irrégularité du poids et de l'aloi, dépréciation lente et inégale du denier" and the loss of royal control of minting. A
+  search on 2026-12-24 (web, and the books already held) found no royal weight or fineness for 877–987, only dealers'
+  weights of single coins and general accounts. The Nevers assays (about 975–985, 1.05 g fine) are one local group.

@@ -3228,7 +3228,44 @@ describe('golden: the English penny before 1209 (M5)', () => {
 		expect(run(1, 'X-XEP', 974, 'XAG', 974, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// The neighbouring standards are unchanged.
 		near(grams(939), 1.62 * (5264 / 5760), 1e-4); // Æthelstan, 25 grains at William I’s fineness
-		expect(grams(990)).toBeGreaterThan(grams(975));
+		// Until 2026-12-24 this compared 990, when 990–1019 took Æthelred's heaviest issues throughout.
+		// 990 is now Second Hand, a light issue; Crux and Long Cross (991–1002) are the heavy ones.
+		expect(grams(995)).toBeGreaterThan(grams(975));
+		expect(grams(990)).toBeLessThan(grams(975));
+	});
+
+	it('follows each type’s weight and assays, 976–1152, at D (R-044, 2026-12-24)', () => {
+		// Weights: Lyon 2012 (Winchester's medians), Lyon 2006, Nightingale 2008. Silver: the medians of
+		// Metcalf and Northover's assays (BNJ 56), then the one assayed penny of William I.
+		const william = 5264 / 5760;
+		for (const [from, to, weight, silver] of [
+			[976, 978, 1.47, 0.939],
+			[979, 984, (1.48 + 1.63) / 2, 0.946],
+			[985, 990, 1.4, 0.912],
+			[991, 1002, (1.65 + 1.74) / 2, 0.936],
+			[1003, 1008, 1.44, 0.938],
+			[1009, 1016, 1.34, 0.938],
+			[1017, 1051, 1.17, 0.938],
+			[1052, 1052, 1.67, 0.94],
+			[1053, 1065, 1.33, 0.919],
+			[1088, 1100, 1.38, william],
+			[1101, 1124, (1.29 + 1.36) / 2, william],
+			[1125, 1135, 1.4, william],
+			[1136, 1152, 1.38, william]
+		] as const)
+			for (const y of [from, to]) {
+				near(grams(y), weight * silver, 1e-4);
+				expect(run(1, 'X-XEP', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+			}
+	});
+
+	it('agrees with the Exchequer’s £6 for a mark of gold in 1130 (check only, R-032)', () => {
+		// Pipe Roll 31 Henry I, ed. Hunter 1833, p. 109: 1,440 pence for a mark, taken as 233.3 g.
+		const paid = (1440 * grams(1130)) / 233.3;
+		const app = amount(run(1, 'XAU', 1130, 'XAG', 1130, 'cti'));
+		expect(paid).toBeGreaterThan(7.8);
+		expect(paid).toBeLessThan(8);
+		expect(Math.abs(app / paid - 1)).toBeLessThan(0.15);
 	});
 
 	it('meets the pound sterling’s silver at 1209 within a few percent', () => {
@@ -4193,6 +4230,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(scots(1598), (31 / 3 + 10.5) / 2, 1e-4);
 		expect(run(1, 'X-GBS', 1591, 'GBP', 1591, 'cti')).toMatchObject({ tier: 'C' });
 		near(scots(1470), 4, 1e-4);
+		// The angel (6s 8d sterling, 7s 6d from 1526, 10s from 1550) at 23s Scots in 1475, 28s in 1521,
+		// 30s in 1524, 28s about 1539 and 36s in 1555 (Cochran-Patrick, R-040, 2026-12-24).
+		for (const [year, rate, tier] of [
+			[1475, 3.45, 'D'],
+			[1476, 4, 'D'],
+			[1521, 4.2, 'C'],
+			[1524, 4.5, 'C'],
+			[1539, 28 / 7.5, 'D'],
+			[1555, 3.6, 'C']
+		] as const) {
+			near(scots(year), rate, 1e-4);
+			expect(run(1, 'X-GBS', year, 'GBP', year, 'cti')).toMatchObject({ tier });
+		}
 		expect(run(1, 'X-GBS', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GBS', 1470, 'GBP', 1470, 'cti')).toMatchObject({ tier: 'D' });
 		// Between the points, interpolated (E): 1586 lies between 1582's 7.33 and 1591's 8.8.
@@ -6207,16 +6257,21 @@ describe('golden: the Falklands and Saint Helena from the ILO yearbooks (R-021, 
 
 describe('golden: prices for the livre tournois, from Paris (R-046, 2026-12-11)', () => {
 	it('moves livres through time by Paris’s prices, joined to Clio Infra’s France in 1798', () => {
+		// Three figures moved on 2026-12-24, when d'Avenel's beef and wine came in (they were left out as
+		// francs, but are livres). 115.152 to 116.634: 1750 gained his beef price (index −0.5%), and the
+		// refitted levels raised 1780 by 0.8%. 220.764 to 253.826: 1600 gained the Hôtel-Dieu's wine at
+		// 13 écus a muid (+12.2%), and 1550 a cheap one (−2.4%). 978.403 to 966.659: 1700 has no row of
+		// his, but the refitted levels raised it by 1.2%.
 		// Most goods priced from 1727: C. Before, often grain and wine alone: D.
 		const late = run(100, 'X-XLT', 1750, 'X-XLT', 1780, 'itc');
-		near(amount(late), 115.152, 1e-3);
+		near(amount(late), 116.634, 1e-3);
 		expect(late).toMatchObject({ ok: true, tier: 'C' });
 		const early = run(100, 'X-XLT', 1550, 'X-XLT', 1600, 'itc');
-		near(amount(early), 220.764, 1e-3);
+		near(amount(early), 253.826, 1e-3);
 		expect(early).toMatchObject({ ok: true, tier: 'D' });
 		// Across the assignats' years, filled between 1790 and 1797: D.
 		const across = run(100, 'X-XLT', 1700, 'USD', 2020, 'itc');
-		near(amount(across), 978.403, 1e-3);
+		near(amount(across), 966.659, 1e-3);
 		expect(across).toMatchObject({ ok: true, tier: 'D' });
 		// By its silver, as before.
 		near(amount(run(100, 'X-XLT', 1700, 'USD', 2020, 'metal')), 479.753, 1e-3);
@@ -6225,6 +6280,13 @@ describe('golden: prices for the livre tournois, from Paris (R-046, 2026-12-11)'
 		const seg = s.segments.find(([from, to]) => from <= 1793 && 1793 <= to)!;
 		expect([history.sources[seg[2]]!.id, seg[3]]).toEqual(['allen-unger-paris', 'D']);
 		expect(history.notes?.[seg[4]!]).toMatch(/assignats/);
+	});
+	it('keeps 1708 and 1709 at D, as the beef price changes source between them (R-046, 2026-12-24)', () => {
+		for (const y of [1708, 1709]) {
+			const seg = history.cpi.FR!.segments.find(([from, to]) => from <= y && y <= to)!;
+			expect(seg[3]).toBe('D');
+			expect(history.notes?.[seg[4]!]).toMatch(/beef price comes from one source in 1708/);
+		}
 	});
 });
 

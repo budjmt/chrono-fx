@@ -1267,7 +1267,9 @@ const BASKET: Record<string, [market: string, commodity: string, variety: string
  * Clark's own index (Bank of England Millennium dataset v3.1, sheet A47 column D, used only to check;
  * the ratio by decade, set to 1 over 1330–1499): within 8% of it by decade from 1330; before, 11–17%
  * below in 1250–1329, 2–9% below in 1220–49 and about 25% below in 1209–19 (R-036, 2026-12-09). His has
- * meat, ale and rent; whether they explain the gap is untested.
+ * meat, ale and rent, but taking them out of his doesn't close the gap: without meat or drink his early
+ * index rises, and without rent it falls 5% at most. Cheap herring and imported wine account for
+ * most of it: without them this index is level with his over 1250–1329 (R-036, 2026-12-24).
  */
 const WEIGHTS: Record<string, number> = {
 	grain: 4,
@@ -1415,9 +1417,11 @@ export async function japanPrices(): Promise<Map<Year, number>> {
  * francs from 1797 (Hoffman; Baulant and Meuvret; Hauser; Labrousse et al.; Lachiver; Husson; Chabert;
  * Singer-Kérel). Each source's good is an item, so a source that runs on into francs
  * (Labrousse's wheat, Lachiver's wine, Husson's beef, Chabert's salt and sugar) carries the level
- * across 1791–1796, when prices were in falling assignats and are left out. D'Avenel's rows are
- * left out too: he restated prices in francs of his own day by their silver (his "valeur
- * intrinsèque"), as his method is usually described; the database labels them livres.
+ * across 1791–1796, when prices were in falling assignats and are left out. D'Avenel's beef and wine
+ * are in livres of their time, as the database says: his tables print the old money ("prix en
+ * monnaie de l'époque") beside his francs, and nine beef rows equal the old price exactly (Paris 1680,
+ * 5 sous for 489 g, vol. IV p. 140). The wine rows are his livres times a constant 0.4235, Hoffman's
+ * splice to Lachiver's wholesale series. His few vinegar and pepper rows weren't checked, and stay out.
  */
 const PARIS_BASKET: Record<string, string[]> = {
 	grain: ['Wheat', 'Barley', 'Oats', 'Rye', 'Peas', 'Rice', 'Bread'],
@@ -1441,6 +1445,13 @@ export const PARIS_FROM: Year = 1500;
 export const PARIS_LIVRES_TO: Year = 1790;
 export const PARIS_FRANCS_FROM: Year = 1797;
 const PARIS_TO: Year = 1870;
+/** The goods whose d'Avenel rows were checked against his printed tables (R-046, 2026-12-24). */
+const AVENEL_GOODS = ['Beef', 'Wine'];
+/**
+ * Years kept at D whatever their groups: d'Avenel's Paris beef is 2s 6d a pound in 1708 (from Dupré
+ * de Saint-Maur) and 6s in 1709 (from Bienaymé), so the source changes between them.
+ */
+export const PARIS_BEEF_BREAK: readonly Year[] = [1708, 1709];
 /** A franc was 1 livre 3 deniers: 1.0125 livres. */
 const LIVRES_PER_FRANC = 1.0125;
 /** Years with prices in at least this many groups are C; others (mostly grain and wine) D. */
@@ -1460,8 +1471,8 @@ export async function parisPrices(): Promise<Map<Year, { value: number; groups: 
 	const obs: Observation[] = [];
 	for (const r of rows) {
 		if (r.Market !== 'Paris' || !groupOf.has(r.Commodity!)) continue;
-		// D'Avenel restated prices in silver francs of his own day, not livres of the time.
-		if (/avenel/i.test(r.Source_Raw ?? '')) continue;
+		// D'Avenel's beef and wine are in livres of the time; his other rows are unchecked (R-046).
+		if (/avenel/i.test(r.Source_Raw ?? '') && !AVENEL_GOODS.includes(r.Commodity!)) continue;
 		const year = Number(r.Item_Years);
 		let price = Number(r.Item_Value_Original);
 		if (!Number.isInteger(year) || year < PARIS_FROM || year > PARIS_TO || !(price > 0)) continue;

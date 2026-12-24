@@ -1,0 +1,241 @@
+printed_page,type,coin,ag_pct,silver_pct_AgAuPb
+52,Edgar BMC type Hi (Circular),408 Oxford /Ethelwine 0.04 0.02 0.03 35.21,53.45,54.52
+52,Edgar BMC type Hi (Circular),409 Oxford Leofsige 0.03 0.03 — 31.67,57.36,58.49
+52,Edgar BMC type Hi (Circular),411 Oxford Wynhelm 0.06 tr 0.01 34.83,53.87,54.96
+52,Edgar BMC type Hi (Circular),412 Wallingford Heremod 0.04 0.01 0.02 28.19,62.96,63.67
+52,Edgar BMC type Hi (Circular),413 Wallingford Heremod 0.01 — 0.01 24.88,67.17,68.36
+52,BMC type vi (Reformed),418 Oxford /Ethelwine — — tr 3.47,95.09,96.1
+52,BMC type vi (Reformed),419 Oxford Seleweald 0.05 0.03 0.01 2.99,96.06,96.77
+52,BMC type vi (Reformed),421 Oxford Wulfred — 0.01 0.02 2.55,95.71,96.61
+52,BMC type vi (Reformed),422 Shrewsbury iEthelsige 0.02 0.02 0.03 3.71,95.07,95.82
+52,BMC type vi (Reformed),423 Wallingford Wulfstan 0.02 tr 0.04 3.07,96.09,96.66
+52,Edward Martyr BMC type i (Bust/Small Cross),426 Bedford Bealdic 0.01 tr 0.02 2.82,95.94,96.74
+52,Edward Martyr BMC type i (Bust/Small Cross),427 ?Lincoln Adalaver tr tr tr 6.37,92.15,92.97
+52,Edward Martyr BMC type i (Bust/Small Cross),428 Lincoln Leofwig 0.03 0.02 0.02 4.90,93.75,94.48
+52,Edward Martyr BMC type i (Bust/Small Cross),429 Stamford Wacer 0.01 0.02 0.02 3.29,95.14,96.04
+52,Edward Martyr BMC type i (Bust/Small Cross),430 York Beolan tr tr 0.02 5.15,94.13,94.71
+52,Edward Martyr BMC type i (Bust/Small Cross),431 York Isulf — 0.01 0.02 5.01,93.66,94.55
+52,/Ethelred II BMC type i (First Small Cross),432 Lincoln Grimr 0.02 tr — 4.15,94.75,95.5
+52,BMC type iia (First Hand),433 Canterbury Boga 0.02 tr 0.02 7.22,90.57,91.66
+52,BMC type iia (First Hand),434 Canterbury Boga 0.02 0.02 0.01 3.82,94.83,95.78
+52,BMC type iia (First Hand),435 Canterbury Eadweald tr 0.01 — 5.17,92.44,93.83
+52,BMC type iia (First Hand),436 Cricklade God — — 0.02 4.28,94.46,95.39
+52,BMC type iia (First Hand),Ex 436 Exeter /Elfstan — — 0.02 2.89,95.67,96.63
+52,BMC type iia (First Hand),437 Ipswich Waltferth — — — 3.64,94.98,95.98
+52,BMC type iia (First Hand),438 Ipswich Waltferth — tr 0.02 4.25,94.95,95.64
+52,BMC type iia (First Hand),440 London >Ethelrad 0.02 0.02 0.02 4.87,93.6,94.6
+52,BMC type iia (First Hand),441 London Brunsige 0.01 0.03 — 5.52,93.15,94.07
+52,BMC type iia (First Hand),442 London Godwine — — 0.02 3.52,95.04,95.93
+52,BMC type iia (First Hand),"443 Northampton L,eofsigc 0.02 0.02 0.03 4.21",93.98,94.83
+52,BMC type iia (First Hand),445 Oxford Coding 0.02 tr tr 3.12,95.34,96.19
+52,BMC type iia (First Hand),446 Rochester Siduwine 0.03 tr tr 5.36,93.06,93.82
+52,BMC type iia (First Hand),448 Stamford Grimr — — 0.03 3.16,95.6,96.41
+52,BMC type iia (First Hand),449 Winchester Beorhtnoth 0.02 0.02 0.02 3.84,94.64,95.39
+52,BMC type iia (First Hand),450 Winchester Eadsigc 0.02 tr — 3.00,96.36,96.89
+52,BMC type iia (First Hand),451 York Oba(n) 0.02 — — 6.80,90.12,90.84
+54,BMC type iicl (Second Hand),454 Bath /Ethelric 0.02 0.03 tr 3.36,94.67,96.35
+54,BMC type iicl (Second Hand),456 Gloucester Wihtsige 0.02 0.02 — 6.68,90.95,91.94
+54,BMC type iicl (Second Hand),457 London Eadmund 0.01 tr 0.01 5.74,92.88,93.99
+54,BMC type iicl (Second Hand),458 London Leofwine 0.01 — — 6.58,90.51,91.51
+54,BMC type iicl (Second Hand),459 London Asfr0thr — 0.02 0.04 9.11,89.0,89.98
+54,BMC type iicl (Second Hand),460 London Sweting 0.03 tr 0.05 7.60,90.23,91.41
+54,BMC type iicl (Second Hand),461 London Wulfric 0.05 0.02 0.08 6.14,91.49,92.43
+54,BMC type iicl (Second Hand),462 Oxford Goding tr tr 0.05 3.93,94.16,94.99
+54,BMC type iicl (Second Hand),463 Oxford Goding — tr — 3.78,94.97,96.04
+54,BMC type iicl (Second Hand),464 Watchet Sigeric 0.02 0.03 0.03 6.48,90.77,91.73
+54,BMC type iva (Long Cross),518 Dover God wine 0.02 0.01 0.03 3.85,94.42,95.73
+54,BMC type iva (Long Cross),519 Dover Leofhyse 0.02 0.02 tr 4.92,93.84,94.74
+54,BMC type iva (Long Cross),520 Exeter Carla 0.01 0.01 0.02 8.05,89.25,90.55
+54,BMC type iva (Long Cross),521 Exeter Dunstan 0.01 0.01 0.03 1.44,97.4,98.19
+54,BMC type iva (Long Cross),522 Exeter Dunstan 0.01 — tr 8.84,88.34,89.47
+54,BMC type iva (Long Cross),523 Exeter Mangod 0.02 0.01 0.03 8.77,89.01,89.99
+54,BMC type iva (Long Cross),524 Exeter Manna 0.01 — 0.02 8.24,88.86,90.04
+54,BMC type iva (Long Cross),525 Exeter Wulfstan 0.01 tr 0.01 7.99,89.37,90.91
+54,BMC type iva (Long Cross),534 London /Elfwine tr tr — 3.25,95.55,96.44
+54,BMC type iva (Long Cross),535 London /Elfwine 0.07 — — 4.27,92.25,94.44
+54,BMC type iva (Long Cross),536 London /Ethelweard 0.03 — 0.02 9.92,88.39,89.29
+54,BMC type iva (Long Cross),537 London Eadwine tr 0.01 0.08 4.90,92.23,93.78
+54,BMC type iva (Long Cross),538 London Eadweald 0.02 tr 0.05 3.86,94.84,95.68
+54,BMC type iva (Long Cross),539 London Eadsige — 0.02 0.03 6.54,90.93,92.35
+54,BMC type iva (Long Cross),540 London Godwine 0.03 0.02 0.05 7.82,88.1,89.61
+54,BMC type iva (Long Cross),541 London Godwine tr 0.02 0.03 8.73,89.51,90.63
+54,BMC type iva (Long Cross),542 London Heahwulf 0.05 — 0.01 4.88,93.1,94.15
+54,BMC type iva (Long Cross),543 London Leofnoth 0.02 tr 0.05 5.81,90.32,92.15
+54,BMC type iva (Long Cross),544 London Leofned 0.03 0.02 0.02 6.32,91.31,92.63
+54,BMC type iva (Long Cross),545 London Leot'ric — 0.02 0.02 6.55,92.24,93.02
+54,BMC type iva (Long Cross),546 London Leofstan 0.05 — 0.05 4.59,93.71,94.67
+54,BMC type iva (Long Cross),547 London Leofwine 0.03 0.01 — 6.28,91.24,92.5
+54,BMC type iva (Long Cross),548 London Leofwine 0.02 0.03 • — 4.55,93.11,94.63
+54,BMC type iva (Long Cross),549 London Sweting — 0.03 0.02 3.90,93.52,94.76
+54,BMC type iva (Long Cross),550 London Wulfwine 0.01 0.03 0.02 4.09,94.09,95.56
+54,BMC type iva (Long Cross),551 Lydford Goda 0.01 — — 5.17,92.93,94.12
+54,BMC type iva (Long Cross),552 Lydford God a 0.02 — 0.03 5.91,92.96,94.02
+54,BMC type iva (Long Cross),DMM Lydford Goda 0.02 0.07 0.02 5.31,93.77,94.52
+54,BMC type iva (Long Cross),553 Oxford /Elftruer 0.03 0.02 — 4.80,93.58,94.63
+54,BMC type iva (Long Cross),554 Oxford /Elfwine tr 0.01 — 4.93,93.14,94.64
+54,BMC type iva (Long Cross),555 Oxford /Elfwine 0.01 tr • — 5.31,90.53,94.34
+54,BMC type iva (Long Cross),556 Oxford /Elfwine 0.01 0.02 0.01 4.42,93.61,94.62
+54,BMC type iva (Long Cross),557 Oxford /Elfwine — 0.02 0.01 4.96,93.8,94.77
+54,BMC type iva (Long Cross),558 Oxford /Ethelmter — • 0.01 tr 4.12,94.01,95.34
+54,BMC type iva (Long Cross),559 Oxford jEthelmaer 0.01 tr 0.02 4.47,94.32,95.25
+54,BMC type iva (Long Cross),560 Oxford /Ethelmier 0.01 tr tr 4.17,94.27,95.49
+54,BMC type iva (Long Cross),561 Oxford /Ethelmasr — tr 0.01 4.68,93.89,94.87
+54,BMC type iva (Long Cross),562 Oxford /Ethelmasr tr — 0.02 6.08,92.42,93.47
+54,BMC type iva (Long Cross),563 Oxford ^Ethelwine 0.02 — 0.01 6.28,91.35,92.53
+54,BMC type iva (Long Cross),564 Oxford /Ethelwine 0.03 0.02 tr 6.14,92.1,93.13
+54,BMC type iva (Long Cross),565 Oxford Goding 0.02 0.03 0.02 4.96,93.34,94.36
+54,BMC type iva (Long Cross),567 Oxford Goding tr — 0.01 4.83,95.53,96.52
+54,BMC type iva (Long Cross),568 Oxford Goding 0.03 0.01 — 5.21,92.7,93.73
+54,BMC type iva (Long Cross),569 Oxford Goding 0.04 0.01 — 4.58,92.55,93.92
+54,BMC type iva (Long Cross),570 Oxford Goding — tr — 4.04,94.37,95.41
+56,BMC type iva (Long Cross),571 Oxford Wulfwine 0.02 0.04 3.87,94.21,95.26
+56,BMC type iva (Long Cross),572 Oxford Wulfwine — 0.04 0.03 3.24,95.74,96.63
+56,BMC type iva (Long Cross),573 Oxford Wulfwine tr — tr 3.19,95.57,96.46
+56,BMC type iva (Long Cross),577 Totnes Wulfmasr 0.03 tr 0.01 7.83,89.4,90.68
+56,BMC type iva (Long Cross),578 Wallingford /Elfmaer 0.03 0.01 0.01 4.33,94.05,94.94
+56,BMC type iva (Long Cross),579 Wallingford /Elfric — — — 4.33,94.27,95.15
+56,BMC type iva (Long Cross),580 Wallingford /Elfwi 0.03 0.02 0.03 3.54,95.15,96.16
+56,BMC type iva (Long Cross),581 Wallingford /Elfwold 0.02 0.04 — 2.16,96.52,97.39
+56,BMC type iva (Long Cross),582 Wallingford Eadric — — 0.02 3.44,95.4,96.3
+56,BMC type iva (Long Cross),583 Wallingford Mann 0.03 — 0.01 4.20,95.45,96.37
+56,BMC type iva (Long Cross),584 Wallingford Oda — 0.02 0.02 4.37,94.16,94.9
+56,BMC type iva (Long Cross),585 Wallingford Wulfwine — tr — 2.66,96.25,97.05
+56,BMC type iva (Long Cross),586 Wilton Saewine 0.02 — 0.02 4.03,95.12,95.92
+56,BMC type iva (Long Cross),587 Winchester Beorhtsige — 0.02 0.02 4.53,94.24,95.25
+56,BMC type iva (Long Cross),588 York Ketill — 0.03 0.04 10.75,86.05,87.09
+56,BMC type iva (Long Cross),589 York Sumarlithr 0.04 — tr 3.98,94.24,95.75
+56,BMC type viii (Helmet),Ex 572 Exeter Carla 0.10 0.01 0.01 4.13,94.59,95.37
+56,BMC type viii (Helmet),595 London Leofric — — 0.03 4.57,93.97,95.14
+56,BMC type viii (Helmet),596 London Leofweald 0.01 0.02 — 5.65,91.87,92.9
+56,BMC type viii (Helmet),597 London Sweting — — 0.01 5.34,92.95,94.35
+56,BMC type viii (Helmet),598 London Wulfstan — — 0.03 6.62,91.81,92.55
+56,BMC type viii (Helmet),599 Oxford /Elfwine 0.02 0.03 — 3.53,95.07,96.02
+56,BMC type viii (Helmet),600 Oxford /Ethelric — tr 0.03 4.76,93.66,94.77
+56,BMC type viii (Helmet),601 Oxford /Ethelric — — 0.02 1.85,96.88,97.44
+56,BMC type viii (Helmet),602 Oxford Beorthtwine 0.02 0.03 — 4.86,93.0,94.23
+56,BMC type viii (Helmet),602bis Oxford Leofman — — 0.02 4.43,94.2,95.18
+56,BMC type viii (Helmet),603 Oxford Leofwine 0.01 0.03 0.01 9.11,85.84,87.21
+56,BMC type viii (Helmet),604 Shaftesbury /Ethelric — 0.01 — 3.98,95.56,95.87
+56,BMC type viii (Helmet),605 Stamford Goddceg 0.03 — 0.01 3.66,94.75,95.63
+56,BMC type viii (Helmet),606 Stamford Svartgeirr — 0.01 0.02 6.75,91.47,92.53
+56,BMC type viii (Helmet),607 Thetford Manna — 0.02 — 4.79,93.67,94.72
+56,BMC type viii (Helmet),608 Thetford Osbern — — 0.01 3.82,94.99,95.73
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW24 Chester /Ethelric A/1 0.04 — 0.03 4.17,93.95,95.19
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW25 Chester /Ethelric A/2 0.02 0.03 0.03 4.64,93.79,94.85
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW26 Chester /Ethelric A/3 0.03 0.02 0.02 3.34,93.48,94.84
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW27 Chester /Ethelric A/3 — 0.04 tr 3.51,93.85,94.91
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW28 Chester /Ethelric AA/4 — 0.02 0.03 3.48,95.42,96.23
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW29 Chester /Ethelric B/5 — 0.01 0.01 4.22,93.24,94.44
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW30 Chester /Ethelric B/5 0.01 0.01 0.02 3.78,93.12,94.84
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW31 Chester /Ethelric C/6 0.01 0.03 0.01 3.37,95.44,96.18
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW32 Chester /Ethelric D/7 tr 0.02 — 4.27,93.55,94.92
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW33 Chester /Ethelric D/8 — 0.02 0.04 6.77,89.16,90.51
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW34 Chester /Ethelric D/9 — 0.02 0.01 1.19,96.61,97.87
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW64 Chester /Ethelwine A/2 0.02 0.02 0.02 4.19,94.33,95.5
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW65 Chester /Ethelwine A/2 0.03 — 0.02 3.80,94.31,95.35
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW66 Chester /Ethelwine A/2 0.02 0.01 0.01 4.24,93.42,94.5
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW67 Chester /Ethelwine A/2 0.01 0.03 — 6.03,90.58,91.74
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW68 Chester /Ethelwine B/3 tr — 0.06 4.98,92.42,93.31
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW69 Chester Godwine A/1 — 0.05 0.01 4.46,93.57,94.11
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW70 Chester Godwine A/1 tr — — 3.81,94.27,95.43
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW71 Chester Godwine A/1 0.03 0.02 — 3.45,94.58,95.81
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW72 Chester Godwine A/1 — — 0.01 5.63,90.84,92.03
+56,Cnut BMC type viii and varieties (Quatrefoil),NMW73 Chester Godwine A/1 0.02 0.02 0.02 4.71,93.04,94.01
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW74 Chester Godwine A/1 tr 0.01 0.02 4.17,94.35,95.31
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW75 Chester Godwine A/1 — 0.02 tr 3.47,94.35,95.57
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW76 Chester Godwine A/1 0.03 0.01 0.01 3.93,93.7,94.95
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW77 Chester Godwine AA/1 0.01 — — 3.76,93.5,94.32
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW78 Chester Godwine B/l 0.01 — — 4.44,93.8,94.89
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW79 Chester Godwine C/l 0.01 0.01 — 3.61,94.36,95.55
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW80 Chester Godwine C/l tr 0.02 0.02 4.43,92.92,94.1
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW81 Chester Godwine C/l — tr 0.08 3.91,94.77,95.73
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW82 Chester Godwine C/l — — — 3.99,94.21,95.35
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW83 Chester Godwine CC/1 0.01 tr — 4.71,92.8,93.74
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW84 Chester Godwine C/l 0.01 — — 3.13,95.21,96.2
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW85 Chester Godwine C/l tr 0.01 0.03 3.51,93.92,95.46
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW86 Chester Godwine C/l 0.01 — 0.01 3.40,94.01,95.11
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW87 Chester Godwine C/l 0.02 — — 3.62,94.13,95.23
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW88 Chester Godwine CC/1 0.03 0.01 — 4.02,94.25,95.31
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW89 Chester Godwine C/l — — 0.01 3.62,94.69,95.8
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW90 Chester Godwine C/l 0.01 0.04 — 3.81,94.7,95.89
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW91 Chester Godwine C/l 0.01 — 0.05* 4.69,92.55,93.77
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW92 Chester Gunnleifr A/1 0.01 — — 3.47,94.07,95.23
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW149 Chester Sveinn A/1 0.05 tr 0.02 4.50,93.45,94.55
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW150 Chester Sveinn A/11 — 0.01 — 3.89,93.9,94.84
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW151 Chester Sveinn A/1 - 0.01 — 4.11,94.04,94.92
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW152 Chester Sveinn A/1 0.05 0.01 0.04 3.85,93.46,94.62
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW153 Chester Sveinn A/1 — 0.03 — 2.84,94.91,95.85
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW154 Chester Sveinn A/1 0.02 0.04 — 3.62,94.3,95.49
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW155 Chester Sveinn A/1 — 0.01 0.04 5.63,91.6,92.56
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW156 Chester Sveinn AA/11 — 0.02 — 4.06,93.84,94.79
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW157 Chester Sveinn A/1 — tr 0.02 4.17,93.62,94.8
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW158 Chester Sveinn A/11 0.01 0.01 0.01 4.25,93.8,94.81
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW159 Chester Sveinn AA/11 0.02 — 0.02 4.70,93.28,94.31
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW160 Chester Sveinn AA/11 0.02 — 0.01 4.96,92.22,93.37
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW161 Chester Sveinn A/1 — 0.04 — 4.56,94.24,94.91
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW162 Chester Sveinn A/1 0.01 — — 5.15,92.89,94.03
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW163 Chester Sveinn A/1 0.02 tr 0.01 4.43,93.66,94.35
+58,Cnut BMC type viii and varieties (Quatrefoil),Ex 604 Exeter God — 0.01 0.01 0.01 14.63,80.89,82.58
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW180 Lincoln Matathan 0.01 0.01 0.03 9.37,87.11,88.19
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW181 Lincoln Ulfbjorn tr — tr 5.66,91.58,92.56
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW191 Stamford Cawelin tr tr 0.02 4.26,93.06,94.04
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW194 Winchester /Elfstan tr — — 3.31,95.0,95.89
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW195 Winchester Beorhtnoth tr 0.01 tr 3.65,94.81,95.8
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW196 Winchester Brunstan 0.04 0.02 — 4.44,94.07,95.17
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW197 Winchester Leofweald tr tr 0.02 5.09,92.17,93.77
+58,Cnut BMC type viii and varieties (Quatrefoil),NMW198 Winchester Sigeboda 0.02 0.02 0.03 3.30,94.08,95.11
+58,BMC type xiv (Pointed Helmet),NMW201 Chester Leofing 0.01 — 0.03 4.18,93.98,95.05
+58,BMC type xiv (Pointed Helmet),Ex 625 Exeter Wulfstan tr 0.01 0.01 7.84,88.77,90.43
+58,BMC type xiv (Pointed Helmet),NMW202 Shrewsbury Eadsige 0.01 0.01 tr 4.30,93.78,95.1
+58,BMC type xvi (Short Cross),Ex 634 Exeter Eadwine 0.03 0.01 tr 5.28,92.62,94.18
+58,Harold / BMC type v and varieties (Fleur de Lis),Ex 658 Exeter Eadmaer 0.01 tr — 1.67,97.61,98.31
+58,Edward the Confessor BMC type i (Radiate!Small Cross),Ex 670 Exeter /Elfwine 0.02 0.01 tr 3.78,95.31,96.08
+60,BMC type Hi (Trefoil!Quadrilateral),Ex Exeter /Elfwine — 0.01,96.02,96.74
+60,BMC type v (Expanding Cross). Light,825 Canterbury Gyldwine — tr,80.01,82.08
+60,BMC type v (Expanding Cross). Light,826 Canterbury Leofwine 0.02 —,92.95,95.08
+60,BMC type v (Expanding Cross). Light,Ex ( Exeter Eadsige tr —,96.36,97.3
+60,BMC type v (Expanding Cross). Light,828 Hereford Eadwig 0.01 0.02,95.03,96.19
+60,BMC type v (Expanding Cross). Light,842 Oxford /Ethelwig 0.01 —,94.54,96.19
+60,BMC type v (Expanding Cross). Light,856 Warwick Leofing 0.01* —,93.81,95.4
+60,BMC type v (Expanding Cross). Light,858 York Skuli tr tr,92.96,95.13
+60,BMC type v (Expanding Cross). Light,861 York Vetrfugl — tr,86.47,88.82
+60,BMC type v (Expanding Cross). Heavy,832 Lincoln Beorhtric 0.02 —,96.33,97.66
+60,BMC type v (Expanding Cross). Heavy,833 Lincoln Godric tr tr,90.39,93.85
+60,BMC type v (Expanding Cross). Heavy,834 London Ealdroed 0.03 0.01,91.05,93.1
+60,BMC type v (Expanding Cross). Heavy,835 London /Elfwine 0.01 0.01,93.72,95.67
+60,BMC type v (Expanding Cross). Heavy,836 London /Elfwine 0.01 tr,94.52,96.12
+60,BMC type v (Expanding Cross). Heavy,837 London Eadraed — 0.01,94.57,96.04
+60,BMC type v (Expanding Cross). Heavy,838 London Godwine — 0.01,93.83,95.3
+60,BMC type v (Expanding Cross). Heavy,839 London Leofwine tr —,94.61,96.16
+60,BMC type v (Expanding Cross). Heavy,845 Oxford /Elfwi — 0.01,94.86,96.21
+60,BMC type v (Expanding Cross). Heavy,846 Oxford /Ethelwig — tr,93.61,95.59
+60,BMC type v (Expanding Cross). Heavy,848 Oxford /Ethelwig 0.09* —,94.11,95.66
+60,BMC type v (Expanding Cross). Heavy,850 Oxford Beorhtwold — —,93.6,95.39
+60,BMC type v (Expanding Cross). Heavy,852 Oxford Swetman 0.01 —,94.4,95.72
+60,BMC type v (Expanding Cross). Heavy,853 Oxford Swetman — 0.02,94.45,95.78
+60,BMC type v (Expanding Cross). Heavy,859 York Styrkollr tr tr,91.02,93.08
+60,BMC type v (Expanding Cross). Heavy,860 York Styrkollr 0.01 0.02',92.89,94.78
+60,BMC type vii (Pointed Helmet),868 Lincoln Auti tr tr,92.53,94.93
+60,BMC type vii (Pointed Helmet),869 Lincoln Godric — —,90.37,92.48
+60,BMC type vii (Pointed Helmet),870 Lincoln Manna tr —,91.0,93.87
+60,BMC type vii (Pointed Helmet),871 Lincoln Authgrimr tr tr,90.23,92.03
+60,BMC type vii (Pointed Helmet),878 Oxford /Ethelwig tr tr,91.95,93.75
+60,BMC type vii (Pointed Helmet),879 Oxford /Ethelwig 0.01 —,93.39,94.05
+60,BMC type vii (Pointed Helmet),880 Oxford /Ethelwig tr 0.01,92.72,94.15
+60,BMC type vii (Pointed Helmet),881 Oxford /Ethelwine 0.02 0.01,91.94,93.56
+60,BMC type vii (Pointed Helmet),882 Oxford Eadwine tr —,93.76,95.07
+60,BMC type vii (Pointed Helmet),883 Oxford Svetman 0.02 0.01,96.12,97.16
+60,BMC type vii (Pointed Helmet),891 Wallingford Brand 0.01 —,95.25,96.73
+60,BMC type vii (Pointed Helmet),892 Wallingford Beorhtric 0.01 0.03,95.75,97.03
+60,BMC type vii (Pointed Helmet),893 Wallingford Beorhtwine tr tr,95.31,96.89
+60,BMC type vii (Pointed Helmet),894 Wallingford Brunwine — 0.01,95.75,97.23
+60,BMC type vii (Pointed Helmet),900 York Arrgrimr tr —,91.59,93.48
+60,BMC type vii (Pointed Helmet),901 York Iol 0.02 tr,90.13,92.84
+60,BMC type vii (Pointed Helmet),902 York Leofnoth 0.03 tr,88.89,90.9
+60,BMC type vii (Pointed Helmet),903 York Styrkollr 0.02 0.02,87.98,90.47
+60,BMC type vii (Pointed Helmet),904 York Ulfketillr tr —,87.17,89.06
+60,BMC type vii (Pointed Helmet),905 York Ulfketillr tr —,90.65,92.48
+60,BMC type vii (Pointed Helmet),906 York Ulfketillr tr 0.01,88.99,90.74
+60,BMC type ix (Sovereign),Ex Exeter Leofing 0.03 0.03,93.82,95.08
+62,BMC type xi (Hammer Cross),Ex 712 Exeter /Elfwi — — — 2.40,96.05,97.25
+62,Harold II BMC type i (Pax),Ex 742 Exeter Beorhtric 0.01 4.71,92.91,94.76

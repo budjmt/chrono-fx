@@ -4480,6 +4480,22 @@ const ANGEL = wiki('Angel (coin)', [
 	'In 1550 during the reign of Edward VI it increased to ten shillings',
 	'In 1612 during the reign of James I it increased to eleven shillings'
 ]);
+const ANGEL_TUDOR = wiki('Angel (coin)', [
+	'The angel varied in value from 6 shillings 8 pence to 11 shillings',
+	'In 1526 during the reign of Henry VIII, it increased to seven shillings and six pence'
+]);
+const COCHRAN_1475 = book('cochran-patrick-1876-1', 38, [
+	'It Is statut and ordanit that the gold sal haue cours in tyme tocum in this wise',
+	'the angel to xxiij'
+]);
+const COCHRAN_1521 = book('cochran-patrick-1876-1', 67, 'At 28');
+const COCHRAN_1524 = book('cochran-patrick-1876-1', 54, 'the Angell noble for xxx');
+const COCHRAN_1539 = book('cochran-patrick-1876-1', 95, 'The angell nobill');
+const COCHRAN_1555 = book('cochran-patrick-1876-1', 98, [
+	'At the quhilk tyme the cowrse of money was as eftir followis',
+	'The angell nobill',
+	'The vnce of vtter fyne siluer xxxij'
+]);
 const COCHRAN_1561 = book('cochran-patrick-1876-1', 101, [
 	'vij of Junij 1561',
 	'The angell nobill'
@@ -4536,6 +4552,15 @@ const COCHRAN_1355 = book('cochran-patrick-1876-1-intro', 77, [
 	'In 1355 it is recorded',
 	'that money had lately been minted, which was baser in alloy than the old sterlings of Scotland'
 ]);
+/** James III's 4 to 1, for the years of his reign without a dated rate of their own. */
+const jamesFour = (years: [Year, Year]) =>
+	scots(
+		years,
+		4,
+		'D',
+		'4 pounds Scots to the pound sterling (5 shillings sterling each) at some time in James III’s reign, 1460–1488; when in it, the source doesn’t say.',
+		[SCOTS_POUND, JAMES_III]
+	);
 const SCOTS_POUNDS: AncientAnchor[] = [
 	scots(
 		[1136, 1354],
@@ -4585,12 +4610,49 @@ const SCOTS_POUNDS: AncientAnchor[] = [
 		[COCHRAN_1456],
 		'cochran-patrick-1876'
 	),
+	jamesFour([1460, 1474]),
+	// R-040 (2026-12-24): the English angel in Scots money, 1475–1555, at its sterling value (6s 8d to
+	// 1526, then 7s 6d, 10s from 1550). All derived; read from the page images.
 	scots(
-		[1460, 1488],
-		4,
+		[1475, 1475],
+		23 / (20 / 3),
 		'D',
-		'4 pounds Scots to the pound sterling (5 shillings sterling each) at some time in James III’s reign, 1460–1488; when in it, the source doesn’t say.',
-		[SCOTS_POUND, JAMES_III]
+		'The English angel (6s 8d sterling) cried at 23 shillings Scots by the Act of 20 November 1475: 3.45 pounds Scots to the pound sterling (derived). A gold coin’s rating; the source for James III’s reign gives 4.',
+		[COCHRAN_1475, ANGEL_TUDOR],
+		'cochran-patrick-1876'
+	),
+	jamesFour([1476, 1488]),
+	scots(
+		[1521, 1521],
+		28 / (20 / 3),
+		'C',
+		'The English angel (6s 8d sterling) taken at 28 shillings Scots in a deed of 12 December 1521: 4.2 pounds Scots to the pound sterling (derived).',
+		[COCHRAN_1521, ANGEL_TUDOR],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1524, 1524],
+		30 / (20 / 3),
+		'C',
+		'The English angel (6s 8d sterling) cried at 30 shillings Scots by the Act of 20 August 1524: 4.5 pounds Scots to the pound sterling (derived).',
+		[COCHRAN_1524, ANGEL_TUDOR],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1539, 1539],
+		28 / 7.5,
+		'D',
+		'The English angel (7s 6d sterling) at 28 shillings Scots in a mint chronicle, about 1539: 3.73 pounds Scots to the pound sterling (derived). The chronicle gives no year; it is dated here by the coins it describes.',
+		[COCHRAN_1539, ANGEL_TUDOR],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1555, 1555],
+		3.6,
+		'C',
+		'The English angel (10 shillings sterling) at 36 shillings Scots in a mint chronicle for 1555: 3.6 pounds Scots to the pound sterling (derived). The same page’s price for fine silver, 32 shillings Scots an ounce, implies a rate nearer 6; it is not used, as the chronicle gives only 24 shillings for 1561, so the 32 may be an error.',
+		[COCHRAN_1555, ANGEL],
+		'cochran-patrick-1876'
 	),
 	// R-040 (the user's choice, 2026-12-14): the English angel, 10s sterling from 1550 to 1612
 	// (ANGEL), as Scottish proclamations cried it, and a mint chronicle's pound sterling (Cochran-
@@ -5246,8 +5308,8 @@ const DENIER_STANDARDS: Standard[] = [
 
 /**
  * The English penny by its silver, c. 765–1208: each period's weight from hoard studies, times
- * its fineness where measured (Burgred's and Alfred's debasement; one assayed penny of William I;
- * sterling from 1158). Elsewhere the fineness is unmeasured: William I's 91.4%, between the
+ * its fineness where measured (Burgred's and Alfred's debasement; Metcalf and Northover's assays,
+ * 973–1065; one assayed penny of William I; sterling from 1158). Elsewhere the fineness is unmeasured: William I's 91.4%, between the
  * pre-debasement norm of 60% and fine silver, rated D.
  */
 const GRAIN = 0.0648;
@@ -5305,6 +5367,89 @@ function penny(
 		source
 	};
 }
+
+/**
+ * Metcalf and Northover's assays of a type (BNJ 56, table pp. 52–63): the median of the coins'
+ * elemental silver, with the lowest and highest coin, in percent (derived, R-044). They found no
+ * drift within a type, but differences between mints (p. 41).
+ */
+interface Assayed {
+	silver: number;
+	low: number;
+	high: number;
+	coins: number;
+	cite: Citation;
+}
+const assays = (
+	silver: number,
+	low: number,
+	high: number,
+	coins: number,
+	page: number,
+	quote: string
+): Assayed => ({
+	silver,
+	low,
+	high,
+	coins,
+	cite: book('metcalf-northover-1986', page, quote)
+});
+const NO_DRIFT = book(
+	'metcalf-northover-1986',
+	41,
+	'variations in the alloy can consistently be explained in terms of differences between mint-towns'
+);
+const SMALL_CROSS_ASSAYS = assays(93.9, 92.2, 95.9, 6, 52, 'BMC type i (Bust/Small Cross)');
+const FIRST_HAND_ASSAYS = assays(94.6, 90.1, 96.4, 17, 52, 'BMC type iia (First Hand)');
+const SECOND_HAND_ASSAYS = assays(91.2, 89.0, 95.0, 10, 54, 'Second Hand');
+const LONG_CROSS_ASSAYS = assays(93.6, 86.1, 97.4, 61, 54, 'BMC type iva (Long Cross)');
+const HELMET_ASSAYS = assays(93.8, 85.8, 96.9, 16, 56, 'BMC type viii (Helmet)');
+const QUATREFOIL_ASSAYS = assays(93.8, 80.9, 96.6, 64, 56, 'and varieties (Quatrefoil)');
+const HEAVY_CROSS_ASSAYS = assays(94.0, 90.4, 96.3, 16, 60, 'BMC type v (Expanding Cross). Heavy');
+const POINTED_HELMET_ASSAYS = assays(91.9, 87.2, 96.1, 21, 60, 'BMC type vii (Pointed Helmet)');
+const WINCHESTER =
+	'The weight is Winchester’s and the assays are of other coins, mostly from other mints; Winchester struck heavier than most in some issues, so this may be high';
+/** A type's weight, from one source, joined to the assays of other coins of it: always D. */
+function joined(
+	years: [Year, Year],
+	weight: Span,
+	assay: Assayed,
+	who: string,
+	cites: Citation[],
+	source: string,
+	caveat: string,
+	borrowed?: string
+): Standard {
+	const grams = (mid(weight) * assay.silver) / 100;
+	const w = typeof weight === 'number' ? `${weight} g` : `${weight[0]}–${weight[1]} g`;
+	return {
+		years,
+		grams,
+		low: (lo(weight) * assay.low) / 100,
+		high: (hi(weight) * assay.high) / 100,
+		tier: 'D',
+		how: `${who}: a penny of ${w}, ${assay.silver}% silver (the median of ${assay.coins} assayed coins${borrowed ? `, ${borrowed}` : ''}, ${assay.low}–${assay.high}%): ${grams.toFixed(2)} g of silver. ${caveat}.`,
+		cites: [...cites, assay.cite, NO_DRIFT],
+		source
+	};
+}
+/** After 1087, Winchester's median weights (Lyon 2012) at the one assayed penny of William I. */
+function winchesterNorman(
+	years: [Year, Year],
+	weight: Span,
+	who: string,
+	cites: Citation[]
+): Standard {
+	const s = penny(years, weight, WILLIAM_FINE, 'D', who, [...cites, WILLIAM_ASSAY], 'lyon-2012');
+	return {
+		...s,
+		// The range of fineness is the unmeasured one: from the old norm to fine silver.
+		low: lo(weight) * NORM_LOW,
+		high: hi(weight),
+		how: `${s.how} The weight is Winchester’s, which struck heavier than most mints in some issues; the fineness is that of one assayed penny of William I, carried on.`
+	};
+}
+const lyon2012 = (page: number, quote: string | string[]) => book('lyon-2012', page, quote);
 
 const PENNY_STANDARDS: Standard[] = [
 	penny(
@@ -5410,29 +5555,103 @@ const PENNY_STANDARDS: Standard[] = [
 		],
 		'metcalf-northover-1986'
 	),
-	penny(
-		[990, 1019],
-		[1.65, 1.74],
-		undefined,
-		'D',
-		'Æthelred II’s heaviest issues',
-		[book('lyon-2006', 236, '1.65-1.69 g (Crux) and 1.70-1.74 g')],
-		'lyon-2006'
+	// R-044 (2026-12-24): each type's weight joined to its assays. The 990–1019 entry this replaces
+	// took the heaviest issues throughout, though Second Hand, Helmet and Last Small Cross were lighter.
+	joined(
+		[976, 978],
+		1.47,
+		SMALL_CROSS_ASSAYS,
+		'Edward the Martyr’s Small Cross (c. 976–978)',
+		[
+			lyon2012(17, [
+				'for those in the name of Edward the Martyr and Æthelred',
+				'the corresponding statistics are 1.47g and 1.51–1.40g'
+			])
+		],
+		'lyon-2012',
+		WINCHESTER
 	),
-	penny(
-		[1020, 1051],
+	joined(
+		[979, 984],
+		[1.48, 1.63],
+		FIRST_HAND_ASSAYS,
+		'Æthelred II’s First Hand (c. 979–985)',
+		[
+			lyon2012(17, [
+				'Variety (a) has a median of 1.63g',
+				'for variety (b) the ﬁgures are 1.48g and 1.54–1.43g'
+			])
+		],
+		'lyon-2012',
+		WINCHESTER
+	),
+	joined(
+		[985, 990],
+		1.4,
+		SECOND_HAND_ASSAYS,
+		'Æthelred II’s Second Hand (c. 985–991)',
+		[lyon2012(18, 'the median is only 1.40g')],
+		'lyon-2012',
+		WINCHESTER
+	),
+	joined(
+		[991, 1002],
+		[1.65, 1.74],
+		LONG_CROSS_ASSAYS,
+		'Æthelred II’s Crux and Long Cross (c. 991–1003)',
+		[
+			book('lyon-2006', 236, '1.65-1.69 g (Crux) and 1.70-1.74 g'),
+			lyon2012(18, [
+				'The median of surviving Crux coins is 1.66g',
+				'other major mints reduced the standard'
+			])
+		],
+		'lyon-2006',
+		'The weights are the types’ standards, which Winchester kept to and most other mints fell below, and the assays are from several mints, so this may be high',
+		'all Long Cross, as Crux was not assayed'
+	),
+	joined(
+		[1003, 1008],
+		1.44,
+		HELMET_ASSAYS,
+		'Æthelred II’s Helmet (c. 1003–1009)',
+		[
+			lyon2012(39, 'Median 1.54 1.56 1.42 1.55 1.47 1.63 1.48 1.40 1.67 1.66 1.72 1.44 1.34'),
+			lyon2012(
+				18,
+				'Winchester’s persistence with heavy weight standards was broken in the next issue'
+			)
+		],
+		'lyon-2012',
+		WINCHESTER
+	),
+	joined(
+		[1009, 1016],
+		1.34,
+		HELMET_ASSAYS,
+		'Æthelred II’s Last Small Cross (c. 1009–1017)',
+		[
+			lyon2012(39, 'Median 1.54 1.56 1.42 1.55 1.47 1.63 1.48 1.40 1.67 1.66 1.72 1.44 1.34'),
+			lyon2012(19, 'the dramatic decline in the weight standard')
+		],
+		'lyon-2012',
+		WINCHESTER,
+		'of the Helmet type before it, as this one was not assayed'
+	),
+	joined(
+		[1017, 1051],
 		[1.15, 1.19],
-		undefined,
-		'D',
+		QUATREFOIL_ASSAYS,
 		'Cnut to Edward the Confessor (at most)',
 		[book('lyon-2006', 236, 'never minted to a standard greater than 1.15-1.19 g')],
-		'lyon-2006'
+		'lyon-2006',
+		'The weight is the highest standard, not Winchester’s own, and most of the assayed coins are Chester’s',
+		'of Cnut’s Quatrefoil'
 	),
-	penny(
+	joined(
 		[1052, 1052],
 		[1.65, 1.69],
-		undefined,
-		'D',
+		HEAVY_CROSS_ASSAYS,
 		'Edward the Confessor’s heavy Expanding Cross',
 		[
 			book(
@@ -5441,16 +5660,18 @@ const PENNY_STANDARDS: Standard[] = [
 				'heavy Expanding Cross issue of c.1052, with a peak in the range 1.65-1.69 g for all mints combined'
 			)
 		],
-		'lyon-2006'
+		'lyon-2006',
+		'The weight is of all mints together (Winchester’s median is 1.64 g), and the assays are of other coins'
 	),
-	penny(
+	joined(
 		[1053, 1065],
 		1.33,
-		undefined,
-		'D',
+		POINTED_HELMET_ASSAYS,
 		'Edward the Confessor after 1053',
 		[book('nightingale-2008', 179, 'a modal weight of c.1.33 g')],
-		'nightingale-2008'
+		'nightingale-2008',
+		'The weight is a general one (Winchester’s medians run from 1.06 to 1.30 g), and the assays are of other coins',
+		'of the Pointed Helmet type, c. 1053–1056'
 	),
 	penny(
 		[1083, 1087],
@@ -5461,15 +5682,37 @@ const PENNY_STANDARDS: Standard[] = [
 		[book('lyon-2006', 232, 'giving a mean weight of 21.15 grains (1.371 g)'), WILLIAM_ASSAY],
 		'lyon-2006'
 	),
-	penny(
-		[1130, 1135],
-		+(21.6 * GRAIN).toFixed(3),
-		undefined,
-		'D',
-		'Henry I (21.6 grains)',
-		[book('lyon-2006', 232, 'a median of 21.6 grains, or 250 to the pound')],
-		'lyon-2006'
-	),
+	winchesterNorman([1088, 1100], 1.38, 'William II', [
+		lyon2012(21, 'The median weight of the 39 coins is 1.38g')
+	]),
+	winchesterNorman([1101, 1124], [1.29, 1.36], 'Henry I before the reform of 1124–5', [
+		lyon2012(22, [
+			'The 26 weighed coins of BMC Types i–ix and xi have a median of 1.35g',
+			'the median of the 27 coins is only 1.29g',
+			'Type xiv (24 coins) has a median of 1.36g'
+		])
+	]),
+	(() => {
+		const s = penny(
+			[1125, 1135],
+			+(21.6 * GRAIN).toFixed(3),
+			undefined,
+			'D',
+			'Henry I’s last type (21.6 grains)',
+			[
+				book('lyon-2006', 232, 'a median of 21.6 grains, or 250 to the pound'),
+				lyon2012(22, [
+					'issued during the last ten years of his reign',
+					'The median of the 58 weighed coins is 1.39g'
+				])
+			],
+			'lyon-2006'
+		);
+		return { ...s, how: `${s.how} Winchester’s own median is 1.39 g.` };
+	})(),
+	winchesterNorman([1136, 1152], 1.38, 'Stephen’s Watford type', [
+		lyon2012(22, '91 coins have a median of 1.38g')
+	]),
 	penny(
 		[1153, 1157],
 		1.33,
@@ -12186,6 +12429,9 @@ const ASHTOR_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
  * dirhams most of the appendix is about, in gold dinars. Ratios at the canonical dirham of 2.97 g
  * (taken as pure) and the app's Fatimid dinar of 4.25 g (derived). E: the silver's fineness is
  * assumed, the markets are Qayrawan and Alexandria, and the Alexandrian prices are of scarce silver.
+ * Goitein describes the full coin as "nuqra, pure silver" (p. 360) but gives no assay. Checks: the
+ * Pipe Roll of 1130 took £6 for a mark of gold (see m0-data-sources, "Gold against silver, 1130"),
+ * 9 to 1 by tale; MMIE's 10.5–13.0 holds the 11.8 of 1005–1035 but not the 8.0 of 1040–1070 (R-032).
  */
 const GOITEIN = (page: number, quote: string) => book('goitein-1967', page, quote);
 const FATIMID_DINAR_G = 4.25;
@@ -12203,7 +12449,7 @@ const goitein = (
 		...(lo !== hi ? { low: ratio(lo), high: ratio(hi) } : {}),
 		tier: 'E',
 		source: 'goitein-1967',
-		what: `${what}; at ${DIRHAM_G} g of silver a dirham and ${FATIMID_DINAR_G} g of gold a dinar (derived, the silver taken as pure)`,
+		what: `${what}; at ${DIRHAM_G} g of silver a dirham and ${FATIMID_DINAR_G} g of gold a dinar (derived, the silver taken as pure, as Goitein describes it without an assay)`,
 		cite
 	};
 };

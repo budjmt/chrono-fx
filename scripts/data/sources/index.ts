@@ -1135,7 +1135,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2026',
 			title: 'Allen–Unger Global Commodity Prices database',
 			detail:
-				'Commodities: Paris (Hoffman; Baulant and Meuvret; Hauser; Labrousse, Romano and Dreyfus; Lachiver; Husson; Chabert; Singer-Kérel; not d’Avenel), 1500–1870; Version 2',
+				'Commodities: Paris (Hoffman; Baulant and Meuvret; Hauser; Labrousse, Romano and Dreyfus; Lachiver; Husson; Chabert; Singer-Kérel; d’Avenel’s beef and wine), 1500–1870; Version 2',
 			publisher: 'DANS Data Station Social Sciences and Humanities',
 			url: 'https://doi.org/10.17026/dans-zsu-xavf',
 			retrieved: '2026-12-11'
@@ -1410,6 +1410,24 @@ export const SOURCES: Record<string, Source> = {
 		'227–241',
 		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2006_BNJ_76_9.pdf'
 	),
+	'lyon-2012': {
+		id: 'lyon-2012',
+		name: 'Lyon, Minting in Winchester (penny weights, c. 976–1152)',
+		url: 'https://www.archaeopress.com/Archaeopress/download/9781803270128',
+		license: 'CC BY-NC-ND 4.0; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Lyon, S.',
+			date: '2012',
+			title: 'Minting in Winchester: an introduction and statistical analysis',
+			editor: 'M. Biddle',
+			container:
+				'The Winchester Mint and Coins and Related Finds from the Excavations of 1961–71 (Winchester Studies 8)',
+			pages: '3–55',
+			publisher: 'Oxford University Press (facsimile, Archaeopress, 2023)',
+			url: 'https://www.archaeopress.com/Archaeopress/download/9781803270128'
+		}
+	},
 	'metcalf-northover-1986': bnj(
 		'metcalf-northover-1986',
 		'Metcalf and Northover, The alloy of the later Anglo-Saxon coinage (assays, c. 973–1066)',

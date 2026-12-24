@@ -137,6 +137,7 @@ import {
 	JAPAN_RICE_FROM,
 	KYOTO_FROM,
 	japanPrices,
+	PARIS_BEEF_BREAK,
 	PARIS_C_GROUPS,
 	PARIS_FRANCS_FROM,
 	PARIS_GROUP_COUNT,
@@ -1589,15 +1590,16 @@ function parisBeforeClio(base: Points, paris: Map<number, { value: number; group
 	const scale = Math.exp(
 		both.reduce((s, y) => s + Math.log(base.get(y)!.value / paris.get(y)!.value), 0) / both.length
 	);
-	const how = `Prices in Paris of grain, bread, butter, beef, wine, fuel, salt, sugar and other goods, in livres tournois to ${PARIS_LIVRES_TO} and francs from ${PARIS_FRANCS_FROM} (Hoffman, Baulant and Meuvret, Hauser, Labrousse, Lachiver and others, in Allen and Unger’s Global Commodity Prices), as an index weighted by group, grain most, chained to Clio Infra over ${both[0]}–${both.at(-1)}. Paris stands for France`;
+	const how = `Prices in Paris of grain, bread, butter, beef, wine, fuel, salt, sugar and other goods, in livres tournois to ${PARIS_LIVRES_TO} and francs from ${PARIS_FRANCS_FROM} (Hoffman, Baulant and Meuvret, d’Avenel, Hauser, Labrousse, Lachiver and others, in Allen and Unger’s Global Commodity Prices), as an index weighted by group, grain most, chained to Clio Infra over ${both[0]}–${both.at(-1)}. Paris stands for France`;
 	for (const [y, p] of paris)
 		if (y < at)
 			base.set(y, {
 				value: p.value * scale,
 				source: 'allen-unger-paris',
-				tier: p.groups >= PARIS_C_GROUPS ? 'C' : 'D',
-				note:
-					p.groups >= PARIS_C_GROUPS
+				tier: p.groups >= PARIS_C_GROUPS && !PARIS_BEEF_BREAK.includes(y) ? 'C' : 'D',
+				note: PARIS_BEEF_BREAK.includes(y)
+					? `${how}. The beef price comes from one source in ${PARIS_BEEF_BREAK[0]} (2s 6d a pound) and another in ${PARIS_BEEF_BREAK[1]} (6s), so part of the change between them isn’t real.`
+					: p.groups >= PARIS_C_GROUPS
 						? `${how}.`
 						: `${how}. Only ${p.groups} of the ${PARIS_GROUP_COUNT} groups of goods have a price this year (mostly grain and wine), so this is rough.`
 			});

@@ -561,15 +561,15 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
+			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent, but these don’t explain the gap below: cheap herring and imported wine account for most of it. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
 	},
 	'allen-unger-paris': {
 		group: 'prices',
 		tier: 'C',
 		tierNote:
-			'D in years with fewer than four groups of goods priced, mostly before 1600, and in 1791–1796.',
+			'D in years with fewer than four groups of goods priced, mostly before 1600, in 1708–1709, when the beef price changes source, and in 1791–1796.',
 		context:
-			'France’s prices before 1798, from Paris: grain, bread, butter, beef, wine, fuel, salt, sugar and other goods in livres tournois, as an index weighted by group and chained to Clio Infra over 1798–1870, where the two agree within 13% a decade. 1791–1796, when prices were paid in assignats, lie between 1790 and 1797, rated D.'
+			'France’s prices before 1798, from Paris: grain, bread, butter, beef, wine (some of the last two from d’Avenel), fuel, salt, sugar and other goods in livres tournois, as an index weighted by group and chained to Clio Infra over 1798–1870, where the two agree within 13% a decade. 1791–1796, when prices were paid in assignats, lie between 1790 and 1797, rated D.'
 	},
 	'allen-unger-japan': {
 		group: 'prices',
@@ -758,7 +758,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The pound Scots against sterling between 1561 and 1598, from the values Scottish proclamations gave the English angel (10 shillings sterling from 1550) and a mint chronicle’s pound sterling of about 1582. Gold was cried at its own rates, so C.'
+			'The pound Scots against sterling between 1475 and 1598, from the values Scottish acts, a deed of 1521 and a mint chronicle gave the English angel (6s 8d sterling, then 7s 6d from 1526 and 10s from 1550), and the chronicle’s pound sterling of about 1582. Gold was cried at its own rates, so C at best; 1475 and about 1539 are D.'
 	},
 	'prinsep-1834': {
 		group: 'fx',
@@ -1862,13 +1862,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The silver content of pennies after Edgar’s reform of c. 973: five assayed pennies of the first issue at 95.1–96.1%. With the Winchester mint’s median weight, 1.55 g (Lyon), the penny of 973–975 held about 1.48 g of silver. Rated D: the weighed and assayed coins are from different mints.'
+			'The silver content of pennies after Edgar’s reform of c. 973: five assayed pennies of the first issue at 95.1–96.1%. With the Winchester mint’s median weight, 1.55 g (Lyon), the penny of 973–975 held about 1.48 g of silver. Rated D: the weighed and assayed coins are from different mints. Its assays of later types, 976–1065 (medians of 91.2% to 94.6%, some 200 coins), give the silver of the pennies weighed by Lyon and Nightingale.'
+	},
+	'lyon-2012': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The median weights of the Winchester mint’s pennies, type by type, 976–1152: 1.47 g under Edward the Martyr, 1.40 to 1.63 g in the 980s, 1.44 and 1.34 g in 1003–1016, 1.38 g under William II, 1.29 to 1.36 g under Henry I to 1124 and 1.38 g under Stephen. Their silver comes from assays of other coins: Metcalf and Northover’s to 1016, and one penny of William I from 1088. Rated D, and perhaps high, as Winchester struck heavier than most mints in some issues.'
 	},
 	'lyon-2006': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'English penny weights from hoards, c. 990–1135: Æthelred II’s heaviest issues at 1.65–1.74 g, never above 1.15–1.19 g from about 1020 to 1052, William’s Paxs type of the 1080s at 1.371 g (641 coins), Henry I’s at 21.6 grains. With one assayed penny of William I (91.4% silver) the Paxs type is rated C; the rest D, their silver unmeasured.'
+			'English penny weights from hoards, c. 990–1135: Æthelred II’s Crux and Long Cross at 1.65–1.74 g (991–1002), never above 1.15–1.19 g from Cnut to about 1051, William’s Paxs type of the 1080s at 1.371 g (641 coins), Henry I’s at 21.6 grains. With one assayed penny of William I (91.4% silver) the Paxs type is rated C; the rest D: before 1066 their silver comes from other coins’ assays, and Henry I’s from William’s penny.'
 	},
 	'nightingale-2008': {
 		group: 'fx',

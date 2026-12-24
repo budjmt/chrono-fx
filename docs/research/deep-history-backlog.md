@@ -151,10 +151,10 @@ denarius_, so the names carry through even where no legal ratio does.
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
       (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
       Checked against Clark's own index (Bank of England A47, validation only): within 8% by decade from 1330
-      (C); before, 11–17% below in 1250–1329 and 2–27% below in 1209–49 (D; no meat, ale or rent in the file;
-      corrected 2026-12-09, R-036). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
-- [ ] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain)
-      and Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
+      (C); before, 11–17% below in 1250–1329 and 2–27% below in 1209–49 (D; from cheap herring and
+      imported wine, not the missing meat, ale and rent; R-036, 2026-12-24). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
+- [x] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain):
+      done, wheat and ten other goods (R-036). No open copy of Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
 
 ### 2.2 Exchange rates before 1790 (so other countries join the spine)
 
@@ -179,6 +179,9 @@ denarius_, so the names carry through even where no legal ratio does.
       (R-044, 2026-12-10):** Winchester's median 1.55 g (Lyon 2012, p. 17) and five assays of the first reformed issue
       at 95.07–96.09% (Metcalf and Northover 1986, pp. 52–53): 1.48 g of silver, D, as the two samples are from
       different mints. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at Chester) is left out.
+      **976–1152 (R-044, 2026-12-24):** each type's weight (Lyon 2012 and 2006, Nightingale) at the median of its assays
+      (Metcalf and Northover), D: 1.28 g in 985–990 and 1.35, then 1.26 g in 1003–1016, where 1.55 g stood. Left as
+      estimates: 797–850 and 940–972.
 - [ ] **Prices:** a serjeant's penny a day in the 1160s (Round 1895, Pipe Rolls), D, a point in the penny for "In
       days of work". Not used: Hall's 1173 wheat (garbled scan, "load" size unclear), Domesday, the law codes.
       Wheat now starts in 1208 (Clark, corrected: from his GPIH file to 1235, no licence stated, cited as facts; from
@@ -197,11 +200,13 @@ denarius_, so the names carry through even where no legal ratio does.
       Merovingian 1.35 g at 40–100% (D), Pepin 1.24 g at 92.0%, Charlemagne before 793/4 1.3 g at 88.1%, after
       1.7 g at 92.8% (B), Louis 92.3%, then his reformed denier of 818–821 at a nominal 1.8 g and 93.3% (C; Devroey's
       "peut-être", added 2026-12-10, R-045), then 83.8% from 822, Charles the Bald 66.6% before Pîtres (D), 94.2%
-      after (B). Ends 877, where the assays do. Left: the 10th century's decline.
+      after (B). Ends 877, where the assays do; the 10th
+      century has no royal standard to give (Devroey, p. 204; R-045, 2026-12-24).
 - [ ] **Prices:** the Capitulary of Frankfurt (794): done, wheat at 4 deniers a modius of 40–55 l, a point quoted in
       the denier itself (D). Not used, because Byzantium's wheat in gold coins holds 800–1070 and a year takes one
-      point: the famine maximum of 806 (6 d.), the free price of 829 (12 d.), the Reims wage of 0.44 d. a day. They
-      need a gold:silver ratio for 800–1070 (Pîtres gives a legal 1:12 for 864 only), or wheat by region.
+      point: the famine maximum of 806 (6 d.), the free price of 829 (12 d.), the Reims wage of 0.44 d. a day. With a
+      gold:silver ratio shipped they serve as checks: the app's 5.27 l a denier in 806 and 4.83 l in 829 lie between
+      them (R-045, 2026-12-24).
 - [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
       **livre tournois** (2.6) and the Italian lira. By silver, not by law.
 - [x] **Livre tournois, 1258–1795:** done 2026-12-06/07 (`X-XLT`, `sources/wailly.ts`). Wailly 1857, Table V's

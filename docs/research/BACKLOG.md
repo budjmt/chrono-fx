@@ -70,21 +70,21 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open       |             | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
-| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
+| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Claude Code |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | done       | Claude Code |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | done       | Claude Code |                                              |
-| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
+| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | done       | Claude Code |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | done       |             |                                              |
 | [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | open       |             |                                              |
-| [R-040](#r-040) | The pound Scots                                                                  | P2  | open       |             |                                              |
+| [R-040](#r-040) | The pound Scots                                                                  | P2  | done       | Claude Code |                                              |
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | open       |             |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       |             |                                              |
-| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex       | R-032 (cross-metal price calculation only)   |
-| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | open       |             |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       | Claude Code |                                              |
+| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | done       | Claude Code | R-032 (cross-metal price calculation only)   |
+| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | done       | Claude Code |                                              |
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
@@ -1965,6 +1965,12 @@ Codex verified the [Deep Research report](investigations/R-032-medieval-gold-sil
   the Near Eastern one, and the fineness of the Geniza's full silver.
 - **Acceptance:** S1–S5; licence of each source quoted; agreement with MMIE's figures stated (as a check).
 
+- **2026-12-24 (Claude Code), still open for one decision:** a western check is recorded. The Pipe Roll of 1130 took £6 for a
+  mark of gold (Hunter 1833, p. 109), 9 to 1 by tale and about 7.9 in fine silver (derived), beside the app's 8.8 (E). Goitein calls
+  the full coin "nuqra, pure silver" (p. 360) without an assay. MMIE's 10.5–13.0 holds 1005–1035 (11.8) but not 1040–1070
+  (8.0). For the user: whether 1040–1070 should take sec. 89's Fustat account of about 1053 ("Nuqra 1:17-17½", p. 387; 12.1,
+  derived) in place of sec. 30's 8.0, perhaps Byzantine coin. No Byzantine market ratio was found. See m0-data-sources.
+
 <a id="r-033"></a>
 
 ### R-033 · Gold:silver ratio 200–47 BCE and 100–300 CE
@@ -2071,6 +2077,12 @@ Rogers's non-grain tables.
   and Wales_ II–III, by decade.
 - **Acceptance:** S1–S5; differences by decade with the items behind them.
 - **Handoff:** [Verification and next steps](investigations/R-036-medieval-english-cpi/HANDOFF.md). Partial findings, 2026-12-08. Remaining decades and non-grain evidence remain open.
+
+**Done 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): no data change. Taking meat, ale or rent out of Clark's index doesn't
+close the gap; taking herring and wine out of ours does (−11.2% to +0.2% over 1250–1329). Leaving out the two cheapest goods is
+bound to raise the index, so this names the goods, and doesn't show them wrong. Rogers's decennial tables of ten non-grain goods (vol. I,
+pp. 361, 362, 452, 454, 484) are compared in [data/](investigations/R-036-medieval-english-cpi/data/r036-rogers-decennial.csv). Farmer's
+chapters have no open copy and weren't read; Clark's series draw on them. Rogers's herring, wine and cloth weren't read either.
 
 <a id="r-037"></a>
 
@@ -2200,6 +2212,11 @@ reuse terms and a catalog start date stay open.
     Britain's index in Scots money fitted between; see m0-data-sources. Gibson and Smout's book gives no steps for
     the pound Scots between 1560 and 1603 ("The exchange rate … fluctuated before the Union of Crowns"), so that
     item stays open.
+
+**Done 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): 1475–1555, the last stretch without evidence, from the English angel in
+Scots money (Cochran-Patrick vol. 1): 3.45 in 1475 (D), 4.2 in 1521, 4.5 in 1524 (C), 3.73 about 1539 (D), 3.6 in 1555 (C). The 1555
+page's price of silver implies a rate nearer 6; it is noted, not used. Silver by period follows from sterling; the start, 1124, is
+David I's accession.
 
 <a id="r-041"></a>
 
@@ -2844,6 +2861,11 @@ the later intervals and price evidence the handoff lists.
   and price points before 1209 beyond the serjeant's penny of the 1160s.
 - **Acceptance:** S1–S5.
 
+**Integrated 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): thirteen stretches of 976–1152 at D, from Lyon's weights and
+Metcalf and Northover's assays; see m0-data-sources. The price part is met by the Pipe Roll wheat of 1177–1185 (R-088). **Still open:**
+797–850 (MacKay 2015 gives about 90% silver before 840, but no weight for those years) and 940–972 (the pre-reform 57% is
+held, by the user's decision). Blunt, Lyon and Stewart 1963 gives no weight standards; Naismith 2012 has no open copy.
+
 <a id="r-045"></a>
 
 ### R-045 · Frankish deniers: what is left
@@ -2864,6 +2886,11 @@ P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-hi
   Prices already found but not used (806, 829, the Reims wage) need a gold:silver ratio for 800–1070 (R-032). A ratio for
   698–983 is shipped since 2026-12-15 (R-032), so they could now be used.
 - **Acceptance:** S1–S5.
+
+**Done 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): the 806 and 829 prices and the Reims commutation are checks, not points: the
+app's 5.27 l of wheat a denier in 806 and 4.83 l in 829 lie between what they imply (m0-data-sources). Livre parisis is shipped
+(`X-XLP`). Lafaurie 1982 (p. 29, Persée) gives the Merovingian denier 1.35 g, as shipped. The decline after 877 is dropped: Devroey
+(p. 204) describes irregular weight and fineness and lost royal control, and a search found no royal standard for 877–987.
 
 <a id="r-046"></a>
 
@@ -2891,6 +2918,11 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.
   - **Paris stands for France,** as southern England stands for England and Kyoto, Osaka and Edo for Japan. R-055's
     question (cities as economies) is still open; this follows the existing practice.
   - **Still open:** Hoffman et al.'s own baskets (GPIH) as a check, and d'Avenel's original prices.
+
+**Done 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): d'Avenel's rows are in livres of their time, not francs, against what "Left
+out" says above: his tables print both, and the database has the old money. His beef and wine are now in the index; 1708–1709 are
+D, as the beef price changes source. Hoffman et al.'s worker's basket is within 2% in the 1550s and 1600s and 21% below in the 1650s
+(check only). His pepper, vinegar, coal and cloth rows are unchecked and unused. See m0-data-sources.
 
 <a id="r-047"></a>
 
