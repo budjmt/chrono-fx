@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { convert } from './convert.js';
+import { dayPointAt } from './history.js';
 import { Lineage } from './lineage.js';
 import { monthAt, monthNumber, parsePeriod, periodOf, periodText } from './period.js';
 import type { Catalog, ConversionMethod, History, Monthly, RateSnapshot } from './types.js';
@@ -242,6 +243,12 @@ describe('golden: days', () => {
 		near(amount(run(1, 'X-HUT@1946-07-01', 'X-HUP@1946-07-01', 'cti')), 7.5e9, 0.001);
 		// A dollar bought about 11.7 forints from August, at 200 million tax pengő each.
 		near(amount(run(2.3e9, 'X-HUT@1946-07-31', 'USD@1946', 'cti')) * 11.74, 2.3e9 / 2e8, 0.03);
+	});
+
+	it('has no value of its own for a day without a quotation, such as Sunday 14 July 1946 (R-141)', () => {
+		const days = monthly.days!['X-HUT'];
+		expect(dayPointAt(days, parsePeriod('1946-07-13')!)).toBeDefined();
+		expect(dayPointAt(days, parsePeriod('1946-07-14')!)).toBeUndefined();
 	});
 
 	it('prices of a day are the month’s, moved with the dollar', () => {

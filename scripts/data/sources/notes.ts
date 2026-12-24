@@ -8,6 +8,14 @@ import { book, doc, read, wiki, type Citation } from '../cite.js';
 const ia = (item: string, leaf?: string) =>
 	`https://archive.org/details/${item}${leaf ? `/page/${leaf}` : ''}`;
 
+/** A daily paper's price on its front page, in the University of Szeged's scans (R-141). */
+const SZEGED_PAPER = (issue: string, item: number, file: number, price: string) =>
+	read(
+		`Délmagyarország (Szeged), ${issue}, front page, read on the page image`,
+		`https://dmarchiv.bibl.u-szeged.hu/${item}/1/dm_1946_${file}.pdf#page=1`,
+		`Ára: ${price}`
+	);
+
 interface Note {
 	id: CurrencyId;
 	text: string;
@@ -29,8 +37,15 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-HUT',
-		text: 'The tax pengő began as a unit for taxes and the budget, and its notes became legal tender on 9 July 1946. It was set in ordinary pengő every day: at par on 1 January 1946, and at two sextillion (2 × 10²¹) by 31 July. No one rate holds for the year, so choose a month or a day of it. At its changeover on 1 August it was 200 million to the forint.',
+		text: 'The tax pengő began as a unit for taxes and the budget, and its notes became legal tender on 9 July 1946. It was set in ordinary pengő every day: at par on 1 January 1946, and at two sextillion (2 × 10²¹) by 31 July. No one rate holds for the year, so choose a month or a day of it. At its changeover on 1 August it was 200 million to the forint. Prices were quoted in it before the notes were legal tender: a Szeged newspaper cost 20,000 tax pengő on 5 July and 20 million on 31 July. It could be used until 30 September.',
 		cites: [
+			SZEGED_PAPER('5 July 1946, no. 148', 10768, 148, '20.000 adópengő'),
+			SZEGED_PAPER('31 July 1946, no. 170', 10790, 170, '20 millió adópengő'),
+			read(
+				'Pénzmúzeum (Budapest), “Egymillió adópengő, 1946”',
+				'https://www.penzmuzeum.hu/fedezd-fel/gyujtemeny/bankjegy-es-ermegyujtemeny/egymillio-adopengo-1946/',
+				'Az adópengőt 1946. szeptember 30-ig használhatták'
+			),
 			wiki('Hungarian pengő', [
 				'by setting the value of the adópengő in terms of regular pengős every day',
 				'on 9 July the same year, the tax bills became legal tender'

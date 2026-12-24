@@ -3109,3 +3109,42 @@ notes), which need a decision on scope (spec §2).
   stands behind Rate Sudan. Aden's figures for 2025 average 2,103 (derived), near the app's 2,091 for that year. Yemen's rows for Sana'a stop at 530 in May 2024. Libya's (9.89 in October, against 6.48) have no
   figure for March to September 2026, so it keeps the official rate, now B with a note. Don't use the World Bank's "real time" file on the same site: its `exchange_rate_unofficial` is the
   official rate for most countries.
+
+## Grain in Mesopotamia, Egypt and Constantinople (2026-12-24, R-051, R-088, R-090)
+
+Grams of silver a hectolitre are derived, at 8.33 g a shekel, 300 litres a gur and a litre a sila.
+
+| Years         | Grain  | Price                                                                     | Source                                        | Tier |
+| ------------- | ------ | ------------------------------------------------------------------------- | --------------------------------------------- | ---- |
+| 2032 BCE      | Wheat  | 253.52 litres a shekel, 3.29 g                                            | Snell 1982, p. 138 (page image)               | E    |
+| 1749–1739 BCE | Barley | 0.40, 0.43, 0.42, 0.83, 0.50 and 0.63 shekels a gur; median 0.465, 1.29 g | Farber 2021, Table 3.1-4, p. 102 (page image) | D    |
+| 1729–1727 BCE | Barley | 0.42 shekels a gur, 1.17 g                                                | Farber 2021, p. 106 (TMH 10, 105, Nippur)     | D    |
+| 733 BCE       | Barley | 108 litres a shekel, 7.7 g                                                | Kleber 2016, p. 58, n. 73 (BRM 1, 20)         | D    |
+| 699 CE        | Wheat  | 20 artabas a solidus, 7.76 hectolitres                                    | Bell 1910, p. xxxviii (PERF 587; page image)  | E    |
+| 1071–1072 CE  | Wheat  | 12 modioi a nomisma, the usual price carried on                           | Morrisson and Cheynet 2002, p. 830            | E    |
+
+- **2032 BCE is E for three reasons:** it is one account; its editor converted a price in copper into silver; and the year (Šu-Suen's 6th, from 2037 BCE) is
+  derived. The same account has barley at 0.43 še a litre against wheat's 0.71, so wheat is 1.65 times barley, the ratio of the boundary stone of about 964 BCE.
+- **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it.
+- **699 CE:** Ashtor has ⅛ dinar an irdabb. Bell gives 20 artabas a solidus twice (p. xxxviii, and the note to P.Lond. 1335, line 11), naming the papyrus. Bell's is the value and Ashtor's the
+  range's low end. Bell's rates of 706–707, 709 and 715–716 equal Ashtor's 1/12, 1/13 and 1/10.
+
+Left out, with the reason:
+
+- **Barley at Nippur in 1735–1730 BCE:** 5, 3 and 2 shekels a gur (Farber, p. 106). Dear years, soon after the revolts of Samsu-iluna's years 12–14 (p. 255), all from one tablet. Left out as famine prices are from wheat.
+- **1761–1750 BCE:** Farber says prices “averaged less than one shekel per gur” (p. 104), without a figure, so the norm stays.
+- **The Crown's wheat by the crannock, in the Pipe Rolls** (page images read): 1182, 40 for 66s 8d, to provision Neath (vol. 31, p. 109); 1185, 400 for £22 13s (vol. 34, p. 154); 1186, 80 for 73s 4d
+  (vol. 36, p. 200); 1187, 100 for 62s 6d (vol. 37, pp. 157–158); 1189, 500 for £25 (Hunter 1844, p. 163). That is 20, 13.6, 11, 7.5 and 12 pence a crannock. The measure is too uncertain: Bristol's was 4 bushels in the 15th
+  century (Ricart's _Kalendar_, 1872, p. 84), Ireland's 2 to 8, and Wales's usually 10 (Zupko). The present values stay.
+- **Crisis prices:** barley at 12 litres a shekel in 957–947 BCE (Kleber); Assyria's grain prices of the 7th century BCE, all barley (Radner 1999); wheat at 60 modioi a nomisma in 766–767 CE and the prices of 1076–78 CE (Morrisson
+  and Cheynet). The barley loans of Ammi-ṣaduqa's years 15–18 are left out too, as loan values run high (Farber, pp. 106–107).
+
+Wheat's other stand-ins are kept knowingly (R-090). What was searched:
+
+- **1595–1551, 1069–420 and 699–618 BCE:** Kleber 2016, Radner 1999, Jursa 2015 and Farber 2021 have barley only. Paulus 2014, p. 143, has emmer and wheat on boundary stones, and Vargyas 2001 emmer: neither is open.
+- **1550–1070 BCE:** Janssen 1975 and Černý 1954 are not open. Morfini 2019, searched by keyword only, gave no dated price.
+- **394–1 BCE:** the papyri named in R-088, question 3, are still unread: papyri.info gave an automated reader no text.
+- **50–74, 275–299, 475–499 and 625–649 CE:** no median in Harper or Rathbone for these quarter-centuries.
+- **1074–1169 CE:** for the early 12th century only barley, in Chalkidike (Morrisson and Cheynet).
+- **1183–1184, 1188 and 1190–1207 CE:** no purchase of wheat alone in vol. 32; vol. 38 (1188) was not found on archive.org, and the rolls from 1191 are not open.
+- **616–615 and 419–416 BCE:** nothing found; still no result.

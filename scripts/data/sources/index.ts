@@ -1327,6 +1327,40 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'bell-1910': {
+		id: 'bell-1910',
+		name: 'Bell, Greek Papyri in the British Museum, vol. IV (1910): wheat in Egypt, 699',
+		url: 'https://archive.org/details/greekpapyriinbri04brituoft',
+		license: 'Public domain (1910)',
+		ref: {
+			type: 'book',
+			author: 'Bell, H. I.',
+			date: '1910',
+			title:
+				'Greek Papyri in the British Museum: Catalogue, with Texts, vol. IV: The Aphrodito Papyri',
+			detail: 'p. xxxviii',
+			publisher: 'British Museum',
+			url: 'https://archive.org/details/greekpapyriinbri04brituoft',
+			retrieved: '2026-12-24'
+		}
+	},
+	'snell-1982': {
+		id: 'snell-1982',
+		name: 'Snell, Ledgers and Prices: Early Mesopotamian Merchant Accounts (1982): wheat in Sumer, 2032 BCE',
+		url: 'https://babylonian-collection.yale.edu/sites/default/files/files/YNER%208%20Snell%2C%20Ledgers%20and%20Prices%20-%20Early%20Mesopotamian%20Merchant%20Accounts%2C%201982.PDF',
+		license:
+			'Copyright, free download from Yale’s Babylonian Collection; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Snell, D. C.',
+			date: '1982',
+			title: 'Ledgers and Prices: Early Mesopotamian Merchant Accounts',
+			detail: 'Yale Near Eastern Researches 8, pp. 138, 140',
+			publisher: 'Yale University Press',
+			url: 'https://babylonian-collection.yale.edu/sites/default/files/files/YNER%208%20Snell%2C%20Ledgers%20and%20Prices%20-%20Early%20Mesopotamian%20Merchant%20Accounts%2C%201982.PDF',
+			retrieved: '2026-12-24'
+		}
+	},
 	'ashtor-1976': {
 		id: 'ashtor-1976',
 		name: 'Ashtor, A Social and Economic History of the Near East in the Middle Ages (1976): wheat prices in Egypt under the caliphs, and the dinar’s worth in silver',

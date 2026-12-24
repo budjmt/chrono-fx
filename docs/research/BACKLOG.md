@@ -89,7 +89,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
 | [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open       |             |                                              |
-| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       |             |                                              |
+| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       | Claude Code |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | done       | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | done       |             |                                              |
@@ -126,9 +126,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
-| [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
+| [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       | Claude Code |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
-| [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
+| [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       | Claude Code | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
@@ -179,7 +179,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | done       | Claude Code | R-130                                        |
 | [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | done       | Claude Code | R-130, R-138                                 |
 | [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | open       |             | R-139                                        |
-| [R-141](#r-141) | Hungary’s tax pengő alongside the ordinary pengő                                 | P3  | handed-off | Codex       |                                              |
+| [R-141](#r-141) | Hungary’s tax pengő alongside the ordinary pengő                                 | P3  | done       | Claude Code |                                              |
 | [R-142](#r-142) | Virginia and Maryland tobacco money and warehouse notes                          | P3  | done       | Codex       |                                              |
 | [R-143](#r-143) | Agricultural accounting units, starting with Japan’s koku                        | P3  | done       | Codex       |                                              |
 | [R-144](#r-144) | Fur-trade accounts and cloth money                                               | P3  | handed-off | Codex       |                                              |
@@ -187,7 +187,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-146](#r-146) | Specialised metal money and Ethiopian salt bars                                  | P3  | handed-off | Codex       |                                              |
 | [R-147](#r-147) | Emergency currencies and labour-backed money                                     | P3  | handed-off | Codex       |                                              |
 | [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | handed-off | Codex       |                                              |
-| [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | handed-off | Codex       |                                              |
+| [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | open       | Claude Code |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | open       |             | R-041                                        |
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
@@ -3106,6 +3106,15 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §7](m5/grain-wages.md); [d
   the HPW `.xls` files (Canton, Korea).
 - **Acceptance:** S1–S5.
 
+**Barley done 2026-12-24 by Claude Code** (commit `R-141, R-051, R-088, R-090: …`): Samsu-iluna's years 1–11 (1749–1739 BCE, six prices) and 21–23
+(1729–1727 BCE) from Farber 2021, and 733 BCE from Kleber 2016, all D ([m0-data-sources](m0-data-sources.md), "Grain in Mesopotamia, Egypt and
+Constantinople"). The Ur III and Eshnunna norms and Hammurabi's wage were added earlier.
+
+**Remains:** (1) Suzhou rice, 1696–1856, for "In rice" in Qing taels: read and ready from Wang's Table 1.1, but held for the user, as the grade conflict and
+the University of California Press's rights are not settled. (2) Rice in Japan: Osaka's Higo rice, 1701–1867, under R-143. (3) Not checked: Altaweel and
+Squitieri's Appendix A:4, and the HPW files for Canton and Korea. Ming rice is not proposed: Peng's figures are averages of whole reigns, with places and
+tax commutations mixed, and the catalogue has no Ming tael.
+
 <a id="r-052"></a>
 
 ### R-052 · Athenian prices and wages
@@ -4696,7 +4705,7 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result before 1595 BCE, nor for 1071–1072, 616–615 BCE and 419–416 BCE. 1595–1551 and
+- **Gap (as it stood on 2026-12-15; see the note of 2026-12-24 below):** `X-XWT` gives no result before 1595 BCE, nor for 1071–1072, 616–615 BCE and 419–416 BCE. 1595–1551 and
   1069–416 BCE are wheat from Mesopotamia's barley (E) since 2026-12-15, apart from the direct prices.
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
@@ -4780,6 +4789,10 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   wheat price, and Jursa (2010, n. 4018) gives Old Babylonian barley only as "well above 1.5 shekels per kurru".
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
+**Done 2026-12-24 by Claude Code** (commit `R-141, R-051, R-088, R-090: …`): 1071–1072 CE at the usual price (E); 699 CE at 20 artabas a solidus (Bell 1910,
+E), where Ashtor has 8; and wheat from 2100 BCE, from barley (E), with one account's own price in 2032 BCE (Snell 1982, E).
+**Remains:** question 3, the Ptolemaic papyri for 394–1 BCE: papyri.info gave no text to an automated reader. 616–615 and 419–416 BCE still have no result.
+
 <a id="r-090"></a>
 
 ### R-090 · Wheat's weak stretches: years filled from barley, by joins, or by one notional value
@@ -4828,6 +4841,11 @@ as the neighbouring points, or a reason why none survives.
   statement that none survives, so that the stand-in can be kept knowingly.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence; a proposed anchor (year, span, value,
   measure, money, tier) for each.
+
+**Reviewed 2026-12-24 by Claude Code** (commit `R-141, R-051, R-088, R-090: …`). Changed: see R-088. The ratio of wheat to barley, 1.65, has a second document: an
+account of 2032 BCE (Snell 1982, pp. 138, 140). The other stretches keep their stand-ins knowingly; what was searched for each is in
+[m0-data-sources](m0-data-sources.md), "Grain in Mesopotamia, Egypt and Constantinople". **Remains:** the Ptolemaic papyri (R-088, question 3); and two sources
+not open: Paulus 2014, p. 143 (emmer and wheat on boundary stones, an unread lead) and Vargyas 2001.
 
 <a id="r-091"></a>
 
@@ -5777,6 +5795,11 @@ rates: the daily tables have no reuse terms. The newspaper prices aren't used ye
 - **Question:** What was one adópengő worth in ordinary pengő on each supported day, and when could it be spent?
 - **Acceptance:** S1–S5. Quote ordinary pengő per tax pengő. Check one observed overlap day and the last redemption against independent evidence. Test a missing date. Keep X-HUP and its historical daily path intact. Never turn a variable index into a fixed subdivision.
 
+**Done 2026-12-24 by Claude Code** (commit `R-141, R-051, R-088, R-090: …`). The note on `X-HUT` now has two prices read on the front pages of a
+Szeged daily, _Délmagyarország_: 20,000 tax pengő on 5 July 1946 and 20 million on 31 July; and the last day of its use, 30 September 1946
+(Pénzmúzeum). A test covers a missing date (Sunday 14 July 1946). The daily rates, the overlap with the ordinary pengő and the changeover were done
+before. X-HUP's daily path is unchanged, and there is no fixed subdivision.
+
 <a id="r-142"></a>
 
 ### R-142 · Virginia and Maryland tobacco money and warehouse notes
@@ -5890,6 +5913,11 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 - **Question:** How much rice or bread could an amount buy at named retail prices, and what would the same quantity cost elsewhere or later?
 - **Acceptance:** S1–S5. Give matched examples for each product and test missing months, a changed loaf weight and a volume-only source. Reject a wheat-to-bread shortcut or undocumented density. Keep both measures optional.
+
+**Reviewed 2026-12-24 by Claude Code:** not taken: the cross-market timelines (they change country, unit and product, and need exchange rates between),
+the matched eleven months (October 2025 was never collected, so 2025 has no full year) and the matched quarters (no way to pick a quarter in the app).
+**Remains:** London bread, 1545–1914 (Allen, from Mitchell and Deane), read and ready but held for the user, as the file states no licence; and Korean
+rice (GPIH), not checked.
 
 <a id="r-150"></a>
 

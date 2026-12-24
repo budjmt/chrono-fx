@@ -3108,6 +3108,10 @@ describe('golden: the solidus (M5)', () => {
 		const r = run(1, 'X-XRS', 900, 'X-XWT', 900, 'cti');
 		near(amount(r), (12 * 17.084) / 100, 1e-4);
 		expect(r.ok && r.tier).toBe('C');
+		// 1071–1072: the usual price carried on, E.
+		const late = run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti');
+		near(amount(late), (12 * 17.084) / 100, 1e-4);
+		expect(late.ok && late.tier).toBe('E');
 		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and Egypt's 650–674
 		// (Harper's gold prices, in gold) is joined to Ashtor's 699 (E).
 		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti')).toMatchObject({ ok: true, tier: 'E' });
@@ -4425,6 +4429,19 @@ describe('golden: barley in Babylon (M5)', () => {
 		expect(barley(-2600).ok).toBe(false);
 	});
 
+	it('has Samsu-iluna’s cheap years and 733 BCE at their own prices, not the norm’s (D, R-051)', () => {
+		const grams = (year: number) => 31.1034768 / amount(run(1, 'XAG', year, 'X-XBL', year, 'cti'));
+		// Farber (2021): a median of 0.465 shekels a gur of 300 litres in 1749–1739 BCE, 0.42 in 1729–1727.
+		near(grams(-1743), (0.465 * 8.33) / 3, 1e-4);
+		near(grams(-1727), (0.42 * 8.33) / 3, 1e-4);
+		// 1735–1730 BCE, dear years on one tablet, keep the norm.
+		near(grams(-1732), 8.33 / 3, 1e-4);
+		// Kleber (2016), p. 58: 108 litres a shekel.
+		near(grams(-732), 8.33 / 1.08, 1e-4);
+		for (const y of [-1743, -1727, -732])
+			expect(run(1, 'XAG', y, 'X-XBL', y, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+	});
+
 	it('goes to today in barley, from the shekel and the drachma', () => {
 		const r = run(1, 'X-XBS', -202, 'USD', 2019, 'barley');
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
@@ -4569,6 +4586,34 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 	});
 });
 
+describe('golden: wheat in Mesopotamia before 1595 BCE (R-088, R-090)', () => {
+	const wheat = (year: number) => run(1, 'XAG', year, 'X-XWT', year, 'cti');
+	const grams = (year: number) => 31.1034768 / amount(wheat(year));
+
+	it('has one account’s price in 2032 BCE, 253.52 litres a shekel (E)', () => {
+		near(grams(-2031), 833 / 253.52, 1e-4);
+		expect(wheat(-2031)).toMatchObject({ ok: true, tier: 'E' });
+	});
+
+	it('takes the other years from barley, at 1.65 times it (E), from 2100 BCE', () => {
+		near(grams(-2030), (1.65 * 8.33) / 3, 1e-4);
+		near(grams(-1743), (1.65 * 0.465 * 8.33) / 3, 1e-4);
+		near(grams(-1600), (1.65 * 8.33) / 3, 1e-4);
+		near(grams(-732), (1.65 * 8.33) / 1.08, 1e-4);
+		for (const y of [-2099, -1743, -1600, -732])
+			expect(wheat(y)).toMatchObject({ ok: true, tier: 'E' });
+		expect(wheat(-2100).ok).toBe(false);
+	});
+});
+
+describe('golden: the notes’ figures', () => {
+	it('are rounded: no long decimal tail reaches a shown note', () => {
+		// Quotations aside; scales and fixed ratios are given to seven significant figures.
+		const own = history.notes!.map((n) => n.replace(/“[^”]*”/g, ''));
+		expect(own.filter((n) => /\d\.\d{9,}/.test(n))).toEqual([]);
+	});
+});
+
 describe('golden: Harper’s solidus-era wheat, in gold (M5, R-088)', () => {
 	it('undoes his 14.4:1 conversion from 375, so gold buys wheat to 698', () => {
 		const anchors = history.fx['X-XWT']!.anchors!;
@@ -4611,6 +4656,14 @@ describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
 		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 715)!;
 		expect(point.high! / point.low!).toBeGreaterThan(3.5);
 		expect(point.high! / point.low!).toBeLessThan(3.8);
+	});
+
+	it('buys 20 artabas in 699, as Bell gives the papyrus, with Ashtor’s 8 as the low end (E)', () => {
+		const r = run(1, 'X-XUD', 699, 'X-XWT', 699, 'cti');
+		near(amount(r), 20 * 0.388, 1e-3);
+		expect(r.ok && r.tier).toBe('E');
+		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 699)!;
+		near(point.value / point.low!, 20 / 8, 1e-3);
 	});
 
 	it('covers the rest of the eighth century at 1/10 dinar, and joins 675–698 to Harper in gold', () => {
@@ -4669,8 +4722,9 @@ describe('golden: grain in New Kingdom Egypt, in deben (M5)', () => {
 		const gPerHl = (amount(run(1, 'X-EGB', -1300, 'XAG', -1300, 'cti')) * 31.1034768) / amount(r);
 		near(gPerHl, 0.91 / 0.3844, 1e-3);
 		expect(run(1, 'X-EGB', -1300, 'USD', 2020, 'wheat').ok).toBe(true);
-		// The deben's years only.
-		expect(run(1, 'X-XWT', -1600, 'X-EGB', -1600, 'cti').ok).toBe(false);
+		// From this price in the deben's New Kingdom years only: in 1601 BCE wheat is Mesopotamia's.
+		const before = history.fx['X-XWT']!.anchors!.filter((a) => Math.abs(-1600 - a.year) <= a.span);
+		expect(before.map((a) => a.region)).toEqual(['Mesopotamia']);
 	});
 });
 
@@ -4693,7 +4747,8 @@ describe('golden: dated wheat prices in Constantinople, 867–965 (R-088)', () =
 		const miletos = run(1, 'X-XRS', 1073, 'X-XWT', 1073, 'cti');
 		near(amount(miletos), (12 * 17.084) / 100, 1e-6);
 		expect(miletos).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti').ok).toBe(false);
+		// 1071–1072: the usual price carried on (E).
+		expect(run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		const usual = run(1, 'X-XRS', 1000, 'X-XWT', 1000, 'cti');
 		near(amount(usual), (12 * 17.084) / 100, 1e-6);
 		expect(usual).toMatchObject({ tier: 'C' });
@@ -4777,10 +4832,10 @@ describe('golden: Babylonian barley from Jursa, and wheat from it for 573–416 
 			1e-9
 		);
 	});
-	it('leaves 1700 BCE to barley: the shekel converts in barley, and wheat has no price', () => {
+	it('converts the shekel of 1700 BCE in barley, and in wheat taken from it (E)', () => {
 		expect(run(1, 'X-XBS', -1699, 'USD', 2019, 'barley').ok).toBe(true);
-		expect(run(1, 'XAG', -1699, 'X-XWT', -1699, 'cti').ok).toBe(false);
-		expect(run(1, 'XAG', -1596, 'X-XWT', -1596, 'cti').ok).toBe(false);
+		for (const y of [-1699, -1596])
+			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 	it('takes wheat in 573 BCE as 1.65 times barley’s 1.3 shekels, E', () => {
 		const r = run(1, 'XAG', -572, 'X-XWT', -572, 'cti');

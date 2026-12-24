@@ -640,11 +640,23 @@ export const CONTEXT: Record<
 		context:
 			'Wheat in England, 1177–1185: what the Exchequer paid for wheat bought for the king, most of it sent to Ireland, by the seam, from the Pipe Rolls of Henry II. Each year is the median of its purchases. The seam is taken as a quarter of 8 bushels and the penny as 1.35 g of silver, as for Clark’s later English prices; both are assumptions, so D. England stands for Europe from 1177; the years to Clark’s 1208 are joined (E).'
 	},
+	'bell-1910': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Wheat in Egypt in 699: 20 artabas to the solidus, from a papyrus. It is a rate for turning wheat owed as tax into money, and Ashtor’s table has a price two and a half times as high for the same year, so rated E.'
+	},
+	'snell-1982': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Wheat in Sumer in 2032 BCE: one merchant’s account, whose price in copper the editor converted into silver, in a year derived from the middle chronology, so rated E. It covers that year only. Its wheat cost 1.65 times its barley, the ratio also used to turn barley into wheat for 2100–416 BCE.'
+	},
 	'ashtor-1976': {
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
+			'Wheat in Egypt under the Umayyads, 706–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
 	},
 	'cdli-nbc-6641': {
 		group: 'fx',
@@ -1562,7 +1574,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Hired work in Babylon, 1749–1626 BCE: the mean silver wage of independent workers hired by the month, reign by reign, from one to five contracts each; about 22 to 70 days a shekel, rated D. For 2003–1850 BCE, the Laws of Eshnunna’s shekel a month for a hired man (about 1792 BCE), 30 days a shekel, rated E as it is later than those years.'
+			'Hired work in Babylon, 1749–1626 BCE: the mean silver wage of independent workers hired by the month, reign by reign, from one to five contracts each; about 22 to 70 days a shekel, rated D. For 2003–1850 BCE, the Laws of Eshnunna’s shekel a month for a hired man (about 1792 BCE), 30 days a shekel, rated E as it is later than those years. Also barley in 1749–1739 and 1729–1727 BCE, from six dated prices and one household’s account (D).'
 	},
 	'radner-2007': {
 		group: 'fx',
@@ -1796,7 +1808,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Gold’s worth in silver in Babylonia: red gold, the finest, at 8 shekels of silver under the Kassites and 12 after them (about 1103–943 BCE), when ordinary gold was worth half as much; naltar gold at 12 in the Neo-Babylonian period. Gold was a standard of value under the Kassites, and the later figures come from a few boundary stones, so rated E.'
+			'Gold’s worth in silver in Babylonia: red gold, the finest, at 8 shekels of silver under the Kassites and 12 after them (about 1103–943 BCE), when ordinary gold was worth half as much; naltar gold at 12 in the Neo-Babylonian period. Gold was a standard of value under the Kassites, and the later figures come from a few boundary stones, so rated E. Also one price of barley, in 733 BCE (D).'
 	},
 	'gelb-1991': {
 		group: 'fx',
@@ -1808,7 +1820,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru and barley at 2.23 and 2. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. The wheat covers its own years only; the two grains’ ratio (1.5 to 1.8) also turns barley into wheat for 1069–416 BCE. The article also gives the norm of the Kassite and post-Kassite periods, 90 litres of barley a shekel (2 shekels a kurru), used for barley in 1069–723 BCE (E), and dated valuations of about 1034 and 954 BCE (D).'
+			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru and barley at 2.23 and 2. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. The wheat covers its own years only; the two grains’ ratio (1.5 to 1.8) also turns barley into wheat for 2100–416 BCE. The article also gives the norm of the Kassite and post-Kassite periods, 90 litres of barley a shekel (2 shekels a kurru), used for barley in 1069–723 BCE (E), and dated valuations of about 1034 and 954 BCE (D).'
 	},
 	'dubberstein-1938': {
 		group: 'fx',

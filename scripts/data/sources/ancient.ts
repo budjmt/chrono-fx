@@ -2606,6 +2606,42 @@ export function barleyNorm(): AncientAnchor[] {
 		)
 	];
 }
+/**
+ * Barley under Samsu-iluna (Farber 2021), in shekels a gur of 300 litres, on the middle chronology:
+ * the median of the six prices of his years 1–11 (Table 3.1-4, read on the page image), and one
+ * account from Nippur (TMH 10, 105) for years 21–23. D: few documents. The same account's 5, 3 and 2
+ * shekels for years 15–20 (1735–1730 BCE) are left out, as wheat's famine prices are: dear years,
+ * soon after the revolts of years 12–14 (Farber, p. 255), from one tablet.
+ */
+const SAMSUILUNA_BARLEY_CITES = [
+	book(
+		'farber-2021',
+		102,
+		'The six actual barley price equivalencies for Samsu-iluna years 1-11 show that barley sold for approximately 0.40 shekels per gur for months 1-5, rising to roughly 0.66 shekels in months 6-12'
+	),
+	book('farber-2021', 106, ['Samsu-iluna years 21-23: 0.42 shekels/gur', '(1729-1727)'])
+];
+const gurGrams = (shekels: number) => (shekels * 8.33) / 3;
+const samsuilunaBarley = (): AncientAnchor[] => [
+	{
+		year: -1743,
+		span: 5,
+		value: perOunce(gurGrams(0.465)),
+		low: perOunce(gurGrams(0.83)),
+		high: perOunce(gurGrams(0.4)),
+		tier: 'D',
+		source: 'farber-2021',
+		note: `Barley in Babylonia, 1749–1739 BCE (Samsu-iluna’s years 1–11): six prices, 0.40 to 0.83 shekels of silver a gur of 300 litres, with a median of 0.465, ${gurGrams(0.465).toFixed(2)} g a hectolitre (derived, at 8.33 g a shekel). A cheap time, under half the norm. Dates on the middle chronology. ${citeText(SAMSUILUNA_BARLEY_CITES[0]!)}`
+	},
+	{
+		year: -1727,
+		span: 1,
+		value: perOunce(gurGrams(0.42)),
+		tier: 'D',
+		source: 'farber-2021',
+		note: `Barley at Nippur, 1729–1727 BCE (Samsu-iluna’s years 21–23): 0.42 shekels of silver a gur of 300 litres, ${gurGrams(0.42).toFixed(2)} g a hectolitre (derived, at 8.33 g a shekel). One household’s account. Dates on the middle chronology. ${citeText(SAMSUILUNA_BARLEY_CITES[1]!)}`
+	}
+];
 /** Grams of silver a hectolitre at `shekels` a kurru (180 litres) of 8.33 g, as the dataset's. */
 const kurruGrams = (shekels: number) => (shekels * 8.33) / 1.8;
 /**
@@ -2692,7 +2728,7 @@ function jursaBarley(datasetYears: Set<Year>): AncientAnchor[] {
 			high: perOunce(kurruGrams(sorted[0]!)),
 			tier: 'C',
 			source: 'jursa-2010',
-			note: `Barley in Babylonia, ${bce} BCE: ${median} shekels of silver a kurru${range}, ${kurruGrams(median).toFixed(1)} g a hectolitre (derived, at 180 litres a kurru and 8.33 g a shekel), from Jursa’s table of dated prices. ${JURSA_BARLEY_CITES.map(citeText).join(' ')}`
+			note: `Barley in Babylonia, ${bce} BCE: ${Number(median.toFixed(3))} shekels of silver a kurru${range}, ${kurruGrams(median).toFixed(1)} g a hectolitre (derived, at 180 litres a kurru and 8.33 g a shekel), from Jursa’s table of dated prices. ${JURSA_BARLEY_CITES.map(citeText).join(' ')}`
 		};
 	});
 }
@@ -2756,6 +2792,12 @@ const NINEVEH_BARLEY_CITES = [
 	]),
 	book('jursa-2010', 814, 'concern particularly difficult years')
 ];
+/** Barley in 733 BCE: a temple archive's price (BRM 1, 20), 108 litres a shekel, as Kleber gives it. D: one text. */
+const BARLEY_733_CITE = book(
+	'kleber-2016',
+	58,
+	'108 l barley / shekel of silver (BRM 1, 20 – 733 BC)'
+);
 function earlyBarley(): AncientAnchor[] {
 	const g = (shekels: number) => kurruGrams(shekels).toFixed(1);
 	const valued = (bce: number, king: string, doc: string): AncientAnchor => ({
@@ -2787,6 +2829,14 @@ function earlyBarley(): AncientAnchor[] {
 		},
 		valued(1034, 'Nabû-šuma-libūr’s 1st year', 'a sale of fields from Nippur (RA 77, 143ff.)'),
 		valued(954, 'Nabû-mukīn-apli’s 25th year', 'a boundary stone (BBSt 9, II 35)'),
+		{
+			year: -732,
+			span: 0,
+			value: perOunce(833 / 108),
+			tier: 'D',
+			source: 'kleber-2016',
+			note: `Barley in Babylonia, 733 BCE: 108 litres a shekel of silver in a temple archive, ${(833 / 108).toFixed(1)} g a hectolitre (derived, at 8.33 g a shekel). One text. ${citeText(BARLEY_733_CITE)}`
+		},
 		{
 			year: -719,
 			span: 20,
@@ -4893,12 +4943,13 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			reach: REACH,
 			anchors: [
 				egyptWheat(),
+				ur3Wheat(),
 				weszeliWheat(),
 				solonGrain(),
 				nbkEmmer(),
 				persepolisTarmu(),
 				...(await babylonWheatFromBarley(
-					[weszeliWheat(), solonGrain(), nbkEmmer(), persepolisTarmu()],
+					[ur3Wheat(), weszeliWheat(), solonGrain(), nbkEmmer(), persepolisTarmu()],
 					[egyptWheat()]
 				)),
 				athensWheat(),
@@ -4906,9 +4957,11 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...ptolemaicWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
+				egypt699Wheat(),
 				...ashtorEgyptWheat(),
 				frankfurtWheat(),
 				byzantineWheat(),
+				byzantineWheat1071(),
 				...byzantineDatedWheat(),
 				miletosWheat(),
 				...hyperpyronWheat(),
@@ -4961,7 +5014,13 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			id: 'X-XBL',
 			hub: 'XAG',
 			reach: REACH,
-			anchors: [...barleyNorm(), ...earlyBarley(), weszeliBarley(), ...(await babylonBarleyAll())]
+			anchors: [
+				...barleyNorm(),
+				...samsuilunaBarley(),
+				...earlyBarley(),
+				weszeliBarley(),
+				...(await babylonBarleyAll())
+			]
 		}
 	];
 }
@@ -6489,7 +6548,33 @@ const weszeliWheat = (): AncientAnchor => ({
 	note: `Wheat in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 4 and 3 shekels of silver a kurru among the goods paid for two fields, ${((3.5 * BABYLON_SHEKEL_G) / KURRU_HL).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.4 g a shekel). Valuations in a land sale, not market prices; barley in the same lists is 2 and 2.23 shekels. ${WESZELI_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
- * Wheat in Mesopotamia, 1595–416 BCE, from barley (the user's decisions of 2026-12-15): no wheat or
+ * Wheat in 2032 BCE (Šu-Suen's 6th year; the reign's first is 2037 BCE on the middle chronology):
+ * one merchant's account, SS6Lkl, in Snell (1982), wheat p. 138 and barley p. 140, read on the page
+ * images. E: one account, whose price in copper Snell turned into silver, in a derived year. Its
+ * wheat is 0.71 of a grain (še) of silver a litre and its barley 0.43: 1.65 to 1, the ratio
+ * `WHEAT_PER_BARLEY` takes from the boundary stone of about 964 BCE.
+ */
+const SNELL_WHEAT_CITE = read(
+	'Snell, D. C. (1982). Ledgers and Prices: Early Mesopotamian Merchant Accounts (Yale Near Eastern Researches 8). New Haven: Yale University Press, p. 138, read on the page image',
+	'https://babylonian-collection.yale.edu/sites/default/files/files/YNER%208%20Snell%2C%20Ledgers%20and%20Prices%20-%20Early%20Mesopotamian%20Merchant%20Accounts%2C%201982.PDF',
+	[
+		'One shekel silver fetches 253.52 quarts',
+		'converted here to še of silver per sìla by comparison'
+	]
+);
+const ur3Wheat = (): AncientAnchor => ({
+	year: -2031,
+	span: 0,
+	value: perOunce(833 / 253.52),
+	tier: 'E',
+	alone: true,
+	region: 'Mesopotamia',
+	source: 'snell-1982',
+	note: `Wheat in Sumer, 2032 BCE: 253.52 litres a shekel of silver, ${(833 / 253.52).toFixed(2)} g a hectolitre (derived, at a litre a sila and 8.33 g a shekel). It rests on one merchant’s account. The account gives the price in copper, and its editor converted it into silver. The year is derived too: the 6th of Šu-Suen, counted from 2037 BCE on the middle chronology. ${citeText(SNELL_WHEAT_CITE)}`
+});
+/**
+ * Wheat in Mesopotamia, 2100–1596 BCE (2026-12-24), from Ur III's barley norm and Samsu-iluna's
+ * prices, and 1595–416 BCE, from barley (the user's decisions of 2026-12-15): no wheat or
  * emmer price survives for most of these years in any source that could be read (Jursa leaves emmer
  * out; Vargyas 2001, which has it, could not be had), and Mesopotamia's prices are barley's. Each
  * barley point with a price of its own (the Kassite and post-Kassite norm and the valuations Weszeli
@@ -6502,7 +6587,7 @@ const weszeliWheat = (): AncientAnchor => ({
  * 614–574, 571, and 509–494 BCE at Persepolis.
  */
 const WHEAT_PER_BARLEY = { low: 1.5, mid: 1.65, high: 1.8 };
-const BARLEY_WHEAT_FROM: Year = -1594;
+const BARLEY_WHEAT_FROM: Year = -2099;
 const BARLEY_WHEAT_TO: Year = -415;
 /**
  * The parts of a barley point's span that no point of `keepOut` covers, each as a point: New Kingdom
@@ -6529,7 +6614,7 @@ async function babylonWheatFromBarley(
 	keepOut: AncientAnchor[]
 ): Promise<AncientAnchor[]> {
 	const covered = (year: Year) => direct.some((d) => Math.abs(year - d.year) <= d.span);
-	return [...earlyBarley(), ...(await babylonBarleyAll())]
+	return [...barleyNorm(), ...samsuilunaBarley(), ...earlyBarley(), ...(await babylonBarleyAll())]
 		.flatMap((b) => outside(b, keepOut))
 		.filter((b) => b.year >= BARLEY_WHEAT_FROM && b.year <= BARLEY_WHEAT_TO && !covered(b.year))
 		.map((b) => {
@@ -6546,7 +6631,7 @@ async function babylonWheatFromBarley(
 				tier: 'E',
 				region: 'Mesopotamia',
 				source: b.source,
-				note: `Wheat in Mesopotamia, ${b.span ? `${Math.round(1 - b.year - b.span)}–${Math.round(1 - b.year + b.span)}` : 1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). No wheat price survives for these years. ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
+				note: `Wheat in Mesopotamia, ${b.span ? `${Math.round(1 - b.year - b.span)}–${Math.round(1 - b.year + b.span)}` : 1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). ${b.year < -1594 ? 'An account of 2032 BCE has the same ratio, 0.71 to 0.43 še of silver a litre (Snell 1982, pp. 138 and 140). No other wheat price was found for these years.' : 'No wheat price survives for these years.'} ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
 			};
 		});
 }
@@ -8671,6 +8756,20 @@ const byzantineWheat = (): AncientAnchor =>
 	);
 
 /**
+ * 1071 and 1072, between the usual price's years and Miletos's 1073: the usual price carried on, E.
+ * Morrisson and Cheynet end it at the crises of Michael VII's reign (1071–78), whose own prices
+ * they call tricky (p. 823, n. 19), so those are not used.
+ */
+const byzantineWheat1071 = (): AncientAnchor =>
+	byzantine(
+		[1071, 1072],
+		(12 * MODIOS_LITRES) / 100,
+		'E',
+		`Wheat in Constantinople, 1071–1072, at the usual price of the years before: 12 sea modioi of ${MODIOS_LITRES} litres to the gold coin, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres. An estimate: the price held until the crises of Michael VII’s reign (1071–78), and no year is given for its end.`,
+		BYZANTINE_WHEAT_CITES
+	);
+
+/**
  * Dated normal prices in Constantinople within 800–1070, from Morrisson and Cheynet's Table 5 (in
  * modioi thalassioi a nomisma, as they reduce them): under Basil I (867–886), 12 to the nomisma
  * (Skylitzes; 2 in the crisis before); 960, 8, "normal price" (Symeon Magistros); about 963, a load
@@ -8751,7 +8850,7 @@ const miletosWheat = (): AncientAnchor =>
 		SOLIDUS_STANDARDS
 	);
 /**
- * Wheat in Egypt under the Umayyads, 699–799, from Ashtor (1976), p. 93's table "Wheat prices in
+ * Wheat in Egypt under the Umayyads, 706–799 (699 is Bell's, below), from Ashtor (1976), p. 93's table "Wheat prices in
  * Egypt under the reign of the caliphs", read from the page images of the archive.org lending copy
  * (R-088, 2026-12-15). His prices are fractions of a dinar for an "irdabb (= 6 waibas)", which he
  * takes as "apparently of 109.6875 kg" (p. 94). The rows of 699–743 come from the Greek papyri
@@ -8772,7 +8871,6 @@ const ASHTOR_1976_IRDABB = read(
 	'This table shows clearly that the price of an irdabb, apparently of 109.6875 kg, in the eighth century was 1/13–1/10 dinar'
 );
 const ASHTOR_EGYPT_WHEAT: [years: [Year, Year], irdabbs: number, row: string][] = [
-	[[699, 699], 8, '699: ⅛ dinar'],
 	[[706, 707], 12, '706–707: 1/12 dinar'],
 	[[709, 709], 13, '709: 1/13 dinar'],
 	[[715, 715], 10, '715: 1/10 dinar'],
@@ -8780,6 +8878,31 @@ const ASHTOR_EGYPT_WHEAT: [years: [Year, Year], irdabbs: number, row: string][] 
 	[[700, 799], 10, '8th cent.: 1/10 dinar']
 ];
 const ASHTOR_IRDABB_KG = 109.6875;
+/**
+ * 699: 20 artabas a solidus in a papyrus of the Rainer collection (PERF 587), as Bell gives it twice
+ * (p. xxxviii and the note on P.Lond. 1335, line 11), where Ashtor's table has ⅛ dinar. Bell's, since
+ * he names the papyrus and its measure; Ashtor's is the range's low end. E: the two disagree, and
+ * Bell's rates are those at which wheat owed as tax was turned into money.
+ */
+const BELL_1910_WHEAT = read(
+	'Bell, H. I. (1910). Greek Papyri in the British Museum: Catalogue, with Texts, vol. IV: The Aphrodito Papyri. London: British Museum, p. xxxviii, read on the page image',
+	'https://archive.org/details/greekpapyriinbri04brituoft',
+	['In A.D. 699 it was 1 s. per 20 artabas', 'which may have been different from the market prices']
+);
+function egypt699Wheat(): AncientAnchor {
+	const k = (ARTABA_HL * TROY_OUNCE) / (4.25 * 0.98);
+	return {
+		year: 699,
+		span: 0,
+		value: 20 * k,
+		low: 8 * k,
+		high: 20 * k,
+		tier: 'E',
+		source: 'bell-1910',
+		note: `Wheat in Egypt, 699: 20 artabas to the solidus in a papyrus (PERF 587), as Bell gives it. At ${(ARTABA_HL * 100).toFixed(1)} litres an artaba that is ${(20 * ARTABA_HL).toFixed(2)} hectolitres (derived). Ashtor’s table has ⅛ dinar an irdabb for the year, two and a half times as dear, which is the range’s other end. Bell’s is a rate for turning wheat owed as tax into money, perhaps not the market’s. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[BELL_1910_WHEAT, ASHTOR_1976_TABLE].map(citeText).join(' ')}`,
+		hub: 'XAU'
+	};
+}
 function ashtorEgyptWheat(): AncientAnchor[] {
 	const dinarsPerOunce = TROY_OUNCE / (4.25 * 0.98);
 	const artaba = (n: number) => n * ARTABA_HL;
@@ -8792,7 +8915,7 @@ function ashtorEgyptWheat(): AncientAnchor[] {
 		high: irdabb(n) * dinarsPerOunce,
 		tier: 'E',
 		source: 'ashtor-1976',
-		note: `Wheat in Egypt, ${row} an irdabb (Ashtor’s table). Read as the papyri’s artaba of ${ARTABA_HL * 100} litres, ${artaba(n).toFixed(2)} hectolitres a dinar; at Ashtor’s irdabb, “apparently of ${ASHTOR_IRDABB_KG} kg”, ${irdabb(n).toFixed(2)} (derived, at ${KG_PER_HECTOLITRE.toFixed(1)} kg a hectolitre). The artaba continues Harper’s Egyptian prices to 674; the unit is inferred. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map(citeText).join(' ')}`,
+		note: `Wheat in Egypt, ${row} an irdabb (Ashtor’s table). Read as the papyri’s artaba of ${(ARTABA_HL * 100).toFixed(1)} litres, ${artaba(n).toFixed(2)} hectolitres a dinar; at Ashtor’s irdabb, “apparently of ${ASHTOR_IRDABB_KG} kg”, ${irdabb(n).toFixed(2)} (derived, at ${KG_PER_HECTOLITRE.toFixed(1)} kg a hectolitre). The artaba continues Harper’s Egyptian prices to 674; the unit is inferred. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map(citeText).join(' ')}`,
 		hub: 'XAU'
 	}));
 }
@@ -14835,6 +14958,13 @@ export const ANCIENT_CITES = [
 	})),
 	...NBK_EMMER_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 571 BCE (Babylonia, emmer)', cite })),
 	...JURSA_BARLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 617–487 BCE (Jursa)', cite })),
+	...SAMSUILUNA_BARLEY_CITES.map((cite) => ({
+		label: 'ANCIENT X-XBL 1749–1727 BCE (Farber)',
+		cite
+	})),
+	{ label: 'ANCIENT X-XBL 733 BCE (Kleber)', cite: BARLEY_733_CITE },
+	{ label: 'ANCIENT X-XWT 2032 BCE (Snell)', cite: SNELL_WHEAT_CITE },
+	{ label: 'ANCIENT X-XWT 699 (Bell)', cite: BELL_1910_WHEAT },
 	...WESZELI_BARLEY_CITES.map((cite) => ({
 		label: 'ANCIENT X-XBL about 964 BCE (Babylonia)',
 		cite

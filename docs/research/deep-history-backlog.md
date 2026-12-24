@@ -77,7 +77,7 @@ yet checked**; each one needs its quote before it enters the data.
         World Bank's US hard red winter wheat from 1960, at 77.23 kg a hectolitre (Wikipedia, "Bushel"); "now" is
         its latest year, as no live rate quotes wheat. The hold step is C: wheat stands for all prices. Offered when a
         side is pinned before 1500; the automatic choices take it before weight of metal, which is then the comparison.
-        Wheat now runs from 1595 BCE (R-088). The stretches that rest on barley, joins or one notional value, and the
+        Wheat now runs from 2100 BCE (R-088; before 1595 BCE from barley, E, since 2026-12-24). The stretches that rest on barley, joins or one notional value, and the
         years with no result, are listed for research in [R-090](BACKLOG.md#r-090) (2026-12-15).
   - [ ] **Barley, rice:** the same for Mesopotamia and East Asia.
   - [x] **Labour** (done 2026-12-06: method `labour`, "In days of work"; `X-XWG`, a day of unskilled work). How
