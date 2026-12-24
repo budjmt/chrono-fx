@@ -452,7 +452,11 @@
 							{#if c.validTo !== undefined}
 								<span class="years">{formatYears(firstYear(c), c.validTo)}</span>
 							{:else if firstYear(c) !== undefined}
-								<span class="years">since {formatYear(firstYear(c)!)}</span>
+								<!-- An asset's first price, not when it began. -->
+								<span class="years">
+									{c.asset ? 'prices from' : 'since'}
+									{formatYear(firstYear(c)!)}
+								</span>
 							{/if}
 						</li>
 					{/each}

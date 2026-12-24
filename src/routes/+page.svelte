@@ -684,15 +684,22 @@
 			return year === undefined ? [] : [{ year, name: nameOf(conv.codeIn(side, year)) }];
 		})[0]
 	);
+	/** A digital asset has a price for each day, but the other money no rate as fine (R-148). */
+	const assetDayWithoutRate = $derived.by(() => {
+		const r = conv.result;
+		if (!conv.needsAssets || r.ok || r.reason !== 'no-history-rate' || !r.month) return undefined;
+		return `${nameOf(r.currency)} has no exchange rate here for ${formatPeriod(r)} itself. Choose the whole year, or US dollars.`;
+	});
 	const failure = $derived(
 		conv.result.ok
 			? undefined
 			: monthWanted
 				? `There is no figure for the whole of ${formatYear(monthWanted.year)} for ${monthWanted.name}, only for its months. Choose a month of ${formatYear(monthWanted.year)}.`
-				: describeFailure(conv.result, {
+				: (assetDayWithoutRate ??
+					describeFailure(conv.result, {
 						currencyName: (id) => index.get(id)?.name ?? id,
 						economyName: (id) => conv.history?.economies[id]?.name ?? id
-					})
+					}))
 	);
 
 	/** F6: say when a side was taken as a predecessor or successor. */
