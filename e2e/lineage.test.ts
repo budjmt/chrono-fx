@@ -221,7 +221,7 @@ test('commodities start where their figures begin, wheat after barley', async ({
 	const barley = dialog.getByRole('button', { name: /^3300 BCE: Barley.*its figures begin here/ });
 	await expect(barley).toHaveText('XBL');
 	await expect(
-		dialog.getByRole('button', { name: /^1595 BCE: Wheat.*its figures begin here/ })
+		dialog.getByRole('button', { name: /^2100 BCE: Wheat.*its figures begin here/ })
 	).toHaveText('XWT');
 	await dialog.getByRole('button', { name: /^2450 BCE: Gold/ }).click();
 	await expect(page.locator('.card-pop .about')).toContainText('It is a commodity');

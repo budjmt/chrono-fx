@@ -362,7 +362,7 @@ test.describe('time dimension (M2)', () => {
 		const search = page.getByRole('searchbox', { name: 'Search sources' });
 		// Every Wikipedia article counts, once, however many changes cite it.
 		const count = page.locator('.sources .count');
-		await expect(count).toContainText(/^\s*\d{3} unique sources, \d{3,} citations/);
+		await expect(count).toContainText(/^\s*\d{3,} unique sources, \d{3,} citations/);
 		// The year leaves out the Costa Rican real, whose article also names the peso.
 		await search.fill('Costa Rican peso 1896 wikipedia');
 		await expect(count).toContainText('1 unique source, ');
@@ -917,9 +917,8 @@ test.describe('year sliders', () => {
 	test('offers "In barley" for Babylonian money, and picks it where wheat has no price', async ({
 		page
 	}) => {
-		// 1700 BCE: Babylon's barley has a price there (the Ur III norm, E) and no wheat price
-		// reaches it (wheat from barley starts at the fall of Babylon, 1595 BCE).
-		await page.goto('/?from=XBS&fromYear=1700BCE&to=USD&amount=1');
+		// 2200 BCE: barley has a price there and wheat has none (it starts in 2100 BCE, R-088, R-090).
+		await page.goto('/?from=XBS&fromYear=2200BCE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const barley = page.getByRole('radio', { name: /^In barley/ });
 		await expect(barley).toBeVisible();
@@ -952,7 +951,8 @@ test.describe('year sliders', () => {
 	}) => {
 		await page.goto('/?from=JPM&fromYear=1818&to=JPM&toYear=1819&amount=150.4&method=rice');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-		await expect(page.locator('.summary')).toContainText('134');
+		// Higo rice, 104.8 monme in 1818 and 97.4 in 1819 (R-143).
+		await expect(page.locator('.summary')).toContainText('139.78');
 		await expect(page.getByRole('radio', { name: /^In rice/ })).toBeChecked();
 		await expect(page.getByRole('radio', { name: /^In bread/ })).toHaveCount(0);
 		// Magyar Nemzeti Bank: 200 million tax pengő became one forint on 1 August 1946.
