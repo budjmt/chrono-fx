@@ -3231,3 +3231,13 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   The UN marks a year where two indices were linked with a dash on each side; such years are joined, not broken. The 14th yearbook's 35 for Saigon in 1949 is 1948's figure.
 - **Czechoslovak prices (2026-12-24, R-154):** `sources/czech-prices.ts`, C. The UN yearbooks' index of state prices, 1953–89, joined at 1990 by the 38th issue
   (113 and 124, 1980 = 100), and Prague's cost of living, 1929–48, apart from it.
+- **Nine more currencies, and two carried further back (2026-12-24, R-140):** by silver, the Moroccan mithqal (`X-MAM`), the Zurich gulden (`X-CHZ`),
+  the Golden Horde's dang (`X-XGH`), the Ilkhanid dinar (`X-XIK`) and the medieval Serbian dinar (`X-RSM`); by a rate, Liberia's first dollar
+  (`X-LRL`), the Transvaal's paper pound (`X-ZAT`), the Kongo's nzimbu (`X-AOZ`) and Sichuan's paper money (`X-CNQ`). The Danish mark now
+  starts in 1231 and the Afghan rupee in 1747. Tiers, gaps and what was left out:
+  [REPORT.md](investigations/R-140-missing-currencies/REPORT.md). Code: `scripts/data/sources/missing-currencies.ts`.
+  Terms: Dansk Mønt (danskmoent.dk), which transcribes Hauberg, Galster and Wilcke, asks for a link and non-commercial use; each citation links to it.
+  The Khalili Collections' catalogue is under copyright: only coin weights are taken, as facts.
+- **North Vietnam's đồng, the first won and the royal kip (2026-12-24, R-024):** official rates, C. `X-VNO` 1958 and `X-VNH` 1959–69, and the won of
+  1958, from the DDR's yearbooks (`stjb-ddr-1957`, `stjb-ddr-1970`); the kip of 1958, 1972–74 and 1976 from the US Treasury's _Reporting Rates of
+  Exchange_ (govinfo.gov, a US government work).

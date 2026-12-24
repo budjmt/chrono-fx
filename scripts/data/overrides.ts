@@ -685,6 +685,16 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-VAT': ['US'], // R-142
 	'X-MDT': ['US'], // R-142
 	'X-JPS': ['JP'], // R-143
+	// R-140
+	'X-MAM': ['MA'],
+	'X-LRL': ['LR'],
+	'X-ZAT': ['ZA'],
+	'X-AOZ': ['AO', 'CD', 'CG'], // the Kingdom of Kongo
+	'X-CHZ': ['CH'],
+	'X-XGH': ['RU', 'UA', 'KZ'], // the lower Volga, the Crimea and the steppe
+	'X-XIK': ['IR', 'IQ', 'AZ', 'AM', 'GE', 'TR', 'AF', 'TM'],
+	'X-CNQ': ['CN'],
+	'X-RSM': ['RS'],
 	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)

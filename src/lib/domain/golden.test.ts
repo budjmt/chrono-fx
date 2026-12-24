@@ -2559,6 +2559,68 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-CNP', 1510, 'XAG', 1510, 'cti').ok).toBe(false);
 	});
 
+	it('values the currencies R-139 left without a figure (R-140)', () => {
+		const OZ = 31.1034768;
+		const at = (id: string, y: number, to = 'XAG') => run(1, id, y, to, y, 'cti');
+		const of = (id: string, y: number) => amount(at(id, y)) * OZ;
+		const table: [string, number, number, string][] = [
+			['X-MAM', 1808, 19.554, 'C'], // eight-tenths of the dollar's 24.443 g
+			['X-MAM', 1822, 18.106, 'C'],
+			['X-MAM', 1837, 15.277, 'C'],
+			['X-MAM', 1852, 12.222, 'B'],
+			['X-DKM', 1231, 70.16, 'D'], // three marks of pennies to 210.5 g
+			['X-DKM', 1282, 42.09, 'D'],
+			['X-DKM', 1320, 21.05, 'D'],
+			['X-DKM', 1424, 30.4, 'D'],
+			['X-DKM', 1513, 12.0, 'C'],
+			['X-DKM', 1524, 9.15, 'C'],
+			['X-DKM', 1535, 3.595, 'D'],
+			['X-CHZ', 1425, 29.96, 'D'],
+			['X-CHZ', 1780, 10.44, 'C'],
+			['X-CHZ', 1821, 10.627, 'B'],
+			['X-CHZ', 1851, 10.5, 'A'],
+			['X-XGH', 1325, 1.4155, 'D'],
+			['X-XGH', 1405, 0.8925, 'D'],
+			['X-XIK', 1300, 12.528, 'D'],
+			['X-XIK', 1345, 4.098, 'D'],
+			['X-RSM', 1280, 2.01, 'C'],
+			['X-RSM', 1343, 1.1317, 'C']
+		];
+		for (const [id, y, grams, tier] of table) {
+			near(of(id, y), grams, 1e-3);
+			expect(at(id, y)).toMatchObject({ tier });
+		}
+		near(amount(at('X-LRL', 1850, 'USD')), 1, 1e-6);
+		near(1 / amount(at('X-LRL', 1876, 'USD')), 1.4555, 1e-3); // 85,000 dollars for £12,000
+		near(1 / amount(at('X-LRL', 1893, 'USD')), 4, 1e-6);
+		expect(at('X-LRL', 1878, 'USD')).toMatchObject({ tier: 'D' });
+		near(1 / amount(at('X-ZAT', 1868, 'GBP')), 3.3333, 1e-3);
+		near(1 / amount(at('X-ZAT', 1871, 'GBP')), 4, 1e-6);
+		near(1 / amount(at('X-AOZ', 1692, 'X-PTR')), 25, 1e-6); // 20,000 shells to 800 réis
+		near(1 / amount(at('X-AOZ', 1782, 'X-PTR')), 20, 1e-6);
+		near(1 / amount(at('X-CNQ', 1147, 'X-CNW')), 1 / 400, 1e-6);
+		expect(at('X-CNQ', 1147, 'X-CNW')).toMatchObject({ tier: 'D' });
+		expect(at('X-CNQ', 1210, 'X-CNW')).toMatchObject({ tier: 'E' });
+		near(1 / amount(at('X-AFR', 1836, 'GBP')), 14.375, 1e-6);
+		near(1 / amount(at('X-AFR', 1898, 'GBP')), 20, 1e-6);
+		// Years without a figure stay empty: nothing is joined across them.
+		for (const [id, y] of [
+			['X-MAM', 1865],
+			['X-LRL', 1865],
+			['X-LRL', 1883],
+			['X-AOZ', 1553], // no value for the real before 1688
+			['X-DKM', 1380],
+			['X-DKM', 1538],
+			['X-CHZ', 1600],
+			['X-CHZ', 1800],
+			['X-XGH', 1380],
+			['X-CNQ', 1180],
+			['X-RSM', 1300],
+			['X-AFR', 1845]
+		] as const)
+			expect(at(id, y, 'XAG').ok).toBe(false);
+	});
+
 	it('values the older currencies whose fineness was found later (R-137)', () => {
 		const OZ = 31.1034768;
 		const of = (id: string, y: number, metal = 'XAG') =>
@@ -6236,12 +6298,34 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 		near(amount(run(350, 'X-SVP', 1958, 'USD', 1958, 'cti')), 10, 1e-9);
 	});
 
-	it('leaves out the years with several rates in force', () => {
+	it('gives the kip’s years of change by days, and leaves out 1975 (R-024, 2026-12-24)', () => {
+		const kip = (y: number) => run(1, 'USD', y, 'X-LRK', y, 'cti');
+		near(amount(kip(1958)), (282 * 35 + 83 * 80) / 365, 1e-6); // 45.23
+		near(amount(kip(1972)), (100 * 240 + 266 * 605) / 366, 1e-6); // 505.3
+		near(amount(kip(1973)), 605, 1e-6);
+		near(amount(kip(1976)), 1200, 1e-6); // the first half-year
+		expect(kip(1973)).toMatchObject({ tier: 'C' });
+		expect(kip(1975).ok).toBe(false);
+	});
+
+	it('values North Vietnam’s two đồng and the first won of 1958 (R-024, 2026-12-24)', () => {
+		const rate = (id: string, y: number) => run(1, 'USD', y, id, y, 'cti');
+		near(amount(rate('X-VNO', 1958)), 2941.18, 1e-4); // 1,000 to 1.36 roubles, at 4 to the dollar
+		near(amount(rate('X-VNH', 1965)), 2.944, 1e-3); // 100 to 30.60 roubles, at 1.11 dollars each
+		near(amount(rate('X-KPA', 1958)), 120.12, 1e-4); // 100 to 3.33 roubles
 		for (const [id, y] of [
-			['X-LRK', 1958],
-			['X-LRK', 1973]
+			['X-VNO', 1958],
+			['X-VNH', 1965],
+			['X-KPA', 1958]
 		] as const)
-			expect(run(100, id, y, 'USD', y, 'cti').ok).toBe(false);
+			expect(rate(id, y)).toMatchObject({ ok: true, tier: 'C' });
+		expect(rate('X-VNO', 1955).ok).toBe(false);
+		expect(rate('X-VNH', 1972).ok).toBe(false);
+		// Not on the South's prices.
+		expect(run(1, 'X-VNH', 1960, 'X-VNH', 1965).ok).toBe(false);
+		const vn = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to)?.ratio;
+		expect([vn('X-VNO', 'X-VNH'), vn('X-VNH', 'VNN'), vn('X-VNL', 'VNN')]).toEqual([1000, 1, 0.8]);
 	});
 });
 

@@ -103,6 +103,13 @@ import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './sei
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
+import {
+	DANISH_MARK_BEFORE_1541,
+	KABUL_RUPEE,
+	MISSING_CITES,
+	MISSING_CURRENCIES,
+	MISSING_SERIES
+} from './missing-currencies.js';
 import { TRADE_UNITS, TRADE_UNIT_CITES, TRADE_UNIT_SERIES } from './trade-units.js';
 import { cachedSheets } from './xlsx.js';
 
@@ -117,6 +124,7 @@ export const ANCIENT: Currency[] = [
 	...CONTINENTAL,
 	...PAPER_LIVRES,
 	...TRADE_UNITS,
+	...MISSING_CURRENCIES,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',
@@ -1200,8 +1208,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// 16 skilling; the rigsdaler courant of 6 marks (X-DKC) from 1713.
-		validFrom: 1541,
+		// 240 pennies, then 16 skilling from 1397; the rigsdaler courant of 6 marks (X-DKC) from 1713.
+		// Valued from King Valdemar's survey of 1231 (R-140); Allen and Unger's series begins in 1541.
+		validFrom: 1231,
 		validTo: 1712,
 		kind: 'national',
 		metal: 'XAG',
@@ -3859,7 +3868,7 @@ export interface AncientAnchor {
 export interface AncientSeries {
 	id: string;
 	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
-	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT' | 'X-JPR';
+	hub: 'XAG' | 'XAU' | 'USD' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT' | 'X-JPR' | 'X-PTR';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -5267,7 +5276,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 						}
 					: s.id === 'X-ESR'
 						? { ...s, anchors: [...s.anchors, ...anchorsOf(VELLON_STANDARDS)].sort(byYear) }
-						: s
+						: s.id === 'X-DKM'
+							? { ...s, anchors: [...DANISH_MARK_BEFORE_1541, ...s.anchors] }
+							: s
 		),
 		{
 			id: 'X-XWT',
@@ -14549,7 +14560,7 @@ const AFGHAN_RUPEE_SILVER: Standard[] = [
 		years: [1919, 1922],
 		grams: 9 / 1.1,
 		tier: 'D',
-		how: 'The last rupee coins, of Amanullah Khan’s reign: the afghani of 9 g of silver is quoted at 1 rupee 6 paisas (1.1 rupees, 60 paisas to the rupee) “based on the silver contents of the last rupee coins”, so the rupee held about 8.18 g (derived). Earlier rupees, from 1891, are not given.',
+		how: 'The last rupee coins, of Amanullah Khan’s reign: the afghani of 9 g of silver is quoted at 1 rupee 6 paisas (1.1 rupees, 60 paisas to the rupee) “based on the silver contents of the last rupee coins”, so the rupee held about 8.18 g (derived). The rupees of 1899–1918 have no figure.',
 		cites: [
 			wiki('Afghan afghani', [
 				'The rate of conversion from the rupee is sometimes quoted as 1 afghani = 1 rupee 6 paisas, based on the silver contents of the last rupee coins and the first afghani coins.',
@@ -15063,7 +15074,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BOS', hub: 'XAG', reach: 0, anchors: anchorsOf(SOL_STANDARDS) },
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
-	{ id: 'X-AFR', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHAN_RUPEE_SILVER) },
+	{
+		id: 'X-AFR',
+		hub: 'XAG',
+		reach: 0,
+		anchors: [...KABUL_RUPEE, ...anchorsOf(AFGHAN_RUPEE_SILVER)]
+	},
 	{ id: 'X-AOM', hub: 'XAU', reach: 0, anchors: anchorsOf(ANGOLAN_REAL) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
 	{ id: 'COP', hub: 'XAG', reach: 0, anchors: anchorsOf(COLOMBIA_REALES) },
@@ -15079,6 +15095,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,
 	...TRADE_UNIT_SERIES,
+	...MISSING_SERIES,
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -15103,6 +15120,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 
 export const ANCIENT_CITES = [
 	...TRADE_UNIT_CITES,
+	...MISSING_CITES,
 	...CONTINENTAL_CITES.map((cite, i) => ({
 		label: `ANCIENT X-USC (Phillips, Bullock) ${i}`,
 		cite

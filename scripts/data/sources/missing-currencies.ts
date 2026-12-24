@@ -1,0 +1,971 @@
+/**
+ * Currencies R-139 found without a cited value, valued later (R-140): the Moroccan mithqal, Liberia's
+ * and the Transvaal's paper, the Kongo's nzimbu, the Zurich gulden, the Golden Horde's dang, the Ilkhanid
+ * dinar, Sichuan's paper money and the medieval Serbian dinar; with the Danish mark before 1541 and
+ * the Kabul rupee before 1919. Years without a figure are left empty: only the mithqal's of 1817–1852
+ * and the Transvaal's of 1869 are joined. The evidence, with what was left out, is in
+ * docs/research/investigations/R-140-missing-currencies/REPORT.md.
+ */
+import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
+import { book, citeText, doc, read, type Citation } from '../cite.js';
+import type { AncientAnchor, AncientSeries } from './ancient.js';
+import { TROY_OUNCE } from './bullion.js';
+
+export const MISSING_CURRENCIES: Currency[] = [
+	{
+		id: 'X-MAM',
+		name: 'Moroccan mithqal',
+		aliases: [
+			'mithqal',
+			'mitkal',
+			'metical',
+			'ducat',
+			'okia',
+			'uqiya',
+			'blanquil',
+			'Morocco',
+			'Fez'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Moulay Ismail's (1672–1727), as ten dirhams, to the rial of 1882; valued 1800–1852 and 1879.
+		validFrom: 1672,
+		validTo: 1881,
+		kind: 'national'
+	},
+	{
+		id: 'X-LRL',
+		name: 'Liberian dollar (1847–1907)',
+		aliases: ['Liberian paper currency', 'Liberia', 'Monrovia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		validFrom: 1847,
+		validTo: 1907,
+		kind: 'national',
+		wiki: 'Liberian dollar'
+	},
+	{
+		id: 'X-ZAT',
+		name: 'Transvaal pound (1865–1873)',
+		aliases: [
+			'South African Republic',
+			'Transvaal',
+			'paper pound',
+			'mandaten',
+			'Pretoria',
+			'South Africa'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// The first notes, of 3 July 1865, were in rixdollars, and from 1866 in pounds.
+		validFrom: 1865,
+		validTo: 1873,
+		kind: 'national'
+	},
+	{
+		id: 'X-AOZ',
+		name: 'Nzimbu (Kongo shell money)',
+		aliases: [
+			'nzimbu',
+			"n'zimbu",
+			'zimbo',
+			'njimbo',
+			'shell money',
+			'lufuku',
+			'cofo',
+			'funda',
+			'Kongo',
+			'Luanda'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		validFrom: 1540,
+		validTo: 1782,
+		kind: 'national',
+		wiki: 'Shell money'
+	},
+	{
+		id: 'X-CHZ',
+		name: 'Zurich gulden',
+		aliases: ['gulden', 'Zürich', 'Zürcher Gulden', 'florin', 'Schilling', 'Pfund', 'Switzerland'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		validFrom: 1425,
+		validTo: 1851,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XGH',
+		name: 'Golden Horde dang',
+		aliases: [
+			'dang',
+			'dirham',
+			'yarmaq',
+			'asper',
+			'Golden Horde',
+			'Jochid',
+			'Juchid',
+			'Sarai',
+			'Özbek Khan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		validFrom: 1310,
+		validTo: 1410,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XIK',
+		name: 'Ilkhanid dinar',
+		aliases: [
+			'dinar',
+			'dirham',
+			'Ilkhanate',
+			'Ilkhans',
+			'Ghazan',
+			'Tabriz',
+			'Mongol Iran',
+			'Persia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Ghazan's reform of AH 696 (1296–97) to the last coins measured here, of AH 747.
+		validFrom: 1297,
+		validTo: 1346,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-CNQ',
+		name: 'Sichuan paper money (jiaozi and qianyin)',
+		aliases: [
+			'jiaozi',
+			'交子',
+			'qianyin',
+			'錢引',
+			'钱引',
+			'Exchange Notes',
+			'Coin Vouchers',
+			'Song dynasty',
+			'Chengdu'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The state's issue, from the office founded in 1023, to the reform of 1256.
+		validFrom: 1024,
+		validTo: 1256,
+		kind: 'national',
+		wiki: 'Jiaozi (currency)'
+	},
+	{
+		id: 'X-RSM',
+		name: 'Serbian dinar (medieval)',
+		aliases: [
+			'dinar',
+			'grosso',
+			'perper',
+			'Nemanjić',
+			'Stefan Dušan',
+			'Serbian Despotate',
+			'Brskovo'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// King Dragutin's dinar of 1276 to the end of the Despotate; valued to 1345.
+		validFrom: 1276,
+		validTo: 1459,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Serbian dinar'
+	}
+];
+
+const CITES: { label: string; cite: Citation }[] = [];
+interface Point {
+	years: [Year, Year];
+	/** Units of the currency per unit of the hub. */
+	value: number;
+	low?: number;
+	high?: number;
+	tier: Tier;
+	source: string;
+	how: string;
+	cites: Citation[];
+	hub?: string;
+	/** Never joined to its neighbours (SeriesAnchor.alone). */
+	alone?: true;
+}
+const points = (id: string, list: Point[]): AncientAnchor[] =>
+	list.map(({ years: [from, to], how, cites, ...p }) => {
+		for (const cite of cites) CITES.push({ label: `MISSING ${id} ${from}–${to}`, cite });
+		return {
+			...p,
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			note: `${how} ${cites.map(citeText).join(' ')}`
+		};
+	});
+const ia = (item: string) => `https://archive.org/details/${item}`;
+const round = (n: number, digits = 4) => +n.toPrecision(digits);
+/** Units to a troy ounce of silver, from the grams in one. */
+const perOunce = (grams: number) => TROY_OUNCE / grams;
+
+// ── The Moroccan mithqal ──────────────────────────────────────────────────────
+/** The Spanish dollar's silver as the app has it from 1772 (SPDOLLAR_STANDARDS). */
+const DOLLAR = 24.443;
+const mithqal = (
+	years: [Year, Year],
+	perDollar: number,
+	p: Omit<Point, 'years' | 'value'>
+): Point => ({
+	years,
+	value: perOunce(DOLLAR / perDollar),
+	...p,
+	how: `${p.how} At the app’s 24.443 g of silver to the Spanish dollar, ${round(DOLLAR / perDollar)} g a mithqal (derived).`
+});
+const NOBACK = (quote: string | string[]) =>
+	read(
+		'Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch. Leipzig: Brockhaus, pp. 194–195, “Fez”',
+		ia('10291470bsb'),
+		quote
+	);
+const NOBACK_RISE = [
+	'vor 30 Jahren',
+	'13½ Uckien oder 1 7/20 Mitskal, vor 15 Jahren 16 oder 1⅗ Mitskal'
+];
+const COUNTED_BACK =
+	'The book gives no year, only “30 years ago” and “15 years ago”: the year is counted back from the 1852 it goes on to (inference).';
+const MATHEWS = (quote: string | string[]) =>
+	read(
+		'Mathews, F. A., report from Tangier, 9 July 1879, in Papers relating to the Foreign Relations of the United States, 1879, document 401, p. 843',
+		'https://history.state.gov/historicaldocuments/frus1879/d401',
+		quote
+	);
+const MITHQAL: Point[] = [
+	mithqal([1800, 1817], 1.25, {
+		tier: 'C',
+		source: 'jackson-1809',
+		how: 'Eight-tenths of a dollar, by Jackson about 1800–08, and 12½ ounces to the dollar at Saffi about 1817, by Meakin: 1.25 mithqals of 10 ounces (derived).',
+		cites: [
+			read(
+				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
+				ia('accountofempireo00jack'),
+				'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+			),
+			read(
+				'Meakin, B. (1901). The Land of the Moors. London: Swan Sonnenschein, p. 193',
+				ia('landofmoorscompr00meakuoft'),
+				'At that period the dollar was worth only 12½ okiat, and the peseta passed for 2½.'
+			)
+		]
+	}),
+	mithqal([1822, 1822], 1.35, {
+		tier: 'C',
+		source: 'noback-1858',
+		how: `About 1822, 13½ ounces to the Spanish dollar, or 1.35 mithqals. ${COUNTED_BACK} A London handbook of 1821 has 54 blanquils of four to the ounce, the same.`,
+		cites: [NOBACK(NOBACK_RISE), book('kelly-cambist-1821', 260, 'The Blankeel, 54 ditto ditto.')]
+	}),
+	mithqal([1837, 1837], 1.6, {
+		tier: 'C',
+		source: 'noback-1858',
+		how: `About 1837, 16 ounces to the Spanish dollar, or 1.6 mithqals. ${COUNTED_BACK}`,
+		cites: [NOBACK(NOBACK_RISE)]
+	}),
+	mithqal([1852, 1852], 2, {
+		tier: 'B',
+		source: 'noback-1858',
+		how: 'The rate fixed at the start of 1852: 20 ounces to the Spanish dollar, or 2 mithqals, after steps of 17, 18 and 19.',
+		cites: [
+			NOBACK([
+				'dann wurde er nacheinander auf 17, 18 und 19 Uckien erhöht, endlich auf 20 Uckien oder 2 Mitskal',
+				'auf den Werth von 20 Uckien'
+			])
+		]
+	}),
+	{
+		years: [1879, 1879],
+		value: 1.05,
+		low: 1,
+		high: 1.2,
+		hub: 'X-FRR',
+		tier: 'B',
+		source: 'frus-1879-morocco',
+		how: 'The market in 1879: the five-franc piece passed for 50 copper ounces in January and 55 in July, so 1.0 and 1.1 mithqals to the franc (derived), and 1.05 between them. In June it had touched 60, or 1.2. Customs still took it at 32½ silver ounces, an official rate.',
+		cites: [
+			MATHEWS([
+				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
+				'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces, and brought the Spanish and French dollar to an equal value. The exchange of these coins now are 55 ounces.'
+			])
+		]
+	}
+];
+
+// ── Liberia's paper dollar ────────────────────────────────────────────────────
+/** US dollars to the pound at the gold par. */
+const PAR = 4.8665;
+const GARDNER = (page: number, quote: string) =>
+	read(
+		`Gardner, L. (2014). The Rise and Fall of Sterling in Liberia, 1847–1943. Economic History Review, 67(4), accepted manuscript, p. ${page}`,
+		`https://researchonline.lse.ac.uk/id/eprint/88849/1/Gardner_The%20Rise%20and%20Fall%20of%20Sterling_Accepted.pdf#page=${page + 1}`,
+		quote
+	);
+const LIBERIA: Point[] = [
+	{
+		years: [1847, 1862],
+		value: 1,
+		tier: 'C',
+		source: 'gardner-2014',
+		how: 'Issued at par with the US dollar. The paper fell below it later in the 1860s, by how much is not known.',
+		cites: [GARDNER(4, 'The Liberian dollar was initially issued at par with the American dollar')]
+	},
+	{
+		years: [1875, 1877],
+		value: 85_000 / 12_000 / PAR,
+		tier: 'C',
+		source: 'syb-1878',
+		how: 'The Statesman’s Year-Book put a revenue of 85,000 dollars in paper at about £12,000: 7.08 to the pound, or 1.46 to a gold dollar at 4.8665 to the pound (derived). The paper stood about 30% below par.',
+		cites: [
+			read(
+				'The Statesman’s Year-Book, 1878, “Liberia”, pp. 642–643',
+				ia('statesmansyearbo1878londuoft'),
+				'estimated to have amounted annually to 85,000 dollars, in paper currency, equal to about 12,000l.'
+			)
+		]
+	},
+	{
+		years: [1878, 1879],
+		value: 1,
+		tier: 'D',
+		source: 'frus-1879-liberia',
+		how: 'Near par with gold by the president’s message to the legislature, after some of the paper had been burned. This is a president’s claim about his own currency, and it sits beside a discount of about 30% only a year or two earlier.',
+		cites: [
+			read(
+				'Papers relating to the Foreign Relations of the United States, 1879, document 348, message of the president of Liberia',
+				'https://history.state.gov/historicaldocuments/frus1879/d348',
+				'it is nearly at par value with gold coin. Currency is in great demand.'
+			)
+		]
+	},
+	{
+		years: [1893, 1893],
+		value: 4,
+		tier: 'D',
+		source: 'gardner-2014',
+		how: 'After the paper issued in 1893 for a war with the Grebo, 75 per cent below par: four to the gold dollar (1 / 0.25, derived). Gardner takes it from Brown’s Economic History of Liberia (1941), and the date of the low is not given.',
+		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	}
+];
+
+// ── The Transvaal's paper ─────────────────────────────────────────────────────
+const THEAL = (page: string, quote: string) =>
+	read(
+		`Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, ${page}`,
+		ia('historysouthafr03theagoog'),
+		quote
+	);
+const TRANSVAAL: Point[] = [
+	{
+		years: [1868, 1868],
+		value: 1 / 0.3,
+		tier: 'C',
+		source: 'theal-1889',
+		how: 'Thirty per cent of gold in 1868: 3.33 paper pounds to the pound sterling (1 / 0.30, derived). The law made the notes legal tender at their face. In 1866 the first issue had already passed at no more than half.',
+		cites: [
+			THEAL(
+				'p. 219',
+				'Notwithstanding the stringent laws making the notes a legal tender, their purchasing power was then only thirty per cent of that of gold'
+			)
+		]
+	},
+	{
+		years: [1870, 1870],
+		value: 4,
+		tier: 'C',
+		source: 'theal-1889',
+		how: 'No more than a quarter of the face in 1870: four paper pounds to the pound sterling (1 / 0.25, derived).',
+		cites: [
+			THEAL(
+				'pp. 230–231',
+				'In 1870 the government notes were in general not worth more than twenty-five per cent of their nominal value.'
+			)
+		]
+	},
+	{
+		years: [1871, 1871],
+		value: 4,
+		tier: 'C',
+		source: 'pelzer-papiergeld',
+		how: 'In April 1871 a shopkeeper on the diamond fields took the notes, with much persuasion, at 5 shillings in the pound: four paper pounds to the pound sterling (20 / 5, derived).',
+		cites: [
+			read(
+				'Pelzer, A. N. (1966), “Die ingebruikstelling van papiergeld in die Suid-Afrikaanse Republiek”, part II, Historia, 11(1), 1966, p. 15',
+				'https://upjournals.up.ac.za/index.php/historia/article/view/3276',
+				'teen 5/- in die pond'
+			)
+		]
+	}
+];
+
+// ── The Kongo's nzimbu ────────────────────────────────────────────────────────
+const DARTEVELLE = (page: number, quote: string | string[]) =>
+	read(
+		`Dartevelle, E. (1953). Les “N’zimbu”, monnaie du Royaume de Congo. Mémoires de la Société royale belge d’Anthropologie et de Préhistoire, nouvelle série 1, ${page === 111 ? 'the table facing p. 112' : `p. ${page}`}`,
+		'https://biblio.naturalsciences.be/associated_publications/anthropologica-prehistorica/bulletin-de-la-societe-royale-belge-d-anthropologie-et-de-prehistoire/ap-064-1953-memoires/ap-64_p99-p120.pdf',
+		quote
+	);
+/** A cofo of 20,000 shells, two lufuku of 10,000, and a cruzado of 400 réis, as the table reckons them. */
+const COFO = 20_000;
+const CRUZADO = 400;
+const KONGO_KIND =
+	'A cofo is taken as 20,000 shells (some writers say 10,000) and a cruzado as 400 réis. The values are approximate, as the table’s title says.';
+const NZIMBU: Point[] = (
+	[
+		[1540, 5000 / 150, 'About 1540: 150 cofos were 5,000 cruzados.', '150 cofos = 5.000 cruzadas'],
+		[1553, 50, '1553: a cofo was 50 cruzados, by the Jesuit Polanco.', '1 cofo = 50 cruz.'],
+		[1622, 5, '1622: a cofo was 5 cruzados, by King Pedro Afonso.', '1 cofo 5 cruzadas 2$000 R.'],
+		[1651, 2.5, '1651: a cofo was 2½ cruzados, by the Capuchin Cavazzi.', '1 cofo 2,5 cruz.'],
+		[
+			1680,
+			2.75,
+			'1680: a cofo was 2½ to 3 cruzados, by Cadornega; 2¾ in the middle.',
+			'1 cofo 2,5/3 cruz.'
+		],
+		[
+			1692,
+			2,
+			'1692: a cofo was 2 cruzados, by the Capuchin Marcellin d’Atri.',
+			'1 cofo 2 cruzados 800 R.'
+		]
+	] as const
+)
+	.map(([year, cruzados, what, row]): Point => {
+		const value = COFO / (cruzados * CRUZADO);
+		return {
+			years: [year, year],
+			value,
+			tier: 'D',
+			source: 'dartevelle-1953',
+			how: `${what} That is ${round(value, 3)} shells to the real (derived). ${KONGO_KIND}${year < 1688 ? ' It doesn’t convert today: the app has no value for the Portuguese real before 1688.' : ''}`,
+			cites: [DARTEVELLE(111, row)]
+		};
+	})
+	.concat({
+		years: [1782, 1782],
+		value: 1000 / 50,
+		tier: 'C',
+		source: 'dartevelle-1953',
+		how: 'In 1782 a funda of 1,000 shells of the best kind was 50 réis, by Silva Corrêa’s manuscript history of Angola: 20 to the real (derived). Of the years with a figure, only this one and 1692 convert today, as the app has no value for the Portuguese real before 1688.',
+		cites: [DARTEVELLE(110, ['1 funda, 1.000 zimbos, 50 reis', 'Isto em relação ao melhor zimbo'])]
+	});
+
+// ── The Danish mark before 1541 ───────────────────────────────────────────────
+/** The Danish mark of silver, nine-tenths of a Cologne mark: Hauberg counts 160 sterlings to it. */
+const DANISH_MARK = 233.855 * 0.9;
+const HAUBERG = (quote: string | string[]) =>
+	read(
+		'Hauberg, P. (1884). Danmarks Myntvæsen og Mynter i Tidsrummet 1241–1377, pp. 248–267, as transcribed by Dansk Mønt',
+		'https://www.danskmoent.dk/artikler/hbg3b.htm',
+		quote
+	);
+const GALSTER = (quote: string | string[]) =>
+	read(
+		'Galster, G. Danmarks Mønter, as transcribed by Dansk Mønt',
+		'https://www.danskmoent.dk/artikler/galkult.htm',
+		quote
+	);
+const WILCKE = (quote: string | string[]) =>
+	read(
+		'Wilcke, J. (1950). Renæssancens Mønt- og Pengeforhold 1481–1588, as transcribed by Dansk Mønt',
+		'https://www.danskmoent.dk/artikler/w7hans.htm',
+		quote
+	);
+const counted = (
+	years: [Year, Year],
+	marks: number,
+	written: string,
+	where: string,
+	cites: Citation[],
+	source = 'hauberg-1884'
+): Point => ({
+	years,
+	value: perOunce(DANISH_MARK / marks),
+	tier: 'D',
+	source,
+	how: `${written} marks of pennies to a mark of silver${where}: ${round(DANISH_MARK / marks, 3)} g of silver to the mark of 240 pennies (derived, with a Danish mark of silver of 210.5 g, nine-tenths of Cologne’s).`,
+	cites,
+	alone: true
+});
+const minted = (
+	year: Year,
+	grams: number,
+	tier: Tier,
+	source: string,
+	how: string,
+	cites: Citation[]
+): Point => ({
+	years: [year, year],
+	value: perOunce(grams),
+	tier,
+	source,
+	how,
+	cites,
+	alone: true
+});
+const COUNTS_FEUD =
+	'This is the war money of the Count’s Feud: by 1541 the mark held 8.8 g again, so it is not joined to that year.';
+const DANISH: Point[] = [
+	counted(
+		[1231, 1231],
+		3,
+		'Three',
+		', in King Valdemar’s survey of 1231 as Galster reads it; Hauberg makes it 2½',
+		[
+			GALSTER('var en Mark Penge kun 1/3 Mark Sølv værd'),
+			HAUBERG('1231 er 2 1/2 Mk. Penge = 1 Mk. Sølv')
+		],
+		'galster-mark'
+	),
+	counted([1256, 1256], 3 + 17 / 24, '3 17/24', ' in 1256', [
+		HAUBERG('1256 er 3 17/24 Mk. P. = 1 Mk. Sølv')
+	]),
+	counted([1263, 1266], 4 + 4 / 9, '4 4/9', ' in Schleswig in 1263 and Ribe in 1266', [
+		HAUBERG('1 mr. arg. = 4 4/9 mr. den.')
+	]),
+	counted(
+		[1282, 1282],
+		5,
+		'Five',
+		' in 1282; Hauberg has 4½ in Zealand that year, and five from 1284',
+		[
+			GALSTER('i 1282 sattes Kursen paa den danske Mark Penge i Forhold til Mark Sølv som 1:5'),
+			HAUBERG('5 Mk. P. = 1 Mk. Sølv')
+		],
+		'galster-mark'
+	),
+	counted([1296, 1296], 6 + 2 / 3, '6 2/3', ' in Schleswig in 1296', [
+		HAUBERG('1 mr. arg. = 6 2/3 mr. den.')
+	]),
+	counted([1298, 1298], 5 + 1 / 3, '5 1/3', ' in Ribe in 1298', [
+		HAUBERG('1 mr arg. = 5 1/3 mr. den.')
+	]),
+	counted([1306, 1306], 8, 'Eight', ' in 1306', [HAUBERG('1306 er 1 Mk. Sølv = 8 Mk. Penninge')]),
+	counted([1313, 1313], 10 + 2 / 3, '10 2/3', ' in Ribe in 1313', [
+		HAUBERG('1 mr. arg. = 10 2/3 mr. den.')
+	]),
+	counted(
+		[1314, 1336],
+		10,
+		'Ten',
+		' in 1314, and about that until the old coinage ran out in the 1330s',
+		[
+			HAUBERG([
+				'1314: 1 Mk. Sølv = 10 Mk. Penninge.',
+				'Mynten holder sig senere næsten stadig i denne ringe Værdi, indtil Udmyntningen standser.'
+			])
+		]
+	),
+	minted(
+		1424,
+		32 * 0.95,
+		'D',
+		'galster-mark',
+		'The Søsling of the treaty of 8 October 1424 with Lübeck and other towns, half a skilling at 0.95 g of silver: 32 to the mark, 30.4 g (derived). The rise from 21 g in 1336 is a new mark, not a recovery: the old pennies stopped, and the crown began again in 1397 on Lübeck’s count, 16 skilling or 192 pennies to the mark. The two are not joined.',
+		[
+			GALSTER('holdt Søslingen 703/1000 - 1,35g. Raavægt - 0,95g. Finvægt'),
+			read(
+				'Galster, G. (1965). Mønt, pp. 23–43, as transcribed by Dansk Mønt',
+				'https://www.danskmoent.dk/artikler/galshist.htm',
+				[
+					'Omved 1377 ophører udmøntningen efter gammel nordisk mark-øre regning.',
+					'Dronning Margrethe genopretter møntvæsenet i Erik af Pommerns navn 1397 efter lybsk regning'
+				]
+			)
+		]
+	),
+	minted(
+		1483,
+		14.0418,
+		'C',
+		'wilcke-mark',
+		'Half a Rhenish gulden, 14.04 g of silver, about 1483: two marks to the gulden.',
+		[WILCKE('1/2 r. Gylden af Finvægt 14,0418 gr. Sølv, altsaa 2 M dansk = 1 r. Gylden')]
+	),
+	minted(
+		1503,
+		(2 * 14.0418) / 2.5,
+		'C',
+		'wilcke-mark',
+		'Two and a half marks to the Rhenish gulden by the turn of the century: 11.23 g of silver, at the same 28.08 g to the gulden (derived).',
+		[WILCKE('ved Aarhundredskiftet at stige til 2 1/2 M d.')]
+	),
+	minted(
+		1513,
+		16 * 0.75,
+		'C',
+		'galster-mark',
+		'The mint ordinance of 1513: skilling of 0.75 g of silver, 16 to the mark, 12.0 g (derived).',
+		[GALSTER('ß | 96 | 2,40 | 5 3/4 | 5 1/32 | 314,5 | 0,75 | 32')]
+	),
+	minted(
+		1524,
+		9.15,
+		'C',
+		'galster-mark',
+		'The mark coin of Frederik I’s ordinance of 1524, 9.15 g of silver.',
+		[GALSTER('Mark | 22 | 10,45 | 14 | 875 | 9,15')]
+	),
+	minted(
+		1534,
+		8.98 / 2,
+		'D',
+		'galster-mark',
+		`The two-mark klipping of 1534, 8.98 g of silver: 4.49 g to the mark (derived). ${COUNTS_FEUD}`,
+		[GALSTER('Klipping 2 Mk 1534 | 16 | 14,38 | 10 | 625 | 8,98')]
+	),
+	minted(
+		1535,
+		7.19 / 2,
+		'D',
+		'galster-mark',
+		`The first two-mark klipping of 1535, 7.19 g of silver: 3.6 g to the mark (derived). Later ones of that year held 6.29 and 5.30 g. ${COUNTS_FEUD}`,
+		[GALSTER('1. Klipping 2 Mk 1535 | 16 | 14,38 | 8 | 500 | 7,19')]
+	)
+];
+
+// ── The Zurich gulden ─────────────────────────────────────────────────────────
+const ALTHERR = (page: string, quote: string | string[]) =>
+	read(
+		`Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, ${page}`,
+		ia('dasmnzwesendersc00alth'),
+		quote
+	);
+/** Zurich's mark before 1736: 4,368 As, where Cologne's 233.855 g has 4,352. */
+const ZURICH_MARK = (233.855 * 4368) / 4352;
+const ZURICH: Point[] = [
+	{
+		years: [1425, 1425],
+		value: perOunce((24 / 94) * 0.5 * ZURICH_MARK),
+		tier: 'D',
+		source: 'altherr-1910',
+		alone: true,
+		how: 'By the coinage treaty of 18 May 1425, 24 blapharts passed for a Rhenish gulden, and 94 of them, half silver, weighed a Zurich mark of 234.7 g: 29.96 g of silver (24 / 94 × ½ × 234.7, derived). It is the small silver a gold gulden fetched, not a silver gulden. It is not joined to 1780.',
+		cites: [
+			ALTHERR('pp. 60–61', [
+				'24 Blapharte einen rheinischen Gulden gelten',
+				'die Blapharte sollten zur Hälfte feines Silber enthalten und 94 Blapharte'
+			]),
+			ALTHERR('p. 10', 'bis zum Jahre 1736 hielt 4368 kölnische As')
+		]
+	},
+	{
+		years: [1780, 1780],
+		value: perOunce(2 * 1.16 * 4.5),
+		tier: 'C',
+		source: 'altherr-1910',
+		alone: true,
+		how: 'In 1780 the pound of 20 schillings was a coin worth 1.16 francs in silver, and the gulden two pounds: 10.44 g at the franc’s 4.5 g (derived).',
+		cites: [ALTHERR('p. 10', 'als 20-Schillingstück mit einem Silberwerte von Fr. 1.16 ausgeprägt')]
+	},
+	{
+		years: [1821, 1821],
+		value: perOunce(164 * 0.06479891),
+		tier: 'B',
+		source: 'kelly-zurich',
+		alone: true,
+		how: 'A London handbook of 1821: 164 English grains of fine silver, 10.63 g (derived), half an écu of eleven to the Cologne mark.',
+		cites: [
+			book(
+				'kelly-cambist-1821',
+				375,
+				'the Florin, Zurich currency, contains 164 English Grains of fine silver'
+			)
+		]
+	},
+	{
+		years: [1851, 1851],
+		value: perOunce((7 / 3) * 4.5),
+		tier: 'A',
+		source: 'zurich-1851',
+		alone: true,
+		how: 'The canton’s decree of 28 January 1851 rated the gulden at 2⅓ new Swiss francs: 10.5 g of silver at the franc’s 4.5 g (derived).',
+		cites: [
+			read(
+				'Canton of Zurich, decree of 28 January 1851 on the five-franc piece, Offizielle Sammlung vol. 8, pp. 232–233 (Staatsarchiv Zürich)',
+				'https://suche.staatsarchiv.djiktzh.ch/Dateien/107/D538802.pdf',
+				'im Verhältniß von einem Gulden zu 2 1/3 Franken neuer Schweizerwährung'
+			)
+		]
+	}
+];
+
+// ── The Golden Horde's dang ───────────────────────────────────────────────────
+const GONCHAROV = (quote: string | string[]) =>
+	read(
+		'Гончаров, Е. Ю. (2026). Восточные монеты из собрания Н. К. Минко. Часть 2. Золотая Орда. Проблемы истории, филологии, культуры, 2, 269–282',
+		'https://doi.org/10.18503/1992-0431-2026-2-92-269–282',
+		quote
+	);
+const FEDAN = (quote: string | string[]) =>
+	read(
+		'Fedan, P. V., Mukhametshin, D. G., Khramchenkova, R. Kh. and Sitdikov, A. G. (2020), Археология евразийских степей, 5, pp. 216–217',
+		'https://doi.org/10.24852/2587-6112.2020.5.214.226',
+		quote
+	);
+const dang = (
+	years: [Year, Year],
+	weight: number,
+	fineness: number,
+	coins: string,
+	more: string,
+	khan: string,
+	fine: string
+): Point => ({
+	years,
+	value: perOunce(weight * fineness),
+	tier: 'D',
+	source: 'goncharov-fedan-dang',
+	alone: true,
+	how: `${coins}: ${weight} g, the middle weight of one collection’s, at ${fineness * 100}% silver: ${round(weight * fineness, 3)} g (derived). ${more}`,
+	cites: [GONCHAROV(khan), FEDAN(fine)]
+});
+const FINE_95 = 'серебро в них превышает 95%';
+const ASSUMED =
+	'The fineness is that of coins of 1346–1366, assumed to hold for these earlier ones.';
+const DANG: Point[] = [
+	dang(
+		[1310, 1312],
+		1.36,
+		0.95,
+		'Two dangs of Toqta, struck at Sarai',
+		ASSUMED,
+		'данги Токты (2 экз. – Сарай ал-Махруса)',
+		FINE_95
+	),
+	dang(
+		[1313, 1341],
+		1.49,
+		0.95,
+		'Twenty-five dangs of Özbek',
+		`${ASSUMED} Pegolotti’s asper of Tana, of about these years, held less, 1.03 g.`,
+		'Узбек (712–741 г.х. = 1313–1341 гг.)',
+		FINE_95
+	),
+	dang(
+		[1357, 1368],
+		1.53,
+		0.95,
+		'Nine or so dangs of the khans from Berdibek to Öljei Temür',
+		'Analysed dangs of 1346–1366 are over 95% silver.',
+		'Бердибек (758–760 г.х. = 1357–1359 гг.)',
+		FINE_95
+	),
+	dang(
+		[1400, 1410],
+		1.05,
+		0.85,
+		'Three dangs of Shadibek and Pulad',
+		'Analysed coins of both are 80–90% silver; 85% is the middle.',
+		'Шадибек (802–809 г.х. = 1399–1407 гг.)',
+		'его значения не превышают 90%'
+	)
+];
+
+// ── The Ilkhanid dinar ────────────────────────────────────────────────────────
+const KHALILI = read(
+	'Khalili Collections, Islamic Coins, online catalogue: the weights of its Ilkhanid silver, by date; for instance no. 4688, a double dirham of Tabriz, 728 AH',
+	'https://khalilicollections.org/islamic-coins/4688-ilkhanid-silver-double-dirham-tabriz-728-ah/',
+	'Weight (g): 3.48g'
+);
+const TABRIZ = doc('pegolotti-evans-1936', [
+	'E la moneta dell’ariento si è di lega d’once 11 e denari 17 d’ariento fine per libbra',
+	'li quali aspri li 6 sono 1 bisante torrisino'
+]);
+/** 11 ounces 17 denari of fine silver in a pound of 12 ounces of 24. */
+const TABRIZ_FINE = (11 + 17 / 24) / 12;
+const ILKHANID: Point[] = (
+	[
+		[1297, 1312, '696–712', 4.28, 15],
+		[1313, 1318, '713–718', 3.9, 42],
+		[1319, 1328, '719–728', 3.52, 117],
+		[1329, 1333, '729–733', 3.18, 59],
+		[1334, 1337, '734–737', 2.8, 10],
+		[1338, 1338, '738', 2.46, 35],
+		[1339, 1339, '739', 2.11, 8],
+		[1340, 1346, '741–747', 1.4, 42]
+	] as const
+).map(([from, to, ah, double, n]) => {
+	const grams = 3 * double * TABRIZ_FINE;
+	return {
+		years: [from, to],
+		value: perOunce(grams),
+		tier: 'D',
+		source: 'khalili-ilkhanid',
+		alone: true,
+		how: `${round(grams, 3)} g of silver to the dinar of six dirhams, on coins dated ${ah} of the Hijra: three double dirhams of ${double} g (derived). The weight is the median of ${n} coins, worked out for this app from one collection’s online catalogue. The fineness, 97.6%, is one witness’s, Pegolotti’s for Tabriz about 1340, applied to every period. The Iranica article puts the dirham at 4.30 g; that is the weight of the coin catalogued as a double dirham, and the six-dirham coins agree with half of it.`,
+		cites: [
+			KHALILI,
+			TABRIZ,
+			book('iranica-dinar', 4, [
+				'defined as the equivalent of six silver dirhams',
+				'It was a unit of account, not an actual coin.'
+			])
+		]
+	};
+});
+
+// ── Sichuan's paper money ─────────────────────────────────────────────────────
+const PENG = (page: number, quote: string | string[]) => book('peng-1994', page, quote);
+const SICHUAN: Point[] = [
+	{
+		years: [1147, 1147],
+		value: 1 / 400,
+		tier: 'D',
+		source: 'peng-1994-sichuan',
+		alone: true,
+		how: 'A law case of 1147 values ten vouchers of a string each at 8 strings of iron coins, or 4 of copper: 400 copper cash to the string of notes (derived).',
+		cites: [PENG(409, 'with a market value of 8 strings, or if of copper coins, only 4 strings.')]
+	},
+	{
+		years: [1210, 1210],
+		value: 1 / 170,
+		tier: 'E',
+		source: 'peng-1994-sichuan',
+		alone: true,
+		how: 'About 1210, 170 copper cash to the string of notes, “outside the passes in the northwest”, where copper coins were used; in Sichuan itself coins were iron, and the voucher fetched 500 of them. The year is inferred: Peng gives none, but it follows a slide he dates to 1208 and a buying-back.',
+		cites: [
+			PENG(421, 'were worth less than 400 iron cash by the beginning of jiading (1208)'),
+			PENG(422, 'a voucher was only worth 170 cash')
+		]
+	}
+];
+
+// ── The medieval Serbian dinar ────────────────────────────────────────────────
+const RADIC = (page: number, quote: string | string[]) =>
+	read(
+		`Radić, V. R. (2016). Новац српске деспотовине. Doctoral thesis, University of Belgrade, p. ${page}`,
+		'https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get',
+		quote
+	);
+const serbian = (
+	years: [Year, Year],
+	weight: number,
+	fineness: number,
+	what: string,
+	cites: Citation[]
+): Point => ({
+	years,
+	value: perOunce(weight * fineness),
+	tier: 'C',
+	source: 'radic-2016',
+	alone: true,
+	how: `${what} ${round(weight * fineness, 3)} g of silver (derived). The figures are Ivanišević’s (2001), as a later thesis gives them.`,
+	cites
+});
+const DUSAN = RADIC(56, [
+	'већих средњих тежина од 1,89 до 1,75 грама и финоће, од 88,1%',
+	'мањих тежина од 1,59 до 1,40 грама',
+	'као и финоће од 76,4% до 74,9%'
+]);
+const SERBIAN: Point[] = [
+	serbian(
+		[1276, 1282],
+		2.18,
+		0.922,
+		'King Dragutin’s heavy dinar, modelled on the Venetian grosso: 2.18 g on average, 91.4% to 92.94% fine.',
+		[RADIC(60, 'процентом сребра од 92,94% до 91,4%, тако и средњом тежином од чак 2,18 г')]
+	),
+	serbian(
+		[1331, 1340],
+		1.82,
+		0.881,
+		'Stefan Dušan’s first dinars, 1.75 to 1.89 g and 88.1% fine. The last year is approximate.',
+		[DUSAN]
+	),
+	serbian(
+		[1341, 1345],
+		1.495,
+		0.757,
+		'Dušan’s lighter dinars with a helmet, 1.40 to 1.59 g and 74.9% to 76.4% fine, which replaced them. The first year is approximate.',
+		[DUSAN]
+	)
+];
+
+// ── The Kabul rupee before 1919 ───────────────────────────────────────────────
+const kabul = (
+	year: Year,
+	perPound: number,
+	source: string,
+	how: string,
+	cite: Citation
+): Point => ({
+	years: [year, year],
+	value: perPound,
+	tier: 'C',
+	source,
+	how,
+	cites: [cite],
+	hub: 'GBP'
+});
+export const KABUL_RUPEE = points('X-AFR', [
+	kabul(
+		1836,
+		2_300_000 / 160_000,
+		'vigne-1840',
+		'Dost Mohammad’s revenue of 23 lakhs of Kabul rupees was about £160,000: 14.4 to the pound (derived). It rests on a traveller’s “about two-thirds” of the Indian rupee’s value.',
+		read(
+			'Vigne, G. T. (1840). A Personal Narrative of a Visit to Ghuzni, Kabul, and Afghanistan. London: Whittaker, p. 373',
+			ia('dli.pahar.0269'),
+			'twenty-three laks, which in Kabul rupees, averaging about two-thirds of the value of those of Hindustan, is equivalent to about 160,000l. sterling'
+		)
+	),
+	kabul(
+		1857,
+		6 / (9 / 20),
+		'bellew-1862',
+		'A soldier’s monthly pay, six Kabul rupees or about nine shillings: 13.3 to the pound (derived).',
+		read(
+			'Bellew, H. W. (1862). Journal of a Political Mission to Afghanistan in 1857. London: Smith, Elder, p. 354',
+			ia('in.ernet.dli.2015.69758'),
+			'The pay of the sipahi is nominally six Kabul rupees, or about nine shillings a month.'
+		)
+	),
+	kabul(
+		1898,
+		240 / 12,
+		'abdur-rahman-1900',
+		'About 1898, twelve pence, where the Indian rupee was sixteen: 20 to the pound (derived). The book came out in 1900.',
+		read(
+			'The Life of Abdur Rahman, Amir of Afghanistan, ed. Sultan Mahomed Khan (1900). London: John Murray, vol. 1, p. 203, note',
+			ia('in.ernet.dli.2015.211005'),
+			'The value of the English rupee is sixteen pence, that of the Kabul rupee twelve pence.'
+		)
+	)
+]);
+
+/** The Danish mark's points before Allen and Unger's series, which begins in 1541. */
+export const DANISH_MARK_BEFORE_1541 = points('X-DKM', DANISH);
+
+export const MISSING_SERIES: AncientSeries[] = [
+	// 15 years part the mithqal's figures of 1822, 1837 and 1852, a rise the source describes step by step.
+	{ id: 'X-MAM', hub: 'XAG', reach: 15, anchors: points('X-MAM', MITHQAL) },
+	{ id: 'X-LRL', hub: 'USD', reach: 0, anchors: points('X-LRL', LIBERIA) },
+	{ id: 'X-ZAT', hub: 'GBP', reach: 2, anchors: points('X-ZAT', TRANSVAAL) },
+	{ id: 'X-AOZ', hub: 'X-PTR', reach: 0, anchors: points('X-AOZ', NZIMBU) },
+	{ id: 'X-CHZ', hub: 'XAG', reach: 0, anchors: points('X-CHZ', ZURICH) },
+	{ id: 'X-XGH', hub: 'XAG', reach: 0, anchors: points('X-XGH', DANG) },
+	{ id: 'X-XIK', hub: 'XAG', reach: 0, anchors: points('X-XIK', ILKHANID as Point[]) },
+	{ id: 'X-CNQ', hub: 'X-CNW', reach: 0, anchors: points('X-CNQ', SICHUAN) },
+	{ id: 'X-RSM', hub: 'XAG', reach: 0, anchors: points('X-RSM', SERBIAN) }
+];
+export const MISSING_CITES = CITES;

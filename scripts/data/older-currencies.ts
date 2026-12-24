@@ -1074,7 +1074,8 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['Kabuli rupee', 'paisa', 'Afghanistan', 'Kabul'],
 		issuers: ['AF'],
 		region: 'asia',
-		years: [1891, 1922],
+		// Ahmad Shah's rupees from 1747. The article dates the currency from the Kabul rupee's unification in 1891.
+		years: [1747, 1922],
 		economy: 'AF',
 		cite: wiki(
 			'Afghan rupee',
@@ -3736,6 +3737,43 @@ export const OLDER: OlderCurrency[] = [
 		article: wiki(
 			'Lao kip',
 			'In 1976, the new communist Laotian government replaced the royal kip with the liberation kip.'
+		)
+	},
+	{
+		// North Vietnam's two đồng (R-024). Not on Vietnam's prices, which are the South's before 1976.
+		id: 'X-VNO',
+		name: 'North Vietnamese đồng (1951–1959)',
+		aliases: ['North Vietnam', 'Democratic Republic of Vietnam', 'Vietnam', 'Hanoi'],
+		issuers: ['VN'],
+		region: 'asia',
+		years: [1951, 1959],
+		economy: null,
+		cite: book(
+			'bundesbank-metadata',
+			264,
+			'1 March 1959: Introduction of the new dong; conversion rate: 1,000 dong (old) = 1 dong (new)'
+		),
+		article: wiki(
+			'North Vietnamese đồng',
+			'In 1951, the second đồng was introduced at a rate of 1 1951 đồng = 100 1946 đồng.'
+		)
+	},
+	{
+		id: 'X-VNH',
+		name: 'North Vietnamese đồng (1959–1978)',
+		aliases: ['North Vietnam', 'Democratic Republic of Vietnam', 'Vietnam', 'Hanoi', 'hào', 'xu'],
+		issuers: ['VN'],
+		region: 'asia',
+		years: [1959, 1978],
+		economy: null,
+		cite: book(
+			'bundesbank-metadata',
+			264,
+			'1 March 1959: Introduction of the new dong; conversion rate: 1,000 dong (old) = 1 dong (new)'
+		),
+		article: wiki(
+			'North Vietnamese đồng',
+			'On 28 February 1959, another đồng replaced the second at a rate of 1 1959 đồng = 1000 1951 đồng.'
 		)
 	},
 	{

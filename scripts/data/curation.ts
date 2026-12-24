@@ -855,7 +855,7 @@ export const FX_EXCLUDE: {
 		id: 'X-LRK',
 		years: [1955, 1976],
 		source: '*',
-		why: 'The databases’ figures for the royal kip are replaced by the official rates their sources give; for 1958 and 1972–76 they mix rates or currencies, which no source here sorts out.'
+		why: 'The databases’ figures for the royal kip are replaced by the official rates their sources give; for 1958 and 1972–76 they mix rates or currencies.'
 	},
 	{
 		id: 'LRD',
@@ -6685,6 +6685,18 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-LRK',
 		to: 'USD',
+		ratio: (282 * 35 + 83 * 80) / 365,
+		years: [1958, 1958],
+		tier: 'C',
+		note: 'The official rate, 35 kip to the dollar until 9 October and 80 from 10 October 1958: 45.2, weighted by days (derived).',
+		cite: wiki(
+			'Lao kip',
+			"On 10 October 1958, the kip's peg switched to the US dollar, and was officially devalued from ₭35 to ₭80 per US dollar"
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
 		ratio: 80,
 		years: [1959, 1963],
 		tier: 'C',
@@ -6707,6 +6719,59 @@ export const FX_PEGS: Peg[] = [
 			'for other free market transactions the rate has been about K507 per US$1 since 1967'
 		])
 	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: (100 * 240 + 266 * 605) / 366,
+		years: [1972, 1972],
+		tier: 'C',
+		note: 'The US Treasury’s rate, 240 kip to the dollar until 9 April 1972 and 600 to 605 after: 505.3, weighted by days at 605, its figure for each later quarter (derived).',
+		cite: read(
+			'US Treasury, Treasury Reporting Rates of Exchange, 1972',
+			'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-91e6e57bad31be7e3c7dc30093171245/pdf/GOVPUB-T63_100-91e6e57bad31be7e3c7dc30093171245.pdf',
+			'Effective April 10, 1972 the rate of exchange for Laotian kip was changed to 600 kip to $1.00'
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 605,
+		years: [1973, 1973],
+		tier: 'C',
+		note: 'The US Treasury’s rate, 605 kip to the dollar at the end of every quarter of 1973.',
+		cite: read(
+			'US Treasury, Treasury Reporting Rates of Exchange, 1973',
+			'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-6a1d113a62e53bce43d1560360bf437f/pdf/GOVPUB-T63_100-6a1d113a62e53bce43d1560360bf437f.pdf',
+			'Laos - Laotian kip 605.0'
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 605,
+		years: [1974, 1974],
+		tier: 'C',
+		note: 'The US Treasury’s rate, 605 kip to the dollar at the end of March, June and December 1974. The figure for September can’t be read in the scan.',
+		cite: read(
+			'US Treasury, Treasury Reporting Rates of Exchange, 1974',
+			'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-953ef7e79a66697c1c6e99309a5d200c/pdf/GOVPUB-T63_100-953ef7e79a66697c1c6e99309a5d200c.pdf',
+			'Laos - Laotian kip 605.0'
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 1200,
+		years: [1976, 1976],
+		tier: 'C',
+		note: 'The US Treasury’s rate, 1,200 kip to the dollar at the end of March and of June 1976. It covers only the first half of the year: the liberation kip replaced the royal one in June. 1975, when the rate changed, has no figure.',
+		cite: read(
+			'US Treasury, Treasury Reporting Rates of Exchange, 1976',
+			'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-309333a95082aed28833c4e3f3f8c5b3/pdf/GOVPUB-T63_100-309333a95082aed28833c4e3f3f8c5b3.pdf',
+			'Laos - Laotian kip 1200.'
+		)
+	},
+
 	{
 		// R-020: the parity of November 1945 (Federal Reserve, Review of Foreign Developments 37, June
 		// 1946, p. 6, which also has 125 on the black market in April 1946); from 1947 the yearbooks'.

@@ -155,6 +155,7 @@ describe('checkContinuity', () => {
 						'X-XBH',
 						'X-CNW',
 						'X-CNH',
+						'X-CNQ',
 						'X-RUG',
 						'X-RUK',
 						'X-EGF',

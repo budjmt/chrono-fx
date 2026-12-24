@@ -178,7 +178,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
 | [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | done       | Claude Code | R-130                                        |
 | [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | done       | Claude Code | R-130, R-138                                 |
-| [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | open       |             | R-139                                        |
+| [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | done       | Claude Code | R-139                                        |
 | [R-141](#r-141) | Hungary’s tax pengő alongside the ordinary pengő                                 | P3  | done       | Claude Code |                                              |
 | [R-142](#r-142) | Virginia and Maryland tobacco money and warehouse notes                          | P3  | done       | Codex       |                                              |
 | [R-143](#r-143) | Agricultural accounting units, starting with Japan’s koku                        | P3  | done       | Codex       |                                              |
@@ -1111,6 +1111,12 @@ rate statistics_, 2025, each country's "Currency history"):
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.
 - **Deliverables:** proposed catalog entries (name, years, issuer), lineage links, rates.
 - **Acceptance:** S1–S5.
+
+**Rates and North Vietnam's đồng, 2026-12-24, Claude Code** (commit `R-140, R-024: …`;
+[report](investigations/R-140-missing-currencies/REPORT.md#r-024)): the first won has 1958, 120 to the dollar (DDR yearbook 1957, p. 531). The
+royal kip has 1958 (45.2, by days), 1972 (505.3, by days), 1973–74 (605) and 1976 (1,200, first half only), from the US Treasury's reporting
+rates. All C. North Vietnam's two đồng are added, `X-VNO` (1951–59) and `X-VNH` (1959–78), at 1,000 to one in 1959 and par into `VNN` in 1978,
+apart from the South's money and prices. **Still open:** the won before 1958 and the kip of 1975.
 
 <a id="r-025"></a>
 
@@ -5900,6 +5906,12 @@ R-139 found too little to add these; its [handoff](investigations/R-139-missing-
   - the Bengal tanka after 1410: assays (Deyell, Karim).
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+**Done 2026-12-24 by Claude Code** (commit `R-140, R-024: …`). [Report](investigations/R-140-missing-currencies/REPORT.md).
+Nine currencies added: X-MAM, X-LRL, X-ZAT, X-AOZ, X-CHZ, X-XGH, X-XIK, X-CNQ and X-RSM. X-DKM now starts in 1231 and X-AFR in 1747, with rates
+for 1836, 1857 and 1898. Years without a figure stay empty. The Bengal tanka is unchanged: no fineness study could be opened. The report lists
+what was searched for each. Would add most: Ivanišević (2001) for the Serbian dinar after 1345, Hürlimann (1966) for Zurich before 1780, and a
+value for the Portuguese real before 1688, without which most of the nzimbu's figures don't convert.
 
 ## Additional currencies and measures requested on 2026-12-22
 

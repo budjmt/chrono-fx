@@ -1,0 +1,68 @@
+code,year,value,unit,tier,basis,source
+X-DKM,1231,70.2,g fine silver per mark,D,derived 210.5/3,Hauberg 1241-1377 p.248ff; Galster
+X-DKM,1256,56.8,g fine silver per mark,D,derived 210.5/(3+17/24),Hauberg
+X-DKM,1263-1266,47.4,g fine silver per mark,D,derived 210.5/(4+4/9),Hauberg
+X-DKM,1282,42.1,g fine silver per mark,D,derived 210.5/5,Galster 1:5; Hauberg 5 (1284+)
+X-DKM,1296,31.6,g fine silver per mark,D,derived 210.5/(6+2/3),Hauberg
+X-DKM,1298,39.5,g fine silver per mark,D,derived 210.5/(5+1/3),Hauberg
+X-DKM,1306,26.3,g fine silver per mark,D,derived 210.5/8,Hauberg
+X-DKM,1313,19.7,g fine silver per mark,D,derived 210.5/(10+2/3),Hauberg
+X-DKM,1314-1336,21.0,g fine silver per mark,D,derived 210.5/10,Hauberg
+X-DKM,1424,30.4,g fine silver per mark,D,derived 32 soslings x 0.95,Galster
+X-DKM,1483,14.04,g fine silver per mark,C,as printed,Wilcke 1481-1588
+X-DKM,1503,11.2,g fine silver per mark,C,derived 28.08/2.5,Wilcke
+X-DKM,1513,12.0,g fine silver per mark,C,derived 16 x 0.75,Galster
+X-DKM,1524,9.15,g fine silver per mark,C,as printed,Galster
+X-DKM,1534,4.49,g fine silver per mark,D,derived 8.98/2,Galster
+X-DKM,1535,3.6,g fine silver per mark,D,derived 7.19/2,Galster
+X-ZAT,1868,3.33,paper pounds per pound sterling,C,derived 1/0.30,Theal 1854-72 p.219
+X-ZAT,1870,4,paper pounds per pound sterling,C,derived 1/0.25,Theal 1854-72 pp.230-231
+X-ZAT,1871,4,paper pounds per pound sterling,C,derived 20s/5s,Pelzer Historia pt II p.15 (O'Reilly 27 April 1871)
+X-AOZ,1540,1.5,nzimbu per real,D,derived 150x20000/(5000x400),"Dartevelle 1953, table facing p.112"
+X-AOZ,1553,1.0,nzimbu per real,D,derived 20000/(50x400),same table (Polanco)
+X-AOZ,1622,10,nzimbu per real,D,derived 20000/2000,same table (Pedro Afonso)
+X-AOZ,1651,20,nzimbu per real,D,derived 20000/1000,same table (Cavazzi)
+X-AOZ,1680,18.2,nzimbu per real,D,derived 20000/(2.75x400),same table (Cadornega)
+X-AOZ,1692,25,nzimbu per real,D,derived 20000/800,same table (Marcellin d'Atri)
+X-AOZ,1782,20,nzimbu per real,C,derived 1000/50,Silva Corrêa in Dartevelle 1953 pp.109-110
+X-CHZ,1425,29.96,g fine silver per gulden,D,derived 24/94 x 0.5 x 234.7,Altherr 1910 pp.60-61
+X-CHZ,1821,10.63,g fine silver per gulden,B,164 English grains,Kelly 1821 I p.375
+X-CHZ,1851,10.5,g fine silver per gulden,A,derived 7/3 x 4.5,Zurich decree 1851 on the five-franc piece
+X-KPA,1958,120.1,won per US dollar,C,derived 100/3.33 x 4 (roubles per dollar),Statistisches Jahrbuch der DDR 1957 p.531 (stjb-ddr-1957)
+X-CHZ,1780,10.44,g fine silver per gulden,C,derived 2 x 1.16 fr x 4.5,Altherr 1910 p.10
+X-RSM,1276-1282,2.01,g fine silver per dinar,C,derived 2.18 x 0.922 (mean of 91.4 and 92.94%),Radic 2016 p.60 (Ivanisevic 2001)
+X-RSM,1331-1340,1.60,g fine silver per dinar,C,derived 1.82 x 0.881,Radic 2016 pp.56 67
+X-RSM,1341-1345,1.13,g fine silver per dinar,C,derived 1.495 x 0.757,Radic 2016 pp.56 67
+X-CNQ,1147,0.0025,strings of notes per copper cash (hub X-CNW),D,derived 1/400,Peng p.409 n.35
+X-CNQ,1210,0.00588,strings of notes per copper cash (hub X-CNW),E,derived 1/170,Peng p.422
+X-MAM,1800-1817,19.55,g fine silver per mithqal,C,derived 24.443/1.25,R-139 (Jackson; Meakin)
+X-MAM,1822,18.11,g fine silver per mithqal,C,derived 24.443/1.35,Kelly 1821 I p.260; Noback 1858 p.194
+X-MAM,1837,15.28,g fine silver per mithqal,C,derived 24.443/1.6,Noback 1858 p.194
+X-MAM,1852,12.22,g fine silver per mithqal,B,derived 24.443/2,Noback 1858 p.194
+X-MAM,1879,1.05,mithqal per French franc (X-FRR),B,between 1.0 (January) and 1.1 (July); 1.2 in June,FRUS 1879 doc.401 p.843 (R-139)
+X-XIK,1297-1312,12.5,g fine silver per dinar,D,derived 3 x 4.28 x 0.9757,Khalili coins 696-712 AH n=15 doubles
+X-XIK,1313-1318,11.4,g fine silver per dinar,D,derived 3 x 3.90 x 0.9757,Khalili 713-718 AH n=42
+X-XIK,1319-1328,10.3,g fine silver per dinar,D,derived 3 x 3.52 x 0.9757,Khalili 719-728 AH n=117
+X-XIK,1329-1333,9.3,g fine silver per dinar,D,derived 3 x 3.18 x 0.9757,Khalili 729-733 AH n=59
+X-XIK,1334-1337,8.2,g fine silver per dinar,D,derived 3 x 2.80 x 0.9757,Khalili 734-737 AH n=10
+X-XIK,1338,7.2,g fine silver per dinar,D,derived 3 x 2.46 x 0.9757,Khalili 738 AH n=35
+X-XIK,1339,6.2,g fine silver per dinar,D,derived 3 x 2.11 x 0.9757,Khalili 739 AH n=8
+X-XIK,1340-1346,4.1,g fine silver per dinar,D,derived 3 x 1.40 x 0.9757,Khalili 741-747 AH n=42
+X-XGH,1310-1312,1.29,g fine silver per dang,D,derived 1.36 x 0.95,Goncharov 2026 n=2
+X-XGH,1313-1341,1.42,g fine silver per dang,D,derived 1.49 x 0.95,Goncharov 2026 n=25
+X-XGH,1357-1368,1.45,g fine silver per dang,D,derived 1.53 x 0.95,Goncharov 2026 n=9; Fedan et al. 2020
+X-XGH,1400-1410,0.89,g fine silver per dang,D,derived 1.05 x 0.85,Goncharov 2026 n=3; Fedan et al. 2020
+X-AFR,1836,14.4,Kabul rupees per pound sterling,C,derived 2300000/160000,Vigne 1840 p.373
+X-AFR,1857,13.3,Kabul rupees per pound sterling,C,derived 6/(9s/20),Bellew 1862 p.354
+X-AFR,1898,20,Kabul rupees per pound sterling,C,derived 240/12,Life of Abdur Rahman 1900 I p.203 n.
+X-LRL,1847-1862,1,per US dollar,C,at par,Gardner 2014 ms. p.4
+X-LRL,1875-1877,1.456,per US dollar,C,derived 85000/12000/4.8665,Statesman's Year-Book 1878 pp.642-643
+X-LRL,1878-1879,1,per US dollar,D,"""nearly at par""",FRUS 1879 doc.348
+X-LRL,1893,4,per US dollar,D,derived 1/0.25,Brown p.335 via Gardner ms. p.14
+X-LRK,1958,45.2,kip per US dollar,C,derived (282 x 35 + 83 x 80)/365,ECAFE (in app); 10 October 1958 Wikipedia Lao kip
+X-LRK,1972,505.3,kip per US dollar,C,derived (100 x 240 + 266 x 605)/366,US Treasury Reporting Rates 1972
+X-LRK,1973,605,kip per US dollar,C,all four quarters,US Treasury Reporting Rates 1973
+X-LRK,1974,605,kip per US dollar,C,March June December,US Treasury Reporting Rates 1974
+X-LRK,1976,1200,kip per US dollar,C,March and June,US Treasury Reporting Rates 1976
+X-VNO,1958,2941,dong per US dollar,C,derived 1000/1.36 x 4 (roubles per dollar),Statistisches Jahrbuch der DDR 1957 p.531
+X-VNH,1959-1969,2.944,dong per US dollar,C,derived 100/30.60/1.11,Statistisches Jahrbuch der DDR 1970 p.86*; 1962 p.60*

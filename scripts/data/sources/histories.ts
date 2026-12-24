@@ -3056,6 +3056,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-DKM',
 		excerpts: [
+			{
+				lang: 'da',
+				cite: read(
+					'Galster, G. (1965). Mønt, pp. 23–43, as transcribed by Dansk Mønt',
+					'https://www.danskmoent.dk/artikler/galshist.htm',
+					'Omved 1377 ophører udmøntningen efter gammel nordisk mark-øre regning.'
+				)
+			},
 			en(
 				wiki(
 					'Danish rigsdaler',
@@ -11325,6 +11333,102 @@ export const HISTORIES: History[] = [
 					'rockhill-1915',
 					'In their dealings they use cowrie shells, 10.520 odd being exchanged for a small coin (i. e., a tangka).'
 				)
+			)
+		]
+	},
+	// R-140
+	{
+		id: 'X-MAM',
+		excerpts: [
+			en(
+				read(
+					'Bank Al-Maghrib Museum, “The Cherifian empires”',
+					'https://www.bkam.ma/museum/The-history-of-currency/The-cherifian-empires',
+					'The standard dirham was introduced as well as its tenfold equivalent, the Mithqal.'
+				)
+			),
+			en(
+				read(
+					'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
+					'https://archive.org/details/accountofempireo00jack',
+					'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ZAT',
+		excerpts: [
+			en(
+				read(
+					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 219',
+					'https://archive.org/details/historysouthafr03theagoog',
+					'Notwithstanding the stringent laws making the notes a legal tender, their purchasing power was then only thirty per cent of that of gold'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AOZ',
+		excerpts: [
+			en(
+				wiki('Shell money', [
+					'The shells of Olivella nana, the sparkling dwarf olive sea snail were harvested on Luanda Island for use as currency in the Kingdom of Kongo.',
+					'In the Kongo they were called nzimbu or zimbo.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CHZ',
+		excerpts: [
+			en(
+				book(
+					'kelly-cambist-1821',
+					374,
+					'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings'
+				)
+			),
+			de(
+				read(
+					'Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, pp. 60–61',
+					'https://archive.org/details/dasmnzwesendersc00alth',
+					'24 Blapharte einen rheinischen Gulden gelten'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XGH',
+		excerpts: [
+			{
+				lang: 'it',
+				cite: doc(
+					'pegolotti-evans-1936',
+					'Alla Tana si spendono sommi e aspri d’argento, e pesa lo sommo saggi 45 della Tana, e sono di lega d’once 11 e denari 17 d’ariento fine per libbra.'
+				)
+			}
+		]
+	},
+	{
+		id: 'X-XIK',
+		excerpts: [
+			en(
+				DINAR(4, [
+					'the Il-khan Ḡāzān and his minister Rašīd-al-Dīn initiated a new system intended to standardize the coinage of all their realm',
+					'It was a unit of account, not an actual coin.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CNQ',
+		excerpts: [
+			en(
+				wiki('Jiaozi (currency)', [
+					'In 1024, the first series of standard government notes was issued',
+					'Emperor Huizong decided in 1105 to replace the Jiaozi with a new form of banknote called the Qianyin (錢引).'
+				])
 			)
 		]
 	}

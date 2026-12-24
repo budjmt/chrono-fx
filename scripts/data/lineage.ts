@@ -4455,6 +4455,23 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The liberation đồng replaced South Vietnam’s piastre at 500 to one'
 	}),
+	// R-024: North Vietnam's đồng.
+	link('X-VNO', 'X-VNH', '1959-03-01', 1000, 'B', {
+		...OFFICIAL(
+			'X-VNO → X-VNH',
+			book('bundesbank-metadata', 264, 'conversion rate: 1,000 dong (old) = 1 dong (new)'),
+			264
+		),
+		note: 'Wikipedia gives the day as 28 February 1959'
+	}),
+	link('X-VNH', 'VNN', '1978-05-03', 1, 'B', {
+		...OFFICIAL(
+			'X-VNH → VNN',
+			book('bundesbank-metadata', 264, 'conversion rate: 1 North Vietnamese'),
+			264
+		),
+		note: 'The unified đồng took over from the North’s at par, and from the South’s liberation đồng at 0.80'
+	}),
 	link('X-VNL', 'VNN', '1978-05-03', 0.8, 'B', {
 		...OFFICIAL(
 			'X-VNL → VNN',
@@ -5841,6 +5858,36 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'Geneva went over to the Genevan franc, equal to the French franc of 4.5 g of silver, on 1 January 1839: 10 francs for 21 florins. It became the Swiss franc at par in 1851. Geneva never took the Swiss franc of 1804, so the app’s franc of those years (6⅔ g) does not apply to it. Each converts by its own value, not through this link.'
+	}),
+	// R-140: display only.
+	link('X-MAM', 'X-MAR', '1882', 5.25, 'D', {
+		...WIKI('Moroccan rial', '2026-12-24'),
+		informational: true,
+		note: 'The rial, a coin like the French five-franc piece, took over from the old coins in 1882. No source gives a rate between the two: the ratio is the market’s for the five-franc piece in 1879, 50 to 55 ounces of ten to the mithqal (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-ZAT', 'X-GBP-ZA', '1873', 1, 'C', {
+		...OFFICIALS(
+			'X-ZAT → X-GBP-ZA',
+			read(
+				'Pelzer, A. N. (1966), “Die ingebruikstelling van papiergeld in die Suid-Afrikaanse Republiek”, part II, Historia, 11(1), 1966, p. 17',
+				'https://upjournals.up.ac.za/index.php/historia/article/view/3276',
+				'die goewermentsnote vir "goeie" geld ingewissel sou word'
+			)
+		),
+		informational: true,
+		note: 'A law of 1873 had the notes exchanged for good money, out of a loan of £60,000 from a Cape bank. The rate is the notes’ face, as the law made them; the market had taken them at a quarter of it in 1871. Each converts by its own value, not through this link.'
+	}),
+	link('X-CHZ', 'CHF', '1851', 3 / 7, 'A', {
+		...OFFICIALS(
+			'X-CHZ → CHF',
+			read(
+				'Canton of Zurich, decree of 28 January 1851 on the five-franc piece, Offizielle Sammlung vol. 8, pp. 232–233 (Staatsarchiv Zürich)',
+				'https://suche.staatsarchiv.djiktzh.ch/Dateien/107/D538802.pdf',
+				'im Verhältniß von einem Gulden zu 2 1/3 Franken neuer Schweizerwährung'
+			)
+		),
+		informational: true,
+		note: 'Zurich’s decree of 28 January 1851 rated the gulden at 2⅓ new Swiss francs, three gulden to seven francs: 0.429 gulden to the franc (derived). Each converts by its own value, not through this link.'
 	}),
 	// R-139: display only.
 	link('X-MMS', 'X-MMR', '1886', 1, 'C', {

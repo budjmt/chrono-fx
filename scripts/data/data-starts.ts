@@ -35,6 +35,14 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	'X-MMS', // Burmese kyat (silver)
 	// The 18th-century standard, from a handbook of 1821; Geneva counted in florins long before (R-139).
 	'X-CHG', // Genevan florin
+	// King Valdemar's survey, the first count of its pennies to a mark of silver; marks are older (R-140).
+	'X-DKM', // Danish mark
+	// The coinage treaty of 1425, the first figure found (R-140).
+	'X-CHZ', // Zurich gulden
+	// About 1540, the first value in Dartevelle's table; the shells were the Kongo's money before (R-140).
+	'X-AOZ', // Nzimbu
+	// Toqta's reformed dangs of AH 710; the Horde struck silver from the 1260s (R-140).
+	'X-XGH', // Golden Horde dang
 	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).
 	'X-PLT', // Prussian mark
 	'X-DEL', // Lübeck mark

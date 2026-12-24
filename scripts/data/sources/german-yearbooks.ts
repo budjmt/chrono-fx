@@ -211,6 +211,27 @@ const RATES: {
 		perUsd: 400 / 333,
 		source: 'stjb-ddr-1970',
 		what: 'The official rate, 1.20 won to the dollar through the Soviet rouble (p. 86*, and the same in the editions of 1959 and 1962). From 1970 we have the UN’s rate, 2.57.'
+	},
+	{
+		id: 'X-KPA',
+		years: [1958, 1958],
+		perUsd: (100 / 3.33) * 4,
+		source: 'stjb-ddr-1957',
+		what: 'The official rate, 100 won to 3.33 Soviet roubles from 1 December 1957 (p. 531): 120 to the dollar at 4 roubles (derived).'
+	},
+	{
+		id: 'X-VNO',
+		years: [1958, 1958],
+		perUsd: (1000 / 1.36) * 4,
+		source: 'stjb-ddr-1957',
+		what: 'North Vietnam’s official rate, 1,000 đồng to 1.36 Soviet roubles from 1 September 1957 (p. 531): 2,941 to the dollar at 4 roubles (derived).'
+	},
+	{
+		id: 'X-VNH',
+		years: [1959, 1969],
+		perUsd: 100 / 30.6 / 1.11,
+		source: 'stjb-ddr-1970',
+		what: 'North Vietnam’s official rate, 100 đồng to 30.60 Soviet roubles (p. 86*, and the same in the edition of 1962, p. 60*): 2.94 to the dollar at 1.11 dollars to the rouble (derived).'
 	}
 ];
 

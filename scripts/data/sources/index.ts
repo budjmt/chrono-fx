@@ -1903,6 +1903,317 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/LovsamlingforIsl000195669v4IslaReyk'
 		}
 	},
+	// R-140
+	'jackson-1809': {
+		id: 'jackson-1809',
+		name: 'Jackson, An Account of the Empire of Marocco (1809): the mithqal in dollars',
+		url: 'https://archive.org/details/accountofempireo00jack',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Jackson, J. G.',
+			date: '1809',
+			title: 'An Account of the Empire of Marocco',
+			detail: 'p. 247; with Meakin, B. (1901), The Land of the Moors, p. 193',
+			url: 'https://archive.org/details/accountofempireo00jack'
+		}
+	},
+	'noback-1858': {
+		id: 'noback-1858',
+		name: 'Noback, Münz-, Maass- und Gewichtsbuch (1858): the Moroccan mithqal in dollars',
+		url: 'https://archive.org/details/10291470bsb',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Noback, C. and Noback, F.',
+			date: '1858',
+			title: 'Münz-, Maass- und Gewichtsbuch',
+			detail: 'pp. 194–195, “Fez”',
+			url: 'https://archive.org/details/10291470bsb'
+		}
+	},
+	'frus-1879-morocco': {
+		id: 'frus-1879-morocco',
+		name: 'US consul at Tangier (1879): copper ounces to the five-franc piece',
+		url: 'https://history.state.gov/historicaldocuments/frus1879/d401',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Mathews, F. A.',
+			date: '1879',
+			title: 'Papers relating to the Foreign Relations of the United States, 1879',
+			detail: 'document 401, p. 843',
+			url: 'https://history.state.gov/historicaldocuments/frus1879/d401'
+		}
+	},
+	'gardner-2014': {
+		id: 'gardner-2014',
+		name: 'Gardner, The Rise and Fall of Sterling in Liberia (2014): the Liberian dollar’s par and discount',
+		url: 'https://researchonline.lse.ac.uk/id/eprint/88849/1/Gardner_The%20Rise%20and%20Fall%20of%20Sterling_Accepted.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Gardner, L.',
+			date: '2014',
+			title: 'The Rise and Fall of Sterling in Liberia, 1847–1943',
+			detail: 'Economic History Review 67(4), accepted manuscript, pp. 4 and 14',
+			url: 'https://researchonline.lse.ac.uk/id/eprint/88849/1/Gardner_The%20Rise%20and%20Fall%20of%20Sterling_Accepted.pdf'
+		}
+	},
+	'syb-1878': {
+		id: 'syb-1878',
+		name: 'The Statesman’s Year-Book (1878): Liberia’s paper dollars in sterling',
+		url: 'https://archive.org/details/statesmansyearbo1878londuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Martin, F. (ed.)',
+			date: '1878',
+			title: 'The Statesman’s Year-Book',
+			detail: '“Liberia”, pp. 642–643',
+			url: 'https://archive.org/details/statesmansyearbo1878londuoft'
+		}
+	},
+	'frus-1879-liberia': {
+		id: 'frus-1879-liberia',
+		name: 'Message of the president of Liberia (1879): the paper near par',
+		url: 'https://history.state.gov/historicaldocuments/frus1879/d348',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'United States Department of State',
+			date: '1879',
+			title: 'Papers relating to the Foreign Relations of the United States, 1879',
+			detail: 'document 348',
+			url: 'https://history.state.gov/historicaldocuments/frus1879/d348'
+		}
+	},
+	'theal-1889': {
+		id: 'theal-1889',
+		name: 'Theal, History of South Africa (1889): the Transvaal’s paper against gold',
+		url: 'https://archive.org/details/historysouthafr03theagoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Theal, G. M.',
+			date: '1889',
+			title: 'History of South Africa: The Republics and Native Territories from 1854 to 1872',
+			detail: 'pp. 219 and 230–231',
+			url: 'https://archive.org/details/historysouthafr03theagoog'
+		}
+	},
+	'pelzer-papiergeld': {
+		id: 'pelzer-papiergeld',
+		name: 'Pelzer, on the paper money of the South African Republic: the notes at the diamond fields, 1871',
+		url: 'https://upjournals.up.ac.za/index.php/historia/article/view/3276',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Pelzer, A. N.',
+			date: '1966',
+			title: 'Die ingebruikstelling van papiergeld in die Suid-Afrikaanse Republiek',
+			detail: 'Historia 11(1), part II, pp. 15 and 17',
+			url: 'https://upjournals.up.ac.za/index.php/historia/article/view/3276'
+		}
+	},
+	'dartevelle-1953': {
+		id: 'dartevelle-1953',
+		name: 'Dartevelle, Les “N’zimbu”, monnaie du Royaume de Congo (1953): the shells in cruzados and réis',
+		url: 'https://biblio.naturalsciences.be/associated_publications/anthropologica-prehistorica/bulletin-de-la-societe-royale-belge-d-anthropologie-et-de-prehistoire/ap-064-1953-memoires/ap-64_p99-p120.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Dartevelle, E.',
+			date: '1953',
+			title: 'Les “N’zimbu”, monnaie du Royaume de Congo',
+			detail:
+				'Mémoires de la Société royale belge d’Anthropologie et de Préhistoire, nouvelle série 1, pp. 109–112',
+			url: 'https://biblio.naturalsciences.be/associated_publications/anthropologica-prehistorica/bulletin-de-la-societe-royale-belge-d-anthropologie-et-de-prehistoire/ap-064-1953-memoires/ap-64_p99-p120.pdf'
+		}
+	},
+	'hauberg-1884': {
+		id: 'hauberg-1884',
+		name: 'Hauberg, Danmarks Myntvæsen 1241–1377 (1884): marks of pennies to a mark of silver',
+		url: 'https://www.danskmoent.dk/artikler/hbg3b.htm',
+		license:
+			'Free to use with a link, not commercially (Dansk Mønt); the book is in the public domain',
+		ref: {
+			type: 'book',
+			author: 'Hauberg, P.',
+			date: '1884',
+			title: 'Danmarks Myntvæsen og Mynter i Tidsrummet 1241–1377',
+			detail: 'pp. 248–267, as transcribed by Dansk Mønt',
+			url: 'https://www.danskmoent.dk/artikler/hbg3b.htm'
+		}
+	},
+	'galster-mark': {
+		id: 'galster-mark',
+		name: 'Galster, Danmarks Mønter: the silver in the Danish mark',
+		url: 'https://www.danskmoent.dk/artikler/galkult.htm',
+		license: 'Free to use with a link, not commercially (Dansk Mønt); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Galster, G.',
+			title: 'Danmarks Mønter',
+			detail: 'as transcribed by Dansk Mønt',
+			url: 'https://www.danskmoent.dk/artikler/galkult.htm'
+		}
+	},
+	'wilcke-mark': {
+		id: 'wilcke-mark',
+		name: 'Wilcke, Renæssancens Mønt- og Pengeforhold: Danish marks to the Rhenish gulden',
+		url: 'https://www.danskmoent.dk/artikler/w7hans.htm',
+		license: 'Free to use with a link, not commercially (Dansk Mønt); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Wilcke, J.',
+			date: '1950',
+			title: 'Renæssancens Mønt- og Pengeforhold 1481–1588',
+			detail: 'as transcribed by Dansk Mønt',
+			url: 'https://www.danskmoent.dk/artikler/w7hans.htm'
+		}
+	},
+	'altherr-1910': {
+		id: 'altherr-1910',
+		name: 'Altherr, Das Münzwesen der Schweiz bis zum Jahre 1798 (1910): the Zurich gulden’s silver',
+		url: 'https://archive.org/details/dasmnzwesendersc00alth',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Altherr, H.',
+			date: '1910',
+			title: 'Das Münzwesen der Schweiz bis zum Jahre 1798',
+			detail: 'pp. 10 and 60–61',
+			url: 'https://archive.org/details/dasmnzwesendersc00alth'
+		}
+	},
+	'kelly-zurich': {
+		id: 'kelly-zurich',
+		name: 'Kelly, The Universal Cambist (1821): the Zurich gulden’s silver',
+		url: 'https://archive.org/details/b22012060_0001',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Kelly, P.',
+			date: '1821',
+			title: 'The Universal Cambist, and Commercial Instructor',
+			detail: '2nd ed., vol. 1, p. 375',
+			url: 'https://archive.org/details/b22012060_0001'
+		}
+	},
+	'zurich-1851': {
+		id: 'zurich-1851',
+		name: 'Canton of Zurich, decree of 28 January 1851: the gulden in Swiss francs',
+		url: 'https://suche.staatsarchiv.djiktzh.ch/Dateien/107/D538802.pdf',
+		license: 'Official publication (Staatsarchiv Zürich)',
+		ref: {
+			type: 'book',
+			author: 'Canton of Zurich',
+			date: '1851',
+			title: 'Beschluss of 28 January 1851 on the five-franc piece',
+			detail: 'Offizielle Sammlung vol. 8, pp. 232–233',
+			url: 'https://suche.staatsarchiv.djiktzh.ch/Dateien/107/D538802.pdf'
+		}
+	},
+	'goncharov-fedan-dang': {
+		id: 'goncharov-fedan-dang',
+		name: 'Goncharov (2026) and Fedan and others (2020): the Golden Horde dang’s weight and fineness',
+		url: 'https://doi.org/10.18503/1992-0431-2026-2-92-269–282',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Goncharov, E. Yu.',
+			date: '2026',
+			title: 'Восточные монеты из собрания Н. К. Минко. Часть 2. Золотая Орда',
+			detail:
+				'Проблемы истории, филологии, культуры, 2, 269–282; with Fedan and others (2020), Археология евразийских степей, 5, 216–217',
+			url: 'https://doi.org/10.18503/1992-0431-2026-2-92-269–282'
+		}
+	},
+	'khalili-ilkhanid': {
+		id: 'khalili-ilkhanid',
+		name: 'Khalili Collections, Islamic Coins: the weights of Ilkhanid silver',
+		url: 'https://khalilicollections.org/islamic-coins/',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Khalili Collections',
+			date: '2026',
+			title: 'Islamic Coins, online catalogue',
+			detail: 'weights of the Ilkhanid silver; fineness from Pegolotti, ed. Evans (1936), p. 27',
+			url: 'https://khalilicollections.org/islamic-coins/'
+		}
+	},
+	'peng-1994-sichuan': {
+		id: 'peng-1994-sichuan',
+		name: 'Peng, A Monetary History of China (1994): Sichuan’s paper money in copper cash',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Peng, X.',
+			date: '1994',
+			title: 'A Monetary History of China',
+			detail: 'trans. E. H. Kaplan, pp. 409 and 421–422',
+			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+		}
+	},
+	'radic-2016': {
+		id: 'radic-2016',
+		name: 'Radić, Новац српске деспотовине (2016): the Serbian dinar’s weight and fineness',
+		url: 'https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Radić, V. R.',
+			date: '2016',
+			title: 'Новац српске деспотовине',
+			detail: 'doctoral thesis, University of Belgrade, pp. 56 and 60',
+			url: 'https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get'
+		}
+	},
+	'vigne-1840': {
+		id: 'vigne-1840',
+		name: 'Vigne, A Visit to Ghuzni, Kabul, and Afghanistan (1840): the Kabul rupee in sterling',
+		url: 'https://archive.org/details/dli.pahar.0269',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Vigne, G. T.',
+			date: '1840',
+			title: 'A Personal Narrative of a Visit to Ghuzni, Kabul, and Afghanistan',
+			detail: 'p. 373',
+			url: 'https://archive.org/details/dli.pahar.0269'
+		}
+	},
+	'bellew-1862': {
+		id: 'bellew-1862',
+		name: 'Bellew, Journal of a Political Mission to Afghanistan in 1857 (1862): a soldier’s pay in Kabul rupees',
+		url: 'https://archive.org/details/in.ernet.dli.2015.69758',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Bellew, H. W.',
+			date: '1862',
+			title: 'Journal of a Political Mission to Afghanistan in 1857',
+			detail: 'p. 354',
+			url: 'https://archive.org/details/in.ernet.dli.2015.69758'
+		}
+	},
+	'abdur-rahman-1900': {
+		id: 'abdur-rahman-1900',
+		name: 'The Life of Abdur Rahman (1900): the Kabul rupee in pence',
+		url: 'https://archive.org/details/in.ernet.dli.2015.211005',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Sultan Mahomed Khan (ed.)',
+			date: '1900',
+			title: 'The Life of Abdur Rahman, Amir of Afghanistan',
+			detail: 'vol. 1, p. 203, note',
+			url: 'https://archive.org/details/in.ernet.dli.2015.211005'
+		}
+	},
 	'bruce-1804': {
 		id: 'bruce-1804',
 		name: 'Bruce, Travels to Discover the Source of the Nile (1804): salt bars at Gondar, 1769–70',

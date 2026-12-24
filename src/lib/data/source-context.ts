@@ -2967,6 +2967,138 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The silver tanka of the sultans of Bengal, 1338–1576: 166 grains, from the weights of a large hoard, at the fineness of nineteenth-century assays of its coins, nearly pure to 1389 and a little debased under Aʿzam Shah. No assays of the later sultans were found, so 1411–1576 holds the earlier figures, roughly.'
+	},
+	'jackson-1809': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Moroccan mithqal of account at eight-tenths of a Spanish dollar about 1800–08, from an English merchant there. A later book has the same rate at Saffi about 1817.'
+	},
+	'noback-1858': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A German merchants’ handbook: how many ounces of ten to the mithqal the Spanish dollar passed for in Morocco, fixed at 20 in 1852. The earlier rates are given as “30 years ago” and “15 years ago”, so 1822 and 1837 are counted back.'
+	},
+	'frus-1879-morocco': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'What the French five-franc piece passed for in the market in January and July 1879, reported by the American consul. The rate moved with the supply of copper coin.'
+	},
+	'gardner-2014': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Liberia’s first dollar: issued at par with the American one in 1847, and its paper 75 per cent below par after the issue of 1893, a figure taken from a history of 1941. Most years between have none.'
+	},
+	'syb-1878': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Liberia’s revenue of 1875–77 in paper dollars and in pounds, which gives the paper’s discount. The editions from 1881 turn the same dollars into more pounds, probably by a fixed rule, so they are not used.'
+	},
+	'frus-1879-liberia': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The president of Liberia telling the legislature that its paper was nearly at par with gold, a year or two after a discount of about 30%. A claim by the issuer, with no rate.'
+	},
+	'theal-1889': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What the South African Republic’s notes bought against gold: thirty per cent of their face in 1868 and no more than a quarter in 1870. Round figures from a historian of the time.'
+	},
+	'pelzer-papiergeld': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'One official’s complaint of April 1871 that a shopkeeper would take the notes only at 5 shillings in the pound, from the republic’s archives, and the laws of 1873 that redeemed them.'
+	},
+	'dartevelle-1953': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Kongo’s shell money in Portuguese money, from missionaries’ and officials’ reports of the 16th to 18th centuries, most collected by Mgr Cuvelier. The table calls them approximate; the size of the larger units varied.'
+	},
+	'hauberg-1884': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'How many marks of Danish pennies made a mark of silver, from charters of 1256–1314. The silver in the mark is derived from the weight of the mark of silver, and the rate varied between provinces.'
+	},
+	'galster-mark': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Danish mark by the mint ordinances of 1424–1524 and the debased coins of 1534–35, with two counts of pennies to silver in the 13th century. Where the mark is counted from a smaller coin or from debased ones it is rated D.'
+	},
+	'wilcke-mark': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Danish mark of King Hans’s reign by what it was of a Rhenish gulden: half about 1483, two-fifths by 1503, in silver.'
+	},
+	'altherr-1910': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Two years of the Zurich gulden: 1425, by the small silver a Rhenish gulden passed for (D), and 1780, by the coin of 20 schillings. Nothing was found for the years between.'
+	},
+	'kelly-zurich': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Zurich gulden, or florin, as half an écu of eleven to the Cologne mark of fine silver, from a London handbook. The rate into francs of 1851 is within 1.5% of it.'
+	},
+	'zurich-1851': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'The canton’s own rating of its gulden when it changed to the new Swiss franc: 2⅓ francs.'
+	},
+	'goncharov-fedan-dang': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver coin of the Golden Horde by khan: weights from one museum collection, few for most khans, and fineness from a separate analysis of other coins. The fineness before 1346 is assumed.'
+	},
+	'khalili-ilkhanid': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Ilkhanid dinar, a unit of account of six dirhams, by the coins: medians worked out for this app from one collection’s catalogue, at the fineness one Florentine merchant gives for Tabriz about 1340, applied to every period.'
+	},
+	'peng-1994-sichuan': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Sichuan’s own notes, backed by its iron coins, in copper cash: one law case of 1147, and a rate on the north-western border about 1210 whose year is inferred (E). No other year has a figure in copper.'
+	},
+	'radic-2016': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Serbian dinar’s weight and fineness in 1276–1345, which the thesis quotes from Ivanišević’s catalogue of 2001. Later coins have weights but no fineness, so they are not used.'
+	},
+	'vigne-1840': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The ruler of Kabul’s revenue in rupees and in pounds, by an English traveller of 1836, who put the Kabul rupee at about two-thirds of the Indian.'
+	},
+	'bellew-1862': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A soldier’s monthly pay in Kabul rupees and in shillings, by the British mission’s surgeon.'
+	},
+	'abdur-rahman-1900': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'An editor’s note that the Kabul rupee was worth twelve pence and the Indian sixteen, about 1898.'
 	}
 };
 

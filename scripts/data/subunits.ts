@@ -462,6 +462,49 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			'pegolotti-evans-1936',
 			'Il bisante di Romania si conta 10 taccolini d’argento, e il taccolino vale denari 10 d’Erminia, e ’l denaro vale 4 folleri.'
 		)
+	},
+	// R-140
+	'X-MAM': {
+		units: [unit(10, 'ounce', 'ounces'), unit(40, 'blanquil', 'blanquils')],
+		cite: read(
+			'The Statesman’s Year-Book, 1913, p. 1182, “Morocco: Money, Weights, and Measures”',
+			'https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1913.djvu/1182',
+			['The Ounce or Okia = 4 Blankeels', 'The Mitkal = 10 Ounces']
+		)
+	},
+	'X-LRL': {
+		units: [unit(100, 'cent', 'cents')],
+		cite: wiki('Liberian dollar', 'It is divided into 100 cents.')
+	},
+	'X-ZAT': {
+		units: [unit(20, 'shilling', 'shillings'), unit(240, 'penny', 'pence')],
+		cite: wiki(
+			'South African pound',
+			'Between 1869 and 1872, the ZAR in Transvaal issued notes for 6d, 1/–, 2/6, 5/–, 10/–, £1, £5 and £10.'
+		)
+	},
+	'X-CHZ': {
+		units: [unit(40, 'Schilling', 'Schilling'), unit(60, 'Kreuzer', 'Kreuzer')],
+		cite: book(
+			'kelly-cambist-1821',
+			374,
+			'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings'
+		)
+	},
+	'X-XIK': {
+		units: [unit(6, 'dirham', 'dirhams')],
+		cite: book('iranica-dinar', 4, 'defined as the equivalent of six silver dirhams')
+	},
+	'X-CNQ': {
+		units: [unit(1000, 'wén', 'wén')],
+		cite: wiki('Jiaozi (currency)', 'which was equal to one thousand coins')
+	},
+	'X-VNH': {
+		units: [unit(10, 'hào', 'hào'), unit(100, 'xu', 'xu')],
+		cite: wiki(
+			'North Vietnamese đồng',
+			'It was subdivided into 10 hào, each itself divided into 10 xu.'
+		)
 	}
 };
 
