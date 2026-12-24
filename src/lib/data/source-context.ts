@@ -433,6 +433,11 @@ export const CONTEXT: Record<
 		context:
 			'Peru’s peso: its debased coin, what it fetched in London, and the rate at which the sol replaced it in 1863.'
 	},
+	'ocampo-1994': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What Colombia’s peso of 10 reales was worth in silver from 1847.'
+	},
 	'colombia-laws': {
 		group: 'fx',
 		tier: 'D',

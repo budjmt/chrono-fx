@@ -841,6 +841,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-20'
 		}
 	},
+	'ocampo-1994': {
+		id: 'ocampo-1994',
+		name: 'Ocampo, Regímenes monetarios variables en una economía preindustrial: Colombia 1850–1933',
+		url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
+		license: 'All rights reserved; cited for facts',
+		ref: {
+			type: 'book',
+			author: 'Ocampo, J. A.',
+			date: '1994',
+			title: 'Regímenes monetarios variables en una economía preindustrial: Colombia 1850–1933',
+			publisher: 'Tercer Mundo Editores',
+			detail: 'In F. Sánchez (ed.), Ensayos de historia monetaria y bancaria de Colombia, p. 3',
+			url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
 	'colombia-laws': {
 		id: 'colombia-laws',
 		name: 'Laws of Colombia and New Granada on silver coin, 1826–1839',

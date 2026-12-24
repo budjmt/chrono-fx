@@ -5366,6 +5366,22 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The act of 1855 kept accounts in dollars and rials and abolished the old Jamaica currency, in which the dollar was 6s 8d: three dollars to its pound.'
 	}),
+	link('COP', 'X-COB', '1886', 1, 'B', {
+		...OFFICIALS(
+			'COP → X-COB',
+			book('mejia-parra-2022', 138, 'the end of the convertibility of Banco Nacional’s bills')
+		),
+		informational: true,
+		note: 'The Banco Nacional’s notes could no longer be changed for coin, and became the official money. They started at the same face value, and fell to a hundredth of a gold peso by 1903.'
+	}),
+	link('X-COB', 'COP', '1905', 100, 'B', {
+		...OFFICIALS(
+			'X-COB → COP',
+			book('sanchez-1994', 32, 'En 1905 se fijó una tasa de $100 por peso oro')
+		),
+		informational: true,
+		note: '100 paper pesos to the new gold peso, the rate fixed in 1905. The old notes were changed at it into the 1920s.'
+	}),
 	link('X-PEB', 'X-PEI', '1880-11-13', 8, 'B', {
 		...OFFICIALS(
 			'X-PEB → X-PEI',

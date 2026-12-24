@@ -1353,6 +1353,23 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
+		// The Banco Nacional's notes, from their forced circulation to the gold peso. COP is the coin throughout.
+		id: 'X-COB',
+		name: 'Colombian paper peso (1886–1905)',
+		aliases: ['billete', 'peso papel', 'papel moneda', 'Banco Nacional', 'peso', 'Colombia'],
+		issuers: ['CO'],
+		region: 'americas',
+		years: [1886, 1905],
+		economy: 'CO',
+		article: wiki('Colombian peso', 'when convertibility was suspended.'),
+		cite: book('mejia-parra-2022', 137, 'bills the official currency'),
+		units: {
+			units: [u(100, 'centavo', 'centavos')],
+			quote: 'In 1871, Colombia adopted the gold standard',
+			cite: wiki('Colombian peso', 'In 1871, Colombia adopted the gold standard')
+		}
+	},
+	{
 		// The notes, once they could not be changed for silver. The silver sol is PES throughout.
 		id: 'X-PEB',
 		name: 'Peruvian paper sol (1875–1887)',

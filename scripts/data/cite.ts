@@ -6630,6 +6630,29 @@ export const BOOKS = {
 		file: '.cache/books/kelly-cambist-1821-v2.pdf',
 		offset: 28
 	},
+	// R-136: Colombia's parallel moneys, 1850–1923 (a table of yearly rates, image-checked), the essays it
+	// draws on, and a Paris thesis on Paraguay's paper money.
+	'mejia-parra-2022': {
+		citation:
+			'Mejía, J., & Parra-Montoya, J. (2022). Currency in Colombia, 1850–1923. Investigaciones de Historia Económica 18, 136–141',
+		url: 'https://doi.org/10.33231/j.ihe.2022.02.001',
+		file: '.cache/books/mejia-parra-2022.pdf',
+		offset: -135
+	},
+	'sanchez-1994': {
+		citation:
+			'Ocampo, J. A. (1994). Regímenes monetarios variables en una economía preindustrial: Colombia 1850–1933. In F. Sánchez (Ed.), Ensayos de historia monetaria y bancaria de Colombia. Bogotá: Tercer Mundo',
+		url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
+		file: '.cache/books/sanchez-1994.pdf',
+		offset: 12
+	},
+	'campos-1918': {
+		citation:
+			'Campos, A. R. (1918). La question monétaire du Paraguay (thesis, University of Paris)',
+		url: 'https://archive.org/details/IA41547105_0077',
+		file: '.cache/books/campos-1918.pdf',
+		offset: 2
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',

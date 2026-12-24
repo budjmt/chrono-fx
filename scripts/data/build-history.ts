@@ -420,6 +420,7 @@ const periods = new Map<string, Period[]>();
 		'X-BZC',
 		'X-PEL', // Peru's gold pound, beside the sol
 		'X-PEB', // and its paper sol
+		'X-COB', // Colombia's paper peso, beside the coin
 		'X-PEI', // and the inca of 1880–82
 		'X-PTI',
 		'X-INO',

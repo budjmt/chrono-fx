@@ -13565,6 +13565,19 @@ const COLOMBIA_REALES: Standard[] = [
 			)
 		],
 		source: 'colombia-laws'
+	},
+	{
+		years: [1847, 1852],
+		grams: 22.5,
+		low: 18,
+		high: 22.5,
+		tier: 'C',
+		how: 'From 1847 the peso was 10 reales, equal to five French francs in silver: 25 g at .900, 22.5 g of silver (derived). The older peso of 8 reales, a fifth less, stayed in use beside it until the peso of 10 became the unit in 1853.',
+		cites: [
+			book('sanchez-1994', 3, 'fuera igual a 5 francos y a 10 reales domésticos'),
+			book('mejia-parra-2022', 137, 'making peso of 10 reales the new monetary unit')
+		],
+		source: 'ocampo-1994'
 	}
 ];
 const PH = (quote: string | string[]) => wiki('Philippine peso', quote);

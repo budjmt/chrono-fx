@@ -597,6 +597,21 @@ describe('golden: historical exchange rates', () => {
 			expect(run(1, id, y, 'USD', y).ok).toBe(true);
 	});
 
+	it('Colombia’s paper, silver and gold pesos, and Paraguay’s paper peso (R-136)', () => {
+		near(amount(run(1, 'USD', 1902, 'X-COB', 1902)), 74.748, 1e-3);
+		near(amount(run(1, 'USD', 1890, 'COP', 1890)), 1.474, 1e-3);
+		near(amount(run(1, 'USD', 1855, 'COP', 1855)), 1.023, 1e-3);
+		near(amount(run(1, 'USD', 1916, 'COP', 1916)), 1.047, 1e-3);
+		// 1864: 1.070 to the gold dollar, not to the greenback.
+		near(amount(run(1, 'GBP', 1864, 'COP', 1864)), 5.207, 1e-3);
+		near(amount(run(1, 'ARM', 1913, 'X-PYP', 1913)), 6.82, 1e-3);
+		near(amount(run(1, 'GBP', 1873, 'X-PYP', 1873)), 5.044, 1e-3);
+		near(amount(run(1, 'ARM', 1942, 'X-PYP', 1942)), 77, 1e-3);
+		near(amount(run(1, 'USD', 1944, 'PYG', 1944)), 3.09, 1e-3);
+		expect(run(1, 'CRC', 1917, 'USD', 1917)).toMatchObject({ tier: 'D' });
+		expect(run(1, 'COP', 1850, 'GBP', 1850).ok).toBe(true);
+	});
+
 	it('Saint Pierre’s franc, British Honduras’s Jamaica currency (R-136)', () => {
 		near(amount(run(1, 'X-PMF', 1920, 'X-FRR', 1920)), 1, 1e-4);
 		near(amount(run(1, 'X-PMF', 1955, 'XOF', 1955)), 1, 1e-4);

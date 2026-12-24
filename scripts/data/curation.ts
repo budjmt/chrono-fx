@@ -1175,6 +1175,334 @@ const solPeg = (
 	note,
 	cite
 });
+/** Colombian pesos per US gold dollar, the peso of 10 décimos (Mejía & Parra-Montoya 2022, Table 1, R-136). */
+const COLOMBIA_PESO: Record<number, string> = {
+	1853: '1.017',
+	1854: '1.020',
+	1855: '1.023',
+	1856: '0.994',
+	1857: '1.009',
+	1858: '1.040',
+	1859: '1.054',
+	1860: '1.025',
+	1861: '1.011',
+	1862: '1.015',
+	1863: '1.046',
+	1864: '1.070',
+	1865: '1.072',
+	1866: '1.058',
+	1867: '1.052',
+	1868: '1.049',
+	1869: '1.046',
+	1870: '1.043'
+};
+/** Paper pesos of the Banco Nacional per US dollar (the same). */
+const COLOMBIA_PAPER: Record<number, string> = {
+	1886: '1.438',
+	1887: '1.819',
+	1888: '2.087',
+	1889: '1.995',
+	1890: '2.000',
+	1891: '1.927',
+	1892: '2.002',
+	1893: '2.346',
+	1894: '2.759',
+	1895: '2.714',
+	1896: '2.466',
+	1897: '2.555',
+	1898: '3.005',
+	1899: '4.500',
+	1900: '10.916',
+	1901: '28.117',
+	1902: '74.748',
+	1903: '99.902',
+	1904: '102.121',
+	1905: '104.741'
+};
+/** Silver pesos of 0.900 per US dollar, once the paper had parted from them (the same). */
+const COLOMBIA_SILVER: Record<number, string> = {
+	1886: '1.187',
+	1887: '1.330',
+	1888: '1.324',
+	1889: '1.384',
+	1890: '1.474',
+	1891: '1.444',
+	1892: '1.473',
+	1893: '1.689',
+	1894: '2.139',
+	1895: '2.309',
+	1896: '2.222',
+	1897: '2.257',
+	1898: '2.215',
+	1899: '2.410'
+};
+/** Gold pesos per US dollar (the same). */
+const COLOMBIA_GOLD: Record<number, string> = {
+	1905: '1.047',
+	1906: '1.068',
+	1915: '1.088',
+	1916: '1.047',
+	1917: '1.017',
+	1918: '0.947'
+};
+/** Paper pesos for 100 gold pesos in Paraguay, the year's average (Campos 1918, table after p. 40, read on the image, R-136). */
+const PARAGUAY_PAPER: Record<number, number> = {
+	...{ 1893: 600, 1894: 650, 1895: 660, 1896: 600, 1897: 650, 1898: 700, 1899: 750, 1900: 820 },
+	...{ 1901: 850, 1902: 950, 1903: 950, 1904: 1000, 1905: 1050, 1906: 1100, 1907: 1200 },
+	...{ 1908: 1400, 1909: 1600, 1910: 1450, 1911: 1270, 1912: 1500, 1913: 1550, 1914: 2000 },
+	...{ 1915: 4000, 1916: 4000 }
+};
+/** The gold peso of five francs, 1.6129 g at .900 (Campos, p. 40), to the pound sterling. */
+const GOLD_PESO_PER_POUND = 7.32238 / (1.6129 * 0.9);
+const paraguayHandbook = (page: number, quote: string): Citation =>
+	read(
+		`Schurz, W. L. (1920). Paraguay: A Commercial Handbook. US Department of Commerce, Special Agents Series 199, p. ${page}`,
+		'https://archive.org/details/paraguayacommer00commgoog',
+		quote
+	);
+const mulhall1892 = (page: number, quote: string): Citation =>
+	read(
+		`Mulhall, M. G., & Mulhall, E. T. (1892). Handbook of the River Plate (6th ed.), p. ${page}`,
+		'https://archive.org/details/handbookofriverp00mulhuoft',
+		quote
+	);
+const mejia = (page: number, quote: string | string[]) => book('mejia-parra-2022', page, quote);
+const mejiaPage = (year: number) => (year <= 1870 ? 139 : year <= 1912 ? 140 : 141);
+/** Colombia's pesos and Paraguay's, in the years no other source covers (R-136). */
+const COLOMBIA_PARAGUAY: Peg[] = [
+	...Object.entries(COLOMBIA_PESO).map(([y, v]): Peg => {
+		const greenback = Number(y) >= 1862;
+		return {
+			id: 'COP',
+			to: greenback ? 'GBP' : 'USD',
+			ratio: greenback ? Number(v) * 4.8665 : Number(v),
+			years: [Number(y), Number(y)],
+			tier: greenback ? 'C' : 'B',
+			note: `${v} pesos of 10 décimos to the dollar, the year’s average.${greenback ? ' The figure is for the gold dollar, so it is taken to the pound at the gold par of 4.8665 (derived): the US dollar was then paper.' : ''}`,
+			cite: mejia(mejiaPage(Number(y)), `${y} ${v}`)
+		};
+	}),
+	...Object.entries(COLOMBIA_PAPER).map(([y, v]): Peg => ({
+		id: 'X-COB',
+		to: 'USD',
+		ratio: Number(v),
+		years: [Number(y), Number(y)],
+		tier: 'B',
+		note: `${v} paper pesos of the Banco Nacional to the US dollar, the year’s average.`,
+		cite: mejia(140, `${y} ${v}`)
+	})),
+	...Object.entries(COLOMBIA_SILVER).map(([y, v]): Peg => ({
+		id: 'COP',
+		to: 'USD',
+		ratio: Number(v),
+		years: [Number(y), Number(y)],
+		tier: 'C',
+		note: `The silver peso of 0.900, ${v} to the US dollar, partly inferred from the coins’ legal equivalents. Everyday money was the paper peso, listed separately.`,
+		cite: mejia(140, `${y} ${COLOMBIA_PAPER[Number(y)]} ${v}`)
+	})),
+	...Object.entries(COLOMBIA_GOLD).map(([y, v]): Peg => ({
+		id: 'COP',
+		to: 'USD',
+		ratio: Number(v),
+		years: [Number(y), Number(y)],
+		tier: 'B',
+		note: `${v} gold pesos to the US dollar, the year’s average.${Number(y) < 1907 ? ' The old paper, at 100 to the gold peso, is listed separately.' : ''}`,
+		cite: mejia(mejiaPage(Number(y)), Number(y) < 1907 ? [String(y), v] : `${v}`)
+	})),
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 17.2 / ONZA,
+		years: [1856, 1859],
+		tier: 'C',
+		note: 'The decree of 6 June 1856 rated the gold onza at 17 pesos 2 reales in state notes, of 10 reales to the peso: 5.33 pesos to the pound by the coins’ gold (derived).',
+		cite: book('campos-1918', 34, "1/17,2 de l'once")
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 17.2 / ONZA,
+		years: [1860, 1864],
+		tier: 'D',
+		note: 'The decree of 1856’s rating, 17.2 pesos to the gold onza (derived), carried on. Campos says the notes stayed near par for ten years, but also that gold was at a premium of as much as 25% about 1860.',
+		cite: book('campos-1918', 33, 'cependant tout près du pair')
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: GOLD_PESO_PER_POUND,
+		years: [1871, 1875],
+		tier: 'B',
+		note: 'The decree of 14 January 1871 made the peso five francs, and the notes kept perfect parity with gold: 5.04 to the pound by the coins’ gold (derived).',
+		cite: book('campos-1918', 35, 'maintinrent une parité')
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 5,
+		years: [1880, 1889],
+		tier: 'D',
+		note: 'About five pesos to the pound in the 1880s. The banks could redeem their notes in silver, which had lost a fifth or more against gold, so the peso may have been worth less.',
+		cite: read(
+			'Prado, M. L. F. do (2024). Política económica en tiempos de escasez: un estudio del Paraguay en la década de 1870. Paraguay desde las Ciencias Sociales 14, p. 29',
+			'https://publicaciones.sociales.uba.ar/index.php/revistaparaguay/article/download/9629/8646',
+			'en la década de 1880, tenía un tipo de cambio de aproximadamente cinco a uno con la moneda inglesa'
+		)
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 1700 / 51,
+		years: [1891, 1891],
+		tier: 'C',
+		note: 'Derived from the year’s public spending, 1,700,000 paper pesos or £51,000: 33.3 to the pound.',
+		cite: mulhall1892(647, '1700,000 = 51,000')
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: Math.sqrt(30 * 35),
+		years: [1892, 1892],
+		tier: 'C',
+		note: 'Between 30 and 35 paper pesos to the pound during the year; the value is their geometric mean (derived).',
+		cite: mulhall1892(647, 'The rate of exchange in 1892 has varied from $30 to 35 per £1 sterling')
+	},
+	...Object.entries(PARAGUAY_PAPER).map(([year, v]): Peg => {
+		const y = Number(year);
+		// Asunción quoted gold through Buenos Aires, where 0.44 of a gold peso was a paper one from 1899.
+		const ar = y >= 1900;
+		return {
+			id: 'X-PYP',
+			to: ar ? 'ARM' : 'GBP',
+			ratio: ar ? (v / 100) * 0.44 : (v / 100) * GOLD_PESO_PER_POUND,
+			years: [y, y],
+			tier: 'B',
+			note: `${v.toLocaleString('en')} paper pesos for 100 in gold, the year’s average, ${ar ? 'with the Argentine paper peso at 0.44 of the gold one' : 'with the gold peso at five francs'} (derived).`,
+			cite: read(
+				'Campos, A. R. (1918). La question monétaire du Paraguay (thesis, University of Paris), table after p. 40',
+				'https://archive.org/details/IA41547105_0077',
+				`Prix moyen de l’année: ${year} … ${v}`
+			)
+		};
+	}),
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: Math.sqrt(33.29 * 38.4) * 0.44,
+		years: [1917, 1917],
+		tier: 'C',
+		note: 'Between 33.29 and 38.40 paper pesos to the gold peso during the year: their geometric mean, with the Argentine paper peso at 0.44 of the gold one (derived).',
+		cite: paraguayHandbook(181, '1917 … 33.29 … 38.40')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio:
+			((34.33 +
+				34.2 +
+				31.79 +
+				27.29 +
+				25.02 +
+				26.21 +
+				27.36 +
+				27.15 +
+				26.33 +
+				25.29 +
+				24.72 +
+				21.36) /
+				12) *
+			0.44,
+		years: [1918, 1918],
+		tier: 'B',
+		note: 'From 34.33 paper pesos to the gold peso in January to 21.36 in December: the mean of the monthly averages, with the Argentine paper peso at 0.44 of the gold one (derived).',
+		cite: paraguayHandbook(181, 'Average 1918: January … 34.33 … December … 21.36')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: ((17.94 + 18.03 + 18.43 + 17.82 + 18.03 + 19.19 + 18.86 + 19.07 + 19.54) / 9) * 0.44,
+		years: [1919, 1919],
+		tier: 'B',
+		note: '18.55 paper pesos to the gold peso, the mean of the monthly averages for January to September, with the Argentine paper peso at 0.44 of the gold one (derived).',
+		cite: paraguayHandbook(181, 'Average 1919: January … 17.94 … September … 19.54')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: (7.5 * 18.75 + 4.5 * 25) / 12,
+		years: [1935, 1935],
+		tier: 'C',
+		note: 'The official rate, 18.75 to the Argentine paper peso until 17 August 1935 and then 25: the year’s mean (derived). There was also a free rate.',
+		cite: book('lon-yearbook-1936-37', 220, 'was raised on August 17th, 1935, to 25')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: Math.sqrt(35 * 61.5),
+		years: [1936, 1936],
+		tier: 'D',
+		note: 'The official rate went from 35 to the Argentine paper peso on 1 February 1936 to 61.50 at a date not given: their geometric mean (derived). A later yearbook gives 51 buying and 60.50 selling from February.',
+		cite: book('lon-yearbook-1936-37', 220, 'on February 1st, 1936, to 35 and later to 61.50')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: 159.07 * 0.44,
+		years: [1937, 1940],
+		tier: 'C',
+		note: '159.07 paper pesos to the Argentine gold peso from 1937, so 70 to the paper one at 0.44 (derived). Another yearbook has the change from 61.50 to 70.70 only in July 1938.',
+		cite: book('lon-yearbook-1942-44', 204, 'which was 159.07 from 1937')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: 175 * 0.44,
+		years: [1941, 1943],
+		tier: 'B',
+		note: '175 paper pesos to the Argentine gold peso from 10 February 1941, so 77 to the paper one at 0.44 (derived).',
+		cite: book('lon-yearbook-1942-44', 204, 'was raised on February 10th, 1941 to 175')
+	},
+	{
+		id: 'PYG',
+		to: 'USD',
+		ratio: 100 / 32.26,
+		years: [1943, 1943],
+		tier: 'B',
+		note: '32.26 US cents a guaraní in December 1943, its first quotation.',
+		cite: read(
+			'League of Nations, Money and Banking 1942/44 (Geneva, 1945), Table IX, p. 75',
+			'https://archive.org/details/dli.ernet.29662',
+			'Paraguay … Guarani … 32.26 … 32.36'
+		)
+	},
+	{
+		id: 'PYG',
+		to: 'USD',
+		ratio: 100 / 32.36,
+		years: [1944, 1944],
+		tier: 'B',
+		note: '32.36 US cents a guaraní in November 1944.',
+		cite: read(
+			'League of Nations, Money and Banking 1942/44 (Geneva, 1945), Table IX, p. 75',
+			'https://archive.org/details/dli.ernet.29662',
+			'Paraguay … Guarani … 32.26 … 32.36'
+		)
+	},
+	{
+		id: 'PYG',
+		to: 'USD',
+		ratio: 100 / 32.36,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'The rate of November 1944, 32.36 US cents, carried on: it is the same, 3.09 to the dollar, in 1946.',
+		cite: read(
+			'League of Nations, Money and Banking 1942/44 (Geneva, 1945), Table IX, p. 75',
+			'https://archive.org/details/dli.ernet.29662',
+			'Paraguay … Guarani … 32.26 … 32.36'
+		)
+	}
+];
+
 /** Peru's silver sol (PES) from the end of the franc rate to the gold standard, and the paper sol beside it. */
 const PERU_SOLES: Peg[] = [
 	...Object.entries(PENCE_PER_PAPER_SOL).map(([y, pence]) =>
@@ -4736,6 +5064,7 @@ export const FX_PEGS: Peg[] = [
 		cite: commercialRelations1856(3, 441, 'English sovereign, at $6 50')
 	},
 	...PERU_SOLES,
+	...COLOMBIA_PARAGUAY,
 	// R-136: Uruguay's gold peso of the law of 1862, 4.70 to the pound sterling.
 	{
 		id: 'X-UYN',

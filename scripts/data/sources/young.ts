@@ -22,7 +22,9 @@
  * Nicaragua, p. 180: the Banco Nacional's selling rates for sight drafts on New York, córdobas
  * per 100 dollars, for June and December of each year; a year takes the mean of the two.
  * Costa Rica, pp. 209, 221: round figures only: the gold par of 2.15 colones from 1900, "around
- * 260" in 1915–1916, "about 450" in 1918.
+ * 260" in 1915–1916, "about 450" in 1918. For 1914, 1917, 1919 and 1920 the chart on p. 223, "high
+ * and low for six months periods, of monthly averages of daily rates", read off by eye to about 5
+ * colones: each half-year's geometric mean, then the mean of the two (derived, R-136).
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
@@ -157,6 +159,26 @@ const NICARAGUA_HALVES: Record<number, number[]> = {
 	1920: [101.5, 102]
 };
 
+/** Colones per 100 US dollars, each half-year's high and low, read off the chart (p. 223, R-136). */
+const COSTA_RICA_CHART: Record<number, [high: number, low: number][]> = {
+	1914: [
+		[215, 210],
+		[258, 215]
+	],
+	1917: [
+		[300, 240],
+		[445, 215]
+	],
+	1919: [
+		[465, 405],
+		[455, 275]
+	],
+	1920: [
+		[305, 278],
+		[445, 292]
+	]
+};
+
 export function youngFx(): YoungRate[] {
 	const out: YoungRate[] = [];
 	for (const [y, v] of Object.entries(GUATEMALA_AVERAGE))
@@ -233,6 +255,16 @@ export function youngFx(): YoungRate[] {
 			tier: 'D',
 			note: '“From the first of 1915 until about April 1917 exchange rates were fluctuating in a general way around 260” colones for 100 dollars, “although for the first month or two in 1916 they were down around 225” (Young 1925, p. 209).'
 		});
+	for (const [y, halves] of Object.entries(COSTA_RICA_CHART)) {
+		const v = halves.reduce((s, [h, l]) => s + Math.sqrt(h * l), 0) / halves.length;
+		out.push({
+			id: 'CRC',
+			year: +y,
+			value: v / 100,
+			tier: 'D',
+			note: `Read off a chart: monthly averages between ${halves[0]![1]} and ${halves[0]![0]} colones for 100 US dollars in the first half of the year and between ${halves[1]![1]} and ${halves[1]![0]} in the second (Young 1925, p. 223); the value is the mean of the halves’ geometric means (derived).`
+		});
+	}
 	out.push({
 		id: 'CRC',
 		year: 1918,

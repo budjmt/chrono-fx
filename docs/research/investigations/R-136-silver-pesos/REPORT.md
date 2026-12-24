@@ -396,7 +396,7 @@ The years in which a currency of the Americas had no value, found by checking ea
 
 The Nicaraguan decrees are read from Justia's transcriptions of La Gaceta. The resolution of August 1939 that set 400% for customs duties is not used: by then the League of Nations has the official rate at 5.
 
-Still open, with what was found:
+Still open on 2026-12-20, with what was found (Colombia, Paraguay and Costa Rica were mostly filled later, [§16](#16-colombia-paraguay-and-costa-rica-2026-12-24)):
 
 - **Colombia, 1847–1870** (silver, the peso of 10 reales from 1847, the decimal peso later) and **1886–1906** (paper money, which fell to about a hundredth of its value): no assay of the coins after 1847 and no yearly series of the paper's rate was found. Leads: the laws of 1847 and 1857 on the peso's standard; Urrutia and Arrubla's historical statistics.
 - **Paraguay, 1856–1922** and **1935–1943**: the paper peso. Reinhart and Rogoff's workbook has nothing before 1946.
@@ -404,3 +404,38 @@ Still open, with what was found:
 - **Honduras, 1862–1878**: copper and nickel provisional money that fell out of use (Young, p. 92), then foreign silver; no rate or date was found for the change.
 - **Costa Rica, 1914, 1917, 1919–1920**, and **Colombia, 1915–1918**: wartime years without a rate.
 
+## 16. Colombia, Paraguay and Costa Rica (2026-12-24)
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Colombian peso (`COP`) | 1847–1852 | 22.5 g of silver, the peso of 10 reales (five francs); 18 g, the peso of 8, as the low end | C | Ocampo (1994), p. 3 |
+| | 1853–1861 | yearly, 0.994–1.054 to the US dollar | B | Mejía and Parra-Montoya (2022), Table 1 |
+| | 1862–1870 | the same, taken to the pound at 4.8665 gold dollars (derived), as the US dollar was paper | C | the same |
+| | 1886–1899 | the silver peso of .900, 1.187 falling to 2.410 to the dollar | C | the same; partly inferred from legal equivalents |
+| | 1905–1906, 1915–1918 | the gold peso, 0.947–1.088 to the dollar | B | the same |
+| Colombian paper peso (`X-COB`, new) | 1886–1905 | 1.438 falling to 104.741 to the dollar; 100 to the gold peso, fixed in 1905 | B | the same; Ocampo, p. 32 |
+| Paraguayan peso (`X-PYP`) | 1856–1859 | 17.2 to the gold onza, 5.33 to the pound (derived) | C | Campos (1918), p. 34 |
+| | 1860–1864 | the same carried on; gold was at a premium of up to 25% about 1860 | D | Campos, pp. 32–33 |
+| | 1871–1875 | five francs, at par with gold: 5.04 to the pound (derived) | B | Campos, pp. 34–35 |
+| | 1880–1889 | about 5 to the pound | D | Prado (2024), p. 29, citing La Dardye (1892) |
+| | 1891 | 33.3 to the pound (derived from the year's spending in both) | C | Mulhall (1892), p. 647 |
+| | 1892 | 30 to 35 to the pound | C | the same |
+| | 1893–1916 | the yearly average price of 100 gold pesos in paper, 600 rising to 4,000 | B | Campos, table after p. 40 |
+| | 1917–1919 | 33.29–38.40 to the gold peso, then the means of monthly averages, 27.59 and 18.55 | C, B | Schurz (1920), p. 181 |
+| | 1935–1943 | the official rate on Buenos Aires: 21.09, 46.4, 70 and 77 to the Argentine paper peso | C, D, C, B | League of Nations, Statistical Year-Books 1936/37 (p. 220) and 1942/44 (p. 204) |
+| Paraguayan guaraní (`PYG`) | 1943–1945 | 32.26 US cents, then 32.36 | B, C | League of Nations, Money and Banking 1942/44, p. 75 |
+| Costa Rican colón (`CRC`) | 1914, 1917, 1919, 1920 | 2.24, 2.89, 3.94, 3.26 to the dollar, read off a chart (derived) | D | Young (1925), p. 223 |
+
+- **Two Colombian moneys.** As with Peru, the paper is its own currency and `COP` stays the coin. `COP` has no value for 1900–1904: the table gives none for coin, and the money in use was paper.
+- **The dollar of 1862–1870.** The article doesn't say which US dollar it means. Its 1.070 for 1864 can only be the gold one: in greenbacks the peso would have been about 2.2.
+- **Checks.** Campos's averages lie between the lowest and highest rates that Schurz prints separately, except 1916 (40.00 against a highest of 39.54). Mejía and Parra-Montoya's paper rates agree with Meisel's monthly Bogotá series (Sánchez 1994, pp. 179–182): 1.40 in 1886 at five pesos to the pound is 7.0, as is 1.438 to the dollar. Paraguay's 77 to the Argentine paper peso comes to 308 to the dollar, against 310 from the guaraní's first quotation.
+- **Conversion of Paraguay's gold rates.** The gold peso is five francs (Campos, p. 40; Schurz, p. 179, $0.9648). To 1899 it is taken to the pound; from 1900 to the Argentine paper peso at 0.44, as Asunción quoted gold through Buenos Aires.
+- **Paraguay, 1936–1940.** The yearbooks disagree on when 61.50 became 70: "from 1937" (1942/44) or July 1938 (1938/39, p. 223). The later one is used.
+
+Still open:
+
+- **Paraguay, 1865–1870, 1876–1879 and 1890**: nothing found. For the war years Campos says only that the notes lost nearly all their value.
+- **Paraguay, 1920–1922**: the League's Memorandum on Currency 1913–1925 (p. 48) has the dollar's cost each December as 232, 345 and 316% of "the pre-war exchange rate", which it doesn't state. Its second volume may.
+- **Colombia, 1876–1885**: already filled with the gold par of five francs, but the peso in use was silver, and up to 15% below par by 1884 (Ocampo, p. 12). Mejía and Parra-Montoya's silver peso (1.145 in 1884) would be nearer. Not changed.
+- **Honduras, 1862–1878**, and **Uruguay, 1949–1951** (left open by the user's decision): as in §15.
+- Not used: the Banco de la República's repository answers with a bot check, so Urrutia and Arrubla's tables were not read there.
