@@ -150,10 +150,11 @@ export function checkMonthly(m: Monthly, h: History, catalog: Catalog): string[]
 		}
 	};
 	for (const [e, s] of Object.entries(m.cpi)) each('cpi', e, s, e);
-	for (const [id, s] of Object.entries(m.fx)) each('fx', id, s, byId.get(id)?.economy);
+	const pricesOf = (id: string) => byId.get(id)?.inflationOf ?? byId.get(id)?.economy;
+	for (const [id, s] of Object.entries(m.fx)) each('fx', id, s, pricesOf(id));
 	for (const [id, s] of Object.entries(m.days ?? {})) {
 		const first = periodOf(s.start);
-		if (byId.get(id)?.economy !== s.economy) problems.push(`days ${id}: economy ${s.economy}`);
+		if (pricesOf(id) !== s.economy) problems.push(`days ${id}: economy ${s.economy}`);
 		s.values.forEach((v, i) => {
 			if (v === null) return;
 			if (!Number.isFinite(v) || v <= 0) problems.push(`days ${id} ${i}: value ${v}`);

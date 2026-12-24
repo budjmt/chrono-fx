@@ -143,7 +143,8 @@ describe('checkContinuity', () => {
 			// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
 			// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
 			// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
-			// left out as well, and so are the Almoravid (1058–1147, R-130) and Almohad dinars (1147–1269, R-137).
+			// left out as well, and so are the Almoravid (1058–1147, R-130) and Almohad dinars (1147–1269, R-137)
+			// and Iceland's homespun (930–1785, R-144).
 			expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
@@ -161,7 +162,8 @@ describe('checkContinuity', () => {
 						'X-INC',
 						'X-IEB',
 						'X-XAM',
-						'X-XAK'
+						'X-XAK',
+						'X-ISV'
 					),
 					history
 				)

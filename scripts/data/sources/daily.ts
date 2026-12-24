@@ -78,6 +78,21 @@ const BUDAPEST = days(`
 1946-07 3.9e16 1e17 4.5e17 1.6e18 6.45e18 2.05e19 . 7.1e19 2.8e20 1.29e21 5.7e21 2.04e22 8.55e22 . 4.0089e23 1.529e24 5.1039e24 1.6762e25 6.2136e25 2.2401e26 . 1.1154e27 4.8059e27 1.804e28 8.049e28 7.4188e29 5.5569e30 . 4.3786e30 4.8046e30 4.6e30
 `);
 
+/**
+ * The same dollar in tax pengő (R-141). For July the source quotes it so. Before, it is the pengő above
+ * over that day's value of a tax pengő: the forint in pengő over the forint in tax pengő, in the table
+ * the government published on 5 August 1947 for settling private claims (Magyar Közlöny, no. 176).
+ */
+export const TAX_PENGO = days(`
+1946-01 280000 270000 263800 276200 274000 . 295100 314200 351100 394300 419700 446800 . 475700 525500 519100 530400 544900 528500 . 487300 452100 452800 466300 453100 460400 . 458500 466400 460100 477500
+1946-02 500000 . . 498500 489000 411400 383100 357800 377600 . 399300 428600 460600 511400 622700 648600 . 695100 588300 533000 578500 538600 489300 . 472000 410300 318900 285500
+1946-03 301200 347700 . 337400 295500 287600 276600 275200 312100 . 309600 300600 352700 364100 . 411700 . 411500 437200 457800 486400 570600 579700 . . 461900 412900 446400 460500 419600 .
+1946-04 423300 409300 448700 . 366500 317200 . 324000 298000 317300 340700 392700 400000 . 427700 414500 401500 393000 344600 467700 . . 451900 460900 449400 463900 454900 . 460300 401800
+1946-05 . 492100 522400 549500 . 584800 520100 520700 556400 543600 585900 . 675900 611400 584200 582100 602900 620500 . 692700 724400 786500 798300 655900 531100 . 593900 598600 566200 . 522000
+1946-06 496100 . 568100 677100 806400 851900 786900 834300 . . 883900 847500 960100 1072000 1259000 . 1122000 1430000 1591000 . 2000000 1639000 . 1967000 2069000 2453000 3545000 4667000 . .
+1946-07 5200000 5000000 4737000 4706000 5375000 5192000 . 5420000 5600000 6450000 9670000 1.275e7 1.9e7 . 2.83e7 3.838e7 4.25e7 5e7 6.3e7 9.75e7 . 1.65e8 2.669e8 3.7e8 8.25e8 2.975e9 7.688e9 . 2.2e9 2.325e9 2.3e9
+`);
+
 export const DAILY_RATES: DailyRates[] = [
 	{
 		currency: 'X-DEP',
@@ -97,5 +112,17 @@ export const DAILY_RATES: DailyRates[] = [
 			d >= '1946-07-14'
 				? 'The black market’s dollar that day, quoted in tax pengő and turned into pengő by estimate: right to about a quarter.'
 				: 'The dollar’s price among private dealers that day (the black market from November 1945). The official rate was about half of it.'
+	},
+	{
+		// After the pengő's: dailyOf takes an economy's first series as its main one.
+		currency: 'X-HUT',
+		economy: 'HU',
+		source: 'danyi-2022',
+		values: TAX_PENGO,
+		tier: (d) => (d >= '1946-07-25' ? 'D' : 'C'),
+		note: (d) =>
+			d >= '1946-07'
+				? 'The dollar’s price among private dealers that day, quoted in tax pengő.'
+				: 'The dollar’s price among private dealers that day in pengő, over the day’s official value of a tax pengő (derived).'
 	}
 ];

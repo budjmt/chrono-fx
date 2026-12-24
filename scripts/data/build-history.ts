@@ -143,7 +143,8 @@ import {
 	PARIS_LIVRES_TO,
 	parisPrices,
 	guilderSilver,
-	poundSilver
+	poundSilver,
+	osakaRice
 } from './sources/allen-unger.js';
 import { ONS_FROM, onsCpi } from './sources/ons.js';
 import {
@@ -412,6 +413,7 @@ const periods = new Map<string, Period[]>();
 	// real, Hyderabad's rupee (India), Zanzibar's ryal and rupee (Tanzania) and Vietnam's strings of
 	// cash, beside the piastre; the other colonies of British North America, Texas, and New South Wales.
 	const local = new Set([
+		'X-HUT', // Hungary's tax pengő, beside the pengő
 		'X-NFD',
 		'X-NFP',
 		'X-BCD',
@@ -1394,7 +1396,9 @@ function buildMonthly(
 			(e) => e.economy === r.economy && e.from <= yearOf(first) && yearOf(last) <= e.to
 		);
 		if (!ep) throw new Error(`Daily rates of ${r.currency}: outside any period of high inflation`);
-		ep.days = [first, last];
+		ep.days = ep.days
+			? [first < ep.days[0] ? first : ep.days[0], last > ep.days[1] ? last : ep.days[1]]
+			: [first, last];
 	}
 	const data: Omit<Monthly, 'version' | 'generatedAt'> = {
 		sources: monthlySources.list,
@@ -2127,7 +2131,7 @@ async function main() {
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		// The new money's first rate is for the months after these two had collapsed and ended. The
 		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024).
-		if (l.from === 'X-DER' || l.from === 'X-HUP' || l.from === 'X-PLB') continue;
+		if (l.from === 'X-DER' || l.from === 'X-HUP' || l.from === 'X-PLB' || l.lastDayOnly) continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);
@@ -3079,7 +3083,8 @@ async function main() {
 	for (const s of monthly.data.sources) srcIdx(s.id);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
-	for (const q of QUANTITY_PRICES) srcIdx(q.source);
+	const quantities = [...QUANTITY_PRICES, await osakaRice()];
+	for (const q of quantities) srcIdx(q.source);
 
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 	const economyNames: History['economies'] = {};
@@ -3105,7 +3110,7 @@ async function main() {
 		episodes,
 		places: placesOf(cpi, usedSources),
 		market,
-		quantities: QUANTITY_PRICES
+		quantities
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);

@@ -103,6 +103,7 @@ import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './sei
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
+import { TRADE_UNITS, TRADE_UNIT_CITES, TRADE_UNIT_SERIES } from './trade-units.js';
 import { cachedSheets } from './xlsx.js';
 
 /** Years apart two points may be and still be joined (E): the denarius's debasement of 100–300 CE. */
@@ -115,6 +116,7 @@ export const ANCIENT: Currency[] = [
 	...CONFEDERATE,
 	...CONTINENTAL,
 	...PAPER_LIVRES,
+	...TRADE_UNITS,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',
@@ -3461,7 +3463,7 @@ export interface AncientAnchor {
 export interface AncientSeries {
 	id: string;
 	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
-	hub: 'XAG' | 'XAU' | 'GBP' | 'X-XRD' | 'X-CNW';
+	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -14156,6 +14158,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	NEW_EMISSION_SERIES,
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,
+	...TRADE_UNIT_SERIES,
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -14179,6 +14182,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 ];
 
 export const ANCIENT_CITES = [
+	...TRADE_UNIT_CITES,
 	...CONTINENTAL_CITES.map((cite, i) => ({
 		label: `ANCIENT X-USC (Phillips, Bullock) ${i}`,
 		cite

@@ -535,7 +535,7 @@ export const CONTEXT: Record<
 		tier: 'C',
 		tierNote: 'D before 1818, when only Kyoto’s goods survive, without rice.',
 		context:
-			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790.'
+			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790. Osaka’s glutinous rice, 1818–1867, is also used by itself for “In rice”, for silver monme against silver monme.'
 	},
 	'us-mint-silver': {
 		group: 'fx',
@@ -802,6 +802,65 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'Early medieval North India, 750–1299: the net silver of the Gurjara-Pratihara dramma, the Shahis’ coins, Gujarat’s gadhaiyā dramma and Delhi’s billon, from modern assays and Thakkura Pheru’s of 1318.'
+	},
+	'olsen-1910': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Iceland’s homespun (vaðmál) about 930 to 1300: ells to an ounce of silver in its law books.'
+	},
+	'icelandic-charters': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Iceland’s homespun in 1474–80: ounces of silver counted for a hundred of 120 ells in contracts and a judgment.'
+	},
+	'mal-og-vog': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Iceland’s homespun in 1700–85: ells to the Danish specie dollar.'
+	},
+	'carlos-lewis-2008': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver, 1713–63: what a beaver skin fetched in London each year.'
+	},
+	'coues-1897': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1806: a trader’s valuation of a skin.'
+	},
+	'slacum-1837': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1836–37: a skin on the Columbia, paid in goods.'
+	},
+	'ballantyne-1848': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Made Beaver in 1841–47: the castor of the Hudson’s Bay Company’s accounts, in shillings.'
+	},
+	'sessional-papers-1890': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Made Beaver in 1889–93, about 50 cents.'
+	},
+	'podmore-1907': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Labour notes of 1832–34: what the London exchange took in coin for them.'
+	},
+	'kalinski-dwilewicz': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The transferable rouble, 1964–89: its gold content, one for one with the Soviet rouble.'
+	},
+	'belkindas-ivanova-1995': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The transferable rouble in 1990, by the Soviet rouble’s official rate.'
 	},
 	'hogendorn-1986': {
 		group: 'fx',

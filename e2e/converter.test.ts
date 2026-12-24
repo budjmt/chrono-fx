@@ -946,4 +946,18 @@ test.describe('year sliders', () => {
 		await expect(page.getByRole('radio', { name: /^In bread/ })).toBeVisible();
 		await expect(page.getByRole('radio', { name: /^In rice/ })).toHaveCount(0);
 	});
+
+	test('offers rice alone for silver monme, and converts the tax pengő at its changeover', async ({
+		page
+	}) => {
+		await page.goto('/?from=JPM&fromYear=1818&to=JPM&toYear=1819&amount=150.4&method=rice');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await expect(page.locator('.summary')).toContainText('134');
+		await expect(page.getByRole('radio', { name: /^In rice/ })).toBeChecked();
+		await expect(page.getByRole('radio', { name: /^In bread/ })).toHaveCount(0);
+		// Magyar Nemzeti Bank: 200 million tax pengő became one forint on 1 August 1946.
+		await page.goto('/?from=HUT&fromYear=1946&to=HUF&toYear=1946&amount=200000000');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await expect(page.locator('.summary')).toContainText(/≈.*\b1\s*Ft/s);
+	});
 });

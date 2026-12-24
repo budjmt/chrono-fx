@@ -3,7 +3,7 @@
  * rate, shown in its details (Details.notes).
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
-import { book, type Citation } from '../cite.js';
+import { book, doc, wiki, type Citation } from '../cite.js';
 
 interface Note {
 	id: CurrencyId;
@@ -22,6 +22,58 @@ export const NOTES: Note[] = [
 				471,
 				'on a given day the banks transferred the accounts kept with them, unit for unit, from a currency of which the unit contained'
 			)
+		]
+	},
+	{
+		id: 'X-HUT',
+		text: 'The tax pengő began as a unit for taxes and the budget, and its notes became legal tender on 9 July 1946. It was set in ordinary pengő every day: at par on 1 January 1946, and at two sextillion (2 × 10²¹) by 31 July. No one rate holds for the year, so choose a month or a day of it. At its changeover on 1 August it was 200 million to the forint.',
+		cites: [
+			wiki('Hungarian pengő', [
+				'by setting the value of the adópengő in terms of regular pengős every day',
+				'on 9 July the same year, the tax bills became legal tender'
+			])
+		]
+	},
+	// What a commodity money was worth in the currency, in one named place or law: examples, not rates.
+	{
+		id: 'X-VAC',
+		text: 'Debts in Virginia were often stated in tobacco. An act of 1758 let the payer settle them in money at 16s 8d a hundred pounds of net tobacco: 2d a pound, so £1 for 120 pounds (derived). It was to run for a year and left some debts out, and the king disallowed it in 1759. It is the law’s rate for a debt, not tobacco’s market price.',
+		cites: [
+			doc('va-act-1758', [
+				'at the rate of sixteen shillings and eight pence for every hundred pounds of nett tobacco',
+				'at the option of the payer'
+			]),
+			doc('ev-two-penny-acts', 'disallowed, void, and of none effect')
+		]
+	},
+	{
+		id: 'X-MDC',
+		text: 'Tobacco was money in Maryland too. At the Rock Creek warehouse the unclaimed tobacco of 1761 sold for 13s 3d a hundredweight, 1.59d a pound. From 1764 to 1769 its inspectors reckoned 1½d a pound in their accounts, £1 to 160 pounds, a price the Assembly had set. These are one sale and one warehouse’s accounts, not a rate for tobacco notes.',
+		cites: [
+			book('willis-2007', 23, [
+				'13 shillings 3 pence per hundredweight or 1.59 pence/lb. (Maryland currency)',
+				'£1 currency equaling 160 pounds of tobacco'
+			])
+		]
+	},
+	{
+		id: 'X-ATT',
+		text: 'Bars of black salt (amoles) passed as money in Ethiopia. In 1841–42 merchants, whom Harris describes trading in enslaved people, bought them at twenty-five to a thaler on the Wollo and Argobba frontiers and sold them for more in Shoa. It is one reported purchase, with no weight for the bars, not a rate for the country.',
+		cites: [
+			doc('harris-1844-1', [
+				'they pass as a currency',
+				'being bought on the frontier at the rate of twenty-five for a German crown'
+			])
+		]
+	},
+	{
+		id: 'X-XBS',
+		text: 'Two receipts from Girsu, of the fourth year of Šū-Suen of Ur, value barley at a shekel of silver a gur (300 litres): 134 gur at 134 shekels, and 60 gur at 60. These are values in an account, at the norm of the time, not market prices.',
+		cites: [
+			doc('cripps-2017', [
+				'134 gur equivalent to silver of 134 shekels',
+				'60 gur equivalent to 60 shekels of silver'
+			])
 		]
 	}
 ];

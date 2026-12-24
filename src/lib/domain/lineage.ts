@@ -178,7 +178,12 @@ export class Lineage {
 		const fromA = chain(a);
 		for (const { id, steps } of chain(b)) {
 			const meet = fromA.find((x) => x.id === id);
-			if (meet) return [...meet.steps, ...invertSteps(steps)];
+			if (!meet) continue;
+			const lastDay = (s: Step) => s.operation === 'redenominate' && !!s.link.lastDayOnly;
+			// Two that met only in what replaced both, one of them at its last day's rate.
+			if (meet.steps.length && steps.length && [...meet.steps, ...steps].some(lastDay))
+				return undefined;
+			return [...meet.steps, ...invertSteps(steps)];
 		}
 		return undefined;
 	}

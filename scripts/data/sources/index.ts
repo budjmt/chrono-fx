@@ -1726,6 +1726,160 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/livingwithoutsil0000deye'
 		}
 	},
+	'olsen-1910': {
+		id: 'olsen-1910',
+		name: 'Ólsen, Um silfurverð og vaðmálsverð (1910): silver and homespun in Iceland’s laws',
+		url: 'https://archive.org/details/skrnirnt84islauoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Ólsen, B. M.',
+			date: '1910',
+			title: 'Um silfurverð og vaðmálsverð, sérstaklega á landnámsöld Íslands',
+			detail: 'Skírnir 84, pp. 1–18',
+			url: 'https://archive.org/details/skrnirnt84islauoft'
+		}
+	},
+	'icelandic-charters': {
+		id: 'icelandic-charters',
+		name: 'Diplomatarium Islandicum: silver and homespun in contracts of 1474–80',
+		url: 'https://archive.org/details/Islenzktfornbref000197700v5JonReyk',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Hið íslenzka bókmentafélag',
+			date: '1899',
+			title: 'Diplomatarium Islandicum (Íslenzkt fornbréfasafn)',
+			detail: 'vols V, VI and VIII',
+			url: 'https://archive.org/details/Islenzktfornbref000197700v5JonReyk'
+		}
+	},
+	'mal-og-vog': {
+		id: 'mal-og-vog',
+		name: 'National Archives of Iceland, Mál og vog: the hundred of 120 ells in dollars, 1700–1785',
+		url: 'https://heimildir.is/wp-content/uploads/MalVog.pdf',
+		license: 'Facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Þjóðskjalasafn Íslands',
+			date: '2022',
+			title: 'Mál og vog',
+			detail: 'pp. 27–28, 37',
+			url: 'https://heimildir.is/wp-content/uploads/MalVog.pdf'
+		}
+	},
+	'carlos-lewis-2008': {
+		id: 'carlos-lewis-2008',
+		name: 'Carlos and Lewis, The Economic History of the Fur Trade: beaver skins in London, 1713–1763',
+		url: 'https://eh.net/encyclopedia/the-economic-history-of-the-fur-trade-1670-to-1870/',
+		license: 'Facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Carlos, A. and Lewis, F.',
+			date: '2008',
+			title: 'The Economic History of the Fur Trade: 1670 to 1870',
+			detail: 'EH.Net Encyclopedia, table 1, from the Hudson’s Bay Company’s accounts',
+			url: 'https://eh.net/encyclopedia/the-economic-history-of-the-fur-trade-1670-to-1870/'
+		}
+	},
+	'coues-1897': {
+		id: 'coues-1897',
+		name: 'Alexander Henry the younger’s journal (Coues, 1897): skins in livres, 1806',
+		url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Coues, E. (ed.)',
+			date: '1897',
+			title: 'New Light on the Early History of the Greater Northwest',
+			detail: 'vol. 1, pp. 396–397',
+			url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001'
+		}
+	},
+	'slacum-1837': {
+		id: 'slacum-1837',
+		name: 'Slacum’s report on Oregon, 1836–37: a beaver skin on the Columbia',
+		url: 'https://en.wikisource.org/wiki/Page:Oregon_Historical_Quarterly_volume_13.djvu/199',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Slacum, W. A.',
+			date: '1837',
+			title: 'Slacum’s Report on Oregon, 1836–7',
+			detail: 'Oregon Historical Quarterly 13 (1912), p. 191',
+			url: 'https://en.wikisource.org/wiki/Page:Oregon_Historical_Quarterly_volume_13.djvu/199'
+		}
+	},
+	'ballantyne-1848': {
+		id: 'ballantyne-1848',
+		name: 'Ballantyne, Hudson’s Bay (1848): the castor in shillings',
+		url: 'https://archive.org/details/P000241',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Ballantyne, R. M.',
+			date: '1848',
+			title: 'Hudson’s Bay; or, Every-Day Life in the Wilds of North America',
+			detail: 'ch. 2',
+			url: 'https://archive.org/details/P000241'
+		}
+	},
+	'sessional-papers-1890': {
+		id: 'sessional-papers-1890',
+		name: 'Canada, Sessional Papers 1890, no. 12: Made Beaver in dollars at Heart Lake, 1889',
+		url: 'https://publications.gc.ca/collections/collection_2021/parl/x12-3/X12-3-10-1890-eng.pdf',
+		license: 'Facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Canada, Department of Indian Affairs',
+			date: '1890',
+			title: 'Sessional Papers, no. 12',
+			detail: 'Saddle Lake agency, 30 June 1889',
+			url: 'https://publications.gc.ca/collections/collection_2021/parl/x12-3/X12-3-10-1890-eng.pdf'
+		}
+	},
+	'podmore-1907': {
+		id: 'podmore-1907',
+		name: 'Podmore, Robert Owen (1907): what the labour exchange took for its notes, 1832',
+		url: 'https://archive.org/details/robertowenbiogra02podm',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Podmore, F.',
+			date: '1907',
+			title: 'Robert Owen: A Biography',
+			detail: 'vol. 2, p. 408',
+			url: 'https://archive.org/details/robertowenbiogra02podm'
+		}
+	},
+	'kalinski-dwilewicz': {
+		id: 'kalinski-dwilewicz',
+		name: 'Kaliński and Dwilewicz, The Transferable Rouble: its gold content and rates',
+		url: 'https://doi.org/10.5771/9783845254227_169',
+		license: 'Facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kaliński, J. and Dwilewicz, Ł.',
+			date: '2014',
+			title: 'The Transferable Rouble and ‘Socialist Integration’: What Kind of Relationship?',
+			detail: 'pp. 175–177',
+			url: 'https://doi.org/10.5771/9783845254227_169'
+		}
+	},
+	'belkindas-ivanova-1995': {
+		id: 'belkindas-ivanova-1995',
+		name: 'Belkindas and Ivanova, Foreign Trade Statistics in the USSR (1995): the rouble’s official rate',
+		url: 'https://digitallibrary.un.org/record/195218',
+		license: 'Facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Belkindas, M. V. and Ivanova, O. V. (eds)',
+			date: '1995',
+			title: 'Foreign Trade Statistics in the USSR and Successor States',
+			detail: 'World Bank, pp. 11–12',
+			url: 'https://digitallibrary.un.org/record/195218'
+		}
+	},
 	'hogendorn-1986': {
 		id: 'hogendorn-1986',
 		name: 'Hogendorn and Johnson, The Shell Money of the Slave Trade (1986): cowries to gold and sterling in West Africa',

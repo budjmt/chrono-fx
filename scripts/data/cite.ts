@@ -2957,6 +2957,68 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 			'Rockhill, W. W. (1915). Notes on the Relations and Trade of China with the Eastern Archipelago and the Coast of the Indian Ocean during the Fourteenth Century, part II, IV. T’oung Pao, 16, 435–437',
 		url: 'https://archive.org/details/part-ii-iv-notes-on-the-relations-and-trade-of-china',
 		text: 'https://archive.org/download/part-ii-iv-notes-on-the-relations-and-trade-of-china/%28part%20II%29%20IV%20Notes%20on%20the%20relations%20and%20trade%20of%20China%20with%20the%20eastern%20archipelago%20and%20the%20coast%20of%20the%20Indian%20Ocean%20during%20the%20fourteenth%20century_djvu.txt'
+	},
+	// R-142: tobacco debts payable in money.
+	'va-act-1758': {
+		citation:
+			'Virginia, An Act to enable the inhabitants of this colony to discharge their … tobacco debts in money, for the ensuing year (1758), in Hening, Statutes at Large, vol. 7, 240–241; Encyclopedia Virginia',
+		url: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-public-dues-officers-fees-and-other-tobacco-debts-in-money-for-the-ensuing-year-1758/',
+		text: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-public-dues-officers-fees-and-other-tobacco-debts-in-money-for-the-ensuing-year-1758/',
+		html: true
+	},
+	'ev-two-penny-acts': {
+		citation: 'Encyclopedia Virginia, “Two Penny Acts (1755, 1758)”',
+		url: 'https://encyclopediavirginia.org/entries/two-penny-acts-1755-1758/',
+		text: 'https://encyclopediavirginia.org/entries/two-penny-acts-1755-1758/',
+		html: true
+	},
+	// R-146: salt bars bought with thalers.
+	'harris-1844-1': {
+		citation:
+			'Harris, W. C. (1844). The Highlands of Æthiopia, vol. 1. London: Longman (Project Gutenberg ebook 35369)',
+		url: 'https://www.gutenberg.org/ebooks/35369',
+		text: 'https://www.gutenberg.org/cache/epub/35369/pg35369.txt'
+	},
+	'olsen-1910': {
+		citation:
+			'Ólsen, B. M. (1910). Um silfurverð og vaðmálsverð, sérstaklega á landnámsöld Íslands. Skírnir 84, pp. 1–18',
+		url: 'https://archive.org/details/skrnirnt84islauoft',
+		text: 'https://archive.org/download/skrnirnt84islauoft/skrnirnt84islauoft_djvu.txt'
+	},
+	'icelandic-charters-5': {
+		citation:
+			'Diplomatarium Islandicum (Íslenzkt fornbréfasafn), vol. V, no. 671 (3 July 1474), p. 758',
+		url: 'https://archive.org/details/Islenzktfornbref000197700v5JonReyk',
+		text: 'https://archive.org/download/Islenzktfornbref000197700v5JonReyk/Islenzktfornbref000197700v5JonReyk_orig_djvu.txt'
+	},
+	'icelandic-charters-6': {
+		citation:
+			'Diplomatarium Islandicum (Íslenzkt fornbréfasafn), vol. VI, the judgment of 1480 on a killing, p. 272',
+		url: 'https://archive.org/details/Islenzktfornbref000197700v6JonReyk',
+		text: 'https://archive.org/download/Islenzktfornbref000197700v6JonReyk/Islenzktfornbref000197700v6JonReyk_orig_djvu.txt'
+	},
+	'icelandic-charters-8': {
+		citation:
+			'Diplomatarium Islandicum (Íslenzkt fornbréfasafn), vol. VIII, the sale of Brimilsvellir, July 1480, p. 68',
+		url: 'https://archive.org/details/Islenzktfornbref000197700v8JonReyk',
+		text: 'https://archive.org/download/Islenzktfornbref000197700v8JonReyk/Islenzktfornbref000197700v8JonReyk_orig_djvu.txt'
+	},
+	'coues-1897-1': {
+		citation:
+			'Coues, E. (ed.) (1897). New Light on the Early History of the Greater Northwest, vol. 1. New York: Harper, pp. 396–397',
+		url: 'https://archive.org/details/Ayer_1688N8H51897_vol_001',
+		text: 'https://archive.org/download/Ayer_1688N8H51897_vol_001/Ayer_1688N8H51897_vol_001_djvu.txt'
+	},
+	'ballantyne-1848': {
+		citation:
+			'Ballantyne, R. M. (1848). Hudson’s Bay; or, Every-Day Life in the Wilds of North America. Edinburgh: Blackwood, ch. 2',
+		url: 'https://archive.org/details/P000241',
+		text: 'https://archive.org/download/P000241/P000241_djvu.txt'
+	},
+	'podmore-1907-2': {
+		citation: 'Podmore, F. (1907). Robert Owen: A Biography, vol. 2. London: Hutchinson, p. 408',
+		url: 'https://archive.org/details/robertowenbiogra02podm',
+		text: 'https://archive.org/download/robertowenbiogra02podm/robertowenbiogra02podm_djvu.txt'
 	}
 };
 export type DocId = string;
@@ -6701,6 +6763,27 @@ export const BOOKS = {
 		url: 'https://revistas.usp.br/revhistoria/article/download/107066/105636/189351',
 		file: '.cache/books/coimbra-1958.pdf',
 		offset: -238
+	},
+	// R-142: tobacco at Rock Creek warehouse.
+	'willis-2007': {
+		citation:
+			'Willis, M. W. (2007). A Family Affair: Tobacco Inspection in Lower Frederick County, 1749–1769. Maryland Historical Magazine, 102(2)',
+		url: 'https://msa.maryland.gov/megafile/msa/speccol/sc5800/sc5881/000001/000000/000407/pdf/msa_sc_5881_1_407.pdf',
+		file: '.cache/books/willis-2007.pdf',
+		offset: 2
+	},
+	'mal-og-vog': {
+		citation: 'Þjóðskjalasafn Íslands. Mál og vog: mælieiningar, gjaldmiðlar og mynt',
+		url: 'https://heimildir.is/wp-content/uploads/MalVog.pdf',
+		file: '.cache/books/mal-og-vog.pdf',
+		offset: 1
+	},
+	'kalinski-dwilewicz': {
+		citation:
+			'Kaliński, J. and Dwilewicz, Ł. (2014). The Transferable Rouble and ‘Socialist Integration’: What Kind of Relationship?',
+		url: 'https://doi.org/10.5771/9783845254227_169',
+		file: '.cache/books/kalinski-dwilewicz.pdf',
+		offset: -168
 	}
 } as const satisfies Record<string, Book>;
 export type BookId = keyof typeof BOOKS;

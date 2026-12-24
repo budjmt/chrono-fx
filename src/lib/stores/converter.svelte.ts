@@ -222,7 +222,8 @@ export class ConverterState {
 	episodeIn(side: Side, year: Year): InflationEpisode | undefined {
 		return this.#episodes(side).find((e) => {
 			if (year < e.from || year > e.to) return false;
-			return this.#index.get(this.codeIn(side, year))?.economy === e.economy;
+			const c = this.#index.get(this.codeIn(side, year));
+			return (c?.inflationOf ?? c?.economy) === e.economy;
 		});
 	}
 
@@ -231,7 +232,10 @@ export class ConverterState {
 		const id = side === 'from' ? this.from : this.to;
 		const codes = [id, ...(this.#index.get(id)?.eras ?? []).map((e) => e.id)];
 		const family = codes.flatMap((c) => [c, ...(this.lineage?.family(c) ?? [])]);
-		const economies = family.map((c) => this.#index.get(c)?.economy);
+		const economies = family.map((c) => {
+			const found = this.#index.get(c);
+			return found?.inflationOf ?? found?.economy;
+		});
 		return (this.history?.episodes ?? []).filter((e) => economies.includes(e.economy));
 	}
 
@@ -300,7 +304,8 @@ export class ConverterState {
 			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
 		const e = this.episode(side);
 		if (year === undefined || !month || !e || !this.monthsOn(side).includes(month)) return [];
-		const daily = dailyOf(this.monthly, e.economy)?.[1];
+		const daily =
+			this.monthly?.days?.[this.codeIn(side, year)] ?? dailyOf(this.monthly, e.economy)?.[1];
 		if (!daily) return [];
 		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) =>
 			dayPointAt(daily, { year, month, day })

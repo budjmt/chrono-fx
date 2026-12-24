@@ -61,6 +61,8 @@ interface OlderCurrency {
 	years: [from: number, to: number];
 	/** Null where its issuer's prices are in another currency, against which it floated. */
 	economy: string | null;
+	/** Currency.inflationOf. */
+	inflationOf?: string;
 	symbol?: string;
 	/** `emoji` for a pictograph this app chose (Currency.symbolSource). */
 	symbolSource?: 'emoji';
@@ -739,6 +741,19 @@ export const OLDER: OlderCurrency[] = [
 			quote: 'One dinar was formerly subdivided into 100 para'
 		},
 		successors: [{ to: 'X-YUA', date: '1920', ratio: 1, article: 'Serbian dinar' }]
+	},
+	{
+		// R-141. Its link to the forint is in lineage.ts, and no yearly rate is given: it was reset daily.
+		id: 'X-HUT',
+		name: 'Hungarian tax pengő',
+		aliases: ['adópengő', 'adopengo', 'tax pengo', 'indexed pengő', 'Hungary'],
+		issuers: ['HU'],
+		region: 'europe',
+		years: [1946, 1946],
+		// Hungary's index is in ordinary pengő, against which it was reset every day.
+		economy: null,
+		inflationOf: 'HU',
+		cite: wiki('Hungarian pengő', 'The Hungarian government introduced the adópengő')
 	},
 	{
 		// R-122. Rates: curation.ts (1906–14 and 1916–17); none found for 1915 or 1918.
@@ -4537,6 +4552,7 @@ export const OLDER_CURRENCIES: Currency[] = OLDER.map((o) => ({
 	validTo: o.years[1],
 	kind: o.kind ?? 'national',
 	...(o.economy === null ? {} : { economy: o.economy }),
+	...(o.inflationOf ? { inflationOf: o.inflationOf } : {}),
 	...(o.economyProxy ? { economyProxy: true } : {})
 }));
 

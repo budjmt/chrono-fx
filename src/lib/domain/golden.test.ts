@@ -138,6 +138,112 @@ describe('golden: the same quantity of one product (R-149, R-150)', () => {
 	});
 });
 
+describe('golden: Osaka’s rice in silver monme (R-143)', () => {
+	it('two Kyoto koku of 1818 cost 150.4 monme, and 134 in 1819', () => {
+		const r = run(150.4, 'X-JPM', 1818, 'X-JPM', 1819, 'rice');
+		expect(amount(r)).toBeCloseTo(134, 9);
+		expect(amount(run(134, 'X-JPM', 1819, 'X-JPM', 1818, 'rice'))).toBeCloseTo(150.4, 9);
+		expect(r.ok && r.tier).toBe('C');
+		expect(r.ok && r.steps).toMatchObject([{ place: 'Osaka', unit: 'Kyoto koku' }]);
+	});
+
+	it('stops before 1868, never stands in for today, and joins no other money', () => {
+		expect(run(1, 'X-JPM', 1867, 'X-JPM', 1818, 'rice').ok).toBe(true);
+		expect(run(1, 'X-JPM', 1868, 'X-JPM', 1818, 'rice').ok).toBe(false);
+		expect(run(1, 'X-JPM', 1817, 'X-JPM', 1818, 'rice').ok).toBe(false);
+		expect(run(1, 'X-JPM', 1818, 'USD', 1980, 'rice').ok).toBe(false);
+		expect(run(1, 'X-JPM', 1818, 'X-JPM', 1819, 'bread').ok).toBe(false);
+		const now = convert(
+			{
+				amount: 1,
+				from: { currency: 'X-JPM', pin: { year: 1818 } },
+				to: { currency: 'X-JPM' },
+				method: 'rice'
+			},
+			ctx
+		);
+		expect(now.ok).toBe(false);
+	});
+});
+
+describe('golden: units without coins of their own (R-144, R-145, R-147)', () => {
+	const OZ = 31.1034768;
+	const of = (id: string, y: number, to: string, m: 'cti' | 'itc' = 'cti') =>
+		amount(run(1, id, y, to, y, m));
+
+	it('Iceland’s homespun in silver', () => {
+		// 48, 45 and 36 ells to an ounce of 27 g; 24 and 30 to a dollar of 25.28 g.
+		near(of('X-ISV', 1020, 'XAG'), 27 / 48 / OZ, 1e-4);
+		near(of('X-ISV', 1200, 'XAG'), 27 / 45 / OZ, 1e-4);
+		near(of('X-ISV', 1281, 'XAG'), 27 / 36 / OZ, 1e-4);
+		near(of('X-ISV', 1480, 'XAG'), 27 / 48 / OZ, 1e-4);
+		near(of('X-ISV', 1700, 'XAG'), 25.28 / 24 / OZ, 1e-4);
+		near(of('X-ISV', 1785, 'XAG'), 25.28 / 30 / OZ, 1e-4);
+		expect(run(1, 'X-ISV', 1200, 'XAG', 1200, 'cti')).toMatchObject({ tier: 'C' });
+		// Joined from the law of 1280 to the contracts of 1474, not on to 1700.
+		expect(run(1, 'X-ISV', 1400, 'XAG', 1400, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-ISV', 1600, 'XAG', 1600, 'cti').ok).toBe(false);
+	});
+
+	it('the Made Beaver in sterling', () => {
+		near(of('X-MBV', 1713, 'GBP'), 5.03 / 20, 1e-4);
+		near(of('X-MBV', 1740, 'GBP'), 7.88 / 20, 1e-4);
+		near(of('X-MBV', 1763, 'GBP'), 16.34 / 20, 1e-4);
+		near(of('X-MBV', 1806, 'GBP'), 9 / 20, 1e-4);
+		near(of('X-MBV', 1845, 'GBP'), 1.5 / 20, 1e-4);
+		near(of('X-MBV', 1889, 'GBP'), 0.5 / 4.8667, 1e-4);
+	});
+
+	it('forty labour notes to the pound', () => {
+		for (const y of [1832, 1834]) near(of('X-LBN', y, 'GBP'), 1 / 40, 1e-6);
+		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
+	});
+
+	it('the transferable rouble at the Soviet rouble’s official rate', () => {
+		near(of('X-TRR', 1964, 'USD'), 1 / 0.9, 1e-4);
+		for (const y of [1972, 1974, 1985, 1989]) near(of('X-TRR', y, 'SUR'), 1, 1e-6);
+		expect(run(1, 'X-TRR', 1973, 'USD', 1973, 'cti')).toMatchObject({ tier: 'D' });
+		// Not the Soviet rouble's own average for 1990, which takes in the commercial rate of November.
+		near(of('X-TRR', 1990, 'USD'), 1 / 0.58, 1e-4);
+	});
+});
+
+describe('golden: Hungary’s tax pengő (R-141)', () => {
+	const METHODS = ['itc', 'cti', 'ref'] as const;
+
+	it('became the forint at 200 million to one', () => {
+		const r = run(2e8, 'X-HUT', 1946, 'HUF', 1946);
+		expect(amount(r)).toBeCloseTo(1, 12);
+		expect(r.ok && r.tier).toBe('A');
+		expect(amount(run(1, 'HUF', 1946, 'X-HUT', 1946))).toBeCloseTo(2e8, 3);
+	});
+
+	it('goes on as the forint it became', () => {
+		near(
+			amount(run(2e8, 'X-HUT', 1946, 'HUF', 2020, 'cti')),
+			amount(run(1, 'HUF', 1946, 'HUF', 2020)),
+			1e-9
+		);
+	});
+
+	it('has no fixed rate to the pengő, against which it was set every day', () => {
+		for (const m of METHODS) {
+			expect(run(1, 'X-HUT', 1946, 'X-HUP', 1946, m).ok).toBe(false);
+			expect(run(1, 'X-HUP', 1946, 'X-HUT', 1946, m).ok).toBe(false);
+		}
+	});
+
+	it('has no rate for 1946 as a year', () => {
+		expect(history.fx['X-HUT']).toBeUndefined();
+		for (const m of METHODS) expect(run(1, 'X-HUT', 1946, 'USD', 1946, m).ok).toBe(false);
+	});
+
+	it('leaves the pengő as the forint’s own predecessor', () => {
+		expect(lineage.next('HUF', 'back')?.from).toBe('X-HUP');
+		expect(amount(run(4e29, 'X-HUP', 1946, 'HUF', 1946))).toBeCloseTo(1, 12);
+	});
+});
+
 describe('golden: inflation calculators', () => {
 	it('US CPI-U 1970 → 2020 (BLS: 38.8 → 258.811)', () => {
 		near(amount(run(100, 'USD', 1970, 'USD', 2020)), (100 * 258.811) / 38.8, 0.01);

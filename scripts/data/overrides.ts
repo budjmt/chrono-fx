@@ -677,6 +677,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires, the Niger Bend
 	'X-NGC': ['NG', 'BJ', 'TG', 'GH'], // the Guinea coast (R-024, Hogendorn and Johnson)
 	'X-CNB': ['CN'], // Yunnan's cowries (R-024, Peng)
+	'X-ISV': ['IS'], // R-144
+	'X-MBV': ['CA', 'US'], // the Hudson's Bay Company's lands and the Columbia (R-144)
+	'X-LBN': ['GB'], // R-147
+	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
@@ -4834,6 +4838,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	'X-YUA': { file: '100-Dinara-1934.jpg', shape: 'note', alt: '100 dinara note, 1934' },
 	'X-HUK': { file: 'HUK 1000 1920 obverse.jpg', shape: 'note', alt: '1,000 korona note, 1920' },
 	'X-HUP': { file: 'HUP 10 1929 obverse.jpg', shape: 'note', alt: '10 pengő note, 1929' },
+	'X-HUT': {
+		file: 'HAP 500000 obverse.jpg',
+		shape: 'note',
+		alt: '500,000 tax pengő note, 1946'
+	},
 	'X-PLB': { file: '1 złoty 1944 awers.jpg', shape: 'note', alt: '1 złoty note, 1944' },
 	'X-SUB': {
 		file: 'Soviet Union-1938-Banknote-3-Reverse.png',
@@ -11190,6 +11199,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Jugoslavia 50 dinari.JPG',
 			shape: 'coin',
 			alt: '50 dinara coin, 1955, both sides'
+		}
+	],
+	'X-HUT': [
+		{
+			file: 'HAP 100M obverse.jpg',
+			shape: 'note',
+			alt: '100 million tax pengő note, 1946, the largest'
 		}
 	],
 	'X-HUP': [

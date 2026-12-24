@@ -2941,3 +2941,27 @@ change. $10 of 1980 is $38.73 of 2024 in bread, $20.22 in rice and $29.28 in ele
 
 Not taken yet: the matched eleven months that would reach 2025, the quarters, and the longer reference timelines of
 [R-150](investigations/R-150-comparable-measures/GAPS.md), which cross markets and need their sources' terms checked.
+
+## Historical currencies from the handoffs of 2026-12-22 (2026-12-23)
+
+- **Hungary's tax pengő (`X-HUT`, 1946, R-141):** 200 million to the forint on 1 August 1946 (Magyar Nemzeti Bank 2016,
+  p. 22), A. It has no yearly rate and no link to the pengő: it was reset daily, from par to 2 × 10²¹. The
+  daily tables of artortenet.hu have no reuse terms and are not used.
+- **Osaka's glutinous rice, 1818–1867 (R-143):** 50 yearly prices in silver monme a Kyoto koku, from the Allen–Unger
+  database (CC0), for "In rice". C: the match with the silver monme is inferred. 1868–1871 are left out (the silver
+  standard ended in 1868), and so is the white rice, one of whose years names no unit.
+- **Examples, as notes on the currency's page, not rates (`sources/notes.ts`):** tobacco debts in Virginia (1758) and
+  tobacco at Rock Creek in Maryland (1761, 1764–69) (R-142); salt bars for thalers in Ethiopia (1841–42) (R-146);
+  barley in two Girsu receipts (R-143). The handoffs proposed files of their own for these; the notes already show
+  cited text of this kind.
+
+Not taken: the Worms voucher (its face isn't checked against a specimen), manilla redemption (the schedule's page isn't
+read), and units that are no currency in the catalogue (Made Beaver, cloth ells, the transferable rouble, ACU units, labour
+notes), which need a decision on scope (spec §2).
+
+- **The tax pengő's rates (R-141, 2026-12-24):** by month and day, January to July 1946, from the private dollar (Danyi 2022): as quoted in
+  tax pengő in July, and before that the pengő quotation over the day's official value of a tax pengő, from the table in Magyar Közlöny
+  no. 176 of 5 August 1947 (derived). `Currency.inflationOf` gives it Hungary's months, as its own prices were in pengő.
+- **Units without coins of their own (`trade-units.ts`, R-144, R-145, R-147, 2026-12-24):** Iceland's vaðmál (`X-ISV`), the Made Beaver (`X-MBV`),
+  labour notes (`X-LBN`) and the transferable rouble (`X-TRR`). Rates, conflicts and gaps:
+  [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).

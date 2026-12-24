@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isQuantity } from '#lib/domain/quantity.js';
+	import { isQuantity, QUANTITY_MEASURES } from '#lib/domain/quantity.js';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -844,24 +844,19 @@
 		if (id === 'itc' || id === 'cti') return !conv.deep || conv.pricesReach;
 		return conv.gives(id as Exclude<MethodChoice, 'accurate' | 'supported'>);
 	};
-	/** One product's price, for dollars against dollars (R-149). */
-	const PRODUCTS = [
-		{
-			id: 'bread',
-			label: 'In bread',
-			hint: 'What the same weight of white bread cost: US city average prices, not prices in general'
-		},
-		{
-			id: 'rice',
-			label: 'In rice',
-			hint: 'What the same weight of long-grain white rice cost: US city average prices, not prices in general'
-		},
-		{
-			id: 'electricity',
-			label: 'In electricity',
-			hint: 'What the same household electricity cost: US city average prices, not prices in general'
-		}
-	] as const;
+	/** One product's price, for a currency against itself (R-149), told by the prices it has. */
+	const products = $derived(
+		QUANTITY_MEASURES.map((id) => {
+			const q = conv.history?.quantities?.find((x) => x.measure === id && x.currency === conv.from);
+			return {
+				id,
+				label: `In ${id}`,
+				hint: q
+					? `What the same quantity of ${q.product} cost: ${q.place} prices, not prices in general`
+					: `What the same quantity of ${id} cost, not prices in general`
+			};
+		})
+	);
 	const goodMethods = $derived([
 		...(conv.wheatEra
 			? [
@@ -899,7 +894,7 @@
 					}
 				]
 			: []),
-		...(conv.quantityOffered || isQuantity(conv.method) ? PRODUCTS : [])
+		...(conv.quantityOffered || isQuantity(conv.method) ? products : [])
 	]);
 	const methodOptions = $derived([...METHODS, ...goodMethods].filter((m) => offered(m.id)));
 	const methodLabel = (m: string) => methodOptions.find((o) => o.id === m)?.label ?? m;

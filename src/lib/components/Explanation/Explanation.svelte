@@ -121,9 +121,12 @@
 	// Scientific notation for extreme factors (a 1923 mark is ~1e-12 of a dollar), never "0.0000".
 	const fmtRate = (r: number) =>
 		formatAmount(r, 4, locale, { scientific: true, names: numberNames });
-	/** A unit price, to the tenth of a cent its source gives. */
-	const fmtPrice = (v: number) =>
-		new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(v);
+	/** A unit price, with the decimals its source gives. */
+	const fmtPrice = (v: number, digits: number) =>
+		new Intl.NumberFormat(locale, {
+			minimumFractionDigits: digits,
+			maximumFractionDigits: digits
+		}).format(v);
 	const andList = (xs: (string | number)[]) =>
 		new Intl.ListFormat('en', { type: 'conjunction' }).format(xs.map(String));
 	/** Rates far from 1 read better the other way round (1 EUR = 1.95583 DEM). */
@@ -415,11 +418,11 @@
 								{formatYear(step.fromYear)} → {formatYear(step.toYear)}
 							</strong>: a {step.unit} cost
 							<code>
-								{fmtPrice(step.fromPrice)}
+								{fmtPrice(step.fromPrice, step.digits)}
 								<CurrencyLink id={step.currency} text={dc(step.currency)} />
 							</code>, then
 							<code>
-								{fmtPrice(step.toPrice)}
+								{fmtPrice(step.toPrice, step.digits)}
 								<CurrencyLink id={step.currency} text={dc(step.currency)} />
 							</code>
 							<code>× {fmtRate(step.factor)}</code>
@@ -429,13 +432,11 @@
 							{@render stepBadge(step, i)}
 						</p>
 						<p class="note">
-							{step.place}, the mean of the year’s twelve monthly prices. This follows the price of
-							one product, not prices in general, and the brands and sizes behind the average change
-							over the years.
+							{step.place}. {step.basis} This follows the price of one product, not prices in general.
 						</p>
 						{#if step.latest}
 							<p class="note">
-								{formatYear(step.latest)} is the latest year with all twelve prices.
+								{formatYear(step.latest)} is the latest year with a full year’s price.
 							</p>
 						{/if}
 					{:else if step.operation === 'identity'}

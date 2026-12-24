@@ -89,7 +89,7 @@ export function stepReasons(
 	if (step.operation === 'reprice' && tier === step.tier)
 		out.push({
 			text: `Average price of ${step.product}, ${span(step.fromYear, step.toYear)}: ${step.sources.map((id) => short(ctx.sourceName(id))).join(', ')}`,
-			detail: 'The brands and sizes behind the average change over the years.'
+			detail: step.basis
 		});
 	if (step.operation === 'redenominate' && step.link.tier === tier)
 		out.push({

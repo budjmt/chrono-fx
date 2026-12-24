@@ -349,6 +349,9 @@ function reprice(
 			tier: 'A'
 		};
 	const last = lastPriced(q);
+	// Prices that ended long ago say nothing of now.
+	if (!q.current && (w1 === 'now' || w2 === 'now'))
+		return { ok: false, reason: 'no-quantity-price', measure, year: nowYear(ctx) };
 	const [fromYear, toYear] = [w1, w2].map((w) => (w === 'now' ? last : w.year)) as [Year, Year];
 	// A year's average isn't a month's price.
 	const priceAt = (w: When, year: Year) => (w !== 'now' && w.month ? undefined : priceIn(q, year));
@@ -359,7 +362,7 @@ function reprice(
 	if (toPrice === undefined)
 		return { ok: false, reason: 'no-quantity-price', measure, year: toYear };
 	const factor = toPrice / fromPrice;
-	const { currency, place, product, unit, source } = q;
+	const { currency, place, product, unit, source, basis, digits } = q;
 	return {
 		ok: true,
 		amount: req.amount * factor,
@@ -378,6 +381,8 @@ function reprice(
 				toPrice,
 				factor,
 				...(w1 === 'now' || w2 === 'now' ? { latest: last } : {}),
+				basis,
+				digits,
 				sources: [source],
 				tier: 'C'
 			}

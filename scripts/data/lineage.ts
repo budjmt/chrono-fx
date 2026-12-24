@@ -4879,21 +4879,40 @@ export const LINEAGE: LineageLink[] = [
 		note: '1:1 for wages, pensions, rents and other regular payments (used here) and for savings up to a limit set by age; 2:1 for other claims and debts; 3:1 for speculative money (Wikipedia, “East German mark”)'
 	}),
 	// Across the 1945–46 hyperinflation: the price index has the same 4 × 10²⁹ in it (marton-2012).
-	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'A', {
-		...OFFICIALS(
-			'X-HUP → HUF',
-			doc(
-				'hu-9000-1946',
-				'A pengőben való kötelező számitás helyébe az 1946. évi augusztus 1. napjától a forintértékben való kötelező számitás lép.'
+	{
+		...link('X-HUP', 'HUF', '1946-08-01', 4e29, 'A', {
+			...OFFICIALS(
+				'X-HUP → HUF',
+				doc(
+					'hu-9000-1946',
+					'A pengőben való kötelező számitás helyébe az 1946. évi augusztus 1. napjától a forintértékben való kötelező számitás lép.'
+				),
+				book(
+					'hu-mnb-forint-70',
+					22,
+					'400,000 quadrillion ordinary pengős equalled 200 million tax pengős, which then became equivalent to 1 new forint'
+				)
 			),
-			book(
-				'hu-mnb-forint-70',
-				22,
-				'400,000 quadrillion ordinary pengős equalled 200 million tax pengős, which then became equivalent to 1 new forint'
-			)
-		),
-		note: '4×10²⁹ pengő per forint (a quadrillion here is the long-scale one, 10²⁴), ending the 1945–46 hyperinflation'
-	}),
+			note: '4×10²⁹ pengő per forint (a quadrillion here is the long-scale one, 10²⁴), ending the 1945–46 hyperinflation'
+		}),
+		primary: true
+	},
+	// R-141: no link between the two pengős, whose rate was set anew every day.
+	{
+		...link('X-HUT', 'HUF', '1946-08-01', 2e8, 'A', {
+			...OFFICIALS(
+				'X-HUT → HUF',
+				book(
+					'hu-mnb-forint-70',
+					22,
+					'200 million tax pengős, which then became equivalent to 1 new forint'
+				)
+			),
+			seeAlso: [WIKI('Hungarian pengő', '2026-12-23').ref],
+			note: 'The rate of the last day only. Until then the tax pengő was set in ordinary pengő every day.'
+		}),
+		lastDayOnly: true
+	},
 	// West Germany's mark is the Reichsmark's main successor (East Germany's took it a few days
 	// later), and the Reichsmark the Deutsche Mark's main predecessor (East Germany's joined it in 1990).
 	{

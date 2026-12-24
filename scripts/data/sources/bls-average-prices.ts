@@ -188,6 +188,10 @@ const us = (
 	product,
 	unit,
 	source: 'bls-average-prices',
+	basis:
+		'The mean of the year’s twelve monthly prices. The brands and sizes behind the average change over the years.',
+	digits: 3,
+	current: true,
 	...yearlyMeans(text)
 });
 

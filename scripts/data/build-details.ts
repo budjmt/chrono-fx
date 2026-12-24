@@ -84,6 +84,7 @@ export function headingYears(heading: string): [number, number] | undefined {
  * full the page is otherwise.
  */
 export const SECTION_FOR: Partial<Record<string, string>> = {
+	'X-HUT': 'Adópengő', // R-141: in the pengő's article
 	'X-IEO': 'First pound',
 	// The article covers all early American money; its own section (R-093).
 	'X-USC': 'Continental currency',

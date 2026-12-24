@@ -233,6 +233,17 @@ describe('golden: days', () => {
 		expect(run(1, 'X-HUP@1946-07-31', 'USD@1946', 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('the tax pengő by month and day (Danyi 2022, R-141)', () => {
+		// 5.2 million to the dollar on 1 July 1946, as quoted.
+		near(amount(run(5.2e6, 'X-HUT@1946-07-01', 'USD@1946', 'cti')), 1, 1e-4);
+		near(amount(run(477_500, 'X-HUT@1946-01', 'USD@1946', 'cti')), 1, 1e-4);
+		// The official index: at par on 1 January, 7.5 thousand million pengő on 1 July.
+		near(amount(run(1, 'X-HUT@1946-01-01', 'X-HUP@1946-01-01', 'cti')), 1, 0.001);
+		near(amount(run(1, 'X-HUT@1946-07-01', 'X-HUP@1946-07-01', 'cti')), 7.5e9, 0.001);
+		// A dollar bought about 11.7 forints from August, at 200 million tax pengő each.
+		near(amount(run(2.3e9, 'X-HUT@1946-07-31', 'USD@1946', 'cti')) * 11.74, 2.3e9 / 2e8, 0.03);
+	});
+
 	it('prices of a day are the month’s, moved with the dollar', () => {
 		const up = amount(run(1, 'X-DEP@1923-11-01', 'X-DEP@1923-11-15'));
 		near(up, 2.52e12 / 1.3e11, 0.001);

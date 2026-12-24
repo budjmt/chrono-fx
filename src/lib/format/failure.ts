@@ -36,7 +36,7 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : formatYears(f.from, f.to)}.`;
 		case 'no-quantity-price':
 			return f.year === undefined
-				? `The prices of ${f.measure} are in US dollars, in the United States: they compare dollars with dollars only.`
-				: `There isn’t a complete year of US prices of ${f.measure} for ${formatYear(f.year)}.`;
+				? `Prices of ${f.measure} compare one currency with itself${f.measure === 'rice' ? ': US dollars, or Japan’s silver monme' : ', US dollars'}.`
+				: `There isn’t a full year’s price of ${f.measure} for ${formatYear(f.year)}.`;
 	}
 }

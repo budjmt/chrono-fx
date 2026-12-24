@@ -254,6 +254,11 @@ export interface Currency {
 	/** Which price index applies (docs/spec.md §4.2). */
 	economy?: EconomyId;
 	/**
+	 * The economy whose period of high inflation it can be dated by month in, where that economy's prices
+	 * are in other money (Hungary's tax pengő, beside the pengő).
+	 */
+	inflationOf?: EconomyId;
+	/**
 	 * The metal its coins were, for the "by weight of metal" method (convert.ts): silver for the
 	 * denarius. Gold and silver themselves (XAU, XAG) are their own.
 	 */
@@ -387,6 +392,12 @@ export interface LineageLink {
 	 * (R-093). `from` keeps its own value (its silver) in the years both were in use.
 	 */
 	pricesForward?: true;
+	/**
+	 * The ratio is the last day's only: until then `from` moved every day against the other currency
+	 * `to` replaced. So it converts into `to`, but never through `to` into that other one: the tax
+	 * pengő and the pengő, whose rate went from 1 to 2 × 10²¹ in seven months (R-141).
+	 */
+	lastDayOnly?: true;
 	/** Reflects the citation's authority (see scripts/data/lineage.ts). */
 	tier: Tier;
 	source: SourceId;
@@ -537,6 +548,12 @@ export interface QuantityPrices {
 	/** `null`: no complete year of prices. Never interpolated. */
 	values: (number | null)[];
 	source: SourceId;
+	/** What a yearly price is and isn't, in a sentence or two. */
+	basis: string;
+	/** Decimals its source gives. */
+	digits: number;
+	/** Still published: its last year stands in for now. Absent: both sides need a year. */
+	current?: true;
 }
 
 /** A change in how a currency was valued that made no new currency (History.events). */
@@ -948,6 +965,8 @@ export type Step =
 			factor: number;
 			/** The last complete year of prices, where it stands in for now. */
 			latest?: Year;
+			basis: string;
+			digits: number;
 			sources: SourceId[];
 			tier: Tier;
 	  }

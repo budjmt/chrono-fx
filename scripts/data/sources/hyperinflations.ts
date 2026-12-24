@@ -479,6 +479,14 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 				]),
 				tier: 'C',
 				note: `The black-market dollar; the official rate was about half of it. ${MONTH_END}`
+			},
+			{
+				// R-141: each month's last day in daily.ts.
+				currency: 'X-HUT',
+				source: 'danyi-2022',
+				values: run(1946, 1, [477500, 285500, 419600, 401800, 522000, 4667000, 2.3e9]),
+				tier: 'C',
+				note: `The dollar’s price among private dealers, in tax pengő. ${MONTH_END}`
 			}
 		]
 	}
