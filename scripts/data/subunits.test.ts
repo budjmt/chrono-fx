@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { infoboxSubunits, ratioOf } from './subunits.js';
+import type { Currency } from '../../src/lib/domain/types.js';
+import { CITED_SUBUNITS, infoboxSubunits, ratioOf, subunitsByCurrency } from './subunits.js';
 
 describe('infoboxSubunits', () => {
 	it('reads ratios however they are written', () => {
@@ -50,5 +51,43 @@ describe('infoboxSubunits', () => {
 				subunit_name_1: '{{native name|cs|haléř}}<br/>{{native name|sk|halier}}'
 			})
 		).toBeUndefined();
+	});
+});
+
+describe('subunitsByCurrency', () => {
+	const currency = (id: string, more: Partial<Currency>) =>
+		({ id, code: id, name: id, issuers: [], eras: [], ...more }) as Currency;
+	const satang = { subunit_ratio_1: '{{frac|100}}', subunit_name_1: 'satang' };
+
+	it('gives a shared infobox to the currency in use whose code it carries (R-134)', () => {
+		const wiki = 'Thai baht';
+		const both = [
+			currency('THB', { iso: 'THB', wiki }),
+			currency('X-THS', { wiki, validTo: 1902 })
+		];
+		expect(subunitsByCurrency(both, new Map([[wiki, { iso_code: 'THB', ...satang }]]))).toEqual({
+			THB: { units: [{ name: 'satang', per: 100 }] }
+		});
+		// Another's code, or none: whose it is isn't known.
+		expect(subunitsByCurrency(both, new Map([[wiki, satang]]))).toEqual({});
+	});
+
+	it('leaves an index unit sharing the article without any', () => {
+		const wiki = 'Uruguayan peso';
+		const out = subunitsByCurrency(
+			[currency('UYU', { iso: 'UYU', wiki }), currency('UYI', { iso: 'UYI', wiki })],
+			new Map([[wiki, { iso_code: 'UYU', ...satang }]])
+		);
+		expect(Object.keys(out)).toEqual(['UYU']);
+	});
+
+	it('says which units are out of use, where the infobox doesn’t', () => {
+		const use = (id: string) => CITED_SUBUNITS[id]!.units.map((u) => [u.name, u.use]);
+		expect(use('EGP')).toEqual([
+			['piastre', undefined],
+			['millieme', 'past']
+		]);
+		expect(use('KMF')).toEqual([['centime', 'never']]);
+		expect(use('UYU')).toEqual([['centésimo', 'past']]);
 	});
 });

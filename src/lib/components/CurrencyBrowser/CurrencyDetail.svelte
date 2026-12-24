@@ -5,7 +5,6 @@
 		Currency,
 		CurrencyId,
 		CurrencySummary,
-		DenominationGroup,
 		Details,
 		History,
 		ImageCredit,
@@ -14,6 +13,7 @@
 	} from '#lib/domain/types.js';
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { territoryName } from '#lib/format/coverage.js';
+	import { denominationHeading } from '#lib/format/denominations.js';
 	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNotes } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -151,13 +151,7 @@
 			year: 'numeric',
 			timeZone: 'UTC'
 		});
-	/** A group's heading: none for those in common use. */
-	const GROUP_LABELS: Partial<Record<DenominationGroup['use'], string>> = {
-		rare: 'Rarely used',
-		past: 'Withdrawn',
-		commemorative: 'Commemorative'
-	};
-	const groupLabel = (g: DenominationGroup) => g.note ?? GROUP_LABELS[g.use];
+	const ended = $derived(c.validTo !== undefined);
 	const articleUrl = (title: string) =>
 		`https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
 	const wikiUrl = $derived(
@@ -335,7 +329,7 @@
 						<dt>{label}</dt>
 						<dd class="denominations">
 							{#each groups as g, i (i)}
-								{@const heading = groupLabel(g)}
+								{@const heading = denominationHeading(g, ended)}
 								<span class:past={g.use === 'past'}>
 									{#if heading}<span class="group">{`${heading}: `}</span>{/if}{g.items.join(', ')}
 								</span>
@@ -559,9 +553,12 @@
 				<p>
 					{denominations.sources?.length
 						? `${denominationsFromInfobox}:`
-						: 'Which are in use, rarely used or withdrawn:'}
+						: ended
+							? 'Which were used, how commonly and when:'
+							: 'Which are in use, rarely used or withdrawn:'}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a href={wikiUrl} target="_blank" rel="noopener noreferrer">Wikipedia, “{c.wiki}”</a> (infobox).
+					<a href={wikiUrl} target="_blank" rel="noopener noreferrer">Wikipedia, “{c.wiki}”</a>
+					{ended ? '(infobox and text)' : '(infobox)'}.
 				</p>
 			{/if}
 			{#each denominations.sources ?? [] as s, i (i)}

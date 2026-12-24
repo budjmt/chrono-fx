@@ -171,8 +171,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-130](#r-130) | Currencies still missing: before 1800                                            | P3  | done       | Claude Code | R-043                                        |
 | [R-131](#r-131) | The Neapolitan ducat's silver, 1784–1817                                         | P3  | done       | Claude Code | R-122                                        |
 | [R-132](#r-132) | The Neapolitan ducat's silver, 1734–1783                                         | P3  | done       | Claude Code | R-131                                        |
-| [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | open       |             | R-127                                        |
-| [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | open       |             | R-127                                        |
+| [R-133](#r-133) | Coins and banknotes of currencies that have ended                                | P3  | done       | Claude Code | R-127                                        |
+| [R-134](#r-134) | Sub-units of currencies whose article is shared                                  | P3  | done       | Claude Code | R-127                                        |
 | [R-135](#r-135) | Clio Infra's prices from 1948 against the UN's yearbooks                         | P1  | done       | Claude Code | R-102, R-115                                 |
 | [R-136](#r-136) | The silver pesos of Peru, Central America and Colombia                           | P3  | done       | Claude Code | R-129                                        |
 | [R-137](#r-137) | Older currencies that lack a published fineness                                  | P3  | done       | Claude Code | R-130                                        |
@@ -5519,6 +5519,10 @@ On 2026-12-19, 151 ended currencies had coins or notes in their article's infobo
 - **Acceptance:** each has a list, or a line saying why not; the page doesn't present the pieces as in use today.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
 
+**Done 2026-12-24 by Claude Code** (commit `R-133, R-134: …`): [report](investigations/R-133-ended-coins-and-notes/REPORT.md). The fields now cover 170 ended currencies: 128 have a list, in
+`scripts/data/sources/ended-coins-and-notes.ts`, and 42 a reason why not. The page says "Used 1959–1970", or "Formerly used" where no years are known. Where the article doesn't date the
+pieces, the years are the currency's own, a default the table marks. All of it rests on Wikipedia; no issuer's page was checked.
+
 <a id="r-134"></a>
 
 ### R-134 · Sub-units of currencies whose article is shared
@@ -5531,6 +5535,9 @@ infobox shared with older currencies unless `INFOBOX_IS_ABOUT` names the currenc
 - **Question:** do those infoboxes give the right sub-units for today's currency?
 - **Acceptance:** each has its sub-units, checked, or a line saying why not; a unit test; no other currency's sub-units change.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+**Done 2026-12-24 by Claude Code** (commit `R-133, R-134: …`): [report](investigations/R-134-shared-subunits/REPORT.md). All 16 have their sub-units: the infobox's, or the article's text for six
+whose infobox doesn't say that a unit is out of use. COP, DOP and SAR gain a line too: they had it until older currencies came to share their articles. No other currency's change.
 
 <a id="r-135"></a>
 

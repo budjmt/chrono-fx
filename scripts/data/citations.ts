@@ -61,6 +61,7 @@ import { MCCUSKER_CITES } from './sources/mccusker-prices.js';
 import { CPI_RATES_CITES } from './sources/stale-cpi.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { COINS_AND_NOTES_CITES } from './sources/coins-and-notes.js';
+import { ENDED_PIECES_CITES } from './sources/ended-coins-and-notes.js';
 import { ENDING_CITES } from './sources/endings.js';
 import { UNUSED_CITES } from './sources/unused.js';
 import { OLDER_SOURCES } from './older-currencies.js';
@@ -204,6 +205,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...NOTE_CITES,
 		...ENDING_CITES,
 		...COINS_AND_NOTES_CITES,
+		...ENDED_PIECES_CITES,
 		...HISTORY_CITES,
 		...FX_BASIS.map((x) => ({ label: `FX_BASIS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UN_FILLS.flatMap((x) =>

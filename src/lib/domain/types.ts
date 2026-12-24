@@ -698,6 +698,8 @@ export interface DenominationGroup {
 	use: 'common' | 'rare' | 'past' | 'current' | 'commemorative';
 	/** How the article puts it, when more than `use`: "Discontinued, but still legal tender". */
 	note?: string;
+	/** Of a currency that has ended: when these were used, "1959–1970"; absent if not known. */
+	years?: string;
 	/** As written: "$1", "25¢ (quarter)", "1,000 som". */
 	items: string[];
 }

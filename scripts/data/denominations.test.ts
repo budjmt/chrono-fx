@@ -6,9 +6,11 @@ import {
 	infoboxDenominations,
 	singular,
 	withCommemoratives,
-	withCurated
+	withCurated,
+	withEnded
 } from './denominations.js';
 import { COINS_AND_NOTES, COMMEMORATIVES } from './sources/coins-and-notes.js';
+import { ENDED_PIECES } from './sources/ended-coins-and-notes.js';
 
 describe('denominationGroups', () => {
 	it('reads links, footnotes and a withdrawn line of its own', () => {
@@ -156,7 +158,7 @@ describe('infoboxDenominations', () => {
 		expect(infoboxDenominations({ rarely_used_coins: '' })).toBeUndefined();
 	});
 
-	it('reads those used, not said how commonly, of a currency in use only', () => {
+	it('reads those used, not said how commonly, only when asked', () => {
 		const box = {
 			used_coins: '5, 10 cents',
 			used_banknotes: '$1',
@@ -193,6 +195,61 @@ describe('denominationsByCurrency', () => {
 			boxes
 		);
 		expect(Object.keys(out)).toEqual(['PLN']);
+	});
+
+	it('gives an ended currency’s pieces their years, and leaves out another’s (R-133)', () => {
+		const wiki = 'Angolan escudo';
+		const boxes = new Map([[wiki, { used_coins: '1, 5 escudos', used_banknotes: '20 escudos' }]]);
+		const out = denominationsByCurrency(
+			[
+				currency('X-AOE', { wiki, validFrom: 1958, validTo: 1977 }),
+				currency('X-AOP', { wiki, validFrom: 1914, validTo: 1928 })
+			],
+			boxes
+		);
+		const years = '1958–1977';
+		expect(out).toEqual({
+			'X-AOE': {
+				coins: [{ years, use: 'current', items: ['1 escudo', '5 escudos'] }],
+				banknotes: [{ years, use: 'current', items: ['20 escudos'] }]
+			}
+		});
+	});
+
+	it('leaves out an ended currency’s used pieces until they are looked at', () => {
+		const boxes = new Map([['Polish złoty', { used_coins: '1 gr' }]]);
+		expect(denominationsByCurrency([currency('X-NEW', { validTo: 1900 })], boxes)).toEqual({});
+	});
+});
+
+describe('withEnded', () => {
+	const found = {
+		coins: [{ use: 'current' as const, items: ['1¢'] }],
+		banknotes: [{ use: 'rare' as const, items: ['$1'] }]
+	};
+
+	it('keeps the lists named, with their own years or the currency’s', () => {
+		expect(withEnded(found, { coins: {}, banknotes: { years: '1920–1930' } }, '1900–1930')).toEqual(
+			{
+				coins: [{ years: '1900–1930', use: 'current', items: ['1¢'] }],
+				banknotes: [{ years: '1920–1930', use: 'rare', items: ['$1'] }]
+			}
+		);
+		expect(withEnded(found, { coins: { years: null } }, '1900–1930')).toEqual({
+			coins: [{ use: 'current', items: ['1¢'] }]
+		});
+	});
+
+	it('gives none where the infobox is about another currency', () => {
+		expect(withEnded(found, { not: 'Another’s' }, '1900–1930')).toBeUndefined();
+	});
+});
+
+describe('ENDED_PIECES', () => {
+	it('leaves out pieces never used', () => {
+		const notes = ENDED_PIECES.DDM as { banknotes: { groups: { items: string[] }[] } };
+		expect(notes.banknotes.groups[0]!.items).not.toContain('M200');
+		expect(ENDED_PIECES['X-XCD']).not.toHaveProperty('coins');
 	});
 });
 

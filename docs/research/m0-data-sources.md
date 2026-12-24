@@ -3005,3 +3005,6 @@ notes), which need a decision on scope (spec §2).
   The Made Beaver of 1783–89, 1796–1801 and 1808 is now reckoned from a price by the pound, a quarter higher (inference). Evidence in the same file.
 - **The second Bosnian dinar's date (2026-12-24, R-125):** 15 July 1994, not August. The Constitutional Court (AP 991/14, _Službeni glasnik BiH_ 20/17)
   quotes the decree in _Službeni list RBiH_ 16/94: 10,000 old dinars to one new, applied from 15 July. The notes came out in August.
+- **Coins and notes of ended currencies, and sub-units in shared articles (2026-12-24, R-133, R-134):** 128 ended currencies list their coins
+  and notes, with the years they were used; COP, DOP, SAR and the 16 currencies of R-134 have their sub-units. From Wikipedia's infoboxes
+  and text. Reports: [R-133](investigations/R-133-ended-coins-and-notes/REPORT.md), [R-134](investigations/R-134-shared-subunits/REPORT.md).

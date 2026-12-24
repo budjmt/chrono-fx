@@ -136,6 +136,9 @@ const READINGS: Record<string, CurrencySubunit[]> = {
 	LUF: [unit(100, 'centime', undefined, 'Cmes')],
 	LVL: [unit(100, 'santīms', 'santīmi', 's')],
 	MAD: [unit(100, 'santim', 'santimat')],
+	// A dirham in English takes an "s"; the infobox gives the Arabic plural.
+	QAR: [unit(100, 'dirham', 'dirhams')],
+	PLN: [unit(100, 'grosz', 'groszy', 'gr')],
 	PES: [
 		unit(5, 'peseta', 'pesetas', undefined, { years: '1880–1882' }),
 		unit(10, 'dinero', 'dineros'),
@@ -267,6 +270,50 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	ARS: {
 		units: [unit(100, 'centavo')],
 		cite: wiki('Argentine peso', 'It is subdivided into 100 centavos')
+	},
+	// R-134: today's currency, in an article shared with older ones, whose infobox doesn't say that
+	// the unit is out of use, or was never issued.
+	ALL: {
+		units: [unit(100, 'qindarkë', 'qindarka', undefined, past)],
+		cite: wiki('Albanian lek', 'Historically, it was subdivided into 100 qintars')
+	},
+	EGP: {
+		units: [
+			unit(100, 'piastre', undefined, 'PT'),
+			unit(1000, 'millieme', 'milliemes', undefined, past)
+		],
+		cite: wiki('Egyptian pound', [
+			'is divided into 100 piastres',
+			'Each pound was also historically divided into 1,000 milliemes'
+		])
+	},
+	GYD: {
+		units: [unit(100, 'cent', undefined, undefined, past)],
+		cite: wiki('Guyanese dollar', [
+			'coins were introduced in denominations of 1, 5, 10, 25 and 50 cents',
+			'The coins ceased to be legal tender in 1992'
+		])
+	},
+	KMF: {
+		units: [unit(100, 'centime', undefined, undefined, { use: 'never' })],
+		cite: wiki(
+			'Comorian franc',
+			'It is nominally subdivided into 100 centimes, although no centime denominations have ever been issued'
+		)
+	},
+	LAK: {
+		units: [unit(100, 'att', undefined, undefined, past)],
+		cite: wiki(
+			'Lao kip',
+			'one kip was divided into 100 att (ອັດ) which are no longer in regular use'
+		)
+	},
+	UYU: {
+		units: [unit(100, 'centésimo', undefined, undefined, past)],
+		cite: wiki(
+			'Uruguayan peso',
+			'is subdivided into 100 centésimos, although centésimos are not currently in use'
+		)
 	},
 	// Early Irish law's units of value (R-089): the sét and the scruple of silver.
 	'X-IEB': {
@@ -418,10 +465,20 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	}
 };
 
-/** The one currency an infobox speaks of, where the article covers several. */
+/**
+ * The one currency an infobox speaks of, where the article covers several and `isInfoboxAbout`
+ * can't tell by its ISO code.
+ */
 export const INFOBOX_IS_ABOUT = new Set(
 	'AOA ATS BGN CDF CNY ESP IEP MMK MTL MVR MXN RUB SDG X-HUP X-ZWF'.split(' ')
 );
+
+/**
+ * Whether an infobox shared by several currencies speaks of `c`: the one in use whose ISO code it
+ * gives (the złoty's is PLN's, not that of 1832), or one named above.
+ */
+export const isInfoboxAbout = (c: Currency, box: Infobox | undefined): boolean =>
+	INFOBOX_IS_ABOUT.has(c.id) || (c.validTo === undefined && !!c.iso && box?.iso_code === c.iso);
 
 /** Every currency's sub-units, for `Details.subunits`. */
 export function subunitsByCurrency(
@@ -440,8 +497,9 @@ export function subunitsByCurrency(
 		}
 		// Never decimal: its units are the catalog's.
 		if (!c.wiki || (c.preDecimal?.length && c.preDecimal.at(-1)!.until === undefined)) continue;
-		if (readers.get(c.wiki)!.length > 1 && !INFOBOX_IS_ABOUT.has(c.id)) continue;
-		const units = READINGS[c.id] ?? infoboxSubunits(boxes.get(c.wiki));
+		const box = boxes.get(c.wiki);
+		if (readers.get(c.wiki)!.length > 1 && !isInfoboxAbout(c, box)) continue;
+		const units = READINGS[c.id] ?? infoboxSubunits(box);
 		if (units) out[c.id] = { units };
 	}
 	return out;

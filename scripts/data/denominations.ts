@@ -10,13 +10,15 @@ import type {
 	DenominationGroup,
 	Details
 } from '../../src/lib/domain/types.js';
-import { INFOBOX_IS_ABOUT } from './subunits.js';
+import { formatYears } from '../../src/lib/domain/period.js';
+import { isInfoboxAbout } from './subunits.js';
 import {
 	COINS_AND_NOTES,
 	COMMEMORATIVES,
 	type CommemorativeList,
 	type CuratedList
 } from './sources/coins-and-notes.js';
+import { ENDED_PIECES, type EndedPieces } from './sources/ended-coins-and-notes.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
 /** No longer issued or no longer legal tender. */
@@ -89,6 +91,8 @@ function numbers(s: string): string {
 				/\{\{\s*(\w+)\s*\|\s*([\d.,]+)\s*\}\}/g,
 				(all, name: string, n: string) => AMOUNT_TEMPLATES[name.toLowerCase()]?.(n) ?? all
 			)
+			// 10&nbsp;000 is ten thousand.
+			.replace(/(\d)&nbsp;(?=\d{3}(?!\d))/g, '$1,')
 			// {{Currency|10|RSD|linked=no}}: the code; the symbol is withSymbol's to add.
 			.replace(/\{\{\s*currency\s*\|\s*([\d.,]+)\s*\|[^{}]*\}\}/gi, '$1')
 			.replace(/\{\{\s*frac(?:tion)?\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\}\}/gi, '$1 $2/$3')
@@ -165,6 +169,20 @@ const IRREGULAR: Record<string, string> = {
 	lisente: 'sente',
 	pence: 'penny',
 	quetzales: 'quetzal',
+	agorot: 'agora',
+	baiocchi: 'baiocco',
+	colones: 'colón',
+	cólon: 'colón', // the Salvadoran colón's infobox misspells it
+	dinara: 'dinar',
+	grani: 'grano',
+	karbovantsiv: 'karbovanets',
+	korun: 'koruna',
+	perpera: 'perper',
+	scudi: 'scudo',
+	reales: 'real',
+	Rupien: 'Rupie',
+	soles: 'sol',
+	tolarjev: 'tolar',
 	'piastres/qirsh': 'piastre/qirsh'
 };
 
@@ -272,17 +290,17 @@ const articleOf = (raw: string | undefined) => {
 };
 
 /**
- * One infobox's coins and banknotes; undefined when it lists none. For a currency `inUse`, also
- * those it gives as used without saying how commonly (used_coins, used_banknotes). An ended
- * currency's are left out: there the field may mean any of its history.
+ * One infobox's coins and banknotes; undefined when it lists none. With `withUsed`, also those it
+ * gives as used without saying how commonly (used_coins, used_banknotes): a currency in use's, or an
+ * ended one's that ENDED_PIECES has looked at, since there the field may mean any of its history.
  */
 export function infoboxDenominations(
 	box: Infobox | undefined,
-	inUse = false
+	withUsed = false
 ): CurrencyDenominations | undefined {
 	if (!box) return undefined;
 	const kind = (name: 'coins' | 'banknotes') => [
-		...(inUse ? denominationGroups(box[`used_${name}`], 'current') : []),
+		...(withUsed ? denominationGroups(box[`used_${name}`], 'current') : []),
 		...denominationGroups(box[`frequently_used_${name}`], 'common'),
 		...denominationGroups(box[`rarely_used_${name}`], 'rare')
 	];
@@ -353,6 +371,30 @@ export function withCurated(
 	return { ...out, sources };
 }
 
+/**
+ * An ended currency's lists as ENDED_PIECES has them: those it names, each with the years the pieces
+ * were used, by default the currency's own (`life`).
+ */
+export function withEnded(
+	found: CurrencyDenominations | undefined,
+	ended: EndedPieces,
+	life: string
+): CurrencyDenominations | undefined {
+	if ('not' in ended) return undefined;
+	const out: CurrencyDenominations = { ...found };
+	for (const of of ['banknotes', 'coins'] as const) {
+		const list = ended[of];
+		const groups = list?.groups ?? found?.[of];
+		if (!list || !groups?.length) {
+			delete out[of];
+			continue;
+		}
+		const years = list.years === undefined ? life : list.years;
+		out[of] = groups.map((g) => ({ ...(years ? { years } : {}), ...g }));
+	}
+	return out.banknotes || out.coins ? out : undefined;
+}
+
 /** Numbers with no unit at all ("10, 20, 50"), written with the currency's symbol: ₹10. */
 function withSymbol(d: CurrencyDenominations, c: Currency): CurrencyDenominations {
 	const sym = c.symbol;
@@ -364,7 +406,8 @@ function withSymbol(d: CurrencyDenominations, c: Currency): CurrencyDenomination
 	const fix = (groups?: DenominationGroup[]) =>
 		groups?.map((g) => ({
 			...g,
-			items: g.items.map((i) => (BARE.test(i) ? write(i.trim()) : i))
+			// Not 2/6, two shillings and sixpence.
+			items: g.items.map((i) => (BARE.test(i) && i !== '2/6' ? write(i.trim()) : i))
 		}));
 	const banknotes = fix(d.banknotes);
 	const coins = fix(d.coins);
@@ -375,7 +418,7 @@ function withSymbol(d: CurrencyDenominations, c: Currency): CurrencyDenomination
  * Every currency's coins and banknotes, for `Details.denominations`: only where its article is
  * its own, or its infobox speaks of it (as for sub-units). An infobox shared with older
  * currencies (the złoty's, with those of 1832 and 1919) speaks of the one in use whose code it gives.
- * Lists in COINS_AND_NOTES replace the infobox's.
+ * Lists in COINS_AND_NOTES replace the infobox's. An ended currency's are in ENDED_PIECES.
  */
 export function denominationsByCurrency(
 	currencies: readonly Currency[],
@@ -389,9 +432,17 @@ export function denominationsByCurrency(
 		if (!c.wiki && !curated) continue;
 		const box = c.wiki ? boxes.get(c.wiki) : undefined;
 		const inUse = c.validTo === undefined;
-		const about = INFOBOX_IS_ABOUT.has(c.id) || (inUse && !!c.iso && box?.iso_code === c.iso);
-		const own = !!c.wiki && (readers.get(c.wiki)!.length === 1 || about);
-		const read = own ? infoboxDenominations(box, inUse) : undefined;
+		const own = !!c.wiki && (readers.get(c.wiki)!.length === 1 || isInfoboxAbout(c, box));
+		const ended = inUse ? undefined : ENDED_PIECES[c.id];
+		const read = ended
+			? withEnded(
+					infoboxDenominations(box, true),
+					ended,
+					formatYears(c.eras?.[0]?.from ?? c.validFrom, c.validTo!)
+				)
+			: own
+				? infoboxDenominations(box, inUse)
+				: undefined;
 		const found = withCommemoratives(withCurated(read, curated), COMMEMORATIVES[c.id]);
 		if (!found) continue;
 		// A section of the article the page already links says nothing more.
