@@ -92,7 +92,9 @@ Notation follows `golden.test.ts`: `run(amount, from, year, to, year, method)`. 
 - **"10–12 artabai per solidus"** is Jones's single figure, and Harper says it "obscures the variety and change". Test the
   quarter-century bands (R4) and keep Jones's 3.9–4.7 hl as a broad check (500–541 falls outside it, at 2.93 hl).
 - **Denarii per pound of silver** (R12) are Duncan-Jones's, via Wikipedia. Compared with the app's assay-based
-  grams (Butcher and Ponting), they differ by 10–20% under Vespasian, so use a ±25% tolerance or cite both.
+  grams (Butcher and Ponting), they differ by 10–20% under Vespasian, so use a ±25% tolerance or cite both. Since
+  2026-12-24 (R-047) the app has 2.72 g under Vespasian (15% lower), 2.64 g for 138–154, and 1.48 g for Severus from
+  194, 30% below R12's 2.1 g and outside the tolerance: Duncan-Jones mostly used Walker's fineness, which reads high.
 - **Harper's 3.36 g denarius** ("theoretically minted at the target weight of 3.36 g from the reforms of Nero (AD 64)
   to the later third century", p. 819) is a theoretical weight. It is not the assayed silver.
 - **Modern-money equivalents** (R14, R15, R20) depend on the year's metal price or a loose wage. They are only

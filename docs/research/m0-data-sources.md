@@ -971,7 +971,7 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Tang and Song (pp. 167, 304, 420), which would need a price index in cash, and his silver equivalents for the
   Tang, which rest on an assumed gold-to-silver ratio of 1:5.
 
-### The denarius, 107–214 (2026-12-11, R-047)
+### The denarius, 107–214 (2026-12-11, R-047; replaced 2026-12-24, last section)
 
 - **Source `uoregon-denarius`:** University of Oregon, "Fineness of denarius, 64–192" and "Debasement of the
   denarius, 193–241", an unsigned course page (klio.uoregon.edu/maps/re/debasement2.htm), read in the Internet
@@ -3155,3 +3155,72 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   in 1844–90 (Redhouse 1890). The peso fuerte was 25 pesos moneda corriente in 1867–75, B (Mulhall 1869, p. 156). `X-XOX`, the ox at Athens, is 5 drachmas in
   594 BCE only, 21.55 g of silver, E (Plutarch, _Solon_ 23.3, some 700 years later). `X-INE` takes the cifrão from its 1$00 coin of 1959, and
   `X-AOP` cites its 2$50 note of 1921. The findings are in each task's entry in [BACKLOG.md](BACKLOG.md).
+
+## Rome, Athens and Egypt: the ancient leftovers (2026-12-24, R-047, R-048, R-049, R-050, R-052, R-087)
+
+- **The denarius, 64–214 (R-047), `butcher-ponting-2012`, `butcher-ponting-2015`:** Butcher and Ponting's assays of
+  the second century (_NC_ 172, 2012) are free from the Royal Numismatic Society, and replace the University of Oregon
+  table scaled by 80/89. Weights for 2 BCE to 99 CE are their book's Appendix 1 (2015, p. 701), read by eye on the
+  publisher's preview: "All figures are approximate", so B only where their 2011 assays also give the fineness.
+  Grams are weight × fineness; a period's fineness is the mean of its issues weighted by coins (both **derived**).
+
+  | Years   | Weight, g | Fineness | Silver, g | Tier | Before, g        |
+  | ------- | --------- | -------- | --------- | ---- | ---------------- |
+  | 2 BCE–4 | 3.8       | 100%     | 3.80      | C    | 3.70             |
+  | 14–50   | 3.75      | 100%     | 3.75      | C    | 3.70             |
+  | 51–63   | 3.65      | 100%     | 3.65      | C    | 3.70             |
+  | 64–67   | 3.45      | 80%      | 2.76      | C    | 2.82             |
+  | 68      | 3.45      | 90%      | 3.11      | C    | 2.82             |
+  | 69–81   | 3.4       | 80%      | 2.72      | B    | 2.66             |
+  | 82–84   | 3.55      | 100%     | 3.55      | C    | 3.24             |
+  | 85–96   | 3.45      | 90%      | 3.11      | B    | 2.99             |
+  | 97      | 3.3       | 90%      | 2.97      | B    | 2.99             |
+  | 98–99   | 3.4       | 90%      | 3.06      | B    | 2.99             |
+  | 100–117 | 3.4       | 80%      | 2.72      | B    | 2.66, 2.57       |
+  | 118–127 | 3.4       | 73.7%    | 2.51      | C    | 2.57             |
+  | 128–137 | 3.4       | 78.9%    | 2.68      | C    | 2.57             |
+  | 138–154 | 3.4       | 77.7%    | 2.64      | C    | 2.57, 2.42       |
+  | 155     | 3.4       | 74%      | 2.52      | C    | 2.42             |
+  | 156–160 | 3.4       | 71.0%    | 2.41      | C    | 2.42             |
+  | 161–163 | 3.4       | 69.7%    | 2.37      | C    | 2.29             |
+  | 164–166 | 3.4       | 77.2%    | 2.62      | C    | 2.29             |
+  | 167–179 | 3.4       | 72.6%    | 2.47      | C    | 2.29, 2.39, 2.31 |
+  | 180–186 | 3.2       | 69.1%    | 2.21      | D    | 2.10, 1.98       |
+  | 187–192 | 3.07      | 67.2%    | 2.06      | C    | 1.98             |
+  | 193     | 3.14      | 69%      | 2.17      | D    | 2.21             |
+  | 194–211 | 3.22      | 46%      | 1.48      | D    | 2.21, 1.78, 1.64 |
+  | 212–214 | 3.23      | 46%      | 1.49      | D    | 1.50             |
+
+  The second century's main debasement is now 155–157, not 148. Severus's is 194 (p. 77). The article dates Trajan's
+  reform to 99; the app keeps 100, as their 2011 paper and Rodrigues have it. 5–13 CE stays at 3.7 g: the appendix lists
+  no issue. 53 has none either, between two of 3.65 g. The fineness is "silver bullion (Ag+Au+Bi+Pb)", so slightly
+  above fine silver. The authors say weights after Trajan are not well known; 3.4 g to 179 and 3.2 g from 180 are
+  Howgego and others (2010, p. 8), and those from 193 are still the Oregon table's, hence D.
+
+- **Gold in silver, 64–99:** the tariff point (`wiki-aureus`, 10.0, D) still uses the older weights of 3.24–3.4 g. With
+  the new ones it would be about 10.6 (derived), inside its range of 8.9–11.6. Left as it is.
+- **The antoninianus, 244–267 (R-049), `pannekeet-antoninianus`:** nine points at D in place of an E line from 238 to
+  268, which gave about half the silver: 0.838 g a denarius in 244–248, 0.715 in 249–250, 0.585 in 251–252, 0.64 in
+  253–255, 0.475 in 256–257, 0.30 in 258, 0.23 in 259–263, 0.16 in 264 and 0.085 in 265–267. The paper is
+  self-published; it averages Le Gentilhomme's assays of 1962. The silver is halved at the tariff of 2 denarii, this app's
+  assumption: the author thinks the coin had fallen to 5 sestertii under Philip and ½ by 265. Caley and McBride (1956,
+  p. 289) give the low ends for Decius and Gallus from four coins each. Le Gentilhomme's own article is on Persée, whose
+  robots.txt disallows scripts: a download by hand would check the averages.
+- **Egypt's inflation (R-049):** by Rathbone and von Reden, wheat kept the Edict's price to about 311; "then inflation
+  struck and continued through to the AD 360s or 370s". Said in the denarius's notes for 305–388. Not an episode
+  (`History.episodes`): that needs an economy with a price index, and Roman Egypt has none.
+- **Rome's prices and pay (R-048):** notes only. Wheat outside Egypt cost more (Rathbone and von Reden, Table 8.2, an
+  image read by eye), but the prices are "too few and mostly too rhetorical", and wheat keeps one region an era. A
+  legionary's 225 denarii a year, 300 from 84, is a salary with deductions, not a day's hire. The 400 and 600 stay out:
+  Duncan-Jones calls them provisional, and Rathbone has Severus doubling the pay in 197.
+- **The stavraton, 1449–53 (R-050):** 35 of Constantine XI's in one hoard average 6.50 g (DOC 5, p. 238) at 93%: 6.05 g of
+  silver (derived), C. The range, 5.88–6.18 g, takes the earlier coins' 90.4% to 95%.
+- **Merovingian legal weight (R-050):** Prou (1892, p. XXIV, public domain): a solidus of 21 siliquae, 3.993 g, which
+  none of Maurice's reaches. In the note for 575–612; the app keeps the mean of the solidi assayed, 3.67 g.
+- **Athens's wheat about 400 BCE (R-052):** 5½ drachmas a medimnos (5–6), D, in place of Wikipedia's 3. Rathbone and
+  von Reden, Table A8.2 (an image, read by eye), have 6 to 6½ in the sale of 415 BCE and 6 in an early 4th-century law;
+  their one price of 3, from a comedy of 392 BCE, is marked "Comic figure?".
+- **A month's pay in New Kingdom Egypt (R-087), `vymazalova-2016`:** 4 sacks of emmer and 1½ of barley (p. 7), at 2 deben a
+  sack 11 deben, so 30 / 11 = 2.73 days a deben (**derived**), E. Skilled men, a household's grain and a notional price.
+  Mesopotamia's norm covers the same years for all other money, and a series gives one point a year, so the new one is
+  marked `ownHub` (`SeriesAnchor`): it is read only when converting to or from the deben.

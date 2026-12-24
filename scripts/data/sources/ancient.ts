@@ -2981,6 +2981,8 @@ const WHEAT_FEW = 3;
  * lowest and highest price as the range. Egypt's prices stand for the empire's. As hectolitres
  * per ounce of silver, the denarius's own hub, so a denarius buys wheat through silver.
  */
+const WHEAT_ELSEWHERE =
+	' Wheat cost more elsewhere: about 58–78 g of silver a hectolitre at Rome, 40–50 g in Italy and the provinces and 33–39 g in Greek cities, against 13–26 g in Middle Egypt (Rathbone and von Reden 2015, Table 8.2).';
 export async function harperWheat(): Promise<AncientAnchor[]> {
 	const sheets = await cachedSheets('harper-2016-egypt-prices.xlsx', HARPER_URL, 40);
 	const sheet = sheets.find((s) => s[0]?.B === 'Silver_grams_per_hectoliter');
@@ -2991,7 +2993,7 @@ export async function harperWheat(): Promise<AncientAnchor[]> {
 	return quarterCenturies(
 		sheet.slice(1).map((r) => [Number(r.A), Number(r.B)]),
 		(g) =>
-			`Wheat in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one price' : `${g.n} prices`}, ${g.median.toFixed(1)} g of silver a hectolitre${g.n > 1 ? ` (from ${g.lo.toFixed(1)} to ${g.hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.`
+			`Wheat in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one price' : `${g.n} prices`}, ${g.median.toFixed(1)} g of silver a hectolitre${g.n > 1 ? ` (from ${g.lo.toFixed(1)} to ${g.hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.${g.to < 200 ? WHEAT_ELSEWHERE : ''}`
 	).map((a) =>
 		a.year - a.span < HARPER_SOLIDUS_FROM
 			? a
@@ -3237,133 +3239,463 @@ const NERO_WEIGHT = wiki(DENARIUS, [
 ]);
 const WEIGHT = [3.24, 3.4] as const;
 
+/** Butcher and Ponting's assays of the second-century denarius (2012). Its fineness counts traces as silver. */
+const BP2012 = (page: number, quote: string | string[]) =>
+	book('butcher-ponting-2012', page, quote);
 /**
- * A standard after Nero's reform: the weight above, at a fineness Butcher and Ponting measured
- * (assays of the Rome mint's denarii, by reign). The silver is the range both allow.
+ * Their book's appendix (2015, p. 701): weight, fineness and silver by issue, 2 BCE to 99 CE, read by
+ * eye on the publisher's preview image, so not checked when the data is built.
  */
-function assayed(
-	years: [Year, Year],
-	fineness: [number, number],
-	tier: Tier,
-	reign: string,
-	quotes: { page: number; quote: string | string[] }[],
-	more: Citation[] = []
-): Standard {
-	const low = WEIGHT[0] * fineness[0];
-	const high = WEIGHT[1] * fineness[1];
-	const pct = (f: number) => `${Math.round(f * 100)}%`;
-	const fine =
-		fineness[0] === fineness[1] ? pct(fineness[0]) : `${pct(fineness[0])} to ${pct(fineness[1])}`;
-	const grams = Math.sqrt(low * high);
-	return {
-		years,
-		grams,
-		low,
-		high,
-		tier,
-		how: `${reign}: a coin of 3.24 to 3.4 g at ${fine} silver (assayed): ${low.toFixed(2)} to ${high.toFixed(2)} g of silver, taken as ${grams.toFixed(2)} g.`,
-		cites: [
-			NERO_WEIGHT,
-			...quotes.map((q) => book('butcher-ponting-2011', q.page, q.quote)),
-			...more
-		],
-		source: 'butcher-ponting-2011'
-	};
-}
+const BP2015 = (row: string) =>
+	read(
+		'Butcher, K., & Ponting, M. (2015). The Metallurgy of Roman Silver Coinage. Cambridge University Press, Appendix 1, p. 701',
+		'https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Abook%3A9781139225274/resource/name/firstPage-9781139225274apx1_p701-703_CBO.jpg',
+		['All figures are approximate', row]
+	);
+const BULLION =
+	'The assays count the traces of gold, bismuth and lead as silver, so the coin held slightly less.';
+const BULLION_CITE = BP2012(70, 'Weight % silver bullion (Ag+Au+Bi+Pb)');
+/** The weight the assayers give: 3.40 g on average under Trajan, and the same to Marcus Aurelius. */
+const TRAJAN_WEIGHT = BP2012(67, 'under whom the average weight is 3.40g');
+const TO_180_WEIGHT = book('howgego-2010', 8, 'Weight To 180 3.4g 180– 3.2g 187– 2.8g');
 
 /**
- * The denarius from 107 to 214, from an unsigned University of Oregon table of weight and
- * fineness by reign (apparently Walker's surface analyses, through Harl). Those read high: the
- * table has 89% for 107–148 where assays give 80% from Trajan's reform of 100. So each period
- * keeps the table's weight and its change in fineness, scaled by 80/89 (derived), and is rated D.
+ * A standard from a weight and a fineness the assayers give, with the range of both. The low end keeps
+ * Wikipedia's lighter coin, 3.24 g, unless a lighter one is given.
  */
-const WALKER_SCALE = 0.8 / 0.89;
-function walkerScaled(
+function weighed(
 	years: [Year, Year],
 	weight: number,
 	fineness: number,
-	reign: string,
-	row: string,
-	more: Citation[] = []
+	range: [low: number, high: number],
+	tier: Tier,
+	issue: string,
+	cites: Citation[],
+	source: string,
+	{
+		light = WEIGHT[0],
+		heavy = Math.max(weight, WEIGHT[1]),
+		more = ''
+	}: { light?: number; heavy?: number; more?: string } = {}
 ): Standard {
-	const fine = fineness * WALKER_SCALE;
-	const grams = weight * fine;
+	const pct = +(fineness * 100).toFixed(1);
+	const grams = weight * fineness;
 	return {
 		years,
 		grams,
-		tier: 'D',
-		how: `${reign}: a coin of ${weight.toFixed(2)} g at ${(fineness * 100).toFixed(1)}% silver in the table, ${(fine * 100).toFixed(1)}% when scaled to the assays (×80/89): about ${grams.toFixed(2)} g of silver.`,
-		cites: [doc('uoregon-denarius', row), ...more],
-		source: 'uoregon-denarius'
+		...(light * range[0] < heavy * range[1]
+			? { low: light * range[0], high: heavy * range[1] }
+			: {}),
+		tier,
+		how: `${issue}: a coin of ${weight} g at ${pct}% silver: about ${grams.toFixed(2)} g of silver (derived).${more ? ` ${more}` : ''} ${BULLION}`,
+		cites: [...cites, ...(cites.includes(BULLION_CITE) ? [] : [BULLION_CITE])],
+		source
 	};
 }
-const WALKER_SCALED: Standard[] = [
-	walkerScaled(
-		[107, 147],
-		3.21,
-		0.89,
-		'Trajan from 107, Hadrian, and Antoninus Pius to 147',
-		'107-148 3.21 grs. 89.0% 2.88 grs.'
+
+/** The denarius from Augustus to Nero's reform, by issue, of pure silver (R-047, 2026-12-24). */
+const PURE_DENARII: Standard[] = [
+	weighed(
+		[-1, 4],
+		3.8,
+		1,
+		[1, 1],
+		'C',
+		'Augustus, 2 BCE to 4 CE',
+		[BP2015('Augustus, Lugdunum, Gaius and Lucius, 2 BC–AD 4 3.8 100% 3.8')],
+		'butcher-ponting-2015',
+		{ light: 3.8 }
 	),
-	walkerScaled(
-		[148, 160],
-		3.23,
-		0.835,
-		'Antoninus Pius from 148',
-		'148-161 3.23 grs. 83.5% 2.68 grs.'
+	weighed(
+		[14, 50],
+		3.75,
+		1,
+		[1, 1],
+		'C',
+		'Tiberius to Claudius, 14 to 50',
+		[
+			BP2015('Tiberius, PONTIF MAXIM, AD 14–37 3.75 100% 3.75'),
+			BP2012(69, 'From Tiberius to Nero the denarius was made of pure silver bullion')
+		],
+		'butcher-ponting-2015',
+		{ light: 3.75 }
 	),
-	walkerScaled(
-		[161, 167],
-		3.23,
-		0.79,
-		'Marcus Aurelius, 161 to 167',
-		'161-168 3.23 grs. 79.0% 2.57 grs.'
+	weighed(
+		[51, 63],
+		3.65,
+		1,
+		[1, 1],
+		'C',
+		'Claudius from 51, and Nero to his reform',
+		[
+			BP2015('Claudius, AD 51–2 3.65 100% 3.65'),
+			BP2015('Nero, AD 54–64 3.65 100% 3.65'),
+			BP2012(69, 'From Tiberius to Nero the denarius was made of pure silver bullion')
+		],
+		'butcher-ponting-2015',
+		{ light: 3.65, more: 'No issue is listed for 53.' }
+	)
+];
+
+/** The first century by issue (R-047, 2026-12-24): the appendix's weights, with the 2011 assays. */
+const FIRST_CENTURY: Standard[] = [
+	weighed(
+		[64, 67],
+		3.45,
+		0.8,
+		[0.8, 0.9],
+		'C',
+		'Nero after his reform of 64',
+		[
+			BP2015('Nero, First Standard, AD 64–68 3.45 80% 2.76'),
+			book('butcher-ponting-2011', 561, 'lowering the fineness to about 80%')
+		],
+		'butcher-ponting-2015'
 	),
-	walkerScaled(
-		[168, 169],
-		3.24,
-		0.82,
-		'Marcus Aurelius, 168 and 169',
-		'168-170 3.24 grs. 82.0% 2.67 grs.'
+	weighed(
+		[68, 68],
+		3.45,
+		0.9,
+		[0.8, 0.9],
+		'C',
+		'Nero’s last issue and Galba, 68',
+		[
+			BP2015('Nero, Revised Standard, AD 68 3.45 90% 3.11'),
+			book('butcher-ponting-2011', 562, 'was struck at a higher fineness of about 90%')
+		],
+		'butcher-ponting-2015'
 	),
-	walkerScaled(
-		[170, 179],
-		3.26,
-		0.79,
-		'Marcus Aurelius, 170 to 179',
-		'170-180 3.26 grs. 79.0% 2.57 grs.'
+	weighed(
+		[69, 81],
+		3.4,
+		0.8,
+		[0.8, 0.8],
+		'B',
+		'Otho’s last issue to Domitian’s first year',
+		[
+			BP2015('Vespasian, AD 69–79 3.4 80% 2.72'),
+			book(
+				'butcher-ponting-2011',
+				563,
+				'The denarius of Rome continued on this 80% standard under Vitellius and through the reign of Vespasian.'
+			),
+			book(
+				'butcher-ponting-2011',
+				566,
+				'The Rome denarii of Titus continue on a broadly 80% standard, and so do those of Domitian’s first year, until AD 82'
+			)
+		],
+		'butcher-ponting-2015'
 	),
-	walkerScaled([180, 185], 3.07, 0.76, 'Commodus to 185', '180-185 3.07 grs. 76.0% 2.34 grs.'),
-	walkerScaled([186, 192], 2.98, 0.74, 'Commodus from 186', '186-192 2.98 grs. 74.0% 2.22 grs.'),
-	walkerScaled(
-		[193, 194],
-		3.14,
-		0.785,
-		'Septimius Severus, 193 and 194',
-		'Septimius Severus, 193-194 3.14 grs. 78.5% 2.46 grs.'
+	weighed(
+		[82, 84],
+		3.55,
+		1,
+		[0.95, 1],
+		'C',
+		'Domitian, 82 to 84',
+		[
+			BP2015('Domitian, post-reform period I, AD 82–85 3.55 100% 3.55'),
+			book(
+				'butcher-ponting-2011',
+				566,
+				'Then the fineness rises to that of pure silver bullion once again.'
+			)
+		],
+		'butcher-ponting-2015'
 	),
-	walkerScaled(
-		[195, 195],
+	weighed(
+		[85, 96],
+		3.45,
+		0.9,
+		[0.9, 0.9],
+		'B',
+		'Domitian from 85, and Nerva’s first year',
+		[
+			BP2015('Domitian, post-reform period II, AD 85–96 3.45 90% 3.11'),
+			book(
+				'butcher-ponting-2011',
+				566,
+				'During the period AD 85 - 86 the fineness was lowered to about 90%'
+			)
+		],
+		'butcher-ponting-2015'
+	),
+	weighed(
+		[97, 97],
+		3.3,
+		0.9,
+		[0.9, 0.9],
+		'B',
+		'Nerva, 97',
+		[
+			BP2015('Nerva, AD 97–98 3.3 90% 2.97'),
+			book(
+				'butcher-ponting-2011',
+				566,
+				'His successor Nerva also struck denarii at about 90% fine.'
+			)
+		],
+		'butcher-ponting-2015'
+	),
+	weighed(
+		[98, 99],
+		3.4,
+		0.9,
+		[0.9, 0.9],
+		'B',
+		'Trajan’s first years',
+		[
+			BP2015('Trajan, pre-reform, AD 98–99 3.4 90% 3.06'),
+			book(
+				'butcher-ponting-2011',
+				566,
+				'Trajan issued denarii on the same standard for the first two years of his reign'
+			)
+		],
+		'butcher-ponting-2015'
+	)
+];
+
+/**
+ * Trajan's reform to Caracalla (R-047, 2026-12-24), from Butcher and Ponting's assays of 2012, which
+ * replace an unsigned University of Oregon table (its weights are still used from 193). The fineness of
+ * each period is the mean of the issues in their tables 2 to 5, weighted by coins (derived).
+ */
+const assayed2012 = (
+	years: [Year, Year],
+	weight: number,
+	fineness: number,
+	range: [low: number, high: number],
+	tier: Tier,
+	issue: string,
+	cites: Citation[],
+	options?: Parameters<typeof weighed>[8]
+) => weighed(years, weight, fineness, range, tier, issue, cites, 'butcher-ponting-2012', options);
+const BY_COINS = (n: number) => `The fineness is the mean of ${n} coins assayed (derived).`;
+const SEVERUS_CUT = [
+	BP2012(77, 'Afterwards the denarius was reduced in fineness to about 46%'),
+	BP2012(77, 'The debasement of AD 194 marks the end of this survey of fineness')
+];
+const OREGON = (row: string) => doc('uoregon-denarius', row);
+const OREGON_WEIGHT = 'The weight is from an unsigned course table.';
+const SECOND_CENTURY: Standard[] = [
+	assayed2012([100, 117], 3.4, 0.8, [0.8, 0.8], 'B', 'Trajan from his reform of 100', [
+		TRAJAN_WEIGHT,
+		BP2012(69, [
+			'Trajan lowered the fineness back to the first Neronian standard of 80%',
+			'It remained at this fineness for the rest of Trajan’s reign'
+		]),
+		// The reform's year, 100 here though the article of 2012 has 99 (R-047).
+		book('butcher-ponting-2011', 566, 'but in AD 100 lowered the content back to 80% once again.'),
+		book('rodrigues-2011', 986, 'the Roman mint changes in AD 100 to a standard of 80%')
+	]),
+	assayed2012(
+		[118, 127],
+		3.4,
+		0.737,
+		[0.714, 0.754],
+		'C',
+		'Hadrian, 118 to 127',
+		[
+			BP2012(70, ['AD 118 71.4 1.8 9', 'Class A 75.4 1.9 16', 'Class B 73.3 2.2 18']),
+			TO_180_WEIGHT
+		],
+		{ more: BY_COINS(43) }
+	),
+	assayed2012(
+		[128, 137],
+		3.4,
+		0.789,
+		[0.76, 0.8],
+		'C',
+		'Hadrian from 128',
+		[
+			BP2012(72, 'the fineness was raised, and returned to the level it had held under Trajan'),
+			BP2012(70, 'Class D 78.9 1.6 29'),
+			TO_180_WEIGHT
+		],
+		{ more: 'The fineness is the mean of the 29 coins of his main later class.' }
+	),
+	assayed2012(
+		[138, 154],
+		3.4,
+		0.777,
+		[0.745, 0.81],
+		'C',
+		'Antoninus Pius to 154',
+		[
+			BP2012(73, ['138 78.2 1.0 4', '139 81.0 5.3 7', '153-154 74.5 6.8 10', '154-155 77.8 4.0 9']),
+			TO_180_WEIGHT
+		],
+		{ more: BY_COINS(83) }
+	),
+	assayed2012([155, 155], 3.4, 0.74, [0.739, 0.749], 'C', 'Antoninus Pius, 155', [
+		BP2012(74, 'In AD 155-156 the fineness decreased to about 74%'),
+		TO_180_WEIGHT
+	]),
+	assayed2012(
+		[156, 160],
+		3.4,
+		0.71,
+		[0.7, 0.727],
+		'C',
+		'Antoninus Pius from 156',
+		[
+			BP2012(74, 'to 70%, where it stayed for the rest of the reign'),
+			BP2012(73, ['156-157 70.9 1.8 18', '157-158 71.2 2.6 16']),
+			TO_180_WEIGHT
+		],
+		{ more: BY_COINS(50) }
+	),
+	assayed2012(
+		[161, 163],
+		3.4,
+		0.697,
+		[0.684, 0.711],
+		'C',
+		'Marcus Aurelius, 161 to 163',
+		[BP2012(75, ['161 68.4 1.1 3', '163-164 71.1 1.9 7']), TO_180_WEIGHT],
+		{ more: BY_COINS(18) }
+	),
+	assayed2012(
+		[164, 166],
+		3.4,
+		0.772,
+		[0.747, 0.821],
+		'C',
+		'Marcus Aurelius, 164 to 166',
+		[BP2012(75, ['165 82.1 6.8 3', '166-167 74.7 4.3 4']), TO_180_WEIGHT],
+		{ more: BY_COINS(14) }
+	),
+	assayed2012(
+		[167, 179],
+		3.4,
+		0.726,
+		[0.666, 0.802],
+		'C',
+		'Marcus Aurelius from 167',
+		[BP2012(75, ['168 74.1 .8 3', '178-179 66.6 .8 4']), TO_180_WEIGHT],
+		{ more: BY_COINS(35) }
+	),
+	assayed2012(
+		[180, 186],
+		3.2,
+		0.691,
+		[0.657, 0.72],
+		'D',
+		'Commodus to 186',
+		[BP2012(76, ['181-182 69.7 1.5 6', '186 72.0 7.4 8']), TO_180_WEIGHT],
+		{ light: 3.07, heavy: 3.2, more: BY_COINS(31) }
+	),
+	assayed2012(
+		[187, 192],
 		3.07,
-		0.645,
-		'Septimius Severus, 195',
-		'Septimius Severus, 194-196 3.07 grs. 64.5% 1.98 grs.'
+		0.672,
+		[0.652, 0.703],
+		'C',
+		'Commodus from 187',
+		[
+			BP2012(68, '3.07g 3.06g 3.06g 0.33'),
+			BP2012(76, ['187-188 65.6 10.3 7', '192 65.2 5.6 10']),
+			TO_180_WEIGHT
+		],
+		{ light: 2.8, heavy: 3.07, more: BY_COINS(51) }
 	),
-	walkerScaled(
-		[196, 211],
+	assayed2012(
+		[193, 193],
+		3.14,
+		0.69,
+		[0.68, 0.695],
+		'D',
+		'Pertinax to Septimius Severus, 193',
+		[
+			BP2012(77, 'fineness remained the same as it had been under the previous rulers'),
+			BP2012(77, 'nos 1 (69.5%) and 7 (68.4%)'),
+			OREGON('Septimius Severus, 193-194 3.14 grs. 78.5% 2.46 grs.')
+		],
+		{ light: 3.14, more: OREGON_WEIGHT }
+	),
+	assayed2012(
+		[194, 211],
 		3.22,
-		0.565,
-		'Septimius Severus from 196',
-		'Septimius Severus, 196-211 3.22 grs. 56.5% 1.81 grs.',
-		[wiki(DENARIUS, 'the denarius fell to under 60% purity by 200 AD')]
+		0.46,
+		[0.46, 0.46],
+		'D',
+		'Septimius Severus from 194',
+		[...SEVERUS_CUT, OREGON('Septimius Severus, 196-211 3.22 grs. 56.5% 1.81 grs.')],
+		{ light: 3.07, more: OREGON_WEIGHT }
 	),
-	walkerScaled(
+	assayed2012(
 		[212, 214],
 		3.23,
-		0.515,
+		0.46,
+		[0.46, 0.46],
+		'D',
 		'Caracalla, to his antoninianus of 215',
-		'Caracalla, 212-217 3.23 grs. 51.5% 1.66 grs.'
+		[
+			SEVERUS_CUT[0]!,
+			bookText('pannekeet-antoninianus', '211-217 Caracalla Denarius 3.23 0.460 1.486'),
+			OREGON('Caracalla, 212-217 3.23 grs. 51.5% 1.66 grs.')
+		],
+		{ light: 3.07, more: `Severus’s fineness carried on. ${OREGON_WEIGHT}` }
 	)
+];
+
+/**
+ * The antoninianus from Philip to Gallienus (R-049, 2026-12-24): its silver from Pannekeet's tables,
+ * which average Le Gentilhomme's assays (1962), halved at the tariff of 2 denarii. D: a self-published
+ * paper, small groups of coins, and a tariff its author thinks the coin had fallen below.
+ */
+const PANNEKEET = (quote: string | string[]) => bookText('pannekeet-antoninianus', quote);
+const CALEY = (page: number, quote: string | string[]) => book('caley-mcbride-1956', page, quote);
+const antoninianus = (
+	years: [Year, Year],
+	silver: number,
+	range: [low: number, high: number] | undefined,
+	reign: string,
+	sestertii: string,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: silver / 2,
+	...(range ? { low: range[0], high: range[1] } : {}),
+	tier: 'D',
+	how: `${reign}: about ${silver} g of silver in an antoninianus, so ${+(silver / 2).toFixed(3)} g a denarius (derived). Its tariff of 2 denarii is this app’s assumption: the author thinks the coin had fallen to ${sestertii} sestertii, not 8. The figures are averages of a few coins, from a self-published paper.`,
+	cites,
+	source: 'pannekeet-antoninianus'
+});
+const ANTONINIANI: Standard[] = [
+	antoninianus([244, 248], 1.675, [0.785, 0.915], 'Philip the Arab, 244 to 248', '5', [
+		PANNEKEET(['4.202 .427 1.79', '4.032 .389 1.57', '4.291 .406 1.74', '4.063 .394 1.60']),
+		CALEY(287, 'the date of the beginning of this decline was 250 A.D.')
+	]),
+	antoninianus([249, 250], 1.43, [0.62, 0.875], 'Trajan Decius, 249 and 250', '4', [
+		CALEY(289, 'Weight and Silver Content of Coins Analyzed'),
+		PANNEKEET('Traian Decius 1.43')
+	]),
+	antoninianus([251, 252], 1.17, [0.515, 0.605], 'Trebonianus Gallus, 251 and 252', '4', [
+		CALEY(289, 'Weight and Silver Content of Coins Analyzed'),
+		PANNEKEET('Trebonianus Gallus 1.17')
+	]),
+	antoninianus([253, 255], 1.28, [0.54, 0.7], 'Valerian and Gallienus, 253 to 255', '4', [
+		PANNEKEET('Valerian & Gallienus 253-256 1.28')
+	]),
+	antoninianus([256, 257], 0.95, [0.475, 0.5], 'Valerian and Gallienus, 256 and 257', '3', [
+		PANNEKEET('Valerian & Gallienus 256-258 0.95')
+	]),
+	antoninianus([258, 258], 0.6, [0.27, 0.3], 'Valerian and Gallienus, 258', '2', [
+		PANNEKEET('Valerian & Gallienus 258-259 0.60')
+	]),
+	antoninianus([259, 263], 0.46, [0.225, 0.23], 'Gallienus, 259 to 263', '1½', [
+		PANNEKEET('Gallienus sole reign 259-264 0.46')
+	]),
+	antoninianus([264, 264], 0.32, undefined, 'Gallienus, 264', '1', [
+		PANNEKEET('Gallienus sole reign 264-265 0.32')
+	]),
+	antoninianus([265, 267], 0.17, [0.085, 0.09], 'Gallienus, 265 to 267', '½', [
+		PANNEKEET('Gallienus sole reign 265-267 0.17')
+	])
 ];
 
 const STANDARDS: Standard[] = [
@@ -3377,7 +3709,7 @@ const STANDARDS: Standard[] = [
 	},
 	{
 		// 3.9 g at "greater than 90%" silver: between 3.5 and 3.9 g of it.
-		years: [-199, 63],
+		years: [-199, -2],
 		grams: 3.7,
 		low: 3.5,
 		high: 3.9,
@@ -3392,47 +3724,28 @@ const STANDARDS: Standard[] = [
 		],
 		source: 'wiki-denarius'
 	},
-	// Nero's reform to Trajan's, from assays: the fineness rose and fell with each reign.
-	assayed([64, 68], [0.8, 0.9], 'C', 'Nero after his reform of 64', [
-		{ page: 561, quote: 'lowering the fineness to about 80%' },
-		{ page: 562, quote: 'was struck at a higher fineness of about 90%' }
-	]),
-	assayed([69, 81], [0.8, 0.8], 'B', 'Otho’s last issue to Domitian’s first year', [
-		{
-			page: 563,
-			quote:
-				'The denarius of Rome continued on this 80% standard under Vitellius and through the reign of Vespasian.'
-		},
-		{
-			page: 566,
-			quote:
-				'The Rome denarii of Titus continue on a broadly 80% standard, and so do those of Domitian’s first year, until AD 82'
-		}
-	]),
-	assayed([82, 84], [0.95, 1], 'C', 'Domitian, 82 to 84', [
-		{ page: 566, quote: 'Then the fineness rises to that of pure silver bullion once again.' }
-	]),
-	assayed([85, 99], [0.9, 0.9], 'B', 'Domitian from 85, Nerva, and Trajan’s first years', [
-		{
-			page: 566,
-			quote: [
-				'During the period AD 85 - 86 the fineness was lowered to about 90%',
-				'His successor Nerva also struck denarii at about 90% fine.',
-				'Trajan issued denarii on the same standard for the first two years of his reign'
-			]
-		}
-	]),
-	assayed(
-		[100, 100],
-		[0.8, 0.8],
-		'B',
-		'Trajan’s reform of 100',
-		[{ page: 566, quote: 'but in AD 100 lowered the content back to 80% once again.' }],
-		// Its date and fineness, from assays of Trajan's own coins (R-047).
-		[book('rodrigues-2011', 986, 'the Roman mint changes in AD 100 to a standard of 80%')]
-	),
-	// Hadrian to Caracalla, from the Oregon table, scaled to the assays (R-047).
-	...WALKER_SCALED,
+	PURE_DENARII[0]!,
+	{
+		// The appendix lists no issue of 5–13, so the older figure stays.
+		years: [5, 13],
+		grams: 3.7,
+		low: 3.5,
+		high: 3.9,
+		tier: 'C',
+		how: 'A 3.9 g coin of more than 90% silver: between 3.5 and 3.9 g of silver, taken as 3.7 g.',
+		cites: [
+			wiki(DENARIUS, [
+				'From about 200 BC its weight was 3.9 grams',
+				'It remained at nearly this weight until the time of Nero',
+				'From a purity of greater than 90% silver in the 1st century AD'
+			])
+		],
+		source: 'wiki-denarius'
+	},
+	...PURE_DENARII.slice(1),
+	// Nero's reform to Caracalla, by the assayers' weights and fineness (R-047).
+	...FIRST_CENTURY,
+	...SECOND_CENTURY,
 	// From Caracalla the denarius was counted in antoniniani of two denarii, then, as they lost
 	// their silver, it became a unit of account; its worth in silver is then the Edict's.
 	{
@@ -3465,6 +3778,7 @@ const STANDARDS: Standard[] = [
 		],
 		source: 'estiot-mairat-2012'
 	},
+	...ANTONINIANI,
 	{
 		// "Less than 0.1 g" a coin: an upper bound only.
 		years: [268, 268],
@@ -3538,6 +3852,8 @@ export interface AncientAnchor {
 	alone?: true;
 	/** Joined only to neighbours of the same region (SeriesAnchor.region). */
 	region?: string;
+	/** Read only against its own hub (SeriesAnchor.ownHub). */
+	ownHub?: true;
 }
 
 export interface AncientSeries {
@@ -4996,6 +5312,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				ur3Wage(),
 				eshnunnaWage(),
 				hammurabiWage(),
+				egyptNewKingdomWage(),
 				assurWage(),
 				...jursaWages(),
 				conventionWage(),
@@ -5050,6 +5367,14 @@ const TALENT_CITES = [
 	wiki('Tetradrachm', 'It was nominally equivalent to four drachmae.'),
 	doc(ESTIOT, '(1 tetradrachm = 1 denarius)')
 ];
+/**
+ * When the fourth century's inflation ran in Egypt (R-049): after the prices of 304–311, to the 360s or
+ * 370s. A note, not an episode (History.episodes), which needs an economy with a price index.
+ */
+const FOURTH_CENTURY_INFLATION = bookText('rathbone-vonreden-2015', [
+	'were exactly the prescribed maximum',
+	'and then inflation struck and continued through to the AD 360s or 370s when the gold solidus finally established itself'
+]);
 const DRACHMAS_PER_DENARIUS = 4;
 /** The Roman pound, as the Edict's silver is weighed (328.9 g). */
 const ROMAN_POUND = 328.9;
@@ -5098,8 +5423,8 @@ async function harperGoldDenarius(): Promise<Standard[]> {
 			grams,
 			...(ps.length > 1 ? { low: Math.min(...each), high: Math.max(...each) } : {}),
 			tier: 'D',
-			how: `In ${year}, a pound of gold cost ${ps.map((p) => `${p.text} (${p.papyrus})`).join('; ')} in Egypt: about ${Math.round(denarii).toLocaleString('en-US')} denarii at 1,500 to the talent. At gold ${ratio.toFixed(1)} times silver, ${grams < 0.001 ? grams.toExponential(2) : grams.toPrecision(2)} g of silver a denarius (Harper’s database, from Bagnall).`,
-			cites: TALENT_CITES,
+			how: `In ${year}, a pound of gold cost ${ps.map((p) => `${p.text} (${p.papyrus})`).join('; ')} in Egypt: about ${Math.round(denarii).toLocaleString('en-US')} denarii at 1,500 to the talent. At gold ${ratio.toFixed(1)} times silver, ${grams < 0.001 ? grams.toExponential(2) : grams.toPrecision(2)} g of silver a denarius (Harper’s database, from Bagnall). Egypt’s wheat stayed at the Edict’s price to about 311; then prices rose until the 360s or 370s, when gold became the standard.`,
+			cites: [...TALENT_CITES, FOURTH_CENTURY_INFLATION],
 			source: 'harper-2016'
 		} satisfies Standard;
 	});
@@ -6427,8 +6752,8 @@ const rogersWages = (): AncientAnchor[] => [
 
 /**
  * The Athenian drachma: 4.31 g of silver on the Attic standard (its tetradrachm 17.2–17.28 g,
- * the late "New Style" one about 16.7 g), C. Wheat at the end of the 5th century, 3 drachmas a
- * medimnos of 51.84 litres; a labourer's day before the Peloponnesian War, a third of a drachma.
+ * the late "New Style" one about 16.7 g), C. Wheat about 400 BCE, 5 to 6 drachmas a
+ * medimnos of 51.84 litres (R-052); a labourer's day before the Peloponnesian War, a third of a drachma.
  * Single prices from a survey article, so D, in the drachma itself.
  */
 const ATTIC = wiki('Attic weight', [
@@ -6478,9 +6803,9 @@ const DRACHMA_STANDARDS: Standard[] = [
 ];
 const MEDIMNOS_LITRES = 51.84;
 const ATHENS_WHEAT_CITES = [
-	wiki(
-		'Tetradrachm',
-		'wheat sold in Athens at the end of that century for three drachmai per medimnos of 48 choinices'
+	bookText(
+		'rathbone-vonreden-2015',
+		'Table A8.2 suggests a normal price range of wheat price between 5 and 6 dr./med. in Athens between the end of the fifth and the fourth century BC.'
 	),
 	wiki('Medimnos', 'In Attica, it was approximately equal to 51.84 litres')
 ];
@@ -6490,13 +6815,21 @@ const ATHENS_WHEAT_CITES = [
  */
 const ATTIC_DRACHMA_G = 4.31;
 const inSilver = (perCoin: number, grams: number) => (perCoin * TROY_OUNCE) / grams;
+/**
+ * The middle of their normal range, 5 to 6 drachmas (R-052, 2026-12-24). Their Table A8.2 has 6 to 6½
+ * in the public sale of 415 BCE and 6 in an early 4th-century temple law; its one price of 3 drachmas,
+ * from a comedy of 392 BCE, is marked "Comic figure?" and is left out.
+ */
+const ATHENS_WHEAT_DRACHMAS = 5.5;
 const athensWheat = (): AncientAnchor => ({
 	year: -404,
 	span: 10,
-	value: inSilver(MEDIMNOS_LITRES / 3 / 100, ATTIC_DRACHMA_G),
+	value: inSilver(MEDIMNOS_LITRES / ATHENS_WHEAT_DRACHMAS / 100, ATTIC_DRACHMA_G),
+	low: inSilver(MEDIMNOS_LITRES / 6 / 100, ATTIC_DRACHMA_G),
+	high: inSilver(MEDIMNOS_LITRES / 5 / 100, ATTIC_DRACHMA_G),
 	tier: 'D',
-	source: 'wiki-attic',
-	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma, stated in silver at the drachma’s 4.31 g. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`
+	source: 'rathbone-vonreden-2015',
+	note: `Wheat in Athens about 400 BCE: 5 to 6 drachmas a medimnos of 51.84 litres was normal; taken as 5½, ${(MEDIMNOS_LITRES / ATHENS_WHEAT_DRACHMAS).toFixed(1)} litres a drachma (derived), stated in silver at the drachma’s 4.31 g. A comedy’s 3 drachmas is left out. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
  * Grain in Athens under Solon (archon 594/3 BCE): in the valuation of sacrificial offerings "a sheep
@@ -7108,7 +7441,7 @@ const romeWage = (): AncientAnchor => ({
 	value: 1,
 	tier: 'D',
 	source: 'wiki-denarius',
-	note: `A labourer’s day in Rome, late Republic and early Empire (about 27 BCE): a denarius. The gospels take a denarius as a common labourer’s day wage (Matthew 20:2). ${ROME_WAGE_CITES.map(citeText).join(' ')}`,
+	note: `A labourer’s day in Rome, late Republic and early Empire (about 27 BCE): a denarius. The gospels take a denarius as a common labourer’s day wage (Matthew 20:2). A legionary’s pay was 225 denarii a year before 84 CE, about 0.6 a day (derived), and 300 from 84 (Duncan-Jones 1994, Table 3.2, in sesterces); later rises are disputed. ${ROME_WAGE_CITES.map(citeText).join(' ')}`,
 	hub: 'X-XRD'
 });
 const athensWage = (): AncientAnchor => ({
@@ -7590,7 +7923,7 @@ const SPDOLLAR_STANDARDS: Standard[] = [
  */
 const HYPERPYRON = (quote: string) => wiki('Hyperpyron', quote);
 const MC_TABLE2 = (row: string) => book('morrisson-cheynet-2002', 816, row);
-const DOC5 = (page: number, quote: string) => book('grierson-doc5-1999', page, quote);
+const DOC5 = (page: number, quote: string | string[]) => book('grierson-doc5-1999', page, quote);
 const HYPERPYRON_STANDARDS: Standard[] = [
 	{
 		years: [1092, 1203],
@@ -7901,8 +8234,9 @@ const MEROVINGIAN_STANDARDS: Standard[] = [
 		0.95,
 		[0.9, 0.99],
 		'C',
-		'Struck in the emperors’ names: about 95% gold.',
+		'Struck in the emperors’ names: about 95% gold. The legal weight was probably 21 siliquae, 3.99 g (Prou, p. XXIV), but no solidus of Maurice in his catalogue reaches it.',
 		[
+			bookText('prou-1892', 'aucun des sous d’or de Maurice Tibère n’atteint ce poids'),
 			MERO(
 				179,
 				'La fabrication au nom des empereurs byzantins se maintient à un titre élevé, autour de 95 %'
@@ -7961,7 +8295,7 @@ const MEROVINGIAN_STANDARDS: Standard[] = [
 
 /**
  * The stavraton (R-050, 2026-12-13): Byzantium's silver coin from about 1367, worth half the
- * debased hyperpyron, by DOC 5's weights and assays. None for 1449–53 (a fineness, no weight).
+ * debased hyperpyron, by DOC 5's weights and assays, to Constantine XI's of the siege.
  */
 const STAVRATON_STANDARDS: Standard[] = [
 	{
@@ -7997,6 +8331,23 @@ const STAVRATON_STANDARDS: Standard[] = [
 		tier: 'C',
 		how: 'John VIII’s stavraton of about 7.09 g at 90.4% silver: 6.41 g of silver.',
 		cites: [DOC5(230, 'indicating a mode of 7.09 g'), DOC5(230, '90.4% Ag (8 specimens)')],
+		source: 'grierson-doc5-1999'
+	},
+	{
+		// The range is the earlier coins' fineness, 90.4% to 95% (R-050, 2026-12-24).
+		years: [1449, 1453],
+		grams: 6.5 * 0.93,
+		low: 6.5 * 0.904,
+		high: 6.5 * 0.95,
+		tier: 'C',
+		how: 'Constantine XI’s stavraton: 35 in one hoard average 6.50 g, at 93% silver (three analysed): 6.05 g of silver (derived). Many were made from church plate.',
+		cites: [
+			DOC5(238, [
+				'The 35 stavrata in the hoard average 6.50 g',
+				'averaging 93% Ag',
+				'many were made from church ornaments and plate'
+			])
+		],
 		source: 'grierson-doc5-1999'
 	}
 ];
@@ -8392,6 +8743,31 @@ const egyptWheat = (): AncientAnchor => ({
 	source: 'eyre-1999',
 	note: `Grain in New Kingdom Egypt, 1550–1070 BCE: 2 deben of copper a khar of emmer or barley, the notional standard at Deir el-Medina, a khar being ${KHAR_LITRES} litres: ${(KHAR_LITRES / 2).toFixed(2)} litres a deben (derived). Emmer, a hulled wheat, stands for bread wheat, and a notional value for a price. ${EMMER_CITES.map(citeText).join(' ')}`,
 	hub: 'X-EGB'
+});
+/**
+ * A month's pay at Deir el-Medina, the tomb-builders' village (R-087, 2026-12-24): 4 sacks (khar) of
+ * emmer and 1½ of barley, at the notional 2 deben a khar: 11 deben of copper, 30 days (derived). E: a
+ * notional price, and skilled men whose grain kept a household. The shekel keeps Mesopotamia's norm for
+ * these years, so this point is read only for the deben (SeriesAnchor.ownHub).
+ */
+const EGYPT_MONTH_KHAR = 4 + 1.5;
+const EGYPT_NK_WAGE_CITES = [
+	book('vymazalova-2016', 7, [
+		'the basic ration for a worker included 4 sacks of emmer and 1 ½ sacks of barley',
+		'Monthly payments in the form of grain came from the royal granary.'
+	]),
+	EMMER_CITES[1]!,
+	EMMER_CITES[2]!
+];
+const egyptNewKingdomWage = (): AncientAnchor => ({
+	year: (-1549 + -1069) / 2,
+	span: (-1069 - -1549) / 2,
+	value: 30 / (EGYPT_MONTH_KHAR * 2),
+	tier: 'E',
+	source: 'vymazalova-2016',
+	note: `The tomb-builders of Deir el-Medina, New Kingdom Egypt: 4 sacks of emmer and 1½ of barley a month, 11 deben of copper at the notional 2 deben a sack, so about ${(30 / (EGYPT_MONTH_KHAR * 2)).toFixed(1)} days a deben over 30 days (derived). They were skilled, and the grain kept a household. ${EGYPT_NK_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-EGB',
+	ownHub: true
 });
 const HAMMURABI_CITES = [
 	wiki(
@@ -14978,6 +15354,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
+	...EGYPT_NK_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1550–1070 BCE (Egypt)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
 	...UR3_BARLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2100–2004 BCE (range)', cite })),

@@ -6846,6 +6846,43 @@ export const BOOKS = {
 		file: '.cache/books/butcher-ponting-2011-denarius-first-century.pdf',
 		offset: -556
 	},
+	// The Royal Numismatic Society's free offprint (copyright; short quotes). Printed page p is PDF page p − 60.
+	'butcher-ponting-2012': {
+		citation:
+			'Butcher, K., & Ponting, M. (2012). The beginning of the end? The denarius in the second century. Numismatic Chronicle, 172, 63–83',
+		url: 'https://royalnumismaticsociety.org/NC_Offprints/NC172/NC172_Offprint_120222_Butcher.pdf',
+		file: '.cache/books/butcher-ponting-2012.pdf',
+		offset: -60
+	},
+	// Self-published; no licence stated. Its tables 3 and 6 average Le Gentilhomme's assays (1962).
+	'pannekeet-antoninianus': {
+		citation:
+			'Pannekeet, C. G. J. (n.d.). A theory on how the denarius disappeared and the debasement of the antoninianus (self-published)',
+		url: 'https://www.pietrocaliceti.com/intranet/libretti/30-A_theory_on_how_the_denarius_disappeared.pdf',
+		file: '.cache/books/pannekeet-antoninianus.pdf'
+	},
+	// Free from Ohio State's repository.
+	'caley-mcbride-1956': {
+		citation:
+			'Caley, E. R., & McBride, H. D. (1956). Chemical composition of antoniniani of Trajan Decius, Trebonianus Gallus, and Valerian. Ohio Journal of Science, 56(5), 285–289',
+		url: 'https://kb.osu.edu/items/52f01cfb-0590-5a54-963f-6513d564d984',
+		file: '.cache/books/caley-mcbride-1956.pdf',
+		offset: -284
+	},
+	// Free on eScholarship, all rights reserved; short quotes. Printed page p is PDF page p + 2.
+	'vymazalova-2016': {
+		citation: 'Vymazalová, H. (2016). Ration system. UCLA Encyclopedia of Egyptology, 1(1)',
+		url: 'https://escholarship.org/uc/item/8g74r617',
+		file: '.cache/books/vymazalova-2016.pdf',
+		offset: 2
+	},
+	// Public domain. Roman-numbered pages, so quotes are looked for anywhere in it; p. XXIV is PDF page 28.
+	'prou-1892': {
+		citation:
+			'Prou, M. (1892). Introduction au catalogue des monnaies mérovingiennes de la Bibliothèque nationale. Rollin et Feuardent',
+		url: 'https://tpsalomonreinach.mom.fr/files/original/2d877e616a0f67884204e679f77b21d691d39ac0.pdf',
+		file: '.cache/books/prou-1892.pdf'
+	},
 	'wood-ponting-butcher-2023': {
 		citation:
 			'Wood, J. R., Ponting, M., & Butcher, K. (2023). Mints not mines: A macroscale investigation of Roman silver coinage. Internet Archaeology, 61',

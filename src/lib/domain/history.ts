@@ -69,11 +69,22 @@ function remembered(
 const coveringAnchor = remembered((s, year) => {
 	let best: NonNullable<AnnualSeries['anchors']>[number] | undefined;
 	for (const a of s.anchors ?? []) {
+		if (a.ownHub) continue;
 		const d = Math.abs(year - a.year);
 		if (d <= a.span && (!best || d < Math.abs(year - best.year))) best = a;
 	}
 	return best && pointOf(best);
 });
+
+/** The anchor kept for conversions to or from `hub` alone (SeriesAnchor.ownHub), if one covers `year`. */
+export function ownAnchorAt(
+	s: AnnualSeries | undefined,
+	year: Year,
+	hub: CurrencyId
+): SeriesPoint | undefined {
+	const a = s?.anchors?.find((a) => a.ownHub && a.hub === hub && Math.abs(year - a.year) <= a.span);
+	return a && pointOf(a);
+}
 
 /** A series' anchors less those that stand alone, worked out once for each list. */
 const joinableCache = new WeakMap<object, NonNullable<AnnualSeries['anchors']>>();
@@ -82,7 +93,9 @@ function joinableAnchors(list: NonNullable<AnnualSeries['anchors']>) {
 	if (!out)
 		joinableCache.set(
 			list,
-			(out = list.some((p) => p.alone) ? list.filter((p) => !p.alone) : list)
+			(out = list.some((p) => p.alone || p.ownHub)
+				? list.filter((p) => !p.alone && !p.ownHub)
+				: list)
 		);
 	return out;
 }

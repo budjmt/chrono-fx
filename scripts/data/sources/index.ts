@@ -1377,23 +1377,6 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
-	'butcher-ponting-2011': {
-		id: 'butcher-ponting-2011',
-		name: 'Butcher and Ponting, The denarius in the first century (assays, Nero to Trajan)',
-		url: 'https://wrap.warwick.ac.uk/id/eprint/37877',
-		ref: {
-			type: 'chapter',
-			author: 'Butcher, K., & Ponting, M.',
-			date: '2011',
-			title: 'The denarius in the first century',
-			editor: 'N. Holmes',
-			container: 'Proceedings of the XIVth International Numismatic Congress, Glasgow 2009',
-			detail: 'Vol. 1',
-			pages: '557–568',
-			publisher: 'International Numismatic Council',
-			url: 'https://wrap.warwick.ac.uk/id/eprint/37877'
-		}
-	},
 	'naismith-2010': bnj(
 		'naismith-2010',
 		'Naismith, The coinage of Offa revisited (penny weights, c. 765–796)',
@@ -2901,7 +2884,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'rathbone-vonreden-2015': {
 		id: 'rathbone-vonreden-2015',
-		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015), with two papyri from the Duke Databank: wheat in Ptolemaic Egypt, 118 and 99 BCE',
+		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015), with two papyri from the Duke Databank: wheat in Athens about 400 BCE and in Ptolemaic Egypt, 118 and 99 BCE',
 		url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
 		license:
 			'© Routledge; read from a copy in the user’s cache. Figures cited as facts, with short quotes. The papyri’s texts: Duke Databank of Documentary Papyri, CC BY 3.0',
@@ -2911,7 +2894,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2015',
 			title: 'Mediterranean grain prices in classical antiquity',
 			detail:
-				'In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance, ch. 8, pp. 149–235; Table 8.1. P.Grenf. I 22 and P.Tebt. I 117 from papyri.info',
+				'In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance, ch. 8, pp. 149–235; Tables 8.1 and A8.2. P.Grenf. I 22 and P.Tebt. I 117 from papyri.info',
 			publisher: 'Routledge',
 			url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
 			retrieved: '2026-12-14'
@@ -3980,18 +3963,73 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
-	'uoregon-denarius': {
-		id: 'uoregon-denarius',
-		name: 'University of Oregon, the denarius’s weight and fineness by reign, 64–241 (course page, archived)',
-		url: 'https://web.archive.org/web/20150710002620/http://klio.uoregon.edu/maps/re/debasement2.htm',
-		license: 'Unsigned course page; figures cited as facts, with short quotes',
+	'butcher-ponting-2012': {
+		id: 'butcher-ponting-2012',
+		name: 'Butcher and Ponting, The beginning of the end? The denarius in the second century (assays, Trajan to 194)',
+		url: 'https://royalnumismaticsociety.org/NC_Offprints/NC172/NC172_Offprint_120222_Butcher.pdf',
+		license: '© Royal Numismatic Society; free offprint; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Butcher, K., & Ponting, M.',
+			date: '2012',
+			title: 'The beginning of the end? The denarius in the second century',
+			container: 'Numismatic Chronicle',
+			volume: '172',
+			pages: '63–83',
+			detail:
+				'Tables 1 to 5; weights for 193 to 214 from a University of Oregon course table (archived 2015-07-10)',
+			url: 'https://royalnumismaticsociety.org/NC_Offprints/NC172/NC172_Offprint_120222_Butcher.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
+	'butcher-ponting-2015': {
+		id: 'butcher-ponting-2015',
+		name: 'Butcher and Ponting, The Metallurgy of Roman Silver Coinage, Appendix 1 (the denarius by issue, 2 BCE to 99 CE)',
+		url: 'https://doi.org/10.1017/CBO9781139225274',
+		license:
+			'© Cambridge University Press; one page read in the publisher’s preview; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Butcher, K., & Ponting, M.',
+			date: '2015',
+			title:
+				'The Metallurgy of Roman Silver Coinage: From the Reform of Nero to the Reform of Trajan',
+			detail: 'Appendix 1, p. 701; fineness also from their assays of 2011',
+			publisher: 'Cambridge University Press',
+			url: 'https://doi.org/10.1017/CBO9781139225274',
+			retrieved: '2026-12-24'
+		}
+	},
+	'pannekeet-antoninianus': {
+		id: 'pannekeet-antoninianus',
+		name: 'Pannekeet, A theory on how the denarius disappeared and the debasement of the antoninianus (self-published)',
+		url: 'https://www.pietrocaliceti.com/intranet/libretti/30-A_theory_on_how_the_denarius_disappeared.pdf',
+		license: 'No licence stated; figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
-			author: 'University of Oregon',
-			title: 'Fineness of denarius, 64–192; Debasement of the denarius, 193–241',
-			container: 'klio.uoregon.edu, archived by the Internet Archive on 2015-07-10',
-			url: 'https://web.archive.org/web/20150710002620/http://klio.uoregon.edu/maps/re/debasement2.htm',
-			retrieved: '2026-12-11'
+			author: 'Pannekeet, C. G. J.',
+			title: 'A theory on how the denarius disappeared and the debasement of the antoninianus',
+			detail: 'Self-published; Tables 3 and 7, averages of Le Gentilhomme’s assays (1962)',
+			url: 'https://www.pietrocaliceti.com/intranet/libretti/30-A_theory_on_how_the_denarius_disappeared.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
+	'vymazalova-2016': {
+		id: 'vymazalova-2016',
+		name: 'Vymazalová, Ration System (UCLA Encyclopedia of Egyptology): a workman’s monthly grain, New Kingdom',
+		url: 'https://escholarship.org/uc/item/8g74r617',
+		license:
+			'© the author, all rights reserved; free on eScholarship; figures cited as facts, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Vymazalová, H.',
+			date: '2016',
+			title: 'Ration System',
+			container: 'UCLA Encyclopedia of Egyptology',
+			volume: '1',
+			detail: 'p. 7; the price of 2 deben a khar from Eyre (1999), p. 54',
+			url: 'https://escholarship.org/uc/item/8g74r617',
+			retrieved: '2026-12-24'
 		}
 	},
 	'us-gold-reserve-1934': {

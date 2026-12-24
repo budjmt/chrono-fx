@@ -682,12 +682,6 @@ export const CONTEXT: Record<
 		context:
 			'Gold’s worth in silver, 1005–1145, from four letters of the Cairo Geniza that price full silver in gold dinars (Qayrawan, Tunisia, Alexandria). Most of Goitein’s exchange rates are for low-value dirhams of unknown silver and are not used. Rated E: the silver is taken as pure dirhams of 2.97 g, the markets are local, and two prices are of silver when it was scarce.'
 	},
-	'butcher-ponting-2011': {
-		group: 'fx',
-		tier: 'B',
-		context:
-			'Laboratory assays of the Rome mint’s denarii, reign by reign from Nero to Trajan (64–100 CE): how fine their silver was. With the coin’s weight, the silver in a denarius in each of those years.'
-	},
 	'babylon-prices': {
 		group: 'fx',
 		tier: 'B',
@@ -1790,7 +1784,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Ptolemaic Egypt, 118 and 99 BCE: prices in bronze drachmas an artaba read in two papyri (P.Grenf. I 22, P.Tebt. I 117, from the Duke Databank), turned into silver by von Reden’s model of the Ptolemaic bronze tariff at 600 to the silver drachma: about 18 and 25 g of silver a hectolitre. One payment each, and the tariff is a model, so rated D.'
+			'Wheat in Ptolemaic Egypt, 118 and 99 BCE: prices in bronze drachmas an artaba read in two papyri (P.Grenf. I 22, P.Tebt. I 117, from the Duke Databank), turned into silver by von Reden’s model of the Ptolemaic bronze tariff at 600 to the silver drachma: about 18 and 25 g of silver a hectolitre. One payment each, and the tariff is a model, so rated D. Also wheat in Athens about 400 BCE, normally 5 to 6 drachmas a medimnos.'
 	},
 	'eyre-1999': {
 		group: 'fx',
@@ -1978,11 +1972,29 @@ export const CONTEXT: Record<
 		context:
 			'Estiot and Mairat’s account of the Roman coinage from 238 to 301: the antoninianus, worth 2 denarii, fell from about 2.2 g of silver to under 0.1 g by 268; Aurelian’s coin of 274 held 5% of 4.03 g; by 294 it traded at 4 denarii. These give the denarius’s silver through the collapse; years between are estimated.'
 	},
-	'uoregon-denarius': {
+	'butcher-ponting-2012': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Laboratory assays of the Rome mint’s denarii from Trajan to Septimius Severus’s debasement of 194: how fine the silver was, issue by issue. With the coin’s weight, the silver in a denarius from 100 to 214. The authors warn that weights after Trajan are not well known, so most years are rated C, and D where the weight comes from an unsigned course table or a fineness is carried on. The assays count traces of gold, bismuth and lead as silver.'
+	},
+	'butcher-ponting-2015': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The weight, fineness and silver of the Rome mint’s denarii by issue, from Augustus to Trajan’s reform. The table calls all its figures approximate, so years are rated B only where the authors’ assays of 2011 also give the fineness. The assays count traces of gold, bismuth and lead as silver.'
+	},
+	'pannekeet-antoninianus': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'An unsigned course table of the denarius’s weight and fineness by reign, 64–241, apparently Walker’s surface analyses. These read about 9 points high against modern assays, so the app keeps each period’s change but scales the fineness so that 107–148 matches the assayed 80% of Trajan’s reform (×80/89, derived).'
+			'The silver in the antoninianus from Philip to Gallienus (244–267), averaged from assays of 1962 in a self-published paper. Halved here, as if the coin still passed for 2 denarii; its author thinks it had fallen well below that. Small groups of coins, so rated D.'
+	},
+	'vymazalova-2016': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What a workman at Deir el-Medina was paid in the New Kingdom: 4 sacks of emmer and 1½ of barley a month. At the notional 2 deben of copper a sack, 11 deben, or 2.7 days’ work a deben. The men were skilled, the grain kept a household and the price is notional, so it gives only an order of magnitude (E).'
 	},
 	'us-gold-reserve-1934': {
 		group: 'fx',

@@ -1,4 +1,4 @@
-import { dayPointAt, hubAt, monthPointAt, pointAt } from './history.js';
+import { dayPointAt, hubAt, monthPointAt, ownAnchorAt, pointAt } from './history.js';
 import { periodText } from './period.js';
 import { worstTier } from './reliability.js';
 import type {
@@ -79,7 +79,9 @@ function rateAt(
 	monthly: Monthly | undefined,
 	id: CurrencyId,
 	when: Period,
-	market = false
+	market = false,
+	/** The currency on the other side: a point kept for it alone comes first (SeriesAnchor.ownHub). */
+	other?: CurrencyId
 ) {
 	const mk = market ? pointAt(history.market?.[id], when.year) : undefined;
 	if (mk) {
@@ -105,7 +107,8 @@ function rateAt(
 	// The dollar is the unit rates are quoted in, so its yearly value is any month's too.
 	const d = id === 'USD' ? undefined : dayPointAt(monthly?.days?.[id], when);
 	const m = d ?? (id === 'USD' ? undefined : monthPointAt(monthly?.fx[id], when));
-	const p = m ?? pointAt(history.fx[id], when.year);
+	const own = m || !other ? undefined : ownAnchorAt(history.fx[id], when.year, other);
+	const p = m ?? own ?? pointAt(history.fx[id], when.year);
 	if (!p) return undefined;
 	const data = m ? monthly! : history;
 	const note = p.note !== undefined ? data.notes?.[p.note] : undefined;
@@ -125,7 +128,8 @@ function rateAt(
 		basis,
 		onDay: !!d,
 		yearly: !!when.month && !m && id !== 'USD',
-		wholeMonth: !!when.day && !!m && !d
+		wholeMonth: !!when.day && !!m && !d,
+		...(own ? { hub: own.hub } : {})
 	};
 }
 
@@ -149,13 +153,14 @@ function chainOf(
 	monthly: Monthly | undefined,
 	id: CurrencyId,
 	when: Period,
-	market = false
+	market = false,
+	other?: CurrencyId
 ): Link[] {
 	const out: Link[] = [
 		{ node: id, value: 1, basis: [], yearly: false, onDay: false, wholeMonth: false }
 	];
 	for (let node = id; node !== 'USD' && out.length < 6;) {
-		const r = rateAt(history, monthly, node, when, market);
+		const r = rateAt(history, monthly, node, when, market, other);
 		if (!r) break;
 		const prev = out.at(-1)!;
 		// A hub is what a series' anchors are quoted in; its yearly values are always per dollar.
@@ -192,8 +197,8 @@ export function pastCrossRate(
 	}
 	// A coin's worth in silver or gold is its metal, whatever the market paid for it.
 	const mk = market && ![from, to].some((x) => x === 'XAU' || x === 'XAG');
-	const as = chainOf(history, monthly, from, when, mk);
-	const bs = chainOf(history, monthly, to, when, mk);
+	const as = chainOf(history, monthly, from, when, mk, to);
+	const bs = chainOf(history, monthly, to, when, mk, from);
 	const a = as.find((x) => bs.some((y) => y.node === x.node));
 	if (!a) return { ok: false, missing: as.length === 1 ? from : to };
 	const b = bs.find((y) => y.node === a.node)!;

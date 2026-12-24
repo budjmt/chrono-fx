@@ -2849,9 +2849,9 @@ describe('golden: by weight of metal (M5)', () => {
 
 	it('values a denarius by its silver, through no dollar of its own time', () => {
 		const silver2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
-		// 3.7 g of silver in 50 CE: 3.7 / 31.1 of an ounce at the 2020 price.
+		// 3.75 g of silver in 50 CE: 3.75 / 31.1 of an ounce at the 2020 price.
 		const d = run(1, 'X-XRD', 50, 'USD', 2020, 'metal');
-		near(amount(d), (silver2020 * 3.7) / 31.1034768, 0.01 * silver2020);
+		near(amount(d), (silver2020 * 3.75) / 31.1034768, 1e-4);
 		expect(d.ok && d.tier).toBe('C');
 		const step = d.ok ? d.steps[0] : undefined;
 		expect(step).toMatchObject({ operation: 'fx', from: 'X-XRD', to: 'XAG' });
@@ -2862,21 +2862,44 @@ describe('golden: by weight of metal (M5)', () => {
 	it('follows the assayed fineness reign by reign, Nero to Trajan', () => {
 		const grams = (year: number) => amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768;
 		// 80% under Vespasian, pure under Domitian 82–84, 90% from 85, 80% again in 100.
-		near(grams(75), Math.sqrt(3.24 * 0.8 * 3.4 * 0.8), 0.01);
+		near(grams(75), 3.4 * 0.8, 1e-4);
 		expect(grams(83)).toBeGreaterThan(grams(75));
-		near(grams(90), Math.sqrt(3.24 * 0.9 * 3.4 * 0.9), 0.01);
+		near(grams(90), 3.45 * 0.9, 1e-4);
+		// Augustus to Nero by issue (2015, p. 701); 5–13, which it doesn't list, stays at 3.7 g.
+		for (const [y, g] of [
+			[1, 3.8],
+			[9, 3.7],
+			[30, 3.75],
+			[55, 3.65],
+			[66, 2.76],
+			[68, 3.105],
+			[83, 3.55],
+			[97, 2.97]
+		] as const)
+			near(grams(y), g, 1e-4);
 		expect(grams(100)).toBeLessThan(grams(90));
 		const d = run(1, 'X-XRD', 75, 'USD', 2020, 'metal');
 		expect(d.ok && d.tier).toBe('B');
 	});
 
-	it('rates the debasement between two cited standards an order of magnitude (E)', () => {
+	it('follows the antoninianus from Philip to Gallienus, halved, at D (R-049)', () => {
 		const d = run(1, 'X-XRD', 250, 'USD', 2020, 'metal');
-		expect(d.ok && d.tier).toBe('E');
-		// Between 1.1 g (238) and under 0.05 g (268), Estiot and Mairat.
-		const g = amount(run(1, 'X-XRD', 250, 'XAG', 250, 'cti')) * 31.1034768;
-		expect(g).toBeGreaterThan(0.05);
-		expect(g).toBeLessThan(1.1);
+		expect(d.ok && d.tier).toBe('D');
+		// Pannekeet, Table 7, silver a coin; Philip is the mean of four groups in his Table 3.
+		for (const [year, silver] of [
+			[246, (1.79 + 1.57 + 1.74 + 1.6) / 4],
+			[250, 1.43],
+			[252, 1.17],
+			[254, 1.28],
+			[256, 0.95],
+			[258, 0.6],
+			[262, 0.46],
+			[264, 0.32],
+			[266, 0.17]
+		] as const)
+			near(amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768, silver / 2, 1e-4);
+		// Joined to 238 (E).
+		expect(((r) => r.ok && r.tier)(run(1, 'X-XRD', 241, 'XAG', 241, 'cti'))).toBe('E');
 	});
 
 	it('follows the collapse and Aurelian’s reform through the coins worth 2 denarii', () => {
@@ -2945,11 +2968,11 @@ describe('golden: in wheat (M5)', () => {
 	});
 
 	it('says what a denarius bought in wheat, and what that wheat costs today', () => {
-		// 40 CE, within the 25–49 point: 3.7 g of silver buys 3.7 / 16.95 of a hectolitre.
+		// 40 CE, within the 25–49 point: 3.75 g of silver buys 3.75 / 16.95 of a hectolitre.
 		const d = run(1, 'X-XRD', 40, 'USD', 2020, 'wheat');
 		expect(d.ok).toBe(true);
 		const hl2020 = amount(run(1, 'X-XWT', 2020, 'USD', 2020, 'cti'));
-		near(amount(d), (3.7 / 16.95) * hl2020, 0.02 * hl2020);
+		near(amount(d), (3.75 / 16.95) * hl2020, 0.01);
 		expect(d.ok && d.steps.find((s) => s.operation === 'hold')).toMatchObject({
 			good: 'X-XWT',
 			tier: 'C'
@@ -3003,9 +3026,9 @@ describe('golden: in days of work (M5)', () => {
 	});
 
 	it('says how many days of work a denarius paid for, at today’s wage', () => {
-		// 92 CE: a coin of 3.24 to 3.4 g at 90% silver (Butcher and Ponting); one wage of
+		// 92 CE: a coin of 3.45 g at 90% silver (Butcher and Ponting); one wage of
 		// 75–99 CE, 3.42 obols a day at 0.12 g an obol (Harper, Table 2), so D.
-		const silver = Math.sqrt(3.24 * 0.9 * 3.4 * 0.9);
+		const silver = 3.45 * 0.9;
 		const wage = 3.42 * (3.36 / 28);
 		const d = run(1, 'X-XRD', 92, 'USD', 2020, 'labour');
 		near(amount(d), (silver / wage) * DAY_2020, 0.01);
@@ -3103,6 +3126,10 @@ describe('golden: the solidus (M5)', () => {
 		const st = run(1, 'X-XBT', 1400, 'XAG', 1400, 'cti');
 		near(amount(st) * OZ, 7.2 * 0.928, 1e-4);
 		expect(st.ok && st.tier).toBe('C');
+		// Constantine XI's: 6.50 g on average at 93% (p. 238).
+		const last = run(1, 'X-XBT', 1451, 'XAG', 1451, 'cti');
+		near(amount(last) * OZ, 6.5 * 0.93, 1e-4);
+		expect(last).toMatchObject({ tier: 'C' });
 		// The wage in hyperpyra, 1092–1300: 25 days to the coin, D.
 		const w = run(1, 'X-XBH', 1200, 'X-XWG', 1200, 'cti');
 		near(amount(w), 25, 1e-6);
@@ -3352,15 +3379,15 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 		expect(run(1, 'X-XBS', -1000, 'XAG', -1000, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
-	it('buys 17.28 litres of wheat a drachma at the end of the 5th century', () => {
-		// 3 drachmas a medimnos of 51.84 litres.
+	it('buys 9.4 litres of wheat a drachma about 400 BCE (R-052)', () => {
+		// 5½ drachmas a medimnos of 51.84 litres, the middle of Rathbone and von Reden's 5 to 6.
 		const r = run(1, 'X-XAR', -404, 'X-XWT', -404, 'cti');
-		near(amount(r), 51.84 / 3 / 100, 1e-4);
+		near(amount(r), 51.84 / 5.5 / 100, 1e-4);
 		expect(r).toMatchObject({ tier: 'D' });
-		// In silver, about 25 g a hectolitre: the order of Roman Egypt's 17.5 g.
-		const grams = (4.31 * 3) / 0.5184;
-		expect(grams).toBeGreaterThan(17.5);
-		expect(grams).toBeLessThan(2 * 17.5);
+		// In silver, about 46 g a hectolitre, within their 41 to 49 g for Athens (Table 8.2).
+		const grams = 31.1034768 / amount(run(1, 'XAG', -404, 'X-XWT', -404, 'cti'));
+		expect(grams).toBeGreaterThan(41);
+		expect(grams).toBeLessThan(49);
 	});
 
 	it('pays a labourer a third of a drachma a day, and Hammurabi’s 30 days a shekel', () => {
@@ -3632,7 +3659,26 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(-1068).ok).toBe(false);
 		// About a tenth of a shekel, so about 3 days of work at Babylon's 30 days a shekel.
 		near(amount(run(1, 'X-EGB', -1300, 'X-XBS', -1300, 'cti')), 0.91 / 8.4, 1e-5);
-		expect(run(1, 'X-EGB', -1300, 'X-XWG', -1300, 'cti').ok).toBe(true);
+	});
+
+	it('pays a tomb-builder 11 deben a month, and the shekel by Mesopotamia still (R-087)', () => {
+		// 4 sacks of emmer and 1½ of barley (Vymazalová, p. 7) at 2 deben each, over 30 days.
+		for (const y of [-1500, -1300, -1080]) {
+			const d = run(1, 'X-EGB', y, 'X-XWG', y, 'cti');
+			near(amount(d), 30 / 11, 1e-5);
+			expect(d).toMatchObject({ ok: true, tier: 'E' });
+			near(amount(run(11, 'X-XWG', y, 'X-EGB', y, 'cti')), 121 / 30, 1e-5);
+			// Other money keeps the shekel a month, or the point it already had.
+			near(amount(run(1, 'X-XBS', y, 'X-XWG', y, 'cti')), 30, 1e-9);
+		}
+		expect(run(1, 'X-EGB', -1300, 'USD', 2020, 'labour').ok).toBe(true);
+		// Before the New Kingdom the deben still reaches wages through silver.
+		near(
+			amount(run(1, 'X-EGB', -1700, 'X-XWG', -1700, 'cti')),
+			amount(run(1, 'X-EGB', -1700, 'XAG', -1700, 'cti')) *
+				amount(run(1, 'XAG', -1700, 'X-XWG', -1700, 'cti')),
+			1e-9
+		);
 	});
 
 	it('weighs the Carthaginian shekel by its electrum’s gold (R-024)', () => {
@@ -5642,25 +5688,39 @@ describe('golden: Trajan’s denarius (R-047, 2026-12-09)', () => {
 	it('falls from 90% to 80% silver in 100 CE, as assayed', () => {
 		const ninetyNine = run(100, 'X-XRD', 99, 'XAG', 99, 'cti');
 		const hundred = run(100, 'X-XRD', 100, 'XAG', 100, 'cti');
-		expect(Math.abs(amount(ninetyNine) - 9.60384)).toBeLessThan(1e-4);
-		expect(Math.abs(amount(hundred) - 8.53679)).toBeLessThan(1e-4);
+		expect(Math.abs(amount(ninetyNine) - 9.83813)).toBeLessThan(1e-4);
+		expect(Math.abs(amount(hundred) - 8.745)).toBeLessThan(1e-4);
 		expect(hundred).toMatchObject({ ok: true, tier: 'B' });
 	});
 
-	it('follows Hadrian to Caracalla from the Oregon table, scaled to the assays (2026-12-11)', () => {
+	it('follows Hadrian to Caracalla by the assays of 2012 (2026-12-24)', () => {
 		const grams = (year: number) => amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768;
 		const tier = (year: number) => {
 			const r = run(1, 'X-XRD', year, 'XAG', year, 'cti');
 			return r.ok ? r.tier : undefined;
 		};
-		// The table's fineness × 80/89, at its weight: 89% → 80% for 107–148.
-		near(grams(130), 3.21 * 0.8, 1e-3);
-		near(grams(190), 2.98 * 0.74 * (0.8 / 0.89), 1e-3);
-		near(grams(200), 3.22 * 0.565 * (0.8 / 0.89), 1e-3);
-		near(grams(213), 3.23 * 0.515 * (0.8 / 0.89), 1e-3);
-		expect([tier(130), tier(190), tier(200), tier(213)]).toEqual(['D', 'D', 'D', 'D']);
-		// Under 60% by 200, as Wikipedia says; above the antoninianus's 1.28 g a denarius in 215.
-		expect(grams(200) / 3.22).toBeLessThan(0.6);
+		// Weight × fineness (Butcher and Ponting 2012, tables 1 to 5 and p. 77).
+		for (const [year, weight, fineness, t] of [
+			[110, 3.4, 0.8, 'B'],
+			[120, 3.4, 0.737, 'C'],
+			[130, 3.4, 0.789, 'C'],
+			[150, 3.4, 0.777, 'C'],
+			[155, 3.4, 0.74, 'C'],
+			[158, 3.4, 0.71, 'C'],
+			[162, 3.4, 0.697, 'C'],
+			[165, 3.4, 0.772, 'C'],
+			[170, 3.4, 0.726, 'C'],
+			[183, 3.2, 0.691, 'D'],
+			[190, 3.07, 0.672, 'C'],
+			[193, 3.14, 0.69, 'D'],
+			[194, 3.22, 0.46, 'D'],
+			[200, 3.22, 0.46, 'D'],
+			[213, 3.23, 0.46, 'D']
+		] as const) {
+			near(grams(year), weight * fineness, 1e-4);
+			expect(tier(year), String(year)).toBe(t);
+		}
+		// Above the antoninianus's 1.28 g a denarius in 215.
 		expect(grams(213)).toBeGreaterThan(grams(215));
 	});
 });

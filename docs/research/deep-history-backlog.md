@@ -246,7 +246,7 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.6 Diocletian and the 3rd-century collapse, 215–309
 
-- [ ] **Antoninianus** (215) and its debasement to a few percent silver by 270; Aurelian's reform (274);
+- [x] **Antoninianus** (215) and its debasement to a few percent silver by 270; Aurelian's reform (274);
       Diocletian's reform (294) and the **denarius communis** as unit of account. Started 2026-12-06: the
       denarius's silver at 215 from Caracalla's antoninianus (2 denarii, 5.11 g of about 50%: 1.28 g a
       denarius, C, Marussi et al. 2022 p. 2), replacing Wikipedia's "3 g of 5% by 300" (a coin's metal, not
@@ -254,7 +254,8 @@ denarius_, so the names carry through even where no legal ratio does.
       checked against the cached page; the citation checker now reads web pages as text): 238, about 2.2 g
       in an antoninianus of 2 denarii (1.1 g, C); 268, under 0.1 g (0.05 g, an upper bound, D); 274,
       Aurelian's 4.03 g at 5% for 2 denarii (0.10 g, C); 294, the same coin at 4 denarii (0.05 g, C). Years
-      between are estimated (E). Not used: Estiot's chart readings for 244–266 (no text to quote). **After
+      between are estimated (E). Not used: Estiot's chart readings for 244–266 (no text to quote); 244–267 is
+      Pannekeet's averages of Le Gentilhomme's assays instead, at 2 denarii a coin (D, 2026-12-24, R-049). **After
       301** (done 2026-12-06): the denarius runs to 388 as a unit of account, from the price of gold in
       Egypt's papyri (Harper's sheet "Silver prices 4C", from Bagnall; 18 years, 305–388; D). A talent is
       1,500 denarii, each step cited: a talent of 6,000 drachmae (Wikipedia, "Talent"), a tetradrachm of four
@@ -270,8 +271,9 @@ denarius_, so the names carry through even where no legal ratio does.
       Its wheat (100 denarii a kastrensis modius of 17.51 l, pp. 5, 10: about 31 g of silver a hectolitre) is
       a golden test of Harper's 300–324 papyri (24.7 g), not a point of its own: it is a maximum, and
       Harper's group already covers 301.
-- [ ] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
-      (Rathbone). Same treatment as the modern ones: rated D, with stable years before.
+- [x] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
+      (Rathbone). Closed 2026-12-24 (R-049) as a note, not an episode, since Egypt has no price index here:
+      stable to about 311, then rising to the 360s or 370s.
 
 ### 2.7 Denarius, 211 BCE–215 CE
 
@@ -284,7 +286,9 @@ denarius_, so the names carry through even where no legal ratio does.
       R-047); weights by issue for 64–100 and the later reigns are still open. **107–214 (2026-12-11, R-047):** an
       unsigned University of Oregon table of weight and fineness by reign (archived 2015-07-10; apparently Walker's
       figures, through Harl), scaled by 80/89 so that 107–148 matches Trajan's assayed 80% (**derived**), D. It
-      replaces the single 200 CE point; Butcher and Ponting's second-century assays (_NC_ 2012) would replace it.
+      replaces the single 200 CE point; Butcher and Ponting's second-century assays (_NC_ 2012) would replace it. **Replaced 2026-12-24
+      (R-047)** by those assays, which are free, with weights by issue for 2 BCE–99 CE from their book's appendix; the
+      table is in m0-data-sources.md.
 - [ ] **Currency:** the denarius (c. 211 BCE, 10 asses, retariffed to 16 c. 141 BCE), the sestertius (¼ denarius,
       the usual unit of account), the as; the aureus (25 denarii under Augustus). Sub-units for F10.
 - [ ] **Sources held as PDFs, quotes page-checked (2026-12-06, `BOOKS` in `scripts/data/cite.ts`):** Butcher and
@@ -309,13 +313,14 @@ denarius_, so the names carry through even where no legal ratio does.
       Government in the Roman Empire_ (CUP 1994; e-book on Cambridge Core; archive.org lends it) and _The Economy of
       the Roman Empire_ (CUP 1974/1982; print only). Butcher and Ponting, _The Metallurgy of Roman Silver Coinage_
       (CUP 2014; e-book on Cambridge Core). Rathbone, "Prices and price formation in Roman Egypt" (1997; print only).
-- [ ] **Silver content by emperor:** Walker, _The Metrology of the Roman Silver Coinage_ (BAR, 1976–78); Butcher and
+- [x] **Silver content by emperor** (done 2026-12-24, R-047, to 267): Walker, _The Metrology of the Roman Silver Coinage_ (BAR, 1976–78); Butcher and
       Ponting, _The Metallurgy of Roman Silver Coinage_ (2014). Nero's reform (64) is the first big step.
 - [ ] **Prices:** wheat in Roman Egypt (Rathbone, "Prices and price formation in Roman Egypt", 2009); Duncan-Jones,
       _The Economy of the Roman Empire_ and _Money and Government in the Roman Empire_; Temin, _The Roman Market
       Economy_ (2013); Harl, _Coinage in the Roman Economy, 300 BCE to 700 CE_ (1996). Points, D or range.
-- [ ] **Wages:** legionary pay (225 denarii a year under Augustus, raised by Domitian and Severus), and Scheidel's
-      wheat wages ("Real wages in early economies", _JESHO_ 2010).
+- [x] **Wages:** legionary pay (225 denarii a year under Augustus, raised by Domitian and Severus), and Scheidel's
+      wheat wages ("Real wages in early economies", _JESHO_ 2010). Closed 2026-12-24 (R-048): pay is in the note of
+      Rome's wage, not a point; Scheidel's wages are worked out from prices and wages the app already has.
 
 ### 2.8 Stretch: Roman bronze before the denarius
 
@@ -449,7 +454,7 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
    (2026-12-06): the denarius by weight of silver, and the method that carries it (§1).
 6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.
 7. 4: the drachma and shekel. Started 2026-12-07: `X-XAR` (c. 510–100 BCE, 4.31 g of silver on the Attic
-   standard, C; wheat c. 404 BCE at 3 drachmas a medimnos of 51.84 L and a labourer's third of a drachma a day before
+   standard, C; wheat c. 404 BCE at 5½ drachmas a medimnos of 51.84 L (3 before R-052) and a labourer's third of a drachma a day before
    431 BCE, both D) and `X-XBS` (c. 2100–61 BCE, a weight of 8.4 g, C; Hammurabi's ten shekels a year, D), all from
    Wikipedia. Barley done the same day: `X-XBL` and an "in barley" method, with van der Spek's CC0 Babylonian
    prices, 582–61 BCE (each year's median; B from 385 BCE, C before; years without a price E) and the World Bank's

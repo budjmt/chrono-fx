@@ -85,12 +85,12 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       | Claude Code |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | done       | Claude Code | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | done       | Claude Code |                                              |
-| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
-| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
-| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
-| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open       |             |                                              |
+| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | done       | Claude Code |                                              |
+| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | done       | Claude Code |                                              |
+| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | done       | Claude Code |                                              |
+| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | done       | Claude Code |                                              |
 | [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       | Claude Code |                                              |
-| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
+| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | done       | Claude Code |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | done       | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | done       |             |                                              |
 | [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | done       |             |                                              |
@@ -125,7 +125,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
-| [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
+| [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | done       | Claude Code |                                              |
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       | Claude Code |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | done       | Claude Code |                                              |
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       | Claude Code | R-088                                        |
@@ -3046,6 +3046,12 @@ and the reigns after 117.
   the second century" (_NC_ 172, 2012, pp. 63–83; JSTOR 42678930, not free), whose assays would replace the
   scaled table; and weights by issue for 64–100.
 
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`). Butcher and Ponting (2012) is free from the Royal Numismatic
+  Society, and its assays replace the scaled Oregon table: 2.72 g of silver for 100–117 (B), 2.64 g for 138–154 (C), 2.41 g
+  for 156–160 (C) and 1.48 g from 194 (D). Weights by issue for 2 BCE–99 CE come from their book's Appendix 1 (2015,
+  p. 701). Table by reign: [m0-data-sources](m0-data-sources.md), last section. Weights from 193 are still the unsigned
+  table's (D). Later years are R-049's.
+
 <a id="r-048"></a>
 
 ### R-048 · Roman prices and wages as points
@@ -3059,6 +3065,12 @@ Codex checked the [Deep Research report](investigations/R-048-roman-price-wage-a
   record what it would take to get the non-free books listed in deep-history-backlog §2.7 (for the user to decide).
 - **Acceptance:** S1–S5.
 
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`), as notes with no new point. Roman Egypt's wheat notes to 199 CE now
+  say what wheat cost elsewhere (Rathbone and von Reden, Table 8.2), and Rome's wage note gives a legionary's 225 and 300
+  denarii a year. The later rises are disputed and stay out. Scheidel's wheat wages are worked out from data the app has.
+  Of the books in §2.7, Rathbone and von Reden is held; Duncan-Jones 1994 only in part; the rest and how to get them
+  are in the Deep Research report, section 6.
+
 <a id="r-049"></a>
 
 ### R-049 · The third century: antoninianus and Egypt's inflation
@@ -3071,6 +3083,12 @@ Codex checked the [Deep Research return](investigations/R-049-antoninianus-egypt
   Egypt's 3rd–4th-century price rise as a high-inflation episode (Rathbone): where it starts and ends, and stable
   years either side.
 - **Acceptance:** S1–S5.
+
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`). Nine points at D for 244–267, 0.838 to 0.085 g of silver a denarius,
+  from Pannekeet's self-published averages of Le Gentilhomme (1962), at the app's tariff of 2 denarii, which the author
+  doubts (said in each note). Egypt's inflation ran from about 312 to the 360s or 370s, stable at the Edict's price for
+  304–311 and in gold after: a note, since an episode needs a price index. Le Gentilhomme's article (Persée, by hand)
+  would check the averages; it isn't needed to close.
 
 <a id="r-050"></a>
 
@@ -3116,6 +3134,10 @@ and Byzantine gold wages.
   - Still open: stavraton weights for 1449–53; Grierson and Blackburn, _Medieval European Coinage_ 1, for a legal
     weight of the Merovingian coins.
 
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`). The stavraton of 1449–53: 6.50 g on average (DOC 5, p. 238) at 93%,
+  6.05 g of silver, C. The Merovingian legal weight, 21 siliquae or 3.99 g, is in Prou (1892, p. XXIV), so Grierson and
+  Blackburn isn't needed.
+
 <a id="r-051"></a>
 
 ### R-051 · Rice for East Asia; barley norms for Mesopotamia
@@ -3152,6 +3174,11 @@ Codex checked the [Deep Research return](investigations/R-052-athenian-prices-an
   Classical Athens_ is under copyright and in print. Find open or quotable sources for Athenian prices and wages,
   5th–4th century BCE.
 - **Acceptance:** S1–S5.
+
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`). Wheat about 400 BCE is 5½ drachmas a medimnos (5–6, D), from
+  Rathbone and von Reden, not Wikipedia's 3, which their table marks "Comic figure?". Wages have points for 451–296 BCE;
+  the carpenters' drachma of 409/8 BCE (IG I³ 475) agrees with the one for 430–370 BCE. The sale of 415 BCE stays out as a
+  point of its own, the basket's size being assumed.
 
 <a id="r-053"></a>
 
@@ -4736,6 +4763,11 @@ P3 · Suited to: Codex or Deep Research · Origin: the deben's integration, 2026
 - **Question:** an open, citable statement of a New Kingdom worker's monthly pay in khar or deben (the tomb-builders,
   flagged as skilled, or better, unskilled support staff), with its date; and whether 2 deben a khar holds for it.
 - **Acceptance:** S1, S4; each figure quoted with its page.
+
+- **Done 2026-12-24 by Claude Code** (commit `R-047, …`). Vymazalová (_UCLA Encyclopedia of Egyptology_ 2016, p. 7, free): 4
+  sacks of emmer and 1½ of barley a month, at 2 deben a sack 11 deben, 2.73 days a deben (derived), E, 1550–1070 BCE. The
+  men were skilled; no open scholarly source was found for support staff beyond a student essay, which isn't used. The 2 deben is a notional
+  standard over the whole period. The point serves the deben alone (`ownHub`).
 
 <a id="r-088"></a>
 

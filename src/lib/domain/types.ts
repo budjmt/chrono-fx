@@ -464,6 +464,11 @@ export interface SeriesAnchor {
 	 * Babylonian prices joins up among itself but not to the Athenian ones either side.
 	 */
 	region?: string;
+	/**
+	 * A point read only when converting to or from its own hub, where it comes first: Egypt's wage in
+	 * its deben, in years whose wages for all other money are Mesopotamia's (R-087). Never joined.
+	 */
+	ownHub?: true;
 }
 
 /** Annual values starting at `start`; `null` marks a gap. */
