@@ -139,18 +139,18 @@ describe('golden: the same quantity of one product (R-149, R-150)', () => {
 });
 
 describe('golden: Osaka’s rice in silver monme (R-143)', () => {
-	it('two Kyoto koku of 1818 cost 150.4 monme, and 134 in 1819', () => {
-		const r = run(150.4, 'X-JPM', 1818, 'X-JPM', 1819, 'rice');
-		expect(amount(r)).toBeCloseTo(134, 9);
-		expect(amount(run(134, 'X-JPM', 1819, 'X-JPM', 1818, 'rice'))).toBeCloseTo(150.4, 9);
+	it('two koku of 1818 cost 104.8 monme, and 97.4 in 1819', () => {
+		const r = run(104.8, 'X-JPM', 1818, 'X-JPM', 1819, 'rice');
+		expect(amount(r)).toBeCloseTo(97.4, 9);
+		expect(amount(run(97.4, 'X-JPM', 1819, 'X-JPM', 1818, 'rice'))).toBeCloseTo(104.8, 9);
 		expect(r.ok && r.tier).toBe('C');
-		expect(r.ok && r.steps).toMatchObject([{ place: 'Osaka', unit: 'Kyoto koku' }]);
+		expect(r.ok && r.steps).toMatchObject([{ place: 'Osaka', unit: 'koku' }]);
 	});
 
 	it('stops before 1868, never stands in for today, and joins no other money', () => {
-		expect(run(1, 'X-JPM', 1867, 'X-JPM', 1818, 'rice').ok).toBe(true);
+		expect(run(1, 'X-JPM', 1867, 'X-JPM', 1701, 'rice').ok).toBe(true);
 		expect(run(1, 'X-JPM', 1868, 'X-JPM', 1818, 'rice').ok).toBe(false);
-		expect(run(1, 'X-JPM', 1817, 'X-JPM', 1818, 'rice').ok).toBe(false);
+		expect(run(1, 'X-JPM', 1700, 'X-JPM', 1818, 'rice').ok).toBe(false);
 		expect(run(1, 'X-JPM', 1818, 'USD', 1980, 'rice').ok).toBe(false);
 		expect(run(1, 'X-JPM', 1818, 'X-JPM', 1819, 'bread').ok).toBe(false);
 		const now = convert(
@@ -218,6 +218,44 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-MBV', 1864, 'GBP', 1864, 'cti')).toMatchObject({ tier: 'C' });
 		for (const y of [1888, 1889, 1894, 1895]) near(of('X-MBV', y, 'GBP'), 0.5 / 4.8667, 1e-4);
 		near(of('X-MBV', 1908, 'GBP'), 1 / 3 / 4.8667, 1e-4);
+	});
+
+	it('tobacco in Virginia and Maryland, by the pound (R-142)', () => {
+		const tier = (id: string, y: number, to: string) => {
+			const r = run(1, id, y, to, y, 'cti');
+			return r.ok && r.tier;
+		};
+		// Maryland: Menard's inventories to 1710, then the probate prices; nothing after 1775.
+		near(of('X-MDT', 1687, 'GBP'), 0.85 / 240, 1e-4);
+		near(of('X-MDT', 1732, 'GBP'), 0.74 / 240, 1e-4);
+		near(of('X-MDT', 1770, 'GBP'), 2.06 / 240, 1e-4);
+		expect([1670, 1687, 1770].map((y) => tier('X-MDT', y, 'GBP'))).toEqual(['D', 'C', 'C']);
+		expect(run(1, 'X-MDT', 1776, 'GBP', 1776, 'cti').ok).toBe(false);
+		// Virginia: the Chesapeake's prices, Maryland's, then its own in its own money.
+		near(of('X-VAT', 1619, 'GBP'), 27 / 240, 1e-4);
+		near(of('X-VAT', 1642, 'GBP'), 4.2 / 240, 1e-4);
+		near(of('X-VAT', 1662, 'GBP'), 1.6 / 240, 1e-4);
+		for (const y of [1746, 1754, 1755, 1758, 1759]) near(of('X-VAT', y, 'X-VAC'), 2 / 240, 1e-4);
+		near(of('X-VAT', 1770, 'X-VAC'), 2.7 / 240, 1e-4);
+		near(of('X-VAT', 1783, 'X-VAC'), (38 * 12) / 100 / 240, 1e-4);
+		expect([1750, 1757, 1758, 1759, 1762, 1770].map((y) => tier('X-VAT', y, 'X-VAC'))).toEqual(
+			['C', 'E', 'D', 'D', 'D', 'D'] // 1757 is joined
+		);
+		// The 2d printed for 1704 and 1729 isn't used, nor are the prices in falling paper money.
+		near(of('X-VAT', 1704, 'GBP'), 0.9 / 240, 1e-4);
+		for (const y of [1618, 1720, 1729, 1778, 1789])
+			expect(run(1, 'X-VAT', y, 'X-VAC', y, 'cti').ok).toBe(false);
+	});
+
+	it('the koku of stipend rice at Edo, in gold ryō (R-143)', () => {
+		near(of('X-JPS', 1652, 'X-JPR'), 0.63, 1e-4);
+		near(of('X-JPS', 1786, 'X-JPR'), 1.43, 1e-4);
+		near(of('X-JPS', 1863, 'X-JPR'), 2.23, 1e-4);
+		near(of('X-JPS', 1866, 'X-JPR'), 80 / 35, 1e-4);
+		expect(run(1, 'X-JPS', 1786, 'X-JPR', 1786, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-JPS', 1864, 'X-JPR', 1864, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-JPS', 1866, 'X-JPR', 1866, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-JPS', 1651, 'X-JPR', 1651, 'cti').ok).toBe(false);
 	});
 
 	it('forty labour notes to the pound, and a quarter less in 1833', () => {

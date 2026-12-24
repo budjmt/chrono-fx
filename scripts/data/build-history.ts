@@ -143,8 +143,7 @@ import {
 	PARIS_LIVRES_TO,
 	parisPrices,
 	guilderSilver,
-	poundSilver,
-	osakaRice
+	poundSilver
 } from './sources/allen-unger.js';
 import { ONS_FROM, onsCpi } from './sources/ons.js';
 import {
@@ -157,6 +156,7 @@ import {
 	wheatRatios
 } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
+import { DOJIMA_RICE } from './sources/crop-units.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import {
@@ -3084,7 +3084,7 @@ async function main() {
 	for (const s of monthly.data.sources) srcIdx(s.id);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
-	const quantities = [...QUANTITY_PRICES, await osakaRice()];
+	const quantities = [...QUANTITY_PRICES, DOJIMA_RICE];
 	for (const q of quantities) srcIdx(q.source);
 
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });

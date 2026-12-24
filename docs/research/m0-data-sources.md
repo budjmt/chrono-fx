@@ -2980,7 +2980,7 @@ Not taken yet: the matched eleven months that would reach 2025, the quarters, an
 - **Hungary's tax pengő (`X-HUT`, 1946, R-141):** 200 million to the forint on 1 August 1946 (Magyar Nemzeti Bank 2016,
   p. 22), A. It has no yearly rate and no link to the pengő: it was reset daily, from par to 2 × 10²¹. The
   daily tables of artortenet.hu have no reuse terms and are not used.
-- **Osaka's glutinous rice, 1818–1867 (R-143):** 50 yearly prices in silver monme a Kyoto koku, from the Allen–Unger
+- **Osaka's glutinous rice, 1818–1867 (R-143; replaced 2026-12-24, below):** 50 yearly prices in silver monme a Kyoto koku, from the Allen–Unger
   database (CC0), for "In rice". C: the match with the silver monme is inferred. 1868–1871 are left out (the silver
   standard ended in 1868), and so is the white rice, one of whose years names no unit.
 - **Examples, as notes on the currency's page, not rates (`sources/notes.ts`):** tobacco debts in Virginia (1758) and
@@ -3003,6 +3003,11 @@ notes), which need a decision on scope (spec §2).
   note's discount in 1833.
 - **Manillas and salt bars as units (2026-12-24, R-146):** `X-NGM`, 1900–49, in sterling, and `X-ETS`, at Gondar's market, 1769–1929, in Maria Theresa thalers.
   The Made Beaver of 1783–89, 1796–1801 and 1808 is now reckoned from a price by the pound, a quarter higher (inference). Evidence in the same file.
+- **Crops as money of account (`crop-units.ts`, R-142, R-143, 2026-12-24):** tobacco by the pound in Virginia (`X-VAT`, 1619–1788) and Maryland (`X-MDT`, 1659–1775), and the koku of
+  stipend rice at Edo (`X-JPS`, 1652–1866), in gold ryō. Sources: _Historical Statistics of the United States_ (1975) and the Tenth Census, both US government works; Menard (1973),
+  copyright, and Iwahashi (1981) in a file of the Global Price and Income History Group that states no licence, both cited for facts. Evidence:
+  [tobacco](investigations/R-142-tobacco-notes/EXCHANGE-RATES.md), [rice and barley](investigations/R-143-agricultural-accounts/EXCHANGE-RATES.md).
+- **Osaka's Higo rice, 1701–1867 (R-143, 2026-12-24),** from the same file, replaces the glutinous rice above for "In rice". C. Barley under Ur III gets a range and the gur.
 - **The second Bosnian dinar's date (2026-12-24, R-125):** 15 July 1994, not August. The Constitutional Court (AP 991/14, _Službeni glasnik BiH_ 20/17)
   quotes the decree in _Službeni list RBiH_ 16/94: 10,000 old dinars to one new, applied from 15 July. The notes came out in August.
 - **Coins and notes of ended currencies, and sub-units in shared articles (2026-12-24, R-133, R-134):** 128 ended currencies list their coins

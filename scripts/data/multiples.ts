@@ -8,6 +8,7 @@
  */
 import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from './cite.js';
+import { HARIGAMI, HSUS } from './sources/crop-units.js';
 import { GUINEA } from './sources/bullion.js';
 
 export interface CuratedMultiple {
@@ -188,6 +189,9 @@ const MINA_TALENT = wiki(
 	'The talent was divided into 60 minas, each subdivided into 60 shekels'
 );
 const ATTIC = wiki('Attic talent', 'An Attic talent is equivalent to 60 minae, 6,000 drachmae');
+
+/** Tobacco's hundredweight was 100 pounds, not 112. */
+const TOBACCO_CWT = HSUS(1166, 'except for tobacco where it equals 100');
 
 /** One value, from one source, for the whole of the currency's life. */
 const always = (value: number, tier: Tier, basis: string, cite: Citation) => [
@@ -1438,6 +1442,22 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 		},
 		{ name: 'talent', plural: 'talents', values: always(3600, 'B', '3,600 shekels', MINA_TALENT) }
 	],
+	'X-XBL': [
+		{
+			name: 'gur',
+			plural: 'gur',
+			values: [
+				{
+					from: -2099,
+					to: -2003,
+					value: 3,
+					tier: 'C',
+					basis: 'Ur III’s gur of 300 sila, taken as about a litre each',
+					cite: doc('cripps-2017', '1 gur (300 sila3)')
+				}
+			]
+		}
+	],
 	// A string of 1,000 cash, though a string usually held about 980 (R-043).
 	'X-CNW': [
 		{
@@ -1544,6 +1564,30 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 				'a string of 80 cowries',
 				book('peng-1994', 556, 'Some say that 80 cowry made up one string.')
 			)
+		}
+	],
+	'X-VAT': [
+		{
+			name: 'hundredweight',
+			plural: 'hundredweight',
+			also: ['cwt'],
+			values: always(100, 'B', '100 pounds, for tobacco', TOBACCO_CWT)
+		}
+	],
+	'X-MDT': [
+		{
+			name: 'hundredweight',
+			plural: 'hundredweight',
+			also: ['cwt'],
+			values: always(100, 'B', '100 pounds, for tobacco', TOBACCO_CWT)
+		}
+	],
+	'X-JPS': [
+		{
+			name: 'bale',
+			plural: 'bales',
+			also: ['hyō', '俵'],
+			values: always(0.35, 'C', '35 koku to 100 bales', HARIGAMI)
 		}
 	],
 	// A string of coins: "generally" 1,000, though strings of fewer passed for it.

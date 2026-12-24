@@ -2570,6 +2570,13 @@ const BARLEY_NORM_CITES = [
 		'one shekel silver or 1 gur barley per month (based on the Hammu-rabi and Ešnunna law codes)'
 	)
 ];
+const UR3_BARLEY_CITES = [
+	doc('cripps-2017', [
+		'= 1 gur (300 sila3) of barley',
+		'Its barley:silver ratio was therefore 102 sila3 per shekel',
+		'from 420 sila3 per shekel to 600 sila3 per shekel'
+	])
+];
 /** Grams of silver a hectolitre at 300 litres the shekel of 8.33 g. */
 const NORM_GRAMS = (8.33 * 100) / 300;
 export function barleyNorm(): AncientAnchor[] {
@@ -2581,9 +2588,16 @@ export function barleyNorm(): AncientAnchor[] {
 		source: 'englund-2012',
 		note: `Barley ${when}: the Ur III norm, a shekel of silver (about 8.33 g) for 300 litres, so ${NORM_GRAMS.toFixed(2)} g a hectolitre (derived). ${BARLEY_NORM_CITES.map(citeText).join(' ')}`
 	});
+	const ur3 = at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE');
 	return [
 		at(-2599, -2100, 'E', '2600–2101 BCE, before Ur III, at its norm'),
-		at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE'),
+		// Range: 240 to 360 litres a shekel, 108 of the 157 ratios in Cripps's appendix (derived, R-143).
+		{
+			...ur3,
+			low: (TROY_OUNCE / 8.33) * 2.4,
+			high: (TROY_OUNCE / 8.33) * 3.6,
+			note: `${ur3.note} Texts of the time run from 102 to 600 litres; two in three lie from 240 to 360, the range. ${UR3_BARLEY_CITES.map(citeText).join(' ')}`
+		},
 		at(
 			-2002,
 			-1595,
@@ -3463,7 +3477,7 @@ export interface AncientAnchor {
 export interface AncientSeries {
 	id: string;
 	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
-	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT';
+	hub: 'XAG' | 'XAU' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT' | 'X-JPR';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -14559,6 +14573,7 @@ export const ANCIENT_CITES = [
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
+	...UR3_BARLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2100–2004 BCE (range)', cite })),
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...DEMOSTHENES_WHEAT_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT about 335 BCE (Athens)',

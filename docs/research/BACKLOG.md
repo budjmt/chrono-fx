@@ -180,8 +180,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | done       | Claude Code | R-130, R-138                                 |
 | [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | open       |             | R-139                                        |
 | [R-141](#r-141) | Hungary’s tax pengő alongside the ordinary pengő                                 | P3  | handed-off | Codex       |                                              |
-| [R-142](#r-142) | Virginia and Maryland tobacco money and warehouse notes                          | P3  | handed-off | Codex       |                                              |
-| [R-143](#r-143) | Agricultural accounting units, starting with Japan’s koku                        | P3  | handed-off | Codex       |                                              |
+| [R-142](#r-142) | Virginia and Maryland tobacco money and warehouse notes                          | P3  | done       | Codex       |                                              |
+| [R-143](#r-143) | Agricultural accounting units, starting with Japan’s koku                        | P3  | done       | Codex       |                                              |
 | [R-144](#r-144) | Fur-trade accounts and cloth money                                               | P3  | handed-off | Codex       |                                              |
 | [R-145](#r-145) | International clearing currencies and trade accounts                             | P3  | handed-off | Codex       |                                              |
 | [R-146](#r-146) | Specialised metal money and Ethiopian salt bars                                  | P3  | handed-off | Codex       |                                              |
@@ -5674,7 +5674,8 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-142-tobacco-notes/REPORT.md) · [Handoff](investigations/R-142-tobacco-notes/HANDOFF.md)
 
 **First part implemented 2026-12-23 by Claude Code:** the act of 1758 and the Rock Creek prices, as cited notes on `X-VAC` and `X-MDC`.
-The price tables in EXTENSION.md aren't used yet.
+
+**Done 2026-12-24 by Claude Code** (commit `R-142, R-143: …`): `X-VAT` and `X-MDT`, tobacco by the pound as money of account in Virginia (1619–1788) and Maryland (1659–1775), at the user’s request. Evidence, what was left out and leads: [EXCHANGE-RATES.md](investigations/R-142-tobacco-notes/EXCHANGE-RATES.md). Empty: Virginia 1711–38 and 1776–81.
 
 - **Question:** What did a debt stated in pounds of tobacco mean, and how much local currency discharged it?
 - **Acceptance:** S1–S5. Express local currency per documented net pound. Give X-VAC and X-MDC separate dates and evidence. Reject a gross hogshead without weight, a sterling price without a local link and a statutory rate applied to all trade.
@@ -5688,7 +5689,9 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 **Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-143-agricultural-accounts/REPORT.md) · [Handoff](investigations/R-143-agricultural-accounts/HANDOFF.md)
 
 **First part implemented 2026-12-23 by Claude Code:** Osaka's glutinous rice, 1818–1867, as "In rice" for `X-JPM`, and the two Girsu receipts
-as a note on `X-XBS`. The regional rice and the barley appendix aren't used yet.
+as a note on `X-XBS`.
+
+**Done 2026-12-24 by Claude Code** (commit `R-142, R-143: …`): `X-JPS`, the koku of stipend rice at Edo in gold ryō (1652–1866), at the user’s request; Osaka’s Higo rice, 1701–1867, in place of the glutinous rice; and the gur and a range on `X-XBL` under Ur III. That the Edo column is the posted price is inferred. Evidence and the page that would settle it: [EXCHANGE-RATES.md](investigations/R-143-agricultural-accounts/EXCHANGE-RATES.md).
 
 - **Question:** When does a koku denote a physical rice payment, an assessment of output or a money claim?
 - **Acceptance:** S1–S5. Give monme per local koku and an inverse example or identify the missing evidence. Distinguish gross assessed yield from rent, tax and disposable income. No universal kg per koku. Share physical rice observations with [R-149](#r-149).

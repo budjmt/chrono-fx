@@ -576,7 +576,7 @@ export const CONTEXT: Record<
 		tier: 'C',
 		tierNote: 'D before 1818, when only Kyoto’s goods survive, without rice.',
 		context:
-			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790. Osaka’s glutinous rice, 1818–1867, is also used by itself for “In rice”, for silver monme against silver monme.'
+			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790.'
 	},
 	'us-mint-silver': {
 		group: 'fx',
@@ -987,6 +987,49 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context: 'What the government of Nigeria paid for manillas in 1948–49.'
+	},
+	'hsus-1975-tobacco': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D before 1711.',
+		context:
+			'Tobacco by the pound in sterling: the Chesapeake 1619–58, from a handful of prices (D), and Maryland 1711–75, from probate inventories.'
+	},
+	'menard-1973': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D before 1683, for years with few prices, and for Virginia.',
+		context:
+			'Tobacco by the pound in sterling in Maryland’s estate inventories, 1659–1710. Virginia borrows it.'
+	},
+	'brock-1880': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'C for 1746–54.',
+		context:
+			'Tobacco by the pound in Virginia’s money, 1739–1788: prices from account books, parish and Friends’ records and a diary.'
+	},
+	'va-act-1755': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Tobacco debts in Virginia, payable in money at 2d a pound in 1755.'
+	},
+	'va-act-1758': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Tobacco debts in Virginia, payable in money at 2d a pound in 1758–59, when the market was far dearer.'
+	},
+	'iwahashi-1981': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Japan: the koku of stipend rice at Edo in gold ryō, 1652–1863, and Higo rice at Osaka in silver monme, 1701–1867, for “In rice”.'
+	},
+	'tankyuclub-kuramai': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Japan: the koku of stipend rice at Edo in gold ryō in 1866.'
 	},
 	'hope-2016': {
 		group: 'fx',

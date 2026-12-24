@@ -2120,6 +2120,112 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/Numismatist1950August'
 		}
 	},
+	'hsus-1975-tobacco': {
+		id: 'hsus-1975-tobacco',
+		name: 'Historical Statistics of the United States (1975): tobacco prices in the Chesapeake 1619–58 and Maryland 1711–75',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/histstatus/pages/1995-1999/61075_1995-1999.pdf',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'book',
+			author: 'US Census Bureau',
+			date: '1975',
+			title: 'Historical Statistics of the United States, Colonial Times to 1970, part 2',
+			detail: 'Series Z 578–582, pp. 1166–1167, 1198',
+			url: 'https://fraser.stlouisfed.org/files/docs/publications/histstatus/pages/1995-1999/61075_1995-1999.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
+	'menard-1973': {
+		id: 'menard-1973',
+		name: 'Menard, Farm Prices of Maryland Tobacco, 1659–1710 (1973)',
+		url: 'https://msa.maryland.gov/megafile/msa/speccol/sc5800/sc5881/000001/000000/000269/pdf/msa_sc_5881_1_269.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Menard, R. R.',
+			date: '1973',
+			title: 'Farm Prices of Maryland Tobacco, 1659–1710',
+			container: 'Maryland Historical Magazine',
+			volume: '68(1)',
+			detail: 'pp. 80–85',
+			url: 'https://msa.maryland.gov/megafile/msa/speccol/sc5800/sc5881/000001/000000/000269/pdf/msa_sc_5881_1_269.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
+	'brock-1880': {
+		id: 'brock-1880',
+		name: 'Brock, tobacco in Virginia, in the Tenth Census (1880): prices 1739–1788',
+		url: 'https://www2.census.gov/library/publications/decennial/1880/vol-03-agriculture/1880v3-22.pdf',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'book',
+			author: 'Brock, R. A.',
+			date: '1883',
+			title:
+				'Culture and Curing of Tobacco in Virginia, in Tenth Census of the United States, vol. III',
+			detail: 'pp. 216–224',
+			url: 'https://www2.census.gov/library/publications/decennial/1880/vol-03-agriculture/1880v3-22.pdf',
+			retrieved: '2026-12-24'
+		}
+	},
+	'va-act-1755': {
+		id: 'va-act-1755',
+		name: 'Virginia’s act of 1755 on paying tobacco debts in money (Encyclopedia Virginia)',
+		url: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-tobacco-debts-in-money-for-this-present-year-1755/',
+		license: 'Public domain (a law); transcription by Encyclopedia Virginia',
+		ref: {
+			type: 'webpage',
+			title:
+				'An act to enable the inhabitants of this colony to discharge their tobacco debts in money (1755)',
+			container: 'Encyclopedia Virginia',
+			url: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-tobacco-debts-in-money-for-this-present-year-1755/',
+			retrieved: '2026-12-24'
+		}
+	},
+	'va-act-1758': {
+		id: 'va-act-1758',
+		name: 'Virginia’s act of 1758 on paying tobacco debts in money (Encyclopedia Virginia)',
+		url: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-public-dues-officers-fees-and-other-tobacco-debts-in-money-for-the-ensuing-year-1758/',
+		license: 'Public domain (a law); transcription by Encyclopedia Virginia',
+		ref: {
+			type: 'webpage',
+			title:
+				'An act to enable the inhabitants of this colony to discharge their public dues, officers’ fees and other tobacco debts in money (1758)',
+			container: 'Encyclopedia Virginia',
+			url: 'https://encyclopediavirginia.org/primary-documents/an-act-to-enable-the-inhabitants-of-this-colony-to-discharge-their-public-dues-officers-fees-and-other-tobacco-debts-in-money-for-the-ensuing-year-1758/',
+			retrieved: '2026-12-24'
+		}
+	},
+	'iwahashi-1981': {
+		id: 'iwahashi-1981',
+		name: 'Iwahashi, prices in early modern Japan (GPIH file): rice at Edo 1652–1863 and Osaka 1701–1867',
+		url: 'https://gpih.ucdavis.edu/files/Japan_rice_P_1620-1867.xls',
+		license: 'No licence stated (GPIH, checked 2026-12-20); the figures are cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Iwahashi, M.',
+			date: '1981',
+			title: '近世日本物価史の研究 (A Study of the History of Price in Early Modern Japan)',
+			detail: 'Appendix table 1, pp. 460–465; sheet “koku of rice”, columns B and J',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/files/Japan_rice_P_1620-1867.xls',
+			retrieved: '2026-12-24'
+		}
+	},
+	'tankyuclub-kuramai': {
+		id: 'tankyuclub-kuramai',
+		name: '探究クラブ, on the shogun’s retainers and their rice brokers: the posted price of 1866',
+		url: 'https://web.archive.org/web/20250621143451/http://tankyuclub.com/hudasashi/pg144.html',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: '札旦那としての旗本・御家人',
+			container: '探究クラブ',
+			detail: 'From Kōda Shigetomo, 日本経済史研究, p. 128',
+			url: 'https://web.archive.org/web/20250621143451/http://tankyuclub.com/hudasashi/pg144.html',
+			retrieved: '2026-12-24'
+		}
+	},
 	'hope-2016': {
 		id: 'hope-2016',
 		name: 'Hope, Britain and the Fur Trade (2016): beaver at the Hudson’s Bay Company’s sales, 1783–1808',

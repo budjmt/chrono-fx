@@ -8,7 +8,7 @@
  * silver to anything priced in it) before its yearly rate to the dollar starts (1789). Checked
  * against Wikipedia's figures for the sterling penny of 1158 and the pound of 1601.
  */
-import type { QuantityPrices, Tier, Year } from '../../../src/lib/domain/types.js';
+import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
@@ -1492,43 +1492,4 @@ export async function parisPrices(): Promise<Map<Year, { value: number; groups: 
 			.sort(([a], [b]) => a - b)
 			.map(([y, v]) => [y, { value: Math.exp(v - base), groups: groups.get(y)!.size }])
 	);
-}
-
-/** Osaka's rice: from the table's first year to the last before the silver standard ended (1868). */
-const OSAKA_RICE: [from: Year, to: Year] = [1818, 1867];
-
-/**
- * Glutinous rice in Osaka, 1818–1867, in silver monme a Kyoto koku (the Mitsui house's prices, table
- * 8), for "In rice" (R-143). Its white rice isn't used: one of its years names no unit. C: that the
- * database's "Osaka Monme" is the silver monme of the catalogue is inferred. The koku is a measure of
- * volume, left as it is: no weight of it is given.
- */
-export async function osakaRice(): Promise<QuantityPrices> {
-	const [from, to] = OSAKA_RICE;
-	const byYear = new Map<Year, number>();
-	for (const r of await commodityRows()) {
-		if (r.Commodity !== 'Rice' || r.Variety !== 'Glutinous' || r.Market !== 'Osaka') continue;
-		if (r['Original Measure'] !== 'Kyoto Rice Koku' || r['Original Currency'] !== 'Osaka Monme')
-			continue;
-		const year = Number(r.Item_Years);
-		const monme = Number(r.Item_Value_Original);
-		if (year < from || year > to || !(monme > 0)) continue;
-		if (byYear.has(year)) throw new Error(`Allen–Unger: Osaka's rice of ${year} twice`);
-		byYear.set(year, monme);
-	}
-	if (byYear.size !== to - from + 1)
-		throw new Error(`Allen–Unger: ${byYear.size} years of Osaka's rice`);
-	return {
-		measure: 'rice',
-		currency: 'X-JPM',
-		place: 'Osaka',
-		product: 'glutinous rice',
-		unit: 'Kyoto koku',
-		start: from,
-		values: Array.from({ length: to - from + 1 }, (_, i) => byYear.get(from + i)!),
-		source: 'allen-unger-japan',
-		basis:
-			'The year’s price in the Mitsui house’s records, by the koku, a measure of volume. That it is in the silver monme is inferred. It says nothing of rice stipends or of land assessed in koku.',
-		digits: 1
-	};
 }

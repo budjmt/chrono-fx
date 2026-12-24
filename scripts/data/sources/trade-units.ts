@@ -1,7 +1,7 @@
 /**
  * Units that were money without coins of their own (R-144 to R-147): Iceland's ell of homespun,
  * the fur trade's Made Beaver, Robert Owen's labour notes, Comecon's transferable rouble,
- * Ethiopia's salt bars and Nigeria's manillas. Each point is a rate stated in a law, a contract, an account or a report, and says which.
+ * Ethiopia's salt bars and Nigeria's manillas, and the crops of crop-units.ts. Each point is a rate stated in a law, a contract, an account or a report, and says which.
  * The evidence, with what was left out, is in docs/research/investigations/R-145-clearing-units/
  * EXCHANGE-RATES.md.
  */
@@ -9,8 +9,10 @@ import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
+import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
 export const TRADE_UNITS: Currency[] = [
+	...CROP_UNITS,
 	{
 		id: 'X-ISV',
 		name: 'Icelandic vaðmál (ell)',
@@ -110,7 +112,7 @@ const ia = (item: string, leaf?: string) =>
 	`https://archive.org/details/${item}${leaf ? `/page/${leaf}` : ''}`;
 
 const CITES: { label: string; cite: Citation }[] = [];
-interface Point {
+export interface Point {
 	years: [Year, Year];
 	/** Units of the currency per unit of the hub. */
 	value: number;
@@ -1296,6 +1298,9 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-LBN', hub: 'GBP', reach: 0, anchors: points('X-LBN', LABOUR) },
 	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) },
 	{ id: 'X-ETS', hub: 'X-ATT', reach: 10, anchors: points('X-ETS', SALT) },
-	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) }
+	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) },
+	{ id: 'X-VAT', hub: 'GBP', reach: 10, anchors: points('X-VAT', VIRGINIA_TOBACCO) },
+	{ id: 'X-MDT', hub: 'GBP', reach: 0, anchors: points('X-MDT', MARYLAND_TOBACCO) },
+	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) }
 ];
 export const TRADE_UNIT_CITES = CITES;

@@ -682,6 +682,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-LBN': ['GB'], // R-147
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
+	'X-VAT': ['US'], // R-142
+	'X-MDT': ['US'], // R-142
+	'X-JPS': ['JP'], // R-143
 	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
