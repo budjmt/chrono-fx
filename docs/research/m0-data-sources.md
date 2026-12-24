@@ -2927,8 +2927,27 @@ before 1814. Added on 2026-12-21 too:
 - **Pictures** for Murat's lira (a half lira of 1813), the Luccan lira (1838), the Danzig mark (100 marks, 1922), the
   Indies' Japanese guilder (1 gulden, 1942) and the Transcaucasian ruble (100,000 rubles, 1923–24).
 
-Not found: the rate at which the Danzig gulden replaced the mark (the gulden's article gives only its pound value,
-25 to £1), and pictures for the others.
+Not found: pictures for the others.
+
+Added on 2026-12-24:
+
+- **Danzig mark to gulden:** 750,000,000,000 to 1, the last rate, for deposits and debts, on 30 December 1923
+  (Liganda, “Monetary History: Danzig (Poland)”). Postage had gone over at 1,000,000,000 on 1 November. The note here
+  that no source gave a rate was wrong: this page was already among the project's sources.
+- **Lira of the Republic of Lucca (`X-ITB`, 1781–1800):** Florence's lira passed there at 22 soldi (Kelly 1821, p. 243,
+  read on the page image), so 1.1 to the Florentine lira, tier D. Kelly doesn't date the rate; the start in 1781 is a
+  choice. The link to the franc of 1800 is by silver (derived) and informational.
+
+| Code    | Currency                    | Years     | Value                                                                           | Tier |
+| ------- | --------------------------- | --------- | ------------------------------------------------------------------------------- | ---- |
+| `X-ITF` | Luccan franc                | 1805–1808 | the French franc at par (Wikipedia in Italian, “Franco di Lucca”)               | B    |
+| `X-ARE` | Argentine real              | 1813–1881 | 8 to the Spanish dollar; to 1826 only                                           | D    |
+| `X-SVR` | Salvadoran real             | 1828–1877 | 8 to the Central American peso; to 1858 only                                    | D    |
+| `X-MYN` | British North Borneo dollar | 1882–1953 | the Mexican peso to 1897 (C), then the Straits and Malayan dollars at par       | B    |
+| `X-MNZ` | Mongolian dollar            | 1921–1925 | none: meant to equal the Chinese yuan, but little used; no rate into the tögrög | –    |
+| `X-DEN` | North German thaler         | 1667–1857 | its mint standards: 22.27, 19.49, 18.15 (gold, in silver), 17.54, 16.70 g       | B–D  |
+
+All but the Luccan franc are from the currency's own Wikipedia article.
 
 ## US average prices of bread, rice and electricity (2026-12-23, R-149)
 

@@ -1837,6 +1837,51 @@ export const FX_PEGS: Peg[] = [
 		cite: wiki('Neapolitan lira', 'was equal to the Italian lira and French franc')
 	},
 	{
+		id: 'X-ITF',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1805, 1808],
+		tier: 'B',
+		note: 'Equal to the French franc, beside which it circulated.',
+		cite: doc('itwiki-franco-lucca', 'Aveva lo stesso valore del franco francese')
+	},
+	{
+		id: 'X-MYN',
+		to: 'MXP',
+		ratio: 1,
+		years: [1882, 1897],
+		tier: 'C',
+		note: 'Derived from a fixed rate. At par with the Straits’ dollar, which before the Straits dollar of 1898 was the Mexican silver dollar; so taken at the Mexican peso.',
+		cite: wiki(
+			'British North Borneo dollar',
+			'The dollar had remained at par with the Straits dollar (and its successor the Malayan dollar)'
+		)
+	},
+	{
+		id: 'X-MYN',
+		to: 'X-SSD',
+		ratio: 1,
+		years: [1898, 1938],
+		tier: 'B',
+		note: 'Derived from a fixed rate. At par with the Straits dollar.',
+		cite: wiki(
+			'British North Borneo dollar',
+			'The dollar had remained at par with the Straits dollar (and its successor the Malayan dollar)'
+		)
+	},
+	{
+		id: 'X-MYN',
+		to: 'X-MYD',
+		ratio: 1,
+		years: [1939, 1952],
+		tier: 'B',
+		note: 'Derived from a fixed rate. At par with the Malayan dollar.',
+		cite: wiki(
+			'British North Borneo dollar',
+			'The dollar had remained at par with the Straits dollar (and its successor the Malayan dollar)'
+		)
+	},
+	{
 		id: 'X-SOL',
 		to: 'ITL',
 		ratio: 1,

@@ -1468,6 +1468,24 @@ export const CONTEXT: Record<
 		context:
 			'Costa Rica’s real of 1842–1850 at eight to the Central American peso’s silver. Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-argentine-real': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Argentina’s real at eight to the Spanish dollar’s silver, 1813–1826. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-salvadoran-real': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'El Salvador’s real at eight to the Central American peso’s silver, 1828–1858. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-north-german-thaler': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The North German thaler of 1667–1857 by its mint standards: Zinna, Leipzig, the Convention and Prussia’s. Converted by weight of silver, and through silver into wheat and wages.'
+	},
 	'itwiki-lira-lucchese': {
 		group: 'fx',
 		tier: 'B',

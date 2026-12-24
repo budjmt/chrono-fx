@@ -2511,7 +2511,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   of 1872; the colonial livre before them is not in the catalogue), the Saidi rial (`X-OMS`, 1970–1972, to the Omani
   rial at par; the rate from the Gulf rupee is still to find), the tögrög from 1925 (not CLDR's 1915) with a display-
   only link from the Soviet ruble at par, and the Belgian franc to the Luxembourg franc of 1854 at par (display only).
-  The Mongolian dollar (1921–1925) waits for its rate into the tögrög.
+  The Mongolian dollar (1921–1925) waits for its rate into the tögrög. (2026-12-24: in the catalogue as `X-MNZ`, without
+  a value or a link; the rate is still to find.)
   Then the Saidi rial from the Gulf rupee at 21 (B) and pegged to sterling at par for 1970–1972 (B), and the Belgian
   franc to the Belgian Congo franc of 1887 at par (display only, C: inferred from its being “restored to parity” in
   1919). Oman's own figures before 1970 (the Gulf rupee restated in rials) are now left out (`LEFT_OUT`): read through

@@ -32,6 +32,10 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-MMJ': ['Japanese rupee'],
 	'X-NLL': ['Lyon dollar'],
 	'X-PHJ': ['Japanese peso'],
+	'X-IDJ': ['Japanese gulden'],
+	// Murat's, which the Two Sicilies' ducat replaced.
+	'X-ITQ': ['Napoleonic lira'],
+	'X-XFF': ['Florentine fiorino'],
 	'X-XOP': ['Japanese pound', 'Oceanian pound'],
 	CNY: ['renminbi'],
 	DEM: ['Deutsche Mark', 'Deutschmark', 'D-Mark'],
@@ -102,6 +106,8 @@ const SHARED: Record<string, CurrencyId[]> = {
 	'Danish rigsdaler': ['X-DKC', 'X-DKR'],
 	// Muscovy's ruble to 1703, the Empire's from Peter's reform of 1704.
 	'silver ruble': ['X-RUM', 'X-RUE'],
+	// The dollar of account to 1949, the British West Indies dollar after.
+	'West Indian dollar': ['X-XWA', 'X-XWD'],
 	// Settled by the page's country: Guinea-Bissau's is the West African, Madagascar's its own.
 	'CFA franc': ['XOF', 'XAF', 'X-MGC', 'X-REF'],
 	// Beside the Italian lira of 1862 (its own name): Napoleon's, Venice's of 1848, Tuscany's of 1859.

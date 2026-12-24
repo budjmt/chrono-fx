@@ -3900,7 +3900,196 @@ export const OLDER: OlderCurrency[] = [
 		region: 'europe',
 		years: [1914, 1923],
 		economy: 'PL-DZ',
-		cite: wiki('Papiermark', 'The Papiermark was issued by Danzig from 1914 to 1923.')
+		cite: wiki('Papiermark', 'The Papiermark was issued by Danzig from 1914 to 1923.'),
+		successors: [
+			{
+				to: 'X-PLD',
+				date: '1923-12-30',
+				ratio: 750e9,
+				article: 'Danzig gulden',
+				tier: 'B',
+				official: {
+					cites: [
+						doc(
+							'liganda-pldz',
+							"Transition of deposits and debt at the (ultimate) rate of 1 Danzig Guilder = 750'000'000'000 German Reichsmark (1873)"
+						)
+					]
+				},
+				note: 'The last rate, for deposits and debts: 750 milliard marks to the gulden. The mark was still falling when the gulden came in: postage went over on 1 November 1923 at one milliard.'
+			}
+		]
+	},
+	{
+		id: 'X-ITB',
+		name: 'Lira of the Republic of Lucca',
+		aliases: ['lira', 'lire', 'Luccan lira', 'bolognini', 'soldi', 'Republic of Lucca', 'Lucca'],
+		issuers: ['IT'],
+		region: 'europe',
+		// Far older; from 1781 for the rate Kelly gives, whose own date isn't stated.
+		years: [1781, 1800],
+		economy: 'IT',
+		cite: wiki(
+			'Luccan lira',
+			'The lira circulated until 1800, when the French franc was introduced, accompanied by the Luccan franc from 1805.'
+		),
+		units: {
+			units: [u(20, 'soldo', 'soldi'), u(240, 'denaro', 'denari')],
+			quote: 'Accounts are kept in Lire of 20 Soldi or 240 Denari',
+			cite: book('kelly-cambist-1821', 243, 'Accounts are kept in Lire of 20 Soldi or 240 Denari')
+		}
+	},
+	{
+		id: 'X-ITF',
+		name: 'Luccan franc',
+		aliases: [
+			'franc',
+			'franco',
+			'centesimi',
+			'Principality of Lucca and Piombino',
+			'Lucca',
+			'Elisa Bonaparte'
+		],
+		issuers: ['IT'],
+		region: 'europe',
+		years: [1805, 1808],
+		economy: 'IT',
+		cite: doc(
+			'itwiki-franco-lucca',
+			'Il franco fu la valuta usata nel Principato di Lucca e Piombino, sotto Elisa Bonaparte ed il marito Felice Baciocchi emessa tra il 1805 ed il 1808.'
+		),
+		units: {
+			units: [u(100, 'centesimo', 'centesimi')],
+			quote: 'ed era diviso in 100 centesimi'
+		},
+		successors: [
+			{
+				to: 'X-ITK',
+				date: '1808',
+				ratio: 1,
+				article: 'Luccan lira',
+				tier: 'B',
+				official: {
+					cites: [
+						doc(
+							'itwiki-franco-lucca',
+							"Nel 1808 la lira italiana del Regno d'Italia di Napoleone sostituì il franco alla pari."
+						)
+					]
+				},
+				note: 'Napoleon’s Italian lira replaced it at par.'
+			}
+		]
+	},
+	{
+		id: 'X-ARE',
+		name: 'Argentine real',
+		aliases: ['real', 'reales', 'sol', 'soles', 'escudo', 'Río de la Plata', 'Argentina'],
+		issuers: ['AR'],
+		region: 'americas',
+		// From Argentina's first coins; Spain's colonial reales before.
+		years: [1813, 1881],
+		economy: 'AR',
+		cite: wiki('Argentine real', [
+			'The real was the currency of Argentina until 1881.',
+			'Spanish colonial reales circulated alone until 1813, when Argentina began issuing its own coins.'
+		]),
+		successors: [
+			{
+				to: 'ARM',
+				date: '1881',
+				ratio: 8,
+				article: 'Argentine real',
+				tier: 'B',
+				note: '“in 1881, when the real was replaced by the peso moneda nacional at a rate of 8 reales to 1 peso”'
+			}
+		]
+	},
+	{
+		id: 'X-SVR',
+		name: 'Salvadoran real',
+		aliases: ['real', 'reales', 'Moneda Provisional', 'El Salvador'],
+		issuers: ['SV'],
+		region: 'americas',
+		// Until the peso's notes; used beside the peso until 1889.
+		years: [1828, 1877],
+		economy: 'SV',
+		cite: wiki(
+			'Salvadoran real',
+			'The real was the currency of El Salvador, issued from 1828 until 1877 and used until 1889.'
+		),
+		successors: [
+			{
+				to: 'X-SVO',
+				date: '1877',
+				ratio: 8,
+				article: 'Salvadoran real',
+				tier: 'B',
+				note: '“In 1877, banknotes denominated in pesos were introduced, with 8 reales = 1 peso.” The real stayed in use until 1889.'
+			}
+		]
+	},
+	{
+		id: 'X-MYN',
+		name: 'British North Borneo dollar',
+		aliases: ['North Borneo dollar', 'British North Borneo Company', 'North Borneo', 'Sabah'],
+		issuers: ['MY'],
+		region: 'asia',
+		years: [1882, 1953],
+		economy: 'MY',
+		cite: wiki(
+			'British North Borneo dollar',
+			'The British North Borneo dollar was the currency of British North Borneo from 1882 to 1953.'
+		),
+		successors: [
+			{ to: 'X-XMB', date: '1953', ratio: 1, article: 'British North Borneo dollar', tier: 'B' }
+		]
+	},
+	{
+		id: 'X-MNZ',
+		name: 'Mongolian dollar',
+		aliases: ['dollar', 'Baron’s money', 'baga bolzoot', 'Bogd Khanate', 'Mongolia'],
+		issuers: ['MN'],
+		region: 'asia',
+		years: [1921, 1925],
+		economy: 'MN',
+		cite: wiki('Mongolian dollar', 'was the currency of Mongolia between 1921 and 1925')
+	},
+	{
+		id: 'X-DEN',
+		name: 'North German thaler',
+		aliases: [
+			'thaler',
+			'taler',
+			'Reichsthaler courant',
+			'gutegroschen',
+			'Holy Roman Empire',
+			'Germany'
+		],
+		issuers: ['DE'],
+		region: 'europe',
+		// Set by treaty from 1667; the Vereinsthaler (X-DET) from 1857.
+		years: [1667, 1857],
+		economy: 'DE',
+		cite: wiki(
+			'North German thaler',
+			'The North German thaler was a currency used by several states of Northern Germany from 1690 to 1873'
+		),
+		units: {
+			units: [u(24, 'gutegroschen', 'gutegroschen'), u(288, 'pfennig')],
+			quote:
+				'Most of the North German thalers were divided into 24 gutegroschen, with each gutegroschen equal to 12 pfennig.'
+		},
+		successors: [
+			{
+				to: 'X-DET',
+				date: '1857',
+				ratio: 1,
+				article: 'North German thaler',
+				tier: 'B',
+				note: '“these thalers were then put on par with the Vereinsthaler in 1857”'
+			}
+		]
 	},
 	{
 		id: 'X-ITQ',

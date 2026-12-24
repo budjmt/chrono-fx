@@ -6963,4 +6963,22 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 				`${from} → ${to}`
 			).toBe(true);
 	});
+
+	it('adds Lucca’s, Argentina’s, El Salvador’s, North Borneo’s and the North German (2026-12-24)', () => {
+		near(rate('X-ITB', 'X-XFL', 1795), 1.1, 1e-4); // Kelly: Florence's lira at 22 soldi
+		near(rate('X-ITF', 'X-FRR', 1806), 1, 1e-4);
+		near(grams('X-ARE', 1820), 24.443 / 8, 1e-4); // an eighth of the Spanish dollar
+		near(rate('X-SVR', 'X-XCA', 1835), 8, 1e-4);
+		near(rate('X-MYN', 'X-SSD', 1910), 1, 1e-4);
+		near(rate('X-MYN', 'X-MYD', 1950), 1, 1e-4);
+		near(grams('X-DEN', 1700), 19.488, 1e-4); // Leipzig, 12 to the Cologne mark
+		near(grams('X-DEN', 1780), 17.5392, 1e-4); // the Convention, 13⅓
+		expect(run(1, 'X-DEN', 1740, 'XAG', 1740, 'cti')).toMatchObject({ tier: 'D' });
+		// The last rate for deposits and debts, 30 December 1923 (Liganda).
+		expect(history.lineage.find((l) => l.from === 'X-PLF' && l.to === 'X-PLD')).toMatchObject({
+			ratio: 750e9,
+			date: '1923-12-30',
+			tier: 'B'
+		});
+	});
 });

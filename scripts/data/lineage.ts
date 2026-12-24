@@ -3546,6 +3546,21 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Honduras used the Central American Republic’s real until “Honduras’s own real was introduced in 1832”. One real for one, 8 to the peso (derived); the Honduran real was soon debased.'
 	}),
+	link('X-ITB', 'X-FRR', '1800', 1.303, 'D', {
+		...WIKI('Luccan lira', '2026-12-24'),
+		informational: true,
+		note: 'The lira circulated “until 1800, when the French franc was introduced”. No source gives the rate; the ratio is the two moneys’ silver in the app’s data, 4.5 g to 3.45 g (derived).'
+	}),
+	link('X-XCA', 'X-SVR', '1828', 1 / 8, 'C', {
+		...WIKI('Salvadoran real', '2026-12-24'),
+		informational: true,
+		note: 'The Central American Republic’s reales circulated in El Salvador, whose own coins began in 1828. One real for one, 8 to the peso (derived).'
+	}),
+	link('X-DEI', 'X-DEN', '1690', 0.75, 'B', {
+		...WIKI('North German thaler', '2026-12-24'),
+		informational: true,
+		note: 'The Leipzig standard of 1690 set the thaler of account at three quarters of the Reichsthaler coin, which went on. Each converts by its own silver, not through this link.'
+	}),
 	link('X-ITN', 'X-ITQ', '1812', 1, 'D', {
 		...WIKI('Neapolitan lira', '2026-12-20'),
 		informational: true,

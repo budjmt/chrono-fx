@@ -3390,6 +3390,45 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-21'
 		}
 	},
+	'wiki-argentine-real': {
+		id: 'wiki-argentine-real',
+		name: 'Wikipedia — Argentine real (to 1881)',
+		url: 'https://en.wikipedia.org/wiki/Argentine_real',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Argentine real',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Argentine_real',
+			retrieved: '2026-12-24'
+		}
+	},
+	'wiki-salvadoran-real': {
+		id: 'wiki-salvadoran-real',
+		name: 'Wikipedia — Salvadoran real (to 1877)',
+		url: 'https://en.wikipedia.org/wiki/Salvadoran_real',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Salvadoran real',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Salvadoran_real',
+			retrieved: '2026-12-24'
+		}
+	},
+	'wiki-north-german-thaler': {
+		id: 'wiki-north-german-thaler',
+		name: 'Wikipedia — North German thaler (its mint standards)',
+		url: 'https://en.wikipedia.org/wiki/North_German_thaler',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'North German thaler',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/North_German_thaler',
+			retrieved: '2026-12-24'
+		}
+	},
 	'itwiki-lira-lucchese': {
 		id: 'itwiki-lira-lucchese',
 		name: 'Wikipedia (Italiano) — Lira lucchese (the lira of 1826–1847)',

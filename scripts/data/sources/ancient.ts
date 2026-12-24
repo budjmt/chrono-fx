@@ -4784,9 +4784,17 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 												? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
 												: s
 		),
-		await florentineLiraSilver().then((s) => ({
-			...s,
-			anchors: [...s.anchors, ...FLORENTINE_LIRA_ZANETTI].sort(byYear)
+		...(await florentineLiraSilver().then((s) => {
+			const anchors = [...s.anchors, ...FLORENTINE_LIRA_ZANETTI].sort(byYear);
+			return [
+				{ ...s, anchors },
+				{
+					id: 'X-ITB',
+					hub: 'XAG' as const,
+					reach: 0,
+					anchors: peggedAnchors(anchors, LUCCA_REPUBLIC_LIRA, 'kelly-cambist-1821')
+				}
+			];
 		})),
 		...(await colonialPounds()),
 		...westIndiesSeries(REACH, paperDiscounts(canadian)),
@@ -12707,6 +12715,95 @@ const COSTA_RICAN_REAL: PegRow[] = [
 		)
 	}
 ];
+/** Lucca's lira before 1800: Florence's passed there at 22 soldi. */
+const LUCCA_REPUBLIC_LIRA: PegRow[] = [
+	{
+		years: [1781, 1800],
+		units: 22 / 20,
+		tier: 'D',
+		note: 'Florence’s lira passed at Lucca for 22 soldi, so 1.1 Luccan lire. Kelly’s book is of 1821 and does not date the rate; it is taken for the lira’s last twenty years.',
+		cite: book('kelly-cambist-1821', 243, 'and the Lira of Florence at 22 Soldi')
+	}
+];
+const ARGENTINE_REAL: PegRow[] = [
+	{
+		years: [1813, 1826],
+		units: 8,
+		tier: 'D',
+		note: 'Eight reales to the peso, the peso taken as the Spanish dollar it followed; to 1826, the last year the dollar is valued here.',
+		cite: wiki('Argentine real', 'whilst the peso was worth 8 reales')
+	}
+];
+const SALVADORAN_REAL: PegRow[] = [
+	{
+		years: [1828, 1858],
+		units: 8,
+		tier: 'D',
+		note: 'Taken as the Central American real it circulated beside, eight to the peso; no source here gives the weight of El Salvador’s own coins.',
+		cite: wiki(
+			'Salvadoran real',
+			'The Spanish colonial and Central American Republic reales both circulated in El Salvador.'
+		)
+	}
+];
+/** The North German thaler of account, by the mint standards its article gives. */
+const NORTH_GERMAN_THALER: Standard[] = [
+	{
+		years: [1667, 1689],
+		grams: 233.856 / 10.5,
+		tier: 'C',
+		how: 'The Zinna standard of 1667, 10½ thalers to the Cologne mark of fine silver: 22.27 g (derived). Few states followed it before 1690.',
+		cites: [
+			wiki(
+				'North German thaler',
+				'The Zinnaische currency standard was agreed upon in 1667 by Saxony and Brandenburg at Zinna'
+			)
+		],
+		source: 'wiki-north-german-thaler'
+	},
+	{
+		years: [1690, 1729],
+		grams: 19.488,
+		tier: 'B',
+		how: 'The Leipzig standard of 1690: 12 thalers to the Cologne mark, 19.488 g of fine silver.',
+		cites: [wiki('North German thaler', 'or 12 to a Mark, or 19.488 g silver')],
+		source: 'wiki-north-german-thaler'
+	},
+	{
+		years: [1730, 1752],
+		grams: 18.15,
+		tier: 'D',
+		how: 'An unofficial gold standard: the thaler of the 1730s was 1.2518 g of gold, 18.15 g of silver at France’s ratio of 14.5.',
+		cites: [
+			wiki(
+				'North German thaler',
+				'hence each thaler was worth 1.2518 g fine gold or 18.15 g fine silver'
+			)
+		],
+		source: 'wiki-north-german-thaler'
+	},
+	{
+		years: [1753, 1849],
+		grams: 17.5392,
+		tier: 'C',
+		how: 'The Convention standard of 1753: three quarters of the Conventionsthaler, 17.54 g of fine silver. Prussia (its own entry) and some other states kept lower ones.',
+		cites: [wiki('North German thaler', 'or 17.5392 g.')],
+		source: 'wiki-north-german-thaler'
+	},
+	{
+		years: [1850, 1857],
+		grams: 16.704,
+		tier: 'C',
+		how: 'At par with the Prussian thaler, 14 to the Cologne mark: 16.704 g of fine silver.',
+		cites: [
+			wiki(
+				'North German thaler',
+				'After the 1840s the different Northern German states fixed their respective thalers at par with the Prussian thaler'
+			)
+		],
+		source: 'wiki-north-german-thaler'
+	}
+];
 /** The Luccan lira of 1826: 4.72 g at 666 thousandths (Wikipedia in Italian). */
 const LUCCAN_LIRA_STANDARDS: Standard[] = [
 	{
@@ -14033,6 +14130,19 @@ export const ANCIENT_FX: AncientSeries[] = [
 			'wiki-costa-rican-real'
 		)
 	},
+	{
+		id: 'X-ARE',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(SPDOLLAR_STANDARDS), ARGENTINE_REAL, 'wiki-argentine-real')
+	},
+	{
+		id: 'X-SVR',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(CENTRAL_AMERICA_PESO), SALVADORAN_REAL, 'wiki-salvadoran-real')
+	},
+	{ id: 'X-DEN', hub: 'XAG', reach: 0, anchors: anchorsOf(NORTH_GERMAN_THALER) },
 	{
 		id: 'X-ITU',
 		hub: 'XAG',

@@ -2035,6 +2035,12 @@ export const DOCS: Record<
 		text: 'https://it.wikipedia.org/w/index.php?title=Lira_lucchese&action=render',
 		html: true
 	},
+	'itwiki-franco-lucca': {
+		citation: 'Wikipedia (Italiano), “Franco di Lucca”',
+		url: 'https://it.wikipedia.org/wiki/Franco_di_Lucca',
+		text: 'https://it.wikipedia.org/w/index.php?title=Franco_di_Lucca&action=render',
+		html: true
+	},
 	'itwiki-lira-austriaca': {
 		citation: 'Wikipedia (Italiano), “Lira austriaca”',
 		url: 'https://it.wikipedia.org/wiki/Lira_austriaca',

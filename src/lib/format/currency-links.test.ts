@@ -173,6 +173,10 @@ describe('currencies named in text', () => {
 		expect(
 			found('the New Hebrides used the French franc and the British and Australian pounds')
 		).toEqual(['French franc=FRF', 'British=GBP', 'Australian pounds=X-AUP']);
+		expect(found('the ducat also replaced the Napoleonic lira')).toEqual(['Napoleonic lira=X-ITQ']);
+		expect(found('the Dutch East Indies (as the Japanese gulden/roepiah)')).toEqual([
+			'Japanese gulden=X-IDJ'
+		]);
 		// "Silver" inside a name.
 		expect(found('the late Qing dynasty, to refer to Mexican silver dollars')).toEqual([
 			'Mexican silver dollars=MXP'
