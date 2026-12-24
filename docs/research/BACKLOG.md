@@ -186,7 +186,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-145](#r-145) | International clearing currencies and trade accounts                             | P3  | handed-off | Codex       |                                              |
 | [R-146](#r-146) | Specialised metal money and Ethiopian salt bars                                  | P3  | handed-off | Codex       |                                              |
 | [R-147](#r-147) | Emergency currencies and labour-backed money                                     | P3  | handed-off | Codex       |                                              |
-| [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | handed-off | Codex       |                                              |
+| [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | done       | Claude Code |                                              |
 | [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | open       | Claude Code |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | open       |             | R-041                                        |

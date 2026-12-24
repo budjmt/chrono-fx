@@ -17,7 +17,7 @@ test.describe('digital assets (R-148)', () => {
 
 	test('load their prices only once one is chosen, with the licence shown', async ({ page }) => {
 		const requests = packRequests(page);
-		await page.goto('/?from=EUR&to=USD&fromYear=1995');
+		await page.goto('/?from=EUR&to=USD&fromYear=2015');
 		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue('');
 		const licence = page.getByText(/^Digital asset prices: Coin Metrics/);
 		await expect(licence).toHaveCount(0);

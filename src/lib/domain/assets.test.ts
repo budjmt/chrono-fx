@@ -259,7 +259,7 @@ describe('digital assets', () => {
 	});
 
 	it('waits for the pack, and says so', () => {
-		const { assets: _, ...without } = ctx;
+		const without: ConversionContext = { snapshot, history, lineage, monthly };
 		expect(run(1, 'BTC', 'USD', 'itc', without)).toMatchObject({ reason: 'history-loading' });
 		expect(run(1, 'EUR', 'USD', 'itc', without).ok).toBe(true);
 	});
