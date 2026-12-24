@@ -52,7 +52,8 @@ import {
 	paperDiscounts,
 	westIndiesSeries
 } from './mccusker.js';
-import { SOUTH_RUSSIA } from './civil-war-roubles.js';
+import { SOUTH_RUSSIA, UKRAINE_1919 } from './civil-war-roubles.js';
+import { GUADELOUPE_CARRIED } from './guadeloupe-carried.js';
 import {
 	DELHI_STANDARDS,
 	DEYELL_CURRENCIES,
@@ -3869,7 +3870,18 @@ export interface AncientAnchor {
 export interface AncientSeries {
 	id: string;
 	/** What its points are quoted in: Roman Egypt's drachma is in denarii (R-138), the huizi in cash (R-139). */
-	hub: 'XAG' | 'XAU' | 'USD' | 'GBP' | 'SUR' | 'X-XRD' | 'X-CNW' | 'X-ATT' | 'X-JPR' | 'X-PTR';
+	hub:
+		| 'XAG'
+		| 'XAU'
+		| 'USD'
+		| 'GBP'
+		| 'SUR'
+		| 'X-XRD'
+		| 'X-CNW'
+		| 'X-ATT'
+		| 'X-JPR'
+		| 'X-PTR'
+		| 'X-FRR';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -14794,6 +14806,8 @@ function huiziAnchors(): AncientAnchor[] {
 }
 export const ANCIENT_FX: AncientSeries[] = [
 	SOUTH_RUSSIA,
+	UKRAINE_1919,
+	GUADELOUPE_CARRIED,
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },

@@ -397,6 +397,12 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The Georgian rouble’s price in sterling at the end of its fall in 1920.'
 	},
+	'denizet-1899': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Guadeloupe’s franc, 1862–1882: the bank’s premium on Paris, under 1% in 1861, carried to 1883 for want of any quotation between.'
+	},
 	'felt-1839': {
 		group: 'fx',
 		tier: 'D',

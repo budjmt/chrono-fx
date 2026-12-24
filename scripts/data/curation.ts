@@ -63,6 +63,7 @@ import {
 	yearlyPremiums
 } from './island-premiums.js';
 import { MANILA_1954 } from './sources/city-prices.js';
+import { DENIZET_1861 } from './sources/guadeloupe-carried.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -996,11 +997,6 @@ const DENIZET_1860 = book('denizet-1899', 169, [
 	'le taux du change monte à 15 et 18 % à la Martinique, 15 à 16 % à la Guadeloupe',
 	'en 1860, le change est revenu à 2 % aux Antilles'
 ]);
-/** After the banks' treaties of 1860 with the Comptoir d'escompte (R-104). */
-const DENIZET_1861 = book('denizet-1899', 170, [
-	'30 juin 1861, les Banques de la Martinique et la Guadeloupe ont déjà émis',
-	'de mandats, avec moins de 1'
-]);
 /** What the rate was for: later reports give it at sight only. */
 const islandBasis = (id: string, year: number) =>
 	year > (id === 'X-REF' ? 1919 : 1929) ? 'at sight' : 'at 90 days';
@@ -1137,13 +1133,6 @@ const GUADELOUPE_PREMIUM: {
 		percent: 1,
 		tier: 'C',
 		how: 'By 30 June 1861 the bank had drawn more than 8 million francs on the Comptoir d’escompte at a premium of less than 1%; 1 is the ceiling.',
-		cite: DENIZET_1861
-	},
-	{
-		years: [1862, 1882],
-		percent: 1,
-		tier: 'E',
-		how: 'No quotation is known for 1862–1882: 1% is carried between the 1% of 1861 and that of 1883.',
 		cite: DENIZET_1861
 	},
 	{

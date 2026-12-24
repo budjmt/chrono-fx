@@ -4014,7 +4014,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 
 	it('converts Continental money by its own prices, 1775–1780 (R-093)', () => {
 		near(amount(run(1, 'X-USC', 1775, 'X-USC', 1780)), 10544.1 / 78, 1e-6);
-		expect(run(1, 'X-USC', 1776, 'X-USC', 1779)).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-USC', 1776, 'X-USC', 1778)).toMatchObject({ tier: 'C' });
+		// The years in which prices more than doubled show at D (spec §6.4).
+		expect(run(1, 'X-USC', 1776, 'X-USC', 1779)).toMatchObject({ tier: 'D' });
 		// Not joined to the United States' later prices; 1781 is left out.
 		const pts = history.cpi['US-CON']!;
 		expect([pts.start, pts.values.length]).toEqual([1775, 6]);

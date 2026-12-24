@@ -41,6 +41,25 @@ export const KAMIANETS_1919 = read(
 	'з 30 гривень до 240 гривень за 1 золотий рубль'
 );
 
+/** An anchored series: only those can be rated E. Karbovantsi to the troy ounce of gold. */
+export const UKRAINE_1919: AncientSeries = {
+	id: 'X-UAN',
+	hub: 'XAU',
+	reach: 0,
+	anchors: [
+		{
+			year: 1919,
+			span: 0,
+			value: mean([15, 60, 120]) * (OZ_G / GOLD_ROUBLE_G),
+			low: 15 * (OZ_G / GOLD_ROUBLE_G),
+			high: 120 * (OZ_G / GOLD_ROUBLE_G),
+			tier: 'E',
+			source: 'hai-nyzhnyk-2013',
+			note: `65 karbovantsi to the gold rouble of 0.774234 g: the mean (derived) of the black market’s 15 in January, 60 in July and 120 in November. The exchange at Kamianets shows the same rise. Other reports put the karbovanets much higher: 10 to 12 to the dollar in Odesa in autumn. No figure is given for 1920: the only one known, 5 karbovantsi to the Polish mark in May, was the government’s own. ${[BLACK_MARKET_1919, KAMIANETS_1919, VIENNA_1919, POLISH_1920].map(citeText).join(' ')}`
+		}
+	]
+};
+
 // ── North Russia ──────────────────────────────────────────────────────────────
 const frus = (volume: string, slug: string, doc: number, page: number, quote: string) =>
 	read(
@@ -164,15 +183,6 @@ export const CIVIL_WAR_FX: Point[] = [
 		source: 'hai-nyzhnyk-1998',
 		tier: 'C',
 		note: `1⅓ German marks to the karbovanets, the rate Ukraine agreed with Germany and Austria-Hungary in April 1918 for their payments. A fixed rate, not the market’s. ${citeText(MARKS_1918)}`
-	},
-	{
-		id: 'X-UAN',
-		to: 'XAU',
-		year: 1919,
-		ratio: mean([15, 60, 120]) * (OZ_G / GOLD_ROUBLE_G),
-		source: 'hai-nyzhnyk-2013',
-		tier: 'E',
-		note: `65 karbovantsi to the gold rouble of 0.774234 g: the mean (derived) of the black market’s 15 in January, 60 in July and 120 in November. The exchange at Kamianets shows the same rise. Other reports put the karbovanets much higher: 10 to 12 to the dollar in Odesa in autumn. No figure is given for 1920: the only one known, 5 karbovantsi to the Polish mark in May, was the government’s own. ${[BLACK_MARKET_1919, KAMIANETS_1919, VIENNA_1919, POLISH_1920].map(citeText).join(' ')}`
 	},
 	...[1918, 1919].map((year): Point => ({
 		id: 'X-RUN',

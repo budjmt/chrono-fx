@@ -4479,7 +4479,7 @@ export const SOURCES: Record<string, Source> = {
 		ref: {
 			type: 'book',
 			author: 'House of Commons',
-			date: '1789–1790',
+			date: '1790',
 			title: 'Abridgment of the Minutes of the Evidence … to consider of the Slave-Trade',
 			detail: 'Number I, p. 26; Number II, pp. 102 and 201; Number III, p. 79',
 			container: 'Internet Archive',
@@ -4665,6 +4665,20 @@ export const SOURCES: Record<string, Source> = {
 			publisher: 'Macmillan',
 			container: 'Wikimedia Commons',
 			url: 'https://commons.wikimedia.org/wiki/File:Statesman%27s_Year-Book_1921.djvu'
+		}
+	},
+	'denizet-1899': {
+		id: 'denizet-1899',
+		name: 'Denizet, Essai sur les banques coloniales (1899): Guadeloupe’s exchange on Paris',
+		url: 'https://archive.org/details/IA41543707_0017',
+		license: 'Public domain (1899)',
+		ref: {
+			type: 'book',
+			author: 'Denizet, P.',
+			date: '1899',
+			title: 'Essai sur les banques coloniales',
+			detail: 'p. 170',
+			url: 'https://archive.org/details/IA41543707_0017'
 		}
 	},
 	'felt-1839': {
