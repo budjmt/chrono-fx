@@ -5752,6 +5752,9 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			near(at('X-TWL', y).value!, v, 1e-5);
 			expect(at('X-TWL', y).tier).toBe('D');
 		}
+		// The yen before it had ended by the months 1946's rate covers.
+		expect(at('X-TWY', 1946).value).toBeNull();
+		expect(at('X-TWY', 1941).value).not.toBeNull();
 	});
 	it('fills single years for Hungary, Ceylon, Uruguay and the British dollars', () => {
 		for (const [id, y, v, tier] of [

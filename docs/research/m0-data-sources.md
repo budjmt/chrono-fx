@@ -3084,7 +3084,8 @@ notes), which need a decision on scope (spec §2).
     the page images ([copy](investigations/R-011-doubtful-midcentury-rates/2026-12-24-taiwan-lin2013-monthly.csv)). The Bank of Taiwan's selling
     rate, averaged, gives TWD 5.00 for 1949 (from June), 9.0125 for 1950 and 16.6933 for 1953, all C; the IMF's 10.30 and 18.78 were December's. The table shades
     and underlines some months of 1950 and later: they are the prices of the certificates the Bank sold exchange through (note to the table, p. 258), a different kind
-    of rate from January's 5.00. They are averaged together because they are what a buyer paid. The Taipei market's rate gives `X-TWL` for 1946–49, D: prices more than doubled every year. For 1957–60 the IMF's
+    of rate from January's 5.00. They are averaged together because they are what a buyer paid. The Taipei market's rate gives `X-TWL` for 1946–49, D: prices more than doubled every year. Its 1946 is June to December only, so it isn't passed on to the
+    Taiwanese yen (`X-TWY`), which it replaced at par and which has no rate for 1946. For 1957–60 the IMF's
     averages, 30.8538, 35.0811, 39.465 (C) and 39.7258 (B), replace the Penn World Table's 24.78 and 36.38, which were the government's own rates.
   - **Pegs.** The Mauritian rupee at the Indian rupee for 1916–33 and at 1s 6d sterling for 1934–47 (C; the reports read are for 1931 and 1935–38, so 1939–45 is inferred).
     The pengő at 1.65 to the Reichsmark for 1942–44 (D). The dollars of British Honduras (1.00) and the British West Indies (4.80 to the pound) now run to 1949: BIS, 19th report, p. 257, and IMF, Annual
