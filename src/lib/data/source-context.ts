@@ -2465,7 +2465,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Official prices in the USSR (1953–88), Bulgaria (1953–79), Romania (1961–69) and East Germany (1955–80). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
+			'Official prices in the USSR (1953–88), Bulgaria (1953–79), Romania (1961–69) and East Germany (1950–80). They were set by the state and leave out shortages and private markets, so money lost more value than they show.'
 	},
 	'statssa-cpi': {
 		group: 'prices',
@@ -2695,11 +2695,71 @@ export const CONTEXT: Record<
 		context:
 			'Retail prices from 1939 to 1952 or 1953 in Macau and the capitals of Cape Verde, Guinea-Bissau, São Tomé, Angola and Mozambique, from Portugal’s yearbook of its overseas provinces. Food, fuel and household goods only.'
 	},
+	'un-city-prices': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices in Saigon in 1949–73, and in Jakarta in 1948 and 1950–59 (food only to 1957). They cover one city each, and from 1955 Saigon’s are South Vietnam’s only. Jakarta’s are rated D.'
+	},
+	'statbel-1980': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Belgium’s official retail price index, 1920–39, with April 1914 as its base.'
+	},
+	'ires-leuven-1952': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Retail prices in Belgium in 1945, from a university institute. It joins the prices before the war to those after.'
+	},
+	'bcs-manila-1954': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'What wage earners’ families paid in Manila, 1935–37, and the falls of 1946 and 1947 after the war.'
+	},
+	'lazowska-gg': {
+		group: 'prices',
+		tier: 'E',
+		context:
+			'Warsaw’s cost of living under the occupation, 1940–44: round multiples of 1939, each for one spring.'
+	},
+	'allen-china-2011': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'The cost of a poor family’s goods in Beijing, for 1912 only, where Clio Infra’s figure looks wrong.'
+	},
+	'destatis-ydr-1970': {
+		group: 'prices',
+		tier: 'C',
+		context: 'The cost of living in Aden, 1965–67, standing in for South Yemen.'
+	},
+	'wb-ydr-1976': {
+		group: 'prices',
+		tier: 'C',
+		context: 'The cost of living in Aden, 1970–75, standing in for South Yemen.'
+	},
+	'wb-ydr-agriculture': {
+		group: 'prices',
+		tier: 'C',
+		context: 'The cost of living in Aden, 1976–81, standing in for South Yemen.'
+	},
+	'escwa-sa-1987': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Consumer prices in Aden, 1982–84, standing in for South Yemen.'
+	},
+	'wb-yemen-1992': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Consumer prices in Aden, 1985–89, standing in for South Yemen.'
+	},
 	'un-syb-1948': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Consumer prices in Bulgaria 1942–1947 and Bucharest 1941–1947, from the first UN yearbook, joined to the years before. Official prices, at a time of shortage and black markets. Also Warsaw’s prices in 1945 against 1937, which join Poland’s across the war.'
+			'Consumer prices from the first UN yearbook, joined to other years: Bulgaria 1942–47, Bucharest 1941–47, Iran 1936–47, Rangoon 1931–41 and Saigon 1943–48. Official prices, at a time of shortage and black markets. Also Warsaw’s prices in 1945 against 1937, which join Poland’s across the war.'
 	},
 	'un-syb-1951': {
 		group: 'prices',

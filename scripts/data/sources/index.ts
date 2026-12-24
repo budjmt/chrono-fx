@@ -278,7 +278,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'un-state-prices': {
 		id: 'un-state-prices',
-		name: 'United Nations, Statistical Yearbook, issues 14–37: official prices in the USSR, Bulgaria, Romania and East Germany',
+		name: 'United Nations, Statistical Yearbook, issues of 1957 and 14–37: official prices in the USSR, Bulgaria, Romania and East Germany',
 		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf',
 		license: 'United Nations publication',
 		ref: {
@@ -286,7 +286,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			title: 'Statistical yearbook',
 			detail:
-				'Issues 14, 20, 22, 23, 26, 31, 33, 35 and 37, consumer price indices (from the International Labour Office)',
+				'Issues of 1957 and 14, 20, 22, 23, 26, 31, 33, 35 and 37, consumer price indices (from the International Labour Office)',
 			publisher: 'United Nations',
 			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB37.pdf'
 		}
@@ -4648,6 +4648,169 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'retail price indices, pp. 182–183 (PDF pp. 188–189)',
 			publisher: 'Sociedade Tipográfica',
 			url: 'https://www.ine.pt/'
+		}
+	},
+	'un-city-prices': {
+		id: 'un-city-prices',
+		name: 'United Nations, Statistical Yearbook, issues of 1951 to 1974: cost of living in Saigon and Jakarta',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB26.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			title: 'Statistical yearbook',
+			detail:
+				'1951, table 155, p. 426; 1957, table 161, p. 479; 1959, table 165, p. 443; issue 14, table 161; issue 20, table 181; issue 23, table 176; issue 26, table 179',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB26.pdf'
+		}
+	},
+	'statbel-1980': {
+		id: 'statbel-1980',
+		name: 'Institut national de statistique (Belgium), Indices des prix à la consommation depuis 1920',
+		url: 'https://doc.statbel.fgov.be/publications/S321.A4/S321.A4F_Stat_soc_1980_5.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Institut national de statistique',
+			date: '1980',
+			title: 'Statistiques sociales, 1980, no. 5',
+			detail: 'p. 8',
+			url: 'https://doc.statbel.fgov.be/publications/S321.A4/S321.A4F_Stat_soc_1980_5.pdf'
+		}
+	},
+	'ires-leuven-1952': {
+		id: 'ires-leuven-1952',
+		name: 'Institut de Recherches Economiques de Louvain, index of retail prices (Belgian parliament, document 475)',
+		url: 'https://www.dekamer.be/digidoc/OCR/K3146/K31461142/K31461142.PDF',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Chambre des Représentants (Belgium)',
+			date: '1952',
+			title: 'Document 475, session 1951–1952',
+			detail:
+				'Annex 2, p. 7, Institut de Recherches Economiques de Louvain, retail prices, 1929 = 100',
+			url: 'https://www.dekamer.be/digidoc/OCR/K3146/K31461142/K31461142.PDF'
+		}
+	},
+	'bcs-manila-1954': {
+		id: 'bcs-manila-1954',
+		name: 'Bureau of the Census and Statistics, Cost of living price index for wage earners’ families in Manila, 1935–1954',
+		url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/01ce2e13e5b98813d2892edc7c635f14613413d1.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Bureau of the Census and Statistics',
+			date: '1954-03',
+			title:
+				'Cost of living price index for wage earners’ families in Manila, by year and month, 1935–1954',
+			detail: 'American Chamber of Commerce Journal, March 1954, p. 115',
+			url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/01ce2e13e5b98813d2892edc7c635f14613413d1.pdf'
+		}
+	},
+	'lazowska-gg': {
+		id: 'lazowska-gg',
+		name: 'Łazowska, Generalne Gubernatorstwo w świetle danych statystycznych (1939–1944)',
+		url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Łazowska, B.',
+			title: 'Generalne Gubernatorstwo w świetle danych statystycznych (1939–1944)',
+			detail: 'p. 119, from the files of the Rada Główna Opiekuńcza',
+			publisher: 'Polskie Towarzystwo Statystyczne',
+			url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf'
+		}
+	},
+	'allen-china-2011': {
+		id: 'allen-china-2011',
+		name: 'Allen et al., Beijing cost of a subsistence basket, 1738–1923 (GPIH file)',
+		url: 'https://gpih.ucdavis.edu/files/China_1730-1933_Allen_et_al.xls',
+		license: 'No licence stated (GPIH); figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., et al.',
+			title: 'China 1730–1933',
+			detail: 'Global Price and Income History Group, sheet Figures2-6 (grams of silver a year)',
+			url: 'https://gpih.ucdavis.edu/files/China_1730-1933_Allen_et_al.xls'
+		}
+	},
+	'destatis-ydr-1970': {
+		id: 'destatis-ydr-1970',
+		name: 'Statistisches Bundesamt, Jemen (Südjemen), 1970',
+		url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00036035/LB-JemenNS-1970.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Statistisches Bundesamt',
+			date: '1970',
+			title: 'Jemen (Südjemen)',
+			detail: 'p. 27, cost of living in Aden, 1963 = 100',
+			url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00036035/LB-JemenNS-1970.pdf'
+		}
+	},
+	'wb-ydr-1976': {
+		id: 'wb-ydr-1976',
+		name: 'World Bank, report 1231a-YDR (1976), table 9.1',
+		url: 'https://documents1.worldbank.org/curated/en/450691468170663472/pdf/multi0page.pdf',
+		license: 'World Bank document; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1976',
+			title:
+				'Memorandum on the Economic Position and Prospects of the People’s Democratic Republic of Yemen',
+			detail:
+				'Report 1231a-YDR, table 9.1, Aden cost of living index, annual averages (PDF p. 110)',
+			publisher: 'World Bank',
+			url: 'https://documents1.worldbank.org/curated/en/450691468170663472/pdf/multi0page.pdf'
+		}
+	},
+	'wb-ydr-agriculture': {
+		id: 'wb-ydr-agriculture',
+		name: 'World Bank, People’s Democratic Republic of Yemen: Agricultural Sector Memorandum, annex 1, table 13',
+		url: 'https://documents1.worldbank.org/curated/en/689531468340266401/pdf/multi-page.pdf',
+		license: 'World Bank document; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1983',
+			title: 'People’s Democratic Republic of Yemen: Agricultural Sector Memorandum',
+			detail: 'Report 4006-YDR, annex 1, table 13, p. 47 (PDF p. 57)',
+			publisher: 'World Bank',
+			url: 'https://documents1.worldbank.org/curated/en/689531468340266401/pdf/multi-page.pdf'
+		}
+	},
+	'escwa-sa-1987': {
+		id: 'escwa-sa-1987',
+		name: 'ESCWA, Statistical Abstract of the Region 1976–1985 (10th issue), table VIII-5',
+		url: 'https://digitallibrary.un.org/record/196973',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'Economic and Social Commission for Western Asia',
+			date: '1987',
+			title:
+				'Statistical abstract of the region of the Economic and Social Commission for Western Asia, 1976–1985',
+			detail: '10th issue, E/ESCWA/STAT/87/27, table VIII-5, p. 68 (consumer prices in Aden)',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/record/196973'
+		}
+	},
+	'wb-yemen-1992': {
+		id: 'wb-yemen-1992',
+		name: 'World Bank, report 9172-YEM (1992), table 5.3',
+		url: 'https://documents1.worldbank.org/curated/en/676171468170362942/pdf/multi0page.pdf',
+		license: 'World Bank document; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1992',
+			title: 'Republic of Yemen: A Medium-Term Economic Framework',
+			detail: 'Report 9172-YEM, table 5.3, consumer price index by cities, p. 49',
+			publisher: 'World Bank',
+			url: 'https://documents1.worldbank.org/curated/en/676171468170362942/pdf/multi0page.pdf'
 		}
 	},
 	'un-syb-1948': {

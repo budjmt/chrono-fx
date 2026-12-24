@@ -34,6 +34,41 @@ investigation reports.
 
 ## Drafts
 
+### 1. Falkland Islands Government (drafted 2026-12-24)
+
+To the Policy and Economic Development Unit. Fill in the sender before sending.
+
+> Subject: Permission to republish yearly averages of the Stanley Retail Price Index
+>
+> Dear Sir or Madam,
+>
+> We maintain ChronoFX, a free, non-commercial and open-source website that converts money across currencies and time and cites a
+> source for every figure. For the Falkland Islands we have prices only to 2003, from printed international yearbooks.
+>
+> Your workbook of the Stanley Retail Price Index says that any other use requires written permission. May we publish yearly averages
+> worked out from it, from 2004 on, with the attribution you prefer? They would also be in the site's data files, which anyone can
+> download. If you hold the figures for 1989, which the yearbooks do not print, we would be glad to have them too.
+>
+> With thanks,
+> [name, project role and contact]
+
+### 2. Saint Helena Government (drafted 2026-12-24)
+
+To the Statistics Office. Fill in the sender before sending.
+
+> Subject: Permission to republish yearly averages of the Saint Helena Consumer Price Index
+>
+> Dear Sir or Madam,
+>
+> We maintain ChronoFX, a free, non-commercial and open-source website that converts money across currencies and time and cites a
+> source for every figure. For Saint Helena we have prices only to 2011, from printed international yearbooks.
+>
+> May we publish yearly averages worked out from your Consumer Price Index (earlier the Retail Price Index), from 2012 on, with the
+> attribution you prefer? They would also be in the site's data files, which anyone can download.
+>
+> With thanks,
+> [name, project role and contact]
+
 ### 5. Kobe University RIEB, Early Modern Database (drafted 2026-12-10)
 
 To the Research Institute for Economics and Business Administration, Kobe University (the Early Modern Database

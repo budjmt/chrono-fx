@@ -45,7 +45,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | done       | Claude Code |                                              |
-| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
+| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | open       | Claude Code |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       | Claude Code |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
@@ -56,10 +56,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | blocked    | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
-| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
+| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | done       | Claude Code |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
-| [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
-| [R-021](#r-021) | Economies with no price index                                                    | P3  | open       |             |                                              |
+| [R-020](#r-020) | Series with no file found                                                        | P3  | open       | Claude Code |                                              |
+| [R-021](#r-021) | Economies with no price index                                                    | P3  | open       | Claude Code |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | done       | Claude Code |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
@@ -449,6 +449,16 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   or replacement values.
 - **Acceptance:** S1–S5.
 
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-007, R-018, R-020, R-021: …`), one verdict per move:
+
+- **Philippines 1946 and 1947: real.** Manila's official index falls from 691.5 to 521.7 and 387.2 (`EXPLAINED_MOVES`, now B). The same table gives 1935–37.
+- **China 1912: an error in Clio Infra.** It halves prices in 1912 and doubles them in 1913. Allen et al.'s basket for Beijing rises 5%, and Suzhou's falls 24%.
+  1912 now follows Beijing's, at D.
+- **Colombia 1902: in doubt.** Pardo's index for Bogotá, in paper pesos, rises 318% (Meisel 1994, p. 167). Ours falls 29%, and is probably in coin (inference).
+  It stays at D, with the doubt in its note.
+- **South Africa 1902:** Clio's run looks a year early. The correction is the user's to decide.
+- **Still open:** a second series for Thailand 1913, 1920 and 1931, Cuba 1932, Venezuela 1921, Colombia 1902, 1921 and 1930, and Greece 1902. They stay at D.
+
 <a id="r-008"></a>
 
 ### R-008 · Market rates for currencies quoted only officially today
@@ -778,6 +788,23 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Prices before 1945"](data-
 - **Acceptance:** S1–S5; the join year and method proposed per the sourcing guide ("Choose how the run joins").
 - **Handoff:** [Verification and next steps](investigations/R-018-pre-1945-price-joins/HANDOFF.md). Partial findings, 2026-12-08. Other economies and integration review remain open.
 
+**Integrated 2026-12-24 by Claude Code** (commit `R-007, R-018, R-020, R-021: …`), in `sources/city-prices.ts`:
+
+| Run             | Years added                       | Joined at | Source                                                            | Tier                |
+| --------------- | --------------------------------- | --------- | ----------------------------------------------------------------- | ------------------- |
+| Iran            | 1936–47                           | 1948      | UN yearbook 1948, p. 367                                          | B (1936 C, 1943 D)  |
+| Burma (Rangoon) | 1931–41                           | 1948      | the same, p. 366                                                  | C                   |
+| Belgium         | 1914, 1920–39, 1945               | 1947      | the national statistics office, 1980; Leuven’s institute for 1945 | B (1914, 1945 C)    |
+| Saigon          | 1943–73                           | 1942      | UN yearbooks 1948, 1951, 1957, 14th, 20th, 23rd, 26th             | C (1945 and 1946 D) |
+| Jakarta         | 1948, 1950–59 (food only to 1957) | 1960      | UN yearbooks 1959 and 14th                                        | D                   |
+
+- **Saigon in 1949:** the 14th issue prints 35 for 1949 against 77 for 1953. The issues of 1955, 1957, 1959 and 1961 give 45 for 1948 and 55 or 56 for
+  1949 (1953 = 100), so 35 is 1948's figure (45 × 0.77 = 34.7). The dashes at 1959, 1965 and 1972 mark links, which the UN calls "equally comparable".
+  From 1955 these are South Vietnam's prices only. The break at 1980 keeps them from the North's đồng.
+- **Greece** was joined under [R-029](#r-029), at 1945. The UN's figures (1938 101, 1947 17,586; 1937 = 100, 1948 yearbook) are the check on it.
+- **Bulgaria** was joined at 1941 on 2026-12-17 (R-020).
+- **Not joined:** Batavia 1929–41, which no source links to 1948. It is one city's run and stays out of the app.
+
 <a id="r-019"></a>
 
 ### R-019 · Files that couldn't be fetched: access paths
@@ -844,6 +871,14 @@ Bulgaria’s 1952 link at 25 to 1. The rest followed on 2026-12-19 (above).
 - **Acceptance:** S1, S4, S5.
 - **Handoff:** [Verification and next steps](investigations/R-020-missing-source-discovery/HANDOFF.md). Partial findings, 2026-12-08.
 
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-007, R-018, R-020, R-021: …`): Poland 1940–44, at E: Warsaw's cost of living each spring as a
+multiple of 1939 (4, 5, 7, 30 and 40 times; Łazowska, p. 119).
+
+**Still open:** Romania 1948–60; Bulgaria 1948–52 (waiting on [OUTREACH](OUTREACH.md) 14); and Czechoslovakia's exchange rate in 1945. A search result says the
+British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to load five times (HTTP 504, then an error page), so nothing is entered.
+
+**Download (manual step):** <https://treaties.fcdo.gov.uk/data/Library2/pdf/1945-TS0008.pdf> (Treaty Series no. 8 of 1945).
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index
@@ -894,6 +929,16 @@ as the UN yearbook does, and print 2004–06 as not available. **Still open for 
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
   series. Find one (official, a reconstruction, or a GDP deflator as used for Bermuda, Cuba and Monaco).
 - **Acceptance:** S1–S5.
+
+**South Yemen and East Germany before 1955 integrated 2026-12-24 by Claude Code** (commit `R-007, R-018, R-020, R-021: …`):
+
+- **South Yemen:** 23 years of Aden's prices at C, with Aden named as the place (R-055, decided 2026-12-13): 1965–67 and 1970–89, with a break at 1970, since nothing
+  joins the two bases. World Bank 9172-YEM, table 5.3, p. 49, was read again on the image: 353, 356, 365, 366 and 366 for 1985–89. 1990 (491.2) is left out, as the
+  countries united that year. The economy is `YD`; Yemen's own series is unchanged.
+- **East Germany 1950–54:** the UN yearbook of 1957, p. 479, joined at 1955, at C.
+
+**Still open:** North Korea (no source found); East Germany 1981–84 on the household index, and January to April 1990; and the Falklands from 2004 and Saint Helena from
+2012, which wait for the governments' permission ([OUTREACH](OUTREACH.md) 1 and 2, drafted; the user sends them).
 
 <a id="r-022"></a>
 

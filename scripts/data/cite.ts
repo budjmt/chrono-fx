@@ -6711,6 +6711,14 @@ export const BOOKS = {
 		file: '.cache/books/mejia-parra-2022.pdf',
 		offset: -135
 	},
+	// R-007: chapter 3 of the same book, whose printed pages are ten behind the PDF's there.
+	'meisel-1994': {
+		citation:
+			'Meisel, A. (1994). Inflación y mercados cambiarios durante la Regeneración y la Guerra de los Mil Días. In F. Sánchez (Ed.), Ensayos de historia monetaria y bancaria de Colombia. Bogotá: Tercer Mundo',
+		url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
+		file: '.cache/books/sanchez-1994.pdf',
+		offset: 10
+	},
 	'sanchez-1994': {
 		citation:
 			'Ocampo, J. A. (1994). Regímenes monetarios variables en una economía preindustrial: Colombia 1850–1933. In F. Sánchez (Ed.), Ensayos de historia monetaria y bancaria de Colombia. Bogotá: Tercer Mundo',

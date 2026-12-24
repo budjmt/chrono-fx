@@ -7,6 +7,7 @@
  * fillGaps), so only year-on-year movements matter, not the base.
  */
 import { DANZIG_CPI, PL_DZ } from './danzig.js';
+import { CITY_CPI } from './city-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
@@ -39,6 +40,15 @@ export interface YearbookCpi {
 		| 'un-syb-1948'
 		| 'un-syb-1962'
 		| 'nicb-1927'
+		| 'un-city-prices'
+		| 'statbel-1980'
+		| 'ires-leuven-1952'
+		| 'bcs-manila-1954'
+		| 'destatis-ydr-1970'
+		| 'wb-ydr-1976'
+		| 'wb-ydr-agriculture'
+		| 'escwa-sa-1987'
+		| 'wb-yemen-1992'
 		| 'botos-2015'
 		| 'un-state-prices'
 		| 'destatis-ddr'
@@ -321,6 +331,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'C',
 		scope: () => 'Prices in piastres, for one city: food, rent and other costs.'
 	},
+	...CITY_CPI,
 	{
 		area: 'UZ',
 		source: 'schuyler-1876',
@@ -1535,9 +1546,11 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	RO: [1961],
 	DJ: [1989],
 	ZW: [2009],
-	// R-124: Bukhara's prices of 1862–71 in roubles and tenga, and Indochina's to 1942 in piastres.
+	// R-124: Bukhara's prices of 1862–71 in roubles and tenga, and Saigon's to 1973 in piastres.
 	UZ: [1991],
-	VN: [1980]
+	VN: [1980],
+	// R-021: Aden's index of 1965–67 has a base of its own, and nothing covers 1968 and 1969.
+	YD: [1970]
 };
 
 /**
@@ -1575,7 +1588,7 @@ export const CPI_JOINS: Record<string, CpiJoin> = {
 		at: 1945,
 		years: [1938, 1945],
 		ratio: 7597 / 98,
-		note: 'No index covers Poland in 1940–44. Prices up to 1939 are joined to those from 1945 by the UN’s index for Warsaw, which has both sides of the war on one base: 1945 was 77.5 times 1938. Its 1945 covers part of the year. The Polish statistical office’s index of free-market prices has 87 times.'
+		note: 'No index covers Poland year by year in 1940–44. Prices up to 1939 are joined to those from 1945 by the UN’s index for Warsaw, which has both sides of the war on one base: 1945 was 77.5 times 1938. Its 1945 covers part of the year. The Polish statistical office’s index of free-market prices has 87 times.'
 	},
 	// R-135, the user's decision of 2026-12-20: 99 in 1957 and 101 in 1960 (un-syb-14, p. 483).
 	MU: {

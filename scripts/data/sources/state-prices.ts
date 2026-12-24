@@ -74,6 +74,8 @@ const ROMANIA: Table[] = [
 ];
 
 const EAST_GERMANY: Table[] = [
+	// 1950–54 (R-021): the yearbook of 1957.
+	{ at: '1957, p. 479', from: 1950, join: 1955, values: [146, 115, 105, 100, 93, 91] },
 	{ at: 'issue 14, p. 482', from: 1955, join: 1958, values: [105, 103, 102, 100] },
 	{ at: 'issue 20, p. 543', from: 1958, join: 1963, values: [102, 100, 99, 99, 100, 100] },
 	{

@@ -3224,3 +3224,8 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   sack 11 deben, so 30 / 11 = 2.73 days a deben (**derived**), E. Skilled men, a household's grain and a notional price.
   Mesopotamia's norm covers the same years for all other money, and a series gives one point a year, so the new one is
   marked `ownHub` (`SeriesAnchor`): it is read only when converting to or from the deben.
+- **Prices from yearbooks and national offices (2026-12-24, R-007, R-018, R-020, R-021):** `sources/city-prices.ts`, each figure read on the page image.
+  From the UN's yearbooks: Iran 1936–47 (B; 1943 D), Rangoon 1931–41 (C), Saigon 1943–73 (C; 1945–46 D), Jakarta 1948 and 1950–59 (D), East Germany 1950–54 (C).
+  From national offices: Belgium 1914 and 1920–39 (`statbel-1980`, B) and 1945 (`ires-leuven-1952`, C), Manila 1935–37 (`bcs-manila-1954`, B). Aden for South Yemen, 1965–67 and 1970–89 (C), from
+  five reports. Warsaw 1940–44 as round multiples (`lazowska-gg`, E). China 1912 from a Beijing basket (`allen-china-2011`, D), in place of Clio Infra's halving.
+  The UN marks a year where two indices were linked with a dash on each side; such years are joined, not broken. The 14th yearbook's 35 for Saigon in 1949 is 1948's figure.

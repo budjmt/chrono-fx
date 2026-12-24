@@ -133,8 +133,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
   as they can be staff estimates. Armenia, Kazakhstan, Laos, Mongolia, Mozambique, Cambodia and São Tomé,
   left out because the two disagreed, were settled 2026-12-17 (R-022): five had a wrong year in the app’s own index. South Sudan and
-  Yemen stay out. Fourteen more wrong years were corrected 2026-12-18 (R-109); the unsettled cases are R-115. **Still no prices:** Cuba, North Korea, East Germany,
-  South Yemen, Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
+  Yemen stay out. Fourteen more wrong years were corrected 2026-12-18 (R-109); the unsettled cases are R-115. **Still no prices:** Cuba, North Korea, ~~East Germany,
+  South Yemen~~ (Aden's prices, done 2026-12-24, R-021), Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
   R-021. The Falklands 1973–88 and 1990–2002 and Saint Helena 1981–2008 from the ILO yearbooks, done 2026-12-10,
   R-021; later years need the governments' permission.)
 - **Taiwan (opened 2026-12-03).** Rates 1957–82 from Penn World Table, and its consumption deflator for prices
@@ -210,7 +210,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     still open).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); the
     query to the IMF and the World Bank is ready to send (R-012, [OUTREACH.md](OUTREACH.md), no. 20). Brazil's central bank is now the source for 1960–94.
-- **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
+- **Prices before 1945 that don't join ours (done 2026-12-24, R-018; Greece in R-029; Batavia 1929–41 has no link).** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
 - **Syria's pound of 2026 (done 2026-12-03).** Worth 100 old ones, with the same code. The old one is now
@@ -273,9 +273,9 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        (_International Labour Review_, 1945). It would join 1833–1941 to today.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
-       **No file found:** Romania 1948–69, Poland 1940–44, and Bulgaria 1948–52 (a chart only; left blank by the user's decision, 2026-12-19, until its
+       **No file found:** Romania 1948–60, and Bulgaria 1948–52 (a chart only; left blank by the user's decision, 2026-12-19, until its
        authors give the numbers, [OUTREACH](OUTREACH.md) 14). Romania 1941–47, Bulgaria 1942–47 and Poland 1939 were filled 2026-12-17 and Hungary 1914–24
-       on 2026-12-19, when Poland's prices were also joined across the war (R-020).
+       on 2026-12-19, when Poland's prices were also joined across the war (R-020). Poland 1940–44 followed on 2026-12-24, as rough multiples (E).
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
      (a silver currency until then; its rates match silver within about 3%, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across

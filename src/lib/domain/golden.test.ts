@@ -1695,7 +1695,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('names the city or region whose prices stand in for the country (R-055)', () => {
 		expect(history.places?.CN).toEqual([
-			{ from: 1739, to: 1798, place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' }
+			{ from: 1739, to: 1798, place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' },
+			// R-007: one year, where Clio Infra's figure is wrong.
+			{ from: 1912, to: 1912, place: 'Beijing', kind: 'city', measure: 'basket' }
 		]);
 		// A livre of 1600 in euros of 2020 by prices: Paris's to 1797, France's own after.
 		const r = run(1, 'X-XLT', 1600, 'EUR', 2020, 'itc');
@@ -7131,7 +7133,7 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
 	});
 
-	it('has East German prices 1955–80 and 1985–90, as C (R-021)', () => {
+	it('has East German prices 1950–80 and 1985–90, as C (R-021)', () => {
 		const s = history.cpi.DD!;
 		const c = (y: number) => s.values[y - s.start];
 		// The UN's list prices, then the Federal Statistical Office's index, both 1980 = 100.
@@ -7149,7 +7151,9 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		const r = run(100, 'DDM', 1980, 'EUR', 2025);
 		expect(amount(r)).toBeCloseTo(122.27, 1);
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(100, 'DDM', 1952, 'EUR', 2025).ok).toBe(false);
+		// 1957 yearbook, p. 479: 146 in 1950 and 91 in 1955, on 1953 = 100.
+		near(c(1950)! / c(1955)!, 146 / 91, 1e-5);
+		expect(run(100, 'DDM', 1949, 'EUR', 2025).ok).toBe(false);
 	});
 
 	it('has the schilling’s trade rate for 1950, and 1949 as C (R-011)', () => {
@@ -7266,15 +7270,93 @@ describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19
 		near(at('HU', 1918)! / at('HU', 1914)!, 554.1 / 107.8, 1e-4);
 	});
 
-	it('joins Poland’s prices across the war, at D, and leaves 1940–44 blank', () => {
+	it('joins Poland’s prices across the war, at D, with 1940–44 as E', () => {
 		near(at('PL', 1945)! / at('PL', 1938)!, 7597 / 98, 1e-4);
 		expect(history.cpi.PL!.breaks).toBeUndefined();
 		expect(history.cpi.PL!.segments.find((s) => s[0] === 1945)?.[3]).toBe('D');
-		for (let y = 1940; y <= 1944; y++) expect(at('PL', y)).toBeNull();
+		[4, 5, 7, 30, 40].forEach((times, i) => {
+			near(at('PL', 1940 + i)! / at('PL', 1939)!, times, 1e-5);
+			const seg = history.cpi.PL!.segments.find(([a, b]) => 1940 + i >= a && 1940 + i <= b);
+			expect(seg?.[3]).toBe('E');
+		});
 	});
 
 	it('leaves Bulgaria’s prices of 1948–52 blank (the user’s decision)', () => {
 		for (let y = 1948; y <= 1952; y++) expect(at('BG', y)).toBeNull();
+	});
+});
+
+describe('golden: prices from yearbooks and national offices (2026-12-24)', () => {
+	const at = (e: string, y: number) => {
+		const s = history.cpi[e]!;
+		return s.values[y - s.start] ?? null;
+	};
+	const tier = (e: string, y: number) =>
+		history.cpi[e]!.segments.find(([a, b]) => y >= a && y <= b)?.[3];
+	const place = (e: string, y: number) =>
+		history.places?.[e]?.find((p) => y >= p.from && y <= p.to)?.place;
+
+	it('has Manila’s fall in prices after the war as real, and starts at 1935 (R-007)', () => {
+		near(at('PH', 1937)! / at('PH', 1938)!, 88.8 / 92.1, 1e-5);
+		for (const y of [1935, 1946, 1947]) expect(tier('PH', y), `${y}`).toBe('B');
+	});
+
+	it('has no halving of China’s prices in 1912 (R-007)', () => {
+		near(at('CN', 1912)! / at('CN', 1911)!, 388.387 / 369.172, 1e-5);
+		expect([tier('CN', 1912), place('CN', 1912)]).toEqual(['D', 'Beijing']);
+		expect(tier('CN', 1913)).toBe('C');
+	});
+
+	it('doubts the fall in Colombia’s prices in 1902 (R-007)', () => {
+		expect(tier('CO', 1902)).toBe('D');
+	});
+
+	it('takes Iran, Burma and Belgium back before the war (R-018)', () => {
+		near(at('IR', 1948)! / at('IR', 1937)!, 7.75, 1e-4);
+		near(at('MM', 1948)! / at('MM', 1931)!, 360 / 112, 1e-4);
+		near(at('BE', 1938)! / at('BE', 1920)!, 761 / 455, 1e-4);
+		// 1936–38 is 727.33 on April 1914; 1947 is 342.9 on 1936–38, and 1949 380.6.
+		near(amount(run(100, 'BEF', 1914, 'BEF', 1947)), 2494.03, 1e-4);
+		near(amount(run(100, 'BEF', 1939, 'BEF', 1949)), (100 * 380.6) / 105.8, 1e-3);
+		// The Leuven institute has 1945 level with 1946, and 1947 at 3.25 times 1939, against 3.24 here.
+		near(at('BE', 1945)! / at('BE', 1946)!, 1, 1e-5);
+		near(at('BE', 1947)! / at('BE', 1939)!, 286 / 88, 0.005);
+		expect(at('BE', 1917)).toBeNull();
+		expect([tier('IR', 1940), tier('MM', 1935), tier('BE', 1914), tier('BE', 1930)]).toEqual([
+			'B',
+			'C',
+			'C',
+			'B'
+		]);
+	});
+
+	it('carries Saigon to 1973, and no further (R-018)', () => {
+		near(at('VN', 1948)! / at('VN', 1942)!, 3935 / 191, 1e-4);
+		// 45, 55 or 56 and 100 in 1948, 1949 and 1953: the 14th issue's 35 for 1949 is 1948's.
+		near(at('VN', 1953)! / at('VN', 1949)!, 100 / 56, 0.02);
+		near(at('VN', 1973)! / at('VN', 1970)!, 2.14, 1e-4);
+		near(at('VN', 1970)! / at('VN', 1961)!, 590 / 90, 1e-3);
+		expect([place('VN', 1945), place('VN', 1970)]).toEqual(['Saigon', 'Saigon']);
+		expect(run(100, 'X-SVP', 1960, 'X-SVP', 1970)).toMatchObject({ ok: true, tier: 'C' });
+		// The đồng of 1978, the North's, gets nothing from it.
+		expect(run(100, 'X-SVP', 1970, 'VND', 2020).ok).toBe(false);
+		expect(run(100, 'VNN', 1979, 'VNN', 1984).ok).toBe(false);
+	});
+
+	it('has Jakarta’s prices for 1948–59 at D (R-018)', () => {
+		near(at('ID', 1960)! / at('ID', 1953)!, 169 / 39, 1e-4);
+		expect([tier('ID', 1950), place('ID', 1957), at('ID', 1949)]).toEqual(['D', 'Jakarta', null]);
+	});
+
+	it('has Aden’s prices for South Yemen, apart from Yemen’s (R-021)', () => {
+		near(amount(run(100, 'YDD', 1970, 'YDD', 1989)), (100 * 366) / 105, 1e-4);
+		near(amount(run(100, 'YDD', 1965, 'YDD', 1967)), (100 * 109) / 104, 1e-4);
+		near(at('YD', 1985)! / at('YD', 1984)!, 353 / (264 * 1.278), 1e-4);
+		expect(run(100, 'YDD', 1967, 'YDD', 1970).ok).toBe(false);
+		expect(run(100, 'YDD', 1980, 'YER', 2010).ok).toBe(false);
+		expect(tier('YD', 1980)).toBe('C');
+		expect(place('YD', 1980)).toBe('Aden');
+		expect(history.cpi.YE!.start).toBe(1990);
 	});
 });
 

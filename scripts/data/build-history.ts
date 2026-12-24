@@ -211,6 +211,7 @@ import {
 	YEARBOOK_CPI,
 	type YearbookCpi
 } from './sources/un-yearbooks.js';
+import { china1912, polandOccupied } from './sources/city-prices.js';
 import { imfPars } from './sources/imf-par.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -339,6 +340,15 @@ const SHORT: Record<string, string> = {
 	'un-syb-1974': 'the UN Statistical Yearbook 1974',
 	'un-syb-1979': 'the UN Statistical Yearbook 1979/80',
 	'un-syb-1948': 'the UN Statistical Yearbook 1948',
+	'un-city-prices': 'the UN Statistical Yearbook',
+	'statbel-1980': 'Belgium’s statistics office',
+	'ires-leuven-1952': 'the Leuven Institute for Economic Research',
+	'bcs-manila-1954': 'the Philippine Bureau of the Census and Statistics',
+	'destatis-ydr-1970': 'the Federal Statistical Office’s report on Southern Yemen (1970)',
+	'wb-ydr-1976': 'the World Bank’s report of 1976',
+	'wb-ydr-agriculture': 'the World Bank’s memorandum on farming in South Yemen',
+	'escwa-sa-1987': 'the ESCWA Statistical Abstract (1987)',
+	'wb-yemen-1992': 'the World Bank’s report of 1992',
 	'faostat-cp': 'FAOSTAT',
 	'sy-psc-2026': 'Syria’s statistics commission',
 	'wb-mpo-er': 'the World Bank’s Macro Poverty Outlook',
@@ -1661,6 +1671,13 @@ const unCapital = (_y: Year, e: EconomyId): Omit<PricePlace, 'from' | 'to'> | un
 	return place ? { place, kind: 'city', measure: 'basket' } : undefined;
 };
 
+/** Aden stands in for South Yemen (R-021). */
+const aden = (): Omit<PricePlace, 'from' | 'to'> => ({
+	place: 'Aden',
+	kind: 'city',
+	measure: 'basket'
+});
+
 const PLACE_OF: Record<
 	SourceId,
 	(year: Year, economy: EconomyId) => Omit<PricePlace, 'from' | 'to'> | undefined
@@ -1705,6 +1722,24 @@ const PLACE_OF: Record<
 	}),
 	'lon-syb-1942-44': (_y, e) =>
 		e === 'VN' ? { place: 'Saigon', kind: 'city', measure: 'basket' } : undefined,
+	// R-018, R-020, R-021.
+	'un-city-prices': (_y, e) => ({
+		place: e === 'ID' ? 'Jakarta' : 'Saigon',
+		kind: 'city',
+		measure: 'basket'
+	}),
+	'un-syb-1948': (_y, e) =>
+		e === 'VN' || e === 'MM'
+			? { place: e === 'VN' ? 'Saigon' : 'Rangoon', kind: 'city', measure: 'basket' }
+			: undefined,
+	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
+	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
+	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),
+	'destatis-ydr-1970': aden,
+	'wb-ydr-1976': aden,
+	'wb-ydr-agriculture': aden,
+	'escwa-sa-1987': aden,
+	'wb-yemen-1992': aden,
 	'schuyler-1876': () => ({ place: 'Katta-Kurgan', kind: 'city', measure: 'basket' }),
 	// Britain's index inside Scotland's series (R-040).
 	'clio-cpi': (_y, e) =>
@@ -2839,8 +2874,10 @@ async function main() {
 				tier: 'C',
 				note: 'Warsaw, part of the year, chained at 1938. Source: the UN Statistical Yearbook 1951, table 155, p. 429.'
 			});
+			polandOccupied(base);
 			joinRuns(e, base);
 		}
+		if (e === 'CN') china1912(base);
 		if (e === 'MU') joinRuns(e, base);
 		if (splits.length)
 			curatedBreaks.set(

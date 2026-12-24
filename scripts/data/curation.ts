@@ -62,6 +62,7 @@ import {
 	stepAverage,
 	yearlyPremiums
 } from './island-premiums.js';
+import { MANILA_1954 } from './sources/city-prices.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -8504,6 +8505,18 @@ export const CPI_DOUBTS: {
 	why: string;
 	cite: Citation;
 }[] = [
+	// R-007. Meisel, table 3.2: 318% by Pardo's index, 262.5% by a labourer's daily wage.
+	{
+		economy: 'CO',
+		years: [1902, 1902],
+		tier: 'D',
+		why: 'Clio Infra has prices falling 29% in 1902, during the Thousand Days’ War. An index for Bogotá, in paper pesos, has them rising 318% that year. This series is probably in coin, so it can’t be checked against that, and the fall is unconfirmed.',
+		cite: book(
+			'meisel-1994',
+			167,
+			'el año en que los precios subieron más fue 1902, cuando se elevaron en 318%'
+		)
+	},
 	// R-115, the user's decision of 2026-12-18.
 	{
 		economy: 'HT',
@@ -8717,6 +8730,9 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 			])
 		])
 	),
+	// Manila's official index: 691.5, 521.7 and 387.2 in 1945–47 (1941 = 100).
+	'cpi.PH:1946': MANILA_1954,
+	'cpi.PH:1947': MANILA_1954,
 	'fx.VNN:1985': wiki(
 		'Vietnamese đồng',
 		'On 14 September 1985, the dong was revalued again, with one new dong worth 10 old dong.'

@@ -73,7 +73,8 @@ function checkSeries(
 			problems.push(`${kind}.${key}: segment ${from}–${to} source index ${src} out of range`);
 		if (note !== undefined && !h.notes?.[note])
 			problems.push(`${kind}.${key}: segment ${from}–${to} note index ${note} out of range`);
-		if (!['A', 'B', 'C', 'D'].includes(tier))
+		// E only for prices: Warsaw 1940–44 (R-020).
+		if (!['A', 'B', 'C', 'D', ...(kind === 'cpi' ? ['E'] : [])].includes(tier))
 			problems.push(`${kind}.${key}: segment ${from}–${to} tier ${tier}`);
 		for (let y = from; y <= to; y++) {
 			if (tierOf.has(y)) problems.push(`${at(y)}: covered by two segments`);
