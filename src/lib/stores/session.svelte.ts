@@ -13,7 +13,6 @@ import {
 	loadDetails as defaultLoadDetails,
 	loadSummary as defaultLoadSummary
 } from '#lib/data/loader.js';
-import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
 import { readSavedRates, saveRates } from '#lib/data/rates/saved.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
 import type { AssetPack } from '#lib/domain/assets.js';
@@ -29,6 +28,11 @@ import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
 import { ConverterState, DEFAULTS } from './converter.svelte.js';
 
 type Fetch = typeof fetch;
+type LoadLiveRates = typeof import('#lib/data/rates/live.js').loadLiveRates;
+
+/** Its script comes after the page's own (N1), which shows the bundled rates meanwhile. */
+const defaultLoadLiveRates: LoadLiveRates = async (...args) =>
+	(await import('#lib/data/rates/live.js')).loadLiveRates(...args);
 
 export interface SessionDeps {
 	fetch: Fetch;
@@ -37,7 +41,7 @@ export interface SessionDeps {
 	loadAssets: (fetch: Fetch) => Promise<AssetPack>;
 	loadSummary: (fetch: Fetch) => Promise<Summary>;
 	loadDetails: (fetch: Fetch) => Promise<Details>;
-	loadLiveRates: typeof defaultLoadLiveRates;
+	loadLiveRates: LoadLiveRates;
 	hasTemporal: () => boolean;
 	/** Whether the browser has a connection, as far as it knows. */
 	online: () => boolean;

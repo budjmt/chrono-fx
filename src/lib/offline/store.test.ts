@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { dataVersions, resolvePacks } from '../../../scripts/build/packs.js';
 import { PACKS } from '#lib/data/packs.js';
-import { fetchFile, fileFor, fileUrl, OutdatedError, type PackFile } from './store.js';
+import { OutdatedError } from './outdated.js';
+import { fetchFile, fileFor, fileUrl, type PackFile } from './store.js';
 
 const BASE = 'https://example.org/chrono-fx/';
 const body = '{"version":"history-1"}';

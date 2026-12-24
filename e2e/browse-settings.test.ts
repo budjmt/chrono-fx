@@ -12,6 +12,8 @@ async function ready(page: Page, url = '/') {
 
 /** On a phone the browser's filters fold away behind a button. */
 async function showFilters(dialog: Locator) {
+	// It is made when first opened.
+	await expect(dialog).toBeVisible();
 	const toggle = dialog.getByRole('button', { name: /^Filters/ });
 	if (await toggle.isVisible()) await toggle.click();
 }

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import type { Currency } from '#lib/domain/types.js';
@@ -40,6 +40,12 @@ function setup(filter?: (c: Currency) => boolean) {
 	return { onchange, trigger: screen.getByRole('button', { name: /Source currency/ }) };
 }
 
+/** Click it, and wait for the list, which loads apart from the button. */
+async function open(trigger: HTMLElement) {
+	await fireEvent.click(trigger);
+	await waitFor(() => expect(screen.getByRole('combobox')).toHaveFocus());
+}
+
 describe('CurrencyPicker', () => {
 	it('shows the selected currency', () => {
 		const { trigger } = setup();
@@ -49,7 +55,7 @@ describe('CurrencyPicker', () => {
 
 	it('opens a combobox with grouped options (S2)', async () => {
 		const { trigger } = setup();
-		await fireEvent.click(trigger);
+		await open(trigger);
 		const box = screen.getByRole('combobox');
 		expect(box).toHaveFocus();
 		const options = screen.getAllByRole('option');
@@ -59,7 +65,7 @@ describe('CurrencyPicker', () => {
 
 	it('filters by query and selects with the keyboard (S1, S6)', async () => {
 		const { trigger, onchange } = setup();
-		await fireEvent.click(trigger);
+		await open(trigger);
 		const box = screen.getByRole('combobox');
 		await fireEvent.input(box, { target: { value: 'sterl' } });
 		expect(screen.getAllByRole('option')).toHaveLength(1);
@@ -70,7 +76,7 @@ describe('CurrencyPicker', () => {
 
 	it('moves the active option with arrow keys', async () => {
 		const { trigger } = setup();
-		await fireEvent.click(trigger);
+		await open(trigger);
 		const box = screen.getByRole('combobox');
 		await fireEvent.input(box, { target: { value: '' } });
 		await fireEvent.keyDown(box, { key: 'ArrowDown' });
@@ -80,7 +86,7 @@ describe('CurrencyPicker', () => {
 
 	it('closes on Escape', async () => {
 		const { trigger } = setup();
-		await fireEvent.click(trigger);
+		await open(trigger);
 		await fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
 		expect(screen.queryByRole('combobox')).toBeNull();
 		expect(trigger).toHaveFocus();
@@ -97,7 +103,7 @@ describe('CurrencyPicker', () => {
 			common: ['EUR', 'GBP'],
 			onchange: vi.fn()
 		});
-		await fireEvent.click(screen.getByRole('button', { name: /Target currency/ }));
+		await open(screen.getByRole('button', { name: /Target currency/ }));
 		const labels = screen.getAllByRole('presentation').map((e) => e.textContent?.trim());
 		expect(labels).toEqual(['Favorites', 'Recent', 'Common', 'Current']);
 		expect(screen.getAllByRole('option').map((o) => o.textContent?.match(/[A-Z]{3}/)?.[0])).toEqual(
@@ -115,7 +121,7 @@ describe('CurrencyPicker', () => {
 			onchange: vi.fn(),
 			onbrowse
 		});
-		await fireEvent.click(screen.getByRole('button', { name: /Target currency/ }));
+		await open(screen.getByRole('button', { name: /Target currency/ }));
 		await fireEvent.click(screen.getByRole('button', { name: /Browse all currencies/ }));
 		expect(onbrowse).toHaveBeenCalled();
 		expect(screen.queryByRole('combobox')).toBeNull();
@@ -123,7 +129,7 @@ describe('CurrencyPicker', () => {
 
 	it('respects the filter', async () => {
 		const { trigger } = setup((x) => x.validTo === undefined);
-		await fireEvent.click(trigger);
+		await open(trigger);
 		await fireEvent.input(screen.getByRole('combobox'), { target: { value: 'mark' } });
 		expect(screen.queryAllByRole('option')).toHaveLength(0);
 		expect(screen.getByText(/No currencies match/)).toBeInTheDocument();

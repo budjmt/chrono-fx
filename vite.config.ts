@@ -1,6 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
+import { firstPageGroups } from './scripts/build/first-page.js';
 import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.js';
 
 /**
@@ -52,6 +53,19 @@ export default defineConfig(({ mode }) => {
 				})
 			})
 		],
+		...(!file && {
+			environments: {
+				client: {
+					build: {
+						rolldownOptions: {
+							output: {
+								codeSplitting: { groups: firstPageGroups }
+							}
+						}
+					}
+				}
+			}
+		}),
 		// file:// pages can't load fonts or the icon sprite from sibling files either, so inline them.
 		...(file && {
 			build: {

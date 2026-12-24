@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { expect, test as base, type BrowserContext, type Page } from '@playwright/test';
 import { servePages, type PagesServer } from '../scripts/dev/pages-server.js';
+import { PACKS } from '../src/lib/data/packs.js';
 import { bundled, PROVIDERS } from './helpers.js';
 
 /**
@@ -54,6 +55,8 @@ test('works offline after the first visit, and says how old the rates are', asyn
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await expect(page.locator('.summary')).toContainText('EUR');
 	await expect(page.locator('.result')).toContainText(`Rates from ${bundled.date} (offline).`);
+	// SvelteKit's version reaches the page's code (scripts/build/first-page.ts).
+	expect(await build(page)).toMatch(/^\d+$/);
 	// The parts of the page that load late, and the icons.
 	await page.getByRole('button', { name: 'Settings' }).click();
 	await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
@@ -119,13 +122,14 @@ function newBuild(site: PagesServer) {
 	const { version } = JSON.parse(history.toString()) as { version: string };
 	const next = Buffer.from(history.toString().replace(version, 'history-newer'));
 	const digest = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+	const [was, now] = [digest(history), digest(next)];
 	const text = (body: Buffer) =>
 		Buffer.from(
 			body
 				.toString()
 				.replaceAll(old, `${old}-newer`)
 				.replaceAll(version, 'history-newer')
-				.replaceAll(digest(history), digest(next))
+				.replaceAll(was, now)
 				.replaceAll('_app/immutable/', '_app/immutable-newer/')
 		);
 	site.deploy((path) => {
@@ -133,7 +137,7 @@ function newBuild(site: PagesServer) {
 		if (path.startsWith('/_app/immutable/')) return { path: '/gone' };
 		return {
 			path: path.replace('/_app/immutable-newer/', '/_app/immutable/'),
-			...(/\.(js|html|css)$|\/$/.test(path) && { edit: text })
+			...(/^[^.]*$|\.(js|html|css)$|^\/catalog\//.test(path) && { edit: text })
 		};
 	});
 	return `${old}-newer`;
@@ -160,7 +164,8 @@ test('an open page never gets a newer build’s data', async ({ page, site }) =>
 	await expect(notice).toBeVisible();
 	await expect(page.locator('.summary')).not.toContainText('1990');
 	await page.getByRole('button', { name: 'Load again' }).click();
-	await expect.poll(() => build(page)).toBe(next);
+	// The new build's worker first stores the whole of it, slowly under these tests' routes.
+	await expect.poll(() => build(page), { timeout: 20_000 }).toBe(next);
 	await expect(page.locator('.summary')).toContainText('1990');
 	await expect(notice).toBeHidden();
 });
@@ -202,6 +207,9 @@ test('a new build is used from the next load, whole, with the data kept offline 
 	expect(kept[0]).toContain('history-newer');
 });
 
+/** Those in "everything": all but the ones to tick. Each is one file. */
+const DATA_PACKS = PACKS.filter((p) => !p.optional).length;
+
 const settings = async (page: Page) => {
 	await page.getByRole('button', { name: 'Settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Settings' });
@@ -220,11 +228,13 @@ test('downloads everything for offline use, showing the size first, and removes 
 	await download.click();
 	await expect(offline.getByRole('status')).toContainText('now works offline');
 	await expect(download).toBeHidden();
-	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(4);
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(DATA_PACKS);
 
 	await context.setOffline(true);
 	await page.goto(site.url + PINNED);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+	await page.goto(`${site.url}?from=USDC&fromYear=2023-03-11&to=USD&toYear=2023-03-11&amount=100`);
+	await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('97.06');
 	await page.getByRole('button', { name: 'Browse currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 	await expect(dialog.getByRole('button', { name: /^Details of / }).first()).toBeVisible();
@@ -239,7 +249,7 @@ test('downloads everything for offline use, showing the size first, and removes 
 		(await (await caches.open('chronofx-data-v1')).keys()).map((r) => r.url)
 	);
 	expect(left).toEqual([]);
-	await page.reload();
+	await page.goto(site.url + PINNED);
 	await expect(page.locator('.result')).toContainText('Couldn’t load historical data');
 });
 
@@ -249,10 +259,12 @@ test('a download that fails part way keeps what arrived, and can go on', async (
 	site.deploy((path) => (path.endsWith('/details.json') ? { path: '/gone' } : {}));
 	const offline = await settings(page);
 	await offline.getByRole('button', { name: /^Download everything/ }).click();
-	await expect(offline.getByRole('status')).toContainText('1 of 4 files couldn’t be downloaded');
-	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(3);
+	await expect(offline.getByRole('status')).toContainText(
+		`1 of ${DATA_PACKS} files couldn’t be downloaded`
+	);
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(DATA_PACKS - 1);
 	site.deploy(() => ({}));
 	await offline.getByRole('button', { name: /^Download everything/ }).click();
 	await expect(offline.getByRole('status')).toContainText('now works offline');
-	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(4);
+	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(DATA_PACKS);
 });

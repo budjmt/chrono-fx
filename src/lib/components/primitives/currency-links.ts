@@ -7,7 +7,8 @@ import type { CurrencyNames } from '#lib/format/currency-links.js';
  * the browse dialog, whose links change what it shows.
  */
 export interface CurrencyLinks {
-	names: CurrencyNames;
+	/** Undefined until its script is in (N1): names are plain text until then. */
+	readonly names: CurrencyNames | undefined;
 	/** "Ghanaian Cedi", for the tooltip over a code. */
 	nameOf: (id: CurrencyId) => string;
 	open: (id: CurrencyId) => void;

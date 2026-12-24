@@ -1,20 +1,21 @@
-import { asset } from '$app/paths';
+import { asset, resolve } from '$app/paths';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type {
 	Catalog,
+	CatalogPictures,
 	Details,
 	History,
+	ImageCredit,
 	Monthly,
 	RateSnapshot,
 	Summary
 } from '#lib/domain/types.js';
 
-import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/store.js';
+import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/outdated.js';
 import { update } from '#lib/offline/update.svelte.js';
 
 type Fetch = typeof fetch;
 
-export const CATALOG_PATH = 'data/core/catalog.json' as const;
 export const RATES_PATH = 'data/rates/latest.json' as const;
 export const HISTORY_PATH = 'data/core/history.json' as const;
 export const MONTHLY_PATH = 'data/core/monthly.json' as const;
@@ -23,7 +24,6 @@ export const DETAILS_PATH = 'data/core/details.json' as const;
 export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
 
 type DataPath =
-	| typeof CATALOG_PATH
 	| typeof RATES_PATH
 	| typeof HISTORY_PATH
 	| typeof MONTHLY_PATH
@@ -60,7 +60,28 @@ export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
 	if (BUNDLED_DATA) {
 		return (await import('../../../static/data/core/catalog.json')).default as unknown as Catalog;
 	}
-	return getJson<Catalog>(fetch, CATALOG_PATH);
+	// Without its pictures, which `loadPictures` fetches.
+	const res = await fetch(resolve('/catalog/core.json'));
+	if (!res.ok) throw new Error(`Failed to load the catalog: HTTP ${res.status}`);
+	return (await res.json()) as Catalog;
+}
+
+/**
+ * The currencies' pictures and their credits, put into `catalog`, which the page has without them
+ * (the single-file build has them already). Returns the credits.
+ */
+export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<ImageCredit[]> {
+	if (BUNDLED_DATA || catalog.imageCredits) return catalog.imageCredits ?? [];
+	const res = await fetch(resolve('/catalog/pictures.json'));
+	if (!res.ok) throw new Error(`Failed to load the pictures: HTTP ${res.status}`);
+	const pictures = (await res.json()) as CatalogPictures;
+	if (pictures.version !== catalog.version) {
+		update.outdated = true;
+		throw new OutdatedError('catalog/pictures.json');
+	}
+	for (const c of catalog.currencies) if (pictures.images[c.id]) c.images = pictures.images[c.id];
+	catalog.imageCredits = pictures.imageCredits;
+	return pictures.imageCredits;
 }
 
 /** The build-time fallback snapshot. Live rates come from `rates/live.ts`. */

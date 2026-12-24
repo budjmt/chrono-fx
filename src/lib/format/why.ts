@@ -3,7 +3,7 @@
  * weakest ones), for the flyouts on reliability badges and on the slider legend.
  */
 import { displayCode } from '#lib/data/catalog.js';
-import { CONTEXT } from '#lib/data/source-context.js';
+import { sourceNotes } from '#lib/data/source-notes.svelte.js';
 import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionResult, Step, StepBasis, Tier, Year } from '#lib/domain/types.js';
 
@@ -31,7 +31,7 @@ function basisReason(b: StepBasis, ctx: WhyContext, years: boolean): Reason {
 			? `${displayCode(b.key)} exchange rate`
 			: `${ctx.economyName(b.key)} consumer prices`;
 	const when = years ? (b.month ? formatPeriod(parsePeriod(b.month)!) : span(b.from, b.to)) : '';
-	const c = CONTEXT[b.source];
+	const c = sourceNotes.of(b.source);
 	// A source's note on where its rating differs explains a rating other than its usual one.
 	const detail = [b.note, c && c.tier !== b.tier ? clauseFor(c.tierNote, b.tier) : undefined]
 		.filter(Boolean)

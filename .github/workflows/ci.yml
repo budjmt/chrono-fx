@@ -23,6 +23,8 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm build
+      # The first page's scripts and data, against docs/spec.md N1.
+      - run: pnpm perf:budget
       # The single-file build opened from disk (file://) is its own target; build it too.
       - run: pnpm build:file
 

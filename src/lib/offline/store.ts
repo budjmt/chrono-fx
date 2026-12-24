@@ -8,6 +8,8 @@
  *    A file is checked against the digest the build recorded before it is stored or used, so code
  *    never gets data of another build, whatever the server or a cache in between sends.
  */
+import { OutdatedError } from './outdated.js';
+
 export interface PackFile {
 	/** Under the site's base: `data/core/history.json`. */
 	path: string;
@@ -31,17 +33,6 @@ export const DATA_CACHE = 'chronofx-data-v1';
 
 /** Asks the network for a file without the service worker keeping it too: the page will. */
 export const DOWNLOAD_HEADER = 'x-chronofx-download';
-
-/** The status the service worker answers with when only another build's data can be had. */
-export const OUTDATED_STATUS = 409;
-
-/** The file on the server is another build's: this page or worker is out of date (or ahead). */
-export class OutdatedError extends Error {
-	constructor(path: string) {
-		super(`${path} is from another version of the site`);
-		this.name = 'OutdatedError';
-	}
-}
 
 /** A file's address, version included: also its key in the data cache. */
 export const fileUrl = (file: PackFile, base: string): string =>

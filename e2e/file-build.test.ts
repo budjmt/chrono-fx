@@ -78,7 +78,10 @@ test.describe('single-file build (file://)', () => {
 					if (shown(header) && !shown(panel)) seen.push('header alone');
 					const card = document.querySelector<HTMLElement>('.card');
 					if (card && getComputedStyle(card).visibility === 'visible') {
-						const names = [...card.querySelectorAll('.trigger')].map((t) => t.textContent);
+						// Those in sight: the closed calculation's steps are filled in later.
+						const names = [...card.querySelectorAll('.trigger')]
+							.filter((t) => t.checkVisibility())
+							.map((t) => t.textContent);
 						const now = `${names.join(' → ').replace(/\s+/g, ' ')} ${Math.round(card.offsetHeight / 8)}`;
 						if (seen.at(-1) !== now) seen.push(now);
 					}

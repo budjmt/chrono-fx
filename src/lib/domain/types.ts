@@ -839,6 +839,14 @@ export interface Catalog {
 	sources: Source[];
 }
 
+/** The part of the catalog that loads after the page (src/lib/data/catalog-parts.server.ts). */
+export interface CatalogPictures {
+	/** The catalog's. */
+	version: string;
+	images: Record<CurrencyId, CurrencyImage[]>;
+	imageCredits: ImageCredit[];
+}
+
 /** One currency's current rate, expressed as units per 1 USD. */
 export interface CurrentRate {
 	perUsd: number;

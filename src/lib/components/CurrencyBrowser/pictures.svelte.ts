@@ -1,5 +1,7 @@
 import { asset } from '$app/paths';
-import type { Currency, CurrencyImage, ImageCredit } from '#lib/domain/types.js';
+import type { CurrencyImage, ImageCredit } from '#lib/domain/types.js';
+
+export { isIcon, picturesOf } from './picture-list.js';
 
 /**
  * Where a currency's pictures (I4) come from at full size: current flags are flag-icons SVGs,
@@ -77,20 +79,6 @@ export function pictureSrc(
 	if (credit?.local) return pictureUrl(credit.local);
 	return credit ? commonsImage(credit.file, width) : i.flag ? flagUrls[i.flag] : undefined;
 }
-
-/** Whether the picture is the currency's icon, of which the sprite holds a small copy. */
-export const isIcon = (c: Currency, i: CurrencyImage | undefined): boolean =>
-	!!c.icon &&
-	!!i &&
-	i.kind === c.icon.kind &&
-	(i.credit !== undefined ? i.credit === c.icon.credit : i.flag === c.icon.flag);
-
-/** Every picture of the currency, newest first (the build sorts them). */
-export const picturesOf = (c: Currency): CurrencyImage[] =>
-	c.images ??
-	(c.icon
-		? [{ kind: c.icon.kind, alt: c.icon.alt, credit: c.icon.credit, flag: c.icon.flag }]
-		: []);
 
 export const PICTURE_KIND: Record<CurrencyImage['kind'], string> = {
 	flag: 'Flag',

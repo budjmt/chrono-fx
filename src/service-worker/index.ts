@@ -1,7 +1,7 @@
 /**
  * The service worker (docs/spec.md U7, U8): the site works offline after the first visit, and data
  * fetched once is kept. SvelteKit builds it and lists the build's files (`$app/manifest`); the page
- * registers it (src/lib/offline/offline.svelte.ts). The single-file build has none.
+ * registers it (src/lib/offline/update.svelte.ts). The single-file build has none.
  *
  * An update never mixes builds:
  *  - The pages, scripts and styles of a build are stored together before it is used, and a page is
@@ -20,11 +20,10 @@ import {
 	fetchFile,
 	fileFor,
 	fileUrl,
-	OUTDATED_STATUS,
-	OutdatedError,
 	SHELL_PREFIX,
 	type PackFile
 } from '#lib/offline/store.js';
+import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/outdated.js';
 
 const SHELL = `${SHELL_PREFIX}${version}`;
 /** The site's root, ending in a slash: GitHub Pages serves it from a folder. */
@@ -32,7 +31,14 @@ const BASE = new URL('./', self.location.href).href;
 const url = (path: string) => new URL(path.replace(/^\//, ''), BASE).href;
 
 const files = packs.flatMap((p) => p.files);
-const PAGES = new Set(prerendered.map((p) => url(p.path)));
+/** The pages, and the pictures' credits. The other data made with them is in the pages. */
+const PAGES = new Set(
+	prerendered.map((p) => url(p.path)).filter((u) => !/\.[a-z]+$/.test(new URL(u).pathname))
+);
+const PRERENDERED = new Set([...PAGES, url('catalog/pictures.json')]);
+/** How a page, and a data file made with it, say which build they are of. */
+const APP_VERSION = `<meta name="app-version" content="${version}"`;
+const BUILD = `"build":"${version}"`;
 /** Files outside the build's hashed ones that the pages use. The data is in the pages or packs. */
 const EXTRAS = assets.map((a) => url(a.path)).filter((u) => !/\/(data|pictures)\//.test(u));
 const IMMUTABLE = new Set(immutable.map((f) => url(f.path)));
@@ -51,16 +57,14 @@ async function storeShell() {
 			await (had ? shell.put(u, had) : add(u));
 		}),
 		...EXTRAS.map((u) => add(u, { cache: 'no-cache' })),
-		...[...PAGES].map(async (u) => {
+		...[...PRERENDERED].map(async (u) => {
 			const res = await fetch(u, { cache: 'no-cache' });
-			const html = await res.text();
+			const body = await res.text();
 			// While a new build is going up, the server can still send the old one's page.
-			if (!res.ok || !html.includes(`<meta name="app-version" content="${version}"`))
+			if (!res.ok || !(body.includes(APP_VERSION) || body.includes(BUILD)))
 				throw new Error(`${u} is not of build ${version}`);
-			await shell.put(
-				u,
-				new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
-			);
+			const type = u.endsWith('.json') ? 'application/json' : 'text/html; charset=utf-8';
+			await shell.put(u, new Response(body, { headers: { 'content-type': type } }));
 		})
 	]);
 }
@@ -75,7 +79,11 @@ async function renewData() {
 			return file && !had.has(fileUrl(file, BASE)) ? [file] : [];
 		})
 	);
-	for (const file of stale) await data.put(fileUrl(file, BASE), await fetchFile(file, BASE));
+	for (const file of stale) {
+		const res = await fetchFile(file, BASE);
+		// No room for both versions: the update matters more.
+		await data.put(fileUrl(file, BASE), res).catch(() => {});
+	}
 }
 
 self.addEventListener('install', (event) => {
@@ -155,6 +163,10 @@ self.addEventListener('fetch', (event) => {
 	if (request.headers.has(DOWNLOAD_HEADER)) return;
 	const file = fileFor(request.url, BASE, files);
 	if (file) event.respondWith(pack(file, request));
-	else if (IMMUTABLE.has(origin + pathname) || EXTRAS.includes(origin + pathname))
+	else if (
+		IMMUTABLE.has(origin + pathname) ||
+		PRERENDERED.has(origin + pathname) ||
+		EXTRAS.includes(origin + pathname)
+	)
 		event.respondWith(caches.match(origin + pathname).then((r) => r ?? fetch(request)));
 });

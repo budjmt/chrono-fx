@@ -33,9 +33,11 @@
 		history?: History;
 		/** Called when the panel opens, so the page can load the history data. */
 		onopen?: () => void;
+		/** Open from the start. */
+		start?: boolean;
 	}
 
-	let { sources, history, locale, onopen }: Props = $props();
+	let { sources, history, locale, onopen, start = false }: Props = $props();
 
 	let open = $state(false);
 	let query = $state('');
@@ -441,7 +443,7 @@
 	</ul>
 {/snippet}
 
-<details class="sources disclosure" bind:this={details} ontoggle={toggle}>
+<details class="sources disclosure" open={start} bind:this={details} ontoggle={toggle}>
 	<summary>
 		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
 			<path d="M5 2.5 11 8l-6 5.5z" />

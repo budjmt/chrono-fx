@@ -389,7 +389,14 @@
 
 	// A currency named in here is shown here.
 	const outer = currencyLinks();
-	if (outer) setCurrencyLinks({ ...outer, open: (id) => void showDetails(id) });
+	if (outer)
+		setCurrencyLinks({
+			get names() {
+				return outer.names;
+			},
+			nameOf: outer.nameOf,
+			open: (id) => void showDetails(id)
+		});
 
 	/**
 	 * The browser's Back (a phone's back gesture) goes back through the currencies viewed, then
