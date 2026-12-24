@@ -198,7 +198,8 @@ import {
 	ZW_MONTHS,
 	type ClioReplaced
 } from './sources/stale-cpi.js';
-import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
+import { HYPERINFLATIONS, zwParallelYears } from './sources/hyperinflations.js';
+import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
@@ -293,6 +294,11 @@ const SHORT: Record<string, string> = {
 	'nicb-1927': 'Benő Gál’s index (National Industrial Conference Board 1927)',
 	'botos-2016': 'Varga’s price index (Botos 2016)',
 	'nielsen-2004': 'Nielsen (2004)',
+	'imf-cr-05-359': 'The IMF',
+	'wb-gnb-1982': 'the World Bank’s report of 1982',
+	'wb-gnb-1992': 'The World Bank',
+	'lon-memorandum-1926-pl': 'Poland’s statistical office',
+	'shanghai-prices-1958': 'the compilation of Shanghai prices of 1958',
 	'danyi-2022': 'Danyi (2022)',
 	'marton-2012': 'the Hungarian Statistical Office (Marton 2012)',
 	'bundesbank-ppe': 'the Bundesbank',
@@ -1442,7 +1448,15 @@ const OWN_NAMES: Record<string, string> = {
 };
 
 /** Sources that give what people paid, not the official rate. */
-const MARKET_RATES = new Set(['wb-dec-fx', 'zw-parallel', 'pwt-xr', 'nielsen-2004']);
+const MARKET_RATES = new Set([
+	'wb-dec-fx',
+	'zw-parallel',
+	'pwt-xr',
+	'nielsen-2004',
+	'imf-cr-05-359',
+	'wb-gnb-1992',
+	'shanghai-prices-1958'
+]);
 
 const WEO_ONLY =
 	'The only index we have for this country. Early years can be the IMF staff’s estimates, which it doesn’t mark.';
@@ -2015,15 +2029,17 @@ async function main() {
 		addFx(id, year, { ...r, priority: 1.5, area: id === 'YUM' ? 'RS' : 'YU' });
 
 	// Zimbabwe's parallel market (sources/hyperinflations.ts), where the official rate was nominal.
-	for (const { id, year, value } of zwParallelYears())
+	for (const { id, year, value, source, note } of zwParallelYears())
 		addFx(id, year, {
 			value,
-			source: 'zw-parallel',
+			source,
 			tier: 'D',
 			priority: 0.5,
 			area: 'ZW',
-			note: ZW_YEAR_NOTE
+			note
 		});
+	// Austria 1921, Hungary 1922–24, Poland 1922, China 1947, and what a dollar cost in Guinea-Bissau 1987–90.
+	for (const { id, year, ...r } of INFLATION_FX) addFx(id, year, { ...r, priority: 0.4 });
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
 	addFx('X-DEG', 1914, {
@@ -2877,6 +2893,14 @@ async function main() {
 				note: 'Warsaw, part of the year, chained at 1938. Source: the UN Statistical Yearbook 1951, table 155, p. 429.'
 			});
 			polandOccupied(base);
+			// 1922 and 1923 from wholesale prices (R-029).
+			for (const [y, share] of Object.entries(PL_OF_1924))
+				base.set(Number(y), {
+					value: base.get(1924)!.value * share,
+					source: 'lon-memorandum-1926-pl',
+					tier: 'D',
+					note: PL_YEAR_NOTE
+				});
 			joinRuns(e, base);
 		}
 		if (e === 'CN') china1912(base);

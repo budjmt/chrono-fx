@@ -113,12 +113,69 @@ describe('golden: months', () => {
 		const r = run(100, 'USD@1924-06', 'X-ATK@1924-06', 'cti');
 		near(amount(r), 100 * (100 / 0.0014), 1e-5);
 		expect(r).toMatchObject({ tier: 'B' });
-		// December 1921 is D: another series is twice as high.
-		expect(run(100, 'USD@1921-12', 'X-ATK@1921-12', 'cti')).toMatchObject({ tier: 'D' });
+		// December 1921, 0.0387 cents: the Bulletins of the time agree, so it is no longer D, but prices
+		// rose by three quarters that month.
+		const december = run(100, 'USD@1921-12', 'X-ATK@1921-12', 'cti');
+		near(amount(december), 100 * (100 / 0.0387), 1e-5);
+		expect(december).toMatchObject({ tier: 'C' });
+		// January 1921, halfway between 0.200 and 0.340.
+		const january = run(100, 'USD@1921-01', 'X-ATK@1921-01', 'cti');
+		near(amount(january), 100 * (100 / 0.27), 1e-5);
+		expect(january).toMatchObject({ tier: 'C' });
 		// The change of unit to the schilling applies once; whole years are unchanged.
 		near(amount(run(100, 'X-ATK@1922-08', 'X-ATC@1925')), 0.0232934, 1e-4);
 		near(amount(run(100, 'X-ATK@1922', 'X-ATC@1925')), 0.0298935, 1e-4);
 		expect(monthly.cpi.AT).toBeDefined();
+	});
+
+	it('Hungary 1921–24 (Gál’s index in Botos 2015; Federal Reserve Bulletin, January 1928, p. 57; R-029)', () => {
+		// 0.0381 US cents a korona in February 1923, 0.0011 in June 1924.
+		near(amount(run(1, 'USD@1923-02', 'X-HUK@1923-02', 'cti')), 100 / 0.0381, 1e-5);
+		near(amount(run(1, 'USD@1924-06', 'X-HUK@1924-06', 'cti')), 100 / 0.0011, 1e-5);
+		// Prices, the middle of each month: 98,175 in June 1923, 292,585 in August.
+		near(rise('X-HUK', '1923-06', '1923-08'), 292585.2 / 98175.1, 1e-4);
+		expect(run(1, 'X-HUK@1922-02', 'X-HUK@1922-03')).toMatchObject({ tier: 'C' });
+	});
+
+	it('Poland 1921–24 (League of Nations 1926, table VIII, p. 198; the same Bulletin, pp. 58–59; R-029)', () => {
+		// Wholesale prices, January 1914 = 100: 1,881,410 in June 1923, 142,300,700 in December.
+		near(rise('X-PLM', '1923-06', '1923-12'), 142_300_700 / 1_881_410, 1e-4);
+		// Across the reform, from 109.0 in złoty in April 1924 to 104.0 in May.
+		near(amount(run(1_800_000, 'X-PLM@1924-04', 'X-PLL@1924-05')), 104 / 109, 0.001);
+		// January 1924: 0.0116 cents per thousand marks. June: 19.2928 cents a złoty.
+		near(amount(run(1, 'USD@1924-01', 'X-PLM@1924-01', 'cti')), 1e5 / 0.0116, 1e-5);
+		near(amount(run(1, 'USD@1924-06', 'X-PLL@1924-06', 'cti')), 100 / 19.2928, 1e-5);
+		// 1921 has rates without prices.
+		near(amount(run(1, 'USD@1921-07', 'X-PLM@1921-07', 'cti')), 100 / 0.0516, 1e-5);
+	});
+
+	it('Greece 1941–46 (Bank of Greece, SEEMHN 2014, table GR 7_M; R-029)', () => {
+		near(rise('X-GRR', '1942-01', '1942-10'), 15192 / 1608, 1e-4);
+		// December 1941, misprinted as the year's average: worked out from it.
+		near(rise('X-GRR', '1941-11', '1941-12'), 1490.67 / 401, 1e-4);
+		// From old drachmas to new, 50 billion to one: 198.63 billion in October 1944, 827.7 in January 1945.
+		near(amount(run(50e9, 'X-GRR@1944-10', 'X-GRC@1945-01')), (827.7 * 50e9) / 198.63e9, 0.02);
+		near(amount(run(1, 'USD@1941-01', 'X-GRR@1941-01', 'cti')), 152.5, 1e-6);
+		expect(monthly.cpi.GR!.values[monthNumber(1944, 12) - monthNumber(1941, 1)]).toBeNull();
+	});
+
+	it('Shanghai’s dollar 1947–49 (Shanghai Institute of Economics 1958, p. 117; R-029)', () => {
+		near(amount(run(1, 'USD@1947-01', 'X-CNU@1947-01', 'cti')), 6755, 1e-6);
+		near(amount(run(1, 'USD@1948-09', 'X-CNG@1948-09', 'cti')), 4.5, 1e-6);
+		near(amount(run(1, 'USD@1949-05', 'X-CNG@1949-05', 'cti')), 23_280_000, 1e-6);
+	});
+
+	it('Yugoslavia 1987–89 (Rocha 1991, figure 8; R-027), on the scale of the years', () => {
+		near(rise('YUD', '1989-08', '1989-09') - 1, 0.521, 0.01);
+		expect(run(1, 'YUD@1988-01', 'YUD@1988-02')).toMatchObject({ tier: 'C' });
+		// December 1989 to January 1990: 41.5% in the official index.
+		near(amount(run(10_000, 'YUD@1989-12', 'YUN@1990-01')), 1.415, 0.02);
+	});
+
+	it('Hungary, April to June 1945, at D (Danyi 2022; R-027)', () => {
+		const p = run(100, 'X-HUP@1945-04', 'X-HUP@1945-07');
+		near(amount(p), 100 * (79.8 / 58.35), 1e-4);
+		expect(p).toMatchObject({ tier: 'D' });
 	});
 
 	it('Brazil’s fixed rates of 1986 and 1989, without the World Bank’s 19%', () => {
@@ -157,6 +214,12 @@ describe('golden: months', () => {
 		// Ten to one in July, and the same market either side.
 		expect(perMark('YUN', '1992-06') / 10 / perMark('YUR', '1992-07')).toBeGreaterThan(0.5);
 		expect(perMark('YUN', '1992-06') / 10 / perMark('YUR', '1992-07')).toBeLessThan(1);
+	});
+
+	it('Zimbabwe’s parallel market, read off the IMF’s chart (Country Report 05/359, p. 25; R-025)', () => {
+		const r = run(1, 'USD@2003-08', 'ZWD@2003-08', 'cti');
+		near(amount(r), 5300, 1e-6);
+		expect(r).toMatchObject({ tier: 'D' });
 	});
 
 	it('Zimbabwe 2008 (Hanke and Kwok 2009)', () => {

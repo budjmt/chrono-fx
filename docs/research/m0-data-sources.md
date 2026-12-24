@@ -3241,3 +3241,31 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **North Vietnam's đồng, the first won and the royal kip (2026-12-24, R-024):** official rates, C. `X-VNO` 1958 and `X-VNH` 1959–69, and the won of
   1958, from the DDR's yearbooks (`stjb-ddr-1957`, `stjb-ddr-1970`); the kip of 1958, 1972–74 and 1976 from the US Treasury's _Reporting Rates of
   Exchange_ (govinfo.gov, a US government work).
+- **Older hyperinflations, and Zimbabwe, Guinea-Bissau, Hungary and Yugoslavia (2026-12-24, R-025 to R-029):** all read on
+  page images or workbook cells, in `scripts/data/sources/older-inflations.ts` and `hyperinflations.ts`. Derived figures are marked.
+  - **Austria:** the _Federal Reserve Bulletin_ (US government) of December 1921 (p. 1498), January (p. 116), February (p. 253) and March
+    1922 (p. 366) has the averages of January 1928 for October 1921 – February 1922, "noon buying rates for cable transfers in New
+    York". January–June 1921 from the lows and highs of April 1921, p. 494, and July 1921, p. 890: 370.4, 396.0, 384.6, 312.5, 425.5 and
+    472.8 crowns a dollar (derived, midpoints; C). 1921 is the mean of the twelve months, about 1,010, in place of Clio Infra's 1,806.
+  - **Hungary and Poland:** the Bulletin of January 1928, pp. 57–59. Poland's January–May 1924 carry footnote 11, which is about Russia:
+    read as a misprint for 12, "Per thousand". Check: 0.0116 cents per thousand is 8.6 million marks; the reform's 1.8 million times 5.18 is
+    9.3 million (derived). Budapest's prices are the index behind the yearly values (Botos 2015), as the middle of each month. Poland's
+    are wholesale, January 1914 = 100: League of Nations, _Memorandum on Currency and Central Banks 1913–1925_ (1926), table VIII,
+    p. 198. It gives February–April 1924 in both monies, 2,222,315 to 1 (derived mean; none is 0.05% away). 1922 and 1923 are
+    0.00056088 and 0.088249 of 1924 (derived; D).
+  - **Greece:** SEEMHN (2014), Data_3_GREECE.xlsx, table GR7_M, column CK, "with 1938.09-1939.08 = 100 as the base year until November 10,
+    1944 and 1938=100, onwards" (p. 140, note 111). 1945 is 1,895.7. So 1945 is 18.957 × 50 billion times 1938 (C). Check: the UN's Athens
+    index has 101 in 1938 and 17,586 in 1947, 174.1 times, against about 167 here. Cell CK40, December 1941, repeats the year's 309.3;
+    1,490.7 is derived from it. Clio Infra's 1944 was November's level alone and is dropped. Non-commercial use with the source named.
+  - **China:** 上海解放前后物价资料汇编 (1958), p. 117: 29 months of the market dollar in Shanghai, already transcribed in R-078, re-read. 1947 is
+    their mean, 49,667 (derived). Licence unknown.
+  - **Zimbabwe 2001–04:** IMF Country Report 05/359, p. 25, the parallel rate read off the coordinates of a vector chart to about 50
+    dollars (D). Yearly 193, 723, 3,484 and 6,472, where the press list gave 215, 1,034, 3,732 and 5,747. Country Report 09/139, p. 8,
+    figure 1, supports the list for 2006–08. Prices: no change; the UN's yearbooks 37 (p. 343) and 44 (p. 334) agree within 1%.
+    For 2007 the IMF prints +10,453% (09/139, p. 19); the national office's months give the app's +24,411%.
+  - **Guinea-Bissau:** World Bank 3529-GUB (1982), vol. 1, p. iv, "Consumer Price Index (1976=100)", 98.0, 100.0, 109.5, 116.0, 140.6 and 221.0 for
+    1975–80; and report 10824 (1992), table 1, p. 21, "Parallel Rate Diff. w.r.t. Official (%)". Figures cited.
+  - **Hungary:** Marton (2012), table 3, p. 381; Danyi's cost of living with rent, 58.35, 58.41 and 58.45 at the ends of April–June
+    1945, times 105/79.8 (derived; D).
+  - **Yugoslavia 1987–89:** Rocha (1991), World Bank WPS 752, figure 8, p. 24, read off the scan by eye to about a point. The years rise
+    2.908 and 13.575 times, against 2.950 and 13.520 in the yearly index (derived).

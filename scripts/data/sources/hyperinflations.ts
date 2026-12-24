@@ -3,7 +3,7 @@
  * checked against the page images (docs/m6-spec.md §3.1).
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
-import type { CurrencyId, EconomyId, Tier, Year } from '../../../src/lib/domain/types.js';
+import type { CurrencyId, EconomyId, Year } from '../../../src/lib/domain/types.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
@@ -14,24 +14,21 @@ import {
 	CN_NC_MONTHLY_PRICES
 } from './china-occupation.js';
 import { CN_MONTHLY_PRICES } from './china-inflation.js';
+import {
+	AT_RATES,
+	CN_RATES,
+	type CuratedRates,
+	GR_PRICES,
+	GR_RATES,
+	HU_1920S_PRICES,
+	HU_1920S_RATES,
+	PL_1920S_PRICES,
+	PL_RATES,
+	run
+} from './older-inflations.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
-/** Consecutive months from a first one; null where there is no figure. */
-const run = (year: Year, month: number, values: readonly (number | null)[]): Months =>
-	new Map(
-		values.flatMap((v, i): [number, number][] =>
-			v === null ? [] : [[monthNumber(year, month as 1) + i, v]]
-		)
-	);
-
-export interface CuratedRates {
-	/** In this currency throughout. */
-	currency: CurrencyId;
-	source: string;
-	values: Months;
-	tier: Tier;
-	note?: string;
-}
+export type { CuratedRates };
 
 export interface Hyperinflation {
 	economy: EconomyId;
@@ -81,6 +78,27 @@ export const YU_PRICES = run(
 	1,
 	YU_RISES.map((x) => (level *= x / 100))
 );
+
+/**
+ * Yugoslavia 1987–89 (R-027): monthly rises in retail prices, %, read off a printed chart to about one
+ * point (Rocha 1991, World Bank WPS 752, figure 8, p. 24). The yearly averages rise 2.908 and 13.575
+ * times, against 2.950 and 13.520 in the yearly index.
+ */
+const YU_CHART_RISES = [
+	...[6, 7, 8, 4.6, 6.2, 7.4, 5.1, 13.5, 9, 13.3, 15.1, 6.2],
+	...[2.9, 5.4, 6.2, 7.2, 3.5, 19.9, 8.4, 14, 15, 20.3, 14.8, 13.3],
+	...[13.5, 19.9, 16.7, 24.9, 23.1, 29.2, 34.3, 27.9, 52.1, 52.4, 40.6, 60]
+];
+/** December 1989 = 1, like YU_PRICES. */
+const YU_CHART = (() => {
+	let v = 1;
+	const levels = YU_CHART_RISES.map((x) => (v *= 1 + x / 100));
+	return run(
+		1987,
+		1,
+		levels.map((x) => x / v)
+	);
+})();
 
 /**
  * Dinars per Deutsche Mark on Belgrade's black market at the end of each month, in the dinar of
@@ -194,20 +212,30 @@ const ZW_PRICES: Months = (() => {
 })();
 
 /**
+ * Zimbabwe's parallel rate, first dollars per US dollar, 2001–2004: read off the coordinates of a chart
+ * drawn as vectors, to about 50 dollars (IMF Country Report 05/359, p. 25, "Parallel Exchange Rate (Z$/US$,
+ * left scale)"). The chart names no source (R-025).
+ */
+const ZW_CHART = [
+	...[100, 100, 110, 120, 130, 120, 170, 320, 220, 280, 310, 340],
+	...[350, 320, 290, 300, 430, 450, 700, 700, 830, 1110, 1580, 1620],
+	...[1670, 1580, 1420, 1450, 1950, 2440, 3510, 5300, 5680, 5970, 5950, 4880],
+	...[4190, 4620, 4880, 5110, 5760, 6360, 6870, 7350, 7370, 7870, 8730, 8570]
+];
+const ZW_CHART_TO = 2004;
+
+/**
  * Wikipedia, "Zimbabwean dollar (1980–2009)", "Exchange rate history": one US dollar on the
- * parallel market, by month from January 2001, in first dollars until July 2006. Several dates in a
- * month are averaged, as are ranges; null where the article has none.
+ * parallel market, by month from January 2005, in first dollars until July 2006. Several dates in a
+ * month are averaged, as are ranges; null where the article has none. A chart of the Reserve Bank's in
+ * IMF Country Report 09/139 (figure 1, p. 8) supports the size of 2006–08.
  */
 const ZW_PRESS: (number | null)[] = [
-	...[70, 80, 100, 120, 140, 160, 250, 300, 400, 300, 320, 340],
-	...[380, null, null, null, null, 710, 1400, null, null, 1740, null, 1400],
-	...[1400, 1450, null, null, 2300, null, 3000, 6000, null, 6400, 6000, null],
-	...[5500, null, null, null, null, null, null, null, null, null, null, 6000],
 	...[6400, null, 14000, null, 20000, null, 35000, 45000, 75000, 90000, 90000, 96000],
 	...[118750, 182500, 212500, 225000, 305000, 357500, 500000],
 	...[625, 1100, 1500, 2050, 3000].map((x) => 1000 * x)
 ];
-const ZW_FROM = monthNumber(2001, 1);
+const ZW_FROM = monthNumber(2005, 1);
 /** With the months between filled in at a steady pace. */
 const ZW_EARLY: Months = new Map(
 	ZW_PRESS.map((v, i): [number, number] => {
@@ -227,13 +255,13 @@ const ZW_EARLY: Months = new Map(
  * hundreds of times it.
  */
 const ZW_MARKET: [CurrencyId, Year, number, number[]][] = [
-	['ZWD', 2001, 1, [...ZW_EARLY.values()].slice(0, 67)],
+	['ZWD', 2005, 1, [...ZW_EARLY.values()].slice(0, 19)],
 	[
 		'X-ZWN',
 		2006,
 		8,
 		[
-			...[...ZW_EARLY.values()].slice(67).map((x) => x / 1000),
+			...[...ZW_EARLY.values()].slice(19).map((x) => x / 1000),
 			...[4800, 7500, 26000, 35000, 50000, 400000, 300000, 200000, 600000, 1e6, 1.5e6, 4e6],
 			...[6e6, 16e6, 70e6, 100e6, 777.5e6, 40928e6, 758530e6]
 		]
@@ -244,18 +272,44 @@ const ZW_MARKET: [CurrencyId, Year, number, number[]][] = [
 export const ZW_YEAR_NOTE =
 	'The parallel market’s rate, averaged over the year’s months as collected from press reports (months without one are filled in between their neighbours). The official rate was kept far below it.';
 
+const ZW_CHART_NOTE =
+	'The parallel market’s rate, read off a chart in an IMF report of 2005, to about 50 dollars';
+const ZW_NOMINAL = 'The official rate was kept far below it.';
+
 /** The parallel market's yearly averages for 2001–07, in each dollar in use that year. */
-export function zwParallelYears(): { id: CurrencyId; year: Year; value: number }[] {
+export function zwParallelYears(): {
+	id: CurrencyId;
+	year: Year;
+	value: number;
+	source: string;
+	note: string;
+}[] {
 	const year = (y: Year) => {
 		const second = ZW_MARKET[1]![3].slice(5, 17);
 		const xs = Array.from({ length: 12 }, (_, i) =>
-			y === 2007 ? 1000 * second[i]! : ZW_EARLY.get(monthNumber(y, 1) + i)!
+			y === 2007
+				? 1000 * second[i]!
+				: y <= ZW_CHART_TO
+					? ZW_CHART[12 * (y - 2001) + i]!
+					: ZW_EARLY.get(monthNumber(y, 1) + i)!
 		);
 		return xs.reduce((a, b) => a + b, 0) / 12;
 	};
+	const cited = (y: Year) =>
+		y <= ZW_CHART_TO
+			? {
+					source: 'imf-cr-05-359',
+					note: `${ZW_CHART_NOTE}, and averaged over the year’s months. ${ZW_NOMINAL}`
+				}
+			: { source: 'zw-parallel', note: ZW_YEAR_NOTE };
 	return [
-		...[2001, 2002, 2003, 2004, 2005, 2006].map((y) => ({ id: 'ZWD', year: y, value: year(y) })),
-		...[2006, 2007].map((y) => ({ id: 'X-ZWN', year: y, value: year(y) / 1000 }))
+		...[2001, 2002, 2003, 2004, 2005, 2006].map((y) => ({
+			id: 'ZWD',
+			year: y,
+			value: year(y),
+			...cited(y)
+		})),
+		...[2006, 2007].map((y) => ({ id: 'X-ZWN', year: y, value: year(y) / 1000, ...cited(y) }))
 	];
 }
 
@@ -272,17 +326,18 @@ const AT_PRICES = run(1921, 1, [
 ]);
 
 /**
- * The krone in New York, US cents per krone, monthly averages: Federal Reserve Bulletin, January
- * 1928, p. 57. Blank before July 1921; 0.0014 from September 1922 to February 1925.
+ * Hungary, April to June 1945 (R-027): Danyi's cost of living with rent, 26 August 1939 = 1, at month
+ * ends (58.35, 58.41, 58.45; artortenet.hu and Statisztikai Szemle 2022/12, pp. 1132–1134), on the scale
+ * of Varga's index at July, where Danyi's has 79.8 and Varga's 105. The two keep a ratio of 0.74 to 0.76
+ * from July to October.
  */
-const AT_CENTS = run(1921, 7, [
-	...[0.1417, 0.1193, 0.0936, 0.0561, 0.036, 0.0387],
-	...[0.0325, 0.0281, 0.015, 0.0134, 0.0112, 0.0067, 0.0038, 0.0017],
-	...Array<number>(28).fill(0.0014)
-]);
-const atRates = (from: number, to: number) =>
-	new Map([...AT_CENTS].filter(([m]) => m >= from && m <= to).map(([m, c]) => [m, 100 / c]));
-const AT_DOUBT = [monthNumber(1921, 10), monthNumber(1922, 2)] as const;
+const HU_SPRING_1945 = [58.35, 58.41, 58.45].map((x) => (x * 105) / 79.8);
+
+const ZW_SHARES =
+	'Official rates to July 2008; after that, estimates from the prices of shares traded in both Harare and London (November’s is for the 14th).';
+/** McIndoe-Calder, IIIS Discussion Paper 293 (2009), table 2, p. 19: an egg 35, then 70,000 third dollars. */
+const ZW_CASH =
+	'It follows the rate for bank transfers. Prices in cash rose far less: a boiled egg cost 2,000 times as much on 21 October as on 1 August, while the dollar’s parallel price rose 3.3 million times.';
 
 export const HYPERINFLATIONS: Hyperinflation[] = [
 	{
@@ -318,7 +373,8 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		// R-078. 1948 and 1949 have months but no yearly figure, which would mostly show their last weeks.
 		economy: 'CN',
 		years: [1947, 1949],
-		prices: CN_MONTHLY_PRICES
+		prices: CN_MONTHLY_PRICES,
+		rates: CN_RATES
 	},
 	{
 		// The Bank of Japan's Table 56 (1947) and Wong (2025), Table 6: Beijing's and Shanghai's
@@ -350,8 +406,17 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1987, 1994],
 		prices: {
 			source: 'panic-2023',
-			values: YU_PRICES,
+			values: new Map([...YU_CHART, ...YU_PRICES]),
 			tier: () => 'C',
+			own: new Map(
+				[...YU_CHART.keys()].map((m) => [
+					m,
+					{
+						source: 'rocha-1991',
+						note: 'Monthly rises in retail prices, read from a published graph to about one point.'
+					}
+				])
+			),
 			note: (y) =>
 				y === 1991
 					? 'The federation was breaking up during 1991; the source doesn’t say which republics the index covers.'
@@ -385,28 +450,35 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 			source: 'hanke-kwok-2009',
 			values: ZW_PRICES,
 			tier: (y) => (y === 2007 ? 'C' : 'D'),
-			note: (y) =>
-				y === 2007
-					? undefined
-					: 'Official rates to July 2008; after that, estimates from the prices of shares traded in both Harare and London (November’s is for the 14th).'
+			note: (y) => (y === 2007 ? undefined : ZW_SHARES),
+			own: new Map(
+				[10, 11].map((m) => [monthNumber(2008, m as 10), { note: `${ZW_SHARES} ${ZW_CASH}` }])
+			)
 		},
-		rates: ZW_MARKET.map(([currency, year, month, values]) => ({
-			currency,
-			source: 'zw-parallel',
-			values: run(year, month, values),
-			tier: 'D' as const,
-			note:
-				currency === 'ZWD'
-					? 'The parallel market’s rate, as collected from press reports, rounded; months without one are filled in between their neighbours. The official rate was kept far below it.'
-					: 'The parallel market’s rate, as collected from press reports, rounded: cash and bank transfers could differ several-fold. The official rate was often less than a hundredth of it. From June 2008, the rate implied by the prices of shares traded in both Harare and London.'
-		}))
+		rates: [
+			{
+				currency: 'ZWD',
+				source: 'imf-cr-05-359',
+				values: run(2001, 1, ZW_CHART),
+				tier: 'D' as const,
+				note: `${ZW_CHART_NOTE}. ${ZW_NOMINAL}`
+			},
+			...ZW_MARKET.map(([currency, year, month, values]) => ({
+				currency,
+				source: 'zw-parallel',
+				values: run(year, month, values),
+				tier: 'D' as const,
+				note:
+					currency === 'ZWD'
+						? 'The parallel market’s rate, as collected from press reports, rounded; months without one are filled in between their neighbours. The official rate was kept far below it.'
+						: 'The parallel market’s rate, as collected from press reports, rounded: cash and bank transfers could differ several-fold. The official rate was often less than a hundredth of it. From June 2008, the rate implied by the prices of shares traded in both Harare and London.'
+			}))
+		]
 	},
 	{
 		// R-029. The months are scaled to the central bank's yearly index (oenb-cpi, the same authors),
 		// which they match within 0.03%. 1924 is included so months can be pinned up to the schilling,
-		// not because prices still rose fast. The Fed's rates for October 1921 – February 1922 are D:
-		// Sargent (1982, table A4) is reported to give 5,275 crowns per dollar for December 1921, twice
-		// this, and his source (Young 1925) hasn't been read.
+		// not because prices still rose fast.
 		economy: 'AT',
 		years: [1921, 1924],
 		prices: {
@@ -415,32 +487,28 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 			tier: () => 'C',
 			note: () => 'The statistical office’s retail price index, on the household spending of 1926.'
 		},
-		rates: [
-			{
-				currency: 'X-ATK',
-				source: 'frb-1928-01',
-				values: new Map([
-					...atRates(monthNumber(1921, 7), AT_DOUBT[0] - 1),
-					...atRates(AT_DOUBT[1] + 1, monthNumber(1922, 8))
-				]),
-				tier: 'B',
-				note: 'The month’s average New York rate for cable transfers.'
-			},
-			{
-				currency: 'X-ATK',
-				source: 'frb-1928-01',
-				values: atRates(...AT_DOUBT),
-				tier: 'D',
-				note: 'The month’s average New York rate for cable transfers. Another published series of New York rates is twice this in December 1921, and it hasn’t been settled which is right.'
-			},
-			{
-				currency: 'X-ATK',
-				source: 'frb-1928-01',
-				values: atRates(monthNumber(1922, 9), monthNumber(1924, 12)),
-				tier: 'B',
-				note: 'The month’s average New York rate for cable transfers, printed as 0.0014 US cents a crown: rounded, so anything from about 69,000 to 74,000 crowns to the dollar.'
-			}
-		]
+		rates: AT_RATES
+	},
+	{
+		// R-029. The episode of 1945–46 is below.
+		economy: 'HU',
+		years: [1921, 1924],
+		prices: HU_1920S_PRICES,
+		rates: HU_1920S_RATES
+	},
+	{
+		// R-029. No prices before 1922: 1921 has rates only.
+		economy: 'PL',
+		years: [1921, 1924],
+		prices: PL_1920S_PRICES,
+		rates: PL_RATES
+	},
+	{
+		// R-029. 1944 has months but no yearly figure: December is missing.
+		economy: 'GR',
+		years: [1941, 1946],
+		prices: GR_PRICES,
+		rates: GR_RATES
 	},
 	{
 		// Botos (2016), table 5, p. 178: István Varga's price index (26 August 1939 = 1) and the
@@ -453,12 +521,23 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1945, 1946],
 		prices: {
 			source: 'botos-2016',
-			values: run(1945, 7, [
+			values: run(1945, 4, [
+				...HU_SPRING_1945,
 				...[105, 171, 379, 2431, 12979, 41478],
 				...[72330, 435887, 1872913, 35790361, 11267e6, 954e12, 399623e24]
 			]),
 			tier: () => 'C',
 			base: 1939,
+			own: new Map(
+				HU_SPRING_1945.map((_, i) => [
+					monthNumber(1945, 4) + i,
+					{
+						source: 'danyi-2022',
+						tier: 'D' as const,
+						note: 'From another index, Danyi’s cost of living with rent, put on the scale of Varga’s at July 1945. Its author warns that most sources show almost no inflation from March to July 1945, while the pengő lost much of its value against gold and the dollar. The figure is for the last day of the month.'
+					}
+				])
+			),
 			note: () =>
 				`Varga’s index of 72 farm and industrial prices, against 26 August 1939. ${MONTH_END}`
 		},

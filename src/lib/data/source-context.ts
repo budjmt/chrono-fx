@@ -2111,10 +2111,8 @@ export const CONTEXT: Record<
 	'frb-1928-01': {
 		group: 'fx',
 		tier: 'B',
-		tierNote:
-			'D for October 1921 – February 1922, where another published series is twice as high.',
 		context:
-			'The Austrian crown in New York, July 1921 to December 1924: the month’s average rate for cable transfers, in US cents. From September 1922 it is printed as 0.0014 cents, so the crown’s rate is known only to within about 4%.'
+			'The Austrian crown, the Hungarian korona and the Polish mark and złoty in New York, July 1921 to December 1924: the month’s average rate for cable transfers, in US cents. The crown from September 1922 and the korona from March 1924 are printed with two digits, so their rates are known only to within about 4%.'
 	},
 	'reichsamt-1925': {
 		group: 'fx',
@@ -2145,7 +2143,52 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a US dollar cost on Zimbabwe’s parallel market, month by month from 2001 to 2008, from press reports. Used because the official rate was far below it, at times less than a hundredth.'
+			'What a US dollar cost on Zimbabwe’s parallel market, month by month from 2005 to 2008, from press reports. Used because the official rate was far below it, at times less than a hundredth.'
+	},
+	'frb-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Austrian crown and the Polish mark in New York, January to June 1921: halfway between each month’s lowest and highest rate, as no average was published.'
+	},
+	'lon-memorandum-1926-pl': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D for the yearly figures, and in months when prices more than doubled.',
+		context:
+			'Poland’s wholesale prices in the last week of each month, 1922 to 1924, through the hyperinflation. They aren’t what households paid.'
+	},
+	'shanghai-prices-1958': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D in months when prices more than doubled.',
+		context:
+			'What a US dollar cost on Shanghai’s market each month from January 1947 to May 1949, from a compilation of the city’s prices printed in 1958.'
+	},
+	'rocha-1991': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Monthly rises in Yugoslavia’s retail prices, 1987 to 1989, read from a published graph to about one point. The yearly averages agree with the official index to within about 2%.'
+	},
+	'imf-cr-05-359': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Zimbabwe’s parallel market each month from 2001 to 2004, read off a chart in an IMF report, to about 50 dollars. Used because the official rate was kept far below it.'
+	},
+	'wb-gnb-1982': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Guinea-Bissau’s consumer prices for 1975–79. The report calls them rough, and probably too low.'
+	},
+	'wb-gnb-1992': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D in 1987, when prices more than doubled.',
+		context:
+			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate, 1987 to 1990, applied to the official average.'
 	},
 	'nielsen-2004': {
 		group: 'fx',
@@ -2181,7 +2224,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Official Hungarian consumer prices for 1953–71, and the comparison of 1938 with the forint’s opening prices in 1946 that carries prices across the hyperinflation.'
+			'Official Hungarian consumer prices for 1953–71, and the comparison of 1938 with the forint’s opening prices in 1946 that carries prices across the hyperinflation. For 1946–52 it gives three years, between which Clio Infra’s changes are fitted (C).'
 	},
 	'bundesbank-ppe': {
 		group: 'prices',

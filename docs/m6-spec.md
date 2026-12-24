@@ -50,7 +50,7 @@ Settled with the user on 2026-12-03.
   list: Austria, Hungary and Poland 1921–24, Greece 1941–44, China 1947–49. Their annual price series
   start in 1937, 1924, 1945, 1944 and 1962, so a month would have nothing to connect to. They move to
   M5, which adds older currencies. Their monthly data is easy to find then: Sargent (1982) prints
-  Austria, Hungary and Poland. **Austria 1921–24 added 2026-12-10 (R-029).**
+  Austria, Hungary and Poland. **Austria 1921–24 added 2026-12-10 (R-029), the others 2026-12-24.**
 - Livres, sols and deniers, guilders and stuivers: M5, with the currencies that used them.
 
 ## 3. Data
@@ -441,13 +441,11 @@ more in paper pounds.
 
 ## 10. Left to do
 
-- **Zimbabwe from mid-November 2008 to January 2009**: no price index, and the cash and bank rates are a
-  thousandfold or more apart. 2008 has months (to November) but no yearly figure, which would be November's alone.
-- **A better join for Zimbabwe** (section 11): a price survey in both currencies around early 2009.
+- **Venezuela's months**, and its market rate from 2012 (R-025): sourced, awaiting the user's decision.
 - **Days for Yugoslavia**, December 1993 and January 1994: no daily black-market rate found.
-- **Months without prices:** Hungary January–June 1945 (the dollar's rate is there from
-  March), Yugoslavia 1987–89, Romania before October 1990,
-  Japan before August 1946. Croatia has months for 1987–93 from the IMF.
+- **Dropped 2026-12-24, after searches (R-026, R-027):** prices in Zimbabwe from mid-November 2008 to January 2009 and a
+  better join there; Hungary January–March 1945, Romania before October 1990, Japan before August 1946. 2008 has months for
+  Zimbabwe (to November) but no yearly figure, which would be November's alone.
 
 ## 11. What changed while building
 
@@ -469,7 +467,12 @@ more in paper pounds.
   6's June index is 60 times Varga's, and its July figure predates the month's last week. Table 5 has prices
   and the dollar for the same days.
 - **Zimbabwe** uses the official index to July 2008 and Hanke and Kwok's estimates to mid-November. Its
-  parallel rates come from Wikipedia's tables, from 2001. All are rated D.
+  parallel rates are read off an IMF chart for 2001–04 and come from Wikipedia's tables from 2005. All are rated D.
+- **Older episodes (2026-12-24, R-029):** Hungary and Poland 1921–24, Greece 1941–46 and China's dollar 1947–49, in
+  `sources/older-inflations.ts`. Poland's prices are wholesale; its 1921 has rates only. Greece's 1944 has months but no
+  yearly value, as December is missing.
+- **A month can have its own source, rating and note** (`MonthlyPrices.own`): Yugoslavia 1987–89 (a chart, C), Hungary April–June
+  1945 (another index, D), Greece in December 1941 (worked out from the year's average).
 - **Zimbabwe is continuous.** Between its own dollars it used the US dollar, which the catalog has as
   `X-USD-ZW` (2009–2018), one to one with the US dollar but following Zimbabwe's prices. Old dollars of 2009
   became it at 250 to 1 (what banks paid in 2015; the market's last rate was about 300), and bank balances

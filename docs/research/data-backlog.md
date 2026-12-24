@@ -70,9 +70,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   Portuguese Timor were added on 2026-12-11 (R-058). Still left out: "Korea" and "North Korea" (CLDR has the
   current names).
 - **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
-  automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). Still
-  to come with M5's older currencies: Hungary/Poland 1921–24, Greece 1941–44, China 1947–49. **Austria 1921–24 done
-  2026-12-10 (R-029)**: monthly prices and New York rates, curated through 1924.
+  automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). **Austria 1921–24 done
+  2026-12-10 (R-029)**: monthly prices and New York rates, curated through 1924. **Hungary and Poland 1921–24, Greece
+  1941–46 and China 1947–49 done 2026-12-24 (R-029).**
 
 ## 4. Citations to strengthen
 
@@ -125,9 +125,9 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     official Deutsche Mark rates by date for the same years. Monthly prices for 1990–96 are in Panić (2023); see
     m6-spec.md, 3.1. The join from 1989 to 1990 is our estimate (m6-spec.md, 3.2); an official 1990 average would replace it. The black market's mark by month, December 1990 to January 1994, is read from the graph in Nielsen (2004); a table from Petrović and Mladenović would replace it.
 
-- **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2 and 11. **Still open:** Venezuela's
-  parallel rate for 2012–18; a second source for Zimbabwe's prices 1980–2007 (IMF country reports need a
-  manual download); a better source than Wikipedia's press list for Zimbabwe's parallel rates 2001–08.
+- **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2 and 11. **Done 2026-12-24 (R-025):**
+  second sources for Zimbabwe's prices, and an IMF chart for its parallel rate in
+  2001–04. **Still open:** Venezuela's market rate from 2012, sourced and awaiting the user's decision.
 - **More prices from the IMF World Economic Outlook (done 2026-12-03).** It is the only index for Taiwan,
   Turkmenistan, Eritrea and Somalia, and carries about 30 others back or forward where the two moved within 5% of each
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
@@ -242,11 +242,11 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   Infra's, whose price rates are unusable for Germany (m6-spec.md, 3.2). Prices join 1924 through the
   official 1913/14 = 100 index, so the 1924 break is gone. **Still open (M6):** 1923 and the months of
   1920–23, which the same 1925 report prints.
-- **Bosnia and Guinea-Bissau (done 2026-12-03).** See m6-spec.md, 3.2. **Still open:** Bosnia’s
-  exchange rates for 1992–93; Guinea-Bissau prices before 1980; a source for the peso's market rate in the
-  1980s.
-- **Hungary across 1946 (done 2026-12-03).** See m6-spec.md, 3.2. **Still open:** 1945 and the months; Clio
-  Infra's 1946–52 run rises 2.71-fold where the official index has 2.62.
+- **Bosnia and Guinea-Bissau (done 2026-12-03).** See m6-spec.md, 3.2. **Done 2026-12-24 (R-028):**
+  Guinea-Bissau's prices for 1975–79 and the peso's market rate for 1987–90; Bosnia's 1992 dropped. **Still open:** the
+  market rate for 1977–86 (a thesis to download, R-028).
+- **Hungary across 1946 (done 2026-12-03).** See m6-spec.md, 3.2. **Done 2026-12-24 (R-027, R-028):**
+  1946–52 fitted to the official index, and April–June 1945 by month. 1945 has no yearly value.
 - **FX hub before 1914:** series are against USD only; the spec plans GBP and bullion hubs (M5).
 - **Symbols of older codes (renamed currencies).** CLDR has no symbol for most withdrawn codes, and the
   shared Wikipedia article gives the current code's (₺ dates from 2012). Ten now carry a symbol quoted from
@@ -270,7 +270,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        turned out to have only Shanghai wholesale prices for 1949–57; 1937–47 and the join to 1950 are done
        (2026-12-17, R-078).
      - Greece 1941–44: Agapitidis, "The inflation of the cost of living and wages in Greece during the German occupation"
-       (_International Labour Review_, 1945). It would join 1833–1941 to today.
+       (_International Labour Review_, 1945). **No longer needed (2026-12-24, R-029):** the Bank of Greece's index joins them.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
        **No file found:** Romania 1948–60, and Bulgaria 1948–52 (a chart only; left blank by the user's decision, 2026-12-19, until its

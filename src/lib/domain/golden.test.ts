@@ -1212,13 +1212,22 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// World Bank report 3529-GUB (1982), para. 2.26, and the CIA Factbooks of 1995 and 1999.
 		near(at(gwp, 1976)!, 30.22, 0.001);
 		near(at(gwp, 1980)!, 33.81, 0.001);
-		near(at(gwp, 1990)!, 2185, 0.001);
+		near(at(gwp, 1991)!, 3658.6, 0.001);
+		// 1987–90 at the parallel market's rate, 23.1% over the official 2,185.46 in 1990 (World Bank 1992, p. 21).
+		near(at(gwp, 1990)!, 2185.46 * 1.231, 0.001);
+		near(at(gwp, 1988)!, 1351.6, 0.001);
+		expect(tierAt(gwp, 1987)).toBe('D');
 		near(at(gwp, 1996)!, 26373, 0.001);
 		// The parallel market paid five times the official rate in 1980.
 		expect(tierAt(gwp, 1980)).toBe('C');
 		const gwe = history.fx.GWE!;
 		for (const y of [1950, 1954, 1958, 1970]) near(at(gwe, y)!, at(history.fx.PTE!, y)!, 0.01);
 		near(amount(run(100, 'GWP', 1990, 'GWP', 1996)), (100 * 45.759) / 4.58073, 0.001);
+		// Prices, 1976 = 100: 98.0 in 1975, 221.0 in 1980 (World Bank 1982, p. iv); nothing covers 1953–74.
+		const gw = history.cpi.GW!;
+		near(at(gw, 1980)! / at(gw, 1975)!, 221 / 98, 0.001);
+		expect(tierAt(gw, 1977)).toBe('D');
+		expect(gw.breaks).toContain(1975);
 	});
 
 	it('carries Germany’s gold mark and Papiermark across the hyperinflation', () => {
@@ -1349,8 +1358,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The Rhodesian dollar became the Zimbabwean one at par; only prices move.
 		const zw = history.cpi.ZW!;
 		near(amount(run(1, 'RHD', 1975, 'ZWD', 1985)), at(zw, 1985)! / at(zw, 1975)!, 1e-6);
-		// The parallel market from 2001: 1,034 in 2002, where the official rate was 55.
-		near(amount(run(1, 'USD', 2002, 'ZWD', 2002)), 1034, 0.01);
+		// The parallel market from 2001: 723 in 2002 (IMF Country Report 05/359, p. 25, read off a chart; 1,034
+		// before R-025), where the official rate was 55.
+		near(amount(run(1, 'USD', 2002, 'ZWD', 2002)), 723, 0.01);
 		// 2006: 1,000 to 1.
 		near(amount(run(1, 'ZWD', 2006, 'X-ZWN', 2006)), 0.001, 1e-9);
 		near(at(history.fx.ZWD!, 2006)! / at(history.fx['X-ZWN']!, 2006)!, 1000, 1e-5);
@@ -1599,6 +1609,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const r = run(100, 'X-HUP', 1938, 'HUF', 1946);
 		near(amount(r), 370, 0.001);
 		expect(r.ok && r.tier).toBe('C');
+		// 1946 = 100: 151 in 1949 and 262 in 1952 (Marton 2012, table 3, p. 381).
+		near(at(hu, 1949)! / at(hu, 1946)!, 1.51, 1e-4);
+		near(at(hu, 1952)! / at(hu, 1946)!, 2.62, 1e-4);
+		near(at(hu, 1946)! / at(hu, 1938)!, 3.7 * 4e29, 1e-4);
 		// 1956 is 93.0 on 1952 = 100 (Clio Infra had 105); 1972 is 107.8 on 1968 = 100.
 		near(at(hu, 1956)! / at(hu, 1952)!, 0.93, 0.001);
 		near(at(hu, 1972)! / at(hu, 1968)!, 1.078, 0.001);
@@ -2776,7 +2790,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
-			['GR', 1833, 1941, 1944],
 			['BG', 1887, 1947, 1953],
 			['RO', 1921, 1947, 1961],
 			['RU', 1853, 1923, 1953],
@@ -2787,7 +2800,37 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(at(s, to)).toBeGreaterThan(0);
 			expect(s.breaks).toContain(later);
 		}
-		expect(run(100, 'X-GRR', 1910, 'GRD', 1960).ok).toBe(false);
+	});
+
+	it('joins Greek prices across 1944, at C (Bank of Greece, SEEMHN 2014; R-029)', () => {
+		const gr = history.cpi.GR!;
+		expect(gr.breaks).toBeUndefined();
+		near(at(gr, 1945)! / at(gr, 1938)!, 18.957 * 50e9, 1e-4);
+		// 1941 to 1943 on 1939 = 100.2; 1944 has months only.
+		near(at(gr, 1943)! / at(gr, 1939)!, 28613.4 / 100.2, 1e-4);
+		near(at(gr, 1941)! / at(gr, 1939)!, 309.3 / 100.2, 1e-4);
+		expect(at(gr, 1944) ?? undefined).toBeUndefined();
+		// The check: the UN's Athens index has 101 in 1938 and 17,586 in 1947.
+		near(at(gr, 1947)! / at(gr, 1938)! / 50e9, 17586 / 101, 0.05);
+		expect(run(100, 'X-GRR', 1938, 'GRD', 1960)).toMatchObject({ ok: true, tier: 'C' });
+	});
+
+	it('gives the years of 1921–23 and 1947 from their months (R-029)', () => {
+		near(amount(run(1, 'USD', 1921, 'X-ATK', 1921)), 1010, 0.005);
+		near(amount(run(1, 'USD', 1947, 'X-CNU', 1947)), 49_667, 0.001);
+		// Hungary and Poland: the mean of the Federal Reserve's twelve monthly averages (January 1928, pp. 57–59).
+		for (const [id, y, value] of [
+			['X-HUK', 1922, 1435.8],
+			['X-HUK', 1923, 10_687],
+			['X-HUK', 1924, 69_686],
+			['X-PLM', 1922, 7248.8]
+		] as const)
+			near(amount(run(1, 'USD', y, id, y)), value, 0.001);
+		// Poland's wholesale prices rose 157-fold from 1922 to 1923.
+		const pl = history.cpi.PL!;
+		near(at(pl, 1923)! / at(pl, 1922)!, 157.34, 0.001);
+		near(at(pl, 1923)! / at(pl, 1924)!, 0.088249, 0.001);
+		expect(tierAt(pl, 1923)).toBe('D');
 	});
 
 	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {

@@ -1,0 +1,85 @@
+economy,month,currency,price_index,price_basis,price_status,cents_as_printed_per_unit,units_per_usd_derived,real_dollar_prices_check,month_average_derived
+HU,1921-07,X-HUK,,Gal consumer prices Budapest July 1914=100 month end,,0.3323,300.933,,
+HU,1921-08,X-HUK,,Gal consumer prices Budapest July 1914=100 month end,,0.2629,380.373,,
+HU,1921-09,X-HUK,,Gal consumer prices Budapest July 1914=100 month end,,0.1944,514.403,,
+HU,1921-10,X-HUK,,Gal consumer prices Budapest July 1914=100 month end,,0.1432,698.324,,
+HU,1921-11,X-HUK,,Gal consumer prices Budapest July 1914=100 month end,,0.1078,927.644,,
+HU,1921-12,X-HUK,5823.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1512,661.376,0.43,
+HU,1922-01,X-HUK,6001.2,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1525,655.738,0.45,5912.4
+HU,1922-02,X-HUK,6621.9,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1497,668.003,0.49,6311.5
+HU,1922-03,X-HUK,7340.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1256,796.178,0.45,6981.2
+HU,1922-04,X-HUK,8295.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1258,794.913,0.52,7818.1
+HU,1922-05,X-HUK,8531.2,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1261,793.021,0.53,8413.4
+HU,1922-06,X-HUK,10101.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.1079,926.784,0.54,9316.3
+HU,1922-07,X-HUK,10549.8,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.076,1315.79,0.40,10325.6
+HU,1922-08,X-HUK,17844.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0595,1680.67,0.52,14197.2
+HU,1922-09,X-HUK,22089.9,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0423,2364.07,0.46,19967.2
+HU,1922-10,X-HUK,26504.2,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0402,2487.56,0.53,24297.1
+HU,1922-11,X-HUK,26404.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0413,2421.31,0.54,26454.3
+HU,1922-12,X-HUK,27982.7,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.043,2325.58,0.59,27193.6
+HU,1923-01,X-HUK,31966.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0392,2551.02,0.62,29974.7
+HU,1923-02,X-HUK,36640.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0381,2624.67,0.69,34303.5
+HU,1923-03,X-HUK,49484.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0289,3460.21,0.71,43062.5
+HU,1923-04,X-HUK,64216.0,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0217,4608.29,0.69,56850.3
+HU,1923-05,X-HUK,77329.9,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0191,5235.6,0.73,70772.9
+HU,1923-06,X-HUK,119020.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.014,7142.86,0.82,98175.1
+HU,1923-07,X-HUK,233284.1,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0097,10309.3,1.12,176152.2
+HU,1923-08,X-HUK,351886.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0056,17857.1,0.97,292585.2
+HU,1923-09,X-HUK,419124.3,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0055,18181.8,1.14,385505.3
+HU,1923-10,X-HUK,468925.3,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0054,18518.5,1.25,444024.8
+HU,1923-11,X-HUK,507536.3,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0054,18518.5,1.35,488230.8
+HU,1923-12,X-HUK,574100.0,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0052,19230.8,1.47,540818.2
+HU,1924-01,X-HUK,691503.2,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0039,25641,1.33,632801.6
+HU,1924-02,X-HUK,1104426.9,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0033,30303,1.80,897965.0
+HU,1924-03,X-HUK,1470577.6,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0015,66666.7,1.09,1287502.2
+HU,1924-04,X-HUK,1548340.8,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0014,71428.6,1.07,1509459.2
+HU,1924-05,X-HUK,1721777.1,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0012,83333.3,1.02,1635059.0
+HU,1924-06,X-HUK,1895100.0,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0011,90909.1,1.03,1808438.6
+HU,1924-07,X-HUK,1937664.1,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0012,83333.3,1.15,1916382.1
+HU,1924-08,X-HUK,1948054.7,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0013,76923.1,1.25,1942859.4
+HU,1924-09,X-HUK,1948060.8,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0013,76923.1,1.25,1948057.8
+HU,1924-10,X-HUK,1988308.4,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0013,76923.1,1.28,1968184.6
+HU,1924-11,X-HUK,2054039.2,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0013,76923.1,1.32,2021173.8
+HU,1924-12,X-HUK,2082100.0,Gal consumer prices Budapest July 1914=100 month end,"derived: chained monthly changes, closing error spread",0.0013,76923.1,1.34,2068069.6
+PL,1921-07,X-PLM,,,,0.0516,1937.98,,
+PL,1921-08,X-PLM,,,,0.0489,2044.99,,
+PL,1921-09,X-PLM,,,,0.0256,3906.25,,
+PL,1921-10,X-PLM,,,,0.0212,4716.98,,
+PL,1921-11,X-PLM,,,,0.029,3448.28,,
+PL,1921-12,X-PLM,,,,0.0313,3194.89,,
+PL,1922-01,X-PLM,59231,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0327,3058.1,0.81,
+PL,1922-02,X-PLM,63445,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0286,3496.5,0.76,
+PL,1922-03,X-PLM,73729,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0236,4237.29,0.73,
+PL,1922-04,X-PLM,75106,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0262,3816.79,0.83,
+PL,1922-05,X-PLM,78634,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0249,4016.06,0.82,
+PL,1922-06,X-PLM,87694,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0237,4219.41,0.87,
+PL,1922-07,X-PLM,101587,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0185,5405.41,0.79,
+PL,1922-08,X-PLM,135786,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0135,7407.41,0.77,
+PL,1922-09,X-PLM,152365,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0127,7874.02,0.81,
+PL,1922-10,X-PLM,201326,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0095,10526.3,0.80,
+PL,1922-11,X-PLM,275647,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0065,15384.6,0.75,
+PL,1922-12,X-PLM,346353,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0057,17543.9,0.83,
+PL,1923-01,X-PLM,544690,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0043,23255.8,0.98,
+PL,1923-02,X-PLM,859110,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0025,40000,0.90,
+PL,1923-03,X-PLM,988500,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0024,41666.7,1.00,
+PL,1923-04,X-PLM,1058920,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0023,43478.3,1.02,
+PL,1923-05,X-PLM,1125350,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0021,47619,0.99,
+PL,1923-06,X-PLM,1881410,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0013,76923.1,1.03,
+PL,1923-07,X-PLM,3069970,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.000724,138122,0.93,
+PL,1923-08,X-PLM,5294680,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.00042,238095,0.93,
+PL,1923-09,X-PLM,7302200,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0003546,282008,1.09,
+PL,1923-10,X-PLM,27380680,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,0.0001113,898473,1.28,
+PL,1923-11,X-PLM,67943700,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,5.02e-05,1.99203e+06,1.43,
+PL,1923-12,X-PLM,142300700,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,2.34e-05,4.2735e+06,1.40,
+PL,1924-01,X-PLM,252167700,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,1.16e-05,8.62069e+06,1.23,
+PL,1924-02,X-PLM,248429600,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,1.09e-05,9.17431e+06,1.14,
+PL,1924-03,X-PLM,245277900,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,1.13e-05,8.84956e+06,1.16,
+PL,1924-04,X-PLM,242321800,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,1.14e-05,8.77193e+06,1.16,
+PL,1924-05,X-PLL,104.0,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,1.13e-05,8.84956e+06,1.10,
+PL,1924-06,X-PLL,100.6,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2928,5.18328,1.01,
+PL,1924-07,X-PLL,102.3,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2465,5.19575,1.02,
+PL,1924-08,X-PLL,109.2,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2254,5.20145,1.09,
+PL,1924-09,X-PLL,112.4,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2188,5.20324,1.12,
+PL,1924-10,X-PLL,116.4,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2181,5.20343,1.16,
+PL,1924-11,X-PLL,116.6,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2074,5.20633,1.16,
+PL,1924-12,X-PLL,118.3,"GUS wholesale prices January 1914=100, last week of month; zloty base from May 1924",as printed,19.2035,5.20738,1.18,

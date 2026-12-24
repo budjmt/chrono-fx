@@ -93,6 +93,26 @@ describe('monthly prices', () => {
 		expect(off(1.01)!.points.get(monthNumber(1990, 5))!.tier).toBe('A');
 	});
 
+	it('can give a month its own source, rating and note', () => {
+		const m = growing(1990, 24, () => 1.1);
+		const own = new Map([
+			[monthNumber(1990, 5), { source: 'n', tier: 'D' as const, note: 'Other.' }]
+		]);
+		const { points } = scalePrices(ep, yearsOf(m, 1990, 1991), [
+			prices(m, { own, note: () => 'All.' })
+		])!;
+		expect(points.get(monthNumber(1990, 5))).toMatchObject({
+			source: 'n',
+			tier: 'D',
+			note: 'Other.'
+		});
+		expect(points.get(monthNumber(1990, 6))).toMatchObject({
+			source: 'm',
+			tier: 'A',
+			note: 'All.'
+		});
+	});
+
 	it('can be anchored to a year, and leave out months known to be wrong', () => {
 		const m = growing(1990, 6, () => 1.1);
 		const at = { ...ep, to: 1990 };

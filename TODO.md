@@ -24,10 +24,10 @@ Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec
 
 From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 
-- [ ] Zimbabwe mid-November 2008 – January 2009: no price index, and cash and bank rates differ a thousandfold
-- [ ] A better join for Zimbabwe's prices across 2008–09
+- [x] Zimbabwe mid-November 2008 – January 2009, and a better join across 2008–09: dropped 2026-12-24 after searches (R-026)
+- [ ] Venezuela's market rate from 2016, and by month (R-025)
 - [ ] Daily rates for Yugoslavia, December 1993 – January 1994
-- [ ] Monthly prices for Hungary Jan–Jun 1945, Yugoslavia 1987–89, Romania before Oct 1990, Japan before Aug 1946
+- [x] Monthly prices for Hungary April–June 1945 and Yugoslavia 1987–89 (2026-12-24, R-027); Hungary January–March 1945, Romania before October 1990 and Japan before August 1946 dropped
 - [x] Sub-units as data: any chain of named units and ratios with their years, in place of the four systems in
       `format/subunits.ts`, so that the older systems of [R-074](docs/research/BACKLOG.md#r-074) need only their
       citations (2026-12-11)

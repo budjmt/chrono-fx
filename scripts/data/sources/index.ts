@@ -4533,7 +4533,8 @@ export const SOURCES: Record<string, Source> = {
 			date: '2014',
 			title:
 				'South-Eastern European monetary and economic statistics from the nineteenth century to World War II',
-			detail: 'Tables GR, OE, BG, RO, SE, YU and AL 3_A; GR 5.1_A, BG 5_A, RO 5_A and AL 5_A',
+			detail:
+				'Tables GR, OE, BG, RO, SE, YU and AL 3_A; GR 5.1_A and GR 7_M, BG 5_A, RO 5_A and AL 5_A',
 			publisher: 'Athens, Sofia, Bucharest and Vienna',
 			url: 'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume'
 		}
@@ -4580,7 +4581,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Federal Reserve Board',
 			date: '1928',
 			title: 'Foreign exchange rates, 1919–1927: monthly averages',
-			detail: 'p. 57',
+			detail: 'pp. 57–59',
 			container: 'Federal Reserve Bulletin, January 1928',
 			url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_011928.pdf#page=61'
 		}
@@ -5532,7 +5533,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'zw-parallel': {
 		id: 'zw-parallel',
-		name: 'Parallel-market rates of the Zimbabwean dollar, 2001–2008 (Wikipedia)',
+		name: 'Parallel-market rates of the Zimbabwean dollar, 2005–2008 (Wikipedia)',
 		url: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)#Exchange_rate_history',
 		license: 'CC BY-SA 4.0',
 		ref: {
@@ -5542,6 +5543,110 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'section “Exchange rate history”',
 			url: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)#Exchange_rate_history',
 			retrieved: '2026-12-03'
+		}
+	},
+	'frb-1921': {
+		id: 'frb-1921',
+		name: 'Federal Reserve Bulletin, April and July 1921: foreign exchange rates, each month’s lowest and highest',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_041921.pdf',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			author: 'Federal Reserve Board',
+			date: '1921',
+			title: 'Foreign exchange rates',
+			container: 'Federal Reserve Bulletin',
+			detail: 'April 1921, p. 494 (January to March); July 1921, p. 890 (April to June)',
+			url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_041921.pdf'
+		}
+	},
+	'lon-memorandum-1926-pl': {
+		id: 'lon-memorandum-1926-pl',
+		name: 'League of Nations, Memorandum on Currency and Central Banks 1913–1925: wholesale prices in Poland',
+		url: 'https://archive.org/details/memorandumoncurr0001leag',
+		license: 'League of Nations publication',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1926',
+			title: 'Memorandum on currency and central banks 1913–1925',
+			container: 'Internet Archive',
+			detail: 'vol. 1, table VIII, p. 198',
+			url: 'https://archive.org/details/memorandumoncurr0001leag'
+		}
+	},
+	'shanghai-prices-1958': {
+		id: 'shanghai-prices-1958',
+		name: 'Shanghai prices before and after liberation, 1921–1957 (上海解放前后物价资料汇编, 1958)',
+		url: 'https://www.virtualshanghai.net/Texts/E-Library?ID=1574',
+		license: 'No licence statement found; figures cited',
+		ref: {
+			type: 'book',
+			author:
+				'Shanghai Institute of Economics, Chinese Academy of Sciences, & Institute of Economics, Shanghai Academy of Social Sciences',
+			date: '1958',
+			title: '上海解放前后物价资料汇编（1921年—1957年）',
+			detail: 'p. 117, the market price of the US dollar in Shanghai',
+			url: 'https://www.virtualshanghai.net/Texts/E-Library?ID=1574'
+		}
+	},
+	'rocha-1991': {
+		id: 'rocha-1991',
+		name: 'Rocha, Inflation and Stabilization in Yugoslavia (World Bank, 1991)',
+		url: 'https://documents1.worldbank.org/curated/en/809531468781182342/pdf/multi0page.pdf',
+		license: 'World Bank working paper; figures cited',
+		ref: {
+			type: 'report',
+			author: 'Rocha, R. de R.',
+			date: '1991',
+			title: 'Inflation and stabilization in Yugoslavia',
+			container: 'World Bank Policy, Research, and External Affairs Working Paper WPS 752',
+			detail: 'figure 8, p. 24',
+			url: 'https://documents1.worldbank.org/curated/en/809531468781182342/pdf/multi0page.pdf'
+		}
+	},
+	'imf-cr-05-359': {
+		id: 'imf-cr-05-359',
+		name: 'IMF, Zimbabwe: Selected Issues and Statistical Appendix, Country Report 05/359',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr05359.pdf',
+		license: 'IMF publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '2005',
+			title: 'Zimbabwe: Selected issues and statistical appendix',
+			container: 'IMF Country Report No. 05/359',
+			detail: 'chart “Real Money Balances Growth and Parallel Exchange Rate”, p. 25',
+			url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr05359.pdf'
+		}
+	},
+	'wb-gnb-1982': {
+		id: 'wb-gnb-1982',
+		name: 'World Bank, Guinea-Bissau: An Introductory Basic Economic Report (1982)',
+		url: 'https://documents1.worldbank.org/curated/en/395661468034469765/pdf/multi0page.pdf',
+		license: 'World Bank report; figures cited',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1982',
+			title: 'Guinea-Bissau: An introductory basic economic report (3529-GUB)',
+			detail: 'vol. 1, p. iv',
+			url: 'https://documents1.worldbank.org/curated/en/395661468034469765/pdf/multi0page.pdf'
+		}
+	},
+	'wb-gnb-1992': {
+		id: 'wb-gnb-1992',
+		name: 'World Bank, Program Performance Audit Report on Guinea-Bissau (1992)',
+		url: 'http://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt',
+		license: 'World Bank report; figures cited',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1992',
+			title:
+				'Program performance audit report: Guinea-Bissau, reconstruction import credits I and II, first structural adjustment credit (10824)',
+			detail: 'program completion report, table 1, p. 21',
+			url: 'http://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt'
 		}
 	},
 	'nielsen-2004': {

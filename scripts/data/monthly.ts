@@ -34,6 +34,8 @@ export interface MonthlyPrices {
 	note?: (year: Year) => string | undefined;
 	/** Months known to be wrong: used for the year's average, which has them too, but not shown. */
 	wrong?: ReadonlySet<number>;
+	/** Months that differ from the rest: another source, rating or note (which replaces the year's). */
+	own?: ReadonlyMap<number, { source?: string; tier?: Tier; note?: string }>;
 }
 
 export interface MonthPoint {
@@ -194,15 +196,16 @@ export function scalePrices(
 			for (const m of monthsOf(y)) {
 				const v = c.values.get(m);
 				if (v === undefined || c.wrong?.has(m)) continue;
-				const note = [c.note?.(y), differs].filter(Boolean).join(' ');
+				const own = c.own?.get(m);
+				const note = [own?.note ?? c.note?.(y), differs].filter(Boolean).join(' ');
 				const prev = c.wrong?.has(m - 1) ? undefined : c.values.get(m - 1);
 				points.set(
 					m,
 					rateMonth(
 						{
 							value: v * scale.get(near)!,
-							source: c.source,
-							tier: differs ? worstTier([tier, 'C']) : tier,
+							source: own?.source ?? c.source,
+							tier: worstTier([own?.tier ?? tier, ...(differs ? ['C' as const] : [])]),
 							...(note ? { note } : {})
 						},
 						prev ? v / prev : 1

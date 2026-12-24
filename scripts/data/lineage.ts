@@ -6945,5 +6945,11 @@ export const LEFT_OUT: Record<string, [from: number, to: number]> = {
 	OM: [1940, 1969]
 };
 
-/** The same for prices. Zimbabwe's from 2009 are in US dollars, and usable. */
-export const NO_PRICES: Record<string, [from: number, to: number]> = { ZW: [2008, 2008] };
+/**
+ * The same for prices. Zimbabwe's from 2009 are in US dollars, and usable. Clio Infra's 1944 for Greece is
+ * November's alone (R-029).
+ */
+export const NO_PRICES: Record<string, [from: number, to: number]> = {
+	GR: [1944, 1944],
+	ZW: [2008, 2008]
+};

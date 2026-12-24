@@ -13,6 +13,7 @@ import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
+import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
 import { seemhn } from './seemhn.js';
 import { YU_PRICES } from './hyperinflations.js';
 import {
@@ -81,7 +82,8 @@ export interface YearbookCpi {
 		| 'banrep-revista'
 		| 'ibrd-thailand-1950'
 		| 'th-syb-1945-55'
-		| 'seemhn';
+		| 'seemhn'
+		| 'wb-gnb-1982';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
 	replaced?: string;
@@ -494,9 +496,12 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		area: 'GR',
 		source: 'seemhn',
 		where: 'table GR 5.1_A, the cost of living',
-		values: seemhn('GR5A_A'),
-		separate: [1914, 1941],
-		tier: () => 'B'
+		// 1941 to 1943 from the general price index of the same volume (R-029); 1944 has months only.
+		values: { ...seemhn('GR5A_A'), ...greekYears(seemhn('GR5A_A')[1939]!) },
+		separate: [1914, 1943],
+		// Those years are D themselves, as prices more than doubled; C for crossing them, like the join at 1945.
+		tier: (y) => (y > 1940 ? 'C' : 'B'),
+		scope: (y) => (y > 1940 ? GR_YEARS_NOTE : undefined)
 	},
 	{
 		area: 'BG',
@@ -868,6 +873,19 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'B'
 	},
 	{
+		// R-028. World Bank, Guinea-Bissau: An introductory basic economic report (3529-GUB, 1982), vol. 1, p. iv,
+		// "Consumer Price Index (1976=100)", read on the page image. P. 38: "a rough (and probably low)
+		// approximation of the actual price trend, especially during 1975-77".
+		area: 'GW',
+		source: 'wb-gnb-1982',
+		where: 'p. iv (1976 = 100)',
+		values: { 1975: 98, 1976: 100, 1977: 109.5, 1978: 116, 1979: 140.6, 1980: 221 },
+		// The start of the series here, chained at 1980; 1939–52 is added after it, apart.
+		replaces: [1975, 1979],
+		tier: () => 'D',
+		scope: () => 'The report calls it a rough and probably low estimate.'
+	},
+	{
 		// The World Bank's 2001 value falls 9.6% and then rises 33.8%; its 2000→2002 change
 		// matches the WEO's within 0.2%, so 2001 alone is off. Chained at 2000 and 2002.
 		// Must come before the 1997–98 entry, which moves the years before it.
@@ -1102,6 +1120,25 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			'Replaces Clio Infra’s figures, which are blank in six of these years and have prices up 13% in 1956, where the official index has −1%.',
 		tier: () => 'B',
 		scope: () => 'Most prices were set by the state, and shortages don’t show in the index.'
+	},
+	{
+		// R-028. Marton (2012), table 3, p. 381 (1946 = 100): 151 in 1949, 262 in 1952. The years between are Clio
+		// Infra's (152.0 and 271.4), with the difference spread evenly between those points. Chained at 1952; 1946
+		// and the years before it move with it, so 1946 stays 3.7 times 1938.
+		area: 'HU',
+		source: 'marton-2012',
+		where: 'table 3, p. 381 (1946 = 100)',
+		// prettier-ignore
+		values: {
+			1946: 100, 1947: 112.0524, 1948: 117.0826, 1949: 151, 1950: 157.572, 1951: 190.4574, 1952: 262
+		},
+		replaces: [1947, 1951],
+		chain: 'end',
+		tier: () => 'C',
+		scope: (y) =>
+			y === 1949
+				? undefined
+				: 'Between 1946, 1949 and 1952, the changes are Clio Infra’s, fitted to the official figures.'
 	},
 	{
 		// Budapest, base 1913, shifted to 1929 = 100; food, fuel and light, clothing and rent (A–D).
@@ -1534,13 +1571,12 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	AL: [1989],
 	AO: [1990],
 	CV: [1980],
-	GW: [1980],
+	GW: [1975],
 	MZ: [1980],
 	ST: [1986],
 	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.
 	FK: [1990],
 	BG: [1953],
-	GR: [1944],
 	IQ: [1990],
 	MO: [1988],
 	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
@@ -1586,6 +1622,16 @@ const ZW_DOLLAR_PRICES = (0.5201 / 0.5383) * (103.1568 / 71.9312);
 const ZW_UNITS = 1000 * 1e10 * 1e12 * 250;
 
 export const CPI_JOINS: Record<string, CpiJoin> = {
+	// R-029. The Bank of Greece's index has 1938 = 100 in new drachmas, 1,895.7 in 1945 (sources/older-inflations.ts).
+	// The check: Athens's cost of living in the UN yearbook is 101 in 1938 and 17,586 in 1947, 174.1 times;
+	// through this join 1947 is about 167 times 1938.
+	GR: {
+		at: 1945,
+		years: [1938, 1945],
+		ratio: 18.957 * 50e9,
+		tier: 'C',
+		note: 'Prices up to 1943 are joined to those from 1945 by the Bank of Greece’s price index, which is on a pre-war base both before and after the reform of November 1944: 1945 was 19 times 1938 in new drachmas, each worth 50 billion old ones. The UN’s index for Athens agrees within 5% over 1938–47.'
+	},
 	// R-020, the user's decision of 2026-12-19. Warsaw, 1937 = 100: 98 in 1938 (un-syb-1951, p. 429) and 7,597 in
 	// 1945 (un-syb-1948, p. 368, footnote 11: "1937–1948: original base 1937 = 100"), in złoty throughout.
 	PL: {

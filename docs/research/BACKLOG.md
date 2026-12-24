@@ -63,11 +63,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | done       | Claude Code |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
-| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
-| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open       |             |                                              |
-| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
-| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open       |             | R-019 files available for Austria and Greece |
+| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | open       | Claude Code |                                              |
+| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open       | Claude Code |                                              |
+| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       | Claude Code |                                              |
+| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Claude Code |                                              |
@@ -1131,6 +1131,17 @@ Codex checked the [Deep Research report](investigations/R-025-venezuela-zimbabwe
   rates 2001–08.
 - **Acceptance:** S1–S5.
 
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`):
+
+- **Zimbabwe's prices:** second sources found, no value changed. The UN's yearbooks (37th, p. 343; 44th, p. 334) agree within
+  1% for 1981–97, and the national office's months (IMF 04/296, p. 16; 05/359, pp. 83–84) give the app's 2003 and 2004.
+- **Zimbabwe's parallel rate:** 2001–04 read off a chart in IMF Country Report 05/359, p. 25 (D). Wikipedia's press list
+  stays for 2005–08; a Reserve Bank chart in Country Report 09/139, p. 8, supports its size.
+- **Still open:** Venezuela's market rate from 2012. The black market's yearly averages for 2012–15 are 10.82, 35.17, 90.55 and
+  517.85 (Harvard Growth Lab 2016, table B5.1, p. 30). Used alone they would make the bolívar seem to strengthen in 2016, when
+  the World Bank's factor is 317.8. A daily archive under CC BY 4.0 covers the later years, but it is compiled from
+  DolarToday, whose own terms are unknown: **a decision for the user.**
+
 <a id="r-026"></a>
 
 ### R-026 · Zimbabwe, November 2008 – early 2009
@@ -1146,6 +1157,15 @@ estimate (1.39, the median of the three) as the one used. The old-dollar gap and
   thousandfold. Find any price evidence for those months, and a price survey in both currencies around early 2009
   that would join the old dollar to the US-dollar years better than the current estimate (`CPI_JOINS`, rated D).
 - **Acceptance:** S1–S5.
+
+**Closed 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`). October and November 2008's prices now say that they
+follow the rate for bank transfers, and that cash prices rose far less (McIndoe-Calder, IIIS Discussion Paper 293, 2009,
+table 2, p. 19: an egg from 35 to 70,000 dollars between 1 August and 21 October, the parallel rate from 90 to 300 million).
+**Dropped:** an index for mid-November 2008 to January 2009, and a better join. Money had two values by then, so one rate
+can't bridge those months. Searched: IMF Country Report 09/139 (its chart on p. 8 has the transfer and cash rates millions
+of times apart), McIndoe-Calder, Makochekanwa (Pretoria), the Mercatus paper on Old Mutual shares, the Consumer Council's
+baskets (converted from dollars at an assumed rate) and the press of December 2008 (single prices, none in both monies). The join
+of 1.39 stays, at D. Reopen if a price sheet of the Central Statistical Office for those months turns up.
 
 <a id="r-027"></a>
 
@@ -1180,6 +1200,20 @@ Deutsche Mark as published. Daily black-market rates remain open.
   Japan before August 1946; and a daily black-market rate for Yugoslavia, December 1993 – January 1994.
 - **Acceptance:** S1–S5, with the rules for monthly data in m6-spec §3.3.
 
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`): Yugoslavia 1987–89 by month, read off a chart
+(Rocha 1991, World Bank WPS 752, figure 8, p. 24; C), and Hungary April–June 1945 from Danyi's cost of living, put on Varga's
+scale (D).
+
+- **Dropped:** Japan before August 1946: the official index starts then, and the one series before it, of black-market
+  prices, rises 48% from August to December 1946 where the official one falls 4% (Policy Research Institute, staff
+  report 23-SR-01, chart 1, p. 2). Hungary January–March 1945: no index was found.
+- **Dropped: Romania before October 1990.** One search on 2026-12-24 (monthly consumer prices, January–October 1990): the
+  series found start in October 1990 (OECD, by way of FRED) or November 1990 (CEIC). One lead is unread: the statistics
+  office's _Buletin statistic de prețuri_ is said to have a table of monthly changes "1990–2020"; its server's certificate
+  fails and no archived copy was found. Reopen if someone sees months before October there.
+- **Still open:** a daily black-market rate for Yugoslavia, December 1993 – January 1994, which waits for the National Bank of
+  Serbia's consent, as decided on 2026-12-10.
+
 <a id="r-028"></a>
 
 ### R-028 · Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52
@@ -1190,6 +1224,21 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
   the 1980s; Hungary's 1945 yearly figure, and why Clio Infra's 1946–52 run rises 2.71-fold where the official
   index has 2.62.
 - **Acceptance:** S1–S5.
+
+**Integrated in part 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`):
+
+- **Guinea-Bissau's prices 1975–79** from the World Bank's report of 1982 (3529-GUB), vol. 1, p. iv, chained at 1980 (D: "a
+  rough (and probably low) approximation", p. 38). 1953–74 stay blank.
+- **The peso's market rate 1987–90:** the official average plus the parallel market's premium (41.1, 21.8, 33.8 and 23.1%:
+  World Bank 1992, report 10824, table 1, p. 21); C, 1987 D.
+- **The rate of 1975** was already there: until February 1976 the money was the escudo (`GWE`, 25.54), not the peso.
+- **Hungary 1946–52** fitted to Marton (2012), table 3, p. 381 (100, 151 and 262). Clio Infra's 271 parts from it after 1949.
+  1946 is still 3.7 times 1938.
+- **Dropped:** Bosnia in 1992: no rate found beyond Liganda's "variable"; from July the dinar was the Yugoslav one, 10 to 1. A
+  yearly 1945 for Hungary: estimates run from 2,609 to 3,780 times August 1939, and an average would mostly show December.
+- **Still open:** the peso's market rate for 1977–86. The World Bank gives only "1 to 5 in 1980" and "about 3-to-1" for 1984–86. Guimarães's
+  thesis (ISEG, 1992) has a table of the gap for 1977–91 (table 17, p. 134), at
+  <https://core.ac.uk/download/80549261.pdf>, which refuses scripts: **a download for the user.**
 
 <a id="r-029"></a>
 
@@ -1207,6 +1256,20 @@ Young's table, the six first-half-1921 rates, Greece, Hungary, Poland, China.
 - **Question:** Monthly prices and rates for Austria, Hungary and Poland 1921–24, Greece 1941–44 and China 1947–49,
   so they can be opened as episodes like Germany 1923 (spec §6.4).
 - **Acceptance:** S1–S5; each series' base, coverage and the official comparison used to join across the episode.
+
+**Integrated 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`; figures and pages in
+[m0-data-sources](m0-data-sources.md), "Older hyperinflations", and `scripts/data/sources/older-inflations.ts`; tables in
+[data](investigations/R-029-earlier-hyperinflations/data/)):
+
+- **Austria:** the Federal Reserve Bulletins of the time print the same averages for October 1921 – February 1922, and
+  December 1921 never passed 3,077 crowns to the dollar, so the reported 5,275 isn't a New York rate of that month. The
+  rates are B. January–June 1921 are midpoints of the month's low and high (C). The year 1921 is the mean of the twelve, 1,010.
+- **Hungary and Poland 1921–24:** New York rates, and prices by month from 1922: Budapest's consumer prices, Poland's
+  wholesale ones, which also give Poland's 1922 and 1923 (D).
+- **Greece 1941–46:** months from the Bank of Greece's index, which has a pre-war base on both sides of the reform, so 1945
+  is joined to 1938 (C). 1944 has months only.
+- **China 1947–49:** Shanghai's market dollar by month, and the year 1947.
+- **Not found:** Young (1925) and Sargent (1982) refuse scripts; a market dollar for Greece 1942–44.
 
 <a id="r-030"></a>
 

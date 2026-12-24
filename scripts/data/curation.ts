@@ -363,7 +363,7 @@ export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: stri
 	{
 		id: 'X-PLM',
 		years: [1919, 1924],
-		note: 'The marka was collapsing: a dollar cost 180 on average in 1920 and 5,000 in 1922. A year’s average says little about any one day.'
+		note: 'The marka was collapsing: a dollar cost 180 on average in 1920 and 7,249 in 1922. A year’s average says little about any one day.'
 	}
 ];
 
@@ -8608,6 +8608,18 @@ export const CPI_DOUBTS: {
 		tier: 'C',
 		why: 'The sources disagree on Sudan’s prices in 1986–89. For 1988 they have rises of 48 to 65%.',
 		cite: book('un-syb-37', 354, '398 516 650 965')
+	},
+	{
+		// R-025. The national office's own months give the app's figure (Hanke and Kwok, table 1).
+		economy: 'ZW',
+		years: [2007, 2007],
+		tier: 'C',
+		why: 'Other published averages for 2007 are lower: the IMF has a rise of 10,453%.',
+		cite: {
+			citation: 'IMF, Zimbabwe, Country Report No. 09/139 (2009), table 1, p. 19',
+			url: 'https://www.imf.org/external/pubs/ft/scr/2009/cr09139.pdf',
+			quote: '10,453'
+		}
 	},
 	{
 		economy: 'KW',
