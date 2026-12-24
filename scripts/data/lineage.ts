@@ -1201,8 +1201,16 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Andorran peseta'),
 		note: 'At par with the Spanish peseta'
 	}),
-	link('MCF', 'EUR', '1999-01-01', 6.55957, 'B', {
-		...WIKI('Monegasque franc'),
+	link('MCF', 'EUR', '1999-01-01', 6.55957, 'A', {
+		...OFFICIALS(
+			'MCF → EUR',
+			book(
+				'mc-journal-7369',
+				1857,
+				'janvier 1999, l’euro est substitué au franc par application du taux de conversion visé à l’article 3'
+			),
+			book('mc-journal-7371', 54, 'est de un euro pour 6,55957 francs')
+		),
 		note: 'At par with the French franc'
 	}),
 	// The euro's primary predecessor (D9): ECU, and before it the EUA.
@@ -1434,11 +1442,37 @@ export const LINEAGE: LineageLink[] = [
 		},
 		note: 'What banks paid for old notes in 2015. The dollar had gone out of use in April 2009, at about the same rate'
 	}),
-	link('X-USD-ZW', 'ZWL', '2019-02-22', 1, 'B', {
-		...WIKI('Economy of Zimbabwe', '2026-12-03'),
-		note: 'Bank balances in US dollars became Zimbabwean dollars at 1:1, and were soon worth far less. Dollars in cash kept their value'
+	link('X-USD-ZW', 'ZWL', '2019-02-22', 1, 'A', {
+		...OFFICIALS(
+			'X-USD-ZW → ZWL',
+			book(
+				'zw-si-33-2019',
+				375,
+				'shall on and after the effective date be deemed to be values in RTGS dollars at a rate of one-to-one to the United States dollar'
+			),
+			book(
+				'zw-finance-2-2019',
+				460,
+				'means the 22nd February, 2019, being the date from which Statutory Instrument 33 of 2019 (that introduced the RTGS dollar) took effect'
+			)
+		),
+		note: 'Bank balances in US dollars became Zimbabwean dollars at 1:1, and were soon worth far less. Dollars in cash and in foreign-currency accounts kept their value'
 	}),
-	link('ZWL', 'ZWG', '2024-04-08', 2498.7242, 'B', WIKI('Zimbabwean ZiG', '2026-12-03')),
+	link('ZWL', 'ZWG', '2024-04-05', 2498.7242, 'A', {
+		...OFFICIALS(
+			'ZWL → ZWG',
+			book('rbz-review-2024-q2', 5, [
+				'On the 5th of April 2024, Reserve Bank of Zimbabwe launched the Zimbabwe Gold (ZiG) currency',
+				'conversion factor of 2498.7242 ZW$ to 1 ZiG'
+			]),
+			book(
+				'zw-minister-2024-04-10',
+				1,
+				'The new currency known as the Zimbabwe Gold (ZiG) became effective on 5th April, 2024'
+			)
+		),
+		note: 'The factor applied to notes and coins from 8 April'
+	}),
 	// “In 1990, the novo kwanza was introduced … it replaced the kwanza at par”.
 	link('AOK', 'AON', '1990-09-25', 1, 'A', {
 		...OFFICIALS(
@@ -1472,7 +1506,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Prices, wages and rents were converted at 25 old leva to 1 new (used here, so prices run on); people’s cash was exchanged at 100 to 1, and savings at 25 to 100'
 	}),
-	link('BGM', 'BGL', '1962-01-01', 10, 'B', WIKI('Bulgarian lev')),
+	link('BGM', 'BGL', '1962-01-01', 10, 'A', {
+		...OFFICIALS(
+			'BGM → BGL',
+			doc(
+				'bnb-dates',
+				'От 1 януари 1962 г. намиращите се в обращение пари са заменени с нови в съотношение 10:1.'
+			)
+		)
+	}),
 	link(
 		'BOL',
 		'BOP',
@@ -1602,15 +1644,19 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	),
-	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', {
-		...WIKI('Georgian lari'),
-		seeAlso: ALSO(
+	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'A', {
+		...OFFICIALS(
 			'GEK → GEL',
+			book('svobodnaya-gruzia-1995-100', 3, [
+				'Со 2 октября 1995 года объявить единственным законным платежным средством на всей территории республики и ввести в обращение новую национальную валюту',
+				'Курс обмена купонов на лари определить соотношением 1.000.000 (один миллион) купонов: 1 (один) лари'
+			]),
 			doc(
 				'ge-nbg-lari-30',
 				'October 2, 1995, when the Lari was declared the sole legal tender across the entire territory of Georgia'
 			)
-		)
+		),
+		note: 'Coupons were exchanged from 25 September; the lari was the only legal tender from 2 October'
 	}),
 	// R-005: the Annual Report gives 1 July and the ratio (p. 70) and the cash issue on 3 July (p. 33).
 	link('GHC', 'GHS', '2007-07-01', 10_000, 'A', {
@@ -1703,16 +1749,19 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	),
-	link('ILP', 'ILR', '1980-02-24', 10, 'B', {
+	link('ILP', 'ILR', '1980-02-24', 10, 'A', {
 		...OFFICIALS(
 			'ILP → ILR',
+			doc('il-boi-currency-system', [
+				'From February 24, 1980:',
+				'One Sheqel (IS) = 10 Israeli pounds'
+			]),
 			book(
 				'imf-areaer-1981',
 				11,
 				'In February 1980 Israel introduced a new national currency, the shekel, equivalent to ten times the Israel pound'
 			)
-		),
-		seeAlso: [WIKI('Israeli pound').ref]
+		)
 	}),
 	link(
 		'ILR',
@@ -1826,13 +1875,13 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	),
-	link('MGF', 'MGA', '2005-01-01', 5, 'B', {
+	link('MGF', 'MGA', '2005-01-01', 5, 'A', {
 		...OFFICIALS(
 			'MGF → MGA',
-			doc(
-				'aacb-madagascar',
-				'Depuis le 31 juillet 2003, l’unité monétaire malgache est devenue l’ARIARY (Ariary = 5 Francs malgaches)'
-			),
+			doc('aacb-madagascar', [
+				'Depuis le 31 juillet 2003, l’unité monétaire malgache est devenue l’ARIARY (Ariary = 5 Francs malgaches)',
+				'le basculement définitif vers l’Ariary fut opéré le 1er Janvier 2005'
+			]),
 			book(
 				'mg-circ-2005-001',
 				20,
@@ -1976,13 +2025,18 @@ export const LINEAGE: LineageLink[] = [
 		)
 	),
 	link('SUR', 'RUR', '1992-01-01', 1, 'B', { ...WIKI('Russian ruble'), note: 'At par' }),
-	link('SDP', 'SDD', '1992-06-08', 10, 'B', {
+	link('SDP', 'SDD', '1992-03', 10, 'B', {
 		...WIKI('Sudanese dinar'),
-		// R-113: the central bank gives the ratio, in passing, but not the day.
 		seeAlso: ALSO(
 			'SDP → SDD',
+			book(
+				'sd-cbos-museum',
+				6,
+				'In March, 1992, the dinar currency was issued, at that time, one dinar equal to 10 pounds, and it circulated alongside the pound until 1998.'
+			),
 			book('sd-cbos-2007', 3, 'one Sudanese dinar (i.e. ten old Sudanese pounds)')
-		)
+		),
+		note: 'The central bank gives the month, March 1992, and no day; Wikipedia has 8 June'
 	}),
 	link('SDD', 'SDG', '2007-01-10', 100, 'A', {
 		...OFFICIALS(
@@ -3044,7 +3098,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The day is the one from which the Fund agreed the Uganda shilling’s par value, the same as the East African shilling’s'
 	}),
-	link('X-EAS', 'TZS', '1966-06-14', 1, 'B', WIKI('Tanzanian shilling')),
+	link('X-EAS', 'TZS', '1966-06-14', 1, 'A', {
+		...OFFICIALS(
+			'X-EAS → TZS',
+			book('bot-60-2026', 37, 'first issued on 14 June 1966 in both banknotes and coins'),
+			book('imf-ar-1967', 130, ['Tanzania', 'August 4, 1966', '7.14286']),
+			book('imf-ar-1966', 165, 'Tanzania, EA shilling')
+		),
+		note: 'At par, derived: the East African shilling and the Tanzanian were each 7.14286 to the US dollar'
+	}),
 	{
 		// "Notes were issued on 1 July 1959" (Central Bank of Nigeria); Wikipedia's British West
 		// African pound article only says "beginning in 1958".
@@ -4314,10 +4376,21 @@ export const LINEAGE: LineageLink[] = [
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
 	// dollar at par on 12 June 1967 (Malaysia's is the main successor: the union's price proxy is Malaysia).
-	link('X-TWL', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
-	link('X-CNR', 'CNY', '1955-03-01', 10000, 'B', {
-		...WIKI('Renminbi'),
-		seeAlso: ALSO('X-CNR → CNY', book('pbc-guiyang', 2, '1955 年3 月1 日起发行第')),
+	link('X-TWL', 'TWD', '1949-06-15', 40000, 'A', {
+		...OFFICIALS(
+			'X-TWL → TWD',
+			doc('tw-cbc-1949', ['民國三十八年六月十五日，台灣實施幣制改革', '每四萬舊台幣兌換新臺幣一元'])
+		)
+	}),
+	link('X-CNR', 'CNY', '1955-03-01', 10000, 'A', {
+		...OFFICIALS(
+			'X-CNR → CNY',
+			doc('cn-order-1955-02-21', [
+				'自一九五五年三月一日起发行新的人民币',
+				'新旧币的折合比率，定为新币一元等于旧币一万元'
+			]),
+			book('pbc-guiyang', 2, '1955 年3 月1 日起发行第')
+		),
 		note: 'The old notes ceased on 10 May 1955'
 	}),
 	// R-024: more changeovers from the Bundesbank's metadata. Links from a currency still in use mark
@@ -4426,32 +4499,46 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// Mali left the CFA franc in 1962 and returned in 1984 (MLF → XOF, below): a loop the build
 	// stops at (chainFactors).
-	link('XOF', 'MLF', '1962-07-01', 1, 'B', {
-		...OFFICIAL('XOF → MLF', book('bundesbank-metadata', 157, '1 CFA franc = 1 Malian franc'), 157)
+	link('XOF', 'MLF', '1962-07-01', 1, 'A', {
+		...OFFICIALS(
+			'XOF → MLF',
+			book('bceao-umoa-2', 189, [
+				'juillet 1962 sa monnaie nationale',
+				'Le franc malien défini à l’article 2 ci-dessus sera échangé contre le franc C.F.A. sur la base de 1 franc malien égal 1 franc C.F.A.'
+			]),
+			book('bundesbank-metadata', 157, '1 CFA franc = 1 Malian franc')
+		),
+		note: 'Law no. 62-54, arts. 1 and 5'
 	}),
 	link('XOF', 'MRO', '1973-06-29', 5, 'B', {
 		...OFFICIAL('XOF → MRO', book('bundesbank-metadata', 160, '5 CFA francs = 1 ouguiya'), 160)
 	}),
 	// R-024: the end of the tael. The yuan was fixed at 0.715 Shanghai taels on 8 March 1933 and
 	// the tael abolished everywhere from 6 April.
-	link('X-CNT', 'X-CNU', '1933-04-06', 0.715, 'B', {
-		...OFFICIAL(
+	link('X-CNT', 'X-CNU', '1933-04-06', 0.715, 'A', {
+		...OFFICIALS(
 			'X-CNT → X-CNU',
-			doc('zhwiki-feiliang', [
-				'将国币厘价定位0.715两（上海规元）/元',
-				'在上海应以规元银七钱一分五厘折合银币一元为标准'
+			doc(
+				'cn-tael-motion-1933',
+				'茲擬自四月六日起，所有公私款項之收付及一切交易。須一律實用銀幣，不得再用銀兩。'
+			),
+			doc('cn-tael-notice-1933', [
+				'以規元七錢一分五釐合銀幣一元。爲一定之換算率。',
+				'自本年三月十日起施行'
 			])
 		),
-		note: 'The yuan was fixed at 0.715 Shanghai taels on 8 March 1933, and from 6 April sums in taels were paid in yuan at that rate (elsewhere, first into Shanghai taels at the day’s rate)'
+		note: 'The yuan was fixed at 0.715 Shanghai taels from 10 March 1933, in Shanghai first, and from 6 April sums in taels were paid in yuan at that rate everywhere (elsewhere, first into Shanghai taels at the day’s rate)'
 	}),
 	// R-024: changeovers the Bundesbank's metadata on its exchange-rate statistics records.
-	link('X-CNU', 'X-CNG', '1948-08-19', 3e6, 'B', {
-		...OFFICIAL(
+	link('X-CNU', 'X-CNG', '1948-08-19', 3e6, 'A', {
+		...OFFICIALS(
 			'X-CNU → X-CNG',
-			book('bundesbank-metadata', 53, '3 million Chinese dollar / yuan = 1 gold yuan'),
-			53
+			doc('cn-order-1948-08-20', '限期收兌已發行之法幣及東北流通券'),
+			doc('cn-order-1948-08-26', '對於民國三十七年八月十九日財政經濟緊急處分令之實施'),
+			doc('tw-court-39-364', '依金圓券發行辦法第五條第一項所定，法幣三百萬元折合金圓券一元之比率'),
+			book('bundesbank-metadata', 53, '3 million Chinese dollar / yuan = 1 gold yuan')
 		),
-		note: 'The gold yuan replaced the fabi at 3 million to one; it was itself worthless within a year'
+		note: 'The gold yuan replaced the fabi at 3 million to one, by an order of 19 August 1948; notes were exchanged from the 23rd. It was itself worthless within a year'
 	}),
 	link('X-CNG', 'X-CNR', '1949-06-05', 100_000, 'B', {
 		...OFFICIAL(
@@ -4626,28 +4713,34 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// The other republics' first currencies (Wikipedia, each article). Most were temporary notes at
 	// par with the rouble; Estonia's and Azerbaijan's took 10 roubles, Belarus's too.
-	link('RUR', 'UAK', '1992-01-10', 1, 'B', {
-		...WIKI('Ukrainian karbovanets'),
-		seeAlso: ALSO(
+	link('RUR', 'UAK', '1992-01-10', 1, 'A', {
+		...OFFICIALS(
 			'RUR → UAK',
+			doc('ua-378-1991', [
+				'Запровадити з 10 січня 1992 р. купони багаторазового використання',
+				'виконують функції готівки і еквівалентні відповідним купюрам грошей'
+			]),
 			doc(
 				'ua-nbu-uah-history',
 				'As early as 10 January 1992, the NBU put reusable coupons into circulation'
 			)
 		),
-		note: '“On 10 January 1992, the karbovanets replaced the ruble at par”'
+		note: 'The coupons were notes equal to the rouble’s from 10 January 1992. Accounts, and rouble cash, went over one for one that November'
 	}),
-	link('RUR', 'LVR', '1992', 1, 'B', {
-		...WIKI('Latvian ruble'),
-		seeAlso: ALSO(
+	link('RUR', 'LVR', '1992', 1, 'A', {
+		...OFFICIALS(
 			'RUR → LVR',
+			book('lv-bank-ar-1992', 6, [
+				'From May 7, 1992, Latvian rubles (LVR) were put into circulation in Latvia as a legal tender parallel to the existing ruble notes',
+				'It was declared equal in value with the Russian ruble.'
+			]),
 			book(
 				'imf-areaer-1993',
 				291,
 				'Effective July 20, 1992, the Latvian ruble replaced the Russian ruble as legal tender in Latvia'
 			)
 		),
-		note: 'In circulation from 7 May 1992 alongside rouble notes, “declared equal in value to the Soviet ruble”; the only legal tender from 20 July'
+		note: 'In circulation from 7 May 1992 beside rouble notes, at par; the only legal tender from 20 July. The link keeps the year, so that the months of roubles before are not lost'
 	}),
 	link('RUR', 'EEK', '1992-06', 10, 'A', {
 		...OFFICIALS(
@@ -4685,9 +4778,16 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Moldovan cupon'),
 		note: '“It replaced the Soviet rouble at par”'
 	}),
-	link('RUR', 'GEK', '1993-04-05', 1, 'B', {
-		...WIKI('Georgian kuponi', '2026-12-11'),
-		note: '“introduced on 5 April 1993, replacing the Russian ruble at par”'
+	link('RUR', 'GEK', '1993-04-05', 1, 'A', {
+		...OFFICIALS(
+			'RUR → GEK',
+			book('svobodnaya-gruzia-1993-58', 1, [
+				'будут находиться в обращении параллельно с действующим рублем',
+				'Определить соотношение купона и рубля 1:1',
+				'вступает в силу с 5 апреля 1993 года'
+			])
+		),
+		note: 'The coupon circulated beside the rouble at first, at 1:1'
 	}),
 	link('RUR', 'TMM', '1993-11-01', 500, 'A', {
 		...OFFICIALS(
@@ -4747,11 +4847,19 @@ export const LINEAGE: LineageLink[] = [
 	// R-096: the redenominations of 1922 and 1923 and the reform of 1924, which convert; the
 	// chervonets became 10 of the new roubles. Listed from the last, so that each derives its 1924
 	// rate from the one after it (build-history.ts).
-	link('X-SUC', 'X-SUB', '1924-03-07', 50_000, 'B', {
-		...WIKI('Soviet ruble', '2026-12-16'),
-		note: 'The Soviet rouble of 7 March 1924 was “equal to 50,000 rubles of the third issue, or 50 billion paper rubles of the first issue”, and began at par with the gold rouble, a tenth of a chervonets.'
+	link('X-SUC', 'X-SUB', '1924-03-10', 50_000, 'A', {
+		...OFFICIALS(
+			'X-SUC → X-SUB',
+			book(
+				'zarya-vostoka-1924-525',
+				1,
+				'Твердый курс упомянутых советских денежных знаков установить, начиная с 10 сего марта 1924 г., в один рубль золотом за 50.000 руб. в дензнаках образца 1923 г.'
+			)
+		),
+		note: 'The decree of 7 March 1924 fixed the rate from the 10th: a gold rouble, a tenth of a chervonets, for 50,000 roubles of the 1923 pattern. The old notes were taken in payment to 10 April and exchanged to the 30th',
+		seeAlso: [WIKI('Soviet ruble', '2026-12-16').ref]
 	}),
-	link('X-SUD', 'X-SUB', '1924-03-07', 0.1, 'B', {
+	link('X-SUD', 'X-SUB', '1924-03-10', 0.1, 'B', {
 		...WIKI('Soviet ruble', '2026-12-16'),
 		note: 'The new rouble “began at par with the gold ruble (1⁄10 chervonets)”; chervonets notes went on circulating as 10 roubles.'
 	}),
@@ -4833,8 +4941,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The rand stays legal tender in Namibia'
 	}),
-	link('ZAR', 'SZL', '1974-09-06', 1, 'B', {
-		...WIKI('Swazi lilangeni'),
+	link('ZAR', 'SZL', '1974-09-06', 1, 'A', {
+		...OFFICIALS(
+			'ZAR → SZL',
+			doc('cbe-about', [
+				'September 1974, coinciding with the nation',
+				'This new currency was pegged at par with the South African Rand'
+			])
+		),
+		note: 'The rand stays legal tender in Eswatini',
 		seeAlso: ALSO(
 			'ZAR → SZL',
 			doc('sz-cbe-50', [
@@ -4879,23 +4994,45 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'At par, derived: the West Indian dollar was 4.80 to the pound, or 1.71429 to the US dollar, and so was the Guyana dollar'
 	}),
-	link('XCD', 'BBD', '1973-12-03', 1, 'B', {
-		...WIKI('Barbadian dollar'),
-		seeAlso: ALSO(
+	link('XCD', 'BBD', '1973-12-03', 1, 'A', {
+		...OFFICIALS(
 			'XCD → BBD',
+			doc(
+				'bb-cbb-book-42',
+				'The conversion rate between the ECCA and Barbados currencies was fixed at one Barbados dollar to one East Caribbean dollar.'
+			),
+			doc(
+				'bb-cbb-book-43',
+				'On December 3, 1973, the Bank issued the $1, $5, and $20 denominations'
+			),
 			doc('bb-cbb-notes', '03 Dec 1973 Currency issued The first national currency was issued')
-		)
+		),
+		note: 'EC notes stopped being legal tender in Barbados on 28 February 1974'
 	}),
-	{ ...link('X-XWP', 'X-GHN', '1958', 1, 'B', WIKI('British West African pound')) },
-	link('X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4, 'B', {
-		...WIKI('Ghanaian cedi'),
-		seeAlso: ALSO(
+	link('X-XWP', 'X-GHN', '1958-07-14', 1, 'A', {
+		...OFFICIALS(
+			'X-XWP → X-GHN',
+			doc(
+				'bog-evolution',
+				'issued its own currency in the form of Ghana pounds, shillings and pence on 14th July, 1958'
+			),
+			book('imf-ar-1959', 134, 'which also had a par value of $2.80 per pound')
+		),
+		note: 'At par, derived: the Ghana pound and the West African pound were each 2.80 US dollars'
+	}),
+	link('X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4, 'A', {
+		...OFFICIALS(
 			'X-GHN → X-GHD',
+			doc('bog-evolution', [
+				'Cedi notes and Pesewa coins were introduced on the 19th July, 1965 to replace the Ghana pounds, shillings and pence',
+				'The cedi was equivalent to eight shillings and four pence (8s 4d)'
+			]),
 			book('imf-ar-1966', 123, [
 				'with effect from July 19, 1965, it proposed to introduce a new monetary unit',
 				'0.857143 = US$1'
 			])
-		)
+		),
+		note: '8s 4d is 100 pence of the pound’s 240, so 2.4 cedis to the pound (derived)'
 	}),
 	link('X-GHD', 'GHC', '1967-02-23', 1.2, 'A', {
 		...OFFICIALS(
@@ -5048,9 +5185,15 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Sri Lankan rupee'),
 		note: 'The rupee became Ceylon’s sole legal tender on 1 January 1872, “replacing sterling at a rate of Re. 1/- equalling two shillings and three pence sterling”'
 	}),
-	link('ITL', 'X-LYP', '1951', 480, 'B', {
+	link('ITL', 'X-LYP', '1952-03-24', 480, 'C', {
 		...WIKI('Libyan pound'),
-		note: 'The pound replaced the lira at 480 lire and the franc used in the Fezzan at 980 francs, and was equal to £1'
+		seeAlso: ALSO(
+			'ITL → X-LYP',
+			doc('ly-law-4-1951', 'ويكون سعر المبادلة جنيها واحدا لكل 480 ليرة عسكرية'),
+			doc('ly-circular-15-1952', 'يجب أن يبتدئ الاستبدال من يوم 24 مارس 1952')
+		),
+		informational: true,
+		note: 'The rate of 480 was for the lira of the British Military Authority in Tripolitania, not Italy’s: Law no. 4 of 1951 exchanged “480 ليرة عسكرية” (military lire) for the pound, from 24 March 1952. The app doesn’t have that lira. Italy’s own stood at 625 to the US dollar, some 1,750 to the pound. The Fezzan’s francs, at 980 to the pound, were Algerian. Each converts by its own value, not through this link.'
 	}),
 	link('MOP', 'TPE', '1960-01-02', 1 / 6.25, 'A', {
 		...OFFICIALS(
@@ -5147,7 +5290,17 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Fijian pound', '2026-12-15'),
 		note: 'Fiji became a colony in 1874; the catalogue starts its pound in 1873.'
 	}),
-	link('GBP', 'FKP', '1901', 1, 'B', WIKI('Falkland Islands pound', '2026-12-15')),
+	link('GBP', 'FKP', '1899-10-16', 1, 'B', {
+		...WIKI('Falkland Islands pound', '2026-12-15'),
+		seeAlso: ALSO(
+			'GBP → FKP',
+			doc(
+				'fk-archives-treasury',
+				'The Falkland Islands Currency Note Order, 1899 came into operation 16 October 1899'
+			)
+		),
+		note: 'The colony’s first notes were issued under the Currency Note Order, in operation from 16 October 1899'
+	}),
 	link('GBP', 'X-XWP', '1912', 1, 'B', WIKI('British West African pound', '2026-12-15')),
 	link('GBP', 'CYP', '1914', 1, 'B', {
 		...WIKI('Cypriot pound', '2026-12-15'),
@@ -5192,15 +5345,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'A local ordinance of 16 July 1839 put Réunion’s accounts into francs. The island’s franc was the French one by law but had its own exchange on Paris, and from 26 December 1945 the CFA franc’s rate; each converts by its own value, not through this link.'
 	}),
-	link('X-REF', 'FRF', '1975-01-01', 50, 'B', {
-		...OFFICIAL(
+	link('X-REF', 'FRF', '1975-01-01', 50, 'A', {
+		...OFFICIALS(
 			'X-REF → FRF',
+			book('iedom-reunion-70', 5, [
+				'Le 1er janvier 1975, La Réunion intègre le régime monétaire national et le franc français devient sa nouvelle monnaie.',
+				'Ce changement va entrainer une division par cinquante des avoirs et des prix'
+			]),
 			doc('liganda-re', [
 				'Fixed French Franc (1958) at 1 : 50',
 				'Start of issuance of French banknotes and coins'
-			]),
-			undefined,
-			'2026-12-18'
+			])
 		),
 		note: 'French notes and coins replaced Réunion’s own from 1 January 1975, at 50 to the French franc; the exchange closed on 31 March 1975.'
 	}),
@@ -5235,15 +5390,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The islands’ coins were struck “com 20% menos do peso do metal”, with more vigour from 1794: 240 réis of the mainland were 300 in the Azores, 0.8 of a Portuguese real to the island one. The first coins for the islands, copper of 1750, were as heavy as the mainland’s. Each converts by its own value, not through this link.'
 	}),
-	link('X-PTI', 'PTE', '1931-06-02', 1250, 'C', {
-		...OFFICIAL(
+	link('X-PTI', 'PTE', '1932-07-01', 1250, 'A', {
+		...OFFICIALS(
 			'X-PTI → PTE',
-			doc('ptwiki-moeda-insulana', [
-				'Nos Açores circulou até 1931, com um ágio médio (desconto) de 25% em relação à moeda portuguesa.',
-				'a publicação do Decreto-Lei n.º 19869, de 2 de Junho de 1931, que unificou a moeda'
+			book('pt-dg-103-1932', 1, [
+				'trato estejam referidos à moeda insulana, nos termos da',
+				'lei de 3 de Agosto de 1887, consideram-se desde 1 de',
+				'Julho de 1932 referidos ao escudo, segundo o decreto',
+				'fazendo-se a dedução de 20 por cento'
 			])
 		),
-		note: 'Decree no. 19869 of 2 June 1931 made Portugal’s money the Azores’ own. The island money stood “25%” below it on average; the 1794 coins set 300 island réis to 240, so 1,250 to the escudo of 1,000 réis (derived). Decree no. 21189 of 2 May 1932 then cut taxes fixed in island money.'
+		note: 'Decree no. 21189 of 2 May 1932, art. 4: from 1 July 1932 debts and rights in the island money counted in escudos, less 20%. An island real was so 0.8 of Portugal’s, and 1,250 made the escudo of 1,000 réis (derived). It carried out decree no. 19869 of 9 June 1931, which fixed the escudo for the mainland and the islands, and repealed the law of 1887 on the island money.'
 	}),
 	// R-104 (2026-12-17): English Wikipedia has dropped the article; an archived copy.
 	link('X-PTR', 'X-MZR', '1801', 1, 'B', {
@@ -5280,9 +5437,19 @@ export const LINEAGE: LineageLink[] = [
 		'ETB',
 		'1945-07-23',
 		2,
-		'B',
+		'A',
 		OFFICIALS(
 			'X-EAS → ETB',
+			book(
+				'fed-bulletin-1945-ethiopia',
+				4,
+				'shall be converted into Ethiopian dollars at the rate of one Ethiopian dollar equals two East African shillings'
+			),
+			book(
+				'fed-bulletin-1945-ethiopia',
+				1,
+				'By Proclamation of the Emperor on May 29, 1945, effective on July 23, 1945'
+			),
 			book(
 				'mauri-ethiopia-2008',
 				6,
@@ -5405,10 +5572,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Trinidad’s government notes of 1935 were in the same dollar of 4s 2d.'
 	}),
-	link('X-XWA', 'X-XWD', '1949', 1, 'B', {
+	link('X-XWA', 'X-XWD', '1951-08-01', 1, 'B', {
 		...WIKI('Grenadian dollar', '2026-12-20'),
 		informational: true,
-		note: '“From 1949, with the introduction of the British West Indies dollar, the currency of Grenada became officially” dollars: the same 4s 2d, now the legal money.'
+		note: '“From 1949, with the introduction of the British West Indies dollar, the currency of Grenada became officially” dollars: the same 4s 2d. The new dollar’s notes were legal tender from 1 August 1951.'
 	}),
 	link('X-COA', 'COU', '2000-01-01', 16611.85 / 103.3396, 'B', {
 		...OFFICIAL(
@@ -5437,9 +5604,18 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The URV “was converted to a new currency, the real, at parity (i.e., 1 real = 1 URV = CR$2,750)”.'
 	}),
-	link('X-PMF', 'FRF', '1960-01-01', 50, 'B', {
+	link('X-PMF', 'FRF', '1973-01-01', 50, 'B', {
 		...WIKI('Saint Pierre and Miquelon franc', '2026-12-20'),
-		note: 'The islands “adopted the new franc, with 50 old francs = 1 new franc”.'
+		seeAlso: ALSO(
+			'X-PMF → FRF',
+			book(
+				'ieom-franc-pacifique-2014',
+				83,
+				'À partir du 1er janvier 1973 et jusqu’au 31 décembre 1977, l’IEOM a mis en circulation, en qualité de correspondant de la Banque de France, des billets en francs métropolitains.'
+			),
+			book('fr-senat-207-1972', 29, 'Or ce décret n’est pas encore intervenu')
+		),
+		note: 'The islands “adopted the new franc, with 50 old francs = 1 new franc”. The law was of 1959, but its decree had still not been made in May 1972 (Senate report no. 207); French notes came in on 1 January 1973, and the CFA francs were withdrawn that year.'
 	}),
 	link('X-BZC', 'X-BZH', '1855-02-21', 1 / 3, 'B', {
 		...OFFICIAL(
@@ -5532,7 +5708,16 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Korea’s yen was the Japanese yen’s equal, under Japanese rule. It took the place of the Korean won. Each converts by its own value, not through this link.'
 	}),
-	link('GBP', 'X-XWD', '1949', 1 / 4.8, 'B', WIKI('British West Indies dollar', '2026-12-15')),
+	link('GBP', 'X-XWD', '1951-08-01', 1 / 4.8, 'A', {
+		...OFFICIALS(
+			'GBP → X-XWD',
+			book('bccb-1961', 4, [
+				'The legislation insofar as it relates to currency notes was brought into effect on 1st August, 1951',
+				'at the rate of 100 cents for each dollar of the value equivalent to four shillings and two pence of sterling in London'
+			])
+		),
+		note: '4s 2d is 50 pence of the pound’s 240 (derived). The Board’s first notes came out on 15 August 1951. The dollar of 4s 2d was older: Trinidad, British Guiana and Barbados had their own.'
+	}),
 	link('X-PTR', 'MOP', '1901', 450, 'B', {
 		...WIKI('Macanese pataca', '2026-12-15'),
 		informational: true,
@@ -5697,10 +5882,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The thaler “was therefore the predecessor to, among others, the Saudi riyal and the Ethiopian birr”. The riyal had no fixed rate to it; by silver (the riyal of 1928 weighed 24.055 g, .830 fine, says the Statesman’s Year-Book 1930: 19.97 g, against the thaler’s 23.39 g) about 0.85 thaler to the riyal (derived). The lighter riyal of 1935 was about 0.46.'
 	}),
-	link('X-ATT', 'X-OMS', '1970-05-07', 5.8435, 'D', {
+	link('X-ATT', 'X-OMS', '1970-05-07', 3.7101, 'D', {
 		...WIKI('Omani rial', '2026-12-16'),
 		informational: true,
-		note: 'Before 1940 thalers in Oman “were valued at 230 paisa, with 64 paisa = 1 rupee”; the Saidi rial of 1970 was 21 Gulf rupees. At those rates about 5.84 thalers to the rial (derived), though the thaler’s own value had long changed.'
+		note: 'Before 1940 thalers in Oman “were valued at 230 paisa, with 64 paisa = 1 rupee”; the Saidi rial of 1970 was 13⅓ Gulf rupees. At those rates about 3.71 thalers to the rial (derived), though the thaler’s own value had long changed.'
 	}),
 	link('X-KHL', 'KHR', '1980-03-20', 1, 'D', {
 		...WIKI('Cambodian riel', '2026-12-16'),
@@ -6358,7 +6543,8 @@ export const PRE_ISO: Currency[] = [
 		minorUnits: 2,
 		issuers: ['TT', 'BB', 'GY', 'GD', 'LC', 'VC', 'DM', 'KN', 'AG', 'MS'],
 		region: 'americas',
-		validFrom: 1949,
+		// From 1 August 1951, by the currency board's report (R-113); before it, each colony's own dollar.
+		validFrom: 1951,
 		validTo: 1965,
 		kind: 'union',
 		economy: 'TT',
@@ -6788,8 +6974,8 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 			['KN', 1849],
 			['MS', 1864]
 		] as const
-	).map(([area, from]) => ({ area, id: 'GBP', from, to: 1948 })),
-	{ area: 'MS', id: 'X-XWD', from: 1949, to: 1965 },
+	).map(([area, from]) => ({ area, id: 'GBP', from, to: 1950 })),
+	{ area: 'MS', id: 'X-XWD', from: 1951, to: 1965 },
 	...['SN', 'CI', 'BJ', 'BF', 'NE', 'TG'].map((area) => ({ area, id: 'XOF', from: 1945 })),
 	{ area: 'ML', id: 'XOF', from: 1945, to: 1962 },
 	{ area: 'MR', id: 'XOF', from: 1945, to: 1973 },
@@ -6808,6 +6994,12 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
+	// R-113 (2026-12-24): “The Falkland Islands Currency Note Order, 1899 came into operation 16 October
+	// 1899” (Jane Cameron National Archives); CLDR has 1901. B.
+	FKP: { validFrom: 1899 },
+	// “A partir de 1976 1 KMF = 0,02 FRF” (Banque de France, from the Comoros' central bank); CLDR has 1975,
+	// independence, when the Madagascar–Comores franc still ran. B.
+	KMF: { validFrom: 1976 },
 	// “On January 22, 1928, a new silver currency the Riyal … was introduced in place of the Turkish
 	// Mejidie currency” (Statesman's Year-Book 1930, p. 648); CLDR has 1952 (R-119, the user's decision).
 	SAR: { validFrom: 1928 },

@@ -4248,7 +4248,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-MGC',
 		to: 'FRF',
 		ratio: 50,
-		years: [1960, 1974],
+		years: [1960, 1975],
 		tier: 'B',
 		note: 'Derived from a fixed rate. From 1 January 1960, 50 Madagascar–Comores CFA francs to the new French franc.',
 		cite: wiki(
@@ -4410,7 +4410,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-TTD',
 		to: 'GBP',
 		ratio: 4.8,
-		years: [1935, 1948],
+		years: [1935, 1951],
 		tier: 'B',
 		note: 'Derived from a fixed rate. The Trinidad and Tobago dollar of account replaced pounds, shillings and pence in the government’s accounts from 1935, at the fixed rate of 4s 2d, 4.80 dollars to the pound.',
 		cite: wiki('Trinidad and Tobago dollar', [
@@ -5363,7 +5363,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-PMF',
 		to: 'XOF',
 		ratio: 1,
-		years: [1946, 1959],
+		years: [1946, 1972],
 		tier: 'B',
 		note: 'A franc tied to the CFA franc, as in Réunion, which spared it some of the French franc’s devaluations.',
 		cite: wiki(
@@ -5458,7 +5458,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-XWA',
 		to: 'GBP',
 		ratio: 4.8,
-		years: [1838, 1949],
+		years: [1838, 1951],
 		tier: 'B',
 		note: 'The dollar of account, 4s 2d sterling: the rating of the order in council of 1838, which merchants kept after sterling became the legal money. Trinidad’s private accounts were kept only in dollars.',
 		cite: book('chalmers-1893', 59, 'the dollar of account being 4 s. 2d. sterling')
@@ -5707,7 +5707,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-GYB',
 		to: 'GBP',
 		ratio: 4.8,
-		years: [1839, 1948],
+		years: [1839, 1951],
 		tier: 'B',
 		note: 'Derived from a fixed rate. The dollar was four shillings and twopence: 4.80 to the pound.',
 		cite: wiki(
@@ -5833,10 +5833,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1970, 1972],
 		tier: 'B',
 		note: 'Derived from a fixed rate. The Saidi rial was equal to the pound sterling.',
-		cite: wiki(
-			'Omani rial',
-			'It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees.'
-		)
+		cite: wiki('Omani rial', 'It was equal to the British pound sterling')
 	},
 	{
 		id: 'X-LTA',
@@ -6077,6 +6074,19 @@ export const FX_PEGS: Peg[] = [
 		years: [1959, 1965],
 		note: 'Derived from a fixed rate. The rupee was fixed at 13⅓ to the pound sterling.',
 		cite: wiki('Gulf rupee', 'The Indian rupee was pegged to the British pound')
+	},
+	{
+		// R-113 (2026-12-24): the sultan's announcement of 19 June 1966, and the exchange of May 1970.
+		id: 'X-GUR',
+		to: 'GBP',
+		ratio: 40 / 3,
+		years: [1966, 1970],
+		tier: 'B',
+		note: 'Derived from a fixed rate: 13⅓ rupees to the pound, as before 1966. From June 1966 this holds in Oman only, where the sultan kept the rupee at its old rate; India had devalued it with its own. Kuwait had left it in 1961 and Bahrain in 1965, and Qatar and the Trucial States left it in 1966.',
+		cite: doc('schuler-asia-2005', [
+			'fixed; 13-1/3 (Omani) Indian-issued Gulf rupees',
+			'Gulf rupees still in Oman were exchanged at 13-1/3 Gulf rupees = 1 rial Saidi.'
+		])
 	},
 	{
 		id: 'X-AOG',
@@ -6394,7 +6404,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-INE',
 		to: 'PTE',
 		ratio: 1,
-		years: [1959, 1960],
+		years: [1959, 1961],
 		note: 'Derived from a fixed rate. One Portuguese Indian escudo was one Portuguese escudo.',
 		cite: wiki('Portuguese Indian escudo', 'was equal in value to the Portuguese escudo')
 	},
@@ -7288,7 +7298,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'FKP',
 		to: 'GBP',
 		ratio: 1,
-		years: [1901, 2025],
+		years: [1899, 2025],
 		note: 'Derived from a fixed rate. One Falkland Islands pound is one pound sterling.',
 		cite: wiki(
 			'Falkland Islands pound',

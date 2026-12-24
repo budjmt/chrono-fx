@@ -2204,8 +2204,9 @@ async function main() {
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		// The new money's first rate is for the months after these two had collapsed and ended. The
 		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024). The old Taiwan
-		// dollar's rate for 1946 is June to December's, after the Taiwanese yen (R-011).
-		if (['X-DER', 'X-HUP', 'X-PLB', 'X-TWY'].includes(l.from) || l.lastDayOnly) continue;
+		// dollar's rate for 1946 is June to December's, after the Taiwanese yen (R-011). Kuwait left the
+		// Gulf rupee in 1961 and kept its dinar's gold value in 1967, when Oman's rupee fell with sterling (R-113).
+		if (['X-DER', 'X-HUP', 'X-PLB', 'X-TWY', 'X-GUR'].includes(l.from) || l.lastDayOnly) continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);

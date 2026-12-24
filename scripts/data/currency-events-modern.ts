@@ -802,12 +802,16 @@ export const MODERN_EVENTS: OfficialEvent[] = [
 		record: 'R117-CRC-2006',
 		event: {
 			currency: 'CRC',
-			date: '2006',
+			date: '2006-10-17',
 			kind: 'peg',
 			tier: 'B',
-			text: 'The crawling peg replaced in October by a crawling band, at first 3% wide.'
+			text: 'The crawling peg replaced by a crawling band, at first 3% wide: 514.78 to 530.22 colones to the US dollar.'
 		},
 		cites: [
+			doc('nacion-bandas-2006', [
+				'a partir del próximo martes abandonará el modelo cambiario',
+				'serán de entre 514,78 y 530,22 colones por dólar'
+			]),
 			b(
 				'cepal-ee-2007-cri',
 				2,
@@ -2594,12 +2598,18 @@ export const MODERN_EVENTS: OfficialEvent[] = [
 		record: 'R117-NGN-2015',
 		event: {
 			currency: 'NGN',
-			date: '2015',
+			date: '2015-02-18',
 			kind: 'devaluation',
 			tier: 'A',
-			text: 'The official auctions closed, in February, devaluing the official rate by about 18%.'
+			text: 'The official auctions closed, devaluing the official rate by about 18%.'
 		},
+		// The day is that of the release's file name (180215); its text says “from the date of this press release”.
 		cites: [
+			b(
+				'cbn-rdas-2015',
+				1,
+				'with effect from the date of this press release, the rDAS/wDAS foreign exchange window at the CBN is hereby closed'
+			),
 			b(
 				'imf-nigeria-2016',
 				5,

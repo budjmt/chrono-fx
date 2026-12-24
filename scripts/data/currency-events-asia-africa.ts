@@ -1141,7 +1141,8 @@ const ASIA: OfficialEvent[] = [
 	),
 	on(
 		'X-INE',
-		'1959-01-02',
+		// 1 January by the decree (R-113); Schuler has the 2nd.
+		'1959-01-01',
 		'peg',
 		'B',
 		[1, 'PTE'],

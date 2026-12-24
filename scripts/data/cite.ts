@@ -687,6 +687,165 @@ export const DOCS: Record<
 		text: 'https://www.resbank.co.za/en/home/about-us/history',
 		html: true
 	},
+	// R-113, R-100 (2026-12-24): laws and central banks' own accounts of changeovers and of single changes.
+	'bnb-dates': {
+		citation: 'Bulgarian National Bank, Важни дати (Important dates)',
+		url: 'https://www.bnb.bg/AboutUs/AUHistory/AUHImportantDates/index.htm',
+		text: 'https://www.bnb.bg/AboutUs/AUHistory/AUHImportantDates/index.htm',
+		html: true
+	},
+	'ua-378-1991': {
+		citation:
+			'Ukraine, Cabinet of Ministers and National Bank, Resolution no. 378 of 28 December 1991 on reusable coupons',
+		url: 'https://kodeksy.com.ua/print/norm_akt/source-%D0%9A%D0%9C%D0%A3/type-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0/378-91-%D0%BF-28.12.1991.htm',
+		text: 'https://kodeksy.com.ua/print/norm_akt/source-%D0%9A%D0%9C%D0%A3/type-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0/378-91-%D0%BF-28.12.1991.htm',
+		html: true
+	},
+	'uy-14316-1974': {
+		citation: 'Uruguay, Decreto-Ley no. 14.316 of 16 December 1974, on the nuevo peso',
+		url: 'https://www.impo.com.uy/bases/decretos-ley/14316-1974',
+		text: 'https://www.impo.com.uy/bases/decretos-ley/14316-1974',
+		html: true
+	},
+	'bb-cbb-book-42': {
+		citation:
+			'Central Bank of Barbados (2020). Both Sides of the Coin: The Story of the Central Bank of Barbados 1972–2017, p. 42',
+		url: 'https://millerpublishing.net/publications/2020/HistoryoftheBank/42',
+		text: 'https://millerpublishing.net/publications/2020/HistoryoftheBank/42',
+		html: true
+	},
+	'bb-cbb-book-43': {
+		citation:
+			'Central Bank of Barbados (2020). Both Sides of the Coin: The Story of the Central Bank of Barbados 1972–2017, p. 43',
+		url: 'https://millerpublishing.net/publications/2020/HistoryoftheBank/43',
+		text: 'https://millerpublishing.net/publications/2020/HistoryoftheBank/43',
+		html: true
+	},
+	'bm-bma-50': {
+		citation:
+			'Bermuda Monetary Authority, statement for its 50th anniversary, printed by Bernews, 20 February 2019',
+		url: 'https://bernews.com/2019/02/bermuda-monetary-authority-celebrates-50-years/',
+		text: 'https://bernews.com/2019/02/bermuda-monetary-authority-celebrates-50-years/',
+		html: true
+	},
+	'cbe-about': {
+		citation: 'Central Bank of Eswatini, History of the Bank',
+		url: 'https://www.centralbank.org.sz/about/',
+		text: 'https://www.centralbank.org.sz/about/',
+		html: true
+	},
+	'cn-order-1955-02-21': {
+		citation:
+			'State Council of the People’s Republic of China, order of 21 February 1955 on issuing the new renminbi, People’s Daily, 21 February 1955 (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E4%BA%BA%E6%B0%91%E6%97%A5%E5%A0%B1/1955/02/21',
+		text: 'https://zh.wikisource.org/wiki/%E4%BA%BA%E6%B0%91%E6%97%A5%E5%A0%B1/1955/02/21',
+		html: true
+	},
+	'cn-order-1948-08-20': {
+		citation:
+			'President of the Republic of China, Emergency Decree on Finance and the Economy, Presidential Gazette no. 80, 20 August 1948 (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E7%B8%BD%E7%B5%B1%E5%91%BD%E4%BB%A4_(%E6%B0%91%E5%9C%8B37%E5%B9%B48%E6%9C%8820%E6%97%A5)',
+		text: 'https://zh.wikisource.org/wiki/%E7%B8%BD%E7%B5%B1%E5%91%BD%E4%BB%A4_(%E6%B0%91%E5%9C%8B37%E5%B9%B48%E6%9C%8820%E6%97%A5)',
+		html: true
+	},
+	'cn-order-1948-08-26': {
+		citation:
+			'President of the Republic of China, order of 26 August 1948 on putting public finance in order, Presidential Gazette no. 85, 26 August 1948 (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E7%B8%BD%E7%B5%B1%E4%BB%A4_(%E6%B0%91%E5%9C%8B37%E5%B9%B48%E6%9C%8826%E6%97%A5%E7%B7%8A%E6%80%A5%E8%99%95%E5%88%86)',
+		text: 'https://zh.wikisource.org/wiki/%E7%B8%BD%E7%B5%B1%E4%BB%A4_(%E6%B0%91%E5%9C%8B37%E5%B9%B48%E6%9C%8826%E6%97%A5%E7%B7%8A%E6%80%A5%E8%99%95%E5%88%86)',
+		html: true
+	},
+	'tw-court-39-364': {
+		citation:
+			'Supreme Court (Taiwan), judgment 39 Tai-Shang 364 (1950), citing art. 5(1) of the gold yuan measures (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E6%9C%80%E9%AB%98%E6%B3%95%E9%99%A239%E5%B9%B4%E5%8F%B0%E4%B8%8A%E5%AD%97%E7%AC%AC364%E8%99%9F%E6%B0%91%E4%BA%8B%E5%88%A4%E4%BE%8B',
+		text: 'https://zh.wikisource.org/wiki/%E6%9C%80%E9%AB%98%E6%B3%95%E9%99%A239%E5%B9%B4%E5%8F%B0%E4%B8%8A%E5%AD%97%E7%AC%AC364%E8%99%9F%E6%B0%91%E4%BA%8B%E5%88%A4%E4%BE%8B',
+		html: true
+	},
+	'cn-tael-motion-1933': {
+		citation:
+			'Central Political Council (China), motion abolishing the tael, 5 April 1933 (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E4%B8%AD%E6%94%BF%E6%9C%83%E9%80%9A%E9%81%8E%E5%BB%A2%E5%85%A9%E6%94%B9%E5%85%83',
+		text: 'https://zh.wikisource.org/wiki/%E4%B8%AD%E6%94%BF%E6%9C%83%E9%80%9A%E9%81%8E%E5%BB%A2%E5%85%A9%E6%94%B9%E5%85%83',
+		html: true
+	},
+	'cn-tael-notice-1933': {
+		citation:
+			'Shanghai Native Bankers’ Association, notice of 4 March 1933, quoting the Ministry of Finance’s order (Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/%E9%8C%A2%E6%A5%AD%E5%90%8C%E6%A5%AD%E5%85%AC%E6%9C%83%E9%80%9A%E5%91%8A_(%E6%B0%91%E5%9C%8B%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%B9%B4%E4%B8%89%E6%9C%88%E5%9B%9B%E6%97%A5)',
+		text: 'https://zh.wikisource.org/wiki/%E9%8C%A2%E6%A5%AD%E5%90%8C%E6%A5%AD%E5%85%AC%E6%9C%83%E9%80%9A%E5%91%8A_(%E6%B0%91%E5%9C%8B%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%B9%B4%E4%B8%89%E6%9C%88%E5%9B%9B%E6%97%A5)',
+		html: true
+	},
+	'tw-cbc-1949': {
+		citation:
+			'Central Bank of the Republic of China (Taiwan), 四萬舊台幣，一元新臺幣 (40,000 old Taiwan dollars, one new)',
+		url: 'https://www.cbc.gov.tw/tw/cp-731-24678-8C2D6-1.html',
+		text: 'https://www.cbc.gov.tw/tw/cp-731-24678-8C2D6-1.html',
+		html: true
+	},
+	'ly-law-63-1971': {
+		citation: 'Libyan Arab Republic, Law no. 63 of 1971, amending the Banks Law',
+		url: 'https://lawsociety.ly/legislation/%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-63-%d9%84%d8%b3%d9%86%d8%a9-1971-%d9%85-%d8%a8%d8%b4%d8%a3%d9%86-%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d8%a8%d8%b9%d8%b6-%d8%a3%d8%ad%d9%83/',
+		text: 'https://lawsociety.ly/legislation/%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-63-%d9%84%d8%b3%d9%86%d8%a9-1971-%d9%85-%d8%a8%d8%b4%d8%a3%d9%86-%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d8%a8%d8%b9%d8%b6-%d8%a3%d8%ad%d9%83/',
+		html: true
+	},
+	'ly-law-4-1951': {
+		citation: 'Libya, Law no. 4 of 1951 on Libyan currency, 24 October 1951',
+		url: 'https://lawsociety.ly/?p=43068',
+		text: 'https://lawsociety.ly/?p=43068',
+		html: true
+	},
+	'ly-circular-15-1952': {
+		citation: 'Libyan Currency Commission, Circular no. 15 of 1952, 11 March 1952',
+		url: 'https://lawsociety.ly/?p=246068',
+		text: 'https://lawsociety.ly/?p=246068',
+		html: true
+	},
+	'fk-archives-treasury': {
+		citation: 'Jane Cameron National Archives (Falkland Islands), Treasury',
+		url: 'https://web.archive.org/web/2024/https://www.nationalarchives.gov.fk/online-collections/government/treasury',
+		text: 'https://web.archive.org/web/2024/https://www.nationalarchives.gov.fk/online-collections/government/treasury',
+		html: true
+	},
+	'rba-statements-1975': {
+		citation:
+			'Reserve Bank of Australia, Report and Financial Statements 1975, Main Public Statements',
+		url: 'https://www.rba.gov.au/publications/annual-reports/rba/1975/main-public-statements.html',
+		text: 'https://www.rba.gov.au/publications/annual-reports/rba/1975/main-public-statements.html',
+		html: true
+	},
+	'us-proclamation-2072': {
+		citation:
+			'United States, Proclamation 2072, Fixing the Weight of the Gold Dollar, 31 January 1934',
+		url: 'https://www.presidency.ucsb.edu/documents/proclamation-2072-fixing-the-weight-the-gold-dollar',
+		text: 'https://www.presidency.ucsb.edu/documents/proclamation-2072-fixing-the-weight-the-gold-dollar',
+		html: true
+	},
+	'hansard-gold-1925': {
+		citation:
+			'House of Commons Debates, 28 April 1925, vol. 183, cc. 52–58, Return to Gold Standard',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard',
+		html: true
+	},
+	'hk-yearbook-2000': {
+		citation: 'Hong Kong Yearbook 2000, Appendix 18, Exchange Value of the Hong Kong Dollar',
+		url: 'https://www.yearbook.gov.hk/2000/eng/appendices/app-18_content.htm',
+		text: 'https://www.yearbook.gov.hk/2000/eng/appendices/app-18_content.htm',
+		html: true
+	},
+	'vn-vgp-2009-11-25': {
+		citation: 'Government of Viet Nam, Online Newspaper, 25 November 2009',
+		url: 'https://en.baochinhphu.vn/vietnamese-central-bank-adjusts-interest-rate-1115420.htm',
+		text: 'https://en.baochinhphu.vn/vietnamese-central-bank-adjusts-interest-rate-1115420.htm',
+		html: true
+	},
+	'nacion-bandas-2006': {
+		citation: 'La Nación (Costa Rica), 15 October 2006, quoting the Banco Central de Costa Rica',
+		url: 'https://www.nacion.com/economia/costa-rica-modificara-sistema-cambiario-a-partir-del-martes/YZBLO4TMBFEGHBJKLJSZXVWOY4/story/',
+		text: 'https://www.nacion.com/economia/costa-rica-modificara-sistema-cambiario-a-partir-del-martes/YZBLO4TMBFEGHBJKLJSZXVWOY4/story/',
+		html: true
+	},
 	'aacb-madagascar': {
 		citation: 'Association of African Central Banks, Banky Foiben’i Madagasikara',
 		url: 'https://aacb.org/fr/book/export/html/327',
@@ -5190,6 +5349,258 @@ export const BOOKS = {
 				'Manda pôr em execução na província ultramarina de Timor, com início em 2 de Janeiro próximo futuro, o novo regime monetário aprovado pelo Decreto n.º 41 428.'
 			]
 		]
+	},
+	// R-113, R-100 (2026-12-24). Quotes from scans were read on the page images; the fixes put right the OCR.
+	'cbr-cash-1922-1990': {
+		citation:
+			'Bank of Russia (2007). По страницам архивных фондов Центрального банка Российской Федерации, no. 2: Оборот наличных денег в СССР 1922–1990 гг.',
+		url: 'https://www.cbr.ru/Content/Document/File/48232/ArchivalFonds_002.pdf',
+		file: '.cache/books/cbr-cash-1922-1990.pdf',
+		offset: 0
+	},
+	'seemhn-romania-2014': {
+		citation:
+			'Stoenescu, G. V. (ed.) (2014). Romania: from 1880 to 1947. In South-Eastern European Monetary and Economic Statistics from the Nineteenth Century to World War II. Bank of Greece, Bulgarian National Bank, National Bank of Romania, Oesterreichische Nationalbank',
+		url: 'https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/VI._ROMANIA.pdf',
+		file: '.cache/books/seemhn-romania-2014.pdf',
+		offset: -242
+	},
+	'lv-bank-ar-1992': {
+		citation: 'Bank of Latvia, Annual Report 1992',
+		url: 'https://datnes.latvijasbanka.lv/ar/AR/AR/LB_AR_1992_en.pdf',
+		file: '.cache/books/lv-bank-ar-1992.pdf',
+		offset: 1
+	},
+	'svobodnaya-gruzia-1995-100': {
+		citation:
+			'Свободная Грузия, no. 100 (885), 21 September 1995: the head of state’s decree on the lari',
+		url: 'https://dspace.nplg.gov.ge/bitstream/1234/548353/1/Svobodnaia_Gruzia_1995_N100.pdf',
+		file: '.cache/books/svobodnaya-gruzia-1995-100.pdf',
+		offset: 0
+	},
+	'svobodnaya-gruzia-1993-58': {
+		citation:
+			'Свободная Грузия, no. 58 (436), 31 March 1993: the Cabinet’s resolution of 24 March 1993 on the coupons',
+		url: 'https://dspace.nplg.gov.ge/bitstream/1234/546810/1/Svobodnaia_Gruzia_1993_N58.pdf',
+		file: '.cache/books/svobodnaya-gruzia-1993-58.pdf',
+		offset: 0,
+		fixes: [['соотно \nшение купона', 'соотношение купона']]
+	},
+	'zarya-vostoka-1924-525': {
+		citation:
+			'Заря Востока, no. 525, March 1924: the Council of People’s Commissars’ decree of 7 March 1924 on redeeming the paper roubles',
+		url: 'https://dspace.nplg.gov.ge/bitstream/1234/474775/1/Zaria_Vostoka_1924_N525.pdf',
+		file: '.cache/books/zarya-vostoka-1924-525.pdf',
+		offset: 0
+	},
+	'mc-journal-7369': {
+		citation:
+			'Monaco, Ordonnance Souveraine no. 13.827 of 15 December 1998 on the euro, Journal de Monaco, no. 7369, 18 December 1998',
+		url: 'https://journaldemonaco.gouv.mc/fr/content/download/89146/2090699/file/JO_1998_J_7369.pdf',
+		file: '.cache/books/mc-journal-7369.pdf',
+		offset: -1852
+	},
+	'mc-journal-7371': {
+		citation:
+			'Monaco, Arrêté Ministériel no. 98-632 of 31 December 1998 on the euro’s rates, Journal de Monaco, no. 7371, 1 January 1999',
+		url: 'https://journaldemonaco.gouv.mc/fr/content/download/89238/2092880/file/JO_1999_J_7371.pdf',
+		file: '.cache/books/mc-journal-7371.pdf',
+		offset: 1
+	},
+	'iedom-reunion-70': {
+		citation:
+			'IEDOM, La construction du paysage bancaire : 70 ans de système bancaire à La Réunion',
+		url: 'https://www.iedom.fr/IMG/pdf/note_iedom_-_70_ans_de_systeme_bancaire_a_la_reunion.pdf',
+		file: '.cache/books/iedom-reunion-70.pdf',
+		offset: 2
+	},
+	'pt-dg-103-1932': {
+		citation:
+			'Portugal, Decreto n.º 21 189 of 2 May 1932 (the Azores’ island money), Diário do Governo, 1.ª série, n.º 103, May 1932',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1932/05/10300.pdf',
+		file: '.cache/books/pt-dg-103-1932.pdf',
+		offset: 0,
+		ocrPages: [1],
+		ocrLang: 'ita',
+		fixes: [
+			[
+				'lei do 3 de Agosto de 1887, consideram-se desde 1 dò',
+				'lei de 3 de Agosto de 1887, consideram-se desde 1 de'
+			],
+			['Julho de 19382 referidos', 'Julho de 1932 referidos'],
+			['fazendo-se a deducgào', 'fazendo-se a dedução']
+		]
+	},
+	'pt-dg-127-1958': {
+		citation:
+			'Portugal, Decreto n.º 41 680 (monetary reform of Portuguese India), Diário do Governo, 1.ª série, n.º 127, 16 June 1958',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1958/06/12700.pdf',
+		file: '.cache/books/pt-dg-127-1958.pdf',
+		offset: -488,
+		ocrPages: [492],
+		ocrLang: 'ita',
+		fixes: [
+			['liquidados na relacào de 6$', 'liquidados na relação de 6$'],
+			['entraré em vigor', 'entrará em vigor']
+		]
+	},
+	'pt-dg-165-1928': {
+		citation:
+			'Portugal, Decreto n.º 15:756 (the angolar), Diário do Governo, 1.ª série, n.º 165, 20 July 1928',
+		url: 'https://files.diariodarepublica.pt/gratuitos/1s/1928/07/16500.pdf',
+		file: '.cache/books/pt-dg-165-1928.pdf',
+		offset: -1524,
+		ocrPages: [1529],
+		ocrLang: 'ita',
+		fixes: [
+			[
+				'orcdo d idades da nova moeda (angolares) por',
+				'porção de 80 unidades da nova moeda (angolares) por'
+			],
+			[
+				'porno de SO anidades antiga (escudos E dogola)',
+				'100 unidades da moeda antiga (escudos de Angola)'
+			],
+			['de 1928 cessar o est,', 'de 1928 cessará o'],
+			['curso forgado das notas', 'curso forçado das notas']
+		]
+	},
+	'bceao-umoa-2': {
+		citation: 'BCEAO (2000). Histoire de l’Union Monétaire Ouest Africaine, vol. 2',
+		url: 'https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf',
+		file: '.cache/books/bceao-umoa-2.pdf',
+		offset: 0
+	},
+	// Pages of the PDF.
+	'bct-reglementation': {
+		citation: 'Banque Centrale de Tunisie, Réglementation bancaire: recueil de textes',
+		url: 'https://www.bct.gov.tn/bct/siteprod/documents/reg_bancaire.pdf',
+		file: '.cache/books/bct-reglementation.pdf',
+		offset: 0
+	},
+	// Pages of the PDF.
+	'rbz-review-2024-q2': {
+		citation: 'Reserve Bank of Zimbabwe, Quarterly Economic Review, June 2024',
+		url: 'https://www.rbz.co.zw/documents/quarterly_review/2024/QUARTERLY_ECONOMIC_REVIEW_Q2_2024_1.pdf',
+		file: '.cache/books/rbz-review-2024-q2.pdf',
+		offset: 0
+	},
+	// Pages of the PDF.
+	'zw-minister-2024-04-10': {
+		citation: 'Zimbabwe, Minister of Finance, statement to the National Assembly, 10 April 2024',
+		url: 'https://www.veritaszim.net/sites/veritas_d/files/Min%20Statement%20FEDIP%202024-04-10%20-%20New%20Currency.pdf',
+		file: '.cache/books/zw-minister-2024-04-10.pdf',
+		offset: 0
+	},
+	'zw-si-33-2019': {
+		citation: 'Zimbabwe, Statutory Instrument 33 of 2019',
+		url: 'https://www.rbz.co.zw/documents/acts/SIs/RTGS--S.I.-33of-2019.pdf',
+		file: '.cache/books/zw-si-33-2019.pdf',
+		offset: -372
+	},
+	'zw-finance-2-2019': {
+		citation: 'Zimbabwe, Finance (No. 2) Act, 2019 (No. 7 of 2019)',
+		url: 'https://www.veritaszim.net/sites/veritas_d/files/FINANCE%20(No.%202)%20ACT,%202019.pdf',
+		file: '.cache/books/zw-finance-2-2019.pdf',
+		offset: -448
+	},
+	// Pages of the extract.
+	'fed-bulletin-1945-ethiopia': {
+		citation:
+			'Ethiopia, Currency and Legal Tender Proclamation of 1945, in “New Currency in Ethiopia”, Federal Reserve Bulletin, October 1945',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/pages/1945-1949/29889_1945-1949.pdf',
+		file: '.cache/books/fed-bulletin-1945-ethiopia.pdf',
+		offset: 0,
+		fixes: [['194s', '1945']]
+	},
+	// Pages of the PDF.
+	'bot-60-2026': {
+		citation: 'Bank of Tanzania (2026). 60th Anniversary of the Bank of Tanzania',
+		url: 'https://www.bot.go.tz/Publications/Other/The%2050th%20Anniversary%20of%20Bank%20of%20Tanzania/en/2026061710500720.pdf',
+		file: '.cache/books/bot-60-2026.pdf',
+		offset: 0
+	},
+	// Two printed pages to a page of the PDF; p. 20 is its 12th. Read on the page images.
+	'om-currency-decree-1970': {
+		citation:
+			'Sultanate of Muscat and Oman, Currency Decree 1390 and Currency (Appointed Day) Decree 1390, 19 April 1970 (English translation; University of Exeter)',
+		url: 'https://humanities-collections.exeter.ac.uk/dame/s/en/item/5526',
+		file: '.cache/books/om-currency-decree-1970.pdf'
+	},
+	// Its two pages, taken out of the volume of regulations of 1960–68 (pp. 135–136 of that PDF).
+	'in-goa-currency-reg-1962': {
+		citation:
+			'India, The Goa, Daman and Diu (Currency and Coinage) Regulation, 1962 (no. 6 of 1962), Gazette of India Extraordinary, 9 May 1962',
+		url: 'https://lddashboard.legislative.gov.in/sites/default/files/legislative_references/REGULATIONS%201960-1968_0.pdf',
+		file: '.cache/books/in-goa-currency-reg-1962.pdf',
+		offset: -112
+	},
+	'ieom-franc-pacifique-2014': {
+		citation: 'Institut d’émission d’outre-mer (2014). L’histoire du franc Pacifique, annexe 1',
+		url: 'https://www.ieom.fr/IMG/pdf/livre_ieom_f_cfp_10.2014_-_web08_annexe-1-p80a87.pdf',
+		file: '.cache/books/ieom-franc-pacifique-2014.pdf',
+		offset: -79
+	},
+	'fr-senat-207-1972': {
+		citation: 'France, Sénat, Rapport no. 207 (1971–1972), 18 May 1972',
+		url: 'https://www.senat.fr/rap/1971-1972/i1971_1972_0207.pdf',
+		file: '.cache/books/fr-senat-207-1972.pdf',
+		offset: -1
+	},
+	'sd-cbos-museum': {
+		citation: 'Central Bank of Sudan, Currency museum',
+		url: 'https://cbos.gov.sd/sites/default/files/currency_museum_0.pdf',
+		file: '.cache/books/sd-cbos-museum.pdf',
+		offset: 1
+	},
+	'bdf-franc-comorien': {
+		citation:
+			'Banque de France, Historique du Franc des Comores (source: Banque Centrale des Comores)',
+		url: 'https://webstat.banque-france.fr/api/datasets/1.0/tableaux_rapports_preetablis/images/468185531b0d252e3411285e7c3b155e',
+		file: '.cache/books/bdf-franc-comorien.pdf',
+		offset: 0
+	},
+	'dnb-wp-12': {
+		citation:
+			'Abildgren, K. (2004). A Chronology of Denmark’s Exchange-Rate Policy 1875–2003. Danmarks Nationalbank Working Paper 12',
+		url: 'https://www.nationalbanken.dk/media/umxbdsnc/dkval-dnwp-12.pdf',
+		file: '.cache/books/dnb-wp-12.pdf',
+		offset: 0
+	},
+	'hkma-brief-4-zh': {
+		citation:
+			'Hong Kong Monetary Authority, 港元匯率制度簡史 (A short history of the exchange-rate system), background brief no. 4',
+		url: 'https://www.hkma.gov.hk/media/gb_chi/publications-and-research/background-briefs/hkmalin/04.pdf',
+		file: '.cache/books/hkma-brief-4-zh.pdf',
+		offset: -5
+	},
+	'mof-occupation-1-2': {
+		citation:
+			'Japan, Ministry of Finance, Policy Research Institute, The Financial History of Japan: The Allied Occupation Period and After, 1945–1971, part 1, ch. 2',
+		url: 'https://www.mof.go.jp/english/pri/publication/policy_1945-1971/Part1-Chapter2.pdf',
+		file: '.cache/books/mof-occupation-1-2.pdf',
+		offset: -53
+	},
+	'ni-bcn-2023': {
+		citation:
+			'Banco Central de Nicaragua, Preguntas sobre la reducción de la tasa de deslizamiento cambiario (2023)',
+		url: 'https://bcn.gob.ni/sites/default/files/aviso_preguntas_reducci%C3%B3n_tasa_deslizamiento.pdf',
+		file: '.cache/books/ni-bcn-2023.pdf',
+		offset: 0
+	},
+	'cbn-rdas-2015': {
+		citation:
+			'Central Bank of Nigeria, press release on closing the RDAS/WDAS foreign exchange window, 18 February 2015',
+		url: 'https://www.cbn.gov.ng/Out/2015/CCD/CBN%20Press%20Statement%20180215.pdf',
+		file: '.cache/books/cbn-rdas-2015.pdf',
+		offset: 0
+	},
+	'fed-bulletin-1925-06': {
+		citation: 'Gold Standard Act, 1925, in the Federal Reserve Bulletin, June 1925',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/pages/1925-1929/26650_1925-1929.pdf',
+		file: '.cache/books/fed-bulletin-1925-06.pdf',
+		offset: -374,
+		fixes: [['17s. lOJ^d.', '17s. 10½d.']]
 	},
 	// Pages of the PDF.
 	'bccb-1961': {

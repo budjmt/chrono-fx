@@ -203,15 +203,18 @@ export const OLDER: OlderCurrency[] = [
 				date: '1975-07-01',
 				ratio: 1000,
 				article: 'Uruguayan peso',
-				tier: 'B',
+				tier: 'A',
 				official: {
 					cites: [
+						doc(
+							'uy-14316-1974',
+							'A partir del 1° de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas sobre la base del "nuevo peso", equivalente a $ 1.000 (mil pesos).'
+						),
 						doc(
 							'uy-530-1975',
 							'que establece que a partir del 1º de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas sobre la base del "Nuevo peso" (N$).'
 						)
-					],
-					dayOnly: true
+					]
 				}
 			}
 		]
@@ -709,7 +712,23 @@ export const OLDER: OlderCurrency[] = [
 			'On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold.'
 		),
 		units: { units: [u(100, 'ban', 'bani')], quote: 'It is subdivided into 100 bani' },
-		successors: [{ to: 'X-ROU', date: '1947-08-15', ratio: 20_000, article: 'Romanian leu' }]
+		successors: [
+			{
+				to: 'X-ROU',
+				date: '1947-08-16',
+				ratio: 20_000,
+				article: 'Romanian leu',
+				tier: 'A',
+				official: {
+					cites: [
+						book('seemhn-romania-2014', 248, [
+							'a new monetary system reform on 16 August 1947',
+							'The official exchange rate was of 20,000 old lei for 1 new leu'
+						])
+					]
+				}
+			}
+		]
 	},
 	{
 		id: 'X-ROU',
@@ -1025,8 +1044,8 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['CFA franc', 'franc CFA', 'Madagascar', 'Comoros', 'Comores', 'Mayotte', 'XMCF'],
 		issuers: ['KM', 'MG', 'YT'],
 		region: 'africa',
-		// From 26 December 1945; the Comorian franc took over in 1975. Madagascar left on 1 July 1973.
-		years: [1945, 1974],
+		// From 26 December 1945; the Comorian franc took over in 1976 (R-113). Madagascar left on 1 July 1973.
+		years: [1945, 1975],
 		economy: 'KM',
 		cite: wiki(
 			'Comorian franc',
@@ -1034,7 +1053,23 @@ export const OLDER: OlderCurrency[] = [
 		),
 		successors: [
 			{ to: 'MGF', date: '1963-07-01', ratio: 1, article: 'Malagasy franc' },
-			{ to: 'KMF', date: '1975', ratio: 1, article: 'Comorian franc', primarySuccessor: true }
+			{
+				to: 'KMF',
+				date: '1976',
+				ratio: 1,
+				article: 'Comorian franc',
+				primarySuccessor: true,
+				official: {
+					cites: [
+						book('bdf-franc-comorien', 1, [
+							'A partir de 1976 1 KMF = 0,02 FRF',
+							'Indépendance des Comores (6 juillet 1975)'
+						])
+					],
+					dayOnly: true
+				},
+				note: 'The Banque de France’s table starts the Comorian franc in 1976, at the CFA franc’s own 0.02 of the French franc; independence was on 6 July 1975.'
+			}
 		]
 	},
 	{
@@ -1443,7 +1478,28 @@ export const OLDER: OlderCurrency[] = [
 			quote: 'was similarly divided into 20 shillings each of 12 pence'
 		},
 		successors: [
-			{ to: 'BMD', date: '1970-02-06', ratio: 100 / 240, article: 'Bermudian pound', primary: true }
+			{
+				to: 'BMD',
+				date: '1970-02-06',
+				ratio: 100 / 240,
+				article: 'Bermudian pound',
+				primary: true,
+				tier: 'A',
+				official: {
+					cites: [
+						book(
+							'imf-ar-1970',
+							135,
+							'for the Bermuda dollar, which replaced the Bermuda pound, at BER$1 = US$1, effective February 6, 1970; neither change involved any appreciation or depreciation of the respective currencies'
+						),
+						doc('bm-bma-50', [
+							'launched on 6 February 1970',
+							'dollar at that time was equivalent to one United States dollar, or eight shillings four pence in the British pound sterling'
+						])
+					]
+				},
+				note: '8s 4d is 100 pence of the pound’s 240 (derived)'
+			}
 		]
 	},
 	{
@@ -1548,7 +1604,7 @@ export const OLDER: OlderCurrency[] = [
 	{
 		// The dollar the merchants of Barbados, Trinidad and Grenada kept their books in, while sterling was the legal money.
 		id: 'X-XWA',
-		name: 'West Indian dollar of account (1838–1949)',
+		name: 'West Indian dollar of account (1838–1951)',
 		aliases: [
 			'dollar of account',
 			'dollars and cents',
@@ -1559,7 +1615,7 @@ export const OLDER: OlderCurrency[] = [
 		],
 		issuers: ['BB', 'TT', 'GD'],
 		region: 'americas',
-		years: [1838, 1949],
+		years: [1838, 1951],
 		economy: 'GB',
 		economyProxy: true,
 		cite: book('chalmers-1893', 59, 'mercantile accounts are kept in'),
@@ -1576,7 +1632,8 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['franc', 'Saint-Pierre-et-Miquelon', 'Saint Pierre and Miquelon'],
 		issuers: ['PM'],
 		region: 'americas',
-		years: [1890, 1959],
+		// To the end of 1972: French notes replaced it from 1 January 1973 (R-113).
+		years: [1890, 1972],
 		economy: 'FR',
 		economyProxy: true,
 		cite: wiki(
@@ -1885,8 +1942,13 @@ export const OLDER: OlderCurrency[] = [
 				date: '1961-01-01',
 				ratio: 10,
 				article: 'Soviet ruble',
+				tier: 'A',
 				official: {
 					cites: [
+						book('cbr-cash-1922-1990', 48, [
+							'в 1961 г. был проведен обмен денег с деноминацией нарицательной стоимости рубля в 10 раз',
+							'рубль образца 1961 г. — с 1.01.1961'
+						]),
 						doc(
 							'ru-prlib-1961',
 							'1 января 1961 г. в СССР была проведена денежная реформа, в результате которой в стране было произведено изменение масштаба цен, укрупнение денежной единицы в десять раз'
@@ -2071,7 +2133,24 @@ export const OLDER: OlderCurrency[] = [
 		economy: 'TN',
 		cite: wiki('Tunisian franc', 'was the currency of Tunisia between 1891 and 1958'),
 		units: { units: [u(100, 'centime')], quote: 'It was divided into 100 centimes' },
-		successors: [{ to: 'TND', date: '1958', ratio: 1000, article: 'Tunisian franc' }]
+		successors: [
+			{
+				to: 'TND',
+				date: '1958-11-01',
+				ratio: 1000,
+				article: 'Tunisian franc',
+				tier: 'A',
+				official: {
+					cites: [
+						book('bct-reglementation', 25, [
+							'Les obligations de toute nature devront être stipulées en dinars à partir du 1er novembre 1958',
+							'au taux de un dinar pour mille francs tunisiens'
+						])
+					]
+				},
+				note: 'Law no. 58-109 of 18 October 1958, art. 4'
+			}
+		]
 	},
 	{
 		id: 'X-LYP',
@@ -2093,16 +2172,20 @@ export const OLDER: OlderCurrency[] = [
 				date: '1971-09-01',
 				ratio: 1,
 				article: 'Libyan pound',
-				tier: 'B',
+				tier: 'A',
 				official: {
 					cites: [
+						doc('ly-law-63-1971', [
+							'وحدة النقد القياسية في الجمهورية العربية الليبية هي الدينار، وينقسم الدينار إلى ألف درهم',
+							'ويعتبر “الجنيه” و”المليم” مساويين في القيمة من جميع الوجوه “للدينار” و”الدرهم” وتكون المبادلة بين وحدتي النقد على هذا الأساس',
+							'ويعمل به اعتبارا من تاريخ 11 رجب 1391هـ الموافق أول سبتمبر 1971م'
+						]),
 						book(
 							'imf-ar-1972',
 							57,
 							'On September 1 the Libyan dinar replaced the Libyan pound. None of the changes involved appreciation or depreciation of the currencies affected.'
 						)
-					],
-					dayOnly: true
+					]
 				}
 			}
 		]
@@ -2127,13 +2210,30 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['British Guiana', 'Guyana', 'Demerara'],
 		issuers: ['GY'],
 		region: 'americas',
-		years: [1839, 1948],
+		years: [1839, 1951],
 		economy: 'GY',
 		cite: wiki(
 			'Guyanese dollar',
 			'has been the unit of account in Guyana (formerly British Guiana) since 29 January 1839'
 		),
-		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
+		successors: [
+			{
+				to: 'X-XWD',
+				date: '1951-08-01',
+				ratio: 1,
+				article: 'British West Indies dollar',
+				official: {
+					cites: [
+						book('bccb-1961', 6, [
+							'The value of the Government currency notes in circulation taken over by the Board on 1st August, 1951',
+							'British Guiana Government currency notes'
+						])
+					],
+					ratioPartly: true
+				},
+				note: 'The Board took over the colony’s notes on 1 August 1951; both dollars were 4s 2d, so one for one (derived)'
+			}
+		]
 	},
 	{
 		id: 'X-GHA',
@@ -2209,11 +2309,11 @@ export const OLDER: OlderCurrency[] = [
 	},
 	{
 		id: 'X-TTD',
-		name: 'Trinidad and Tobago dollar (1935–1949)',
+		name: 'Trinidad and Tobago dollar (1935–1951)',
 		aliases: ['Trinidad dollar', 'Trinidad', 'Tobago'],
 		issuers: ['TT'],
 		region: 'americas',
-		years: [1935, 1949],
+		years: [1935, 1951],
 		economy: 'TT',
 		cite: wiki(
 			'Trinidad and Tobago dollar',
@@ -2222,11 +2322,21 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'X-XWD',
-				date: '1949',
+				date: '1951-08-01',
 				ratio: 1,
 				article: 'Trinidad and Tobago dollar',
 				tier: 'B',
-				note: 'Both were rated at 4s 2d, so the change was one for one (derived): “From 1949, with the introduction of the British West Indies dollar, the currency of Trinidad and Tobago became officially tied up with that of the British Eastern Caribbean territories in general.”'
+				primary: true,
+				official: {
+					cites: [
+						book('bccb-1961', 6, [
+							'The value of the Government currency notes in circulation taken over by the Board on 1st August, 1951',
+							'Trinidad and Tobago Government currency notes'
+						])
+					],
+					ratioPartly: true
+				},
+				note: 'The Board took over the colony’s notes on 1 August 1951. Both dollars were rated at 4s 2d, so the change was one for one (derived). Wikipedia dates the tie earlier: “From 1949, with the introduction of the British West Indies dollar, the currency of Trinidad and Tobago became officially tied up with that of the British Eastern Caribbean territories in general.”'
 			}
 		]
 	},
@@ -2578,7 +2688,32 @@ export const OLDER: OlderCurrency[] = [
 					]
 				}
 			},
-			{ to: 'X-OMS', date: '1970-05-07', ratio: 21, article: 'Omani rial' }
+			{
+				to: 'X-OMS',
+				date: '1970-05-07',
+				ratio: 40 / 3,
+				article: 'Omani rial',
+				tier: 'A',
+				official: {
+					cites: [
+						book('om-currency-decree-1970', 20, [
+							'7th May 1970, shall be the appointed day for the issue of the new currency',
+							'exchange the existing currency at the rate of Seventy-Five New Baiza for each Indian External Rupee',
+							'shall be divided into one thousand equal parts each to be called One Baiza'
+						]),
+						book(
+							'bundesbank-metadata',
+							184,
+							'conversion rate: 100 Gulf rupees (External Indian rupees) = 7.5 rial Saidi'
+						),
+						doc(
+							'schuler-asia-2005',
+							'Gulf rupees still in Oman were exchanged at 13-1/3 Gulf rupees = 1 rial Saidi.'
+						)
+					]
+				},
+				note: '75 new baiza to the rupee and 1,000 to the rial: 13⅓ rupees (derived), 1s 6d to the rupee as before 1966. Wikipedia’s 21 is India’s devalued rupee to the pound.'
+			}
 		]
 	},
 	{
@@ -2708,10 +2843,21 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'X-AOG',
-				date: '1928',
+				date: '1928-08-01',
 				ratio: 1.25,
 				article: 'Angolan escudo',
-				note: 'Banknotes were exchanged at 1.25 escudos to the angolar; centavo coins kept their value.'
+				tier: 'A',
+				official: {
+					cites: [
+						book('pt-dg-165-1928', 1529, [
+							'porção de 80 unidades da nova moeda (angolares) por',
+							'100 unidades da moeda antiga (escudos de Angola)',
+							'A partir de 1 de Agosto de 1928 cessará o',
+							'curso forçado das notas do Banco de Angola'
+						])
+					]
+				},
+				note: 'Decree no. 15:756, arts. 2 and 3: 80 angolares for 100 escudos, so 1.25 (derived).'
 			}
 		]
 	},
@@ -2825,7 +2971,8 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['réis', 'réis insulanos', 'moeda insulana', 'moeda fraca', 'Azores', 'Madeira'],
 		issuers: ['PT'],
 		region: 'europe',
-		years: [1750, 1931],
+		// To 30 June 1932 (Decree 21189, art. 4).
+		years: [1750, 1932],
 		economy: 'PT',
 		cite: doc(
 			'acoriano-oriental-2023',
@@ -2973,16 +3120,27 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'X-INE',
-				date: '1959',
+				date: '1959-01-01',
 				ratio: 1 / 6,
 				article: 'Portuguese Indian rupia',
-				note: 'In 1959, the currency was replaced by the escudo at the rate of 1 rupia = 6 escudos.'
+				tier: 'A',
+				official: {
+					cites: [
+						book(
+							'pt-dg-127-1958',
+							493,
+							'liquidados na relação de 6$ por rupia fixada pelo artigo 5.°'
+						),
+						book('pt-dg-127-1958', 492, 'entrará em vigor no dia 1 de Janeiro de 1959')
+					]
+				},
+				note: 'Decree no. 41 680 of 16 June 1958, arts. 5 and 8: 6 escudos to the rupia.'
 			}
 		]
 	},
 	{
 		// R-082. Six escudos to the rupia, which was at par with the Indian rupee; so six to the
-		// rupee that replaced it in 1961. Goa's gazette of February 1962 converts sums at that rate (R-081).
+		// rupee that replaced it in 1962. Goa's gazette of February 1962 converts sums at that rate (R-081).
 		id: 'X-INE',
 		name: 'Portuguese Indian escudo',
 		aliases: ['Escudo da Índia Portuguesa', 'Portuguese India', 'Goa', 'Daman', 'Diu'],
@@ -3002,14 +3160,20 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'INR',
-				date: '1961',
+				date: '1962-05-15',
 				ratio: 6,
 				article: 'Portuguese Indian escudo',
 				official: {
-					cites: [doc('goa-gazette-1962', 'calculated at 45.000 $ 00 (Rs. 7.500 / - )')],
+					cites: [
+						doc('goa-gazette-1962', 'calculated at 45.000 $ 00 (Rs. 7.500 / - )'),
+						book('in-goa-currency-reg-1962', 113, ['means the 15th day of May, 1962']),
+						book('in-goa-currency-reg-1962', 114, [
+							'cease to be legal tender in Goa, Daman and Diu or any other part of India'
+						])
+					],
 					ratioPartly: true
 				},
-				note: 'Six escudos to the rupee: Goa’s gazette of 8 February 1962 gives “45.000$00 (Rs. 7.500/-)” and “60$00 (Rs. 10-00-00)”. It agrees with the escudo’s replacing the rupia at 6 to 1, the rupia being at par with the Indian rupee. The rule that fixed the rate has not been read.'
+				note: 'Six escudos to the rupee: Goa’s gazette of 8 February 1962 gives “45.000$00 (Rs. 7.500/-)” and “60$00 (Rs. 10-00-00)”. It agrees with the escudo’s replacing the rupia at 6 to 1, the rupia being at par with the Indian rupee. The escudo stopped being legal tender on 15 May 1962 (Regulation no. 6 of 1962, ss. 2 and 4), which names no rate; the rule that fixed it has not been read.'
 			}
 		]
 	},

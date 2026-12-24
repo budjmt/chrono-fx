@@ -5,7 +5,7 @@
  * docs/research/investigations/R-100-currency-events/findings.json. An entry with `replaces` corrects or
  * re-cites a Wikipedia event in currency-events.ts: its fields win, the rest (and its quote) are kept.
  */
-import { book, read, wiki, type BookId, type Citation } from './cite.js';
+import { book, doc, read, wiki, type BookId, type Citation } from './cite.js';
 import type { CurrencyEvent } from '../../src/lib/domain/types.js';
 
 export interface OfficialEvent {
@@ -4983,27 +4983,6 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		]
 	},
 	{
-		record: 'IMF75-AUD-1974',
-		event: {
-			currency: 'AUD',
-			date: '1974',
-			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued against the US dollar in September, and its fixed rate to it ended; set daily against a basket of its trading partners’ currencies.'
-		},
-		cites: [
-			b(
-				'imf-ar-1975',
-				65,
-				'noted the circumstances that led Australia to depreciate the Australian dollar in terms of the U.S. dollar, to discontinue the fixed exchange rate relationship between the Australian dollar and the U.S. dollar, and to determine exchange rates daily to maintain the effective value of the Australian dollar.'
-			),
-			wiki(
-				'Australian dollar',
-				"In September 1974, Australia managed the dollar's exchange rate against a basket of currencies (called the trade weighted index (TWI))"
-			)
-		]
-	},
-	{
 		record: 'IMF75-FJD-1975',
 		event: {
 			currency: 'FJD',
@@ -5017,59 +4996,6 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'imf-ar-1975',
 				66,
 				'The Fund noted the decision of Fiji to maintain the value of its currency in terms of a weighted basket of the currencies of major trading partners rather than in terms of the U.S. dollar.'
-			)
-		]
-	},
-	{
-		record: 'IMF78-SEK-1977',
-		event: {
-			currency: 'SEK',
-			date: '1977',
-			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued twice, in April and August; it left the European joint float in August.'
-		},
-		cites: [
-			b(
-				'imf-ar-1978',
-				24,
-				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August, with Sweden leaving the',
-				'on the latter occasion'
-			)
-		]
-	},
-	{
-		record: 'IMF78-DKK-1977',
-		event: {
-			currency: 'DKK',
-			date: '1977',
-			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued twice within the European joint float, in April and August.'
-		},
-		cites: [
-			b(
-				'imf-ar-1978',
-				24,
-				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
-			)
-		]
-	},
-	{
-		record: 'IMF78-NOK-1977',
-		event: {
-			currency: 'NOK',
-			date: '1977',
-			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued twice within the European joint float, in April and August, and again in February 1978.'
-		},
-		cites: [
-			b(
-				'imf-ar-1978',
-				24,
-				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August',
-				'and Norway devalued again in February 1978.'
 			)
 		]
 	},
@@ -8000,5 +7926,453 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'On May 7 the Botswana pula was devalued by 10 percent against the currency'
 			)
 		]
+	},
+	// R-100, R-113 (2026-12-24): days and rates from central banks' own histories, laws and releases.
+	{
+		record: 'R113-SEK-1977-04-04',
+		event: {
+			currency: 'SEK',
+			date: '1977-04-04',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 6% within the European joint float.'
+		},
+		cites: [
+			b('dnb-wp-12', 25, 'On 4 April 1977 Swedish kroner was devalued by 6 per cent'),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'R113-SEK-1977-08-29',
+		event: {
+			currency: 'SEK',
+			date: '1977-08-29',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10%, on leaving the European joint float.'
+		},
+		cites: [
+			b('dnb-wp-12', 25, 'When Sweden left the Snake 29 August 1977 and devalued by 10 per cent'),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August',
+				'with Sweden leaving the',
+				'on the latter occasion'
+			)
+		]
+	},
+	{
+		record: 'R113-DKK-1977-04-04',
+		event: {
+			currency: 'DKK',
+			date: '1977-04-04',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 3% within the European joint float.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				25,
+				'On 4 April 1977 Swedish kroner was devalued by 6 per cent',
+				'Norwegian kroner and Danish kroner were devalued by 3 per cent'
+			),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'R113-DKK-1977-08-29',
+		event: {
+			currency: 'DKK',
+			date: '1977-08-29',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 5% within the European joint float.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				25,
+				'When Sweden left the Snake 29 August 1977 and devalued by 10 per cent',
+				'Norwegian kroner and Danish kroner were devalued by 5 per cent within the Snake'
+			),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'R113-NOK-1977-04-04',
+		event: {
+			currency: 'NOK',
+			date: '1977-04-04',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 3% within the European joint float.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				25,
+				'On 4 April 1977 Swedish kroner was devalued by 6 per cent',
+				'Norwegian kroner and Danish kroner were devalued by 3 per cent'
+			),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'R113-NOK-1977-08-29',
+		event: {
+			currency: 'NOK',
+			date: '1977-08-29',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 5% within the European joint float.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				25,
+				'When Sweden left the Snake 29 August 1977 and devalued by 10 per cent',
+				'Norwegian kroner and Danish kroner were devalued by 5 per cent within the Snake'
+			),
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'R113-NOK-1978-02-13',
+		event: {
+			currency: 'NOK',
+			date: '1978-02-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 8% within the European joint float.'
+		},
+		cites: [
+			b('dnb-wp-12', 25, 'Norwegian kroner was further devalued by 8 per cent on 13 February 1978'),
+			b('imf-ar-1978', 24, 'and Norway devalued again in February 1978.')
+		]
+	},
+	{
+		record: 'R113-NOK-1978-12-12',
+		event: {
+			currency: 'NOK',
+			date: '1978-12-12',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Left the European joint float for a basket of currencies.'
+		},
+		cites: [b('dnb-wp-12', 25, 'On 12 December 1978 Norway left the Snake')]
+	},
+	{
+		record: 'R113-ATS-1971-05-10',
+		event: {
+			currency: 'ATS',
+			date: '1971-05-10',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'Revalued by about 5%.'
+		},
+		cites: [b('dnb-wp-12', 23, 'the Austrian Schilling was revalued by 5 per cent')]
+	},
+	{
+		record: 'R113-DKK-1927-01-01',
+		event: {
+			currency: 'DKK',
+			date: '1927-01-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Back on gold at the pre-war parity.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				16,
+				'With effect from 1 January 1927 the Gold Standard was reintroduced in Denmark.'
+			)
+		]
+	},
+	{
+		record: 'R113-DKK-1933-01-31',
+		event: {
+			currency: 'DKK',
+			date: '1933-01-31',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 22.5,
+			against: 'GBP',
+			text: 'Devalued to 22.50 kroner to the pound.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				17,
+				'the Danish krone was devalued on 31 January 1933 to 22.50 kroner per pound sterling'
+			)
+		]
+	},
+	{
+		record: 'R113-DKK-1933-07-07',
+		event: {
+			currency: 'DKK',
+			date: '1933-07-07',
+			kind: 'revaluation',
+			tier: 'A',
+			rate: 22.4,
+			against: 'GBP',
+			text: 'Revalued slightly, from 22.50 to 22.40 kroner to the pound.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				17,
+				'On 7 July 1933 the Danish krone was revalued slightly to 22.40 kroner per British pound'
+			)
+		]
+	},
+	{
+		record: 'R113-DKK-1939-09-01',
+		event: {
+			currency: 'DKK',
+			date: '1939-09-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 5.18,
+			against: 'USD',
+			text: 'Pegged to the US dollar instead of sterling, and devalued by about 7.5%.'
+		},
+		cites: [
+			b('dnb-wp-12', 18, 'the krone was devalued by around 7.5 per cent to 5.18 kroner per dollar')
+		]
+	},
+	{
+		record: 'R113-DKK-1942-01-22',
+		event: {
+			currency: 'DKK',
+			date: '1942-01-22',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'Revalued by 8%, against the mark and all other currencies.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				18,
+				'On 22 January 1942 the Danish authorities were able to come through with a revaluation of the krone by 8 per cent'
+			)
+		]
+	},
+	{
+		record: 'R113-SEK-1939-08-28',
+		event: {
+			currency: 'SEK',
+			date: '1939-08-28',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Pegged to the US dollar instead of sterling, 1% lower.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				18,
+				'On 28 August 1939 the Swedish krona was pegged to the U.S. dollar instead of the British pound'
+			)
+		]
+	},
+	{
+		record: 'R113-NOK-1939-08-29',
+		event: {
+			currency: 'NOK',
+			date: '1939-08-29',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'No longer tied to sterling, and 3% lower against the US dollar.'
+		},
+		cites: [
+			b(
+				'dnb-wp-12',
+				18,
+				'the Norwegian krone was simultaneously devalued by 3 per cent vis-à-vis the U.S. dollar'
+			)
+		]
+	},
+	{
+		record: 'R113-AUD-1974-09-25',
+		event: {
+			currency: 'AUD',
+			date: '1974-09-25',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12%, and its fixed link to the US dollar ended; set daily against a basket of its trading partners’ currencies.'
+		},
+		cites: [
+			doc(
+				'rba-statements-1975',
+				'The Australian dollar was devalued by 12 per cent. The fixed link to the United States dollar was discontinued'
+			),
+			b(
+				'imf-ar-1975',
+				65,
+				'noted the circumstances that led Australia to depreciate the Australian dollar in terms of the U.S. dollar, to discontinue the fixed exchange rate relationship between the Australian dollar and the U.S. dollar, and to determine exchange rates daily to maintain the effective value of the Australian dollar.'
+			)
+		]
+	},
+	{
+		record: 'R113-HKD-1972-07-06',
+		event: {
+			currency: 'HKD',
+			date: '1972-07-06',
+			kind: 'peg',
+			tier: 'A',
+			rate: 5.65,
+			against: 'USD',
+			text: 'Pegged to the US dollar instead of sterling, which had floated.'
+		},
+		cites: [b('hkma-brief-4-zh', 7, '1972年7月6日')],
+		replaces: 'HKD 1972 peg'
+	},
+	{
+		record: 'R113-HKD-1973-02-14',
+		event: {
+			currency: 'HKD',
+			date: '1973-02-14',
+			kind: 'revaluation',
+			tier: 'A',
+			rate: 5.085,
+			against: 'USD',
+			text: 'The US dollar was devalued by 10%, and the Hong Kong dollar did not follow: its official rate went from 5.65 to 5.085.'
+		},
+		cites: [
+			b('hkma-brief-4-zh', 7, '1973年2月14日'),
+			doc('hk-yearbook-2000', 'US dollar devalued; Hong Kong dollar remains pegged, at new rate')
+		],
+		replaces: 'HKD 1973 revaluation'
+	},
+	{
+		record: 'R113-HKD-1974-11-25',
+		event: {
+			currency: 'HKD',
+			date: '1974-11-25',
+			kind: 'float',
+			tier: 'A',
+			text: 'Left to float.'
+		},
+		cites: [b('hkma-brief-4-zh', 7, '1974年11月25日')],
+		replaces: 'HKD 1974 float'
+	},
+	{
+		record: 'R113-JPY-1949-04-25',
+		event: {
+			currency: 'JPY',
+			date: '1949-04-25',
+			kind: 'peg',
+			tier: 'A',
+			rate: 360,
+			against: 'USD',
+			text: 'The yen fixed at 360 to the US dollar, a rate kept until 1971.'
+		},
+		cites: [
+			b(
+				'mof-occupation-1-2',
+				67,
+				'the rate was formalized with a SCAP memorandum dated April 23, 1949. It took effect on April 25.'
+			)
+		],
+		replaces: 'JPY 1949 peg'
+	},
+	{
+		record: 'R113-USD-1934-01-31',
+		event: {
+			currency: 'USD',
+			date: '1934-01-31',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 35,
+			against: 'XAU',
+			text: 'The dollar devalued against gold, from $20.67 an ounce to $35: the gold dollar cut to 15 5/21 grains, nine-tenths fine, under the Gold Reserve Act.'
+		},
+		cites: [
+			doc(
+				'us-proclamation-2072',
+				'fix the weight of the gold dollar to be 15 5/21 grains nine-tenths fine, from and after the date and hour of this Proclamation'
+			)
+		],
+		replaces: 'USD 1934 devaluation'
+	},
+	{
+		record: 'R113-GBP-1925-04-28',
+		event: {
+			currency: 'GBP',
+			date: '1925-04-28',
+			kind: 'peg',
+			tier: 'A',
+			rate: (3 + 17 / 20 + 10.5 / 240) / (11 / 12),
+			against: 'XAU',
+			text: 'Sterling back on gold at its pre-war parity, £3 17s 10½d an ounce eleven-twelfths fine, as a gold bullion standard.'
+		},
+		cites: [
+			doc(
+				'hansard-gold-1925',
+				'We thus resume our international position as a gold standard country from the moment of the declaration'
+			),
+			b(
+				'fed-bulletin-1925-06',
+				375,
+				'bullion at the price of £3 17s. 10½d. per ounce troy of gold of the standard of fineness prescribed for gold coin'
+			)
+		],
+		replaces: 'GBP 1925 peg'
+	},
+	{
+		record: 'R113-NIO-2024-01-01',
+		event: {
+			currency: 'NIO',
+			date: '2024-01-01',
+			kind: 'peg',
+			tier: 'A',
+			rate: 36.6243,
+			against: 'USD',
+			text: 'The córdoba fixed at 36.6243 to the US dollar: its yearly slide cut to nothing.'
+		},
+		cites: [b('ni-bcn-2023', 1, 'a partir del 1 de enero de 2024')],
+		replaces: 'NIO 2024 peg'
+	},
+	{
+		record: 'R113-VND-2009-11-26',
+		event: {
+			currency: 'VND',
+			date: '2009-11-26',
+			kind: 'devaluation',
+			tier: 'B',
+			rate: 17_961,
+			against: 'USD',
+			text: 'Devalued by about 5%: the reference rate moved to 17,961 to the US dollar.'
+		},
+		cites: [
+			doc('vn-vgp-2009-11-25', [
+				'The SBV fixed the reference rate between Vietnamese dong and US dollar at VND 17,961/US $1',
+				'The move will be effective tomorrow.'
+			])
+		],
+		replaces: 'VND 2009 devaluation'
 	}
 ];

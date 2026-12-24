@@ -83,7 +83,8 @@ export const PARS: Par[] = [
 		note: '20 shillings per pound sterling.'
 	},
 	{
-		id: 'X-XWD',
+		// The colonies' own dollars then; the currency board's dollar came on 1 August 1951 (R-113).
+		id: 'X-TTD',
 		cents: 83.9583,
 		change: ['1949-09-18', 58.3333],
 		tier: 'B',
