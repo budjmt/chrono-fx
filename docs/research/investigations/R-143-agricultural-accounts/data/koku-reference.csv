@@ -1,0 +1,269 @@
+year,market,monme_per_koku,basis,source_cell,tier
+1600,Osaka,9.41,early compilation,starches B8,D
+1601,Osaka,12.46,early compilation,starches B9,D
+1602,Osaka,24.78,early compilation,starches B10,D
+1603,Osaka,19.5,early compilation,starches B11,D
+1604,Osaka,,missing,starches B12,
+1605,Osaka,15.15,early compilation,starches B13,D
+1606,Osaka,,missing,starches B14,
+1607,Osaka,22.73,early compilation,starches B15,D
+1608,Osaka,18.34,early compilation,starches B16,D
+1609,Osaka,20.0,early compilation,starches B17,D
+1610,Osaka,14.89,early compilation,starches B18,D
+1611,Osaka,18.18,early compilation,starches B19,D
+1612,Osaka,15.6,early compilation,starches B20,D
+1613,Osaka,18.33,early compilation,starches B21,D
+1614,Osaka,16.29,early compilation,starches B22,D
+1615,Osaka,28.78,early compilation,starches B23,D
+1616,Osaka,25.9,early compilation,starches B24,D
+1617,Osaka,17.55,early compilation,starches B25,D
+1618,Osaka,18.34,early compilation,starches B26,D
+1619,Osaka,22.35,early compilation,starches B27,D
+1620,Osaka,27.93,early compilation,starches B28,D
+1621,Osaka,35.46,early compilation,starches B29,D
+1622,Osaka,30.54,early compilation,starches B30,D
+1623,Osaka,27.92,early compilation,starches B31,D
+1624,Osaka,25.92,early compilation,starches B32,D
+1625,Osaka,20.63,early compilation,starches B33,D
+1626,Osaka,26.26,early compilation,starches B34,D
+1627,Osaka,33.18,early compilation,starches B35,D
+1628,Osaka,27.43,early compilation,starches B36,D
+1629,Osaka,24.41,early compilation,starches B37,D
+1630,Osaka,24.43,early compilation,starches B38,D
+1631,Osaka,24.57,early compilation,starches B39,D
+1632,Osaka,29.8,early compilation,starches B40,D
+1633,Osaka,29.35,early compilation,starches B41,D
+1634,Osaka,34.68,early compilation,starches B42,D
+1635,Osaka,40.35,early compilation,starches B43,D
+1636,Osaka,47.87,early compilation,starches B44,D
+1637,Osaka,59.4,early compilation,starches B45,D
+1638,Osaka,50.41,early compilation,starches B46,D
+1639,Osaka,33.5,early compilation,starches B47,D
+1640,Osaka,33.0,early compilation,starches B48,D
+1641,Osaka,48.5,early compilation,starches B49,D
+1642,Osaka,57.0,early compilation,starches B50,D
+1643,Osaka,37.5,early compilation,starches B51,D
+1644,Osaka,31.0,early compilation,starches B52,D
+1645,Osaka,30.0,early compilation,starches B53,D
+1646,Osaka,27.0,early compilation,starches B54,D
+1647,Osaka,24.5,early compilation,starches B55,D
+1648,Osaka,28.0,early compilation,starches B56,D
+1649,Osaka,29.3,early compilation,starches B57,D
+1650,Osaka,39.0,early compilation,starches B58,D
+1651,Hiroshima,27.1,merchant,koku F40,D
+1652,Hiroshima,29.5,merchant,koku F41,D
+1653,Hiroshima,32.8,merchant,koku F42,D
+1654,Hiroshima,34.0,merchant,koku F43,D
+1655,Hiroshima,36.1,merchant,koku F44,D
+1656,Hiroshima,32.8,merchant,koku F45,D
+1657,Hiroshima,31.6,merchant,koku F46,D
+1658,Hiroshima,40.2,merchant,koku F47,D
+1659,Hiroshima,41.8,merchant,koku F48,D
+1660,Hiroshima,58.2,merchant,koku F49,D
+1661,Hiroshima,45.9,merchant,koku F50,D
+1662,Hiroshima,40.2,merchant,koku F51,D
+1663,Hiroshima,53.3,merchant,koku F52,D
+1664,Hiroshima,44.3,merchant,koku F53,D
+1665,Hiroshima,52.5,merchant,koku F54,D
+1666,Hiroshima,48.4,merchant,koku F55,D
+1667,Hiroshima,50.8,merchant,koku F56,D
+1668,Hiroshima,46.3,merchant,koku F57,D
+1669,Hiroshima,49.8,merchant,koku F58,D
+1670,Hiroshima,46.3,merchant,koku F59,D
+1671,Hiroshima,46.3,merchant,koku F60,D
+1672,Hiroshima,49.0,merchant,koku F61,D
+1673,Hiroshima,57.0,merchant,koku F62,D
+1674,Hiroshima,59.6,merchant,koku F63,D
+1675,Hiroshima,53.4,merchant,koku F64,D
+1676,Hiroshima,50.7,merchant,koku F65,D
+1677,Hiroshima,46.3,merchant,koku F66,D
+1678,Hiroshima,44.5,merchant,koku F67,D
+1679,Hiroshima,50.7,merchant,koku F68,D
+1680,Hiroshima,53.4,merchant,koku F69,D
+1681,Hiroshima,61.4,merchant,koku F70,D
+1682,Hiroshima,48.1,merchant,koku F71,D
+1683,Hiroshima,40.9,merchant,koku F72,D
+1684,Hiroshima,41.8,merchant,koku F73,D
+1685,Hiroshima,37.4,merchant,koku F74,D
+1686,Hiroshima,46.7,merchant,koku F75,D
+1687,Hiroshima,49.0,merchant,koku F76,D
+1688,Hiroshima,41.8,merchant,koku F77,D
+1689,Hiroshima,49.0,merchant,koku F78,D
+1690,Hiroshima,42.7,merchant,koku F79,D
+1691,Hiroshima,43.6,merchant,koku F80,D
+1692,Hiroshima,43.6,merchant,koku F81,D
+1693,Hiroshima,41.8,merchant,koku F82,D
+1694,Hiroshima,44.5,merchant,koku F83,D
+1695,Hiroshima,49.0,merchant,koku F84,D
+1696,Hiroshima,52.5,merchant,koku F85,D
+1697,Hiroshima,57.9,merchant,koku F86,D
+1698,Hiroshima,55.2,merchant,koku F87,D
+1699,Hiroshima,70.3,merchant,koku F88,D
+1700,Hiroshima,65.9,merchant,koku F89,D
+1701,Osaka,83.2,market,koku B90,D
+1702,Osaka,105.0,market,koku B91,D
+1703,Osaka,88.9,market,koku B92,D
+1704,Osaka,45.7,market,koku B93,D
+1705,Osaka,39.4,market,koku B94,D
+1706,Osaka,47.5,market,koku B95,D
+1707,Osaka,101.0,market,koku B96,D
+1708,Osaka,72.1,market,koku B97,D
+1709,Osaka,62.5,market,koku B98,D
+1710,Osaka,74.5,market,koku B99,D
+1711,Osaka,68.1,market,koku B100,D
+1712,Osaka,80.6,market,koku B101,D
+1713,Osaka,149.0,market,koku B102,D
+1714,Osaka,149.2,market,koku B103,D
+1715,Osaka,111.0,market,koku B104,D
+1716,Osaka,125.0,market,koku B105,D
+1717,Osaka,138.9,market,koku B106,D
+1718,Osaka,127.9,market,koku B107,D
+1719,Osaka,40.6,market,koku B108,D
+1720,Osaka,65.6,market,koku B109,D
+1721,Osaka,72.1,market,koku B110,D
+1722,Osaka,42.8,market,koku B111,D
+1723,Osaka,39.9,market,koku B112,D
+1724,Osaka,44.8,market,koku B113,D
+1725,Osaka,52.4,market,koku B114,D
+1726,Osaka,47.1,market,koku B115,D
+1727,Osaka,38.3,market,koku B116,D
+1728,Osaka,38.3,market,koku B117,D
+1729,Osaka,38.0,market,koku B118,D
+1730,Osaka,31.0,market,koku B119,D
+1731,Osaka,44.3,market,koku B120,D
+1732,Osaka,79.2,market,koku B121,D
+1733,Osaka,46.9,market,koku B122,D
+1734,Osaka,35.2,market,koku B123,D
+1735,Osaka,43.2,market,koku B124,D
+1736,Osaka,47.4,market,koku B125,D
+1737,Osaka,51.9,market,koku B126,D
+1738,Osaka,89.9,market,koku B127,D
+1739,Osaka,68.8,market,koku B128,D
+1740,Osaka,81.4,market,koku B129,D
+1741,Osaka,68.8,market,koku B130,D
+1742,Osaka,62.5,market,koku B131,D
+1743,Osaka,70.7,market,koku B132,D
+1744,Osaka,57.1,market,koku B133,D
+1745,Osaka,74.5,market,koku B134,D
+1746,Osaka,70.3,market,koku B135,D
+1747,Osaka,68.8,market,koku B136,D
+1748,Osaka,64.9,market,koku B137,D
+1749,Osaka,62.5,market,koku B138,D
+1750,Osaka,60.1,market,koku B139,D
+1751,Osaka,55.0,market,koku B140,D
+1752,Osaka,44.9,market,koku B141,D
+1753,Osaka,42.0,market,koku B142,D
+1754,Osaka,55.3,market,koku B143,D
+1755,Osaka,89.9,market,koku B144,D
+1756,Osaka,72.3,market,koku B145,D
+1757,Osaka,62.2,market,koku B146,D
+1758,Osaka,65.9,market,koku B147,D
+1759,Osaka,53.4,market,koku B148,D
+1760,Osaka,50.0,market,koku B149,D
+1761,Osaka,51.4,market,koku B150,D
+1762,Osaka,68.9,market,koku B151,D
+1763,Osaka,60.7,market,koku B152,D
+1764,Osaka,57.5,market,koku B153,D
+1765,Osaka,62.4,market,koku B154,D
+1766,Osaka,59.4,market,koku B155,D
+1767,Osaka,68.6,market,koku B156,D
+1768,Osaka,73.3,market,koku B157,D
+1769,Osaka,68.8,market,koku B158,D
+1770,Osaka,66.3,market,koku B159,D
+1771,Osaka,62.7,market,koku B160,D
+1772,Osaka,54.0,market,koku B161,D
+1773,Osaka,49.4,market,koku B162,D
+1774,Osaka,50.4,market,koku B163,D
+1775,Osaka,53.1,market,koku B164,D
+1776,Osaka,61.7,market,koku B165,D
+1777,Osaka,54.3,market,koku B166,D
+1778,Osaka,55.3,market,koku B167,D
+1779,Osaka,46.0,market,koku B168,D
+1780,Osaka,44.6,market,koku B169,D
+1781,Osaka,52.9,market,koku B170,D
+1782,Osaka,72.2,market,koku B171,D
+1783,Osaka,94.2,market,koku B172,D
+1784,Osaka,68.3,market,koku B173,D
+1785,Osaka,58.7,market,koku B174,D
+1786,Osaka,97.6,market,koku B175,D
+1787,Osaka,76.9,market,koku B176,D
+1788,Osaka,63.5,market,koku B177,D
+1789,Osaka,54.3,market,koku B178,D
+1790,Osaka,52.4,market,koku B179,D
+1791,Osaka,73.6,market,koku B180,D
+1792,Osaka,84.1,market,koku B181,D
+1793,Osaka,60.6,market,koku B182,D
+1794,Osaka,59.1,market,koku B183,D
+1795,Osaka,73.6,market,koku B184,D
+1796,Osaka,70.7,market,koku B185,D
+1797,Osaka,60.1,market,koku B186,D
+1798,Osaka,56.7,market,koku B187,D
+1799,Osaka,65.4,market,koku B188,D
+1800,Osaka,71.6,market,koku B189,D
+1801,Osaka,65.9,market,koku B190,D
+1802,Osaka,62.3,market,koku B191,D
+1803,Osaka,54.3,market,koku B192,D
+1804,Osaka,56.7,market,koku B193,D
+1805,Osaka,53.3,market,koku B194,D
+1806,Osaka,56.7,market,koku B195,D
+1807,Osaka,68.3,market,koku B196,D
+1808,Osaka,75.5,market,koku B197,D
+1809,Osaka,59.8,market,koku B198,D
+1810,Osaka,56.3,market,koku B199,D
+1811,Osaka,59.1,market,koku B200,D
+1812,Osaka,59.7,market,koku B201,D
+1813,Osaka,71.3,market,koku B202,D
+1814,Osaka,68.4,market,koku B203,D
+1815,Osaka,57.6,market,koku B204,D
+1816,Osaka,68.4,market,koku B205,D
+1817,Osaka,58.6,market,koku B206,D
+1818,Osaka,52.4,market,koku B207,D
+1819,Osaka,48.7,market,koku B208,D
+1820,Osaka,60.3,market,koku B209,D
+1821,Osaka,57.2,market,koku B210,D
+1822,Osaka,58.3,market,koku B211,D
+1823,Osaka,63.3,market,koku B212,D
+1824,Osaka,59.7,market,koku B213,D
+1825,Osaka,72.8,market,koku B214,D
+1826,Osaka,57.0,market,koku B215,D
+1827,Osaka,55.1,market,koku B216,D
+1828,Osaka,84.0,market,koku B217,D
+1829,Osaka,69.8,market,koku B218,D
+1830,Osaka,84.9,market,koku B219,D
+1831,Osaka,71.8,market,koku B220,D
+1832,Osaka,73.9,market,koku B221,D
+1833,Osaka,114.2,market,koku B222,D
+1834,Osaka,70.8,market,koku B223,D
+1835,Osaka,84.2,market,koku B224,D
+1836,Osaka,147.0,market,koku B225,D
+1837,Osaka,93.4,market,koku B226,D
+1838,Osaka,116.3,market,koku B227,D
+1839,Osaka,63.0,market,koku B228,D
+1840,Osaka,60.6,market,koku B229,D
+1841,Osaka,77.9,market,koku B230,D
+1842,Osaka,72.5,market,koku B231,D
+1843,Osaka,75.5,market,koku B232,D
+1844,Osaka,77.5,market,koku B233,D
+1845,Osaka,91.4,market,koku B234,D
+1846,Osaka,83.6,market,koku B235,D
+1847,Osaka,82.3,market,koku B236,D
+1848,Osaka,87.1,market,koku B237,D
+1849,Osaka,100.0,market,koku B238,D
+1850,Osaka,138.5,market,koku B239,D
+1851,Osaka,77.6,market,koku B240,D
+1852,Osaka,86.0,market,koku B241,D
+1853,Osaka,107.5,market,koku B242,D
+1854,Osaka,80.9,market,koku B243,D
+1855,Osaka,74.8,market,koku B244,D
+1856,Osaka,77.1,market,koku B245,D
+1857,Osaka,102.8,market,koku B246,D
+1858,Osaka,126.0,market,koku B247,D
+1859,Osaka,113.3,market,koku B248,D
+1860,Osaka,135.4,market,koku B249,D
+1861,Osaka,136.3,market,koku B250,D
+1862,Osaka,177.8,market,koku B251,D
+1863,Osaka,165.0,market,koku B252,D
+1864,Osaka,223.8,market,koku B253,D
+1865,Osaka,422.3,market,koku B254,D
+1866,Osaka,1326.9,market,koku B255,D
+1867,Osaka,638.1,market,koku B256,D

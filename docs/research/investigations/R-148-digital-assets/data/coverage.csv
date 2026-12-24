@@ -1,0 +1,6 @@
+asset,first,archive_end,archive_days,through,positive_days,missing_days,next_day_reference_checks,reference_cells
+btc,2010-07-18,2026-05-23,5789,2026-12-21,6001,0,7,7
+eth,2015-08-08,2026-05-23,3942,2026-12-21,4154,0,7,7
+doge,2014-01-23,2026-05-23,4504,2026-12-21,4716,0,7,7
+xrp,2014-08-15,2026-05-23,4300,2026-12-21,4512,0,7,7
+sol,,,0,,0,,0,7

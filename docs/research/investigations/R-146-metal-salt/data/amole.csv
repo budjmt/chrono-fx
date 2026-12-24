@@ -1,0 +1,54 @@
+period,account,place,bars_min,bars_max,page
+1840s,first,Atsbi,100,110,226
+1840s,first,Adowa,50,70,226
+1840s,first,Gondar,30,40,226
+1840s,first,Dembetcha,15,25,226
+1840s,first,Enarea,10,12,226
+1839–1843,mission,Atsbi,80,110,226
+1839–1843,mission,Sokota,50,60,226
+1839–1843,mission,Gondar,28,32,226
+1839–1843,mission,Waldia,28,34,226
+1839–1843,mission,Majetie,21,34,226
+1839–1843,mission,Aliu Amba,20,34,226
+1839–1843,mission,Gojam,22,24,226
+1839–1843,mission,Begemder,25,27,226
+1839–1843,mission,Agaomeder,16,20,226
+1880s group,1,Aureillo,12,15,227
+1880s group,1,Ankober,9,10,227
+1880s group,1,Entoto,8,9,227
+1880s group,1,Kabar,6.5,7,227
+1880s group,2,Worra Hilu,15,15,227
+1880s group,2,Enoari,12,13,227
+1880s group,2,Ancicurer,12,12,227
+1880s group,3,Salt-mines,80,100,227
+1880s group,3,Sokota,60,80,227
+1880s group,3,Adowa,48,48,227
+1880s group,3,Gondar,20,30,227
+1880s group,3,Debra Tabor,15,20,227
+1880s group,3,Fadazi and Basso,4,4,227
+1880s group,4,Abbi Addy,18,20,227
+1880s group,5,Atsbi,80,100,227
+1880s group,5,Adigrat,70,80,227
+1880s group,5,Antalo,50,55,227
+1880s group,5,Sokota,45,50,227
+1880s group,5,Adowa,40,45,227
+1880s group,5,Gondar,28,30,227
+1880s group,5,Waldia,28,30,228
+1880s group,5,Dèbra Tabor,25,28,228
+1880s group,5,Majetie,20,22,228
+1880s group,5,Aliu Amba,18,20,228
+1880s group,5,Baso,18,20,228
+1880s group,5,Agaumeder,16,20,228
+turn of century,2,Addis Ababa,4,4,228
+turn of century,2,Debra Markos,5,5,228
+turn of century,2,Adowa,15,15,228
+early 20th century,4,Salt mines,200,200,228
+early 20th century,4,Ghef-ghe-Gubi,50,60,228
+early 20th century,4,Hausien and Adigrat,25,30,228
+early 20th century,4,Makale,8,15,228
+early 20th century,4,Dambea and Gojam,3,3.5,228
+late 1830s,July–September normal,Entshetqab,24,24,229
+late 1830s,disruption,Entshetqab,20,32,229
+1867,shortage,Debra Tabor,1,1,229
+1878 context,normal,Aliu Amba,9,9.5,229
+1878,invasion,Aliu Amba,7.5,7.5,229

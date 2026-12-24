@@ -1,0 +1,13 @@
+authority,period,context,from,to,amount,result
+SBP,manual-before-suspension,fund-eligible-nostro,USD,ACUD,100,100
+SBP,manual-before-suspension,repatriate-eligible-nostro,ACUD,USD,100,100
+SBP,manual-before-suspension,fund-eligible-nostro,EUR,ACUE,100,100
+SBP,manual-before-suspension,repatriate-eligible-nostro,ACUE,EUR,100,100
+SBP,2016-07-28,fund-eligible-nostro,EUR,ACUE,100,
+SBP,2016-07-28,fund-eligible-nostro,USD,ACUD,100,100
+SBP,manual-before-suspension,switch,ACUD,ACUE,100,
+SBP,manual-before-suspension,retail,ACUD,USD,100,
+CBSL,2024-Q2,member-only,USD,ACUD,100,
+IBEC,1981-01-20,private,transferable-rouble,USD,100,
+IBEC,1981-01-20,bullion,transferable-rouble,XAU,100,
+CS-USSR,1968-12-03,staff,transferable-rouble,domestic-rouble,100,

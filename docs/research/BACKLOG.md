@@ -101,7 +101,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | done       | Claude Code |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | done       | Claude Code |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | done       | Claude Code |                                              |
-| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
+| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | handed-off | Codex       |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
@@ -179,8 +179,18 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-138](#r-138) | Four more currencies from before 1800                                            | P3  | done       | Claude Code | R-130                                        |
 | [R-139](#r-139) | More currencies the catalogue lacks                                              | P3  | done       | Claude Code | R-130, R-138                                 |
 | [R-140](#r-140) | R-139's currencies that need another source                                      | P3  | open       |             | R-139                                        |
+| [R-141](#r-141) | Hungary’s tax pengő alongside the ordinary pengő                                 | P3  | handed-off | Codex       |                                              |
+| [R-142](#r-142) | Virginia and Maryland tobacco money and warehouse notes                          | P3  | handed-off | Codex       |                                              |
+| [R-143](#r-143) | Agricultural accounting units, starting with Japan’s koku                        | P3  | handed-off | Codex       |                                              |
+| [R-144](#r-144) | Fur-trade accounts and cloth money                                               | P3  | handed-off | Codex       |                                              |
+| [R-145](#r-145) | International clearing currencies and trade accounts                             | P3  | handed-off | Codex       |                                              |
+| [R-146](#r-146) | Specialised metal money and Ethiopian salt bars                                  | P3  | handed-off | Codex       |                                              |
+| [R-147](#r-147) | Emergency currencies and labour-backed money                                     | P3  | handed-off | Codex       |                                              |
+| [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | handed-off | Codex       |                                              |
+| [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | handed-off | Codex       |                                              |
+| [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 
-Next free ID: **R-141**.
+Next free ID: **R-151**.
 
 ---
 
@@ -4761,6 +4771,8 @@ start, until a sourced year is found.
 
 P3 · Suited to: Deep Research · Origin: [data-backlog §5, "Next steps", item 5](data-backlog.md#5-coverage-gaps); [TODO, "Ideas"](../../TODO.md#ideas-post-v1)
 
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-063-alternative-purchasing-power-measures/REPORT.md) · [Handoff](investigations/R-063-alternative-purchasing-power-measures/HANDOFF.md)
+
 - **Question:** Both methods end at a market exchange rate, which undervalues money in poorer countries. Which open
   sources could give a second figure beside the result: the World Bank's PPP (`PA.NUS.PPP`, from 1990), wages or GDP
   per person for a "share of income" figure? Licences, coverage and how MeasuringWorth explains its "relative worth".
@@ -5624,3 +5636,143 @@ R-139 found too little to add these; its [handoff](investigations/R-139-missing-
   - the Bengal tanka after 1410: assays (Deyell, Karim).
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md.
+
+## Additional currencies and measures requested on 2026-12-22
+
+The user allocated R-141–R-150 for research and handoffs only. PPP continues in [R-063](#r-063).
+[Pilot decisions and open questions](investigations/R-150-comparable-measures/DECISIONS.md) · All eleven handoffs await review.
+
+<a id="r-141"></a>
+
+### R-141 · Hungary’s tax pengő alongside the ordinary pengő
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-141-tax-pengo/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-141-tax-pengo/REPORT.md) · [Handoff](investigations/R-141-tax-pengo/HANDOFF.md)
+
+**First part implemented 2026-12-23 by Claude Code:** `X-HUT`, with its changeover to the forint (A), a note and pictures. No yearly or daily
+rates: the daily tables have no reuse terms. The newspaper prices aren't used yet.
+**2026-12-24:** rates by month and day added, January to July 1946.
+
+- **Question:** What was one adópengő worth in ordinary pengő on each supported day, and when could it be spent?
+- **Acceptance:** S1–S5. Quote ordinary pengő per tax pengő. Check one observed overlap day and the last redemption against independent evidence. Test a missing date. Keep X-HUP and its historical daily path intact. Never turn a variable index into a fixed subdivision.
+
+<a id="r-142"></a>
+
+### R-142 · Virginia and Maryland tobacco money and warehouse notes
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-142-tobacco-notes/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-142-tobacco-notes/REPORT.md) · [Handoff](investigations/R-142-tobacco-notes/HANDOFF.md)
+
+**First part implemented 2026-12-23 by Claude Code:** the act of 1758 and the Rock Creek prices, as cited notes on `X-VAC` and `X-MDC`.
+The price tables in EXTENSION.md aren't used yet.
+
+- **Question:** What did a debt stated in pounds of tobacco mean, and how much local currency discharged it?
+- **Acceptance:** S1–S5. Express local currency per documented net pound. Give X-VAC and X-MDC separate dates and evidence. Reject a gross hogshead without weight, a sterling price without a local link and a statutory rate applied to all trade.
+
+<a id="r-143"></a>
+
+### R-143 · Agricultural accounting units, starting with Japan’s koku
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-143-agricultural-accounts/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-143-agricultural-accounts/REPORT.md) · [Handoff](investigations/R-143-agricultural-accounts/HANDOFF.md)
+
+**First part implemented 2026-12-23 by Claude Code:** Osaka's glutinous rice, 1818–1867, as "In rice" for `X-JPM`, and the two Girsu receipts
+as a note on `X-XBS`. The regional rice and the barley appendix aren't used yet.
+
+- **Question:** When does a koku denote a physical rice payment, an assessment of output or a money claim?
+- **Acceptance:** S1–S5. Give monme per local koku and an inverse example or identify the missing evidence. Distinguish gross assessed yield from rent, tax and disposable income. No universal kg per koku. Share physical rice observations with [R-149](#r-149).
+
+<a id="r-144"></a>
+
+### R-144 · Fur-trade accounts and cloth money
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-144-fur-textiles/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-144-fur-textiles/REPORT.md) · [Handoff](investigations/R-144-fur-textiles/HANDOFF.md)
+
+**First part implemented 2026-12-24 by Claude Code:** `X-ISV` (vaðmál, 930–1785) and `X-MBV` (Made Beaver, 1713–1893). Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+
+- **Question:** Can a Hudson’s Bay Company Made Beaver or an Icelandic vaðmál account be priced at a particular place and date?
+- **Acceptance:** S1–S5. Propose separate entries only for documented post or cloth standards. Give a priced goods example if no cash conversion survives. Do not equate a unit of account, a token and any raw pelt or length of cloth.
+
+<a id="r-145"></a>
+
+### R-145 · International clearing currencies and trade accounts
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-145-clearing-units/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-145-clearing-units/REPORT.md) · [Handoff](investigations/R-145-clearing-units/HANDOFF.md)
+
+**First part implemented 2026-12-24 by Claude Code:** `X-TRR`, the transferable rouble, 1964–1990. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+
+- **Question:** Which settlements can be reconstructed for the Comecon transferable rouble and a second clearing arrangement?
+- **Acceptance:** S1–S5. Demonstrate an authorised settlement in both directions where allowed. A one-way settlement stays one-way. Never route via the domestic Soviet rouble, a gold definition or a retail price index by assumption. Show information alone if the rules prevent a defensible exchange.
+
+<a id="r-146"></a>
+
+### R-146 · Specialised metal money and Ethiopian salt bars
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-146-metal-salt/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-146-metal-salt/REPORT.md) · [Handoff](investigations/R-146-metal-salt/HANDOFF.md)
+
+**First part implemented 2026-12-23 by Claude Code:** the frontier salt purchase, as a cited note on `X-ATT`. Manilla redemption waits for the
+schedule's page.
+
+- **Question:** Can a market-specific value be supported for a manilla, another metal currency and an amole?
+- **Acceptance:** S1–S5. Distinguish redemption, metal content and transactions. Provide a dated local anchor or a precise gap per packet. Do not average places or price objects by scrap. Test that two contemporaneous markets cannot silently substitute for each other.
+
+<a id="r-147"></a>
+
+### R-147 · Emergency currencies and labour-backed money
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-147-emergency-labour/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-147-emergency-labour/REPORT.md) · [Handoff](investigations/R-147-emergency-labour/HANDOFF.md)
+
+**First part implemented 2026-12-24 by Claude Code:** `X-LBN`, the labour note, 1832–34. Evidence and gaps: [EXCHANGE-RATES.md](investigations/R-145-clearing-units/EXCHANGE-RATES.md).
+
+- **Question:** When did emergency issues circulate at a distinct value, and what could a labour note actually purchase?
+- **Acceptance:** S1–S5. For each, choose a separate unit, an issue of existing currency, or information only. Show the treatment before and after expiry. Keep a labour credit distinct from a market wage, an elapsed hour and [R-150](#r-150) occupational earnings.
+
+<a id="r-148"></a>
+
+### R-148 · Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-148-digital-assets/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-148-digital-assets/REPORT.md) · [Handoff](investigations/R-148-digital-assets/HANDOFF.md)
+
+The user approved Bitcoin (BTC), ether (ETH), Dogecoin (DOGE), Litecoin (LTC), XRP, Solana (SOL), USD Coin (USDC) and Tether (USDT) for research on 2026-12-22. [Eight-asset checks](investigations/R-148-digital-assets/data/pilot.csv)
+
+- **Question:** How could the app value a holding through rapid price rises and falls without assigning a consumer price index to a token?
+- **Acceptance:** S1–S5. Deliver a coverage and rights matrix and examples of gains and losses. Separate asset price, issuance and consumer inflation. No automatic CPI episodes. Test USDC and USDT at their separate observed prices, including departures from dollar parity.
+
+<a id="r-149"></a>
+
+### R-149 · Rice and bread as purchasing-power measures
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-149-rice-bread/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-149-rice-bread/REPORT.md) · [Handoff](investigations/R-149-rice-bread/HANDOFF.md)
+
+**First part implemented 2026-12-23 by Claude Code:** the US yearly prices of bread, rice and (from
+[R-150](#r-150)) electricity, as "In bread", "In rice" and "In electricity" for dollars against dollars
+(spec F9, §4.2). Still open: the reference timelines, the matched months and quarters, and the local series.
+
+- **Question:** How much rice or bread could an amount buy at named retail prices, and what would the same quantity cost elsewhere or later?
+- **Acceptance:** S1–S5. Give matched examples for each product and test missing months, a changed loaf weight and a volume-only source. Reject a wheat-to-bread shortcut or undocumented density. Keep both measures optional.
+
+<a id="r-150"></a>
+
+### R-150 · Comparing land, rent, energy and skilled labour across time
+
+P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investigations/R-150-comparable-measures/TASK.md)
+
+**Handed off 2026-12-22 by Codex** on local main at `848b4769`. [Report](investigations/R-150-comparable-measures/REPORT.md) · [Handoff](investigations/R-150-comparable-measures/HANDOFF.md) · [Coverage by type and region, 2026-12-23](investigations/R-150-comparable-measures/DENSITY.md)
+
+- **Question:** Which units and evidence let a comparison survive a change in place, product definition or technology?
+- **Acceptance:** S1–S5. Deliver a decision brief with cases that pass and fail for all four, candidate sources, proposed labels, safeguards, a validation prototype and an integration sequence. No universal series assumed.

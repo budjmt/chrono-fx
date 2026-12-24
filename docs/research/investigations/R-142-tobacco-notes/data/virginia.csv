@@ -1,0 +1,14 @@
+period,scope,pence_per_lb,relation,source
+1625,reported sale,24,approximate,prices
+1630,merchant purchases,1,below,prices
+1632,English goods,6,fixed,prices
+1633,English goods,9,fixed,prices
+1639,English goods,3,minimum,prices
+1640,crop floor,12,minimum,prices
+1666,market,1/2,reported low,prices
+1705,some planter sales,1/4,reported,prices
+1731,market,3/2,up to,prices
+1736,market,9/5,reported,prices
+early 1750s,merchant purchases,12/5,up to,prices
+1755-11-08,net debt,2,payer option,VI569
+1758-10-12,net debt,2,payer option,VII240

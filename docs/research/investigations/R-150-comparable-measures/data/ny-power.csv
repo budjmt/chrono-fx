@@ -1,0 +1,10 @@
+first,last,cents_per_kWh,basis,tier,printed_page
+1882,1882,24,lamp-hour equivalent,E,116
+1883,1883,24,lamp-hour equivalent,E,116
+1890,1899,20,base price below discount threshold,D,139
+1900,1901,20,first hour tariff,D,139
+1902,1904,15,first hour tariff,D,140
+1905,1910,10,retail maximum,D,140
+1911,1914,10,first 250 kWh,D,141
+1915,1916,8,retail maximum,D,141
+1917,1919,7,retail maximum,D,141

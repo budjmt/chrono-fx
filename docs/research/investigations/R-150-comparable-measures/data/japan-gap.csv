@@ -1,0 +1,14 @@
+period,market,JPY_per_ten_kg,basis,tier,locator
+1940,Japan,3.321,white rice compilation,E,Chronology Showa 15
+1941,Japan,3.321,ration compilation,E,Chronology Showa 16
+1942,Japan,3.321,wartime compilation,E,Chronology Showa 17
+1943,Japan,3.363,wartime compilation,E,Chronology Showa 18
+1948,Japan,357,administered consumer price,D,Finance Ministry table 4-10 p448
+1949-04-14,Japan,405,administered consumer price,D,Cabinet 00957 milled rice
+1951-08-01,Japan,620,cabinet reference price,D,Cabinet 01092 consumer prices
+1952,Tokyo,620,controlled retail compilation,E,Postwar history Showa 27
+1954,Tokyo,765,controlled retail compilation,E,Postwar history Showa 29
+1956,Japan,765,basic ration fiscal schedule,D,Finance Ministry FY1957 p162
+1957-10-01,Japan major consuming prefectures,870,basic ration,D,Cabinet 01287 annex 1
+1958,Tokyo,870,controlled retail compilation,D,Postwar history Showa 33
+1959,Tokyo,870,controlled retail compilation,D,Postwar history Showa 34

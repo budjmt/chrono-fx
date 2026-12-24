@@ -1,0 +1,10 @@
+key,scope,period,action,input_lb,local_account,pence,reason
+va-act,Virginia,1758-10-12,discharge,120,X-VAC,240,eligible net debt at signature
+va-note,York,1730,redeem,120,X-VAC,,no cash promise
+va-excluded,Virginia,1758-10-12,discharge,120,X-VAC,,excluded prior prepayment
+va-late,Virginia,1759-08-10,discharge,120,X-VAC,,disallowance
+md-lot,Rock Creek,1761,sale,100,X-MDC,159,unclaimed transfer lot
+md-book,Rock Creek,1764-1769,account,160,X-MDC,240,inspectors only
+md-receipt,Rock Creek,1761,redeem,100,X-MDC,,no cash promise
+md-unknown,Rock Creek,1761,sale,,X-MDC,,unknown gross hogshead
+md-sterling,Rock Creek,1761,sale,100,GBP,,no sterling link

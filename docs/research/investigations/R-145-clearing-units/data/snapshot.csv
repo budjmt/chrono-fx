@@ -1,0 +1,4 @@
+authority,version,account,counter,parity,eligible_funding
+SBP,2020,ACUD,USD,1,yes
+SBP,2020,ACUY,JPY,1,yes
+SBP,2020,ACUE,EUR,1,no

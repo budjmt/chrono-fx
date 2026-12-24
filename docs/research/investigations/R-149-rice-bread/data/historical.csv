@@ -1,0 +1,162 @@
+record,Commodity,Variety,Market,Original Measure,Original Currency,Item_Years,Item_Value_Original
+26431,Bread,,England,England British Pound,English Pence,1818,2.486569625
+26432,Bread,,England,England British Pound,English Pence,1819,2.10051783
+26433,Bread,,England,England British Pound,English Pence,1820,2.089949703
+26434,Bread,,England,England British Pound,English Pence,1821,1.904091325
+26435,Bread,,England,England British Pound,English Pence,1822,1.756080611
+26436,Bread,,England,England British Pound,English Pence,1823,1.889162861
+26437,Bread,,England,England British Pound,English Pence,1824,2.075588857
+26438,Bread,,England,England British Pound,English Pence,1825,2.177099965
+26439,Bread,,England,England British Pound,English Pence,1826,1.969473799
+26440,Bread,,England,England British Pound,English Pence,1827,1.906229486
+26441,Bread,,England,England British Pound,English Pence,1828,2.097269583
+26442,Bread,,England,England British Pound,English Pence,1829,2.371672968
+26443,Bread,,England,England British Pound,English Pence,1830,2.258924692
+26444,Bread,,England,England British Pound,English Pence,1831,2.358963199
+26445,Bread,,England,England British Pound,English Pence,1832,2.117507099
+26446,Bread,,England,England British Pound,English Pence,1833,1.904896926
+26447,Bread,,England,England British Pound,English Pence,1834,1.804684348
+26448,Bread,,England,England British Pound,English Pence,1835,1.549689053
+26449,Bread,,England,England British Pound,English Pence,1836,1.702044371
+26450,Bread,,England,England British Pound,English Pence,1837,1.875079015
+26451,Bread,,England,England British Pound,English Pence,1838,2.046621122
+26452,Bread,,England,England British Pound,English Pence,1839,2.255125894
+26453,Bread,,England,England British Pound,English Pence,1840,2.156503802
+26454,Bread,,England,England British Pound,English Pence,1841,2.070305332
+26455,Bread,,England,England British Pound,English Pence,1842,1.926051399
+26456,Bread,,England,England British Pound,English Pence,1843,1.61591959
+26457,Bread,,England,England British Pound,English Pence,1844,1.750545056
+26458,Bread,,England,England British Pound,English Pence,1845,1.63969574
+26459,Bread,,England,England British Pound,English Pence,1846,1.927491083
+26460,Bread,,England,England British Pound,English Pence,1847,2.210477819
+26461,Bread,,England,England British Pound,English Pence,1848,1.690080566
+26462,Bread,,England,England British Pound,English Pence,1849,1.508379054
+26463,Bread,,England,England British Pound,English Pence,1850,1.311811098
+26464,Bread,,England,England British Pound,English Pence,1851,1.309023841
+26465,Bread,,England,England British Pound,English Pence,1852,1.348719063
+26466,Bread,,England,England British Pound,English Pence,1853,1.706700885
+26467,Bread,,England,England British Pound,English Pence,1854,2.235356672
+26468,Bread,,England,England British Pound,English Pence,1855,2.439659304
+26469,Bread,,England,England British Pound,English Pence,1856,2.197633501
+26470,Bread,,England,England British Pound,English Pence,1857,1.904360202
+26471,Bread,,England,England British Pound,English Pence,1858,1.49922184
+26472,Bread,,England,England British Pound,English Pence,1859,1.60390888
+26473,Bread,,England,England British Pound,English Pence,1860,1.825456331
+26474,Bread,,England,England British Pound,English Pence,1861,1.740027121
+26475,Bread,,England,England British Pound,English Pence,1862,1.781264847
+26476,Bread,,England,England British Pound,English Pence,1863,1.658630066
+26477,Bread,,England,England British Pound,English Pence,1864,1.444657255
+26478,Bread,,England,England British Pound,English Pence,1865,1.487923316
+26479,Bread,,England,England British Pound,English Pence,1866,1.708757503
+26480,Bread,,England,England British Pound,English Pence,1867,2.001104544
+26481,Bread,,England,England British Pound,English Pence,1868,2.05398108
+26482,Bread,,England,England British Pound,English Pence,1869,1.696020967
+88492,Rice,White,Osaka,Unit,Osaka Monme,1713,135.9
+88493,Rice,White,Osaka,Unit,Osaka Monme,1818,67.4
+88494,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1818,75.2
+88495,Rice,White,Osaka,Unit,Osaka Monme,1819,55.9
+88496,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1819,67
+88497,Rice,White,Osaka,Unit,Osaka Monme,1820,57.85
+88498,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1820,76.1
+88499,Rice,White,Osaka,Unit,Osaka Monme,1821,67.35
+88500,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1821,79.45
+88501,Rice,White,Osaka,Unit,Osaka Monme,1822,69.65
+88502,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1822,80.73
+88503,Rice,White,Osaka,Unit,Osaka Monme,1823,70.5
+88504,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1823,78.7
+88505,Rice,White,Osaka,Unit,Osaka Monme,1824,72.25
+88506,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1824,80.75
+88507,Rice,White,Osaka,Unit,Osaka Monme,1825,77.65
+88508,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1825,87
+88509,Rice,White,Osaka,Unit,Osaka Monme,1826,84
+88510,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1826,95
+88511,Rice,White,Osaka,Unit,Osaka Monme,1827,73.35
+88512,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1827,79.5
+88513,Rice,White,Osaka,Unit,Osaka Monme,1828,79.9
+88514,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1828,98
+88515,Rice,White,Osaka,Unit,Osaka Monme,1829,96.3
+88516,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1829,107
+88517,Rice,White,Osaka,Unit,Osaka Monme,1830,93.5
+88518,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1830,102.5
+88519,Rice,White,Osaka,Unit,Osaka Monme,1831,97.5
+88520,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1831,104.5
+88521,Rice,White,Osaka,Unit,Osaka Monme,1832,89
+88522,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1832,111
+88523,Rice,White,Osaka,Unit,Osaka Monme,1833,107.15
+88524,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1833,124.5
+88525,Rice,White,Osaka,Unit,Osaka Monme,1834,120.25
+88526,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1834,126.5
+88527,Rice,White,Osaka,Unit,Osaka Monme,1835,92.4
+88528,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1835,121
+88529,Rice,White,Osaka,Unit,Osaka Monme,1836,128.9
+88530,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1836,152
+88531,Rice,White,Osaka,Unit,Osaka Monme,1837,189
+88532,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1837,214
+88533,Rice,White,Osaka,Unit,Osaka Monme,1838,130.5
+88534,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1838,150
+88535,Rice,White,Osaka,Unit,Osaka Monme,1839,113
+88536,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1839,129
+88537,Rice,White,Osaka,Unit,Osaka Monme,1840,80.05
+88538,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1840,103
+88539,Rice,White,Osaka,Unit,Osaka Monme,1841,85.7
+88540,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1841,106.5
+88541,Rice,White,Osaka,Unit,Osaka Monme,1842,92.2
+88542,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1842,98.5
+88543,Rice,White,Osaka,Unit,Osaka Monme,1843,85
+88544,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1843,104
+88545,Rice,White,Osaka,Unit,Osaka Monme,1844,87.2
+88546,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1844,113
+88547,Rice,White,Osaka,Unit,Osaka Monme,1845,95.25
+88548,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1845,116
+88549,Rice,White,Osaka,Unit,Osaka Monme,1846,105.1
+88550,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1846,120
+88551,Rice,White,Osaka,Unit,Osaka Monme,1847,101.15
+88552,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1847,121.5
+88553,Rice,White,Osaka,Unit,Osaka Monme,1848,96.6
+88554,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1848,123
+88555,Rice,White,Osaka,Unit,Osaka Monme,1849,103.8
+88556,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1849,116.5
+88557,Rice,White,Osaka,Unit,Osaka Monme,1850,133.75
+88558,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1850,132.5
+88559,Rice,White,Osaka,Unit,Osaka Monme,1851,126.9
+88560,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1851,135
+88561,Rice,White,Osaka,Unit,Osaka Monme,1852,94.55
+88562,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1852,108.5
+88563,Rice,White,Osaka,Unit,Osaka Monme,1853,109.6
+88564,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1853,125.5
+88565,Rice,White,Osaka,Unit,Osaka Monme,1854,107.2
+88566,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1854,122.5
+88567,Rice,White,Osaka,Unit,Osaka Monme,1855,89.65
+88568,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1855,119.5
+88569,Rice,White,Osaka,Unit,Osaka Monme,1856,90
+88570,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1856,120
+88571,Rice,White,Osaka,Unit,Osaka Monme,1857,102.65
+88572,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1857,120
+88573,Rice,White,Osaka,Unit,Osaka Monme,1858,137.25
+88574,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1858,131
+88575,Rice,White,Osaka,Unit,Osaka Monme,1859,139.15
+88576,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1859,139
+88577,Rice,White,Osaka,Unit,Osaka Monme,1860,152
+88578,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1860,130
+88579,Rice,White,Osaka,Unit,Osaka Monme,1861,223.8
+88580,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1861,224
+88581,Rice,White,Osaka,Unit,Osaka Monme,1862,167.5
+88582,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1862,160
+88583,Rice,White,Osaka,Unit,Osaka Monme,1863,181
+88584,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1863,204
+88585,Rice,White,Osaka,Unit,Osaka Monme,1864,230.5
+88586,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1864,266
+88587,Rice,White,Osaka,Unit,Osaka Monme,1865,400.05
+88588,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1865,426.6
+88589,Rice,White,Osaka,Unit,Osaka Monme,1866,1007
+88590,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1866,1012.5
+88591,Rice,White,Osaka,Unit,Osaka Monme,1867,1095.4
+88592,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1867,1082.5
+88593,Rice,White,Osaka,Unit,Osaka Monme,1868,813.2
+88594,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1868,835
+88595,Rice,White,Osaka,Unit,Osaka Monme,1869,1112
+88596,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1869,1085
+88597,Rice,White,Osaka,Unit,Osaka Monme,1870,899.75
+88598,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1870,895.5
+88599,Rice,White,Osaka,Unit,Osaka Monme,1871,421.2
+88600,Rice,Glutinous,Osaka,Kyoto Rice Koku,Osaka Monme,1871,427.9

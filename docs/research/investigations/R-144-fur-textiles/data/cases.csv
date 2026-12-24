@@ -1,0 +1,13 @@
+standard,object,quantity,output_unit,output,scope
+Albany-1733,standard-pelt,1,combs,2,tariff
+Albany-1733,standard-pelt,1,fish-hooks,20,tariff
+Albany-1733,standard-pelt,1,red-feathers,2,tariff
+Albany-1733,token,1,combs,,wrong object
+Albany-1733,standard-pelt,1,GBP,,no ledger
+York-1733,standard-pelt,1,combs,,wrong post
+Gragas,accepted-2x6-ell-piece,2,cloth-aurar,2,legal standard
+Gragas,accepted-2x6-ell-piece,1,XAG,,unknown ounce
+Gragas,ordinary-cloth,1,cloth-aurar,,quality absent
+Albany-1733,standard-pelt,1,knives,,disputed
+Albany-1733,standard-pelt,1,pair-of-breeches,,disputed
+Albany-1733,standard-pelt,1,yards-of-flannel,,disputed

@@ -4,24 +4,24 @@
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Task record       | [R-063 in BACKLOG.md](../../BACKLOG.md#r-063)                                                                                                            |
 | Priority          | P3                                                                                                                                                       |
-| Suited to         | Deep Research                                                                                                                                            |
-| Readiness         | Deferred                                                                                                                                                 |
-| Dependencies      | Post-v1 commissioning decision.                                                                                                                          |
+| Suited to         | Codex / Deep Research                                                                                                                                    |
+| Readiness         | Pilot handed off                                                                                                                                         |
+| Dependencies      | User commissioned the PPP study on 2026-12-22. Codex, local main.                                                                                        |
 | Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 
-Both methods end at a market exchange rate, which undervalues money in poorer countries. Which open sources could give a second figure beside the result: the World Bank's PPP (`PA.NUS.PPP`, from 1990), wages or GDP per person for a "share of income" figure? Licences, coverage and how MeasuringWorth explains its "relative worth".
+Exchange and local purchasing power answer different questions. Which public sources could support a second figure for household purchasing power, wages or output per person? Compare coverage, licences and the relative worth measures used by MeasuringWorth.
 
 ## Baseline and prior work
 
-Start from revision `844ba8c` and history `history-eadc6b0213b9`. Recheck the relevant catalog, history, monthly data, rate snapshot or audit at claim time. Record the exact revisions and data versions used. Treat backlog figures as baselines or leads until compared with the built data or originals.
+Rechecked on local main `848b4769`, history `history-5f955500625e`, catalogue `cldr-49.0.0-b6bcdb7e9236`. Treat backlog figures as baselines or leads until compared with the built data or originals.
 
 Review [data-backlog §5, "Next steps", item 5](../../data-backlog.md#5-coverage-gaps); [TODO, "Ideas"](../../../../TODO.md#ideas-post-v1). Check [the research index](../../INDEX.md) for earlier investigations before using external sources.
 
 ## Scope and methods
 
-- First part: Post-v1. If commissioned, assess WDI PPP, wages and GDP per person as separately labelled measures, beginning with a common-year worked comparison for three economies.
+- First part: Assess WDI PPP, wages and GDP per person as separately labelled measures, beginning with a common-year worked comparison for three economies.
 - Methods: Academic evidence, official datasets and decision brief.
 - Coordination: [R-035](../../investigations/R-035-modern-day-wage/TASK.md) covers the modern wage input. No dependency on this brief for modern or M5 core work.
 
@@ -40,4 +40,4 @@ Review [data-backlog §5, "Next steps", item 5](../../data-backlog.md#5-coverage
 
 ## Commissioning prompt
 
-[Submit this Deep Research prompt](DEEP-RESEARCH-PROMPT.md). Verify its returned evidence against the originals before handoff.
+The [original prompt](DEEP-RESEARCH-PROMPT.md) is retained for reference. See the [local handoff](HANDOFF.md) before commissioning more work.

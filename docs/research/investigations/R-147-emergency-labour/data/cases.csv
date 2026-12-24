@@ -1,0 +1,14 @@
+issuer,period,action,quantity,input,output,expected
+Stadt-Worms,1923-10-14,face,1,voucher,X-DEP,
+Stadt-Worms,1923-10-15,face,1,voucher,X-DEP,200000000
+Kreis-Worms,1923-10-15,face,1,voucher,X-DEP,
+Stadt-Worms,1923-10-15,cash,1,voucher,X-DEP,
+Stadt-Worms,1924-04-01,cash,1,voucher,X-DEP,
+Stadt-Worms,1924-04-02,cash,1,voucher,X-DEP,
+London-exchange,1832-09,assess,2,note-hour,goods-pence,12
+London-exchange,1832-09,fee,2,note-hour,commission-pence,0.5
+London-exchange,1832-09,redeem,2,note-hour,GBP,
+London-exchange,1833-02,assess,2,note-hour,goods-pence,
+Timebanking-UK,2026-12-22,earn,2,accepted-hour,credit,2
+Timebanking-UK,2026-12-22,spend,2,credit,offered-hour,2
+Timebanking-UK,2026-12-22,wage,2,credit,GBP,
