@@ -3443,6 +3443,19 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-VNQ',
 		to: 'XAG',
 		ratio: 2 / (24.04 / 31.1034768),
+		years: [1812, 1818],
+		tier: 'D',
+		note: 'Derived from 2 strings to the Spanish dollar, by a book of 1812 on earlier years; it was the same in 1819. No rate dated in these years was found.',
+		cite: read(
+			'La Bissachère (1812). État actuel du Tunkin, de la Cochinchine, vol. 1. Paris: Galignani, p. 206',
+			'https://archive.org/details/tatactueldutunk00bissgoog',
+			'dont une n’est estimée qu’une demi-piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2 / (24.04 / 31.1034768),
 		years: [1819, 1820],
 		tier: 'C',
 		note: 'Derived from 2 strings to the Spanish dollar in the bazaars of Saigon, the dollar taken as 24.04 g of fine silver. The government took it at only 1.8.',
@@ -3481,11 +3494,102 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'XAG',
+		ratio: 2 / (24.04 / 31.1034768),
+		years: [1823, 1832],
+		tier: 'D',
+		note: 'Derived from 2 strings to the Spanish dollar, between the 1.8 of 1822 and the 2.2 of 1833. No rate dated in these years was found.',
+		cite: read(
+			'Roberts, E. (1837). Embassy to the Eastern Courts of Cochin-China, Siam, and Muscat. New York: Harper, p. 222',
+			'https://archive.org/details/embassytoeastern00robe',
+			'about twenty quans, equal to eleven dollars'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2.2 / (24.04 / 31.1034768),
+		years: [1833, 1833],
+		tier: 'D',
+		note: 'Derived from 2.2 strings to the Spanish dollar, the middle of two prices at Vũng Lấm (Phú Yên): 20 strings for 11 dollars, and 2 for 80 cents.',
+		cite: read(
+			'Roberts, E. (1837). Embassy to the Eastern Courts of Cochin-China, Siam, and Muscat. New York: Harper, p. 222',
+			'https://archive.org/details/embassytoeastern00robe',
+			'about twenty quans, equal to eleven dollars'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2.7 / (24.04 / 31.1034768),
+		years: [1834, 1838],
+		tier: 'D',
+		note: 'Derived from 2.7 strings to the Spanish dollar, between the 2.2 of 1833 and the 3.2 of 1839. No rate dated in these years was found.',
+		cite: read(
+			'Roberts, E. (1837). Embassy to the Eastern Courts of Cochin-China, Siam, and Muscat. New York: Harper, p. 222',
+			'https://archive.org/details/embassytoeastern00robe',
+			'about twenty quans, equal to eleven dollars'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
 		ratio: 5 / (37.75 / 31.1034768),
 		years: [1839, 1839],
 		tier: 'D',
 		note: 'Derived from 5 strings of zinc cash to the ounce (lượng) of silver at Huế in 1839, the ounce taken as 37.75 g of fine silver.',
 		cite: schroeder1905(337, 'L’once d’argent était estimée cinq ligatures de zinc.')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 3.1 / (24.04 / 31.1034768),
+		years: [1840, 1844],
+		tier: 'D',
+		note: 'Derived from 3.1 strings to the Spanish dollar, between the 3.2 of 1839 and the 3 of 1845. No rate dated in these years was found.',
+		cite: read(
+			'Itier, J. (1853). Journal d’un voyage en Chine en 1843, 1844, 1845, 1846, vol. 3. Paris: Dauvin et Fontaine, p. 50',
+			'https://archive.org/details/journaldunvoyage03itie',
+			'la piastre vaut au change habituel trois quan'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 3 / (24.04 / 31.1034768),
+		years: [1845, 1845],
+		tier: 'C',
+		note: 'Derived from 3 strings to the Spanish dollar, the usual rate at Tourane (Đà Nẵng). The bazaar gave French visitors only 2.',
+		cite: read(
+			'Itier, J. (1853). Journal d’un voyage en Chine en 1843, 1844, 1845, 1846, vol. 3. Paris: Dauvin et Fontaine, p. 50',
+			'https://archive.org/details/journaldunvoyage03itie',
+			'la piastre vaut au change habituel trois quan'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2.9 / (24.04 / 31.1034768),
+		years: [1846, 1848],
+		tier: 'D',
+		note: 'Derived from 2.9 strings to the Spanish dollar, between the 3 of 1845 and the 2.8 of 1849. No rate dated in these years was found.',
+		cite: read(
+			'Itier, J. (1853). Journal d’un voyage en Chine en 1843, 1844, 1845, 1846, vol. 3. Paris: Dauvin et Fontaine, p. 50',
+			'https://archive.org/details/journaldunvoyage03itie',
+			'la piastre vaut au change habituel trois quan'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2 / ((1.6 * 165 * 0.06479891) / 31.1034768),
+		years: [1849, 1849],
+		tier: 'C',
+		note: 'Derived from 2 strings to the king’s silver dollar, worth 1.6 rupees of 165 grains of fine silver: about 2.8 to the Spanish dollar. It fluctuated “very much”.',
+		cite: read(
+			'Gutzlaff, K. (1849). Geography of the Cochin-Chinese Empire. Journal of the Royal Geographical Society 19, p. 127',
+			'https://archive.org/details/in.gov.ignca.25225',
+			'ordinarily two kwan are exchanged for one Tambak tran'
+		)
 	},
 	{
 		id: 'X-VNQ',
@@ -4322,6 +4426,32 @@ export const FX_PEGS: Peg[] = [
 			'Abbott, J. (1843). Narrative of a Journey from Heraut to Khiva, Moscow, and St. Petersburgh, vol. I, p. 338',
 			'https://archive.org/details/narrativeofjourn01abbouoft',
 			'silver coins of the value of 6d. each'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 13.5,
+		years: [1841, 1841],
+		tier: 'D',
+		note: 'Derived from 13½ kopeks in silver, between the 14½ of 1840 and the 12½ of 1842. No rate dated in this year was found.',
+		cite: read(
+			'Basiner, Th. F. J. (1848). Naturwissenschaftliche Reise durch die Kirgisensteppe nach Chiwa. St. Petersburg, p. 244',
+			'https://archive.org/details/beitrgezurkennt00wrangoog',
+			'Ein russischer Silberrubel galt 4 Abbas oder 8 Karatänga'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 8,
+		years: [1842, 1842],
+		tier: 'C',
+		note: 'Derived from 8 black tenga to the silver ruble: 12½ kopeks. The white tenga, a larger coin, was 18¾.',
+		cite: read(
+			'Basiner, Th. F. J. (1848). Naturwissenschaftliche Reise durch die Kirgisensteppe nach Chiwa. St. Petersburg, p. 244',
+			'https://archive.org/details/beitrgezurkennt00wrangoog',
+			'Ein russischer Silberrubel galt 4 Abbas oder 8 Karatänga'
 		)
 	},
 	{

@@ -2475,7 +2475,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1850, 1930, 1936]) none('X-VNQ', y);
+		for (const y of [1850, 1862, 1930, 1936]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -2573,7 +2573,24 @@ describe('golden: data backlog (2026-11-30)', () => {
 		}
 		near(of('X-FRR', 1820) / of('X-UZB', 1820), 0.76, 1e-4); // francs
 		expect(usd('X-UZB', 1820)).toMatchObject({ tier: 'C' });
-		none('X-VNQ', 1830);
+		// Strings to the Spanish dollar of 24.04 g: Bissachère, Roberts, Itier and Gutzlaff, with estimates between.
+		for (const [y, strings, tier] of [
+			[1812, 2, 'D'],
+			[1830, 2, 'D'],
+			[1833, 2.2, 'D'],
+			[1836, 2.7, 'D'],
+			[1842, 3.1, 'D'],
+			[1845, 3, 'C'],
+			[1847, 2.9, 'D'],
+			[1849, 2.811, 'C']
+		] as const) {
+			near(24.04 / (amount(run(1, 'X-VNQ', y, 'XAG', y, 'cti')) * 31.1034768), strings, 1e-3);
+			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
+		}
+		// Basiner at Khiva: 8 black tenga to the silver ruble.
+		near(kopeks('X-UZV', 1841), 13.5, 1e-4);
+		near(kopeks('X-UZV', 1842), 12.5, 1e-4);
+		expect(usd('X-UZV', 1842)).toMatchObject({ tier: 'C' });
 		for (const [y, tier] of [
 			[1830, 'D'],
 			[1838, 'C']

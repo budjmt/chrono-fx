@@ -502,3 +502,37 @@ All read on the page images, except where marked "text layer".
 - The quan in 1823–38: 1.8 strings to the dollar in 1822 and about 3.2 in 1839 are too far apart to estimate between.
 - _Les impôts en Annam_ (1910): 7 strings to the piastre "au taux moyen de ces dernières années" (text layer), with no year. The app's rates near 1910 are Tonkin's, at 4.3.
 - **Prices:** the 594 volumes were searched for passages dense in grain and cotton prices near Khiva or Kokand. They give single years and places, and no yearly series. One example: at Chimbay wheat was usually 60–80 kopeks a pud and rose in places to 3.60 rubles in 1907 (TS 478, text layer). Crawfurd has a Huế labourer's wage in 1822, one mas a day with food, and rice at about two quans a picul (text layer): one year only.
+
+## Thirteenth pass: the quan in 1812–49 and Khiva in 1842 (2026-12-25)
+
+Read on the page images, except where marked "text layer".
+
+| Coin | When | Figure | Where | Used |
+| --- | --- | --- | --- | --- |
+| Quan | before 1812 | a string "n'est estimée qu'une demi-piastre" | La Bissachère, _État actuel du Tunkin_ (1812), vol. 1, p. 206 | 1812–18, D |
+| Quan | January–February 1833, Vũng Lấm | a pony "about twenty quans, equal to eleven dollars" (1.8); tea at "two kwan (or about eighty cents)" (2.5) | Roberts, _Embassy to the Eastern Courts_ (1837), p. 222 and p. 179 (text layer) | the middle, 2.2, D |
+| Quan | 1845, Tourane | "la piastre vaut au change habituel trois quan"; the bazaar gave the visitors two | Itier, _Journal d'un voyage en Chine_, vol. 3 (1853), p. 50 | C |
+| Quan | about 1849 | "ordinarily two kwan are exchanged for one Tambak tran", the king's dollar, whose "real value only amounts to 1·6 rupee" | Gutzlaff, _JRGS_ 19 (1849), p. 127 | C |
+| Khiva | 1842 | "Ein russischer Silberrubel galt 4 Abbas oder 8 Karatänga"; a tilla 15 abbas, 3.75 rubles; the white tenga ¾ abbas, 18¾ kopeks | Basiner, _Reise nach Chiwa_ (1848), p. 244 | 12½ kopeks, C |
+
+**Derived**
+
+- The Spanish dollar is 24.04 g of fine silver, as in the twelfth pass.
+- 1849: the Company's rupee is taken as 165 grains of fine silver, so a string is 8.55 g, or 2.81 to the Spanish dollar. "1·6" is read as a decimal: the _Chinese Commercial Guide_ (1856, p. 306, text layer) puts the same coin at 4 francs, or about 70 cents.
+- The years between dated rates are estimates (D): 2 in 1823–32, 2.7 in 1834–38, 3.1 in 1840–44, 2.9 in 1846–48; Khiva 13½ kopeks in 1841.
+
+**These agree** (text layer)
+
+- 1833: a missionary at Huế put six strings at 12 to 15 francs, 2.1 to 2.7 to the dollar (_Annali della propagazione della fede_, vol. 6; the year is misread in the scan).
+- 1840: a ransom of 2,000 strings was "plus de 3,000 fr." (_Annales de la propagation de la foi_, vol. 14, 1842), at most 3.6 to the dollar.
+- A silver bar of ten ounces was worth 50 strings, in a note to events of 1833 (_Souvenirs et récits d'un ancien missionnaire_, 1864, p. 182). It is the rate the app has for 1839.
+
+**Khiva had two tenga.** Basiner's black one is half an abbas, as in 1838, so the app's figures to 1842 are for it. The rates from about 1850 on, 20 kopeks and more, fit the white one better. 1843–49 stays empty: a value between the two would join two coins.
+
+**Not used**
+
+- _Vie de Mgr Cuenot_ (1870), p. 205: 30,000 strings for 25,000 francs about 1843, with a note of 80 centimes to the string. It is less than half Itier's rate, and looks like the biographer's own conversion.
+- _Tong-King et martyr_ (1876), p. 376: the scan gives 4 francs to the string in 1852, which no other source supports.
+- _Chinese Commercial Guide_ (1856), p. 306: "from three to six kwan to a dollar", on average 2,600 cash (4.3 strings). It gives no year, and its own two figures disagree.
+- _Memorias de las misiones católicas en el Tonkin_ (1846): 1,000 cash to the peso, with no year.
+- Quan 1850–62 stays empty: 2.8 in 1849 and about 5.3 in 1863 are too far apart.
