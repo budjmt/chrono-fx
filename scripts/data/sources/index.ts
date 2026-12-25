@@ -3510,6 +3510,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/fountainoffortun0000vong'
 		}
 	},
+	'pamuk-istanbul': {
+		id: 'pamuk-istanbul',
+		name: 'Pamuk, consumer price index for Istanbul, 1469–1918 (tables 1.1 and 1.3): 1469–1800',
+		url: 'https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Pamuk, Ş.',
+			title: 'İstanbul tüketici fiyatları endeksi, 1469-1918',
+			container: 'Boğaziçi University (archived by the Internet Archive)',
+			detail: 'table 1.1, pp. 1–5; seven years from table 1.3',
+			url: 'https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf'
+		}
+	},
 	'pamuk-2000': {
 		id: 'pamuk-2000',
 		name: 'Pamuk, A Monetary History of the Ottoman Empire (2000): the akçe’s and the kuruş’s silver',

@@ -46,6 +46,7 @@ import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
 import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
+import { ISTANBUL_CITES } from './sources/pamuk-istanbul.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { PREMIUM_1994 } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
@@ -197,6 +198,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CC_CITES,
 		...RICE_CITES,
 		...FIFE_CITES,
+		...ISTANBUL_CITES,
 		...POLAND_FX_CITES,
 		...MIDCENTURY_FX_CITES,
 		{ label: 'YUM 1994, the black market’s premium', cite: PREMIUM_1994 },

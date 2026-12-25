@@ -125,6 +125,7 @@ import {
 } from './sources/mccusker-prices.js';
 import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
+import { ISTANBUL_JOIN, istanbulNote, istanbulPrices } from './sources/pamuk-istanbul.js';
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
@@ -273,6 +274,7 @@ const SHORT: Record<string, string> = {
 	'nbs-compendium': 'the China Compendium of Statistics',
 	'cheung-2008': 'Cheung',
 	'gibson-smout-fiars': 'Gibson and Smout',
+	'pamuk-istanbul': 'Pamuk',
 	'gi-irp': 'Gibraltar’s statistics office',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
@@ -1725,6 +1727,7 @@ const PLACE_OF: Record<
 		measure: 'basket'
 	}),
 	'hsus-2006': () => ({ place: 'the eastern Confederacy', kind: 'region', measure: 'basket' }),
+	'pamuk-istanbul': () => ({ place: 'Istanbul', kind: 'city', measure: 'basket' }),
 	'gibson-smout-fiars': () => ({
 		place: 'Fife',
 		kind: 'region',
@@ -2400,6 +2403,8 @@ async function main() {
 	const deflators = byArea(wbDeflator);
 	const bisC = byArea(bCpi);
 	const clioC = byArea(cInfl);
+	// Turkey's rates to 1801 give way to Pamuk's index, which they follow (R-041).
+	for (const y of [...clioC.get('TR')!.keys()]) if (y <= ISTANBUL_JOIN) clioC.get('TR')!.delete(y);
 	// Spain's rates to 1800 give way to New Castile's prices, whose table they follow from 1801 (R-152).
 	for (const y of [...clioC.get('ES')!.keys()]) if (y <= CASTILE_TO) clioC.get('ES')!.delete(y);
 	const castile = castilePrices(await vellonMaravedi());
@@ -3048,6 +3053,17 @@ async function main() {
 		}
 		cpiPoints.set('GB-SCT', scot);
 	}
+	// Istanbul's prices before Clio Infra's Turkey, for the akçe and the kuruş (R-041).
+	{
+		const tr = cpiPoints.get('TR')!;
+		for (const { year, value, filled } of istanbulPrices(tr.get(ISTANBUL_JOIN)!.value))
+			tr.set(year, {
+				value,
+				source: 'pamuk-istanbul',
+				tier: filled ? 'D' : 'C',
+				note: istanbulNote(filled)
+			});
+	}
 	// The Confederacy, 1861–1865: Lerner's index, an economy of its own (R-092).
 	cpiPoints.set(
 		'US-CSA',
@@ -3175,6 +3191,9 @@ async function main() {
 		const years = [...pts.keys()].sort((a, b) => a - b);
 		for (let i = 1; i < years.length; i++) {
 			const [a, b] = [years[i - 1]!, years[i]!];
+			// Not in Pamuk's index, one table on one base: Istanbul's prices did fall from 1528 to 1543.
+			if (pts.get(a)!.source === 'pamuk-istanbul' && pts.get(b)!.source === 'pamuk-istanbul')
+				continue;
 			if (b - a > 1 && pts.get(b)!.value / pts.get(a)!.value < 0.9 && !breaks.includes(b))
 				throw new Error(`CPI ${e}: ${a} → ${b} falls across a gap; add a CPI_BREAKS entry?`);
 		}

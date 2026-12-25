@@ -3730,6 +3730,58 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		]);
 	});
 
+	it('prices the akçe and the kuruş by Istanbul’s index, 1469–1800, after Pamuk (R-041)', () => {
+		const tr = history.cpi.TR!;
+		const at = (y: number) => tr.values[y - tr.start];
+		expect(tr.start).toBe(1469);
+		// Printed: 2.36 in 1585, 4.79 in 1600, 7.68 in 1687, 7.94 in 1700, 23.81 in 1799, 24.83 in 1801.
+		const akce = run(100, 'X-OTA', 1585, 'X-OTA', 1600, 'itc');
+		near(amount(akce), (100 * 4.79) / 2.36, 1e-4);
+		expect(akce).toMatchObject({ ok: true, tier: 'C' });
+		near(amount(run(100, 'X-OTA', 1600, 'X-OTA', 1687, 'itc')), (100 * 7.68) / 4.79, 1e-4);
+		near(at(1801)! / at(1799)!, 24.83 / 23.81, 1e-4);
+		// Across the join, in kuruş: 210.72 in 1900, by Clio Infra's rates within 0.5%.
+		near(
+			amount(run(100, 'X-OTK', 1700, 'X-OTK', 1840, 'itc')),
+			(100 * at(1840)!) / at(1700)!,
+			1e-6
+		);
+		near(at(1900)! / at(1700)!, 210.72 / 7.94, 5e-3);
+		// Table 1.3 alone has 1543; 1800 is filled between its neighbours; 1500 has no figure.
+		near(at(1543)! / at(1469)!, 1.5, 1e-4);
+		near(at(1800)! / at(1799)!, (24.83 / 23.81) ** 0.5, 1e-4);
+		expect(run(1, 'X-OTA', 1599, 'X-OTA', 1608, 'itc')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-OTA', 1500, 'X-OTA', 1600, 'itc').ok).toBe(false);
+		expect(history.places?.TR).toEqual([
+			{ from: 1469, to: 1474, place: 'Istanbul', kind: 'city', measure: 'basket' },
+			{ from: 1489, to: 1490, place: 'Istanbul', kind: 'city', measure: 'basket' },
+			{ from: 1527, to: 1528, place: 'Istanbul', kind: 'city', measure: 'basket' },
+			{ from: 1543, to: 1543, place: 'Istanbul', kind: 'city', measure: 'basket' },
+			{ from: 1555, to: 1800, place: 'Istanbul', kind: 'city', measure: 'basket' }
+		]);
+	});
+
+	it('keeps the akçe’s results by metal and through US prices as they were without prices (R-041)', () => {
+		// Every result by metal, and the reason there is none through US prices, from before R-041's prices.
+		const pinned: [number, number, 'B' | 'C'][] = [
+			[1450, 70.00563752, 'C'],
+			[1500, 48.21142806, 'C'],
+			[1600, 21.13376785, 'B'],
+			[1650, 20.47330338, 'B'],
+			[1687, 15.18984583, 'C']
+		];
+		for (const [year, dollars, tier] of pinned) {
+			const metal = run(100, 'X-OTA', year, 'USD', 2020, 'metal');
+			near(amount(metal), dollars, 1e-6);
+			expect(metal).toMatchObject({ ok: true, tier });
+			expect(run(100, 'X-OTA', year, 'USD', 2020, 'ref')).toMatchObject({
+				ok: false,
+				reason: 'no-history-rate'
+			});
+		}
+		near(amount(run(100, 'USD', 2020, 'X-OTA', 1600, 'metal')), 473.176391, 1e-6);
+	});
+
 	it('weighs the kuruş by its silver after Pamuk, and links it to the akçe for reading (R-041)', () => {
 		const grams = (year: number) => amount(run(1, 'X-OTK', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1700), 15.8, 1e-3);

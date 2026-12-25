@@ -3080,6 +3080,14 @@ notes), which need a decision on scope (spec §2).
   under Finance. Denzel (2010) is for checking only; its copyright page was not seen.
 - **Leads, not used yet:** Hamilton's nominal Spanish prices in the Allen–Unger file (CC0; R-152), and Venice's price indices for 1390–1790
   in Buscemi and Ridolfi 2026 (doi:10.1093/ereh/heag002, CC BY 4.0; the numbers are in a supplement that refuses scripts; R-153).
+
+## Istanbul's prices, 1469–1800 (2026-12-24, R-041)
+
+Pamuk's consumer price index for Istanbul (tables 1.1 and 1.3 on the author's university page, read from the Internet Archive's copies), in akçe
+throughout, at 120 to the kuruş. **No licence is stated; figures cited as facts.** It gives the akçe (`X-OTA`) prices for the first time and
+takes the kuruş back from 1778 to 1688. C where printed, D for gaps of up to four years, filled geometrically (derived). It joins Clio Infra's
+Turkey in 1801, which follows the same index: levels for 1801–1914 agree within 0.5% in the years compared. Data:
+`scripts/data/sources/pamuk-istanbul.ts`.
 - **Single years of the 1940s and 1950s (2026-12-24, R-011, R-014, `sources/midcentury-fx.ts`):**
   - **Taiwan.** Lin Zi-Xin (林子新), doctoral thesis, National Taiwan University, 2013, appendix table 5, pp. 250–258: monthly rates, read from
     the page images ([copy](investigations/R-011-doubtful-midcentury-rates/2026-12-24-taiwan-lin2013-monthly.csv)). The Bank of Taiwan's selling

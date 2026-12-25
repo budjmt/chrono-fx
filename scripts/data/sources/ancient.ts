@@ -2409,6 +2409,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1327,
 		validTo: 1687,
 		kind: 'national',
+		// Istanbul's prices from 1469 (R-041).
+		economy: 'TR',
 		metal: 'XAG',
 		wiki: 'Akçe'
 	},

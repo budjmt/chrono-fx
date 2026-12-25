@@ -917,6 +917,12 @@ export const CONTEXT: Record<
 		context:
 			'Chinese cash under the Ming: how many of the dynasty’s standard coins went to a tael of silver, from von Glahn’s table of the Veritable Records and other sources: 750 in 1480, 700 from 1506 to 1553 (550–600 in 1541), 800–900 in 1567, 500 in 1588 and 1598, 680 in 1608. Private and “old” coins passed at 1,400 or more. Years with one figure for standard coin only; between them and Peng’s points, interpolated.'
 	},
+	'pamuk-istanbul': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices in Istanbul for the akçe and the kuruş, 1469–1800: a yearly index from what pious foundations and their kitchens paid, in akçe, with 120 to the kuruş. Pamuk trusts its level over decades more than its changes from year to year. Gaps of up to four years are filled between their neighbours (D); 1475–1488, 1491–1526, 1529–1542 and 1544–1554 have no figure. From 1801 Clio Infra’s rates for Turkey, which follow the same index, carry it on. The tables state no licence.'
+	},
 	'pamuk-2000': {
 		group: 'fx',
 		tier: 'C',

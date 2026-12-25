@@ -79,7 +79,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | done       |             |                                              |
 | [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | done       | Claude Code |                                              |
 | [R-040](#r-040) | The pound Scots                                                                  | P2  | done       | Claude Code |                                              |
-| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
+| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | done       | Claude Code |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | done       | Claude Code |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | done       | Claude Code |                                              |
 | [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       | Claude Code |                                              |
@@ -2492,6 +2492,22 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   - The kuruş, 1690–1843: Pamuk's silver at each date, B, filling 1690–1793 and Clio's gaps.
   - Found: 120 akçe of 1687 held 27.6 g of silver, the kuruş of 1690 15.6 g. The link stays for reading only.
   - **Still open:** Istanbul prices (Pamuk 2000 gives them only as graphs, A-1 and A-3).
+
+**Istanbul's prices added 2026-12-24 by Claude Code** (commit `R-041: …`). Pamuk's tables state no licence, so this commit was held
+for the user to decide on; the figures are cited as facts.
+
+- **Source:** Pamuk's index of what Istanbul's pious foundations and their kitchens paid, 1469 = 1, in akçe, from an archived copy of
+  his university page: [table 1.1](https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf),
+  and table 1.3 for seven years (1543, 1558, 1563, 1565, 1579, 1581, 1607) that 1.1 leaves out. That they are the tables of his
+  book of 2000 for the State Institute of Statistics is an inference.
+- **In the app:** Turkey's prices for 1469–1800, joined to Clio Infra's in 1801, whose values stay. 224 years are printed (C; Pamuk
+  2004, p. 454, trusts the long run more than single years) and 33 filled between neighbours (D, **derived**). 1475–88, 1491–1526,
+  1529–42 and 1544–54 have none. Clio's 1778–1800, which follow the same index with blanks taken as 0%, are replaced: 1778–93
+  rise by 0.9% and 1795–99 fall by 4.1%.
+- **Checks:** the pages for 1469–1801 were read as images. The index times the akçe's silver agrees with the printed index in silver
+  within 5% in all 323 rows that have both.
+- **The akçe (`X-OTA`) now has prices:** 100 akçe of 1585 are 203 of 1600. Its results by metal, and through US prices, are
+  unchanged (golden test). The link to the kuruş stays for reading only.
 
 <a id="r-042"></a>
 
