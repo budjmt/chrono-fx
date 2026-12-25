@@ -70,7 +70,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
-| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Claude Code |                                              |
+| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | done       | Claude Code |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | done       | Claude Code |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | done       | Claude Code |                                              |
@@ -2180,6 +2180,9 @@ Codex verified the [Deep Research report](investigations/R-032-medieval-gold-sil
   the full coin "nuqra, pure silver" (p. 360) without an assay. MMIE's 10.5–13.0 holds 1005–1035 (11.8) but not 1040–1070
   (8.0). For the user: whether 1040–1070 should take sec. 89's Fustat account of about 1053 ("Nuqra 1:17-17½", p. 387; 12.1,
   derived) in place of sec. 30's 8.0, perhaps Byzantine coin. No Byzantine market ratio was found. See m0-data-sources.
+
+**Done 2026-12-24 by Claude Code** (commit `R-032: …`), the user's decision: 1040–1070 takes sec. 89's Fustat account (12.1, E,
+low end 8.0) in place of sec. 30's 8.0.
 
 <a id="r-033"></a>
 

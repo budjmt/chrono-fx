@@ -1539,14 +1539,14 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   984–1146. Not used: sec. 24 (Qayrawan 1045–1057, about 17, a damaged reading), sec. 4 (Tunisia 1029, "1:12?"). **Correction
   (2026-12-24):** the appendix prices nuqra in more places than these four: sec. 28 (al-Mahdiyya, 22 dirhams a dinar,
   p. 377), sec. 85 (Fustat about 1034, 25, p. 387) and sec. 89 (Fustat about 1053, "Nuqra 1:17-17½", sold slightly
-  under 17, p. 387), or 15.4, 17.5 and 11.9–12.2 (derived). Whether sec. 89 should replace the 8.0 of 1040–1070 is
-  the user's to decide (R-032). Goitein calls the full coin "nuqra, pure silver" (p. 360) and gives no assay.
+  under 17, p. 387), or 15.4, 17.5 and 11.9–12.2 (derived). Sec. 89 replaced sec. 30 for 1040–1070 (the user's
+  choice, R-032): 12.1, E, with 8.0 as the low end, since sec. 30's silver may be Byzantine coin. Goitein calls the full coin "nuqra, pure silver" (p. 360) and gives no assay.
 - **Gold against silver, 1130: a western check (2026-12-24, R-032).** The Exchequer took £6 for a mark of gold in the Pipe
   Roll of 31 Henry I: "In thauro .vj. li. p .j. m. auri", for the weavers of Lincoln (ed. Hunter 1833, p. 109, public
   domain, read from the page image). That is 1,440 pence to 160 pennyweights, 9 to 1 by tale; at the app's penny of 1.279 g
   and a mark of 233.3 g (assumed), about 7.9 to 1 in fine silver (derived). The app has 8.8 for 1125–1145 (E). A check,
   not a point: an Exchequer reckoning, not a market price. No Byzantine market ratio was found. Against MMIE's 10.5–13.0
-  for 698–1065 (check only), 1005–1035 (11.8) is inside and 1040–1070 (8.0) is below.
+  for 698–1065 (check only), 1005–1035 (11.8) and 1040–1070 (12.1) are inside.
 - **Gold against silver 1291–1323, from the florin in good silver coin (2026-12-17, R-077; the user's choice):** C and
   D, joined years E. Cipolla's ratio for Florence, 10.0 (1296–1301) and 10.8 (1302–1323) held flat, put the florin at
   28 pence where English records have 37½, and at 18 Venetian grossi where the papal accounts have 24. Replaced by the

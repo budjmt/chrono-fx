@@ -12991,7 +12991,7 @@ const ASHTOR_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
  * assumed, the markets are Qayrawan and Alexandria, and the Alexandrian prices are of scarce silver.
  * Goitein describes the full coin as "nuqra, pure silver" (p. 360) but gives no assay. Checks: the
  * Pipe Roll of 1130 took £6 for a mark of gold (see m0-data-sources, "Gold against silver, 1130"),
- * 9 to 1 by tale; MMIE's 10.5–13.0 holds the 11.8 of 1005–1035 but not the 8.0 of 1040–1070 (R-032).
+ * 9 to 1 by tale; MMIE's 10.5–13.0 holds the 11.8 of 1005–1035 and the 12.1 of 1040–1070 (R-032).
  */
 const GOITEIN = (page: number, quote: string) => book('goitein-1967', page, quote);
 const FATIMID_DINAR_G = 4.25;
@@ -13020,12 +13020,16 @@ const GOITEIN_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		'Qayrawan, about 1005–1035: “the price of silver … namely the coined one, is 17 less one daniq” a dinar (Goitein, App. D sec. 5), Spanish dirhams being plentiful',
 		GOITEIN(370, 'namely the coined one, is 17 less one daniq')
 	),
-	goitein(
-		[1040, 1070],
-		[11.5 - 1 / 24, 11.5 - 1 / 24],
-		'Tunisia, about 1040–1070: silver sold by weight “at the price of 11-½ less one kharruba per dinar” (sec. 30; perhaps Byzantine coin, as Grierson suggests)',
-		GOITEIN(377, 'I sold the silver at the price of 11-½ less one kharruba per dinar')
-	),
+	{
+		// Sec. 89 in place of sec. 30 (R-032). The low end is sec. 30's price: 11½ less a kharruba, 8.0.
+		...goitein(
+			[1040, 1070],
+			[17, 17.5],
+			'Fustat, about 1053: nuqra, full silver, at 17 to 17½ a dinar in one merchant’s accounts, its sales slightly below 17 (sec. 89). Silver sold by weight in Tunisia, about 1040–1070, at 11½ less a kharruba (sec. 30; perhaps Byzantine coin, as Grierson suggests) gives 8.0, the low end',
+			GOITEIN(387, 'Nuqra 1:17-17½')
+		),
+		low: 8
+	},
 	goitein(
 		[1120, 1120],
 		[100 / 8.5, 100 / 8.5],

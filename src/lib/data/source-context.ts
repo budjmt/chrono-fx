@@ -776,7 +776,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Gold’s worth in silver, 1005–1145, from four letters of the Cairo Geniza that price full silver in gold dinars (Qayrawan, Tunisia, Alexandria). Most of Goitein’s exchange rates are for low-value dirhams of unknown silver and are not used. Rated E: the silver is taken as pure dirhams of 2.97 g, the markets are local, and two prices are of silver when it was scarce.'
+			'Gold’s worth in silver, 1005–1145, from four documents of the Cairo Geniza that price full silver in gold dinars (Qayrawan, Fustat, Alexandria). Most of Goitein’s exchange rates are for low-value dirhams of unknown silver and are not used. Rated E: the silver is taken as pure dirhams of 2.97 g, the markets are local, and two prices are of silver when it was scarce.'
 	},
 	'babylon-prices': {
 		group: 'fx',

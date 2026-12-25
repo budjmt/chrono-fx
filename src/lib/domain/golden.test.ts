@@ -7075,6 +7075,7 @@ describe('golden: gold in silver in the caliphate, from Ashtor (R-032)', () => {
 	});
 	it('takes 1005–1145 from the Geniza’s prices of full silver (Goitein), E', () => {
 		near(ratio(1020), ((17 - 1 / 6) * 2.97) / 4.25, 5e-3); // Qayrawan
+		near(ratio(1053), (17.25 * 2.97) / 4.25, 5e-3); // Fustat (sec. 89), in place of Tunisia's 8.0
 		near(ratio(1120), (100 / 8.5) * (2.97 / 4.25), 5e-3); // Alexandria
 		expect(run(1, 'XAG', 1020, 'XAU', 1020, 'cti')).toMatchObject({ tier: 'E' });
 		// 984–1004 joined between Ashtor's 983 and Qayrawan, E.
