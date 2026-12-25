@@ -5634,10 +5634,10 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   the National Bank of Belgium's notice, though the Banque d'Émission du Rwanda et du Burundi issued it. Flickr, Openverse, Europeana, the British Museum and the
   Smithsonian have no photograph of its notes or 1 franc coin. The collector's terms refuse any use of scans donated to him, as this one is, so it is not used.
 - **No coin exists:** the duchy of Modena struck no lira (`X-ITC`; Crespellani 1884, pp. 175–177), so its picture is of the Kingdom of Italy's, whose system it kept.
-- **No picture at all:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
+- **A freer picture wanted:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
   [£1 of 1866](https://www.britishmuseum.org/collection/object/C_CIB-17435) (CIB.17435, assets 778095001 and 959598001), but both images are "not
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked. A collector's
-  photograph of the [£1 of 1872](http://www.tokencoins.com/zar01.htm) is free for "non-profit purposes", but his terms ask for a letter before use in a reference book or article: the user is to decide.
+  photograph of the [£1 of 1872](http://www.tokencoins.com/zar01.htm) is shown under his terms, for "non-profit purposes", as the user decided on 2026-12-25.
 - **A better picture wanted:** a larger Solomon Islands note (`X-SBP`) and a free photograph to replace the gourde of 1870–72's
   book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
   (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).

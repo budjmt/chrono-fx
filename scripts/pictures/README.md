@@ -731,15 +731,16 @@ On 2026-12-25 the circulating currencies that still had no picture were searched
 - **Modenese lira, stand-in:** a 1 lira of the Napoleonic Kingdom of Italy, 1812 (CNG, CC BY-SA 2.5). The duchy struck none: Crespellani
   ([_La zecca di Modena_](https://archive.org/details/lazeccadimodena0cres), 1884, p. 175) says that Francesco IV did not open the mint but left in force "il sistema monetario introdotto
   nel regno italico", and prints (pp. 176–177) Francesco V's decree of 19 February 1859 for a _lira estense_, which the war stopped before any was struck. It replaced a French 5 francs of 1826 the same day.
+- **Transvaal pound:** the front of a £1 of 1872, a collector's photograph of his own note ([tokencoins.com](http://www.tokencoins.com/zar01.htm)). His
+  [terms](http://www.tokencoins.com/) allow "non-profit purposes", but ask to be written to before use in "a numismatic reference book or article". The user decided the same day
+  to use it, the app being non-profit and neither of those. "Copyright: Scott Balson" across the top stays, with no crop and no overprint. The back is blank and is not shown.
 
 Not used: for Ruanda-Urundi, Commons's 100 francs of 1960, copied from Ron Wise's site (a collector's) and marked "Belgian franc banknote", a notice of
 the National Bank of Belgium, which did not issue it. Wise's [own terms](https://web.archive.org/web/20110121221029/http://aes.iupui.edu/rwise/) (copy of 2011) free his
 scans but say "I do not give permission for any donated images to be used", and the file's name marks it as donated. His pages for Rwanda and Burundi are not archived where his index links them; for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
 but credits to coinindia.com; for Katanga, English Wikipedia's 50 francs, from a dealer's site, and Flickr's cufflinks and replica notes; for the Yugolira, Flickr's
 photograph of notes in Ljubljana, which are dinars; for the Transvaal, Auckland Museum's notes, which are of 1901, and _Historia_'s two articles by
-A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures, and, waiting for the user's decision, the £1 of 1872 at
-[tokencoins.com](http://www.tokencoins.com/zar01.htm), a collector's photograph of his own note, with "Copyright: Scott Balson" across it. His
-[terms](http://www.tokencoins.com/) allow "non-profit purposes" but ask to be written to before use in "a numismatic reference book or article"; for Kashmir, the British Museum's
+A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures; for Kashmir, the British Museum's
 rupees of 1846 and 1849, earlier than the chilki, its coins of Ranbir Singh, which have no photographs, and Herrli's _The Coins of the Sikhs_, in copyright.
 
 Searched: Commons by category and article (its search was too busy), Openverse, Flickr (Kashmir and Burundi, among one dealer's photographs; Rwanda-Burundi, all), the Smithsonian (records without
@@ -827,6 +828,7 @@ was read, since a collection's own site may refuse automated requests.
 | Afghan rupee | 1 paisa, 1913–14 (British Museum 2005,1111.349) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 435481001), read through a browser. |
 | Babylonian shekel | Silver ring used as currency, 2250 BCE (British Museum 141616) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1183219001), read through a browser. |
 | Baroda rupee | 1 rupee, 1892, both sides (Museums Victoria 73547) | CC BY 4.0 | The images' records in the museum's API: "Copyright Museums Victoria / CC BY". |
+| Transvaal pound | £1, 1872 (Scott Balson, tokencoins.com) | Scott Balson's terms (D15): non-profit use (**NC**) | The home page: "Images and text may be used freely in school projects, for display or presentation at numismatic meetings and for other non-profit purposes." |
 | Kashmir chilki rupee | Rupee, Srinagar, VS 1919 (1862), both sides (ANS 1980.99.103) | CC BY-NC 4.0 (**NC**) | The object's page: "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (images)". |
 | Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
 | North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |

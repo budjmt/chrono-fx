@@ -2186,6 +2186,21 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Justine Philip, Museums Victoria',
 		via: 'Museums Victoria'
 	},
+	// A collector's photograph of his own note, used under his site's terms (D15), as the user decided 2026-12-25.
+	// "Copyright: Scott Balson" is part of the picture: it is not to be cropped or painted out.
+	'South African Republic £1, 1872 (Scott Balson, tokencoins.com)': {
+		image: 'http://www.tokencoins.com/zar1/1872zarnote.jpg',
+		page: 'http://www.tokencoins.com/zar01.htm',
+		license: "Scott Balson's terms: non-profit use",
+		licenseUrl: 'http://www.tokencoins.com/',
+		author: 'Scott Balson',
+		via: 'tokencoins.com',
+		use: {
+			basis: 'terms',
+			rationale:
+				'Shows a note of this currency; no freely licensed picture of one was found, and the British Museum’s is not for download.'
+		}
+	},
 	'Kashmir chilki rupee, 1862, front (ANS 1980.99.103)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1980/1980.99.103.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1980.99.103',
@@ -5029,6 +5044,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Baroda 1 rupee, 1892, bust side (Museums Victoria 73547)',
 		shape: 'coin',
 		alt: 'Silver rupee of Sayajirao III of Baroda, 1892 (Museums Victoria)'
+	},
+	'X-ZAT': {
+		file: 'South African Republic £1, 1872 (Scott Balson, tokencoins.com)',
+		shape: 'note',
+		alt: 'One pound note of the South African Republic (the Transvaal), Pretoria, 1872, with the photograph’s owner’s name printed across it'
 	},
 	'X-INJ': {
 		file: 'Kashmir chilki rupee, 1862, front (ANS 1980.99.103)',
