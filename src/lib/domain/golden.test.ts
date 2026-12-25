@@ -2874,7 +2874,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
-			['BG', 1887, 1947, 1953],
+			['BG', 1887, 1947, 1952],
 			['RO', 1921, 1947, 1961],
 			['RU', 1853, 1923, 1953],
 			['CU', 1904, 1934, 1937]
@@ -6432,6 +6432,9 @@ describe('golden: Taiwan’s official consumer prices (R-023, 2026-12-10)', () =
 });
 
 describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)', () => {
+	const tierAt = (s: { segments: [number, number, number, string, ...unknown[]][] }, y: number) =>
+		s.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
+
 	it('bridges Clio Infra’s gap with Istat’s index, keeping the ratios either side', () => {
 		const l = (a: number, b: number) => run(100, 'ITL', a, 'ITL', b);
 		near(amount(l(1893, 1895)), 98.8885, 1e-5);
@@ -6442,11 +6445,38 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		expect(l(1890, 1910)).toMatchObject({ ok: true, tier: 'C' });
 	});
 
+	it('settles the falls a second series confirms, and starts Bulgaria’s state prices in 1952 (R-007, R-020)', () => {
+		const at = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return { value: c.values[y - c.start], tier: tierAt(c, y) };
+		};
+		const ratio = (e: string, a: number, b: number) => at(e, b).value! / at(e, a).value!;
+		// Siam's yearbooks: export rice down 21% in 1913; Bangkok's food at 235 in 1919 and 128 in 1920.
+		near(ratio('TH', 1912, 1913), 0.758, 0.005);
+		expect(at('TH', 1913).tier).toBe('C');
+		near(ratio('TH', 1915, 1920), 1.28, 0.05);
+		expect(at('TH', 1919).tier).toBe('D');
+		expect(at('TH', 1920).tier).toBe('C');
+		expect(at('TH', 1931).tier).toBe('D');
+		// The Banco de la República's paper: down 19% and 26% in 1921, and 21.7% in 1930.
+		expect(at('CO', 1921).tier).toBe('C');
+		expect(at('CO', 1930).tier).toBe('B');
+		expect(at('CO', 1902).tier).toBe('D');
+		// Bulgaria's yearbook for 1956, p. 77: 93.2 in 1953, 1952 = 100.
+		near(ratio('BG', 1952, 1953), 0.932, 1e-6);
+		expect(at('BG', 1952).tier).toBe('C');
+		expect(at('BG', 1951).value ?? null).toBeNull();
+		expect(history.cpi.BG!.breaks).toEqual([1952]);
+	});
+
 	it('gives the koruna its official 50 to the dollar in 1946, at C', () => {
 		const r = run(1000, 'X-CSR', 1946, 'USD', 1946, 'cti');
 		near(amount(r), 20, 1e-9);
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1000, 'X-CSR', 1945, 'USD', 1945, 'cti').ok).toBe(false);
+		// Restored on 1 November 1945, at the rate fixed on 21 October (BIS, 16th report, p. 38).
+		const first = run(1000, 'X-CSR', 1945, 'USD', 1945, 'cti');
+		near(amount(first), 20, 1e-9);
+		expect(first).toMatchObject({ ok: true, tier: 'C' });
 		near(amount(run(1000, 'X-CSR', 1947, 'USD', 1947, 'cti')), 20, 1e-9);
 	});
 });

@@ -62,7 +62,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-021](#r-021) | Economies with no price index                                                    | P3  | open       | Claude Code |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | done       | Claude Code |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
-| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
+| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       | Claude Code |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | done       | Claude Code |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | blocked    | Claude Code |                                              |
@@ -463,6 +463,15 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   move, is D. Before 1837 the move is inferred.
 - **Still open:** a second series for Thailand 1913, 1920 and 1931, Cuba 1932, Venezuela 1921, Colombia 1902, 1921 and 1930, and Greece 1902. They stay at D.
 
+**Second search, 2026-12-24, Claude Code** (commit `R-007, R-020: a second series …`):
+
+- **Thailand 1913: real.** Siam's yearbook has export rice down 21% (8.21 to 6.50 ticals a picul, 1912–13 to 1913–14). C again.
+- **Thailand 1920: real, but 1919's level looks too high.** The official index of foods bought in Bangkok goes 235 to 128 (1915–16 = 100). Clio Infra has 355 to 133. 1920 is C again, and 1919 is D.
+- **Colombia 1921 and 1930: real.** Food fell 19% in Bogotá and 26% in Medellín in 1921. Building materials fell 21.7% in 1930 (_Borradores de Economía_ 121, pp. 60 and 48).
+- **Colombia 1902:** stays at D. No series in coin was found to replace it. The same paper's city series start in 1902 or are in paper pesos.
+- **Greece 1902:** a separate commit proposes another index for 1833–1913 (Mitrofanis, in Dertilis's _History of the Greek State_). The fall comes from a spike in 1901 in Clio Infra, whose figures are a GDP deflator; the other index has neither.
+- **Still open, at D:** Thailand 1931 (Siam's yearbooks after 1922–23 have no download link on the site that has the earlier ones), Cuba 1932 and Venezuela 1921 (no second series found, in Spanish or in the League's yearbooks; De Corso's 2013 article on Venezuela is said to have one, but no copy could be opened).
+
 <a id="r-008"></a>
 
 ### R-008 · Market rates for currencies quoted only officially today
@@ -725,6 +734,9 @@ schedules.
 - **Remains:** the gaps marked open in [the list for 1945–49](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1945-49.csv), each with its best source. Chile, Croatia,
   Madagascar and occupied Burma in 1945 had one search each on 2026-12-24, without a year's rate. The 1948 footnote on Bulgaria's clearing rates (West German yearbook 1955, p. 369, note 9) isn't in a note.
 
+**Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
+the calculation of troops' pay" and says "no real rate of exchange yet exists" (16th report, printed p. 36). The other open rows of the list weren't searched again; most have only one day's or a nominal rate.
+
 <a id="r-015"></a>
 
 ### R-015 · Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000
@@ -899,6 +911,13 @@ British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to
 
 **Download (manual step):** <https://treaties.fcdo.gov.uk/data/Library2/pdf/1945-TS0008.pdf> (Treaty Series no. 8 of 1945).
 
+**Second search, 2026-12-24, Claude Code** (commit `R-007, R-020: a second series …`):
+
+- **Bulgaria 1952:** the statistical yearbook of 1956, table 15, p. 77, has state retail prices on 1952 = 100 (1953: 93.2), the index the UN prints from 1953. Added at C; the break moves from 1953 to 1952.
+  A separate commit proposes a join from 1939 to 1952, at D, from the prices of 80 goods in the same yearbook (pp. 78–79).
+- **Czechoslovakia 1945:** 50 to the dollar at C, for November and December, from the BIS's 16th report (printed p. 38). The British treaty's file still gives HTTP 504, and is no longer needed.
+- **Still open:** Bulgaria 1948–51 (a chart only; [OUTREACH](OUTREACH.md) 14) and Romania 1948–60 (no index found; Romania's yearbooks of the 1960s are in library catalogues, but no copy to download turned up).
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index
@@ -959,6 +978,10 @@ as the UN yearbook does, and print 2004–06 as not available. **Still open for 
 
 **Still open:** North Korea (no source found); East Germany 1981–84 on the household index, and January to April 1990; and the Falklands from 2004 and Saint Helena from
 2012, which wait for the governments' permission ([OUTREACH](OUTREACH.md) 1 and 2, drafted; the user sends them).
+
+**Second search, 2026-12-24, Claude Code:** nothing to add. North Korea's own _Statistical Returns_ for 1946–60 are said to print a retail price index, but no copy was found; the CIA's studies, South Korea's
+statistics office and the West German country report of 1982 have none (the last has single prices for 1965 and 1971). No source has East Germany's household index for 1981–84 or its months from January to April 1990.
+The Falklands and Saint Helena wait for the letters.
 
 <a id="r-022"></a>
 
@@ -1136,6 +1159,9 @@ rate statistics_, 2025, each country's "Currency history"):
 royal kip has 1958 (45.2, by days), 1972 (505.3, by days), 1973–74 (605) and 1976 (1,200, first half only), from the US Treasury's reporting
 rates. All C. North Vietnam's two đồng are added, `X-VNO` (1951–59) and `X-VNH` (1959–78), at 1,000 to one in 1959 and par into `VNN` in 1978,
 apart from the South's money and prices. **Still open:** the won before 1958 and the kip of 1975.
+
+**Second search, 2026-12-24, Claude Code:** nothing to add. The US Treasury's 1975 volume didn't turn up among its reports on govinfo.gov, and for 1975 only second-hand kip rates
+were found, which disagree (725 and 452.5). No rate was found for the won before 1958, in Korean or English.
 
 <a id="r-025"></a>
 

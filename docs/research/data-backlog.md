@@ -60,7 +60,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   tenth pass"). **Unexplained, so rated D:** CPI China 1912, Thailand 1913 and 1920, Colombia 1902 (each
   looks like an error in Clio Infra); Cuba 1932, Thailand 1931, Colombia 1921 and 1930 (see §2),
   Venezuela 1921, the Philippines 1946–47, Greece and South Africa 1902 (each plausibly real). A second
-  price series, or a quote stating the fall, settles each one.
+  price series, or a quote stating the fall, settles each one. **2026-12-24 (R-007):** the Philippines
+  1946–47, Thailand 1913 and 1920, and Colombia 1921 and 1930 are confirmed; China 1912 is replaced. For the rest see R-007.
 - **Pre-decimal money.** Shillings are read and shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
   12 pence". The South African, Jamaican and Saint Helena pounds followed on 2026-12-10 (R-071, R-058), and
@@ -273,7 +274,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        (_International Labour Review_, 1945). **No longer needed (2026-12-24, R-029):** the Bank of Greece's index joins them.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
-       **No file found:** Romania 1948–60, and Bulgaria 1948–52 (a chart only; left blank by the user's decision, 2026-12-19, until its
+       **No file found:** Romania 1948–60, and Bulgaria 1948–51 (a chart only; 1952 was found on 2026-12-24; left blank by the user's decision, 2026-12-19, until its
        authors give the numbers, [OUTREACH](OUTREACH.md) 14). Romania 1941–47, Bulgaria 1942–47 and Poland 1939 were filled 2026-12-17 and Hungary 1914–24
        on 2026-12-19, when Poland's prices were also joined across the war (R-020). Poland 1940–44 followed on 2026-12-24, as rough multiples (E).
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:

@@ -63,6 +63,12 @@ import {
 	yearlyPremiums
 } from './island-premiums.js';
 import { MANILA_1954 } from './sources/city-prices.js';
+import {
+	COLOMBIA_1921,
+	COLOMBIA_1930,
+	SIAM_FOOD,
+	SIAM_RICE_EXPORTS
+} from './sources/second-pass-prices.js';
 import { DENIZET_1861 } from './sources/guadeloupe-carried.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
@@ -7133,6 +7139,20 @@ export const FX_PEGS: Peg[] = [
 	},
 
 	{
+		// R-020: the last two months of the year. The rate is the one of 1946, below.
+		id: 'X-CSR',
+		to: 'USD',
+		ratio: 50,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'For November and December only: the currency was restored on 1 November 1945, at the official rate fixed on 21 October, 50 korunas to the dollar. It couldn’t be freely exchanged, so the rate says little about what money was worth.',
+		cite: read(
+			'Bank for International Settlements, 16th Annual Report, 1946, p. 38 (official rates for the US dollar)',
+			'https://www.bis.org/publications/annual-report-1946.pdf#page=36',
+			['Czechoslovakia', 'Rate fixed on 21st October 1945.']
+		)
+	},
+	{
 		// R-020: the parity of November 1945 (Federal Reserve, Review of Foreign Developments 37, June
 		// 1946, p. 6, which also has 125 on the black market in April 1946); from 1947 the yearbooks'.
 		id: 'X-CSR',
@@ -8936,6 +8956,15 @@ export const CPI_DOUBTS: {
 			'el año en que los precios subieron más fue 1902, cuando se elevaron en 318%'
 		)
 	},
+	// R-007: ours, from rice and cloth, is 3.55 times 1915 in 1919 and 1.33 times in 1920; the yearbook's
+	// foods, weighted, are 2.35 and 1.28 times. So 1919's level is in doubt, and 1920's agrees.
+	{
+		economy: 'TH',
+		years: [1919, 1919],
+		tier: 'D',
+		why: 'The level for 1919 is probably too high. Here prices are 3.6 times those of 1915; an official index of foods bought in Bangkok has 2.4 times, for April 1919 to March 1920. The two agree again in 1920.',
+		cite: SIAM_FOOD
+	},
 	// R-115, the user's decision of 2026-12-18.
 	{
 		economy: 'HT',
@@ -9164,6 +9193,11 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	// Manila's official index: 691.5, 521.7 and 387.2 in 1945–47 (1941 = 100).
 	'cpi.PH:1946': MANILA_1954,
 	'cpi.PH:1947': MANILA_1954,
+	// R-007, second pass. Ours fall 24%, 62%, 30% and 22%.
+	'cpi.TH:1913': SIAM_RICE_EXPORTS,
+	'cpi.TH:1920': SIAM_FOOD,
+	'cpi.CO:1921': COLOMBIA_1921,
+	'cpi.CO:1930': COLOMBIA_1930,
 	'fx.VNN:1985': wiki(
 		'Vietnamese đồng',
 		'On 14 September 1985, the dong was revalued again, with one new dong worth 10 old dong.'

@@ -3405,6 +3405,14 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   the US dollar in 1968–70. The West Indian dollar starts on 1 August 1951 (the currency board's report). The sources are official texts and central banks'
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
+- **A second search for prices (2026-12-24, R-007, R-020):** `sources/second-pass-prices.ts`.
+  Siam's yearbooks (seadelt.net, page images; no licence stated) have export rice at 8.21 ticals a picul in 1912–13 and 6.50 in 1913–14 (B.E. 2465, p. 166), and
+  an index of foods bought in Bangkok at 100, 186, 235 and 128 in 1915–16 and 1918–19 to 1920–21 (B.E. 2464, p. 294). So the falls of 1913 and 1920 are real, and
+  Clio Infra's level for 1919 is too high (now D). In the copy of B.E. 2465, someone wrote other totals over that index by hand; the clean copy a year earlier is used.
+  Banco de la República, _Borradores de Economía_ 121, confirms Colombia's falls: food down 19% in Bogotá and 26% in Medellín in 1921 (p. 60), building materials down 21.7%
+  in 1930 (p. 48). Bulgaria's yearbook for 1956 (`nsi-bg-1956`, p. 77) has state retail prices for 1952, C: 1953 is 93.2 of it. The UN's series is the same index.
+  The koruna's 50 to the dollar covers November and December 1945 (BIS, 16th report, p. 38).
+  No second series was found for Thailand 1931, Cuba 1932 or Venezuela 1921, nor for Romania 1948–60, North Korea's prices, its won before 1958 or the Lao kip of 1975.
 
 ## Licences of the documents cited (2026-12-24, M4)
 

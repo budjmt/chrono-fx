@@ -3,8 +3,9 @@ ALK,1946,decided,Bank of Albania,user chose a 1947 start
 DDM,1948-1949,open,East German yearbook 1957 p. 532,1 US$ = 3.33 DM from 25 March 1949 to 29 October 1953; nothing for 1948
 JPY,1945,open,BIS 20th report p. 154 note 17,military rate 15 yen from August 1945
 NOK,1945,open,BIS 20th report p. 154,4.965 at 31 December 1945 (one day)
-ATS,1945,open,BIS 20th report p. 154,10.00 at 31 December 1945 (nominal)
-X-CSR/X-CZB/X-SKS,1945,open,BIS 16th report printed p. 38,50 fixed 21 October 1945; belongs to the reformed koruna only
+ATS,1945,recommend empty,BIS 16th report printed p. 36,"10 is the Allies' military rate: ""an arithmetical basis for the calculation of troops' pay"", and ""no real rate of exchange yet exists"""
+X-CSR,1945,filled 2026-12-24,BIS 16th report printed p. 38,50 fixed 21 October 1945; covers November and December
+X-CZB/X-SKS,1945,open,not found,the 50 belongs to the reformed koruna only
 X-PLG/X-PLB,1945,open,Federal Reserve foreign exchange rates release 3 June 1946 p. 6,100 official in December 1945 against 430 on the black market
 X-GRC,1944-1945,open,LoN Money and Banking 1942/44 p. 75 and BIS 20th report p. 154,0.67 cents (600 to the pound) November 1944; 500 at 31 December 1945; no average
 X-ROE,1942-1944,open,National Bank of Romania in the SEEMHN volume,not printed there

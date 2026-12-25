@@ -374,6 +374,7 @@ const SHORT: Record<string, string> = {
 	'un-syb-1948': 'the UN Statistical Yearbook 1948',
 	'un-city-prices': 'the UN Statistical Yearbook',
 	'statbel-1980': 'Belgium’s statistics office',
+	'nsi-bg-1956': 'Bulgaria’s statistical yearbook for 1956',
 	'ires-leuven-1952': 'the Leuven Institute for Economic Research',
 	'bcs-manila-1954': 'the Philippine Bureau of the Census and Statistics',
 	'destatis-ydr-1970': 'the Federal Statistical Office’s report on Southern Yemen (1970)',

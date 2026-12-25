@@ -2983,6 +2983,12 @@ export const CONTEXT: Record<
 		context:
 			'Warsaw’s cost of living under the occupation, 1940–44: round multiples of 1939, each for one spring.'
 	},
+	'nsi-bg-1956': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Bulgaria’s official retail prices for 1952, the year its currency was reformed. The state set them, so they leave out shortages and private markets.'
+	},
 	'allen-china-2011': {
 		group: 'prices',
 		tier: 'D',

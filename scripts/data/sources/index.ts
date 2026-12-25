@@ -5337,6 +5337,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf'
 		}
 	},
+	'nsi-bg-1956': {
+		id: 'nsi-bg-1956',
+		name: 'Bulgaria, Statistical Yearbook 1956: index of state retail prices',
+		url: 'https://www.nsi.bg/file/17457/God1956.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Централно статистическо управление',
+			title: 'Статистически годишник на Народна република България 1956',
+			detail: 'Table 15, p. 77, state retail prices, 1952 = 100',
+			publisher: 'Централно статистическо управление, Sofia',
+			url: 'https://www.nsi.bg/file/17457/God1956.pdf'
+		}
+	},
 	'allen-china-2011': {
 		id: 'allen-china-2011',
 		name: 'Allen et al., Beijing cost of a subsistence basket, 1738–1923 (GPIH file)',

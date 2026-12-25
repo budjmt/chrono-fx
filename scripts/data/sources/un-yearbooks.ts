@@ -9,6 +9,7 @@
 import { DANZIG_CPI, PL_DZ } from './danzig.js';
 import { CZECH_CPI } from './czech-prices.js';
 import { CITY_CPI } from './city-prices.js';
+import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
@@ -52,6 +53,7 @@ export interface YearbookCpi {
 		| 'escwa-sa-1987'
 		| 'wb-yemen-1992'
 		| 'botos-2015'
+		| 'nsi-bg-1956'
 		| 'un-state-prices'
 		| 'destatis-ddr'
 		| 'un-syb-1961'
@@ -364,6 +366,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'C',
 		scope: () => STATE_PRICES_NOTE
 	},
+	BULGARIA_1952,
 	{
 		area: 'RO',
 		source: 'un-state-prices',
@@ -1565,7 +1568,7 @@ export const EXPAT =
  *     joined below (CPI_JOINS).
  *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars, and from 2009 in US dollars. The two are
  *     joined below (CPI_JOINS).
- *   - Bulgaria: nothing printed covers 1948–52, only a chart (R-020); the user chose to leave them blank.
+ *   - Bulgaria: nothing printed covers 1948–51, only a chart (R-020); the user chose to leave them blank.
  */
 export const CPI_BREAKS: Record<string, number[]> = {
 	AL: [1989],
@@ -1576,7 +1579,7 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	ST: [1986],
 	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.
 	FK: [1990],
-	BG: [1953],
+	BG: [1952],
 	IQ: [1990],
 	MO: [1988],
 	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
