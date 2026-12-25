@@ -920,7 +920,15 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   No description found: X-TNR 50 rials 1847, X-DZR 20 francs 1884 (KENOM did not answer), X-DOR 1 peso 1849, X-DOT
   2 pesos 1867, X-LRL 2 dollars 1880, X-MUD 50 dollars 1840, X-PEP 100 pesos 1867, X-STR 5,000 réis 1868, X-UZV 500
   tenga 1918, the Belfast £2 of 1866 and the X-LBN labour note.
-- Most notes after 1900 were taken to be printed on both sides and not looked up.
+- A third pass looked up the likelier of the notes not checked before, on Numista. Two more are blank: X-TZZ 1 rupee
+  1920 and MTP 1 shilling 1943. Numista describes a printed back for X-LTS 1, 20 and 50 centų 1922, X-PLF 100 mark
+  1922, X-ROE 10 bani 1917, ADP 10 pessetes 1936, X-GRR 50 lepta 1920, X-HUT 500,000 1946, X-AOP 50 centavos 1921, ARM
+  10 centavos 1884, X-PEI 100 incas, X-CNJ 5 fen, X-RUV 100, 500, 1,000 and 10,000 roubles, X-FRR 1,000 francs 1875,
+  X-HKJ 100 yen, and MXP 1, 10 and 20 pesos 1914.
+- That pass did not settle X-MEP 1 perper 1912, X-SBP 5 shillings 1926, X-TZR 1 rupie 1915, X-RUS 25 roubles 1919 or
+  the X-CNP Ming note: the catalogues read do not describe their backs. For the X-CNZ note Numista gives words under
+  "Reverse", but only in translation.
+- The other notes, mostly after 1900, were taken to be printed on both sides and not looked up.
 
 ## Older gaps filled on 2026-12-25
 
