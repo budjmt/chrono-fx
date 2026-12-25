@@ -3729,6 +3729,11 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   (before the pass 449: 292, 100, 57). The details are in [R-123](#r-123) of that day. Of the unchecked, most are signs too new for
   prices to use them (AED, BYN, KGS, OMR, SAR, MVR `⃂`) or Arabic abbreviations whose countries' sites answer 403.
 
+- **2026-12-25 by Claude Code (third pass, signs3):** the list has 492 pairs: 366 verified, 100 uncertain, 26 unchecked (before
+  456: 359, 70, 27). The uncertain ones grew because most new signs of [R-057](#r-057) have one document. Of the unchecked,
+  X-TWL gained documents; AED, BYN, KGS, OMR, SAR and MVR are signs too new for prices to use them. The rest were not reached.
+  A search for X-ZMP and X-GHD on archive.org found nothing legible.
+
 <a id="r-057"></a>
 
 ### R-057 · Symbols for codes that have none
@@ -4197,6 +4202,40 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
 - **2026-12-24 by Claude Code (second pass, signs2):** two codes gained a sign: X-ITK `lir.` (Napoleon's Kingdom of Italy) and
   X-ITQ `lire` (Naples, 1812–13). 118 codes still have none, mostly ancient and medieval. Searched without result: X-IDJ, X-ZAT, X-HUT, X-TRR, X-MNZ, X-LRK, X-DOT, X-TTS, X-VAT, X-MDT, X-COR, X-DEL, X-LVU,
   KRH (archive.org has no South Korean print of 1953–62) and the Italian states' X-ITU, X-ITB, X-ITD and X-ITE.
+
+- **2026-12-25 by Claude Code (third pass, signs3):** 36 more codes have a sign, each read on the page, note or coin, and
+  93 still have none (129 before). The old Taiwan dollar (X-TWL) takes `元`, from a Taipei journal of 1947–48, in place of
+  Wikipedia's `TW$`.
+  - **From print:** X-INS `Rs.`, X-IDJ `ƒ`, X-CDK `francs`, X-CHZ `fl.`, X-CHG `florins`, X-ITD `ll.`, X-ITT `lire`,
+    X-SVR `reales`, X-VAT `lb.`, X-MDT `l. Tobacco` and others. X-ITT is no longer open: its word is taken, as words are
+    accepted where nothing shorter is found (the user, 2026-12-18).
+  - **From the currency's own notes and coins:** X-VNH and X-VNO `ĐỒNG`, X-LRK and X-LAL `ກີບ`, X-LVU `RUBLIS`, X-RUP `РУБЛЬ`,
+    X-GRP `ΦΟΙΝΙΚΕΣ`, X-LYM `LIRE`, X-BOS `S`, X-COR `R`, X-ITF `FRANCHI`, X-MBV `NB`, X-DOT `PESOS`, X-DOR `peso` and others.
+    `CITED_SYMBOLS` has every source.
+  - **Expected to keep no sign: coins (32).** X-AFS, X-AMT, X-BDT, X-ETA, X-INA, X-INC, X-IND, X-ING, X-INK, X-INT, X-INV, X-RSM, X-TNC, X-XAD, X-XAH, X-XAK, X-XAM, X-XCB, X-XDH, X-XGA, X-XGH, X-XGK, X-XIK, X-XLY, X-XMS, X-XPD, X-XPS, X-XTA, X-XTY, X-XUD, X-XVT, X-XFD. They are known by the coins,
+    which name no unit or only spell it out, and no list of prices of their years with a sign is known here. Images of the
+    Arabic dinars and dirhams were tried, but the legends could not be read with confidence. The others were not searched in this pass.
+  - **Expected to keep no sign: Greek and Iranian drachms (4).** X-EGR, X-XSE, X-XPA, X-XSN. The papyri's stroke for X-EGR matches no Unicode
+    character (see above); for the other three, no document of their own with a drachma sign is known here.
+  - **Handwriting only (23).** X-ATP, X-BEB, X-BEG, X-CNH, X-CNQ, X-CZG, X-DEF, X-EGA, X-ESN, X-HUD, X-INY, X-ITP, X-OTA, X-PLK, X-PTL, X-RUG, X-RUK, X-SEM, X-XBH, X-XBT, X-XFF, X-XLP, X-XRP.
+    Accounts and charters of their years may abbreviate them, but there is little or no price print. A sign needs a
+    photograph of a dated account. Not searched in this pass, so not settled.
+  - **Open, with print possible (34).** MVP, X-AOZ, X-ATT, X-BZC, X-BZH, X-CRR, X-DEL, X-ETS, X-HNR, X-INJ, X-INQ, X-ISV, X-ITA, X-ITB, X-ITC, X-ITU, X-JPS, X-MAM, X-MMS, X-MNZ, X-NGM, X-NLL, X-NPM, X-RUN, X-SAN, X-SOL, X-TRR, X-TTB, X-TTS, X-UZB, X-UZQ, X-XTB, X-YUL, X-ZAT.
+    What was found or tried:
+    - X-DEL: Lübeck printed a real sign, one joined character for "Mark", before `ß` ("529,054 [sign] 1 ß", Neue Lübeckische
+      Blätter, 1852, p. 28, archive.org `bub_gb_yRstAAAAYAAJ` n38; also `geschichtederlbe00hell` n51, "100 bis 120 [sign]").
+      No Unicode character for it was identified. It could be drawn in the derived font; that is the user's choice.
+    - X-TRR: only the words "переводных рублей" (Финансы и кредит СССР, 1988), too long for a badge.
+    - X-BZH: `$` is in Morris, The Colony of British Honduras (1883), which was printed in London, so it doesn't count.
+    - X-INJ: a guidebook of 1898 has "chilki" as a word only.
+    - X-ITA, X-ITB, X-ITC, X-ITU: no Parma, Modena or Lucca print with amounts of their years turned up. The coins seen name
+      soldi and bolognini, not lire.
+    - X-CRR, X-HNR, X-TTS, X-TTB, X-BZC, X-ZAT, X-SOL, X-NGM, X-NPM, X-MMS: searches of the archive found nothing usable.
+    - X-RUN, X-YUL, X-SAN: no photograph of a note or coin that names the unit was read. X-SAN's countermark says only "نجد".
+  - **Dead ends:** numismatics.org disallows this agent in robots.txt; a few of its pages were requested before that was read,
+    and none after. Its coin for X-COR was read on the app's own picture. Wikimedia Commons limits repeated picture requests
+    (429), and archive.org's full-text search often failed (502). Rejected: a pamphlet on Georgia of 1919 whose sums predate
+    Georgian money, a Brussels magazine for X-CDK.
 
 <a id="r-058"></a>
 
@@ -6133,6 +6172,13 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   - **Dead ends:** gazettes.africa has closed (its archive answers 401); zambialii.org answers 403; the central bank of Peru and
     zakon.rada.gov.ua have bot checks. Two Belgian Congo school rules on archive.org are modern retypings. The colonial American
     newspapers' text layers do not catch `£`.
+
+- **2026-12-25 by Claude Code (third pass, signs3):** X-HIP, X-VEV, X-COB, X-PTR and X-HNP now have three documents from two or more
+  publishers. X-IEO has two. X-FJP has three, all from Suva's government printer, so it still needs a private one.
+  - **Not counted:** the Providence Library's catalogue (1768) for X-RIC, whose prices are headed "Sterl."; a New York pamphlet of
+    1770 for X-NYC, whose sums are Connecticut's and in sterling; the Handbuch für Künstler (1819) for X-DEI, whose entry ends in 1750.
+  - **Lead:** X-RUA: Записки и замечания о Сибири (Moscow, 1837, archive.org `byt1837` n21) prices goods in "р.", by its text layer;
+    the image was not checked.
 
 <a id="r-124"></a>
 
