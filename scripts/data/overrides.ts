@@ -2205,6 +2205,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 				'Shows a note of this currency; no freely licensed picture of one was found, and the British Museum’s is not for download.'
 		}
 	},
+	'Genbun koban, 1736–1740, front (ANS 1937.179.5417)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.5417.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1937.179.5417',
+		license: 'Public domain',
+		author: 'ANS 1937.179.5417. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Genbun koban, 1736–1740, back (ANS 1937.179.5417)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.5417.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1937.179.5417',
+		license: 'Public domain',
+		author: 'ANS 1937.179.5417. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Kashmir chilki rupee, 1862, front (ANS 1980.99.103)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1980/1980.99.103.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1980.99.103',
@@ -7732,7 +7746,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Qianlong Tongbao 1 cash coin of the Qing dynasty (1736–1795), Board of Revenue mint'
 		},
 		{
-			file: 'Hong Wu Tong Bao (洪武通寶) - Scott Semans 01.png',
+			file: '281 S-1137 Ming, Taizu (Hongwu), 1368-1398, 22.5mm.jpg',
 			shape: 'coin',
 			alt: 'Hongwu Tongbao cash coin of the Ming dynasty, from 1368'
 		},
@@ -8424,7 +8438,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Banco Herediano 1871 - 100 pesos.jpg',
 			shape: 'note',
-			alt: '100 pesos note of the Banco Herediano, Heredia, 1870s'
+			alt: '100 pesos note of the Banco Herediano, Heredia, 2 May 1881'
 		}
 	],
 	'X-SVO': [
@@ -9133,9 +9147,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-JPR': [
 		{
-			file: 'Genbun Inari Koban Kin.jpg',
+			file: 'Genbun koban, 1736–1740, front (ANS 1937.179.5417)',
 			shape: 'coin',
-			alt: 'Genbun koban, a gold piece of 1 ryō, from 1736'
+			round: false,
+			alt: 'Genbun koban, a gold piece of 1 ryō, from 1736 (American Numismatic Society)'
+		},
+		{
+			file: 'Genbun koban, 1736–1740, back (ANS 1937.179.5417)',
+			shape: 'coin',
+			round: false,
+			alt: 'The back of the Genbun koban, with the character 文 (bun) at the upper right (American Numismatic Society)'
 		},
 		{
 			file: 'Keicho koban 1601 1695 vs Manen koban 1860 1867.jpg',
@@ -9145,7 +9166,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-JPC': [
 		{
-			file: 'Hong Wu Tong Bao (洪武通寶) - Scott Semans 01.png',
+			file: '281 S-1137 Ming, Taizu (Hongwu), 1368-1398, 22.5mm.jpg',
 			shape: 'coin',
 			alt: 'Hongwu Tongbao, a Ming cash coin of 1368 on, of the kind imported into Japan'
 		},

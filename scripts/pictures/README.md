@@ -803,6 +803,7 @@ was read, since a collection's own site may refuse automated requests.
 | British pound in New Zealand (1840–1933) | New Zealand penny token, 1881 (Landesmuseum Hannover 2014:000:0982) | CC BY-NC 4.0 (**NC**) | The photo's line on the object's KENOM page. |
 | British pound in South Africa (1825–1910) | South African Republic 2 shillings, 1897 (Landesmuseum Hannover 06:083:031) | CC BY-NC 4.0 (**NC**) | The photo's line on the object's KENOM page. |
 | Egyptian piastre (1834–1885) | Egypt 20 para, 1867–1868 (ANS 1940.160.160) | Public domain | The record's XML (MANTIS). |
+| Japanese ryō | Genbun koban, 1736–1740, both sides (ANS 1937.179.5417) | Public domain | The record's XML (MANTIS). |
 | Comorian Franc | Comoros 100 francs, 1977 (ANS 1978.223.1) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
 | Macedonian Denar | Macedonia 1 denar, 1997 (ANS 2001.18.21) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
 | Cuban Convertible Peso | Cuba 25 centavos convertibles, 2000 (ANS 2004.33.6) | CC BY-NC 4.0 (**NC**) | The record's XML (MANTIS). |
@@ -909,3 +910,12 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   the Belfast £2 of 1866, both Cape rix-dollar notes, X-LRL 2 dollars; the Kaiyuan Tongbao and Han Wu Zhu shown
   only from the front; and the Japanese silver pieces. KENOM did not answer for X-DZR 1880 and 1884 and the
   Frankfurt Schüsselpfennig. Most notes after 1900 were taken to be printed on both sides and not looked up.
+
+## Three captions checked on 2026-12-25
+
+- **Genbun koban (X-JPR):** Commons's `Genbun Inari Koban Kin.jpg` was taken out. It shows two foxes facing a jewel,
+  which no Genbun koban has, and no source was found for what it is (perhaps a charm). An ANS koban replaces it, with
+  the 文 mark of the coinage on its back.
+- **Hongwu Tongbao (X-CNW, X-JPC):** the picture was a 5 cash piece of 41 mm by its own page. An ordinary 1 cash
+  replaces it.
+- **Banco Herediano 100 pesos (X-CRP):** the note is dated by hand 2 May 1881. Its Commons title says 1871.
