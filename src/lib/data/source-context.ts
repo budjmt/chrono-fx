@@ -3455,6 +3455,12 @@ export const CONTEXT: Record<
 		context:
 			'A yearly series by an economist at Denmark’s central bank, published as his own work. It gives kroner throughout, which the app turns back into the money of the time.'
 	},
+	'mccullough-1983': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A historian’s article in the Canadian archivists’ journal on the moneys of account of British North America. It gives the legal and customary pars, and only averages of the commercial exchange, so a rate taken from it is a par rather than a quotation of the year.'
+	},
 	'cia-north-korea-1957': {
 		group: 'fx',
 		tier: 'D',
