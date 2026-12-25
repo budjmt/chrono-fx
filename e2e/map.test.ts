@@ -75,6 +75,17 @@ test('the map shows a currency where and when it was used', async ({ page }) => 
 	await expect(map).toHaveAccessibleName(/used in 1950/);
 });
 
+test('a unit of account, which the map leaves out, has no link to it', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('Transferable rouble');
+	await dialog.getByRole('button', { name: 'Details of Transferable rouble' }).click();
+	await expect(dialog.getByRole('button', { name: 'Soviet Union' })).toBeVisible();
+	await expect(dialog.getByRole('button', { name: 'Show on the map' })).toHaveCount(0);
+});
+
 /** Does `act`, and waits for the drawing to change. */
 async function changes(map: Locator, act: () => Promise<unknown>) {
 	const before = await still(map);

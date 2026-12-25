@@ -5679,6 +5679,9 @@ the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavar
 - **`ECV`:** articles 12 and 13 of Ley 2000-4 (Registro Oficial, supplement 34, 13 March 2000), in the finance ministry's later copy (`trole.pdf`, p. 7), without its letterhead. Article 12: "cada unidad de
   valor constante y cada salario mínimo vital general tienen un valor fijo e invariable equivalente a, respectivamente, dos coma seis dos ocho nueve y cuatro dólares". Official texts are not protected: Código
   Ingenios, article 107, "No son objeto de protección las disposiciones legales y reglamentarias". No scan of the gazette's own page was found, nor of supplement 199 of 28 May 1993, the law that made the unit. It is in the gallery only: its letters, UVC, stay as its badge.
+  - **Its rates, checked (derived, no change):** the law's 2.6289 dollars at 25,000 sucres is 65,722 sucres; our formula gives 66,945 on 1 January 2000 and 68,127 on the 11th, 2 to 4% above. A study of two credit unions has 24,657
+    sucres "as of January 1997" ([1999](https://www.findevgateway.org/sites/default/files/publications/files/mfg-en-case-study-case-studies-in-microfinance-ecuador-oscus-ambato-and-progreso-quito-credit-unions-1999.pdf), PDF p. 2); the formula gives 22,407 to 22,687 that month, and reaches the study's figure only at
+    the end of February. It also says "early 1997", so its date may be loose. A published daily series would settle it.
 - **Not found for any of the ten:** a bond, passbook, stamp or advertisement under an open licence (Openverse, Commons and the web). Commons limited requests that
   day, so its categories were not read, and its search for "unidades indexadas" and the UVR got no answer.
 
