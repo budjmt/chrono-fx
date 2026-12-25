@@ -203,6 +203,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | done       | Claude Code |                                              |
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
+| [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | open       |             |                                              |
 
 Next free ID: **R-165**.
 
@@ -7082,7 +7083,8 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 **Reviewed 2026-12-24 by Claude Code.** Two readers, one for places and names, one for occupations, slavery and emblems. The plain errors of fact are corrected (`YUR`, the Soviet roubles’ republics, the flags of `X-TWY`, `X-TWL` and `X-PHJ`, two aliases, the caption of the 1938 coin, a senseless sentence about the kuna). [sensitivities.md](../sensitivities.md) has every subject, what the app shows, and the evidence.
 
 - **Decided 2026-12-25:** the user accepted the ten proposals on wording and pictures, and “Place today” for Biafra.
-- **Remains:** the user’s decision on each row marked `needs a decision`. The laws of Ukraine, Latvia and Lithuania on Soviet emblems are unread. No source was found or sought for the regions of a few rows, listed at the end of the register.
+- **Decided 2026-12-25, the other eight:** Taiwan, Western Sahara, Tibet, the Confederate dollar and Fiume stay as they are; Kosovo too, with a line on names in the Methodology; Somaliland’s shilling is to be researched ([R-165](#r-165)); camp and ghetto money stays out.
+- **Remains:** the laws of Ukraine, Latvia and Lithuania on Soviet emblems are unread. No source was found or sought for the regions of a few rows, listed at the end of the register.
 - **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
 
 <a id="r-164"></a>
@@ -7213,3 +7215,15 @@ _A correction to the join above:_ the series in use (Mitchell's, through the BIS
 - **Dead ends:** the statute site's text of the 1660 excise Act was read only in part; Holland's yearly consumer index wasn't found in an open file.
 
 **Decided 2026-12-25 by the user, and done:** Allen's index, through Clio Infra's rates, for 1661–1770, all C, with a note that pounds from before 1661 could be worth up to about 7% less than shown. £1 of 1400 goes from £538 to £582 of 2016, and £1 of 1700 from £119 to £125. A golden test pins the rates and tiers.
+
+<a id="r-165"></a>
+
+### R-165 · Somaliland’s shilling, from 1994
+
+P3 · Suited to: Claude Code or Codex · Origin: [R-163](#r-163) (2026-12-25)
+
+The user decided on 2026-12-25 to research it. It would be described neutrally as money used in Somaliland, as Transnistria’s rouble is ([R-162](#r-162)). See [sensitivities.md](../sensitivities.md). The date in the title is unverified.
+
+- **Question:** when was it issued and at what rate to the Somali shilling, which yearly and current rates may the app use, and where was it used beside the dollar and the Somali shilling? Is there a price index?
+- **Acceptance:** S1–S5, with a current rate whose terms allow the use, or a cited last rate. Without either, record what was tried and leave the currency out.
+- **Leads, unread:** the Bank of Somaliland; FEWS NET and the World Food Programme, whose market data for Somalia may price goods in it.

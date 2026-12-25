@@ -937,7 +937,9 @@ describe('who issued a currency (R-163)', () => {
 		}
 	});
 
-	it('finds the Malvinas and names Palestine', () => {
+	it('finds the Malvinas and Rijeka, and names Palestine', () => {
+		for (const id of ['X-ITJ', 'X-YUL']) expect(by(id).aliases, id).toContain('Rijeka');
+		expect(by('X-ITJ').name).toBe('Fiume krone');
 		expect(by('FKP').aliases).toContain('Malvinas');
 		expect(catalog.territoryNames?.PS).toBe('Palestine');
 	});

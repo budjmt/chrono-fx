@@ -77,6 +77,13 @@
 			years, though, the price of gold and the price of living have gone separate ways.
 		</p>
 
+		<h3>Names of places</h3>
+		<p>
+			Countries and territories have the names your browser gives them, with a few exceptions.
+			Currencies have the names of their time where they are known by them. A name, a list of places
+			or a separate entry says where money was used. It takes no side on who a place belongs to.
+		</p>
+
 		<h3>What it leaves out</h3>
 		<ul>
 			<li>
