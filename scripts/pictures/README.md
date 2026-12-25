@@ -724,21 +724,26 @@ On 2026-12-25 the circulating currencies that still had no picture were searched
   (`PD-Somaliland`), and a stack of 500s photographed by the uploader (CC0).
 - **Baroda rupee:** the rupee of VS 1949 (1892), both sides (Museums Victoria 73547).
 - **Yugolira:** five notes of the issue of 1945 on one scan (`PD-Yugoslavia`); the icon shows the 50 lire.
-- **Kashmir chilki rupee, stand-ins:** a copper half paisa of 1882 from Srinagar (Museums Victoria 61705) and Gulab Singh's rupee of VS 1906 (1849),
-  an older type (CNG). No free picture of a chilki rupee was found, and the caption says so.
-- **Modenese lira, stand-in:** a French 5 francs of 1826. Noback (1858, p. 489) puts the lira at a franc and lists 5-franc pieces among the foreign
-  coins that passed in the duchy. He also describes lire of the duchy's own, but no coin or picture of one was found.
+- **Kashmir chilki rupee:** the rupee of VS 1919 (1862), 10.93 g, both sides (American Numismatic Society 1980.99.103, catalogued as KM Y.13). Rhodes and
+  Wiggins ([ONS Information Sheet 11](https://archive.orientalnumismaticsociety.org/IS_011.pdf), 1975, p. 3) say that the type with the sword above the leaf, new in VS 1907 (1850),
+  was "known as the 'Chilki' rupee", worth 8 to 10 annas. It replaced two stand-ins the same day: a copper half paisa of 1882 (Museums Victoria 61705) and a rupee of 1849 (CNG).
+- **Modenese lira, stand-in:** a 1 lira of the Napoleonic Kingdom of Italy, 1812 (CNG, CC BY-SA 2.5). The duchy struck none: Crespellani
+  ([_La zecca di Modena_](https://archive.org/details/lazeccadimodena0cres), 1884, p. 175) says that Francesco IV did not open the mint but left in force "il sistema monetario introdotto
+  nel regno italico", and prints (pp. 176–177) Francesco V's decree of 19 February 1859 for a _lira estense_, which the war stopped before any was struck. It replaced a French 5 francs of 1826 the same day.
 
 Not used: for Ruanda-Urundi, Commons's 100 francs of 1960, copied from Ron Wise's site (a collector's) and marked "Belgian franc banknote", a notice of
-the National Bank of Belgium, which did not issue it; for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
+the National Bank of Belgium, which did not issue it. Wise's [own terms](https://web.archive.org/web/20110121221029/http://aes.iupui.edu/rwise/) (copy of 2011) free his
+scans but say "I do not give permission for any donated images to be used", and the file's name marks it as donated. His pages for Rwanda and Burundi are not archived where his index links them; for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
 but credits to coinindia.com; for Katanga, English Wikipedia's 50 francs, from a dealer's site, and Flickr's cufflinks and replica notes; for the Yugolira, Flickr's
 photograph of notes in Ljubljana, which are dinars; for the Transvaal, Auckland Museum's notes, which are of 1901, and _Historia_'s two articles by
-A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures; for Kashmir, the British Museum's
+A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures, and, waiting for the user's decision, the £1 of 1872 at
+[tokencoins.com](http://www.tokencoins.com/zar01.htm), a collector's photograph of his own note, with "Copyright: Scott Balson" across it. His
+[terms](http://www.tokencoins.com/) allow "non-profit purposes" but ask to be written to before use in "a numismatic reference book or article"; for Kashmir, the British Museum's
 rupees of 1846 and 1849, earlier than the chilki, its coins of Ranbir Singh, which have no photographs, and Herrli's _The Coins of the Sikhs_, in copyright.
 
 Searched: Commons by category and article (its search was too busy), Openverse, Flickr (Kashmir and Burundi, among one dealer's photographs; Rwanda-Burundi, all), the Smithsonian (records without
-photographs), the British Museum and Museums Victoria (in a browser), and Europeana's API. Not searched: the American Numismatic Society, whose search gave no
-results page to a script; the Fitzwilliam, whose certificate is for the wrong name (its objects 99988 and 99993 are Kashmir rupees of Pertab Singh); the National Bank of Rwanda (403).
+photographs), the British Museum and Museums Victoria (in a browser), and Europeana's API. The American Numismatic Society's feed answered later that day. Not
+reached: the Fitzwilliam, whose certificate is for the wrong name (its objects 102221, of Ranbir Singh, and 99993, of Pertab Singh, are Kashmir rupees, CC BY-NC-ND by archived copies of their pages, whose pictures are not archived); the National Bank of Rwanda (403).
 
 ## Pictures from outside Commons
 
@@ -821,7 +826,7 @@ was read, since a collection's own site may refuse automated requests.
 | Afghan rupee | 1 paisa, 1913–14 (British Museum 2005,1111.349) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 435481001), read through a browser. |
 | Babylonian shekel | Silver ring used as currency, 2250 BCE (British Museum 141616) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1183219001), read through a browser. |
 | Baroda rupee | 1 rupee, 1892, both sides (Museums Victoria 73547) | CC BY 4.0 | The images' records in the museum's API: "Copyright Museums Victoria / CC BY". |
-| Kashmir chilki rupee | Half paisa, Srinagar, 1882 (Museums Victoria 61705) | CC BY 4.0 | Openverse's record of the image; the object's page was read in a browser. |
+| Kashmir chilki rupee | Rupee, Srinagar, VS 1919 (1862), both sides (ANS 1980.99.103) | CC BY-NC 4.0 (**NC**) | The object's page: "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (images)". |
 | Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
 | North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |
 

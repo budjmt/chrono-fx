@@ -2172,13 +2172,21 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Justine Philip, Museums Victoria',
 		via: 'Museums Victoria'
 	},
-	'Kashmir half paisa, 1882 (Museums Victoria 61705)': {
-		image: 'https://collections.museumsvictoria.com.au/content/media/14/651514-large.jpg',
-		page: 'https://collections.museumsvictoria.com.au/items/61705',
-		license: 'CC BY 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-		author: 'Justine Philip, Museums Victoria',
-		via: 'Museums Victoria'
+	'Kashmir chilki rupee, 1862, front (ANS 1980.99.103)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1980/1980.99.103.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1980.99.103',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1980.99.103. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Kashmir chilki rupee, 1862, back (ANS 1980.99.103)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1980/1980.99.103.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1980.99.103',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1980.99.103. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
 	},
 	// R-086, 2026-12-25: the British Museum, searched through a browser; the notes' two sides are cut from one photograph.
 	'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)': {
@@ -5009,15 +5017,15 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Silver rupee of Sayajirao III of Baroda, 1892 (Museums Victoria)'
 	},
 	'X-INJ': {
-		file: 'Kashmir half paisa, 1882 (Museums Victoria 61705)',
+		file: 'Kashmir chilki rupee, 1862, front (ANS 1980.99.103)',
 		shape: 'coin',
-		alt: 'Not a chilki rupee, of which no free picture was found: a copper half paisa of Jammu and Kashmir, Srinagar, 1882 (Museums Victoria)'
+		alt: 'Silver chilki rupee of Jammu and Kashmir, Srinagar, dated 1919 of the Vikrama era (1862) (American Numismatic Society)'
 	},
 	'X-ITC': {
-		file: 'French, 5 franc, 1826 - CharlesX.jpg',
+		file: '1 lira napoleonica.jpg',
 		shape: 'coin',
 		crop: 'left',
-		alt: 'Not a Modenese coin, of which no picture was found: a French silver 5 francs, 1826, a type that passed in Modena, whose lira equalled the franc'
+		alt: 'Not struck by Modena, which made no lira: a silver 1 lira of Napoleon’s Kingdom of Italy, 1812, whose money system the duchy kept'
 	},
 	'X-YUL': {
 		file: 'Jugolira.jpg',
@@ -6788,10 +6796,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-INJ': [
 		{
-			file: 'Coin of Gulab Singh, minted in Srinagar.jpg',
+			file: 'Kashmir chilki rupee, 1862, back (ANS 1980.99.103)',
 			shape: 'coin',
-			crop: 'left',
-			alt: 'Silver rupee of Gulab Singh of Jammu and Kashmir, Srinagar, 1849, an older type than the chilki'
+			alt: 'The other side of the chilki rupee of 1862'
 		}
 	],
 	// R-086, 2026-12-25

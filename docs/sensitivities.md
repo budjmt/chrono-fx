@@ -102,8 +102,8 @@ Pages opened on 2026-12-24.
 - **Transnistria:** its bank writes "Pridnestrovian ruble" ([bank](https://www.cbpmr.net/?lang=en)).
 - **Pictures for Transnistria and Kashmir** (added 2026-12-25 after a reviewer's check, not yet seen by the user): every Transnistrian coupon note
   shows Suvorov, as a portrait or his statue in Tiraspol; the one shown has the statue. The notes of 2007 shown are those with Shevchenko and Cantemir. Odesa's
-  council voted in 2022 to move its statues of Catherine II and Suvorov ([Meduza](https://meduza.io/en/news/2022/11/30/odesa-city-council-votes-to-move-catherine-ii-and-suvorov-monuments-from-city-streets-to-fine-arts-museum), cited by the reviewer). Kashmir's are older coins
-  of the state, captioned as not being the chilki rupee.
+  council voted in 2022 to move its statues of Catherine II and Suvorov ([Meduza](https://meduza.io/en/news/2022/11/30/odesa-city-council-votes-to-move-catherine-ii-and-suvorov-monuments-from-city-streets-to-fine-arts-museum), cited by the reviewer). Kashmir's is
+  the State's own rupee of 1862.
 - **Manchukuo:** Britain listed the League's recommendations to its members, among them "the non-recognition of 'Manchukuo' passports" ([Hansard, 27 November 1933](https://api.parliament.uk/historic-hansard/written-answers/1933/nov/27/manchukuo)).
 - **Nazi emblems:** Germany bans their use ([StGB § 86a](https://www.gesetze-im-internet.de/stgb/__86a.html)) except for art, science, research, teaching, reports on history and the like ([§ 86 (4)](https://www.gesetze-im-internet.de/stgb/__86.html)). Austria bans them ([Abzeichengesetz § 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12058750/NOR12058750.html)) but not in printed works and pictures that don't endorse the ideas ([§ 2](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12058751/NOR12058751.html)).
 - **Black, white and red:** on today's use of the imperial war flag in those colours, [History Matters, University of Sheffield, 2021](https://historymatters.sites.sheffield.ac.uk/blog-archive/2021/should-germany-ban-a-neo-nazi-flag). It is about that flag, not the plain tricolour of 1933–35.
