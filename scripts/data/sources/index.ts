@@ -2576,6 +2576,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'gpih-korea': {
+		id: 'gpih-korea',
+		name: 'Jun and Lewis, Korean prices and wages 1696–1910 (GPIH file): rice at Yŏngam 1745–1891',
+		url: 'https://gpih.ucdavis.edu/files/Korea_prices_wages_1696-1910.xls',
+		license: 'No licence stated (GPIH); the figures are cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Jun, S. H.; Lewis, J. B.',
+			date: '2007',
+			title: 'Korea, prices and wages 1696–1910',
+			detail: 'Sheet “Rice 1713-1900”, column C; notes by W. Ambrosini and P. Lindert',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/files/Korea_prices_wages_1696-1910.xls',
+			retrieved: '2026-12-24'
+		}
+	},
 	'iwahashi-1981': {
 		id: 'iwahashi-1981',
 		name: 'Iwahashi, prices in early modern Japan (GPIH file): rice at Edo 1652–1863 and Osaka 1701–1867',

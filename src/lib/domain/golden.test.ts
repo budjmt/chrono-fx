@@ -8007,3 +8007,16 @@ describe('golden: rice in Suzhou, in Qing taels (R-051)', () => {
 		for (const y of [1696, 1856]) expect(run(1, 'X-CNL', y, 'X-CNL', 1746, 'rice').ok).toBe(true);
 	});
 });
+
+describe('golden: rice in Korea, in yang (R-051, R-149)', () => {
+	it('120 litres of unhulled rice cost 1.42 yang in 1745 and 5.07 in 1891 (C)', () => {
+		const r = run(1.42, 'X-KRJ', 1745, 'X-KRJ', 1891, 'rice');
+		expect(amount(r)).toBeCloseTo(5.07, 2);
+		expect(r.ok && r.tier).toBe('C');
+	});
+
+	it('has no price in a year with one season, nor once nickel coins came in', () => {
+		for (const y of [1746, 1892, 1900])
+			expect(run(1, 'X-KRJ', y, 'X-KRJ', 1745, 'rice').ok).toBe(false);
+	});
+});
