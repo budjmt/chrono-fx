@@ -63,6 +63,14 @@ export const DOCS: Record<
 		html: true
 	},
 	// R-127: issuers' pages on the coins and notes in circulation. Quoted only.
+	// R-156: retail prices from 1850.
+	'abs-yearbook-2003': {
+		citation:
+			'Australian Bureau of Statistics, Year Book Australia 2003, table 28.4 (Internet Archive copy, 2025-04-30)',
+		url: 'https://web.archive.org/web/20250430044627/https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/09BFC87C87DC317FCA256CAE00166AB4',
+		text: 'https://web.archive.org/web/20250430044627id_/https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/09BFC87C87DC317FCA256CAE00166AB4',
+		html: true
+	},
 	'snb-notes': {
 		citation: 'Swiss National Bank, The current banknote series',
 		url: 'https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9',

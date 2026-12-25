@@ -6385,6 +6385,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/micro_IA41948447_0103'
 		}
 	},
+	'abs-retail-prices': {
+		id: 'abs-retail-prices',
+		name: 'Australian Bureau of Statistics, retail price index numbers from 1850 (Year Book Australia 2003)',
+		url: 'https://web.archive.org/web/20250430044627/https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/09BFC87C87DC317FCA256CAE00166AB4',
+		license: 'Creative Commons (the ABS website’s terms)',
+		ref: {
+			type: 'webpage',
+			author: 'Australian Bureau of Statistics',
+			date: '2003',
+			retrieved: '2026-12-24',
+			title: 'Year Book Australia 2003: the consumer price index and other retail price series',
+			detail: 'Table 28.4, retail price index numbers, 1945 = 100',
+			container: 'Internet Archive copy, 2025-04-30',
+			url: 'https://web.archive.org/web/20250430044627/https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/09BFC87C87DC317FCA256CAE00166AB4'
+		}
+	},
 	'istat-foi': {
 		id: 'istat-foi',
 		name: 'Istat, Il valore della moneta in Italia dal 1861 al 2025',

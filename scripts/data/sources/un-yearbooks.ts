@@ -1644,13 +1644,6 @@ export const CPI_JOINS: Record<string, CpiJoin> = {
 		note: 'No index covers Poland year by year in 1940–44. Prices up to 1939 are joined to those from 1945 by the UN’s index for Warsaw, which has both sides of the war on one base: 1945 was 77.5 times 1938. Its 1945 covers part of the year. The Polish statistical office’s index of free-market prices has 87 times.'
 	},
 	// R-135, the user's decision of 2026-12-20: 99 in 1957 and 101 in 1960 (un-syb-14, p. 483).
-	MU: {
-		at: 1960,
-		years: [1957, 1960],
-		ratio: 101 / 99,
-		tier: 'C',
-		note: 'Clio Infra has no prices for Mauritius in 1958 and 1959. Its two runs are joined by the UN’s index, which covers 1953–61 on one base: prices rose 2% between 1957 and 1960.'
-	},
 	// R-078: the geometric mean over 22 goods priced in Shanghai in both years (19,135.9 old renminbi for
 	// one fabi of 1937), in fabi. The user chose to join them, at D (2026-12-17).
 	CN: {

@@ -41,6 +41,8 @@ About 45 economies were compared. Most agree within rounding, year by year. Eigh
 
 ## Agreeing with the UN
 
+**Corrected 2026-12-24 ([R-156](../../BACKLOG.md#r-156)):** the Dominican Republic, Northern Rhodesia and Mauritius have the UN's changes one year away, and Ecuador's don't follow it before 1960.
+
 Within two points a year, or the same over the period: Algeria, Argentina, Bolivia to 1959, Burma, Ceylon, Chile, Colombia, Costa Rica, Côte d'Ivoire, Cyprus, the Dominican Republic, Ecuador, Egypt, El Salvador, Finland,
 France, Ghana to 1961, Greece, Guatemala, India, Iraq, Israel, Jamaica, Kenya, Malaya, Malta, Mexico, Morocco, Mozambique, Pakistan, Panama, Paraguay, Peru, the Philippines, Poland, Rhodesia (North and South), Sierra Leone, Surinam,
 Syria and Thailand. Two differ in single years and then meet again: Paraguay (1954: 28.9% and 20%) and Tunisia (up to 7% apart in 1959–61, 3% by 1962).

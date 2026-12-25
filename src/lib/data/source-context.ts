@@ -2599,6 +2599,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices in the United States and its colonies, 1700–1773: McCusker’s composite index, wholesale prices at Philadelphia converted into silver, scaled to Clio Infra at 1774, where Clio Infra’s series is the same index.'
 	},
+	'abs-retail-prices': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Retail prices in Australia’s six state capitals, 1901–1921, by calendar year: the Bureau’s A series to 1914, then its C series. Used instead of Clio Infra’s rates, which run about a year late. Printed as whole numbers.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',
@@ -2755,13 +2761,13 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Port-au-Prince 1951–1953, Caracas 1946–1951, Montevideo and Tegucigalpa 1951–1953, and seven towns of Iran in 1953. Used instead of Clio Infra’s rates, which are wrong in those years. Printed as whole numbers, so a year’s change can be a point out.'
+			'Consumer prices in Port-au-Prince 1951–1953, Caracas 1946–1951, Montevideo and Tegucigalpa 1951–1953, Quito 1952–1953, Santo Domingo in 1948, and seven towns of Iran in 1953. Used instead of Clio Infra’s rates, which are wrong in those years. Printed as whole numbers, so a year’s change can be a point out.'
 	},
 	'un-syb-1962': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Montevideo and Tegucigalpa 1954–1959, Lagos 1958–1959, and Iran in 1954, used instead of Clio Infra’s rates. The same table joins Bolivia’s earlier prices to 1960, and Mauritius’s prices of 1957 and 1960, and gives Yugoslavia’s for 1952–1955. Printed as whole numbers, so a year’s change can be a point out.'
+			'Consumer prices in Montevideo, Tegucigalpa and Quito 1954–1959, Lagos 1958–1959, and Iran in 1954, used instead of Clio Infra’s rates. The same table joins Bolivia’s earlier prices to 1960, and gives Mauritius’s for 1959–1960 and Yugoslavia’s for 1952–1955. Printed as whole numbers, so a year’s change can be a point out.'
 	},
 	'un-syb-1970': {
 		group: 'prices',

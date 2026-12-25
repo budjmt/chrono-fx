@@ -1,5 +1,6 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { book, doc } from '../cite.js';
+import { AU_NOTE, AU_PRICES } from './clio-redated.js';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -462,11 +463,51 @@ export const ZW_MONTHS = {
  * decision of 2026-12-20). Each run holds the index as printed: the rates are worked out from it, and years it skips stay blank.
  */
 export interface ClioReplaced {
-	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970';
+	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970' | 'abs-retail-prices';
 	index: Record<number, number>;
 	note: string;
 }
 export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
+	// R-156: the last of the Dominican years that Clio Infra has a year late (clio-redated.ts).
+	DO: [
+		{
+			source: 'un-syb-1955',
+			index: { 1947: 95, 1948: 96 },
+			note: 'From the UN’s index for Santo Domingo. Clio Infra has 1947’s rise in 1948.'
+		}
+	],
+	// R-156: by calendar year, joined to the BIS index at 1922.
+	AU: [{ source: 'abs-retail-prices', index: AU_PRICES, note: AU_NOTE }],
+	// Mauritius: blank in Clio Infra for 1958 and 1959, so the UN's index joins its two runs (R-135, R-156).
+	MU: [
+		{
+			source: 'un-syb-1962',
+			index: { 1958: 100, 1959: 99, 1960: 101 },
+			note: 'From the UN’s index for Mauritius, manual workers. Clio Infra has no prices for 1959 and 1960 once its years are put right.'
+		}
+	],
+	// R-156.
+	EC: [
+		{
+			source: 'un-syb-1955',
+			index: { 1951: 97, 1952: 99, 1953: 100 },
+			note: 'From the UN’s index for Quito. Clio Infra is blank for 1952 and 1953, and its rates to 1959 don’t follow it.'
+		},
+		{
+			source: 'un-syb-1962',
+			index: {
+				1953: 98,
+				1954: 101,
+				1955: 103,
+				1956: 98,
+				1957: 99,
+				1958: 100,
+				1959: 100,
+				1960: 102
+			},
+			note: 'From the UN’s index for Quito. Clio Infra’s rates for 1954–59 don’t follow it: they rise and fall by the same 6% in turn.'
+		}
+	],
 	BO: [
 		{
 			source: 'un-syb-1962',
@@ -766,6 +807,11 @@ export const CPI_RATES_CITES = [
 		label: 'CPI UY 1953–1959 (UN)',
 		cite: book('un-syb-14', 486, ['41 57 37 51', '64 69 74 85 100', '140 194 237'])
 	},
+	{
+		label: 'CPI EC 1951–1954 (UN)',
+		cite: book('un-syb-1955', 448, ['95 97 26', '93 99 59', '109 104 120'])
+	},
+	{ label: 'CPI EC 1955–1960 (UN)', cite: book('un-syb-14', 481, '103 98 99 100 100 102') },
 	{ label: 'CPI GH 1961–1963 (UN)', cite: book('un-syb-22', 566, '82 88 96') },
 	{ label: 'CPI VE 1963–1964 (UN)', cite: book('un-syb-22', 570, '102 104 106 106 107 110') }
 ];

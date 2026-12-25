@@ -194,8 +194,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | blocked    | Claude Code | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
+| [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | handed-off | Claude Code |                                              |
+| [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
+| [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | open       |             |                                              |
 
-Next free ID: **R-156**.
+Next free ID: **R-160**.
 
 ---
 
@@ -993,6 +996,13 @@ as the UN yearbook does, and print 2004–06 as not available. **Still open for 
 
 **Still open:** North Korea (no source found); East Germany 1981–84 on the household index, and January to April 1990; and the Falklands from 2004 and Saint Helena from
 2012, which wait for the governments' permission ([OUTREACH](OUTREACH.md) 1 and 2, drafted; the user sends them).
+
+**Searched again 2026-12-24 by Claude Code**, nothing added:
+
+- **North Korea:** Kim Cheon-koo (2017), _International Area Studies Review_ 21(4), pp. 141–158, prints inflation of 3,010%, 195%, 68% and 48.3% for 2010–13 ([abstract](https://koreascience.kr/article/JAKO201735154450436.page?lang=ko)).
+  They are worked out from the exchange rate by purchasing power parity, so they aren’t prices. **Unread lead:** Lim and Moon (2024), “Market Prices in North Korea: 2006~2022”, _Korean Journal of Economic Studies_ 72(1), which has a
+  price index. Its full text wasn’t found, and the journal’s English site has a faulty certificate. Noland (PIIE working paper 22-16) has food prices only.
+- **East Germany 1981–84:** a search found only the retail index in the West German yearbooks, not the household index.
 
 **Second search, 2026-12-24, Claude Code:** nothing to add. North Korea's own _Statistical Returns_ for 1946–60 are said to print a retail price index, but no copy was found; the CIA's studies, South Korea's
 statistics office and the West German country report of 1982 have none (the last has single prices for 1965 and 1971). No source has East Germany's household index for 1981–84 or its months from January to April 1990.
@@ -6480,8 +6490,7 @@ from 1916 to 1963, and its “1915” is the mean of 1915 and 1916.** They are n
 - **Effect.** Prices to 1914 are 29% lower against today’s, so an amount of 1914 or before is worth 41% more in later money.
 - **Not found:** the chapter named in table 1.3 (“1914 Sonrasında İstanbul’da Fiyatlar”), and the index as first printed. Neither is needed.
 
-**R-NEW, proposed:** Clio Infra’s rates also fit better a year later for Chile (1925–39), Ireland (1925–39) and Ecuador (1955–69). The app has other sources for those years,
-but may use Clio’s beside them. Not checked further.
+Clio Infra’s other misdated years: [R-156](#r-156).
 
 <a id="r-152"></a>
 
@@ -6562,3 +6571,54 @@ the Italian lira to the pound at that rate; the link is now shown only. The Mili
 - **Question:** Is it worth a currency of its own? Its first and last days, its fixed rate to sterling (480 to the pound by the law of 1951;
   earlier rates unread), and its relation to the Italian lira and to the francs used in the Fezzan (Algerian, 980 to the pound by the same law).
 - **Acceptance:** S1–S5; the proclamations or notices that set its rate, with the days, and a recommendation.
+
+<a id="r-156"></a>
+
+### R-156 · Clio Infra’s rates in the wrong year
+
+P2 · Suited to: Claude Code · Origin: [R-151](#r-151) and [R-007](#r-007) (2026-12-24)
+
+- **Question:** where else does Clio Infra have its yearly inflation a year early or late, and does the app use those years?
+- **Acceptance:** S1–S5; each suspect compared with an independent index at lags of −1, 0 and +1 years; a fix only where one lag fits and its own year doesn’t.
+
+**Handed over 2026-12-24 by Claude Code** (commit `R-156: …`), in `sources/clio-redated.ts` and `CLIO_REPLACED`. Correlations are of yearly changes, in Clio’s own year and one year away.
+
+| Economy            | Clio’s years | Own year → moved | Against                                           | What was done                                         |
+| ------------------ | ------------ | ---------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| Nicaragua          | 1948–61      | −0.45 → 0.95     | Managua, UN 1955 p. 447, UN 1962 p. 484           | moved a year earlier                                  |
+| Zambia             | 1943–59      | −0.19 → 0.88     | Northern Rhodesia, UN 1955 p. 445, UN 1962 p. 484 | moved a year later; 1942 dropped                      |
+| Mauritius          | 1946–57      | 0.32 → 0.98      | UN 1955 p. 444, UN 1962 p. 483                    | moved a year later; the UN’s 1959–60 joins it to 1961 |
+| Dominican Republic | 1943–48      | 0.78 → 0.90      | Santo Domingo, UN 1955 p. 446                     | moved a year earlier; 1948 from the UN                |
+| Ireland            | 1922–50      | 0.11 → 0.99      | League of Nations 1931/32 p. 317                  | only 1921 rested on it; dropped                       |
+| Australia          | 1910–21      | 0.37 → 0.71      | ABS, calendar years                               | 1901–21 from the ABS                                  |
+
+- **Ecuador: no shift, but wrong.** Clio’s 1954–59 rise and fall by the same 6% in turn. 1952–60 now follow the UN’s index for Quito. Its 1960–69 are a year early against the World Bank, but aren’t used.
+- **Chile: not an error of year.** Clio’s 1928–39 fit rates of December on December (League of Nations 1938/39, p. 234: 24.1% in 1932, Clio 23.6), so they look early against yearly averages. The app uses the BIS there.
+  Nothing independent was found before 1928.
+- **Also found, no effect here:** Thailand 1935–55 is a year early and Mexico from 1940 a year late, in years the app takes from other sources. Thailand 1902–37 can’t be tested.
+- **In step:** some 40 economies with a League or UN index beside them, among them Egypt, India, Peru, Finland from 1921, France, Italy, Norway, Sweden, Kenya, Cuba, Panama, Bolivia, Ceylon, Burma, Uruguay, Jamaica, Nigeria and Pakistan.
+- **Differences that aren’t shifts, left alone:** Colombia 1948–50 (the UN has 17%, 7% and 21%, the app 12%, 13% and 11%), Guatemala 1948 (6% and 13%), Morocco 1940–48, Finland 1915–19, Venezuela 1937–44.
+- **Corrects R-135**, whose report has the Dominican Republic, Northern Rhodesia and Ecuador agreeing with the UN, and Mauritius within three points.
+
+<a id="r-158"></a>
+
+### R-158 · England’s harvest-year and calendar-year prices, 1499–1769
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-156](#r-156) (2026-12-24)
+
+Clio Infra’s British rates to 1660 follow prices by harvest year (Allen’s loaf, 0.91–0.99 in the same year). The BIS index, used for 1661–1769, runs a year later than Clio’s (1735–59: 0.90 a year later, 0.01 in the same year). The app takes
+Clio’s 17.0% for 1661 and the BIS’s 3.7% for 1662, so the rise of 1661 may be counted wrongly where the two meet.
+
+- **Question:** which year does each source’s price belong to, and what should the join at 1660–61 be?
+- **Acceptance:** S1–S5, with the sources’ own words on how they date a year.
+
+<a id="r-159"></a>
+
+### R-159 · Australia’s prices, 1850–1900
+
+P3 · Suited to: Claude Code · Origin: [R-156](#r-156) (2026-12-24)
+
+The Bureau of Statistics’ table (Year Book Australia 2003, table 28.4) has Sydney’s retail prices for 1850–1900 too. The app keeps Clio Infra’s rates there, joined at 1901. The two differ, and why isn’t known.
+
+- **Question:** should Sydney’s index take the place of Clio Infra’s rates for 1850–1900?
+- **Acceptance:** S1–S5, with the difference explained first.

@@ -7559,17 +7559,51 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			['GH', 1962, 1963, 100 / 96], // was 1.17
 			['VE', 1945, 1951, 100 / 68], // was 1.34
 			['VE', 1963, 1964, 1.02], // was 1.10
-			['MU', 1957, 1960, 101 / 99] // was not joined
+			['MU', 1958, 1960, 1.01] // was not joined; 1957–60 before R-156
 		] as const)
 			expect(ratio(e, a, b) / r, `${e} ${a}–${b}`).toBeCloseTo(1, 3);
 		for (const y of [1949, 1950]) expect(value('HT', y)).toBeNull();
 		expect(tierAt(history.cpi.HT!, 1952)).toBe('B');
 		expect(tierAt(history.cpi.BO!, 1960)).toBe('A');
-		expect(tierAt(history.cpi.MU!, 1960)).toBe('C');
+		expect(tierAt(history.cpi.MU!, 1960)).toBe('B');
 		// Years outside the runs keep Clio Infra's growth.
 		expect(ratio('HT', 1953, 1954)).toBeCloseTo(1.045, 2);
 		expect(ratio('UY', 1948, 1949)).toBeCloseTo(1.045, 2);
 		expect(ratio('VE', 1951, 1952)).toBeCloseTo(0.989, 2);
+	});
+
+	it('puts Clio Infra’s misdated years right (R-156)', () => {
+		const value = (e: string, y: number) => history.cpi[e]!.values[y - history.cpi[e]!.start];
+		const rate = (e: string, y: number) => 100 * (value(e, y)! / value(e, y - 1)! - 1);
+		// Each beside the UN's own change for that year, from whole numbers.
+		for (const [e, y, r, un] of [
+			['NI', 1947, 8.07, 69 / 63],
+			['NI', 1950, 19.63, 74 / 62], // was −5.6
+			['NI', 1951, 19.66, 88 / 74],
+			['NI', 1952, 1.43, 89 / 88], // was 19.7
+			['MU', 1950, 6.06, 83 / 79],
+			['MU', 1951, 8.57, 90 / 83],
+			['MU', 1952, 7.89, 98 / 90], // was 2.4
+			['DO', 1943, 25, 63 / 51], // was 20
+			['DO', 1945, 4.02, 76 / 73], // was 16
+			['DO', 1948, 1.05, 96 / 95], // was 12.4
+			['EC', 1954, 3.06, 101 / 98], // was 6.2
+			['EC', 1956, -4.85, 98 / 103],
+			['AU', 1912, 11.32, 59 / 53], // was 0
+			['AU', 1921, -12.62, 90 / 103] // was 1.8
+		] as const) {
+			expect(Math.abs(rate(e, y) - r), `${e} ${y}`).toBeLessThan(0.02);
+			expect(Math.abs(r - 100 * (un - 1)), `${e} ${y}, UN or ABS`).toBeLessThan(1.7);
+		}
+		expect(rate('ZM', 1944)).toBeCloseTo(2.86, 1); // was 1943’s
+		expect(history.cpi.ZM!.start).toBe(1943);
+		// Ireland’s 1921 rested on 1923’s fall; the BIS index starts in 1922.
+		expect(history.cpi.IE!.start).toBe(1922);
+		// Mauritius's run is one with the later years.
+		for (let y = 1946; y <= 1963; y++) expect(value('MU', y), `MU ${y}`).toBeGreaterThan(0);
+		expect(history.places?.EC).toEqual([
+			{ from: 1952, to: 1959, place: 'Quito', kind: 'city', measure: 'basket' }
+		]);
 	});
 
 	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {
@@ -7595,7 +7629,7 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			expect(tierAt(history.cpi[e]!, y), `${e} ${y}`).toBe(tier);
 		}
 		// The years on either side keep their growth.
-		expect(rate('NI', 1960)).toBeCloseTo(-3, 1);
+		expect(rate('NI', 1960)).toBeCloseTo(-2, 1); // was −3, Clio Infra’s 1959 (R-156)
 		expect(rate('NI', 2000)).toBeCloseTo(7.07, 1);
 		expect(rate('UG', 1991)).toBeCloseTo(28.1, 1);
 		expect(rate('UG', 1994)).toBeCloseTo(10, 1);
