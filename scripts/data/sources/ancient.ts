@@ -14067,6 +14067,21 @@ const SALVADOR_SILVER_PESO: Standard[] = [
 ];
 const HONDURAS_SILVER_PESO: Standard[] = [
 	{
+		years: [1871, 1878],
+		grams: 22.5,
+		tier: 'D',
+		how: 'The nickel money of 1869 fell to 500 for one and was refused, and foreign silver came back into use. The value is that of a peso of 25 g at .900, 22.5 g of silver (derived), which the law of 1879 then adopted. The year the silver returned is inferred: the source says only that it followed the nickel.',
+		cites: [
+			read(
+				'Lazo, J. E. (1888), on the history of the coinage, reprinted in Revista de la Universidad (Tegucigalpa), February 1909, p. 73',
+				'https://tzibalnaah.unah.edu.hn/bitstream/handle/123456789/202/RUNAH190902.pdf?sequence=2&isAllowed=y',
+				'al desaparecer el níquel volvió á circular la plata, de todas partes (Chile, Perú, etc).'
+			),
+			HONDURAS_PESO_LAW
+		],
+		source: 'young-1925'
+	},
+	{
 		years: [1879, 1911],
 		grams: 22.5,
 		tier: 'C',

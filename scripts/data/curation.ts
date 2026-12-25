@@ -1255,6 +1255,19 @@ const COLOMBIA_PAPER: Record<number, string> = {
 	1904: '102.121',
 	1905: '104.741'
 };
+/** The silver peso of 0.900 per US gold dollar while silver fell, before the paper parted from it (the same). */
+const COLOMBIA_SILVER_FALLING: Record<number, string> = {
+	1876: '1.089',
+	1877: '1.067',
+	1878: '1.096',
+	1879: '1.096',
+	1880: '1.050',
+	1881: '1.059',
+	1882: '1.094',
+	1883: '1.172',
+	1884: '1.145',
+	1885: '1.145'
+};
 /** Silver pesos of 0.900 per US dollar, once the paper had parted from them (the same). */
 const COLOMBIA_SILVER: Record<number, string> = {
 	1886: '1.187',
@@ -1327,6 +1340,18 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 		note: `${v} paper pesos of the Banco Nacional to the US dollar, the year’s average.`,
 		cite: mejia(140, `${y} ${v}`)
 	})),
+	...Object.entries(COLOMBIA_SILVER_FALLING).map(([y, v]): Peg => {
+		const greenback = Number(y) <= 1878;
+		return {
+			id: 'COP',
+			to: greenback ? 'GBP' : 'USD',
+			ratio: greenback ? Number(v) * 4.8665 : Number(v),
+			years: [Number(y), Number(y)],
+			tier: 'C',
+			note: `The silver peso of 0.900, ${v} to the dollar, partly inferred from the coins’ legal equivalents. The legal peso was gold, five French francs, but silver was the money in use.${greenback ? ' The figure is for the gold dollar, so it is taken to the pound at the gold par of 4.8665 (derived): the US dollar was then paper.' : ''}`,
+			cite: mejia(140, Number(y) < 1880 ? `${y} ${v}` : [String(y), v])
+		};
+	}),
 	...Object.entries(COLOMBIA_SILVER).map(([y, v]): Peg => ({
 		id: 'COP',
 		to: 'USD',
@@ -1371,6 +1396,19 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 		tier: 'B',
 		note: 'The decree of 14 January 1871 made the peso five francs, and the notes kept perfect parity with gold: 5.04 to the pound by the coins’ gold (derived).',
 		cite: book('campos-1918', 35, 'maintinrent une parité')
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 5,
+		years: [1876, 1879],
+		tier: 'D',
+		note: 'A yearbook’s “average rate of exchange”, 4 shillings, which is also the legal value of 1871. Campos infers that the notes began to fall against gold in 1875, but gives no rate, so the peso may have been worth less.',
+		cite: read(
+			'Martin, F. (1881). The Statesman’s Year-Book. London: Macmillan, p. 559',
+			'https://archive.org/details/statesmansyearbo1881londuoft/page/559',
+			'The Peso, or Dollar = 100 Centenas . Average rate of exchange, 4s.'
+		)
 	},
 	{
 		id: 'X-PYP',
@@ -1461,6 +1499,33 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 		tier: 'B',
 		note: '18.55 paper pesos to the gold peso, the mean of the monthly averages for January to September, with the Argentine paper peso at 0.44 of the gold one (derived).',
 		cite: paraguayHandbook(181, 'Average 1919: January … 17.94 … September … 19.54')
+	},
+	{
+		id: 'X-PYP',
+		to: 'ARM',
+		ratio: Math.sqrt(19.54 * 0.44 * 14),
+		years: [1920, 1920],
+		tier: 'D',
+		note: 'No average was found for the year. The value lies between 8.60 to the Argentine paper peso in September 1919 (19.54 to the gold one, at 0.44; Schurz 1920, p. 181) and 14.0 in January 1921: their geometric mean (derived).',
+		cite: book('lon-memorandum-1926', 250, 'Number of Paraguayan pesos for one')
+	},
+	{
+		id: 'X-PYP',
+		to: 'USD',
+		ratio: (41 + 43 + 40.8 + 42.9 + 48.1 + 47.7 + 51.6 + 51.4 + 52.2 + 51.5 + 52.8 + 54.9) / 12,
+		years: [1921, 1921],
+		tier: 'B',
+		note: '48.16 paper pesos to the US dollar, the mean of the twelve monthly averages (derived). They were reckoned through Buenos Aires’s rate on New York.',
+		cite: book('lon-memorandum-1926', 250, 'Number of Paraguayan pesos for one')
+	},
+	{
+		id: 'X-PYP',
+		to: 'USD',
+		ratio: (51.3 + 49.8 + 49.8 + 51 + 49 + 50.8 + 52.1 + 52.4 + 53.3 + 52.8 + 52.1 + 50.3) / 12,
+		years: [1922, 1922],
+		tier: 'B',
+		note: '51.23 paper pesos to the US dollar, the mean of the twelve monthly averages (derived). They were reckoned through Buenos Aires’s rate on New York.',
+		cite: book('lon-memorandum-1926', 250, 'Number of Paraguayan pesos for one')
 	},
 	{
 		id: 'X-PYP',
@@ -4787,9 +4852,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'COP',
 		to: 'X-FRR',
 		ratio: 0.2,
-		years: [1871, 1885],
+		years: [1871, 1875],
 		tier: 'C',
-		note: 'Derived from a fixed rate. Colombia adopted the gold standard in 1871 with the peso at five French francs; the peg lasted until convertibility was suspended in 1886.',
+		note: 'Derived from a fixed rate. Colombia adopted the gold standard in 1871 with the peso at five French francs. Silver was the money in use, and from 1876, as it fell against gold, the silver peso’s own rate is used.',
 		cite: wiki('Colombian peso', [
 			'In 1871, Colombia adopted the gold standard, pegging the peso to the French franc at a rate of 1 peso = 5 francs.',
 			'This peg only lasted until 1886, when convertibility was suspended.'

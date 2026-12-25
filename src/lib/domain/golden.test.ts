@@ -672,12 +672,20 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'USD', 1902, 'X-COB', 1902)), 74.748, 1e-3);
 		near(amount(run(1, 'USD', 1890, 'COP', 1890)), 1.474, 1e-3);
 		near(amount(run(1, 'USD', 1855, 'COP', 1855)), 1.023, 1e-3);
+		// Silver, not the gold par, from 1876.
+		near(amount(run(1, 'USD', 1884, 'COP', 1884)), 1.145, 1e-3);
+		near(amount(run(1, 'GBP', 1877, 'COP', 1877)), 5.193, 1e-3);
 		near(amount(run(1, 'USD', 1916, 'COP', 1916)), 1.047, 1e-3);
 		// 1864: 1.070 to the gold dollar, not to the greenback.
 		near(amount(run(1, 'GBP', 1864, 'COP', 1864)), 5.207, 1e-3);
 		near(amount(run(1, 'ARM', 1913, 'X-PYP', 1913)), 6.82, 1e-3);
 		near(amount(run(1, 'GBP', 1873, 'X-PYP', 1873)), 5.044, 1e-3);
 		near(amount(run(1, 'ARM', 1942, 'X-PYP', 1942)), 77, 1e-3);
+		near(amount(run(1, 'USD', 1921, 'X-PYP', 1921)), 48.158, 1e-3);
+		near(amount(run(1, 'USD', 1922, 'X-PYP', 1922)), 51.225, 1e-3);
+		near(amount(run(1, 'ARM', 1920, 'X-PYP', 1920)), 10.971, 1e-3);
+		near(amount(run(1, 'GBP', 1877, 'X-PYP', 1877)), 5, 1e-3);
+		expect(run(1, 'X-HNP', 1875, 'USD', 1875)).toMatchObject({ tier: 'D' });
 		near(amount(run(1, 'USD', 1944, 'PYG', 1944)), 3.09, 1e-3);
 		expect(run(1, 'CRC', 1917, 'USD', 1917)).toMatchObject({ tier: 'D' });
 		expect(run(1, 'COP', 1850, 'GBP', 1850).ok).toBe(true);
@@ -908,7 +916,7 @@ describe('golden: historical exchange rates', () => {
 			['X-NOR', 1850, 'X-DKR', 2],
 			['CHF', 1851, 'X-FRR', 1],
 			['X-GRR', 1870, 'X-FRR', 1],
-			['COP', 1880, 'X-FRR', 5],
+			['COP', 1873, 'X-FRR', 5],
 			['VEB', 1880, 'X-FRR', 1],
 			['BGO', 1885, 'X-FRR', 1],
 			['HTG', 1900, 'X-FRR', 5],

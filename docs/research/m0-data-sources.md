@@ -2889,8 +2889,9 @@ Nicaragua's córdoba for 1930–45, from its decrees in La Gaceta (as Justia tra
 
 ### Colombia, Paraguay and Costa Rica (2026-12-24, R-136)
 
-- **Colombia:** Mejía and Parra-Montoya (2022), "Currency in Colombia, 1850–1923", _Investigaciones de Historia Económica_ 18, Table 1: pesos of each kind to the US dollar, yearly from 1853. Copyright the Asociación Española de Historia Económica; cited for facts. It gives `COP` for 1853–70, 1886–99, 1905–06 and 1915–18, and the paper peso `X-COB` (1886–1905). For 1847–52, Ocampo's essay in Sánchez (1994).
-- **Paraguay:** Campos's Paris thesis (1918) and Schurz's US handbook (1920), both on the Internet Archive and in the public domain in the United States, for 1856–1919 with Mulhall (1892) and Prado (2024); the League of Nations' yearbooks for 1935–45.
+- **Colombia:** Mejía and Parra-Montoya (2022), "Currency in Colombia, 1850–1923", _Investigaciones de Historia Económica_ 18, Table 1: pesos of each kind to the US dollar, yearly from 1853. Copyright the Asociación Española de Historia Económica; cited for facts. It gives `COP` for 1853–70, 1876–99 (silver from 1876), 1905–06 and 1915–18, and the paper peso `X-COB` (1886–1905). For 1847–52, Ocampo's essay in Sánchez (1994).
+- **Paraguay:** Campos's Paris thesis (1918) and Schurz's US handbook (1920), both on the Internet Archive and in the public domain in the United States, for 1856–1919 with Mulhall (1892) and Prado (2024); the League of Nations' yearbooks for 1935–45. For 1876–79 the Statesman's Year-Book of 1881; for 1921–22 the League's Memorandum on Currency 1913–1925, vol. II, p. 250.
+- **Honduras:** Lazo's article of 1888, reprinted in the _Revista de la Universidad_ (Tegucigalpa) of February 1909 and read from the university's scan, for the return of silver before 1879.
 - **Costa Rica:** 1914, 1917, 1919 and 1920 read off Young's chart (1925, p. 223).
 
 Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16-colombia-paraguay-and-costa-rica-2026-12-24).

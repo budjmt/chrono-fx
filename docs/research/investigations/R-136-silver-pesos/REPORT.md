@@ -434,8 +434,32 @@ Still open on 2026-12-20, with what was found (Colombia, Paraguay and Costa Rica
 
 Still open:
 
-- **Paraguay, 1865–1870, 1876–1879 and 1890**: nothing found. For the war years Campos says only that the notes lost nearly all their value.
-- **Paraguay, 1920–1922**: the League's Memorandum on Currency 1913–1925 (p. 48) has the dollar's cost each December as 232, 345 and 316% of "the pre-war exchange rate", which it doesn't state. Its second volume may.
-- **Colombia, 1876–1885**: already filled with the gold par of five francs, but the peso in use was silver, and up to 15% below par by 1884 (Ocampo, p. 12). Mejía and Parra-Montoya's silver peso (1.145 in 1884) would be nearer. Not changed.
-- **Honduras, 1862–1878**, and **Uruguay, 1949–1951** (left open by the user's decision): as in §15.
+- **Paraguay, 1865–1870 and 1890**: no rate; see §17.
+- **Paraguay, 1876–1879 and 1920–1922**: filled since, in §17.
+- **Colombia, 1876–1885**: moved to silver since, by the user's decision (§17).
+- **Honduras, 1862–1870** (1871–1878 are filled in §17), and **Uruguay, 1949–1951** (left open by the user's decision): as in §15.
 - Not used: the Banco de la República's repository answers with a bot check, so Urrutia and Arrubla's tables were not read there.
+
+## 17. Colombia's silver, and more of Paraguay and Honduras (2026-12-24)
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Colombian peso (`COP`) | 1876–1885 | the silver peso of .900: 1.089, 1.067, 1.096, 1.096, 1.050, 1.059, 1.094, 1.172, 1.145, 1.145 to the US gold dollar | C | Mejía and Parra-Montoya (2022), Table 1 |
+| Paraguayan peso (`X-PYP`) | 1876–1879 | 4 shillings, 5 to the pound | D | Statesman's Year-Book 1881, p. 559 |
+| | 1920 | 10.97 to the Argentine paper peso (derived) | D | between Schurz (1920), p. 181, and the League, p. 250 |
+| | 1921, 1922 | 48.16 and 51.23 to the US dollar, the means of monthly averages (derived) | B | League of Nations, Memorandum on Currency 1913–1925, vol. II, p. 250 |
+| Honduran peso (`X-HNP`) | 1871–1878 | 22.5 g of silver, foreign pesos of 25 g at .900 (derived) | D | Lazo (1888) in _Revista de la Universidad_, February 1909, p. 73; Young (1925) |
+
+- **Colombia.** The user chose silver on 2026-12-24. The legal peso was gold, five francs, and the app had used that par; silver was the money in use, up to 15% below par by 1884 (Ocampo, p. 12). 1871–1875 keep the par. For 1876–1878 the figures go to the pound at 4.8665 gold dollars, as in §16.
+- **Paraguay, 1876–1879.** The yearbook's rate equals the legal value of 1871 and may only repeat it. Campos (pp. 36–37) infers a fall from 1875, as the customs then took notes at a daily rate, but gives none.
+- **Paraguay, 1920.** The League's table on p. 48 puts the dollar in December 1920 at 232% of its pre-war cost. Its December 1921 and 1922 figures (345 and 316%) against 54.9 and 50.3 pesos put that cost at 15.9, so December 1920 was about 36.9 to the dollar (derived). That is above the year's mean used here, as it should be in a year when the peso was falling.
+- **Honduras.** Lazo, who directed the mint, says the nickel money of 1869 passed at 100 for one within a month, then at 500, and was then refused, and that silver "de todas partes (Chile, Perú, etc)" came back. He gives no year. 1871 is inferred.
+
+Still open:
+
+- **Paraguay, 1865–1870**: Campos says only that the war's notes lost nearly all their value and were written down by decree.
+- **Paraguay, 1890**: Bourgade la Dardye's _Le Paraguay_ (1889), p. 450, says the notes were dragged down with Argentina's, but never below 180 for 100 in gold, "aux plus mauvais jours". That is about 1889 and only a limit; the 1889 value in the app (5 to the pound, D) may be too high. No rate for 1890.
+- **Honduras, 1862–1870**: provisional copper, then nickel, both falling; Lazo gives no rate against silver for the copper.
+- **Uruguay, 1949–1951**: left open by the user's decision.
+
+A lead on values already in the app: Mulhall's _Manual de las repúblicas del Plata_ (1876), p. 329, says that Paraguay's paper peso was worth 60 to 80 hard centavos about 1860. The app carries the decree's rating through 1860–1864 (D), which would then be too high. Not changed.
