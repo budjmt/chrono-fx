@@ -3249,6 +3249,45 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
+		ratio: 5,
+		years: [1876, 1881],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the rate both in 1875 and in 1882. No rate dated in these years was found.',
+		cite: read(
+			'Lansdell, H. (1885). Russian Central Asia, vol. 2, p. 324',
+			'https://archive.org/details/russiancentrala00lansgoog',
+			'for 32 tengas, which they called 12s. 10d. a batman'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1882, 1882],
+		tier: 'C',
+		note: 'Derived from a price near Khiva in 1882: 32 tenga, or 12s. 10d., with the ruble at 2s.: 20 kopeks each.',
+		cite: read(
+			'Lansdell, H. (1885). Russian Central Asia, vol. 2, p. 324',
+			'https://archive.org/details/russiancentrala00lansgoog',
+			'for 32 tengas, which they called 12s. 10d. a batman'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 14,
+		years: [1898, 1898],
+		tier: 'D',
+		note: 'Derived from 14 kopeks, at which Russian bank branches took the coin from April 1898. It is an official rate: in 1902 the coin passed at 18 kopeks, so the market may have given more.',
+		cite: read(
+			'Amonova, F. (2025). Evolution of the Monetary Policy in the Khiva Khanate. American Journal of Social Sciences and Humanity Research 5 (4), p. 190',
+			'https://inlibrary.uz/index.php/ajsshr/article/view/84505',
+			'the bank branches began accepting the Khiva silver tanga at a rate of 14 kopecks per coin'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
 		ratio: 5 / 0.9,
 		years: [1902, 1902],
 		tier: 'C',

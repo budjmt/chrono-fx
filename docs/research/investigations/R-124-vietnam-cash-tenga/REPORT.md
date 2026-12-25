@@ -355,3 +355,28 @@ The two statistical yearbooks were already held for the piastre; the others are 
 - _Revue indo-chinoise_ 1925, pp. 73–78: prices and silver in strings under the Lê, before the quan's first year here (1812).
 
 **Nothing found** in the _Revue indo-chinoise_ of 1921, Bagot's _La situation financière de l'Annam_ (1928) or Rouilly's _La commune annamite_ (1929). _Les impôts en Annam_ (1910) did not open under the number noted. Searches for the Khivan and Kokandi tenga in Russian gave nothing else dated in full view. _Trudy Vostochnago otdeleniya_, vol. 2, has Saveliev's list of Khudayar's coins (pp. 125–127), without values.
+
+## Eighth pass: Khiva, 1876–82 and 1898 (2026-12-24)
+
+| Year | Place | Kopeks to the tenga | Source | Quotation | Used |
+| --- | --- | --- | --- | --- | --- |
+| 1882 | near Khiva | 20 (derived: 12s. 10d. is 154d.; 154 / 32 = 4.81d., with 100 kopeks at 24d.) | Lansdell, _Russian Central Asia_ (1885), vol. 2, p. 324, image | "The oil sold, they said, for 32 tengas, which they called 12s. 10d. a batman" | C |
+| about 1885 | Khiva | 20 | the same, vol. 1, table of money, text; from the _Turkistan Kalendar_ and others | "Tenga or kokan (60 pul)"; "20 kopecks" | supports 1882 |
+| 1876–81 | Khiva | 20 | between 20 in 1875 and 20 in 1882 | – | D |
+| from April 1898 | Russian bank branches | 14 | Amonova (2025), p. 190, citing the National Archive of Uzbekistan, И-2, list 1, item 98; the publisher's web text | "Starting in april 1898, the bank branches began accepting the Khiva silver tanga at a rate of 14 kopecks per coin" | D |
+
+Lansdell counts the ruble at 2s. (his vol. 1, table heading, and vol. 2, p. 285, "121 roubles, or £12 2s.").
+1898 is a bank's buying rate. After 1903 the treasury gave 15 kopeks while the market gave 19 to 20½ (Becker, p. 161), so the market of 1898 may have been higher. It is D for that reason.
+
+**Not used**
+
+- 1895: the State Bank took "one Bukhara or Khiva coin at a rate of 12 kopecks" (Amonova, p. 190). Bukhara's own market rate was 14½ that year, so 12 is known to be low.
+- 1897: Colonel Galkin "recommended" 14.3 to 14.8 kopeks (the same page). It is advice, not a rate.
+- 1918–20: "the value of 1 Khiva tanga at 14 rubles", unofficially 25 (the same page, from Tursunov 1950). Which coin and which rubles is not said, and the khanate's notes give 5 tenga to the ruble.
+- 1883–97 and 1899–1901 stay empty: the rate fell and rose, and no figure shows how.
+- Lansdell, vol. 2, p. 285: 550 Bukharan tenga for 121 rubles at Khiva in 1882, 22 kopeks each. Bukhara's 20 is kept.
+
+**The quan in 1917:** _Le Courrier colonial_, 27 April 1917 (EC), says the rate moved "progressivement et sans arrêt" for some months, with no figure.
+
+**Lead:** Pochekaev, _Rossiiskii faktor pravovogo razvitiya Srednei Azii_ (2nd ed., 2026), section on fixing the tenga's rate, from about p. 197. The publisher's free file is a preview without it. It may have the market rates of 1893–1908.
+**Nothing found:** web searches for Bukhara's rate in 1920–23 and Kokand's before 1866. Nalivkin's history of Kokand (1886) puts 2 tenga at 40 kopeks, his own gloss on an earlier story.
