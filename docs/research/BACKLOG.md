@@ -52,7 +52,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | blocked    | Claude Code |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | blocked    | Claude Code |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | done       | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | done       | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
@@ -883,6 +883,10 @@ archive.org (Leiden's collection), found by searching the full text in French.
 - **Would improve what was filled:** the National Bank of Serbia's reports for 1914–20, the _Annuaire économique et financier du Maroc_ (1917; 1920–21, pp. 284–295), and Băicoianu (1919). All need a library.
 - **Dead ends:** gallica.bnf.fr tests for bots and was left alone. digi.econbiz.de's robots.txt bars its texts. The National Bank of Serbia's brochures give no rates for the war.
 - **Reviewed 2026-12-25 by Claude Code:** the figures of Serbia 1915–18, Romania 1915–17 and Morocco 1904–09 were read again in the theses. **Status:** `blocked`, for Liberia only. Iceland is [R-169](#r-169).
+
+**Closed 2026-12-25 by Claude Code** (commit `R-014: Brown's history of Liberia…`). Brown's _Economic History of Liberia_ (1941) was read on loan, in the chapter that covers these years (pp. 142–147, 152–157 and 162–169). It gives no rate for
+1900–07: only that after the Grebo war "paper currency fell seventy-five per cent below par value" (p. 144; the low of 1893, already used), that "paper money was not of sound value" (p. 145), and that traders held government paper bought
+"considerably below par" (pp. 168–169). So **Liberia's paper dollar stays blank for 1900–02, 1904 and 1907**: no figure found, and no lead left. Reopen it if one turns up.
 
 <a id="r-015"></a>
 
