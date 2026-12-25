@@ -18,6 +18,12 @@
  *   40 (Vidal and Luis 2024), 72 and 170 (Luis 2023). elTOQUE's daily line, in
  *   de Miranda's article (Cuban Horizon, Columbia Law School), runs from 40 on 31 December 2020 to 67 on
  *   25 October 2021. In 2022 the rate came near 200 before it fell back (Luis 2023).
+ * - North Korea 2003–09: one or two readings a year in table 3-4 of Lee, Nam and Choi (KDI, 2024).
+ * - North Korea 2010–22: read off that report's charts, which average each month's reports from Pyongyang,
+ *   Sinuiju and Hyesan. 2010–13: the price of rice in won over its price in dollars, month by month
+ *   (figure 3-4), as the report worked out the second from the first at the market's rate. 2014–22: the
+ *   dollar line itself (figure 3-5).
+ * - North Korea 2023–25: the yearly averages printed in KDI's Review of the North Korean Economy (2026).
  */
 import type { CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, doc } from '../cite.js';
@@ -31,7 +37,9 @@ export const MARKET_YEAR_SOURCES = [
 	'imf-cr-17-73',
 	'imf-cr-22-266',
 	'imf-cr-25-189',
-	'imf-cr-26-150'
+	'imf-cr-26-150',
+	'kdi-2024-06',
+	'kdi-review-2026-01'
 ];
 
 /** The figures quoted, and what the charts are where they are read off a line. */
@@ -65,7 +73,17 @@ export const MARKET_YEAR_CITES = [
 	book('imf-cr-17-73', 20, ['Parallel market rate', '(South Sudanese Pound per U.S. Dollar)']),
 	book('imf-cr-22-266', 46, 'Exchange Rate Developments: January 2017 – January 2022'),
 	book('imf-cr-25-189', 5, 'Parallel Market Premium'),
-	book('imf-cr-26-150', 34, 'Parallel BIF/USD EOP')
+	book('imf-cr-26-150', 34, 'Parallel BIF/USD EOP'),
+	book('kdi-2024-06', 105, ['1,200', '2,500', '3,824']),
+	book('kdi-2024-06', 107, '3개 지역 쌀 가격과 달러 환율을 월별 평균값으로 환산 후 계산함'),
+	book('kdi-2024-06', 108, '북한 시장 달러 및 위안 환율 추이(2014. 1~2024. 8)'),
+	// The checks on the chart's readings: 8,150 won on average in 2014–19, and 14.1% more in 2023 than in 2022.
+	book('kdi-2024-06', 116, '8,150'),
+	book('kdi-review-2026-01', 32, ['8,325', '13,709', '28,355', '(14.1%)']),
+	doc(
+		'piie-2010-won',
+		'one week to convert a limited amount of their old currency to the new currency at a rate of 100:1'
+	)
 ].map((cite, i) => ({ label: `Market years ${i}`, cite }));
 
 const n = (x: number) =>
@@ -136,6 +154,28 @@ const ends = (year: Year, from: number, to: number) =>
 		`halfway between about ${from} pesos at the start of the year and ${to} at its end, for want of an average`,
 		'D'
 	);
+
+/** North Korea. Until the reform of 30 November 2009 the won was the old one, 100 of which became one new one. */
+const OLD_WON =
+	' These are won from before the reform of 30 November 2009, when 100 of them became one new won.';
+const readings = (value: number, when: string, other: number) => ({
+	value,
+	source: 'kdi-2024-06',
+	tier: 'D' as const,
+	note: `What a dollar cost on North Korea’s markets ${when}, from reports the Korea Development Institute put together. No average for the year was found. The official rate was ${other}.${OLD_WON}`
+});
+const kdiChart = (value: number, other: number, how = '', tier: Tier = 'C') => ({
+	value,
+	source: 'kdi-2024-06',
+	tier,
+	note: `What a dollar cost on the markets of Pyongyang, Sinuiju and Hyesan: the year’s average, read off a chart by the Korea Development Institute${how}. The official rate was ${other}.`
+});
+const BY_RICE = ' from the price of rice in won and in dollars';
+const asiaPress = (value: number, dailyNk: string, other: string) => ({
+	value,
+	source: 'kdi-review-2026-01',
+	note: `What a dollar cost on the markets of North Korea’s northern provinces: the year’s average of AsiaPress’s reports, as the Korea Development Institute prints it. Daily NK’s reports give ${dailyNk}. ${other}`
+});
 
 const LILONGWE = 'in Lilongwe';
 const TRIPOLI = 'in Tripoli';
@@ -235,6 +275,40 @@ const YEARS: Record<
 		2023: eclac(2023, 212, ' to November'),
 		2024: eclac(2024, 325),
 		2025: eclac(2025, 375, ' to November')
+	},
+	// July 2002: 150 on the market and officially. The chart's 2014–19 average 8,145, against the 8,150
+	// printed (p. 116), its 2023 8,325 against 8,332, and its 2022 7,308 against the 7,302 that the printed
+	// rise to 2023 gives. AsiaPress's own reports average 8,501, 8,224, 5,968 and 7,221 for 2019–22: within
+	// 5% of it. In 2010 the monthly rate went from about 200 to 2,000, and the rice line is near the axis.
+	KPW: {
+		2003: readings(778.5, 'in April and July 2003, 670 and 887 won', 150),
+		2004: readings(1333, 'in March and August 2004, 1,200 and 1,466 won', 150),
+		2005: readings(2470, 'in June and August 2005, 2,500 and 2,440 won', 138),
+		2006: readings(2825, 'in April and December 2006, 2,500 and 3,150 won', 141),
+		2007: readings(3300, 'in October 2007', 139),
+		2008: readings(3200, 'in May 2008', 139),
+		2009: readings(3824, 'in October 2009', 139),
+		2010: kdiChart(
+			1260,
+			101,
+			`${BY_RICE}, to within about a tenth. It rose from a few hundred won to about 2,000 in the year`,
+			'D'
+		),
+		2011: kdiChart(3210, 96, BY_RICE),
+		2012: kdiChart(5320, 100, BY_RICE),
+		2013: kdiChart(8320, 99, BY_RICE),
+		2014: kdiChart(7990, 99),
+		2015: kdiChart(8370, 108),
+		2016: kdiChart(8190, 108),
+		2017: kdiChart(8070, 108),
+		2018: kdiChart(8130, 105),
+		2019: kdiChart(8120, 108),
+		2020: kdiChart(7980, 107),
+		2021: kdiChart(5850, 107),
+		2022: kdiChart(7310, 109),
+		2023: asiaPress(8325, '8,332', 'The official rate was 110.'),
+		2024: asiaPress(13709, '13,120', 'The official rate was 110.'),
+		2025: asiaPress(28355, '28,966', 'The official rate was 110 the year before.')
 	},
 	// 2022: 565 on the market, 547 officially.
 	SDG: {

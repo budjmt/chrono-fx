@@ -2494,6 +2494,18 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on Burundi’s parallel market in 2024 and 2025, the average of the month-end figures read off a chart in an IMF report. The survey used for earlier years stops in April 2024.'
 	},
+	'kdi-2024-06': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on North Korea’s markets from 2003 to 2022, because the official rate was far lower. From 2010 it is the year’s average in Pyongyang, Sinuiju and Hyesan, read off charts. Before that it is one or two reports a year, rated D. The reports come from people inside the country, and nobody can check them there. The price of rice in the same three cities, for “In rice”, comes from it too.'
+	},
+	'kdi-review-2026-01': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on North Korea’s markets in 2023, 2024 and 2025, the yearly averages of AsiaPress’s reports from the northern provinces. The average of Daily NK’s reports from three cities is within 5% of it. Used because the official rate was far lower.'
+	},
 	'wfp-market-years': {
 		group: 'fx',
 		tier: 'C',

@@ -140,7 +140,15 @@ export const UN_FILLS: {
 	{
 		country: 'D.P.R. of Korea',
 		id: 'KPW',
-		years: [2002, 2024],
+		years: [2002, 2002],
+		tier: 'D',
+		note: 'The official rate. It was raised to the market’s level in the summer, but by April 2003 a dollar cost 670 won on the market.'
+	},
+	{
+		// The market's rates take these years (market-years.ts).
+		country: 'D.P.R. of Korea',
+		id: 'KPW',
+		years: [2003, 2024],
 		tier: 'D',
 		note: 'The official rate. Markets in North Korea quote a dollar at many times this price.'
 	},

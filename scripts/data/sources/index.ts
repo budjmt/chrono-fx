@@ -6764,6 +6764,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1bdiea2026001.pdf'
 		}
 	},
+	'kdi-2024-06': {
+		id: 'kdi-2024-06',
+		name: 'Korea Development Institute, Market Price System in North Korea (2024)',
+		url: 'https://www.kdi.re.kr/research/reportView?pub_no=18854',
+		license: 'KOGL type 3 (credit, no changes); figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Lee, S., Nam, J. & Choi, J. Y.',
+			date: '2024',
+			title: '북한의 시장가격체계 분석과 정책적 시사점',
+			container: 'KDI Research Monograph 2024-06',
+			detail:
+				'table 3-4, p. 105, and figures 3-4 and 3-5, pp. 107–108, from Daily NK and others; read from a copy in the user’s cache. The yearly averages are ChronoFX’s',
+			url: 'https://www.kdi.re.kr/research/reportView?pub_no=18854'
+		}
+	},
+	'kdi-review-2026-01': {
+		id: 'kdi-review-2026-01',
+		name: 'Korea Development Institute, Review of the North Korean Economy, January 2026',
+		url: 'https://www.kdi.re.kr/research/monNorth?pub_no=19058',
+		license: 'KOGL type 1 (credit)',
+		ref: {
+			type: 'article',
+			author: 'Nam, J.',
+			date: '2026',
+			title: '2025년 북한 시장 환율⋅물가 평가 및 전망',
+			container: 'KDI 북한경제리뷰, January 2026',
+			detail: 'tables 1 and 2, pp. 32 and 37, from AsiaPress and Daily NK',
+			url: 'https://www.kdi.re.kr/research/monNorth?pub_no=19058'
+		}
+	},
 	'wfp-market-years': {
 		id: 'wfp-market-years',
 		name: 'World Food Programme, food prices (exchange rate, unofficial): yearly averages',

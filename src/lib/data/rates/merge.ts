@@ -30,6 +30,7 @@ export const OFFICIAL_ONLY_NOTES = {
 const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
 	SSP: 'This is the official rate. On the market a dollar cost about a quarter more in November 2026, 7,753 pounds, by the World Food Programme’s survey.',
 	LYD: 'This is the official rate. On the market in Tripoli a dollar cost about half as much again in October 2026, 9.89 dinars, by the World Food Programme’s survey.',
+	KPW: 'This is the official rate. On North Korea’s markets a dollar cost about 500 times as much in December 2026, 65,000 won, by AsiaPress’s weekly reports.',
 	VES: 'This is the official rate. On the parallel market a dollar cost about a sixth more in December 2026, 1,101 bolívares on the 10th, by xjp.cl’s daily figures.',
 	ETB: 'This is the official rate. On the parallel market a dollar cost about an eighth more in May 2026, close to 180 birr, by the UN Development Programme’s economic profile.'
 };

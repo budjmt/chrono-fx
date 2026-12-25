@@ -8705,3 +8705,40 @@ describe('golden: rice in Korea, in yang (R-051, R-149)', () => {
 			expect(run(1, 'X-KRJ', y, 'X-KRJ', 1745, 'rice').ok).toBe(false);
 	});
 });
+
+describe('golden: North Korea’s markets (R-008, R-021)', () => {
+	it('takes the market’s rate from 2003, and the old won before the reform of 2009', () => {
+		// 3,824 old won in October 2009; about 1,260 new ones on average in 2010.
+		for (const [year, perUsd, tier] of [
+			[2003, 778.5, 'D'],
+			[2009, 3824, 'D'],
+			[2010, 1260, 'D'],
+			[2014, 7990, 'C'],
+			[2023, 8325, 'C'],
+			[2025, 28355, 'C']
+		] as const) {
+			const r = run(perUsd, 'KPW', year, 'USD', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r.ok && r.tier).toBe(tier);
+		}
+	});
+
+	it('says what the official rate was, and that the older won is another one', () => {
+		const s = history.fx.KPW!;
+		const note = (y: number) =>
+			history.notes![s.segments.find(([from, to]) => from <= y && y <= to)![4]!]!;
+		expect(note(2009)).toMatch(/official rate was 139.*100 of them became one new won/);
+		expect(note(2025)).toMatch(/AsiaPress.*Daily NK’s reports give 28,966/);
+	});
+
+	it('has the price of rice from 2010, and no general price index', () => {
+		const r = run(5595, 'KPW', 2023, 'KPW', 2025, 'rice');
+		expect(amount(r)).toBeCloseTo(15361, 6);
+		expect(r.ok && r.tier).toBe('C');
+		const first = run(790, 'KPW', 2010, 'KPW', 2011, 'rice');
+		expect(first.ok && first.tier).toBe('D');
+		// 2009's prices are in the old won.
+		expect(run(1, 'KPW', 2009, 'KPW', 2011, 'rice').ok).toBe(false);
+		expect(history.cpi.KP).toBeUndefined();
+	});
+});

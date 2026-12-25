@@ -46,6 +46,7 @@ import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
 import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
 import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
+import { NORTH_KOREA_RICE_CITES } from './sources/north-korea-rice.js';
 import { MARKET_YEAR_CITES } from './sources/market-years.js';
 import { SUZHOU_RICE_CITES } from './sources/suzhou-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
@@ -246,6 +247,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...DANZIG_CITES,
 		...CN_OCC_CITES,
 		...MARKET_YEAR_CITES,
+		...NORTH_KOREA_RICE_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...CITY_CITES,
 		...SECOND_PASS_CITES,

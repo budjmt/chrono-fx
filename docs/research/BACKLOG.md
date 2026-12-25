@@ -558,10 +558,15 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
 
 **Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Status:** `blocked`. It would be unblocked by any of these:
 
-- North Korea, Eritrea, Turkmenistan and Burundi: a new open feed, or FEWS NET covering Burundi again.
+- Eritrea, Turkmenistan and Burundi: a new open feed, or FEWS NET covering Burundi again.
 - Ethiopia: new rows from the World Food Programme or FEWS NET.
 - Burma: terms of reuse from its central bank for the dealers' rate (a letter).
 - Cuba by day: a key and a licence from elTOQUE (a letter).
+
+**North Korea, 2003–25, 2026-12-25 by Claude Code** (commit `R-008, R-021: …`): the won takes the market's rate in place of the official one: single reports for 2003–09 (D), averages read off charts for 2010 (D)
+and 2011–22 (C), and printed averages for 2023–25 (C). Sources: two publications of the Korea Development Institute ([m0-data-sources](m0-data-sources.md), "North Korea's markets"). The official figure is in each note.
+A current rate exists: [AsiaPress](https://www.asiapress.org/korean/nk-korea-prices/) publishes one each week (65,000 won on 18 December 2026; the official rate is 130). Its site says "All Rights Reserved"; no terms of reuse were found on it.
+Daily NK's terms forbid use in databases, so its own page isn't used.
 
 <a id="r-009"></a>
 
@@ -1099,6 +1104,15 @@ The Falklands and Saint Helena wait for the letters.
 - **Lim and Moon (2024):** the journal's site still has a faulty certificate, and its other address gives 404.
 - **Status:** `blocked`. It would be unblocked by a person downloading the institute's report or Lim and Moon's article (North Korea), the two governments' permission ([OUTREACH](OUTREACH.md) 1 and 2; the islands), or
   a statistics office's household index for 1981–84 and early 1990 from a library (East Germany).
+
+**North Korea, 2026-12-25 by Claude Code** (commit `R-008, R-021: …`): the user downloaded the institute's report. It prints no price index, and its author writes that "data limitations make it difficult to construct a
+comprehensive measure such as the consumer price index" ([Nam 2026](https://www.kdi.re.kr/eng/research/dprkView?art_no=3796), p. 59). So North Korea still has no general price index, and a rice price isn't shown as one.
+Rice in three cities, 2010–25, is added for "In rice" with the won (C; 2010 D). [Monthly prices of six goods and currencies, 2023–25](investigations/R-021-economies-without-prices/2026-12-25-north-korea-markets.csv).
+
+- **What would give an index:** the Bank of Korea's [Issue Note 2026-32](https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067249&menuNo=200433) (Lim Song, 1 December 2026). It gives a rise in market prices of 63.1% in 2025, so it has
+  an index, probably Lim and Moon's (inferred). The page is open, but the site's robots.txt keeps programs out of `/fileSrc/`, where the PDF is: a person has to download it.
+- **Dead ends:** Lim and Moon's article (the journal's address gives 404); East Asia Forum (403).
+- **State prices** are a separate matter: table 2-5 of the report compares official and black-market prices in 1991 only.
 
 <a id="r-022"></a>
 

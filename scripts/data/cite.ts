@@ -1716,6 +1716,14 @@ export const DOCS: Record<
 		text: 'https://www.cambridge.org/core/product/1086A26D58D4B72FF84F21A57A2F2794/core-reader',
 		html: true
 	},
+	// R-008: North Korea's redenomination of 30 November 2009. Quoted only.
+	'piie-2010-won': {
+		citation:
+			'Peterson Institute for International Economics, “North Korea’s Failed Currency Reform” (2010)',
+		url: 'https://www.piie.com/commentary/op-eds/north-koreas-failed-currency-reform',
+		text: 'https://www.piie.com/commentary/op-eds/north-koreas-failed-currency-reform',
+		html: true
+	},
 	'luis-2023': {
 		citation:
 			'Luis, L. R. (6 January 2023). Inflation and Macro Policies in Cuba. Association for the Study of the Cuban Economy',
@@ -6721,6 +6729,21 @@ export const BOOKS = {
 			'International Monetary Fund, Republic of South Sudan: 2022 Article IV Consultation (IMF Country Report No. 22/266)',
 		url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1ssdea2022001.pdf',
 		file: '.cache/books/imf-cr-22-266.pdf',
+		offset: 5
+	},
+	// R-008, R-021. Read from a copy in the user's cache; its file has a text layer.
+	'kdi-2024-06': {
+		citation:
+			'Lee, S., Nam, J. & Choi, J. Y. (2024). 북한의 시장가격체계 분석과 정책적 시사점 (Market Price System in North Korea: Policy Perspectives). KDI Research Monograph 2024-06',
+		url: 'https://www.kdi.re.kr/research/reportView?pub_no=18854',
+		file: '.cache/books/kdi-18854-2.pdf',
+		offset: 13
+	},
+	'kdi-review-2026-01': {
+		citation:
+			'Nam, J. (2026). 2025년 북한 시장 환율⋅물가 평가 및 전망 (North Korea’s market exchange rates and prices in 2025). KDI 북한경제리뷰, January 2026',
+		url: 'https://www.kdi.re.kr/research/monNorth?pub_no=19058',
+		file: '.cache/books/kdi-review-2026-01.pdf',
 		offset: 5
 	},
 	'imf-cr-26-150': {

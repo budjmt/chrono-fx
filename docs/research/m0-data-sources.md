@@ -3762,6 +3762,30 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Left as they are:** Lithuania's 1923 (10.05 litai, from two months; Norway's yearbooks would give 10.2 or 10.4), and Uruguay's change of basis in 1945, from the League's rate to the exporters' average.
 - **Not checked again:** Romania 1917–18, Luxembourg 1941 and Serbia 1920.
 
+## North Korea's markets (2026-12-25, R-008, R-021)
+
+- **Sources:** Lee, Nam and Choi, [_Market Price System in North Korea_](https://www.kdi.re.kr/research/reportView?pub_no=18854) (KDI Research Monograph 2024-06; read from a copy in the user's cache), marked
+  "공공누리 제3유형 : 출처표시 + 변경금지" (credit, no changes): figures cited as facts. [KDI's Review of the North Korean Economy, January 2026](https://www.kdi.re.kr/research/monNorth?pub_no=19058), "제1유형 : 출처표시" (credit only).
+  Both rest on reports by Daily NK and AsiaPress from people inside the country.
+- **2003–09 (D):** table 3-4 (p. 105) has one or two months a year. Two are averaged (derived). These are old won: on 30 November 2009 the state exchanged "a limited amount" at 100 to 1 (Peterson Institute).
+- **2010–13:** figure 3-4 (1) (p. 107) draws rice in won and in dollars, the second worked out from the first at the market's rate. The rate is one over the other, month by month (derived). The charts are pictures, read by pixel:
+  about 52 won and 0.8 cents a pixel. 2010 is D, as its first months lie near the axis.
+- **2014–22 (C):** the dollar line of figure 3-5 (p. 108), 60 won a pixel.
+
+| Check                      | Read off the chart | Printed or worked out from print |
+| -------------------------- | ------------------ | -------------------------------- |
+| Dollar, average of 2014–19 | 8,145              | 8,150 (table 3-5, p. 116)        |
+| Dollar, 2022               | 7,308              | 7,302 (8,332 over 1.141)         |
+| Dollar, 2023               | 8,325              | 8,332 (Review, table 1, p. 32)   |
+| Rice, average of 2014–19   | 5,047              | 5,029 (table 3-5)                |
+| Rice, 2022                 | 5,584              | 5,567 (5,595 over 1.005)         |
+| Rice, 2023                 | 5,592              | 5,595 (Review, table 2, p. 37)   |
+
+- **The highest months don't match:** the charts reach 8,950 won for a dollar and 6,440 for rice, where table 3-5 prints 8,774 and 6,087 as the maximum. The report doesn't say why. The averages agree.
+- **2023–25 (C):** AsiaPress's yearly averages, 8,325, 13,709 and 28,355 won; Daily NK's are 8,332, 13,120 and 28,966. The monthly tables of the Review (pp. 99–100) give the same averages.
+- **Rice (2010–25):** `north-korea-rice.ts`, Daily NK's three cities throughout, for "In rice" only. 2009 is left out, as its prices are in old won.
+- **2002 stays official:** 150 won in July, on the market and officially.
+
 ## Venice's prices and its lira's silver (2026-12-25, R-153)
 
 - **Source:** Buscemi and Ridolfi (2026), doi:10.1093/ereh/heag002, and its supplement (`Data.xlsx`, `Online Appendix.docx`), read from a copy in the user's cache. The article is CC BY 4.0. The supplement states no terms of its own.
