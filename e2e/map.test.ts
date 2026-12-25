@@ -271,3 +271,40 @@ test('the map has no accessibility violations', async ({ page }) => {
 	const { violations } = await wcag(page).include('dialog[open]').analyze();
 	expect(violations).toEqual([]);
 });
+
+test.describe('reading ahead', () => {
+	const borders = (page: Page) => {
+		const read: string[] = [];
+		page.on('request', (r) => {
+			const file = /data\/map\/([^/]+)\.json/.exec(r.url())?.[1];
+			if (file) read.push(file);
+		});
+		return read;
+	};
+
+	test('the map is read before it is opened, for the year of the amount', async ({ page }) => {
+		const read = borders(page);
+		await page.goto('/?from=GBP&to=USD&fromYear=1950&amount=5');
+		await expect.poll(() => read.toSorted()).toEqual(['1886', 'today', 'use']);
+		await page.getByRole('button', { name: 'Map of currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'on the map' });
+		await still(dialog.getByRole('application'));
+		await expect(dialog.getByRole('heading', { name: /currencies in 1950$/ })).toBeVisible();
+		expect(read).toHaveLength(3);
+	});
+
+	test('but not for a browser set to save data', async ({ page }) => {
+		await page.addInitScript(() =>
+			Object.defineProperty(navigator, 'connection', { value: { saveData: true } })
+		);
+		const read = borders(page);
+		// The last thing read ahead, after the map's turn.
+		const last = page.waitForResponse(/pictures\.json/);
+		await page.goto('./');
+		await last;
+		expect(read).toEqual([]);
+		await page.getByRole('button', { name: 'Map of currencies' }).click();
+		await page.getByRole('dialog', { name: 'on the map' }).getByRole('application').waitFor();
+		expect(read).toContain('today');
+	});
+});

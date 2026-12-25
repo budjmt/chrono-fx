@@ -1,6 +1,14 @@
 /** Draws the map onto a canvas. Everything is in CSS pixels. */
-import { geoDistance, geoGraticule10, geoPath, type GeoProjection } from 'd3-geo';
+import {
+	geoDistance,
+	geoGraticule10,
+	geoPath,
+	type GeoPermissibleObjects,
+	type GeoProjection
+} from 'd3-geo';
+import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
+import { projectionAhead } from './projections.js';
 
 export interface Painted {
 	shape: Shape;
@@ -113,7 +121,40 @@ function viewOf(projection: GeoProjection, width: number, height: number): Box |
 export const widthOnScreen = (shape: { area: number }, projection: GeoProjection) =>
 	Math.sqrt(shape.area) * projection.scale();
 
+const SPHERE: GeoPermissibleObjects = { type: 'Sphere' };
+const GRATICULE = geoGraticule10();
+const NO_DASH: number[] = [];
 const FONT = { used: '600 13px', state: '12px', today: 'italic 11px', town: '11px' };
+
+/** The scale each level of detail is traced at ahead: about the largest it is drawn at. */
+const TRACED_AT = [330, 1150, 3700, 8000];
+const ahead = new Map<string, WeakMap<object, Path2D>>();
+/**
+ * An outline on a flat map, traced once around the middle at a scale of its own. From there it only
+ * has to be moved and scaled, which takes far less time than projecting every point again.
+ */
+export function tracedAhead(
+	kind: MapProjection,
+	level: number,
+	of: object,
+	what: () => GeoPermissibleObjects | undefined
+): Path2D {
+	const key = `${kind} ${level}`;
+	let paths = ahead.get(key);
+	if (!paths) ahead.set(key, (paths = new WeakMap()));
+	let path = paths.get(of);
+	if (!path) {
+		paths.set(of, (path = new Path2D()));
+		const object = what();
+		if (object) geoPath(projectionAhead(kind, TRACED_AT[level]!), onPath(path))(object);
+	}
+	return path;
+}
+/** Only what d3 calls, which is there on a Path2D too. */
+const onPath = (path: Path2D) => path as unknown as CanvasRenderingContext2D;
+
+/** What is on the screen, traced once: a shape is drawn as land, in its colour and as a border. */
+let traced: { key: string; paths: Map<object, Path2D> } = { key: '', paths: new Map() };
 
 export function draw(
 	ctx: CanvasRenderingContext2D,
@@ -121,10 +162,17 @@ export function draw(
 	size: { width: number; height: number; ratio: number },
 	scene: Scene,
 	colours: Colours,
-	options: { globe: boolean; font: string; moving: boolean }
+	/** `key`: the same while the projection and the size are. */
+	options: {
+		globe: boolean;
+		font: string;
+		moving: boolean;
+		key: string;
+		/** On a flat map not zoomed in far: which, to use what was traced ahead. */
+		flat?: MapProjection;
+	}
 ): void {
 	const { width, height, ratio } = size;
-	const path = geoPath(projection, ctx);
 	// A step coarser while it moves, to keep up; drawn again when it stops.
 	const level = Math.max(
 		0,
@@ -136,56 +184,75 @@ export function draw(
 		view
 			? s.meets(view)
 			: !options.globe || geoDistance(s.centre, [-lambda, -phi]) - s.reach < Math.PI / 2;
-	const trace = (shapes: Iterable<Shape>) => {
-		ctx.beginPath();
-		for (const s of shapes) {
-			const outline = seen(s) && s.outlineAt(level);
-			if (outline) path(outline);
+	const key = `${level} ${options.key}`;
+	if (traced.key !== key) traced = { key, paths: new Map() };
+	const { paths } = traced;
+	const [x, y] = projection.translate();
+	const place = new DOMMatrix().translate(x, y).scale(projection.scale() / TRACED_AT[level]!);
+	const pathOf = (of: object, what: () => GeoPermissibleObjects | undefined): Path2D => {
+		let path = paths.get(of);
+		if (!path) {
+			paths.set(of, (path = new Path2D()));
+			if (options.flat && of !== SPHERE && of !== GRATICULE)
+				path.addPath(tracedAhead(options.flat, level, of, what), place);
+			else {
+				const object = what();
+				if (object) geoPath(projection, onPath(path))(object);
+			}
 		}
+		return path;
 	};
-	const line = (colour: string, thickness: number, dash: number[] = []) => {
+	const outlineOf = (s: Shape) => pathOf(s, () => s.outlineAt(level));
+	const together = (shapes: Iterable<Shape>) => {
+		const all = new Path2D();
+		for (const s of shapes) if (seen(s)) all.addPath(outlineOf(s));
+		return all;
+	};
+	const line = (path: Path2D | undefined, colour: string, thickness: number, dash = NO_DASH) => {
 		ctx.setLineDash(dash);
 		ctx.strokeStyle = colour;
 		ctx.lineWidth = thickness;
-		ctx.stroke();
-		ctx.setLineDash([]);
+		if (path) ctx.stroke(path);
+		else ctx.stroke();
+		ctx.setLineDash(NO_DASH);
 	};
 
 	ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 	ctx.clearRect(0, 0, width, height);
 	ctx.lineJoin = 'round';
-	ctx.beginPath();
-	path({ type: 'Sphere' });
 	ctx.fillStyle = colours.sea;
-	ctx.fill();
-	ctx.beginPath();
-	path(geoGraticule10());
-	line(colours.grid, 0.5);
-	trace(scene.land);
+	ctx.fill(pathOf(SPHERE, () => SPHERE));
+	line(
+		pathOf(GRATICULE, () => GRATICULE),
+		colours.grid,
+		0.5
+	);
 	ctx.fillStyle = colours.land;
-	ctx.fill();
-	if (scene.coast) {
-		ctx.beginPath();
-		path(scene.coast.coast(level, 'territories', 'unassigned'));
-		line(colours.grid, 0.7);
-	}
+	ctx.fill(together(scene.land));
+	const { coast } = scene;
+	if (coast)
+		line(
+			pathOf(coast, () => coast.coast(level, 'territories', 'unassigned')),
+			colours.grid,
+			0.7
+		);
 
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
 	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
-		trace([shape]);
+		const path = outlineOf(shape);
 		if (blank) {
 			ctx.fillStyle = colours.land;
-			ctx.fill();
+			ctx.fill(path);
 		}
 		if (!fills.length) continue;
 		ctx.fillStyle =
 			approximate || fills.length > 1 ? stripes(ctx, fills, approximate, ratio) : fills[0]!;
-		ctx.fill();
+		ctx.fill(path);
 		if (time.has(shape)) {
-			line(colours.time, 0.9);
+			line(path, colours.time, 0.9);
 			outlined.add(shape);
 		}
 		if (widthOnScreen(shape, projection) < DOT && facing(projection, shape.centre, options.globe)) {
@@ -194,26 +261,15 @@ export function draw(
 			ctx.beginPath();
 			ctx.arc(at[0], at[1], DOT, 0, 2 * Math.PI);
 			ctx.fill();
-			line(colours.halo, 1);
+			line(undefined, colours.halo, 1);
 		}
 	}
 
-	if (scene.time.length) {
-		trace(scene.time.filter((s) => !outlined.has(s)));
-		line(colours.time, 0.9);
-	}
-	if (scene.today.length) {
-		trace(scene.today);
-		line(colours.today, 1, [5, 3]);
-	}
-	if (scene.disputed.length) {
-		trace(scene.disputed);
-		line(colours.disputed, 1.2, [1.5, 3]);
-	}
-	if (scene.chosen) {
-		trace([scene.chosen]);
-		line(colours.chosen, 2.2);
-	}
+	if (scene.time.length)
+		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
+	if (scene.today.length) line(together(scene.today), colours.today, 1, [5, 3]);
+	if (scene.disputed.length) line(together(scene.disputed), colours.disputed, 1.2, [1.5, 3]);
+	if (scene.chosen) line(together([scene.chosen]), colours.chosen, 2.2);
 
 	// Names, the most telling first; one that would cover another is left out.
 	const taken: [number, number, number, number][] = [];
@@ -239,7 +295,7 @@ export function draw(
 			ctx.arc(point[0], point[1], 2.4, 0, 2 * Math.PI);
 			ctx.fillStyle = colours.text;
 			ctx.fill();
-			line(colours.halo, 1);
+			line(undefined, colours.halo, 1);
 		}
 		ctx.strokeStyle = colours.halo;
 		ctx.lineWidth = 3;

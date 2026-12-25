@@ -217,8 +217,10 @@ test('a new build is used from the next load, whole, with the data kept offline 
 	const kept = await page.evaluate(async () =>
 		(await (await caches.open('chronofx-data-v1')).keys()).map((r) => r.url)
 	);
-	expect(kept).toHaveLength(1);
-	expect(kept[0]).toContain('history-newer');
+	// The map's files are kept too, being read ahead.
+	const history = kept.filter((u) => u.includes('history.json'));
+	expect(history).toHaveLength(1);
+	expect(history[0]).toContain('history-newer');
 });
 
 /** Those in "everything": all but the ones to tick. Each is one file. */

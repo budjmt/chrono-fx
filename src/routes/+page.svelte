@@ -380,13 +380,36 @@
 			(await import('#lib/components/CurrencyBrowser/IconGallery.svelte')).default,
 		Lineage: async () => (await import('#lib/components/Lineage/LineageTimeline.svelte')).default
 	};
-	/** The map comes only when it is opened: it is larger than the rest, and its data larger still. */
+	/** The map comes after all the rest, being larger, unless it is asked for sooner. */
 	let CurrencyMap =
 		$state.raw<(typeof import('#lib/components/CurrencyMap/CurrencyMap.svelte'))['default']>();
 	mapScript.load = async () => {
-		if (!BUNDLED_DATA)
-			CurrencyMap ??= (await import('#lib/components/CurrencyMap/CurrencyMap.svelte')).default;
+		if (BUNDLED_DATA) return;
+		// Its borders at the same time, rather than once it is there.
+		void import('#lib/components/CurrencyMap/ahead.js').then(
+			(a) => a.fetchMap(conv.fromYear),
+			() => {}
+		);
+		CurrencyMap ??= (await import('#lib/components/CurrencyMap/CurrencyMap.svelte')).default;
 	};
+	/** Its script, borders and first outlines, so that it opens at once. */
+	const prepareMap = async () => {
+		if (BUNDLED_DATA) return;
+		await mapScript.load();
+		await (
+			await import('#lib/components/CurrencyMap/ahead.js')
+		).prepareMap(prefs.settings.mapProjection, conv.fromYear);
+	};
+	/** When it is pointed at. Without a connection, opening it says so. */
+	const mapSoon = () => void prepareMap().catch(() => {});
+	/** The conversion on screen comes first: until its history is in, for 10 seconds at most. */
+	const conversionShown = async () => {
+		const waiting = () =>
+			!session.ready || (conv.needsHistory && !conv.history && !session.historyError);
+		for (let i = 0; i < 40 && waiting(); i++) await new Promise((done) => setTimeout(done, 250));
+	};
+	const savesData = () =>
+		(navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
 	let dialogs = $state.raw<{
 		[K in keyof typeof DIALOGS]?: Awaited<ReturnType<(typeof DIALOGS)[K]>>;
 	}>({});
@@ -416,6 +439,12 @@
 		let gone = false;
 		const steps: (() => Promise<unknown>)[] = [
 			loadPins,
+			// At least 420 KB: not for someone who asked their browser to save data.
+			async () => {
+				if (savesData()) return;
+				await conversionShown();
+				await prepareMap();
+			},
 			() => sourceNotes.load(),
 			() => whyLater.load(),
 			loadNames,
@@ -902,6 +931,8 @@
 				class="map"
 				aria-label="Map of currencies"
 				title="Map: where and when currencies were used"
+				onpointerenter={mapSoon}
+				onfocus={mapSoon}
 				onclick={() => showMap(undefined, conv.fromYear)}
 			>
 				<svg viewBox="0 0 20 20" aria-hidden="true">

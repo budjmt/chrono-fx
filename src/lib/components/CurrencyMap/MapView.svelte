@@ -7,7 +7,7 @@
 	import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 	import type { Shape } from './borders.js';
 	import { DOT, draw, facing, widthOnScreen, type Colours, type Scene } from './draw.js';
-	import { PROJECTIONS } from './projections.js';
+	import { PROJECTIONS, uncut } from './projections.js';
 
 	/**
 	 * The drawing itself, on a canvas: wheel, pinch, double click and drag from d3-zoom; the arrow
@@ -64,7 +64,10 @@
 		const { k, x, y } = transform;
 		p.scale(base.scale * k).precision(0.5);
 		if (globe) p.translate(base.translate).rotate(rotation);
-		else p.translate([base.translate[0] * k + x, base.translate[1] * k + y]);
+		else {
+			p.translate([base.translate[0] * k + x, base.translate[1] * k + y]);
+			uncut(p);
+		}
 		return p.clipExtent([
 			[-20, -20],
 			[size.width + 20, size.height + 20]
@@ -88,7 +91,12 @@
 		const m = moving;
 		const [p, s, c, d] = [projectionNow(), scene, colours, size];
 		const font = getComputedStyle(canvas!).fontFamily;
-		const frame = requestAnimationFrame(() => draw(ctx, p, d, s, c, { globe, font, moving: m }));
+		const key = [kind, transform, ...rotation, d.width, d.height].join();
+		// Zoomed in farther, what is out of view is cut off. Mercator's poles are infinitely far away.
+		const flat = globe || kind === 'mercator' || transform.k > 8 ? undefined : kind;
+		const frame = requestAnimationFrame(() =>
+			draw(ctx, p, d, s, c, { globe, font, moving: m, key, flat })
+		);
 		return () => cancelAnimationFrame(frame);
 	});
 

@@ -5,7 +5,7 @@
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import { trackScale, yearAt } from '#lib/components/YearPin/scale.js';
 	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
-	import { loadBorders, loadMap, loadPlaces } from '#lib/data/loader.js';
+	import { loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
 	import {
@@ -25,8 +25,10 @@
 	import { placesByEntry, type TimelinePlace } from '#lib/domain/place-timeline.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
+	import { whenIdle } from '#lib/stores/idle.js';
 	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
-	import { Levels, Shape, shapesOf } from './borders.js';
+	import { readEra, readMap, type Today } from './ahead.js';
+	import type { Shape } from './borders.js';
 	import type { Label, Painted, Scene } from './draw.js';
 	import MapView from './MapView.svelte';
 	import PlaceList from './PlaceList.svelte';
@@ -63,13 +65,7 @@
 
 	// ── Data ─────────────────────────────────────────────────────────────────
 	let map = $state.raw<MapData>();
-	let today = $state.raw<{
-		territories: Shape[];
-		unassigned: Shape[];
-		regions: Shape[];
-		disputed: Shape[];
-		levels: Levels;
-	}>();
+	let today = $state.raw<Today>();
 	/** The border files read so far, by name. */
 	let files = $state.raw<Record<string, Shape[]>>({});
 	let failed = $state(false);
@@ -77,16 +73,9 @@
 	async function load() {
 		failed = false;
 		try {
-			const [m, t] = await Promise.all([loadMap(fetch), loadBorders(fetch, 'today')]);
-			const levels = new Levels(t);
-			today ??= {
-				territories: shapesOf(levels, 'territories', 't'),
-				unassigned: shapesOf(levels, 'unassigned', 't'),
-				regions: shapesOf(levels, 'regions', 'r'),
-				disputed: shapesOf(levels, 'disputed', 't'),
-				levels
-			};
-			map = byEntry(m, (id) => index.entry(id));
+			const read = await readMap();
+			today ??= read.today;
+			map = byEntry(read.map, (id) => index.entry(id));
 		} catch {
 			failed = true;
 		}
@@ -208,12 +197,8 @@
 	$effect(() => {
 		const e = era;
 		if (!open || !e || e.file === 'today' || untrack(() => files[e.file])) return;
-		loadBorders(fetch, e.file).then(
-			(t) =>
-				(files = {
-					...files,
-					[e.file]: shapesOf(new Levels(t), 'states', e.from >= 1886 ? 'c' : 'h')
-				}),
+		readEra(e).then(
+			(shapes) => (files = { ...files, [e.file]: shapes }),
 			() => (failed = true)
 		);
 	});
@@ -230,13 +215,15 @@
 	);
 
 	// ── After the first drawing ──────────────────────────────────────────────
-	/** The list beside the map comes whole once the map is there: its first rows are all that shows. */
-	const FIRST_ROWS = 14;
-	let drawn = $state(false);
+	/** The list beside the map comes once the map is there, a few rows at a time: it takes longer. */
+	const ROWS = 16;
+	let rows = $state(0);
 	$effect(() => {
-		if (!view || drawn) return;
-		// The frame that draws it, and what follows.
-		const frame = requestAnimationFrame(() => setTimeout(() => (drawn = true)));
+		if (!view || rows >= Math.max(used.length, 1)) return;
+		const more = () => (rows += ROWS);
+		if (rows) return whenIdle(more);
+		// After the frame that draws the map.
+		const frame = requestAnimationFrame(() => setTimeout(more));
 		return () => cancelAnimationFrame(frame);
 	});
 
@@ -656,7 +643,7 @@
 						{/if}
 					{:else}
 						<ul class="all">
-							{#each drawn ? used : used.slice(0, FIRST_ROWS) as [c, areas] (c.id)}
+							{#each used.slice(0, rows) as [c, areas] (c.id)}
 								<li>
 									<button type="button" onclick={() => choose(c.id)}>
 										<CurrencyIcon currency={c} view="inside" size="1.9rem" />
