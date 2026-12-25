@@ -2496,7 +2496,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('values Vietnam’s quan and the tengas of Bukhara, Khiva and Kokand (R-124)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
-		const none = (id: string, y: number) => expect(at(history.fx[id]!, y) ?? null).toBeNull();
 		const usd = (id: string, y: number) => run(100, id, y, 'USD', y, 'cti');
 		// Strings to the piastre: they fell and rose, and the years between have no value.
 		near(of('X-VNQ', 1865), of('X-FRR', 1865), 1e-5);
@@ -2553,7 +2552,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of(id, y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1930, 1931]) none('X-VNQ', y);
+		// Tonkin's rate; 1932's is Annam's.
+		for (const y of [1929, 1930, 1931]) {
+			near(of('X-VNQ', y) / of('X-ICP', y), 2, 1e-4);
+			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier: 'D' });
+		}
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -2640,8 +2643,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The emir's paper in the middle of 1919: 4% of a coin of 2.88 g.
 		near(amount(run(1, 'X-UZB', 1919, 'XAG', 1919, 'cti')) * 31.1034768, 2.88 * 0.04, 1e-3);
 		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
-		none('X-UZB', 1920);
-		none('X-UZQ', 1820); // between the plated coin and the silver one
+		near(amount(run(1, 'X-UZB', 1920, 'XAG', 1920, 'cti')) * 31.1034768, 2.88 * 0.01, 1e-3);
+		expect(usd('X-UZB', 1920)).toMatchObject({ tier: 'D' });
+		// Before the dollar's rates: the coin's silver.
+		for (const y of [1785, 1788, 1790])
+			near(amount(run(1, 'X-UZB', y, 'XAG', y, 'cti')) * 31.1034768, 3.36 * 0.96, 1e-3);
 		// White at Saigon, Crawfurd's assayed ingot and Meyendorff at Bukhara; grams of silver to the coin.
 		for (const [id, y, grams, tier] of [
 			['X-VNQ', 1819, 12.02, 'C'],
@@ -2652,6 +2658,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-UZB', 1812, 3.36 * 0.96, 'D'],
 			['X-UZB', 1813, 3.42, 'D'],
 			['X-UZQ', 1813, (3.42 * 21) / 150, 'D'],
+			['X-UZQ', 1814, (3.42 * 21) / 150, 'D'],
+			['X-UZQ', 1821, (3.42 * 21) / 150, 'D'], // still the plated coin
 			['X-UZQ', 1822, 3.7, 'D'],
 			['X-UZQ', 1828, 3.7, 'D'],
 			['X-UZQ', 1829, 3.14, 'D'],

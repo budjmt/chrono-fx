@@ -3216,6 +3216,12 @@ export const CONTEXT: Record<
 		context:
 			'Iraq’s official consumer price index for 1979–1987 (Central Statistical Organization), which no database carries; transcribed from the printed table and chained to the World Bank series at 1978. Iraq published nothing for 1988–1989, and the World Bank series restarts in 1990 on a different base, so conversions across those years are unavailable.'
 	},
+	'hcca-5-money': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Bukhara’s tenga in 1785–1790, by the weight and fineness of the coin after the reform of 1785. It is the coin’s silver, not a rate anyone recorded.'
+	},
 	'liganda-itpp': {
 		group: 'fx',
 		tier: 'C',

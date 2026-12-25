@@ -5545,6 +5545,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
 		}
 	},
+	// R-124
+	'hcca-5-money': {
+		id: 'hcca-5-money',
+		name: 'UNESCO — History of Civilizations of Central Asia, vol. V: monetary systems and prices (Bukhara’s tenga from 1785)',
+		url: 'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+		license: 'Facts, cited (UNESCO)',
+		ref: {
+			type: 'chapter',
+			author: 'Davidovich, E. A., Rtveladze, E. V. and Moosvi, S.',
+			date: '2003',
+			title: 'Monetary systems and prices',
+			container: 'History of Civilizations of Central Asia, vol. V',
+			detail: 'pp. 447–448',
+			publisher: 'UNESCO',
+			url: 'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+			retrieved: '2026-12-25'
+		}
+	},
 	'liganda-itpp': {
 		id: 'liganda-itpp',
 		name: 'Liganda — Monetary History: Papal States (Italy) (silver of the scudo and the Papal lira)',

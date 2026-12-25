@@ -4207,6 +4207,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
+		ratio: 2,
+		years: [1930, 1931],
+		tier: 'D',
+		note: 'Derived from 2 strings of zinc cash to the piastre in Tonkin, the rate of 1921–29. In September 1931, at Thái Bình, strings of the new coins were worth 3 piastres each: 600 coins at half a sou, each standing for 6 zinc cash, which is the same rate. The 7 strings of 1932 are Annam’s, where the string was worth much less: that step is a change of place, not a fall.',
+		cite: read(
+			'L’Avenir du Tonkin, 14 September 1931, p. 2',
+			'https://www.retronews.fr/journal/lavenir-du-tonkin/14-septembre-1931/2/3b0bc242-9922-4f8b-b1b7-f0e319d5b96e',
+			'vingt trois ligatures de sapèques valant 69 piastres'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
 		ratio: 7,
 		years: [1932, 1932],
 		tier: 'D',
@@ -4660,6 +4673,19 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-UZB',
+		to: 'XAG',
+		ratio: OZ_G / (2.88 * 0.01),
+		years: [1920, 1920],
+		tier: 'D',
+		note: 'Derived from the emir’s paper tenga at 1% of the silver coin at the end of 1919, and the coin’s 2.88 g of silver. It was much the same when the emirate fell in September 1920, by the new government’s own table: about 66 of its rubles to a gold one, with the tenga at 15 kopeks. The paper fell fast after that.',
+		cite: read(
+			'Бухара в государственном хозяйственном плане на 1923–1924 год (1923), p. 28',
+			'https://archive.org/details/buharavgosudarstvennomhozjajstvennomplan63',
+			'в конце 1 проц. металлической теньги'
+		)
+	},
+	{
 		id: 'X-UZV',
 		to: 'XAG',
 		ratio: 31.1034768 / (17.996 / 7),
@@ -5104,6 +5130,19 @@ export const FX_PEGS: Peg[] = [
 		years: [1813, 1813],
 		tier: 'D',
 		note: 'Derived from 150 tenga to the gold tilla of Bukhara, which was about 21 tenga of 3.42 g there: 0.48 g of silver. This was a copper coin plated with silver. The later silver coin was worth about seven times as much.',
+		cite: read(
+			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 326',
+			'https://archive.org/details/jstor-25207596',
+			'A gold tila of Bokhara sells at Kokan for 150 tangas, the coin of the country, which is a copper coin washed or plated with silver'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'XAG',
+		ratio: 31.1034768 / ((3.42 * 21) / 150),
+		years: [1814, 1821],
+		tier: 'D',
+		note: 'Derived from the rate of 1813, 0.48 g of silver, for the same copper coin plated with silver. Good silver coins came with Umar Khan’s reform near the end of his reign; a coin of the reform is dated AH 1237, which began in September 1821. No rate dated in these years was found.',
 		cite: read(
 			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 326',
 			'https://archive.org/details/jstor-25207596',

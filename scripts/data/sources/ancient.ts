@@ -12429,6 +12429,24 @@ const SICILIAN_ONZA_STANDARDS: Standard[] = [
 ];
 
 /** Rome's scudo and the Papal lira by their silver (R-120, 2026-12-18). */
+/** Bukhara's tenga before the dollar's rates, which begin in 1789 and miss 1790 (R-124). FX_PEGS has the rest. */
+const BUKHARA_STANDARDS: Standard[] = [
+	{
+		years: [1785, 1790],
+		grams: 3.36 * 0.96,
+		tier: 'D',
+		how: 'The reform of 1785 set the coin at 3.36 g; surviving ones are 96% silver. This is the coin’s silver, not a rate paid.',
+		cites: [
+			read(
+				'Davidovich, E. A., Rtveladze, E. V. and Moosvi, S. (2003). Monetary systems and prices. In History of Civilizations of Central Asia, vol. V. Paris: UNESCO, p. 447–448',
+				'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+				'This was the weight of a dirham – 3.36 g'
+			)
+		],
+		source: 'hcca-5-money'
+	}
+];
+
 const ROMAN_SCUDO_STANDARDS: Standard[] = [
 	{
 		years: [1753, 1817],
@@ -15613,6 +15631,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: anchorsOf([...SICILIAN_ONZA_BEFORE_1735, ...SICILIAN_ONZA_STANDARDS])
 	},
 	{ id: 'X-ETM', hub: 'XAG', reach: 0, anchors: anchorsOf(MENELIK_BIRR_STANDARDS) },
+	{ id: 'X-UZB', hub: 'XAG', reach: 0, anchors: anchorsOf(BUKHARA_STANDARDS) },
 	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
 	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
 	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },
