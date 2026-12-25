@@ -492,16 +492,18 @@ export function buildCatalog(): Catalog {
 	const currencies: Currency[] = [];
 	for (const [code, a] of [...acc.entries()].sort(([x], [y]) => x.localeCompare(y))) {
 		const o = { ...UNION_ECONOMIES[code], ...OVERRIDES[code] };
-		// In USED_IN's order, also those CLDR has.
-		for (const t of (USED_IN[code] ?? []).flatMap((u) => u.territories)) {
-			a.issuers.delete(t);
-			a.issuers.add(t);
-		}
+		for (const t of (USED_IN[code] ?? []).flatMap((u) => u.territories)) a.issuers.add(t);
+		// Last, so that the card's short list has the countries that used it throughout.
+		const inPart = new Set((USED_IN[code] ?? []).flatMap((u) => (u.inPart ? u.territories : [])));
 		// ISO 4217 codes start with the issuing country's ISO 3166 code (JPY → JP), so use it as
 		// the primary issuer when present; it is listed first and determines the region.
 		const primary = a.issuers.has(code.slice(0, 2)) ? code.slice(0, 2) : undefined;
 		const issuers = [...new Set([...a.issuers, ...(o.moreIssuers ?? [])])].sort((x, y) =>
-			x === primary ? -1 : y === primary ? 1 : x.localeCompare(y)
+			x === primary
+				? -1
+				: y === primary
+					? 1
+					: Number(inPart.has(x)) - Number(inPart.has(y)) || x.localeCompare(y)
 		);
 		const stillCurrent = a.to.some((t) => t === undefined);
 		// A withdrawn code (DD) lies where CLDR's replacement for it does (DE).

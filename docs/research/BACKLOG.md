@@ -7095,7 +7095,7 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 - **Second review, 2026-12-25:** Biafra, the Far Eastern roubles, the Baltic currencies of 1940–41 and Transnistria, and the laws on Soviet emblems. Two plain errors are corrected: the date the Baltic currencies were abolished, and “Issuer: Russia” for the Far Eastern roubles.
 - **Closed 2026-12-25 by Claude Code:** the user accepted the last five proposals: who issued Biafra’s, Chita’s and the Far Eastern Republic’s money, notes on them and on Transnistria, the Soviet annexation of the Baltic states, and notes in place of the Soviet flag as icons.
 - **Not found or not read:** a source for the regions of a few rows, listed at the end of the register; Lithuania’s law of 2022 on propagating totalitarian regimes. New subjects get rows of their own as they come up.
-- **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
+- **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. (2026-12-25: `YUM` now does; `X-YUG` stays, as Liganda says it never reached there.) Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
 
 <a id="r-164"></a>
 

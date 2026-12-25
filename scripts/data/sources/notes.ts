@@ -70,6 +70,33 @@ const SERB_NOTES: Note[] = [
 			wiki('Republic of Serbian Krajina', 'It was not recognized internationally.'),
 			DAYTON
 		]
+	},
+	{
+		id: 'YUM',
+		text: 'In Bosnia and Herzegovina, this was the money of the Serb-held areas from late January 1994. Republika Srpska, which held them, was then a self-proclaimed state, not internationally recognised. Since the Dayton Agreement of 1995, Republika Srpska has been one of the two entities that make up the country. This dinar stayed in use there after the war. The convertible mark, the money of the whole country, came in June 1998, but some dinars were still used in 1999. The self-proclaimed Republic of Serbian Krajina, in Croatia, also took this dinar as its money in February 1994. It was not internationally recognised either.',
+		cites: [
+			doc('liganda-ba', [
+				'the Yugoslav Dinar (1994-2) got introduced end January 1994',
+				'22.06.1998: Start of issuance of the new banknotes'
+			]),
+			wiki('Republika Srpska (1992–1995)', 'an unrecognized geopolitical entity'),
+			DAYTON,
+			wiki(
+				'Republika Srpska dinar',
+				'until 1998, when the Bosnia and Herzegovina convertible mark was introduced'
+			),
+			read(
+				'Central Bank of Bosnia and Herzegovina, “KM Gross Sales in RS Increases”, 30 April 1999',
+				'https://www.cbbh.ba/press/ShowNews/449',
+				'the use of the KM in the Republika Srpska in relation to the German Mark, (DEM) and the Yugoslav dinar now amounts to more than 50% of transactions'
+			),
+			read(
+				'Kunalipa, “Krajinski dinar – kraj” (in Croatian)',
+				'https://www.kunalipa.com/katalog/rsk-dinar/kraj.php',
+				'dinar Savezne republike Jugoslavije je uveden kao jedino službeno sredstvo plaćanja'
+			),
+			wiki('Republic of Serbian Krajina', 'It was not recognized internationally.')
+		]
 	}
 ];
 export const NOTES: Note[] = [

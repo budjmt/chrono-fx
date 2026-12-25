@@ -7259,7 +7259,10 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 	// The birr was called the Ethiopian dollar in English from 1945 to 1976: same currency.
 	{ area: 'ET', id: 'ETB', from: 1945 },
 	// The zaire dates from 1967 (Wikipedia, “Zaire (currency)”); CLDR starts it in 1971.
-	{ area: 'CD', id: 'ZRZ', from: 1967, to: 1993 }
+	{ area: 'CD', id: 'ZRZ', from: 1967, to: 1993 },
+	// Republika Srpska “used the Yugoslav dinar … until 1998, when the Bosnia and Herzegovina
+	// convertible mark was introduced” (Wikipedia, “Republika Srpska dinar”). Bosnia's own money comes first.
+	{ area: 'BA', id: 'YUM', from: 1994, to: 1998 }
 ];
 
 /** Catalog validity CLDR gets wrong for the reason above. */

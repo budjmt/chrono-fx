@@ -152,8 +152,10 @@ describe('issuers', () => {
 
 	it('corrects who used a currency, and whose flag it has (R-163)', () => {
 		// CLDR has Bosnia alone; its Serb-held part used it, by notes of its own at par.
-		expect([...index.get('YUR')!.issuers].sort()).toEqual(['BA', 'ME', 'RS', 'YU']);
+		expect(index.get('YUR')?.issuers).toEqual(['YU', 'ME', 'RS', 'BA']);
 		expect(index.get('X-YUO')?.issuers).toEqual(['YU', 'BA']);
+		expect(index.get('YUM')?.issuers.at(-1)).toBe('BA');
+		expect(index.get('X-YUG')?.issuers).toEqual(['YU']);
 		for (const id of ['YUR', 'X-YUO'])
 			expect(index.get(id)?.aliases, id).toContain('Republika Srpska dinar');
 		for (const id of ['SUR', 'X-SUB', 'X-SUL'])

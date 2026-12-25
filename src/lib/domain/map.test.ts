@@ -130,6 +130,10 @@ describe('contested places (docs/sensitivities.md)', () => {
 				['c:345', false],
 				['c:346', true]
 			]);
+		// To 1998, when the convertible mark came.
+		expect(areasAt(map, 'YUM', 1998)).toContainEqual(['c:346', 1994, 1998, 1]);
+		expect(refs('YUM', 1999)).toEqual(['c:345']);
+		expect(refs('X-YUG', 1994)).toEqual(['c:345']);
 	});
 	it('hatches occupation money', () => {
 		for (const id of ['X-IDJ', 'X-MYJ', 'X-XOP', 'X-PHJ', 'X-MMJ', 'X-CNM', 'X-CNJ'])

@@ -60,6 +60,7 @@ const SOVIET_REPUBLICS = [
 /** The part of Bosnia that Serb forces held, whose own notes were at par with Yugoslavia's dinar (NOTES has the account). */
 const SERB_HELD_BOSNIA = (quote: string) => ({
 	territories: ['BA'],
+	inPart: true as const,
 	cite: doc('liganda-ba', quote)
 });
 
@@ -67,7 +68,10 @@ const SERB_HELD_BOSNIA = (quote: string) => ({
  * Territories where a currency was used that CLDR doesn't list for it, each with the source for its
  * use there (R-163). Added to the issuers, for the country filter.
  */
-export const USED_IN: Record<string, { territories: string[]; cite: Citation }[]> = {
+export const USED_IN: Record<
+	string,
+	{ territories: string[]; cite: Citation; /** Only part of the country. */ inPart?: true }[]
+> = {
 	// One monetary system over all fifteen republics; the constitution of each period names them.
 	'X-SUB': [
 		{
@@ -157,7 +161,9 @@ export const USED_IN: Record<string, { territories: string[]; cite: Citation }[]
 		SERB_HELD_BOSNIA(
 			'The Yugoslav currency reform of October 1993 was implemented, the paper money for the Yugoslav Dinar (1993) was again issued locally'
 		)
-	]
+	],
+	// To 1998 (EXTRA_PERIODS). The dinar of early January 1994 (X-YUG) “did not make it” there.
+	YUM: [SERB_HELD_BOSNIA('the Yugoslav Dinar (1994-2) got introduced end January 1994')]
 };
 
 /** Names CLDR gives that aren't used as search aliases. Cyprus's pound was the whole republic's. */
