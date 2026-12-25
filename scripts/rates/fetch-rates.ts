@@ -22,7 +22,11 @@ import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
 import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
 import { fromPrb, PRB_CURRENCY, previousPrb } from '../../src/lib/data/rates/prb.js';
 import { addMonthly } from './monthly.js';
-import { addSomaliland, SOMALILAND_SHILLING } from '../../src/lib/data/rates/somaliland.js';
+import {
+	addSomaliland,
+	SOMALILAND_RATE_SOURCE,
+	SOMALILAND_SHILLING
+} from '../../src/lib/data/rates/somaliland.js';
 import { utcStamp } from '../../src/lib/domain/period.js';
 import {
 	fromFawazahmed0,
@@ -87,14 +91,16 @@ async function main() {
 		...stamp
 	});
 
+	// The official rate first; the survey's replaces it.
+	const old = addSomaliland(snapshot, stamp.today);
 	for (const w of await addMonthly(fetch, snapshot, previous, stamp.today, {
 		...opts,
 		timeoutMs: 60_000
 	}))
 		console.warn(`⚠ Market rate of ${w}`);
-
-	const old = addSomaliland(snapshot, stamp.today);
-	if (old) console.warn(`⚠ ${old}`);
+	if (snapshot.rates[SOMALILAND_SHILLING]?.source === SOMALILAND_RATE_SOURCE.id) {
+		if (old) console.warn(`⚠ ${old}`);
+	} else snapshot.sources = snapshot.sources.filter((s) => s.id !== SOMALILAND_RATE_SOURCE.id);
 
 	const covered = Object.keys(snapshot.rates).length;
 	const coverage = covered / wanted.size;

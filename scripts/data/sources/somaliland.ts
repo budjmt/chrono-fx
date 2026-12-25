@@ -90,8 +90,7 @@ const OFFICIAL_2026 = read(
 	'the new official exchange rate of 11,000 (buying) to 11,100 (selling) Somaliland shillings per US dollar'
 );
 
-type FxSource =
-	'sl-early-fx' | 'sl-fews-fx' | 'sl-wfp-fx' | 'sl-figures-fx' | 'sl-door-fx' | 'sl-official-2026';
+type FxSource = 'sl-early-fx' | 'sl-fews-fx' | 'sl-wfp-fx' | 'sl-figures-fx' | 'sl-door-fx';
 interface Rate {
 	id: 'X-SOH';
 	year: Year;
@@ -189,10 +188,10 @@ export const SOMALILAND_FX: Rate[] = [
 		[2025, 10_364]
 	]),
 	...of(
-		'sl-official-2026',
+		'sl-fews-fx',
 		'C',
-		'The official rate of August 2026, the middle of 11,000 (buying) and 11,100 (selling). It is not an average for the year, and money changers had been giving other rates.',
-		[[2026, 11_050]]
+		'What a dollar cost on the market in Somaliland, from the monthly survey by FSNAU and FEWS NET: the average of January to October (derived). The official rate from August was 11,050.',
+		[[2026, 10_808.9]]
 	)
 ];
 
@@ -212,6 +211,6 @@ export const SOMALILAND_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-SOH 2007–10', cite: YEARS_2010 },
 	{ label: 'X-SOH 2011–15', cite: YEARS_2015 },
 	{ label: 'X-SOH 2021–25', cite: YEARS_2025 },
-	{ label: 'X-SOH 2026', cite: OFFICIAL_2026 },
+	{ label: 'X-SOH, the official rate of August 2026', cite: OFFICIAL_2026 },
 	{ label: 'SO-SL prices 2020–25', cite: INFLATION }
 ];

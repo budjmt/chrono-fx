@@ -3,6 +3,7 @@ import type { CurrentRate, RateSnapshot } from '#lib/domain/types.js';
 import { addMonthly } from '../../../../scripts/rates/monthly.js';
 import { fewsRate, fewsUrl } from './fews.js';
 import { FEWS } from './monthly-market.js';
+import { SOMALILAND_RATE } from './somaliland.js';
 
 const today = '2026-12-24';
 const official: CurrentRate = {
@@ -30,6 +31,34 @@ describe('the Somali shilling’s market rate (R-008)', () => {
 			tier: 'C',
 			note: 'What a dollar cost on Somalia’s markets in October 2026, from the monthly survey by FSNAU and FEWS NET. The official rate was 571 on 2026-12-23.'
 		});
+	});
+
+	it('takes Somaliland’s shilling from the same rows (R-165)', () => {
+		expect(fewsRate(body, today, SOMALILAND_RATE, 'X-SOH')).toEqual({
+			perUsd: 10_900,
+			date: '2026-10-31',
+			source: FEWS.id,
+			tier: 'C',
+			note: 'What a dollar cost on the market in Somaliland in October 2026, from the monthly survey by FSNAU and FEWS NET. The official rate was 11,050 on 2026-08-06.'
+		});
+		// Somalia's shilling under the other's code.
+		const mixed = { results: [row('2026-10-31', 31_250, { to_currency: 'SLS' })] };
+		expect(() => fewsRate(mixed, today, SOMALILAND_RATE, 'X-SOH')).toThrow(/implausible/);
+	});
+
+	it('asks once for both', async () => {
+		const get = vi.fn(async (url: string | URL | Request) =>
+			String(url).startsWith('https://fdw.fews.net/')
+				? Response.json(body)
+				: new Response('', { status: 503 })
+		);
+		const s: RateSnapshot = {
+			...{ date: today, generatedAt: '', base: 'USD' as const },
+			...{ rates: { SOS: official, 'X-SOH': SOMALILAND_RATE }, sources: [] }
+		};
+		await addMonthly(get as unknown as typeof fetch, s, undefined, today);
+		expect([s.rates.SOS!.perUsd, s.rates['X-SOH']!.perUsd]).toEqual([31_250, 10_900]);
+		expect(get.mock.calls.filter(([u]) => String(u).includes('fews.net'))).toHaveLength(1);
 	});
 
 	for (const [why, b] of [

@@ -20,6 +20,7 @@ const MARKET_SOURCES = new Set([
 	'growthlab-2016',
 	'shanghai-prices-1958',
 	'xjp-ve',
+	'sl-fews-fx',
 	...MARKET_YEAR_SOURCES
 ]);
 

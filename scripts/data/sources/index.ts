@@ -2218,7 +2218,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'sl-fews-fx': {
 		id: 'sl-fews-fx',
-		name: 'FSNAU/FEWS NET, Somalia, exchange rate: the Somaliland shilling, 1996–2006',
+		name: 'FSNAU/FEWS NET, Somalia, exchange rate: the Somaliland shilling, 1996–2006 and 2026',
 		url: 'https://fdw.fews.net/',
 		license: 'Public, with attribution (FEWS NET data policy)',
 		ref: {
@@ -2274,20 +2274,6 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Rising Living Costs in Somaliland: Summary Report',
 			detail: 'p. 5, headline inflation, annual average',
 			url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf'
-		}
-	},
-	'sl-official-2026': {
-		id: 'sl-official-2026',
-		name: 'Somaliland’s official rate, August 2026',
-		url: 'https://radioergo.org/en/2026/08/somaliland-closes-black-markets-with-outcry-from-informal-local-money-changers/',
-		license: '© Radio Ergo; a figure cited as a fact, with a short quote',
-		ref: {
-			type: 'webpage',
-			author: 'Radio Ergo',
-			date: '2026',
-			title: 'Somaliland closes black markets with outcry from informal local money changers',
-			detail: '25 August 2026',
-			url: 'https://radioergo.org/en/2026/08/somaliland-closes-black-markets-with-outcry-from-informal-local-money-changers/'
 		}
 	},
 	'wb-transnistria-1998': {

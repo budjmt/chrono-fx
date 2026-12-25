@@ -83,7 +83,7 @@ export const CONTEXT: Record<
 		group: 'rates',
 		tier: 'C',
 		context:
-			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+			'What a dollar costs on the markets of Somalia, and of Somaliland in its own shilling, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
 	'wb-rtfx-somalia': {
 		group: 'rates',
@@ -95,7 +95,7 @@ export const CONTEXT: Record<
 		group: 'rates',
 		tier: 'C',
 		context:
-			'The shilling used in Somaliland, at the last official rate found; none of the other sources has it. It is not live, and its own date is shown.'
+			'The shilling used in Somaliland, at the last official rate found. Used only when the market’s monthly rate can’t be read or is over 100 days old. It is not live, and its own date is shown.'
 	},
 	'prb-official': {
 		group: 'rates',
@@ -3570,7 +3570,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a dollar cost on the market in Somaliland in 1996–2006, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET. Averaged over the year, and by the month in 1996 and 1997, when the shilling lost most of its value.'
+			'What a dollar cost on the market in Somaliland in 1996–2006 and 2026, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET. Averaged over the year, and by the month in 1996 and 1997, when the shilling lost most of its value.'
 	},
 	'sl-wfp-fx': {
 		group: 'fx',
@@ -3589,12 +3589,6 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Yearly inflation in Somaliland, 2021–25, from its own statistics as a research centre in Hargeisa quotes them. It is kept apart from Somalia’s.'
-	},
-	'sl-official-2026': {
-		group: 'fx',
-		tier: 'C',
-		context:
-			'The official rate of the Somaliland shilling in August 2026, from a news report. The authorities were closing unlicensed money changers, who gave other rates.'
 	},
 	'wb-transnistria-1998': {
 		group: 'fx',

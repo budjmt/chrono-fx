@@ -5,7 +5,8 @@
  * market, live or bundled if recent enough, and only then from the official quotes. A monthly
  * market rate bundled at build time comes before an official quote while it is recent
  * (monthly-market.ts). The rouble used in Transnistria is only ever bundled (prb.ts),
- * as is the Somaliland shilling (somaliland.ts).
+ * as is the Somaliland shilling: the market's monthly rate, or once that is old the official one
+ * (somaliland.ts).
  *
  * Each provider's rates are shown as they arrive (`onArrival`): a slow one holds up only its own.
  */
@@ -14,7 +15,7 @@ import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
 import { isFreshMonthly, MONTHLY_SOURCES } from './monthly-market.js';
 import { mergeRates, type ProviderRates } from './merge.js';
 import { isFreshPrb, PRB_CURRENCY } from './prb.js';
-import { SOMALILAND_RATE_SOURCE, SOMALILAND_SHILLING } from './somaliland.js';
+import { SOMALILAND_RATE, SOMALILAND_RATE_SOURCE, SOMALILAND_SHILLING } from './somaliland.js';
 import {
 	fromFawazahmed0,
 	fromFrankfurter,
@@ -156,7 +157,9 @@ function assemble(
 	const stillMissing: CurrencyId[] = [];
 	const sources = new Map<string, Source>(snapshot.sources.map((s) => [s.id, s]));
 	for (const code of missing.filter((c) => !snapshot.rates[c])) {
-		const old = opts.fallback?.rates[code];
+		const bundledRate = opts.fallback?.rates[code];
+		// Here only once the market's monthly rate is too old: the official one, then.
+		const old = code === SOMALILAND_SHILLING && bundledRate ? SOMALILAND_RATE : bundledRate;
 		if (!old) {
 			stillMissing.push(code);
 			continue;
@@ -164,7 +167,9 @@ function assemble(
 		snapshot.rates[code] = old;
 		// No provider has it live, so a recent one isn't marked stale; its own date is shown.
 		if (old.source !== SOMALILAND_RATE_SOURCE.id && !isFreshPrb(old, stamp.today)) stale.push(code);
-		const src = opts.fallback?.sources.find((s) => s.id === old.source);
+		const src = [...(opts.fallback?.sources ?? []), SOMALILAND_RATE_SOURCE].find(
+			(s) => s.id === old.source
+		);
 		if (src && !sources.has(src.id)) sources.set(src.id, src);
 	}
 	const now = opts.shown?.snapshot ?? opts.fallback;

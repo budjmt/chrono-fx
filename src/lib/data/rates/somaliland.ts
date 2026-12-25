@@ -1,9 +1,9 @@
 /**
- * The shilling used in Somaliland: the official rate last read (R-165). No provider the app may use has
- * it, so it is written here by hand and never fetched. Its own date is shown with it.
+ * The shilling used in Somaliland: the official rate last read (R-165). It is the backup for the market's
+ * monthly rate (fews.ts), used when that is over 100 days old. No provider has it, so it is written here by
+ * hand and never fetched. Its own date is shown with it.
  *
- * To renew it, change `perUsd`, `date` and the source below, then run `pnpm data:rates`. FEWS NET has a
- * monthly series, but its robots.txt closes the site to programs.
+ * To renew it, change `perUsd`, `date` and the source below, then run `pnpm data:rates`.
  */
 // Relative, not #lib: this module also runs in the Node build scripts.
 import { daysBetween } from '../../domain/period.js';

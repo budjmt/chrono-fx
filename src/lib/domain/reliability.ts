@@ -49,7 +49,7 @@ export const TIER_INFO: Record<
 			'The Sudanese pound’s current rate, an indicative parallel-market quote (Rate Sudan).',
 			'Current rates of the Malawian kwacha, the Yemeni rial, the South Sudanese pound and the Libyan dinar, monthly market surveys (World Food Programme, CC BY 3.0 IGO).',
 			'Average prices of digital assets over a month or a year.',
-			'The Somali shilling’s current rate, a monthly market survey (FSNAU/FEWS NET).',
+			'Current rates of the Somali shilling and the Somaliland shilling, a monthly market survey (FSNAU/FEWS NET).',
 			'The Cuban peso’s current rate, the central bank’s floating one (Banco Central de Cuba).',
 			'The Venezuelan bolívar’s current rate, from the parallel market’s daily prices (xjp.cl, CC BY 4.0).',
 			'The synthetic euro-area price index before 1990.',

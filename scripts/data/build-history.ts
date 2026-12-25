@@ -314,7 +314,6 @@ const SHORT: Record<string, string> = {
 	'sl-fews-fx': 'FSNAU and FEWS NET',
 	'sl-wfp-fx': 'the World Food Programme',
 	'sl-door-fx': 'the DOOR Center (2026)',
-	'sl-official-2026': 'Radio Ergo (2026)',
 	'wb-transnistria-1998': 'the World Bank (1998)',
 	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',

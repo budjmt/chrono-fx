@@ -2,7 +2,12 @@
 import type { RateSnapshot } from '../../src/lib/domain/types.js';
 import { fromAsiaPress } from '../../src/lib/data/rates/asiapress.js';
 import { fromBcc } from '../../src/lib/data/rates/bcc.js';
-import { fromFews } from '../../src/lib/data/rates/fews.js';
+import {
+	FEWS_SHILLINGS,
+	fetchFews,
+	fewsRate,
+	type FewsShilling
+} from '../../src/lib/data/rates/fews.js';
 import { FEWS, isFreshMonthly, MONTHLY_SOURCES } from '../../src/lib/data/rates/monthly-market.js';
 import { RATE_SUDAN } from '../../src/lib/data/rates/providers.js';
 import { fromRtfx } from '../../src/lib/data/rates/rtfx.js';
@@ -25,7 +30,6 @@ export async function addMonthly(
 	);
 	const { rates, problems } = await fromWfp(fetch, today, official, opts);
 	for (const [code, from] of Object.entries({
-		SOS: fromFews,
 		VES: fromXjp,
 		CUP: fromBcc,
 		KPW: fromAsiaPress
@@ -36,6 +40,19 @@ export async function addMonthly(
 			} catch (e) {
 				problems.push(`${code}: ${(e as Error).message}`);
 			}
+	const shillings = (Object.keys(FEWS_SHILLINGS) as FewsShilling[]).filter((c) => official[c]);
+	if (shillings.length)
+		try {
+			const body = await fetchFews(fetch, today, opts);
+			for (const code of shillings)
+				try {
+					rates[code] = fewsRate(body, today, official[code], code);
+				} catch (e) {
+					problems.push(`${code}: ${(e as Error).message}`);
+				}
+		} catch (e) {
+			problems.push(`${shillings.join(', ')}: ${(e as Error).message}`);
+		}
 	for (const [code, r] of Object.entries(previous?.market ?? {}))
 		if (!rates[code] && isFreshMonthly(r, today)) rates[code] = r;
 	// The survey's figure, even the last one kept, comes before the World Bank's estimate.
