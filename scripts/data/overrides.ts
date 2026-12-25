@@ -163,6 +163,25 @@ export const USED_IN: Record<
 		)
 	],
 	// To 1998 (EXTRA_PERIODS). The dinar of early January 1994 (X-YUG) “did not make it” there.
+	// Croat-held Bosnia, 1992–98 (EXTRA_PERIODS, NOTES).
+	HRD: [
+		{
+			territories: ['BA'],
+			inPart: true,
+			cite: doc('cia-factbook-1995', 'Croatian dinar used in Croat-held area')
+		}
+	],
+	HRK: [
+		{
+			territories: ['BA'],
+			inPart: true,
+			cite: book(
+				'imf-areaer-1996',
+				63,
+				'these two areas use the Croatian kuna and the Yugoslav dinar, respectively'
+			)
+		}
+	],
 	YUM: [SERB_HELD_BOSNIA('the Yugoslav Dinar (1994-2) got introduced end January 1994')]
 };
 

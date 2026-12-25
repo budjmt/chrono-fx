@@ -7262,7 +7262,11 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 	{ area: 'CD', id: 'ZRZ', from: 1967, to: 1993 },
 	// Republika Srpska “used the Yugoslav dinar … until 1998, when the Bosnia and Herzegovina
 	// convertible mark was introduced” (Wikipedia, “Republika Srpska dinar”). Bosnia's own money comes first.
-	{ area: 'BA', id: 'YUM', from: 1994, to: 1998 }
+	{ area: 'BA', id: 'YUM', from: 1994, to: 1998 },
+	// The Croat-held areas: Croatia's dinar from July 1992 (Mostar: ICTY, Prlić et al., trial judgement,
+	// vol. 2, para. 721), then the kuna, from its first year here; the convertible mark came in 1998.
+	{ area: 'BA', id: 'HRD', from: 1992, to: 1994 },
+	{ area: 'BA', id: 'HRK', from: 1994, to: 1998 }
 ];
 
 /** Catalog validity CLDR gets wrong for the reason above. */

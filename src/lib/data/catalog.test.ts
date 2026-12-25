@@ -156,6 +156,7 @@ describe('issuers', () => {
 		expect(index.get('X-YUO')?.issuers).toEqual(['YU', 'BA']);
 		expect(index.get('YUM')?.issuers.at(-1)).toBe('BA');
 		expect(index.get('X-YUG')?.issuers).toEqual(['YU']);
+		for (const id of ['HRD', 'HRK']) expect(index.get(id)?.issuers, id).toEqual(['HR', 'BA']);
 		for (const id of ['YUR', 'X-YUO'])
 			expect(index.get(id)?.aliases, id).toContain('Republika Srpska dinar');
 		for (const id of ['SUR', 'X-SUB', 'X-SUL'])

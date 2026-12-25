@@ -135,6 +135,11 @@ describe('contested places (docs/sensitivities.md)', () => {
 		expect(refs('YUM', 1999)).toEqual(['c:345']);
 		expect(refs('X-YUG', 1994)).toEqual(['c:345']);
 	});
+	it('hatches Bosnia for the Croatian money its Croat-held areas used', () => {
+		expect(areasAt(map, 'HRD', 1993)).toContainEqual(['c:346', 1992, 1994, 1]);
+		expect(areasAt(map, 'HRK', 1995)).toContainEqual(['c:346', 1994, 1998, 1]);
+		expect(refs('HRK', 1999)).toEqual(['c:344']);
+	});
 	it('hatches occupation money', () => {
 		for (const id of ['X-IDJ', 'X-MYJ', 'X-XOP', 'X-PHJ', 'X-MMJ', 'X-CNM', 'X-CNJ'])
 			expect(areasAt(map, id, 1943).every((a) => a[3] === 1)).toBe(true);

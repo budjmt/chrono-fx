@@ -30,6 +30,50 @@ const DAYTON = read(
 	'https://avalon.law.yale.edu/20th_century/day14.asp',
 	'Bosnia and Herzegovina shall consist of the two Entities, the Federation of Bosnia and Herzegovina and the Republika Srpska'
 );
+const PRLIC = (volume: number, page: number, para: number, quote: string) =>
+	read(
+		`International Criminal Tribunal for the former Yugoslavia, Prosecutor v. Prlić et al. (IT-04-74-T), trial judgement, 29 May 2013, vol. ${volume}, para. ${para}`,
+		`https://www.icty.org/x/cases/prlic/tjug/en/130529-${volume}.pdf#page=${page}`,
+		quote
+	);
+/** Croatia's money in the parts of Bosnia that Herzeg-Bosnia held. */
+const CROAT_NOTES: Note[] = [
+	{
+		id: 'HRD',
+		text: 'Croat-held areas of Bosnia and Herzegovina also used this dinar during the war that began there in 1992. Herzeg-Bosnia, which held these areas, used it as its official currency. It was a self-proclaimed Croat entity within Bosnia and Herzegovina, which called itself a republic from August 1993. It was not internationally recognised. The country’s recognised government had a dinar of its own.',
+		cites: [
+			doc('cia-factbook-1995', 'Croatian dinar used in Croat-held area'),
+			PRLIC(4, 65, 158, 'the use of the Croatian dinar as the official currency of the HZ H-B'),
+			PRLIC(1, 205, 483, 'adopted the decision creating the HR H-B'),
+			wiki(
+				'Croatian Republic of Herzeg-Bosnia',
+				'was an unrecognised geopolitical entity and quasi-state in Bosnia and Herzegovina'
+			),
+			doc('liganda-ba', '(officially recognized) used the Bosnian-Herzegovinian Dinar (1992)')
+		]
+	},
+	{
+		id: 'HRK',
+		text: 'Croat-held areas of Bosnia and Herzegovina used the kuna after the Croatian dinar. They were held by Herzeg-Bosnia, a self-proclaimed Croat entity that was not internationally recognised and was formally abolished in 1996. The kuna stayed in use in Croat-majority areas after the war. The convertible mark, the money of the whole country, came in June 1998, but the kuna still circulated widely in those areas at the end of that year.',
+		cites: [
+			book(
+				'imf-areaer-1996',
+				63,
+				'these two areas use the Croatian kuna and the Yugoslav dinar, respectively'
+			),
+			wiki('Croatian Republic of Herzeg-Bosnia', [
+				'was an unrecognised geopolitical entity and quasi-state in Bosnia and Herzegovina',
+				'formally abolished in 1996'
+			]),
+			doc('liganda-ba', '22.06.1998: Start of issuance of the new banknotes'),
+			book(
+				'imf-areaer-1999',
+				115,
+				'the Croatian kuna circulates widely in the Croat majority area of Bosnia and Herzegovina'
+			)
+		]
+	}
+];
 /** Notes printed in the Serb-held parts of Bosnia and Croatia, at par with Yugoslavia's dinar. */
 const SERB_NOTES: Note[] = [
 	{
@@ -361,6 +405,7 @@ export const NOTES: Note[] = [
 		]
 	},
 	...SERB_NOTES,
+	...CROAT_NOTES,
 	{
 		id: 'RUB',
 		text: 'The rouble is also used in Abkhazia and South Ossetia, which most countries regard as parts of Georgia.',

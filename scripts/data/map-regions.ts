@@ -432,6 +432,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	YUR: ['c:346'], // Bosnia and Herzegovina: its Serb-held areas (NOTES)
 	'X-YUO': ['c:346'],
 	YUM: ['c:346'],
+	HRD: ['c:346'], // its Croat-held areas
+	HRK: ['c:346'],
 	JOD: ['PS'],
 	'X-IDJ': true,
 	'X-MBV': true,
