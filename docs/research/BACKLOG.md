@@ -82,7 +82,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | done       | Claude Code |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | done       | Claude Code |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | done       | Claude Code |                                              |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       | Claude Code |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | blocked    | Claude Code |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | done       | Claude Code | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | done       | Claude Code |                                              |
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | done       | Claude Code |                                              |
