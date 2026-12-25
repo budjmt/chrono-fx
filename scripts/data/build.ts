@@ -27,10 +27,11 @@ const STEPS: Record<string, Step> = {
 	rates: { script: 'scripts/rates/fetch-rates.ts', after: ['catalog'], always: true },
 	// Kept as it is when the source can't be reached or an answer has a fault.
 	assets: { script: 'scripts/data/build-assets.ts', after: [], always: true },
+	map: { script: 'scripts/data/build-map.ts', after: ['catalog'] },
 	summary: { script: 'scripts/data/build-summary.ts', after: ['history', 'rates'] },
 	details: { script: 'scripts/data/build-details.ts', after: ['summary'] },
 	grades: { script: 'scripts/data/grade-docs.ts', after: ['details'] },
-	validate: { script: 'scripts/data/validate.ts', after: ['summary', 'assets', 'household'] }
+	validate: { script: 'scripts/data/validate.ts', after: ['summary', 'assets', 'household', 'map'] }
 };
 
 const unknown = process.argv.slice(2).filter((a) => a !== '--force');

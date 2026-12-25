@@ -1,0 +1,318 @@
+<script lang="ts">
+	import { geoCentroid, geoContains, geoDistance, geoPath, type GeoProjection } from 'd3-geo';
+	import { select } from 'd3-selection';
+	import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
+	import type { FeatureCollection } from 'geojson';
+	import { onMount, untrack } from 'svelte';
+	import type { MapProjection } from '#lib/stores/prefs.svelte.js';
+	import type { Shape } from './borders.js';
+	import { DOT, draw, facing, widthOnScreen, type Colours, type Scene } from './draw.js';
+	import { PROJECTIONS } from './projections.js';
+
+	/**
+	 * The drawing itself, on a canvas: wheel, pinch, double click and drag from d3-zoom; the arrow
+	 * keys, plus, minus and nought when it has the focus. On the globe, dragging turns it.
+	 */
+	let {
+		scene,
+		projection: kind,
+		label,
+		describedby,
+		onpoint
+	}: {
+		scene: Scene;
+		projection: MapProjection;
+		label: string;
+		describedby: string;
+		/** A place on the map pointed at (`chosen`: clicked or tapped), or left. */
+		onpoint: (at: [number, number] | undefined, near: Shape[], chosen: boolean) => void;
+	} = $props();
+
+	const MOST = 300;
+	const STEP = 1.6;
+	const HOME: [number, number] = [-15, -20];
+
+	let canvas: HTMLCanvasElement | undefined = $state();
+	let swatches: HTMLDivElement | undefined = $state();
+	let size = $state.raw({ width: 0, height: 0, ratio: 1 });
+	let transform = $state.raw<ZoomTransform>(zoomIdentity);
+	let rotation = $state.raw<[number, number]>(HOME);
+	/** Counts changes of theme, whose colours are read again. */
+	let theme = $state(0);
+	let moving = $state(false);
+	let settle: ReturnType<typeof setTimeout> | undefined;
+	const globe = $derived(kind === 'globe');
+
+	/** The whole world in view: the scale and place that zooming starts from. */
+	const base = $derived.by(() => {
+		const p = PROJECTIONS.find((x) => x.id === kind)!.make();
+		const { width, height } = size;
+		if (kind === 'mercator') p.scale(width / (2 * Math.PI)).translate([width / 2, height * 0.6]);
+		else if (width)
+			p.fitExtent(
+				[
+					[8, 8],
+					[width - 8, height - 8]
+				],
+				{ type: 'Sphere' }
+			);
+		return { scale: p.scale(), translate: p.translate() };
+	});
+
+	function projectionNow(): GeoProjection {
+		const p = PROJECTIONS.find((x) => x.id === kind)!.make();
+		const { k, x, y } = transform;
+		p.scale(base.scale * k).precision(0.5);
+		if (globe) p.translate(base.translate).rotate(rotation);
+		else p.translate([base.translate[0] * k + x, base.translate[1] * k + y]);
+		return p.clipExtent([
+			[-20, -20],
+			[size.width + 20, size.height + 20]
+		]);
+	}
+
+	const colours = $derived.by((): Colours | undefined => {
+		void theme;
+		if (!swatches) return undefined;
+		return Object.fromEntries(
+			[...swatches.children].map((e) => [
+				(e as HTMLElement).dataset.name!,
+				getComputedStyle(e).color
+			])
+		) as unknown as Colours;
+	});
+
+	$effect(() => {
+		const ctx = canvas?.getContext('2d');
+		if (!ctx || !size.width || !colours) return;
+		const m = moving;
+		const [p, s, c, d] = [projectionNow(), scene, colours, size];
+		const font = getComputedStyle(canvas!).fontFamily;
+		const frame = requestAnimationFrame(() => draw(ctx, p, d, s, c, { globe, font, moving: m }));
+		return () => cancelAnimationFrame(frame);
+	});
+
+	// ── Moving ───────────────────────────────────────────────────────────────
+	const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+	const behaviour = zoom<HTMLCanvasElement, unknown>()
+		.scaleExtent([1, MOST])
+		.on('zoom', (e: { transform: ZoomTransform }) => {
+			const last = transform;
+			if (globe && e.transform.k === last.k) {
+				const degrees = 180 / Math.PI / (base.scale * last.k);
+				rotation = [
+					rotation[0] + (e.transform.x - last.x) * degrees,
+					clamp(rotation[1] - (e.transform.y - last.y) * degrees, -90, 90)
+				];
+			}
+			transform = e.transform;
+			moving = true;
+			clearTimeout(settle);
+			settle = setTimeout(() => (moving = false), 160);
+		});
+	const target = () => select(canvas!);
+
+	export const zoomIn = () => target().call(behaviour.scaleBy, STEP);
+	export const zoomOut = () => target().call(behaviour.scaleBy, 1 / STEP);
+	export function reset() {
+		rotation = HOME;
+		target().call(behaviour.transform, zoomIdentity);
+	}
+	const pan = (x: number, y: number) =>
+		target().call(behaviour.translateBy, x / transform.k, y / transform.k);
+
+	/** Brings the shapes into view, as large as they fit. */
+	export function fit(shapes: readonly Shape[]) {
+		if (!canvas || !size.width || !shapes.length) return;
+		const all: FeatureCollection = {
+			type: 'FeatureCollection',
+			features: shapes.map((s) => s.outline)
+		};
+		const { width, height } = size;
+		if (globe) {
+			// Around the largest: a middle between scattered islands may be open sea.
+			const middle = shapes.length > 12 ? geoCentroid(all) : largest(shapes).centre;
+			const reach = Math.max(
+				...shapes.map((s) => geoDistance(middle, s.centre) + Math.sqrt(s.area) / 1.5)
+			);
+			rotation = [-middle[0], -middle[1]];
+			const k = clamp(0.85 / Math.sin(Math.min(reach, Math.PI / 2)), 1, 20);
+			target().call(behaviour.transform, zoomIdentity.scale(k));
+			return;
+		}
+		const p = PROJECTIONS.find((x) => x.id === kind)!.make();
+		const [[x0, y0], [x1, y1]] = geoPath(p.scale(base.scale).translate(base.translate)).bounds(all);
+		const k = clamp(0.85 / Math.max((x1 - x0) / width, (y1 - y0) / height), 1, 20);
+		target().call(
+			behaviour.transform,
+			zoomIdentity
+				.translate(width / 2 - (k * (x0 + x1)) / 2, height / 2 - (k * (y0 + y1)) / 2)
+				.scale(k)
+		);
+	}
+	const largest = (shapes: readonly Shape[]) => shapes.reduce((a, b) => (b.area > a.area ? b : a));
+
+	function onkeydown(e: KeyboardEvent) {
+		if (e.ctrlKey || e.metaKey || e.altKey) return;
+		const by = e.shiftKey ? 180 : 60;
+		const act = {
+			ArrowLeft: () => pan(by, 0),
+			ArrowRight: () => pan(-by, 0),
+			ArrowUp: () => pan(0, by),
+			ArrowDown: () => pan(0, -by),
+			'+': zoomIn,
+			'=': zoomIn,
+			'-': zoomOut,
+			'0': reset
+		}[e.key];
+		if (!act) return;
+		e.preventDefault();
+		act();
+	}
+
+	// ── Pointing ─────────────────────────────────────────────────────────────
+	let asked = 0;
+	function point(e: MouseEvent, chosen: boolean) {
+		const xy: [number, number] = [e.offsetX, e.offsetY];
+		cancelAnimationFrame(asked);
+		asked = requestAnimationFrame(() => {
+			const p = projectionNow();
+			const at = p.invert?.(xy);
+			const back = at && p(at);
+			// Beyond the edge of the world, a point comes back somewhere else.
+			if (!at || !back || Math.hypot(back[0] - xy[0], back[1] - xy[1]) > 1)
+				return onpoint(undefined, [], chosen);
+			onpoint(
+				at,
+				[...scene.painted.map((x) => x.shape), ...scene.time].filter((s) => {
+					if (s.meets([...at, ...at]) && geoContains(s.outline, at)) return true;
+					if (widthOnScreen(s, p) >= DOT || !facing(p, s.centre, globe)) return false;
+					const dot = p(s.centre);
+					return !!dot && Math.hypot(dot[0] - xy[0], dot[1] - xy[1]) <= DOT + 4;
+				}),
+				chosen
+			);
+		});
+	}
+
+	onMount(() => {
+		const element = canvas!;
+		const measure = () => {
+			const { width, height } = element.getBoundingClientRect();
+			if (!width || !height) return;
+			const ratio = Math.min(devicePixelRatio || 1, 2);
+			element.width = Math.round(width * ratio);
+			element.height = Math.round(height * ratio);
+			size = { width, height, ratio };
+		};
+		const observer = new ResizeObserver(measure);
+		observer.observe(element);
+		measure();
+		target().call(behaviour);
+		const dark = matchMedia('(prefers-color-scheme: dark)');
+		const changed = () => theme++;
+		dark.addEventListener('change', changed);
+		return () => {
+			observer.disconnect();
+			dark.removeEventListener('change', changed);
+			cancelAnimationFrame(asked);
+			clearTimeout(settle);
+		};
+	});
+
+	// Flat maps can't be dragged out of view; the globe turns without end.
+	$effect(() => {
+		const { width, height } = size;
+		behaviour.extent([
+			[0, 0],
+			[width, height]
+		]);
+		behaviour.translateExtent(
+			globe
+				? [
+						[-Infinity, -Infinity],
+						[Infinity, Infinity]
+					]
+				: [
+						[0, kind === 'mercator' ? -height : 0],
+						[width, kind === 'mercator' ? 2 * height : height]
+					]
+		);
+	});
+	// Another projection starts from the whole world.
+	let shown: MapProjection | undefined;
+	$effect(() => {
+		const next = kind;
+		untrack(() => {
+			if (shown && shown !== next && canvas) reset();
+			shown = next;
+		});
+	});
+</script>
+
+<!-- A drawing to move around in; the lists beside it say the same in words. -->
+<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+<canvas
+	bind:this={canvas}
+	tabindex="0"
+	role="application"
+	aria-label={label}
+	aria-describedby={describedby}
+	{onkeydown}
+	onpointermove={(e) => e.pointerType === 'mouse' && !e.buttons && point(e, false)}
+	onpointerleave={() => onpoint(undefined, [], false)}
+	onclick={(e) => point(e, true)}
+></canvas>
+<div class="swatches" bind:this={swatches} aria-hidden="true">
+	{#each ['sea', 'land', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen'] as name (name)}
+		<i class={name} data-name={name}></i>
+	{/each}
+</div>
+
+<style>
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+		cursor: grab;
+		touch-action: none;
+	}
+	canvas:active {
+		cursor: grabbing;
+	}
+	canvas:focus-visible {
+		outline: 3px solid var(--focus);
+		outline-offset: -3px;
+	}
+	/* The drawing's colours, as the browser works them out from the theme's. */
+	.swatches {
+		display: none;
+	}
+	.sea {
+		color: color-mix(in srgb, var(--tier-b) 9%, var(--surface));
+	}
+	.land {
+		color: var(--surface-2);
+	}
+	.grid {
+		color: color-mix(in srgb, var(--text) 16%, transparent);
+	}
+	.text {
+		color: var(--text);
+	}
+	.halo {
+		color: var(--surface);
+	}
+	.time {
+		color: color-mix(in srgb, var(--text) 70%, transparent);
+	}
+	.today {
+		color: var(--accent);
+	}
+	.disputed {
+		color: var(--accent-2);
+	}
+	.chosen {
+		color: var(--text);
+	}
+</style>

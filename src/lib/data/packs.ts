@@ -51,6 +51,12 @@ export const PACKS: PackDefinition[] = [
 		files: ['data/core/details.json']
 	},
 	{
+		id: 'map',
+		label: 'Map: borders and where each currency was used',
+		folder: 'data/map',
+		optional: true
+	},
+	{
 		id: 'pictures',
 		label: 'Pictures stored with the site',
 		folder: 'pictures',

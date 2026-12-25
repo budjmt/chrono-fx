@@ -46,6 +46,7 @@ The data in `static/data/` is committed. Regenerate it by hand and review the di
 | `pnpm data:catalog` | `core/catalog.json` from Unicode CLDR and Wikidata |
 | `pnpm data:history` | `core/history.json` and `core/monthly.json` (World Bank, BIS, Clio Infra, Eurostat) |
 | `pnpm data:household` | `core/household.json`, household purchasing power (World Bank) |
+| `pnpm data:map` | `map/`, where each currency was used and the borders to draw it on (Cliopatria, CShapes, Natural Earth) |
 | `pnpm data:rates` | `rates/latest.json`, the fallback rate snapshot |
 | `pnpm data:assets` | `packs/digital-assets.json`, daily closes of eight digital assets (Coin Metrics, CC BY-NC 4.0). An asset whose answer has a fault keeps its earlier prices; prices corrected at the source are taken with `--accept-corrections` |
 | `pnpm data:summary` | `core/summary.json`, per-currency coverage and lineage |

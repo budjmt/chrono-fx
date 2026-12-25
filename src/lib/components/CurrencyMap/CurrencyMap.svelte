@@ -1,0 +1,876 @@
+<script lang="ts">
+	import { tick, untrack } from 'svelte';
+	import Dialog from '#lib/components/primitives/Dialog.svelte';
+	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
+	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
+	import { trackScale, yearAt } from '#lib/components/YearPin/scale.js';
+	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
+	import { loadBorders, loadMap } from '#lib/data/loader.js';
+	import { colourOf } from '#lib/domain/currency-colour.js';
+	import {
+		areasAt,
+		byEntry,
+		bordersFor,
+		changesOf,
+		currenciesAt,
+		nameIn,
+		shapeName,
+		yearsOf,
+		type Area,
+		type MapData,
+		type ShapeRef
+	} from '#lib/domain/map.js';
+	import { formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
+	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
+	import { territoryName } from '#lib/format/coverage.js';
+	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
+	import { coastOf, levelsOf, Shape, shapesOf } from './borders.js';
+	import type { MultiLineString } from 'geojson';
+	import type { Label, Painted, Scene } from './draw.js';
+	import MapView from './MapView.svelte';
+	import { PROJECTIONS } from './projections.js';
+
+	/**
+	 * Where currencies were used, and when (docs/spec.md §4.6): one currency, or all of them, in a
+	 * year chosen under the map. The lists beside it say the same in words.
+	 */
+	let {
+		open = $bindable(false),
+		id = $bindable(undefined),
+		start,
+		index,
+		prefs,
+		territoryNames,
+		ondetails
+	}: {
+		open?: boolean;
+		/** The currency shown; undefined: all. */
+		id?: CurrencyId;
+		/** The year to open at. */
+		start?: Year;
+		index: CurrencyIndex;
+		prefs: Preferences;
+		territoryNames?: Record<string, string>;
+		ondetails: (id: CurrencyId) => void;
+	} = $props();
+
+	const NOW = new Date().getUTCFullYear();
+	/** The first year in which a dispute of today is worth showing: most began after 1945. */
+	const DISPUTES_FROM = 1945;
+
+	// ── Data ─────────────────────────────────────────────────────────────────
+	let map = $state.raw<MapData>();
+	let today = $state.raw<{
+		territories: Shape[];
+		unassigned: Shape[];
+		regions: Shape[];
+		disputed: Shape[];
+		coast: MultiLineString[];
+	}>();
+	/** The border files read so far, by name. */
+	let files = $state.raw<Record<string, Shape[]>>({});
+	let failed = $state(false);
+
+	async function load() {
+		failed = false;
+		try {
+			const [m, t] = await Promise.all([loadMap(fetch), loadBorders(fetch, 'today')]);
+			const levels = levelsOf(t);
+			today ??= {
+				territories: shapesOf(levels, 'territories', 't'),
+				unassigned: shapesOf(levels, 'unassigned', 't'),
+				regions: shapesOf(levels, 'regions', 'r'),
+				disputed: shapesOf(levels, 'disputed', 't'),
+				coast: coastOf(levels, 'territories', 'unassigned')
+			};
+			map = byEntry(m, (id) => index.entry(id));
+		} catch {
+			failed = true;
+		}
+	}
+	$effect(() => {
+		if (open && !untrack(() => map)) void load();
+	});
+
+	// ── The year ─────────────────────────────────────────────────────────────
+	let year = $state<Year>(NOW);
+	const currency = $derived(id ? index.entry(id) : undefined);
+	const span = $derived.by((): [Year, Year] => {
+		if (!map) return [NOW, NOW];
+		if (currency) return yearsOf(map, currency.id, NOW) ?? [NOW, NOW];
+		return [Math.min(...Object.values(map.areas).map((a) => a[0]![1])), NOW];
+	});
+	/** Room on the slider as on the year pickers': more for recent centuries on a long one. */
+	const track = $derived(trackScale(span[0], span[1], Array(span[1] - span[0] + 1).fill('A')));
+	const TICKS = 10_000;
+	const position = $derived(
+		((track[year - span[0]] ?? 0) + (track[year - span[0] + 1] ?? 1)) * (TICKS / 2)
+	);
+	const set = (y: Year) => (year = Math.min(span[1], Math.max(span[0], y)));
+	let typed = $state<string>();
+	function readYear() {
+		const y = typed === undefined ? undefined : parsePeriod(typed)?.year;
+		if (y !== undefined) set(y);
+		typed = undefined;
+	}
+	const changes = $derived(map && currency ? changesOf(map, currency.id, NOW) : []);
+	const previous = $derived(currency ? changes.findLast((y) => y < year) : year - 1);
+	const next = $derived(currency ? changes.find((y) => y > year) : year + 1);
+	function sliderKeys(e: KeyboardEvent) {
+		const by = {
+			ArrowLeft: -1,
+			ArrowDown: -1,
+			ArrowRight: 1,
+			ArrowUp: 1,
+			PageDown: -10,
+			PageUp: 10
+		}[e.key];
+		if (!by) return;
+		e.preventDefault();
+		set(year + by);
+	}
+
+	// Opened, or another currency chosen: a year it was used in, with its area in view.
+	let view: ReturnType<typeof MapView> | undefined = $state();
+	let arrived: string | undefined;
+	$effect(() => {
+		if (!open) {
+			arrived = undefined;
+			return;
+		}
+		if (!map) return;
+		const key = `${currency?.id}/${start}`;
+		if (arrived === key) return;
+		const first = arrived === undefined;
+		arrived = key;
+		untrack(() => {
+			const wanted = first && start !== undefined ? start : year;
+			set(first && start === undefined && !currency ? NOW : wanted);
+		});
+	});
+	/** Bring a currency into view once its shapes are read. */
+	let toFit: string | undefined;
+	$effect(() => {
+		const key = open && currency ? currency.id : undefined;
+		if (!key) {
+			toFit = undefined;
+			return;
+		}
+		if (toFit === key || !view || !borders || !painted.length) return;
+		toFit = key;
+		void tick().then(() => view?.fit(painted.map((p) => p.shape)));
+	});
+
+	// ── The shapes of the year ───────────────────────────────────────────────
+	const era = $derived(map ? bordersFor(map, year) : undefined);
+	$effect(() => {
+		const e = era;
+		if (!open || !e || e.file === 'today' || untrack(() => files[e.file])) return;
+		loadBorders(fetch, e.file).then(
+			(t) =>
+				(files = {
+					...files,
+					[e.file]: shapesOf(levelsOf(t), 'states', e.from >= 1886 ? 'c' : 'h')
+				}),
+			() => (failed = true)
+		);
+	});
+	/** Today's own are the borders of the time from 2012. */
+	const borders = $derived(
+		!era ? undefined : era.file === 'today' ? today?.territories : files[era.file]
+	);
+	const ofTheYear = $derived((borders ?? []).filter((s) => s.from <= year && year <= s.to));
+	const byRef = $derived(
+		Map.groupBy(
+			[...ofTheYear, ...(today?.territories ?? []), ...(today?.regions ?? [])],
+			(s) => s.ref
+		)
+	);
+
+	const colour = (c: Currency) => {
+		const { hue, shade, chroma = 1 } = colourOf(c);
+		return `oklch(calc(${theme.l} + ${shade}) calc(${theme.c} * ${chroma}) ${hue})`;
+	};
+	let panel: HTMLElement | undefined = $state();
+	/** The theme's lightness and strength of colour, as on the badges. */
+	const theme = $derived.by(() => {
+		const style = panel && getComputedStyle(panel);
+		return {
+			l: style?.getPropertyValue('--badge-l') || '0.5',
+			c: style?.getPropertyValue('--badge-c') || '0.19'
+		};
+	});
+
+	/** The currencies of the year with their areas: the chosen one, or all. */
+	const used = $derived.by((): [Currency, Area[]][] => {
+		if (!map) return [];
+		if (currency) return [[currency, areasAt(map, currency.id, year)]];
+		return [...currenciesAt(map, year)]
+			.map(([c, areas]): [Currency | undefined, Area[]] => [index.get(c), areas])
+			.filter((x): x is [Currency, Area[]] => !!x[0])
+			.sort((a, b) => byStatusThenName(a[0], b[0]));
+	});
+	/** Who uses each shape. */
+	const users = $derived(
+		Map.groupBy(
+			used.flatMap(([c, areas]) =>
+				areas.map(([ref, , , approximate]) => ({ ref, currency: c, approximate: !!approximate }))
+			),
+			(u) => u.ref
+		)
+	);
+	const painted = $derived(
+		[...users]
+			.flatMap(([ref, list]): Painted[] => {
+				const colours = list.slice(0, 4).map((u) => colour(u.currency));
+				const approximate = list.every((u) => u.approximate);
+				return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate }));
+			})
+			// The smaller over the larger, so that a colony or an enclave isn't covered.
+			.sort((a, b) => b.shape.area - a.shape.area)
+	);
+
+	// ── Layers and names ─────────────────────────────────────────────────────
+	let layers = $state({ time: true, today: false, disputed: true, names: true });
+	const place = (code: string) => territoryName(code, territoryNames);
+	/** Today's countries that stand in for an older area say so: 1700 had no United States. */
+	const standIns = $derived(new Set(painted.filter((p) => p.approximate).map((p) => p.shape.ref)));
+	const nameOf = (ref: ShapeRef) => {
+		if (!map) return '';
+		const name = shapeName(map, ref, year, place);
+		return ref.startsWith('t:') && standIns.has(ref) ? `${name} (today)` : name;
+	};
+	const labels = $derived.by((): Label[] => {
+		if (!map || !layers.names) return [];
+		const label = (s: Shape, kind: Label['kind']): Label => ({
+			text: nameOf(s.ref),
+			at: s.centre,
+			area: s.area,
+			kind
+		});
+		const bySize = (a: Shape, b: Shape) => b.area - a.area;
+		const mine = new Set(painted.map((p) => p.shape));
+		return [
+			...[...mine].sort(bySize).map((s) => label(s, 'used')),
+			...map.towns.flatMap(({ at, from, names }): Label[] => {
+				const text = year >= from ? nameIn(names, year) : undefined;
+				return text ? [{ text, at, kind: 'town' }] : [];
+			}),
+			...ofTheYear
+				.filter((s) => !mine.has(s))
+				.sort(bySize)
+				.map((s) => label(s, 'state')),
+			...(layers.today && era?.file !== 'today' ? [...(today?.territories ?? [])] : [])
+				.sort(bySize)
+				.map((s) => ({ ...label(s, 'today'), text: place(s.ref.slice(2)) }))
+		];
+	});
+
+	/** What was pointed at last, or chosen. */
+	let near = $state.raw<Shape[]>([]);
+	let picked = $state.raw<Shape[]>([]);
+	const here = $derived(picked.length ? picked : near);
+	$effect(() => {
+		void year;
+		void currency;
+		untrack(() => {
+			near = [];
+			picked = [];
+		});
+	});
+	/** The places pointed at, each once, the ones where a currency was used first. */
+	const hereNow = $derived(
+		[...new Map(here.map((s) => [s.ref, s])).values()]
+			.map((s) => ({ ref: s.ref, name: nameOf(s.ref), users: users.get(s.ref) ?? [] }))
+			.sort((a, b) => b.users.length - a.users.length)
+	);
+
+	const scene = $derived.by((): Scene => ({
+		land: today ? [...today.territories, ...today.unassigned] : [],
+		coast: today?.coast ?? [],
+		painted,
+		time: layers.time ? ofTheYear : [],
+		today: layers.today && era?.file !== 'today' ? (today?.territories ?? []) : [],
+		disputed:
+			layers.disputed && year >= DISPUTES_FROM && (layers.time || layers.today)
+				? (today?.disputed ?? [])
+				: [],
+		labels,
+		chosen: here[0]
+	}));
+
+	const projection = $derived(prefs.settings.mapProjection);
+	const source = $derived(map?.sources.find((s) => s.id === era?.source));
+	const modern = $derived(map?.sources.find((s) => s.id === 'natural-earth'));
+	/** The years a currency was used in a place without a break, whichever file has its borders. */
+	function yearsHere(ref: ShapeRef) {
+		const runs = map && currency ? (map.areas[currency.id] ?? []) : [];
+		const name = nameOf(ref);
+		const mine = runs.filter((a) => map && shapeName(map, a[0], a[1], place) === name);
+		const at = runs.find((a) => a[0] === ref && a[1] <= year && year <= (a[2] ?? Infinity))!;
+		let [from, to] = [at[1], at[2]];
+		for (const a of mine.toReversed())
+			if (a[1] < from && (a[2] ?? Infinity) >= from - 1) from = a[1];
+		for (const a of mine) if (to !== null && a[1] <= to + 1 && (a[2] ?? Infinity) > to) to = a[2];
+		return { from, to };
+	}
+	const places = $derived(
+		(used[0]?.[1] ?? [])
+			.map(([ref, , , approximate]) => ({ ref, name: nameOf(ref), approximate, ...yearsHere(ref) }))
+			.sort((a, b) => a.name.localeCompare(b.name, 'en'))
+	);
+	const title = $derived(currency ? `${currency.name} on the map` : 'Currencies on the map');
+	const summary = $derived(
+		currency
+			? `Map of where the ${currency.name} was used in ${formatYear(year)}: ${places.map((p) => p.name).join(', ') || 'nowhere mapped'}`
+			: `Map of the ${used.length} currencies used in ${formatYear(year)}`
+	);
+	const years = (from: Year, to: Year | null) =>
+		to === null ? `${formatYear(from)}–now` : formatYears(from, to);
+	const choose = (c: CurrencyId | undefined) => (id = c);
+</script>
+
+<Dialog id="map" {title} fill bind:open>
+	{#if failed && !(map && borders)}
+		<p class="message" role="alert">
+			The map couldn’t be loaded.
+			<button type="button" onclick={() => ((files = { ...files }), (failed = false), void load())}>
+				Try again
+			</button>
+		</p>
+	{:else if !map || !today}
+		<p class="message" role="status">Loading the map…</p>
+	{:else}
+		<div class="layout" bind:this={panel}>
+			<div class="stage">
+				<MapView
+					bind:this={view}
+					{scene}
+					{projection}
+					label={summary}
+					describedby="map-keys"
+					onpoint={(at, shapes, chosen) => {
+						if (chosen) picked = shapes;
+						else near = shapes;
+					}}
+				/>
+				<p id="map-keys" class="visually-hidden">
+					Arrow keys move the map, plus and minus zoom, 0 shows the whole world.
+				</p>
+				<div class="zoom" role="group" aria-label="Zoom">
+					<button type="button" title="Zoom in" aria-label="Zoom in" onclick={() => view?.zoomIn()}>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+					</button>
+					<button
+						type="button"
+						title="Zoom out"
+						aria-label="Zoom out"
+						onclick={() => view?.zoomOut()}
+					>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
+					</button>
+					<button
+						type="button"
+						title="Whole world"
+						aria-label="Whole world"
+						onclick={() => view?.reset()}
+					>
+						<svg viewBox="0 0 20 20" aria-hidden="true">
+							<circle cx="10" cy="10" r="7" /><path d="M3 10h14" />
+							<ellipse cx="10" cy="10" rx="3" ry="7" />
+						</svg>
+					</button>
+					{#if currency}
+						<button
+							type="button"
+							title="Bring its area into view"
+							aria-label="Bring its area into view"
+							disabled={!painted.length}
+							onclick={() => view?.fit(painted.map((p) => p.shape))}
+						>
+							<svg viewBox="0 0 20 20" aria-hidden="true">
+								<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" />
+							</svg>
+						</button>
+					{/if}
+				</div>
+				{#if !borders}<p class="loading" role="status">Loading the borders…</p>{/if}
+				{#if hereNow.length}
+					<div class="here" class:kept={picked.length} role="status">
+						{#each hereNow.slice(0, 4) as p (p.ref)}
+							<p>
+								<strong>{p.name}</strong>{#if p.users.length}:
+									{p.users.map((u) => u.currency.name).join(', ')}{/if}
+							</p>
+						{/each}
+					</div>
+				{/if}
+			</div>
+
+			<div class="time">
+				<button
+					type="button"
+					class="step"
+					disabled={previous === undefined || previous < span[0]}
+					title={currency ? 'The change before' : 'The year before'}
+					aria-label={currency ? 'The change before' : 'The year before'}
+					onclick={() => previous !== undefined && set(previous)}
+				>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+				</button>
+				<label class="year">
+					<span class="visually-hidden">Year</span>
+					<input
+						type="text"
+						value={typed ?? formatYear(year)}
+						oninput={(e) => (typed = e.currentTarget.value)}
+						onchange={readYear}
+						onblur={readYear}
+						onkeydown={(e) => e.key === 'Enter' && readYear()}
+						autocomplete="off"
+					/>
+				</label>
+				<button
+					type="button"
+					class="step"
+					disabled={next === undefined || next > span[1]}
+					title={currency ? 'The next change' : 'The next year'}
+					aria-label={currency ? 'The next change' : 'The next year'}
+					onclick={() => next !== undefined && set(next)}
+				>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+				</button>
+				<span class="end">{formatYear(span[0])}</span>
+				<div class="track">
+					<input
+						type="range"
+						min="0"
+						max={TICKS}
+						step="1"
+						value={position}
+						disabled={span[0] === span[1]}
+						aria-label="Year on the map"
+						aria-valuetext={formatYear(year)}
+						oninput={(e) => set(yearAt(track, span[0], +e.currentTarget.value / TICKS))}
+						onkeydown={sliderKeys}
+					/>
+				</div>
+				<span class="end">{formatYear(span[1])}</span>
+			</div>
+
+			<aside>
+				<div class="which">
+					{#if currency}
+						<CurrencyPicker
+							id="map-currency"
+							label="Currency on the map"
+							value={currency.id}
+							{index}
+							filter={(c) => !!map?.areas[c.id]}
+							favorites={prefs.favorites}
+							recents={prefs.recents}
+							common={COMMON}
+							onchange={choose}
+						/>
+						<div class="links">
+							<button type="button" onclick={() => choose(undefined)}>All currencies</button>
+							<button type="button" onclick={() => ondetails(currency.id)}>Details</button>
+						</div>
+					{:else}
+						<h3>{used.length} currencies in {formatYear(year)}</h3>
+						<p class="hint">Choose one to see it alone.</p>
+					{/if}
+				</div>
+
+				<div class="list">
+					{#if currency}
+						{#if currency.issuedBy}<p class="hint">Issued by {currency.issuedBy.text}.</p>{/if}
+						<h3>Used in {formatYear(year)}</h3>
+						{#if places.length}
+							<ul class="places">
+								{#each places as p (p.ref)}
+									<li>
+										<i
+											class="key"
+											class:hatched={p.approximate}
+											style:--fill={colour(currency)}
+											aria-hidden="true"
+										></i>
+										<span>
+											{p.name}
+											<small>
+												{years(p.from, p.to)}{p.approximate ? '; exact area not mapped' : ''}
+											</small>
+										</span>
+									</li>
+								{/each}
+							</ul>
+						{:else}
+							<p class="hint">No area is mapped for this year.</p>
+						{/if}
+					{:else}
+						<ul class="all">
+							{#each used as [c, areas] (c.id)}
+								<li>
+									<button type="button" onclick={() => choose(c.id)}>
+										<CurrencyIcon currency={c} view="inside" size="1.9rem" />
+										<i class="key" style:--fill={colour(c)} aria-hidden="true"></i>
+										<span>
+											{c.name}
+											<small>
+												{areas
+													.slice(0, 3)
+													.map(([ref]) => nameOf(ref))
+													.join(', ')}{areas.length > 3 ? ` and ${areas.length - 3} more` : ''}
+											</small>
+										</span>
+									</button>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
+
+				<details class="options">
+					<summary>Map and borders</summary>
+					<label class="field">
+						Projection
+						<select
+							value={projection}
+							onchange={(e) =>
+								prefs.update({ mapProjection: e.currentTarget.value as MapProjection })}
+						>
+							{#each PROJECTIONS as p (p.id)}<option value={p.id}>{p.label}</option>{/each}
+						</select>
+						<small>{PROJECTIONS.find((p) => p.id === projection)?.hint}</small>
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.time} />
+						<i class="edge" aria-hidden="true"></i> Borders in {formatYear(year)}
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.today} disabled={era?.file === 'today'} />
+						<i class="edge modern" aria-hidden="true"></i> Today’s borders
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.disputed} disabled={year < DISPUTES_FROM} />
+						<i class="edge disputed" aria-hidden="true"></i> Disputed areas (Natural Earth, 2022)
+					</label>
+					<label><input type="checkbox" bind:checked={layers.names} /> Names</label>
+				</details>
+			</aside>
+
+			<footer>
+				<span><i class="key" aria-hidden="true"></i> used here</span>
+				<span>
+					<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders
+				</span>
+				{#if !currency}<span>
+						<i class="key several" aria-hidden="true"></i> several currencies
+					</span>
+					<span>
+						<i class="key none" aria-hidden="true"></i> no currency in the app’s data; often no state
+						in this source either
+					</span>{/if}
+				{#if year >= 1939 && year <= 1945}<span>
+						Most occupied countries keep their own borders in this source; Estonia, Latvia and
+						Lithuania are drawn in the Soviet Union from 1940.
+					</span>{/if}
+				<span class="source">
+					The map shows the states that used a currency, not where every coin went.
+				</span>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<span class="source">
+					Borders:
+					{#if source && source !== modern}
+						<a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
+						({source.license}),{/if}
+					{#if modern}<a href={modern.url} target="_blank" rel="noopener noreferrer">
+							{modern.name}
+						</a>{/if}; simplified. The older a border, the rougher it is.
+				</span>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+			</footer>
+		</div>
+	{/if}
+</Dialog>
+
+<style>
+	.message {
+		padding: 1.5rem;
+	}
+	.layout {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		grid-template:
+			'stage aside' minmax(0, 1fr) 'time aside' auto 'foot foot' auto / minmax(0, 1fr)
+			19rem;
+		gap: 0 0.9rem;
+	}
+	.stage {
+		grid-area: stage;
+		position: relative;
+		min-height: 0;
+		border: 1.5px solid var(--border);
+		overflow: hidden;
+	}
+	aside {
+		grid-area: aside;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1rem;
+	}
+	.hint,
+	small {
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+	}
+	.hint {
+		margin: 0;
+	}
+	.links {
+		display: flex;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+	}
+	button {
+		font: inherit;
+		color: inherit;
+	}
+	.links button,
+	.message button {
+		padding: 0.35rem 0.7rem;
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		cursor: pointer;
+	}
+	.links button:hover {
+		border-color: var(--rule);
+	}
+	.list {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+	}
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	small {
+		display: block;
+	}
+	.places li {
+		display: flex;
+		gap: 0.55rem;
+		padding: 0.3rem 0;
+	}
+	.all button {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		width: 100%;
+		padding: 0.35rem 0.25rem;
+		border: 0;
+		background: none;
+		text-align: left;
+		cursor: pointer;
+	}
+	.all button:hover {
+		background: var(--surface-2);
+	}
+	.key {
+		flex: none;
+		display: inline-block;
+		width: 1rem;
+		height: 1rem;
+		margin-top: 0.15rem;
+		border: 1px solid var(--border);
+		background: var(--fill, var(--text-muted));
+	}
+	.key.hatched {
+		background: repeating-linear-gradient(
+			135deg,
+			var(--fill, var(--text-muted)) 0 2px,
+			transparent 2px 5px
+		);
+	}
+	.key.none {
+		background: var(--surface-2);
+	}
+	.key.several {
+		background: repeating-linear-gradient(135deg, var(--tier-c) 0 4px, var(--tier-b) 4px 8px);
+	}
+	.options {
+		border-top: 1.5px solid var(--border);
+		padding-top: 0.6rem;
+	}
+	.options summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.options label {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		padding: 0.25rem 0;
+	}
+	.options small {
+		flex-basis: 100%;
+	}
+	select,
+	.year input {
+		font: inherit;
+		color: inherit;
+		background: var(--surface);
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		padding: 0.3rem 0.45rem;
+	}
+	.edge {
+		width: 1.4rem;
+		border-top: 1.5px solid var(--text);
+	}
+	.edge.modern {
+		border-top: 1.5px dashed var(--accent);
+	}
+	.edge.disputed {
+		border-top: 2px dotted var(--accent-2);
+	}
+	.zoom {
+		position: absolute;
+		top: 0.6rem;
+		right: 0.6rem;
+		display: grid;
+		border: 1.5px solid var(--rule);
+		background: var(--surface);
+	}
+	.zoom button,
+	.step {
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+	.zoom button + button {
+		border-top: 1px solid var(--border);
+	}
+	.zoom button:hover:enabled,
+	.step:hover:enabled {
+		background: var(--surface-2);
+	}
+	button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	.zoom svg,
+	.step svg {
+		width: 1.2rem;
+		height: 1.2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+	}
+	.here,
+	.loading {
+		position: absolute;
+		left: 0.6rem;
+		bottom: 0.6rem;
+		max-width: min(24rem, calc(100% - 1.2rem));
+		margin: 0;
+		padding: 0.45rem 0.7rem;
+		border: 1.5px solid var(--border);
+		background: var(--surface);
+		font-size: 0.875rem;
+		pointer-events: none;
+	}
+	.here.kept {
+		border-color: var(--rule);
+	}
+	.here p {
+		margin: 0;
+	}
+	.time {
+		grid-area: time;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.5rem 0;
+	}
+	.step {
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+	.year input {
+		width: 6.2rem;
+		height: 2.4rem;
+		text-align: center;
+		font-weight: 600;
+	}
+	.track {
+		flex: 1;
+		min-width: 0;
+	}
+	.track input {
+		width: 100%;
+		height: 2.4rem;
+		margin: 0;
+		accent-color: var(--accent);
+	}
+	.end {
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+		white-space: nowrap;
+	}
+	footer {
+		grid-area: foot;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.1rem;
+		padding-top: 0.4rem;
+		border-top: 1px solid var(--border);
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+	}
+	footer > span:not(.source) {
+		display: inline-flex;
+		gap: 0.4rem;
+	}
+	/* A phone: the map first, then the year, then the lists, all scrolling together. */
+	@media (max-width: 50rem) {
+		.layout {
+			display: flex;
+			flex-direction: column;
+			gap: 0.6rem;
+			overflow: auto;
+		}
+		.stage {
+			flex: none;
+			height: min(62dvh, 100vw);
+		}
+		.time {
+			padding: 0;
+		}
+		.end {
+			display: none;
+		}
+		aside {
+			flex: none;
+		}
+		.list {
+			overflow: visible;
+		}
+	}
+</style>

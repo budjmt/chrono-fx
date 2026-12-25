@@ -11,6 +11,9 @@ import type { AmountStyle } from '#lib/format/currency.js';
 export type Extremes = 'names' | 'digits';
 export type Theme = 'system' | 'light' | 'dark';
 
+export const MAP_PROJECTIONS = ['equal-earth', 'globe', 'robinson', 'mercator'] as const;
+export type MapProjection = (typeof MAP_PROJECTIONS)[number];
+
 export interface Settings {
 	theme: Theme;
 	/** BCP 47 locale for number formatting; '' follows the browser (U3). */
@@ -23,6 +26,8 @@ export interface Settings {
 	extremes: Extremes;
 	/** Show the currency's code after amounts in the result. */
 	showCodes: boolean;
+	/** How the map is drawn; chosen on the map. */
+	mapProjection: MapProjection;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -31,7 +36,8 @@ export const DEFAULT_SETTINGS: Settings = {
 	minTier: LOWEST_TIER,
 	amountStyle: 'currency',
 	extremes: 'names',
-	showCodes: true
+	showCodes: true,
+	mapProjection: 'equal-earth'
 };
 
 export const MAX_RECENTS = 6;
@@ -80,7 +86,8 @@ function readSettings(v: unknown): Settings {
 			DEFAULT_SETTINGS.amountStyle
 		),
 		extremes: pick(o.extremes, ['names', 'digits'] as const, DEFAULT_SETTINGS.extremes),
-		showCodes: pick(o.showCodes, [true, false], DEFAULT_SETTINGS.showCodes)
+		showCodes: pick(o.showCodes, [true, false], DEFAULT_SETTINGS.showCodes),
+		mapProjection: pick(o.mapProjection, MAP_PROJECTIONS, DEFAULT_SETTINGS.mapProjection)
 	};
 }
 

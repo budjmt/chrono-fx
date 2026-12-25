@@ -1,0 +1,119 @@
+/**
+ * Where each currency was used, and when (docs/spec.md §4.6): lookups in what `pnpm data:map`
+ * worked out. No drawing here.
+ */
+import type { Currency, CurrencyId, Source, Year } from './types.js';
+
+/**
+ * A shape in one of the border files:
+ * - `t:DE` a territory by today's borders (catalogue code);
+ * - `r:US-NY` a part of one, by today's borders (ISO 3166-2);
+ * - `c:365` a state of 1886–2011 (its CShapes number);
+ * - `h:Roman Empire` a state before 1886 (its name in Cliopatria).
+ */
+export type ShapeRef = `${'t' | 'r' | 'c' | 'h'}:${string}`;
+
+/**
+ * A shape a currency was used in, from a year to a year, both included. The last is null while it
+ * is in use. `approximate`: it was used somewhere within these borders of today.
+ */
+export type Area = [shape: ShapeRef, from: Year, to: Year | null, approximate?: 1];
+
+/** A name and the last year it was in use; the last has none. */
+export type DatedName = [name: string, until: Year | null];
+
+export interface MapData {
+	version: string;
+	generatedAt: string;
+	areas: Record<CurrencyId, Area[]>;
+	/** Names of the states of 1886–2011, by CShapes number. */
+	states: Record<string, DatedName[]>;
+	/** Names today's countries had until lately, by code: for years after the states above. */
+	renamed: Record<string, DatedName[]>;
+	/** Names of the parts of countries, by ISO 3166-2 code. */
+	regions: Record<string, string>;
+	towns: { at: [lon: number, lat: number]; from: Year; names: DatedName[] }[];
+	/** The border files, by the years they are for. */
+	borders: { file: string; from: Year; to: Year | null; source: string }[];
+	sources: Source[];
+}
+
+const within = (year: Year, from: Year, to: Year | null) =>
+	from <= year && (to ?? Infinity) >= year;
+
+/** The areas a currency was used in in a year. */
+export const areasAt = (map: MapData, id: CurrencyId, year: Year): Area[] =>
+	(map.areas[id] ?? []).filter(([, from, to]) => within(year, from, to));
+
+/**
+ * The areas of currencies known by several codes, all under the one they are listed by (the Soviet
+ * rouble's three, under SUR): `entry` gives it. Units of account, which nobody paid in, are left out.
+ */
+export function byEntry(
+	map: MapData,
+	entry: (id: CurrencyId) => Pick<Currency, 'id' | 'kind'> | undefined
+): MapData {
+	const areas: Record<CurrencyId, Area[]> = {};
+	for (const [id, list] of Object.entries(map.areas)) {
+		const c = entry(id);
+		if (c && c.kind !== 'account') areas[c.id] = [...(areas[c.id] ?? []), ...list];
+	}
+	for (const list of Object.values(areas)) list.sort((a, b) => a[1] - b[1]);
+	return { ...map, areas };
+}
+
+/** Every currency with an area in a year, with its areas. */
+export function currenciesAt(map: MapData, year: Year): Map<CurrencyId, Area[]> {
+	const out = new Map<CurrencyId, Area[]>();
+	for (const id of Object.keys(map.areas)) {
+		const areas = areasAt(map, id, year);
+		if (areas.length) out.set(id, areas);
+	}
+	return out;
+}
+
+/** The first and last year a currency has an area: `now` for one in use. */
+export function yearsOf(map: MapData, id: CurrencyId, now: Year): [Year, Year] | undefined {
+	const areas = map.areas[id];
+	if (!areas?.length) return undefined;
+	return [
+		Math.min(...areas.map((a) => a[1])),
+		Math.min(now, Math.max(...areas.map((a) => a[2] ?? now)))
+	];
+}
+
+/** The name in use in a year. */
+export const nameIn = (names: readonly DatedName[], year: Year): string | undefined =>
+	names.find(([, until]) => until === null || year <= until)?.[0];
+
+/** Which border file a year's borders are in. */
+export const bordersFor = (map: MapData, year: Year) =>
+	map.borders.find((b) => within(year, b.from, b.to));
+
+/**
+ * What a shape is called in a year. `place` names today's territories.
+ */
+export function shapeName(
+	map: MapData,
+	ref: ShapeRef,
+	year: Year,
+	place: (code: string) => string
+): string {
+	const key = ref.slice(2);
+	if (ref.startsWith('c:')) return nameIn(map.states[key] ?? [], year) ?? key;
+	if (ref.startsWith('h:')) return key;
+	if (ref.startsWith('r:')) return map.regions[key] ?? key;
+	// Before 2012 today's borders stand in for others, and have today's name.
+	return (year >= 2012 && nameIn(map.renamed[key] ?? [], year)) || place(key);
+}
+
+/** The years in which what a currency covered changed, its first among them. */
+export function changesOf(map: MapData, id: CurrencyId, last: Year): Year[] {
+	const years = new Set<Year>();
+	const end = yearsOf(map, id, last)?.[1] ?? last;
+	for (const [, from, to] of map.areas[id] ?? []) {
+		years.add(from);
+		if (to !== null && to < last) years.add(to + 1);
+	}
+	return [...years].filter((y) => y <= end).sort((a, b) => a - b);
+}

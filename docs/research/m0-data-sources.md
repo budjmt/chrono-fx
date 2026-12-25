@@ -3855,3 +3855,19 @@ Three currencies that articles in the app name and the catalogue lacked. The use
 - **The ekwele corrected** (`GQE`, 1975–84): the World Bank and the BIS have the CFA franc's rate for the years before Equatorial Guinea used it, and at the changeover's 4 to 1 the app made that 857 ekwele to the dollar in 1975. The IMF (_Exchange Arrangements_ 1981, p. 152; 1985, p. 193)
   has it at par with the Spanish peseta, 57 to the dollar, until 12 July 1977; 90 to the SDR from 9 April 1979; at par again from 6 August 1979; and half a peseta from 21 June 1980. 1975–76 and 1981–84 are A, 1980 B (1.53, weighted by days, derived), 1977 and 1979 C.
   No rate was found for 1978, when most dealings had stopped: at par, D. The CFA franc of January 1985 at 4 ekwele was therefore a steep devaluation, which the yearly rates now show.
+
+## Borders for the map (2026-12-25, R-166)
+
+What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6](../spec.md#46-map)). Downloads are kept in `.cache/map/`.
+
+- **Cliopatria 0.2.2** (Seshat Global History Databank, [GitHub](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0): states from 3400 BCE to 2024, each with its first and last year. Used to 1885.
+  - It counts 1 BCE as −1. The app counts it as 0.
+  - Rows of the type `RELATION`, and names in brackets, are groups of other rows. They are left out.
+  - It has no Katanga, Biafra or Manchukuo by those names, and no separate colony of New York.
+- **CShapes 2.0** (ETH Zürich, [page](https://icr.ethz.ch/data/cshapes/), CC BY-NC-SA 4.0): states and colonies from 1886 to 2019, with exact dates. Used to 2011, by the borders of 1 July. It has a file of its own because of its share-alike term.
+  - It keeps most occupied countries as they were in 1939–45, but has Estonia, Latvia and Lithuania in the Soviet Union from 1940.
+  - It counts Western Sahara to Morocco from 1976, and the West Bank, Gaza and the Golan Heights to Israel from 1967 (with Sinai to 1979).
+  - It has one name for each state's whole life. The names of the time are in `scripts/data/map-names.ts`, each change with a quotation.
+- **Natural Earth 5.1.2** ([site](https://www.naturalearthdata.com/), public domain): today's borders from its version that follows ISO 3166, with the disputed land that version leaves out given to the country that administers it (`ADMINISTERED` in `scripts/data/map-regions.ts`), Kosovo, and Serbia without it, from its default version and Transnistria and Somaliland from its list of disputed areas. Also the provinces, the disputed areas (90 of its 99) and the towns.
+- **Simplified** by triangles' area (topojson-simplify), less for small places, so that islands keep their shape.
+- **Dates by country** come from CLDR and `EXTRA_PERIODS`. The Netherlands Antilles' guilder starts in 1940 on every island, as CLDR has it on Aruba.

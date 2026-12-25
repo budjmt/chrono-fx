@@ -23,6 +23,34 @@
 		"core/summary.json": {
 			"version": "summary-8bc66d9615a8",
 			"bytes": 255735
+		},
+		"map/1500.json": {
+			"version": "map-bab50718bd52",
+			"bytes": 2033890
+		},
+		"map/1800.json": {
+			"version": "map-b032fb3b2e00",
+			"bytes": 1097877
+		},
+		"map/1886.json": {
+			"version": "map-d06991063403",
+			"bytes": 716083
+		},
+		"map/500.json": {
+			"version": "map-5da033917758",
+			"bytes": 2851832
+		},
+		"map/before-500.json": {
+			"version": "map-0024ef9080d4",
+			"bytes": 1283340
+		},
+		"map/today.json": {
+			"version": "map-2ba485590808",
+			"bytes": 923376
+		},
+		"map/use.json": {
+			"version": "map-2280bbcf9aff",
+			"bytes": 58902
 		}
 	}
 }

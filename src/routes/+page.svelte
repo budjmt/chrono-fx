@@ -77,6 +77,7 @@
 	import { glossaryParts } from '#lib/components/primitives/glossary.svelte.js';
 	import type { CurrencyNames } from '#lib/format/currency-links.js';
 	import { idle } from '#lib/stores/idle.js';
+	import { currencyMap, mapScript, showMap } from '#lib/stores/currency-map.svelte.js';
 	import { lightbox, pictureList } from '#lib/stores/lightbox.svelte.js';
 	import type { PageProps } from './$types';
 
@@ -378,6 +379,13 @@
 		Gallery: async () =>
 			(await import('#lib/components/CurrencyBrowser/IconGallery.svelte')).default,
 		Lineage: async () => (await import('#lib/components/Lineage/LineageTimeline.svelte')).default
+	};
+	/** The map comes only when it is opened: it is larger than the rest, and its data larger still. */
+	let CurrencyMap =
+		$state.raw<(typeof import('#lib/components/CurrencyMap/CurrencyMap.svelte'))['default']>();
+	mapScript.load = async () => {
+		if (!BUNDLED_DATA)
+			CurrencyMap ??= (await import('#lib/components/CurrencyMap/CurrencyMap.svelte')).default;
 	};
 	let dialogs = $state.raw<{
 		[K in keyof typeof DIALOGS]?: Awaited<ReturnType<(typeof DIALOGS)[K]>>;
@@ -889,6 +897,18 @@
 			</svg>
 			<span>Lineage</span>
 		</button>
+		{#if !BUNDLED_DATA}<button
+				type="button"
+				class="map"
+				aria-label="Map of currencies"
+				title="Map: where and when currencies were used"
+				onclick={() => showMap(undefined, conv.fromYear)}
+			>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M2.5 5 7.5 3l5 2 5-2v12l-5 2-5-2-5 2zM7.5 3v12M12.5 5v12" />
+				</svg>
+				<span>Map</span>
+			</button>{/if}
 		<button
 			type="button"
 			class="copy"
@@ -993,6 +1013,18 @@
 				lineageOpen = false;
 			}}
 			ondetails={(id) => void browse(conv.edited, id)}
+		/>{/if}
+	{#if CurrencyMap}<CurrencyMap
+			bind:open={currencyMap.open}
+			bind:id={currencyMap.id}
+			start={currencyMap.year}
+			{index}
+			{prefs}
+			territoryNames={data.catalog.territoryNames}
+			ondetails={(id) => {
+				currencyMap.open = false;
+				void browse(conv.edited, id);
+			}}
 		/>{/if}
 	{#if dialogs.Settings}<dialogs.Settings
 			bind:open={settingsOpen}
@@ -1571,19 +1603,33 @@
 		}
 	}
 	/*
-	 * The tools give up their labels in turn as room runs out: first Lineage's, Settings's and Copy
-	 * link's (icons of their own), then "currencies" from Browse.
+	 * The tools give up their labels in turn as room runs out: first Lineage's and Map's, then
+	 * Settings's and Copy link's (icons of their own), then "currencies" from Browse.
 	 */
-	@media (max-width: 35.99rem) {
+	@media (max-width: 42.99rem) {
 		.tools .lineage,
-		.tools .settings,
-		.tools .copy {
+		.tools .map {
 			width: 2.5rem;
 			justify-content: center;
 			padding: 0;
 		}
 		/* Still the button's name for screen readers. */
 		.lineage span,
+		.map span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+	}
+	@media (max-width: 35.99rem) {
+		.tools .settings,
+		.tools .copy {
+			width: 2.5rem;
+			justify-content: center;
+			padding: 0;
+		}
 		.settings span,
 		.copy span {
 			position: absolute;
@@ -1617,6 +1663,7 @@
 		}
 		.tools .icon-only,
 		.tools .lineage,
+		.tools .map,
 		.tools .settings,
 		.tools .copy {
 			padding: 0;

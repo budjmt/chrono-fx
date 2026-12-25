@@ -1,6 +1,8 @@
 import { asset, resolve } from '$app/paths';
+import type { Topology } from 'topojson-specification';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type { Household, HouseholdKit } from '#lib/domain/household.js';
+import type { MapData } from '#lib/domain/map.js';
 import type {
 	Catalog,
 	CatalogPictures,
@@ -24,6 +26,16 @@ export const SUMMARY_PATH = 'data/core/summary.json' as const;
 export const DETAILS_PATH = 'data/core/details.json' as const;
 export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
 export const HOUSEHOLD_PATH = 'data/core/household.json' as const;
+export const MAP_PATH = 'data/map/use.json' as const;
+/** The map's borders, by the first year of each era (docs/spec.md §4.6). */
+const BORDERS = {
+	'before-500': 'data/map/before-500.json',
+	'500': 'data/map/500.json',
+	'1500': 'data/map/1500.json',
+	'1800': 'data/map/1800.json',
+	'1886': 'data/map/1886.json',
+	today: 'data/map/today.json'
+} as const;
 
 type DataPath =
 	| typeof RATES_PATH
@@ -32,7 +44,9 @@ type DataPath =
 	| typeof SUMMARY_PATH
 	| typeof DETAILS_PATH
 	| typeof ASSETS_PATH
-	| typeof HOUSEHOLD_PATH;
+	| typeof HOUSEHOLD_PATH
+	| typeof MAP_PATH
+	| (typeof BORDERS)[keyof typeof BORDERS];
 
 /** `?v=<content hash>` for a lazily loaded file, from the data manifest (vite.config.ts). */
 const versioned = (path: DataPath) => `?v=${__DATA_VERSIONS__[path.replace(/^data\//, '')]}`;
@@ -153,4 +167,13 @@ export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
 			.default as unknown as AssetPack;
 	}
 	return getJson<AssetPack>(fetch, ASSETS_PATH, versioned(ASSETS_PATH));
+}
+
+/** Where each currency was used, and when. Not in the single-file build, which has no map. */
+export const loadMap = (fetch: Fetch) => getJson<MapData>(fetch, MAP_PATH, versioned(MAP_PATH));
+
+/** One of the map's border files, by the name `MapData.borders` gives it. */
+export function loadBorders(fetch: Fetch, file: string): Promise<Topology> {
+	const path = BORDERS[file as keyof typeof BORDERS];
+	return getJson<Topology>(fetch, path, versioned(path));
 }

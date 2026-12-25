@@ -108,10 +108,12 @@ import {
 	TERRITORY_NAMES,
 	USED_IN
 } from './overrides.js';
+import { MAP_NAME_CITES } from './map-names.js';
 import { LOUIS_1726_COIN, MULTIPLES } from './multiples.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
 	return [
+		...MAP_NAME_CITES,
 		...Object.entries(FORMER_NAMES).flatMap(([t, e]) =>
 			e.map((x) => ({ label: `FORMER_NAMES.${t} (${x.names.join(', ')})`, cite: x.cite }))
 		),

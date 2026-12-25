@@ -1,0 +1,636 @@
+/**
+ * Builds static/data/map/: where each currency was used and when (`use.json`), and the borders to
+ * draw it on, one file per era (docs/spec.md §4.6, D17). The rules are in map-regions.ts and
+ * map-states.ts; names that changed, in map-names.ts. It reads the catalog as built and CLDR.
+ *
+ * Run: pnpm data:map (after data:catalog; --refresh downloads the borders again)
+ */
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
+import { geoArea, geoContains, geoCentroid } from 'd3-geo';
+import type { Feature, FeatureCollection, MultiPolygon, Point, Polygon, Position } from 'geojson';
+import { feature, merge, quantize } from 'topojson-client';
+import { topology } from 'topojson-server';
+import { planarRingArea, presimplify, simplify } from 'topojson-simplify';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import { nameIn, type Area, type MapData, type ShapeRef } from '../../src/lib/domain/map.js';
+import { utcDateOf } from '../../src/lib/domain/period.js';
+import type { Catalog, Currency, Source, Year } from '../../src/lib/domain/types.js';
+import { POLITY_NAMES, RENAMED_SINCE, STATE_NAMES, TOWNS } from './map-names.js';
+import {
+	ADMINISTERED,
+	ALSO,
+	ANTILLES,
+	CODES_FOR,
+	CSHAPES,
+	CURRENCY_STATES,
+	DRAWN_ALREADY,
+	KASHMIR,
+	KASHMIR_PARTS,
+	NOT_DISPUTED,
+	NOT_DRAWN,
+	REGIONS,
+	REGION_NAMES,
+	SOMEWHERE_IN,
+	STANDS_FOR,
+	WESTERN_SAHARA,
+	type StateCode
+} from './map-regions.js';
+import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
+import { STATES } from './map-states.js';
+import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
+import { writeDataFile } from './write.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const OUT = resolve(root, 'static/data/map');
+const CACHE = resolve(root, '.cache/map');
+const refresh = process.argv.includes('--refresh');
+const require = createRequire(import.meta.url);
+
+type Shape = Polygon | MultiPolygon;
+type Props = Record<string, string | number | null>;
+
+const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson';
+const FILES = {
+	cliopatria: {
+		name: 'cliopatria-v0.2.2.geojson.zip',
+		url: 'https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/v0.2.2/cliopatria.geojson.zip'
+	},
+	cshapes: {
+		name: 'cshapes-2.0.geojson',
+		url: 'https://icr.ethz.ch/data/cshapes/CShapes-2.0.geojson'
+	},
+	...Object.fromEntries(
+		[
+			'ne_10m_admin_0_countries_iso',
+			'ne_10m_admin_0_countries',
+			'ne_10m_admin_0_disputed_areas',
+			'ne_50m_admin_1_states_provinces',
+			'ne_10m_populated_places_simple'
+		].map((f) => [f, { name: `${f}.geojson`, url: `${NE}/${f}.geojson` }])
+	)
+} as Record<string, { name: string; url: string }>;
+
+async function file(id: string): Promise<Buffer> {
+	const { name, url } = FILES[id]!;
+	const path = resolve(CACHE, name);
+	if (refresh || !existsSync(path)) {
+		const res = await fetch(url, { headers: { 'user-agent': 'chrono-fx (data pipeline)' } });
+		if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+		mkdirSync(CACHE, { recursive: true });
+		writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+	}
+	return readFileSync(path);
+}
+const retrieved = (id: string) => utcDateOf(statSync(resolve(CACHE, FILES[id]!.name)).mtimeMs);
+
+/** The one file in a zip archive, from its central directory. */
+function unzip(zip: Buffer): Buffer {
+	const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6]));
+	const entry = zip.readUInt32LE(end + 16);
+	const [size, at] = [zip.readUInt32LE(entry + 20), zip.readUInt32LE(entry + 42)];
+	const body = at + 30 + zip.readUInt16LE(at + 26) + zip.readUInt16LE(at + 28);
+	return inflateRawSync(zip.subarray(body, body + size));
+}
+const features = (json: Buffer) =>
+	(JSON.parse(json.toString()) as FeatureCollection<Shape, Props>).features;
+
+/**
+ * Rings the way D3 reads them on a sphere: a polygon is what lies to the right of its outer ring,
+ * so one drawn the other way would cover the rest of the world.
+ */
+function wound(shape: Shape): MultiPolygon {
+	const polygons = shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
+	const area = (ring: Position[]) => geoArea({ type: 'Polygon', coordinates: [ring] });
+	const turn = (ring: Position[], hole: boolean) =>
+		area(ring) > 2 * Math.PI !== hole ? ring.toReversed() : ring;
+	return {
+		type: 'MultiPolygon',
+		coordinates: polygons.map((rings) => rings.map((r, i) => turn(r, i > 0)))
+	};
+}
+
+/**
+ * Shapes joined into one, by the edges that only one of them has: neighbours lose the border between
+ * them, and a part of a larger one is cut out of it.
+ */
+function joined(shapes: Shape[]): MultiPolygon {
+	const topo = topology({
+		all: { type: 'GeometryCollection', geometries: shapes.map(wound) } as never
+	});
+	return merge(topo, (topo.objects.all as GeometryCollection).geometries as never);
+}
+
+const extent = (list: number[]): [number, number] =>
+	list.reduce(([a, b], n) => [Math.min(a, n), Math.max(b, n)], [Infinity, -Infinity]);
+
+interface Border {
+	shape: Shape;
+	props: Record<string, string | number>;
+}
+
+/** The area of a shape on the plate, in square degrees. */
+function planarArea(topo: Topology, object: GeometryCollection['geometries'][number]): number {
+	const shape = (feature(topo, object as never) as unknown as Feature<MultiPolygon>).geometry;
+	return shape.coordinates.reduce((sum, [ring]) => sum + planarRingArea(ring as never), 0);
+}
+
+/** Borders as TopoJSON, simplified: triangles under `detail` square degrees are flattened. */
+function borders(layers: Record<string, Border[]>, detail: number, steps = 1e5): Topology {
+	const collection = (list: Border[]): FeatureCollection<MultiPolygon> => ({
+		type: 'FeatureCollection',
+		features: list.map(({ shape, props }) => ({
+			type: 'Feature',
+			properties: props,
+			geometry: wound(shape)
+		}))
+	});
+	const full = topology(
+		Object.fromEntries(Object.entries(layers).map(([k, v]) => [k, collection(v)])),
+		1e6
+	);
+	const weighed = presimplify(full as never) as Topology;
+	// A small country or island keeps more of its points, or it would shrink to nothing.
+	const size = new Map<number, number>();
+	const arcsOf = (a: unknown): number[] =>
+		typeof a === 'number' ? [a < 0 ? ~a : a] : (a as unknown[]).flatMap(arcsOf);
+	for (const object of Object.values(weighed.objects))
+		for (const g of (object as GeometryCollection).geometries) {
+			const area = planarArea(weighed, g as never);
+			for (const i of arcsOf((g as { arcs: unknown }).arcs))
+				size.set(i, Math.min(size.get(i) ?? 1, area));
+		}
+	weighed.arcs.forEach((arc, i) => {
+		for (const point of arc) point[2]! /= Math.max(1e-6, size.get(i) ?? 1);
+	});
+	return quantize(simplify(weighed as never, detail) as never, steps) as Topology;
+}
+
+/** The last year drawn from CShapes: from the next, today's borders. */
+const LAST_SHAPES: Year = 2011;
+
+async function main() {
+	const catalog = JSON.parse(
+		readFileSync(resolve(root, 'static/data/core/catalog.json'), 'utf8')
+	) as Catalog;
+
+	// ── The shapes ───────────────────────────────────────────────────────────
+	const iso = features(await file('ne_10m_admin_0_countries_iso'));
+	const actual = features(await file('ne_10m_admin_0_countries'));
+	const disputed = features(await file('ne_10m_admin_0_disputed_areas'));
+	const provinces = features(await file('ne_50m_admin_1_states_provinces'));
+	const find = (list: Feature<Shape, Props>[], key: string, value: string) => {
+		const f = list.find((x) => x.properties[key] === value);
+		if (!f) throw new Error(`no ${value} in Natural Earth`);
+		return f.geometry;
+	};
+	const territories = new Map<string, Shape>(
+		iso.map((f) => [String(f.properties.ISO_A2_EH), f.geometry])
+	);
+	// Places the catalogue has and ISO 3166 doesn't: Kosovo, Transnistria and Somaliland.
+	territories.set('XK', find(actual, 'ISO_A2_EH', 'XK'));
+	territories.set('X-PMR', find(disputed, 'BRK_NAME', 'Transnistria'));
+	territories.set('X-SLD', find(disputed, 'BRK_NAME', 'Somaliland'));
+	// Serbia without Kosovo, which the catalogue has as a place of its own.
+	territories.set('RS', find(actual, 'ISO_A2_EH', 'RS'));
+	const part = (id: string) => find(disputed, 'BRK_A3', id);
+	for (const [code, ids] of Object.entries(ADMINISTERED))
+		territories.set(code, joined([territories.get(code)!, ...ids.map(part)]));
+	territories.set('EH', joined(WESTERN_SAHARA.map(part)));
+	territories.set('MA', joined([territories.get('MA')!, part(WESTERN_SAHARA[0]!)]));
+	/** What is left: land that the map gives to nobody. */
+	const wholes = [...territories.values()].flatMap((s) =>
+		wound(s).coordinates.map((coordinates) => ({
+			shape: { type: 'Polygon', coordinates } as Polygon,
+			// Tested first: asking D3 about every coast of the world took half a minute.
+			xs: extent(coordinates[0]!.map((p) => p[0]!)),
+			ys: extent(coordinates[0]!.map((p) => p[1]!))
+		}))
+	);
+	const unassigned = disputed.filter((f) => {
+		const [x, y] = geoCentroid(largest(wound(f.geometry)));
+		return !wholes.some(
+			({ shape, xs, ys }) =>
+				xs[0] <= x && x <= xs[1] && ys[0] <= y && y <= ys[1] && geoContains(shape, [x, y])
+		);
+	});
+
+	const parts = [
+		...Object.values(REGIONS).flat(),
+		...Object.values(ALSO).flatMap((list) =>
+			list.flatMap(([ref]) => (ref.startsWith('r:') ? [ref.slice(2)] : []))
+		),
+		'CN-XZ'
+	];
+	const regions = new Map<string, Shape>(
+		[...new Set(parts)].map((r) => [
+			r,
+			r === KASHMIR ? joined(KASHMIR_PARTS.map(part)) : find(provinces, 'iso_3166_2', r)
+		])
+	);
+
+	/** Borders on 1 July: the years a CShapes row covers that day. */
+	const states = features(await file('cshapes')).flatMap((f) => {
+		const p = f.properties as Record<string, number>;
+		const from = p.gwsyear! + (p.gwsmonth! > 7 || (p.gwsmonth === 7 && p.gwsday! > 1) ? 1 : 0);
+		const to = p.gweyear! - (p.gwemonth! < 7 ? 1 : 0);
+		return from <= Math.min(to, LAST_SHAPES)
+			? [{ code: p.gwcode!, from, to: Math.min(to, LAST_SHAPES), shape: f.geometry }]
+			: [];
+	});
+
+	/** Cliopatria counts 1 BCE as −1, the app as 0. */
+	const astronomical = (y: number) => (y < 0 ? y + 1 : y);
+	const earliest = Math.min(...catalog.currencies.map((c) => c.validFrom ?? 0));
+	const polities = features(unzip(await file('cliopatria')))
+		.filter((f) => f.properties.Type === 'POLITY' && !String(f.properties.Name).startsWith('('))
+		.map((f) => ({
+			name: POLITY_NAMES[String(f.properties.Name)] ?? String(f.properties.Name),
+			from: astronomical(f.properties.FromYear as number),
+			to: Math.min(1885, astronomical(f.properties.ToYear as number)),
+			shape: f.geometry
+		}))
+		.filter((p) => p.from <= p.to && p.to >= earliest);
+
+	// ── Which territories, and when ──────────────────────────────────────────
+	const { region } = require('cldr-core/supplemental/currencyData.json').supplemental
+		.currencyData as {
+		region: Record<string, Record<string, { _from?: string; _to?: string; _tender?: string }>[]>;
+	};
+	const year = (d: string | undefined) => (d ? Number(d.slice(0, 4)) : undefined);
+	/** `dated`: a source gives the years for this place; otherwise they are the currency's own. */
+	type Use = { place: string; from: Year; to: Year | null; dated: boolean };
+	type Period = { id: string; from: Year; to: Year };
+	const periods = new Map<string, Period[]>();
+	const addPeriod = (place: string, p: Period) =>
+		periods.set(place, [...(periods.get(place) ?? []), p]);
+	for (const [place, entries] of Object.entries(region))
+		for (const entry of entries)
+			for (const [id, d] of Object.entries(entry)) {
+				if (d._tender === 'false' && !INCLUDE_NON_TENDER.has(id)) continue;
+				addPeriod(place, { id, from: year(d._from) ?? -Infinity, to: year(d._to) ?? Infinity });
+			}
+	for (const { area, id, from, to } of EXTRA_PERIODS)
+		addPeriod(area, { id, from, to: to ?? Infinity });
+	const guilder = periods.get('AW')!.find((p) => p.id === 'ANG')!;
+	for (const island of ANTILLES)
+		for (const p of periods.get(island)!) if (p.id === 'ANG') p.from = guilder.from;
+	// As the history is built: a currency older than CLDR has it starts in a place no earlier than
+	// what the place used before it ended. Only where CLDR has it first: the guilder of 1434 is the
+	// Netherlands', not Suriname's.
+	const first = new Map<string, Year>();
+	for (const p of [...periods.values()].flat())
+		first.set(p.id, Math.min(first.get(p.id) ?? Infinity, p.from));
+	for (const list of periods.values())
+		for (const p of list) {
+			const fix = VALIDITY_FIXES[p.id];
+			if (fix?.validFrom !== undefined && p.from === first.get(p.id))
+				p.from = Math.max(
+					fix.validFrom,
+					...list.filter((x) => x.id !== p.id && x.from < p.from && x.to <= p.from).map((x) => x.to)
+				);
+			if (fix?.validTo !== undefined) p.to = fix.validTo;
+		}
+	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+	/** When a country's own next currency came: a neighbour's money it was still using ends there. */
+	const ownStart = (place: string, after: Year) =>
+		Math.min(
+			...catalog.currencies
+				.filter((c) => c.iso && c.id.startsWith(place) && (c.validFrom ?? -Infinity) > after)
+				.map((c) => c.validFrom!)
+		);
+
+	function uses(c: Currency): Use[] {
+		const [start, end] = [c.validFrom ?? -Infinity, c.validTo ?? Infinity];
+		const open = (to: Year) => (to === Infinity ? null : to);
+		// The catalogue's list, with a withdrawn code that CLDR has for the same money (YD, ZR).
+		const places = [
+			...c.issuers.filter((t) => !NOT_DRAWN[c.id]?.includes(t)),
+			...(c.id === 'ANG' ? ANTILLES.filter((t) => !c.issuers.includes(t)) : []),
+			...Object.keys(WITHDRAWN_TERRITORIES).filter(
+				(t) =>
+					!c.issuers.includes(t) &&
+					c.issuers.includes(WITHDRAWN_TERRITORIES[t]!.successor) &&
+					periods.get(t)?.some((p) => p.id === c.id)
+			)
+		];
+		const own = (place: string) =>
+			(periods.get(place) ?? [])
+				.filter((p) => p.id === c.id)
+				.map((p) => ({ from: Math.max(p.from, start), to: Math.min(p.to, end) }))
+				.filter((p) => p.from <= p.to);
+		const someDated = places.some((p) => own(p).length);
+		return places.flatMap((place): Use[] => {
+			const dated = own(place);
+			if (dated.length)
+				return dated.map((p) => ({ place, from: p.from, to: open(p.to), dated: true }));
+			const next = someDated ? ownStart(place, start) : Infinity;
+			return [{ place, from: start, to: open(Math.min(next, end)), dated: false }];
+		});
+	}
+
+	// ── Which shapes ─────────────────────────────────────────────────────────
+	const now = new Date().getUTCFullYear();
+	const inYears = (code: StateCode, y: Year): number | undefined =>
+		typeof code === 'number' ? code : code[1] <= y && y <= code[2] ? code[0] : undefined;
+	const stateIn = (codes: StateCode[], y: Year) =>
+		codes.flatMap((x) => {
+			const code = inYears(x, y);
+			return states.filter((s) => s.code === code && s.from <= y && y <= s.to);
+		});
+	const centre = new Map([...territories].map(([k, s]) => [k, geoCentroid(largest(wound(s)))]));
+	/** Whether a territory's centre lies in a state's borders; asked again for every year. */
+	const known = new Map<Shape, Map<string, boolean>>();
+	const inside = (place: string, shape: Shape) => {
+		if (!centre.has(place)) return false;
+		if (!known.has(shape)) known.set(shape, new Map());
+		const places = known.get(shape)!;
+		if (!places.has(place)) places.set(place, geoContains(wound(shape), centre.get(place)!));
+		return places.get(place)!;
+	};
+	const missing = new Set<string>();
+	const byName = Map.groupBy(polities, (p) => p.name);
+
+	function shapesIn(c: Currency, all: Use[], y: Year): Map<ShapeRef, boolean> {
+		const out = shapesOf(c, all, y);
+		const somewhere = SOMEWHERE_IN[c.id];
+		for (const ref of out.keys())
+			if (somewhere === true || somewhere?.some((place) => ref === `t:${place}`))
+				out.set(ref, true);
+		for (const [ref, from, to] of ALSO[c.id] ?? []) if (from <= y && y <= to) out.set(ref, false);
+		return out;
+	}
+
+	function shapesOf(c: Currency, all: Use[], y: Year): Map<ShapeRef, boolean> {
+		const out = new Map<ShapeRef, boolean>();
+		const list = all.filter((u) => u.from <= y && y <= (u.to ?? Infinity));
+		if (!list.length) return out;
+		const today = (place: string, approximate: boolean) => {
+			if (territories.has(place)) out.set(`t:${place}`, approximate);
+			else if (STANDS_FOR[place]) out.set(STANDS_FOR[place], true);
+			else if (WITHDRAWN_TERRITORIES[place])
+				out.set(
+					`t:${WITHDRAWN_TERRITORIES[place].successor}`,
+					!DRAWN_ALREADY.has(WITHDRAWN_TERRITORIES[place].successor)
+				);
+			else missing.add(place);
+		};
+		if (y < 1886) {
+			const held = (STATES[c.id] ?? [])
+				.flatMap((n) => byName.get(n) ?? [])
+				.filter((p) => p.from <= y && y <= p.to);
+			for (const p of held) out.set(`h:${p.name}`, false);
+			const parts = REGIONS[c.id];
+			if (!held.length && parts) for (const r of parts) out.set(`r:${r}`, true);
+			else
+				for (const u of list) {
+					// A state of the time stands for the countries of today that lie in it, and for
+					// the one the currency is filed under; its other territories are shown besides.
+					if (held.length && (!u.dated || u.place === c.issuers[0])) continue;
+					if (!held.some((p) => inside(u.place, p.shape))) today(u.place, true);
+				}
+			return out;
+		}
+		if (y > LAST_SHAPES) {
+			for (const u of list) today(u.place, !!c.placeToday && !CURRENCY_STATES[c.id]);
+			return out;
+		}
+		const own = CURRENCY_STATES[c.id];
+		const found = own ? stateIn(own, y) : [];
+		for (const s of found) out.set(`c:${s.code}`, false);
+		if (found.length) return out;
+		if (REGIONS[c.id]) {
+			for (const r of REGIONS[c.id]!) out.set(`r:${r}`, true);
+			return out;
+		}
+		const drawn: Shape[] = [];
+		const left: Use[] = [];
+		for (const u of list) {
+			const of = c.placeToday
+				? []
+				: stateIn(CODES_FOR[c.id]?.[u.place] ?? CSHAPES[u.place] ?? [], y);
+			for (const s of of) {
+				out.set(`c:${s.code}`, false);
+				drawn.push(s.shape);
+			}
+			if (!of.length) left.push(u);
+		}
+		for (const { place, to } of left) {
+			// A republic of the Soviet Union, or India's later neighbours before 1947: drawn with the whole.
+			if (!DRAWN_ALREADY.has(place) && drawn.some((shape) => inside(place, shape))) continue;
+			// A state that ended before July of its last year: what followed it is drawn already.
+			if (WITHDRAWN_TERRITORIES[place] && drawn.length && to === y) continue;
+			// Small states and islands that CShapes leaves out have had the borders they have.
+			today(place, !!c.placeToday || (!!CSHAPES[place] && !DRAWN_ALREADY.has(place)));
+		}
+		return out;
+	}
+
+	const areas: MapData['areas'] = {};
+	for (const c of [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'))) {
+		if (!c.issuers.length) continue;
+		const all = uses(c);
+		const runs = new Map<string, Area>();
+		const done: Area[] = [];
+		const from = Math.min(...all.map((u) => u.from));
+		const to = Math.min(now, Math.max(...all.map((u) => u.to ?? now)));
+		if (!Number.isFinite(from)) continue;
+		for (let y = from; y <= to; y++) {
+			const at = shapesIn(c, all, y);
+			for (const [key, run] of runs)
+				if (at.get(run[0]) !== !!run[3]) {
+					done.push(run);
+					runs.delete(key);
+				}
+			for (const [ref, approximate] of at) {
+				const run = runs.get(ref);
+				if (run) run[2] = y;
+				else runs.set(ref, approximate ? [ref, y, y, 1] : [ref, y, y]);
+			}
+		}
+		for (const run of runs.values()) if (run[2] === now && c.validTo === undefined) run[2] = null;
+		const list = [...done, ...runs.values()].sort(
+			(a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'en')
+		);
+		if (list.length) areas[c.id] = list;
+	}
+	const unmet = Object.entries(STATES).flatMap(([id, names]) =>
+		names
+			.filter((n) => !areas[id]?.some(([ref]) => ref === `h:${n}`))
+			.map((n) => {
+				const years = byName.get(n) ?? [];
+				const c = byId.get(id);
+				return `${id} (${c?.validFrom}–${c?.validTo ?? ''}) and ${n} (${years[0]?.from}–${years.at(-1)?.to})`;
+			})
+	);
+	if (unmet.length) throw new Error(`map-states.ts: never in the same years:\n${unmet.join('\n')}`);
+	console.log(`  no shape: ${[...missing].sort().join(', ')}`);
+
+	// ── The files ────────────────────────────────────────────────────────────
+	const layer = (list: Iterable<readonly [string, Shape]>): Border[] =>
+		[...list].map(([id, shape]) => ({ shape, props: { id } }));
+	const eras: [file: string, from: Year, to: Year, detail: number][] = [
+		['before-500', earliest, 499, 0.02],
+		['500', 500, 1499, 0.02],
+		['1500', 1500, 1799, 0.015],
+		['1800', 1800, 1885, 0.01]
+	];
+	const save = (name: string, topo: Topology) => {
+		const { json } = writeDataFile(resolve(OUT, `${name}.json`), 'map', topo as never);
+		console.log(`  ${name}: ${(json.length / 1024).toFixed(0)} KB`);
+	};
+	save(
+		'today',
+		borders(
+			{
+				territories: layer(territories),
+				regions: layer(regions),
+				unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
+				// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
+				disputed: disputed
+					.filter(
+						(f) =>
+							!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
+							!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
+					)
+					.map((f) => ({
+						shape: f.geometry,
+						props: { id: String(f.properties.BRK_NAME ?? f.properties.NAME) }
+					}))
+			},
+			0.002
+		)
+	);
+	save(
+		'1886',
+		borders(
+			{
+				states: states.map(({ code, from, to, shape }) => ({
+					shape,
+					props: { id: String(code), from, to }
+				}))
+			},
+			0.004
+		)
+	);
+	for (const [name, from, to, detail] of eras)
+		save(
+			name,
+			borders(
+				{
+					states: polities
+						.filter((p) => p.from <= to && p.to >= from)
+						.map((p) => ({ shape: p.shape, props: { id: p.name, from: p.from, to: p.to } }))
+				},
+				detail,
+				2e4
+			)
+		);
+
+	for (const { code, from, to } of states)
+		for (const y of [from, to])
+			if (!nameIn(STATE_NAMES[code]?.names ?? [], y))
+				throw new Error(`map-names.ts: no name for CShapes ${code} in ${y}`);
+
+	const cities = (
+		JSON.parse((await file('ne_10m_populated_places_simple')).toString()) as FeatureCollection<
+			Point,
+			Props
+		>
+	).features;
+	const data: Omit<MapData, 'version' | 'generatedAt'> = {
+		areas,
+		states: Object.fromEntries(Object.entries(STATE_NAMES).map(([k, v]) => [k, v.names])),
+		renamed: Object.fromEntries(Object.entries(RENAMED_SINCE).map(([k, v]) => [k, v.names])),
+		regions: Object.fromEntries(
+			[...regions.keys()].map((r) => [
+				r,
+				REGION_NAMES[r] ??
+					String(provinces.find((f) => f.properties.iso_3166_2 === r)!.properties.name)
+			])
+		),
+		towns: TOWNS.map(({ place, country, from, names }) => {
+			const city = cities.find(
+				(c) =>
+					String(c.properties.name).replace(/\s+/g, ' ') === place &&
+					c.properties.iso_a2 === country
+			);
+			if (!city) throw new Error(`map-names.ts: no ${place} in Natural Earth`);
+			const at = city.geometry.coordinates.map((x) => Math.round(x * 100) / 100);
+			return { at: at as [number, number], from, names };
+		}),
+		borders: [
+			...eras.map(([name, from, to]) => ({ file: name, from, to, source: 'cliopatria' })),
+			{ file: '1886', from: 1886, to: LAST_SHAPES, source: 'cshapes' },
+			{ file: 'today', from: LAST_SHAPES + 1, to: null, source: 'natural-earth' }
+		],
+		sources: sources()
+	};
+	const { json } = writeDataFile(resolve(OUT, 'use.json'), 'map', data);
+	console.log(
+		`  use: ${(json.length / 1024).toFixed(0)} KB, ${Object.keys(areas).length} currencies`
+	);
+}
+
+/** A shape's largest part, whose centre lies in it more often than the whole's. */
+function largest(shape: MultiPolygon): Polygon {
+	const parts = shape.coordinates.map((c): Polygon => ({ type: 'Polygon', coordinates: c }));
+	return parts.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
+}
+
+function sources(): Source[] {
+	return [
+		{
+			id: 'cliopatria',
+			name: 'Cliopatria 0.2.2 (Seshat Global History Databank)',
+			url: 'https://github.com/Seshat-Global-History-Databank/cliopatria',
+			license: 'CC BY 4.0',
+			ref: {
+				type: 'dataset',
+				author: 'Seshat Global History Databank',
+				date: '2026-11',
+				title: 'Cliopatria',
+				detail: 'Version 0.2.2; borders simplified',
+				url: 'https://github.com/Seshat-Global-History-Databank/cliopatria',
+				retrieved: retrieved('cliopatria')
+			}
+		},
+		{
+			id: 'cshapes',
+			name: 'CShapes 2.0 (ETH Zürich, International Conflict Research)',
+			url: 'https://icr.ethz.ch/data/cshapes/',
+			license: 'CC BY-NC-SA 4.0',
+			ref: {
+				type: 'dataset',
+				author:
+					'Schvitz, G., Rüegger, S., Girardin, L., Cederman, L.-E., Weidmann, N., & Gleditsch, K. S.',
+				date: '2022',
+				title: 'CShapes',
+				detail: 'Version 2.0; borders simplified',
+				url: 'https://icr.ethz.ch/data/cshapes/',
+				retrieved: retrieved('cshapes')
+			}
+		},
+		{
+			id: 'natural-earth',
+			name: 'Natural Earth 5.1.2',
+			url: 'https://www.naturalearthdata.com/',
+			license: 'Public domain',
+			ref: {
+				type: 'dataset',
+				author: 'Natural Earth',
+				date: '2022',
+				title:
+					'Admin 0 – countries (ISO point of view), Admin 0 – breakaway, disputed areas, and Admin 1 – states, provinces',
+				detail: 'Version 5.1.2; borders simplified',
+				url: 'https://www.naturalearthdata.com/',
+				retrieved: retrieved('ne_10m_admin_0_countries_iso')
+			}
+		}
+	];
+}
+
+await main();

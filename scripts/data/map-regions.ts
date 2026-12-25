@@ -1,0 +1,406 @@
+/**
+ * Shapes for the map's areas that a country code doesn't settle (docs/spec.md §4.6): which states
+ * of 1886–2011 a code stands for, and the parts of countries that some currencies were named for.
+ */
+import type { ShapeRef } from '../../src/lib/domain/map.js';
+import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
+
+/** The app's own number for a region that ISO 3166-2 has in parts. */
+export const KASHMIR = 'X-KASHMIR';
+
+/** A CShapes number, with the years it stands for the code where not all of its own. */
+export type StateCode = number | [code: number, from: Year, to: Year];
+
+/**
+ * The CShapes 2.0 states (Gleditsch and Ward's numbers) for each code of the catalogue. A code
+ * not here is a small state or island that CShapes leaves out: today's borders are used.
+ */
+export const CSHAPES: Record<string, StateCode[]> = {
+	AE: [696],
+	AF: [700],
+	AL: [339],
+	AM: [371],
+	AO: [540],
+	AR: [160],
+	AT: [300, 305],
+	AU: [900, 901, 902, 903, 904, 905, 906],
+	AZ: [373],
+	BA: [346],
+	BB: [53],
+	BD: [771],
+	BE: [211],
+	BF: [439],
+	BG: [355],
+	BH: [692],
+	BI: [516, 515],
+	BJ: [434],
+	BN: [835],
+	BO: [145],
+	BR: [140],
+	BS: [31],
+	BT: [760],
+	BU: [775],
+	BW: [571],
+	BY: [370],
+	BZ: [80],
+	CA: [20],
+	CD: [490],
+	CF: [482],
+	CG: [484],
+	CH: [225],
+	CI: [437],
+	CL: [155],
+	CM: [471, 470],
+	CN: [710],
+	CO: [100],
+	CR: [94],
+	CS: [345],
+	CU: [40],
+	CV: [402],
+	CY: [352],
+	CZ: [315, 316],
+	DD: [265],
+	DE: [255, 260, [265, 1945, 1947]],
+	DJ: [522],
+	DK: [390],
+	DO: [42],
+	DZ: [615],
+	EC: [130],
+	EE: [366],
+	EG: [651],
+	EH: [609, 610],
+	ER: [531],
+	ES: [230],
+	ET: [530],
+	FI: [375],
+	FJ: [950],
+	FR: [220],
+	GA: [481],
+	GB: [200],
+	GE: [372],
+	GF: [120],
+	GH: [452],
+	GM: [420],
+	GN: [438],
+	GP: [65],
+	GQ: [411],
+	GR: [350],
+	GT: [90],
+	GW: [404],
+	GY: [110],
+	HN: [91],
+	HR: [344],
+	HT: [41],
+	HU: [310],
+	ID: [850],
+	IE: [205],
+	IL: [666],
+	IN: [750],
+	IQ: [645],
+	IR: [630],
+	IS: [395],
+	IT: [325],
+	JM: [51],
+	JO: [663],
+	JP: [740],
+	KE: [501],
+	KG: [703],
+	KH: [811],
+	KM: [581],
+	KP: [731],
+	KR: [732, 730],
+	KW: [690],
+	KZ: [705],
+	LA: [812],
+	LB: [660],
+	LK: [780],
+	LR: [450],
+	LS: [570],
+	LT: [368],
+	LU: [212],
+	LV: [367],
+	LY: [620],
+	MA: [600],
+	MD: [359],
+	ME: [341],
+	MG: [580],
+	MK: [343],
+	ML: [432],
+	MM: [775],
+	MN: [712],
+	MQ: [66],
+	MR: [435],
+	MT: [338],
+	MU: [590],
+	MV: [781],
+	MW: [553, 550],
+	MX: [70],
+	MY: [820, 821, 822],
+	MZ: [541],
+	NA: [565],
+	NC: [930],
+	NE: [436],
+	NG: [475, 4783, 4784, 4781],
+	NI: [93],
+	NL: [210],
+	NO: [385],
+	NP: [790],
+	NZ: [920],
+	OM: [698],
+	PA: [95],
+	PE: [135],
+	PF: [960],
+	PG: [910, 911, 912],
+	PH: [840],
+	PK: [770],
+	PL: [290],
+	PR: [6],
+	PS: [665, 6511, 6631],
+	PT: [235],
+	PY: [150],
+	QA: [694],
+	RE: [585],
+	RO: [360],
+	RS: [340],
+	RU: [365],
+	RW: [517, 515],
+	SA: [670],
+	SB: [940],
+	SD: [625],
+	SE: [380],
+	SG: [830, 827],
+	SI: [349],
+	SK: [317],
+	SL: [451],
+	SN: [433],
+	SO: [520],
+	SR: [115],
+	SS: [626],
+	SU: [365],
+	SV: [92],
+	SY: [652],
+	SZ: [572],
+	TD: [483],
+	TG: [461, 460],
+	TH: [800],
+	TJ: [702],
+	TL: [860],
+	TM: [701],
+	TN: [616],
+	TP: [860],
+	TR: [640],
+	TT: [52],
+	TW: [713],
+	TZ: [510],
+	UA: [369],
+	UG: [500],
+	US: [2, 3, 4],
+	UY: [165],
+	UZ: [704],
+	VE: [101],
+	VN: [815, 816],
+	'X-TIB': [711],
+	XK: [347],
+	YD: [680, 6801, 681, 6812],
+	YE: [678],
+	YU: [345],
+	ZA: [560, 561, 562, 563, 564],
+	ZM: [551, 550],
+	ZR: [490],
+	ZW: [552, 550]
+};
+
+/**
+ * Currencies of 1886–2011 whose issuer was another state than today's country (“Place today”), or
+ * only one of the states the code stands for: the state, where CShapes has it.
+ */
+export const CURRENCY_STATES: Record<CurrencyId, StateCode[]> = {
+	// The Soviet and Russian money of states that weren't in the Union, or had left the Empire, by 1 July.
+	'X-SUB': [365],
+	'X-RUE': [365],
+	// The Hudson's Bay Company's: not Alaska or Hawaii.
+	'X-MBV': [2, 20],
+	'X-MYJ': [820, 821, 822, 823, 824, 827, 830, 835],
+	GWE: [404],
+	MZE: [541],
+	RHD: [552],
+	'X-RHP': [552],
+	'X-AOE': [540],
+	'X-AOG': [540],
+	'X-AOP': [540],
+	'X-AOM': [540],
+	'X-BCF': [490],
+	'X-DZF': [615],
+	'X-DZR': [615],
+	'X-ERT': [531],
+	'X-GWR': [404],
+	'X-GYB': [110],
+	'X-MYN': [823],
+	'X-MZR': [541],
+	'X-NFD': [21],
+	'X-NIG': [850],
+	'X-PGM': [912],
+	'X-PLD': [291],
+	'X-PLF': [291],
+	'X-SKD': [824],
+	'X-SOL': [5200],
+	'X-SOM': [5200, 520],
+	'X-SOR': [5200],
+	'X-SVP': [817],
+	'X-TNF': [616],
+	'X-TTD': [52],
+	'X-TWY': [713],
+	'X-TZS': [511],
+	'X-TZZ': [511],
+	'X-UZB': [7020],
+	'X-UZV': [7030],
+	'X-OTL': [640],
+	'X-TWL': [713]
+};
+
+/** The part of today's country that a currency was the money of, by ISO 3166-2. */
+export const REGIONS: Record<CurrencyId, string[]> = {
+	'X-AUC': ['AU-NSW'],
+	'X-BCD': ['CA-BC'],
+	'X-CAL': ['CA-QC'],
+	'X-CAP': ['CA-ON', 'CA-QC'],
+	'X-CNB': ['CN-YN'],
+	// Manchukuo, with the east of Inner Mongolia, and Mengjiang, its middle: see AREA_CITES.
+	'X-CNM': ['CN-LN', 'CN-JL', 'CN-HL', 'CN-NM'],
+	'X-CNJ': ['CN-NM'],
+	'X-CNQ': ['CN-SC'],
+	'X-CTC': ['US-CT'],
+	'X-DEC': ['US-DE'],
+	'X-GAC': ['US-GA'],
+	'X-HIP': ['US-HI'],
+	'X-INJ': [KASHMIR],
+	'X-MAC': ['US-MA'],
+	'X-MDC': ['US-MD'],
+	'X-MDT': ['US-MD'],
+	'X-NCC': ['US-NC'],
+	'X-NFD': ['CA-NL'],
+	'X-NFP': ['CA-NL'],
+	'X-NHC': ['US-NH'],
+	'X-NJC': ['US-NJ'],
+	'X-NSC': ['CA-NS'],
+	'X-NSD': ['CA-NS'],
+	'X-NYC': ['US-NY'],
+	'X-PAC': ['US-PA'],
+	'X-PEC': ['CA-PE'],
+	'X-RIC': ['US-RI'],
+	'X-SCC': ['US-SC'],
+	'X-VAC': ['US-VA'],
+	'X-VAT': ['US-VA']
+};
+
+/** Names of those parts that differ from Natural Earth's: usual English ones, and the app's own for Tibet (R-119). */
+export const REGION_NAMES: Record<string, string> = {
+	'CN-NM': 'Inner Mongolia',
+	'CN-XZ': 'Tibet',
+	[KASHMIR]: 'Jammu and Kashmir',
+	'UA-40': 'Sevastopol',
+	'UA-43': 'Crimea'
+};
+
+/**
+ * Codes whose borders of today were already drawn in the years before 2012 in which CShapes gives
+ * them no shape of their own (the West Bank and Gaza after 1967, Western Sahara after 1975, East Timor 1976–2001): not
+ * marked as approximate, and drawn over the state that CShapes counts them to.
+ */
+export const DRAWN_ALREADY = new Set(['EH', 'PS', 'TL']);
+
+/**
+ * Natural Earth's file that follows ISO 3166 leaves out most of what it lists as disputed, so that
+ * Guyana would lose the land west of the Essequibo. Each such area is given to the country that
+ * administers it by Natural Earth's own notes (“Admin. by …”), as CShapes does up to 2011; its
+ * dotted outline still says that it is disputed. By Natural Earth's numbers. Nobody's, and drawn as
+ * plain land: Crimea, the Golan Heights, the Siachen Glacier and what no country administers alone.
+ */
+export const ADMINISTERED: Record<string, string[]> = {
+	// Jammu and Kashmir, Arunachal Pradesh, Junagadh, five valleys.
+	IN: ['B05', 'B00', 'C01', 'B03', 'B01', 'B02', 'B04', 'B88'],
+	// Gilgit-Baltistan, Azad Kashmir.
+	PK: ['B08', 'B09'],
+	// Aksai Chin, the Shaksam Valley.
+	CN: ['B07', 'B06'],
+	// West of the Essequibo; the headwaters of the Courantyne.
+	GY: ['B56', 'B15'],
+	// Sabah (North Borneo).
+	MY: ['C04'],
+	// The south of Belize.
+	BZ: ['B51'],
+	// The Halaib Triangle; Tiran and Sanafir.
+	EG: ['B93', 'B68'],
+	// Abyei.
+	SD: ['B13'],
+	// The southern Kurils.
+	RU: ['B29'],
+	// The headwaters of the Lawa.
+	GF: ['B14'],
+	// The Ilemi Triangle.
+	KE: ['B17'],
+	// Olivenza.
+	ES: ['B67'],
+	// The Corner of Artigas.
+	BR: ['B92']
+};
+
+/** Western Sahara: the part Morocco holds, and the part it doesn't. ISO 3166 has them as one. */
+export const WESTERN_SAHARA = ['B19', 'B28'];
+
+/** The former princely state of Jammu and Kashmir: the parts that India, Pakistan and China hold. */
+export const KASHMIR_PARTS = ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'];
+
+/**
+ * Left out of the disputed areas: Israel, the only state outlined whole, without a reason given;
+ * and Hans Island, which Canada and Denmark divided by agreement in 2022.
+ */
+export const NOT_DISPUTED = new Set(['B91', 'B21']);
+
+/** Areas to add to a currency's, in years its list of countries doesn't cover. */
+export const ALSO: Record<CurrencyId, [ShapeRef, from: Year, to: Year][]> = {
+	// Gaza, under Egypt until June 1967.
+	EGP: [['c:6511', 1951, 1966]],
+	// The West Bank and Gaza: Israel's money was legal tender there (docs/sensitivities.md).
+	ILR: [['t:PS', 1980, 1985]],
+	// Crimea until 2014: CShapes, used to 2011, has it in Ukraine.
+	UAH: [
+		['r:UA-40', 2012, 2013],
+		['r:UA-43', 2012, 2013]
+	]
+};
+
+/** Countries on a currency's list that its area leaves out: Serbia's dinar went on beside the euro. */
+export const NOT_DRAWN: Record<CurrencyId, string[]> = { EUR: ['CS'] };
+
+/** States that stand for a code for one currency only: the dinar was the West Bank's, not Gaza's. */
+export const CODES_FOR: Record<CurrencyId, Record<string, StateCode[]>> = {
+	JOD: { PS: [6631] }
+};
+
+/**
+ * Used somewhere within the borders, not all over them: occupation money, whose fronts moved, and
+ * the Made Beaver, a fur company's. A list names the only countries of which that is true.
+ */
+export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
+	JOD: ['PS'],
+	'X-IDJ': true,
+	'X-MBV': true,
+	'X-MYJ': true,
+	'X-XOP': true
+};
+
+/** Today's borders to use for a state of the past in years for which no border file has it. */
+export const STANDS_FOR: Record<string, ShapeRef> = {
+	'X-BAB': 't:IQ',
+	'X-BYZ': 't:TR',
+	'X-ROM': 't:IT',
+	'X-TIB': 'r:CN-XZ'
+};
+
+/**
+ * The islands of the Netherlands Antilles, which ended in 2010: CLDR has their guilder only from
+ * then, under each island's new code. It is the guilder CLDR has in Aruba from 1940 (X-CWG, the
+ * guilder before it, lists all four), so theirs starts there too.
+ */
+export const ANTILLES = ['BQ', 'CW', 'SX'];

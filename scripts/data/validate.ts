@@ -11,13 +11,16 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Topology } from 'topojson-specification';
 import { DIGITAL_ASSETS } from '../../src/lib/data/assets.js';
 import { ASSET_IDS, daysApart, pricedDays, type AssetPack } from '../../src/lib/domain/assets.js';
 import { CONTEXT } from '../../src/lib/data/source-context.js';
 import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './curation.js';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import type { Household } from '../../src/lib/domain/household.js';
+import type { MapData } from '../../src/lib/domain/map.js';
 import { checkHousehold } from './validate-household.js';
+import { checkMap } from './validate-map.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
 import { convert } from '../../src/lib/domain/convert.js';
@@ -43,10 +46,14 @@ export interface DataFiles {
 	monthly?: Monthly;
 	assets?: AssetPack;
 	household?: Household;
+	map?: MapData;
+	/** The map's borders, by the names in `map.borders`. */
+	borders?: Record<string, Topology>;
 }
 
 export function loadDataFiles(): DataFiles {
 	const read = <T>(p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8')) as T;
+	const map = read<MapData>('static/data/map/use.json');
 	return {
 		catalog: read<Catalog>('static/data/core/catalog.json'),
 		history: read<History>('static/data/core/history.json'),
@@ -54,7 +61,11 @@ export function loadDataFiles(): DataFiles {
 		summary: read<Summary>('static/data/core/summary.json'),
 		monthly: read<Monthly>('static/data/core/monthly.json'),
 		assets: read<AssetPack>('static/data/packs/digital-assets.json'),
-		household: read<Household>('static/data/core/household.json')
+		household: read<Household>('static/data/core/household.json'),
+		map,
+		borders: Object.fromEntries(
+			map.borders.map((b) => [b.file, read<Topology>(`static/data/map/${b.file}.json`)])
+		)
 	};
 }
 
@@ -221,7 +232,7 @@ export function checkAssets(pack: AssetPack, { catalog, history, summary }: Data
 }
 
 export function validateData(files: DataFiles): string[] {
-	const { catalog, history, rates, summary, monthly, assets, household } = files;
+	const { catalog, history, rates, summary, monthly, assets, household, map, borders } = files;
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 
@@ -372,7 +383,8 @@ export function validateData(files: DataFiles): string[] {
 		...history.sources.map((s) => s.id),
 		...(rates?.sources.map((s) => s.id) ?? []),
 		...(assets?.sources.map((s) => s.id) ?? []),
-		...(household ? [household.source.id] : [])
+		...(household ? [household.source.id] : []),
+		...(map?.sources ?? []).map((s) => s.id)
 	]);
 	for (const id of used)
 		if (!lineageSources.has(id) && !CONTEXT[id]) problems.push(`source ${id}: no CONTEXT entry`);
@@ -402,6 +414,8 @@ export function validateData(files: DataFiles): string[] {
 	if (assets) problems.push(...checkAssets(assets, files));
 	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
 	if (household) problems.push(...checkHousehold(household, history, catalog));
+	if (map && borders)
+		problems.push(...checkMap(map, borders, catalog, new Date().getUTCFullYear()));
 
 	// Catalog: validity years in order.
 	for (const c of catalog.currencies)

@@ -31,6 +31,8 @@
 		REGION_LABELS,
 		yearsInUse
 	} from './CurrencyCard.svelte';
+	import { BUNDLED_DATA } from '#lib/data/loader.js';
+	import { showMap } from '#lib/stores/currency-map.svelte.js';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
 	import UseButtons from './UseButtons.svelte';
@@ -310,6 +312,9 @@
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
+						{#if !BUNDLED_DATA}<span class="on-map">
+								<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
+							</span>{/if}
 					</dd>
 				{/if}
 				{#if c.issuedBy}
@@ -682,6 +687,9 @@
 </div>
 
 <style>
+	.on-map {
+		display: block;
+	}
 	.detail {
 		--cur: oklch(
 			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)

@@ -204,8 +204,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | done       | Claude Code |                                              |
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
+| [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 
-Next free ID: **R-166**.
+Next free ID: **R-167**.
 
 ---
 
@@ -7247,3 +7248,20 @@ The user decided on 2026-12-25 to research it. It would be described neutrally a
 **FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, but its `robots.txt` closes the data site to all programs, so it isn't used. The app's own Somali shilling rate comes from the same site: see [OUTREACH.md](OUTREACH.md), no. 22.
 
 **Closed 2026-12-25 by Claude Code** (commit `R-165: Somaliland's shilling added`).
+
+<a id="r-166"></a>
+
+### R-166 · A map of where and when each currency was used
+
+P3 · Suited to: Claude Code; the open points to Codex or ChatGPT Deep Research · Origin: the user (2026-12-25)
+
+The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks needs sources:
+
+- **States by currency before 1886.** The 186 currencies in `scripts/data/map-states.ts` are drawn as the states named there, chosen by issuer and years. The rest are hatched, by today's borders. Which of those can be tied to a state in Cliopatria?
+- **Wartime.** Neither the Reichsmark in Austria (1938–45) nor the money of occupied countries has borders of the war. Cliopatria has Germany's occupied territory, and could be used for 1938–45.
+- **Places left blank** because the catalogue lists no currency there in some years: among them French West Africa in 1914 and South West Africa in 1914 and 1950.
+- **Equatorial Guinea's CFA franc** starts in 1993 (CLDR). Wikipedia ("CFA franc") has the country joining in 1985. The history has the same gap.
+- **Towns:** ten that were renamed. Danzig/Gdańsk, Lemberg/Lviv and Königsberg/Kaliningrad are left out until someone has settled which name to give for which years.
+- **Occupied China, 1938–45:** the Federal Reserve Bank's and the Central Reserve Bank's yuan are hatched over all of China. Which provinces did each cover?
+- **Sarawak and North Borneo, 1942–45:** their own dollars are still shown beside the Japanese dollar. Were they withdrawn, and when?
+- **Acceptance:** S1–S5 for each date or link to a state, with a quotation.

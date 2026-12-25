@@ -1,0 +1,63 @@
+/** Checks on static/data/map/ (docs/spec.md §4.6): that every area can be drawn, dated and named. */
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import { areasAt, bordersFor, nameIn, type MapData } from '../../src/lib/domain/map.js';
+import type { Catalog, Year } from '../../src/lib/domain/types.js';
+
+/** Codes that aren't places on a map: the European Union as an issuer of units of account. */
+const NOT_PLACES = new Set(['EU']);
+
+export function checkMap(
+	map: MapData,
+	files: Record<string, Topology>,
+	catalog: Catalog,
+	now: Year
+): string[] {
+	const problems: string[] = [];
+	const rows = (file: string, layer: string) =>
+		(
+			files[file]!.objects[layer] as GeometryCollection<{ id: string; from?: Year; to?: Year }>
+		).geometries.map((g) => g.properties as { id: string; from?: Year; to?: Year });
+	const today = new Set([
+		...rows('today', 'territories').map((r) => `t:${r.id}`),
+		...rows('today', 'regions').map((r) => `r:${r.id}`)
+	]);
+	/** The years each state is drawn in, by shape. */
+	const drawn = new Map<string, [Year, Year][]>();
+	for (const { file, from } of map.borders)
+		if (file !== 'today')
+			for (const r of rows(file, 'states')) {
+				const ref = `${from >= 1886 ? 'c' : 'h'}:${r.id}`;
+				drawn.set(ref, [...(drawn.get(ref) ?? []), [r.from!, r.to!]]);
+			}
+	const missing = (ref: string, year: Year) =>
+		today.has(ref) ? false : !drawn.get(ref)?.some(([a, b]) => a <= year && year <= b);
+
+	for (const c of catalog.currencies) {
+		if (!c.issuers.some((i) => !NOT_PLACES.has(i))) continue;
+		if (!map.areas[c.id]) problems.push(`map ${c.id}: no area`);
+		for (let y = c.validFrom ?? now; y <= (c.validTo ?? now); y++) {
+			if (!areasAt(map, c.id, y).length) {
+				problems.push(`map ${c.id}: nowhere in ${y}`);
+				break;
+			}
+		}
+	}
+	const ids = new Set(catalog.currencies.map((c) => c.id));
+	for (const [id, areas] of Object.entries(map.areas)) {
+		if (!ids.has(id)) problems.push(`map ${id}: not in the catalog`);
+		for (const [ref, from, to] of areas) {
+			if (to !== null && from > to) problems.push(`map ${id} ${ref}: ${from}–${to}`);
+			for (const y of [from, to ?? now])
+				if (missing(ref, y)) problems.push(`map ${id} ${ref}: no shape in ${y}`);
+			if (ref.startsWith('c:') && !nameIn(map.states[ref.slice(2)] ?? [], from))
+				problems.push(`map ${id} ${ref}: no name in ${from}`);
+		}
+	}
+	for (const { file, source } of map.borders) {
+		if (!files[file]) problems.push(`map: no file ${file}`);
+		if (!map.sources.some((s) => s.id === source && s.license))
+			problems.push(`map ${file}: no source or licence for ${source}`);
+	}
+	if (!bordersFor(map, now)) problems.push(`map: no borders for ${now}`);
+	return problems;
+}

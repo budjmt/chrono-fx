@@ -171,6 +171,32 @@ This answers "what would buy the same household goods and services there?", an a
 | U8 | **Offline data packs:** Data that loads on demand (deep-history tables, high-inflation detail series, bespoke icons) is cached once fetched. Settings offer "Download everything for offline use" with the size shown first. |
 | U9 | **Settings panel**: number format override, amount style (currency-specific or standard), amounts from a million and below 0.0001 (named by default: 1.235 M, 123 Qi; or in digits: 1,234,567.89, 1.23E20), whether results show currency codes, theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
 
+### 4.6 Map
+
+A map of where each currency was used, and when (R-166). It opens from the tools at the top of the page and from a
+currency's details.
+
+| ID | Requirement |
+|----|-------------|
+| W1 | **Two views.** *One currency*: its area in the chosen year, in its own colour (I1's badge colour), the rest of the world grey. *All currencies*: every area in the colour of its currency that year, units of account aside. A year slider spans the years the view has. |
+| W2 | **What is coloured.** Solid: the state of the time, by its borders on 1 July of that year. Hatched: only today's borders are known, and the currency was used somewhere within them. Occupation money is always hatched. The map says which, in words. It shows the territory of the states that used a currency, not how widely it circulated. |
+| W3 | **Borders.** Two layers, each switched on its own: the borders of the year, and today's (dashed). Areas that Natural Earth lists as disputed (2022) have a dotted outline of their own, also switched; Israel as a whole, Hans Island, leases and zones inside a country are left out. |
+| W4 | **Projections:** Equal Earth (the default: areas compare fairly), globe, Robinson, Mercator. Remembered (U5). |
+| W5 | **Names follow the year.** A state or town has the name it had then: Persia before 1935, Leningrad 1924–1991. A hatched area has its name of today, and says so: “Mexico (today)”. Pointing at an area, or tapping it, lists the names and currencies there that year. |
+| W6 | **Zoom and pan** by wheel, pinch, drag, double click, buttons, and the keyboard (arrows, `+`, `-`, `0`); the globe turns. Borders are drawn more coarsely while the map moves. A currency's area can be brought into view. |
+| W7 | **Not by colour or pointer alone (N2):** the same places, years and names are listed as text beside the map, and that list needs no map. |
+| W8 | **Loaded on demand (N1, U8):** neither the drawing code nor the borders are part of the first page. Borders come in files by era, an optional offline pack. The single-file build has no map: its borders would add several megabytes. |
+
+**Where the areas come from.** `pnpm data:map` works them out, so the app only looks them up:
+
+1. *Which territories, and when:* CLDR's dates for each country and currency, with the catalogue's own corrections (`EXTRA_PERIODS`, `VALIDITY_FIXES`). A currency outside CLDR has its issuers for its whole life.
+2. *From 2012:* today's borders. No state recognised by the UN has been formed since South Sudan (July 2011).
+   Natural Earth's file that follows ISO 3166 leaves out most disputed land. Each area is given to the country that administers it by Natural Earth's notes (`ADMINISTERED`), and keeps a dotted outline. Exceptions: Crimea is Ukraine's to 2013 and nobody's from 2014, and the Golan Heights are nobody's. Nobody's land is drawn as land without colour, never as sea.
+3. *1886–2011:* CShapes 2.0, by a table from the catalogue's country codes to its states.
+   A part of a union isn't drawn over it (the Soviet republics before 1992). Palestine, Western Sahara and East Timor (1977–2001) are drawn over the states CShapes counts them to, as the catalogue lists them apart.
+4. *Before 1886:* Cliopatria, for the states named one by one in `scripts/data/map-states.ts`. A colony's money never takes the whole empire's area.
+5. *Otherwise:* today's borders of the country, or of the part of it the currency was named for (New York for the New York pound), hatched.
+
 ---
 
 ## 5. Architecture
@@ -188,6 +214,7 @@ This answers "what would buy the same household goods and services there?", an a
 | Component tests | Vitest + @testing-library/svelte | |
 | E2E | Playwright | Mobile and desktop viewports in Chromium, plus an offline scenario. What depends on how a browser draws (slider patterns, drawn signs, flyouts: `e2e/rendering.test.ts`) also runs in Firefox. |
 | Lint/format | ESLint + Prettier + svelte-check | Enforced in CI. |
+| Maps | D3 on a canvas, borders as TopoJSON | §4.6, D17. Loaded when a map is opened. |
 | Package manager | pnpm | |
 
 ### 5.2 Module layout (as built through M2, with planned modules marked)
@@ -227,6 +254,7 @@ src/
       YearPin/           # Tier-shaded slider + episode markers (U2)
       Explanation/       # F5 calculation path + method toggle (F9)
       Settings/          # Settings dialog (U3, U6, U9)
+      CurrencyMap/       # The map (§4.6): dialog, canvas, list of places
   routes/
     +page.svelte         # Main converter (rendering only; logic lives in stores/ and format/)
     about/sources/       # Attributions + data methodology (§6.3), made from the data at build time
@@ -239,6 +267,7 @@ scripts/
     build-details.ts     # Wikipedia lead sections per currency (CC BY-SA, credited)
     icons.ts             # Chooses each currency's icon and renders the sprite (src/lib/assets/icons.webp)
     sources/wikimedia.ts # Wikidata, Wikipedia and Commons (cached in .cache/catalog)
+    build-map.ts         # Areas and borders for the map (§4.6), by the rules in map-states.ts
     validate.ts          # Invariants over the committed data (also run as a Vitest test)
     write.ts             # Idempotent writer: content-hash versions, data manifest
   rates/                 # Build-time fallback rate snapshot (§6.5)
@@ -247,6 +276,7 @@ static/
     index.json           # Manifest: each data file's version (content hash) and size
     core/                # Catalog; history (lineage, FX, CPI), summary and details, loaded on demand
     packs/               # (planned, M5) Per-era / per-region deep history
+    map/                 # Where currencies were used, and borders by era (§4.6)
     rates/latest.json    # Build-time fallback snapshot
 src/lib/assets/icons.webp  # Icon sprite: flags (flag-icons, MIT), era flags and coins/notes (Commons)
 ```
@@ -575,6 +605,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 | D14 | Days of work after 1500 | **Decided 2026-12-14 (R-034).** "In days of work" (F9) is offered where a side is pinned before 1703, not 1500: Rogers' ten-year averages give England's cash day wage for 1401–1702 (masons' labourers, then labourers to artisans; public domain), rated C, the 1690s D. Other money of those years reaches the English wage through its exchange rate. No wage series follows until today's (2010 on), so 1703–2009 has none. **Extended 2026-12-14 (R-083)** to sides pinned before 1794: decade medians of the day rates in Rogers' vol. VII (1703–1793, entries without averages), outside London, rated D. **Extended 2026-12-14 (R-034)** to sides pinned before 1894: Bowley's general average of farm labourers' weekly wages in England (1900), a sixth of a week, C, at nine inquiry dates 1795–1893, interpolated (E) between. **Extended 2026-12-14 (R-034)** to sides pinned before 1914: the Board of Trade's yearly index of farm labourers' cash wages (1894–1913), chained to Bowley's 1892–93, C. **Extended again 2026-12-14** to sides pinned before 1982: ministers' answers in Hansard on the average minimum wage of ordinary adult male farm workers in England and Wales (1921–1981, C); a day is a sixth of the week, or eight hours where the answer gives the hours (1969 on). **Extended again 2026-12-14** to sides pinned before 2008: the statutory minimum in a minister's table for 1982–84 (C), the hourly minimum from members' speeches in 1998 and 2000 (D) and a minister's table for 2006–07 (C); the Wages Board's reports give 1953–1961 and 2009 (C), so it reaches 2010, where today's minimum wage begins. **Today (changed 2026-12-14 by the user, R-035):** eight hours at the UK's national minimum wage for adults in force on 1 July, 2010 on (GOV.UK, B), in place of the US federal minimum. **Offered only before 1915 (decided 2026-12-14),** as "in wheat" is: for later years a fifth method button folds the display options into a menu; a link naming the method still gives a result for 1915–2009. |
 | D15 | Pictures of designs under copyright | **Decided 2026-12-14; widened the same day to withdrawn currencies.** Where no freely licensed picture of a currency's notes or coins exists (their design being under copyright), whether the currency is in use or withdrawn, a picture is used without a free license: within the issuer's published conditions for reproductions where it has them (the Bank of England's, for one), otherwise as fair use. Permission is not requested from issuers. Such a picture is taken from a Wikipedia's non-free copies (English Wikipedia's first) or from the issuer's own site, never from a dealer's or collector's site, stored at most 500 pixels on the longer side, used as the icon only where the currency has no freely licensed picture (allowed 2026-12-15; before, never), and credited to the issuer with its basis ("Fair use", or the issuer's conditions, linked). A note shown flat and whole carries a "SPECIMEN" overprint, as the Bank of England asks, unless it already has one. Each is recorded in `OUTSIDE_FILES` with `use` (basis and rationale). A picture is removed on request, and replaced when a free one appears. One exception, allowed by the user on 2026-12-18: the Gambian pound's £5, whose copy on Greek Wikipedia comes from a collector's site. A second, allowed on 2026-12-24: the somalo's other notes and its coins, from facsimiles in the issuer's own book of 1966, although the somalo has a free picture (its 10 somali note), which stays its icon. |
 | D16 | Household purchasing power | **Decided 2026-12-24 (R-063).** The user lifted the hold on household PPP and asked for it to be somewhat robust; land and rent stay on hold. It is a switch of its own beside the methods, never a default. All economies and years of `PA.NUS.PRVT.PP` that pass the checks on unit, participation and outliers are used (205 places, 1990–2025), not only the six reviewed for 2021. Two years are compared through the earlier place's own consumer prices, with the later year's factors (§4.2). GDP's PPP isn't offered: it includes government and investment. |
+| D17 | Map library and borders | **Decided 2026-12-25 (R-166).** The user asked for coloured maps of where and when currencies were used, with several projections, old and modern borders that can be switched, names by period, and full zoom and pan, and accepted this choice. **D3** (`d3-geo`, `d3-geo-projection`, `d3-zoom`) on a canvas: MapLibre GL has only Mercator and globe projections and is ten times the size; OpenLayers has no true globe and three times the size. **Borders:** Cliopatria 0.2.2 (CC BY 4.0) before 1886, CShapes 2.0 (CC BY-NC-SA 4.0, which D11 allows) for 1886–2011, Natural Earth 5.1.2 (public domain) for today. CShapes stays in a file of its own, under its own licence. Of Natural Earth's versions, the one that follows ISO 3166 is used, with the disputed land it leaves out given back by the rule in §4.6. That rule is Claude Code's choice and awaits the user's decision. Not used: historical-basemaps (GPL, about 55 years only) and OpenHistoricalMap (needs its tile server online). |
 
 ## 10. Open questions
 

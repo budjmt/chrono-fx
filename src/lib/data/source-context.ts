@@ -4,7 +4,7 @@
  */
 import type { SourceId, Tier } from '#lib/domain/types.js';
 
-export type SourceGroup = 'rates' | 'catalog' | 'fx' | 'assets' | 'prices' | 'lineage';
+export type SourceGroup = 'rates' | 'catalog' | 'map' | 'fx' | 'assets' | 'prices' | 'lineage';
 
 export const GROUPS: { id: SourceGroup; title: string; blurb: string }[] = [
 	{ id: 'rates', title: 'Current exchange rates', blurb: 'Fetched live when the page opens.' },
@@ -12,6 +12,11 @@ export const GROUPS: { id: SourceGroup; title: string; blurb: string }[] = [
 		id: 'catalog',
 		title: 'Currency catalog',
 		blurb: 'Which currencies exist, and where and when.'
+	},
+	{
+		id: 'map',
+		title: 'Map',
+		blurb: 'Borders, loaded only when the map is opened. The app simplified them all.'
 	},
 	{
 		id: 'fx',
@@ -2849,6 +2854,21 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'A',
 		context: 'First choice for consumer price indices from 1960.'
+	},
+	cliopatria: {
+		group: 'map',
+		context:
+			'The borders of states before 1886. They are approximate, the more so the older they are, and say which state held a place, not where its money reached. The app links a currency only to states it names one by one.'
+	},
+	cshapes: {
+		group: 'map',
+		context:
+			'The borders of states and colonies from 1886 to 2011, as on 1 July. Most occupied countries keep their own borders in the world wars. Crimea, Western Sahara, the West Bank, Gaza, the Golan Heights, Sinai (1967–1979), Kashmir, Tibet (a state of its own from 1913 to 1950), East Timor (in Indonesia from 1976 to 2002) and the Baltic states (in the Soviet Union from 1940 to 1991) are drawn as this source has them. This takes no side.'
+	},
+	'natural-earth': {
+		group: 'map',
+		context:
+			'Today’s borders, used from 2012, for small places the other two leave out, and where no border of the time is known; the parts of countries that some colonies’ money is shown by; the areas it lists as disputed; and where towns are. A disputed area has the money of the country that administers it, and a dotted outline. Crimea is Ukraine’s to 2013 and has no colour from 2014: the UN General Assembly’s resolution 68/262 calls on states not to recognise any change in its status, while Russia has controlled it since and its rouble is used there. The Golan Heights have none either. This takes no side.'
 	},
 	'wb-household-ppp': {
 		group: 'prices',
