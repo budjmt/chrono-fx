@@ -205,7 +205,7 @@ Malian franc, the Gulf rupee, the New Hebrides franc and the Angolan and Mozambi
 (German Wikipedia), the Mozambican escudo's 1,000 escudos of 1972 (Russian), the đồng of 1976
 (Italian) and the Malaya and British Borneo dollar's 5 dollars of 1953 (English). The Gambian pound
 still has no picture of its money: Commons's only one, the 4 shillings of 1966, was copied from a
-collector's site. The Banco Nacional Ultramarino's notes in réis came from the Caixa Geral de
+collector's site (since 2026-12-25 it has the Smithsonian's). The Banco Nacional Ultramarino's notes in réis came from the Caixa Geral de
 Depósitos, which took over the bank and keeps its archive: its study of the bank's note printers
 (`Casa-fabricantes-papel-moeda-BNU.pdf`) shows a Luanda 5,000 réis note stamped payable at the São
 Tomé agency (printed 1868), the Bolama agency's 5,000 réis specimen of 1909 (Portuguese Guinea) and
@@ -220,7 +220,7 @@ of 1847) and New Zealand's from 1934 (a florin of 1933 and a penny of 1940), cap
 European Unit of Account, a unit of account only, shows the Official Journal's pages that defined it
 (Council Decision 75/250/EEC, its icon cropped to the basket of nine currencies) and used it
 (77/250/EEC): legislation.gov.uk's scans on Commons, under the Open Government Licence 3.0, which
-the build now accepts as an attribution licence. Greek Wikipedia's Gambian pound note was not used at first (the user allowed it on 2026-12-18, as a one-off):
+the build now accepts as an attribution licence. Greek Wikipedia's Gambian pound note was not used at first (the user allowed it on 2026-12-18, as a one-off; replaced on 2026-12-25):
 it was taken from a collector's site. The Mamluk ashrafi has gold ashrafis of Barsbay (British
 Museum) and of the later 1400s (LACMA). Cacao as money gained the Codex Mendoza's tribute pages for
 Xoconochco and Quauhtochco (folios 47r and 48r, about 1541, the Bodleian's photographs, CC BY 4.0)
@@ -574,6 +574,10 @@ blog). The West Indian dollar of account has none: it was never a coin or note.
 On 2026-12-25 the Solomon Islands pound got its own note, the Government's 5 shillings of 1926, from Clive Moore's
 _Solomon Islands Historical Encyclopaedia 1893–1978_. It is the site's 150-pixel copy, the smallest picture in the app;
 the links to larger files are broken and the Internet Archive has none. The Australian penny stays as the second picture.
+The same day two more currencies got their own money, under their holders' terms (D15). The Gambian pound has both sides of
+the Currency Board's £1 and of the six coins of 1966, from the Smithsonian (the user's decision); they replace the £5 from
+Greek Wikipedia, whose copy came from a collector's site. The Italian Somaliland lira has both sides of its 10 and 5 lire of
+1925 from the museum of the Rome Mint, which struck them; the Italian 20 centesimi stays as the icon, being free.
 
 Later on 2026-12-21, two of those got their own money, from the British Museum (CC BY-NC-SA 4.0), whose image server
 leaves out its intermediate certificate; the files were fetched with the certificate its issuer publishes added, and
@@ -713,6 +717,8 @@ was read, since a collection's own site may refuse automated requests.
 | Somalo | Notes of 1, 5 (two types), 20 and 100 somali; coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950–1951 (La Cassa 1966, plates 8–10 and 12–15) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
 | Haitian gourde | 25 centimes, 1875; 1 gourde, 1892; 2 gourdes, 1914; 2 gourdes, about 1925–1932 (Giesecke+Devrient Stiftung, HTI-68, -101a, -132 and -161a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | "Rights Statement Digital Object" on each bavarikon record, read through a browser. |
 | Solomon Islands pound | 5 shillings of the Government of the British Solomon Islands, 1926 (Solomon Islands Historical Encyclopaedia, D00000114) | CC BY-NC-ND 3.0 Australia (**NC**, ND: shown whole) | The site's footer, "Except where otherwise noted"; the image's page notes nothing else. |
+| Gambian pound | £1 of about 1965, front and back (NU.79.112); 4, 2 and 1 shillings, 6 and 3 pence and 1 penny, 1966 (National Museum of American History) | Smithsonian's terms (D15): non-commercial use, with credit (**NC**) | "Usage Conditions Apply" on each record; [terms](https://www.si.edu/termsofuse), 2b. |
+| Italian Somaliland lira | 10 and 5 lire, 1925, both sides (Museo della Zecca di Roma, moneta 735 and 738) | Rome Mint's terms (D15): scientific and educational use, not for profit (**NC**) | The site's [legal notes](https://www.museozecca.ipzs.it/notelegali.html): "Il relativo utilizzo è consentito esclusivamente per uso scientifico e didattico, non finalizzato a scopo di lucro." |
 | Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
 | British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |

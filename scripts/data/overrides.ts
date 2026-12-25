@@ -3677,18 +3677,138 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Ola Norén, Norrbottens museum',
 		via: 'K-samsök, the Swedish National Heritage Board'
 	},
-	// The copy comes from a collector's site (banknote.ws): a one-off exception to D15, allowed by the user 2026-12-18.
-	'Gambian 5 pounds note, front (Greek Wikipedia)': {
-		image: 'https://upload.wikimedia.org/wikipedia/el/2/2b/GAM0003ao.jpg',
-		page: 'https://el.wikipedia.org/wiki/%CE%91%CF%81%CF%87%CE%B5%CE%AF%CE%BF:GAM0003ao.jpg',
-		license: 'Fair use',
-		author: 'The Gambia Currency Board',
-		via: 'Greek Wikipedia',
+	// From the coins' own maker, the Rome Mint, within its published conditions (D15); R-086, 2026-12-25.
+	'Italian Somaliland 10 lire, 1925 (Museo della Zecca di Roma, moneta 735)': {
+		image: 'scripts/pictures/originals/italian-somaliland-10-lire-1925-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=735&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale:
-				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+				"Shows this currency's own coins, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Italian Somaliland 5 lire, 1925 (Museo della Zecca di Roma, moneta 738)': {
+		image: 'scripts/pictures/originals/italian-somaliland-5-lire-1925-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=738&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's own coins, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	// Marked "Usage Conditions Apply", not CC0: used under the Smithsonian's terms (D15), as the user decided 2026-12-25.
+	'Gambian 1 pound note, about 1965, front (NMAH NU.79.112)': {
+		image: 'scripts/pictures/originals/gambia-1-pound-1965-nmah-front.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_986713',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does.",
 			specimen: true
+		}
+	},
+	'Gambian 1 pound note, about 1965, back (NMAH NU.79.112)': {
+		image: 'scripts/pictures/originals/gambia-1-pound-1965-nmah-back.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_986713',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does.",
+			specimen: true
+		}
+	},
+	'Gambian 4 shillings coin, 1966 (NMAH 1941423)': {
+		image: 'scripts/pictures/originals/gambia-4-shillings-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1941423',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Gambian 2 shillings coin, 1966 (NMAH 1935369)': {
+		image: 'scripts/pictures/originals/gambia-2-shillings-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1935369',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Gambian 1 shilling coin, 1966 (NMAH 1935371)': {
+		image: 'scripts/pictures/originals/gambia-1-shilling-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1935371',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Gambian 6 pence coin, 1966 (NMAH 1935373)': {
+		image: 'scripts/pictures/originals/gambia-6-pence-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1935373',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Gambian 3 pence coin, 1966 (NMAH 1935377)': {
+		image: 'scripts/pictures/originals/gambia-3-pence-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1935377',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
+		}
+	},
+	'Gambian 1 penny coin, 1966 (NMAH 1935379)': {
+		image: 'scripts/pictures/originals/gambia-1-penny-1966-nmah.jpg',
+		page: 'https://americanhistory.si.edu/collections/object/nmah_1935379',
+		license: "Smithsonian's terms: non-commercial use, with credit",
+		licenseUrl: 'https://www.si.edu/termsofuse',
+		author: 'National Numismatic Collection, National Museum of American History',
+		via: 'the Smithsonian',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn, which no freely licensed picture does."
 		}
 	},
 	// Cory's own plate of 1910, out of copyright: not the Cory Library's scans, which need its licence.
@@ -10661,9 +10781,56 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-GMP': [
 		{
-			file: 'Gambian 5 pounds note, front (Greek Wikipedia)',
+			file: 'Gambian 1 pound note, about 1965, front (NMAH NU.79.112)',
 			shape: 'note',
-			alt: '5 pounds note of the Gambia Currency Board, whose notes were issued from October 1964'
+			alt: '1 pound note of the Gambia Currency Board, about 1965, with a sailing boat'
+		},
+		{
+			file: 'Gambian 1 pound note, about 1965, back (NMAH NU.79.112)',
+			shape: 'note',
+			alt: '1 pound note of the Gambia Currency Board, about 1965: the back, with sacks being loaded at a wharf'
+		},
+		{
+			file: 'Gambian 4 shillings coin, 1966 (NMAH 1941423)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '4 shillings coin of The Gambia, 1966, both sides: Elizabeth II; a crocodile'
+		},
+		{
+			file: 'Gambian 2 shillings coin, 1966 (NMAH 1935369)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '2 shillings coin of The Gambia, 1966, both sides: Elizabeth II; the head of an ox'
+		},
+		{
+			file: 'Gambian 1 shilling coin, 1966 (NMAH 1935371)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '1 shilling coin of The Gambia, 1966, both sides: Elizabeth II; a palm'
+		},
+		{
+			file: 'Gambian 6 pence coin, 1966 (NMAH 1935373)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '6 pence coin of The Gambia, 1966, both sides: Elizabeth II; groundnuts'
+		},
+		{
+			file: 'Gambian 3 pence coin, 1966 (NMAH 1935377)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '3 pence coin of The Gambia, 1966, both sides: Elizabeth II; a francolin'
+		},
+		{
+			file: 'Gambian 1 penny coin, 1966 (NMAH 1935379)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '1 penny coin of The Gambia, 1966, both sides: Elizabeth II; a sailing boat'
 		}
 	],
 	'X-ZAR': [
@@ -10884,7 +11051,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: "20 Centesimi del Regno d'Italia - 1940.png",
 			shape: 'coin',
-			alt: 'Italian 20 centesimi, 1940: Italian Somaliland used Italy’s coins beside its own 5 and 10 lire'
+			alt: 'Italian 20 centesimi, 1940: Italy’s coins were legal tender in Italian Somaliland from 1 July 1925'
+		},
+		{
+			file: 'Italian Somaliland 10 lire, 1925 (Museo della Zecca di Roma, moneta 735)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '10 lire coin of Italian Somaliland, 1925, both sides: Victor Emmanuel III; the arms of the colony'
+		},
+		{
+			file: 'Italian Somaliland 5 lire, 1925 (Museo della Zecca di Roma, moneta 738)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: '5 lire coin of Italian Somaliland, 1925, both sides: Victor Emmanuel III; the arms of the colony'
 		}
 	],
 	'X-PMF': [

@@ -205,8 +205,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
+| [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
-Next free ID: **R-167**.
+Next free ID: **R-168**.
 
 ---
 
@@ -5299,7 +5300,7 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     1 shilling (1935371), 6 pence (1935373), 3 pence (1935377) and 1 penny (1935379). They are marked "Usage Conditions
     Apply", not CC0. The Smithsonian's [terms](https://www.si.edu/termsofuse) let such content "only be used for personal,
     educational, and other non-commercial uses consistent with the principles of fair use", with the source cited and
-    linked. **Open question for the user:** whether that is enough to replace the £5 from a collector's site.
+    linked. **Decided by the user the same day:** use them; see below.
     The museum has no Solomon Islands note, no Italian Somaliland lire, and no Haitian note of 1871.
   - KENOM still did not answer. The foundation's other 100 archived records were read one at a time through the Wayback Machine: none is Haitian, Gambian, Somalian or from the Solomon Islands (one, 331436, has no archived copy). That lead is finished.
   - Without result: the Danish National Museum (its Gambian items are ethnographic, and it has no Somalian coin; its Haitian coins were not
@@ -5309,6 +5310,23 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     six Gambian coins of 1966, without photographs) and Estonia's MuIS (one undated "2 gourdes"; Gambia).
   - Not settled: the Imperial War Museums' search returned no list. Not tried: unimus.no, esbirky.cz (502), Quai Branly, Teylers,
     the Swiss National Museum, the Pitt Rivers Museum and Cambridge's MAA.
+- **Found, 2026-12-25 (later):**
+  - The Gambian pound (`X-GMP`) has the Smithsonian's £1 and its six coins of 1966, both sides, under the Smithsonian's terms (the user's
+    decision). They replace the £5 of Greek Wikipedia.
+  - The Italian Somaliland lira (`X-SOL`) has its own 10 and 5 lire of 1925, both sides, from the Museo della Zecca di Roma's
+    [case 14](https://www.museozecca.ipzs.it/esposizione/dettaglio.html?vetrina=14) (moneta 735 and 738). The Rome Mint struck them, and
+    its [legal notes](https://www.museozecca.ipzs.it/notelegali.html) allow use "esclusivamente per uso scientifico e didattico, non
+    finalizzato a scopo di lucro", which D15 covers. The case also has the somalo's coins of 1950 as proofs (moneta 743–752), clearer than the
+    plates of the Cassa's book: not used, for the user to decide.
+  - The coins' decrees have no drawings: R.D. 18 June 1925, no. 1143 (Gazzetta Ufficiale 162, 15 July 1925, pp. 3074–3075) and R.D. 17 January
+    1926, no. 268 (Gazzetta Ufficiale 48, 27 February 1926, pp. 903–904), which approves their type and describes both sides.
+  - **No larger Solomon Islands five shillings.** The encyclopaedia's larger-file addresses all give 404, and the Internet Archive's listing of its files has only the 150-pixel copy; Moore's _Honiara_ (ANU Press;
+    lists of plates and chapters 1–3) does not mention the notes; Bennett's _Wealth of the Solomons_ is closed on Fulcrum; _The
+    Numismatist_ of 1917–1923 and 1925–1928 (Internet Archive text; four of the monthly files, March 1925, August 1926, and April and November 1928, were not there) has nothing on them.
+    [OUTREACH](OUTREACH.md) 18, 21 and 22 remain.
+  - **Nothing new for the gourde of 1870–72:** a web search gave only collectors' and dealers' sites. The Fitzwilliam's certificate is still for the wrong name.
+    Cambridge's MAA has no Solomon Islands banknote; the search addresses tried for Quai Branly, the Swiss National Museum, unimus.no and
+    the Pitt Rivers Museum gave no results page, so those stay unsearched.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
@@ -5340,7 +5358,7 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   shilling and the lira) are a lead for that currency's rates. Il Corriere della Somalia of 15–27 May 1950 printed no
   picture of the money.
 - **Found, 2026-12-18:** the Gambian pound has the Currency Board's £5, as fair use, from Greek Wikipedia. The copy
-  comes from banknote.ws, so it is a one-off exception the user allowed "for now"; a free picture should replace it.
+  comes from banknote.ws, so it is a one-off exception the user allowed "for now". Replaced on 2026-12-25 by the Smithsonian's photographs.
 - **Searched again, 2026-12-18 (evening), without result:** the user declined using the Cory Library's scans without its
   licence. The South African Reserve Bank's history page pictures only modern rand, and its older page on the notes of
   1782–1920 (Wayback Machine, 12 April 2011) is text. The Banca d'Italia's Quaderno dell'Archivio storico 3 (2017), on the
@@ -5376,7 +5394,7 @@ Records, licences and rejected files are in [scripts/pictures/README.md](../../s
 - **No picture at all:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
   [£1 of 1866](https://www.britishmuseum.org/collection/object/C_CIB-17435) (CIB.17435, assets 778095001 and 959598001), but both images are "not
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked.
-- **A better picture wanted:** a free photograph to replace the Gambian pound's fair-use £5 and the gourde of 1870–72's
+- **A better picture wanted:** a larger Solomon Islands note (`X-SBP`) and a free photograph to replace the gourde of 1870–72's
   book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
   (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).
 - **A century missing:** the Azorean real's 1700s (`X-PTI`; the British Museum has coins of 1795 and 1796, 1933,0405.3 and C.162, without photographs), a sycee of the 1700s (`X-CNL`; the British Museum has a tax ingot of Guizhou dated
@@ -7306,3 +7324,16 @@ The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks nee
   - **Tibet:** the srang, said to have run to 1959, isn't in the catalogue, so 1942–50 is blank and the renminbi stands alone from 1951.
   - **Western Sahara:** blank from 1886 to 1975, when it was Spain's.
 - **Acceptance:** S1–S5 for each date or link to a state, with a quotation.
+
+<a id="r-167"></a>
+
+### R-167 · Did Italian Somaliland's 5 and 10 lire of 1925 circulate?
+
+P3 · Suited to: Codex; ChatGPT Deep Research · Origin: the picture search of R-086 (2026-12-25)
+
+- **Gap:** the app's note on the Italian Somaliland lira (`X-SOL`, `scripts/data/curation.ts`) says "its coins circulating beside Italy's", from
+  Wikipedia. Sessa, "Le politiche monetarie del fascismo in Somalia", _Diacronie_ 46 (2/2021), p. 8 of the
+  [PDF](https://www.studistorici.com/wp-content/uploads/2021/06/01_SESSA.pdf), says of the 5 and 10 lire: "Queste ultime però non entrarono mai in circolazione
+  perché le autorità non ritennero necessario il loro utilizzo". The note 33 there cites the colony's Bollettino Ufficiale of 18 July 1925 in the Banca d'Italia's archive, for the decree.
+- **Question:** were any of the 400,000 and 100,000 coins ordered (R.D. 1143/1925, art. 9) issued in the colony, and when were they withdrawn?
+- **Acceptance:** S1, S4; then the note in `curation.ts` says what the evidence supports.
