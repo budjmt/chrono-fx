@@ -4895,8 +4895,9 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     That these notes are there is a guess from the numbering.
   - For the somalo, the issuer's own book, _La Cassa per la circolazione monetaria della Somalia_ (1966;
     `cassa-somalia-1966`), has facsimile plates 8–15 (PDF pp. 87–94) of the notes of 1, 5 (two types), 10, 20 and 100
-    somali and the coins of 1 somalo and 50, 10, 5 and 1 centesimi. No picture was taken: D15 allows one without a free
-    licence only where there is no free picture, and the somalo has the British Museum's. An exception is the user's.
+    somali and the coins of 1 somalo and 50, 10, 5 and 1 centesimi. D15 allows a picture without a free licence only
+    where there is no free one, and the somalo has the British Museum's. **Decided by the user, 2026-12-24:** an
+    exception; all but the 10 somali are used, as fair use.
   - Without result: the web at large, Europeana again (its Haitian note in the Nordic Museum, NM.0160652E:54, is a 1
     gourde of the law of 1827) and the Wikipedia articles on these currencies. museum-digital has nothing for "Haiti
     Gourde" or "Salomonen Geldschein", then stopped answering. The Western Australian Museum is still under maintenance.

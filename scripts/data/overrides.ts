@@ -3016,6 +3016,123 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'KHM-Museumsverband',
 		via: 'Kunsthistorisches Museum Wien, Münzkabinett'
 	},
+	// Facsimiles in the issuer's own book, which gives no terms for reuse. The somalo has a free picture (the 10 somali
+	// below), so D15 would not allow these: an exception, allowed by the user 2026-12-24.
+	'Somalia 100 somali note, 1950 (La Cassa 1966, plate 13)': {
+		image: 'scripts/pictures/originals/somalia-100-somali-note-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 13, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.',
+			specimen: true
+		}
+	},
+	'Somalia 20 somali note, 1950 (La Cassa 1966, plate 12)': {
+		image: 'scripts/pictures/originals/somalia-20-somali-note-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 12, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.',
+			specimen: true
+		}
+	},
+	'Somalia 5 somali note, 1950 (La Cassa 1966, plate 9)': {
+		image: 'scripts/pictures/originals/somalia-5-somali-note-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 9, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.',
+			specimen: true
+		}
+	},
+	'Somalia 5 somali note, 1951 (La Cassa 1966, plate 10)': {
+		image: 'scripts/pictures/originals/somalia-5-somali-note-1951-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 10, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.',
+			specimen: true
+		}
+	},
+	'Somalia 1 somalo note, 1950 (La Cassa 1966, plate 8)': {
+		image: 'scripts/pictures/originals/somalia-1-somalo-note-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 8, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.',
+			specimen: true
+		}
+	},
+	'Somalia 1 somalo coin, 1950 (La Cassa 1966, plate 14)': {
+		image: 'scripts/pictures/originals/somalia-1-somalo-coin-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 14, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
+		}
+	},
+	'Somalia 50 centesimi coin, 1950 (La Cassa 1966, plate 14)': {
+		image: 'scripts/pictures/originals/somalia-50-centesimi-coin-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 14, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
+		}
+	},
+	'Somalia 10 centesimi coin, 1950 (La Cassa 1966, plate 15)': {
+		image: 'scripts/pictures/originals/somalia-10-centesimi-coin-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
+		}
+	},
+	'Somalia 5 centesimi coin, 1950 (La Cassa 1966, plate 15)': {
+		image: 'scripts/pictures/originals/somalia-5-centesimi-coin-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
+		}
+	},
+	'Somalia 1 centesimo coin, 1950 (La Cassa 1966, plate 15)': {
+		image: 'scripts/pictures/originals/somalia-1-centesimo-coin-1950-cassa-1966.jpg',
+		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
+		license: 'Fair use',
+		author: 'Cassa per la Circolazione Monetaria della Somalia',
+		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
+		}
+	},
 	// Found through a browser (2026-12-20): the collection's site is behind a bot check, and its image server
 	// leaves out its intermediate certificate. Its one photograph shows both sides; each is cut from it.
 	'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, front (British Museum 1984,0605.1699)':
@@ -10787,6 +10904,66 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, back (British Museum 1984,0605.1699)',
 			shape: 'note',
 			alt: '10 somali note of the Cassa per la Circolazione Monetaria della Somalia: the back, dated “1950 Roma”'
+		},
+		{
+			file: 'Somalia 100 somali note, 1950 (La Cassa 1966, plate 13)',
+			shape: 'note',
+			alt: '100 somali note of the Cassa per la Circolazione Monetaria della Somalia, 1950'
+		},
+		{
+			file: 'Somalia 20 somali note, 1950 (La Cassa 1966, plate 12)',
+			shape: 'note',
+			alt: '20 somali note of the Cassa per la Circolazione Monetaria della Somalia, 1950'
+		},
+		{
+			file: 'Somalia 5 somali note, 1950 (La Cassa 1966, plate 9)',
+			shape: 'note',
+			alt: '5 somali note of the Cassa per la Circolazione Monetaria della Somalia, first type, 1950'
+		},
+		{
+			file: 'Somalia 5 somali note, 1951 (La Cassa 1966, plate 10)',
+			shape: 'note',
+			alt: '5 somali note of the Cassa per la Circolazione Monetaria della Somalia, second type, 1951, with a leopard'
+		},
+		{
+			file: 'Somalia 1 somalo note, 1950 (La Cassa 1966, plate 8)',
+			shape: 'note',
+			alt: '1 somalo note of the Cassa per la Circolazione Monetaria della Somalia, 1950, with a leopard'
+		},
+		{
+			file: 'Somalia 1 somalo coin, 1950 (La Cassa 1966, plate 14)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Silver coin of 1 somalo, 1950, both sides, with a leopard'
+		},
+		{
+			file: 'Somalia 50 centesimi coin, 1950 (La Cassa 1966, plate 14)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Silver coin of 50 centesimi of a somalo, 1950, both sides, with a leopard'
+		},
+		{
+			file: 'Somalia 10 centesimi coin, 1950 (La Cassa 1966, plate 15)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Bronze coin of 10 centesimi of a somalo, 1950, both sides, with an elephant'
+		},
+		{
+			file: 'Somalia 5 centesimi coin, 1950 (La Cassa 1966, plate 15)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Bronze coin of 5 centesimi of a somalo, 1950, both sides, with an elephant'
+		},
+		{
+			file: 'Somalia 1 centesimo coin, 1950 (La Cassa 1966, plate 15)',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Bronze coin of 1 centesimo of a somalo, 1950, both sides, with an elephant'
 		}
 	],
 	'X-SOR': [

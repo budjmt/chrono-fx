@@ -531,6 +531,14 @@ nor do the American Numismatic Society's coins of 1950 (1950.143.14–18). For t
 has a 20 gourdes of 1871 (1984,0605.1302) without a photograph; the Society's Haitian notes are of 1827 and 1868, and the
 Rijksmuseum has none.
 
+The somalo's other money came on 2026-12-24 from the issuer's own book, _La Cassa per la circolazione monetaria della
+Somalia_ (Rome, 1966; photographed in the Johns Hopkins Digital Archive on Currency Boards), whose plates 8–10 and 12–15
+are facsimiles: the notes of 1, 5 (types of 1950 and 1951), 20 and 100 somali, and both sides of the coins of 1 somalo
+and 50, 10, 5 and 1 centesimi. The book's title page gives no terms for reuse, and its copyright wasn't settled, so they
+are used as fair use (D15), at most 500 pixels, the notes overprinted "SPECIMEN". D15 allows that only without a free
+picture; the user allowed the exception. Plate 11, the 10 somali, isn't used, as the British Museum's is free. The
+captions follow the ordinances the book reprints (a leopard on the silver coins, an elephant on the bronze).
+
 The gourde of 1870–1872 has its two notes, 20 and 10 gourdes under the law of 22 July 1871 (2026-12-20), cut from p. 33 of
 Bernard Schaaf, _Paper Money of Haïti: A Pictorial History for the Non-Numismatist_ (Dartos Enterprises, 2011), which the
 Internet Archive and the Newman Numismatic Portal hold (`haitipapermoney`). The book forbids reproducing it without
@@ -648,6 +656,7 @@ was read, since a collection's own site may refuse automated requests.
 | Angolan angolar | 10 and 5 angolares, 1947 (ANS 1992.117.31 and .30) | CC BY-NC 4.0 (**NC**) | The record's NUDS/XML (`<license for="images">`), as for every ANS picture here. |
 | Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
+| Somalo | Notes of 1, 5 (two types), 20 and 100 somali; coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950–1951 (La Cassa 1966, plates 8–10 and 12–15) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
 | Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
 | British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
