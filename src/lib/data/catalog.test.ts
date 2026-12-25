@@ -150,6 +150,26 @@ describe('issuers', () => {
 		expect(zloty.notation).toMatchObject({ position: 'after', space: true });
 	});
 
+	it('corrects who used a currency, and whose flag it has (R-163)', () => {
+		expect(index.get('YUR')?.issuers).toEqual(['YU', 'ME', 'RS']); // CLDR: Bosnia alone
+		for (const id of ['SUR', 'X-SUB', 'X-SUL'])
+			expect(index.get(id)?.issuers, id).toEqual(
+				expect.arrayContaining(['SU', 'RU', 'KZ', 'MD', 'TJ', 'UZ', 'EE'])
+			);
+		expect(index.get('RUR')?.issuers).toEqual(expect.arrayContaining(['RU', 'KZ', 'MD', 'UZ']));
+		const flags = (id: string) =>
+			index.get(id)!.images!.filter((i) => i.kind === 'flag' || i.kind === 'era-flag');
+		expect(flags('X-TWY')).toEqual([]);
+		expect(flags('X-TWL').map((i) => i.alt)).toEqual([
+			'Flag of the Republic of China, used in Taiwan from 1945'
+		]);
+		expect(index.get('X-PHJ')?.icon?.kind).toBe('note');
+		expect(flags('X-PHJ')).toEqual([]);
+		// Neither CLDR's Turkish name for Cyprus's pound nor a person as a unit of value.
+		expect(index.get('CYP')?.aliases).toContain('Kıbrıs lirası');
+		expect(JSON.stringify(index.get('CYP')?.aliases)).not.toContain('Güney');
+		expect(index.get('X-IEB')?.multiples?.[0]).toMatchObject({ name: 'cumal', also: ['cumhal'] });
+	});
 	it('names the polities no country stands for', () => {
 		expect(index.get('X-XRS')!.issuers).toEqual(['X-ROM', 'X-BYZ']);
 		expect(catalog.territoryNames).toMatchObject({

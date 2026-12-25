@@ -50,6 +50,7 @@ import {
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES,
 	FILED_UNDER,
+	type FlagEra,
 	NO_FLAG,
 	type OutsideFile
 } from './overrides.js';
@@ -279,8 +280,17 @@ const datedBy = (e: { cite: { citation: string; url: string } }) => ({
 	citation: e.cite.citation,
 	url: e.cite.url
 });
-const eraAlt = (e: { of: string; from: number; to?: number }) =>
+const eraAlt = (e: { of: string; from: number; to?: number; alt?: string }) =>
+	e.alt ??
 	`Flag of ${e.of}, ${e.to === undefined ? `since ${e.from}` : e.to === e.from ? e.from : `${e.from}–${e.to}`}`;
+
+const eraPlan = (e: FlagEra): Plan => ({
+	kind: 'era-flag',
+	file: e.file,
+	alt: eraAlt(e),
+	dated: datedBy(e),
+	...(e.current ? { current: e.current } : {})
+});
 
 /**
  * The flag in force for the longest part of `from`–`to` (a currency's years): the one most of
@@ -412,7 +422,7 @@ export function choosePictures(
 			const span = (e: (typeof curatedEras)[number]) =>
 				Math.min(to, e.to ?? to) - Math.max(from, e.from) + 1;
 			const last = curatedEras.toSorted((a, b) => span(b) - span(a) || b.from - a.from)[0]!;
-			entry.era = { kind: 'era-flag', file: last.file, alt: eraAlt(last), dated: datedBy(last) };
+			entry.era = eraPlan(last);
 		} else if (c.validTo !== undefined) {
 			// A withdrawn code's flags are those of the item named for it; a current code's, those
 			// of the one item that carries it (several would be ambiguous).
@@ -492,7 +502,7 @@ export function choosePictures(
 			.filter(
 				(e) => e.from <= (c.validTo ?? Infinity) && (e.to ?? Infinity) >= (c.validFrom ?? -Infinity)
 			)
-			.map((e): Plan => ({ kind: 'era-flag', file: e.file, alt: eraAlt(e), dated: datedBy(e) }));
+			.map(eraPlan);
 		const uniqueEra = era && users.get(pictureKey(era)) === 1 ? era : undefined;
 		const chosen = curated && [...notes, ...coins, ...things].find((p) => p === objects[0]);
 		const primary = current ?? uniqueEra ?? chosen ?? lead(notes) ?? lead(coins);

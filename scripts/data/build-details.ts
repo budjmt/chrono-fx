@@ -49,6 +49,15 @@ export function leadParagraphs(extract: string, max = 1400): string[] {
 	return out;
 }
 
+/**
+ * Sentences of articles left out where they are quoted, marked "[…]", for making no sense as written.
+ * - The kuna's: lire and Reichsmarks were not "printed parallel to the kuna" (R-163).
+ */
+export const LEFT_OUT: Record<string, string> = {
+	'Independent State of Croatia kuna':
+		'Italian lira and German Reichsmark were printed parallel to the kuna and in occupied countries, but were not legal tender in Nazi Germany.'
+};
+
 /** The sections of an article's full text: heading and body, after the lead. */
 export function sections(text: string): { heading: string; body: string }[] {
 	const out: { heading: string; body: string }[] = [];
@@ -213,8 +222,12 @@ export async function buildDetails(
 			const heading = SECTION_FOR[c.id];
 			const { grade } = scoreDoc(c, catalog, base, summary, issuerName);
 			if (!heading && grade === 'A') continue;
-			const text = await fullText(c.wiki);
-			if (!text) continue;
+			const whole = await fullText(c.wiki);
+			if (!whole) continue;
+			const leftOut = LEFT_OUT[c.wiki];
+			if (leftOut && !whole.includes(leftOut))
+				throw new Error(`${c.wiki}: the sentence left out has changed (LEFT_OUT)`);
+			const text = leftOut ? whole.replace(leftOut, '[…]') : whole;
 			const words = [
 				...c.issuers.map((t) => issuerName(t).toLowerCase()),
 				c.name.replace(/\s*\(.*\)$/, '').toLowerCase()

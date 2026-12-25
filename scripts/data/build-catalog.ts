@@ -58,7 +58,10 @@ import {
 	UNION_ECONOMIES,
 	WITHDRAWN_TERRITORIES,
 	HISTORICAL_POLITIES,
-	FILED_UNDER
+	FILED_UNDER,
+	USED_IN,
+	NOT_USED_IN,
+	NOT_ALIASES
 } from './overrides.js';
 import { MULTIPLES, multiplesOf } from './multiples.js';
 import { DATA_STARTS } from './data-starts.js';
@@ -487,6 +490,8 @@ export function buildCatalog(): Catalog {
 	const currencies: Currency[] = [];
 	for (const [code, a] of [...acc.entries()].sort(([x], [y]) => x.localeCompare(y))) {
 		const o = { ...UNION_ECONOMIES[code], ...OVERRIDES[code] };
+		for (const t of NOT_USED_IN[code]?.territories ?? []) a.issuers.delete(t);
+		for (const t of (USED_IN[code] ?? []).flatMap((u) => u.territories)) a.issuers.add(t);
 		// ISO 4217 codes start with the issuing country's ISO 3166 code (JPY → JP), so use it as
 		// the primary issuer when present; it is listed first and determines the region.
 		const primary = a.issuers.has(code.slice(0, 2)) ? code.slice(0, 2) : undefined;
@@ -522,6 +527,7 @@ export function buildCatalog(): Catalog {
 			...(o.aliases ?? []),
 			...localNames(code, primary ?? issuers[0])
 		]);
+		for (const n of NOT_ALIASES[code] ?? []) aliases.delete(n);
 		if (cldrName !== name) aliases.add(cldrName);
 
 		currencies.push({
@@ -552,6 +558,7 @@ export function buildCatalog(): Catalog {
 	currencies.push(
 		...PRE_ISO.map((c) => ({
 			...c,
+			issuers: [...new Set([...c.issuers, ...(USED_IN[c.id] ?? []).flatMap((u) => u.territories)])],
 			aliases: [...new Set([...c.aliases, ...c.issuers.flatMap(formerNames)])]
 		}))
 	);

@@ -1557,7 +1557,7 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 		{
 			name: 'cumal',
 			plural: 'cumals',
-			also: ['cumhal', 'female slave'],
+			also: ['cumhal'],
 			values: always(
 				3,
 				'C',

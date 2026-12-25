@@ -39,6 +39,133 @@ export interface Override {
 	moreIssuers?: string[];
 }
 
+const SOVIET_REPUBLICS = [
+	'AM',
+	'AZ',
+	'BY',
+	'EE',
+	'GE',
+	'KG',
+	'KZ',
+	'LT',
+	'LV',
+	'MD',
+	'RU',
+	'TJ',
+	'TM',
+	'UA',
+	'UZ'
+];
+
+/**
+ * Territories where a currency was used that CLDR doesn't list for it, each with the source for its
+ * use there (R-163). Added to the issuers, for the country filter.
+ */
+export const USED_IN: Record<string, { territories: string[]; cite: Citation }[]> = {
+	// One monetary system over all fifteen republics; the constitution of each period names them.
+	'X-SUB': [
+		{
+			territories: SOVIET_REPUBLICS,
+			cite: read(
+				'USSR, Constitution of 1936 with the amendments to 1941, in English, arts. 13 and 14 (n) (Marxists Internet Archive)',
+				'https://www.marxists.org/reference/archive/stalin/works/1936/12/05.htm',
+				[
+					'The Russian Soviet Federative Socialist Republic The Ukrainian Soviet Socialist Republic The Byelorussian Soviet Socialist Republic The Azerbaijan Soviet Socialist Republic The Georgian Soviet Socialist Republic The Armenian Soviet Socialist Republic The Turkmen Soviet Socialist Republic The Uzbek Soviet Socialist Republic The Tajik Soviet Socialist Republic The Kazakh Soviet Socialist Republic The Kirghiz Soviet Socialist Republic The Karelo-Finnish Soviet Socialist Republic The Moldavian Soviet Socialist Republic The Lithuanian Soviet Socialist Republic The Latvian Soviet Socialist Republic The Esthonian Soviet Socialist Republic',
+					'Direction of the monetary and credit system'
+				]
+			)
+		}
+	],
+	'X-SUL': [
+		{
+			territories: SOVIET_REPUBLICS,
+			cite: read(
+				'Конституция СССР 1936 г., as amended, arts. 13 and 14 (о), pp. 287–289 (Moscow State University, Faculty of History)',
+				'https://www.hist.msu.ru/ER/Etext/cnst1936.htm',
+				[
+					'Российской Советской Федеративной Социалистической Республики, Украинской Советской Социалистической Республики, Белорусской Советской Социалистической Республики, Узбекской Советской Социалистической Республики, Казахской Советской Социалистической Республики, Грузинской Советской Социалистической Республики, Азербайджанской Советской Социалистической Республики, Литовской Советской Социалистической Республики, Молдавской Советской Социалистической Республики, Латвийской Советской Социалистической Республики, Киргизской Советской Социалистической Республики, Таджикской Советской Социалистической Республики, Армянской Советской Социалистической Республики, Туркменской Советской Социалистической Республики, Эстонской Советской Социалистической Республики',
+					'руководство денежной и кредитной системой'
+				]
+			)
+		}
+	],
+	SUR: [
+		{
+			territories: SOVIET_REPUBLICS,
+			cite: read(
+				'Конституция СССР 1977 г., arts. 71 and 73 (6), pp. 336–338 (Moscow State University, Faculty of History)',
+				'https://www.hist.msu.ru/ER/Etext/cnst1977.htm',
+				[
+					'В Союзе Советских Социалистических Республик объединяются: Российская Советская Федеративная Социалистическая Республика, Украинская Советская Социалистическая Республика, Белорусская Советская Социалистическая Республика, Узбекская Советская Социалистическая Республика, Казахская Советская Социалистическая Республика',
+					'Молдавская Советская Социалистическая Республика',
+					'Таджикская Советская Социалистическая Республика',
+					'руководство единой денежной и кредитной системой'
+				]
+			)
+		},
+		{
+			territories: SOVIET_REPUBLICS,
+			cite: wiki(
+				'Russian ruble',
+				'Soviet ruble banknotes had their value printed in the languages of all 15 republics of the Soviet Union.'
+			)
+		}
+	],
+	RUR: [
+		{
+			territories: ['KZ'],
+			cite: book(
+				'imf-areaer-1993',
+				273,
+				'The currency of the Republic of Kazakhstan is the Russian Ruble.'
+			)
+		},
+		{
+			territories: ['MD'],
+			cite: book(
+				'imf-areaer-1993',
+				338,
+				'The currency of the Republic of Moldova is the Russian Ruble.'
+			)
+		},
+		{
+			territories: ['UZ'],
+			cite: book(
+				'imf-areaer-1993',
+				549,
+				'The currency of the Republic of Uzbekistan is the Russian Ruble.'
+			)
+		}
+	],
+	YUR: [
+		{
+			territories: ['YU', 'ME', 'RS'],
+			cite: wiki(
+				'Yugoslav dinar in Serbia and Montenegro',
+				'In the Federal Republic of Yugoslavia, which consisted of the former Yugoslav republics of Serbia and Montenegro, a revaluation took place on 1 July 1992, at a ratio of 10 to 1.'
+			)
+		}
+	]
+};
+
+/**
+ * Territories CLDR lists for a currency that sources don't bear out, and why.
+ * YUR in Bosnia: the Serb-held part had notes of its own, and took Yugoslavia's dinar only once they
+ * were withdrawn, after YUR's last month (September 1993).
+ */
+export const NOT_USED_IN: Record<string, { territories: string[]; cite: Citation }> = {
+	YUR: {
+		territories: ['BA'],
+		cite: wiki('Republika Srpska dinar', [
+			'The first was introduced in 1992 in conjunction with the Yugoslav dinar in Serbia and Montenegro of that year, to which it was equal. The second was introduced on 1 October 1993',
+			'Following this, the Republika Srpska used the Yugoslav dinar'
+		])
+	}
+};
+
+/** Names CLDR gives that aren't used as search aliases. Cyprus's pound was the whole republic's. */
+export const NOT_ALIASES: Record<string, string[]> = { CYP: ['Güney Kıbrıs Lirası'] };
+
 /** Monetary unions and shared currencies. */
 export const UNION_CODES = new Set(['EUR', 'XOF', 'XAF', 'XCD', 'XPF', 'XCG', 'ANG', 'XEU']);
 
@@ -75,8 +202,13 @@ export const OVERRIDES: Record<string, Override> = {
 	ZRN: { economy: 'CD' },
 	CSD: { economy: 'RS' },
 	YUM: { economy: 'RS' },
-	// CLDR lists it for Bosnia only (Republika Srpska used it); it was Serbia and Montenegro's.
-	YUR: { economy: 'YU' },
+	// CLDR lists it for Bosnia only; it was Serbia and Montenegro's (USED_IN, NOT_USED_IN).
+	YUR: {
+		economy: 'YU',
+		aliases: ['jugoslovenski reformirani dinar', 'jugoslavenski reformirani dinar']
+	},
+	// CLDR's Turkish name is “Güney Kıbrıs Lirası”, “Southern Cyprus lira” (NOT_ALIASES).
+	CYP: { aliases: ['Kıbrıs lirası'] },
 	// CLDR names the years the code was valid, not the unit (lineage.ts, VALIDITY_FIXES).
 	ZWD: { name: 'Zimbabwean Dollar (1980–2006)' },
 	ZWR: { name: 'Zimbabwean Dollar (2008–2009)' },
@@ -6058,6 +6190,15 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-163: Wikipedia's caption, “coin depicting Paul von Hindenburg”, says nothing of the back.
+	'X-DER': [
+		{
+			file: '2ReichsMark.JPG',
+			shape: 'coin',
+			round: false,
+			alt: '2 Reichsmark coin, 1938, both sides: Paul von Hindenburg; the Nazi eagle and swastika'
+		}
+	],
 	// R-086, 2026-12-24
 	'X-ARE': [
 		{
@@ -12164,6 +12305,8 @@ export const NO_FLAG: Record<string, string> = {
 	// The General Government's bank of issue under German occupation; Poland's flag was the
 	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
 	'X-PLG': 'the General Government, 1940–1945',
+	'X-PHJ': 'the Japanese army’s notes, not the Philippines’', // R-163
+	'X-TWY': 'Taiwan under Japanese rule, not the Republic of China', // R-163
 	// Its own flag is in FLAG_ERAS (R-122).
 	'X-MEP': 'the principality and kingdom, not the Montenegro of 2006',
 	// Colonies filed under the country they later joined, whose flag was never theirs.
@@ -20363,6 +20506,10 @@ export interface FlagEra {
 	from: number;
 	/** Last year in use; open while the flag is current. */
 	to?: number;
+	/** The alt text itself, where "Flag of X, 1960–1975" wouldn't say enough. */
+	alt?: string;
+	/** Still this territory's flag: one picture with its current one. */
+	current?: string;
 	cite: Citation;
 }
 const ANGOLA: FlagEra[] = [
@@ -20493,6 +20640,20 @@ const THIRTEEN_COLONIES: FlagEra[] = [
 	}
 ];
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
+	// R-163: the state's flag, older than its rule in Taiwan.
+	'X-TWL': [
+		{
+			file: 'Flag of the Republic of China.svg',
+			of: 'the Republic of China',
+			from: 1945,
+			alt: 'Flag of the Republic of China, used in Taiwan from 1945',
+			current: 'TW',
+			cite: wiki(
+				'Flag of the Republic of China',
+				'the island of Taiwan, whose administration was handed over to the ROC from Japan in 1945'
+			)
+		}
+	],
 	'X-MAC': THIRTEEN_COLONIES,
 	'X-NYC': THIRTEEN_COLONIES,
 	'X-PAC': THIRTEEN_COLONIES,

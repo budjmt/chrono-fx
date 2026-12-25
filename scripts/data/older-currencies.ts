@@ -1895,7 +1895,7 @@ export const OLDER: OlderCurrency[] = [
 		id: 'X-SUB',
 		name: 'Soviet rouble (1924–1947)',
 		aliases: ['ruble', 'chervonets', 'USSR', 'Soviet Union', 'Russia'],
-		issuers: ['SU', 'EE', 'LV', 'LT'],
+		issuers: ['SU'], // and the republics (USED_IN)
 		region: 'europe',
 		years: [1924, 1947],
 		economy: 'RU',
@@ -1928,7 +1928,7 @@ export const OLDER: OlderCurrency[] = [
 		id: 'X-SUL',
 		name: 'Soviet rouble (1947–1961)',
 		aliases: ['ruble', 'USSR', 'Soviet Union', 'Russia'],
-		issuers: ['SU', 'EE', 'LV', 'LT'],
+		issuers: ['SU'], // and the republics (USED_IN)
 		region: 'europe',
 		years: [1947, 1960],
 		economy: 'RU',
