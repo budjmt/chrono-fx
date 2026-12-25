@@ -676,7 +676,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1473–1749 (Malanima; before 1473, Papadopoli’s values of the ducat); and the florin’s price in silver in Florence, 1252–1290 and 1324–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
+			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826 (Malanima); and the florin’s price in silver in Florence, 1252–1290 and 1324–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
 	},
 	'allen-unger-wheat': {
 		group: 'prices',
@@ -2615,7 +2615,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D before 1550, when wheat partly follows Florence’s. 1430–1449 are left out: almost nothing has a price.',
 		context:
-			'Prices in Venice from 1391 to 1789, as what a household’s basket cost: bread, legumes, meat, oil, wine, cloth, candles, firewood and rent. Published in grams of silver, and put back in lire by the authors’ own figures for the lira’s silver. Used for the Venetian lira, and for the gold ducat in years when its value in lire is known. Not joined to Italy’s prices.'
+			'Prices in Venice from 1391 to 1789, as what a household’s basket cost: bread, legumes, meat, oil, wine, cloth, candles, firewood and rent. Published in grams of silver, and put back in lire by the authors’ own figures for the lira’s silver. Used for the Venetian lira, and for the gold ducat in years when its value in lire is known. Not joined to Italy’s prices. The same figures give the lira’s silver from 1473 to 1749: 6.18 g, falling to 2.42 g.'
 	},
 	'allen-valencia': {
 		group: 'prices',

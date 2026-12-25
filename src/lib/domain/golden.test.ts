@@ -5969,9 +5969,10 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 			).toMatchObject({ informational: true });
 	});
 
-	it('fills the Venetian lira 1473–1577 from Malanima, near the checked points', () => {
+	it('fills the Venetian lira 1473–1577 from Buscemi and Ridolfi’s table, near the checked points (R-153)', () => {
 		const silver = (y: number) => amount(run(1, 'X-XVL', y, 'XAG', y, 'cti')) * OZ;
-		near(silver(1480), 6.6, 0.001);
+		near(silver(1480), 6.18, 0.001);
+		near(silver(1530), 5.151, 0.001);
 		// The ducat at 6.2 lire by 1472 (Wikipedia), and still about that in 1500.
 		near(amount(run(1, 'X-XVD', 1500, 'X-XVL', 1500, 'cti')), 6.2, 0.03);
 		// 1328–1471 are Papadopoli's ducat values instead (R-077): 1370 is the rating of 1328, so
@@ -5995,12 +5996,18 @@ describe('golden: more gaps filled (M5)', () => {
 		expect(run(1, 'X-XBH', 1200, 'X-XEP', 1200, 'cti').ok).toBe(true);
 	});
 
-	it('fills the Venetian lira 1601–1749 from Malanima, and estimates 1579–1600', () => {
+	it('fills the Venetian lira 1579–1749 from Buscemi and Ridolfi’s table (R-153)', () => {
 		const silver = (y: number) => amount(run(1, 'X-XVL', y, 'XAG', y, 'cti')) * OZ;
-		near(silver(1601), 4.3, 0.001);
-		near(silver(1745), 2.38, 0.001);
-		expect(run(1, 'X-XVL', 1590, 'XAG', 1590, 'cti')).toMatchObject({ tier: 'E' });
-		near(silver(1590), 4.3, 0.01);
+		near(silver(1601), 4.292, 0.001);
+		near(silver(1665), 3.242, 0.001);
+		near(silver(1666), 3.1295, 0.001);
+		near(silver(1745), 2.416, 0.001);
+		near(silver(1590), 4.292, 0.001);
+		expect(run(1, 'X-XVL', 1590, 'XAG', 1590, 'cti')).toMatchObject({ tier: 'C' });
+		// The zecchino passed for 14 lire in 1623–24 and 17 in 1688 (Lazari); by Malanima’s silver it came to 23 in 1688.
+		const zecchino = (y: number) => amount(run(1, 'X-XVD', y, 'X-XVL', y, 'cti'));
+		near(zecchino(1624), 14, 0.1);
+		near(zecchino(1688), 17, 0.05);
 	});
 
 	it('starts the guilder at its 1434 gulden of 32.6 g of silver', () => {
@@ -8047,13 +8054,24 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		// The famine of 1590–92 and the plague years of 1629–31.
 		expect(amount(lire(1588, 1591))).toBeGreaterThan(150);
 		expect(amount(lire(1627, 1629))).toBeGreaterThan(150);
-		// Almost nothing has a price in 1430–49; and nothing carries Venice past 1789.
+		// Almost nothing has a price in 1430–49, a gap too long to compare across; and nothing carries Venice past 1789.
 		expect(lire(1440, 1600).ok).toBe(false);
+		expect(lire(1420, 1600).ok).toBe(false);
+		expect(lire(1400, 1420)).toMatchObject({ ok: true, tier: 'D' });
 		expect(lire(1700, 1795).ok).toBe(false);
-		// The gold ducat at 5.7 lire in 1450 and 22 in 1750; its value in lire isn’t known in 1600.
-		const ducats = (to: number) => run(100, 'X-XVD', 1450, 'X-XVD', to, 'itc');
-		near(amount(ducats(1750)), (amount(lire(1450, 1750)) * 5.7) / 22, 1e-3);
-		expect(ducats(1600).ok).toBe(false);
+		// The gold ducat at 5.7 lire in 1450, 6.35 in 1500 and 22 from 1716. Its value in lire isn’t known in 1600, and
+		// years so far apart aren’t compared across the gap.
+		const ducats = (from: number, to: number) => run(100, 'X-XVD', from, 'X-XVD', to, 'itc');
+		near(amount(ducats(1450, 1500)), (amount(lire(1450, 1500)) * 5.7) / 6.35, 1e-3);
+		near(amount(ducats(1720, 1780)), amount(lire(1720, 1780)), 1e-3);
+		expect(ducats(1450, 1600).ok).toBe(false);
+		expect(ducats(1450, 1750).ok).toBe(false);
+		// Lire of another time still work, through the lira’s prices.
+		near(
+			amount(run(1, 'X-XVD', 1450, 'X-XVL', 1600, 'cti')),
+			(5.7 * amount(lire(1450, 1600))) / 100,
+			1e-3
+		);
 	});
 
 	it('settles the falls in Siam, Venezuela, East Germany and Cuba (R-007)', () => {

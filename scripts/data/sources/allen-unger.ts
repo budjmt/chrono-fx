@@ -370,45 +370,6 @@ export async function florenceGoldRatios(): Promise<AncientAnchor[]> {
 	});
 }
 
-/**
- * The Venetian lira's silver where Wikipedia's figures leave gaps, 1390–1471, 1473–1577,
- * 1601–1738 and 1740–1749, from Malanima's Venice series (Allen–Unger, "Venetian Lire"). Before
- * 1390 it runs about 40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g), so it
- * isn't used there; from 1390 it agrees with the checked points (8.6 g in 1400, against 8.8 g
- * between 1350 and 1472; 4.3 g in 1601, the scudo's 4.30 g of 1578; 2.38 g in 1738, against 2.43 g
- * in 1739). Its 5.0 g of 1555–1600 is 16% above 1578's figure, so 1579–1600 is left to estimate
- * between 1578 and 1601. C.
- */
-export async function venetianLiraSilver(): Promise<AncientAnchor[]> {
-	const describe = (run: Run) =>
-		`The Venetian lira held ${run.grams.toFixed(2)} g of silver, ${span(run)}: Malanima’s Venice series (Allen–Unger, Global Commodity Prices).`;
-	const out: AncientAnchor[] = [];
-	// 1328–1471 are Papadopoli's dated values of the ducat in lire instead (R-077, the user's choice
-	// 2026-12-14): Malanima's 8.60 g and 8.30 g put the ducat 10–14% low in 1417–1446 against them and
-	// Spufford's quotations.
-	for (const [from, until] of [
-		[1473, 1577],
-		[1601, 1738],
-		[1740, 1749]
-	] as [Year, Year][]) {
-		const runs = await runsOf({
-			geography: 'Venice',
-			name: 'Venetian Lire',
-			from,
-			until,
-			tierOf: () => 'C'
-		});
-		out.push(
-			...anchorsOfRuns(runs, {
-				tierOf: () => 'C',
-				value: (run) => TROY_OUNCE / run.grams,
-				describe
-			})
-		);
-	}
-	return out;
-}
-
 /** The florin "equal to the lira" in 1252, and the Tuscan lira's silver in 1803. */
 export const FLORENTINE_LIRA_CITES = [
 	wiki(

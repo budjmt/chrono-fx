@@ -16,8 +16,7 @@ import {
 	florentineLiraSilver,
 	colonialPounds,
 	europeanUnits,
-	viennaPaperGulden,
-	venetianLiraSilver
+	viennaPaperGulden
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { worstTier } from '../../../src/lib/domain/reliability.js';
@@ -103,6 +102,7 @@ import {
 } from './phillips.js';
 import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './seine.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
+import { LIRA_GRAMS, VENICE_LIRA } from './venice-prices.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
 import {
@@ -5272,7 +5272,6 @@ const CANADIAN_FIRST_YEARS: AncientAnchor[] = [1760, 1761].map((year) => ({
 export async function ancientSeries(): Promise<AncientSeries[]> {
 	const late = await harperGoldDenarius();
 	const florence = await florenceGoldRatios();
-	const venice = await venetianLiraSilver();
 	const irish = await irishExchange();
 	const canadian = await canadianExchange();
 	const danish = await danishExchange();
@@ -5285,21 +5284,19 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				? { ...s, anchors: anchorsOf([...STANDARDS, ...late]) }
 				: s.id === 'XAU'
 					? { ...s, anchors: [...s.anchors, ...florence].sort(byYear) }
-					: s.id === 'X-XVL'
-						? { ...s, anchors: [...s.anchors, ...venice].sort(byYear) }
-						: s.id === 'X-IEO'
-							? { ...s, anchors: irish }
-							: s.id === 'X-CAP'
-								? { ...s, anchors: [...CANADIAN_FIRST_YEARS, ...canadian] }
-								: s.id === 'X-DKC'
-									? { ...s, anchors: [...danish, ...DANISH_COURANT_NOTES] }
-									: s.id === 'X-VIR'
-										? { ...s, anchors: westIndianRigsdaler(danish) }
-										: s.id === 'X-SER'
-											? { ...s, anchors: [...swedish, ...SWEDISH_RIKSGALDS] }
-											: s.id === 'X-AHG'
-												? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
-												: s
+					: s.id === 'X-IEO'
+						? { ...s, anchors: irish }
+						: s.id === 'X-CAP'
+							? { ...s, anchors: [...CANADIAN_FIRST_YEARS, ...canadian] }
+							: s.id === 'X-DKC'
+								? { ...s, anchors: [...danish, ...DANISH_COURANT_NOTES] }
+								: s.id === 'X-VIR'
+									? { ...s, anchors: westIndianRigsdaler(danish) }
+									: s.id === 'X-SER'
+										? { ...s, anchors: [...swedish, ...SWEDISH_RIKSGALDS] }
+										: s.id === 'X-AHG'
+											? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
+											: s
 		),
 		...(await florentineLiraSilver().then((s) => {
 			const anchors = [...s.anchors, ...FLORENTINE_LIRA_ZANETTI].sort(byYear);
@@ -8749,6 +8746,39 @@ const PAPADOPOLI_ANCHORS: AncientAnchor[] = PAPADOPOLI_DUCAT.map(
 		note: `The gold ducat at ${how} ${citeText(PAPADOPOLI(quote))}`
 	})
 );
+/**
+ * The lira's silver between the dated points, 1473–1577, 1579–1738 and 1740–1749 (R-153): Buscemi and Ridolfi's
+ * table, after Lane and Mueller, Mueller, and Federico, Schulze and Volckart. C.
+ *
+ * It replaces Malanima's series (Allen–Unger), which moves by decades and is too low for 1641–1699: 2.27 g in 1688 would
+ * put gold at 10.9 times silver, with the zecchino at 17 lire (Lazari). At 3.13 g it is 15.1. In 1706 the silver ducat (110 carats, 952 fine
+ * parts in 1,152) passed for 7 lire 4 soldi: 2.61 g a lira (derived), against 2.72 here and Malanima's 2.94. In
+ * 1623–24 the ducatone (134½ carats, 1,092 fine) at 7 lire 5 soldi gives 3.64 g, against 3.59 here and 3.6.
+ */
+const VENLIRA_YEARLY: AncientAnchor[] = LIRA_GRAMS.flatMap(([from, grams], i) => {
+	const next = LIRA_GRAMS[i + 1]?.[0] ?? 1750;
+	const pieces: [Year, Year][] = [];
+	// The points of 1578 and 1739 (VENLIRA_STANDARDS) answer for their own years.
+	for (const [a, b] of [
+		[1473, 1577],
+		[1579, 1738],
+		[1740, 1749]
+	] as [Year, Year][]) {
+		const [lo, hi] = [Math.max(from, a), Math.min(next - 1, b)];
+		if (lo > hi) continue;
+		// An anchor reaches as far either side, so an even number of years takes two.
+		if ((hi - lo) % 2) pieces.push([lo, lo], [lo + 1, hi]);
+		else pieces.push([lo, hi]);
+	}
+	return pieces.map(([lo, hi]) => ({
+		year: (lo + hi) / 2,
+		span: (hi - lo) / 2,
+		value: TROY_OUNCE / grams,
+		tier: 'C' as const,
+		source: 'buscemi-ridolfi-2026',
+		note: `The Venetian lira held ${grams} g of silver from ${from}: the table in Buscemi and Ridolfi’s supplement. ${citeText(VENICE_LIRA)}`
+	}));
+});
 const VENLIRA_STANDARDS: Standard[] = [
 	{
 		years: [1578, 1578],
@@ -15465,6 +15495,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 			...anchorsOf(EARLY_VENLIRA),
 			...PAPADOPOLI_ANCHORS,
 			VENLIRA_1472,
+			...VENLIRA_YEARLY,
 			...anchorsOf(VENLIRA_STANDARDS)
 		].sort((a, b) => a.year - b.year)
 	},

@@ -3121,7 +3121,7 @@ notes), which need a decision on scope (spec §2).
 - **Clio Infra has no silver-content dataset.** Its index (doi:10.34894/G7NZ87) has only the two exchange-rate files and "Gold Standard"
   under Finance. Denzel (2010) is for checking only; its copyright page was not seen.
 - **Leads, not used yet:** Hamilton's nominal Spanish prices in the Allen–Unger file (CC0; R-152), and Venice's price indices for 1390–1790
-  in Buscemi and Ridolfi 2026 (doi:10.1093/ereh/heag002, CC BY 4.0; the numbers are in a supplement that refuses scripts; R-153).
+  in Buscemi and Ridolfi 2026 (doi:10.1093/ereh/heag002, CC BY 4.0; in use since 2026-12-25, R-153).
 
 ## Istanbul's prices, 1469–1800 (2026-12-24, R-041)
 
@@ -3761,6 +3761,14 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Morocco 1918–19:** the note says how the source is read. It has the "dollar" equal to the franc, which can only be the peseta.
 - **Left as they are:** Lithuania's 1923 (10.05 litai, from two months; Norway's yearbooks would give 10.2 or 10.4), and Uruguay's change of basis in 1945, from the League's rate to the exporters' average.
 - **Not checked again:** Romania 1917–18, Luxembourg 1941 and Serbia 1920.
+
+## Venice's prices and its lira's silver (2026-12-25, R-153)
+
+- **Source:** Buscemi and Ridolfi (2026), doi:10.1093/ereh/heag002, and its supplement (`Data.xlsx`, `Online Appendix.docx`), read from a copy in the user's cache. The article is CC BY 4.0. The supplement states no terms of its own.
+- **Prices (`sources/venice-prices.ts`):** the baseline basket, in grams of silver a year, 1391–1789, divided by the authors' own silver content of the lira (derived). Economies `IT-VE`, for the lira, and `IT-VED`, for the gold ducat
+  in the years its value in lire is known. C from 1550, D before. 1430–1449 are left out: about 5% of the cost has prices of its own (figure C4).
+- **The lira's silver, 1473–1749:** the authors' table replaces Malanima's (Allen–Unger). The evidence is in [BACKLOG.md](BACKLOG.md#r-153).
+- **Lazari (1851)**, public domain, gives the zecchino in lire: 6 lire 4 soldi to 6 lire 10 soldi in 1472–1512, 14 lire in 1623–24, 17 in 1688, 20 lire 5 soldi in 1706 and 22 from 1716.
 
 ## The Estonian mark, by month, and the Baltic currencies of 1940 (2026-12-25, R-014)
 

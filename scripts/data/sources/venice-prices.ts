@@ -117,9 +117,13 @@ const SUPPLEMENT = read(
 	]
 );
 const papadopoli = (quote: string) => doc('papadopoli-1893', quote);
-const lazari = (quote: string) => doc('lazari-1851', quote);
+const lazari = (quote: string | string[]) => doc('lazari-1851', quote);
 
-/** Lire to the gold ducat (zecchino), only in the years a source gives it. */
+/**
+ * Lire to the gold ducat (zecchino), only where a source gives it for a run of years. Lazari's single years (14 lire in
+ * 1623–24, 17 in 1688, 20 lire 5 soldi in 1706) are too far apart to compare with any other, so they only check the lira's
+ * silver (VENLIRA_YEARLY, ancient.ts).
+ */
 const DUCAT: [from: Year, to: Year, lire: number, how: string, cite: Citation][] = [
 	[
 		1391,
@@ -141,9 +145,6 @@ const DUCAT: [from: Year, to: Year, lire: number, how: string, cite: Citation][]
 		'6 lire 7 soldi, the middle of 6 lire 4 soldi to 6 lire 10 soldi',
 		lazari('zecchino oscillò fra il valore di lire 6 e soldi 4 e quello di lire 6 e soldi 10')
 	],
-	[1623, 1624, 14, '14 lire', lazari('Computandosi allora lo zecchino lire 14')],
-	[1688, 1688, 17, '17 lire', lazari('allora nella capitale lo zecchino andava a lire 17')],
-	[1706, 1706, 20.25, '20 lire 5 soldi', lazari('era valutato nelle tariffe lire 20 e soldi 5')],
 	[
 		1716,
 		1789,
@@ -153,7 +154,16 @@ const DUCAT: [from: Year, to: Year, lire: number, how: string, cite: Citation][]
 	]
 ];
 
+/** Lazari's single years, and the coins he gives in lire: what checks the lira's silver. */
+const SILVER_CHECKS = lazari([
+	'Computandosi allora lo zecchino lire 14',
+	"correva a' giorni del Contarini a lire 7 e soldi 5",
+	'allora nella capitale lo zecchino andava a lire 17',
+	"era valutato nelle tariffe lire 20 e soldi 5, e il ducato d'argento del peso di k. 110 a peggio 200 valeva lire 7 e soldi 4"
+]);
+
 export const VENICE_CITES = [
+	{ label: 'The Venetian lira’s silver, 1623–1706 (check)', cite: SILVER_CHECKS },
 	{ label: 'Venice prices 1391–1789 (basket)', cite: VENICE_BASKET },
 	{ label: 'Venice prices 1391–1789 (lira’s silver)', cite: VENICE_LIRA },
 	{ label: 'Venice prices 1391–1789 (supplement)', cite: SUPPLEMENT },

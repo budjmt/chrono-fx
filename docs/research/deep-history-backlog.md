@@ -504,7 +504,7 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   where the florin is about 19% low in sterling (it was overvalued in England). The livre tournois in 1350–1374
   (R-110, 2026-12-18): no change to its values; 1361–1374 fits Spufford's quotations, and 1349–1351 are now C, as
   1352–1360 were.
-- The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
+- The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C; replaced since, by Papadopoli to 1471 and, on 2026-12-25, by Buscemi and Ridolfi's table, R-153). Not before 1390: there it runs about
   40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
 - `X-XFL`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the
   florin was "equal to the lira" (the app: 1.07); 3.80 g from 1791, against Wikipedia's 3.78 g in 1803. **1320–1336
@@ -520,7 +520,7 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   and 11.9 in 1190 (the accord of Frederick I and Isaac II), both from Morrisson, "Byzantine money" (2002), p. 965,
   D; 1148–1251 estimated (E). The hyperpyron meets silver money, and the penny gold, from 1147. 651–1146 stays empty:
   the miliaresion's tariff is no metal ratio (m5/byzantine-gold.md §D).
-- The Venetian lira, 1601–1738 and 1740–1749, from Malanima (4.3 g in 1601 matches the scudo's 4.30 g of 1578; 2.38 g
+- (Replaced 2026-12-25 for 1579–1749 by Buscemi and Ridolfi's table, R-153.) The Venetian lira, 1601–1738 and 1740–1749, from Malanima (4.3 g in 1601 matches the scudo's 4.30 g of 1578; 2.38 g
   in 1738 against 2.43 g in 1739); 1579–1600 estimated, since Malanima's 5.0 g there is 16% above 1578's figure. No
   year of the lira is empty now.
 - The guilder from 1434: Wikipedia's gulden of 32.6 g (`wiki-guilder`), within 0.6% of Allen–Unger's 32.4 g from 1450;
