@@ -180,7 +180,10 @@ export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 			['Wage Bill, Retail Trade and Prices', '108.1', '101.4']
 		)
 	},
-	{ label: 'CPI RO 1959–60', cite: book('un-wes-1960', 228, ['pensions were rai', '26 per cent in 1960']) },
+	{
+		label: 'CPI RO 1959–60',
+		cite: book('un-wes-1960', 228, ['pensions were rai', '26 per cent in 1960'])
+	},
 	{
 		label: 'CPI RO pay',
 		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '499', '802', '880'])
