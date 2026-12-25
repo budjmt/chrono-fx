@@ -5288,8 +5288,15 @@ Records, licences and rejected files are in [scripts/pictures/README.md](../../s
 - **A better picture wanted:** a free photograph to replace the Gambian pound's fair-use £5 and the gourde of 1870–72's
   book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
   (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).
-- **A century missing:** the Azorean real's 1700s (`X-PTI`), a sycee of the 1700s (`X-CNL`; the British Museum has a tax ingot of Guizhou dated
+- **A century missing:** the Azorean real's 1700s (`X-PTI`; the British Museum has coins of 1795 and 1796, 1933,0405.3 and C.162, without photographs), a sycee of the 1700s (`X-CNL`; the British Museum has a tax ingot of Guizhou dated
   1792, 1978,0636.189, without a photograph, which it takes requests for), and the Babylonian shekel (`X-XBS`) before 2300 BCE.
+
+- **Searched without result, 2026-12-25:** Iceland's Sarpur has the National Museum's excavated vaðmál (2002-71-120, from Bjarneyjar), but its
+  [terms](https://sarpur.is/is/terms) allow private and educational use only, and forbid other republication. DigitaltMuseum and Te Papa have nothing for
+  the Transvaal, Icelandic cloth or the Azores; Te Papa's one old Moroccan coin (101891) has no date. The British Museum's Moroccan coins with
+  photographs are ancient, Saadian or a copper of 1871. Finna's site has a bot check, and Openverse was over its limit.
+- **What would unblock it:** letters to the British Museum: to free its two images of the Transvaal £1, and for new photographs of the
+  Guizhou ingot of 1792 and the Azorean coins of 1795–96 ([OUTREACH](OUTREACH.md) 19).
 
 **Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and units of account that never were a coin or a note: `X-COA`,
 `X-TRR`, `X-XWA`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW`. Searched again without result for the old gaps: Commons, Europeana and
