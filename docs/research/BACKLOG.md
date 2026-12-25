@@ -4921,11 +4921,15 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     form without the written consent of the I.B.N.S." It also gives the regulations of 1916, 1919 and 1937 and the
     numbers printed, and says that a specimen set went to the review _Contrefaçons et Falsifications_ in Vienna in 1932.
     Issues 21/2 ("Banknotes of Haiti") and 37/1 (The Gambia) are leads under the same terms, not read.
-  - **Next lead:** Pick's collection became the HVB Stiftung's in Munich, which KENOM shows under CC BY-NC-ND 4.0, with
-    inventory numbers that seem to be a country code and Pick's number (MLT-21, AGO-62). Look for HTI-64 and HTI-65,
-    SLB- and GMB- numbers, and the German names (Salomonen, Haiti, Gambia) at `https://www.kenom.de/search/-/TERM/1/`.
-    KENOM did not answer that day, by script or in a browser, and the Deutsche Digitale Bibliothek gave a server error.
-    That these notes are there is a guess from the numbering.
+  - Pick's collection was the HVB Stiftung's in Munich, and since October 2021 is the Giesecke+Devrient Stiftung's. KENOM
+    did not answer that day or evening, by script or in a browser, but a selection is on bavarikon
+    (`https://www.bavarikon.de/search?terms=TERM&lang=en`, CC BY-NC-ND 4.0) and in the Deutsche Digitale Bibliothek, in a
+    browser. Its inventory numbers are a country code and Pick's number, as guessed. **Neither has the notes wanted:** its
+    23 Haitian notes are of 1827 and from 1875 on (HTI-41, then HTI-68; no HTI-64 or -65), its "Italienisch-Somaliland"
+    is the 1 rupia of 1920 already used, and nothing Gambian or from the Solomon Islands was found. Only part of the
+    collection is online, and the I.B.N.S. pictures credited to Pick suggest that it holds the Solomon Islands notes:
+    [OUTREACH](OUTREACH.md) 21. Nor has bavarikon a free note for Tonga, Mozambique, Mali, Vietnam, or Croatia and Bosnia of the
+    1990s, whose pictures are fair use.
   - For the somalo, the issuer's own book, _La Cassa per la circolazione monetaria della Somalia_ (1966;
     `cassa-somalia-1966`), has facsimile plates 8–15 (PDF pp. 87–94) of the notes of 1, 5 (two types), 10, 20 and 100
     somali and the coins of 1 somalo and 50, 10, 5 and 1 centesimi. D15 allows a picture without a free licence only
@@ -4933,7 +4937,13 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     exception; all but the 10 somali are used, as fair use.
   - Without result: the web at large, Europeana again (its Haitian note in the Nordic Museum, NM.0160652E:54, is a 1
     gourde of the law of 1827) and the Wikipedia articles on these currencies. museum-digital has nothing for "Haiti
-    Gourde" or "Salomonen Geldschein", then stopped answering. The Western Australian Museum is still under maintenance.
+    Gourde" or "Salomonen Geldschein", then stopped answering. Searched that evening: ikmk.net, the joint portal of the
+    German and Austrian coin cabinets (Gambia, Somalia, Somaliland, Salomonen, Solomon, Haiti, Gourdes; only Haitian
+    coins, those in Berlin and Vienna noted above). The Western Australian Museum's online collection, back up, opens on
+    a postal collection, and no search of its money was found. The University of Queensland's Anthropology Museum has no
+    "banknote", one "shilling" (not opened), and forbids reproducing its pictures. The Smithsonian's Gambian coins, MOTAT's and
+    Commons's 4 shillings came up again; all are ruled out in this entry. Not searched: the Austrian National Bank's Geldmuseum
+    (its site's certificate is wrong) and the Fiji Museum (no catalogue linked from its home page).
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
