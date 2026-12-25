@@ -5653,8 +5653,8 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked. A collector's
   photograph of the [£1 of 1872](http://www.tokencoins.com/zar01.htm) is shown under his terms, for "non-profit purposes", as the user decided on 2026-12-25.
 - **A better picture wanted:** a larger Solomon Islands note (`X-SBP`) and a free photograph to replace the gourde of 1870–72's
-  book scans; an original Mongolian note (`X-MNZ`); a tobacco note (`X-MDT`, `X-VAT`), which Colonial Williamsburg has but does not license freely
-  (below).
+  book scans; an original note of Mongolia's loan of 1921 (`X-MNZ`), its icon being a reprint; a real tobacco note (`X-MDT`, `X-VAT`), which Colonial
+  Williamsburg has but does not license freely (below).
 - **A century missing:** none of the listed ones since 2026-12-25 (next entry).
 
 - **Found, 2026-12-25** (files, sources and licences in [scripts/pictures/README.md](../../scripts/pictures/README.md)): the Azorean real's 1700s (ANS, 20 and 10 réis
@@ -5664,6 +5664,18 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   [tobacco note of 1,000 lb](https://emuseum.colonialwilliamsburg.org/objects/45040/tobacco-note-1000-lbs-virginia), 25 July 1780 (1994-210,926), a debt to a soldier in "nett
   inspected tobacco", and a [Maryland tobacco bond](https://emuseum.colonialwilliamsburg.org/objects/107443/1744-maryland-tobacco-bond), 19 December 1744 (2020-1). Both are photographed.
   It [licenses images for a fee](https://research.colonialwilliamsburg.org/library/visit/visual-resources/licensing/), non-profits included ([OUTREACH](OUTREACH.md) 30).
+  The user asked for alternatives on 2026-12-25; the laws' own wording is shown instead (next entry).
+- **Found in a further search, 2026-12-25** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)):
+  - **Tobacco notes:** the form of the receipt in Virginia's act of 1764, as printed in 1769, and Maryland's act of 1763 on paying dues in inspectors' notes, as printed in 1765.
+  - **Mongolian dollar:** the Bank of Mongolia's pictures of the notes printed in 1921 and never issued ("Danzan dollars"); 50 cents and 3 dollars are used.
+- **Searched in that further search, without result:**
+  - **Ruanda-Urundi franc:** the British Museum has a [1 franc of 1961](https://www.britishmuseum.org/collection/object/C_1993-1101-94) (1993,1101.94) with no photograph
+    ([OUTREACH](OUTREACH.md) 31), and no notes of the Banque d'Émission. The sites of the two banks that followed it (Rwanda's and Burundi's) show no old money. The Smithsonian's coins of Burundi
+    begin in 1965. Europeana, museum-digital, Commons and the Wereldmuseum have none; the National Bank of Belgium's museum puts only Belgian money online. The AfricaMuseum's site search is closed to visitors ("Access denied").
+  - **Tobacco notes:** the Smithsonian and the Library of Virginia's blog have none. The University of Central Florida shows a transfer note of 1777, but it is
+    Colonial Williamsburg's. Tatham's _Essay_ on tobacco (1800), pp. 78–81, describes the note without picturing it. Not finished: the Library of Congress (its site was down) and DPLA
+    (a check for robots after one search, which found none).
+  - **Mongolia's loan notes of 1921:** Commons has other scans, one from a collector's site and one, a "Danzan dollar", claimed as its uploader's own. The Russian state catalogue of museums did not load.
 - **Searched in the same pass, without result:**
   - **Ruanda-Urundi franc:** the ANS has the Banque d'Émission's notes (5 francs 1992.117.9592 to 9594; 10 francs 1992.117.9595, 9596 and 1987.88.285; 20 francs 1992.117.9597 and
     1987.88.286; 100 francs 1992.117.9598) and 1 franc coins (1961.82.1, 1961.182.4), none photographed: [OUTREACH](OUTREACH.md) 29. Bavarikon has none.
@@ -5685,7 +5697,7 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   - **By web search only:** the Giesecke+Devrient collection (bavarikon and the Deutsche Digitale Bibliothek), the Rijksmuseum, Teylers, the University of Pretoria and Museum Africa gave no such note. Every picture found is a dealer's, a collector's or an auction's.
   - **The other gaps** were searched later the same day (above).
 - **What would unblock it:** letters: to the British Museum, to free its two images of the Transvaal £1 ([OUTREACH](OUTREACH.md) 19); to the ANS, to photograph
-  its Ruanda-Urundi notes (29).
+  its Ruanda-Urundi notes (29); and to the British Museum again, to photograph its 1 franc of 1961 (31).
 
 **Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and pictures of coins or notes for the units of account that had none: `X-COA`,
 `X-TRR`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW` (`X-XWA` did have notes; see the next entry). Searched again without result for the old gaps: Commons, Europeana and

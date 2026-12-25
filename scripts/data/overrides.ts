@@ -2301,6 +2301,54 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'The New York Public Library, Lionel Pincus and Princess Firyal Map Division',
 		via: 'Wikimedia Commons'
 	},
+	// R-086, 2026-12-25: the tobacco notes by the laws that made them; no free picture of a note itself was found.
+	'The form of a tobacco receipt, Virginia act of 1764 (Acts of Assembly, 1769, p. 433)': {
+		image: 'scripts/pictures/originals/virginia-tobacco-receipt-form-act-1764-printed-1769.jpg',
+		page: 'https://archive.org/details/actsofassemblyno00virg/page/n436/mode/1up',
+		license: 'Public domain',
+		author: 'Colony of Virginia; printed by W. Rind, A. Purdie and J. Dixon, Williamsburg',
+		via: 'the University of Pittsburgh Library System and the Internet Archive'
+	},
+	'Dues payable in inspectors’ notes, Maryland act of 1763 (Bacon’s Laws, 1765)': {
+		image: 'scripts/pictures/originals/maryland-inspectors-notes-act-1763-bacon-1765.jpg',
+		page: 'https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000075/html/am75--592.html',
+		license: 'Public domain',
+		author: 'Province of Maryland; printed by Jonas Green, Annapolis',
+		via: 'the Maryland State Archives'
+	},
+	// R-086, 2026-12-25: printed for Mongolia in the USSR and never issued. Why these two of the six: scripts/pictures/README.md.
+	'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-50-cents-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 50 cents, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-50-cents-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 3 dollars, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-3-dollars-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 3 dollars, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-3-dollars-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
 	'Genbun koban, 1736–1740, front (ANS 1937.179.5417)': {
 		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.5417.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1937.179.5417',
@@ -7303,9 +7351,43 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-VAT': [
 		{
+			file: 'The form of a tobacco receipt, Virginia act of 1764 (Acts of Assembly, 1769, p. 433)',
+			shape: 'object',
+			alt: 'The wording Virginia’s law of 1764 set for tobacco receipts, “current in all Tobacco Payments”, printed at Williamsburg in 1769'
+		},
+		{
 			file: 'Map of Virginia and Maryland by Fry and Jefferson, 1775, its title scene (NYPL 434595)',
 			shape: 'object',
 			alt: 'Tobacco and its casks on a wharf, with enslaved people at work, from the title of a map of Virginia and Maryland printed in 1775'
+		}
+	],
+	'X-MDT': [
+		{
+			file: 'Dues payable in inspectors’ notes, Maryland act of 1763 (Bacon’s Laws, 1765)',
+			shape: 'object',
+			alt: 'Maryland’s law of 1763 on paying levies, church dues and fees in tobacco inspectors’ notes, printed at Annapolis in 1765'
+		}
+	],
+	'X-MNZ': [
+		{
+			file: 'Danzan dollar, 3 dollars, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '3 dollars of Mongolia, 1921, a “Danzan dollar”: printed in the USSR for the People’s Government but never issued'
+		},
+		{
+			file: 'Danzan dollar, 3 dollars, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The other side of the 3 dollars of 1921, never issued'
+		},
+		{
+			file: 'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '50 cents of Mongolia, 1921, printed in the USSR but never issued'
+		},
+		{
+			file: 'Danzan dollar, 50 cents, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The other side of the 50 cents of 1921, never issued'
 		}
 	],
 	'X-MAM': [

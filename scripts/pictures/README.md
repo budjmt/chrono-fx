@@ -659,7 +659,7 @@ nzimbu shells, the North German thaler and vaðmál. Units that were goods show 
 beaver token and skin, rice bales, and hogsheads of tobacco in two later book illustrations (one since replaced; see 2026-12-25 below).
 
 Four of these are stand-ins, and their captions say so: X-CNQ has the print of a Song note plate whose own text reads
-除四川外, "except in Sichuan"; X-ISV had Swedish vadmal and X-MDT Virginia's tobacco (both replaced on 2026-12-25, below); and X-MNZ has a scan of a reprint of the 1921 note.
+除四川外, "except in Sichuan"; X-ISV had Swedish vadmal and X-MDT Virginia's tobacco (both replaced on 2026-12-25, below); and X-MNZ has a scan of a reprint of the 1921 loan note as its icon (original notes are in its gallery since 2026-12-25, below).
 Not used: Commons's Moroccan dirhams of 1777 and 1858 (copied from Numiscorner, a dealer), its "Marocco, fels" (a Persian
 coin), the Mongolian 10 dollars of 1924 (looks like a frame of a video), the Mongolian bond of 1921 (from a collectors'
 site), a Zurich schilling of 1640 (from eBay), the Ilkhanid 6 dirhams "own work" (looks like a dealer's photograph), and
@@ -937,6 +937,17 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   study's; the icon is a detail of the weave without them. The Swedish samples stay in the gallery.
 - **Maryland tobacco (X-MDT):** the title scene of a map "containing the whole Province of Maryland", drawn in 1751 and printed in 1775, in
   place of a school book's picture of 1910. It is in Virginia's gallery too. It is cut from the whole map, at 3,840 pixels wide.
+- **Tobacco notes (X-VAT, X-MDT):** the laws behind them, as printed at the time, since no free picture of a note was found.
+  - Virginia: the act of 1764, § XXXV, in _The Acts of Assembly, Now in Force_ (Williamsburg, 1769), p. 433. It prints the receipt's wording with its
+    blanks: "River Number Warehouse, the Day of 17 Received of Pounds of Transfer Tobacco, to be delivered on Demand to him or his Order", and says
+    such receipts are "current in all Tobacco Payments".
+  - Maryland: the act of 1763, ch. 18, § XXX, in _Bacon's Laws_ (Annapolis, 1765; Archives of Maryland 75, p. 592). Levies, parish charges and
+    fees payable in tobacco are to be paid to the sheriffs "by Inspector or Inspectors Notes".
+- **Mongolian dollar (X-MNZ):** two of the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are
+  original notes, printed in the USSR in 1921, but the bank says they "weren't put into the circulation", and the captions say so. The money in use was the
+  state loan of 1921 (_baga bolzoot_), so its reprint stays as the icon. Mongolia's copyright law leaves out
+  "currency and other payment instrument" ([art. 7.1.5](https://www.wipo.int/wipolex/en/text/590421)). The 3 dollars and 50 cents were chosen because
+  the 1, 5 and 10 dollars have a Buddhist hooked cross at the centre, which readers in some countries could take for the Nazi one.
 
 ## Three captions checked on 2026-12-25
 
