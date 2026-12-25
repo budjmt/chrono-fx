@@ -569,3 +569,21 @@ Read on the page images, except where marked "text layer".
 **These agree** (text layer): Vial, _Les premières années de la Cochinchine_ (1874), about 1 franc; the _Revue maritime et coloniale_ of 1864, 1 franc; Postel, _L'Extrême Orient_ (1882), 90 centimes and 6 strings to the piastre, with no year.
 
 **Not used** (text layer): Silvestre, _L'empire d'Annam_ (1889), 78 centimes, an average he takes for 64 years.
+
+## Sixteenth pass: the quan in 1850–57, 1880 and 1882 (2026-12-25)
+
+Read on the page images.
+
+| When | Where | Figure | Source | Used |
+| --- | --- | --- | --- | --- |
+| about 1850, in a famine | Tonkin | the Sainte-Enfance's yearly income put at "30 fois dix mille ligatures", with the note "Environ 300,000 francs"; five tiền are "Environ cinquante centimes" | Mgr Retord's letter, translated in Launay, _Mgr Retord et le Tonkin catholique_ (1893), pp. 308–309 | 1 franc, D |
+| 1879–80 | Saigon | 5 strings to the piastre in the first years, 4 when rice was bought; "est aujourd'hui de 6 1/2 à 7 et parfois même 7 1/2" | Chambre de commerce de Saigon, _Compte-rendu des travaux_ (1880), p. 47 | 1880, D; it is the source of the book cited for 1879 |
+| 29 June 1882 | Quy Nhơn | "dernièrement de 8 ligatures 1/2, et, à notre passage, il était encore de 7 ligatures 1/2" | Viénot, "Voyage au Tonquin", _Bulletin de la Société normande de géographie_ (1882), p. 349 | in a note |
+| about 3 July 1882 | Haiphong | "Actuellement, il est de 5 ligatures 5 tiens. Il y a quelque temps, il était de 8 ligatures 8 tiens, et a même dépassé 9 ligatures pendant quelques jours" | the same (1883), pp. 13–14 | the middle, 7.15, D |
+
+- **1850:** the letter has no date in the book, which places it with the famine of 1849–50. The francs are the biographer's. A check on them: the charity took 250,000 francs in 1851 (Harrison, _American Historical Review_ 113, 2008, p. 73), so 300,000 strings would be 0.83 franc each. Heywood (2015) has just under a million for 1852, which doesn't fit.
+- **1851–57:** 1.10 francs, an estimate between that and the 1.20 of 1858, both for Tonkin and from the same book.
+- **The step from 1849 to 1850** is one of source and region, not a fall in one year: Gutzlaff's 2.8 strings to the dollar is about 1.90 francs. The 80 centimes in _Vie de Mgr Cuenot_ (thirteenth pass) are nearer to the lower figure, so the rates of the 1840s, which come from Tourane and from Gutzlaff, may be high for the rest of the country.
+- **Still empty:** 1881 (Saigon before, Haiphong after) and 1930–31. The _Annuaire statistique de l'Indochine_ for 1930–31 was searched (text layer) and has no rate for the string.
+- **Nothing dated found** in the _Annals of the Propagation of the Faith_, vol. 18 (1857), _Annali_, vols. 24 and 44, Veuillot (1861), _Mission de la Cochinchine et du Tonkin_ (1858), _Das Christenthum in Tonkin und Cochinchina_ (1861), Girard (1859) or Bizemont (1884), all in the text layer.
+- **Kokand before 1841:** the _Aziatskii vestnik_ (1826) and _Sibirskii vestnik_ (1820, parts 11–12) describe the town and its caravans, but give no value for its tenga.

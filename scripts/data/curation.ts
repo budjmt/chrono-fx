@@ -3664,6 +3664,32 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-FRR',
+		ratio: 1,
+		years: [1850, 1850],
+		tier: 'D',
+		note: 'Derived from about 1 franc to the string in Tonkin: a bishop there put a French charity’s income at 300,000 strings, which his biographer gives as 300,000 francs. In 1851 it was 250,000.',
+		cite: read(
+			'Launay, A. (1893). Mgr Retord et le Tonkin catholique. Lyon: Vitte, p. 309',
+			'https://archive.org/details/mgrretordetleton00laun',
+			'le total de l’argent réuni a atteint le chiffre de 30 fois dix mille ligatures'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
+		ratio: 1 / 1.1,
+		years: [1851, 1857],
+		tier: 'D',
+		note: 'Derived from 1.10 francs to the string in Tonkin, between the 1 franc or so of 1850 and the 1.20 of 1858. No rate dated in these years was found.',
+		cite: read(
+			'Launay, A. (1893). Mgr Retord et le Tonkin catholique. Lyon: Vitte, p. 425',
+			'https://archive.org/details/mgrretordetleton00laun',
+			'A cette époque, la ligature valait environ 1 fr. 20 de notre monnaie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
 		ratio: 1 / 1.2,
 		years: [1858, 1858],
 		tier: 'D',
@@ -3771,6 +3797,32 @@ export const FX_PEGS: Peg[] = [
 		cite: schroeder1905(
 			'312–313',
 			'En 1879, le change était de six et demie à sept, et parfois même sept ligatures et demie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 7,
+		years: [1880, 1880],
+		tier: 'D',
+		note: 'Derived from the middle of 6½ to 7½ strings to the Mexican dollar in Saigon, in a report on 1879 printed in 1880.',
+		cite: read(
+			'Chambre de commerce de Saigon (1880). Compte-rendu des travaux de la Chambre depuis sa création, p. 47',
+			'https://archive.org/details/sc_0000885460_00000001367235',
+			'est aujourd’hui de 6 1/2 à 7 et parfois même 7 1/2'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: (5.5 + 8.8) / 2,
+		years: [1882, 1882],
+		tier: 'D',
+		note: 'Derived from the middle of two rates at Haiphong: 5½ strings to the Mexican dollar in early July, and 8.8 some time before. At Quy Nhơn, in Annam, it was 7½ and 8½.',
+		cite: read(
+			'Viénot, H. (1883). Voyage au Tonquin. Bulletin de la Société normande de géographie 5, pp. 13–14',
+			'https://archive.org/details/voyageautonquin00vien',
+			'Actuellement, il est de 5 ligatures 5 tiens'
 		)
 	},
 	{
