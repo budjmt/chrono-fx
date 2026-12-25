@@ -230,6 +230,7 @@ import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
 import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
+import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -285,6 +286,10 @@ const SHORT: Record<string, string> = {
 	'norges-bank-fx': 'Norges Bank',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',
+	'edvinsson-2010-ch5': 'Edvinsson (Sveriges Riksbank)',
+	'lobell-2010-ch6': 'Lobell (Sveriges Riksbank)',
+	'abildgren-2017': 'Abildgren',
+	'cia-north-korea-1957': 'the CIA',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'zunino-2009': 'Zunino (2009)',
 	'dgbas-cpi': 'Taiwan’s statistics office',
@@ -498,6 +503,10 @@ const periods = new Map<string, Period[]>();
 		'X-INO',
 		'X-INB', // Kutch and Travancore, beside India's rupee (R-024)
 		'X-INL',
+		'X-INS', // Baroda and Kashmir, the same (R-024)
+		'X-INJ',
+		'X-YUL', // the zone round Trieste that Yugoslavia held
+		'X-XRP', // Ragusa, before Croatia's figures
 		'X-ITA', // Parma and Modena, before Italy
 		'X-ITC',
 		'X-ITJ', // the city of Fiume
@@ -2048,7 +2057,7 @@ async function main() {
 	for (const { year, ...r } of URUGUAY_FX)
 		addFx('X-UYN', year, { ...r, source: 'zunino-2009', priority: 0.9, area: 'UY' });
 	// Years of 1914–45 that no database covers (sources/gap-years-fx.ts).
-	for (const { id, year, ...r } of GAP_YEARS_FX)
+	for (const { id, year, ...r } of [...GAP_YEARS_FX, ...R024_FX])
 		addFx(id, year, { ...r, priority: 0.9, area: 'gap-years' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
@@ -2370,6 +2379,7 @@ async function main() {
 	for (const p of [
 		...LON_CROSS,
 		...GAP_YEARS_CROSS,
+		...R024_CROSS,
 		...SEEMHN_FX,
 		...ARGENTINA_FX,
 		...SILVER_FX,

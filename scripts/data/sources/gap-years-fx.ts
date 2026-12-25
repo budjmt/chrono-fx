@@ -6,9 +6,9 @@ import { book, citeText, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-type Range = readonly [low: number, high: number];
+export type Range = readonly [low: number, high: number];
 /** Units per dollar from each month's lowest and highest US cents a unit: the mean of the months' midpoints. */
-const fromRanges = (months: readonly Range[]) =>
+export const fromRanges = (months: readonly Range[]) =>
 	mean(months.map(([low, high]) => 100 / ((low + high) / 2)));
 
 /**
@@ -63,7 +63,7 @@ const VIENNA_1920: Range[] = [
 ];
 const MIDPOINTS =
 	'halfway between the lowest and highest New York rates for cable transfers, as no average was published.';
-const HALF_1919 = `The average of July to December, the first months New York quoted it: each month is ${MIDPOINTS}`;
+export const HALF_1919 = `The average of July to December, the first months New York quoted it: each month is ${MIDPOINTS}`;
 const ALL_1920 = `The average of the twelve months: each is ${MIDPOINTS}`;
 
 /**

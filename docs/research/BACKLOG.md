@@ -1111,7 +1111,7 @@ złoty's own rates (400 to the dollar from 1947, unverified), the exact day wind
 **Egyptian piastre added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-EGQ`, "Egyptian piastre (1834–1885)",
 1834–1884, from Wikipedia's "Egyptian pound" (the decree of 1834; the pound of 100 piastres "wasn't the principal
 unit" until it became the official one in 1885). Joined to EGP in 1885 at 100, B. Rates 1869–84 from Clio Infra's
-rates to the pound (pounds of 100 piastres, ×100), C. Open: rates for 1834–68 and 1882–83.
+rates to the pound (pounds of 100 piastres, ×100), C. (1834–68 and 1882–83 filled later, at the tariff.)
 
 **Canadian pound added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-CAP`, Halifax currency, 1760–1857, from
 Wikipedia's "Canadian pound" (from the conquest of New France "until its replacement by the Canadian dollar in
@@ -1124,8 +1124,8 @@ C (1.111 at the Halifax rating; 1.217 from the sovereign's rating of 1842). Join
 "Danish rigsdaler" (the system "until 1813", 96 skilling; the catalog starts with the first notes in rigsdaler, 1713,
 though the unit is older). Rates 1714–1807 from Clio Infra's rates to the pound, C, near the courant's silver par.
 Joined to the rigsbankdaler in 1813 at 6, B ("exchanged for 6 rigsdaler courant in banknotes"). The Swedish riksdaler
-also has Clio's 1777–88 now. Open: Denmark 1808–18 (Clio's 1814–17 are 20–31 rigsbankdaler a pound, unexplained);
-Sweden 1789–1802 (banco or riksgälds?); the old Polish złoty, whose silver Wikipedia gives (2.9232 g after Stanisław
+also has Clio's 1777–88 now. Open: Denmark 1808–18 (Clio's 1814–17 are 20–31 rigsbankdaler a pound, unexplained) and
+Sweden 1789–1802 (banco or riksgälds?), both answered on 2026-12-24 below; the old Polish złoty, whose silver Wikipedia gives (2.9232 g after Stanisław
 August's reform, 2.784 g in the Duchy of Warsaw, about 2.7 g in Congress Poland from 1815) without the reform's year.
 
 **Poland's chain filled 2026-12-11 by Claude Code** (commit `R-024: …`), at the user's request: the occupation złoty
@@ -1242,12 +1242,48 @@ Left out, with the reason:
 - **The koris of Junagadh, Navanagar and Porbandar:** three coinages apart from Kutch's, with one assay each in the Bombay Gazetteer, vol. VIII.
 - **The same money as an entry the app has:** Hamburg's mark courant (`X-DEL`), Crete's drachma, the Saar's franc, the gold pounds of the Transvaal
   and the Orange Free State, and the Fezzan's francs.
-- **Not researched:** Ragusa's ducat, Trieste's lire of 1945–49 and the rupees of other Indian states.
 
 Kutch and Travancore take India's prices, as Hyderabad does. No existing rate, price or amount changed, but the Libyan pound's line now reaches back to 1943.
 
-**Still open:** the won before 1958; the kip of 1975; Egypt 1834–68 and 1882–83; Canada 1760–61; Denmark 1808–18; Sweden 1789–1802; the kori in 1881–1901 and after
-March 1908; the Yugoslav krone in 1919; the Fiume krone in 1920–23; Katanga's market rate.
+**The rest, 2026-12-24, Claude Code** (commit `R-024: …`). Four currencies in `sources/missing-currencies.ts`, and missing years in `sources/gap-years-r024.ts`
+and `curation.ts`. † read in the text layer only.
+
+| Currency             | Code    | Years     | Value                                                            | Tier    | Source                                                           |
+| -------------------- | ------- | --------- | ---------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
+| Ragusan perpera      | `X-XRP` | 1331–1808 | 2 to the Venetian ducat in 1331, 30 in 1808 (12 dinars each)     | C       | Živković 1985, pp. 33–34; Vinaver 1959 and 1962                  |
+| Yugolira (Zone B)    | `X-YUL` | 1945–1949 | par with the Italian lira in 1945; worth two from October 1946   | C, B    | _The World Today_, October 1952, p. 432 †; Bolzon 2014, p. 119 † |
+| Baroda rupee         | `X-INS` | 1883–1901 | 1.16 to the British rupee in 1883, 1.165 to 1895, 1.3 in 1900–01 | C, D, B | Bombay Gazetteer VII, p. 135 †; Baroda Gazetteer 1923, p. 360 †  |
+| Kashmir chilki rupee | `X-INJ` | 1897–1898 | 1.69 to the British rupee (called in at 59 for 100)              | C       | Daily Excelsior, 2024 †; Imperial Gazetteer 1909, p. 75 †        |
+
+| Years filled                            | Value                                                                                                    | Tier       | Source                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------- |
+| Won 1947–49 and 1954–57                 | 82, 140 and 100 to the dollar; then 120                                                                  | D          | CIA/RR 108 (1957), pp. 32–33 †; CIA/RR 59-3 (1959) † |
+| Royal kip 1975                          | 713.4 to the dollar (600, and 750 from 31 March, by days)                                                | C          | IMF, _Annual Report_ 1975, p. 69                     |
+| Egypt 1882–83                           | 97.5 piastres to the pound, as before 1869                                                               | C          | Wikipedia; Clio's years either side are within 1%    |
+| Denmark 1808–18, 1821, 1824–35, 1837–47 | 6.6 to 37.5 courant to the pound in 1808–12; 26.6, 20.1, 24.5, 30.1, 21.7, 12.2 rigsbankdaler in 1813–18 | C (1813 D) | Abildgren 2017, series S033A                         |
+| Sweden 1789–1802, 1811, 1825            | 4.49 to 6.64 riksdaler riksgälds to the pound; 9.65; 17.54                                               | B, C       | Edvinsson 2010, pp. 287–288; Lobell 2010, p. 322     |
+| Yugoslav krone and Serbian dinar, 1919  | 59.2 krone and 14.7 dinars to the dollar, July to December                                               | D          | Federal Reserve Bulletin, 1919–20                    |
+| Fiume krone 1921 and 1922               | 8.33 and 3.85 to the lira, on one day each                                                               | D          | Klinger 2011, pp. 140 and 164 †                      |
+
+- **One existing value changed:** Sweden's 1803, from 1.877 to 1.492 riksdaler to the dollar. Clio Infra's 5.68 banco to the pound stands alone; Edvinsson has 4.27 (6.77 riksgälds), in line with the years around it.
+- **Denmark explained:** Clio's 20–31 rigsbankdaler of 1814–17 were the price of depreciated notes. Abildgren and Lobell (tables A6.2 and A6.7) agree with each other. The West Indian and Norwegian dalers, which
+  the app takes from Denmark's, gain 1821, 1824–35 and 1837–47. The West Indian one doesn't follow the falling notes of 1808–18.
+- **Sweden's unit:** the quotations of 1789–96 were most likely in banco (Edvinsson, p. 245), so they are turned into riksgälds by his two rates on Hamburg (derived, C).
+- **Yugoslavia 1920:** New York's months average about 116 krone to the dollar; the app keeps the official four to the dinar, some 135. The Bulletin's figure is a mean of highs and lows, so there is no reason to prefer it.
+- **Ragusa's ducat** was 40 dinars, a money of account: 2,000 sequins at 361½ dinars made 18,079 ducats in 1806 (Vinaver 1962, p. 485, note 76; derived). The entry is the perpera of 12 dinars, in use from the statute of 1272 to the end.
+
+**Dead ends and not worth an entry:**
+
+- **Won 1950–53:** no figure was found; the CIA's reports give none for those years.
+- **Kori 1881–1901 and after 1908:** no rate of those years. A coin catalogue of 1928 says about 2½ to the rupee, which is the silver in them (derived), not an exchange. A paper of 1887 has “about 3¾” for an older time.
+- **Fiume krone 1920 and 1923:** no dated price in Ledeen (1975), Klinger (2011) or the Gazzetta Ufficiale of 13 February 1922.
+- **Katanga's market rate:** only Wikipedia's 195 to the dollar, for January 1963, without a source.
+- **Trieste's Zone A:** its Allied military lire were Italy's lira.
+- **The yugolira's end:** exchanged for dinars in July 1949, at 30 for 100 by a search result from Slovene newspapers on dLib.si. The site didn't answer, so there is no link to the dinar. Britannica's yearbook for 1950 makes it 4½ yugolire to the dinar.
+- **Other Indian states' rupees:** Jaipur, Alwar, Bikaner and Karauli stood near par with the British rupee (Webb 1893). Mewar's five rupees “fluctuate almost daily”, without figures. Kashmir's kham rupee has one
+  price, 48 for 100. Central India's were not searched one by one.
+
+**Still open:** Canada 1760–61 (with the Americas); Transnistria's rouble (the user's decision).
 
 <a id="r-025"></a>
 

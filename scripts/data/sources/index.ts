@@ -2113,6 +2113,141 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://hnb.hr/documents/20182/121504/The-History-of-Money-in-Croatia.pdf'
 		}
 	},
+	// R-024, 2026-12-24
+	'edvinsson-2010-ch5': {
+		id: 'edvinsson-2010-ch5',
+		name: 'Edvinsson, Foreign exchange rates in Sweden 1658–1803 (Sveriges Riksbank, 2010)',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/5.pdf',
+		license: 'Facts from a published book (Sveriges Riksbank’s copy)',
+		ref: {
+			type: 'chapter',
+			author: 'Edvinsson, R.',
+			date: '2010',
+			title: 'Foreign exchange rates in Sweden 1658–1803',
+			container: 'Exchange rates, prices, and wages, 1277–2008',
+			detail: 'tables A5.23 and A5.24, pp. 287–288',
+			publisher: 'Sveriges Riksbank',
+			url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/5.pdf'
+		}
+	},
+	'lobell-2010-ch6': {
+		id: 'lobell-2010-ch6',
+		name: 'Lobell, Foreign exchange rates 1804–1914 (Sveriges Riksbank, 2010)',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/6.pdf',
+		license: 'Facts from a published book (Sveriges Riksbank’s copy)',
+		ref: {
+			type: 'chapter',
+			author: 'Lobell, H.',
+			date: '2010',
+			title: 'Foreign exchange rates 1804–1914',
+			container: 'Exchange rates, prices, and wages, 1277–2008',
+			detail: 'table A6.2, p. 322',
+			publisher: 'Sveriges Riksbank',
+			url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/6.pdf'
+		}
+	},
+	'abildgren-2017': {
+		id: 'abildgren-2017',
+		name: 'Abildgren, A Chart & Data Book on the Monetary and Financial History of Denmark (2017): kroner to the pound',
+		url: 'https://sites.google.com/view/kim-abildgren/historical-statistics',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'dataset',
+			author: 'Abildgren, K.',
+			date: '2017',
+			title: 'A Chart & Data Book on the Monetary and Financial History of Denmark',
+			detail: 'Time Series Database, series S033A',
+			url: 'https://sites.google.com/view/kim-abildgren/historical-statistics',
+			retrieved: '2026-12-24'
+		}
+	},
+	'cia-north-korea-1957': {
+		id: 'cia-north-korea-1957',
+		name: 'CIA, The Foreign Trade of North Korea 1946–56 (1957), and its estimate of the national product (1959): won to the dollar',
+		url: 'https://archive.org/details/cia-readingroom-document-cia-rdp79r01141a000900100002-8',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			author: 'Central Intelligence Agency',
+			date: '1957',
+			title: 'The Foreign Trade of North Korea 1946–56',
+			detail: 'CIA/RR 108, pp. 32–33; and CIA/RR 59-3 (1959)',
+			url: 'https://archive.org/details/cia-readingroom-document-cia-rdp79r01141a000900100002-8'
+		}
+	},
+	'ragusa-ducat-rates': {
+		id: 'ragusa-ducat-rates',
+		name: 'Živković (1985) and Vinaver (1959, 1962), the Venetian ducat’s price in Ragusan dinars',
+		url: 'https://hrcak.srce.hr/243090',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Živković, P.; Vinaver, V.',
+			date: '1985',
+			title: 'Pariteti dubrovačkog novca u srednjem vijeku; Kursevi moneta u Dubrovniku XVIII veka',
+			container: 'Anali Zavoda za povijesne znanosti u Dubrovniku',
+			detail: '22–23, pp. 33–34; 6–7, pp. 237–242; 8–9, pp. 481–485',
+			url: 'https://hrcak.srce.hr/243090'
+		}
+	},
+	'world-today-1952': {
+		id: 'world-today-1952',
+		name: 'The World Today, October 1952: the yugolira in Italian lire',
+		url: 'https://archive.org/details/sim_world-today_1952-10_8_10',
+		license:
+			'© Royal Institute of International Affairs; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			date: '1952',
+			title: 'Trieste',
+			container: 'The World Today',
+			detail: 'vol. 8, no. 10, p. 432',
+			url: 'https://archive.org/details/sim_world-today_1952-10_8_10'
+		}
+	},
+	'gazetteer-baroda-1883': {
+		id: 'gazetteer-baroda-1883',
+		name: 'Gazetteer of the Bombay Presidency, vol. VII (1883): the Baroda rupee in British rupees',
+		url: 'https://archive.org/details/bk1282',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Campbell, J. M. (ed.)',
+			date: '1883',
+			title: 'Gazetteer of the Bombay Presidency, vol. VII: Baroda',
+			detail: 'p. 135',
+			url: 'https://archive.org/details/bk1282'
+		}
+	},
+	'gazetteer-baroda-1923': {
+		id: 'gazetteer-baroda-1923',
+		name: 'Gazetteer of the Baroda State (1923): the Baroda rupee in British rupees',
+		url: 'https://archive.org/details/in.ernet.dli.2015.94277',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Desai, G. H. and Clarke, A. B.',
+			date: '1923',
+			title: 'Gazetteer of the Baroda State',
+			detail: 'vol. I, p. 360',
+			url: 'https://archive.org/details/in.ernet.dli.2015.94277'
+		}
+	},
+	'daily-excelsior-2024': {
+		id: 'daily-excelsior-2024',
+		name: 'Khajuria, Demonetisation of Jammu & Kashmir Currency: 1898 (Daily Excelsior, 2024)',
+		url: 'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
+		license: '© Daily Excelsior; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Khajuria, A.',
+			date: '2024-12-01',
+			title: 'Demonetisation of Jammu & Kashmir Currency: 1898',
+			container: 'Daily Excelsior',
+			url: 'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
+			retrieved: '2026-12-24'
+		}
+	},
 	'enwiki-fiume-krone': {
 		id: 'enwiki-fiume-krone',
 		name: 'Wikipedia, “Fiume krone”: its price in lire in November 1919',
@@ -2124,6 +2259,22 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Wikipedia',
 			url: 'https://en.wikipedia.org/wiki/Fiume_krone',
 			retrieved: '2026-12-24'
+		}
+	},
+	'klinger-2011': {
+		id: 'klinger-2011',
+		name: 'Klinger, Germania e Fiume (2011): the Fiume krone in lire, by the German consul',
+		url: 'https://archive.org/details/germania-e-fiume-la-questione-fiumana-ne',
+		license:
+			'© Deputazione di Storia Patria per la Venezia Giulia; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Klinger, W.',
+			date: '2011',
+			title: 'Germania e Fiume: La questione fiumana nella diplomazia tedesca (1921–1924)',
+			detail: 'pp. 140 and 164',
+			publisher: 'Deputazione di Storia Patria per la Venezia Giulia',
+			url: 'https://archive.org/details/germania-e-fiume-la-questione-fiumana-ne'
 		}
 	},
 	'fiume-decree-1924': {

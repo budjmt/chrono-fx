@@ -2760,6 +2760,37 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(link('ITL', 'X-LYM')).toMatchObject({ ratio: 1, informational: true });
 	});
 
+	it('values four more, and fills years of the won, the kip and Yugoslavia’s money (R-024)', () => {
+		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
+		const table: [string, number, string, number, string][] = [
+			['X-YUL', 1945, 'ITL', 1, 'C'],
+			['X-YUL', 1948, 'ITL', 0.5, 'B'],
+			['X-INS', 1883, 'INR', 1.16, 'C'], // 112 to 120 for 100 British
+			['X-INS', 1890, 'INR', 1.165, 'D'],
+			['X-INS', 1900, 'INR', 1.3, 'B'],
+			['X-INJ', 1898, 'INR', 100 / 59, 'C'],
+			['X-XRP', 1331, 'X-XVD', 2, 'C'], // 24 dinars, 12 to the perpera
+			['X-XRP', 1486, 'X-XVD', 39.6667 / 12, 'C'],
+			['X-XRP', 1750, 'X-XVD', 182 / 12, 'C'],
+			['X-KPA', 1948, 'USD', 140, 'D'],
+			['X-KPA', 1955, 'USD', 120, 'D'],
+			['X-LRK', 1975, 'USD', 713.425, 'C'],
+			['X-YUK', 1919, 'USD', 59.198, 'D'],
+			['X-RSN', 1919, 'USD', 14.708, 'D']
+		];
+		for (const [id, y, to, units, tier] of table) {
+			near(1 / amount(at(id, y, to)), units, 1e-4);
+			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ tier });
+		}
+		for (const [id, y, to] of [
+			['X-KPA', 1951, 'USD'],
+			['X-XRP', 1510, 'XAU'],
+			['X-INS', 1898, 'INR'],
+			['X-RSN', 1916, 'USD']
+		] as const)
+			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+	});
+
 	it('values seven currencies by the money each was reckoned in (R-024)', () => {
 		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
 		const table: [string, number, string, number, string][] = [
@@ -2775,6 +2806,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-YUK', 1920, 'X-YUA', 4, 'B'],
 			['X-YUK', 1922, 'X-YUA', 4, 'B'],
 			['X-ITJ', 1919, 'ITL', 1 / 0.21, 'D'], // the black market; officially 2.5
+			['X-ITJ', 1921, 'ITL', 100 / 12, 'D'], // 12 lire for 100
+			['X-ITJ', 1922, 'ITL', 100 / 26, 'D'],
 			['X-ITJ', 1924, 'ITL', 2.5, 'B']
 		];
 		for (const [id, y, to, units, tier] of table) {
@@ -2786,8 +2819,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-INB', 1890, 'INR'],
 			['X-INB', 1908, 'INR'],
 			['X-INL', 1946, 'INR'],
-			['X-YUK', 1919, 'USD'],
-			['X-ITJ', 1921, 'ITL']
+			['X-ITJ', 1920, 'ITL'],
+			['X-ITJ', 1923, 'ITL']
 		] as const)
 			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
 	});
@@ -6852,14 +6885,15 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 		near(amount(run(350, 'X-SVP', 1958, 'USD', 1958, 'cti')), 10, 1e-9);
 	});
 
-	it('gives the kip’s years of change by days, and leaves out 1975 (R-024, 2026-12-24)', () => {
+	it('gives the kip’s years of change by days (R-024, 2026-12-24)', () => {
 		const kip = (y: number) => run(1, 'USD', y, 'X-LRK', y, 'cti');
 		near(amount(kip(1958)), (282 * 35 + 83 * 80) / 365, 1e-6); // 45.23
 		near(amount(kip(1972)), (100 * 240 + 266 * 605) / 366, 1e-6); // 505.3
 		near(amount(kip(1973)), 605, 1e-6);
 		near(amount(kip(1976)), 1200, 1e-6); // the first half-year
 		expect(kip(1973)).toMatchObject({ tier: 'C' });
-		expect(kip(1975).ok).toBe(false);
+		near(amount(kip(1975)), (89 * 600 + 276 * 750) / 365, 1e-6); // 713.4
+		expect(kip(1975)).toMatchObject({ tier: 'C' });
 	});
 
 	it('values North Vietnam’s two đồng and the first won of 1958 (R-024, 2026-12-24)', () => {
@@ -7192,6 +7226,10 @@ describe('golden: the Egyptian piastre before the pound (R-024, 2026-12-11)', ()
 		expect(l).toMatchObject({ ratio: 100, date: '1885' });
 		// Before Clio's rates (1869), the tariff's 97.5 piastres to the sovereign.
 		near(amount(run(97.5, 'X-EGQ', 1860, 'GBP', 1860, 'cti')), 1, 1e-3);
+		// And in the two years Clio skips.
+		for (const y of [1882, 1883])
+			expect(run(97.5, 'X-EGQ', y, 'GBP', y, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		near(amount(run(97.5, 'X-EGQ', 1883, 'GBP', 1883, 'cti')), 1, 1e-3);
 	});
 });
 
@@ -7227,11 +7265,42 @@ describe('golden: Denmark’s rigsdaler courant and Sweden’s riksdaler before 
 		const l = history.lineage.find((x) => x.from === 'X-DKC' && x.to === 'X-DKR')!;
 		expect(l).toMatchObject({ ratio: 6, date: '1813' });
 	});
-	it('gives the Swedish riksdaler a rate in 1777–1788, but none in 1789–1802', () => {
+	it('gives the Swedish riksdaler a rate in 1777–1788, in riksgälds from 1789', () => {
 		const r = run(4.09, 'X-SER', 1780, 'GBP', 1780, 'cti');
 		near(amount(r), 1, 1e-3);
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'X-SER', 1795, 'GBP', 1795, 'cti').ok).toBe(false);
+		for (const [year, perPound, tier] of [
+			[1789, (4.6909 * 55.711) / 52.014, 'C'], // Edvinsson's banco, by his rates on Hamburg
+			[1795, (4.0263 * 53.274) / 47.746, 'C'],
+			[1797, 4.8834, 'B'],
+			[1802, 6.4131, 'B'],
+			[1803, 6.7727, 'B'], // Clio Infra's 8.52 is left out
+			[1811, 9.6458, 'C'],
+			[1825, 17.545, 'B']
+		] as const) {
+			const s = run(perPound, 'X-SER', year, 'GBP', year, 'cti');
+			near(amount(s), 1, 1e-3);
+			// 1811 and 1825 go by way of the pound's dollar rate, and take its tier if that is lower.
+			expect(s, String(year)).toMatchObject({ ok: true });
+			if (year < 1803) expect(s).toMatchObject({ tier });
+		}
+	});
+	it('gives Denmark’s notes their price in 1808–18 and in the years Clio Infra leaves out (R-024)', () => {
+		for (const [id, year, perPound] of [
+			['X-DKC', 1808, 6.592],
+			['X-DKC', 1812, 37.474],
+			['X-DKR', 1813, 26.578],
+			['X-DKR', 1816, 30.127],
+			['X-DKR', 1818, 12.216],
+			['X-DKR', 1830, 9.551],
+			['X-DKR', 1847, 8.843]
+		] as const) {
+			const r = run(perPound, id, year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ ok: true, tier: year === 1813 ? 'D' : 'C' });
+		}
+		// The West Indian rigsdaler doesn't follow the falling notes.
+		expect(run(1, 'X-VIR', 1810, 'GBP', 1810, 'cti').ok).toBe(false);
 	});
 });
 

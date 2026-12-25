@@ -946,7 +946,7 @@ const OFFICIAL = (label: string, cite: Citation, page?: number, retrieved = '202
 			? `${src.url}#page=${page + ((BOOKS[cite.book as BookId] as { offset?: number }).offset ?? 0)}`
 			: src.url;
 	// Each document is a source of its own, so that its listing links to it.
-	const id = `lineage-${cite.book ?? cite.doc ?? src.url.split('/').at(-1)}`;
+	const id = `lineage-${cite.book ?? cite.doc ?? src.url.split('/').filter(Boolean).at(-1)}`;
 	if (!LINEAGE_SOURCES.some((s) => s.id === id))
 		LINEAGE_SOURCES.push({
 			id,
@@ -6151,6 +6151,42 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Travancore rupee', '2026-12-24'),
 		informational: true,
 		note: 'The Travancore rupee stayed in use until 1949 and “was replaced by the Indian rupee” after the state joined India. The ratio is the state’s own fixed rate, last seen in its report for 1943–44; no rate for the exchange was read. Each converts by its own value, not through this link.'
+	}),
+	link('X-INS', 'INR', '1901-02-13', 1.3, 'B', {
+		...OFFICIALS(
+			'X-INS → INR',
+			read(
+				'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I. Bombay: Times Press, p. 360',
+				'https://archive.org/details/in.ernet.dli.2015.94277',
+				'at the rate of 100 British rupees for every 130 Babashahi rupees'
+			)
+		),
+		informational: true,
+		note: 'Baroda called its rupees in from 13 August 1900, at 130 for 100 British, and they stopped being legal tender on 13 February 1901. Each converts by its own value, not through this link.'
+	}),
+	link('X-INJ', 'INR', '1898-03-31', 100 / 59, 'C', {
+		...OFFICIALS(
+			'X-INJ → INR',
+			read(
+				'Khajuria, A., “Demonetisation of Jammu & Kashmir Currency: 1898”, Daily Excelsior, 1 December 2024',
+				'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
+				'100 chilkis = 59 British rupees'
+			)
+		),
+		informational: true,
+		note: 'Kashmir called its rupees in at 59 British rupees for 100, and they stopped being legal tender on 31 March 1898. Each converts by its own value, not through this link.'
+	}),
+	link('ITL', 'X-YUL', '1945-10', 1, 'C', {
+		...OFFICIALS(
+			'ITL → X-YUL',
+			read(
+				'“Trieste”, The World Today, vol. 8, no. 10 (October 1952). London: Royal Institute of International Affairs, p. 432',
+				'https://archive.org/details/sim_world-today_1952-10_8_10',
+				'originally of similar value to the Italian lira'
+			)
+		),
+		informational: true,
+		note: 'Yugoslavia’s army brought in its own lira in the zone it held, at about the value of Italy’s; a year later it was worth two. In July 1949 the dinar replaced it, at a rate not read here. Each converts by its own value, not through this link.'
 	}),
 	link('X-ITA', 'ITL', '1860', 1, 'C', {
 		...WIKI('Parman lira', '2026-12-24'),

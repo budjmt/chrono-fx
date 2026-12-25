@@ -304,7 +304,7 @@ export const CLIO_POUND: {
 	{
 		area: 'SE',
 		id: 'X-SER',
-		years: [1803, 1857],
+		years: [1804, 1857],
 		rate: (v) => v * 1.5,
 		note: 'Clio Infra gives riksdaler banco, each worth 1½ of the riksdaler prices were in: multiplied by 1.5.'
 	},
@@ -5324,6 +5324,18 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-EGQ',
+		to: 'GBP',
+		ratio: 97.5,
+		years: [1882, 1883],
+		tier: 'C',
+		note: 'Derived from a fixed rate, as Clio Infra has no figure for these two years: Egypt’s tariff rated the British sovereign at 97.5 piastres, before and after them. Clio’s 1881 and 1884 are within 1% of it.',
+		cite: wiki(
+			'Egyptian pound',
+			'In 1839, a piastre contained 1.146 grams of silver, and meanwhile the British gold sovereign was rated at 97.5 piastres.'
+		)
+	},
+	{
 		id: 'X-NIG',
 		to: 'NLG',
 		ratio: 1,
@@ -7518,10 +7530,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-LRK',
 		to: 'USD',
+		ratio: (89 * 600 + 276 * 750) / 365,
+		years: [1975, 1975],
+		tier: 'C',
+		note: 'The official rate, 600 kip to the dollar until 30 March 1975 and 750 from 31 March: 713.4, weighted by days (derived). There were two rates from then on, and the other was higher: the US Treasury reckoned 1,200 a year later.',
+		cite: book('imf-ar-1975', 69, 'kip 750.00')
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
 		ratio: 1200,
 		years: [1976, 1976],
 		tier: 'C',
-		note: 'The US Treasury’s rate, 1,200 kip to the dollar at the end of March and of June 1976. It covers only the first half of the year: the liberation kip replaced the royal one in June. 1975, when the rate changed, has no figure.',
+		note: 'The US Treasury’s rate, 1,200 kip to the dollar at the end of March and of June 1976. It covers only the first half of the year: the liberation kip replaced the royal one in June.',
 		cite: read(
 			'US Treasury, Treasury Reporting Rates of Exchange, 1976',
 			'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-309333a95082aed28833c4e3f3f8c5b3/pdf/GOVPUB-T63_100-309333a95082aed28833c4e3f3f8c5b3.pdf',

@@ -8,7 +8,8 @@
  *
  * R-155 and R-024 (2026-12-24) added eight with a rate to a currency the app has: Tripolitania's military
  * lira, the Katangese franc, the Kutch kori, the Travancore rupee, the liras of Parma and Modena, and the
- * krones of Yugoslavia and Fiume. Their evidence is in those tasks' entries in docs/research/BACKLOG.md.
+ * krones of Yugoslavia and Fiume. A second batch added the yugolira, Ragusa's perpera and the rupees of
+ * Baroda and Kashmir. Their evidence is in those tasks' entries in docs/research/BACKLOG.md.
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
@@ -347,6 +348,89 @@ export const MISSING_CURRENCIES: Currency[] = [
 		validTo: 1924,
 		kind: 'national',
 		wiki: 'Fiume krone'
+	},
+	{
+		id: 'X-YUL',
+		name: 'Yugolira',
+		aliases: [
+			'jugolira',
+			'lira B',
+			'lira triestina',
+			'Trieste',
+			'Zone B',
+			'Istria',
+			'Koper',
+			'Capodistria',
+			'Slovene Littoral',
+			'Rijeka',
+			'Yugoslavia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// October 1945 to July 1949, in the zone Yugoslavia held (R-024).
+		validFrom: 1945,
+		validTo: 1949,
+		kind: 'national'
+	},
+	{
+		id: 'X-XRP',
+		name: 'Ragusan perpera',
+		aliases: [
+			'perpera',
+			'perper',
+			'hyperpyron',
+			'dinar',
+			'grosso',
+			'grosetto',
+			'Ragusan ducat',
+			'dukat',
+			'Ragusa',
+			'Republic of Ragusa',
+			'Dubrovnik',
+			'Croatia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The first rate found; the statute of 1272 already has it (DATA_STARTS). To the republic’s end (R-024).
+		validFrom: 1331,
+		validTo: 1808,
+		kind: 'national'
+	},
+	{
+		id: 'X-INS',
+		name: 'Baroda rupee',
+		aliases: [
+			'Babashahi rupee',
+			'Babashai',
+			'Siyashahi',
+			'Gaekwad',
+			'Gaikwar',
+			'Baroda',
+			'Vadodara',
+			'Gujarat',
+			'India'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first rate found; the coins are older (DATA_STARTS). Legal tender to 13 February 1901 (R-024).
+		validFrom: 1883,
+		validTo: 1901,
+		kind: 'national'
+	},
+	{
+		id: 'X-INJ',
+		name: 'Kashmir chilki rupee',
+		aliases: ['chilki', 'chilkee', 'Jammu', 'Kashmir', 'Jammu and Kashmir', 'Srinagar', 'India'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The year it was called in; the coins are older (DATA_STARTS). To 31 March 1898 (R-024).
+		validFrom: 1897,
+		validTo: 1898,
+		kind: 'national'
 	}
 ];
 
@@ -1282,7 +1366,7 @@ const YUGOSLAV_KRONE: Point[] = [
 		value: 4,
 		tier: 'B',
 		source: 'hnb-money-croatia',
-		how: 'The official rate from 1 January 1920: four to the dinar. The new notes carried both, 100 dinars overprinted 400 krone. The rate was disputed, as many in Croatia held the krone to be worth more. For 1919 no rate was read.',
+		how: 'The official rate from 1 January 1920: four to the dinar. The new notes carried both, 100 dinars overprinted 400 krone. The rate was disputed, as many in Croatia held the krone to be worth more, and New York paid about 116 krone to the dollar in 1920, where this makes 135. The rate of 1919 is New York’s.',
 		cites: [
 			book(
 				'hnb-money-croatia',
@@ -1297,6 +1381,12 @@ const FIUME_DECREE = read(
 	'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf',
 	'sono convertite in lire in ragione di L. 0,40 per ogni corona'
 );
+const KLINGER = (date: string, page: number, quote: string) =>
+	read(
+		`German consulate in Fiume, report of ${date}, in Klinger, W. (2011). Germania e Fiume: La questione fiumana nella diplomazia tedesca (1921–1924). Trieste: Deputazione di Storia Patria per la Venezia Giulia, p. ${page}`,
+		ia('germania-e-fiume-la-questione-fiumana-ne'),
+		quote
+	);
 const FIUME: Point[] = [
 	{
 		years: [1919, 1919],
@@ -1314,12 +1404,313 @@ const FIUME: Point[] = [
 		]
 	},
 	{
+		years: [1921, 1921],
+		value: 100 / 12,
+		tier: 'D',
+		source: 'klinger-2011',
+		how: 'The market’s price on 24 November 1921, by the German consul: 12 lire for 100 krone with the city’s stamp, 8.33 to the lira (derived). The city hoped for 30 to 40 from Italy. One day stands for the year.',
+		cites: [KLINGER('24 November 1921', 140, 'attualmente si ha una quotazione di 12 Lire')]
+	},
+	{
+		years: [1922, 1922],
+		value: 100 / 26,
+		tier: 'D',
+		source: 'klinger-2011',
+		how: 'The market’s price on 11 March 1922, by the German consul: about 26 lire for 100 krone with the city’s stamp, 3.85 to the lira (derived). It had risen with the hope of being bought in, and 10 lire were already paid on account. One day stands for the year.',
+		cites: [KLINGER('11 March 1922', 164, 'ca. lit. 26 per 100 corone')]
+	},
+	{
 		years: [1924, 1924],
 		value: 2.5,
 		tier: 'B',
 		source: 'fiume-decree-1924',
 		how: 'Italy bought the krone in at 40 centesimi from 3 March 1924, after annexing the city: 2.5 to the lira (derived). The price took in 12 centesimi already paid on account.',
 		cites: [FIUME_DECREE]
+	}
+];
+
+// ── R-024, second part: the yugolira, Ragusa's perpera, and two Indian states' rupees ─
+const WORLD_TODAY = read(
+	'“Trieste”, The World Today, vol. 8, no. 10 (October 1952). London: Royal Institute of International Affairs, p. 432',
+	ia('sim_world-today_1952-10_8_10'),
+	'originally of similar value to the Italian lira but by October 1946 equal to twice its value'
+);
+const YUGOLIRA: Point[] = [
+	{
+		years: [1945, 1945],
+		value: 1,
+		tier: 'C',
+		source: 'world-today-1952',
+		how: 'Of similar value to the Italian lira when it came in, in October 1945.',
+		cites: [WORLD_TODAY]
+	},
+	{
+		years: [1947, 1949],
+		value: 0.5,
+		tier: 'B',
+		source: 'world-today-1952',
+		how: 'Worth two Italian lire, from October 1946 until it was withdrawn in July 1949: half a yugolira to the lira (derived).',
+		cites: [
+			WORLD_TODAY,
+			book('bolzon-2014', 119, 'Il cambio era fissato a 1 Lira Triestina = 2 Lire italiane.')
+		]
+	}
+];
+
+/** Fine gold in the Venetian ducat, as the app has it (DUCAT_STANDARDS). */
+const DUCAT_GOLD = 3.545 * 0.9947;
+const PERPERA = book('zivkovic-1985', 36, 'perpera — yperperus = 12 groša (denara)');
+/** Perperas to an ounce of gold, from the Ragusan dinars paid for a Venetian ducat. */
+const ragusa = (
+	from: Year,
+	to: Year,
+	dinars: number | [low: number, high: number],
+	cite: Citation,
+	extra = ''
+): Point => {
+	const [low, high] = typeof dinars === 'number' ? [dinars, dinars] : dinars;
+	const mid = (low + high) / 2;
+	const per = (n: number) => ((n / 12) * TROY_OUNCE) / DUCAT_GOLD;
+	return {
+		years: [from, to],
+		value: per(mid),
+		...(low === high ? {} : { low: per(low), high: per(high) }),
+		tier: 'C',
+		source: 'ragusa-ducat-rates',
+		how: `The Venetian gold ducat cost ${low === high ? round(low) : `${round(low)} to ${round(high)}`} Ragusan dinars, 12 to the perpera: ${round(mid / 12, 3)} perperas to 3.526 g of gold (derived).${extra}`,
+		cites: [cite, PERPERA]
+	};
+};
+const Z14 = book('zivkovic-1985', 33, 'odnosu, što pokazuje priložena tablica');
+const Z15 = book('zivkovic-1985', 33, 'kako se u to vrijeme kretao odnos dukata i denara');
+const Z16 = book('zivkovic-1985', 33, 'kad se dobivalo od 40 do 46 denara za svaki dukat');
+const V237 = book('vinaver-1959', 237, 'Vrednost cekina kretala se isprva ovako (u dinarima)');
+const V238 = book('vinaver-1959', 238, 'Naglo su skočile zlatne monete');
+const V239 = book('vinaver-1959', 239, 'u prvim godinama 18 veka. Oko 1701 bio je kurs ovaj');
+const V241 = book(
+	'vinaver-1959',
+	241,
+	'Cekin će dostići kurs od 188 (1730) a onda će se ustaliti na 182 (1740)'
+);
+const V242 = book('vinaver-1959', 242, '1738 je računat na 186, 1739 — 186, 1740 — 180—186');
+const V481 = book('vinaver-1962', 481, 'Cekin se 1787 uzimao po ceni od 210 dinara a 1788 — 214');
+const V481B = book('vinaver-1962', 481, 'cekin beležio kao da stoji 191-192 dinara');
+const V482 = book('vinaver-1962', 482, '1790 — 224-227½, 1791 — 230-231');
+const V483 = book('vinaver-1962', 483, 'Zlatni je cekin imao ovo kretanje');
+const V485 = book('vinaver-1962', 485, 'Cekin je 1805 računat po 352-353 dinara, 1806 po 362-365');
+const each = (cite: Citation, rows: [year: Year, dinars: number | [number, number]][]): Point[] =>
+	rows.map(([year, dinars]) => ragusa(year, year, dinars, cite));
+const RAGUSA: Point[] = [
+	...each(Z14, [
+		[1331, 24],
+		[1332, 24],
+		[1337, 24],
+		[1357, 25],
+		[1364, 27],
+		[1378, 30],
+		[1379, 29.5],
+		[1380, [30, 31]],
+		[1382, 32],
+		[1387, 32],
+		[1390, 30],
+		[1395, 30]
+	]),
+	...each(Z15, [
+		[1402, 33.5],
+		[1404, 30],
+		[1413, 36],
+		[1419, 30],
+		[1425, 30],
+		[1448, 35],
+		[1450, 36],
+		[1451, 36],
+		[1452, 42],
+		[1453, 36],
+		[1470, 40 + 1 / 3],
+		[1471, 39],
+		[1473, 37.5],
+		[1486, 39 + 2 / 3]
+	]),
+	...each(Z16, [
+		[1537, 41],
+		[1538, 40],
+		[1539, 41],
+		[1541, 40],
+		[1552, [45, 46]],
+		[1553, 42],
+		[1555, 44],
+		[1556, 44],
+		[1557, 43.5],
+		[1558, 44.5],
+		[1559, 43],
+		[1560, 43],
+		[1561, [43, 44.2]],
+		[1563, 44],
+		[1564, 44],
+		[1565, [43.5, 44]],
+		[1566, 43.5],
+		[1572, 42]
+	]),
+	ragusa(1670, 1671, 120, V237),
+	ragusa(1672, 1673, 125, V237),
+	ragusa(1676, 1676, 126, V237),
+	ragusa(1677, 1678, 123, V237),
+	...each(V237, [
+		[1680, 120],
+		[1681, 120],
+		[1682, [118, 120]],
+		[1683, [113, 120]],
+		[1684, 118],
+		[1685, [118, 120]],
+		[1686, 120],
+		[1687, 120],
+		[1688, 120],
+		[1689, 120]
+	]),
+	...each(V238, [
+		[1690, [120, 132]],
+		[1691, [130, 140]],
+		[1692, [120, 140]],
+		[1693, [125, 152]],
+		[1694, [125, 150]],
+		[1695, [130, 148]],
+		[1696, [125, 130]],
+		[1697, [140, 150]],
+		[1698, [130, 152]],
+		[1699, [130, 146]],
+		[1700, [140, 149]]
+	]),
+	...each(V239, [
+		[1701, 150],
+		[1702, [150, 152]],
+		[1703, [150, 158]],
+		[1704, [150, 160]],
+		[1705, [154, 156]],
+		[1706, [156, 158]],
+		[1707, 158],
+		[1708, [158, 165]],
+		[1709, [170, 174]],
+		[1710, [174, 175]],
+		[1712, 178],
+		[1713, 178],
+		[1714, 180],
+		[1715, 180]
+	]),
+	ragusa(1730, 1730, 188, V241),
+	...each(V242, [
+		[1738, 186],
+		[1739, 186],
+		[1740, [180, 186]]
+	]),
+	ragusa(
+		1741,
+		1775,
+		182,
+		V241,
+		' This was the official price; buyers paid 4 to 12 dinars more from 1766, as far as is recorded.'
+	),
+	...each(V481B, [
+		[1776, [191, 192]],
+		[1779, [191, 192]]
+	]),
+	ragusa(1783, 1783, 200, book('vinaver-1962', 481, 'Već 1783 računat je cekin po 200 dinara')),
+	ragusa(1785, 1785, [208, 209], V481B),
+	ragusa(1787, 1787, 210, V481),
+	ragusa(1788, 1788, [212, 214], V481),
+	...each(V482, [
+		[1789, [220, 222]],
+		[1790, [224, 227.5]]
+	]),
+	...each(V483, [
+		[1791, [230, 231]],
+		[1792, 232],
+		[1793, [232, 242]],
+		[1794, [248, 290]],
+		[1795, [287, 290]],
+		[1796, [280, 297]],
+		[1797, [300, 302]],
+		[1798, 300],
+		[1799, 300],
+		[1800, [304, 310]],
+		[1801, 338],
+		[1802, 340],
+		[1803, [350, 352]],
+		[1804, [342, 352]]
+	]),
+	...each(V485, [
+		[1805, [352, 353]],
+		[1806, [362, 365]],
+		[1807, [360, 363]],
+		[1808, 360]
+	])
+];
+
+const BARODA_1923 = (quote: string | string[]) =>
+	read(
+		'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I. Bombay: Times Press, p. 360',
+		ia('in.ernet.dli.2015.94277'),
+		quote
+	);
+const BARODA: Point[] = [
+	{
+		years: [1883, 1883],
+		value: 1.16,
+		low: 1.12,
+		high: 1.2,
+		tier: 'C',
+		source: 'gazetteer-baroda-1883',
+		how: '112 to 120 Baroda rupees to 100 British: 1.16 at the middle of the range (derived), which is not an average.',
+		cites: [
+			read(
+				'Gazetteer of the Bombay Presidency, vol. VII: Baroda (1883). Bombay: Government Central Press, p. 135',
+				ia('bk1282'),
+				'The exchange for 100 British rupees varies from 112 to 120'
+			)
+		]
+	},
+	{
+		years: [1884, 1895],
+		value: 1.165,
+		low: 1.13,
+		high: 1.2,
+		tier: 'D',
+		source: 'gazetteer-baroda-1923',
+		how: 'The usual range before the plague and famine at the end of the century, 113 to 120 to 100 British rupees: 1.165 at the middle (derived). The source gives no years.',
+		cites: [BARODA_1923('ordinarily ranged from 113 to 120 Babashahi coins for 100 British coins')]
+	},
+	{
+		years: [1900, 1901],
+		value: 1.3,
+		tier: 'B',
+		source: 'gazetteer-baroda-1923',
+		how: 'The fixed price at which the state’s treasuries called the coins in, from 13 August 1900 to 13 February 1901. In the famine just before, the market had gone above 140 to 100, and once to 148.',
+		cites: [BARODA_1923('at the rate of 100 British rupees for every 130 Babashahi rupees')]
+	}
+];
+const KASHMIR: Point[] = [
+	{
+		years: [1897, 1898],
+		value: 100 / 59,
+		low: 1.6,
+		high: 100 / 59,
+		tier: 'C',
+		source: 'daily-excelsior-2024',
+		how: 'Called in at 59 British rupees for 100, by an announcement of 1897: 1.69 to the British rupee (derived). The Imperial Gazetteer put the coin at 10 British annas, or 1.6. The smaller kham rupee, used in the Vale, went at 48 for 100.',
+		cites: [
+			read(
+				'Khajuria, A., “Demonetisation of Jammu & Kashmir Currency: 1898”, Daily Excelsior, 1 December 2024',
+				'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
+				'100 chilkis = 59 British rupees'
+			),
+			read(
+				'Imperial Gazetteer of India, Provincial Series: Kashmir and Jammu (1909). Calcutta: Superintendent of Government Printing, p. 75',
+				ia('dli.pahar.1837'),
+				[
+					'the chilki rupee, value 10 British annas',
+					'The British rupee is now the only rupee used in the State'
+				]
+			)
+		]
 	}
 ];
 
@@ -1344,6 +1735,11 @@ export const MISSING_SERIES: AncientSeries[] = [
 	{ id: 'X-ITA', hub: 'X-FRR', reach: 0, anchors: points('X-ITA', PARMA) },
 	{ id: 'X-ITC', hub: 'X-FRR', reach: 0, anchors: points('X-ITC', MODENA) },
 	{ id: 'X-YUK', hub: 'X-YUA', reach: 0, anchors: points('X-YUK', YUGOSLAV_KRONE) },
-	{ id: 'X-ITJ', hub: 'ITL', reach: 0, anchors: points('X-ITJ', FIUME) }
+	{ id: 'X-ITJ', hub: 'ITL', reach: 0, anchors: points('X-ITJ', FIUME) },
+	{ id: 'X-YUL', hub: 'ITL', reach: 2, anchors: points('X-YUL', YUGOLIRA) },
+	// 20 years part the rates of 1337 and 1357, and 17 those of 1453 and 1470.
+	{ id: 'X-XRP', hub: 'XAU', reach: 20, anchors: points('X-XRP', RAGUSA) },
+	{ id: 'X-INS', hub: 'INR', reach: 0, anchors: points('X-INS', BARODA) },
+	{ id: 'X-INJ', hub: 'INR', reach: 0, anchors: points('X-INJ', KASHMIR) }
 ];
 export const MISSING_CITES = CITES;

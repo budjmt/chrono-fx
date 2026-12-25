@@ -824,7 +824,7 @@ those left out. They are taken to the dollar with the pound's own rate, so a con
   the pound, at C. Joined to the rigsbankdaler of 1813 at 6, as the notes were exchanged. Nothing for 1808–12.
 - **Sweden 1777–88 (2026-12-11, R-024):** 3.7–4.5 per pound, the riksdaler specie of 1777, before the riksgälds notes of 1789. Added
   to the Swedish riksdaler (`X-SER`) as anchors before its yearly rates, at C. 1789–1802 (4.0–6.4) are left out: whether
-  they are banco or riksgälds isn't known (from 1803 Clio gives banco).
+  they are banco or riksgälds isn't known (from 1803 Clio gives banco). (Filled from Edvinsson 2010 on 2026-12-24, R-024.)
 - **Not used yet, with reasons:** Jamaica 1675–1840 (1.07–1.4, then 1.63–1.71 currency pounds a pound sterling: Wikipedia's
   "Jamaican pound" covers only the pound of 1840, equal to sterling, so the older unit has no quotable dates); Denmark 1814–18 (19.7 to 30.7 rigsbankdaler a pound, against 10.0 in 1819: the notes'
   depreciation after the bankruptcy of 1813, unchecked); Switzerland 1842–51 (10.9 a pound, a cantonal unit of about
@@ -3439,7 +3439,7 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   Banco de la República, _Borradores de Economía_ 121, confirms Colombia's falls: food down 19% in Bogotá and 26% in Medellín in 1921 (p. 60), building materials down 21.7%
   in 1930 (p. 48). Bulgaria's yearbook for 1956 (`nsi-bg-1956`, p. 77) has state retail prices for 1952, C: 1953 is 93.2 of it. The UN's series is the same index.
   The koruna's 50 to the dollar covers November and December 1945 (BIS, 16th report, p. 38).
-  No second series was found for Thailand 1931, Cuba 1932 or Venezuela 1921, nor for Romania 1948–60, North Korea's prices, its won before 1958 or the Lao kip of 1975.
+  No second series was found for Thailand 1931, Cuba 1932 or Venezuela 1921, nor for Romania 1948–60, North Korea's prices, its won before 1958 or the Lao kip of 1975. (Both were found later that day: R-024.)
 
 ## Licences of the documents cited (2026-12-24, M4)
 
@@ -3572,6 +3572,18 @@ All in `sources/missing-currencies.ts`; the table and the currencies left out ar
   August 1978. Mostly from Reinhart's _Country Histories, 1946–2001_ (MPRA paper 13191; her classification from Pick's yearbooks and the IMF, so B), with a paper in the Austrian central bank's
   _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now
   cite their central banks (A). All in copyright: facts, with short quotes.
+
+## Four more currencies, and years without a rate (2026-12-24, R-024)
+
+The tables, the dead ends and the currencies left out are in [BACKLOG.md, R-024](BACKLOG.md#r-024).
+
+- **Ragusa (`X-XRP`):** Živković and Vinaver print the Venetian gold ducat in Ragusan dinars, year by year, from the republic's archives. The app values the ducat by its 3.526 g of gold, and the perpera at 12 dinars
+  (derived). Ranges are taken at the middle. The official 182 of 1741–75 was a few dinars under the price paid. Read on the page images for 1331–1572, 1670–1715 and 1791–1804, in the text layer for the rest.
+- **Denmark:** Abildgren's database gives kroner to 100 pounds for every year. 2 kroner make a rigsbankdaler, and a third of a krone a rigsdaler courant (derived). It is his own work, not the central bank's.
+- **Sweden:** _Exchange rates, prices, and wages, 1277–2008_ (Sveriges Riksbank, 2010), chapters 5 and 6. The app uses the “spot rate” columns from 1789; Clio Infra's figures for 1777–88 are the direct ones, about 1% lower.
+- **North Korea:** the CIA worked the rates of 1946–49 out from trade recorded in two currencies. 1946 is left out, as the won began in December 1947.
+- **Terms:** Abildgren's site, Hrčak (Živković, Vinaver) and the thesis state none that were found; Klinger, _The World Today_ and the Daily Excelsior are under copyright. All are cited as facts, with short quotes. The
+  CIA's reports and the gazetteers are in the public domain.
 
 ## Extreme moves settled, Cuba's food prices and Colombia's paper (2026-12-24, R-007)
 

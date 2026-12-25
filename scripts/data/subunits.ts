@@ -484,6 +484,13 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			['16 cash = 1 chuckram', '4 chs. = 1 fanam', '7 fs. (28 chs.) = 1 Travancore Rupee']
 		)
 	},
+	'X-XRP': {
+		units: [unit(12, 'dinar', 'dinars'), unit(360, 'follaro', 'follari')],
+		cite: book('zivkovic-1985', 36, [
+			'denar — grossos = 30 folara',
+			'perpera — yperperus = 12 groša (denara)'
+		])
+	},
 	'X-ITA': {
 		units: [unit(20, 'soldo', 'soldi'), unit(100, 'centesimo', 'centesimi')],
 		cite: wiki('Parman lira', 'it was subdivided into 20 soldi or 100 centesimi')

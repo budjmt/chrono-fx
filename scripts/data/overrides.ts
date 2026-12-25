@@ -702,6 +702,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CDK': ['CD'],
 	'X-INB': ['IN'],
 	'X-INL': ['IN'],
+	'X-INS': ['IN'],
+	'X-INJ': ['IN'],
+	'X-YUL': ['YU'],
+	'X-XRP': ['HR'],
 	'X-ITA': ['IT'],
 	'X-ITC': ['IT'],
 	'X-YUK': ['YU'],
@@ -860,6 +864,10 @@ export const PLACES: Record<string, string[]> = {
 	'X-CDK': ['Katanga'], // R-024
 	'X-INB': ['Kutch', 'Cutch'],
 	'X-INL': ['Travancore'],
+	'X-INS': ['Baroda'],
+	'X-INJ': ['Kashmir', 'Jammu'],
+	'X-YUL': ['Trieste', 'Istria'],
+	'X-XRP': ['Ragusa', 'Dubrovnik'],
 	'X-ITA': ['Parma'],
 	'X-ITC': ['Modena'],
 	'X-ITJ': ['Fiume'],
@@ -4635,6 +4643,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: { x: 0.12, y: 0.16, width: 0.75, height: 0.66 },
 		alt: 'Silver 5 koris of Khengarji III, Bhuj, 1919'
+	},
+	'X-XRP': {
+		file: 'Ragusa Gros Av.JPG',
+		shape: 'coin',
+		alt: 'Silver grosso (dinar) of Ragusa, a twelfth of a perpera'
 	},
 	'X-INL': {
 		file: 'Travancore Rupee - Front.jpg',
@@ -12079,6 +12092,10 @@ export const NO_FLAG: Record<string, string> = {
 	'X-CDK': 'the State of Katanga, not the Congo', // R-024
 	'X-INB': 'Kutch State, not the Republic of India',
 	'X-INL': 'the kingdom of Travancore, not the Republic of India',
+	'X-INS': 'Baroda State, not the Republic of India',
+	'X-INJ': 'the State of Jammu and Kashmir, not the Republic of India',
+	'X-YUL': 'the Yugoslav zone of Trieste and Istria, not all of Yugoslavia',
+	'X-XRP': 'the Republic of Ragusa, not Croatia',
 	'X-ITA': 'the Duchy of Parma, not Italy',
 	'X-ITC': 'the Duchy of Modena, not Italy',
 	'X-ITJ': 'the city of Fiume, neither Croatia nor Italy',

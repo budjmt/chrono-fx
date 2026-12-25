@@ -44,6 +44,9 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// The first rates found; Kutch and Travancore struck their own silver before (R-024).
 	'X-INB', // Kutch kori
 	'X-INL', // Travancore rupee
+	'X-INS', // Baroda rupee
+	'X-INJ', // Kashmir chilki rupee
+	'X-XRP', // Ragusan perpera
 	// Toqta's reformed dangs of AH 710; the Horde struck silver from the 1260s (R-140).
 	'X-XGH', // Golden Horde dang
 	// The first year of LSE's table and of Shaw's; both marks were reckoned before (R-130).

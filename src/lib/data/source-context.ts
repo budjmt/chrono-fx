@@ -3375,11 +3375,71 @@ export const CONTEXT: Record<
 		context:
 			'The central bank’s history of money in Croatia, for the official rate of four krone to the dinar from January 1920 until the krone was withdrawn.'
 	},
+	'edvinsson-2010-ch5': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Sweden’s rates on London, 1789–1803, from quotations in Stockholm. For 1789–96 the app turns banknotes of the Bank into those of the Debt Office by his rates on Hamburg.'
+	},
+	'lobell-2010-ch6': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Monthly rates on London from Swedish price lists, for two years Clio Infra lacks. The months of 1811 look filled in.'
+	},
+	'abildgren-2017': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A yearly series by an economist at Denmark’s central bank, published as his own work. It gives kroner throughout, which the app turns back into the money of the time.'
+	},
+	'cia-north-korea-1957': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Two CIA reports of the 1950s. No official rate was announced, so they worked one out from trade recorded in two currencies, and from freight and train fares.'
+	},
+	'ragusa-ducat-rates': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What the Venetian gold ducat cost in Ragusa’s silver dinars, by year, from the republic’s account books. The app values the ducat by its gold.'
+	},
+	'world-today-1952': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A British review’s account of Trieste, for how the yugolira stood to the Italian lira in October 1945 and October 1946.'
+	},
+	'gazetteer-baroda-1883': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The range of the exchange between Baroda’s rupees and British ones, as the state’s chief minister gave it. The app takes the middle.'
+	},
+	'gazetteer-baroda-1923': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The state’s own gazetteer, for the usual range of the exchange and the fixed price of 1900, when its rupees were called in.'
+	},
+	'daily-excelsior-2024': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A newspaper article by a professor in Jammu, for the price at which Kashmir called in its rupees. It names no source, but a gazetteer of 1909 agrees to within 6%.'
+	},
 	'enwiki-fiume-krone': {
 		group: 'fx',
 		tier: 'D',
 		context:
 			'One month’s black-market price, November 1919, which the article takes from a Croatian numismatic journal of 1963. The official price was nearly twice as high.'
+	},
+	'klinger-2011': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Two days’ market prices, in November 1921 and March 1922, from the German consul’s reports to Berlin, printed in Italian translation.'
 	},
 	'fiume-decree-1924': {
 		group: 'fx',

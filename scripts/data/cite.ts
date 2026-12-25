@@ -6159,6 +6159,49 @@ export const BOOKS = {
 	},
 	// The Bundesbank's notes on each currency in its exchange-rate statistics (R-062, R-024). Revised
 	// from time to time, so pages can move: this copy is of 2025-11-05. Cited by PDF page.
+	// R-024, 2026-12-24.
+	'edvinsson-2010-ch5': {
+		citation:
+			'Edvinsson, R. (2010). “Foreign exchange rates in Sweden 1658–1803”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden, vol. 1). Stockholm: Ekerlids and Sveriges Riksbank',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/5.pdf',
+		file: '.cache/books/edvinsson-2010-ch5.pdf',
+		offset: -237
+	},
+	'lobell-2010-ch6': {
+		citation:
+			'Lobell, H. (2010). “Foreign exchange rates 1804–1914”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden, vol. 1). Stockholm: Ekerlids and Sveriges Riksbank',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/6.pdf',
+		file: '.cache/books/lobell-2010-ch6.pdf',
+		offset: -290
+	},
+	'zivkovic-1985': {
+		citation:
+			'Živković, P. (1985). “Pariteti dubrovačkog novca u srednjem vijeku”, Anali Zavoda za povijesne znanosti Hrvatske akademije znanosti i umjetnosti u Dubrovniku 22–23',
+		url: 'https://hrcak.srce.hr/243090',
+		file: '.cache/books/zivkovic-1985.pdf',
+		offset: -30
+	},
+	'vinaver-1959': {
+		citation:
+			'Vinaver, V. (1959). “Kursevi moneta u Dubrovniku XVIII veka (I dio)”, Anali Zavoda za povijesne znanosti Hrvatske akademije znanosti i umjetnosti u Dubrovniku 6–7',
+		url: 'https://hrcak.srce.hr/file/376614',
+		file: '.cache/books/vinaver-1959.pdf',
+		offset: -232
+	},
+	'vinaver-1962': {
+		citation:
+			'Vinaver, V. (1962). “Kursevi moneta u Dubrovniku XVIII veka (II dio)”, Anali Zavoda za povijesne znanosti Hrvatske akademije znanosti i umjetnosti u Dubrovniku 8–9',
+		url: 'https://hrcak.srce.hr/clanak/376950',
+		file: '.cache/books/vinaver-1962.pdf',
+		offset: -480
+	},
+	'bolzon-2014': {
+		citation:
+			'Bolzon, I. (2014). Fedeli alla linea: Il CLN dell’Istria, il governo italiano e la Zona B del TLT, 1946–1966 (doctoral thesis, Università degli Studi di Udine)',
+		url: 'https://air.uniud.it/retrieve/e27ce0c5-6c94-055e-e053-6605fe0a7873/10990_529_TESI%20DOTTORATO.pdf',
+		file: '.cache/books/bolzon-2014.pdf',
+		offset: 6
+	},
 	'hnb-money-croatia': {
 		citation:
 			'Kolar-Dimitrijević, M. (2018). The History of Money in Croatia, 1527–1941. Zagreb: Croatian National Bank',

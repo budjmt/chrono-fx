@@ -112,6 +112,7 @@ import {
 	MISSING_CURRENCIES,
 	MISSING_SERIES
 } from './missing-currencies.js';
+import { DANISH_COURANT_NOTES, SWEDISH_RIKSGALDS } from './gap-years-r024.js';
 import { TRADE_UNITS, TRADE_UNIT_CITES, TRADE_UNIT_SERIES } from './trade-units.js';
 import { cachedSheets } from './xlsx.js';
 
@@ -5210,8 +5211,8 @@ const SWEDISH_RIKSDALER = wiki(
 );
 /**
  * The Swedish riksdaler against sterling, 1777–1788: 3.7–4.5 riksdaler specie, before the Debt
- * Office's riksgälds notes of 1789 made two riksdaler; Clio Infra's yearly rates from 1803 are in
- * riksdaler banco (CLIO_POUND). 1789–1802 are left out: which of the two Clio gives isn't known.
+ * Office's riksgälds notes of 1789 made two riksdaler; Clio Infra's yearly rates from 1804 are in
+ * riksdaler banco (CLIO_POUND). 1789–1802 are in riksgälds, by Edvinsson (gap-years-r024.ts).
  */
 const swedishExchange = () =>
 	poundExchange(
@@ -5262,11 +5263,11 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 							: s.id === 'X-CAP'
 								? { ...s, anchors: canadian }
 								: s.id === 'X-DKC'
-									? { ...s, anchors: danish }
+									? { ...s, anchors: [...danish, ...DANISH_COURANT_NOTES] }
 									: s.id === 'X-VIR'
 										? { ...s, anchors: westIndianRigsdaler(danish) }
 										: s.id === 'X-SER'
-											? { ...s, anchors: swedish }
+											? { ...s, anchors: [...swedish, ...SWEDISH_RIKSGALDS] }
 											: s.id === 'X-AHG'
 												? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
 												: s

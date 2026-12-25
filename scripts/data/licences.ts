@@ -649,6 +649,17 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		read: 'Crown copyright in a published work lasts 50 years from publication (Copyright, Designs and Patents Act 1988, s. 163)',
 		ids: ['lineage-brit-mil-admin-africa']
 	},
+	old(1923, 'lineage-in.ernet.dli.2015.94277'),
+	{
+		licence: '© Royal Institute of International Affairs; facts cited, with short quotes',
+		read: 'The issue of October 1952, a periodical in copyright',
+		ids: ['lineage-sim_world-today_1952-10_8_10']
+	},
+	{
+		licence: '© Daily Excelsior; facts cited, with short quotes',
+		read: 'A newspaper article of 1 December 2024, in copyright',
+		ids: ['lineage-demonetisation-of-jammu-kashmir-currency-1898']
+	},
 	{
 		licence: 'No terms found; facts cited, with short quotes (Croatian National Bank)',
 		read: 'The book, which states none in the pages read',
@@ -705,7 +716,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	unread('ieom.fr and iedom.fr', 'lineage-fr-ieom-cfp-2014', 'lineage-iedom-reunion-70'),
 	unread('erudit.org', 'lineage-buffon-2002'),
 	unread('revistas.pucp.edu.pe', 'lineage-9090'),
-	unread('suameca.banrep.gov.co', 'lineage-'),
+	unread('suameca.banrep.gov.co', 'lineage-descarga-multiple-de-datos'),
 	unread('cato.org', 'hanke-kwok-2009'),
 	{
 		licence: 'Each document’s own; facts cited, with short quotes',
