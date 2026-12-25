@@ -3505,3 +3505,7 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
 - **More days for currency events (2026-12-24, R-100):** South Africa 1925 and 1974, Australia 1925, Norway and Sweden 1931, Botswana 2004 and 2005, and Turkey's
   devaluation in practice of August 1958. From the South African Reserve Bank, Norges Bank, the Swedish Riksdag's papers, Hansard, Krueger (1971, METU) and
   two newspapers' pages, quoted briefly.
+- **Eight more events and four links (2026-12-24, R-100, R-113):** days for Austria 1976, Zambia 1971, Iran 1975, Ghana 1978 and 1990, Chile 1979 and Saudi Arabia 1986, and Ghana's devaluation of
+  August 1978. Mostly from Reinhart's _Country Histories, 1946–2001_ (MPRA paper 13191; her classification from Pick's yearbooks and the IMF, so B), with a paper in the Austrian central bank's
+  _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now
+  cite their central banks (A). All in copyright: facts, with short quotes.

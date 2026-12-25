@@ -2144,9 +2144,18 @@ sterling's, the franc's and the Deutsche Mark's.
   Sweden the same day (the Riksdag's banking committee; Danmarks Nationalbank's paper has the 28th for Sweden, and the League had the 29th for both); South Africa back on
   gold on 1 July 1925 (Reserve Bank) and Australia on 28 April (Churchill's speech, B); the pula on 5 February 2004 and 29 May 2005 (days from a newspaper, so B). The
   Libyan dinar's peg of February 1973 now cites its central bank. Added: Turkey's 9 lira of August 1958, by year (Krueger has the 1st, a chronicle the 4th).
-- **Days still open:** `ZMK` 1971, `LYD` and `BSD` 1973, `FJD` and `IRR` 1975, `ATS` 1976, `GHC` 1978 and 1990, `CLP` 1979, `BHD` 1980, `SAR` 1986, `CNY` and `LBP` 1997.
-  Searched again on 2026-12-24: nothing read gives them. Leads (unverified): the cedi on 25 or 26 August 1978 (search results only). South Africa may have paid in gold
-  from 18 May 1925 (a newspaper on Papers Past, which refuses scripts).
+- **Third search (Claude Code, 2026-12-24):** seven more events have their day and Ghana's of 1978 is now two. The schilling on 13 July 1976 (Austria's central bank, A); at B, the
+  Saudi riyal on 1 June 1986 (a devaluation from 3.65 to 3.75, _Middle East Economic Survey_), and from Reinhart's _Country Histories, 1946–2001_ (MPRA 13191, the unread lead
+  above) the kwacha on 6 December 1971, the rial on 12 February 1975, the Chilean peso on 30 June 1979, the cedi's float on 19 June 1978 and its unified market on
+  27 April 1990. The cedi's devaluation to 2.75 on 25 August 1978 is new (a field report of that year; the rate from a Bank of Ghana paper). The rial's event falls from A to B: the
+  Fund gives only the quarter.
+  - **Sources that disagree:** the Bank of Ghana paper has the wholesale auction working from 23 March 1990, and the markets unified in April. Reinhart puts Libya's peg to the
+    dollar at 15 December 1971; its central bank says February 1973, and is kept. A sketch on liganda.ch has Fiji leaving the US dollar in February 1974, not April 1975.
+- **Days still open, six:** `LYD` and `BSD` in February 1973, `FJD` in April 1975, `BHD` in December 1980 and `LBP` in December 1997, each known to the month; and `CNY` 1997.
+  Three searches found no day online. What could give the first three is the IMF's _Annual Report on Exchange Restrictions_ for 1974 and 1976, which only the user can get: imf.org and its
+  eLibrary refuse scripts. The volumes for 1981 and 1998, already here, give no day for the last three. The Lebanese and Chinese rates settled in the market, so there may be none (inferred).
+  Chile's day could be checked in the central bank's institutional history (repositoriodigital.bcentral.cl, 20.500.12580/4084), behind a bot check. South Africa may have paid in gold from 18 May 1925
+  (unverified: a newspaper on Papers Past, which refuses scripts).
 
 ## Deep history (M5)
 
@@ -5599,6 +5608,21 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   (`RUR→LTT`: 1 October 1992, 1:1), the Reserve Bank of Vanuatu's history (`X-NHF→VUV`: 1 January 1981), the Bank of Aruba's (`ANG→AWG`), the Bank of Uganda's archive
   (`UGS→UGX`) and Tajikistan's (`RUR→TJR`: a resolution of 6 May 1995). Saved by hand, the first two may be enough for A. Not found online: Greece's Law 2824/1954,
   Nicaragua's exchange of 1991, the Kyrgyz resolution of 3 May 1993, Qatar's Decree 24 and the UAE's Law 2 of 1973, and the Soviet decrees of 1921 and 1922.
+- **Third search (Claude Code, 2026-12-24):** three rise to A: `RUR→LTT` and `X-LTA→X-LTS` (the Bank of Lithuania's Money Museum, read in a browser) and `X-NHF→VUV`, now 1 January 1981
+  (the Reserve Bank of Vanuatu's history, in the Internet Archive's copy; a change of name, so one for one). `RUR→KGS` stays at B, better cited: an article on the National Bank's site,
+  with no author named, gives the day and the rate.
+- **For the user to decide:** `UGS→UGX`. The IMF's 1988 exchange-arrangements report (p. 493), already cited, gives the day and 100 to 1, which the rule of 2026-12-17 counts as A. The user set
+  it at B that same day (R-006, decision 2), so it is left at B.
+- **What only a document can settle** (none was found online in a form a script or browser could read):
+  - `X-GRC→GRD`: Greece's Law 2824/1954, FEK A 79/1954 (National Printing House).
+  - `X-VNL→VNN`: Viet Nam's Decision 87-CP of 25 April 1978 (vbpl.vn, item 30828; the page doesn't load) and Resolution 230 of 2 May 1978 for the day.
+  - `X-EAS→KES` and `X-EAS→UGS`: Kenya's Legal Notice 253 of 1966 (kenyalaw.org, a scan with no text) and Uganda's notice of the same year.
+  - `X-EAS→YDD`: Kratz, “The East African Currency Board”, _IMF Staff Papers_ 1966 (Springer refuses scripts), for the 20 shillings.
+  - `SDG→SSP`: the IMF's country notes to its exchange-rate data, whose file has gone from data.imf.org.
+  - `RUR→TJR`: Tajikistan's resolution of 6 May 1995. `X-QDR→QAR`: Qatar's Decree 24 of 1973. The dirham's links: the UAE's Law 2 of 1973 (the central bank's page refuses scripts).
+  - `X-GBP-NZ→X-NZP`: the proclamation of 30 November 1933. The Coinage Act 1933 (No 12) leaves the day to it; newspapers say 1 December (search results only).
+- **Dead ends:** the central banks of Aruba (no par), Korea (nothing before 1950), Kenya's currency history (neither day nor rate), Uganda's archive, Bosnia (the day, no rate), Nicaragua and Cayman; Sierra Leone's
+  anniversary speech (gone). No official text turned up for Moldova, Belarus, Mauritania, Kuwait, Bhutan, Burma, Cambodia, Lebanon, Tonga, Rwanda, Malawi, Zambia or Rhodesia.
 
 ### R-114 · Retail prices in Portugal's African colonies, 1939–53
 
