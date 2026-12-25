@@ -7084,7 +7084,8 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 
 - **Decided 2026-12-25:** the user accepted the ten proposals on wording and pictures, and “Place today” for Biafra.
 - **Decided 2026-12-25, the other eight:** Taiwan, Western Sahara, Tibet, the Confederate dollar and Fiume stay as they are; Kosovo too, with a line on names in the Methodology; Somaliland’s shilling is to be researched ([R-165](#r-165)); camp and ghetto money stays out.
-- **Remains:** the laws of Ukraine, Latvia and Lithuania on Soviet emblems are unread. No source was found or sought for the regions of a few rows, listed at the end of the register.
+- **Second review, 2026-12-25:** Biafra, the Far Eastern roubles, the Baltic currencies of 1940–41 and Transnistria, and the laws on Soviet emblems. Two plain errors are corrected: the date the Baltic currencies were abolished, and “Issuer: Russia” for the Far Eastern roubles.
+- **Remains:** the user’s decision on the five rows marked `needs a decision`. No source was found or sought for the regions of a few rows, listed at the end of the register.
 - **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
 
 <a id="r-164"></a>

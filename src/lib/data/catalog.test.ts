@@ -920,7 +920,18 @@ describe('who issued a currency (R-163)', () => {
 	const by = (id: string) => catalog.currencies.find((c) => c.id === id)!;
 
 	it('calls the country a place, not the issuer, where another state issued it', () => {
-		for (const id of ['X-PLD', 'X-CDK', 'X-NGB', 'X-INJ', 'RHD', 'X-CNM', 'X-TWY', 'X-FJP'])
+		for (const id of [
+			'X-PLD',
+			'X-CDK',
+			'X-NGB',
+			'X-RUC',
+			'X-RUF',
+			'X-INJ',
+			'RHD',
+			'X-CNM',
+			'X-TWY',
+			'X-FJP'
+		])
 			expect(by(id).placeToday, id).toBe(true);
 		for (const id of ['X-DER', 'X-FRA', 'X-USC', 'IEP', 'X-YUA', 'X-SUA', 'X-XTB', 'TRY'])
 			expect(by(id).placeToday, id).toBeUndefined();

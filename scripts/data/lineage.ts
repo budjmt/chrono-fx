@@ -4950,10 +4950,14 @@ export const LINEAGE: LineageLink[] = [
 			'X-LVT → X-SUB',
 			book('bis-ar-1941', 36, BALTIC_ROUBLE),
 			book('lon-yearbook-1942-44', 201, '= Rouble 1 (0.98)'),
-			wiki('Latvian lats', 'the real monetary value of the ruble was about a third of the lats')
+			wiki('Latvian lats', 'the real monetary value of the ruble was about a third of the lats'),
+			wiki(
+				'Latvian lats',
+				'it was taken out of circulation without prior warning at 13:05 on 25 March 1941'
+			)
 		),
 		informational: true,
-		note: 'One lats was set at one rouble, though the rouble was worth about a third of it (Wikipedia). The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
+		note: 'One lats was set at one rouble, though the rouble was worth about a third of it (Wikipedia). The Soviet rouble circulated beside it from that day. The lats was taken out of circulation on 25 March 1941 (Wikipedia).'
 	}),
 	link('X-LTS', 'X-SUB', '1940-11-25', 1 / 0.9, 'B', {
 		...OFFICIALS(
@@ -4963,7 +4967,7 @@ export const LINEAGE: LineageLink[] = [
 			wiki('Lithuanian litas', 'the actual value of the litas was about 3 to 5 rubles')
 		),
 		informational: true,
-		note: 'One litas was set at 0.90 rouble, though it was worth about 3 to 5 (Wikipedia). The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
+		note: 'One litas was set at 0.90 rouble, though it was worth about 3 to 5 (Wikipedia). The Soviet rouble circulated beside it from that day, and its abolition was announced at the beginning of April 1941.'
 	}),
 	link('X-EER', 'X-SUB', '1940-11-25', 0.8, 'B', {
 		...OFFICIALS(
@@ -4972,7 +4976,7 @@ export const LINEAGE: LineageLink[] = [
 			book('lon-yearbook-1942-44', 201, 'Rouble 1.25')
 		),
 		informational: true,
-		note: 'One rouble was set at 0.80 kroon. The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
+		note: 'One rouble was set at 0.80 kroon. The Soviet rouble circulated beside it from that day, and its abolition was announced at the beginning of April 1941.'
 	}),
 	// New national currencies introduced at par with the one they replaced, which stayed in use
 	// elsewhere (Wikipedia: Eritrean nakfa, South Sudanese pound, Bangladeshi taka, Namibian

@@ -12823,6 +12823,8 @@ const EARLIER_STATES = [
 	'X-ITF',
 	'X-ITQ',
 	'X-ITU',
+	'X-RUC',
+	'X-RUF',
 	'X-RUN',
 	'X-RUP',
 	'X-RUS'
