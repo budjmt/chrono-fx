@@ -197,10 +197,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | done       | Claude Code |                                              |
 | [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | done       | Claude Code | R-152                                        |
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
-| [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | open       |             |                                              |
+| [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | done       |             |                                              |
 | [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | open       |             |                                              |
+| [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | open       |             |                                              |
 
-Next free ID: **R-161**.
+Next free ID: **R-162**.
 
 ---
 
@@ -6713,6 +6714,13 @@ Clio’s 17.0% for 1661 and the BIS’s 3.7% for 1662, so the rise of 1661 may b
 - **Question:** which year does each source’s price belong to, and what should the join at 1660–61 be?
 - **Acceptance:** S1–S5, with the sources’ own words on how they date a year.
 
+**Answered 2026-12-24 by Claude Code; not on main, waits on the user.** The change is commit `a1079d40` (kept at `refs/keep/r158-england`), with its evidence.
+
+- **Finding:** Clio Infra's rates to 1660 name a harvest year by the year it starts in (Clark 2003, p. 4, note 1, on Rogers), and the BIS index from 1661 by the year it ends in (Schumpeter 1938, p. 33). So the dear harvest of 1661 is counted twice, as 17.0% in 1661 and
+  3.7% in 1662.
+- **Proposed:** move Clio Infra's 1500–1660 a year later. £1 of 1600 would be £1.88 of 1900, not £2.16; £1 of 1400, £6.53, not £7.61.
+- **Why it waits:** it changes nearly every pound before 1661, and £1 of 1600 in 2016 would go from 3% to 15% below the Bank of England's index, past the 15% the reference conversions allow for 1400 (19%). About 8 points of that are the ONS's revision of 1950–87.
+
 <a id="r-159"></a>
 
 ### R-159 · Australia’s prices, 1850–1900
@@ -6747,3 +6755,14 @@ Santamaría García (2000), appendix 2, has a price index for 1872–97 in gold 
 
 - **Question:** can the index be turned into notes by a yearly gold premium, and is that premium printed anywhere?
 - **Acceptance:** S1–S5; the premium cited for each year used; the result marked derived; years without a premium left out.
+
+<a id="r-161"></a>
+
+### R-161 · Australia’s prices, 1818–50
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-159](#r-159) (2026-12-24)
+
+Clio Infra's rates for 1851–61 turned out to be the change in the plain sum of six foods' prices. Those for 1818–50 come from the same file of New South Wales food prices.
+
+- **Question:** are they an unweighted sum too, and is there a better index for these years?
+- **Acceptance:** S1–S5; the sum tested against the file; a replacement only from a citable index or stated weights.
