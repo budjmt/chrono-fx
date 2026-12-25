@@ -6,7 +6,7 @@ Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec
 
 Done 2026-12-24 (docs/spec.md, M4). Left over:
 
-- [ ] A licence for each source that has none recorded: `/about/sources` says "not recorded" for them
+- [x] A licence for each source that had none recorded: done 2026-12-24 (`scripts/data/licences.ts`); a test keeps it so
 
 ## M5: Deep history
 

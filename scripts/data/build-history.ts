@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import { writeDataFile } from './write.js';
 import { CURRENCY_EVENTS, EVENT_SOURCES } from './currency-events.js';
+import { LICENCES } from './licences.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 
 import { worstTier } from '../../src/lib/domain/reliability.js';
@@ -1190,7 +1191,8 @@ const sourceOf = (id: string): Source => {
 		LINEAGE_SOURCES.find((x) => x.id === id) ??
 		EVENT_SOURCES.find((x) => x.id === id);
 	if (!s) throw new Error(`Unknown source ${id}`);
-	return s;
+	const license = s.license ?? LICENCES.get(id);
+	return license ? { ...s, license } : s;
 };
 const { list: usedSources, at: srcIdx } = indexed(sourceOf);
 const { list: notes, at: noteIdx } = indexed((n) => n);

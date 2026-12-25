@@ -232,6 +232,9 @@ Pick the tier from spec §6.3, then:
 - **Licences of data:** record each dataset's terms in `SOURCES.license` (CC BY 4.0, "public domain,
   citation requested", "published by the authors for research use, with citation"). The app is
   non-commercial, which some terms require.
+  A law or other document cited for a currency change or event has its licence in
+  [scripts/data/licences.ts](../../scripts/data/licences.ts), with where it was read. Every source needs one:
+  a test fails without it. Never guess an open licence; say "no terms found" where none is stated.
 
 ## Recording the work
 

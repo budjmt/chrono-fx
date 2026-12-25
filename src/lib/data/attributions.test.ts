@@ -26,6 +26,11 @@ describe('attributions', () => {
 		expect(items.reduce((n, i) => n + i.links.length, 0)).toBe(history.lineage.length);
 	});
 
+	it('has a licence or terms for every source', () => {
+		// Give a new source its `license`, or an entry in scripts/data/licences.ts.
+		expect(items.filter((i) => !i.source.license?.trim()).map((i) => i.source.id)).toEqual([]);
+	});
+
 	it('gives each source and picture its licence as recorded', () => {
 		for (const { source } of items)
 			for (const d of [catalog, rates, history, monthly]) {

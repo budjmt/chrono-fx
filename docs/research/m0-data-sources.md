@@ -3406,6 +3406,19 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
 
+## Licences of the documents cited (2026-12-24, M4)
+
+263 sources had no licence recorded, mostly the laws and central banks' pages behind currency changes and events. Each now has one in
+`scripts/data/licences.ts`, with where it was read. No value changed.
+
+- **Rule:** an open licence only where the publisher states it. A law is in the public domain only where its country's copyright law
+  leaves it out, by the law itself or by Wikimedia Commons's page on that country. Otherwise the entry says "no terms found", or that the site refused.
+- **Terms that restrict copying:** SIX (ISO 4217), the Bank of Israel, the South African Reserve Bank, Eesti Pank's book of 2014, the
+  BCEAO's history (2000), Schuler (2005), the National Bank of Serbia and _El Sitio_ 54. The app takes single facts and short quotes from them. Whether that
+  stays is for the user; their words are in the file.
+- **Not read:** the terms of the National Bank of North Macedonia, IEOM and IEDOM, Érudit, PUCP, the Banco de la República and Cato, whose sites refused automated
+  reading. The IMF's page refused too; its terms are given as read earlier.
+
 ## Household purchasing power (2026-12-24, R-063)
 
 World Bank, _World Development Indicators_, `PA.NUS.PRVT.PP`: local currency per international dollar of spending by households
