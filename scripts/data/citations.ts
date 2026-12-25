@@ -39,6 +39,7 @@ import { EVENT_CITES } from './currency-events.js';
 import { BULLION_CITES, MINT_SILVER_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
+import { LONDON_BREAD_CITES } from './sources/london-bread.js';
 import { UN_FILLS } from './sources/un-ama.js';
 import { REINHART_FX_CITES } from './sources/reinhart-fx.js';
 import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
@@ -192,6 +193,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		})),
 		{ label: 'ALLEN-UNGER florin gold (Florence ratio)', cite: FLORIN_GOLD_CITE },
 		...DINAR_DIRHAM_CITES.map((cite, i) => ({ label: `MMIE dinar and dirham ${i}`, cite })),
+		...LONDON_BREAD_CITES.map((cite, i) => ({ label: `London bread ${i}`, cite })),
 		...REINHART_FX_CITES(),
 		...SPAIN_WEIGHTED_CITES,
 		...ISRAEL_FORMAL_CITES,

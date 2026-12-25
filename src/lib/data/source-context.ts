@@ -447,6 +447,13 @@ export const CONTEXT: Record<
 		context:
 			'What a pound of white bread, a pound of long-grain white rice and a kilowatt-hour cost in the United States: city averages, the mean of a year’s twelve months, in years that have them all (bread and rice from 1980, electricity from 1979). Used only by “In bread”, “In rice” and “In electricity”, for dollars against dollars.'
 	},
+	'gpih-allen-london': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D before 1700.',
+		context:
+			'What a four-pound loaf cost in London, year by year, 1545–1914, from Robert Allen’s compilation. The kind of bread isn’t named. Used only by “In bread”, for pounds against pounds.'
+	},
 	'gregory-1982': {
 		group: 'prices',
 		tier: 'B',

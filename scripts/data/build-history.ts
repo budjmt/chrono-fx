@@ -159,6 +159,7 @@ import {
 	wheatRatios
 } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
+import { LONDON_BREAD } from './sources/london-bread.js';
 import { DOJIMA_RICE } from './sources/crop-units.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
@@ -3231,6 +3232,7 @@ async function main() {
 	for (const e of CURRENCY_EVENTS) srcIdx(e.source);
 	// So are those of the monthly file, which the Sources panel doesn't load.
 	for (const s of monthly.data.sources) srcIdx(s.id);
+	srcIdx(LONDON_BREAD.source);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
 	const quantities = [...QUANTITY_PRICES, DOJIMA_RICE];
@@ -3260,7 +3262,7 @@ async function main() {
 		episodes,
 		places: placesOf(cpi, usedSources),
 		market,
-		quantities
+		quantities: [...quantities, LONDON_BREAD]
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);

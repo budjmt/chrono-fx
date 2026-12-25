@@ -23,6 +23,10 @@ export const quantityPrices = (
 export const priceIn = (q: QuantityPrices, year: Year): number | undefined =>
 	q.values[year - q.start] ?? undefined;
 
+/** Whether there is a comparison to offer: a series that ended serves only the years it covers. */
+export const servesYears = (q: QuantityPrices, years: (Year | undefined)[]): boolean =>
+	!!q.current || years.some((y) => y !== undefined && y >= q.start && y <= lastPriced(q));
+
 /** The last year with a price. */
 export const lastPriced = (q: QuantityPrices): Year =>
 	q.start + q.values.findLastIndex((v) => v !== null);

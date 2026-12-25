@@ -464,6 +464,7 @@ function reprice(
 		return { ok: false, reason: 'no-quantity-price', measure, year: toYear };
 	const factor = toPrice / fromPrice;
 	const { currency, place, product, unit, source, basis, digits } = q;
+	const tier = q.roughTo !== undefined && Math.min(fromYear, toYear) <= q.roughTo ? 'D' : 'C';
 	return {
 		ok: true,
 		amount: req.amount * factor,
@@ -485,10 +486,10 @@ function reprice(
 				basis,
 				digits,
 				sources: [source],
-				tier: 'C'
+				tier
 			}
 		],
-		tier: 'C'
+		tier
 	};
 }
 

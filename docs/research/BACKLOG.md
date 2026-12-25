@@ -2493,8 +2493,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   - Found: 120 akçe of 1687 held 27.6 g of silver, the kuruş of 1690 15.6 g. The link stays for reading only.
   - **Still open:** Istanbul prices (Pamuk 2000 gives them only as graphs, A-1 and A-3).
 
-**Istanbul's prices added 2026-12-24 by Claude Code** (commit `R-041: …`). Pamuk's tables state no licence, so this commit was held
-for the user to decide on; the figures are cited as facts.
+**Istanbul's prices added 2026-12-24 by Claude Code** (commit `R-041: …`). Pamuk's tables state no licence; the user agreed on
+2026-12-24 to cite the figures as facts.
 
 - **Source:** Pamuk's index of what Istanbul's pious foundations and their kitchens paid, 1469 = 1, in akçe, from an archived copy of
   his university page: [table 1.1](https://web.archive.org/web/20261003210758/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/1.1._tablo_istanbulda_tuketici_fiyatlari.pdf),
@@ -6267,8 +6267,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Reviewed 2026-12-24 by Claude Code:** not taken: the cross-market timelines (they change country, unit and product, and need exchange rates between),
 the matched eleven months (October 2025 was never collected, so 2025 has no full year) and the matched quarters (no way to pick a quarter in the app).
-**Remains:** London bread, 1545–1914 (Allen, from Mitchell and Deane), read and ready but held for the user, as the file states no licence; and Korean
-rice (GPIH), not checked.
+London bread, 1545–1914 (Allen, from Mitchell and Deane), is added for pounds: C, and D before 1700. **Remains:** Korean rice (GPIH), not checked.
 
 <a id="r-150"></a>
 

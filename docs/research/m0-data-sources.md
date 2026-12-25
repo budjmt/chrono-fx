@@ -2990,6 +2990,10 @@ A year's price is the mean of its twelve months, and a year without all twelve h
 collected, so 2025 has none for any of the three. Comparisons are rated C: BLS warns that product specifications
 change. $10 of 1980 is $38.73 of 2024 in bread, $20.22 in rice and $29.28 in electricity, against $38.07 by the CPI.
 
+**Bread in London, 1545–1914 (2026-12-24):** 370 yearly prices of a four-pound loaf in pence, for "In bread" with pounds (`sources/london-bread.ts`), from Robert Allen's
+[GPIH file](https://gpih.ucdavis.edu/files/Allen_London_South_Eng_1259-1914.xlsx), sheet Prices, column BF, whose key names Mitchell and Deane (1971). No licence is stated, so the prices are cited as facts. The
+file names no kind of bread. C, and D before 1700. Its predicted loaf prices for 1264–1544 are not used. A loaf cost 1.8d in 1545, 4.9d in 1750 and 5.8d in 1914.
+
 Not taken yet: the matched eleven months that would reach 2025, the quarters, and the longer reference timelines of
 [R-150](investigations/R-150-comparable-measures/GAPS.md), which cross markets and need their sources' terms checked.
 
@@ -3088,6 +3092,7 @@ throughout, at 120 to the kuruş. **No licence is stated; figures cited as facts
 takes the kuruş back from 1778 to 1688. C where printed, D for gaps of up to four years, filled geometrically (derived). It joins Clio Infra's
 Turkey in 1801, which follows the same index: levels for 1801–1914 agree within 0.5% in the years compared. Data:
 `scripts/data/sources/pamuk-istanbul.ts`.
+
 - **Single years of the 1940s and 1950s (2026-12-24, R-011, R-014, `sources/midcentury-fx.ts`):**
   - **Taiwan.** Lin Zi-Xin (林子新), doctoral thesis, National Taiwan University, 2013, appendix table 5, pp. 250–258: monthly rates, read from
     the page images ([copy](investigations/R-011-doubtful-midcentury-rates/2026-12-24-taiwan-lin2013-monthly.csv)). The Bank of Taiwan's selling

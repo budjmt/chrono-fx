@@ -138,6 +138,26 @@ describe('golden: the same quantity of one product (R-149, R-150)', () => {
 	});
 });
 
+describe('golden: bread in London, in pounds (R-149)', () => {
+	it('a loaf of 4.9d in 1750 cost 5.8d in 1914 (C), and 1.8d in 1545 (D)', () => {
+		const r = run(4.9 / 240, 'GBP', 1750, 'GBP', 1914, 'bread');
+		expect(amount(r)).toBeCloseTo(5.8 / 240, 9);
+		expect(r.ok && r.tier).toBe('C');
+		expect(r.ok && r.steps).toMatchObject([{ place: 'London', unit: 'four-pound loaf' }]);
+		const old = run(1.8 / 240, 'GBP', 1545, 'GBP', 1914, 'bread');
+		expect(amount(old)).toBeCloseTo(5.8 / 240, 9);
+		expect(old.ok && old.tier).toBe('D');
+		expect(run(1, 'GBP', 1699, 'GBP', 1914, 'bread')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'GBP', 1700, 'GBP', 1914, 'bread')).toMatchObject({ ok: true, tier: 'C' });
+	});
+
+	it('has no price outside 1545–1914, nor in dollars', () => {
+		expect(run(1, 'GBP', 1544, 'GBP', 1914, 'bread').ok).toBe(false);
+		expect(run(1, 'GBP', 1915, 'GBP', 1914, 'bread').ok).toBe(false);
+		expect(run(1, 'GBP', 1900, 'USD', 1980, 'bread').ok).toBe(false);
+	});
+});
+
 describe('golden: Osaka’s rice in silver monme (R-143)', () => {
 	it('two koku of 1818 cost 104.8 monme, and 97.4 in 1819', () => {
 		const r = run(104.8, 'X-JPM', 1818, 'X-JPM', 1819, 'rice');
@@ -3725,9 +3745,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const seg = (y: number) => tr.segments.find(([from, to]) => from <= y && y <= to)!;
 		expect([1915, 1916, 1917, 1918, 1919].map((y) => seg(y)[3])).toEqual(['B', 'C', 'D', 'D', 'B']);
 		expect(history.notes![seg(1918)[4]!]).toContain('18.0 times');
-		expect(history.places?.TR).toEqual([
-			{ from: 1915, to: 1937, place: 'Istanbul', kind: 'city', measure: 'basket' }
-		]);
+		expect(history.places?.TR?.at(-1)).toEqual({
+			from: 1915,
+			to: 1937,
+			place: 'Istanbul',
+			kind: 'city',
+			measure: 'basket'
+		});
 	});
 
 	it('prices the akçe and the kuruş by Istanbul’s index, 1469–1800, after Pamuk (R-041)', () => {
@@ -3757,7 +3781,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			{ from: 1489, to: 1490, place: 'Istanbul', kind: 'city', measure: 'basket' },
 			{ from: 1527, to: 1528, place: 'Istanbul', kind: 'city', measure: 'basket' },
 			{ from: 1543, to: 1543, place: 'Istanbul', kind: 'city', measure: 'basket' },
-			{ from: 1555, to: 1800, place: 'Istanbul', kind: 'city', measure: 'basket' }
+			{ from: 1555, to: 1800, place: 'Istanbul', kind: 'city', measure: 'basket' },
+			{ from: 1915, to: 1937, place: 'Istanbul', kind: 'city', measure: 'basket' }
 		]);
 	});
 

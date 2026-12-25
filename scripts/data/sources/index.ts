@@ -1090,6 +1090,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'gpih-allen-london': {
+		id: 'gpih-allen-london',
+		name: 'Robert Allen, Prices and Wages in London & Southern England (GPIH file): bread in London 1545–1914',
+		url: 'https://gpih.ucdavis.edu/files/Allen_London_South_Eng_1259-1914.xlsx',
+		license: 'No licence stated (GPIH, checked 2026-12-24); the yearly prices are cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C.',
+			date: '2013',
+			title: 'Prices and Wages in London & Southern England, 1259–1914',
+			detail: 'Sheet Prices, column BF, 1545–1914, from Mitchell and Deane (1971)',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/Datafilelist.htm',
+			retrieved: '2026-12-24'
+		}
+	},
 	'gpih-clark-wheat': {
 		id: 'gpih-clark-wheat',
 		name: 'Gregory Clark, England prices and wages since the 13th century (GPIH file): wheat in England 1208–1235',

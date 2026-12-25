@@ -573,6 +573,8 @@ export interface QuantityPrices {
 	basis: string;
 	/** Decimals its source gives. */
 	digits: number;
+	/** Years up to this one are rougher: a comparison with one is rated D rather than C. */
+	roughTo?: Year;
 	/** Still published: its last year stands in for now. Absent: both sides need a year. */
 	current?: true;
 }

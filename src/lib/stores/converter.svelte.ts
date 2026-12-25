@@ -56,7 +56,7 @@ import {
 } from '#lib/format/subunits.js';
 import type { LinkProblem } from '#lib/format/summary.js';
 import { readMultiple, type MultipleReading } from '#lib/format/multiples.js';
-import { QUANTITY_MEASURES, quantityPrices } from '#lib/domain/quantity.js';
+import { QUANTITY_MEASURES, quantityPrices, servesYears } from '#lib/domain/quantity.js';
 import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
 export type { LinkProblem };
@@ -75,7 +75,7 @@ export type Side = 'from' | 'to';
  * is pinned before 1915 (`labourEra`, as wheat); each where it gives a
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
- * So are bread, rice and electricity (R-149), for dollars against dollars (`quantityOffered`).
+ * So are bread, rice and electricity (R-149), for one money against itself (`quantityOffered`).
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
@@ -480,13 +480,19 @@ export class ConverterState {
 		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < WHEAT_BEFORE);
 	}
 
-	/** Both sides are the money bread, rice and electricity are priced in, and one is pinned. */
+	/**
+	 * Both sides are the money bread, rice and electricity are priced in, and one is pinned: in a year
+	 * the prices cover, where they have ended (London's bread, to 1914).
+	 */
 	get quantityOffered(): boolean {
 		const h = this.history;
 		return (
 			!!h &&
 			(this.fromYear !== undefined || this.toYear !== undefined) &&
-			QUANTITY_MEASURES.some((m) => quantityPrices(h, m, this.from, this.to))
+			QUANTITY_MEASURES.some((m) => {
+				const q = quantityPrices(h, m, this.from, this.to);
+				return !!q && servesYears(q, [this.fromYear, this.toYear]);
+			})
 		);
 	}
 

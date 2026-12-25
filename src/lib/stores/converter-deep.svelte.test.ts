@@ -41,6 +41,16 @@ describe('bread, rice and electricity (R-149)', () => {
 		expect(make('from=USD&to=USD').quantityOffered).toBe(false);
 	});
 
+	it('are offered for pounds only in the years of London’s bread, 1545–1914', () => {
+		const s = make('from=GBP&fromYear=1750&to=GBP&toYear=1900');
+		expect(s.quantityOffered).toBe(true);
+		expect(s.gives('bread')).toBe(true);
+		expect(s.gives('rice')).toBe(false);
+		expect(make('from=GBP&fromYear=1914&to=GBP').quantityOffered).toBe(true);
+		expect(make('from=GBP&fromYear=1915&to=GBP').quantityOffered).toBe(false);
+		expect(make('from=GBP&fromYear=1544&to=GBP').quantityOffered).toBe(false);
+	});
+
 	it('are kept in a link', () => {
 		const s = make('from=USD&fromYear=1980&to=USD&method=bread');
 		expect(s.effectiveMethod).toBe('bread');
