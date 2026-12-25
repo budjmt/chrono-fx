@@ -11751,6 +11751,15 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-123
+	'X-CNU': {
+		position: 'after',
+		cite: read(
+			'華北日報 (Huabei Ribao, Beiping), 1 January 1935, p. 1, the paper’s price for a year',
+			'https://archive.org/details/huabei-ribao-1935.01.01/page/n0',
+			'全年八元五角'
+		)
+	},
+	// R-123
 	FIM: {
 		position: 'after',
 		space: true,
