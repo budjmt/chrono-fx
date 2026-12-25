@@ -536,3 +536,12 @@ Read on the page images, except where marked "text layer".
 - _Chinese Commercial Guide_ (1856), p. 306: "from three to six kwan to a dollar", on average 2,600 cash (4.3 strings). It gives no year, and its own two figures disagree.
 - _Memorias de las misiones católicas en el Tonkin_ (1846): 1,000 cash to the peso, with no year.
 - Quan 1850–62 stays empty: 2.8 in 1849 and about 5.3 in 1863 are too far apart.
+
+## Fourteenth pass: Bukhara before 1820 (2026-12-25)
+
+Nothing was added to the data.
+
+- **1789–1819, not used:** Meyendorff (p. 213, read on the page image) says that bad coin had been struck under Abul Ghazi, and that "le père du khan actuel en fit frapper de bon aloi; son fils imite son exemple". The khan of 1820 was Haydar, and his father Shah Murad ruled from 1785. The silver of 1820, 3.42 g, could be carried back on that ground, but only as an order of magnitude, and the data allow tier E for prices, not for rates (`scripts/data/validate.ts`). D would say more than the source does.
+- **1820, a check:** Eversmann, _Reise von Orenburg nach Buchara_ (1823), of the same embassy: a tenga is "ungefähr der sechszehnte Theil eines holländischen Ducaten", and a tilla 21 to 23 tenga as the rate goes (text layer). At 2.83 silver rubles to the ducat, Basiner's figure, that is 3.2 g of silver, 7% below Meyendorff's.
+- **Not used:** Yefremov (1811, on about 1780; text layer) has a tenga that was about half copper and 30 of them to a tilla, before Shah Murad's reform. _Russian Missions into the Interior of Asia_ (1823; text layer) has a tenga as the twentieth of a ducat, without saying which ducat.
+- **Kokand before 1841:** the same volume has Nazarov's journey of 1813–14, but its text gives no value for Kokand's tenga.
