@@ -82,7 +82,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | done       | Claude Code |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | done       | Claude Code |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | done       | Claude Code |                                              |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | blocked    | Claude Code |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | done       | Claude Code |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | done       | Claude Code | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | done       | Claude Code |                                              |
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | done       | Claude Code |                                              |
@@ -3550,6 +3550,13 @@ at 34% and 92% (Kruse and Tate 1992, p. 318, after McKerrell and Stevenson 1972)
 
 **Reviewed by Claude Code, 2026-12-25:** Eadmund was first put at 1.22 g, from the average of his 197 coins (1.44 g). Metcalf (p. 90) finds the average misleading, as a few light and broken coins pull it down, and takes the commonest weight as the standard,
 so that is used.
+
+**Closed 2026-12-25 by Claude Code** (commit `R-044: the penny of 840–845…`). The user supplied Naismith's _Medieval European Coinage_ 8 (2017).
+
+- **840–845: added**, 1.11 g, D: Lyon's 1.30 g at 80–90% silver (Naismith, p. 153). This replaces "What is left" above.
+- **960–972: stays interpolated, E, and nothing more is expected.** Naismith (p. 195) says the fineness is "poorly known" and gives no average, only "considerable variation" under Eadgar. His weights (medians of 1.42–1.49 g at major mints) can't
+  give silver alone.
+- **899–945: not changed.** Naismith's round figures would give 3 to 6% more silver than Metcalf's, which the user chose; see m0-data-sources.md, "The English penny".
 
 <a id="r-045"></a>
 

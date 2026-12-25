@@ -1393,6 +1393,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'naismith-2017': {
+		id: 'naismith-2017',
+		name: 'Naismith, Medieval European Coinage 8 (2017): the penny’s silver, 840–845',
+		url: 'https://www.cambridge.org/9780521260169',
+		license: '© Cambridge University Press, 2017; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Naismith, R.',
+			date: '2017',
+			title: 'Medieval European Coinage 8: Britain and Ireland c. 400–1066',
+			detail: 'p. 153',
+			publisher: 'Cambridge University Press',
+			url: 'https://www.cambridge.org/9780521260169'
+		}
+	},
 	'naismith-2010': bnj(
 		'naismith-2010',
 		'Naismith, The coinage of Offa revisited (penny weights, c. 765–796)',

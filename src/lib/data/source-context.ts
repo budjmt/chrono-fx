@@ -2057,6 +2057,12 @@ export const CONTEXT: Record<
 		context:
 			'Caracalla’s antoninianus of 215, a coin tariffed at two denarii: its weight and its silver, from chemical analyses of Roman coins. It gives the denarius’s silver when the denarius was counted in these coins.'
 	},
+	'naismith-2017': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver of the pennies struck at Canterbury under Æthelwulf: at first 80–90% pure, falling to 50–60% between the mid-840s and the 850s. With Lyon’s weight of about 1.30 g, a penny of 840–845 held about 1.11 g of silver. Rated D: the weight and the silver come from different coins, and the fall isn’t dated closely.'
+	},
 	'naismith-2010': {
 		group: 'fx',
 		tier: 'D',

@@ -6090,7 +6090,7 @@ const PENNY_STANDARDS: Standard[] = [
 		'naismith-2010'
 	),
 	// R-044: weight and fineness from different studies, so D. The fineness is Wessex's "before 840";
-	// 840–845 are interpolated, as the debasement's start isn't dated.
+	// The debasement began with Æthelwulf (839): 840–845 below.
 	penny(
 		[797, 839],
 		1.36,
@@ -6106,6 +6106,29 @@ const PENNY_STANDARDS: Standard[] = [
 		],
 		'lyon-1969'
 	),
+	// Naismith gives Canterbury's silver, and Lyon the weight of the mid-century's pennies: different coins, so D.
+	{
+		...penny(
+			[840, 845],
+			1.3,
+			[0.8, 0.9],
+			'D',
+			'Æthelwulf of Wessex, as the silver began to fall',
+			[
+				book('lyon-1969', 213, [
+					'The mid ninth-century coins of the kings of Wessex and Mercia',
+					'have median weights in the region of 20 grains (1-30 g.)'
+				]),
+				book('naismith-2017', 153, [
+					'from the beginning of Æthelwulf’s reign: initially to 80–90 per cent pure',
+					'descending to 50–60 per cent pure between the mid-840s and 850s'
+				])
+			],
+			'naismith-2017'
+		),
+		// Up to the older standard of 1.40–1.45 g, which Naismith (p. 149) finds broadly kept.
+		high: 1.45 * 0.9
+	},
 	// Two tested coins of Berhtwulf, and a penny of Æthelwulf's from Rochester "similar" to them; D.
 	penny(
 		[846, 851],
@@ -6223,7 +6246,8 @@ const PENNY_STANDARDS: Standard[] = [
 	},
 	// Eadred and Eadwig: our medians of the British Museum's coins, whose catalogue prints no weight for a
 	// chipped, broken or pierced one (the weights are in R-044's data/bmc-1893-eadred-eadwig-weights.csv).
-	// Eadgar before the reform is left to interpolation: see the note on his Circular type below.
+	// Eadgar before the reform is left to interpolation: see the note on his Circular type below. Naismith (2017,
+	// p. 195) gives weights (medians of 1.42–1.49 g at major mints) but calls the fineness "poorly known".
 	bmcMedian([946, 955], 21.5, [20.3, 23.0], [0.85, 0.9], 107, 'Eadred', 144, [
 		wiki('Eadred', [
 			'by Eadred’s time the reduction was about 3 grains',

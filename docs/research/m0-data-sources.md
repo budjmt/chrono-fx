@@ -4016,7 +4016,11 @@ The tribunal report's rates for December 1993 and January 1994 are official ones
   the reigns is ours. Before, they had Blunt's weights (1974, pp. 58–59), 26 and 25 grains, at an assumed 91.4%.
 - **Eadred, 946–955:** 1.22 g; **Eadwig, 956–959:** 1.18 g (D, derived; were about 1.48). Weights are the medians of the British Museum's whole coins in its catalogue of 1893 (Grueber and Keary, vol. II; out of
   copyright; [Internet Archive](https://archive.org/details/catalogueofengli02brit)): 21.5 grains for 107 coins and 20.3 for 32, at 0.0648 g a grain. The range is the quartiles'. Silver from Wikipedia after Naismith (2014), 85–90% and 85–95%.
-- **Eadgar before his reform, 960–972,** and **840–845** stay interpolated (E): see [R-044](BACKLOG.md#r-044).
+- **840–845:** 1.11 g (D, derived; was 1.18 to 1.02 by interpolation). Naismith (2017, _Medieval European Coinage_ 8, p. 153; read from a copy in the user's cache; in copyright, figures as facts): Canterbury's silver fell "from the
+  beginning of Æthelwulf’s reign: initially to 80–90 per cent pure, but descending to 50–60 per cent pure between the mid-840s and 850s". The weight is Lyon's 1.30 g for the mid-century (1969, p. 213); Naismith (p. 149) finds the older 1.40–1.45 g broadly kept, so that is the upper bound.
+- **Eadgar before his reform, 960–972,** stays interpolated (E). Naismith (2017, p. 195) gives medians of 1.42–1.49 g at major mints, but "Fineness is also poorly known", with "considerable variation" under Eadgar and no average: see [R-044](BACKLOG.md#r-044).
+- **Naismith against Metcalf, 899–945 (not changed):** Naismith (2017, pp. 193–195) puts Edward the Elder's target near 1.60 g, London's and Winchester's coins of Æthelstan at 1.53–1.54 g, and the silver at 90% or more until Eadwig. That would give about 1.44, 1.39 and
+  1.40 g for Edward, Æthelstan and Eadmund, against the 1.40, 1.36 and 1.32 g used. All lie inside D. Metcalf's silver is kept, as it is measured on this hoard; Naismith calls his own set of analyses heavily northern, "and its reliability has been questioned".
 - **Kruse and Tate (1992),** _Proceedings of the Society of Antiquaries of Scotland_ 122, read from the Archaeology Data Service's copy; figures as facts. The journal's own site refuses AI agents in its robots.txt: don't fetch from it.
 
 ## Prices by month in Continental money, and North Korea's markets (2026-12-25, R-093, R-021)

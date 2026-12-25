@@ -3901,6 +3901,9 @@ describe('golden: the English penny before 1209 (M5)', () => {
 	it('holds 1.22 g of silver in 797–839 (Lyon 1969, MacKay 2015; R-044)', () => {
 		for (const year of [797, 820, 839]) near(grams(year), 1.36 * 0.9, 1e-3);
 		expect(run(1, 'X-XEP', 820, 'XAG', 820, 'cti')).toMatchObject({ tier: 'D' });
+		// 840–845: Lyon's 1.30 g at the 80–90% of Æthelwulf's first coins (Naismith 2017, p. 153).
+		for (const year of [840, 845]) near(grams(year), 1.3 * 0.85, 1e-3);
+		expect(run(1, 'X-XEP', 843, 'XAG', 843, 'cti')).toMatchObject({ tier: 'D' });
 		// 846–851, from two coins of Berhtwulf at 75% and 76.1% and Lyon's 1.30 g.
 		for (const year of [846, 851]) near(grams(year), 1.3 * 0.7555, 1e-3);
 		expect(run(1, 'X-XEP', 850, 'XAG', 850, 'cti')).toMatchObject({ tier: 'D' });

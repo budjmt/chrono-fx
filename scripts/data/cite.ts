@@ -7398,6 +7398,14 @@ export const BOOKS = {
 		file: '.cache/books/metcalf-northover-1986.pdf',
 		offset: -34
 	},
+	// R-044. Read from a copy in the user's cache; its file has a text layer. Printed p. 153 is PDF p. 177.
+	'naismith-2017': {
+		citation:
+			'Naismith, R. (2017). Medieval European Coinage 8: Britain and Ireland c. 400–1066. Cambridge: Cambridge University Press',
+		url: 'https://www.cambridge.org/9780521260169',
+		file: '.cache/books/naismith-mec8-2017.pdf',
+		offset: 24
+	},
 	'metcalf-1992': {
 		citation:
 			'Metcalf, D. M. (1992). The Rome (Forum) hoard of 1883. British Numismatic Journal, 62, 63–96',
