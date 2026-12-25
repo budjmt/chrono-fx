@@ -202,7 +202,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | done       | Claude Code |                                              |
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | done       | Claude Code |                                              |
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
-| [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | open       |             |                                              |
+| [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-165**.
 
@@ -566,7 +566,7 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
 **North Korea, 2003–25, 2026-12-25 by Claude Code** (commit `R-008, R-021: …`): the won takes the market's rate in place of the official one: single reports for 2003–09 (D), averages read off charts for 2010 (D)
 and 2011–22 (C), and printed averages for 2023–25 (C). Sources: two publications of the Korea Development Institute ([m0-data-sources](m0-data-sources.md), "North Korea's markets"). The official figure is in each note.
 A current rate exists: [AsiaPress](https://www.asiapress.org/korean/nk-korea-prices/) publishes one each week (65,000 won on 18 December 2026; the official rate is 130). Its site says "All Rights Reserved"; no terms of reuse were found on it.
-It is built in a commit of its own (`R-008: North Korea's current rate…`), **for the user's decision**: one figure, bundled, C, for 30 days from its own date. Run `pnpm data:rates` every month.
+It is built in a commit of its own (`R-008: North Korea's current rate…`), accepted by the user on 2026-12-25, with credit: one figure, bundled, C, for 30 days from its own date. Run `pnpm data:rates` every month.
 Daily NK's terms forbid use in databases, so its own page isn't used.
 
 <a id="r-009"></a>
@@ -7081,6 +7081,7 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 
 **Reviewed 2026-12-24 by Claude Code.** Two readers, one for places and names, one for occupations, slavery and emblems. The plain errors of fact are corrected (`YUR`, the Soviet roubles’ republics, the flags of `X-TWY`, `X-TWL` and `X-PHJ`, two aliases, the caption of the 1938 coin, a senseless sentence about the kuna). [sensitivities.md](../sensitivities.md) has every subject, what the app shows, and the evidence.
 
+- **Decided 2026-12-25:** the user accepted the ten proposals on wording and pictures, and “Place today” for Biafra.
 - **Remains:** the user’s decision on each row marked `needs a decision`. The laws of Ukraine, Latvia and Lithuania on Soviet emblems are unread. No source was found or sought for the regions of a few rows, listed at the end of the register.
 - **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
 
@@ -7210,3 +7211,5 @@ _A correction to the join above:_ the series in use (Mitchell's, through the BIS
 - **Not read:** Mitchell (1988), and so Mitchell's reasons; Deane and Cole; Wrigley and Schofield's appendix 9; Hatcher and Stephenson's _Seven Centuries of Unreal Wages_ (abstracts only: it is about wages and work, and nothing on these prices was found); Bowden (1985); Allen (1992, 2001); Phelps Brown on Gregory King's notebook (1990);
   O'Donoghue and others (2004); Broadberry and others' book of 2015, so the pre-1700 make-up of services is assumed to match the 2010 paper's; Eltis's text beyond the note.
 - **Dead ends:** the statute site's text of the 1660 excise Act was read only in part; Holland's yearly consumer index wasn't found in an open file.
+
+**Decided 2026-12-25 by the user, and done:** Allen's index, through Clio Infra's rates, for 1661–1770, all C, with a note that pounds from before 1661 could be worth up to about 7% less than shown. £1 of 1400 goes from £538 to £582 of 2016, and £1 of 1700 from £119 to £125. A golden test pins the rates and tiers.

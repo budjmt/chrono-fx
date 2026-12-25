@@ -2576,7 +2576,7 @@ async function main() {
 			// 1771–1870: Clio Infra's yearly rates, not BIS's level. BIS's UK series rises 1.17-fold
 			// over 1770–1870, where Clio's rises 1.54-fold and Feinstein's (in the Bank of England's
 			// long-run data, used only to check) 1.55-fold. Chained back from BIS's 1870.
-			// 1661–1769: the same rates, for another reason (GB_LONDON).
+			// 1661–1770: the same rates, for another reason (GB_LONDON).
 			const rates = clioC.get('GB')!;
 			let v = base.get(GB_CLIO_TO)!.value;
 			for (let y = GB_CLIO_TO; y > GB_CLIO_FROM; y--) {
@@ -2586,7 +2586,7 @@ async function main() {
 				base.set(y - 1, {
 					value: v,
 					source: 'clio-cpi',
-					tier: y - 1 <= GB_LONDON.toC ? 'C' : 'B',
+					tier: y - 1 <= GB_LONDON.years[1] ? 'C' : 'B',
 					note:
 						y - 1 <= GB_LONDON.years[1]
 							? GB_LONDON.note

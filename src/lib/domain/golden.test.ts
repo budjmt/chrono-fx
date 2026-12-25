@@ -8037,7 +8037,13 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(Math.abs(mean(1711) / mean(1661) - 1)).toBeLessThan(0.05);
 		near(amount(run(1, 'GBP', 1600, 'GBP', 1900)), 2.03, 0.01); // 1.88 by Schumpeter's index
 		near(amount(run(1, 'GBP', 1662, 'GBP', 1900)), 1.16, 0.01); // 1.21 by Schumpeter's
-		expect([1660, 1661, 1695, 1696].map((y) => tierAt(c, y))).toEqual(['C', 'C', 'C', 'B']);
+		expect([1660, 1661, 1696, 1770, 1771].map((y) => tierAt(c, y))).toEqual([
+			'C',
+			'C',
+			'C',
+			'C',
+			'B'
+		]);
 	});
 
 	it('gives the Valencian lliura Valencia’s prices, 1413–1785 (R-157)', () => {

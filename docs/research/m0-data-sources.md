@@ -3748,9 +3748,10 @@ the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity 
 
 ## England's price indices, 1661–1770, compared (2026-12-24, R-164)
 
-- **Schumpeter's index (BIS), used now,** falls 19% from the 1660s to 1701–20. Allen's, Clark's, Phelps Brown and Hopkins's and the GDP deflator fall 0–3%. Her index to 1696 has five goods, counted alike, without beer, meat, bread or rent.
+- **Used since 2026-12-25 (the user's decision):** Clio Infra's rates, C for 1661–1770, in place of the BIS index. The note says pounds from before 1661 could be worth up to about 7% less.
+- **Schumpeter's index (BIS), used until then,** falls 19% from the 1660s to 1701–20. Allen's, Clark's, Phelps Brown and Hopkins's and the GDP deflator fall 0–3%. Her index to 1696 has five goods, counted alike, without beer, meat, bread or rent.
 - **Clio Infra's British rates are Allen's London index** in every year of 1501–1913 (equal to ten decimals): CC0, and a harvest year named by its first year to 1759, a calendar year from 1761 (derived).
-- **Clark's and Phelps Brown's indices** are in copyright: checks only. The full comparison and the choice for the user are in [BACKLOG.md](BACKLOG.md#r-164).
+- **Clark's and Phelps Brown's indices** are in copyright: checks only. The full comparison is in [BACKLOG.md](BACKLOG.md#r-164).
 
 ## An independent check of the newest data (2026-12-24, R-014, R-024)
 

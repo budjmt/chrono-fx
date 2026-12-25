@@ -184,15 +184,14 @@ export const AU_PRICES: Record<Year, number> = {
 export const AU_NOTE = `The Australian Bureau of Statistics’ retail price index for the six state capitals, joined to the BIS index at 1922. Printed as whole numbers, so a year’s change can be two points out. Clio Infra’s rates run about a year late here. ${citeText(ABS)}`;
 
 /**
- * Britain 1661–1769 (R-164): Clio Infra's rates, which are Allen's London index as before 1661 and after 1770, in place
+ * Britain 1661–1770 (R-164): Clio Infra's rates, which are Allen's London index as before 1661 and after 1770, in place
  * of the BIS index. That is Elizabeth Schumpeter's: to 1696/7 five goods counted alike (“of course, inadequate”),
  * without beer, meat, bread or rent. By 1701–20 it has fallen 19% from the 1660s, where Allen's has fallen 3%, Phelps
- * Brown and Hopkins's 2% and Clark's not at all. C to 1695 and B after, as the BIS index was.
+ * Brown and Hopkins's 2% and Clark's not at all. C throughout, as Clio Infra is before 1900 (spec §6.3; the user, 2026-12-25).
  */
-export const GB_LONDON: { years: [Year, Year]; toC: Year; note: string } = {
-	years: [1660, 1769],
-	toC: 1695,
-	note: 'Clio Infra’s yearly rates, which are Robert Allen’s index of a fixed basket’s cost in London. They take the place of the BIS series here, which is Elizabeth Schumpeter’s index: to 1696 it has only five goods, and falls about a sixth further than three other indices.'
+export const GB_LONDON: { years: [Year, Year]; note: string } = {
+	years: [1660, 1770],
+	note: 'Clio Infra’s yearly rates, which are Robert Allen’s index of a fixed basket’s cost in London. They take the place of the BIS series here, which is Elizabeth Schumpeter’s index: to 1696 it has only five goods, and falls about a sixth further than three other indices. Goods alone may have fallen by up to a tenth between the 1660s and the 1710s, where this index falls 3%, so pounds from before 1661 could be worth up to about 7% less than shown.'
 };
 
 export const REDATED_CITES = [
