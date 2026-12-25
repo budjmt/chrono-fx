@@ -31,7 +31,17 @@ const asset = (
 
 /** Prices are the asset's as a whole: a wrapped or bridged token is not one of these. */
 export const DIGITAL_ASSETS: readonly Currency[] = [
-	asset('BTC', 'Bitcoin', [], 4, 'btc', 'Bitcoin', '2010-07-18'),
+	{
+		...asset('BTC', 'Bitcoin', [], 4, 'btc', 'Bitcoin', '2010-07-18'),
+		// U+20BF, not the baht's ฿. It has no home country, so amounts follow the reader's locale.
+		symbol: '₿',
+		symbolSource: 'document',
+		symbolCite: {
+			citation:
+				'K. Shirriff, “Proposal for addition of bitcoin sign”, Unicode document L2/15-229 (2015), pp. 1–6',
+			url: 'https://www.unicode.org/L2/L2015/15229-bitcoin-sign.pdf'
+		}
+	},
 	asset('ETH', 'Ether', ['Ethereum'], 4, 'eth', 'Ethereum', '2015-08-08'),
 	asset('DOGE', 'Dogecoin', [], 2, 'doge', 'Dogecoin', '2014-01-23'),
 	asset('LTC', 'Litecoin', [], 4, 'ltc', 'Litecoin', '2013-04-01'),

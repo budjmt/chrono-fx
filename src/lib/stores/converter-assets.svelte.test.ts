@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
+import { currencySymbol, shortSymbol } from '#lib/format/currency.js';
+import { formatMoney } from '#lib/format/number.js';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type { Catalog, History, Monthly } from '#lib/domain/types.js';
@@ -37,6 +39,17 @@ describe('digital assets in the converter', () => {
 		}
 		expect(index.search('usd')[0]?.id).toBe('USD');
 		expect(index.search('stavraton')[0]?.id).toBe('X-XBT');
+	});
+
+	it('write Bitcoin with its own sign, on the badge and beside amounts', () => {
+		const btc = index.get('BTC')!;
+		expect(btc.symbol).toBe('\u20bf');
+		expect(btc.symbolCite?.url).toMatch(/^https:\/\/www\.unicode\.org\//);
+		expect(shortSymbol(btc.symbol)).toBe('₿');
+		const money = { symbol: currencySymbol(btc, 2015), minorUnits: btc.minorUnits };
+		expect(formatMoney(1.5, money, 'en-US')).toBe('₿1.5000');
+		expect(formatMoney(1.5, money, 'de-DE')).toBe('1,5000\u00a0₿');
+		expect(index.search('₿')[0]?.id).toBe('BTC');
 	});
 
 	it('leave links to the Somali lira’s own code alone', () => {
