@@ -1102,7 +1102,7 @@ describe('golden: historical exchange rates', () => {
 			['COP', 1873, 'X-FRR', 5],
 			['VEB', 1880, 'X-FRR', 1],
 			['BGO', 1885, 'X-FRR', 1],
-			['HTG', 1900, 'X-FRR', 5],
+			['HTG', 1882, 'X-FRR', 5],
 			['X-TON', 1930, 'GBP', 1]
 		];
 		for (const [from, year, to, expected] of cases) {
@@ -4663,12 +4663,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	});
 
 	it('has North Korea’s market prices in two runs, kept apart at the 2009 reform (R-021)', () => {
-		near(amount(run(1, 'KPW', 2006, 'KPW', 2009)), 1.559 * 1.556 * 1.265, 1e-4);
+		near(amount(run(1, 'X-KPL', 2006, 'X-KPL', 2009)), 1.559 * 1.556 * 1.265, 1e-4);
 		near(amount(run(1, 'KPW', 2024, 'KPW', 2025)), 1.631, 1e-4);
 		near(amount(run(1, 'KPW', 2010, 'KPW', 2025)), 16.4469, 1e-4);
 		expect(run(1, 'KPW', 2012, 'KPW', 2024)).toMatchObject({ tier: 'C' });
 		// No change is printed for 2010.
-		expect(run(1, 'KPW', 2009, 'KPW', 2010).ok).toBe(false);
+		expect(run(1, 'X-KPL', 2009, 'KPW', 2010).ok).toBe(false);
 	});
 
 	it('values the money of Ukraine and the anti-Bolshevik governments, 1918–1920 (R-096)', () => {
@@ -6705,10 +6705,10 @@ describe('golden: what kind of rate the UN gives for Czechoslovakia and North Ko
 		expect(noteAt('CSK', 1990).note).toMatch(/^A single rate from 8 January/);
 	});
 	it('calls North Korea’s 1970 figure the noncommercial rate', () => {
-		const p = noteAt('KPW', 1970);
+		const p = noteAt('X-KPL', 1970);
 		expect(p.value).toBeCloseTo(2.57, 4);
 		expect(p.note).toMatch(/noncommercial rate.*Nautilus/);
-		expect(noteAt('KPW', 1971).note).toMatch(/^The official rate/);
+		expect(noteAt('X-KPL', 1971).note).toMatch(/^The official rate/);
 	});
 });
 
@@ -9152,25 +9152,26 @@ describe('golden: rice in Korea, in yang (R-051, R-149)', () => {
 describe('golden: North Korea’s markets (R-008, R-021)', () => {
 	it('takes the market’s rate from 2003, and the old won before the reform of 2009', () => {
 		// 3,824 old won in October 2009; about 1,260 new ones on average in 2010.
-		for (const [year, perUsd, tier] of [
-			[2003, 778.5, 'D'],
-			[2009, 3824, 'D'],
-			[2010, 1260, 'D'],
-			[2014, 7990, 'C'],
-			[2023, 8325, 'C'],
-			[2025, 28355, 'C']
+		for (const [id, year, perUsd, tier] of [
+			['X-KPL', 2003, 778.5, 'D'],
+			['X-KPL', 2009, 3824, 'D'],
+			['KPW', 2010, 1260, 'D'],
+			['KPW', 2014, 7990, 'C'],
+			['KPW', 2023, 8325, 'C'],
+			['KPW', 2025, 28355, 'C']
 		] as const) {
-			const r = run(perUsd, 'KPW', year, 'USD', year, 'cti');
+			const r = run(perUsd, id, year, 'USD', year, 'cti');
 			near(amount(r), 1, 1e-4);
 			expect(r.ok && r.tier).toBe(tier);
 		}
 	});
 
 	it('says what the official rate was, and that the older won is another one', () => {
-		const s = history.fx.KPW!;
-		const note = (y: number) =>
+		const note = (y: number, s = history.fx.KPW!) =>
 			history.notes![s.segments.find(([from, to]) => from <= y && y <= to)![4]!]!;
-		expect(note(2009)).toMatch(/official rate was 139.*100 of them became one new won/);
+		expect(note(2009, history.fx['X-KPL']!)).toMatch(
+			/official rate was 139.*100 of them became one new won/
+		);
 		expect(note(2025)).toMatch(/AsiaPress.*Daily NK’s reports give 28,966/);
 	});
 
@@ -9181,6 +9182,39 @@ describe('golden: North Korea’s markets (R-008, R-021)', () => {
 		const first = run(790, 'KPW', 2010, 'KPW', 2011, 'rice');
 		expect(first.ok && first.tier).toBe('D');
 		// 2009's prices are in the old won.
-		expect(run(1, 'KPW', 2009, 'KPW', 2011, 'rice').ok).toBe(false);
+		expect(run(1, 'X-KPL', 2009, 'KPW', 2011, 'rice').ok).toBe(false);
+	});
+
+	it('gives the won of 1959–2009 an entry of its own, 100 to the one after it', () => {
+		expect(history.lineage).toContainEqual(
+			expect.objectContaining({ from: 'X-KPL', to: 'KPW', date: '2009-11-30', ratio: 100 })
+		);
+		expect(history.fx.KPW!.start).toBe(2010);
+	});
+});
+
+describe('golden: Haiti’s paper gourde, 1895–1919 (2026-12-25)', () => {
+	it('takes the premium on American gold on top of the dollar', () => {
+		for (const [year, gourdes, tier] of [
+			[1895, 1.17, 'D'],
+			[1904, 5, 'C'],
+			[1905, 6.225, 'C'],
+			[1908, 7.42, 'C'],
+			[1911, 4.4529, 'C'],
+			[1912, 4.5, 'D'],
+			[1913, 4.25, 'C'],
+			[1919, 5, 'B']
+		] as const) {
+			const r = run(1, 'USD', year, 'HTG', year, 'cti');
+			near(amount(r), gourdes, 1e-4);
+			expect(r.ok && r.tier, String(year)).toBe(tier);
+		}
+	});
+
+	it('shows the years between known rates as orders of magnitude at best', () => {
+		for (const year of [1890, 1900, 1915]) {
+			const r = run(1, 'USD', year, 'HTG', year, 'cti');
+			expect(!r.ok || r.tier === 'E', String(year)).toBe(true);
+		}
 	});
 });

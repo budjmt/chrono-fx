@@ -105,8 +105,8 @@ describe('the market’s yearly averages', () => {
 	});
 
 	it('pins the figures, and starts where market and official rates were close', () => {
-		const of = (id: string, from: number) =>
-			Array.from({ length: 2026 - from }, (_, i) => yearly(id, from + i)!.value);
+		const of = (id: string, from: number, to = 2025) =>
+			Array.from({ length: to + 1 - from }, (_, i) => yearly(id, from + i)!.value);
 		const close = (got: number[], want: number[]) =>
 			want.forEach((w, i) => expect(Math.abs(got[i]! / w - 1)).toBeLessThan(1e-3));
 		close(of('MWK', 2019), [745.541, 833.5, 918.9, 1264.8, 1744.25, 2966.67, 4058.33]);
@@ -128,10 +128,8 @@ describe('the market’s yearly averages', () => {
 		close(of('TMT', 2016), [3.5, 6.6, 16.5, 18, 21, 31.25, 19, 19.5, 19.5, 19.5]);
 		// 2020 is the companies' rate, with its own note.
 		close(of('CUP', 2020), [1, 56, 121, 212, 325, 375]);
-		close(
-			of('KPW', 2002),
-			[150, 778.5, 1333, 2470, 2825, 3300, 3200, 3824, 1260, 3210, 5320, 8320, 7990]
-		);
+		close(of('X-KPL', 2002, 2009), [150, 778.5, 1333, 2470, 2825, 3300, 3200, 3824]);
+		close(of('KPW', 2010), [1260, 3210, 5320, 8320, 7990]);
 		close(of('KPW', 2015), [8370, 8190, 8070, 8130, 8120, 7980, 5850, 7310, 8325, 13709, 28355]);
 		close(of('SDG', 2022), [546.759, 723.333, 1947.5, 2940.25]);
 	});

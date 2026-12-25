@@ -399,18 +399,20 @@ const YEARS: Record<
 		2024: eclac(2024, 325),
 		2025: eclac(2025, 375, ' to November')
 	},
-	// July 2002: 150 on the market and officially. The chart's 2014–19 average 8,145, against the 8,150
-	// printed (p. 116), its 2023 8,325 against 8,332, and its 2022 7,308 against the 7,302 that the printed
-	// rise to 2023 gives. AsiaPress's own reports average 8,501, 8,224, 5,968 and 7,221 for 2019–22: within
-	// 5% of it. In 2010 the monthly rate went from about 200 to 2,000, and the rice line is near the axis.
-	KPW: {
+	'X-KPL': {
 		2003: readings(778.5, 'in April and July 2003, 670 and 887 won', 150),
 		2004: readings(1333, 'in March and August 2004, 1,200 and 1,466 won', 150),
 		2005: readings(2470, 'in June and August 2005, 2,500 and 2,440 won', 138),
 		2006: readings(2825, 'in April and December 2006, 2,500 and 3,150 won', 141),
 		2007: readings(3300, 'in October 2007', 139),
 		2008: readings(3200, 'in May 2008', 139),
-		2009: readings(3824, 'in October 2009', 139),
+		2009: readings(3824, 'in October 2009', 139)
+	},
+	// July 2002: 150 on the market and officially. The chart's 2014–19 average 8,145, against the 8,150
+	// printed (p. 116), its 2023 8,325 against 8,332, and its 2022 7,308 against the 7,302 that the printed
+	// rise to 2023 gives. AsiaPress's own reports average 8,501, 8,224, 5,968 and 7,221 for 2019–22: within
+	// 5% of it. In 2010 the monthly rate went from about 200 to 2,000, and the rice line is near the axis.
+	KPW: {
 		2010: kdiChart(
 			1260,
 			101,

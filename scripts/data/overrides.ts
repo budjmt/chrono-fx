@@ -1991,6 +1991,10 @@ export const ARTICLES: Record<string, Citation> = {
 		'Venezuelan bolívar',
 		'On 20 August 2018, the Maduro government launched the new sovereign bolívar currency, with Bs.S 1 worth Bs.F 100,000.'
 	),
+	'X-KPL': wiki(
+		'North Korean won',
+		'In February 1959, the second North Korean won was introduced, equal to 100 old won.'
+	),
 	'X-SYL': wiki(
 		'Syrian pound',
 		'In August 2025, it was announced that the Syrian government would revalue the currency by removing two zeros and issuing new banknotes by December.'
@@ -13940,6 +13944,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'700원의 현금'
 		)
 	},
+	'X-KPL': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'근로자 (Kulloja, Pyongyang), March 1961, farmers’ shares of cash, p. 50',
+			'https://archive.org/details/kulloja-1961.03/page/n26',
+			'700원의 현금'
+		)
+	},
 	// R-056
 	'X-KRY': {
 		position: 'after',
@@ -21255,6 +21268,27 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-056
 	KPW: {
+		symbol: '원',
+		cite: read(
+			'근로자 (Kulloja, Pyongyang), March 1961, farmers’ shares of cash, p. 50',
+			'https://archive.org/details/kulloja-1961.03/page/n26',
+			'700원의 현금'
+		),
+		also: [
+			read(
+				'조선 (Choson, Pyongyang), May 1961, the state budget, p. 1',
+				'https://archive.org/details/choson-1961.05/page/n1',
+				'수입은 23억 5천 988만 3천 원'
+			),
+			read(
+				'근로자 (Kulloja, Pyongyang), May 1960, back cover, the price of a book',
+				'https://archive.org/details/kulloja-1960.05/page/n34',
+				'값 2 원 50 전'
+			)
+		],
+		note: 'North Korean print writes the word after the amount; “₩” was not found in it.'
+	},
+	'X-KPL': {
 		symbol: '원',
 		cite: read(
 			'근로자 (Kulloja, Pyongyang), March 1961, farmers’ shares of cash, p. 50',

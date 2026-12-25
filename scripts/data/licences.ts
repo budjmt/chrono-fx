@@ -486,7 +486,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	{
 		licence: 'Public domain (US federal government work)',
 		read: 'history.state.gov/about/faq: “Information in FRUS is in the public domain”',
-		ids: ['lineage-d122']
+		ids: ['lineage-d122', 'event-frus-1919-v2-314']
 	},
 	{
 		licence: 'Public domain (US federal government work)',

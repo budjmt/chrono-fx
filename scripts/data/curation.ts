@@ -76,6 +76,7 @@ import {
 } from './sources/second-pass-prices.js';
 import { CUBA_NOTE_YEARS } from './sources/cuba-notes.js';
 import { DENIZET_1861 } from './sources/guadeloupe-carried.js';
+import { FIVE_GOURDES } from './sources/haiti-fx.js';
 import { DOLLARS_PER_POUND, haitiWarYear } from './sources/haiti-war.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
@@ -7020,9 +7021,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'HTG',
 		to: 'X-FRR',
 		ratio: 0.2,
-		years: [1881, 1912],
+		years: [1881, 1883],
 		tier: 'C',
-		note: 'Derived from a fixed rate. In 1881 the gourde was linked to the French franc at 5 francs to the gourde, and coining resumed. Haiti’s paper money often traded below it, so the par is the legal value.',
+		note: 'Derived from a fixed rate. In 1881 the gourde was linked to the French franc at 5 francs to the gourde, and coining resumed. Paper money was issued again from 1884, and lost value.',
 		cite: wiki('Haitian gourde', [
 			'In 1881, the gourde was linked to the French franc',
 			'coin production recommenced'
@@ -9492,12 +9493,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'HTG',
 		to: 'USD',
 		ratio: 5,
-		years: [1913, 1949],
-		note: 'Derived from a fixed rate. The gourde was fixed at five to the US dollar.',
-		cite: wiki(
-			'Haitian gourde',
-			'In 1912, the gourde was pegged to the US dollar at a value of G 5 to US$1.'
-		)
+		years: [1919, 1949],
+		note: 'Derived from a fixed rate. The bank and Haiti agreed on 12 April 1919 to exchange gourdes at five to the US dollar. Wikipedia dates this rate to 1912, but Haiti’s money law of 1913 used four and a half.',
+		cite: FIVE_GOURDES
 	},
 	{
 		id: 'GTQ',
@@ -10669,7 +10667,7 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			])
 		},
 		{
-			ids: ['KPW'],
+			ids: ['X-KPL'],
 			from: 1978,
 			to: 2000,
 			cite: wiki(

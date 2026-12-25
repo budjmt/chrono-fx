@@ -2397,6 +2397,32 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archivaria.ca/index.php/archivaria/article/view/12649'
 		}
 	},
+	'us-mint-haiti': {
+		id: 'us-mint-haiti',
+		name: 'US Director of the Mint, annual reports 1905–1914: the premium on gold in Haiti',
+		url: 'https://archive.org/details/annualreportofdi1909unit',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			title: 'Annual Report of the Director of the Mint',
+			detail: '1905–1914: “Haiti. Answers to interrogatories”, for 1904–1911 and 1913',
+			url: 'https://archive.org/details/annualreportofdi1909unit'
+		}
+	},
+	'syb-1896-haiti': {
+		id: 'syb-1896-haiti',
+		name: 'The Statesman’s Year-Book 1896: Haiti’s gourde',
+		url: 'https://archive.org/details/statesmansyearbo1896londuoft',
+		license: 'Public domain (published 1896)',
+		ref: {
+			type: 'book',
+			date: '1896',
+			title: 'The Statesman’s Year-Book 1896',
+			detail: 'Haiti, p. 664',
+			url: 'https://archive.org/details/statesmansyearbo1896londuoft'
+		}
+	},
 	'cia-north-korea-1957': {
 		id: 'cia-north-korea-1957',
 		name: 'CIA, The Foreign Trade of North Korea 1946–56 (1957), and its estimate of the national product (1959): won to the dollar',

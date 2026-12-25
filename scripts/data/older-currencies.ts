@@ -1775,7 +1775,7 @@ export const OLDER: OlderCurrency[] = [
 			'North Korean won',
 			"the Central Bank of the Democratic People's Republic of Korea was established on 6 December 1947 and the first North Korean won was issued."
 		),
-		successors: [{ to: 'KPW', date: '1959-02', ratio: 100, article: 'North Korean won' }]
+		successors: [{ to: 'X-KPL', date: '1959-02', ratio: 100, article: 'North Korean won' }]
 	},
 	{
 		id: 'X-LVU',

@@ -1394,6 +1394,11 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The new pound is worth 100 old ones; the code SYP was kept'
 	}),
+	// North Korea. The won of 2009 kept the code KPW (X-KPL in PRE_ISO).
+	link('X-KPL', 'KPW', '2009-11-30', 100, 'B', {
+		...WIKI('North Korean won', '2026-12-25'),
+		note: 'The new won was worth 100 old ones: 1,000-won notes were exchanged for 10-won notes, up to a limit for each person; the code KPW was kept'
+	}),
 	// Zimbabwe. The central bank never adopted the code ZWN for the second dollar, and ZWL was used
 	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWF in PRE_ISO). In between, amounts
 	// were in US dollars, which the catalog has as X-USD-ZW so that they follow Zimbabwe's prices.
@@ -7105,6 +7110,20 @@ export const PRE_ISO: Currency[] = [
 		kind: 'national',
 		economy: 'SY'
 	},
+	// The North Korean won until November 2009: the one that replaced it, 100 times larger, kept its code.
+	{
+		id: 'X-KPL',
+		name: 'North Korean won (1959–2009)',
+		aliases: ['North Korea', 'DPRK', 'won', 'chon', '원', 'old won', 'KPW'],
+		symbol: '₩',
+		minorUnits: 2,
+		issuers: ['KP'],
+		region: 'asia',
+		validFrom: 1959,
+		validTo: 2009,
+		kind: 'national',
+		economy: 'KP'
+	},
 	// ISO 4217 assigned ZWN to the second dollar, but the central bank never used it and CLDR omits it.
 	{
 		id: 'X-ZWN',
@@ -7399,9 +7418,10 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// the mark in 1995 (Dayton) and ends the dinar in 1997.
 	BAM: { validFrom: 1998 },
 	BAN: { validTo: 1998 },
-	// CLDR dates a code, not the units it stood for (X-VEL, X-SYL, X-ZWN and X-ZWF above).
+	// CLDR dates a code, not the units it stood for (X-VEL, X-SYL, X-KPL, X-ZWN and X-ZWF above).
 	VES: { validFrom: 2021 },
 	SYP: { validFrom: 2026 },
+	KPW: { validFrom: 2009 },
 	ZWD: { validTo: 2006 },
 	ZWL: { validFrom: 2019 },
 	// R-091: the years these older moneys came into use, where their data begin later (they were in

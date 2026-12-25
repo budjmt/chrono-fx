@@ -16,6 +16,7 @@ import { ASIA_AFRICA_EVENTS } from './currency-events-asia-africa.js';
 import { EARLY_EVENTS } from './currency-events-early.js';
 import { ENDED_EUROPE_EVENTS } from './currency-events-ended-europe.js';
 import { MODERN_EVENTS } from './currency-events-modern.js';
+import { FIVE_GOURDES } from './sources/haiti-fx.js';
 import { OFFICIAL_EVENTS as R100_EVENTS } from './currency-events-official.js';
 
 /** R-100's, R-117's, R-125's and R-126's, which share a shape. */
@@ -1312,17 +1313,14 @@ const EVENTS = [
 	event(
 		{
 			currency: 'HTG',
-			date: '1912',
+			date: '1919-04-12',
 			kind: 'peg',
 			rate: 5,
 			against: 'USD',
-			text: 'The gourde pegged to the US dollar at 5 to 1.',
-			tier: 'B'
+			text: 'The gourde made exchangeable at 5 to the US dollar.',
+			tier: 'A'
 		},
-		wiki(
-			'Haitian gourde',
-			'In 1912, the gourde was pegged to the US dollar at a value of G 5 to US$1.'
-		)
+		FIVE_GOURDES
 	),
 	event(
 		{

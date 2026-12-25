@@ -2131,6 +2131,74 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/in.ernet.dli.2015.43819',
 		text: 'https://archive.org/download/in.ernet.dli.2015.43819/2015.43819.People-Of-Tibet_djvu.txt'
 	},
+	// Haiti's gourde (sources/haiti-fx.ts): the consuls' answers to the Mint's yearly questions.
+	'mint-haiti-1904': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1905), “Haiti. Answers to interrogatories, 1904”',
+		url: 'https://archive.org/details/annualreportofdi1905unit_n6f2',
+		text: 'https://archive.org/download/annualreportofdi1905unit_n6f2/annualreportofdi1905unit_n6f2_djvu.txt'
+	},
+	'mint-haiti-1905': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1906), “Haiti. Answers to interrogatories, 1905”',
+		url: 'https://archive.org/details/annualreportofdi1906unit_u4f6',
+		text: 'https://archive.org/download/annualreportofdi1906unit_u4f6/annualreportofdi1906unit_u4f6_djvu.txt'
+	},
+	'mint-haiti-1906': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1907), “Haiti. Answers to interrogatories, 1906”',
+		url: 'https://archive.org/details/annualreportofdi1907unit_k0u6',
+		text: 'https://archive.org/download/annualreportofdi1907unit_k0u6/annualreportofdi1907unit_k0u6_djvu.txt'
+	},
+	'mint-haiti-1907': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1908), “Haiti. Answers to interrogatories, 1907”',
+		url: 'https://archive.org/details/annualreportofdi1908unit_g7y7',
+		text: 'https://archive.org/download/annualreportofdi1908unit_g7y7/annualreportofdi1908unit_g7y7_djvu.txt'
+	},
+	'mint-haiti-1908': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1909), “Haiti. Answers to interrogatories, 1908”',
+		url: 'https://archive.org/details/annualreportofdi1909unit',
+		text: 'https://archive.org/download/annualreportofdi1909unit/annualreportofdi1909unit_djvu.txt'
+	},
+	'mint-haiti-1909': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1910), “Haiti. Answers to interrogatories, 1909”',
+		url: 'https://archive.org/details/AnnualReportOfTheDirectorOfTheMint1910',
+		text: 'https://archive.org/download/AnnualReportOfTheDirectorOfTheMint1910/Annual_Report_of_the_Director_of_the_Mint-1910_djvu.txt'
+	},
+	'mint-haiti-1910': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1911), “Haiti. Answers to interrogatories, 1910”',
+		url: 'https://archive.org/details/annualreportofdi1911unit',
+		text: 'https://archive.org/download/annualreportofdi1911unit/annualreportofdi1911unit_djvu.txt'
+	},
+	'mint-haiti-1911': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1912), “Haiti. Answers to interrogatories, 1911”',
+		url: 'https://archive.org/details/annualreportofdi1913unit_e1p6',
+		text: 'https://archive.org/download/annualreportofdi1913unit_e1p6/annualreportofdi1913unit_e1p6_djvu.txt'
+	},
+	'mint-haiti-1912': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1913), “Haiti. Answers to interrogatories, 1912”',
+		url: 'https://archive.org/details/annualreportofdi1913unit_a1e0',
+		text: 'https://archive.org/download/annualreportofdi1913unit_a1e0/annualreportofdi1913unit_a1e0_djvu.txt'
+	},
+	'mint-haiti-1913': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1914), “Haiti. Answers to interrogatories, 1913”',
+		url: 'https://archive.org/details/annualreportofdi1914unit_s5p7',
+		text: 'https://archive.org/download/annualreportofdi1914unit_s5p7/annualreportofdi1914unit_s5p7_djvu.txt'
+	},
+	'frus-1919-v2-314': {
+		citation:
+			'US Department of State, Foreign Relations of the United States 1919, vol. II, document 314 (Convention of 12 April 1919)',
+		url: 'https://history.state.gov/historicaldocuments/frus1919v02/d314',
+		text: 'https://history.state.gov/historicaldocuments/frus1919v02/d314',
+		html: true
+	},
 	'frus-1943-v4-983': {
 		citation:
 			'US Department of State, Foreign Relations of the United States 1943, vol. IV, document 983 (15 December 1943)',

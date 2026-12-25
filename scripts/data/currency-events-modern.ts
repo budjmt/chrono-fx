@@ -1820,7 +1820,7 @@ export const MODERN_EVENTS: OfficialEvent[] = [
 	{
 		record: 'R117-KPW-2002',
 		event: {
-			currency: 'KPW',
+			currency: 'X-KPL',
 			date: '2002',
 			kind: 'devaluation',
 			tier: 'B',

@@ -4143,3 +4143,32 @@ prices are **derived** as value over weight:
 - **Rates.** 1909–1919: 0.45 to the Indian rupee, **derived** as 3 ÷ 6⅔, from Walsh's 3 tangkas to the rupee in 1906 and Wikipedia's 6⅔ tangkas to the srang, C. 1959: 50 to the yuan, the rate at which the notes were called in, C. No rate for 1920–58: Bell has the tangka between 3⅓ and 7 to the rupee in the 1920s, and nothing read gives the notes' rate.
 - **Links**, for display only: tangka → srang (6⅔, 1909) and srang → renminbi (50, 1959). They replace the tangka's own link to the renminbi.
 - **No sign:** no Tibetan document of the time has been read for one.
+
+### Quality sweep: the older North Korean won and Haiti's paper gourde (2026-12-25)
+
+A check of every entry for contradictions in dates, changeovers, names, pictures, texts and jumps in value. Most jumps are real and
+already explained in their notes. What it changed:
+
+- **North Korean won of 1959–2009** (`X-KPL`), a new entry. The won of 30 November 2009 was worth 100 of them, but one entry (`KPW`) held both, so its
+  rates fell from 3,824 to 1,260 to the dollar between 2009 and 2010. The code stays with the new won, as Syria's does. B: Wikipedia ("₩1,000 notes for
+  ₩10 notes"); no official text of the reform was found. The rates themselves are unchanged.
+- **Haitian gourde** (`HTG`), 1884–1918. The app had the legal par of 5 francs to 1912 (about 1.04 to the dollar), then 5 to the dollar from 1913. Paper
+  money was issued again from 1884 (Conant 1915, p. 529) and lost most of its value. Now the par stops in 1883, and the rates are **derived** from
+  the premium on American gold:
+
+  | Year       | 1895 | 1904 | 1905  | 1906 | 1907 | 1908 | 1909 | 1910 | 1911   | 1913 |
+  | ---------- | ---- | ---- | ----- | ---- | ---- | ---- | ---- | ---- | ------ | ---- |
+  | Premium, % | 17   | 400  | 522.5 | 433  | 407  | 642  | 525  | 429  | 345.29 | 325  |
+  | To the $   | 1.17 | 5.00 | 6.23  | 5.33 | 5.07 | 7.42 | 6.25 | 5.29 | 4.45   | 4.25 |
+  - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895, the Statesman's Year-Book of 1896 (p. 664), which doesn't
+    name the year, D. 1912, the 4½ gourdes at which the money law of 1913 withdrew the notes, D. All read in archive.org's text, not on the page images.
+  - **"400 per cent" means 5 gourdes, not 4.** The report on 1905 puts 1,312,344 gourdes burned at "about $223,000" (5.9) and 1,904,480 burned to August 1906 at
+    $342,800 (5.6, above that year's highest premium, 522, read as a price), and the gourde in August 1906 at "about 19 cents" (5.3).
+  - **Against it:** the Statesman's Year-Book of 1913 has "at present about 1s. 4d." (3 to the dollar), "average last five years 10d." (4.9).
+  - **Five to the dollar** dates from the convention of 12 April 1919 (FRUS 1919, vol. II, document 314). Wikipedia says 1912. American officers had used
+    five since 1915, by later testimony to the Senate; no yearly rate for 1914–18 was found. A Haitian economist gives 9.50 on 28 July 1915.
+  - **Not read:** Frédéric Marcelin's _Le général Nord Alexis_ on Gallica, which refuses automated reading. He was finance minister, and could fill 1896–1903.
+
+- **Quotations** for six entries that had neither an article nor one: `X-BRU`, `X-BZH`, `X-IDV`, `X-ITF`, `X-VAT`, `X-XRP`. Twelve still have none:
+  `X-BZC`, `X-COA`, `X-ETS`, `X-INJ`, `X-INQ`, `X-INS`, `X-ITC`, `X-JPS`, `X-MDT`, `X-TRR`, `X-XWA`, `X-YUL`. `X-MDR` and `X-SOH` have none by decision
+  (docs/sensitivities.md).

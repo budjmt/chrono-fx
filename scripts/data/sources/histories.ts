@@ -614,6 +614,85 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	// The quality sweep of 2026-12-25: entries that had neither an article nor a quotation.
+	{
+		id: 'X-BRU',
+		excerpts: [
+			en(
+				wiki(
+					'Unidade real de valor',
+					'Its main purpose was to establish a parallel currency to the cruzeiro real, free from the effects of inertial inflation on the latter, which exceeded 1,200% per year prior to the implementation of the new currency, the real.'
+				)
+			),
+			en(
+				wiki(
+					'Unidade real de valor',
+					'URVs were quoted in cruzeiros reais and its intrinsic value was pegged to three price indices and had a fixed parity of 1-to-1 to the daily U.S. dollar exchange rate. The exchange rate of URVs to cruzeiros reais was recalculated and published daily by the government.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BZH',
+		excerpts: [
+			en(
+				wiki(
+					'Belize dollar',
+					'In the wake of the international silver crisis of 1873 the silver peso of neighbouring Guatemala drove the British currency out of circulation. In an attempt to return British Honduras to the gold standard, and influenced by the fact that most imports were coming from New Orleans in the United States, a new currency was introduced into British Honduras based on the US dollar, bringing British Honduras into line with Canada.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-IDV',
+		excerpts: [
+			en(
+				wiki(
+					'Netherlands Indies guilder',
+					'As the silver Indian rupee was a popular coin locally (reduced in value from 30 to 27 stuivers in 1735), a local version of it was issued in 1747'
+				)
+			),
+			en(
+				wiki(
+					'Netherlands Indies guilder',
+					'The Batavian mint once again struck the silver rupee from 1764 to 1767, valued at 30 stuivers, but in early 1768 production ceased as enough silver coinage had been produced.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITF',
+		excerpts: [
+			en(
+				wiki(
+					'Principality of Lucca and Piombino',
+					'The principality adopted the French franc as its currency, though few special local coins were minted.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-VAT',
+		excerpts: [
+			en(
+				wiki(
+					'Tobacco in the American colonies',
+					'In 1713, the General Assembly (under the leadership of Governor Alexander Spotswood) passed a Tobacco Act requiring the inspection of all tobacco intended for export or for use as legal tender.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XRP',
+		excerpts: [
+			en(
+				wiki(
+					'Ragusan perpera',
+					'The subunits were Ragusan denars (one perpera equalled 12 denars) and Ragusan soldi (72 soldi for one perpera).'
+				)
+			)
+		]
+	},
 	{
 		// R-096: the money of the governments of 1918–1920 without an article of their own.
 		id: 'X-RUN',

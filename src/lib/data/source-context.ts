@@ -145,6 +145,12 @@ export const CONTEXT: Record<
 		context:
 			'The date the yen was left to float, 14 February 1973, from the Japanese finance ministry’s history of its policy, marked on the currency’s line.'
 	},
+	'event-frus-1919-v2-314': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The agreement of 12 April 1919 between Haiti, its bank and the United States, which made the gourde exchangeable at five to the dollar, marked on the currency’s line.'
+	},
 	'event-cbbelize-peg-50': {
 		group: 'lineage',
 		tier: 'A',
@@ -3788,6 +3794,18 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'A historian’s article in the Canadian archivists’ journal on the moneys of account of British North America. It gives the legal and customary pars, and only averages of the commercial exchange, so a rate taken from it is a par rather than a quotation of the year.'
+	},
+	'us-mint-haiti': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The US Mint asked every country each year how much more than the local money American gold cost. In Haiti it cost several times the legal price, because the government kept printing paper gourdes.'
+	},
+	'syb-1896-haiti': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A British yearbook’s short entry on Haiti. It gives one average premium for American money and doesn’t say which year it is for.'
 	},
 	'cia-north-korea-1957': {
 		group: 'fx',

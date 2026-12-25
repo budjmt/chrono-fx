@@ -125,7 +125,7 @@ export const UN_FILLS: {
 	// R-010: the UN's first figure is the noncommercial rate, not the nominal one before it.
 	{
 		country: 'D.P.R. of Korea',
-		id: 'KPW',
+		id: 'X-KPL',
 		years: [1970, 1970],
 		tier: 'C',
 		note: 'The UN’s figures start here, at the noncommercial rate for dealings with capitalist countries; the nominal rate of the years before was 1.20 won to the dollar. The won couldn’t be freely exchanged, so it says little about what money was worth.',
@@ -136,10 +136,10 @@ export const UN_FILLS: {
 			])
 		]
 	},
-	{ country: 'D.P.R. of Korea', id: 'KPW', years: [1971, 2001], tier: 'C', note: CONTROLLED },
+	{ country: 'D.P.R. of Korea', id: 'X-KPL', years: [1971, 2001], tier: 'C', note: CONTROLLED },
 	{
 		country: 'D.P.R. of Korea',
-		id: 'KPW',
+		id: 'X-KPL',
 		years: [2002, 2002],
 		tier: 'D',
 		note: 'The official rate. It was raised to the market’s level in the summer, but by April 2003 a dollar cost 670 won on the market.'
@@ -147,8 +147,15 @@ export const UN_FILLS: {
 	{
 		// The market's rates take these years (market-years.ts).
 		country: 'D.P.R. of Korea',
+		id: 'X-KPL',
+		years: [2003, 2009],
+		tier: 'D',
+		note: 'The official rate. Markets in North Korea quote a dollar at many times this price.'
+	},
+	{
+		country: 'D.P.R. of Korea',
 		id: 'KPW',
-		years: [2003, 2024],
+		years: [2010, 2024],
 		tier: 'D',
 		note: 'The official rate. Markets in North Korea quote a dollar at many times this price.'
 	},

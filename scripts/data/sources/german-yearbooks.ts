@@ -206,7 +206,7 @@ const RATES: {
 		what: 'The official rate, 4 tögrögs to the dollar (p. 86*).'
 	},
 	{
-		id: 'KPW',
+		id: 'X-KPL',
 		years: [1959, 1969],
 		perUsd: 400 / 333,
 		source: 'stjb-ddr-1970',
