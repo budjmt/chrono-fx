@@ -37,10 +37,10 @@ describe('coverage', () => {
 
 	it('doesn’t depend on either side’s year, nor work it out again', () => {
 		const s = make('from=X-ITO&fromYear=1800&to=X-ITN&toYear=1800');
-		const before = s.coverage('from', 1500, 2026);
+		const before = s.coverage('from', 1750, 1850);
 		s.setYear('from', 1790);
 		s.setYear('to', 1820);
-		expect(s.coverage('from', 1500, 2026)).toBe(before);
+		expect(s.coverage('from', 1750, 1850)).toBe(before);
 	});
 
 	it('is as against today where the other side is still in use', () => {

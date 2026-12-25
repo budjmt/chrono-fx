@@ -60,6 +60,25 @@ describe('currencies named in text', () => {
 		expect(found('the assignats of 1792')).toEqual(['assignats=X-FRA']);
 	});
 
+	it('takes the first of a name where the text says "first the …, then"', () => {
+		const text =
+			'Since 1905, dollars have circulated on Tobago, first the Trinidad and Tobago dollar, then the British West Indies dollar, before the Trinidad and Tobago dollar was reintroduced.';
+		expect(found(text, [], 'X-TTB').filter((f) => f.startsWith('Trinidad'))).toEqual([
+			'Trinidad and Tobago dollar=X-TTD',
+			'Trinidad and Tobago dollar=TTD'
+		]);
+	});
+
+	it('takes the kuruş for the Ottoman lira’s hundredth from 1844', () => {
+		expect(found('the same weight as the Ottoman 20 kuruş coin', [], 'X-SAH')).toEqual([
+			'kuruş=X-OTL'
+		]);
+		expect(found('at a rate of 6 phoenixes = 1 kuruş', [], 'X-GRP')).toEqual(['kuruş=X-OTK']);
+		// The page's own money.
+		for (const page of ['TRY', 'X-OTL'])
+			expect(found('One lira is divided into 100 kuruş.', [], page)).toEqual([]);
+	});
+
 	it('leaves a unit’s bare name in a passage about much earlier years', () => {
 		expect(found('In 1380 there were new coins. There were gold dobra, worth 6 libras.')).toEqual(
 			[]

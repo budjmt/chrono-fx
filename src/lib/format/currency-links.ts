@@ -98,7 +98,10 @@ const NAMESAKES: Record<string, CurrencyId[]> = {
 	'Syrian lira': ['SYP', 'X-LSP'],
 	'Taiwan dollar': ['TWD', 'X-TWL'],
 	'Bosnian dinar': ['BAD', 'BAN'],
-	'Mexican dollar': ['MXP']
+	'Mexican dollar': ['MXP'],
+	// A coin of its own to 1843, then a hundredth of the Ottoman lira and the Turkish.
+	kuruş: ['X-OTK', 'X-OTL'],
+	'Ottoman kuruş': ['X-OTK', 'X-OTL']
 };
 
 /** Names several currencies carried, none of them more than the others: settled only by years. */
@@ -255,6 +258,22 @@ const YEAR =
 /** Words before a name that say which of several of that name it is, which only years can settle. */
 const WHICH = /\b(?:first|second|third|fourth|fifth|old|new|later|earlier|previous)\s+$/i;
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth'];
+
+/** "First the Trinidad and Tobago dollar, then …": the first of that name. */
+const FIRST_THE = /\bfirst\s+the\s+$/i;
+/** "… before the Trinidad and Tobago dollar was reintroduced": the one still in use. */
+const AGAIN_AFTER = /^\s+(?:was|were)\s+(?:reintroduced|restored)\b/i;
+
+/** Currencies whose own pages use a unit's bare name for their own money: it is left plain there. */
+const OWN_UNIT: Record<string, readonly CurrencyId[]> = {
+	kuruş: ['X-OTK', 'X-OTL', 'TRL', 'TRY']
+};
+
+/** "The Ottoman 20 kuruş coin" is of the Ottoman kuruş: a unit's name with the adjective before its amount. */
+const counted = (before: string, key: string): string => {
+	const adjective = key.includes(' ') ? undefined : /(\p{Lu}\p{L}+)\s+\d+\s+$/u.exec(before)?.[1];
+	return adjective === undefined ? '' : keyFor(`${adjective} ${key}`);
+};
 
 /** What came before a name says it is the one a change ended ("replaced the …") or began. */
 const BEGAN =
@@ -504,6 +523,8 @@ export class CurrencyNames {
 			/** The year of "the 1990 version of", and whether it is "the current" one. */
 			version: number | undefined;
 			current: boolean;
+			/** "First the …, then": the first of that name, whatever the sentence's years. */
+			firstOf: boolean;
 			/** A word explained in brackets ("The złoty (Polish: …"): the page's, or nothing. */
 			gloss: boolean;
 			/** The sentence's years, the nearest to the name first. */
@@ -564,7 +585,11 @@ export class CurrencyNames {
 		const real = cands.filter(([e, c]) => c.kind !== 'title' || e !== page);
 		const span = (e: CurrencyId) => this.#span.get(e) ?? [-Infinity, Infinity];
 		// "The first South Korean won": the first of that name by its years.
-		const nth = context.which ? ORDINALS.indexOf(context.which.toLowerCase()) : -1;
+		const nth = context.firstOf
+			? 0
+			: context.which
+				? ORDINALS.indexOf(context.which.toLowerCase())
+				: -1;
 		const byOrder =
 			nth >= 0 && nth < cands.length
 				? [...cands].sort(([a], [b]) => span(a)[0] - span(b)[0])[nth]![1].id
@@ -615,6 +640,7 @@ export class CurrencyNames {
 				one(cands.filter(([e]) => about.has(e))) ??
 				(own ? best.get(page)!.id : undefined) ??
 				byLineage() ??
+				(context.firstOf ? byOrder : undefined) ??
 				(context.version !== undefined
 					? (one(cands.filter(([e]) => span(e)[0] === context.version)) ??
 						one(cands.filter(([e]) => Math.abs(span(e)[0] - context.version!) <= 1)))
@@ -745,11 +771,14 @@ export class CurrencyNames {
 				(other !== undefined && (except === other || near.includes(other))
 					? new Map<CurrencyId, Kind>([[other, 'own']])
 					: undefined) ??
+				this.#names.get(counted(text.slice(0, words[i]!.start), key)) ??
 				this.#names.get(key) ??
 				(key.endsWith('s') ? this.#names.get(key.slice(0, -1)) : undefined) ??
 				(key.endsWith('es') ? this.#names.get(key.slice(0, -2)) : undefined) ??
 				this.#names.get(singular(key) ?? '');
 			if (!ids) continue;
+			if (except !== undefined && OWN_UNIT[words[i]!.raw]?.includes(except) && end === i)
+				return { id: except, count: 1 };
 			// Part of a longer term ("Syro-Lebanese pound", "Indo-Sasanian") is not this name.
 			if (
 				/\p{L}-$/u.test(text.slice(0, words[i]!.start)) ||
@@ -772,7 +801,8 @@ export class CurrencyNames {
 						? 'ended'
 						: undefined,
 				version: ((v) => (v ? Number(v[1]) : undefined))(VERSION.exec(before)),
-				current: CURRENT.test(before),
+				firstOf: FIRST_THE.test(before) && /^,\s+then\b/i.test(text.slice(words[end]!.end)),
+				current: CURRENT.test(before) || AGAIN_AFTER.test(text.slice(words[end]!.end)),
 				gloss: /^\s*\((?:\p{Lu}[\p{Ll}-]+:|;|alternative|lit\.|sign)/u.test(
 					text.slice(words[end]!.end)
 				),
