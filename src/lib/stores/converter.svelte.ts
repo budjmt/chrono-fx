@@ -377,12 +377,11 @@ export class ConverterState {
 		}
 		const e = this.episode(side);
 		if (year === undefined || !month || !e || !this.monthsOn(side).includes(month)) return [];
-		const daily =
-			this.monthly?.days?.[this.codeIn(side, year)] ?? dailyOf(this.monthly, e.economy)?.[1];
-		if (!daily) return [];
-		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) =>
-			dayPointAt(daily, { year, month, day })
-		);
+		const own = this.monthly?.days?.[this.codeIn(side, year)];
+		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) => {
+			const p = { year, month, day };
+			return own ? dayPointAt(own, p) : dailyOf(this.monthly, e.economy, p);
+		});
 	}
 
 	/** The months of a side's year with days to choose from, known before the days are loaded. */

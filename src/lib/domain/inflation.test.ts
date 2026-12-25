@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { history } from '#lib/test/fixtures.js';
-import type { History } from './types.js';
-import { latestYear, priceRatio } from './inflation.js';
+import type { History, Monthly, Period } from './types.js';
+import { dailyOf, latestYear, pricePeriod, priceRatio } from './inflation.js';
 
 const withGap = (gap: number): History => {
 	const values = [100, ...Array(gap).fill(null), 200];
@@ -93,5 +93,48 @@ describe('priceRatio', () => {
 describe('latestYear', () => {
 	it('is the last year with data', () => {
 		expect(latestYear(history, 'US')).toBe(2025);
+	});
+});
+
+describe('days of two currencies in one economy', () => {
+	// One currency's days end with the year; the next one's start in January. A thousand old to a new.
+	const seg = (to: number): Monthly['cpi'][string]['segments'] => [[0, to, 0, 'D']];
+	const monthly: Monthly = {
+		version: 'test',
+		generatedAt: '',
+		sources: [{ id: 'test-cpi', name: 'Test', url: 'https://example.org' }],
+		notes: [],
+		cpi: { XX: { start: '1999-12', values: [100, 1000], segments: seg(1) } },
+		fx: {
+			OLD: { start: '1999-12', values: [50], segments: seg(0) },
+			NEW: { start: '2000-01', values: [0.5], segments: seg(0) }
+		},
+		days: {
+			OLD: { economy: 'XX', start: '1999-12-30', values: [80], segments: seg(0) },
+			NEW: { economy: 'XX', start: '2000-01-03', values: [0.2, null, 1], segments: seg(2) }
+		}
+	};
+	const h: History = {
+		...history,
+		cpi: { XX: { start: 1999, values: [50, 500], segments: [[1999, 2000, 1, 'A']] } }
+	};
+	const december: Period = { year: 1999, month: 12, day: 30 };
+	const january: Period = { year: 2000, month: 1, day: 5 };
+
+	it('are each read from the currency quoted that day', () => {
+		expect(dailyOf(monthly, 'XX', december)?.[0]).toBe('OLD');
+		expect(dailyOf(monthly, 'XX', january)?.[0]).toBe('NEW');
+		expect(dailyOf(monthly, 'XX', { ...january, day: 4 })).toBeUndefined();
+	});
+
+	it('move the month’s prices by that currency’s dollar', () => {
+		expect(pricePeriod(monthly, 'XX', january)).toEqual(january);
+		// 100 × 80 / 50 in December; 1,000 × 1 / 0.5 in January.
+		const r = priceRatio(h, 'XX', december, january, monthly);
+		expect(r.ok && r.factor).toBeCloseTo(2000 / 160);
+	});
+
+	it('leave a day without a quotation at its month', () => {
+		expect(pricePeriod(monthly, 'XX', { ...january, day: 4 })).toEqual({ year: 2000, month: 1 });
 	});
 });

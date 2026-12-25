@@ -105,16 +105,23 @@ export function pricePeriod(monthly: Monthly | undefined, economy: EconomyId, p:
 	return dollarMove(monthly, economy, p) ? p : { year: p.year, month: p.month };
 }
 
-/** An economy's daily dollar rates. */
-export const dailyOf = (
+/**
+ * An economy's daily dollar rates: of its currencies with any, the first quoted on `p`. Two can follow
+ * each other in one period of high inflation, each with its own days (Yugoslavia, January 1994).
+ */
+export function dailyOf(
 	monthly: Monthly | undefined,
-	economy: EconomyId
-): [CurrencyId, DailySeries] | undefined =>
-	Object.entries(monthly?.days ?? {}).find(([, s]) => s.economy === economy);
+	economy: EconomyId,
+	p: Period
+): [CurrencyId, DailySeries] | undefined {
+	return Object.entries(monthly?.days ?? {}).find(
+		([, s]) => s.economy === economy && dayPointAt(s, p)
+	);
+}
 
 /** How far the dollar stood from its month's rate on a day, and what that is read from. */
 function dollarMove(monthly: Monthly | undefined, economy: EconomyId, p: Period) {
-	const daily = p.day ? dailyOf(monthly, economy) : undefined;
+	const daily = p.day ? dailyOf(monthly, economy, p) : undefined;
 	if (!daily) return undefined;
 	const day = dayPointAt(daily[1], p);
 	const month = monthPointAt(monthly!.fx[daily[0]], p);
