@@ -566,6 +566,7 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
 **North Korea, 2003–25, 2026-12-25 by Claude Code** (commit `R-008, R-021: …`): the won takes the market's rate in place of the official one: single reports for 2003–09 (D), averages read off charts for 2010 (D)
 and 2011–22 (C), and printed averages for 2023–25 (C). Sources: two publications of the Korea Development Institute ([m0-data-sources](m0-data-sources.md), "North Korea's markets"). The official figure is in each note.
 A current rate exists: [AsiaPress](https://www.asiapress.org/korean/nk-korea-prices/) publishes one each week (65,000 won on 18 December 2026; the official rate is 130). Its site says "All Rights Reserved"; no terms of reuse were found on it.
+It is built in a commit of its own (`R-008: North Korea's current rate…`), **for the user's decision**: one figure, bundled, C, for 30 days from its own date. Run `pnpm data:rates` every month.
 Daily NK's terms forbid use in databases, so its own page isn't used.
 
 <a id="r-009"></a>

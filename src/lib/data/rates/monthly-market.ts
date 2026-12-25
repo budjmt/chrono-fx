@@ -70,14 +70,32 @@ export const BCC: Source = {
 	}
 };
 
-/** Sources whose bundled figures are market rates. Venezuela's and Cuba's are daily, the others monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP, BCC];
+export const ASIAPRESS: Source = {
+	id: 'asiapress-weekly',
+	name: 'AsiaPress, latest prices on North Korea’s markets: the dollar',
+	url: 'https://www.asiapress.org/korean/nk-korea-prices/',
+	license: 'No terms of reuse found (“All Rights Reserved”). A single figure is taken',
+	ref: {
+		type: 'webpage',
+		author: 'AsiaPress',
+		title: '북한 시장 최신 물가 정보',
+		detail: '1USD 환율, won per US dollar',
+		url: 'https://www.asiapress.org/korean/nk-korea-prices/'
+	}
+};
+
+/** Sources whose bundled figures are market rates: daily for Venezuela and Cuba, weekly for North Korea, else monthly. */
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP, BCC, ASIAPRESS];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
 export const MONTHLY_MAX_AGE_DAYS = 100;
 /** A shorter limit, where the figures are daily and move fast. */
-export const MAX_AGE_DAYS: Readonly<Record<string, number>> = { [XJP.id]: 30, [BCC.id]: 30 };
+export const MAX_AGE_DAYS: Readonly<Record<string, number>> = {
+	[XJP.id]: 30,
+	[BCC.id]: 30,
+	[ASIAPRESS.id]: 30
+};
 
 export function isFreshMonthly(rate: CurrentRate | undefined, today: string): rate is CurrentRate {
 	if (!rate || !MONTHLY.has(rate.source)) return false;

@@ -522,6 +522,8 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   that the official rate, C, with a note. A dollar cost 18% more than officially on 10 December 2026.
 - **Cuba (R-008, 2026-12-24):** the central bank's floating rate ("Segmento III", 911 pesos on 10 December 2026), which banks and exchange offices have used with the public
   since 18 December 2025, is bundled the same way, C, for 30 days. After that the fixed 24, D. The years 2021–25 take the informal market's averages (`market-years.ts`): ECLAC's for 2023–25, C, and estimates for 2021–22, D.
+- **North Korea (R-008, 2026-12-25; for the user's decision):** AsiaPress's weekly report of what a dollar costs on markets in the northern provinces (66,000 won on 4 December 2026), bundled the same way, C, for 30 days. After that the
+  official 130, D. The years 2003–25 take the market's rate too. AsiaPress's site states no terms of reuse.
 - **Transnistria (R-162, 2026-12-25; for the user's decision):** the Transnistrian Republican Bank's official rate, A, which no other
   provider has. Its table is closed to browsers, so the rate is only ever bundled, and counts as current for 30 days; after that it is shown as stale.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.

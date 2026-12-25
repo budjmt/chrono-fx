@@ -86,6 +86,12 @@ export const CONTEXT: Record<
 		context:
 			'The rouble used in Transnistria, at the official rate of the bank that issues it; none of the other sources has it. It is read when the site is built, not live, and its own date is shown.'
 	},
+	'asiapress-weekly': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on markets in North Korea’s northern provinces, from AsiaPress’s weekly reports by people there, because the other sources give only the official rate, about 500 times lower. Used for up to 30 days from the figure’s own date; after that the official rate is shown.'
+	},
 	'bcc-floating': {
 		group: 'rates',
 		tier: 'C',
