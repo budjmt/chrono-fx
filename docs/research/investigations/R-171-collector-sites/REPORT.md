@@ -6,6 +6,9 @@ Researched by: Claude Code (Claude Opus 5.6).
 The user asked two things: which currencies the collectors' sites have and the catalogue lacks, and which the catalogue has and they lack.
 Everything below is a lead. Baseline: the catalogue as committed at `9fca2951`. The sites' names and dates are theirs and were not checked against primary sources, except where a second site or Wikipedia is named.
 
+**Later the same day** the twelve currencies of table 1 were researched: see [HANDOFF.md](HANDOFF.md). It corrects some of the sites' leads below. The budju is 24 messoons, not 48, which is the double budju. The akşa began to circulate in 1935 or 1936.
+The livre lasted on Réunion to 1839. The first North Vietnamese đồng went into the second at 10, not 100. Riau's 14.7 was only the basic rate.
+
 ## Headline findings
 
 1. **The catalogue is close to complete for modern national money.** The gaps are regional, wartime and colonial issues, and one country: North Yemen before 1990.
@@ -27,6 +30,13 @@ Everything below is a lead. Baseline: the catalogue as committed at `9fca2951`. 
 
 **Numista's terms** (16 December 2026, section 12.4) forbid extracting "all or a substantial part" of the catalogue, "whether in a single operation or through a series of smaller extractions over time".
 They permit "Automated access to a limited number of public pages to answer a specific question from a user, including by an AI assistant". Don't widen this lookup into a crawl.
+
+**Numista's API** (read 2026-12-25: [prices](https://en.numista.com/api/pricing.php), [licence](https://en.numista.com/api/license.php), [specification](https://en.numista.com/api/doc/swagger.yaml), version 3.37.1).
+It needs a key from an account. The free plan allows 2,000 requests a month, and the licence allows research use with Numista named as the source.
+
+- **What it can answer:** one request lists the issuers. None lists currencies: a currency is given only in the record of a single coin or note.
+- **What it doesn't allow:** keeping the data, except identifiers (no limit), the issuer, mint and catalogue lists (7 days) and an individual's private, unpublished project; systematic retrieval that would reproduce the catalogue.
+- **So:** it suits a check of named currencies, such as the 74 in table 3. A sweep of about 10,500 issuers would pass the free quota, and whether the licence allows one is unclear, so ask Numista first.
 
 **Method.** Our names, issuers and years were matched to ABanknote's headings by script, and the leftovers to the atlas. Matches for older money, and those resting on undated headings, were read by hand,
 because the script had paired the old Italian lire with "Italian notgeld". Other loose matches may remain among the rest.
@@ -80,5 +90,5 @@ Two more were missing from both sites but are on Numista: the Italian Somaliland
 
 ## What would settle the rest
 
-- A coin catalogue compared in full: ask Numista for permission or its data service (its terms, section 12.3, mention APIs), which the user would send.
+- A coin catalogue compared in full: ask Numista whether its API may be used for one, which the user would send. A free key, which the user would sign up for, is enough to check the 74.
 - For each currency in table 1: S1–S5, from a primary or scholarly source. The figures above come from tertiary pages.

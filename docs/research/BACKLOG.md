@@ -210,8 +210,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | blocked    | Claude Code | the user                                     |
+| [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | open       |             |                                              |
 
-Next free ID: **R-172**.
+Next free ID: **R-173**.
 
 ---
 
@@ -7754,5 +7755,18 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-25)
     Isles of France and Bourbon, the Azerbaijani and Armenian roubles, the Tuvan akşa, the first North Vietnamese đồng and Okinawa's B yen. Weaker ones are in the report.
   - **Ours, with no entry on either site:** 74 of 746. About 19 are money that was never a coin or a note one could collect.
   - **Limit:** Numista's terms forbid extracting its catalogue, even in small steps; uCoin, Colnect and onlinecoin.club refuse automated requests. So coins, above all ancient and medieval ones, were not compared in full.
-- **Blocked on the user's decision:** which of them to research for the catalogue.
+- **Researched 2026-12-25 by Claude Code, at the user's request** ([handoff](investigations/R-171-collector-sites/HANDOFF.md)): all twelve can be added, as thirteen new entries and `YER` carried back to 1964. The Azerbaijani rouble and the first đồng are thin.
+  It also found that `X-VNO` quotes a wrong 100 to 1 for 1951 (the decree says 10), and that the IMF gives the 26 rials to the dinar of 1990 that the app cites from Wikipedia.
+- **Blocked on the user's decision:** which to add, and whether Armenia's rouble is one entry or two.
 - **Acceptance:** S1–S5 for each currency chosen, with an entry ready to add, or what was searched.
+
+<a id="r-172"></a>
+
+### R-172 · Indonesia's rupiah in 1963–64: the rate that applied
+
+P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
+
+- **Question:** what did a US dollar cost in `X-IDP` in 1963 and 1964? The app has the official rate: 45 for all of 1963 and 198.75 for 1964, both D.
+- **Lead:** the US Commerce Department says "The crossrate on the U.S. dollar is Rp 315 per $1" after the change of 27 May 1963 (_International Commerce_, 1963-09-23, p. 27, [archive.org](https://archive.org/details/sim_international-commerce_1963-09-23_69_38)). Weighted by days, 1963 would be about 207 (derived: (146 × 45 + 219 × 315) / 365).
+  The dollar in West Irian and Riau was reckoned at the same 315 (R-171).
+- **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.
