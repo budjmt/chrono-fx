@@ -65,7 +65,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | done       | Claude Code |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open       | Claude Code |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | blocked    | Claude Code |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | blocked    | Claude Code |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
@@ -1230,8 +1230,8 @@ scale (D).
   series found start in October 1990 (OECD, by way of FRED) or November 1990 (CEIC). One lead is unread: the statistics
   office's _Buletin statistic de prețuri_ is said to have a table of monthly changes "1990–2020"; its server's certificate
   fails and no archived copy was found. Reopen if someone sees months before October there.
-- **Still open:** a daily black-market rate for Yugoslavia, December 1993 – January 1994, which waits for the National Bank of
-  Serbia's consent, as decided on 2026-12-10.
+- **Blocked, on the user:** a daily black-market rate for Yugoslavia, December 1993 – January 1994, which waits for the National Bank of
+  Serbia's consent, as decided on 2026-12-10. Nothing else is left here.
 
 <a id="r-028"></a>
 
@@ -1343,6 +1343,14 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   - **Agote's 1883 quotations** fit the peso fuerte of Law 733 of 29 September 1875, "un gramo y dos tercios" of gold at 900 thousandths (_Bancos y
     moneda. Recopilación de leyes y decretos_, 1890, p. 34): 49.16 pence (derived), against his mean of 49.458. That they were in that peso is an inference. `ARM`'s
     note for 1883 says so; its value is unchanged.
+- **The yen against the pound, settled 2026-12-24 by Claude Code** (no data change): the _Long-Term Economic Statistics of Japan_, vol. 14, table 26 (Hitotsubashi University,
+  <https://d-repo.ier.hit-u.ac.jp/records/2026674>), has yearly averages in London of 4.167, 4.067, 3.933, 3.975, 3.783 and 3.667 shillings to the yen for 1874–79; Clio Infra is within 0.9% of
+  each. Its note says that quotations to September 1897 were for the silver trade yen, which held 1% more silver than the 416-grain coin. The rest of the gap to
+  silver is the market's price of bills.
+- **Still open: paper yen, 1877–85.** The app's yen is silver, but Japan's prices of those years are in paper money, which had fallen well below it. Shindo (1954), "The inflation in the early Meiji era", _Kyoto University Economic Review_ 24 (2), table II, p. 46
+  (<https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/1c4ac84c-043f-4695-84d4-999e3c4d60f7/content>; read on the page image) has the "price of paper note per 1 yen silver coin": 1.033, 1.099, 1.212, 1.477 and 1.696 for 1877–81. Paper met silver again
+  in 1885–86 (US Senate Document 176 of 1897, p. 22: "The resumption of specie payments was effected in the nineteenth year of Meiji (1886)"). So a purchase of 1881 is shown up to 70% too dear in dollars. **To finish:** the same average for 1882–85, not found in two searches (the
+  Finance Ministry's _Meiji zaiseishi_ should have it), and then the user's choice of paper or silver for the yen of those years.
   - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** is a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156). No coin
     was struck under Law 733, so it has no entry of its own.
 - **Still open: the yen only.** The question is about gold and silver parities, so the 2–6% by which Clio's yen is stronger than its silver in 1871–80 (within
