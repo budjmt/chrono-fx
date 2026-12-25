@@ -537,7 +537,9 @@ are facsimiles: the notes of 1, 5 (types of 1950 and 1951), 20 and 100 somali, a
 and 50, 10, 5 and 1 centesimi. The book's title page gives no terms for reuse, and its copyright wasn't settled, so they
 are used as fair use (D15), at most 500 pixels, the notes overprinted "SPECIMEN". D15 allows that only without a free
 picture; the user allowed the exception. Plate 11, the 10 somali, isn't used, as the British Museum's is free. The
-captions follow the ordinances the book reprints (a leopard on the silver coins, an elephant on the bronze).
+captions follow the ordinances the book reprints (a leopard on the silver coins, an elephant on the bronze). On
+2026-12-25 the user had the coins' plates, a rough scan, replaced by the Rome Mint museum's photographs of proofs of the same
+five coins, under its terms (D15); the notes' plates stay.
 
 The Haitian gourde (from 1872) had one note, of 2004. Four came on 2026-12-24 from Albert Pick's collection, now the
 Giesecke+Devrient Stiftung's (formerly the HVB Stiftung's): 25 centimes of September 1875, 1 gourde of 1892, 2 gourdes
@@ -714,7 +716,8 @@ was read, since a collection's own site may refuse automated requests.
 | Angolan angolar | 10 and 5 angolares, 1947 (ANS 1992.117.31 and .30) | CC BY-NC 4.0 (**NC**) | The record's NUDS/XML (`<license for="images">`), as for every ANS picture here. |
 | Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
-| Somalo | Notes of 1, 5 (two types), 20 and 100 somali; coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950–1951 (La Cassa 1966, plates 8–10 and 12–15) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
+| Somalo | Notes of 1, 5 (two types), 20 and 100 somali, 1950–1951 (La Cassa 1966, plates 8–10, 12 and 13) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
+| Somalo | Coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950, proofs, both sides (Museo della Zecca di Roma, moneta 743, 746, 748, 749 and 751) | Rome Mint's terms (D15): scientific and educational use, not for profit (**NC**) | The site's [legal notes](https://www.museozecca.ipzs.it/notelegali.html). |
 | Haitian gourde | 25 centimes, 1875; 1 gourde, 1892; 2 gourdes, 1914; 2 gourdes, about 1925–1932 (Giesecke+Devrient Stiftung, HTI-68, -101a, -132 and -161a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | "Rights Statement Digital Object" on each bavarikon record, read through a browser. |
 | Solomon Islands pound | 5 shillings of the Government of the British Solomon Islands, 1926 (Solomon Islands Historical Encyclopaedia, D00000114) | CC BY-NC-ND 3.0 Australia (**NC**, ND: shown whole) | The site's footer, "Except where otherwise noted"; the image's page notes nothing else. |
 | Gambian pound | £1 of about 1965, front and back (NU.79.112); 4, 2 and 1 shillings, 6 and 3 pence and 1 penny, 1966 (National Museum of American History) | Smithsonian's terms (D15): non-commercial use, with credit (**NC**) | "Usage Conditions Apply" on each record; [terms](https://www.si.edu/termsofuse), 2b. |

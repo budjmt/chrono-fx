@@ -5317,7 +5317,8 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     [case 14](https://www.museozecca.ipzs.it/esposizione/dettaglio.html?vetrina=14) (moneta 735 and 738). The Rome Mint struck them, and
     its [legal notes](https://www.museozecca.ipzs.it/notelegali.html) allow use "esclusivamente per uso scientifico e didattico, non
     finalizzato a scopo di lucro", which D15 covers. The case also has the somalo's coins of 1950 as proofs (moneta 743–752), clearer than the
-    plates of the Cassa's book: not used, for the user to decide.
+    plates of the Cassa's book. **Decided by the user the same day:** five of them (743, 746, 748, 749 and 751) replace the coins' plates; the
+    notes' plates stay.
   - The coins' decrees have no drawings: R.D. 18 June 1925, no. 1143 (Gazzetta Ufficiale 162, 15 July 1925, pp. 3074–3075) and R.D. 17 January
     1926, no. 268 (Gazzetta Ufficiale 48, 27 February 1926, pp. 903–904), which approves their type and describes both sides.
   - **No larger Solomon Islands five shillings.** The encyclopaedia's larger-file addresses all give 404, and the Internet Archive's listing of its files has only the 150-pixel copy; Moore's _Honiara_ (ANU Press;

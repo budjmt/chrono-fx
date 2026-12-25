@@ -3424,58 +3424,65 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			specimen: true
 		}
 	},
-	'Somalia 1 somalo coin, 1950 (La Cassa 1966, plate 14)': {
-		image: 'scripts/pictures/originals/somalia-1-somalo-coin-1950-cassa-1966.jpg',
-		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
-		license: 'Fair use',
-		author: 'Cassa per la Circolazione Monetaria della Somalia',
-		via: 'its history of 1966, plate 14, in the Johns Hopkins Digital Archive on Currency Boards',
+	// Proofs, from the coins' own maker, within its published conditions (D15). The user chose them over the Cassa's
+	// plates, 2026-12-25.
+	'Somalia 1 somalo coin, 1950, proof (Museo della Zecca di Roma, moneta 743)': {
+		image: 'scripts/pictures/originals/somalia-1-somalo-1950-proof-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=743&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
 		}
 	},
-	'Somalia 50 centesimi coin, 1950 (La Cassa 1966, plate 14)': {
-		image: 'scripts/pictures/originals/somalia-50-centesimi-coin-1950-cassa-1966.jpg',
-		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
-		license: 'Fair use',
-		author: 'Cassa per la Circolazione Monetaria della Somalia',
-		via: 'its history of 1966, plate 14, in the Johns Hopkins Digital Archive on Currency Boards',
+	'Somalia 50 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 746)': {
+		image: 'scripts/pictures/originals/somalia-50-centesimi-1950-proof-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=746&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
 		}
 	},
-	'Somalia 10 centesimi coin, 1950 (La Cassa 1966, plate 15)': {
-		image: 'scripts/pictures/originals/somalia-10-centesimi-coin-1950-cassa-1966.jpg',
-		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
-		license: 'Fair use',
-		author: 'Cassa per la Circolazione Monetaria della Somalia',
-		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+	'Somalia 10 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 748)': {
+		image: 'scripts/pictures/originals/somalia-10-centesimi-1950-proof-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=748&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
 		}
 	},
-	'Somalia 5 centesimi coin, 1950 (La Cassa 1966, plate 15)': {
-		image: 'scripts/pictures/originals/somalia-5-centesimi-coin-1950-cassa-1966.jpg',
-		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
-		license: 'Fair use',
-		author: 'Cassa per la Circolazione Monetaria della Somalia',
-		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+	'Somalia 5 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 749)': {
+		image: 'scripts/pictures/originals/somalia-5-centesimi-1950-proof-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=749&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
 		}
 	},
-	'Somalia 1 centesimo coin, 1950 (La Cassa 1966, plate 15)': {
-		image: 'scripts/pictures/originals/somalia-1-centesimo-coin-1950-cassa-1966.jpg',
-		page: 'https://sites.krieger.jhu.edu/iae/research-programs/digital-archive-on-currency-boards/',
-		license: 'Fair use',
-		author: 'Cassa per la Circolazione Monetaria della Somalia',
-		via: 'its history of 1966, plate 15, in the Johns Hopkins Digital Archive on Currency Boards',
+	'Somalia 1 centesimo coin, 1950, proof (Museo della Zecca di Roma, moneta 751)': {
+		image: 'scripts/pictures/originals/somalia-1-centesimo-1950-proof-museo-zecca.jpg',
+		page: 'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=751&vetrinaId=14',
+		license: "Rome Mint's terms: scientific and educational use, not for profit",
+		licenseUrl: 'https://www.museozecca.ipzs.it/notelegali.html',
+		author: 'Istituto Poligrafico e Zecca dello Stato',
+		via: 'the Museo della Zecca di Roma',
 		use: {
-			basis: 'fair-use',
+			basis: 'terms',
 			rationale: 'Shows a denomination of this currency, now withdrawn, that no free picture does.'
 		}
 	},
@@ -12117,39 +12124,39 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1 somalo note of the Cassa per la Circolazione Monetaria della Somalia, 1950, with a leopard'
 		},
 		{
-			file: 'Somalia 1 somalo coin, 1950 (La Cassa 1966, plate 14)',
+			file: 'Somalia 1 somalo coin, 1950, proof (Museo della Zecca di Roma, moneta 743)',
 			shape: 'coin',
 			round: false,
 			trim: false,
-			alt: 'Silver coin of 1 somalo, 1950, both sides, with a leopard'
+			alt: 'Silver coin of 1 somalo, 1950, both sides, with a leopard (a proof)'
 		},
 		{
-			file: 'Somalia 50 centesimi coin, 1950 (La Cassa 1966, plate 14)',
+			file: 'Somalia 50 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 746)',
 			shape: 'coin',
 			round: false,
 			trim: false,
-			alt: 'Silver coin of 50 centesimi of a somalo, 1950, both sides, with a leopard'
+			alt: 'Silver coin of 50 centesimi of a somalo, 1950, both sides, with a leopard (a proof)'
 		},
 		{
-			file: 'Somalia 10 centesimi coin, 1950 (La Cassa 1966, plate 15)',
+			file: 'Somalia 10 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 748)',
 			shape: 'coin',
 			round: false,
 			trim: false,
-			alt: 'Bronze coin of 10 centesimi of a somalo, 1950, both sides, with an elephant'
+			alt: 'Bronze coin of 10 centesimi of a somalo, 1950, both sides, with an elephant (a proof)'
 		},
 		{
-			file: 'Somalia 5 centesimi coin, 1950 (La Cassa 1966, plate 15)',
+			file: 'Somalia 5 centesimi coin, 1950, proof (Museo della Zecca di Roma, moneta 749)',
 			shape: 'coin',
 			round: false,
 			trim: false,
-			alt: 'Bronze coin of 5 centesimi of a somalo, 1950, both sides, with an elephant'
+			alt: 'Bronze coin of 5 centesimi of a somalo, 1950, both sides, with an elephant (a proof)'
 		},
 		{
-			file: 'Somalia 1 centesimo coin, 1950 (La Cassa 1966, plate 15)',
+			file: 'Somalia 1 centesimo coin, 1950, proof (Museo della Zecca di Roma, moneta 751)',
 			shape: 'coin',
 			round: false,
 			trim: false,
-			alt: 'Bronze coin of 1 centesimo of a somalo, 1950, both sides, with an elephant'
+			alt: 'Bronze coin of 1 centesimo of a somalo, 1950, both sides, with an elephant (a proof)'
 		}
 	],
 	'X-SOR': [
