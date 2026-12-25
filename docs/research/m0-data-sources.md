@@ -3799,6 +3799,19 @@ This fits the figures, but the equal weights are arbitrary: no source gives the 
   The earlier edition's value would put 1950 at 87 rather than 78, which is further from the UN's view.
 - **Not covered:** shortages and black markets, which grew in 1951 (_World Economic Report 1950–51_, p. 30).
 - **1948–49:** the yearbooks give the value of trade but no volume, and no real wage index was found. The UN's cost of living for Bucharest ends in 1947 (_Statistical Yearbook 1949–50_).
+- **Other measures, found later the same day and not used** (1950 = 100; the app's figures are **derived** from its series):
+
+| 1950 = 100                                                                                                                                     | Nov. 1947 | 1953 | 1954  | 1956  | 1959  | 1960  | 1963  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---- | ----- | ----- | ----- | ----- | ----- |
+| The app                                                                                                                                        | none      | 99.7 | 100.6 | 112.2 | 125.9 | 129.8 | 132.5 |
+| Official index, state shops (Axenciuc 2012, [p. 163, note 9](https://www.cide.ro/Produsul%20intern%20al%20Romaniei%20-1.pdf))                  | none      | 97.3 | none  | 98.4  | 98.3  | none  | 95.2  |
+| Retail trade, value over volume (Ciumara and Ciutacu 2004, [table 4.16, p. 84](https://www.cide.ro/IEN%20-%20CERES%20-%20Inflatia%202004.pdf)) | none      | none | none  | none  | none  | 116.3 | none  |
+| "Indicele preţurilor de consum" (the same, table 4.24, p. 95; no method given)                                                                 | 1,700     | none | 98    | none  | none  | none  | none  |
+
+- **The official index** is introduced as "Indicii preţurilor de detaliu, în comerţul de stat, au evoluat astfel", from the statistics office's _Dezvoltarea comerţului interior în RSR_ (1966), pp. 284–285. State shops had both ration and free prices, and an index of fixed goods
+  would miss people moving from one to the other when rationing ended (an inference). It supports 1953 being level with 1950, and has no 1952.
+- **November 1947's 1,700** is in old lei. At 20 to 1 it is 85, so prices rose by 17.6% to 1950 (**derived**: 100 × 20 / 1,700).
+- **Terms:** both books are in copyright and free to read on the institute's site; facts cited, with short quotes.
 - **Terms:** UN publications and a government decision; figures cited as facts. The figures were read on the page images. The scan's text has 1952's volume wrong (7 for 79).
 
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)

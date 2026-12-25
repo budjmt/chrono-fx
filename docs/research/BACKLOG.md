@@ -1109,6 +1109,20 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
   CIA reading-room reports of 1950–55 (goods prices and ration sizes, but no shares of spending); Ames, _American Economic Review_, June 1954.
 - **Status:** `blocked`.
 
+**Searched online again, 2026-12-25, Claude Code** (commit `R-020: …`): no data changed. No figure was found for 1952, 1948 or 1949 that can be used. Evidence: m0-data-sources.md, "Romania's prices, 1950–53".
+
+- **Found: Romania's official price index for state shops**, for some years: 1950 = 100, 1953 97.3, 1956 98.4, 1959 98.3, 1963 95.2 and 1965 96.8. Axenciuc, _Produsul intern brut al României 1862–2000_, vol. 1 (2012), [p. 163, note 9](https://www.cide.ro/Produsul%20intern%20al%20Romaniei%20-1.pdf).
+- **A question for the user:** it has 1959 2% below 1950, where the app has 26% above (**derived**: 0.01829 / 0.0145218). The app's series counts what people paid, so it includes the move from ration to free prices; the official index
+  probably leaves that out (an inference). Recommended: keep the app's series, at D.
+- **The exact pages to fetch:** _Dezvoltarea comerțului interior în R.S.R._ (Direcția Centrală de Statistică, 1966), pp. 284–285, the index's source. It may print every year from 1950, so 1952. No scan was found.
+- **A weak option for 1948–49, not used:** Ciumara and Ciutacu ([_Inflația în România_](https://www.cide.ro/IEN%20-%20CERES%20-%20Inflatia%202004.pdf), 2004, table 4.24, p. 95) print November 1947 as 1,700 on 1950 = 100. At 20 to 1 that is 85, so a straight line
+  gives about 88 and 94 (**derived**). The method isn't stated, and the same table's July 1947 conflicts with p. 74.
+- **Rejected:** Săvoiu's 70-year index, seen in a search extract: 1952–54 rise by the same 5.3% a year, so they look interpolated, and 1948–49 are blank.
+- **Dead ends closed:** _Romanian Statistical Review_, supplement 3/2018 ([exact link](https://www.revistadestatistica.ro/supliment/wp-content/uploads/2018/03/RRS_03_2018_08ro.pdf)): search extracts show it repeats Axenciuc's tables, so it needn't be fetched. "Comerțul interior" (403): its extracts have trade by value only.
+  Nothing for these years in searches for Soviet handbooks, Alton's project (from 1960), Jackson's papers or the Munich archive's papers on Romania's economy.
+- **Unread lead:** "Poverty in Romania 1945–1989" ([jppc.ro](http://jppc.ro/index.php/jppc/article/download/153/134)): a search extract gives a working family's cost of living, October 1948 to October 1949, as 12,480 lei. One level is no index.
+- **Proposed status:** `blocked` on the 1966 book.
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index
