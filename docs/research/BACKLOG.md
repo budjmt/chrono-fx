@@ -187,7 +187,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-146](#r-146) | Specialised metal money and Ethiopian salt bars                                  | P3  | handed-off | Codex       |                                              |
 | [R-147](#r-147) | Emergency currencies and labour-backed money                                     | P3  | handed-off | Codex       |                                              |
 | [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | done       | Claude Code |                                              |
-| [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | open       | Claude Code |                                              |
+| [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | done       | Claude Code |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | done       | Claude Code | R-041                                        |
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | done       | Claude Code | R-043                                        |
@@ -198,8 +198,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | done       | Claude Code | R-152                                        |
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | open       |             |                                              |
+| [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | open       |             |                                              |
 
-Next free ID: **R-160**.
+Next free ID: **R-161**.
 
 ---
 
@@ -6713,3 +6714,14 @@ The Bureau of Statistics’ table (Year Book Australia 2003, table 28.4) has Syd
 
 - **Question:** should Sydney’s index take the place of Clio Infra’s rates for 1850–1900?
 - **Acceptance:** S1–S5, with the difference explained first.
+
+<a id="r-160"></a>
+
+### R-160 · Cuba’s prices in banknote pesos, 1872–97
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-007](#r-007) (2026-12-24)
+
+Santamaría García (2000), appendix 2, has a price index for 1872–97 in gold pesos. The app’s Cuban money of 1872–92 is the Spanish bank’s notes, which stood below gold.
+
+- **Question:** can the index be turned into notes by a yearly gold premium, and is that premium printed anywhere?
+- **Acceptance:** S1–S5; the premium cited for each year used; the result marked derived; years without a premium left out.
