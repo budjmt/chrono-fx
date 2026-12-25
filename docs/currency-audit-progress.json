@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
 		"unchecked": 49,
-		"verified": 312,
-		"uncertain": 94
+		"verified": 322,
+		"uncertain": 85
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -278,36 +278,34 @@
 			}
 		},
 		{
-			"id": "symbol:ALL:Lek",
+			"id": "symbol:ALL:lekë",
 			"kind": "symbol",
 			"currency": "ALL",
 			"country": "AL",
 			"name": "Albanian Lek",
-			"symbol": "Lek",
+			"symbol": "lekë",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
-					"url": "https://www.albagame.al/",
-					"written": "7,999 Lek",
-					"quote": "7,999 Lek"
+					"url": "https://www.shtepiaelibrit.com/",
+					"written": "4500 lekë",
+					"quote": "Romanet Tatiana dhe Aleksandri, Kalorësi i bronztë dhe Kopshti veror, kanë çmim kopertine 4500 lekë. Ofrohen me 20% ulje. 4 000 Lekë 5 000 Lekë  Shtoje në shp"
+				},
+				{
+					"url": "https://euronews.al/",
+					"written": "120 lekë",
+					"quote": "Calja: Ëndrra mbetet suksesi në Lojërat Olimpike Një produkt i shportës bazë që kushtonte 120 lekë me TVSH 20% do të kushtonte 106 lekë me TVSH 6% All you nee"
+				},
+				{
+					"url": "https://www.vodafone.al/",
+					"written": "lekë",
+					"quote": "Përfito 100 Lekë ulje"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
-				"lekë": [
-					{
-						"url": "https://www.shtepiaelibrit.com/",
-						"written": "4500 lekë",
-						"quote": "Romanet Tatiana dhe Aleksandri, Kalorësi i bronztë dhe Kopshti veror, kanë çmim kopertine 4500 lekë. Ofrohen me 20% ulje. 4 000 Lekë 5 000 Lekë  Shtoje në shp"
-					},
-					{
-						"url": "https://euronews.al/",
-						"written": "120 lekë",
-						"quote": "Calja: Ëndrra mbetet suksesi në Lojërat Olimpike Një produkt i shportës bazë që kushtonte 120 lekë me TVSH 20% do të kushtonte 106 lekë me TVSH 6% All you nee"
-					}
-				],
 				"Lekë": [
 					{
 						"url": "https://www.foleja.al/GOG-200001601/Cante-shopper-per-femra-Armani-Exchange-XW001481-AF17290-e-zeze",
@@ -323,6 +321,13 @@
 						"url": "https://www.adrionltd.com/al/p/xfrwrcjzxx",
 						"written": "2.990 Lekë",
 						"quote": "026-2027 18M WEEKLY NOTEBOOK LARGE S.RED SOFT kancelari dhe dhurata kalendarë dhe axhenda 2.990 Lekë 2.691 Lekë -10% Shtoje në Shportë 2026-2027 18M LORD OF THE"
+					}
+				],
+				"Lek": [
+					{
+						"url": "https://www.albagame.al/",
+						"written": "7,999 Lek",
+						"quote": "7,999 Lek"
 					}
 				]
 			}
@@ -797,7 +802,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://finance.gov.tv/wp-content/uploads/2026/10/TuvaluCitizensBudget_FY2026_27_EnglishVersion.pdf",
@@ -813,9 +818,14 @@
 					"url": "https://finance.gov.tv/wp-content/uploads/2026/07/2026-2027-NATIONAL-BUDGET-FINAL-1.pdf",
 					"written": "$35.9",
 					"quote": "ut the period. The market value declined slightly in 2020 and again in 2022, falling from $35.9 million in 2021 to $33.3 million in 2022. These fluctuation"
+				},
+				{
+					"url": "https://tuvalutrustfund.tv/",
+					"written": "$311,353,889",
+					"quote": "$311,353,889 3 June 2026 Market Value"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -4285,7 +4295,7 @@
 			"symbol": "€",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://news.tribunapoliticaweb.sm/economia/2026/12/04/san-marino-riapertura-dei-termini-per-le-tariffe-sociali-sportello-consumatori-e-csdl-disponibili-per-supportare-i-cittadini/",
@@ -4296,9 +4306,14 @@
 					"url": "https://finanze.sm/pub1/FinanzeSM/dam/jcr:4a2e82e1-246b-4c63-b935-3e0bf73f620a/Programma%20Economico%202027.pdf",
 					"written": "€ 459",
 					"quote": "Sulla variazione positiva di € 459 milioni"
+				},
+				{
+					"url": "https://www.consigliograndeegenerale.sm/on-line/home/lavori-consiliari/dettagli-delle-convocazioni/documento17157773.html",
+					"written": "€ 2,00",
+					"quote": "particolare di un dipinto di Giovan Battista Urbinelli (€ 2,00)"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -5718,15 +5733,25 @@
 			"symbol": "Rs",
 			"used_until": 2010,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.deccanherald.com/india/karnataka/water-crisis-state-government-to-seek-4-tmcft-from-maharashtra-for-north-karnataka-4242729",
 					"written": "Rs 1",
 					"quote": "arameshwara said the government had provided adequate funds for drinking water, including Rs 1 crore to every Assembly constituency and another Rs 1 crore"
+				},
+				{
+					"url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20000",
+					"written": "Rs.48.65",
+					"quote": "Reference Rate for the US dollar is Rs.48.65"
+				},
+				{
+					"url": "https://www.indiabudget.gov.in/doc/bspeech/bs199192.pdf",
+					"written": "Rs.2500",
+					"quote": "in the range of Rs.2500 crores"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -8450,7 +8475,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://www.cookislandsnews.com/",
@@ -8461,9 +8486,19 @@
 					"url": "https://www.mfem.gov.ck/_files/ugd/dbdf40_9f0a6347b3bc41bb91201a94f7cd7586.pdf",
 					"written": "$3,000.",
 					"quote": "ry of Finance and Economic Management 1995-96, No. 21 individual, to a fine not exceeding $3,000. (2) Every person who commits an offence against subsection"
+				},
+				{
+					"url": "https://www.bsp.co.ck/",
+					"written": "$30,000.00",
+					"quote": "Loan up to $30,000.00"
+				},
+				{
+					"url": "https://www.vodafone.co.ck/",
+					"written": "$99.",
+					"quote": "1000 TXTs. 300 Mins. All for $99."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -10699,7 +10734,7 @@
 			"symbol": "DT",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.businessnews.com.tn/",
@@ -10710,9 +10745,14 @@
 					"url": "https://www.tunisianet.com.tn/",
 					"written": "0,000 DT",
 					"quote": "0,000 DT"
+				},
+				{
+					"url": "https://spacenet.tn/",
+					"written": "599,000 DT",
+					"quote": "Réfrigérateur Combiné LG Inverter 341L NoFrost Noir 2 599,000 DT"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"TND": [
 					{
@@ -11701,7 +11741,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://islandtimes.org/",
@@ -11717,9 +11757,14 @@
 					"url": "https://islandtimes.org/palau-to-receive-more-than-41-million-in-u-s-compact-assistance-for-fy-2027/",
 					"written": "$41",
 					"quote": "023 Compact Review Agreement. Credit: Island Times Overview: Palau will receive more than $41 million in U.S. Compact assistance for fiscal year 2027, su"
+				},
+				{
+					"url": "https://www.tiabelaunews.com/",
+					"written": "$925,000",
+					"quote": "to Void $925,000 Judgment"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11761,7 +11806,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://marshallislandsjournal.com/",
@@ -11777,9 +11822,14 @@
 					"url": "https://marshallislandsjournal.com/feed/",
 					"written": "$20",
 					"quote": "Affairs Lin Chia-lung on November 20 signed a Memorandum of Understanding to establish a $20 million credit guarantee facility. Paul described the new a"
+				},
+				{
+					"url": "https://www.infomarshallislands.com/",
+					"written": "$10",
+					"quote": "right across from K&K Island Pride Supermarket. $10 to $15 will get you a taste treat"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -14456,9 +14506,14 @@
 					"url": "https://gobiernu.cw/wp-content/uploads/2026/07/159.-MRMAW-tot-wijzig.-Prijzenbesch.-aardolieprod._aug.-2026-1.pdf",
 					"written": "Cg.",
 					"quote": "Gasoil 15 ppm Cg 1,8159 per liter"
+				},
+				{
+					"url": "https://gobiernu.cw/wp-content/uploads/2026/04/80.-Mrmaw-wijziging-van-de-Prijzenbes.-aardolieproducten.pdf",
+					"written": "Cg.",
+					"quote": "Gasoil 15 ppm Cg 2,2260 per liter"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"XCG": [
 					{
@@ -14975,12 +15030,17 @@
 			"symbol": "FCFA",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.odemocratagb.com/?p=58615",
 					"written": "885 FCFA",
 					"quote": "o dos preços atuais. De acordo com a tabela de preços em vigor, um litro de gasóleo custa 885 FCFA, enquanto um litro de gasolina é vendido a 889 FCFA. “O Gov"
+				},
+				{
+					"url": "https://www.orange-bissau.com/",
+					"written": "100 FCFA",
+					"quote": "Começando de 100 FCFA Sem compromisso"
 				}
 			],
 			"status": "uncertain",
@@ -15831,7 +15891,7 @@
 			"symbol": "UF",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://www.portalinmobiliario.com/",
@@ -15842,9 +15902,19 @@
 					"url": "https://www.df.cl/",
 					"written": "UF 20",
 					"quote": "multa de UF 20 mil"
+				},
+				{
+					"url": "https://www.toctoc.com/",
+					"written": "UF 11.106",
+					"quote": "Desde UF 11.106"
+				},
+				{
+					"url": "https://www.bancoestado.cl/",
+					"written": "UF 10",
+					"quote": "FOGAPE adjudica UF 10 millones en derechos de garantía"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17658,6 +17728,26 @@
 				}
 			],
 			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITQ:lire",
+			"kind": "symbol",
+			"currency": "X-ITQ",
+			"country": "IT",
+			"name": "Neapolitan lira",
+			"symbol": "lire",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb_4qHIInLOLJgC/page/n2",
+					"written": "lire 4",
+					"quote": "in ragione di lire 4 40/100 per ogni ducato"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		}
 	],

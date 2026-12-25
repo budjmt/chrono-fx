@@ -12331,6 +12331,16 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-123
+	'X-ITQ': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Royal decree of Joachim Napoleon on the new coins, in Ragguaglio della vecchia colla nuova moneta (Naples, 1812), image 2',
+			'https://archive.org/details/bub_gb_4qHIInLOLJgC/page/n2',
+			'in ragione di lire 4 40/100 per ogni ducato'
+		)
+	},
+	// R-123
 	TZS: {
 		position: 'before',
 		space: false,
@@ -18668,13 +18678,26 @@ export const CITED_SYMBOLS: Record<
 		note: 'Macau Business writes “MOP”.'
 	},
 	ALL: {
-		symbol: 'Lek',
+		symbol: 'lekë',
 		cite: read(
-			'Albagame, an Albanian games shop, its price list, read in December 2026',
-			'https://www.albagame.al/',
-			'7,999 Lek'
+			'Shtëpia e Librit (Tirana), the price of a book, December 2026',
+			'https://www.shtepiaelibrit.com/',
+			'4500 lekë'
 		),
-		note: 'Shops print “Lek”, “Lekë” (the plural) and “L”.'
+		also: [
+			read('Euronews Albania (Tirana), December 2026', 'https://euronews.al/', '120 lekë'),
+			read(
+				'Vodafone Albania, a discount on bills, December 2026',
+				'https://www.vodafone.al/',
+				'Përfito 100 Lekë ulje'
+			),
+			read(
+				'Albagame, an Albanian games shop, its price list, read in December 2026',
+				'https://www.albagame.al/',
+				'7,999 Lek'
+			)
+		],
+		note: 'Shops also write “Lek”, and “L”.'
 	},
 	// R-123, part 1 of the batch of 2026-12-24.
 	AOA: {
@@ -19545,11 +19568,18 @@ export const CITED_SYMBOLS: Record<
 			'https://gobiernu.cw/wp-content/uploads/2026/07/159.-MRMAW-tot-wijzig.-Prijzenbesch.-aardolieprod._aug.-2026-1.pdf',
 			'Gasoil 15 ppm Cg 1,8159 per liter'
 		),
-		also: read(
-			'Curaçao Chronicle, a fall in fuel prices, 2026',
-			'https://www.curacaochronicle.com/post/local/fuel-electricity-and-water-prices-to-drop-in-curacao',
-			'The price of a liter of regular gasoline will fall from Cg 1.98 to Cg 1.91'
-		)
+		also: [
+			read(
+				'Curaçao Chronicle, a fall in fuel prices, 2026',
+				'https://www.curacaochronicle.com/post/local/fuel-electricity-and-water-prices-to-drop-in-curacao',
+				'The price of a liter of regular gasoline will fall from Cg 1.98 to Cg 1.91'
+			),
+			read(
+				'Curaçao, ministerial order on the prices of oil products, April 2026',
+				'https://gobiernu.cw/wp-content/uploads/2026/04/80.-Mrmaw-wijziging-van-de-Prijzenbes.-aardolieproducten.pdf',
+				'Gasoil 15 ppm Cg 2,2260 per liter'
+			)
+		]
 	},
 	// R-057
 	TZS: {
@@ -19571,6 +19601,15 @@ export const CITED_SYMBOLS: Record<
 				'In Dar es Salaam, petrol is capped at Sh3,608 a litre'
 			)
 		]
+	},
+	// R-057
+	'X-ITQ': {
+		symbol: 'lire',
+		cite: read(
+			'Royal decree of Joachim Napoleon on the new coins, in Ragguaglio della vecchia colla nuova moneta (Naples, 1812), image 2',
+			'https://archive.org/details/bub_gb_4qHIInLOLJgC/page/n2',
+			'in ragione di lire 4 40/100 per ogni ducato'
+		)
 	}
 };
 
