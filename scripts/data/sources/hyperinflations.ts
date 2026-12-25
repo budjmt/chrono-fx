@@ -26,6 +26,7 @@ import {
 	PL_RATES,
 	run
 } from './older-inflations.js';
+import { AT_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
 
@@ -489,7 +490,7 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 			tier: () => 'C',
 			note: () => 'The statistical office’s retail price index, on the household spending of 1926.'
 		},
-		rates: AT_RATES
+		rates: [...AT_1919_RATES, ...AT_RATES]
 	},
 	{
 		// R-025. Prices are the databases'.
@@ -502,7 +503,7 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		economy: 'HU',
 		years: [1921, 1924],
 		prices: HU_1920S_PRICES,
-		rates: HU_1920S_RATES
+		rates: [...HU_1919_RATES, ...HU_1920S_RATES]
 	},
 	{
 		// R-029. No prices before 1922: 1921 has rates only.

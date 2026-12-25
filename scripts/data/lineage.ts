@@ -2101,7 +2101,7 @@ export const LINEAGE: LineageLink[] = [
 			])
 		)
 	),
-	link('UGS', 'UGX', '1987-05-15', 100, 'B', {
+	link('UGS', 'UGX', '1987-05-15', 100, 'A', {
 		...OFFICIALS(
 			'UGS → UGX',
 			book(

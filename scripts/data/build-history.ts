@@ -240,7 +240,7 @@ import {
 } from './sources/un-yearbooks.js';
 import { moveCapePrices } from './sources/cape-prices.js';
 import { china1912, polandOccupied } from './sources/city-prices.js';
-import { greeceBefore1914 } from './sources/second-pass-prices.js';
+import { bulgaria1948, greeceBefore1914 } from './sources/second-pass-prices.js';
 import { imfPars } from './sources/imf-par.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -2929,6 +2929,7 @@ async function main() {
 		doubtCpi(e, base);
 		// The earlier run of Poland is added further down, and joined there.
 		if (e !== 'PL') joinRuns(e, base);
+		if (e === 'BG') bulgaria1948(base);
 		const splits = splitCpi(e, base);
 		// Italy 1895–1901, blank in Clio Infra: Istat's index, scaled to Clio's 1902 (R-020).
 		if (e === 'IT') {

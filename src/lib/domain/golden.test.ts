@@ -6705,8 +6705,10 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		expect(at('CO', 1902).tier).toBe('D');
 		// Bulgaria's yearbook for 1956, p. 77: 93.2 in 1953, 1952 = 100.
 		near(ratio('BG', 1952, 1953), 0.932, 1e-5);
-		expect(at('BG', 1952).tier).toBe('C');
-		expect(at('BG', 1951).value ?? null).toBeNull();
+		// D, as the join to earlier prices is an estimate.
+		expect(at('BG', 1952).tier).toBe('D');
+		// 1948–51 are filled from a chart (R-020, 2026-12-24).
+		expect(at('BG', 1951)).toMatchObject({ tier: 'D' });
 		// Joined to 1939 by 80 goods' prices in the same yearbook (pp. 78–79): 12.78 times, in old leva.
 		expect(history.cpi.BG!.breaks).toBeUndefined();
 		near(ratio('BG', 1939, 1952), 12.78, 1e-4);
@@ -6779,7 +6781,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['BRZ', 'BRB', '1967-02-13', 1000, 'A'],
 			['X-MWP', 'MWK', '1971-02-15', 0.5, 'A'],
 			['MGF', 'MGA', '2005-01-01', 5, 'A'],
-			['UGS', 'UGX', '1987-05-15', 100, 'B'],
+			['UGS', 'UGX', '1987-05-15', 100, 'A'],
 			['X-LYP', 'LYD', '1971-09-01', 1, 'A'],
 			['X-CNR', 'CNY', '1955-03-01', 10_000, 'A'],
 			['X-SUB', 'X-SUL', '1947-12-16', 10, 'C']
@@ -8212,8 +8214,17 @@ describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19
 		});
 	});
 
-	it('leaves Bulgaria’s prices of 1948–51 blank (the user’s decision; 1952 was found later, R-020)', () => {
-		for (let y = 1948; y <= 1951; y++) expect(at('BG', y)).toBeNull();
+	it('fills Bulgaria’s prices of 1948–51 from a chart, between 1947 and 1952 (R-020, 2026-12-24)', () => {
+		const share = (y: number) =>
+			Math.log(at('BG', y)! / at('BG', 1947)!) / Math.log(at('BG', 1952)! / at('BG', 1947)!);
+		// The chart reads 424, 465, 484, 592, 720 and 740.
+		for (const [y, index] of [
+			[1948, 465],
+			[1949, 484],
+			[1950, 592],
+			[1951, 720]
+		] as const)
+			near(share(y), Math.log(index / 424) / Math.log(740 / 424), 1e-4);
 	});
 });
 

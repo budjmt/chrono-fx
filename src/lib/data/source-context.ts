@@ -3108,6 +3108,12 @@ export const CONTEXT: Record<
 		context:
 			'Warsaw’s cost of living under the occupation, 1940–44: round multiples of 1939, each for one spring.'
 	},
+	'simeonova-2023': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'A study’s chart of consumer prices in Bulgaria, measured for 1948–1951, the only years with no printed index. The authors calculated it themselves.'
+	},
 	'dertilis-mitrofanis': {
 		group: 'prices',
 		tier: 'C',

@@ -3666,3 +3666,11 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
   1 March 1960, when its own franc replaced it at par (Banque Centrale de la République de Guinée, 2022, PDF p. 5). CLDR gives Guinea no CFA years.
   Mauritania, which left in 1973, was already listed, from CLDR.
 - **Effect:** no conversion changes. The years and the changeover were already in the data.
+
+## Greece, Bulgaria and the months of 1919–20 (2026-12-24, R-007, R-020, R-014; the user's decisions)
+
+- **Greece 1833–1913** (C): Mitrofanis's general price index, in Dertilis's annex, table 6.1, replaces Clio Infra's figures, which follow the whole economy (the GDP deflator).
+- **Bulgaria:** prices are joined across the war and the reform of 1952 at D, by 80 goods in the yearbook of 1956 (pp. 78–79). 1948–51 are measured on a chart (Simeonova-Ganeva, Ivanov and Ganev, 2023, p. 248) and fitted between 1947 and 1952 (D, derived).
+  The line is dashed, so 1947 and 1949 are read between dashes.
+- **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), Hungary's 1920 the same way, and Austria's 1920 at the midpoint of New York's range. January and February 1919 are the old
+  monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).

@@ -6,7 +6,6 @@
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, type Citation } from '../cite.js';
 import { CUBA_NOTES } from './cuba-notes.js';
-import type { Tier } from '../../../src/lib/domain/types.js';
 import type { YearbookCpi } from './un-yearbooks.js';
 
 type Points = Map<number, { value: number; source: string; tier: Tier; note?: string }>;
@@ -90,6 +89,36 @@ export const BULGARIA_1952: YearbookCpi = {
 	scope: () =>
 		'Official prices, in new leva. The currency was reformed on 11 May 1952, and for some goods the average covers only the months after it.'
 };
+
+/**
+ * Bulgaria 1947–52, consumer prices, 1924 = 100: measured on the chart in Simeonova-Ganeva, Ivanov and Ganev (2023),
+ * p. 248, fig. 2, where 1,000 is 112 pixels high. The line is dashed: 1947 and 1949 fall in gaps and are read between
+ * the dashes either side. About 10 either way.
+ */
+const BULGARIA_CHART: Record<number, number> = {
+	1947: 424,
+	1948: 465,
+	1949: 484,
+	1950: 592,
+	1951: 720,
+	1952: 740
+};
+
+/**
+ * Fill 1948–51 between 1947 and 1952, which stay as they are (R-020, 2026-12-24). The chart has prices rise 1.75
+ * times from 1947 to 1952 and the join (CPI_JOINS) 2.0 times, so each of its steps is stretched in proportion.
+ */
+export function bulgaria1948(base: Points) {
+	const c = (y: number) => Math.log(BULGARIA_CHART[y]! / BULGARIA_CHART[1947]!);
+	const [a, b] = [base.get(1947)!.value, base.get(1952)!.value];
+	for (let y = 1948; y <= 1951; y++)
+		base.set(y, {
+			value: a * Math.exp((c(y) / c(1952)) * Math.log(b / a)),
+			source: 'simeonova-2023',
+			tier: 'D',
+			note: 'Measured on a published chart that prints no figures, and fitted between 1947 and 1952, whose rise is taken from the state-shop prices of 80 goods. Most of the rise fell in 1950 and 1951.'
+		});
+}
 
 /**
  * Greece, 1914 = 100: Mitrofanis's general price index (unpublished, 2002), printed in Dertilis's History of
@@ -217,6 +246,7 @@ export const SECOND_PASS_CITES: { label: string; cite: Citation }[] = [
 		cite: book('roldan-2004', 138, 'sacciones al menudeo se realizaban en esa especie')
 	},
 	{ label: 'CPI CO-PAP 1886–1905 (Meisel)', cite: MEISEL },
+	{ label: 'CPI BG 1948–51 (chart)', cite: book('csii-2023', 248, 'M0 and inflation, 1924=100') },
 	{
 		label: 'CPI BG 1952 (statistical yearbook 1956)',
 		cite: read(

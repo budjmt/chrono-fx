@@ -200,6 +200,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | done       |             |                                              |
 | [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | done       |             |                                              |
 | [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | open       |             |                                              |
+| [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | open       |             |                                              |
+| [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
 
 Next free ID: **R-162**.
 
@@ -781,7 +783,8 @@ what was tried.
 
 - **Still open:** Venezuela 1915–17, Iceland 1922, Serbia 1914–18, Romania 1915–16, Estonia 1919, Morocco 1914–17 and 1920, Colombia's coin peso 1900–04 and Liberia's paper dollar 1900–07.
 - **Best leads, whose servers didn't answer:** the Reval stock exchange committee's report for 1919/20, pp. 85–87 (dspace.ut.ee), for Estonia; Denmark's _Statistisk Aarbog_ 1924–26 (dst.dk) for Iceland. Băicoianu's _Banca Națională în timpul ocupațiunii_ (1919) would date Romania's forced rates.
-- **To decide:** Austria's 1919 (80.6 kronen to the dollar) is New York's July to December only. Zurich's twelve months give 57.2 (Swiss yearbook 1919, p. 146; derived), as for Hungary. New York's rate is the direct one, so it was left.
+- **Austria's 1919, settled 2026-12-24:** 57.2 kronen to the dollar, from Zurich's twelve months (Swiss yearbook 1919, p. 146; derived), not New York's 80.6 for July to December. No average suits a year that went from 16 to 174, so the months of 1919–20 are in
+  `monthly.json` for Austria and Hungary.
 - **To check:** SEEMHN has 33.69 dinars to the dollar in Belgrade for 1920, and Norway's yearbook 26 (19.8% of par), perhaps for part of the year. Both have about 42 in 1921.
 
 **Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
@@ -974,7 +977,9 @@ British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to
 - **Bulgaria 1952:** the statistical yearbook of 1956, table 15, p. 77, has state retail prices on 1952 = 100 (1953: 93.2), the index the UN prints from 1953. Added at C; the break moves from 1953 to 1952.
   A separate commit proposes a join from 1939 to 1952, at D, from the prices of 80 goods in the same yearbook (pp. 78–79).
 - **Czechoslovakia 1945:** 50 to the dollar at C, for November and December, from the BIS's 16th report (printed p. 38). The British treaty's file still gives HTTP 504, and is no longer needed.
-- **Still open:** Bulgaria 1948–51 (a chart only; [OUTREACH](OUTREACH.md) 14) and Romania 1948–60 (no index found; Romania's yearbooks of the 1960s are in library catalogues, but no copy to download turned up).
+- **Bulgaria 1948–51, filled (the user’s decision, 2026-12-24):** the join from 1939 to 1952 is in, at D. The four years between are measured on the chart of Simeonova-Ganeva and others (p. 248: 465, 484, 592 and 720, with 424 in 1947 and 740 in 1952), stretched
+  to the join’s rise from 1947 to 1952 (2.0 times; the chart’s is 1.75). [OUTREACH](OUTREACH.md) 14 would give the printed figures.
+- **Still open:** Romania 1948–60 (no index found; Romania's yearbooks of the 1960s are in library catalogues, but no copy to download turned up).
 
 <a id="r-021"></a>
 
@@ -1290,7 +1295,7 @@ and `curation.ts`. † read in the text layer only.
 - **Other Indian states' rupees:** Jaipur, Alwar, Bikaner and Karauli stood near par with the British rupee (Webb 1893). Mewar's five rupees “fluctuate almost daily”, without figures. Kashmir's kham rupee has one
   price, 48 for 100. Central India's were not searched one by one.
 
-**Still open:** Canada 1760–61 (with the Americas); Transnistria's rouble (the user's decision).
+**Still open:** Canada 1760–61 (with the Americas); Transnistria's rouble ([R-162](#r-162)).
 
 <a id="r-025"></a>
 
@@ -5759,8 +5764,7 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
 - **Third search (Claude Code, 2026-12-24):** three rise to A: `RUR→LTT` and `X-LTA→X-LTS` (the Bank of Lithuania's Money Museum, read in a browser) and `X-NHF→VUV`, now 1 January 1981
   (the Reserve Bank of Vanuatu's history, in the Internet Archive's copy; a change of name, so one for one). `RUR→KGS` stays at B, better cited: an article on the National Bank's site,
   with no author named, gives the day and the rate.
-- **For the user to decide:** `UGS→UGX`. The IMF's 1988 exchange-arrangements report (p. 493), already cited, gives the day and 100 to 1, which the rule of 2026-12-17 counts as A. The user set
-  it at B that same day (R-006, decision 2), so it is left at B.
+- **`UGS→UGX` is A (the user's decision, 2026-12-24):** the IMF's 1988 exchange-arrangements report (p. 493) gives the day and 100 to 1.
 - **What only a document can settle** (none was found online in a form a script or browser could read):
   - `X-GRC→GRD`: Greece's Law 2824/1954, FEK A 79/1954 (National Printing House).
   - `X-VNL→VNN`: Viet Nam's Decision 87-CP of 25 April 1978 (vbpl.vn, item 30828; the page doesn't load) and Resolution 230 of 2 May 1978 for the day.
@@ -6837,3 +6841,23 @@ Clio Infra's rates for 1851–61 turned out to be the change in the plain sum of
 
 - **Question:** are they an unweighted sum too, and is there a better index for these years?
 - **Acceptance:** S1–S5; the sum tested against the file; a replacement only from a citable index or stated weights.
+
+<a id="r-162"></a>
+
+### R-162 · Transnistria’s rouble, from 1994
+
+P3 · Suited to: Claude Code or Codex · Origin: [R-024](#r-024) (2026-12-24)
+
+The user decided on 2026-12-24 to add it, described neutrally as money used in Transnistria. See [sensitivities.md](../sensitivities.md).
+
+- **Question:** which source gives current rates that the app may use, and yearly rates from 1994, with the changes of unit?
+- **Acceptance:** S1–S5; a current rate whose terms allow the use and that `pnpm data:rates` can fetch. Without one, record what was tried and leave the currency out.
+
+<a id="r-163"></a>
+
+### R-163 · First review of the register of sensitive subjects
+
+P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: the user (2026-12-24)
+
+- **Question:** for each row of [sensitivities.md](../sensitivities.md) marked `to review`, is the wording accurate and neutral, and in which regions does it matter? Which subjects are missing?
+- **Acceptance:** every row has cited evidence for its regions and either a proposed wording or “nothing to change”; the user has decided the ones that need it.

@@ -3,6 +3,7 @@
  * (R-014; docs/research/m0-data-sources.md, 2026-12-24). Read on the page images. All per US dollar.
  */
 import { book, citeText, type Citation } from '../cite.js';
+import { type CuratedRates, run } from './older-inflations.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -38,14 +39,6 @@ const PRAGUE_1920: Range[] = [
 	[1.13, 1.36],
 	[1, 1.33],
 	[1.13, 1.25]
-];
-const VIENNA_1919: Range[] = [
-	[3, 3.5],
-	[2.125, 3],
-	[1.2, 2.625],
-	[0.85, 1.65],
-	[0.68, 1],
-	[0.5, 0.73]
 ];
 const VIENNA_1920: Range[] = [
 	[0.3, 0.65],
@@ -122,9 +115,60 @@ const ZURICH_KORONA_1919 = [
 	29.93, 25.46, 22.46, 18.56, 21.23, 17.9, 16.08, 11.63, 8.24, 5.95, 4.35, 3.2
 ];
 const ZURICH_KORONA_1920 = [2.33, 2.3, 2.39, 2.57, 2.73, 3.19, 3.47, 2.86, 2.21, 1.68, 1.31, 1.24];
-/** Units per dollar: the mean of the months' francs per dollar over francs per 100 units. */
+/** Austria's krone in Zurich, 1919, francs per 100: Statistisches Jahrbuch der Schweiz 1919, p. 146. */
+const ZURICH_KRONE_1919 = [
+	29.68, 25.22, 22.26, 18, 20.56, 17.44, 15.37, 11.71, 8.56, 5.7, 4.38, 3.1
+];
+/** Units per dollar each month: francs per dollar over francs per 100 units. */
+const monthsViaZurich = (dollar: readonly number[], per100: readonly number[]) =>
+	dollar.map((d, i) => (100 * d) / per100[i]!);
+/** The mean of those months. */
 const viaZurich = (dollar: readonly number[], per100: readonly number[]) =>
-	mean(dollar.map((d, i) => (100 * d) / per100[i]!));
+	mean(monthsViaZurich(dollar, per100));
+
+const THROUGH_ZURICH =
+	'The month’s average in Zurich, taken to the dollar at the dollar’s average there (derived).';
+/** Months of 1919 and 1920, when the year's average says little about any one day (R-014, 2026-12-24). */
+export const AT_1919_RATES: CuratedRates[] = [
+	{
+		// Austria's own krone dates from March, when the old monarchy's notes were stamped.
+		currency: 'X-AHK',
+		source: 'ch-stj-1918-20',
+		values: run(1919, 1, monthsViaZurich(ZURICH_DOLLAR_1919, ZURICH_KRONE_1919).slice(0, 2)),
+		tier: 'C',
+		note: THROUGH_ZURICH
+	},
+	{
+		currency: 'X-ATK',
+		source: 'ch-stj-1918-20',
+		values: run(1919, 3, monthsViaZurich(ZURICH_DOLLAR_1919, ZURICH_KRONE_1919).slice(2)),
+		tier: 'C',
+		note: THROUGH_ZURICH
+	},
+	{
+		currency: 'X-ATK',
+		source: 'frb-1919-21',
+		values: run(
+			1920,
+			1,
+			VIENNA_1920.map(([low, high]) => 200 / (low + high))
+		),
+		tier: 'C',
+		note: 'Halfway between the month’s lowest and highest New York rates for cable transfers; no average was published.'
+	}
+];
+export const HU_1919_RATES: CuratedRates[] = [
+	{
+		currency: 'X-HUK',
+		source: 'ch-stj-1918-20',
+		values: run(1919, 1, [
+			...monthsViaZurich(ZURICH_DOLLAR_1919, ZURICH_KORONA_1919),
+			...monthsViaZurich(ZURICH_DOLLAR_1920, ZURICH_KORONA_1920)
+		]),
+		tier: 'C',
+		note: THROUGH_ZURICH
+	}
+];
 
 const swiss = (year: 1918 | 1919 | 1920, page: number) =>
 	book(`ch-stj-${year}`, page, `Monatsdurchschnitt ${year}`);
@@ -267,10 +311,10 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 	{
 		id: 'X-ATK',
 		year: 1919,
-		value: fromRanges(VIENNA_1919),
-		source: 'frb-1919-21',
+		value: viaZurich(ZURICH_DOLLAR_1919, ZURICH_KRONE_1919),
+		source: 'ch-stj-1918-20',
 		tier: 'D',
-		note: HALF_1919
+		note: 'The mean of the twelve months in Zurich, taken to the dollar (derived). It fits no one day: a dollar went from 16 kronen in January to 174 in December, and passed the year’s average in September. Choose a month for a closer figure.'
 	},
 	{
 		// In place of Clio Infra's 516 (FX_EXCLUDE).
@@ -422,7 +466,7 @@ export const GAP_YEARS_CROSS = [
 
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },
-	{ label: 'X-HUK 1919 dollar in Zurich', cite: swiss(1919, 146) },
+	{ label: 'X-HUK, X-ATK 1919 in Zurich', cite: swiss(1919, 146) },
 	{ label: 'X-HUK 1920 dollar in Zurich', cite: swiss(1920, 136) },
 	{ label: 'X-HUK 1919–20 korona in Zurich', cite: KORONA_SOURCE },
 	{

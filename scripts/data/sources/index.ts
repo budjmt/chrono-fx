@@ -5664,6 +5664,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf'
 		}
 	},
+	'simeonova-2023': {
+		id: 'simeonova-2023',
+		name: 'Simeonova-Ganeva, Ivanov and Ganev, consumer prices in Bulgaria (chart)',
+		url: 'https://csii.bg/series/2023-8/pdf/21-Ganeva-Ivanov-Ganev-236-251.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Simeonova-Ganeva, R., Ivanov, M. and Ganev, K.',
+			date: '2023',
+			title: 'Currency reforms and inflation in communist and post-communist Bulgaria',
+			detail: 'Figure 2, p. 248: CPI, 1924 = 100, measured on the chart',
+			publisher: 'Proceedings of the Centre for Economic History Research 8',
+			url: 'https://csii.bg/series/2023-8/pdf/21-Ganeva-Ivanov-Ganev-236-251.pdf'
+		}
+	},
 	'dertilis-mitrofanis': {
 		id: 'dertilis-mitrofanis',
 		name: 'Mitrofanis’s general price index for Greece, 1833–1914, in Dertilis, History of the Greek State',

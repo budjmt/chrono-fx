@@ -103,6 +103,23 @@ describe('golden: months', () => {
 		expect(run(1, 'X-SUA@1922-04', 'USD@1922', 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Austria and Hungary 1919–20, months through Zurich (R-014, 2026-12-24)', () => {
+		const at = (id: string, when: string) => run(1, `USD@${when}`, `${id}@${when}`, 'cti');
+		for (const [id, when, perDollar] of [
+			['X-AHK', '1919-01', 485 / 29.68],
+			['X-ATK', '1919-03', 489.75 / 22.26],
+			['X-ATK', '1919-09', 558.5 / 8.56],
+			['X-ATK', '1919-12', 538.3125 / 3.1],
+			['X-ATK', '1920-01', 200 / 0.95],
+			['X-HUK', '1919-12', 538.3125 / 3.2]
+		] as const) {
+			near(amount(at(id, when)), perDollar, 1e-4);
+			expect(at(id, when), `${id} ${when}`).toMatchObject({ tier: 'C' });
+		}
+		// The year is the mean of its months.
+		near(amount(at('X-ATK', '1919')), 57.2, 1e-3);
+	});
+
 	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
 		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
 		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');
