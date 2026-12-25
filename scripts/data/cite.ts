@@ -4418,14 +4418,16 @@ export const BOOKS = {
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1972.pdf',
 		file: '.cache/sources/ar1972.pdf',
 		offset: 13,
-		ocrPages: [38, 62, 63, 64]
+		ocrPages: [38, 62, 63, 64],
+		fixes: [['kip 240 .00 .', 'kip 240.000']]
 	},
 	'imf-ar-1973': {
 		citation:
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1973',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1973.pdf',
 		file: '.cache/sources/ar1973.pdf',
-		offset: 13
+		offset: 13,
+		ocrPages: [71]
 	},
 	'imf-ar-1974': {
 		citation:
@@ -4439,14 +4441,16 @@ export const BOOKS = {
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1975',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1975.pdf',
 		file: '.cache/sources/ar1975.pdf',
-		offset: 15
+		offset: 15,
+		ocrPages: [69]
 	},
 	'imf-ar-1976': {
 		citation:
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1976',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1976.pdf',
 		file: '.cache/sources/ar1976.pdf',
-		offset: 13
+		offset: 13,
+		ocrPages: [71]
 	},
 	'imf-ar-1977': {
 		citation:
@@ -4467,7 +4471,8 @@ export const BOOKS = {
 			'International Monetary Fund, Annual Report of the Executive Board for the financial year ended April 30, 1979',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1979.pdf',
 		file: '.cache/sources/ar1979.pdf',
-		offset: 15
+		offset: 15,
+		ocrPages: [99]
 	},
 	'imf-ar-1980': {
 		citation:

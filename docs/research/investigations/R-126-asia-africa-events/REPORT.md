@@ -6,7 +6,7 @@ For ChronoFX, task [R-126](../../BACKLOG.md#r-126). Builds on R-100, R-116 and R
 ## Answer
 
 85 of the 106 currencies now have an event: 188 events in all (109 pegs, 53 devaluations, 15 revaluations, 6 floats and 5 ends of convertibility).
-42 are tier A, 144 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+56 are tier A, 130 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-asia-africa.ts`. The other 21 are explained below.
 
 ## Why 21 have no event
@@ -102,12 +102,31 @@ photographs of the laws. They have no text layer, so the quotes are read by OCR 
 - **The Rhodesia and Nyasaland pound (added 2026-12-24)** is now A: the IMF's schedule of 30 June 1958 has it at parity with sterling (Annual Report 1958, p. 205). The day is Schuler's.
 - **The Rhodesian pound of 1964 stays B.** The IMF's reports of 1965–1969 print no rate for it. The Board of Trade's _The Commonwealth and the Sterling Area_, No. 87 (1967), p. 78,
   lists the currencies that weren't at parity with sterling, without Rhodesia. That implies parity but doesn't state it. Read in the archive's preview only.
+- **Fourteen events from 1953 to 1979 (added 2026-12-24)** are now A, on the IMF's own reports. The tables were read on the page images.
+
+| Event | IMF Annual Report | Day |
+| ----- | ----------------- | --- |
+| YDD 1972-01-12 | 1972, p. 64: central rate of 0.416667 to the SDR, set 1/12/72. At 1.08571 dollars to the SDR, 2.60571 dollars (**derived**) | IMF |
+| X-IDP 1959-08-25 | 1960, p. 130: "A new basic exchange rate of Rp 45.00 per U.S. dollar" | IMF |
+| KRH 1953-02-15 | 1954, p. 99: "from 60 to 180 per U. S. dollar", after "the currency reform of February 1953" | Schuler |
+| KRH 1961-02-02 | 1962, p. 206: 1,250 to the dollar. Already cited; now the event's source | Schuler |
+| X-SVP 1955-11-17 | 1957, p. 137: "the official exchange rate is 35 piastres per U.S. dollar" | Schuler |
+| X-SVP 1966-06-18 | 1972, p. 64: 80 on 13 August 1971 | Schuler |
+| X-KHL 1969 | 1972, p. 62: 55.5419 on 13 August 1971 | Year from the UN |
+| X-LRK 1964-01-01, 1972-04-03, 1975-03-31 | 1972, p. 63: 240 on 13 August 1971; 1973, p. 71: 600; 1975, p. 69: 750 | Schuler |
+| X-LAL 1976-06-15, 1978-05-01 | 1976, p. 71: 200; 1979, p. 99: 400 | Schuler |
+| GNS 1973-02-13 | 1973, p. 71: 0.036 gram of gold. At 42.2222 dollars an ounce, 20.463 to the dollar (**derived**) | Schuler |
+| MVP 1979 | Exchange arrangements, 1981, p. 272: 7.50 since April 1979 | IMF (month) |
+
+- **Checked in the same reports and left at B:** the Guinean franc of 1972 (the IMF keeps a rounded 247 to the SDR, which gives 227.5 to the dollar, not 227.36) and the
+  syli of 1972 (its gold value is printed only from 1973); Malaya's par value of 1962, the won of 1945–1951, the hwan of January 1961, the riel of 1956 and 1971–72,
+  the kip of 1957–58, the piastre of 425 and the rial Saidi, for which the reports print no matching rate.
 
 ## Sources
 
 | Source | Used for | Terms |
 | ------ | -------- | ----- |
-| IMF, Annual Reports, 1947–1976, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Yemen, Zimbabwe | © IMF; short quotes |
+| IMF, Annual Reports, 1947–1979, and reports on exchange arrangements, 1981–2017 | Colonial par values of 1946 and 1949; Angola, Equatorial Guinea, Guinea, Indonesia, Korea, Laos, Cambodia, South Vietnam, the Maldives, Yemen, Zimbabwe | © IMF; short quotes |
 | Schuler, _Tables of modern monetary history: Africa_ and _Asia_ (3rd versions, December 2005), read in the Wayback Machine | Most pegs and devaluations, with days and laws, B | © the author; short quotes. Cited as work in progress, as it asks |
 | League of Nations, _Statistical Year-Books_ 1941/42 and 1942/44 | China and the occupation yuan, B | As recorded for R-100 |
 | Laws and first reports of the currency boards, in the Johns Hopkins Digital Archive on Currency Boards | West and East Africa, Southern Rhodesia, South Arabia, Zanzibar, Malaya, Somalia, A | The archive says public domain, or posted with permission; short quotes |

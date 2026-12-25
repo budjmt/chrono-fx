@@ -301,9 +301,10 @@ const AFRICA: OfficialEvent[] = [
 		'GNS',
 		'1973-02-13',
 		'revaluation',
-		'B',
+		'A',
 		[20.463, 'USD'],
 		'Kept its value in gold when the US dollar was devalued: from 22.736 to 20.463 sylis to the dollar.',
+		b('imf-ar-1973', 71, 'syli 0.036'),
 		africa('20.463 sylis = US$1')
 	),
 	on(
@@ -1071,9 +1072,10 @@ const ASIA: OfficialEvent[] = [
 		'YDD',
 		'1972-01-12',
 		'revaluation',
-		'B',
+		'A',
 		[1 / 2.60571, 'USD'],
 		'A central rate of 2.60571 US dollars set, up from 2.40, as the dollar was devalued.',
+		b('imf-ar-1972', 64, '0.416667 0.416667', '1/12/72'),
 		asia('12 January 1972 -22 June 1972 hard peg; 1 Southern Yemeni dinar = US$2.60571')
 	),
 	on(
@@ -1219,9 +1221,14 @@ const ASIA: OfficialEvent[] = [
 		'MVP',
 		'1979',
 		'devaluation',
-		'B',
+		'A',
 		[7.5, 'USD'],
 		'Steadied at about 7.50 to the US dollar from April. The old official rate of 3.93 was kept for government accounts.',
+		b(
+			'imf-areaer-1981',
+			272,
+			'by instructing the commercial banks to buy foreign exchange at the rate of Mai Rs 7.50 per US$1'
+		),
 		asia(
 			'officially, managed float; in practice, hard peg, 7.50 Maldivian rupees = US$1',
 			'was used only for some accounting purposes'
@@ -1384,9 +1391,10 @@ const ASIA: OfficialEvent[] = [
 		'X-LRK',
 		'1964-01-01',
 		'devaluation',
-		'B',
+		'A',
 		[240, 'USD'],
 		'Official rate devalued from 80 to 240 to the US dollar, beside a free rate of about 500.',
+		b('imf-ar-1972', 63, 'kip 240.000'),
 		asia(
 			'official rate 240 Lao kip = US$1',
 			'Devalued the official exchange rate and introduced a floating free rate.'
@@ -1396,27 +1404,30 @@ const ASIA: OfficialEvent[] = [
 		'X-LRK',
 		'1972-04-03',
 		'devaluation',
-		'B',
+		'A',
 		[600, 'USD'],
 		'Rates unified at 600 to the US dollar; the official rate had been 240.',
+		b('imf-ar-1973', 71, 'kip 600.000'),
 		asia('3 April 1972 -25 May 1972 hard peg; 600 Lao kip = US$1')
 	),
 	on(
 		'X-LRK',
 		'1975-03-31',
 		'devaluation',
-		'B',
+		'A',
 		[750, 'USD'],
 		'Devalued from 600 to 750 to the US dollar.',
+		b('imf-ar-1975', 69, 'kip 750.00'),
 		asia('31 March 1975 -14 June 1976 hard peg, dual rate; official rate 750 Lao kip = US$1')
 	),
 	on(
 		'X-LAL',
 		'1976-06-15',
 		'peg',
-		'B',
+		'A',
 		[200, 'USD'],
 		'Introduced at an official 200 to the US dollar.',
+		b('imf-ar-1976', 71, 'liberation kip 200.00'),
 		asia(
 			'15 June 1976 -30 April 1978 hard peg, multiple rates (controlled); official rate 200 Lao kip'
 		)
@@ -1425,9 +1436,10 @@ const ASIA: OfficialEvent[] = [
 		'X-LAL',
 		'1978-05-01',
 		'devaluation',
-		'B',
+		'A',
 		[400, 'USD'],
 		'Official rate devalued from 200 to 400 to the US dollar, one rate for all dealings.',
+		b('imf-ar-1979', 99, 'liberation 400.00'),
 		asia('1 May 1978 -9 December 1979 hard peg (controlled); official rate 400 Lao kip')
 	),
 	on(
@@ -1443,9 +1455,10 @@ const ASIA: OfficialEvent[] = [
 		'X-KHL',
 		'1969',
 		'devaluation',
-		'B',
+		'A',
 		[55.54, 'USD'],
 		'Devalued from 35 to 55.54 to the US dollar, in August.',
+		b('imf-ar-1972', 62, 'riel 55.5419'),
 		b('un-syb-26', 673, '35.00 35.00 55.54 55.54 130.00 187.00 275.00'),
 		asia('or 55.54 Cambodian riels = US$1')
 	),
@@ -1471,9 +1484,10 @@ const ASIA: OfficialEvent[] = [
 		'X-SVP',
 		'1955-11-17',
 		'peg',
-		'B',
+		'A',
 		[35, 'USD'],
 		'Pegged to the US dollar at 35, on leaving the French franc zone.',
+		b('imf-ar-1957', 137, 'In Viet-Nam, the official exchange rate is 35 piastres per U.S. dollar'),
 		asia(
 			'17 November 1955 -17 January 1958 hard peg, multiple rates; official rate 35 South Vietnamese piastres = US$1',
 			'switched to the US dollar as its anchor currency'
@@ -1483,9 +1497,10 @@ const ASIA: OfficialEvent[] = [
 		'X-SVP',
 		'1966-06-18',
 		'devaluation',
-		'B',
+		'A',
 		[80, 'USD'],
 		'Official rate devalued from 35 to 80 to the US dollar. With a premium, most dealings were at 118.',
+		b('imf-ar-1972', 64, 'piastre 80.0000'),
 		asia(
 			'18 June 1966 -7 July 1972 hard peg, multiple rates; official rate 80 South Vietnamese piastres = US$1'
 		)
@@ -1644,9 +1659,15 @@ const ASIA: OfficialEvent[] = [
 		'X-IDP',
 		'1959-08-25',
 		'devaluation',
-		'B',
+		'A',
 		[45, 'USD'],
 		'Devalued from 11.40 to 45 to the US dollar.',
+		b(
+			'imf-ar-1960',
+			130,
+			'was abolished on August 25, 1959',
+			'A new basic exchange rate of Rp 45.00 per U.S. dollar'
+		),
 		asia(
 			'25 August 1959 -12 December 1965 hard peg, multiple rates; official rate 45 Indonesian rupiah = US$1'
 		)
@@ -1980,9 +2001,15 @@ const ASIA: OfficialEvent[] = [
 		'KRH',
 		'1953-02-15',
 		'peg',
-		'B',
+		'A',
 		[60, 'USD'],
 		'Introduced at 60 to the US dollar, the won’s rate in the new unit.',
+		b(
+			'imf-ar-1954',
+			99,
+			'the currency reform of February 1953',
+			'raise the exchange rate of the Korean hwan from 60 to 180 per U. S. dollar'
+		),
 		asia('15 February 1953 -14 December 1953 hard peg; 60 South Korean hwan =US$1')
 	),
 	on(
@@ -2034,13 +2061,13 @@ const ASIA: OfficialEvent[] = [
 		'KRH',
 		'1961-02-02',
 		'devaluation',
-		'B',
+		'A',
 		[1250, 'USD'],
 		'Devalued from 1,000 to 1,250 to the US dollar.',
+		b('imf-ar-1962', 206, 'Korean hwan 1,250.00'),
 		asia(
 			'2 February 1961 -9 June 1962 soft peg, dual rate; base rate 1,250 South Korean hwan = US$1'
-		),
-		b('imf-ar-1962', 206, 'Korean hwan 1,250.00')
+		)
 	),
 	on(
 		'X-KPA',

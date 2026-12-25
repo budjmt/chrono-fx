@@ -388,6 +388,26 @@ describe('currency events (R-100)', () => {
 		expect(find('X-TZR', '1904')).toMatchObject({ rate: 0.75, against: 'X-DEG' });
 		expect(find('KRH', '1955-08-15')).toMatchObject({ rate: 500, tier: 'A' });
 		expect(find('X-IDP', '1952-02-04')).toMatchObject({ rate: 11.4, tier: 'A' });
+		// The IMF's tables of official rates, 1954–1981, carry these; Schuler has most of the days.
+		for (const [code, date, rate] of [
+			['YDD', '1972-01-12', 0.383772],
+			['X-IDP', '1959-08-25', 45],
+			['KRH', '1953-02-15', 60],
+			['KRH', '1961-02-02', 1250],
+			['X-SVP', '1955-11-17', 35],
+			['X-SVP', '1966-06-18', 80],
+			['X-KHL', '1969', 55.54],
+			['X-LRK', '1964-01-01', 240],
+			['X-LRK', '1972-04-03', 600],
+			['X-LRK', '1975-03-31', 750],
+			['X-LAL', '1976-06-15', 200],
+			['X-LAL', '1978-05-01', 400],
+			['GNS', '1973-02-13', 20.463],
+			['MVP', '1979', 7.5]
+		] as const) {
+			expect(find(code, date), `${code} ${date}`).toMatchObject({ tier: 'A', source: 'event-imf' });
+			expect(find(code, date)!.rate).toBeCloseTo(rate, 4);
+		}
 		expect(find('RHD', '1975-09-22')).toMatchObject({ tier: 'B', source: 'event-schuler' });
 		expect(find('X-ZAR', '1826-01-01')!.rate).toBeCloseTo(13.3333, 4);
 		// UN rates put the riel's fall in 1969, with the franc's, not in 1968.
