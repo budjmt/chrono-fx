@@ -1,5 +1,5 @@
 /**
- * Clio Infra's yearly rates that stand in the wrong year (R-156), and Australia's prices, 1901–1921.
+ * Clio Infra's yearly rates that stand in the wrong year (R-156), and Australia's prices, 1850–1921.
  *
  * Each run was compared with an index measured apart from it, at a lag of -1, 0 and +1 years. The rates of these
  * runs fit it one year away and not in their own year (correlations of the yearly changes, own year → moved):
@@ -93,8 +93,32 @@ const ABS = doc('abs-yearbook-2003', [
 	'from 1914 to 1946-47, the C series index',
 	'Index numbers are for calendar years'
 ]);
+/**
+ * Sydney's retail prices, 1945 = 100, by calendar year: the same table (R-159). The index was worked out in 1912 from
+ * newspapers and government reports: groceries, dairy products, meat and rent. It takes the place of Clio Infra's rates:
+ * - 1851–1861 those are the change in the plain sum of six prices in Sydney, each for a kilogram: bread, tea, sugar,
+ *   butter, cheese and potatoes (Shergold, in the Global Price and Income History Group's file; equal to seven figures).
+ *   So tea, at ten times the price of bread, counts for ten times as much: tea falls from 48.5d. to 35.3d. in 1851, and the
+ *   index by 12%, though bread is dearer. The Bureau's rises 6%.
+ * - From 1862 they are another index, by way of Reinhart and Rogoff's data (Clio Infra's note; its maker isn't
+ *   named). It stands 14% on average from the Macrohistory database's over 1870–1899; the Bureau's 4%.
+ * The six prices, each counted alike, move with the Bureau's index in the same year (0.92 over 1851–70, 0.71 over
+ * 1872–1900), so its years are right.
+ */
+// prettier-ignore
+export const SYDNEY_PRICES: Record<Year, number> = {
+	1850: 53, 1851: 56, 1852: 56, 1853: 69, 1854: 89, 1855: 103, 1856: 78, 1857: 82, 1858: 86, 1859: 73,
+	1860: 72, 1861: 71, 1862: 65, 1863: 58, 1864: 60, 1865: 64, 1866: 60, 1867: 50, 1868: 54, 1869: 46,
+	1870: 48, 1871: 47, 1872: 43, 1873: 47, 1874: 52, 1875: 53, 1876: 51, 1877: 53, 1878: 51, 1879: 45,
+	1880: 45, 1881: 46, 1882: 56, 1883: 55, 1884: 52, 1885: 53, 1886: 56, 1887: 52, 1888: 52, 1889: 51,
+	1890: 51, 1891: 50, 1892: 49, 1893: 48, 1894: 42, 1895: 42, 1896: 42, 1897: 42, 1898: 41, 1899: 45,
+	1900: 43
+};
+export const SYDNEY_NOTE = `The Australian Bureau of Statistics’ retail price index for Sydney, of groceries, dairy products, meat and rent, worked out in 1912 from newspapers and government reports. Printed as whole numbers, so a year’s change can be two points out. ${citeText(ABS)}`;
+
 /** Australia's retail prices, 1945 = 100, by calendar year. */
 export const AU_PRICES: Record<Year, number> = {
+	1900: 43,
 	1901: 47,
 	1902: 50,
 	1903: 49,
@@ -140,5 +164,20 @@ export const REDATED_CITES = [
 		label: 'CPI IE 1922–1931 (League of Nations)',
 		cite: book('lon-yearbook-1931-32', 317, '188 184 186 190 185 175 174 176 171 161')
 	},
-	{ label: 'CPI AU 1901–1922 (ABS)', cite: ABS }
+	{ label: 'CPI AU 1901–1922 (ABS)', cite: ABS },
+	{
+		label: 'CPI AU 1850–1900, Sydney (ABS)',
+		cite: doc('abs-yearbook-2003', [
+			'from 1850 to 1901, Sydney retail price index',
+			'The index numbers relate to Sydney from 1850 to 1900'
+		])
+	},
+	{
+		label: 'CPI AU 1850–1900, what it covers (ABS)',
+		cite: doc('abs-yearbook-1995', [
+			'gathered into four groups; groceries, dairy products, meat and rent',
+			'By using price information obtained from newspapers and government reports',
+			'to 1850 for Sydney'
+		])
+	}
 ];

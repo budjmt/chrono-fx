@@ -64,6 +64,14 @@ export const DOCS: Record<
 	},
 	// R-127: issuers' pages on the coins and notes in circulation. Quoted only.
 	// R-156: retail prices from 1850.
+	// R-159: what the index for Sydney before 1901 covers. Table 28.4 of the Year Book 2003 points to it.
+	'abs-yearbook-1995': {
+		citation:
+			'Australian Bureau of Statistics, Year Book Australia 1995, feature article on the Consumer Price Index (Internet Archive copy, 2017-07-27)',
+		url: 'https://web.archive.org/web/20170727130148/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995',
+		text: 'https://web.archive.org/web/20170727130148id_/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995',
+		html: true
+	},
 	'abs-yearbook-2003': {
 		citation:
 			'Australian Bureau of Statistics, Year Book Australia 2003, table 28.4 (Internet Archive copy, 2025-04-30)',

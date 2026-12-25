@@ -2618,7 +2618,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Retail prices in Australia’s six state capitals, 1901–1921, by calendar year: the Bureau’s A series to 1914, then its C series. Used instead of Clio Infra’s rates, which run about a year late. Printed as whole numbers.'
+			'Retail prices by calendar year: in Sydney 1851–1900 (C), then in Australia’s six state capitals to 1921, the Bureau’s A series to 1914 and its C series after. Used instead of Clio Infra’s rates, which run about a year late from 1901 and before 1862 add up the prices of six foods without weights. Printed as whole numbers.'
 	},
 	'istat-foi': {
 		group: 'prices',

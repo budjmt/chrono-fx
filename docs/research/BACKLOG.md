@@ -6718,6 +6718,19 @@ The Bureau of Statistics’ table (Year Book Australia 2003, table 28.4) has Syd
 - **Question:** should Sydney’s index take the place of Clio Infra’s rates for 1850–1900?
 - **Acceptance:** S1–S5, with the difference explained first.
 
+**Done 2026-12-24 by Claude Code** (commit `R-159: …`): yes. Sydney's index is used for 1851–1900, at C (`SYDNEY_PRICES`).
+
+- **1851–61 explained.** Clio Infra's rates are the change in the plain sum of six Sydney prices, each per kilogram: bread, tea, sugar, butter, cheese and potatoes (**derived**; all eleven years agree with
+  [the Global Price and Income History Group's file](https://gpih.ucdavis.edu/files/NS_Wales_food_p_w_1818-1983.xls) of Shergold's prices to seven decimals). Tea, at ten times the price of bread, counts for ten times as much. Clio Infra's note
+  names Reinhart as its source, and Reinhart and Rogoff ([2008](https://lauder.wharton.upenn.edu/wp-content/uploads/2015/06/Reinhardt_and_Rogoff_Financial_Crises_NBER_2008.pdf), table AI.1, p. 90) list “Shergold, GPIHG” and “Sidney, food” for 1850 on.
+- **1862–1900 partly explained.** The series changes there (the sum of six prices no longer fits) to the one that table lists as “1861–2007, GFD/WEO”, from Global Financial Data, which is closed and doesn't name its maker.
+- **The Bureau's index.** Worked out in 1912 from “newspapers and government reports”, in four groups: “groceries, dairy products, meat and rent” ([Year Book 1995](https://web.archive.org/web/20170727130148/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995)).
+- **Checks.** Shergold's six prices, counted alike, move with it in the same year (0.92 over 1851–70, 0.71 over 1872–1900), so its years are right. Against the Macrohistory database's index over 1870–99 it is 4% away on average, Clio Infra's 14%.
+- **£1 in pounds of 1920, before → after:** 1850 1.83 → 1.94; 1855 1.09 → 1.00; 1860 1.21 → 1.43; 1880 1.71 → 2.29; 1890 1.63 → 2.02; 1900 2.35 → 2.40. Years before 1850 move with 1850, by 6%.
+- **Remains, for a new task:** 1818–50 are still Clio Infra's, from New South Wales food prices in the same file, and may be an unweighted sum too. McLean's index for the colonies, 1850–1914 (_Australian Economic History Review_ 39, 1999), would cover more
+  than Sydney; the History Group has its raw prices, not the index.
+- **Dead ends:** Adelaide's repository copy of McLean and Woodland (1992) needs a browser; NBER refuses scripts.
+
 <a id="r-160"></a>
 
 ### R-160 · Cuba’s prices in banknote pesos, 1872–97

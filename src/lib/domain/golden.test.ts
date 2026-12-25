@@ -7736,6 +7736,18 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(note(1952).text).toMatch(/private services.*mostly the change/);
 	});
 
+	it('prices Australia 1851–1900 by the Bureau’s index for Sydney (R-159)', () => {
+		const c = history.cpi.AU!;
+		const at = (y: number) => c.values[y - c.start]!;
+		near(at(1851) / at(1850), 56 / 53, 1e-4); // was a fall of 11.6%: the sum of six foods
+		near(at(1880) / at(1900), 45 / 43, 1e-4); // was 1.37
+		near(at(1901) / at(1900), 47 / 43, 1e-4);
+		expect([1880, 1900, 1901].map((y) => tierAt(c, y))).toEqual(['C', 'C', 'B']);
+		expect(history.places?.AU).toEqual([
+			{ from: 1851, to: 1900, place: 'Sydney', kind: 'city', measure: 'basket' }
+		]);
+	});
+
 	it('gives the Valencian lliura Valencia’s prices, 1413–1785 (R-157)', () => {
 		const c = history.cpi['ES-VC']!;
 		expect(history.economies['ES-VC']).toEqual({ name: 'Kingdom of Valencia' });

@@ -1,6 +1,6 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { book, doc } from '../cite.js';
-import { AU_NOTE, AU_PRICES } from './clio-redated.js';
+import { AU_NOTE, AU_PRICES, SYDNEY_NOTE, SYDNEY_PRICES } from './clio-redated.js';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -466,6 +466,8 @@ export interface ClioReplaced {
 	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970' | 'abs-retail-prices';
 	index: Record<number, number>;
 	note: string;
+	/** The run's own tier, where Clio Infra's for those years doesn't suit it. */
+	tier?: Tier;
 }
 export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
 	// R-156: the last of the Dominican years that Clio Infra has a year late (clio-redated.ts).
@@ -477,7 +479,11 @@ export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
 		}
 	],
 	// R-156: by calendar year, joined to the BIS index at 1922.
-	AU: [{ source: 'abs-retail-prices', index: AU_PRICES, note: AU_NOTE }],
+	// Before 1901 it is Sydney's alone (R-159).
+	AU: [
+		{ source: 'abs-retail-prices', index: SYDNEY_PRICES, note: SYDNEY_NOTE, tier: 'C' },
+		{ source: 'abs-retail-prices', index: AU_PRICES, note: AU_NOTE }
+	],
 	// Mauritius: blank in Clio Infra for 1958 and 1959, so the UN's index joins its two runs (R-135, R-156).
 	MU: [
 		{

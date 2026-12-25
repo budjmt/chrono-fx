@@ -3593,3 +3593,10 @@ An independent check of the rates of R-014 and R-008, the moved years of R-156, 
   private invisibles” (_Annual Report_ 1952, p. 67), so goods were traded at the official rates. The note now says what the change is. **Open:** a rate of trade for 1952–59; the UN's 14th yearbook has 1.50 for the main exports and 1.90 for the main imports from 1956 (p. 516).
 - **Notes:** Ethiopia and Cuba in 2025 say the rate was still rising after the months averaged; Valencia's name the years without a price of mutton; Clio Infra's moved years cite the UN's 14th issue for 1955 on, and say Managua's index to 1954 is of food.
 - **Pages:** Romania 1947 and Austria 1949–50 (BIS 1950, pp. 154 and 157), Czechoslovakia 1939 (p. 668), Belgium 1915–18 (vol. II, p. 18) and Danzig (vol. II, p. 34).
+
+## Sydney's prices, 1851–1900 (2026-12-24, R-159)
+
+- **The Bureau of Statistics' index for Sydney** (Year Book Australia 2003, table 28.4; Creative Commons) replaces Clio Infra's rates for 1851–1900, at C: one city, worked out in 1912 from newspapers. It covers groceries, dairy products, meat and
+  rent. It joins the six capitals' index at 1901, as the Bureau links them.
+- **Clio Infra's 1851–61** add up the prices of a kilogram of six foods, without weights. From 1862 they come from Global Financial Data, by way of Reinhart. Its note for Australia names only “Reinhart”.
+- **Effect:** prices of 1856–99 are up to 25% lower against 1901 (1880), those of 1851–55 up to 27% higher (1853), and those to 1850 6% lower.

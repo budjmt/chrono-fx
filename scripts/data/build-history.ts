@@ -1803,6 +1803,8 @@ const PLACE_OF: Record<
 			: e === 'VN' || e === 'MM'
 				? { place: e === 'VN' ? 'Saigon' : 'Rangoon', kind: 'city', measure: 'basket' }
 				: undefined,
+	'abs-retail-prices': (y) =>
+		y <= 1900 ? { place: 'Sydney', kind: 'city', measure: 'basket' } : undefined,
 	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
 	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
 	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),
@@ -2619,11 +2621,11 @@ async function main() {
 				(y) => (assumedFor(y).length || y < 1900 ? 'C' : 'B'),
 				(y) => (y < lo ? loNote : hiNote)
 			);
-			for (const { source, index, note } of printed) {
+			for (const { source, index, note, tier } of printed) {
 				const years = Object.keys(index).map(Number);
 				for (const y of years.slice(1)) {
 					const p = base.get(y)!;
-					if (p.source === 'clio-cpi') base.set(y, { ...p, source, note });
+					if (p.source === 'clio-cpi') base.set(y, { ...p, source, note, tier: tier ?? p.tier });
 					// The year itself is another source's; only the step to it is the yearbook's.
 					else {
 						const before = base.get(y - 1)!;
