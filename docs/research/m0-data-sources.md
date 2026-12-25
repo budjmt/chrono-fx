@@ -3774,6 +3774,8 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **1921** (C, derived): 352, in place of the League's 344. _Eesti Statistika_ 1922, no. 3–4, p. 97, has an index of the dollar's monthly buying rate, 1921 = 100, to April 1922. No. 9–11, p. 32, has January to April 1922 in marks. The four months agree on
   the scale within 0.1%. _Eesti Statistika_ of February 1928 (p. 84) prints 361. That doesn't fit its own pound (1,363, or 354 through New York), or the 390 of October 1921 (_Eesti Majandus_ 1921, no. 11–12, p. 2).
 - **1922–27** (B): 340, 345, 389, 372, 372, 372, from the same page of 1928, in place of the League's and Clio Infra's (1924 was 396).
+- **The months of 1921–24** are in the app too: 1921 (C) and 1922 (B) from _Eesti Statistika_, and 1923–24 (B) from the League's _Memorandum on Currency_ 1913–1925, p. 116, whose means are the office's 345 and 389. Prices weren't rising fast by then, so an
+  episode can now be marked `ratesOnly`, and the year slider says that exchange rates are known by the month.
 - **1940, Lithuania, Latvia and Estonia** (B): 5.99 litai, 5.40 lati and 4.17 krooni to the dollar, New York's averages for January to September, and January to June for the kroon (League of Nations, _Statistical Year-Book_ 1942/44, p. 207).
   Clio Infra had 5.52, 4.92 and 3.88. It doesn't say why, and New York never quoted them that high after 1939.
 - **The rouble beside them:** the date, 25 November 1940, and the rates now cite the BIS (11th annual report, p. 36) and the League (p. 201).

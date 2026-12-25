@@ -86,9 +86,11 @@ export function marksFor(side: Side, conv: ConverterState, index: CurrencyIndex)
 export function spansFor(side: Side, conv: ConverterState): SliderSpan[] {
 	const economyNameOf = (id: string) => conv.history?.economies[id]?.name ?? id;
 	return conv.episodesOf(side).flatMap((e) => {
-		const text = e.peak
-			? `high inflation in ${economyNameOf(e.economy)}, fastest in ${formatPeriod(parsePeriod(e.peak.month)!)} (${formatPercentChange(e.peak.rate, conv.locale)} in the month)`
-			: `high inflation in ${economyNameOf(e.economy)}`;
+		const text = e.ratesOnly
+			? `exchange rates by the month in ${economyNameOf(e.economy)}`
+			: e.peak
+				? `high inflation in ${economyNameOf(e.economy)}, fastest in ${formatPeriod(parsePeriod(e.peak.month)!)} (${formatPercentChange(e.peak.rate, conv.locale)} in the month)`
+				: `high inflation in ${economyNameOf(e.economy)}`;
 		const [a, b] = e.months?.map((m) => parsePeriod(m)!.year) ?? [e.to + 1, e.to];
 		const [d0, d1] = e.days?.map((m) => parsePeriod(m)!.year) ?? [e.to + 1, e.to];
 		// Only the years this side's money was the episode's: the Kyrgyz som's slider shows the

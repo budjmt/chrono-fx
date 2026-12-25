@@ -179,9 +179,14 @@ const TALLINN_INDEX_1922 = [102, 97.2, 96.9, 95.5];
 const TALLINN_1922 = [359, 342, 341, 336, 329, 329, 338, 338, 341, 342, 341, 341];
 const TALLINN_1921_SCALE = mean(TALLINN_INDEX_1922.map((x, i) => TALLINN_1922[i]! / x));
 const TALLINN_1921 = TALLINN_INDEX_1921.map((x) => x * TALLINN_1921_SCALE);
+/** 1923 and 1924: the League, p. 116 of the memorandum cited below. */
+const TALLINN_1923_24 = [
+	...[341, 338, 338, 338, 339, 343, 345, 346, 346, 347, 349, 370],
+	...[387, 380, 379, 379, 381, 384, 412, 429, 413, 384, 373, 372]
+];
 const FREE_POUND =
 	'The free market’s rough rate for the pound in the month, as put together in January 1921, and the pound’s average in New York (derived).';
-/** Estonia by month, 1919–20 (R-014, 2026-12-25). */
+/** Estonia by month, 1919–24 (R-014, 2026-12-25). */
 export const EE_1919_RATES: CuratedRates[] = [
 	{
 		currency: 'X-EEM',
@@ -196,6 +201,27 @@ export const EE_1919_RATES: CuratedRates[] = [
 		values: run(1919, 4, TALLINN_1919_20.slice(3)),
 		tier: 'D',
 		note: FREE_POUND
+	},
+	{
+		currency: 'X-EEM',
+		source: 'ee-statistika-1922',
+		values: run(1921, 1, TALLINN_1921),
+		tier: 'C',
+		note: 'The month’s average buying rate in Tallinn, printed as an index (1921 = 100) and put in marks by the months of 1922 printed both ways (derived).'
+	},
+	{
+		currency: 'X-EEM',
+		source: 'ee-statistika-1922',
+		values: run(1922, 1, TALLINN_1922),
+		tier: 'B',
+		note: 'The month’s average buying rate in Tallinn.'
+	},
+	{
+		currency: 'X-EEM',
+		source: 'lon-memorandum-1926',
+		values: run(1923, 1, TALLINN_1923_24),
+		tier: 'B',
+		note: 'The month’s average buying rate in Tallinn.'
 	}
 ];
 const ESTONIAN_YEAR =
@@ -606,6 +632,7 @@ export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 		label: 'X-EEM 1922, months, June to December',
 		cite: book('ee-statistika-1922-09', 33, 'LINNA BÖRSEL 1922 A.')
 	},
+	{ label: 'X-EEM 1923–24, months', cite: book('lon-memorandum-1926', 116, 'RATES OF EXCHANGE') },
 	{
 		label: 'X-EEM 1922–27',
 		cite: book(

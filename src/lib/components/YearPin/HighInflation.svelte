@@ -80,6 +80,7 @@
 			from={e.from}
 			to={e.to}
 			months={e.months}
+			ratesOnly={e.ratesOnly}
 			yearly={e.yearTier ? undefined : year}
 			stable={e.stable}
 			onstable={(y) => conv.setYear(side, y)}

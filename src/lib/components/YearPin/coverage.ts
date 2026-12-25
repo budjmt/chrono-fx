@@ -118,6 +118,7 @@ export function inflationFor(
 		from: e.from,
 		to: e.to,
 		months: conv.monthsOn(side).length > 0,
+		ratesOnly: !!e.ratesOnly,
 		yearTier: cov?.tiers[year - cov.min] ?? usedTier(side, conv) ?? null,
 		// Only a year this side can be converted in; named when its money was another.
 		stable:

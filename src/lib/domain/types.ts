@@ -661,6 +661,8 @@ export interface InflationEpisode {
 	peak?: { month: string; rate: number };
 	/** First and last month with monthly data. */
 	months?: [from: string, to: string];
+	/** Its months are exchange rates only, and nothing is said of prices (Estonia, 1919–24). */
+	ratesOnly?: true;
 	/** First and last month with daily exchange rates. */
 	days?: [from: string, to: string];
 }

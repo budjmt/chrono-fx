@@ -1428,6 +1428,7 @@ function buildMonthly(
 		) {
 			// Estonia, 1919: monthly rates, and no monthly prices at all.
 			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only`);
+			ep.ratesOnly = true;
 		} else continue;
 		const priced = scaled?.points ?? new Map<number, MonthPoint>();
 		// Months with a rate only, in a year without prices: still right by "convert, then inflate".

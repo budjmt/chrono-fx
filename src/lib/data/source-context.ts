@@ -3039,7 +3039,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Danzig gulden’s first rates, December 1923 and 1924, and those of the Latvian rouble, the lats and the litas, 1922–1924: monthly rates on New York, as the League of Nations printed them.'
+			'The Danzig gulden’s first rates, December 1923 and 1924, and those of the Latvian rouble, the lats and the litas, 1922–1924, and the Estonian mark, 1923–1924: monthly rates on New York, as the League of Nations printed them.'
 	},
 	'lon-syb-1934-35': {
 		group: 'prices',

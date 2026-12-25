@@ -137,6 +137,20 @@ describe('golden: months', () => {
 		near(amount(at('1919')), 43.263, 1e-3);
 	});
 
+	it('Estonia 1921–24, by month in Tallinn (R-014, 2026-12-25)', () => {
+		const at = (when: string) => run(1, `USD@${when}`, `X-EEM@${when}`, 'cti');
+		for (const [when, perDollar, tier] of [
+			['1921-03', 83.8 * 3.5192, 'C'],
+			['1921-10', 110.8 * 3.5192, 'C'],
+			['1922-06', 329, 'B'],
+			['1923-12', 370, 'B'],
+			['1924-08', 429, 'B']
+		] as const) {
+			near(amount(at(when)), perDollar, 1e-3);
+			expect(at(when), when).toMatchObject({ tier });
+		}
+	});
+
 	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
 		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
 		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');

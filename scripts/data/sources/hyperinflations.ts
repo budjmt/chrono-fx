@@ -508,7 +508,7 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 	{
 		// R-014. Exchange rates only: no prices were found.
 		economy: 'EE',
-		years: [1919, 1920],
+		years: [1919, 1924],
 		rates: EE_1919_RATES
 	},
 	{
