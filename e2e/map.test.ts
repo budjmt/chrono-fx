@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => stubLiveRates(page));
 async function openMap(page: Page) {
 	await page.goto('./');
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
-	const dialog = page.getByRole('dialog', { name: /on the map/ });
+	const dialog = page.getByRole('dialog', { name: /on the map|by place and year/ });
 	const map = dialog.getByRole('application');
 	await expect(map).toBeVisible();
 	await still(map);
@@ -127,6 +127,52 @@ test('the map turns as a globe, and remembers its projection', async ({ page }) 
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
 	await dialog.getByText('Map and borders').click();
 	await expect(projection).toHaveValue('globe');
+});
+
+test('the timeline shows what was used where together', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByRole('button', { name: 'Timeline' }).click();
+	await expect(page.getByRole('dialog', { name: 'Currencies by place and year' })).toBeVisible();
+	await expect(map).toBeHidden();
+	const rows = dialog.getByRole('region', { name: 'Places and their currencies' });
+	const row = (name: string) => rows.getByRole('button', { name: new RegExp(`^${name}`) });
+
+	await setYear(dialog, '2000');
+	await expect(row('Germany')).toHaveText(/DEM · EUR/);
+	// Only the places with several.
+	await expect(row('Japan')).toBeVisible();
+	await dialog.getByRole('checkbox', { name: 'Several at once in 2000' }).check();
+	await expect(row('Japan')).toBeHidden();
+	await expect(row('Germany')).toBeVisible();
+	await dialog.getByRole('checkbox', { name: 'Several at once in 2000' }).uncheck();
+
+	// An earlier year than the axis begins at moves its start.
+	await setYear(dialog, '100 CE');
+	await expect(dialog.getByRole('combobox', { name: 'From' })).toHaveValue('1');
+	await dialog.getByRole('searchbox', { name: 'Find a place' }).fill('franc');
+	await expect(dialog.getByRole('status').filter({ hasText: /^1 place$/ })).toBeVisible();
+
+	// The same in words, and from there one currency alone, in the places that used it.
+	await row('France').click();
+	await rows.getByRole('button', { name: 'Roman denarius' }).first().click();
+	await dialog.getByRole('searchbox', { name: 'Find a place' }).fill('');
+	await expect(page.getByRole('dialog', { name: /denarius by place and year/ })).toBeVisible();
+	await expect(row('Italy')).toBeVisible();
+	await expect(row('Japan')).toBeHidden();
+
+	// Back to the map at the same year.
+	await rows.getByRole('button', { name: /^Show on the map in 100 CE/ }).click();
+	await expect(map).toHaveAccessibleName(/denarius was used in 100 CE: Roman Empire/);
+});
+
+test('the timeline has no accessibility violations', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	await dialog.getByRole('button', { name: 'Timeline' }).click();
+	// A few rows: all of them take the checker most of a minute, and are alike.
+	await dialog.getByRole('searchbox', { name: 'Find a place' }).fill('ger');
+	await dialog.getByRole('button', { name: /^Germany/ }).click();
+	const { violations } = await wcag(page).include('dialog[open]').analyze();
+	expect(violations).toEqual([]);
 });
 
 test('the map has no accessibility violations', async ({ page }) => {

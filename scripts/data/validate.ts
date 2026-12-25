@@ -19,8 +19,9 @@ import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './c
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import type { Household } from '../../src/lib/domain/household.js';
 import type { MapData } from '../../src/lib/domain/map.js';
+import type { PlacesData } from '../../src/lib/domain/place-timeline.js';
 import { checkHousehold } from './validate-household.js';
-import { checkMap } from './validate-map.js';
+import { checkMap, checkPlaces } from './validate-map.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
 import { convert } from '../../src/lib/domain/convert.js';
@@ -50,6 +51,8 @@ export interface DataFiles {
 	map?: MapData;
 	/** The map's borders, by the names in `map.borders`. */
 	borders?: Record<string, Topology>;
+	/** The rows of its timeline. */
+	places?: PlacesData;
 }
 
 export function loadDataFiles(): DataFiles {
@@ -66,7 +69,8 @@ export function loadDataFiles(): DataFiles {
 		map,
 		borders: Object.fromEntries(
 			map.borders.map((b) => [b.file, read<Topology>(`static/data/map/${b.file}.json`)])
-		)
+		),
+		places: read<PlacesData>('static/data/map/places.json')
 	};
 }
 
@@ -233,7 +237,8 @@ export function checkAssets(pack: AssetPack, { catalog, history, summary }: Data
 }
 
 export function validateData(files: DataFiles): string[] {
-	const { catalog, history, rates, summary, monthly, assets, household, map, borders } = files;
+	const { catalog, history, rates, summary, monthly, assets, household, map, borders, places } =
+		files;
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 
@@ -417,6 +422,7 @@ export function validateData(files: DataFiles): string[] {
 	if (household) problems.push(...checkHousehold(household, history, catalog));
 	if (map && borders)
 		problems.push(...checkMap(map, borders, catalog, new Date().getUTCFullYear()));
+	if (map && places) problems.push(...checkPlaces(map, places.places, new Date().getUTCFullYear()));
 
 	// Catalog: validity years in order.
 	for (const c of catalog.currencies)

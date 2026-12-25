@@ -3,6 +3,7 @@ import type { Topology } from 'topojson-specification';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type { Household, HouseholdKit } from '#lib/domain/household.js';
 import type { MapData } from '#lib/domain/map.js';
+import type { PlacesData } from '#lib/domain/place-timeline.js';
 import type {
 	Catalog,
 	CatalogPictures,
@@ -27,6 +28,7 @@ export const DETAILS_PATH = 'data/core/details.json' as const;
 export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
 export const HOUSEHOLD_PATH = 'data/core/household.json' as const;
 export const MAP_PATH = 'data/map/use.json' as const;
+export const PLACES_PATH = 'data/map/places.json' as const;
 /** The map's borders, by the first year of each era (docs/spec.md §4.6). */
 const BORDERS = {
 	'before-500': 'data/map/before-500.json',
@@ -46,6 +48,7 @@ type DataPath =
 	| typeof ASSETS_PATH
 	| typeof HOUSEHOLD_PATH
 	| typeof MAP_PATH
+	| typeof PLACES_PATH
 	| (typeof BORDERS)[keyof typeof BORDERS];
 
 /** `?v=<content hash>` for a lazily loaded file, from the data manifest (vite.config.ts). */
@@ -171,6 +174,10 @@ export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
 
 /** Where each currency was used, and when. Not in the single-file build, which has no map. */
 export const loadMap = (fetch: Fetch) => getJson<MapData>(fetch, MAP_PATH, versioned(MAP_PATH));
+
+/** The rows of the map's timeline. */
+export const loadPlaces = (fetch: Fetch) =>
+	getJson<PlacesData>(fetch, PLACES_PATH, versioned(PLACES_PATH));
 
 /** One of the map's border files, by the name `MapData.borders` gives it. */
 export function loadBorders(fetch: Fetch, file: string): Promise<Topology> {

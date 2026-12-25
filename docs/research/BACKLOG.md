@@ -7300,4 +7300,9 @@ The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks nee
   - **Shapes.** Natural Earth has the two pre-2022 areas (`C02`, `C03`; already outlined) but no front line. Russia holds about 99% of Luhansk region, and roughly three quarters each of Donetsk, Zaporizhzhia and Kherson ([Wikipedia's table](https://en.wikipedia.org/wiki/Russian_occupation_of_Ukraine), undated). The four regions come from its 1:10m file. DeepState maps the front line; its licence has not been checked.
   - **On the map.** The two pre-2022 areas: hryvnia and rouble 2015–2022, rouble from 2023. The rest of the four regions from 2022: both currencies, hatched ("used somewhere within these borders"), because the front line moves.
   - **Open.** A front line with a licence that allows it, by year; whether the hryvnia is still used behind it; the small parts of other regions that Russia holds, which show the hryvnia alone.
+- **Contested places still shown by their state's money alone** (the sensitivity review of the timeline, 2026-12-25). Each needs dates and a source, then an entry in `ALSO` or `SOMEWHERE_IN`:
+  - **Northern Cyprus:** the Turkish lira. **Abkhazia and South Ossetia:** the rouble. The catalogue's notes name both; the map colours only the pound or euro, and the lari.
+  - **Kosovo:** 1999–2007 has the dinar all over and the mark and euro in part. The UN mission's direction 1999/2 is said to put it the other way round. The dinar's use in the north after 2008 is missing.
+  - **Tibet:** the srang, said to have run to 1959, isn't in the catalogue, so 1942–50 is blank and the renminbi stands alone from 1951.
+  - **Western Sahara:** blank from 1886 to 1975, when it was Spain's.
 - **Acceptance:** S1–S5 for each date or link to a state, with a quotation.

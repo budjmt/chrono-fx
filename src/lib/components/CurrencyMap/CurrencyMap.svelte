@@ -5,7 +5,7 @@
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import { trackScale, yearAt } from '#lib/components/YearPin/scale.js';
 	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
-	import { loadBorders, loadMap } from '#lib/data/loader.js';
+	import { loadBorders, loadMap, loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
 	import {
@@ -22,6 +22,7 @@
 		type ShapeRef
 	} from '#lib/domain/map.js';
 	import { formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
+	import { placesByEntry, type TimelinePlace } from '#lib/domain/place-timeline.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
@@ -29,6 +30,7 @@
 	import type { MultiLineString } from 'geojson';
 	import type { Label, Painted, Scene } from './draw.js';
 	import MapView from './MapView.svelte';
+	import PlaceTimeline from './PlaceTimeline.svelte';
 	import { PROJECTIONS } from './projections.js';
 
 	/**
@@ -92,6 +94,30 @@
 	$effect(() => {
 		if (open && !untrack(() => map)) void load();
 	});
+
+	/** The map, or the timeline of every place: the same year, and the same currency if one is chosen. */
+	let shownAs = $state<'map' | 'timeline'>('map');
+	let timeline = $state.raw<TimelinePlace[]>();
+	let timelineFailed = $state(false);
+	function loadTimeline() {
+		timelineFailed = false;
+		loadPlaces(fetch).then(
+			(d) => (timeline = placesByEntry(d.places, (id) => index.entry(id))),
+			() => (timelineFailed = true)
+		);
+	}
+	function show(as: typeof shownAs) {
+		shownAs = as;
+		if (as === 'timeline' && !timeline) loadTimeline();
+	}
+	/** A row's name: a country's of today, whatever the year. */
+	const rowName = (ref: ShapeRef) =>
+		ref.startsWith('r:') ? (map?.regions[ref.slice(2)] ?? ref) : place(ref.slice(2));
+	function showOnMap(ref: ShapeRef) {
+		shownAs = 'map';
+		const shapes = byRef.get(ref);
+		if (shapes) void tick().then(() => view?.fit(shapes));
+	}
 
 	// ── The year ─────────────────────────────────────────────────────────────
 	let year = $state<Year>(NOW);
@@ -356,7 +382,9 @@
 			.map(([ref, , , approximate]) => ({ ref, name: nameOf(ref), approximate, ...yearsHere(ref) }))
 			.sort((a, b) => a.name.localeCompare(b.name, 'en'))
 	);
-	const title = $derived(currency ? `${currency.name} on the map` : 'Currencies on the map');
+	const title = $derived(
+		`${currency ? currency.name : 'Currencies'} ${shownAs === 'map' ? 'on the map' : 'by place and year'}`
+	);
 	const summary = $derived(
 		currency
 			? `Map of where the ${currency.name} was used in ${formatYear(year)}: ${places.map((p) => p.name).join(', ') || 'nowhere mapped'}`
@@ -379,7 +407,50 @@
 		<p class="message" role="status">Loading the map…</p>
 	{:else}
 		<div class="layout" bind:this={panel}>
-			<div class="stage">
+			<div class="views" role="group" aria-label="View">
+				<button type="button" aria-pressed={shownAs === 'map'} onclick={() => show('map')}>
+					Map
+				</button>
+				<button
+					type="button"
+					aria-pressed={shownAs === 'timeline'}
+					onclick={() => show('timeline')}
+				>
+					Timeline
+				</button>
+				<span class="hint">
+					{shownAs === 'map'
+						? 'Where currencies were used in one year'
+						: 'Every place through the years; bars that overlap were in use together'}
+				</span>
+			</div>
+			{#if shownAs === 'timeline'}
+				<div class="stage">
+					{#if timeline}
+						<PlaceTimeline
+							places={timeline}
+							{index}
+							chosen={currency?.id}
+							{year}
+							now={NOW}
+							nameOf={rowName}
+							{colour}
+							onyear={set}
+							onchoose={choose}
+							onmap={showOnMap}
+						/>
+					{:else if timelineFailed}
+						<p class="message" role="alert">
+							The timeline couldn’t be loaded.
+							<button type="button" onclick={loadTimeline}>Try again</button>
+						</p>
+					{:else}
+						<p class="message" role="status">Loading the timeline…</p>
+					{/if}
+				</div>
+			{/if}
+			<!-- Kept while the timeline is shown, so that it is where it was left. -->
+			<div class="stage" hidden={shownAs !== 'map'}>
 				<MapView
 					bind:this={view}
 					{scene}
@@ -570,7 +641,7 @@
 					{/if}
 				</div>
 
-				<details class="options">
+				<details class="options" hidden={shownAs !== 'map'}>
 					<summary>Map and borders</summary>
 					<label class="field">
 						Projection
@@ -600,11 +671,22 @@
 			</aside>
 
 			<footer>
-				<span><i class="key" aria-hidden="true"></i> used here</span>
-				<span>
-					<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders
-				</span>
-				{#if !currency}<span>
+				{#if shownAs === 'timeline'}
+					<span><i class="key" aria-hidden="true"></i> used all over the place, or nearly</span>
+					<span>
+						<i class="key hatched" aria-hidden="true"></i> in a part of it, or somewhere within it
+					</span>
+					<span>
+						Outlined: in use in {formatYear(year)}. Rows are today’s countries and territories, and
+						some areas named apart; a row says nothing about status.
+					</span>
+				{:else}
+					<span><i class="key" aria-hidden="true"></i> used here</span>
+					<span>
+						<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders
+					</span>
+				{/if}
+				{#if !currency && shownAs === 'map'}<span>
 						<i class="key several" aria-hidden="true"></i> several currencies
 					</span>
 					<span>
@@ -613,7 +695,7 @@
 					</span>{/if}
 				{#if year >= 1939 && year <= 1945}<span>
 						Most occupied countries keep their own borders in this source; Estonia, Latvia and
-						Lithuania are drawn in the Soviet Union from 1940.
+						Lithuania are in the Soviet Union from 1940.
 					</span>{/if}
 				<span class="source">
 					Colours show which money was used, not whose land it is, nor where every coin went.
@@ -643,9 +725,37 @@
 		min-height: 0;
 		display: grid;
 		grid-template:
-			'stage aside' minmax(0, 1fr) 'time aside' auto 'foot foot' auto / minmax(0, 1fr)
+			'views views' auto 'stage aside' minmax(0, 1fr) 'time aside' auto 'foot foot' auto / minmax(
+				0,
+				1fr
+			)
 			19rem;
 		gap: 0 0.9rem;
+	}
+	.views {
+		grid-area: views;
+		display: flex;
+		align-items: center;
+		padding-bottom: 0.6rem;
+	}
+	.views button {
+		padding: 0.35rem 0.9rem;
+		border: 1.5px solid var(--rule);
+		background: var(--surface);
+		cursor: pointer;
+	}
+	.views button + button {
+		border-left: 0;
+	}
+	.views button[aria-pressed='true'] {
+		background: var(--ink);
+		color: var(--ink-contrast);
+	}
+	.views .hint {
+		margin-left: 0.8rem;
+	}
+	[hidden] {
+		display: none;
 	}
 	.stage {
 		grid-area: stage;

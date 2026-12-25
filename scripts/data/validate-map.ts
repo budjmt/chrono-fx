@@ -1,6 +1,7 @@
 /** Checks on static/data/map/ (docs/spec.md §4.6): that every area can be drawn, dated and named. */
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { areasAt, bordersFor, nameIn, type MapData } from '../../src/lib/domain/map.js';
+import type { TimelinePlace } from '../../src/lib/domain/place-timeline.js';
 import type { Catalog, Year } from '../../src/lib/domain/types.js';
 
 /** Codes that aren't places on a map: the European Union as an issuer of units of account. */
@@ -59,5 +60,28 @@ export function checkMap(
 			problems.push(`map ${file}: no source or licence for ${source}`);
 	}
 	if (!bordersFor(map, now)) problems.push(`map: no borders for ${now}`);
+	return problems;
+}
+
+/** The timeline's rows: every currency the map draws is in one, in every year it is drawn. */
+export function checkPlaces(map: MapData, places: readonly TimelinePlace[], now: Year): string[] {
+	const problems: string[] = [];
+	const rows = new Map<string, [Year, Year][]>();
+	for (const { ref, uses } of places) {
+		if (!uses.length) problems.push(`places ${ref}: empty`);
+		if (ref.startsWith('r:') && !map.regions[ref.slice(2)]) problems.push(`places ${ref}: no name`);
+		for (const [id, from, to] of uses) {
+			if (!map.areas[id]) problems.push(`places ${ref}: ${id} is not on the map`);
+			if (to !== null && from > to) problems.push(`places ${ref} ${id}: ${from}–${to}`);
+			rows.set(id, [...(rows.get(id) ?? []), [from, to ?? now]]);
+		}
+	}
+	for (const [id, areas] of Object.entries(map.areas))
+		for (const [, from, to] of areas)
+			for (let y = from; y <= (to ?? now); y++)
+				if (!rows.get(id)?.some(([a, b]) => a <= y && y <= b)) {
+					problems.push(`places: ${id} in no row in ${y}`);
+					break;
+				}
 	return problems;
 }

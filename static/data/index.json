@@ -44,13 +44,17 @@
 			"version": "map-0024ef9080d4",
 			"bytes": 1283340
 		},
+		"map/places.json": {
+			"version": "map-ba87c2e81452",
+			"bytes": 78046
+		},
 		"map/today.json": {
 			"version": "map-361a5ed2ebf2",
 			"bytes": 925500
 		},
 		"map/use.json": {
-			"version": "map-507cc594f050",
-			"bytes": 59635
+			"version": "map-03532e744599",
+			"bytes": 59659
 		}
 	}
 }

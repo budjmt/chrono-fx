@@ -41,6 +41,7 @@ import {
 import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
 import { STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
+import { timelinePlaces } from './map-places.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -477,6 +478,33 @@ async function main() {
 	);
 	if (unmet.length) throw new Error(`map-states.ts: never in the same years:\n${unmet.join('\n')}`);
 	console.log(`  no shape: ${[...missing].sort().join(', ')}`);
+
+	// ── The timeline's rows ──────────────────────────────────────────────────
+	const apart = [
+		// Named apart on the map, with money of their own, or places of their own in the catalogue.
+		...new Set([
+			...Object.values(ALSO).flatMap((list) =>
+				list.flatMap(([ref, , , rough]) => (ref.startsWith('r:') && !rough ? [ref.slice(2)] : []))
+			),
+			...Object.values(STANDS_FOR).flatMap((ref) => (ref.startsWith('r:') ? [ref.slice(2)] : []))
+		])
+	];
+	const began = performance.now();
+	const places = timelinePlaces(
+		areas,
+		territories,
+		regions,
+		apart,
+		[
+			...states.map((s) => ({ ...s, ref: `c:${s.code}` as ShapeRef })),
+			...polities.map((p) => ({ ...p, ref: `h:${p.name}` as ShapeRef }))
+		],
+		now
+	);
+	const rows = writeDataFile(resolve(OUT, 'places.json'), 'map', { places });
+	console.log(
+		`  places: ${(rows.json.length / 1024).toFixed(0)} KB, ${places.length} places, ${((performance.now() - began) / 1000).toFixed(0)} s`
+	);
 
 	// ── The files ────────────────────────────────────────────────────────────
 	const layer = (list: Iterable<readonly [string, Shape]>): Border[] =>

@@ -305,8 +305,8 @@ export const REGION_NAMES: Record<string, string> = {
 	'CN-XZ': 'Tibet',
 	[GOLAN]: 'Golan Heights',
 	[KASHMIR]: 'Jammu and Kashmir',
-	[DONETSK]: 'Donetsk (held since 2014)',
-	[LUHANSK]: 'Luhansk (held since 2014)',
+	[DONETSK]: 'Donetsk region (part held since 2014)',
+	[LUHANSK]: 'Luhansk region (part held since 2014)',
 	'UA-09': 'Luhansk region',
 	'UA-14': 'Donetsk region',
 	'UA-23': 'Zaporizhzhia region',
@@ -317,10 +317,10 @@ export const REGION_NAMES: Record<string, string> = {
 
 /**
  * Codes whose borders of today were already drawn in the years before 2012 in which CShapes gives
- * them no shape of their own (the West Bank and Gaza after 1967, Western Sahara after 1975, East Timor 1976–2001): not
+ * them no shape of their own (the West Bank and Gaza after 1967, Western Sahara after 1975, East Timor 1976–2001, Taiwan 1946–49): not
  * marked as approximate, and drawn over the state that CShapes counts them to.
  */
-export const DRAWN_ALREADY = new Set(['EH', 'PS', 'TL']);
+export const DRAWN_ALREADY = new Set(['EH', 'PS', 'TL', 'TW']);
 
 /**
  * Natural Earth's file that follows ISO 3166 leaves out most of what it lists as disputed, so that
@@ -435,6 +435,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	HRD: ['c:346'], // its Croat-held areas
 	HRK: ['c:346'],
 	JOD: ['PS'],
+	MAD: ['EH'], // Western Sahara: the part Morocco holds
+	'X-ITJ': true, // Fiume, a town
 	'X-IDJ': true,
 	'X-MBV': true,
 	'X-MYJ': true,

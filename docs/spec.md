@@ -186,6 +186,7 @@ currency's details.
 | W6 | **Zoom and pan** by wheel, pinch, drag, double click, buttons, and the keyboard (arrows, `+`, `-`, `0`); the globe turns. Borders are drawn more coarsely while the map moves. A currency's area can be brought into view. |
 | W7 | **Not by colour or pointer alone (N2):** the same places, years and names are listed as text beside the map, and that list needs no map. |
 | W8 | **Loaded on demand (N1, U8):** neither the drawing code nor the borders are part of the first page. Borders come in files by era, an optional offline pack. The single-file build has no map: its borders would add several megabytes. |
+| W9 | **A timeline beside the map** (the user, 2026-12-25). A row for each country and territory of today, and for each area the map names apart (Crimea, the Golan Heights), under its continent as the UN groups them; a bar for each currency used there, in the currency's colour, on one axis of years. Bars that overlap were in use together. A solid bar: used all over the place, or nearly; a hatched one: in a part of it, or somewhere within it. The map's year is marked across all rows, and each row lists what was in use that year. Rows can be searched by place, and kept to those with several currencies at once in the year. With one currency chosen, only the places that used it are shown, with the others they used. Each row opens to the same in words, and leads to the map. |
 
 **Where the areas come from.** `pnpm data:map` works them out, so the app only looks them up:
 
@@ -196,6 +197,8 @@ currency's details.
    A part of a union isn't drawn over it (the Soviet republics before 1992). Palestine, Western Sahara and East Timor (1977–2001) are drawn over the states CShapes counts them to, as the catalogue lists them apart.
 4. *Before 1886:* Cliopatria, for the states named one by one in `scripts/data/map-states.ts`. A colony's money never takes the whole empire's area.
 5. *Otherwise:* today's borders of the country, or of the part of it the currency was named for (New York for the New York pound), hatched.
+
+**The timeline's rows** (`places.json`, by `scripts/data/map-places.ts`) come from the same areas, by today's borders. About 60 points spread over each place are tried against each state of the past. A currency was used *all over* a place if its state held nine tenths of the points; *in part* if it held a tenth of them, or if a quarter of the state lay there (Pisa in Italy). A currency's states count together. Less than that is left out, as old borders are no more exact. Where a place has an area of its own in a year, that is used, not the larger state's around it. So the denarius is in France's row, and the Soviet rouble in Latvia's.
 
 ---
 
