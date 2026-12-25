@@ -15102,11 +15102,15 @@ export const CITED_SYMBOLS: Record<
 	// R-119
 	'X-INO': {
 		symbol: 'O.S. Rs.',
-		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7'),
-		also: read(
+		cite: read(
 			'The Administration of the Medical and Sanitation Department of H.E.H. the Nizam’s Government for 1346 Fasli (Hyderabad-Deccan, 1937), image 183',
 			'https://archive.org/details/b31478128/page/n183',
 			'The Budget Grant sanctioned for 1346 Fasli was O.S. Rs. 22,893'
+		),
+		also: read(
+			'The Administration of the Medical and Sanitation Department of H.E.H. the Nizam’s Government for 1351 Fasli (Hyderabad-Deccan, 1943), p. 206',
+			'https://archive.org/details/b31478177/page/n217',
+			'the Income from various sources during the year 1351 Fasli amounting to O.S. Rs. 65,435-13-3'
 		)
 	},
 	'X-TZZ': {
@@ -17412,10 +17416,11 @@ export const CITED_SYMBOLS: Record<
 	// Its sign was never encoded; IS was the usual form.
 	ILR: {
 		symbol: 'IS',
-		cite: wiki('Old Israeli shekel', [
-			'The shekel sign was used, although it was more commonly denominated as S or IS.',
-			'this symbol does not exist in Unicode'
-		])
+		cite: read(
+			'The Jerusalem Post Magazine, a notice, 11 March 1983, image 11',
+			'https://archive.org/details/TheJerusalemPost1983IsraelEnglish',
+			'IS 90 – non members'
+		)
 	},
 	// CLDR's ₧ is a typewriter's ligature; people wrote "ptas" or "pts" after the amount.
 	ESP: PTAS,
@@ -17466,7 +17471,12 @@ export const CITED_SYMBOLS: Record<
 	// nuevo peso was N$.
 	UYP: {
 		symbol: 'N$',
-		cite: factbook(1990, 'Uruguay', '1 new Uruguayan peso (N$Ur) = 100 centesimos')
+		cite: factbook(1990, 'Uruguay', '1 new Uruguayan peso (N$Ur) = 100 centesimos'),
+		also: read(
+			'La Hora (Montevideo), its price, 8 October 1985, p. 1',
+			'https://sitiosdememoria.uy/sites/default/files/2025-06/05/la-hora_n412_f8-10-1985.pdf',
+			'No. 412 Precio N$ 30'
+		)
 	},
 	AFA: {
 		symbol: 'Af',
@@ -18163,7 +18173,19 @@ export const CITED_SYMBOLS: Record<
 			'Banco Central de la República Argentina, Comunicación “A” 1600, 3 January 1990, p. 3',
 			'https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A1600.pdf',
 			'Ventas anuales (sin IVA ni Impuestos Internos): ₳ 157.200.000.-'
-		)
+		),
+		also: [
+			read(
+				'Babel (Buenos Aires), its price, April 1988',
+				'https://ahira.com.ar/wp-content/uploads/2019/02/Babel-01.pdf',
+				'Revista mensual. año I, nº 1, abril de 1988. ₳ 8.-'
+			),
+			read(
+				'Babel (Buenos Aires), its price, May 1988',
+				'https://ahira.com.ar/wp-content/uploads/2019/02/Babel-02.pdf',
+				'Mayo 1988 ₳11'
+			)
+		]
 	},
 	BRB: {
 		symbol: 'Cr$',
@@ -18400,12 +18422,19 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/3944954.1/page/n346',
 			'Suscrición por trimestre adelantado. $ m/n 1.00'
 		),
-		also: read(
-			'Censo general de la ciudad de Buenos Aires, vol. 3 (Buenos Aires, 1910), table head, image 302',
-			'https://archive.org/details/censogeneraldep00martgoog/page/n302',
-			'Valor efectivo $ m/n.'
-		),
-		note: 'Short for pesos moneda nacional. The central bank’s list of old notes writes “m$n”.'
+		also: [
+			read(
+				'Censo general de la ciudad de Buenos Aires, vol. 3 (Buenos Aires, 1910), table head, image 302',
+				'https://archive.org/details/censogeneraldep00martgoog/page/n302',
+				'Valor efectivo $ m/n.'
+			),
+			read(
+				'Los Libros (Buenos Aires), its price, July 1969',
+				'https://ahira.com.ar/wp-content/uploads/2018/07/001.pdf',
+				'$ 250'
+			)
+		],
+		note: 'Short for pesos moneda nacional. The central bank’s list of old notes writes “m$n”, and Los Libros in 1969 “$”.'
 	},
 	PEI: {
 		symbol: 'I/.',
@@ -19735,11 +19764,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/rhodesiana-vol-10/page/n3',
 			'the subscription is £1 1s. 0d.'
 		),
-		also: read(
-			'Official Journal of the Rhodesia Annual Conference of the United Methodist Church, 1968 (Rhodesia Mission Press), image 27',
-			'https://archive.org/details/officialjourn01unit/page/n27',
-			'the gift of £7-0-0 from Chief Maranke'
-		)
+		also: [
+			read(
+				'Official Journal of the Rhodesia Annual Conference of the United Methodist Church, 1968 (Rhodesia Mission Press), image 27',
+				'https://archive.org/details/officialjourn01unit/page/n27',
+				'the gift of £7-0-0 from Chief Maranke'
+			),
+			read(
+				'Rhodesiana (Salisbury), no. 21, 1969, its subscription, p. viii',
+				'https://archive.org/details/Rhodesiana/page/n8',
+				'the subscription is £1 10s. Rhodesian currency'
+			)
+		]
 	},
 	// R-057
 	'X-SRP': {
@@ -20111,6 +20147,16 @@ export const CITED_SYMBOLS: Record<
 				'Decreto 1.590 (Buenos Aires, 8 August 1980), fines',
 				'https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72991/norma.htm',
 				'pesos ($ 222.314)'
+			),
+			read(
+				'Crisis (Buenos Aires), its price, May 1973',
+				'https://ahira.com.ar/wp-content/uploads/2018/06/CrisisN01.pdf',
+				'$ 5.–'
+			),
+			read(
+				'Punto de Vista (Buenos Aires), its price, March 1978',
+				'https://ahira.com.ar/wp-content/uploads/2018/06/pdv1.pdf',
+				'marzo de 1978 600 $'
 			)
 		]
 	},

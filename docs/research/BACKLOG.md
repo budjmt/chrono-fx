@@ -3676,6 +3676,10 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   rest have fewer than three documents or one publisher: the audit file marks them `uncertain` or `unchecked`. Several Gulf,
   Sudanese and Iranian news sites and the Wayback Machine (after about 40 pages) returned nothing to a plain request.
 
+- **2026-12-24 by Claude Code (second pass, signs2):** the audit's list has 456 pairs: 355 verified, 74 uncertain, 27 unchecked
+  (before the pass 449: 292, 100, 57). The details are in [R-123](#r-123) of that day. Of the unchecked, most are signs too new for
+  prices to use them (AED, BYN, KGS, OMR, SAR, MVR `⃂`) or Arabic abbreviations whose countries' sites answer 403.
+
 <a id="r-057"></a>
 
 ### R-057 · Symbols for codes that have none
@@ -4140,6 +4144,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
 - **2026-12-24 by Claude Code (codes A to X-F):** three more codes have a sign: X-COB `$` (two Bogotá books, 1896 and 1901),
   X-DEB `Thlr.` (a Bremen society's price, 1866) and X-DEN `Thlr.` (Leipzig, 1774 and 1833). X-ESY (Majorca) writes the word
   "libras" only, in books of 1836 and 1840.
+
+- **2026-12-24 by Claude Code (second pass, signs2):** no code without a sign gained one: the time went to the pairs of R-056 and
+  R-123. Searched without result: X-IDJ, X-ZAT, X-HUT, X-TRR, X-MNZ, X-LRK, X-DOT, X-TTS, X-VAT, X-MDT, X-COR, X-DEL, X-LVU,
+  KRH (archive.org has no South Korean print of 1953–62) and the Italian states' X-ITU, X-ITB, X-ITD and X-ITE.
 
 <a id="r-058"></a>
 
@@ -6050,6 +6058,24 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   - **Chinese and Korean dailies:** archive.org holds long runs of them, and the front page prints the paper's price.
     X-CNU takes `元` (was `¥`) from three of 1935 and 1946; X-CNF and X-CNR have a second one each. The same runs should give
     X-CNM, X-CNN, X-CNJ and KRO (`tongailbo-*`, `chosun-ilbo-*`) their third. No Korean issue there is of KRH's years.
+
+- **2026-12-24 by Claude Code (second pass, signs2):** verified pairs went from 292 to 355; each citation is in `CITED_SYMBOLS`.
+  - **Dates put right:** X-XCA `ps.` (was `$`) and X-UAN, whose documents were not of the currency's years.
+  - **Signs changed, to the form the documents use most:** X-CNN `元`, KPW `원`, TZS `Sh`, X-ITK `lir.`, X-ITQ and TND, HTG `G.`,
+    SVC `₡`, MTP `£`, MZM `MT`, ZWD, X-ZWN and ZWR `$`, X-USD-ZW `US$`, SRG `Sf`, CUC `CUC`, SOS `Sh. So.`, ARL `$`, ANG `NAf`,
+    MOP `MOP`, MVR `MVR`, ADP `PTA`, X-OTL `Ltq.`, X-EEM `Emk.`, X-FRR and X-BCF `fr.`.
+  - **Good runs of priced print:** archive.org's `usda-nurseryandseedcatalog` collection (nursery price lists of Vienna, Tunis,
+    Casablanca, Erfurt); epa.hu (Hungary); ahira.com.ar (Argentine magazines); sitiosdememoria.uy (Uruguay); joradp.dz (Algeria's
+    official journal); kaowarsom.be (Belgian Congo's); consellgeneral.ad (Andorra's laws).
+  - **Still one publisher:** AOR, SOS, LUF, XEU, X-FJP, X-DZF, X-TZZ, ADP, X-BCF, X-EEM, X-MWP and X-NJC among them. The audit file
+    has each pair's documents.
+  - **Leads:** X-NHF is written "FNH" in the New Hebrides Condominium Gazette (1974 no. 11, 1977 no. 3), seen in search results
+    only; paclii.org refuses plain requests, so a browser would do. GWE: _Boletim Cultural da Guiné Portuguesa_ nos 41, 42 and 44
+    (`dli.ernet.448000`, `448002`, `448003`). X-LYP: the National Bank of Libya's statements of 1960 on lawsociety.ly write "ج.ل" by
+    the search results; the site answers 403.
+  - **Dead ends:** gazettes.africa has closed (its archive answers 401); zambialii.org answers 403; the central bank of Peru and
+    zakon.rada.gov.ua have bot checks. Two Belgian Congo school rules on archive.org are modern retypings. The colonial American
+    newspapers' text layers do not catch `£`.
 
 <a id="r-124"></a>
 

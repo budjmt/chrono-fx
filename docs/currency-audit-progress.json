@@ -1,7 +1,7 @@
 {
 	"symbol_counts": {
-		"uncertain": 80,
-		"verified": 349,
+		"uncertain": 74,
+		"verified": 355,
 		"unchecked": 27
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
@@ -528,15 +528,25 @@
 			"symbol": "₳",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A1600.pdf",
 					"written": "₳ 157.200.000.",
 					"quote": "Ventas anuales (sin IVA ni Impuestos Internos): ₳ 157.200.000.-"
+				},
+				{
+					"url": "https://ahira.com.ar/wp-content/uploads/2019/02/Babel-01.pdf",
+					"written": "₳ 8.",
+					"quote": "Revista mensual. año I, nº 1, abril de 1988. ₳ 8.-"
+				},
+				{
+					"url": "https://ahira.com.ar/wp-content/uploads/2019/02/Babel-02.pdf",
+					"written": "1988 ₳",
+					"quote": "Mayo 1988 ₳11"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"A": [
 					{
@@ -561,7 +571,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72990/norma.htm",
@@ -577,9 +587,19 @@
 					"url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72991/norma.htm",
 					"written": "$ 222.314",
 					"quote": "pesos ($ 222.314)"
+				},
+				{
+					"url": "https://ahira.com.ar/wp-content/uploads/2018/06/CrisisN01.pdf",
+					"written": "$ 5.",
+					"quote": "$ 5.–"
+				},
+				{
+					"url": "https://ahira.com.ar/wp-content/uploads/2018/06/pdv1.pdf",
+					"written": "600 $",
+					"quote": "marzo de 1978 600 $"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -611,6 +631,13 @@
 						"url": "https://www.bcra.gob.ar/en/banknotes-and-coins-previous-issues/",
 						"written": "1 m$n",
 						"quote": "1/1966 01/07/1966 20 cents 1896 31/01/1967 01/04/1967 50 cents 1941 31/01/1969 29/03/1978 1 m$n 1957 01/10/1974 29/03/1978 5 m$n 1961 12/04/1976 29/03/1978"
+					}
+				],
+				"$": [
+					{
+						"url": "https://ahira.com.ar/wp-content/uploads/2018/07/001.pdf",
+						"written": "$ 250",
+						"quote": "$ 250"
 					}
 				]
 			}
@@ -5686,7 +5713,7 @@
 			"symbol": "IS",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://boi.org.il/media/fu5n05ya/pe_1.pdf",
@@ -5702,9 +5729,14 @@
 					"url": "https://boi.org.il/media/ctogqex0/pe_1.pdf",
 					"written": "IS54",
 					"quote": "nting inflation. The government's purchase of bank shares from the public, to the tune of IS54 billion, prevented a steeper drop in their value. The publi"
+				},
+				{
+					"url": "https://archive.org/details/TheJerusalemPost1983IsraelEnglish",
+					"written": "IS 90",
+					"quote": "IS 90 – non members"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"שקלים": [
 					{
@@ -12051,7 +12083,7 @@
 			"symbol": "N$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.impo.com.uy/bases/decretos/203-1980",
@@ -12067,9 +12099,14 @@
 					"url": "https://www.impo.com.uy/bases/leyes/15971-1988",
 					"written": "N$ 100",
 					"quote": "co a los Constituyentes de 1830, circundada por la leyenda República Oriental de Uruguay. N$ 100 - Busto del Gaucho Oriental perteneciente al monumento real"
+				},
+				{
+					"url": "https://sitiosdememoria.uy/sites/default/files/2025-06/05/la-hora_n412_f8-10-1985.pdf",
+					"written": "N$ 30",
+					"quote": "No. 412 Precio N$ 30"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13815,7 +13852,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/rhodesiana-vol-10/page/n3",
@@ -13826,9 +13863,14 @@
 					"url": "https://archive.org/details/officialjourn01unit/page/n27",
 					"written": "£7",
 					"quote": "the gift of £7-0-0 from Chief Maranke"
+				},
+				{
+					"url": "https://archive.org/details/Rhodesiana/page/n8",
+					"written": "£1",
+					"quote": "the subscription is £1 10s. Rhodesian currency"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17502,7 +17544,7 @@
 			"symbol": "O.S. Rs.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/in.ernet.dli.2015.56049",
@@ -17513,9 +17555,14 @@
 					"url": "https://archive.org/details/b31478128/page/n183",
 					"written": "O.S. Rs. 22,893",
 					"quote": "The Budget Grant sanctioned for 1346 Fasli was O.S. Rs. 22,893"
+				},
+				{
+					"url": "https://archive.org/details/b31478177/page/n217",
+					"written": "O.S. Rs. 65,435",
+					"quote": "the Income from various sources during the year 1351 Fasli amounting to O.S. Rs. 65,435-13-3"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
