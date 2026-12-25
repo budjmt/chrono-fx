@@ -394,7 +394,8 @@ World Bank with the BIS and the UN. They turned up faults in the databases, not 
 - **Brazil 1960–93 was 19% too high, rated A.** The IMF's series (`ER`, monthly and yearly) is 1.19 times the BIS's in every
   month from 1960 to May 1994, and exactly the BIS's from June 1994. The World Bank and the UN repeat the IMF's. So the IMF converted
   everything before the real at about 2,311 cruzeiros reais to the real, where the law fixed 2,750 (Medida Provisória 542, 30 June
-  1994). Where 2,311 came from isn't known: no note from the IMF, the World Bank or the UN on it was found. The ratio wobbles
+  1994). Where 2,311 came from isn't known: no note from the IMF, the World Bank or the UN on it was found. The IMF's printed yearbooks of
+  1995, 1996, 1998 and 2002 divide by 2,750, so the error entered its electronic series later (2026-12-25; [BACKLOG R-012](BACKLOG.md#r-012)). The ratio wobbles
   (1.17–1.25) only where the restated figures are tiny and rounded, and it is 1.1930 to 1989 and 1.1901 after: rounding too.
   - **Which is right:** the figures of the time, before any restatement, all side with the BIS. In 1966 the rate held at 2,220
     cruzeiros all year (the central bank's year-end and average both; West Germany's yearbook 2,210), where the IMF has 2,641.96;

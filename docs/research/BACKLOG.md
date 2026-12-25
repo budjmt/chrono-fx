@@ -724,6 +724,19 @@ Codex filed the [review handoff for the Brazil restatement verification and draf
   daily rates. The query is ready for the user to send ([OUTREACH.md, no. 20](OUTREACH.md)); the monthly comparison is in
   [imf-factor.csv](investigations/R-012-brazil-imf-factor/data/imf-factor.csv). The app takes the BCB's rates and needs no change.
 
+**Found 2026-12-25 by Claude Code** (commit `R-012: …`): the IMF's own printed yearbooks have the right averages, so the error came later, in the electronic series.
+
+- **Evidence:** _International Financial Statistics Yearbook_, Brazil, line rf (period average), read on the page images: [1995](https://archive.org/details/micro_IA41948435_0019), pp. 252–253;
+  [1996](https://archive.org/details/micro_IA41948438_0078), pp. 236–237; [1998](https://archive.org/details/micro_IA41948444_0182), pp. 264–265; and [2002](https://archive.org/details/micro_IA40706407_0060), pp. 300–301.
+  All four divide by 2,750. For 1993 the 2002 edition prints 32.163 reais per thousand dollars; the central bank's months give 32.163 (**derived**: 88.4488 / 2,750 × 1,000); the World Bank has 38.277 today.
+  [Year by year, 1972–96](investigations/R-012-brazil-imf-factor/data/ifs-yearbooks.csv).
+- **When:** after the 2002 yearbook. The next edition found open, 2008, starts at 1996, so the year isn't known.
+- **1994 has it too:** the yearbooks print 0.6393, the World Bank 0.6647. Dividing only January to May by 2,310.7785 gives 0.6647 exactly (**derived**).
+- **A clue to how, not proof:** 2,310.7785 × 0.835 = 1,929.5000, and 0.835 is the IMF's own average for June 1994 in reais. So the old series may have been joined to the new one at June 1994, with 1,929.5
+  as June's average in cruzeiros reais, where the central bank's is 2,296.26. This is an inference: about 15 divisors were tried, and no source for 1,929.5 was found.
+- **No note explains it:** the IMF's _Country Notes_ of [September 2007](https://unstats.un.org/unsd/servicetradekb/attachments/IFS%20Book-GUID71219cc7a111490eafa8a9e31c25e5f5.pdf) (Brazil) give 2,750 and no exception. The IMF's sites answer scripts with 403.
+- **Proposed status:** `done`. The rates used are now confirmed by the IMF's own books. [OUTREACH](OUTREACH.md) 20 is needed only if the user wants the IMF and the World Bank to correct their series.
+
 <a id="r-102"></a>
 
 ### R-102 · Clio Infra's prices against independent series

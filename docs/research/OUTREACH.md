@@ -120,6 +120,8 @@ To the authors of the paper. Fill in the sender before sending.
 
 ### 20. Brazil's exchange rates before June 1994 (drafted 2026-12-24)
 
+**Optional since 2026-12-25.** The IMF's own yearbooks have the right averages ([BACKLOG R-012](BACKLOG.md#r-012)), so the app needs no answer. The letter would only get the series corrected.
+
 To the IMF's and the World Bank's data help desks; the same text serves both. Fill in the sender before sending.
 
 > Subject: Brazil, period-average exchange rate before June 1994: conversion factor
@@ -139,6 +141,10 @@ To the IMF's and the World Bank's data help desks; the same text serves both. Fi
 > - May 1994: the central bank's average is 1,585.475. Divided by 2,750 this is 0.576536; the dataset gives 0.686122.
 >
 > The World Bank's WDI series PA.NUS.FCRF and PA.NUS.ATLS show the same excess (1993: 0.038277), while its DPANUSSPB does not (1993: 0.032091).
+>
+> Your printed yearbooks have the right averages: the _International Financial Statistics Yearbook 2002_, pp. 300–301, line rf, gives 32.163 reais per
+> thousand US dollars for 1993, which is the central bank's average divided by 2,750. The dataset now gives 38.277. We also notice that
+> 2,310.7785 × 0.835 = 1,929.50, where 0.835 is the dataset's average for June 1994, so the older data may have been joined at that month.
 >
 > Could you tell us:
 >
