@@ -12636,6 +12636,26 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-057
+	'X-CHG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806), p. 21',
+			'https://archive.org/details/changesetarbitr00trgoog/page/n33',
+			['2 écus font égaux à 21 florins', '2 livres argent courant, à 7 florins']
+		)
+	},
+	// R-057
+	'X-CHZ': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'City of Zürich, Bericht über die Verrichtungen der Armenpflege for 1849 (1850), p. 8',
+			'https://archive.org/details/bub_gb_qzFCAAAAcAAJ/page/n7',
+			'Im Jahre 1848 hatten 287 Personen fl. 12,949. 22 ß. 5 hlr. empfangen'
+		)
+	},
+	// R-057
 	'X-TWL': {
 		position: 'after',
 		space: false,
@@ -21234,6 +21254,37 @@ export const CITED_SYMBOLS: Record<
 			)
 		],
 		note: 'The amount is written 臺幣 (Taiwan money), the number, then 元.'
+	},
+	// R-057
+	'X-CHZ': {
+		symbol: 'fl.',
+		cite: read(
+			'City of Zürich, Bericht über die Verrichtungen der Armenpflege for 1847 (1848), p. 11',
+			'https://archive.org/details/bub_gb_qjFCAAAAcAAJ_2/page/n10',
+			'der Erlös für verkaufte Arbeit um fl. 554. 25'
+		),
+		also: [
+			read(
+				'City of Zürich, Bericht über die Verrichtungen der Armenpflege for 1849 (1850), p. 8',
+				'https://archive.org/details/bub_gb_qzFCAAAAcAAJ/page/n7',
+				'Im Jahre 1848 hatten 287 Personen fl. 12,949. 22 ß. 5 hlr. empfangen'
+			),
+			read(
+				'Das Obmannamt in Zürich und dessen Schicksale (Zürich: Schulthess, 1845), p. 19',
+				'https://archive.org/details/bub_gb_RTlCAAAAcAAJ/page/n23',
+				'wurde 1832 die ehemalige Kirche für 17,000 fl.'
+			)
+		]
+	},
+	// R-057
+	'X-CHG': {
+		symbol: 'florins',
+		cite: read(
+			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806), p. 21',
+			'https://archive.org/details/changesetarbitr00trgoog/page/n33',
+			['2 écus font égaux à 21 florins', '2 livres argent courant, à 7 florins']
+		),
+		note: 'The word is written out; “L.” there is the Genevan livre courante. No shorter sign has been found.'
 	}
 };
 

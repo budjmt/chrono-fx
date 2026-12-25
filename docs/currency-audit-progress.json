@@ -1,7 +1,7 @@
 {
 	"symbol_counts": {
-		"uncertain": 99,
-		"verified": 365,
+		"uncertain": 100,
+		"verified": 366,
 		"unchecked": 26
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
@@ -19102,6 +19102,56 @@
 					"url": "https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727/page/n29",
 					"written": "1000 l. Tobacco",
 					"quote": "On pain of 1000 l. Tobacco."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CHZ:fl.",
+			"kind": "symbol",
+			"currency": "X-CHZ",
+			"country": "CH",
+			"name": "Zurich gulden",
+			"symbol": "fl.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb_qjFCAAAAcAAJ_2/page/n10",
+					"written": "fl. 554.",
+					"quote": "der Erlös für verkaufte Arbeit um fl. 554. 25"
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_qzFCAAAAcAAJ/page/n7",
+					"written": "fl. 12,949.",
+					"quote": "Im Jahre 1848 hatten 287 Personen fl. 12,949. 22 ß. 5 hlr. empfangen"
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_RTlCAAAAcAAJ/page/n23",
+					"written": "17,000 fl.",
+					"quote": "wurde 1832 die ehemalige Kirche für 17,000 fl."
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CHG:florins",
+			"kind": "symbol",
+			"currency": "X-CHG",
+			"country": "CH",
+			"name": "Genevan florin",
+			"symbol": "florins",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/changesetarbitr00trgoog/page/n33",
+					"written": "21 florins",
+					"quote": "2 écus font égaux à 21 florins … 2 livres argent courant, à 7 florins"
 				}
 			],
 			"status": "uncertain",
