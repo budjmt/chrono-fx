@@ -3246,7 +3246,7 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **North Vietnam's đồng, the first won and the royal kip (2026-12-24, R-024):** official rates, C. `X-VNO` 1958 and `X-VNH` 1959–69, and the won of
   1958, from the DDR's yearbooks (`stjb-ddr-1957`, `stjb-ddr-1970`); the kip of 1958, 1972–74 and 1976 from the US Treasury's _Reporting Rates of
   Exchange_ (govinfo.gov, a US government work).
-- **Older hyperinflations, and Zimbabwe, Guinea-Bissau, Hungary and Yugoslavia (2026-12-24, R-025 to R-029):** all read on
+- **Older hyperinflations, and Venezuela, Zimbabwe, Guinea-Bissau, Hungary and Yugoslavia (2026-12-24, R-025 to R-029):** all read on
   page images or workbook cells, in `scripts/data/sources/older-inflations.ts` and `hyperinflations.ts`. Derived figures are marked.
   - **Austria:** the _Federal Reserve Bulletin_ (US government) of December 1921 (p. 1498), January (p. 116), February (p. 253) and March
     1922 (p. 366) has the averages of January 1928 for October 1921 – February 1922, "noon buying rates for cable transfers in New
@@ -3264,6 +3264,8 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
     1,490.7 is derived from it. Clio Infra's 1944 was November's level alone and is dropped. Non-commercial use with the source named.
   - **China:** 上海解放前后物价资料汇编 (1958), p. 117: 29 months of the market dollar in Shanghai, already transcribed in R-078, re-read. 1947 is
     their mean, 49,667 (derived). Licence unknown.
+  - **Venezuela 2012–15:** Harvard Growth Lab (2016), table B5.1, p. 30, "Average black market exchange rate VEF/USD". Copyright; four figures
+    cited.
   - **Zimbabwe 2001–04:** IMF Country Report 05/359, p. 25, the parallel rate read off the coordinates of a vector chart to about 50
     dollars (D). Yearly 193, 723, 3,484 and 6,472, where the press list gave 215, 1,034, 3,732 and 5,747. Country Report 09/139, p. 8,
     figure 1, supports the list for 2006–08. Prices: no change; the UN's yearbooks 37 (p. 343) and 44 (p. 334) agree within 1%.
@@ -3274,6 +3276,12 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
     1945, times 105/79.8 (derived; D).
   - **Yugoslavia 1987–89:** Rocha (1991), World Bank WPS 752, figure 8, p. 24, read off the scan by eye to about a point. The years rise
     2.908 and 13.575 times, against 2.950 and 13.520 in the yearly index (derived).
+- **Venezuela's parallel dollar, by month and year (2026-12-24, R-025):** Parallel_Daily_Full.csv from <https://xjp.cl/>, "Datos del tipo de
+  cambio venezolano", CC BY 4.0, daily from 23 June 2010 (SHA-256 `f12797ca7eb3…`). The licence is the compiler's: "Las fuentes son
+  DolarToday y EnParaleloVzla para la serie paralela temprana", whose own terms are unknown. In bolívares fuertes to 17 August 2018, in
+  those of 2018 from the 20th, after October 2021 too, so divided by 1,000,000 for VES. Months are means of the daily closes and years
+  the means of twelve months (derived). They replace the official rate of 2011 and 2022–25, the World Bank's factor of 2016–19 and 2021,
+  and the BIS's 2020. The means for 2012–15 are within 2% of Harvard's, which stay. C; D in 2017–21.
 - **The West Indies' exchange, 1776–1793 (2026-12-24, R-076):** what contemporaries said the islands' money was worth, from the evidence on the
   slave trade (House of Commons, 1789–1790), Luffman (1789), Oliver (1894), Grenada's almanac for 1787 and Atwood (1791), all public domain and read on
   the page images. Jamaica 140 to £100 sterling, 1776–87 D and 1788–93 C, in place of the doubloon's 164; Barbados 140, 1776–90, D; Antigua 170 in 1786 (D) and

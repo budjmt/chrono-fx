@@ -63,7 +63,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | done       | Claude Code |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
-| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | open       | Claude Code |                                              |
+| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | done       | Claude Code |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open       | Claude Code |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       | Claude Code |                                              |
@@ -1141,14 +1141,14 @@ Codex checked the [Deep Research report](investigations/R-025-venezuela-zimbabwe
 
 **Integrated in part 2026-12-24 by Claude Code** (commit `R-029, R-025–R-028: …`):
 
+- **Venezuela 2012–15:** the black market's yearly averages from Harvard Growth Lab (2016), table B5.1, p. 30, re-read on the
+  page image: 10.82, 35.17, 90.55 and 517.85 (C), in place of the World Bank's factor.
 - **Zimbabwe's prices:** second sources found, no value changed. The UN's yearbooks (37th, p. 343; 44th, p. 334) agree within
   1% for 1981–97, and the national office's months (IMF 04/296, p. 16; 05/359, pp. 83–84) give the app's 2003 and 2004.
 - **Zimbabwe's parallel rate:** 2001–04 read off a chart in IMF Country Report 05/359, p. 25 (D). Wikipedia's press list
   stays for 2005–08; a Reserve Bank chart in Country Report 09/139, p. 8, supports its size.
-- **Still open:** Venezuela's market rate from 2012. The black market's yearly averages for 2012–15 are 10.82, 35.17, 90.55 and
-  517.85 (Harvard Growth Lab 2016, table B5.1, p. 30). Used alone they would make the bolívar seem to strengthen in 2016, when
-  the World Bank's factor is 317.8. A daily archive under CC BY 4.0 covers the later years, but it is compiled from
-  DolarToday, whose own terms are unknown: **a decision for the user.**
+- **Venezuela by month, and in 2011 and 2016–25:** xjp.cl's daily archive of the parallel rate (CC BY 4.0, compiled from DolarToday
+  and EnParaleloVzla, whose own terms are unknown).
 
 <a id="r-026"></a>
 

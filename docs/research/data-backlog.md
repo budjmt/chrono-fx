@@ -125,8 +125,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     m6-spec.md, 3.1. The join from 1989 to 1990 is our estimate (m6-spec.md, 3.2); an official 1990 average would replace it. The black market's mark by month, December 1990 to January 1994, is read from the graph in Nielsen (2004); a table from Petrović and Mladenović would replace it.
 
 - **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2 and 11. **Done 2026-12-24 (R-025):**
-  second sources for Zimbabwe's prices, and an IMF chart for its parallel rate in
-  2001–04. **Still open:** Venezuela's market rate from 2012, sourced and awaiting the user's decision.
+  Venezuela's black market for 2012–15, second sources for Zimbabwe's prices, and an IMF chart for its parallel rate in
+  2001–04. From 2016, and by month from 2015, Venezuela follows a daily archive of the parallel rate.
 - **More prices from the IMF World Economic Outlook (done 2026-12-03).** It is the only index for Taiwan,
   Turkmenistan, Eritrea and Somalia, and carries about 30 others back or forward where the two moved within 5% of each
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,

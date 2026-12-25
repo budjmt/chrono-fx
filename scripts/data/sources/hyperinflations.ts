@@ -27,6 +27,7 @@ import {
 	run
 } from './older-inflations.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
+import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
 
 export type { CuratedRates };
 
@@ -34,7 +35,8 @@ export interface Hyperinflation {
 	economy: EconomyId;
 	/** Covered as one period whatever the yearly figures show (which may be missing). */
 	years: [from: Year, to: Year];
-	prices: MonthlyPrices;
+	/** None where a database has the months. */
+	prices?: MonthlyPrices;
 	rates?: CuratedRates[];
 }
 
@@ -488,6 +490,12 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 			note: () => 'The statistical office’s retail price index, on the household spending of 1926.'
 		},
 		rates: AT_RATES
+	},
+	{
+		// R-025. Prices are the databases'.
+		economy: 'VE',
+		years: [2015, 2025],
+		rates: VE_MONTHLY_RATES
 	},
 	{
 		// R-029. The episode of 1945–46 is below.

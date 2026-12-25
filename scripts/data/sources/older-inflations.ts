@@ -1,7 +1,7 @@
 /**
  * Prices and dollar rates of older hyperinflations and of their neighbouring years, hand-transcribed
  * and checked against the page images (R-025, R-028 and R-029, 2026-12-24): Austria, Hungary and Poland
- * 1921–24, Greece 1941–46, China 1947–49 and Guinea-Bissau.
+ * 1921–24, Greece 1941–46, China 1947–49, Guinea-Bissau and Venezuela.
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
@@ -378,6 +378,8 @@ const GW_MARKET: [Year, official: number, premium: number][] = [
 	[1990, 2185.46, 23.1]
 ];
 
+const BLACK_MARKET_VE = 'The black market’s average for the year. The official rate was far lower';
+
 /** Yearly averages that take the place of the databases'. */
 export const INFLATION_FX: {
 	id: CurrencyId;
@@ -432,5 +434,23 @@ export const INFLATION_FX: {
 		tier: year === 1987 ? ('D' as const) : ('C' as const),
 		area: 'GW',
 		note: `The parallel market’s rate: the official average, ${official.toLocaleString('en', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}, plus the ${premium}% more that the World Bank says a dollar cost there.`
+	})),
+	// Harvard Growth Lab (2016), table B5.1, p. 30, "Average black market exchange rate VEF/USD" and
+	// "Average strongest official FX exchange rate VEF/USD"; read on the page image, 2026-12-24.
+	...(
+		[
+			[2012, 10.82, '4.30'],
+			[2013, 35.17, '6.13'],
+			[2014, 90.55, '6.30'],
+			[2015, 517.85, '6.30']
+		] as const
+	).map(([year, value, official]) => ({
+		id: 'VEF',
+		year,
+		value,
+		source: 'growthlab-2016',
+		tier: 'C' as const,
+		area: 'VE',
+		note: `${BLACK_MARKET_VE}: ${official} at its strongest.`
 	}))
 ];

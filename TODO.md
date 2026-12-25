@@ -22,7 +22,7 @@ Done 2026-12-24 (docs/spec.md, M4). Left over:
 From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 
 - [x] Zimbabwe mid-November 2008 – January 2009, and a better join across 2008–09: dropped 2026-12-24 after searches (R-026)
-- [ ] Venezuela's market rate from 2016, and by month (R-025)
+- [x] Venezuela's market rate from 2016, and by month (2026-12-24, R-025)
 - [ ] Daily rates for Yugoslavia, December 1993 – January 1994
 - [x] Monthly prices for Hungary April–June 1945 and Yugoslavia 1987–89 (2026-12-24, R-027); Hungary January–March 1945, Romania before October 1990 and Japan before August 1946 dropped
 - [x] Sub-units as data: any chain of named units and ratios with their years, in place of the four systems in

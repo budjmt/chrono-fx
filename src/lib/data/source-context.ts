@@ -2280,6 +2280,19 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on Zimbabwe’s parallel market each month from 2001 to 2004, read off a chart in an IMF report, to about 50 dollars. Used because the official rate was kept far below it.'
 	},
+	'xjp-ve': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D in 2017–21, and in months when prices more than doubled.',
+		context:
+			'What a US dollar cost on Venezuela’s parallel market, day by day from 2010, as DolarToday and EnParaleloVzla published it. The app uses the averages of months and years. For 2012 to 2015 a study’s yearly averages, which agree, are used instead.'
+	},
+	'growthlab-2016': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Venezuela’s black market, 2012 to 2015: yearly averages from a study of the country’s firms. Used because the official rates were far below it.'
+	},
 	'wb-gnb-1982': {
 		group: 'prices',
 		tier: 'D',

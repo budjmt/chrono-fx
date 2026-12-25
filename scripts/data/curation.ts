@@ -820,10 +820,21 @@ export const FX_EXCLUDE: {
 	},
 	{
 		id: 'VEF',
-		years: [2012, 2017],
+		years: [2012, 2015],
 		source: '*',
-		keep: 'wb-dec-fx',
-		why: 'The official rate was nominal: 9.975 per dollar in 2017, when the World Bank’s alternative factor is 3,003 and the parallel market asked 5,000 to 111,000. The World Bank’s factor replaces it.',
+		keep: 'growthlab-2016',
+		why: 'The official rate was nominal, about 6 bolívares when the black market asked up to 518. The black market’s average replaces it, and the World Bank’s factor.',
+		cite: wiki(
+			'Venezuelan bolívar',
+			'In November 2013, it was almost one-tenth that of the official fixed exchange rate of Bs.F 6.30 per US dollar.'
+		)
+	},
+	{
+		id: 'VEF',
+		years: [2016, 2017],
+		source: '*',
+		keep: 'xjp-ve',
+		why: 'The official rate was nominal: 9.975 per dollar in 2017, when the parallel market asked 5,000 to 111,000. The parallel market’s average replaces it.',
 		cite: wiki('Venezuelan bolívar', [
 			'The central bank stuck to the pegged subsidised exchange rate until January 2018, which was overpriced so people began using parallel exchange rates despite a ban on publishing them.',
 			'In November 2013, it was almost one-tenth that of the official fixed exchange rate of Bs.F 6.30 per US dollar.'
@@ -833,14 +844,14 @@ export const FX_EXCLUDE: {
 		id: 'X-VEL',
 		years: [2018, 2019],
 		source: '*',
-		keep: 'wb-dec-fx',
+		keep: 'xjp-ve',
 		why: 'The BIS has no rates from August 2018 to May 2019, so its averages cover January to July 2018 (in the old unit) and June to December 2019 only.'
 	},
 	{
 		id: 'VES',
 		years: [2021, 2021],
 		source: '*',
-		keep: 'wb-dec-fx',
+		keep: 'xjp-ve',
 		why: 'The BIS average (2,104,581) mixes two units: nine months in the bolívar of 2018 and three in that of October 2021.'
 	},
 	{

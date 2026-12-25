@@ -1606,11 +1606,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('converts all of Venezuela’s bolívares, in the unit of each', () => {
 		near(amount(run(1, 'USD', 1975, 'VEB', 1975)), 4.3, 0.005);
 		near(amount(run(1, 'USD', 2009, 'VEF', 2009)), 2.147, 0.001);
-		// The World Bank's alternative factor, not the nominal official 9.975.
-		near(amount(run(1, 'USD', 2017, 'VEF', 2017)), 3002.78, 0.001);
-		// BIS monthly averages: 315,576 for 2020 and, in the bolívar of October 2021, 6.68 for 2022.
-		near(amount(run(1, 'USD', 2020, 'X-VEL', 2020)), 315_576, 0.001);
-		near(amount(run(1, 'USD', 2022, 'VES', 2022)), 6.68388, 0.001);
+		// The black market's average (Harvard Growth Lab 2016, table B5.1, p. 30).
+		near(amount(run(1, 'USD', 2012, 'VEF', 2012)), 10.82, 1e-4);
+		near(amount(run(1, 'USD', 2015, 'VEF', 2015)), 517.85, 1e-4);
+		// The parallel market's averages from xjp.cl's daily archive (R-025): the nominal official rate of 2017
+		// was 9.975, the World Bank's factor 3,003, and the BIS has 315,576 for 2020 and 6.68 for 2022.
+		near(amount(run(1, 'USD', 2016, 'VEF', 2016)), 1355.99, 1e-4);
+		near(amount(run(1, 'USD', 2017, 'VEF', 2017)), 23_544.5, 1e-4);
+		near(amount(run(1, 'USD', 2020, 'X-VEL', 2020)), 332_509, 1e-4);
+		near(amount(run(1, 'USD', 2022, 'VES', 2022)), 7.22039, 1e-4);
 		// 10^14 bolívares of 2007 make one of 2021 (1,000 × 100,000 × 1,000,000).
 		const ve = history.cpi.VE!;
 		near(amount(run(1e14, 'VEB', 2007, 'VES', 2022, 'itc')), at(ve, 2022)! / at(ve, 2007)!, 1e-4);

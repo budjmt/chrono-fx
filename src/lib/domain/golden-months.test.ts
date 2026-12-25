@@ -216,6 +216,11 @@ describe('golden: months', () => {
 		expect(perMark('YUN', '1992-06') / 10 / perMark('YUR', '1992-07')).toBeLessThan(1);
 	});
 
+	it('Venezuela’s parallel market by month (xjp.cl, R-025)', () => {
+		near(amount(run(1, 'USD@2016-06', 'VEF@2016-06', 'cti')), 1037.29, 1e-4);
+		near(amount(run(1, 'USD@2023-06', 'VES@2023-06', 'cti')), 28.6185, 1e-4);
+	});
+
 	it('Zimbabwe’s parallel market, read off the IMF’s chart (Country Report 05/359, p. 25; R-025)', () => {
 		const r = run(1, 'USD@2003-08', 'ZWD@2003-08', 'cti');
 		near(amount(r), 5300, 1e-6);

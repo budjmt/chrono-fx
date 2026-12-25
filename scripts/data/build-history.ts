@@ -203,6 +203,7 @@ import {
 	type ClioReplaced
 } from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, zwParallelYears } from './sources/hyperinflations.js';
+import { VE_PARALLEL_FX } from './sources/venezuela-parallel.js';
 import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
@@ -302,6 +303,8 @@ const SHORT: Record<string, string> = {
 	'imf-cr-05-359': 'The IMF',
 	'wb-gnb-1982': 'the World Bank’s report of 1982',
 	'wb-gnb-1992': 'The World Bank',
+	'growthlab-2016': 'Harvard’s Growth Lab',
+	'xjp-ve': 'xjp.cl',
 	'lon-memorandum-1926-pl': 'Poland’s statistical office',
 	'shanghai-prices-1958': 'the compilation of Shanghai prices of 1958',
 	'danyi-2022': 'Danyi (2022)',
@@ -1299,7 +1302,7 @@ function monthlyPriceSources(bis: MonthObs[], imf: MonthObs[]) {
 			...(zw ? { note: (y: number) => (y >= 2022 ? ZW_MONTHS.note : undefined) } : {})
 		});
 	}
-	for (const h of HYPERINFLATIONS) add(h.economy, h.prices);
+	for (const h of HYPERINFLATIONS) if (h.prices) add(h.economy, h.prices);
 	return out;
 }
 
@@ -1467,7 +1470,9 @@ const MARKET_RATES = new Set([
 	'nielsen-2004',
 	'imf-cr-05-359',
 	'wb-gnb-1992',
-	'shanghai-prices-1958'
+	'growthlab-2016',
+	'shanghai-prices-1958',
+	'xjp-ve'
 ]);
 
 const WEO_ONLY =
@@ -2050,8 +2055,10 @@ async function main() {
 			area: 'ZW',
 			note
 		});
-	// Austria 1921, Hungary 1922–24, Poland 1922, China 1947, and what a dollar cost in Guinea-Bissau 1987–90.
-	for (const { id, year, ...r } of INFLATION_FX) addFx(id, year, { ...r, priority: 0.4 });
+	// Austria 1921, Hungary 1922–24, Poland 1922, China 1947, and what a dollar cost in Guinea-Bissau 1987–90
+	// and Venezuela 2011–25.
+	for (const { id, year, ...r } of [...INFLATION_FX, ...VE_PARALLEL_FX])
+		addFx(id, year, { ...r, priority: 0.4 });
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
 	addFx('X-DEG', 1914, {

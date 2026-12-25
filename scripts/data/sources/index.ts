@@ -5830,6 +5830,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr05359.pdf'
 		}
 	},
+	'xjp-ve': {
+		id: 'xjp-ve',
+		name: 'xjp.cl, Datos del tipo de cambio venezolano: the parallel dollar, daily',
+		url: 'https://xjp.cl/',
+		license: 'CC BY 4.0 (the compiler’s; its sources’ own terms are unknown)',
+		ref: {
+			type: 'webpage',
+			author: 'Jacques-Palmer, D.',
+			date: '2026',
+			title: 'Datos del tipo de cambio venezolano',
+			container: 'xjp.cl',
+			detail: 'Parallel_Daily_Full.csv; from DolarToday and EnParaleloVzla',
+			url: 'https://xjp.cl/',
+			retrieved: '2026-12-24'
+		}
+	},
+	'growthlab-2016': {
+		id: 'growthlab-2016',
+		name: 'Harvard Growth Lab, Microeconomic binding constraints on private investment and growth in Venezuela (2016)',
+		url: 'https://growthlab.hks.harvard.edu/wp-content/uploads/2016/10/microconstraints_venezuela.pdf',
+		license: 'Copyright of the authors and Harvard College; figures cited',
+		ref: {
+			type: 'report',
+			author: 'Obuchi, R., Lira, B., & Raguá, D.',
+			date: '2016',
+			title: 'Microeconomic binding constraints on private investment and growth in Venezuela',
+			container: 'Harvard Growth Lab',
+			detail: 'table B5.1, p. 30',
+			url: 'https://growthlab.hks.harvard.edu/wp-content/uploads/2016/10/microconstraints_venezuela.pdf'
+		}
+	},
 	'wb-gnb-1982': {
 		id: 'wb-gnb-1982',
 		name: 'World Bank, Guinea-Bissau: An Introductory Basic Economic Report (1982)',

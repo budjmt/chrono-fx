@@ -441,7 +441,7 @@ more in paper pounds.
 
 ## 10. Left to do
 
-- **Venezuela's months**, and its market rate from 2012 (R-025): sourced, awaiting the user's decision.
+- **Venezuela's market rate before 2011** (R-025). From 2011 its yearly rates, and from 2015 its months, are the parallel market's.
 - **Days for Yugoslavia**, December 1993 and January 1994: no daily black-market rate found.
 - **Dropped 2026-12-24, after searches (R-026, R-027):** prices in Zimbabwe from mid-November 2008 to January 2009 and a
   better join there; Hungary January–March 1945, Romania before October 1990, Japan before August 1946. 2008 has months for
