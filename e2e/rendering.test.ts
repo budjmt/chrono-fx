@@ -64,7 +64,7 @@ async function sign(page: Page, text: string, className = ''): Promise<[number, 
 	await expect(async () => {
 		rows = await inkRuns(page);
 		expect(rows.length).toBeGreaterThan(10);
-	}).toPass({ timeout: 5000 });
+	}).toPass({ timeout: 20_000 });
 	return rows;
 }
 

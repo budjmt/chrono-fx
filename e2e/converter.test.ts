@@ -189,9 +189,12 @@ test.describe('time dimension (M2)', () => {
 	test('builds the currency list before it is opened, and whole again after a search', async ({
 		page
 	}) => {
+		// The rows are made a few at a time while the browser is idle, which a busy machine seldom
+		// is: this waits for them all to come, not for how fast.
+		test.slow();
 		await page.goto('/?from=USD&to=ZMW&amount=1');
 		const rows = page.locator('#to-picker-listbox [role="option"]');
-		await expect.poll(() => rows.count()).toBeGreaterThan(200);
+		await expect.poll(() => rows.count(), { timeout: 45_000 }).toBeGreaterThan(200);
 		const list = page.getByRole('listbox', { name: 'Target currency' });
 		await expect(list).toHaveCount(0);
 

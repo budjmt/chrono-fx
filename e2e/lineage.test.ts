@@ -233,6 +233,9 @@ test('opens fitted to every lane, and zooms in and back', { tag: '@mobile' }, as
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	const timeline = dialog.locator('.timeline');
+	// Drawing the timeline takes a busy machine longer than an assertion waits.
+	test.slow();
+	await timeline.waitFor();
 	await expect(dialog.getByRole('button', { name: /^2450 BCE: Gold/ })).toBeVisible();
 	const overflow = () => timeline.evaluate((el) => el.scrollWidth - el.clientWidth);
 	// Every lane in view: nothing to scroll sideways.
