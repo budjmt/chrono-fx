@@ -99,6 +99,8 @@ export interface YearbookCpi {
 	chain?: 'end';
 	/** The economy's base series when no database covers it (extended with Clio Infra's rates). */
 	seed?: true;
+	/** Years inside the run left empty on purpose. */
+	empty?: readonly number[];
 	/** With `seed`: a year's source, where a chained run comes from another publication. */
 	sourceOf?: (year: number) => YearbookCpi['source'] | undefined;
 	/**
@@ -383,6 +385,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		where:
 			'surveys: 1955, p. 199; 1957, pp. 119 and 126; 1959, p. 237; 1960, p. 228; yearbooks: 1957, p. 390; 1959, p. 371',
 		values: ROMANIA_1950,
+		empty: [1952],
 		tier: () => 'D',
 		scope: romaniaNote
 	},

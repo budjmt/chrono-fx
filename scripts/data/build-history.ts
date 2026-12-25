@@ -1087,7 +1087,9 @@ function fillGaps(
 	source: string,
 	tier: (y: number) => Tier,
 	extraNote: (y: number) => string | undefined = () => undefined,
-	replaced = false
+	replaced = false,
+	/** Years `extra` leaves empty on purpose. */
+	empty: readonly number[] = []
 ) {
 	const years = [...base.keys()].sort((a, b) => a - b);
 	const name = SHORT[source] ?? source;
@@ -1099,6 +1101,7 @@ function fillGaps(
 		const span = (a: number, b: number) => (a === b ? `${a}` : `${a}–${b}`);
 		const baseName = (y: number) => SHORT[base.get(y)!.source] ?? base.get(y)!.source;
 		const set = (y: number, scale: number, note: string) => {
+			if (!has(y)) return;
 			const more = extraNote(y);
 			const text = (more ? `${note} ${more}` : note).replace(/^./, (c) => c.toUpperCase());
 			base.set(y, { value: extra.get(y)! * scale, source, tier: tier(y), note: text });
@@ -1109,7 +1112,7 @@ function fillGaps(
 		while (a <= b && !has(a)) a++;
 		while (b >= a && !has(b)) b--;
 		if (a > b) continue;
-		if ([...Array(b - a + 1).keys()].some((k) => !has(a + k))) continue;
+		if ([...Array(b - a + 1).keys()].some((k) => !has(a + k) && !empty.includes(a + k))) continue;
 		if (a === lo + 1 && b === hi - 1 && has(lo) && has(hi)) {
 			const drift = Math.exp(sOf(hi) - sOf(lo)) - 1;
 			if (Math.abs(drift) > 0.1) continue;
@@ -2973,7 +2976,8 @@ async function main() {
 						[`Source: ${SHORT[yb.source]}, ${yb.where}.`, yb.replaced, yb.scope?.(y)]
 							.filter(Boolean)
 							.join(' '),
-					!!yb.replaces
+					!!yb.replaces,
+					yb.empty
 				);
 			// A replaced run at the start of the series: chained to the first year left.
 			const first = Math.min(...base.keys());
