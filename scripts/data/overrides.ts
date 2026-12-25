@@ -12194,6 +12194,61 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-056, 2026-12-24, second round
+	'X-XMB': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Annual report of the Medical Department, 1953 (Singapore, Government Printing Office, 1954), image 224',
+			'https://archive.org/details/b31833792/page/n224',
+			'The cost of maintenance of the laboratory at $3,493 is extremely low'
+		)
+	},
+	'X-XCD': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'The Record of News, History and Literature (Richmond, West & Johnston, 1863), a railway’s accounts, image 245',
+			'https://archive.org/details/recordofnews118101863unse/page/n245',
+			'of the receipts over the previous year was $300,000'
+		)
+	},
+	'X-XCA': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'A collection of pamphlets on the Medina and Tinoco affair (San José and Alajuela, Costa Rica, 1868), image 142',
+			'https://archive.org/details/acollectionofpam00fern/page/n142',
+			'en clase de prestados los $50,000 que ella le debia'
+		)
+	},
+	'X-LRL': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Benjamin Anderson’s report of 1874 to the Liberian government, Narrative of the Expedition Despatched to Musahdu, first printed at Monrovia by the College of West Africa Press, 1912, image 42',
+			'https://archive.org/details/narrativeofexped00anderich/page/n42',
+			'horses at $30, $40 and $50 apiece'
+		)
+	},
+	'X-GYB': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'A Digest of Cases Decided in the Review Court of British Guiana (Demerara, Argosy Press, 1892), p. 29',
+			'https://archive.org/details/cu31924024832614/page/n66',
+			'to pay a fine of $24 or 2 months’ hard labour'
+		)
+	},
+	'X-ICP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'H. Brenier, Essai d’atlas statistique de l’Indochine française (Hanoi, Imprimerie d’Extrême-Orient, 1914), image 76',
+			'https://archive.org/details/sc_0000867365_00000000679696/page/n76',
+			'115.617 $ (y compris Saigon) en 1913'
+		)
+	},
 	// R-123
 	'X-CNU': {
 		position: 'after',
@@ -14520,7 +14575,19 @@ export const CITED_SYMBOLS: Record<
 			'Libro amarillo de la República de Venezuela (Ministry of Foreign Affairs, 1861), merchants’ losses; image 78',
 			'https://archive.org/details/libroamarillode05extegoog/page/n78',
 			'una pérdida de $ 10.000'
-		)
+		),
+		also: [
+			read(
+				'Memorandum del general Guzmán Blanco, in Documentos para la historia (Caracas, La Opinión Nacional, 1875), image 77',
+				'https://archive.org/details/documentosparala00guzm/page/n77',
+				'es necesario que se le manden $200'
+			),
+			read(
+				'Documentos para la historia de la vida pública del Libertador, vol. 9 (Caracas, La Opinión Nacional, 1875–77), exports, image 525',
+				'https://archive.org/details/documentosparal09unkngoog/page/n525',
+				'El valor de cueros exportados fué de $ 62.42,786'
+			)
+		]
 	},
 	'X-PEP': {
 		symbol: 'ps.',
@@ -14531,17 +14598,35 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	'X-XCA': {
-		symbol: 'ps.',
+		symbol: '$',
 		cite: read(
-			'Gaceta de Guatemala, August 1854, food prices; image 8',
-			'https://archive.org/details/gac17unseguat/page/n8',
-			'Harina, á 8 ps. 4 rs.'
+			'A collection of pamphlets on the Medina and Tinoco affair (San José and Alajuela, Costa Rica, 1868), image 142',
+			'https://archive.org/details/acollectionofpam00fern/page/n142',
+			'en clase de prestados los $50,000 que ella le debia'
 		),
-		also: read(
-			'Gaceta de Guatemala, 1855, the sale of an estate; image 9',
-			'https://archive.org/details/gacetad53unseguat/page/n9',
-			'Esta valuada en 4,280 ps. 2 rs'
-		)
+		also: [
+			read(
+				'Nociones de derecho jurisdiccional civil y criminal (San Salvador, 1868), a cathedral’s salaries, image 288',
+				'https://archive.org/details/nocionesdederec01arrigoog/page/n288',
+				'$ 2,200'
+			),
+			read(
+				'Leyes (San Salvador, 1861), a note on import duty, image 647',
+				'https://archive.org/details/leyeselsalva00elsguat/page/n647',
+				'que deducidos de los $200 dan $196'
+			),
+			read(
+				'Gaceta de Guatemala, August 1854, food prices; image 8',
+				'https://archive.org/details/gac17unseguat/page/n8',
+				'Harina, á 8 ps. 4 rs.'
+			),
+			read(
+				'Gaceta de Guatemala, 1855, the sale of an estate; image 9',
+				'https://archive.org/details/gacetad53unseguat/page/n9',
+				'Esta valuada en 4,280 ps. 2 rs'
+			)
+		],
+		note: 'Guatemala’s gazette of 1854–55 writes “ps.” after the amount.'
 	},
 	'X-DOS': {
 		symbol: '$',
@@ -14627,11 +14712,35 @@ export const CITED_SYMBOLS: Record<
 			'The Revised Statutes of Nova Scotia, second series (Halifax, 1859), the tariff',
 			'https://archive.org/details/cu31924016981395',
 			'For every £100 of the value'
-		)
+		),
+		also: [
+			read(
+				'The Perpetual Acts of the General Assemblies of His Majesty’s Province of Nova Scotia (Halifax, 1784), image 106',
+				'https://archive.org/details/cihm_63427/page/n106',
+				'on Penalty of £10.'
+			),
+			read(
+				'Letters and Papers on Agriculture, extracted from the correspondence of a society instituted at Halifax (Halifax, J. Howe, 1791), image 63',
+				'https://archive.org/details/cihm_90156/page/n63',
+				'at 35s. per Cwt. — — £. 17 10 0'
+			)
+		]
 	},
 	'X-NSD': {
 		symbol: '$',
-		cite: novaScotia1864(20, 'Apples, fresh or dried, per barrel, … $1 00')
+		cite: novaScotia1864(20, 'Apples, fresh or dried, per barrel, … $1 00'),
+		also: [
+			read(
+				'Belcher’s Farmer’s Almanack for 1866 (Halifax, C. H. Belcher), the customs rules, image 62',
+				'https://archive.org/details/cihm_28481/page/n62',
+				'prohibited to be imported under a penalty of $50 for each offence'
+			),
+			read(
+				'M. B. DesBrisay, History of the County of Lunenburg (Halifax, 1870), image 60',
+				'https://archive.org/details/cihm_06874/page/n60',
+				'for $6, and $6.50, per cord'
+			)
+		]
 	},
 	'X-AUC': {
 		symbol: '£',
@@ -14643,7 +14752,19 @@ export const CITED_SYMBOLS: Record<
 			'The Acts of the General Assembly of Prince Edward Island (1868), 31 Vict. c. 2, § 6, p. 26',
 			'https://archive.org/details/actsgeneralasse07islagoog',
 			'For writing and posting notices, £0 2 6'
-		)
+		),
+		also: [
+			read(
+				'The Island Scrapbook (Charlottetown, G. Hubbard, 1850), image 13',
+				'https://archive.org/details/cihm_94833/page/n13',
+				'at the rate of £2000 for each mile'
+			),
+			read(
+				'Abstract of the Proceedings before the Land Commissioners’ Court (Charlottetown, 1862), image 59',
+				'https://archive.org/details/cihm_22842/page/n59',
+				'signed notes of hand for £10'
+			)
+		]
 	},
 	'X-ARC': {
 		symbol: '$ m/c',
@@ -14661,7 +14782,12 @@ export const CITED_SYMBOLS: Record<
 	// R-119
 	'X-INO': {
 		symbol: 'O.S. Rs.',
-		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7')
+		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7'),
+		also: read(
+			'The Administration of the Medical and Sanitation Department of H.E.H. the Nizam’s Government for 1346 Fasli (Hyderabad-Deccan, 1937), image 183',
+			'https://archive.org/details/b31478128/page/n183',
+			'The Budget Grant sanctioned for 1346 Fasli was O.S. Rs. 22,893'
+		)
 	},
 	'X-TZZ': {
 		symbol: 'Rs.',
@@ -14669,6 +14795,11 @@ export const CITED_SYMBOLS: Record<
 			'Zanzibar Protectorate, Blue Book for the Year 1919, p. R 2',
 			'https://archive.org/details/blue-book-zanzibar-1919',
 			'Currency notes of the denominations Rs. 5, 10, 20, 50, 100 and 500.'
+		),
+		also: read(
+			'Annual report of the Public Health Department (Zanzibar, Government Printer, 1913), quinine, image 28',
+			'https://archive.org/details/b31479601/page/n28',
+			'Government spent, during the year, Rs.530 on quinine'
 		)
 	},
 	// R-120
@@ -14679,11 +14810,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS018825_66759990',
 			'Die amtliche Abkürzung für den Gulden ist G (ein großes lateinisches G ohne Punkt)'
 		),
-		also: read(
-			'Die landwirtschaftliche Produktion im Gebiet der Freien Stadt Danzig (1928), the sugar tax; image 30',
-			'https://archive.org/details/IA41556026_0122/page/n30',
-			'33 G auf 100 kg Reingewicht Zucker'
-		)
+		also: [
+			read(
+				'Die landwirtschaftliche Produktion im Gebiet der Freien Stadt Danzig (1928), the sugar tax; image 30',
+				'https://archive.org/details/IA41556026_0122/page/n30',
+				'33 G auf 100 kg Reingewicht Zucker'
+			),
+			read(
+				'Danziger Wirtschaftszeitung (Chamber of Industry and Commerce), 25 October 1935, telephone charges, image 8',
+				'https://archive.org/details/jbc.bj.uj.edu.pl.0043_NDIGCZAS047303_111554319/page/n8',
+				'um 69,70 auf 134,30 G'
+			)
+		]
 	},
 	'X-ITS': {
 		symbol: 'L.',
@@ -14772,11 +14910,23 @@ export const CITED_SYMBOLS: Record<
 			'https://data.legilux.public.lu/file/eli-etat-leg-memorial-1935-32-fr-pdf.pdf',
 			'La tranche de l’emprunt correspondant à l’exercice 1935 est fixée à 13.000.000 fr.'
 		),
-		also: read(
-			'Mémorial du Grand-Duché de Luxembourg, 1862, prizes; image 37',
-			'https://archive.org/details/bub_gb_DVxAAAAAcAAJ/page/n37',
-			'les neuf primes à décerner s’élèvent ensemble à 3100 fr.'
-		)
+		also: [
+			read(
+				'Mémorial du Grand-Duché de Luxembourg, 1862, prizes; image 37',
+				'https://archive.org/details/bub_gb_DVxAAAAAcAAJ/page/n37',
+				'les neuf primes à décerner s’élèvent ensemble à 3100 fr.'
+			),
+			read(
+				'Recueil des mémoires et des travaux publiés par la Société botanique du Grand-Duché de Luxembourg (Luxembourg, 1874–75), a state subsidy, image 16',
+				'https://archive.org/details/recueildesmmoi1415soci/page/n16',
+				'liquidation du subside de 500 fr.'
+			),
+			read(
+				'Recueil général en matière de notariat et de jurisprudence pour le grand-duché de Luxembourg (Luxembourg, V. Buck, 1867), image 256',
+				'https://archive.org/details/recueilgnralenm00unkngoog/page/n256',
+				'somme de 20,000 fr., soit les 1000 fr. dûs pour la vente'
+			)
+		]
 	},
 	'X-AHG': {
 		symbol: 'fl.',
@@ -14976,7 +15126,19 @@ export const CITED_SYMBOLS: Record<
 			'Instructions for the agents for collecting subscriptions to the produce loan, Confederate States of America, Treasury Department (Richmond, 3 January 1862), p. 3',
 			'https://archive.org/details/instructionsfora00conf/page/n3',
 			'shall reach $3,000, beyond which, no charge shall be allowed.'
-		)
+		),
+		also: [
+			read(
+				'The Record of News, History and Literature (Richmond, West & Johnston, 1863), a railway’s accounts, image 245',
+				'https://archive.org/details/recordofnews118101863unse/page/n245',
+				'of the receipts over the previous year was $300,000'
+			),
+			read(
+				'F. P. Porcher, Resources of the Southern Fields and Forests (Charleston, Evans & Cogswell, 1863), image 282',
+				'https://archive.org/details/resourcesofsouthporc/page/n282',
+				'bark-mill (from $10 to $18)'
+			)
+		]
 	},
 	'X-GYB': {
 		symbol: '$',
@@ -14985,6 +15147,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/nstimehri04roya/page/n19',
 			'The cost of labour for manufacture in the buildings is usually about $3 per ton of sugar made.'
 		),
+		also: [
+			read(
+				'A Digest of Cases Decided in the Review Court of British Guiana (Demerara, Argosy Press, 1892), p. 29',
+				'https://archive.org/details/cu31924024832614/page/n66',
+				'to pay a fine of $24 or 2 months’ hard labour'
+			),
+			read(
+				'G. D. Bayley, Handbook of British Guiana, 1909 (Georgetown, Argosy, 1909), survey fees, image 439',
+				'https://archive.org/details/handbookofbritis00bayl/page/n439',
+				'Where the cost of Survey is over $ 20'
+			)
+		],
 		note: 'The same page gives sterling beside the dollar: “an increase of $1.50 or 6/3 per ton of sugar”.'
 	},
 	'X-UYN': {
@@ -14994,11 +15168,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/anuarioestadsti14estagoog/page/n72',
 			'una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480'
 		),
-		also: read(
-			'Diario Oficial (Montevideo), 4 September 1920, front page',
-			'https://archive.org/details/DiarioOficialUruguay_19200904/page/n0',
-			'cincuenta mil pesos ($ 50.000.00)'
-		),
+		also: [
+			read(
+				'Diario Oficial (Montevideo), 4 September 1920, front page',
+				'https://archive.org/details/DiarioOficialUruguay_19200904/page/n0',
+				'cincuenta mil pesos ($ 50.000.00)'
+			),
+			read(
+				'La Semana (Montevideo), 1909, an insurance advertisement, image 500',
+				'https://archive.org/details/lasemanarevistad2549unse/page/n500',
+				'La cuota referida de $ 6.85 al mes'
+			)
+		],
 		note: 'One stroke or two: the yearbook for 1886 (p. XLV, archive.org anuarioestadsti13estagoog) prints the $ with two strokes, like the cifrão, but the Diario Oficial of 1916, 1936 and 1956 has one, so the plain $ stands.'
 	},
 	'X-PLB': {
@@ -15036,11 +15217,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/monografiamanagua/page/n315',
 			'Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00.'
 		),
-		also: read(
-			'Silvio Campos Meléndez, Un pueblo y su conductor (1973), on a tax decree; image 93',
-			'https://archive.org/details/un-pueblo-y-su-conductor-1973/page/n93',
-			'sueldo no mayor de C$ 1,500.00'
-		)
+		also: [
+			read(
+				'Silvio Campos Meléndez, Un pueblo y su conductor (1973), on a tax decree; image 93',
+				'https://archive.org/details/un-pueblo-y-su-conductor-1973/page/n93',
+				'sueldo no mayor de C$ 1,500.00'
+			),
+			read(
+				'Report on the Public School System (Managua, Tip. Alemana de C. Heuberger, 1920), the budget, image 46',
+				'https://archive.org/details/reportonpublicsc00nicarich/page/n46',
+				['Total', 'C$ 370,440.00']
+			)
+		]
 	},
 	// Read from a copy in the user's cache; the site's PDFs are not for automated download.
 	MCF: {
@@ -15198,11 +15386,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/wermlands-posten-1853/page/n5',
 			'Godt Hwete gäller 24 rdr'
 		),
-		also: read(
-			'Ställningar och förhållanden (Stockholm), January 1854, food prices; image 30',
-			'https://archive.org/details/s1166id1376051/page/n30',
-			'1 rdr 12 sk. å ett lispund Ost'
-		),
+		also: [
+			read(
+				'Ställningar och förhållanden (Stockholm), January 1854, food prices; image 30',
+				'https://archive.org/details/s1166id1376051/page/n30',
+				'1 rdr 12 sk. å ett lispund Ost'
+			),
+			read(
+				'Historiskt-geografiskt och statistiskt lexikon öfver Sverige, vol. 7 (Stockholm, 1859–70), farm wages, image 696',
+				'https://archive.org/details/historisktgeogra07stoc/page/n696',
+				'En drängs lön uppgår sammanräknad till 250 rdr'
+			)
+		],
 		note: '“R:dr” was also printed, as in Ställningar och förhållanden of February 1853.'
 	},
 	'X-RSN': {
@@ -15311,6 +15506,11 @@ export const CITED_SYMBOLS: Record<
 			'Lietuvos ūkis (Kaunas), no. 5 (1922), p. 32, market prices',
 			'https://archive.org/details/lietuvos-ukis-nr.-5-1922/page/n35',
 			'pūras rugių 450—460 auks., kviečių—600 auks.'
+		),
+		also: read(
+			'Lietuvos įstatymai (Kaunas, A. Merkys and V. Petrulis, 1922), daily allowances, image 302',
+			'https://archive.org/details/lietuvos-istatymai/page/n302',
+			'Gaunantiems algos mėnesiui ligi 1000 auks.'
 		)
 	},
 	'X-CSO': {
@@ -15359,7 +15559,19 @@ export const CITED_SYMBOLS: Record<
 			'Report on the Administration of Burma for the year 1907–08 (Rangoon, Government Printing, Burma, 1908), p. 15',
 			'https://archive.org/details/india.history.resource.108078/page/n44',
 			'Akyab Rs. 45,326, Kyaukpyu Rs. 10,927'
-		)
+		),
+		also: [
+			read(
+				'The British Burma Gazetteer, vol. 2 (Rangoon, Government Press, 1879), a hospital fund, image 119',
+				'https://archive.org/details/britishburmagaze02spea/page/n119',
+				'at the close of the year was Rs.7,785'
+			),
+			read(
+				'Elementary Hand-book of the Burmese Language (Rangoon, 1898), a debt, image 120',
+				'https://archive.org/details/cu31924022058931/page/n120',
+				'300 baskets of paddy, valued at Rs. 405'
+			)
+		]
 	},
 	'X-ROE': {
 		symbol: 'lei',
@@ -15404,11 +15616,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/guatemalaen191900rodrrich/page/n107',
 			'De los $ 30,000 recibidos paga a los indios $ 2,500'
 		),
-		also: read(
-			'Recopilación de las leyes de la República de Guatemala, vol. 17 (1908), the pay of a military band; image 21',
-			'https://archive.org/details/recopilacinde17unseguat/page/n21',
-			'Un Director … $100.00'
-		)
+		also: [
+			read(
+				'Recopilación de las leyes de la República de Guatemala, vol. 17 (1908), the pay of a military band; image 21',
+				'https://archive.org/details/recopilacinde17unseguat/page/n21',
+				'Un Director … $100.00'
+			),
+			read(
+				'Directorio de la Ciudad de Guatemala (Guatemala, 1886), a railway’s tariff, image 297',
+				'https://archive.org/details/direci1886guat/page/n297',
+				'paga $ 3.00 por cada 100 libras de café'
+			)
+		]
 	},
 	'X-SVO': {
 		symbol: '$',
@@ -15416,7 +15635,19 @@ export const CITED_SYMBOLS: Record<
 			'Dirección General de la Renta de Licores, Informe y cuadros correspondientes al año de 1889 (San Salvador, Imprenta Nacional, 1890), p. 2',
 			'https://archive.org/details/informedela1889guat/page/n3',
 			'que solo ascendieron á la pequeña suma de $1,811 31'
-		)
+		),
+		also: [
+			read(
+				'David J. Guzmán, Apuntamientos sobre la topografía física de la República del Salvador (San Salvador, 1883), image 191',
+				'https://archive.org/details/apuntamientosso00guzmgoog/page/n191',
+				'la utilidad de una manzana sería de $491 6 reales'
+			),
+			read(
+				'Reclamación del ciudadano norteamericano Alfredo W. Burrell (San Salvador, Imprenta Nacional, 1902), a valuation, image 217',
+				'https://archive.org/details/reclamaciondelc00extegoog/page/n217',
+				['dos mesitas de tomar té', 'valoradas por los peritos en un peso cada una, $2']
+			)
+		]
 	},
 	'X-CRP': {
 		symbol: '$',
@@ -15432,6 +15663,11 @@ export const CITED_SYMBOLS: Record<
 			'Boletín de la Biblioteca y Archivo Nacionales (Tegucigalpa), vol. 8, no. 12, 1930, inside front cover',
 			'https://archive.org/details/bolebiarna8121930guat/page/n1',
 			'PRECIOS DE SUSCRIPCION — Por un mes $ 0.50'
+		),
+		also: read(
+			'La República de Honduras: breve reseña para la exposición de San Luis (Tegucigalpa, Tipografía Nacional, 1903), the price of public land, image 54',
+			'https://archive.org/details/larepblicadehon00censgoog/page/n54',
+			'es de $ 4.00 para los terrenos de primera clase'
 		)
 	},
 	'X-NIP': {
@@ -15462,7 +15698,19 @@ export const CITED_SYMBOLS: Record<
 			'Íñigo Abbad y Lasierra, Historia geográfica, civil y natural de la Isla de San Juan Bautista de Puerto-Rico, annotated by José Julián Acosta (Puerto-Rico, Imprenta de Acosta, 1866), p. 230, editor’s note',
 			'https://archive.org/details/historiageografi00abba/page/n249',
 			'Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios'
-		)
+		),
+		also: [
+			read(
+				'El Eco médico-farmacéutico de Puerto Rico (Puerto Rico, 1881), image 309',
+				'https://archive.org/details/el_eco_medicofarmaceutico_de_puerto_rico00puer/page/n309',
+				'por el exiguo sueldo de $50 mensuales'
+			),
+			read(
+				'Manual del cultivo del tabaco (Ponce, El Vapor, 1876), image 26',
+				'https://archive.org/details/manualdelcultivo00agua/page/n26',
+				'el que más á $10 millar'
+			)
+		]
 	},
 	'X-VEV': {
 		symbol: 'V.',
@@ -15470,6 +15718,11 @@ export const CITED_SYMBOLS: Record<
 			'Memoria que la Comisión encargada de erigir e inaugurar las estatuas del general Guzmán Blanco presenta a la legislatura nacional de Venezuela en 1876 (Caracas, Imprenta de El Demócrata, 1876), p. IX',
 			'https://archive.org/details/memoriaquelacom01unkngoog/page/n15',
 			'Estos techos fueron contratados con el Sr. Augusto Lemoine, por la cantidad de V. 31.500'
+		),
+		also: read(
+			'Ordenanzas, resoluciones y acuerdos sancionados por el concejo municipal (Caracas, 1876), a judge’s salary, image 204',
+			'https://archive.org/details/ordenanzasresolu00vene/page/n204',
+			'V 80,'
 		)
 	},
 	'X-EGQ': {
@@ -15507,7 +15760,19 @@ export const CITED_SYMBOLS: Record<
 			'Annual Departmental Reports of the Straits Settlements for the year 1902 (Singapore, Government Printing Office, 1903), District Office, Christmas Island, p. 1',
 			'https://archive.org/details/annualdepartmen1902stra_0/page/n8',
 			'The Revenue from Fines and Forfeitures during 1902 was $353.01 and that from Fees of Office and Miscellaneous Items $125.20.'
-		)
+		),
+		also: [
+			read(
+				'Journal of the Straits Branch of the Royal Asiatic Society, nos. 15–16 (Singapore, 1885), image 378',
+				'https://archive.org/details/journalofstra15161885roya/page/n378',
+				'the amount of the majority of these fines is $12.50'
+			),
+			read(
+				'Journal of the Straits Branch of the Royal Asiatic Society, nos. 17–18 (Singapore, 1887), report of the council, image 286',
+				'https://archive.org/details/journalofstra17181886roya/page/n286',
+				'indebted for a grant of $500 for the year 1887'
+			)
+		]
 	},
 	'X-MYD': {
 		symbol: '$',
@@ -15523,6 +15788,11 @@ export const CITED_SYMBOLS: Record<
 			'Полное собрание законов Российской империи, собрание первое, т. 38, 1822–1823 (St Petersburg, 1830), p. 237, the rules of 1822 for the liquor farm in the Siberian governorates, § 3',
 			'https://archive.org/details/rossijazakonyipostanovlenijapolnoesobr8246/page/n238',
 			'а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп.'
+		),
+		also: read(
+			'Журнал Министерства народного просвещения (St Petersburg, 1838), a reward to pupils, image 187',
+			'https://archive.org/details/jmnp1838/page/n187',
+			'выдано въ единовременное награжденіе 1900 руб.'
 		)
 	},
 	'X-SUL': {
@@ -15560,7 +15830,13 @@ export const CITED_SYMBOLS: Record<
 			'Filipe Nery Xavier, Bosquejo histórico das comunidades das aldeias dos concelhos das Ilhas, Salsete e Bardez, vol. 2 (Bastorá, Tipografia Rangel, 1907), p. 54',
 			'https://archive.org/details/BosquejoHistorico2/page/n59',
 			'Predios rusticos: 70, do rend. collec. de Rs. 4.450.'
-		)
+		),
+		also: read(
+			'India portugueza: estudos economico-sociaes (Bastorá, Typ. Rangel, 1905), p. 181',
+			'https://archive.org/details/indiaportugueza00ferngoog/page/n192',
+			'os direitos de distillação são Rup.s 1:01:06'
+		),
+		note: '“Rup.ˢ” before the amount is also printed.'
 	},
 	'X-MDC': {
 		symbol: '£',
@@ -15576,6 +15852,11 @@ export const CITED_SYMBOLS: Record<
 			'The Pennsylvania Gazette (Philadelphia), 18 October 1770, p. 3, James Black’s advertisement',
 			'https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2',
 			'now rented by Mrs. Willing, at £ 52 per Annum'
+		),
+		also: read(
+			'A True and Impartial State of the Province of Pennsylvania (Philadelphia, W. Dunlap, 1759), image 130',
+			'https://archive.org/details/trueimpartialsta00unse/page/n130',
+			'on the Treasury for £.500, payable to him'
 		)
 	},
 	'X-NYC': {
@@ -15584,6 +15865,11 @@ export const CITED_SYMBOLS: Record<
 			'The New-York Journal, or General Advertiser, 5 May 1768, p. 3, James Cebra’s advertisement',
 			'https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2',
 			'has two Houses on the Rear, which rent for £ 46 a Year and Taxes'
+		),
+		also: read(
+			'George Fisher, The American Instructor (New York, H. Gaine, 1770), p. 165, a receipt of 1768',
+			'https://archive.org/details/2554018R.nlm.nih.gov/page/n180',
+			'£.50—00—0'
 		)
 	},
 	'X-VAC': {
@@ -15600,6 +15886,11 @@ export const CITED_SYMBOLS: Record<
 			'The Boston-Gazette, and Country Journal, 26 February 1770, p. 4, notice of the proprietors of Lanesborough',
 			'https://archive.org/details/per_boston-gazette_the-boston-gazette-and-country-journal_1770-02-26_3_777/page/n3',
 			'said proprietors granted a tax of £.209 towards building the Meeting-House'
+		),
+		also: read(
+			'A Collection of Original Papers Relative to the History of the Colony of Massachusets-Bay (Boston, T. and J. Fleet, 1769), image 263, a letter of the 1650s',
+			'https://archive.org/details/collectionoforig00hutc/page/n263',
+			'you allow him but £. 20 per ann.'
 		)
 	},
 	'X-SCC': {
@@ -15625,7 +15916,19 @@ export const CITED_SYMBOLS: Record<
 			'A Journal of the Proceedings of the Legislative-Council of the State of New-Jersey (Burlington, Isaac Collins), sitting of 1780–81, p. 14, a message from the House of Assembly of early June 1781',
 			'https://archive.org/details/journalofproceed1780newj/page/n87',
 			'by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777.'
-		)
+		),
+		also: [
+			read(
+				'Votes and Proceedings of the General Assembly of the Province of New-Jersey, 1754, image 320',
+				'https://archive.org/details/votesproceedings1754newj/page/n320',
+				'Sum of £.1400, for New-Brunswick'
+			),
+			read(
+				'Votes and Proceedings of the General Assembly of the Province of New-Jersey, 1769, image 198',
+				'https://archive.org/details/votesproceedings1769newj/page/n198',
+				'£.200 to the Agent'
+			)
+		]
 	},
 	'X-NHC': {
 		symbol: '£',
@@ -15641,6 +15944,11 @@ export const CITED_SYMBOLS: Record<
 			'The New-England Almanack, or Lady’s and Gentleman’s Diary, for 1776 (Providence, John Carter), the table of interest',
 			'https://archive.org/details/wa_b2f6/page/n25',
 			'EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent.'
+		),
+		also: read(
+			'The Entertaining History of King Philip’s War (Newport, Rhode-Island, 1772), image 132',
+			'https://archive.org/details/cihm_44139/page/n132',
+			'obliged to sell half a share of land in Tiverton, for about £. 60, which is now worth £. 300 more'
 		)
 	},
 	'X-NCC': {
@@ -15650,6 +15958,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/lawsofnorthcarol1790nort/page/n27',
 			'to which may be added the further sums of £.10,000 in money, and £.10,000 in certificates'
 		),
+		also: [
+			read(
+				'Reports of Cases Adjudged in the Superior Courts of Law and Equity of the State of North-Carolina (Halifax, N.C., 1799), image 279',
+				'https://archive.org/details/reportscasesadj00circgoog/page/n279',
+				'provided her with £. 120 per ann. to be paid to her for life'
+			),
+			read(
+				'The Laws of North-Carolina (Newbern, 1798), public accounts, image 54',
+				'https://archive.org/details/lawsofnorthcarol1798nort/page/n54',
+				'Amount carried forward, £. 24,794 4 2'
+			)
+		],
 		note: 'The same page also writes “320l. each”, the pound after the amount.'
 	},
 	'X-GAC': {
@@ -15675,7 +15995,19 @@ export const CITED_SYMBOLS: Record<
 			'The Trinidad and Tobago Year Book 1937 (Port of Spain), p. 20, advertisement of the Trinidad Co-operative Bank',
 			'https://archive.org/details/trinidad-year-book-1937/page/n26',
 			'Interest 3% per annum on sums below $100.00, 2% per annum on sums above $100.00.'
-		)
+		),
+		also: [
+			read(
+				'Annual Medical and Sanitary Report of the Director of Medical Services, Trinidad and Tobago, 1938, image 69',
+				'https://archive.org/details/b31483276/page/n69',
+				'included a sum of $2,480 for the provision of milk'
+			),
+			read(
+				'Annual Report of the Public Health Department of the City of Port-of-Spain for 1937, image 21',
+				'https://archive.org/details/b31487427/page/n21',
+				'erected here by the City Council in 1936 at a cost of $64,531.67'
+			)
+		]
 	},
 	'X-ZAR': {
 		symbol: 'Rds.',
@@ -15683,7 +16015,19 @@ export const CITED_SYMBOLS: Record<
 			'The South African Commercial Advertiser, condensed edition of the numbers of 1824 (Cape Town, G. Greig, 1826), p. 49, a subscriber’s letter',
 			'https://archive.org/details/condensededition00sout/page/n60',
 			'in this Colony, the lime only would cost Rds. 75'
-		)
+		),
+		also: [
+			read(
+				'African Court Calendar, and Directory for 1820 (Cape Town, 1820), harbour rules, image 83',
+				'https://archive.org/details/africancourtcale00aric/page/n83',
+				'under a Penalty of 50 Rds.'
+			),
+			read(
+				'Cape of Good Hope Government Proclamations from 1806 to 1825 (Cape Town, A. S. Robertson, 1838), image 185',
+				'https://archive.org/details/capeofgoodhopego01capeiala/page/n185',
+				'Rds. per diem, including the expense of a horse'
+			)
+		]
 	},
 	'X-LKR': {
 		symbol: 'Rds.',
@@ -15691,6 +16035,11 @@ export const CITED_SYMBOLS: Record<
 			'The Ceylon Calendar for 1827 (Colombo, N. Bergman), p. 220, the stamp duties',
 			'https://archive.org/details/b28742680/page/n273',
 			'On every Amount not exceeding 10 Rds.—no Stamp required'
+		),
+		also: read(
+			'B. Clough, A Dictionary of the English and Singhalese, and Singhalese and English Languages (Colombo, Wesleyan Mission Press, 1821), an example, image 635',
+			'https://archive.org/details/india.history.resource.17901/page/n635',
+			'upwards of 5000 Rds.'
 		)
 	},
 	'X-HTL': {
@@ -15699,6 +16048,11 @@ export const CITED_SYMBOLS: Record<
 			'Courrier national de Saint-Domingue (Port-au-Prince), no. 48, 24 April 1791, p. 6, a notice of lost bills',
 			'https://archive.org/details/dimanche24avrilm00unkn/page/n9',
 			'un billet à ordre, de M. Pasquet de Layde, de 3300 liv.'
+		),
+		also: read(
+			'Gazette de Saint-Domingue (Port-au-Prince, Mozard, 1791), pay of a tribunal’s judges, image 120',
+			'https://archive.org/details/gazettedesaintdo01moza/page/n120',
+			'une indemnité sur le pied de 3,600 liv.'
 		)
 	},
 	'X-ITM': {
@@ -15707,6 +16061,11 @@ export const CITED_SYMBOLS: Record<
 			'Tariffa per gl’ingegneri, ed architetti collegiati della città, e ducato di Milano (1762), “Autenticazione delle Relazioni”',
 			'https://archive.org/details/tariffaperglinge00mila/page/n7',
 			'Se Definitive nel merito, di cui si tratti lir. 7.'
+		),
+		also: read(
+			'La Zecca in consulta di Stato sopra il saggio conio, e valore delle monete (Milan, 1772), image 166',
+			'https://archive.org/details/lazeccainconsult02mila/page/n166',
+			'detraendo le lir. 1000. dalle lir. 1059. 2.'
 		)
 	},
 	'X-PHF': {
@@ -16187,7 +16546,13 @@ export const CITED_SYMBOLS: Record<
 			'Bangkok Calendar for 1865 (Bangkok, American Missionary Association), p. 134, rice prices',
 			'https://archive.org/details/b24862010/page/n137',
 			'figures of 120 to 125 Tls. per Coyan for White No. 1'
-		)
+		),
+		also: read(
+			'G. B. McFarland, An English–Siamese Pronouncing Hand-book (Bangkok, American Presbyterian Mission Press, 1900), image 318',
+			'https://archive.org/details/anenglishsiames00mcfagoog/page/n318',
+			'Ten catties, Sir (800 tcs.)'
+		),
+		note: '“tcs.” after the amount is also printed.'
 	},
 	'X-EAF': {
 		symbol: 'Fls.',
@@ -16448,7 +16813,13 @@ export const CITED_SYMBOLS: Record<
 			'Judgments of the Supreme and Other Courts of Mauritius (1869), p. 2, a bankruptcy case',
 			'https://archive.org/details/judgmentssuprem00pistgoog/page/n6',
 			'his debts and liabilities amounted to $ 88,814.35 c.'
-		)
+		),
+		also: read(
+			'Transactions of the Royal Society of Arts and Sciences of Mauritius (Port Louis, 1873), image 93, with a slanted sign',
+			'https://archive.org/details/transactionsofro7818roya/page/n93',
+			'près de $115 net à l’arpent'
+		),
+		note: 'The Royal Society’s printer uses a slanted sign.'
 	},
 	'X-ESM': {
 		symbol: 'mrs.',
@@ -17493,11 +17864,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/denuttigeplanten1922heyn/page/n62',
 			'voor ƒ 20'
 		),
-		also: read(
-			'K. Heyne, De nuttige planten van Nederlandsch-Indië, vol. 2 (Batavia: Ruygrok, 1916; for the government’s Museum voor Economische Botanie), image 49',
-			'https://archive.org/details/denuttigeplanten02heyn/page/n49',
-			'dan ƒ 3.— pp. voor te maken is'
-		)
+		also: [
+			read(
+				'K. Heyne, De nuttige planten van Nederlandsch-Indië, vol. 2 (Batavia: Ruygrok, 1916; for the government’s Museum voor Economische Botanie), image 49',
+				'https://archive.org/details/denuttigeplanten02heyn/page/n49',
+				'dan ƒ 3.— pp. voor te maken is'
+			),
+			read(
+				'Tijdschrift voor Indische taal-, land- en volkenkunde, vol. 1 (Batavia, Lange, 1853), the price of cattle, image 268',
+				'https://archive.org/details/tijdschriftvoor01indogoog/page/n268',
+				'van koebeesten van ƒ 20 tot ƒ 50 per stuk'
+			)
+		]
 	},
 	'X-ICP': {
 		symbol: '$',
@@ -17506,11 +17884,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bulletinconomiq00forgoog/page/n12',
 			'ne dépasseront par 6,286 $ 71'
 		),
-		also: read(
-			'P. Doumer, Situation de l’Indo-Chine (1897–1901) (Hanoi: F. H. Schneider, 1902), table, image 160',
-			'https://archive.org/details/situationdelind00doumgoog/page/n160',
-			'4.889.672 $ 40'
-		)
+		also: [
+			read(
+				'P. Doumer, Situation de l’Indo-Chine (1897–1901) (Hanoi: F. H. Schneider, 1902), table, image 160',
+				'https://archive.org/details/situationdelind00doumgoog/page/n160',
+				'4.889.672 $ 40'
+			),
+			read(
+				'H. Brenier, Essai d’atlas statistique de l’Indochine française (Hanoi, Imprimerie d’Extrême-Orient, 1914), image 76',
+				'https://archive.org/details/sc_0000867365_00000000679696/page/n76',
+				'115.617 $ (y compris Saigon) en 1913'
+			)
+		]
 	},
 	'X-CLS': {
 		symbol: '$',
@@ -17519,11 +17904,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/diccionarioperso00unse/page/n57',
 			'avaluado en $ 450,000'
 		),
-		also: read(
-			'Revista chilena de historia natural, vol. 25 (Santiago), publisher’s notice, image 5',
-			'https://archive.org/details/revistachilenade25muse/page/n5',
-			'Empastada en tela $ 10.00'
-		)
+		also: [
+			read(
+				'Revista chilena de historia natural, vol. 25 (Santiago), publisher’s notice, image 5',
+				'https://archive.org/details/revistachilenade25muse/page/n5',
+				'Empastada en tela $ 10.00'
+			),
+			read(
+				'Diccionario personal de Chile, with the supplement of 1924 (Santiago), image 127',
+				'https://archive.org/details/diccionarioperso00unse/page/n127',
+				'una propiedad avaluada en $ 30,000'
+			)
+		]
 	},
 	ARM: {
 		symbol: '$ m/n',
@@ -17560,11 +17952,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/v4t6newfoundlandquar04stjouoft/page/n39',
 			['5 lb. boxes', '$1.50']
 		),
-		also: read(
-			'Report of the Newfoundland seal-fishery from 1863 to 1894 (St. John’s, 1894), image 11',
-			'https://archive.org/details/cihm_13163/page/n11',
-			'Net value $94,927.35'
-		)
+		also: [
+			read(
+				'Report of the Newfoundland seal-fishery from 1863 to 1894 (St. John’s, 1894), image 11',
+				'https://archive.org/details/cihm_13163/page/n11',
+				'Net value $94,927.35'
+			),
+			read(
+				'The Newfoundland Almanac for 1871 (St. John’s, J. Woods, 1870), image 79',
+				'https://archive.org/details/cihm_37031/page/n79',
+				'Annual Vote by the Legislature for the maintenance of the Force—$1200.'
+			)
+		]
 	},
 	'X-SKD': {
 		symbol: '$',
@@ -17666,6 +18065,11 @@ export const CITED_SYMBOLS: Record<
 			'Zsidó évkönyv for 1929 (Budapest), cover price',
 			'https://archive.org/details/zsidoevkonyv3192unse/page/n0',
 			'Ára P 7.50'
+		),
+		also: read(
+			'Polgárjogi és büntetőjogi határozatok tára (Budapest, Grill, 1942), image 305',
+			'https://archive.org/details/polgarjogiesbunt00unse/page/n305',
+			'perekben 100 P-t meg nem haladó értékre'
 		)
 	},
 	'X-CZB': {
@@ -17810,11 +18214,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/newzealandoffic12deptgoog/page/n41',
 			'His salary is £5,000'
 		),
-		also: read(
-			'Reminiscences of the early settlement of Dunedin and South Otago (Dunedin, 1912), image 82',
-			'https://archive.org/details/reminiscencesofe00duneiala/page/n82',
-			'but then it cost £80'
-		)
+		also: [
+			read(
+				'Reminiscences of the early settlement of Dunedin and South Otago (Dunedin, 1912), image 82',
+				'https://archive.org/details/reminiscencesofe00duneiala/page/n82',
+				'but then it cost £80'
+			),
+			read(
+				'Transactions and Proceedings of the New Zealand Institute, vol. 37 (Wellington, 1905), a society’s balance sheet, image 642',
+				'https://archive.org/details/transactionsproc37newz/page/n642',
+				'The one is an amount of £50'
+			)
+		]
 	},
 	'X-NZP': {
 		symbol: '£',
@@ -17822,7 +18233,19 @@ export const CITED_SYMBOLS: Record<
 			'Yates’ annual, 1939 (Auckland: Arthur Yates & Co.), seed price list, image 66',
 			'https://archive.org/details/CAT31354502/page/n66',
 			['Aberbrothock', '13/6 £13/-/-']
-		)
+		),
+		also: [
+			read(
+				'Report of the Commission of Inquiry on the Fluoridation of Public Water Supplies (Wellington, 1957), image 207',
+				'https://archive.org/details/b32173441/page/n207',
+				'might cost about £1,000'
+			),
+			read(
+				'Poirieria (Auckland Institute and Museum, conchology section, 1960s), shell prices, image 216',
+				'https://archive.org/details/poirieria1319auck_0/page/n216',
+				'varied from 5/-/- and £2/10/- for perfectly formed specimens'
+			)
+		]
 	},
 	'X-ZAP': {
 		symbol: '£',
@@ -17831,11 +18254,23 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/minuteseastern00sout/page/n125',
 			'more than £20 a morgen'
 		),
-		also: read(
-			'Journal of the Department of Agriculture, Union of South Africa, vol. 2 (Pretoria: Government Printing and Stationery Office), image 93',
-			'https://archive.org/details/journalofdepartm02sout/page/n93',
-			'the price was as low as £5 per ton'
-		)
+		also: [
+			read(
+				'Journal of the Department of Agriculture, Union of South Africa, vol. 2 (Pretoria: Government Printing and Stationery Office), image 93',
+				'https://archive.org/details/journalofdepartm02sout/page/n93',
+				'the price was as low as £5 per ton'
+			),
+			read(
+				'Minutes of Evidence of the Natal Natives Land Committee (Cape Town, Cape Times, government printers, 1918), image 13',
+				'https://archive.org/details/minutesofevidenc00sout/page/n13',
+				'an acre of good bananas is worth £100 to-day'
+			),
+			read(
+				'Natal Province: Descriptive Guide and Official Hand-book (Durban, South African Railways Printing Works, 1911), harbour works, image 43',
+				'https://archive.org/details/natalprovincedes00tatl/page/n43',
+				'total estimated cost of the two works was about £85,000'
+			)
+		]
 	},
 	'X-BMP': {
 		symbol: '£',
@@ -17859,7 +18294,19 @@ export const CITED_SYMBOLS: Record<
 			'“Cape Times” Law Reports, cases of 1907 in the Supreme Court of the Cape of Good Hope (Cape Town), image 36',
 			'https://archive.org/details/capetimeslawrep07courgoog/page/n36',
 			'damages in the sum of £500'
-		)
+		),
+		also: [
+			read(
+				'Illustrated Official Handbook of the Cape and South Africa (Cape Town, 1893), image 545',
+				'https://archive.org/details/illustratedoffic00nobliala/page/n545',
+				'at a cost of £52,000'
+			),
+			read(
+				'The South African Mining Journal (Johannesburg, 1891), a company’s capital, image 77',
+				'https://archive.org/details/p2saminingengine21joha/page/n77',
+				'has been fixed at £8,000, divided into 16,000 shares'
+			)
+		]
 	},
 	'X-JMP': {
 		symbol: '£',
@@ -17890,11 +18337,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/a1mercurioperua01limauoft/page/n105',
 			'cerca de Lp.3.000,000'
 		),
-		also: read(
-			'Loreto: apuntes geográficos, históricos, estadísticos, políticos y sociales (Lima: La Revista, 1908), image 263',
-			'https://archive.org/details/loretoapuntesge00fuengoog/page/n263',
-			'Lp. 148,000:0:00'
-		)
+		also: [
+			read(
+				'Loreto: apuntes geográficos, históricos, estadísticos, políticos y sociales (Lima: La Revista, 1908), image 263',
+				'https://archive.org/details/loretoapuntesge00fuengoog/page/n263',
+				'Lp. 148,000:0:00'
+			),
+			read(
+				'Boletín del Cuerpo de Ingenieros de Minas del Perú (Lima), image 669',
+				'https://archive.org/details/boletndelcuerpo03minagoog/page/n669',
+				'la cifra de Lp.417,708 es en realidad nominal'
+			)
+		]
 	},
 	'X-CAP': {
 		symbol: '£',
@@ -18477,6 +18931,121 @@ export const CITED_SYMBOLS: Record<
 				'定價國幣三十元'
 			)
 		]
+	},
+	// R-056, R-123, 2026-12-24, second round: writing of each currency’s own years and country, read on the page images.
+	'X-XMB': {
+		symbol: '$',
+		cite: read(
+			'Annual report of the Medical Department, 1953 (Singapore, Government Printing Office, 1954), image 224',
+			'https://archive.org/details/b31833792/page/n224',
+			'The cost of maintenance of the laboratory at $3,493 is extremely low'
+		),
+		also: read(
+			'Report of the Ministry of Health, 1964 (Singapore, Government Publications Bureau), image 119',
+			'https://archive.org/details/b31415738/page/n119',
+			'at a cost of $249,029'
+		)
+	},
+	'X-GHN': {
+		symbol: '£',
+		cite: read(
+			'Ghana Medical Field Units, Annual Report, 1959 (typescript), image 110',
+			'https://archive.org/details/b31841545/page/n110',
+			'180 miles of "clearing" in the North East cost £21,500'
+		)
+	},
+	'X-NGP': {
+		symbol: '£',
+		cite: read(
+			'Rural Health Report, Northern Nigeria (Kaduna, Government Printer, 1965), image 67',
+			'https://archive.org/details/b3147858x/page/n67',
+			'A sum of £48,000 has been voted for a new teaching school'
+		),
+		also: read(
+			'Annual Report of the Ministry of Health, Northern Nigeria (Kaduna, Government Printer, 1961), image 12',
+			'https://archive.org/details/b3141672x/page/n12',
+			'Its total cost is about £65,000 per year'
+		)
+	},
+	'X-XWP': {
+		symbol: '£',
+		cite: read(
+			'Report on the Medical and Sanitary Departments, 1926–27 (Accra, Gold Coast, Government Printer, 1927), image 49',
+			'https://archive.org/details/b31475577/page/n49',
+			'a sum of over £1,380 in rents was obtained'
+		)
+	},
+	'X-IEO': {
+		symbol: '£',
+		cite: read(
+			'James Hardiman, The History of the Town and County of the Town of Galway (Dublin, W. Folds, 1820), image 496',
+			'https://archive.org/details/historyoftowncou00hard/page/n496',
+			'to be sold to the retailer at £40 the tun'
+		),
+		note: 'Some Dublin books write “l.” after the amount.'
+	},
+	'X-INE': {
+		symbol: '$',
+		cite: read(
+			'A Jornada Continua (Goa, Imprensa Nacional, 1960), p. 311, grants to parishes',
+			'https://archive.org/details/dli.ernet.535294/page/n156',
+			['para conclusão das obras (1959)', '36 000$00']
+		),
+		also: read(
+			'Ao Serviço da Mocidade Portuguesa (Goa, Imprensa Nacional, 1961), image 117',
+			'https://archive.org/details/dli.ernet.448069/page/n117',
+			'avaliadas em 27 000$00 anuais'
+		)
+	},
+	'X-PLM': {
+		symbol: 'mk.',
+		cite: read(
+			'Kalendarz spółdzielczy na rok 1922 (Warsaw, Związek Polskich Stowarzyszeń Spożywców, 1921), image 476',
+			'https://archive.org/details/kalendarzspodzie1922zwia/page/n476',
+			'który nie przekracza kwoty 500 mk.'
+		),
+		also: [
+			read(
+				'Dziennik Ustaw Rzeczypospolitej Polskiej 1922, item 751, court fees, p. 1453 (second page)',
+				'https://api.sejm.gov.pl/eli/acts/DU/1922/751/text.pdf',
+				'do 500.000 mk. włącznie'
+			),
+			read(
+				'Polskie Pismo Entomologiczne, the Entomological Union’s general meeting of January 1923, image 166',
+				'https://archive.org/details/polskiepismoento13192224pols/page/n166',
+				'za rok 1923 na 2.000 Mp'
+			)
+		],
+		note: '“Mp” (marka polska) after the amount is also printed.'
+	},
+	'X-PTR': {
+		symbol: '$',
+		cite: read(
+			'Tentativa etymologico-toponymica, vol. 3 (Porto, Typographia Pereira, 1907–17), the price of wine, image 458',
+			'https://archive.org/details/tentativaetymolo03ferr/page/n458',
+			'a 72$000 réis a pipa'
+		),
+		also: read(
+			'Teófilo Braga, O povo portuguez nos seus costumes, crenças e tradições (Lisbon, Ferreira, 1885), image 263',
+			'https://archive.org/details/opovoportuguezn00braggoog/page/n263',
+			'contar de ouro no valor 20$000 réis'
+		)
+	},
+	'X-LRL': {
+		symbol: '$',
+		cite: read(
+			'Benjamin Anderson’s report of 1874 to the Liberian government, Narrative of the Expedition Despatched to Musahdu, first printed at Monrovia by the College of West Africa Press, 1912, image 42',
+			'https://archive.org/details/narrativeofexped00anderich/page/n42',
+			'horses at $30, $40 and $50 apiece'
+		)
+	},
+	'X-UAN': {
+		symbol: 'карб.',
+		cite: read(
+			'V. Vynnychenko, Відродження нації, vol. 1 (Kyiv and Vienna, Dzvin, 1920), a provincial grant to the Central Rada, image 232',
+			'https://archive.org/details/vidrodzhennianat01vynnuoft/page/n232',
+			'асіґнує на її потреби 200.000 карб.'
+		)
 	}
 };
 

@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 61,
-		"verified": 262,
-		"uncertain": 84
+		"unchecked": 57,
+		"verified": 292,
+		"uncertain": 100
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -12320,9 +12320,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b31475577/page/n49",
+					"written": "£1,380",
+					"quote": "a sum of over £1,380 in rents was obtained"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12364,7 +12370,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/diccionarioperso00unse/page/n57",
@@ -12375,9 +12381,14 @@
 					"url": "https://archive.org/details/revistachilenade25muse/page/n5",
 					"written": "$ 10.00",
 					"quote": "Empastada en tela $ 10.00"
+				},
+				{
+					"url": "https://archive.org/details/diccionarioperso00unse/page/n127",
+					"written": "$ 30,000",
+					"quote": "una propiedad avaluada en $ 30,000"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12644,7 +12655,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/newzealandoffic12deptgoog/page/n41",
@@ -12655,9 +12666,14 @@
 					"url": "https://archive.org/details/reminiscencesofe00duneiala/page/n82",
 					"written": "£80",
 					"quote": "but then it cost £80"
+				},
+				{
+					"url": "https://archive.org/details/transactionsproc37newz/page/n642",
+					"written": "£50",
+					"quote": "The one is an amount of £50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12669,15 +12685,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/capetimeslawrep07courgoog/page/n36",
 					"written": "£500",
 					"quote": "damages in the sum of £500"
+				},
+				{
+					"url": "https://archive.org/details/illustratedoffic00nobliala/page/n545",
+					"written": "£52,000",
+					"quote": "at a cost of £52,000"
+				},
+				{
+					"url": "https://archive.org/details/p2saminingengine21joha/page/n77",
+					"written": "£8,000",
+					"quote": "has been fixed at £8,000, divided into 16,000 shares"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12703,9 +12729,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b31841545/page/n110",
+					"written": "£21,500",
+					"quote": "180 miles of \"clearing\" in the North East cost £21,500"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12801,12 +12833,17 @@
 			"symbol": "P",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/zsidoevkonyv3192unse/page/n0",
 					"written": "Ára P 7.50",
 					"quote": "Ára P 7.50"
+				},
+				{
+					"url": "https://archive.org/details/polgarjogiesbunt00unse/page/n305",
+					"written": "100 P",
+					"quote": "perekben 100 P-t meg nem haladó értékre"
 				}
 			],
 			"status": "uncertain",
@@ -12821,7 +12858,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/bulletinconomiq00forgoog/page/n12",
@@ -12832,9 +12869,14 @@
 					"url": "https://archive.org/details/situationdelind00doumgoog/page/n160",
 					"written": "4.889.672 $",
 					"quote": "4.889.672 $ 40"
+				},
+				{
+					"url": "https://archive.org/details/sc_0000867365_00000000679696/page/n76",
+					"written": "115.617 $",
+					"quote": "115.617 $ (y compris Saigon) en 1913"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12939,9 +12981,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b31833792/page/n224",
+					"written": "$3,493",
+					"quote": "The cost of maintenance of the laboratory at $3,493 is extremely low"
+				},
+				{
+					"url": "https://archive.org/details/b31415738/page/n119",
+					"written": "$249,029",
+					"quote": "at a cost of $249,029"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12973,7 +13026,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/v4t6newfoundlandquar04stjouoft/page/n39",
@@ -12984,9 +13037,14 @@
 					"url": "https://archive.org/details/cihm_13163/page/n11",
 					"written": "$94,927.35",
 					"quote": "Net value $94,927.35"
+				},
+				{
+					"url": "https://archive.org/details/cihm_37031/page/n79",
+					"written": "$1200.",
+					"quote": "Annual Vote by the Legislature for the maintenance of the Force—$1200."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13014,6 +13072,16 @@
 					"url": "https://downloads.unido.org/ot/46/91/4691662/00001-10000_04775.pdf",
 					"written": "959, £",
 					"quote": "re, and even te*tilaa. Foraign private oapital inflow waa of tha order of £24 million in I959, £19 «illlon in I960, £¿0 million in 196I and in 1962 and I963"
+				},
+				{
+					"url": "https://archive.org/details/b3147858x/page/n67",
+					"written": "£48,000",
+					"quote": "A sum of £48,000 has been voted for a new teaching school"
+				},
+				{
+					"url": "https://archive.org/details/b3141672x/page/n12",
+					"written": "£65,000",
+					"quote": "Its total cost is about £65,000 per year"
 				}
 			],
 			"status": "verified",
@@ -13042,7 +13110,7 @@
 			"symbol": "ƒ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/denuttigeplanten1922heyn/page/n62",
@@ -13053,9 +13121,14 @@
 					"url": "https://archive.org/details/denuttigeplanten02heyn/page/n49",
 					"written": "ƒ 3.",
 					"quote": "dan ƒ 3.— pp. voor te maken is"
+				},
+				{
+					"url": "https://archive.org/details/tijdschriftvoor01indogoog/page/n268",
+					"written": "ƒ 20",
+					"quote": "van koebeesten van ƒ 20 tot ƒ 50 per stuk"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13067,15 +13140,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/CAT31354502/page/n66",
 					"written": "6 £13",
 					"quote": "Aberbrothock ... 13/6 £13/-/-"
+				},
+				{
+					"url": "https://archive.org/details/b32173441/page/n207",
+					"written": "£1,000",
+					"quote": "might cost about £1,000"
+				},
+				{
+					"url": "https://archive.org/details/poirieria1319auck_0/page/n216",
+					"written": "£2",
+					"quote": "varied from 5/-/- and £2/10/- for perfectly formed specimens"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13138,35 +13221,39 @@
 			}
 		},
 		{
-			"id": "symbol:X-PLM:Mp",
+			"id": "symbol:X-PLM:mk.",
 			"kind": "symbol",
 			"currency": "X-PLM",
 			"country": "PL",
 			"name": "Polish marka",
-			"symbol": "Mp",
+			"symbol": "mk.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/319/text.pdf",
+					"written": "200 mk",
+					"quote": "rwszego, a to - z wyjątkiem przypadku, w następ­ nym ustępie przewidzianego - w wysokości 200 mk. (w poz. 8 taryfy); arkusze następne, jak również następne"
+				},
+				{
+					"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/751/text.pdf",
+					"written": "500.000 mk",
+					"quote": "ją za wciągnięcie do rejestru handlowego: a) za pierwszy wpis przy kapitale zakładowym do 500.000 mk. włącznie.:.... podwójną opłatę, określon ą w § 3 ust. a),"
+				},
+				{
+					"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/316/text.pdf",
+					"written": "500 mk",
+					"quote": "850 r. (Pmstr. Dz. Ust. P. N2 50) od wy- mienionych tam licencji i t. d. podwyższa się na 500 mk.; 4. W poz. tar. 101 I R. b. austr. ustawy z dnia 13 grudni"
+				},
+				{
+					"url": "https://archive.org/details/kalendarzspodzie1922zwia/page/n476",
+					"written": "500 mk.",
+					"quote": "który nie przekracza kwoty 500 mk."
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"mk": [
-					{
-						"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/319/text.pdf",
-						"written": "200 mk",
-						"quote": "rwszego, a to - z wyjątkiem przypadku, w następ­ nym ustępie przewidzianego - w wysokości 200 mk. (w poz. 8 taryfy); arkusze następne, jak również następne"
-					},
-					{
-						"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/751/text.pdf",
-						"written": "500.000 mk",
-						"quote": "ją za wciągnięcie do rejestru handlowego: a) za pierwszy wpis przy kapitale zakładowym do 500.000 mk. włącznie.:.... podwójną opłatę, określon ą w § 3 ust. a),"
-					},
-					{
-						"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/316/text.pdf",
-						"written": "500 mk",
-						"quote": "850 r. (Pmstr. Dz. Ust. P. N2 50) od wy- mienionych tam licencji i t. d. podwyższa się na 500 mk.; 4. W poz. tar. 101 I R. b. austr. ustawy z dnia 13 grudni"
-					}
-				],
 				"marek": [
 					{
 						"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/319/text.pdf",
@@ -13182,6 +13269,13 @@
 						"url": "https://api.sejm.gov.pl/eli/acts/DU/1922/316/text.pdf",
 						"written": "50 marek",
 						"quote": "i 316. \\ 583 --- --------- -------- - od wyciągów z ksiąg metrykalnych, podwyższa się na 50 marek; 2. W , art. 32 dekretu z dnia 7 lutego 1919 r. (Dz. P. P."
+					}
+				],
+				"Mp": [
+					{
+						"url": "https://archive.org/details/polskiepismoento13192224pols/page/n166",
+						"written": "2.000 Mp",
+						"quote": "za rok 1923 na 2.000 Mp"
 					}
 				]
 			}
@@ -13469,7 +13563,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/minuteseastern00sout/page/n125",
@@ -13480,9 +13574,19 @@
 					"url": "https://archive.org/details/journalofdepartm02sout/page/n93",
 					"written": "£5",
 					"quote": "the price was as low as £5 per ton"
+				},
+				{
+					"url": "https://archive.org/details/minutesofevidenc00sout/page/n13",
+					"written": "£100",
+					"quote": "an acre of good bananas is worth £100 to-day"
+				},
+				{
+					"url": "https://archive.org/details/natalprovincedes00tatl/page/n43",
+					"written": "£85,000",
+					"quote": "total estimated cost of the two works was about £85,000"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -15232,7 +15336,7 @@
 				{
 					"url": "https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45",
 					"written": "Z$25,000",
-					"quote": "lucrative first prize of Z$25,000"
+					"quote": "prestigious and lucrative first prize of Z$25,000"
 				}
 			],
 			"status": "uncertain",
@@ -15509,7 +15613,7 @@
 			"symbol": "Lp.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/a1mercurioperua01limauoft/page/n105",
@@ -15520,9 +15624,14 @@
 					"url": "https://archive.org/details/loretoapuntesge00fuengoog/page/n263",
 					"written": "Lp. 148,000",
 					"quote": "Lp. 148,000:0:00"
+				},
+				{
+					"url": "https://archive.org/details/boletndelcuerpo03minagoog/page/n669",
+					"written": "Lp.417,708",
+					"quote": "la cifra de Lp.417,708 es en realidad nominal"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -15999,6 +16108,1170 @@
 				}
 			],
 			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NYC:£",
+			"kind": "symbol",
+			"currency": "X-NYC",
+			"country": "US",
+			"name": "New York pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2",
+					"written": "£ 46",
+					"quote": "has two Houses on the Rear, which rent for £ 46 a Year and Taxes"
+				},
+				{
+					"url": "https://archive.org/details/2554018R.nlm.nih.gov/page/n180",
+					"written": "£.50",
+					"quote": "£.50—00—0"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NJC:£",
+			"kind": "symbol",
+			"currency": "X-NJC",
+			"country": "US",
+			"name": "New Jersey pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/journalofproceed1780newj/page/n87",
+					"written": "£ 165",
+					"quote": "by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777."
+				},
+				{
+					"url": "https://archive.org/details/votesproceedings1754newj/page/n320",
+					"written": "£.1400",
+					"quote": "Sum of £.1400, for New-Brunswick"
+				},
+				{
+					"url": "https://archive.org/details/votesproceedings1769newj/page/n198",
+					"written": "£.200",
+					"quote": "£.200 to the Agent"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PAC:£",
+			"kind": "symbol",
+			"currency": "X-PAC",
+			"country": "US",
+			"name": "Pennsylvania pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2",
+					"written": "£ 52",
+					"quote": "now rented by Mrs. Willing, at £ 52 per Annum"
+				},
+				{
+					"url": "https://archive.org/details/trueimpartialsta00unse/page/n130",
+					"written": "£.500",
+					"quote": "on the Treasury for £.500, payable to him"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-RIC:£",
+			"kind": "symbol",
+			"currency": "X-RIC",
+			"country": "US",
+			"name": "Rhode Island pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/wa_b2f6/page/n25",
+					"written": "£150",
+					"quote": "EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent."
+				},
+				{
+					"url": "https://archive.org/details/cihm_44139/page/n132",
+					"written": "£. 60",
+					"quote": "obliged to sell half a share of land in Tiverton, for about £. 60, which is now worth £. 300 more"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NCC:£",
+			"kind": "symbol",
+			"currency": "X-NCC",
+			"country": "US",
+			"name": "North Carolina pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/lawsofnorthcarol1790nort/page/n27",
+					"written": "£.10,000",
+					"quote": "to which may be added the further sums of £.10,000 in money, and £.10,000 in certificates"
+				},
+				{
+					"url": "https://archive.org/details/reportscasesadj00circgoog/page/n279",
+					"written": "£. 120",
+					"quote": "provided her with £. 120 per ann. to be paid to her for life"
+				},
+				{
+					"url": "https://archive.org/details/lawsofnorthcarol1798nort/page/n54",
+					"written": "£. 24,794",
+					"quote": "Amount carried forward, £. 24,794 4 2"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NSC:£",
+			"kind": "symbol",
+			"currency": "X-NSC",
+			"country": "CA",
+			"name": "Nova Scotian pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/cu31924016981395",
+					"written": "£100",
+					"quote": "For every £100 of the value"
+				},
+				{
+					"url": "https://archive.org/details/cihm_63427/page/n106",
+					"written": "£10.",
+					"quote": "on Penalty of £10."
+				},
+				{
+					"url": "https://archive.org/details/cihm_90156/page/n63",
+					"written": "£. 17",
+					"quote": "at 35s. per Cwt. — — £. 17 10 0"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-MAC:£",
+			"kind": "symbol",
+			"currency": "X-MAC",
+			"country": "US",
+			"name": "Massachusetts pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/per_boston-gazette_the-boston-gazette-and-country-journal_1770-02-26_3_777/page/n3",
+					"written": "£.209",
+					"quote": "said proprietors granted a tax of £.209 towards building the Meeting-House"
+				},
+				{
+					"url": "https://archive.org/details/collectionoforig00hutc/page/n263",
+					"written": "£. 20",
+					"quote": "you allow him but £. 20 per ann."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PEC:£",
+			"kind": "symbol",
+			"currency": "X-PEC",
+			"country": "CA",
+			"name": "Prince Edward Island pound",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/actsgeneralasse07islagoog",
+					"written": "£0",
+					"quote": "For writing and posting notices, £0 2 6"
+				},
+				{
+					"url": "https://archive.org/details/cihm_94833/page/n13",
+					"written": "£2000",
+					"quote": "at the rate of £2000 for each mile"
+				},
+				{
+					"url": "https://archive.org/details/cihm_22842/page/n59",
+					"written": "£10",
+					"quote": "signed notes of hand for £10"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-NSD:$",
+			"kind": "symbol",
+			"currency": "X-NSD",
+			"country": "CA",
+			"name": "Nova Scotian dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/cu31924016981379",
+					"written": "$1",
+					"quote": "Apples, fresh or dried, per barrel, … $1 00"
+				},
+				{
+					"url": "https://archive.org/details/cihm_28481/page/n62",
+					"written": "$50",
+					"quote": "prohibited to be imported under a penalty of $50 for each offence"
+				},
+				{
+					"url": "https://archive.org/details/cihm_06874/page/n60",
+					"written": "$6",
+					"quote": "for $6, and $6.50, per cord"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-TTD:$",
+			"kind": "symbol",
+			"currency": "X-TTD",
+			"country": "TT",
+			"name": "Trinidad and Tobago dollar (1935–1951)",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/trinidad-year-book-1937/page/n26",
+					"written": "$100.00",
+					"quote": "Interest 3% per annum on sums below $100.00, 2% per annum on sums above $100.00."
+				},
+				{
+					"url": "https://archive.org/details/b31483276/page/n69",
+					"written": "$2,480",
+					"quote": "included a sum of $2,480 for the provision of milk"
+				},
+				{
+					"url": "https://archive.org/details/b31487427/page/n21",
+					"written": "$64,531.67",
+					"quote": "erected here by the City Council in 1936 at a cost of $64,531.67"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-XCD:$",
+			"kind": "symbol",
+			"currency": "X-XCD",
+			"country": "US",
+			"name": "Confederate States dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/instructionsfora00conf/page/n3",
+					"written": "$3,000",
+					"quote": "shall reach $3,000, beyond which, no charge shall be allowed."
+				},
+				{
+					"url": "https://archive.org/details/recordofnews118101863unse/page/n245",
+					"written": "$300,000",
+					"quote": "of the receipts over the previous year was $300,000"
+				},
+				{
+					"url": "https://archive.org/details/resourcesofsouthporc/page/n282",
+					"written": "$10",
+					"quote": "bark-mill (from $10 to $18)"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-HNP:$",
+			"kind": "symbol",
+			"currency": "X-HNP",
+			"country": "HN",
+			"name": "Honduran peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bolebiarna8121930guat/page/n1",
+					"written": "$ 0.50",
+					"quote": "PRECIOS DE SUSCRIPCION — Por un mes $ 0.50"
+				},
+				{
+					"url": "https://archive.org/details/larepblicadehon00censgoog/page/n54",
+					"written": "$ 4.00",
+					"quote": "es de $ 4.00 para los terrenos de primera clase"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-SVO:$",
+			"kind": "symbol",
+			"currency": "X-SVO",
+			"country": "SV",
+			"name": "Salvadoran peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/informedela1889guat/page/n3",
+					"written": "$1,811",
+					"quote": "que solo ascendieron á la pequeña suma de $1,811 31"
+				},
+				{
+					"url": "https://archive.org/details/apuntamientosso00guzmgoog/page/n191",
+					"written": "$491",
+					"quote": "la utilidad de una manzana sería de $491 6 reales"
+				},
+				{
+					"url": "https://archive.org/details/reclamaciondelc00extegoog/page/n217",
+					"written": "$2",
+					"quote": "dos mesitas de tomar té … valoradas por los peritos en un peso cada una, $2"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PRP:$",
+			"kind": "symbol",
+			"currency": "X-PRP",
+			"country": "PR",
+			"name": "Puerto Rican peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/historiageografi00abba/page/n249",
+					"written": "$226,328",
+					"quote": "Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios"
+				},
+				{
+					"url": "https://archive.org/details/el_eco_medicofarmaceutico_de_puerto_rico00puer/page/n309",
+					"written": "$50",
+					"quote": "por el exiguo sueldo de $50 mensuales"
+				},
+				{
+					"url": "https://archive.org/details/manualdelcultivo00agua/page/n26",
+					"written": "$10",
+					"quote": "el que más á $10 millar"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-XCA:$",
+			"kind": "symbol",
+			"currency": "X-XCA",
+			"country": "GT",
+			"name": "Central American peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 4,
+			"examples": [
+				{
+					"url": "https://archive.org/details/acollectionofpam00fern/page/n142",
+					"written": "$50,000",
+					"quote": "en clase de prestados los $50,000 que ella le debia"
+				},
+				{
+					"url": "https://archive.org/details/nocionesdederec01arrigoog/page/n288",
+					"written": "$ 2,200",
+					"quote": "$ 2,200"
+				},
+				{
+					"url": "https://archive.org/details/leyeselsalva00elsguat/page/n647",
+					"written": "$200",
+					"quote": "que deducidos de los $200 dan $196"
+				}
+			],
+			"status": "verified",
+			"written_instead": {
+				"ps.": [
+					{
+						"url": "https://archive.org/details/gac17unseguat/page/n8",
+						"written": "8 ps.",
+						"quote": "Harina, á 8 ps. 4 rs."
+					},
+					{
+						"url": "https://archive.org/details/gacetad53unseguat/page/n9",
+						"written": "4,280 ps.",
+						"quote": "Esta valuada en 4,280 ps. 2 rs"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-UYN:$",
+			"kind": "symbol",
+			"currency": "X-UYN",
+			"country": "UY",
+			"name": "Uruguayan peso (to 1975)",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/anuarioestadsti14estagoog/page/n72",
+					"written": "$ 7",
+					"quote": "una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480"
+				},
+				{
+					"url": "https://archive.org/details/DiarioOficialUruguay_19200904/page/n0",
+					"written": "$ 50.000.00",
+					"quote": "cincuenta mil pesos ($ 50.000.00)"
+				},
+				{
+					"url": "https://archive.org/details/lasemanarevistad2549unse/page/n500",
+					"written": "$ 6.85",
+					"quote": "La cuota referida de $ 6.85 al mes"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-VEV:V.",
+			"kind": "symbol",
+			"currency": "X-VEV",
+			"country": "VE",
+			"name": "Venezolano",
+			"symbol": "V.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/memoriaquelacom01unkngoog/page/n15",
+					"written": "V. 31.500",
+					"quote": "Estos techos fueron contratados con el Sr. Augusto Lemoine, por la cantidad de V. 31.500"
+				},
+				{
+					"url": "https://archive.org/details/ordenanzasresolu00vene/page/n204",
+					"written": "V.",
+					"quote": "V 80,"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-GTP:$",
+			"kind": "symbol",
+			"currency": "X-GTP",
+			"country": "GT",
+			"name": "Guatemalan peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/guatemalaen191900rodrrich/page/n107",
+					"written": "$ 30,000",
+					"quote": "De los $ 30,000 recibidos paga a los indios $ 2,500"
+				},
+				{
+					"url": "https://archive.org/details/recopilacinde17unseguat/page/n21",
+					"written": "$100.00",
+					"quote": "Un Director … $100.00"
+				},
+				{
+					"url": "https://archive.org/details/direci1886guat/page/n297",
+					"written": "$ 3.00",
+					"quote": "paga $ 3.00 por cada 100 libras de café"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ZAR:Rds.",
+			"kind": "symbol",
+			"currency": "X-ZAR",
+			"country": "ZA",
+			"name": "Cape rix-dollar",
+			"symbol": "Rds.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/condensededition00sout/page/n60",
+					"written": "Rds. 75",
+					"quote": "in this Colony, the lime only would cost Rds. 75"
+				},
+				{
+					"url": "https://archive.org/details/africancourtcale00aric/page/n83",
+					"written": "50 Rds.",
+					"quote": "under a Penalty of 50 Rds."
+				},
+				{
+					"url": "https://archive.org/details/capeofgoodhopego01capeiala/page/n185",
+					"written": "Rds.",
+					"quote": "Rds. per diem, including the expense of a horse"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LKR:Rds.",
+			"kind": "symbol",
+			"currency": "X-LKR",
+			"country": "LK",
+			"name": "Ceylon rix-dollar",
+			"symbol": "Rds.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b28742680/page/n273",
+					"written": "10 Rds.",
+					"quote": "On every Amount not exceeding 10 Rds.—no Stamp required"
+				},
+				{
+					"url": "https://archive.org/details/india.history.resource.17901/page/n635",
+					"written": "5000 Rds.",
+					"quote": "upwards of 5000 Rds."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-SSD:$",
+			"kind": "symbol",
+			"currency": "X-SSD",
+			"country": "SG",
+			"name": "Straits dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/annualdepartmen1902stra_0/page/n8",
+					"written": "$353.01",
+					"quote": "The Revenue from Fines and Forfeitures during 1902 was $353.01 and that from Fees of Office and Miscellaneous Items $125.20."
+				},
+				{
+					"url": "https://archive.org/details/journalofstra15161885roya/page/n378",
+					"written": "$12.50",
+					"quote": "the amount of the majority of these fines is $12.50"
+				},
+				{
+					"url": "https://archive.org/details/journalofstra17181886roya/page/n286",
+					"written": "$500",
+					"quote": "indebted for a grant of $500 for the year 1887"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-MUD:$",
+			"kind": "symbol",
+			"currency": "X-MUD",
+			"country": "MU",
+			"name": "Mauritian dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/judgmentssuprem00pistgoog/page/n6",
+					"written": "$ 88,814.35",
+					"quote": "his debts and liabilities amounted to $ 88,814.35 c."
+				},
+				{
+					"url": "https://archive.org/details/transactionsofro7818roya/page/n93",
+					"written": "$115",
+					"quote": "près de $115 net à l’arpent"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-VEP:$",
+			"kind": "symbol",
+			"currency": "X-VEP",
+			"country": "VE",
+			"name": "Venezuelan peso",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/libroamarillode05extegoog/page/n78",
+					"written": "$ 10.000",
+					"quote": "una pérdida de $ 10.000"
+				},
+				{
+					"url": "https://archive.org/details/documentosparala00guzm/page/n77",
+					"written": "$200",
+					"quote": "es necesario que se le manden $200"
+				},
+				{
+					"url": "https://archive.org/details/documentosparal09unkngoog/page/n525",
+					"written": "$ 62.42,786",
+					"quote": "El valor de cueros exportados fué de $ 62.42,786"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-GYB:$",
+			"kind": "symbol",
+			"currency": "X-GYB",
+			"country": "GY",
+			"name": "British Guiana dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/nstimehri04roya/page/n19",
+					"written": "$3",
+					"quote": "The cost of labour for manufacture in the buildings is usually about $3 per ton of sugar made."
+				},
+				{
+					"url": "https://archive.org/details/cu31924024832614/page/n66",
+					"written": "$24",
+					"quote": "to pay a fine of $24 or 2 months’ hard labour"
+				},
+				{
+					"url": "https://archive.org/details/handbookofbritis00bayl/page/n439",
+					"written": "$ 20",
+					"quote": "Where the cost of Survey is over $ 20"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-IEO:£",
+			"kind": "symbol",
+			"currency": "X-IEO",
+			"country": "IE",
+			"name": "Irish pound (1701–1826)",
+			"symbol": "£",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/historyoftowncou00hard/page/n496",
+					"written": "£40",
+					"quote": "to be sold to the retailer at £40 the tun"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-INE:$",
+			"kind": "symbol",
+			"currency": "X-INE",
+			"country": "IN",
+			"name": "Portuguese Indian escudo",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dli.ernet.535294/page/n156",
+					"written": "000$",
+					"quote": "para conclusão das obras (1959) … 36 000$00"
+				},
+				{
+					"url": "https://archive.org/details/dli.ernet.448069/page/n117",
+					"written": "000$",
+					"quote": "avaliadas em 27 000$00 anuais"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-INO:O.S. Rs.",
+			"kind": "symbol",
+			"currency": "X-INO",
+			"country": "IN",
+			"name": "Hyderabad rupee",
+			"symbol": "O.S. Rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/in.ernet.dli.2015.56049",
+					"written": "O.S. Rs. 7",
+					"quote": "Price B.G. Rs. 6 or O.S. Rs. 7"
+				},
+				{
+					"url": "https://archive.org/details/b31478128/page/n183",
+					"written": "O.S. Rs. 22,893",
+					"quote": "The Budget Grant sanctioned for 1346 Fasli was O.S. Rs. 22,893"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITM:lir.",
+			"kind": "symbol",
+			"currency": "X-ITM",
+			"country": "IT",
+			"name": "Milanese lira",
+			"symbol": "lir.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/tariffaperglinge00mila/page/n7",
+					"written": "lir. 7.",
+					"quote": "Se Definitive nel merito, di cui si tratti lir. 7."
+				},
+				{
+					"url": "https://archive.org/details/lazeccainconsult02mila/page/n166",
+					"written": "lir. 1000.",
+					"quote": "detraendo le lir. 1000. dalle lir. 1059. 2."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-INP:Rs.",
+			"kind": "symbol",
+			"currency": "X-INP",
+			"country": "IN",
+			"name": "Portuguese Indian rupia",
+			"symbol": "Rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/BosquejoHistorico2/page/n59",
+					"written": "Rs. 4.450.",
+					"quote": "Predios rusticos: 70, do rend. collec. de Rs. 4.450."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Rup.ˢ": [
+					{
+						"url": "https://archive.org/details/indiaportugueza00ferngoog/page/n192",
+						"written": "Rup.ˢ",
+						"quote": "os direitos de distillação são Rup.s 1:01:06"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-LTA:auks.",
+			"kind": "symbol",
+			"currency": "X-LTA",
+			"country": "LT",
+			"name": "Lithuanian auksinas (ostmark)",
+			"symbol": "auks.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/lietuvos-ukis-nr.-5-1922/page/n35",
+					"written": "460 auks.",
+					"quote": "pūras rugių 450—460 auks., kviečių—600 auks."
+				},
+				{
+					"url": "https://archive.org/details/lietuvos-istatymai/page/n302",
+					"written": "1000 auks.",
+					"quote": "Gaunantiems algos mėnesiui ligi 1000 auks."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LUR:fr.",
+			"kind": "symbol",
+			"currency": "X-LUR",
+			"country": "LU",
+			"name": "Luxembourg franc (1854–1941)",
+			"symbol": "fr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 4,
+			"examples": [
+				{
+					"url": "https://data.legilux.public.lu/file/eli-etat-leg-memorial-1935-32-fr-pdf.pdf",
+					"written": "13.000.000 fr.",
+					"quote": "La tranche de l’emprunt correspondant à l’exercice 1935 est fixée à 13.000.000 fr."
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_DVxAAAAAcAAJ/page/n37",
+					"written": "3100 fr.",
+					"quote": "les neuf primes à décerner s’élèvent ensemble à 3100 fr."
+				},
+				{
+					"url": "https://archive.org/details/recueildesmmoi1415soci/page/n16",
+					"written": "500 fr.",
+					"quote": "liquidation du subside de 500 fr."
+				},
+				{
+					"url": "https://archive.org/details/recueilgnralenm00unkngoog/page/n256",
+					"written": "20,000 fr.",
+					"quote": "somme de 20,000 fr., soit les 1000 fr. dûs pour la vente"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PLD:G",
+			"kind": "symbol",
+			"currency": "X-PLD",
+			"country": "PL",
+			"name": "Danzig gulden",
+			"symbol": "G",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS018825_66759990",
+					"written": "G",
+					"quote": "Die amtliche Abkürzung für den Gulden ist G (ein großes lateinisches G ohne Punkt)"
+				},
+				{
+					"url": "https://archive.org/details/IA41556026_0122/page/n30",
+					"written": "33 G",
+					"quote": "33 G auf 100 kg Reingewicht Zucker"
+				},
+				{
+					"url": "https://archive.org/details/jbc.bj.uj.edu.pl.0043_NDIGCZAS047303_111554319/page/n8",
+					"written": "134,30 G",
+					"quote": "um 69,70 auf 134,30 G"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PTR:$",
+			"kind": "symbol",
+			"currency": "X-PTR",
+			"country": "PT",
+			"name": "Portuguese real",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/tentativaetymolo03ferr/page/n458",
+					"written": "72$",
+					"quote": "a 72$000 réis a pipa"
+				},
+				{
+					"url": "https://archive.org/details/opovoportuguezn00braggoog/page/n263",
+					"written": "20$",
+					"quote": "contar de ouro no valor 20$000 réis"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-SER:rdr",
+			"kind": "symbol",
+			"currency": "X-SER",
+			"country": "SE",
+			"name": "Swedish riksdaler (1777–1873)",
+			"symbol": "rdr",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/wermlands-posten-1853/page/n5",
+					"written": "24 rdr",
+					"quote": "Godt Hwete gäller 24 rdr"
+				},
+				{
+					"url": "https://archive.org/details/s1166id1376051/page/n30",
+					"written": "1 rdr",
+					"quote": "1 rdr 12 sk. å ett lispund Ost"
+				},
+				{
+					"url": "https://archive.org/details/historisktgeogra07stoc/page/n696",
+					"written": "250 rdr",
+					"quote": "En drängs lön uppgår sammanräknad till 250 rdr"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-RUA:руб.",
+			"kind": "symbol",
+			"currency": "X-RUA",
+			"country": "RU",
+			"name": "Russian assignat ruble",
+			"symbol": "руб.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/rossijazakonyipostanovlenijapolnoesobr8246/page/n238",
+					"written": "2 руб.",
+					"quote": "а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп."
+				},
+				{
+					"url": "https://archive.org/details/jmnp1838/page/n187",
+					"written": "1900 руб.",
+					"quote": "выдано въ единовременное награжденіе 1900 руб."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LRL:$",
+			"kind": "symbol",
+			"currency": "X-LRL",
+			"country": "LR",
+			"name": "Liberian dollar (1847–1907)",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/narrativeofexped00anderich/page/n42",
+					"written": "$30",
+					"quote": "horses at $30, $40 and $50 apiece"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-HTL:liv.",
+			"kind": "symbol",
+			"currency": "X-HTL",
+			"country": "HT",
+			"name": "Saint-Domingue livre",
+			"symbol": "liv.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dimanche24avrilm00unkn/page/n9",
+					"written": "3300 liv.",
+					"quote": "un billet à ordre, de M. Pasquet de Layde, de 3300 liv."
+				},
+				{
+					"url": "https://archive.org/details/gazettedesaintdo01moza/page/n120",
+					"written": "3,600 liv.",
+					"quote": "une indemnité sur le pied de 3,600 liv."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-MMR:Rs.",
+			"kind": "symbol",
+			"currency": "X-MMR",
+			"country": "MM",
+			"name": "Burmese rupee",
+			"symbol": "Rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/india.history.resource.108078/page/n44",
+					"written": "Rs. 45,326",
+					"quote": "Akyab Rs. 45,326, Kyaukpyu Rs. 10,927"
+				},
+				{
+					"url": "https://archive.org/details/britishburmagaze02spea/page/n119",
+					"written": "Rs.7,785",
+					"quote": "at the close of the year was Rs.7,785"
+				},
+				{
+					"url": "https://archive.org/details/cu31924022058931/page/n120",
+					"written": "Rs. 405",
+					"quote": "300 baskets of paddy, valued at Rs. 405"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-UAN:карб.",
+			"kind": "symbol",
+			"currency": "X-UAN",
+			"country": "UA",
+			"name": "Ukrainian karbovanets (1918–1920)",
+			"symbol": "карб.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/vidrodzhennianat01vynnuoft/page/n232",
+					"written": "200.000 карб.",
+					"quote": "асіґнує на її потреби 200.000 карб."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-TZZ:Rs.",
+			"kind": "symbol",
+			"currency": "X-TZZ",
+			"country": "TZ",
+			"name": "Zanzibar rupee",
+			"symbol": "Rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/blue-book-zanzibar-1919",
+					"written": "Rs. 5",
+					"quote": "Currency notes of the denominations Rs. 5, 10, 20, 50, 100 and 500."
+				},
+				{
+					"url": "https://archive.org/details/b31479601/page/n28",
+					"written": "Rs.530",
+					"quote": "Government spent, during the year, Rs.530 on quinine"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-THS:Tls.",
+			"kind": "symbol",
+			"currency": "X-THS",
+			"country": "TH",
+			"name": "Siamese tical (silver baht)",
+			"symbol": "Tls.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b24862010/page/n137",
+					"written": "125 Tls.",
+					"quote": "figures of 120 to 125 Tls. per Coyan for White No. 1"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"tcs.": [
+					{
+						"url": "https://archive.org/details/anenglishsiames00mcfagoog/page/n318",
+						"written": "800 tcs.",
+						"quote": "Ten catties, Sir (800 tcs.)"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-NIR:C$",
+			"kind": "symbol",
+			"currency": "X-NIR",
+			"country": "NI",
+			"name": "Nicaraguan córdoba (1912–1988)",
+			"symbol": "C$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/monografiamanagua/page/n315",
+					"written": "C$230.00.",
+					"quote": "Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00."
+				},
+				{
+					"url": "https://archive.org/details/un-pueblo-y-su-conductor-1973/page/n93",
+					"written": "C$ 1,500.00",
+					"quote": "sueldo no mayor de C$ 1,500.00"
+				},
+				{
+					"url": "https://archive.org/details/reportonpublicsc00nicarich/page/n46",
+					"written": "C$ 370,440.00",
+					"quote": "Total … C$ 370,440.00"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		}
 	],
