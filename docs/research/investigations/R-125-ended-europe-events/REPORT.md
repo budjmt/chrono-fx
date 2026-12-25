@@ -79,6 +79,24 @@ The Foreign Broadcast Information Service (FBIS) translated radio and newspapers
   The European edition moved from Zagreb to Ljubljana on 25 June 1993, after 14 numbers (p. 13).
 - **Limits:** these are word searches of machine-read text, so a garbled line could be missed. Of the daily issues for April to June 1993, nos. 61–124, the Internet Archive lacks no. 71.
 
+## Bosnia in the Hague tribunal's transcripts (2026-12-25)
+
+The tribunal's transcripts are on its [public site](https://www.icty.org/). Web searches picked out 17 trial days that might speak of the dinar, and word searches of these were read. They have **no official rate for April or June 1993**. They have rates that others set or paid:
+
+- **Early September 1992:** a Bosnian army report of 4 September has "the black market exchange rate which has reached the value of 700 to 1.200 BHD for one German mark" ([Prlić, 26 June 2008](https://www.icty.org/x/cases/prlic/trans/en/080626IT.htm), p. 30026). The official rate was 350.
+- **Late 1992:** a witness has about 5,000 dinars to the mark in late September, and 8,000 to 10,000 in December ([Prlić, 28 October 2008](https://www.icty.org/x/cases/prlic/trans/en/081028IT.htm), p. 33815). The year is an inference, from the aid decision of 27 November 1992 that they speak of. It is a memory of 16 years later, and far above the army's figure for early September.
+- **Travnik, October 1993:** the municipality itself set the rate. A document of 26 October 1993 has "one Deutschemark shall be worth 100.000 Bosnian dinars" ([Prlić, 12 January 2009](https://www.icty.org/x/cases/prlic/trans/en/090112ED.htm), p. 35209, as an expert witness reads it). It lies within the range that the event of 17 June 1993 gives for that autumn, 65,000 to 450,000.
+- **Tuzla:** a contract shown to a witness was to be paid at the middle rate of Tuzlanska banka (the 28 October 2008 transcript, pp. 33852–33853). No figure is given.
+- **The mark as legal tender:** counsel read from a book by Stijepo Andrijić, the National Bank's first governor. It says the government in Sarajevo made the mark legal tender in the autumn of 1993, after he was replaced ([Prlić, 14 January 2009](https://www.icty.org/x/cases/prlic/trans/en/090114IT.htm), pp. 35359–35360). _Večer_ has the Presidency doing so shortly before July 1994. No event kind covers this.
+
+Nothing here changes an event or a tier: none of these is the National Bank's rate, and none is for April or June.
+
+**Also tried:**
+
+- The US Treasury's _Reporting Rates of Exchange_ for March, June, September and December 1993 ([one volume](https://www.govinfo.gov/app/details/GOVPUB-T63_100-e1e0d8a95bbb49f3372a0560770e65cd)): Yugoslavia's dinar is listed, Bosnia's is not.
+- **Two books that may have the rates**, neither readable online: Sead Kreso, _Novac Bosne i Hercegovine: od BHD do novog novca BiH_ (1997), which the regional catalogue [COBISS](https://plus.cobiss.net/) lists at 9 libraries; and the governor's book. The transcript does not name it. His _Tranzicija samoupravnog socijalizma …_ (2000) is in Google Books, but a search inside it for "dinar" finds nothing, so it is probably another.
+- Hanke and Krus's _World Hyperinflations_ refused the request (403) at both addresses tried. It gives inflation, not exchange rates.
+
 ## Sources
 
 | Source | Used for | Terms |
@@ -390,7 +408,7 @@ _Oslobođenje_ now has its own [digital archive](https://80godina.ba/), with a s
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
   La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. No library's digital copy was found (2026-12-25). Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
 - An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest are the National Bank's own rate lists, item IV of the decision in _Službeni list RBiH_ 13/92, and _Oslobođenje_'s [archive](https://80godina.ba/) once its server answers (it may need a login), or its paper issues in Berlin and Regensburg; the gazette's publisher's [site](https://sluzbenilist.ba/Docs)
-  starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The FBIS translations have none ([above](#bosnia-in-the-american-translations-of-the-press-2026-12-25)). The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
+  starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The FBIS translations have none ([above](#bosnia-in-the-american-translations-of-the-press-2026-12-25)). Kreso's _Novac Bosne i Hercegovine_ (1997), on paper only, is the most promising book ([above](#bosnia-in-the-hague-tribunals-transcripts-2026-12-25)). The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
   data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. The ILO's monthly table
   of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
   _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
