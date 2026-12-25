@@ -503,6 +503,12 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   quantities, and the League's yearbooks have no prices for Havana. Venezuela: the League, Astorga (2007) and Baptista have none. Colombia: none in coin.
 - **What is left:** Cuba 1932, Greece 1902 and Colombia 1902.
 
+**Checked again 2026-12-25, Claude Code:** Greece 1902 is settled (Mitrofanis's index is in). Two moves stay at D, and no new search was made, as every lead that is online is recorded above.
+
+- **Cuba 1932:** needs a second price series for Havana, from a library.
+- **Colombia 1902, in coin:** needs prices in silver or gold for 1901–03, from newspapers or archives.
+- **Proposed status:** `blocked`, on those two.
+
 <a id="r-008"></a>
 
 ### R-008 · Market rates for currencies quoted only officially today
