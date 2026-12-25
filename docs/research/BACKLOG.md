@@ -5465,9 +5465,22 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   and, in the second, its viewer page, but not the picture. The viewer writes the picture's address with a script, which is probably why crawlers missed it. Arquivo.pt has
   no full-size pictures. Common Crawl: five of its indexes, from 2013 to 2021, gave nothing. The Internet Archive's own copy of PANDORA gave 404 for the
   file; its listing kept going offline.
-  - **Behind a human check, not searched:** archive.today, and the University of Queensland's eSpace, which may hold the author's deposits.
+  - **Cleared by the user, 2026-12-25:** archive.today and the University of Queensland's eSpace have nothing.
   - **For the 1871 gourde:** the New York Public Library has no "haiti gourdes". The Banque de la République d'Haïti has a Musée numismatique,
     whose page shows no pictures ([OUTREACH](OUTREACH.md) 27). The Library of Congress was down (503).
+- **Searched again, 2026-12-25 (evening), for the Solomon Islands note and the 1871 gourde; nothing usable:**
+  - The British Museum has 42 Haitian banknotes; only one has 1871 as its date (1984,0605.1302, 20 gourdes, still without a photograph).
+    It has no Solomon Islands banknote.
+  - The American Numismatic Society: of 72 Solomon Islands records the only paper money listed is a modern note; its two Haitian Treasury notes are of
+    1827 and 1868.
+  - Manioc's public-domain "Une gourde" (PAP110770290i1, from the _Manuel d'histoire d'Haïti_, p. 280) is of the law of 16 April
+    1827: the earlier gourde (`X-HTA`).
+  - Chile's Surdoc has two Haitian notes, both with François Duvalier. The Australian War Memorial has only Japanese occupation notes for "British
+    Oceania". No result: the National Museum of Australia, Trove's images, Quai Branly, and DigitalNZ (news items only). The Swiss National Museum's nine for
+    "haiti" are photographs or slides.
+  - Not searched: the Library of Congress (down, or not answering), unimus.no and Teylers (no working search address found), Commons (its search was too busy;
+    searched on 2026-12-21).
+  - What is left is the requests: [OUTREACH](OUTREACH.md) 18, 21 and 26 for the note; 19, 21 and 27 for the gourde.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
