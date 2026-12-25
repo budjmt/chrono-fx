@@ -702,6 +702,30 @@ export const DOCS: Record<
 		text: 'https://www.resbank.co.za/en/home/about-us/history',
 		html: true
 	},
+	'norges-bank-history': {
+		citation: 'Norges Bank, History of Norges Bank',
+		url: 'https://www.norges-bank.no/en/topics/about/History/history-of-norges-bank/',
+		text: 'https://www.norges-bank.no/en/topics/about/History/history-of-norges-bank/',
+		html: true
+	},
+	'sarb-speech-1996': {
+		citation: 'South African Reserve Bank, governor’s speech on the Bank’s history (1996)',
+		url: 'https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/1996/290',
+		text: 'https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/1996/290',
+		html: true
+	},
+	'mg-pula-2005': {
+		citation: '“Botswana devalues currency”, Mail & Guardian, 30 May 2005',
+		url: 'https://mg.co.za/article/2005-05-30-botswana-devalues-currency',
+		text: 'https://mg.co.za/article/2005-05-30-botswana-devalues-currency',
+		html: true
+	},
+	'cnnturk-1958': {
+		citation: 'CNN Türk, “Tarihte bugün: 4 Ağustos”',
+		url: 'https://www.cnnturk.com/yasam/tarihte-bugun-4-agustos-240295',
+		text: 'https://www.cnnturk.com/yasam/tarihte-bugun-4-agustos-240295',
+		html: true
+	},
 	// R-113, R-100 (2026-12-24): laws and central banks' own accounts of changeovers and of single changes.
 	'bnb-dates': {
 		citation: 'Bulgarian National Bank, Важни дати (Important dates)',
@@ -5697,6 +5721,34 @@ export const BOOKS = {
 		url: 'https://www.mof.go.jp/english/pri/publication/policy_1945-1971/Part1-Chapter2.pdf',
 		file: '.cache/books/mof-occupation-1-2.pdf',
 		offset: -53
+	},
+	'sarb-fx-policy-1974': {
+		citation:
+			'Diederichs, N., Statement regarding exchange rate policy, 21 June 1974. South African Reserve Bank, Quarterly Bulletin (1974)',
+		url: 'https://www.resbank.co.za/content/dam/sarb/publications/quarterly-bulletins/quarterly-bulletin-publications/1974/5428/03Statement-regarding-exchange-rate-policy.pdf',
+		file: '.cache/books/sarb-fx-policy-1974.pdf',
+		offset: 0
+	},
+	'se-bankoutskottet-1932-3': {
+		citation:
+			'Sveriges riksdag, Bankoutskottets utlåtande nr 3 (1932), on the Riksbank’s release from redeeming its notes in gold',
+		url: 'https://weburn.kb.se/riks/tv%C3%A5kammarriksdagen/pdf/web/1932/web_utl_1932___bu_3/utl_1932___bu_3.pdf',
+		file: '.cache/books/se-bankoutskottet-1932-3.pdf',
+		offset: 0
+	},
+	'krueger-1971': {
+		citation:
+			'Krueger, A. O. (1971). Turkish Devaluation. METU Studies in Development, 1971(2), 233–256',
+		url: 'https://open.metu.edu.tr/bitstream/handle/11511/109172/1971-2%20233-256%20TURKISH%20DEVALUATION.pdf',
+		file: '.cache/books/krueger-1971.pdf',
+		offset: 0
+	},
+	'mpra-123160': {
+		citation:
+			'Bukvić, R., Hadžić, M., & Hinić, B. (1994). Implementation of the Programme of Monetary Reconstruction and Strategy of Economic Recovery of Yugoslavia in the First Six Months of 1994. Republic Bureau of Development, Belgrade (MPRA Paper 123160)',
+		url: 'https://mpra.ub.uni-muenchen.de/123160/1/MPRA_paper_123160.pdf',
+		file: '.cache/books/mpra-123160.pdf',
+		offset: 0
 	},
 	'ni-bcn-2023': {
 		citation:

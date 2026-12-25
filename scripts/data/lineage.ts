@@ -2469,8 +2469,16 @@ export const LINEAGE: LineageLink[] = [
 	// also quoted is the Deutsche Mark's rate on the day (13,373,454 on the National Bank's list).
 	link('X-YUG', 'YUM', '1994-01-24', 12_000_000, 'B', {
 		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
-		note: 'The rate old dinars were fixed at; they circulated beside the new one until July 1994. About 13 million is also quoted: the Deutsche Mark’s rate just before, and the new dinar started at par with the mark',
+		note: 'The rate old dinars were fixed at; they circulated beside the new one until July 1994. The National Bank first set 13 million, near the Deutsche Mark’s rate just before, and very soon changed it to 12 million, the rate at which old dinars were at last converted',
 		seeAlso: [
+			...ALSO(
+				'X-YUG → YUM',
+				book('mpra-123160', 5, [
+					'Initially, it was 1:13 000 000, but very',
+					'it was changed to 1:12 000 000, and this rate was applicable',
+					'in the decision of 21 July abolishing the old dinar'
+				])
+			),
 			{
 				type: 'report',
 				author: 'Bogetić, Ž., Dragutinović, D., & Petrović, P.',

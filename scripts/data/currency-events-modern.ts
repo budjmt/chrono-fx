@@ -494,24 +494,28 @@ export const MODERN_EVENTS: OfficialEvent[] = [
 		]
 	},
 	{
-		record: 'R117-BWP-2004',
+		record: 'R117-BWP-2004-02-05',
 		event: {
 			currency: 'BWP',
-			date: '2004',
+			date: '2004-02-05',
 			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued by 7.5%, in February.'
+			tier: 'B',
+			text: 'Devalued by 7.5%.'
 		},
-		cites: [d('bank-of-botswana-chronology', 'February 2004', '7.5 percent Pula devaluation')]
+		// B: the Bank gives the month, a newspaper of 2005 the day.
+		cites: [
+			d('bank-of-botswana-chronology', 'February 2004', '7.5 percent Pula devaluation'),
+			d('mg-pula-2005', 'the last devaluation on February 5 last year was only 7,5%')
+		]
 	},
 	{
-		record: 'R117-BWP-2005',
+		record: 'R117-BWP-2005-05-29',
 		event: {
 			currency: 'BWP',
-			date: '2005',
+			date: '2005-05-29',
 			kind: 'devaluation',
-			tier: 'A',
-			text: 'Devalued by 12%, in May, and then allowed to crawl against its basket.'
+			tier: 'B',
+			text: 'Devalued by 12%, and then allowed to crawl against its basket.'
 		},
 		cites: [
 			d(
@@ -519,7 +523,9 @@ export const MODERN_EVENTS: OfficialEvent[] = [
 				'May 2005',
 				'12 percent Pula devaluation',
 				'Adoption of the crawling band mechanism'
-			)
+			),
+			// B: the paper is of Monday 30 May 2005, so the Sunday is the 29th (derived).
+			d('mg-pula-2005', 'on Sunday announced a 12% devaluation of the pula')
 		]
 	},
 	{

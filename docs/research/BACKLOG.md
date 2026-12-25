@@ -2114,10 +2114,13 @@ sterling's, the franc's and the Deutsche Mark's.
 - **Days from central banks and laws (Claude Code, 2026-12-24):** 27 events added, dated or re-cited, mostly from Danmarks Nationalbank's chronology (Working Paper 12), with
   Australia 1974, Hong Kong 1972–74, Japan 1949, the United States 1934, Britain 1925, Nicaragua 2024, Nigeria 2015, Viet Nam 2009 and Costa Rica 2006. Hong Kong's
   float is 25 November 1974 by the Monetary Authority; the _Hong Kong Yearbook 2000_ has the 26th. Nigeria's day is that of the release's file name.
-- **Days still open:** `X-AUP` and `X-ZAP` 1925, `ZMK` 1971, `LYD` and `BSD` 1973, `ZAR` 1974, `FJD` and `IRR` 1975, `ATS` 1976, `GHC` 1978 and 1990, `CLP` 1979 and 1999, `BHD` 1980,
-  `SAR` 1986, `CNY` and `LBP` 1997, `BWP` 2004 and 2005.
-- **Leads (unverified):** Turkey's lira went to 9 to the US dollar on 4 August 1958, by a search result; the app has the par of 1960. Danmarks Nationalbank's paper has
-  Norway leaving gold on 27 and Sweden on 28 September 1931; the app has the 29th for both, from the League.
+- **More days (Claude Code, 2026-12-24):** the rand's float, 24 June 1974 (the Finance Minister's statement); Norway off gold on 27 September 1931 (Norges Bank) and
+  Sweden the same day (the Riksdag's banking committee; Danmarks Nationalbank's paper has the 28th for Sweden, and the League had the 29th for both); South Africa back on
+  gold on 1 July 1925 (Reserve Bank) and Australia on 28 April (Churchill's speech, B); the pula on 5 February 2004 and 29 May 2005 (days from a newspaper, so B). The
+  Libyan dinar's peg of February 1973 now cites its central bank. Added: Turkey's 9 lira of August 1958, by year (Krueger has the 1st, a chronicle the 4th).
+- **Days still open:** `ZMK` 1971, `LYD` and `BSD` 1973, `FJD` and `IRR` 1975, `ATS` 1976, `GHC` 1978 and 1990, `CLP` 1979, `BHD` 1980, `SAR` 1986, `CNY` and `LBP` 1997.
+  Searched again on 2026-12-24: nothing read gives them. Leads (unverified): the cedi on 25 or 26 August 1978 (search results only). South Africa may have paid in gold
+  from 18 May 1925 (a newspaper on Papers Past, which refuses scripts).
 
 ## Deep history (M5)
 
@@ -5565,6 +5568,11 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   read on the page). `X-DOS→USD`: the law passed on 19 June 1905, was signed on the 21st and took force when published (_Foreign Relations of the United States_ 1905, doc. 373). `X-PAP→JOD`: Law 35 of 1949
   sets 1 January 1950; the order that put it off to July was not found.
 - **Closest to A among what is left:** `X-GRC→GRD` (Law 2824/1954, FEK A 79), `RUR→LTT` (the Bank of Lithuania's page refuses scripts) and `ADP→EUR`.
+- **Another search (Claude Code, 2026-12-24):** no more links rise. `X-YUG→YUM` gains a second source for 12 million: the National Bank first set 13 million and soon changed it
+  (Bukvić and others, 1994). Pages that search results say would help but that don't answer a script: the Bank of Lithuania's on the talonas
+  (`RUR→LTT`: 1 October 1992, 1:1), the Reserve Bank of Vanuatu's history (`X-NHF→VUV`: 1 January 1981), the Bank of Aruba's (`ANG→AWG`), the Bank of Uganda's archive
+  (`UGS→UGX`) and Tajikistan's (`RUR→TJR`: a resolution of 6 May 1995). Saved by hand, the first two may be enough for A. Not found online: Greece's Law 2824/1954,
+  Nicaragua's exchange of 1991, the Kyrgyz resolution of 3 May 1993, Qatar's Decree 24 and the UAE's Law 2 of 1973, and the Soviet decrees of 1921 and 1922.
 
 ### R-114 · Retail prices in Portugal's African colonies, 1939–53
 

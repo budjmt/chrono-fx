@@ -3473,3 +3473,6 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   - **Discounts:** the IMF's percentages are the extra Liberian dollars paid for a US dollar: its "100 percent discount" of May 1988 is 2 to the dollar.
   - **Open:** the _Minerals Yearbook_ for 1990 (vol. III, Africa) has a year-end rate for 1990, not read.
   - Details: [R-016](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md).
+- **More days for currency events (2026-12-24, R-100):** South Africa 1925 and 1974, Australia 1925, Norway and Sweden 1931, Botswana 2004 and 2005, and Turkey's
+  devaluation in practice of August 1958. From the South African Reserve Bank, Norges Bank, the Swedish Riksdag's papers, Hansard, Krueger (1971, METU) and
+  two newspapers' pages, quoted briefly.

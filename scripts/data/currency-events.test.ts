@@ -482,5 +482,16 @@ describe('currency events (R-100)', () => {
 			expect(find(c, d)).toMatchObject({ kind: 'devaluation', tier: 'A' });
 		expect(find('VND', '2009-11-26')).toMatchObject({ rate: 17_961, tier: 'B' });
 		expect(find('CRC', '2006-10-17')).toMatchObject({ kind: 'peg', tier: 'B' });
+		for (const [c, d, kind, tier] of [
+			['NOK', '1931-09-27', 'inconvertible', 'A'],
+			['SEK', '1931-09-27', 'inconvertible', 'A'],
+			['X-AUP', '1925-04-28', 'peg', 'B'],
+			['X-ZAP', '1925-07-01', 'peg', 'A'],
+			['ZAR', '1974-06-24', 'float', 'A'],
+			['BWP', '2004-02-05', 'devaluation', 'B'],
+			['BWP', '2005-05-29', 'devaluation', 'B']
+		] as const)
+			expect(find(c, d)).toMatchObject({ kind, tier });
+		expect(find('TRL', '1958')).toMatchObject({ rate: 9, against: 'USD', tier: 'B' });
 	});
 });

@@ -4188,8 +4188,10 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 	},
 	{
 		record: 'LON-NOK',
-		event: { currency: 'NOK', date: '1931-09-29', tier: 'B' },
+		event: { currency: 'NOK', date: '1931-09-27', tier: 'A' },
+		// The League has the 29th, Denmark's day.
 		cites: [
+			doc('norges-bank-history', 'On 27 September the gold standard was abolished'),
 			b(
 				'lon-yearbook-1934-35',
 				219,
@@ -4309,12 +4311,20 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		record: 'LON-SEK',
 		event: {
 			currency: 'SEK',
-			date: '1931-09-29',
+			date: '1931-09-27',
 			kind: 'inconvertible',
-			tier: 'B',
-			text: 'Gold standard suspended.'
+			tier: 'A',
+			text: 'Gold standard suspended: the Riksbank released from redeeming its notes in gold.'
 		},
+		// Issued on a Sunday at the Riksbank's request of that day; Abildgren (dnb-wp-12) has the 28th and
+		// the League the 29th.
 		cites: [
+			b(
+				'se-bankoutskottet-1932-3',
+				1,
+				'samma den 27 september',
+				'30 november 1931 fritog riksbanken från skyldigheten att inlösa av banken'
+			),
 			b(
 				'lon-yearbook-1934-35',
 				219,
@@ -4966,15 +4976,16 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		]
 	},
 	{
-		record: 'IMF75-ZAR-1974',
+		record: 'IMF75-ZAR-1974-06-24',
 		event: {
 			currency: 'ZAR',
-			date: '1974',
+			date: '1974-06-24',
 			kind: 'float',
 			tier: 'A',
-			text: 'The rand no longer pegged to the US dollar: a managed float, from mid-1974.'
+			text: 'The rand no longer pegged to the US dollar: a managed float.'
 		},
 		cites: [
+			b('sarb-fx-policy-1974', 1, 'effect from 24 June 1974', 'independent managed floating'),
 			b(
 				'imf-ar-1975',
 				65,
@@ -8374,5 +8385,79 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			])
 		],
 		replaces: 'VND 2009 devaluation'
+	},
+	{
+		record: 'R100-X-AUP-1925-04-28',
+		event: {
+			currency: 'X-AUP',
+			date: '1925-04-28',
+			kind: 'peg',
+			tier: 'B',
+			text: 'The Australian pound back on gold, with sterling: the export of gold freed.'
+		},
+		// B: the British Chancellor's word for what Australia "proposes from to-day".
+		cites: [
+			doc(
+				'hansard-gold-1925',
+				'proposes from to-day to abolish the existing restrictions on the free export of gold'
+			)
+		],
+		replaces: 'X-AUP 1925 peg'
+	},
+	{
+		record: 'R100-X-ZAP-1925-07-01',
+		event: {
+			currency: 'X-ZAP',
+			date: '1925-07-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The South African pound back on gold: its notes convertible again.'
+		},
+		cites: [
+			doc(
+				'sarb-speech-1996',
+				'South Africa eventually restored gold convertibility of its currency on 1925-07-01'
+			),
+			doc(
+				'hansard-gold-1925',
+				'has given notice of her intention to revert to the old standard as from 1st July'
+			)
+		],
+		replaces: 'X-ZAP 1925 peg'
+	},
+	{
+		record: 'R100-LYD-1973',
+		event: { currency: 'LYD', date: '1973', tier: 'A' },
+		// The Central Bank gives the month only.
+		cites: [
+			doc(
+				'cbl-exchange-rate-history',
+				'In February 1973, the LD was pegged to USD at a fixed exchange rate of USD1 = LD0.29679.'
+			)
+		],
+		replaces: 'LYD 1973 peg'
+	},
+	{
+		record: 'R100-TRL-1958',
+		event: {
+			currency: 'TRL',
+			date: '1958',
+			kind: 'devaluation',
+			tier: 'B',
+			rate: 9,
+			against: 'USD',
+			text: 'Devalued in practice in August: 9 lira to the US dollar for nearly all imports, and 4.90 to 9 for exports. The official 2.80 stood until 1960.'
+		},
+		// Krueger has 1 August, CNN Türk's chronicle the 4th, so the year.
+		cites: [
+			b(
+				'krueger-1971',
+				14,
+				'The TL 2.80 = $1 rate was all but abandoned on August 1, 1958.',
+				'received TL 4.90 per dollar',
+				'until 1960 when the exchange rate was changed to 9:1 de jure'
+			),
+			doc('cnnturk-1958', 'İkinci büyük devalüasyon 4 ağustos 1958')
+		]
 	}
 ];
