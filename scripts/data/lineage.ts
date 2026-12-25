@@ -3765,10 +3765,10 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The Spanish-Filipino peso, by then worth little more than its silver, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'
 	}),
 	// R-097 (2026-12-16): predecessors from the cached articles, shown only.
-	link('GBP', 'X-IEO', '1701', 12 / 13, 'B', {
+	link('GBP', 'X-IEO', '1460', 0.8, 'C', {
 		...WIKI('Irish pound', '2026-12-16'),
 		informational: true,
-		note: 'The Irish pound is older than this: at par with sterling from about 1210, until a law of 1460 devalued Ireland’s coins and the two drifted apart. “In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish”: 12/13 of a pound sterling to the Irish pound. The app’s values start there.'
+		note: 'Irish coins had been at par with sterling since King John’s time, about 1210. In 1460 the Irish parliament at Drogheda made the English penny pass for a penny farthing, so an Irish pound was four fifths of a pound sterling. Each converts by its own value, not through this link.'
 	}),
 	link('X-XSD', 'X-CAP', '1760', 4, 'C', {
 		...WIKI('Canadian pound', '2026-12-16'),

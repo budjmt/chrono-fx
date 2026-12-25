@@ -3758,6 +3758,12 @@ export const CONTEXT: Record<
 		context:
 			'A yearly series by an economist at Denmark’s central bank, published as his own work. It gives kroner throughout, which the app turns back into the money of the time.'
 	},
+	'simon-1810': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A Dublin merchant’s history of Irish coins, first printed in 1749, with the acts and proclamations in full. It gives what English coins were ordered to pass for in Ireland, which is the legal rate and not always the market’s.'
+	},
 	'mccullough-1983': {
 		group: 'fx',
 		tier: 'C',

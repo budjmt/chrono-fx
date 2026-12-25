@@ -2354,6 +2354,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'simon-1810': {
+		id: 'simon-1810',
+		name: 'Simon, Essay on Irish Coins (1749; 1810 edition)',
+		url: 'https://archive.org/details/simonsessayonir01snelgoog',
+		license: 'Public domain (1810)',
+		ref: {
+			type: 'book',
+			author: 'Simon, J.',
+			date: '1810',
+			title: 'Essay on Irish Coins, and of the Currency of Foreign Monies in Ireland',
+			url: 'https://archive.org/details/simonsessayonir01snelgoog'
+		}
+	},
 	'mccullough-1983': {
 		id: 'mccullough-1983',
 		name: 'McCullough, Currency Conversion in British North America, 1760–1900 (1983)',

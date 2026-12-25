@@ -1347,6 +1347,13 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/commercialinte1933p2cana',
 		text: 'https://archive.org/download/commercialinte1933p2cana/commercialinte1933p2cana_djvu.txt'
 	},
+	// The Irish money's rate against sterling, 1460–1695. Public domain (1810). Pages checked against the scan.
+	'simon-1810': {
+		citation:
+			'Simon, J. (1810). Essay on Irish coins, and of the currency of foreign monies in Ireland (with Snelling’s supplement). Dublin: printed for the editors',
+		url: 'https://archive.org/details/simonsessayonir01snelgoog',
+		text: 'https://archive.org/download/simonsessayonir01snelgoog/simonsessayonir01snelgoog_djvu.txt'
+	},
 	'brooke-1916': {
 		citation:
 			'Brooke, G. C. (1916). A catalogue of English coins in the British Museum: The Norman kings (Vol. 1). British Museum',

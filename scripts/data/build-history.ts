@@ -318,6 +318,7 @@ const SHORT: Record<string, string> = {
 	'sl-wfp-fx': 'the World Food Programme',
 	'sl-door-fx': 'the DOOR Center (2026)',
 	'wb-transnistria-1998': 'the World Bank (1998)',
+	'simon-1810': 'Simon (1810)',
 	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',

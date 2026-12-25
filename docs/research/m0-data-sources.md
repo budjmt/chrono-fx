@@ -1055,9 +1055,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   silver at 32s an ounce, which implies a rate nearer 6; the chronicle has 24s for 1561, so it may be an error and isn't
   used. Scotland's prices before 1556 are Britain's in Scots money, so they move with these.
 
-### The Irish pound of 1701–1826 (2026-12-11, R-072)
+### The Irish pound of 1460–1826 (2026-12-11 and 2026-12-25, R-072)
 
-- **Before 1701** (corrected 2026-12-25): the pound is older than the app's values. The article has Irish coins from the late 10th century, parity with sterling from about 1210, and a law of 1460 that devalued them, after which the two diverged. The lineage note had said parity lasted from 1210 to 1701. No rate for 1460–1700 has been looked for.
+- **1460–1700** (added 2026-12-25, at the user's request): Irish pounds to the pound sterling. The lineage note had
+  wrongly said parity lasted from 1210 to 1701; a law of 1460 ended it.
+  - **Simon, _Essay on Irish Coins_** (1749; Dublin 1810; `simon-1810`, public domain; pages read from the scan):
+    1.25 in 1460 (p. 22) and 1475 (p. 28); 1.5 in 1487 (p. 31); 4/3 in 1561 (p. 37), 1562–1600 (p. 42, D: Simon's own
+    rule for the reign) and 1607–36 (p. 44, a proclamation and the exchange on London); 1 in 1637–41 (proclamation of
+    6 April 1637, p. 114); 13/12 in 1689 (p. 57); 14/12 in 1695 (p. 66, D: Simon "presumes" it). C unless marked.
+    Ruding, _Annals_, vol. I (1840), agrees on 1487, 1606 and 1637.
+  - **Clio Infra** has market rates for 1662, 1666, 1671–72, 1679–83, 1685 and 1698–1700 (1.03–1.21), unused until now.
+    They contradict Simon's inference (p. 57) that the exchange was "at par in the strictest sense" from 1660 to 1689.
+  - **No rate** for 1461–74 (Ireland's groat was doubled in 1467 and cut back in 1470), 1476–86, 1488–1560 (debased in
+    both countries) or 1601–06 (base money: official exchange near par, cut to a third and then a quarter in 1603–05).
+    1642–61, 1686–88 and 1690–94 are interpolated (E); the "gun money" of 1689–90 is not counted.
+  - **Not read:** the _Irish Historical Studies_ article "The devaluation of 1460 and the origins of the Irish pound"
+    (behind a login), and McCusker's _Money and Exchange_, the likely source of Clio's years.
 - **Irish pound** (`X-IEO`, 1701–1825), source `enwiki-irish-pound`: Wikipedia, "Irish pound". The proclamation of
   1701 set the English shilling at 1s 1d Irish, and from 1737 the guinea passed at 21s English or 22s 9d Irish,
   "effectively" 13 Irish pounds to 12 sterling in gold and silver; merged with sterling in 1826. CC BY-SA. One point

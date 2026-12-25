@@ -5195,12 +5195,34 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(r), 1, 1e-3);
 			expect(r).toMatchObject({ tier: 'C' });
 		}
-		expect(run(1, 'X-IEO', 1700, 'GBP', 1700, 'cti').ok).toBe(false);
 		// Across time, through Britain's prices (a stand-in) and the 1826 link.
 		expect(run(100, 'X-IEO', 1800, 'GBP', 1900, 'itc').ok).toBe(true);
 		const l = history.lineage.find((x) => x.from === 'X-IEO' && x.to === 'GBP')!;
 		expect(l.ratio).toBeCloseTo(13 / 12);
 		expect(l.date).toBe('1826');
+	});
+
+	it('converts the Irish pound of 1460–1700 at what English coins passed for, then at the exchange (R-072)', () => {
+		for (const [year, perPound, tier] of [
+			[1460, 1.25, 'C'],
+			[1475, 1.25, 'C'],
+			[1487, 1.5, 'C'],
+			[1561, 4 / 3, 'C'],
+			[1580, 4 / 3, 'D'],
+			[1622, 4 / 3, 'C'],
+			[1639, 1, 'C'],
+			[1671, 1.14995, 'C'],
+			[1689, 13 / 12, 'C'],
+			[1695, 14 / 12, 'D'],
+			[1700, 1.20934, 'C']
+		] as const) {
+			const r = run(perPound, 'X-IEO', year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ tier });
+		}
+		// No rate for the light and base coins between: 1467–70, Henry VIII's to Mary's, 1601–03.
+		for (const y of [1468, 1550, 1602]) expect(run(1, 'X-IEO', y, 'GBP', y, 'cti').ok).toBe(false);
+		expect(run(1, 'X-IEO', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'E' });
 	});
 
 	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {

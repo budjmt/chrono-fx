@@ -2384,7 +2384,7 @@ export const ANCIENT: Currency[] = [
 	},
 	{
 		id: 'X-IEO',
-		name: 'Irish pound (1701–1826)',
+		name: 'Irish pound (1460–1826)',
 		aliases: ['Irish pound', 'pound Irish', 'Kingdom of Ireland', 'Ireland'],
 		symbol: '£',
 		minorUnits: 2,
@@ -2392,7 +2392,7 @@ export const ANCIENT: Currency[] = [
 		region: 'europe',
 		// From the proclamation of 1701 that set the English shilling at 13 Irish pence, until the
 		// Irish pound was merged with sterling in 1826 (IRISH_POUND, R-072).
-		validFrom: 1701,
+		validFrom: 1460,
 		validTo: 1825,
 		kind: 'national',
 		// No Irish price index this early: Britain's stands in.
@@ -5139,7 +5139,7 @@ export function scotsPerSterling(year: Year): number {
 }
 
 /**
- * The Irish pound of 1701–1826: its legal par was 13 to 12 pounds sterling (the proclamation of 1701
+ * The Irish pound of 1460–1826: from 1701 its legal par was 13 to 12 pounds sterling (the proclamation of 1701
  * set the English shilling at 13 Irish pence, and the guinea's 22s 9d Irish from 1737 kept gold at
  * the same ratio). The rate used is the exchange between Dublin and London, year by year, from
  * Clio Infra's rates to the pound (`irishExchange`); it rose to 1.15 while neither bank's notes were
@@ -5158,22 +5158,123 @@ const IRISH_PAR = 13 / 12;
 async function poundExchange(
 	area: string,
 	[from, to]: [number, number],
-	note: (value: number) => string
+	note: (value: number, year: number) => string
 ): Promise<AncientAnchor[]> {
 	const rates = (await clioPoundFx()).get(area);
 	const anchors: AncientAnchor[] = [];
 	for (let year = from; year <= to; year++) {
 		const value = rates?.get(year);
 		if (!value) continue;
-		anchors.push({ year, span: 0, value, tier: 'C', source: 'clio-gbp', note: note(value) });
+		anchors.push({ year, span: 0, value, tier: 'C', source: 'clio-gbp', note: note(value, year) });
 	}
 	if (anchors[0]?.year !== from || anchors.at(-1)?.year !== to)
 		throw new Error(`Clio Infra: ${area} doesn't cover ${from}–${to}`);
 	return anchors;
 }
-/** The Irish pound's exchange on London, every year of it (R-072). */
-const irishExchange = () =>
-	poundExchange('IE', [1701, 1825], (value) => {
+const simon = (page: string, quote: string | string[]): Citation => ({
+	...doc('simon-1810', quote),
+	citation: `${doc('simon-1810', quote).citation}, p. ${page}`
+});
+/**
+ * Irish pounds to the pound sterling before the market rates begin, from what English coins were
+ * ordered to pass for in Ireland. Each stands alone where the money between was debased and has no
+ * known rate: the light coins of 1467–70, Henry VIII's to Mary's, and Elizabeth's of 1601–03.
+ */
+const IRISH_TARIFFS: {
+	years: [number, number];
+	value: number;
+	tier: Tier;
+	joined?: true;
+	text: string;
+	cite: Citation;
+}[] = [
+	{
+		years: [1460, 1460],
+		value: 1.25,
+		tier: 'C',
+		text: 'The act of 1460 made the English penny pass for a penny farthing in Ireland, and the groat for five pence',
+		cite: simon('22', 'that pass in England, shall pass here for a penny farthing')
+	},
+	{
+		years: [1475, 1475],
+		value: 1.25,
+		tier: 'C',
+		text: 'An act of 1475 made Edward IV’s English groat pass for five pence and his penny for a penny farthing. The Irish coins themselves held less silver than that',
+		cite: simon(
+			'28',
+			'his half-groat at two pence half-penny, and the denier at one penny farthing'
+		)
+	},
+	{
+		years: [1487, 1487],
+		value: 1.5,
+		tier: 'C',
+		text: 'The archbishop of Armagh wrote to the king in 1487 that Irish money was worth a third less than sterling',
+		cite: simon('31', 'less by the third part than the coin sterling')
+	},
+	{
+		years: [1561, 1561],
+		value: 4 / 3,
+		tier: 'C',
+		text: 'Elizabeth’s Irish shilling of 1561 was worth nine pence English and passed in Ireland for twelve',
+		cite: simon('37', 'Shillings of the value of nine pence English')
+	},
+	{
+		years: [1562, 1600],
+		value: 4 / 3,
+		tier: 'D',
+		text: 'Taken as unchanged after 1561: Simon turns the whole reign’s coinage into Irish money at 16 pence Irish to the English shilling. The base coins of 1601–03 are left out',
+		cite: simon('42', 'the rate of sixteen pence Irish')
+	},
+	{
+		years: [1607, 1636],
+		value: 4 / 3,
+		tier: 'C',
+		text: 'A proclamation of 19 May 1607 made the English shilling pass for 16 pence, and the exchange on London was 20 shillings Irish for 15 English, plus six or eight pence in the pound. Accounts were still kept so until 1637',
+		cite: simon('44', ['the English Shilling for sixteen pence', 'was at twenty shillings Irish'])
+	},
+	{
+		years: [1637, 1641],
+		value: 1,
+		tier: 'C',
+		joined: true,
+		text: 'A proclamation of 6 April 1637 ended the separate Irish reckoning: accounts were to be kept in English money, no longer at 16 pence Irish to 12 sterling. Held to the rising of 1641; it is the legal rate, not a market one',
+		cite: simon('114', 'twelve pence sterling for sixteen pence Irish')
+	},
+	{
+		years: [1689, 1689],
+		value: 13 / 12,
+		tier: 'C',
+		joined: true,
+		text: 'James II’s proclamation of 25 March 1689 raised the English shilling to 13 pence in Ireland. His base “gun money” of 1689–90 is not counted',
+		cite: simon('57', 'the shilling is hereby raised to one shilling and one penny')
+	},
+	{
+		years: [1695, 1695],
+		value: 14 / 12,
+		tier: 'D',
+		joined: true,
+		text: 'The English shilling passed for 14 pence, by Simon’s presumption from the proclamation of 29 May 1695, which doesn’t name English coins',
+		cite: simon('66', 'the Shilling to one shilling and two pence')
+	}
+];
+const IRISH_BEFORE_1701: AncientAnchor[] = IRISH_TARIFFS.map((t) => ({
+	year: (t.years[0] + t.years[1]) / 2,
+	span: (t.years[1] - t.years[0]) / 2,
+	value: t.value,
+	tier: t.tier,
+	source: 'simon-1810',
+	...(t.joined ? {} : { alone: true as const }),
+	note: `${t.value.toFixed(3)} Irish pounds to the pound sterling (derived). ${t.text}. ${citeText(t.cite)}`
+}));
+
+/** The Irish pound's exchange on London: some years from 1662, every year from 1698 (R-072). */
+const irishExchange = async (): Promise<AncientAnchor[]> =>
+	[...IRISH_BEFORE_1701, ...(await irishMarket())].sort((a, b) => a.year - b.year);
+const irishMarket = () =>
+	poundExchange('IE', [1662, 1825], (value, year) => {
+		if (year < 1701)
+			return `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling (Clio Infra’s rates to the pound, which has only some years before 1701).`;
 		// The Irish pound's own value against its par: fewer Irish pounds to sterling is stronger.
 		const off = (IRISH_PAR / value - 1) * 100;
 		return `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling, so the Irish pound stood ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} its legal par of 13 to 12, 1.083 (Clio Infra’s rates to the pound). ${citeText(IRISH_POUND)}`;
@@ -15803,6 +15904,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
+	...IRISH_TARIFFS.map((t) => ({ label: `ANCIENT X-IEO ${t.years[0]}`, cite: t.cite })),
 	...CANADIAN_FIRST_YEARS_CITES.map((cite) => ({ label: 'ANCIENT X-CAP 1760–1761', cite })),
 	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
 	{ label: 'ANCIENT X-DKC 1714–1807', cite: DANISH_COURANT },

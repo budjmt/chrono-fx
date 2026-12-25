@@ -89,7 +89,7 @@ export function headingYears(heading: string): [number, number] | undefined {
 
 /**
  * The section to take, by heading, where the article covers several currencies and its lead is
- * another's: the Irish pound of 1701–1826 is the "First pound" of the modern one's. Added however
+ * another's: the Irish pound of 1460–1826 is the "First pound" of the modern one's. Added however
  * full the page is otherwise.
  */
 export const SECTION_FOR: Partial<Record<string, string>> = {

@@ -4749,7 +4749,8 @@ P3 · Suited to: Deep Research or Codex · Origin: R-071
     the 1680s" and Ruding's 30s, the peak of 1695;
   - ~~the Dublin exchange on London, 1797–1821~~: done 2026-12-11 (commit `R-072: …`) from Clio Infra's rates to
     the pound, which has Ireland each year 1698–1826 (1.152 Irish pounds to sterling in 1803–04, against the par's
-    1.083). They replace the par for 1701–1825, at C;
+    1.083). They replace the par for 1701–1825, at C. **1460–1700 added 2026-12-25**, from Simon's _Essay on Irish
+    Coins_ and Clio's earlier years (see m0-data-sources.md);
   - guineas as a unit of account in New Zealand, South Africa or other colonies: **not found 2026-12-14.**
     English Wikipedia's "Guinea (coin)" names only Britain and Australia ("used in a similar way in Australia until
     that country converted to decimal currency in 1966"; the app has Australia's); "New Zealand pound", "South
