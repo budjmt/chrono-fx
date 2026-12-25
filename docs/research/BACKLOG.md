@@ -4145,8 +4145,8 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   X-DEB `Thlr.` (a Bremen society's price, 1866) and X-DEN `Thlr.` (Leipzig, 1774 and 1833). X-ESY (Majorca) writes the word
   "libras" only, in books of 1836 and 1840.
 
-- **2026-12-24 by Claude Code (second pass, signs2):** no code without a sign gained one: the time went to the pairs of R-056 and
-  R-123. Searched without result: X-IDJ, X-ZAT, X-HUT, X-TRR, X-MNZ, X-LRK, X-DOT, X-TTS, X-VAT, X-MDT, X-COR, X-DEL, X-LVU,
+- **2026-12-24 by Claude Code (second pass, signs2):** two codes gained a sign: X-ITK `lir.` (Napoleon's Kingdom of Italy) and
+  X-ITQ `lire` (Naples, 1812–13). 118 codes still have none, mostly ancient and medieval. Searched without result: X-IDJ, X-ZAT, X-HUT, X-TRR, X-MNZ, X-LRK, X-DOT, X-TTS, X-VAT, X-MDT, X-COR, X-DEL, X-LVU,
   KRH (archive.org has no South Korean print of 1953–62) and the Italian states' X-ITU, X-ITB, X-ITD and X-ITE.
 
 <a id="r-058"></a>
@@ -6061,9 +6061,9 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
 
 - **2026-12-24 by Claude Code (second pass, signs2):** verified pairs went from 292 to 355; each citation is in `CITED_SYMBOLS`.
   - **Dates put right:** X-XCA `ps.` (was `$`) and X-UAN, whose documents were not of the currency's years.
-  - **Signs changed, to the form the documents use most:** X-CNN `元`, KPW `원`, TZS `Sh`, X-ITK `lir.`, X-ITQ and TND, HTG `G.`,
-    SVC `₡`, MTP `£`, MZM `MT`, ZWD, X-ZWN and ZWR `$`, X-USD-ZW `US$`, SRG `Sf`, CUC `CUC`, SOS `Sh. So.`, ARL `$`, ANG `NAf`,
-    MOP `MOP`, MVR `MVR`, ADP `PTA`, X-OTL `Ltq.`, X-EEM `Emk.`, X-FRR and X-BCF `fr.`.
+  - **Signs changed, to the form the documents use most:** ADP `PTA`, ANG `NAf`, ARL `$`, CUC `CUC`, KPW `원`, MOP `MOP`, MTP `£`,
+    MVR `MVR`, SOS `Sh. So.`, SRG `Sf`, TZS `Sh`, X-BCF and X-FRR `fr.`, X-CNN `元`, X-EEM `Emk.`, X-OTL `Ltq.`, and ZWD, X-ZWN
+    and ZWR `$`.
   - **Good runs of priced print:** archive.org's `usda-nurseryandseedcatalog` collection (nursery price lists of Vienna, Tunis,
     Casablanca, Erfurt); epa.hu (Hungary); ahira.com.ar (Argentine magazines); sitiosdememoria.uy (Uruguay); joradp.dz (Algeria's
     official journal); kaowarsom.be (Belgian Congo's); consellgeneral.ad (Andorra's laws).

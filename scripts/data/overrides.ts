@@ -17424,8 +17424,6 @@ export const CITED_SYMBOLS: Record<
 	},
 	// CLDR's ₧ is a typewriter's ligature; people wrote "ptas" or "pts" after the amount.
 	ESP: PTAS,
-	// The Andorran peseta was Spain's at par, counted in the same notes and coins.
-	ADP: PTAS,
 	// The Burmese kyat of 1952–1989 shares the article: written K, as the kyat still is.
 	BUK: {
 		symbol: 'K',
@@ -17973,7 +17971,7 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: read(
 			'Arrêté départemental on the price of matches (Kinshasa, 16 February 1980), art. 2',
-			'http://www.droitcongolais.info/files/962.02.80-Arrete-du-16-fevrier-1980_Marche-des-allumettes-de-production-locale.pdf',
+			'https://www.droitcongolais.info/files/962.02.80-Arrete-du-16-fevrier-1980_Marche-des-allumettes-de-production-locale.pdf',
 			'comprend 1,5 Z par carton de 1.500 boîtes'
 		)
 	},
@@ -20098,9 +20096,9 @@ export const CITED_SYMBOLS: Record<
 	CUC: {
 		symbol: 'CUC',
 		cite: read(
-			'Cubadebate (Havana), 7 August 2012, a ministry’s price rules',
-			'http://www.cubadebate.cu/noticias/2012/08/07/en-cubadebate-resolucion-con-precios-unicos-para-productos-en-cuc-pdf/',
-			'diez centavos de pesos convertibles (0.10 CUC)'
+			'Granma (Havana), 19 December 2016, the price of an hour online',
+			'https://www.granma.cu/cuba/2016-12-19/etecsa-informa-sobre-rebaja-de-servicio-y-navegacion-por-internet-desde-hogares',
+			'se cifra el nuevo precio en 1.50 CUC'
 		),
 		also: [
 			read(
