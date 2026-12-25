@@ -65,6 +65,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		licence: 'CC BY-SA 4.0',
 		read: 'The footer of every Wikipedia article',
 		ids: [
+			'lineage-Somaliland_shilling',
 			'lineage-etwiki-eesti-mark',
 			'lineage-ruwiki-assignat',
 			'lineage-rowiki-leu',

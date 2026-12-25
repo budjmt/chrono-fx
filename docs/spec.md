@@ -524,6 +524,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   since 18 December 2025, is bundled the same way, C, for 30 days. After that the fixed 24, D. The years 2021–25 take the informal market's averages (`market-years.ts`): ECLAC's for 2023–25, C, and estimates for 2021–22, D.
 - **North Korea (R-008, 2026-12-25; for the user's decision):** AsiaPress's weekly report of what a dollar costs on markets in the northern provinces (66,000 won on 4 December 2026), bundled the same way, C, for 30 days. After that the
   official 130, D. The years 2003–25 take the market's rate too. AsiaPress's site states no terms of reuse.
+- **Somaliland (R-165, 2026-12-25):** the last official rate found, C, held by hand with its own date, as no provider the app may use has it.
 - **Transnistria (R-162, 2026-12-25; for the user's decision):** the Transnistrian Republican Bank's official rate, A, which no other
   provider has. Its table is closed to browsers, so the rate is only ever bundled, and counts as current for 30 days; after that it is shown as stale.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.

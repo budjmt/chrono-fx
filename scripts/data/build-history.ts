@@ -239,6 +239,7 @@ import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
+import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -306,6 +307,10 @@ const SHORT: Record<string, string> = {
 	'lobell-2010-ch6': 'Lobell (Sveriges Riksbank)',
 	'abildgren-2017': 'Abildgren',
 	'prb-fx': 'the Transnistrian Republican Bank',
+	'sl-early-fx': 'reports of the time',
+	'sl-figures-fx': 'Somaliland’s planning ministry',
+	'sl-door-fx': 'the DOOR Center (2026)',
+	'sl-official-2026': 'Radio Ergo (2026)',
 	'wb-transnistria-1998': 'the World Bank (1998)',
 	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',
@@ -539,6 +544,7 @@ const periods = new Map<string, Period[]>();
 		'X-NGB', // Biafra, beside Nigeria's pound (R-097)
 		'X-MDK', // Transnistria, beside Moldova's leu (R-162)
 		'X-MDR',
+		'X-SOH', // Somaliland, beside the Somali shilling (R-165)
 		'X-LYM', // Tripolitania, without the rest of Libya (R-155)
 		'X-TZS',
 		'X-TZZ',
@@ -1581,7 +1587,8 @@ const OWN_NAMES: Record<string, string> = {
 	'US-CON': 'Revolutionary Philadelphia',
 	'ID-OCC': 'Japanese-occupied Java',
 	'PL-DZ': 'Free City of Danzig',
-	'MD-SN': 'Transnistria'
+	'MD-SN': 'Transnistria',
+	'SO-SL': 'Somaliland'
 };
 
 const WEO_ONLY =
@@ -2116,7 +2123,12 @@ async function main() {
 	for (const { year, ...r } of URUGUAY_FX)
 		addFx('X-UYN', year, { ...r, source: 'zunino-2009', priority: 0.9, area: 'UY' });
 	// Years of 1914–45 that no database covers (sources/gap-years-fx.ts).
-	for (const { id, year, ...r } of [...GAP_YEARS_FX, ...R024_FX, ...TRANSNISTRIA_FX])
+	for (const { id, year, ...r } of [
+		...GAP_YEARS_FX,
+		...R024_FX,
+		...TRANSNISTRIA_FX,
+		...SOMALILAND_FX
+	])
 		addFx(id, year, { ...r, priority: 0.9, area: 'gap-years' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
@@ -3241,6 +3253,16 @@ async function main() {
 				])
 			)
 		);
+	// Somaliland: its own statistics, never joined to Somalia's (R-165).
+	cpiPoints.set(
+		SO_SL,
+		new Map(
+			SOMALILAND_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'sl-door-cpi', tier, note }
+			])
+		)
+	);
 	// Transnistria: its own statistical service's index, never joined to Moldova's (R-162).
 	cpiPoints.set(
 		MD_SN,

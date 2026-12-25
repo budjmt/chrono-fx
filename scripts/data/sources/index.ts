@@ -2173,6 +2173,76 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.cbpmr.net/content.php?id=14'
 		}
 	},
+	'sl-early-fx': {
+		id: 'sl-early-fx',
+		name: 'The Somaliland shilling in single months, 1994–2020',
+		url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm',
+		license: '© the authors; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Symes, P.',
+			title: 'The Bank Notes of Somalia, Part 4',
+			detail:
+				'1994; June 1998 and 1999 from FAO and WFP’s Special Report on Somalia (3 September 1999); October 2020 from the Somaliland Budget Analysis 2021',
+			url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm'
+		}
+	},
+	'sl-figures-fx': {
+		id: 'sl-figures-fx',
+		name: 'Somaliland in Figures, exchange rates by year',
+		url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf',
+		license: 'No terms of reuse found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Republic of Somaliland, Ministry of National Planning and Development',
+			date: '2015',
+			title: 'Somaliland in Figures',
+			detail: 'edition 8 (2010), table 105, p. 86; 2015, table 89, p. 86',
+			url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf'
+		}
+	},
+	'sl-door-fx': {
+		id: 'sl-door-fx',
+		name: 'DOOR Center, the Somaliland shilling per dollar, 2021–25',
+		url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf',
+		license: 'No terms of reuse found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'DOOR Center',
+			date: '2026',
+			title: 'Rising Living Costs in Somaliland: Summary Report',
+			detail: 'p. 5, from Somaliland in Figures 2026, table 58',
+			url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf'
+		}
+	},
+	'sl-door-cpi': {
+		id: 'sl-door-cpi',
+		name: 'DOOR Center, inflation in Somaliland, 2021–25',
+		url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf',
+		license: 'No terms of reuse found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'DOOR Center',
+			date: '2026',
+			title: 'Rising Living Costs in Somaliland: Summary Report',
+			detail: 'p. 5, headline inflation, annual average',
+			url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf'
+		}
+	},
+	'sl-official-2026': {
+		id: 'sl-official-2026',
+		name: 'Somaliland’s official rate, August 2026',
+		url: 'https://radioergo.org/en/2026/08/somaliland-closes-black-markets-with-outcry-from-informal-local-money-changers/',
+		license: '© Radio Ergo; a figure cited as a fact, with a short quote',
+		ref: {
+			type: 'webpage',
+			author: 'Radio Ergo',
+			date: '2026',
+			title: 'Somaliland closes black markets with outcry from informal local money changers',
+			detail: '25 August 2026',
+			url: 'https://radioergo.org/en/2026/08/somaliland-closes-black-markets-with-outcry-from-informal-local-money-changers/'
+		}
+	},
 	'wb-transnistria-1998': {
 		id: 'wb-transnistria-1998',
 		name: 'World Bank, Economic Review of the Transnistria Region (1998)',

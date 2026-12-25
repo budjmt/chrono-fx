@@ -2824,6 +2824,36 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-MDK', 1995, 'X-MDR', 2010, 'itc').ok).toBe(false);
 	});
 
+	it('values the shilling used in Somaliland, with prices of its own (R-165)', () => {
+		const table: [number, number, string][] = [
+			[1994, 50, 'D'], // the rate at its introduction
+			[1998, 3875, 'D'], // June alone
+			[2010, 6389, 'B'],
+			[2015, 7451.5, 'B'], // the middle of 7,357 and 7,546
+			[2020, 8560, 'D'], // October alone
+			[2025, 10_364, 'B']
+		];
+		for (const [y, perUsd, tier] of table) {
+			const r = run(1, 'USD', y, 'X-SOH', y, 'cti');
+			near(amount(r), perUsd, 1e-4);
+			expect(r, String(y)).toMatchObject({ tier });
+		}
+		// No single figure would mean anything for 1996, and nothing readable covers 2017.
+		for (const y of [1996, 2003, 2017]) expect(run(1, 'USD', y, 'X-SOH', y, 'cti').ok).toBe(false);
+		expect(history.lineage.find((x) => x.from === 'SOS' && x.to === 'X-SOH')).toMatchObject({
+			ratio: 100,
+			date: '1994-10-18',
+			informational: true
+		});
+		expect(history.economies['SO-SL']).toEqual({ name: 'Somaliland' });
+		near(
+			amount(run(1, 'X-SOH', 2020, 'X-SOH', 2025, 'itc')),
+			1.038 * 1.083 * 1.092 * 1.094 * 1.086,
+			1e-4
+		);
+		expect(run(1, 'X-SOH', 2012, 'X-SOH', 2025, 'itc').ok).toBe(false);
+	});
+
 	it('values four more, and fills years of the won, the kip and Yugoslavia’s money (R-024)', () => {
 		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
 		const table: [string, number, string, number, string][] = [

@@ -80,6 +80,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
+	'sl-official-rate': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'The shilling used in Somaliland, at the last official rate found; none of the other sources has it. It is not live, and its own date is shown.'
+	},
 	'prb-official': {
 		group: 'rates',
 		tier: 'A',
@@ -3490,6 +3496,36 @@ export const CONTEXT: Record<
 		tier: 'A',
 		context:
 			'The rouble used in Transnistria, by year since 2000, from the bank that issues it. Its official rate was held far below the market’s in 1998 and 1999, so the app uses the price at the bank’s currency auction for 1999 and another source for 1998.'
+	},
+	'sl-early-fx': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a dollar cost in Somaliland in single months of 1994, 1998, 1999 and 2020. No averages for those years were found.'
+	},
+	'sl-figures-fx': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Somaliland shilling by year, 2007–15, from the planning ministry’s yearbooks. They print a buying and a selling rate, and the app uses the middle.'
+	},
+	'sl-door-fx': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Somaliland shilling by year, 2021–25, from Somaliland’s own statistics as a research centre in Hargeisa quotes them.'
+	},
+	'sl-door-cpi': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Yearly inflation in Somaliland, 2021–25, from its own statistics as a research centre in Hargeisa quotes them. It is kept apart from Somalia’s.'
+	},
+	'sl-official-2026': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The official rate of the Somaliland shilling in August 2026, from a news report. The authorities were closing unlicensed money changers, who gave other rates.'
 	},
 	'wb-transnistria-1998': {
 		group: 'fx',

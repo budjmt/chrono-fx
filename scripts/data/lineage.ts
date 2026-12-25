@@ -41,6 +41,7 @@ import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { CHITA_LAW, FER_EXCHANGE, FER_SOVIET } from './sources/far-east-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 import { PRB_CHRONOLOGY_1994, PRB_CHRONOLOGY_2001 } from './sources/transnistria.js';
+import { SOMALILAND_INTRODUCED } from './sources/somaliland.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
@@ -6202,6 +6203,12 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The Congo’s ordinance of 9 January 1963 took Katanga’s francs as its own, one for one, though Katanga’s official rate had been 50 to the dollar and the Congo’s 64. Each converts by its own value, not through this link.'
+	}),
+	// R-165. Display only: the Somali shilling went on elsewhere, and each has rates of its own.
+	link('SOS', 'X-SOH', '1994-10-18', 100, 'B', {
+		...OFFICIALS('SOS → X-SOH', SOMALILAND_INTRODUCED),
+		informational: true,
+		note: 'Somali shillings were exchanged in Somaliland at 100 for one. Another account has the notes put into circulation in November 1994. Somali shillings stopped being legal tender there after 31 January 1995. Each converts by its own value, not through this link.'
 	}),
 	// R-162. The first is display only.
 	link('RUR', 'X-MDK', '1994-08-22', 100, 'A', {

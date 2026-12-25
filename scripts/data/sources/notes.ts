@@ -257,6 +257,19 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-SOH',
+		text: 'This shilling is issued by the central bank of the Republic of Somaliland, which declared independence from Somalia in 1991 and controls much of the area it claims. Israel recognised it in December 2025. Most countries recognise the area as part of Somalia, whose own currency is the Somali shilling.',
+		cites: [
+			wiki('Somaliland', [
+				'recognised by most countries as part of Somalia',
+				'upon the declaration of independence following the Somali Civil War in 1991',
+				'Israel became the first and only United Nations member state to formally recognise Somaliland',
+				'It is currently in control of the vast majority of the former State of Somaliland'
+			]),
+			wiki('Somaliland shilling', 'is the official currency of the Republic of Somaliland')
+		]
+	},
+	{
 		id: 'RUB',
 		text: 'Russia brought the rouble into circulation in Crimea on 24 March 2014, after annexing it. The UN General Assembly called on states not to recognise any change in the status of Crimea and Sevastopol.',
 		cites: [

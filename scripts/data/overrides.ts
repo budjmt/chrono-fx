@@ -766,6 +766,11 @@ export const HISTORICAL_POLITIES: Record<string, { name: string; cite: Citation 
 		name: 'Transnistria',
 		cite: book('wb-transnistria-1998', 17, 'the Transnistrian ruble depreciated sharply')
 	},
+	// The same for Somaliland (R-165): the place, not its status, and not under Somalia.
+	'X-SLD': {
+		name: 'Somaliland',
+		cite: book('sl-figures-2015', 86, 'Exchange Rate of $1 into Somaliland Shillings')
+	},
 	'X-BAB': {
 		name: 'Babylonia',
 		cite: wiki(
@@ -1006,6 +1011,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-CDK': ['Katanga'], // R-024
 	'X-MDK': ['Transnistria', 'Pridnestrovie'], // R-162
 	'X-MDR': ['Transnistria', 'Pridnestrovie'],
+	'X-SOH': ['Somaliland'], // R-165
 	'X-INB': ['Kutch', 'Cutch'],
 	'X-INL': ['Travancore'],
 	'X-INS': ['Baroda'],
@@ -15300,6 +15306,12 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'руб.',
 		cite: book('prb-vestnik-32-2002', 8, 'с 5,8237 руб. до 5,8125 руб.'),
 		note: 'Short for roubles. The Transnistrian Republican Bank approved a sign of its own on 31 May 2012, a П and a Р joined with a double stroke, which Unicode doesn’t have.'
+	},
+	// R-165
+	'X-SOH': {
+		symbol: 'Sl.Sh',
+		cite: book('sl-figures-2010', 18, 'Sl.Sh Revenue and Expenditure'),
+		note: 'Short for Somaliland shillings. The same ministry also writes Sh.Sl.'
 	},
 	// R-059
 	'X-XEP': {

@@ -22,6 +22,7 @@ import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
 import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
 import { fromPrb, PRB_CURRENCY, previousPrb } from '../../src/lib/data/rates/prb.js';
 import { addMonthly } from './monthly.js';
+import { addSomaliland, SOMALILAND_SHILLING } from '../../src/lib/data/rates/somaliland.js';
 import { utcStamp } from '../../src/lib/domain/period.js';
 import {
 	fromFawazahmed0,
@@ -92,6 +93,9 @@ async function main() {
 	}))
 		console.warn(`⚠ Market rate of ${w}`);
 
+	const old = addSomaliland(snapshot, stamp.today);
+	if (old) console.warn(`⚠ ${old}`);
+
 	const covered = Object.keys(snapshot.rates).length;
 	const coverage = covered / wanted.size;
 	const bySource = Object.values(snapshot.rates).reduce<Record<string, number>>((acc, r) => {
@@ -100,7 +104,8 @@ async function main() {
 	}, {});
 
 	console.log(`Coverage: ${covered}/${wanted.size} (${(coverage * 100).toFixed(1)}%)`, bySource);
-	if (missing.length) console.log(`Missing: ${missing.join(' ')}`);
+	const none = missing.filter((c) => c !== SOMALILAND_SHILLING);
+	if (none.length) console.log(`Missing: ${none.join(' ')}`);
 	for (const w of warnings) console.warn(`⚠ ${w}`);
 
 	if (coverage < MIN_COVERAGE) {

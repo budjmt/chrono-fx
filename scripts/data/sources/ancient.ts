@@ -115,6 +115,7 @@ import {
 	MISSING_SERIES
 } from './missing-currencies.js';
 import { TRANSNISTRIAN_CURRENCIES } from './transnistria.js';
+import { SOMALILAND_CURRENCY } from './somaliland.js';
 import { DANISH_COURANT_NOTES, SWEDISH_RIKSGALDS } from './gap-years-r024.js';
 import { TRADE_UNITS, TRADE_UNIT_CITES, TRADE_UNIT_SERIES } from './trade-units.js';
 import { cachedSheets } from './xlsx.js';
@@ -132,6 +133,7 @@ export const ANCIENT: Currency[] = [
 	...TRADE_UNITS,
 	...MISSING_CURRENCIES,
 	...TRANSNISTRIAN_CURRENCIES,
+	SOMALILAND_CURRENCY,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',

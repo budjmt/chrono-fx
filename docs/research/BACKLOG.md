@@ -203,9 +203,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | done       | Claude Code |                                              |
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | done       | Claude Code |                                              |
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
-| [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | open       |             |                                              |
+| [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 
-Next free ID: **R-165**.
+Next free ID: **R-166**.
 
 ---
 
@@ -7231,3 +7231,18 @@ The user decided on 2026-12-25 to research it. It would be described neutrally a
 - **Question:** when was it issued and at what rate to the Somali shilling, which yearly and current rates may the app use, and where was it used beside the dollar and the Somali shilling? Is there a price index?
 - **Acceptance:** S1–S5, with a current rate whose terms allow the use, or a cited last rate. Without either, record what was tried and leave the currency out.
 - **Leads, unread:** the Bank of Somaliland; FEWS NET and the World Food Programme, whose market data for Somalia may price goods in it.
+
+**Found, 2026-12-25 (Claude Code).**
+
+- **Start:** introduced on 18 October 1994 at 1 for 100 Somali shillings (Wikipedia, “Somaliland shilling”), or put into circulation that November at 50 to the dollar (Symes, “The Bank Notes of Somalia, Part 4”). Somali shillings stopped being legal tender there after 31 January 1995.
+- **Yearly rates:** the planning ministry's _Somaliland in Figures_ gives a buying and a selling rate for 2007–10 (edition 8, table 105, p. 86) and 2011–15 (2015, table 89, p. 86). The two headings are the other way round in the second, so the app uses the middle (**derived**); B. For 2021–25 the DOOR Center's summary report (November 2026, p. 5) prints the averages of _Somaliland in Figures 2026_, table 58; B, as the yearbook itself wasn't found. ISIR gives 8,660 for 2023 and 9,000 for 2024 (_2025 Budget Analysis_), 1% and 5% lower.
+- **Single months, D:** November 1994, June 1998 and June 1999 (FAO and WFP, 3 September 1999), October 2020 (_Budget Analysis 2021_, p. 5).
+- **Current rate:** the official 11,000 (buying) and 11,100 (selling) of 6 August 2026, from Radio Ergo (25 August) and Horn Diplomat (24 December); C. It is written by hand in `src/lib/data/rates/somaliland.ts` with its own date, and `pnpm data:rates` warns when it is over 180 days old.
+- **Prices:** yearly inflation for 2021–25 from the same page of the DOOR Center's report; B. The ministry's index of 2012 to January 2016 (_Report on the Development of the Consumer Price Index_, February 2016) isn't used, as nothing readable joins the two.
+- **Use beside other money:** the ministry prints rates for the birr and the Djibouti franc too, and dollars circulate through mobile money (Radio Ergo).
+
+**Not found or not readable:** 1995–97, 2000–06 and 2016–19. The Ministry of Finance is reported to give about 7,556 for 2016, 9,328 for 2017 and 10,189 for 2018 (a search engine's summary of `govsomaliland.org/uploads/files/2020/08/2020-08-28-06-16-22-8949-1598595382.pdf`, **unread**). That site returned error 522 all day and the Internet Archive was offline. Reading it would fill three years. The Bank of Somaliland's site (bankofsomaliland.com) refused or didn't answer.
+
+**FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, but its `robots.txt` closes the data site to all programs, so it isn't used. The app's own Somali shilling rate comes from the same site: see [OUTREACH.md](OUTREACH.md), no. 22.
+
+**Closed 2026-12-25 by Claude Code** (commit `R-165: Somaliland's shilling added`).

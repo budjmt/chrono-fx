@@ -3830,6 +3830,13 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **The rouble beside them:** the date, 25 November 1940, and the rates now cite the BIS (11th annual report, p. 36) and the League (p. 201).
 - **Terms:** the Estonian periodicals are free to read at DIGAR; the League's and the Federal Reserve's tables as before. Figures are cited as facts.
 
+## Somaliland's shilling (2026-12-25, R-165)
+
+- **Yearly rates, 2007–15:** _Somaliland in Figures_ (slministryofplanning.org; `robots.txt` allows all, one request a second). Shillings per US dollar, buying and selling. No terms of reuse found; figures cited as facts.
+- **Yearly rates and inflation, 2021–25:** DOOR Center, _Rising Living Costs in Somaliland: Summary Report_ (November 2026), p. 5, from _Somaliland in Figures 2026_. No terms found.
+- **Current rate:** held by hand in `src/lib/data/rates/somaliland.ts`; 11,050 on 2026-08-06.
+- **Not used:** FEWS NET's series for Hargeisa. `fdw.fews.net/robots.txt` disallows all programs, and the site asks people who want the data in bulk to write.
+
 ### Saint Pierre and Miquelon's CFA franc (2026-12-25)
 
 - **Which CFA franc:** the Central African one (`XAF`), at 1 to 1 for 1946–1972 (B); until now the app took the West African (`XOF`). Both had the same value in those years, so no figure changes.

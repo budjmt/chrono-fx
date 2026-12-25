@@ -6293,6 +6293,33 @@ export const BOOKS = {
 		file: '.cache/books/prb-fx-2004-2007.pdf',
 		offset: 0
 	},
+	'sl-figures-2010': {
+		citation:
+			'Republic of Somaliland, Ministry of National Planning and Development. Somaliland in Figures, edition 8 (2010)',
+		url: 'https://slministryofplanning.org/documents/Somaliland-infigures-Edition8-2010.pdf',
+		file: '.cache/books/sl-figures-2010.pdf',
+		offset: 0
+	},
+	'sl-figures-2015': {
+		citation:
+			'Republic of Somaliland, Ministry of National Planning and Development. Somaliland in Figures 2015',
+		url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf',
+		file: '.cache/books/sl-figures-2015.pdf',
+		offset: 4
+	},
+	'sl-budget-analysis-2021': {
+		citation: 'Somaliland Budget Analysis 2021 (published by Horn Diplomat, January 2021)',
+		url: 'https://www.horndiplomat.com/wp-content/uploads/2021/01/Somaliland-Budget-Analysis-2021.pdf',
+		file: '.cache/books/sl-budget-analysis-2021.pdf',
+		offset: 1
+	},
+	'door-living-costs-2026': {
+		citation:
+			'DOOR Center (2026). Rising Living Costs in Somaliland: Summary Report. Hargeisa, November 2026',
+		url: 'https://assets.zyrosite.com/YRqEaTsZ7G2rCq2x/rising-living-costs-in-somaliland-summary-report-OCUiLq930qwTNQDi.pdf',
+		file: '.cache/books/door-living-costs-2026.pdf',
+		offset: 0
+	},
 	'wb-transnistria-1998': {
 		citation:
 			'World Bank (1998). Republic of Moldova: Economic Review of the Transnistria Region. Report no. 17886-MD',
