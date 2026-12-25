@@ -1,5 +1,5 @@
 import { asset, resolve } from '$app/paths';
-import type { Topology } from 'topojson-specification';
+import type { BorderFile } from '#lib/components/CurrencyMap/borders.js';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type { Household, HouseholdKit } from '#lib/domain/household.js';
 import type { MapData } from '#lib/domain/map.js';
@@ -180,7 +180,7 @@ export const loadPlaces = (fetch: Fetch) =>
 	getJson<PlacesData>(fetch, PLACES_PATH, versioned(PLACES_PATH));
 
 /** One of the map's border files, by the name `MapData.borders` gives it. */
-export function loadBorders(fetch: Fetch, file: string): Promise<Topology> {
+export function loadBorders(fetch: Fetch, file: string): Promise<BorderFile> {
 	const path = BORDERS[file as keyof typeof BORDERS];
-	return getJson<Topology>(fetch, path, versioned(path));
+	return getJson<BorderFile>(fetch, path, versioned(path));
 }

@@ -1,7 +1,6 @@
 /** Draws the map onto a canvas. Everything is in CSS pixels. */
 import { geoDistance, geoGraticule10, geoPath, type GeoProjection } from 'd3-geo';
-import type { MultiLineString } from 'geojson';
-import { levelFor, type Box, type Shape } from './borders.js';
+import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 
 export interface Painted {
 	shape: Shape;
@@ -35,8 +34,8 @@ export interface Colours {
 
 export interface Scene {
 	land: Shape[];
-	/** At each level of detail. */
-	coast: MultiLineString[];
+	/** The coast of this file's land. */
+	coast: Levels | undefined;
 	painted: Painted[];
 	/** Borders of the year. */
 	time: Shape[];
@@ -139,7 +138,10 @@ export function draw(
 			: !options.globe || geoDistance(s.centre, [-lambda, -phi]) - s.reach < Math.PI / 2;
 	const trace = (shapes: Iterable<Shape>) => {
 		ctx.beginPath();
-		for (const s of shapes) if (seen(s) && s.outlines[level]) path(s.outlines[level]);
+		for (const s of shapes) {
+			const outline = seen(s) && s.outlineAt(level);
+			if (outline) path(outline);
+		}
 	};
 	const line = (colour: string, thickness: number, dash: number[] = []) => {
 		ctx.setLineDash(dash);
@@ -162,10 +164,9 @@ export function draw(
 	trace(scene.land);
 	ctx.fillStyle = colours.land;
 	ctx.fill();
-	const coast = scene.coast[level];
-	if (coast) {
+	if (scene.coast) {
 		ctx.beginPath();
-		path(coast);
+		path(scene.coast.coast(level, 'territories', 'unassigned'));
 		line(colours.grid, 0.7);
 	}
 

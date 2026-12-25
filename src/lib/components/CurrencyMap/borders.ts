@@ -1,9 +1,9 @@
 /** The border files read into shapes to draw (static/data/map/, scripts/data/build-map.ts). */
 import { geoArea, geoCentroid, geoDistance } from 'd3-geo';
 import type { Feature, MultiLineString, MultiPolygon, Position } from 'geojson';
-import { feature, mesh } from 'topojson-client';
-import { filter, filterWeight, presimplify, simplify } from 'topojson-simplify';
-import type { GeometryCollection, Topology } from 'topojson-specification';
+import { feature, mesh, transform } from 'topojson-client';
+import { planarRingArea } from 'topojson-simplify';
+import type { GeometryCollection, MultiPolygon as Arcs, Topology } from 'topojson-specification';
 import type { ShapeRef } from '#lib/domain/map.js';
 import type { Year } from '#lib/domain/types.js';
 
@@ -15,7 +15,7 @@ export type Box = [west: number, south: number, east: number, north: number];
  * How far the coarser copies are simplified, in square degrees, for views in which that is less
  * than about a pixel and a half: drawing every point of the world's coast took most of a frame's time.
  */
-const DETAILS = [0.05, 0.004, 0.0004];
+export const DETAILS = [0.05, 0.004, 0.0004];
 /** Which copy to draw at so many pixels to a degree; the last is the full one. */
 export const levelFor = (pixels: number) => {
 	const i = DETAILS.findIndex((d) => d * pixels ** 2 < 1.6);
@@ -33,22 +33,121 @@ function flatArea(ring: Position[]): number {
 	return Math.abs(sum) * Math.cos((ay * Math.PI) / 180);
 }
 
+/**
+ * A shape's name and years, and for today's borders what the build works out
+ * (scripts/data/map-detail.ts).
+ */
+export interface BorderProps {
+	id: string;
+	from?: Year;
+	to?: Year;
+	area?: number;
+	at?: [number, number];
+	box?: Box;
+}
+
+/**
+ * A border file as built: with the first level of detail each point is drawn at, a digit for each,
+ * arc after arc. Working that out took longer than all the rest of opening the map.
+ */
+export type BorderFile = Topology & { detail: string };
+
+type Geometry = Arcs<BorderProps>;
+
+/** A border file at every level of detail, from the coarsest to the full one. */
+export class Levels {
+	static readonly count = DETAILS.length + 1;
+	/** In degrees, at each level read so far; the full one first. */
+	#arcs: Position[][][] = [];
+	#coasts: MultiLineString[] = [];
+
+	constructor(readonly file: BorderFile) {
+		const { arcs, transform: scale } = file;
+		const place = transform(scale!);
+		this.#arcs[DETAILS.length] = arcs.map((arc) => arc.map((p, i) => place(p as never, i > 0)));
+	}
+
+	geometries(layer: string): Geometry[] {
+		return (this.file.objects[layer] as GeometryCollection<BorderProps>).geometries as Geometry[];
+	}
+
+	#at(level: number): Topology {
+		let i = 0;
+		this.#arcs[level] ??= this.#arcs[DETAILS.length]!.map((arc) =>
+			arc.filter(() => +this.file.detail[i++]! <= level)
+		);
+		return { type: 'Topology', objects: {}, arcs: this.#arcs[level] };
+	}
+
+	/** The parts of a shape that are large enough to draw. */
+	#kept(level: number, shape: Geometry): Geometry {
+		if (level >= DETAILS.length) return shape;
+		const topology = this.#at(level);
+		// Without the islands and enclaves this small: flattened, a ring could cover the globe.
+		const large = (ring: number[]) => {
+			const { geometry } = feature(topology, { type: 'Polygon', arcs: [ring] });
+			return planarRingArea(geometry.coordinates[0] as never) >= DETAILS[level]!;
+		};
+		return {
+			...shape,
+			arcs: shape.arcs
+				.filter(([outer]) => outer && large(outer))
+				.map(([outer, ...holes]) => [outer!, ...holes.filter(large)])
+		};
+	}
+
+	/** None where it would be too small to see. */
+	outline(level: number, shape: Geometry): Outline | undefined {
+		const kept = this.#kept(level, shape);
+		return kept.arcs.length ? feature(this.#at(level), kept) : undefined;
+	}
+
+	/** The coast: the edges that only one shape of these layers has. */
+	coast(level: number, ...layers: string[]): MultiLineString {
+		return (this.#coasts[level] ??= mesh(
+			this.#at(level),
+			{
+				type: 'GeometryCollection',
+				geometries: layers.flatMap((l) => this.geometries(l).map((g) => this.#kept(level, g)))
+			} as never,
+			(a, b) => a === b
+		));
+	}
+}
+
 export class Shape {
+	#outlines: (Outline | undefined)[] = [];
 	#area?: number;
 	#centre?: [number, number];
 	#box?: Box;
 	#reach?: number;
+	readonly ref: ShapeRef;
+	readonly from: Year;
+	readonly to: Year;
 
 	constructor(
-		readonly ref: ShapeRef,
-		/** From the coarsest to the full one; none where it would be too small to see. */
-		readonly outlines: (Outline | undefined)[],
-		readonly from: Year,
-		readonly to: Year
-	) {}
+		kind: 't' | 'r' | 'c' | 'h',
+		readonly levels: Levels,
+		readonly geometry: Geometry
+	) {
+		const props = geometry.properties!;
+		this.ref = `${kind}:${props.id}`;
+		this.from = props.from ?? -Infinity;
+		this.to = props.to ?? Infinity;
+		this.#area = props.area;
+		this.#centre = props.at;
+		this.#box = props.box;
+	}
+
+	/** At a level of detail, 0 the coarsest; none where it would be too small to see. */
+	outlineAt(level: number): Outline | undefined {
+		if (!(level in this.#outlines))
+			this.#outlines[level] = this.levels.outline(level, this.geometry);
+		return this.#outlines[level];
+	}
 
 	get outline() {
-		return this.outlines.at(-1)!;
+		return this.outlineAt(Levels.count - 1)!;
 	}
 
 	/** Its area on a sphere of radius 1. */
@@ -102,49 +201,6 @@ export class Shape {
 	}
 }
 
-const layerOf = (topology: Topology, layer: string) =>
-	topology.objects[layer] as GeometryCollection<{ id: string; from?: Year; to?: Year }>;
-
-/** A border file at every level of detail. */
-export function levelsOf(topology: Topology): Topology[] {
-	// Numbered, as the copies leave out what is too small to draw.
-	for (const object of Object.values(topology.objects))
-		(object as GeometryCollection).geometries.forEach((g, i) => (g.id = i));
-	const weighed = presimplify(topology as never) as unknown as Topology;
-	return [
-		...DETAILS.map((d) => {
-			const simple = simplify(weighed as never, d);
-			// Without the islands and enclaves this small: flattened, a ring could cover the globe.
-			return filter(simple, filterWeight(simple, d)) as unknown as Topology;
-		}),
-		topology
-	];
-}
-
-/** The coast at each level: the edges that only one shape of these layers has. */
-export const coastOf = (levels: Topology[], ...layers: string[]): MultiLineString[] =>
-	levels.map((t) =>
-		mesh(
-			t,
-			{
-				type: 'GeometryCollection',
-				geometries: layers.flatMap((l) => layerOf(t, l).geometries)
-			} as never,
-			(a, b) => a === b
-		)
-	);
-
-export function shapesOf(levels: Topology[], layer: string, kind: 't' | 'r' | 'c' | 'h'): Shape[] {
-	const copies = levels.map(
-		(t) => new Map(feature(t, layerOf(t, layer)).features.map((f) => [f.id, f as Outline]))
-	);
-	return [...copies.at(-1)!.values()].map((full) => {
-		const p = full.properties as { id: string; from?: Year; to?: Year };
-		return new Shape(
-			`${kind}:${p.id}`,
-			copies.map((c) => c.get(full.id)),
-			p.from ?? -Infinity,
-			p.to ?? Infinity
-		);
-	});
-}
+/** A layer of a border file. */
+export const shapesOf = (levels: Levels, layer: string, kind: 't' | 'r' | 'c' | 'h'): Shape[] =>
+	levels.geometries(layer).map((g) => new Shape(kind, levels, g));

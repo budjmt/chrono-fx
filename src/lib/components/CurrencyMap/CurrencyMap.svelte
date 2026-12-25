@@ -26,8 +26,7 @@
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
-	import { coastOf, levelsOf, Shape, shapesOf } from './borders.js';
-	import type { MultiLineString } from 'geojson';
+	import { Levels, Shape, shapesOf } from './borders.js';
 	import type { Label, Painted, Scene } from './draw.js';
 	import MapView from './MapView.svelte';
 	import PlaceList from './PlaceList.svelte';
@@ -69,7 +68,7 @@
 		unassigned: Shape[];
 		regions: Shape[];
 		disputed: Shape[];
-		coast: MultiLineString[];
+		levels: Levels;
 	}>();
 	/** The border files read so far, by name. */
 	let files = $state.raw<Record<string, Shape[]>>({});
@@ -79,13 +78,13 @@
 		failed = false;
 		try {
 			const [m, t] = await Promise.all([loadMap(fetch), loadBorders(fetch, 'today')]);
-			const levels = levelsOf(t);
+			const levels = new Levels(t);
 			today ??= {
 				territories: shapesOf(levels, 'territories', 't'),
 				unassigned: shapesOf(levels, 'unassigned', 't'),
 				regions: shapesOf(levels, 'regions', 'r'),
 				disputed: shapesOf(levels, 'disputed', 't'),
-				coast: coastOf(levels, 'territories', 'unassigned')
+				levels
 			};
 			map = byEntry(m, (id) => index.entry(id));
 		} catch {
@@ -204,7 +203,7 @@
 			(t) =>
 				(files = {
 					...files,
-					[e.file]: shapesOf(levelsOf(t), 'states', e.from >= 1886 ? 'c' : 'h')
+					[e.file]: shapesOf(new Levels(t), 'states', e.from >= 1886 ? 'c' : 'h')
 				}),
 			() => (failed = true)
 		);
@@ -220,6 +219,17 @@
 			(s) => s.ref
 		)
 	);
+
+	// ── After the first drawing ──────────────────────────────────────────────
+	/** The list beside the map comes whole once the map is there: its first rows are all that shows. */
+	const FIRST_ROWS = 14;
+	let drawn = $state(false);
+	$effect(() => {
+		if (!view || drawn) return;
+		// The frame that draws it, and what follows.
+		const frame = requestAnimationFrame(() => setTimeout(() => (drawn = true)));
+		return () => cancelAnimationFrame(frame);
+	});
 
 	const css = ({ hue, shade, chroma = 1 }: CurrencyColour) =>
 		`oklch(calc(${theme.l} + ${shade}) calc(${theme.c} * ${chroma}) ${hue})`;
@@ -357,7 +367,7 @@
 
 	const scene = $derived.by((): Scene => ({
 		land: today ? [...today.territories, ...today.unassigned] : [],
-		coast: today?.coast ?? [],
+		coast: today?.levels,
 		painted: layered,
 		time: layers.time ? ofTheYear : [],
 		today: layers.today && era?.file !== 'today' ? (today?.territories ?? []) : [],
@@ -627,7 +637,7 @@
 						{/if}
 					{:else}
 						<ul class="all">
-							{#each used as [c, areas] (c.id)}
+							{#each drawn ? used : used.slice(0, FIRST_ROWS) as [c, areas] (c.id)}
 								<li>
 									<button type="button" onclick={() => choose(c.id)}>
 										<CurrencyIcon currency={c} view="inside" size="1.9rem" />
@@ -827,6 +837,11 @@
 		display: flex;
 		gap: 0.55rem;
 		padding: 0.3rem 0;
+	}
+	/* Rows out of view aren't laid out. */
+	.all li {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 3.4rem;
 	}
 	.all button {
 		display: flex;

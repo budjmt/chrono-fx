@@ -45,6 +45,8 @@ import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
 import { STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
+import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
+import { withDetail, withMeasures } from './map-detail.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -523,55 +525,61 @@ async function main() {
 		['1500', 1500, 1799, 0.015],
 		['1800', 1800, 1885, 0.01]
 	];
-	const save = (name: string, topo: Topology) => {
+	const save = (name: string, topo: BorderFile) => {
 		const { json } = writeDataFile(resolve(OUT, `${name}.json`), 'map', topo as never);
 		console.log(`  ${name}: ${(json.length / 1024).toFixed(0)} KB`);
 	};
 	save(
 		'today',
-		borders(
-			{
-				territories: layer(territories),
-				regions: layer(regions),
-				unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
-				// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
-				disputed: disputed
-					.filter(
-						(f) =>
-							!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
-							!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
-					)
-					.map((f) => ({
-						shape: f.geometry,
-						props: { id: String(f.properties.BRK_NAME ?? f.properties.NAME) }
-					}))
-			},
-			0.002
+		withMeasures(
+			borders(
+				{
+					territories: layer(territories),
+					regions: layer(regions),
+					unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
+					// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
+					disputed: disputed
+						.filter(
+							(f) =>
+								!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
+								!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
+						)
+						.map((f) => ({
+							shape: f.geometry,
+							props: { id: String(f.properties.BRK_NAME ?? f.properties.NAME) }
+						}))
+				},
+				0.002
+			)
 		)
 	);
 	save(
 		'1886',
-		borders(
-			{
-				states: states.map(({ code, from, to, shape }) => ({
-					shape,
-					props: { id: String(code), from, to }
-				}))
-			},
-			0.004
+		withDetail(
+			borders(
+				{
+					states: states.map(({ code, from, to, shape }) => ({
+						shape,
+						props: { id: String(code), from, to }
+					}))
+				},
+				0.004
+			)
 		)
 	);
 	for (const [name, from, to, detail] of eras)
 		save(
 			name,
-			borders(
-				{
-					states: polities
-						.filter((p) => p.from <= to && p.to >= from)
-						.map((p) => ({ shape: p.shape, props: { id: p.name, from: p.from, to: p.to } }))
-				},
-				detail,
-				2e4
+			withDetail(
+				borders(
+					{
+						states: polities
+							.filter((p) => p.from <= to && p.to >= from)
+							.map((p) => ({ shape: p.shape, props: { id: p.name, from: p.from, to: p.to } }))
+					},
+					detail,
+					2e4
+				)
 			)
 		);
 

@@ -213,6 +213,8 @@
 			const { width, height } = element.getBoundingClientRect();
 			if (!width || !height) return;
 			const ratio = Math.min(devicePixelRatio || 1, 2);
+			// The observer's first call, as the map opens: setting the same size would clear the drawing.
+			if (width === size.width && height === size.height && ratio === size.ratio) return;
 			element.width = Math.round(width * ratio);
 			element.height = Math.round(height * ratio);
 			const [from, at] = [size, base];
