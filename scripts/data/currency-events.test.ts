@@ -317,18 +317,21 @@ describe('currency events (R-100)', () => {
 			tier: 'B',
 			source: 'event-infobiro'
 		});
-		// The days of 1993 rest on Liganda's table alone, which names no source: C.
-		expect(find('BAD', '1993-04-11')).toMatchObject({
-			kind: 'devaluation',
-			rate: 30_000,
-			tier: 'C'
-		});
-		expect(find('BAD', '1993-06-17')).toMatchObject({
-			kind: 'devaluation',
-			rate: 650_000,
-			against: 'DEM',
-			tier: 'D'
-		});
+		// The National Bank's official rates, from Kreso (1997) through a thesis. Liganda's two pegs of 1993
+		// (30,000 and 650,000) are gone: the bank had 6,800 in April 1993, and 650,000 only in June 1994.
+		for (const [day, rate, tier] of [
+			['1992-10-22', 550, 'B'],
+			['1993-02-08', 2240, 'B'],
+			['1994-01-01', 120_000, 'C']
+		] as const)
+			expect(find('BAD', day)).toMatchObject({
+				kind: 'devaluation',
+				rate,
+				against: 'DEM',
+				tier
+			});
+		expect(find('BAD', '1993-04-11')).toBeUndefined();
+		expect(find('BAD', '1993-06-17')).toBeUndefined();
 		expect(find('YUM', '1994-01-24')).toMatchObject({ kind: 'peg', rate: 1, against: 'DEM' });
 		expect(find('X-ITR', '1865')).toMatchObject({ kind: 'inconvertible', tier: 'B' });
 		expect(find('YUR', '1992-07-01')).toMatchObject({

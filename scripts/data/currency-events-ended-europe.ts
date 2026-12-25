@@ -1492,45 +1492,56 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'35.000 dinara za 100 njemačkih marki',
 				'stotinu maraka plaćalo 50.000 bosanskih dinara'
 			),
-			d('goodhart-1995', 'pegged to the German mark at 350 to 1 (Reuters, 15 August 1992)')
+			d('goodhart-1995', 'pegged to the German mark at 350 to 1 (Reuters, 15 August 1992)'),
+			b('schrotenboer-2014', 92, '17-8-1992 350 580.23')
 		],
 		{ rate: 350, against: 'DEM' }
 	),
-	// C: Liganda names no source for its rates. A court and the IMF bear out its other Bosnian dates. The
-	// 30,000 has a second source, the newspaper; its day has none.
-	// The 650,000 is at D: it has no other source, its day is the day Belgrade devalued to 667,555, and
-	// Liganda's rate before these two (level with the Yugoslav dinar) was wrong (R-125's report).
+	// The National Bank's official rates, from Kreso (1997) through a thesis. They replaced Liganda's two
+	// pegs of 1993 (30,000 and 650,000), which name no source and don't fit them (R-125's report). Only the
+	// first step and the two that more than doubled the mark's price are marked.
 	ended(
 		'BAD',
-		'1993-04-11',
+		'1992-10-22',
 		'devaluation',
-		'C',
-		'Officially fixed at 30,000 to the Deutsche Mark. It had started at 350 in August 1992.',
-		[
-			d('liganda-ba', "11.04.1993 Fixed German Mark at 1 : 30'000"),
-			d('infobiro-front-slobode-1993', 'košta 0,20 DM ili prema sadašnjem kursu 6.000 dinara')
-		],
-		{ rate: 30_000, against: 'DEM' }
+		'B',
+		'The first of many devaluations: the official rate went from 350 to 550 to the Deutsche Mark.',
+		[b('schrotenboer-2014', 92, '22-10-1992 550 777.99')],
+		{ rate: 550, against: 'DEM' }
 	),
 	ended(
 		'BAD',
-		'1993-06-17',
+		'1993-02-08',
 		'devaluation',
-		'D',
-		'Devalued from 30,000 to 650,000 to the Deutsche Mark, by one table that names no source. That autumn the rate differed by region, from 65,000 to 450,000. In March 1994 it was 500,000 in Sarajevo.',
+		'B',
+		'The official rate went from 892 to 2,240 to the Deutsche Mark, the steepest of nine steps that year. By May it was 10,000, but a Tuzla newspaper counted 30,000.',
 		[
-			d(
-				'liganda-ba',
-				"11.04.1993 Fixed German Mark at 1 : 30'000",
-				"17.06.1993 Fixed German Mark at 1 : 650'000"
+			b('schrotenboer-2014', 92, '4-1-1993 892', '8-2-1993 2,240 3,684.80', '3-5-1993 10,000'),
+			d('infobiro-front-slobode-1993', 'košta 0,20 DM ili prema sadašnjem kursu 6.000 dinara')
+		],
+		{ rate: 2240, against: 'DEM' }
+	),
+	// C: the table has nothing between 30 August and this, so the rate may have changed before it.
+	ended(
+		'BAD',
+		'1994-01-01',
+		'devaluation',
+		'C',
+		'Officially 120,000 to the Deutsche Mark, from 35,000 at the end of August. Regions had set rates of their own in between, from 65,000 to 450,000. By June it was 650,000.',
+		[
+			b(
+				'schrotenboer-2014',
+				92,
+				'30-8-1993 35,000',
+				'1-1-1994 120,000 204,480.00',
+				'1-6-1994 650,000'
 			),
 			d(
 				'infobiro-oslobodjenje-1993',
 				'kurs marke u tuzlanskoj regiji bio 65 hiljada za marku, u zeničkoj je bio 450 hiljada'
-			),
-			d('fbis-vjesnik-1994', 'One mark is worth 500,000 dinars in coupons')
+			)
 		],
-		{ rate: 650_000, against: 'DEM' }
+		{ rate: 120_000, against: 'DEM' }
 	),
 	ended(
 		'BAN',

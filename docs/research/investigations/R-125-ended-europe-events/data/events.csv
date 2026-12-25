@@ -1,8 +1,9 @@
 currency,date,kind,rate,against,tier,sources,text
 ALK,1947,peg,50,USD,A,bank-of-albania-history p. 88,"The new lek was set at 50 to the US dollar, in July."
-BAD,1992-08-17,peg,350,DEM,B,infobiro-male-ratne-novine-1992; infobiro-front-slobode-1992; goodhart-1995,"Its new notes came out, at an official 350 to the Deutsche Mark. The black market in Tuzla asked 500."
-BAD,1993-04-11,devaluation,30000,DEM,C,liganda-ba; infobiro-front-slobode-1993,"Officially fixed at 30,000 to the Deutsche Mark. It had started at 350 in August 1992."
-BAD,1993-06-17,devaluation,650000,DEM,D,liganda-ba; infobiro-oslobodjenje-1993,"Devalued from 30,000 to 650,000 to the Deutsche Mark, by one table that names no source. That autumn the rate differed by region, from 65,000 to 450,000."
+BAD,1992-08-17,peg,350,DEM,B,infobiro-male-ratne-novine-1992; infobiro-front-slobode-1992; goodhart-1995; schrotenboer-2014,"Its new notes came out, at an official 350 to the Deutsche Mark. The black market in Tuzla asked 500."
+BAD,1992-10-22,devaluation,550,DEM,B,schrotenboer-2014,"The first of many devaluations: the official rate went from 350 to 550 to the Deutsche Mark."
+BAD,1993-02-08,devaluation,2240,DEM,B,schrotenboer-2014; infobiro-front-slobode-1993,"The official rate went from 892 to 2,240 to the Deutsche Mark, the steepest of nine steps that year. By May it was 10,000, but a Tuzla newspaper counted 30,000."
+BAD,1994-01-01,devaluation,120000,DEM,C,schrotenboer-2014; infobiro-oslobodjenje-1993,"Officially 120,000 to the Deutsche Mark, from 35,000 at the end of August. Regions had set rates of their own in between, from 65,000 to 450,000. By June it was 650,000."
 BAN,1994-07-15,peg,100,DEM,A,imf-areaer-1996 p. 63; liganda-ba,"The new dinar was pegged at 100 to the Deutsche Mark from its start."
 BGM,1952-05-12,peg,6.8,USD,B,Wikipedia “Bulgarian lev”,"The new lev was pegged at 6.80 to the US dollar."
 BYB,1995,peg,11500,USD,B,nbrb-usd-1995; kommersant-1996-01-18,"Held at 11,500 to the US dollar through the year. The rate had hardly moved since January."

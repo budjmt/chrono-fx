@@ -5,8 +5,8 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 115 events: 109 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 41 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
-changes of standard. Of these, 33 are tier A, 80 tier B, 1 tier C and 1 tier D. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 116 events: 110 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 42 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
+changes of standard. Of these, 33 are tier A, 82 tier B and 1 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
 The other 12 have none. The reasons are below: for 11 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
@@ -97,6 +97,29 @@ Nothing here changes an event or a tier: none of these is the National Bank's ra
 - **Two books that may have the rates**, neither readable online: Sead Kreso, _Novac Bosne i Hercegovine: od BHD do novog novca BiH_ (1997), which the regional catalogue [COBISS](https://plus.cobiss.net/) lists at 9 libraries; and the governor's book. The transcript does not name it. His _Tranzicija samoupravnog socijalizma …_ (2000) is in Google Books, but a search inside it for "dinar" finds nothing, so it is probably another.
 - Hanke and Krus's _World Hyperinflations_ refused the request (403) at both addresses tried. It gives inflation, not exchange rates.
 
+## Bosnia's official rates, found through a work that cites Kreso (2026-12-25)
+
+**The rates are found, and Liganda's two pegs of 1993 are gone from the app.** The user suggested looking for works that cite Kreso's _Novac Bosne i Hercegovine_ (1997), which can't be read online. Google Scholar lists six such works. One, I. G. Lubberman-Schrotenboer's thesis on payments in wartime (Tilburg, 2014, [open repository](https://repository.tilburguniversity.edu/bitstreams/b09a3d75-10b6-4e7c-b156-dbdccc963646/download)), prints his table: "Official exchange rates of the National Bank of Bosnia and Herzegovina" (table 5.4, p. 92). It was checked on the page image. The dinar's part is in [data/bosnia-official-rates.csv](data/bosnia-official-rates.csv).
+
+| Day | Dinars to the mark, National Bank | Liganda |
+| --- | --------------------------------- | ------- |
+| 17 August 1992 | 350 | "variable" |
+| 13 April 1993 | 6,800 | 30,000 (from 11 April) |
+| 25 May to 30 August 1993 | 18,250, then 35,000 | 650,000 (from 17 June) |
+| 1 January 1994 | 120,000 | 650,000 |
+| 1 June 1994 | 650,000 | 650,000 |
+
+- **Why the table is believed:** Kreso was finance minister from October 1993 to July 1994 ([University of Sarajevo](https://fpn.unsa.ba/b/wp-content/uploads/2021/12/8.3.-Prijedlog-dodijele-pocasnog-zvanja-prof.-emeritus.pdf)). Its 350 is in two newspapers. Its rates for early 1992 (65, 84.20, 85 and 200) are Yugoslavia's official ones, within a day of the National Bank of Serbia's file. May 1993's average wage, 471,756 dinars, is 32 marks at 14,500 (derived); at Liganda's rate June's was 0.74.
+- **Liganda's 650,000** is right as a rate and wrong by a year: it is June 1994's. The 30,000 matches a Tuzla newspaper of May 1993, when the bank had 10,000 to 14,500. It may be a regional rate (inference).
+- **Tier B, not A:** the table is read at second hand, and Kreso's book has not been seen.
+- **Events:** the first step (22 October 1992, 550) and the two that more than doubled the mark's price (8 February 1993, 2,240; 1 January 1994, 120,000). R-100 leaves out the small moves of a crawl; where to draw the line is a judgement. The last is at C: the table has nothing between 30 August and 1 January, so the rate may have changed earlier.
+- **The yearly rate for 1994** stays at 650,000 and D, now as an estimate between the newspapers' 500,000 (March) and 2 million (July). The official rate was that only from 1 June.
+- **Odd in the table:** 762,075 to the dollar on 4 April 1994 is 1.69 times 450,000, the mark's rate for 1 May, not 300,000. And a row dated 14 March 1992 stands after 13 April, probably for 14 April. Neither touches an event.
+- **The market was dearer:** A. Sulejmanagić ([_Dinar_ 22, 2004](<https://www.serbianmedievalcoins.com/resources/Numizmaticki%20Casopis%20Dinar%20(22).pdf>), p. 66) values the Sarajevo coupons in circulation. That makes about 5,700 dinars to the mark at the end of 1992 and at most 290,000 at the end of 1993 (derived), against an official 750 and, on 1 January 1994, 120,000. He and Kreso both have 100,000 to 600,000 by district at one time.
+- **The mark as legal tender:** Sulejmanagić dates it to July 1994 (p. 67), as _Večer_ does. The governor's book has autumn 1993.
+- **Also read:** D. Donlagić in a Bamberg seminar volume (2003) cites Kreso only on the currency board. The other works found were not read: two articles on the currency board, a textbook on finance (Dautbašić, 2001) and a research volume of 2007.
+- **For R-028:** the table answers its question on Bosnia's rates of 1992–93. No yearly rate was added: the official rate averages about 18,500 to the mark over 1993 (derived, by days), but the market's was several times that.
+
 ## Sources
 
 | Source | Used for | Terms |
@@ -114,7 +137,8 @@ Nothing here changes an event or a tier: none of these is the National Bank's ra
 | _Gridario_ of the prince de Ligne, governor of Milan (1678), Biblioteca Digitale Lombarda | The Milanese lira, 2 April 1678, A | Public domain text; a copy of three pages is in the cache only |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
 | Infobiro, the press archive of Mediacentar Sarajevo: _Male ratne novine_ and _Front slobode_, 1992–93 | The Bosnian dinar, 1992, B; a second source for its rate of April 1993 | For education and non-commercial use; short quotes, the text is in the cache only |
-| Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
+| Liganda, “Monetary History: Bosnia-Herzegovina” | The new Bosnian dinar's peg of 1994 | Short quotes |
+| Lubberman-Schrotenboer, thesis (Tilburg, 2014), table 5.4, after Kreso (1997) | The Bosnian dinar's official rates, 1992–94 | © the author, open repository; figures and short quotes |
 | FBIS, _Daily Report: East Europe_, 1992–94, archive.org | The Bosnian dinar in 1994 | A US government publication, but the articles are their papers' copyright; short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
 | Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
@@ -238,6 +262,8 @@ debased by law. None has a rate field, as none is against another currency of th
 - **Serbia, now 29 May 1941:** Geldscheine-Online gives the ordinance's date and its gold value, 0.017921 g, a twentieth of the Reichsmark's 0.358423 g (derived). The BIS has the new parity by June.
 
 ## Bosnia's rates of 1993 (added 2026-12-24)
+
+**Overtaken on 2026-12-25: the National Bank's own rates were found, and both events below were removed ([here](#bosnias-official-rates-found-through-a-work-that-cites-kreso-2026-12-25)).** What follows, and the later sections on Bosnia, record the search.
 
 **Partly overtaken on 2026-12-25 ([below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)):** the 30,000 now has a second source, and the starting rate was found.
 
@@ -407,11 +433,7 @@ _Oslobođenje_ now has its own [digital archive](https://80godina.ba/), with a s
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
   La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. No library's digital copy was found (2026-12-25). Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
-- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest are the National Bank's own rate lists, item IV of the decision in _Službeni list RBiH_ 13/92, and _Oslobođenje_'s [archive](https://80godina.ba/) once its server answers (it may need a login), or its paper issues in Berlin and Regensburg; the gazette's publisher's [site](https://sluzbenilist.ba/Docs)
-  starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The FBIS translations have none ([above](#bosnia-in-the-american-translations-of-the-press-2026-12-25)). Kreso's _Novac Bosne i Hercegovine_ (1997), on paper only, is the most promising book ([above](#bosnia-in-the-hague-tribunals-transcripts-2026-12-25)). The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
-  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. The ILO's monthly table
-  of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
-  _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
+- For Bosnia's dinar: Kreso's _Novac Bosne i Hercegovine_ (1997) itself, on paper in 9 libraries ([COBISS](https://plus.cobiss.net/)), to check table 5.4 of the thesis that copies it and to fill September to December 1993 ([above](#bosnias-official-rates-found-through-a-work-that-cites-kreso-2026-12-25)).
 
 ## Checks
 

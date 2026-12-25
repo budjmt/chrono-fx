@@ -9755,19 +9755,16 @@ export const FX_PEGS: Peg[] = [
 		cite: wiki('Portuguese Guinean escudo', 'It was equal to the Portuguese escudo')
 	},
 	{
-		// January to mid-July 1994. 1993 had two pegs (30,000 from 11 April, 650,000 from 17 June) after
-		// others not known in full (it started at 350 on 17 August 1992), so it has no yearly average.
+		// January to mid-July 1994, an estimate between the newspapers' rates of March and July. The official
+		// rate, 120,000 in January, was 650,000 from 1 June (R-125: table 5.4, after Kreso 1997). 1993 has no
+		// yearly rate: the official one had nine steps, and regions set their own.
 		id: 'BAD',
 		to: 'DEM',
 		ratio: 650_000,
 		years: [1994, 1994],
 		tier: 'D',
-		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Newspapers had the mark at 500,000 dinars in Sarajevo in March and at 2 million in July. It circulated only in government-held areas. The official figure rests on one table that names no source.',
-		cite: {
-			citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
-			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
-			quote: "17.06.1993 Fixed German Mark at 1 : 650'000"
-		}
+		note: 'Derived from the Deutsche Mark’s rate, an estimate for January to mid-July: 650,000 dinars to the mark, the official rate from June. In January it was 120,000. Newspapers had the mark at 500,000 dinars in Sarajevo in March and at 2 million in July. It circulated only in government-held areas.',
+		cite: book('schrotenboer-2014', 92, '1-6-1994 650,000 1,068,275.00')
 	},
 	{
 		// The same peg as the next entry, when the parallel market was far from it.

@@ -3738,6 +3738,22 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-125. Its table 5.4 (p. 92) is of the National Bank's official rates, from Kreso's Novac Bosne i
+	// Hercegovine (Sarajevo: Jež, 1997), which has not been read.
+	'schrotenboer-2014': {
+		citation:
+			'Lubberman-Schrotenboer, I. G. (2014). Dynamics of payments, conflict and economic activity: Case studies of Bosnia and Herzegovina and Serbia (PhD thesis). Tilburg University',
+		url: 'https://research.tilburguniversity.edu/en/publications/dynamics-of-payments-conflict-and-economic-activity-case-studies-/',
+		file: '.cache/books/schrotenboer-2014.pdf',
+		offset: 19
+	},
+	'sulejmanagic-2004': {
+		citation:
+			'Sulejmanagić, A. (2004). Novčane prilike u Bosni i Hercegovini u periodu od početka 1992. do uvođenja konvertibilne marke. Dinar (Belgrade), 22, 64–68',
+		url: 'https://www.serbianmedievalcoins.com/resources/Numizmaticki%20Casopis%20Dinar%20(22).pdf',
+		file: '.cache/books/dinar-22-2004.pdf',
+		offset: 0
+	},
 	// R-122. Read on the page images; the fixes put right slips in the text layer.
 	'bianchini-sicilia-v2': {
 		citation:

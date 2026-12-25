@@ -1415,11 +1415,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([1992, 1993, 1994].map((y) => tierAt(ba, y))).toEqual(['D', 'D', 'D']);
 		// 10,000 old dinars to a new one.
 		near(amount(run(10_000, 'BAD', 1993, 'BAN', 1995)), 8.8 * 0.88, 0.001);
-		// The official pegs of 1994, before and after the July reform.
+		// 1994, before the July reform (an estimate, the official rate of June) and after it.
 		near(amount(run(650_000, 'BAD', 1994, 'DEM', 1994)), 1, 0.001);
-		expect(history.fx.BAD!.segments[0]![3]).toBe('D'); // one table, which names no source
+		expect(history.fx.BAD!.segments[0]![3]).toBe('D'); // between newspapers' 500,000 and 2 million
 		near(amount(run(100, 'BAN', 1994, 'DEM', 1994)), 1, 0.001);
-		// 1993 had two pegs and no yearly average.
+		// 1993: the official rate had nine steps and the market was far from it, so no yearly rate.
 		expect(run(1, 'BAD', 1993, 'USD', 1993)).toMatchObject({ reason: 'no-history-rate' });
 	});
 

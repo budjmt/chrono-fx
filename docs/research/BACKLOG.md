@@ -1572,6 +1572,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
 - **The rate of 1975** was already there: until February 1976 the money was the escudo (`GWE`, 25.54), not the peso.
 - **Hungary 1946–52** fitted to Marton (2012), table 3, p. 381 (100, 151 and 262). Clio Infra's 271 parts from it after 1949.
   1946 is still 3.7 times 1938.
+- **Found later (R-125, 2026-12-25):** Bosnia's official rates from August 1992 to June 1994 ([table](investigations/R-125-ended-europe-events/data/bosnia-official-rates.csv)). The dinar was not at par with
+  Yugoslavia's, as the next point has it. Whether 1992 and 1993 get a yearly rate is open: the market's was several times the official one.
 - **Dropped:** Bosnia in 1992: no rate found beyond Liganda's "variable"; from July the dinar was the Yugoslav one, 10 to 1. A
   yearly 1945 for Hungary: estimates run from 2,609 to 3,780 times August 1939, and an average would mostly show December.
 - **The peso's market rate 1984–86 and 1991–92** (commit `R-028: …`): three times the official rate in 1984 and 1985 (World Bank 1987, D); 170.0, 22.0 and 8.1% over it in 1986,
@@ -6453,9 +6455,9 @@ YUR.
   findings that follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence
   question or a choice between two defensible sources goes to the user first.
 
-**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 115 events are in the app, for 64 of the 76
-currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (33 at A, 80 at B, 1 at C, 1 at D). The report gives the reason for each of the other 12:
-11 have nothing to mark, and in one no step stands out. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: an official source for Bosnia's rates of 1993, at C and D from Liganda (a newspaper bears out the first of the two). The gazette for 1993, searched in Google Books on 2026-12-25, points to the National Bank's own rate lists and gives no figure. The American translations of the press, searched the same day, have none for 1993, but give 500,000 to the mark in March 1994. The Hague tribunal's transcripts and the US Treasury's lists for 1993 have no official rate either; Kreso's _Novac Bosne i Hercegovine_ (1997) is the book to try, on paper (2026-12-25).
+**Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 116 events are in the app, for 64 of the 76
+currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (33 at A, 82 at B, 1 at C). The report gives the reason for each of the other 12:
+11 have nothing to mark, and in one no step stands out. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Bosnia's official rates of 1992–94 were found on 2026-12-25, in a thesis that prints Kreso's table of the National Bank's rates; they replaced Liganda's two pegs of 1993, which were wrong. Still open: Kreso's book itself, on paper.
 
 <a id="r-126"></a>
 
