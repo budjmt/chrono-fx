@@ -21,7 +21,7 @@ then asked for enough market rates to make the transition from the official rate
 | 1987 | 1.00, C | 1.5 | C | **Derived** from the IMF's 1.3 early in the year and in April/May, 1.45 about July and 2 toward the end (T1–T3) |
 | 1988 | 1.00, C | 2.1 | C | **Derived** from 2 in May, 2.3 in October and 2.2 at the end (T4–T6) |
 | 1989 | 1.00, C | 2.4 | C | **Derived** from 2.5 in January, 2.3 in August and about 2.5 at the end (T7–T9) |
-| 1990 | 1.00, C | 5 | D | **Derived**: interpolated from 2.5 at the end of 1989 (T9) to 8 in January 1991 (Q01). The one reading inside the year (T16) is left out |
+| 1990 | 1.00, C | 5 | D | **Derived**: interpolated from 2.5 at the end of 1989 (T9) to 8 in January 1991 (Q01). Readings inside the year: 2.5 in February–March (T17); T16 and T18 are left out |
 | 1991 | 1.00, C | 8 | C | AFP's 8 in January (Q01), the BBC's 8 in May (T15), and the midpoint of the 6–10 reported for the year (T10) |
 | 1992 | none | 6.5 | C | The IMF staff's own estimate of the year's average (T12) |
 | 1993 | none | 33 | D | **Derived**: interpolated from 28.5 in the first quarter (T12) to 43 in mid-1994 (T13) |
@@ -50,6 +50,9 @@ Quotations with a tick were checked against the page image. The rest were read f
 | T11 | IMF, EBS/92/89, status report (20 May 1992) | About spring 1992 | 6.5–8.5 | "with the exchange rate for the U.S. dollar fluctuating between Lib$6.5-8.5" | p. 3 (PDF p. 5) | ✓ |
 | T15 | BBC World Service, "Focus on Africa", in FBIS Daily Report: Sub-Saharan Africa, FBIS-AFR-91-098 | 14 May 1991 | 8 | "Liberian dollars are trading eight to one against U.S. dollars—more than triple the black market rate before the conflict" | p. 29 (PDF p. 32) | ✓ |
 | T16 | US Bureau of Mines, _Minerals Yearbook 1990_, vol. III, Africa | Toward the end of 1990 | over 1,000 (not used) | "Toward yearend, the U.S. dollar traded for well in excess of L$1,000.00 on the parallel market, compared with about L$2.50 at yearend 1989." | p. 117 (PDF p. 126) | ✓ |
+| T17 | _The Mirror_ (Monrovia), 20 February – 4 March 1990, in FBIS Daily Report Supplement, FBIS-AFR-90-095-S | February–March 1990 | 2.5 | "on the black market (also referred to as the parallel market), the US-dollar goes at two point five Liberian dollar" | p. 78 (PDF p. 82) | ✓ |
+| T18 | _World Currency Yearbook_, 27th ed. (1996) | End of 1990 | 3.25 (not used) | "the premium rose to near 150% in 1989 and 225% in 1990" | p. 109, Internet Archive preview | ✓ |
+| T19 | Huband, M. (1998). _The Liberian Civil War_. London: Frank Cass | About mid-July 1990 | no rate given | "black-market rate had been devalued one thousand per cent in six days against the US dollar" | p. 155, Internet Archive preview | ✓ |
 | T12 | IMF, EBS/93/142, status report (23 August 1993) | 1992; first quarter of 1993 | 6.5; 27–30 | "the parallel rate depreciated to Liberian $27-30 per U.S. dollar, compared with an estimated $6.5, on average, in 1992" | p. 2 (PDF p. 4) | ✓ |
 | T13 | IMF, EBS/94/165, review (19 August 1994) | Mid-1994 | about 43 | "the parallel rate of the Liberty to the U.S. dollar is about 43:1" | p. 4 (PDF p. 6) | ✓ |
 | T14 | IMF, EBS/95/19, review (17 February 1995) | October–November 1994 | 51 | "traded at a rate of 51:1 in the parallel market during October-November 1994" | p. 2 (PDF p. 3) | ✓ |
@@ -80,12 +83,22 @@ Why the printed figure is not believed (checked 2026-12-24):
 
 - **Size.** The IMF has about L$115.5 million of the L$5 coins exchanged for notes in July and August 1989 (T8's paper, p. 28). At 1,000 to the dollar those notes would
   be worth about US$115,500 in all (**derived**: 115.5 million ÷ 1,000); at 10, US$11.6 million.
-- **The weeks after.** AFP's 8 to the dollar (Q01) is in a report of the finance minister's news conference of 24 January 1991, on an economy "in ruins". It mentions no
-  collapse to 1,000 and no recovery from one. The BBC in May 1991 calls 8 "more than triple" the rate before the war (T15).
+- **The weeks after.** AFP's 8 to the dollar (Q01) is in a report of the finance minister's news conference of 24 January 1991, on an economy "in ruins". It mentions no rate near 1,000. The BBC in May 1991 calls 8 "more than triple" the rate before the war (T15).
 - **The same office.** The next yearbook's footnote, in nearly the same words, gives L$6.00 to L$10.00 for 1991 (T10).
 - **How it could arise** (inference): these footnotes write rates to the cent (L$2.50, L$10.00). "L$10.00" without its point is 1000, which an editor could set as 1,000.00.
 
-No other report of the rate in late 1990 was found. The US Treasury's _Reporting Rates of Exchange_ have the official 1.000 at the end of 1990. The fall of "85 percent overnight" in
+**A search for a second source at 10 (2026-12-24) found none**, but three other readings for 1990:
+
+- **2.5 in February–March** (T17), from a Monrovia newspaper: the rate had not moved before the war reached the city.
+- **A crash in July** (T19). Huband, a reporter in Monrovia, has the black-market rate "devalued one thousand per cent in six days", just before 20 July. He gives no rate. Taken as ten or
+  eleven times 2.5 it would be about 25 to 28 (**derived**, and a loose phrase), so the rate did collapse for a time. By January it was 8. The yearbook's "1,000" may
+  come from a report of this "thousand per cent" rather than from a lost decimal point (inference).
+- **3.25 at the end of the year** (T18), from the _World Currency Yearbook_: the source of Reinhart and Rogoff's figures, which are the same for 1989–93. It is
+  not used. The same table has 4.00 for the end of 1991 and 4.50 for 1993, against AFP's 7 in January 1992 and the IMF's 27–30 in early 1993.
+
+5 stays, at D. Holding 2.5 to May and rising evenly to 8 in January averages about 4 (**derived**); the July crash, of unknown size and length, pulls the average up.
+
+The US Treasury's _Reporting Rates of Exchange_ have the official 1.000 at the end of 1990. The fall of "85 percent overnight" in
 the Advocates for Human Rights' report on the war (chapter 7) is one witness's estimate for Operation Octopus, in October 1992; it fits the fall from 6.5 to 27–30 in T12.
 
 **1991, C.** Three sources agree on about 8: AFP in January, the BBC in May and the yearbook's range for the year. The BBC's "more than triple"
@@ -123,7 +136,7 @@ L$1,000 would be worth $714 in 1986, $125 in 1991, $154 in 1992 and $21 in 1994 
 
 ## Not checked
 
-- Refworld's "45:1 at the end of 1993" and the _World Currency Yearbook_, p. 106 (1990–93), also need a person.
+- Refworld's "45:1 at the end of 1993" also needs a person.
 
 ## Searched without a rate
 
