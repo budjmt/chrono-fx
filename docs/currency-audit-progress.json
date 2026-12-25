@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 41,
-		"verified": 329,
-		"uncertain": 86
+		"unchecked": 35,
+		"verified": 333,
+		"uncertain": 88
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -483,6 +483,16 @@
 					"url": "https://faolex.fao.org/docs/pdf/ang119103.pdf",
 					"written": "KzR 15 000 000.00",
 					"quote": "DIARIO DA REPUBLICA 16 de Agosto de 1996, I Série n.º 34, assinaturas: Ano KzR 15 000 000.00 KzR 6 750 000.00"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/ang202750.pdf",
+					"written": "KzR 12",
+					"quote": "Preço deste número — KzR 12 000.00"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/ang121586.pdf",
+					"written": "KzR",
+					"quote": "Preço deste número — KzR: 420 000.00"
 				}
 			],
 			"status": "uncertain",
@@ -522,17 +532,33 @@
 			}
 		},
 		{
-			"id": "symbol:ARL:$L",
+			"id": "symbol:ARL:$",
 			"kind": "symbol",
 			"currency": "ARL",
 			"country": "AR",
 			"name": "Argentine Peso Ley (1970–1983)",
-			"symbol": "$L",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72990/norma.htm",
+					"written": "$ 60.000",
+					"quote": "Multa de $ 60.000 a $ 600.000.000"
+				},
+				{
+					"url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72988/norma.htm",
+					"written": "$ 217.040",
+					"quote": "pesos ($ 217.040)"
+				},
+				{
+					"url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72991/norma.htm",
+					"written": "$ 222.314",
+					"quote": "pesos ($ 222.314)"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -2502,17 +2528,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:CUC:$",
+			"id": "symbol:CUC:CUC",
 			"kind": "symbol",
 			"currency": "CUC",
 			"country": "CU",
 			"name": "Cuban Convertible Peso",
-			"symbol": "$",
+			"symbol": "CUC",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "http://www.cubadebate.cu/noticias/2012/08/07/en-cubadebate-resolucion-con-precios-unicos-para-productos-en-cuc-pdf/",
+					"written": "0.10 CUC",
+					"quote": "diez centavos de pesos convertibles (0.10 CUC)"
+				},
+				{
+					"url": "https://www.juventudrebelde.cu/cuba/2015-06-15/fijan-valor-del-picadillo-de-pavo-segun-su-calidad",
+					"written": "1,70 CUC",
+					"quote": "tendrá un precio de 1,70 CUC"
+				},
+				{
+					"url": "https://www.trabajadores.cu/20170703/regresan-las-posadas-la-habana/",
+					"written": "5 CUC",
+					"quote": "como mínimo, 5 CUC o su conversión en CUP"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -4768,16 +4810,26 @@
 			"symbol": "¢",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html",
 					"written": "¢8",
 					"quote": "Executive of the Junior Officers Mess is claiming ¢8 million from Arko of Space FM",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www.mofep.gov.gh/sites/default/files/budget-statements/Budget2005.pdf",
+					"written": "¢4.4",
+					"quote": "Revenue has increased from ¢4.4 trillion"
+				},
+				{
+					"url": "https://www.mofep.gov.gh/sites/default/files/budget-statements/Budget2006.pdf",
+					"written": "¢24,116.2",
+					"quote": "¢24,116.2 billion, equivalent to 24.9 of GDP"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"cedis": [
 					{
@@ -5563,9 +5615,25 @@
 			"symbol": "ל״י",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.boi.org.il/media/shlejdae/p19.pdf",
+					"written": "ל״י",
+					"quote": "6,543 מיליון ל״י"
+				},
+				{
+					"url": "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/1950-2008/1966-16/1966-16-103-Chashav.pdf",
+					"written": "800,000 ל״י",
+					"quote": "800,000 ל״י"
+				},
+				{
+					"url": "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/1950-2008/1972-22/1972-22-105-hashav-meniv.pdf",
+					"written": "ל״י",
+					"quote": "127.75 מליון ל״י"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
 				"ל\"י": [
 					{
@@ -8061,9 +8129,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://faolex.fao.org/docs/pdf/moz21320.pdf",
+					"written": "5000$",
+					"quote": "multas de 5000$ e de 10 000$"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/moz21359.pdf",
+					"written": "100$",
+					"quote": "A taxa de inscrição será de 100$"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -10159,17 +10238,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:SOS:S",
+			"id": "symbol:SOS:Sh. So.",
 			"kind": "symbol",
 			"currency": "SOS",
 			"country": "SO",
 			"name": "Somali Shilling",
-			"symbol": "S",
+			"symbol": "Sh. So.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://arcadia.sba.uniroma3.it/bitstream/2307/7321/1/74b.%20ANNO%20II.%20Mogadiscio_%203%20Novembre%201970_%20Suppl.%20N.1%20bis%20al%20N.%2011.pdf",
+					"written": "Sh. So. 5",
+					"quote": "PREZZO: Sh. So. 5 per numero"
+				},
+				{
+					"url": "https://arcadia.sba.uniroma3.it/bitstream/2307/7229/1/63.%20ANNO%20I.%20Mogadiscio_%201%20Ottobre%201970_%20N.%2010.pdf",
+					"written": "Sh. So. 50,000,",
+					"quote": "10,000 to Sh. So. 50,000, and the essential article involved"
+				},
+				{
+					"url": "https://arcadia.sba.uniroma3.it/bitstream/2307/7433/1/48.%20ANNO%20II.%20Mogadiscio_%2028%20Luglio%201971_%20Suppl.%20N.%204%20al%20N.%207.pdf",
+					"written": "Sh. So. 5",
+					"quote": "PREZZO: Sh. So. 5 per numero"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
 				"SOS": [
 					{
@@ -10236,17 +10331,33 @@
 			}
 		},
 		{
-			"id": "symbol:SRG:ƒ",
+			"id": "symbol:SRG:Sf",
 			"kind": "symbol",
 			"currency": "SRG",
 			"country": "SR",
 			"name": "Surinamese Guilder",
-			"symbol": "ƒ",
+			"symbol": "Sf",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://finabanknv.com/media/51211/jaarverslag2003.pdf",
+					"written": "Sf 1.000",
+					"quote": "BALANSEN PER 31 DECEMBER (x Sf 1.000)"
+				},
+				{
+					"url": "https://www.sris.sr/wp-content/uploads/2022/10/SB-2002-No-73-Algemene-geldboetewet.pdf.pdf",
+					"written": "Sf.350.000,",
+					"quote": "ten hoogste Sf.350.000,-"
+				},
+				{
+					"url": "https://www.dna.sr/media/sbqha1sv/szf.pdf",
+					"written": "Sf. 5.000,",
+					"quote": "ten hoogste Sf. 5.000,-"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{

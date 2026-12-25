@@ -12331,6 +12331,56 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-123
+	ARL: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Ley 21.845 (Buenos Aires, 3 August 1978), fines',
+			'https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72990/norma.htm',
+			'Multa de $ 60.000 a $ 600.000.000'
+		)
+	},
+	// R-123
+	CUC: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Juventud Rebelde (Havana), 15 June 2015, the price of turkey mince',
+			'https://www.juventudrebelde.cu/cuba/2015-06-15/fijan-valor-del-picadillo-de-pavo-segun-su-calidad',
+			'tendrá un precio de 1,70 CUC'
+		)
+	},
+	// R-123
+	ILP: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'State Comptroller of Israel, annual report 16 (Jerusalem, 1966), government companies, PDF p. 1',
+			'https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/1950-2008/1966-16/1966-16-103-Chashav.pdf',
+			'800,000 ל״י'
+		)
+	},
+	// R-123
+	SRG: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Finabank N.V., Jaarverslag 2003 (Paramaribo), balance sheets, PDF p. 5',
+			'https://finabanknv.com/media/51211/jaarverslag2003.pdf',
+			'BALANSEN PER 31 DECEMBER (x Sf 1.000)'
+		)
+	},
+	// R-123
+	SOS: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Bollettino ufficiale della Repubblica Democratica Somala (Mogadishu), 3 November 1970, suppl. 1 bis to no. 11, its price, p. 1',
+			'https://arcadia.sba.uniroma3.it/bitstream/2307/7321/1/74b.%20ANNO%20II.%20Mogadiscio_%203%20Novembre%201970_%20Suppl.%20N.1%20bis%20al%20N.%2011.pdf',
+			'PREZZO: Sh. So. 5 per numero'
+		)
+	},
+	// R-123
 	'X-VEL': {
 		position: 'before',
 		space: true,
@@ -17368,6 +17418,18 @@ export const CITED_SYMBOLS: Record<
 			'https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html',
 			'claiming ¢8 million'
 		),
+		also: [
+			read(
+				'Republic of Ghana, Budget Statement and Economic Policy, 2005 (Accra, 24 February 2005), PDF p. 7',
+				'https://www.mofep.gov.gh/sites/default/files/budget-statements/Budget2005.pdf',
+				'Revenue has increased from ¢4.4 trillion'
+			),
+			read(
+				'Republic of Ghana, Budget Statement and Economic Policy, 2006 (Accra), PDF p. 31',
+				'https://www.mofep.gov.gh/sites/default/files/budget-statements/Budget2006.pdf',
+				'¢24,116.2 billion, equivalent to 24.9 of GDP'
+			)
+		],
 		note: 'The ₵ sign came with the new cedi in 2007; old-cedi amounts were written with the cent sign ¢.'
 	},
 	MKN: {
@@ -17800,7 +17862,19 @@ export const CITED_SYMBOLS: Record<
 			'Diário da República (Angola), 29 March 1996, its price',
 			'https://faolex.fao.org/docs/pdf/ang65282.pdf',
 			'KzR 6 000.00'
-		)
+		),
+		also: [
+			read(
+				'Diário da República (Luanda), series I no. 14, 5 April 1996, its price, p. 1',
+				'https://faolex.fao.org/docs/pdf/ang202750.pdf',
+				'Preço deste número — KzR 12 000.00'
+			),
+			read(
+				'Diário da República (Luanda), series I no. 38, 15 August 1997, its price, p. 1',
+				'https://faolex.fao.org/docs/pdf/ang121586.pdf',
+				'Preço deste número — KzR: 420 000.00'
+			)
+		]
 	},
 	ZRZ: {
 		symbol: 'Z',
@@ -19793,6 +19867,126 @@ export const CITED_SYMBOLS: Record<
 				'Delta Corporation Limited, Annual Report 2012 (Harare), PDF p. 5',
 				'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2012.pdf',
 				'increased by US$30 million over prior year to US$121 million'
+			)
+		]
+	},
+	// R-123
+	SOS: {
+		symbol: 'Sh. So.',
+		cite: read(
+			'Bollettino ufficiale della Repubblica Democratica Somala (Mogadishu), 3 November 1970, suppl. 1 bis to no. 11, its price, p. 1',
+			'https://arcadia.sba.uniroma3.it/bitstream/2307/7321/1/74b.%20ANNO%20II.%20Mogadiscio_%203%20Novembre%201970_%20Suppl.%20N.1%20bis%20al%20N.%2011.pdf',
+			'PREZZO: Sh. So. 5 per numero'
+		),
+		also: [
+			read(
+				'Bollettino ufficiale della Repubblica Democratica Somala (Mogadishu), 1 October 1970, no. 10, fines, PDF p. 3',
+				'https://arcadia.sba.uniroma3.it/bitstream/2307/7229/1/63.%20ANNO%20I.%20Mogadiscio_%201%20Ottobre%201970_%20N.%2010.pdf',
+				'10,000 to Sh. So. 50,000, and the essential article involved'
+			),
+			read(
+				'Bollettino ufficiale della Repubblica Democratica Somala (Mogadishu), 28 July 1971, suppl. 4 to no. 7, its price, p. 1',
+				'https://arcadia.sba.uniroma3.it/bitstream/2307/7433/1/48.%20ANNO%20II.%20Mogadiscio_%2028%20Luglio%201971_%20Suppl.%20N.%204%20al%20N.%207.pdf',
+				'PREZZO: Sh. So. 5 per numero'
+			)
+		]
+	},
+	// R-123
+	SRG: {
+		symbol: 'Sf',
+		cite: read(
+			'Finabank N.V., Jaarverslag 2003 (Paramaribo), balance sheets, PDF p. 5',
+			'https://finabanknv.com/media/51211/jaarverslag2003.pdf',
+			'BALANSEN PER 31 DECEMBER (x Sf 1.000)'
+		),
+		also: [
+			read(
+				'Staatsblad van de Republiek Suriname, 2002 no. 73, Algemene Geldboetewet, PDF p. 2',
+				'https://www.sris.sr/wp-content/uploads/2022/10/SB-2002-No-73-Algemene-geldboetewet.pdf.pdf',
+				'ten hoogste Sf.350.000,-'
+			),
+			read(
+				'Decreet Stichting Staatsziekenfonds, 19 November 1980 (S.B. 1980 no. 120), PDF p. 4',
+				'https://www.dna.sr/media/sbqha1sv/szf.pdf',
+				'ten hoogste Sf. 5.000,-'
+			)
+		],
+		note: 'Laws often have a point: “Sf.”.'
+	},
+	// R-123
+	ILP: {
+		symbol: 'ל״י',
+		cite: read(
+			'Bank of Israel, annual report for 1970, ch. 19, PDF p. 1',
+			'https://www.boi.org.il/media/shlejdae/p19.pdf',
+			'6,543 מיליון ל״י'
+		),
+		also: [
+			read(
+				'State Comptroller of Israel, annual report 16 (Jerusalem, 1966), government companies, PDF p. 1',
+				'https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/1950-2008/1966-16/1966-16-103-Chashav.pdf',
+				'800,000 ל״י'
+			),
+			read(
+				'State Comptroller of Israel, annual report 22 (Jerusalem, 1972), PDF p. 1',
+				'https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/1950-2008/1972-22/1972-22-105-hashav-meniv.pdf',
+				'127.75 מליון ל״י'
+			)
+		]
+	},
+	// R-123
+	CUC: {
+		symbol: 'CUC',
+		cite: read(
+			'Cubadebate (Havana), 7 August 2012, a ministry’s price rules',
+			'http://www.cubadebate.cu/noticias/2012/08/07/en-cubadebate-resolucion-con-precios-unicos-para-productos-en-cuc-pdf/',
+			'diez centavos de pesos convertibles (0.10 CUC)'
+		),
+		also: [
+			read(
+				'Juventud Rebelde (Havana), 15 June 2015, the price of turkey mince',
+				'https://www.juventudrebelde.cu/cuba/2015-06-15/fijan-valor-del-picadillo-de-pavo-segun-su-calidad',
+				'tendrá un precio de 1,70 CUC'
+			),
+			read(
+				'Trabajadores (Havana), 3 July 2017, the price of a room',
+				'https://www.trabajadores.cu/20170703/regresan-las-posadas-la-habana/',
+				'como mínimo, 5 CUC o su conversión en CUP'
+			)
+		]
+	},
+	// R-123
+	MZE: {
+		symbol: '$',
+		cite: read(
+			'Boletim Oficial de Moçambique, series I, 14 June 1969, Diploma Legislativo no. 2893, fines, PDF p. 3',
+			'https://faolex.fao.org/docs/pdf/moz21320.pdf',
+			'multas de 5000$ e de 10 000$'
+		),
+		also: read(
+			'Boletim Oficial de Moçambique, series I no. 104, 28 November 1970, seed rules, fees, PDF p. 3',
+			'https://faolex.fao.org/docs/pdf/moz21359.pdf',
+			'A taxa de inscrição será de 100$'
+		)
+	},
+	// R-123
+	ARL: {
+		symbol: '$',
+		cite: read(
+			'Ley 21.845 (Buenos Aires, 3 August 1978), fines',
+			'https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72990/norma.htm',
+			'Multa de $ 60.000 a $ 600.000.000'
+		),
+		also: [
+			read(
+				'Decreto 917 (Buenos Aires, 7 August 1981), fines',
+				'https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72988/norma.htm',
+				'pesos ($ 217.040)'
+			),
+			read(
+				'Decreto 1.590 (Buenos Aires, 8 August 1980), fines',
+				'https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/72991/norma.htm',
+				'pesos ($ 222.314)'
 			)
 		]
 	}
