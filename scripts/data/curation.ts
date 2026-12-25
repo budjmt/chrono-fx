@@ -865,14 +865,15 @@ export const FX_EXCLUDE: {
 		why: 'The sources switch to a later unit during 1974 (see UNIT_RESTATEMENTS): the 1974 figure (23.7) mixes the two.'
 	},
 	{
+		// R-016: replaced by market rates (FX_PEGS).
 		id: 'LRD',
-		years: [1992, 1994],
+		years: [1986, 1994],
 		source: '*',
-		why: 'The official parity (1.00) was nominal: the market rate was 7 per dollar in January 1992 and 50 by October 1995, and no source gives an annual market rate for these years.',
-		cite: factbook(
-			1999,
-			'Liberia',
-			'market exchange rate: Liberian dollars (L$) per US$1--40 (December 1998), 50 (October 1995), 7 (January 1992)'
+		why: 'The sources give the official parity (1.00) or a constant 46.44. The parity was nominal: from late 1985 most dealings were at a parallel rate, which stands in its place.',
+		cite: book(
+			'imf-liberia-sr-1988',
+			9,
+			'while a much larger share of transactions is carried out in a parallel exchange market'
 		)
 	}
 ];
@@ -1933,6 +1934,116 @@ const UVC_PEGS: Peg[] = UVC_SUCRES.map(([year, sucres]) => ({
 const OZ_G = 31.1034768;
 const GRAIN_G = 0.06479891;
 export const FX_PEGS: Peg[] = [
+	// R-016 (2026-12-24): Liberia's market rates, 1986–94. The official parity of 1.00 was nominal (FX_EXCLUDE).
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 1.4,
+		years: [1986, 1986],
+		tier: 'C',
+		note: 'A market rate, averaged from dated ones (derived): 1.1 to 1.2 to the dollar early in the year, 1.65 in August and about 1.3 early in 1987. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-sr-1987',
+			6,
+			'the discount for the Liberian coin reached a high of about 65 percent in August 1986, but subsequently narrowed to about 30 percent in April/May 1987'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 1.5,
+		years: [1987, 1987],
+		tier: 'C',
+		note: 'A market rate, averaged from dated ones (derived): about 1.3 to the dollar until May, 1.45 about July and 2 toward the end of the year. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-sr-1988',
+			9,
+			'The rate in the parallel market depreciated from about L$1.3 per US$1 in early 1987 to about L$2 per US$1 toward the end of the year.'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 2.1,
+		years: [1988, 1988],
+		tier: 'C',
+		note: 'A market rate, averaged from dated ones (derived): about 2 to the dollar in May, 2.3 in October and 2.2 at the end of the year. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-red-1988',
+			28,
+			'In May 1988, the Liberian coin traded at about a 100 percent discount'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 2.4,
+		years: [1989, 1989],
+		tier: 'C',
+		note: 'A market rate, averaged from dated ones (derived): 2.5 to the dollar in January, 2.3 in August and about 2.5 at the end of the year. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-red-1989',
+			40,
+			'By August 1989, the Liberian dollar had depreciated to Lib.$2.3 per US$1.'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 5,
+		years: [1990, 1990],
+		tier: 'D',
+		note: 'A rough estimate of the market rate, interpolated (derived) between about 2.5 to the dollar at the end of 1989 and 8 in January 1991: no rate was found for the year itself, when the civil war reached Monrovia. The official rate stayed at 1.00.',
+		cite: book('usbm-myb-1989-africa', 129, 'at yearend 1989 was approximately L$2.50')
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 8,
+		years: [1991, 1991],
+		tier: 'C',
+		note: 'A market rate: 8 to the dollar in January and in May, and 6 to 10 over the year. The official rate stayed at 1.00.',
+		cite: book(
+			'usbm-myb-1991-africa',
+			142,
+			'This discount reportedly ranged from about L$6.00 to L$10.00 per US$1.00 during the year.'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 6.5,
+		years: [1992, 1992],
+		tier: 'C',
+		note: 'The market rate: the IMF staff’s estimate of the year’s average. The official rate stayed at 1.00.',
+		cite: book('imf-liberia-ebs-93-142', 2, 'compared with an estimated $6.5, on average, in 1992')
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 33,
+		years: [1993, 1993],
+		tier: 'D',
+		note: 'A rough estimate of the market rate, interpolated (derived): 27 to 30 to the dollar in the first quarter, about 43 by the middle of 1994. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-ebs-93-142',
+			2,
+			'During the first quarter of 1993, the parallel rate depreciated to Liberian $27-30 per U.S. dollar'
+		)
+	},
+	{
+		id: 'LRD',
+		to: 'USD',
+		ratio: 47,
+		years: [1994, 1994],
+		tier: 'D',
+		note: 'A rough estimate of the Liberty note’s market rate: midway (derived) between about 43 to the dollar in the middle of the year and 51 in October and November. The older J.J. Roberts note was worth more. The official rate stayed at 1.00.',
+		cite: book(
+			'imf-liberia-ebs-94-165',
+			4,
+			'the parallel rate of the Liberty to the U.S. dollar is about 43:1'
+		)
+	},
 	// Currencies named in other currencies' articles (2026-12-20).
 	{
 		id: 'X-SAH',
@@ -8361,24 +8472,14 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
-			// R-016: the parallel market from 1985 (IMF Box 7); the Factbook's quote is from 1989.
+			// R-016: the parallel market from 1985 (IMF Box 7); market rates from 1986 (FX_PEGS).
 			ids: ['LRD'],
 			from: 1985,
-			to: 1988,
+			to: 1985,
 			cite: book(
 				'imf-cr-00-52',
 				20,
 				'Beginning in 1985, a parallel market thrived in Liberia, with the Liberian dollar trading at a substantial discount against the U.S. dollar.'
-			)
-		},
-		{
-			ids: ['LRD'],
-			from: 1989,
-			to: 1991,
-			cite: factbook(
-				1990,
-				'Liberia',
-				'Liberian dollars (L$) per US$1--1.00 (fixed rate since 1940); unofficial parallel exchange rate of L$2.5 = US$1, January 1989'
 			)
 		},
 		{

@@ -9,9 +9,8 @@ missing, and what would close it. Hand-curated data lives in `scripts/data/curat
 
 The app now says "no rate available" for these instead of showing a wrong number.
 
-| Series             | Years     | Why removed                                                                                                                          | What would fix it                                                        |
-| ------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| Liberian dollar FX | 1992–1994 | 1975–1991 restored to the 1.00 parity; 1995–97 are market rates. The 1992–94 official parity was nominal (market 7 → 50 per dollar). | An annual market-rate series for 1992–94 (IMF staff reports on Liberia). |
+| Series | Years | Why removed | What would fix it |
+| ------ | ----- | ----------- | ----------------- |
 
 ## 2. Price-index problems handled conservatively
 
@@ -31,7 +30,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). About 1,270
   currency-years are rated C for it. Derived table: `scripts/data/sources/parallel-premia.json`, from
   `scripts/data/derive/parallel-premia.py`. The quoted list still covers what the data doesn't: Venezuela
-  2003–07 (VEB) and 2008–17 (VEF), Iraq 1989–90, Liberia 1989–91, China 1980–93, Myanmar 2001–12, Lebanon
+  2003–07 (VEB) and 2008–17 (VEF), Iraq 1989–90, Liberia 1985, China 1980–93, Myanmar 2001–12, Lebanon
   2020–22, Syria 1961–89, Cuba 1994–2020, North Korea 1978–2000, East Germany 1948–90, Bulgaria 1962–89,
   Romania 1970–89, Afghanistan 1980–2001. **Still open:**
   - ~~Unit mismatches~~ (done 2026-12-04): rates are compared across redenominations, and a rate between the official and the
@@ -179,7 +178,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     2.57), though the official ones hadn't changed by January 1970. The notes say so. **Settled (2026-12-09, R-010):**
     the UN's Czechoslovak figures are the commercial rate in every year 1970–89 (World Bank table 3.5), and North
     Korea's 2.57 the noncommercial rate for capitalist countries; the notes say so.
-  - **Liberia 1992–94:** their parallel rate (4.95, 4.50) doesn't fit 42 in 1995, so §1 stays open.
+  - **Liberia:** their parallel rate for 1992 and 1993 (4.95, 4.50) is too low, and they have none for 1994. Market rates
+    for 1986–94 come from the IMF's papers instead (done 2026-12-24, R-016).
 - **The Eastern bloc's official rates (done 2026-12-04, 1946–69).** From the two Germanies' statistical yearbooks
   (`sources/german-yearbooks.ts`; m0-data-sources.md, "Data backlog, seventh pass"): Czechoslovakia 1953–69, Romania
   1952–56, Hungary 1946–48, Albania 1949–69, Mongolia 1955–69, North Korea 1959–69, Bulgaria 1948–61. Bulgaria 1953–61 was wrong

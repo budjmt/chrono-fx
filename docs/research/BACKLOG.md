@@ -54,7 +54,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open       | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
-| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | blocked    | Claude Code |                                              |
+| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | done       | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | done       | Claude Code |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
@@ -735,6 +735,11 @@ Evidence: m0-data-sources.md, 2026-12-24.
 ### R-016 · Liberia 1992–94 market rate
 
 P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-removed-for-lack-of-a-sourced-replacement)
+
+**Done 2026-12-24 by Claude Code** (commit `R-016: …`): [third pass](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md). The user chose market rates for 1986–94
+in place of the nominal 1.00 and the gaps: 1.4 in 1986 to 8 in 1991, 6.5 in 1992, 33 in 1993 and 47 in 1994 (C; 1990, 1993 and
+1994 D). Not read: the _Minerals Yearbook 1990_, vol. III, Africa, pp. 114–117, which could refine 1990, and the second pass's
+Refworld and _World Currency Yearbook_ leads. Reopen if one turns up a different figure.
 
 **Second pass 2026-12-17 by Claude Code:** [handoff](investigations/R-016-liberia-market-rates/SECOND-PASS-HANDOFF.md). The user decided to keep the gaps. Blocked on two
 IMF papers of 1994–95 that a person must download. The handoff's corrections to the notes on Reinhart and Rogoff aren't made yet.

@@ -1132,9 +1132,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(iq, 1998)).toBe('C');
 		const lr = history.fx.LRD!;
 		expect(at(lr, 1985)).toBe(1);
-		expect(tierAt(lr, 1990)).toBe('C');
-		expect(at(lr, 1993) ?? null).toBeNull();
-		// 1995–97 are market rates (Factbook: L$50 per dollar in October 1995).
+		expect(tierAt(lr, 1985)).toBe('C');
+		// 1986–97 are market rates (Factbook: L$50 per dollar in October 1995).
 		expect(at(lr, 1996)!).toBeGreaterThan(40);
 	});
 
@@ -6206,6 +6205,24 @@ describe('golden: Liberia’s dollar, 1985–97 (R-016, 2026-12-10)', () => {
 		] as const) {
 			const r = run(1000, 'LRD', y, 'USD', y, 'cti');
 			expect(amount(r)).toBeCloseTo(usd, 3);
+			expect(r.ok && r.tier).toBe(tier);
+		}
+	});
+
+	it('uses the market rate from 1986 to 1994, not the nominal parity (2026-12-24)', () => {
+		for (const [y, perUsd, tier] of [
+			[1986, 1.4, 'C'],
+			[1987, 1.5, 'C'],
+			[1988, 2.1, 'C'],
+			[1989, 2.4, 'C'],
+			[1990, 5, 'D'],
+			[1991, 8, 'C'],
+			[1992, 6.5, 'C'],
+			[1993, 33, 'D'],
+			[1994, 47, 'D']
+		] as const) {
+			const r = run(1000, 'LRD', y, 'USD', y, 'cti');
+			near(amount(r), 1000 / perUsd, 1e-4);
 			expect(r.ok && r.tier).toBe(tier);
 		}
 	});

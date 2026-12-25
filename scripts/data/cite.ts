@@ -5763,6 +5763,68 @@ export const BOOKS = {
 		file: '.cache/books/bog-ar-2007.pdf',
 		offset: 2
 	},
+	// Liberia's market rates, 1986–94 (R-016): Executive Board papers from the IMF's archives catalogue, and
+	// the US Bureau of Mines. Read on the page images; the fixes put right slips in the text layer.
+	'imf-liberia-sr-1987': {
+		citation:
+			'International Monetary Fund, Liberia: Staff Report for the 1987 Article IV Consultation (15 July 1987)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/82210.PDF',
+		file: '.cache/books/imf-liberia-sr-1987.pdf',
+		offset: 2
+	},
+	'imf-liberia-sr-1988': {
+		citation:
+			'International Monetary Fund, Liberia: Staff Report for the 1988 Article IV Consultation (SM/88/141, 5 July 1988)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/92889.PDF',
+		file: '.cache/books/imf-liberia-sr-1988.pdf',
+		offset: 1,
+		fixes: [
+			['LS1.3', 'L$1.3'],
+			['US$l', 'US$1']
+		]
+	},
+	'imf-liberia-red-1988': {
+		citation:
+			'International Monetary Fund, Liberia: Recent Economic Developments (SM/88/154, 21 July 1988)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/118796.PDF',
+		file: '.cache/books/imf-liberia-red-1988.pdf',
+		offset: 9
+	},
+	'imf-liberia-red-1989': {
+		citation:
+			'International Monetary Fund, Liberia: Recent Economic Developments (SM/89/257, 6 December 1989)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/89704.PDF',
+		file: '.cache/books/imf-liberia-red-1989.pdf',
+		offset: 10,
+		fixes: [['US$l', 'US$1']]
+	},
+	'imf-liberia-ebs-93-142': {
+		citation:
+			'International Monetary Fund, Liberia: Overdue Financial Obligations to the Fund, Status Report (EBS/93/142, 23 August 1993)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/56534.PDF',
+		file: '.cache/books/imf-liberia-ebs-93-142.pdf',
+		offset: 2
+	},
+	'imf-liberia-ebs-94-165': {
+		citation:
+			'International Monetary Fund, Liberia: Overdue Financial Obligations to the Fund, Further Review (EBS/94/165, 19 August 1994)',
+		url: 'https://stoprdcom01e2.blob.core.windows.net/allfiles/IG/Production%20Hosting/Adlib/Public%20Documents/EB/31613.PDF',
+		file: '.cache/books/imf-liberia-ebs-94-165.pdf',
+		offset: 2,
+		fixes: [['43:l', '43:1']]
+	},
+	'usbm-myb-1989-africa': {
+		citation: 'US Bureau of Mines, Minerals Yearbook 1989, vol. III, Mineral Industries of Africa',
+		url: 'https://archive.org/details/pub_usgov-minerals-yearbook_1989_3africa',
+		file: '.cache/books/usbm-myb-1989-africa.pdf',
+		offset: 10
+	},
+	'usbm-myb-1991-africa': {
+		citation: 'US Bureau of Mines, Minerals Yearbook 1991, vol. III, Mineral Industries of Africa',
+		url: 'https://archive.org/details/pub_usgov-minerals-yearbook_1991_3africa',
+		file: '.cache/books/usbm-myb-1991-africa.pdf',
+		offset: 10
+	},
 	// Liberia's rates, 1985–99 (R-016). Scans without text: read by OCR.
 	'imf-cr-00-50': {
 		citation:

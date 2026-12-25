@@ -182,9 +182,9 @@ Closed from `docs/research/data-backlog.md`:
   the values are recoverable. The CIA World Factbook (public domain; Project Gutenberg texts, cached
   and quote-checked like Wikipedia) gives the pegs and the parallel rates. Restored: Iraq 1972–1990
   (C from 1989, when the black market paid five to six times the official rate) and Liberia 1975–1991
-  (C from 1989: L$2.5 per dollar on the parallel market). Still excluded as nominal: Iraq 1991–2002
+  (C from 1989: L$2.5 per dollar on the parallel market; since 2026-12-24 only to 1985, market rates after). Still excluded as nominal: Iraq 1991–2002
   (black market 1,200 per dollar in March 1995, 3,000 by late 1995) and Liberia 1992–1994 (market 7
-  per dollar in January 1992, 50 by October 1995). Liberia 1995–97 are market rates (the Factbook's
+  per dollar in January 1992, 50 by October 1995; filled with market rates on 2026-12-24). Liberia 1995–97 are market rates (the Factbook's
   L$50 in October 1995 matches) and are kept. The 1971 (Iraq) and 1974 (Liberia) figures mix the two
   units and stay out. Mechanism: `UNIT_RESTATEMENTS` in `scripts/data/curation.ts`.
 - **Lao kip 1979:** 367.5 liberation kip per dollar, divided by the 100:1 reform of December 1979.
@@ -348,7 +348,7 @@ corrected in the seventh pass.)
     is 22.35; the official one 12.50). Greece 1946–49: they keep the official rate at 5,000 until April 1951, when the IMF
     already has 15,000 for 1950.
   - **Left out:** Indonesia 1946–49 (2.65, the colonial guilder's rate, not the Republic's rupiah), the Reichsmark at 1.00
-    to the dollar, Mauritius 1946–47 (6.87, where its par gives 3.31), Liberia 1992–94 (4.50–4.95, against 42 in 1995).
+    to the dollar, Mauritius 1946–47 (6.87, where its par gives 3.31), Liberia 1992–93 (4.95 and 4.50, each one value for the whole year, against 6.5 and 27–30 in the IMF's papers; nothing for 1994).
   - **Sweden and Turkey 1942–45:** January 1946's rates (4.20 and 1.30) are 1941's (4.196 and 1.314), so the years
     between are taken as unchanged, rated C. The League's 1942/44 yearbook has no figures for European currencies
     after 1941.
@@ -3320,3 +3320,11 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   the US dollar in 1968–70. The West Indian dollar starts on 1 August 1951 (the currency board's report). The sources are official texts and central banks'
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
+- **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 33 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of
+  1986–91 and the gaps of 1992–94; C, and D for 1990, 1993 and 1994. A parallel market began in late 1985, and by 1988 the IMF had "a much larger share of
+  transactions" at its rate. 1992 is the IMF staff's own average; the other years are worked out from dated rates, 1990 and 1993 by interpolation.
+  - **Sources:** the IMF's Executive Board papers on Liberia, 1987–95 (its archives catalogue; IMF copyright, figures and short quotations only), the US Bureau of Mines' _Minerals
+    Yearbook_ for 1989 and 1991 (public domain), and AFP and the BBC in FBIS. All were read on the page images.
+  - **Discounts:** the IMF's percentages are the extra Liberian dollars paid for a US dollar: its "100 percent discount" of May 1988 is 2 to the dollar.
+  - **Open:** the _Minerals Yearbook_ for 1990 (vol. III, Africa) has a year-end rate for 1990, not read.
+  - Details: [R-016](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md).
