@@ -191,7 +191,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | done       | Claude Code | R-041                                        |
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | done       | Claude Code | R-043                                        |
-| [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | handed-off | Claude Code | R-043                                        |
+| [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | done       | Claude Code | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | done       |             | R-113                                        |
 | [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | done       | Claude Code |                                              |
@@ -6826,7 +6826,7 @@ has been read off the figure.
   rate in lire is known.
 - **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
 
-**Built 2026-12-25 by Claude Code, awaiting review** (commits `R-153: …`), in `sources/venice-prices.ts`, from the supplement the user downloaded.
+**Done 2026-12-25 by Claude Code** (commits `R-153: …`), in `sources/venice-prices.ts`, from the supplement the user downloaded.
 
 - **Terms:** the article is CC BY 4.0. The supplement (a workbook and an appendix) states none of its own.
 - **Which basket:** the baseline. The authors call it “our baseline specification”; its goods don't change. The maize, household and historical baskets change over time, and the rent one is the baseline and 4.8%.
@@ -6834,13 +6834,13 @@ has been read off the figure.
 - **Economies:** `IT-VE` for the lira, 1391–1789, and `IT-VED` for the gold ducat, only in 1391–1429, 1450–1512 and 1716–89, when a source gives it in lire (Papadopoli; Lazari 1851). For 1473–1512 the middle of Lazari's
   range is used. Neither is joined to Italy's prices.
 - **Tiers:** C from 1550. D before, when wheat without a price in Venice follows Florence's. **1430–1449 are a gap:** about 5% of the cost has prices of its own then (figure C4, read by eye). The workbook doesn't say which years are estimated.
-  The app compares no years across more than five missing ones, so 1391–1429 stand apart from 1450 on, and the ducat's three runs from each other. Filling 1430–49 with the authors' figures at E would join them: a choice for the user.
+  The app compares no years across more than five missing ones, so 1391–1429 stand apart from 1450 on, and the ducat's three runs from each other. Filling 1430–49 with the authors' figures at E would join them, but on almost no Venetian evidence, so the gap stays.
 - **Checks:** the two columns give the article's own 13% gap and 0.94 correlation. Yearly changes against wheat in Allen–Unger, same year: Udine 0.81 and Bassano 0.58 (1651–1789), Bassano 0.61 (1550–1650), Modena 0.84 (1527–49), Florence 0.47
   (1391–1549). Peaks in 1591–92 and 1629. The app has no yearly prices for Florence or northern Italy before 1861 to compare.
 - **The lira's silver, 1473–1749,** now comes from the same table (Lane and Mueller; Mueller; Federico, Schulze and Volckart) in place of Malanima's. Malanima's 2.27 g in 1688 would put gold at 10.9 times silver, with the zecchino at 17 lire
   (Lazari); 3.13 g makes it 15.1. The scudo's points of 1578 and 1739, and Papadopoli's ducat to 1471, stay.
 - **Terraferma: a note only.** The lira was the same money, and prices there moved with Venice's.
-- **Remains:** review; the lira in 1706, where the silver ducat at 7 lire 4 soldi gives 2.61 g against the table's 2.72; Papadopoli's later volumes, not found online, which would date the zecchino and the scudo in 1513–1715 and fill the ducat's gaps;
+- **Not settled:** the lira in 1706, where the silver ducat at 7 lire 4 soldi gives 2.61 g against the table's 2.72; Papadopoli's later volumes, not found online, which would date the zecchino and the scudo in 1513–1715 and fill the ducat's gaps;
   the authors' prices of single goods, which aren't in the supplement and would show which years are estimated.
 
 <a id="r-154"></a>
