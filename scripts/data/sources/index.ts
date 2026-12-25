@@ -6908,18 +6908,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'http://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt'
 		}
 	},
-	'wb-gnb-1987': {
-		id: 'wb-gnb-1987',
-		name: 'World Bank, Guinea-Bissau: A prescription for comprehensive adjustment (1987)',
-		url: 'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt',
-		license: 'World Bank report; figures cited',
+	'guimaraes-1992': {
+		id: 'guimaraes-1992',
+		name: 'Guimarães, Structural adjustment in Guinea-Bissau (1992)',
+		url: 'https://web.archive.org/web/20190412173713/https://core.ac.uk/download/pdf/80549261.pdf',
+		license: 'Thesis, free to read; figures cited as facts',
 		ref: {
 			type: 'report',
-			author: 'World Bank',
-			date: '1987',
-			title: 'Guinea-Bissau: A prescription for comprehensive adjustment (6361-GUB)',
-			detail: 'paras. 1.6 and I.20',
-			url: 'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt'
+			author: 'Guimarães, E. M. da C. e M.',
+			date: '1992',
+			title: 'O ajustamento estrutural na Guiné-Bissau: A experiência dos anos 80',
+			container: 'Master’s thesis, Instituto Superior de Economia e Gestão, Lisbon',
+			detail: 'tables 18 and 19, pp. 135–136',
+			url: 'https://web.archive.org/web/20190412173713/https://core.ac.uk/download/pdf/80549261.pdf'
 		}
 	},
 	'shindo-1954': {

@@ -10224,20 +10224,16 @@ export const FX_BASIS: {
 }[] = [
 	{
 		id: 'GWP',
-		years: [1983, 1983],
+		years: [1976, 1976],
 		tier: 'D',
-		note: 'The official rate. From 1984 to 1992 the app has the parallel market’s, about three times this at first, so most of the rise into 1984 is the change from one to the other.',
-		cite: read(
-			'World Bank, Guinea-Bissau: A prescription for comprehensive adjustment (6361-GUB, 1987), para. 1.6',
-			'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt',
-			'unchanged at about 3-to-1'
-		)
+		note: 'The official rate. From 1977 to 1992 the app has the parallel market’s, over twice this at first, so most of the rise into 1977 is the change from one to the other.',
+		cite: book('guimaraes-1992', 135, '1977 33,70 73,60 118,00')
 	},
 	{
 		id: 'GWP',
 		years: [1993, 1993],
 		tier: 'B',
-		note: 'The official rate again, after the parallel market’s for 1984–92. In the first five months of 1993 a dollar cost only 5.1% more on that market.',
+		note: 'The official rate again, after the parallel market’s for 1977–92. In the first five months of 1993 a dollar cost only 5.1% more on that market.',
 		cite: read(
 			'Costa, F., Moreira, A., & Proença, C. S. (2002). A metodologia do estudo da pobreza através da evolução dos níveis de vida, Bissau 1986/1991. CEsA, Documento de Trabalho 64, table IV, p. 12',
 			'https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf',
@@ -10452,19 +10448,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'Afghan afghani',
 				'the gap between the official and free-market exchange rates widened in the 1980s and during the civil war thereafter'
 			)
-		},
-		{
-			// From the SDR peg of 1978 until the devaluation of 4 May 1987 (Wikipedia, “Guinea-Bissau peso”).
-			ids: ['GWP'],
-			from: 1978,
-			to: 1986,
-			cite: {
-				citation:
-					'World Bank, Guinea-Bissau: An introductory basic economic report (3529-GUB, 1982), para. 4.31',
-				url: 'https://documents1.worldbank.org/curated/en/395661468034469765/pdf/multi0page.pdf',
-				quote:
-					'the disparity between the official exchange rate in official and parallel markets (1 to 5 in 1980)'
-			}
 		},
 		{
 			ids: ['VEB'],

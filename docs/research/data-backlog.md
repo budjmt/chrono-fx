@@ -246,8 +246,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   official 1913/14 = 100 index, so the 1924 break is gone. **Still open (M6):** 1923 and the months of
   1920–23, which the same 1925 report prints.
 - **Bosnia and Guinea-Bissau (done 2026-12-03).** See m6-spec.md, 3.2. **Done 2026-12-24 (R-028):**
-  Guinea-Bissau's prices for 1975–79 and the peso's market rate for 1984–92; Bosnia's 1992 dropped, then added with 1993 as rough estimates (2026-12-25). **Still open:** the
-  market rate for 1977–83 (a thesis to download, R-028).
+  Guinea-Bissau's prices for 1975–79 and the peso's market rate for 1984–92, and since 2026-12-25 for 1977–83 too; Bosnia's 1992 dropped, then added with 1993 as rough estimates (2026-12-25).
 - **Hungary across 1946 (done 2026-12-03).** See m6-spec.md, 3.2. **Done 2026-12-24 (R-027, R-028):**
   1946–52 fitted to the official index, and April–June 1945 by month. 1945 has no yearly value.
 - **FX hub before 1914:** series are against USD only; the spec plans GBP and bullion hubs (M5).

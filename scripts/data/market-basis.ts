@@ -12,7 +12,7 @@ const MARKET_SOURCES = new Set([
 	'pwt-xr',
 	'nielsen-2004',
 	'imf-cr-05-359',
-	'wb-gnb-1987',
+	'guimaraes-1992',
 	'wb-gnb-1992',
 	'cesa-64-2002',
 	'shindo-1954',

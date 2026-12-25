@@ -2550,15 +2550,16 @@ export const CONTEXT: Record<
 	'wb-gnb-1992': {
 		group: 'fx',
 		tier: 'C',
-		tierNote: 'D in 1987, when prices more than doubled.',
 		context:
-			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate, 1987 to 1990, applied to the official average.'
+			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate, 1988 to 1990, applied to the official average.'
 	},
-	'wb-gnb-1987': {
+	'guimaraes-1992': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
+		tierNote:
+			'D for 1977–82, 1984 and 1985, where the World Bank’s reports have a wider gap, and for 1987, when prices more than doubled.',
 		context:
-			'How much weaker Guinea-Bissau’s peso was on the parallel market than at the official rate in 1984 and 1985, about three times, applied to the official average.'
+			'What a US dollar cost on Guinea-Bissau’s parallel market from 1977 to 1987, as the Ministry of Economy recorded it. Used because the official rate was less than half of it until 1986.'
 	},
 	'shindo-1954': {
 		group: 'fx',
@@ -2576,7 +2577,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate in 1986, 1991 and 1992, applied to the official average. The study doesn’t say where its figures come from; its 1989 agrees with the World Bank’s.'
+			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate in 1991 and 1992, applied to the official average. The study names no source, but its figure for 1991 is that of a thesis of 1992, which covers January to August.'
 	},
 	'cepal-cub-informal': {
 		group: 'fx',

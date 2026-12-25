@@ -365,7 +365,7 @@ const SHORT: Record<string, string> = {
 	'nielsen-2004': 'Nielsen (2004)',
 	'imf-cr-05-359': 'The IMF',
 	'wb-gnb-1982': 'the World Bank’s report of 1982',
-	'wb-gnb-1987': 'The World Bank',
+	'guimaraes-1992': 'Guimarães (1992)',
 	'wb-gnb-1992': 'The World Bank',
 	'cesa-64-2002': 'CEsA',
 	'shindo-1954': 'Shindo (1954)',

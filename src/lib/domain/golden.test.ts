@@ -1429,15 +1429,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const gwp = history.fx.GWP!;
 		// World Bank report 3529-GUB (1982), para. 2.26, and the CIA Factbooks of 1995 and 1999.
 		near(at(gwp, 1976)!, 30.22, 0.001);
-		near(at(gwp, 1980)!, 33.81, 0.001);
-		near(at(gwp, 1994)!, 12892, 0.001); // 1984–92 are the parallel market’s (R-028)
+		near(at(gwp, 1994)!, 12892, 0.001); // 1977–92 are the parallel market’s (R-028)
 		// 1987–90 at the parallel market's rate, 23.1% over the official 2,185.46 in 1990 (World Bank 1992, p. 21).
 		near(at(gwp, 1990)!, 2185.46 * 1.231, 0.001);
 		near(at(gwp, 1988)!, 1351.6, 0.001);
 		expect(tierAt(gwp, 1987)).toBe('D');
 		near(at(gwp, 1996)!, 26373, 0.001);
-		// The parallel market paid five times the official rate in 1980.
-		expect(tierAt(gwp, 1980)).toBe('C');
 		const gwe = history.fx.GWE!;
 		for (const y of [1950, 1954, 1958, 1970]) near(at(gwe, y)!, at(history.fx.PTE!, y)!, 0.01);
 		near(amount(run(100, 'GWP', 1990, 'GWP', 1996)), (100 * 45.759) / 4.58073, 0.001);
@@ -3351,12 +3348,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(pl, 1923)).toBe('D');
 	});
 
-	it('takes Guinea-Bissau’s parallel rate for 1984–92 and says where it starts and ends (R-028)', () => {
+	it('takes Guinea-Bissau’s parallel rate for 1977–92 and says where it starts and ends (R-028)', () => {
 		for (const [y, value, tier] of [
-			[1984, 313.683, 'D'],
-			[1985, 477.801, 'D'],
-			[1986, 549.796, 'C'],
-			[1987, 788.76, 'D'],
+			// The Ministry of Economy's averages (Guimarães 1992, tables 18 and 19).
+			[1977, 73.6, 'D'],
+			[1980, 73.9, 'D'],
+			[1983, 120, 'C'],
+			[1984, 250, 'D'],
+			[1985, 400, 'D'],
+			[1986, 550, 'C'],
+			[1987, 943.98, 'D'],
 			[1990, 2690.3, 'C'],
 			[1991, 4463.5, 'C'],
 			[1992, 7495.56, 'C'],
@@ -3367,7 +3368,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(r).toMatchObject({ tier });
 		}
 		for (const [y, text] of [
-			[1983, 'From 1984 to 1992 the app has the parallel market’s'],
+			[1976, 'From 1977 to 1992 the app has the parallel market’s'],
+			[1980, 'five times the official rate in 1980'],
 			[1993, 'The official rate again']
 		] as const)
 			expect(JSON.stringify(run(1, 'USD', y, 'GWP', y))).toContain(text);

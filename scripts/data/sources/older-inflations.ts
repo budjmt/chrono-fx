@@ -5,6 +5,7 @@
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
+import { book } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -374,32 +375,85 @@ export const CN_RATES: CuratedRates[] = [
 /**
  * Guinea-Bissau's official rate (the BIS's averages) and what the parallel market asked over it (%).
  *
- * - 1987–90: World Bank, Program Completion Report on the Reconstruction Import Credits and the first
- *   adjustment credit (1992), table 1, p. 21. Its text (p. 24) has other figures, 68% in 1987 and under
- *   20% in 1989 and 1990; the table is used.
- * - 1986, 1991 and 1992: CEsA, Documento de Trabalho 64 (2002), table IV, p. 12, "Diferencial
- *   oficial/paralelo da taxa de câmbio", read on the page image. It names no source and doesn't say
- *   whether they are averages; 1993's is for five months. It agrees with the World Bank in 1989 (34.0
- *   and 33.8), and in 1986 with the devaluation of May 1987, from 253 to 650 "to eliminate the
- *   difference".
- * - 1984 and 1985: World Bank, 6361-GUB (1987), para. 1.6, "unchanged at about 3-to-1", and annex I,
- *   I.20, "three times weaker than the official rate".
+ * - 1988–90: World Bank, Program Completion Report on the Reconstruction Import Credits and the first
+ *   adjustment credit (1992), table 1, p. 21. The months in Guimarães (1992), tables 20–22, average
+ *   1,348, 2,417 and 2,700, within 0.5%.
+ * - 1991 and 1992: CEsA, Documento de Trabalho 64 (2002), table IV, p. 12, "Diferencial
+ *   oficial/paralelo da taxa de câmbio", read on the page image. It names no source, but its
+ *   1986, 1989 and 1991 are Guimarães's, a thesis it cites elsewhere; so 1991 should cover January to
+ *   August only, as there (inferred). 1993's is for five months.
  */
 const GW_MARKET: [
 	Year,
 	official: number,
 	premium: number,
-	source: 'wb-gnb-1987' | 'wb-gnb-1992' | 'cesa-64-2002'
+	source: 'wb-gnb-1992' | 'cesa-64-2002'
 ][] = [
-	[1984, 104.561, 200, 'wb-gnb-1987'],
-	[1985, 159.267, 200, 'wb-gnb-1987'],
-	[1986, 203.628, 170, 'cesa-64-2002'],
-	[1987, 559.008, 41.1, 'wb-gnb-1992'],
 	[1988, 1109.71, 21.8, 'wb-gnb-1992'],
 	[1989, 1810.15, 33.8, 'wb-gnb-1992'],
 	[1990, 2185.46, 23.1, 'wb-gnb-1992'],
 	[1991, 3658.61, 22, 'cesa-64-2002'],
 	[1992, 6933.91, 8.1, 'cesa-64-2002']
+];
+
+/**
+ * What a dollar cost on Guinea-Bissau's parallel market, 1977–86: Guimarães (1992), table 18, p. 135,
+ * "Taxas de câmbio médias dos mercados oficial e paralelo", from the Ministry of Economy and Finance;
+ * read on the page image. Its official column is the BIS's to within 3%.
+ *
+ * D to 1982, as the World Bank has "1 to 5 in 1980" (3529-GUB, para. 4.31), and in 1984 and 1985, when
+ * it has "about 3-to-1" throughout (6361-GUB, para. 1.6). The two agree on 1983 and 1986.
+ */
+const GW_MINISTRY: [Year, official: string, parallel: string, premium: number, tier: Tier][] = [
+	[1977, '33,70', '73,60', 118, 'D'],
+	[1978, '35,00', '77,10', 120, 'D'],
+	[1979, '34,00', '74,40', 119, 'D'],
+	[1980, '33,80', '73,90', 119, 'D'],
+	[1981, '38,40', '82,30', 114, 'D'],
+	[1982, '40,00', '90,60', 127, 'D'],
+	[1983, '41,80', '120,00', 187, 'C'],
+	[1984, '105,11', '250,00', 138, 'D'],
+	[1985, '160,47', '400,00', 149, 'D'],
+	[1986, '203,92', '550,00', 170, 'C']
+];
+
+/** 1987 by month (table 19, p. 136): 69% over the official average, where the World Bank's table has 41.1% and its text 68%. */
+const GW_1987: [month: string, parallel: string][] = [
+	['Janeiro', '716,79'],
+	['Fevereiro', '728,84'],
+	['Março', '740,90'],
+	['Abril', '752,95'],
+	['Maio', '765,00'],
+	['Junho', '956,25'],
+	['Julho', '815,00'],
+	['Agosto', '937,00'],
+	['Setembro', '1150,00'],
+	['Outubro', '1200,00'],
+	['Novembro', '1225,00'],
+	['Dezembro', '1340,00']
+];
+const decimal = (s: string) => Number(s.replace(',', '.'));
+
+/** The rows of 1977–87, checked against the thesis by `pnpm data:citations`. */
+export const GW_MARKET_CITES = [
+	{
+		label: 'Guinea-Bissau, parallel rate 1977–86',
+		cite: book(
+			'guimaraes-1992',
+			135,
+			GW_MINISTRY.map(
+				([year, official, parallel, premium]) => `${year} ${official} ${parallel} ${premium},00`
+			)
+		)
+	},
+	{
+		label: 'Guinea-Bissau, parallel rate 1987',
+		cite: book(
+			'guimaraes-1992',
+			136,
+			GW_1987.map(([, parallel]) => parallel)
+		)
+	}
 ];
 
 /**
@@ -489,21 +543,36 @@ export const INFLATION_FX: {
 		area: 'JP',
 		note: `Paper yen, the money people used, which couldn’t be exchanged for silver at par until 1886. A silver yen cost ${price.toFixed(3)} in paper on average; a dollar was ${silver.toFixed(2)} silver yen.${year < 1879 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
 	})),
+	...GW_MINISTRY.map(([year, official, parallel, premium, tier]) => ({
+		id: 'GWP',
+		year,
+		value: decimal(parallel),
+		source: 'guimaraes-1992',
+		tier,
+		area: 'GW',
+		note: `The parallel market’s average, as the Ministry of Economy recorded it: ${premium}% over the official ${decimal(official).toFixed(1)}.${year <= 1982 ? ' The World Bank put the gap wider, at five times the official rate in 1980.' : year === 1984 || year === 1985 ? ' The World Bank put it at about three times the official rate.' : ''}`
+	})),
+	{
+		id: 'GWP',
+		year: 1987,
+		value: average(GW_1987.map(([, parallel]) => decimal(parallel))),
+		source: 'guimaraes-1992',
+		tier: 'C',
+		area: 'GW',
+		note: 'The average of the parallel market’s twelve months, as the Ministry of Economy recorded them: 69% over the official 559.0. It rose from 717 in January to 1,340 in December.'
+	},
 	...GW_MARKET.map(([year, official, premium, source]) => {
 		const rate = official.toLocaleString('en', {
 			maximumFractionDigits: 1,
 			minimumFractionDigits: 1
 		});
-		const above =
-			source === 'wb-gnb-1987'
-				? 'times about three, which is how much weaker the World Bank says the peso was there. In 1986 it was 2.7 times weaker'
-				: `plus the ${premium}% more that ${source === 'wb-gnb-1992' ? 'the World Bank' : 'a Lisbon study (CEsA, 2002)'} says a dollar cost there`;
+		const above = `plus the ${premium}% more that ${source === 'wb-gnb-1992' ? 'the World Bank' : 'a Lisbon study (CEsA, 2002)'} says a dollar cost there${year === 1991 ? ' from January to August' : ''}`;
 		return {
 			id: 'GWP',
 			year,
 			value: official * (1 + premium / 100),
 			source,
-			tier: year <= 1985 || year === 1987 ? ('D' as const) : ('C' as const),
+			tier: 'C' as const,
 			area: 'GW',
 			note: `The parallel market’s rate: the official average, ${rate}, ${above}.`
 		};

@@ -66,7 +66,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | done       | Claude Code |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | done       | Claude Code |                                              |
-| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | blocked    | Claude Code |                                              |
+| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | done       | Claude Code |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | done       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
@@ -1626,9 +1626,14 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
   yearly 1945 for Hungary: estimates run from 2,609 to 3,780 times August 1939, and an average would mostly show December.
 - **The peso's market rate 1984–86 and 1991–92** (commit `R-028: …`): three times the official rate in 1984 and 1985 (World Bank 1987, D); 170.0, 22.0 and 8.1% over it in 1986,
   1991 and 1992 (CEsA working paper 64, table IV, C). By 1993 the gap was 5.1%, so the official rate is used again.
-- **Blocked, on the user:** the peso's market rate for 1977–83. The World Bank gives only "1 to 5 in 1980". Guimarães's thesis (ISEG, 1992) has a table of the gap for 1977–91
-  (table 17, p. 134), at <https://core.ac.uk/download/80549261.pdf>, which refuses scripts, and the Lisbon repository has a bot check: **a download for the user.** No other copy or
-  work citing the table was found (2026-12-24).
+- **The peso's market rate for 1977–83, and better figures for 1984–87** (2026-12-25, commit `R-028: …`): Guimarães's thesis (ISEG, 1992) was read from the
+  [Internet Archive's copy of 2019](https://web.archive.org/web/20190412173713/https://core.ac.uk/download/pdf/80549261.pdf); the core.ac.uk link recorded here before doesn't work. Its tables 17 to 23 (pp. 134–140) have
+  the Ministry of Economy's official and parallel rates, by year for 1977–86 and by month from 1987 to August 1991.
+  - 1977–83: 73.6, 77.1, 74.4, 73.9, 82.3, 90.6 and 120 pesos to the dollar. D to 1982, as the World Bank has "1 to 5 in 1980" where the thesis has 2.2; 1983 C, as both have about three times.
+  - 1984 and 1985: 250 and 400 replace 314 and 478, which were three times the official rate by the World Bank's round figure. Still D.
+  - 1986: 550 (was 549.8), C. 1987: 944, the mean of the twelve months, replaces 789; D, as prices more than doubled. The World Bank's table had a gap of 41.1%, but its own text had 68%, and the months give 69%.
+  - 1988–91 are unchanged: the thesis's months average within 0.5% of 1988–90. Its 1991 stops in August, which the 22% used for that year should too (inferred).
+- **Nothing is left open.** All three questions are answered or dropped with a reason.
 
 <a id="r-029"></a>
 

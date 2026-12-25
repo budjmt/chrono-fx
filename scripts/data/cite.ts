@@ -3754,6 +3754,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 export const BOOKS = {
 	// R-125. Its table 5.4 (p. 92) is of the National Bank's official rates, from Kreso's Novac Bosne i
 	// Hercegovine (Sarajevo: Jež, 1997), which has not been read.
+	'guimaraes-1992': {
+		citation:
+			'Guimarães, E. M. da C. e M. (1992). O ajustamento estrutural na Guiné-Bissau: A experiência dos anos 80 (master’s thesis). Instituto Superior de Economia e Gestão, Lisbon',
+		url: 'https://web.archive.org/web/20190412173713/https://core.ac.uk/download/pdf/80549261.pdf',
+		file: '.cache/books/guimaraes-1992.pdf',
+		offset: 7,
+		fixes: [['105,1 1', '105,11']]
+	},
 	'schrotenboer-2014': {
 		citation:
 			'Lubberman-Schrotenboer, I. G. (2014). Dynamics of payments, conflict and economic activity: Case studies of Bosnia and Herzegovina and Serbia (PhD thesis). Tilburg University',
