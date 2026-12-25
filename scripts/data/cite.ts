@@ -7885,7 +7885,8 @@ export const commercialRelations = (
 const BCRP_SERIES = {
 	CD12047DA: ['Cambio Soles Plata Billetes', '20260712002643'],
 	CD12048DA: ['Letras sobre Londres 90 d/v (peniques)', '20260720013913'],
-	CD12049DA: ['Letras sobre Londres 90 d/v Soles Plata (peniques)', '20250523061242']
+	CD12049DA: ['Letras sobre Londres 90 d/v Soles Plata (peniques)', '20250523061242'],
+	CD12083DA: ['En el Año - Más bajo - Dólares por Libra Peruana', '20250114222444']
 } as const;
 export const bcrpSeries = (id: keyof typeof BCRP_SERIES, quote: string | string[]): Citation =>
 	read(

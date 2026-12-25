@@ -14250,6 +14250,23 @@ const NICARAGUA_SILVER_PESO: Standard[] = [
 		source: 'young-1925'
 	}
 ];
+/** El Salvador's reales after the Central American coinage, an eighth of the foreign peso (R-136). */
+const SALVADOR_FOREIGN_SILVER: Standard[] = [
+	{
+		years: [1859, 1876],
+		grams: 22.5 / 8,
+		tier: 'D',
+		how: 'Before the law of 1883 Salvador’s money was foreign silver, chiefly of Spain, Mexico, Peru and Bolivia. The real is taken as an eighth of a peso of 25 g at .900, the customary weight (derived); worn and cut coins held less.',
+		cites: [
+			read(
+				'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 64',
+				'https://archive.org/details/bwb_W9-DEE-197',
+				'The money was chiefly from Spain, Mexico, Peru and Bolivia.'
+			)
+		],
+		source: 'young-1925'
+	}
+];
 const SALVADOR_SILVER_PESO: Standard[] = [
 	{
 		years: [1877, 1882],
@@ -14288,6 +14305,20 @@ const SALVADOR_SILVER_PESO: Standard[] = [
 	}
 ];
 const HONDURAS_SILVER_PESO: Standard[] = [
+	{
+		years: [1870, 1870],
+		grams: 22.5 / 1.92,
+		tier: 'D',
+		how: 'The nickel money. In November 1870 the governor of Yoro ordered it taken at 192 centavos for a silver peso, since merchants refused it: a silver peso of 22.5 g divided by 1.92 (derived). It is one department’s forced rate, and nickel was often refused at any price.',
+		cites: [
+			read(
+				'Zepeda Ordóñez, I. (2026). Monedas que circularon en Honduras durante la década de 1870. La Tribuna, 19 September 2026, quoting the order of 17 November 1870',
+				'https://www.latribuna.hn/2026/09/19/monedas-que-circularon-en-honduras-durante-la-decada-de-1870/',
+				'dándole a la primera el valor de ciento noventidos centavos por un peso de plata'
+			)
+		],
+		source: 'young-1925'
+	},
 	{
 		years: [1871, 1878],
 		grams: 22.5,
@@ -15201,7 +15232,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 		id: 'X-SVR',
 		hub: 'XAG',
 		reach: 0,
-		anchors: peggedAnchors(anchorsOf(CENTRAL_AMERICA_PESO), SALVADORAN_REAL, 'wiki-salvadoran-real')
+		anchors: [
+			...peggedAnchors(anchorsOf(CENTRAL_AMERICA_PESO), SALVADORAN_REAL, 'wiki-salvadoran-real'),
+			...anchorsOf(SALVADOR_FOREIGN_SILVER)
+		]
 	},
 	{ id: 'X-DEN', hub: 'XAG', reach: 0, anchors: anchorsOf(NORTH_GERMAN_THALER) },
 	{

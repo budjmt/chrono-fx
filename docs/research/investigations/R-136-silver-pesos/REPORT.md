@@ -477,6 +477,40 @@ Mulhall's lower value for Paraguay's peso in 1860 is now used (§18).
 
 Still open:
 
-- **Paraguay, 1861–1864 and 1889.** The same law has the notes 25, 30, 35 and 40% below gold at the ends of 1861 to 1864: 6.7, 7.2, 7.8 and 8.4 to the pound (derived), against the app's 5.33 (D). For 1889 Ashwell's rates would give about 7 to the pound, against 5 (D). Both are left for the user to decide.
-- **Honduras, 1862–1870**: Lazo (§17), the US consul at Omoa for 1862–63 and a web search give no rate for the copper. The consul prices exported silver and coin in dollars only.
+- **Paraguay, 1861–1864 and 1889**: updated the same day, by the user's decision ([§19](#19-haitis-gourdes-the-first-world-war-and-other-years-without-a-rate-2026-12-24)).
+- **Honduras, 1862–1870**: Lazo (§17), the US consul at Omoa for 1862–63 and a web search give no rate for the copper. The consul prices exported silver and coin in dollars only. 1870 was filled later (§19).
 - **Uruguay, 1949–1951**: left open by the user's decision.
+
+## 19. Haiti's gourdes, the First World War and other years without a rate (2026-12-24)
+
+The user decided to update Paraguay's 1861–64 and 1889. Every currency of the Americas and Oceania was then checked for years with no value.
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Paraguayan peso (`X-PYP`) | 1861–1864 | 6.73, 7.21, 7.76 and 8.41 to the pound: 25, 30, 35 and 40% lost against gold (derived; was 5.33) | D | the law of 31 July 1871, in Pusineri Scala (§18) |
+| | 1889 | 6.66 to the pound: 132 for 100 in gold (derived; was 5) | D | Ashwell (§18) |
+| Haitian gourde (`X-HTA`) | 1842–1869, 13 years | from 14.9 to the pound in 1842 to about 14,900 in 1869 | D; 1863 and 1865 C | St John, _Hayti, or the Black Republic_ (1884), pp. 338–343; [Péan (2013)](https://www.alterpresse.org/Monnaie-economie-et-pouvoir-en-Haiti-troisieme-de-quatre-parties), parts 2 and 3 |
+| Haitian gourde (`X-HTB`) | 1870–1871 | 300 to the silver dollar | D | St John, p. 340 |
+| Haitian gourde (`HTG`) | 1872–1880 | the American dollar in coin, 4.8665 to the pound | D | St John, pp. 340 and 343 |
+| Peruvian sol (`PES`) and libra (`X-PEL`) | 1915–1918 | 2.36, 2.18, 1.98 and 1.88 soles to the US dollar: the middle of the year's highest and lowest (derived) | C | Banco Central de Reserva del Perú, series CD12083DA and CD12084DA, in the Wayback Machine's copies |
+| Ecuadorian sucre (`ECS`) | 1914–1920 | 2.10, 2.16, 2.27, 2.44, 2.35, 2.11 and 2.38 to the US dollar | C | Naranjo, _El patrón oro en el Ecuador_, Anexo 6, from Arosemena (1990) |
+| Venezuelan bolívar (`VEB`) | 1918–1919 | 20.25 and 22 to the pound, the year's averages | B | _Statesman's Year-Book_, 1919, p. 1336; 1921, p. 1373 |
+| Canadian dollar (`CAD`), and with it Newfoundland's | 1900–1908 | one US dollar, both on gold | B | Wikipedia, “Canadian dollar” |
+| Salvadoran real (`X-SVR`) | 1859–1876 | an eighth of a foreign silver peso: 2.81 g of silver (derived) | D | Young (1925), p. 64 |
+| Honduran peso (`X-HNP`) | 1870 | nickel at 192 centavos to the silver peso: 11.7 g of silver (derived) | D | the governor of Yoro's order of 17 November 1870, in [Zepeda (2026)](https://www.latribuna.hn/2026/09/19/monedas-que-circularon-en-honduras-durante-la-decada-de-1870/) |
+
+- **Haiti.** This replaces the earlier finding that no source gives a rate for the first gourde. The sources quote silver dollars or Spanish doubloons of 16 dollars. They are turned into pounds by the doubloon's gold, 4.96 dollars to the pound, because the US dollar was depreciated paper in 1862–78. St John's page 343 prints "in 1857, 30 to 1; in 1859, 3000 to 1", but he is describing Salnave's war of 1867–69, and Péan has 30 in 1867: the years are misprints. For 1869 he has 3,000 and at one time 6,500, Péan 4,000 to 5,000. Péan's 12 to the dollar for 1855 doesn't fit his own doubloon rates (253 in 1853 and 278 in 1856, or 16 and 17 to the dollar), so 1855 is left out. The years between the quoted ones are empty.
+- **Peru.** The bank's titles are the wrong way round: "Más bajo" has the higher figure in every year. Its own averages begin in 1920. In 1920 the average was 4.59 dollars to the libra and the middle 4.42, so the middle can be a few per cent out.
+- **Ecuador.** Albornoz has higher official rates, 2.80 in 1918 and 4.00 in 1920. Arosemena's table is the only one with every year. It gives 4.14 for 1921, where the League of Nations' July to December average is 3.66.
+- **Honduras.** The boards that fixed coin values in 1874 (Yuscarán, Santa Rosa de Copán) took the Peruvian sol and the five-franc piece at one peso. That supports §17's value for 1871–78.
+
+Still open:
+
+- **Honduras, 1862–1869**: no rate for the copper.
+- **Bolivia, 1863 and 1914–1919**: the _Statesman's Year-Book_ converts at the fixed 12.50 to the pound, which isn't a market rate for the war.
+- **Venezuela, 1915–1917**: the Year-Book's averages were found only for 1918 and 1919; the editions of 1916 to 1918 weren't found on the Internet Archive.
+- **Cuba, 1899–1914**: left empty by R-030, as US money was the official money.
+- **Haiti, 1813–1841** and the years between the quoted ones to 1868.
+- **Smaller currencies**: the Argentine real 1827–81, the Colombian real 1827–37, the Chilean peso 1828–29 and 1945, the Dominican peso 1844–47 and 1859–60 and paper 1866, Guadeloupe's franc 1855–57 and 1938–43, Martinique's 1854 and 1857, Puerto Rico's peso 1824–27 and 1829–30, and the Danish West Indian rigsdaler in most years from 1808 to 1849. No search was made for these.
+- **Uruguay, 1949–1951**: left open by the user's decision.
+- **Colonial currencies before 1800** have many years between quotations, as their sources do.

@@ -706,7 +706,17 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'ARM', 1920, 'X-PYP', 1920)), 10.971, 1e-3);
 		near(amount(run(1, 'GBP', 1877, 'X-PYP', 1877)), 5, 1e-3);
 		near(amount(run(1, 'GBP', 1860, 'X-PYP', 1860)), 7.073, 1e-3);
-		near(amount(run(1, 'GBP', 1861, 'X-PYP', 1861)), 5.331, 1e-3);
+		near(amount(run(1, 'GBP', 1861, 'X-PYP', 1861)), 6.726, 1e-3);
+		near(amount(run(1, 'GBP', 1864, 'X-PYP', 1864)), 8.407, 1e-3);
+		near(amount(run(1, 'GBP', 1889, 'X-PYP', 1889)), 6.658, 1e-3);
+		// Haiti's paper: St John's 25 and 40 to the pound, and 12½ to the dollar in 1863.
+		near(amount(run(1, 'GBP', 1848, 'X-HTA', 1848)), 25, 1e-6);
+		near(amount(run(1, 'GBP', 1863, 'X-HTA', 1863)), 61.99, 1e-3);
+		near(amount(run(1, 'GBP', 1871, 'X-HTB', 1871)), 1487.7, 1e-3);
+		near(amount(run(1, 'USD', 1916, 'PES', 1916)), 2.181, 1e-3);
+		near(amount(run(1, 'USD', 1917, 'ECS', 1917)), 2.44, 1e-6);
+		near(amount(run(1, 'GBP', 1918, 'VEB', 1918)), 20.25, 1e-6);
+		expect(run(1, 'GBP', 1863, 'X-HTA', 1863)).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'GBP', 1867, 'X-PYP', 1867)), 20.177, 1e-3);
 		near(amount(run(1, 'GBP', 1890, 'X-PYP', 1890)), 9.301, 1e-3);
 		expect(run(1, 'GBP', 1867, 'X-PYP', 1867)).toMatchObject({ tier: 'D' });

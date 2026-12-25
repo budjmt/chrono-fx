@@ -2896,6 +2896,14 @@ Nicaragua's córdoba for 1930–45, from its decrees in La Gaceta (as Justia tra
 
 Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16-colombia-paraguay-and-costa-rica-2026-12-24).
 
+### Haiti, and the First World War in Peru, Ecuador and Venezuela (2026-12-24, R-136)
+
+- **Haiti:** St John's _Hayti, or the Black Republic_ (1884, public domain) and Péan's articles on AlterPresse (2013; figures and short quotes only), for the paper gourdes of 1842–71 and the dollar coin of 1872–80.
+- **Peru, 1915–18:** two more yearly series of the central bank, CD12083DA and CD12084DA, free to reuse with the source named. Their titles, lowest and highest, are the wrong way round.
+- **Ecuador, 1914–20:** Naranjo's article in the central bank's _Cuestiones Económicas_, Anexo 6 (figures only).
+- **Venezuela, 1918–19:** the _Statesman's Year-Book_ of 1919 and 1921, on the Internet Archive.
+- **Honduras, 1870:** an order printed in _La Tribuna_, 19 September 2026 (one figure and a short quote). The site refuses scripts, so it was read in a browser.
+
 ### Currencies named in other currencies' articles (2026-12-21)
 
 Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real and the Indies' Japanese guilder are valued by

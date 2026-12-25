@@ -1338,9 +1338,13 @@ const mejiaPage = (year: number) => (year <= 1870 ? 139 : year <= 1912 ? 140 : 1
 /** Colombia's pesos and Paraguay's, in the years no other source covers (R-136). */
 /**
  * What Paraguay's law of 31 July 1871 held the old notes to have lost against gold by the end of
- * each year of the war, in per cent (R-136). Rahi has 85 for 1869.
+ * each year before and during the war, in per cent (R-136). Used from 1861, as the user decided. Rahi has 85 for 1869.
  */
 const PARAGUAY_WAR_LOSS: Record<number, number> = {
+	1861: 25,
+	1862: 30,
+	1863: 35,
+	1864: 40,
 	1865: 60,
 	1866: 70,
 	1867: 75,
@@ -1412,15 +1416,6 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 	{
 		id: 'X-PYP',
 		to: 'GBP',
-		ratio: 17.2 / ONZA,
-		years: [1861, 1864],
-		tier: 'D',
-		note: 'The decree of 1856’s rating, 17.2 pesos to the gold onza (derived), carried on. Campos says the notes stayed near par for ten years, but also that gold was at a premium of as much as 25% about 1860.',
-		cite: book('campos-1918', 33, 'cependant tout près du pair')
-	},
-	{
-		id: 'X-PYP',
-		to: 'GBP',
 		ratio: 4.9 / Math.sqrt(0.6 * 0.8),
 		years: [1860, 1860],
 		tier: 'D',
@@ -1470,13 +1465,26 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 		id: 'X-PYP',
 		to: 'GBP',
 		ratio: 5,
-		years: [1880, 1889],
+		years: [1880, 1888],
 		tier: 'D',
 		note: 'About five pesos to the pound in the 1880s. The banks could redeem their notes in silver, which had lost a fifth or more against gold, so the peso may have been worth less.',
 		cite: read(
 			'Prado, M. L. F. do (2024). Política económica en tiempos de escasez: un estudio del Paraguay en la década de 1870. Paraguay desde las Ciencias Sociales 14, p. 29',
 			'https://publicaciones.sociales.uba.ar/index.php/revistaparaguay/article/download/9629/8646',
 			'en la década de 1880, tenía un tipo de cambio de aproximadamente cinco a uno con la moneda inglesa'
+		)
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 1.32 * GOLD_PESO_PER_POUND,
+		years: [1889, 1889],
+		tier: 'D',
+		note: '132 paper pesos for 100 in gold, the level held from the spring until the autumn, with the gold peso at five francs (derived). At the end of October it was 170.',
+		cite: read(
+			'Ashwell, W., La crisis de 1890: el colapso de los bancos privados de emisión',
+			'https://www.portalguarani.com/617_washington_ashwell__/15297_la_crisis_de_1890_el_colapso_de_los_bancos_privados_de_emision__por_washington_ashwell.html',
+			'hasta llegar a 132 pesos fuertes, para estabilizarse a ese nivel'
 		)
 	},
 	{
@@ -1950,7 +1958,236 @@ const UVC_PEGS: Peg[] = UVC_SUCRES.map(([year, sucres]) => ({
 /** Grams in a troy ounce and in a grain. */
 const OZ_G = 31.1034768;
 const GRAIN_G = 0.06479891;
+/** Pages of St John's Hayti (1884), read on the page images (R-136). */
+const stJohn = (page: number, quote: string): Citation =>
+	read(
+		`St John, S. (1884). Hayti, or the Black Republic. London: Smith, Elder, p. ${page}`,
+		`https://archive.org/details/haytiorblackrepu00stjo/page/${page}`,
+		quote
+	);
+const pean = (part: 2 | 3, quote: string): Citation =>
+	read(
+		`Péan, L. (2013). Monnaie, économie et pouvoir en Haïti, part ${part} of 4. AlterPresse`,
+		`https://www.alterpresse.org/Monnaie-economie-et-pouvoir-en-Haiti-${part === 2 ? 'deuxieme' : 'troisieme'}-de-quatre-parties`,
+		quote
+	);
+/**
+ * Haiti's paper gourdes (R-136). The rates are per silver dollar or per Spanish doubloon of 16 dollars,
+ * and the doubloon goes to the pound by its gold (ONZA): against the US dollar itself the greenbacks of
+ * 1862–78 would distort them. St John was the British minister there from 1863.
+ */
+const DOLLARS_PER_POUND = 16 / ONZA;
+const haiti = (
+	id: string,
+	years: [number, number],
+	ratio: number,
+	tier: Tier,
+	note: string,
+	cite: Citation
+): Peg => ({ id, to: 'GBP', ratio, years, tier, note, cite });
+const DOUBLOON_NOTE =
+	'The pound is reckoned by the gold in the Spanish doubloon of 16 dollars (derived).';
+const HAITI_PAPER: Peg[] = [
+	haiti(
+		'X-HTA',
+		[1842, 1842],
+		48 / ONZA,
+		'D',
+		`48 paper gourdes to the doubloon. ${DOUBLOON_NOTE}`,
+		pean(2, 's’échangeait contre 48 gourdes haïtiennes')
+	),
+	haiti(
+		'X-HTA',
+		[1843, 1843],
+		4 * DOLLARS_PER_POUND,
+		'D',
+		`Four paper gourdes to the dollar. ${DOUBLOON_NOTE}`,
+		pean(3, '4 gourdes pour un dollar en 1843')
+	),
+	haiti(
+		'X-HTA',
+		[1847, 1847],
+		4.5 * DOLLARS_PER_POUND,
+		'D',
+		`About 4½ paper gourdes to the dollar when Soulouque came to power, in March 1847; Péan has 5 for the year. ${DOUBLOON_NOTE}`,
+		stJohn(342, 'on the accession of Soulouque to power, the exchange was about 4½ to 1')
+	),
+	haiti(
+		'X-HTA',
+		[1848, 1848],
+		25,
+		'D',
+		'25 paper gourdes to the pound, the rate St John gives for the year’s budget.',
+		stJohn(338, 'exchange $25 to £1')
+	),
+	haiti(
+		'X-HTA',
+		[1849, 1849],
+		40,
+		'D',
+		'40 paper gourdes to the pound, the rate St John gives for the budget of the year the empire was set up.',
+		stJohn(338, 'exchange $40 to £1')
+	),
+	haiti(
+		'X-HTA',
+		[1853, 1853],
+		253 / ONZA,
+		'D',
+		`253 paper gourdes to the doubloon. ${DOUBLOON_NOTE}`,
+		pean(3, 'd’une parité de 253 gourdes pour un doublon en 1853')
+	),
+	haiti(
+		'X-HTA',
+		[1856, 1856],
+		278 / ONZA,
+		'D',
+		`278 paper gourdes to the doubloon. ${DOUBLOON_NOTE}`,
+		pean(3, 'la parité passe à 278 gourdes en 1856')
+	),
+	haiti(
+		'X-HTA',
+		[1858, 1858],
+		18 * DOLLARS_PER_POUND,
+		'D',
+		`18 paper gourdes to the dollar. ${DOUBLOON_NOTE}`,
+		stJohn(342, 'until, in 1858, it was 18 to 1')
+	),
+	haiti(
+		'X-HTA',
+		[1859, 1859],
+		20 * DOLLARS_PER_POUND,
+		'D',
+		`20 paper gourdes to the dollar. ${DOUBLOON_NOTE}`,
+		pean(3, '20 gourdes pour un dollar en 1859')
+	),
+	haiti(
+		'X-HTA',
+		[1863, 1863],
+		12.5 * DOLLARS_PER_POUND,
+		'C',
+		`12½ paper gourdes to the dollar, after the finances were put in order. ${DOUBLOON_NOTE}`,
+		stJohn(342, 'the exchange in 1863 was more favourable, being 12½ to 1')
+	),
+	haiti(
+		'X-HTA',
+		[1865, 1865],
+		17 * DOLLARS_PER_POUND,
+		'C',
+		`17 paper gourdes to the dollar, after the year’s troubles. ${DOUBLOON_NOTE}`,
+		stJohn(342, 'the troubles which succeeded in 1865 sent it to 17 to 1')
+	),
+	haiti(
+		'X-HTA',
+		[1867, 1867],
+		30 * DOLLARS_PER_POUND,
+		'D',
+		`30 paper gourdes to the dollar, as the civil war began. St John has the same figure, misprinted under 1857. ${DOUBLOON_NOTE}`,
+		pean(3, '30 gourdes pour un dollar en 1867')
+	),
+	haiti(
+		'X-HTA',
+		[1869, 1869],
+		3000 * DOLLARS_PER_POUND,
+		'D',
+		`3,000 paper gourdes to the silver dollar before Salnave’s fall in December. Péan has 4,000 to 5,000, and at one time Salnave’s notes went at 6,500. ${DOUBLOON_NOTE}`,
+		stJohn(
+			340,
+			'before Salnave’s fall this paper currency was to be obtained at 3000 paper to one silver dollar'
+		)
+	),
+	haiti(
+		'X-HTB',
+		[1870, 1871],
+		300 * DOLLARS_PER_POUND,
+		'D',
+		`300 to the silver dollar, the rate at which the paper was withdrawn in 1872. It agrees with the start: ten old gourdes to one, when the old stood at 3,000 to the dollar. ${DOUBLOON_NOTE}`,
+		stJohn(
+			340,
+			'all paper money was withdrawn at an exchange of 300 to 1, and American silver dollars substituted'
+		)
+	),
+	haiti(
+		'HTG',
+		[1872, 1880],
+		4.8665,
+		'D',
+		'The gourde as the American dollar in coin, which replaced the paper: 4.8665 to the pound by the dollar’s gold (derived). Notes of 1875 and later may have passed for less.',
+		stJohn(
+			343,
+			'Until lately the American dollar and its fractions, with a plentiful bronze currency, sufficed for all wants.'
+		)
+	)
+];
+/** Rates of the First World War and of Canada before it, in years the main series leave out (R-136). */
+const EARLY_1900S: Peg[] = [
+	{
+		id: 'CAD',
+		to: 'USD',
+		ratio: 1,
+		years: [1900, 1908],
+		tier: 'B',
+		note: 'Both dollars were on the gold standard at the same weight, $4.86⅔ to the pound, and stayed within 1% of each other in the years on either side (derived).',
+		cite: wiki('Canadian dollar', 'The gold standard was temporarily abandoned during World War I')
+	},
+	...(
+		[
+			[1915, 4.12, 4.36],
+			[1916, 4.24, 4.93],
+			[1917, 4.92, 5.18],
+			[1918, 5.01, 5.65]
+		] as const
+	).map(([y, low, high]): Peg => ({
+		id: 'PES',
+		to: 'USD',
+		ratio: 10 / ((low + high) / 2),
+		years: [y, y],
+		tier: 'C',
+		note: `The libra of ten soles was between ${low.toFixed(2)} and ${high.toFixed(2)} US dollars at sight on New York: the middle (derived). The bank’s two series have their titles, lowest and highest, the wrong way round.`,
+		cite: bcrpSeries('CD12083DA', bcrpRow(y, high))
+	})),
+	...Object.entries({
+		1914: '2,10',
+		1915: '2,16',
+		1916: '2,27',
+		1917: '2,44',
+		1918: '2,35',
+		1919: '2,11',
+		1920: '2,38'
+	}).map(([y, v]): Peg => ({
+		id: 'ECS',
+		to: 'USD',
+		ratio: Number(v.replace(',', '.')),
+		years: [Number(y), Number(y)],
+		tier: 'C',
+		note: `${v.replace(',', '.')} sucres to the dollar, the year’s average.${Number(y) >= 1918 ? ' Another account has higher official rates: 2.80 in 1918 and 4.00 in 1920.' : ''}`,
+		cite: read(
+			'Naranjo, M., El patrón oro en el Ecuador, 1898–1932, Cuestiones Económicas, Banco Central del Ecuador, Anexo 6, from Arosemena (1990)',
+			'https://estudioseconomicos.bce.fin.ec/index.php/RevistaCE/article/download/84/186',
+			[y, v]
+		)
+	})),
+	...(
+		[
+			[1918, 20.25, 1919, 1336, '20·25'],
+			[1919, 22, 1921, 1373, '22']
+		] as const
+	).map(([y, rate, edition, page, printed]): Peg => ({
+		id: 'VEB',
+		to: 'GBP',
+		ratio: rate,
+		years: [y, y],
+		tier: 'B',
+		note: `${rate} bolívares to the pound, the year’s average, against 25.25 at par.`,
+		cite: read(
+			`The Statesman’s Year-Book, ${edition}, p. ${page}`,
+			`https://archive.org/details/statesmansyearbo${edition}londuoft/page/${page}`,
+			`in ${y} the average rate of exchange was ${printed} bolivars to the 1l.`
+		)
+	}))
+];
 export const FX_PEGS: Peg[] = [
+	...HAITI_PAPER,
+	...EARLY_1900S,
 	// R-016 (2026-12-24): Liberia's market rates, 1986–94. The official parity of 1.00 was nominal (FX_EXCLUDE).
 	{
 		id: 'LRD',
