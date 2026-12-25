@@ -6,7 +6,10 @@
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, type Citation } from '../cite.js';
 import { CUBA_NOTES } from './cuba-notes.js';
+import type { Tier } from '../../../src/lib/domain/types.js';
 import type { YearbookCpi } from './un-yearbooks.js';
+
+type Points = Map<number, { value: number; source: string; tier: Tier; note?: string }>;
 
 /**
  * Siam's official yearbooks. The general index is for 18 foods supplied to an institution in Bangkok that fed
@@ -89,6 +92,35 @@ export const BULGARIA_1952: YearbookCpi = {
 };
 
 /**
+ * Greece, 1914 = 100: Mitrofanis's general price index (unpublished, 2002), printed in Dertilis's History of
+ * the Greek State, annex, table 6.1, pp. 1202–1208. Clio Infra's figures for these years are the GDP deflator
+ * of Kostelenos and Petmezas (the same book's tables 4.1 and 4.1α give its yearly changes for 1900–04): it
+ * leaps 18% in 1901 and falls 26% in 1902, which this index doesn't show (100 and 99).
+ */
+export const GREECE_FROM = 1833;
+export const GREECE: number[] = [
+	...[61, 67, 61, 53, 59, 62, 62, 66, 63, 61, 60, 57, 60, 57, 60, 62, 62, 62, 62, 64, 64, 71, 71],
+	...[73, 71, 66, 72, 75, 68, 69, 80, 81, 77, 82, 82, 81, 74, 81, 88, 79, 84, 85, 87, 81, 89, 91],
+	...[87, 83, 80, 85],
+	...[84, 79, 77, 83, 86, 89, 86, 86, 97, 98, 98, 95, 102, 95, 97, 97, 96, 99, 100, 99, 99, 89, 90],
+	...[90, 91, 90, 93],
+	...[89, 96, 95, 104]
+];
+
+/** Greece before 1914, in place of Clio Infra's deflator; joined at 1914. */
+export function greeceBefore1914(base: Points): void {
+	const y1914 = base.get(1914)!.value;
+	GREECE.forEach((index, i) =>
+		base.set(GREECE_FROM + i, {
+			value: (y1914 * index) / 100,
+			source: 'dertilis-mitrofanis',
+			tier: 'C',
+			note: 'A general price index by Mitrofanis, 1914 = 100, joined at 1914. It is printed without its method. Clio Infra’s figures, a deflator for the whole economy, are up to a third lower before 1860 and leap in 1901.'
+		})
+	);
+}
+
+/**
  * Food in Cuba, 1903–1957, 1883–86 = 100: Zanetti and García Álvarez's index (1976, p. 433), as Santamaría prints it on
  * his own base (read from the page images). Clio Infra's Cuban rates come from it: they repeat its changes to a point in
  * 1904–34 and 1937–57. The table has 1935 and 1936 too, so the two runs are one. Its authors don't say how it was made
@@ -162,6 +194,14 @@ export const CUBA_PRICES_BEFORE_1898: { year: Year; value: number; tier: Tier; n
 	});
 
 export const SECOND_PASS_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'CPI GR 1833–1913 (Mitrofanis)',
+		cite: read(
+			'Δερτιλής, Γ. Β., Ιστορία του ελληνικού κράτους 1830–1920, quantitative annex, table 6.1, pp. 1202–1210',
+			'https://web.archive.org/web/20150510155305/http://www.cup.gr/Files/files/DERTILIS_ParartimaPosotikwnStoixeiwn.pdf#page=75',
+			['ΣΥΝΟΛΙΚΑ ΝΟΜΙΣΜΑΤΙΚΑ ΚΑΙ ΔΗΜΟΣΙΟΝΟΜΙΚΑ ΜΕΓΕΘΗ', 'Γενικός δείκτης τιμών']
+		)
+	},
 	{ label: 'CPI CU 1903–1957 (Santamaría)', cite: SANTAMARIA },
 	{
 		label: 'CPI CU 1903–1957 (how it was made)',

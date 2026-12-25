@@ -5664,6 +5664,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf'
 		}
 	},
+	'dertilis-mitrofanis': {
+		id: 'dertilis-mitrofanis',
+		name: 'Mitrofanis’s general price index for Greece, 1833–1914, in Dertilis, History of the Greek State',
+		url: 'https://web.archive.org/web/20150510155305/http://www.cup.gr/Files/files/DERTILIS_ParartimaPosotikwnStoixeiwn.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Δερτιλής, Γ. Β.',
+			title: 'Ιστορία του ελληνικού κράτους 1830–1920',
+			detail:
+				'Quantitative annex, table 6.1, pp. 1202–1210: general price index, 1914 = 100 (Μητροφάνης, unpublished, 2002)',
+			publisher: 'Πανεπιστημιακές Εκδόσεις Κρήτης',
+			url: 'https://web.archive.org/web/20150510155305/http://www.cup.gr/Files/files/DERTILIS_ParartimaPosotikwnStoixeiwn.pdf'
+		}
+	},
 	'nsi-bg-1956': {
 		id: 'nsi-bg-1956',
 		name: 'Bulgaria, Statistical Yearbook 1956: index of state retail prices',

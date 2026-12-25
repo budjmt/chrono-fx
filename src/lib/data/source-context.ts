@@ -3108,6 +3108,12 @@ export const CONTEXT: Record<
 		context:
 			'Warsaw’s cost of living under the occupation, 1940–44: round multiples of 1939, each for one spring.'
 	},
+	'dertilis-mitrofanis': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'A general price index for Greece before 1914, printed in a standard history of the Greek state. Its method isn’t published. Used instead of Clio Infra’s figures, which follow the whole economy rather than prices paid.'
+	},
 	'nsi-bg-1956': {
 		group: 'prices',
 		tier: 'C',

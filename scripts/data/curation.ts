@@ -9499,7 +9499,6 @@ export const CLIO_PRICE_RUNS: {
 	// R-078: Clio's 1938–41 gives way to the national retail index, which four other series support.
 	{ economy: 'CN', years: [1857, 1936], joined: true },
 	{ economy: 'DZ', years: [1939, 1961] },
-	{ economy: 'GR', years: [1833, 1913], joined: true },
 	// R-020: joined to Istat's index for 1895–1901 (sources/istat.ts), which bridges Clio's gap.
 	{ economy: 'IT', years: [1861, 1894], joined: true },
 	{ economy: 'KR', years: [1910, 1939] },

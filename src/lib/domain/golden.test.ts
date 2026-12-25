@@ -6711,6 +6711,26 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		expect(history.cpi.BG!.breaks).toEqual([1952]);
 	});
 
+	it('gives Greece Mitrofanis’s price index before 1914 (R-007)', () => {
+		const gr = history.cpi.GR!;
+		const v = (y: number) => gr.values[y - gr.start]!;
+		// Dertilis, table 6.1: 1914 = 100.
+		for (const [y, index] of [
+			[1833, 61],
+			[1855, 71],
+			[1856, 73],
+			[1882, 85],
+			[1883, 84],
+			[1901, 100],
+			[1902, 99],
+			[1909, 93],
+			[1910, 89],
+			[1913, 104]
+		] as const)
+			near(v(y) / v(1914), index / 100, 1e-5);
+		expect(tierAt(gr, 1902)).toBe('C');
+	});
+
 	it('gives the koruna its official 50 to the dollar in 1946, at C', () => {
 		const r = run(1000, 'X-CSR', 1946, 'USD', 1946, 'cti');
 		near(amount(r), 20, 1e-9);

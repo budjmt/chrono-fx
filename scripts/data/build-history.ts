@@ -240,6 +240,7 @@ import {
 } from './sources/un-yearbooks.js';
 import { moveCapePrices } from './sources/cape-prices.js';
 import { china1912, polandOccupied } from './sources/city-prices.js';
+import { greeceBefore1914 } from './sources/second-pass-prices.js';
 import { imfPars } from './sources/imf-par.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -3038,6 +3039,7 @@ async function main() {
 			joinRuns(e, base);
 		}
 		if (e === 'CN') china1912(base);
+		if (e === 'GR') greeceBefore1914(base);
 		if (e === 'ZA') moveCapePrices(base);
 		// Again, for the runs added since: a doubt about one of their years was ignored.
 		doubtCpi(e, base);
