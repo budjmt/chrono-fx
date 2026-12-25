@@ -542,8 +542,32 @@ describe('golden: historical exchange rates', () => {
 			1.25,
 			1e-3
 		);
-		near(amount(run(1, 'X-DKR', 1836, 'X-VIR', 1836)), 1.25, 1e-3);
-		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
+		// Sømod: 100 West Indian rigsdaler were 64 specie of 25.28 g, and 64 dollars in 1849 (R-136).
+		near(amount(run(1, 'X-VIR', 1836, 'XAG', 1836, 'cti')) * 31.1034768, 0.64 * 25.28, 1e-3);
+		near(amount(run(1, 'USD', 1849, 'X-VIR', 1849)), 100 / 64, 1e-3);
+		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'C' });
+	});
+
+	it('the smaller American currencies’ missing years (R-136)', () => {
+		const onza = (27 * 0.875) / 7.32238;
+		const perPound = (id: string, year: number) => amount(run(1, 'GBP', year, id, year, 'cti'));
+		const silver = (id: string, year: number) =>
+			amount(run(1, id, year, 'XAG', year, 'cti')) * 31.1034768;
+		near(perPound('X-ARE', 1830), (8 * 17.44) / onza, 1e-3);
+		near(perPound('X-ARE', 1862), (8 * 21.1) / onza, 1e-3); // Rosario, table 1
+		near(perPound('X-ARE', 1881), (8 * 21.86) / onza, 1e-3);
+		expect(run(1, 'GBP', 1862, 'X-ARE', 1862, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'GBP', 1852, 'X-ARE', 1852, 'cti')).toMatchObject({ tier: 'D' });
+		near(perPound('X-HTA', 1826), (1.25 * 16) / onza, 1e-3); // Mackenzie: 25%
+		near(perPound('X-HTA', 1837), (2.5 * 16) / onza, 1e-3);
+		near(perPound('X-DOR', 1844), 50 / onza, 1e-3);
+		near(silver('X-COR', 1830), 18.11 / 8, 1e-3); // the law of 1826
+		near(silver('X-CLS', 1829), 24.431, 1e-3);
+		near(silver('X-PRP', 1825), (24.443 * 8) / 9, 1e-3);
+		near(silver('BOL', 1863), 22.465, 1e-3); // the law of 29 June 1863
+		near(amount(run(1, 'X-FRR', 1854, 'X-MQF', 1854, 'cti')), 1.055, 1e-4);
+		near(amount(run(1, 'X-FRR', 1855, 'X-GPF', 1855, 'cti')), 1.07, 1e-4);
+		near(amount(run(1, 'X-FRR', 1940, 'X-GPF', 1940, 'cti')), 1.0075, 1e-4);
 	});
 
 	it('the Ceylon rix-dollar under the Dutch (Codrington)', () => {
@@ -969,7 +993,6 @@ describe('golden: historical exchange rates', () => {
 		}
 		// Left out: only midpoints of our own (Martinique) or nothing (Réunion).
 		for (const [id, y] of [
-			['X-MQF', 1854],
 			['X-MQF', 1857],
 			['X-REF', 1876]
 		] as const)
@@ -8125,7 +8148,7 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 	});
 
 	it('puts the others at their fixed rates', () => {
-		near(grams('X-COR', 1825), 24.443 / 8, 1e-4); // an eighth of the Spanish dollar
+		near(grams('X-COR', 1825), 17.17 / 8, 1e-3); // an eighth of the Colombian peso's silver
 		near(rate('X-PLF', 'X-DEP', 1920), 1, 1e-4);
 		near(rate('X-ITQ', 'X-FRR', 1812), 1, 1e-4);
 		near(rate('X-SOL', 'ITL', 1930), 1, 1e-4);

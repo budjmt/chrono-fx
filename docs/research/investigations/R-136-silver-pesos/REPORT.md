@@ -511,6 +511,40 @@ Still open:
 - **Venezuela, 1915–1917**: the Year-Book's averages were found only for 1918 and 1919; the editions of 1916 to 1918 weren't found on the Internet Archive.
 - **Cuba, 1899–1914**: left empty by R-030, as US money was the official money.
 - **Haiti, 1813–1841** and the years between the quoted ones to 1868.
-- **Smaller currencies**: the Argentine real 1827–81, the Colombian real 1827–37, the Chilean peso 1828–29 and 1945, the Dominican peso 1844–47 and 1859–60 and paper 1866, Guadeloupe's franc 1855–57 and 1938–43, Martinique's 1854 and 1857, Puerto Rico's peso 1824–27 and 1829–30, and the Danish West Indian rigsdaler in most years from 1808 to 1849. No search was made for these.
+- **Smaller currencies**: searched next; see §20.
 - **Uruguay, 1949–1951**: left open by the user's decision.
 - **Colonial currencies before 1800** have many years between quotations, as their sources do.
+
+## 20. The smaller currencies' missing years (2026-12-24)
+
+The user asked for a search for the smaller currencies left open in §19.
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Argentine real (`X-ARE`) | 1827–1840, 1842–1850 | 17.23 to 19.28 pesos of small cut silver to the gold doubloon at Buenos Aires, 8 reales to the peso (derived) | C | [Djenderedjian, Martirén and Moyano (2021)](https://revistas.ides.org.ar/index.php/desarrollo-economico/article/download/135/35), chart 1 |
+| | 1841, 1851–1853 | the years beside them: 17.38 and 18 (derived) | D | the same |
+| | 1854–1881 | 18 to 22.14 Bolivian pesos to the doubloon at Rosario; 1855 and 1863 interpolated by the authors | C; those two D | the same, table 1 |
+| Danish West Indian rigsdaler (`X-VIR`) | 1808–1848 | 16.18 g of silver: 100 were 64 specie of 25.28 g (derived) | C | [Sømod, _Mønter fra Dansk Vestindien_](https://www.danskmoent.dk/soemod/dvisom2.htm) |
+| | 1849 | 100 to 64 dollars | C | the same |
+| Colombian real (`X-COR`) | 1820–1837 | an eighth of Colombia's peso: 2.15 g of silver to 1825, then 2.26 g (derived) | C and D | the laws and assays already used for `COP` (§3) |
+| Chilean peso (`X-CLS`) | 1828–1829 | 24.431 g of silver, the first monetary law's | D | Subercaseaux (1922), p. 46 |
+| Boliviano (`BOL`) | 1863 | 500 granos at .900, 22.46 g of silver (derived) | C | [law of 29 June 1863](https://www.lexivox.org/norms/BO-L-18630629-6.xhtml) |
+| Puerto Rican peso (`X-PRP`) | 1824–1827, 1829–1830 | the 12½% discount of 1821 and 1831, with 25% and 6½% as the bounds | D | Navarro, already cited |
+| Haitian gourde (`X-HTA`) | 1826 | 1.25 to the Spanish dollar | C | [Mackenzie, _Notes on Haiti_ (1830)](https://archive.org/details/notesonhaitimade02mack), vol. 2, p. 196 |
+| | 1837 | 2.5 to the Spanish dollar | D | Péan (2013), part 2 |
+| Dominican peso (`X-DOR`) | 1844 | 50 to the doubloon, the rate of issue | D | [Escolano](https://www.institutomora.edu.mx/amec/XVIII_Congreso/Luis%20Alfonso%20Escolano.pdf), p. 4 |
+| Martinique franc (`X-MQF`) | 1854 | 5½% premium on Paris, the middle of 5 and 6 | D | Basiège (1860) |
+| Guadeloupe franc (`X-GPF`) | 1855 | 7% premium | D | Buffon (1979), p. 170 |
+| | 1938–1943 | 0.75% premium, its rate from 1930 to 1937, carried | D | the banks' reports, as before |
+
+- **Danish West Indies, corrected.** The app had 1.25 to the rigsbankdaler for 1819–48, taking Danish Wikipedia's "4/5 of the Danish rigsdaler" to mean the new one. Sømod shows it was the old courant: 100 West Indian were 128 rigsbankdaler. The value was too low by more than a third. Silver is used, not the rigsbankdaler, because Denmark's paper was below its silver in those years. The change to the daler of 1849 is now 1.5625, not the app's own 2.3, and the daler's par with the dollar now has a source.
+- **Colombia, corrected.** The real of 1820–26 was an eighth of the Spanish dollar while the app's own Colombian peso was lighter. Both now use the same silver.
+- **Argentina.** The chart is drawn as lines in the PDF, so its points were measured, not read by eye: good to about 0.02. The prices are Buenos Aires' for small cut coin to 1850, then Rosario's for the Bolivian peso. Provinces differed: in 1881 the doubloon cost 21.86 at Rosario and 30.1 at Tucumán. The paper prints 27.45 g for the doubloon; the app's usual 27 g is kept, 1.6% less.
+- **Haiti.** St John's page 342 has "3½ to 1" "soon" after the notes of 1826, without a year. His page 337 has the doubloon at 40 gourdes under Boyer, which is 2.5 to the dollar.
+
+Still open, after this search:
+
+- **Haiti, 1813–1825, 1827–1836, 1838–1841** and the years between the later quoted ones. Franklin (1828) and Mackenzie describe Pétion's debased coin and give no rate; Kelly (1821) has only the dollar.
+- **Dominican peso, 1845–1847 and 1859–1860, and the paper of 1866.** Escolano has 500 to the silver dollar "at the beginning of 1861", against the 250 Spain paid, and an official range of 50 to 4,500 to the doubloon without years.
+- **Guadeloupe, 1856–1857, and Martinique, 1857.** Buffon has 10 to 12% some time after April 1855, already used for 1859.
+- **Not improved:** Honduras 1862–69, Bolivia 1914–19, Venezuela 1915–17 (§19).

@@ -2127,6 +2127,187 @@ const HAITI_PAPER: Peg[] = [
 		)
 	)
 ];
+/** Danish coin in the West Indies (Sømod), for the West Indian rigsdaler and its daler (R-136). */
+const somod = (quote: string | string[]): Citation =>
+	read(
+		'Sømod, J. Mønter fra Dansk Vestindien. Dansk Mønt',
+		'https://www.danskmoent.dk/soemod/dvisom2.htm',
+		quote
+	);
+/** The gold doubloon of 27.45 g in the interior's pesos of 8 reales (Djenderedjian, Martirén and Moyano). */
+const imbroglio = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Djenderedjian, J., Martirén, J. L., & Moyano, D. (2021). Un imbroglio monetario. Desarrollo Económico 61(233), p. ${page}`,
+		'https://revistas.ides.org.ar/index.php/desarrollo-economico/article/download/135/35',
+		quote
+	);
+/** Pesos of small cut silver to the doubloon at Buenos Aires, measured on the article's chart. */
+const MACUQUINA_PER_ONZA: Record<number, number> = {
+	1827: 17.69,
+	1828: 17.63,
+	1829: 17.49,
+	1830: 17.44,
+	1831: 17.76,
+	1832: 17.59,
+	1833: 17.58,
+	1834: 17.23,
+	1835: 17.23,
+	1836: 17.52,
+	1837: 17.55,
+	1838: 18.07,
+	1839: 18.07,
+	1840: 17.52,
+	1842: 17.23,
+	1843: 17.31,
+	1844: 18.1,
+	1845: 18.93,
+	1846: 19.28,
+	1847: 18.27,
+	1848: 17.61,
+	1849: 17.9,
+	1850: 18.01
+};
+/** Bolivian pesos to the doubloon at Rosario, the article's table 1; 1855 and 1863 are its interpolations. */
+const ROSARIO_PER_ONZA = [
+	18, 18.03, 18.06, 18.25, 18.32, 18.21, 18.49, 18.81, 21.1, 20.83, 20.56, 21.28, 20.5, 20.78,
+	21.06, 21.01, 21.06, 21.18, 21.04, 21.06, 21.04, 21.11, 21.5, 21.56, 22.14, 22, 21.68, 21.86
+];
+const argentineReal = (
+	years: [number, number],
+	pesos: number,
+	tier: Tier,
+	how: string,
+	cite: Citation
+): Peg => ({
+	id: 'X-ARE',
+	to: 'GBP',
+	ratio: (8 * pesos) / ONZA,
+	years,
+	tier,
+	note: `${how} Eight reales to the peso; the pound is reckoned by the gold in the doubloon (derived).`,
+	cite
+});
+/** The smaller currencies' missing years (R-136). */
+const SMALLER_GAPS: Peg[] = [
+	...Object.entries(MACUQUINA_PER_ONZA).map(([y, pesos]) =>
+		argentineReal(
+			[Number(y), Number(y)],
+			pesos,
+			'C',
+			`${pesos.toFixed(2)} pesos of small cut silver (plata macuquina) to the gold doubloon at Buenos Aires, the year’s average, measured on a chart.`,
+			imbroglio(64, 'Cotizaciones de las distintas monedas de plata en relación a la onza de oro')
+		)
+	),
+	argentineReal(
+		[1841, 1841],
+		(17.52 + 17.23) / 2,
+		'D',
+		'No quotation; the middle of the years on either side, 17.52 and 17.23 pesos of small cut silver to the gold doubloon.',
+		imbroglio(64, 'Cotizaciones de las distintas monedas de plata en relación a la onza de oro')
+	),
+	argentineReal(
+		[1851, 1853],
+		18,
+		'D',
+		'No quotation; 18 pesos to the gold doubloon, as at Buenos Aires in 1850 and at Rosario in 1854. Mixed small silver with Bolivian and Córdoba coin was at about 19.5 in 1851.',
+		imbroglio(69, 'hispanoamericana de oro en pesos bolivianos en Buenos Aires, Rosario (Santa Fe)')
+	),
+	...ROSARIO_PER_ONZA.map((pesos, i) => {
+		const year = 1854 + i;
+		const filled = year === 1855 || year === 1863;
+		return argentineReal(
+			[year, year],
+			pesos,
+			filled ? 'D' : 'C',
+			`${pesos} pesos to the gold doubloon at Rosario${filled ? ', interpolated by the authors' : ''}: the Bolivian peso of debased silver, the usual coin of the provinces outside Buenos Aires.${year >= 1863 ? ' At Tucumán it was worth less.' : ''}`,
+			imbroglio(
+				69,
+				'hispanoamericana de oro en pesos bolivianos en Buenos Aires, Rosario (Santa Fe)'
+			)
+		);
+	}),
+	{
+		id: 'X-VIR',
+		to: 'XAG',
+		ratio: OZ_G / (0.64 * 25.28),
+		years: [1808, 1848],
+		tier: 'C',
+		note: 'Derived from its silver. 125 West Indian rigsdaler were 100 rigsdaler courant, and 125 courant were 100 specie, so 100 West Indian were 64 specie of 25.28 g of silver: 16.18 g each (derived). The islands were in British hands in the Napoleonic wars, and Denmark’s paper money of those years did not reach them.',
+		cite: somod([
+			'125 rigsdaler vestindisk kurant var lig 100 rigsdaler dansk kurant.',
+			'125 rigsdaler dansk kurant var lig 100 specier.'
+		])
+	},
+	{
+		id: 'X-VIR',
+		to: 'USD',
+		ratio: 100 / 64,
+		years: [1849, 1849],
+		tier: 'C',
+		note: 'Derived from the rate at the change of 1849: 100 West Indian rigsdaler to 64 dollars.',
+		cite: somod('100 rigsdaler vestindisk kurant = 64 dalere (dollars)')
+	},
+	{
+		id: 'X-MQF',
+		to: 'X-FRR',
+		ratio: 1.055,
+		years: [1854, 1854],
+		tier: 'D',
+		note: 'Before the decree of 23 April 1855 the exchange was 5 or 6%; the middle, taken for 1854. A French franc cost 1.055 Martinique francs (derived).',
+		cite: book('basiege-1860', 10, 'le change était de 5 ou 6 0/0')
+	},
+	{
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1.07,
+		years: [1855, 1855],
+		tier: 'D',
+		note: 'The premium on bills on France had reached 7% before the reform of April 1855; one date, not the year’s average, and the figure is Martinique’s writer’s. A French franc cost 1.07 Guadeloupe francs (derived).',
+		cite: book('buffon-1979', 170, 'elle avait atteint le taux de 7 %')
+	},
+	{
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1.0075,
+		years: [1938, 1943],
+		tier: 'D',
+		note: 'No rate found for these years: the bank’s premium on francs in Paris had been 0.75% from 1930 to 1937 and is taken to have stayed. Martinique’s charge on money orders ran from 0.87% down to 0.50% in the same years. A French franc cost 1.0075 Guadeloupe francs (derived).',
+		cite: yearlyPremiums(GUADELOUPE, 1937, 1937)[0]!.cite
+	},
+	haiti(
+		'X-HTA',
+		[1826, 1826],
+		1.25 * DOLLARS_PER_POUND,
+		'C',
+		`Spanish dollars stood at a premium of 25% “or more” in Haitian money, for the money sent to France in 1826, so 1.25 gourdes to the dollar. ${DOUBLOON_NOTE}`,
+		read(
+			'Mackenzie, C. (1830). Notes on Haiti, made during a residence in that republic, vol. 2. London: Colburn and Bentley, p. 196',
+			'https://archive.org/details/notesonhaitimade02mack',
+			'the Spanish dollars bearing a premium of twenty-five per cent or more'
+		)
+	),
+	haiti(
+		'X-HTA',
+		[1837, 1837],
+		2.5 * DOLLARS_PER_POUND,
+		'D',
+		`The Haitian gourde was worth 40 sous when the Spanish one was worth 100, so 2.5 to the dollar, in the years before the debt to France was settled in 1838; taken here for 1837. St John has the doubloon at 40 gourdes under Boyer, the same rate. ${DOUBLOON_NOTE}`,
+		pean(2, 'la gourde haïtienne qui ne valait que 40 sous')
+	),
+	{
+		id: 'X-DOR',
+		to: 'GBP',
+		ratio: 50 / ONZA,
+		years: [1844, 1844],
+		tier: 'D',
+		note: `The paper was first issued at 50 pesos to the Spanish gold doubloon, by the Spanish treasury’s report of 1861; the rate of issue, taken for 1844. ${DOUBLOON_NOTE}`,
+		cite: read(
+			'Escolano Giménez, L. A. La política financiera de la administración española en Santo Domingo, 1861–1863, p. 4',
+			'https://www.institutomora.edu.mx/amec/XVIII_Congreso/Luis%20Alfonso%20Escolano.pdf',
+			'en relación de 50$ por onza de oro española'
+		)
+	}
+];
 /** Rates of the First World War and of Canada before it, in years the main series leave out (R-136). */
 const EARLY_1900S: Peg[] = [
 	{
@@ -2201,6 +2382,7 @@ const MARK_COLLAPSE =
 export const FX_PEGS: Peg[] = [
 	...HAITI_PAPER,
 	...EARLY_1900S,
+	...SMALLER_GAPS,
 	// R-016 (2026-12-24): Liberia's market rates, 1986–94. The official parity of 1.00 was nominal (FX_EXCLUDE).
 	{
 		id: 'LRD',
@@ -4981,18 +5163,6 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
-		id: 'X-VIR',
-		to: 'X-DKR',
-		ratio: 1.25,
-		years: [1819, 1848],
-		tier: 'D',
-		note: 'Derived from a fixed rate. The West Indian rigsdaler was 4/5 of the Danish rigsdaler used in Denmark at the time, here the rigsbankdaler of 1813. Which rigsdaler is meant is not certain; English Wikipedia gives the 4/5 without saying.',
-		cite: doc(
-			'dawiki-vestindisk-rigsdaler',
-			'En vestindisk rigsdaler svarede i værdi til 4⁄5 af dansk rigsdaler brugt i kongeriget Danmark på samme tidspunkt.'
-		)
-	},
-	{
 		id: 'THB',
 		to: 'GBP',
 		ratio: 21.75,
@@ -5010,7 +5180,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1849, 1903],
 		tier: 'D',
-		note: 'Derived from a fixed rate, inferred. The daler (“English: dollar”) circulated as American half and quarter dollars of 1848–1850, countermarked for the islands, and the reform of 1904 converted the islands’ standard “from dollar (of 100 cents)” to the franc at 1 dollar = 5 francs (Danish Wikipedia, “Dansk Vestindien”: “Dette betød at man konverterede møntfoden fra dollar (à 100 cent) til den latinamerikanske møntfod franc (à 100 bit). Vekselkursen var i denne forbindelse 1 dollar = 5 franc.”). Taken at par with the US dollar; no source states the par.',
+		note: 'Derived from a fixed rate. The daler (“English: dollar”) circulated as American half and quarter dollars of 1848–1850, countermarked for the islands, and the reform of 1904 converted the islands’ standard “from dollar (of 100 cents)” to the franc at 1 dollar = 5 francs (Danish Wikipedia, “Dansk Vestindien”: “Dette betød at man konverterede møntfoden fra dollar (à 100 cent) til den latinamerikanske møntfod franc (à 100 bit). Vekselkursen var i denne forbindelse 1 dollar = 5 franc.”). In 1849 the standard was changed “to the North American dollar” (Sømod: “at ændre møntfoden til den nordamerikanske dollar”), so it is taken at par.',
 		cite: wiki('Danish West Indian daler', [
 			'The daler (Danish, plural the same or dalere, English: dollar)',
 			'half dollars with the years 1848, 1849 and 1850 and quarter dollars with the year 1849 were stamped with a crowned FRVII for circulation in the Danish West Indies'

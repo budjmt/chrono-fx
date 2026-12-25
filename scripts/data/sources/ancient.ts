@@ -13743,10 +13743,10 @@ function peggedAnchors(base: AncientAnchor[], rows: PegRow[], source: string): A
 /** Currencies named in other currencies' articles (2026-12-21), valued through the coin they were rated in. */
 const COLOMBIAN_REAL: PegRow[] = [
 	{
-		years: [1820, 1826],
+		years: [1820, 1837],
 		units: 8,
 		tier: 'D',
-		note: 'Eight reales to the peso, the peso taken as the Spanish dollar it followed; to 1826, the last year the dollar is valued here.',
+		note: 'Eight reales to the peso, by the silver of the coins in use.',
 		cite: wiki('Colombian real', 'However, 8 reales = 1 peso and 16 reales = 1 escudo.')
 	}
 ];
@@ -14527,6 +14527,14 @@ const CHILE_REALES: Standard[] = [
 			)
 		],
 		source: 'wiki-spdollar'
+	},
+	{
+		years: [1828, 1829],
+		grams: 24.431,
+		tier: 'D',
+		how: 'The peso of 8 reales on the Spanish standard, which Chile’s first monetary law kept: 27.064 g holding 24.431 g of silver. The law is a few years later; these two years have no rate.',
+		cites: [book('subercaseaux-1922', 46, ['each peso weighed', 'of fine silver'])],
+		source: 'wiki-spdollar'
 	}
 ];
 /**
@@ -14916,6 +14924,20 @@ const SOL_STANDARDS: Standard[] = [
 /** Bolivia's boliviano of 1864, five francs in silver, until the gold standard of 1908 (R-024). */
 const BOLIVIANO_1864: Standard[] = [
 	{
+		years: [1863, 1863],
+		grams: 500 * (230.0465 / 4608) * 0.9,
+		tier: 'C',
+		how: 'The law of 29 June 1863 made the boliviano 500 granos of the Castilian mark at 900 thousandths, 22.46 g of silver (derived). It was rated at five to four against the coin then in use, of 400 granos; the first pieces are of 1864.',
+		cites: [
+			read(
+				'Bolivia, Ley de 29 de junio de 1863, arts. 1, 2 and 7. LexiVox',
+				'https://www.lexivox.org/norms/BO-L-18630629-6.xhtml',
+				'El Boliviano ó peso fuerte que tendrá el peso de 500 granos del marco castellano'
+			)
+		],
+		source: 'eswiki-boliviano-1864'
+	},
+	{
 		years: [1864, 1908],
 		grams: 22.5,
 		tier: 'D',
@@ -14982,6 +15004,23 @@ const PUERTO_RICO_PESO: Standard[] = [
 		source: 'navarro-macuquina'
 	},
 	{
+		years: [1824, 1827],
+		grams: (24.443 * 8) / 9,
+		low: (24.443 * 0.89) / 0.9028 / 1.25,
+		high: 24.443 / 1.065,
+		tier: 'D',
+		how: 'The peso of cut coin (macuquina). No rate is dated to these years: the 12½% of 1821 and of 1831 is taken, eight ninths of the Spanish dollar’s 24.443 g of silver (derived). The premium on milled money was 25% in April 1823 and 6½% after September 1827, the low and high figures.',
+		cites: [
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(
+				112,
+				'la isla y que esta singularidad le ocasionaba la pérdida de un 12½% en el cambio'
+			),
+			MACUQUINA(120, 'pesos fuertes aumento a la macuquina un 12 ½ %')
+		],
+		source: 'navarro-macuquina'
+	},
+	{
 		years: [1828, 1828],
 		grams: 24.443 / 1.065,
 		low: (24.443 * 0.89) / 0.9028 / 1.065,
@@ -14994,6 +15033,23 @@ const PUERTO_RICO_PESO: Standard[] = [
 				117,
 				'6½% que les resultaba del cambio de la moneda fuerte a macuquina por manera que la'
 			)
+		],
+		source: 'navarro-macuquina'
+	},
+	{
+		years: [1829, 1830],
+		grams: (24.443 * 8) / 9,
+		low: (24.443 * 0.89) / 0.9028 / 1.25,
+		high: 24.443 / 1.065,
+		tier: 'D',
+		how: 'The peso of cut coin (macuquina). No rate is dated to these years: the 12½% of 1831 is taken, eight ninths of the Spanish dollar’s 24.443 g of silver (derived). The high figure is the 6½% of about 1828.',
+		cites: [
+			...PUERTO_RICO_DOLLAR,
+			MACUQUINA(
+				112,
+				'la isla y que esta singularidad le ocasionaba la pérdida de un 12½% en el cambio'
+			),
+			MACUQUINA(120, 'pesos fuertes aumento a la macuquina un 12 ½ %')
 		],
 		source: 'navarro-macuquina'
 	},
@@ -15215,7 +15271,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		id: 'X-COR',
 		hub: 'XAG',
 		reach: 0,
-		anchors: peggedAnchors(anchorsOf(SPDOLLAR_STANDARDS), COLOMBIAN_REAL, 'wiki-colombian-real')
+		anchors: peggedAnchors(anchorsOf(COLOMBIA_REALES), COLOMBIAN_REAL, 'wiki-colombian-real')
 	},
 	{
 		id: 'X-CRR',

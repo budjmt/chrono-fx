@@ -2904,6 +2904,12 @@ Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16
 - **Venezuela, 1918–19:** the _Statesman's Year-Book_ of 1919 and 1921, on the Internet Archive.
 - **Honduras, 1870:** an order printed in _La Tribuna_, 19 September 2026 (one figure and a short quote). The site refuses scripts, so it was read in a browser.
 
+### The smaller American currencies' missing years (2026-12-24, R-136)
+
+- **Argentina's provinces, 1827–81:** Djenderedjian, Martirén and Moyano, “Un imbroglio monetario”, _Desarrollo Económico_ 61 (233), 2021, open access: yearly prices of the gold doubloon in silver pesos. Figures and short quotes only. Its table also has Córdoba and Tucumán.
+- **Danish West Indies:** Sømod, _Mønter fra Dansk Vestindien_, on danskmoent.dk (figures and short quotes only).
+- **Bolivia, 1863:** the monetary law on LexiVox. **Haiti, 1826:** Mackenzie, _Notes on Haiti_ (1830, public domain). **Santo Domingo, 1844:** Escolano's conference paper (figures and a short quote).
+
 ### Currencies named in other currencies' articles (2026-12-21)
 
 Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real and the Indies' Japanese guilder are valued by
@@ -2915,7 +2921,7 @@ market series.
 | ------- | ----------------------------- | --------- | ------------------------------------------------------------------------ | ---- |
 | `X-SAH` | Hejaz riyal                   | 1916–1925 | 24.055 g at .917 (the mejidie's weight, SYB 1930), 22.06 g fine, derived | C    |
 | `X-XTR` | Transcaucasian ruble          | 1918–1924 | the Russian ruble at par, 1918 only                                      | C    |
-| `X-COR` | Colombian real                | 1820–1837 | 8 to the peso, the peso taken as the Spanish dollar; to 1826 only        | D    |
+| `X-COR` | Colombian real                | 1820–1837 | 8 to the peso, by the silver of Colombia's own peso (R-136, §20)         | C–D  |
 | `X-PLF` | Danzig mark                   | 1914–1923 | the Papiermark at par                                                    | B    |
 | `X-ITQ` | Neapolitan lira (Murat's)     | 1812–1813 | the franc at par                                                         | B    |
 | `X-ITU` | Luccan lira                   | 1826–1847 | 4.72 g at .666, 3.14 g fine (Wikipedia in Italian, “Lira lucchese”)      | B    |

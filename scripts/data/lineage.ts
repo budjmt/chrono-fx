@@ -2191,10 +2191,9 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“In 1915, the Mark was replaced by the Australian pound”, at a rate no source read gives. 20.43 marks to the pound is the gold par of the mark and sterling, the Australian pound being at par with sterling (derived).'
 	}),
-	link('X-VIR', 'X-VID', '1849', 2.3, 'D', {
+	link('X-VIR', 'X-VID', '1849', 1.5625, 'C', {
 		...WIKI('Danish West Indian daler', '2026-12-17'),
-		informational: true,
-		note: '“The daler replaced the rigsdaler in 1849”, at a rate no source read gives. 2.3 rigsdaler to the daler is the app’s own: 1.25 times the rigsbankdaler’s 1.838 to the US dollar in 1848, with the daler taken at the dollar (derived).'
+		note: '“The daler replaced the rigsdaler in 1849”, at 100 rigsdaler to 64 daler: Sømod, Mønter fra Dansk Vestindien (danskmoent.dk), “100 rigsdaler vestindisk kurant = 64 dalere (dollars)”; 1.5625 to one (derived).'
 	}),
 	link('X-DEP', 'X-PLM', '1917', 1, 'B', {
 		...WIKI('Polish marka', '2026-11-30'),
