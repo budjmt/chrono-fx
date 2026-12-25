@@ -181,6 +181,7 @@ import { CIVIL_WAR_FX } from './sources/civil-war-roubles.js';
 import { ID_OCC, ID_OCC_FX, ID_OCC_PRICES } from './sources/java-occupation.js';
 import { US_CON_PRICES } from './sources/continental-prices.js';
 import { US_CON } from './sources/phillips.js';
+import { KP_PRICES } from './sources/north-korea-prices.js';
 import { DANZIG_FX } from './sources/danzig.js';
 import {
 	CN_CC,
@@ -377,6 +378,8 @@ const SHORT: Record<string, string> = {
 	'imf-cr-26-150': 'The IMF',
 	'kdi-2024-06': 'the Korea Development Institute',
 	'kdi-review-2026-01': 'the Korea Development Institute',
+	'bok-2026-32': 'the Bank of Korea',
+	'bezanson-1951': 'Bezanson (1951)',
 	'cepal-cub-informal': 'ECLAC',
 	'luis-2023': 'Luis (2023)',
 	'lon-memorandum-1926-pl': 'Poland’s statistical office',
@@ -1543,7 +1546,10 @@ function buildMonthly(
 	for (const [id, points] of fxOut) {
 		rateJumps(points);
 		const s = toMonthlySeries(points, monthlySources.at, monthlyNotes.at);
-		if (s) fx[id] = s;
+		const hub = HYPERINFLATIONS.flatMap((h) => h.rates ?? []).find(
+			(r) => r.currency === id
+		)?.quotedIn;
+		if (s) fx[id] = hub ? { ...s, hub } : s;
 	}
 	const days = dailySeries(DAILY_RATES, monthlySources.at, monthlyNotes.at);
 	for (const r of DAILY_RATES) {
@@ -3348,6 +3354,16 @@ async function main() {
 			])
 		)
 	);
+	// North Korea's market prices, 2006–2025: the Bank of Korea's index (R-021).
+	cpiPoints.set(
+		'KP',
+		new Map(
+			KP_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'bok-2026-32', tier, note }
+			])
+		)
+	);
 	// Occupied North and Central China, 1941–1945: Beijing's and Shanghai's wholesale prices (R-095).
 	for (const [e, prices] of [
 		[CN_NC, CN_NC_PRICES],
@@ -3415,7 +3431,8 @@ async function main() {
 	for (const [e, pts] of cpiPoints) {
 		const s = toSeries(pts);
 		if (!s) continue;
-		const breaks = breaksOf(e).filter((y) => pts.has(y) && !pts.has(y - 1));
+		// North Korea's two runs meet with no empty year between (north-korea-prices.ts).
+		const breaks = breaksOf(e).filter((y) => pts.has(y) && (!pts.has(y - 1) || e === 'KP'));
 		cpi[e] = breaks.length ? { ...s, breaks } : s;
 		// A gap across which prices "fall" by more than 10% hides a change of base: declare it.
 		const years = [...pts.keys()].sort((a, b) => a - b);

@@ -6,6 +6,8 @@ import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, EconomyId, Year } from '../../../src/lib/domain/types.js';
 import { citeText, read } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
+import { US_CON_MONTHLY_PRICES } from './continental-prices.js';
+import { CONTINENTAL_MONTHLY_RATES } from './phillips.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
 import { MY_OCC_MONTHLY_PRICES, MY_OCC_MONTHLY_RATES } from './malaya-occupation.js';
@@ -411,6 +413,13 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1861, 1865],
 		prices: CSA_MONTHLY_PRICES,
 		rates: CSA_MONTHLY_RATES
+	},
+	{
+		// Bezanson (1951), Appendix Table 3; Pennsylvania's scale in Phillips (1866) (R-093).
+		economy: 'US-CON',
+		years: [1775, 1781],
+		prices: US_CON_MONTHLY_PRICES,
+		rates: CONTINENTAL_MONTHLY_RATES
 	},
 	{
 		// Bulletin of Philippine Statistics (1945), Table A; the Ballantyne scale (R-095).

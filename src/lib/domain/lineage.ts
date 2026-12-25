@@ -87,7 +87,8 @@ export class Lineage {
 		const at = linkMonth(l);
 		if (at === undefined) return;
 		const meets = (y: Year | undefined) => y !== undefined && Math.abs(y - linkYear(l)) <= 1;
-		if (meets(this.currency(l.from)?.validTo)) this.#last.set(l.from, at - 1);
+		// Not where it stayed in use after the link: the Continental bills after the new emission of 1780.
+		if (!l.leftEarly && meets(this.currency(l.from)?.validTo)) this.#last.set(l.from, at - 1);
 		// Of several predecessors, the first to end: its users needed the new currency then.
 		if (meets(this.currency(l.to)?.validFrom))
 			this.#first.set(l.to, Math.min(this.#first.get(l.to) ?? at, at));

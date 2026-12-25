@@ -6927,6 +6927,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.kdi.re.kr/research/reportView?pub_no=18854'
 		}
 	},
+	'bezanson-1951': {
+		id: 'bezanson-1951',
+		name: 'Bezanson, Prices and Inflation during the American Revolution (1951)',
+		url: 'https://archive.org/details/pricesinflationd0000anne',
+		license: 'In copyright; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Bezanson, A.',
+			date: '1951',
+			title: 'Prices and Inflation during the American Revolution: Pennsylvania, 1770–1790',
+			publisher: 'University of Pennsylvania Press',
+			detail: 'Appendix Table 3, p. 344; read from a copy in the user’s cache',
+			url: 'https://archive.org/details/pricesinflationd0000anne'
+		}
+	},
+	'bok-2026-32': {
+		id: 'bok-2026-32',
+		name: 'Bank of Korea, North Korean market price index (Issue Note 2026-32)',
+		url: 'https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067249&menuNo=200433',
+		license: 'In copyright; figures cited as facts, with the credit the note asks for',
+		ref: {
+			type: 'report',
+			author: 'Lim, S.',
+			date: '2026',
+			title: '최근 북한 시장의 물가·환율 급등 배경과 시사점',
+			container: 'BOK 이슈노트 No. 2026-32',
+			publisher: 'Bank of Korea',
+			detail:
+				'figure 1, p. 3: yearly changes in the bank’s index of North Korean market prices; read from a copy in the user’s cache. The index chained from them is ChronoFX’s',
+			url: 'https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067249&menuNo=200433'
+		}
+	},
 	'kdi-review-2026-01': {
 		id: 'kdi-review-2026-01',
 		name: 'Korea Development Institute, Review of the North Korean Economy, January 2026',

@@ -131,7 +131,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | done       | Claude Code | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
-| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | blocked    | Claude Code |                                              |
+| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | done       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | done       | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | done       | Claude Code |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | done       | Claude Code |                                              |
@@ -205,6 +205,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
+| [R-167](#r-167) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
 Next free ID: **R-168**.
@@ -1119,6 +1120,12 @@ Rice in three cities, 2010–25, is added for "In rice" with the won (C; 2010 D)
 - **Dead ends:** Lim and Moon's article (the journal's address gives 404); East Asia Forum (403).
 - **State prices** are a separate matter: table 2-5 of the report compares official and black-market prices in 1991 only.
 
+**North Korea, closed 2026-12-25 by Claude Code** (commit `R-093, R-021: …`): the user downloaded the Bank of Korea's Issue Note 2026-32. The bank publishes an index of market prices from 2006 in its statistics system (ECOS); the
+note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 2010–25, C (2011 D, as prices tripled). The change for 2010 isn't printed, so the runs aren't joined.
+
+- **Could follow:** ECOS has the index itself, with 2010, quarters and groups of goods. Its interface needs a key, which the user would have to ask for.
+- **Status:** still `blocked`, for the Falklands and Saint Helena ([OUTREACH](OUTREACH.md) 1 and 2) and East Germany 1981–84 and early 1990.
+
 <a id="r-022"></a>
 
 ### R-022 · IMF WEO prices left out for disagreement
@@ -1724,6 +1731,16 @@ the Continental dollar ("not worth a Continental"), is not.
   later, now in the note; the value for 1781 stays 3.09, D.
   **Blocked:** monthly values need a monthly price index, and the only one known is Bezanson, _Prices and Inflation during the American Revolution_ (1951). It is on archive.org on loan only
   (`pricesinflationd0000anne`, `pricesinflationd0000unse`), which the user would have to borrow. A search extract puts the index at pp. 332–44 and the exchange at pp. 60–67 (unverified).
+
+**Closed 2026-12-25 by Claude Code** (commit `R-093, R-021: …`): the user supplied a copy of Bezanson (1951).
+
+- **Monthly prices**, January 1775 to April 1781, C: the weighted average of fifteen commodities (Appendix Table 3, p. 344). Its yearly means are 1.131 to 1.133 times Z 557 in every year (derived), so the two are one index
+  on different bases. Bezanson says it is in the paper money in use (p. 10), which had only been inferred.
+- **Monthly rates**, January 1777 to May 1781, C: Pennsylvania's scale, which already gave the yearly points, per Spanish dollar (`MonthlySeries.hub`). The scale is the user's choice of 2026-12-15 and stays.
+- **A check on the scale:** Bezanson's own market ratios (p. 65, from merchants' accounts) average 20.5 for 1779 and 65.3 for 1780, against 21.9 and 63.25. They also show a fall in 1776 (1.04 in December 1775, 1.50 in
+  December 1776), where the app has par at D.
+- **The new emission:** 4 to one "downwards" in Philadelphia on 5 May 1781 (Madison, p. 56) and 2.5 in August (p. 326). The table for Pennsylvania's paper (p. 345) averages 2.91 over eight months of 1781 (derived). The app's 3.09, D, stays.
+- **Status:** `done`.
 
 <a id="r-094"></a>
 
@@ -7325,6 +7342,17 @@ The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks nee
   - **Tibet:** the srang, said to have run to 1959, isn't in the catalogue, so 1942–50 is blank and the renminbi stands alone from 1951.
   - **Western Sahara:** blank from 1886 to 1975, when it was Spain's.
 - **Acceptance:** S1–S5 for each date or link to a state, with a quotation.
+
+<a id="r-167"></a>
+
+### R-167 · Pennsylvania’s paper money below coin, 1781–89
+
+P3 · Suited to: Claude Code · Origin: [R-093](#r-093), 2026-12-25
+
+- **Question:** Bezanson (1951), Appendix Table 4, p. 345, gives Pennsylvania's paper money against coin in scattered months: 1.33 to 5.00 for one in 1781, 3 to 4 in 1782, 1.05 to 3.00 in 1785–86, 1.10 to 1.58 in 1787–89. The app values
+  `X-PAC` by its rated par. Which years should follow the market, at what tier, and is the pound of account that merchants used for sterling the same money? (Table 6, p. 346, has monthly exchange on London, 1780–90.)
+- **Acceptance:** S1–S5.
+- **Source:** a copy is in the user's cache (`.cache/books/`, `bezanson-1951` in cite.ts).
 
 <a id="r-167"></a>
 

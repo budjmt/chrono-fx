@@ -18,6 +18,8 @@ export const run = (year: Year, month: number, values: readonly (number | null)[
 export interface CuratedRates {
 	/** In this currency throughout. */
 	currency: CurrencyId;
+	/** What the values are quoted in, if not US dollars, and stay quoted in: the Spanish dollar has no yearly rate. */
+	quotedIn?: CurrencyId;
 	source: string;
 	/** Per US dollar, or per unit of `hub`. */
 	values: Months;

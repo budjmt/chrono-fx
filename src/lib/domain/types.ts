@@ -415,7 +415,8 @@ export interface LineageLink {
 	 * Some of the old money's countries left it at this link, while it stayed in use in another and
 	 * later lost value there: the Gulf rupee, which Qatar left at par in 1966 and Oman kept to 1970
 	 * (R-113). Money that goes on into `to` passes at the ratio on this date, and `from` is no
-	 * denomination of `to` in the years after.
+	 * denomination of `to` in the years after. With `informational`: `from` stayed in use beside `to`
+	 * for a while, so the link's month isn't its last (the Continental bills, 1780–81).
 	 */
 	leftEarly?: boolean;
 	/** Reflects the citation's authority (see scripts/data/lineage.ts). */
@@ -622,6 +623,8 @@ export type MonthlySegment = [from: number, to: number, source: number, tier: Ti
 /** Monthly values from `start` ("1919-01"); `null` marks a gap. */
 export interface MonthlySeries {
 	start: string;
+	/** What rates are quoted in, if not US dollars: the Continental's are per Spanish dollar. */
+	hub?: CurrencyId;
 	values: (number | null)[];
 	segments: MonthlySegment[];
 }

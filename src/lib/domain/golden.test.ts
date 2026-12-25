@@ -4597,12 +4597,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 
 	it('converts Continental money by its own prices, 1775–1780 (R-093)', () => {
 		near(amount(run(1, 'X-USC', 1775, 'X-USC', 1780)), 10544.1 / 78, 1e-6);
-		expect(run(1, 'X-USC', 1776, 'X-USC', 1778)).toMatchObject({ tier: 'C' });
-		// The years in which prices more than doubled show at D (spec §6.4).
+		// The years in which prices more than doubled show at D (spec §6.4), 1776 too: from January to December.
+		expect(run(1, 'X-USC', 1775, 'X-USC', 1778)).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-USC', 1776, 'X-USC', 1779)).toMatchObject({ tier: 'D' });
 		// Not joined to the United States' later prices; 1781 is left out.
 		const pts = history.cpi['US-CON']!;
 		expect([pts.start, pts.values.length]).toEqual([1775, 6]);
+	});
+
+	it('has North Korea’s market prices in two runs, kept apart at the 2009 reform (R-021)', () => {
+		near(amount(run(1, 'KPW', 2006, 'KPW', 2009)), 1.559 * 1.556 * 1.265, 1e-4);
+		near(amount(run(1, 'KPW', 2024, 'KPW', 2025)), 1.631, 1e-4);
+		near(amount(run(1, 'KPW', 2010, 'KPW', 2025)), 16.4469, 1e-4);
+		expect(run(1, 'KPW', 2012, 'KPW', 2024)).toMatchObject({ tier: 'C' });
+		// No change is printed for 2010.
+		expect(run(1, 'KPW', 2009, 'KPW', 2010).ok).toBe(false);
 	});
 
 	it('values the money of Ukraine and the anti-Bolshevik governments, 1918–1920 (R-096)', () => {
@@ -9003,7 +9012,7 @@ describe('golden: North Korea’s markets (R-008, R-021)', () => {
 		expect(note(2025)).toMatch(/AsiaPress.*Daily NK’s reports give 28,966/);
 	});
 
-	it('has the price of rice from 2010, and no general price index', () => {
+	it('has the price of rice from 2010, apart from the general index', () => {
 		const r = run(5595, 'KPW', 2023, 'KPW', 2025, 'rice');
 		expect(amount(r)).toBeCloseTo(15361, 6);
 		expect(r.ok && r.tier).toBe('C');
@@ -9011,6 +9020,5 @@ describe('golden: North Korea’s markets (R-008, R-021)', () => {
 		expect(first.ok && first.tier).toBe('D');
 		// 2009's prices are in the old won.
 		expect(run(1, 'KPW', 2009, 'KPW', 2011, 'rice').ok).toBe(false);
-		expect(history.cpi.KP).toBeUndefined();
 	});
 });

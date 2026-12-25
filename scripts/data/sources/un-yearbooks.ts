@@ -1585,6 +1585,8 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	AO: [1990],
 	CV: [1980],
 	GW: [1975],
+	// R-021: no change is printed across the currency reform of November 2009 (north-korea-prices.ts).
+	KP: [2010],
 	MZ: [1980],
 	ST: [1986],
 	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.

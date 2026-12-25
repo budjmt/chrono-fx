@@ -129,8 +129,9 @@ function rateAt(
 		onDay: !!d,
 		yearly: !!when.month && !m && id !== 'USD',
 		wholeMonth: !!when.day && !!m && !d,
-		// Months and days are always per dollar, even where the year's value is quoted in a metal.
-		...(m ? { hub: 'USD' } : own ? { hub: own.hub } : {})
+		// Days are always per dollar, and months unless they say otherwise, even where the year's value
+		// is quoted in a metal.
+		...(m ? { hub: (d ? undefined : monthly?.fx[id]?.hub) ?? 'USD' } : own ? { hub: own.hub } : {})
 	};
 }
 

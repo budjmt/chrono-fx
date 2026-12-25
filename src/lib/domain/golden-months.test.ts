@@ -76,6 +76,15 @@ describe('golden: months', () => {
 		expect(run(1, 'X-DEP@1923-09', 'X-DEP@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
+	it('follows the Continental’s prices and its fall against coin by month (R-093)', () => {
+		near(rise('X-USC', '1779-01', '1779-12'), 7989.1 / 1221.9, 1e-4);
+		near(rise('X-USC', '1780-12', '1781-04'), 19888.3 / 14800, 2e-3);
+		near(amount(run(1, 'X-XSD@1779-01', 'X-USC@1779-01', 'cti')), 8, 1e-4);
+		near(amount(run(1, 'X-XSD@1781-05', 'X-USC@1781-05', 'cti')), 225, 1e-4);
+		// Through the Spanish dollar, a month's money reaches another currency of its year.
+		expect(run(100, 'X-USC@1779-11', 'GBP@1779-11', 'cti').ok).toBe(true);
+	});
+
 	it('the Confederacy 1861–65 (Lerner 1955; Schwab 1901; Mitchell 1908; R-092, 2026-12-16)', () => {
 		// January 1864: 21 Confederate dollars for a gold dollar (Schwab), gold at 155.5 in
 		// greenbacks (Mitchell): 13.5 to the dollar.

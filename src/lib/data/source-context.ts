@@ -2548,6 +2548,18 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on North Korea’s markets from 2003 to 2022, because the official rate was far lower. From 2010 it is the year’s average in Pyongyang, Sinuiju and Hyesan, read off charts. Before that it is one or two reports a year, rated D. The reports come from people inside the country, and nobody can check them there. The price of rice in the same three cities, for “In rice”, comes from it too.'
 	},
+	'bezanson-1951': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices in Continental money month by month, January 1775 to April 1781: a weighted average of fifteen goods at wholesale in Philadelphia, from merchants’ accounts. It is the same index as the yearly figures from Historical Statistics of the United States, on another base.'
+	},
+	'bok-2026-32': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What goods and services cost on North Korea’s markets, 2006 to 2025: the Bank of Korea’s index, chained from the yearly changes it prints. State prices were far lower. No change is printed for 2010, after the currency reform of November 2009, so the years before and after can’t be compared. The reports come from people inside the country, and nobody can check them there.'
+	},
 	'kdi-review-2026-01': {
 		group: 'fx',
 		tier: 'C',

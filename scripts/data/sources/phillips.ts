@@ -15,8 +15,10 @@
  * docs/research/investigations/R-093-continental-currency/.
  */
 import type { Currency, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, wiki } from '../cite.js';
+import { book, citeText, doc, read, wiki } from '../cite.js';
+import { monthNumber } from '../../../src/lib/domain/period.js';
 import { TROY_OUNCE } from './bullion.js';
+import type { CuratedRates } from './older-inflations.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 
 /** The Continental's own prices (continental-prices.ts). */
@@ -56,6 +58,26 @@ const SPANISH_DOLLAR = wiki(
 	'Spanish dollar',
 	'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
 );
+
+/**
+ * The scale month by month, January 1777 to May 1781, in Continental dollars per Spanish dollar. The
+ * market's own ratios of the two (Bezanson 1951, p. 65, table 3, from merchants' accounts) average 20.5
+ * for 1779 and 65.3 for 1780, against the scale's 21.9 and 63.25.
+ */
+export const CONTINENTAL_MONTHLY_RATES: CuratedRates[] = [
+	{
+		currency: 'X-USC',
+		quotedIn: 'X-XSD',
+		source: 'phillips-1866',
+		values: new Map(
+			Object.entries(PENNSYLVANIA).flatMap(([y, ms]) =>
+				ms.map((v, i): [number, number] => [monthNumber(Number(y), i + 1), v])
+			)
+		),
+		tier: 'C',
+		note: `Continental dollars for one Spanish dollar, by Pennsylvania’s scale of depreciation (Phillips, Appendix D, p. 207). ${citeText(SCALES)}`
+	}
+];
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -159,6 +181,12 @@ const SETTLED = doc('felt-1839', [
 	'The last paper is to be settled for at the rate of four for one of specie'
 ]);
 
+/** The new emission in Philadelphia, May and August 1781. */
+const PHILADELPHIA_1781 = [
+	book('bezanson-1951', 56, 'is at present vibrating from 4 to one downwards'),
+	book('bezanson-1951', 326, 'exchanged for specie at 2.5 for one')
+];
+
 /** Pennsylvania's own bills of 1780–81 in Philadelphia, a near check; read on the page images. */
 const webster = (page: string, leaf: number, quote: string) =>
 	read(
@@ -203,7 +231,7 @@ export const NEW_EMISSION_SERIES: AncientSeries = {
 			value: NEW_EMISSION_MEAN * SPANISH_DOLLARS_PER_OUNCE,
 			tier: 'D',
 			source: 'felt-1839',
-			note: `New emission bills, 1781: ${NEW_EMISSION_MEAN.toFixed(2)} dollars for one Spanish dollar, the mean over its days of Massachusetts’s scale for them, 27 February – 1 October 1781: 1⅞, then 2¼ from 1 May, 3 from 25 May and 4 from 15 June (Felt, p. 196); at the Spanish dollar’s 24.443 g of silver. Felt calls its first rate “much more favorable than the market price”, so the scale understates the fall. The bills went on passing until after 1790 (Bullock, p. 138); Massachusetts settled for them in 1794 at four for one of specie (Felt, p. 211). No Philadelphia rate for these bills was found. A near one agrees: Pennsylvania’s own bills, which its tax collectors were to take on the same terms, passed there at 3 to one in coin on 2 May 1781, and at 4 at least a week later. ${citeText(MASSACHUSETTS)} ${citeText(BELOW_MARKET)} ${citeText(STILL_PASSING)} ${citeText(SETTLED)} ${STATE_BILLS.map(citeText).join(' ')} ${citeText(SPANISH_DOLLAR)}`
+			note: `New emission bills, 1781: ${NEW_EMISSION_MEAN.toFixed(2)} dollars for one Spanish dollar, the mean over its days of Massachusetts’s scale for them, 27 February – 1 October 1781: 1⅞, then 2¼ from 1 May, 3 from 25 May and 4 from 15 June (Felt, p. 196); at the Spanish dollar’s 24.443 g of silver. Felt calls its first rate “much more favorable than the market price”, so the scale understates the fall. The bills went on passing until after 1790 (Bullock, p. 138); Massachusetts settled for them in 1794 at four for one of specie (Felt, p. 211). In Philadelphia, Madison wrote on 5 May 1781 that the new money stood “from 4 to one downwards” against coin, and in August it passed at 2.5 for one (Bezanson, pp. 56 and 326). Pennsylvania’s own bills passed there at 3 to one in coin on 2 May, and at 4 at least a week later. ${citeText(MASSACHUSETTS)} ${citeText(BELOW_MARKET)} ${citeText(STILL_PASSING)} ${citeText(SETTLED)} ${PHILADELPHIA_1781.map(citeText).join(' ')} ${STATE_BILLS.map(citeText).join(' ')} ${citeText(SPANISH_DOLLAR)}`
 		}
 	]
 };
@@ -221,6 +249,7 @@ export const CONTINENTAL_CITES = [
 	MASSACHUSETTS,
 	BELOW_MARKET,
 	SETTLED,
+	...PHILADELPHIA_1781,
 	...STATE_BILLS
 ];
 

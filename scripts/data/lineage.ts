@@ -2930,6 +2930,7 @@ export const LINEAGE: LineageLink[] = [
 			137
 		),
 		informational: true,
+		leftEarly: true,
 		note: 'Congress’s resolution of 18 March 1780 took the old bills in taxes at forty to one dollar in specie and replaced them with bills of a new emission, which the states issued under the guarantee of the United States (Bullock 1895, p. 137). Both went on passing at their own, falling values; each converts by its own, not through this link.'
 	}),
 	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had

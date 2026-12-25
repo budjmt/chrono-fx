@@ -6838,6 +6838,22 @@ export const BOOKS = {
 		file: '.cache/books/kdi-18854-2.pdf',
 		offset: 13
 	},
+	// R-093. Read from a copy in the user's cache; its scan has a text layer.
+	'bezanson-1951': {
+		citation:
+			'Bezanson, A. (1951). Prices and Inflation during the American Revolution: Pennsylvania, 1770–1790. University of Pennsylvania Press',
+		url: 'https://archive.org/details/pricesinflationd0000anne',
+		file: '.cache/books/bezanson-prices-inflation-american-revolution-1951.pdf',
+		offset: 18
+	},
+	// R-021. Read from a copy in the user's cache.
+	'bok-2026-32': {
+		citation:
+			'Lim, S. (2026). 최근 북한 시장의 물가·환율 급등 배경과 시사점 (The recent surge in North Korea’s market prices and exchange rate). BOK 이슈노트 No. 2026-32, Bank of Korea',
+		url: 'https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067249&menuNo=200433',
+		file: '.cache/books/bok-issue-note-2026-32.pdf',
+		offset: 0
+	},
 	'kdi-review-2026-01': {
 		citation:
 			'Nam, J. (2026). 2025년 북한 시장 환율⋅물가 평가 및 전망 (North Korea’s market exchange rates and prices in 2025). KDI 북한경제리뷰, January 2026',

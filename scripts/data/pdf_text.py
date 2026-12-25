@@ -67,6 +67,8 @@ def ocr(page: "pymupdf.Page", exe: str, lang: str, block: bool = False) -> str:
             capture_output=True,
             text=True,
             check=True,
+            # One thread: on a busy computer several wait on each other, and a page took ten minutes.
+            env={"OMP_THREAD_LIMIT": "1", **os.environ},
         )
         return out.stdout
 

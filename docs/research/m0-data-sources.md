@@ -3891,6 +3891,13 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
   At the end of 1995 the IMF has these areas using the kuna, with Bosnia's dinar not legal tender (_Exchange Arrangements_ 1996, p. 63). No source found dates the kuna's start there; 1994 is Croatia's own changeover.
 - **The same report's rates, used the same day:** appendix A has _Politika_'s black-market mark for 23 days from October 1991 to June 1993, and the National Bank's official one for 1991–95. Against the values read off Nielsen's graph, 21 of the 23 are within 13% and half within 4%; 1 October 1991 is 34% lower and 28 November 1992 15% lower. The graph's months are kept, at the same tiers: the quotes are single days and stop before the worst months. Each month that has a quote shows it. The yearly rates of 1992 and 1993 stay D, as most of each average comes from its last months.
 
+## Prices by month in Continental money, and North Korea's markets (2026-12-25, R-093, R-021)
+
+- **Bezanson (1951)**, _Prices and Inflation during the American Revolution_, read from a copy in the user's cache; in copyright, figures cited as facts. Appendix Table 3 (p. 344), weighted average, 1771–73 = 100, read on the page image.
+  The means of its months are 88.3, 122.2, 373.2, 677.3, 3,364.3 and 11,949.1 for 1775–80: 1.131 to 1.133 times Z 557 of _Historical Statistics_. The yearly figures stay on Z 557's base.
+- **Bank of Korea, Issue Note 2026-32** (Lim 2026), read from a copy in the user's cache; "All Rights Reserved", figures cited as facts with the credit it asks for. Figure 1 (p. 3) prints the yearly changes of the bank's index of
+  North Korean market prices for 2007–09 and 2011–25. Chained (derived): 2010 = 100, 2012 = 578, 2023 = 1,013, 2025 = 1,645. The Korea Development Institute's rice price rises 2.4 times in 2025, the index 1.6 times.
+
 ### The Java rupee and the Genevan franc (2026-12-25)
 
 - **Java rupee** (`X-IDV`, 1747–1816). From 1800, 10.41 g of silver, by a coin of 1803 described as 13.15 g at .792 fine (Heritage Auctions, on Wikimedia Commons), C. Before that 11.44 g, the imported Mughal rupee's silver in Wikipedia, as the first Batavian rupees were of the Surat rupee's weight, D. The tariff of 14 January 1817 (120 duits, against 264 for the Spanish dollar) makes 11.1 g; Kelly (1821, vol. 1, p. 124) prints the same tariff.
