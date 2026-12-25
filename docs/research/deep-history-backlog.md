@@ -181,8 +181,9 @@ denarius_, so the names carry through even where no legal ratio does.
       at 95.07–96.09% (Metcalf and Northover 1986, pp. 52–53): 1.48 g of silver, D, as the two samples are from
       different mints. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at Chester) is left out.
       **976–1152 (R-044, 2026-12-24):** each type's weight (Lyon 2012 and 2006, Nightingale) at the median of its assays
-      (Metcalf and Northover), D: 1.28 g in 985–990 and 1.35, then 1.26 g in 1003–1016, where 1.55 g stood. Left as
-      estimates: 797–850 and 940–972.
+      (Metcalf and Northover), D: 1.28 g in 985–990 and 1.35, then 1.26 g in 1003–1016, where 1.55 g stood. **797–839
+      (R-044, 2026-12-24):** 1.36 g (Lyon 1969, p. 213) at 90% (MacKay 2015, p. 131), 1.22 g, D. Left as estimates:
+      840–851 and 940–972.
 - [ ] **Prices:** a serjeant's penny a day in the 1160s (Round 1895, Pipe Rolls), D, a point in the penny for "In
       days of work". Not used: Hall's 1173 wheat (garbled scan, "load" size unclear), Domesday, the law codes.
       Wheat now starts in 1208 (Clark, corrected: from his GPIH file to 1235, no licence stated, cited as facts; from

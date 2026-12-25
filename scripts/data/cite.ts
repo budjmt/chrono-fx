@@ -6366,6 +6366,13 @@ export const BOOKS = {
 		file: '.cache/books/naismith-2010.pdf',
 		offset: -74
 	},
+	'lyon-1969': {
+		citation:
+			'Lyon, S. (1969). Historical problems of Anglo-Saxon coinage (3): Denominations and weights. British Numismatic Journal, 38, 204–222',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1969_BNJ_38_18.pdf',
+		file: '.cache/books/lyon-1969.pdf',
+		offset: -203
+	},
 	'mackay-2015': {
 		citation:
 			'MacKay, W. A. (2015). The coinage of Burgred of Mercia 852–874. British Numismatic Journal, 85, 101–237',

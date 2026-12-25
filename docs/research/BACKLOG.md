@@ -3147,9 +3147,12 @@ the later intervals and price evidence the handoff lists.
 - **Acceptance:** S1–S5.
 
 **Integrated 2026-12-24 by Claude Code** (commit `R-032, R-036, R-040, R-044, R-045, R-046: …`): thirteen stretches of 976–1152 at D, from Lyon's weights and
-Metcalf and Northover's assays; see m0-data-sources. The price part is met by the Pipe Roll wheat of 1177–1185 (R-088). **Still open:**
-797–850 (MacKay 2015 gives about 90% silver before 840, but no weight for those years) and 940–972 (the pre-reform 57% is
-held, by the user's decision). Blunt, Lyon and Stewart 1963 gives no weight standards; Naismith 2012 has no open copy.
+Metcalf and Northover's assays; see m0-data-sources. The price part is met by the Pipe Roll wheat of 1177–1185 (R-088).
+
+**797–839, integrated 2026-12-24 by Claude Code** (commit `R-044: the penny of 797–839…`): 1.36 g (Lyon 1969, p. 213, "The coins of the Kentish mints from the early ninth century have a median weight of about 21 grains") at 90% silver
+(MacKay 2015, p. 131, "a typical silver content of c.90% has been noted before 840"): 1.22 g, D. **Still open, no source found:** 840–851, when the debasement had begun (interpolated to Burgred's
+0.89 g; Lyon gives mid-century coins of Wessex and Mercia 1.30 g, but no fineness is given for those years); and 940–972, where Lyon says only that "barely one in ten of the weights of Eadred's coins in BMC exceeds 24-0 grains", and
+the pre-reform 57% is held by the user's decision. Blunt, Lyon and Stewart 1963 gives no weight standards; Naismith 2012 has no open copy.
 
 <a id="r-045"></a>
 

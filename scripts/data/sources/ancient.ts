@@ -5902,6 +5902,23 @@ const PENNY_STANDARDS: Standard[] = [
 		],
 		'naismith-2010'
 	),
+	// R-044: weight and fineness from different studies, so D. The fineness is Wessex's "before 840";
+	// 840–851 are interpolated down to Burgred's, as the debasement's start isn't dated.
+	penny(
+		[797, 839],
+		1.36,
+		0.9,
+		'D',
+		'The Kentish mints of the early ninth century',
+		[
+			book('lyon-1969', 213, [
+				'The coins of the Kentish mints from the early ninth century',
+				'have a median weight of about 21 grains (1-36 g.)'
+			]),
+			book('mackay-2015', 131, ['a typical silver content of', 'c.90% has been noted before 840'])
+		],
+		'lyon-1969'
+	),
 	penny(
 		[852, 865],
 		[1.3, 1.45],

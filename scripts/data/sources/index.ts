@@ -1403,6 +1403,16 @@ export const SOURCES: Record<string, Source> = {
 		'76–106',
 		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2010_BNJ_80_4.pdf'
 	),
+	'lyon-1969': bnj(
+		'lyon-1969',
+		'Lyon, Denominations and weights of Anglo-Saxon coinage (penny weights, 797–839)',
+		'Lyon, S.',
+		'1969',
+		'Historical problems of Anglo-Saxon coinage (3): Denominations and weights',
+		'38',
+		'204–222',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1969_BNJ_38_18.pdf'
+	),
 	'mackay-2015': bnj(
 		'mackay-2015',
 		'MacKay, The coinage of Burgred of Mercia (penny weights and silver, 852–876)',

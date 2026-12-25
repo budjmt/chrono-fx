@@ -1998,6 +1998,12 @@ export const CONTEXT: Record<
 		context:
 			'The weight of Offa’s pennies, the first English pennies: about 1.18 g in his Light coinage, 1.30 g in his Heavy coinage of 792/3. Their silver content wasn’t measured, so it is taken as an assayed Norman penny’s, 91%, between the 60% of the 850s and fine silver: rated D.'
 	},
+	'lyon-1969': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of the pennies struck in Kent in the early ninth century, about 1.36 g. MacKay (2015) gives the silver in Wessex’s coins before 840 as typically 90%, so a penny of 797–839 held about 1.22 g of silver.'
+	},
 	'mackay-2015': {
 		group: 'fx',
 		tier: 'C',

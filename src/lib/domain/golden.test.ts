@@ -3465,6 +3465,14 @@ describe('golden: the English penny before 1209 (M5)', () => {
 	const OZ = 31.1034768;
 	const grams = (year: number) => amount(run(1, 'X-XEP', year, 'XAG', year, 'cti')) * OZ;
 
+	it('holds 1.22 g of silver in 797–839 (Lyon 1969, MacKay 2015; R-044)', () => {
+		for (const year of [797, 820, 839]) near(grams(year), 1.36 * 0.9, 1e-3);
+		expect(run(1, 'X-XEP', 820, 'XAG', 820, 'cti')).toMatchObject({ tier: 'D' });
+		// Then down to Burgred's debased penny.
+		expect(grams(846)).toBeLessThan(1.22);
+		expect(grams(846)).toBeGreaterThan(0.9);
+	});
+
 	it('loses most of its silver in the 870s, and gets it back (MacKay 2015, 2019)', () => {
 		near(grams(860), 1.375 * 0.65, 1e-3); // Burgred: 1.30–1.45 g at 60–70%
 		near(grams(873), 1.075 * 0.2, 1e-3); // Alfred's Lunettes: about 20%
