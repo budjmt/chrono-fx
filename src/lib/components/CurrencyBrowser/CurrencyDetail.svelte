@@ -316,6 +316,10 @@
 								<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
 							</span>{/if}
 					</dd>
+				{:else if c.kind === 'account' && !BUNDLED_DATA}
+					<!-- The SDR: no country's, but its members are on the map. -->
+					<dt>Area</dt>
+					<dd><TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton></dd>
 				{/if}
 				{#if c.issuedBy}
 					<dt>Issued by</dt>

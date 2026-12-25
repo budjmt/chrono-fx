@@ -457,7 +457,7 @@ async function main() {
 
 	const areas: MapData['areas'] = {};
 	for (const c of [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'))) {
-		if (!c.issuers.length) continue;
+		if (!c.issuers.length && !MEMBERS[c.id]) continue;
 		const all = uses(c);
 		const runs = new Map<string, Area>();
 		const done: Area[] = [];

@@ -14,12 +14,16 @@ import {
 
 const read = <T>(path: string) => JSON.parse(readFileSync(`static/data/${path}`, 'utf8')) as T;
 const { places } = read<PlacesData>('map/places.json');
+/** The ECU, the SDR and the like, which the app leaves out until chosen (placesByEntry). */
+const shared = new Set(Object.keys(read<MapData>('map/use.json').notes));
 /** What a place used in a year; `~` marks a part of it. */
 const inUse = (ref: string, year: number) =>
 	usedIn(
 		places.find((p) => p.ref === ref)!,
 		year
-	).map((u) => u[0] + (u[3] ? '~' : ''));
+	)
+		.filter((u) => !shared.has(u[0]))
+		.map((u) => u[0] + (u[3] ? '~' : ''));
 
 describe('the rows', () => {
 	it('have every currency of the map, in every year it is drawn', () => {
@@ -63,8 +67,7 @@ describe('the rows', () => {
 		expect(inUse('t:US', 1900)).toContain('USD');
 		// A rough border puts a part of Hong Kong in China.
 		expect(inUse('t:HK', 1980)).toEqual(['HKD']);
-		// The ECU is left out by the app until it is chosen (placesByEntry).
-		expect(inUse('t:FR', 1980)).toEqual(['FRF', 'XEU']);
+		expect(inUse('t:FR', 1980)).toEqual(['FRF']);
 	});
 });
 

@@ -4,6 +4,7 @@
  */
 import type { MapNote, ShapeRef } from '../../src/lib/domain/map.js';
 import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
+import { SDR_MEMBERS } from './map-sdr.js';
 
 /** The app's own codes for areas that ISO 3166-2 has in parts, or not at all. */
 export const KASHMIR = 'X-KASHMIR';
@@ -403,6 +404,20 @@ export const ALSO: Record<
 	CurrencyId,
 	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
 > = {
+	// South Vietnam, the IMF's member before the country was united in 1976 (map-sdr.ts).
+	// Western Sahara is hatched, as for the dirham. Crimea is Ukraine's until 2014, then hatched: Ukraine
+	// and Russia are both members, and the hatching doesn't say whose it is. So with what Russia holds since.
+	XDR: [
+		['c:817', 1970, 1974],
+		['t:EH', 1976, null, true],
+		['r:UA-43', 2012, 2013],
+		['r:UA-40', 2012, 2013],
+		['r:UA-43', 2014, null, true],
+		['r:UA-40', 2014, null, true],
+		[`r:${DONETSK}`, 2015, null, true],
+		[`r:${LUHANSK}`, 2015, null, true],
+		...HELD_IN_PART.map((r): [ShapeRef, Year, null, true] => [`r:${r}`, 2022, null, true])
+	],
 	// Gaza, under Egypt until June 1967.
 	EGP: [['c:6511', 1951, 1966]],
 	// The West Bank and Gaza: Israel's money was legal tender there (docs/sensitivities.md).
@@ -530,6 +545,14 @@ export const MEMBERS: Record<
 			text: 'Shown over the members of Comecon’s bank, whose trade with each other was settled in it: eight at first, with Cuba from 1974 and Vietnam from 1977.',
 			source: 'Kaliński and Dwilewicz (2014), p. 174',
 			url: 'https://doi.org/10.5771/9783845254227_169'
+		}
+	},
+	XDR: {
+		places: SDR_MEMBERS,
+		note: {
+			text: 'Shown over the IMF’s members in the SDR scheme: 105 at first, and every member since April 1980. Until then the government in Taiwan represented China, and since then the People’s Republic.',
+			source: 'IMF, List of Members and Annual Reports, 1970–1980',
+			url: 'https://www.imf.org/external/np/sec/memdir/memdate.htm'
 		}
 	}
 };

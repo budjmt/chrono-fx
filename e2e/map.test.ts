@@ -97,6 +97,21 @@ test('a unit of account is on the map only when chosen, over the countries that 
 	await expect(dialog.getByRole('button', { name: /European Currency Unit/ })).toHaveCount(0);
 });
 
+test('the SDR, which no country issues, is on the map over the IMF’s members', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const browser = page.getByRole('dialog', { name: 'Browse currencies' });
+	await browser.getByRole('searchbox').fill('XDR');
+	await browser.getByRole('button', { name: 'Details of Special Drawing Right' }).click();
+	await browser.getByRole('button', { name: 'Show on the map' }).click();
+	const dialog = page.getByRole('dialog', { name: /on the map/ });
+	await expect(dialog.getByRole('application')).toHaveAccessibleName(/used for reckoning in/);
+	await expect(dialog.getByText(/^A unit of account: for reckoning sums/)).toContainText(
+		'IMF’s members'
+	);
+});
+
 /** Does `act`, and waits for the drawing to change. */
 async function changes(map: Locator, act: () => Promise<unknown>) {
 	const before = await still(map);

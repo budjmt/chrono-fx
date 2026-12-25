@@ -246,8 +246,26 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1973)).not.toContain('Cuba');
 	expect(names('X-TRR', 1974)).toContain('Cuba');
 	expect(names('X-TRR', 1977)).toHaveLength(10);
-	expect(map.areas.XDR).toBeUndefined();
-	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'XEU']);
+	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'XDR', 'XEU']);
+});
+
+it('draws the SDR over the IMF’s members in the scheme', () => {
+	const names = (year: number) => refs('XDR', year).map((ref) => name(ref, year));
+	// 105 took part from 1 January 1970, and five more by the end of it.
+	expect(names(1970)).toHaveLength(110);
+	for (const other of ['Kuwait', 'Portugal', 'Soviet Union', 'Switzerland', 'Cuba', 'China'])
+		expect(names(1974), other).not.toContain(other);
+	expect(refs('XDR', 1979)).toContain('c:713');
+	expect(refs('XDR', 1979)).not.toContain('c:710');
+	expect(refs('XDR', 1980)).toContain('c:710');
+	expect(refs('XDR', 1980)).not.toContain('c:713');
+	expect(names(1979)).not.toContain('Kuwait');
+	// 191 members, Liechtenstein the last.
+	expect(refs('XDR', 2024).filter((ref) => ref.startsWith('t:') && ref !== 't:EH')).toHaveLength(
+		191
+	);
+	for (const none of ['CU', 'KP', 'MC', 'TW', 'VA'])
+		expect(refs('XDR', 2026)).not.toContain(`t:${none}`);
 });
 
 describe('names of the time', () => {
