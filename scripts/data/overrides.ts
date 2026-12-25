@@ -1008,6 +1008,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CHG': ['CH'],
 	'X-CHR': ['CH'], // Geneva
 	'X-IDV': ['ID'], // Java
+	'X-IDG': ['ID'],
 	'X-SEM': ['SE', 'FI'], // R-139: Sweden, with Finland
 	'X-PTL': ['PT'], // R-139 (FILED_UNDER)
 	'X-AMT': ['TR', 'AM'], // Cilicia lies in Turkey; the kingdom was Armenian (R-139)
@@ -1146,6 +1147,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-CHG': ['Geneva'],
 	'X-CHR': ['Geneva'],
 	'X-IDV': ['Java', 'Batavia'],
+	'X-IDG': ['Batavia', 'Dutch East Indies'],
 	'X-SEM': ['Sweden', 'Finland'], // R-139
 	'X-PTL': ['Portugal'], // R-139 (PLACES)
 	'X-AMT': ['Cilicia', 'Sis'], // R-139
@@ -6627,6 +6629,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Silver 5 francs of the Republic and Canton of Geneva, 1848'
+	},
+	'X-IDG': {
+		file: 'VOC-tienstuiverstuk of halve gulden, objectnr PA 3058.jpg',
+		shape: 'coin',
+		alt: 'Silver 10 stuivers, or half guilder, of the Dutch East India Company'
 	},
 	'X-IDV': {
 		file: 'Netherlands East Indies Java Rupee 1803-Z.jpg',

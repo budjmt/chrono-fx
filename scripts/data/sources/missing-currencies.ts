@@ -187,7 +187,9 @@ export const MISSING_CURRENCIES: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// King Dragutin's dinar of 1276 to the end of the Despotate; valued to 1345.
+		// King Dragutin's dinar of 1276 to the end of the Despotate; valued to 1345. The name is in documents
+		// of late 1214, and King Radoslav (1227–34) struck coins first, but on Byzantine models (the National Bank
+		// of Serbia): neither gives a dinar with a known weight.
 		validFrom: 1276,
 		validTo: 1459,
 		kind: 'national',

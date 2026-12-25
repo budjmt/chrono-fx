@@ -8715,6 +8715,37 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'DJF',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1909, 1945],
+		tier: 'C',
+		note: 'At par with the French franc. The Bank of Indochina’s Djibouti notes could be changed into French money only within limits.',
+		cite: doc('liganda-dj', 'The Djiboutian Franc was on par with the French Franc')
+	},
+	{
+		// The IMF's schedule of 30 June 1947 (p. 74) has it among the CFA francs, at 1.70 French francs, and so
+		// has the BIS (1950). Liganda says Somaliland “did not take over the CFA Franc”.
+		id: 'DJF',
+		to: 'USD',
+		ratio: 70,
+		years: [1946, 1947],
+		note: 'The first par value agreed with the IMF, 70 to the US dollar: 1.70 French francs, as for the CFA franc.',
+		cite: book('imf-ar-1949', 58, 'was 70 Djibouti francs per U. S. dollar')
+	},
+	{
+		id: 'DJF',
+		to: 'USD',
+		ratio: 126,
+		years: [1948, 1948],
+		note: 'Fixed at 126 to the US dollar from 25 January 1948, when France changed its exchange system.',
+		cite: book(
+			'imf-ar-1949',
+			58,
+			'the exchange rate of the Djibouti franc was fixed at 126 to the U. S. dollar'
+		)
+	},
+	{
 		// West Germany's yearbook of 1967 (p. 385) has the same parity, from 22 March 1949.
 		id: 'DJF',
 		to: 'USD',
@@ -9472,9 +9503,12 @@ export const FX_PEGS: Peg[] = [
 		id: 'CYP',
 		to: 'GBP',
 		ratio: 1,
-		years: [1914, 1947],
+		years: [1879, 1947],
 		note: 'Derived from a fixed rate. One Cypriot pound was one pound sterling.',
-		cite: wiki('Cypriot pound', 'The Cypriot pound remained equal in value to sterling until 1972')
+		cite: wiki('Cypriot pound', [
+			'The Cypriot pound was introduced in 1879 and was equal in value to one pound sterling.',
+			'It remained at that value until 1972'
+		])
 	},
 	{
 		id: 'MTP',

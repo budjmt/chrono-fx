@@ -5089,7 +5089,33 @@ export const OLDER: OlderCurrency[] = [
 			}
 		]
 	},
-	// Two more that sources here named (2026-12-25).
+	// Two more that sources here named (2026-12-25), and the VOC's guilder of account.
+	{
+		id: 'X-IDG',
+		name: 'Netherlands Indies guilder (VOC)',
+		aliases: [
+			'VOC guilder',
+			'Indies guilder',
+			'gulden',
+			'Batavia',
+			'Dutch East India Company',
+			'VOC',
+			'Dutch East Indies',
+			'Indonesia'
+		],
+		issuers: ['ID'],
+		region: 'asia',
+		years: [1602, 1816],
+		economy: null,
+		cite: wiki(
+			'Netherlands Indies guilder',
+			'was the unit of account of the Dutch East Indies from 1602 under the United East India Company'
+		),
+		units: {
+			units: [u(20, 'stuiver', 'stuivers'), u(80, 'duit', 'duiten', 'from 1726')],
+			quote: 'based on a notional guilder, divided into 20 notional stuivers'
+		}
+	},
 	{
 		id: 'X-IDV',
 		name: 'Java rupee',

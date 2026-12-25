@@ -4788,6 +4788,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-21'
 		}
 	},
+	'wiki-voc-guilder': {
+		id: 'wiki-voc-guilder',
+		name: 'Wikipedia — Netherlands Indies guilder (the VOC’s unit of account)',
+		url: 'https://en.wikipedia.org/wiki/Netherlands_Indies_guilder',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Netherlands Indies guilder',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Netherlands_Indies_guilder',
+			retrieved: '2026-12-25'
+		}
+	},
 	'wiki-java-rupee': {
 		id: 'wiki-java-rupee',
 		name: 'Wikipedia — Netherlands Indies guilder (the Java rupee before it)',

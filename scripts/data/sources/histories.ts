@@ -4039,6 +4039,25 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-RSM',
+		excerpts: [
+			en(
+				read(
+					'National Bank of Serbia, “History of money in Serbia”',
+					'https://nbs.rs/en/novac-i-placanja/numizmatika_str/istorijat-novca/',
+					'The “Serbian dinar” was mentioned for the first time in documents from late 1214, at the time of Stefan the First-Crowned, though the first Serbian ruler who minted own coins is considered King Radoslav (1227–1234).'
+				)
+			),
+			en(
+				read(
+					'National Bank of Serbia, “History of money in Serbia”',
+					'https://nbs.rs/en/novac-i-placanja/numizmatika_str/istorijat-novca/',
+					'Those were silver and copper coins, modelled upon those minted by contemporary Byzantine emperors.'
+				)
+			)
+		]
+	},
+	{
 		id: 'DJF',
 		excerpts: [
 			en(

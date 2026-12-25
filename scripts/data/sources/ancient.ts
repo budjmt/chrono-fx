@@ -14160,6 +14160,77 @@ const NORTH_GERMAN_THALER: Standard[] = [
 		source: 'wiki-north-german-thaler'
 	}
 ];
+/**
+ * The VOC's guilder of account in the Indies: 20 stuivers, by what the rijksdaalder of 25.7 g of silver
+ * passed for, then by the Java rupee at 30 stuivers. 1651–54 is left out: the rise of 1640 “was ended in
+ * 1651”, to what isn't said. So is 1743–46, between the end of light money and the rupee.
+ */
+const VOC_GUILDER = (quote: string | string[]) => [wiki('Netherlands Indies guilder', quote)];
+const RIJKSDAALDER_SILVER = 25.7;
+const VOC_GUILDER_STANDARDS: Standard[] = [
+	{
+		years: [1608, 1639],
+		grams: (RIJKSDAALDER_SILVER * 20) / 48,
+		tier: 'C',
+		how: 'The Company kept its guilder at the value of 1608, a rijksdaalder of 25.7 g of silver to 48 stuivers: 10.71 g (derived).',
+		cites: VOC_GUILDER(
+			"the VOC's accounting guilder of 20 stuivers was fixed at the 1608 valuation of the 25.7g rijksdaalder at 48 stuiver"
+		),
+		source: 'wiki-voc-guilder'
+	},
+	{
+		years: [1640, 1650],
+		grams: (RIJKSDAALDER_SILVER * 20) / 60,
+		tier: 'C',
+		how: 'Batavia raised the rijksdaalder and the Spanish dollar to 60 stuivers, to keep them from leaving: 8.57 g (derived).',
+		cites: VOC_GUILDER(
+			'in 1640 the rijksdaalder (valued at 50 stuivers in the Netherlands) and the Spanish 8 Real were both increased in value to 60 stuiver coins'
+		),
+		source: 'wiki-voc-guilder'
+	},
+	{
+		years: [1655, 1657],
+		grams: (RIJKSDAALDER_SILVER * 20) / 60,
+		tier: 'C',
+		how: 'The rate of 60 stuivers to the rijksdaalder, dropped in 1651, was brought back: 8.57 g (derived).',
+		cites: VOC_GUILDER('in 1655 the 25% devaluation was restored'),
+		source: 'wiki-voc-guilder'
+	},
+	{
+		years: [1658, 1742],
+		grams: (RIJKSDAALDER_SILVER * 20) / 60,
+		low: (RIJKSDAALDER_SILVER * 20) / 75,
+		high: (RIJKSDAALDER_SILVER * 20) / 60,
+		tier: 'D',
+		how: 'Two guilders were counted at once. In “heavy” money the rijksdaalder was 60 stuivers, 8.57 g of silver to the guilder, the value used here; in “light” money it was 75, 6.85 g, the low end of the range (derived). Which one an amount is in must be read from its source.',
+		cites: VOC_GUILDER([
+			"in 'light' stuivers, things were valued 25% higher, so a stuiver coin was worth 1.25 'light' stuivers, and the rijksdaalder was worth 75 'light' stuivers",
+			"'light' money was not abolished until 1742 locally, and in 1766 in the VOC accounts"
+		]),
+		source: 'wiki-voc-guilder'
+	},
+	{
+		years: [1747, 1799],
+		grams: (11.44 * 20) / 30,
+		tier: 'D',
+		how: 'By the Java rupee at 30 stuivers, taken at the Mughal rupee’s 11.44 g of silver: 7.63 g (derived). The Company’s paper money lost value from 1782 and isn’t followed.',
+		cites: VOC_GUILDER([
+			'an excessive value given the silver weight of only 11.44 g',
+			'valued at 30 stuivers, identical in weight to the Surat rupee of the Mughal Empire'
+		]),
+		source: 'wiki-voc-guilder'
+	},
+	{
+		years: [1800, 1816],
+		grams: (13.15 * 0.792 * 20) / 30,
+		tier: 'D',
+		how: 'By the Java rupee at 30 stuivers, with the 10.41 g of silver of a rupee of 1803: 6.94 g (derived).',
+		cites: VOC_GUILDER(
+			'of the same weight as previous issues, and still worth 30 stuivers or 120 duit'
+		),
+		source: 'wiki-voc-guilder'
+	}
+];
 /** The Java rupee, struck at Batavia from 1747 on the pattern of the Mughal rupee of Surat. */
 const JAVA_RUPEE_STANDARDS: Standard[] = [
 	{
@@ -15719,6 +15790,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		reach: 0,
 		anchors: anchorsOf(LUCCAN_LIRA_STANDARDS)
 	},
+	{ id: 'X-IDG', hub: 'XAG', reach: 0, anchors: anchorsOf(VOC_GUILDER_STANDARDS) },
 	{ id: 'X-IDV', hub: 'XAG', reach: 0, anchors: anchorsOf(JAVA_RUPEE_STANDARDS) },
 	{
 		id: 'X-TTS',

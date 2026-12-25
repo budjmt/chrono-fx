@@ -1877,6 +1877,12 @@ export const CONTEXT: Record<
 		context:
 			'The Luccan lira of 1826–1847: 4.72 g at 666 thousandths, 3.14 g of fine silver. Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-voc-guilder': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver in the guilder the Dutch East India Company counted in at Batavia, 1608–1816, worked out from the stuivers that the rijksdaalder, and later the Java rupee, passed for. From 1658 to 1742 “heavy” and “light” guilders were both in use, a quarter apart (D).'
+	},
 	'wiki-java-rupee': {
 		group: 'fx',
 		tier: 'C',

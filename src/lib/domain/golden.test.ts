@@ -8907,6 +8907,31 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			).toBe(true);
 	});
 
+	it('values the VOC’s guilder by the coins it was counted in (2026-12-25)', () => {
+		for (const [y, g, tier] of [
+			[1620, 10.708, 'C'], // rijksdaalder at 48 stuivers
+			[1645, 8.567, 'C'], // at 60
+			[1700, 8.567, 'D'], // “heavy”; “light” was 6.85 g
+			[1770, 7.627, 'D'], // the rupee at 30 stuivers
+			[1810, 6.943, 'D']
+		] as const) {
+			near(grams('X-IDG', y), g, 1e-3);
+			expect(run(1, 'X-IDG', y, 'XAG', y, 'cti')).toMatchObject({ tier });
+		}
+		for (const y of [1652, 1744]) expect(run(1, 'X-IDG', y, 'XAG', y, 'cti').ok).toBe(false);
+		near(rate('X-IDG', 'X-IDV', 1770), 1.5, 1e-3); // 30 stuivers to the rupee
+		expect(history.lineage.find((l) => l.from === 'X-IDG' && l.to === 'X-NIG')?.ratio).toBe(1.5);
+	});
+
+	it('starts the Cypriot pound in 1879 and the Djibouti franc in 1909 (2026-12-25)', () => {
+		for (const y of [1879, 1900, 1913]) near(rate('CYP', 'GBP', y), 1, 1e-4);
+		for (const y of [1909, 1930, 1944]) near(rate('DJF', 'X-FRR', y), 1, 1e-4);
+		// Not at par after 1945: the IMF's 70, 126 and 214.392 to the dollar.
+		near(rate('DJF', 'USD', 1947), 70, 1e-3);
+		near(rate('DJF', 'USD', 1948), 126, 1e-3);
+		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
+	});
+
 	it('adds the Java rupee and the Genevan franc by their silver (2026-12-25)', () => {
 		near(grams('X-IDV', 1760), 11.44, 1e-3);
 		near(grams('X-IDV', 1803), 13.15 * 0.792, 1e-3); // 10.41 g

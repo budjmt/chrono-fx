@@ -4109,6 +4109,21 @@ prices are **derived** as value over weight:
 - **The other series:** the food ration of the Hacienda Jonás in Antioquia (Palacios 2009, table 10.3, pp. 348–349, by eye; open access, CC BY-NC-ND 4.0), 0.14, 0.23, 1.15, 2.62, 5.33, 7.45 and 7.15 paper pesos in 1899–1905. In coin it doubles in 1901 and falls 3% in 1902, where Pardo's rises
   16% and 77%. The paper peso went from 42 to 190 to the pound and back to 92 within 1902 (Meisel, appendix 1), so a yearly average can't place the change well. Hence D.
 
+### Earlier years: the Cypriot pound, Djibouti's franc, the VOC's guilder and the Serbian dinar (2026-12-25)
+
+- **Cypriot pound** (`CYP`): starts in 1879, not 1914, at par with sterling (Wikipedia, "Cypriot pound"). B.
+- **Djibouti franc** (`DJF`): starts in 1909, with the Bank of Indochina's notes (Liganda). At par with the French franc to 1945, C. Then
+  70 to the dollar from 1946, 126 from 25 January 1948 and 214.392 from March 1949, all from the IMF's _Annual Report_ for 1949 (p. 58). The
+  lineage note had said parity held to 1949. **Sources differ:** Liganda says Somaliland "did not take over the CFA Franc"; the IMF (1947, p. 74),
+  the BIS (1950) and a Djibouti central bank presentation (2025) have it at the CFA franc's 1.70 French francs.
+- **Netherlands Indies guilder (VOC)** (`X-IDG`, 1602–1816), a new entry: 20 stuivers of account, a different unit from the guilder of 1817, which was
+  rated at 120 duits against its 80. Silver derived from Wikipedia, "Netherlands Indies guilder": 10.71 g in 1608–39, 8.57 g in 1640–50 and
+  1655–57 (C), 8.57 g "heavy" or 6.85 g "light" in 1658–1742 (D), and by the Java rupee at 30 stuivers 7.63 g in 1747–99 and 6.94 g in 1800–16 (D).
+  No value for 1602–07, 1651–54 or 1743–46. **Not read:** Wolters, "Heavy and light money in the Netherlands Indies and the Dutch Republic",
+  _Financial History Review_ 15 (2008), behind a paywall; it would check these.
+- **Medieval Serbian dinar** (`X-RSM`): still starts in 1276. The National Bank of Serbia has the name in documents of late 1214, and Radoslav
+  (1227–34) as the first king to strike coins, on Byzantine models. No dinar of those years has a known weight. Its passage is now quoted.
+
 ### The Java rupee and the Genevan franc (2026-12-25)
 
 - **Java rupee** (`X-IDV`, 1747–1816). From 1800, 10.41 g of silver, by a coin of 1803 described as 13.15 g at .792 fine (Heritage Auctions, on Wikimedia Commons), C. Before that 11.44 g, the imported Mughal rupee's silver in Wikipedia, as the first Batavian rupees were of the Surat rupee's weight, D. The tariff of 14 January 1817 (120 duits, against 264 for the Spanish dollar) makes 11.1 g; Kelly (1821, vol. 1, p. 124) prints the same tariff.

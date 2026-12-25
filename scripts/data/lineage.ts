@@ -3736,6 +3736,22 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The livre parisis, worth 1¼ livres tournois, “was finally abolished as a unit of account by Louis XIV in 1667”.'
 	}),
+	link('NLG', 'X-IDG', '1602', 1, 'C', {
+		...WIKI('Netherlands Indies guilder', '2026-12-25'),
+		informational: true,
+		note: 'The VOC, founded in 1602, counted in “a notional guilder, divided into 20 notional stuivers”, as at home. It kept to the silver of 1608 while the Dutch guilder went on losing a little. Each converts by its own value, not through this link.'
+	}),
+	link('X-IDG', 'X-NIG', '1817-01-14', 1.5, 'C', {
+		...OFFICIAL(
+			'X-IDG → X-NIG',
+			doc(
+				'wmp-nederlandsch-indie',
+				'Bij publicatie van 14 januari 1817 (Indisch Staatsblad no. 4) werd de Nederlandse zilveren gulden tot standpenning verklaard'
+			)
+		),
+		informational: true,
+		note: 'The publication of 14 January 1817 rated the new guilder at 120 duits, as it did the Java rupee, which had passed for 30 stuivers. The Company’s unit was 20 stuivers, or 80 duits: one and a half to the new guilder (derived). Each converts by its own value, not through this link.'
+	}),
 	// R-104: the Java rupee, struck on the pattern of the Mughal rupee, into the Indies guilder.
 	link('X-INM', 'X-IDV', '1747', 1, 'D', {
 		...WIKI('Netherlands Indies guilder', '2026-12-25'),
@@ -5429,10 +5445,7 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The Currency Note Order came into operation on 16 October 1899. The link stays at 1901, where the app’s years for the pound begin, because no Falkland prices reach the years before'
 	}),
 	link('GBP', 'X-XWP', '1912', 1, 'B', WIKI('British West African pound', '2026-12-15')),
-	link('GBP', 'CYP', '1914', 1, 'B', {
-		...WIKI('Cypriot pound', '2026-12-15'),
-		note: 'The Cypriot pound dates from 1879 (“The Cypriot pound was introduced in 1879”); the catalogue starts it in 1914.'
-	}),
+	link('GBP', 'CYP', '1879', 1, 'B', WIKI('Cypriot pound', '2026-12-25')),
 	link('GBP', 'MTP', '1914', 1, 'B', WIKI('Maltese lira', '2026-12-15')),
 	link('GBP', 'X-WSP', '1914', 1, 'B', WIKI('Western Samoan pound', '2026-12-15')),
 	link('GBP', 'SHP', '1917', 1, 'B', WIKI('Saint Helena pound', '2026-12-15')),
@@ -6090,13 +6103,13 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The litas replaced the auksinas (the ostmark) from 2 October 1922 at 175 to the litas; by the end of December the rate was 850.'
 	}),
-	link('X-FRR', 'DJF', '1949-03-20', 1, 'C', {
+	link('X-FRR', 'DJF', '1909', 1, 'C', {
 		...OFFICIAL(
 			'X-FRR → DJF',
 			doc('liganda-dj', 'The Djiboutian Franc was on par with the French Franc')
 		),
 		informational: true,
-		note: 'Djibouti’s franc, at par with the French franc from 1909, was pegged to the US dollar in March 1949 at France’s own rate (214.392). Each converts by its own value, not through this link.'
+		note: 'The Bank of Indochina issued Djibouti’s own notes from 1909, at par with the French franc. They parted at the end of 1945, when French Somaliland’s franc was put at 1.70 French francs with the CFA franc. Each converts by its own value, not through this link.'
 	}),
 	// Art. 6: Colombian silver of 835 fine "se cambiarán por las nuevas monedas nacionales á razón de
 	// $212.50 por cada cien (100) Balboas" (read from the scan; not machine-checked).
@@ -7368,9 +7381,11 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	ALK: { validFrom: 1947 },
 	// Introduced 1 January 1998 (ISO 4217 Amendment 97, the RUR → RUB link); CLDR says 1999.
 	RUB: { validFrom: 1998 },
-	// “In 1949, an independent Djiboutian franc came into being” (Wikipedia, “Djiboutian franc”); CLDR
-	// has 1977, independence.
-	DJF: { validFrom: 1949 },
+	// “In 1908, the Bank of Indochina began operations and issued paper money in the following year”
+	// (Liganda, “Monetary History - Djibouti”); CLDR has 1977, independence. Tied to the dollar in 1949.
+	DJF: { validFrom: 1909 },
+	// “The Cypriot pound was introduced in 1879” (Wikipedia, “Cypriot pound”); CLDR has 1914.
+	CYP: { validFrom: 1879 },
 	// “The krone was introduced in 1875” (Wikipedia, “Norwegian krone”); CLDR has 1905, independence.
 	NOK: { validFrom: 1875 },
 	// In use until 16 September 1996, when the hryvnia replaced it (Wikipedia, "Karbovanets"; the
