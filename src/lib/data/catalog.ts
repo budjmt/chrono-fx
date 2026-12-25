@@ -86,7 +86,9 @@ interface Indexed {
 /** Score a single currency against a normalized query. 0 = no match; higher is better. */
 function score(entry: Indexed, q: string, raw: string): number {
 	if (entry.code === q || entry.id === q) return 100;
-	if (entry.symbol && (entry.symbol === raw.trim() || entry.symbol === q)) return 90;
+	// As typed first: Ł is Litecoin's before it is an L.
+	if (entry.symbol && entry.symbol === raw.trim()) return 91;
+	if (entry.symbol && entry.symbol === q) return 90;
 	if (entry.name === q) return 85;
 	if (entry.code.startsWith(q)) return 80;
 	if (entry.name.startsWith(q)) return 70;
@@ -121,7 +123,8 @@ export class CurrencyIndex {
 					name,
 					words: name.split(/[\s()–-]+/).filter(Boolean),
 					aliases: c.aliases.map(normalize),
-					symbol: c.symbol && normalize(c.symbol)
+					// An asset's exactly: folded, Litecoin's Ł would put it first for "l".
+					symbol: c.symbol && (c.asset ? c.symbol : normalize(c.symbol))
 				};
 			});
 	}

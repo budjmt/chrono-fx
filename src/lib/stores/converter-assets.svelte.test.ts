@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
-import { currencySymbol, shortSymbol } from '#lib/format/currency.js';
+import { currencySymbol, moneyOf, shortSymbol } from '#lib/format/currency.js';
 import { formatMoney } from '#lib/format/number.js';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import type { AssetPack } from '#lib/domain/assets.js';
@@ -50,6 +50,29 @@ describe('digital assets in the converter', () => {
 		expect(formatMoney(1.5, money, 'en-US')).toBe('₿1.5000');
 		expect(formatMoney(1.5, money, 'de-DE')).toBe('1,5000\u00a0₿');
 		expect(index.search('₿')[0]?.id).toBe('BTC');
+	});
+
+	it('write the others that have a sign with it, and XRP and USDC with their codes', () => {
+		const written = DIGITAL_ASSETS.map((c) => [
+			c.id,
+			formatMoney(5, { ...moneyOf(c), minorUnits: 0 }, 'en-US')
+		]);
+		expect(Object.fromEntries(written)).toEqual({
+			BTC: '₿5',
+			ETH: '⟠5',
+			DOGE: 'Ð5',
+			LTC: 'Ł5',
+			XRP: '5',
+			SOL: '◎5',
+			USDC: '5',
+			USDT: '₮5'
+		});
+		for (const c of DIGITAL_ASSETS) expect(!!c.symbolCite, c.id).toBe(!!c.symbol);
+		expect(index.get('ETH')?.drawn).toContain('Ethereum symbol');
+		for (const [q, id] of ['⟠ ETH', 'Ξ ETH', 'Ð DOGE', 'Ł LTC', '◎ SOL'].map((x) => x.split(' ')))
+			expect(index.search(q!)[0]?.id, q).toBe(id);
+		expect(index.search('₮').map((c) => c.id)).toEqual(expect.arrayContaining(['MNT', 'USDT']));
+		expect(index.search('l')[0]?.id).not.toBe('LTC');
 	});
 
 	it('leave links to the Somali lira’s own code alone', () => {

@@ -3450,7 +3450,11 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   catalogue, history, summary or code. The averages and cross rates are ChronoFX's.
 - **Bitcoin's sign (2026-12-25):** ₿, U+20BF BITCOIN SIGN, from the proposal that asked Unicode for it (K. Shirriff, L2/15-229, 2 October 2015,
   [PDF](https://www.unicode.org/L2/L2015/15229-bitcoin-sign.pdf)): “the bitcoin sign is extensively used in running text” (p. 6), with examples on pp. 1–6. It goes on the side of the amount the
-  reader's locale puts a sign, as the euro's does. The app's own sign font has it. The other seven still show their codes.
+  reader's locale puts a sign, as the euro's does. The app's own sign font has it.
+- **The other assets' signs (2026-12-25):** Dogecoin's Ð (U+00D0) from Dogecoin Core's README, “DOGE, Ð”; Litecoin's Ł (U+0141) from L2/15-229, p. 11, “Litecoin uses Ł” (Xe says the same; no writing of
+  Litecoin's own was found); Tether's ₮ (U+20AE) from its home page, “1 USD₮ = 1 USD”; Solana's ◎ (U+25CE) from its source code. Ether's is the Ethereum symbol of L2/24-023 (2024), which Unicode's committee discussed
+  in January 2024 without action: the app's font draws it for ⟠ (U+27E0), the character the proposal counts as most used in its place (p. 15). The proposal says the logo it simplifies is a trademark of the
+  Ethereum Foundation, which supported encoding the symbol (p. 2). XRP and USDC show their codes: no text sign was found for XRP, and Circle gives “USDC” as the symbol.
 - **What a price is:** the source labels a close with the day it ends. The close of 21 December is taken at 00:00 UTC on the 22nd.
 - **Tiers:** a day's close B (a compiled price, not an official one); the average of a whole month or year C; a last close more than 7 days
   older than the other rates D.

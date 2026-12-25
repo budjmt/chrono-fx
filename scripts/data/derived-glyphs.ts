@@ -11,6 +11,7 @@
  *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg";
  * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
  *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad);
+ * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
  * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
  * Run: `pnpm fonts:derived` (writes src/lib/assets/fonts/derived.woff2).
@@ -383,6 +384,33 @@ async function debenGroup(): Promise<{ path: Path; advance: number }> {
 	return { path, advance: Math.round(widest + 2 * SIDE) };
 }
 
+/**
+ * The Ethereum symbol in one colour, a kite over a chevron, in the proportions of the figure in the
+ * proposal to encode it (Unicode L2/24-023, p. 1). The gap is a little wider, to show in small text.
+ */
+function etherSign(): Path {
+	const path = new opentype.Path();
+	const [L, M, R] = [40, 292, 544];
+	for (const shape of [
+		[
+			[M, 760],
+			[R, 350],
+			[M, 205],
+			[L, 350]
+		],
+		[
+			[M, 138],
+			[R, 283],
+			[M, -60],
+			[L, 283]
+		]
+	] as Pt[][]) {
+		shape.forEach(([x, y], i) => (i ? path.lineTo(x, y) : path.moveTo(x, y)));
+		path.closePath();
+	}
+	return path;
+}
+
 export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
 		targetFormat: 'truetype',
@@ -510,7 +538,8 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 			advanceWidth: 0,
 			path: new opentype.Path()
 		}),
-		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path })
+		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
+		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -526,7 +555,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵IS🫘⟠\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});

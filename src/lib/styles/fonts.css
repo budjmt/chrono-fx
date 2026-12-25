@@ -160,6 +160,15 @@
 	src: url('../assets/fonts/signs-symbols.woff2') format('woff2');
 	unicode-range: U+263D;
 }
+/* Solana's ◎, from Noto Sans Symbols 2. */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-geometric.woff2') format('woff2');
+	unicode-range: U+25CE;
+}
 /* The Babylonian shekel's 𒂆 (gín), from Noto Sans Cuneiform. */
 @font-face {
 	font-family: 'Currency Signs';
@@ -226,8 +235,9 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	/* And the hieroglyphs' vertical joiner, blank, where the deben isn't drawn stacked. */
-	unicode-range: U+20B5, U+13430;
+	/* And the hieroglyphs' vertical joiner, blank, where the deben isn't drawn stacked; and Ether's
+	   sign, for ⟠, which nothing else uses. */
+	unicode-range: U+20B5, U+27E0, U+13430;
 }
 @font-face {
 	font-family: 'Drawn Signs';
@@ -235,5 +245,5 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+0024, U+0049, U+0053, U+1FAD8, U+13132, U+13216, U+13430;
+	unicode-range: U+0024, U+0049, U+0053, U+27E0, U+1FAD8, U+13132, U+13216, U+13430;
 }
