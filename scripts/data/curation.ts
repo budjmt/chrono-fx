@@ -3521,6 +3521,18 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZB',
 		to: 'X-RUE',
+		ratio: 100 / 18,
+		years: [1893, 1893],
+		tier: 'D',
+		note: 'Derived from 18 kopeks, between the 20 usual before and the 16 of 1894. The market moved between 14½ and 20 from this year to 1900.',
+		cite: logofet1911(
+			70,
+			'съ 1893 и по 1900 годъ колебаніе теньги на Бухарскомъ рынкѣ достигало отъ 14½ до 20 коп.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
 		ratio: 100 / 16,
 		years: [1894, 1894],
 		tier: 'C',
@@ -3722,14 +3734,66 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
-		ratio: 100 / 14,
-		years: [1898, 1898],
+		ratio: 100 / 17.28,
+		years: [1890, 1892],
 		tier: 'D',
-		note: 'Derived from 14 kopeks, at which Russian bank branches took the coin from April 1898. It is an official rate: in 1902 the coin passed at 18 kopeks, so the market may have given more.',
+		note: 'Derived from 17.28 kopeks, given for the early 1890s. The rate was steady until 1892.',
 		cite: read(
-			'Amonova, F. (2025). Evolution of the Monetary Policy in the Khiva Khanate. American Journal of Social Sciences and Humanity Research 5 (4), p. 190',
-			'https://inlibrary.uz/index.php/ajsshr/article/view/84505',
-			'the bank branches began accepting the Khiva silver tanga at a rate of 14 kopecks per coin'
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 198',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'в Хиве — 17,28 коп. за 1 таньгу'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 14,
+		years: [1893, 1893],
+		tier: 'D',
+		note: 'Derived from 14 kopeks, to which the coin fell from 17 or 18 during the year as silver lost value. The year’s average was higher.',
+		cite: read(
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 200',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'хивинская таньга снизилась с 17—18 до 14 коп.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 15,
+		years: [1894, 1894],
+		tier: 'D',
+		note: 'Derived from 15 kopeks, between the 14 of 1893 and about 16 from 1895. No rate was found for this year.',
+		cite: read(
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 200',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'хивинская таньга снизилась с 17—18 до 14 коп.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 16,
+		years: [1895, 1897],
+		tier: 'D',
+		note: 'Derived from about 16 kopeks: Russian banks offered 12 from 1895, and sellers would have lost 3 to 5 on each coin. The rate swung with the seasons.',
+		cite: read(
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 203',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'теряя на каждой монете по 3—5 коп.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 17,
+		years: [1898, 1901],
+		tier: 'D',
+		note: 'Derived from 17 kopeks, between about 16 in 1897 and 18 in 1902. Russian banks took the coin at 14 from April 1898, below the market. No market rate was found for these years.',
+		cite: read(
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 204',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'было предписано принимать таньгу по 14 коп.'
 		)
 	},
 	{

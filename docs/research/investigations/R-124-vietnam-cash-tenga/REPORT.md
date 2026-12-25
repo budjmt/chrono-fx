@@ -380,3 +380,31 @@ Lansdell counts the ruble at 2s. (his vol. 1, table heading, and vol. 2, p. 285,
 
 **Lead:** Pochekaev, _Rossiiskii faktor pravovogo razvitiya Srednei Azii_ (2nd ed., 2026), section on fixing the tenga's rate, from about p. 197. The publisher's free file is a preview without it. It may have the market rates of 1893–1908.
 **Nothing found:** web searches for Bukhara's rate in 1920–23 and Kokand's before 1866. Nalivkin's history of Kokand (1886) puts 2 tenga at 40 kopeks, his own gloss on an earlier story.
+
+## Ninth pass: Khiva, 1890–1901 (2026-12-24)
+
+Source: Почекаев, Р. Ю. (2020). _Российский фактор правового развития Средней Азии: 1717–1917_ (Moscow: HSE), pp. 197–210, read from a copy in the user's library. This is the lead at the end of the eighth pass. The figures come from the file's text layer: it reads cleanly, but the page images were not checked, because no DjVu reader was at hand.
+
+| Year | Kopeks to the Khivan tenga | Page | Quotation | Used |
+| --- | --- | --- | --- | --- |
+| early 1890s | 17.28 | 198 | "в начале 1890-х годов в Бухаре 14,5 коп. за 1 таньгу, в Хиве — 17,28 коп. за 1 таньгу" | 1890–92, D |
+| 1893 | 17–18, falling to 14 | 200, citing Садыков 1965, p. 128 | "хивинская таньга снизилась с 17—18 до 14 коп." | 14, D |
+| 1894 | 15, derived: between 14 and 16 | – | – | D |
+| from 1895 | about 16, derived: the banks' 12 plus the 3 to 5 lost | 202–203 | "никто … не желали сдавать серебро, теряя на каждой монете по 3—5 коп." | 1895–97, D |
+| 1898–1901 | 17, derived: between 16 and 18 (1902) | – | – | D |
+
+**Decisions**
+
+- All are D. "Early 1890s" is not a year, a footnote on p. 198 ties 17.28 to the coin's silver, and 1893 is the low point, not an average.
+- 1898 changes from 14 to 17. The 14 is what banks in the Amu-Darya section were told to pay from 21 April 1898 (p. 204). The book says the State Bank kept its rate below the market's (p. 203), and a rate really paid is preferred to an official one.
+- The loss of 3 to 5 kopeks is said of Bukhara's and Khiva's coins together. Bukhara had 14½ in 1895 and 16 in 1896.
+- Bukhara in 1893 is added at 18 (D), between the usual 20 and 1894's 16. Logofet gives a range of 14½ to 20 from that year.
+
+**Not used**
+
+- Bukhara at 14.5 in the early 1890s and 10 in 1893 (pp. 198, 200). Becker, whom the book cites for the fall, has about 20 and then 16 by 1894, and Logofet's lowest market rate from 1893 is 14½. Ten was also the last price at which Turkestan's treasuries bought in old coin (to 1 May 1895, p. 200).
+- Bukhara at 18 to 20 in 1903 and about 1910 (p. 208, from Никольский 1903, p. 14, and Логофет 1911а, pp. 300–301), against the fixed 15. The app keeps the rate at which Russia bought and sold the coin. A later pass could check those two books.
+- 1907: two Russian firms asked for 20 kopeks to be kept in Khiva (p. 208). It supports the 20 already used for 1903–13.
+- 1883–89 stay empty. Heavy coining from 1887 made the rate fall "сильно", and it then recovered (pp. 198–199), with no figure.
+
+**Leads, not found online:** Ю. О. Я., "Хивинская теньга в связи с недавним прошлым теньгового вопроса", _Туркестанский сборник_ 464 (1908), pp. 122–128; Садыков (1965), pp. 124–131. Both are the book's own sources for Khiva and may have dated market rates.
