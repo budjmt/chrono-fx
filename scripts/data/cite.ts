@@ -7401,6 +7401,21 @@ export const BOOKS = {
 		file: '.cache/books/decorso-2018.pdf',
 		offset: -8
 	},
+	// Uruguay's rates of trade, 1945–59 (R-014). Open to read; quoted only.
+	'zunino-2009': {
+		citation:
+			'Zunino, G. (2009). Racionalidad de la política cambiaria en el período 1931–1959. Sextas Jornadas, Asociación Uruguaya de Historia Económica',
+		url: 'https://www.audhe.org.uy/sextas_jornadas/Zunino_Racionalidad_Politica_Cambiaria_1931_1959.pdf',
+		file: '.cache/books/zunino-2009.pdf',
+		offset: 0
+	},
+	'garcia-repetto-2017': {
+		citation:
+			'Garcia Repetto, U. (2017). El contralor de exportaciones e importaciones en Uruguay (1941–1959). Revista Uruguaya de Historia Económica 7 (11), 43–72',
+		url: 'https://audhe.org.uy/images/stories/upload/Revista/Revista_11/n%2011%20garca%20repetto.pdf',
+		file: '.cache/books/garcia-repetto-2017.pdf',
+		offset: -42
+	},
 	// R-007, R-160: Cuba's prices, 1872–97, and its food prices, 1903–57.
 	'santamaria-2000': {
 		citation:

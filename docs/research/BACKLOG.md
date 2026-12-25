@@ -780,6 +780,13 @@ schedules.
 **Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
 the calculation of troops' pay" and says "no real rate of exchange yet exists" (16th report, printed p. 36). The other open rows of the list weren't searched again; most have only one day's or a nominal rate.
 
+**Uruguay 1945–59 on one basis, 2026-12-24, Claude Code** (commit `R-014: Uruguay …`): the average rate exporters were paid, C, in place of the basic buying rate to 1951 (1.52) and the free market's from 1952. It's a series of
+García Repetto (2004), read off Zunino's chart (2009, p. 28). Evidence and checks: m0-data-sources.md, 2026-12-24, "Uruguay's peso".
+
+- **Left:** the figures behind the chart. García Repetto's paper of 2004 isn't online. His working papers of 2006 (DT 06/06) and 2014 (DT 18/14) are in Udelar's repository, Colibrí, which tests for bots; they were left alone. A person can open
+  them (<https://hdl.handle.net/20.500.12008/4254>). Maubrigades, _Mercado de Cambios: 1929–1975_ (2003), wasn't found online.
+- **Earlier years:** the chart starts in 1936. 1936–44 keep the League's official rate, 2–8% below the chart in 1941–44 and 11% in 1940.
+
 <a id="r-015"></a>
 
 ### R-015 · Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000

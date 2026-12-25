@@ -2696,12 +2696,17 @@ export const CONTEXT: Record<
 		context:
 			'Taiwan’s money per US dollar, averaged from monthly figures: the Bank of Taiwan’s selling rate for the new dollar in 1949, 1950 and 1953, and the Taipei market’s for the old dollar, 1946–1949.'
 	},
+	'zunino-2009': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar earned Uruguay’s exporters on average in 1945–1959, when the state set several rates: a series by García Repetto, read off Zunino’s chart. The free market’s rate, up to two and a half times as high, was only for private services and transfers.'
+	},
 	'un-syb-1955-fx': {
 		group: 'fx',
 		tier: 'B',
-		tierNote: 'C for Uruguay, which had several rates.',
 		context:
-			'Ceylon’s rupee in 1948 and Uruguay’s peso in 1949 and 1951, from the UN’s table of exchange rates, which the IMF supplied.'
+			'Ceylon’s rupee in 1948, from the UN’s table of exchange rates, which the IMF supplied.'
 	},
 	'michaely-fx': {
 		group: 'fx',

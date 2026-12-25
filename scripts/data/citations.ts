@@ -53,6 +53,7 @@ import { ISTANBUL_CITES } from './sources/pamuk-istanbul.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { PREMIUM_1994 } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
+import { URUGUAY_FX_CITES } from './sources/uruguay-fx.js';
 import { GAP_YEARS_FX_CITES } from './sources/gap-years-fx.js';
 import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
@@ -210,6 +211,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...ISTANBUL_CITES,
 		...POLAND_FX_CITES,
 		...MIDCENTURY_FX_CITES,
+		...URUGUAY_FX_CITES,
 		...GAP_YEARS_FX_CITES,
 		{ label: 'YUM 1994, the black market’s premium', cite: PREMIUM_1994 },
 		...MCCUSKER_CITES,

@@ -7593,6 +7593,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://tdr.lib.ntu.edu.tw/bitstream/123456789/6211/1/ntu-102-1.pdf'
 		}
 	},
+	'zunino-2009': {
+		id: 'zunino-2009',
+		name: 'Zunino, Uruguay’s exchange policy, 1931–1959 (2009), chart 5, from García Repetto (2004)',
+		url: 'https://www.audhe.org.uy/sextas_jornadas/Zunino_Racionalidad_Politica_Cambiaria_1931_1959.pdf',
+		license:
+			'A conference paper, open to read, with no licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Zunino, G.',
+			date: '2009',
+			title: 'Racionalidad de la política cambiaria en el período 1931–1959',
+			detail: 'Gráfico 5, p. 28, from García Repetto, U. (2004)',
+			publisher: 'Instituto de Economía, Universidad de la República',
+			container: 'Sextas Jornadas, Asociación Uruguaya de Historia Económica',
+			url: 'https://www.audhe.org.uy/sextas_jornadas/Zunino_Racionalidad_Politica_Cambiaria_1931_1959.pdf'
+		}
+	},
 	'un-syb-1955-fx': {
 		id: 'un-syb-1955-fx',
 		name: 'United Nations, Statistical Yearbook 1955, table 159 (exchange rates)',

@@ -6429,7 +6429,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		for (const [id, y, v, tier] of [
 			['X-HUP', 1943, 4.125, 'D'],
 			['LKR', 1948, 3.30907, 'B'],
-			['X-UYN', 1949, 1.51906, 'C'],
 			['BZD', 1949, 1, 'B'],
 			['X-XWA', 1949, 1.30179, 'B']
 		] as const) {
@@ -6459,7 +6458,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['ITL', 1944, 100, 'D'],
 			['X-GRC', 1945, 351.37, 'D'],
 			['XAF', 1945, 70.0629, 'C'],
-			['X-UYN', 1950, 1.51906, 'C'],
 			['X-GTP', 1925, 60, 'B'],
 			['X-HUK', 1926, 71510, 'C'],
 			['X-ROU', 1947, 151.5, 'D']
@@ -7734,14 +7732,26 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		]);
 	});
 
-	it('says that Uruguay’s rate changes from the official to the free one in 1952', () => {
+	it('gives Uruguay the rate its exporters were paid, 1945–59, not the free market’s', () => {
 		const s = history.fx['X-UYN']!;
-		const note = (y: number) => {
-			const g = s.segments.find(([from, to]) => y >= from && y <= to)!;
-			return { tier: g[3], text: history.notes![g[4]!] };
-		};
-		expect(note(1952).tier).toBe('C');
-		expect(note(1952).text).toMatch(/private services.*mostly the change/);
+		const at = (year: number) => s.values[year - s.start];
+		for (const [year, value] of [
+			[1945, 1.61],
+			[1949, 1.56],
+			[1952, 1.66], // was 2.75, the free rate
+			[1955, 1.71], // was 3.67
+			[1958, 3.1], // was 7.38
+			[1959, 4.24] // was 10.13
+		] as const) {
+			near(at(year)!, value, 1e-5);
+			const g = s.segments.find(([from, to]) => year >= from && year <= to)!;
+			expect(g[3]).toBe('C');
+			expect(history.notes![g[4]!]).toMatch(/exporters were paid, read off a chart/);
+		}
+		// Prices and the dollar rise in step from 1948 to 1959: 2.81 times by prices, 2.68 by the rate.
+		const byPrices = amount(run(1, 'X-UYN', 1948, 'X-UYN', 1959, 'itc'));
+		const byDollars = amount(run(1, 'USD', 1948, 'USD', 1959, 'itc'));
+		near(at(1959)! / at(1948)!, byPrices / byDollars, 0.1);
 	});
 
 	it('prices Australia 1851–1900 by the Bureau’s index for Sydney (R-159)', () => {

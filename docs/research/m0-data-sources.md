@@ -3139,7 +3139,7 @@ Turkey in 1801, which follows the same index: levels for 1801–1914 agree withi
   - **Pegs.** The Mauritian rupee at the Indian rupee for 1916–33 and at 1s 6d sterling for 1934–47 (C; the reports read are for 1931 and 1935–38, so 1939–45 is inferred).
     The pengő at 1.65 to the Reichsmark for 1942–44 (D). The dollars of British Honduras (1.00) and the British West Indies (4.80 to the pound) now run to 1949: BIS, 19th report, p. 257, and IMF, Annual
     Report 1950, p. 32, "devalued by 30 per cent on December 31, 1949".
-  - **UN Statistical Yearbook 1955, table 159, p. 462:** Ceylon 1948 (30.22 cents, B) and Uruguay 1949 (65.83 cents, the basic buying rate, C; the free rate, 32.26 cents, is in the note).
+  - **UN Statistical Yearbook 1955, table 159, p. 462:** Ceylon 1948 (30.22 cents, B) and Uruguay 1949 (65.83 cents, the basic buying rate, C; the free rate, 32.26 cents, is in the note; replaced the same day, see “Uruguay's peso”).
   - **Bulgaria.** The National Bank's report for 1945, p. 8: from 14 December 1945 it paid 250% on top of its rates, now an event. The BIS (16th report, p. 38) has a nominal 120 leva from October 1945. The 1945 figure stays 82.40.
   - **Left empty.** _Germany 1945–48:_ the only official figure, 10 marks to the dollar, was "for purposes of computing pay of troops" (League of Nations, Money and Banking 1942/44, p. 75, note 3), and the market
     figures disagree tenfold: 300–450 marks (Federal Reserve release, 3 June 1946, p. 6) against 17.5–33 (Reinhart and Rogoff). _The Soviet rouble 1938–49:_ only the official 5.30, "In July 1937
@@ -3590,7 +3590,7 @@ All in `sources/second-pass-prices.ts`; the verdicts and dead ends are in [BACKL
 An independent check of the rates of R-014 and R-008, the moved years of R-156, Valencia's prices and the eight new currencies found no inverted rate and no wrong value. Corrected from it:
 
 - **Uruguay 1952–56** (now C): the app goes from the official buying rate, 1.52, to the free rate in 1952. The audit proposed the free rate for 1949–51 as well (UN _Statistical Yearbook 1955_, p. 462). Not taken: the IMF says the free rate “applies only to
-  private invisibles” (_Annual Report_ 1952, p. 67), so goods were traded at the official rates. The note now says what the change is. **Open:** a rate of trade for 1952–59; the UN's 14th yearbook has 1.50 for the main exports and 1.90 for the main imports from 1956 (p. 516).
+  private invisibles” (_Annual Report_ 1952, p. 67), so goods were traded at the official rates. The note now says what the change is. **Closed the same day:** see “Uruguay's peso” below.
 - **Notes:** Ethiopia and Cuba in 2025 say the rate was still rising after the months averaged; Valencia's name the years without a price of mutton; Clio Infra's moved years cite the UN's 14th issue for 1955 on, and say Managua's index to 1954 is of food.
 - **Pages:** Romania 1947 and Austria 1949–50 (BIS 1950, pp. 154 and 157), Czechoslovakia 1939 (p. 668), Belgium 1915–18 (vol. II, p. 18) and Danzig (vol. II, p. 34).
 
@@ -3600,6 +3600,26 @@ An independent check of the rates of R-014 and R-008, the moved years of R-156, 
   multiplied by what a gold peso cost in the Banco Español's notes (`sources/cuba-notes.ts`; derived); from 1893 the peso is gold. Not joined to the food index from 1903.
 - **The notes, 1885–92, corrected:** Roldán's "Premio oro" (p. 118) is the price of 100 gold pesos from June 1885, not the premium, as the exchange of the notes at 249 for 100 shows (p. 146). The reasons are in
   [BACKLOG.md, R-030](BACKLOG.md#r-030). In 1890 a pound cost 13.0 pesos, not 18.3.
+
+## Uruguay's peso, 1945–59: the rate of trade (2026-12-24, R-014)
+
+The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) and the free market's rate from 1952 (2.75, rising to 10.13 in 1959). The free market was only for private services and transfers (IMF, _Annual Report_ 1952, p. 67;
+1954, p. 92). All fifteen years now have the average rate exporters were paid, C (`sources/uruguay-fx.ts`).
+
+- **Source:** U. García Repetto (2004), as drawn by G. Zunino, _Racionalidad de la política cambiaria en el período 1931–1959_ (2009), Gráfico 5, p. 28. The chart is a vector drawing, so the line was read from the PDF's coordinates, to about 0.01.
+- **Printed rates agree.** The bank's directed rate was 1.519 buying throughout, and 1.90 selling, 2.10 from 1955; its "free commercial" rate was 2.35, then 4.10 from 1956 (García Repetto 2017, n. 34, p. 72). The main exports had 1.50 at the
+  ends of 1952–54, then 1.71, 1.90, 2.16 and 3.46 (UN, 14th yearbook, table 167, PDF pp. 516–517).
+- **Trade used them.** The bank bought 80% of its foreign money at the directed rate in 1952, 74% in 1956, 32% in 1958 and 26% in 1959 (García Repetto 2017, Cuadro 4, p. 66; derived).
+- **Prices agree.** From 1948 to 1959 Uruguay's prices rose 2.81 times as much as those of the United States, the exporters' rate 2.68 times and the free one 4.3 times (derived).
+- **"Reinhart's official rates" of 1957–59 weren't official.** The workbook's "official" 4.16, 7.38 and 10.13 equal its parallel 4.16, 7.41 and 10.11, while the bank's rates were 1.52 to 4.11. They are the free market's. The app no longer uses them.
+- **Not used:** the importers' rate (1.90, then 2.10 for essentials and up to 13.20 for luxuries), as no average was found; and the main exports' alone, printed only for the year's end.
+
+| Year                        | 1945 | 1948 | 1950 | 1952 | 1953 | 1954 | 1955 | 1956 | 1957 | 1958 | 1959  |
+| --------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----- |
+| Before, pesos to the dollar | 1.52 | 1.52 | 1.52 | 2.75 | 3.04 | 3.18 | 3.67 | 3.80 | 4.16 | 7.38 | 10.13 |
+| After                       | 1.61 | 1.58 | 1.61 | 1.66 | 1.68 | 1.69 | 1.71 | 2.07 | 2.51 | 3.10 | 4.24  |
+
+- **Terms:** both papers are open to read and state no licence. Figures are cited as facts, with short quotes.
 
 ## Sydney's prices, 1851–1900 (2026-12-24, R-159)
 

@@ -18,7 +18,7 @@
  * New Taiwan dollar, 1957–60: the IMF's period averages (.cache/sources/imf-er-1948-1962.csv), the
  * rate private traders paid. The Penn World Table's 24.78 and 36.38 were the government's own rates.
  *
- * Ceylon 1948, Uruguay 1949 and 1951: the UN's table of exchange rates, from data the IMF supplied.
+ * Ceylon 1948: the UN's table of exchange rates, from data the IMF supplied.
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
@@ -44,7 +44,6 @@ const IMF_1960 = book('imf-ar-1960', 129, [
 ]);
 
 const UN_CEYLON = book('un-syb-1955', 462, ['Ceylon (Rupee)', '30.22']);
-const UN_URUGUAY = book('un-syb-1955', 462, ['Uruguay (Peso)', '65.83', '32.26']);
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const times = (n: number, v: number): number[] => Array<number>(n).fill(v);
@@ -128,22 +127,6 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		source: 'un-syb-1955-fx',
 		tier: 'B',
 		note: `The UN’s average for the year, 30.22 US cents a rupee. ${citeText(UN_CEYLON)}`
-	},
-	{
-		id: 'X-UYN',
-		year: 1949,
-		value: 100 / 65.83,
-		source: 'un-syb-1955-fx',
-		tier: 'C',
-		note: `The basic official buying rate, 65.83 US cents all year, one of several. Goods were traded at these. On the free market, for private services and transfers, a dollar cost 3.10 pesos, twice as much. ${citeText(UN_URUGUAY)}`
-	},
-	{
-		id: 'X-UYN',
-		year: 1951,
-		value: 100 / 65.83,
-		source: 'un-syb-1955-fx',
-		tier: 'C',
-		note: `The basic official buying rate, 65.83 US cents, one of several. The selling rate was 52.63 cents and the free market’s 41.67, so a dollar could cost 2.40 pesos. From 1952 the app has the free rate. ${citeText(UN_URUGUAY)}`
 	}
 ];
 
@@ -153,6 +136,5 @@ export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-TWL 1946–49, the Taipei market', cite: LIN_MARKET },
 	{ label: 'TWD 1957–58, the government’s rate', cite: IMF_1958 },
 	{ label: 'TWD 1959–60, the government’s rate', cite: IMF_1960 },
-	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON },
-	{ label: 'X-UYN 1949 (UN)', cite: UN_URUGUAY }
+	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON }
 ];

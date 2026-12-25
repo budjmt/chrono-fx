@@ -665,13 +665,6 @@ export const FX_EXCLUDE: {
 		why: 'The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit: 3 for 2.80, and for 1957–59 too, when the rate rose to 9.02.'
 	},
 	{
-		id: 'X-UYN',
-		years: [1957, 1959],
-		source: '*',
-		keep: 'reinhart-parallel',
-		why: 'The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit: 4, 7 and 10.'
-	},
-	{
 		id: 'IRR',
 		years: [1955, 1957],
 		source: '*',
@@ -8691,17 +8684,6 @@ export const FX_BASIS: {
 	note: string;
 	cite: Citation;
 }[] = [
-	{
-		id: 'X-UYN',
-		years: [1952, 1956],
-		tier: 'C',
-		note: 'The free market’s rate, which applied only to private services and transfers. Goods were bought and sold at official rates, from 1.52 to 2.45 pesos to the dollar. To 1951 the app has the official buying rate of 1.52, so the rise into 1952 is mostly the change from one to the other.',
-		cite: book(
-			'imf-ar-1952',
-			67,
-			'The free rate which applies only to private invisibles fluctuated fairly widely'
-		)
-	},
 	{
 		id: 'GWP',
 		years: [1983, 1983],

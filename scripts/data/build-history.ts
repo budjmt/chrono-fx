@@ -228,6 +228,7 @@ import { CLIO_MOVED, IE_DROPPED, movedYears, redated } from './sources/clio-reda
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
+import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import {
 	CPI_BREAKS,
@@ -285,6 +286,7 @@ const SHORT: Record<string, string> = {
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
+	'zunino-2009': 'Zunino (2009)',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'abs-retail-prices': 'the Australian Bureau of Statistics',
@@ -2042,6 +2044,9 @@ async function main() {
 	// Single years of the 1940s and 1950s, Taiwan's above all (sources/midcentury-fx.ts).
 	for (const { id, year, ...r } of MIDCENTURY_FX)
 		addFx(id, year, { ...r, priority: 0.9, area: 'midcentury' });
+	// Uruguay 1945–59: the rate of trade, not the free market's (sources/uruguay-fx.ts).
+	for (const { year, ...r } of URUGUAY_FX)
+		addFx('X-UYN', year, { ...r, source: 'zunino-2009', priority: 0.9, area: 'UY' });
 	// Years of 1914–45 that no database covers (sources/gap-years-fx.ts).
 	for (const { id, year, ...r } of GAP_YEARS_FX)
 		addFx(id, year, { ...r, priority: 0.9, area: 'gap-years' });
