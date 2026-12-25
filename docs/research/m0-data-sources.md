@@ -1057,6 +1057,7 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 
 ### The Irish pound of 1701–1826 (2026-12-11, R-072)
 
+- **Before 1701** (corrected 2026-12-25): the pound is older than the app's values. The article has Irish coins from the late 10th century, parity with sterling from about 1210, and a law of 1460 that devalued them, after which the two diverged. The lineage note had said parity lasted from 1210 to 1701. No rate for 1460–1700 has been looked for.
 - **Irish pound** (`X-IEO`, 1701–1825), source `enwiki-irish-pound`: Wikipedia, "Irish pound". The proclamation of
   1701 set the English shilling at 1s 1d Irish, and from 1737 the guinea passed at 21s English or 22s 9d Irish,
   "effectively" 13 Irish pounds to 12 sterling in gold and silver; merged with sterling in 1826. CC BY-SA. One point

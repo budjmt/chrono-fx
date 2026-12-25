@@ -362,6 +362,20 @@ const NOT_OWNER = /^(?:What|The|Also|Between|In|When|While|Until|And|But|By|Of|F
 const OLDER = /\b(?:old|previous|former|preceding|original)\s+(?:gold\s+)?$/i;
 const NEWER = /\bnew\s+$/i;
 
+/** "The second Bolivian " before a unit: which one, and the word that says whose. */
+const NTH = /\b(first|second|third|fourth|fifth)\s+(?:((?:\p{Lu}[\p{L}ʻ]+\s+){1,2}))?["“]?$/iu;
+/** Ibn Saud's riyal of 1925, before the kingdom's: "the first Saudi riyal had the same specifications as the Hejaz riyal". */
+const NTH_NAMES: Record<string, CurrencyId> = {
+	'first saudi riyal': 'X-SAN',
+	// The South's, on the page of the liberation đồng that replaced it in 1975.
+	'X-VNL first đồng': 'X-SVP'
+};
+/** "… was introduced", "… was issued", "in use from" after a unit, past any code in brackets. */
+const BEGAN_AFTER =
+	/^["”]?(?:\s*\([^()]*\))?,?\s+(?:(?:was|were)\s+(?:first\s+|re)?(?:introduced|issued|established)|in use from)\b/iu;
+/** Not the currency but its money: "the first lempira banknotes". */
+const PIECES = /^\s+(?:coins?|coinage|notes?|bank\s?notes?|bills?|mint)\b/i;
+
 /** A unit's name that goes on: "peso fuerte", not "peso at par". */
 const LONGER_UNIT =
 	/^\s+(?!(?:at|in|as|by|on|for|from|to|and|or|but|which|when|while|until|after|before|during|because|through|under|was|were|is|had|has|the|a|an|also|again|unit|following|between|since)\b)\p{Ll}/u;
@@ -421,6 +435,13 @@ function sentenceOf(text: string, start: number, end: number): string {
 	return text.slice(from, next ? next.index + 1 : text.length);
 }
 
+interface Version {
+	id: CurrencyId;
+	name: string;
+	from: number;
+	to: number;
+}
+
 export class CurrencyNames {
 	readonly #names = new Map<string, Map<CurrencyId, Kind>>();
 	readonly #codes = new Map<string, CurrencyId>();
@@ -445,6 +466,8 @@ export class CurrencyNames {
 	readonly #places = new Map<CurrencyId, Set<string>>();
 	/** Whether a place of that name issued it: of many issuers, only the first counts. */
 	readonly #issuedBy: (id: CurrencyId, place: string) => boolean;
+	/** Every currency of each unit, earlier codes apart, oldest first. */
+	readonly #versions = new Map<string, Version[]>();
 	/** The unit each currency's name ends in. */
 	readonly #unitOf = new Map<CurrencyId, string>();
 
@@ -502,6 +525,16 @@ export class CurrencyNames {
 		};
 		for (const c of all) {
 			this.#unitOf.set(c.id, unitById.get(c.id)!);
+			for (const id of [c.id, ...(c.eras ?? []).map((e) => e.id)]) {
+				const v = index.get(id) ?? c;
+				const list = this.#versions.get(unitOf(v.name)) ?? [];
+				if (list.some((o) => o.id === id)) continue;
+				list.push({ id, name: v.name, from: v.validFrom ?? -Infinity, to: v.validTo ?? Infinity });
+				this.#versions.set(
+					unitOf(v.name),
+					list.sort((a, b) => a.from - b.from)
+				);
+			}
 			this.#places.set(c.id, new Set([...(c.issuers ?? []).map(regionOf), ...(c.aliases ?? [])]));
 		}
 		for (const c of all) {
@@ -665,7 +698,11 @@ export class CurrencyNames {
 				...sentence()
 					.replace(/\([^()]*\)/g, '')
 					.matchAll(YEAR)
-			].map((m) => Number(m[1]));
+			].map(
+				// "The late 1840s" runs to 1849.
+				(m) =>
+					Number(m[1]) + (/^\d{4}s\b/.test(m[0] + (m.input[m.index + m[0].length] ?? '')) ? 9 : 0)
+			);
 			// No year in the sentence: for a unit's bare name, not "Cape Verdean escudo", the passage's
 			// nearest ("In 1380 … new coins. There were gold dobra"), but not in the present tense.
 			const bare = !context.name.includes(' ') && !/\b(?:is|are)\b/.test(sentence());
@@ -937,6 +974,62 @@ export class CurrencyNames {
 	}
 
 	/**
+	 * "The second Bolivian boliviano": of the currencies of that unit in the country the text is
+	 * about, the one the code beside it gives, or that began or ended in the sentence's year. By
+	 * counting only for the first, or where the count comes to the last: articles leave some out.
+	 */
+	#nth(
+		unit: string,
+		before: string,
+		after: string,
+		sentence: () => string,
+		about: readonly CurrencyId[],
+		plural: boolean
+	): CurrencyId | undefined {
+		const m = NTH.exec(before);
+		if (!m || PIECES.test(after)) return undefined;
+		const nth = m[1]!.toLowerCase();
+		const whose = m[2]?.trim().toLowerCase();
+		const phrase = [nth, whose, unit].filter(Boolean).join(' ');
+		const told = about.map((id) => NTH_NAMES[`${id} ${phrase}`]).find(Boolean) ?? NTH_NAMES[phrase];
+		if (told !== undefined) return told;
+		const home = new Set(about.flatMap((id) => this.#issuers(id).slice(0, 1)));
+		const list = (this.#versions.get(unit) ?? []).filter((v) =>
+			whose ? v.name.toLowerCase().startsWith(whose) : home.has(this.#issuers(v.id)[0] ?? '')
+		);
+		// "The "fourth dollar" (ZWL)", "ZWD (first dollars)".
+		const code =
+			/^["”]?\s*\(([A-Z]{3})\)/.exec(after)?.[1] ??
+			/\b([A-Z]{3})\s+\($/.exec(before.slice(0, m.index))?.[1];
+		const coded = code === undefined ? undefined : list.find((v) => displayCode(v.id) === code);
+		if (coded) return coded.id;
+		// "The first lei were struck in 1870": coins.
+		if (plural) return undefined;
+		const pages = about.filter((id) => this.#unitOf.get(this.#entry(id)) === unit);
+		if (!list.length || pages.some((id) => !list.some((v) => v.id === id))) return undefined;
+		const years = yearsIn(sentence()).map((y) => y.year);
+		const edge = (e: 'from' | 'to', slack: number) => {
+			const hit = list.filter((v) => years.some((y) => Math.abs(v[e] - y) <= slack));
+			return hit.length === 1 ? hit[0]!.id : undefined;
+		};
+		const lead = before.slice(0, m.index);
+		const side =
+			ENDED.test(lead) || ENDED_AFTER.test(after)
+				? 'to'
+				: BEGAN_AFTER.test(after) || BEGAN.test(lead)
+					? 'from'
+					: undefined;
+		const dated = side && (edge(side, 0) ?? edge(side, 1));
+		if (dated !== undefined) return dated;
+		// Several at once, as Italy's states had: no first or second among them.
+		if (list.some((v, k) => k > 0 && v.from < list[k - 1]!.to - 5)) return undefined;
+		const n = ORDINALS.indexOf(nth);
+		if (n !== 0 && n !== list.length - 1) return undefined;
+		const v = list[n]!;
+		return !years.length || years.some((y) => y >= v.from - 1 && y <= v.to + 10) ? v.id : undefined;
+	}
+
+	/**
 	 * "1,000 old dinars to 1 new dinar": the two sides of a changeover the lineage records, near the
 	 * currencies the text is about. By the sentence's year, or the only one there is.
 	 */
@@ -1019,8 +1112,28 @@ export class CurrencyNames {
 				const about = [...near, ...(except === undefined ? [] : [except])];
 				const id = COMPOUND_UNIT.test(after)
 					? undefined
-					: (this.#owned(unit, told, said, about) ?? this.#turn(unit, told, said, near, except));
+					: (this.#owned(unit, told, said, about) ??
+						this.#nth(unit, told, after, said, about, key !== unit) ??
+						this.#turn(unit, told, said, near, except));
 				if (id !== undefined) return { id, count: 1 };
+			}
+			// "The second Bolivian boliviano": a full name, but which of its bearers.
+			const ends = words[end]!;
+			const start = words[i]!.start;
+			const whole = end > i && this.#names.has(key) ? this.#unit(ends.key) : undefined;
+			if (
+				whole !== undefined &&
+				/\b(?:first|second|third|fourth|fifth)\s+$/i.test(text.slice(0, start))
+			) {
+				const id = this.#nth(
+					whole,
+					text.slice(Math.max(0, start - 90), ends.start),
+					text.slice(ends.end),
+					() => sentenceOf(text, start, ends.end),
+					[...near, ...(except === undefined ? [] : [except])],
+					ends.key !== whole
+				);
+				if (id !== undefined) return { id, count: end + 1 - i };
 			}
 			const other = WHERE_ABOUT[key];
 			const here = [except, ...near]

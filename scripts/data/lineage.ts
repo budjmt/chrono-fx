@@ -3755,7 +3755,7 @@ export const LINEAGE: LineageLink[] = [
 	link('GBP', 'X-IEO', '1701', 12 / 13, 'B', {
 		...WIKI('Irish pound', '2026-12-16'),
 		informational: true,
-		note: 'Ireland’s pound had been at par with sterling since about 1210; “In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish”: 12/13 of a pound sterling to the Irish pound.'
+		note: 'The Irish pound is older than this: at par with sterling from about 1210, until a law of 1460 devalued Ireland’s coins and the two drifted apart. “In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish”: 12/13 of a pound sterling to the Irish pound. The app’s values start there.'
 	}),
 	link('X-XSD', 'X-CAP', '1760', 4, 'C', {
 		...WIKI('Canadian pound', '2026-12-16'),

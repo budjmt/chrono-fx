@@ -55,6 +55,24 @@ describe('currencies named in text', () => {
 		expect(found('5,000 old manats to 1 new manat', [], 'TMT')).toEqual([]);
 	});
 
+	it('takes “the first” and “the second” by their dates', () => {
+		expect(found('later replaced by the second Bolivian boliviano.', [], 'BOL')).toEqual([
+			'Bolivian boliviano=BOB'
+		]);
+		expect(found('It replaced the second cruzeiro in 1986', [], 'BRC')).toEqual(['cruzeiro=BRB']);
+		expect(found('In 1950, the third złoty (PLZ) was introduced', [], 'X-PLB')).toEqual([
+			'złoty=PLZ',
+			'PLZ=PLZ'
+		]);
+		expect(found('Unlike the first kwanza, this currency', [], 'AOA')).toEqual(['kwanza=AOK']);
+		expect(found('because the first Saudi riyal had the same specifications', [], 'SAR')).toEqual([
+			'Saudi riyal=X-SAN'
+		]);
+		// Coins, and states that struck side by side, have no first or second here.
+		expect(found('the first lei were struck in 1870', [], 'X-ROE')).toEqual([]);
+		expect(found('in 1534 coined the first lira', [], 'X-XFL')).toEqual([]);
+	});
+
 	it('takes the one the page’s currency is known to have replaced', () => {
 		// Réunion's franc also ended about then, and Colombia's paper peso in 1905.
 		expect(found('which in turn replaced the CFA franc at 5 francs', [], 'MRO')).toEqual([
