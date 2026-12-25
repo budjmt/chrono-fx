@@ -1368,6 +1368,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(10_000, 'BAD', 1993, 'BAN', 1995)), 8.8 * 0.88, 0.001);
 		// The official pegs of 1994, before and after the July reform.
 		near(amount(run(650_000, 'BAD', 1994, 'DEM', 1994)), 1, 0.001);
+		expect(history.fx.BAD!.segments[0]![3]).toBe('D'); // one table, which names no source
 		near(amount(run(100, 'BAN', 1994, 'DEM', 1994)), 1, 0.001);
 		// 1993 had two pegs and no yearly average.
 		expect(run(1, 'BAD', 1993, 'USD', 1993)).toMatchObject({ reason: 'no-history-rate' });

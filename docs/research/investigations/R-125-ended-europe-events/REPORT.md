@@ -5,8 +5,8 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 114 events: 108 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 40 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
-changes of standard. Of these, 32 are tier A, 80 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 115 events: 109 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 41 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
+changes of standard. Of these, 32 are tier A, 80 tier B, 1 tier C and 2 tier D. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
 The other 12 have none. The reasons are below: for 11 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
@@ -75,6 +75,7 @@ Nothing found:
 | Argelati (ed.), _De monetis Italiae_, vol. II (1750), archive.org | The Milanese lira, 1665 and 1678 | Public domain |
 | _Gridario_ of the prince de Ligne, governor of Milan (1678), Biblioteca Digitale Lombarda | The Milanese lira, 2 April 1678, A | Public domain text; a copy of three pages is in the cache only |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
+| Infobiro, the press archive of Mediacentar Sarajevo: _Male ratne novine_ and _Front slobode_, 1992–93 | The Bosnian dinar, 1992, B; a second source for its rate of April 1993 | For education and non-commercial use; short quotes, the text is in the cache only |
 | Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
 | Edvinsson (2010), ch. 4 | Sweden, 1809 and 1834 | Short quotes |
@@ -199,8 +200,10 @@ debased by law. None has a rate field, as none is against another currency of th
 
 ## Bosnia's rates of 1993 (added 2026-12-24)
 
-Two events for the first Bosnian dinar (BAD) rest on Liganda's table alone: 30,000 to the Deutsche Mark from 11 April 1993 and 650,000 from 17 June
-1993. The table names no source for them, so they are tier C, as R-126's North Korean peg of 1958 is.
+**Partly overtaken on 2026-12-25 ([below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)):** the 30,000 now has a second source, and the starting rate was found.
+
+Two events for the first Bosnian dinar (BAD) rested on Liganda's table alone: 30,000 to the Deutsche Mark from 11 April 1993 and 650,000 from 17 June
+1993. The table names no source for them, so they were first put at tier C, as R-126's North Korean peg of 1958 is.
 
 - **Why use them:** the app already takes Liganda's 650,000 for BAD's rate in 1994, at C. Its other Bosnian dates hold up: the Constitutional Court
   (AP 991/14, _Službeni glasnik BiH_ 20/17) quotes the money law of July 1992 and the decree on the new dinar, applied from 15 July 1994; the IMF has the peg
@@ -255,7 +258,7 @@ pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observatione
     grida del 22 luglio 1665", but cites Tadisi's _Trattato_ (pp. 69 and 94), the same author. It adds that the edict made Cremona's long lira double the lira of the edicts. Read in
     [Google Books snippets](https://www.google.com/books/edition/_/uiA_AAAAIAAJ?gbpv=1&bsq=%2222%20luglio%201665%22) only. Sitoni's separate list goes from 4 December 1664 to 23 September 1672 without it.
   - **The edict's text was not found.** The [printed edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13827) of the governor of the time, Ponze de Leon, go from 10 July to 13 August 1665 (pp. 110–112)
-    without it, and a word search of [Google's copy](https://www.google.com/books/edition/_/OfjI3CMm6NIC?gbpv=1) finds no genovina in it. The event therefore stays at B.
+    without it, and its index of subjects names no coin edict of 1665. An edict of 1669 calls that of 4 December 1664 the latest ([below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)). The event is therefore at D.
 - **2 April 1678, a devaluation:** the filippo from 6 lire 10 (23 September 1672) to 7 lire, 7% less silver to the lira (derived). Sitoni's list has the same (p. 34). The ducatone's
   7 lire 15 is dated 3 August 1678. **The edict itself** is in the [Gridario](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13830) of the prince de Ligne, pp. 118–120, read on
   the page images: "Et il Filippo, ò sij Carlo di giusto peso à lire sette", ordered "provisionalmente". So the event is at A.
@@ -289,12 +292,56 @@ Madrid ruled against the limit, and that the limit went on in fact. It names for
 
 **Papal lira (X-ITH):** another search found forced currency in 1866 for the Kingdom of Italy only.
 
+## A search for two sources: Bosnia in 1993 and Milan in 1665 (2026-12-25)
+
+**Bosnia.** No official text was found, but the newspapers of the time have two of the three rates. They are in [Infobiro](https://www.infobiro.ba/), Mediacentar Sarajevo's archive, read in a browser.
+
+- **17 August 1992, a new event (B):** [_Male ratne novine_](https://www.infobiro.ba/article/1151837/krece-bh-dinar-autor-nije-naveden) of that day has the notes coming out and the rate, 35,000 dinars for 100 marks:
+  350 to the mark. [_Front slobode_](https://www.infobiro.ba/article/1163994/zastita-bosanskog-dinara-f-sljivic) (Tuzla, 4 September 1992) calls it the official rate, and has 500 on the black market. Charles Goodhart ([1995](https://ideas.repec.org/h/pal/palchp/978-0-230-37915-2_8.html), abstract) has the same 350 from Sarajevo radio, by Reuters of 15 August 1992. The two papers
+  agree on 1 new dinar for 10 Yugoslav ones. The link from YUN keeps its date of July 1992, when the money law was passed (2 July).
+- **30,000 to the mark:** [_Front slobode_](https://www.infobiro.ba/article/1162975/poruka-citaocima-front-slobode) of 7 May 1993 reckons 0.20 marks as 6,000 dinars "at the present rate": 30,000 (derived). It bears out Liganda's rate for
+  April but does not call it official or give its day, so the event stays at C. It is now a **devaluation**, as the dinar had a rate before it.
+- **650,000 to the mark, 17 June 1993, now at D:** still from Liganda alone, and there are three reasons to doubt it.
+  1. Both of Liganda's days, 11 April and 17 June 1993, are days when Belgrade devalued its own dinar: to 29,716 and to 667,555 (National Bank of Serbia's official rates). Liganda may have carried Belgrade's steps over, rounded (inference).
+  2. Liganda has the Bosnian dinar level with the Yugoslav one until April 1993. The newspapers have 350 to the mark when Belgrade's official rate was about 136.
+  3. The rates the finance minister found that autumn (below) are all lower.
+- **The app's yearly rate for 1994** uses the same 650,000. The user agreed to lower it from C to D. The app already showed D for that year, because of its inflation.
+- **Rates differed by region.** The finance minister, in _Oslobođenje_ (29 November 1993, [first lines only](https://www.infobiro.ba/article/1157365/nije-cudo-u-milanu-autor-nije-naveden)) had recently found the mark at 65,000 dinars in Tuzla, 450,000 in Zenica, about 300,000 in Visoko and 150,000 in Travnik.
+  In July 1993 Zenica's council used an official rate set by its own district ([_Patriotski list_](https://www.infobiro.ba/article/1151661/zenica-autor-nije-naveden), 8 July). So one official rate for the country says little of what the dinar bought.
+- **Between the two:** _Front slobode_ has a food parcel of 14.2 marks at 50,000 dinars "at the bank's rate", about 3,520 (derived), in an [article](https://www.infobiro.ba/article/1168292/recept-ravan-pdouhvatu-b-s-t) of 3 November 1992. It is a bank's rate in one town, not a dated change, so it is not an event.
+- **Zenica, June 1993:** the council's order of 24 July 1993 puts prices back to their level of 24 June, "po do tada važećem kursu preračunato u DEM" (at the rate valid until then, in marks; [_Patriotski list_](https://www.infobiro.ba/article/1151732/zenica-autor-nije-naveden), 3 August). So a rate
+  changed there about 24 June. The paper gives no figure, and it is a district's rate.
+- **Where the rate should be:** the money decree is in _Službeni list RBiH_ 8/92, the decision issuing the dinar in 13/92 ([_Patriotski list_](https://www.infobiro.ba/article/1151704/afirmacija-domace-valute-dzemaludin-mutapcic), 21 July 1993). The issues of 1993 were not found online.
+- **The reform of 1994:** 10,000 old dinars to a new one and 100 new to the mark make 1,000,000 old dinars to the mark (derived), not 650,000. The World Bank's [study of 1996](https://documents1.worldbank.org/curated/en/682101468769460337/pdf/multi0page.pdf) has only the 100.
+- **Without a rate:** the bulletins of the Federation's Supreme Court (1998 and 1999, no. 2), collectors' pages on the notes, and Google Books.
+
+**Milan.** The edict's text was not found.
+
+- **Cipolla, [_Mouvements monétaires dans l'État de Milan_](https://www.persee.fr/doc/ehess_0767-7480_1952_mon_1_1) (1952)**, open at Persée, does not mention an edict of 1665. It does show the market did not move. His table of
+  market prices at each year's end (pp. 66–67, from De Maddalena) has the ducatone at 140 soldi from 1658 to 1671 and the Italian doppia at 400 from 1659 to 1669.
+- **The governor's printed edicts have no coin edict of 1665.** The index of subjects in Ponze de Leon's book ([Google's copy](https://www.google.com/books/edition/_/OfjI3CMm6NIC?gbpv=1&bsq=Monete), National Library of Naples)
+  lists four on coins, on pp. 33, 37, 64 and 97. Those on pp. 33 and 97 are of 14 November 1662 and 4 December 1664; both price a ducatone's missing silver at the same 5 soldi 3 denari a denaro.
+  The book also names the edicts it leaves out: on p. 110, those of 18, 20 and 27 July 1665, none on coins. So the edict was not the governor's, or its date is wrong, or the book missed it.
+  The event rests on Tadisi's tables alone and went from B to C, and then, by the next point, **to D**.
+- **An edict of 1669 speaks against the date.** The next governor's coin edict, [4 April 1669](https://www.google.com/books/edition/_/zntiRSc7Z5UC?gbpv=1&bsq=monete) (Spinola Doria, pp. 32–34), leaves in force the edicts "in questa materia,
+  e massime l'ultima de 4. Decembre 1664": the latest was of December 1664. It prices a ducatone's missing silver at the same 5 soldi 3 denari a denaro as in 1662 and 1664. It is about clipped and banned coins and gives no coin's value, so it does not rule out a
+  separate list of values.
+- **The first official text found with the new values is of 23 September 1672** ([Osuna](https://www.google.com/books/edition/_/5G0DLiKHPVsC?gbpv=1&bsq=monete), pp. 80–83): the ducatone "lire 7. 5." and the filippo "lire 6. 10.", as ceilings "per hora", because prices had
+  gone too high. It names an edict of 28 January 1637 and none of 1665. Its ducatone is the figure the tables give for 1665. The general [index](https://www.google.com/books/edition/_/ZcQ5ZRhzhvUC?gbpv=1&bsq=Monete) to the edicts of 1657–88, read whole under "Monete", has no coin edict of July 1665.
+- **Open, for the user:** whether to replace the event of 1665 with one of 23 September 1672, at A for its text. The values it replaced would still come from the tables (5 lire 15 in 1622, 5 lire 6 in 1657).
+- **Correction:** the report had relied on a word search of Google's copy that found no genovina. The word is on p. 99, so that search proved nothing.
+- **What this means:** if the tables are right, the edict of 1665 raised the legal values to about what coins already passed for: 145 soldi for the ducatone, from 115. The event's text says so already. It is a change of the legal value, not a fall in the market.
+- **Where the edicts are:** Cipolla used Bellati's manuscripts in the Braidense (AH-XI-7) and the Castello Sforzesco (P 22), and the city archive of Pavia (ACP 409). Gianazza's [slides](https://www.sibrium.org/wp-content/uploads/MonetaMilanoSpagnola.pdf) (2008)
+  count 81 pieces for Philip IV, who died in September 1665, in Bellati's collection. No digital copy of any was found.
+- **Without it:** the 45 items of the Biblioteca Digitale Lombarda's [collection of edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-COLLEZIONE-329), by title; Gianazza's list of coin finds and his papers; and Google Books.
+
 ## What would improve it
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
-  La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
-- An official source for Bosnia's rates of 1993. The likeliest is _Službeni list RBiH_ for 1993. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
-  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. infobiro.ba, which has Bosnian news of the time, could not be reached. The ILO's monthly table
+  La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. No library's digital copy was found (2026-12-25). Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
+- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest is _Službeni list RBiH_ for 1993; the publisher's [site](https://sluzbenilist.ba/Docs)
+  starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
+  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. The ILO's monthly table
   of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
   _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 

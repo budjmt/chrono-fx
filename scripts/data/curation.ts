@@ -9289,13 +9289,13 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		// January to mid-July 1994. 1993 had two pegs (30,000 from 11 April, 650,000 from 17 June) after
-		// a rate tied to the Yugoslav dinar's, so it has no yearly average.
+		// others not known in full (it started at 350 on 17 August 1992), so it has no yearly average.
 		id: 'BAD',
 		to: 'DEM',
 		ratio: 650_000,
 		years: [1994, 1994],
-		tier: 'C',
-		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Prices tripled while it held, so a mark was worth far more in practice. It circulated only in government-held areas.',
+		tier: 'D',
+		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Prices tripled while it held, so a mark was worth far more in practice. It circulated only in government-held areas. The figure rests on one table that names no source, and rates differed by region in 1993.',
 		cite: {
 			citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
 			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',

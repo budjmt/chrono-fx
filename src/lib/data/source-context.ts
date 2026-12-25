@@ -259,6 +259,12 @@ export const CONTEXT: Record<
 		context:
 			'The silver in the Milanese lira before and after the coinage reform of 1778, from a numismatist’s study printed in 1888, marked on its line in the lineage timeline.'
 	},
+	'event-infobiro': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The Bosnian dinar’s official rate to the Deutsche Mark when its first notes came out in August 1992, from newspapers printed during the war, marked on its line in the lineage timeline.'
+	},
 	'event-volpi-2019': {
 		group: 'lineage',
 		tier: 'B',

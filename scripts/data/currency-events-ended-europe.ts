@@ -1475,19 +1475,40 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		]
 	),
 
-	// C: Liganda names no source for its rates. A court and the IMF bear out its other Bosnian dates.
+	ended(
+		'BAD',
+		'1992-08-17',
+		'peg',
+		'B',
+		'Its new notes came out, at an official 350 to the Deutsche Mark. The black market in Tuzla asked 500.',
+		[
+			d(
+				'infobiro-male-ratne-novine-1992',
+				'čije je puštanje u opticaj najavljeno za danas (ponedjeljak, 17. avgusta)',
+				'35.000 BH-dinara za 100 DM'
+			),
+			d(
+				'infobiro-front-slobode-1992',
+				'35.000 dinara za 100 njemačkih marki',
+				'stotinu maraka plaćalo 50.000 bosanskih dinara'
+			),
+			d('goodhart-1995', 'pegged to the German mark at 350 to 1 (Reuters, 15 August 1992)')
+		],
+		{ rate: 350, against: 'DEM' }
+	),
+	// C: Liganda names no source for its rates. A court and the IMF bear out its other Bosnian dates. The
+	// 30,000 has a second source, the newspaper; its day has none.
+	// The 650,000 is at D: it has no other source, its day is the day Belgrade devalued to 667,555, and
+	// Liganda's rate before these two (level with the Yugoslav dinar) was wrong (R-125's report).
 	ended(
 		'BAD',
 		'1993-04-11',
-		'peg',
+		'devaluation',
 		'C',
-		'Officially fixed at 30,000 to the Deutsche Mark. It had started level with the Yugoslav dinar.',
+		'Officially fixed at 30,000 to the Deutsche Mark. It had started at 350 in August 1992.',
 		[
-			d(
-				'liganda-ba',
-				'01.07.1992 Fixed Yugoslav Dinar (1992) at 1 : 1',
-				"11.04.1993 Fixed German Mark at 1 : 30'000"
-			)
+			d('liganda-ba', "11.04.1993 Fixed German Mark at 1 : 30'000"),
+			d('infobiro-front-slobode-1993', 'košta 0,20 DM ili prema sadašnjem kursu 6.000 dinara')
 		],
 		{ rate: 30_000, against: 'DEM' }
 	),
@@ -1495,13 +1516,17 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'BAD',
 		'1993-06-17',
 		'devaluation',
-		'C',
-		'Officially devalued from 30,000 to 650,000 to the Deutsche Mark, in the hyperinflation of the war.',
+		'D',
+		'Devalued from 30,000 to 650,000 to the Deutsche Mark, by one table that names no source. That autumn the rate differed by region, from 65,000 to 450,000.',
 		[
 			d(
 				'liganda-ba',
 				"11.04.1993 Fixed German Mark at 1 : 30'000",
 				"17.06.1993 Fixed German Mark at 1 : 650'000"
+			),
+			d(
+				'infobiro-oslobodjenje-1993',
+				'kurs marke u tuzlanskoj regiji bio 65 hiljada za marku, u zeničkoj je bio 450 hiljada'
 			)
 		],
 		{ rate: 650_000, against: 'DEM' }
@@ -1573,12 +1598,13 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	// Argelati's tables of the edicts. The ducatone's row has 1662 for the first, a misprint: the tables of
 	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665.
 	// The tables are Ignazio Tadisi's, of 1736 (R-125's report).
+	// C: the governor's printed edicts have no coin edict of 1665, so the tables stand alone.
 	ended(
 		'X-ITM',
 		'1665-07-22',
 		'devaluation',
-		'B',
-		'The silver ducatone was called up from 5 lire 15 soldi to 7 lire 5, and the filippo from 5 lire 6 to 6 lire 7½. Both had been passing for more since the 1650s.',
+		'D',
+		'The silver ducatone was called up from 5 lire 15 soldi to 7 lire 5, and the filippo from 5 lire 6 to 6 lire 7½, by tables of 1736. The day is doubtful, as no edict of 1665 has been found. Both had been passing for more since the 1650s.',
 		[
 			b(
 				'argelati-1750-2',

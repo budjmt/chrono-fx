@@ -536,6 +536,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 
 	// ── In copyright ──────────────────────────────────────────────────────────
 	copyright(
+		'the newspapers, whose owners the archive could not establish',
+		'infobiro.ba: “isključivo u obrazovne i nekomercijalne svrhe” (for education and non-commercial use only)',
+		'event-infobiro'
+	),
+	copyright(
 		'the author or the journal, 2019',
 		'arpi.unipi.it/handle/11568/1029770: “Tutti i diritti riservati (All rights reserved)”',
 		'event-volpi-2019'

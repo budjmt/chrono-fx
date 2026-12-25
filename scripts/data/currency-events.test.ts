@@ -296,7 +296,7 @@ describe('currency events (R-100)', () => {
 		expect(find('X-ITM', '1778')).toMatchObject({ kind: 'devaluation', tier: 'B' });
 		expect(find('X-ITM', '1665-07-22')).toMatchObject({
 			kind: 'devaluation',
-			tier: 'B',
+			tier: 'D',
 			source: 'event-argelati-1750'
 		});
 		expect(find('X-ITM', '1678-04-02')).toMatchObject({
@@ -309,13 +309,25 @@ describe('currency events (R-100)', () => {
 		expect(find('X-LVU', '1922-05-05')).toMatchObject({ kind: 'peg', against: 'XAU', tier: 'B' });
 		expect(find('X-LVU', '1922-05-05')!.rate).toBeCloseTo(5356.7, 1);
 		expect(find('BAN', '1994-07-15')).toMatchObject({ kind: 'peg', rate: 100, against: 'DEM' });
-		// Liganda's table alone, which names no source: C.
-		expect(find('BAD', '1993-04-11')).toMatchObject({ kind: 'peg', rate: 30_000, tier: 'C' });
+		// The first notes, from two newspapers of the time.
+		expect(find('BAD', '1992-08-17')).toMatchObject({
+			kind: 'peg',
+			rate: 350,
+			against: 'DEM',
+			tier: 'B',
+			source: 'event-infobiro'
+		});
+		// The days of 1993 rest on Liganda's table alone, which names no source: C.
+		expect(find('BAD', '1993-04-11')).toMatchObject({
+			kind: 'devaluation',
+			rate: 30_000,
+			tier: 'C'
+		});
 		expect(find('BAD', '1993-06-17')).toMatchObject({
 			kind: 'devaluation',
 			rate: 650_000,
 			against: 'DEM',
-			tier: 'C'
+			tier: 'D'
 		});
 		expect(find('YUM', '1994-01-24')).toMatchObject({ kind: 'peg', rate: 1, against: 'DEM' });
 		expect(find('X-ITR', '1865')).toMatchObject({ kind: 'inconvertible', tier: 'B' });

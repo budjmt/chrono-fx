@@ -2811,6 +2811,19 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	infobiro: {
+		id: 'event-infobiro',
+		name: 'Infobiro, Mediacentar Sarajevo: the wartime press',
+		url: 'https://www.infobiro.ba/',
+		ref: {
+			type: 'webpage',
+			author: 'Mediacentar Sarajevo',
+			title: 'Infobiro: digital archive of the press',
+			detail: 'Male ratne novine and Front slobode, 1992–93; each event names its own',
+			url: 'https://www.infobiro.ba/',
+			retrieved: '2026-12-25'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 to 1942/44',
@@ -2830,6 +2843,7 @@ const officialSource = (cite: Citation): string => {
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
 	if (id.startsWith('itwikisource-motta-')) return OFFICIAL_SOURCES.motta!.id;
+	if (id.startsWith('infobiro-')) return OFFICIAL_SOURCES.infobiro!.id;
 	if (id === 'gridario-ligne-1678') return OFFICIAL_SOURCES.ligne!.id;
 	if (id === 'argelati-1750-2') return OFFICIAL_SOURCES.argelati!.id;
 	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;

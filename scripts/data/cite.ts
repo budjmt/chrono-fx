@@ -3223,6 +3223,43 @@ export const DOCS: Record<
 		text: 'https://www.kommersant.ru/doc/124816',
 		html: true
 	},
+	// The wartime press in Mediacentar Sarajevo's archive. A script builds its pages, so `fetch` gets no
+	// text: save the article's own text from a browser as .cache/sources/texts/<id>.txt. Quoted only.
+	'infobiro-male-ratne-novine-1992': {
+		citation:
+			'“Kreće BH dinar”, Male ratne novine, 17 August 1992 (Infobiro, Mediacentar Sarajevo)',
+		url: 'https://www.infobiro.ba/article/1151837/krece-bh-dinar-autor-nije-naveden',
+		text: 'https://www.infobiro.ba/article/1151837/krece-bh-dinar-autor-nije-naveden',
+		html: true
+	},
+	'infobiro-front-slobode-1992': {
+		citation:
+			'Šljivić, F., “Zaštita bosanskog dinara”, Front slobode (Tuzla), 4 September 1992 (Infobiro, Mediacentar Sarajevo)',
+		url: 'https://www.infobiro.ba/article/1163994/zastita-bosanskog-dinara-f-sljivic',
+		text: 'https://www.infobiro.ba/article/1163994/zastita-bosanskog-dinara-f-sljivic',
+		html: true
+	},
+	'infobiro-front-slobode-1993': {
+		citation:
+			'“Poruka čitaocima”, Front slobode (Tuzla), 7 May 1993 (Infobiro, Mediacentar Sarajevo)',
+		url: 'https://www.infobiro.ba/article/1162975/poruka-citaocima-front-slobode',
+		text: 'https://www.infobiro.ba/article/1162975/poruka-citaocima-front-slobode',
+		html: true
+	},
+	'infobiro-oslobodjenje-1993': {
+		citation:
+			'“Nije čudo u Milanu”, Oslobođenje, 29 November 1993 (Infobiro, Mediacentar Sarajevo)',
+		url: 'https://www.infobiro.ba/article/1157365/nije-cudo-u-milanu-autor-nije-naveden',
+		text: 'https://www.infobiro.ba/article/1157365/nije-cudo-u-milanu-autor-nije-naveden',
+		html: true
+	},
+	'goodhart-1995': {
+		citation:
+			'Goodhart, C. A. E. (1995). The Political Economy of Monetary Union, in The Central Bank and the Financial System. Palgrave Macmillan, ch. 8 (abstract at IDEAS/RePEc)',
+		url: 'https://ideas.repec.org/h/pal/palchp/978-0-230-37915-2_8.html',
+		text: 'https://ideas.repec.org/h/pal/palchp/978-0-230-37915-2_8.html',
+		html: true
+	},
 	'liganda-ba': {
 		citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
 		url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
