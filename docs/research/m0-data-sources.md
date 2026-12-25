@@ -3690,6 +3690,12 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Clio Infra's 1819–50** add up nine prices in mixed units, without weights.
 - **Joined at 1850** to the Bureau's index for Sydney.
 
+## England's price indices, 1661–1770, compared (2026-12-24, R-164)
+
+- **Schumpeter's index (BIS), used now,** falls 19% from the 1660s to 1701–20. Allen's, Clark's, Phelps Brown and Hopkins's and the GDP deflator fall 0–3%. Her index to 1696 has five goods, counted alike, without beer, meat, bread or rent.
+- **Clio Infra's British rates are Allen's London index** in every year of 1501–1913 (equal to ten decimals): CC0, and a harvest year named by its first year to 1759, a calendar year from 1761 (derived).
+- **Clark's and Phelps Brown's indices** are in copyright: checks only. The full comparison and the choice for the user are in [BACKLOG.md](BACKLOG.md#r-164).
+
 ## An independent check of the newest data (2026-12-24, R-014, R-024)
 
 Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragusa, Sweden and the Zurich tables were compared with their sources again. Corrected:

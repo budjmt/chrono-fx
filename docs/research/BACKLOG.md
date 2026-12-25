@@ -6935,3 +6935,61 @@ The app uses Schumpeter’s and Gilboy’s index (from the BIS), as the Bank of 
 
 - **Question:** which index is best supported for 1661–1750, and what makes them differ: goods, weights, place, or the kind of price? And why do Allen and Clark part before 1550?
 - **Acceptance:** S1–S5; the indices compared for level, coverage, weights and the year they name; the effect on £1 of 1400, 1600, 1650, 1680, 1700 and 1720; a recommendation. The user decides.
+
+**Answered 2026-12-24 by Claude Code; the change of index waits for the user.** Recommended: use Allen's London index for 1661–1770 too, as for 1500–1660 and 1771–1870. The app already has it, under CC0: Clio Infra's British rates are Allen's index in every year of 1501–1913
+(equal to ten decimals). It would leave one index from 1500 to 1870 and no join at 1661 or 1770. The change is commit `R-164 (FOR THE USER TO DECIDE): …`.
+
+**Schumpeter's index stands alone.** Means of each index, 1661–70 = 100 (**derived**; Allen moved to the year his harvest year ends in, as in R-158):
+
+| Index                                | 1641–60 | 1671–80 | 1681–90 | 1691–1700 | 1701–20 | 1721–40 | 1741–60 | 1771–90 |
+| ------------------------------------ | ------- | ------- | ------- | --------- | ------- | ------- | ------- | ------- |
+| Schumpeter (BIS, used now)           | –       | 91      | 85      | 93        | 81      | 75      | 80      | –       |
+| Allen, London                        | 102     | 103     | 96      | 109       | 97      | 96      | 99      | 121     |
+| Clark, cost of living                | 101     | 100     | 94      | 108       | 100     | 100     | 100     | 125     |
+| Phelps Brown and Hopkins             | 99      | 97      | 90      | 104       | 98      | 92      | 97      | 130     |
+| GDP deflator (Broadberry and others) | 98      | 99      | 97      | 105       | 100     | 97      | 99      | 118     |
+
+- **Where it goes wrong:** before 1701. Set against 1771–90, the 1701–20 level of all five lies between 75 and 84, and Schumpeter's 75 is Phelps Brown's. For the 1660s hers is 93 and the others' 77 to 85.
+- **The four aren't independent.** All lean on Rogers's and Beveridge's prices, and Broadberry's farm prices are largely Clark's. They agree about the same evidence used with proper weights, not four separate times.
+
+**Why they differ**
+
+| Index                    | Goods                                                                                              | Weights                                                                                        | Prices and place                                                                               | Year                                                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schumpeter 1660/1–1696/7 | 5: broadcloth, kersey, leather backs, tallow candles, wheat (1938, p. 22)                          | none: “a simple unweighted arithmetic mean” (p. 33), so wheat is 20% and cloth and leather 60% | contracts of the Admiralty, Greenwich Hospital, Westminster School and the like, mostly London | harvest year, named by the BIS by the year it ends in                                                                                                            |
+| Schumpeter 1695/6 on     | 31: 22 of food and drink, 9 of fuel, light and clothing (p. 22)                                    | none; cereals about 30% (p. 23)                                                                | the same                                                                                       | the same                                                                                                                                                         |
+| Allen                    | 12 and rent at 5%: bread, beans, meat, butter, cheese, eggs, beer, soap, linen, candles, oil, fuel | a fixed yearly basket (182 kg of bread, 26 kg of meat, 182 l of beer)                          | London and the south: Rogers, Beveridge, Mitchell and Deane's London loaf from 1545            | harvest year by its first year to 1759, calendar from 1761 (**derived**: Clark's changes fit 0.93 a year later over 1751–60, 0.96 in the same year over 1761–70) |
+| Clark                    | about 44, with house rents                                                                         | shares of spending: food 72%, clothing 12%, lodging 4.5% (2010, table 29)                      | England                                                                                        | the year of the January inside it                                                                                                                                |
+| Phelps Brown and Hopkins | up to 20; no rent, and drink inferred from malt and hops (Clark 2004, app. 1)                      | fixed quantities of 1451–75                                                                    | southern England                                                                               | the year it ends in, by its peaks (1711, 1757)                                                                                                                   |
+| Humphries and Weisdorf   | no index of their own: “CPI per day: Allen (2009)” (2016)                                          |                                                                                                |                                                                                                |                                                                                                                                                                  |
+
+- **The goods.** She calls the five “of course, inadequate”. In Allen's file, from the 1660s to 1701–20, wheat falls 15% and a London school's broadcloth from 9s. to 8s. a yard, while beer rises 23% and meat 4%. Beer, meat, bread and rent aren't among her five.
+- **The join.** The two indices share two years, 1695/6 and 1696/7, both dear, and the old one is raised by their ratio (p. 33). All of 1661–94 rests on that.
+- **Not retail against wholesale.** Contract prices “frequently remained unchanged for years” (p. 22), which dulls her yearly changes; she says it matters little over long periods (p. 33).
+- **Feinstein** starts in 1770, and Crafts and Mills in 1750, so neither helps before 1750.
+
+**Allen and Clark, 1500–50.** From 1501–20 to 1581–1600 Allen's index rises 2.9 times and Clark's 3.2 (**derived**).
+
+- **The loaf explains it.** Allen has no price of bread before 1545. He works it out, in grams of silver, as 0.063 + 0.031 × the day's wage + 1.226 × a litre of wheat (his file, sheet Prices, column CO). From 1545 he uses the printed price of the London loaf, which is a fifth
+  below that formula in 1546–55 and a sixth in 1576–95. So bread, two-fifths of his basket, drops where the two meet. With the formula throughout, half the gap goes. With Clark's wheat in place of the loaf, all of it does.
+- **Two smaller faults:** his meat is one unchanging price from 1501 to 1540, and his beer rises 2.7 times by 1541–60 where Clark's rises 1.1, which hides part of the gap.
+- **Clark is better supported there:** he has prices for wheat, beer, butter, eggs, fuel, cloth and rent in nearly every one of those years, and no change of method at 1545. After 1580 there is little between them.
+- **Not proposed:** using our index of Clark's goods up to about 1550 instead of 1499 would lower prices before then by about 8% against later ones. It is a separate change, inside tier C's margin.
+
+**Effect on £1, in pounds of 2016**
+
+| £1 of | Now (R-158) | With Allen, 1661–1770 | Change | The Bank's, on the ONS's revision |
+| ----- | ----------- | --------------------- | ------ | --------------------------------- |
+| 1400  | 538         | 582                   | +8.0%  | 610                               |
+| 1600  | 155         | 168                   | +8.0%  | 169                               |
+| 1650  | 86          | 93                    | +8.0%  | 101                               |
+| 1680  | 121         | 125                   | +3.6%  | 122                               |
+| 1700  | 119         | 125                   | +4.4%  | 120                               |
+| 1720  | 134.5       | 134.7                 | +0.1%  | 135                               |
+
+- **Single years mislead.** Over eleven years the change is +13% for the 1660s, nothing around 1680, −2% around 1700, −7% around 1720 and −9% around 1750. The Bank's own figures use Schumpeter, so they can't judge the change.
+- **Every year to 1660 moves by the same 8%.** With Clark's index in its place it would be 5 to 7%, and with Phelps Brown and Hopkins's 20 to 22%.
+
+**Licences:** Clio Infra CC0. Clark's and Phelps Brown's indices are in copyright, with no open licence; their yearly figures here were read for checking, Clark's from the Bank of England's workbook, which is for checking only.
+
+**Not read:** Mitchell (1988) and Allen (2001; the file sends readers there for its methods), and Broadberry and others' book of 2015 (their working paper of 2010 was). **Dead ends:** web searches found no published criticism of Schumpeter's index for these years; Officer's old series for MeasuringWorth has been replaced by Clark's.
