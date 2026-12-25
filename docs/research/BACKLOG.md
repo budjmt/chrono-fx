@@ -1266,8 +1266,8 @@ and `curation.ts`. † read in the text layer only.
 | Fiume krone 1921 and 1922               | 8.33 and 3.85 to the lira, on one day each                                                               | D          | Klinger 2011, pp. 140 and 164 †                      |
 
 - **One existing value changed:** Sweden's 1803, from 1.877 to 1.492 riksdaler to the dollar. Clio Infra's 5.68 banco to the pound stands alone; Edvinsson has 4.27 (6.77 riksgälds), in line with the years around it.
-- **Denmark explained:** Clio's 20–31 rigsbankdaler of 1814–17 were the price of depreciated notes. Abildgren and Lobell (tables A6.2 and A6.7) agree with each other. The West Indian and Norwegian dalers, which
-  the app takes from Denmark's, gain 1821, 1824–35 and 1837–47. The West Indian one doesn't follow the falling notes of 1808–18.
+- **Denmark explained:** Clio's 20–31 rigsbankdaler of 1814–17 were the price of depreciated notes. Abildgren and Lobell (tables A6.2 and A6.7) agree with each other. The Norwegian daler, which
+  the app takes from Denmark's, gains 1821, 1824–35 and 1837–47. The West Indian one has had its own rate, from its silver, since [R-136](#r-136), and doesn't follow the falling notes of 1808–18.
 - **Sweden's unit:** the quotations of 1789–96 were most likely in banco (Edvinsson, p. 245), so they are turned into riksgälds by his two rates on Hamburg (derived, C).
 - **Yugoslavia 1920:** New York's months average about 116 krone to the dollar; the app keeps the official four to the dinar, some 135. The Bulletin's figure is a mean of highs and lows, so there is no reason to prefer it.
 - **Ragusa's ducat** was 40 dinars, a money of account: 2,000 sequins at 361½ dinars made 18,079 ducats in 1806 (Vinaver 1962, p. 485, note 76; derived). The entry is the perpera of 12 dinars, in use from the statute of 1272 to the end.

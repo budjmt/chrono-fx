@@ -7299,8 +7299,9 @@ describe('golden: Denmark’s rigsdaler courant and Sweden’s riksdaler before 
 			near(amount(r), 1, 1e-3);
 			expect(r).toMatchObject({ ok: true, tier: year === 1813 ? 'D' : 'C' });
 		}
-		// The West Indian rigsdaler doesn't follow the falling notes.
-		expect(run(1, 'X-VIR', 1810, 'GBP', 1810, 'cti').ok).toBe(false);
+		// The West Indian rigsdaler doesn't follow the falling notes: it keeps its silver (R-136).
+		for (const year of [1808, 1812, 1816])
+			near(amount(run(1, 'X-VIR', year, 'XAG', year, 'cti')) * 31.1034768, 0.64 * 25.28, 1e-3);
 	});
 });
 
