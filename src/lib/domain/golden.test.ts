@@ -2864,6 +2864,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-HUK', 1922, 1435.8],
 			['X-HUK', 1923, 10_687],
 			['X-HUK', 1924, 69_686],
+			['X-PLM', 1921, 2023],
 			['X-PLM', 1922, 7248.8]
 		] as const)
 			near(amount(run(1, 'USD', y, id, y)), value, 0.001);
@@ -2872,6 +2873,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(pl, 1923)! / at(pl, 1922)!, 157.34, 0.001);
 		near(at(pl, 1923)! / at(pl, 1924)!, 0.088249, 0.001);
 		expect(tierAt(pl, 1923)).toBe('D');
+	});
+
+	it('says where Guinea-Bissau’s rate goes from official to parallel and back (R-029)', () => {
+		for (const [y, text] of [
+			[1986, 'From 1987 to 1990 the app has the parallel market’s'],
+			[1991, 'The official rate again']
+		] as const) {
+			const r = run(1, 'USD', y, 'GWP', y);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+			expect(JSON.stringify(r)).toContain(text);
+		}
 	});
 
 	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {

@@ -254,14 +254,22 @@ const MATHEWS = (quote: string | string[]) =>
 	);
 const MITHQAL: Point[] = [
 	mithqal([1800, 1817], 1.25, {
+		// A dollar to the mithqal, as Jackson's sum for ostrich feathers has it.
+		low: perOunce(DOLLAR),
+		high: perOunce(DOLLAR / 1.25),
 		tier: 'C',
 		source: 'jackson-1809',
-		how: 'Eight-tenths of a dollar, by Jackson about 1800–08, and 12½ ounces to the dollar at Saffi about 1817, by Meakin: 1.25 mithqals of 10 ounces (derived).',
+		how: 'Eight-tenths of a dollar, by Jackson about 1800–08, and 12½ ounces to the dollar at Saffi about 1817, by Meakin: 1.25 mithqals of 10 ounces (derived). A sum elsewhere in Jackson’s book takes 10 ounces to the dollar, so the mithqal may have been worth up to a quarter more.',
 		cites: [
 			read(
 				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
 				ia('accountofempireo00jack'),
 				'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+			),
+			read(
+				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, on the trade in ostrich feathers',
+				ia('accountofempireo00jack'),
+				'100 lb. at 90 drahims per lb. is 9000, or 900 Mexico dollars.'
 			),
 			read(
 				'Meakin, B. (1901). The Land of the Moors. London: Swan Sonnenschein, p. 193',
@@ -299,7 +307,7 @@ const MITHQAL: Point[] = [
 		low: 1,
 		high: 1.2,
 		hub: 'X-FRR',
-		tier: 'B',
+		tier: 'C',
 		source: 'frus-1879-morocco',
 		how: 'The market in 1879: the five-franc piece passed for 50 copper ounces in January and 55 in July, so 1.0 and 1.1 mithqals to the franc (derived), and 1.05 between them. In June it had touched 60, or 1.2. Customs still took it at 32½ silver ounces, an official rate.',
 		cites: [

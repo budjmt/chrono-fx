@@ -8064,6 +8064,13 @@ export const UNIT_RESTATEMENTS: {
 	}
 ];
 
+/** What the parallel market asked over Guinea-Bissau's official rate, 1987–90; there is no figure on either side. */
+const GW_PREMIUM = read(
+	'World Bank, Program Performance Audit Report, Guinea-Bissau (10824, 1992), program completion report, table 1, p. 21',
+	'https://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt',
+	['Parallel Rate Diff. w.r.t. Official (%)', '41.1', '21.8', '33.8', '23.1']
+);
+
 /**
  * Official rates under exchange controls: multiple rates, or a currency that couldn't be freely
  * bought, while a market rate diverged. The data holds the official rate, which may not reflect
@@ -8082,6 +8089,20 @@ export const FX_BASIS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	{
+		id: 'GWP',
+		years: [1986, 1986],
+		tier: 'C',
+		note: 'The official rate. From 1987 to 1990 the app has the parallel market’s, so part of the rise into 1987 is the change from one to the other.',
+		cite: GW_PREMIUM
+	},
+	{
+		id: 'GWP',
+		years: [1991, 1991],
+		tier: 'C',
+		note: 'The official rate again, after the parallel market’s for 1987–90. A dollar cost 23.1% more on that market in 1990, and no figure is known for 1991, so the rise from 1990 is understated.',
+		cite: GW_PREMIUM
+	},
 	{
 		id: 'ATS',
 		years: [1949, 1949],

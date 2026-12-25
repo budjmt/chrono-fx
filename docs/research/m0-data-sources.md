@@ -3307,6 +3307,10 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   (1%, E, no quotation); Réunion 1874 (7½%), 1875 (8½%) and 1879 (10%, D), from Basiège (1860), Denizet (1899) and the _Revue maritime et coloniale_ (1876). Puerto Rico 1878: 1.05
   pesos to the US gold dollar, C (Úbeda y Delgado 1878, pp. 90–91).
 
+- **Corrections from the audit of 2026-12-24:** Poland's 1921 is the mean of its twelve months in New York, 2,023 marks (derived; D, as the marka was collapsing), in place of Clio Infra's 1,124.
+  Guinea-Bissau's 1986 and 1991 now say that the years between are the parallel market's, and 1991 is C, not A: the premium was 23.1% in 1990 and no later figure was found.
+  Morocco's mithqal about 1808 has a range up to a whole dollar, from a sum in Jackson (1809) at 10 ounces to the dollar, and 1879, a midpoint from one consul's letter, is C.
+
 ## Digital assets (2026-12-24, R-148)
 
 Daily closing prices in US dollars of eight assets, from Coin Metrics Community Data (`PriceUSD`,

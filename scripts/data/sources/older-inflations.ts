@@ -401,6 +401,16 @@ export const INFLATION_FX: {
 		note: 'The average of the twelve months’ New York rates. January to June are midpoints of the month’s lowest and highest rate.'
 	},
 	{
+		// In place of Clio Infra's 1,124, which every month from June passed.
+		id: 'X-PLM',
+		year: 1921,
+		value: average([...PL_1921, ...fromCents(PL_CENTS.slice(0, 6))]),
+		source: 'frb-1928-01',
+		tier: 'C',
+		area: 'PL',
+		note: 'The average of the twelve months’ New York rates. January to June are midpoints of the month’s lowest and highest rate.'
+	},
+	{
 		id: 'X-CNU',
 		year: 1947,
 		value: average(CN_FABI.slice(0, 12)),
