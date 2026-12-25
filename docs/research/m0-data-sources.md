@@ -3213,6 +3213,10 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **1074–1169 CE:** for the early 12th century only barley, in Chalkidike (Morrisson and Cheynet).
 - **1183–1184, 1188 and 1190–1207 CE:** no purchase of wheat alone in vol. 32; vol. 38 (1188) was not found on archive.org, and the rolls from 1191 are not open.
 - **616–615 and 419–416 BCE:** nothing found; still no result.
+- **Japan's paper yen, 1877–85 (2026-12-24, R-030):** Clio Infra's silver yen times the average price of a one-yen silver coin in paper (derived), C, as Japan's prices are in paper. 1877–81: M. Shindo, "The inflation in the early Meiji
+  era", _Kyoto University Economic Review_ 24 (2), 1954, table II, p. 46, "Price of paper note per 1 yen silver coin", 1.033, 1.099, 1.212, 1.477 and 1.696 (his p. 48 gives the last two to 1881 and 1882, a slip). 1882–85: G. Droppers, "Monetary changes in Japan",
+  _Quarterly Journal of Economics_ 12 (2), 1898, p. 162, "Average Premium", 157.0, 126.5, 108.8 and 105.8 (JSTOR Early Journal Content, public domain). His 1877, 1879–81 are within 0.5% of Shindo's; his 1878, 100.2, is a misprint, as his p. 158 has 9 per cent. In dollars the yen of 1881
+  goes from 1.11 to 1.88.
 - **Cuba 1883 and 1896–98, the kese, the peso fuerte, the Athenian ox and two escudo signs (2026-12-24, R-030, R-075, R-081, R-089):** `CUP` 1883 at 11.10
   to the pound, C, from Havana's quotations of "Spanish gold" in the Savannah, Portland and Memphis newspapers (Library of Congress, public domain; 207.5 in notes
   for 100 in gold, the mean of eleven monthly means, derived), and 1896–98 by the gold peso, D, as Porter (1899, public domain) has trade reckoned in Spanish gold.

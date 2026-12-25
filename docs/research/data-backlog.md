@@ -278,7 +278,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        on 2026-12-19, when Poland's prices were also joined across the war (R-020). Poland 1940–44 followed on 2026-12-24, as rough multiples (E).
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
-     (a silver currency until then; its rates match silver within about 3%, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across
+     (a silver currency until then; its rates match silver within about 3%, and 1877–85 are its paper money, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across
      time: £1 of 1913 is about 5 times as much today by gold as by prices.
   4. ~~Prices for Bermuda, Cuba and Monaco~~: done 2026-12-04 (GDP deflator, rated C).
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The

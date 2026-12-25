@@ -15,6 +15,8 @@ const MARKET_SOURCES = new Set([
 	'wb-gnb-1987',
 	'wb-gnb-1992',
 	'cesa-64-2002',
+	'shindo-1954',
+	'droppers-1898',
 	'growthlab-2016',
 	'shanghai-prices-1958',
 	'xjp-ve',

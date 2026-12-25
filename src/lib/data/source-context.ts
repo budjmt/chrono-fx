@@ -2361,6 +2361,18 @@ export const CONTEXT: Record<
 		context:
 			'How much weaker Guinea-Bissau’s peso was on the parallel market than at the official rate in 1984 and 1985, about three times, applied to the official average.'
 	},
+	'shindo-1954': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a one-yen silver coin cost in Japan’s paper money, 1877 to 1881, when the notes had lost up to two fifths of their value. Applied to the silver yen’s rate, as Japan’s prices of those years are in paper.'
+	},
+	'droppers-1898': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a one-yen silver coin cost in Japan’s paper money, 1882 to 1885, until the notes met silver again. Applied to the silver yen’s rate, as Japan’s prices of those years are in paper.'
+	},
 	'cesa-64-2002': {
 		group: 'fx',
 		tier: 'C',

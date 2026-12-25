@@ -6968,6 +6968,21 @@ describe('golden: the yen before 1897 (R-030, 2026-12-11)', () => {
 		expect(seg(1871)).toEqual(['clio-gbp', 'C']);
 		expect(seg(1873)).toEqual(['clio-gbp', 'C']);
 	});
+
+	it('is paper money in 1877–85: Clio’s silver yen times what a silver yen cost in paper', () => {
+		for (const [y, silver, price, source] of [
+			[1877, 0.98352, 1.033, 'shindo-1954'],
+			[1881, 1.1109, 1.696, 'shindo-1954'],
+			[1882, 1.0991, 1.57, 'droppers-1898'],
+			[1885, 1.1786, 1.058, 'droppers-1898']
+		] as const) {
+			near(at(history.fx.JPY!, y)!, silver * price, 1e-5);
+			expect(seg(y)).toEqual([source, 'C']);
+		}
+		// Silver on either side; notes were exchanged at par from January 1886.
+		near(at(history.fx.JPY!, 1876)!, 0.930024, 1e-5);
+		near(at(history.fx.JPY!, 1886)!, 1.2671, 1e-5);
+	});
 });
 
 describe('golden: the Egyptian piastre before the pound (R-024, 2026-12-11)', () => {

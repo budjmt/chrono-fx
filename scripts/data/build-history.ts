@@ -315,6 +315,8 @@ const SHORT: Record<string, string> = {
 	'wb-gnb-1987': 'The World Bank',
 	'wb-gnb-1992': 'The World Bank',
 	'cesa-64-2002': 'CEsA',
+	'shindo-1954': 'Shindo (1954)',
+	'droppers-1898': 'Droppers (1898)',
 	'growthlab-2016': 'Harvard’s Growth Lab',
 	'xjp-ve': 'xjp.cl',
 	'wfp-market-years': 'the World Food Programme',

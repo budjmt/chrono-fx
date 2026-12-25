@@ -5996,6 +5996,40 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt'
 		}
 	},
+	'shindo-1954': {
+		id: 'shindo-1954',
+		name: 'Shindo, The inflation in the early Meiji era (1954)',
+		url: 'https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/1c4ac84c-043f-4695-84d4-999e3c4d60f7/content',
+		license: 'Free PDF from Kyoto University; figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Shindo, M.',
+			date: '1954',
+			title: 'The inflation in the early Meiji era',
+			container: 'Kyoto University Economic Review',
+			volume: '24',
+			issue: '2',
+			pages: '39–59',
+			url: 'https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/1c4ac84c-043f-4695-84d4-999e3c4d60f7/content'
+		}
+	},
+	'droppers-1898': {
+		id: 'droppers-1898',
+		name: 'Droppers, Monetary changes in Japan (1898)',
+		url: 'https://archive.org/details/jstor-1882117',
+		license: 'Public domain (JSTOR Early Journal Content)',
+		ref: {
+			type: 'article',
+			author: 'Droppers, G.',
+			date: '1898',
+			title: 'Monetary changes in Japan',
+			container: 'The Quarterly Journal of Economics',
+			volume: '12',
+			issue: '2',
+			pages: '153–185',
+			url: 'https://archive.org/details/jstor-1882117'
+		}
+	},
 	'cesa-64-2002': {
 		id: 'cesa-64-2002',
 		name: 'CEsA, Documento de Trabalho 64: living standards in Bissau (2002)',

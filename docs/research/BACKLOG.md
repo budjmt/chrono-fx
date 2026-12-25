@@ -68,7 +68,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | blocked    | Claude Code |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | blocked    | Claude Code |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
-| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
+| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | done       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | done       | Claude Code |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | done       | Claude Code |                                              |
@@ -1347,14 +1347,12 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   <https://d-repo.ier.hit-u.ac.jp/records/2026674>), has yearly averages in London of 4.167, 4.067, 3.933, 3.975, 3.783 and 3.667 shillings to the yen for 1874–79; Clio Infra is within 0.9% of
   each. Its note says that quotations to September 1897 were for the silver trade yen, which held 1% more silver than the 416-grain coin. The rest of the gap to
   silver is the market's price of bills.
-- **Still open: paper yen, 1877–85.** The app's yen is silver, but Japan's prices of those years are in paper money, which had fallen well below it. Shindo (1954), "The inflation in the early Meiji era", _Kyoto University Economic Review_ 24 (2), table II, p. 46
-  (<https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/1c4ac84c-043f-4695-84d4-999e3c4d60f7/content>; read on the page image) has the "price of paper note per 1 yen silver coin": 1.033, 1.099, 1.212, 1.477 and 1.696 for 1877–81. Paper met silver again
-  in 1885–86 (US Senate Document 176 of 1897, p. 22: "The resumption of specie payments was effected in the nineteenth year of Meiji (1886)"). So a purchase of 1881 is shown up to 70% too dear in dollars. **To finish:** the same average for 1882–85, not found in two searches (the
-  Finance Ministry's _Meiji zaiseishi_ should have it), and then the user's choice of paper or silver for the yen of those years.
+- **The paper yen, 1877–85** (commit `R-030: Japan's paper yen…`, for the user to approve): the app's yen was silver, but Japan's prices of those years are in paper money. The silver yen's rate is now multiplied by the average price
+  of a silver yen in paper: 1.033, 1.099, 1.212, 1.477 and 1.696 for 1877–81 (Shindo 1954, table II, p. 46) and 1.570, 1.265, 1.088 and 1.058 for 1882–85 (Droppers 1898, p. 162), both read on the page images; C. Notes were exchanged at par from
+  January 1886. A purchase of 1881 had been shown 70% too dear in dollars.
   - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** is a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156). No coin
     was struck under Law 733, so it has no entry of its own.
-- **Still open: the yen only.** The question is about gold and silver parities, so the 2–6% by which Clio's yen is stronger than its silver in 1871–80 (within
-  about 3% in 1881–96) is still a mismatch without an explanation. Yokohama's quotations with their unit (yen or Mexican dollar) would settle it.
+- **The yen, too, is explained now** (see above): Clio's rates are London's yearly averages, and those quotations were for the heavier trade yen.
 
 <a id="r-092"></a>
 

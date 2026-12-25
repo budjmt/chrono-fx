@@ -397,6 +397,26 @@ const GW_MARKET: [
 	[1992, 6933.91, 8.1, 'cesa-64-2002']
 ];
 
+/**
+ * Japan's paper yen, 1877–85 (R-030): Clio Infra's silver yen per dollar times the average price of a
+ * one-yen silver coin in paper money. Japan's prices of those years are in paper.
+ *
+ * - 1877–81: Shindo 1954, table II, p. 46, "Price of paper note per 1 yen silver coin".
+ * - 1882–85: Droppers 1898, p. 162, "Average premium", 100 = par. His 1877–81 (p. 159) are 103.4, 100.2,
+ *   121.2, 147.7 and 170.4. 1878's is a misprint: his text has 9 per cent.
+ */
+const JP_PAPER: [Year, silver: number, price: number, source: 'shindo-1954' | 'droppers-1898'][] = [
+	[1877, 0.98352, 1.033, 'shindo-1954'],
+	[1878, 1.07505, 1.099, 'shindo-1954'],
+	[1879, 1.1215, 1.212, 'shindo-1954'],
+	[1880, 1.0971, 1.477, 'shindo-1954'],
+	[1881, 1.1109, 1.696, 'shindo-1954'],
+	[1882, 1.0991, 1.57, 'droppers-1898'],
+	[1883, 1.128, 1.265, 'droppers-1898'],
+	[1884, 1.1247, 1.088, 'droppers-1898'],
+	[1885, 1.1786, 1.058, 'droppers-1898']
+];
+
 const BLACK_MARKET_VE = 'The black market’s average for the year. The official rate was far lower';
 
 /** Yearly averages that take the place of the databases'. */
@@ -454,6 +474,15 @@ export const INFLATION_FX: {
 		tier: 'C' as const,
 		area,
 		note: 'The average of the twelve months’ New York rates. The rate moved so far within the year that a month is a better guide.'
+	})),
+	...JP_PAPER.map(([year, silver, price, source]) => ({
+		id: 'JPY',
+		year,
+		value: silver * price,
+		source,
+		tier: 'C' as const,
+		area: 'JP',
+		note: `Paper yen, the money people used, which couldn’t be exchanged for silver at par until 1886. A silver yen cost ${price.toFixed(3)} in paper on average; a dollar was ${silver.toFixed(2)} silver yen.${year < 1879 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
 	})),
 	...GW_MARKET.map(([year, official, premium, source]) => {
 		const rate = official.toLocaleString('en', {
