@@ -132,18 +132,37 @@ async function pack(file: PackFile, request: Request): Promise<Response> {
 	}
 }
 
+/**
+ * Sent in place of a page when a new build is waiting: asks its worker to take over, and loads the
+ * page again only once it has. Loaded again any sooner, the page could be asked of this worker while
+ * it was being stopped, and the browser then never answered: a blank page. The ten seconds are for
+ * a worker that never says.
+ */
+const TAKE_OVER = `<!doctype html><script>
+const again = () => location.reload();
+setTimeout(again, 10000);
+navigator.serviceWorker.getRegistration().then((r) => {
+	const next = r && (r.waiting || r.active);
+	if (!next) return again();
+	const step = () => {
+		if (next.state === 'installed') next.postMessage({ type: 'activate' });
+		else if (next.state !== 'activating') again();
+	};
+	next.addEventListener('statechange', step);
+	step();
+}, again);
+</script>`;
+
 /** A page of the site, from the store with its scripts; the newest build if one is waiting. */
 async function page(event: FetchEvent, at: string): Promise<Response> {
 	const { waiting } = self.registration;
 	if (waiting) {
 		const open = await self.clients.matchAll({ type: 'window' });
 		// The tab being loaded again is the only one: nothing else is using this build.
-		if (open.length < 2) {
-			waiting.postMessage({ type: 'activate' });
-			return new Response('<!doctype html><script>location.reload()</script>', {
+		if (open.length < 2)
+			return new Response(TAKE_OVER, {
 				headers: { 'content-type': 'text/html; charset=utf-8' }
 			});
-		}
 	}
 	return (await (await caches.open(SHELL)).match(at)) ?? fetch(event.request);
 }

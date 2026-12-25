@@ -211,8 +211,13 @@ test('a new build is used from the next load, whole, with the data kept offline 
 	await updateWaiting(page);
 	expect(await build(page)).toBe(old);
 	await goOffline(page);
+	let loads = 0;
+	page.on('framenavigated', () => loads++);
 	await page.reload();
 	await expect.poll(() => build(page)).toBe(next);
+	// The page that waits for the new worker, then the new build's. More would mean it was loaded
+	// again before that worker had taken over, which could leave it blank for good.
+	expect(loads).toBe(2);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 	const kept = await page.evaluate(async () =>
 		(await (await caches.open('chronofx-data-v1')).keys()).map((r) => r.url)
