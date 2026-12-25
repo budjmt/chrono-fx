@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 56,
-		"verified": 299,
-		"uncertain": 99
+		"unchecked": 49,
+		"verified": 312,
+		"uncertain": 94
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -4285,12 +4285,17 @@
 			"symbol": "€",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://news.tribunapoliticaweb.sm/economia/2026/12/04/san-marino-riapertura-dei-termini-per-le-tariffe-sociali-sportello-consumatori-e-csdl-disponibili-per-supportare-i-cittadini/",
 					"written": "€ 9.000",
 					"quote": "cessari i seguenti requisiti: 1) Un reddito familiare pro capite annuo pari o inferiore a € 9.000 , determinato dalla somma del reddito imponibile a tassazio"
+				},
+				{
+					"url": "https://finanze.sm/pub1/FinanzeSM/dam/jcr:4a2e82e1-246b-4c63-b935-3e0bf73f620a/Programma%20Economico%202027.pdf",
+					"written": "€ 459",
+					"quote": "Sulla variazione positiva di € 459 milioni"
 				}
 			],
 			"status": "uncertain",
@@ -11292,45 +11297,54 @@
 			}
 		},
 		{
-			"id": "symbol:TZS:TSh",
+			"id": "symbol:TZS:Sh",
 			"kind": "symbol",
 			"currency": "TZS",
 			"country": "TZ",
 			"name": "Tanzanian Shilling",
-			"symbol": "TSh",
+			"symbol": "Sh",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.mwananchi.co.tz/mw",
+					"written": "Sh250",
+					"quote": "funzo ya afya ya mama, mtoto Afrika Afya Yesterday Ajitolea kujenga zahanati ya kijiji ya Sh250 milioni Afya Dec 02 Serikali yaongeza nguvu kazi sekta ya a"
+				},
+				{
+					"url": "https://www.mwananchi.co.tz/mw/zanzibar/uchumi/barabara-zisizoisha-fidia-zinavyoibua-kilio-cha-wananchi-11239426",
+					"written": "Sh24",
+					"quote": "ya Sh43 bilioni kama fidia kwa wananchi wanaopisha miradi ya ujenzi. Mwaka 2024, ililipa Sh24 bilioni, huku mwaka 2025 wananchi 1,726 wakistahili kulipwa"
+				},
+				{
+					"url": "https://www.mwananchi.co.tz/mw/toleo-maalumu/ukuaji-wa-kimataifa-na-ustawi-siri-ya-benki-ya-crdb-katika-kuwajenga-wafanyakazi-kifikra-kiuchumi-11233008",
+					"written": "Sh4.3",
+					"quote": "0,000, ni ushahidi wa wazi wa ukuaji wa taasisi hii kitaifa na kikanda. Related Mikopo ya Sh4.3 trilioni ya CRDB kuchochea uzalishaji kilimo Biashara Nov 1"
+				},
+				{
+					"url": "https://www.mwananchi.co.tz/mw/habari/biashara/mwendokasi-app-mbadala-wa-kadi-ya-sh10-000-11258418",
+					"written": "Sh1,000",
+					"quote": "zikiuzwa kwa Sh1,000"
+				},
+				{
+					"url": "https://www.thecitizen.co.tz/",
+					"written": "Sh800,000",
+					"quote": "goat prices to Sh800,000"
+				},
+				{
+					"url": "https://www.thecitizen.co.tz/tanzania/business/petrol-and-kerosene-prices-up-diesel-prices-down-in-january-5318874",
+					"written": "Sh2,726",
+					"quote": "Diesel prices have fallen to Sh2,726 per liter from Sh2,779"
+				},
+				{
+					"url": "https://thechanzo.com/2026/12/02/petrol-and-diesel-prices-fall-in-december-as-kerosene-rises/",
+					"written": "Sh3,608",
+					"quote": "In Dar es Salaam, petrol is capped at Sh3,608 a litre"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"Sh": [
-					{
-						"url": "https://www.mwananchi.co.tz/mw",
-						"written": "Sh250",
-						"quote": "funzo ya afya ya mama, mtoto Afrika Afya Yesterday Ajitolea kujenga zahanati ya kijiji ya Sh250 milioni Afya Dec 02 Serikali yaongeza nguvu kazi sekta ya a"
-					},
-					{
-						"url": "https://www.mwananchi.co.tz/mw/zanzibar/uchumi/barabara-zisizoisha-fidia-zinavyoibua-kilio-cha-wananchi-11239426",
-						"written": "Sh24",
-						"quote": "ya Sh43 bilioni kama fidia kwa wananchi wanaopisha miradi ya ujenzi. Mwaka 2024, ililipa Sh24 bilioni, huku mwaka 2025 wananchi 1,726 wakistahili kulipwa"
-					},
-					{
-						"url": "https://www.mwananchi.co.tz/mw/toleo-maalumu/ukuaji-wa-kimataifa-na-ustawi-siri-ya-benki-ya-crdb-katika-kuwajenga-wafanyakazi-kifikra-kiuchumi-11233008",
-						"written": "Sh4.3",
-						"quote": "0,000, ni ushahidi wa wazi wa ukuaji wa taasisi hii kitaifa na kikanda. Related Mikopo ya Sh4.3 trilioni ya CRDB kuchochea uzalishaji kilimo Biashara Nov 1"
-					},
-					{
-						"url": "https://www.mwananchi.co.tz/mw/habari/biashara/mwendokasi-app-mbadala-wa-kadi-ya-sh10-000-11258418",
-						"written": "Sh1,000",
-						"quote": "zikiuzwa kwa Sh1,000"
-					},
-					{
-						"url": "https://www.thecitizen.co.tz/",
-						"written": "Sh800,000",
-						"quote": "goat prices to Sh800,000"
-					}
-				],
 				"Tsh": [
 					{
 						"url": "https://www.kenyans.co.ke/news/91856-tz-increases-fuel-prices-ksh27-days-after-benchmarking-epra",
@@ -12286,9 +12300,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/b31408230/page/n3",
+					"written": "£34,879",
+					"quote": "Actual expenditure on the Medical and Sanitary Services for year 1938 was £34,879 16s. 5d."
+				},
+				{
+					"url": "https://archive.org/details/cu31924017501283/page/n20",
+					"written": "£212.",
+					"quote": "for the sum of £212. 15. 8. and £7. 7. 4. costs"
+				},
+				{
+					"url": "https://archive.org/details/bahamas-blue-book-1937/page/n25",
+					"written": "£30",
+					"quote": "which may be rented separately which shall exceed £30"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12300,15 +12330,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/b31475577/page/n49",
 					"written": "£1,380",
 					"quote": "a sum of over £1,380 in rents was obtained"
+				},
+				{
+					"url": "https://archive.org/details/cu31924017514450/page/n39",
+					"written": "£1,000",
+					"quote": "Authority to borrow £1,000 for completion of Park."
+				},
+				{
+					"url": "https://archive.org/details/b31497305/page/n21",
+					"written": "£23.",
+					"quote": "Fines imposed totalled £23."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12723,7 +12763,15 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"£G": [
+					{
+						"url": "https://archive.org/details/b31841545/page/n56",
+						"written": "£G12,500",
+						"quote": "£G12,500 was provided for this project."
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-DEG:M",
@@ -12790,9 +12838,15 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/micro_IA40244301_0038/page/n11",
+					"written": "£1,250.",
+					"quote": "The unit cost per classroom is £1,250."
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12918,15 +12972,30 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://archive.org/details/handbookjamaica03unkngoog/page/n98",
 					"written": "£800",
 					"quote": "of the Auditor General is £800"
+				},
+				{
+					"url": "https://archive.org/details/irrigationinwes00mcgegoog/page/n81",
+					"written": "£5",
+					"quote": "A fixed price not exceeding £5 to £6 per lot"
+				},
+				{
+					"url": "https://archive.org/details/cu31924016939062/page/n50",
+					"written": "£100",
+					"quote": "for each £100 or portion of £100"
+				},
+				{
+					"url": "https://archive.org/details/handbookjamaica07cundgoog/page/n287",
+					"written": "£821,005",
+					"quote": "the 31st March last £821,005 was on account of the Railway purchase"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12982,7 +13051,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/b31833792/page/n224",
@@ -12993,9 +13062,14 @@
 					"url": "https://archive.org/details/b31415738/page/n119",
 					"written": "$249,029",
 					"quote": "at a cost of $249,029"
+				},
+				{
+					"url": "https://archive.org/details/b31753255/page/n12",
+					"written": "$985,971.52",
+					"quote": "The total cost of mosquito control during the year was $985,971.52"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13013,6 +13087,11 @@
 					"url": "https://archive.org/details/developmentpolic00mala/page/n42",
 					"written": "£85,580",
 					"quote": "£85,580"
+				},
+				{
+					"url": "https://archive.org/details/micro_IA40244301_0039/page/n5",
+					"written": "£400,000",
+					"quote": "Forestry will spend over £400,000"
 				}
 			],
 			"status": "uncertain",
@@ -13185,7 +13264,7 @@
 			"symbol": "£P",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.un.org/unispal/document/auto-insert-197973/",
@@ -13196,9 +13275,19 @@
 					"url": "https://www.un.org/unispal/document/auto-insert-204438/",
 					"written": "£P.130,000",
 					"quote": "illages all over the country. Tithes had on many occasions been remitted (to an amount of £P.130,000 in 1934 alone): and by recent legislation the rural populat"
+				},
+				{
+					"url": "https://archive.org/details/statisticalhandb00jewi/page/n21",
+					"written": "£P. 1,000",
+					"quote": "Persons with £P. 1,000"
+				},
+				{
+					"url": "https://archive.org/details/palestine-blue-book-1937/page/n13",
+					"written": "£P. 100,",
+					"quote": "Currency notes of £P. 100, £P. 50, £P. 10, £P. 5, £P. 1 and 500 mils. are in use"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"P.": [
 					{
@@ -13357,9 +13446,20 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/rhodesiana-vol-10/page/n3",
+					"written": "£1",
+					"quote": "the subscription is £1 1s. 0d."
+				},
+				{
+					"url": "https://archive.org/details/officialjourn01unit/page/n27",
+					"written": "£7",
+					"quote": "the gift of £7-0-0 from Chief Maranke"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -13401,9 +13501,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/proceedingsrelev1960sout/page/n8",
+					"written": "£300",
+					"quote": "provide the Swedish Lutheran Mission with £300 per year"
+				},
+				{
+					"url": "https://archive.org/details/annual-report-research-branch-zambia_1957/page/n4",
+					"written": "£166,141.",
+					"quote": "The total revenue collected by the department amounted to £166,141."
+				},
+				{
+					"url": "https://archive.org/details/officialjournalo24meth/page/n28",
+					"written": "£400",
+					"quote": "the gift of £400 for the Chikwizo minister’s house"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13415,7 +13531,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://scholar.ufs.ac.za/server/api/core/bitstreams/6784c964-8f38-4070-bc70-71e0db0faba4/content",
@@ -13426,9 +13542,14 @@
 					"url": "https://documents1.worldbank.org/curated/en/604101468345540068/pdf/multi-page.pdf",
 					"written": "£5.8",
 					"quote": "tive assumptions, net revenues are expected to increase from £h.4 million in 1956-1957 to £5.8 million in 1961- 1962, or over 31%. This increase while sub"
+				},
+				{
+					"url": "https://archive.org/details/b31477872/page/n28",
+					"written": "£787.",
+					"quote": "The profit on the farm amounted to £787."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13550,9 +13671,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/micro_IA40244302_0141/page/n30",
+					"written": "£957,467.",
+					"quote": "The total cost of the projects included in this budget is £957,467."
+				},
+				{
+					"url": "https://archive.org/details/dept-agriculture-forests-fisheries-annual-report_1959/page/n6",
+					"written": "£250,000",
+					"quote": "for domestic use and sale £250,000"
+				},
+				{
+					"url": "https://archive.org/details/atalafoia6300chur/page/n59",
+					"written": "£ 10.",
+					"quote": "Your fine will be £ 10. 0. 0"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -14202,7 +14339,7 @@
 			"symbol": "EC$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://gov.ai/storage/documents/Minutes-of-the-72nd-Meeting-of-the-Executive-Council-held-on-10th-September-2026-1.pdf",
@@ -14218,9 +14355,19 @@
 					"url": "https://gov.ai/storage/documents/Quarterly_Debt_Bulletin_Q2-2026.pdf",
 					"written": "2026 EC$",
 					"quote": "6 0.00 50.00 100.00 150.00 200.00 250.00 300.00 350.00 Q2-2025 Q3-2025 Q4-2025 Q1-2026 Q2-2026 EC$M Total Debt External Debt Domestic Debt External Debt 37.04"
+				},
+				{
+					"url": "https://theanguillian.com/?p=72169",
+					"written": "EC$597.4",
+					"quote": "total revenue for the fiscal year 2026 is projected at approximately EC$597.4 Million"
+				},
+				{
+					"url": "https://anguillafocus.com/anguilla-lawmakers-approve-26-5m-in-additional-government-spending-for-2026/",
+					"written": "EC$26.5",
+					"quote": "Anguilla lawmakers approve EC$26.5m in additional government spending for 2026"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"$": [
 					{
@@ -14250,15 +14397,25 @@
 			"symbol": "EC$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.themontserratreporter.com/millions-to-be-spent-on-geothermal-energy-development/",
 					"written": "EC$45",
 					"quote": "ignaling a new era in sustainable power generation for the Caribbean region. An estimated EC$45 million is set to be directed toward the further developmen"
+				},
+				{
+					"url": "https://discovermni.com/2026/04/21/montserrat-budget-set-at-345-95m-as-debate-continues/",
+					"written": "EC$345.95",
+					"quote": "The budget totals EC$345.95 million"
+				},
+				{
+					"url": "https://discovermni.com/wp-content/uploads/2026/04/Budget-Speech-2026-2027.pdf",
+					"written": "EC$44.80",
+					"quote": "is allocated a total of EC$44.80m"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"$": [
 					{
@@ -14288,12 +14445,17 @@
 			"symbol": "Cg.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.curacaochronicle.com/post/local/fuel-electricity-and-water-prices-to-drop-in-curacao",
 					"written": "Cg 1.72",
 					"quote": "of nearly 7 cents. Diesel prices will also drop by approximately 7 cents, decreasing from Cg 1.72 to Cg 1.65 per liter. Utilities to Become Cheaper in 2026 I"
+				},
+				{
+					"url": "https://gobiernu.cw/wp-content/uploads/2026/07/159.-MRMAW-tot-wijzig.-Prijzenbesch.-aardolieprod._aug.-2026-1.pdf",
+					"written": "Cg.",
+					"quote": "Gasoil 15 ppm Cg 1,8159 per liter"
 				}
 			],
 			"status": "uncertain",
@@ -17214,6 +17376,11 @@
 					"url": "https://archive.org/details/b31479601/page/n28",
 					"written": "Rs.530",
 					"quote": "Government spent, during the year, Rs.530 on quinine"
+				},
+				{
+					"url": "https://archive.org/details/blue-book-zanzibar-1932/page/n1",
+					"written": "Rs. 10.",
+					"quote": "PRICE: Rs. 10."
 				}
 			],
 			"status": "uncertain",
@@ -17306,32 +17473,26 @@
 			"symbol": "onʒ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"popolazioni ": [
-					{
-						"url": "https://archive.org/details/bub_gb_9Kxj1judSfMC/page/n49",
-						"written": "onʒ",
-						"quote": "popolazioni ad on7 sedici , e on7 diciotto la Salma"
-					}
-				],
-				"soldo di on7": [
-					{
-						"url": "https://archive.org/details/bub_gb_0mqUAi08jb0C/page/n37",
-						"written": "onʒ",
-						"quote": "soldo di on7 due al mese"
-					}
-				],
-				"è fissata ad": [
-					{
-						"url": "https://archive.org/details/bub_gb_hZapWQGfkgMC/page/n122",
-						"written": "onʒ",
-						"quote": "è fissata ad annue on7 480,000"
-					}
-				]
-			}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb_9Kxj1judSfMC/page/n49",
+					"written": "on7 sedici ,",
+					"quote": "popolazioni ad on7 sedici , e on7 diciotto la Salma"
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_0mqUAi08jb0C/page/n37",
+					"written": "on7 due al m",
+					"quote": "soldo di on7 due al mese"
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_hZapWQGfkgMC/page/n122",
+					"written": "on7 480,000",
+					"quote": "è fissata ad annue on7 480,000"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:X-CNN:元",
@@ -17464,6 +17625,36 @@
 					"url": "https://archive.org/details/choson-munhak-1957.03/page/n74",
 					"written": "65 원",
 					"quote": "값 65 원"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITK:lir.",
+			"kind": "symbol",
+			"currency": "X-ITK",
+			"country": "IT",
+			"name": "Italian lira (1806–1823)",
+			"symbol": "lir.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/il-corriere-milanese-1813-08-images/page/n0",
+					"written": "lir. 20",
+					"quote": "Il prezzo annuale in tutto il regno d’Italia è di lir. 20 italiane"
+				},
+				{
+					"url": "https://archive.org/details/ragguagliodellam00fran/page/n250",
+					"written": "lir.",
+					"quote": "Italiane Lir. 1. Cent. 12."
+				},
+				{
+					"url": "https://archive.org/details/il-corriere-milanese-1807-09-images/page/n7",
+					"written": "lir. 2",
+					"quote": "è di lir. 2 milanesi lir. 1 cent. 54 ital."
 				}
 			],
 			"status": "verified",

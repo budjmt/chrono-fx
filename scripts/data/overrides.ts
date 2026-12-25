@@ -12330,6 +12330,26 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-123
+	TZS: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Mwananchi (Dar es Salaam), December 2026',
+			'https://www.mwananchi.co.tz/mw',
+			'wamekuwa wakipoteza hadi Sh3,500 katika kila Sh10,000'
+		)
+	},
+	// R-123
+	'X-ITK': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Corriere milanese (Milan), 2 August 1813, the paper’s price for a year, image 0',
+			'https://archive.org/details/il-corriere-milanese-1813-08-images/page/n0',
+			'Il prezzo annuale in tutto il regno d’Italia è di lir. 20 italiane'
+		)
+	},
 	// R-056
 	KPW: {
 		position: 'after',
@@ -14952,11 +14972,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/blue-book-zanzibar-1919',
 			'Currency notes of the denominations Rs. 5, 10, 20, 50, 100 and 500.'
 		),
-		also: read(
-			'Annual report of the Public Health Department (Zanzibar, Government Printer, 1913), quinine, image 28',
-			'https://archive.org/details/b31479601/page/n28',
-			'Government spent, during the year, Rs.530 on quinine'
-		)
+		also: [
+			read(
+				'Annual report of the Public Health Department (Zanzibar, Government Printer, 1913), quinine, image 28',
+				'https://archive.org/details/b31479601/page/n28',
+				'Government spent, during the year, Rs.530 on quinine'
+			),
+			read(
+				'Zanzibar Protectorate Blue Book, 1932 (Zanzibar: Government Printer, 1933), the book’s price, image 1',
+				'https://archive.org/details/blue-book-zanzibar-1932/page/n1',
+				'PRICE: Rs. 10.'
+			)
+		]
 	},
 	// R-120
 	'X-PLD': {
@@ -18381,6 +18408,11 @@ export const CITED_SYMBOLS: Record<
 			'Malawi, Ministry of Natural Resources, Development policies and plans, 1965–1969 (Zomba), image 42',
 			'https://archive.org/details/developmentpolic00mala/page/n42',
 			'£85,580'
+		),
+		also: read(
+			'Malawi, Ministry of Economic Affairs, Development programme, 1968–70 (Zomba), image 5',
+			'https://archive.org/details/micro_IA40244301_0039/page/n5',
+			'Forestry will spend over £400,000'
 		)
 	},
 	XEU: {
@@ -18544,7 +18576,24 @@ export const CITED_SYMBOLS: Record<
 			'The Handbook of Jamaica for 1903 (Kingston: Government Printing Office), image 98',
 			'https://archive.org/details/handbookjamaica03unkngoog/page/n98',
 			'of the Auditor General is £800'
-		)
+		),
+		also: [
+			read(
+				'McGeachy, Irrigation in the West Indies (Kingston, Jamaica, 1846), image 81',
+				'https://archive.org/details/irrigationinwes00mcgegoog/page/n81',
+				'A fixed price not exceeding £5 to £6 per lot'
+			),
+			read(
+				'The statutes and laws of the island of Jamaica (Kingston: Government Printing Establishment, 1889), fees under Law 17 of 1873, image 50',
+				'https://archive.org/details/cu31924016939062/page/n50',
+				'for each £100 or portion of £100'
+			),
+			read(
+				'The Handbook of Jamaica, 1893 (Kingston), image 287',
+				'https://archive.org/details/handbookjamaica07cundgoog/page/n287',
+				'the 31st March last £821,005 was on account of the Railway purchase'
+			)
+		]
 	},
 	'X-XWD': {
 		symbol: '$',
@@ -19170,11 +19219,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/b31833792/page/n224',
 			'The cost of maintenance of the laboratory at $3,493 is extremely low'
 		),
-		also: read(
-			'Report of the Ministry of Health, 1964 (Singapore, Government Publications Bureau), image 119',
-			'https://archive.org/details/b31415738/page/n119',
-			'at a cost of $249,029'
-		)
+		also: [
+			read(
+				'Report of the Ministry of Health, 1964 (Singapore, Government Publications Bureau), image 119',
+				'https://archive.org/details/b31415738/page/n119',
+				'at a cost of $249,029'
+			),
+			read(
+				'City Council of Singapore, Annual report of the Health Department, 1955 (Singapore: Straits Times), image 12',
+				'https://archive.org/details/b31753255/page/n12',
+				'The total cost of mosquito control during the year was $985,971.52'
+			)
+		]
 	},
 	'X-GHN': {
 		symbol: '£',
@@ -19182,6 +19238,11 @@ export const CITED_SYMBOLS: Record<
 			'Ghana Medical Field Units, Annual Report, 1959 (typescript), image 110',
 			'https://archive.org/details/b31841545/page/n110',
 			'180 miles of "clearing" in the North East cost £21,500'
+		),
+		also: read(
+			'Ghana Medical Field Units, Annual Report, 1959 (typescript), image 56',
+			'https://archive.org/details/b31841545/page/n56',
+			'£G12,500 was provided for this project.'
 		)
 	},
 	'X-NGP': {
@@ -19203,7 +19264,19 @@ export const CITED_SYMBOLS: Record<
 			'Report on the Medical and Sanitary Departments, 1926–27 (Accra, Gold Coast, Government Printer, 1927), image 49',
 			'https://archive.org/details/b31475577/page/n49',
 			'a sum of over £1,380 in rents was obtained'
-		)
+		),
+		also: [
+			read(
+				'Laws of Barbados (Barbados: Advocate Printing Works, 1912), an act of 1908, image 39',
+				'https://archive.org/details/cu31924017514450/page/n39',
+				'Authority to borrow £1,000 for completion of Park.'
+			),
+			read(
+				'St Vincent, Annual medical and sanitary report, 1934 (Kingstown: Government Printer), image 21',
+				'https://archive.org/details/b31497305/page/n21',
+				'Fines imposed totalled £23.'
+			)
+		]
 	},
 	'X-IEO': {
 		symbol: '£',
@@ -19333,6 +19406,171 @@ export const CITED_SYMBOLS: Record<
 			)
 		],
 		note: 'North Korean print writes the word after the amount; “₩” was not found in it.'
+	},
+	// R-057
+	'X-BSP': {
+		symbol: '£',
+		cite: read(
+			'Bahamas, Medical and sanitary report for 1938 (Nassau: Government Printer), image 3',
+			'https://archive.org/details/b31408230/page/n3',
+			'Actual expenditure on the Medical and Sanitary Services for year 1938 was £34,879 16s. 5d.'
+		),
+		also: [
+			read(
+				'The Bahamas law reports (Nassau: Dupuch, 1906), a judgment of 1903, image 20',
+				'https://archive.org/details/cu31924017501283/page/n20',
+				'for the sum of £212. 15. 8. and £7. 7. 4. costs'
+			),
+			read(
+				'Bahamas Blue Book, 1937, image 25',
+				'https://archive.org/details/bahamas-blue-book-1937/page/n25',
+				'which may be rented separately which shall exceed £30'
+			)
+		]
+	},
+	// R-057
+	'X-RNP': {
+		symbol: '£',
+		cite: read(
+			'Proceedings of the Southern Rhodesia Christian Conference (Bulawayo, 1960), image 8',
+			'https://archive.org/details/proceedingsrelev1960sout/page/n8',
+			'provide the Swedish Lutheran Mission with £300 per year'
+		),
+		also: [
+			read(
+				'Northern Rhodesia, Department of Lands, Annual report for 1957 (Lusaka: Government Printer, 1958), image 4',
+				'https://archive.org/details/annual-report-research-branch-zambia_1957/page/n4',
+				'The total revenue collected by the department amounted to £166,141.'
+			),
+			read(
+				'Official Journal of the Rhodesia Annual Conference of the Methodist Church, 1962, image 28',
+				'https://archive.org/details/officialjournalo24meth/page/n28',
+				'the gift of £400 for the Chikwizo minister’s house'
+			)
+		]
+	},
+	// R-057
+	'X-RHP': {
+		symbol: '£',
+		cite: read(
+			'Rhodesiana, no. 10 (Salisbury: The Rhodesiana Society, July 1964), the society’s subscription, image 3',
+			'https://archive.org/details/rhodesiana-vol-10/page/n3',
+			'the subscription is £1 1s. 0d.'
+		),
+		also: read(
+			'Official Journal of the Rhodesia Annual Conference of the United Methodist Church, 1968 (Rhodesia Mission Press), image 27',
+			'https://archive.org/details/officialjourn01unit/page/n27',
+			'the gift of £7-0-0 from Chief Maranke'
+		)
+	},
+	// R-057
+	'X-SRP': {
+		symbol: '£',
+		cite: read(
+			'Southern Rhodesia, Report on the public health, 1950 (Salisbury: Argus, 1952), image 28',
+			'https://archive.org/details/b31477872/page/n28',
+			'The profit on the farm amounted to £787.'
+		)
+	},
+	// R-057
+	'X-GMP': {
+		symbol: '£',
+		cite: read(
+			'The development programme in education for the Gambia, 1965–1975 (Bathurst), image 11',
+			'https://archive.org/details/micro_IA40244301_0038/page/n11',
+			'The unit cost per classroom is £1,250.'
+		)
+	},
+	// R-057
+	'X-WSP': {
+		symbol: '£',
+		cite: read(
+			'Western Samoa, Economic Development Board, report for 1965, image 30',
+			'https://archive.org/details/micro_IA40244302_0141/page/n30',
+			'The total cost of the projects included in this budget is £957,467.'
+		),
+		also: [
+			read(
+				'Western Samoa, Department of Agriculture, Forests and Fisheries, Annual Report, 1959 (typescript), image 6',
+				'https://archive.org/details/dept-agriculture-forests-fisheries-annual-report_1959/page/n6',
+				'for domestic use and sale £250,000'
+			),
+			read(
+				'Ata Lafoia, the yearbook of the Church College of Western Samoa, 1963 (Apia), image 59',
+				'https://archive.org/details/atalafoia6300chur/page/n59',
+				'Your fine will be £ 10. 0. 0'
+			)
+		]
+	},
+	// R-057
+	'X-PAP': {
+		symbol: '£P',
+		cite: read(
+			'Jewish Agency, Statistical handbook of Middle Eastern countries (Jerusalem, 1945), image 21',
+			'https://archive.org/details/statisticalhandb00jewi/page/n21',
+			'Persons with £P. 1,000'
+		),
+		also: read(
+			'Palestine Blue Book, 1937, image 13',
+			'https://archive.org/details/palestine-blue-book-1937/page/n13',
+			'Currency notes of £P. 100, £P. 50, £P. 10, £P. 5, £P. 1 and 500 mils. are in use'
+		)
+	},
+	// R-057
+	'X-ITK': {
+		symbol: 'lir.',
+		cite: read(
+			'Corriere milanese (Milan), 2 August 1813, the paper’s price for a year, image 0',
+			'https://archive.org/details/il-corriere-milanese-1813-08-images/page/n0',
+			'Il prezzo annuale in tutto il regno d’Italia è di lir. 20 italiane'
+		),
+		also: [
+			read(
+				'Ragguaglio della moneta milanese coll’italiana (Milan: Destefanis, 1808), image 250',
+				'https://archive.org/details/ragguagliodellam00fran/page/n250',
+				'Italiane Lir. 1. Cent. 12.'
+			),
+			read(
+				'Corriere milanese (Milan), September 1807, the price of a book, image 7',
+				'https://archive.org/details/il-corriere-milanese-1807-09-images/page/n7',
+				'è di lir. 2 milanesi lir. 1 cent. 54 ital.'
+			)
+		]
+	},
+	// R-057
+	XCG: {
+		symbol: 'Cg.',
+		cite: read(
+			'Curaçao, ministerial order on the prices of oil products, August 2026',
+			'https://gobiernu.cw/wp-content/uploads/2026/07/159.-MRMAW-tot-wijzig.-Prijzenbesch.-aardolieprod._aug.-2026-1.pdf',
+			'Gasoil 15 ppm Cg 1,8159 per liter'
+		),
+		also: read(
+			'Curaçao Chronicle, a fall in fuel prices, 2026',
+			'https://www.curacaochronicle.com/post/local/fuel-electricity-and-water-prices-to-drop-in-curacao',
+			'The price of a liter of regular gasoline will fall from Cg 1.98 to Cg 1.91'
+		)
+	},
+	// R-057
+	TZS: {
+		symbol: 'Sh',
+		cite: read(
+			'Mwananchi (Dar es Salaam), December 2026',
+			'https://www.mwananchi.co.tz/mw',
+			'wamekuwa wakipoteza hadi Sh3,500 katika kila Sh10,000'
+		),
+		also: [
+			read(
+				'The Citizen (Dar es Salaam), petrol prices in January 2026',
+				'https://www.thecitizen.co.tz/tanzania/business/petrol-and-kerosene-prices-up-diesel-prices-down-in-january-5318874',
+				'Diesel prices have fallen to Sh2,726 per liter from Sh2,779'
+			),
+			read(
+				'The Chanzo (Dar es Salaam), 2 December 2026',
+				'https://thechanzo.com/2026/12/02/petrol-and-diesel-prices-fall-in-december-as-kerosene-rises/',
+				'In Dar es Salaam, petrol is capped at Sh3,608 a litre'
+			)
+		]
 	}
 };
 
