@@ -275,7 +275,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
        (_International Labour Review_, 1945). **No longer needed (2026-12-24, R-029):** the Bank of Greece's index joins them.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
      - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
-       **No file found:** Romania 1948–60, and Bulgaria 1948–51 (a chart only; 1952 was found on 2026-12-24; left blank by the user's decision, 2026-12-19, until its
+       **No file found:** Romania 1948–49 (1950–60 were worked out on 2026-12-25), and Bulgaria 1948–51 (a chart only; 1952 was found on 2026-12-24; left blank by the user's decision, 2026-12-19, until its
        authors give the numbers, [OUTREACH](OUTREACH.md) 14). Romania 1941–47, Bulgaria 1942–47 and Poland 1939 were filled 2026-12-17 and Hungary 1914–24
        on 2026-12-19, when Poland's prices were also joined across the war (R-020). Poland 1940–44 followed on 2026-12-24, as rough multiples (E).
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:

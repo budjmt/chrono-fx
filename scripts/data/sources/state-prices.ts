@@ -118,24 +118,42 @@ export const STATE_PRICES = {
 };
 
 /** Average net monthly pay in lei, as Romania's statistics office gives it (the pension bill of 2023, annex 7). */
-const ROMANIA_PAY = { 1955: 499, 1960: 802, 1962: 880 };
+const ROMANIA_PAY = { 1950: 337, 1955: 499, 1960: 802, 1962: 880 };
 /** Real wages, 1962 = 100: Statistisches Bundesamt, Rumänien (1967), p. 21. */
 const ROMANIA_REAL = { 1955: 63, 1960: 93, 1962: 100 };
 
+/** Retail trade by value (Statistical Yearbook 1959, p. 371) and by volume (World Economic Survey 1957, p. 126), 1953 = 100. */
+const ROMANIA_TRADE = {
+	1951: [82, 79],
+	1952: [(64 + 80) / 2, 79],
+	1953: [100, 100],
+	1954: [115, 114]
+} as const;
+
 /**
- * Romania 1954–61, on the scale of the UN's index (R-020, 2026-12-25). It published no price index for these years.
+ * Romania 1950–61, on the scale of the UN's index (R-020, 2026-12-25). It published no price index for these years.
  * - 1955 and 1960: pay over real wages, joined at 1962. For 1963–65 this is within 1.1% of the UN's index.
  * - 1954 and 1956–58 from 1955: the UN's changes in average retail prices, +15% in 1955, −3%, +8.1%, +1.4%.
  * - 1959 from 1960: pay rose 9% and real wages 11%.
+ * - 1950 from 1955: pay rose from 337 to 499 lei, and real wages by 28%.
+ * - 1951–53 from 1954: retail trade in current prices over retail trade in constant prices, as the UN did for 1955.
+ *   Its yearbooks of 1957 and 1959 differ on the value for 1952 (80 and 64): the mean, at E.
+ * All in new lei: on 28 January 1952 pay and prices alike were divided by 20 (decision 147, article 15).
  */
-export const ROMANIA_1954: Record<number, number> = (() => {
+export const ROMANIA_1950: Record<number, number> = (() => {
 	const un = STATE_PRICES.RO!;
 	const level = (y: 1955 | 1960) =>
 		(un[1962]! * (ROMANIA_PAY[y] / ROMANIA_REAL[y])) / (ROMANIA_PAY[1962] / ROMANIA_REAL[1962]);
 	const p55 = level(1955);
 	const p60 = level(1960);
+	const p54 = p55 / 1.15;
+	const trade = (y: keyof typeof ROMANIA_TRADE) => ROMANIA_TRADE[y][0] / ROMANIA_TRADE[y][1];
 	return {
-		1954: p55 / 1.15,
+		1950: (p55 * 1.28 * ROMANIA_PAY[1950]) / ROMANIA_PAY[1955],
+		1951: (p54 * trade(1951)) / trade(1954),
+		1952: (p54 * trade(1952)) / trade(1954),
+		1953: (p54 * trade(1953)) / trade(1954),
+		1954: p54,
 		1955: p55,
 		1956: p55 * 0.97,
 		1957: p55 * 0.97 * 1.081,
@@ -146,34 +164,64 @@ export const ROMANIA_1954: Record<number, number> = (() => {
 	};
 })();
 
+const ROMANIA_NOTES: Record<number, string> = {
+	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%.',
+	1951: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
+	1952: 'The value of retail trade is divided by its volume. Two UN yearbooks differ by a quarter on the value for 1952, the year of the currency reform, so this is the middle of the two.',
+	1953: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
+	1954: 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.',
+	1955: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.',
+	1959: 'This year is taken from 1960, when pay rose 9% and real wages 11%.',
+	1960: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.'
+};
+
 export const romaniaNote = (y: number): string =>
 	[
 		'Worked out, as Romania published no price index then.',
-		y === 1955 || y === 1960
-			? 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.'
-			: y === 1959
-				? 'This year is taken from 1960, when pay rose 9% and real wages 11%.'
-				: y === 1954
-					? 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.'
-					: 'This year follows from 1955 by the UN’s yearly changes in average retail prices.',
+		ROMANIA_NOTES[y] ??
+			'This year follows from 1955 by the UN’s yearly changes in average retail prices.',
 		STATE_PRICES_NOTE
 	].join(' ');
 
 export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 	{
-		label: 'CPI RO 1954–56',
-		// Neither this nor the next is checked by script: the PDFs' page lists are damaged.
+		label: 'CPI RO 1950, real wages',
+		cite: book('un-wes-1955', 199, ['First and Second', '(1950=100)', 'Real wages', '128'])
+	},
+	{
+		label: 'CPI RO 1951–54, trade by volume',
+		// The scan's text has 1952's 79 as 7; read on the page image.
+		cite: book('un-wes-1957', 126, ['Excluding private non-farm market', '79', '114', '125'])
+	},
+	{
+		label: 'CPI RO 1951–54, trade by value',
+		cite: book('un-syb-1959', 371, ['Roumanie', '21 82 64 100 115 145 160'])
+	},
+	{
+		label: 'CPI RO 1952, the earlier value',
+		cite: book('un-syb-1957', 390, [
+			'Romania (General)',
+			'1950, 71; 1951, 89; 1952, 80; 1953, 100; 1954,'
+		])
+	},
+	{
+		label: 'CPI RO 1952 reform',
 		cite: read(
-			'United Nations (1958). World Economic Survey 1957. New York, p. 119, note 9',
-			'https://web.archive.org/web/20210202054454/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1957_WESS_Full.PDF',
-			[
-				'a rise in the average price level of about 15 per cent, as indicated by the implied price index derived from data on retail trade',
-				'In 1956, prices declined by 3 per cent'
-			]
+			'Romania, Council of Ministers and Party Central Committee (1952). Hotărârea nr. 147 of 26 January 1952, article 15, as transcribed by Amintiri din comunism',
+			'https://amintiridincomunism.wordpress.com/2019/01/01/hotararea-nr-147-1952/',
+			'toate prețurile și tarifele în vigoare până la data reformei bănești se recalculează prin împărțirea sumelor respective cu coeficientul 20'
 		)
 	},
 	{
+		label: 'CPI RO 1954–56',
+		cite: book('un-wes-1957', 119, [
+			'average price level of about 15 per cent, as indicated by the implied price index derived from data on retail trade',
+			'In 1956, prices declined by 3 per'
+		])
+	},
+	{
 		label: 'CPI RO 1957–58',
+		// Not checked by script: the PDF's page list is damaged.
 		cite: read(
 			'United Nations (1960). World Economic Survey 1959. New York, table 6-14, p. 237',
 			'https://web.archive.org/web/20200715144717/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1959_WESS_Full.PDF',
@@ -186,7 +234,7 @@ export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 	},
 	{
 		label: 'CPI RO pay',
-		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '499', '802', '880'])
+		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '337', '499', '802', '880'])
 	},
 	{
 		label: 'CPI RO real wages',

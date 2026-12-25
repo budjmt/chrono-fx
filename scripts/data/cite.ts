@@ -8139,6 +8139,31 @@ export const BOOKS = {
 		file: '.cache/books/sanchez-1994.pdf',
 		offset: 10
 	},
+	// R-020: scans of the UN's surveys and yearbooks. The figures were read on the page images.
+	'un-wes-1955': {
+		citation: 'United Nations (1956). World Economic Survey 1955. New York',
+		url: 'https://archive.org/details/world-economic-and-social-survey_1955',
+		file: '.cache/books/un-wes-1955.pdf',
+		offset: 14
+	},
+	'un-wes-1957': {
+		citation: 'United Nations (1958). World Economic Survey 1957. New York',
+		url: 'https://archive.org/details/world-economic-and-social-survey_1957',
+		file: '.cache/books/un-wes-1957.pdf',
+		offset: 18
+	},
+	'un-syb-1957': {
+		citation: 'United Nations (1957). Statistical Yearbook 1957, table 150',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1957_9',
+		file: '.cache/books/un-syb-1957.pdf',
+		offset: 0
+	},
+	'un-syb-1959': {
+		citation: 'United Nations (1960). Statistical Yearbook 1959, table 151',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1959_11',
+		file: '.cache/books/un-syb-1959.pdf',
+		offset: 4
+	},
 	'un-wes-1960': {
 		citation: 'United Nations (1961). World Economic Survey 1960. New York',
 		url: 'https://web.archive.org/web/20240825191730/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1960_WESS_Full.PDF',

@@ -1049,6 +1049,21 @@ British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to
 - **Unblocked by:** _Anuarul statistic al R.P.R._ 1957 or later, in a library, or the _Romanian Statistical Review_ supplement 3/2018, whose server refuses scripts (403).
 - **Proposed status:** `blocked` for Romania 1948–53. The rest of the question is answered.
 
+**Romania 1950–53, 2026-12-25, Claude Code** (commit `R-020: Romania's prices in 1950–53`): worked out at D (1952 at E) from real wages and from retail trade by value and volume, in UN surveys and yearbooks. The break moves from 1954 to 1950.
+The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for pay and prices. Evidence: m0-data-sources.md, "Romania's prices, 1950–53". This replaces the entry above.
+
+- **Still open:** 1948–49, and a firmer 1952. No price index, real wage index or volume of trade was found for 1948–49.
+- **Would settle it (for the user to fetch; none of these has been read):**
+  - _Anuarul statistic al R.P.R._ 1957 or later, in a library: retail trade in current and constant prices, 1948–56. It would settle 1951–53, and perhaps 1948–49.
+  - [_Studii_ VII, no. 3, 1954](https://biblioteca-digitala.ro/reviste/iini-Revista-Studii/27-Studii-istorie-filosofie-an-VII-nr-3-1954.pdf) (the site checks for bots): a search extract gives socialist trade as over 15 billion lei in 1951 and over 19 billion in 1953. That ratio, 79%, is near the 82 used.
+  - _Romanian Statistical Review_, supplement 3/2018, on revistadestatistica.ro (403 to scripts; no exact link recorded), and ["Comerțul interior"](https://www.researchgate.net/publication/335858216_Comertul_interior): an extract gives 12,050 million lei of retail trade in 1950.
+  - Montias, _Economic Development in Communist Rumania_ (1967), [HathiTrust](https://catalog.hathitrust.org/Record/001318093), and Spulber, _The Economics of Communist Eastern Europe_ (1957), [loan only](https://archive.org/details/economicsofcommu0000spul).
+  - UN _World Economic Report_ 1951–52 and 1952–53: the UN's own links give 404.
+  - [Decision 147/1952](https://legislatie.just.ro/Public/DetaliiDocument/18530), the official text (robots.txt bars scripts): to check the transcription cited.
+- **Searched, with nothing for 1948–49:** text searches of the UN's _Economic Surveys of Europe_ for 1948–59 (not 1952), _World Economic Reports and Surveys_ 1948–57 (not the two above), _Statistical Yearbooks_ 1948–61 (not 1954) and seven _Monthly Bulletins_ of 1948–59; 51 issues of _News from Behind the Iron Curtain_, 1952–56;
+  CIA reading-room reports of 1950–55 (goods prices and ration sizes, but no shares of spending); Ames, _American Economic Review_, June 1954.
+- **Proposed status:** `blocked` for Romania 1948–49.
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index

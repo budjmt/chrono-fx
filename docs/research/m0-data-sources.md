@@ -3744,8 +3744,47 @@ the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity 
 
 - **Check:** pay over real wages gives 100.9, 102.5 and 103.4 for 1963–65, against the UN's 102.0, 103.1 and 103.1.
 - **Weak point:** the rise from 1958 to 1959 (4.3%) is what is left between the two measures, so it is the least certain. The real wage index is printed in whole numbers, which leaves about 1% either way.
-- **1948–53 stay empty.** The UN gives directions for them, but no figures.
+- **1948–53 stayed empty** in this pass. 1950–53 were added later the same day (next section).
 - **Terms:** UN, Romanian and West German official publications; figures cited as facts. The PDFs of the 1957 and 1959 surveys are damaged, so the script doesn't check their quotes. They were read on the page images.
+
+## Romania's prices, 1950–53 (2026-12-25, R-020)
+
+Added at D, and E for 1952, all **derived**. The break moves from 1954 to 1950. 1948–49 stay empty, and nothing joins 1947 to 1950.
+
+| 1962 = 100 | 1950 | 1951 | 1952     | 1953 | 1954 |
+| ---------- | ---- | ---- | -------- | ---- | ---- |
+| Prices     | 77.8 | 80.5 | 70.7 (E) | 77.6 | 78.3 |
+
+- **1950, from 1955:** real wages in 1955 were 128 on 1950 = 100 (UN, [_World Economic Survey 1955_](https://archive.org/details/world-economic-and-social-survey_1955), table 105, p. 199). Net pay rose from 337 to 499 lei (annex 7, as above).
+  So prices rose by (499 / 337) / 1.28 = 1.157. The _Economic Survey of Europe in 1956_ (table XXI, p. A-35) gives the same 28%.
+- **1951–53, from 1954:** retail trade by value over retail trade by volume. The UN found 1955's 15% in the same way: "the implied price index derived from data on retail trade [...] in current and constant prices".
+
+| 1953 = 100                                                                                                                                | 1948 | 1950 | 1951 | 1952 | 1953 | 1954 | 1955 | 1956 |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Volume ([_Survey 1957_](https://archive.org/details/world-economic-and-social-survey_1957), table 39, p. 126)                             | none | 63   | 79   | 79   | 100  | 114  | 125  | 141  |
+| Value, used ([_Statistical Yearbook 1959_](https://archive.org/details/united-nations-statistical-yearbook_1959_11), table 151, p. 371)   | 21   | none | 82   | 64   | 100  | 115  | 145  | 160  |
+| Value, earlier ([_Statistical Yearbook 1957_](https://archive.org/details/united-nations-statistical-yearbook_1957_9), table 150, p. 390) | 51   | 71   | 89   | 80   | 100  | 116  | 146  | 160  |
+
+- **Why the 1959 yearbook:** it is the later one, and the 1960 and 1961 yearbooks repeat it. Its low 1948 suggests that it leaves out private trade, as the volume does (note d); the yearbooks don't say, so this is an inference.
+  From 1954 the two editions agree within 1%.
+- **1952 is E.** The two editions give 81 and 101 (1953 = 100). The figure is their middle, 91.
+- **The currency reform:** all the figures are in new lei. Decision 147 of 26 January 1952, article 15, divided pay and "toate prețurile și tarifele în vigoare până la data reformei bănești" by "coeficientul 20"
+  ([transcription](https://amintiridincomunism.wordpress.com/2019/01/01/hotararea-nr-147-1952/)). The worse rates, 50 to 400 to 1, were for cash and savings, not for prices.
+- **Check on goods:** the _Economic Survey of Europe in 1953_ ([table LIV, p. 281](https://archive.org/details/economic-survey-of-europe_1953)) prices 18 goods in new lei, though not each at every date. Unweighted geometric means:
+
+| Change                     | Ration | Free sale | Mean of the two |
+| -------------------------- | ------ | --------- | --------------- |
+| June 1950 – December 1952  | ×1.20  | ×0.68     | ×0.90           |
+| December 1952 – Sept. 1953 | ×0.78  | ×1.66     | ×1.14           |
+| June 1950 – September 1953 | ×0.92  | ×1.11     | ×1.01           |
+
+This fits the figures, but the equal weights are arbitrary: no source gives the share bought on ration.
+
+- **The UN thought otherwise.** It judged that prices in September 1953 were "below that of December 1952" but "considerably above that of June 1950" (_Survey 1957_, p. 119, note 9), without a figure and for lack of weights. The figures here have 1953 level with 1950.
+  The earlier edition's value would put 1950 at 87 rather than 78, which is further from the UN's view.
+- **Not covered:** shortages and black markets, which grew in 1951 (_World Economic Report 1950–51_, p. 30).
+- **1948–49:** the yearbooks give the value of trade but no volume, and no real wage index was found. The UN's cost of living for Bucharest ends in 1947 (_Statistical Yearbook 1949–50_).
+- **Terms:** UN publications and a government decision; figures cited as facts. The figures were read on the page images. The scan's text has 1952's volume wrong (7 for 79).
 
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)
 

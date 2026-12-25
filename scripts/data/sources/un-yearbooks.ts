@@ -9,7 +9,7 @@
 import { DANZIG_CPI, PL_DZ } from './danzig.js';
 import { CZECH_CPI } from './czech-prices.js';
 import { CITY_CPI } from './city-prices.js';
-import { ROMANIA_1954, romaniaNote } from './state-prices.js';
+import { ROMANIA_1950, romaniaNote } from './state-prices.js';
 import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
@@ -380,9 +380,10 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 	{
 		area: 'RO',
 		source: 'un-wes-romania',
-		where: '1957, p. 119; 1959, p. 237; 1960, p. 228',
-		values: ROMANIA_1954,
-		tier: () => 'D',
+		where:
+			'surveys: 1955, p. 199; 1957, pp. 119 and 126; 1959, p. 237; 1960, p. 228; yearbooks: 1957, p. 390; 1959, p. 371',
+		values: ROMANIA_1950,
+		tier: (y) => (y === 1952 ? 'E' : 'D'),
 		scope: romaniaNote
 	},
 	// R-021: no database covers East Germany.
@@ -1596,7 +1597,7 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	MO: [1988],
 	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
 	JP: [1791],
-	RO: [1954],
+	RO: [1950],
 	DJ: [1989],
 	ZW: [2009],
 	// R-124: Bukhara's prices of 1862–71 in roubles and tenga, and Saigon's to 1973 in piastres.

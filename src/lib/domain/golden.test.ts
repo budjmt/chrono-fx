@@ -3290,7 +3290,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
-			['RO', 1921, 1947, 1954],
+			['RO', 1921, 1947, 1950],
 			['RU', 1853, 1923, 1953],
 			['CU', 1903, 1957, 1970]
 		] as const) {
@@ -8479,10 +8479,14 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
 	});
 
-	it('has Romanian prices 1954–60, worked out, as D (R-020)', () => {
+	it('has Romanian prices 1950–60, worked out, as D, and E in 1952 (R-020)', () => {
 		const s = history.cpi.RO!;
 		const c = (y: number) => s.values[y - s.start]!;
 		for (const [y, v] of [
+			[1950, 0.7781],
+			[1951, 0.8053],
+			[1952, 0.7071],
+			[1953, 0.7759],
 			[1954, 0.7827],
 			[1955, 0.9001],
 			[1956, 0.8731],
@@ -8492,10 +8496,16 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			[1960, 0.98]
 		] as const) {
 			expect(c(y) / c(1962), `${y}`).toBeCloseTo(v, 3);
-			expect(tierAt(s, y), `${y}`).toBe('D');
+			expect(tierAt(s, y), `${y}`).toBe(y === 1952 ? 'E' : 'D');
 		}
-		// Nothing covers 1948–53.
-		for (const y of [1948, 1953]) expect(c(y) ?? null).toBeNull();
+		// The reform of January 1952 divided pay and prices alike by 20.
+		expect(amount(run(1000, 'X-ROU', 1950, 'ROL', 1954))).toBeCloseTo(
+			(1000 / 20) * (c(1954) / c(1950)),
+			2
+		);
+		// Nothing covers 1948–49, or joins 1947 to 1950.
+		expect(run(100, 'X-ROE', 1946, 'ROL', 1954).ok).toBe(false);
+		for (const y of [1948, 1949]) expect(c(y) ?? null).toBeNull();
 	});
 
 	it('has East German prices 1950–80 and 1985–90, as C (R-021)', () => {

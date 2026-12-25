@@ -3332,7 +3332,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'D',
 		context:
-			'Romania’s official prices for 1954–1960, worked out from average pay, real wages and the UN’s notes on retail prices. Romania published no index for these years, and shortages and private markets are left out.'
+			'Romania’s official prices for 1950–1960, worked out from average pay, real wages, retail trade and the UN’s notes on retail prices. Romania published no index for these years, and shortages and private markets are left out.'
 	},
 	'nsi-bg-1956': {
 		group: 'prices',
