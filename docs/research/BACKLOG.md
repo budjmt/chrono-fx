@@ -209,8 +209,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
+| [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | blocked    | Claude Code | the user                                     |
 
-Next free ID: **R-171**.
+Next free ID: **R-172**.
 
 ---
 
@@ -7695,3 +7696,18 @@ P3 · Suited to: Codex; ChatGPT Deep Research · Origin: the picture search of R
   perché le autorità non ritennero necessario il loro utilizzo". The note 33 there cites the colony's Bollettino Ufficiale of 18 July 1925 in the Banca d'Italia's archive, for the decree.
 - **Question:** were any of the 400,000 and 100,000 coins ordered (R.D. 1143/1925, art. 9) issued in the colony, and when were they withdrawn?
 - **Acceptance:** S1, S4; then the note in `curation.ts` says what the evidence supports.
+
+<a id="r-171"></a>
+
+### R-171 · Currencies on collectors' sites that the catalogue lacks
+
+P3 · Suited to: Claude Code · Origin: the user (2026-12-25)
+
+- **Question:** which currencies do the collectors' sites have that the catalogue lacks, and which does it have that they lack?
+- **Scanned 2026-12-25 by Claude Code** ([report](investigations/R-171-collector-sites/REPORT.md)): ABanknote's 1,535 currency headings and the Atlas of Money's 2,392 entries, with 22 issuers looked up on Numista.
+  - **Missing, worth adding first:** North Yemen's rial to 1990, Algeria's budju, the Mahdist dollar, the West Irian and Riau rupiahs, China's customs gold unit and its Northeastern Provinces yuan, the livre of the
+    Isles of France and Bourbon, the Azerbaijani and Armenian roubles, the Tuvan akşa, the first North Vietnamese đồng and Okinawa's B yen. Weaker ones are in the report.
+  - **Ours, with no entry on either site:** 74 of 746. About 19 are money that was never a coin or a note one could collect.
+  - **Limit:** Numista's terms forbid extracting its catalogue, even in small steps; uCoin, Colnect and onlinecoin.club refuse automated requests. So coins, above all ancient and medieval ones, were not compared in full.
+- **Blocked on the user's decision:** which of them to research for the catalogue.
+- **Acceptance:** S1–S5 for each currency chosen, with an entry ready to add, or what was searched.
