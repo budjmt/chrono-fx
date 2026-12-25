@@ -237,9 +237,24 @@ Three of the sixteen reasons were wrong.
 - **X-XTF, searched again:** the forced currency of the Livorno discount bank's notes in the late 1840s is described without a date, and covered one bank's notes.
 - **X-ESE, searched again:** nothing dated on a suspension.
 
+## Milan's edicts from 1534 to 1777: nothing firm (2026-12-24)
+
+No event was added. What was read, so that it need not be read again:
+
+- **1608 to 1614, no real step.** Two printed general edicts are online at the Biblioteca Digitale Lombarda:
+  [30 July 1609](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13833) and [24 January 1614](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-23942). The
+  first speaks of the "abbassamento del prezzo delle monete fatto con la passata grida de' 18. Giugno dell'anno passato", so one of 18 June 1608. That one brought market prices
+  back towards the official ones. The second has the Milanese ducatone at 5 lire 15 soldi, as Mulazzani has the scudo in 1608; in 1582 it was 5 lire 13. The page of the 1609 edict
+  that should have Milan's own coins would not load, so its ducatone was not read.
+- **1650 to 1672, the largest fall:** 105.476 grains of silver to 80.500 (Mulazzani). A forum post, seen only in a search result, has new values set on 8 June 1665. No better source was
+  found for the day, and no text of an edict. Mulazzani says of 1554 to 1711 that "nessun editto adattato registrano gli annali monetarii".
+- **1700 and 1750:** Mulazzani has the filippo at 7 lire and then 7 lire 10, under a year each and no edict. An inventory at Voghera lists a printed petition of 1700
+  against an edict that lowered the coins, foreign ones above all. It gives neither the edict's day nor its figures.
+- **12 June 1723:** an edict on gold coins only ([transcribed](https://1496.gabrieleomodeo.it/peso-e-corso-delle-monete-doro-permesse-nello-stato-di-milano-dal-12-giugno-1723/)), with no earlier values to compare.
+
 ## What would improve it
 
-- The Milanese edicts (_gride_) from late 1534 to 1777, which raised the coins' value in lire. Motta's register ends in September 1534. Gnecchi's _Le monete di Milano_ gives values from the edicts of 1582 and 1683, but no dated step.
+- For X-ITM between 1650 and 1700: Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990), in print only. It should have the edicts behind the lira's largest fall (above).
 - An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403); infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks
