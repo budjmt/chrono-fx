@@ -374,7 +374,7 @@
 					<dd class="ending">
 						<CurrencyText text={ending.text} near={[c.id]} except={c.id} />
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						({#each ending.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+						({#each ending.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
 								href={s.url}
 								target="_blank"
 								rel="noopener noreferrer"
@@ -530,7 +530,7 @@
 			{#each notes as n (n.text)}<p>
 					<CurrencyText text={n.text} near={[c.id]} except={c.id} />
 					<!-- eslint-disable svelte/no-navigation-without-resolve -->
-					({#each n.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+					({#each n.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
 							href={s.url}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -567,7 +567,7 @@
 			{#each older as unit (unit.text)}<p>
 					<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
 					<!-- eslint-disable svelte/no-navigation-without-resolve -->
-					({#each unit.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+					({#each unit.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
 							href={s.url}
 							target="_blank"
 							rel="noopener noreferrer"

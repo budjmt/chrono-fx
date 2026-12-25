@@ -5262,7 +5262,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	SUR: {
 		file: 'Государственный казначейский билет СССР, 1 рубль образца 1961 г. Оборотная сторона--moneymuseum-by.jpg',
 		shape: 'note',
-		alt: '1 ruble note, 1961 (back)'
+		// The plain margin on the left would be taken for the whole note.
+		trim: false,
+		alt: '1 ruble note, 1961 (back; a specimen)'
 	},
 	// One coin of the infobox's group photo (Commons has no picture of a circulating one alone), the
 	// same denomination as XOF's. The gallery shows the whole photo.

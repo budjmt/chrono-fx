@@ -550,3 +550,9 @@ test('a few years of data on a long line can still be hovered', async ({ page })
 	});
 	expect(past).toBe(0);
 });
+
+test('a currency’s context notes and issuer show in its details', async ({ page }) => {
+	const dialog = await details(page, 'Chita', /^Details of Chita rouble/);
+	await expect(dialog).toContainText('State Bank, Chita branch, for Ataman Semenov’s government');
+	await expect(dialog).toContainText('the order “remained only on paper”');
+});

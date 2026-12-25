@@ -334,7 +334,12 @@ export function notesByCurrency(): Record<CurrencyId, CurrencyNote[]> {
 	for (const n of NOTES)
 		(out[n.id] ??= []).push({
 			text: n.text,
-			sources: n.cites.map((c) => ({ citation: c.citation, url: c.url }))
+			// Two passages of one page are one source.
+			sources: n.cites
+				.filter(
+					(c, i) => n.cites.findIndex((d) => d.citation === c.citation && d.url === c.url) === i
+				)
+				.map((c) => ({ citation: c.citation, url: c.url }))
 		});
 	return out;
 }
