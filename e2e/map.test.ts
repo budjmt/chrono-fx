@@ -1,14 +1,21 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect as expects, test, type Locator, type Page } from '@playwright/test';
 import { stubLiveRates, wcag } from './helpers.js';
 
-test.beforeEach(async ({ page }) => stubLiveRates(page));
+// Reading a year's borders, and drawing them, takes a busy machine longer than the usual 5 seconds.
+const expect = expects.configure({ timeout: 20_000 });
 
+test.beforeEach(async ({ page }) => {
+	test.slow();
+	await stubLiveRates(page);
+});
+
+/** The map's dialog, once the map is read and drawn. */
 async function openMap(page: Page) {
 	await page.goto('./');
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: /on the map|by place and year/ });
 	const map = dialog.getByRole('application');
-	await expect(map).toBeVisible();
+	await map.waitFor();
 	await still(map);
 	return { dialog, map };
 }
