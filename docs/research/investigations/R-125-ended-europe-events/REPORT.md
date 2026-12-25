@@ -210,7 +210,8 @@ Two events for the first Bosnian dinar (BAD) rest on Liganda's table alone: 30,0
   1994", and names no fixed rate. The two can both hold if the official rate stood while the market's fell (inference).
 - **Searched without success:** the World Bank's three other reports of 1996–97, the US Treasury's quarterly rates for March 1993 and December 1993 to
   September 1994, the European Commission's rates (none before mid-1994), court practice, the official gazette's site, and a journal article on the dinar's
-  name. The Treasury's lists for June and September 1993 gave a server error.
+  name. The Treasury's lists for [June](https://archive.org/details/treasuryreportin19932unit) and
+  [September 1993](https://archive.org/details/treasuryreportin19933unit), read on 2026-12-25, have no Bosnian rate either.
 
 ## Five more, from a fresh check of those with nothing to mark (2026-12-24)
 
@@ -248,9 +249,11 @@ pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observatione
   lost 21% of its silver by the ducatone and 17% by the filippo (derived). An edict of 18 September 1658 already complained that they passed for 6 lire 10 and 6 lire 5, so in part
   it followed the market. The ducatone's row prints the year as 1662. That is taken as a misprint: the filippo, the genovina, the Spanish real and the Roman testone all have
   22 July 1665. A forum post, seen only in a search result, has 8 June 1665.
-  - **The day has a second source.** Jacopetti, _Monete e prezzi a Cremona dal XVI al XVIII secolo_ (Annali della Biblioteca governativa di Cremona XV, 1962–64), p. 19: "venne emessa la grida del 22 luglio
-    1665". It made Cremona's long lira double the lira of the edicts. Pages 61 and 87 give the same day. A note on p. 85 has 22 July 1664 for what looks like the same edict, taken as a slip. Read in
-    [Google Books snippets](https://www.google.com/books/edition/_/uiA_AAAAIAAJ?gbpv=1&bsq=%2222%20luglio%201665%22) only, so it isn't cited in the app. It cites Tadisi's _Trattato_, pp. 69 and 94, not found online.
+  - **Who made the tables.** They are chapter XIII of a treatise that Argelati prints as by an "Anonimo Cremonese". Robolotti, [_Dei documenti storici e letterarj di Cremona_](https://archive.org/details/deidocumentistor00robo)
+    (p. 14 by its own reference), names the author as Ignazio Tadisi, whose autograph is dated 1736. The chapters Argelati prints give the edict's values, not its text.
+  - **There is no independent second source for the day (corrected 2026-12-25).** Jacopetti, _Monete e prezzi a Cremona dal XVI al XVIII secolo_ (Annali della Biblioteca governativa di Cremona XV, 1962–64), p. 19, has "venne emessa la
+    grida del 22 luglio 1665", but cites Tadisi's _Trattato_ (pp. 69 and 94), the same author. It adds that the edict made Cremona's long lira double the lira of the edicts. Read in
+    [Google Books snippets](https://www.google.com/books/edition/_/uiA_AAAAIAAJ?gbpv=1&bsq=%2222%20luglio%201665%22) only. Sitoni's separate list goes from 4 December 1664 to 23 September 1672 without it.
   - **The edict's text was not found.** The [printed edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13827) of the governor of the time, Ponze de Leon, go from 10 July to 13 August 1665 (pp. 110–112)
     without it, and a word search of [Google's copy](https://www.google.com/books/edition/_/OfjI3CMm6NIC?gbpv=1) finds no genovina in it. The event therefore stays at B.
 - **2 April 1678, a devaluation:** the filippo from 6 lire 10 (23 September 1672) to 7 lire, 7% less silver to the lira (derived). Sitoni's list has the same (p. 34). The ducatone's
@@ -273,9 +276,10 @@ Two printed edicts at the Biblioteca Digitale Lombarda agree with the tables: [3
 ## What would improve it
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
-  La Guardia, 1992), or in Tadisi's _Trattato_. Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
+  La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
 - An official source for Bosnia's rates of 1993. The likeliest is _Službeni list RBiH_ for 1993. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
-  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's
+  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. infobiro.ba, which has Bosnian news of the time, could not be reached. The ILO's
+  monthly table of UN rates for 1993 (search.ilo.org, `exchrates.pres_data`) is an unread lead: the host no longer answers, and the Wayback Machine's index was offline on 2026-12-25. Coats's
   _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks

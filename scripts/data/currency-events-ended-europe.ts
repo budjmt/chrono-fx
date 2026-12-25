@@ -1544,8 +1544,8 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		]
 	),
 	// Argelati's tables of the edicts. The ducatone's row has 1662 for the first, a misprint: the tables of
-	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665. So
-	// does Jacopetti's Monete e prezzi a Cremona (1962–64), p. 19 (R-125's report).
+	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665.
+	// The tables are Ignazio Tadisi's, of 1736 (R-125's report).
 	ended(
 		'X-ITM',
 		'1665-07-22',
