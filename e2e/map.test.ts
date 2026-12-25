@@ -75,15 +75,26 @@ test('the map shows a currency where and when it was used', async ({ page }) => 
 	await expect(map).toHaveAccessibleName(/used in 1950/);
 });
 
-test('a unit of account, which the map leaves out, has no link to it', async ({ page }) => {
+test('a unit of account is on the map only when chosen, over the countries that shared it', async ({
+	page
+}) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Browse currencies' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-	await dialog.getByRole('searchbox').fill('Transferable rouble');
-	await dialog.getByRole('button', { name: 'Details of Transferable rouble' }).click();
-	await expect(dialog.getByRole('button', { name: 'Soviet Union' })).toBeVisible();
-	await expect(dialog.getByRole('button', { name: 'Show on the map' })).toHaveCount(0);
+	const browser = page.getByRole('dialog', { name: 'Browse currencies' });
+	await browser.getByRole('searchbox').fill('ECU');
+	await browser.getByRole('button', { name: 'Details of European Currency Unit' }).click();
+	await browser.getByRole('button', { name: 'Show on the map' }).click();
+	const dialog = page.getByRole('dialog', { name: /on the map/ });
+	const map = dialog.getByRole('application');
+	await expect(map).toHaveAccessibleName(/used for reckoning in 1998: Belgium.*Spain/);
+	await expect(dialog.getByText(/^A unit of account: for reckoning sums/)).toContainText(
+		'Greece from 1984'
+	);
+	await setYear(dialog, '1983');
+	await expect(map).not.toHaveAccessibleName(/Greece/);
+	await dialog.getByRole('button', { name: 'All currencies' }).click();
+	await expect(dialog.getByRole('button', { name: /European Currency Unit/ })).toHaveCount(0);
 });
 
 /** Does `act`, and waits for the drawing to change. */

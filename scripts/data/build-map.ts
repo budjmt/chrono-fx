@@ -29,6 +29,7 @@ import {
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
 	LEFT_OUT,
+	MEMBERS,
 	NOT_DISPUTED,
 	NOT_DRAWN,
 	OWN_AREAS,
@@ -320,6 +321,14 @@ async function main() {
 	function uses(c: Currency): Use[] {
 		const [start, end] = [c.validFrom ?? -Infinity, c.validTo ?? Infinity];
 		const open = (to: Year) => (to === Infinity ? null : to);
+		const members = MEMBERS[c.id]?.places;
+		if (members)
+			return members.map(([place, from, to]) => ({
+				place,
+				from: Math.max(from, start),
+				to: open(Math.min(to ?? Infinity, end)),
+				dated: true
+			}));
 		// The catalogue's list, with a withdrawn code that CLDR has for the same money (YD, ZR).
 		const places = [
 			...c.issuers.filter((t) => !NOT_DRAWN[c.id]?.includes(t)),
@@ -620,6 +629,7 @@ async function main() {
 			{ file: '1886', from: 1886, to: LAST_SHAPES, source: 'cshapes' },
 			{ file: 'today', from: LAST_SHAPES + 1, to: null, source: 'natural-earth' }
 		],
+		notes: Object.fromEntries(Object.entries(MEMBERS).map(([id, m]) => [id, m.note])),
 		sources: sources()
 	};
 	const { json } = writeDataFile(resolve(OUT, 'use.json'), 'map', data);

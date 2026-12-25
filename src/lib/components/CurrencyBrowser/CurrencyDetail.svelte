@@ -312,7 +312,7 @@
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
-						{#if !BUNDLED_DATA && c.kind !== 'account'}<span class="on-map">
+						{#if !BUNDLED_DATA}<span class="on-map">
 								<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
 							</span>{/if}
 					</dd>

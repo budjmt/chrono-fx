@@ -22,6 +22,13 @@ export type Area = [shape: ShapeRef, from: Year, to: Year | null, approximate?: 
 /** A name and the last year it was in use; the last has none. */
 export type DatedName = [name: string, until: Year | null];
 
+/** What a currency's area stands for, where that isn't plain, with its source. */
+export interface MapNote {
+	text: string;
+	source: string;
+	url: string;
+}
+
 export interface MapData {
 	version: string;
 	generatedAt: string;
@@ -35,6 +42,8 @@ export interface MapData {
 	towns: { at: [lon: number, lat: number]; from: Year; names: DatedName[] }[];
 	/** The border files, by the years they are for. */
 	borders: { file: string; from: Year; to: Year | null; source: string }[];
+	/** What some areas stand for, by currency: units of account shared by several countries. */
+	notes: Record<CurrencyId, MapNote>;
 	sources: Source[];
 }
 
@@ -47,25 +56,33 @@ export const areasAt = (map: MapData, id: CurrencyId, year: Year): Area[] =>
 
 /**
  * The areas of currencies known by several codes, all under the one they are listed by (the Soviet
- * rouble's three, under SUR): `entry` gives it. Units of account, which nobody paid in, are left out.
+ * rouble's three, under SUR): `entry` gives it.
  */
 export function byEntry(
 	map: MapData,
-	entry: (id: CurrencyId) => Pick<Currency, 'id' | 'kind'> | undefined
+	entry: (id: CurrencyId) => Pick<Currency, 'id'> | undefined
 ): MapData {
 	const areas: Record<CurrencyId, Area[]> = {};
 	for (const [id, list] of Object.entries(map.areas)) {
 		const c = entry(id);
-		if (c && c.kind !== 'account') areas[c.id] = [...(areas[c.id] ?? []), ...list];
+		if (c) areas[c.id] = [...(areas[c.id] ?? []), ...list];
 	}
 	for (const list of Object.values(areas)) list.sort((a, b) => a[1] - b[1]);
 	return { ...map, areas };
 }
 
-/** Every currency with an area in a year, with its areas. */
-export function currenciesAt(map: MapData, year: Year): Map<CurrencyId, Area[]> {
+/**
+ * Every currency with an area in a year, with its areas, but for those `leftOut`: units of account,
+ * which nobody paid in, are shown only when chosen (W1).
+ */
+export function currenciesAt(
+	map: MapData,
+	year: Year,
+	leftOut: (id: CurrencyId) => boolean = () => false
+): Map<CurrencyId, Area[]> {
 	const out = new Map<CurrencyId, Area[]>();
 	for (const id of Object.keys(map.areas)) {
+		if (leftOut(id)) continue;
 		const areas = areasAt(map, id, year);
 		if (areas.length) out.set(id, areas);
 	}

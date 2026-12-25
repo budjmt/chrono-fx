@@ -47,18 +47,21 @@ function joined(id: CurrencyId, uses: PlaceUse[]): PlaceUse[] {
 
 /**
  * The places with the currencies known by several codes under the one they are listed by, as
- * `byEntry` has them on the map. Units of account are left out, and places left with nothing.
+ * `byEntry` has them on the map. Units of account are left out, but for the one `chosen`,
+ * and so are places left with nothing.
  */
 export function placesByEntry(
 	places: readonly TimelinePlace[],
-	entry: (id: CurrencyId) => Pick<Currency, 'id' | 'kind'> | undefined
+	entry: (id: CurrencyId) => Pick<Currency, 'id' | 'kind'> | undefined,
+	chosen?: CurrencyId
 ): TimelinePlace[] {
 	return places
 		.map((p) => {
 			const byId = new Map<CurrencyId, PlaceUse[]>();
 			for (const use of p.uses) {
 				const c = entry(use[0]);
-				if (c && c.kind !== 'account') byId.set(c.id, [...(byId.get(c.id) ?? []), use]);
+				if (c && (c.kind !== 'account' || c.id === chosen))
+					byId.set(c.id, [...(byId.get(c.id) ?? []), use]);
 			}
 			const uses = [...byId].flatMap(([id, list]) => joined(id, list));
 			return { ...p, uses: uses.sort((a, b) => a[1] - b[1] || end(b[2]) - end(a[2])) };

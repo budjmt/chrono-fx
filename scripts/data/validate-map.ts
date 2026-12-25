@@ -4,9 +4,6 @@ import { areasAt, bordersFor, nameIn, type MapData } from '../../src/lib/domain/
 import type { TimelinePlace } from '../../src/lib/domain/place-timeline.js';
 import type { Catalog, Year } from '../../src/lib/domain/types.js';
 
-/** Codes that aren't places on a map: the European Union as an issuer of units of account. */
-const NOT_PLACES = new Set(['EU']);
-
 export function checkMap(
 	map: MapData,
 	files: Record<string, Topology>,
@@ -34,7 +31,7 @@ export function checkMap(
 		today.has(ref) ? false : !drawn.get(ref)?.some(([a, b]) => a <= year && year <= b);
 
 	for (const c of catalog.currencies) {
-		if (!c.issuers.some((i) => !NOT_PLACES.has(i))) continue;
+		if (!c.issuers.length) continue;
 		if (!map.areas[c.id]) problems.push(`map ${c.id}: no area`);
 		for (let y = c.validFrom ?? now; y <= (c.validTo ?? now); y++) {
 			if (!areasAt(map, c.id, y).length) {
@@ -54,6 +51,8 @@ export function checkMap(
 				problems.push(`map ${id} ${ref}: no name in ${from}`);
 		}
 	}
+	for (const id of Object.keys(map.notes))
+		if (!map.areas[id]) problems.push(`map ${id}: a note, but no area`);
 	for (const { file, source } of map.borders) {
 		if (!files[file]) problems.push(`map: no file ${file}`);
 		if (!map.sources.some((s) => s.id === source && s.license))

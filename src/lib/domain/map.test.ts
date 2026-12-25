@@ -220,13 +220,34 @@ it('draws every country whole, with what it administers', () => {
 	expect(size('MY') / 329_334).toBeCloseTo(1, 1);
 });
 
-it('joins the codes of one currency, and leaves out units of account', () => {
+it('joins the codes of one currency', () => {
 	const catalog = read<Catalog>('core/catalog.json');
 	const index = new CurrencyIndex(catalog.currencies);
 	const joined = byEntry(map, (id) => index.entry(id));
 	expect(areasAt(joined, 'SUR', 1950).map((a) => a[0])).toEqual(['c:365']);
 	expect(joined.areas['X-SUL']).toBeUndefined();
-	expect(joined.areas.MXV).toBeUndefined();
+	const account = (id: string) => index.get(id)?.kind === 'account';
+	expect(currenciesAt(joined, 1995, account).has('MXV')).toBe(false);
+	expect(refs('MXV', 1995)).toEqual(['c:70']);
+});
+
+it('draws a unit of account over the countries that shared it', () => {
+	const names = (id: string, year: number) =>
+		refs(id, year)
+			.map((ref) => name(ref, year))
+			.sort();
+	const nine = names('X-EUA', 1976);
+	expect(nine).toHaveLength(9);
+	expect(names('XEU', 1983)).toEqual(nine);
+	// The drachma from 1984, the peseta and escudo from 1989; Austria, Finland and Sweden never.
+	expect(names('XEU', 1984).filter((n) => !nine.includes(n))).toEqual(['Greece']);
+	expect(names('XEU', 1998)).toHaveLength(12);
+	expect(names('X-TRR', 1964)).toHaveLength(8);
+	expect(names('X-TRR', 1973)).not.toContain('Cuba');
+	expect(names('X-TRR', 1974)).toContain('Cuba');
+	expect(names('X-TRR', 1977)).toHaveLength(10);
+	expect(map.areas.XDR).toBeUndefined();
+	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'XEU']);
 });
 
 describe('names of the time', () => {

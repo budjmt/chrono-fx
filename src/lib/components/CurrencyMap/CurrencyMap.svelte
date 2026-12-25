@@ -103,18 +103,18 @@
 		list: 'Every place and its money in one year'
 	};
 	const TITLES = { map: 'on the map', timeline: 'by place and year', list: 'by place' };
-	let timeline = $state.raw<TimelinePlace[]>();
+	let allPlaces = $state.raw<TimelinePlace[]>();
 	let timelineFailed = $state(false);
 	function loadTimeline() {
 		timelineFailed = false;
 		loadPlaces(fetch).then(
-			(d) => (timeline = placesByEntry(d.places, (id) => index.entry(id))),
+			(d) => (allPlaces = d.places),
 			() => (timelineFailed = true)
 		);
 	}
 	function show(as: typeof shownAs) {
 		shownAs = as;
-		if (as !== 'map' && !timeline) loadTimeline();
+		if (as !== 'map' && !allPlaces) loadTimeline();
 	}
 	/** A row's name: a country's of today, whatever the year. */
 	const rowName = (ref: ShapeRef) =>
@@ -128,6 +128,15 @@
 	// ── The year ─────────────────────────────────────────────────────────────
 	let year = $state<Year>(NOW);
 	const currency = $derived(id ? index.entry(id) : undefined);
+	/** Units of account are shown only when chosen: nobody paid in them (W1). */
+	const isAccount = (c: CurrencyId) => index.get(c)?.kind === 'account';
+	const account = $derived(currency?.kind === 'account');
+	const verb = $derived(account ? 'used for reckoning' : 'used');
+	const note = $derived(currency && map?.notes[currency.id]);
+	const chosenUnit = $derived(account ? currency?.id : undefined);
+	const timeline = $derived(
+		allPlaces && placesByEntry(allPlaces, (c) => index.entry(c), chosenUnit)
+	);
 	const span = $derived.by((): [Year, Year] => {
 		if (!map) return [NOW, NOW];
 		if (currency) return yearsOf(map, currency.id, NOW) ?? [NOW, NOW];
@@ -248,7 +257,7 @@
 	const used = $derived.by((): [Currency, Area[]][] => {
 		if (!map) return [];
 		if (currency) return [[currency, areasAt(map, currency.id, year)]];
-		return [...currenciesAt(map, year)]
+		return [...currenciesAt(map, year, isAccount)]
 			.map(([c, areas]): [Currency | undefined, Area[]] => [index.get(c), areas])
 			.filter((x): x is [Currency, Area[]] => !!x[0])
 			.sort((a, b) => byStatusThenName(a[0], b[0]));
@@ -270,7 +279,7 @@
 	const others = $derived(
 		!map || !currency
 			? []
-			: [...currenciesAt(map, year).values()]
+			: [...currenciesAt(map, year, isAccount).values()]
 					.flat()
 					.filter(([ref, , , approximate]) => ref.startsWith('r:') && !approximate)
 					.map(([ref]) => ref)
@@ -402,7 +411,7 @@
 	const title = $derived(`${currency ? currency.name : 'Currencies'} ${TITLES[shownAs]}`);
 	const summary = $derived(
 		currency
-			? `Map of where the ${currency.name} was used in ${formatYear(year)}: ${places.map((p) => p.name).join(', ') || 'nowhere mapped'}`
+			? `Map of where the ${currency.name} was ${verb} in ${formatYear(year)}: ${places.map((p) => p.name).join(', ') || 'nowhere mapped'}`
 			: `Map of the ${used.length} currencies used in ${formatYear(year)}`
 	);
 	const years = (from: Year, to: Year | null) =>
@@ -612,7 +621,17 @@
 				<div class="list">
 					{#if currency}
 						{#if currency.issuedBy}<p class="hint">Issued by {currency.issuedBy.text}.</p>{/if}
-						<h3>Used in {formatYear(year)}</h3>
+						{#if account}
+							<p class="hint">
+								A unit of account: for reckoning sums, not for paying them.
+								{#if note}
+									{note.text}
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+									<a href={note.url} target="_blank" rel="noopener noreferrer">{note.source}</a>
+								{/if}
+							</p>
+						{/if}
+						<h3>{account ? 'Used for reckoning' : 'Used'} in {formatYear(year)}</h3>
 						{#if places.length}
 							<ul class="places">
 								{#each places as p (p.ref)}
@@ -799,6 +818,9 @@
 	}
 	.hint {
 		margin: 0;
+	}
+	.list .hint {
+		margin-bottom: 0.6rem;
 	}
 	.links {
 		display: flex;

@@ -2,7 +2,7 @@
  * Shapes for the map's areas that a country code doesn't settle (docs/spec.md §4.6): which states
  * of 1886–2011 a code stands for, and the parts of countries that some currencies were named for.
  */
-import type { ShapeRef } from '../../src/lib/domain/map.js';
+import type { MapNote, ShapeRef } from '../../src/lib/domain/map.js';
 import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
 
 /** The app's own codes for areas that ISO 3166-2 has in parts, or not at all. */
@@ -469,6 +469,69 @@ export const ALSO: Record<
 		['t:EH', 1976, 2011, true],
 		[`r:${SAHARA_EAST}`, 2012, null, true]
 	]
+};
+
+const BASKET: [place: string, from: Year, to: Year | null][] = [
+	'BE',
+	'DE',
+	'DK',
+	'FR',
+	'GB',
+	'IE',
+	'IT',
+	'LU',
+	'NL'
+].map((place) => [place, 1975, null]);
+
+/**
+ * Units of account shared by several countries, which their issuer alone doesn't give: the countries
+ * and years (the user, 2026-12-25), and what the area stands for, said beside the map.
+ */
+export const MEMBERS: Record<
+	CurrencyId,
+	{ places: [place: string, from: Year, to: Year | null][]; note: MapNote }
+> = {
+	// Council Decision 75/250/EEC, art. 1: "the sum of the following amounts in the currencies of the
+	// Member States": mark, sterling, French franc, lira, guilder, Belgian and Luxembourg francs,
+	// Danish krone and Irish pound.
+	'X-EUA': {
+		places: BASKET,
+		note: {
+			text: 'Shown over the countries whose currencies made up its value.',
+			source: 'Council Decision 75/250/EEC, art. 1',
+			url: 'https://eur-lex.europa.eu/eli/dec/1975/250/oj'
+		}
+	},
+	// The same nine at first (Regulation 3180/78, art. 1). The drachma "with effect from 17 September
+	// 1984" (Regulation 2626/84, art. 1); the peseta and escudo "with effect from 21 September 1989"
+	// (Regulation 1971/89, art. 1). Regulation 3320/94, art. 1, lists the same twelve: Austria, Finland and
+	// Sweden joined the Union in 1995, but their currencies were never in it.
+	XEU: {
+		places: [...BASKET, ['GR', 1984, null], ['ES', 1989, null], ['PT', 1989, null]],
+		note: {
+			text: 'Shown over the countries whose currencies made up its value: nine at first, with Greece from 1984 and Spain and Portugal from 1989.',
+			source: 'Council Regulation (EC) No 3320/94, art. 1',
+			url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R3320'
+		}
+	},
+	// The eight governments of the agreement of 22 October 1963 (Czechoslovak parliamentary print 169);
+	// the bank "was joined also later by Cuba (1974) and Vietnam (1977)" (Kaliński and Dwilewicz, p. 174).
+	'X-TRR': {
+		places: [
+			...['BG', 'CZ', 'DD', 'HU', 'MN', 'PL', 'RO', 'SU'].map((place): [string, Year, null] => [
+				place,
+				1964,
+				null
+			]),
+			['CU', 1974, null],
+			['VN', 1977, null]
+		],
+		note: {
+			text: 'Shown over the members of Comecon’s bank, whose trade with each other was settled in it: eight at first, with Cuba from 1974 and Vietnam from 1977.',
+			source: 'Kaliński and Dwilewicz (2014), p. 174',
+			url: 'https://doi.org/10.5771/9783845254227_169'
+		}
+	}
 };
 
 /** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't hatched over the whole. */

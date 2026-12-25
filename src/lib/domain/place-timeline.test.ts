@@ -63,7 +63,8 @@ describe('the rows', () => {
 		expect(inUse('t:US', 1900)).toContain('USD');
 		// A rough border puts a part of Hong Kong in China.
 		expect(inUse('t:HK', 1980)).toEqual(['HKD']);
-		expect(inUse('t:FR', 1980)).toEqual(['FRF']);
+		// The ECU is left out by the app until it is chosen (placesByEntry).
+		expect(inUse('t:FR', 1980)).toEqual(['FRF', 'XEU']);
 	});
 });
 
@@ -83,6 +84,13 @@ describe('placesByEntry', () => {
 			(id) => (id === 'UNIT' ? { id, kind: 'account' } : { id: 'NEW', kind: 'national' })
 		);
 		expect(p!.uses).toEqual([['NEW', 1900, null]]);
+	});
+
+	it('keeps the unit of account that is chosen', () => {
+		const entry = (id: string) => ({ id, kind: 'account' as const });
+		const places = [place([['ECU', 1979, 1998]]), place([['UDI', 1995, null]])];
+		expect(placesByEntry(places, entry)).toEqual([]);
+		expect(placesByEntry(places, entry, 'ECU').map((p) => p.uses)).toEqual([[['ECU', 1979, 1998]]]);
 	});
 });
 
