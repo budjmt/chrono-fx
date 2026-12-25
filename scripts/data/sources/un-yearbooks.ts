@@ -1644,6 +1644,16 @@ export const CPI_JOINS: Record<string, CpiJoin> = {
 		note: 'No index covers Poland year by year in 1940–44. Prices up to 1939 are joined to those from 1945 by the UN’s index for Warsaw, which has both sides of the war on one base: 1945 was 77.5 times 1938. Its 1945 covers part of the year. The Polish statistical office’s index of free-market prices has 87 times.'
 	},
 	// R-135, the user's decision of 2026-12-20: 99 in 1957 and 101 in 1960 (un-syb-14, p. 483).
+	// R-020, proposed 2026-12-24. The yearbook of 1956, table 16, pp. 78–79, prices 80 goods in state shops in
+	// both 1939 (old leva) and 1952 (new leva). The geometric mean of the 80 ratios, at 25 old leva a new
+	// one, is 12.78 (food 11.98, other goods 13.59; the median 13.64); derived. Through this join 1952 is
+	// 2.0 times 1947; the chart of Simeonova-Ganeva et al. (2023, p. 248) reads about 1.7.
+	BG: {
+		at: 1952,
+		years: [1939, 1952],
+		ratio: 12.78,
+		note: 'No index spans the war and the currency reform of 1952. Prices up to 1947 are joined to those from 1952 by the state-shop prices of 80 goods in Bulgaria’s yearbook for 1956: what cost 100 old leva in 1939 cost about 51 new ones, or 1,280 old, in 1952. The goods are not weighted, and a published chart suggests about 15% less, so treat a result across 1948–51 as rough.'
+	},
 	// R-078: the geometric mean over 22 goods priced in Shanghai in both years (19,135.9 old renminbi for
 	// one fabi of 1937), in fabi. The user chose to join them, at D (2026-12-17).
 	CN: {

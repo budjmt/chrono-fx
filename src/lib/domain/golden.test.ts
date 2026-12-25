@@ -3054,7 +3054,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
-			['BG', 1887, 1947, 1952],
 			['RO', 1921, 1947, 1961],
 			['RU', 1853, 1923, 1953],
 			['CU', 1903, 1957, 1970]
@@ -6708,7 +6707,10 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		near(ratio('BG', 1952, 1953), 0.932, 1e-5);
 		expect(at('BG', 1952).tier).toBe('C');
 		expect(at('BG', 1951).value ?? null).toBeNull();
-		expect(history.cpi.BG!.breaks).toEqual([1952]);
+		// Joined to 1939 by 80 goods' prices in the same yearbook (pp. 78–79): 12.78 times, in old leva.
+		expect(history.cpi.BG!.breaks).toBeUndefined();
+		near(ratio('BG', 1939, 1952), 12.78, 1e-4);
+		expect(run(100, 'BGO', 1939, 'BGN', 2020)).toMatchObject({ ok: true, tier: 'D' });
 	});
 
 	it('gives Greece Mitrofanis’s price index before 1914 (R-007)', () => {
