@@ -5,8 +5,8 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 111 events: 105 in 63 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 38 devaluations, 10 suspensions of payment in coin, 6 floats, 4 revaluations and three
-changes of standard. Of these, 31 are tier A, 78 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 113 events: 107 in 63 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 40 devaluations, 10 suspensions of payment in coin, 6 floats, 4 revaluations and three
+changes of standard. Of these, 31 are tier A, 80 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
 The other 13 have none. The reasons are below: for 12 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
@@ -72,6 +72,7 @@ Nothing found:
 | Arnold (1937) | The chervonets | Short quotes |
 | Motta (1893 on), a register of the Milanese mint's documents, Wikisource | The Milanese lira, 1400–1465 | Public domain text; CC BY-SA |
 | _Latvijas Vēstnesis_, the official gazette, on the history of Latvia's money | The Latvian rouble | Short quotes |
+| Argelati (ed.), _De monetis Italiae_, vol. II (1750), archive.org | The Milanese lira, 1665 and 1678 | Public domain |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
 | Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
@@ -237,25 +238,35 @@ Three of the sixteen reasons were wrong.
 - **X-XTF, searched again:** the forced currency of the Livorno discount bank's notes in the late 1840s is described without a date, and covered one bank's notes.
 - **X-ESE, searched again:** nothing dated on a suspension.
 
-## Milan's edicts from 1534 to 1777: nothing firm (2026-12-24)
+## Milan's edicts from 1534 to 1777 (2026-12-24)
 
-No event was added. What was read, so that it need not be read again:
+Argelati's _De monetis Italiae_, [vol. II](https://archive.org/details/demonetisitaliae02unse) (1750), prints tables of what each edict had each coin pass for ("Excerpta ex Cod. Ms.",
+pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observationes monetariae", from p. 33 on). Both were read on the page images. They give two events:
 
-- **1608 to 1614, no real step.** Two printed general edicts are online at the Biblioteca Digitale Lombarda:
-  [30 July 1609](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13833) and [24 January 1614](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-23942). The
-  first speaks of the "abbassamento del prezzo delle monete fatto con la passata grida de' 18. Giugno dell'anno passato", so one of 18 June 1608. That one brought market prices
-  back towards the official ones. The second has the Milanese ducatone at 5 lire 15 soldi, as Mulazzani has the scudo in 1608; in 1582 it was 5 lire 13. The page of the 1609 edict
-  that should have Milan's own coins would not load, so its ducatone was not read.
-- **1650 to 1672, the largest fall:** 105.476 grains of silver to 80.500 (Mulazzani). A forum post, seen only in a search result, has new values set on 8 June 1665. No better source was
-  found for the day, and no text of an edict. Mulazzani says of 1554 to 1711 that "nessun editto adattato registrano gli annali monetarii".
+- **22 July 1665, a devaluation:** the ducatone from 5 lire 15 soldi (1608, confirmed in 1622) to 7 lire 5, and the filippo from 5 lire 6 (1657) to 6 lire 7 soldi 6 denari. The lira
+  lost 21% of its silver by the ducatone and 17% by the filippo (derived). An edict of 18 September 1658 already complained that they passed for 6 lire 10 and 6 lire 5, so in part
+  it followed the market. The ducatone's row prints the year as 1662. That is taken as a misprint: the filippo, the genovina, the Spanish real and the Roman testone all have
+  22 July 1665. A forum post, seen only in a search result, has 8 June 1665.
+- **2 April 1678, a devaluation:** the filippo from 6 lire 10 (23 September 1672) to 7 lire, 7% less silver to the lira (derived). Sitoni's list has the same (p. 34). The ducatone's
+  7 lire 15 is dated 3 August 1678.
+
+**Left out:**
+
+- **Small moves in silver:** 1608 (the ducatone from 5 lire 13 to 5 lire 15), 1657 (the filippo from 5 lire to 5 lire 6, the ducatone not named), 1672 (the filippo up 2%), 1683
+  (the ducatone from 7 lire 15 to 8 lire, the filippo unchanged), 1729 and 1737 (both 3% or less).
+- **5 October 1538 and 1 February 1539:** the gold scudo set at 112 soldi, then called down to 108. The old rates were brought back in March 1539 except for payments to the state.
+- **Gold alone:** the edicts of 1641 to 1664 that Sitoni lists raise gold coins. The only new value for silver in them is the filippo's of 1657.
 - **1700 and 1750:** Mulazzani has the filippo at 7 lire and then 7 lire 10, under a year each and no edict. An inventory at Voghera lists a printed petition of 1700
-  against an edict that lowered the coins, foreign ones above all. It gives neither the edict's day nor its figures.
-- **12 June 1723:** an edict on gold coins only ([transcribed](https://1496.gabrieleomodeo.it/peso-e-corso-delle-monete-doro-permesse-nello-stato-di-milano-dal-12-giugno-1723/)), with no earlier values to compare.
+  against an edict that lowered the coins, without its day or figures. Argelati's tables end in 1737.
+- **12 June 1723:** an edict on gold coins only ([transcribed](https://1496.gabrieleomodeo.it/peso-e-corso-delle-monete-doro-permesse-nello-stato-di-milano-dal-12-giugno-1723/)).
+
+Two printed edicts at the Biblioteca Digitale Lombarda agree with the tables: [30 July 1609](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13833), which refers to the one of
+18 June 1608, and [24 January 1614](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-23942), with the ducatone at 5 lire 15.
 
 ## What would improve it
 
-- For X-ITM between 1650 and 1700: Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990), in print only. It should have the edicts behind the lira's largest fall (above).
-- An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403); infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
+- For X-ITM: the text of the edict of 22 July 1665. Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may have it; archive.org has a scan, for registered borrowers only.
+- An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403) and asks for a human check in a browser; infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks
 

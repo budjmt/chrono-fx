@@ -2771,6 +2771,19 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	argelati: {
+		id: 'event-argelati-1750',
+		name: 'Argelati, De monetis Italiae, vol. II (1750)',
+		url: BOOKS['argelati-1750-2'].url,
+		ref: {
+			type: 'book',
+			author: 'Argelati, F. (ed.)',
+			date: '1750',
+			title: 'De monetis Italiae variorum illustrium virorum dissertationes, vol. II',
+			url: BOOKS['argelati-1750-2'].url,
+			retrieved: '2026-12-24'
+		}
+	},
 	mulazzani: {
 		id: 'event-mulazzani-1888',
 		name: 'Mulazzani, Studii economici sulle monete di Milano (1888)',
@@ -2804,6 +2817,7 @@ const officialSource = (cite: Citation): string => {
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
 	if (id.startsWith('itwikisource-motta-')) return OFFICIAL_SOURCES.motta!.id;
+	if (id === 'argelati-1750-2') return OFFICIAL_SOURCES.argelati!.id;
 	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;
 	if (
 		[

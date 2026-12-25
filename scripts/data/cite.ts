@@ -6849,6 +6849,26 @@ export const BOOKS = {
 	},
 	// The florin at 3 Pisan lire in 1340 (R-079). The scan's own text layer reads the long s as f;
 	// read by OCR in old Italian.
+	// R-125: what Milan's edicts had its silver coins pass for, 1583–1737, from an old manuscript. The scan's
+	// text layer garbles the tables on pp. 219 and 221: the fixes restore the rows quoted, from the page
+	// images. The volume is paged in several runs; the offset is for this one.
+	'argelati-1750-2': {
+		citation:
+			'Argelati, F. (ed.) (1750). De monetis Italiae variorum illustrium virorum dissertationes, vol. II. Milan: Regia Curia',
+		url: 'https://archive.org/details/demonetisitaliae02unse',
+		file: '.cache/books/argelati-1750-2.pdf',
+		offset: 12,
+		fixes: [
+			['1*08. 18. Giugno . - - - - I. 5 15.—', '1608. 18. Giugno - - - - - l. 5. 15. --'],
+			['i552. 22. Luglio - - - - - 1. 7. 5. —', '1662. 22. Luglio - - - - - l. 7. 5. --'],
+			['1578. 3. Agofto - - - - - 1. 7. 15 —', '1678. 3. Agosto - - - - - l. 7. 15 --'],
+			['l’abufo di fpenderlo a lir. 6. 5.', 'l’abuso di spenderlo a lir. 6. 5.'],
+			['{657. 19. Giugno', '1657. 29. Giugno - - - - l. 5. 6. --'],
+			['166$. 22. Luglio - * \n- - I. \n6. 7.', '1665. 22. Luglio - - - - l. 6. 7. 6'],
+			['1672 25. Setrembre \n. - 1. \n6. 10.', '1672 23. Settembre - - - l. 6. 10. --'],
+			['1678. 2. Aprile - - \n• » 1. \n7.', '1678. 2. Aprile - - - - l. 7. --. --']
+		]
+	},
 	'carli-1754': {
 		citation:
 			'Carli, G. R. (1754). Delle monete e dell’instituzione delle zecche d’Italia, vol. I. L’Aia [Venice]',

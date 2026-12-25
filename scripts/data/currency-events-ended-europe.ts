@@ -1543,6 +1543,46 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 			d('itwikisource-motta-1894', 'El ducato de la testa ducale et venetiano bono lib. iiij s. ij')
 		]
 	),
+	// Argelati's tables of the edicts. The ducatone's row has 1662 for the first, a misprint: the tables of
+	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665.
+	ended(
+		'X-ITM',
+		'1665-07-22',
+		'devaluation',
+		'B',
+		'The silver ducatone was called up from 5 lire 15 soldi to 7 lire 5, and the filippo from 5 lire 6 to 6 lire 7½. Both had been passing for more since the 1650s.',
+		[
+			b(
+				'argelati-1750-2',
+				221,
+				'1657. 29. Giugno - - - - l. 5. 6.',
+				'l’abuso di spenderlo a lir. 6. 5.',
+				'1665. 22. Luglio - - - - l. 6. 7. 6'
+			),
+			b(
+				'argelati-1750-2',
+				219,
+				'1608. 18. Giugno - - - - - l. 5. 15.',
+				'1662. 22. Luglio - - - - - l. 7. 5.'
+			)
+		]
+	),
+	ended(
+		'X-ITM',
+		'1678-04-02',
+		'devaluation',
+		'B',
+		'The silver filippo was called up from 6 lire 10 soldi to 7 lire, its official value until 1729. The ducatone was at 7 lire 15 by August.',
+		[
+			b(
+				'argelati-1750-2',
+				221,
+				'1672 23. Settembre - - - l. 6. 10.',
+				'1678. 2. Aprile - - - - l. 7.'
+			),
+			b('argelati-1750-2', 219, '1678. 3. Agosto - - - - - l. 7. 15')
+		]
+	),
 	// Mulazzani's other figures are for sample years, not the dates of the edicts.
 	ended(
 		'X-ITM',
