@@ -2772,6 +2772,36 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(link('ITL', 'X-LYM')).toMatchObject({ ratio: 1, informational: true });
 	});
 
+	it('values the rouble used in Transnistria, with prices of its own (R-162)', () => {
+		const table: [string, number, number, string][] = [
+			['X-MDK', 1994, 1945.2, 'D'], // December alone
+			['X-MDK', 1996, 410_083, 'C'],
+			['X-MDK', 1998, 1_090_000, 'D'], // the rate of trade; officially about 746,000
+			['X-MDK', 1999, 3_336_096, 'D'], // the auctions; officially 1,131,000
+			['X-MDK', 2000, 4_593_000, 'D'], // prices more than doubled
+			['X-MDR', 2001, 5.7225, 'A'],
+			['X-MDR', 2007, 8.3981, 'A'],
+			['X-MDR', 2016, 11.259, 'C'], // held down
+			['X-MDR', 2025, 16.1, 'A']
+		];
+		for (const [id, y, perUsd, tier] of table) {
+			const r = run(1, 'USD', y, id, y, 'cti');
+			near(amount(r), perUsd, 1e-4);
+			expect(r, `${id} ${y}`).toMatchObject({ tier });
+		}
+		const link = (from: string, to: string) =>
+			history.lineage.find((x) => x.from === from && x.to === to)!;
+		expect(link('X-MDK', 'X-MDR')).toMatchObject({ ratio: 1e6, date: '2001-01-01', tier: 'A' });
+		expect(link('RUR', 'X-MDK')).toMatchObject({ ratio: 100, informational: true });
+		// The statistical service's own index, not Moldova's: 1997 to 2025.
+		const c = history.cpi['MD-SN']!;
+		expect(history.economies['MD-SN']).toEqual({ name: 'Transnistria' });
+		expect([c.start, c.start + c.values.length - 1]).toEqual([1997, 2025]);
+		// 2024's mean month is 103.2908% of December 2023, 2025's 109.1658% of December 2024 (105.35).
+		near(amount(run(1, 'X-MDR', 2024, 'X-MDR', 2025, 'itc')), (1.0535 * 109.1658) / 103.2908, 1e-4);
+		expect(run(1, 'X-MDK', 1995, 'X-MDR', 2010, 'itc').ok).toBe(false);
+	});
+
 	it('values four more, and fills years of the won, the kip and Yugoslavia’s money (R-024)', () => {
 		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
 		const table: [string, number, string, number, string][] = [

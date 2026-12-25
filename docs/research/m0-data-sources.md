@@ -3686,6 +3686,22 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), and 1920 the same way (p. 136). January and February 1919 are the old
   monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).
 
+## Transnistria's rouble (2026-12-25, R-162; for the user's decision on the terms)
+
+Two currencies, `X-MDK` (1994–2000) and `X-MDR` (from 2001; 1 = 1,000,000 of the old), in `sources/transnistria.ts`, with prices of their own (`MD-SN`), not joined to Moldova's.
+
+- **Rates, roubles to the dollar.** The Transnistrian Republican Bank's yearly averages, A, for 2000–25 (2000 is D by the rule for high inflation). Those of 2001 and 2002 are the mean of the months (derived). 2015 and 2016 are C: the bank wrote later that the rate was held down
+  and that dollars were mostly bought for cash (bulletin 228, 2018, pp. 37–39).
+- **1995–97:** commercial banks' average rates, from the World Bank's report 17886-MD (1998), table 4.1, p. 17. D, C and B, as the dollar rose about 70 times in 1995 and 2.5 times in 1996. **1994** is December's official average alone, D.
+- **1998 and 1999 use the rate of trade, D.** The official rates, 746,000 (derived) and 1,131,000, are in the notes. 1998 is 1,090,000: 650,000 to mid-March and 1,200,000 after (World Bank, p. 17), if that held to December (derived).
+  1999 is 3,336,000, the mean of the bank's own auctions from July to December (bulletin 8, pp. 2–3).
+- **Prices 1997–2025:** the consumer price index of Transnistria's statistical service, which the bank republishes by month over the December before; chained and averaged by year (derived). 1997 and 1999 are B: the first is worked back
+  from yearly changes, the second partly in whole per cent.
+- **1995–96 have no prices.** The bank has them rising 401 and 5.5 times from December to December, the World Bank about 134 and 3.3 times (10.4% a month), both from the same service.
+- **Current rate:** the bank's official rate, A, fetched by `pnpm data:rates` only.
+- **How it is shown:** used in “Transnistria”, a place of its own in the country filter, as Tibet is (R-119): under Moldova the app would have named Moldova as the issuer. A search for “Moldova” finds it. No flag, and no Wikipedia text, as the article's first lines are about status.
+- **Terms:** © Transnistrian Republican Bank, no terms of reuse stated. The World Bank's report is © World Bank. Figures are cited as facts, with short quotes.
+
 ## Iceland, Colombia's silver peso and Romania's prices (2026-12-25, R-014, R-020)
 
 **Iceland 1922–25.** Statistics Iceland's _Tölfræðihandbók 1984_ (table XIII-18, p. 186, read on the [page image](https://timarit.is/page/6644986) in a browser, as the site refuses scripts) has the yearly average gold value of 100 krónur, from

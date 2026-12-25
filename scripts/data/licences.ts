@@ -723,6 +723,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		licence: 'Each document’s own; facts cited, with short quotes',
 		read: 'Many publishers: each event names its document. The BIS’s reports are free to reuse with the source cited (bis.org/about/terms-conditions)',
 		ids: ['event-central-banks']
+	},
+	{
+		licence: '© Transnistrian Republican Bank; no terms of reuse found. Facts cited',
+		read: 'cbpmr.net, 2026-12-24: the footer has «Все права защищены © 1999-2026»; no page on reuse was found',
+		ids: ['lineage-prb-history']
 	}
 ];
 

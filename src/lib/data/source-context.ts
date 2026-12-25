@@ -80,6 +80,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
+	'prb-official': {
+		group: 'rates',
+		tier: 'A',
+		context:
+			'The rouble used in Transnistria, at the official rate of the bank that issues it; none of the other sources has it. It is read when the site is built, not live, and its own date is shown.'
+	},
 	'bcc-floating': {
 		group: 'rates',
 		tier: 'C',
@@ -3436,6 +3442,24 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'The central bank’s history of money in Croatia, for the official rate of four krone to the dinar from January 1920 until the krone was withdrawn.'
+	},
+	'prb-fx': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'The rouble used in Transnistria, by year since 2000, from the bank that issues it. Its official rate was held far below the market’s in 1998 and 1999, so the app uses the price at the bank’s currency auction for 1999 and another source for 1998.'
+	},
+	'wb-transnistria-1998': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What commercial banks in Transnistria charged for a dollar in 1995–97, and the fall of the rouble in March 1998, from a World Bank report of that year.'
+	},
+	'prb-cpi': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Prices in Transnistria by month, from its own statistical service. They are kept apart from Moldova’s, which has no figures for the area. The years before 1997 are left out, as the reports of them disagree.'
 	},
 	'edvinsson-2010-ch5': {
 		group: 'fx',

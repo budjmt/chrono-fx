@@ -4,12 +4,13 @@
  * bundled at build time, per currency. The Sudanese pound comes first from Rate Sudan's parallel
  * market, live or bundled if recent enough, and only then from the official quotes. A monthly
  * market rate bundled at build time comes before an official quote while it is recent
- * (monthly-market.ts).
+ * (monthly-market.ts). The rouble used in Transnistria is only ever bundled (prb.ts).
  */
 import { daysBetween, utcStamp } from '#lib/domain/period.js';
 import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
 import { isFreshMonthly, MONTHLY_SOURCES } from './monthly-market.js';
 import { mergeRates, type ProviderRates } from './merge.js';
+import { isFreshPrb, PRB_CURRENCY } from './prb.js';
 import {
 	fromFawazahmed0,
 	fromFrankfurter,
@@ -57,7 +58,7 @@ export async function loadLiveRates(
 	}
 
 	const lacking = (p?: ProviderRates) =>
-		[...opts.wanted].some((c) => c !== 'USD' && !p?.rates.has(c));
+		[...opts.wanted].some((c) => c !== 'USD' && c !== PRB_CURRENCY && !p?.rates.has(c));
 	if (lacking(providers[0])) {
 		try {
 			providers.push(await fromFawazahmed0(fetch, opts));
@@ -110,7 +111,8 @@ export async function loadLiveRates(
 			continue;
 		}
 		snapshot.rates[code] = old;
-		stale.push(code);
+		// No provider has it live, so a recent one isn't marked stale; its own date is shown.
+		if (!isFreshPrb(old, stamp.today)) stale.push(code);
 		const src = opts.fallback?.sources.find((s) => s.id === old.source);
 		if (src && !sources.has(src.id)) sources.set(src.id, src);
 	}

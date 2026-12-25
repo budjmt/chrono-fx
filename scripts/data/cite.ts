@@ -6185,6 +6185,63 @@ export const BOOKS = {
 	// The Bundesbank's notes on each currency in its exchange-rate statistics (R-062, R-024). Revised
 	// from time to time, so pages can move: this copy is of 2025-11-05. Cited by PDF page.
 	// R-024, 2026-12-24.
+	// Transnistria's rouble (R-162, 2026-12-25). The bulletins are zip files on the bank's site.
+	'prb-history': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Денежные знаки Приднестровской Молдавской Республики [chronology of the money of Transnistria]',
+		url: 'https://www.cbpmr.net/data/History.pdf',
+		file: '.cache/books/prb-history.pdf',
+		offset: 0
+	},
+	'prb-vestnik-8-2000': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Вестник, no. 1 (8), January 2000',
+		url: 'https://www.cbpmr.net/data/prbvp08.zip',
+		file: '.cache/books/prb-vestnik-8-2000.pdf',
+		offset: 0
+	},
+	'prb-vestnik-10-2000': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Вестник, no. 10, 2000',
+		url: 'https://www.cbpmr.net/data/prbvp10.zip',
+		file: '.cache/books/prb-vestnik-10-2000.pdf',
+		offset: 0
+	},
+	'prb-vestnik-20-2001': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Вестник, no. 20 (1’2001)',
+		url: 'https://www.cbpmr.net/data/prbvp20.zip',
+		file: '.cache/books/prb-vestnik-20-2001.pdf',
+		offset: 0
+	},
+	'prb-vestnik-32-2002': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Вестник, no. 32, 2002',
+		url: 'https://www.cbpmr.net/data/prbvp32.zip',
+		file: '.cache/books/prb-vestnik-32-2002.pdf',
+		offset: 0
+	},
+	'prb-vestnik-228-2018': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Вестник, no. 5’2018 (228), “Макроэкономика”',
+		url: 'https://www.cbpmr.net/data/prbvd228-5.pdf',
+		file: '.cache/books/prb-vestnik-228-2018.pdf',
+		offset: -30
+	},
+	'prb-fx-2004-2007': {
+		citation:
+			'Приднестровский республиканский банк (Transnistrian Republican Bank). Производные показатели валютного курса в 2004–2007 гг. [rates of exchange]',
+		url: 'https://www.cbpmr.net/data/ppvk_2004_2007_d.pdf',
+		file: '.cache/books/prb-fx-2004-2007.pdf',
+		offset: 0
+	},
+	'wb-transnistria-1998': {
+		citation:
+			'World Bank (1998). Republic of Moldova: Economic Review of the Transnistria Region. Report no. 17886-MD',
+		url: 'https://documents1.worldbank.org/curated/en/492631468773991051/pdf/multi0page.pdf',
+		file: '.cache/books/wb-transnistria-1998.pdf',
+		offset: 10
+	},
 	'edvinsson-2010-ch5': {
 		citation:
 			'Edvinsson, R. (2010). “Foreign exchange rates in Sweden 1658–1803”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden, vol. 1). Stockholm: Ekerlids and Sveriges Riksbank',

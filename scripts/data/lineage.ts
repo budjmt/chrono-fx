@@ -38,6 +38,7 @@ import {
 } from './cite.js';
 import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
+import { PRB_CHRONOLOGY_1994, PRB_CHRONOLOGY_2001 } from './sources/transnistria.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
@@ -6141,6 +6142,16 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The Congo’s ordinance of 9 January 1963 took Katanga’s francs as its own, one for one, though Katanga’s official rate had been 50 to the dollar and the Congo’s 64. Each converts by its own value, not through this link.'
+	}),
+	// R-162. The first is display only.
+	link('RUR', 'X-MDK', '1994-08-22', 100, 'A', {
+		...OFFICIALS('RUR → X-MDK', PRB_CHRONOLOGY_1994),
+		informational: true,
+		note: 'Soviet notes bearing a stamp, used in Transnistria from July 1993, were exchanged at 100 for one from 22 August 1994. Each converts by its own value, not through this link.'
+	}),
+	link('X-MDK', 'X-MDR', '2001-01-01', 1_000_000, 'A', {
+		...OFFICIALS('X-MDK → X-MDR', PRB_CHRONOLOGY_2001),
+		note: 'New notes and coins were put out from October 2000'
 	}),
 	link('X-INB', 'INR', '1948', 3.79, 'D', {
 		...WIKI('Kutch kori', '2026-12-24'),

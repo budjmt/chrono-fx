@@ -758,6 +758,12 @@ export const HISTORICAL_POLITIES: Record<string, { name: string; cite: Citation 
 		name: 'Tibet',
 		cite: wiki('Tibetan tangka', 'was a currency of Tibet until 1941')
 	},
+	// The place its rouble is used in, by the name English writing gives it (R-162). Not under Moldova,
+	// which the app would then name as the issuer. It says nothing about status, and no flag is chosen.
+	'X-PMR': {
+		name: 'Transnistria',
+		cite: book('wb-transnistria-1998', 17, 'the Transnistrian ruble depreciated sharply')
+	},
 	'X-BAB': {
 		name: 'Babylonia',
 		cite: wiki(
@@ -996,6 +1002,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-INO': ['Hyderabad'], // R-119
 	'X-LYM': ['Tripolitania'], // R-155
 	'X-CDK': ['Katanga'], // R-024
+	'X-MDK': ['Transnistria', 'Pridnestrovie'], // R-162
+	'X-MDR': ['Transnistria', 'Pridnestrovie'],
 	'X-INB': ['Kutch', 'Cutch'],
 	'X-INL': ['Travancore'],
 	'X-INS': ['Baroda'],
@@ -12635,6 +12643,17 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-162
+	'X-MDK': {
+		position: 'after',
+		space: true,
+		cite: book('prb-vestnik-20-2001', 24, 'с 5,35 млн. руб. до 5,4 млн. руб. за доллар США')
+	},
+	'X-MDR': {
+		position: 'after',
+		space: true,
+		cite: book('prb-vestnik-32-2002', 8, 'с 5,8237 руб. до 5,8125 руб.')
+	},
 	// R-057
 	'X-CHG': {
 		position: 'after',
@@ -14851,6 +14870,16 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-162
+	'X-MDK': {
+		symbol: 'руб.',
+		cite: book('prb-vestnik-20-2001', 24, 'с 5,35 млн. руб. до 5,4 млн. руб. за доллар США')
+	},
+	'X-MDR': {
+		symbol: 'руб.',
+		cite: book('prb-vestnik-32-2002', 8, 'с 5,8237 руб. до 5,8125 руб.'),
+		note: 'Short for roubles. The Transnistrian Republican Bank approved a sign of its own on 31 May 2012, a П and a Р joined with a double stroke, which Unicode doesn’t have.'
+	},
 	// R-059
 	'X-XEP': {
 		symbol: 'đ.',

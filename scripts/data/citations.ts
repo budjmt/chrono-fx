@@ -56,6 +56,7 @@ import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
 import { URUGUAY_FX_CITES } from './sources/uruguay-fx.js';
 import { GAP_YEARS_FX_CITES } from './sources/gap-years-fx.js';
 import { R024_CITES } from './sources/gap-years-r024.js';
+import { TRANSNISTRIA_CITES } from './sources/transnistria.js';
 import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
 import { CH_PRICE_CITES } from './sources/swiss-prices.js';
@@ -222,6 +223,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...URUGUAY_FX_CITES,
 		...GAP_YEARS_FX_CITES,
 		...R024_CITES,
+		...TRANSNISTRIA_CITES,
 		{ label: 'YUM 1994, the black market’s premium', cite: PREMIUM_1994 },
 		...MCCUSKER_CITES,
 		...CPI_RATES_CITES,

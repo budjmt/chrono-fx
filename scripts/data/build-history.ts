@@ -238,6 +238,7 @@ import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
 import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
+import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -302,6 +303,8 @@ const SHORT: Record<string, string> = {
 	'edvinsson-2010-ch5': 'Edvinsson (Sveriges Riksbank)',
 	'lobell-2010-ch6': 'Lobell (Sveriges Riksbank)',
 	'abildgren-2017': 'Abildgren',
+	'prb-fx': 'the Transnistrian Republican Bank',
+	'wb-transnistria-1998': 'the World Bank (1998)',
 	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
@@ -528,6 +531,8 @@ const periods = new Map<string, Period[]>();
 		'X-ITJ', // the city of Fiume
 		'X-YUK', // the former Austrian lands, beside Serbia's dinar
 		'X-CDK', // Katanga, beside the Congo
+		'X-MDK', // Transnistria, beside Moldova's leu (R-162)
+		'X-MDR',
 		'X-LYM', // Tripolitania, without the rest of Libya (R-155)
 		'X-TZS',
 		'X-TZZ',
@@ -1539,7 +1544,8 @@ const OWN_NAMES: Record<string, string> = {
 	'GE-DR': 'Georgia, 1919–1923',
 	'US-CON': 'Revolutionary Philadelphia',
 	'ID-OCC': 'Japanese-occupied Java',
-	'PL-DZ': 'Free City of Danzig'
+	'PL-DZ': 'Free City of Danzig',
+	'MD-SN': 'Transnistria'
 };
 
 const WEO_ONLY =
@@ -2074,7 +2080,7 @@ async function main() {
 	for (const { year, ...r } of URUGUAY_FX)
 		addFx('X-UYN', year, { ...r, source: 'zunino-2009', priority: 0.9, area: 'UY' });
 	// Years of 1914–45 that no database covers (sources/gap-years-fx.ts).
-	for (const { id, year, ...r } of [...GAP_YEARS_FX, ...R024_FX])
+	for (const { id, year, ...r } of [...GAP_YEARS_FX, ...R024_FX, ...TRANSNISTRIA_FX])
 		addFx(id, year, { ...r, priority: 0.9, area: 'gap-years' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
@@ -3185,6 +3191,16 @@ async function main() {
 			VALENCIA_PRICES.map(({ year, value, tier, note }) => [
 				year,
 				{ value, source: 'allen-valencia', tier, note }
+			])
+		)
+	);
+	// Transnistria: its own statistical service's index, never joined to Moldova's (R-162).
+	cpiPoints.set(
+		MD_SN,
+		new Map(
+			TRANSNISTRIA_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'prb-cpi', tier, note }
 			])
 		)
 	);

@@ -2114,6 +2114,49 @@ export const SOURCES: Record<string, Source> = {
 		}
 	},
 	// R-024, 2026-12-24
+	'prb-fx': {
+		id: 'prb-fx',
+		name: 'Transnistrian Republican Bank, average rates of exchange',
+		url: 'https://www.cbpmr.net/content.php?id=75',
+		license:
+			'© Transnistrian Republican Bank, no terms stated for the figures; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Transnistrian Republican Bank',
+			title: 'Средние номинальные курсы иностранных валют',
+			detail: 'with its bulletin (Вестник) for 1994 and 1999–2003',
+			url: 'https://www.cbpmr.net/content.php?id=75'
+		}
+	},
+	'prb-cpi': {
+		id: 'prb-cpi',
+		name: 'Transnistria’s consumer price index (Transnistrian Republican Bank)',
+		url: 'https://www.cbpmr.net/content.php?id=14',
+		license:
+			'© Transnistrian Republican Bank, no terms stated for the figures; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Transnistrian Republican Bank',
+			title: 'Индекс потребительских цен',
+			detail:
+				'after Transnistria’s State Statistical Service; 1997–99 from the bank’s bulletin (Вестник)',
+			url: 'https://www.cbpmr.net/content.php?id=14'
+		}
+	},
+	'wb-transnistria-1998': {
+		id: 'wb-transnistria-1998',
+		name: 'World Bank, Economic Review of the Transnistria Region (1998)',
+		url: 'https://documents1.worldbank.org/curated/en/492631468773991051/pdf/multi0page.pdf',
+		license: '© World Bank; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1998',
+			title: 'Republic of Moldova: Economic Review of the Transnistria Region',
+			detail: 'report no. 17886-MD, table 4.1, p. 17',
+			url: 'https://documents1.worldbank.org/curated/en/492631468773991051/pdf/multi0page.pdf'
+		}
+	},
 	'edvinsson-2010-ch5': {
 		id: 'edvinsson-2010-ch5',
 		name: 'Edvinsson, Foreign exchange rates in Sweden 1658–1803 (Sveriges Riksbank, 2010)',

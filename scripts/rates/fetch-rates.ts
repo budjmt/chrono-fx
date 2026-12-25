@@ -8,6 +8,7 @@
  * Sudanese pound: Rate Sudan's parallel market (CC BY 4.0, tier C) before either.
  * Malawi, Yemen, South Sudan, and Sudan if Rate Sudan fails: the World Food Programme's monthly
  * market rates (CC BY 3.0 IGO, tier C), while no more than 100 days old, before the official ones.
+ * The rouble used in Transnistria: the Transnistrian Republican Bank (tier A), which alone has it.
  *
  * Writes static/data/rates/latest.json. Exits non-zero (leaving the existing
  * snapshot untouched) if coverage falls below MIN_COVERAGE.
@@ -19,6 +20,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
 import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
+import { fromPrb, PRB_CURRENCY, previousPrb } from '../../src/lib/data/rates/prb.js';
 import { addMonthly } from './monthly.js';
 import { utcStamp } from '../../src/lib/domain/period.js';
 import {
@@ -67,6 +69,14 @@ async function main() {
 	if (!providers.some((p) => !p.market)) {
 		console.error('✗ All providers failed; keeping existing snapshot.');
 		process.exit(1);
+	}
+
+	try {
+		providers.push(await fromPrb(fetch, stamp.today, opts));
+	} catch (e) {
+		console.warn(`⚠ ${(e as Error).message}`);
+		const kept = previousPrb(previous?.rates[PRB_CURRENCY], stamp.today);
+		if (kept) providers.push(kept);
 	}
 
 	const { snapshot, missing, warnings } = mergeRates({
