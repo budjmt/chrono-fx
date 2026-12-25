@@ -12331,6 +12331,26 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-123
+	'X-VEL': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Gaceta Oficial de la República Bolivariana de Venezuela, no. 41.472, 31 August 2018, p. 1',
+			'https://faolex.fao.org/docs/pdf/ven192652.pdf',
+			'(Bs.S 1.800,00) mensuales'
+		)
+	},
+	// R-123
+	MZM: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Boletim da República (Maputo), series I no. 8, 3 March 1998, 2nd supplement, fines, PDF p. 3',
+			'https://faolex.fao.org/docs/pdf/moz21233.pdf',
+			'5 000 000,00 MT a 50 000 000,00 MT'
+		)
+	},
+	// R-123
 	'X-ITQ': {
 		position: 'before',
 		space: true,
@@ -17365,7 +17385,24 @@ export const CITED_SYMBOLS: Record<
 			'Estudos Moçambicanos, no. 1 (Maputo, Centro de Estudos Africanos, 1980), inside front cover',
 			'https://archive.org/details/dli.ernet.535216/page/n0',
 			'Preço — Moçambique: 75,00 MT'
-		)
+		),
+		also: [
+			read(
+				'Boletim da República (Maputo), series I no. 8, 3 March 1998, 2nd supplement, fines, PDF p. 3',
+				'https://faolex.fao.org/docs/pdf/moz21233.pdf',
+				'5 000 000,00 MT a 50 000 000,00 MT'
+			),
+			read(
+				'Boletim da República (Maputo), series I no. 25, 24 June 2005, supplement, fines, PDF p. 6',
+				'https://faolex.fao.org/docs/pdf/moz66142.pdf',
+				'a 10 000 000,00 MT aquele que'
+			),
+			read(
+				'Banco de Moçambique, Boletim do mercado monetário e cambial interbancário, April 2005, PDF p. 2',
+				'https://bancomoc.mz/media/nyfdxqa1/75_335_tb1_pt_boletim_1trim05.pdf',
+				'ao câmbio médio de 19.252,34 MT/USD'
+			)
+		]
 	},
 	SLL: {
 		symbol: 'Le',
@@ -17795,6 +17832,11 @@ export const CITED_SYMBOLS: Record<
 			'Madagascar, Law 97-041 on ionising radiation, article 46',
 			'https://faolex.fao.org/docs/pdf/mad27015.pdf',
 			'une peine d’amende de 5.000.000 FMG à 50.000.000 FMG'
+		),
+		also: read(
+			'Loi no 99-022 portant code minier (Antananarivo, 19 August 1999), fines, PDF p. 38',
+			'https://faolex.fao.org/docs/pdf/mad38643.pdf',
+			'une amende de 5.000.000 à 50.000.000 FMG'
 		)
 	},
 	MRO: {
@@ -18077,6 +18119,16 @@ export const CITED_SYMBOLS: Record<
 				'Banque de la République d’Haïti, Législation des banques et des institutions financières (Port-au-Prince, 1985), image 68',
 				'https://archive.org/details/lgislationdesb00hait/page/n68',
 				'billets à Gdes 750.000.000,00'
+			),
+			read(
+				'Code douanier Dr. François Duvalier (Port-au-Prince: Imprimerie de l’État, 1963), p. 9, image 22',
+				'https://archive.org/details/codedouanierdrfr01hait/page/n22',
+				'CINQ CENTS GOURDES (G. 500.00)'
+			),
+			read(
+				'Code du travail François Duvalier (Port-au-Prince: Imprimerie de l’État, 1961), art. 164, image 52',
+				'https://archive.org/details/codedutravailfra01hait/page/n52',
+				'une amende de G.50.00 à G. 500.00'
 			)
 		],
 		note: '“Gdes” is also printed, and “G” in the finance ministry’s tables of 2026.'
@@ -18678,26 +18730,13 @@ export const CITED_SYMBOLS: Record<
 		note: 'Macau Business writes “MOP”.'
 	},
 	ALL: {
-		symbol: 'lekë',
+		symbol: 'Lek',
 		cite: read(
-			'Shtëpia e Librit (Tirana), the price of a book, December 2026',
-			'https://www.shtepiaelibrit.com/',
-			'4500 lekë'
+			'Albagame, an Albanian games shop, its price list, read in December 2026',
+			'https://www.albagame.al/',
+			'7,999 Lek'
 		),
-		also: [
-			read('Euronews Albania (Tirana), December 2026', 'https://euronews.al/', '120 lekë'),
-			read(
-				'Vodafone Albania, a discount on bills, December 2026',
-				'https://www.vodafone.al/',
-				'Përfito 100 Lekë ulje'
-			),
-			read(
-				'Albagame, an Albanian games shop, its price list, read in December 2026',
-				'https://www.albagame.al/',
-				'7,999 Lek'
-			)
-		],
-		note: 'Shops also write “Lek”, and “L”.'
+		note: 'Shops print “Lek”, “Lekë” (the plural) and “L”.'
 	},
 	// R-123, part 1 of the batch of 2026-12-24.
 	AOA: {
@@ -19012,12 +19051,30 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	ZWD: {
-		symbol: 'Z$',
+		symbol: '$',
 		cite: read(
-			'Gallery: the art magazine from Gallery Delta (Harare, 1994–97), an art prize, image 45',
-			'https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45',
-			'lucrative first prize of Z$25,000'
-		)
+			'Delta Corporation Limited, Annual Report 2006 (Harare), PDF p. 10',
+			'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2006.pdf',
+			'attributable to shareholders of the Company amounts to $182 billion'
+		),
+		also: [
+			read(
+				'Reserve Bank of Zimbabwe, Annual Report 2005, PDF p. 5',
+				'https://www.rbz.co.zw/documents/ar/2005AnnualReport.pdf',
+				'financial provisions capped at $12 trillion'
+			),
+			read(
+				'Delta Corporation Limited, Annual Report 2005 (Harare), PDF p. 9',
+				'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2005.pdf',
+				'Operating income grew by 234% to $630 billion'
+			),
+			read(
+				'Gallery: the art magazine from Gallery Delta (Harare, 1994–97), an art prize, image 45',
+				'https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45',
+				'lucrative first prize of Z$25,000'
+			)
+		],
+		note: '“Z$” also occurs, mostly beside “US$”.'
 	},
 	'X-ATK': {
 		symbol: 'K',
@@ -19610,6 +19667,134 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bub_gb_4qHIInLOLJgC/page/n2',
 			'in ragione di lire 4 40/100 per ogni ducato'
 		)
+	},
+	// R-057
+	SVC: {
+		symbol: '₡',
+		cite: read(
+			'Diario Oficial (San Salvador), 3 July 1962, p. 6337, a town’s building works, image 0',
+			'https://archive.org/details/julio-1962-parte-3-ocr/page/n0',
+			'cuatrocientos cincuenta colones (₡ 24.450.00)'
+		),
+		also: [
+			read(
+				'Banco Central de Reserva de El Salvador, Ley de fundación y estatutos (San Salvador, 1940), p. 22, image 23',
+				'https://archive.org/details/leyfundayestatutosguat/page/n23',
+				'por valor nominal de ₡150,000.00'
+			),
+			read(
+				'Revista Económica (San Salvador), December 1926, p. 123, customs revenue, image 52',
+				'https://archive.org/details/revistaeconomica142guat/page/n52',
+				'un notable aumento de ₡ 1.561.852'
+			)
+		]
+	},
+	// R-057
+	MTP: {
+		symbol: '£',
+		cite: read(
+			'Malta Blue Book, 1921, stamp duties, image 19',
+			'https://archive.org/details/blue-book-malta-1921/page/n19',
+			'1/- for each £ 100 or fraction of £ 100'
+		),
+		also: read(
+			'Zammit, Malta: the islands and their history (Valletta: Malta Herald, 1929), p. 420, image 447',
+			'https://archive.org/details/malta0018unse/page/n447',
+			'a decrease of the Government’s expenditure by about £22,000'
+		)
+	},
+	// R-123
+	'X-VEL': {
+		symbol: 'Bs.S',
+		cite: read(
+			'Gaceta Oficial de la República Bolivariana de Venezuela, no. 41.472, 31 August 2018, p. 1',
+			'https://faolex.fao.org/docs/pdf/ven192652.pdf',
+			'(Bs.S 1.800,00) mensuales'
+		),
+		also: [
+			read(
+				'Finanzas Digital (Caracas), the minimum wage from 1 September 2018',
+				'https://finanzasdigital.com/gaceta-oficial-extraordinaria-n-6-403-se-incrementa-el-salario-minimo-mensual-a-bs-s-1-80000-mensuales-a-partir-del-1-de-septiembre-de-2018/',
+				'(Bs.S 1.350,00) mensuales'
+			),
+			read(
+				'Cámara Venezolana de la Construcción, circular on the minimum wage, 2018, p. 1',
+				'https://cvc.com.ve/wp-content/uploads/2024/07/0011-2018-Ajuste-SMN.pdf',
+				'quedaría en Bs. S. 1.800'
+			)
+		]
+	},
+	// R-123
+	'X-ZWN': {
+		symbol: '$',
+		cite: read(
+			'Delta Corporation Limited, Annual Report 2008 (Harare), PDF p. 7',
+			'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2008.pdf',
+			'on an after tax basis comes to $49 trillion and $188 trillion'
+		),
+		also: [
+			read(
+				'Delta Corporation Limited, Annual Report 2007 (Harare), PDF p. 7',
+				'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2007.pdf',
+				'the Group share of which amounts to $11,8 billion'
+			),
+			read(
+				'Zimbabwe Independent (Harare), 30 November 2007, the budget, as copied by The Zimbabwe Situation',
+				'https://www.zimbabwesituation.com/old/nov30b_2007.html',
+				'budget was $7 840 000 000 000 000'
+			)
+		],
+		note: '“Z$” also occurs, mostly beside “US$”.'
+	},
+	// R-123
+	ZWR: {
+		symbol: '$',
+		cite: read(
+			'Reserve Bank of Zimbabwe, circular on bank charges, 13 November 2008, p. 2',
+			'https://www.rbz.co.zw/documents/publications/circulars/revised-product-and-service-charges---13-november-2008.pdf',
+			['Ledger fees (per transaction)', '$1,000']
+		),
+		also: read(
+			'Reserve Bank of Zimbabwe, Annual Report 2008, the budget, PDF p. 22',
+			'https://www.rbz.co.zw/documents/ar/2008AnnualReport.pdf',
+			'budget surplus of $14.9 sextillion'
+		),
+		note: '“Z$” also occurs, mostly beside “US$”.'
+	},
+	// R-123
+	'X-ZWF': {
+		symbol: 'Z$',
+		cite: read(
+			'Delta Corporation Limited, Annual Report 2009 (Harare), PDF p. 39',
+			'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2009.pdf',
+			'translated at a rate of US$1 = Z$200'
+		),
+		also: read(
+			'The Herald (Harare), 3 February 2009, the new exchange rate, as copied by The Zimbabwe Situation',
+			'https://www.zimbabwesituation.com/old/feb4a_2009.html',
+			'Z$20 to the US dollar'
+		)
+	},
+	// R-123
+	'X-USD-ZW': {
+		symbol: 'US$',
+		cite: read(
+			'Delta Corporation Limited, Annual Report 2010 (Harare), PDF p. 18',
+			'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2010.pdf',
+			'for the year to 31 March 2010 totalled US$47,6 million'
+		),
+		also: [
+			read(
+				'Reserve Bank of Zimbabwe, Monetary Policy Statement, January 2010, PDF p. 18',
+				'https://www.rbz.co.zw/documents/mps/mpsjan2010.pdf',
+				'a total public debt of US$5.7 billion'
+			),
+			read(
+				'Delta Corporation Limited, Annual Report 2012 (Harare), PDF p. 5',
+				'https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2012.pdf',
+				'increased by US$30 million over prior year to US$121 million'
+			)
+		]
 	}
 };
 

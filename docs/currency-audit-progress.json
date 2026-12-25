@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 49,
-		"verified": 322,
-		"uncertain": 85
+		"unchecked": 41,
+		"verified": 329,
+		"uncertain": 86
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -278,34 +278,36 @@
 			}
 		},
 		{
-			"id": "symbol:ALL:lekë",
+			"id": "symbol:ALL:Lek",
 			"kind": "symbol",
 			"currency": "ALL",
 			"country": "AL",
 			"name": "Albanian Lek",
-			"symbol": "lekë",
+			"symbol": "Lek",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 3,
+			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://www.shtepiaelibrit.com/",
-					"written": "4500 lekë",
-					"quote": "Romanet Tatiana dhe Aleksandri, Kalorësi i bronztë dhe Kopshti veror, kanë çmim kopertine 4500 lekë. Ofrohen me 20% ulje. 4 000 Lekë 5 000 Lekë  Shtoje në shp"
-				},
-				{
-					"url": "https://euronews.al/",
-					"written": "120 lekë",
-					"quote": "Calja: Ëndrra mbetet suksesi në Lojërat Olimpike Një produkt i shportës bazë që kushtonte 120 lekë me TVSH 20% do të kushtonte 106 lekë me TVSH 6% All you nee"
-				},
-				{
-					"url": "https://www.vodafone.al/",
-					"written": "lekë",
-					"quote": "Përfito 100 Lekë ulje"
+					"url": "https://www.albagame.al/",
+					"written": "7,999 Lek",
+					"quote": "7,999 Lek"
 				}
 			],
-			"status": "verified",
+			"status": "uncertain",
 			"written_instead": {
+				"lekë": [
+					{
+						"url": "https://www.shtepiaelibrit.com/",
+						"written": "4500 lekë",
+						"quote": "Romanet Tatiana dhe Aleksandri, Kalorësi i bronztë dhe Kopshti veror, kanë çmim kopertine 4500 lekë. Ofrohen me 20% ulje. 4 000 Lekë 5 000 Lekë  Shtoje në shp"
+					},
+					{
+						"url": "https://euronews.al/",
+						"written": "120 lekë",
+						"quote": "Calja: Ëndrra mbetet suksesi në Lojërat Olimpike Një produkt i shportës bazë që kushtonte 120 lekë me TVSH 20% do të kushtonte 106 lekë me TVSH 6% All you nee"
+					}
+				],
 				"Lekë": [
 					{
 						"url": "https://www.foleja.al/GOG-200001601/Cante-shopper-per-femra-Armani-Exchange-XW001481-AF17290-e-zeze",
@@ -321,13 +323,11 @@
 						"url": "https://www.adrionltd.com/al/p/xfrwrcjzxx",
 						"written": "2.990 Lekë",
 						"quote": "026-2027 18M WEEKLY NOTEBOOK LARGE S.RED SOFT kancelari dhe dhurata kalendarë dhe axhenda 2.990 Lekë 2.691 Lekë -10% Shtoje në Shportë 2026-2027 18M LORD OF THE"
-					}
-				],
-				"Lek": [
+					},
 					{
-						"url": "https://www.albagame.al/",
-						"written": "7,999 Lek",
-						"quote": "7,999 Lek"
+						"url": "https://www.vodafone.al/",
+						"written": "100 Lekë",
+						"quote": "Përfito 100 Lekë ulje"
 					}
 				]
 			}
@@ -5314,7 +5314,7 @@
 			"symbol": "G.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://archive.org/details/codedhyginedas00hait/page/n59",
@@ -5325,9 +5325,19 @@
 					"url": "https://archive.org/details/recueildesloiset00hait/page/n63",
 					"written": "G.1,385.65",
 					"quote": "s’élevant par mois à la somme de G.1,385.65"
+				},
+				{
+					"url": "https://archive.org/details/codedouanierdrfr01hait/page/n22",
+					"written": "G. 500.00",
+					"quote": "CINQ CENTS GOURDES (G. 500.00)"
+				},
+				{
+					"url": "https://archive.org/details/codedutravailfra01hait/page/n52",
+					"written": "G.50.00",
+					"quote": "une amende de G.50.00 à G. 500.00"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"Gourdes": [
 					{
@@ -7257,9 +7267,14 @@
 					"url": "https://faolex.fao.org/docs/pdf/mad27015.pdf",
 					"written": "5.000.000 FMG",
 					"quote": "e d’emprisonnement de 2 mois à 2 ans. Article 46.- Sont passibles d’une peine d’amende de 5.000.000 FMG à 50.000.000 FMG assortie ou non d’une peine d’emprisonneme"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/mad38643.pdf",
+					"written": "50.000.000 FMG",
+					"quote": "une amende de 5.000.000 à 50.000.000 FMG"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -7721,31 +7736,39 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:MTP:£M",
+			"id": "symbol:MTP:£",
 			"kind": "symbol",
 			"currency": "MTP",
 			"country": "MT",
 			"name": "Maltese Pound",
-			"symbol": "£M",
+			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"£": [
-					{
-						"url": "https://www.um.edu.mt/library/oar/bitstream/123456789/113805/10/GGM_11864_1966_02_21.pdf",
-						"written": "£5",
-						"quote": "ive Assembly (Unrevised) each Debates of the Legislative Assembly 4d 2s Od 6d 2s Od 3s 6d £5 5s Od 8s Od 8s Od 8s Od 8s Od ls Od 3d ls 6d 3s 6d ls 6d 6d"
-					},
-					{
-						"url": "https://www.um.edu.mt/library/oar/bitstream/123456789/112442/9/GGM_11753_1965_03_30.pdf",
-						"written": "£1",
-						"quote": "may be accepted until Wednesday 28th April, 1965 against payment of an additional fee of £1 10s. for late regis- tration. 1092 4. Kull tibdil Ii jsir m"
-					}
-				]
-			}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.um.edu.mt/library/oar/bitstream/123456789/113805/10/GGM_11864_1966_02_21.pdf",
+					"written": "£5",
+					"quote": "ive Assembly (Unrevised) each Debates of the Legislative Assembly 4d 2s Od 6d 2s Od 3s 6d £5 5s Od 8s Od 8s Od 8s Od 8s Od ls Od 3d ls 6d 3s 6d ls 6d 6d"
+				},
+				{
+					"url": "https://www.um.edu.mt/library/oar/bitstream/123456789/112442/9/GGM_11753_1965_03_30.pdf",
+					"written": "£1",
+					"quote": "may be accepted until Wednesday 28th April, 1965 against payment of an additional fee of £1 10s. for late regis- tration. 1092 4. Kull tibdil Ii jsir m"
+				},
+				{
+					"url": "https://archive.org/details/blue-book-malta-1921/page/n19",
+					"written": "£ 100",
+					"quote": "1/- for each £ 100 or fraction of £ 100"
+				},
+				{
+					"url": "https://archive.org/details/malta0018unse/page/n447",
+					"written": "£22,000",
+					"quote": "a decrease of the Government’s expenditure by about £22,000"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:MUR:Rs",
@@ -8052,9 +8075,30 @@
 			"symbol": "MT",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dli.ernet.535216/page/n0",
+					"written": "75,00 MT",
+					"quote": "Preço — Moçambique: 75,00 MT"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/moz21233.pdf",
+					"written": "000,00 MT",
+					"quote": "5 000 000,00 MT a 50 000 000,00 MT"
+				},
+				{
+					"url": "https://faolex.fao.org/docs/pdf/moz66142.pdf",
+					"written": "000,00 MT",
+					"quote": "a 10 000 000,00 MT aquele que"
+				},
+				{
+					"url": "https://bancomoc.mz/media/nyfdxqa1/75_335_tb1_pt_boletim_1trim05.pdf",
+					"written": "19.252,34 MT",
+					"quote": "ao câmbio médio de 19.252,34 MT/USD"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
 				"meticais": [
 					{
@@ -10435,9 +10479,25 @@
 			"symbol": "₡",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/julio-1962-parte-3-ocr/page/n0",
+					"written": "₡ 24.450.00",
+					"quote": "cuatrocientos cincuenta colones (₡ 24.450.00)"
+				},
+				{
+					"url": "https://archive.org/details/leyfundayestatutosguat/page/n23",
+					"written": "₡150,000.00",
+					"quote": "por valor nominal de ₡150,000.00"
+				},
+				{
+					"url": "https://archive.org/details/revistaeconomica142guat/page/n52",
+					"written": "₡ 1.561.852",
+					"quote": "un notable aumento de ₡ 1.561.852"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13693,9 +13753,25 @@
 			"symbol": "US$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2010.pdf",
+					"written": "US$47,6",
+					"quote": "for the year to 31 March 2010 totalled US$47,6 million"
+				},
+				{
+					"url": "https://www.rbz.co.zw/documents/mps/mpsjan2010.pdf",
+					"written": "US$5.7",
+					"quote": "a total public debt of US$5.7 billion"
+				},
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2012.pdf",
+					"written": "US$30",
+					"quote": "increased by US$30 million over prior year to US$121 million"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13707,10 +13783,29 @@
 			"symbol": "Bs.S",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://faolex.fao.org/docs/pdf/ven192652.pdf",
+					"written": "Bs.S 1.800,00",
+					"quote": "(Bs.S 1.800,00) mensuales"
+				},
+				{
+					"url": "https://finanzasdigital.com/gaceta-oficial-extraordinaria-n-6-403-se-incrementa-el-salario-minimo-mensual-a-bs-s-1-80000-mensuales-a-partir-del-1-de-septiembre-de-2018/",
+					"written": "Bs.S 1.350,00",
+					"quote": "(Bs.S 1.350,00) mensuales"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Bs. S.": [
+					{
+						"url": "https://cvc.com.ve/wp-content/uploads/2024/07/0011-2018-Ajuste-SMN.pdf",
+						"written": "Bs. S. 1.800",
+						"quote": "quedaría en Bs. S. 1.800"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-WSP:£",
@@ -13800,23 +13895,50 @@
 			"symbol": "Z$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2009.pdf",
+					"written": "Z$200",
+					"quote": "translated at a rate of US$1 = Z$200"
+				},
+				{
+					"url": "https://www.zimbabwesituation.com/old/feb4a_2009.html",
+					"written": "Z$20",
+					"quote": "Z$20 to the US dollar"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-ZWN:Z$",
+			"id": "symbol:X-ZWN:$",
 			"kind": "symbol",
 			"currency": "X-ZWN",
 			"country": "ZW",
 			"name": "Zimbabwean Dollar (2006–2008)",
-			"symbol": "Z$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2008.pdf",
+					"written": "$49",
+					"quote": "on an after tax basis comes to $49 trillion and $188 trillion"
+				},
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2007.pdf",
+					"written": "$11,8",
+					"quote": "the Group share of which amounts to $11,8 billion"
+				},
+				{
+					"url": "https://www.zimbabwesituation.com/old/nov30b_2007.html",
+					"written": "$7",
+					"quote": "budget was $7 840 000 000 000 000"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -15541,29 +15663,42 @@
 			}
 		},
 		{
-			"id": "symbol:ZWD:Z$",
+			"id": "symbol:ZWD:$",
 			"kind": "symbol",
 			"currency": "ZWD",
 			"country": "ZW",
 			"name": "Zimbabwean Dollar (1980–2006)",
-			"symbol": "Z$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
 			"publishers": 2,
 			"examples": [
 				{
-					"url": "https://mg.co.za/article/2006-08-08-zimbabwe-faces-further-fuel-woes",
-					"written": "Z$400",
-					"quote": "un daily reported on Tuesday. ”Diesel and petrol prices went up at the weekend from about Z$400 000 ($1,60) per litre to between Z$600 000 and Z$650 000,”"
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2006.pdf",
+					"written": "$182",
+					"quote": "attributable to shareholders of the Company amounts to $182 billion"
 				},
 				{
-					"url": "https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45",
-					"written": "Z$25,000",
-					"quote": "prestigious and lucrative first prize of Z$25,000"
+					"url": "https://www.rbz.co.zw/documents/ar/2005AnnualReport.pdf",
+					"written": "$12",
+					"quote": "financial provisions capped at $12 trillion"
+				},
+				{
+					"url": "https://delta.co.zw/wp-content/uploads/2025/06/Delta-Corporation-Annual-Report-2005.pdf",
+					"written": "$630",
+					"quote": "Operating income grew by 234% to $630 billion"
 				}
 			],
-			"status": "uncertain",
-			"written_instead": {}
+			"status": "verified",
+			"written_instead": {
+				"Z$": [
+					{
+						"url": "https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45",
+						"written": "Z$25,000",
+						"quote": "prestigious and lucrative first prize of Z$25,000"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:ZWG:ZiG",
@@ -15639,17 +15774,28 @@
 			}
 		},
 		{
-			"id": "symbol:ZWR:Z$",
+			"id": "symbol:ZWR:$",
 			"kind": "symbol",
 			"currency": "ZWR",
 			"country": "ZW",
 			"name": "Zimbabwean Dollar (2008–2009)",
-			"symbol": "Z$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.rbz.co.zw/documents/publications/circulars/revised-product-and-service-charges---13-november-2008.pdf",
+					"written": "$1,000",
+					"quote": "Ledger fees (per transaction) … $1,000"
+				},
+				{
+					"url": "https://www.rbz.co.zw/documents/ar/2008AnnualReport.pdf",
+					"written": "$14.9",
+					"quote": "budget surplus of $14.9 sextillion"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{

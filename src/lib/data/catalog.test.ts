@@ -428,7 +428,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-PEC': '£',
 			'X-NSC': '£',
 			'X-GHN': '£',
-			ZWD: 'Z$',
+			ZWD: '$',
 			'X-XMB': '$',
 			CLE: 'Eº',
 			ARP: '$a',
