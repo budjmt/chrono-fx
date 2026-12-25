@@ -651,6 +651,9 @@ const BEAVER: Point[] = [
 ];
 
 // ── Labour notes ──────────────────────────────────────────────────────────────
+/** The Crisis, vols I and II, read on the page images at Google Books: `RA1` marks vol. II. */
+const CRISIS = (issue: string, page: string, quote: string) =>
+	read(`The Crisis, ${issue}`, `https://books.google.com/books?id=WJQqAAAAMAAJ&pg=${page}`, quote);
 const LABOUR: Point[] = [
 	{
 		years: [1832, 1832],
@@ -659,11 +662,16 @@ const LABOUR: Point[] = [
 		high: 40,
 		tier: 'C',
 		source: 'podmore-1907',
-		how: 'An hour’s labour was priced at sixpence, so 40 notes of an hour to the pound. In its first days, in September 1832, Owen’s London exchange took 20s 6d in silver, or 20s 2d in gold, for 40 notes: the face value and a small commission.',
+		how: 'An hour’s labour was priced at sixpence, so 40 notes of an hour to the pound. In its first days, in September 1832, Owen’s London exchange took 20s 6d in silver, or 20s 2d in gold, for 40 notes: the face value and a small commission. In October a speaker said about 250 London shops took them at par.',
 		cites: [
 			doc(
 				'podmore-1907-2',
 				'received in exchange for forty labour notes of the nominal value of one pound sterling'
+			),
+			CRISIS(
+				'vol. I, 27 October 1832, p. 134',
+				'PA134',
+				'There were already about 250 shops in London where these notes were taken very currently at par.'
 			)
 		]
 	},
@@ -674,17 +682,22 @@ const LABOUR: Point[] = [
 		high: 240 / 4.5,
 		tier: 'D',
 		source: 'crisis-1833',
-		how: 'In December 1833 G. Simkins, writing in the exchange’s own paper, put the note of an hour at “no more than fourpence-halfpenny” against its face of sixpence: 53⅓ to the pound (derived). It is one member’s estimate for the end of the year, not a sale, and by his words the note may have been worth less. The notes were already below par in January, but no source found says by how much, and the exchange itself still counted one as sixpence in October. The range runs from the face value.',
+		how: 'In December 1833 G. Simkins, writing in the exchange’s own paper, put the note of an hour at “no more than fourpence-halfpenny” against its face of sixpence: 53⅓ to the pound (derived). It is one member’s estimate for the end of the year, not a sale, and by his words the note may have been worth less. In January Robert Dale Owen spoke of “the occasional sacrifice of labour notes below their par value”, and in August depositors were urged not to sell them for less, but no price is given. The exchange itself still counted one as sixpence in October. The range runs from the face value.',
 		cites: [
 			read(
 				'Simkins, G., “On Valuation”, The Crisis, vol. III, no. 17, 21 December 1833, p. 131',
 				ia('letterpresscris00unkngoog', 'n319'),
 				'I take the hour-note to be actually worth (at present) no more than fourpence-halfpenny, while the nominal value is sixpence.'
 			),
-			read(
-				'Sargant, W. L. (1860). Robert Owen, and his Social Philosophy. London: Smith, Elder, p. 314',
-				ia('robertowenandhi01sarggoog', 'n346'),
-				'by the 3rd of January 1833, only four months after the first opening, the notes had fallen so much below par'
+			CRISIS(
+				'vol. II, no. 1, 12 January 1833, p. 5',
+				'RA1-PA5',
+				'several associations of the working classes had united to prevent even the occasional sacrifice of labour notes below their par value'
+			),
+			CRISIS(
+				'vol. II, August 1833, p. 252',
+				'RA1-PA252',
+				'let them sell or offer to sell them for less than their expressed value'
 			),
 			doc('hennell-1844', 'soon put the labour notes to a discount')
 		]

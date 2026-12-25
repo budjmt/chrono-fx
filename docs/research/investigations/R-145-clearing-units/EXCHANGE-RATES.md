@@ -83,8 +83,12 @@ Claude Code, 2026-12-24, at the user's request. All seven are in the app (`trade
 - 1833 at 53⅓, D: "no more than fourpence-halfpenny" for a note of sixpence (Simkins, _The Crisis_ III 131, 21 December 1833). It is one member's estimate, and a ceiling. The app's range stops there, as no lower figure was found.
 - 1834 at 40, D, the exchange's own rate: a ticket of 1s 6d for a shilling and a note (_The Crisis_ IV 96, 28 June 1834). The range runs to 53⅓. No notes were issued after 31 May 1834, and holders were to bring them in by 12 July.
 - **The exchange itself kept to sixpence:** tickets were a shilling and a note, or 1s 6d, in October 1833 (_The Crisis_ III 64) as in June and August 1834 (IV 96, 136). So 1834 against 1833 is a change of basis, not a recovery.
-- **When the discount began:** "by the 3rd of January 1833 … the notes had fallen so much below par" (Sargant, _Robert Owen_, 1860, p. 314). Hennell (1844, p. 155) puts it after the later move to Charlotte Street. Neither gives a figure, nor does Holyoake (1875, pp. 166–167). No rate was found for the Birmingham exchange.
-- **Gap:** _The Crisis_, vol. II (January to August 1833), is on Google Books (WJQqAAAAMAAJ), which refuses automated requests. A person could open it.
+- **At par in 1832:** about 250 London shops took the notes "very currently at par" (a speaker at Liverpool, _The Crisis_ I 134, 27 October 1832).
+- **When the discount began:** by January 1833, but only now and then. Robert Dale Owen spoke of associations formed "to prevent even the occasional sacrifice of labour notes below their par value" (II 5, 12 January 1833). Sargant (_Robert Owen_, 1860, p. 314) has
+  the notes "fallen so much below par" by 3 January. He seems to be retelling the same thing more strongly (inference), so the paper is cited instead. In August depositors were urged not to "sell or offer to sell them for less than their expressed value" (II 252). Hennell (1844, p. 155) dates
+  the discount from the move to Charlotte Street. Holyoake (1875, pp. 166–167) gives no figure.
+- **The old notes, July–August 1833:** the new management undertook to "liquidate every note issued by the former exchange", in stock or new notes (II 231). It had exchanged 2,192 hours by 7 August, and holders gave up another 1,317 to be cancelled (II 264). No rate below par is stated.
+- **Vol. II, searched 2026-12-24** in a browser at Google Books (WJQqAAAAMAAJ; it refuses scripts): the January issues, pp. 48–66 and 222–273, and the whole volume by word. It gives no selling price. The scan's text misses some words. No rate was found for the Birmingham exchange.
 
 ## Transferable rouble (`X-TRR`), 1964–1990
 
@@ -123,7 +127,7 @@ One ordinary market manilla of south-eastern Nigeria, in manillas to the shillin
 - **1915–24** is one figure, not a market record. Ikot Ekpene had 5 to a silver shilling in 1920, and 3½ to a brass one or a note (Toby, 2023, p. 93).
 - **Local rates differ:** Ukana had 7, 7, 8 and 12 in 1928–31 (Toby, p. 94), against 12½ and 16.8. Pratten's text has 5 for 1936, his graph 6.5.
 - **Before 1900, none.** Hutchinson (1858, p. 255) has 3d at Bonny and Brass, what one cost in trade. Bonny's 40 to an iron bar (1699) is a barter tariff.
-- **Leads:** Naanen, 1993, p. 431, behind a paywall; Martin, _Palm Oil and Protest_ (1988), which may have its own series for 1931–38 (library copy); Cd. 6427 (1912).
+- **Leads, tried in a browser 2026-12-24:** Naanen, 1993, p. 431: paid access at Cambridge; JSTOR needs an account. Martin, _Palm Oil and Protest_ (1988): paid at Cambridge, no preview at Google Books. Its statistical appendix (pp. 144–160) may have a manilla series for 1931–38; the open first page has Liverpool palm oil prices only. Cd. 6427 (1912).
 - **Manilla redemption, 1 October 1948 – 31 March 1949, B:** Okpoho 3d, Okombo 1d, Abi ½d, or 4, 12 and 24 to the shilling (derived). Bell, _The Numismatist_, August 1950, p. 521. About 32½ million were
   withdrawn, at a net cost of about £284,000 (_Annual Report on Nigeria_, 1949, p. 37).
 - **Legal rates, 1904:** atorni 16, awirawu 6, abbie 12, ama-ogono 24 and perkule 4 to the shilling (_Southern Nigeria, Report for 1904_, p. 12). Abbie was 12 then and Abi 24 in 1948, so types can't be joined by name.
