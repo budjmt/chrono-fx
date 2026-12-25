@@ -3814,7 +3814,7 @@ This fits the figures, but the equal weights are arbitrary: no source gives the 
 - **The official index** is introduced as "Indicii preţurilor de detaliu, în comerţul de stat, au evoluat astfel", from the statistics office's _Dezvoltarea comerţului interior în RSR_ (1966), pp. 284–285. State shops had both ration and free prices, and an index of fixed goods
   would miss people moving from one to the other when rationing ended (an inference). It supports 1953 being level with 1950, and has no 1952.
 - **November 1947's 1,700** is in old lei. At 20 to 1 it is 85, so prices rose by 17.6% to 1950 (**derived**: 100 × 20 / 1,700).
-- **Terms:** both books are in copyright and free to read on the institute's site; facts cited, with short quotes.
+- **Terms of these two books:** in copyright, and free to read on the institute's site; facts cited, with short quotes.
 - **Terms:** UN publications and a government decision; figures cited as facts. The figures were read on the page images. The scan's text has 1952's volume wrong (7 for 79).
 
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)
