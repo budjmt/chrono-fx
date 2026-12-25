@@ -72,7 +72,7 @@ No item was removed from any of them.
 | ISK | 500 krónur, 1,000 krónur, 2,000 krónur, 5,000 krónur, 10,000 krónur | 1 króna, 5 krónur, 10 krónur, 50 krónur, 100 krónur | curated | Agrees; plural corrected to the bank’s “krónur” |
 | JMD | Common: $50, $100, $500, $1000, $2000, $5000 | Common: $1, $5, $10, $20 | infobox | Agrees |
 | JOD | 1 dinar, 5 dinars, 10 dinars, 20 dinars, 50 dinars | 1 piastre/qirsh, 2½ piastres/qirsh, 5 piastres/qirsh, 10 piastres/qirsh, ¼ dinar, ½ dinar, 1 dinar | infobox; curated coins | The bank also has the 1 dinar and 2½ qirsh coins |
-| KES | 50/=, 100/=, 200/=, 500/=, 1,000/= | 1/=, 5/=, 10/=, 20/= | infobox | Bot check; the article’s text agrees. A 50-cent coin may be missing |
+| KES | 50/=, 100/=, 200/=, 500/=, 1,000/= | 1/=, 5/=, 10/=, 20/=; Rare: 50 cents; Withdrawn in 2010: 5, 10 and 25 cents, 2/= | infobox; curated coins | Read 2026-12-24 in the user's browser: the bank's [Currency History](https://www.centralbank.go.ke/currency-history/) names the coins withdrawn, and 50 cents isn't one; the article says the bank still holds it valid. Its Currency page shows the same five notes. No list of coins in use found |
 | KMF | 500 FC, 1,000 FC, 2,000 FC, 5,000 FC, 10,000 FC | Common: 25 FC, 50 FC, 100 FC, 250 FC; Rare: 1 FC, 2 FC, 5 FC, 10 FC | infobox | Notes agree; small coins not on the bank’s pages |
 | KRW | ₩1,000, ₩5,000, ₩10,000, ₩50,000 | ₩1, ₩5, ₩10, ₩50, ₩100, ₩500 | infobox; curated notes | The 2,000 won is commemorative, by the bank |
 | LAK | Common: 500₭, 1,000₭, 2,000₭, 5,000₭, 10,000₭, 20,000₭, 50,000₭, 100,000₭; Rare: 1₭, 5₭, 10₭, 20₭, 50₭, 100₭ | Rare: 10 att, 20 att, 50 att | infobox | Bank’s site unreachable; the article’s text agrees |
@@ -143,8 +143,8 @@ Quotes and addresses for the curated lists are in the code. Where the issuer cou
 
 ## Not found
 
-- **Behind a bot check, refused or unreachable; not worked round:** the central banks of Aruba, Egypt, Guyana, Honduras, Kenya, Laos, Mauritius, Papua New Guinea, Paraguay, Uganda, the Eastern Caribbean and Central
-  Africa, and Qatar's. A person with a browser could settle most. Worth checking first: Papua New Guinea's 2 kina coin, Kenya's 50 cents, Guinea's 25 and 50 franc notes.
+- **Behind a bot check, refused or unreachable; not worked round:** the central banks of Aruba, Egypt, Guyana, Honduras, Laos, Mauritius, Papua New Guinea, Paraguay, Uganda, the Eastern Caribbean and Central
+  Africa, and Qatar's. A person with a browser could settle most. Worth checking first: Papua New Guinea's 2 kina coin, Guinea's 25 and 50 franc notes.
 - **No page on current coins or notes found:** Afghanistan, Eritrea, Somalia, Venezuela, Yemen.
 - **Ended currencies** are out of this task's scope. 151 have either field in their article, some of them another currency's: see [R-133](../../BACKLOG.md#r-133).
 - **Sub-units:** the shared-infobox rule also leaves 16 currencies in use without a "Divided into" line: see [R-134](../../BACKLOG.md#r-134).

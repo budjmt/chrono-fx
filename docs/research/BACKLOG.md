@@ -5979,6 +5979,8 @@ UYU, VES, WST, XAF, XCD, XCG, XOF, XPF, YER.
 infobox's fields, nor infoboxes shared with older currencies; 33 older lists gained the half they lacked. 16 currencies have lists read from the issuer or Wikipedia's text, in
 `scripts/data/sources/coins-and-notes.ts`. The user settled the rest on 2026-12-19: commemoratives have a heading of their own, and NGN's 1 and 10 kobo are listed with a note.
 
+**Kenya, 2026-12-24 by Claude Code** (commit `R-127: …`): the 50 cents added as rare and the coins withdrawn in 2010 as past, from the central bank's page, read in the user's browser.
+
 <a id="r-128"></a>
 
 ### R-128 · Fuller histories for the next 57 shortest

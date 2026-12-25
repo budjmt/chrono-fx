@@ -5,7 +5,7 @@
  * or `past` only where the source says so, and otherwise `current`.
  */
 import type { CurrencyId, DenominationGroup } from '../../../src/lib/domain/types.js';
-import { doc, wiki, type Citation } from '../cite.js';
+import { doc, read, wiki, type Citation } from '../cite.js';
 
 export interface CuratedList {
 	groups: DenominationGroup[];
@@ -278,6 +278,33 @@ export const COINS_AND_NOTES: Partial<
 				'قرش "فولاذ مطلي نحاس"'
 			])
 		)
+	},
+	// The infobox lacks the 50 cents. The bank's page names the coins it has withdrawn, and 50 cents isn't one; it lists
+	// no coins in use. Its site has a bot check: the user opened the page, and it was read in their browser.
+	KES: {
+		coins: {
+			...list(
+				[
+					inUse('1/=', '5/=', '10/=', '20/='),
+					{ use: 'rare', note: 'Still valid, but often refused', items: ['50 cents'] },
+					{
+						use: 'past',
+						note: 'Withdrawn in 2010',
+						items: ['5 cents', '10 cents', '25 cents', '2/=']
+					}
+				],
+				read(
+					'Central Bank of Kenya, “Currency History”',
+					'https://www.centralbank.go.ke/currency-history/',
+					'The 5 shilling banknote and the 2 shilling, 25 cent, 10 cent and 5 cent coins were withdrawn in 2010'
+				),
+				doc('enwiki-kenyan-shilling', [
+					'A new series of coins was issued on 11 December 2018, in denominations of 1/=, 5/=, 10/= and 20/=.',
+					'have increasingly rejected the 50 cents and 1 shilling coins, despite assurances from the Central Bank of Kenya regarding their continued validity'
+				])
+			),
+			read: '2026-12-24'
+		}
 	},
 	// The infobox adds the 2,000 won of the 2018 Winter Olympics.
 	KRW: {
