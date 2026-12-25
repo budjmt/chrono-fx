@@ -4880,6 +4880,26 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   are of 1817–1905; no notes). museum-digital stopped answering part-way: its global site has no Somalian money and
   nothing Gambian on the first page of results; Salomonen, Haiti and Saint-Pierre there, and the Landesmuseum
   Württemberg's bawue site, were not searched.
+- **Searched again, 2026-12-24:** no picture that may be used for the Solomon Islands, Italian Somaliland, Gambian or 1871
+  Haitian money. What was found:
+  - _I.B.N.S. Journal_ 15/4 (1976), pp. 189–195, John Pettit, "Banknotes of British Solomon Islands" (Internet Archive
+    `IBNS_Journal_15_4`), pictures the 10 shillings of 1921 and £1 of 1916 (p. 192, "Photos: Courtesy Albert Pick") and
+    the £1 of 1932 (p. 193). Not used: the journal says its articles "are copyright and may not be reproduced in any
+    form without the written consent of the I.B.N.S." It also gives the regulations of 1916, 1919 and 1937 and the
+    numbers printed, and says that a specimen set went to the review _Contrefaçons et Falsifications_ in Vienna in 1932.
+    Issues 21/2 ("Banknotes of Haiti") and 37/1 (The Gambia) are leads under the same terms, not read.
+  - **Next lead:** Pick's collection became the HVB Stiftung's in Munich, which KENOM shows under CC BY-NC-ND 4.0, with
+    inventory numbers that seem to be a country code and Pick's number (MLT-21, AGO-62). Look for HTI-64 and HTI-65,
+    SLB- and GMB- numbers, and the German names (Salomonen, Haiti, Gambia) at `https://www.kenom.de/search/-/TERM/1/`.
+    KENOM did not answer that day, by script or in a browser, and the Deutsche Digitale Bibliothek gave a server error.
+    That these notes are there is a guess from the numbering.
+  - For the somalo, the issuer's own book, _La Cassa per la circolazione monetaria della Somalia_ (1966;
+    `cassa-somalia-1966`), has facsimile plates 8–15 (PDF pp. 87–94) of the notes of 1, 5 (two types), 10, 20 and 100
+    somali and the coins of 1 somalo and 50, 10, 5 and 1 centesimi. No picture was taken: D15 allows one without a free
+    licence only where there is no free picture, and the somalo has the British Museum's. An exception is the user's.
+  - Without result: the web at large, Europeana again (its Haitian note in the Nordic Museum, NM.0160652E:54, is a 1
+    gourde of the law of 1827) and the Wikipedia articles on these currencies. museum-digital has nothing for "Haiti
+    Gourde" or "Salomonen Geldschein", then stopped answering. The Western Australian Museum is still under maintenance.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
