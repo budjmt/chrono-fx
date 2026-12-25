@@ -1491,8 +1491,24 @@ scale (D).
   series found start in October 1990 (OECD, by way of FRED) or November 1990 (CEIC). One lead is unread: the statistics
   office's _Buletin statistic de prețuri_ is said to have a table of monthly changes "1990–2020"; its server's certificate
   fails and no archived copy was found. Reopen if someone sees months before October there.
-- **Blocked, on the user:** a daily black-market rate for Yugoslavia, December 1993 – January 1994, which waits for the National Bank of
-  Serbia's consent, as decided on 2026-12-10. Nothing else is left here.
+  Tried again 2026-12-25: insse.ro's certificate still fails, and its plain address answers "WAF Forbidden", so it was left. One more
+  web search gave only the same series from October and November 1990.
+
+**Found 2026-12-25 by Claude Code** (commit `R-027: …`): the Belgrade daily _Borba_ printed the street price of the dollar and the mark in
+nearly every issue. 40 days are in the app: 25 from 1 to 30 December 1993 and 15 from 3 to 21 January 1994. C, and D for 10 December, 17 and 18 January.
+The [research notes](m0-data-sources.md#belgrades-street-dollar-by-the-day-2026-12-25-r-027) have the archive, its terms, the units, the
+gaps and the comparisons. No table of the National Bank of Serbia is used, so its consent isn't needed for these days.
+
+- **The market basis:** cash in Belgrade, the middle of buying and selling. The mark at 5 million on 17 January is _Borba_'s cash selling
+  price, not an error of unit. Its price without cash was 10 million in the issue of 18 January and 30 million in those of 20 to 22 January, so Lyon's
+  30 million is probably that other rate (an inference: only the abstract was read).
+- **Searched without a usable daily rate:** M. Torkildsen's report for the Hague tribunal, appendix A: its black-market column (_Politika_, now shown beside
+  the graph's months) ends on 1 June 1993, and its few rates for these two months are official. Mladenović and Petrović (2010), who used daily data to December 1993: closed, and no
+  open copy found. Nielsen (2004) and Mladenović and Nielsen (2009): monthly. The magazine _Vreme_'s English digest: scattered figures.
+- **For the user or review:** January 1994's month is still read off Nielsen's graph (3.50 million dinars to the dollar, D). The mean of _Borba_'s 15
+  days is 5.71 million (derived; 6 of the first 21 days have none). It was not changed.
+- **Not done:** searches suggest _Borba_ also has the table from July to November 1993 and in February 1994. The months read off the graph could be checked
+  against it, above all November 1993 (D).
 
 <a id="r-028"></a>
 

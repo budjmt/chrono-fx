@@ -7157,6 +7157,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.nuffield.ox.ac.uk/economics/papers/2004/w31/NielsenYugo.pdf'
 		}
 	},
+	'borba-1993': {
+		id: 'borba-1993',
+		name: 'Borba, Devizni barometar (December 1993 – January 1994)',
+		url: 'https://pretraziva.rs/',
+		ref: {
+			type: 'article',
+			date: '1994',
+			title: 'Devizni barometar',
+			container: 'Borba',
+			detail:
+				'a table in the issues of 2 December 1993 to 22 January 1994; scans of the University Library “Svetozar Marković”, Belgrade',
+			url: 'https://pretraziva.rs/'
+		}
+	},
 	'danyi-2022': {
 		id: 'danyi-2022',
 		name: 'Danyi, A hiperinfláció mértéke aranyban és dollárban',

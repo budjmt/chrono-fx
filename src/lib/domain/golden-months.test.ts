@@ -428,6 +428,31 @@ describe('golden: days', () => {
 		near(amount(run(2.3e9, 'X-HUT@1946-07-31', 'USD@1946', 'cti')) * 11.74, 2.3e9 / 2e8, 0.03);
 	});
 
+	it('the dollar on Belgrade’s streets (Borba, December 1993 and January 1994, R-027)', () => {
+		const day = (id: string, d: string) => dayPointAt(monthly.days![id], parsePeriod(d)!);
+		// Bought at 80 and sold at 100 million dinars; then 6.4 and 8.5 million million.
+		expect(day('X-YUO', '1993-12-01')).toMatchObject({ value: 90e6, tier: 'C' });
+		expect(day('X-YUO', '1993-12-30')).toMatchObject({ value: 7.45e12, tier: 'C' });
+		// In dinars of 1 January 1994: 8 and 12 thousand; 21 and 25 million.
+		expect(day('X-YUG', '1994-01-03')).toMatchObject({ value: 10e3, tier: 'C' });
+		expect(day('X-YUG', '1994-01-21')).toMatchObject({ value: 23e6, tier: 'C' });
+		// The paper gives other prices for this day elsewhere.
+		expect(day('X-YUG', '1994-01-17')).toMatchObject({ value: 6.65e6, tier: 'D' });
+		// No table: a Saturday, New Year and the Orthodox Christmas.
+		for (const d of ['1993-12-04', '1993-12-08', '1993-12-31'])
+			expect(day('X-YUO', d)).toBeUndefined();
+		for (const d of ['1994-01-01', '1994-01-07', '1994-01-15', '1994-01-23'])
+			expect(day('X-YUG', d)).toBeUndefined();
+		const count = (id: string) => monthly.days![id]!.values.filter((v) => v !== null).length;
+		expect([count('X-YUO'), count('X-YUG')]).toEqual([25, 15]);
+
+		// Each dinar's days use its own dollar.
+		near(amount(run(90e6, 'X-YUO@1993-12-01', 'USD@1993', 'cti')), 1, 1e-4);
+		near(amount(run(23e6, 'X-YUG@1994-01-21', 'USD@1994', 'cti')), 1, 1e-4);
+		// Prices follow the dollar within a month: 23 million over 10,000.
+		near(rise('X-YUG', '1994-01-03', '1994-01-21'), 2300, 1e-4);
+	});
+
 	it('has no value of its own for a day without a quotation, such as Sunday 14 July 1946 (R-141)', () => {
 		const days = monthly.days!['X-HUT'];
 		expect(dayPointAt(days, parsePeriod('1946-07-13')!)).toBeDefined();

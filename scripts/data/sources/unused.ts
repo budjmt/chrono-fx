@@ -29,7 +29,7 @@ export const UNUSED: Unused[] = [
 	{
 		id: 'X-YUO',
 		title: 'Official rate of the National Bank of Yugoslavia, by day, December 1993',
-		why: 'This converter uses the black market’s rate for 1991–94, the rate people could get. The official one was set far below it: on monthly averages a mark cost about 2.9 times as much on the black market in December 1993. Showing official days beside black-market months would mix two different rates.',
+		why: 'This converter uses the black market’s rate for 1991–94, the rate people could get. The official one was set far below it: on monthly averages a mark cost about 2.9 times as much on the black market in December 1993. The days offered for conversions are the black market’s too, and mixing in official ones would mix two different rates.',
 		unit: 'dinars (of October 1993) per Deutsche Mark',
 		license: KURSNA_LICENSE,
 		cite: KURSNA,
@@ -69,7 +69,7 @@ export const UNUSED: Unused[] = [
 	{
 		id: 'X-YUG',
 		title: 'Official rate of the National Bank of Yugoslavia, by day, 1–22 January 1994',
-		why: 'This converter uses the black market’s rate for 1991–94, the rate people could get. In January 1994 the two monthly averages were close, but the official rate lagged by days at a time while prices rose several times a week, and showing official days beside black-market months would mix two different rates.',
+		why: 'This converter uses the black market’s rate for 1991–94, the rate people could get. In January 1994 the two monthly averages were close, but the official rate lagged by days at a time while prices rose several times a week, and mixing official days with black-market ones would mix two different rates.',
 		unit: 'dinars (of 1994) per Deutsche Mark',
 		license: KURSNA_LICENSE,
 		cite: KURSNA,

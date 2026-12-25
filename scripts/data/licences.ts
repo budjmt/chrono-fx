@@ -541,6 +541,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'event-infobiro'
 	),
 	copyright(
+		'the newspaper Borba',
+		'The library’s footer, “© 2014-2026 Универзитетска библиотека „Светозар Марковић“”; its licence CC BY-SA 4.0 covers its own text about the project. No terms were found for the newspaper',
+		'borba-1993'
+	),
+	copyright(
 		'the author or the journal, 2019',
 		'arpi.unipi.it/handle/11568/1029770: “Tutti i diritti riservati (All rights reserved)”',
 		'event-volpi-2019'

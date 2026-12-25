@@ -3891,6 +3891,49 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
   At the end of 1995 the IMF has these areas using the kuna, with Bosnia's dinar not legal tender (_Exchange Arrangements_ 1996, p. 63). No source found dates the kuna's start there; 1994 is Croatia's own changeover.
 - **The same report's rates, used the same day:** appendix A has _Politika_'s black-market mark for 23 days from October 1991 to June 1993, and the National Bank's official one for 1991–95. Against the values read off Nielsen's graph, 21 of the 23 are within 13% and half within 4%; 1 October 1991 is 34% lower and 28 November 1992 15% lower. The graph's months are kept, at the same tiers: the quotes are single days and stop before the worst months. Each month that has a quote shows it. The yearly rates of 1992 and 1993 stay D, as most of each average comes from its last months.
 
+## Belgrade's street dollar by the day (2026-12-25, R-027)
+
+**Source:** _Borba_, a Belgrade daily, table "Devizni barometar" in the issues of 2 December 1993 to 22 January 1994. It has the
+dealers' buying and selling prices, in cash, of seven currencies in Belgrade, Podgorica, Novi Pazar and Novi Sad. The heading is "Crna berza" (black market), and from
+14 December "Slobodno tržište" (free market). Read on the page images; the table is in `scripts/data/sources/daily.ts`.
+
+- **Archive:** the University Library "Svetozar Marković", Belgrade ([pretraziva.rs](https://pretraziva.rs/)). Its robots.txt, read 2026-12-25, disallows
+  only `/download/`, which was not used. The page images come from the viewer it links to, istorijskenovine.unilib.rs, which has no robots.txt (404).
+- **Terms:** the page about the project puts its own text under CC BY-SA 4.0. No terms were found for the newspaper, so it is treated as in copyright: figures as
+  facts, short quotes, no pictures.
+- **Day:** the one printed under each table, not the issue's: "Kurs na slobodnom tržištu važi za dan 09. 01. 1994. godine u 15 sati." That is the day before
+  the issue, or the Sunday for Monday's. The table in the issue of 11 December has no date in the scan, and is taken as the 10th (D).
+- **Unit:** thousands of dinars in the issues to 16 December, millions from 17 December, thousand millions in that of 31 December. From 4 January, dinars of 1 January 1994
+  (1,000 million old to one), and from 17 January thousands of them. The new dinar of 24 January is not in it: that issue has no table, and the next
+  one's is still in the old dinar, so it is left out.
+- **Which price:** the middle of the dollar's buying and selling prices (derived). Selling was 19% to 79% above buying.
+- **Check on the reading:** the middle dollar is 1.62 to 1.72 middle marks on all 40 days. On 3 January the mark's buying price is damaged; the dollar's is clear.
+- **Gaps, not filled:** 4, 8, 11, 18, 25 and 31 December; 1, 2, 6, 7, 8, 15, 22 and 23 January.
+- **A conflict in the paper:** its review of the month (26 January, p. 10) has the mark sold at 3.5 million on 17 January and 10 million the next day. The tables have 5 and
+  6 million, and 3.5 million for the 16th and 11 million for the 19th. The two days are D. The review agrees on 4, 12, 13 and 14 January, and differs by less on
+  the 11th (200,000 later in the afternoon, for the table's 150,000) and the 20th (15 million for 18).
+
+**Lyon's 30 million against 5 million.** Neither figure is explained by a redenomination: all are in dinars of 1 January 1994.
+
+| Belgrade, per Deutsche Mark               | Buying     | Selling    |
+| ----------------------------------------- | ---------- | ---------- |
+| Cash, 17 January                          | 3 million  | 5 million  |
+| Cash, 21 January                          | 13 million | 15 million |
+| Without cash, issue of 18 January         | 4 million  | 10 million |
+| Without cash, issue of 20 January         | 12 million | 30 million |
+| Without cash, issues of 21 and 22 January | 15 million | 30 million |
+
+- The National Bank of Serbia's 5 million for 17 January equals the cash selling price. Schrotenboer's 5 million (17 January) and 15 million (21 January), after Dušanić, are
+  the cash selling prices too. The bank's grid was used for this comparison only.
+- The paper calls the other rate "šticovana prodaja". It was what firms paid banks for marks and put into their prices, usually 50% above the street's (3 November 1993, p. 24). On 25
+  December it was about twice the street's, and four times a week before (27 December, p. 2).
+- So Lyon's 30 million is probably the rate without cash, a few days later than 17 January. This is an inference: only the abstract of Lyon (1996) was read. Three million, the cash buying price, with a
+  nought too many would also give it.
+- The app keeps the cash rate: it is what people could get, and what its months use (Nielsen's graph has 3.9 million million at the end of December; _Borba_ 4 to 5 on the 30th).
+
+**Beside _Politika_'s 23 days** (above): no overlap. Its last is 1 June 1993, six months before the first of these. Searches of _Borba_ for 1–3 June and 4–5 May 1993 found no table to set beside it.
+The tribunal report's rates for December 1993 and January 1994 are official ones, and its rows marked "NBY" are the central bank's own.
+
 ## The English penny, 940–959 (2026-12-25, R-044)
 
 - **Eadmund, 940–945:** 1.32 g of silver (D, derived; was 1.48 by interpolation). Metcalf (1992, BNJ 62; free PDF, figures as facts) weighed the 1883 hoard of the Roman Forum: "a weight standard of c. 1.55 g was used in most regions, and [...] it persisted into Eadmund's reign" (p. 90).

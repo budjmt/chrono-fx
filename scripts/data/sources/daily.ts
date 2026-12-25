@@ -1,5 +1,5 @@
 /**
- * Daily dollar rates of two hyperinflations, for choosing a day (docs/m6-spec.md, 6.5). One line
+ * Daily dollar rates of three hyperinflations, for choosing a day (docs/m6-spec.md, 6.5). One line
  * a month, one entry a day: "." a Sunday, "-" a day without a quotation.
  */
 import type { CurrencyId, EconomyId, Tier } from '../../../src/lib/domain/types.js';
@@ -93,6 +93,83 @@ export const TAX_PENGO = days(`
 1946-07 5200000 5000000 4737000 4706000 5375000 5192000 . 5420000 5600000 6450000 9670000 1.275e7 1.9e7 . 2.83e7 3.838e7 4.25e7 5e7 6.3e7 9.75e7 . 1.65e8 2.669e8 3.7e8 8.25e8 2.975e9 7.688e9 . 2.2e9 2.325e9 2.3e9
 `);
 
+/**
+ * What street dealers in Belgrade paid and asked, in cash, for a US dollar and then a Deutsche Mark, in dinars
+ * of the day: the table "Devizni barometar" in the daily Borba (R-027). Read on the page images.
+ *
+ * - Day: the one printed under the table, the day before the issue (the Sunday, for Monday's). At 15:00, but 16:00
+ *   on 2–7 December and 17:00 on 12 and 26 December.
+ * - Unit: the paper prints thousands, millions or thousand millions of dinars, by the issue. December's are dinars of
+ *   October 1993, January's of 1 January 1994 (1,000 million old to one).
+ * - Checks: the middle dollar is 1.62 to 1.72 middle marks on every day. The mark's buying price of 3 January is
+ *   damaged in print; the dollar's is clear.
+ * - D: 10 December, whose table has no date in the scan (taken as the day before the issue); and 17 and 18 January,
+ *   where the paper's own review of the month (26 January, p. 10) has other selling prices for the mark, 3.5 million
+ *   for the table's 5 and 10 million for its 6.
+ * - No figures, and none estimated: Saturdays, 8 and 31 December, 1, 2, 6 and 7 January, when no table came out for
+ *   the day, and 23 January. The table headed 25 January, still in the old dinar, is left out: the new one had replaced it.
+ */
+const BORBA = `
+1993-12-01 80e6 100e6 50e6 60e6
+1993-12-02 80e6 100e6 50e6 60e6
+1993-12-03 88e6 110e6 55e6 65e6
+1993-12-05 180e6 255e6 110e6 150e6
+1993-12-06 180e6 255e6 110e6 150e6
+1993-12-07 210e6 255e6 130e6 150e6
+1993-12-09 400e6 520e6 250e6 300e6
+1993-12-10 720e6 1e9 450e6 550e6
+1993-12-12 1.4e9 2e9 900e6 1.2e9
+1993-12-13 1.6e9 2.3e9 1e9 1.3e9
+1993-12-14 1.6e9 2e9 1e9 1.2e9
+1993-12-15 4e9 6e9 2.5e9 3.5e9
+1993-12-16 8.8e9 12e9 5.5e9 7e9
+1993-12-17 14e9 20e9 9e9 12e9
+1993-12-19 24e9 34e9 15e9 20e9
+1993-12-20 24e9 34e9 15e9 20e9
+1993-12-21 48e9 68e9 30e9 40e9
+1993-12-22 64e9 85e9 40e9 50e9
+1993-12-23 128e9 170e9 80e9 100e9
+1993-12-24 240e9 430e9 150e9 250e9
+1993-12-26 560e9 850e9 350e9 500e9
+1993-12-27 800e9 1000e9 500e9 600e9
+1993-12-28 960e9 1350e9 600e9 800e9
+1993-12-29 1200e9 1700e9 750e9 1000e9
+1993-12-30 6400e9 8500e9 4000e9 5000e9
+1994-01-03 8e3 12e3 5e3 7e3
+1994-01-04 13e3 17e3 8e3 10e3
+1994-01-05 14e3 19e3 9e3 11e3
+1994-01-09 128e3 205e3 80e3 120e3
+1994-01-10 160e3 220e3 100e3 130e3
+1994-01-11 160e3 250e3 100e3 150e3
+1994-01-12 400e3 600e3 250e3 350e3
+1994-01-13 640e3 1e6 400e3 600e3
+1994-01-14 1.1e6 1.7e6 700e3 1e6
+1994-01-16 4e6 6e6 2.5e6 3.5e6
+1994-01-17 4.8e6 8.5e6 3e6 5e6
+1994-01-18 6.4e6 10e6 4e6 6e6
+1994-01-19 11e6 19e6 7e6 11e6
+1994-01-20 19e6 30e6 12e6 18e6
+1994-01-21 21e6 25e6 13e6 15e6
+`;
+const BORBA_DAYS = BORBA.trim()
+	.split('\n')
+	.map((line) => {
+		const [date, ...prices] = line.split(' ');
+		return { date: date!, prices: prices.map(Number) as [number, number, number, number] };
+	});
+/** Halfway between the dealers' buying and selling price of a dollar. */
+const belgrade = (month: string) =>
+	new Map(
+		BORBA_DAYS.filter(({ date }) => date.startsWith(month)).map(({ date, prices: [buy, sell] }) => [
+			date,
+			(buy + sell) / 2
+		])
+	);
+const BELGRADE_NOTE =
+	'The price of a dollar in cash among Belgrade’s street dealers that day, halfway between their buying and selling prices, as the newspaper Borba printed them. The selling price was 19% to 79% above the buying one. Prices differed between towns and by the hour, and firms paying from their accounts paid more.';
+/** Days whose date or price is less sure: see BORBA. */
+const BELGRADE_DOUBTS = ['1993-12-10', '1994-01-17', '1994-01-18'];
+
 export const DAILY_RATES: DailyRates[] = [
 	{
 		currency: 'X-DEP',
@@ -124,5 +201,21 @@ export const DAILY_RATES: DailyRates[] = [
 			d >= '1946-07'
 				? 'The dollar’s price among private dealers that day, quoted in tax pengő.'
 				: 'The dollar’s price among private dealers that day in pengő, over the day’s official value of a tax pengő (derived).'
+	},
+	{
+		currency: 'X-YUO',
+		economy: 'YU',
+		source: 'borba-1993',
+		values: belgrade('1993-12'),
+		tier: (d) => (BELGRADE_DOUBTS.includes(d) ? 'D' : 'C'),
+		note: () => BELGRADE_NOTE
+	},
+	{
+		currency: 'X-YUG',
+		economy: 'YU',
+		source: 'borba-1993',
+		values: belgrade('1994-01'),
+		tier: (d) => (BELGRADE_DOUBTS.includes(d) ? 'D' : 'C'),
+		note: () => BELGRADE_NOTE
 	}
 ];
