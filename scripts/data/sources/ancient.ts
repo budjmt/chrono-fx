@@ -2088,6 +2088,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1200,
 		validTo: 1848,
 		kind: 'national',
+		// Venice's own prices, 1391–1789 (sources/venice-prices.ts, R-153).
+		economy: 'IT-VE',
 		metal: 'XAG',
 		wiki: 'Venetian lira'
 	},
@@ -2187,6 +2189,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1284,
 		validTo: 1797,
 		kind: 'national',
+		// The same prices in gold ducats, where its value in lire is known (R-153).
+		economy: 'IT-VED',
 		metal: 'XAU',
 		wiki: 'Ducat'
 	},

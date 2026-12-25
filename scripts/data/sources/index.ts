@@ -1681,6 +1681,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf'
 		}
 	},
+	'buscemi-ridolfi-2026': {
+		id: 'buscemi-ridolfi-2026',
+		name: 'Buscemi and Ridolfi, prices in Venice, 1391–1789, and the silver of its lira (2026)',
+		url: 'https://doi.org/10.1093/ereh/heag002',
+		license: 'CC BY 4.0 (the article; its supplement states no terms of its own)',
+		ref: {
+			type: 'article',
+			author: 'Buscemi, T. and Ridolfi, L.',
+			date: '2026',
+			title:
+				'The decline of a fully matured economy: Rural and urban real wages in the Republic of Venice, 1390–1790',
+			detail: '30(3), 445–471; supplement, Data.xlsx',
+			container: 'European Review of Economic History',
+			url: 'https://doi.org/10.1093/ereh/heag002'
+		}
+	},
 	'allen-valencia': {
 		id: 'allen-valencia',
 		name: 'Robert Allen, prices and wages in Valencia, 1392–1812 (workbook, from Hamilton)',

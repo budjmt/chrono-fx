@@ -219,6 +219,12 @@ import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
 import {
+	VENICE,
+	VENICE_DUCATS,
+	VENICE_DUCAT_PRICES,
+	VENICE_PRICES
+} from './sources/venice-prices.js';
+import {
 	CO_PAPER,
 	CO_PAPER_PRICES,
 	CUBA_PRICES,
@@ -401,6 +407,7 @@ const SHORT: Record<string, string> = {
 	'clio-cpi': 'Clio Infra',
 	'reher-ballesteros-1993': 'Reher and Ballesteros',
 	'allen-valencia': 'Allen’s workbook for Valencia',
+	'buscemi-ridolfi-2026': 'Buscemi and Ridolfi (2026)',
 	'santamaria-2000': 'Santamaría García (2000)',
 	'meisel-1994': 'Meisel (1994)',
 	'allen-unger-prices': 'Allen–Unger',
@@ -1541,6 +1548,8 @@ const OWN_NAMES: Record<string, string> = {
 	'GB-SCT': 'Scotland',
 	'US-CSA': 'Confederate States',
 	'ES-VC': 'Kingdom of Valencia',
+	'IT-VE': 'Venice',
+	'IT-VED': 'Venice in gold ducats',
 	'CO-PAP': 'Colombia in paper pesos',
 	'PH-OCC': 'Japanese-occupied Philippines',
 	'MY-OCC': 'Japanese-occupied Malaya',
@@ -3206,6 +3215,20 @@ async function main() {
 			])
 		)
 	);
+	// Venice, for its lira, and for its gold ducat where its value in lire is known (R-153). Joined to nothing.
+	for (const [economy, prices] of [
+		[VENICE, VENICE_PRICES],
+		[VENICE_DUCATS, VENICE_DUCAT_PRICES]
+	] as const)
+		cpiPoints.set(
+			economy,
+			new Map(
+				prices.map(({ year, value, tier, note }) => [
+					year,
+					{ value, source: 'buscemi-ridolfi-2026', tier, note }
+				])
+			)
+		);
 	// Transnistria: its own statistical service's index, never joined to Moldova's (R-162).
 	cpiPoints.set(
 		MD_SN,

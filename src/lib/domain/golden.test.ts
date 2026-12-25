@@ -8034,6 +8034,28 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(1, 'X-ESV', 1700, 'X-ESV', 1795, 'itc').ok).toBe(false);
 	});
 
+	it('gives the Venetian lira and ducat Venice’s prices, 1391–1789 (R-153)', () => {
+		const c = history.cpi['IT-VE']!;
+		expect(history.economies['IT-VE']).toEqual({ name: 'Venice' });
+		expect([c.start, c.start + c.values.length - 1]).toEqual([1391, 1789]);
+		const lire = (from: number, to: number) => run(100, 'X-XVL', from, 'X-XVL', to, 'itc');
+		// The workbook’s silver a year over its grams to the lira: 978.0 / 6.646, 2050.3 / 4.292, 1516.5 / 2.416.
+		near(amount(lire(1450, 1600)), (100 * (2050.3 / 4.292)) / (978 / 6.646), 1e-3);
+		near(amount(lire(1450, 1750)), (100 * (1516.5 / 2.416)) / (978 / 6.646), 1e-3);
+		expect(lire(1600, 1750)).toMatchObject({ tier: 'C' });
+		expect(lire(1450, 1600)).toMatchObject({ tier: 'D' });
+		// The famine of 1590–92 and the plague years of 1629–31.
+		expect(amount(lire(1588, 1591))).toBeGreaterThan(150);
+		expect(amount(lire(1627, 1629))).toBeGreaterThan(150);
+		// Almost nothing has a price in 1430–49; and nothing carries Venice past 1789.
+		expect(lire(1440, 1600).ok).toBe(false);
+		expect(lire(1700, 1795).ok).toBe(false);
+		// The gold ducat at 5.7 lire in 1450 and 22 in 1750; its value in lire isn’t known in 1600.
+		const ducats = (to: number) => run(100, 'X-XVD', 1450, 'X-XVD', to, 'itc');
+		near(amount(ducats(1750)), (amount(lire(1450, 1750)) * 5.7) / 22, 1e-3);
+		expect(ducats(1600).ok).toBe(false);
+	});
+
 	it('settles the falls in Siam, Venezuela, East Germany and Cuba (R-007)', () => {
 		const at = (e: string, y: number) => {
 			const c = history.cpi[e]!;

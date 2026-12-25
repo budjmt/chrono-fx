@@ -2609,6 +2609,14 @@ export const CONTEXT: Record<
 		context:
 			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso only; the coin has other prices.'
 	},
+	'buscemi-ridolfi-2026': {
+		group: 'prices',
+		tier: 'C',
+		tierNote:
+			'D before 1550, when wheat partly follows Florence’s. 1430–1449 are left out: almost nothing has a price.',
+		context:
+			'Prices in Venice from 1391 to 1789, as what a household’s basket cost: bread, legumes, meat, oil, wine, cloth, candles, firewood and rent. Published in grams of silver, and put back in lire by the authors’ own figures for the lira’s silver. Used for the Venetian lira, and for the gold ducat in years when its value in lire is known. Not joined to Italy’s prices.'
+	},
 	'allen-valencia': {
 		group: 'prices',
 		tier: 'C',

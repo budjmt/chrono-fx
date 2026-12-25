@@ -1254,6 +1254,13 @@ export const DOCS: Record<
 	},
 	// Papadopoli, Le monete di Venezia, vol. 1 (1893), Project Gutenberg #30164: the appendix's table of the
 	// ducat's value in lire (R-077).
+	// R-153: the zecchino in Venetian lire at dated points, 1472–1797.
+	'lazari-1851': {
+		citation:
+			'Lazari, V. (1851). Le monete dei possedimenti veneziani di oltremare e di terraferma. Venice',
+		url: 'https://www.gutenberg.org/ebooks/26866',
+		text: 'https://www.gutenberg.org/cache/epub/26866/pg26866.txt'
+	},
 	'papadopoli-1893': {
 		citation:
 			'Papadopoli Aldobrandini, N. (1893). Le monete di Venezia, vol. 1, appendix: the gold ducat’s value',
@@ -4051,6 +4058,15 @@ export const BOOKS = {
 		offset: -94
 	},
 	// R-138: the premium of silver over vellón, 1603–1686.
+	// R-153. CC BY 4.0. The text layer splits words, so the pages quoted are read by OCR.
+	'buscemi-ridolfi-2026': {
+		citation:
+			'Buscemi, T. and Ridolfi, L. (2026). The decline of a fully matured economy: Rural and urban real wages in the Republic of Venice, 1390–1790. European Review of Economic History, 30(3), 445–471',
+		url: 'https://doi.org/10.1093/ereh/heag002',
+		file: '.cache/books/ereh-heag002.pdf',
+		offset: -444,
+		ocrPages: [450, 454]
+	},
 	'reher-ballesteros-1993': {
 		citation:
 			'Reher, D. S. and Ballesteros, E. (1993). Precios y salarios en Castilla la Nueva: la construcción de un índice de salarios reales, 1501–1991. Revista de Historia Económica, 11(1), 101–151',
