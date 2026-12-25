@@ -311,7 +311,7 @@ Madrid ruled against the limit, and that the limit went on in fact. It names for
 - **Between the two:** _Front slobode_ has a food parcel of 14.2 marks at 50,000 dinars "at the bank's rate", about 3,520 (derived), in an [article](https://www.infobiro.ba/article/1168292/recept-ravan-pdouhvatu-b-s-t) of 3 November 1992. It is a bank's rate in one town, not a dated change, so it is not an event.
 - **Zenica, June 1993:** the council's order of 24 July 1993 puts prices back to their level of 24 June, "po do tada važećem kursu preračunato u DEM" (at the rate valid until then, in marks; [_Patriotski list_](https://www.infobiro.ba/article/1151732/zenica-autor-nije-naveden), 3 August). So a rate
   changed there about 24 June. The paper gives no figure, and it is a district's rate.
-- **Where the rate should be:** the money decree is in _Službeni list RBiH_ 8/92, the decision issuing the dinar in 13/92 ([_Patriotski list_](https://www.infobiro.ba/article/1151704/afirmacija-domace-valute-dzemaludin-mutapcic), 21 July 1993). The issues of 1993 were not found online.
+- **Where the rate should be:** the money decree is in _Službeni list RBiH_ 8/92, the decision issuing the dinar in 13/92 ([_Patriotski list_](https://www.infobiro.ba/article/1151704/afirmacija-domace-valute-dzemaludin-mutapcic), 21 July 1993). The issues of 1993 can be searched in Google Books, a few lines at a time ([below](#bosnias-official-gazette-for-1993-2026-12-25)).
 - **The reform of 1994:** 10,000 old dinars to a new one and 100 new to the mark make 1,000,000 old dinars to the mark (derived), not 650,000. The World Bank's [study of 1996](https://documents1.worldbank.org/curated/en/682101468769460337/pdf/multi0page.pdf) has only the 100.
 - **Without a rate:** the bulletins of the Federation's Supreme Court (1998 and 1999, no. 2), collectors' pages on the notes, and Google Books.
 
@@ -339,11 +339,27 @@ Madrid ruled against the limit, and that the limit went on in fact. It names for
   count 81 pieces for Philip IV, who died in September 1665, in Bellati's collection. No digital copy of any was found.
 - **Without it:** the 45 items of the Biblioteca Digitale Lombarda's [collection of edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-COLLEZIONE-329), by title; Gianazza's list of coin finds and his papers; and Google Books.
 
+## Bosnia's official gazette for 1993 (2026-12-25)
+
+_Službeni list RBiH_ for 1993, nos. 1–27, is in [Google Books](https://www.google.com/books/edition/_/IHq2n_UnD-gC), and [1994](https://www.google.com/books/edition/_/w_hlX9nUT9cC) too. Both show only a few lines around each search result, read in a browser. The phrases tried found **no rate for 1993**. A rate could still stand in lines not shown.
+
+- **How the rate was set:** by item IV of the "Odluka o privremenom formiranju kursa dinara" (decision on provisionally forming the dinar's rate), _Službeni list RBiH_ 13/92, cited [on pp. 65 and 635](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22privremenom%20formiranju%22). Its text was not found: no volume for 1992 turned up.
+- **Why the gazette may have no figure:** its rules point to the rate "koji utvrdi Narodna banka" (that the National Bank sets; [p. 77](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22zvani%C4%8Dnom%20kursu%22), 11 February 1993). So the figures were probably on the bank's own rate lists (inference).
+- **June 1993:** the policy on payments abroad ([p. 335](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22kurs%20dinara%22)) wants the rate "fleksibilan i što realniji" (flexible and as realistic as possible), formed against the US dollar. The passage on how it was to be set meanwhile is cut off.
+- **30 September 1993:** the National Bank changed "po zvaničnom kursu" (at the official rate) to "po srednjem kursu" (at the middle rate) in its rules on savings ([page labelled CDLXXIX](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22srednjem%20kursu%22)). This is wording, not a dated change of rate, so it is not an event.
+- **Wages:** the statistics office has the average net monthly wage at 471,756 dinars in May 1993, 478,318 in June and 531,269 in July ([pp. 382, 451 and CDLXXVIII](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22%C4%8Dist%20li%C4%8Dni%22)). June's rise is 1.4%, in the month when Liganda has the dinar fall from 30,000 to 650,000 to the mark.
+  At 650,000 June's wage is 0.74 marks; at 30,000 it is 15.9 (derived). This neither proves nor rules out Liganda's figure, as wages in a besieged country can lag far behind. The event stays at D.
+- **Prices, a lead:** the same office printed monthly coefficients of retail prices and living costs for January to September 1993 ([pp. 305, 339 and 570](https://www.google.com/books/edition/_/IHq2n_UnD-gC?gbpv=1&bsq=%22tro%C5%A1kova%20%C5%BEivota%22), among others). They might make a price series for the Bosnian dinar. Two pages give different figures for February, so they need the whole pages.
+
+_Oslobođenje_ now has its own [digital archive](https://80godina.ba/), with a search box on its front page, but the server that holds the issues (arhiva.oslobodjenje.ba) could not be found on 2026-12-25. A third of the paper's issues had been scanned by [June 2025](https://ipi.media/oslobodenje-making-history-accessible-user-friendly-monetizable-digital-archive/); whether 1993 is among them is not known.
+
+**Also without a rate for 1993:** _Vreme_'s [chronology of the siege](https://vreme.com/en/vreme/hronologija-opsade-sarajeva-2/), Radio Sarajevo on [wartime money](https://www.radiosarajevo.ba/magazin/tech/novac-u-ratnoj-bosni-i-hercegovini/72668), and a [collection of legal excerpts](http://www.podaci.net/_gBiH/k/kurs/kurs_dinara/kurs_dinara.html). The Internet Archive was offline that day.
+
 ## What would improve it
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
   La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. No library's digital copy was found (2026-12-25). Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
-- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest is _Službeni list RBiH_ for 1993; the publisher's [site](https://sluzbenilist.ba/Docs)
+- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest are the National Bank's own rate lists, item IV of the decision in _Službeni list RBiH_ 13/92, and _Oslobođenje_'s [archive](https://80godina.ba/) once its server answers; the gazette's publisher's [site](https://sluzbenilist.ba/Docs)
   starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
   data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. The ILO's monthly table
   of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
