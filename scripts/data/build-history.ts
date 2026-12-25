@@ -224,7 +224,14 @@ import {
 	CUBA_PRICES,
 	CUBA_PRICES_BEFORE_1898
 } from './sources/second-pass-prices.js';
-import { CLIO_MOVED, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
+import {
+	CLIO_MOVED,
+	GB_FIVE_GOODS,
+	GB_FIVE_GOODS_NOTE,
+	IE_DROPPED,
+	movedYears,
+	redated
+} from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
@@ -2540,6 +2547,8 @@ async function main() {
 			}
 			for (const [y, p] of base)
 				if (y < GB_CLIO_FROM) base.set(y, { ...p, value: (p.value * v) / old1770 });
+			for (let y = GB_FIVE_GOODS[0]; y <= GB_FIVE_GOODS[1]; y++)
+				base.set(y, { ...base.get(y)!, tier: 'C', note: GB_FIVE_GOODS_NOTE });
 			// Linked to what comes before (BIS) at the ONS's first year, and replacing it from there.
 			const link = base.get(ONS_FROM)!.value / ukCpi.get(ONS_FROM)!.value;
 			for (const y of [...base.keys()]) if (y >= ONS_FROM) base.delete(y);
@@ -2802,7 +2811,7 @@ async function main() {
 						note: `Before ${at}, prices are the household consumption deflator from Penn World Table 11.0’s national accounts, not a consumer price index; chained at ${at}.`
 					});
 		}
-		// England before 1499: an index of goods' prices in pence, chained over the years both cover.
+		// England before 1500: an index of goods' prices in pence, chained over the years both cover.
 		if (e === 'GB') chainMedievalGB(base, medievalGB);
 		if (e === 'JP') japanBeforeYen(base, japan);
 		if (e === 'FR') parisBeforeClio(base, paris);

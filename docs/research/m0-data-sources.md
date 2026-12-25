@@ -3573,6 +3573,14 @@ All in `sources/missing-currencies.ts`; the table and the currencies left out ar
   _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now
   cite their central banks (A). All in copyright: facts, with short quotes.
 
+## England's harvest years, 1500–1695 (2026-12-24, R-158)
+
+- **Clio Infra's rates for 1500–1660 are moved a year later** (`CLIO_MOVED`). They are Robert Allen's London index, by harvest year named by its first calendar year, as Rogers did (Clark 2003, p. 4, note 1). The BIS index from 1661 is
+  Schumpeter's and Gilboy's, named by the second (Schumpeter 1938, p. 33 and table 4, p. 34), and so are Clark's goods to 1499. The dear harvest of 1661 was counted twice.
+- **Effect:** prices to 1660 are higher against later ones, by 17% before 1499 and by 16% in the median year after (from −17% in 1594 to +76% in 1587, as dear and cheap harvests change places); conversions from them to later years are that much lower. Scotland's 1209–1618 move where England stands in, by 3% before 1499.
+- **1661–95 are C, not B:** five goods.
+- **Sources:** Schumpeter's article and Clark's working paper are in copyright: short quotes and facts only.
+
 ## Four more currencies, and years without a rate (2026-12-24, R-024)
 
 The tables, the dead ends and the currencies left out are in [BACKLOG.md, R-024](BACKLOG.md#r-024).

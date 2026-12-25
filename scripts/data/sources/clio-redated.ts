@@ -10,6 +10,13 @@
  *   the UN's rise from 51 in 1942 to 63 in 1943.
  * - Ireland 1922–50, a year early: 0.11 → 0.99 (the League of Nations, 1922–31). The rates are July on July. Only its
  *   first, a fall of 2.8% "in 1922", was used, for the prices of 1921. It is 1923's, so 1921 has no source.
+ * - United Kingdom 1500–1660, a harvest year named by the year it starts in (R-158). These rates are those of
+ *   Allen's London index (equal to 11 decimals), whose prices to 1702 are Rogers's. Rogers dates a price by "the calendar year of the
+ *   beginning of the account year" (Clark), Michaelmas to Michaelmas, so nine of its twelve months are the next
+ *   year's. The BIS index from 1661 is Schumpeter's and Gilboy's, whose year 1660/1 (109) the BIS calls 1661 and
+ *   1661/2 (113) 1662, and Clark's goods, used to 1499, are dated by the later year too. Unmoved, the dear year 1661/2
+ *   counted twice: 17.0% in 1661 and 3.7% in 1662. Clio Infra's rates for 1662 on aren't moved: none is used before
+ *   1771, by when both are calendar years (0.97 in the same year over 1770–1820).
  *
  * Checked and left: Chile 1928–39 (rates of December on December, not used here), and Ecuador, whose rates fit
  * no lag to 1959 (CLIO_REPLACED in stale-cpi.ts).
@@ -34,6 +41,12 @@ export interface ClioMoved {
 const UN_1955 = 'the UN Statistical Yearbook 1955';
 const UN_1962 = 'its 14th issue, 1962';
 export const CLIO_MOVED: Record<string, ClioMoved> = {
+	GB: {
+		years: [1500, 1660],
+		by: 1,
+		first: 8.81,
+		note: 'Clio Infra’s rates to 1660 are moved one year later. They come from prices by harvest year, October to September, named by the year it starts in; most of it falls in the next year, by which the BIS index names it.'
+	},
 	NI: {
 		years: [1948, 1961],
 		by: -1,
@@ -144,7 +157,36 @@ export const AU_PRICES: Record<Year, number> = {
 };
 export const AU_NOTE = `The Australian Bureau of Statistics’ retail price index for the six state capitals, joined to the BIS index at 1922. Printed as whole numbers, so a year’s change can be two points out. Clio Infra’s rates run about a year late here. ${citeText(ABS)}`;
 
+/**
+ * The years of the BIS index that rest on Elizabeth Schumpeter's first index, of five goods: C, where the rest is B.
+ * She calls that number “of course, inadequate” (R-158).
+ */
+export const GB_FIVE_GOODS: [Year, Year] = [1661, 1695];
+export const GB_FIVE_GOODS_NOTE =
+	'This part of the BIS index is Elizabeth Schumpeter’s (1938), from the prices of five goods only: broadcloth, kersey, leather, tallow candles and wheat. Its years run from October to September and are named by the year they end in.';
+
 export const REDATED_CITES = [
+	{
+		label: 'CPI GB, harvest years (Schumpeter)',
+		cite: book('schumpeter-1938', 33, [
+			'The years for which these prices are quoted are harvest years.',
+			'only three months of the harvest year fall into the first of the calendar years, and nine months in the second'
+		])
+	},
+	{
+		label: 'CPI GB 1661–1695, five goods (Schumpeter)',
+		cite: book('schumpeter-1938', 22, [
+			'is based on only five series (broadcloth, kersey, leather backs, tallow candles, and wheat)',
+			'inadequate'
+		])
+	},
+	{
+		label: 'CPI GB, how Clark and Rogers date a year',
+		cite: book('clark-2003-prices', 4, [
+			'attributed to the year of the following January since most of the account falls in that calendar year',
+			'Beveridge and Thorold Rogers both date prices according to the calendar year of the beginning of the account year'
+		])
+	},
 	{
 		label: 'CPI NI 1937–1954 (UN)',
 		cite: book('un-syb-1955', 447, ['67 86', '69 105', '65 106'])

@@ -4228,6 +4228,22 @@ export const BOOKS = {
 		file: '.cache/books/mccusker-1992.pdf',
 		offset: -296
 	},
+	// R-158: how the English price indices date a year. Printed p. 33 is PDF p. 14.
+	'schumpeter-1938': {
+		citation:
+			'Schumpeter, E. B. (1938). English prices and public finance, 1660–1822. The Review of Economic Statistics, 20 (1), 21–37',
+		url: 'https://www.jstor.org/stable/1927645',
+		file: '.cache/books/schumpeter-1938.pdf',
+		offset: -19
+	},
+	// The author's working paper; its pages aren't numbered, so these are the PDF's.
+	'clark-2003-prices': {
+		citation:
+			'Clark, G. (2003). The price history of English agriculture, 1209–1914. Working paper, University of California, Davis (published 2004, Research in Economic History, 22, 41–123)',
+		url: 'https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Agprice.pdf',
+		file: '.cache/books/clark-2003-prices.pdf',
+		offset: 0
+	},
 	// R-099: Table A.1, consumer price indices 1885–1913 (Strumilin's, as Gregory gives them). A copy
 	// in the user's cache; printed page = PDF page − 10.
 	'gregory-1982': {

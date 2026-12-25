@@ -6807,6 +6807,23 @@ Clio’s 17.0% for 1661 and the BIS’s 3.7% for 1662, so the rise of 1661 may b
 - **Question:** which year does each source’s price belong to, and what should the join at 1660–61 be?
 - **Acceptance:** S1–S5, with the sources’ own words on how they date a year.
 
+**Settled 2026-12-24 by Claude Code** (commit `R-158: …`), in `CLIO_MOVED`: Clio Infra’s rates for 1500–1660 are moved one year later, and the join stays at 1661.
+
+- **Every series is by harvest year; they name it differently.** Schumpeter (1938, p. 33): “The harvest year extended from the beginning of October in one year to the end of September in the following year”. Her 1660/1 (109) is the BIS’s 1661
+  and her 1661/2 (113) its 1662. Clio Infra’s rates are Allen’s London index (no difference to the tenth decimal), whose grain to 1702 is Rogers’s. Clark (2003, p. 4, note 1): “Beveridge and Thorold Rogers both date prices according to the
+  calendar year of the beginning of the account year”; he himself takes “the year of the following January since most of the account falls in that calendar year”. So Allen’s 1660 is Schumpeter’s 1660/1.
+- **What was wrong:** Allen’s rise of 17.0% to 1661/2 was counted in 1661 and Schumpeter’s 3.7% for the same harvest in 1662. Now 1661 falls 0.1% and 1662 rises 3.7%.
+- **Checks:** Clark’s index has the 1650s and 1660s level within 2%; ours had the 1660s 23% dearer, now 5%. At the other end, our index of Clark’s goods fits Allen a year earlier (0.75 against −0.17 over 1501–1519), so 1500 joins better too.
+  At 1770 both sides are calendar years (0.97 in the same year over 1770–1820), so nothing moves there.
+- **£1 in pounds of 1900, before → after:** 1400 7.61 → 6.53; 1500 7.58 → 7.05; 1600 2.16 → 1.88; 1650 1.41 → 1.05; 1660 1.46 → 1.25; 1662 1.21 and 1700 1.45, unchanged.
+- **Against the Bank of England’s index (check only):** £1 of 1600 in 2016 was 3% below the Bank’s and is now 15% below; of 1400, 5% and now 19%. The error had hidden two differences: 8% from the ONS’s revision of 1950–87, and
+  Allen’s index against Clark’s. To pounds of 1860, eleven-year means for 1550–1655 went from 6–14% above the Bank’s to 2–5% below.
+- **1661–95 now C:** Schumpeter’s index to 1696/7 has five goods, a number she calls “of course, inadequate”.
+- **A choice left:** the join rests on one harvest, 1660/1. The two indices’ mean ratio over 1661–97 would put earlier prices 5% lower, and over 1661–70 5% higher. One harvest keeps each source’s changes, with no false step.
+- **Not changed:** Schumpeter’s index falls about 15–20% further than Clark’s or Allen’s between the 1660s and 1700–20. Whether another index should replace it for 1661–1750 is a new question. “In bread” (R-149) and wheat (Rogers) keep the names of
+  years their sources use.
+- **Dead end:** Mitchell and Deane (1962) and Mitchell (1988), which reprint the index the BIS uses, can only be borrowed; Schumpeter’s own article answers the question.
+
 **Answered 2026-12-24 by Claude Code; not on main, waits on the user.** The change is commit `a1079d40` (kept at `refs/keep/r158-england`), with its evidence.
 
 - **Finding:** Clio Infra's rates to 1660 name a harvest year by the year it starts in (Clark 2003, p. 4, note 1, on Rogers), and the BIS index from 1661 by the year it ends in (Schumpeter 1938, p. 33). So the dear harvest of 1661 is counted twice, as 17.0% in 1661 and

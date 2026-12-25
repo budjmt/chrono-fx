@@ -700,7 +700,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent, but these don’t explain the gap below: cheap herring and imported wine account for most of it. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
+			'English prices from 1209 until Clio Infra’s series begins in 1500: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent, but these don’t explain the gap below: cheap herring and imported wine account for most of it. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
 	},
 	'allen-unger-paris': {
 		group: 'prices',
@@ -2903,9 +2903,9 @@ export const CONTEXT: Record<
 	'bis-cpi': {
 		group: 'prices',
 		tier: 'A',
-		tierNote: 'B before 1960.',
+		tierNote: 'B before 1960; C for Britain 1661–1695, from five goods.',
 		context:
-			'Long consumer price series (many from the 1900s–1920s), spliced onto the World Bank’s.'
+			'Long consumer price series (many from the 1900s–1920s), spliced onto the World Bank’s. Britain’s starts in 1661.'
 	},
 	'clio-cpi': {
 		group: 'prices',

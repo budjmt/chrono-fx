@@ -5598,7 +5598,7 @@ describe('golden: wheat 1915–1959 from US farm prices (M5)', () => {
 	});
 });
 
-describe('golden: English prices 1209–1498 (M5)', () => {
+describe('golden: English prices 1209–1499 (M5)', () => {
 	// Gregory Clark's cost-of-living index (Bank of England, A millennium of macroeconomic data,
 	// A47 column BG; used only to check): decade averages against 1490–1509.
 	const CLARK: Record<number, number> = {
@@ -5662,10 +5662,14 @@ describe('golden: M5 exit, the spec’s reference conversions', () => {
 		1900: 89.03
 	};
 
-	it('inflates a pound of 1700 (and other years) to 2016 within 15% of the Bank’s index', () => {
+	it('inflates a pound of 1700 (and other years) within 15% of the Bank’s index', () => {
+		// To 1900 for the years before the BIS index: the ONS's revision alone puts later pounds 7% to 8%
+		// below the Bank's. Before R-158 a dear harvest counted twice in 1661–62 hid that.
 		for (const [year, boe] of Object.entries(BOE_2016)) {
-			const ours = amount(run(1, 'GBP', Number(year), 'GBP', 2016));
-			expect(Math.abs(ours / boe - 1), `${year}`).toBeLessThan(0.15);
+			const early = Number(year) < 1661;
+			const ours = amount(run(1, 'GBP', Number(year), 'GBP', early ? 1900 : 2016));
+			const theirs = early ? boe / BOE_2016[1900]! : boe;
+			expect(Math.abs(ours / theirs - 1), `${year}`).toBeLessThan(0.15);
 		}
 		near(amount(run(1, 'GBP', 1700, 'GBP', 2016)), BOE_2016[1700]!, 0.1);
 		expect(run(1, 'GBP', 1700, 'GBP', 2016)).toMatchObject({ tier: 'B' });
@@ -7900,6 +7904,27 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(history.places?.AU).toEqual([
 			{ from: 1851, to: 1900, place: 'Sydney', kind: 'city', measure: 'basket' }
 		]);
+	});
+
+	it('names England’s harvest years by the year they end in, on both sides of 1661 (R-158)', () => {
+		const c = history.cpi.GB!;
+		const at = (y: number) => c.values[y - c.start]!;
+		const rate = (y: number) => 100 * (at(y) / at(y - 1) - 1);
+		near(rate(1660), -2.07, 0.01); // was −0.08
+		near(rate(1661), -0.08, 0.05); // was 16.97, the rise to 1661/2
+		near(rate(1662), 100 * (113 / 109 - 1), 1e-3); // Schumpeter's 1660/1 and 1661/2
+		near(rate(1595), 41.14, 1e-3); // the harvest of 1594
+		expect(at(1500) / at(1499)).toBeGreaterThan(0.8);
+		// Clark's index (used only to check) has the 1650s and 1660s level, within 2%; we had the 1660s 18% dearer.
+		const mean = (from: number) =>
+			Math.exp(
+				Array.from({ length: 10 }, (_, i) => Math.log(at(from + i))).reduce((a, b) => a + b) / 10
+			);
+		expect(Math.abs(mean(1661) / mean(1651) - 1)).toBeLessThan(0.08);
+		near(amount(run(1, 'GBP', 1600, 'GBP', 1900)), 1.88, 0.01); // was 2.16
+		near(amount(run(1, 'GBP', 1662, 'GBP', 1900)), 1.21, 0.01); // unchanged
+		// Five goods only to 1695.
+		expect([1660, 1661, 1695, 1696].map((y) => tierAt(c, y))).toEqual(['C', 'C', 'C', 'B']);
 	});
 
 	it('gives the Valencian lliura Valencia’s prices, 1413–1785 (R-157)', () => {

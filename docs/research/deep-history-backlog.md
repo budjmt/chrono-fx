@@ -13,7 +13,7 @@ yet checked**; each one needs its quote before it enters the data.
 
 - **Earliest currencies:** Portuguese real (1430), Dutch guilder (1434), pound sterling (1489, which is the first
   pound coin, not the unit's start), Ottoman kuruş (1688), the imperial ruble (1704).
-- **Earliest prices:** Great Britain and the Netherlands from 1499, Spain from 1501 (New Castile; Reher and Ballesteros, C); Norway 1665,
+- **Earliest prices:** Great Britain from 1500 and the Netherlands from 1499, Spain from 1501 (New Castile; Reher and Ballesteros, C); Norway 1665,
   Portugal 1672, the US 1720.
 - **Earliest exchange rates:** 1789–1794 (GBP, USD, NLG, the kuruş).
 - **So nothing converts before 1499**, and nothing converts _between countries_ before about 1790.
@@ -149,10 +149,10 @@ denarius_, so the names carry through even where no legal ratio does.
       menu on desktop, which years as common as 1950 shouldn't pay for), and picked by itself only before
       1500, where no prices reach. Later years are still priced in wheat as the other side.
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
-      (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
+      (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1500–1520 (1499–1520 before R-158).
       Checked against Clark's own index (Bank of England A47, validation only): within 8% by decade from 1330
       (C); before, 11–17% below in 1250–1329 and 2–27% below in 1209–49 (D; from cheap herring and
-      imported wine, not the missing meat, ale and rent; R-036, 2026-12-24). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
+      imported wine, not the missing meat, ale and rent; R-036, 2026-12-24). So a pound of 1300 inflates: ≈ $906 of 2020 (about 14% less since R-158). Methods that give no result are no longer offered (`ConverterState.gives`).
 - [x] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain):
       done, wheat and ten other goods (R-036). No open copy of Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
 
