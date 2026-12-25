@@ -2499,31 +2499,28 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Strings to the piastre: they fell and rose, and the years between have no value.
 		near(of('X-VNQ', 1865), of('X-FRR', 1865), 1e-5);
 		near(of('X-VNQ', 1894) / of('X-ICP', 1894), 8, 1e-4);
-		near(of('X-VNQ', 1904) / of('X-ICP', 1904), 4.9, 1e-4);
 		near(of('X-VNQ', 1934) / of('X-ICP', 1934), 6.5, 1e-4);
 		expect(usd('X-VNQ', 1839)).toMatchObject({ tier: 'D' });
 		expect(usd('X-VNQ', 1894)).toMatchObject({ tier: 'C' });
-		near(of('X-VNQ', 1896) / of('X-ICP', 1896), 7.375, 1e-4);
-		expect(usd('X-VNQ', 1896)).toMatchObject({ tier: 'D' });
-		// Tonkin's run from the Bulletin économique: the string rose as zinc coin grew scarce.
+		near(of('X-VNQ', 1896) / of('X-ICP', 1896), 8, 1e-4);
+		expect(usd('X-VNQ', 1896)).toMatchObject({ tier: 'C' });
+		// Annam's run, joined where the two regions agreed. Tonkin's string rose to 2 to the piastre.
 		for (const [y, strings, tier] of [
-			[1899, 7.5, 'D'],
-			[1900, 6, 'C'],
-			[1901, 5, 'C'],
-			[1903, 4.5, 'D'],
-			[1905, 4.7, 'C'],
-			[1906, 44 / 9, 'C'], // nine half-months at Hanoi
-			[1907, 4.7, 'D'],
-			[1908, 4.5, 'C'],
-			[1912, 3.35, 'D'],
-			[1913, 3.75, 'D'],
-			[1914, 2.5, 'D'],
-			[1917, 2.25, 'D'], // between 1914 and 1921
-			// The brass coin of 6 zinc cash, issued at 200 to the piastre.
-			[1921, 2, 'D'],
-			[1929, 2, 'D'],
-			// Annam's, as in 1933 and 1934.
-			[1932, 7, 'D'],
+			[1895, 8, 'D'],
+			[1898, 8, 'D'],
+			[1899, 8, 'C'],
+			[1901, 7.5, 'D'],
+			[1903, 7, 'D'],
+			[1908, 7, 'D'],
+			[1910, 7, 'C'],
+			[1911, 7, 'D'],
+			[1912, 8, 'D'],
+			[1913, 7, 'D'],
+			[1920, 7, 'D'],
+			[1924, 6, 'D'], // between Huế and Hà Tĩnh
+			[1925, 6.5, 'D'],
+			[1931, 6.5, 'D'],
+			[1932, 6.5, 'C'], // around Huế
 			[1939, 4.5, 'D']
 		] as const) {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
@@ -2535,6 +2532,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1855, 'X-FRR', 1 / 1.1, 'D'],
 			[1858, 'X-FRR', 1 / 1.2, 'D'],
 			[1860, 'X-FRR', 1, 'D'],
+			[1861, 'MXP', 4.5, 'C'],
 			[1862, 'MXP', 5, 'C'],
 			[1870, 'X-FRR', 1 / 0.95, 'D'],
 			[1871, 'X-FRR', 1 / 0.9, 'C'],
@@ -2545,16 +2543,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1884, 'MXP', 7.3, 'D'],
 			[1888, 'MXP', 6.9, 'D'],
 			[1892, 'X-ICP', 7.5, 'D'],
-			[1895, 'X-ICP', 7.4, 'D'],
 			[1936, 'X-ICP', 6, 'D']
 		] as const) {
 			near(of('X-VNQ', y) / of(id, y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		// Tonkin's rate; 1932's is Annam's.
-		for (const y of [1929, 1930, 1931]) {
-			near(of('X-VNQ', y) / of('X-ICP', y), 2, 1e-4);
-			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier: 'D' });
+		// One region from 1896, so no year's rate is more than a third from the last's.
+		for (let y = 1896; y <= 1939; y++) {
+			const step = of('X-VNQ', y) / of('X-ICP', y) / (of('X-VNQ', y - 1) / of('X-ICP', y - 1));
+			expect(Math.max(step, 1 / step), `quan ${y}`).toBeLessThan(1.34);
 		}
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
@@ -2658,9 +2655,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-UZB', 1813, 3.42, 'D'],
 			['X-UZQ', 1813, (3.42 * 21) / 150, 'D'],
 			['X-UZQ', 1814, (3.42 * 21) / 150, 'D'],
-			['X-UZQ', 1821, (3.42 * 21) / 150, 'D'], // still the plated coin
-			['X-UZQ', 1822, 3.7, 'D'],
-			['X-UZQ', 1828, 3.7, 'D'],
+			['X-UZQ', 1819, (3.42 * 21) / 150, 'D'], // still the plated coin
+			['X-UZQ', 1820, 3.35, 'D'],
+			['X-UZQ', 1828, 3.35, 'D'],
 			['X-UZQ', 1829, 3.14, 'D'],
 			['X-UZQ', 1840, 3.14, 'D'],
 			['X-UZB', 1827, 3.5, 'D'],

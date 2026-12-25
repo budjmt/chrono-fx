@@ -654,3 +654,40 @@ The user asked for the years still empty to be filled. Each has an estimate at D
 - **1919 is still open to doubt:** at 15 kopeks and the app's yearly ruble the tenga would be 17 times lower than the app's figure. The ruble's yearly average is Russia's, and Bukhara's notes stood above Soviet ones for a long time (Yurovsky, p. 170).
 - **Retronews, 1930–31:** the site's own date is 14 September 1931 in its address and 15 September in its page viewer. No other report found gives a number of strings with their worth. The lists of pillage in Nghệ An in 1931 ("120 ligatures et 600 piastres en billets") count the two separately. Searching inside the pages needs a subscription.
 - **Annam, October 1938:** the same paper, 14 October 1938, p. 12, has "fixer le taux de la piastre à six ligatures et demie, … six cent cinquante sapèques" (results image). It agrees with taking 1938–39's coins as 100 to the string.
+
+## Twentieth pass: one region for the quan, and the weaker tenga estimates (2026-12-25)
+
+The user asked for the quan's step from 2 strings in 1931 to 7 in 1932 to be smoothed with other sources, and for the weaker estimates to be strengthened.
+
+### The quan follows Annam from 1895
+
+The step was a change of region: Tonkin to 1931, Annam from 1932. Averaging across it would have made up a rate that neither region had. The rates are now Annam's throughout, joined in 1895–96, where the two agreed: the 1914 atlas (Brenier, p. 65) has 7½ to 8 strings to the piastre for 1896 and counts a string at 12½ cents, Hanoi had 8.2 to 8.4 in August 1894, and Huế 8 in June 1896. The string stayed in use longest in Annam, where the court struck it and fixed its rate in 1934.
+
+| Year | Place | Strings to the piastre | Source | Quotation | Used |
+| --- | --- | --- | --- | --- | --- |
+| 1896 | Huế | 8 | EC, _L'Extrême-Orient_, 25 June 1896 | "La piastre, c'est-à-dire 8 ligatures de sapèques" | 1896, C; 1895 and 1897–98, D |
+| 1899 | Annam, mean of its provinces | 8 | _Bulletin économique_ 1899, p. 300, hvd.32044106343304, scan 108, image: the cost of growing a mẫu of cotton, 65 strings | "Soit en piastres 65/8 = 8 piastres environ par mâu" | 1899, C |
+| from 1903 at the earliest | Annam's court, accounts and salaries | 7, fixed | Huỳnh Côn, _Mémoires_ (1924), pp. 96–97, uc1.c005365477, scans 112–113, image | "on décompterait la piastre à sept ligatures"; "Tous étaient soldés au taux fixe de sept ligatures à la piastre" | supports 1903–09. He became minister of finance in 1903 (p. 95) and served seven years; the reform itself has no year |
+| "ces dernières années", 1910 | Annam | 7 | Baffeleuf, _Les impôts en Annam_ (thesis, February 1910), p. 17, `IA41552425_0031`, image 23 | "En moyenne 7 ligatures valent une piastre ou 2 fr. 50 (au taux moyen de ces dernières années)" | 1903–09, D |
+| 1910; 1911 | Thanh Hóa | 7 | fifth pass; both pages now read as images | the volume of 1911 is on the harvest of 1910 | 1910, C; 1911, D |
+| 1912 | Bồng Sơn | 8 | fifth pass; now read as an image | one market, and the same sentence misprints a price | D |
+| about 1924 | Huế; Hà Tĩnh | 7; 5 | Huỳnh Côn, p. 96, scan 112, image | "Tandis qu'il est de sept à Hué, il n'est que de cinq à Hà-Tĩnh, par exemple" | 6, D |
+| early 1932 | around Huế | 6½ | _Bulletin des Amis du Vieux Hué_, vol. 19, no. 1 (January–March 1932), p. 76, editor's note, page image (archive.org, `40BAVH`, file `32_1BAVH.PDF`, image 107) | "actuellement il est, dans les environs de Hué, 6, 5" | 1932, C, for the 7 of Thanh Hóa, which was a cap at tax time |
+| before 1914 | Annam | 7 to 8 | Lecocq, _La piastre indochinoise_ (1929), p. 51, `IA41551831_0030` | "en Annam, par exemple, la piastre s'échangeait contre sept à huit ligatures" | supports the run |
+
+- **Between dated rates (derived, D):** 7½ in 1900–02, 7 in 1913–23 and 6½ in 1925–31, which meets the 6½ of 1932. The longest stretch without a dated rate for Annam is 1913–23.
+- **What this gives up:** Tonkin's rates of 1896–1931, some of them C, are no longer in the app. They stay in the earlier passes: 7.4 in 1896, 6 in 1898 and 1900, 5 in 1901, 4.9 in 1904, 4.5 in 1908, 3.35 in 1912, 2.5 in 1914 and 2 in 1921–32. The notes give Tonkin's rate beside Annam's.
+- **Tonkin, December 1932:** a note by a member of its Chamber still has the brass coin at 1/200 of a piastre (_L'Éveil économique_, 18 December 1932, EC), so 2 strings hold through 1932 there. From mid-1933 Tonkin issued a coin of 1/600 of a piastre.
+- **Not used:** 5 strings "or 2 fr. 50" for a square of silk at Thanh Hóa (_Revue indo-chinoise_ 1918, p. 629), in francs only; 5 as the "taux moyen, dit normal" in Annam, beside a market of 7½ to 8 (_L'Éveil économique_, 1 April 1934); "600 sapèques valent tantôt trois quan, tantôt six, tantôt dix quan" (the same, 16 September 1923), which is about kinds of coin, not the piastre; and a fall to 4 in Vitry, _Étude sur le régime financier de l'empire d'Annam_ (1905), which names no region.
+- **Nothing found:** the rest of the _Bulletin des Amis du Vieux Hué_, 1914–39 (by its text layer; one file, 1930 no. 1, wouldn't download), the _Annuaire statistique_ for 1930–31, eighteen other books of 1914–38 at archive.org, and Retronews for Annam in 1913–31.
+
+- **Cochinchina, 1861:** the letter that the note explains, from a naval surgeon at Saigon, has "il faut quatre ligatures et demie pour faire la valeur d'une piastre (environ 6 frs)" (p. 75, text layer; the note on p. 76 repeats 4.5). It replaces Luro's franc, recalled in 1878, for that year (C), and is close to 1862's 5.
+
+### The tengas
+
+- **Bukhara, 1919–20, the doubt settled:** the seventeen-fold gap came from putting Russia's average ruble on Bukhara's paper. Bukhara gives its own measure twice. At 1% of the silver coin, the end of 1919 makes 82 paper rubles to a gold one (derived, with the tenga at 15 kopeks); the new government's table makes September 1920 66. The app's Russian ruble was about 314 to a gold one over 1919 and 2,860 over 1920 (derived). Yurovsky says why: in Bukhara the notes of 1917 passed at ten times Turkestan's (p. 167), and Bukhara's own stood above Soviet ones "долгое время" (p. 170). The values don't change; they stay D, as one figure stands for a year of fast fall.
+- **Khiva, 1918–20, the weakest now:** its paper is still valued at Russia's ruble, as no rate in Khiva was found. If it held up as Bukhara's did, the app's value is several times too low. The notes say so.
+- **Kokand, the silver coin from 1820, not 1822:** Nalivkin, _Краткая история Кокандского ханства_ (1886), pp. 110–112 (page images), has Umar Khan take the title of commander of the faithful after a campaign that began in the spring of AH 1235, which is 1820 (he prints 1819): silver was thrown to the people, and the title was "оттиснутъ на монетѣ (?)", his own question mark. Album, _Checklist of Islamic Coins_ (3rd ed., 2011), p. 306, with Vladimir Nastich's help, lists a silver tenga with that title (3050) and silver-coated copper "dirhams" of the same reign (3051–3052).
+- **Kokand, 1820–28, 3.35 g, not 3.7 g:** the coin's rate in gold is preferred to its weight, as a rate paid. 21 to a tilla under Umar Khan (HCCA) and 20 to a lighter one in 1830 (Potanin) both give about 3.35 g (derived). By weight HCCA has 4.0 to 4.6 g, and Album says that the tenga "commenced at about 3.1g". The step to 1829's 3.14 g is now small.
+- **Bukhara, 1785–1812, supported:** Album (p. 305) has the silver tenga at 3.1 to 3.2 g throughout the dynasty, near the 3.23 g of silver used.
+- **Khiva, 1843–49, unchanged:** it lies between two rates for the same white coin, 18¾ kopeks in 1842 and 21.7 about 1850. The step from 1842 is the change from the black tenga to the white.

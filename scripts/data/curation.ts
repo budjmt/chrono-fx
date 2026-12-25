@@ -3707,13 +3707,26 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-VNQ',
 		to: 'X-FRR',
 		ratio: 1,
-		years: [1859, 1861],
+		years: [1859, 1860],
 		tier: 'D',
 		note: 'Derived from 1 franc to the string in Cochinchina when the French arrived, as a book of 1878 recalled it.',
 		cite: read(
 			'Luro, É. (1878). Le pays d’Annam. Paris: Leroux, p. 178',
 			'https://archive.org/details/lepaysdannamtud00lurogoog',
 			'A notre arrivée en Cochinchine, la ligature valait un franc'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 4.5,
+		years: [1861, 1861],
+		tier: 'C',
+		note: 'Derived from 4½ strings to the Mexican dollar at Saigon, in a French naval surgeon’s letter of 1861.',
+		cite: read(
+			'Letters of Ph. Aude, naval surgeon, with the editor’s notes. Bulletin des Amis du Vieux Hué, vol. 19, no. 1 (January–March 1932), p. 75',
+			'https://archive.org/details/40BAVH',
+			'il faut quatre ligatures et demie pour faire la valeur d’une piastre'
 		)
 	},
 	{
@@ -3930,313 +3943,169 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: 7.4,
+		ratio: 8,
 		years: [1895, 1895],
 		tier: 'D',
-		note: 'Derived from 7.4 strings to the piastre in Tonkin, between the 8 of 1894 and the 6¾ of March 1896. No rate dated in this year was found.',
-		cite: read(
-			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
-			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
-			'Sept à huit ligatures équivalent à une piastre'
+		note: 'Derived from 8 strings to the piastre, the rate of 1894 in Tonkin and of June 1896 at Huế. No rate dated in this year was found.',
+		cite: sapequesPress(
+			'L’Extrême-Orient, 25 June 1896',
+			'La piastre, c’est-à-dire 8 ligatures de sapèques'
 		)
 	},
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: (6.75 + 8) / 2,
+		ratio: 8,
 		years: [1896, 1896],
-		tier: 'D',
-		note: 'Derived from the middle of two regions’ rates: 6.7 to 6.8 strings of zinc cash to the piastre in Tonkin in March, and 8 strings, in copper, at Huế in June.',
-		cite: sapequesPress(
-			'L’Avenir du Tonkin, 18 March 1896',
-			'elle ne vaut que six ligatures sept ou huit tiêns'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (7.4 + 5.3) / 2,
-		years: [1897, 1897],
-		tier: 'D',
-		note: 'Derived from the middle of two rates in Tonkin: 7.4 strings to the piastre, the official rate for early May, and 5.3 at Thái Bình that winter. The piastre was falling fast.',
-		cite: sapequesPress(
-			'L’Extrême-Orient, 13 May 1897',
-			'est fixé pour la première quinzaine du mois de mai 1897 à 7 ligatures 4 tiêns'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 6,
-		years: [1898, 1898],
 		tier: 'C',
-		note: 'Derived from Hanoi’s 6 strings to the piastre. Thái Bình had 5.3 that winter, and Hưng Yên 7.2. It moved with the province and the season.',
-		cite: schroeder1905(
-			312,
-			'Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures'
+		note: 'Derived from 8 strings to the piastre at Huế in June. An official atlas has 7½ to 8 for the year; Tonkin’s press had 6.7 to 6.8 in March. From here on the rates are Annam’s, where the string stayed in use. In Tonkin zinc coin ran out and the string rose: 4½ to the piastre by 1908, 2 in the 1920s.',
+		cite: sapequesPress(
+			'L’Extrême-Orient, 25 June 1896',
+			'La piastre, c’est-à-dire 8 ligatures de sapèques'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 8,
+		years: [1897, 1898],
+		tier: 'D',
+		note: 'Derived from 8 strings to the piastre in Annam, the rate of 1896 and about that of 1899. No rate for Annam dated in these years was found. Hanoi had 6 in 1898.',
+		cite: sapequesPress(
+			'L’Extrême-Orient, 25 June 1896',
+			'La piastre, c’est-à-dire 8 ligatures de sapèques'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 8,
+		years: [1899, 1899],
+		tier: 'C',
+		note: 'Derived from 8 strings to the piastre in Annam, in the average cost of growing cotton across its provinces. In Tonkin it was 7½.',
+		cite: indochinaBulletin(
+			1899,
+			300,
+			'hvd.32044106343304',
+			108,
+			'Soit en piastres 65/8 = 8 piastres environ'
 		)
 	},
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
 		ratio: 7.5,
-		years: [1899, 1899],
+		years: [1900, 1902],
 		tier: 'D',
-		note: 'Derived from 7½ strings to the piastre in Tonkin, on a chart in an official atlas. Hanoi had 6 in 1898, and Tonkin 6 early in 1900. In Annam it was about 8.',
+		note: 'Derived from 7½ strings to the piastre in Annam, between the 8 of 1899 and the 7 of the next years. No rate for Annam dated in these years was found. Tonkin had 6 in 1900 and 5 in 1901.',
 		cite: read(
-			'Brenier, H. (1914). Essai d’atlas statistique de l’Indochine française, p. 67',
-			'https://babel.hathitrust.org/cgi/pt?id=coo.31924012227926&seq=85',
-			'7 ligatures 1/2 (1899)'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 6,
-		years: [1900, 1900],
-		tier: 'C',
-		note: 'Derived from Tonkin’s mean early in the year, 6 strings of zinc cash to the piastre.',
-		cite: indochinaBulletin(
-			1900,
-			592,
-			'hvd.32044106343288',
-			334,
-			'Il fallait, au change moyen du commencement 1900, 6 ligatures pour faire une piastre'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 5,
-		years: [1901, 1901],
-		tier: 'C',
-		note: 'Derived from Tonkin’s 5 strings to the piastre, in a study of sugar cane.',
-		cite: indochinaBulletin(
-			1901,
-			119,
-			'coo.31924079442236',
-			147,
-			'soit au taux de 5 ligatures et de 2 fr. 40 par piastre'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 200 / 34,
-		years: [1902, 1902],
-		tier: 'D',
-		note: 'Derived from one price given both ways at Thái Bình: 200 strings, 34 piastres.',
-		cite: indochinaBulletin(
-			1902,
-			737,
-			'coo.31924079442244',
-			841,
-			'Engrais, 200 ligatures, ci. 34 $ 00'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 4.5,
-		years: [1903, 1903],
-		tier: 'D',
-		note: 'Derived from Hanoi’s 4½ strings to the piastre in the winter of 1902–03, a low point. Tonkin had 4 in January 1904, and Bà Rịa in Cochinchina 7½. Officials were paid at 6.',
-		cite: read(
-			'Détieux, M. (1907). La question monétaire en Indo-Chine, pp. 306–307',
-			'https://babel.hathitrust.org/cgi/pt?id=uc1.b3056210&seq=326',
-			'le change de la piastre en ligatures a pu tomber à Hanoï pendant l’hiver 1902-1903 à 4 ligatures 5 tièns'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 4.9,
-		years: [1904, 1904],
-		tier: 'C',
-		note: 'Derived from Thái Bình’s mean for July and August, 4 strings 9 tiền to the piastre. Tonkin had 4 in January. Zinc coin had grown scarce.',
-		cite: schroeder1905(647, 'était de quatre ligatures neuf tiền de sapèques de zinc')
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 4.7,
-		years: [1905, 1905],
-		tier: 'C',
-		note: 'Derived from 4 strings 7 tiền to the piastre at Thanh Ba, in Tonkin.',
-		cite: indochinaBulletin(
-			1905,
-			605,
-			'coo.31924079442202',
-			657,
-			'1 piastre = 2 fr. 40 = 4 ligatures 7 tiền'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (4.6 + 4.8 + 4.8 + 4.9 + 4.9 + 5.1 + 5 + 5 + 4.9) / 9,
-		years: [1906, 1906],
-		tier: 'C',
-		note: 'Derived from the mean of the Hanoi market’s nine half-monthly rates, May to mid-September: 4.6 to 5.1 strings to the piastre. Near Thanh Ba, in Tonkin, the mean was 4.8.',
-		cite: read(
-			'Détieux, M. (1907). La question monétaire en Indo-Chine, p. 304',
-			'https://babel.hathitrust.org/cgi/pt?id=uc1.b3056210&seq=324',
-			'son change en ligatures a présenté sur le marché de Hanoï les oscillations suivantes'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (4.9 + 4.5) / 2,
-		years: [1907, 1907],
-		tier: 'D',
-		note: 'Derived from the middle of Tonkin’s 4.9 strings in 1906 and 4.5 in 1908; no rate was found for 1907.',
-		cite: indochinaBulletin(1908, 167, 'coo.31924079442194', 181, '4 ligatures 50 = 1 piastre')
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 4.5,
-		years: [1908, 1908],
-		tier: 'C',
-		note: 'Derived from 4½ strings to the piastre, in a study of tobacco. Prices at Thái Bình in Tonkin give the same.',
-		cite: indochinaBulletin(1908, 167, 'coo.31924079442194', 181, '4 ligatures 50 = 1 piastre')
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 15 / 3.48,
-		years: [1909, 1909],
-		tier: 'D',
-		note: 'Derived from a price in the Tonkin delta after the floods of September, 15 strings or 3.48 piastres. The sentence is garbled, but also has 4.3 strings for 1 piastre.',
-		cite: indochinaBulletin(
-			1909,
-			570,
-			'coo.31924079432120',
-			614,
-			'15 ligatures à 4 lig. 3 (soit de 1 $ à 3 $ 48)'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (15 / 3.48 + 4.35) / 2,
-		years: [1910, 1910],
-		tier: 'D',
-		note: 'Derived from the middle of Tonkin’s 4.3 strings in 1909 and 4.35 in 1911; no rate there was found for 1910. At Thanh Hóa, in Annam, it was 7.',
-		cite: indochinaBulletin(
-			1913,
-			117,
-			'coo.31924079432104',
-			133,
-			'en 1911, le taux moyen d’une piastre de commerce était de 4 ligatures 2, à 4 ligatures 5'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (4.2 + 4.5) / 2,
-		years: [1911, 1911],
-		tier: 'D',
-		note: 'Derived from the middle of Thái Bình’s 4.2 to 4.5 strings to the piastre, in Tonkin. At Thanh Hóa, in Annam, about 7 was normal.',
-		cite: indochinaBulletin(
-			1913,
-			117,
-			'coo.31924079432104',
-			133,
-			'en 1911, le taux moyen d’une piastre de commerce était de 4 ligatures 2, à 4 ligatures 5'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (3.2 + 3.5) / 2,
-		years: [1912, 1912],
-		tier: 'D',
-		note: 'Derived from the middle of 3.2 to 3.5 strings to the piastre at Thái Bình, in Tonkin, in what is taken to be 1912. An official atlas has 3½ for Tonkin, and a letter of that April 3. At Bồng Sơn, in Annam, it was 8.',
-		cite: indochinaBulletin(
-			1913,
-			117,
-			'coo.31924079432104',
-			133,
-			'durant le cours de cette année le change a oscillé entre 3 ligatures 2, et 3 ligatures 5'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: (3.5 + 4) / 2,
-		years: [1913, 1913],
-		tier: 'D',
-		note: 'Derived from the middle of 3½ to 4 strings of zinc cash to the piastre in Tonkin, from an official atlas. The rate changed from province to province, and was about 7 in Annam.',
-		cite: read(
-			'Brenier, H. (1914). Essai d’atlas statistique de l’Indochine française, p. 65',
-			'https://babel.hathitrust.org/cgi/pt?id=coo.31924012227926&seq=83',
-			'elle ne vaut plus maintenant (1913) que de 3 1/2 à 4 ligatures'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 2.5,
-		years: [1914, 1914],
-		tier: 'D',
-		note: 'Derived from the government’s yearly report on Tonkin, 2½ strings to the piastre. Zinc coin was no longer cast and was running out. In Annam the string was worth much less.',
-		cite: read(
-			'Rapport sur la situation du Tonkin, 1914, p. 43',
-			'https://babel.hathitrust.org/cgi/pt?id=coo.31924084054604&seq=47',
-			'elle ne s’échange plus aujourd’hui qu’à raison de 2, 5'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 2.25,
-		years: [1915, 1920],
-		tier: 'D',
-		note: 'Derived from 2¼ strings to the piastre, between Tonkin’s 2½ in 1914 and the 2 of 1921. No rate dated in these years was found. The string was still gaining in 1917, by a newspaper that gives no figure.',
-		cite: read(
-			'Gouvernement général de l’Indochine (1931). Annuaire statistique de l’Indochine, 1923–1929, p. 200',
-			'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
-			'en fait le change est resté de 2 ligatures pour une piastre'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 2,
-		years: [1921, 1929],
-		tier: 'D',
-		note: 'Derived from 2 strings to the piastre, the rate at which brass coins of 6 zinc cash were issued from 1921. The official yearbook says it stayed there in practice. Small change moved around it, and no rate for Annam was found.',
-		cite: read(
-			'Gouvernement général de l’Indochine (1931). Annuaire statistique de l’Indochine, 1923–1929, p. 200',
-			'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
-			'en fait le change est resté de 2 ligatures pour une piastre'
-		)
-	},
-	{
-		id: 'X-VNQ',
-		to: 'X-ICP',
-		ratio: 2,
-		years: [1930, 1931],
-		tier: 'D',
-		note: 'Derived from 2 strings of zinc cash to the piastre in Tonkin, the rate of 1921–29. In September 1931, at Thái Bình, strings of the new coins were worth 3 piastres each: 600 coins at half a sou, each standing for 6 zinc cash, which is the same rate. The 7 strings of 1932 are Annam’s, where the string was worth much less: that step is a change of place, not a fall.',
-		cite: read(
-			'L’Avenir du Tonkin, 14 September 1931, p. 2',
-			'https://www.retronews.fr/journal/lavenir-du-tonkin/14-septembre-1931/2/3b0bc242-9922-4f8b-b1b7-f0e319d5b96e',
-			'vingt trois ligatures de sapèques valant 69 piastres'
+			'Baffeleuf, A. (1910). Les impôts en Annam. Paris, p. 17',
+			'https://archive.org/details/IA41552425_0031/page/n22',
+			'En moyenne 7 ligatures valent une piastre'
 		)
 	},
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
 		ratio: 7,
-		years: [1932, 1932],
+		years: [1903, 1909],
 		tier: 'D',
-		note: 'Derived from the most allowed at Thanh Hóa, in Annam, when taxes were paid: 7 strings to the piastre. The market would have gone to 9 or 10.',
-		cite: sapequesPress(
-			'L’Éveil économique de l’Indochine, 6 November 1932',
-			'on a dû établir un maximum de 7 ligatures pour une piastre'
+		note: 'Derived from 7 strings to the piastre, the average “of these last years” in a book of 1910 on Annam’s taxes. The court’s minister of finance from 1903 fixed the same rate for its accounts and salaries. In Tonkin the string was worth more: 4½ to the piastre in 1908.',
+		cite: read(
+			'Baffeleuf, A. (1910). Les impôts en Annam. Paris, p. 17',
+			'https://archive.org/details/IA41552425_0031/page/n22',
+			'En moyenne 7 ligatures valent une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7,
+		years: [1910, 1910],
+		tier: 'C',
+		note: 'Derived from 7 strings to the piastre, the average at Thanh Hóa, in Annam. In Tonkin it was about 4.3.',
+		cite: indochinaBulletin(
+			1910,
+			576,
+			'coo.31924079432070',
+			630,
+			'la piastre valant sept ligatures en moyenne'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7,
+		years: [1911, 1911],
+		tier: 'D',
+		note: 'Derived from about 7 strings to the piastre at Thanh Hóa, in Annam, in a volume of 1911 on the harvest of 1910. In Tonkin it was 4.2 to 4.5.',
+		cite: indochinaBulletin(
+			1911,
+			528,
+			'coo.31924079432088',
+			556,
+			'7 ligatures environ à la piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 8,
+		years: [1912, 1912],
+		tier: 'D',
+		note: 'Derived from 8 strings to the piastre at one port of Annam, Bồng Sơn. Thanh Hóa had about 7 the year before. In Tonkin it was 3.2 to 3.5.',
+		cite: indochinaBulletin(1912, 729, 'coo.31924079432096', 753, '1 $ 00 = 8 ligatures')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7,
+		years: [1913, 1923],
+		tier: 'D',
+		note: 'Derived from 7 strings to the piastre in Annam, between the 8 of 1912 and the 6 of about 1924. No rate for Annam dated in these years was found. In Tonkin it fell from 3¾ to 2.',
+		cite: read(
+			'Huỳnh Côn (1924). Mémoires de Son Excellence Huỳnh-Côn, ancien ministre des rites à la Cour d’Annam, p. 96',
+			'https://babel.hathitrust.org/cgi/pt?id=uc1.c005365477&seq=112',
+			'Tandis qu’il est de sept à Hué, il n’est que de cinq à Hà-Tĩnh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (7 + 5) / 2,
+		years: [1924, 1924],
+		tier: 'D',
+		note: 'Derived from the middle of two towns of Annam: 7 strings to the piastre at Huế and 5 at Hà Tĩnh, by a former minister of finance. Carrying coin from one to the other could turn the two round. In Tonkin it was 2.',
+		cite: read(
+			'Huỳnh Côn (1924). Mémoires de Son Excellence Huỳnh-Côn, ancien ministre des rites à la Cour d’Annam, p. 96',
+			'https://babel.hathitrust.org/cgi/pt?id=uc1.c005365477&seq=112',
+			'Tandis qu’il est de sept à Hué, il n’est que de cinq à Hà-Tĩnh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6.5,
+		years: [1925, 1931],
+		tier: 'D',
+		note: 'Derived from 6½ strings to the piastre in Annam, between the 6 of about 1924 and the 6½ of 1932. No rate for Annam dated in these years was found. In Tonkin it was 2, by the official yearbook and a report of a theft in 1931.',
+		cite: read(
+			'Huỳnh Côn (1924). Mémoires de Son Excellence Huỳnh-Côn, ancien ministre des rites à la Cour d’Annam, p. 96',
+			'https://babel.hathitrust.org/cgi/pt?id=uc1.c005365477&seq=112',
+			'Tandis qu’il est de sept à Hué, il n’est que de cinq à Hà-Tĩnh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6.5,
+		years: [1932, 1932],
+		tier: 'C',
+		note: 'Derived from 6½ strings to the piastre around Huế early in the year. At Thanh Hóa, when taxes were paid, 7 was the most allowed, and the market would have gone to 9 or 10.',
+		cite: read(
+			'Letters of Ph. Aude, naval surgeon, with the editor’s notes. Bulletin des Amis du Vieux Hué, vol. 19, no. 1 (January–March 1932), p. 76',
+			'https://archive.org/details/40BAVH',
+			'actuellement il est, dans les environs de Hué, 6, 5'
 		)
 	},
 	{
@@ -4675,7 +4544,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: OZ_G / (2.88 * 0.04),
 		years: [1919, 1919],
 		tier: 'D',
-		note: 'Derived from the emir’s paper tenga at 4% of the silver coin in the middle of the year, and the coin’s 2.88 g of silver. The paper fell from about 12% to 1% during the year, so an average says little about any one day.',
+		note: 'Derived from the emir’s paper tenga at 4% of the silver coin in the middle of the year, and the coin’s 2.88 g of silver. The paper fell from about 12% to 1% during the year. The 1% puts some 82 paper rubles to a gold one, near the 66 of September 1920 in the new government’s table: Bukhara’s paper kept more of its value than Russia’s.',
 		cite: read(
 			'Бухара в государственном хозяйственном плане на 1923–1924 год (1923), p. 28',
 			'https://archive.org/details/buharavgosudarstvennomhozjajstvennomplan63',
@@ -5112,7 +4981,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1918, 1919],
 		// D like the ruble's own (X-RUE), whose collapse it shares (R-007).
 		tier: 'D',
-		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin. The ruble was collapsing: 20 paper rubles bought a gold one in late 1918, and 523 a year later. A year’s average says little about any one day.',
+		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin. The ruble was collapsing: 20 paper rubles bought a gold one in late 1918, and 523 a year later. Khiva’s paper may have been worth more than Russia’s, as Bukhara’s was, but no rate for it was found.',
 		cite: read(
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
@@ -5126,7 +4995,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1920, 1920],
 		// D like the ruble's own, as in 1918–19.
 		tier: 'D',
-		note: 'Derived from 5 tenga to the ruble, as on the khanate’s copper coins of 1919: 3 rubles, 15 tenga. The issues went on in 1920, in rubles, and the khanate fell in February. The ruble lost most of its value in the year, so an average says little about any one day.',
+		note: 'Derived from 5 tenga to the ruble, as on the khanate’s copper coins of 1919: 3 rubles, 15 tenga. The issues went on in 1920, in rubles, and the khanate fell in February. The ruble lost most of its value in the year, and Khiva’s paper may have kept more of its own, as Bukhara’s did.',
 		cite: read(
 			'Юровский, Л. Н. (1928). Денежная политика советской власти (1917–1927), p. 173',
 			'https://archive.org/details/jurovskijlndenezhnajapolitikasovetskoj8',
@@ -5150,9 +5019,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-UZQ',
 		to: 'XAG',
 		ratio: 31.1034768 / ((3.42 * 21) / 150),
-		years: [1814, 1821],
+		years: [1814, 1819],
 		tier: 'D',
-		note: 'Derived from the rate of 1813, 0.48 g of silver, for the same copper coin plated with silver. Good silver coins came with Umar Khan’s reform near the end of his reign; a coin of the reform is dated AH 1237, which began in September 1821. No rate dated in these years was found.',
+		note: 'Derived from the rate of 1813, 0.48 g of silver, for the same copper coin plated with silver. In 1820 Umar Khan took a new title and, by a history of 1886, put it on the coin; silver tenga with that title are known. No rate dated in these years was found.',
 		cite: read(
 			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 326',
 			'https://archive.org/details/jstor-25207596',
@@ -5162,10 +5031,10 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZQ',
 		to: 'XAG',
-		ratio: 31.1034768 / 3.7,
-		years: [1822, 1828],
+		ratio: 31.1034768 / 3.35,
+		years: [1820, 1828],
 		tier: 'D',
-		note: 'Derived from 3.7 g of silver, between two figures for the silver coin of Umar Khan, struck from near the end of his reign in 1822: about 3.35 g at 21 to a gold tilla, and 4.0 to 4.6 g by its weight.',
+		note: 'Derived from 21 tenga to the gold tilla under Umar Khan, which makes the new silver coin worth about 3.35 g of silver; 20 to a tilla in 1830 give the same. By weight it was more, 4.0 to 4.6 g, or about 3.1 g in a collectors’ checklist. No rate dated in these years was found.',
 		cite: read(
 			'Davidovich, E. A., Rtveladze, E. V. and Moosvi, S. (2003). Monetary systems and prices. In History of Civilizations of Central Asia, vol. V. Paris: UNESCO, p. 449–450',
 			'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
