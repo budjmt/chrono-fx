@@ -577,7 +577,7 @@
 						Lithuania are drawn in the Soviet Union from 1940.
 					</span>{/if}
 				<span class="source">
-					The map shows the states that used a currency, not where every coin went.
+					Colours show which money was used, not whose land it is, nor where every coin went.
 				</span>
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<span class="source">

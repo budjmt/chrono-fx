@@ -5,7 +5,7 @@
  */
 import type { DatedName } from '../../src/lib/domain/map.js';
 import type { Year } from '../../src/lib/domain/types.js';
-import { wiki, type Citation } from './cite.js';
+import { read, wiki, type Citation } from './cite.js';
 
 interface Named {
 	names: DatedName[];
@@ -715,6 +715,20 @@ export const POLITY_NAMES: Record<string, string> = {
 
 /** Where the areas of map-regions.ts that nothing else in the data supports come from. */
 const AREA_CITES: Record<string, Citation[]> = {
+	// The Golan Heights: the pound's successors followed it, and since 1981 by Israel's own law there.
+	ILP: [
+		read(
+			'Jewish Telegraphic Agency, “Trading Brisk in Israel-Held Arab Areas Following Introduction of Israeli Currency”, 7 August 1967',
+			'https://www.jta.org/archive/trading-brisk-in-israel-held-arab-areas-following-introduction-of-israeli-currency',
+			'The Israeli pound is now the only legal tender in the Gaza Strip and in the Golan Heights in Syria.'
+		)
+	],
+	RUB: [
+		wiki(
+			'Republic of Crimea (Russia)',
+			'On 1 June 2014, Crimea officially switched over to the Russian ruble as its only form of legal tender.'
+		)
+	],
 	EGP: [
 		wiki(
 			'Palestine pound',

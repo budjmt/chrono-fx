@@ -7,6 +7,7 @@ import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
 
 /** The app's own number for a region that ISO 3166-2 has in parts. */
 export const KASHMIR = 'X-KASHMIR';
+export const GOLAN = 'X-GOLAN';
 
 /** A CShapes number, with the years it stands for the code where not all of its own. */
 export type StateCode = number | [code: number, from: Year, to: Year];
@@ -297,6 +298,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 export const REGION_NAMES: Record<string, string> = {
 	'CN-NM': 'Inner Mongolia',
 	'CN-XZ': 'Tibet',
+	[GOLAN]: 'Golan Heights',
 	[KASHMIR]: 'Jammu and Kashmir',
 	'UA-40': 'Sevastopol',
 	'UA-43': 'Crimea'
@@ -313,8 +315,9 @@ export const DRAWN_ALREADY = new Set(['EH', 'PS', 'TL']);
  * Natural Earth's file that follows ISO 3166 leaves out most of what it lists as disputed, so that
  * Guyana would lose the land west of the Essequibo. Each such area is given to the country that
  * administers it by Natural Earth's own notes (“Admin. by …”), as CShapes does up to 2011; its
- * dotted outline still says that it is disputed. By Natural Earth's numbers. Nobody's, and drawn as
- * plain land: Crimea, the Golan Heights, the Siachen Glacier and what no country administers alone.
+ * dotted outline still says that it is disputed. By Natural Earth's numbers. Crimea and the
+ * Golan Heights are named apart, in ALSO. Plain land: the Siachen Glacier and what no country
+ * administers alone.
  */
 export const ADMINISTERED: Record<string, string[]> = {
 	// Jammu and Kashmir, Arunachal Pradesh, Junagadh, five valleys.
@@ -358,12 +361,23 @@ export const KASHMIR_PARTS = ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'];
 export const NOT_DISPUTED = new Set(['B91', 'B21']);
 
 /** Areas to add to a currency's, in years its list of countries doesn't cover. */
-export const ALSO: Record<CurrencyId, [ShapeRef, from: Year, to: Year][]> = {
+export const ALSO: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
 	// Gaza, under Egypt until June 1967.
 	EGP: [['c:6511', 1951, 1966]],
 	// The West Bank and Gaza: Israel's money was legal tender there (docs/sensitivities.md).
-	ILR: [['t:PS', 1980, 1985]],
-	// Crimea until 2014: CShapes, used to 2011, has it in Ukraine.
+	ILR: [
+		['t:PS', 1980, 1985],
+		[`r:${GOLAN}`, 1980, 1985]
+	],
+	// The Golan Heights, named apart: the money used there, not whose land it is (the user, 2026-12-25).
+	ILP: [[`r:${GOLAN}`, 1967, 1980]],
+	ILS: [[`r:${GOLAN}`, 1985, null]],
+	// Crimea by the money used there: the hryvnia to 2013 (CShapes, used to 2011, has it in Ukraine),
+	// the rouble from June 2014.
+	RUB: [
+		['r:UA-40', 2014, null],
+		['r:UA-43', 2014, null]
+	],
 	UAH: [
 		['r:UA-40', 2012, 2013],
 		['r:UA-43', 2012, 2013]

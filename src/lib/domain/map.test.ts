@@ -79,16 +79,28 @@ describe('contested places (docs/sensitivities.md)', () => {
 	it('keeps the Soviet rouble out of the Baltic states before 1940', () => {
 		expect(refs('X-SUB', 1930)).toEqual(['c:365']);
 	});
-	it('gives Ukraine Crimea to 2013, and nobody from 2014', () => {
+	it('has the hryvnia in Crimea to 2013, and the rouble from 2014', () => {
 		expect(refs('UAH', 2013)).toContain('r:UA-43');
 		expect(refs('UAH', 2014)).toEqual(['t:UA']);
+		expect(refs('RUB', 2013)).toEqual(['t:RU']);
+		expect(refs('RUB', 2014)).toEqual(expect.arrayContaining(['r:UA-40', 'r:UA-43', 't:RU']));
+	});
+	it('names the Golan Heights under Israel’s money from 1967', () => {
+		expect(refs('ILP', 1966)).not.toContain('r:X-GOLAN');
+		for (const [id, year] of [
+			['ILP', 1967],
+			['ILR', 1982],
+			['ILS', 1990],
+			['ILS', 2026]
+		] as const)
+			expect(refs(id, year)).toContain('r:X-GOLAN');
 	});
 	it('has the Egyptian pound in Gaza to 1966, not the Jordanian dinar', () => {
 		expect(refs('EGP', 1960)).toContain('c:6511');
 		expect(refs('JOD', 1960)).toEqual(['c:663', 'c:6631']);
 	});
 	it('names Palestine, Western Sahara and East Timor beside the states that held them', () => {
-		expect(refs('ILR', 1982)).toEqual(['c:666', 't:PS']);
+		expect(refs('ILR', 1982)).toEqual(['c:666', 'r:X-GOLAN', 't:PS']);
 		expect(refs('MAD', 1990)).toEqual(['c:600', 't:EH']);
 		expect(refs('IDR', 1990)).toEqual(['c:850', 't:TL']);
 	});

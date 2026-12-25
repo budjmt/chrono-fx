@@ -28,6 +28,7 @@ import {
 	CSHAPES,
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
+	GOLAN,
 	KASHMIR,
 	KASHMIR_PARTS,
 	NOT_DISPUTED,
@@ -228,7 +229,11 @@ async function main() {
 	const regions = new Map<string, Shape>(
 		[...new Set(parts)].map((r) => [
 			r,
-			r === KASHMIR ? joined(KASHMIR_PARTS.map(part)) : find(provinces, 'iso_3166_2', r)
+			r === KASHMIR
+				? joined(KASHMIR_PARTS.map(part))
+				: r === GOLAN
+					? part('B16')
+					: find(provinces, 'iso_3166_2', r)
 		])
 	);
 
@@ -360,7 +365,8 @@ async function main() {
 		for (const ref of out.keys())
 			if (somewhere === true || somewhere?.some((place) => ref === `t:${place}`))
 				out.set(ref, true);
-		for (const [ref, from, to] of ALSO[c.id] ?? []) if (from <= y && y <= to) out.set(ref, false);
+		for (const [ref, from, to] of ALSO[c.id] ?? [])
+			if (from <= y && y <= (to ?? Infinity)) out.set(ref, false);
 		return out;
 	}
 

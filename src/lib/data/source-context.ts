@@ -2880,7 +2880,7 @@ export const CONTEXT: Record<
 	'natural-earth': {
 		group: 'map',
 		context:
-			'Today’s borders, used from 2012, for small places the other two leave out, and where no border of the time is known; the parts of countries that some colonies’ money is shown by; the areas it lists as disputed; and where towns are. A disputed area has the money of the country that administers it, and a dotted outline. Crimea is Ukraine’s to 2013 and has no colour from 2014: the UN General Assembly’s resolution 68/262 calls on states not to recognise any change in its status, while Russia has controlled it since and its rouble is used there. The Golan Heights have none either. This takes no side.'
+			'Today’s borders, used from 2012, for small places the other two leave out, and where no border of the time is known; the parts of countries that some colonies’ money is shown by; the areas it lists as disputed; and where towns are. A disputed area has the money of the country that administers it, and a dotted outline. Crimea has the hryvnia to 2013 and the Russian rouble from 2014, and the Golan Heights have Israel’s money: those are the currencies used there. The UN General Assembly’s resolution 68/262 calls on states not to recognise any change in Crimea’s status, and the Security Council’s resolution 497 calls Israel’s extension of its law to the Golan Heights “null and void”. The colours show the money, not whose land it is.'
 	},
 	'wb-household-ppp': {
 		group: 'prices',
