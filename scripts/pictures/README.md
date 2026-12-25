@@ -666,6 +666,26 @@ Searched for these without result: Commons (its search was often too busy, so by
 Smithsonian and Openverse (one query, then its limit). Not readable: the American Numismatic Society's and the Banco de
 la República's repository (bot checks, not got round), KENOM (no connection), the London Museum and Colonial Williamsburg (403).
 
+On 2026-12-25 the units of account were looked at again (R-086). The West Indian dollar (`X-XWA`) had notes, and has two from Commons,
+both CC BY-SA 4.0: the Royal Bank of Canada's $20 of Bridgetown, 1938 (Mhryan7's scan, whose file name wrongly says Trinidad, 1920), and the
+Colonial Bank's $5 of Bridgetown, 1902 (photographed at the British Museum by Osama Shukir Muhammed Amin). Eight units that were
+never money in the hand are shown by an extract of an official text. They are cut from the scans, in `originals/`, with nothing changed:
+
+| Unit    | Shown                                                                   | Source                                                         | Why it may be used                                                            |
+| ------- | ----------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `X-COA` | Decreto 1229 of 1972, creating the UPAC                                 | _Revista del Banco de la República_, July 1972, p. 1190         | Ley 23 of 1982, art. 41: "Es permitido a todos reproducir la Constitución, leyes, decretos" and other administrative acts |
+| `COU`   | Resolución Externa 13 of 2000, with five days' values                   | the same review, August 2000, p. 141                           | the same                                                                      |
+| `X-BRU` | The URV's table in Medida Provisória 434, worked out back to January 1993 | Diário Oficial da União, 28 February 1994, section 1, p. 2773   | Lei 9.610 of 1998, art. 8, IV: laws and other official acts are not protected |
+| `MXV`   | The Bank of Mexico's values for 11 to 25 April 1995                     | Diario Oficial de la Federación, 10 April 1995, p. 86           | Ley Federal del Derecho de Autor, art. 14, VIII: administrative texts are not protected |
+| `UYI`   | Ley 17.761                                                              | Diario Oficial, 19 May 2004, p. 9 of the scan                  | Ley 9.739, art. 45, 5: "La reproducción fiel de las leyes" is lawful           |
+| `UYW`   | Ley 19.608                                                              | Diario Oficial, 19 April 2018, p. 66; its advertisement cut off | the same                                                                      |
+| `XDR`   | The Special Drawing Rights Act                                          | United States Statutes at Large 82, p. 188                     | 17 U.S.C. § 105: a work of the US government                                  |
+| `X-TRR` | The agreement of 1963 on settlements in transferable roubles            | Dziennik Ustaw, 31 October 1966, no. 44, item 259, p. 411       | the Polish copyright act of 1994, art. 4: official texts are not protected    |
+
+In Colombia and Uruguay the law allows anyone to reproduce such a text faithfully, rather than saying that it has no copyright; the
+credit names the article. The Mexican page carries the gazette site's "COPIA" mark, left as it is. The Chilean UF and the Ecuadorian
+UVC have none, for the reasons in R-086.
+
 On 2026-12-25 the British Museum's collection, searched through a browser, filled most of what was left (R-086). Each image was
 read as CC BY-NC-SA 4.0 on its "Use this image" page, and is dated by the museum:
 

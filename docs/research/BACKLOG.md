@@ -5317,7 +5317,7 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
 - **Found, 2026-12-21:** 21 currencies added since had no picture of their money (commits 86f7c3f0 and a3418424);
   the sources are in `scripts/pictures/README.md`. Four have another country's money as a stand-in, as they used it:
   `X-SBP` (an Australian penny), `X-SOL` (an Italian 20 centesimi), `X-PMF` (a French note) and `X-BCD` (a Canadian
-  5 cents). `X-XWA`, a dollar of account, has none. Searched without result that day for their own money (the
+  5 cents). `X-XWA`, a dollar of account, had none until 2026-12-25. Searched without result that day for their own money (the
   Italian Somaliland 5 and 10 lire of 1925, the Solomon Islands government notes of 1916–1932, the Saint Pierre
   notes of the Banque des Îles and the 1 and 2 francs of 1948, and the British Columbia gold of 1862): Commons, the
   American Numismatic Society, Europeana, the Smithsonian and Te Papa (shell and feather money only). The APIs of
@@ -5546,10 +5546,25 @@ Records, licences and rejected files are in [scripts/pictures/README.md](../../s
 - **What would unblock it:** letters to the British Museum: to free its two images of the Transvaal £1, and for new photographs of the
   Guizhou ingot of 1792 and the Azorean coins of 1795–96 ([OUTREACH](OUTREACH.md) 19).
 
-**Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and units of account that never were a coin or a note: `X-COA`,
-`X-TRR`, `X-XWA`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW`. Searched again without result for the old gaps: Commons, Europeana and
+**Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and pictures of coins or notes for the units of account that had none: `X-COA`,
+`X-TRR`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW` (`X-XWA` did have notes; see the next entry). Searched again without result for the old gaps: Commons, Europeana and
 the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavarian State Library
 (bsb10636062), a document marked for non-commercial use, not used.
+
+**2026-12-25, the units of account.** Nine of the 11 now have a picture. Files, sources and licences are in
+[scripts/pictures/README.md](../../scripts/pictures/README.md).
+
+- **`X-XWA` had notes.** Banks issued them in Barbados in this dollar: the Colonial Bank's $5 of 1 December 1902, and the Royal Bank of Canada's $20 of
+  3 January 1938, "Twenty Barbados dollars the equivalent of £4-3-4", which is 4s 2d each. Both are on Commons. The second's file name says "Trinidad,
+  1920"; the note itself says Bridgetown, Barbados.
+- **No coin or note was found for the other ten.** Seven are shown by the law or official table that made or valued them: `X-COA`, `COU`, `X-BRU`, `MXV`,
+  `UYI`, `UYW` and `X-TRR`. `XDR` has the United States' Special Drawing Rights Act of 1968. Each caption says it is not money.
+- **`CLF`, no picture:** nothing on Openverse, and Commons's search gave nothing for its name. The gazette and the tax office's tables show it, but Chile has no exemption for
+  official texts that was found: article 88 of Ley 17.336 gives the State the copyright in its officials' work. It keeps Chile's flag.
+- **`ECV`, no picture:** no scan of the Registro Oficial, supplement 199 of 28 May 1993 (the law that made it), was found on the web or the Internet
+  Archive. The central bank's Memoria for 1995 is a web page, not a scan. It shows Ecuador's flag of the time in its gallery and its letters, UVC, as its badge.
+- **Not found for any of the ten:** a bond, passbook, stamp or advertisement under an open licence (Openverse, Commons and the web). Commons limited requests that
+  day, so its categories were not read, and its search for "unidades indexadas" and the UVR got no answer.
 
 <a id="r-087"></a>
 

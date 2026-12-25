@@ -2079,6 +2079,72 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-086, 2026-12-25: units of account with no coins or notes, shown by their own law or official table.
+	'Decreto 1229 of 1972, creating the UPAC (Revista del Banco de la República)': {
+		image: 'scripts/pictures/originals/colombia-upac-decree-1229-1972.jpg',
+		page: 'https://publicaciones.banrepcultural.org/index.php/banrep/article/view/17287',
+		license: 'Public domain (official text, Ley 23 of 1982, art. 41)',
+		licenseUrl: 'https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=3431',
+		author: 'Government of Colombia',
+		via: 'the Biblioteca Luis Ángel Arango'
+	},
+	'Resolución Externa 13 of 2000, on the UVR (Revista del Banco de la República)': {
+		image: 'scripts/pictures/originals/colombia-uvr-resolution-13-2000.jpg',
+		page: 'https://publicaciones.banrepcultural.org/index.php/banrep/article/view/10695',
+		license: 'Public domain (official text, Ley 23 of 1982, art. 41)',
+		licenseUrl: 'https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=3431',
+		author: 'Banco de la República',
+		via: 'the Biblioteca Luis Ángel Arango'
+	},
+	'URV table, Medida Provisória 434 of 1994 (Diário Oficial da União)': {
+		image: 'scripts/pictures/originals/brazil-urv-table-1994.jpg',
+		page: 'https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=28/02/1994&jornal=1&pagina=5',
+		license: 'Public domain (official text, Lei 9.610 of 1998, art. 8)',
+		licenseUrl:
+			'https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-publicacaooriginal-1-pl.html',
+		author: 'Government of Brazil',
+		via: 'the Imprensa Nacional'
+	},
+	'Value of the UDI, 11 to 25 April 1995 (Diario Oficial de la Federación)': {
+		image: 'scripts/pictures/originals/mexico-udi-values-1995.jpg',
+		page: 'https://dof.gob.mx/nota_to_imagen_fs.php?codnota=4872313&fecha=10/04/1995&cod_diario=209069',
+		license: 'Public domain (official text, Ley Federal del Derecho de Autor, art. 14)',
+		licenseUrl: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf',
+		author: 'Banco de México',
+		via: 'the Diario Oficial de la Federación'
+	},
+	'Ley 17.761 of 2004, creating the UI (Diario Oficial)': {
+		image: 'scripts/pictures/originals/uruguay-ui-law-17761-2004.jpg',
+		page: 'https://www.impo.com.uy/diariooficial/2004/05/19/9',
+		license: 'Public domain (official text, Ley 9.739, art. 45)',
+		licenseUrl: 'https://www.impo.com.uy/bases/leyes/9739-1937',
+		author: 'Government of Uruguay',
+		via: 'IMPO'
+	},
+	'Ley 19.608 of 2018, creating the UP (Diario Oficial)': {
+		image: 'scripts/pictures/originals/uruguay-up-law-19608-2018.jpg',
+		page: 'https://www.impo.com.uy/diariooficial/2018/04/19/66',
+		license: 'Public domain (official text, Ley 9.739, art. 45)',
+		licenseUrl: 'https://www.impo.com.uy/bases/leyes/9739-1937',
+		author: 'Government of Uruguay',
+		via: 'IMPO'
+	},
+	'Special Drawing Rights Act, 1968 (Statutes at Large)': {
+		image: 'scripts/pictures/originals/sdr-act-1968.jpg',
+		page: 'https://www.govinfo.gov/app/details/STATUTE-82/STATUTE-82-Pg188',
+		license: 'Public domain (US government work)',
+		licenseUrl: 'https://www.govinfo.gov/about/policies',
+		author: 'United States Congress',
+		via: 'the US Government Publishing Office'
+	},
+	'Agreement on settlements in transferable roubles (Dziennik Ustaw 1966, no. 44)': {
+		image: 'scripts/pictures/originals/transferable-rouble-agreement-1966.jpg',
+		page: 'https://api.sejm.gov.pl/eli/acts/DU/1966/259/text.pdf',
+		license: 'Public domain (official text, Polish copyright act of 1994, art. 4)',
+		licenseUrl: 'https://api.sejm.gov.pl/eli/acts/DU/1994/83/text.pdf',
+		author: 'Polish People’s Republic',
+		via: 'the Sejm'
+	},
 	// R-086, 2026-12-25: the British Museum, searched through a browser; the notes' two sides are cut from one photograph.
 	'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)': {
 		image: 'scripts/pictures/originals/north-russia-10-roubles-note-1918-british-museum-front.jpg',
@@ -4810,6 +4876,65 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-086, 2026-12-25: units of account, shown by their own law or official table; X-XWA had notes.
+	'X-COA': {
+		file: 'Decreto 1229 of 1972, creating the UPAC (Revista del Banco de la República)',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 0.5, height: 0.22 },
+		trim: false,
+		alt: 'Decree 1229 of 1972, which created the UPAC, as printed in the central bank’s review: a page of law, not money'
+	},
+	COU: {
+		file: 'Resolución Externa 13 of 2000, on the UVR (Revista del Banco de la República)',
+		shape: 'object',
+		trim: false,
+		alt: 'The central bank’s resolution of 11 August 2000 on the UVR, with its value in pesos for five days: a page of rules, not money'
+	},
+	'X-BRU': {
+		file: 'URV table, Medida Provisória 434 of 1994 (Diário Oficial da União)',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 0.75, height: 0.5 },
+		trim: false,
+		alt: 'Table in the official gazette of 28 February 1994, giving the URV in cruzeiros reais, worked out back to January 1993: a page of law, not money'
+	},
+	MXV: {
+		file: 'Value of the UDI, 11 to 25 April 1995 (Diario Oficial de la Federación)',
+		shape: 'object',
+		trim: false,
+		alt: 'The Bank of Mexico’s table of the UDI in new pesos, 11 to 25 April 1995, in the official gazette (the site’s copy, marked “Copia”): a notice, not money'
+	},
+	UYI: {
+		file: 'Ley 17.761 of 2004, creating the UI (Diario Oficial)',
+		shape: 'object',
+		trim: false,
+		alt: 'Law 17.761 on the Unidad Indexada (UI) in Uruguay’s official gazette, 19 May 2004, with its value and formula: a page of law, not money'
+	},
+	UYW: {
+		file: 'Ley 19.608 of 2018, creating the UP (Diario Oficial)',
+		shape: 'object',
+		trim: false,
+		alt: 'Law 19.608 creating the Unidad Previsional (UP) in Uruguay’s official gazette, 19 April 2018, with its value and formula: a page of law, not money'
+	},
+	XDR: {
+		file: 'Special Drawing Rights Act, 1968 (Statutes at Large)',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 1, height: 0.35 },
+		trim: false,
+		alt: 'The Special Drawing Rights Act of the United States, 19 June 1968, by which it joined the scheme: a page of law, not money'
+	},
+	'X-TRR': {
+		file: 'Agreement on settlements in transferable roubles (Dziennik Ustaw 1966, no. 44)',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 1, height: 0.42 },
+		trim: false,
+		alt: 'Poland’s official gazette of 31 October 1966 with the agreement of 1963 on settlements in transferable roubles: a page of law, not money'
+	},
+	// Its file name says Trinidad, 1920; the note itself says Bridgetown, Barbados, 3 January 1938.
+	'X-XWA': {
+		file: 'Royal Bank of Canada, Trinidad, 1920, $20 or £4.3.4.jpg',
+		shape: 'note',
+		alt: '20 Barbados dollars, “the equivalent of £4-3-4”, Royal Bank of Canada, Bridgetown, 1938: a cart of sugar cane'
+	},
 	// The three added on 2026-12-25.
 	'X-ARF': {
 		file: '200 pesosfuertes belgrano tren 1869.jpg',
@@ -6525,6 +6650,14 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086, 2026-12-25
+	'X-XWA': [
+		{
+			file: '5 dollar note, Colonial Bank, Barbados, 1902. On display at the British Museum in London.jpg',
+			shape: 'note',
+			alt: '5 dollars note of the Colonial Bank, Bridgetown, Barbados, 1902'
+		}
+	],
 	// R-086, 2026-12-25
 	'X-RUN': [
 		{
