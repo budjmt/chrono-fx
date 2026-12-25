@@ -2523,15 +2523,7 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {
-				"CUP": [
-					{
-						"url": "https://www.cubadebate.cu/",
-						"written": "901,00 CUP",
-						"quote": "mbre de 1971 www.fidelcastro.cu Tasa de Cambio Oficial Segmento III 04 diciembre 2026 USD 901,00 CUP EUR 974,16 CUP CAD 631,17 CUP RUB * 10,86 CUP CNY * 135,30"
-					}
-				]
-			}
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:CVE:$",

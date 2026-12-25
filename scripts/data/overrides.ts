@@ -17005,13 +17005,7 @@ export const CITED_SYMBOLS: Record<
 			'Código de Defensa Social (La Habana: J. Montero, 1939), the publisher’s price list, image 7',
 			'https://archive.org/details/codigodedefensas00cuba/page/n7',
 			['465 págs.', '$4.00']
-		),
-		also: read(
-			'Cubadebate (Havana), exchange rates, 24 December 2026',
-			'https://www.cubadebate.cu/',
-			'USD 932,00 CUP'
-		),
-		note: 'The bank’s exchange rates are written with “CUP”.'
+		)
 	},
 	VEB: {
 		symbol: 'Bs.',
