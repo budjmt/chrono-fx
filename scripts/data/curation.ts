@@ -1318,6 +1318,18 @@ const mulhall1892 = (page: number, quote: string): Citation =>
 const mejia = (page: number, quote: string | string[]) => book('mejia-parra-2022', page, quote);
 const mejiaPage = (year: number) => (year <= 1870 ? 139 : year <= 1912 ? 140 : 141);
 /** Colombia's pesos and Paraguay's, in the years no other source covers (R-136). */
+/**
+ * What Paraguay's law of 31 July 1871 held the old notes to have lost against gold by the end of
+ * each year of the war, in per cent (R-136). Rahi has 85 for 1869.
+ */
+const PARAGUAY_WAR_LOSS: Record<number, number> = {
+	1865: 60,
+	1866: 70,
+	1867: 75,
+	1868: 80,
+	1869: 88,
+	1870: 90
+};
 const COLOMBIA_PARAGUAY: Peg[] = [
 	...Object.entries(COLOMBIA_PESO).map(([y, v]): Peg => {
 		const greenback = Number(y) >= 1862;
@@ -1383,11 +1395,37 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 		id: 'X-PYP',
 		to: 'GBP',
 		ratio: 17.2 / ONZA,
-		years: [1860, 1864],
+		years: [1861, 1864],
 		tier: 'D',
 		note: 'The decree of 1856’s rating, 17.2 pesos to the gold onza (derived), carried on. Campos says the notes stayed near par for ten years, but also that gold was at a premium of as much as 25% about 1860.',
 		cite: book('campos-1918', 33, 'cependant tout près du pair')
 	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: 4.9 / Math.sqrt(0.6 * 0.8),
+		years: [1860, 1860],
+		tier: 'D',
+		note: 'The paper peso was worth 60 to 80 hard centavos: their geometric mean, 69, with the sovereign at 4.90 hard pesos in Buenos Aires in 1875 (derived). Campos’s premium of 25% on gold about 1860 agrees with the higher figure.',
+		cite: read(
+			'Mulhall, M. G. and E. T. (1876). Manual de las repúblicas del Plata. Buenos Aires, p. 329',
+			'https://archive.org/details/manualdelasrep00mulh/page/329',
+			'papel moneda, que valia de 60 á 80 centavos fuertes por peso'
+		)
+	},
+	...Object.entries(PARAGUAY_WAR_LOSS).map(([y, loss]): Peg => ({
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: GOLD_PESO_PER_POUND / (1 - loss / 100),
+		years: [Number(y), Number(y)],
+		tier: 'D',
+		note: `The law of 31 July 1871, for settling old debts, held that the notes had lost ${loss}% by ${y === '1870' ? 'March 1870, when they ceased to be money' : `the end of ${y}`}. The value is what was left, in gold pesos of five francs (derived). It is a legal scale set afterwards, not a market rate.${y === '1869' ? ' Another account of the law has 85%.' : ''}`,
+		cite: read(
+			'Pusineri Scala, C. A., Las monedas que circularon en el Paraguay durante la guerra de la Triple Alianza, citing the Registro Oficial for 1871, p. 224',
+			'https://www.portalguarani.com/801_carlos_a_pusineri_scala/14342_las_monedas_que_circularon_en_el_paraguay_durante_la_guerra_de_la_triple_alianza_carlos_alberto_pusineri_scala_.html',
+			y === '1870' ? 'al 19 – III – 1870 90 %' : `al 31 - XII - ${y} ${loss} %`
+		)
+	})),
 	{
 		id: 'X-PYP',
 		to: 'GBP',
@@ -1421,6 +1459,19 @@ const COLOMBIA_PARAGUAY: Peg[] = [
 			'Prado, M. L. F. do (2024). Política económica en tiempos de escasez: un estudio del Paraguay en la década de 1870. Paraguay desde las Ciencias Sociales 14, p. 29',
 			'https://publicaciones.sociales.uba.ar/index.php/revistaparaguay/article/download/9629/8646',
 			'en la década de 1880, tenía un tipo de cambio de aproximadamente cinco a uno con la moneda inglesa'
+		)
+	},
+	{
+		id: 'X-PYP',
+		to: 'GBP',
+		ratio: (Math.sqrt(170 * 200) / 100) * GOLD_PESO_PER_POUND,
+		years: [1890, 1890],
+		tier: 'D',
+		note: 'Between 170 paper pesos for 100 in gold in October 1889 and a little over 200 at the end of 1890: their geometric mean, 184, with the gold peso at five francs (derived). The banks stopped redeeming their notes during the year.',
+		cite: read(
+			'Ashwell, W., La crisis de 1890: el colapso de los bancos privados de emisión',
+			'https://www.portalguarani.com/617_washington_ashwell__/15297_la_crisis_de_1890_el_colapso_de_los_bancos_privados_de_emision__por_washington_ashwell.html',
+			'Hacia fines de 1890 sobrepasó la cotización de 200 pesos por 100 $ oro'
 		)
 	},
 	{

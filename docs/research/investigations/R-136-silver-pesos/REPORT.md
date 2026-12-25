@@ -434,7 +434,7 @@ Still open on 2026-12-20, with what was found (Colombia, Paraguay and Costa Rica
 
 Still open:
 
-- **Paraguay, 1865–1870 and 1890**: no rate; see §17.
+- **Paraguay, 1865–1870 and 1890**: filled since, in §18.
 - **Paraguay, 1876–1879 and 1920–1922**: filled since, in §17.
 - **Colombia, 1876–1885**: moved to silver since, by the user's decision (§17).
 - **Honduras, 1862–1870** (1871–1878 are filled in §17), and **Uruguay, 1949–1951** (left open by the user's decision): as in §15.
@@ -457,9 +457,26 @@ Still open:
 
 Still open:
 
-- **Paraguay, 1865–1870**: Campos says only that the war's notes lost nearly all their value and were written down by decree.
-- **Paraguay, 1890**: Bourgade la Dardye's _Le Paraguay_ (1889), p. 450, says the notes were dragged down with Argentina's, but never below 180 for 100 in gold, "aux plus mauvais jours". That is about 1889 and only a limit; the 1889 value in the app (5 to the pound, D) may be too high. No rate for 1890.
+- **Paraguay, 1865–1870 and 1890**: filled since, in §18.
 - **Honduras, 1862–1870**: provisional copper, then nickel, both falling; Lazo gives no rate against silver for the copper.
 - **Uruguay, 1949–1951**: left open by the user's decision.
 
-A lead on values already in the app: Mulhall's _Manual de las repúblicas del Plata_ (1876), p. 329, says that Paraguay's paper peso was worth 60 to 80 hard centavos about 1860. The app carries the decree's rating through 1860–1864 (D), which would then be too high. Not changed.
+Mulhall's lower value for Paraguay's peso in 1860 is now used (§18).
+
+## 18. Paraguay's war notes, 1860 and 1890 (2026-12-24)
+
+| Years | Value of the Paraguayan peso (`X-PYP`) | Tier | Source |
+| --- | --- | --- | --- |
+| 1860 | 7.07 to the pound: 60 to 80 hard centavos, 69 as the geometric mean, at 4.90 hard pesos to the sovereign (derived) | D | Mulhall (1876), p. 329; the sovereign from the Mulhalls' _Handbook of the River Plate_ (1875), p. 413 |
+| 1865–1870 | 12.6, 16.8, 20.2, 25.2, 42.0 and 50.4 to the pound: 60, 70, 75, 80, 88 and 90% lost against gold (derived) | D | the law of 31 July 1871, in Pusineri Scala, from the _Registro Oficial_ for 1871, p. 224 |
+| 1890 | 9.30 to the pound: 184 for 100 in gold, between 170 and 200 (derived) | D | Ashwell, _La crisis de 1890_ |
+
+- **1860.** The user chose to correct this year only (2026-12-24). The value it replaces, 5.33, was the decree's rating.
+- **The war years.** The scale was set afterwards, to settle debts, and Triffin called it arbitrary (quoted by Rahi). It is the only year-by-year figure found. One independent check: Gould, the British envoy, wrote in 1867 that British employees, paid half in paper, lost "nearly forty per cent" of their wages by its fall (Masterman, p. 179). If that is of the whole wage, the paper had lost about 80% (derived), against the law's 75% for the end of 1867. Rahi gives 85% for 1869 where Pusineri Scala gives 88. The register for 1871 itself wasn't found online: the two scanned volumes begin in 1876 and 1886.
+- **1890.** Ashwell has 132 paper pesos for 100 in gold from the spring of 1889, 170 at the end of October, over 200 at the end of 1890 and 500 in September 1891. Bourgade la Dardye's limit of 180 for 1889 agrees. Ashwell's "50 pesos fuertes por 100 pesos oro" for early 1889 can't be a price, and is probably a premium of 50% or a slip.
+
+Still open:
+
+- **Paraguay, 1861–1864 and 1889.** The same law has the notes 25, 30, 35 and 40% below gold at the ends of 1861 to 1864: 6.7, 7.2, 7.8 and 8.4 to the pound (derived), against the app's 5.33 (D). For 1889 Ashwell's rates would give about 7 to the pound, against 5 (D). Both are left for the user to decide.
+- **Honduras, 1862–1870**: Lazo (§17), the US consul at Omoa for 1862–63 and a web search give no rate for the copper. The consul prices exported silver and coin in dollars only.
+- **Uruguay, 1949–1951**: left open by the user's decision.
