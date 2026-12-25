@@ -1481,6 +1481,33 @@ export const SOURCES: Record<string, Source> = {
 		'35–63',
 		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1986_BNJ_56_5.pdf'
 	),
+	'metcalf-1992': bnj(
+		'metcalf-1992',
+		'Metcalf, The Rome (Forum) hoard of 1883 (penny weights and silver, 940–945)',
+		'Metcalf, D. M.',
+		'1992',
+		'The Rome (Forum) hoard of 1883',
+		'62',
+		'63–96',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1992_BNJ_62_4.pdf'
+	),
+	'grueber-keary-1893': {
+		id: 'grueber-keary-1893',
+		name: 'Grueber and Keary, Catalogue of English Coins in the British Museum (penny weights, 946–959)',
+		url: 'https://archive.org/details/catalogueofengli02brit',
+		license: 'Out of copyright (1893)',
+		ref: {
+			type: 'book',
+			author: 'Grueber, H. A., & Keary, C. F.',
+			date: '1893',
+			title:
+				'A Catalogue of English Coins in the British Museum: Anglo-Saxon Series, vol. II, Wessex and England to the Norman Conquest',
+			detail: 'pp. 144–155, 158–162',
+			publisher: 'Trustees of the British Museum',
+			url: 'https://archive.org/details/catalogueofengli02brit',
+			retrieved: '2026-12-25'
+		}
+	},
 	'nightingale-2008': bnj(
 		'nightingale-2008',
 		'Nightingale, English medieval weight-standards revisited (penny weights, 1053–1158)',

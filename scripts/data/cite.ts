@@ -7335,6 +7335,34 @@ export const BOOKS = {
 		file: '.cache/books/metcalf-northover-1986.pdf',
 		offset: -34
 	},
+	'metcalf-1992': {
+		citation:
+			'Metcalf, D. M. (1992). The Rome (Forum) hoard of 1883. British Numismatic Journal, 62, 63–96',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1992_BNJ_62_4.pdf',
+		file: '.cache/books/metcalf-1992.pdf',
+		offset: -62
+	},
+	// Printed p. 144 is PDF p. 282. Out of copyright. OCR garbles the small capitals.
+	'grueber-keary-1893': {
+		citation:
+			'Grueber, H. A., & Keary, C. F. (1893). A Catalogue of English Coins in the British Museum: Anglo-Saxon Series, vol. II, Wessex and England to the Norman Conquest. London: Trustees of the British Museum',
+		url: 'https://archive.org/details/catalogueofengli02brit',
+		file: '.cache/books/grueber-keary-1893.pdf',
+		offset: 138,
+		ocrPages: [144, 158],
+		fixes: [
+			['Desermrtion or Cora', 'Description of Coins'],
+			['Drsenrerion of Corns', 'Description of Coins']
+		]
+	},
+	// The Archaeology Data Service's copy: the journal's own site refuses AI agents (robots.txt).
+	'kruse-tate-1992': {
+		citation:
+			'Kruse, S. E., & Tate, J. (1992). XRF analysis of Viking Age silver ingots. Proceedings of the Society of Antiquaries of Scotland, 122, 295–328',
+		url: 'https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-352-1/dissemination/pdf/vol_122/122_295_328.pdf',
+		file: '.cache/books/kruse-tate-1992.pdf',
+		offset: -294
+	},
 	// Printed p. 17 is PDF p. 59. CC BY-NC-ND 4.0; figures cited as facts.
 	'lyon-2012': {
 		citation:

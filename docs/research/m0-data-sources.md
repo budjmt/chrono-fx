@@ -3891,6 +3891,15 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
   At the end of 1995 the IMF has these areas using the kuna, with Bosnia's dinar not legal tender (_Exchange Arrangements_ 1996, p. 63). No source found dates the kuna's start there; 1994 is Croatia's own changeover.
 - **The same report's rates, used the same day:** appendix A has _Politika_'s black-market mark for 23 days from October 1991 to June 1993, and the National Bank's official one for 1991–95. Against the values read off Nielsen's graph, 21 of the 23 are within 13% and half within 4%; 1 October 1991 is 34% lower and 28 November 1992 15% lower. The graph's months are kept, at the same tiers: the quotes are single days and stop before the worst months. Each month that has a quote shows it. The yearly rates of 1992 and 1993 stay D, as most of each average comes from its last months.
 
+## The English penny, 940–959 (2026-12-25, R-044)
+
+- **Eadmund, 940–945:** 1.32 g of silver (D, derived; was 1.48 by interpolation). Metcalf (1992, BNJ 62; free PDF, figures as facts) weighed the 1883 hoard of the Roman Forum: "a weight standard of c. 1.55 g was used in most regions, and [...] it persisted into Eadmund's reign" (p. 90).
+  He takes the commonest weight (Table 6), not the average, which light and broken coins pull down: 1.44 g for Eadmund's 197 coins (Table 5, p. 77, derived). Silver 85%, from his tests of a selection of the hoard (p. 64).
+- **Eadred, 946–955:** 1.22 g; **Eadwig, 956–959:** 1.18 g (D, derived; were about 1.48). Weights are the medians of the British Museum's whole coins in its catalogue of 1893 (Grueber and Keary, vol. II; out of
+  copyright; [Internet Archive](https://archive.org/details/catalogueofengli02brit)): 21.5 grains for 107 coins and 20.3 for 32, at 0.0648 g a grain. The range is the quartiles'. Silver from Wikipedia after Naismith (2014), 85–90% and 85–95%.
+- **Eadgar before his reform, 960–972,** and **840–845** stay interpolated (E): see [R-044](BACKLOG.md#r-044).
+- **Kruse and Tate (1992),** _Proceedings of the Society of Antiquaries of Scotland_ 122, read from the Archaeology Data Service's copy; figures as facts. The journal's own site refuses AI agents in its robots.txt: don't fetch from it.
+
 ## Prices by month in Continental money, and North Korea's markets (2026-12-25, R-093, R-021)
 
 - **Bezanson (1951)**, _Prices and Inflation during the American Revolution_, read from a copy in the user's cache; in copyright, figures cited as facts. Appendix Table 3 (p. 344), weighted average, 1771–73 = 100, read on the page image.

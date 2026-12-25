@@ -5913,6 +5913,56 @@ function winchesterNorman(
 	};
 }
 const lyon2012 = (page: number, quote: string | string[]) => book('lyon-2012', page, quote);
+/** The weight standard and the silver of the Rome (Forum) hoard's pennies, 899–945 (R-044). */
+const FORUM_HOARD: Citation[] = [
+	book(
+		'metcalf-1992',
+		90,
+		'clear that a weight standard of c. 1.55 g was used in most regions, and that it persisted into Eadmund'
+	),
+	book('metcalf-1992', 64, [
+		'the averages being around 90 per cent., but declining to around 85 per cent',
+		'there may have been a tendency for the quality of the silver to decline a little further'
+	])
+];
+
+/**
+ * Weights from the British Museum's catalogue of 1893: the median of a king's whole pennies, in grains, with
+ * the lower and upper quartile (derived, R-044), at a fineness from other coins: always D.
+ */
+function bmcMedian(
+	years: [Year, Year],
+	grains: number,
+	quartiles: [number, number],
+	fine: [number, number],
+	coins: number,
+	king: string,
+	page: number,
+	fineness: Citation[]
+): Standard {
+	const s = penny(
+		years,
+		+(grains * GRAIN).toFixed(3),
+		fine,
+		'D',
+		`${king}, by the median of the ${coins} whole pennies weighed in the British Museum’s catalogue (${grains} grains)`,
+		[
+			book('grueber-keary-1893', page, 'Description of Coins'),
+			...fineness,
+			book('kruse-tate-1992', 318, [
+				'The coinage varies widely in fineness',
+				'34% and 92% silver respectively'
+			])
+		],
+		'grueber-keary-1893'
+	);
+	return {
+		...s,
+		low: quartiles[0] * GRAIN * fine[0],
+		high: quartiles[1] * GRAIN * fine[1],
+		how: `${s.how} The silver is of other coins, and single ones of these years were far baser.`
+	};
+}
 
 const PENNY_STANDARDS: Standard[] = [
 	penny(
@@ -6039,6 +6089,38 @@ const PENNY_STANDARDS: Standard[] = [
 		[book('blunt-1974', 59, 'the evidence suggests a standard of at any rate 25 gr')],
 		'blunt-1974'
 	),
+	// R-044 (2026-12-25): Metcalf weighed the Rome (Forum) hoard, buried c. 945, and tested a selection of it.
+	// The standard is the commonest weight, not the average (Eadmund's 197 coins: 1.44 g), which light and
+	// broken coins pull down: "modal values give a more consistent overall view" (p. 90).
+	{
+		...penny(
+			[940, 945],
+			1.55,
+			0.85,
+			'D',
+			'Eadmund, by the weight standard found from a hoard buried in Rome c. 945',
+			FORUM_HOARD,
+			'metcalf-1992'
+		),
+		// "A decline towards roughly 1.25 g among some coins" (p. 89), and East Anglia's average, the heaviest.
+		low: 1.25 * 0.85,
+		high: 1.58 * 0.85
+	},
+	// Eadred and Eadwig: our medians of the British Museum's coins, whose catalogue prints no weight for a
+	// chipped, broken or pierced one (the weights are in R-044's data/bmc-1893-eadred-eadwig-weights.csv).
+	// Eadgar before the reform is left to interpolation: see the note on his Circular type below.
+	bmcMedian([946, 955], 21.5, [20.3, 23.0], [0.85, 0.9], 107, 'Eadred', 144, [
+		wiki('Eadred', [
+			'by Eadred’s time the reduction was about 3 grains',
+			'the high silver content of 85 to 90% in previous reigns was maintained under Eadred'
+		])
+	]),
+	bmcMedian([956, 959], 20.3, [18.0, 22.2], [0.85, 0.95], 32, 'Eadwig', 158, [
+		wiki(
+			'Eadwig',
+			'The high silver content in the period of 85–95% was generally maintained, but as under Eadred there were a few less fine coins produced'
+		)
+	]),
 	// R-044: the first issue of Edgar's reform, weighed at Winchester and assayed at Oxford,
 	// Shrewsbury and Wallingford (nos. 418–423: 95.09, 96.06, 95.71, 95.07, 96.09% silver). Not a
 	// paired sample. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at

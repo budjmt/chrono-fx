@@ -2093,6 +2093,18 @@ export const CONTEXT: Record<
 		context:
 			'The silver content of pennies after Edgar’s reform of c. 973: five assayed pennies of the first issue at 95.1–96.1%. With the Winchester mint’s median weight, 1.55 g (Lyon), the penny of 973–975 held about 1.48 g of silver. Rated D: the weighed and assayed coins are from different mints. Its assays of later types, 976–1065 (medians of 91.2% to 94.6%, some 200 coins), give the silver of the pennies weighed by Lyon and Nightingale.'
 	},
+	'metcalf-1992': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The English penny of 940–945, from a hoard buried in Rome about 945. The commonest weights point to a standard of about 1.55 g in most regions, and tests of a selection of the coins found silver falling from about 90% to about 85%, so Eadmund’s penny held about 1.32 g of silver. Rated D: the weighed and tested coins are not matched, his silver may have been a little baser, and some of his coins weighed only about 1.25 g.'
+	},
+	'grueber-keary-1893': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The English penny of 946–959, by the median weight of the British Museum’s whole coins: 21.5 grains (1.39 g) for Eadred’s 107 and 20.3 grains (1.32 g) for Eadwig’s 32. At the 85–90% and 85–95% silver that Wikipedia gives after Naismith, that is about 1.22 g and 1.18 g of silver. Rated D: the silver is of other coins, and some coins of these years were far baser.'
+	},
 	'lyon-2012': {
 		group: 'fx',
 		tier: 'D',

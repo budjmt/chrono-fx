@@ -3454,8 +3454,42 @@ the pre-reform 57% is held by the user's decision. Blunt, Lyon and Stewart 1963 
 **846–851, integrated 2026-12-24 by Claude Code** (commit `R-044: Berhtwulf's penny…`): fineness was given after all, in MacKay 2015: “a single coin of Berhtwulf, which tested at 76.1% silver” (p. 130, note 188: “c.846–51”) and “the 75% silver noted by Metcalf and
 Northover for a coin of Berhtwulf”, similar to a Rochester penny of Æthelwulf (p. 118, note 133). At Lyon's 1.30 g that is 0.98 g, D (two coins). It was 1.03 g falling to 0.92 by interpolation.
 
-**What is left, with no open source:** 840–845, interpolated from 1.22 to 0.98 g; and 940–972. For the second, Forbes and Dalladay's c. 950 coins from the Chester area (80.3 and 77.8%) are one region again, as the held 57% is, and there is no median weight for Eadred or
-Eadwig. Metcalf and Northover's articles on the ninth century (_Numismatic Chronicle_ 145, 1985, and 149, 1989) and Naismith (2011, 2012) would settle the first; they are in copyright and a library is needed.
+**940–959, integrated 2026-12-25 by Claude Code** (commit `R-044: the penny of 940–959…`), all D and derived:
+
+| Years   | Gram of silver | Was  | Weight                                                                                                                                | Silver                                                                |
+| ------- | -------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 940–945 | 1.32           | 1.48 | 1.55 g: the weight standard of the Rome (Forum) hoard "in most regions", which "persisted into Eadmund's reign" (Metcalf 1992, p. 90) | 85% (Metcalf 1992, p. 64: averages "declining to around 85 per cent") |
+| 946–955 | 1.22           | 1.48 | 21.5 grains: our median of Eadred's 107 whole coins in the British Museum's catalogue (1893, pp. 144–155)                             | 85–90% (Wikipedia, "Eadred", after Naismith 2014)                     |
+| 956–959 | 1.18           | 1.48 | 20.3 grains: our median of Eadwig's 32 whole coins there (pp. 158–162)                                                                | 85–95% (Wikipedia, "Eadwig", after Naismith 2014)                     |
+
+The catalogue prints no weight for a chipped, broken or pierced coin (13 of Eadred's 120, four of Eadwig's 36), so those are out. The weights, read from the page images, are in
+[data/](investigations/R-044-english-penny-evidence/data/bmc-1893-eadred-eadwig-weights.csv). Checks: Lyon's "barely one in ten" of Eadred's over 24.0 grains is 8 of 107 here, and Wikipedia
+(after Blunt, Stewart and Lyon 1989) puts the fall by Eadred's time at about 3 grains from 24. Against the silver: "The coinage varies widely in fineness", with one moneyer's two coins of a type
+at 34% and 92% (Kruse and Tate 1992, p. 318, after McKerrell and Stevenson 1972), and Forbes and Dalladay's two c. 950 coins from the Chester area had 80.3 and 77.8%. So single coins could be far baser.
+
+**What is left:**
+
+- **840–845**, interpolated (E) from 1.22 to 0.98 g. Kruse and Tate (p. 304, after Metcalf and Northover 1989) give only 61% to 90% silver for "the middle three decades of the ninth century", which the
+  interpolation keeps within. **What would settle it:** Naismith, _Medieval European Coinage_ 8 (Cambridge, 2017; [publisher](https://www.cambridge.org/9780521260169)), from p. 151, "The age of
+  Ecgberht and Æthelwulf (825–c. 854)". A search engine's summary of an unauthorised copy, which was not opened, says Canterbury's silver fell from the start of Æthelwulf's reign and
+  Rochester's from the mid-840s: **unverified**. The book needs a library, as do Metcalf and Northover 1989 (pp. 118–119) and Naismith 2011 (vol. II, p. 129 and Table IIa, which MacKay 2015 cites for Wessex).
+- **960–972**, Eadgar before his reform, interpolated (E) from 1.18 to 1.48 g. The same volume's pp. 193–195, "Metrology and fineness", would settle it.
+- **Tried on 2026-12-25:** the British Numismatic Journal's contents list for volumes 1–86 and its subject lists (no title on the silver of 840–845 or 946–972); Oxford's repository
+  (three papers, none on these years); OpenAlex for the closed works (no open copy). CORE and King's College London's repository
+  have a bot check and were left, so no copy of Naismith's "Prelude to Reform" (2014, p. 69) was read. The Society of Antiquaries of Scotland's journal site refuses AI agents, so the Archaeology Data Service's copy was read. The British Numismatic Society is putting its
+  out-of-print Special Publications online; no. 8 (Naismith 2011) is out of print and not yet there.
+
+**For the user (2026-12-25; nothing changed): evidence on the held 57%, and on 899–939**
+
+1. **Eadgar before his reform, 960–972.** The decision to hold the 57% stands. New evidence on it: Kruse and Tate (1992, p. 318) say of Eadred's, Eadwig's and Eadgar's pre-reform coins that "The coinage varies widely in fineness, with some as
+   fine as previous issues, but many which are very base". Wikipedia ("Edgar, King of England", after Naismith 2017, p. 15) says that "A few less fine coins were produced in the 950s, and the number increased significantly in Edgar's pre-reform
+   coinage". So the country's coins were getting worse, though neither gives an average. The app's estimate now rises through these years, from 1.18 to 1.48 g, which is probably too high. **Options:** (a) leave it, at E, until pp. 193–195 of
+   Naismith 2017 are read (recommended); (b) hold Eadwig's 1.18 g to 972, at E.
+2. **Edward the Elder and Æthelstan, 899–939** (1.54 and 1.48 g, D). They stand on Blunt's weights (1974) at an assumed 91.4% silver. The Forum hoard has a later weight and tested silver for them too: a standard of about 1.55 g in all
+   three reigns (Metcalf 1992, p. 90; 203 of Edward's coins and 363 of Æthelstan's), at about 90% falling to 85% (p. 64). **Proposed:** put 899–939 on the same basis: 1.40 g for Edward (90%) and 1.36 g for Æthelstan (85–90%), D.
+
+**Reviewed by Claude Code, 2026-12-25:** Eadmund was first put at 1.22 g, from the average of his 197 coins (1.44 g). Metcalf (p. 90) finds the average misleading, as a few light and broken coins pull it down, and takes the commonest weight as the standard,
+so that is used.
 
 <a id="r-045"></a>
 

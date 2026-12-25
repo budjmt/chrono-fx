@@ -3912,6 +3912,23 @@ describe('golden: the English penny before 1209 (M5)', () => {
 		expect(grams(990)).toBeLessThan(grams(975));
 	});
 
+	it('holds 1.32 g of silver under Eadmund and about 1.2 g under Eadred and Eadwig, at D (R-044, 2026-12-25)', () => {
+		// Eadmund: the Forum hoard's weight standard, 1.55 g (Metcalf 1992, p. 90), at 85%. Eadred and Eadwig: our medians of the
+		// British Museum's coins, 21.5 and 20.3 grains, at 85–90% and 85–95% (Wikipedia, after Naismith 2014).
+		for (const [from, to, weight, silver] of [
+			[940, 945, 1.55, 0.85],
+			[946, 955, 1.393, 0.875],
+			[956, 959, 1.315, 0.9]
+		] as const)
+			for (const y of [from, to]) {
+				near(grams(y), weight * silver, 1e-4);
+				expect(run(1, 'X-XEP', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+			}
+		// Eadgar before his reform stays interpolated: his coins vary too widely, and by region.
+		for (const y of [960, 966, 972])
+			expect(run(1, 'X-XEP', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'E' });
+	});
+
 	it('follows each type’s weight and assays, 976–1152, at D (R-044, 2026-12-24)', () => {
 		// Weights: Lyon 2012 (Winchester's medians), Lyon 2006, Nightingale 2008. Silver: the medians of
 		// Metcalf and Northover's assays (BNJ 56), then the one assayed penny of William I.
