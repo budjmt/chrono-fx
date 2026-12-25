@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 async function openMap(page: Page) {
 	await page.goto('./');
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
-	const dialog = page.getByRole('dialog', { name: /on the map|by place and year/ });
+	const dialog = page.getByRole('dialog', { name: /on the map|by place/ });
 	const map = dialog.getByRole('application');
 	await map.waitFor();
 	await still(map);
@@ -198,6 +198,47 @@ test('the timeline has no accessibility violations', async ({ page }) => {
 	// A few rows: all of them take the checker most of a minute, and are alike.
 	await dialog.getByRole('searchbox', { name: 'Find a place' }).fill('ger');
 	await dialog.getByRole('button', { name: /^Germany/ }).click();
+	const { violations } = await wcag(page).include('dialog[open]').analyze();
+	expect(violations).toEqual([]);
+});
+
+test('the list names every place’s money in one year', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByRole('button', { name: 'List', exact: true }).click();
+	const list = dialog.getByRole('region', { name: /^Places and their money in/ });
+	const place = (name: string) =>
+		list.getByRole('listitem').filter({ has: page.getByRole('button', { name, exact: true }) });
+
+	await setYear(dialog, '1980');
+	await expect(place('Germany')).toContainText('Deutsche Mark');
+	await expect(place('Cyprus (northern part)')).toContainText(/Cypriot Pound\s*Turkish Lira/);
+	// By currency, and only the places with several.
+	const find = dialog.getByRole('searchbox', { name: 'Find a place or a currency' });
+	await find.fill('turkish lira');
+	await expect(place('Germany')).toBeHidden();
+	await expect(place('Türkiye')).toBeVisible();
+	await dialog.getByRole('checkbox', { name: 'Several at once in 1980' }).check();
+	await expect(place('Türkiye')).toBeHidden();
+	await dialog.getByRole('checkbox', { name: 'Several at once in 1980' }).uncheck();
+	await find.fill('');
+
+	// Places without money that year are named too.
+	await setYear(dialog, '1000');
+	await expect(list.getByText(/^None in the app’s data for 1000: .*Australia/)).toBeVisible();
+
+	// One currency alone, and a place on the map.
+	await setYear(dialog, '100 CE');
+	await place('France').getByRole('button', { name: 'Roman denarius' }).click();
+	await expect(page.getByRole('dialog', { name: 'Roman denarius by place' })).toBeVisible();
+	await expect(place('India')).toBeHidden();
+	await place('France').getByRole('button', { name: 'France' }).click();
+	await expect(map).toHaveAccessibleName(/denarius was used in 100 CE: Roman Empire/);
+});
+
+test('the list has no accessibility violations', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	await dialog.getByRole('button', { name: 'List', exact: true }).click();
+	await dialog.getByRole('searchbox', { name: 'Find a place or a currency' }).fill('ger');
 	const { violations } = await wcag(page).include('dialog[open]').analyze();
 	expect(violations).toEqual([]);
 });

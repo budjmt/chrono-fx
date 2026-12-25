@@ -30,6 +30,7 @@
 	import type { MultiLineString } from 'geojson';
 	import type { Label, Painted, Scene } from './draw.js';
 	import MapView from './MapView.svelte';
+	import PlaceList from './PlaceList.svelte';
 	import PlaceTimeline from './PlaceTimeline.svelte';
 	import { PROJECTIONS } from './projections.js';
 
@@ -95,8 +96,14 @@
 		if (open && !untrack(() => map)) void load();
 	});
 
-	/** The map, or the timeline of every place: the same year, and the same currency if one is chosen. */
-	let shownAs = $state<'map' | 'timeline'>('map');
+	/** The map, or every place in a timeline or a list: the same year, and currency if one is chosen. */
+	let shownAs = $state<'map' | 'timeline' | 'list'>('map');
+	const HINTS = {
+		map: 'Where currencies were used in one year',
+		timeline: 'Every place through the years; bars that overlap were in use together',
+		list: 'Every place and its money in one year'
+	};
+	const TITLES = { map: 'on the map', timeline: 'by place and year', list: 'by place' };
 	let timeline = $state.raw<TimelinePlace[]>();
 	let timelineFailed = $state(false);
 	function loadTimeline() {
@@ -108,7 +115,7 @@
 	}
 	function show(as: typeof shownAs) {
 		shownAs = as;
-		if (as === 'timeline' && !timeline) loadTimeline();
+		if (as !== 'map' && !timeline) loadTimeline();
 	}
 	/** A row's name: a country's of today, whatever the year. */
 	const rowName = (ref: ShapeRef) =>
@@ -382,9 +389,7 @@
 			.map(([ref, , , approximate]) => ({ ref, name: nameOf(ref), approximate, ...yearsHere(ref) }))
 			.sort((a, b) => a.name.localeCompare(b.name, 'en'))
 	);
-	const title = $derived(
-		`${currency ? currency.name : 'Currencies'} ${shownAs === 'map' ? 'on the map' : 'by place and year'}`
-	);
+	const title = $derived(`${currency ? currency.name : 'Currencies'} ${TITLES[shownAs]}`);
 	const summary = $derived(
 		currency
 			? `Map of where the ${currency.name} was used in ${formatYear(year)}: ${places.map((p) => p.name).join(', ') || 'nowhere mapped'}`
@@ -408,25 +413,27 @@
 	{:else}
 		<div class="layout" bind:this={panel}>
 			<div class="views" role="group" aria-label="View">
-				<button type="button" aria-pressed={shownAs === 'map'} onclick={() => show('map')}>
-					Map
-				</button>
-				<button
-					type="button"
-					aria-pressed={shownAs === 'timeline'}
-					onclick={() => show('timeline')}
-				>
-					Timeline
-				</button>
-				<span class="hint">
-					{shownAs === 'map'
-						? 'Where currencies were used in one year'
-						: 'Every place through the years; bars that overlap were in use together'}
-				</span>
+				{#each [['map', 'Map'], ['timeline', 'Timeline'], ['list', 'List']] as const as [as, name] (as)}
+					<button type="button" aria-pressed={shownAs === as} onclick={() => show(as)}>
+						{name}
+					</button>
+				{/each}
+				<span class="hint">{HINTS[shownAs]}</span>
 			</div>
-			{#if shownAs === 'timeline'}
+			{#if shownAs !== 'map'}
 				<div class="stage">
-					{#if timeline}
+					{#if timeline && shownAs === 'list'}
+						<PlaceList
+							places={timeline}
+							{index}
+							chosen={currency?.id}
+							{year}
+							nameOf={rowName}
+							{colour}
+							onchoose={choose}
+							onmap={showOnMap}
+						/>
+					{:else if timeline}
 						<PlaceTimeline
 							places={timeline}
 							{index}
@@ -441,15 +448,15 @@
 						/>
 					{:else if timelineFailed}
 						<p class="message" role="alert">
-							The timeline couldn’t be loaded.
+							The places couldn’t be loaded.
 							<button type="button" onclick={loadTimeline}>Try again</button>
 						</p>
 					{:else}
-						<p class="message" role="status">Loading the timeline…</p>
+						<p class="message" role="status">Loading the places…</p>
 					{/if}
 				</div>
 			{/if}
-			<!-- Kept while the timeline is shown, so that it is where it was left. -->
+			<!-- Kept while the timeline or the list is shown, so that it is where it was left. -->
 			<div class="stage" hidden={shownAs !== 'map'}>
 				<MapView
 					bind:this={view}
@@ -671,14 +678,14 @@
 			</aside>
 
 			<footer>
-				{#if shownAs === 'timeline'}
+				{#if shownAs !== 'map'}
 					<span><i class="key" aria-hidden="true"></i> used all over the place, or nearly</span>
 					<span>
 						<i class="key hatched" aria-hidden="true"></i> in a part of it, or somewhere within it
 					</span>
 					<span>
-						Outlined: in use in {formatYear(year)}. Rows are today’s countries and territories, and
-						some areas named apart; a row says nothing about status.
+						{#if shownAs === 'timeline'}Outlined: in use in {formatYear(year)}.{/if} Rows are today’s
+						countries and territories, and some areas named apart; a row says nothing about status.
 					</span>
 				{:else}
 					<span><i class="key" aria-hidden="true"></i> used here</span>
