@@ -3319,6 +3319,60 @@ export const CONTEXT: Record<
 		context:
 			'The Moroccan mithqal of account at eight-tenths of a Spanish dollar about 1800–08, from an English merchant there. A later book has the same rate at Saffi about 1817.'
 	},
+	'rennell-1948': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Lord Rennell ran the administration’s finances, and his official history gives the lira’s fixed rate at its issue in 1943. Libya’s law of 1951 redeemed the notes at the same rate.'
+	},
+	'wb-congo-1964': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Katanga’s official rate, at par with the Belgian franc, from a World Bank report of 1964. The state wasn’t recognised, and the market paid less for its money.'
+	},
+	'gazetteer-cutch-1880': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How many koris went to 100 rupees, in a footnote of the official gazetteer, about 1879.'
+	},
+	'cutch-administration-1903': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The lowest and highest price in koris of bills on Bombay in each year from April 1902 to March 1908, by the state’s own reports. The app takes the middle of each range.'
+	},
+	'travancore-manual-1906': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The state’s own fixed rate, 28½ chuckrams to the British rupee and 28 to Travancore’s. Its reports of 1929 and 1944 have the same.'
+	},
+	'noback-1858-lire': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'A German merchants’ handbook: the new liras of Parma and Modena were coined on the French standard and worth a franc.'
+	},
+	'hnb-money-croatia': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The central bank’s history of money in Croatia, for the official rate of four krone to the dinar from January 1920 until the krone was withdrawn.'
+	},
+	'enwiki-fiume-krone': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'One month’s black-market price, November 1919, which the article takes from a Croatian numismatic journal of 1963. The official price was nearly twice as high.'
+	},
+	'fiume-decree-1924': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The price at which Italy bought in the city’s stamped notes in March 1924, from the decree itself.'
+	},
 	'noback-1858': {
 		group: 'fx',
 		tier: 'C',

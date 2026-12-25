@@ -5,9 +5,13 @@
  * the Kabul rupee before 1919. Years without a figure are left empty: only the mithqal's of 1817–1852
  * and the Transvaal's of 1869 are joined. The evidence, with what was left out, is in
  * docs/research/investigations/R-140-missing-currencies/REPORT.md.
+ *
+ * R-155 and R-024 (2026-12-24) added eight with a rate to a currency the app has: Tripolitania's military
+ * lira, the Katangese franc, the Kutch kori, the Travancore rupee, the liras of Parma and Modena, and the
+ * krones of Yugoslavia and Fiume. Their evidence is in those tasks' entries in docs/research/BACKLOG.md.
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, read, type Citation } from '../cite.js';
+import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -188,6 +192,161 @@ export const MISSING_CURRENCIES: Currency[] = [
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Serbian dinar'
+	},
+	{
+		id: 'X-LYM',
+		name: 'Tripolitanian lira (Military Authority)',
+		aliases: [
+			'Military Authority lira',
+			'M.A. lira',
+			'MAL',
+			'British Military Authority',
+			'British Military Administration',
+			'Tripolitania',
+			'Tripoli',
+			'Libya'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Proclamation no. 46 of 16 September 1943 to the Libyan pound of 24 March 1952 (R-155).
+		validFrom: 1943,
+		validTo: 1952,
+		kind: 'national',
+		wiki: 'Tripolitanian lira'
+	},
+	{
+		id: 'X-CDK',
+		name: 'Katangese franc',
+		aliases: [
+			'Katanga franc',
+			'franc katangais',
+			'Katanga',
+			'Elisabethville',
+			'Lubumbashi',
+			'Congo'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// The exchange of 15 August 1960 to the Congo’s ordinance of 9 January 1963 (R-024).
+		validFrom: 1960,
+		validTo: 1963,
+		kind: 'national',
+		wiki: 'Katangese franc'
+	},
+	{
+		id: 'X-INB',
+		name: 'Kutch kori',
+		aliases: ['kori', 'koris', 'Cutch', 'Kutch', 'Kachchh', 'Bhuj', 'dokda', 'India'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first rate found; the coin is older (DATA_STARTS). To 1948, by the article (R-024).
+		validFrom: 1879,
+		validTo: 1948,
+		kind: 'national',
+		wiki: 'Kutch kori'
+	},
+	{
+		id: 'X-INL',
+		name: 'Travancore rupee',
+		aliases: [
+			'Travancore',
+			'Chitra',
+			'sircar rupee',
+			'fanam',
+			'chuckram',
+			'chakram',
+			'Trivandrum',
+			'Kerala',
+			'India'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first rate found; the coins are older (DATA_STARTS). To 1949, by the article (R-024).
+		validFrom: 1906,
+		validTo: 1949,
+		kind: 'national',
+		wiki: 'Travancore rupee'
+	},
+	{
+		id: 'X-ITA',
+		name: 'Parman lira',
+		aliases: [
+			'lira nuova di Parma',
+			'Parma',
+			'Piacenza',
+			'Duchy of Parma',
+			'Marie Louise',
+			'Italy'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The second lira, of the restored duchy, to its union with Sardinia (R-024).
+		validFrom: 1815,
+		validTo: 1859,
+		kind: 'national',
+		wiki: 'Parman lira'
+	},
+	{
+		id: 'X-ITC',
+		name: 'Modenese lira',
+		aliases: ['lira nuova di Modena', 'Modena', 'Reggio', 'Duchy of Modena', 'Italy'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The restored duchy; Napoleon’s kingdom, which brought the lira in from 1808, has its own (R-024).
+		validFrom: 1814,
+		validTo: 1859,
+		kind: 'national'
+	},
+	{
+		id: 'X-YUK',
+		name: 'Yugoslav krone',
+		aliases: [
+			'kruna',
+			'krona',
+			'krone',
+			'jugoslavenska kruna',
+			'Serbs, Croats and Slovenes',
+			'Croatia',
+			'Slovenia',
+			'Bosnia',
+			'Yugoslavia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The stamped notes of January 1919 to 1 January 1923 (R-024).
+		validFrom: 1919,
+		validTo: 1922,
+		kind: 'national',
+		wiki: 'Yugoslav krone'
+	},
+	{
+		id: 'X-ITJ',
+		name: 'Fiume krone',
+		aliases: [
+			'corona fiumana',
+			'Città di Fiume',
+			'Fiume',
+			'Rijeka',
+			'Free State of Fiume',
+			'krone',
+			'Italy',
+			'Croatia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The stamped notes of April 1919 to Italy’s decree of 24 February 1924 (R-024).
+		validFrom: 1919,
+		validTo: 1924,
+		kind: 'national',
+		wiki: 'Fiume krone'
 	}
 ];
 
@@ -961,6 +1120,209 @@ export const KABUL_RUPEE = points('X-AFR', [
 	)
 ]);
 
+// ── R-155 and R-024: eight with a rate to a currency the app has ──────────────
+const RENNELL = (page: string, quote: string | string[]) =>
+	read(
+		`Rennell of Rodd, Lord (1948). British Military Administration of Occupied Territories in Africa during the Years 1941–1947. London: HMSO, ${page}`,
+		ia('brit-mil-admin-africa'),
+		quote
+	);
+const TRIPOLITANIA: Point[] = [
+	{
+		years: [1943, 1952],
+		value: 480,
+		tier: 'B',
+		source: 'rennell-1948',
+		how: 'Fixed at 480 to the pound sterling, from the notes of September 1943 to the exchange for the Libyan pound, equal to sterling, from 24 March 1952. The sources give the rate at both ends; none was read for the years between.',
+		cites: [
+			RENNELL(
+				'p. 375',
+				'create a new Military Authority Lira currency for Tripolitania and maintain the local sterling-lira rate at 480'
+			),
+			doc('ly-law-4-1951', 'ويكون سعر المبادلة جنيها واحدا لكل 480 ليرة عسكرية')
+		]
+	}
+];
+const KATANGA: Point[] = [
+	{
+		years: [1960, 1962],
+		value: 50,
+		tier: 'C',
+		source: 'wb-congo-1964',
+		how: 'The official rate, 50 to the US dollar, at par with the Belgian franc. The Congo’s own franc was devalued to 64 in November 1961; Katanga’s was not. The market paid less for it: Wikipedia has 195 to the dollar just before Katanga’s return to the Congo in January 1963, without a source.',
+		cites: [
+			read(
+				'International Bank for Reconstruction and Development (1964). The Economy of the Republic of Congo (Léopoldville), vol. 2, report AF-23a, “Currency Equivalents”',
+				'https://documents1.worldbank.org/curated/en/867701468028818383/pdf/multi0page.pdf#page=2',
+				['Franc katangais (FK)', 'U. S. $1.00 = FK 50']
+			),
+			doc('liganda-cdkg', 'Fixed rate against Belgian Franc')
+		]
+	}
+];
+/** The rate for bills on Bombay in each of Kutch's official years, April to March: koris to 100 rupees. */
+const HUNDI: [year: Year, low: number, high: number, quote: string][] = [
+	[
+		1902,
+		525,
+		576,
+		'The Exchange or Hoondi rates fluctuated between Koris 525 to Koris 576 per Rs 100.'
+	],
+	[
+		1903,
+		392,
+		530,
+		'The exchange or Hoondi rates fluctuated between Koris 392 to Koris 530 per Rs 100'
+	],
+	[1904, 416, 519, 'Koris 416 to Koris 519, per Rs. 100 in the year under notice'],
+	[1905, 432, 522, 'The exchange or Hundi rates varied from Koris 432 to Koris 522 per Rs. 100'],
+	[1906, 400, 470, 'The Exchange or Hoondi rates varied from Koris 400 to Koris 470 per Rs. 100'],
+	[1907, 413, 460, 'The Exchange or Hoondi rates varied from Koris 413 to Koris 460 per Rs. 100']
+];
+const KORI: Point[] = [
+	{
+		years: [1879, 1880],
+		value: 3.79,
+		tier: 'C',
+		source: 'gazetteer-cutch-1880',
+		how: '379 koris to 100 Imperial rupees, or 3.79 to the rupee (derived). The gazetteer gives no year; it was printed in 1880 and calls 1879 the present year.',
+		cites: [
+			read(
+				'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha (1880). Bombay: Government Central Press, p. 111, note 1',
+				ia('in.ernet.dli.2015.546999'),
+				'379 koris are equal to 100 Imperial rupees.'
+			)
+		]
+	},
+	...HUNDI.map(([year, low, high, quote]): Point => ({
+		years: [year, year],
+		value: (low + high) / 200,
+		low: low / 100,
+		high: high / 100,
+		tier: 'D',
+		source: 'cutch-administration-1903',
+		how: `Bills of exchange on Bombay cost ${low} to ${high} koris per 100 rupees in the official year from April ${year}: ${round((low + high) / 200)} to the rupee at the middle of the range (derived), which is not an average. The Imperial Gazetteer reckons a kori at 4 annas, four to the rupee, and calls the rates for bills “unusually high”.`,
+		cites: [
+			read(
+				`Report on the Administration of the Cutch State for ${year}–${year + 1}. Bhuj: Cutch Darbari Press`,
+				ia('india.history.resource.108970'),
+				quote
+			)
+		]
+	}))
+];
+const TRAVANCORE: Point[] = [
+	{
+		years: [1906, 1944],
+		value: 28.5 / 28,
+		tier: 'B',
+		source: 'travancore-manual-1906',
+		how: 'The state’s fixed rate: 28½ chuckrams to the British rupee and 28 to its own, so 1.018 to the Indian rupee (derived). Its administration reports of 1928–29 and 1943–44 still put the chuckram at 6.74 pies, the same rate.',
+		cites: [
+			read(
+				'Nagam Aiya, V. (1906). The Travancore State Manual, vol. III. Trivandrum: Government Press, p. 540',
+				ia('india.history.resource.117312'),
+				[
+					'The established rate of exchange is 28½ chs. per King’s Rupee.',
+					'The Travancore Rupee which is no coin is commuted at 28 chs.'
+				]
+			),
+			read(
+				'Travancore Administration Report, 1928–29, § 7',
+				ia('in.ernet.dli.2015.95280'),
+				'the bronze chackram (6·74 pies) and the cash (0·42 pie)'
+			),
+			read(
+				'Travancore Administration Report, 1943–44, “The Currency”',
+				ia('in.ernet.dli.2015.105961'),
+				'the copper chuckram (6·74 pies) and the cash (0·42 pie)'
+			)
+		]
+	}
+];
+const NOBACK_ITALY = (page: number, city: string, quote: string | string[]) =>
+	read(
+		`Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch. Leipzig: Brockhaus, p. ${page}, “${city}”`,
+		ia('10291470bsb'),
+		quote
+	);
+const PARMA: Point[] = [
+	{
+		years: [1815, 1859],
+		value: 1,
+		tier: 'B',
+		source: 'noback-1858-lire',
+		how: 'Equal to the French franc: reckoned from 1815 in the French coinage and at its value. An older lira of Parma was rated at 20 centesimi in 1829.',
+		cites: [
+			NOBACK_ITALY(573, 'Parma', [
+				'Seit 1809 und neuerdings seit 1815 wird hier gesetzmässig gerechnet',
+				'in dem seit 1803 in Frankreich bestehenden Münzsystem und Zahlwerthe'
+			])
+		]
+	}
+];
+const MODENA: Point[] = [
+	{
+		years: [1814, 1859],
+		value: 1,
+		tier: 'B',
+		source: 'noback-1858-lire',
+		how: 'Equal to the French franc, by the decree of 1807, which the restored duchy kept in the main. An older lira of Modena, worth about a third of it, was still used in common trade.',
+		cites: [
+			NOBACK_ITALY(489, 'Modena', [
+				'Lire nuove di Modena',
+				'Das Werthverhältniss dieser Lira ist also das des französischen Franken'
+			])
+		]
+	}
+];
+const YUGOSLAV_KRONE: Point[] = [
+	{
+		years: [1920, 1922],
+		value: 4,
+		tier: 'B',
+		source: 'hnb-money-croatia',
+		how: 'The official rate from 1 January 1920: four to the dinar. The new notes carried both, 100 dinars overprinted 400 krone. The rate was disputed, as many in Croatia held the krone to be worth more. For 1919 no rate was read.',
+		cites: [
+			book(
+				'hnb-money-croatia',
+				155,
+				'the official exchange rate of the dinar against the krone as of 1 January 1920 was to be 1:4'
+			)
+		]
+	}
+];
+const FIUME_DECREE = read(
+	'Italy, Regio decreto-legge 24 February 1924, no. 235, “Conversione monetaria di Fiume”, art. 2, Gazzetta Ufficiale no. 52, 1 March 1924, p. 1007',
+	'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf',
+	'sono convertite in lire in ragione di L. 0,40 per ogni corona'
+);
+const FIUME: Point[] = [
+	{
+		years: [1919, 1919],
+		value: 1 / 0.21,
+		low: 1 / 0.4,
+		high: 1 / 0.21,
+		tier: 'D',
+		source: 'enwiki-fiume-krone',
+		how: 'On the black market in November 1919, 21 centesimi: 4.76 to the lira (derived). The official value was 40 centesimi, or 2.5 to the lira. One month stands for the year.',
+		cites: [
+			wiki('Fiume krone', [
+				'In November 1919, one Fiume krone was worth 3 Yugoslav krone or 40 Italian centesimi.',
+				'On the black market however, one Fiume krone sold for 21 centesimi.'
+			])
+		]
+	},
+	{
+		years: [1924, 1924],
+		value: 2.5,
+		tier: 'B',
+		source: 'fiume-decree-1924',
+		how: 'Italy bought the krone in at 40 centesimi from 3 March 1924, after annexing the city: 2.5 to the lira (derived). The price took in 12 centesimi already paid on account.',
+		cites: [FIUME_DECREE]
+	}
+];
+
 /** The Danish mark's points before Allen and Unger's series, which begins in 1541. */
 export const DANISH_MARK_BEFORE_1541 = points('X-DKM', DANISH);
 
@@ -974,6 +1336,14 @@ export const MISSING_SERIES: AncientSeries[] = [
 	{ id: 'X-XGH', hub: 'XAG', reach: 0, anchors: points('X-XGH', DANG) },
 	{ id: 'X-XIK', hub: 'XAG', reach: 0, anchors: points('X-XIK', ILKHANID as Point[]) },
 	{ id: 'X-CNQ', hub: 'X-CNW', reach: 0, anchors: points('X-CNQ', SICHUAN) },
-	{ id: 'X-RSM', hub: 'XAG', reach: 0, anchors: points('X-RSM', SERBIAN) }
+	{ id: 'X-RSM', hub: 'XAG', reach: 0, anchors: points('X-RSM', SERBIAN) },
+	{ id: 'X-LYM', hub: 'GBP', reach: 0, anchors: points('X-LYM', TRIPOLITANIA) },
+	{ id: 'X-CDK', hub: 'USD', reach: 0, anchors: points('X-CDK', KATANGA) },
+	{ id: 'X-INB', hub: 'INR', reach: 0, anchors: points('X-INB', KORI) },
+	{ id: 'X-INL', hub: 'INR', reach: 0, anchors: points('X-INL', TRAVANCORE) },
+	{ id: 'X-ITA', hub: 'X-FRR', reach: 0, anchors: points('X-ITA', PARMA) },
+	{ id: 'X-ITC', hub: 'X-FRR', reach: 0, anchors: points('X-ITC', MODENA) },
+	{ id: 'X-YUK', hub: 'X-YUA', reach: 0, anchors: points('X-YUK', YUGOSLAV_KRONE) },
+	{ id: 'X-ITJ', hub: 'ITL', reach: 0, anchors: points('X-ITJ', FIUME) }
 ];
 export const MISSING_CITES = CITES;

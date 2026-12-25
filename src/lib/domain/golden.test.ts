@@ -2667,6 +2667,56 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-CNP', 1510, 'XAG', 1510, 'cti').ok).toBe(false);
 	});
 
+	it('values the military lira of Tripolitania at 480 to the pound (R-155)', () => {
+		const at = (y: number, to: string) => run(480, 'X-LYM', y, to, y, 'cti');
+		for (const y of [1943, 1948, 1952]) {
+			// 1952 has the Libyan pound's dollar rate, 0.3% from sterling's average, which is C that year.
+			near(amount(at(y, 'GBP')), 1, y === 1952 ? 3e-3 : 1e-6);
+			expect(at(y, 'GBP')).toMatchObject({ tier: y === 1952 ? 'C' : 'B' });
+		}
+		near(amount(at(1952, 'X-LYP')), 1, 1e-6);
+		// Italy's own lira had fallen to about 1,750 to the pound.
+		expect(amount(at(1950, 'ITL'))).toBeGreaterThan(1500);
+		expect(at(1942, 'GBP').ok).toBe(false);
+		const link = (from: string, to: string) =>
+			history.lineage.find((x) => x.from === from && x.to === to)!;
+		expect(link('X-LYM', 'X-LYP')).toMatchObject({ ratio: 480, date: '1952-03-24', tier: 'A' });
+		expect(link('X-LYM', 'X-LYP').informational).toBeUndefined();
+		expect(link('ITL', 'X-LYM')).toMatchObject({ ratio: 1, informational: true });
+	});
+
+	it('values seven currencies by the money each was reckoned in (R-024)', () => {
+		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
+		const table: [string, number, string, number, string][] = [
+			['X-CDK', 1961, 'USD', 50, 'C'],
+			['X-CDK', 1962, 'USD', 50, 'C'],
+			['X-INB', 1880, 'INR', 3.79, 'C'], // 379 koris to 100 rupees
+			['X-INB', 1902, 'INR', 5.505, 'D'], // 525 to 576 for a bill of 100 rupees
+			['X-INB', 1907, 'INR', 4.365, 'D'], // 413 to 460
+			['X-INL', 1906, 'INR', 28.5 / 28, 'B'], // 28½ chuckrams against 28
+			['X-INL', 1944, 'INR', 28.5 / 28, 'B'],
+			['X-ITA', 1830, 'X-FRR', 1, 'B'],
+			['X-ITC', 1858, 'X-FRR', 1, 'B'],
+			['X-YUK', 1920, 'X-YUA', 4, 'B'],
+			['X-YUK', 1922, 'X-YUA', 4, 'B'],
+			['X-ITJ', 1919, 'ITL', 1 / 0.21, 'D'], // the black market; officially 2.5
+			['X-ITJ', 1924, 'ITL', 2.5, 'B']
+		];
+		for (const [id, y, to, units, tier] of table) {
+			near(1 / amount(at(id, y, to)), units, 1e-4);
+			expect(at(id, y, to)).toMatchObject({ tier });
+		}
+		// Years without a figure stay empty.
+		for (const [id, y, to] of [
+			['X-INB', 1890, 'INR'],
+			['X-INB', 1908, 'INR'],
+			['X-INL', 1946, 'INR'],
+			['X-YUK', 1919, 'USD'],
+			['X-ITJ', 1921, 'ITL']
+		] as const)
+			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+	});
+
 	it('values the currencies R-139 left without a figure (R-140)', () => {
 		const OZ = 31.1034768;
 		const at = (id: string, y: number, to = 'XAG') => run(1, id, y, to, y, 'cti');

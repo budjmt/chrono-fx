@@ -487,6 +487,14 @@ const periods = new Map<string, Period[]>();
 		'X-PEI', // and the inca of 1880–82
 		'X-PTI',
 		'X-INO',
+		'X-INB', // Kutch and Travancore, beside India's rupee (R-024)
+		'X-INL',
+		'X-ITA', // Parma and Modena, before Italy
+		'X-ITC',
+		'X-ITJ', // the city of Fiume
+		'X-YUK', // the former Austrian lands, beside Serbia's dinar
+		'X-CDK', // Katanga, beside the Congo
+		'X-LYM', // Tripolitania, without the rest of Libya (R-155)
 		'X-TZS',
 		'X-TZZ',
 		'X-VNQ',

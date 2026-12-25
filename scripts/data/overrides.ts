@@ -697,6 +697,15 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XIK': ['IR', 'IQ', 'AZ', 'AM', 'GE', 'TR', 'AF', 'TM'],
 	'X-CNQ': ['CN'],
 	'X-RSM': ['RS'],
+	// R-155, R-024
+	'X-LYM': ['LY'],
+	'X-CDK': ['CD'],
+	'X-INB': ['IN'],
+	'X-INL': ['IN'],
+	'X-ITA': ['IT'],
+	'X-ITC': ['IT'],
+	'X-YUK': ['YU'],
+	'X-ITJ': ['HR', 'IT'], // Fiume, today’s Rijeka
 	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
@@ -847,6 +856,13 @@ export const PLACES: Record<string, string[]> = {
 	'X-UZV': ['Khiva', 'Хив'],
 	'X-UZQ': ['Kokand', 'Khokand'],
 	'X-INO': ['Hyderabad'], // R-119
+	'X-LYM': ['Tripolitania'], // R-155
+	'X-CDK': ['Katanga'], // R-024
+	'X-INB': ['Kutch', 'Cutch'],
+	'X-INL': ['Travancore'],
+	'X-ITA': ['Parma'],
+	'X-ITC': ['Modena'],
+	'X-ITJ': ['Fiume'],
 	'X-TZS': ['Zanzibar'],
 	'X-TZZ': ['Zanzibar'],
 	'X-XTB': ['Tibet'],
@@ -4606,6 +4622,42 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Silver tenga of Muhammad Khudayar Khan, Kokand, 1279 AH (1862–63)'
+	},
+	// R-155, R-024
+	'X-LYM': {
+		file: '5 Tripolitanian lira note.jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '5 lire note of the Military Authority in Tripolitania, 1943'
+	},
+	'X-INB': {
+		file: 'Silver 5 Kori coin struck of Kutch in the name of Maharaja Dhiraj Mirza Maharau Shree Khengarji Sawai Bahadur, AD 1919, photographed from a personal collection in West Bengal, India.jpg',
+		shape: 'coin',
+		crop: { x: 0.12, y: 0.16, width: 0.75, height: 0.66 },
+		alt: 'Silver 5 koris of Khengarji III, Bhuj, 1919'
+	},
+	'X-INL': {
+		file: 'Travancore Rupee - Front.jpg',
+		shape: 'coin',
+		alt: 'Silver half rupee (Chitra) of Bala Rama Varma, Travancore, ME 1116 (1940–41)'
+	},
+	'X-ITA': {
+		file: 'Maria Luigia 10 soldi 768767.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 10 soldi of Marie Louise, Parma, 1815'
+	},
+	'X-YUK': {
+		file: 'YUG-19-Finance Ministry-Kingdom of Serbs, Croats & Slovenes-400 Kronen (1919).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '100 dinar note overprinted 400 krone, Kingdom of Serbs, Croats and Slovenes, 1919'
+	},
+	'X-ITJ': {
+		file: 'FIU-S108-Free State of Fiume (Provisional)-10 Kronen (1920).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0.505, width: 1, height: 0.49 },
+		alt: 'Austro-Hungarian 10 kronen note stamped “Città di Fiume”'
 	},
 	// R-119
 	'X-INO': {
@@ -12023,6 +12075,13 @@ export const NO_FLAG: Record<string, string> = {
 	'X-UZV': 'the Khanate of Khiva, not Uzbekistan',
 	'X-UZQ': 'the Khanate of Kokand, not Uzbekistan',
 	'X-INO': 'Hyderabad State, not the Republic of India', // R-119
+	'X-LYM': 'British-occupied Tripolitania, not Libya', // R-155
+	'X-CDK': 'the State of Katanga, not the Congo', // R-024
+	'X-INB': 'Kutch State, not the Republic of India',
+	'X-INL': 'the kingdom of Travancore, not the Republic of India',
+	'X-ITA': 'the Duchy of Parma, not Italy',
+	'X-ITC': 'the Duchy of Modena, not Italy',
+	'X-ITJ': 'the city of Fiume, neither Croatia nor Italy',
 	'X-TZS': 'the Sultanate of Zanzibar, not Tanzania',
 	'X-TZZ': 'the Sultanate of Zanzibar, not Tanzania',
 	// The General Government's bank of issue under German occupation; Poland's flag was the
@@ -14777,6 +14836,15 @@ export const CITED_SYMBOLS: Record<
 			'Manual de las repúblicas del Plata (Buenos Aires: Imprenta del Standard, 1876), image 33',
 			'https://archive.org/details/manualdelasrep00mulh/page/n33',
 			'El edificio actual costó 1.400,000 $ m/c.'
+		)
+	},
+	// R-024
+	'X-INL': {
+		symbol: 'Rs.',
+		cite: read(
+			'Nagam Aiya, V. (1906). The Travancore State Manual, vol. III. Trivandrum: Government Press, p. 540',
+			'https://archive.org/details/india.history.resource.117312',
+			'The mint is under the immediate control of a Superintendent on a salary of Rs. 85 per mensem.'
 		)
 	},
 	// R-119

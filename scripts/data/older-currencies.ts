@@ -762,7 +762,8 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'para', 'para')],
 			quote: 'One dinar was formerly subdivided into 100 para'
 		},
-		successors: [{ to: 'X-YUA', date: '1920', ratio: 1, article: 'Serbian dinar' }]
+		// The main line into the Yugoslav dinar, beside the krone's (R-024).
+		successors: [{ to: 'X-YUA', date: '1920', ratio: 1, article: 'Serbian dinar', primary: true }]
 	},
 	{
 		// R-141. Its link to the forint is in lineage.ts, and no yearly rate is given: it was reset daily.

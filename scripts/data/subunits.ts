@@ -463,6 +463,39 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			'Il bisante di Romania si conta 10 taccolini d’argento, e il taccolino vale denari 10 d’Erminia, e ’l denaro vale 4 folleri.'
 		)
 	},
+	// R-024
+	'X-INB': {
+		units: [unit(24, 'dokda', 'dokda'), unit(48, 'trambiya', 'trambiya')],
+		cite: read(
+			'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha (1880), p. 111',
+			'https://archive.org/details/in.ernet.dli.2015.546999',
+			'the dokda equal to 1/24th of a kori, and the trámbia equal to 1/48th of a kori'
+		)
+	},
+	'X-INL': {
+		units: [
+			unit(7, 'fanam', 'fanams'),
+			unit(28, 'chuckram', 'chuckrams'),
+			unit(448, 'cash', 'cash')
+		],
+		cite: read(
+			'Nagam Aiya, V. (1906). The Travancore State Manual, vol. III. Trivandrum: Government Press, p. 540',
+			'https://archive.org/details/india.history.resource.117312',
+			['16 cash = 1 chuckram', '4 chs. = 1 fanam', '7 fs. (28 chs.) = 1 Travancore Rupee']
+		)
+	},
+	'X-ITA': {
+		units: [unit(20, 'soldo', 'soldi'), unit(100, 'centesimo', 'centesimi')],
+		cite: wiki('Parman lira', 'it was subdivided into 20 soldi or 100 centesimi')
+	},
+	'X-ITC': {
+		units: [unit(100, 'centesimo', 'centesimi')],
+		cite: read(
+			'Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch. Leipzig: Brockhaus, p. 489, “Modena”',
+			'https://archive.org/details/10291470bsb',
+			'zu 100 Centesimi'
+		)
+	},
 	// R-140
 	'X-MAM': {
 		units: [unit(10, 'ounce', 'ounces'), unit(40, 'blanquil', 'blanquils')],

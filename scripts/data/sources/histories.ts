@@ -11372,6 +11372,74 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	// R-155, R-024
+	{
+		id: 'X-LYM',
+		excerpts: [
+			en(
+				read(
+					'Rennell of Rodd, Lord (1948). British Military Administration of Occupied Territories in Africa during the Years 1941–1947. London: HMSO, pp. 282–283',
+					'https://archive.org/details/brit-mil-admin-africa',
+					'it was decided to introduce, as sole legal currency in Tripolitania, Military Authority Lire notes engraved in English and Arabic, and bearing the name of Tripolitania'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INB',
+		excerpts: [
+			en(
+				wiki(
+					'Kutch kori',
+					"The last coins of Kutch, minted in 1947, at the time of state's merger with India, replaced the British monarch with the words Jai Hind."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INL',
+		excerpts: [
+			en(
+				wiki(
+					'Travancore rupee',
+					'The Travancore Rupee was issued until the year 1946 remaining in circulation until 1949.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITA',
+		excerpts: [
+			en(
+				wiki(
+					'Parman lira',
+					'After the re-establishment of Parman independence, a national currency was introduced in 1815.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-YUK',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav krone',
+					'The currency was first issued in 1919 in the form of rubber-stamped and tagged Austro-Hungarian krone notes, replacing them.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITJ',
+		excerpts: [
+			en(
+				wiki(
+					'Fiume krone',
+					'It was introduced on 18 April 1919 by the National Council of Fiume who effectively exercised power in the City through stamping of the previous Austro-Hungarian krone notes.'
+				)
+			)
+		]
+	},
 	{
 		id: 'X-ZAT',
 		excerpts: [

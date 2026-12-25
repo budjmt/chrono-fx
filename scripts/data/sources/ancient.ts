@@ -3885,7 +3885,10 @@ export interface AncientSeries {
 		| 'X-ATT'
 		| 'X-JPR'
 		| 'X-PTR'
-		| 'X-FRR';
+		| 'X-FRR'
+		| 'INR'
+		| 'ITL'
+		| 'X-YUA';
 	reach: number;
 	anchors: AncientAnchor[];
 }

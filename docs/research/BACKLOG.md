@@ -1189,6 +1189,34 @@ apart from the South's money and prices. **Still open:** the won before 1958 and
 **Second search, 2026-12-24, Claude Code:** nothing to add. The US Treasury's 1975 volume didn't turn up among its reports on govinfo.gov, and for 1975 only second-hand kip rates
 were found, which disagree (725 and 452.5). No rate was found for the won before 1958, in Korean or English.
 
+**Seven more, 2026-12-24, Claude Code** (commit `R-155, R-024: …`), in `sources/missing-currencies.ts`. Page images were read, but for those marked †,
+read in the text layer.
+
+| Currency         | Code    | Years     | Value                                                               | Tier | Source                                                                      |
+| ---------------- | ------- | --------- | ------------------------------------------------------------------- | ---- | --------------------------------------------------------------------------- |
+| Katangese franc  | `X-CDK` | 1960–1963 | 50 to the US dollar, 1960–62 (official)                             | C    | World Bank AF-23a (1964), vol. 2; Liganda                                   |
+| Kutch kori       | `X-INB` | 1879–1948 | 3.79 to the rupee in 1879–80; 4.35 to 5.51 in 1902–07 (mid-range)   | C, D | Bombay Gazetteer V, p. 111; the state's yearly reports                      |
+| Travancore rupee | `X-INL` | 1906–1949 | 1.018 to the rupee, 1906–44 (28½ chuckrams against 28)              | B    | Travancore State Manual III, p. 540; reports of 1928–29 and 1943–44 †       |
+| Parman lira      | `X-ITA` | 1815–1859 | a French franc                                                      | B    | Noback 1858, p. 573                                                         |
+| Modenese lira    | `X-ITC` | 1814–1859 | a French franc                                                      | B    | Noback 1858, p. 489                                                         |
+| Yugoslav krone   | `X-YUK` | 1919–1922 | 4 to the dinar, 1920–22                                             | B    | Kolar-Dimitrijević 2018, p. 155                                             |
+| Fiume krone      | `X-ITJ` | 1919–1924 | 4.76 to the lira in November 1919 (black market); 2.5 in March 1924 | D, B | Wikipedia, after Matejčić 1963; Regio decreto-legge no. 235 of 1924, art. 2 |
+
+Left out, with the reason:
+
+- **Biafra's pound (1968–70):** no dated rate, only a blog's “fifty Biafran to one Nigerian pound” without a year. Its nominal par would mislead.
+- **Transnistria's rouble (from 1994):** in use today, so it needs live rates, and its state is unrecognised. A decision for the user.
+- **North Vietnam's đồng of 1946–51:** only its exchange, 100 to the new đồng of 1951; no rate in its own years.
+- **The koris of Junagadh, Navanagar and Porbandar:** three coinages apart from Kutch's, with one assay each in the Bombay Gazetteer, vol. VIII.
+- **The same money as an entry the app has:** Hamburg's mark courant (`X-DEL`), Crete's drachma, the Saar's franc, the gold pounds of the Transvaal
+  and the Orange Free State, and the Fezzan's francs.
+- **Not researched:** Ragusa's ducat, Trieste's lire of 1945–49 and the rupees of other Indian states.
+
+Kutch and Travancore take India's prices, as Hyderabad does. No existing rate, price or amount changed, but the Libyan pound's line now reaches back to 1943.
+
+**Still open:** the won before 1958; the kip of 1975; Egypt 1834–68 and 1882–83; Canada 1760–61; Denmark 1808–18; Sweden 1789–1802; the kori in 1881–1901 and after
+March 1908; the Yugoslav krone in 1919; the Fiume krone in 1920–23; Katanga's market rate.
+
 <a id="r-025"></a>
 
 ### R-025 · Venezuela and Zimbabwe: parallel rates and a second price source
@@ -6572,6 +6600,18 @@ the Italian lira to the pound at that rate; the link is now shown only. The Mili
 - **Question:** Is it worth a currency of its own? Its first and last days, its fixed rate to sterling (480 to the pound by the law of 1951;
   earlier rates unread), and its relation to the Italian lira and to the francs used in the Fezzan (Algerian, 980 to the pound by the same law).
 - **Acceptance:** S1–S5; the proclamations or notices that set its rate, with the days, and a recommendation.
+
+**Added 2026-12-24 by Claude Code** (commit `R-155, R-024: …`): `X-LYM`, “Tripolitanian lira (Military Authority)”, 1943–1952, at 480 to the pound sterling, B.
+
+- **First days.** Proclamation no. 46 of 16 September 1943 brought it in as Tripolitania's sole legal currency, in place of the Italian lira and the
+  British Military Authority's sterling notes, exchanged until 30 November (Rennell of Rodd, _British Military Administration of Occupied Territories in Africa_, HMSO, 1948, pp. 282–283;
+  [scan](https://archive.org/details/brit-mil-admin-africa)). It kept “the local sterling-lira rate at 480” (p. 375), the rate of Proclamation no. 7 for the sterling notes (pp. 274–275).
+  Italian lire were taken at par. Italy's own rate was 400 to the pound.
+- **Last days.** Law no. 4 of 1951 redeemed 480 for a Libyan pound, equal to sterling, from 24 March 1952.
+- **In the app.** The military lira is now the main line into the Libyan pound (A), and converts. Italy's lira keeps its links for display only.
+- **The rest of Libya.** Cyrenaica used the Egyptian pound and the Fezzan Algerian francs, both redeemed by the same law; they need no entry.
+- **Remains:** the proclamation itself and a source for the rate between 1943 and 1951 (it is the same at both ends); a market rate; prices in Tripoli.
+  No sign: “M.A.L.” is the book's abbreviation, and the notes only print “lire” and “ليرة”.
 
 <a id="r-156"></a>
 

@@ -1977,6 +1977,133 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/accountofempireo00jack'
 		}
 	},
+	// R-155, R-024
+	'rennell-1948': {
+		id: 'rennell-1948',
+		name: 'Rennell of Rodd, British Military Administration in Africa (1948): the military lira of Tripolitania',
+		url: 'https://archive.org/details/brit-mil-admin-africa',
+		license: 'Public domain (Crown copyright, published 1948, expired)',
+		ref: {
+			type: 'book',
+			author: 'Rennell of Rodd, Lord',
+			date: '1948',
+			title:
+				'British Military Administration of Occupied Territories in Africa during the Years 1941–1947',
+			detail: 'pp. 275, 282 and 375',
+			publisher: 'HMSO',
+			url: 'https://archive.org/details/brit-mil-admin-africa'
+		}
+	},
+	'wb-congo-1964': {
+		id: 'wb-congo-1964',
+		name: 'World Bank, The Economy of the Republic of Congo (1964): the Katangese franc’s official rate',
+		url: 'https://documents1.worldbank.org/curated/en/867701468028818383/pdf/multi0page.pdf',
+		license: '© World Bank; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'International Bank for Reconstruction and Development',
+			date: '1964',
+			title: 'The Economy of the Republic of Congo (Léopoldville)',
+			detail: 'report AF-23a, vol. 2, “Currency Equivalents”',
+			url: 'https://documents1.worldbank.org/curated/en/867701468028818383/pdf/multi0page.pdf'
+		}
+	},
+	'gazetteer-cutch-1880': {
+		id: 'gazetteer-cutch-1880',
+		name: 'Gazetteer of the Bombay Presidency, vol. V (1880): the Kutch kori in rupees',
+		url: 'https://archive.org/details/in.ernet.dli.2015.546999',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Campbell, J. M. (ed.)',
+			date: '1880',
+			title: 'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha',
+			detail: 'p. 111, note 1',
+			url: 'https://archive.org/details/in.ernet.dli.2015.546999'
+		}
+	},
+	'cutch-administration-1903': {
+		id: 'cutch-administration-1903',
+		name: 'Cutch State, administration reports (1903–08): koris for bills on Bombay',
+		url: 'https://archive.org/details/india.history.resource.108970',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Cutch State',
+			date: '1903',
+			title: 'Report on the Administration of the Cutch State, 1902–1903 to 1907–1908',
+			detail: 'the paragraph on the exchange or hundi rates in each report',
+			url: 'https://archive.org/details/india.history.resource.108970'
+		}
+	},
+	'travancore-manual-1906': {
+		id: 'travancore-manual-1906',
+		name: 'Nagam Aiya, The Travancore State Manual (1906): the state’s rate for the British rupee',
+		url: 'https://archive.org/details/india.history.resource.117312',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Nagam Aiya, V.',
+			date: '1906',
+			title: 'The Travancore State Manual',
+			detail: 'vol. III, p. 540',
+			url: 'https://archive.org/details/india.history.resource.117312'
+		}
+	},
+	'noback-1858-lire': {
+		id: 'noback-1858-lire',
+		name: 'Noback, Münz-, Maass- und Gewichtsbuch (1858): the liras of Parma and Modena',
+		url: 'https://archive.org/details/10291470bsb',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Noback, C. and Noback, F.',
+			date: '1858',
+			title: 'Münz-, Maass- und Gewichtsbuch',
+			detail: 'pp. 489 and 573',
+			url: 'https://archive.org/details/10291470bsb'
+		}
+	},
+	'hnb-money-croatia': {
+		id: 'hnb-money-croatia',
+		name: 'Kolar-Dimitrijević, The History of Money in Croatia (2018): four krone to the dinar',
+		url: 'https://hnb.hr/documents/20182/121504/The-History-of-Money-in-Croatia.pdf',
+		license: 'No terms found; figures cited as facts, with short quotes (Croatian National Bank)',
+		ref: {
+			type: 'book',
+			author: 'Kolar-Dimitrijević, M.',
+			date: '2018',
+			title: 'The History of Money in Croatia, 1527–1941',
+			detail: 'p. 155',
+			publisher: 'Croatian National Bank',
+			url: 'https://hnb.hr/documents/20182/121504/The-History-of-Money-in-Croatia.pdf'
+		}
+	},
+	'enwiki-fiume-krone': {
+		id: 'enwiki-fiume-krone',
+		name: 'Wikipedia, “Fiume krone”: its price in lire in November 1919',
+		url: 'https://en.wikipedia.org/wiki/Fiume_krone',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Fiume krone',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Fiume_krone',
+			retrieved: '2026-12-24'
+		}
+	},
+	'fiume-decree-1924': {
+		id: 'fiume-decree-1924',
+		name: 'Italy, Regio decreto-legge no. 235 of 1924: the Fiume krone in lire',
+		url: 'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf',
+		license: 'Public domain (a law or official text: Italy’s Law no. 633 of 1941, art. 5)',
+		ref: {
+			type: 'webpage',
+			title: 'Regio decreto-legge 24 February 1924, no. 235, Gazzetta Ufficiale no. 52, p. 1007',
+			url: 'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf',
+			retrieved: '2026-12-24'
+		}
+	},
 	'noback-1858': {
 		id: 'noback-1858',
 		name: 'Noback, Münz-, Maass- und Gewichtsbuch (1858): the Moroccan mithqal in dollars',

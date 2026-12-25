@@ -3549,6 +3549,18 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
 - **More days for currency events (2026-12-24, R-100):** South Africa 1925 and 1974, Australia 1925, Norway and Sweden 1931, Botswana 2004 and 2005, and Turkey's
   devaluation in practice of August 1958. From the South African Reserve Bank, Norges Bank, the Swedish Riksdag's papers, Hansard, Krueger (1971, METU) and
   two newspapers' pages, quoted briefly.
+
+## Tripolitania's military lira, and seven more currencies (2026-12-24, R-155, R-024)
+
+All in `sources/missing-currencies.ts`; the table and the currencies left out are in [BACKLOG.md, R-024](BACKLOG.md#r-024).
+
+- **Tripolitania (`X-LYM`):** 480 lire to the pound sterling, 1943–52, B. Rennell (1948, HMSO; Crown copyright of 1948, expired) for the issue; Libya's Law no. 4 of 1951 for the redemption.
+- **Kutch (`X-INB`):** the state's reports give only the year's lowest and highest price of bills on Bombay, in koris to 100 rupees. The app takes the middle (derived, D), for the
+  official year from April. Midpoints: 550.5, 461, 467.5, 477, 435 and 436.5 for 1902–07. The Imperial Gazetteer's four to the rupee (vol. XI, 1908) is nominal and isn't used.
+- **Travancore (`X-INL`):** the rupee was a unit of account of 28 chuckrams, and the British rupee passed at 28½. The reports' chuckram of 6.74 pies gives the same: 192 ÷ 6.74 = 28.49 (derived).
+- **Fiume (`X-ITJ`):** the market's price for November 1919 stands over the official one (40 centesimi), as elsewhere in the app.
+- **Terms:** the World Bank's report and the Croatian National Bank's book are under copyright; figures are cited as facts, with short quotes. The others are in the public domain, but for Wikipedia (CC BY-SA) and
+  Liganda, which states no terms.
 - **Eight more events and four links (2026-12-24, R-100, R-113):** days for Austria 1976, Zambia 1971, Iran 1975, Ghana 1978 and 1990, Chile 1979 and Saudi Arabia 1986, and Ghana's devaluation of
   August 1978. Mostly from Reinhart's _Country Histories, 1946–2001_ (MPRA paper 13191; her classification from Pick's yearbooks and the IMF, so B), with a paper in the Austrian central bank's
   _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now

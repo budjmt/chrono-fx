@@ -5219,7 +5219,7 @@ export const LINEAGE: LineageLink[] = [
 			doc('ly-circular-15-1952', 'يجب أن يبتدئ الاستبدال من يوم 24 مارس 1952')
 		),
 		informational: true,
-		note: 'The rate of 480 was for the lira of the British Military Authority in Tripolitania, not Italy’s: Law no. 4 of 1951 exchanged “480 ليرة عسكرية” (military lire) for the pound, from 24 March 1952. The app doesn’t have that lira. Italy’s own stood at 625 to the US dollar, some 1,750 to the pound. The Fezzan’s francs, at 980 to the pound, were Algerian. Each converts by its own value, not through this link.'
+		note: 'The rate of 480 was for the lira of the British Military Authority in Tripolitania, not Italy’s: Law no. 4 of 1951 exchanged “480 ليرة عسكرية” (military lire) for the pound, from 24 March 1952. That lira is an entry of its own. Italy’s stood at 625 to the US dollar, some 1,750 to the pound. The Fezzan’s francs, at 980 to the pound, were Algerian. Each converts by its own value, not through this link.'
 	}),
 	link('MOP', 'TPE', '1960-01-02', 1 / 6.25, 'A', {
 		...OFFICIALS(
@@ -6106,6 +6106,102 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'Geneva went over to the Genevan franc, equal to the French franc of 4.5 g of silver, on 1 January 1839: 10 francs for 21 florins. It became the Swiss franc at par in 1851. Geneva never took the Swiss franc of 1804, so the app’s franc of those years (6⅔ g) does not apply to it. Each converts by its own value, not through this link.'
+	}),
+	// R-155: the military lira, exchanged at its fixed rate.
+	link('X-LYM', 'X-LYP', '1952-03-24', 480, 'A', {
+		...OFFICIALS(
+			'X-LYM → X-LYP',
+			doc('ly-law-4-1951', 'ويكون سعر المبادلة جنيها واحدا لكل 480 ليرة عسكرية'),
+			doc('ly-circular-15-1952', 'يجب أن يبتدئ الاستبدال من يوم 24 مارس 1952')
+		),
+		primary: true,
+		note: 'Libya’s Law no. 4 of 1951 exchanged 480 military lire for the pound, their fixed rate to sterling since 1943'
+	}),
+	link('ITL', 'X-LYM', '1943-09-16', 1, 'B', {
+		...OFFICIALS(
+			'ITL → X-LYM',
+			read(
+				'Rennell of Rodd, Lord (1948). British Military Administration of Occupied Territories in Africa during the Years 1941–1947. London: HMSO, p. 375',
+				'https://archive.org/details/brit-mil-admin-africa',
+				'at 480 lire = £1, or = 480 lire M.A.L.'
+			)
+		),
+		informational: true,
+		note: 'Proclamation no. 46 brought in the Military Authority’s lire on 16 September 1943. Italian lire were taken in for them at par until 30 November, as were the British Military Authority’s sterling notes at 480 to the pound. In Italy the Allies’ rate was 400. Each converts by its own value, not through this link.'
+	}),
+	// R-024: display only, but for the Yugoslav krone.
+	link('X-BCF', 'X-CDK', '1960-08-15', 1, 'C', {
+		...OFFICIALS('X-BCF → X-CDK', doc('liganda-cdkg', '15.08.1960 Start of currency exchange')),
+		informational: true,
+		note: 'Katanga put its own notes in place of the Congo’s at par from 15 August 1960; the Congo’s stopped being legal tender there on 26 January 1961. Each converts by its own value, not through this link.'
+	}),
+	link('X-CDK', 'X-BCF', '1963-01-09', 1, 'B', {
+		...OFFICIALS(
+			'X-CDK → X-BCF',
+			doc('liganda-cdkg', '1 Katangese Franc = 1 Congolese Franc (1960)')
+		),
+		informational: true,
+		note: 'The Congo’s ordinance of 9 January 1963 took Katanga’s francs as its own, one for one, though Katanga’s official rate had been 50 to the dollar and the Congo’s 64. Each converts by its own value, not through this link.'
+	}),
+	link('X-INB', 'INR', '1948', 3.79, 'D', {
+		...WIKI('Kutch kori', '2026-12-24'),
+		informational: true,
+		note: 'The kori was Kutch’s money until 1948, and “was replaced by the Indian rupee”. The article gives no rate: the ratio is the gazetteer’s of 1880, 379 koris to 100 rupees. Each converts by its own value, not through this link.'
+	}),
+	link('X-INL', 'INR', '1949', 28.5 / 28, 'C', {
+		...WIKI('Travancore rupee', '2026-12-24'),
+		informational: true,
+		note: 'The Travancore rupee stayed in use until 1949 and “was replaced by the Indian rupee” after the state joined India. The ratio is the state’s own fixed rate, last seen in its report for 1943–44; no rate for the exchange was read. Each converts by its own value, not through this link.'
+	}),
+	link('X-ITA', 'ITL', '1860', 1, 'C', {
+		...WIKI('Parman lira', '2026-12-24'),
+		informational: true,
+		note: '“Since 1860, Parma has used the equivalent Italian lira”; both were equal to the French franc. The Italian lira here starts in 1862. Each converts by its own value, not through this link.'
+	}),
+	link('X-ITC', 'X-ITS', '1860', 1, 'C', {
+		...OFFICIALS(
+			'X-ITC → X-ITS',
+			read(
+				'Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch. Leipzig: Brockhaus, p. 489, “Modena”',
+				'https://archive.org/details/10291470bsb',
+				'Das Werthverhältniss dieser Lira ist also das des französischen Franken'
+			)
+		),
+		informational: true,
+		note: 'Modena joined the Kingdom of Sardinia in 1860. Both liras were equal to the French franc, so the rate is par (derived); no decree was read. Each converts by its own value, not through this link.'
+	}),
+	link('X-AHK', 'X-YUK', '1919', 1, 'B', {
+		...WIKI('Yugoslav krone', '2026-12-24'),
+		informational: true,
+		note: 'The same notes, stamped in the new kingdom from January 1919. A fifth of what was handed in for the second marking was kept as a forced loan. Each converts by its own value, not through this link.'
+	}),
+	link('X-YUK', 'X-YUA', '1923-01-01', 4, 'B', {
+		...OFFICIALS(
+			'X-YUK → X-YUA',
+			book(
+				'hnb-money-croatia',
+				155,
+				'the official exchange rate of the dinar against the krone as of 1 January 1920 was to be 1:4'
+			)
+		),
+		note: 'The krone was four to the dinar from 1 January 1920 and stayed in use until January 1923'
+	}),
+	link('X-AHK', 'X-ITJ', '1919-04-18', 1, 'C', {
+		...WIKI('Fiume krone', '2026-12-24'),
+		informational: true,
+		note: 'Fiume’s council stamped the Austro-Hungarian notes in the city from 18 April 1919. Each converts by its own value, not through this link.'
+	}),
+	link('X-ITJ', 'ITL', '1924-03-02', 2.5, 'A', {
+		...OFFICIALS(
+			'X-ITJ → ITL',
+			read(
+				'Italy, Regio decreto-legge 24 February 1924, no. 235, art. 2, Gazzetta Ufficiale no. 52, 1 March 1924, p. 1007',
+				'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf#rdl-235-1924',
+				'sono convertite in lire in ragione di L. 0,40 per ogni corona'
+			)
+		),
+		informational: true,
+		note: 'Italian money became legal tender in Fiume on 2 March 1924, and the “Città di Fiume” krone was bought in at 0.40 lire until 30 April. Each converts by its own value, not through this link.'
 	}),
 	// R-140: display only.
 	link('X-MAM', 'X-MAR', '1882', 5.25, 'D', {

@@ -470,6 +470,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-pt-dg-277-1957',
 			'lineage-pt-dg-127-1958',
 			'lineage-ly-law-63-1971',
+			'lineage-ly-law-4-1951',
 			'lineage-om-currency-decree-1970',
 			'lineage-lu-memorial-1944-7'
 		]
@@ -636,6 +637,24 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['lineage-butcher-ponting-2005']
 	},
 
+	// ── R-155 and R-024 ──────────────────────────────────────────────────────
+	officialText(
+		'Italy’s Law no. 633 of 1941, art. 5',
+		'The article: official texts of the state are outside the law’s protection',
+		'lineage-pdf#rdl-235-1924'
+	),
+	old(1858, 'lineage-10291470bsb'),
+	{
+		licence: 'Public domain (Crown copyright, published 1948, expired)',
+		read: 'Crown copyright in a published work lasts 50 years from publication (Copyright, Designs and Patents Act 1988, s. 163)',
+		ids: ['lineage-brit-mil-admin-africa']
+	},
+	{
+		licence: 'No terms found; facts cited, with short quotes (Croatian National Bank)',
+		read: 'The book, which states none in the pages read',
+		ids: ['lineage-hnb-money-croatia']
+	},
+
 	// ── No terms ──────────────────────────────────────────────────────────────
 	{
 		licence: 'League of Nations publication (digitised by the National Library of Scotland)',
@@ -647,7 +666,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		read: 'liganda.ch states no terms',
 		ids: [
 			'liganda',
-			...['itsz', 'itsa', 'itlv', 'gp', 're', 'mq', 'dj', 'pldz', 'mn', 'chge'].map(
+			...['cdkg', 'itsz', 'itsa', 'itlv', 'gp', 're', 'mq', 'dj', 'pldz', 'mn', 'chge'].map(
 				(c) => `lineage-liganda-${c}`
 			)
 		]

@@ -848,6 +848,12 @@ export const DOCS: Record<
 		text: 'https://lawsociety.ly/?p=246068',
 		html: true
 	},
+	'liganda-cdkg': {
+		citation: 'Liganda, “Monetary History: Katanga (Congo-Kinshasa)”, 1960–1963',
+		url: 'https://liganda.ch/ligmohi/CDKG_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/CDKG_ccyunit.html',
+		html: true
+	},
 	'fk-archives-treasury': {
 		citation: 'Jane Cameron National Archives (Falkland Islands), Treasury',
 		url: 'https://web.archive.org/web/2024/https://www.nationalarchives.gov.fk/online-collections/government/treasury',
@@ -6138,6 +6144,13 @@ export const BOOKS = {
 	},
 	// The Bundesbank's notes on each currency in its exchange-rate statistics (R-062, R-024). Revised
 	// from time to time, so pages can move: this copy is of 2025-11-05. Cited by PDF page.
+	'hnb-money-croatia': {
+		citation:
+			'Kolar-Dimitrijević, M. (2018). The History of Money in Croatia, 1527–1941. Zagreb: Croatian National Bank',
+		url: 'https://hnb.hr/documents/20182/121504/The-History-of-Money-in-Croatia.pdf',
+		file: '.cache/books/hnb-money-croatia.pdf',
+		offset: 2
+	},
 	'bundesbank-metadata': {
 		citation: 'Deutsche Bundesbank, Metadata on the Exchange rate statistics (2025)',
 		url: 'https://www.bundesbank.de/resource/blob/710190/2df8b7d11fede7eb7ec63b1fd9ee86ec/472B63F073F071307366337C94F8C870/metadaten-en-data.pdf',
