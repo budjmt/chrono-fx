@@ -6990,6 +6990,90 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'ebrd-tr-2018-tkm': {
+		id: 'ebrd-tr-2018-tkm',
+		name: 'EBRD, Transition Report 2018–19: Turkmenistan',
+		url: 'https://www.ebrd.com/documents/oce/transition-report-201819-turkmenistan.pdf',
+		license: '© EBRD; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'European Bank for Reconstruction and Development',
+			date: '2018',
+			title: 'Transition report 2018–19, country assessment: Turkmenistan',
+			detail: 'the parallel market exchange rate, p. 2',
+			url: 'https://www.ebrd.com/documents/oce/transition-report-201819-turkmenistan.pdf'
+		}
+	},
+	'ebrd-tr-2019-tkm': {
+		id: 'ebrd-tr-2019-tkm',
+		name: 'EBRD, Transition Report 2019–20: Turkmenistan',
+		url: 'https://www.ebrd.com/documents/oce/transition-report-201920-turkmenistan.pdf',
+		license: '© EBRD; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'European Bank for Reconstruction and Development',
+			date: '2019',
+			title: 'Transition report 2019–20, country assessment: Turkmenistan',
+			detail: 'the parallel market exchange rate, p. 2',
+			url: 'https://www.ebrd.com/documents/oce/transition-report-201920-turkmenistan.pdf'
+		}
+	},
+	'ebrd-tr-2020-tkm': {
+		id: 'ebrd-tr-2020-tkm',
+		name: 'EBRD, Transition Report 2020–21: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2020/country-assessments-2020-21/central-asia/Transition-Report-2020-21-Turkmenistan.pdf',
+		license: '© EBRD; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'European Bank for Reconstruction and Development',
+			date: '2020',
+			title: 'Transition report 2020–21, country assessment: Turkmenistan',
+			detail: 'the parallel market exchange rate, p. 2',
+			url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2020/country-assessments-2020-21/central-asia/Transition-Report-2020-21-Turkmenistan.pdf'
+		}
+	},
+	'ebrd-tr-2021-tkm': {
+		id: 'ebrd-tr-2021-tkm',
+		name: 'EBRD, Transition Report 2021–22: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2021/country-assessments-2021-22/central-asia/Transition-Report-2021-22-Turkmenistan.pdf',
+		license: '© EBRD; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'European Bank for Reconstruction and Development',
+			date: '2021',
+			title: 'Transition report 2021–22, country assessment: Turkmenistan',
+			detail: 'the parallel market exchange rate, p. 2',
+			url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2021/country-assessments-2021-22/central-asia/Transition-Report-2021-22-Turkmenistan.pdf'
+		}
+	},
+	'ebrd-tr-2022-tkm': {
+		id: 'ebrd-tr-2022-tkm',
+		name: 'EBRD, Transition Report 2022–23: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2022/country-assessments-2022-23/central-asia/Transition-Report-2022-23-Turkmenistan.pdf',
+		license: '© EBRD; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'European Bank for Reconstruction and Development',
+			date: '2022',
+			title: 'Transition report 2022–23, country assessment: Turkmenistan',
+			detail: 'the parallel market exchange rate, p. 2',
+			url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2022/country-assessments-2022-23/central-asia/Transition-Report-2022-23-Turkmenistan.pdf'
+		}
+	},
+	'hronikatm-2026-11': {
+		id: 'hronikatm-2026-11',
+		name: 'Chronicles of Turkmenistan, the dollar on the black market (November 2026)',
+		url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/',
+		license: 'Free to use with a link to Chronicles of Turkmenistan',
+		ref: {
+			type: 'webpage',
+			author: 'Хроника Туркменистана',
+			date: '2026-11-26',
+			title: 'Курс доллара на черном рынке стабилизировался на отметке 18 манатов',
+			container: 'hronikatm.com',
+			url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/'
+		}
+	},
 	'wb-mmr-2025-12': {
 		id: 'wb-mmr-2025-12',
 		name: 'World Bank, Myanmar Economic Monitor (December 2025)',

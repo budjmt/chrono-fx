@@ -6483,7 +6483,7 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		expect(noteAt(uz, 2010)).toMatch(/Country Report No\. 18\/117/);
 	});
 
-	it('Turkmenistan 2017–19: C, citing the EBRD; Libya 2014–21 at the market’s rate (R-008)', () => {
+	it('Turkmenistan 2017–25 and Libya 2014–21 at the market’s rate (R-008)', () => {
 		const ly = fx('LYD');
 		for (let y = 2014; y <= 2021; y++) {
 			expect(segAt(ly, y)[3], `${y}`).toBe('C');
@@ -6491,9 +6491,11 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		}
 		for (const y of [2013, 2022]) expect(segAt(ly, y)[3], `${y}`).toBe('A');
 		const tm = fx('TMT');
-		for (const y of [2017, 2018, 2019]) expect(segAt(tm, y)[3], `${y}`).toBe('C');
+		for (const y of [2017, 2018, 2020, 2021]) expect(segAt(tm, y)[3], `${y}`).toBe('D');
+		for (const y of [2019, 2022, 2025]) expect(segAt(tm, y)[3], `${y}`).toBe('C');
 		expect(segAt(tm, 2016)[3]).toBe('A');
-		expect(noteAt(tm, 2017)).toMatch(/6\.6 manats in September 2017/);
+		near(at(tm, 2017)!, 6.6, 1e-6);
+		expect(noteAt(tm, 2017)).toMatch(/in September 2017.*The official rate was 3\.5\.$/);
 	});
 
 	it('keeps the official averages (WDI) and rates them C, citing the IMF or World Bank', () => {

@@ -68,6 +68,27 @@ export const HELD_MARKET: Readonly<Record<CurrencyId, HeldRate>> = {
 				url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf'
 			}
 		}
+	},
+	// Checked against Radio Azatlyk's 16.50 (buying) and 17.50 (selling), and 18 in places, in mid-September 2026.
+	TMT: {
+		perUsd: 18,
+		date: '2026-11-26',
+		tier: 'C',
+		what: 'What a dollar cost on the black market in Turkmenistan in October and November 2026, from the exile news site Chronicles of Turkmenistan.',
+		source: {
+			id: 'hronikatm-market',
+			name: 'Chronicles of Turkmenistan, the dollar on the black market',
+			url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/',
+			license: 'Free to use with a link to Chronicles of Turkmenistan',
+			ref: {
+				type: 'webpage',
+				author: 'Хроника Туркменистана',
+				date: '2026-11-26',
+				title: 'Курс доллара на черном рынке стабилизировался на отметке 18 манатов',
+				container: 'hronikatm.com',
+				url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/'
+			}
+		}
 	}
 };
 

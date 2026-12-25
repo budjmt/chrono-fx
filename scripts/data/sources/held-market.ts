@@ -10,5 +10,9 @@ export const HELD_MARKET_CITES = [
 		'wb-mmr-2026-12',
 		2,
 		'By November it had weakened further to MMK 5,100 per US dollar, 22 percent weaker than a year earlier.'
-	)
+	),
+	doc('hronikatm-2026-11', [
+		'Последние два месяца курс доллара США на черном рынке Туркменистана держится на уровне 18 манатов за один доллар.',
+		'При использовании материалов ссылка на "Хронику Туркменистана" обязательна'
+	])
 ].map((cite, i) => ({ label: `Held market rates ${i}`, cite }));

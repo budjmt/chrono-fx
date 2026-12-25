@@ -54,6 +54,7 @@ describe('the last year and today are on one basis (R-008)', () => {
 				'SDG',
 				'SOS',
 				'SSP',
+				'TMT',
 				'VES',
 				'YER'
 			])
@@ -124,6 +125,7 @@ describe('the market’s yearly averages', () => {
 		close(of('BIF', 2014), [1546.69, 1826.965, 2337.353, 2712.61, 2638.125, 2958.194, 3037.5]);
 		close(of('BIF', 2021), [3399.167, 3366.667, 4292.5, 6410, 7160]);
 		close(of('MMK', 2020), [1381.62, 1615.37, 2448, 3130, 4351, 4302]);
+		close(of('TMT', 2016), [3.5, 6.6, 16.5, 18, 21, 31.25, 19, 19.5, 19.5, 19.5]);
 		// 2020 is the companies' rate, with its own note.
 		close(of('CUP', 2020), [1, 56, 121, 212, 325, 375]);
 		close(

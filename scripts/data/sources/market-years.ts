@@ -26,6 +26,8 @@
  *   (figure 3-4), as the report worked out the second from the first at the market's rate. 2014–22: the
  *   dollar line itself (figure 3-5).
  * - North Korea 2023–25: the yearly averages printed in KDI's Review of the North Korean Economy (2026).
+ * - Turkmenistan 2017–25: reports of the EBRD and of Chronicles of Turkmenistan, which give rates for some
+ *   months or for a run of years, not averages. 2020 and 2021 are halfway between two months' rates.
  * - Burma 2022–25: the plain average of the year's days on the parallel line of two World Bank charts, read off
  *   their coordinates. The central bank's rate read the same way averages 1,932.9 for 2022, against 1,932.54
  *   published.
@@ -37,6 +39,12 @@ export const MARKET_YEAR_SOURCES = [
 	'wfp-market-years',
 	'so-fews-fx',
 	'wb-mem-2022',
+	'ebrd-tr-2018-tkm',
+	'ebrd-tr-2019-tkm',
+	'ebrd-tr-2020-tkm',
+	'ebrd-tr-2021-tkm',
+	'ebrd-tr-2022-tkm',
+	'hronikatm-2026-11',
 	'wb-mmr-2025-12',
 	'wb-mmr-2026-12',
 	'cepal-cub-informal',
@@ -82,6 +90,41 @@ export const MARKET_YEAR_CITES = [
 	book('imf-cr-22-266', 46, 'Exchange Rate Developments: January 2017 – January 2022'),
 	book('imf-cr-25-189', 5, 'Parallel Market Premium'),
 	book('imf-cr-26-150', 34, 'Parallel BIF/USD EOP'),
+	book(
+		'ebrd-tr-2018-tkm',
+		2,
+		'the exchange rate in the parallel market reached 16 to 17 manats per dollar in September 2018, significantly up from 6.6 manats in September 2017'
+	),
+	book(
+		'ebrd-tr-2019-tkm',
+		2,
+		'The parallel market exchange rate stayed around 17 to 19 manats per US dollar in the first three quarters of 2019'
+	),
+	book(
+		'ebrd-tr-2020-tkm',
+		2,
+		'the parallel market exchange rate has depreciated from 18 to 19 manats per US dollar in January 2020 to 23 to 24 manats in September 2020'
+	),
+	book(
+		'ebrd-tr-2021-tkm',
+		2,
+		'to TMM 40 in April 2021 but has recovered since then to TMM 20-25 per US dollar as of October 2021'
+	),
+	book(
+		'ebrd-tr-2022-tkm',
+		2,
+		'the parallel market exchange rate stabilised in March 2022 at around 19 TMM per US$'
+	),
+	// The check on 2022, a year later.
+	book(
+		'ebrd-tr-2023-tkm',
+		2,
+		'the black-market exchange rate stabilised in 2022 at around TMM 19 per US dollar'
+	),
+	doc(
+		'hronikatm-2026-11',
+		'На протяжении нескольких предыдущих лет доллар продавался примерно по 19,50 маната.'
+	),
 	// Where Burma's run starts, the first chart, and the check on the second: it reads 4,302.98 for these six months.
 	doc('wb-myanmar-2023', 'A parallel exchange rate emerged in August 2021'),
 	book('wb-mmr-2025-12', 34, 'Figure 64: Kyat per US dollar'),
@@ -145,6 +188,18 @@ const chart = (source: string, where: string, value: number, other: Other) => ({
 	value,
 	source,
 	note: `What a dollar cost on the parallel market in ${where}: the year’s average, read off a chart in an IMF report. ${official(other)}`
+});
+const manat = (
+	value: number,
+	source: string,
+	how: string,
+	tier: Tier = 'C',
+	where = 'parallel'
+) => ({
+	value,
+	source,
+	tier,
+	note: `What a dollar cost on the ${where} market in Turkmenistan${how}. The official rate was 3.5.`
 });
 const burma = (value: number, other: Other, source = 'wb-mmr-2025-12') => ({
 	value,
@@ -215,6 +270,8 @@ const KHARTOUM = 'in Khartoum';
 const ADDIS = 'in Addis Ababa';
 const GITEGA = 'in Gitega';
 const SOUTH_SUDAN = 'in South Sudan (the median of the markets surveyed)';
+
+const NEAR_19 = ': about 19.50 manats “for several years” before 2026';
 
 const YEARS: Record<
 	CurrencyId,
@@ -298,6 +355,33 @@ const YEARS: Record<
 		2023: survey(GITEGA, 4292.5, [2574.05]),
 		2024: chart('imf-cr-26-150', 'Burundi', 6410, [2885.25]),
 		2025: chart('imf-cr-26-150', 'Burundi', 7160, [2943.14])
+	},
+	// 2016 stays official, as no figure for its market was found.
+	TMT: {
+		2017: manat(6.6, 'ebrd-tr-2018-tkm', ' in September 2017, for want of an average', 'D'),
+		2018: manat(
+			16.5,
+			'ebrd-tr-2018-tkm',
+			' in September 2018, 16 to 17 manats, for want of an average',
+			'D'
+		),
+		2019: manat(18, 'ebrd-tr-2019-tkm', ' from January to September 2019, 17 to 19 manats'),
+		2020: manat(
+			21,
+			'ebrd-tr-2020-tkm',
+			': halfway between January’s 18 to 19 manats and September’s 23 to 24, for want of an average',
+			'D'
+		),
+		2021: manat(
+			31.25,
+			'ebrd-tr-2021-tkm',
+			': halfway between April’s 40 manats and October’s 20 to 25, for want of an average',
+			'D'
+		),
+		2022: manat(19, 'ebrd-tr-2022-tkm', ' from March 2022, about 19 manats'),
+		2023: manat(19.5, 'hronikatm-2026-11', NEAR_19, 'C', 'black'),
+		2024: manat(19.5, 'hronikatm-2026-11', NEAR_19, 'C', 'black'),
+		2025: manat(19.5, 'hronikatm-2026-11', NEAR_19, 'C', 'black')
 	},
 	// The parallel rate appeared in August 2021. 2021 stays official (1,615), as its average isn't known.
 	MMK: {

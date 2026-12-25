@@ -508,6 +508,14 @@ export const DOCS: Record<
 		text: 'https://www.safe.gov.cn/en/2010/0730/943.html',
 		html: true
 	},
+	// R-008: what a dollar cost in Turkmenistan. Free to use with a link.
+	'hronikatm-2026-11': {
+		citation:
+			'Хроника Туркменистана (Chronicles of Turkmenistan), Курс доллара на черном рынке стабилизировался на отметке 18 манатов, 26 November 2026',
+		url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/',
+		text: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/',
+		html: true
+	},
 	// R-008: a report by the UN Development Programme whose own page can't be read by programs.
 	'capital-eth-2026-12': {
 		citation:
@@ -6747,6 +6755,31 @@ export const BOOKS = {
 		url: 'https://thedocs.worldbank.org/en/doc/314751603047345007-0280022020/original/10mpoam20libyalbykcm.pdf',
 		file: '.cache/books/wb-mpo-lby-2020.pdf',
 		offset: -163
+	},
+	// R-008: Turkmenistan's parallel market. The PDFs print no page numbers.
+	'ebrd-tr-2020-tkm': {
+		citation: 'EBRD, Transition Report 2020–21, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2020/country-assessments-2020-21/central-asia/Transition-Report-2020-21-Turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2020-tkm.pdf',
+		offset: 0
+	},
+	'ebrd-tr-2021-tkm': {
+		citation: 'EBRD, Transition Report 2021–22, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2021/country-assessments-2021-22/central-asia/Transition-Report-2021-22-Turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2021-tkm.pdf',
+		offset: 0
+	},
+	'ebrd-tr-2022-tkm': {
+		citation: 'EBRD, Transition Report 2022–23, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2022/country-assessments-2022-23/central-asia/Transition-Report-2022-23-Turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2022-tkm.pdf',
+		offset: 0
+	},
+	'ebrd-tr-2023-tkm': {
+		citation: 'EBRD, Transition Report 2023–24, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-2023/country-assessments-2023-24/central-asia/Transition-Report-2023-24-Turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2023-tkm.pdf',
+		offset: 0
 	},
 	// R-008: Burma's parallel market.
 	'wb-mmr-2025-12': {

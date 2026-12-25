@@ -115,6 +115,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Burma’s parallel market, because the other sources give only the central bank’s fixed rate of 2,100 kyats, less than half of it. It is one figure from the World Bank’s report, entered by hand, and used for up to 100 days from its own date; after that the fixed rate is shown.'
 	},
+	'hronikatm-market': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on Turkmenistan’s black market, because the other sources give only the official 3.5 manats, about a fifth of it. It is one figure from a news site run from exile, entered by hand, and used for up to 100 days from its own date; after that the official rate is shown.'
+	},
 	'asiapress-weekly': {
 		group: 'rates',
 		tier: 'C',
@@ -2583,6 +2589,42 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'What a US dollar cost on the market, averaged over the year from the World Food Programme’s monthly survey: Malawi (Lilongwe) and Sudan (Khartoum) from 2023 to 2025, Libya (Tripoli) from 2018 but for 2022, South Sudan in 2021, 2024 and 2025, Ethiopia (Addis Ababa) in 2017 and from 2020, and Burundi (Gitega) from 2015 to 2023. Used because the official rates were lower than what people paid.'
+	},
+	'ebrd-tr-2018-tkm': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Turkmenistan’s parallel market in September 2017 and September 2018, which stand for the two years for want of averages. Used because the official rate, 3.5, was far lower.'
+	},
+	'ebrd-tr-2019-tkm': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Turkmenistan’s parallel market in the first nine months of 2019. Used because the official rate, 3.5, was far lower.'
+	},
+	'ebrd-tr-2020-tkm': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Turkmenistan’s parallel market in January and September 2020. The year’s figure is halfway between them. Used because the official rate, 3.5, was far lower.'
+	},
+	'ebrd-tr-2021-tkm': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Turkmenistan’s parallel market in April and October 2021. The year’s figure is halfway between them. Used because the official rate, 3.5, was far lower.'
+	},
+	'ebrd-tr-2022-tkm': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Turkmenistan’s parallel market in 2022, once it had settled in March. Used because the official rate, 3.5, was far lower.'
+	},
+	'hronikatm-2026-11': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Turkmenistan’s black market in the years before 2026, used for 2023 to 2025. It comes from a news site run from exile. Used because the official rate, 3.5, was far lower.'
 	},
 	'wb-mmr-2025-12': {
 		group: 'fx',

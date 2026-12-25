@@ -3923,6 +3923,15 @@ Single figures for currencies whose market rate appears only in reports and the 
 | Parallel, April–September 2026 | 4,302.98           | 4,303 (p. 2)                     |
 | Parallel, October 2025         | 4,023              | 4,023 (read off the other chart) |
 
+- **Turkmenistan, 18 manats, 26 November 2026 (C):** "Последние два месяца курс доллара США на черном рынке Туркменистана держится на уровне 18 манатов за один доллар" ([Chronicles of Turkmenistan](https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/)). The official rate is 3.5.
+  **Terms:** "При использовании материалов ссылка на "Хронику Туркменистана" обязательна" (a link is required), so its figures may be reused with one.
+  - **Check:** [Radio Azatlyk, 17 September 2026](https://docs.rferl.org/ru-kz/2026/09/17/pdf/33858012/e36708d87ee345b6a155ed47f156f7aa.pdf), has 16.50 (buying) and 17.50 (selling), and 18 in places, after about 20 "in recent years".
+  - **To renew it:** the site reports on the dollar every month or two.
+- **Turkmenistan's yearly rates, 2017–25 (`market-years.ts`):** reports for some months, not averages. The EBRD's country assessments (_Transition Report_, p. 2 of each): 6.6 in September 2017 and 16.5 in September 2018 (16 to 17), D; 18 for January to September 2019 (17 to 19), C;
+  21 for 2020, halfway between 18.5 in January and 23.5 in September, D; 31.25 for 2021, halfway between 40 in April and 22.5 in October, D; 19 from March 2022, C. The means are derived.
+  19.5 for 2023–25, C: "На протяжении нескольких предыдущих лет доллар продавался примерно по 19,50 маната" (the same article). 2016 stays official, as no figure was found.
+  - **Lost by it:** Turkmenistan has no household factor for 2018–21, as its price level comes out too low at the market's rate (as Libya's for 2017).
+
 ### The Java rupee and the Genevan franc (2026-12-25)
 
 - **Java rupee** (`X-IDV`, 1747–1816). From 1800, 10.41 g of silver, by a coin of 1803 described as 13.15 g at .792 fine (Heritage Auctions, on Wikimedia Commons), C. Before that 11.44 g, the imported Mughal rupee's silver in Wikipedia, as the first Batavian rupees were of the Surat rupee's weight, D. The tariff of 14 January 1817 (120 duits, against 264 for the Spanish dollar) makes 11.1 g; Kelly (1821, vol. 1, p. 124) prints the same tariff.

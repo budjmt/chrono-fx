@@ -10274,7 +10274,8 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'the crisis led to the reestablishment of capital controls in August 2019 and their strengthening during 2020-21'
 			)
 		},
-		// Burundi 2015–25, Burma 2022–25, Libya 2014–21, South Sudan 2013–21 and Ethiopia 2017–25 have market rates
+		// Burundi 2015–25, Burma 2022–25, Libya 2014–21, South Sudan 2013–21, Ethiopia 2017–25 and
+		// Turkmenistan 2017–25 have market rates
 		// (sources/market-years.ts). South Sudan 2022–23, with the premium below 5% on average (IMF CR 24/160,
 		// p. 8), stay A. Ethiopia: the monthly premium in IMF CR 25/189's figure 1 averages 12 to 13% in 2015 and
 		// 2016. 2008–10 are left for a dated comparison (R-004).
@@ -10286,36 +10287,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'the parallel market premium increased steadily from early 2013 to mid-2022',
 				'This widening coincided with acute FX shortages and FX controls.'
 			])
-		},
-		{
-			// R-004: the EBRD: 6.6 manats in September 2017, 16–17 in September 2018, against 3.5.
-			ids: ['TMT'],
-			from: 2017,
-			to: 2018,
-			cite: book(
-				'ebrd-tr-2018-tkm',
-				2,
-				'the exchange rate in the parallel market reached 16 to 17 manats per dollar in September 2018, significantly up from 6.6 manats in September 2017'
-			)
-		},
-		{
-			ids: ['TMT'],
-			from: 2019,
-			to: 2019,
-			cite: book(
-				'ebrd-tr-2019-tkm',
-				2,
-				'The parallel market exchange rate stayed around 17 to 19 manats per US dollar in the first three quarters of 2019'
-			)
-		},
-		{
-			ids: ['TMT'],
-			from: 2021,
-			to: 2025,
-			cite: wiki(
-				'Turkmenistan manat',
-				'A black market for exchange rate exists as cash exchanges are forbidden by law in Turkmenistan.'
-			)
 		},
 		{
 			// R-004: the IMF's chart of the two rates (Figure 2, panel B, 1998–2017) shows the black
