@@ -294,7 +294,12 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CLIO_POUND.flatMap((x) =>
 			x.cite ? [{ label: `CLIO_POUND ${x.id} ${x.years.join('–')}`, cite: x.cite }] : []
 		),
-		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
+		...FX_PEGS.flatMap((x) =>
+			[x.cite, ...(x.also ?? [])].map((cite) => ({
+				label: `FX_PEGS ${x.id} ${x.years.join('–')}`,
+				cite
+			}))
+		),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,
 			cite: x.cite

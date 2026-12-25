@@ -3283,6 +3283,13 @@ export const DOCS: Record<
 		html: true
 	},
 	// R-125: the US government's translations of the foreign press. The articles are their papers' copyright.
+	'icty-prlic-2008-06-26': {
+		citation:
+			'International Criminal Tribunal for the former Yugoslavia, Prosecutor v. Prlić et al. (IT-04-74-T), transcript of 26 June 2008, p. 30026, quoting a Bosnian army report of 4 September 1992',
+		url: 'https://www.icty.org/x/cases/prlic/trans/en/080626IT.htm',
+		text: 'https://www.icty.org/x/cases/prlic/trans/en/080626IT.htm',
+		html: true
+	},
 	'fbis-vjesnik-1994': {
 		citation:
 			'Vjesnik (Zagreb), 19 March 1994, p. 14, translated in FBIS Daily Report: East Europe, FBIS-EEU-94-076, 20 April 1994, pp. 37–38',

@@ -138,8 +138,8 @@ more than tenfold is left empty.
 **Bosnia from 1992: done 2026-12-03.** The 1994 dinar was fixed at 100 to the Deutsche Mark from 15 July
 1994 (Liganda), and exchanged for the convertible mark at 100:1 in June 1998. Prices are the IMF's from
 1995 (C until 1997: an estimate for a country then using several currencies) and the World Bank's from 2005. For 1992–94 they come from yearly changes in IMF report 96/104, table 15, rated D: 1993 +44,069%,
-1994 +780%, 1995 −12%. They cover the government-held area only. The first dinar has an exchange rate for
-1994 alone. CLDR lists the reformed Yugoslav dinar (YUR) under Bosnia; it is now in Yugoslavia's economy,
+1994 +780%, 1995 −12%. They cover the government-held area only. The first dinar had an exchange rate for
+1994 alone; since 2026-12-25 it has rough market estimates for 1992 and 1993 too (R-028). CLDR lists the reformed Yugoslav dinar (YUR) under Bosnia; it is now in Yugoslavia's economy,
 which is deferred.
 
 **Hungary across 1946: done 2026-12-03 (annual).** The Statistical Office compared the forint's opening

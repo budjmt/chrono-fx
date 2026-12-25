@@ -2532,7 +2532,7 @@ async function main() {
 					value: t.value * p.ratio,
 					source: t.source,
 					tier: worstTier([t.tier, p.tier ?? 'B']),
-					note: `${p.note} ${citeText(p.cite)}`
+					note: [p.note, ...[p.cite, ...(p.also ?? [])].map(citeText)].join(' ')
 				});
 			}
 			if (pts.size) fxPoints.set(p.id, pts);

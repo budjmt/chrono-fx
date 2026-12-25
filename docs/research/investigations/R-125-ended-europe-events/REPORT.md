@@ -118,7 +118,26 @@ Nothing here changes an event or a tier: none of these is the National Bank's ra
 - **The market was dearer:** A. Sulejmanagić ([_Dinar_ 22, 2004](<https://www.serbianmedievalcoins.com/resources/Numizmaticki%20Casopis%20Dinar%20(22).pdf>), p. 66) values the Sarajevo coupons in circulation. That makes about 5,700 dinars to the mark at the end of 1992 and at most 290,000 at the end of 1993 (derived), against an official 750 and, on 1 January 1994, 120,000. He and Kreso both have 100,000 to 600,000 by district at one time.
 - **The mark as legal tender:** Sulejmanagić dates it to July 1994 (p. 67), as _Večer_ does. The governor's book has autumn 1993.
 - **Also read:** D. Donlagić in a Bamberg seminar volume (2003) cites Kreso only on the currency board. The other works found were not read: two articles on the currency board, a textbook on finance (Dautbašić, 2001) and a research volume of 2007.
-- **For R-028:** the table answers its question on Bosnia's rates of 1992–93. No yearly rate was added: the official rate averages about 18,500 to the mark over 1993 (derived, by days), but the market's was several times that.
+- **For R-028:** the table answers its question on Bosnia's rates of 1992–93. The official rate averages about 18,500 to the mark over 1993 (derived, by days).
+
+### Yearly rates for 1992 and 1993 (2026-12-25)
+
+The user decided to add them as rough estimates of the **market's** rate, at tier D. Both are **derived**: the mean by day, log-linear between dated rates.
+
+| Day | Dinars to the mark | From |
+| --- | ------------------ | ---- |
+| 17 August 1992 | 500 | Tuzla's black market of the first weeks (_Front slobode_, 4 September 1992); put on the first day by assumption |
+| 4 September 1992 | 917 | Geometric mean of 700 and 1,200 (army report, read out at the Hague tribunal) |
+| 31 December 1992 | 5,692 | 6,261,540,000 dinars of Sarajevo coupons, worth 1,100,000 marks (Sulejmanagić) |
+| 7 May 1993 | 30,000 | 6,000 dinars for 0.20 marks (_Front slobode_, Tuzla) |
+| 31 December 1993 | 290,447 | 203,312,900,000 dinars, worth "a little over" 700,000 marks (Sulejmanagić), so at most this |
+
+- **1992:** 2,360, entered as **2,400**. It covers 17 August to December only.
+- **1993:** 79,894, entered as **80,000**. Without the May figure it would be about 72,000.
+- **A check that wasn't used in the sum:** the line has about 206,000 on 29 November 1993. The four regional rates of that autumn (65,000, 150,000, 300,000 and 450,000) have a geometric mean of about 190,000.
+- **Left out:** the Hague witness's 5,000 for late September and 8,000 to 10,000 for December 1992, a memory of 16 years later whose year is inferred.
+- **Limits:** the points mix Sarajevo and Tuzla, and regions differed up to sevenfold. How Sulejmanagić valued the coupons is not said.
+- **1994 is unchanged** at 650,000. The same method, from 290,447 through 500,000 (19 March) to 2 million (11 July), gives about 800,000 (derived), so it is near enough for D.
 
 ## Sources
 

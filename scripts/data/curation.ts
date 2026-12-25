@@ -1205,6 +1205,8 @@ type Peg = {
 	tier?: Tier;
 	note: string;
 	cite: Citation;
+	/** The other sources of a figure worked out from several. */
+	also?: Citation[];
 };
 
 /** Guilders of Suriname's card money to 100 Dutch guilders, by year (van Stipriaan 1993, R-129). */
@@ -9754,10 +9756,52 @@ export const FX_PEGS: Peg[] = [
 		note: 'Derived from the Portuguese escudo’s rate: the two were equal.',
 		cite: wiki('Portuguese Guinean escudo', 'It was equal to the Portuguese escudo')
 	},
+	// Bosnia's first dinar on the market, 1992–93 (R-028; the user's decision of 2026-12-25). Means by day,
+	// log-linear between dated rates to the mark. 1992: 500 on 17 August (Tuzla's price of the first weeks), 917 on 4 September (between 700 and
+	// 1,200) and 5,692 at the end: 2,360. 1993: 5,692, then 30,000 on 7 May and 290,447 at the end: 79,894.
+	// The year ends are the Sarajevo coupons' face value over their value in marks. The line has about
+	// 206,000 on 29 November, when four regions' rates (65,000 to 450,000) had a geometric mean of 190,000.
+	{
+		id: 'BAD',
+		to: 'DEM',
+		ratio: 2_400,
+		years: [1992, 1992],
+		tier: 'D',
+		note: 'A rough estimate of the market rate from 17 August, when the notes came out, to December (derived): from 500 dinars to the Deutsche Mark in Tuzla, through 700 to 1,200 in early September, to about 5,700 in Sarajevo at the end of the year. The official rate went from 350 to 750. The dinar circulated only in government-held areas.',
+		cite: book('sulejmanagic-2004', 66, [
+			'„sarajevskih“ bonova u iznosu od 6.261.540.000,00 BH dinara',
+			'sa kraja 1992. imao protuvrijednosti od 1.100.000,00 DM'
+		]),
+		also: [
+			doc('infobiro-front-slobode-1992', 'stotinu maraka plaćalo 50.000 bosanskih dinara'),
+			doc(
+				'icty-prlic-2008-06-26',
+				'which has reached the value of 700 to 1.200 BHD for one German mark'
+			)
+		]
+	},
+	{
+		id: 'BAD',
+		to: 'DEM',
+		ratio: 80_000,
+		years: [1993, 1993],
+		tier: 'D',
+		note: 'A rough estimate of the market rate (derived): from about 5,700 dinars to the Deutsche Mark in Sarajevo at the start of the year, through 30,000 in Tuzla in May, to about 290,000 in Sarajevo at the end. Regions differed widely: 65,000 to 450,000 in autumn. The official rate went from 750 to 35,000 by the end of August. The dinar circulated only in government-held areas.',
+		cite: book('sulejmanagic-2004', 66, [
+			'krajem 1993. godine 203.312.900.000,00',
+			'sa kraja 1993. nešto preko 700.000,00 DM'
+		]),
+		also: [
+			doc('infobiro-front-slobode-1993', 'košta 0,20 DM ili prema sadašnjem kursu 6.000 dinara'),
+			doc(
+				'infobiro-oslobodjenje-1993',
+				'kurs marke u tuzlanskoj regiji bio 65 hiljada za marku, u zeničkoj je bio 450 hiljada'
+			)
+		]
+	},
 	{
 		// January to mid-July 1994, an estimate between the newspapers' rates of March and July. The official
-		// rate, 120,000 in January, was 650,000 from 1 June (R-125: table 5.4, after Kreso 1997). 1993 has no
-		// yearly rate: the official one had nine steps, and regions set their own.
+		// rate, 120,000 in January, was 650,000 from 1 June (R-125: table 5.4, after Kreso 1997).
 		id: 'BAD',
 		to: 'DEM',
 		ratio: 650_000,

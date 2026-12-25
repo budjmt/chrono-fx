@@ -1573,8 +1573,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
 - **Hungary 1946–52** fitted to Marton (2012), table 3, p. 381 (100, 151 and 262). Clio Infra's 271 parts from it after 1949.
   1946 is still 3.7 times 1938.
 - **Found later (R-125, 2026-12-25):** Bosnia's official rates from August 1992 to June 1994 ([table](investigations/R-125-ended-europe-events/data/bosnia-official-rates.csv)). The dinar was not at par with
-  Yugoslavia's, as the next point has it. Whether 1992 and 1993 get a yearly rate is open: the market's was several times the official one.
-- **Dropped:** Bosnia in 1992: no rate found beyond Liganda's "variable"; from July the dinar was the Yugoslav one, 10 to 1. A
+  Yugoslavia's, as the next point has it. The user then decided to add yearly estimates of the market's rate at D: 2,400 to the mark for August to December 1992 and 80,000 for 1993 ([how](investigations/R-125-ended-europe-events/REPORT.md#yearly-rates-for-1992-and-1993-2026-12-25)).
+- **Dropped (Bosnia since added, above):** Bosnia in 1992: no rate found beyond Liganda's "variable"; from July the dinar was the Yugoslav one, 10 to 1. A
   yearly 1945 for Hungary: estimates run from 2,609 to 3,780 times August 1939, and an average would mostly show December.
 - **The peso's market rate 1984–86 and 1991–92** (commit `R-028: …`): three times the official rate in 1984 and 1985 (World Bank 1987, D); 170.0, 22.0 and 8.1% over it in 1986,
   1991 and 1992 (CEsA working paper 64, table IV, C). By 1993 the gap was 5.1%, so the official rate is used again.

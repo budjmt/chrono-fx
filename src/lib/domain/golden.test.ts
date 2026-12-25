@@ -1419,8 +1419,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(650_000, 'BAD', 1994, 'DEM', 1994)), 1, 0.001);
 		expect(history.fx.BAD!.segments[0]![3]).toBe('D'); // between newspapers' 500,000 and 2 million
 		near(amount(run(100, 'BAN', 1994, 'DEM', 1994)), 1, 0.001);
-		// 1993: the official rate had nine steps and the market was far from it, so no yearly rate.
-		expect(run(1, 'BAD', 1993, 'USD', 1993)).toMatchObject({ reason: 'no-history-rate' });
+		// 1992 and 1993: the market's rate, estimated between dated ones (official: 350–750 and 892–35,000).
+		near(amount(run(2_400, 'BAD', 1992, 'DEM', 1992)), 1, 0.001);
+		near(amount(run(80_000, 'BAD', 1993, 'DEM', 1993)), 1, 0.001);
+		expect([1992, 1993, 1994].map((y) => tierAt(history.fx.BAD!, y))).toEqual(['D', 'D', 'D']);
 	});
 
 	it('gives Guinea-Bissau its own rates, not the CFA franc’s', () => {
