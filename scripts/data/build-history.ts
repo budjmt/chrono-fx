@@ -220,6 +220,7 @@ import { ES_PRICES } from './sources/spain-prices.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
+import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -272,6 +273,10 @@ const SHORT: Record<string, string> = {
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'lin-2013': 'Lin (2013)',
+	'norges-bank-fx': 'Norges Bank',
+	'riofrio-1927': 'Riofrío (1927)',
+	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
+	'frb-1919-21': 'the Federal Reserve Bulletin',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
@@ -2012,6 +2017,9 @@ async function main() {
 	// Single years of the 1940s and 1950s, Taiwan's above all (sources/midcentury-fx.ts).
 	for (const { id, year, ...r } of MIDCENTURY_FX)
 		addFx(id, year, { ...r, priority: 0.9, area: 'midcentury' });
+	// Years of 1914–45 that no database covers (sources/gap-years-fx.ts).
+	for (const { id, year, ...r } of GAP_YEARS_FX)
+		addFx(id, year, { ...r, priority: 0.9, area: 'gap-years' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
 		addFx(o.id, o.year, {
@@ -2236,7 +2244,11 @@ async function main() {
 		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024). The old Taiwan
 		// dollar's rate for 1946 is June to December's, after the Taiwanese yen (R-011). Kuwait left the
 		// Gulf rupee in 1961 and kept its dinar's gold value in 1967, when Oman's rupee fell with sterling (R-113).
-		if (['X-DER', 'X-HUP', 'X-PLB', 'X-TWY'].includes(l.from) || l.lastDayOnly || l.leftEarly)
+		if (
+			['X-DER', 'X-GRR', 'X-HUP', 'X-PLB', 'X-TWY'].includes(l.from) ||
+			l.lastDayOnly ||
+			l.leftEarly
+		)
 			continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
@@ -2327,6 +2339,7 @@ async function main() {
 	// CONFEDERATE_FX last: it is quoted in gold, whose own rates come from `bullion`.
 	for (const p of [
 		...LON_CROSS,
+		...GAP_YEARS_CROSS,
 		...SEEMHN_FX,
 		...ARGENTINA_FX,
 		...SILVER_FX,

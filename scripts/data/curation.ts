@@ -352,7 +352,7 @@ export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: stri
 	{
 		id: 'X-ATK',
 		years: [1919, 1923],
-		note: 'The krone was collapsing: a dollar cost 516 on average in 1920 and 71,069 in 1923. A year’s average says little about any one day.'
+		note: 'The krone was collapsing: a dollar cost 227 on average in 1920 and 71,069 in 1923. A year’s average says little about any one day.'
 	},
 	{
 		id: 'X-HUK',
@@ -514,6 +514,12 @@ export const FX_EXCLUDE: {
 		years: [1925, 1925],
 		source: 'clio-fx',
 		why: 'Clio Infra’s figure (11,849) mixes kronen and schillings.'
+	},
+	{
+		id: 'X-ATK',
+		years: [1920, 1920],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figure (516) is above the dollar’s highest price in New York in any month of the year, about 455 kronen (Federal Reserve Bulletin, January 1921, p. 130).'
 	},
 	{
 		id: 'X-ATK',
@@ -2411,7 +2417,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-SOL',
 		to: 'ITL',
 		ratio: 1,
-		years: [1926, 1941],
+		years: [1925, 1941],
 		tier: 'B',
 		note: 'A version of the Italian lira, its coins circulating beside Italy’s.',
 		cite: wiki(
@@ -5195,7 +5201,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'MUR',
 		to: 'INR',
 		ratio: 1,
-		years: [1916, 1933],
+		years: [1915, 1933],
 		tier: 'C',
 		note: 'Derived from a fixed rate. The island’s rupee was the Indian rupee until 1934.',
 		cite: read(
@@ -5997,7 +6003,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-CWG',
 		to: 'NLG',
 		ratio: 1,
-		years: [1827, 1939],
+		years: [1827, 1940],
 		tier: 'B',
 		note: 'The Dutch guilder itself, with notes for Curaçao from 1892 and coins from 1900, until the German occupation of the Netherlands broke the link.',
 		cite: wiki(
@@ -6629,7 +6635,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-AOM',
 		to: 'PTE',
 		ratio: 1000,
-		years: [1911, 1913],
+		years: [1911, 1914],
 		tier: 'C',
 		note: 'Derived: one Angolan real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: wiki('Angolan real', 'It was equal to the Portuguese real.')
@@ -6646,7 +6652,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-CVR',
 		to: 'PTE',
 		ratio: 1000,
-		years: [1911, 1913],
+		years: [1911, 1914],
 		tier: 'C',
 		note: 'Derived: one Cape Verdean real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: wiki('Cape Verdean real', 'It was equal to the Portuguese real.')
@@ -6663,7 +6669,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-GWR',
 		to: 'PTE',
 		ratio: 1000,
-		years: [1911, 1913],
+		years: [1911, 1914],
 		tier: 'C',
 		note: 'Derived: one Guinean real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
@@ -6874,7 +6880,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-MZR',
 		to: 'PTE',
 		ratio: 1000,
-		years: [1911, 1913],
+		years: [1911, 1914],
 		tier: 'C',
 		note: 'Derived: one Mozambican real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: doc('enwiki-mz-real', 'It was equivalent to and circulated alongside the Portuguese real')
@@ -6891,7 +6897,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-STR',
 		to: 'PTE',
 		ratio: 1000,
-		years: [1911, 1913],
+		years: [1911, 1914],
 		tier: 'C',
 		note: 'Derived: one São Tomé real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: doc('enwiki-st-real', 'It was equivalent to the Portuguese real')
@@ -6900,7 +6906,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-AOP',
 		to: 'PTE',
 		ratio: 1,
-		years: [1914, 1927],
+		years: [1914, 1928],
 		note: 'Derived from a fixed rate. One Angolan escudo was one Portuguese escudo.',
 		cite: wiki('Angolan escudo', 'was equivalent to the Portuguese escudo')
 	},
@@ -7791,7 +7797,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'LRD',
 		to: 'USD',
 		ratio: 1,
-		years: [1944, 1974],
+		years: [1943, 1974],
 		note: 'Derived from a fixed rate. One Liberian dollar was one US dollar.',
 		cite: wiki('Liberian dollar', 'It was initially pegged to the US dollar at par.')
 	},
@@ -7808,7 +7814,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'DDM',
 		to: 'DEM',
 		ratio: 1,
-		years: [1950, 1989],
+		years: [1948, 1989],
 		tier: 'D',
 		note: 'Derived from a fixed rate. East Germany’s official value, one Deutsche Mark. The mark couldn’t be freely exchanged: in West Berlin a Deutsche Mark cost 4 to 5 of them until the mid-1980s, and 6 to 10 later.',
 		cite: wiki('East German mark', [
@@ -7922,7 +7928,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'INR',
 		to: 'GBP',
 		ratio: 15,
-		years: [1900, 1914],
+		years: [1900, 1915],
 		note: 'Derived from a fixed rate. The official rate was 15 rupees to the pound sterling.',
 		cite: wiki(
 			'Indian rupee',
@@ -8220,6 +8226,170 @@ export const FX_PEGS: Peg[] = [
 			21,
 			'Conversion rate 10 Gulf rupees = 1 Bahraini dinar; with effect from 16 October 1965'
 		)
+	},
+	// Years no source covers, one or a few at a time (R-014).
+	{
+		id: 'CAD',
+		to: 'USD',
+		ratio: 1,
+		years: [1900, 1908],
+		tier: 'B',
+		note: 'Both dollars were fixed in gold at the same value. The rate kept within 0.1% of par, the cost of moving gold between New York and Montréal, but for rare weeks.',
+		cite: book(
+			'boc-dollar-1854-1914',
+			36,
+			'This exchange rate held until the outbreak of World War I'
+		)
+	},
+	{
+		id: 'BOL',
+		to: 'GBP',
+		ratio: 12,
+		years: [1905, 1907],
+		tier: 'C',
+		note: 'By the law of 30 November 1904 a banknote was worth a twelfth of the pound sterling. No market rate for these years was found.',
+		cite: book('bcb-historia-monetaria-t2', 58, 'la doceava parte de la moneda inglesa')
+	},
+	{
+		id: 'BOL',
+		to: 'GBP',
+		ratio: 12.5,
+		years: [1908, 1908],
+		tier: 'C',
+		note: 'The rate fixed that year, 12.50 to the pound sterling. It wasn’t always kept: the pound reached 13.52 during the year.',
+		cite: book(
+			'bcb-historia-monetaria-t2',
+			81,
+			'En 1908 había sido fijado en 12.50 bolivianos por libra esterlina'
+		)
+	},
+	{
+		id: 'BEF',
+		to: 'X-DEP',
+		ratio: 1.25,
+		years: [1915, 1918],
+		tier: 'D',
+		note: 'The rate the German occupiers forced: 1 mark was legal tender for 1.25 francs, taken to the dollar at the mark’s rate in Berlin. New York quoted no rate for Belgium. After the Armistice Belgium itself bought the marks at 1.25.',
+		cite: book('lon-memorandum-1926', 270, 'forced legal tender at the rate of')
+	},
+	{
+		id: 'X-BCF',
+		to: 'USD',
+		ratio: (5 * 29.55 + 7 * 43.77) / 12,
+		years: [1940, 1940],
+		tier: 'C',
+		note: 'The Belgian franc’s rate, 29.55 to the dollar, for five months, and 176.6 francs to the pound (43.77 to the dollar) from June, after the occupation of Belgium: the year’s mean (derived).',
+		cite: book('lon-yearbook-1942-44', 201, '176.6')
+	},
+	{
+		id: 'X-GRC',
+		to: 'USD',
+		ratio: (155 * 150 + 210 * 500) / 365,
+		years: [1945, 1945],
+		tier: 'D',
+		note: 'The official rate, 150 drachmas to the dollar until the devaluation of 5 June 1945 and 500 after: the mean of the days (derived). In 1946 it was 5,000.',
+		cite: read(
+			'Foreign Relations of the United States, 1945, vol. VIII, document 192, note 3',
+			'https://history.state.gov/historicaldocuments/frus1945v08/d192',
+			'500 drachmas to the dollar and 2,000 to the pound'
+		)
+	},
+	{
+		id: 'X-CLS',
+		to: 'USD',
+		ratio: 100 / 3.215,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'The cheaper of the two official rates the UN prints, 3.215 US cents a peso, the same from 1943 to 1947; the other was 5.163 cents. The figures to 1944, from the League of Nations, follow another official rate, 25 to the dollar.',
+		cite: book('un-syb-1948', 373, '3.215')
+	},
+	{
+		id: 'XAF',
+		to: 'USD',
+		ratio: 119.107 / 1.7,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'Derived from fixed rates. The franc was created on 26 December 1945 at 1.70 French francs, the day the French franc went to 119.107 to the dollar, so this covers the year’s last six days.',
+		cite: wiki('CFA franc', '26 December 1945 to 16 October 1948 – F.CFA 1 = 1.70 French franc.')
+	},
+	{
+		id: 'XOF',
+		to: 'USD',
+		ratio: 119.107 / 1.7,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'Derived from fixed rates. The franc was created on 26 December 1945 at 1.70 French francs, the day the French franc went to 119.107 to the dollar, so this covers the year’s last six days.',
+		cite: wiki('CFA franc', '26 December 1945 to 16 October 1948 – F.CFA 1 = 1.70 French franc.')
+	},
+	{
+		id: 'X-MGC',
+		to: 'USD',
+		ratio: 119.107 / 1.7,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'Derived from fixed rates. The franc was created on 26 December 1945 at 1.70 French francs, the day the French franc went to 119.107 to the dollar, so this covers the year’s last six days.',
+		cite: wiki('CFA franc', '26 December 1945 to 16 October 1948 – F.CFA 1 = 1.70 French franc.')
+	},
+	{
+		id: 'XPF',
+		to: 'USD',
+		ratio: 49.6,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The franc was created on 26 December 1945, at 49.60 to the US dollar, so this covers the year’s last six days.',
+		cite: wiki(
+			'CFP franc',
+			'26 December 1945 to 20 September 1949 – Fixed exchange with the US dollar at US$1 = F.CFP 49.60.'
+		)
+	},
+	{
+		id: 'ANG',
+		to: 'USD',
+		ratio: 1.88585,
+		years: [1940, 1940],
+		tier: 'B',
+		note: 'The guilder was held at 7.60 to the pound sterling from 10 May 1940, and at 1.88585 to the US dollar. Before that it was worth a Dutch guilder, about the same (1.88).',
+		cite: book('lon-yearbook-1941-42', 183, '7.60')
+	},
+	{
+		id: 'SRG',
+		to: 'USD',
+		ratio: 1.88585,
+		years: [1940, 1940],
+		tier: 'B',
+		note: 'The guilder was held at 7.60 to the pound sterling from 10 May 1940, and at 1.88585 to the US dollar. Before that it was worth a Dutch guilder, about the same (1.88).',
+		cite: book('lon-yearbook-1941-42', 183, '7.60')
+	},
+	{
+		id: 'X-GTP',
+		to: 'USD',
+		ratio: 60,
+		years: [1925, 1925],
+		tier: 'B',
+		note: 'The decree of 26 November 1924 fixed the paper peso at 60 to the quetzal, which was one US dollar: about what it was already worth.',
+		cite: book(
+			'lon-memorandum-1926',
+			246,
+			'The value of the paper pesos was fixed at 60 to 1 quetzal'
+		)
+	},
+	{
+		id: 'X-ROU',
+		to: 'USD',
+		ratio: 151.5,
+		years: [1947, 1947],
+		tier: 'C',
+		note: 'The official rate from 15 August 1947, when this leu began. The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: book('bis-ar-1950', 153, '151.500')
+	},
+	{
+		id: 'X-HUK',
+		to: 'USD',
+		ratio: 12500 * 5.7208,
+		years: [1926, 1926],
+		tier: 'C',
+		note: 'Derived: the pengő’s average rate in 1927, 5.72 to the dollar, at 12,500 korona to the pengő. The korona had held steady since 1924 (71,429 in 1925).',
+		cite: doc('hu-1925-xxxv', '12,500 koronát egy pengőnek kell számítani')
 	}
 ];
 

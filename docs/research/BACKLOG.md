@@ -741,6 +741,14 @@ schedules.
 - **Remains:** the gaps marked open in [the list for 1945–49](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1945-49.csv), each with its best source. Chile, Croatia,
   Madagascar and occupied Burma in 1945 had one search each on 2026-12-24, without a year's rate. The 1948 footnote on Bulgaria's clearing rates (West German yearbook 1955, p. 369, note 9) isn't in a note.
 
+**More of it 2026-12-24 by Claude Code** (commit `R-014: 97 years …`): 97 years of rates in 51 currencies between 1900 and 1951, and Austria's 1920 corrected from 516 to 227 kronen. Evidence: m0-data-sources.md, 2026-12-24,
+"Exchange rates of 1900–51 that no database has".
+
+- **Still open:** [the list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv), with what was found for each. Chile, Madagascar, Norway, Greece, Romania's leu of 1947 and the CFA and CFP francs are now filled.
+- **Needs a browser (the sites refuse scripts):** Peru 1915–18 (_Compendio de Historia Económica del Perú_, vol. IV, the table of the rate on New York, 1902–1930; [BCRP](https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/4-economia-de-la-primera-centuria-independiente.pdf)) and Iceland
+  1922–25 ([Economic Statistics, October 1979, p. 19](https://timarit.is/page/8042231)).
+- **Not found:** Venezuela 1915–19, Serbia 1914–20, Romania 1915–18, Austria-Hungary 1918, Hungary 1919–20, Estonia 1918–20 and Morocco 1914–20.
+
 **Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
 the calculation of troops' pay" and says "no real rate of exchange yet exists" (16th report, printed p. 36). The other open rows of the list weren't searched again; most have only one day's or a nominal rate.
 

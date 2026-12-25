@@ -1,0 +1,31 @@
+currency,years,status,best_source,what_was_found
+PES/X-PEL,1915-1918,open,"Compendio de Historia Económica del Perú vol. IV (BCRP), table of the rate on New York, 1902-1930","needs a browser: the PDF and the open library's copy refuse scripts, and the BCRP's own series pages list the years without values. Only yearly highs and lows seen, in search extracts, not citable"
+VEB,1915-1919,open,"Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts)","one figure seen in a search extract, 4.32 in April 1918, unread"
+ISJ,1922-1925,open,"Statistics Iceland: Official selling rates of foreign exchange 1922-81, in Economic Statistics (Central Bank of Iceland), October 1979 p. 19 and November 1993 p. 20, on timarit.is","needs a browser: timarit.is refuses scripts. Mid-June 1922 was 6.03 to the dollar; 22.15 to the pound from October 1925"
+BOL,1900-1904,open,"Historia monetaria de Bolivia vol. 2 (no rate given)","silver boliviano before the law of 30 November 1904"
+COP,1900-1904,open,not found,"paper money of the Thousand Days' War is listed separately; no rate for the coin peso"
+CUP,1900-1914,not a gap,,"no Cuban peso before 1915: the US dollar and Spanish and French coin circulated"
+X-ATK/X-AHK,1918,open,"Vienna and Zurich quotations, unread","New York quoted nothing from 11 April 1917 to June 1919"
+X-HUK,1919-1920,open,"Botos (2015) has the Zurich and Budapest rates of single months only","New York did not quote Budapest before 1921"
+X-RSN,1914-1920,open,not found,"SEEMHN ends in 1913; New York quoted Belgrade from July 1919, but for the dinar that followed"
+X-ROE,1915-1918 and 1942-1944,open,not found,"SEEMHN prints none"
+X-ROE,1947,keep empty,,"hyperinflation: no meaningful average"
+X-BCF,1915-1918,keep empty,,"the Congo's franc was not under the occupiers' rate used for Belgium's; no rate found"
+X-EEM,1918-1920,open,not found,"the League's figures begin in 1921"
+X-LVU,1920-1921,open,not found,"the League's monthly table begins in 1922"
+X-LTS,1922,open,"par of 10 to the dollar only","begun in October 1922; the League's months start in November 1923"
+X-LTS/X-LUR,1941,open,not found,
+X-PLM,1917-1918 and 1923,keep empty,,"no rate; and hyperinflation in 1923"
+X-MAR,1914-1920,open,not found,"the peg at 5 French francs ended with the war"
+X-MEP,1915 and 1918,decided (R-122),,left without a value
+X-TZR,1915-1920,open,not found,"no exchange under the blockade"
+X-GPF/X-REF,1938-1943,closed (R-104),archives,"the premiums need the archives of La Réunion and Guadeloupe or the Banque de France"
+X-GRR,1942-1944,keep empty,,"hyperinflation; an official rate no one could use"
+X-ALF,1926,open,"SEEMHN table AL 3_A begins in 1927",
+X-NIR,1912,open,Young 1925 begins in 1913,"par by the law of 1912; none circulated until 1913"
+X-HNP,1900-1911,open,Young 1925 begins in 1912,
+X-SVO,1900-1901 and 1903-1905,open,Young 1925 has 1902 and from 1906,
+X-ETM,1900-1914 and 1916-1936,open,not found,
+X-LRL,1900-1907,open,not found,
+X-XBL,1900-1959,open,not found,
+X-CSR/X-CZB/X-SKS/X-HRN/X-PLG/X-PLB/ATS/X-DER/X-HUP/X-SUB/X-SUL/X-YUF,1930-1954,see the list for 1945-49,,

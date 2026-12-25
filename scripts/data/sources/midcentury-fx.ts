@@ -18,7 +18,7 @@
  * New Taiwan dollar, 1957–60: the IMF's period averages (.cache/sources/imf-er-1948-1962.csv), the
  * rate private traders paid. The Penn World Table's 24.78 and 36.38 were the government's own rates.
  *
- * Ceylon 1948 and Uruguay 1949: the UN's table of exchange rates, from data the IMF supplied.
+ * Ceylon 1948, Uruguay 1949 and 1951: the UN's table of exchange rates, from data the IMF supplied.
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
@@ -136,6 +136,14 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		source: 'un-syb-1955-fx',
 		tier: 'C',
 		note: `The basic official buying rate, 65.83 US cents all year, one of several. On the free market a peso was worth about 32 cents, so a dollar cost 3.10 pesos, twice as much. ${citeText(UN_URUGUAY)}`
+	},
+	{
+		id: 'X-UYN',
+		year: 1951,
+		value: 100 / 65.83,
+		source: 'un-syb-1955-fx',
+		tier: 'C',
+		note: `The basic official buying rate, 65.83 US cents, one of several. The selling rate was 52.63 cents and the free market’s 41.67, so a dollar could cost 2.40 pesos. The figures from 1952 are nearer the free rate. ${citeText(UN_URUGUAY)}`
 	}
 ];
 

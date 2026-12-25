@@ -6309,6 +6309,39 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
 		}
 	});
+	it('fills years between the wars and around them that no database has (R-014)', () => {
+		for (const [id, y, v, tier] of [
+			['CAD', 1905, 1, 'B'],
+			['BOL', 1906, 2.47369, 'C'],
+			['BOL', 1915, 3.16113, 'C'],
+			['ECS', 1917, 2.46936, 'C'],
+			['BEF', 1916, 6.9, 'D'],
+			['X-LUR', 1916, 6.9, 'D'],
+			['INR', 1915, 3.15372, 'B'],
+			['NOK', 1914, 3.8, 'B'],
+			['NOK', 1945, 4.76, 'B'],
+			['X-CSO', 1920, 68.4217, 'C'],
+			['X-CSO', 1939, 29.1954, 'B'],
+			['X-ATK', 1920, 227.415, 'D'],
+			['X-ATC', 1925, 7.11177, 'B'],
+			['X-YUA', 1941, 44.6488, 'C'],
+			['X-LVU', 1922, 253.441, 'B'],
+			['X-LVT', 1923, 5.145, 'B'],
+			['X-LTS', 1924, 10.0783, 'B'],
+			['ITL', 1944, 100, 'D'],
+			['X-GRC', 1945, 351.37, 'D'],
+			['XAF', 1945, 70.0629, 'C'],
+			['X-UYN', 1950, 1.51906, 'C'],
+			['X-GTP', 1925, 60, 'B'],
+			['X-HUK', 1926, 71510, 'C'],
+			['X-ROU', 1947, 151.5, 'D']
+		] as const) {
+			near(at(id, y).value!, v, 1e-5);
+			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
+		}
+		// The old drachma's last days say nothing about its year.
+		expect(at('X-GRR', 1944).value).toBeNull();
+	});
 	it('leaves gaps where the only figure is nominal, contradicted or unsourced', () => {
 		const years: [string, number[]][] = [
 			['X-DER', [1945, 1946, 1947, 1948]],

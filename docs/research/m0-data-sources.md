@@ -3516,6 +3516,28 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   - **Discounts:** the IMF's percentages are the extra Liberian dollars paid for a US dollar: its "100 percent discount" of May 1988 is 2 to the dollar.
   - **Open:** the _Minerals Yearbook_ for 1990 (vol. III, Africa) has a year-end rate for 1990, not read.
   - Details: [R-016](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md).
+
+## Exchange rates of 1900–51 that no database has (2026-12-24, R-014)
+
+97 years of rates in 51 currencies, in `sources/gap-years-fx.ts`, `sources/midcentury-fx.ts` and `FX_PEGS`. All tables were read on the page images. What is still missing, with the best lead for each, is in
+[the list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv).
+
+- **Prague and Vienna in New York, 1919–20** (C; the krone D): the _Federal Reserve Bulletin_ prints each month’s lowest and highest cable rate, from July 1919. A year is the mean of the months’ midpoints, as for 1921. This replaces
+  Clio Infra’s 516 kronen for 1920 with 227: 516 is above the dollar’s highest price in any month (about 455, in December). Budapest wasn’t quoted. Public domain.
+- **Belgium and Luxembourg 1915–18** (D, derived): the occupiers’ forced rate, 1 mark to 1.25 francs (League of Nations, _Memorandum on Currency and Central Banks 1913–1925_, vol. II, notes on Belgium), at the mark’s rate in Berlin. The
+  same method as occupied Europe in 1941–44. The Belgian Congo’s franc isn’t filled from it.
+- **Latvia and Lithuania 1922–24** (B, C for two months of 1923): the same _Memorandum_, vol. I, table I, p. 116, monthly.
+- **Ecuador 1914–20** (C, derived): E. Riofrío’s index of the dollar’s price (_Anales de la Universidad Central del Ecuador_ 39(261), 1927, pp. 107 and 120). His prices for 1914 and 1918, 2.08 and 2.41 sucres (p. 101), both put 1913 at 2.04.
+  His 1922 is 7% below New York’s.
+- **Bolivia 1914–19** (C): measured on a chart in the central bank’s _Historia monetaria de Bolivia_, vol. 2, p. 82, from Pacheco (2005), which prints no figures. The chart is a vector drawing, so the bars were read from the PDF’s coordinates.
+  1911–13 come within 1% of ours, and 1922 gives 15.16 against 15.24 in the text. **1905–08** (C): the legal rates, 12 and then 12.50 to the pound.
+- **Canada and Newfoundland 1900–08** (B): par, by gold; the gold points were 1.0008 and 0.9992 (Powell, _A History of the Canadian Dollar_, 2005, pp. 34 and 36).
+- **Norway 1914 and 1945** (B): Norges Bank’s yearly averages, 3.80 and 4.76. Its workbook refers to a disclaimer that wasn’t read; two figures are cited as facts.
+- **1939–45:** Czechoslovakia 1939 and Yugoslavia 1941 (Federal Reserve, table 173, to the last day quoted); Italy 1944 at the Allies’ 100 lire (D); Greece 1944 at 150 and 1945 at 351 (D, by days: 150 to 5 June, then 500; official, and
+  the old drachma of 1944 stays empty); Chile 1945 at 31.10 (UN _Statistical Yearbook 1948_, p. 373); the Belgian Congo, Curaçao and Surinam 1940; the CFA and CFP francs’ last six days of 1945.
+- **Fixed rates carried a year or two further:** the Indian rupee and those tied to it in 1915, Portugal’s African reais in 1914, the Angolan escudo in 1928, Somalia’s lira in 1925, the Liberian dollar in 1943, and the East
+  German mark in 1948–49 at its official par (D). Also Austria’s schilling and last krone in 1925, Guatemala’s peso in 1925, Hungary’s korona in 1926, Romania’s leu of 1947, and Uruguay in 1950–51.
+- **Refused scripts, left alone:** the Peruvian central bank’s _Compendio_, FLACSO Andes, the IADB, core.ac.uk and timarit.is. Peru 1915–18, Venezuela 1915–19 and Iceland 1922–25 wait on them.
 - **More days for currency events (2026-12-24, R-100):** South Africa 1925 and 1974, Australia 1925, Norway and Sweden 1931, Botswana 2004 and 2005, and Turkey's
   devaluation in practice of August 1958. From the South African Reserve Bank, Norges Bank, the Swedish Riksdag's papers, Hansard, Krueger (1971, METU) and
   two newspapers' pages, quoted briefly.

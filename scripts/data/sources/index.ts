@@ -5861,6 +5861,67 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-03'
 		}
 	},
+	'frb-1919-21': {
+		id: 'frb-1919-21',
+		name: 'Federal Reserve Bulletin, 1919–1921: foreign exchange rates, each month’s lowest and highest',
+		url: 'https://archive.org/details/sim_federal-reserve-bulletin_1920-01_6_1',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			author: 'Federal Reserve Board',
+			date: '1920',
+			title: 'Foreign exchange rates',
+			container: 'Federal Reserve Bulletin',
+			detail:
+				'August 1919, p. 811; November 1919, p. 1103; January 1920, p. 111; April 1920, p. 437; July 1920, p. 763; October 1920; January 1921, p. 130',
+			url: 'https://archive.org/details/sim_federal-reserve-bulletin_1920-01_6_1'
+		}
+	},
+	'norges-bank-fx': {
+		id: 'norges-bank-fx',
+		name: 'Norges Bank, Historical exchange rates, yearly averages (from 1819)',
+		url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx',
+		license: 'Norges Bank; two figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Klovland, J. T.',
+			date: '2004',
+			title: 'Historical exchange rate data 1819–2003',
+			container:
+				'Norges Bank, Historical Monetary Statistics for Norway 1819–2003 (Occasional Papers 35)',
+			detail: 'chapter 7, table A3',
+			url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx'
+		}
+	},
+	'riofrio-1927': {
+		id: 'riofrio-1927',
+		name: 'Riofrío (1927), an index of the dollar’s price in Ecuador, 1913–1927',
+		url: 'https://revistadigital.uce.edu.ec/index.php/anales/article/view/7794',
+		license: 'Universidad Central del Ecuador, open access; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Riofrío V., E.',
+			date: '1927',
+			title: 'La circulación, los precios y el cambio en el Ecuador de 1913 a 1927',
+			container: 'Anales de la Universidad Central del Ecuador',
+			detail: '39(261), pp. 101, 107 and 120',
+			url: 'https://revistadigital.uce.edu.ec/index.php/anales/article/view/7794'
+		}
+	},
+	'bcb-historia-monetaria': {
+		id: 'bcb-historia-monetaria',
+		name: 'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: bolivianos to the pound, 1911–1929',
+		url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2',
+		license: 'Banco Central de Bolivia; figures measured on a chart, cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Banco Central de Bolivia',
+			title: 'Historia monetaria de Bolivia, vol. 2',
+			detail: 'chart 2.1, p. 82, from Pacheco (2005)',
+			publisher: 'Banco Central de Bolivia',
+			url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2'
+		}
+	},
 	'frb-1921': {
 		id: 'frb-1921',
 		name: 'Federal Reserve Bulletin, April and July 1921: foreign exchange rates, each month’s lowest and highest',

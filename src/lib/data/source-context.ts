@@ -2297,6 +2297,31 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on Zimbabwe’s parallel market, month by month from 2005 to 2008, from press reports. Used because the official rate was far below it, at times less than a hundredth.'
 	},
+	'frb-1919-21': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for the Austrian krone, which was collapsing.',
+		context:
+			'The Czechoslovak koruna and the Austrian krone in New York, July 1919 to December 1920: the average of the months, each halfway between its lowest and highest rate, as no average was published.'
+	},
+	'norges-bank-fx': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Norway’s krone to the dollar in 1914 and 1945, the central bank’s averages for years the other sources leave out. Oslo quoted the dollar from September 1914.'
+	},
+	'riofrio-1927': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Ecuador’s sucre from 1914 to 1920, when its notes couldn’t be exchanged for gold: a yearly index of the dollar’s price, turned into sucres by the prices the author gives for two of the years.'
+	},
+	'bcb-historia-monetaria': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Bolivia’s boliviano to the pound, 1914–1919, measured on a chart in the central bank’s history, which prints no figures.'
+	},
 	'frb-1921': {
 		group: 'fx',
 		tier: 'C',
@@ -2654,7 +2679,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C for Uruguay, which had several rates.',
 		context:
-			'Ceylon’s rupee in 1948 and Uruguay’s peso in 1949, from the UN’s table of exchange rates, which the IMF supplied.'
+			'Ceylon’s rupee in 1948 and Uruguay’s peso in 1949 and 1951, from the UN’s table of exchange rates, which the IMF supplied.'
 	},
 	'michaely-fx': {
 		group: 'fx',
@@ -2927,7 +2952,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Danzig gulden’s first rates, December 1923 and 1924: New York’s monthly figures, as the League of Nations printed them.'
+			'The Danzig gulden’s first rates, December 1923 and 1924, and those of the Latvian rouble, the lats and the litas, 1922–1924: monthly rates on New York, as the League of Nations printed them.'
 	},
 	'lon-syb-1934-35': {
 		group: 'prices',
