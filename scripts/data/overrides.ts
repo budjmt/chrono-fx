@@ -14040,7 +14040,7 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/anweisungzurrec00crusgoog/page/n26',
 			'Ein Ducaten 2 Rthl. 18. ggr.'
 		),
-		note: '“Rthl.” is also printed.'
+		note: 'The same page also prints “Rthl.”, “Rtlr.” and “Rtl.”.'
 	},
 	'X-SRC': {
 		symbol: 'ƒ',
