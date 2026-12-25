@@ -5622,6 +5622,13 @@ own money; `X-INJ` and `X-ITC` stand-ins that say so. Sources and rejected files
   [terms](https://sarpur.is/is/terms) allow private and educational use only, and forbid other republication. DigitaltMuseum and Te Papa have nothing for
   the Transvaal, Icelandic cloth or the Azores; Te Papa's one old Moroccan coin (101891) has no date. The British Museum's Moroccan coins with
   photographs are ancient, Saadian or a copper of 1871. Finna's site has a bot check, and Openverse was over its limit.
+- **Searched again for the Transvaal pound, 2026-12-25** (commit `R-086: …`): no free picture found.
+  - **Wikimedia Commons:** its categories for banknotes and money of the South African Republic hold only the notes of 1900 and coins. One file from Griqualand East (1868) comes from a collector's site, and is another state's.
+  - **Smithsonian** (open access, CC0): 57 records for "South African Republic" and "pond", none before 1874. Its search then limited requests, so "Transvaal" was not tried. Gardner's article on its South African money ([2021](https://eprints.lse.ac.uk/110367/1/Gardner_a_tale_of_paper_and_gold_published.pdf),
+    CC BY-NC-ND 4.0) shows no Transvaal note of these years.
+  - **Internet Archive:** no book on Transvaal money by its title; the rest are dealers' sale catalogues, which aren't used.
+  - **By web search only:** the Giesecke+Devrient collection (bavarikon and the Deutsche Digitale Bibliothek), the Rijksmuseum, Teylers, the University of Pretoria and Museum Africa gave no such note. Every picture found is a dealer's, a collector's or an auction's.
+  - **The other gaps** were not searched again.
 - **What would unblock it:** letters to the British Museum: to free its two images of the Transvaal £1, and for new photographs of the
   Guizhou ingot of 1792 and the Azorean coins of 1795–96 ([OUTREACH](OUTREACH.md) 19).
 
