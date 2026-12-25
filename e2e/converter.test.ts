@@ -639,6 +639,20 @@ test.describe('months of high inflation (F11)', () => {
 		await expect(dollars).toHaveValue(january);
 	});
 
+	test('says when only exchange rates are known by the month, not prices', async ({ page }) => {
+		await open(page, '/?from=X-EEM&fromYear=1919&to=USD&toYear=1919&amount=1000');
+		await disclose(page, 'from', 'Month');
+		await expect(
+			page.getByText(/Exchange rates in Estonia are known by the month from 1919 to 1924\./)
+		).toBeVisible();
+		await expect(page.getByText(/rose very fast/)).toBeHidden();
+		const dollars = page.getByLabel('Amount in US Dollar');
+		const average = await dollars.inputValue();
+		const months = page.getByRole('group', { name: 'Month for the source' });
+		await months.getByRole('radio', { name: /^December 1919/ }).check();
+		await expect(dollars).not.toHaveValue(average);
+	});
+
 	test('offers the days the dollar was quoted on, and links to the one chosen', async ({
 		page
 	}) => {

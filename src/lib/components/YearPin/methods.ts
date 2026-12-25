@@ -1,7 +1,7 @@
 /** The methods on offer for a conversion across time, and why the one in use was picked. */
 import { isAsset } from '#lib/domain/assets.js';
 import { isQuantity, QUANTITY_MEASURES } from '#lib/domain/quantity.js';
-import { compareReliability, stepsAt } from '#lib/domain/reliability.js';
+import { compareReliability, keepsMonth, stepsAt } from '#lib/domain/reliability.js';
 import {
 	isAutomatic,
 	type ConverterState,
@@ -165,6 +165,8 @@ export function bestReason(conv: ConverterState): string | undefined {
 	if (!other) return undefined;
 	if (used.ok && !other.ok) return `Using ${name}: the other method lacks the data.`;
 	if (!used.ok || !other.ok) return undefined;
+	if (keepsMonth(used, other))
+		return `Using ${name}: the other method has no monthly prices here, so it would ignore the month chosen.`;
 	if (conv.method === 'accurate') {
 		if (conv.effectiveMethod === 'cti')
 			return `Using ${name}: prices where the money was spent give only an order of magnitude here (rated ${other.tier}).`;

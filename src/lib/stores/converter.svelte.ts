@@ -40,6 +40,7 @@ import {
 	compareReliability,
 	decimalsForTier,
 	isAtLeast,
+	keepsMonth,
 	keepsPayersPrices,
 	roundForTier,
 	worstTier
@@ -549,8 +550,11 @@ export class ConverterState {
 		if (isAsset(sides.from.currency) || isAsset(sides.to.currency)) return itc;
 		const accurate = this.method !== 'supported';
 		// Unless it is rough or worse, when the other method may be better supported.
-		if (accurate && itc.ok && isAtLeast(itc.tier, 'C')) return itc;
+		if (accurate && itc.ok && !itc.monthLost && isAtLeast(itc.tier, 'C')) return itc;
 		const cti = run('cti');
+		// A month chosen counts for more than whose prices are used.
+		if (keepsMonth(cti, itc)) return cti;
+		if (keepsMonth(itc, cti)) return itc;
 		if (accurate && keepsPayersPrices(itc, cti)) return itc;
 		const r = compareReliability(cti, itc) < 0 ? cti : itc;
 		if (r.ok) return r;
@@ -845,6 +849,8 @@ export class ConverterState {
 		if (!itc.ok && !cti?.ok && wheat?.ok) return 'wheat';
 		if (!itc.ok && !cti?.ok && barley?.ok) return 'barley';
 		if (!itc.ok && !cti?.ok && metal?.ok) return 'metal';
+		if (cti && keepsMonth(cti, itc)) return 'cti';
+		if (cti && keepsMonth(itc, cti)) return 'itc';
 		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
 	});
 
@@ -855,6 +861,8 @@ export class ConverterState {
 		if (!isAutomatic(this.method)) return this.method;
 		if (this.needsAssets) return 'itc';
 		const { itc, cti } = this.#runs;
+		// A month chosen counts for more than whose prices are used.
+		if (cti && keepsMonth(cti, itc)) return 'cti';
 		return this.method === 'accurate' && keepsPayersPrices(itc, cti) ? 'itc' : this.bestMethod;
 	});
 

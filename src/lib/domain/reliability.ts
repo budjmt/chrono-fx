@@ -140,6 +140,13 @@ export function keepsPayersPrices(itc: ConversionResult, cti?: ConversionResult)
 	return isAtLeast(itc.tier, 'C') || !ctiBetter;
 }
 
+/**
+ * Whether only `a` uses the month chosen: `b` has to take its whole year, for want of monthly prices
+ * (Estonia in 1919: rates by the month, no prices).
+ */
+export const keepsMonth = (a: ConversionResult, b: ConversionResult): boolean =>
+	a.ok && b.ok && !a.monthLost && !!b.monthLost;
+
 /** How many of a result's steps are rated `tier`. */
 export function stepsAt(r: ConversionResult, tier: Tier): number {
 	return r.ok ? r.steps.filter((s) => s.tier === tier).length : 0;

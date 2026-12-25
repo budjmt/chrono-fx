@@ -33,10 +33,10 @@ describe('months on offer', () => {
 		expect(s.monthsOn('to')).toEqual([]);
 		s.setYear('from', 2010);
 		expect(s.monthsOn('from')).toEqual([]);
-		// The German index starts in February 1920.
+		// The German index starts in February 1920; January has a rate only.
 		const de = make('from=X-DEP&fromYear=1920&to=USD&method=supported');
-		expect(de.monthsOn('from')).toHaveLength(11);
-		expect(de.monthTiers('from')!.slice(0, 2)).toEqual([null, 'B']);
+		expect(de.monthsOn('from')).toHaveLength(12);
+		expect(de.monthTiers('from')!.every((t) => t)).toBe(true);
 	});
 
 	it('follow the currency’s country, not its neighbour’s', () => {
@@ -192,5 +192,41 @@ describe('loading the months', () => {
 		);
 		expect(s.linkProblems.map((p) => p.kind)).toEqual(['no-day']);
 		expect(s.conv.pin('from')).toEqual({ year: 1923, month: 11 });
+	});
+});
+
+describe('a month with a rate but no prices', () => {
+	const amountOf = (s: ConverterState) => {
+		if (!s.result.ok) throw new Error(s.result.reason);
+		return s.result.amount;
+	};
+
+	it('is used, by selling the money in that month', () => {
+		for (const method of ['accurate', 'supported']) {
+			for (const [link, perDollar] of [
+				// Estonia's rates of 1919 (R-014).
+				['from=X-EEM&fromYear=1919-12&to=USD&toYear=1919', 97.054],
+				['from=X-EEM&fromYear=1919-01&to=USD&toYear=1919', 12.59]
+			] as const) {
+				const s = make(`${link}&amount=1000&method=${method}`);
+				expect(amountOf(s), link).toBeCloseTo(1000 / perDollar, 1);
+				expect(s.effectiveMethod).toBe('cti');
+			}
+			// Months whose year has prices, but only yearly ones: Austria and Hungary, 1919–20.
+			for (const id of ['X-ATK', 'X-HUK']) {
+				const at = (when: string) =>
+					amountOf(make(`from=${id}&fromYear=${when}&to=USD&toYear=1919&method=${method}`));
+				expect(at('1919-03') / at('1919-12'), id).toBeGreaterThan(2);
+				expect(at('1919-12') / at('1919'), id).toBeLessThan(0.8);
+			}
+		}
+	});
+
+	it('is used as the target too, and changes nothing where prices are known by the month', () => {
+		const to = make('from=USD&fromYear=1919&to=X-EEM&toYear=1919-12&amount=1');
+		expect(amountOf(to)).toBeCloseTo(97.05, 1);
+		expect(to.effectiveMethod).toBe('itc');
+		const ar = make('from=ARS&fromYear=1989-07&to=USD&toYear=1990');
+		expect(ar.effectiveMethod).toBe('itc');
 	});
 });

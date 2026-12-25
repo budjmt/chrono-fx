@@ -20,14 +20,21 @@
 	}
 
 	let { economy, from, to, months, ratesOnly, yearly, stable, onstable }: Props = $props();
+
+	const when = $derived(from === to ? `in ${from}` : `between ${from} and ${to}`);
+	const said = $derived(
+		ratesOnly
+			? `Exchange rates in ${economy} are known by the month from ${from} to ${to}.`
+			: `Prices in ${economy} rose very fast ${when}, ` +
+					(yearly === undefined
+						? 'so a yearly average is only a rough guide.'
+						: `and there is no average for ${yearly}.`)
+	);
 </script>
 
 <!-- F11: one line, not a dialog. It goes once a month is chosen. -->
 <p class="prompt">
-	{#if ratesOnly}Exchange rates in {economy} are known by the month from {from} to {to}.{:else}Prices
-		in {economy} rose very fast {from === to ? `in ${from}` : `between ${from} and ${to}`},
-		{#if yearly === undefined}so a yearly average is only a rough guide.{:else}and there is no
-			average for {yearly}.{/if}{/if}
+	{said}
 	{#if months && stable}Choose a month above, or{:else if months}Choose a month above.{/if}
 	{#if stable}
 		<span class="choice">

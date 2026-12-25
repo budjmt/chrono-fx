@@ -1441,12 +1441,12 @@ function buildMonthly(
 			ep.ratesOnly = true;
 		} else continue;
 		const priced = scaled?.points ?? new Map<number, MonthPoint>();
-		// Months with a rate only, in a year without prices: still right by "convert, then inflate".
+		// Months with a rate only: still right by "convert, then inflate", which is picked for them (keepsMonth).
 		const rateOnly = curated
 			.flatMap((r) => [...r.values.keys()])
 			.filter((m) => {
 				const y = monthAt(m).year;
-				return y >= ep.from && y <= ep.to && !cpiPoints.get(e)!.has(y);
+				return y >= ep.from && y <= ep.to;
 			});
 		const ms = [...priced.keys(), ...rateOnly].sort((a, b) => a - b);
 		ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];

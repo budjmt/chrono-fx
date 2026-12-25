@@ -535,6 +535,12 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	const X = req.from.currency;
 	const Z = req.to.currency;
 	const family = (id: CurrencyId) => ctx.lineage?.family(id);
+	/** Prices in `id` can't tell the month `w` from its year. */
+	const priceless = (id: CurrencyId, w: When) => {
+		const economy = ctx.lineage?.currency(id)?.economy;
+		return w !== 'now' && !!w.month && !!economy && !pricePeriod(ctx.monthly, economy, w).month;
+	};
+	let monthLost = false;
 
 	const steps: Step[] = [];
 	const take = (leg: Leg) => {
@@ -551,6 +557,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	if (req.method === 'itc') {
 		const travelled = travel(ctx, src.id, w1, w2, family(Z));
 		if (!travelled.ok) return travelled;
+		monthLost = !sameWhen(w1, w2) && priceless(src.id, w1);
 		steps.push(...travelled.steps);
 		// The source's own country may have left this money; failing that, the target's.
 		const moved = passOn(ctx, travelled.id, X === src.id ? Z : X, w1, w2);
@@ -629,6 +636,9 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (f) return f;
 		const travelled = travel(ctx, tgt.id, w1, w2, family(Z));
 		if (!travelled.ok) return travelled;
+		monthLost =
+			!sameWhen(w1, w2) &&
+			(priceless(travelled.id, w2) || (src.id === tgt.id && priceless(src.id, w1)));
 		steps.push(...travelled.steps);
 		const moved = passOn(ctx, travelled.id, Z, w1, w2);
 		steps.push(...moved.steps);
@@ -664,7 +674,8 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		amount: req.amount * factor,
 		factor,
 		steps: final,
-		tier: worstTier(final.map((s) => s.tier)) as Tier
+		tier: worstTier(final.map((s) => s.tier)) as Tier,
+		...(monthLost ? { monthLost } : {})
 	};
 }
 

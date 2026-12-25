@@ -1127,5 +1127,7 @@ export type ConversionResult =
 			factor: number;
 			steps: Step[];
 			tier: Tier;
+			/** A pinned month went by its whole year: no monthly prices there, and no rate taken in it. */
+			monthLost?: boolean;
 	  }
 	| ({ ok: false } & ConversionFailure);
