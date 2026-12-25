@@ -30,8 +30,9 @@ Codex, ChatGPT Deep Research and Claude Cowork as candidate evidence that requir
 
 ## Subagents
 
-Use the specialised agents in `.claude/agents/` where appropriate. The `financial-history-auditor` and
-`i18n-finance-reviewer` are read-only reviewers. Use the auditor to check a research handoff's sources and tiers independently before integrating a
+Use the specialised agents in `.claude/agents/` where appropriate. The `financial-history-auditor`,
+`i18n-finance-reviewer` and `cultural-sensitivity-reviewer` are read-only reviewers. Use the last when a change touches a subject in
+[docs/sensitivities.md](docs/sensitivities.md) or adds one. Use the auditor to check a research handoff's sources and tiers independently before integrating a
 large one. Their findings that need research become tasks in BACKLOG.md; the rest are fixed directly.
 
 ## Memory

@@ -31,7 +31,7 @@ and relevant existing [investigations](docs/research/INDEX.md).
 | **OpenAI Codex**                               | Systematic research: transcribing tables from page images, cross-checking series against sources, checking citations and licences, sweeps across many currencies or years. | Its own investigation folder, its task's entry in BACKLOG.md and its row in INDEX.md (see [PROTOCOL.md §4](docs/research/PROTOCOL.md#4-who-may-write-what)). |
 | **ChatGPT Deep Research** or **Claude Cowork** | Academic investigation: finding primary and scholarly sources, disputed figures, historiography, licence and access questions.                                             | Its report only, in `docs/research/incoming/`, triaged from there. The user saves it, or Claude Cowork does when the user has given it this folder.          |
 | **Claude Code**                                | Implementation and integration: reviews evidence, settles decisions with the user, changes data, code, tests and the authoritative documents, and closes tasks.            | Everything, as the user directs.                                                                                                                             |
-| **Claude Code subagents** (`.claude/agents/`)  | `financial-history-auditor` and `i18n-finance-reviewer`: read-only audits.                                                                                                 | Nothing. They report to Claude Code.                                                                                                                         |
+| **Claude Code subagents** (`.claude/agents/`)  | `financial-history-auditor`, `i18n-finance-reviewer` and `cultural-sensitivity-reviewer`: read-only audits.                                                                | Nothing. They report to Claude Code.                                                                                                                         |
 
 ## Research mode
 
@@ -86,6 +86,7 @@ Do not commit, push, merge or publish changes unless authorized.
 | [docs/research/data-backlog.md](docs/research/data-backlog.md)                 | Open data work for the modern era (about 1800 on), in narrative form                         |
 | [docs/research/deep-history-backlog.md](docs/research/deep-history-backlog.md) | M5's plan and state: back to Rome and beyond                                                 |
 | [TODO.md](TODO.md)                                                             | Remaining work by milestone                                                                  |
+| [docs/sensitivities.md](docs/sensitivities.md)                                 | Contested and sensitive subjects in the app, the regions concerned, and what was decided     |
 | [docs/research/BACKLOG.md](docs/research/BACKLOG.md)                           | Research tasks with IDs, owners and status (drawn from the three above)                      |
 | [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md)                         | How agents claim, carry out, hand over and integrate research                                |
 | [docs/research/OUTREACH.md](docs/research/OUTREACH.md)                         | Permissions and documents to request from outside parties (the user sends them)              |
