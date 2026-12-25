@@ -32,7 +32,6 @@ investigation reports.
 | 19  | The British Museum                                                                                                                    | A photograph of its 20 gourdes note of 1871 (1984,0605.1302), which has none online, under its usual CC BY-NC-SA 4.0; the same licence for its photographs of the Transvaal £1 of 1866 (CIB.17435, assets 778095001 and 959598001), marked “not available for download”; and photographs of a Guizhou tax ingot of 1792 (1978,0636.189) and Azorean coins of 1795–96 (1933,0405.3 and C.162) | A museum's picture of the gourde of 1870–1872 in place of the one cut from Schaaf's book; the Transvaal pound's only picture; the Qing tael's and the Azorean real's 1700s | R-086             | The collection's image requests; [BACKLOG R-086](BACKLOG.md#r-086)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 20  | IMF (data questions) and World Bank (data help desk)                                                                                  | Where the factor of about 2,310.78 in Brazil's period-average exchange rates before June 1994 comes from, and whether they will be corrected                                                                                                                                                                                                                                                 | The cause of the 19% error in the IMF's and World Bank's rates; the app uses the central bank's and needs no change                                                        | R-012             | The IMF's data help, https://datahelp.imf.org, and the World Bank's, https://datahelpdesk.worldbank.org; draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 21  | Giesecke+Devrient Stiftung Geldscheinsammlung (Munich; Albert Pick's collection, formerly the HVB Stiftung's)                         | Whether it holds, and could put online under its usual CC BY-NC-ND 4.0, the British Solomon Islands notes of 1916–1932 (Pick 1–3), Haiti's 10 and 20 gourdes of 1871 (Pick 64 and 65) and the Gambia Currency Board's notes                                                                                                                                                                  | Own, free pictures for three of the currencies that have a stand-in or a fair-use picture                                                                                  | R-086             | The foundation's site, https://www.gi-de-stiftung.org/geldscheinsammlung/; its notes on bavarikon and KENOM already carry that licence                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 22  | FEWS NET (data team)                                                                                                                  | Whether a script may read its monthly exchange rates for Somalia, one small request a month, though its `robots.txt` closes the data site to programs; and the Somaliland shilling's series (Hargeisa, from 1996) in bulk ([R-165](BACKLOG.md#r-165), `src/lib/data/rates/fews.ts`)                                                                                                          |
 
 ## Drafts
 
@@ -140,25 +139,6 @@ To the IMF's and the World Bank's data help desks; the same text serves both. Fi
 > 1. where the factor of about 2,310.78 comes from, and whether it is documented;
 > 2. whether the averages before June 1994 should be corrected, by multiplying them by 2,310.7785 / 2,750 = 0.84028;
 > 3. what the observation status "T" means for June 1994 in this series?
->
-> With thanks,
-> [name, project role and contact]
-
-### 22. FEWS NET (drafted 2026-12-25)
-
-> Subject: Reading exchange rates for Somalia from the FEWS NET Data Warehouse
->
-> Hello,
->
-> We make a free, non-commercial website that converts money between currencies and years, and names the source of each figure.
-> We use one figure from the Data Warehouse: the latest monthly exchange rate of the Somali shilling per US dollar, credited to FSNAU and FEWS NET.
->
-> Your data policy makes the series public with attribution, but the site's robots.txt disallows all programs. Could you tell us:
->
-> 1. whether a script may ask the API for this figure, about once a month;
-> 2. whether we may have the monthly series for the Somaliland shilling (Hargeisa, from January 1996), and publish its yearly averages with attribution?
->
-> If you would rather we didn't use the API, we will stop.
 >
 > With thanks,
 > [name, project role and contact]

@@ -2,9 +2,9 @@
 import type { RateSnapshot } from '../../src/lib/domain/types.js';
 import { fromAsiaPress } from '../../src/lib/data/rates/asiapress.js';
 import { fromBcc } from '../../src/lib/data/rates/bcc.js';
-import { fromFews } from '../../src/lib/data/rates/fews.js';
 import { isFreshMonthly, MONTHLY_SOURCES } from '../../src/lib/data/rates/monthly-market.js';
 import { RATE_SUDAN } from '../../src/lib/data/rates/providers.js';
+import { fromRtfx } from '../../src/lib/data/rates/rtfx.js';
 import { fromXjp } from '../../src/lib/data/rates/xjp.js';
 import { fromWfp } from '../../src/lib/data/rates/wfp.js';
 
@@ -24,7 +24,7 @@ export async function addMonthly(
 	);
 	const { rates, problems } = await fromWfp(fetch, today, official, opts);
 	for (const [code, from] of Object.entries({
-		SOS: fromFews,
+		SOS: fromRtfx,
 		VES: fromXjp,
 		CUP: fromBcc,
 		KPW: fromAsiaPress

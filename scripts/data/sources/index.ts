@@ -2175,7 +2175,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'sl-early-fx': {
 		id: 'sl-early-fx',
-		name: 'The Somaliland shilling in single months, 1994–2020',
+		name: 'The Somaliland shilling in single months, 1994–99',
 		url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm',
 		license: '© the authors; figures cited as facts, with short quotes',
 		ref: {
@@ -2183,7 +2183,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Symes, P.',
 			title: 'The Bank Notes of Somalia, Part 4',
 			detail:
-				'1994; June 1998 and 1999 from FAO and WFP’s Special Report on Somalia (3 September 1999); October 2020 from the Somaliland Budget Analysis 2021',
+				'1994; June 1998 and 1999 from FAO and WFP’s Special Report on Somalia (3 September 1999)',
 			url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm'
 		}
 	},
@@ -2199,6 +2199,22 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Somaliland in Figures',
 			detail: 'edition 8 (2010), table 105, p. 86; 2015, table 89, p. 86',
 			url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf'
+		}
+	},
+	'sl-wfp-fx': {
+		id: 'sl-wfp-fx',
+		name: 'World Food Programme, food prices in Somalia (exchange rate): Somaliland, yearly averages',
+		url: 'https://data.humdata.org/dataset/wfp-food-prices-for-somalia',
+		license: 'CC BY 3.0 IGO',
+		ref: {
+			type: 'dataset',
+			author: 'World Food Programme',
+			title: 'Somalia: Food Prices',
+			detail:
+				'“Exchange rate” in Hargeysa, Burco and Borama, 2016–20. The yearly averages of the markets’ median are ChronoFX’s. CC BY 3.0 IGO',
+			container: 'Humanitarian Data Exchange',
+			url: 'https://data.humdata.org/dataset/wfp-food-prices-for-somalia',
+			retrieved: '2026-12-25'
 		}
 	},
 	'sl-door-fx': {

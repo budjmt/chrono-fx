@@ -24,18 +24,19 @@ export const WFP: Source = {
 	}
 };
 
-export const FEWS: Source = {
-	id: 'fews-market-rates',
-	name: 'FSNAU/FEWS NET, Somalia, exchange rate',
-	url: 'https://fdw.fews.net/',
-	license: 'Public, with attribution (FEWS NET data policy)',
+export const RTFX: Source = {
+	id: 'wb-rtfx-somalia',
+	name: 'World Bank, Real Time Prices: Somalia’s unofficial exchange rate',
+	url: 'https://data.humdata.org/dataset/somalia-real-time-prices',
+	license: 'CC BY 4.0',
 	ref: {
 		type: 'dataset',
-		author: 'FSNAU and FEWS NET',
-		title: 'Somali shilling per US dollar: exchange rate',
-		container: 'FEWS NET Data Warehouse',
-		// The policy asks for the address of its terms with the credit.
-		url: 'https://help.fews.net/fdp/data-and-information-use-and-attribution-policy'
+		author: 'World Bank',
+		title: 'Somalia: Real Time Prices',
+		detail:
+			'Real Time Currency Prices for Somalia, exchange_rate_unofficial, the market average. CC BY 4.0',
+		container: 'Humanitarian Data Exchange',
+		url: 'https://data.humdata.org/dataset/somalia-real-time-prices'
 	}
 };
 
@@ -85,13 +86,14 @@ export const ASIAPRESS: Source = {
 };
 
 /** Sources whose bundled figures are market rates: daily for Venezuela and Cuba, weekly for North Korea, else monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP, BCC, ASIAPRESS];
+export const MONTHLY_SOURCES: Source[] = [WFP, RTFX, XJP, BCC, ASIAPRESS];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
 export const MONTHLY_MAX_AGE_DAYS = 100;
-/** A shorter limit, where the figures are daily and move fast. */
+/** A shorter limit, where the figures are daily and move fast; a longer one for a file that lags. */
 export const MAX_AGE_DAYS: Readonly<Record<string, number>> = {
+	[RTFX.id]: 180,
 	[XJP.id]: 30,
 	[BCC.id]: 30,
 	[ASIAPRESS.id]: 30

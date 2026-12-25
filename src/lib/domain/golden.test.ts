@@ -2894,7 +2894,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1998, 3875, 'D'], // June alone
 			[2010, 6389, 'B'],
 			[2015, 7451.5, 'B'], // the middle of 7,357 and 7,546
-			[2020, 8560, 'D'], // October alone
+			[2017, 9045, 'C'], // the World Food Programme's survey, three markets
+			[2020, 8487.2, 'C'],
 			[2025, 10_364, 'B']
 		];
 		for (const [y, perUsd, tier] of table) {
@@ -2902,8 +2903,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(amount(r), perUsd, 1e-4);
 			expect(r, String(y)).toMatchObject({ tier });
 		}
-		// No single figure would mean anything for 1996, and nothing readable covers 2017.
-		for (const y of [1996, 2003, 2017]) expect(run(1, 'USD', y, 'X-SOH', y, 'cti').ok).toBe(false);
+		// No single figure would mean anything for 1996, and nothing was found for 2003.
+		for (const y of [1996, 2003]) expect(run(1, 'USD', y, 'X-SOH', y, 'cti').ok).toBe(false);
 		expect(history.lineage.find((x) => x.from === 'SOS' && x.to === 'X-SOH')).toMatchObject({
 			ratio: 100,
 			date: '1994-10-18',

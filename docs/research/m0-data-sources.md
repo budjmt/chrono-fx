@@ -3162,9 +3162,8 @@ Turkey in 1801, which follows the same index: levels for 1801–1914 agree withi
   stands behind Rate Sudan. Aden's figures for 2025 average 2,103 (derived), near the app's 2,091 for that year. Yemen's rows for Sana'a stop at 530 in May 2024. Libya's (9.89 in October, against 6.48) have no
   figure for March to September 2026, so it keeps the official rate, now B with a note. Don't use the World Bank's "real time" file on the same site: its `exchange_rate_unofficial` is the
   official rate for most countries.
-- **Somalia (2026-12-24, R-008, `rates/fews.ts`):** FEWS NET's data warehouse, `https://fdw.fews.net/api/exchangeratevaluefacts/?country_code=SO`, 31,250 shillings in October 2026 (official 571), rows credited "FSNAU/FEWS NET, Somalia,
-  Exchange rate" and marked "Public". FEWS NET's [policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy) asks for credit and the address of its terms, and says of third parties' data: "please check the primary source’s website, and follow
-  their policies". fsnau.org states no terms of its own (home, about, contact, markets and data-set pages read 2026-12-24).
+- **Somalia (2026-12-25, R-008, `rates/rtfx.ts`):** the World Bank's _Real Time Prices_ for Somalia, on the Humanitarian Data Exchange (`package_show?id=somalia-real-time-prices`, "Real Time Currency Prices", CC BY). 35,784 shillings in August 2026 (official 571), D: the World Bank fills months without a survey by a model, and gives every market the same figure, Somaliland's too. It is about 15% above the survey's 31,250 for October.
+  It replaced FEWS NET's data warehouse, used for one day: `fdw.fews.net/robots.txt` disallows all programs. FEWS NET's help site does document an API there (help.fews.net, "FEWS NET API"), with accounts and tokens; the user decided on 2026-12-25 not to use it. Its own listing on the Humanitarian Data Exchange holds food prices and only links back to that API.
 - **The market's yearly averages (2026-12-24, R-008, `market-years.ts`):** so that the last years and today's market rates are on one basis. The
   same survey, retail, the plain average of the year's monthly figures (derived; the median of the markets each month for South Sudan). Units per US dollar:
   Malawi (Lilongwe) 1,744.25, 2,966.67 and 4,058.33 for 2023–25; South Sudan 3,182.87 and 5,769.14 for 2024–25; Libya (Tripoli) 5.3575, 6.84 and 7.3833 for
@@ -3836,6 +3835,7 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Yearly rates, 2007–15:** _Somaliland in Figures_ (slministryofplanning.org; `robots.txt` allows all, one request a second). Shillings per US dollar, buying and selling. No terms of reuse found; figures cited as facts.
 - **Yearly rates and inflation, 2021–25:** DOOR Center, _Rising Living Costs in Somaliland: Summary Report_ (November 2026), p. 5, from _Somaliland in Figures 2026_. No terms found.
 - **Current rate:** held by hand in `src/lib/data/rates/somaliland.ts`; 11,050 on 2026-08-06.
+- **Yearly rates, 2016–20:** the World Food Programme's _Somalia - Food Prices_ on the Humanitarian Data Exchange (CC BY-IGO), "Exchange rate" in Hargeysa, Burco and Borama; the average of the monthly medians (derived): 7,524.4, 9,045.0, 9,972.7 (11 months), 8,813.2 (11 months) and 8,487.2. Rows labelled SOS there are Somaliland's shilling by their size. The survey starts in January 2012 and ends in November 2021; in 2012–15 it is 0.1–3.2% from the ministry's figures.
 - **Not used:** FEWS NET's series for Hargeisa. `fdw.fews.net/robots.txt` disallows all programs, and the site asks people who want the data in bulk to write.
 
 ### Saint Pierre and Miquelon's CFA franc (2026-12-25)

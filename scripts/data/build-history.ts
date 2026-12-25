@@ -309,6 +309,7 @@ const SHORT: Record<string, string> = {
 	'prb-fx': 'the Transnistrian Republican Bank',
 	'sl-early-fx': 'reports of the time',
 	'sl-figures-fx': 'Somaliland’s planning ministry',
+	'sl-wfp-fx': 'the World Food Programme',
 	'sl-door-fx': 'the DOOR Center (2026)',
 	'sl-official-2026': 'Radio Ergo (2026)',
 	'wb-transnistria-1998': 'the World Bank (1998)',

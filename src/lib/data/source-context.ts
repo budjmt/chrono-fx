@@ -79,11 +79,11 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on the market in Malawi, Yemen (Aden), South Sudan and Libya (Tripoli), from the World Food Programme’s monthly survey, because the other sources give only the official rate. Also used for the Sudanese pound when Rate Sudan can’t be reached. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
-	'fews-market-rates': {
+	'wb-rtfx-somalia': {
 		group: 'rates',
-		tier: 'C',
+		tier: 'D',
 		context:
-			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+			'What a dollar costs on Somalia’s markets, as the World Bank estimates it from surveys and a model, because the other sources give only the official rate. The file runs some months behind, so it is used for up to 180 days from the figure’s own date; after that the official rate is shown.'
 	},
 	'sl-official-rate': {
 		group: 'rates',
@@ -3527,13 +3527,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a dollar cost in Somaliland in single months of 1994, 1998, 1999 and 2020. No averages for those years were found.'
+			'What a dollar cost in Somaliland in single months of 1994, 1998 and 1999. No averages for those years were found.'
 	},
 	'sl-figures-fx': {
 		group: 'fx',
 		tier: 'B',
 		context:
 			'The Somaliland shilling by year, 2007–15, from the planning ministry’s yearbooks. They print a buying and a selling rate, and the app uses the middle.'
+	},
+	'sl-wfp-fx': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a dollar cost on the markets of Hargeisa, Burao and Borama in 2016–20, from the World Food Programme’s monthly survey, averaged over the year. In 2012–15 the survey is within about 3% of the ministry’s own figures.'
 	},
 	'sl-door-fx': {
 		group: 'fx',

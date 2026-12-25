@@ -554,14 +554,14 @@ Libya 2017 loses its household factor, as its price level comes out at a tenth o
 ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
 year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
 
-- **Remains:** Somalia is in, from FEWS NET (commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
+- **Remains:** Somalia is in, from the World Bank's estimate (it was FEWS NET's for a day; commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
 
 **Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Status:** `blocked`. It would be unblocked by any of these:
 
-- Eritrea, Turkmenistan and Burundi: a new open feed, or FEWS NET covering Burundi again.
-- Ethiopia: new rows from the World Food Programme or FEWS NET.
+- Eritrea, Turkmenistan and Burundi: a new open feed.
+- Ethiopia: new rows from the World Food Programme.
 - Burma: terms of reuse from its central bank for the dealers' rate (a letter).
 - Cuba by day: a key and a licence from elTOQUE (a letter).
 
@@ -7238,14 +7238,15 @@ The user decided on 2026-12-25 to research it. It would be described neutrally a
 
 - **Start:** introduced on 18 October 1994 at 1 for 100 Somali shillings (Wikipedia, “Somaliland shilling”), or put into circulation that November at 50 to the dollar (Symes, “The Bank Notes of Somalia, Part 4”). Somali shillings stopped being legal tender there after 31 January 1995.
 - **Yearly rates:** the planning ministry's _Somaliland in Figures_ gives a buying and a selling rate for 2007–10 (edition 8, table 105, p. 86) and 2011–15 (2015, table 89, p. 86). The two headings are the other way round in the second, so the app uses the middle (**derived**); B. For 2021–25 the DOOR Center's summary report (November 2026, p. 5) prints the averages of _Somaliland in Figures 2026_, table 58; B, as the yearbook itself wasn't found. ISIR gives 8,660 for 2023 and 9,000 for 2024 (_2025 Budget Analysis_), 1% and 5% lower.
-- **Single months, D:** November 1994, June 1998 and June 1999 (FAO and WFP, 3 September 1999), October 2020 (_Budget Analysis 2021_, p. 5).
+- **Single months, D:** November 1994, June 1998 and June 1999 (FAO and WFP, 3 September 1999).
+- **2016–20, C:** the World Food Programme's monthly survey in Hargeysa, Burco and Borama, on the Humanitarian Data Exchange (added 2026-12-25; see m0-data-sources). It has no year in which the rate moved by more than about 40%, so months aren't stored: the app keeps those only for episodes above 100% a year ([m6-spec](../m6-spec.md)).
 - **Current rate:** the official 11,000 (buying) and 11,100 (selling) of 6 August 2026, from Radio Ergo (25 August) and Horn Diplomat (24 December); C. It is written by hand in `src/lib/data/rates/somaliland.ts` with its own date, and `pnpm data:rates` warns when it is over 180 days old.
 - **Prices:** yearly inflation for 2021–25 from the same page of the DOOR Center's report; B. The ministry's index of 2012 to January 2016 (_Report on the Development of the Consumer Price Index_, February 2016) isn't used, as nothing readable joins the two.
 - **Use beside other money:** the ministry prints rates for the birr and the Djibouti franc too, and dollars circulate through mobile money (Radio Ergo).
 
-**Not found or not readable:** 1995–97, 2000–06 and 2016–19. The Ministry of Finance is reported to give about 7,556 for 2016, 9,328 for 2017 and 10,189 for 2018 (a search engine's summary of `govsomaliland.org/uploads/files/2020/08/2020-08-28-06-16-22-8949-1598595382.pdf`, **unread**). That site returned error 522 all day and the Internet Archive was offline. Reading it would fill three years. The Bank of Somaliland's site (bankofsomaliland.com) refused or didn't answer.
+**Not found:** 1995–97 and 2000–06. **Not readable:** the Ministry of Finance is reported to give about 7,556 for 2016, 9,328 for 2017 and 10,189 for 2018 (a search engine's summary of `govsomaliland.org/uploads/files/2020/08/2020-08-28-06-16-22-8949-1598595382.pdf`, **unread**). That site returned error 522 all day and the Internet Archive was offline. The survey's figures for those years are 0.4%, 3% and 2% lower. The Bank of Somaliland's site (bankofsomaliland.com) refused or didn't answer.
 
-**FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, but its `robots.txt` closes the data site to all programs, so it isn't used. The app's own Somali shilling rate comes from the same site: see [OUTREACH.md](OUTREACH.md), no. 22.
+**FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, but its `robots.txt` closes the data site to all programs. The user decided on 2026-12-25 not to use it. It would fill 1996–97 and 2000–06.
 
 **Closed 2026-12-25 by Claude Code** (commit `R-165: Somaliland's shilling added`).
 

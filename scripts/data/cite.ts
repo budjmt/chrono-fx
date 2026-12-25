@@ -6307,12 +6307,6 @@ export const BOOKS = {
 		file: '.cache/books/sl-figures-2015.pdf',
 		offset: 4
 	},
-	'sl-budget-analysis-2021': {
-		citation: 'Somaliland Budget Analysis 2021 (published by Horn Diplomat, January 2021)',
-		url: 'https://www.horndiplomat.com/wp-content/uploads/2021/01/Somaliland-Budget-Analysis-2021.pdf',
-		file: '.cache/books/sl-budget-analysis-2021.pdf',
-		offset: 1
-	},
 	'door-living-costs-2026': {
 		citation:
 			'DOOR Center (2026). Rising Living Costs in Somaliland: Summary Report. Hargeisa, November 2026',
