@@ -3680,5 +3680,15 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Greece 1833–1913** (C): Mitrofanis's general price index, in Dertilis's annex, table 6.1, replaces Clio Infra's figures, which follow the whole economy (the GDP deflator).
 - **Bulgaria:** prices are joined across the war and the reform of 1952 at D, by 80 goods in the yearbook of 1956 (pp. 78–79). 1948–51 are measured on a chart (Simeonova-Ganeva, Ivanov and Ganev, 2023, p. 248) and fitted between 1947 and 1952 (D, derived).
   The line is dashed, so 1947 and 1949 are read between dashes.
-- **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), Hungary's 1920 the same way, and Austria's 1920 at the midpoint of New York's range. January and February 1919 are the old
+- **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), and 1920 the same way (p. 136). January and February 1919 are the old
   monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).
+
+## An independent check of the newest data (2026-12-24, R-014, R-024)
+
+Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragusa, Sweden and the Zurich tables were compared with their sources again. Corrected:
+
+- **Austria 1920:** 249 kronen to the dollar, not 227. The Swiss yearbook for 1920 (p. 136) has the krone's monthly averages, so New York's midpoints, up to 16% lower in a month, are no longer used.
+- **Ragusa:** two more ducat prices, 36 dinars in 1434 (Živković, p. 33) and 44 in 1442 (p. 35). The note for 1741–75 now says that buyers paid more by 1754.
+- **Morocco 1918–19:** the note says how the source is read. It has the "dollar" equal to the franc, which can only be the peseta.
+- **Left as they are:** Lithuania's 1923 (10.05 litai, from two months; Norway's yearbooks would give 10.2 or 10.4), and Uruguay's change of basis in 1945, from the League's rate to the exporters' average.
+- **Not checked again:** Romania 1917–18, Luxembourg 1941 and Serbia 1920.

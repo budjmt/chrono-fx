@@ -1521,6 +1521,7 @@ const RAGUSA: Point[] = [
 		[1413, 36],
 		[1419, 30],
 		[1425, 30],
+		[1442, 44],
 		[1448, 35],
 		[1450, 36],
 		[1451, 36],
@@ -1531,6 +1532,7 @@ const RAGUSA: Point[] = [
 		[1473, 37.5],
 		[1486, 39 + 2 / 3]
 	]),
+	...each(book('zivkovic-1985', 33, 'ad yperperi tres pro ducato'), [[1434, 36]]),
 	...each(Z16, [
 		[1537, 41],
 		[1538, 40],
@@ -1607,7 +1609,7 @@ const RAGUSA: Point[] = [
 		1775,
 		182,
 		V241,
-		' This was the official price; buyers paid 4 to 12 dinars more from 1766, as far as is recorded.'
+		' This was the official price; buyers paid more: in 1754 the government ordered the price down from 192, and 4 to 12 dinars more are recorded from 1766.'
 	),
 	...each(V481B, [
 		[1776, [191, 192]],

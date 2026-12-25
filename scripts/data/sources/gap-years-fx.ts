@@ -40,20 +40,6 @@ const PRAGUE_1920: Range[] = [
 	[1, 1.33],
 	[1.13, 1.25]
 ];
-const VIENNA_1920: Range[] = [
-	[0.3, 0.65],
-	[0.3, 0.4],
-	[0.38, 0.55],
-	[0.42, 0.55],
-	[0.46, 0.76],
-	[0.67, 0.8],
-	[0.6, 0.72],
-	[0.43, 0.61],
-	[0.4, 0.47],
-	[0.32, 0.45],
-	[0.29, 0.36],
-	[0.22, 0.32]
-];
 const MIDPOINTS =
 	'halfway between the lowest and highest New York rates for cable transfers, as no average was published.';
 export const HALF_1919 = `The average of July to December, the first months New York quoted it: each month is ${MIDPOINTS}`;
@@ -119,6 +105,8 @@ const ZURICH_KORONA_1920 = [2.33, 2.3, 2.39, 2.57, 2.73, 3.19, 3.47, 2.86, 2.21,
 const ZURICH_KRONE_1919 = [
 	29.68, 25.22, 22.26, 18, 20.56, 17.44, 15.37, 11.71, 8.56, 5.7, 4.38, 3.1
 ];
+/** The same for 1920, p. 136. */
+const ZURICH_KRONE_1920 = [2.23, 1.95, 2.44, 2.58, 2.91, 3.77, 3.61, 2.83, 2.66, 2.16, 1.82, 1.65];
 /** Units per dollar each month: francs per dollar over francs per 100 units. */
 const monthsViaZurich = (dollar: readonly number[], per100: readonly number[]) =>
 	dollar.map((d, i) => (100 * d) / per100[i]!);
@@ -141,20 +129,12 @@ export const AT_1919_RATES: CuratedRates[] = [
 	{
 		currency: 'X-ATK',
 		source: 'ch-stj-1918-20',
-		values: run(1919, 3, monthsViaZurich(ZURICH_DOLLAR_1919, ZURICH_KRONE_1919).slice(2)),
+		values: run(1919, 3, [
+			...monthsViaZurich(ZURICH_DOLLAR_1919, ZURICH_KRONE_1919).slice(2),
+			...monthsViaZurich(ZURICH_DOLLAR_1920, ZURICH_KRONE_1920)
+		]),
 		tier: 'C',
 		note: THROUGH_ZURICH
-	},
-	{
-		currency: 'X-ATK',
-		source: 'frb-1919-21',
-		values: run(
-			1920,
-			1,
-			VIENNA_1920.map(([low, high]) => 200 / (low + high))
-		),
-		tier: 'C',
-		note: 'Halfway between the month’s lowest and highest New York rates for cable transfers; no average was published.'
 	}
 ];
 export const HU_1919_RATES: CuratedRates[] = [
@@ -320,10 +300,10 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		// In place of Clio Infra's 516 (FX_EXCLUDE).
 		id: 'X-ATK',
 		year: 1920,
-		value: fromRanges(VIENNA_1920),
-		source: 'frb-1919-21',
+		value: viaZurich(ZURICH_DOLLAR_1920, ZURICH_KRONE_1920),
+		source: 'ch-stj-1918-20',
 		tier: 'D',
-		note: ALL_1920
+		note: 'The mean of the twelve months in Zurich, taken to the dollar (derived). A dollar went from 146 kronen in June to 393 in December. Choose a month for a closer figure.'
 	},
 	{
 		id: 'X-ATK',
@@ -467,7 +447,7 @@ export const GAP_YEARS_CROSS = [
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },
 	{ label: 'X-HUK, X-ATK 1919 in Zurich', cite: swiss(1919, 146) },
-	{ label: 'X-HUK 1920 dollar in Zurich', cite: swiss(1920, 136) },
+	{ label: 'X-HUK, X-ATK 1920 in Zurich', cite: swiss(1920, 136) },
 	{ label: 'X-HUK 1919–20 korona in Zurich', cite: KORONA_SOURCE },
 	{
 		label: 'X-EEM 1918 parity with the German mark',

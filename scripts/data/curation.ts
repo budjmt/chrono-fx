@@ -8544,7 +8544,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1 / 5,
 		years: [1918, 1919],
 		tier: 'D',
-		note: 'The official rate, five French francs to the rial (a peseta to the franc), fixed on 8 October 1917 and given up in October 1919, when silver had risen; for 1919 it covers January to October. Taken to the dollar at the franc’s rate.',
+		note: 'The official rate, five French francs to the rial (a peseta to the franc), fixed on 8 October 1917 and given up in October 1919, when silver had risen; for 1919 it covers January to October. The source says that the “dollar” was made equal to the franc: read here as the peseta, a fifth of it, as the rial was worth about five francs before and its silver far more than one. Taken to the dollar at the franc’s rate.',
 		cite: read(
 			'The Statesman’s Year-Book 1922, Morocco, p. 1115',
 			'https://archive.org/details/in.ernet.dli.2015.110060',
