@@ -2,6 +2,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 import { firstPageGroups } from './scripts/build/first-page.js';
+import { mapFilesPlugin } from './scripts/build/map-files.js';
 import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.js';
 
 /**
@@ -28,6 +29,7 @@ export default defineConfig(({ mode }) => {
 		},
 		plugins: [
 			packsPlugin(packs),
+			mapFilesPlugin(file),
 			sveltekit({
 				adapter: adapter({
 					pages: file ? 'build-file' : 'build',

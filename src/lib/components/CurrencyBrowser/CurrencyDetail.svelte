@@ -31,7 +31,6 @@
 		REGION_LABELS,
 		yearsInUse
 	} from './CurrencyCard.svelte';
-	import { BUNDLED_DATA } from '#lib/data/loader.js';
 	import { showMap } from '#lib/stores/currency-map.svelte.js';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
@@ -312,11 +311,11 @@
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
-						{#if !BUNDLED_DATA}<span class="on-map">
-								<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
-							</span>{/if}
+						<span class="on-map">
+							<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
+						</span>
 					</dd>
-				{:else if c.kind === 'account' && !BUNDLED_DATA}
+				{:else if c.kind === 'account'}
 					<!-- The SDR: no country's, but its members are on the map. -->
 					<dt>Area</dt>
 					<dd><TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton></dd>

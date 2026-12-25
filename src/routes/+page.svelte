@@ -384,7 +384,6 @@
 	let CurrencyMap =
 		$state.raw<(typeof import('#lib/components/CurrencyMap/CurrencyMap.svelte'))['default']>();
 	mapScript.load = async () => {
-		if (BUNDLED_DATA) return;
 		// Its borders at the same time, rather than once it is there.
 		void import('#lib/components/CurrencyMap/ahead.js').then(
 			(a) => a.fetchMap(conv.fromYear),
@@ -394,7 +393,6 @@
 	};
 	/** Its script, borders and first outlines, so that it opens at once. */
 	const prepareMap = async () => {
-		if (BUNDLED_DATA) return;
 		await mapScript.load();
 		await (
 			await import('#lib/components/CurrencyMap/ahead.js')
@@ -926,20 +924,20 @@
 			</svg>
 			<span>Lineage</span>
 		</button>
-		{#if !BUNDLED_DATA}<button
-				type="button"
-				class="map"
-				aria-label="Map of currencies"
-				title="Map: where and when currencies were used"
-				onpointerenter={mapSoon}
-				onfocus={mapSoon}
-				onclick={() => showMap(undefined, conv.fromYear)}
-			>
-				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<path d="M2.5 5 7.5 3l5 2 5-2v12l-5 2-5-2-5 2zM7.5 3v12M12.5 5v12" />
-				</svg>
-				<span>Map</span>
-			</button>{/if}
+		<button
+			type="button"
+			class="map"
+			aria-label="Map of currencies"
+			title="Map: where and when currencies were used"
+			onpointerenter={mapSoon}
+			onfocus={mapSoon}
+			onclick={() => showMap(undefined, conv.fromYear)}
+		>
+			<svg viewBox="0 0 20 20" aria-hidden="true">
+				<path d="M2.5 5 7.5 3l5 2 5-2v12l-5 2-5-2-5 2zM7.5 3v12M12.5 5v12" />
+			</svg>
+			<span>Map</span>
+		</button>
 		<button
 			type="button"
 			class="copy"

@@ -58,6 +58,34 @@ test.describe('single-file build (file://)', () => {
 		expect(existsSync(resolve('static/pictures', file))).toBe(true);
 	});
 
+	test('has the map, with the borders of other years', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (e) => errors.push(String(e)));
+		await page.goto(pathToFileURL(FILE).href);
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const browser = page.getByRole('dialog', { name: 'Browse currencies' });
+		await browser.getByRole('searchbox').fill('wampum');
+		await browser.getByRole('button', { name: /^Details of Wampum/ }).click();
+		await browser.getByRole('button', { name: 'Show on the map' }).click();
+		const dialog = page.getByRole('dialog', { name: /on the map/ });
+		await expect(dialog.getByRole('application')).toHaveAccessibleName(
+			/Wampum.* was used in \d{4}: United States/,
+			{ timeout: 20_000 }
+		);
+		await dialog.getByRole('button', { name: 'All currencies' }).click();
+		const year = dialog.getByRole('textbox', { name: 'Year' });
+		for (const y of ['1950', '1850', '1600', '1000', '100 CE']) {
+			await year.fill(y);
+			await year.press('Enter');
+			await expect(dialog.getByRole('heading', { name: `currencies in ${y}` })).toBeVisible();
+			await expect(dialog.getByRole('alert')).toHaveCount(0);
+		}
+		await dialog.getByRole('button', { name: 'List', exact: true }).click();
+		await expect(page.getByText(/^\d+ places with money$/)).toBeVisible();
+		expect(errors).toEqual([]);
+	});
+
 	for (const how of ['a link', 'the last visit'] as const)
 		test(`shows nothing but the conversion of ${how} while it loads`, async ({ page }) => {
 			const url = pathToFileURL(FILE).href;

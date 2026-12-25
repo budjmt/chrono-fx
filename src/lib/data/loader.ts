@@ -172,15 +172,24 @@ export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
 	return getJson<AssetPack>(fetch, ASSETS_PATH, versioned(ASSETS_PATH));
 }
 
-/** Where each currency was used, and when. Not in the single-file build, which has no map. */
-export const loadMap = (fetch: Fetch) => getJson<MapData>(fetch, MAP_PATH, versioned(MAP_PATH));
+/** One of the map's files. The single-file build has them packed (scripts/build/map-files.ts). */
+async function getMapFile<T>(fetch: Fetch, path: DataPath): Promise<T> {
+	if (BUNDLED_DATA) {
+		const packed = (await import('virtual:map-files')).files[path];
+		if (!packed) throw new Error(`${path} is not in this file`);
+		const bytes = Uint8Array.from(atob(packed), (c) => c.charCodeAt(0));
+		const unpacked = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+		return (await new Response(unpacked).json()) as T;
+	}
+	return getJson<T>(fetch, path, versioned(path));
+}
+
+/** Where each currency was used, and when. */
+export const loadMap = (fetch: Fetch) => getMapFile<MapData>(fetch, MAP_PATH);
 
 /** The rows of the map's timeline. */
-export const loadPlaces = (fetch: Fetch) =>
-	getJson<PlacesData>(fetch, PLACES_PATH, versioned(PLACES_PATH));
+export const loadPlaces = (fetch: Fetch) => getMapFile<PlacesData>(fetch, PLACES_PATH);
 
 /** One of the map's border files, by the name `MapData.borders` gives it. */
-export function loadBorders(fetch: Fetch, file: string): Promise<BorderFile> {
-	const path = BORDERS[file as keyof typeof BORDERS];
-	return getJson<BorderFile>(fetch, path, versioned(path));
-}
+export const loadBorders = (fetch: Fetch, file: string) =>
+	getMapFile<BorderFile>(fetch, BORDERS[file as keyof typeof BORDERS]);
