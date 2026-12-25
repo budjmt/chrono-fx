@@ -24,7 +24,7 @@ then asked for enough market rates to make the transition from the official rate
 | 1990 | 1.00, C | 5 | D | **Derived**: interpolated from 2.5 at the end of 1989 (T9) to 8 in January 1991 (Q01). Readings inside the year: 2.5 in February–March (T17); T16 and T18 are left out |
 | 1991 | 1.00, C | 8 | C | AFP's 8 in January (Q01), the BBC's 8 in May (T15), and the midpoint of the 6–10 reported for the year (T10) |
 | 1992 | none | 6.5 | C | The IMF staff's own estimate of the year's average (T12) |
-| 1993 | none | 33 | D | **Derived**: interpolated from 28.5 in the first quarter (T12) to 43 in mid-1994 (T13) |
+| 1993 | none | 36 | D | **Derived**: interpolated from 28.5 in the first quarter (T12) to 45 at the end of the year (T20). It was 33, interpolated to T13, until 2026-12-25 |
 | 1994 | none | 47 | D | **Derived**: midpoint of 43 in mid-1994 (T13) and 51 in October–November (T14), for the Liberty note |
 | 1995 | 49.84, C | no change | C | World Bank |
 
@@ -53,6 +53,7 @@ Quotations with a tick were checked against the page image. The rest were read f
 | T17 | _The Mirror_ (Monrovia), 20 February – 4 March 1990, in FBIS Daily Report Supplement, FBIS-AFR-90-095-S | February–March 1990 | 2.5 | "on the black market (also referred to as the parallel market), the US-dollar goes at two point five Liberian dollar" | p. 78 (PDF p. 82) | ✓ |
 | T18 | _World Currency Yearbook_, 27th ed. (1996) | End of 1990 | 3.25 (not used) | "the premium rose to near 150% in 1989 and 225% in 1990" | p. 109, Internet Archive preview | ✓ |
 | T19 | Huband, M. (1998). _The Liberian Civil War_. London: Frank Cass | About mid-July 1990 | no rate given | "black-market rate had been devalued one thousand per cent in six days against the US dollar" | p. 155, Internet Archive preview | ✓ |
+| T20 | Carver, R. (1994). _Liberia: What Hope for Peace?_ Writenet, for UNHCR (1 October 1994) | End of 1993 | 45 | "the fall of the Liberian dollar from parity with the US dollar to 45:1 at the end of 1993" | Before § 10.2 ([Refworld](https://www.refworld.org/reference/countryrep/writenet/1994/en/96699)) | read in the user's browser |
 | T12 | IMF, EBS/93/142, status report (23 August 1993) | 1992; first quarter of 1993 | 6.5; 27–30 | "the parallel rate depreciated to Liberian $27-30 per U.S. dollar, compared with an estimated $6.5, on average, in 1992" | p. 2 (PDF p. 4) | ✓ |
 | T13 | IMF, EBS/94/165, review (19 August 1994) | Mid-1994 | about 43 | "the parallel rate of the Liberty to the U.S. dollar is about 43:1" | p. 4 (PDF p. 6) | ✓ |
 | T14 | IMF, EBS/95/19, review (17 February 1995) | October–November 1994 | 51 | "traded at a rate of 51:1 in the parallel market during October-November 1994" | p. 2 (PDF p. 3) | ✓ |
@@ -108,8 +109,8 @@ the pre-war rate also fits the 2.5 of the end of 1989.
 "estimated". The fall therefore came mostly around and after the turn of the year. This goes against the second pass's reconstruction of 15.3, which rested on one
 person's recollection (Q03).
 
-**1993, D.** Sourced only for January–March. The straight line averages 32.7. If the rate was already 45 at the end of 1993
-(Q05, still unread), the same method gives 35.7. The undated 10 published in July 1993 (Q04) is contradicted by T12.
+**1993, D.** Two readings: 27–30 in January–March and 45 at the end of the year (T20, the second pass's Q05, read on 2026-12-25). The straight line averages about 36.
+T20's paragraph cites _Africa Events_ of November 1993, so the 45 may be a month or two older; that gives about 37. The report doesn't say which note it means. The undated 10 published in July 1993 (Q04) is contradicted by T12.
 
 **1994, D.** Two readings, both in the second half and both for the Liberty note. Interpolating by month gives 44.7, 5% lower.
 The J.J. Roberts note traded "at a significant premium over the Liberty", so 47 doesn't describe the areas the factions held.
@@ -136,7 +137,6 @@ L$1,000 would be worth $714 in 1986, $125 in 1991, $154 in 1992 and $21 in 1994 
 
 ## Not checked
 
-- Refworld's "45:1 at the end of 1993" also needs a person.
 
 ## Searched without a rate
 

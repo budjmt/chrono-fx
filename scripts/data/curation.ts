@@ -2710,10 +2710,10 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'LRD',
 		to: 'USD',
-		ratio: 33,
+		ratio: 36,
 		years: [1993, 1993],
 		tier: 'D',
-		note: 'A rough estimate of the market rate, interpolated (derived): 27 to 30 to the dollar in the first quarter, about 43 by the middle of 1994. The official rate stayed at 1.00.',
+		note: 'A rough estimate of the market rate, interpolated (derived): 27 to 30 to the dollar in the first quarter (IMF), 45 at the end of the year (R. Carver, “Liberia: What Hope for Peace?”, Writenet for UNHCR, 1994). The official rate stayed at 1.00.',
 		cite: book(
 			'imf-liberia-ebs-93-142',
 			2,

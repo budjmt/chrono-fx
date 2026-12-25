@@ -3518,11 +3518,11 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   (Allen–Unger), held from 1738, as the premium was fixed in 1737. Vellón index = silver index × 0.03631 ÷ the year's grams (derived). C, D for 1501–50; 1500 has no figure. An article under copyright, open to read; figures cited as facts.
 - **The Cape's prices moved a year (2026-12-24, R-007):** Clio Infra's run for South Africa, 1653–1911, now stands one year later (`sources/cape-prices.ts`), as its
   source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred.
-- **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 33 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of
+- **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 36 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of
   1986–91 and the gaps of 1992–94; C, and D for 1990, 1993 and 1994. A parallel market began in late 1985, and by 1988 the IMF had "a much larger share of
   transactions" at its rate. 1992 is the IMF staff's own average; the other years are worked out from dated rates, 1990 and 1993 by interpolation.
   - **Sources:** the IMF's Executive Board papers on Liberia, 1987–95 (its archives catalogue; IMF copyright, figures and short quotations only), the US Bureau of Mines' _Minerals
-    Yearbook_ for 1989 and 1991 (public domain), and AFP and the BBC in FBIS. All were read on the page images.
+    Yearbook_ for 1989 and 1991 (public domain), and AFP and the BBC in FBIS, all read on the page images; and for the end of 1993 a Writenet report on Refworld (1993 was 33 before it was read, on 2026-12-25).
   - **Discounts:** the IMF's percentages are the extra Liberian dollars paid for a US dollar: its "100 percent discount" of May 1988 is 2 to the dollar.
   - **Left out:** the _Minerals Yearbook_ for 1990 (vol. III, Africa, p. 117) prints "well in excess of L$1,000.00" toward the end of 1990. AFP has 8 to the dollar on 25 January 1991, and the
     next yearbook 6 to 10 over 1991, so it is probably a misprint, perhaps for L$10.00. No figure is taken from it.
