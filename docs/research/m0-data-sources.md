@@ -3683,6 +3683,27 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), and 1920 the same way (p. 136). January and February 1919 are the old
   monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).
 
+## Iceland and Colombia's silver peso (2026-12-25, R-014)
+
+**Iceland 1922–25.** Statistics Iceland's _Tölfræðihandbók 1984_ (table XIII-18, p. 186, read on the [page image](https://timarit.is/page/6644986) in a browser, as the site refuses scripts) has the yearly average gold value of 100 krónur, from
+the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity was 3.7315 to the dollar, so the rate is 3.7315 / (value / 100) (**derived**).
+
+| Year | Before   | After    | Dollar at the year's end |
+| ---- | -------- | -------- | ------------------------ |
+| 1922 | none     | 5.77 (D) | 5.75                     |
+| 1923 | 6.90 (D) | 6.42 (C) | 7.04                     |
+| 1924 | 6.96 (C) | 7.04 (C) | 6.00                     |
+| 1925 | 5.14 (C) | 5.23 (C) | 4.58                     |
+
+- **Why it replaces Norway's percentages:** it is the country's own figure, and it covers all of 1923, where Norway had October to December. For 1924 and 1925 the two are within 2%.
+- **Check:** 1926's 81.66 gives 4.57, against 4.56 in the app from another source.
+- **1922 is D:** official quotations began in mid-June, at 6.03 (_Iceland 1930_, [Money, Weights, and Measures](https://digi.econbiz.de/viewer/fulltext/1830571079/111/)), so the average may cover only part of the year.
+- **1920–21 fall from C to D.** They stand at par with Denmark, but the same book says the króna was quoted lower, "though not officially", from the second half of 1920.
+- **Terms:** none found. An official publication; figures cited as facts.
+
+**Colombia's coin peso, 1900–04 (D, derived):** 2.23, 2.31, 2.61, 2.55 and 2.39 to the dollar, from 22.5 g of pure silver at the year's price, as for the other silver coins (`us-mint.ts`). The peso was 0.900 fine and equal to 5 francs, so 25 g
+(Ocampo 1994, p. 3). For 1893–99 the method gives 1.77, 2.18, 2.11, 2.05, 2.29, 2.34 and 2.30, against Mejía and Parra-Montoya's 1.69, 2.14, 2.31, 2.22, 2.26, 2.22 and 2.41: within 9%. Paper money, the everyday money inland, is listed separately.
+
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)
 
 - **Butlin, Ginswick and Statham's index** (_Colonial Statistics before 1850_, ANU Source Papers in Economic History 12, 1986, table NSW-B7, p. 27) replaces Clio Infra's rates, at D: eleven foods from Sydney's newspapers. In copyright and open to read; cited as facts.

@@ -1,9 +1,9 @@
 currency,years,status,best_source,what_was_found
 VEB,1915-1917,open,Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts),"4.32 in April 1918 on a collectors’ site, unread. Norway’s yearbook starts Venezuela in 1921; the Federal Reserve’s 1943 table and searches in Spanish have nothing for these years"
-ISJ,1922,open,"Statistisk Aarbog (Denmark) 1924-26, dst.dk/pubfile/13804/hel: the server did not answer on 2026-12-24","one day only: mid-June, 6.03 to the dollar"
-ISJ,1923-1925,filled (R-014),"Statistisk årbok for Kongeriket Norge 1923, 1924 and 1926-27",1923 is October to December only (D)
+ISJ,1922,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186","yearly average gold value, 64.65 (D: official quotations began in mid-June, at 6.03 to the dollar)"
+ISJ,1923-1925,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186",replaces Norway’s percentages; 1923 now covers the whole year
 BOL,1900-1904,keep: silver value,Historia monetaria de Bolivia vol. 2 (no rate given),"the app values the coin by its silver to 1908 (D); the US Mint (Monetary Systems, 1912-13) confirms the silver basis elsewhere. No market rate found in the US Commercial Relations of 1899-1901, whose text is poor"
-COP,1900-1904,open,not found,paper money of the Thousand Days’ War is listed separately; no rate for the coin peso. Not searched further
+COP,1900-1904,filled (R-014),the peso’s silver (22.5 g fine) at the year’s silver price,"derived, D: the same method is within 9% of the published rates for 1893–99. Paper money is listed separately"
 CUP,1900-1914,not a gap,,no Cuban peso before 1915: the US dollar and Spanish and French coin circulated
 X-AHK,1918,filled (R-014),"Statistisches Jahrbuch der Schweiz 1918, p. 110","Zurich, through the dollar there; C"
 X-HUK,1919-1920,filled (R-014),"Jankovich (1925), Közgazdasági Szemle, p. 115, with the Swiss yearbooks’ dollar",Zurich’s monthly averages by the Hungarian statistical office; D. 1921 by the same method is 475 against the app’s 455

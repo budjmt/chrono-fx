@@ -2,7 +2,7 @@
  * Years that no exchange-rate database covers, 1914–45, from the printed tables and studies of the time
  * (R-014; docs/research/m0-data-sources.md, 2026-12-24). Read on the page images. All per US dollar.
  */
-import { book, citeText, type Citation } from '../cite.js';
+import { book, read, citeText, type Citation } from '../cite.js';
 import { type CuratedRates, run } from './older-inflations.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
@@ -186,6 +186,24 @@ const RIGA_CHART = book(
 const oslo = (parity: number, percent: number) => 3.7315 / ((parity * percent) / 100);
 const OSLO = 'Worked out from Norway’s table of currencies as a percentage of their gold value';
 
+/** The yearly average gold value of 100 krónur, from the bank's selling rates (Tölfræðihandbók 1984, table XIII-18, p. 186). */
+const ICELAND_GOLD: [year: number, percent: number][] = [
+	[1922, 64.65],
+	[1923, 58.12],
+	[1924, 53],
+	[1925, 71.41]
+];
+const ICELAND_BOOK = read(
+	'Hagstofa Íslands (1984). Tölfræðihandbók 1984. Hagskýrslur Íslands II. Reykjavík, table XIII-18, p. 186',
+	'https://timarit.is/page/6644986',
+	'Meðalgullgildi, 100 ísl. kr./yearly average gold value of kr. 100'
+);
+const ICELAND_1930 = read(
+	'Iceland 1930, “Money, Weights, and Measures”',
+	'https://digi.econbiz.de/viewer/fulltext/1830571079/111/',
+	'About the middle of June 1922, when foreign currencies began to be officially quoted'
+);
+
 export interface GapYearRate {
 	id: CurrencyId;
 	year: number;
@@ -198,6 +216,19 @@ export interface GapYearRate {
 
 const FED = 'Federal Reserve, Banking and Monetary Statistics [1914–1941] (1943), table 173';
 const NORGES = 'Norges Bank’s average for the year.';
+
+const ICELAND: GapYearRate[] = ICELAND_GOLD.map(([year, percent]) => ({
+	id: 'ISJ',
+	year,
+	value: oslo(1, percent),
+	source: 'hagstofa-1984',
+	tier: year === 1922 ? 'D' : 'C',
+	note: `Worked out from Statistics Iceland’s average gold value of 100 krónur in the year, ${percent.toFixed(2)}, at the bank’s selling rates (derived).${
+		year === 1922
+			? ' Official quotations began in mid-June, at 6.03 to the dollar, so the average may cover only the months after it. The year ended at 5.75.'
+			: ''
+	}`
+}));
 
 export const GAP_YEARS_FX: GapYearRate[] = [
 	{
@@ -240,30 +271,7 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		tier: 'D',
 		note: `${OSLO}: 2.2%, the average for 1920 (derived). The table says that for some countries the average covers only part of the year, without naming them, and one decimal leaves 2% either way.`
 	},
-	{
-		id: 'ISJ',
-		year: 1923,
-		value: oslo(1, 54.1),
-		source: 'ssb-aarbok-1923-27',
-		tier: 'D',
-		note: `${OSLO}: 54.1% in October to December, the only months of 1923 it has (derived). The Danish krone was 5% weaker in those months than over the year.`
-	},
-	{
-		id: 'ISJ',
-		year: 1924,
-		value: oslo(1, 53.6),
-		source: 'ssb-aarbok-1923-27',
-		tier: 'C',
-		note: `${OSLO}: 53.6%, the year’s average (derived).`
-	},
-	{
-		id: 'ISJ',
-		year: 1925,
-		value: oslo(1, 72.6),
-		source: 'ssb-aarbok-1923-27',
-		tier: 'C',
-		note: `${OSLO}: 72.6%, the year’s average (derived). The same table’s 1926 is within 1% of the League’s.`
-	},
+	...ICELAND,
 	{
 		id: 'X-LTS',
 		year: 1922,
@@ -445,6 +453,8 @@ export const GAP_YEARS_CROSS = [
 ];
 
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'ISJ 1922–25', cite: ICELAND_BOOK },
+	{ label: 'ISJ official quotations from June 1922', cite: ICELAND_1930 },
 	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },
 	{ label: 'X-HUK, X-ATK 1919 in Zurich', cite: swiss(1919, 146) },
 	{ label: 'X-HUK, X-ATK 1920 in Zurich', cite: swiss(1920, 136) },
@@ -457,9 +467,9 @@ export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 			'1 Esthonian mark = 1 Ostmark = 50 Ostkopeken = 1 German mark'
 		)
 	},
-	{ label: 'X-EEM 1920, ISJ 1923', cite: book('ssb-aarbok-1923', 274, 'myntverdi i') },
-	{ label: 'ISJ 1924', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
-	{ label: 'ISJ 1925', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
+	{ label: 'X-EEM 1920; ISJ 1923, a check', cite: book('ssb-aarbok-1923', 274, 'myntverdi i') },
+	{ label: 'ISJ 1924, a check', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
+	{ label: 'ISJ 1925, a check', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
 	{ label: 'X-LTS 1922', cite: LITAS_PAR },
 	{ label: 'X-LVU 1920–21, the chart', cite: RIGA_CHART },
 	{ label: 'BOL 1914–19, the chart’s source', cite: BOLIVIA }

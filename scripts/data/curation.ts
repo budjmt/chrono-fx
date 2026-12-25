@@ -5343,13 +5343,26 @@ export const FX_PEGS: Peg[] = [
 		id: 'ISJ',
 		to: 'DKK',
 		ratio: 1,
-		years: [1918, 1921],
+		years: [1918, 1919],
 		tier: 'C',
-		note: 'Derived from a fixed rate. The Icelandic krona separated from the Danish krone in 1918 but was not devalued against it until 1922; taken at par until then.',
+		note: 'Derived from a fixed rate. The Icelandic krona separated from the Danish krone in 1918 and followed it until early 1920; taken at par.',
 		cite: wiki('Icelandic króna', [
 			'The Icelandic krona separated from the Danish krone after the dissolution of the Scandinavian Monetary Union at the start of World War I and Icelandic sovereignty from Denmark in 1918.',
 			'Iceland was forced to devalue the Icelandic krona in 1922 by 23% against the Danish krone'
 		])
+	},
+	{
+		id: 'ISJ',
+		to: 'DKK',
+		ratio: 1,
+		years: [1920, 1921],
+		tier: 'D',
+		note: 'Taken at par with the Danish krone, which is too strong: from the second half of 1920 to June 1922 the króna was quoted below it, though not officially. No yearly rate was found.',
+		cite: read(
+			'Iceland 1930, “Money, Weights, and Measures”',
+			'https://digi.econbiz.de/viewer/fulltext/1830571079/111/',
+			'it was quoted (though not officially) independently of the Danish Krone and at a lower rate'
+		)
 	},
 	{
 		id: 'X-GRR',

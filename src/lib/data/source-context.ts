@@ -2320,9 +2320,16 @@ export const CONTEXT: Record<
 	'ssb-aarbok-1923-27': {
 		group: 'fx',
 		tier: 'C',
-		tierNote: 'D for the Estonian mark and Iceland in 1923, which may cover only part of the year.',
+		tierNote: 'D: the average may cover only part of the year.',
 		context:
-			'Iceland’s króna in 1923–1925 and the Estonian mark in 1920: Norway’s table of the world’s currencies as a percentage of their gold value, turned into rates to the dollar.'
+			'The Estonian mark in 1920: Norway’s table of the world’s currencies as a percentage of their gold value, turned into a rate to the dollar.'
+	},
+	'hagstofa-1984': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1922, when official quotations began in June.',
+		context:
+			'Iceland’s króna in 1922–1925: Statistics Iceland’s yearly average of its gold value, turned into rates to the dollar.'
 	},
 	'karnups-lv': {
 		group: 'fx',

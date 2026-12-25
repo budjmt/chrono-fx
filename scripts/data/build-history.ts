@@ -295,6 +295,7 @@ const SHORT: Record<string, string> = {
 	'ch-stj-1918-20': 'the Swiss statistical yearbook',
 	'karnups-lv': 'Karnups',
 	'ssb-aarbok-1923-27': 'the Norwegian statistical yearbook',
+	'hagstofa-1984': 'Statistics Iceland (1984)',
 	'lon-course-1946': 'the League of Nations (1946)',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',

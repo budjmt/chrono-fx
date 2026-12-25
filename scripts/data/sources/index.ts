@@ -6264,6 +6264,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.ssb.no/a/histstat/aarbok/1926-1927.pdf'
 		}
 	},
+	'hagstofa-1984': {
+		id: 'hagstofa-1984',
+		name: 'Statistics Iceland, Tölfræðihandbók 1984: yearly average gold value of the króna, 1922–1981',
+		url: 'https://timarit.is/page/6644986',
+		license:
+			'Official publication of 1984 (Statistics Iceland), terms not found; figures cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Hagstofa Íslands',
+			date: '1984',
+			title: 'Tölfræðihandbók 1984',
+			detail: 'Hagskýrslur Íslands II, table XIII-18, p. 186',
+			publisher: 'Hagstofa Íslands, Reykjavík',
+			url: 'https://timarit.is/page/6644986'
+		}
+	},
 	'karnups-lv': {
 		id: 'karnups-lv',
 		name: 'Karnups, Economic and financial developments in Latvia: roubles to the pound in Riga, 1919–1923',

@@ -6526,9 +6526,10 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-EEM', 1918, 8.3677, 'D'],
 			['X-EEM', 1920, 190.814, 'D'],
 			['X-RSN', 1920, 33.6871, 'C'],
-			['ISJ', 1923, 6.89741, 'D'],
-			['ISJ', 1924, 6.96175, 'C'],
-			['ISJ', 1925, 5.13981, 'C'],
+			['ISJ', 1922, 5.77185, 'D'],
+			['ISJ', 1923, 6.42034, 'C'],
+			['ISJ', 1924, 7.04057, 'C'],
+			['ISJ', 1925, 5.22546, 'C'],
 			['X-LVU', 1920, 115.987, 'D'],
 			['X-LVU', 1921, 349.4, 'D'],
 			['X-LTS', 1922, 10, 'C'],
@@ -6542,6 +6543,17 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		] as const) {
 			near(at(id, y).value!, v, 1e-3);
 			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
+		}
+		// Colombia's silver peso by its metal (0.900 fine, 25 g), after the last published rate.
+		for (const [y, v] of [
+			[1900, 2.22575],
+			[1901, 2.31273],
+			[1902, 2.6112],
+			[1903, 2.5454],
+			[1904, 2.38795]
+		] as const) {
+			near(at('COP', y).value!, v, 1e-3);
+			expect(at('COP', y).tier, `COP ${y}`).toBe('D');
 		}
 		// With the premium, as in the years on either side.
 		near(at('X-ROE', 1941).value!, 201.265, 1e-5);

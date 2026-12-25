@@ -5,7 +5,7 @@
  * through the pound, which was gold throughout, because US dollars were paper from 1862 to 1878.
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, dargent2021, wiki, type Citation } from '../cite.js';
+import { book, citeText, dargent2021, wiki, type Citation } from '../cite.js';
 
 /** The first year of `DOLLAR`. */
 export const FROM = 1837;
@@ -27,6 +27,10 @@ const COINS: {
 	years: [number, number][];
 	/** Pure silver in one unit. */
 	grams: number;
+	/** C unless given. */
+	tier?: Tier;
+	/** Added to the note. */
+	more?: string;
 	cite: Citation;
 }[] = [
 	{
@@ -66,6 +70,19 @@ const COINS: {
 		cite: wiki('Ecuadorian sucre', 'The sucre was tied to 22.5 g of fine silver')
 	},
 	{
+		// Colombia's silver peso of 0.900, where Mejía and Parra-Montoya's yearly rates stop (R-014). Against theirs for
+		// 1893–99 this method is at most 9% out, and level on average.
+		id: 'COP',
+		years: [[1900, 1904]],
+		grams: 22.5,
+		tier: 'D',
+		more: 'Inland, everyday money was paper, listed separately. The same method is within 9% of the published rates for 1893–99.',
+		cite: book('sanchez-1994', 3, [
+			'El sistema establecía una pureza de 0,900 y equivalencias métricas',
+			'que el peso fuera igual a 5 francos'
+		])
+	},
+	{
 		id: 'HKD',
 		years: [[1895, 1911]],
 		grams: 24.44,
@@ -76,7 +93,7 @@ const COINS: {
 	}
 ];
 
-export const SILVER_FX = COINS.flatMap(({ id, years, grams, cite }) =>
+export const SILVER_FX = COINS.flatMap(({ id, years, grams, tier = 'C', more = '', cite }) =>
 	years.flatMap(([from, to]) =>
 		Array.from({ length: to - from + 1 }, (_, i) => {
 			const year = from + i;
@@ -88,8 +105,8 @@ export const SILVER_FX = COINS.flatMap(({ id, years, grams, cite }) =>
 				year,
 				ratio: GOLD_DOLLARS_PER_POUND / ((dollar * grams) / DOLLAR_GRAMS),
 				source: 'us-mint-1912' as const,
-				tier: 'C' as Tier,
-				note: `Worked out from the silver in it, ${grams} g, at the year’s average price of silver (US Mint), and the pound’s rate to the dollar.${year >= 1862 && year <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''} ${citeText(cite)}`
+				tier: tier as Tier,
+				note: `Worked out from the silver in it, ${grams} g, at the year’s average price of silver (US Mint), and the pound’s rate to the dollar.${year >= 1862 && year <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}${more && ` ${more}`} ${citeText(cite)}`
 			};
 		})
 	)
