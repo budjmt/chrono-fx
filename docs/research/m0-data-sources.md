@@ -3683,7 +3683,7 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), and 1920 the same way (p. 136). January and February 1919 are the old
   monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).
 
-## Iceland and Colombia's silver peso (2026-12-25, R-014)
+## Iceland, Colombia's silver peso and Romania's prices (2026-12-25, R-014, R-020)
 
 **Iceland 1922–25.** Statistics Iceland's _Tölfræðihandbók 1984_ (table XIII-18, p. 186, read on the [page image](https://timarit.is/page/6644986) in a browser, as the site refuses scripts) has the yearly average gold value of 100 krónur, from
 the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity was 3.7315 to the dollar, so the rate is 3.7315 / (value / 100) (**derived**).
@@ -3703,6 +3703,22 @@ the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity 
 
 **Colombia's coin peso, 1900–04 (D, derived):** 2.23, 2.31, 2.61, 2.55 and 2.39 to the dollar, from 22.5 g of pure silver at the year's price, as for the other silver coins (`us-mint.ts`). The peso was 0.900 fine and equal to 5 francs, so 25 g
 (Ocampo 1994, p. 3). For 1893–99 the method gives 1.77, 2.18, 2.11, 2.05, 2.29, 2.34 and 2.30, against Mejía and Parra-Montoya's 1.69, 2.14, 2.31, 2.22, 2.26, 2.22 and 2.41: within 9%. Paper money, the everyday money inland, is listed separately.
+
+**Romania 1954–60 (D, derived).** Romania "has not so far published any general price indices" (UN, _World Economic Survey 1957_, p. 119, note 9). Two measures were joined, on the UN's index from 1961:
+
+- **1955 and 1960:** average net pay (499, 802 and 880 lei a month in 1955, 1960 and 1962; pension bill of 2023, [annex 7](https://www.ces.ro/newlib/PDF/proiecte/2023/Lege-sistem-public-pensii-Anexa-7.pdf)) over real wages (63, 93 and 100;
+  Statistisches Bundesamt, [_Rumänien_, 1967](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00036604/LB-Rum%C3%A4nien-1967-1.pdf), p. 21).
+- **1954 and 1956–58, from 1955:** the average price level rose "about 15 per cent" as rationing ended, fell 3% in 1956 (same note), and rose 8.1% and 1.4% in 1957 and 1958 (_Survey 1959_, table 6-14, p. 237).
+- **1959, from 1960:** pay rose 9% and real wages 11% in 1960 (_Survey 1960_, p. 228), so prices fell 1.8%.
+
+| 1962 = 100 | 1954 | 1955 | 1956 | 1957 | 1958 | 1959 | 1960 | 1961  |
+| ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----- |
+| Prices     | 78.3 | 90.0 | 87.3 | 94.4 | 95.7 | 99.8 | 98.0 | 101.0 |
+
+- **Check:** pay over real wages gives 100.9, 102.5 and 103.4 for 1963–65, against the UN's 102.0, 103.1 and 103.1.
+- **Weak point:** the rise from 1958 to 1959 (4.3%) is what is left between the two measures, so it is the least certain. The real wage index is printed in whole numbers, which leaves about 1% either way.
+- **1948–53 stay empty.** The UN gives directions for them, but no figures.
+- **Terms:** UN, Romanian and West German official publications; figures cited as facts. The PDFs of the 1957 and 1959 surveys are damaged, so the script doesn't check their quotes. They were read on the page images.
 
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)
 

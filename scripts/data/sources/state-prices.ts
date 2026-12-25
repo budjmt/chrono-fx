@@ -1,3 +1,5 @@
+import { book, read, type Citation } from '../cite.js';
+
 /**
  * The official (state) prices of the USSR, Bulgaria, Romania and East Germany, from the UN's Statistical Yearbooks,
  * which take them from the International Labour Office (R-020, the user's decision of 2026-12-18).
@@ -114,6 +116,84 @@ export const STATE_PRICES = {
 	BG: joinTables(BULGARIA),
 	RO: joinTables(ROMANIA)
 };
+
+/** Average net monthly pay in lei, as Romania's statistics office gives it (the pension bill of 2023, annex 7). */
+const ROMANIA_PAY = { 1955: 499, 1960: 802, 1962: 880 };
+/** Real wages, 1962 = 100: Statistisches Bundesamt, Rumänien (1967), p. 21. */
+const ROMANIA_REAL = { 1955: 63, 1960: 93, 1962: 100 };
+
+/**
+ * Romania 1954–61, on the scale of the UN's index (R-020, 2026-12-25). It published no price index for these years.
+ * - 1955 and 1960: pay over real wages, joined at 1962. For 1963–65 this is within 1.1% of the UN's index.
+ * - 1954 and 1956–58 from 1955: the UN's changes in average retail prices, +15% in 1955, −3%, +8.1%, +1.4%.
+ * - 1959 from 1960: pay rose 9% and real wages 11%.
+ */
+export const ROMANIA_1954: Record<number, number> = (() => {
+	const un = STATE_PRICES.RO!;
+	const level = (y: 1955 | 1960) =>
+		(un[1962]! * (ROMANIA_PAY[y] / ROMANIA_REAL[y])) / (ROMANIA_PAY[1962] / ROMANIA_REAL[1962]);
+	const p55 = level(1955);
+	const p60 = level(1960);
+	return {
+		1954: p55 / 1.15,
+		1955: p55,
+		1956: p55 * 0.97,
+		1957: p55 * 0.97 * 1.081,
+		1958: p55 * 0.97 * 1.081 * 1.014,
+		1959: (p60 * 1.11) / 1.09,
+		1960: p60,
+		1961: un[1961]!
+	};
+})();
+
+export const romaniaNote = (y: number): string =>
+	[
+		'Worked out, as Romania published no price index then.',
+		y === 1955 || y === 1960
+			? 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.'
+			: y === 1959
+				? 'This year is taken from 1960, when pay rose 9% and real wages 11%.'
+				: y === 1954
+					? 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.'
+					: 'This year follows from 1955 by the UN’s yearly changes in average retail prices.',
+		STATE_PRICES_NOTE
+	].join(' ');
+
+export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'CPI RO 1954–56',
+		// Neither this nor the next is checked by script: the PDFs' page lists are damaged.
+		cite: read(
+			'United Nations (1958). World Economic Survey 1957. New York, p. 119, note 9',
+			'https://web.archive.org/web/20210202054454/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1957_WESS_Full.PDF',
+			[
+				'a rise in the average price level of about 15 per cent, as indicated by the implied price index derived from data on retail trade',
+				'In 1956, prices declined by 3 per cent'
+			]
+		)
+	},
+	{
+		label: 'CPI RO 1957–58',
+		cite: read(
+			'United Nations (1960). World Economic Survey 1959. New York, table 6-14, p. 237',
+			'https://web.archive.org/web/20200715144717/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1959_WESS_Full.PDF',
+			['Wage Bill, Retail Trade and Prices', '108.1', '101.4']
+		)
+	},
+	{ label: 'CPI RO 1959–60', cite: book('un-wes-1960', 228, ['pensions were rai', '26 per cent in 1960']) },
+	{
+		label: 'CPI RO pay',
+		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '499', '802', '880'])
+	},
+	{
+		label: 'CPI RO real wages',
+		cite: read(
+			'Statistisches Bundesamt (1967). Allgemeine Statistik des Auslandes, Länderberichte: Rumänien, p. 21',
+			'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00036604/LB-Rum%C3%A4nien-1967-1.pdf',
+			['Index der Reallöhne und', '63', '93', '105', '107', '113']
+		)
+	}
+];
 
 /** May to December 1990, 1989 = 100: Fachserie 17, Reihe 7, December 1991, p. 66. */
 const EAST_GERMANY_1990 = [98.9, 90.2, 98.0, 97.8, 99.0, 100.6, 100.7, 101.9];

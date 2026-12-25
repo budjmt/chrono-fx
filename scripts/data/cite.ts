@@ -7760,6 +7760,18 @@ export const BOOKS = {
 		file: '.cache/books/sanchez-1994.pdf',
 		offset: 10
 	},
+	'un-wes-1960': {
+		citation: 'United Nations (1961). World Economic Survey 1960. New York',
+		url: 'https://web.archive.org/web/20240825191730/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1960_WESS_Full.PDF',
+		file: '.cache/books/un-wes-1960.pdf',
+		offset: 12
+	},
+	'ces-ro-2023': {
+		citation:
+			'Romania (2023). Bill on the public pension system, annex 7: average gross and net monthly pay, 1938–2022',
+		url: 'https://www.ces.ro/newlib/PDF/proiecte/2023/Lege-sistem-public-pensii-Anexa-7.pdf',
+		file: '.cache/books/ces-ro-2023.pdf'
+	},
 	'sanchez-1994': {
 		citation:
 			'Ocampo, J. A. (1994). Regímenes monetarios variables en una economía preindustrial: Colombia 1850–1933. In F. Sánchez (Ed.), Ensayos de historia monetaria y bancaria de Colombia. Bogotá: Tercer Mundo',

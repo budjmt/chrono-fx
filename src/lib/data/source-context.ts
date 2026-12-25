@@ -3133,6 +3133,12 @@ export const CONTEXT: Record<
 		context:
 			'A general price index for Greece before 1914, printed in a standard history of the Greek state. Its method isn’t published. Used instead of Clio Infra’s figures, which follow the whole economy rather than prices paid.'
 	},
+	'un-wes-romania': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Romania’s official prices for 1954–1960, worked out from average pay, real wages and the UN’s notes on retail prices. Romania published no index for these years, and shortages and private markets are left out.'
+	},
 	'nsi-bg-1956': {
 		group: 'prices',
 		tier: 'C',

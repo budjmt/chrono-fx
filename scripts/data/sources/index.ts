@@ -5694,6 +5694,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20150510155305/http://www.cup.gr/Files/files/DERTILIS_ParartimaPosotikwnStoixeiwn.pdf'
 		}
 	},
+	'un-wes-romania': {
+		id: 'un-wes-romania',
+		name: 'Romania 1954–60, worked out from the UN’s World Economic Survey 1957, 1959 and 1960, and from pay and real wages',
+		url: 'https://web.archive.org/web/20240825191730/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1960_WESS_Full.PDF',
+		license:
+			'United Nations, Romanian government and Statistisches Bundesamt publications; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1961',
+			title: 'World Economic Survey 1957, 1959 and 1960',
+			detail:
+				'1957, p. 119; 1959, table 6-14, p. 237; 1960, p. 228. Pay: Romania’s pension bill of 2023, annex 7. Real wages: Statistisches Bundesamt, Rumänien (1967), p. 21',
+			publisher: 'United Nations, New York',
+			url: 'https://web.archive.org/web/20240825191730/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1960_WESS_Full.PDF'
+		}
+	},
 	'nsi-bg-1956': {
 		id: 'nsi-bg-1956',
 		name: 'Bulgaria, Statistical Yearbook 1956: index of state retail prices',

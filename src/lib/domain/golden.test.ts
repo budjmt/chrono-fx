@@ -3054,7 +3054,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('keeps older runs of prices apart from later ones', () => {
 		for (const [e, from, to, later] of [
-			['RO', 1921, 1947, 1961],
+			['RO', 1921, 1947, 1954],
 			['RU', 1853, 1923, 1953],
 			['CU', 1903, 1957, 1970]
 		] as const) {
@@ -8114,6 +8114,25 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(amount(r)).toBeCloseTo(115.36, 1);
 		// Nothing is carried across the years without prices.
 		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
+	});
+
+	it('has Romanian prices 1954–60, worked out, as D (R-020)', () => {
+		const s = history.cpi.RO!;
+		const c = (y: number) => s.values[y - s.start]!;
+		for (const [y, v] of [
+			[1954, 0.7827],
+			[1955, 0.9001],
+			[1956, 0.8731],
+			[1957, 0.9438],
+			[1958, 0.957],
+			[1959, 0.998],
+			[1960, 0.98]
+		] as const) {
+			expect(c(y) / c(1962), `${y}`).toBeCloseTo(v, 3);
+			expect(tierAt(s, y), `${y}`).toBe('D');
+		}
+		// Nothing covers 1948–53.
+		for (const y of [1948, 1953]) expect(c(y) ?? null).toBeNull();
 	});
 
 	it('has East German prices 1950–80 and 1985–90, as C (R-021)', () => {

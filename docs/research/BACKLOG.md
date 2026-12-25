@@ -994,6 +994,14 @@ British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to
   to the join’s rise from 1947 to 1952 (2.0 times; the chart’s is 1.75). [OUTREACH](OUTREACH.md) 14 would give the printed figures.
 - **Still open:** Romania 1948–60 (no index found; Romania's yearbooks of the 1960s are in library catalogues, but no copy to download turned up).
 
+**Romania 1954–60, 2026-12-25, Claude Code** (commit `R-020: Romania …`): worked out at D from pay, real wages and the UN's remarks on retail prices. The break moves from 1961 to 1954. Evidence: m0-data-sources.md, 2026-12-25.
+
+- **Still open:** Romania 1948–53. The UN says prices in September 1953 were "considerably above" June 1950, with no figure (_World Economic Survey 1957_, p. 119). Two measures disagree on 1950, so neither is used: a real pay index
+  (1950 = 100, 1960 = 175.9; seen only in a search summary) and one from trade (1960 = 116.3; Ciumara and Ciutacu 2004).
+- **Dead ends:** the _World Economic Surveys_ of 1958, 1962 and 1963, World Bank reports 492a and 1601, wiiw working paper 255 (from 1960), the BIS (from 1990), East Germany's yearbooks and West Germany's _Rumänien_ of 1974 (from 1964).
+- **Unblocked by:** _Anuarul statistic al R.P.R._ 1957 or later, in a library, or the _Romanian Statistical Review_ supplement 3/2018, whose server refuses scripts (403).
+- **Proposed status:** `blocked` for Romania 1948–53. The rest of the question is answered.
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index
