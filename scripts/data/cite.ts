@@ -1733,6 +1733,26 @@ export const DOCS: Record<
 		text: 'https://api.parliament.uk/historic-hansard/written-answers/1993/may/06/exchange-rate-mechanism',
 		html: true
 	},
+	'mees-1986-06-09': {
+		citation: 'Middle East Economic Survey, vol. 29, no. 35, 9 June 1986, “Saudis Devalue 2.7%”',
+		url: 'https://archives.mees.com/issues/1335/articles/46187',
+		text: 'https://archives.mees.com/issues/1335/articles/46187',
+		html: true
+	},
+	// R-113. The bank's site doesn't answer; the Internet Archive's copy of 2026-10-12.
+	'rbv-history': {
+		citation: 'Reserve Bank of Vanuatu, Our History',
+		url: 'https://www.rbv.gov.vu/index.php/en/about/our-history',
+		text: 'https://web.archive.org/web/20261012084149id_/https://www.rbv.gov.vu/index.php/en/about/our-history',
+		html: true
+	},
+	'nbkr-som-20': {
+		citation:
+			'National Bank of the Kyrgyz Republic, Press centre, “К 20-летию сома — История введения национальной валюты” (article, author not named)',
+		url: 'https://www.nbkr.kg/contout.jsp?item=2008&lang=RUS&material=43065',
+		text: 'https://www.nbkr.kg/contout.jsp?item=2008&lang=RUS&material=43065',
+		html: true
+	},
 	'hkma-fx-history': {
 		citation: 'Hong Kong Monetary Authority, “History of Hong Kong’s Exchange Rate System”',
 		url: 'https://www.hkma.gov.hk/eng/key-functions/money/history-of-hong-kongs-exchange-rate-system/',
@@ -5700,6 +5720,36 @@ export const BOOKS = {
 		url: 'https://webstat.banque-france.fr/api/datasets/1.0/tableaux_rapports_preetablis/images/468185531b0d252e3411285e7c3b155e',
 		file: '.cache/books/bdf-franc-comorien.pdf',
 		offset: 0
+	},
+	// R-100 (2026-12-24): days of single changes. Quoted only.
+	'mpra-13191': {
+		citation:
+			'Reinhart, C. M. (2002). A Modern History of Exchange Rate Arrangements: The Country Histories, 1946–2001 (MPRA Paper 13191)',
+		url: 'https://mpra.ub.uni-muenchen.de/13191/1/MPRA_paper_13191.pdf',
+		file: '.cache/books/mpra-13191.pdf',
+		offset: 1
+	},
+	'gh-bog-wp-2026-1': {
+		citation:
+			'Agbledzorwu, G. K. (2026). Evolution of Forex Auctions in Ghana. Bank of Ghana Working Paper WPS/26/001 (PDF pages)',
+		url: 'https://www.bog.gov.gh/wp-content/uploads/2026/09/Forex-Auction-Experiences-in-Ghana-2026-1.pdf',
+		file: '.cache/books/gh-bog-wp-2026-1.pdf',
+		offset: 0
+	},
+	'icwa-bhb-5': {
+		citation:
+			'Harrell-Bond, B. (1978). Politics in Ghana, 1978. American Universities Field Staff Reports, 1978/No. 49 (PDF pages)',
+		url: 'https://www.icwa.org/wp-content/uploads/2015/09/BHB-5.pdf',
+		file: '.cache/books/icwa-bhb-5.pdf',
+		offset: 0
+	},
+	// The bank's own address for it is gone; the Internet Archive's copy of 2026-04-06.
+	'oenb-workshops-11-intro': {
+		citation:
+			'Mooslechner, P., Schmitz, S. W., & Schuberth, H. (2007). From Bretton Woods to the Euro: the Evolution of Austrian Monetary Policy from 1969 to 1999. Workshops: Proceedings of OeNB Workshops 11, 21 ff. Oesterreichische Nationalbank',
+		url: 'https://web.archive.org/web/20260406011008/https://www.oenb.at/dam/jcr:ceb8a5e8-aa49-436d-ad5f-ee3759612c9e/mooslechner_schmitz_schuberth_tcm16-57872.pdf',
+		file: '.cache/books/oenb-workshops-11-intro.pdf',
+		offset: -19
 	},
 	'dnb-wp-12': {
 		citation:

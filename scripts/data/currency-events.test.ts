@@ -98,7 +98,6 @@ describe('currency events (R-100)', () => {
 			against: 'USD',
 			source: 'event-fed-bms'
 		});
-		expect(find('ATS', '1976')).toMatchObject({ kind: 'peg', tier: 'B' });
 	});
 
 	it('takes the changes after 1972 that the IMF’s reports date', () => {
@@ -493,5 +492,19 @@ describe('currency events (R-100)', () => {
 		] as const)
 			expect(find(c, d)).toMatchObject({ kind, tier });
 		expect(find('TRL', '1958')).toMatchObject({ rate: 9, against: 'USD', tier: 'B' });
+		for (const [c, year, d, kind, tier] of [
+			['ATS', '1976', '1976-07-13', 'peg', 'A'],
+			['SAR', '1986', '1986-06-01', 'devaluation', 'B'],
+			['GHC', '1990', '1990-04-27', 'float', 'B'],
+			['ZMK', '1971', '1971-12-06', 'peg', 'B'],
+			['CLP', '1979', '1979-06-30', 'peg', 'B'],
+			['IRR', '1975', '1975-02-12', 'peg', 'B']
+		] as const) {
+			expect(find(c, d), c).toMatchObject({ kind, tier });
+			expect(find(c, year), c).toBeUndefined();
+		}
+		// Ghana left the peg in June 1978 and fixed a new rate in August.
+		expect(find('GHC', '1978-06-19')).toMatchObject({ kind: 'float', tier: 'B' });
+		expect(find('GHC', '1978-08-25')).toMatchObject({ rate: 2.75, against: 'USD', tier: 'B' });
 	});
 });

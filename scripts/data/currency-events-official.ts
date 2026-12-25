@@ -7833,12 +7833,18 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		replaces: 'IRR 1975 float',
 		event: {
 			currency: 'IRR',
-			date: '1975',
+			date: '1975-02-12',
 			kind: 'peg',
-			tier: 'A',
-			text: 'The rial pegged to the IMF’s SDR instead of the US dollar, by the end of March.'
+			// The Fund, an A, gives only the quarter; the day is Reinhart's.
+			tier: 'B',
+			text: 'The rial pegged to the IMF’s SDR instead of the US dollar.'
 		},
 		cites: [
+			b(
+				'mpra-13191',
+				64,
+				'On February 12, 1975 the Rial’s links to the US dollar were officially terminated and the currency was linked to the SDR.'
+			),
 			b('imf-ar-1975', 65, 'January 1-March 31, 1975'),
 			b(
 				'imf-ar-1975',
@@ -8459,5 +8465,125 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			),
 			doc('cnnturk-1958', 'İkinci büyük devalüasyon 4 ağustos 1958')
 		]
+	},
+	{
+		record: 'R100-ATS-1976-07-13',
+		replaces: 'ATS 1976 peg',
+		event: {
+			currency: 'ATS',
+			date: '1976-07-13',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The schilling guided by the Deutsche Mark alone, after a basket of currencies from 1971.'
+		},
+		cites: [
+			b(
+				'oenb-workshops-11-intro',
+				26,
+				'From 13 July 1976, overshooting of the bandwidths',
+				'ATS central rates were now oriented solely with respect to the German mark.'
+			)
+		]
+	},
+	{
+		record: 'R100-SAR-1986-06-01',
+		replaces: 'SAR 1986 peg',
+		event: {
+			currency: 'SAR',
+			date: '1986-06-01',
+			kind: 'devaluation',
+			tier: 'B',
+			rate: 3.75,
+			against: 'USD',
+			text: 'Devalued by 2.7%, from 3.65 to 3.75 to the US dollar.'
+		},
+		cites: [
+			doc(
+				'mees-1986-06-09',
+				'announced a relatively large realignment of the Saudi Riyal (SR) from SR3.65=$1 to SR3.75=$1 on 1 June'
+			)
+		]
+	},
+	{
+		record: 'R100-GHC-1978-06-19',
+		replaces: 'GHC 1978 float',
+		event: {
+			currency: 'GHC',
+			date: '1978-06-19',
+			kind: 'float',
+			tier: 'B',
+			text: 'The peg to the US dollar abandoned.'
+		},
+		cites: [
+			b(
+				'mpra-13191',
+				50,
+				'June 19, 1978–May 1984',
+				'The official peg to the US dollar is abandoned.'
+			)
+		]
+	},
+	{
+		record: 'R100-GHC-1978-08-25',
+		event: {
+			currency: 'GHC',
+			date: '1978-08-25',
+			kind: 'devaluation',
+			tier: 'B',
+			rate: 2.75,
+			against: 'USD',
+			text: 'Devalued by nearly 58%, to 2.75 to the US dollar.'
+		},
+		cites: [
+			b('icwa-bhb-5', 15, 'devalued the cedi by nearly 58 percent on August 25,1978.'),
+			b('gh-bog-wp-2026-1', 25, '1978', '2.75: US$1.00')
+		]
+	},
+	{
+		record: 'R100-GHC-1990-04-27',
+		replaces: 'GHC 1990 float',
+		event: {
+			currency: 'GHC',
+			date: '1990-04-27',
+			kind: 'float',
+			tier: 'B',
+			text: 'The foreign-exchange markets unified at a floating rate.'
+		},
+		cites: [
+			b('mpra-13191', 50, 'April 27, 1990–September 1990'),
+			b('gh-bog-wp-2026-1', 5, 'unification of the forex exchange markets in April 1990.')
+		]
+	},
+	{
+		record: 'R100-ZMK-1971-12-06',
+		replaces: 'ZMK 1971 peg',
+		event: {
+			currency: 'ZMK',
+			date: '1971-12-06',
+			kind: 'peg',
+			tier: 'B',
+			text: 'The kwacha pegged to the US dollar instead of sterling.'
+		},
+		cites: [
+			b(
+				'mpra-13191',
+				145,
+				'January 16, 1968–December 6, 1971',
+				'Peg to UK pound',
+				'Official rate is pegged to the US dollar.'
+			)
+		]
+	},
+	{
+		record: 'R100-CLP-1979-06-30',
+		replaces: 'CLP 1979 peg',
+		event: {
+			currency: 'CLP',
+			date: '1979-06-30',
+			kind: 'peg',
+			tier: 'B',
+			text: 'The peso pegged to the US dollar, until 15 June 1982.'
+		},
+		cites: [b('mpra-13191', 26, 'June 30, 1979–June 15, 1982', 'Peg to US dollar')]
 	}
 ];
