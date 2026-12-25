@@ -1,7 +1,7 @@
 {
 	"symbol_counts": {
-		"uncertain": 74,
-		"verified": 355,
+		"uncertain": 70,
+		"verified": 359,
 		"unchecked": 27
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
@@ -12932,16 +12932,36 @@
 			"symbol": "mk",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 5,
 			"examples": [
 				{
 					"url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1956/347",
 					"written": "72 000 mk",
 					"quote": "ensimmäisessä eli kalleimmassa kuntaryhmässä 72 000 mk toisessa kuntaryhmässä 63 000 mk ja kolmann",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://archive.org/details/laskuharjoituksia/page/n45",
+					"written": "300 mk",
+					"quote": "Kuinka paljon korkoa tuottaa 300 mk 1 vuodessa 7 %:n mukaan?"
+				},
+				{
+					"url": "https://archive.org/details/frhandlingaroch02finlgoog/page/n12",
+					"written": "2,000 mk",
+					"quote": "pris af 2,000 mk för forskningsarbeten rörande svenska språket"
+				},
+				{
+					"url": "https://archive.org/details/terrasuomenmaan03helsgoog/page/n116",
+					"written": "000 mk",
+					"quote": "skenor till ett pris af 1 490 000 mk"
+				},
+				{
+					"url": "https://archive.org/details/alkusuomengeniti00tunkuoft/page/n1",
+					"written": "5 mk",
+					"quote": "Hinta: 5 mk."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"markkaa": [
 					{
@@ -16323,7 +16343,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/canadadirectoryc00montuoft/page/n172",
@@ -16334,9 +16354,14 @@
 					"url": "https://archive.org/details/mightsgreatertor00unse/page/n22",
 					"written": "£100.",
 					"quote": "Rent about £100."
+				},
+				{
+					"url": "https://archive.org/details/hochelagadepicta00unse/page/n33",
+					"written": "£7,000",
+					"quote": "The whole cost of the building, exclusive of the ground, will be £7,000"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -16453,7 +16478,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/cu31924018100630/page/n28",
@@ -16464,9 +16489,14 @@
 					"url": "https://archive.org/details/cihm_15577/page/n1",
 					"written": "$5",
 					"quote": "Board and Lodging per week ... $5 to $6 50"
+				},
+				{
+					"url": "https://archive.org/details/TheBritishColumbian18650603/page/n1",
+					"written": "$2.50",
+					"quote": "Terms per quarter, 10s., or $2.50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -16706,12 +16736,17 @@
 			"symbol": "Rthlr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382",
 					"written": "1500. Rthlr.",
 					"quote": "1500. Rthlr. bleiben 1185. Rthlr."
+				},
+				{
+					"url": "https://archive.org/details/diegutehandgotte00walt/page/n39",
+					"written": "Rthlr.",
+					"quote": "Die Summa aller Bau-Kosten belief sich an 9000. Rthlr."
 				}
 			],
 			"status": "uncertain",
@@ -16734,7 +16769,7 @@
 			"symbol": "Thlr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/cihm_33456/page/n5",
@@ -16745,9 +16780,14 @@
 					"url": "https://archive.org/details/militairconvers04lhgoog/page/n586",
 					"written": "50 Thlr.",
 					"quote": "Summe entspricht ungefähr 50 Thlr."
+				},
+				{
+					"url": "https://archive.org/details/archivfrdasstud02spragoog/page/n108",
+					"written": "1 Thlr.",
+					"quote": "Subscriptionspreis 1 Thlr."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{

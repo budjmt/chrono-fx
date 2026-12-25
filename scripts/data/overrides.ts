@@ -14855,11 +14855,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382',
 			'1500. Rthlr. bleiben 1185. Rthlr.'
 		),
-		also: read(
-			'Anweisung zur Rechen-Kunst (Halle, 1746), the money of Saxony, image 26',
-			'https://archive.org/details/anweisungzurrec00crusgoog/page/n26',
-			'Ein Ducaten 2 Rthl. 18. ggr.'
-		),
+		also: [
+			read(
+				'Anweisung zur Rechen-Kunst (Halle, 1746), the money of Saxony, image 26',
+				'https://archive.org/details/anweisungzurrec00crusgoog/page/n26',
+				'Ein Ducaten 2 Rthl. 18. ggr.'
+			),
+			read(
+				'Die gute Hand Gottes (Berlin, 1737), the cost of a church and school, p. 24',
+				'https://archive.org/details/diegutehandgotte00walt/page/n39',
+				'Die Summa aller Bau-Kosten belief sich an 9000. Rthlr.'
+			)
+		],
 		note: 'The same page also prints “Rthl.”, “Rtlr.” and “Rtl.”.'
 	},
 	'X-SRC': {
@@ -17589,6 +17596,11 @@ export const CITED_SYMBOLS: Record<
 				'Terra, the journal of the Geographical Society of Finland (Helsinki, 1913), rails for the Karelian railway; image 116',
 				'https://archive.org/details/terrasuomenmaan03helsgoog/page/n116',
 				'skenor till ett pris af 1 490 000 mk'
+			),
+			read(
+				'Suomalaisen Kirjallisuuden Seura (Helsinki, 1919), the price of a book',
+				'https://archive.org/details/alkusuomengeniti00tunkuoft/page/n1',
+				'Hinta: 5 mk.'
 			)
 		]
 	},
@@ -18899,11 +18911,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/canadadirectoryc00montuoft/page/n172',
 			'Board and Education, £25 to £30 per Annum'
 		),
-		also: read(
-			'Brown’s Toronto General Directory, 1856 (Toronto: W. R. Brown), p. xiii, on houses in King Street West',
-			'https://archive.org/details/mightsgreatertor00unse/page/n22',
-			'Rent about £100.'
-		)
+		also: [
+			read(
+				'Brown’s Toronto General Directory, 1856 (Toronto: W. R. Brown), p. xiii, on houses in King Street West',
+				'https://archive.org/details/mightsgreatertor00unse/page/n22',
+				'Rent about £100.'
+			),
+			read(
+				'Hochelaga depicta (Montreal, 1846), p. 20',
+				'https://archive.org/details/hochelagadepicta00unse/page/n33',
+				'The whole cost of the building, exclusive of the ground, will be £7,000'
+			)
+		]
 	},
 	UZS: {
 		symbol: 'soʻm',
@@ -19231,11 +19250,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/cu31924018100630/page/n28',
 			'the sum of $566,658·30'
 		),
-		also: read(
-			'First Victoria directory, 3rd issue (Victoria: E. Mallandaine, 1871), a hotel’s charges, image 1',
-			'https://archive.org/details/cihm_15577/page/n1',
-			['Board and Lodging per week', '$5 to $6 50']
-		)
+		also: [
+			read(
+				'First Victoria directory, 3rd issue (Victoria: E. Mallandaine, 1871), a hotel’s charges, image 1',
+				'https://archive.org/details/cihm_15577/page/n1',
+				['Board and Lodging per week', '$5 to $6 50']
+			),
+			read(
+				'The British Columbian (New Westminster), its price, 3 June 1865',
+				'https://archive.org/details/TheBritishColumbian18650603/page/n1',
+				'Terms per quarter, 10s., or $2.50'
+			)
+		]
 	},
 	'X-COB': {
 		symbol: '$',
@@ -19450,11 +19476,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/cihm_33456/page/n5',
 			'von den ersten zehn Bänden noch 2 Thlr. 7 Gr. zu Gute'
 		),
-		also: read(
-			'Militair-Conversations-Lexikon, vol. 4 (Leipzig: C. Brüggemann, 1833), p. 571, image 586',
-			'https://archive.org/details/militairconvers04lhgoog/page/n586',
-			'Summe entspricht ungefähr 50 Thlr.'
-		)
+		also: [
+			read(
+				'Militair-Conversations-Lexikon, vol. 4 (Leipzig: C. Brüggemann, 1833), p. 571, image 586',
+				'https://archive.org/details/militairconvers04lhgoog/page/n586',
+				'Summe entspricht ungefähr 50 Thlr.'
+			),
+			read(
+				'Archiv für das Studium der neueren Sprachen (Brunswick), vol. 15, on a book of 1853, p. 97',
+				'https://archive.org/details/archivfrdasstud02spragoog/page/n108',
+				'Subscriptionspreis 1 Thlr.'
+			)
+		]
 	},
 	SUR: {
 		symbol: 'руб',

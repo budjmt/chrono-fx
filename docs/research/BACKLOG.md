@@ -3676,7 +3676,7 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   rest have fewer than three documents or one publisher: the audit file marks them `uncertain` or `unchecked`. Several Gulf,
   Sudanese and Iranian news sites and the Wayback Machine (after about 40 pages) returned nothing to a plain request.
 
-- **2026-12-24 by Claude Code (second pass, signs2):** the audit's list has 456 pairs: 355 verified, 74 uncertain, 27 unchecked
+- **2026-12-24 by Claude Code (second pass, signs2):** the audit's list has 456 pairs: 358 verified, 71 uncertain, 27 unchecked
   (before the pass 449: 292, 100, 57). The details are in [R-123](#r-123) of that day. Of the unchecked, most are signs too new for
   prices to use them (AED, BYN, KGS, OMR, SAR, MVR `⃂`) or Arabic abbreviations whose countries' sites answer 403.
 
@@ -6059,7 +6059,7 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
     X-CNU takes `元` (was `¥`) from three of 1935 and 1946; X-CNF and X-CNR have a second one each. The same runs should give
     X-CNM, X-CNN, X-CNJ and KRO (`tongailbo-*`, `chosun-ilbo-*`) their third. No Korean issue there is of KRH's years.
 
-- **2026-12-24 by Claude Code (second pass, signs2):** verified pairs went from 292 to 355; each citation is in `CITED_SYMBOLS`.
+- **2026-12-24 by Claude Code (second pass, signs2):** verified pairs went from 292 to 358; each citation is in `CITED_SYMBOLS`.
   - **Dates put right:** X-XCA `ps.` (was `$`) and X-UAN, whose documents were not of the currency's years.
   - **Signs changed, to the form the documents use most:** ADP `PTA`, ANG `NAf`, ARL `$`, CUC `CUC`, KPW `원`, MOP `MOP`, MTP `£`,
     MVR `MVR`, SOS `Sh. So.`, SRG `Sf`, TZS `Sh`, X-BCF and X-FRR `fr.`, X-CNN `元`, X-EEM `Emk.`, X-OTL `Ltq.`, and ZWD, X-ZWN
