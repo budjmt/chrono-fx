@@ -571,6 +571,10 @@ note (Saint Pierre and Miquelon) and a Canadian 5 cents (British Columbia). Reje
 uCoin) and the same uploader's ¼ qirsh, a 27 francs of Saint Pierre (from cgb) and a 20 francs (from a collector's
 blog). The West Indian dollar of account has none: it was never a coin or note.
 
+On 2026-12-25 the Solomon Islands pound got its own note, the Government's 5 shillings of 1926, from Clive Moore's
+_Solomon Islands Historical Encyclopaedia 1893–1978_. It is the site's 150-pixel copy, the smallest picture in the app;
+the links to larger files are broken and the Internet Archive has none. The Australian penny stays as the second picture.
+
 Later on 2026-12-21, two of those got their own money, from the British Museum (CC BY-NC-SA 4.0), whose image server
 leaves out its intermediate certificate; the files were fetched with the certificate its issuer publishes added, and
 kept in `scripts/pictures/originals`. Saint Pierre and Miquelon has the 5, 10 and 20 francs of the Caisse Centrale de
@@ -708,6 +712,7 @@ was read, since a collection's own site may refuse automated requests.
 | Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
 | Somalo | Notes of 1, 5 (two types), 20 and 100 somali; coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950–1951 (La Cassa 1966, plates 8–10 and 12–15) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
 | Haitian gourde | 25 centimes, 1875; 1 gourde, 1892; 2 gourdes, 1914; 2 gourdes, about 1925–1932 (Giesecke+Devrient Stiftung, HTI-68, -101a, -132 and -161a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | "Rights Statement Digital Object" on each bavarikon record, read through a browser. |
+| Solomon Islands pound | 5 shillings of the Government of the British Solomon Islands, 1926 (Solomon Islands Historical Encyclopaedia, D00000114) | CC BY-NC-ND 3.0 Australia (**NC**, ND: shown whole) | The site's footer, "Except where otherwise noted"; the image's page notes nothing else. |
 | Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
 | British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
@@ -809,7 +814,8 @@ Searched on 2026-12-12, outside Commons, for the currencies still without a pict
     "demo" key no longer works; a key of its own would be needed.
 - **Smithsonian Open Access** (api.data.gov key): the National Numismatic Collection has records for
   most of these (a Gambian pound note of about 1965, Gambian coins of 1966, Tongan pa'anga), but none
-  has a picture online. Filter with `online_visual_material:true`; `online_media_type:Images` does
+  has a picture in its open-access data. (On 2026-12-25 the National Museum of American History's own
+  site showed photographs of the Gambian money, marked "Usage Conditions Apply", not CC0: R-086.) Filter with `online_visual_material:true`; `online_media_type:Images` does
   not exclude records without one.
 - **Te Papa** (API key; numismatic records have identifiers starting `NU`, as in
   `identifier:NU* AND Samoa`): nothing for these currencies in their years. Its Samoan coins of

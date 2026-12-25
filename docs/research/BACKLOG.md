@@ -5287,6 +5287,28 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     "banknote", one "shilling" (not opened), and forbids reproducing its pictures. The Smithsonian's Gambian coins, MOTAT's and
     Commons's 4 shillings came up again; all are ruled out in this entry. Not searched: the Austrian National Bank's Geldmuseum
     (its site's certificate is wrong) and the Fiji Museum (no catalogue linked from its home page).
+- **Searched again, 2026-12-25:**
+  - **Found:** the Solomon Islands pound (`X-SBP`) has the Government's 5 shillings of 1926, from the _Solomon Islands
+    Historical Encyclopaedia 1893–1978_ ([D00000114](https://www.solomonencyclopaedia.net/objects/D00000114.htm), "courtesy of
+    Clive Moore"; CC BY-NC-ND 3.0 Australia, by the site's footer). Only a copy 150 pixels wide is online: the larger
+    files give 404, and the Internet Archive has none. A larger one is asked for in [OUTREACH](OUTREACH.md) 22. Moore's
+    open-access books _Tulagi_ (2019; the notes of 5s, 10s, £1 and £5, p. 95) and _Making Mala_ (2017) have no picture of one.
+  - **Found, not used:** the National Museum of American History (Smithsonian) now shows both sides of the Gambia Currency
+    Board's [£1 of about 1965](https://americanhistory.si.edu/collections/object/nmah_986713) (NU.79.112) and of The
+    Gambia's coins of 1966: 4 shillings (nmah_1941423, 1935363; proofs 1911148, 1911128), 2 shillings (1935369),
+    1 shilling (1935371), 6 pence (1935373), 3 pence (1935377) and 1 penny (1935379). They are marked "Usage Conditions
+    Apply", not CC0. The Smithsonian's [terms](https://www.si.edu/termsofuse) let such content "only be used for personal,
+    educational, and other non-commercial uses consistent with the principles of fair use", with the source cited and
+    linked. **Open question for the user:** whether that is enough to replace the £5 from a collector's site.
+    The museum has no Solomon Islands note, no Italian Somaliland lire, and no Haitian note of 1871.
+  - KENOM still did not answer. The foundation's other 100 archived records were read one at a time through the Wayback Machine: none is Haitian, Gambian, Somalian or from the Solomon Islands (one, 331436, has no archived copy). That lead is finished.
+  - Without result: the Danish National Museum (its Gambian items are ethnographic, and it has no Somalian coin; its Haitian coins were not
+    opened, as the gourdes of 1871 are notes), eHive with the Solomon Islands National Museum's collection (shell money
+    only, on the first pages), DigitalNZ, the DPLA, Calisphere (Solomon Islands only), Victorian Collections (Solomon Islands and
+    Gambia), PatER of Emilia-Romagna (Somalia, first page), Alvin (Haiti only), the Wereldmuseum, National Museums Scotland (the
+    six Gambian coins of 1966, without photographs) and Estonia's MuIS (one undated "2 gourdes"; Gambia).
+  - Not settled: the Imperial War Museums' search returned no list. Not tried: unimus.no, esbirky.cz (502), Quai Branly, Teylers,
+    the Swiss National Museum, the Pitt Rivers Museum and Cambridge's MAA.
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown

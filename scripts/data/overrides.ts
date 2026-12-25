@@ -4151,6 +4151,15 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
 		via: 'bavarikon and the Deutsche Digitale Bibliothek'
 	},
+	// Only the site's 150-pixel copy is online; its links to larger files are broken (R-086, 2026-12-25).
+	'Solomon Islands 5 shillings, 1926 (Solomon Islands Historical Encyclopaedia)': {
+		image: 'scripts/pictures/originals/solomon-islands-5-shillings-1926.png',
+		page: 'https://www.solomonencyclopaedia.net/objects/D00000114.htm',
+		license: 'CC BY-NC-ND 3.0 AU',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/3.0/au/',
+		author: 'Clive Moore',
+		via: 'the Solomon Islands Historical Encyclopaedia'
+	},
 	'Haiti 1 gourde, 1892 (KENOM 340684)': {
 		image:
 			'https://iiif.deutsche-digitale-bibliothek.de/image/2/7e8d3a7a-3156-4d2c-820d-db1a465f7cd0/full/1600,/0/default.jpg',
@@ -10859,6 +10868,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-SBP': [
+		{
+			file: 'Solomon Islands 5 shillings, 1926 (Solomon Islands Historical Encyclopaedia)',
+			shape: 'note',
+			alt: '5 shillings note of the Government of the British Solomon Islands, 1926'
+		},
 		{
 			file: 'Proof Coin - 1 Penny, Australia, 1945.jpg',
 			shape: 'coin',
