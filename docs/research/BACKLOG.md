@@ -7160,6 +7160,16 @@ _A correction to the join above:_ the series in use (Mitchell's, through the BIS
 
 - **A stated range** is the honest middle course: Allen's figure, C, and a note that goods alone fell by up to a tenth, so pounds before 1661 could be worth up to about 7% less than shown. (Allen's fall is 3%; a fall of 10% would take 0.90 ÷ 0.97.)
 - **What would change the verdict:** Beveridge's 1939 tables showing that ordinary cloth, shoes and candles fell by a fifth or more at several buyers; yearly retail prices of meat and beer from 1660 to 1720 that fall; or a published index with proper weights that falls 15% or more.
-- **Not read:** Beveridge (1939); Mitchell (1988), and so Mitchell's reasons; Deane and Cole; Wrigley and Schofield's appendix 9; Hatcher and Stephenson's _Seven Centuries of Unreal Wages_ (abstracts only: it is about wages and work, and nothing on these prices was found); Bowden (1985); Allen (1992, 2001); Phelps Brown on Gregory King's notebook (1990);
+- **Beveridge (1939) read, 2026-12-25**, from a borrowed scan of the 1965 facsimile (the user's loan; page images, by eye). The test set above fails: cloth, shoes and candles did not fall by a fifth. Means of the 1660s against 1700–19 (**derived**, from the price-relatives, base 1720–44, or shillings where said; some series have gaps):
+  - Leather backs, naval stores +2% (pp. 738–740). The table prices them by the back “to 1654 and by the doz. lb. thereafter” (p. 640); a mix of measures may explain Rogers's halving (inference).
+  - Cloth: Winchester 0% (pp. 702–704), Eton −7% (pp. 708–709), Westminster broadcloth −11% (pp. 712–713).
+  - Candles: Eton +5% (pp. 709–711), Westminster +14% (pp. 712–713). Raw tallow, naval stores, −17%.
+  - Shoes, royal Maundy: 3.50s. in 1660–66, mostly 3.75s. in 1711–19 (p. 457).
+  - Meat: Winchester 0%, Charterhouse beef +13% (from 1666–69 only, p. 716), Eton mutton −24%. Malt: Winchester +27%, Eton +5%. Charterhouse bread −2%.
+  - Beer at court: about 52 to 70s. a tun in the 1660s, 65 to 80s. in 1700–19 (p. 434).
+  - The median of the fourteen series averaged is about +1%. It is unweighted, a check and not an index.
+  - Court prices were cut in 1667 by reform as well as by the market: from 1666 to 1667 “17% for Holland A and Maundy Cloth”, where the cut in fees alone would make 5% (p. 444).
+  - Not read: the folding tables of price-relatives (not in the scan where looked for), and which of these series Schumpeter used.
+- **Not read:** Mitchell (1988), and so Mitchell's reasons; Deane and Cole; Wrigley and Schofield's appendix 9; Hatcher and Stephenson's _Seven Centuries of Unreal Wages_ (abstracts only: it is about wages and work, and nothing on these prices was found); Bowden (1985); Allen (1992, 2001); Phelps Brown on Gregory King's notebook (1990);
   O'Donoghue and others (2004); Broadberry and others' book of 2015, so the pre-1700 make-up of services is assumed to match the 2010 paper's; Eltis's text beyond the note.
-- **Dead ends:** no open text of Beveridge (1939) turned up; the statute site's text of the 1660 excise Act was read only in part; Holland's yearly consumer index wasn't found in an open file.
+- **Dead ends:** the statute site's text of the 1660 excise Act was read only in part; Holland's yearly consumer index wasn't found in an open file.
