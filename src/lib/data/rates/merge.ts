@@ -35,6 +35,7 @@ const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
 	VES: 'This is the official rate. On the parallel market a dollar cost about a sixth more in December 2026, 1,101 bolívares on the 10th, by xjp.cl’s daily figures.',
 	MMK: 'This is the official rate. On the parallel market a dollar cost more than twice as much in November 2026, 5,100 kyats, by the World Bank’s economic monitor.',
 	TMT: 'This is the official rate. On the black market a dollar cost about five times as much in November 2026, 18 manats, by Chronicles of Turkmenistan.',
+	BIF: 'This is the official rate. On the parallel market a dollar cost about twice as much in July 2026, by the World Bank’s outlook for Burundi.',
 	ETB: 'This is the official rate. On the parallel market a dollar cost about a fifth more at the end of November 2026, roughly 194 birr, by the UN Development Programme’s economic profile.'
 };
 export const officialNote = (code: CurrencyId, tier: 'B' | 'C' | 'D') =>

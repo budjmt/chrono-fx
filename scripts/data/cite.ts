@@ -6756,6 +6756,19 @@ export const BOOKS = {
 		file: '.cache/books/wb-mpo-lby-2020.pdf',
 		offset: -163
 	},
+	// R-008: how far Burundi's official rate is from the market's.
+	'wb-mpo-bdi-2026-10': {
+		citation: 'World Bank, Macro Poverty Outlook, October 2026: Burundi',
+		url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-bdi.pdf',
+		file: '.cache/books/wb-mpo-bdi-2026-10.pdf',
+		offset: 0
+	},
+	'wb-mpo-eth-2026-10': {
+		citation: 'World Bank, Macro Poverty Outlook, October 2026: Ethiopia',
+		url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-eth.pdf',
+		file: '.cache/books/wb-mpo-eth-2026-10.pdf',
+		offset: 0
+	},
 	// R-008: Turkmenistan's parallel market. The PDFs print no page numbers.
 	'ebrd-tr-2020-tkm': {
 		citation: 'EBRD, Transition Report 2020–21, country assessment: Turkmenistan',

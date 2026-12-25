@@ -556,16 +556,34 @@ Libya 2017 loses its household factor, as its price level comes out at a tenth o
 ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
 year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
 
-- **Remains:** Somalia is in, from FEWS NET, with the World Bank's estimate as backup (commit `R-008: Somalia…`); its yearly rates for 1995–2025 are the same survey's (2026-12-25). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
-  bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
-  rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
+- **Remains:** Somalia is in, from FEWS NET, with the World Bank's estimate as backup (commit `R-008: Somalia…`); its yearly rates for 1995–2025 are the same survey's (2026-12-25). The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones,
+  and every month for Venezuela and Cuba. The last six currencies are below.
 
-**Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Status:** `blocked`. It would be unblocked by any of these:
+**The last six, searched again 2026-12-25 by Claude Code.** A usable rate has a named source, a date within about 100 days, terms that allow showing it with credit, and a second source to check it. Where a rate appears only in reports or the press, one figure is held by hand
+(`rates/held-market.ts`), bundled, and counts for 100 days; then the official rate is used and the build says so. Quotations and checks: [m0-data-sources](m0-data-sources.md), "Market rates held by hand".
 
-- Eritrea, Turkmenistan and Burundi: a new open feed.
-- Ethiopia: new rows from the World Food Programme.
-- Burma: terms of reuse from its central bank for the dealers' rate (a letter).
-- Cuba by day: a key and a licence from elTOQUE (a letter).
+| Currency           | Shown before | Now                                                                                        | Official rate against the market's                                                     | State                                                                                            |
+| ------------------ | ------------ | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Ethiopia (ETB)     | 161.86, B    | **194**, end of November 2026, C (UNDP, in Capital)                                        | The market is about 20% dearer, so floating the birr in July 2024 didn't close the gap | Settled; renew each quarter, by 10 March 2027                                                    |
+| Burma (MMK)        | 2,100, C     | **5,100**, November 2026, C (World Bank); 2022–25 at 2,448, 3,130, 4,351 and 4,302, C      | The market is 2.4 times as dear                                                        | Settled; renew by 3 March 2027. DVB had about 5,400 to 5,500 in late December                    |
+| Turkmenistan (TMT) | 3.5, D       | **18**, 26 November 2026, C (Chronicles of Turkmenistan); 2017–25 at 6.6 to 31.25, C and D | The market is 5 times as dear                                                          | Settled; renew by 6 March 2027                                                                   |
+| Cuba (CUP) by day  | 911, C       | No change: the central bank's floating rate is already a daily figure                      | The informal market was about 4% dearer in December 2026 (about 970 against 934)       | Adequate. The informal rate by day needs a key and leave from elTOQUE ([letter 24](OUTREACH.md)) |
+| Burundi (BIF)      | 3,015, C     | No change, but the note now has the gap: about twice as much in July 2026                  | The market is about twice as dear                                                      | Blocked, see below                                                                               |
+| Eritrea (ERN)      | 15.18, D     | No change                                                                                  | Not known: claims run from 40% dearer to 7 times                                       | Blocked, see below                                                                               |
+
+- **Burundi:** the last clean figure is a premium, "raising the premium from 94.2 percent in April to 98.5 percent in July" (World Bank, [Macro Poverty Outlook, October 2026](https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-bdi.pdf), p. 2).
+  With July's official average of 2,988 (Frankfurter) that is about 5,930 francs (derived), but it is five months old. Newer figures, 6,200 to 6,300 in November and December 2026, are from traders of dollar tokens online:
+  [African Exponent](https://www.africanexponent.com/top-10-african-countries-where-the-dollar-costs-most-on-the-street-in-2026/) (6,227 on 14 November), which has since suspended its figures "while we review the terms of our market sources", and ETCurrency, all rights reserved.
+  Not used without the user's decision. The French Treasury has about 6,300 in a brief behind a bot check. The Burundian press (Iwacu, Yaga, Burundi Eco, SOS Médias, Jimbere) gave no dated rate for 2026.
+- **Eritrea:** no dated rate. [Afrique Finance](https://www.afriquefinance.com/en/eritrea-finance-overview.html) credits the African Development Bank with "an average premium of about 40%" (its interim strategy for 2025–2027, closed to programs, not read);
+  an [opposition paper of July 2026](https://eritreahagerey.com/wp-content/uploads/2026/07/The-Weaponization-of-Currency_An-Analysis-of-Monetary-Repression-in-Eritrea_Revised.pdf) reckons with 80 to 100 nakfa and names no source. BTI 2026 says only that there is a black market.
+  Searches in English, Tigrinya and Arabic found nothing else. The World Bank's outlook of October 2026 has no figure.
+- **Tried for all six and no use:** the World Bank's _Real Time Prices_ covers Ethiopia, Burundi and Burma, but its `exchange_rate_unofficial` is the official rate; it has nothing on the other three. The World Food Programme's files have no exchange rate for Burma, stop in April 2024 for Burundi, June 2025 for Ethiopia
+  and 2009 for Eritrea, and don't exist for Turkmenistan and Cuba. FEWS NET, Rate Sudan and elTOQUE's interface were not asked.
+- **Couldn't be read by a program:** the UNDP's profile for Ethiopia (403), The Irrawaddy and Mizzima (403), Burma's central bank (503), the French Treasury (bot check) and the African Development Bank (bot check).
+- **Letters drafted:** [OUTREACH](OUTREACH.md) rows 22 to 25.
+
+**Status:** still `blocked`, for Burundi and Eritrea only. Either would be unblocked by a dated rate from a named source; Burundi also by the user accepting the online traders' rate or the derived one at D.
 
 **North Korea, 2003–25, 2026-12-25 by Claude Code** (commit `R-008, R-021: …`): the won takes the market's rate in place of the official one: single reports for 2003–09 (D), averages read off charts for 2010 (D)
 and 2011–22 (C), and printed averages for 2023–25 (C). Sources: two publications of the Korea Development Institute ([m0-data-sources](m0-data-sources.md), "North Korea's markets"). The official figure is in each note.

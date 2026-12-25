@@ -32,6 +32,10 @@ investigation reports.
 | 19  | The British Museum                                                                                                                    | A photograph of its 20 gourdes note of 1871 (1984,0605.1302), which has none online, under its usual CC BY-NC-SA 4.0; the same licence for its photographs of the Transvaal £1 of 1866 (CIB.17435, assets 778095001 and 959598001), marked “not available for download”; and photographs of a Guizhou tax ingot of 1792 (1978,0636.189) and Azorean coins of 1795–96 (1933,0405.3 and C.162) | A museum's picture of the gourde of 1870–1872 in place of the one cut from Schaaf's book; the Transvaal pound's only picture; the Qing tael's and the Azorean real's 1700s | R-086             | The collection's image requests; [BACKLOG R-086](BACKLOG.md#r-086)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 20  | IMF (data questions) and World Bank (data help desk)                                                                                  | Where the factor of about 2,310.78 in Brazil's period-average exchange rates before June 1994 comes from, and whether they will be corrected                                                                                                                                                                                                                                                 | The cause of the 19% error in the IMF's and World Bank's rates; the app uses the central bank's and needs no change                                                        | R-012             | The IMF's data help, https://datahelp.imf.org, and the World Bank's, https://datahelpdesk.worldbank.org; draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 21  | Giesecke+Devrient Stiftung Geldscheinsammlung (Munich; Albert Pick's collection, formerly the HVB Stiftung's)                         | Whether it holds, and could put online under its usual CC BY-NC-ND 4.0, the British Solomon Islands notes of 1916–1932 (Pick 1–3), Haiti's 10 and 20 gourdes of 1871 (Pick 64 and 65) and the Gambia Currency Board's notes                                                                                                                                                                  | Own, free pictures for three of the currencies that have a stand-in or a fair-use picture                                                                                  | R-086             | The foundation's site, https://www.gi-de-stiftung.org/geldscheinsammlung/; its notes on bavarikon and KENOM already carry that licence                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 22  | Central Bank of Myanmar, Foreign Exchange Management Department                                                                       | Whether the market trading and dealers' rates on its site may be shown and stored with credit, and whether it publishes them as a file                                                                                                                                                                                                                                                       | A daily rate for the kyat, nearer the market's than the fixed 2,100 (about 3,660, where people pay about 5,400): a second choice after row 23                              | R-008             | The bank's site, https://www.cbm.gov.mm (503 to programs on 2026-12-25); draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 23  | DVB (Democratic Voice of Burma), the English and Burmese newsrooms                                                                    | Whether the line under its articles, "Exchange rate: $1 USD = … MMK", may be read once a month and shown with credit, and how DVB collects it                                                                                                                                                                                                                                                | A monthly market rate for the kyat (5,390 on 18 December 2026), in place of a World Bank figure twice a year                                                               | R-008             | The contact page of https://english.dvb.no; draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 24  | elTOQUE (Tasa Representativa del Mercado Informal)                                                                                    | A key for its rates interface, and leave to store and show the daily figure for the dollar, with credit                                                                                                                                                                                                                                                                                      | Cuba's informal rate by day; now the central bank's floating rate (about 4% lower) today, and yearly averages before                                                       | R-008             | The site's form for the interface; draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 25  | African Development Bank, the country office for Eritrea                                                                              | Where the premium of about 40% on Eritrea's parallel market, credited to its interim country strategy paper for 2025–2027, stands, what date it is for and how it was found                                                                                                                                                                                                                  | A first dated market rate for the nakfa (now official only, D)                                                                                                             | R-008             | [The paper](https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf), closed to programs: the user could open it first, and a letter may not be needed                                                                                                                                                                                                                                                                                                                                                                  |
 | 22  | Solomon Islands Historical Encyclopaedia (its editor)                                                                                 | A full-size copy of its picture of the British Solomon Islands 5 shillings of 1926 (D00000114), under the site's CC BY-NC-ND 3.0 Australia; the site's links to its larger files give 404                                                                                                                                                                                                    | A clear picture in place of the 150-pixel copy                                                                                                                             | R-086             | The site, https://www.solomonencyclopaedia.net/                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Drafts
@@ -143,6 +147,60 @@ To the IMF's and the World Bank's data help desks; the same text serves both. Fi
 >
 > With thanks,
 > [name, project role and contact]
+
+### 22. Central Bank of Myanmar (drafted 2026-12-25)
+
+To the Foreign Exchange Management Department. Fill in the sender before sending.
+
+> Subject: Permission to show the market trading rate of the kyat
+>
+> Dear Sir or Madam,
+>
+> We maintain ChronoFX, a free, non-commercial and open-source website that converts money across currencies and time and cites a
+> source for every figure. For the kyat we show the reference rate of 2,100 to the US dollar.
+>
+> Your website also publishes the rates of the online trading platform and of authorised dealers. May we store and show the daily
+> rate for the US dollar, with the credit you prefer? The figures would also be in the site's data files, which anyone can download.
+> Do you publish them as a file or through an interface that a program may read, and how often?
+>
+> With thanks,
+> [name, project role and contact]
+
+### 23. DVB (drafted 2026-12-25)
+
+To the editors. Fill in the sender before sending.
+
+> Subject: Permission to show DVB's exchange rate for the kyat
+>
+> Dear editors,
+>
+> We maintain ChronoFX, a free, non-commercial and open-source website that converts money across currencies and time and cites a
+> source for every figure. For the kyat we would like to show what people pay for a dollar.
+>
+> Your English articles end with a line such as "Exchange rate: $1 USD = 5,390 MMK". May our site read that line once a month and show
+> the figure and its date, with credit and a link to DVB? The figure would also be in the site's data files, which anyone can download.
+> Could you also tell us how the rate is collected: is it a buying or selling rate, and from which city?
+>
+> With thanks,
+> [name, project role and contact]
+
+### 24. elTOQUE (drafted 2026-12-25)
+
+To the team that runs the representative rate of the informal market. Fill in the sender before sending.
+
+> Asunto: Permiso para mostrar la tasa representativa del mercado informal
+>
+> Estimado equipo de elTOQUE:
+>
+> Mantenemos ChronoFX, un sitio web gratuito, no comercial y de código abierto que convierte dinero entre monedas y épocas y cita la
+> fuente de cada cifra. Para el peso cubano mostramos la tasa flotante del Banco Central y promedios anuales del mercado informal.
+>
+> ¿Podemos usar su interfaz para leer la tasa diaria del dólar, guardarla y mostrarla con crédito y un enlace a elTOQUE? Las cifras
+> estarían también en los archivos de datos del sitio, que cualquiera puede descargar. Si es posible, ¿cómo se obtiene una clave y qué
+> condiciones se aplican? También nos interesan los promedios de 2021 y 2022, para los que no hemos encontrado una cifra publicada.
+>
+> Muchas gracias,
+> [nombre, función en el proyecto y contacto]
 
 ## Sent and answered
 
