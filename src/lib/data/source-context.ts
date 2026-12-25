@@ -2952,9 +2952,9 @@ export const CONTEXT: Record<
 	'bis-cpi': {
 		group: 'prices',
 		tier: 'A',
-		tierNote: 'B before 1960; C for Britain 1661–1695, from five goods.',
+		tierNote: 'B before 1960.',
 		context:
-			'Long consumer price series (many from the 1900s–1920s), spliced onto the World Bank’s. Britain’s starts in 1661.'
+			'Long consumer price series (many from the 1900s–1920s), spliced onto the World Bank’s. Britain’s is used from 1871.'
 	},
 	'clio-cpi': {
 		group: 'prices',

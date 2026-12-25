@@ -8016,13 +8016,15 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect([1818, 1850, 1851].map((y) => tierAt(c, y))).toEqual(['D', 'D', 'C']);
 	});
 
-	it('names England’s harvest years by the year they end in, on both sides of 1661 (R-158)', () => {
+	it('names England’s harvest years by the year they end in, by one index from 1500 to 1870 (R-158, R-164)', () => {
 		const c = history.cpi.GB!;
 		const at = (y: number) => c.values[y - c.start]!;
 		const rate = (y: number) => 100 * (at(y) / at(y - 1) - 1);
 		near(rate(1660), -2.07, 0.01); // was −0.08
 		near(rate(1661), -0.08, 0.05); // was 16.97, the rise to 1661/2
-		near(rate(1662), 100 * (113 / 109 - 1), 1e-3); // Schumpeter's 1660/1 and 1661/2
+		near(rate(1662), 16.97, 1e-3); // Allen's 1661; Schumpeter's five goods have 3.7
+		near(rate(1760), -5.04, 0.01); // Allen's 1759, the last harvest year
+		near(rate(1761), -5.65, 0.01); // his 1761: calendar years from here
 		near(rate(1595), 41.14, 1e-3); // the harvest of 1594
 		expect(at(1500) / at(1499)).toBeGreaterThan(0.8);
 		// Clark's index (used only to check) has the 1650s and 1660s level, within 2%; we had the 1660s 18% dearer.
@@ -8031,9 +8033,10 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 				Array.from({ length: 10 }, (_, i) => Math.log(at(from + i))).reduce((a, b) => a + b) / 10
 			);
 		expect(Math.abs(mean(1661) / mean(1651) - 1)).toBeLessThan(0.08);
-		near(amount(run(1, 'GBP', 1600, 'GBP', 1900)), 1.88, 0.01); // was 2.16
-		near(amount(run(1, 'GBP', 1662, 'GBP', 1900)), 1.21, 0.01); // unchanged
-		// Five goods only to 1695.
+		// Schumpeter's index falls 19% from the 1660s to the 1710s; Clark's not at all, Phelps Brown and Hopkins's 2%.
+		expect(Math.abs(mean(1711) / mean(1661) - 1)).toBeLessThan(0.05);
+		near(amount(run(1, 'GBP', 1600, 'GBP', 1900)), 2.03, 0.01); // 1.88 by Schumpeter's index
+		near(amount(run(1, 'GBP', 1662, 'GBP', 1900)), 1.16, 0.01); // 1.21 by Schumpeter's
 		expect([1660, 1661, 1695, 1696].map((y) => tierAt(c, y))).toEqual(['C', 'C', 'C', 'B']);
 	});
 

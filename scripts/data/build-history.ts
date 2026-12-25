@@ -231,14 +231,7 @@ import {
 	CUBA_PRICES,
 	CUBA_PRICES_BEFORE_1898
 } from './sources/second-pass-prices.js';
-import {
-	CLIO_MOVED,
-	GB_FIVE_GOODS,
-	GB_FIVE_GOODS_NOTE,
-	IE_DROPPED,
-	movedYears,
-	redated
-} from './sources/clio-redated.js';
+import { CLIO_MOVED, GB_LONDON, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
@@ -2564,8 +2557,8 @@ async function main() {
 	const japan = await japanPrices();
 	/** Paris's prices before Clio Infra's France (sources/allen-unger.ts). */
 	const paris = await parisPrices();
-	/** The UK's prices 1770–1870 follow Clio Infra's rates, not BIS's (see below). */
-	const [GB_CLIO_FROM, GB_CLIO_TO] = [1770, 1870];
+	/** The UK's prices 1660–1870 follow Clio Infra's rates, not BIS's (see below). */
+	const [GB_CLIO_FROM, GB_CLIO_TO] = [GB_LONDON.years[0], 1870];
 	/** The UK from 1950: the ONS's own CPI, not the World Bank's (sources/ons.ts). */
 	const ukCpi = await onsCpi();
 	for (const e of economies) {
@@ -2582,11 +2575,9 @@ async function main() {
 		if (e === 'GB') {
 			// 1771–1870: Clio Infra's yearly rates, not BIS's level. BIS's UK series rises 1.17-fold
 			// over 1770–1870, where Clio's rises 1.54-fold and Feinstein's (in the Bank of England's
-			// long-run data, used only to check) 1.55-fold. Chained back from BIS's 1870, and the
-			// years before 1770 moved with it, so BIS keeps its shape there (where it, not Clio,
-			// matches the Bank's).
+			// long-run data, used only to check) 1.55-fold. Chained back from BIS's 1870.
+			// 1661–1769: the same rates, for another reason (GB_LONDON).
 			const rates = clioC.get('GB')!;
-			const old1770 = base.get(GB_CLIO_FROM)!.value;
 			let v = base.get(GB_CLIO_TO)!.value;
 			for (let y = GB_CLIO_TO; y > GB_CLIO_FROM; y--) {
 				const r = rates.get(y);
@@ -2595,14 +2586,13 @@ async function main() {
 				base.set(y - 1, {
 					value: v,
 					source: 'clio-cpi',
-					tier: 'B',
-					note: 'Clio Infra’s yearly inflation rates for 1771–1870, in place of the BIS series, which shows a quarter less inflation over that century than Clio’s or Feinstein’s.'
+					tier: y - 1 <= GB_LONDON.toC ? 'C' : 'B',
+					note:
+						y - 1 <= GB_LONDON.years[1]
+							? GB_LONDON.note
+							: 'Clio Infra’s yearly inflation rates for 1771–1870, in place of the BIS series, which shows a quarter less inflation over that century than Clio’s or Feinstein’s.'
 				});
 			}
-			for (const [y, p] of base)
-				if (y < GB_CLIO_FROM) base.set(y, { ...p, value: (p.value * v) / old1770 });
-			for (let y = GB_FIVE_GOODS[0]; y <= GB_FIVE_GOODS[1]; y++)
-				base.set(y, { ...base.get(y)!, tier: 'C', note: GB_FIVE_GOODS_NOTE });
 			// Linked to what comes before (BIS) at the ONS's first year, and replacing it from there.
 			const link = base.get(ONS_FROM)!.value / ukCpi.get(ONS_FROM)!.value;
 			for (const y of [...base.keys()]) if (y >= ONS_FROM) base.delete(y);
