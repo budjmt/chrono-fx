@@ -3594,6 +3594,13 @@ An independent check of the rates of R-014 and R-008, the moved years of R-156, 
 - **Notes:** Ethiopia and Cuba in 2025 say the rate was still rising after the months averaged; Valencia's name the years without a price of mutton; Clio Infra's moved years cite the UN's 14th issue for 1955 on, and say Managua's index to 1954 is of food.
 - **Pages:** Romania 1947 and Austria 1949–50 (BIS 1950, pp. 154 and 157), Czechoslovakia 1939 (p. 668), Belgium 1915–18 (vol. II, p. 18) and Danzig (vol. II, p. 34).
 
+## Cuba's prices in the notes of 1872–92, and what the notes were worth (2026-12-24, R-160, R-030)
+
+- **Prices, 1872–97 (C; 1896–97 D):** Santamaría García (2000), appendix 2, p. 374, "IP general", 1883–86 = 100: 32 goods bought by barracks, hospitals and towns, or quoted wholesale. It is in gold pesos (p. 349). For 1872–92 it is
+  multiplied by what a gold peso cost in the Banco Español's notes (`sources/cuba-notes.ts`; derived); from 1893 the peso is gold. Not joined to the food index from 1903.
+- **The notes, 1885–92, corrected:** Roldán's "Premio oro" (p. 118) is the price of 100 gold pesos from June 1885, not the premium, as the exchange of the notes at 249 for 100 shows (p. 146). The reasons are in
+  [BACKLOG.md, R-030](BACKLOG.md#r-030). In 1890 a pound cost 13.0 pesos, not 18.3.
+
 ## Sydney's prices, 1851–1900 (2026-12-24, R-159)
 
 - **The Bureau of Statistics' index for Sydney** (Year Book Australia 2003, table 28.4; Creative Commons) replaces Clio Infra's rates for 1851–1900, at C: one city, worked out in 1912 from newspapers. It covers groceries, dairy products, meat and

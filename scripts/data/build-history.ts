@@ -218,7 +218,12 @@ import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
-import { CO_PAPER, CO_PAPER_PRICES, CUBA_PRICES } from './sources/second-pass-prices.js';
+import {
+	CO_PAPER,
+	CO_PAPER_PRICES,
+	CUBA_PRICES,
+	CUBA_PRICES_BEFORE_1898
+} from './sources/second-pass-prices.js';
 import { CLIO_MOVED, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
@@ -2981,10 +2986,11 @@ async function main() {
 			for (const { year, index, tier, note } of PH_PESO_PRICES)
 				base.set(year, { value: (y1941 * index) / 100, source: 'bps-1945', tier, note });
 		}
-		// Cuba's food prices, 1903–57, apart from the deflator that starts in 1970 (R-007).
+		// Cuba's prices of 1872–97 in the money of the time (R-160) and its food prices of 1903–57 (R-007),
+		// apart from each other and from the deflator that starts in 1970.
 		if (e === 'CU') {
-			splits.push(Math.min(...base.keys()));
-			for (const { year, value, tier, note } of CUBA_PRICES)
+			splits.push(CUBA_PRICES[0]!.year, Math.min(...base.keys()));
+			for (const { year, value, tier, note } of [...CUBA_PRICES_BEFORE_1898, ...CUBA_PRICES])
 				base.set(year, { value, source: 'santamaria-2000', tier, note });
 		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.

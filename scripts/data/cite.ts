@@ -7401,7 +7401,7 @@ export const BOOKS = {
 		file: '.cache/books/decorso-2018.pdf',
 		offset: -8
 	},
-	// R-007: Cuba's food prices, 1903–57.
+	// R-007, R-160: Cuba's prices, 1872–97, and its food prices, 1903–57.
 	'santamaria-2000': {
 		citation:
 			'Santamaría García, A. (2000). Precios y salarios reales en Cuba, 1872–1914. Revista de Historia Económica 18 (2), 339–376',

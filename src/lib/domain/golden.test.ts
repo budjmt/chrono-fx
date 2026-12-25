@@ -7798,6 +7798,25 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(at('CU', 1932).tier).toBe('D');
 	});
 
+	it('gives Cuba’s prices of 1872–97 in the money of the time (R-160)', () => {
+		// Santamaría's index in gold pesos: 132.6, 131.2, 92, 86.9, 89.2 and 85.3 in 1872, 1874, 1890, 1892, 1893
+		// and 1897. A gold peso cost 1.14, 2.355, 2.425 and 2.51 pesos in notes in the first four.
+		const rise = (a: number, b: number) => amount(run(1, 'CUP', a, 'CUP', b, 'itc'));
+		near(rise(1872, 1874), (131.2 * 2.355) / (132.6 * 1.140625), 1e-4);
+		near(rise(1874, 1890), (92 * 2.425) / (131.2 * 2.355), 1e-4);
+		expect(run(1, 'CUP', 1874, 'CUP', 1890, 'itc')).toMatchObject({ tier: 'C' });
+		// The notes gave way to the gold peso, at 249 for 100.
+		near(rise(1892, 1893), 89.2 / (86.9 * 2.51), 1e-4);
+		near(rise(1893, 1897), 85.3 / 89.2, 1e-4);
+		expect(run(1, 'CUP', 1893, 'CUP', 1897, 'itc')).toMatchObject({ tier: 'D' });
+		// Prices and rates are in the same money: in pounds they fall as they do in gold.
+		const pounds = (y: number) => 1 / amount(run(1, 'GBP', y, 'CUP', y));
+		near(rise(1874, 1893) * (pounds(1893) / pounds(1874)), 89.2 / 131.2, 1e-3);
+		// Nothing joins them to the food prices from 1903.
+		expect(run(1, 'CUP', 1890, 'CUP', 1930, 'itc').ok).toBe(false);
+		expect(history.cpi.CU!.breaks).toEqual([1903, 1970]);
+	});
+
 	it('gives Colombia’s paper peso prices in paper, 1886–1905 (R-007)', () => {
 		expect(history.economies['CO-PAP']).toEqual({ name: 'Colombia in paper pesos' });
 		// Pardo's index: 65.58 in 1886, 103.25 in 1898, 1,672 in 1902.

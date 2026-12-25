@@ -2543,9 +2543,10 @@ export const CONTEXT: Record<
 	'santamaria-2000': {
 		group: 'prices',
 		tier: 'C',
-		tierNote: 'D for 1932, whose fall nothing independent confirms.',
+		tierNote:
+			'D for 1896 and 1897, when the war’s notes passed beside gold and silver, and for 1932, whose fall nothing independent confirms.',
 		context:
-			'Food prices in Cuba from 1903 to 1957: an index by Zanetti and García Álvarez, printed by Santamaría. They don’t say how they made it. Clio Infra’s rates for Cuba repeat it, without 1903, 1935 and 1936.'
+			'Prices in Cuba from 1872 to 1897, from what institutions and wholesalers paid for 32 goods: Santamaría’s own index, in gold pesos, turned here into the bank notes people used until 1892. Then food prices from 1903 to 1957: an index by Zanetti and García Álvarez, printed by Santamaría. They don’t say how they made it. Clio Infra’s rates for Cuba repeat it, without 1903, 1935 and 1936.'
 	},
 	'meisel-1994': {
 		group: 'prices',

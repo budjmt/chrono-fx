@@ -1659,7 +1659,8 @@ export const SOURCES: Record<string, Source> = {
 			date: '2000',
 			title: 'Precios y salarios reales en Cuba, 1872–1914',
 			container: 'Revista de Historia Económica 18 (2)',
-			detail: 'Appendix 2, pp. 374–376, “IP alimentación”, from Zanetti and García Álvarez (1976)',
+			detail:
+				'Appendix 2, pp. 374–376: “IP general” for 1872–97, and “IP alimentación” from 1903, from Zanetti and García Álvarez (1976)',
 			url: 'https://e-archivo.uc3m.es/handle/10016/2146'
 		}
 	},

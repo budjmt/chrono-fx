@@ -495,7 +495,7 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
 - **Cuba, 1903–57:** Clio Infra's two runs are one printed index, of food: Zanetti and García Álvarez (1976, p. 433), in Santamaría (2000), appendix 2. The table also has 1903, 1935 and 1936, so the two runs are now one.
   1932 has no second series.
 - **Colombia's paper peso, 1886–1905:** it used the coin's prices, which fell in 1902 while paper prices quadrupled. It now has its own (`CO-PAP`), Pardo's index in Meisel (1994), p. 185: C, and D from 1900. The coin keeps Clio Infra's.
-- **Proposed, not done:** Santamaría's own index for 1872–97 is in gold pesos, while the app's Cuban money of 1872–92 is the bank's notes. It would have to be turned into notes by the gold premium (derived).
+- **Santamaría's own index for 1872–97** is in gold pesos, while the app's Cuban money of 1872–92 is the bank's notes: done in [R-160](#r-160).
 - **Dead ends.** Thailand: Ingram's book is lending only, Owen stops in 1914, and theses at Boston and Thammasat have no price for 1930–31. Cuba: _Problems of the New Cuba_ (1935) has no index, the USDA's Cuban figures are
   quantities, and the League's yearbooks have no prices for Havana. Venezuela: the League, Astorga (2007) and Baptista have none. Colombia: none in coin.
 - **What is left:** Cuba 1932, Greece 1902 and Colombia 1902.
@@ -6759,6 +6759,14 @@ Santamaría García (2000), appendix 2, has a price index for 1872–97 in gold 
 
 - **Question:** can the index be turned into notes by a yearly gold premium, and is that premium printed anywhere?
 - **Acceptance:** S1–S5; the premium cited for each year used; the result marked derived; years without a premium left out.
+- **Built 2026-12-24 by Claude Code** (commit `R-160: …`): 1872–97, C (1896–97 D), read from the page image of p. 374. The general index is used (32 goods and housing), not the food column.
+  - **The premium** is Roldán's, which the rates already use: June and December of each year (Cuadros IV.2 and VI.1, pp. 74 and 118), and Havana's telegraphed quotations for 1883. Every year of 1872–92 has one. Its
+    reading for 1885–92 was wrong and was corrected first ([R-030](#r-030)).
+  - **The money:** Santamaría's prices are in gold pesos because his sources give them so (p. 349). Shops sold for notes (Roldán, p. 138) until these were withdrawn in 1892. After that wholesale trade was in gold and shops sold for
+    silver, below gold (p. 150). The app's peso of 1893–98 is the gold one, so 1893–97 take the index as printed. The step of 1893, 218 to 89, is the change of money at the decree's 249 to 100.
+  - **Not joined to 1903.** He prints both indices on one base, by comparing prices in 1914 (p. 348), but doesn't say in which money, and Cuba had none of its own in 1899–1914.
+  - **Dead ends:** no month or yearly mean of the premium was found. The Library of Congress's newspapers, which gave 1883, returned errors on 24 December (503), so 1885–91 have no outside check of the
+    premium. A few telegrams headed "Spanish gold" would give one.
 
 <a id="r-161"></a>
 

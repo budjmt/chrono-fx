@@ -5,6 +5,7 @@
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, type Citation } from '../cite.js';
+import { CUBA_NOTES } from './cuba-notes.js';
 import type { YearbookCpi } from './un-yearbooks.js';
 
 /**
@@ -92,7 +93,6 @@ export const BULGARIA_1952: YearbookCpi = {
  * his own base (read from the page images). Clio Infra's Cuban rates come from it: they repeat its changes to a point in
  * 1904–34 and 1937–57. The table has 1935 and 1936 too, so the two runs are one. Its authors don't say how it was made
  * (Santamaría, p. 341). Its fall in 1932 is 22.5%, on which nothing independent was found.
- * His own index for 1872–1897 is in gold pesos, not the notes of the time, and isn't used.
  */
 const CUBA_FOOD = [
 	72.4, 76.7, 79.3, 81.2, 80.9, 85.2, 85.5, 80.1, 79.3, 78.5, 81.9, 82.5, 80.8, 84.8, 92.6, 108.5,
@@ -130,11 +130,51 @@ export const CO_PAPER_PRICES: { year: Year; value: number; tier: Tier; note: str
 	})
 );
 
+/**
+ * Cuba, 1872–1897 (R-160): Santamaría's own general index of 32 goods and housing, 1883–86 = 100, read from the page image.
+ * He gives it in gold pesos: "Expresamos los precios en pesos oro, pues es una moneda estable" (p. 349). The app's peso of
+ * 1872–92 is the Banco Español's notes, which retailers sold in (Roldán, p. 138), so those years are multiplied by what a
+ * gold peso cost in notes, as in the rates (cuba-notes.ts; derived). From 1893 the peso is gold in both.
+ *
+ * Not joined to the food index from 1903, though he prints both on one base: there was no Cuban money in 1899–1914, and he
+ * doesn't say in which money he compared them in 1914 (p. 348).
+ */
+const CUBA_GOLD = [
+	132.6, 130.1, 131.2, 128.3, 125.8, 121.2, 121.5, 112.6, 112.7, 106.9, 104.2, 106.4, 103.6, 95.6,
+	94.5, 92.7, 88.9, 88.4, 92.0, 86.1, 86.9, 89.2, 86.8, 79.4, 83.0, 85.3
+];
+const CUBA_GENERAL = book('santamaria-2000', 374, ['general (1872-1897)', '132,6']);
+export const CUBA_PRICES_BEFORE_1898: { year: Year; value: number; tier: Tier; note: string }[] =
+	CUBA_GOLD.map((gold, i) => {
+		const year = 1872 + i;
+		const notes = CUBA_NOTES[year];
+		return {
+			year,
+			value: gold * (notes ?? 1),
+			// The rate's own tier: in 1896–97 the war's notes and silver passed beside gold.
+			tier: year >= 1896 ? 'D' : 'C',
+			note: `${
+				notes
+					? `Prices in the Banco Español’s notes: an index in gold pesos, ${gold}, times the ${notes.toFixed(2)} pesos in notes that a gold peso cost (derived).`
+					: 'Prices in gold pesos, the notes having been withdrawn. Shops sold for silver, which passed below gold.'
+			} From what institutions and wholesalers paid, for 32 goods. Nothing joins these prices to those from 1903. ${citeText(CUBA_GENERAL)}`
+		};
+	});
+
 export const SECOND_PASS_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'CPI CU 1903–1957 (Santamaría)', cite: SANTAMARIA },
 	{
 		label: 'CPI CU 1903–1957 (how it was made)',
 		cite: book('santamaria-2000', 341, 'los autores no detallan cómo fue')
+	},
+	{ label: 'CPI CU 1872–1897 (Santamaría)', cite: CUBA_GENERAL },
+	{
+		label: 'CPI CU 1872–1897 (in gold pesos)',
+		cite: book('santamaria-2000', 349, 'Expresamos los precios en pesos oro')
+	},
+	{
+		label: 'CPI CU 1872–1892 (retail in notes)',
+		cite: book('roldan-2004', 138, 'sacciones al menudeo se realizaban en esa especie')
 	},
 	{ label: 'CPI CO-PAP 1886–1905 (Meisel)', cite: MEISEL },
 	{
