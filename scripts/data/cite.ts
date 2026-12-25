@@ -2132,6 +2132,30 @@ export const DOCS: Record<
 		text: 'https://archive.org/download/in.ernet.dli.2015.43819/2015.43819.People-Of-Tibet_djvu.txt'
 	},
 	// Haiti's gourde (sources/haiti-fx.ts): the consuls' answers to the Mint's yearly questions.
+	'mint-haiti-1897': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1898), “Haiti. Answers to interrogatories, 1897”',
+		url: 'https://archive.org/details/annualreportofdi1898unit',
+		text: 'https://archive.org/download/annualreportofdi1898unit/annualreportofdi1898unit_djvu.txt'
+	},
+	'mint-haiti-1898': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1899), “Haiti. Answers to interrogatories, 1898”',
+		url: 'https://archive.org/details/annualreportofdi1899unit_b7i3',
+		text: 'https://archive.org/download/annualreportofdi1899unit_b7i3/annualreportofdi1899unit_b7i3_djvu.txt'
+	},
+	'mint-haiti-1899': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1900), “Haiti. Answers to interrogatories, 1899”',
+		url: 'https://archive.org/details/annualreportofdi1900unit',
+		text: 'https://archive.org/download/annualreportofdi1900unit/annualreportofdi1900unit_djvu.txt'
+	},
+	'mint-haiti-1902': {
+		citation:
+			'United States, Director of the Mint, Annual Report (1903), “Haiti: letter of the consulate-general, 2 October 1903”',
+		url: 'https://archive.org/details/annualreportofdi1903unit',
+		text: 'https://archive.org/download/annualreportofdi1903unit/annualreportofdi1903unit_djvu.txt'
+	},
 	'mint-haiti-1904': {
 		citation:
 			'United States, Director of the Mint, Annual Report (1905), “Haiti. Answers to interrogatories, 1904”',
@@ -2191,6 +2215,23 @@ export const DOCS: Record<
 			'United States, Director of the Mint, Annual Report (1914), “Haiti. Answers to interrogatories, 1913”',
 		url: 'https://archive.org/details/annualreportofdi1914unit_s5p7',
 		text: 'https://archive.org/download/annualreportofdi1914unit_s5p7/annualreportofdi1914unit_s5p7_djvu.txt'
+	},
+	'mint-haiti-1915': {
+		citation: 'United States, Director of the Mint, Annual Report (1916), “Haiti”, p. 93',
+		url: 'https://archive.org/details/annualreportofdi1916unit_k0l2',
+		text: 'https://archive.org/download/annualreportofdi1916unit_k0l2/annualreportofdi1916unit_k0l2_djvu.txt'
+	},
+	'mint-haiti-1917': {
+		citation: 'United States, Director of the Mint, Annual Report (1918), “Haiti”, p. 168',
+		url: 'https://archive.org/details/annualreportofdi1918unit_x2e4',
+		text: 'https://archive.org/download/annualreportofdi1918unit_x2e4/annualreportofdi1918unit_x2e4_djvu.txt'
+	},
+	'frus-1914-519': {
+		citation:
+			'US Department of State, Foreign Relations of the United States 1914, document 519 (the American minister in Haiti, 9 June 1914)',
+		url: 'https://history.state.gov/historicaldocuments/frus1914/d519',
+		text: 'https://history.state.gov/historicaldocuments/frus1914/d519',
+		html: true
 	},
 	'frus-1919-v2-314': {
 		citation:

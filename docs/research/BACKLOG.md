@@ -1456,7 +1456,7 @@ and `curation.ts`. † read in the text layer only.
 | Currency             | Code    | Years     | Value                                                            | Tier    | Source                                                           |
 | -------------------- | ------- | --------- | ---------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
 | Ragusan perpera      | `X-XRP` | 1331–1808 | 2 to the Venetian ducat in 1331, 30 in 1808 (12 dinars each)     | C       | Živković 1985, pp. 33–34; Vinaver 1959 and 1962                  |
-| Yugolira (Zone B)    | `X-YUL` | 1945–1949 | par with the Italian lira in 1945; worth two from October 1946   | C, B    | _The World Today_, October 1952, p. 432 †; Bolzon 2014, p. 119 † |
+| Lira B, "yugolira"   | `X-YUL` | 1945–1949 | par with the Italian lira in 1945; worth two from October 1946   | C, B    | _The World Today_, October 1952, p. 432 †; Bolzon 2014, p. 119 † |
 | Baroda rupee         | `X-INS` | 1883–1901 | 1.16 to the British rupee in 1883, 1.165 to 1895, 1.3 in 1900–01 | C, D, B | Bombay Gazetteer VII, p. 135 †; Baroda Gazetteer 1923, p. 360 †  |
 | Kashmir chilki rupee | `X-INJ` | 1897–1898 | 1.69 to the British rupee (called in at 59 for 100)              | C       | Daily Excelsior, 2024 †; Imperial Gazetteer 1909, p. 75 †        |
 

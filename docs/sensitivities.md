@@ -100,7 +100,7 @@ Pages opened on 2026-12-24.
 - **Cyprus:** the Security Council considered the Turkish Cypriot declaration of 1983 "legally invalid" ([S/RES/541](https://www.hamamoto.law.kyoto-u.ac.jp/kogi/siryo/1983_Sres541e_Cyprus.pdf)).
 - **Kosovo:** Serbia speaks of "the unilaterally declared independence of 'Kosovo'" ([foreign ministry](https://mfa.gov.rs/en/press-service/statements/statement-ministry-foreign-affairs-2)).
 - **Somaliland:** Israel's recognition in December 2025 was condemned by regional blocs ([Al Jazeera](https://www.aljazeera.com/news/2025/12/27/israels-recognition-of-somaliland-slammed-across-world-capitals)).
-- **Yugolira** (`X-YUL`): Bolzon (2014, p. 119, n. 239) calls "jugolira" an "appellativo dispregiativo" for the Lira Triestina or Lira B, though elsewhere the commoner name. Raised by a reviewer on 2026-12-25; whether to rename the entry is the user's to decide.
+- **Lira B** (`X-YUL`): called "Yugolira" until 2026-12-25. Bolzon (2014, p. 119, n. 239) calls "jugolira" an "appellativo dispregiativo" for the Lira Triestina or Lira B, though elsewhere the commoner name. Raised by a reviewer; the user decided the same day to rename the entry "Lira B (Yugoslav zone of Trieste)" and keep the old name for search.
 - **Transnistria:** its bank writes "Pridnestrovian ruble" ([bank](https://www.cbpmr.net/?lang=en)).
 - **Pictures for Transnistria and Kashmir** (added 2026-12-25 after a reviewer's check, not yet seen by the user): every Transnistrian coupon note
   shows Suvorov, as a portrait or his statue in Tiraspol; the one shown has the statue. The notes of 2007 shown are those with Shevchenko and Cantemir. Odesa's

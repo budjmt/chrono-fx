@@ -1,5 +1,5 @@
 /**
- * Haiti's paper gourde, 1890–1918, from the premium on American gold. Until 2026-12-25 the app had the
+ * Haiti's paper gourde, 1890–1918, mostly from the premium on American gold. Until 2026-12-25 the app had the
  * legal par of 5 francs for these years.
  *
  * The US Mint asked every country for the year's "premium on gold". Its answers mean what they say: a
@@ -9,9 +9,11 @@
  * the gourde that August at "about 19 cents", 5.3 to the dollar, where the year's average premium is 433%.
  * The Statesman's Year-Book of 1913 differs: "at present about 1s. 4d.", 3 to the dollar.
  *
- * Before 1904 the premiums are the US consuls', read on the page images. The report from Port-au-Prince has a
- * table for 1890–96; the consul at Cape Haitien has 17, 13, 18, 22 and 39% for 1892–96. Nothing usable was
- * found for 1884–89, 1902, 1903 ("from 150 to 600 per cent"), 1914 or 1915.
+ * The Mint's own answers start in 1897. They were read on the page images for 1897–1902 and 1915–18. Those for
+ * 1890–96 and 1901 are the US consuls': the report from Port-au-Prince has a table for 1890–96, which the
+ * National Bank of Haiti's (Mint report of 1900, p. 373) repeats except for 37½ in 1896; the consul at Cape
+ * Haitien has 17, 13, 18, 22 and 39% for 1892–96. 1914 is one dispatch. Nothing usable was found for 1884–89 or
+ * 1903 ("from 150 to 600 per cent").
  */
 import { citeText, doc, read, type Citation } from '../cite.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
@@ -25,6 +27,14 @@ export const FIVE_GOURDES: Citation = doc(
 const BURNED = doc('mint-haiti-1905', '1,312,344 gourdes, about $223,000 American gold');
 
 const MINT: [year: number, premium: number, quote: string][] = [
+	[1897, 72, 'Gold is at a premium of 72 per cent'],
+	[1898, 148, 'Highest, 191 per cent; lowest, 109 per cent; average, 148 per cent'],
+	[1899, 172.25, 'Highest, 186; lowest, 140; average, 172'],
+	[
+		1902,
+		138,
+		'The national currency is subject to great fluctuations, averaging last year 138 per cent'
+	],
 	[1904, 400, 'Highest, 610; lowest, 135; average, 400 per cent'],
 	[1905, 522.5, 'Highest premium was 595 per cent ; lowest, 450 per cent; average, 522'],
 	[1906, 433, 'with an average premium of 433 per cent'],
@@ -33,7 +43,8 @@ const MINT: [year: number, premium: number, quote: string][] = [
 	[1909, 525, 'Premium on gold during 1909: Highest, 610; lowest, 375'],
 	[1910, 429, 'Average 429'],
 	[1911, 345.29, 'Average 345.29'],
-	[1913, 325, 'average premium, 325 per cent']
+	[1913, 325, 'average premium, 325 per cent'],
+	[1915, 578.6, 'highest 870 per cent, lowest 430 per cent, and average 578.6 per cent']
 ];
 
 const rate = (premium: number) => 1 + premium / 100;
@@ -71,33 +82,41 @@ const TABLE_1896 = consuls(
 	757,
 	'The average rate of exchange on Europe and the United States is as follows (in favor of gold)'
 );
-const HALF_1897 = consuls(
-	'1896 and 1897',
-	'commercialrelat15unkngoog',
-	750,
-	758,
-	'For the first six months of 1897, the average has been 60 per cent.'
+/** Mint reports whose scanned text is too poor to check by machine; read on the page images. */
+const mintPage = (report: number, page: number, item: string, leaf: number, quote: string) =>
+	read(
+		`United States, Director of the Mint, Annual Report (${report}), p. ${page}, Haiti`,
+		`https://archive.org/details/${item}/page/n${leaf}`,
+		quote
+	);
+const YEAR_1900 = mintPage(
+	1901,
+	314,
+	'annualreportofdi1901unit_h3l5',
+	319,
+	'American gold, October, 81½ per cent; June, 148 per cent; average, 112 per cent.'
 );
-const YEAR_1898 = consuls(
-	'1898',
-	'commercialrelat06unkngoog',
-	750,
-	760,
-	'reaching the high-water mark of 205 per cent at the end of April'
+const YEAR_1916 = mintPage(
+	1917,
+	164,
+	'annualreportofdi1917unit_x6g6',
+	171,
+	'Highest, 480 per cent; lowest, 360 per cent: average, 411 per cent.'
 );
-const YEAR_1899 = consuls(
-	'1899',
-	'commercialrelat05unkngoog',
-	540,
-	546,
-	'the premium on gold varying from day to day anywhere within the limits of 125 and 200 per cent'
+const YEAR_1918 = mintPage(
+	1919,
+	169,
+	'annualreportofdi1919unit',
+	174,
+	'The premium on gold for 1918 was: Highest, 400 per cent; lowest, 300 per cent; average, 350 per cent.'
 );
-const YEAR_1900 = consuls(
-	'1901',
-	'commercialrelat02unkngoog',
-	580,
-	587,
-	'went up, and keeps at 150 per cent, more or less'
+const JUNE_1914 = doc(
+	'frus-1914-519',
+	'one and one-half million gourdes, representing in American gold at the prevailing rate of exchange (viz 380 premium) about $312,500'
+);
+const YEAR_1917 = doc(
+	'mint-haiti-1917',
+	'The premium on gold for 1917 was 400 per cent. The actual currency of the country is the paper gourde, which exchanges at 5 for 1'
 );
 const YEAR_1901 = consuls(
 	'1901',
@@ -105,11 +124,6 @@ const YEAR_1901 = consuls(
 	574,
 	581,
 	'This year, the average rate of premium has been 125 per cent'
-);
-const FIVE_1916 = inquiry(
-	414,
-	422,
-	'Exchange between gourdes and gold now 5 to 1, and effort will be made to hold it there.'
 );
 const FIVE_SINCE = inquiry(
 	655,
@@ -142,32 +156,11 @@ export const HAITI_FX: GapYearRate[] = [
 		)
 	),
 	row(
-		1897,
-		1.7,
-		'us-consuls-haiti',
-		'D',
-		`About 1.7 paper gourdes to the dollar (derived): gold was at a premium of 60% on average to June, then 75% at the start of October and 92% at the end of December. ${citeText(HALF_1897)}`
-	),
-	row(
-		1898,
-		2.4,
-		'us-consuls-haiti',
-		'D',
-		`About 2.4 paper gourdes to the dollar (derived), a rough average: the premium on gold was 95% at the end of January, 205% at the end of April, 145% at the end of June and about 100% in November. ${citeText(YEAR_1898)}`
-	),
-	row(
-		1899,
-		2.6,
-		'us-consuls-haiti',
-		'D',
-		`About 2.6 paper gourdes to the dollar (derived), the middle of the year’s range. ${citeText(YEAR_1899)}`
-	),
-	row(
 		1900,
-		2.5,
-		'us-consuls-haiti',
-		'D',
-		`About 2.5 paper gourdes to the dollar (derived). The report, of August 1901, covers the time since December 1899. ${citeText(YEAR_1900)}`
+		rate(112),
+		'us-mint-haiti',
+		'C',
+		`${rate(112).toFixed(2)} paper gourdes to the dollar (derived): American gold was at an average premium of 112% in the year. ${citeText(YEAR_1900)}`
 	),
 	row(
 		1901,
@@ -192,30 +185,45 @@ export const HAITI_FX: GapYearRate[] = [
 		'D',
 		`4.5 paper gourdes to the dollar, the rate at which Haiti’s money law of 1913 withdrew them. No average for 1912 was found; those of 1911 and 1913 are 4.45 and 4.25. ${citeText(LAW_1913)}`
 	),
-	...[1916, 1917, 1918].map((year) =>
-		row(
-			year,
-			5,
-			'us-senate-haiti-1922',
-			'C',
-			`Five gourdes to the dollar, the rate American officers set after the United States occupied Haiti in 1915. ${
-				year === 1916
-					? citeText(FIVE_1916)
-					: `The evidence is the occupiers’ own: a Marine general told the Senate that it had held since, with little change. ${citeText(FIVE_SINCE)}`
-			}`
-		)
+	row(
+		1914,
+		rate(380),
+		'us-state-haiti-1914',
+		'D',
+		`${rate(380).toFixed(2)} paper gourdes to the dollar (derived), on one day, 9 June 1914: gold was at a premium of 380%, and the American minister put 1½ million gourdes at $312,500. ${citeText(JUNE_1914)}`
+	),
+	row(
+		1916,
+		rate(411),
+		'us-mint-haiti',
+		'C',
+		`${rate(411).toFixed(2)} paper gourdes to the dollar (derived): gold was at an average premium of 411% in the year. ${citeText(YEAR_1916)}`
+	),
+	row(
+		1917,
+		5,
+		'us-senate-haiti-1922',
+		'C',
+		`Five gourdes to the dollar, the rate American officers set after the United States occupied Haiti in 1915. A Marine general told the Senate that it had held since, with little change. ${citeText(FIVE_SINCE)} The US Mint has the same rate for the year. ${citeText(YEAR_1917)}`
+	),
+	row(
+		1918,
+		rate(350),
+		'us-mint-haiti',
+		'D',
+		`${rate(350).toFixed(2)} paper gourdes to the dollar (derived): gold was at an average premium of 350%, between 300 and 400%. A Marine general told the Senate that the rate had stayed at about five. ${citeText(YEAR_1918)}`
 	)
 ];
 
 export const HAITI_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'HTG 1890–96', cite: TABLE_1896 },
-	{ label: 'HTG 1897', cite: HALF_1897 },
-	{ label: 'HTG 1898', cite: YEAR_1898 },
-	{ label: 'HTG 1899', cite: YEAR_1899 },
 	{ label: 'HTG 1900', cite: YEAR_1900 },
 	{ label: 'HTG 1901', cite: YEAR_1901 },
-	{ label: 'HTG 1916', cite: FIVE_1916 },
-	{ label: 'HTG 1917–18', cite: FIVE_SINCE },
+	{ label: 'HTG 1914', cite: JUNE_1914 },
+	{ label: 'HTG 1916', cite: YEAR_1916 },
+	{ label: 'HTG 1917', cite: FIVE_SINCE },
+	{ label: 'HTG 1917, the Mint', cite: YEAR_1917 },
+	{ label: 'HTG 1918', cite: YEAR_1918 },
 	{ label: 'HTG 1905, the gourdes burned', cite: BURNED },
 	{ label: 'HTG 1912', cite: LAW_1913 },
 	{ label: 'HTG 1919', cite: FIVE_GOURDES },

@@ -325,6 +325,7 @@ const SHORT: Record<string, string> = {
 	'cia-north-korea-1957': 'the CIA',
 	'us-mint-haiti': 'the US Mint',
 	'us-consuls-haiti': 'the US consuls in Haiti',
+	'us-state-haiti-1914': 'the US minister in Haiti',
 	'us-senate-haiti-1922': 'the US Senate’s inquiry',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'zunino-2009': 'Zunino (2009)',

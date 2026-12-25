@@ -2413,42 +2413,56 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'us-mint-haiti': {
 		id: 'us-mint-haiti',
-		name: 'US Director of the Mint, annual reports 1905–1914: the premium on gold in Haiti',
+		name: 'US Director of the Mint, annual reports 1898–1919: the premium on gold in Haiti',
 		url: 'https://archive.org/details/annualreportofdi1909unit',
 		license: 'US federal government publication (public domain)',
 		ref: {
 			type: 'report',
 			author: 'United States, Director of the Mint',
 			title: 'Annual Report of the Director of the Mint',
-			detail: '1905–1914: “Haiti. Answers to interrogatories”, for 1904–1911 and 1913',
+			detail: '1898–1919: Haiti, for 1897–1900, 1902, 1904–1913, 1915, 1916 and 1918',
 			url: 'https://archive.org/details/annualreportofdi1909unit'
 		}
 	},
 	'us-consuls-haiti': {
 		id: 'us-consuls-haiti',
-		name: 'US consuls in Haiti, in Commercial Relations of the United States 1896–1901: the premium on gold',
+		name: 'US consuls in Haiti, in Commercial Relations of the United States, 1896–97 and 1901: the premium on gold',
 		url: 'https://archive.org/details/commercialrelat15unkngoog/page/n757',
 		license: 'US federal government publication (public domain)',
 		ref: {
 			type: 'report',
 			author: 'US Department of State',
 			title: 'Commercial Relations of the United States with Foreign Countries',
-			detail: '1896 and 1897, 1898, 1899 and 1901, vol. I: Haiti',
+			detail: '1896 and 1897, and 1901, vol. I: Haiti',
 			url: 'https://archive.org/details/commercialrelat15unkngoog/page/n757'
+		}
+	},
+	'us-state-haiti-1914': {
+		id: 'us-state-haiti-1914',
+		name: 'US minister in Haiti, dispatch of 9 June 1914 (Foreign Relations of the United States)',
+		url: 'https://history.state.gov/historicaldocuments/frus1914/d519',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			date: '1914',
+			author: 'US Department of State',
+			title: 'Papers Relating to the Foreign Relations of the United States, 1914',
+			detail: 'document 519',
+			url: 'https://history.state.gov/historicaldocuments/frus1914/d519'
 		}
 	},
 	'us-senate-haiti-1922': {
 		id: 'us-senate-haiti-1922',
 		name: 'US Senate inquiry into the occupation of Haiti (1922): five gourdes to the dollar',
-		url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n422',
+		url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n663',
 		license: 'US federal government publication (public domain)',
 		ref: {
 			type: 'report',
 			date: '1922',
 			author: 'US Senate',
 			title: 'Inquiry into Occupation and Administration of Haiti and Santo Domingo',
-			detail: 'pp. 414 and 655',
-			url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n422'
+			detail: 'p. 655',
+			url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n663'
 		}
 	},
 	'cia-north-korea-1957': {
@@ -2482,7 +2496,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'world-today-1952': {
 		id: 'world-today-1952',
-		name: 'The World Today, October 1952: the yugolira in Italian lire',
+		name: 'The World Today, October 1952: the lira of Trieste’s Yugoslav zone in Italian lire',
 		url: 'https://archive.org/details/sim_world-today_1952-10_8_10',
 		license:
 			'© Royal Institute of International Affairs; figures cited as facts, with short quotes',

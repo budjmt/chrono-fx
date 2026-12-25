@@ -9221,15 +9221,23 @@ describe('golden: Haiti’s paper gourde, 1890–1919 (2026-12-25)', () => {
 			[1890, 1.1875, 'C'],
 			[1895, 1.2, 'C'],
 			[1896, 1.39, 'C'],
-			[1898, 2.4, 'D'],
+			[1897, 1.72, 'C'],
+			[1898, 2.48, 'C'],
+			[1899, 2.7225, 'C'],
+			[1900, 2.12, 'C'],
 			[1901, 2.25, 'D'],
+			[1902, 2.38, 'C'],
 			[1904, 5, 'C'],
 			[1905, 6.225, 'C'],
 			[1908, 7.42, 'C'],
 			[1911, 4.4529, 'C'],
 			[1912, 4.5, 'D'],
 			[1913, 4.25, 'C'],
-			[1916, 5, 'C'],
+			[1914, 4.8, 'D'],
+			[1915, 6.786, 'C'],
+			[1916, 5.11, 'C'],
+			[1917, 5, 'C'],
+			[1918, 4.5, 'D'],
 			[1919, 5, 'B']
 		] as const) {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
@@ -9239,7 +9247,7 @@ describe('golden: Haiti’s paper gourde, 1890–1919 (2026-12-25)', () => {
 	});
 
 	it('shows the years between known rates as orders of magnitude at best', () => {
-		for (const year of [1886, 1903, 1915]) {
+		for (const year of [1886, 1903]) {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
 			expect(!r.ok || r.tier === 'E', String(year)).toBe(true);
 		}

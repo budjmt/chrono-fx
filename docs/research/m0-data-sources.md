@@ -4254,18 +4254,35 @@ already explained in their notes. What it changed:
     and 574). The 20% replaces the yearbook's undated 17% for 1895. For 1916–18, Admiral Caperton wrote in March 1916 "now 5 to 1" (p. 414), and General
     Catlin testified that it had "practically been that ever since" (p. 655).
 
-  - **Still missing:** 1884–89, 1902, 1903 (a consul has "from 150 to 600 per cent"), 1914 and 1915.
+  - **1897–1900, 1902 and 1914–18, replaced or added later the same day.** The Mint's reports of 1898–1903 and 1916–19 have Haiti too, read on the page images:
+
+    | Year       | 1897 | 1898 | 1899 | 1900 | 1902 | 1914 | 1915  | 1916 | 1917 | 1918 |
+    | ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ----- | ---- | ---- | ---- |
+    | Premium, % | 72   | 148  | 172¼ | 112  | 138  | 380  | 578.6 | 411  | 400  | 350  |
+    | To the $   | 1.72 | 2.48 | 2.72 | 2.12 | 2.38 | 4.80 | 6.79  | 5.11 | 5    | 4.50 |
+    | Tier       | C    | C    | C    | C    | C    | D    | C     | C    | C    | D    |
+
+    Pages: 1898, p. 441; 1899, p. 329; 1900, p. 372; 1901, p. 314; 1903, p. 236; 1916, p. 93; 1917, p. 164; 1918, p. 168; 1919, p. 169. They replace the
+    consuls' rough figures in the table above for 1897–1900. The twelve months of 1899 average 172¼ (checked). The National Bank of Haiti's table (1900, p. 373)
+    has 143 for 1898, 72 for 1897, 37½ for 1896 and the consuls' figures for 1890–95. For 1902 the legation has 118 to 157%. 1914 is one day, 9 June (FRUS 1914,
+    document 519): 1½ million gourdes at $312,500, which also shows that a premium of 380% means 4.8. 1915 ran from 430 to 870%; that September the American
+    admiral used five (FRUS 1915, document 617). For 1918 the Mint has 300 to 400%, against General Catlin's five, so D.
+
+  - **Still missing:** 1884–89 and 1903 (a consul has "from 150 to 600 per cent"). The Mint's report of 1904 doesn't have Haiti's answers. Nothing for 1884–89 in
+    the Mint's reports, _Foreign Relations_, the consuls' _Commercial Relations_ or the Statesman's Year-Book of those years; a law of October 1884 issued two million
+    gourdes "to circulate on a par with the silver money" (FRUS 1885, document 340).
   - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895 was first the Statesman's Year-Book of 1896 (p. 664), which doesn't
     name the year, D. 1912, the 4½ gourdes at which the money law of 1913 withdrew the notes, D. All read in archive.org's text, not on the page images.
   - **"400 per cent" means 5 gourdes, not 4.** The report on 1905 puts 1,312,344 gourdes burned at "about $223,000" (5.9) and 1,904,480 burned to August 1906 at
     $342,800 (5.6, above that year's highest premium, 522, read as a price), and the gourde in August 1906 at "about 19 cents" (5.3).
   - **Against it:** the Statesman's Year-Book of 1913 has "at present about 1s. 4d." (3 to the dollar), "average last five years 10d." (4.9).
   - **Five to the dollar** dates from the convention of 12 April 1919 (FRUS 1919, vol. II, document 314). Wikipedia says 1912. American officers had used
-    five since 1915, by later testimony to the Senate; no yearly rate for 1914 or 1915 was found. A Haitian economist gives 9.50 on 28 July 1915.
-  - **Not read:** Frédéric Marcelin's _Le général Nord Alexis_ on Gallica, which refuses automated reading. He was finance minister, and could fill 1902–03.
+    five since 1915, by later testimony to the Senate. A Haitian economist gives 9.50 on 28 July 1915.
+  - **Not read:** Frédéric Marcelin's _Le général Nord Alexis_ on Gallica, which refuses automated reading. He was finance minister, and could fill 1903.
 
 - **Quotations** for six entries that had neither an article nor one: `X-BRU`, `X-BZH`, `X-IDV`, `X-ITF`, `X-VAT`, `X-XRP`. The last twelve
   (`X-BZC`, `X-COA`, `X-ETS`, `X-INJ`, `X-INQ`, `X-INS`, `X-ITC`, `X-JPS`, `X-MDT`, `X-TRR`, `X-XWA`, `X-YUL`) were given one the same day, and so were `X-MDK`, `X-MDR`
   and `X-SOH`, as the user then decided: about the money only (docs/sensitivities.md).
 - **Ruanda-Urundi franc** (`X-XRU`): still no picture. The American Numismatic Society holds its notes of 1960–61 (1992.117.9592–9598) and 1 franc coins
-  (1961.82.1, 1961.182.4), but has no photographs of them.
+  (1961.82.1, 1961.182.4), but has no photographs of them. Searched again the same day: Commons' only note
+  is the one rejected earlier, its categories for Rwanda, Burundi and Ruanda-Urundi have no other, and a web search found only dealers and Numista.

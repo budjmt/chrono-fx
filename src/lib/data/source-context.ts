@@ -3829,7 +3829,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'American consuls reported each year on trade in Haiti’s ports. Those of 1896 to 1901 say how much more than paper money gold cost: a table of yearly averages for 1890–96, then readings from single ports.'
+			'American consuls reported each year on trade in Haiti’s ports. They say how much more than paper money gold cost: a table of yearly averages for 1890–96, and one port’s average for 1901.'
+	},
+	'us-state-haiti-1914': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The American minister in Port-au-Prince reported on the government’s finances in June 1914, and gave the day’s price of gold in paper gourdes.'
 	},
 	'us-senate-haiti-1922': {
 		group: 'fx',
@@ -3853,7 +3859,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A British review’s account of Trieste, for how the yugolira stood to the Italian lira in October 1945 and October 1946.'
+			'A British review’s account of Trieste, for how the Yugoslav zone’s lira stood to the Italian lira in October 1945 and October 1946.'
 	},
 	'gazetteer-baroda-1883': {
 		group: 'fx',

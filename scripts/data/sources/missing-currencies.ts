@@ -353,8 +353,10 @@ export const MISSING_CURRENCIES: Currency[] = [
 	},
 	{
 		id: 'X-YUL',
-		name: 'Yugolira',
+		// "Yugolira", the commoner name, was a disparaging one (Bolzon 2014, p. 119, n. 239).
+		name: 'Lira B (Yugoslav zone of Trieste)',
 		aliases: [
+			'Yugolira',
 			'jugolira',
 			'lira B',
 			'lira triestina',
@@ -1479,7 +1481,7 @@ const YUGOLIRA: Point[] = [
 		value: 0.5,
 		tier: 'B',
 		source: 'world-today-1952',
-		how: 'Worth two Italian lire, from October 1946 until it was withdrawn in July 1949: half a yugolira to the lira (derived).',
+		how: 'Worth two Italian lire, from October 1946 until it was withdrawn in July 1949: half a lira B to the Italian lira (derived).',
 		cites: [
 			WORLD_TODAY,
 			book('bolzon-2014', 119, 'Il cambio era fissato a 1 Lira Triestina = 2 Lire italiane.')
