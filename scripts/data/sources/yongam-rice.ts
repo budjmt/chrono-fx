@@ -4,6 +4,10 @@
  * Income History Group: sheet “Rice 1713-1900”, column C (medium paddy, 120 litres, sale price). A
  * year's price is the mean of its spring and autumn prices (derived); a year with only one has none.
  * It stops before the nickel coins of 1892, which passed below the old cash.
+ *
+ * The file heads the year column “Harvest year (from f to s)”, but its rows run spring, then autumn, and
+ * the prices are of calendar years: over 83 pairs an autumn price is closer to the next year's spring
+ * (mean difference of logs 0.148) than to the spring under the same year (0.247); derived.
  */
 import type { QuantityPrices } from '../../../src/lib/domain/types.js';
 

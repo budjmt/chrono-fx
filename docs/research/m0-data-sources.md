@@ -3057,7 +3057,7 @@ notes), which need a decision on scope (spec §2).
   - _Left empty:_ the 12 years he extrapolated (1697, 1699, 1700, 1702–05, 1729, 1730, 1732, 1822, 1824). No Suzhou price was found for them. His Xiaoshan series has most, but it is
     another prefecture, in local measures, and Suzhou's price runs from 0.6 to 1.7 times it.
 - **Korea's rice, 1745–1891 (R-051, R-149, 2026-12-24):** 94 yearly prices in yang for 120 litres of unhulled rice at Yŏngam, Chŏlla, for "In rice" with the Korean yang (`sources/yongam-rice.ts`), from Jun and Lewis's file at
-  the Global Price and Income History Group (no licence stated; cited as facts). C. A price is the mean of spring and autumn (derived). That it is in yang is inferred from the file's other sheets. Prices of 1892–1900
+  the Global Price and Income History Group (no licence stated; cited as facts). C. A price is the mean of spring and autumn (derived) of a calendar year: the file's heading says “Harvest year (from f to s)”, but an autumn price is closer to the next year's spring than to the spring under the same year (mean difference of logs 0.148 against 0.247, 83 pairs; derived). That it is in yang is inferred from the file's other sheets. Prices of 1892–1900
   exist but are left out: nickel coins then passed below the old cash. Canton's file (Allen et al.) has indices, no price of rice.
 - **The second Bosnian dinar's date (2026-12-24, R-125):** 15 July 1994, not August. The Constitutional Court (AP 991/14, _Službeni glasnik BiH_ 20/17)
   quotes the decree in _Službeni list RBiH_ 16/94: 10,000 old dinars to one new, applied from 15 July. The notes came out in August.
