@@ -4228,6 +4228,15 @@ export const BOOKS = {
 		file: '.cache/books/mccusker-1992.pdf',
 		offset: -296
 	},
+	// R-161: table NSW-B7, p. 27, prices in New South Wales. No text layer: read from the page image. The
+	// second of the paper's three files; printed page = PDF page − 1.
+	'butlin-1986-colonial': {
+		citation:
+			'Butlin, N. G., Ginswick, J., & Statham, P. (1986). Colonial statistics before 1850 (Source Papers in Economic History No. 12). Australian National University',
+		url: 'https://rse.anu.edu.au/files/2026-02/sp12_001b.pdf',
+		file: '.cache/books/butlin-1986-colonial.pdf',
+		offset: 1
+	},
 	// R-158: how the English price indices date a year. Printed p. 33 is PDF p. 14.
 	'schumpeter-1938': {
 		citation:

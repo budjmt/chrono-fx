@@ -6804,6 +6804,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20250430044627/https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/09BFC87C87DC317FCA256CAE00166AB4'
 		}
 	},
+	'butlin-1986': {
+		id: 'butlin-1986',
+		name: 'Butlin, Ginswick and Statham, Colonial Statistics before 1850: prices in New South Wales, 1818–1850',
+		url: 'https://rse.anu.edu.au/files/2026-02/sp12_001b.pdf',
+		license: '© the authors; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Butlin, N. G., Ginswick, J., & Statham, P.',
+			date: '1986',
+			title: 'Colonial Statistics before 1850',
+			detail: 'Source Papers in Economic History No. 12, table NSW-B7, p. 27',
+			publisher: 'Australian National University',
+			url: 'https://rse.anu.edu.au/files/2026-02/sp12_001b.pdf'
+		}
+	},
 	'istat-foi': {
 		id: 'istat-foi',
 		name: 'Istat, Il valore della moneta in Italia dal 1861 al 2025',

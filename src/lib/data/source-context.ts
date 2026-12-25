@@ -2652,6 +2652,12 @@ export const CONTEXT: Record<
 		context:
 			'Retail prices by calendar year: in Sydney 1851–1900 (C), then in Australia’s six state capitals to 1921, the Bureau’s A series to 1914 and its C series after. Used instead of Clio Infra’s rates, which run about a year late from 1901 and before 1862 add up the prices of six foods without weights. Printed as whole numbers.'
 	},
+	'butlin-1986': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Prices in New South Wales, 1818–1850: an index of eleven foods from Sydney’s newspapers, with no meat, clothing or rent. Used instead of Clio Infra’s rates, which add up nine of the same prices without weights. For 1818–24 we work the index out again, because the printed one undercounts goods without a price.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',

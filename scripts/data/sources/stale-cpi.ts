@@ -1,6 +1,13 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { book, doc } from '../cite.js';
-import { AU_NOTE, AU_PRICES, SYDNEY_NOTE, SYDNEY_PRICES } from './clio-redated.js';
+import {
+	AU_NOTE,
+	AU_PRICES,
+	NSW_NOTE,
+	NSW_PRICES,
+	SYDNEY_NOTE,
+	SYDNEY_PRICES
+} from './clio-redated.js';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -463,7 +470,7 @@ export const ZW_MONTHS = {
  * decision of 2026-12-20). Each run holds the index as printed: the rates are worked out from it, and years it skips stay blank.
  */
 export interface ClioReplaced {
-	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970' | 'abs-retail-prices';
+	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970' | 'abs-retail-prices' | 'butlin-1986';
 	index: Record<number, number>;
 	note: string;
 	/** The run's own tier, where Clio Infra's for those years doesn't suit it. */
@@ -479,8 +486,9 @@ export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
 		}
 	],
 	// R-156: by calendar year, joined to the BIS index at 1922.
-	// Before 1901 it is Sydney's alone (R-159).
+	// Before 1901 it is Sydney's alone (R-159), and before 1851 foods in New South Wales (R-161).
 	AU: [
+		{ source: 'butlin-1986', index: NSW_PRICES, note: NSW_NOTE, tier: 'D' },
 		{ source: 'abs-retail-prices', index: SYDNEY_PRICES, note: SYDNEY_NOTE, tier: 'C' },
 		{ source: 'abs-retail-prices', index: AU_PRICES, note: AU_NOTE }
 	],

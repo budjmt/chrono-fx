@@ -7904,8 +7904,19 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(at(1901) / at(1900), 47 / 43, 1e-4);
 		expect([1880, 1900, 1901].map((y) => tierAt(c, y))).toEqual(['C', 'C', 'B']);
 		expect(history.places?.AU).toEqual([
+			{ from: 1818, to: 1850, place: 'New South Wales', kind: 'region', measure: 'basket' },
 			{ from: 1851, to: 1900, place: 'Sydney', kind: 'city', measure: 'basket' }
 		]);
+	});
+
+	it('prices New South Wales 1818–1850 by Butlin’s index, its first years mended (R-161)', () => {
+		const c = history.cpi.AU!;
+		const at = (y: number) => c.values[y - c.start]!;
+		near(at(1839) / at(1850), 341.45 / 98.77, 1e-4); // was 3.28: the sum of nine foods in mixed units
+		near(at(1828) / at(1850), 276.57 / 98.77, 1e-4); // was 2.47
+		// Printed, 1825 is 53% above 1824, because flour has no price in 1824.
+		near(at(1825) / at(1824), 226.47 / 180.3, 1e-4);
+		expect([1818, 1850, 1851].map((y) => tierAt(c, y))).toEqual(['D', 'D', 'C']);
 	});
 
 	it('names England’s harvest years by the year they end in, on both sides of 1661 (R-158)', () => {

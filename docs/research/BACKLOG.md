@@ -6892,6 +6892,19 @@ Clio Infra's rates for 1851–61 turned out to be the change in the plain sum of
 - **Question:** are they an unweighted sum too, and is there a better index for these years?
 - **Acceptance:** S1–S5; the sum tested against the file; a replacement only from a citable index or stated weights.
 
+**Answered 2026-12-24 by Claude Code** (commit `R-161: …`), in `NSW_PRICES`: yes to both. A published index for New South Wales takes the place of Clio Infra's rates, at D.
+
+- **The sum.** Clio Infra's rates for 1819–50 are the change in the plain sum of nine prices (**derived**; all 32 years agree to eleven decimals), in whatever unit [the History Group's file](https://gpih.ucdavis.edu/files/NS_Wales_food_p_w_1818-1983.xls)
+  gives: shillings a litre of wheat, maize, barley and oats, pence a loaf, shillings a kilogram of potatoes, a pair of poultry and a dozen eggs, and butter. The file marks butter as pence; the original has shillings. Grain and potatoes count for almost nothing.
+- **The index.** Butlin, Ginswick and Statham, _Colonial Statistics before 1850_ ([1986](https://rse.anu.edu.au/files/2026-02/sp12_001b.pdf)), table NSW-B7, p. 27, read on the page image: the same prices from Sydney's newspapers, and “index where av. 1848–1850 = 100”.
+- **Its weights** aren't printed, but follow from the prices of 1825–50 (**derived**; largest error 0.06): fine flour 25.7%, potatoes 12.2, cheese 11.1, wheat 10.4, barley 8.3, oats 8.2, maize 7.9, bread 7.2, poultry 4.8, butter 2.4, eggs 1.8.
+- **Its fault.** Flour has no price to 1824, nor cheese and oats in some years. The paper scales the other goods up by how many are missing, not by their weight (reproduced to 0.15 in all seven years), so 1825 seems 53% dearer than 1824.
+  1818–24 are worked out again with the same weights; the printed figures are kept in `clio-redated.ts`.
+- **Checks.** Against the GDP deflator of M. Butlin and others for 1828–50 (in [Panza and Williamson 2017](https://www.cbe.anu.edu.au/researchpapers/CEH/WP201702.pdf), table 3), yearly changes correlate at 0.83; Clio Infra's at 0.72. It may share prices with that deflator.
+  Food swings more: from 1828–30 to 1846–50 prices fall by half here, and by a third in the deflator.
+- **Why D:** food only, called farm prices, with no meat, tea, sugar, clothing or rent.
+- **Not used:** Panza and Williamson's basket for a worker (2017, WP 2017-01, table 3) has stated quantities, but yearly prices exist for only five of its goods, and the weight of the loaf isn't given.
+
 <a id="r-162"></a>
 
 ### R-162 · Transnistria’s rouble, from 1994

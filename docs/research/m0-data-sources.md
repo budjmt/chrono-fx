@@ -3683,6 +3683,13 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
 - **Austria and Hungary 1919–20, by month** (C, derived): 1919 through Zurich (_Statistisches Jahrbuch der Schweiz_ 1919, p. 146), and 1920 the same way (p. 136). January and February 1919 are the old
   monarchy's krone. Austria's yearly 1919 is now the mean of the twelve months, 57.2 (D).
 
+## New South Wales's prices, 1818–50 (2026-12-24, R-161)
+
+- **Butlin, Ginswick and Statham's index** (_Colonial Statistics before 1850_, ANU Source Papers in Economic History 12, 1986, table NSW-B7, p. 27) replaces Clio Infra's rates, at D: eleven foods from Sydney's newspapers. In copyright and open to read; cited as facts.
+- **1818–24 are worked out again** from the same prices with the paper's own weights, which it doesn't print (derived). The printed index undercounts goods without a price in those years.
+- **Clio Infra's 1819–50** add up nine prices in mixed units, without weights.
+- **Joined at 1850** to the Bureau's index for Sydney.
+
 ## An independent check of the newest data (2026-12-24, R-014, R-024)
 
 Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragusa, Sweden and the Zurich tables were compared with their sources again. Corrected:

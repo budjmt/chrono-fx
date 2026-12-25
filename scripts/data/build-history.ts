@@ -307,6 +307,7 @@ const SHORT: Record<string, string> = {
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'abs-retail-prices': 'the Australian Bureau of Statistics',
+	'butlin-1986': 'Butlin, Ginswick and Statham',
 	'nbs-compendium': 'the China Compendium of Statistics',
 	'cheung-2008': 'Cheung',
 	'gibson-smout-fiars': 'Gibson and Smout',
@@ -1833,6 +1834,7 @@ const PLACE_OF: Record<
 				: undefined,
 	'abs-retail-prices': (y) =>
 		y <= 1900 ? { place: 'Sydney', kind: 'city', measure: 'basket' } : undefined,
+	'butlin-1986': () => ({ place: 'New South Wales', kind: 'region', measure: 'basket' }),
 	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
 	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
 	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),
@@ -2658,6 +2660,10 @@ async function main() {
 			);
 			for (const { source, index, note, tier } of printed) {
 				const years = Object.keys(index).map(Number);
+				// Where nothing comes before it, a run's first year is its own too.
+				const start = base.get(years[0]!);
+				if (start?.source === 'clio-cpi' && !base.has(years[0]! - 1))
+					base.set(years[0]!, { ...start, source, note, tier: tier ?? start.tier });
 				for (const y of years.slice(1)) {
 					const p = base.get(y)!;
 					if (p.source === 'clio-cpi') base.set(y, { ...p, source, note, tier: tier ?? p.tier });

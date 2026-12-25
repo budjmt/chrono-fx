@@ -129,6 +129,33 @@ export const SYDNEY_PRICES: Record<Year, number> = {
 };
 export const SYDNEY_NOTE = `The Australian Bureau of Statistics’ retail price index for Sydney, of groceries, dairy products, meat and rent, worked out in 1912 from newspapers and government reports. Printed as whole numbers, so a year’s change can be two points out. ${citeText(ABS)}`;
 
+const NSW = book('butlin-1986-colonial', 27, [
+	'FARM PRICES AND PRICE INDEX NEW SOUTH WALES 1818 TO 1850',
+	'1848-1850 =100',
+	'DERIVED FROM SYDNEY GAZETTE'
+]);
+/**
+ * Prices in New South Wales, 1848–50 = 100 (R-161): the index of table NSW-B7 of Butlin, Ginswick and Statham (1986), of
+ * eleven foods priced in Sydney's newspapers. Clio Infra's rates for these years are the change in the plain sum of nine of
+ * the same prices as the Global Price and Income History Group's file gives them, whatever their units (equal to eleven figures):
+ * shillings a litre of wheat, pence a loaf, shillings a pair of poultry. Wheat, maize, barley and oats count for almost nothing.
+ *
+ * The paper gives no weights. From 1825 they follow exactly from the prices (derived; largest error 0.06): wheat 10.4%, maize
+ * 7.9, barley 8.3, oats 8.2, bread 7.2, fine flour 25.7, potatoes 12.2, poultry 4.8, eggs 1.8, cheese 11.1, butter 2.4.
+ * To 1824 some goods have no price, flour in every year, and the paper scales the rest up by how many are missing, not by
+ * their weight: 142.41, 141.98, 168.25, 134.17, 165.49, 134.62 and 147.56 (reproduced to 0.15). So 1825 seems 53% dearer than
+ * 1824. Those seven are worked out again here with the same weights, shared among the goods that have a price.
+ */
+// prettier-ignore
+export const NSW_PRICES: Record<Year, number> = {
+	1818: 184.1, 1819: 187.5, 1820: 205.5, 1821: 173.4, 1822: 202.2, 1823: 164.5, 1824: 180.3,
+	1825: 226.47, 1826: 193.60, 1827: 189.00, 1828: 276.57, 1829: 232.89, 1830: 165.06, 1831: 135.49, 1832: 120.32,
+	1833: 120.71, 1834: 181.73, 1835: 193.63, 1836: 197.54, 1837: 197.45, 1838: 190.31, 1839: 341.45, 1840: 294.66,
+	1841: 205.39, 1842: 186.35, 1843: 139.27, 1844: 97.81, 1845: 109.27, 1846: 143.67, 1847: 113.78, 1848: 104.79,
+	1849: 96.44, 1850: 98.77
+};
+export const NSW_NOTE = `An index of eleven foods in New South Wales, from Sydney’s newspapers: grain, bread, flour, potatoes, poultry, eggs, cheese and butter, but no meat, tea, sugar, clothing or rent. Food prices swing more than prices in general. 1818–24 are worked out again from the same prices, because the printed index undercounts goods that have no price in those years. ${citeText(NSW)}`;
+
 /** Australia's retail prices, 1945 = 100, by calendar year. */
 export const AU_PRICES: Record<Year, number> = {
 	1900: 43,
@@ -206,6 +233,7 @@ export const REDATED_CITES = [
 		label: 'CPI IE 1922–1931 (League of Nations)',
 		cite: book('lon-yearbook-1931-32', 317, '188 184 186 190 185 175 174 176 171 161')
 	},
+	{ label: 'CPI AU 1818–1850, New South Wales (Butlin and others)', cite: NSW },
 	{ label: 'CPI AU 1901–1922 (ABS)', cite: ABS },
 	{
 		label: 'CPI AU 1850–1900, Sydney (ABS)',
