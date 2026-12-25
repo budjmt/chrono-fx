@@ -2042,6 +2042,25 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1950) / v(1913), (2212 * 175.43) / 416 / 100, 1e-5);
 	});
 
+	it('takes Spain’s prices for 1501–1800 from New Castile’s, in vellón (R-152)', () => {
+		const es = history.cpi.ES!;
+		const v = (y: number) => es.values[y - es.start]!;
+		expect(es.start).toBe(1501);
+		// Reher and Ballesteros, pp. 131–134: 117.7 in 1800 and 134.4 in 1801; 95.9 in 1790.
+		near(v(1801) / v(1800), 134.4 / 117.7, 1e-3);
+		near(v(1790) / v(1800), 95.9 / 117.7, 1e-4);
+		// Before the premium on silver there is one money: 100.0 in 1599, 16.7 in 1501.
+		near(v(1599) / v(1501), 100 / 16.7, 1e-4);
+		// In vellón the deflation of 1680 shows: silver prices fell 31% in 1681, those in vellón 44%.
+		near(v(1681) / v(1680), (76.6 / 111.6) * (0.05068 / 0.06265), 1e-3);
+		near(v(1800) / v(1501), (117.7 / 16.7) * (0.094 / 0.03631), 1e-3);
+		const seg = (y: number) => es.segments.find(([from, to]) => from <= y && y <= to)!;
+		expect([1550, 1551, 1800].map((y) => seg(y)[3])).toEqual(['D', 'C', 'C']);
+		expect(history.places?.ES).toEqual([
+			{ from: 1501, to: 1800, place: 'New Castile', kind: 'region', measure: 'basket' }
+		]);
+	});
+
 	it('gives the peso its own prices in 1943–1944, not the military notes’ (R-101)', () => {
 		// Manila's index over the Ballantyne scale, month by month: 1943's mean is 261.5 on 1941.
 		const ph = history.cpi.PH!;

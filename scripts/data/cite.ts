@@ -3886,6 +3886,13 @@ export const BOOKS = {
 		offset: -94
 	},
 	// R-138: the premium of silver over vellón, 1603–1686.
+	'reher-ballesteros-1993': {
+		citation:
+			'Reher, D. S. and Ballesteros, E. (1993). Precios y salarios en Castilla la Nueva: la construcción de un índice de salarios reales, 1501–1991. Revista de Historia Económica, 11(1), 101–151',
+		url: 'https://e-archivo.uc3m.es/handle/10016/1888',
+		file: '.cache/books/reher-ballesteros-1993.pdf',
+		offset: -100
+	},
 	'garcia-de-paso-2000': {
 		citation:
 			'García de Paso, J. I. (2000). La estabilización monetaria en Castilla bajo Carlos II. Revista de Historia Económica, 18(1), 49–77',

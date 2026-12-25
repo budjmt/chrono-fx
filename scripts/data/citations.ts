@@ -52,6 +52,7 @@ import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
 import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
 import { CH_PRICE_CITES } from './sources/swiss-prices.js';
+import { CASTILE_CITES } from './sources/castile-prices.js';
 import { TR_PRICE_CITES } from './sources/turkey-prices.js';
 import { ES_PRICE_CITES } from './sources/spain-prices.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
@@ -204,6 +205,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...PH_OCC_CITES,
 		...CH_PRICE_CITES,
 		...ES_PRICE_CITES,
+		...CASTILE_CITES,
 		...TR_PRICE_CITES,
 		...MY_OCC_CITES,
 		...MM_OCC_CITES,

@@ -1621,6 +1621,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'reher-ballesteros-1993': {
+		id: 'reher-ballesteros-1993',
+		name: 'Reher and Ballesteros, prices in New Castile, 1501–1991 (1993)',
+		url: 'https://e-archivo.uc3m.es/handle/10016/1888',
+		license:
+			'An article under copyright, open to read in the repository of Universidad Carlos III de Madrid; its figures are cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Reher, D. S., & Ballesteros, E.',
+			date: '1993',
+			title:
+				'Precios y salarios en Castilla la Nueva: la construcción de un índice de salarios reales, 1501–1991',
+			detail: '11(1), 101–151, Apéndice 1, tabla 1 (pp. 131–134)',
+			container: 'Revista de Historia Económica',
+			url: 'https://e-archivo.uc3m.es/handle/10016/1888',
+			retrieved: '2026-12-24'
+		}
+	},
 	'maluquer-2013': {
 		id: 'maluquer-2013',
 		name: 'Maluquer de Motes, a consumer price index for Spain, 1830–2012 (Banco de España, 2013)',

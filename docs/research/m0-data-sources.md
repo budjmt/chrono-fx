@@ -3351,7 +3351,7 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
 
-## Turkey's prices, 1915–37 (2026-12-24, R-151)
+## Turkey's and Spain's older prices (2026-12-24, R-151, R-152)
 
 - **Turkey 1915–37 (R-151, `sources/turkey-prices.ts`).** Clio Infra dates its Turkish rates a year too early from 1916 to 1963, and its 1915 is the mean of
   1915 and 1916. They are moved to their own years, which Pamuk's chart of yearly inflation and the League of Nations' cost of living in Istanbul (Statistical Year-Book
@@ -3359,6 +3359,9 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   9.29), and 1929 is 13.8 times (it was 8.2). Prices to 1914 fall by 29% against later ones. 1915 and 1919–37 are B, 1916 C, 1917–18 D. The pass above on 1918 is superseded.
   Pamuk's chart is a vector drawing: each point's height was read from the PDF's coordinates between the axis's lines for −50 and 250 (1.15 points of the page to 1%), and the 185
   points are 1821–2005. It only checks the years; no value from it is shipped.
+- **Spain 1501–1800 (R-152, `sources/castile-prices.ts`).** Reher and Ballesteros (1993), Appendix 1, table 1, pp. 131–134: New Castile's prices, from Hamilton's, weighted as on p. 105.
+  They replace Clio Infra's rates, which have the same table from 1801 but before 1650 move with Valencia's prices. The table is in silver, and is put back in vellón by the maravedí's grams of silver
+  (Allen–Unger), held from 1738, as the premium was fixed in 1737. Vellón index = silver index × 0.03631 ÷ the year's grams (derived). C, D for 1501–50; 1500 has no figure. An article under copyright, open to read; figures cited as facts.
 - **The Cape's prices moved a year (2026-12-24, R-007):** Clio Infra's run for South Africa, 1653–1911, now stands one year later (`sources/cape-prices.ts`), as its
   source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred.
 - **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 33 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of

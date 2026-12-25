@@ -13,7 +13,7 @@ yet checked**; each one needs its quote before it enters the data.
 
 - **Earliest currencies:** Portuguese real (1430), Dutch guilder (1434), pound sterling (1489, which is the first
   pound coin, not the unit's start), Ottoman kuruş (1688), the imperial ruble (1704).
-- **Earliest prices:** Great Britain and the Netherlands from 1499, Spain from 1500 (Clio Infra, C); Norway 1665,
+- **Earliest prices:** Great Britain and the Netherlands from 1499, Spain from 1501 (New Castile; Reher and Ballesteros, C); Norway 1665,
   Portugal 1672, the US 1720.
 - **Earliest exchange rates:** 1789–1794 (GBP, USD, NLG, the kuruş).
 - **So nothing converts before 1499**, and nothing converts _between countries_ before about 1790.

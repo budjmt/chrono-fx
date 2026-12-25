@@ -143,6 +143,7 @@ import {
 	PARIS_GROUP_COUNT,
 	PARIS_LIVRES_TO,
 	parisPrices,
+	vellonMaravedi,
 	guilderSilver,
 	poundSilver
 } from './sources/allen-unger.js';
@@ -209,6 +210,7 @@ import { VE_PARALLEL_FX } from './sources/venezuela-parallel.js';
 import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
+import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
@@ -342,6 +344,7 @@ const SHORT: Record<string, string> = {
 	'un-state-prices': 'the UN Statistical Yearbook',
 	'destatis-ddr': 'the Federal Statistical Office',
 	'clio-cpi': 'Clio Infra',
+	'reher-ballesteros-1993': 'Reher and Ballesteros',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
 	'imf-weo': 'the IMF World Economic Outlook',
@@ -1769,6 +1772,7 @@ const PLACE_OF: Record<
 	'wb-yemen-1992': aden,
 	'schuyler-1876': () => ({ place: 'Katta-Kurgan', kind: 'city', measure: 'basket' }),
 	// Britain's index inside Scotland's series (R-040).
+	'reher-ballesteros-1993': () => ({ place: 'New Castile', kind: 'region', measure: 'basket' }),
 	'clio-cpi': (y, e) =>
 		e === 'GB-SCT'
 			? { place: 'Britain', kind: 'region', measure: 'basket' }
@@ -2396,6 +2400,9 @@ async function main() {
 	const deflators = byArea(wbDeflator);
 	const bisC = byArea(bCpi);
 	const clioC = byArea(cInfl);
+	// Spain's rates to 1800 give way to New Castile's prices, whose table they follow from 1801 (R-152).
+	for (const y of [...clioC.get('ES')!.keys()]) if (y <= CASTILE_TO) clioC.get('ES')!.delete(y);
+	const castile = castilePrices(await vellonMaravedi());
 	clioC.set('TR', redatedTurkey(clioC.get('TR')!));
 	const weoC = byArea(weo);
 	const weoFiscal = new Set(weo.filter((o) => o.fiscal).map((o) => o.area));
@@ -2898,6 +2905,9 @@ async function main() {
 					});
 			const k = base.get(1830)!.value / old1830;
 			for (const [y, p] of base) if (y < 1830) base.set(y, { ...p, value: p.value * k });
+			const join = base.get(CASTILE_TO)!.value / castile.at(-1)!.index;
+			for (const { year, index, tier, note } of castile)
+				base.set(year, { value: index * join, source: 'reher-ballesteros-1993', tier, note });
 		}
 		// The Philippines 1943–1944 (R-101): Manila's prices in pesos, not Clio's mix of the
 		// military notes' prices and the peso's.

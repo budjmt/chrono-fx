@@ -2424,6 +2424,13 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'reher-ballesteros-1993': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D before 1551, when few goods have prices.',
+		context:
+			'Spain’s prices from 1501 to 1800, from New Castile: Hamilton’s prices of grain, meat, fish, cheese, wine, oil, fuel and cloth, as an index weighted by what households spent. The authors divided it by the premium on silver, so it is put back in vellón, the money people paid in, by the maravedí’s silver in Allen and Unger’s database. Valencia, Aragon and Navarre had their own money and prices, which it doesn’t cover.'
+	},
 	'maluquer-2013': {
 		group: 'prices',
 		tier: 'B',

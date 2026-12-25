@@ -311,6 +311,20 @@ async function silverSeries(o: {
 	return { id: o.id, hub: 'XAG', reach: 0, anchors };
 }
 
+/** The New Castilian maravedí's grams of silver, 1501–1800, year by year. */
+export async function vellonMaravedi(): Promise<Map<Year, number>> {
+	const out = new Map<Year, number>();
+	for (const run of await runsOf({
+		geography: 'New Castile',
+		name: 'New Castile vellon maravedis',
+		from: 1501,
+		until: 1800,
+		tierOf: () => 'C'
+	}))
+		for (let y = run.from; y <= run.to; y++) out.set(y, run.grams);
+	return out;
+}
+
 /** The florin's 3.499 g of gold (Wikipedia, "Florin"). */
 const FLORIN_GOLD = 3.499;
 export const FLORIN_GOLD_CITE = wiki(

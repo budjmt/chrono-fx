@@ -190,7 +190,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | open       | Claude Code |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
 | [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | done       | Claude Code | R-041                                        |
-| [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
+| [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | done       | Claude Code | R-043                                        |
 | [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | blocked    | Claude Code | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
@@ -6322,6 +6322,20 @@ uses (CC0) has Hamilton’s nominal prices: New Castile, 6 goods, 1501–1799 (2
 - **Acceptance:** S1–S5. The basket and its weights stated; years with too few goods left out; a comparison with Clio’s series; a
   join to the prices from 1800.
 - **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
+
+**Done 2026-12-24 by Claude Code** (commit `R-152: …`), in `sources/castile-prices.ts`. Spain’s prices for 1501–1800 are now New Castile’s.
+
+- **The Allen–Unger file isn’t enough.** After 1650 it has only wheat for New Castile (and barley, in silver, to 1750). Four goods or more cover 1551–1650 only.
+- **Used instead:** Reher and Ballesteros (1993), _Revista de Historia Económica_ 11(1), Appendix 1, table 1, pp. 131–134, a basket of Hamilton’s prices for New Castile
+  that its authors carry on past 1800. Weights (p. 105): grain 48%, meat and fish 23.5%, wine 14%, oil, charcoal and candles 7.5%, linen and twine 4%, cheese 3%.
+  Open to read at [e-archivo.uc3m.es](https://e-archivo.uc3m.es/handle/10016/1888); figures cited as facts.
+- **Silver and money kept apart.** The authors divide the index by the premium on silver (p. 106). It is put back in vellón, the app’s money, by the maravedí’s silver (**derived**).
+  Their chart of the index in vellón (p. 107) agrees within 7% at 1549, 1599, 1606, 1650, 1664, 1678, 1710, 1720 and 1753, measured on the page image.
+- **Against Clio Infra.** Clio has this same table from 1801, so the join at 1800 holds. Before 1650 its yearly changes follow Hamilton’s goods for Valencia (correlation 0.86 in 1502–50, against 0.22 for New
+  Castile). That Valencia is its source is an inference. By decade the new index is 0.42–0.56 of Clio’s in 1501–1600 (1800 = 1), 0.56–0.73 in 1601–50 and 0.8–0.9 after.
+- **Tiers:** C, and D for 1501–50. 1500 has no figure now. “Years with too few goods left out” can’t be tested year by year: the authors interpolate a few gaps and don’t list them.
+- **Navarre: no.** Beef, paper, rice and wine, 63 to 77 years each in 1351–1451, without bread grain.
+- **Valencia: possible, not built.** Oil, rice, soap, sugar, wheat and wine in the kingdom’s own money, 1501–1650, and four or five goods in 1413–1500. It would be an economy of its own, joined to nothing. **R-NEW, proposed.**
 
 <a id="r-153"></a>
 
