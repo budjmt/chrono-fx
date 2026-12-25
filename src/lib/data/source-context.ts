@@ -248,6 +248,12 @@ export const CONTEXT: Record<
 		context:
 			'The silver in the Milanese lira before and after the coinage reform of 1778, from a numismatist’s study printed in 1888, marked on its line in the lineage timeline.'
 	},
+	'event-volpi-2019': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The forced currency of the notes of Tuscany’s two discount banks in 1849, from a study of the government’s debts that year, marked on the Tuscan fiorino’s line in the lineage timeline.'
+	},
 	'event-feliu-1991': {
 		group: 'lineage',
 		tier: 'B',

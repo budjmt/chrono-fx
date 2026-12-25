@@ -2840,7 +2840,8 @@ const officialSource = (cite: Citation): string => {
 			'feliu-1991',
 			'mateos-royo-2011',
 			'metz-1991',
-			'shaw-1895'
+			'shaw-1895',
+			'volpi-2019'
 		].includes(id)
 	)
 		return `event-${id}`;
@@ -2888,6 +2889,12 @@ const EARLY_SOURCES: Source[] = (
 		['muhleman-1895', 'Muhleman, M. L.', '1895', 'Monetary systems of the world'],
 		['shaw-1895', 'Shaw, W. A.', '1895', 'The history of currency, 1252 to 1894'],
 		['subercaseaux-1922', 'Subercaseaux, G.', '1922', 'Monetary and banking policy of Chile'],
+		[
+			'volpi-2019',
+			'Volpi, A.',
+			'2019',
+			'Come finanziare il debito pubblico. Discussioni e operazioni nella Toscana del 1849'
+		],
 		['willis-1901', 'Willis, H. P.', '1901', 'A history of the Latin Monetary Union']
 	] as const satisfies [BookId, string, string, string][]
 ).map(([id, author, date, title]) => ({

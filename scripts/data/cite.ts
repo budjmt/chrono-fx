@@ -7658,6 +7658,13 @@ export const BOOKS = {
 		file: '.cache/books/matic-2023-kuna.pdf',
 		offset: -107
 	},
+	'volpi-2019': {
+		citation:
+			'Volpi, A. (2019), “Come finanziare il debito pubblico. Discussioni e operazioni nella Toscana del 1849”, Rassegna storica toscana LXV(1), pages as numbered in the University of Pisa’s copy',
+		url: 'https://arpi.unipi.it/handle/11568/1029770',
+		file: '.cache/books/volpi-2019.pdf',
+		offset: 0
+	},
 	'de-matteo-2004': {
 		citation:
 			'De Matteo, L. (2004), “Gli sviluppi del sistema creditizio”, Storia economica 7(2–3)',

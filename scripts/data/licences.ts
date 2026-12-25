@@ -535,6 +535,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	oldInUs(1930, 'lineage-harris-1930'),
 
 	// ── In copyright ──────────────────────────────────────────────────────────
+	copyright(
+		'the author or the journal, 2019',
+		'arpi.unipi.it/handle/11568/1029770: “Tutti i diritti riservati (All rights reserved)”',
+		'event-volpi-2019'
+	),
 	copyright('Columbia University Press, 1937', 'As the entry arnold-1937', 'event-arnold-1937'),
 	copyright(
 		'Cambridge University Press, 1973',

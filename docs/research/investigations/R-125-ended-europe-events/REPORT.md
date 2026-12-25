@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 113 events: 107 in 63 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 40 devaluations, 10 suspensions of payment in coin, 6 floats, 4 revaluations and three
-changes of standard. Of these, 32 are tier A, 79 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 114 events: 108 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 40 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
+changes of standard. Of these, 32 are tier A, 80 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 13 have none. The reasons are below: for 12 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
+The other 12 have none. The reasons are below: for 11 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
 no one step stands out.
 
 ## How the rules were applied
@@ -37,7 +37,7 @@ no one step stands out.
 | UAK | The IMF's yearly report has an official rate fixed from August 1993. The Bundesbank's list has the karbovanets floating to 1995. | Followed the IMF's dated entries |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 13 have no event
+## Why 12 have no event
 
 Nothing to mark:
 
@@ -51,8 +51,7 @@ Nothing to mark:
 | XEU, X-EUA | Baskets. Changes of a basket's weights are not events (R-100) |
 | CSD | The same dinar as YUM and RSD under a new name. A managed float from 2000 to its end by every source found; the inflation target of 2006 is not a kind of event |
 | X-ATT | A trade coin worth its silver. Rates for it are other currencies' (Ethiopia's, Oman's) |
-| X-ESE | Spain never made notes inconvertible by law. In the crisis of 1866 the Bank of Spain limited the exchange of its notes to Madrid's ordinary needs, with the government's leave. Ródenas and Bru (p. 563): "No se impuso la circulación forzosa y siguió habiendo convertibilidad, pero racionada por el Banco". Another paper (AEHE DT 1614) says notes at times in the early 1860s "dejaron de ser convertibles de hecho", with no date. The suspension in ECB working paper 1561 (p. 15) is the Bank of Seville's |
-| X-XTF | Silver from its start in 1826 to its end. The Bank of Italy says the few gold coins struck were "senza corso legale", and the lira that replaced it was legal there in silver only |
+| X-ESE | Spain never made notes inconvertible by law. In the crisis of 1866 the Bank of Spain limited the exchange of its notes to Madrid's ordinary needs, with the government's leave. Ródenas and Bru (p. 563): "No se impuso la circulación forzosa y siguió habiendo convertibilidad, pero racionada por el Banco". Another paper (AEHE DT 1614) says notes at times in the early 1860s "dejaron de ser convertibles de hecho", with no date. The suspension in ECB working paper 1561 (p. 15) is the Bank of Seville's. The government's own report in the _Gaceta_ of 5 April 1866 agrees ([below](#tuscany-in-1849-and-spain-in-1866-2026-12-25)) |
 
 Nothing found:
 
@@ -72,6 +71,7 @@ Nothing found:
 | Arnold (1937) | The chervonets | Short quotes |
 | Motta (1893 on), a register of the Milanese mint's documents, Wikisource | The Milanese lira, 1400–1465 | Public domain text; CC BY-SA |
 | _Latvijas Vēstnesis_, the official gazette, on the history of Latvia's money | The Latvian rouble | Short quotes |
+| Volpi (2019), _Rassegna storica toscana_ LXV | The Tuscan fiorino, 1849, B | All rights reserved; short quotes, the copy is in the cache only |
 | Argelati (ed.), _De monetis Italiae_, vol. II (1750), archive.org | The Milanese lira, 1665 and 1678 | Public domain |
 | _Gridario_ of the prince de Ligne, governor of Milan (1678), Biblioteca Digitale Lombarda | The Milanese lira, 2 April 1678, A | Public domain text; a copy of three pages is in the cache only |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
@@ -237,7 +237,7 @@ Three of the sixteen reasons were wrong.
   5,356.7 roubles a troy ounce. **Left out:** the law of 14 July 1921, which allowed contracts in gold francs but fixed no rate.
 - **Left out:** Milan's edict of 25 January 1391, which called the grosso up from 24 denari to 32, as it was withdrawn within weeks (6 February by the archive, 15 February by Argelati);
   the ducat's 49 soldi of August 1418, a small move in gold alone.
-- **X-XTF, searched again:** the forced currency of the Livorno discount bank's notes in the late 1840s is described without a date, and covered one bank's notes.
+- **X-XTF, searched again:** the forced currency of the Livorno discount bank's notes was found without a date. Dated on 2026-12-25 ([below](#tuscany-in-1849-and-spain-in-1866-2026-12-25)).
 - **X-ESE, searched again:** nothing dated on a suspension.
 
 ## Milan's edicts from 1534 to 1777 (2026-12-24)
@@ -273,13 +273,29 @@ pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observatione
 Two printed edicts at the Biblioteca Digitale Lombarda agree with the tables: [30 July 1609](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13833), which refers to the one of
 18 June 1608, and [24 January 1614](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-23942), with the ducatone at 5 lire 15.
 
+## Tuscany in 1849 and Spain in 1866 (2026-12-25)
+
+**Tuscany: an event for the fiorino (X-XTF), at B.** Volpi, "Come finanziare il debito pubblico. Discussioni e operazioni nella Toscana del 1849" (_Rassegna storica toscana_ LXV, 2019;
+[the University of Pisa's copy](https://arpi.unipi.it/handle/11568/1029770), cited by its own page numbers), works from the printed debates of the assembly:
+
+- **8 February 1849:** the day the provisional government was proclaimed, its finance minister gave forced currency to the notes of Livorno's discount bank, except those of 200 lire (p. 27). Florence's had it from 23 February (p. 28).
+- **July 1849:** Livorno's was to end on 10 March and was extended to July (p. 27). Measures of that summer ended both (p. 33). The day was not found, nor the decrees' text. An event is dated by a day or a year, so the end is in the first event's text, as for Genoa in 1859.
+- **Second source:** an [article on a planned Florentine bank](https://www.cronacanumismatica.com/le-banconote-mai-nate-della-banca-di-sussidio-per-il-piccolo-commercio/) has the same two days and "solo fino al luglio di quell'anno".
+- **Why it counts:** the rule already used for one bank's notes at Rome (1848) and Genoa (1848). An earlier version of this report left it out, as undated and one bank's only.
+- **Left out:** the treasury bonds with forced currency of 12 February and 10 April 1849 (pp. 27 and 31). They were state debt that paid interest.
+
+**Spain: still none for the escudo (X-ESE).** The government's report in the [_Gaceta de Madrid_ of 5 April 1866](https://www.boe.es/gazeta/dias/1866/04/05/pdfs/GMD-1866-95.pdf), p. 1, says the Bank of Spain had leave to limit the exchange of its notes, that the court of
+Madrid ruled against the limit, and that the limit went on in fact. It names forced currency ("declarar el curso forzoso de los billetes") only as a step to avoid. The notes were rationed, not inconvertible.
+
+**Papal lira (X-ITH):** another search found forced currency in 1866 for the Kingdom of Italy only.
+
 ## What would improve it
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
   La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
 - An official source for Bosnia's rates of 1993. The likeliest is _Službeni list RBiH_ for 1993. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
-  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. infobiro.ba, which has Bosnian news of the time, could not be reached. The ILO's
-  monthly table of UN rates for 1993 (search.ilo.org, `exchrates.pres_data`) is an unread lead: the host no longer answers, and the Wayback Machine's index was offline on 2026-12-25. Coats's
+  data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. infobiro.ba, which has Bosnian news of the time, could not be reached. The ILO's monthly table
+  of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
   _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks

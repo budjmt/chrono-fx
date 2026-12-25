@@ -429,6 +429,33 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		]
 	),
 
+	// Tuscany. Both discount banks' notes: Livorno's first, Florence's on 23 February.
+	ended(
+		'X-XTF',
+		'1849-02-08',
+		'inconvertible',
+		'B',
+		'Revolution: the new government gave the notes of Livorno’s discount bank forced currency, all but the 200-lire ones, and those of Florence’s on 23 February. It ended in the summer.',
+		[
+			b(
+				'volpi-2019',
+				27,
+				'firmava il provvedimento che riconosceva il corso forzoso ai biglietti della Banca di sconto di Livorno',
+				'restavano esclusi i tagli da 200 lire'
+			),
+			b(
+				'volpi-2019',
+				28,
+				'il 23 febbraio concedeva il corso forzoso anche ai biglietti della Cassa di sconto di Firenze'
+			),
+			b(
+				'volpi-2019',
+				33,
+				'le misure prese durante l’estate che avevano cancellato il corso forzoso dei biglietti delle Casse di sconto di Firenze e di Livorno'
+			)
+		]
+	),
+
 	// Poland and Danzig.
 	ended(
 		'X-PLO',

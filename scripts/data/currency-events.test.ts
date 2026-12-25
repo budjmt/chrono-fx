@@ -339,6 +339,12 @@ describe('currency events (R-100)', () => {
 		expect(find('X-RUA', '1839')).toMatchObject({ rate: 3.5, source: 'event-conant-1915' });
 		// The krone's notes were never payable in gold by law: the bank's duty to hold its rate ended.
 		expect(find('X-AHK', '1914-08-04')).toMatchObject({ kind: 'float' });
+		// Tuscany's two discount banks, February to July 1849.
+		expect(find('X-XTF', '1849-02-08')).toMatchObject({
+			kind: 'inconvertible',
+			tier: 'B',
+			source: 'event-volpi-2019'
+		});
 		// Before 1800, legal cuts in the silver behind a money of account (as X-OTK 1789).
 		for (const [code, dates] of [
 			['X-DEA', ['1454', '1511']],
