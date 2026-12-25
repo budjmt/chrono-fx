@@ -177,6 +177,17 @@ describe('golden: months', () => {
 		}
 	});
 
+	it('Somaliland 1996–97, by month (FSNAU and FEWS NET; R-165, 2026-12-25)', () => {
+		const at = (when: string) => run(1, `USD@${when}`, `X-SOH@${when}`, 'cti');
+		for (const [when, perDollar] of [
+			['1996-01', 501],
+			['1996-10', 4000],
+			['1997-03', 2100],
+			['1997-12', 3567]
+		] as const)
+			near(amount(at(when)), perDollar, 1e-3);
+	});
+
 	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
 		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
 		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');

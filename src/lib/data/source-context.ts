@@ -3533,13 +3533,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a dollar cost in Somaliland in single months of 1994, 1998 and 1999. No averages for those years were found.'
+			'What a dollar cost when Somaliland’s shilling was put into circulation in November 1994. No average for the year was found.'
 	},
 	'sl-figures-fx': {
 		group: 'fx',
 		tier: 'B',
 		context:
 			'The Somaliland shilling by year, 2007–15, from the planning ministry’s yearbooks. They print a buying and a selling rate, and the app uses the middle.'
+	},
+	'sl-fews-fx': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a dollar cost on the market in Somaliland in 1996–2006, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET. Averaged over the year, and by the month in 1996 and 1997, when the shilling lost most of its value.'
 	},
 	'sl-wfp-fx': {
 		group: 'fx',

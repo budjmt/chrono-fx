@@ -29,6 +29,7 @@ import {
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
+import { SO_SL, SOMALILAND_MONTHS } from './somaliland.js';
 import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
 
 export type { CuratedRates };
@@ -514,6 +515,12 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		economy: 'EE',
 		years: [1919, 1924],
 		rates: EE_1919_RATES
+	},
+	{
+		// R-165. Exchange rates only: no prices were found.
+		economy: SO_SL,
+		years: [1996, 1997],
+		rates: SOMALILAND_MONTHS
 	},
 	{
 		// R-029. No prices before 1922: 1921 has rates only.

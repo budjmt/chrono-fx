@@ -2891,7 +2891,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('values the shilling used in Somaliland, with prices of its own (R-165)', () => {
 		const table: [number, number, string][] = [
 			[1994, 50, 'D'], // the rate at its introduction
-			[1998, 3875, 'D'], // June alone
+			[1996, 1689.3, 'D'], // from 501 in January to 4,000 in October
+			[1998, 3774.9, 'C'],
+			[2001, 6150, 'D'], // December alone
+			[2003, 7513.4, 'C'],
 			[2010, 6389, 'B'],
 			[2015, 7451.5, 'B'], // the middle of 7,357 and 7,546
 			[2017, 9045, 'C'], // the World Food Programme's survey, three markets
@@ -2903,8 +2906,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(amount(r), perUsd, 1e-4);
 			expect(r, String(y)).toMatchObject({ tier });
 		}
-		// No single figure would mean anything for 1996, and nothing was found for 2003.
-		for (const y of [1996, 2003]) expect(run(1, 'USD', y, 'X-SOH', y, 'cti').ok).toBe(false);
+		expect(run(1, 'USD', 1995, 'X-SOH', 1995, 'cti').ok).toBe(false); // nothing was found
 		expect(history.lineage.find((x) => x.from === 'SOS' && x.to === 'X-SOH')).toMatchObject({
 			ratio: 100,
 			date: '1994-10-18',

@@ -2175,15 +2175,14 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'sl-early-fx': {
 		id: 'sl-early-fx',
-		name: 'The Somaliland shilling in single months, 1994–99',
+		name: 'The Somaliland shilling at its introduction, 1994',
 		url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm',
 		license: '© the authors; figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
 			author: 'Symes, P.',
 			title: 'The Bank Notes of Somalia, Part 4',
-			detail:
-				'1994; June 1998 and 1999 from FAO and WFP’s Special Report on Somalia (3 September 1999)',
+			detail: 'The rate at which the notes were put into circulation',
 			url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm'
 		}
 	},
@@ -2199,6 +2198,22 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Somaliland in Figures',
 			detail: 'edition 8 (2010), table 105, p. 86; 2015, table 89, p. 86',
 			url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf'
+		}
+	},
+	'sl-fews-fx': {
+		id: 'sl-fews-fx',
+		name: 'FSNAU/FEWS NET, Somalia, exchange rate: the Somaliland shilling, 1996–2006',
+		url: 'https://fdw.fews.net/',
+		license: 'Public, with attribution (FEWS NET data policy)',
+		ref: {
+			type: 'dataset',
+			author: 'FSNAU and FEWS NET',
+			title: 'Somaliland shilling per US dollar: exchange rate',
+			detail: 'Monthly figures. The yearly averages are ChronoFX’s',
+			container: 'FEWS NET Data Warehouse',
+			// The policy asks for the address of its terms with the credit.
+			url: 'https://help.fews.net/fdp/data-and-information-use-and-attribution-policy',
+			retrieved: '2026-12-25'
 		}
 	},
 	'sl-wfp-fx': {
