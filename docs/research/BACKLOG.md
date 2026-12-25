@@ -5543,8 +5543,17 @@ Russian rouble (`X-RUN`), the Salvadoran real (`X-SVR`), the Colombian paper pes
 1600s (`X-CNL`), silver that passed by weight about 2250 BCE (`X-XBS`) and a paisa of 1913–14 (`X-AFR`, with a Kabul rupee from Commons).
 Records, licences and rejected files are in [scripts/pictures/README.md](../../scripts/pictures/README.md).
 
+**2026-12-25, circulating currencies without a picture:** eight of the ten left have one: `X-CDK`, `X-MDK`, `X-MDR`, `X-SOH`, `X-INS` and `X-YUL` their
+own money; `X-INJ` and `X-ITC` stand-ins that say so. Sources and rejected files are in [scripts/pictures/README.md](../../scripts/pictures/README.md).
+
 **Exactly what is still missing:**
 
+- **No usable picture:** the Ruanda-Urundi franc (`X-XRU`). Commons's only one, the
+  [100 francs of 1960](https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg), comes from a collector's site and is marked with
+  the National Bank of Belgium's notice, though the Banque d'Émission du Rwanda et du Burundi issued it. Flickr, Openverse, Europeana, the British Museum and the
+  Smithsonian have no photograph of its notes or 1 franc coin. Using the Commons copy needs the user's decision.
+- **The coin itself wanted:** a chilki rupee (`X-INJ`; the Fitzwilliam's objects 99988 and 99993 are Kashmir rupees of Pertab Singh, but its data site's certificate is
+  wrong), and any lira struck for the duchy of Modena (`X-ITC`).
 - **No picture at all:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
   [£1 of 1866](https://www.britishmuseum.org/collection/object/C_CIB-17435) (CIB.17435, assets 778095001 and 959598001), but both images are "not
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked.

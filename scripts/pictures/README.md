@@ -710,6 +710,31 @@ Mongolian notes in a museum, too small and full of reflections. Searched without
 Moroccan money; Europeana, the Smithsonian and the Met for each currency still wanted; bavarikon for the Transvaal, Mongolia and Morocco. KENOM and Finna did not
 answer scripts.
 
+On 2026-12-25 the circulating currencies that still had no picture were searched for again (R-086). Eight of the ten have one:
+
+- **Katangese franc:** both sides of the 1 franc of 1961, photographed by the uploader (Codex, CC BY-SA 4.0).
+- **Transnistrian roubles:** the 50 roubles coupon note dated 1993, both sides, for 1994–2000; the 50 and 100 roubles of 2007 for the later
+  rouble. Commons treats the bank's notes as outside copyright by the law there and Moldova's (`PD-PMR-exempt`, `PD-MD-exempt`).
+- **Somaliland shilling:** the 500 (2008) and 5,000 shillings (2011) from the Bank of Somaliland's own site, whose release Commons has recorded
+  (`PD-Somaliland`), and a stack of 500s photographed by the uploader (CC0).
+- **Baroda rupee:** the rupee of VS 1949 (1892), both sides (Museums Victoria 73547).
+- **Yugolira:** five notes of the issue of 1945 on one scan (`PD-Yugoslavia`); the icon shows the 50 lire.
+- **Kashmir chilki rupee, stand-ins:** a copper half paisa of 1882 from Srinagar (Museums Victoria 61705) and Gulab Singh's rupee of VS 1906 (1849),
+  an older type (CNG). No free picture of a chilki rupee was found, and the caption says so.
+- **Modenese lira, stand-in:** a French 5 francs of 1826. Noback (1858, p. 489) puts the lira at a franc and lists 5-franc pieces among the foreign
+  coins that passed in the duchy. He also describes lire of the duchy's own, but no coin or picture of one was found.
+
+Not used: for Ruanda-Urundi, Commons's 100 francs of 1960, copied from Ron Wise's site (a collector's) and marked "Belgian franc banknote", a notice of
+the National Bank of Belgium, which did not issue it; for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
+but credits to coinindia.com; for Katanga, English Wikipedia's 50 francs, from a dealer's site, and Flickr's cufflinks and replica notes; for the Yugolira, Flickr's
+photograph of notes in Ljubljana, which are dinars; for the Transvaal, Auckland Museum's notes, which are of 1901, and _Historia_'s two articles by
+A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures; for Kashmir, the British Museum's
+rupees of 1846 and 1849, earlier than the chilki, its coins of Ranbir Singh, which have no photographs, and Herrli's _The Coins of the Sikhs_, in copyright.
+
+Searched: Commons by category and article (its search was too busy), Openverse, Flickr (Kashmir and Burundi, among one dealer's photographs; Rwanda-Burundi, all), the Smithsonian (records without
+photographs), the British Museum and Museums Victoria (in a browser), and Europeana's API. Not searched: the American Numismatic Society, whose search gave no
+results page to a script; the Fitzwilliam, whose certificate is for the wrong name (its objects 99988 and 99993 are Kashmir rupees of Pertab Singh); the National Bank of Rwanda (403).
+
 ## Pictures from outside Commons
 
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
@@ -790,6 +815,8 @@ was read, since a collection's own site may refuse automated requests.
 | Chinese silver tael (Qing) | Silver ingot, 1600s (British Museum 1993,0638.2) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614361911), read through a browser. |
 | Afghan rupee | 1 paisa, 1913–14 (British Museum 2005,1111.349) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 435481001), read through a browser. |
 | Babylonian shekel | Silver ring used as currency, 2250 BCE (British Museum 141616) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1183219001), read through a browser. |
+| Baroda rupee | 1 rupee, 1892, both sides (Museums Victoria 73547) | CC BY 4.0 | The images' records in the museum's API: "Copyright Museums Victoria / CC BY". |
+| Kashmir chilki rupee | Half paisa, Srinagar, 1882 (Museums Victoria 61705) | CC BY 4.0 | Openverse's record of the image; the object's page was read in a browser. |
 | Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
 | North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |
 

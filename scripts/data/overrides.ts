@@ -2146,6 +2146,31 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Polish People’s Republic',
 		via: 'the Sejm'
 	},
+	// R-086, 2026-12-25: Museums Victoria, whose pages were read in a browser.
+	'Baroda 1 rupee, 1892, bust side (Museums Victoria 73547)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/12/646362-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/73547',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Justine Philip, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Baroda 1 rupee, 1892, value side (Museums Victoria 73547)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/10/646360-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/73547',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Justine Philip, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Kashmir half paisa, 1882 (Museums Victoria 61705)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/14/651514-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/61705',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Justine Philip, Museums Victoria',
+		via: 'Museums Victoria'
+	},
 	// R-086, 2026-12-25: the British Museum, searched through a browser; the notes' two sides are cut from one photograph.
 	'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)': {
 		image: 'scripts/pictures/originals/north-russia-10-roubles-note-1918-british-museum-front.jpg',
@@ -4936,6 +4961,49 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: '20 Barbados dollars, “the equivalent of £4-3-4”, Royal Bank of Canada, Bridgetown, 1938: a cart of sugar cane'
 	},
+	// R-086, 2026-12-25: circulating currencies that still had no picture
+	'X-CDK': {
+		file: 'Katanga croisettes.jpg',
+		shape: 'coin',
+		alt: '1 franc coin of Katanga, 1961: a copper cross, an older money of the region'
+	},
+	'X-MDK': {
+		file: '50 Kupon Ruble Obverse.jpg',
+		shape: 'note',
+		alt: '50 roubles coupon note of the Transnistrian bank, dated 1993: the statue of the Russian general Alexander Suvorov in Tiraspol'
+	},
+	'X-MDR': {
+		file: '50-Rbl Transnistr ob 2007 6200px-1200dpi.jpg',
+		shape: 'note',
+		alt: '50 roubles note of the Transnistrian Republican Bank, 2007: the Ukrainian poet Taras Shevchenko'
+	},
+	'X-SOH': {
+		file: '500 Somaliland Shillings.jpg',
+		shape: 'note',
+		alt: '500 shillings note of the Bank of Somaliland, Hargeysa, 2008'
+	},
+	'X-INS': {
+		file: 'Baroda 1 rupee, 1892, bust side (Museums Victoria 73547)',
+		shape: 'coin',
+		alt: 'Silver rupee of Sayajirao III of Baroda, 1892 (Museums Victoria)'
+	},
+	'X-INJ': {
+		file: 'Kashmir half paisa, 1882 (Museums Victoria 61705)',
+		shape: 'coin',
+		alt: 'Not a chilki rupee, of which no free picture was found: a copper half paisa of Jammu and Kashmir, Srinagar, 1882 (Museums Victoria)'
+	},
+	'X-ITC': {
+		file: 'French, 5 franc, 1826 - CharlesX.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Not a Modenese coin, of which no picture was found: a French silver 5 francs, 1826, a type that passed in Modena, whose lira equalled the franc'
+	},
+	'X-YUL': {
+		file: 'Jugolira.jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0.787, width: 0.99, height: 0.213 },
+		alt: 'Notes of 1, 5, 10, 20 and 50 lire for the Yugoslav zone of Istria, Rijeka and the Slovene Littoral, 1945'
+	},
 	// The three added on 2026-12-25.
 	'X-ARF': {
 		file: '200 pesosfuertes belgrano tren 1869.jpg',
@@ -6656,6 +6724,55 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086, 2026-12-25: circulating currencies that still had no picture
+	'X-CDK': [
+		{
+			file: 'Katanga bananes.jpg',
+			shape: 'coin',
+			alt: '1 franc coin of Katanga, 1961: a bunch of bananas'
+		}
+	],
+	'X-MDK': [
+		{
+			file: '50 Kupon Ruble Reverse.jpg',
+			shape: 'note',
+			alt: '50 roubles coupon note of the Transnistrian bank, dated 1993, the back: a government building in Tiraspol'
+		}
+	],
+	'X-MDR': [
+		{
+			file: '100-Rbl Transnistr obv 2007 6000px-1200dpi.jpg',
+			shape: 'note',
+			alt: '100 roubles note of the Transnistrian Republican Bank, 2007: Dimitrie Cantemir, writer and prince of Moldavia'
+		}
+	],
+	'X-SOH': [
+		{
+			file: '5000 Somaliland Shillings.jpg',
+			shape: 'note',
+			alt: '5,000 shillings note of the Bank of Somaliland, Hargeysa, 2011'
+		},
+		{
+			file: '50 USD in Somaliland Shillings.jpg',
+			shape: 'note',
+			alt: '500 shillings notes of Somaliland worth 50 US dollars, 2011'
+		}
+	],
+	'X-INS': [
+		{
+			file: 'Baroda 1 rupee, 1892, value side (Museums Victoria 73547)',
+			shape: 'coin',
+			alt: 'Silver rupee of Sayajirao III of Baroda, 1892: “one rupee”, and a sword'
+		}
+	],
+	'X-INJ': [
+		{
+			file: 'Coin of Gulab Singh, minted in Srinagar.jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Silver rupee of Gulab Singh of Jammu and Kashmir, Srinagar, 1849, an older type than the chilki'
+		}
+	],
 	// R-086, 2026-12-25
 	'X-XWA': [
 		{
