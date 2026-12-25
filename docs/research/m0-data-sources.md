@@ -4028,6 +4028,37 @@ dealers' buying and selling prices, in cash, of seven currencies in Belgrade, Po
 **Beside _Politika_'s 23 days** (above): no overlap. Its last is 1 June 1993, six months before the first of these. Searches of _Borba_ for 1–3 June and 4–5 May 1993 found no table to set beside it.
 The tribunal report's rates for December 1993 and January 1994 are official ones, and its rows marked "NBY" are the central bank's own.
 
+## Belgrade's street dollar, July to November 1993 and February 1994 (2026-12-25, R-168)
+
+The same table as [above](#belgrades-street-dollar-by-the-day-2026-12-25-r-027), in _Borba_'s issues of 2 July to 1 December 1993, and of 31 January to 28 February 1994. It is on the last page, or on page 2 of some Saturdays. The archive's robots.txt was read
+again first. Every price was read on the page images, and the dollar's row a second time on fresh cuttings, a few of which cut the row off. The rows are in `scripts/data/sources/daily.ts`.
+
+- **Unit, by issue:** dinars to 17 August ("Kursna lista važi za dan 16. 08. 1993. godine"), thousands from 18 August ("izraženo u 1.000 din"), millions from 14 September to 1 October ("izraženo u 1.000.000 din"), dinars of October 1993 from 2 October,
+  and thousands of them from 16 November ("u (000) dinara"). The prices run on across each change: 2,950–3,400 million old dinars on 30 September, 3,700–4,300 new ones the next day.
+- **The graph's months hold.** Dinars to the dollar; the paper's average has the days between two tables rising evenly in proportion (derived).
+
+| 1993      | Days | Paper's average | App, off the graph | App over paper |
+| --------- | ---- | --------------- | ------------------ | -------------- |
+| July      | 25   | 12.2 million    | 13.4 million       | 1.10           |
+| August    | 25   | 165.8 million   | 164.6 million      | 0.99           |
+| September | 26   | 1,458 million   | 1,481 million      | 1.02           |
+| October   | 26   | 32,100          | 36,200             | 1.13           |
+| November  | 24   | 11.2 million    | 13.0 million       | 1.16           |
+
+- **Why they differ:** the app takes a month's average between its two ends, rising evenly, and the dollar rose fastest late in October and November. At the ends of the months the two are close: a mark at 45 million on 30 November, and 49.2 million off the graph; 75,000 on 31 October, and
+  81,600. Part of the gap is the dollar itself, which cost 1.45 to 1.75 marks on the street and 1.62 to 1.71 abroad. By the mark the gaps are 5%, 9% and 14%.
+- **The months are kept.** November stays D: the graph's level can be read to 10–25%. The paper's own average rests on 24 days, with none for the 27th to the 29th, when the dollar tripled.
+- **D, 13 days.** No date in print, so taken as the day before the issue: 4, 16, 18, 23 and 25 July, 1 and 15 August, 5 September, 23 November. The issues of 27 and 28 October both still say the 25th, with the same Belgrade prices but others changed: taken as the 26th and 27th.
+  7 July: the dollar sold at 4.4 million with the mark at 3.2 million. 9 November: the dollar bought at 600,000 with the mark at 500,000, where Novi Sad has 800,000 for the same mark. Both look like misprints and are kept as printed.
+- **Gaps, not filled:** Saturdays (no Sunday issue), 5 July, 8 and 22 August, 28 and 29 November. The issue of 9 August repeats the table of the 6th. No table was found on the last page or page 2 of the issues of 6 July and 23 August. The archive has no issue of 29 or 30 November.
+- **The spread** between buying and selling was 2% to 67%, usually 14% to 36%.
+
+**February 1994.** The issues to 11 February still print thousands of dinars of 1 January, 21,000–26,000 for a dollar, under a box: "NBJ - 1 novi dinar = 12.000.000 starih dinara", and the street's mark in new dinars: 1.2–1.4 on 30 January, 1.1–1.2 on the 31st, 1.0–1.2 on 2 February, 1.0–1.1 on the 4th and 8th, and 0.95–1.05 on the 9th and 10th.
+From the issue of 14 February the table is in new dinars: a mark 0.95–1.05 and a dollar 1.60–1.80, unchanged to 25 February. The middle, 1.70, is 2% below the app's 1.739 for the month (the official rate, D). No days were added.
+
+- **Two values of the old dinar:** on the street a mark cost 13 to 15 million old dinars but 1.0 to 1.1 new ones, so a new dinar fetched some 13 million old (derived), not the bank's 12 million.
+- **Not found:** no table on the last page or page 2 of the issues of 12 and 19 February. The issue of 21 February repeats the date of the 17th.
+
 ## The English penny, 899–959 (2026-12-25, R-044)
 
 - **Eadmund, 940–945:** 1.32 g of silver (D, derived; was 1.48 by interpolation). Metcalf (1992, BNJ 62; free PDF, figures as facts) weighed the 1883 hoard of the Roman Forum: "a weight standard of c. 1.55 g was used in most regions, and [...] it persisted into Eadmund's reign" (p. 90).

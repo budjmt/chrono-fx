@@ -95,21 +95,153 @@ export const TAX_PENGO = days(`
 
 /**
  * What street dealers in Belgrade paid and asked, in cash, for a US dollar and then a Deutsche Mark, in dinars
- * of the day: the table "Devizni barometar" in the daily Borba (R-027). Read on the page images.
+ * of the day: the table "Devizni barometar" in the daily Borba (R-027; July to November, R-168). Read on the page images.
  *
- * - Day: the one printed under the table, the day before the issue (the Sunday, for Monday's). At 15:00, but 16:00
- *   on 2–7 December and 17:00 on 12 and 26 December.
- * - Unit: the paper prints thousands, millions or thousand millions of dinars, by the issue. December's are dinars of
- *   October 1993, January's of 1 January 1994 (1,000 million old to one).
- * - Checks: the middle dollar is 1.62 to 1.72 middle marks on every day. The mark's buying price of 3 January is
- *   damaged in print; the dollar's is clear.
- * - D: 10 December, whose table has no date in the scan (taken as the day before the issue); and 17 and 18 January,
- *   where the paper's own review of the month (26 January, p. 10) has other selling prices for the mark, 3.5 million
- *   for the table's 5 and 10 million for its 6.
- * - No figures, and none estimated: Saturdays, 8 and 31 December, 1, 2, 6 and 7 January, when no table came out for
- *   the day, and 23 January. The table headed 25 January, still in the old dinar, is left out: the new one had replaced it.
+ * - Day: the one printed under the table, the day before the issue (the Sunday, for Monday's). No hour to 3 October;
+ *   then 17:00 to 12 November and 16:00 to 7 December, but 15:00 on 26 November; then 15:00, but 17:00 on 12
+ *   and 26 December.
+ * - Unit: the paper prints dinars in the issues to 17 August, thousands to 13 September, millions to 1 October; dinars
+ *   again to 15 November, thousands to 16 December; then millions or thousand millions. July's to September's are dinars
+ *   of July 1992, October's to December's of October 1993 (a million old to one), January's of 1 January 1994 (1,000
+ *   million old to one).
+ * - Checks: the middle dollar is 1.50 to 1.75 middle marks on every day but 7 July (1.47) and 9 November (1.45). The
+ *   mark's buying price of 3 January is damaged in print; the dollar's is clear.
+ * - D: tables with no date in print, taken as the day before the issue (BELGRADE_UNDATED); those in the issues of 27
+ *   and 28 October, both still dated the 25th; 7 July and 9 November, where a dollar price seems misprinted (sold at
+ *   4.4 million with the mark at 3.2; bought at 600,000 with the mark at 500,000, where Novi Sad has 800,000 for the same
+ *   mark); and 17 and 18 January, where the paper's own review of the month (26 January, p. 10) has other selling
+ *   prices for the mark, 3.5 million for the table's 5 and 10 million for its 6.
+ * - No figures, and none estimated: Saturdays, and days for which no table was found or came out (5 July, 8 and 22
+ *   August; 27 to 29 November; 8 and 31 December; 1, 2, 6, 7 and 23 January). The issue of 9 August repeats the table of
+ *   the 6th. The table headed 25 January, still in the old dinar, is left out: the new one had replaced it.
  */
 const BORBA = `
+1993-07-01 1.9e6 2.5e6 1.25e6 1.5e6
+1993-07-02 1.9e6 2.5e6 1.25e6 1.5e6
+1993-07-04 2.9e6 3.3e6 1.7e6 2.1e6
+1993-07-06 3.8e6 4.4e6 2.3e6 2.6e6
+1993-07-07 4.3e6 4.4e6 2.7e6 3.2e6
+1993-07-08 5e6 6.1e6 3.2e6 3.7e6
+1993-07-09 4.8e6 5.7e6 3e6 3.5e6
+1993-07-11 5.7e6 7e6 3.6e6 4.4e6
+1993-07-12 6e6 7e6 3.8e6 4.3e6
+1993-07-13 6.2e6 7.5e6 4e6 4.6e6
+1993-07-14 7e6 7.3e6 4.5e6 5e6
+1993-07-15 8.8e6 10e6 5.5e6 6.3e6
+1993-07-16 11.2e6 13.2e6 7e6 8e6
+1993-07-18 12e6 14e6 7.5e6 8.5e6
+1993-07-19 13.5e6 15.5e6 8.5e6 9.5e6
+1993-07-20 12e6 15.5e6 7.5e6 8.5e6
+1993-07-21 12.5e6 15e6 8e6 9e6
+1993-07-22 13.5e6 15e6 8e6 9e6
+1993-07-23 13.5e6 15e6 8e6 9e6
+1993-07-25 15.5e6 18e6 9.5e6 11e6
+1993-07-26 16e6 19e6 10e6 11.5e6
+1993-07-27 17.5e6 21e6 11e6 12e6
+1993-07-28 20.5e6 25e6 13e6 15e6
+1993-07-29 29e6 37e6 18e6 22e6
+1993-07-30 30e6 38e6 19e6 23e6
+1993-08-01 32e6 40e6 20e6 24e6
+1993-08-02 32e6 38e6 20e6 23e6
+1993-08-03 36e6 40e6 21e6 24e6
+1993-08-04 36e6 43e6 23e6 26e6
+1993-08-05 40e6 56e6 25e6 30e6
+1993-08-06 44e6 50e6 28e6 32e6
+1993-08-09 57e6 67e6 36e6 41e6
+1993-08-10 60e6 75e6 38e6 45e6
+1993-08-11 64e6 75e6 40e6 45e6
+1993-08-12 75e6 90e6 47e6 55e6
+1993-08-13 88e6 100e6 55e6 60e6
+1993-08-15 120e6 140e6 75e6 85e6
+1993-08-16 120e6 145e6 75e6 90e6
+1993-08-17 125e6 145e6 80e6 95e6
+1993-08-18 135e6 170e6 90e6 100e6
+1993-08-19 180e6 210e6 105e6 120e6
+1993-08-20 210e6 245e6 120e6 140e6
+1993-08-23 256e6 300e6 160e6 180e6
+1993-08-24 256e6 300e6 160e6 180e6
+1993-08-25 288e6 330e6 180e6 200e6
+1993-08-26 285e6 350e6 180e6 210e6
+1993-08-27 285e6 350e6 180e6 210e6
+1993-08-29 285e6 350e6 180e6 210e6
+1993-08-30 305e6 385e6 190e6 230e6
+1993-08-31 320e6 375e6 200e6 220e6
+1993-09-01 350e6 420e6 220e6 260e6
+1993-09-02 350e6 420e6 220e6 260e6
+1993-09-03 385e6 480e6 240e6 290e6
+1993-09-05 450e6 545e6 280e6 330e6
+1993-09-06 450e6 520e6 280e6 320e6
+1993-09-07 465e6 560e6 290e6 340e6
+1993-09-08 495e6 590e6 310e6 360e6
+1993-09-09 540e6 650e6 340e6 400e6
+1993-09-10 600e6 800e6 400e6 500e6
+1993-09-12 820e6 1.05e9 550e6 650e6
+1993-09-13 900e6 1.1e9 600e6 700e6
+1993-09-14 980e6 1.1e9 650e6 700e6
+1993-09-15 1.05e9 1.2e9 700e6 770e6
+1993-09-16 1.05e9 1.28e9 700e6 800e6
+1993-09-17 1.5e9 1.6e9 800e6 1e9
+1993-09-19 1.35e9 1.75e9 900e6 1.1e9
+1993-09-20 1.4e9 1.9e9 950e6 1.2e9
+1993-09-21 1.6e9 1.9e9 1e9 1.2e9
+1993-09-22 1.7e9 2.2e9 1.1e9 1.4e9
+1993-09-23 1.85e9 2.55e9 1.2e9 1.6e9
+1993-09-24 2.4e9 2.75e9 1.55e9 1.7e9
+1993-09-26 2.7e9 3.2e9 1.75e9 1.95e9
+1993-09-27 2.8e9 3.2e9 1.8e9 2e9
+1993-09-28 2.8e9 3.2e9 1.8e9 2e9
+1993-09-29 2.8e9 3.2e9 1.8e9 2e9
+1993-09-30 2.95e9 3.4e9 1.9e9 2.1e9
+1993-10-01 3.7e3 4.3e3 2.4e3 2.7e3
+1993-10-03 4.65e3 5.6e3 3e3 3.5e3
+1993-10-04 4.65e3 5.6e3 3e3 3.5e3
+1993-10-05 4.95e3 6.05e3 3.2e3 3.7e3
+1993-10-06 5.4e3 6.5e3 3.5e3 4e3
+1993-10-07 5.85e3 6.9e3 3.8e3 4.3e3
+1993-10-08 6.2e3 7.2e3 4e3 4.5e3
+1993-10-10 8.2e3 9.6e3 5.3e3 6e3
+1993-10-11 9e3 10e3 6e3 6.5e3
+1993-10-12 10e3 11e3 6.5e3 7e3
+1993-10-13 10e3 11e3 6.5e3 7e3
+1993-10-14 13e3 16e3 8.5e3 10e3
+1993-10-15 15.5e3 19e3 10e3 12e3
+1993-10-17 18.6e3 22.4e3 12e3 14e3
+1993-10-18 18.6e3 22.4e3 12e3 14e3
+1993-10-19 20e3 24e3 13e3 15e3
+1993-10-20 23e3 27e3 15e3 17e3
+1993-10-21 34e3 48e3 22e3 30e3
+1993-10-22 43e3 56e3 28e3 35e3
+1993-10-24 49.5e3 59e3 32e3 37e3
+1993-10-25 54e3 64e3 35e3 40e3
+1993-10-26 54e3 64e3 35e3 40e3
+1993-10-27 54e3 64e3 35e3 40e3
+1993-10-28 69.5e3 82.5e3 45e3 50e3
+1993-10-29 85e3 99e3 55e3 60e3
+1993-10-31 108.5e3 132e3 70e3 80e3
+1993-11-01 124e3 149e3 80e3 90e3
+1993-11-02 155e3 200e3 100e3 120e3
+1993-11-03 217e3 300e3 140e3 180e3
+1993-11-04 280e3 380e3 180e3 230e3
+1993-11-05 350e3 456e3 220e3 270e3
+1993-11-07 540e3 680e3 340e3 400e3
+1993-11-08 560e3 760e3 350e3 450e3
+1993-11-09 600e3 1e6 500e3 600e3
+1993-11-10 880e3 1.2e6 550e3 700e3
+1993-11-11 960e3 1.2e6 600e3 700e3
+1993-11-12 1.2e6 1.5e6 750e3 900e3
+1993-11-14 1.5e6 2e6 950e3 1.2e6
+1993-11-15 1.75e6 2.4e6 1.1e6 1.4e6
+1993-11-16 2e6 2.7e6 1.3e6 1.6e6
+1993-11-17 3.5e6 4.7e6 2.2e6 2.8e6
+1993-11-18 5.6e6 7.7e6 3.5e6 4.5e6
+1993-11-19 5.6e6 9e6 4e6 5e6
+1993-11-21 8e6 10e6 5e6 6e6
+1993-11-22 9.5e6 14e6 6e6 8e6
+1993-11-23 11.1e6 15e6 7e6 9e6
+1993-11-24 13.5e6 17e6 8.5e6 10e6
+1993-11-25 16e6 20.5e6 10e6 12e6
+1993-11-26 21e6 26e6 13e6 15e6
+1993-11-30 65e6 85e6 40e6 50e6
 1993-12-01 80e6 100e6 50e6 60e6
 1993-12-02 80e6 100e6 50e6 60e6
 1993-12-03 88e6 110e6 55e6 65e6
@@ -158,17 +290,24 @@ const BORBA_DAYS = BORBA.trim()
 		return { date: date!, prices: prices.map(Number) as [number, number, number, number] };
 	});
 /** Halfway between the dealers' buying and selling price of a dollar. */
-const belgrade = (month: string) =>
+const belgrade = (from: string, to: string) =>
 	new Map(
-		BORBA_DAYS.filter(({ date }) => date.startsWith(month)).map(({ date, prices: [buy, sell] }) => [
-			date,
-			(buy + sell) / 2
-		])
+		BORBA_DAYS.filter(({ date }) => date.slice(0, 7) >= from && date.slice(0, 7) <= to).map(
+			({ date, prices: [buy, sell] }) => [date, (buy + sell) / 2]
+		)
 	);
 const BELGRADE_NOTE =
-	'The price of a dollar in cash among Belgrade’s street dealers that day, halfway between their buying and selling prices, as the newspaper Borba printed them. The selling price was 19% to 79% above the buying one. Prices differed between towns and by the hour, and firms paying from their accounts paid more.';
+	'The price of a dollar in cash among Belgrade’s street dealers that day, halfway between their buying and selling prices, as the newspaper Borba printed them. The selling price was usually 10% to 50% above the buying one. Prices differed between towns and by the hour, and firms paying from their accounts paid more.';
 /** Days whose date or price is less sure: see BORBA. */
-const BELGRADE_DOUBTS = ['1993-12-10', '1994-01-17', '1994-01-18'];
+const BELGRADE_UNDATED = [
+	...['1993-07-04', '1993-07-16', '1993-07-18', '1993-07-23', '1993-07-25', '1993-08-01'],
+	...['1993-08-15', '1993-09-05', '1993-11-23', '1993-12-10']
+];
+const BELGRADE_DOUBTS = [
+	...BELGRADE_UNDATED,
+	...['1993-07-07', '1993-10-26', '1993-10-27', '1993-11-09', '1994-01-17', '1994-01-18']
+];
+const belgradeTier = (d: string): Tier => (BELGRADE_DOUBTS.includes(d) ? 'D' : 'C');
 
 export const DAILY_RATES: DailyRates[] = [
 	{
@@ -203,19 +342,27 @@ export const DAILY_RATES: DailyRates[] = [
 				: 'The dollar’s price among private dealers that day in pengő, over the day’s official value of a tax pengő (derived).'
 	},
 	{
+		currency: 'YUR',
+		economy: 'YU',
+		source: 'borba-1993',
+		values: belgrade('1993-07', '1993-09'),
+		tier: belgradeTier,
+		note: () => BELGRADE_NOTE
+	},
+	{
 		currency: 'X-YUO',
 		economy: 'YU',
 		source: 'borba-1993',
-		values: belgrade('1993-12'),
-		tier: (d) => (BELGRADE_DOUBTS.includes(d) ? 'D' : 'C'),
+		values: belgrade('1993-10', '1993-12'),
+		tier: belgradeTier,
 		note: () => BELGRADE_NOTE
 	},
 	{
 		currency: 'X-YUG',
 		economy: 'YU',
 		source: 'borba-1993',
-		values: belgrade('1994-01'),
-		tier: (d) => (BELGRADE_DOUBTS.includes(d) ? 'D' : 'C'),
+		values: belgrade('1994-01', '1994-01'),
+		tier: belgradeTier,
 		note: () => BELGRADE_NOTE
 	}
 ];

@@ -2733,13 +2733,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a Deutsche Mark cost on Belgrade’s black market at the end of each month, December 1990 to January 1994. No table of it has been published, so the values were read from this paper’s graph, whose price curve, read the same way, gives the known figures to within about 3%. The rates a Belgrade newspaper gave on 23 days of 1991–93 agree with it, half of them within 4%. The last three months are less exact (D).'
+			'What a Deutsche Mark cost on Belgrade’s black market at the end of each month, December 1990 to January 1994. No table of it has been published, so the values were read from this paper’s graph, whose price curve, read the same way, gives the known figures to within about 3%. The rates a Belgrade newspaper gave on 23 days of 1991–93 agree with it, half of them within 4%, and those another gave on most days of July to November 1993 average within 16% of it. The last three months are less exact (D).'
 	},
 	'borba-1993': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a dollar cost in cash on Belgrade’s streets on 40 days of December 1993 and January 1994, from a table in a daily newspaper of the time, read on scans. The middle of the dealers’ buying and selling prices is used. D on three days whose date or price is less sure. Days without a table have no figure.'
+			'What a dollar cost in cash on Belgrade’s streets on 166 days from July 1993 to January 1994, from a table in a daily newspaper of the time, read on scans. The middle of the dealers’ buying and selling prices is used. D on sixteen days whose date or price is less sure. Days without a table have no figure.'
 	},
 	'danyi-2022': {
 		group: 'fx',

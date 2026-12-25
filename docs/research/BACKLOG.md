@@ -205,7 +205,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
-| [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | open       |             |                                              |
+| [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | done       | Claude Code |                                              |
 | [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
@@ -7651,8 +7651,13 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-027](#r-027), 2026-12-25
 
 - **Question:** Do the tables "Devizni barometar" in the newspaper _Borba_ for July to November 1993 and February 1994 agree with the months the app reads off Nielsen's graph, above all November 1993 (D)? The archive, its terms and the
   units are in [m0-data-sources](m0-data-sources.md#belgrades-street-dollar-by-the-day-2026-12-25-r-027).
-- **Lead, unverified:** the archive's search shows the table's heading in issues of those months; none was read.
+- **Found 2026-12-25 by Claude Code** (commit `R-168: …`): the tables agree with the graph. 126 days are in the app: 76 from 1 July to 30 September (`YUR`) and 50 from 1 October to 30 November 1993 (`X-YUO`). C, and D for 13 of them. The
+  [research notes](m0-data-sources.md#belgrades-street-dollar-july-to-november-1993-and-february-1994-2026-12-25-r-168) have the units, the comparison and the gaps.
+- **No month was changed.** The graph's months are 1% below to 16% above the paper's: 10% above in July, 13% in October and 16% in November, within what the graph can be read to (D).
+- **February 1994** agrees too: 1.70 new dinars to the dollar on the street from 13 to 25 February, against 1.74 in the app, the official rate (D). No days were added: the price hardly moved.
+- **Not found:** tables for the days before the issues of 6 July, 9 and 23 August 1993, and 12 and 19 February 1994.
 - **Acceptance:** S1–S5; read on the page images, with the unit of each issue recorded.
+- **Reviewed 2026-12-25 by Claude Code:** 23 of the tables were read again on the page images, with the units printed under them; all agree. The months stay as read off the graph. **Status:** `done`.
 
 <a id="r-169"></a>
 

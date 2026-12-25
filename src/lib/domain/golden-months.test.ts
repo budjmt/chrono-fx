@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { convert } from './convert.js';
-import { dayPointAt } from './history.js';
+import { dayPointAt, monthPointAt } from './history.js';
 import { Lineage } from './lineage.js';
 import { monthAt, monthNumber, parsePeriod, periodOf, periodText } from './period.js';
 import type { Catalog, ConversionMethod, History, Monthly, RateSnapshot } from './types.js';
@@ -428,6 +428,57 @@ describe('golden: days', () => {
 		near(amount(run(2.3e9, 'X-HUT@1946-07-31', 'USD@1946', 'cti')) * 11.74, 2.3e9 / 2e8, 0.03);
 	});
 
+	it('the dollar on Belgrade’s streets, July to November 1993 (Borba, R-168)', () => {
+		const day = (id: string, d: string) => dayPointAt(monthly.days![id], parsePeriod(d)!);
+		// Bought at 1.9 and sold at 2.5 million dinars; in September, printed in millions: 2,950 and 3,400.
+		expect(day('YUR', '1993-07-01')).toMatchObject({ value: 2.2e6, tier: 'C' });
+		expect(day('YUR', '1993-09-30')).toMatchObject({ value: 3.175e9, tier: 'C' });
+		// The next day in the new dinar, a million times larger: 3,700 and 4,300.
+		expect(day('X-YUO', '1993-10-01')).toMatchObject({ value: 4000, tier: 'C' });
+		// Printed in dinars on the 14th and in thousands from the 15th.
+		expect(day('X-YUO', '1993-11-14')).toMatchObject({ value: 1.75e6, tier: 'C' });
+		expect(day('X-YUO', '1993-11-15')).toMatchObject({ value: 2.075e6, tier: 'C' });
+		expect(day('X-YUO', '1993-11-30')).toMatchObject({ value: 75e6, tier: 'C' });
+		// No date in print, a date left over from an earlier table, and prices out of line with the mark's.
+		for (const d of ['1993-07-04', '1993-07-07']) expect(day('YUR', d)!.tier).toBe('D');
+		for (const d of ['1993-10-27', '1993-11-09']) expect(day('X-YUO', d)!.tier).toBe('D');
+		// No table: a Saturday, a repeated one, and a long weekend.
+		for (const d of ['1993-07-03', '1993-08-08']) expect(day('YUR', d)).toBeUndefined();
+		for (const d of ['1993-11-27', '1993-11-29']) expect(day('X-YUO', d)).toBeUndefined();
+		near(amount(run(2.2e6, 'YUR@1993-07-01', 'USD@1993', 'cti')), 1, 1e-4);
+	});
+
+	it('the graph’s months agree with the newspaper’s days (R-168)', () => {
+		// A month's average, with the days between two tables rising evenly (in proportion).
+		const at = (n: number) => new Date(n * 864e5).toISOString().slice(0, 10);
+		const quoted = ['YUR', 'X-YUO'].flatMap((id) => {
+			const s = monthly.days![id]!;
+			const start = Date.parse(s.start) / 864e5;
+			const unit = id === 'YUR' ? 1 : 1e6;
+			return s.values.flatMap((v, i) => (v === null ? [] : [[start + i, v * unit] as const]));
+		});
+		const average = (id: string, m: string) => {
+			const from = Date.parse(`${m}-01`) / 864e5;
+			const days: number[] = [];
+			for (let n = from; at(n).startsWith(m); n++) {
+				const a = quoted.findLast(([d]) => d <= n)!;
+				const b = quoted.find(([d]) => d >= n)!;
+				const t = a[0] === b[0] ? 0 : (n - a[0]) / (b[0] - a[0]);
+				days.push(a[1] * (b[1] / a[1]) ** t);
+			}
+			return days.reduce((x, y) => x + y) / days.length / (id === 'YUR' ? 1 : 1e6);
+		};
+		const graph = (id: string, m: string) => monthPointAt(monthly.fx[id], parsePeriod(m)!)!.value;
+		for (const [id, m, off] of [
+			['YUR', '1993-07', 1.1],
+			['YUR', '1993-08', 0.993],
+			['YUR', '1993-09', 1.016],
+			['X-YUO', '1993-10', 1.126],
+			['X-YUO', '1993-11', 1.163]
+		] as const)
+			near(graph(id, m) / average(id, m), off, 0.002);
+	});
+
 	it('the dollar on Belgrade’s streets (Borba, December 1993 and January 1994, R-027)', () => {
 		const day = (id: string, d: string) => dayPointAt(monthly.days![id], parsePeriod(d)!);
 		// Bought at 80 and sold at 100 million dinars; then 6.4 and 8.5 million million.
@@ -444,7 +495,7 @@ describe('golden: days', () => {
 		for (const d of ['1994-01-01', '1994-01-07', '1994-01-15', '1994-01-23'])
 			expect(day('X-YUG', d)).toBeUndefined();
 		const count = (id: string) => monthly.days![id]!.values.filter((v) => v !== null).length;
-		expect([count('X-YUO'), count('X-YUG')]).toEqual([25, 15]);
+		expect(['YUR', 'X-YUO', 'X-YUG'].map(count)).toEqual([76, 75, 15]);
 
 		// Each dinar's days use its own dollar.
 		near(amount(run(90e6, 'X-YUO@1993-12-01', 'USD@1993', 'cti')), 1, 1e-4);
