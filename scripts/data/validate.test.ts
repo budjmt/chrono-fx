@@ -55,6 +55,19 @@ describe('validateData', () => {
 	);
 
 	it(
+		'catches bread priced by a loaf of no stated weight (R-149)',
+		() => {
+			const quantities = files.history.quantities!.map((q) =>
+				q.measure === 'bread' && q.currency === 'USD' ? { ...q, unit: 'loaf' } : q
+			);
+			expect(validateData({ ...files, history: { ...files.history, quantities } })).toContain(
+				'quantities.bread.USD: unit “loaf” gives no weight'
+			);
+		},
+		FULL_CHECK
+	);
+
+	it(
 		'catches a value no segment covers',
 		() => {
 			expect(validateData(withFx([1, 1, 1]))).toContain(

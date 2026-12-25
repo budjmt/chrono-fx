@@ -6489,7 +6489,17 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 the matched eleven months (October 2025 was never collected, so 2025 has no full year) and the matched quarters (no way to pick a quarter in the app).
 London bread, 1545–1914 (Allen, from Mitchell and Deane), is added for pounds: C, and D before 1700. Korean rice (GPIH) is added for the yang, under R-051.
 
-**Second pass, 2026-12-24, by Claude Code:** the file for Korea has rice at Yŏngam, a change of its own (R-051). London bread is all that remains, for the user.
+**Second pass, 2026-12-24, by Claude Code:** the file for Korea has rice at Yŏngam, a change of its own (R-051). London bread is built, as the user approved.
+
+**Checked against the acceptance, 2026-12-24, by Claude Code** (commit `R-149: …`): each point is met.
+
+- **Matched examples:** $10 of 1980 in 2024 is $20.22 in rice and $38.73 in bread; also London's loaf (1750 to 1914), and rice at Osaka, Suzhou and Yŏngam.
+- **Missing months:** a year without all twelve has no price (rice 2000–02 and 2020, bread 2025), and nothing is filled in.
+- **A changed loaf weight:** a two-pound loaf at $4, then a one-pound loaf at $3, turns $4 into $6. The data check refuses bread sold by a loaf of no stated weight.
+- **Volume only:** the koku, the shi and Korea's 120 litres stay in their own measure and money; no density is used.
+- **No wheat for bread:** 1970 has wheat in dollars, and no bread or rice.
+- **Optional:** neither is chosen unless asked for.
+- **Not built, with the reason:** the comparisons listed above as not taken; Szeged's bread of 1946 (one price, on one day); Osaka's glutinous rice (Higo rice covers the same years and more).
 
 <a id="r-150"></a>
 

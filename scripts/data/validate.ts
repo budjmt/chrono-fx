@@ -388,6 +388,9 @@ export function validateData(files: DataFiles): string[] {
 		products.add(name);
 		if (!ids.has(q.currency)) problems.push(`${name}: no such currency`);
 		if (!sourceIds.has(q.source)) problems.push(`${name}: source ${q.source} not listed`);
+		// A loaf is no quantity until its weight is given (R-149).
+		if (q.measure === 'bread' && !/pound|gram|ounce/.test(q.unit))
+			problems.push(`${name}: unit “${q.unit}” gives no weight`);
 		if (q.values[0] == null || q.values.at(-1) == null)
 			problems.push(`${name}: starts or ends with a year without a price`);
 		q.values.forEach((v, i) => {

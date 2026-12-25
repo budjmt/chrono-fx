@@ -138,6 +138,53 @@ describe('golden: the same quantity of one product (R-149, R-150)', () => {
 	});
 });
 
+describe('golden: what "in bread" and "in rice" refuse (R-149)', () => {
+	it('compares loaves of different weights by the pound', () => {
+		// $4 for a two-pound loaf, then $3 for a one-pound loaf: $2 and $3 a pound, so $4 becomes $6, not $3.
+		const bread = history.quantities!.find((q) => q.measure === 'bread' && q.currency === 'USD')!;
+		const quantities = [{ ...bread, start: 2000, values: [4 / 2, 3 / 1] }];
+		const r = convert(
+			{
+				amount: 4,
+				from: { currency: 'USD', pin: { year: 2000 } },
+				to: { currency: 'USD', pin: { year: 2001 } },
+				method: 'bread'
+			},
+			{ ...ctx, history: { ...history, quantities } }
+		);
+		expect(amount(r)).toBeCloseTo(6, 9);
+	});
+
+	it('never puts wheat in the place of bread or rice', () => {
+		// The World Bank prices wheat in both years; BLS has no bread or rice for 1970.
+		expect(run(10, 'USD', 1970, 'USD', 2020, 'wheat').ok).toBe(true);
+		for (const m of ['bread', 'rice'] as const)
+			expect(run(10, 'USD', 1970, 'USD', 2024, m)).toEqual({
+				ok: false,
+				reason: 'no-quantity-price',
+				measure: m,
+				year: 1970
+			});
+	});
+
+	it('keeps rice sold by volume in its own measure and money', () => {
+		for (const [id, unit] of [
+			['X-JPM', 'koku'],
+			['X-CNL', 'shi (103.5 litres)'],
+			['X-KRJ', '120 litres']
+		] as const) {
+			const q = history.quantities!.filter((s) => s.measure === 'rice' && s.currency === id);
+			expect(q.map((s) => s.unit)).toEqual([unit]);
+			// Dollars price rice by the pound; no density is on record to join the two.
+			expect(run(1, id, q[0]!.start, 'USD', 2024, 'rice')).toEqual({
+				ok: false,
+				reason: 'no-quantity-price',
+				measure: 'rice'
+			});
+		}
+	});
+});
+
 describe('golden: bread in London, in pounds (R-149)', () => {
 	it('a loaf of 4.9d in 1750 cost 5.8d in 1914 (C), and 1.8d in 1545 (D)', () => {
 		const r = run(4.9 / 240, 'GBP', 1750, 'GBP', 1914, 'bread');
