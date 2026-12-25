@@ -6990,6 +6990,34 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'wb-mmr-2025-12': {
+		id: 'wb-mmr-2025-12',
+		name: 'World Bank, Myanmar Economic Monitor (December 2025)',
+		url: 'https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf',
+		license: '© World Bank; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2025',
+			title: 'Surviving, not thriving: Myanmar economic monitor, December 2025',
+			detail: 'figure 64, “Kyat per US dollar”, p. 34',
+			url: 'https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf'
+		}
+	},
+	'wb-mmr-2026-12': {
+		id: 'wb-mmr-2026-12',
+		name: 'World Bank, Myanmar Economic Monitor (December 2026)',
+		url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf',
+		license: '© World Bank; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2026',
+			title: 'Navigating a higher-cost economy: Myanmar economic monitor, December 2026',
+			detail: 'figure 4, p. 2',
+			url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf'
+		}
+	},
 	'wb-mem-2022': {
 		id: 'wb-mem-2022',
 		name: 'World Bank, Malawi Economic Monitor (December 2022)',

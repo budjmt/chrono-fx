@@ -27,7 +27,7 @@ const MARKET_SOURCES = new Set([
 /**
  * The years for which the World Bank's alternative factor follows the market. Elsewhere it stands in
  * for an official average not published yet, and is close to the official rate (Burma's 2,100 in
- * 2024–25; Malawi's 1,751 in 2025, when a dollar cost 4,058).
+ * 2024–25, when a dollar cost about 4,300; Malawi's 1,751 in 2025, when it cost 4,058).
  */
 const FACTOR_FOLLOWS_MARKET: Record<CurrencyId, [Year, Year][]> = {
 	BUK: [[1960, 1989]],

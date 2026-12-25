@@ -371,6 +371,8 @@ const SHORT: Record<string, string> = {
 	'xjp-ve': 'xjp.cl',
 	'wfp-market-years': 'the World Food Programme',
 	'wb-mem-2022': 'The World Bank',
+	'wb-mmr-2025-12': 'The World Bank',
+	'wb-mmr-2026-12': 'The World Bank',
 	'masaoud-almhjobe-2021': 'Masaoud and Almhjobe (2021)',
 	'imf-cr-17-73': 'The IMF',
 	'imf-cr-22-266': 'The IMF',

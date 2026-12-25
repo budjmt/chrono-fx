@@ -44,7 +44,19 @@ describe('the last year and today are on one basis (R-008)', () => {
 	it('every current market rate follows a yearly market rate', () => {
 		const ids = Object.keys(latest.market ?? {});
 		expect(ids).toEqual(
-			expect.arrayContaining(['CUP', 'ETB', 'KPW', 'LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER'])
+			expect.arrayContaining([
+				'CUP',
+				'ETB',
+				'KPW',
+				'LYD',
+				'MMK',
+				'MWK',
+				'SDG',
+				'SOS',
+				'SSP',
+				'VES',
+				'YER'
+			])
 		);
 		for (const id of ids) {
 			const then = yearly(id)!;
@@ -74,9 +86,9 @@ describe('the last year and today are on one basis (R-008)', () => {
 			expect(isMarketRate(id, year, 'wb-dec-fx'), `${id} ${year}`).toBe(true);
 		for (const id of ['MWK', 'SSP', 'SDG', 'MMK', 'ETB', 'IRR', 'TZS'])
 			expect(isMarketRate(id, 2025, 'wb-dec-fx'), id).toBe(false);
-		// Burma's 2,100 was the official rate, and now says so.
-		expect(yearly('MMK', 2025)).toMatchObject({ value: 2100, tier: 'C' });
-		expect(yearly('MMK', 2025)!.note).toMatch(/Official rate under exchange controls/);
+		// Burma's 2,100 was the official rate; the market's average takes its place, with the 2,100 in its note.
+		expect(yearly('MMK', 2025)).toMatchObject({ value: 4302, tier: 'C' });
+		expect(yearly('MMK', 2025)!.note).toMatch(/The official rate was 2,100\.$/);
 	});
 });
 
@@ -111,6 +123,7 @@ describe('the market’s yearly averages', () => {
 		);
 		close(of('BIF', 2014), [1546.69, 1826.965, 2337.353, 2712.61, 2638.125, 2958.194, 3037.5]);
 		close(of('BIF', 2021), [3399.167, 3366.667, 4292.5, 6410, 7160]);
+		close(of('MMK', 2020), [1381.62, 1615.37, 2448, 3130, 4351, 4302]);
 		// 2020 is the companies' rate, with its own note.
 		close(of('CUP', 2020), [1, 56, 121, 212, 325, 375]);
 		close(

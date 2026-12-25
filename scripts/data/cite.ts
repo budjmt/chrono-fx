@@ -6748,6 +6748,20 @@ export const BOOKS = {
 		file: '.cache/books/wb-mpo-lby-2020.pdf',
 		offset: -163
 	},
+	// R-008: Burma's parallel market.
+	'wb-mmr-2025-12': {
+		citation: 'World Bank, Myanmar Economic Monitor, December 2025: Surviving, Not Thriving',
+		url: 'https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf',
+		file: '.cache/books/wb-mmr-2025-12.pdf',
+		offset: 10
+	},
+	'wb-mmr-2026-12': {
+		citation:
+			'World Bank, Myanmar Economic Monitor, December 2026: Navigating a Higher-Cost Economy',
+		url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf',
+		file: '.cache/books/wb-mmr-2026-12.pdf',
+		offset: 11
+	},
 	'ebrd-tr-2018-tkm': {
 		citation: 'EBRD, Transition Report 2018–19, country assessment: Turkmenistan',
 		url: 'https://www.ebrd.com/documents/oce/transition-report-201819-turkmenistan.pdf',

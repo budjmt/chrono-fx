@@ -10196,15 +10196,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'was quoted at 131.22 pesos at the official rate and 298 pesos, 2.27 times higher (+127%), in unregulated markets.'
 			)
 		},
-		{
-			ids: ['MMK'],
-			from: 2022,
-			to: 2025,
-			cite: wiki('Myanmar kyat', [
-				'causing the value of the kyat to plummet to 3500 kyats per USD in the informal market as of August 2022.',
-				'By May 2024, the exchange rate had increased to 5000/- per USD on the black market'
-			])
-		},
 		// R-004 (2026-12-09). The official annual averages (WDI PA.NUS.FCRF) are unchanged and agree
 		// with WDI's November 2026 release to the shipped precision; only their rating falls, A → C.
 		// Nigeria: multiple windows and restricted FX access from 2015 until the unification of
@@ -10283,7 +10274,7 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'the crisis led to the reestablishment of capital controls in August 2019 and their strengthening during 2020-21'
 			)
 		},
-		// Burundi 2015–25, Libya 2014–21, South Sudan 2013–21 and Ethiopia 2017–25 have market rates
+		// Burundi 2015–25, Burma 2022–25, Libya 2014–21, South Sudan 2013–21 and Ethiopia 2017–25 have market rates
 		// (sources/market-years.ts). South Sudan 2022–23, with the premium below 5% on average (IMF CR 24/160,
 		// p. 8), stay A. Ethiopia: the monthly premium in IMF CR 25/189's figure 1 averages 12 to 13% in 2015 and
 		// 2016. 2008–10 are left for a dated comparison (R-004).

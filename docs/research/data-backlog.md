@@ -36,7 +36,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - ~~Unit mismatches~~ (done 2026-12-04): rates are compared across redenominations, and a rate between the official and the
     parallel one counts too (m0-data-sources.md, "Data backlog, eighth pass").
   - **After 1998:** the premium data ends; only the quoted list covers later episodes. Added 2026-12-04:
-    Argentina 2012–15 and 2022–23, Burma 2022–25, Libya 2020, Uzbekistan 2017, Turkmenistan 2021–25, South Sudan
+    Argentina 2012–15 and 2022–23, Burma 2022–25 (the market's own rate since 2026-12-25), Libya 2020, Uzbekistan 2017, Turkmenistan 2021–25, South Sudan
     2024, Burundi, Eritrea and Malawi 2025, and Afghanistan 1935–79. Each covers only the years its quote
     supports. Added 2026-12-09 from IMF and World Bank reports (R-004; m0-data-sources.md): Nigeria 2016–23,
     Argentina 2020–21, South Sudan 2018–21, Ethiopia 2016–23; 2026-12-10 and 11: Uzbekistan 1998–2002 and
@@ -224,7 +224,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   Ethiopia and Libya: no current quote of a wide gap found. **Sudan done 2026-12-10 (R-008):** the parallel-market
   midpoint from Rate Sudan at C, ahead of the official rate (spec §6.5). **Malawi, Yemen and South Sudan done 2026-12-24 (R-008):** the World
   Food Programme's monthly market rates at C, bundled, for 100 days from their own date. South Sudan's official rate is D and Libya's B, with a note.
-  Cuba has the central bank's floating rate, C. North Korea's years 2003–25 are the market's (2026-12-25), and today's is AsiaPress's weekly figure, with credit (the user accepted its unstated terms, 2026-12-25). Still only official: Eritrea, Turkmenistan, Burma and Burundi. Ethiopia's is the market's since 2026-12-25 (`rates/held-market.ts`).
+  Cuba has the central bank's floating rate, C. North Korea's years 2003–25 are the market's (2026-12-25), and today's is AsiaPress's weekly figure, with credit (the user accepted its unstated terms, 2026-12-25). Still only official: Eritrea, Turkmenistan and Burundi. Ethiopia's and Burma's are the market's since 2026-12-25 (`rates/held-market.ts`).
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
   converts first. **Done 2026-12-17 (R-009)** for all but Yemen, where nothing

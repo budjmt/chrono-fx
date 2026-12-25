@@ -46,6 +46,28 @@ export const HELD_MARKET: Readonly<Record<CurrencyId, HeldRate>> = {
 				url: 'https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/'
 			}
 		}
+	},
+	// Checked against the exiled broadcaster DVB's 5,390 on 18 December 2026 and about 4,850–5,400 in
+	// November. The World Bank's chart ends on about 23 November, at 5,110.
+	MMK: {
+		perUsd: 5100,
+		date: '2026-11-23',
+		tier: 'C',
+		what: 'What a dollar cost on the parallel market in Burma in November 2026, from the World Bank’s economic monitor.',
+		source: {
+			id: 'wb-mmr-market',
+			name: 'World Bank, Myanmar Economic Monitor (December 2026)',
+			url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf',
+			license: '© World Bank; a single figure is cited as a fact',
+			ref: {
+				type: 'report',
+				author: 'World Bank',
+				date: '2026',
+				title: 'Navigating a higher-cost economy: Myanmar economic monitor, December 2026',
+				detail: 'the parallel-market rate in November 2026, p. 2',
+				url: 'https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf'
+			}
+		}
 	}
 };
 

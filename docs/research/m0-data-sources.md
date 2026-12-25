@@ -3908,6 +3908,20 @@ Single figures for currencies whose market rate appears only in reports and the 
   - **The official rate isn't enough:** the birr floats since July 2024, but the gap was 13% in August 2026 (World Bank, _Macro Poverty Outlook_, October 2026, p. 2), 16% on 30 September (187 against 160.90, Ethiopian Economics Association) and 20% at the end of November.
   - **To renew it:** the UNDP's profile comes out every quarter.
   - **Not usable:** the World Bank's _Real Time Prices_ (`exchange_rate_unofficial` is 162.44 for August 2026, the official rate) and the World Food Programme's file, which stops in June 2025.
+- **Burma, 5,100 kyats, November 2026 (C):** "By November it had weakened further to MMK 5,100 per US dollar, 22 percent weaker than a year earlier" ([World Bank, _Myanmar Economic Monitor_, December 2026](https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf), p. 2). The central bank's rate is fixed at 2,100.
+  The date given is the last day of the report's chart, about 23 November (5,110). The PDF states no terms of reuse.
+  - **Check:** the exiled broadcaster DVB prints its own rate under its articles: "(Exchange rate: $1 USD = 5,390 MMK)" on [18 December 2026](https://english.dvb.no/myanmar-remains-one-of-worlds-worst-jailer-of-journalists-despite-releasing-a-dozen-in-amnesties/),
+    and 5,450 to 5,500 in its Burmese news on [21 December](https://burmese.dvb.no/post/313376). So the figure is already about 7% behind.
+  - **To renew it:** the World Bank's report comes out twice a year, so a figure from DVB may be needed in between. DVB states no terms of reuse.
+  - **Not used:** the central bank's dealers' rate (3,660), as people pay more; its site answered 503.
+- **Burma's yearly averages, 2022–25 (C, derived, `market-years.ts`):** 2,448, 3,130 and 4,351 for 2022–24, the mean of the days on the parallel line of figure 64, "Kyat per US dollar", in the [monitor of December 2025](https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf), p. 34; 4,302 for 2025, from figure 4 of the one of
+  December 2026, p. 2. Both are vector charts, read by their coordinates. The run starts after "A parallel exchange rate emerged in August 2021" (monitor of January 2023). The official averages, 1,932.54 and 2,100, are in the notes.
+
+| Check                          | Read off the chart | Printed                          |
+| ------------------------------ | ------------------ | -------------------------------- |
+| Official rate, average of 2022 | 1,932.9            | 1,932.54 (World Bank, yearly)    |
+| Parallel, April–September 2026 | 4,302.98           | 4,303 (p. 2)                     |
+| Parallel, October 2025         | 4,023              | 4,023 (read off the other chart) |
 
 ### The Java rupee and the Genevan franc (2026-12-25)
 

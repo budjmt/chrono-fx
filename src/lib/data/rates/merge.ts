@@ -33,6 +33,7 @@ const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
 	LYD: 'This is the official rate. On the market in Tripoli a dollar cost about half as much again in October 2026, 9.89 dinars, by the World Food Programme’s survey.',
 	KPW: 'This is the official rate. On North Korea’s markets a dollar cost about 500 times as much in December 2026, 65,000 won, by AsiaPress’s weekly reports.',
 	VES: 'This is the official rate. On the parallel market a dollar cost about a sixth more in December 2026, 1,101 bolívares on the 10th, by xjp.cl’s daily figures.',
+	MMK: 'This is the official rate. On the parallel market a dollar cost more than twice as much in November 2026, 5,100 kyats, by the World Bank’s economic monitor.',
 	ETB: 'This is the official rate. On the parallel market a dollar cost about a fifth more at the end of November 2026, roughly 194 birr, by the UN Development Programme’s economic profile.'
 };
 export const officialNote = (code: CurrencyId, tier: 'B' | 'C' | 'D') =>

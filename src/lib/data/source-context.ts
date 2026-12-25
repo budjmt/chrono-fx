@@ -109,6 +109,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Ethiopia’s parallel market, because the other sources give only the official rate, about a sixth lower. It comes from the quarterly report of the UN Development Programme, as the newspaper Capital printed it. It is one figure, entered by hand, and used for up to 100 days from its own date; after that the official rate is shown.'
 	},
+	'wb-mmr-market': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on Burma’s parallel market, because the other sources give only the central bank’s fixed rate of 2,100 kyats, less than half of it. It is one figure from the World Bank’s report, entered by hand, and used for up to 100 days from its own date; after that the fixed rate is shown.'
+	},
 	'asiapress-weekly': {
 		group: 'rates',
 		tier: 'C',
@@ -2577,6 +2583,18 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'What a US dollar cost on the market, averaged over the year from the World Food Programme’s monthly survey: Malawi (Lilongwe) and Sudan (Khartoum) from 2023 to 2025, Libya (Tripoli) from 2018 but for 2022, South Sudan in 2021, 2024 and 2025, Ethiopia (Addis Ababa) in 2017 and from 2020, and Burundi (Gitega) from 2015 to 2023. Used because the official rates were lower than what people paid.'
+	},
+	'wb-mmr-2025-12': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Burma’s parallel market from 2022 to 2024: the average of each year’s daily line, read off a chart in the World Bank’s report. Used because the central bank’s fixed rate was lower than what people paid.'
+	},
+	'wb-mmr-2026-12': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Burma’s parallel market in 2025: the average of the year’s daily line, read off a chart in the World Bank’s report. Used because the central bank’s fixed rate was less than half of it.'
 	},
 	'wb-mem-2022': {
 		group: 'fx',

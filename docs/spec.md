@@ -565,6 +565,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 - **Market rates held by hand (R-008, 2026-12-25):** where a market rate is published only in reports and the press, one figure is written in `rates/held-market.ts` with its own date and source. It is bundled like
   the monthly ones and counts for 100 days from that date; then the official rate is used and `pnpm data:rates` says that a newer figure is needed.
   - **Ethiopia:** 194 birr at the end of November 2026 (UNDP, as the newspaper Capital reports it), C, a fifth over the official 161.4. After that the official rate, B.
+  - **Burma:** 5,100 kyats in November 2026 (World Bank), C, against the central bank's fixed 2,100; then the official rate, C. The years 2022–25 take the market's averages, C.
 - **Transnistria (R-162, 2026-12-25; for the user's decision):** the Transnistrian Republican Bank's official rate, A, which no other
   provider has. Its table is closed to browsers, so the rate is only ever bundled, and counts as current for 30 days; after that it is shown as stale.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.

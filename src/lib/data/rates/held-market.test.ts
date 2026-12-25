@@ -21,7 +21,8 @@ describe('market rates held by hand (R-008)', () => {
 				Object.entries(HELD_MARKET).map(([id, h]) => [id, [h.perUsd, h.date, h.tier]])
 			)
 		).toEqual({
-			ETB: [194, '2026-11-30', 'C']
+			ETB: [194, '2026-11-30', 'C'],
+			MMK: [5100, '2026-11-23', 'C']
 		});
 	});
 

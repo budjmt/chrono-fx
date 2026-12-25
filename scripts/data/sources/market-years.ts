@@ -26,6 +26,9 @@
  *   (figure 3-4), as the report worked out the second from the first at the market's rate. 2014–22: the
  *   dollar line itself (figure 3-5).
  * - North Korea 2023–25: the yearly averages printed in KDI's Review of the North Korean Economy (2026).
+ * - Burma 2022–25: the plain average of the year's days on the parallel line of two World Bank charts, read off
+ *   their coordinates. The central bank's rate read the same way averages 1,932.9 for 2022, against 1,932.54
+ *   published.
  */
 import type { CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, doc } from '../cite.js';
@@ -34,6 +37,8 @@ export const MARKET_YEAR_SOURCES = [
 	'wfp-market-years',
 	'so-fews-fx',
 	'wb-mem-2022',
+	'wb-mmr-2025-12',
+	'wb-mmr-2026-12',
 	'cepal-cub-informal',
 	'luis-2023',
 	'masaoud-almhjobe-2021',
@@ -77,6 +82,14 @@ export const MARKET_YEAR_CITES = [
 	book('imf-cr-22-266', 46, 'Exchange Rate Developments: January 2017 – January 2022'),
 	book('imf-cr-25-189', 5, 'Parallel Market Premium'),
 	book('imf-cr-26-150', 34, 'Parallel BIF/USD EOP'),
+	// Where Burma's run starts, the first chart, and the check on the second: it reads 4,302.98 for these six months.
+	doc('wb-myanmar-2023', 'A parallel exchange rate emerged in August 2021'),
+	book('wb-mmr-2025-12', 34, 'Figure 64: Kyat per US dollar'),
+	book(
+		'wb-mmr-2026-12',
+		2,
+		'the parallel-market rate weakened to an average of MMK 4,303 per US dollar'
+	),
 	book('kdi-2024-06', 105, ['1,200', '2,500', '3,824']),
 	book('kdi-2024-06', 107, '3개 지역 쌀 가격과 달러 환율을 월별 평균값으로 환산 후 계산함'),
 	book('kdi-2024-06', 108, '북한 시장 달러 및 위안 환율 추이(2014. 1~2024. 8)'),
@@ -132,6 +145,11 @@ const chart = (source: string, where: string, value: number, other: Other) => ({
 	value,
 	source,
 	note: `What a dollar cost on the parallel market in ${where}: the year’s average, read off a chart in an IMF report. ${official(other)}`
+});
+const burma = (value: number, other: Other, source = 'wb-mmr-2025-12') => ({
+	value,
+	source,
+	note: `What a dollar cost on the parallel market in Burma: the year’s average, read off a chart in a World Bank report. ${official(other)}`
 });
 /** The official rate raised by the year's mean premium, in per cent. */
 const premium = (rate: number, percent: number) => ({
@@ -280,6 +298,13 @@ const YEARS: Record<
 		2023: survey(GITEGA, 4292.5, [2574.05]),
 		2024: chart('imf-cr-26-150', 'Burundi', 6410, [2885.25]),
 		2025: chart('imf-cr-26-150', 'Burundi', 7160, [2943.14])
+	},
+	// The parallel rate appeared in August 2021. 2021 stays official (1,615), as its average isn't known.
+	MMK: {
+		2022: burma(2448, [1932.54]),
+		2023: burma(3130, [2100]),
+		2024: burma(4351, [2100]),
+		2025: burma(4302, [2100], 'wb-mmr-2026-12')
 	},
 	// From 2021, when one official rate of 24 replaced the companies' 1 and the exchange offices' 24, which
 	// people had paid until the offices ran out of dollars.
