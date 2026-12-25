@@ -195,6 +195,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
 | [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | handed-off | Claude Code |                                              |
+| [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | handed-off | Claude Code | R-152                                        |
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | open       |             |                                              |
 
@@ -6520,7 +6521,7 @@ uses (CC0) has Hamilton’s nominal prices: New Castile, 6 goods, 1501–1799 (2
   Castile). That Valencia is its source is an inference. By decade the new index is 0.42–0.56 of Clio’s in 1501–1600 (1800 = 1), 0.56–0.73 in 1601–50 and 0.8–0.9 after.
 - **Tiers:** C, and D for 1501–50. 1500 has no figure now. “Years with too few goods left out” can’t be tested year by year: the authors interpolate a few gaps and don’t list them.
 - **Navarre: no.** Beef, paper, rice and wine, 63 to 77 years each in 1351–1451, without bread grain.
-- **Valencia: possible, not built.** Oil, rice, soap, sugar, wheat and wine in the kingdom’s own money, 1501–1650, and four or five goods in 1413–1500. It would be an economy of its own, joined to nothing. **R-NEW, proposed.**
+- **Valencia: possible, not built.** Oil, rice, soap, sugar, wheat and wine in the kingdom’s own money, 1501–1650, and four or five goods in 1413–1500. Now [R-157](#r-157).
 
 <a id="r-153"></a>
 
@@ -6599,6 +6600,24 @@ P2 · Suited to: Claude Code · Origin: [R-151](#r-151) and [R-007](#r-007) (202
 - **In step:** some 40 economies with a League or UN index beside them, among them Egypt, India, Peru, Finland from 1921, France, Italy, Norway, Sweden, Kenya, Cuba, Panama, Bolivia, Ceylon, Burma, Uruguay, Jamaica, Nigeria and Pakistan.
 - **Differences that aren’t shifts, left alone:** Colombia 1948–50 (the UN has 17%, 7% and 21%, the app 12%, 13% and 11%), Guatemala 1948 (6% and 13%), Morocco 1940–48, Finland 1915–19, Venezuela 1937–44.
 - **Corrects R-135**, whose report has the Dominican Republic, Northern Rhodesia and Ecuador agreeing with the UN, and Mauritius within three points.
+
+<a id="r-157"></a>
+
+### R-157 · Valencia’s prices, 1413–1785
+
+P3 · Suited to: Claude Code · Origin: [R-152](#r-152) (2026-12-24)
+
+- **Question:** does the Valencian lliura deserve prices of its own?
+- **Acceptance:** S1–S5; a citable series in the kingdom’s own money; no join to Spain’s.
+
+**Handed over 2026-12-24 by Claude Code** (commit `R-157: …`), in `sources/valencia-prices.ts`: yes. The economy is `ES-VC`, “Kingdom of Valencia”, used by `X-ESV` alone.
+
+- **Source:** Robert Allen’s workbook of Hamilton’s prices, [archived](https://web.archive.org/web/20120401231149/http://www.nuffield.ox.ac.uk/users/Allen/studer/valencia.xls), section A4, column “NEW CPI” in diners. It states no licence; its figures are cited as facts.
+- **Checked:** the original prices are in diners in every period, so the silver the workbook interpolates after 1650 cancels out. Its weights aren’t stated; a fit to its own columns reproduces
+  all 368 years that have every price (**derived**; see the file’s header).
+- **Tiers:** C, and D to 1503, when eggs, soap and some cheese are worked out from other goods.
+- **Left out:** 1786–1800, which the workbook doesn’t sum. New Castile’s prices no longer stand in for them.
+- **Reher and Ballesteros** cover New Castile only.
 
 <a id="r-158"></a>
 

@@ -2546,6 +2546,13 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'allen-valencia': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D before 1504, when eggs, soap and some cheese are worked out from other goods.',
+		context:
+			'Prices in Valencia from 1413 to 1785, in its own diners: Hamilton’s prices of wheat, meat, eggs, oil, wine, fuel, soap and cloth, as what a year’s basket cost. Bread is worked out from wheat and wages. Used for the Valencian lliura only, and not joined to Spain’s prices.'
+	},
 	'reher-ballesteros-1993': {
 		group: 'prices',
 		tier: 'C',

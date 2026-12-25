@@ -1647,6 +1647,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'allen-valencia': {
+		id: 'allen-valencia',
+		name: 'Robert Allen, prices and wages in Valencia, 1392–1812 (workbook, from Hamilton)',
+		url: 'https://web.archive.org/web/20120401231149/http://www.nuffield.ox.ac.uk/users/Allen/studer/valencia.xls',
+		license: 'No licence stated; its figures are cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Allen, R. C.',
+			title: 'Prices and Wages in Valencia, 1392–1812',
+			detail: 'Sheet “Prices”, section A4, “NEW CPI” in diners',
+			container: 'Nuffield College, Oxford (Internet Archive copy, 2012-04-01)',
+			url: 'https://web.archive.org/web/20120401231149/http://www.nuffield.ox.ac.uk/users/Allen/studer/valencia.xls',
+			retrieved: '2026-12-24'
+		}
+	},
 	'reher-ballesteros-1993': {
 		id: 'reher-ballesteros-1993',
 		name: 'Reher and Ballesteros, prices in New Castile, 1501–1991 (1993)',

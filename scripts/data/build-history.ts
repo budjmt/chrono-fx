@@ -217,6 +217,7 @@ import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
+import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
 import { CLIO_MOVED, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
@@ -367,6 +368,7 @@ const SHORT: Record<string, string> = {
 	'destatis-ddr': 'the Federal Statistical Office',
 	'clio-cpi': 'Clio Infra',
 	'reher-ballesteros-1993': 'Reher and Ballesteros',
+	'allen-valencia': 'Allen’s workbook for Valencia',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
 	'imf-weo': 'the IMF World Economic Outlook',
@@ -1479,6 +1481,7 @@ const OWN_NAMES: Record<string, string> = {
 	EA: 'Euro area',
 	'GB-SCT': 'Scotland',
 	'US-CSA': 'Confederate States',
+	'ES-VC': 'Kingdom of Valencia',
 	'PH-OCC': 'Japanese-occupied Philippines',
 	'MY-OCC': 'Japanese-occupied Malaya',
 	'MM-OCC': 'Japanese-occupied Burma',
@@ -3109,6 +3112,16 @@ async function main() {
 				note: istanbulNote(filled)
 			});
 	}
+	// Valencia, for its own pound: Hamilton's prices as a basket, an economy of its own (R-157).
+	cpiPoints.set(
+		VALENCIA,
+		new Map(
+			VALENCIA_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'allen-valencia', tier, note }
+			])
+		)
+	);
 	// The Confederacy, 1861–1865: Lerner's index, an economy of its own (R-092).
 	cpiPoints.set(
 		'US-CSA',

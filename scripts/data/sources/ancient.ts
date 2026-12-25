@@ -676,6 +676,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1351,
 		validTo: 1800,
 		kind: 'national',
+		// Valencia's own prices, 1413–1785 (sources/valencia-prices.ts, R-157).
+		economy: 'ES-VC',
 		metal: 'XAG'
 	},
 	{

@@ -58,6 +58,7 @@ import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
 import { CH_PRICE_CITES } from './sources/swiss-prices.js';
 import { CASTILE_CITES } from './sources/castile-prices.js';
+import { VALENCIA_CITES } from './sources/valencia-prices.js';
 import { REDATED_CITES } from './sources/clio-redated.js';
 import { TR_PRICE_CITES } from './sources/turkey-prices.js';
 import { ES_PRICE_CITES } from './sources/spain-prices.js';
@@ -219,6 +220,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CASTILE_CITES,
 		...TR_PRICE_CITES,
 		...REDATED_CITES,
+		...VALENCIA_CITES,
 		...MY_OCC_CITES,
 		...MM_OCC_CITES,
 		...HK_OCC_CITES,

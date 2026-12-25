@@ -7606,6 +7606,19 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		]);
 	});
 
+	it('gives the Valencian lliura Valencia’s prices, 1413–1785 (R-157)', () => {
+		const c = history.cpi['ES-VC']!;
+		expect(history.economies['ES-VC']).toEqual({ name: 'Kingdom of Valencia' });
+		expect([c.start, c.start + c.values.length - 1]).toEqual([1413, 1785]);
+		// The workbook's 5.012 diners a day in 1504 and 21.088 in 1764.
+		const r = run(1, 'X-ESV', 1504, 'X-ESV', 1764, 'itc');
+		near(amount(r), 21.088 / 5.012, 1e-4);
+		expect(r).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-ESV', 1420, 'X-ESV', 1504, 'itc')).toMatchObject({ tier: 'D' });
+		// Joined to nothing, so the last years have no prices.
+		expect(run(1, 'X-ESV', 1700, 'X-ESV', 1795, 'itc').ok).toBe(false);
+	});
+
 	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {
 		const rate = (e: string, y: number) => {
 			const c = history.cpi[e]!;

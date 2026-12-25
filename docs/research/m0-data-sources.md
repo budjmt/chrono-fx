@@ -3517,12 +3517,13 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   - **Open:** the _Minerals Yearbook_ for 1990 (vol. III, Africa) has a year-end rate for 1990, not read.
   - Details: [R-016](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md).
 
-## Clio Infra's misdated years (2026-12-24, R-156)
+## Clio Infra's misdated years, and Valencia's prices (2026-12-24, R-156, R-157)
 
 - **Moved into their own years (`sources/clio-redated.ts`):** Nicaragua 1948–61 and the Dominican Republic 1943–48 a year earlier, Zambia 1943–59 and Mauritius 1946–57 a year later, as the UN's yearbooks of 1955 (table 155) and
   1962 (table 161) have them. Ireland's 1921 is dropped, as it rested on 1923's rate. The Dominican Republic's 1948, Ecuador's 1952–60 and Mauritius's 1959–60 are the UN's.
 - **Australia 1901–21:** the Bureau of Statistics' retail price index, 1945 = 100, by calendar year (Year Book Australia 2003, table 28.4; Creative Commons), at B, joined to the BIS index at 1922. Earlier years keep Clio Infra's
   rates and move with 1901, 10% lower against later prices.
+- **Valencia 1413–1785 (`sources/valencia-prices.ts`):** Allen's workbook of Hamilton's prices, in diners a day, as the economy `ES-VC` for the Valencian lliura. No licence stated; figures cited as facts. C, and D to 1503.
 
 ## Exchange rates of 1900–51 that no database has (2026-12-24, R-014)
 
