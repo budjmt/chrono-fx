@@ -50,6 +50,7 @@ export const TIER_INFO: Record<
 			'Current rates of the Malawian kwacha, the Yemeni rial, the South Sudanese pound and the Libyan dinar, monthly market surveys (World Food Programme, CC BY 3.0 IGO).',
 			'Average prices of digital assets over a month or a year.',
 			'The Somali shilling’s current rate, a monthly market survey (FSNAU/FEWS NET).',
+			'The Cuban peso’s current rate, the central bank’s floating one (Banco Central de Cuba).',
 			'The Venezuelan bolívar’s current rate, from the parallel market’s daily prices (xjp.cl, CC BY 4.0).',
 			'The synthetic euro-area price index before 1990.',
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',

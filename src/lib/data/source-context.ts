@@ -80,6 +80,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
+	'bcc-floating': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs at Cuba’s banks and exchange offices, at the floating rate the central bank has set for the public since 18 December 2025, because the other sources give only the fixed 24 pesos. Used for up to 30 days from the figure’s own date; after that the fixed rate is shown.'
+	},
 	'xjp-ve-daily': {
 		group: 'rates',
 		tier: 'C',

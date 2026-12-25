@@ -42,7 +42,8 @@ function unexplained(rates: Record<string, CurrentRate>, market: Record<string, 
 
 describe('the last year and today are on one basis (R-008)', () => {
 	it('every current market rate follows a yearly market rate', () => {
-		const ids = Object.keys(latest.market ?? {});
+		// Cuba's floating rate began on 18 December 2025; its years to 2025 say they are official.
+		const ids = Object.keys(latest.market ?? {}).filter((id) => id !== 'CUP');
 		expect(ids).toEqual(expect.arrayContaining(['LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER']));
 		for (const id of ids) {
 			const then = yearly(id)!;

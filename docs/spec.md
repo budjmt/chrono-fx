@@ -520,6 +520,8 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   are on different bases and neither says so. So Venezuela, whose past years are the parallel market's, takes
   the same file's newest daily figure (xjp.cl, CC BY 4.0), bundled like the monthly ones but for 30 days only; after
   that the official rate, C, with a note. A dollar cost 18% more than officially on 10 December 2026.
+- **Cuba (R-008, 2026-12-24):** the central bank's floating rate ("Segmento III", 911 pesos on 10 December 2026), which banks and exchange offices have used with the public
+  since 18 December 2025, is bundled the same way, C, for 30 days. After that the fixed 24, D. The years to 2025 stay at 24, D, and their note says that people paid many times more.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.
 - **Trade-off accepted:** visitors' browsers contact frankfurter.dev (and, on failure, jsDelivr/Cloudflare). This is disclosed on the Attributions & Methodology page. It also removes the earlier advantage of no third-party calls.
 - A keyed provider (§10 Q5) is not possible without a proxy under this design, because keys can't ship to the client. That is another reason not to add one in v1.

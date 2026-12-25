@@ -1,5 +1,6 @@
 /** Put the monthly market rates into a snapshot that has the daily ones (docs/spec.md §6.5). */
 import type { RateSnapshot } from '../../src/lib/domain/types.js';
+import { fromBcc } from '../../src/lib/data/rates/bcc.js';
 import { fromFews } from '../../src/lib/data/rates/fews.js';
 import { isFreshMonthly, MONTHLY_SOURCES } from '../../src/lib/data/rates/monthly-market.js';
 import { RATE_SUDAN } from '../../src/lib/data/rates/providers.js';
@@ -21,7 +22,7 @@ export async function addMonthly(
 		Object.entries(snapshot.rates).filter(([, r]) => r.source !== RATE_SUDAN.id)
 	);
 	const { rates, problems } = await fromWfp(fetch, today, official, opts);
-	for (const [code, from] of Object.entries({ SOS: fromFews, VES: fromXjp }))
+	for (const [code, from] of Object.entries({ SOS: fromFews, VES: fromXjp, CUP: fromBcc }))
 		if (official[code])
 			try {
 				rates[code] = await from(fetch, today, official[code], opts);

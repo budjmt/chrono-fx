@@ -55,14 +55,28 @@ export const XJP: Source = {
 	}
 };
 
-/** Sources whose bundled figures are market rates; all but Venezuela's come out monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP];
+export const BCC: Source = {
+	id: 'bcc-floating',
+	name: 'Banco Central de Cuba, tasas de cambio: Segmento III',
+	url: 'https://www.bc.gob.cu/tasas-de-cambio',
+	license: 'Published for reuse on other sites through the bank’s public interface',
+	ref: {
+		type: 'webpage',
+		author: 'Banco Central de Cuba',
+		title: 'Tasas de cambio',
+		detail: 'Segmento III, pesos per US dollar',
+		url: 'https://www.bc.gob.cu/tasas-de-cambio'
+	}
+};
+
+/** Sources whose bundled figures are market rates. Venezuela's and Cuba's are daily, the others monthly. */
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP, BCC];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
 export const MONTHLY_MAX_AGE_DAYS = 100;
 /** A shorter limit, where the figures are daily and move fast. */
-export const MAX_AGE_DAYS: Readonly<Record<string, number>> = { [XJP.id]: 30 };
+export const MAX_AGE_DAYS: Readonly<Record<string, number>> = { [XJP.id]: 30, [BCC.id]: 30 };
 
 export function isFreshMonthly(rate: CurrentRate | undefined, today: string): rate is CurrentRate {
 	if (!rate || !MONTHLY.has(rate.source)) return false;
