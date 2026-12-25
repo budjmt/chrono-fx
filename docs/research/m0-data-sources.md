@@ -2952,7 +2952,7 @@ market series.
 | `X-PLF` | Danzig mark                   | 1914–1923 | the Papiermark at par                                                    | B    |
 | `X-ITQ` | Neapolitan lira (Murat's)     | 1812–1813 | the franc at par                                                         | B    |
 | `X-ITU` | Luccan lira                   | 1826–1847 | 4.72 g at .666, 3.14 g fine (Wikipedia in Italian, “Lira lucchese”)      | B    |
-| `X-SOL` | Italian Somaliland lira       | 1925–1941 | the Italian lira at par                                                  | B    |
+| `X-SOL` | Italian Somaliland lira       | 1925–1941 | the Italian lira at par; its own silver was never issued (R-167)         | B    |
 | `X-CRR` | Costa Rican real              | 1842–1850 | 8 to the Central American peso                                           | C    |
 | `X-HNR` | Honduran real                 | 1832–1862 | none: debased to copper; links only                                      | –    |
 | `X-IDJ` | Japanese guilder (the Indies) | 1942–1946 | none: links only; 100 to 3 NICA guilders in 1946                         | –    |
@@ -4176,6 +4176,22 @@ prices are **derived** as value over weight:
 - **Rates.** 1909–1919: 0.45 to the Indian rupee, **derived** as 3 ÷ 6⅔, from Walsh's 3 tangkas to the rupee in 1906 and Wikipedia's 6⅔ tangkas to the srang, C. 1959: 50 to the yuan, the rate at which the notes were called in, C. No rate for 1920–58: Bell has the tangka between 3⅓ and 7 to the rupee in the 1920s, and nothing read gives the notes' rate.
 - **Links**, for display only: tangka → srang (6⅔, 1909) and srang → renminbi (50, 1959). They replace the tangka's own link to the renminbi.
 - **No sign:** no Tibetan document of the time has been read for one.
+
+### Italian Somaliland's own 5 and 10 lire (2026-12-25, R-167)
+
+**They were struck but not put into circulation.** The note of `X-SOL` had them circulating beside Italy's coins, from Wikipedia. No value or tier changes.
+
+- **The decrees.** R.D. 18 June 1925, n. 1143 (_Gazzetta Ufficiale_, 15 July 1925, n. 162) made the Italian lira the only legal tender from 1 July 1925 and provided for silver coins of 5 and 10 lire, 400,000 and 100,000 of them.
+  Their design was approved only on 17 January 1926 ([_Gazzetta Ufficiale_, 27 February 1926, n. 48](https://archive.org/details/19260227_048), pp. 903–904, read on the page image). So they can't have circulated from July 1925.
+- **The yearbook.** _Annuario delle Colonie Italiane_, by the Istituto Coloniale in Rome ([archive.org](https://archive.org/details/annuario-colonie-1926-35), 1926–35, open):
+  - 1926, p. 386: "sono state coniate e messe in circolazione … nuove monete d'argento da 5 e da 10 lire".
+  - 1927, p. 464: "sono state coniate, ma non è stato necessario di porle in circolazione, nuove monete d'argento". The copy is stamped 23 June 1927.
+  - The sentence stays in every edition to 1935 (p. 803). The pages of 1926, 1927 and 1935 were read on the page images, the other years in the text layer.
+- **How much was struck:** 3,000,000 lire (1928, p. 13, read on the page image), which is the whole order (derived: 400,000 × 5 + 100,000 × 10).
+- **Sessa**, "Le politiche monetarie del fascismo in Somalia" (_Diacronie_ 46, 2021), p. 8, and his Genoa thesis, p. 149, say they "non entrarono mai in circolazione". He gives no source for that sentence. He may have it from the same circle of writers, so he is a
+  second witness, but perhaps not an independent one.
+- **Weak point:** the later editions repeat the sentence of 1927 word for word, so they don't show that anyone checked again. Nothing read covers 1936–41.
+- **Terms:** none found for the yearbook; facts cited, with short quotes.
 
 ### Quality sweep: the older North Korean won and Haiti's paper gourde (2026-12-25)
 

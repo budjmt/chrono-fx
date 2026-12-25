@@ -7702,6 +7702,16 @@ P3 · Suited to: Codex; ChatGPT Deep Research · Origin: the picture search of R
 - **Question:** were any of the 400,000 and 100,000 coins ordered (R.D. 1143/1925, art. 9) issued in the colony, and when were they withdrawn?
 - **Acceptance:** S1, S4; then the note in `curation.ts` says what the evidence supports.
 
+**Worked on 2026-12-25 by Claude Code** (commit `R-167: …`). Evidence: m0-data-sources.md, 2026-12-25, "Italian Somaliland's own 5 and 10 lire".
+
+- **Answer:** the coins were struck but not put into circulation, so there was nothing to withdraw. The _Annuario delle Colonie Italiane_ says so in its editions of 1927 (p. 464) to 1935 (p. 803). Sessa says the same.
+- **Against it:** the edition of 1926 (p. 386) says they were "coniate e messe in circolazione". The next edition, "completamente aggiornata, riveduta e corretta", took that back. Wikipedia still has them circulating.
+- **Changed:** the note of `X-SOL`. No value or tier changes.
+- **Not found:** where the coins went, and any order that ended their legal tender. The archive's search of the _Gazzetta Ufficiale_ gave only the two decrees that made them.
+- **Not opened:** Tuccimei, _La Banca d'Italia in Africa_ (Laterza, 1999), and Caroselli's articles (1931–34), which the yearbook cites. Neither was found online. Banca Popolare di Novara, _La Moneta Italiana: Un Secolo dal 1870_ (1971), is
+  [on loan only](https://archive.org/details/lamonetaitaliana00banc) and mentions the decree of 1925.
+- **Proposed status:** `done`.
+
 <a id="r-171"></a>
 
 ### R-171 · Currencies on collectors' sites that the catalogue lacks

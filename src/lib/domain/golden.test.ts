@@ -8919,6 +8919,15 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('X-XLP', 'X-XLT', 1400), 0.8, 1e-4);
 	});
 
+	it('says that Italian Somaliland’s own silver was struck but not issued (R-167)', () => {
+		const lira = history.fx['X-SOL']!;
+		for (const seg of lira.segments) {
+			const note = history.notes![seg[4]!]!;
+			expect(note).toContain('not been necessary to put them into circulation');
+			expect(note).not.toMatch(/circulat(ing|ed) (beside|alongside)/);
+		}
+	});
+
 	it('links them to what came before and after', () => {
 		for (const [from, to] of [
 			['X-SOR', 'X-SOL'],

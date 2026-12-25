@@ -3940,6 +3940,20 @@ export const BOOKS = {
 		fixes: [['€ dollar for two shillings', 'rate of one dollar for two shillings']]
 	},
 	// Two printed pages to a PDF page, so cited by PDF page. Its appendices reprint the ordinances of 1950.
+	// R-167: whether Italian Somaliland's own 5 and 10 lire were issued. The scan's own text layer, checked on the page images.
+	'annuario-colonie-1927': {
+		citation: 'Istituto Coloniale Italiano (1927). Annuario delle Colonie Italiane 1927. Rome',
+		url: 'https://archive.org/details/annuario-colonie-1926-35',
+		file: '.cache/books/annuario-colonie-1927.pdf',
+		offset: 22
+	},
+	'annuario-colonie-1935': {
+		citation:
+			'Istituto Coloniale Fascista (1935). Annuario delle Colonie Italiane (e dei paesi vicini) 1935. Rome',
+		url: 'https://archive.org/details/annuario-colonie-1926-35',
+		file: '.cache/books/annuario-colonie-1935.pdf',
+		offset: -14
+	},
 	'cassa-somalia-1966': {
 		citation:
 			'La Cassa per la circolazione monetaria della Somalia (1966). Roma: Istituto Poligrafico dello Stato, photographed in the Johns Hopkins Digital Archive on Currency Boards',

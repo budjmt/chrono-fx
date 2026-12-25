@@ -3000,11 +3000,20 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1925, 1941],
 		tier: 'B',
-		note: 'A version of the Italian lira, its coins circulating beside Italy’s.',
-		cite: wiki(
-			'Italian Somaliland lira',
-			'Only coins of £5 and £10 were issued, which circulated alongside Italian coins and banknotes.'
-		)
+		// Wikipedia has the colony's own coins circulating beside Italy's. The colonial yearbooks of 1927 to 1935 say
+		// they were struck but not put into circulation, and Sessa (2021, p. 8) that they never were (R-167).
+		note: 'Italy’s lira, the only legal tender from 1 July 1925. Silver coins of 5 and 10 lire were struck for the colony, dated 1925, but the colonial yearbooks from 1927 to 1935 say it had not been necessary to put them into circulation.',
+		cite: book('annuario-colonie-1927', 464, [
+			'la sola moneta legale',
+			'sono state coniate, ma non è stato necessario di porle in circolazione, nuove monete d’argento'
+		]),
+		also: [
+			book(
+				'annuario-colonie-1935',
+				803,
+				'sono state coniate, ma non è stato necessario porre in circolazione'
+			)
+		]
 	},
 	{
 		id: 'X-INQ',

@@ -4515,7 +4515,7 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['Somali lira', 'lira somala', 'Italian Somaliland', 'Mogadishu'],
 		issuers: ['SO'],
 		region: 'africa',
-		// Its coins, “a special version of the Italian lira”, circulated until 1941.
+		// Italy's lira, legal tender there until 1941. The colony's own 5 and 10 lire were struck but not issued (R-167).
 		years: [1925, 1941],
 		economy: 'SO',
 		cite: wiki(
