@@ -383,7 +383,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		where:
 			'surveys: 1955, p. 199; 1957, pp. 119 and 126; 1959, p. 237; 1960, p. 228; yearbooks: 1957, p. 390; 1959, p. 371',
 		values: ROMANIA_1950,
-		tier: (y) => (y === 1952 ? 'E' : 'D'),
+		tier: () => 'D',
 		scope: romaniaNote
 	},
 	// R-021: no database covers East Germany.

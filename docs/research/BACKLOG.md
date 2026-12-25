@@ -45,7 +45,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | done       | Claude Code |                                              |
-| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | blocked    | Claude Code |                                              |
+| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | done       | Claude Code |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | blocked    | Claude Code |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
@@ -65,7 +65,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | done       | Claude Code |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | done       | Claude Code |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | done       | Claude Code |                                              |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | blocked    | Claude Code |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | done       | Claude Code |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | blocked    | Claude Code |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | done       | Claude Code | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | done       |             |                                              |
@@ -206,6 +206,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 | [R-167](#r-167) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
+| [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | open       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
 Next free ID: **R-168**.
@@ -526,7 +527,7 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   - Cuba, a second index: [Wallich, _Monetary Problems of an Export Economy_](https://archive.org/details/monetaryproblems0000unse_q1d9) (1950), [_Un estudio sobre Cuba_](https://archive.org/details/unestudiosobrecu0000grup) (1963) and [Schroeder, _Cuba: A Handbook of Historical
     Statistics_](https://archive.org/details/cubahandbookofhi0000schr) (1982), their tables of prices, 1929–35; Alienes Urosa, _Características fundamentales de la economía cubana_ (1950, no copy online found), its price index for real income; and Zanetti and García Álvarez (1976), p. 433, for how the index was made.
   - Colombia, 1900–04: the “country notes” of the Oxford Latin American Economic History Database, for its price index before 1923; and Bogotá's newspapers of 1901–03, which the Banco de la República's digital library closes to automated reading.
-- **Proposed status:** ready to close, if a derived D for Colombia's war years is enough.
+- **Closed 2026-12-25 by Claude Code:** the shift by a year was checked against Clio Infra's own file and Meisel's table 3.2 (p. 164): the rates for 1886–99 are his for 1887–1900.
 
 <a id="r-008"></a>
 
@@ -1064,10 +1065,10 @@ British treaty of 1945 gives 201.50 korunas to the pound, but the file failed to
 - **Unblocked by:** _Anuarul statistic al R.P.R._ 1957 or later, in a library, or the _Romanian Statistical Review_ supplement 3/2018, whose server refuses scripts (403).
 - **Proposed status:** `blocked` for Romania 1948–53. The rest of the question is answered.
 
-**Romania 1950–53, 2026-12-25, Claude Code** (commit `R-020: Romania's prices in 1950–53`): worked out at D (1952 at E) from real wages and from retail trade by value and volume, in UN surveys and yearbooks. The break moves from 1954 to 1950.
+**Romania 1950–53, 2026-12-25, Claude Code** (commit `R-020: Romania's prices in 1950–53`): worked out at D from real wages and from retail trade by value and volume, in UN surveys and yearbooks. The break moves from 1954 to 1950.
 The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for pay and prices. Evidence: m0-data-sources.md, "Romania's prices, 1950–53". This replaces the entry above.
 
-- **Still open:** 1948–49, and a firmer 1952. No price index, real wage index or volume of trade was found for 1948–49.
+- **Still open:** 1948–49 and 1952. For 1952 two UN yearbooks differ by a quarter on the value of trade, and their middle contradicts the UN's own account of that year, so it is left empty (review, 2026-12-25). No price index, real wage index or volume of trade was found for 1948–49.
 - **Would settle it (for the user to fetch; none of these has been read):**
   - _Anuarul statistic al R.P.R._ 1957 or later, in a library: retail trade in current and constant prices, 1948–56. It would settle 1951–53, and perhaps 1948–49.
   - [_Studii_ VII, no. 3, 1954](https://biblioteca-digitala.ro/reviste/iini-Revista-Studii/27-Studii-istorie-filosofie-an-VII-nr-3-1954.pdf) (the site checks for bots): a search extract gives socialist trade as over 15 billion lei in 1951 and over 19 billion in 1953. That ratio, 79%, is near the 82 used.
@@ -1077,7 +1078,7 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
   - [Decision 147/1952](https://legislatie.just.ro/Public/DetaliiDocument/18530), the official text (robots.txt bars scripts): to check the transcription cited.
 - **Searched, with nothing for 1948–49:** text searches of the UN's _Economic Surveys of Europe_ for 1948–59 (not 1952), _World Economic Reports and Surveys_ 1948–57 (not the two above), _Statistical Yearbooks_ 1948–61 (not 1954) and seven _Monthly Bulletins_ of 1948–59; 51 issues of _News from Behind the Iron Curtain_, 1952–56;
   CIA reading-room reports of 1950–55 (goods prices and ration sizes, but no shares of spending); Ames, _American Economic Review_, June 1954.
-- **Proposed status:** `blocked` for Romania 1948–49.
+- **Status:** `blocked`.
 
 <a id="r-021"></a>
 
@@ -1535,10 +1536,9 @@ gaps and the comparisons. No table of the National Bank of Serbia is used, so it
 - **Searched without a usable daily rate:** M. Torkildsen's report for the Hague tribunal, appendix A: its black-market column (_Politika_, now shown beside
   the graph's months) ends on 1 June 1993, and its few rates for these two months are official. Mladenović and Petrović (2010), who used daily data to December 1993: closed, and no
   open copy found. Nielsen (2004) and Mladenović and Nielsen (2009): monthly. The magazine _Vreme_'s English digest: scattered figures.
-- **For the user or review:** January 1994's month is still read off Nielsen's graph (3.50 million dinars to the dollar, D). The mean of _Borba_'s 15
-  days is 5.71 million (derived; 6 of the first 21 days have none). It was not changed.
-- **Not done:** searches suggest _Borba_ also has the table from July to November 1993 and in February 1994. The months read off the graph could be checked
-  against it, above all November 1993 (D).
+- **January 1994's month** stays as read off Nielsen's graph (3.50 million dinars to the dollar, D). The mean of _Borba_'s 15
+  days is 5.71 million (derived), but the days without a table are mostly early ones, when the dollar was cheap, so it is too high to use.
+- **Closed 2026-12-25 by Claude Code:** the figures were checked on a sample of the page images. _Borba_'s earlier and later tables are [R-168](#r-168).
 
 <a id="r-028"></a>
 
@@ -7459,6 +7459,17 @@ P3 · Suited to: Claude Code · Origin: [R-093](#r-093), 2026-12-25
   `X-PAC` by its rated par. Which years should follow the market, at what tier, and is the pound of account that merchants used for sterling the same money? (Table 6, p. 346, has monthly exchange on London, 1780–90.)
 - **Acceptance:** S1–S5.
 - **Source:** a copy is in the user's cache (`.cache/books/`, `bezanson-1951` in cite.ts).
+
+<a id="r-168"></a>
+
+### R-168 · Belgrade's street rates in _Borba_, July–November 1993 and February 1994
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-027](#r-027), 2026-12-25
+
+- **Question:** Do the tables "Devizni barometar" in the newspaper _Borba_ for July to November 1993 and February 1994 agree with the months the app reads off Nielsen's graph, above all November 1993 (D)? The archive, its terms and the
+  units are in [m0-data-sources](m0-data-sources.md#belgrades-street-dollar-by-the-day-2026-12-25-r-027).
+- **Lead, unverified:** the archive's search shows the table's heading in issues of those months; none was read.
+- **Acceptance:** S1–S5; read on the page images, with the unit of each issue recorded.
 
 <a id="r-167"></a>
 

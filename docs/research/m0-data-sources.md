@@ -3749,11 +3749,11 @@ the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity 
 
 ## Romania's prices, 1950–53 (2026-12-25, R-020)
 
-Added at D, and E for 1952, all **derived**. The break moves from 1954 to 1950. 1948–49 stay empty, and nothing joins 1947 to 1950.
+Added at D, all **derived**. 1952 is left empty. The break moves from 1954 to 1950. 1948–49 stay empty, and nothing joins 1947 to 1950.
 
-| 1962 = 100 | 1950 | 1951 | 1952     | 1953 | 1954 |
-| ---------- | ---- | ---- | -------- | ---- | ---- |
-| Prices     | 77.8 | 80.5 | 70.7 (E) | 77.6 | 78.3 |
+| 1962 = 100 | 1950 | 1951 | 1952    | 1953 | 1954 |
+| ---------- | ---- | ---- | ------- | ---- | ---- |
+| Prices     | 77.8 | 80.5 | (empty) | 77.6 | 78.3 |
 
 - **1950, from 1955:** real wages in 1955 were 128 on 1950 = 100 (UN, [_World Economic Survey 1955_](https://archive.org/details/world-economic-and-social-survey_1955), table 105, p. 199). Net pay rose from 337 to 499 lei (annex 7, as above).
   So prices rose by (499 / 337) / 1.28 = 1.157. The _Economic Survey of Europe in 1956_ (table XXI, p. A-35) gives the same 28%.
@@ -3767,7 +3767,7 @@ Added at D, and E for 1952, all **derived**. The break moves from 1954 to 1950. 
 
 - **Why the 1959 yearbook:** it is the later one, and the 1960 and 1961 yearbooks repeat it. Its low 1948 suggests that it leaves out private trade, as the volume does (note d); the yearbooks don't say, so this is an inference.
   From 1954 the two editions agree within 1%.
-- **1952 is E.** The two editions give 81 and 101 (1953 = 100). The figure is their middle, 91.
+- **1952 is left empty** (review, 2026-12-25). The two editions give 81 and 101 (1953 = 100). Their middle, 91, would make 1952 the cheapest year, where the UN judged December 1952 dearer than September 1953 (below).
 - **The currency reform:** all the figures are in new lei. Decision 147 of 26 January 1952, article 15, divided pay and "toate prețurile și tarifele în vigoare până la data reformei bănești" by "coeficientul 20"
   ([transcription](https://amintiridincomunism.wordpress.com/2019/01/01/hotararea-nr-147-1952/)). The worse rates, 50 to 400 to 1, were for cash and savings, not for prices.
 - **Check on goods:** the _Economic Survey of Europe in 1953_ ([table LIV, p. 281](https://archive.org/details/economic-survey-of-europe_1953)) prices 18 goods in new lei, though not each at every date. Unweighted geometric means:

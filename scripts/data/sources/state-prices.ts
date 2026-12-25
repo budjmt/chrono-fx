@@ -125,7 +125,6 @@ const ROMANIA_REAL = { 1955: 63, 1960: 93, 1962: 100 };
 /** Retail trade by value (Statistical Yearbook 1959, p. 371) and by volume (World Economic Survey 1957, p. 126), 1953 = 100. */
 const ROMANIA_TRADE = {
 	1951: [82, 79],
-	1952: [(64 + 80) / 2, 79],
 	1953: [100, 100],
 	1954: [115, 114]
 } as const;
@@ -137,7 +136,8 @@ const ROMANIA_TRADE = {
  * - 1959 from 1960: pay rose 9% and real wages 11%.
  * - 1950 from 1955: pay rose from 337 to 499 lei, and real wages by 28%.
  * - 1951–53 from 1954: retail trade in current prices over retail trade in constant prices, as the UN did for 1955.
- *   Its yearbooks of 1957 and 1959 differ on the value for 1952 (80 and 64): the mean, at E.
+ *   1952 is left empty. The yearbooks of 1957 and 1959 differ by a quarter on its value (80 and 64), and their middle would make it
+ *   the cheapest year, where the UN judged December 1952 dearer than September 1953 (World Economic Survey 1957, p. 119, note 9).
  * All in new lei: on 28 January 1952 pay and prices alike were divided by 20 (decision 147, article 15).
  */
 export const ROMANIA_1950: Record<number, number> = (() => {
@@ -151,7 +151,6 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 	return {
 		1950: (p55 * 1.28 * ROMANIA_PAY[1950]) / ROMANIA_PAY[1955],
 		1951: (p54 * trade(1951)) / trade(1954),
-		1952: (p54 * trade(1952)) / trade(1954),
 		1953: (p54 * trade(1953)) / trade(1954),
 		1954: p54,
 		1955: p55,
@@ -165,9 +164,8 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 })();
 
 const ROMANIA_NOTES: Record<number, string> = {
-	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%.',
+	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%. The UN judged that prices rose considerably from June 1950 to September 1953, without a figure; here the two years are level.',
 	1951: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
-	1952: 'The value of retail trade is divided by its volume. Two UN yearbooks differ by a quarter on the value for 1952, the year of the currency reform, so this is the middle of the two.',
 	1953: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
 	1954: 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.',
 	1955: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.',
