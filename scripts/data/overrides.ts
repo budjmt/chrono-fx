@@ -12635,6 +12635,66 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-057
+	'X-MDT': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'A Compleat Collection of the Laws of Maryland (Annapolis: William Parks, 1727), p. 26, margin',
+			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727',
+			'On pain of 1000 l. Tobacco.'
+		)
+	},
+	// R-057
+	'X-VAT': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'George Webb, The Office and Authority of a Justice of Peace (Williamsburg: William Parks, 1736), pp. 11 and 18',
+			'https://archive.org/details/officeauthorityo00webb',
+			['or 500 lb. Tobacco, and Costs', 'on Penalty of 1000 lb. Tobacco']
+		)
+	},
+	// R-057
+	'X-ITD': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Compendio di aritmetica ad uso delle regie scuole militari d’artiglieria (Turin: Barberis, 1814), p. 110',
+			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000',
+			'moltiplicato il secondo ll. 25. 13. 4. nel terzo 27'
+		)
+	},
+	// R-057
+	'X-SVR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
+			'https://archive.org/details/leyeselsalva00elsguat',
+			'Reducir á 8 reales el valor de dichos pasaportes'
+		)
+	},
+	// R-057
+	'X-COR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'8 reales, Cundinamarca, Bogotá, 1821 (American Numismatic Society, 1942.92.2)',
+			'https://numismatics.org/collection/1942.92.2',
+			['8', 'R']
+		)
+	},
+	// R-057
+	'X-BOS': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'8 soles, Potosí, 1844, reverse (Bibliothèque nationale de France, photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:Monnaie_-_Bolivie,_République,_8_soles,_1844_-_btv1b11346959j_(2_of_2).jpg',
+			'8S'
+		)
+	},
 	// R-123
 	'X-BCF': {
 		position: 'after',
@@ -20930,6 +20990,11 @@ export const CITED_SYMBOLS: Record<
 			'https://commons.wikimedia.org/wiki/File:Truck_system_of_payment_by_order_of_Robert_Owen_and_Benj_Woolfield,_July_22nd_1833_(1294620).jpg',
 			'to the Value of TWO HOURS'
 		),
+		also: read(
+			'The Crisis (London), 22 September 1832, p. 1',
+			'https://archive.org/details/letterpresscris00unkngoog',
+			['Labour Notes.', '5 hours—value 6d. per hour', '10 hours']
+		),
 		note: 'The note’s own unit, an hour’s labour, in capitals as printed.'
 	},
 	// R-057
@@ -20961,6 +21026,135 @@ export const CITED_SYMBOLS: Record<
 			'UN INCA en moneda de oro'
 		),
 		note: 'The note’s own name for the unit, in capitals as printed.'
+	},
+	// R-057
+	'X-BOS': {
+		symbol: 'S',
+		cite: read(
+			'8 soles, Potosí, 1844, reverse (Bibliothèque nationale de France, photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:Monnaie_-_Bolivie,_République,_8_soles,_1844_-_btv1b11346959j_(2_of_2).jpg',
+			'8S'
+		),
+		also: read(
+			'8 soles, Potosí, 1832, reverse (Bibliothèque nationale de France, photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:Monnaie_-_Bolivie,_République,_8_soles,_1832_-_btv1b113469566_(2_of_2).jpg',
+			'8S'
+		),
+		note: 'The coins strike the S after the number, 8S.'
+	},
+	// R-057
+	'X-COR': {
+		symbol: 'R',
+		cite: read(
+			'8 reales, Cundinamarca, Bogotá, 1821 (American Numismatic Society, 1942.92.2)',
+			'https://numismatics.org/collection/1942.92.2',
+			['8', 'R']
+		),
+		note: 'The coin puts the R beside the number, 8 – R.'
+	},
+	// R-057
+	'X-MBV': {
+		symbol: 'NB',
+		cite: read(
+			'Hudson’s Bay Company, set of brass tokens for East Main (EM), 1, ½, ¼ and ⅛ made beaver (photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:Hudson%27s_Bay_Company_brass_token_set.jpg',
+			['HB', 'EM', '1', 'NB']
+		),
+		note: 'Stamped on the Hudson’s Bay Company’s brass tokens under the number of made beaver, or its fraction.'
+	},
+	// R-057
+	'X-ITF': {
+		symbol: 'FRANCHI',
+		cite: read(
+			'5 franchi, Principality of Lucca, 1805, reverse (Bibliothèque nationale de France, photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:Monnaie_-_Italie,_Principauté_de_Lucques,_5_francs,_1805,_Lucques_-_btv1b113129970_(2_of_2).jpg',
+			'5 FRANCHI'
+		),
+		note: 'The coin’s own name for the unit, in capitals as struck.'
+	},
+	// R-057
+	'X-DOT': {
+		symbol: 'PESOS',
+		cite: read(
+			'República Dominicana, note for 2 pesos, 1867 (Museo Numismático, Banco Central de la República Dominicana)',
+			'https://repositoriocultural.bancentral.gov.do/items/26ac348c-aa68-4aef-8c95-37b5651b7b71',
+			'2 PESOS'
+		),
+		also: read(
+			'Elementos de geografía físico-histórica, antigua y moderna de la isla de Santo Domingo (Santo Domingo: García Hermanos, 1866), p. 16',
+			'https://archive.org/details/elementosdegeogr00angu',
+			'La de 300,000 pesos fuertes, representados en papel moneda'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed. No shorter sign has been found.'
+	},
+	// R-057
+	'X-DOR': {
+		symbol: 'peso',
+		cite: read(
+			'República Dominicana, note for one peso, decree of 23 July 1849 (National Museum of American History, photograph on Wikimedia Commons)',
+			'https://commons.wikimedia.org/wiki/File:DOM-9-Republica_Dominica-1_peso_(1849).jpg',
+			'Un peso'
+		),
+		note: 'The note writes the unit out. No shorter sign has been found.'
+	},
+	// R-057
+	'X-SVR': {
+		symbol: 'reales',
+		cite: read(
+			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
+			'https://archive.org/details/leyeselsalva00elsguat',
+			'Reducir á 8 reales el valor de dichos pasaportes'
+		),
+		also: read(
+			'Government of El Salvador, acuerdo of 19 November 1863 (Leyes, San Salvador)',
+			'https://archive.org/details/leyeselsalva00elsguat',
+			'la suma de 762$ 4 reales'
+		),
+		note: 'The decrees write the word out after the number; $ there is the peso of eight reales.'
+	},
+	// R-057
+	'X-ITT': {
+		symbol: 'lire',
+		cite: read(
+			'Bullettino officiale de’ decreti del R. Governo della Toscana (Florence: Stamperia Reale, 1860), decree of 7 January 1860, p. 31',
+			'https://archive.org/details/bub_gb_KyG3qNGBAAYC',
+			'Un fondo di lire italiane 2,100,000 pari a lire toscane 2,500,000'
+		),
+		note: 'The government’s decrees write lire italiane in full; their “L.” is the old Tuscan lira.'
+	},
+	// R-057
+	'X-ITD': {
+		symbol: 'll.',
+		cite: read(
+			'Compendio di aritmetica ad uso delle regie scuole militari d’artiglieria (Turin: Barberis, 1814), p. 110',
+			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000',
+			'moltiplicato il secondo ll. 25. 13. 4. nel terzo 27'
+		)
+	},
+	// R-057
+	'X-VAT': {
+		symbol: 'lb.',
+		cite: read(
+			'George Webb, The Office and Authority of a Justice of Peace (Williamsburg: William Parks, 1736), pp. 11 and 18',
+			'https://archive.org/details/officeauthorityo00webb',
+			['or 500 lb. Tobacco, and Costs', 'on Penalty of 1000 lb. Tobacco']
+		),
+		also: read(
+			'The Acts of Assembly, now in force, in the Colony of Virginia (Williamsburg: Rind, Purdie and Dixon, 1769), index, p. 533',
+			'https://archive.org/details/actsofassemblyno00virg',
+			'upon Pain of forfeiting 2000 lbs. of Tobacco'
+		),
+		note: 'Pounds of tobacco; the word Tobacco usually follows. The index to the laws of 1769 prints lbs.'
+	},
+	// R-057
+	'X-MDT': {
+		symbol: 'l. Tobacco',
+		cite: read(
+			'A Compleat Collection of the Laws of Maryland (Annapolis: William Parks, 1727), p. 26, margin',
+			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727',
+			'On pain of 1000 l. Tobacco.'
+		),
+		note: 'The word is kept, as “l.” alone also stands for pounds of money.'
 	}
 };
 

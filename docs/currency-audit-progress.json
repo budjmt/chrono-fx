@@ -1,6 +1,6 @@
 {
 	"symbol_counts": {
-		"uncertain": 92,
+		"uncertain": 103,
 		"verified": 360,
 		"unchecked": 27
 	},
@@ -18743,7 +18743,15 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"hours": [
+					{
+						"url": "https://archive.org/details/letterpresscris00unkngoog",
+						"written": "5 hours",
+						"quote": "Labour Notes. … 5 hours—value 6d. per hour … 10 hours"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-ITE:lire",
@@ -18800,6 +18808,244 @@
 					"url": "https://commons.wikimedia.org/wiki/File:1_Inca.jpg",
 					"written": "INCA",
 					"quote": "UN INCA en moneda de oro"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-BOS:S",
+			"kind": "symbol",
+			"currency": "X-BOS",
+			"country": "BO",
+			"name": "Bolivian sol",
+			"symbol": "S",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Monnaie_-_Bolivie,_République,_8_soles,_1844_-_btv1b11346959j_(2_of_2).jpg",
+					"written": "8S",
+					"quote": "8S"
+				},
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Monnaie_-_Bolivie,_République,_8_soles,_1832_-_btv1b113469566_(2_of_2).jpg",
+					"written": "8S",
+					"quote": "8S"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-COR:R",
+			"kind": "symbol",
+			"currency": "X-COR",
+			"country": "CO",
+			"name": "Colombian real",
+			"symbol": "R",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://numismatics.org/collection/1942.92.2",
+					"written": "R",
+					"quote": "8 … R"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-MBV:NB",
+			"kind": "symbol",
+			"currency": "X-MBV",
+			"country": "CA",
+			"name": "Made Beaver",
+			"symbol": "NB",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Hudson%27s_Bay_Company_brass_token_set.jpg",
+					"written": "NB",
+					"quote": "HB … EM … 1 … NB"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITF:FRANCHI",
+			"kind": "symbol",
+			"currency": "X-ITF",
+			"country": "IT",
+			"name": "Luccan franc",
+			"symbol": "FRANCHI",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Monnaie_-_Italie,_Principauté_de_Lucques,_5_francs,_1805,_Lucques_-_btv1b113129970_(2_of_2).jpg",
+					"written": "5 FRANCHI",
+					"quote": "5 FRANCHI"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DOT:PESOS",
+			"kind": "symbol",
+			"currency": "X-DOT",
+			"country": "DO",
+			"name": "Dominican paper peso (1865–1870)",
+			"symbol": "PESOS",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://repositoriocultural.bancentral.gov.do/items/26ac348c-aa68-4aef-8c95-37b5651b7b71",
+					"written": "2 PESOS",
+					"quote": "2 PESOS"
+				},
+				{
+					"url": "https://archive.org/details/elementosdegeogr00angu",
+					"written": "PESOS",
+					"quote": "La de 300,000 pesos fuertes, representados en papel moneda"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DOR:peso",
+			"kind": "symbol",
+			"currency": "X-DOR",
+			"country": "DO",
+			"name": "Dominican peso (1844–1861)",
+			"symbol": "peso",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:DOM-9-Republica_Dominica-1_peso_(1849).jpg",
+					"written": "peso",
+					"quote": "Un peso"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-SVR:reales",
+			"kind": "symbol",
+			"currency": "X-SVR",
+			"country": "SV",
+			"name": "Salvadoran real",
+			"symbol": "reales",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/leyeselsalva00elsguat",
+					"written": "8 reales",
+					"quote": "Reducir á 8 reales el valor de dichos pasaportes"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITT:lire",
+			"kind": "symbol",
+			"currency": "X-ITT",
+			"country": "IT",
+			"name": "Tuscan provisional lira (1859–1860)",
+			"symbol": "lire",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb_KyG3qNGBAAYC",
+					"written": "lire",
+					"quote": "Un fondo di lire italiane 2,100,000 pari a lire toscane 2,500,000"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITD:ll.",
+			"kind": "symbol",
+			"currency": "X-ITD",
+			"country": "IT",
+			"name": "Piedmontese lira",
+			"symbol": "ll.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000",
+					"written": "ll. 25.",
+					"quote": "moltiplicato il secondo ll. 25. 13. 4. nel terzo 27"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-VAT:lb.",
+			"kind": "symbol",
+			"currency": "X-VAT",
+			"country": "US",
+			"name": "Virginia tobacco (pound)",
+			"symbol": "lb.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/officeauthorityo00webb",
+					"written": "500 lb.",
+					"quote": "or 500 lb. Tobacco, and Costs … on Penalty of 1000 lb. Tobacco"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"lbs.": [
+					{
+						"url": "https://archive.org/details/actsofassemblyno00virg",
+						"written": "2000 lbs.",
+						"quote": "upon Pain of forfeiting 2000 lbs. of Tobacco"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-MDT:l. Tobacco",
+			"kind": "symbol",
+			"currency": "X-MDT",
+			"country": "US",
+			"name": "Maryland tobacco (pound)",
+			"symbol": "l. Tobacco",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727",
+					"written": "1000 l. Tobacco",
+					"quote": "On pain of 1000 l. Tobacco."
 				}
 			],
 			"status": "uncertain",
