@@ -1429,7 +1429,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
 - **Decided by the user 2026-12-14 and integrated** (commit `R-030: …`): Cuba 1872–81 is the Banco Español's notes,
   legal tender from 1872: the gold parity times (1 + the premium of gold), the mean of Roldán's June and December
   figures (Cuadro IV.2, p. 74; **derived**), C: 6.1 pesos to the pound in 1872, 12.6 in 1874, 9.8 in 1881. The
-  same for 1882 and 1884–92 from Cuadro VI.1 (p. 118): 18.3 to the pound in 1890; 1883 has no figure ("s.d."), and
+  same for 1882 and 1884–92 from Cuadro VI.1 (p. 118): 18.3 to the pound in 1890 (13.0 since the correction of 2026-12-24 below); 1883 has no figure ("s.d."), and
   the war notes were all withdrawn at the end of 1892. 1893–95 by the peso's gold again (5.35 to the pound, C), 2026-12-14:
   the war notes were withdrawn at the end of 1892 and the island used coin; silver passed at 95% of gold in 1894
   (Roldán p. 182). Still open: Cuba 1883 and 1896–1914 (the war's gold and silver notes of 1896–98, quoted only at
@@ -1441,6 +1441,10 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
     18 of them, February to December, all but April's read on the page image: [cuba-1883.csv](investigations/R-030-metal-parity-exceptions/data/cuba-1883.csv)).
     The mean of eleven monthly means is 207.5 in notes for 100 in gold (derived). Roldán has 214 for November (p. 123); the telegrams 214 on 27 October and 225 on
     24 November. June and December alone, the other years' method, would give 213.5.
+  - **Cuba 1885–92, corrected 2026-12-24** (commit `R-030: Cuba's notes, 1885–92 …`): the app had the notes worth about 30% too little. Roldán's Cuadro VI.1 (p. 118) heads the column "Premio oro", and
+    it is a premium to December 1884 (137). From June 1885 (233) it is the price of 100 gold pesos in notes. The decree of 30 July 1892 took the notes in "al tipo de 149%, es decir, 100 pesos oro por cada
+    249 pesos en billetes" (p. 146), when the column has 247 and 255, and 29,631,165 pesos in notes were paid with 12.1 million (p. 147), 245 for 100 (derived). Roldán plots the column as a premium throughout
+    (p. 139), so this departs from the author. The gold peso cost 2.36 in notes in 1885 (was 3.36), 2.43 in 1890 (was 3.43) and 2.51 in 1892 (was 3.51).
   - **Cuba 1896–98:** the gold peso, 5.35 to the pound, D. Porter (_Industrial Cuba_, 1899, ch. II): "the established basis is strictly gold"; Clark
     (_Commercial Cuba_, 1898, pp. 139–140): wholesale trade in Spanish gold, retail in silver. Silver was at about 80% of gold in late 1898 (Roldán p. 182) and
     the war notes at 44.37% in December 1897 (p. 177).

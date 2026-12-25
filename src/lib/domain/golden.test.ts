@@ -1926,7 +1926,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'GBP', 1874, 'CUP', 1874)).toMatchObject({ tier: 'C' });
 		// To 1892 by Cuadro VI.1 (p. 118), but 1883 by Havana's telegraphed quotations: 207.5 in notes for
 		// 100 gold pesos (R-030, 2026-12-24).
-		near(amount(run(1, 'GBP', 1890, 'CUP', 1890)), 5.347 * 3.425, 0.01);
+		// From 1885 its column is the price of 100 gold pesos in notes, not the premium: 243 and 242 in 1890.
+		near(amount(run(1, 'GBP', 1884, 'CUP', 1884)), 5.347 * 2.2975, 0.01);
+		near(amount(run(1, 'GBP', 1885, 'CUP', 1885)), 5.347 * 2.3625, 0.01);
+		near(amount(run(1, 'GBP', 1890, 'CUP', 1890)), 5.347 * 2.425, 0.01); // was 3.425
+		// The decree of July 1892 took the notes in at 249 for 100.
+		near(amount(run(1, 'GBP', 1892, 'CUP', 1892)) / 5.347, 2.49, 0.03);
 		near(amount(run(1, 'GBP', 1883, 'CUP', 1883)), 11.096, 0.001);
 		expect(run(1, 'GBP', 1883, 'CUP', 1883)).toMatchObject({ tier: 'C' });
 		// 1893–95 by its gold again, once the war notes were withdrawn, and 1896–98 too, D, as wholesale

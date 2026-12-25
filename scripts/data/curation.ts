@@ -4803,14 +4803,20 @@ export const FX_PEGS: Peg[] = [
 			// withdrawn at the end of 1892.
 			[1882, 69.5, 88.75],
 			[1884, 122.5, 137],
-			[1885, 233, 239.5],
-			[1886, 223, 230],
-			[1887, 234, 240],
-			[1888, 234, 236],
-			[1889, 236.5, 240],
-			[1890, 243, 242],
-			[1891, 237, 237],
-			[1892, 247, 255]
+			// From 1885 the same column ("Premio oro") gives what 100 gold pesos cost in notes, not the premium:
+			// 233, 239 1/2 and so on, here less 100. It goes from 137 to 233 in half a year in which Roldán tells
+			// of no such fall, though she reads and plots it as a premium (p. 139). The decree of 30 July 1892
+			// exchanged the notes "al tipo de 149%, es decir, 100 pesos oro por cada 249 pesos en billetes" (p. 146),
+			// where the column has 247 and 255; 29,631,165 pesos in notes were paid with 12.1 million (p. 147), 245
+			// for 100 (derived).
+			[1885, 133, 139.5],
+			[1886, 123, 130],
+			[1887, 134, 140],
+			[1888, 134, 136],
+			[1889, 136.5, 140],
+			[1890, 143, 142],
+			[1891, 137, 137],
+			[1892, 147, 155]
 		] as const
 	).map(([year, june, december]) => ({
 		id: 'CUP',
@@ -4818,15 +4824,20 @@ export const FX_PEGS: Peg[] = [
 		ratio: (((7.988052 * 11) / 12 / (1.52160681 * 0.9)) * (100 + (june + december) / 2)) / 100,
 		years: [year, year] as [number, number],
 		tier: 'C' as const,
-		note: `The Banco Español de La Habana’s notes: gold stood at a premium of ${june}% in June and ${december}% in December, so a gold peso (about 5.35 to the pound) cost ${(1 + (june + december) / 200).toFixed(2)} pesos in notes (the mean; derived).`,
+		note:
+			year < 1885
+				? `The Banco Español de La Habana’s notes: gold stood at a premium of ${june}% in June and ${december}% in December, so a gold peso (about 5.35 to the pound) cost ${(1 + (june + december) / 200).toFixed(2)} pesos in notes (the mean; derived).`
+				: `The Banco Español de La Habana’s notes: 100 gold pesos (a gold peso was about 5.35 to the pound) cost ${100 + june} pesos in notes in June and ${100 + december} in December, so one cost ${(1 + (june + december) / 200).toFixed(2)} (the mean; derived). Roldán’s table (p. 118) calls these figures premiums, but in 1892 the notes were exchanged at 249 for 100.`,
 		cite:
 			year <= 1881
 				? book('roldan-2004', 74, ['CUADRO IV.2', 'Premio oro', '161 1/2'])
-				: book('roldan-2004', 118, [
-						'CUADRO VI.1',
-						'CIRCULACIÓN FIDUCIARIA EN CUBA (1881-1900)',
-						'122 1/2'
-					])
+				: year < 1885
+					? book('roldan-2004', 118, [
+							'CUADRO VI.1',
+							'CIRCULACIÓN FIDUCIARIA EN CUBA (1881-1900)',
+							'122 1/2'
+						])
+					: book('roldan-2004', 146, 'es decir, 100 pesos oro por cada 249 pesos en bi')
 	})),
 	// R-030: 1883 from Havana's telegraphed quotations of "Spanish gold" in three US newspapers, 18 of them,
 	// February to December; the mean of eleven monthly means (R-030's data/cuba-1883.csv; derived). June and
