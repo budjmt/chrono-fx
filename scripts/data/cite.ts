@@ -7331,7 +7331,7 @@ export const BOOKS = {
 		citation: 'Bank for International Settlements, 20th Annual Report, 1950',
 		url: 'https://www.bis.org/publications/annual-report-1950.pdf',
 		file: '.cache/books/bis-ar-1950.pdf',
-		offset: 0
+		offset: -1
 	},
 	'bis-ar-1951': {
 		citation: 'Bank for International Settlements, 21st Annual Report, 1951',

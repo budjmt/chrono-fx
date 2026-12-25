@@ -58,5 +58,5 @@ export const DANZIG_CPI: Record<number, number> = {
 };
 
 export const DANZIG_CITES = [
-	book('lon-memorandum-1926', 285, 'form of note fully backed by English pounds')
+	book('lon-memorandum-1926', 34, 'form of note fully backed by English pounds')
 ].map((cite, i) => ({ label: `Danzig gulden ${i}`, cite }));

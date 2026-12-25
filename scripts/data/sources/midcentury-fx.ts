@@ -135,7 +135,7 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		value: 100 / 65.83,
 		source: 'un-syb-1955-fx',
 		tier: 'C',
-		note: `The basic official buying rate, 65.83 US cents all year, one of several. On the free market a peso was worth about 32 cents, so a dollar cost 3.10 pesos, twice as much. ${citeText(UN_URUGUAY)}`
+		note: `The basic official buying rate, 65.83 US cents all year, one of several. Goods were traded at these. On the free market, for private services and transfers, a dollar cost 3.10 pesos, twice as much. ${citeText(UN_URUGUAY)}`
 	},
 	{
 		id: 'X-UYN',
@@ -143,7 +143,7 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		value: 100 / 65.83,
 		source: 'un-syb-1955-fx',
 		tier: 'C',
-		note: `The basic official buying rate, 65.83 US cents, one of several. The selling rate was 52.63 cents and the free market’s 41.67, so a dollar could cost 2.40 pesos. The figures from 1952 are nearer the free rate. ${citeText(UN_URUGUAY)}`
+		note: `The basic official buying rate, 65.83 US cents, one of several. The selling rate was 52.63 cents and the free market’s 41.67, so a dollar could cost 2.40 pesos. From 1952 the app has the free rate. ${citeText(UN_URUGUAY)}`
 	}
 ];
 

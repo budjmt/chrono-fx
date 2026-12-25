@@ -164,7 +164,7 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		value: 100 / 3.4252,
 		source: 'fed-bms-1914-1941',
 		tier: 'B',
-		note: `${FED}, p. 666: 3.4252 US cents, the average to 14 March, the day before Germany occupied Prague.`
+		note: `${FED}, p. 668: 3.4252 US cents, the average to 14 March, the day before Germany occupied Prague.`
 	},
 	{
 		id: 'X-YUA',

@@ -80,10 +80,10 @@ const official = ([value, whose]: Other) =>
 			? `The World Bank’s own estimate, nearer the official rate, was ${n(value)}.`
 			: `The official rate was ${n(value)}.`;
 
-const survey = (where: string, value: number, other: Other, months = 'twelve') => ({
+const survey = (where: string, value: number, other: Other, months = 'twelve', more = '') => ({
 	value,
 	source: 'wfp-market-years',
-	note: `What a dollar cost on the market ${where}: the average of ${months} monthly figures of the World Food Programme’s survey. ${official(other)}`
+	note: `What a dollar cost on the market ${where}: the average of ${months} monthly figures of the World Food Programme’s survey. ${more}${official(other)}`
 });
 const bureaux = (value: number, other: Other, months = 'twelve') => ({
 	value,
@@ -126,7 +126,7 @@ const eclac = (year: Year, value: number, months = '') =>
 		year,
 		value,
 		'cepal-cub-informal',
-		`the average the UN’s regional commission (ECLAC) gives for the year${months}`
+		`the average the UN’s regional commission (ECLAC) gives for the year${months}${year === 2025 ? ', while it was still rising' : ''}`
 	);
 const ends = (year: Year, from: number, to: number) =>
 	informal(
@@ -204,7 +204,13 @@ const YEARS: Record<
 		2022: survey(ADDIS, 76.875, [51.76]),
 		2023: survey(ADDIS, 103.375, [54.6], 'eight (none for April, May, July or October)'),
 		2024: survey(ADDIS, 118.889, [82.6], 'nine (none for July, October or December)'),
-		2025: survey(ADDIS, 152, [119.46, 'wb'], 'January to June’s six')
+		2025: survey(
+			ADDIS,
+			152,
+			[119.46, 'wb'],
+			'January to June’s six',
+			'The price went on rising, to about 180 in November, so the whole year’s average was higher. '
+		)
 	},
 	// 2014: 1,558 on the market, 1,547 officially. The survey stops in April 2024. The IMF chart's
 	// month-ends average 3,391, 3,469 and 4,310 for 2021–23, within 3.1% of the survey.

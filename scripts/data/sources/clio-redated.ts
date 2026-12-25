@@ -3,7 +3,7 @@
  *
  * Each run was compared with an index measured apart from it, at a lag of -1, 0 and +1 years. The rates of these
  * runs fit it one year away and not in their own year (correlations of the yearly changes, own year → moved):
- * - Nicaragua 1948–61, a year late: −0.45 → 0.95 (Managua, UN).
+ * - Nicaragua 1948–61, a year late: −0.45 → 0.95 (Managua, UN: food only to 1954, nothing for 1955).
  * - Northern Rhodesia (Zambia) 1943–59, a year early: −0.19 → 0.88 (UN).
  * - Mauritius 1946–57, a year early: 0.32 → 0.98 (UN).
  * - Dominican Republic 1943–48, a year late: 0.78 → 0.90 (Santo Domingo, UN). Its 25% for 1944 is
@@ -32,24 +32,25 @@ export interface ClioMoved {
 }
 
 const UN_1955 = 'the UN Statistical Yearbook 1955';
+const UN_1962 = 'its 14th issue, 1962';
 export const CLIO_MOVED: Record<string, ClioMoved> = {
 	NI: {
 		years: [1948, 1961],
 		by: -1,
 		first: 8.07,
-		note: `Clio Infra’s rates for 1948–1961 are moved one year earlier: the UN’s index for Managua shows each of them a year before Clio Infra does (${UN_1955}, table 155, p. 447).`
+		note: `Clio Infra’s rates for 1948–1961 are moved one year earlier: the UN’s indices for Managua, of food to 1954 and of all goods from 1956, show the same changes a year before Clio Infra does (${UN_1955}, table 155, p. 447; ${UN_1962}, table 161, p. 484).`
 	},
 	ZM: {
 		years: [1943, 1959],
 		by: 1,
 		first: 2.86,
-		note: `Clio Infra’s rates for 1943–1959 are moved one year later: the UN’s index for Northern Rhodesia shows each of them a year after Clio Infra does (${UN_1955}, table 155, p. 445). It covers the settlers’ costs, not the African population’s.`
+		note: `Clio Infra’s rates for 1943–1959 are moved one year later: the UN’s index for Northern Rhodesia shows the same changes a year after Clio Infra does (${UN_1955}, table 155, p. 445; ${UN_1962}, table 161, p. 484). It covers the settlers’ costs, not the African population’s.`
 	},
 	MU: {
 		years: [1946, 1957],
 		by: 1,
 		first: 9.09,
-		note: `Clio Infra’s rates for 1946–1957 are moved one year later: the UN’s index for Mauritius shows each of them a year after Clio Infra does (${UN_1955}, table 155, p. 444).`
+		note: `Clio Infra’s rates for 1946–1957 are moved one year later: the UN’s index for Mauritius shows the same changes a year after Clio Infra does (${UN_1955}, table 155, p. 444; ${UN_1962}, table 161, p. 483).`
 	},
 	DO: {
 		years: [1943, 1948],

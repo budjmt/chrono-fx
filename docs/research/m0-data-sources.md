@@ -3565,3 +3565,12 @@ All in `sources/missing-currencies.ts`; the table and the currencies left out ar
   August 1978. Mostly from Reinhart's _Country Histories, 1946–2001_ (MPRA paper 13191; her classification from Pick's yearbooks and the IMF, so B), with a paper in the Austrian central bank's
   _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now
   cite their central banks (A). All in copyright: facts, with short quotes.
+
+## An audit of 2026-12-24's later rates (2026-12-24)
+
+An independent check of the rates of R-014 and R-008, the moved years of R-156, Valencia's prices and the eight new currencies found no inverted rate and no wrong value. Corrected from it:
+
+- **Uruguay 1952–56** (now C): the app goes from the official buying rate, 1.52, to the free rate in 1952. The audit proposed the free rate for 1949–51 as well (UN _Statistical Yearbook 1955_, p. 462). Not taken: the IMF says the free rate “applies only to
+  private invisibles” (_Annual Report_ 1952, p. 67), so goods were traded at the official rates. The note now says what the change is. **Open:** a rate of trade for 1952–59; the UN's 14th yearbook has 1.50 for the main exports and 1.90 for the main imports from 1956 (p. 516).
+- **Notes:** Ethiopia and Cuba in 2025 say the rate was still rising after the months averaged; Valencia's name the years without a price of mutton; Clio Infra's moved years cite the UN's 14th issue for 1955 on, and say Managua's index to 1954 is of food.
+- **Pages:** Romania 1947 and Austria 1949–50 (BIS 1950, pp. 154 and 157), Czechoslovakia 1939 (p. 668), Belgium 1915–18 (vol. II, p. 18) and Danzig (vol. II, p. 34).

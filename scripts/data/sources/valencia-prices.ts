@@ -3,7 +3,8 @@
  *
  * From Robert Allen's workbook of Hamilton's prices for Valencia (sheet "Prices", section A4, column "NEW CPI" in local
  * currency). Hamilton's prices are in diners throughout, so the workbook's silver, which it interpolates
- * after 1650, cancels out. The workbook doesn't print the weights it used. Fitted to its own columns (derived, exact in the 368
+ * after 1650, cancels out, but for the gaps it fills at a near-constant price in silver: mutton in 1449–1502, 1651–1702 and
+ * 1759–68, and most cheese then. Meat and cheese are a fifth to a third of the basket. The workbook doesn't print the weights it used. Fitted to its own columns (derived, exact in the 368
  * years with every price), they are in the proportions of 182 kg of bread, 52 l of beans, 26 kg of meat, 5.2 kg of cheese, 52 eggs, 68.25 l
  * of wine, 5 m of linen, 5 million BTU of firewood, and small amounts of oil, soap and candles. Sugar and charcoal, which have
  * weights in its headings, aren't in the sum.
@@ -63,8 +64,14 @@ const WORKBOOK = read(
 );
 export const VALENCIA_CITES = [{ label: 'Valencia prices 1413–1785', cite: WORKBOOK }];
 
+/** Years without a price of mutton, and hardly any of cheese. */
+const NO_MEAT: [Year, Year][] = [
+	[1449, 1502],
+	[1651, 1702],
+	[1759, 1768]
+];
 const note = (y: Year) =>
-	`What a basket of bread, beans, meat, cheese, eggs, wine, oil, fuel, soap, candles and linen cost in Valencia, in diners, from Hamilton’s records (Allen’s workbook). Bread is worked out from wheat and wages${y >= 1551 ? ', and beans from wheat' : ''}.${y < VALENCIA_C_FROM ? ' Before 1504 eggs, soap and some cheese are worked out from meat and oil.' : ''} ${citeText(WORKBOOK)}`;
+	`What a basket of bread, beans, meat, cheese, eggs, wine, oil, fuel, soap, candles and linen cost in Valencia, in diners, from Hamilton’s records (Allen’s workbook). Bread is worked out from wheat and wages${y >= 1551 ? ', and beans from wheat' : ''}.${y < VALENCIA_C_FROM ? ' Before 1504 eggs, soap and some cheese are worked out from meat and oil.' : ''}${NO_MEAT.some(([from, to]) => y >= from && y <= to) ? ' The workbook has no price of mutton for this year: it carries one across the gap, for it and for most of the cheese.' : ''} ${citeText(WORKBOOK)}`;
 
 export const VALENCIA_PRICES: { year: Year; value: number; tier: Tier; note: string }[] =
 	DINERS.map((value, i) => {

@@ -3746,7 +3746,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1950, 1950],
 		tier: 'C',
 		note: 'The rate for exports and most imports: 40% at 14.40 schillings and 60% at 26.00. Essential imports paid 14.40 until October, and tourists got 26.00.',
-		cite: book('bis-ar-1950', 156, [
+		cite: book('bis-ar-1950', 157, [
 			'exporters of merchandise receive an effective rate of Sch. 21.36 = $1',
 			'the premium rate of Sch. 26 = $1 is applied'
 		])
@@ -8269,8 +8269,8 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1.25,
 		years: [1915, 1918],
 		tier: 'D',
-		note: 'The rate the German occupiers forced: 1 mark was legal tender for 1.25 francs, taken to the dollar at the mark’s rate in Berlin. New York quoted no rate for Belgium. After the Armistice Belgium itself bought the marks at 1.25.',
-		cite: book('lon-memorandum-1926', 270, 'forced legal tender at the rate of')
+		note: 'The rate the German occupiers forced: 1 mark was legal tender for 1.25 francs, taken to the dollar at the mark’s rate in Berlin. New York quoted no rate for Belgium. After the Armistice Belgium itself bought the marks at 1.25 (vol. II).',
+		cite: book('lon-memorandum-1926', 18, 'forced legal tender at the rate of')
 	},
 	{
 		id: 'X-BCF',
@@ -8379,8 +8379,8 @@ export const FX_PEGS: Peg[] = [
 		ratio: 151.5,
 		years: [1947, 1947],
 		tier: 'C',
-		note: 'The official rate from 15 August 1947, when this leu began. The currency couldn’t be freely exchanged, so it says little about what money was worth.',
-		cite: book('bis-ar-1950', 153, '151.500')
+		note: 'The official rate, 151.50, as printed for September 1949 and March 1950, taken back to 15 August 1947, when this leu began. The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: book('bis-ar-1950', 154, 'The new leu was introduced on 15th August 1947')
 	},
 	{
 		id: 'X-HUK',
@@ -8537,6 +8537,17 @@ export const FX_BASIS: {
 	cite: Citation;
 }[] = [
 	{
+		id: 'X-UYN',
+		years: [1952, 1956],
+		tier: 'C',
+		note: 'The free market’s rate, which applied only to private services and transfers. Goods were bought and sold at official rates, from 1.52 to 2.45 pesos to the dollar. To 1951 the app has the official buying rate of 1.52, so the rise into 1952 is mostly the change from one to the other.',
+		cite: book(
+			'imf-ar-1952',
+			67,
+			'The free rate which applies only to private invisibles fluctuated fairly widely'
+		)
+	},
+	{
 		id: 'GWP',
 		years: [1983, 1983],
 		tier: 'D',
@@ -8565,7 +8576,7 @@ export const FX_BASIS: {
 		note: 'Close to the official rate of 10. Until the devaluation of November, trade ran at about 13 schillings to the dollar for imports and 18 for exports, so treat it as a rough guide.',
 		cite: book(
 			'bis-ar-1950',
-			156,
+			157,
 			'at rates of Sch. 13 to the dollar for imports and Sch. 18 for exports'
 		)
 	},

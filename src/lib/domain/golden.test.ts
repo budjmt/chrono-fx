@@ -7656,6 +7656,16 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		]);
 	});
 
+	it('says that Uruguay’s rate changes from the official to the free one in 1952', () => {
+		const s = history.fx['X-UYN']!;
+		const note = (y: number) => {
+			const g = s.segments.find(([from, to]) => y >= from && y <= to)!;
+			return { tier: g[3], text: history.notes![g[4]!] };
+		};
+		expect(note(1952).tier).toBe('C');
+		expect(note(1952).text).toMatch(/private services.*mostly the change/);
+	});
+
 	it('gives the Valencian lliura Valencia’s prices, 1413–1785 (R-157)', () => {
 		const c = history.cpi['ES-VC']!;
 		expect(history.economies['ES-VC']).toEqual({ name: 'Kingdom of Valencia' });
