@@ -1544,7 +1544,8 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		]
 	),
 	// Argelati's tables of the edicts. The ducatone's row has 1662 for the first, a misprint: the tables of
-	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665.
+	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665. So
+	// does Jacopetti's Monete e prezzi a Cremona (1962–64), p. 19 (R-125's report).
 	ended(
 		'X-ITM',
 		'1665-07-22',
@@ -1571,16 +1572,18 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'X-ITM',
 		'1678-04-02',
 		'devaluation',
-		'B',
-		'The silver filippo was called up from 6 lire 10 soldi to 7 lire, its official value until 1729. The ducatone was at 7 lire 15 by August.',
+		'A',
+		'The silver filippo was called up from 6 lire 10 soldi to 7 lire, at first provisionally. That stayed its official value until 1729.',
 		[
+			b('gridario-ligne-1678', 119, 'Et il Filippo, ò sij Carlo di giuſto peſo à lire ſette'),
+			b('gridario-ligne-1678', 120, 'Dat. in Milano li 2. d’Aprile 1678'),
 			b(
 				'argelati-1750-2',
 				221,
 				'1672 23. Settembre - - - l. 6. 10.',
-				'1678. 2. Aprile - - - - l. 7.'
-			),
-			b('argelati-1750-2', 219, '1678. 3. Agosto - - - - - l. 7. 15')
+				'1678. 2. Aprile - - - - l. 7.',
+				'1729. 16. Luglio'
+			)
 		]
 	),
 	// Mulazzani's other figures are for sample years, not the dates of the edicts.

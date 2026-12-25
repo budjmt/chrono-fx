@@ -212,11 +212,17 @@ export const CONTEXT: Record<
 		context:
 			'Decrees of the dukes of Milan on what their coins were to pass for, from a register of the mint’s documents printed in 1893, marked on the Milanese lira’s line in the lineage timeline.'
 	},
+	'event-gridario-ligne-1678': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'The governor of Milan’s edict of 2 April 1678, which raised the filippo to 7 lire, marked on the Milanese lira’s line in the lineage timeline.'
+	},
 	'event-argelati-1750': {
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'What Milan’s edicts of 1665 and 1678 had its silver coins pass for, from tables printed in 1750, marked on the Milanese lira’s line in the lineage timeline.'
+			'What Milan’s edict of 1665 had its silver coins pass for, from tables printed in 1750, marked on the Milanese lira’s line in the lineage timeline.'
 	},
 	'event-mulazzani-1888': {
 		group: 'lineage',

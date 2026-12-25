@@ -7260,6 +7260,23 @@ export const BOOKS = {
 	// R-125: what Milan's edicts had its silver coins pass for, 1583–1737, from an old manuscript. The scan's
 	// text layer garbles the tables on pp. 219 and 221: the fixes restore the rows quoted, from the page
 	// images. The volume is paged in several runs; the offset is for this one.
+	'gridario-ligne-1678': {
+		citation:
+			'Gridario dell’eccellentissimo signor Claudio Lamoraldo principe de Ligne, Governatore, e Capitano generale dello Stato di Milano, edict of 2 April 1678',
+		url: 'https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13830',
+		// Pages 118–120, from the page images of the Biblioteca Digitale Lombarda.
+		file: '.cache/books/gridario-ligne-1678.pdf',
+		offset: -117,
+		ocrPages: [118, 119, 120],
+		ocrLang: 'ita_old',
+		fixes: [
+			[
+				'Eril Filippo» è ij Carlo di giuſto peſo è lire fette»',
+				'Et il Filippo, ò sij Carlo di giuſto peſo à lire ſette,'
+			],
+			["h 2. d'Aprile 1678", 'li 2. d’Aprile 1678']
+		]
+	},
 	'argelati-1750-2': {
 		citation:
 			'Argelati, F. (ed.) (1750). De monetis Italiae variorum illustrium virorum dissertationes, vol. II. Milan: Regia Curia',

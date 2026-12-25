@@ -2771,6 +2771,19 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	ligne: {
+		id: 'event-gridario-ligne-1678',
+		name: 'Edicts of the prince de Ligne, governor of Milan (1678)',
+		url: BOOKS['gridario-ligne-1678'].url,
+		ref: {
+			type: 'book',
+			author: 'State of Milan',
+			date: '1678',
+			title: 'Gridario dell’eccellentissimo signor Claudio Lamoraldo principe de Ligne',
+			url: BOOKS['gridario-ligne-1678'].url,
+			retrieved: '2026-12-24'
+		}
+	},
 	argelati: {
 		id: 'event-argelati-1750',
 		name: 'Argelati, De monetis Italiae, vol. II (1750)',
@@ -2817,6 +2830,7 @@ const officialSource = (cite: Citation): string => {
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
 	if (id.startsWith('itwikisource-motta-')) return OFFICIAL_SOURCES.motta!.id;
+	if (id === 'gridario-ligne-1678') return OFFICIAL_SOURCES.ligne!.id;
 	if (id === 'argelati-1750-2') return OFFICIAL_SOURCES.argelati!.id;
 	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;
 	if (

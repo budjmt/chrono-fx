@@ -6097,7 +6097,7 @@ YUR.
   question or a choice between two defensible sources goes to the user first.
 
 **Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 113 events are in the app, for 63 of the 76
-currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (31 at A, 80 at B, 2 at C). The report gives the reason for each of the other 13:
+currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (32 at A, 79 at B, 2 at C). The report gives the reason for each of the other 13:
 12 have nothing to mark, and in one no step stands out. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: an official source for Bosnia's rates of 1993, now at C from Liganda.
 
 <a id="r-126"></a>
