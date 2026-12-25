@@ -5005,6 +5005,31 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
 - **Acceptance:** S1, S4; each file's licence and source page quoted; the date it is shown at, with its evidence.
 
+**2026-12-24, pictures pass.** 26 currencies that had no picture of their money have one; the sources, stand-ins and rejected
+files are in [scripts/pictures/README.md](../../scripts/pictures/README.md). They are X-AOZ, X-ARE, X-CHZ, X-CNQ, X-DEN, X-ETS,
+X-ISV, X-ITB, X-ITF, X-JPS, X-LBN, X-LRL, X-MAM, X-MBV, X-MDT, X-MNZ, X-NGM, X-RSM, X-RUP, X-RUV, X-UAN, X-VAT, X-VNH, X-VNO, X-XGH
+and X-XIK.
+
+**Exactly what is still missing:**
+
+- **No picture at all, but notes existed:** the Transvaal pound of 1865–73 (`X-ZAT`; Commons and the Smithsonian have only later
+  money of the republic, other pictures are dealers') and the Colombian paper peso of 1886–1905 (`X-COB`; Commons has none; the Banco de
+  la República's repository answers scripts with a bot check, so its studies of the Banco Nacional's notes are unread).
+  Its [insert of 2019](https://publicaciones.banrepcultural.org/index.php/boletin_cultural/article/download/21849/21967/43150)
+  pictures a rebel 10 pesos of Ocaña, 15 June 1900, and a private bank's 50 pesos of 1884, neither the Banco Nacional's, with no licence found on
+  its page.
+- **Also none:** the North Russian rouble (`X-RUN`) and the Salvadoran real (`X-SVR`), searched only on Commons and the Wikipedias.
+- **A better picture wanted:** a free photograph to replace the Gambian pound's fair-use £5 and the gourde of 1870–72's
+  book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
+  (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).
+- **A century or kind missing:** the Azorean real before 1865 (`X-PTI`), a sycee dated to the 1600s or 1700s (`X-CNL`), a coin
+  of the Afghan rupee (`X-AFR`; Commons's come from collectors' sites) and the Babylonian shekel (`X-XBS`) before 2100 BCE.
+
+**Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and units of account that never were a coin or a note: `X-COA`,
+`X-TRR`, `X-XWA`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW`. Searched again without result for the old gaps: Commons, Europeana and
+the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavarian State Library
+(bsb10636062), a document marked for non-commercial use, not used.
+
 <a id="r-087"></a>
 
 ### R-087 · Egyptian wages in deben, New Kingdom, from an open scholarly source

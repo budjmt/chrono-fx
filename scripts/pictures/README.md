@@ -630,6 +630,26 @@ Added on 2026-12-18 (R-121): a second picture for 73 currencies that had one, 50
 what it shows are in the [report](../../docs/research/investigations/R-121-second-pictures/REPORT.md), with the 15 currencies
 left with one picture and what was searched.
 
+On 2026-12-24, 26 currencies without a picture of their money got one (R-086). From Commons: the Liberian dollar of 1847–1907,
+both North Vietnamese đồngs, the lira and franc of Lucca (BnF and Berlin), the medieval Serbian dinar, the Ilkhanid
+dinar (dirhams, its sixths, since the dinar itself was a sum of account), the Golden Horde dang, the Zurich gulden (the
+Winterthur Münzkabinett's thalers and its half), the Moroccan mithqal (copper falus and a coin of Essaouira), the South
+Russian and Primorye roubles, the Argentine real, the Ukrainian karbovanets of 1918–1920, and a labour note of 1833 (National Library of Wales, CC0). From outside Commons (table below): the
+nzimbu shells, the North German thaler and vaðmál. Units that were goods show the good: the salt bar, the manilla, the
+beaver token and skin, rice bales, and hogsheads of tobacco in two later book illustrations.
+
+Four of these are stand-ins, and their captions say so: X-CNQ has the print of a Song note plate whose own text reads
+除四川外, "except in Sichuan"; X-ISV has Swedish vadmal; X-MDT has Virginia's tobacco; and X-MNZ has a scan of a reprint of the 1921 note.
+Not used: Commons's Moroccan dirhams of 1777 and 1858 (copied from Numiscorner, a dealer), its "Marocco, fels" (a Persian
+coin), the Mongolian 10 dollars of 1924 (looks like a frame of a video), the Mongolian bond of 1921 (from a collectors'
+site), a Zurich schilling of 1640 (from eBay), the Ilkhanid 6 dirhams "own work" (looks like a dealer's photograph), and
+"Martin's Best Virginia" (the British Museum's photograph, uploaded as public domain). The Weltmuseum Wien's salt bar is CC BY-NC-SA on
+Europeana, but the museum's own page allows private use only.
+
+Searched for these without result: Commons (its search was often too busy, so by category as well), the Berlin Münzkabinett, Europeana, the
+Smithsonian and Openverse (one query, then its limit). Not readable: the American Numismatic Society's and the Banco de
+la República's repository (bot checks, not got round), KENOM (no connection), the London Museum and Colonial Williamsburg (403).
+
 ## Pictures from outside Commons
 
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
@@ -696,6 +716,10 @@ was read, since a collection's own site may refuse automated requests.
 | German New Guinean mark | German New Guinea 5 marks, 1894 (Museums Victoria 64418) | CC BY 4.0 | Openverse's record. |
 | Guinean franc (1960–1972) | Guinea 25 francs, 1962 (Šiauliai Aušros Museum) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | Europeana's record. |
 | Equatorial Guinean ekwele | 1,000 ekuele, 1975 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
+| Nzimbu | Shells of _Olivella nana_, Benguela, Angola (Natural History Museum Rotterdam, NMR 62163; photo: Joop Trausel and Frans Slieker) | CC BY 4.0 | GBIF's record, 2570136332. |
+| Nzimbu | An olive shell of Angola (iNaturalist 201810624: jf_26) | CC BY-NC 4.0 (**NC**) | The observation's record on iNaturalist. |
+| Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
+| North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |
 
 Searched on 2026-12-12, outside Commons, for the currencies still without a picture:
 

@@ -1868,10 +1868,60 @@ export interface RestrictedUse {
  * template's parameter). Without an entry the build doesn't show such a file (D13).
  */
 export const COMMONS_AUTHORS: Record<string, string> = {
-	'Guinee-25Sylis.jpg': 'עוזי ו.'
+	'Guinee-25Sylis.jpg': 'עוזי ו.',
+	'2 Xu - North-Vietnam (1958) Art-Hanoi 01.jpg': 'Sema (Art-Hanoi.com)'
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-086, 2026-12-24
+	'Olivella nana shells, Benguela, Angola (Natural History Museum Rotterdam, NMR 62163)': {
+		image: 'https://www.nmr-pics.nl/PICTURES/NMR993000062163A.jpg',
+		page: 'https://www.gbif.org/occurrence/2570136332',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Joop Trausel and Frans Slieker, Natural History Museum Rotterdam',
+		via: 'GBIF'
+	},
+	'Olive shell of Angola, side view (iNaturalist, jf_26)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/356306380/original.jpg',
+		page: 'https://www.inaturalist.org/observations/201810624',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'jf_26',
+		via: 'iNaturalist'
+	},
+	'Two samples of vadmal (Upplandsmuseet, UM32776)': {
+		image: 'https://mm.dimu.org/image/012s93CExcRM?dimension=1200x1200',
+		page: 'https://digitaltmuseum.se/011023877049/vadmal',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Upplandsmuseet',
+		via: 'DigitaltMuseum'
+	},
+	'Hanover 2/3 thaler, 1801, value side (Münzkabinett Berlin, 18213937)': {
+		image: 'https://ikmk.smb.museum/mk-edit/images/n14/14008/rs_org.jpg',
+		page: 'https://ikmk.smb.museum/object?lang=en&id=18213937',
+		license: 'Public Domain Mark 1.0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Münzkabinett, Staatliche Museen zu Berlin',
+		via: 'the Münzkabinett’s catalogue'
+	},
+	'Hanover 2/3 thaler, 1801, head side (Münzkabinett Berlin, 18213937)': {
+		image: 'https://ikmk.smb.museum/mk-edit/images/n14/14008/vs_org.jpg',
+		page: 'https://ikmk.smb.museum/object?lang=en&id=18213937',
+		license: 'Public Domain Mark 1.0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Münzkabinett, Staatliche Museen zu Berlin',
+		via: 'the Münzkabinett’s catalogue'
+	},
+	'Calenberg 2/3 thaler, 1679 (Münzkabinett Berlin, 18264692)': {
+		image: 'https://ikmk.smb.museum/mk-edit/images/n67/67591/rs_org.jpg',
+		page: 'https://ikmk.smb.museum/object?lang=en&id=18264692',
+		license: 'Public Domain Mark 1.0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Münzkabinett, Staatliche Museen zu Berlin',
+		via: 'the Münzkabinett’s catalogue'
+	},
 	// Used as fair use (D15) through other Wikipedias' non-free copies, and from the issuer's site (2026-12-14).
 	'Syrian pound 100 note of 2025, front (Arabic Wikipedia)': {
 		image: 'https://upload.wikimedia.org/wikipedia/ar/a/a1/100_Pounds_Syria_2025.jpg',
@@ -4290,6 +4340,147 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-086, 2026-12-24
+	'X-ARE': {
+		file: '8 Reales, Argentina, 1813 - Bode-Museum - DSC02721.JPG',
+		shape: 'coin',
+		crop: { x: 0.04, y: 0.05, width: 0.915, height: 0.915 },
+		trim: false,
+		alt: 'Silver 8 reales of the Provinces of the Río de la Plata, Potosí, 1813 (Bode Museum, Berlin)'
+	},
+	'X-UAN': {
+		file: 'Karbovanets 50 1918 01.jpg',
+		shape: 'note',
+		alt: '50 karbovantsi note of the State Treasury of Ukraine, 1918'
+	},
+	'X-LRL': {
+		file: 'LIB-10A-Republic of Liberia-25 cents (1880).jpg',
+		shape: 'note',
+		alt: '25 cents note of the Republic of Liberia, 1880 (National Museum of American History)'
+	},
+	'X-VNO': {
+		file: '1000 Đồng - North Vietnam (1951) 01.jpg',
+		shape: 'note',
+		alt: '1,000 đồng note of the National Bank of Vietnam, 1951'
+	},
+	'X-VNH': {
+		file: '1 Đồng - North Vietnam (1958) 01.jpg',
+		shape: 'note',
+		alt: '1 đồng note of North Vietnam, dated 1958, for the đồng of 1959'
+	},
+	'X-ITF': {
+		file: 'Monnaie - Italie, Principauté de Lucques, 5 francs, 1805, Lucques - btv1b113129970 (2 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver 5 franchi of the Principality of Lucca and Piombino, 1805'
+	},
+	'X-ITB': {
+		file: 'Monnaie - Italie, République de Lucques, Bolognino, 1790, Lucques - btv1b113129936 (2 of 2).jpg',
+		shape: 'coin',
+		alt: 'Copper bolognino of the Republic of Lucca, 1790'
+	},
+	'X-LBN': {
+		file: 'Truck system of payment by order of Robert Owen and Benj Woolfield, July 22nd 1833 (1294620).jpg',
+		shape: 'note',
+		alt: 'Labour note for two hours, National Equitable Labour Exchange, Birmingham branch, 1833 (National Library of Wales)'
+	},
+	'X-ETS': {
+		file: 'Amole1.jpg',
+		shape: 'object',
+		alt: 'Bar of salt (amole), once used as money in Ethiopia'
+	},
+	'X-NGM': {
+		file: 'Manillaokhapo.JPG',
+		shape: 'object',
+		alt: 'Okpoho manilla of south-eastern Nigeria'
+	},
+	'X-MBV': {
+		file: "Hudson's Bay Company brass token set.jpg",
+		shape: 'object',
+		crop: { x: 0.2, y: 0, width: 0.215, height: 1 },
+		trim: false,
+		alt: 'Brass token of the Hudson’s Bay Company for one Made Beaver, Eastmain district, about 1854'
+	},
+	'X-RSM': {
+		file: 'Regno di serbia, Stefano Uroš IV Dušan, in argento, col re e la regina elena di bulgaria che reggono croce patriarcale, 1331-1355.jpg',
+		shape: 'coin',
+		alt: 'Silver dinar of Stefan Dušan of Serbia with Queen Helena, 1331–1355 (Numismatic Museum of Athens)'
+	},
+	'X-XIK': {
+		file: 'M1 Ilkhan AbuSaidBahadurIbnUljaitu 2dirhem 1 (8062722135).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 2 dirhams of the Ilkhan Abu Sa‘id, Kashan, AH 729 (1328–29), a third of a dinar'
+	},
+	'X-XGH': {
+		file: 'M38 Juchides Saray 1 (8227766434).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver dang of Jani Beg, New Sarai, AH 747 (1346–47)'
+	},
+	'X-CHZ': {
+		file: 'Zürich, ½ Taler 1721 (CH-2088-6-ID734) rv.jpg',
+		shape: 'coin',
+		alt: 'Silver half thaler of Zurich, 1721, with a view of the city (Münzkabinett Winterthur)'
+	},
+	'X-AOZ': {
+		file: 'Olivella nana shells, Benguela, Angola (Natural History Museum Rotterdam, NMR 62163)',
+		shape: 'object',
+		crop: { x: 0.09, y: 0.05, width: 0.86, height: 0.76 },
+		trim: false,
+		alt: 'Shells of the olive snail Olivella nana, the nzimbu of Kongo, from Benguela, Angola'
+	},
+	'X-RUV': {
+		file: 'Russia-High Command of Armed Forces of South Russia-1919-Banknote-1000-Obverse.png',
+		shape: 'note',
+		alt: '1,000 roubles note of the High Command of the Armed Forces of South Russia, 1919'
+	},
+	'X-RUP': {
+		file: 'Russia-Far East Provisional Government-1920-Banknote-1-Obverse.png',
+		shape: 'note',
+		alt: '1 rouble note of the Provisional Government of the Far East, 1920'
+	},
+	'X-DEN': {
+		file: 'Hanover 2/3 thaler, 1801, value side (Münzkabinett Berlin, 18213937)',
+		shape: 'coin',
+		alt: 'Silver ⅔ thaler of Hanover, 1801, “18 to a fine mark”'
+	},
+	'X-JPS': {
+		file: '年貢米俵 (30736313125).jpg',
+		shape: 'object',
+		alt: 'Straw bales for tribute rice, a museum display in Japan'
+	},
+	'X-VAT': {
+		file: 'Tobacco ships from the Making of Virginia (Drake 1893) cu31924032738738 0076.jpg',
+		shape: 'object',
+		alt: 'Tobacco ships and hogsheads in colonial Virginia, from a book of 1893'
+	},
+	'X-MDT': {
+		file: 'Loading a cargo of tobacco Leadingfactsofam01mont pp50 1910.jpg',
+		shape: 'object',
+		alt: 'Hogsheads of tobacco loaded in colonial Virginia, from a school history of 1910: no picture of Maryland’s was found'
+	},
+	'X-MAM': {
+		file: 'Coins of Sidi Mohammed ben Abdallah 1760 1767 minted in Essaouira.jpg',
+		shape: 'coin',
+		crop: { x: 0.06, y: 0.13, width: 0.385, height: 0.73 },
+		trim: false,
+		alt: 'Coin of Sidi Mohammed ben Abdallah, Essaouira, AH 1189 (1775–76)'
+	},
+	'X-MNZ': {
+		file: 'Mongolian Dollar 10.png',
+		shape: 'note',
+		alt: '10 dollars note of the Mongolian government, 1921, both sides, from a reprint'
+	},
+	'X-CNQ': {
+		file: 'Jiao zi.jpg',
+		shape: 'note',
+		alt: 'Print of a Song dynasty note plate, whose text lets it pass “except in Sichuan”: no picture of Sichuan’s own notes was found'
+	},
+	'X-ISV': {
+		file: 'Two samples of vadmal (Upplandsmuseet, UM32776)',
+		shape: 'object',
+		alt: 'Two samples of vadmal, the Nordic woollen cloth, from Sweden: no free picture of Icelandic vaðmál was found (Upplandsmuseet)'
+	},
 	// R-129
 	'X-NSC': {
 		file: 'NOVA SCOTIA, VICTORIA, 1856 -HALFPENNY TOKEN b - Flickr - woody1778a.jpg',
@@ -5762,6 +5953,259 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086, 2026-12-24
+	'X-ARE': [
+		{
+			file: 'Argentina 1828 8 Escudos.jpg',
+			shape: 'coin',
+			alt: 'Gold 8 escudos of the Provinces of the Río de la Plata, La Rioja, 1828'
+		},
+		{
+			file: 'Monnaie - Argentine, Ferdinand VII, 1-4 réal, La Rioxa - btv1b11346860j (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver quarter real of La Rioja, the castle side, dated by the library to 1800–1850 (Bibliothèque nationale de France)'
+		}
+	],
+	'X-UAN': [
+		{
+			file: 'Billet russe.jpg',
+			shape: 'note',
+			alt: '1,000 karbovantsi note of Ukraine, issued in 1918–1919'
+		},
+		{
+			file: '100karbovantsev1918 A.jpg',
+			shape: 'note',
+			alt: '100 karbovantsi note of the Ukrainian State, 1918'
+		}
+	],
+	'X-LRL': [
+		{
+			file: '19century liberian dollar.jpg',
+			shape: 'note',
+			alt: '2 dollars note of the Republic of Liberia, 1880 (Library of Congress)'
+		},
+		{
+			file: 'Liberian two-cent coin, 1862, reverse.jpg',
+			shape: 'coin',
+			crop: { x: 0.29, y: 0.19, width: 0.45, height: 0.6 },
+			alt: 'Copper 2 cents of Liberia, 1862'
+		},
+		{
+			file: 'Liberian one-cent coin, 1896, reverse.jpg',
+			shape: 'coin',
+			crop: { x: 0.32, y: 0.27, width: 0.36, height: 0.46 },
+			alt: 'Bronze cent of Liberia, 1896'
+		},
+		{
+			file: 'Liberian one-cent coin, 1847, obverse.jpg',
+			shape: 'coin',
+			crop: { x: 0.27, y: 0.3, width: 0.49, height: 0.38 },
+			alt: 'Copper cent of Liberia, 1847'
+		}
+	],
+	'X-VNO': [
+		{
+			file: 'Vietnam 5000 Dong 1953 Averse.jpg',
+			shape: 'note',
+			alt: '5,000 đồng note of the National Bank of Vietnam, 1953'
+		},
+		{
+			file: '20 Đồng - North Vietnam (1951) 01.jpg',
+			shape: 'note',
+			alt: '20 đồng note of the National Bank of Vietnam, 1951'
+		},
+		{
+			file: '10 Đồng - North Vietnam (1951) 01.jpg',
+			shape: 'note',
+			alt: '10 đồng note of the National Bank of Vietnam, 1951'
+		}
+	],
+	'X-VNH': [
+		{
+			file: 'Vietnam 10 Dong 1958 Averse.jpg',
+			shape: 'note',
+			alt: '10 đồng note of North Vietnam, dated 1958, for the đồng of 1959'
+		},
+		{
+			file: '5 Đồng - North Vietnam (1958) 01.jpg',
+			shape: 'note',
+			alt: '5 đồng note of North Vietnam, dated 1958, for the đồng of 1959'
+		},
+		{
+			file: '2 Xu - North-Vietnam (1958) Art-Hanoi 01.jpg',
+			shape: 'coin',
+			alt: 'Aluminium 2 xu of North Vietnam, 1958'
+		}
+	],
+	'X-ITF': [
+		{
+			file: 'Lucca und Piombo- Felix und Elisa - Münzkabinett, Berlin - 5505171.jpg',
+			shape: 'coin',
+			alt: 'Silver 5 franchi of Felice and Elisa of Lucca and Piombino, 1805–1808, both sides (Münzkabinett, Berlin)'
+		}
+	],
+	'X-ITB': [
+		{
+			file: 'Monnaie - Italie, République de Lucques, Bolognino, 1790, Lucques - btv1b113129936 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper bolognino of the Republic of Lucca, 1790, the arms side'
+		},
+		{
+			file: 'Monnaie - Italie, République de Lucques, Duetto, 1789, Lucques - btv1b113129953 (2 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper duetto of the Republic of Lucca, 1789'
+		}
+	],
+	'X-NGM': [
+		{
+			file: 'ManillaOkhapos.JPG',
+			shape: 'object',
+			alt: 'Okpoho manillas of south-eastern Nigeria'
+		}
+	],
+	'X-MBV': [
+		{
+			file: "Hudson's Bay Company brass token set.jpg",
+			shape: 'object',
+			alt: 'Brass tokens of the Hudson’s Bay Company, one Made Beaver and its fractions, about 1854'
+		},
+		{
+			file: 'Beaver skin.jpg',
+			shape: 'object',
+			alt: 'Beaver skin, photographed in 2008: a Made Beaver was the value of one prime skin'
+		}
+	],
+	'X-RSM': [
+		{
+			file: 'Regno di serbia, Lazar Hrebeljanović, grosh slavico in argento, 1371-1389.jpg',
+			shape: 'coin',
+			alt: 'Silver dinar of Prince Lazar of Serbia, 1371–1389 (Numismatic Museum of Athens)'
+		},
+		{
+			file: 'Srebrni novac despota Đurđa Brankovića.jpg',
+			shape: 'coin',
+			alt: 'Silver coin of Despot Đurađ Branković, Smederevo, 1427–1456, both sides (Smederevo Museum)'
+		},
+		{
+			file: 'Stefanserbiandinar (FindID 442980).jpg',
+			shape: 'coin',
+			crop: { x: 0, y: 0, width: 1, height: 0.83 },
+			alt: 'Silver dinar of Stefan Uroš II Milutin, 1282–1321, found in Northamptonshire'
+		}
+	],
+	'X-XIK': [
+		{
+			file: 'M5 Ilkhan KhudabandaMohammedibnArghun 2dirhem 1 (8062728896).jpg',
+			shape: 'coin',
+			alt: 'Silver 2 dirhams of the Ilkhan Öljaitü, Mosul, AH 710 (1310–11), both sides'
+		},
+		{
+			file: 'M4 Ilkhan GhazanMahmudIbnArghun dirhem 1 (8062723375).jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of the Ilkhan Ghazan, AH 699 (1299–1300), a sixth of a dinar, both sides'
+		},
+		{
+			file: 'Gold Dinar of Sulayman Khan, Hamadan, 740 H (1340).jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of Sulayman Khan, Hamadan, 740 H (1340), a gold coin and not the silver dinar of account (American Numismatic Society)'
+		}
+	],
+	'X-XGH': [
+		{
+			file: "Khanato dell'orda d'oro, Tokhtamysh khan, dirham in argento, 1380-1405.jpg",
+			shape: 'coin',
+			alt: 'Silver dang of Tokhtamysh, 1380–1405 (Numismatic Museum of Athens)'
+		}
+	],
+	'X-CHZ': [
+		{
+			file: 'Zürich, Guldiner 1512 (CH-2088-6-ID3697) av.jpg',
+			shape: 'coin',
+			alt: 'Silver guldiner of Zurich, 1512 (Münzkabinett Winterthur)'
+		},
+		{
+			file: 'Zürich, Taler 1723 (CH-2088-6-ID619) av.jpg',
+			shape: 'coin',
+			alt: 'Silver thaler of Zurich, 1723 (Münzkabinett Winterthur)'
+		},
+		{
+			file: '40 Batz of Zurich 1813.png',
+			shape: 'coin',
+			alt: 'Silver 40 batzen of the canton of Zurich, 1813, both sides'
+		}
+	],
+	'X-AOZ': [
+		{
+			file: 'Olive shell of Angola, side view (iNaturalist, jf_26)',
+			shape: 'object',
+			alt: 'Olive shell of the coast of Angola, photographed there'
+		}
+	],
+	'X-RUV': [
+		{
+			file: 'Russia-High Command of Armed Forces of South Russia-1920-Banknote-500-Obverse.png',
+			shape: 'note',
+			alt: '500 roubles note of the High Command of the Armed Forces of South Russia, 1920'
+		},
+		{
+			file: 'Armed Forces of South Russia General Wrangel 100 rubles Treasury note (1920) - Lyuban Museum.jpg',
+			shape: 'note',
+			alt: '100 roubles note of General Wrangel’s government, 1920'
+		},
+		{
+			file: 'Armed Forces of South Russia 10000 rubles treasury note (1919) - Lyuban Museum.jpg',
+			shape: 'note',
+			alt: '10,000 roubles note of the Armed Forces of South Russia, 1919'
+		}
+	],
+	'X-RUP': [
+		{
+			file: 'Russia-Far East Provisional Government-1920-Banknote-1-Reverse.png',
+			shape: 'note',
+			alt: '1 rouble note of the Provisional Government of the Far East, 1920, the back'
+		},
+		{
+			file: '100 rubles bill of the Far East provisional government,1920,Japan.jpg',
+			shape: 'note',
+			alt: '100 roubles note of the Provisional Government of the Far East, 1920'
+		}
+	],
+	'X-DEN': [
+		{
+			file: 'Hanover 2/3 thaler, 1801, head side (Münzkabinett Berlin, 18213937)',
+			shape: 'coin',
+			alt: 'Silver ⅔ thaler of George III of Hanover, 1801'
+		},
+		{
+			file: '1754 Johann Wilhelm Schlemm Münze Clausthal Zweidrittel Taler = 24 Mariengroschen = Gulden, König Georg II. von Großbritannien, Niedersächsisches Landesmuseum Hannover, Münzkabinett, Kulturerbe Niedersachsen.jpg',
+			shape: 'coin',
+			alt: 'Silver ⅔ thaler of George II of Hanover, Clausthal, 1754'
+		},
+		{
+			file: 'Calenberg 2/3 thaler, 1679 (Münzkabinett Berlin, 18264692)',
+			shape: 'coin',
+			alt: 'Silver ⅔ thaler of Johann Friedrich of Calenberg, 1679'
+		}
+	],
+	'X-JPS': [
+		{
+			file: 'Twee mensen maken rijstbalen, Japan Making The Rice Bales (titel op object), RP-F-F13104.jpg',
+			shape: 'object',
+			alt: 'Making rice bales in Japan, 1900–1907, some decades after the stipends ended (Rijksmuseum)'
+		}
+	],
+	'X-MAM': [
+		{
+			file: 'Fulusmünze Av.JPG',
+			shape: 'coin',
+			alt: 'Copper falus of Morocco, 1871'
+		},
+		{
+			file: 'Moroccan 4 Falus Coin (AH 1290).jpg',
+			shape: 'coin',
+			alt: 'Copper 4 falus of Morocco, Fes, AH 1290 (1873–74), both sides'
+		}
+	],
 	// R-129
 	'X-NFP': [
 		{
