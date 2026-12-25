@@ -2434,6 +2434,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1912, 3.35, 'D'],
 			[1913, 3.75, 'D'],
 			[1914, 2.5, 'D'],
+			[1917, 2.25, 'D'], // between 1914 and 1921
 			// The brass coin of 6 zinc cash, issued at 200 to the piastre.
 			[1921, 2, 'D'],
 			[1929, 2, 'D'],
@@ -2444,7 +2445,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1850, 1915, 1920, 1930, 1936]) none('X-VNQ', y);
+		for (const y of [1850, 1930, 1936]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -2492,8 +2493,29 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-UZV', 1915]
 		] as const)
 			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier: 'D' });
-		none('X-UZB', 1919);
-		none('X-UZV', 1886);
+		// Nebolsin's coins of about 1850, and the years between equal or close rates.
+		for (const [id, y, k, tier] of [
+			['X-UZB', 1845, 20, 'D'],
+			['X-UZB', 1850, 20, 'C'],
+			['X-UZB', 1862, 20, 'D'],
+			['X-UZQ', 1850, 20, 'C'],
+			['X-UZQ', 1860, 20, 'D'],
+			['X-UZV', 1850, 346.5 / 16, 'C'],
+			['X-UZV', 1855, 21, 'D'],
+			['X-UZV', 1860, 20, 'D'],
+			['X-UZV', 1866, 20, 'D'],
+			['X-UZV', 1871, 21, 'D'],
+			['X-UZV', 1885, 19, 'D']
+		] as const) {
+			near(kopeks(id, y), k, 1e-4);
+			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// The emir's paper in the middle of 1919: 4% of a coin of 2.88 g.
+		near(amount(run(1, 'X-UZB', 1919, 'XAG', 1919, 'cti')) * 31.1034768, 2.88 * 0.04, 1e-3);
+		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
+		none('X-UZB', 1920);
+		none('X-UZV', 1845);
+		none('X-UZV', 1888);
 	});
 
 	it('follows local prices in Indochina 1910–42 and at Katta-Kurgan 1862–71 (R-124)', () => {

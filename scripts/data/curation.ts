@@ -3413,6 +3413,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
+		ratio: 2.25,
+		years: [1915, 1920],
+		tier: 'D',
+		note: 'Derived from 2¼ strings to the piastre, between Tonkin’s 2½ in 1914 and the 2 of 1921. No rate dated in these years was found. The string was still gaining in 1917, by a newspaper that gives no figure.',
+		cite: read(
+			'Gouvernement général de l’Indochine (1931). Annuaire statistique de l’Indochine, 1923–1929, p. 200',
+			'https://seadelt.net/Asset/Source/Document_ID-244_No-01.PDF',
+			'en fait le change est resté de 2 ligatures pour une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
 		ratio: 2,
 		years: [1921, 1929],
 		tier: 'D',
@@ -3495,6 +3508,45 @@ export const FX_PEGS: Peg[] = [
 			'Khanikoff, N. (1845). Bokhara: its Amir and its People. London: Madden, p. 147',
 			'https://archive.org/details/india.history.resource.40316',
 			['1 tillah = 21 tanga.', '14 rubles 35 kopecs']
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1842, 1849],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the rate about 1850; it was 19½ in 1841. No rate dated in these years was found.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'По этому расчету и тяньга ходитъ въ 20 русскихъ коп. серебромъ'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1850, 1850],
+		tier: 'C',
+		note: 'Derived from 20 kopeks in silver, at 4 rubles to a tilla of about 20 tenga. The book gives no year for it; its prices end in 1850.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'По этому расчету и тяньга ходитъ въ 20 русскихъ коп. серебромъ'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1851, 1868],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the rate both about 1850 and in 1869. No rate dated in these years was found.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'По этому расчету и тяньга ходитъ въ 20 русскихъ коп. серебромъ'
 		)
 	},
 	{
@@ -3629,6 +3681,19 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-UZB',
+		to: 'XAG',
+		ratio: OZ_G / (2.88 * 0.04),
+		years: [1919, 1919],
+		tier: 'D',
+		note: 'Derived from the emir’s paper tenga at 4% of the silver coin in the middle of the year, and the coin’s 2.88 g of silver. The paper fell from about 12% to 1% during the year, so an average says little about any one day.',
+		cite: read(
+			'Бухара в государственном хозяйственном плане на 1923–1924 год (1923), p. 28',
+			'https://archive.org/details/buharavgosudarstvennomhozjajstvennomplan63',
+			'в 1919 году в Бухаре циркулировали уже бумажные теньги, равнявшиеся в начале года около 12 проц., в средине—4%, в конце 1 проц. металлической теньги'
+		)
+	},
+	{
 		id: 'X-UZV',
 		to: 'XAG',
 		ratio: 31.1034768 / (17.996 / 7),
@@ -3656,6 +3721,32 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 16 / 3.465,
+		years: [1850, 1850],
+		tier: 'C',
+		note: 'Derived from a tilla of 16 tenga at 3.43 to 3.50 rubles in silver, the middle: 21.7 kopeks. The tilla was sometimes valued at 4.30. The book gives no year for it; its prices end in 1850.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15–16',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'Цѣнность ея отъ 3 р. 43 коп. сер. до 3 р. 50 к. сер.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 21,
+		years: [1851, 1857],
+		tier: 'D',
+		note: 'Derived from 21 kopeks, between the 21.7 of about 1850 and the 20 of 1858. No rate dated in these years was found.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15–16',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'Цѣнность ея отъ 3 р. 43 коп. сер. до 3 р. 50 к. сер.'
+		)
+	},
+	{
+		id: 'X-UZV',
 		to: 'GBP',
 		ratio: 240 / 7,
 		years: [1858, 1858],
@@ -3665,6 +3756,19 @@ export const FX_PEGS: Peg[] = [
 			'Kühlewein, E., Narrative of a Journey to Khiva, in Michell, J. and R. (1865). The Russians in Central Asia, p. 42',
 			'https://archive.org/details/cu31924023159621',
 			'the tenga, equal to about sevenpence'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1859, 1862],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the rate of 1858. In 1863 a traveller’s figure in francs comes to a little less. No rate dated in these years was found.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15–16',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'Цѣнность ея отъ 3 р. 43 коп. сер. до 3 р. 50 к. сер.'
 		)
 	},
 	{
@@ -3683,10 +3787,36 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
+		ratio: 5,
+		years: [1864, 1869],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, between a traveller’s figure for 1863, a little lower, and 21.9 in 1870. No rate dated in these years was found.',
+		cite: read(
+			'Костенко, Л. Ф. (1870). Средняя Азия и водворение в ней русской гражданственности, pp. 246–247',
+			'https://babel.hathitrust.org/cgi/pt?id=njp.32101068579067&seq=268',
+			'Хивинская тилля еще меньше и цѣнится въ 3 р. 50 к.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
 		ratio: 16 / 3.5,
 		years: [1870, 1870],
 		tier: 'C',
 		note: 'Derived from a tilla of 16 tenga valued at 3.50 rubles: 21.9 kopeks. A Russian officer’s book of 1870 gives it, and says the coin was a little larger than Bukhara’s, which passed at 20.',
+		cite: read(
+			'Костенко, Л. Ф. (1870). Средняя Азия и водворение в ней русской гражданственности, pp. 246–247',
+			'https://babel.hathitrust.org/cgi/pt?id=njp.32101068579067&seq=268',
+			'Хивинская тилля еще меньше и цѣнится въ 3 р. 50 к.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 21,
+		years: [1871, 1872],
+		tier: 'D',
+		note: 'Derived from 21 kopeks, between the 21.9 of 1870 and the 20 of 1873. No rate dated in these years was found.',
 		cite: read(
 			'Костенко, Л. Ф. (1870). Средняя Азия и водворение в ней русской гражданственности, pp. 246–247',
 			'https://babel.hathitrust.org/cgi/pt?id=njp.32101068579067&seq=268',
@@ -3729,6 +3859,19 @@ export const FX_PEGS: Peg[] = [
 			'Lansdell, H. (1885). Russian Central Asia, vol. 2, p. 324',
 			'https://archive.org/details/russiancentrala00lansgoog',
 			'for 32 tengas, which they called 12s. 10d. a batman'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 19,
+		years: [1883, 1886],
+		tier: 'D',
+		note: 'Derived from 19 kopeks, between the 20 of 1882 and the 17.28 of the early 1890s. No rate dated in these years was found. From 1887 the khan struck so much coin that the rate fell sharply, so those years are left out.',
+		cite: read(
+			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 198',
+			'https://doi.org/10.17323/978-5-7598-1989-9',
+			'с 1887 г. начал активно чеканить таньгу'
 		)
 	},
 	{
@@ -3842,6 +3985,32 @@ export const FX_PEGS: Peg[] = [
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
 			'5 таньга приравнивались 1 российскому рублю'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1850, 1850],
+		tier: 'C',
+		note: 'Derived from 20 kopeks in silver, at 4 rubles to a tilla of 20 tenga. At times it passed at 21½. The book gives no year for it; its prices end in 1850.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'она считается равною по временамъ 20, а иногда и 21½ коп. серебр. Въ одной тилля считается 20 тяньга'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1851, 1865],
+		tier: 'D',
+		note: 'Derived from 20 kopeks, the rate both about 1850 and in 1866. No rate dated in these years was found.',
+		cite: read(
+			'Небольсин, П. И. (1856). Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом, second part, p. 15',
+			'https://archive.org/details/nebolsinpiocherkitorgovlirossiisstran63',
+			'она считается равною по временамъ 20, а иногда и 21½ коп. серебр. Въ одной тилля считается 20 тяньга'
 		)
 	},
 	{

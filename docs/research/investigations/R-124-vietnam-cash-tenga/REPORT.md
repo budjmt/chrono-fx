@@ -408,3 +408,34 @@ Source: Почекаев, Р. Ю. (2020). _Российский фактор п�
 - 1883–89 stay empty. Heavy coining from 1887 made the rate fall "сильно", and it then recovered (pp. 198–199), with no figure.
 
 **Leads, not found online:** Ю. О. Я., "Хивинская теньга в связи с недавним прошлым теньгового вопроса", _Туркестанский сборник_ 464 (1908), pp. 122–128; Садыков (1965), pp. 124–131. Both are the book's own sources for Khiva and may have dated market rates.
+
+## Tenth pass: Kokand, Khiva and Bukhara about 1850, Bukhara in 1919 (2026-12-25)
+
+**Sources**, both read as page images at archive.org:
+
+- NEB: Небольсин, П. И. (1856). _Очерки торговли России с странами Средней Азии, Хивой, Бухарой и Коканом_ (`nebolsinpiocherkitorgovlirossiisstran63`), second part, pp. 15–16 (images 208–209).
+- BGP: _Бухара в государственном хозяйственном плане на 1923–1924 год_ (Old Bukhara, 1923; `buharavgosudarstvennomhozjajstvennomplan63`), p. 28 (image 30).
+
+| Coin | Year | Value | Quotation | Used |
+| --- | --- | --- | --- | --- |
+| Bukhara | about 1850 | 20 kopeks | "среднимъ числомъ, принимается нашими торговцами въ Бухарѣ за 4 р. сер. По этому расчету и тяньга ходитъ въ 20 русскихъ коп. серебромъ" (NEB p. 15) | 1850, C |
+| Kokand | about 1850 | 20 to 21½ kopeks; a tilla of 4 rubles is 20 tenga | "она считается равною по временамъ 20, а иногда и 21½ коп. серебр. Въ одной тилля считается 20 тяньга" (NEB p. 15) | 20 in 1850, C |
+| Khiva | about 1850 | 21.7 kopeks (derived: 3.465 rubles / 16) | "Цѣнность ея отъ 3 р. 43 коп. сер. до 3 р. 50 к. сер.; иногда ее цѣнятъ и въ 4 р. 30 к. сер."; "такихъ кружковъ 16 въ одной тилля" (NEB pp. 15–16) | 1850, C |
+| Bukhara, paper | 1919 | 12%, 4%, 1% of the silver tenga | "в 1919 году в Бухаре циркулировали уже бумажные теньги, равнявшиеся в начале года около 12 проц., в средине—4%, в конце 1 проц. металлической теньги" (BGP p. 28) | 4% of 2.88 g of silver, D |
+
+**Decisions**
+
+- NEB gives no year for its rates. Its trade tables and prices end in 1850, so they are set there.
+- 1919 takes the figure for the middle of the year. The three figures average 5.7%. The silver content is Becker's (p. 158). It gives 0.115 g, about 0.4 US cents, against 0.55 cents for 1918 through the ruble.
+- Years between two close rates are filled at D: Bukhara 1842–49 and 1851–68, Kokand 1851–65 and Khiva 1851–57, 1859–62, 1864–69, 1871–72 (20 or 21 kopeks) and 1883–86 (19). The app's ruble is the paper one, which was below silver from the later 1850s, so these may be a little low.
+- Khiva 1841–49 stays empty, because 6d. in 1840 and 21.7 kopeks about 1850 are far apart. So does 1887–89, when heavy coining made the rate fall sharply (Pochekaev, p. 198).
+- The quan in 1915–20 is an estimate of 2¼ strings (D), between Tonkin's 2½ in 1914 and 2 in 1921. 1930–31 stays empty: the 2 of 1929 is the official rate for Indochina and the 7 of 1932 is Annam's.
+- The Kokandi tenga's data now begin in 1850. Its coins are older; the start is still only the first year of figures.
+
+**Not used**
+
+- Moser, _Durch Central-Asien_ (1888): "Ein Tenghe ist ungefähr 60 Pfennig" is said of Turkestan, not Khiva, in 1883. He gives Khivan prices in tillas, with no rate.
+- Burnaby (1877): no rate for the tenga in the scan's text.
+- BGP p. 35: on 1 July 1923 the bazaar gave 15½ Soviet paper rubles for a tenga. That is the silver coin, after the emirate, so it doesn't continue the paper one.
+
+**Leads:** BGP table 5 (p. 29) has the People's Republic's paper money of 1920–21 by month, in its own rubles and in gold rubles; table 6 (p. 36) has bazaar rates for May to October 1923. They would serve a Bukharan ruble, which the app doesn't have. NEB also has prices in tenga and tilla at Bukhara, Tashkent and Khiva for 1849–50.
