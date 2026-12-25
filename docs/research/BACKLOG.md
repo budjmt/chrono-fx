@@ -198,7 +198,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | done       | Claude Code | R-152                                        |
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | done       |             |                                              |
-| [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | open       |             |                                              |
+| [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | done       |             |                                              |
 | [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | open       |             |                                              |
 
 Next free ID: **R-162**.
