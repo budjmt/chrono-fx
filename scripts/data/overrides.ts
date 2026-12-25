@@ -57,6 +57,12 @@ const SOVIET_REPUBLICS = [
 	'UZ'
 ];
 
+/** The part of Bosnia that Serb forces held, whose own notes were at par with Yugoslavia's dinar (NOTES has the account). */
+const SERB_HELD_BOSNIA = (quote: string) => ({
+	territories: ['BA'],
+	cite: doc('liganda-ba', quote)
+});
+
 /**
  * Territories where a currency was used that CLDR doesn't list for it, each with the source for its
  * use there (R-163). Added to the issuers, for the country filter.
@@ -144,23 +150,14 @@ export const USED_IN: Record<string, { territories: string[]; cite: Citation }[]
 				'Yugoslav dinar in Serbia and Montenegro',
 				'In the Federal Republic of Yugoslavia, which consisted of the former Yugoslav republics of Serbia and Montenegro, a revaluation took place on 1 July 1992, at a ratio of 10 to 1.'
 			)
-		}
+		},
+		SERB_HELD_BOSNIA('introduced the Yugoslav Dinar (1992) in July 1992')
+	],
+	'X-YUO': [
+		SERB_HELD_BOSNIA(
+			'The Yugoslav currency reform of October 1993 was implemented, the paper money for the Yugoslav Dinar (1993) was again issued locally'
+		)
 	]
-};
-
-/**
- * Territories CLDR lists for a currency that sources don't bear out, and why.
- * YUR in Bosnia: the Serb-held part had notes of its own, and took Yugoslavia's dinar only once they
- * were withdrawn, after YUR's last month (September 1993).
- */
-export const NOT_USED_IN: Record<string, { territories: string[]; cite: Citation }> = {
-	YUR: {
-		territories: ['BA'],
-		cite: wiki('Republika Srpska dinar', [
-			'The first was introduced in 1992 in conjunction with the Yugoslav dinar in Serbia and Montenegro of that year, to which it was equal. The second was introduced on 1 October 1993',
-			'Following this, the Republika Srpska used the Yugoslav dinar'
-		])
-	}
 };
 
 /** Names CLDR gives that aren't used as search aliases. Cyprus's pound was the whole republic's. */
@@ -202,10 +199,16 @@ export const OVERRIDES: Record<string, Override> = {
 	ZRN: { economy: 'CD' },
 	CSD: { economy: 'RS' },
 	YUM: { economy: 'RS' },
-	// CLDR lists it for Bosnia only; it was Serbia and Montenegro's (USED_IN, NOT_USED_IN).
+	// CLDR lists it for Bosnia only; it was Serbia and Montenegro's too (USED_IN).
 	YUR: {
 		economy: 'YU',
-		aliases: ['jugoslovenski reformirani dinar', 'jugoslavenski reformirani dinar']
+		aliases: [
+			'jugoslovenski reformirani dinar',
+			'jugoslavenski reformirani dinar',
+			'Republika Srpska dinar',
+			'dinar Republike Srpske',
+			'Krajina dinar'
+		]
 	},
 	// CLDR's Turkish name is “Güney Kıbrıs Lirası”, “Southern Cyprus lira” (NOT_ALIASES).
 	CYP: { aliases: ['Kıbrıs lirası'] },

@@ -103,7 +103,6 @@ import {
 	PRE_DECIMAL,
 	WITHDRAWN_TERRITORIES,
 	HISTORICAL_POLITIES,
-	NOT_USED_IN,
 	ISSUED_BY,
 	TERRITORY_NAMES,
 	USED_IN
@@ -135,7 +134,6 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			label: `TERRITORY_NAMES.${t}`,
 			cite: n.cite
 		})),
-		...Object.entries(NOT_USED_IN).map(([id, u]) => ({ label: `NOT_USED_IN.${id}`, cite: u.cite })),
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
 		...Object.entries(OLDER_SOURCES).map(([id, cite]) => ({ label: `OLDER.${id}`, cite })),
 		...Object.entries(NOTATIONS).map(([id, n]) => ({ label: `NOTATIONS.${id}`, cite: n.cite })),

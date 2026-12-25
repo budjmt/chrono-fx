@@ -394,9 +394,12 @@ export const CODES_FOR: Record<CurrencyId, Record<string, StateCode[]>> = {
 
 /**
  * Used somewhere within the borders, not all over them: occupation money, whose fronts moved, and
- * the Made Beaver, a fur company's. A list names the only countries of which that is true.
+ * the Made Beaver, a fur company's. A list names the only countries of which that is true: by
+ * territory, for today's borders, or by shape (`c:346`), for those of 1886–2011.
  */
 export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
+	YUR: ['c:346'], // Bosnia and Herzegovina: its Serb-held areas (NOTES)
+	'X-YUO': ['c:346'],
 	JOD: ['PS'],
 	'X-IDJ': true,
 	'X-MBV': true,

@@ -23,6 +23,55 @@ interface Note {
 	cites: Citation[];
 }
 
+const TORKILDSEN =
+	'https://www.icty.org/x/cases/slobodan_milosevic/prosexp/bcs/mil-rep-tor2-02111b.htm';
+const DAYTON = read(
+	'General Framework Agreement for Peace in Bosnia and Herzegovina (Dayton Agreement, 1995), annex 4, art. I.3',
+	'https://avalon.law.yale.edu/20th_century/day14.asp',
+	'Bosnia and Herzegovina shall consist of the two Entities, the Federation of Bosnia and Herzegovina and the Republika Srpska'
+);
+/** Notes printed in the Serb-held parts of Bosnia and Croatia, at par with Yugoslavia's dinar. */
+const SERB_NOTES: Note[] = [
+	{
+		id: 'YUR',
+		text: 'In Bosnia and Herzegovina, this was the money of the Serb-held areas during the war of 1992–95. The internationally recognised government had a dinar of its own from July 1992, and Croat-held areas used Croatia’s money. Two self-proclaimed Serb states had notes of their own: Republika Srpska in Bosnia and Herzegovina, and the Republic of Serbian Krajina in Croatia. Neither was internationally recognised. Their dinars were equal to Yugoslavia’s, so they have no separate entry here. Since the Dayton Agreement of 1995, Republika Srpska has been one of the two entities that make up Bosnia and Herzegovina.',
+		cites: [
+			doc('liganda-ba', [
+				'introduced the Yugoslav Dinar (1992) in July 1992',
+				'(officially recognized) used the Bosnian-Herzegovinian Dinar (1992)'
+			]),
+			wiki('Bosnia and Herzegovina dinar', 'The Croat areas used the Croatian dinar and kuna'),
+			wiki('Republika Srpska dinar', 'to which it was equal'),
+			read(
+				'Torkildsen, M. Second expert report, Prosecutor v. Slobodan Milošević (IT-02-54), International Criminal Tribunal for the former Yugoslavia, quoting the National Bank of Republika Srpska’s annual report for 1992 (Serbian version)',
+				TORKILDSEN,
+				'bio vezan za dinar SRJ, pošto je odnos bio 1:1'
+			),
+			wiki('Krajina dinar', 'to which it was equal'),
+			wiki('Republika Srpska (1992–1995)', 'an unrecognized geopolitical entity'),
+			wiki('Republic of Serbian Krajina', 'It was not recognized internationally.'),
+			DAYTON
+		]
+	},
+	{
+		id: 'X-YUO',
+		text: 'In Bosnia and Herzegovina, this was the money of the Serb-held areas. Two self-proclaimed Serb states followed Yugoslavia’s reform of 1 October 1993: wartime Republika Srpska in Bosnia and Herzegovina, and the Republic of Serbian Krajina in Croatia. Neither was internationally recognised. Each replaced its dinar with a new one, at a million to one. The new dinars were still equal to Yugoslavia’s (derived), so they have no separate entry here. Today’s Republika Srpska is one of the two entities of Bosnia and Herzegovina, under the Dayton Agreement of 1995.',
+		cites: [
+			doc('liganda-ba', 'The Yugoslav currency reform of October 1993 was implemented'),
+			wiki(
+				'Republika Srpska dinar',
+				'replacing the first at a rate of one million to one and matching the revaluation of the Yugoslav currency'
+			),
+			wiki(
+				'Krajina dinar',
+				'The second dinar replaced the first at a rate of 1 million to one on 1 October 1993'
+			),
+			wiki('Republika Srpska (1992–1995)', 'an unrecognized geopolitical entity'),
+			wiki('Republic of Serbian Krajina', 'It was not recognized internationally.'),
+			DAYTON
+		]
+	}
+];
 export const NOTES: Note[] = [
 	{
 		// R-039 (2026-12-13): the user chose to keep the tael's start in 1843, with this note.
@@ -284,6 +333,7 @@ export const NOTES: Note[] = [
 			)
 		]
 	},
+	...SERB_NOTES,
 	{
 		id: 'RUB',
 		text: 'The rouble is also used in Abkhazia and South Ossetia, which most countries regard as parts of Georgia.',

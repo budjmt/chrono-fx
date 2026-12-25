@@ -363,7 +363,7 @@ async function main() {
 		const out = shapesOf(c, all, y);
 		const somewhere = SOMEWHERE_IN[c.id];
 		for (const ref of out.keys())
-			if (somewhere === true || somewhere?.some((place) => ref === `t:${place}`))
+			if (somewhere === true || somewhere?.some((place) => ref === place || ref === `t:${place}`))
 				out.set(ref, true);
 		for (const [ref, from, to] of ALSO[c.id] ?? [])
 			if (from <= y && y <= (to ?? Infinity)) out.set(ref, false);

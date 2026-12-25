@@ -3873,3 +3873,11 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
 - **Natural Earth 5.1.2** ([site](https://www.naturalearthdata.com/), public domain): today's borders from its version that follows ISO 3166, with the disputed land that version leaves out given to the country that administers it (`ADMINISTERED` in `scripts/data/map-regions.ts`), Kosovo, and Serbia without it, from its default version and Transnistria and Somaliland from its list of disputed areas. Also the provinces, the disputed areas (90 of its 99) and the towns.
 - **Simplified** by triangles' area (topojson-simplify), less for small places, so that islands keep their shape.
 - **Dates by country** come from CLDR and `EXTRA_PERIODS`. The Netherlands Antilles' guilder starts in 1940 on every island, as CLDR has it on Aruba.
+
+### The dinars of Republika Srpska and Serbian Krajina (2026-12-25)
+
+- **No entries of their own** (the user's decision): both were equal to Yugoslavia's dinar, so an entry would repeat its values. `YUR` and `X-YUO` carry a note, list Bosnia and Herzegovina, and are found by either name. The map marks Bosnia as used in part. This changes the correction of 2026-12-24, which took Bosnia off `YUR`.
+- **Evidence:** the National Bank of Republika Srpska's report for 1992 has its dinar tied to Yugoslavia's, "odnos bio 1:1", as quoted in M. Torkildsen's second expert report for the Hague tribunal (IT-02-54, Serbian version); the bank's report itself was not seen. Liganda calls the notes Yugoslav dinars issued locally at Banja Luka.
+  The World Bank wrote that Republika Srpska "does not have its own currency" (_Bosnia and Herzegovina: From Recovery to Sustainable Growth_, on 1996). Wikipedia alone treats it as a currency. The sources differ on whether the issuer was that bank or a branch of Yugoslavia's.
+- **Not done:** Republika Srpska used `X-YUG` and `YUM` until 1998, and neither lists Bosnia; Croat-held areas used `HRD` and `HRK`, which list only Croatia.
+- **A lead:** the same report's appendix A has dated rates of the Yugoslav dinar to the Deutsche Mark for 1991–95, official and, to June 1993, black-market, from _Politika_ and the National Bank of Yugoslavia. The app's 1992 and 1993 values are read off a graph (D). Not used yet.

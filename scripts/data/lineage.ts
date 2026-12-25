@@ -7004,7 +7004,15 @@ export const PRE_ISO: Currency[] = [
 	{
 		id: 'X-YUO',
 		name: 'Yugoslavian 1993 Dinar',
-		aliases: ['Yugoslavia', 'Serbia and Montenegro', 'October dinar', 'YUO'],
+		aliases: [
+			'Yugoslavia',
+			'Serbia and Montenegro',
+			'October dinar',
+			'YUO',
+			'Republika Srpska dinar',
+			'dinar Republike Srpske',
+			'Krajina dinar'
+		],
 		minorUnits: 2,
 		issuers: ['YU'],
 		region: 'europe',
