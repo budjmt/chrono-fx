@@ -893,3 +893,19 @@ Searched on 2026-12-12, outside Commons, for the currencies still without a pict
   link, at most 1,000 pixels.
 - **Not used**: the Rijksmuseum (almost nothing in these years); Auckland Museum, Museums Victoria's
   own site and Finna (bot checks, not got round).
+
+## Blank backs
+
+`scripts/data/blank-backs.json` lists the pictured notes and coins whose back is blank, by file name, each with
+the source's words. `pnpm data:catalog` adds "The back is blank." to their captions. Checked on 2026-12-25:
+
+- A picture is listed only where a source says so of that issue: "uniface", "blank" or "plain". A missing picture
+  of the back is not evidence. Many of the sources are collectors' catalogues, used for the fact only.
+- A back is not called blank if it has handwriting (the Russian assignats of 1807 and 1812, some colonial bills),
+  part of an older coin's design (cut Spanish dollars), a punch, or the front's design in reverse (bracteates).
+- Weakest entry: the Banco Mauá's 20 pesos of 1871, called uniface only in its file name.
+- Not settled, so left out: X-FRR 500 francs 1817, X-NIG 5 guilders 1846, X-ITR 100 scudi 1848, X-TNR 50 rials
+  1847, X-DKC 1784, X-HTB 10 and 20 gourdes 1871, X-NCC 10 shillings 1754, X-GBP-NZ proof 1889, X-GBP-AU £1 1886,
+  the Belfast £2 of 1866, both Cape rix-dollar notes, X-LRL 2 dollars; the Kaiyuan Tongbao and Han Wu Zhu shown
+  only from the front; and the Japanese silver pieces. KENOM did not answer for X-DZR 1880 and 1884 and the
+  Frankfurt Schüsselpfennig. Most notes after 1900 were taken to be printed on both sides and not looked up.

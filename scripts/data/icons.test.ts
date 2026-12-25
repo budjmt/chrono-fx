@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import {
+	BLANK_BACKS,
 	cachedPicture,
+	captionOf,
 	choosePictures,
 	flagIn,
 	flagOver,
@@ -18,6 +20,20 @@ import type { FlagStatement } from './sources/wikimedia.js';
 
 const s = (file: string, start?: number, end?: number, rank: FlagStatement['rank'] = 'normal') =>
 	({ code: 'DE', item: 'Q183', file, start, end, rank }) as FlagStatement;
+
+describe('captionOf', () => {
+	it('says that a back is blank only where a source does', () => {
+		const file = 'LIB-10A-Republic of Liberia-25 cents (1880).jpg';
+		expect(captionOf('25 cents, 1880', file)).toBe('25 cents, 1880. The back is blank.');
+		expect(captionOf('25 cents, 1880.', file)).toBe('25 cents, 1880. The back is blank.');
+		expect(captionOf('1 dollar', 'Another note.jpg')).toBe('1 dollar');
+		for (const [name, b] of Object.entries(BLANK_BACKS)) {
+			expect(b.quote, name).not.toBe('');
+			expect(b.source, name).not.toBe('');
+			expect(b.url, name).toMatch(/^https?:/);
+		}
+	});
+});
 
 describe('flagOver', () => {
 	const s = (file: string, start?: number, end?: number) => ({

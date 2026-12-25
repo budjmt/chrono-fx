@@ -256,6 +256,25 @@ const FOUND: Record<string, { notes: FoundPicture[]; coins: FoundPicture[] }> = 
 	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'currency-pictures.json'), 'utf8')
 );
 
+/** A pictured note or coin whose back a source says is blank (scripts/data/blank-backs.json). */
+export interface BlankBack {
+	/** The source's own words. */
+	quote: string;
+	source: string;
+	url: string;
+	/** The caption's words, where "The back is blank." isn't exact (two coins in one picture). */
+	text?: string;
+}
+export const BLANK_BACKS: Record<string, BlankBack> = JSON.parse(
+	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'blank-backs.json'), 'utf8')
+);
+
+/** A gallery picture's caption, saying that the back is blank where a source does. */
+export function captionOf(alt: string, file?: string): string {
+	const blank = file === undefined ? undefined : BLANK_BACKS[file];
+	return blank ? `${alt.replace(/\.$/, '')}. ${blank.text ?? 'The back is blank.'}` : alt;
+}
+
 /** The lowest whole denomination ($1, ¥1,000), else the lowest: a currency's typical picture. */
 export function typical(list: Plan[]): Plan | undefined {
 	const valueOf = (p: Plan) => ('value' in p ? p.value : undefined);
@@ -846,7 +865,7 @@ export async function buildIcons(
 	};
 	const image = (p: Plan): CurrencyImage => ({
 		kind: p.kind,
-		alt: p.alt,
+		alt: captionOf(p.alt, 'file' in p ? p.file : undefined),
 		...('file' in p ? { credit: creditOf.get(p.file)! } : {}),
 		...(p.kind === 'flag' ? { flag: p.territory.toLowerCase() } : {}),
 		...('infobox' in p && p.infobox ? { infobox: true } : {}),
