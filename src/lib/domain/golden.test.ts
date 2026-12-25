@@ -7629,7 +7629,14 @@ describe('golden: the Falklands and Saint Helena from the ILO yearbooks (R-021, 
 	it('Saint Helena 2008 → 2011 from the UN yearbook, printed on the same base as the ILO’s', () => {
 		near(amount(run(100, 'SHP', 2008, 'SHP', 2011)), (100 * 164.1) / 136.5, 1e-5);
 		expect(cpiSource('SH', 2011)).toEqual({ source: 'un-syb-2011', tier: 'B' });
-		expect(run(100, 'SHP', 2008, 'SHP', 2012).ok).toBe(false);
+		// 2012–23 from the government's own quarters, joined at 2011; 2024 changed to a consumer price index.
+		near(
+			amount(run(100, 'SHP', 2008, 'SHP', 2023)),
+			(100 * 164.1 * 95.9175) / (136.5 * 67.8131),
+			1e-5
+		);
+		expect(cpiSource('SH', 2023)).toEqual({ source: 'sh-inflation', tier: 'B' });
+		expect(run(100, 'SHP', 2008, 'SHP', 2024).ok).toBe(false);
 	});
 
 	it('the Falklands within each run, but not across 1989, which no edition prints', () => {

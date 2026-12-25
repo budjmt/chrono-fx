@@ -608,6 +608,10 @@ A current rate exists: [AsiaPress](https://www.asiapress.org/korean/nk-korea-pri
 It is built in a commit of its own (`R-008: North Korea's current rate…`), accepted by the user on 2026-12-25, with credit: one figure, bundled, C, for 30 days from its own date. Run `pnpm data:rates` every month.
 Daily NK's terms forbid use in databases, so its own page isn't used.
 
+**Eritrea, integrated 2026-12-25 by Claude Code** (commit `R-008, R-021: Eritrea's nakfa…`), as the user decided: about 21.1 nakfa per dollar, D, for 2025 and today. The user downloaded the African Development Bank's
+_Interim Country Strategy Paper 2025–2027_; p. 5 says "a parallel market exists, which offers higher premiums averaging around 40% above the official rate", which is 15.075 (**derived**: 15.075 × 1.4). The bank gives no date. Against it: the opposition
+paper's 80 to 100 nakfa, which names no source. Years before 2025 stay official. The estimate counts until September 2027 (`maxAgeDays`). **Status:** `blocked`, for Burundi only: a dated market rate since July 2026.
+
 <a id="r-009"></a>
 
 ### R-009 · Price indices that stopped
@@ -1234,6 +1238,9 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
   - **For early 1990, the exact item:** Statistisches Amt der DDR, series "Reihe Preise", _Preisindex für die Lebenshaltung_, nos. 1–17, May 1990 to March 1991 (cited by Heske), in a library.
   - **Unread lead for 1981–84:** Heske, _Historical Social Research_, supplement 17 (2005): private consumption 1970–2000, perhaps in current and constant prices. Its old address no longer answers, and no copy was found.
 - **Status:** `blocked` for the Falklands and East Germany; Saint Helena waits for the user's decision.
+
+**Saint Helena 2012–23, integrated 2026-12-25 by Claude Code** (commit `R-008, R-021: Eritrea's nakfa…`), as the user decided, though the government's site has no terms for or against reuse: yearly means of its four quarters, B, joined to the UN's run at 2011
+(1996–2023's changes match the workbook's own yearly rates within 0.05 points). 2024 and 2025 are left out: the index changed from retail to consumer prices in Q3 2024. Letter 2 ([OUTREACH](OUTREACH.md)) is now a courtesy. **Status:** `blocked`, for the Falklands and East Germany.
 
 <a id="r-022"></a>
 

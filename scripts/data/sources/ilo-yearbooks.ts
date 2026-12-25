@@ -3,7 +3,8 @@
  * Labour Statistics (R-021, transcribed 2026-12-10 from the Internet Archive's scans of the 1982–2009
  * editions, each row read from the page image), with the last years from the UN's Statistical
  * Yearbook (the Falklands' 2003, Saint Helena's 2009–11). No database carries either index, and the two
- * governments' own series may be checked against but not republished. Over every year the two
+ * governments' own series were only checked against, until the user accepted Saint Helena's for 2012–23 on
+ * 2026-12-25. Over every year the two
  * overlap (1990–2008), the yearbooks' changes match the governments' annual means within 0.1%, except
  * the Falklands' 1999 rebase (below).
  *
@@ -15,7 +16,7 @@
 /** One edition's run: the figures as printed, on the edition's base. */
 interface Run {
 	/** The publication, when not the ILO yearbook. */
-	source?: 'un-syb-2008' | 'un-syb-2011';
+	source?: 'un-syb-2008' | 'un-syb-2011' | 'sh-inflation';
 	/** The ILO edition, as it reads after "Printed in the"; for another publication, its name. */
 	edition: string;
 	/** Table and printed page. */
@@ -186,6 +187,29 @@ const SAINT_HELENA_RUNS: Run[] = [
 		edition: 'the UN Statistical Yearbook, 56th issue',
 		where: 'table 28, p. 283 (2000 = 100)',
 		values: { 2006: 120.8, 2007: 126.4, 2008: 136.5, 2009: 147.3, 2010: 154.6, 2011: 164.1 }
+	},
+	// The user accepted the government's figures on 2026-12-25: its site has no terms for or against reuse.
+	// Derived: the mean of each year's four quarters. The index became a consumer price index in Q3 2024, so it
+	// stops at 2023.
+	{
+		source: 'sh-inflation',
+		edition: 'the government’s inflation workbook',
+		where: 'all items, the mean of the four quarters (Q3 2024 = 100; derived)',
+		values: {
+			2011: 67.8131,
+			2012: 71.4315,
+			2013: 72.6138,
+			2014: 74.1453,
+			2015: 75.5322,
+			2016: 77.4962,
+			2017: 81.4526,
+			2018: 84.5167,
+			2019: 87.2762,
+			2020: 88.2138,
+			2021: 89.3799,
+			2022: 93.505,
+			2023: 95.9175
+		}
 	}
 ];
 

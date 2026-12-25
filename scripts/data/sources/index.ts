@@ -543,6 +543,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/micro_IA40706432_0212'
 		}
 	},
+	'sh-inflation': {
+		id: 'sh-inflation',
+		name: 'Saint Helena Government, Statistics Office: inflation (price indices, 1994 to the present)',
+		url: 'https://www.sainthelena.gov.sh/documents/Inflation-12.xlsx',
+		license: '© St Helena Government 2025; no terms found; facts cited',
+		ref: {
+			type: 'dataset',
+			author: 'Saint Helena Government, Statistics Office',
+			date: '2026-10-20',
+			title: 'Inflation',
+			detail: 'Sheet “Quarterly”, all items, Q3 2024 = 100; the mean of each year’s four quarters',
+			url: 'https://www.sainthelena.gov.sh/documents/Inflation-12.xlsx'
+		}
+	},
 	'un-syb-1985': {
 		id: 'un-syb-1985',
 		name: 'United Nations, Statistical Yearbook 1985/86, table 26',
@@ -7295,6 +7309,20 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Курс доллара на черном рынке стабилизировался на отметке 18 манатов',
 			container: 'hronikatm.com',
 			url: 'https://www.hronikatm.com/2026/11/the-black-market-exchange-rate-for-the-dollar-has-stabilized-at-18-manats/'
+		}
+	},
+	'afdb-eri-2025': {
+		id: 'afdb-eri-2025',
+		name: 'African Development Bank, Eritrea: the parallel market’s premium (2025)',
+		url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf',
+		license: '© African Development Bank; a figure is cited as a fact, with a short quote',
+		ref: {
+			type: 'report',
+			author: 'African Development Bank Group',
+			date: '2025',
+			title: 'State of Eritrea: Interim country strategy paper (2025–2027)',
+			detail: 'p. 5',
+			url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf'
 		}
 	},
 	'wb-mmr-2025-12': {

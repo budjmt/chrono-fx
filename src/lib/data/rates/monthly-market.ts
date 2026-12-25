@@ -7,7 +7,7 @@
 // Relative, not #lib: this module also runs in the Node build scripts.
 import { daysBetween } from '../../domain/period.js';
 import type { CurrentRate, Source } from '#lib/domain/types.js';
-import { HELD_SOURCES } from './held-market.js';
+import { HELD_MARKET, HELD_SOURCES } from './held-market.js';
 
 export const WFP: Source = {
 	id: 'wfp-market-rates',
@@ -115,7 +115,10 @@ export const MAX_AGE_DAYS: Readonly<Record<string, number>> = {
 	[RTFX.id]: 180,
 	[XJP.id]: 30,
 	[BCC.id]: 30,
-	[ASIAPRESS.id]: 30
+	[ASIAPRESS.id]: 30,
+	...Object.fromEntries(
+		Object.values(HELD_MARKET).flatMap((h) => (h.maxAgeDays ? [[h.source.id, h.maxAgeDays]] : []))
+	)
 };
 
 export function isFreshMonthly(rate: CurrentRate | undefined, today: string): rate is CurrentRate {

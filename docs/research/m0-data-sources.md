@@ -589,8 +589,8 @@ Nations publication): the Falklands' 2003 from the 52nd issue (table 33, p. 389)
 the 56th issue (2011, table 28, p. 283), chained at 2002 and 2008. Tier B; Saint Helena's match the government's
 annual means within 0.1 points. Later issues and the _Monthly Bulletin_ carry neither island.
 
-**Terms, read again 2026-12-25:** the Falklands' site allows "personal, non-commercial use only". Saint Helena's site and workbook state no terms, only "© St Helena Government 2025"; whether to cite its index from 2012 is the user's decision
-([BACKLOG R-021](BACKLOG.md#r-021)).
+**Terms, read again 2026-12-25:** the Falklands' site allows "personal, non-commercial use only". Saint Helena's site and workbook state no terms, only "© St Helena Government 2025"; the user decided on 2026-12-25 to cite its
+index for 2012–23 as facts, credited ([BACKLOG R-021](BACKLOG.md#r-021)).
 
 ### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
 
@@ -4060,6 +4060,8 @@ Single figures for currencies whose market rate appears only in reports and the 
   - **The official rate isn't enough:** the birr floats since July 2024, but the gap was 13% in August 2026 (World Bank, _Macro Poverty Outlook_, October 2026, p. 2), 16% on 30 September (187 against 160.90, Ethiopian Economics Association) and 20% at the end of November.
   - **To renew it:** the UNDP's profile comes out every quarter.
   - **Not usable:** the World Bank's _Real Time Prices_ (`exchange_rate_unofficial` is 162.44 for August 2026, the official rate) and the World Food Programme's file, which stops in June 2025.
+- **Eritrea, 21.1 nakfa, 2025 (D, derived):** "a parallel market exists, which offers higher premiums averaging around 40% above the official rate" (African Development Bank, _Interim Country Strategy Paper 2025–2027_, p. 5; read from a copy in the user's cache),
+  on the official 15.075. No date is given, so it isn't held to 100 days but to September 2027; the date shown, 30 September 2025, is that of the paper's own currency table. Accepted by the user on 2026-12-25.
 - **Burma, 5,100 kyats, November 2026 (C):** "By November it had weakened further to MMK 5,100 per US dollar, 22 percent weaker than a year earlier" ([World Bank, _Myanmar Economic Monitor_, December 2026](https://thedocs.worldbank.org/en/doc/fc82143cf50037870501ff7cec5cc7f3-0070062026/original/MEM-DEC-2026-Report.pdf), p. 2). The central bank's rate is fixed at 2,100.
   The date given is the last day of the report's chart, about 23 November (5,110). The PDF states no terms of reuse.
   - **Check:** the exiled broadcaster DVB prints its own rate under its articles: "(Exchange rate: $1 USD = 5,390 MMK)" on [18 December 2026](https://english.dvb.no/myanmar-remains-one-of-worlds-worst-jailer-of-journalists-despite-releasing-a-dozen-in-amnesties/),

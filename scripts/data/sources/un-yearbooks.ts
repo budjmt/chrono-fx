@@ -67,6 +67,7 @@ export interface YearbookCpi {
 		| 'un-syb-1985'
 		| 'un-syb-2008'
 		| 'un-syb-2011'
+		| 'sh-inflation'
 		| 'imf-cr-96-44'
 		| 'imf-cr-96-104'
 		| 'imf-weo'
@@ -479,7 +480,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		sourceOf: (y) => SAINT_HELENA_CPI.source[y],
 		tier: () => 'B',
 		scope: (y) =>
-			`Printed in ${SAINT_HELENA_CPI.edition[y]}. Prices on Saint Helena itself, not Ascension or Tristan da Cunha.`
+			`${SAINT_HELENA_CPI.source[y] === 'sh-inflation' ? 'Its retail price index, ' : 'Printed in '}${SAINT_HELENA_CPI.edition[y]}. Prices on Saint Helena itself, not Ascension or Tristan da Cunha.`
 	},
 	// R-021: Gibraltar's own index, which no database carries.
 	{

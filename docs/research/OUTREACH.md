@@ -62,7 +62,7 @@ To the Policy and Economic Development Unit. Fill in the sender before sending.
 
 ### 2. Saint Helena Government (drafted 2026-12-24)
 
-**Perhaps not needed (2026-12-25).** No terms of use were found, for or against reuse. The user decides whether to cite the figures without asking ([BACKLOG R-021](BACKLOG.md#r-021)).
+**Perhaps not needed (2026-12-25).** No terms of use were found, for or against reuse. The user decided the same day to cite the figures for 2012–23, credited to the government, so this letter is now a courtesy ([BACKLOG R-021](BACKLOG.md#r-021)).
 
 To the Statistics Office. Fill in the sender before sending.
 

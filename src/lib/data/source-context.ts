@@ -115,6 +115,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Burma’s parallel market, because the other sources give only the central bank’s fixed rate of 2,100 kyats, less than half of it. It is one figure from the World Bank’s report, entered by hand, and used for up to 100 days from its own date; after that the fixed rate is shown.'
 	},
+	'afdb-eri-market': {
+		group: 'rates',
+		tier: 'D',
+		context:
+			'Roughly what a dollar costs on Eritrea’s parallel market, because the other sources give only the official rate of about 15 nakfa. The African Development Bank says dollars cost around 40% more there, without saying when. No other source with a named origin was found, and an opposition paper claims far more. It is used until September 2027 at the latest.'
+	},
 	'hronikatm-market': {
 		group: 'rates',
 		tier: 'C',
@@ -2699,6 +2705,12 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on Turkmenistan’s black market in the years before 2026, used for 2023 to 2025. It comes from a news site run from exile. Used because the official rate, 3.5, was far lower.'
 	},
+	'afdb-eri-2025': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Roughly what a US dollar cost on Eritrea’s parallel market in 2025: the official 15.075 nakfa raised by “around 40%”, the bank’s estimate, which it doesn’t date. Earlier years keep the official rate, as no figure was found for them.'
+	},
 	'wb-mmr-2025-12': {
 		group: 'fx',
 		tier: 'C',
@@ -2788,6 +2800,12 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
+	},
+	'sh-inflation': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Saint Helena’s own retail price index for 2012–2023, the years after the UN yearbook stops: the mean of each year’s four quarters. Its changes match the yearbooks’ within 0.1% a year where the two overlap. 2024 and 2025 are left out, as the index changed from retail to consumer prices during 2024.'
 	},
 	'wong-2025': {
 		group: 'prices',

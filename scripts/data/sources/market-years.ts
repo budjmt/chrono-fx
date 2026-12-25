@@ -28,6 +28,7 @@
  * - North Korea 2023–25: the yearly averages printed in KDI's Review of the North Korean Economy (2026).
  * - Turkmenistan 2017–25: reports of the EBRD and of Chronicles of Turkmenistan, which give rates for some
  *   months or for a run of years, not averages. 2020 and 2021 are halfway between two months' rates.
+ * - Eritrea 2025: the official rate raised by the African Development Bank's estimate of the market's premium (2025).
  * - Burma 2022–25: the plain average of the year's days on the parallel line of two World Bank charts, read off
  *   their coordinates. The central bank's rate read the same way averages 1,932.9 for 2022, against 1,932.54
  *   published.
@@ -45,6 +46,7 @@ export const MARKET_YEAR_SOURCES = [
 	'ebrd-tr-2021-tkm',
 	'ebrd-tr-2022-tkm',
 	'hronikatm-2026-11',
+	'afdb-eri-2025',
 	'wb-mmr-2025-12',
 	'wb-mmr-2026-12',
 	'cepal-cub-informal',
@@ -200,6 +202,13 @@ const manat = (
 	source,
 	tier,
 	note: `What a dollar cost on the ${where} market in Turkmenistan${how}. The official rate was 3.5.`
+});
+/** Eritrea's fixed rate raised by the bank's undated "around 40%". */
+const nakfa = () => ({
+	value: 21.1,
+	source: 'afdb-eri-2025',
+	tier: 'D' as Tier,
+	note: 'What a dollar cost on the parallel market in Eritrea, roughly: the official rate raised by “around 40%”, the African Development Bank’s estimate, which it doesn’t date. The official rate was 15.075.'
 });
 const burma = (value: number, other: Other, source = 'wb-mmr-2025-12') => ({
 	value,
@@ -383,6 +392,8 @@ const YEARS: Record<
 		2024: manat(19.5, 'hronikatm-2026-11', NEAR_19, 'C', 'black'),
 		2025: manat(19.5, 'hronikatm-2026-11', NEAR_19, 'C', 'black')
 	},
+	// Only the year of the bank's paper: earlier years stay official, as no figure for their market was found.
+	ERN: { 2025: nakfa() },
 	// The parallel rate appeared in August 2021. 2021 stays official (1,615), as its average isn't known.
 	MMK: {
 		2022: burma(2448, [1932.54]),

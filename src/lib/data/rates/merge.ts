@@ -12,8 +12,8 @@ import type { CurrencyId, CurrentRate, RateSnapshot, Source, Tier } from '#lib/d
  * 2026-12-04 against history.json's latest years and the currencies' Wikipedia articles).
  */
 export const OFFICIAL_ONLY: Readonly<Record<CurrencyId, 'B' | 'C' | 'D'>> = {
-	...{ CUP: 'D', ERN: 'D', KPW: 'D', SDG: 'D', SOS: 'D', TMT: 'D', YER: 'D' },
-	...{ BIF: 'C', MMK: 'C', MWK: 'C' },
+	...{ CUP: 'D', KPW: 'D', SDG: 'D', SOS: 'D', TMT: 'D', YER: 'D' },
+	...{ BIF: 'C', ERN: 'C', MMK: 'C', MWK: 'C' },
 	// R-008, 2026-12-24. South Sudan's is the fallback for its market rate.
 	...{ SSP: 'D', LYD: 'B' },
 	// Venezuela's too: a sixth weaker on the parallel market.
@@ -34,6 +34,7 @@ const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
 	KPW: 'This is the official rate. On North Korea’s markets a dollar cost about 500 times as much in December 2026, 65,000 won, by AsiaPress’s weekly reports.',
 	VES: 'This is the official rate. On the parallel market a dollar cost about a sixth more in December 2026, 1,101 bolívares on the 10th, by xjp.cl’s daily figures.',
 	MMK: 'This is the official rate. On the parallel market a dollar cost more than twice as much in November 2026, 5,100 kyats, by the World Bank’s economic monitor.',
+	ERN: 'This is the official rate. On the parallel market a dollar cost around 40% more in 2025, by the African Development Bank’s estimate.',
 	TMT: 'This is the official rate. On the black market a dollar cost about five times as much in November 2026, 18 manats, by Chronicles of Turkmenistan.',
 	BIF: 'This is the official rate. On the parallel market a dollar cost about twice as much in July 2026, by the World Bank’s outlook for Burundi.',
 	ETB: 'This is the official rate. On the parallel market a dollar cost about a fifth more at the end of November 2026, roughly 194 birr, by the UN Development Programme’s economic profile.'

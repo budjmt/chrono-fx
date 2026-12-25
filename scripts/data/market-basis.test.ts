@@ -46,6 +46,7 @@ describe('the last year and today are on one basis (R-008)', () => {
 		expect(ids).toEqual(
 			expect.arrayContaining([
 				'CUP',
+				'ERN',
 				'ETB',
 				'KPW',
 				'LYD',
@@ -126,6 +127,7 @@ describe('the market’s yearly averages', () => {
 		close(of('BIF', 2021), [3399.167, 3366.667, 4292.5, 6410, 7160]);
 		close(of('MMK', 2020), [1381.62, 1615.37, 2448, 3130, 4351, 4302]);
 		close(of('TMT', 2016), [3.5, 6.6, 16.5, 18, 21, 31.25, 19, 19.5, 19.5, 19.5]);
+		close(of('ERN', 2024), [15.075, 21.1]);
 		// 2020 is the companies' rate, with its own note.
 		close(of('CUP', 2020), [1, 56, 121, 212, 325, 375]);
 		close(of('X-KPL', 2002, 2009), [150, 778.5, 1333, 2470, 2825, 3300, 3200, 3824]);

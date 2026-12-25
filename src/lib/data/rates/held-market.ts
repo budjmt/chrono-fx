@@ -1,7 +1,8 @@
 /**
  * Market rates held by hand (R-008; docs/spec.md §6.5): currencies whose market rate is published only in
  * reports and in the press, with no file to read. Each figure is written here with its own date and never
- * fetched. It is bundled like the monthly rates and counts for 100 days; after that the official rate is used.
+ * fetched. It is bundled like the monthly rates and counts for 100 days, or for its own `maxAgeDays`; after that
+ * the official rate is used.
  *
  * To renew one, change `perUsd`, `date`, `what` and its source, and the quotation in
  * scripts/data/sources/held-market.ts. Then run `pnpm data:rates`, which says when a figure is too old.
@@ -19,6 +20,8 @@ export interface HeldRate {
 	/** What the figure is, for the note; the official rate is added to it. */
 	what: string;
 	source: Source;
+	/** Where the figure isn't of one day but an estimate for some years: how long it counts, in place of 100 days. */
+	maxAgeDays?: number;
 }
 
 export const HELD_MARKET: Readonly<Record<CurrencyId, HeldRate>> = {
@@ -69,6 +72,29 @@ export const HELD_MARKET: Readonly<Record<CurrencyId, HeldRate>> = {
 			}
 		}
 	},
+	// The bank gives no date for its 40%; the user accepted it on 2026-12-25, at D. An opposition paper of July 2026
+	// reckons with 80 to 100 nakfa and names no source. The date is that of the paper's own currency table.
+	ERN: {
+		perUsd: 21.1,
+		date: '2025-09-30',
+		tier: 'D',
+		maxAgeDays: 730,
+		what: 'About what a dollar cost on the parallel market in Eritrea in 2025: the official 15.075 raised by “around 40%”, the African Development Bank’s estimate, given without a date.',
+		source: {
+			id: 'afdb-eri-market',
+			name: 'African Development Bank, Eritrea: Interim Country Strategy Paper 2025–2027',
+			url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf',
+			license: '© African Development Bank; a single figure is cited as a fact',
+			ref: {
+				type: 'report',
+				author: 'African Development Bank Group',
+				date: '2025',
+				title: 'State of Eritrea: Interim country strategy paper (2025–2027)',
+				detail: 'the parallel market’s premium, p. 5',
+				url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf'
+			}
+		}
+	},
 	// Checked against Radio Azatlyk's 16.50 (buying) and 17.50 (selling), and 18 in places, in mid-September 2026.
 	TMT: {
 		perUsd: 18,
@@ -105,7 +131,7 @@ export function heldRate(
 	held: HeldRate = HELD_MARKET[code]!
 ): CurrentRate {
 	const age = daysBetween(held.date, today);
-	if (age < 0 || age > HELD_MAX_AGE_DAYS)
+	if (age < 0 || age > (held.maxAgeDays ?? HELD_MAX_AGE_DAYS))
 		throw new Error(`the figure held by hand is of ${held.date}; look for a newer one`);
 	const figure = official.perUsd.toLocaleString('en', {
 		maximumFractionDigits: official.perUsd < 100 ? 2 : 0

@@ -568,6 +568,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   the monthly ones and counts for 100 days from that date; then the official rate is used and `pnpm data:rates` says that a newer figure is needed.
   - **Ethiopia:** 194 birr at the end of November 2026 (UNDP, as the newspaper Capital reports it), C, a fifth over the official 161.4. After that the official rate, B.
   - **Burma:** 5,100 kyats in November 2026 (World Bank), C, against the central bank's fixed 2,100; then the official rate, C. The years 2022–25 take the market's averages, C.
+  - **Eritrea:** 21.1 nakfa, D: the official 15.075 raised by the African Development Bank's undated “around 40%” (2025 paper). It counts until September 2027, not 100 days; then the official rate, C. The year 2025 takes it too.
   - **Turkmenistan:** 18 manats in October and November 2026 (Chronicles of Turkmenistan, free to use with a link), C, against the official 3.5; then the official rate, D. The years 2017–25 take the market's rate, C or D.
 - **Transnistria (R-162, 2026-12-25; for the user's decision):** the Transnistrian Republican Bank's official rate, A, which no other
   provider has. Its table is closed to browsers, so the rate is only ever bundled, and counts as current for 30 days; after that it is shown as stale.

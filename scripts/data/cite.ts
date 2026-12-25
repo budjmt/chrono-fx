@@ -6902,6 +6902,14 @@ export const BOOKS = {
 		offset: -163
 	},
 	// R-008: how far Burundi's official rate is from the market's.
+	// R-008. Read from a copy in the user's cache. Printed p. 5 is PDF p. 14.
+	'afdb-eri-2025': {
+		citation:
+			'African Development Bank Group (2025), State of Eritrea: Interim Country Strategy Paper (2025–2027)',
+		url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_interim_country_strategy_paper_2025-2027.pdf',
+		file: '.cache/books/afdb-eritrea-2025.pdf',
+		offset: 9
+	},
 	'wb-mpo-bdi-2026-10': {
 		citation: 'World Bank, Macro Poverty Outlook, October 2026: Burundi',
 		url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-bdi.pdf',
