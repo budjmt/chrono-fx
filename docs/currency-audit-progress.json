@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 35,
-		"verified": 333,
-		"uncertain": 88
+		"unchecked": 33,
+		"verified": 340,
+		"uncertain": 83
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -376,12 +376,12 @@
 			}
 		},
 		{
-			"id": "symbol:ANG:NAf.",
+			"id": "symbol:ANG:NAf",
 			"kind": "symbol",
 			"currency": "ANG",
 			"country": "AW",
 			"name": "Netherlands Antillean Guilder",
-			"symbol": "NAf.",
+			"symbol": "NAf",
 			"used_until": null,
 			"in_page_samples": false,
 			"publishers": 2,
@@ -395,9 +395,14 @@
 					"url": "https://archive.org/details/AMIGOE-1993-03-20/page/n1",
 					"written": "Naf 15,00",
 					"quote": "Toegangsprijs Naf 15,00 p.p."
+				},
+				{
+					"url": "https://gobiernu.cw/wp-content/uploads/2019/07/P.B._20015__no._67-2.pdf",
+					"written": "NAf 400.000,",
+					"quote": "doch minimaal NAf 400.000,- beloopt"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"f.": [
 					{
@@ -3044,9 +3049,14 @@
 					"url": "https://derechoecuador.com/registro-oficial-5-de-diciembre-del-2000/",
 					"written": "S/. 25.000",
 					"quote": "jo de aproximadamenten 1.605.875 millones de sucres (US$ 64’235.000 al tipo de cambion de S/. 25.000 por dólar) por colocaciones de títulosn fiscales de las emi"
+				},
+				{
+					"url": "https://derechoecuador.com/registro-oficial-3-de-mayo-del-2000/",
+					"written": "S/. 2",
+					"quote": "se sigue para el cobro de S/. 2’483.404,oo"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -7547,59 +7557,54 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:MOP:MOP$",
+			"id": "symbol:MOP:MOP",
 			"kind": "symbol",
 			"currency": "MOP",
 			"country": "MO",
 			"name": "Macanese Pataca",
-			"symbol": "MOP$",
+			"symbol": "MOP",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
-					"url": "https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf",
-					"written": "MOP$22,000.00",
-					"quote": "每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金"
+					"url": "https://macaubusiness.com/",
+					"written": "MOP160",
+					"quote": "ants before Channel crossing Macau 4 Dec 2026 Gov’t unit transfers to save public coffers MOP160 mln Finance 5 Dec 2026 Global economic growth projected at"
 				},
 				{
-					"url": "https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf",
-					"written": "MOP$7,000.00",
-					"quote": "MOP$7,000.00"
+					"url": "https://www.gcs.gov.mo/news/home/en",
+					"written": "MOP10",
+					"quote": "residents can redeem various ticket stubs within the same week on site at the Event for a MOP10 cash voucher to be used upon purchase at Tipsy Glow. The ty"
+				},
+				{
+					"url": "https://macaudailytimes.com.mo/grand-theft-auto-vi-the-album-is-overstuffed-and-chaotic-but-there-are-also-gems.html",
+					"written": "MOP119",
+					"quote": "logged in to post a comment. Macau Woman found dead in park Macau Travel agencies record MOP119m deficit in 2021 Business Headlines Shares in CATL, world’s"
+				},
+				{
+					"url": "https://macaudailytimes.com.mo/animal-welfare-macau-anima-slams-canidrome-management-avoiding-debate.html",
+					"written": "MOP235",
+					"quote": "NV energy for a price Friday, December 4, 2015 By - Macau Foreign exchange reserves reach MOP235 billion Friday, January 17, 2025 By - Headlines Macau Brief"
+				},
+				{
+					"url": "https://macaudailytimes.com.mo/ferries-to-raise-ticket-fares-this-week.html",
+					"written": "MOP160,",
+					"quote": "previously MOP160, will start costing MOP175"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
-				"MOP": [
+				"MOP$": [
 					{
-						"url": "https://macaubusiness.com/",
-						"written": "MOP160",
-						"quote": "ants before Channel crossing Macau 4 Dec 2026 Gov’t unit transfers to save public coffers MOP160 mln Finance 5 Dec 2026 Global economic growth projected at"
+						"url": "https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf",
+						"written": "MOP$22,000.00",
+						"quote": "每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金"
 					},
 					{
-						"url": "https://www.gcs.gov.mo/news/home/en",
-						"written": "MOP10",
-						"quote": "residents can redeem various ticket stubs within the same week on site at the Event for a MOP10 cash voucher to be used upon purchase at Tipsy Glow. The ty"
-					},
-					{
-						"url": "https://macaudailytimes.com.mo/grand-theft-auto-vi-the-album-is-overstuffed-and-chaotic-but-there-are-also-gems.html",
-						"written": "MOP119",
-						"quote": "logged in to post a comment. Macau Woman found dead in park Macau Travel agencies record MOP119m deficit in 2021 Business Headlines Shares in CATL, world’s"
-					},
-					{
-						"url": "https://hk.trip.com/blog/jackson-wang-concert-macao/",
-						"written": "MOP 3,888",
-						"quote": "pia 帳戶並出示電子門票二維碼。紙質打印或截圖的電子門票二維碼將無法入場。 售出門票不設退換。 王嘉爾澳門演唱會2025 | 票價 VIP \"Magic 1\" Package: MOP 3,888 （站票） VIP \"Magic 2\" Package: MOP 3,188（站票） VIP Standing: MOP"
-					},
-					{
-						"url": "https://macaudailytimes.com.mo/animal-welfare-macau-anima-slams-canidrome-management-avoiding-debate.html",
-						"written": "MOP235",
-						"quote": "NV energy for a price Friday, December 4, 2015 By - Macau Foreign exchange reserves reach MOP235 billion Friday, January 17, 2025 By - Headlines Macau Brief"
-					},
-					{
-						"url": "https://hk.trip.com/guide/transport/macau-taxi-fare.html",
-						"written": "MOP 35",
-						"quote": "飛航船票優惠 金光飛航船票優惠 港澳碼頭出發 以下整理由港澳碼頭乘搭澳門的士前往熱門景點的大概車程及費用。 目的地 車程時間 澳門的士車費（參考） 大三巴牌坊 約 10 分鐘 約 MOP 35–45 官也街 約 15–20 分鐘 約 MOP 60–80 威尼斯人 約 15 分鐘 約 MOP 65–85 關閘 約"
+						"url": "https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf",
+						"written": "MOP$7,000.00",
+						"quote": "MOP$7,000.00"
 					}
 				]
 			}
@@ -7884,41 +7889,44 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:MVR:Rf",
+			"id": "symbol:MVR:MVR",
 			"kind": "symbol",
 			"currency": "MVR",
 			"country": "MV",
 			"name": "Maldivian Rufiyaa",
-			"symbol": "Rf",
+			"symbol": "MVR",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"MVR": [
-					{
-						"url": "https://edition.mv/",
-						"written": "MVR 30",
-						"quote": "life in prison for drug trafficking 4 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Indian man arrested after 3kg of drugs"
-					},
-					{
-						"url": "https://edition.mv/business/56286?ref=home-cat-article",
-						"written": "MVR 30",
-						"quote": "nor to open MMA Research Conference 5 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Over 3,000 youth receive financing unde"
-					},
-					{
-						"url": "https://edition.mv/business/56295?ref=home-cat-article",
-						"written": "MVR 30",
-						"quote": "uces bridging program for graduates 4 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Over 3,000 youth receive financing unde"
-					},
-					{
-						"url": "https://corporatemaldives.com/green-fund-balance-reaches-mvr-5-29-billion-as-spending-trails-inflows/",
-						"written": "MVR 20.66",
-						"quote": "MVR 20.66 million"
-					}
-				]
-			}
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://edition.mv/",
+					"written": "MVR 30",
+					"quote": "life in prison for drug trafficking 4 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Indian man arrested after 3kg of drugs"
+				},
+				{
+					"url": "https://edition.mv/business/56286?ref=home-cat-article",
+					"written": "MVR 30",
+					"quote": "nor to open MMA Research Conference 5 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Over 3,000 youth receive financing unde"
+				},
+				{
+					"url": "https://edition.mv/business/56295?ref=home-cat-article",
+					"written": "MVR 30",
+					"quote": "uces bridging program for graduates 4 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Over 3,000 youth receive financing unde"
+				},
+				{
+					"url": "https://corporatemaldives.com/green-fund-balance-reaches-mvr-5-29-billion-as-spending-trails-inflows/",
+					"written": "MVR 20.66",
+					"quote": "MVR 20.66 million"
+				},
+				{
+					"url": "https://edition.mv/business/43171",
+					"written": "MVR 10,000",
+					"quote": "Up to MVR 10,000 for a first offence"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:MVR:⃂",
@@ -11159,7 +11167,7 @@
 			"symbol": "YTL",
 			"used_until": 2008,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://web.archive.org/web/20060601111133/http://www.hurriyet.com.tr/ekonomi/4506633.asp?m=1&gid=69",
@@ -11175,9 +11183,14 @@
 					"url": "https://web.archive.org/web/20060318094418/http://www.kitapyurdu.com/kitap/default.asp?id=102708&session=47296632220912811944&LogID=",
 					"written": "7,50 YTL",
 					"quote": "akimlik 2001-2005 Vergi Hukuku-T�rk Vergi Sistemi %6 indirimli Liste Fiyat�: 7.500.000 TL/7,50 YTL Kitapyurdu Fiyat�: 7.031.250 TL/7,03 YTL Temin s�resi~ 1 g�"
+				},
+				{
+					"url": "https://www.barobirlik.org.tr/dosyalar/belgeler/AvUcretTarifesi/tbb2006.pdf",
+					"written": "100,00 YTL",
+					"quote": "takip eden her saat için 100,00 YTL"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"TL": [
 					{
@@ -12168,9 +12181,14 @@
 					"url": "https://web.archive.org/web/20120530083027/http://www.bcv.org.ve/",
 					"written": "Bs.F./US$ 5,30",
 					"quote": "Bs.F./US$ 5,30"
+				},
+				{
+					"url": "https://produccioncientifica.luz.edu.ve/index.php/gaceta/article/download/3603/3601",
+					"written": "Bs.F. 799,23",
+					"quote": "SM aprobado en mayo de 2008 (Bs.F. 799,23)"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"BsF": [
 					{
@@ -12701,9 +12719,25 @@
 			"symbol": "NF",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.joradp.dz/FTP/Jo-Francais/1963/F1963016.pdf",
+					"written": "12 NF",
+					"quote": "Etranger … 12 NF … 20 NF … 35 NF"
+				},
+				{
+					"url": "https://www.joradp.dz/FTP/Jo-Francais/1963/F1963048.pdf",
+					"written": "2,50 NF",
+					"quote": "Tarif des insertions : 2,50 NF. la ligne"
+				},
+				{
+					"url": "https://www.joradp.dz/FTP/Jo-Francais/1964/F1964030.pdf",
+					"written": "2,50 NF",
+					"quote": "Tarif des insertions : 2,50 NF la ligne"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -15751,9 +15785,14 @@
 					"url": "https://www.droitcongolais.info/EN/files/3.14.-arret-1984.pdf",
 					"written": "48.600 Z",
 					"quote": "résenta 3 factures établies le 27 septembre 1982 portant respectivement 48.300, 48.400 et 48.600 Z, soit au total 145.300 Z. Le 21 juin 1982, le prévenu établ"
+				},
+				{
+					"url": "http://www.droitcongolais.info/files/962.02.80-Arrete-du-16-fevrier-1980_Marche-des-allumettes-de-production-locale.pdf",
+					"written": "1,5 Z",
+					"quote": "comprend 1,5 Z par carton de 1.500 boîtes"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"zaïres": [
 					{

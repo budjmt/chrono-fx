@@ -14180,7 +14180,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	'X-DZF': {
 		position: 'after',
 		space: true,
-		cite: wiki('Algerian franc', 'It was equivalent to the French franc')
+		cite: read(
+			'Journal officiel de la République algérienne (Algiers), 16 July 1963, its price, p. 1',
+			'https://www.joradp.dz/FTP/Jo-Francais/1963/F1963048.pdf',
+			'Tarif des insertions : 2,50 NF. la ligne'
+		)
 	},
 	KMF: {
 		position: 'after',
@@ -17882,6 +17886,11 @@ export const CITED_SYMBOLS: Record<
 			'Supreme Court of Justice of Zaire, judgment of 1984',
 			'https://www.droitcongolais.info/EN/files/3.14.-arret-1984.pdf',
 			'48.300, 48.400 et 48.600 Z, soit au total 145.300 Z'
+		),
+		also: read(
+			'Arrêté départemental on the price of matches (Kinshasa, 16 February 1980), art. 2',
+			'http://www.droitcongolais.info/files/962.02.80-Arrete-du-16-fevrier-1980_Marche-des-allumettes-de-production-locale.pdf',
+			'comprend 1,5 Z par carton de 1.500 boîtes'
 		)
 	},
 	ZRN: {
@@ -18787,13 +18796,18 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	MOP: {
-		symbol: 'MOP$',
+		symbol: 'MOP',
 		cite: read(
-			'Court of Final Appeal, Macao, case 32/2018, judgment, p. 4',
-			'https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf',
-			'每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金'
+			'Macau Daily Times, on ferry fares, April 2026',
+			'https://macaudailytimes.com.mo/ferries-to-raise-ticket-fares-this-week.html',
+			'previously MOP160, will start costing MOP175'
 		),
 		also: [
+			read(
+				'Court of Final Appeal, Macao, case 32/2018, judgment, p. 4',
+				'https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf',
+				'每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金'
+			),
 			read(
 				'Court of Second Instance, Macao, case 553/2021, judgment, p. 3',
 				'https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf',
@@ -18801,7 +18815,7 @@ export const CITED_SYMBOLS: Record<
 			),
 			read('Macau Business, December 2026', 'https://macaubusiness.com/', 'over MOP 2 million')
 		],
-		note: 'Macau Business writes “MOP”.'
+		note: 'The courts write “MOP$”.'
 	},
 	ALL: {
 		symbol: 'Lek',
@@ -19195,17 +19209,24 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	ANG: {
-		symbol: 'NAf.',
+		symbol: 'NAf',
 		cite: read(
 			'Amigoe (Willemstad), 20 March 1993, a concert’s ticket, image 1',
 			'https://archive.org/details/AMIGOE-1993-03-20/page/n1',
 			'Toegangsprijs Naf 15,00 p.p.'
 		),
-		also: read(
-			'Arubaanse Courant (Oranjestad), May 1955, an examination fee, image 3',
-			'https://archive.org/details/BNA-DIG-ARUBAANSECOURANT-1955-05/page/n3',
-			'Het examengeld bedraagt: f. 10,—'
-		),
+		also: [
+			read(
+				'Arubaanse Courant (Oranjestad), May 1955, an examination fee, image 3',
+				'https://archive.org/details/BNA-DIG-ARUBAANSECOURANT-1955-05/page/n3',
+				'Het examengeld bedraagt: f. 10,—'
+			),
+			read(
+				'Publicatieblad van Curaçao 2015 no. 67, Landsverordening of 23 November 2015, PDF p. 57',
+				'https://gobiernu.cw/wp-content/uploads/2019/07/P.B._20015__no._67-2.pdf',
+				'doch minimaal NAf 400.000,- beloopt'
+			)
+		],
 		note: 'Dutch-language print on the islands also writes “f.” before the amount.'
 	},
 	USD: {
@@ -19340,6 +19361,11 @@ export const CITED_SYMBOLS: Record<
 				'Mercado Libre Venezuela, prices of goods, 31 May 2012',
 				'https://web.archive.org/web/20120531004207/http://www.mercadolibre.com.ve/',
 				'BsF 1.819 99'
+			),
+			read(
+				'Gaceta Laboral 15:1 (Maracaibo: Universidad del Zulia, 2009), on the minimum wage, PDF p. 18',
+				'https://produccioncientifica.luz.edu.ve/index.php/gaceta/article/download/3603/3601',
+				'SM aprobado en mayo de 2008 (Bs.F. 799,23)'
 			)
 		],
 		note: 'Papers also wrote “Bs” alone, and shops “BsF”.'
@@ -19989,6 +20015,50 @@ export const CITED_SYMBOLS: Record<
 				'pesos ($ 222.314)'
 			)
 		]
+	},
+	// R-123
+	ECS: {
+		symbol: 'S/.',
+		cite: read(
+			'Registro Oficial (Quito), 3 May 2000, a court’s judgment',
+			'https://derechoecuador.com/registro-oficial-3-de-mayo-del-2000/',
+			'se sigue para el cobro de S/. 2’483.404,oo'
+		)
+	},
+	// R-123
+	'X-DZF': {
+		symbol: 'NF',
+		cite: read(
+			'Journal officiel de la République algérienne (Algiers), 26 March 1963, its price, p. 1',
+			'https://www.joradp.dz/FTP/Jo-Francais/1963/F1963016.pdf',
+			['Etranger', '12 NF', '20 NF', '35 NF']
+		),
+		also: [
+			read(
+				'Journal officiel de la République algérienne (Algiers), 16 July 1963, its price, p. 1',
+				'https://www.joradp.dz/FTP/Jo-Francais/1963/F1963048.pdf',
+				'Tarif des insertions : 2,50 NF. la ligne'
+			),
+			read(
+				'Journal officiel de la République algérienne (Algiers), 10 April 1964, its price, p. 1',
+				'https://www.joradp.dz/FTP/Jo-Francais/1964/F1964030.pdf',
+				'Tarif des insertions : 2,50 NF la ligne'
+			)
+		]
+	},
+	// R-123
+	MVR: {
+		symbol: 'MVR',
+		cite: read(
+			'Corporate Maldives (Malé), on the Green Fund, December 2026',
+			'https://corporatemaldives.com/green-fund-balance-reaches-mvr-5-29-billion-as-spending-trails-inflows/',
+			'just MVR 218.59 million in project expenditure'
+		),
+		also: read(
+			'The Edition (Malé), on fines for advertising',
+			'https://edition.mv/business/43171',
+			'Up to MVR 10,000 for a first offence'
+		)
 	}
 };
 
