@@ -12330,6 +12330,26 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-056
+	KPW: {
+		position: 'after',
+		space: false,
+		cite: read(
+			'근로자 (Kulloja, Pyongyang), March 1961, farmers’ shares of cash, p. 50',
+			'https://archive.org/details/kulloja-1961.03/page/n26',
+			'700원의 현금'
+		)
+	},
+	// R-056
+	'X-KRY': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'東亞日報 (Dong-A Ilbo, Seoul), 1 May 1925, p. 1, the paper’s price for six months',
+			'https://archive.org/details/tongailbo-1925.05.01/page/n0',
+			'五圓四拾五錢'
+		)
+	},
 	// R-056, 2026-12-24, second round
 	'X-XMB': {
 		position: 'before',
@@ -13183,10 +13203,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	},
 	'X-CNN': {
 		position: 'after',
+		space: false,
 		cite: read(
-			'申報 (Shanghai), November 1944, p. 1, the paper’s price',
-			'https://archive.org/details/shenbao-1944.11-319',
-			'今日本報壹張售捌圓'
+			'中報 (Zhongbao, Nanjing), 1 May 1943, p. 1, the paper’s price for half a year',
+			'https://archive.org/details/zhongbao-nanjing-1943.05.01/page/n0',
+			'半年七十五元'
 		)
 	},
 	'X-CNF': {
@@ -15435,7 +15456,19 @@ export const CITED_SYMBOLS: Record<
 			'조선중앙년감 1958 (Pyongyang, 조선중앙통신사, 1958), p. 119',
 			'https://archive.org/details/dprk-yearbook-1958/page/n129',
 			'매 조합당 평균 256만원, 호당 평균 4만4,000원에 해당된다'
-		)
+		),
+		also: [
+			read(
+				'근로자 (Kulloja, Pyongyang), May 1954, the magazine’s price; image 82',
+				'https://archive.org/details/kulloja-1954.05/page/n82',
+				'값 六〇원'
+			),
+			read(
+				'조선문학 (Choson Munhak, Pyongyang), March 1957, the magazine’s price; image 74',
+				'https://archive.org/details/choson-munhak-1957.03/page/n74',
+				'값 65 원'
+			)
+		]
 	},
 	'X-LSP': {
 		symbol: 'L.L.S.',
@@ -16447,12 +16480,30 @@ export const CITED_SYMBOLS: Record<
 		note: 'The price is five jiao, half a gold yuan.'
 	},
 	'X-CNN': {
-		symbol: '圓',
+		symbol: '元',
 		cite: read(
-			'申報 (Shanghai), November 1944, p. 1, the paper’s price',
-			'https://archive.org/details/shenbao-1944.11-319',
-			'今日本報壹張售捌圓'
-		)
+			'中報 (Zhongbao, Nanjing), 1 May 1943, p. 1, the paper’s price for half a year',
+			'https://archive.org/details/zhongbao-nanjing-1943.05.01/page/n0',
+			'半年七十五元'
+		),
+		also: [
+			read(
+				'新聞報 (Xinwenbao, Shanghai), 1 November 1943, p. 1, the paper’s price',
+				'https://archive.org/details/xinwenbao-shanghai-1943.11.01/page/n0',
+				'每份售一元'
+			),
+			read(
+				'京報 (Jingbao, Nanjing), 1 May 1943, p. 1, the city’s money for small loans',
+				'https://archive.org/details/jingbao-nanjing-1943.05.01/page/n0',
+				'撥款十萬元'
+			),
+			read(
+				'申報 (Shanghai), November 1944, p. 1, the paper’s price',
+				'https://archive.org/details/shenbao-1944.11-319',
+				'今日本報壹張售捌圓'
+			)
+		],
+		note: 'Shen Bao’s price in 1944, in the full characters of accounts, has “圓”, as the notes do.'
 	},
 	'X-CNF': {
 		symbol: '元',
@@ -16461,11 +16512,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/qingdao-xinminbao-1940.02.20',
 			'半年 六元五角'
 		),
-		also: read(
-			'東亞晨報 (Tung-Ya Morning News, Tianjin), 1 January 1942, p. 1, the paper’s price for half a year',
-			'https://archive.org/details/dongya-chenbao-1942.01.01/page/n0',
-			'半年七元'
-		)
+		also: [
+			read(
+				'東亞晨報 (Tung-Ya Morning News, Tianjin), 1 January 1942, p. 1, the paper’s price for half a year',
+				'https://archive.org/details/dongya-chenbao-1942.01.01/page/n0',
+				'半年七元'
+			),
+			read(
+				'新北京 (Xin Beijing), 1 May 1943, p. 1, a change of money for rail passengers, in notes of the Federal Reserve Bank',
+				'https://archive.org/details/xinbeijing-1943.05.01/page/n0',
+				'聯銀券一百八十元'
+			)
+		]
 	},
 	'X-CNM': {
 		symbol: '圓',
@@ -16473,7 +16531,25 @@ export const CITED_SYMBOLS: Record<
 			'盛京時報 (Fengtian, now Shenyang), 28 April 1936, p. 1, the paper’s price',
 			'https://archive.org/details/shengjing-shibao-1936.04.28',
 			'每月一圓四角（國幣）'
-		)
+		),
+		also: [
+			read(
+				'濱江日報 (Binjiang Ribao, Harbin), 1 June 1940, p. 1, the paper’s price for a month',
+				'https://archive.org/details/bjrb-1940.06.01/page/n0',
+				'一月壹圓四角'
+			),
+			read(
+				'大同報 (Datongbao, Xinjing, now Changchun), 1 October 1935, p. 1, the paper’s price for a month',
+				'https://archive.org/details/datongbao-1935.10.01/page/n0',
+				'一個月國幣壹元壹角'
+			),
+			read(
+				'哈爾濱五日畫報 (The Wuu-Ryh Pictorial News, Harbin), 20 October 1936, p. 1, its price for a year',
+				'https://archive.org/details/harbin-wrhb-1936.10.20/page/n0',
+				'全年國幣四元'
+			)
+		],
+		note: '“元” is as common: 大同報 (Changchun, 1935) and 五日畫報 (Harbin, 1936) price themselves in it.'
 	},
 	'X-TWY': {
 		symbol: '圓',
@@ -16972,7 +17048,19 @@ export const CITED_SYMBOLS: Record<
 			'朝鮮日報 (Chosun Ilbo, Seoul), 2 October 1948, p. 1, the paper’s monthly price',
 			'https://archive.org/details/chosun-ilbo-1948.10.02m',
 			'月定購讀料 貳百圓'
-		)
+		),
+		also: [
+			read(
+				'東亞日報 (Dong-A Ilbo, Seoul), 1 June 1948, p. 1, the paper’s price for a month',
+				'https://archive.org/details/tongailbo-1948.06.01/page/n0',
+				'貳百圓'
+			),
+			read(
+				'白民 (Baekmin, Seoul), no. 21, 1 March 1950, back cover, the magazine’s price',
+				'https://archive.org/details/baekmin-21-1950.03.01/page/n171',
+				'臨時定價二五〇圓'
+			)
+		]
 	},
 	'X-LTS': {
 		symbol: 'Lt',
@@ -17083,6 +17171,11 @@ export const CITED_SYMBOLS: Record<
 				'進步日報 (Jinbu Ribao, Tianjin), 25 November 1952, p. 1, the paper’s price',
 				'https://archive.org/details/jinbu-ribao-1952.11.25/page/n0',
 				'售人民幣六百元'
+			),
+			read(
+				'大公報 (Dagongbao, Shanghai), 1 March 1950, p. 1, the price of government bonds',
+				'https://archive.org/details/dagongbao-shanghai-1950.03.01/page/n0',
+				'本旬公債牌價 三一六二八元'
 			)
 		],
 		note: 'People’s Daily and the 1955 State Council order write 元 (yuan) after the amount, usually in Chinese numerals; ¥ for the renminbi came later.'
@@ -19196,6 +19289,50 @@ export const CITED_SYMBOLS: Record<
 			)
 		],
 		note: 'The word is карбованець; the notes write it in full.'
+	},
+	// R-056
+	'X-KRY': {
+		symbol: '圓',
+		cite: read(
+			'東亞日報 (Dong-A Ilbo, Seoul), 1 May 1925, p. 1, the paper’s price for six months',
+			'https://archive.org/details/tongailbo-1925.05.01/page/n0',
+			'五圓四拾五錢'
+		),
+		also: [
+			read(
+				'農民 (Nongmin, Seoul), vol. 4 no. 2, 10 February 1933, back cover, prizes for finding readers',
+				'https://archive.org/details/nongmin-4-2-1933.02.10/page/n71',
+				'獎勵金 二百圓'
+			),
+			read(
+				'農民生活 (Nongmin Saenghwal), vol. 1 no. 5, 15 October 1929, a chemist’s advertisement from Busan; image 50',
+				'https://archive.org/details/nongmin-saenghwal-1-5-1929.10.15/page/n50',
+				'貳圓四十錢'
+			)
+		],
+		note: 'In 1935 the Dong-A Ilbo’s price has the short form “円”.'
+	},
+	// R-056
+	KPW: {
+		symbol: '원',
+		cite: read(
+			'근로자 (Kulloja, Pyongyang), March 1961, farmers’ shares of cash, p. 50',
+			'https://archive.org/details/kulloja-1961.03/page/n26',
+			'700원의 현금'
+		),
+		also: [
+			read(
+				'조선 (Choson, Pyongyang), May 1961, the state budget, p. 1',
+				'https://archive.org/details/choson-1961.05/page/n1',
+				'수입은 23억 5천 988만 3천 원'
+			),
+			read(
+				'근로자 (Kulloja, Pyongyang), May 1960, back cover, the price of a book',
+				'https://archive.org/details/kulloja-1960.05/page/n34',
+				'값 2 원 50 전'
+			)
+		],
+		note: 'North Korean print writes the word after the amount; “₩” was not found in it.'
 	}
 };
 
