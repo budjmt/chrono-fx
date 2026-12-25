@@ -539,6 +539,12 @@ are used as fair use (D15), at most 500 pixels, the notes overprinted "SPECIMEN"
 picture; the user allowed the exception. Plate 11, the 10 somali, isn't used, as the British Museum's is free. The
 captions follow the ordinances the book reprints (a leopard on the silver coins, an elephant on the bronze).
 
+The Haitian gourde (from 1872) had one note, of 2004. Four came on 2026-12-24 from Albert Pick's collection, now the
+Giesecke+Devrient Stiftung's (formerly the HVB Stiftung's): 25 centimes of September 1875, 1 gourde of 1892, 2 gourdes
+of 1914 and 2 gourdes of about 1925–1932. They are CC BY-NC-ND 4.0, so shown whole. The licence and dates were read on
+bavarikon's record pages. The images are from the Deutsche Digitale Bibliothek's image server, as bavarikon's refuses
+scripts; the Bibliothek's own record pages were down, so its licence line was not read.
+
 The gourde of 1870–1872 has its two notes, 20 and 10 gourdes under the law of 22 July 1871 (2026-12-20), cut from p. 33 of
 Bernard Schaaf, _Paper Money of Haïti: A Pictorial History for the Non-Numismatist_ (Dartos Enterprises, 2011), which the
 Internet Archive and the Newman Numismatic Portal hold (`haitipapermoney`). The book forbids reproducing it without
@@ -677,6 +683,7 @@ was read, since a collection's own site may refuse automated requests.
 | Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
 | Somalo | 10 somali, 1950, front and back (British Museum 1984,0605.1699) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614645831), read through a browser. |
 | Somalo | Notes of 1, 5 (two types), 20 and 100 somali; coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950–1951 (La Cassa 1966, plates 8–10 and 12–15) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
+| Haitian gourde | 25 centimes, 1875; 1 gourde, 1892; 2 gourdes, 1914; 2 gourdes, about 1925–1932 (Giesecke+Devrient Stiftung, HTI-68, -101a, -132 and -161a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | "Rights Statement Digital Object" on each bavarikon record, read through a browser. |
 | Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
 | British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |

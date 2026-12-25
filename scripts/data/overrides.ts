@@ -3874,6 +3874,44 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
 		via: 'KENOM'
 	},
+	// The same foundation's Haitian notes. KENOM was down (2026-12-24): dates and licence are from bavarikon's records,
+	// whose numbers are KENOM's, and the images from the Deutsche Digitale Bibliothek.
+	'Banque Nationale d’Haïti 25 centimes, September 1875 (KENOM 398073)': {
+		image:
+			'https://iiif.deutsche-digitale-bibliothek.de/image/2/3cba96db-9c8f-44d4-80fe-192eda021eaf/full/1600,/0/default.jpg',
+		page: 'https://www.bavarikon.de/object/bav:HVB-LAT-0000000000398073',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
+		via: 'bavarikon and the Deutsche Digitale Bibliothek'
+	},
+	'Haiti 1 gourde, 1892 (KENOM 340684)': {
+		image:
+			'https://iiif.deutsche-digitale-bibliothek.de/image/2/7e8d3a7a-3156-4d2c-820d-db1a465f7cd0/full/1600,/0/default.jpg',
+		page: 'https://www.bavarikon.de/object/bav:HVB-SGW-0000000000340684',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
+		via: 'bavarikon and the Deutsche Digitale Bibliothek'
+	},
+	'Haiti 2 gourdes, 22 December 1914 (KENOM 398495)': {
+		image:
+			'https://iiif.deutsche-digitale-bibliothek.de/image/2/221a05d4-7b8a-4e26-8b08-d11e8e2048f1/full/1600,/0/default.jpg',
+		page: 'https://www.bavarikon.de/object/bav:HVB-LAT-0000000000398495',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
+		via: 'bavarikon and the Deutsche Digitale Bibliothek'
+	},
+	'Banque Nationale de la République d’Haïti 2 gourdes, 1925–1932 (KENOM 398501)': {
+		image:
+			'https://iiif.deutsche-digitale-bibliothek.de/image/2/a0a51b41-47df-4245-a422-6e3e47fb8951/full/1600,/0/default.jpg',
+		page: 'https://www.bavarikon.de/object/bav:HVB-LAT-0000000000398501',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
+		via: 'bavarikon and the Deutsche Digitale Bibliothek'
+	},
 	'Mauritius Commercial Bank 50 dollars, 1840 (KENOM 340855)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_340855/files/images/record_DE-MUS-106425_kenom_340855_vs.jpg/full/1600,/0/default.jpg',
@@ -8603,6 +8641,26 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Banknote of the Bicentennial of Independence of Haiti (1804-2004) of 250 gourdes 01.jpg',
 			shape: 'note',
 			alt: '250 gourdes banknote for the bicentenary of independence, 2004'
+		},
+		{
+			file: 'Banque Nationale d’Haïti 25 centimes, September 1875 (KENOM 398073)',
+			shape: 'note',
+			alt: '25 centimes note of the Banque Nationale d’Haïti, September 1875, with President Domingue'
+		},
+		{
+			file: 'Haiti 1 gourde, 1892 (KENOM 340684)',
+			shape: 'note',
+			alt: '1 gourde note of the Republic of Haiti, 1892, with the Emperor Dessalines'
+		},
+		{
+			file: 'Haiti 2 gourdes, 22 December 1914 (KENOM 398495)',
+			shape: 'note',
+			alt: '2 gourdes note of the Republic of Haiti, under the law of 22 December 1914, with the Emperor Dessalines'
+		},
+		{
+			file: 'Banque Nationale de la République d’Haïti 2 gourdes, 1925–1932 (KENOM 398501)',
+			shape: 'note',
+			alt: '2 gourdes note of the Banque Nationale de la République d’Haïti, about 1925–1932, with the Citadelle La Ferrière'
 		}
 	],
 	DKK: [
