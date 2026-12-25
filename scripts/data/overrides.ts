@@ -17008,7 +17008,7 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: read(
 			'Cubadebate (Havana), exchange rates, 24 December 2026',
-			'http://www.cubadebate.cu/',
+			'https://www.cubadebate.cu/',
 			'USD 932,00 CUP'
 		),
 		note: 'The bank’s exchange rates are written with “CUP”.'
