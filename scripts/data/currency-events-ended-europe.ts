@@ -1599,25 +1599,34 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 	// the filippo, the genovina, the Spanish real and the Roman testone all have 22 July 1665.
 	// The tables are Ignazio Tadisi's, of 1736 (R-125's report).
 	// C: the governor's printed edicts have no coin edict of 1665, so the tables stand alone.
+	// The old values are Sitoni's, from the edicts he names. The tables of 1736 (R-125) are not used for 1665.
 	ended(
 		'X-ITM',
-		'1665-07-22',
+		'1672-09-23',
 		'devaluation',
-		'D',
-		'The silver ducatone was called up from 5 lire 15 soldi to 7 lire 5, and the filippo from 5 lire 6 to 6 lire 7½, by tables of 1736. The day is doubtful, as no edict of 1665 has been found. Both had been passing for more since the 1650s.',
+		'A',
+		'The silver ducatone was allowed at up to 7 lire 5 soldi, from 5 lire 15, and the filippo at 6 lire 10, from 5 lire 6. Coins had long passed for more. Tables of 1736 put most of the rise in 1665, but no edict of that year has been found.',
 		[
 			b(
-				'argelati-1750-2',
-				221,
-				'1657. 29. Giugno - - - - l. 5. 6.',
-				'l’abuso di spenderlo a lir. 6. 5.',
-				'1665. 22. Luglio - - - - l. 6. 7. 6'
+				'gridario-osuna-1672',
+				81,
+				'Et perche si riconosce eccessiuo il valore, à che è giunto il corso delle monete d’oro',
+				'Il Filippo, ò sia Carlo di giusto peso à lire 6. 10. moneta comesopra',
+				'Il Ducatone di Milano, Venetia, Parma, Piacenza, Sauoia, e Mantoua di giusto peso lire 7. 5. moneta come sopra'
+			),
+			b('gridario-osuna-1672', 83, '23. Settembre 1672'),
+			b(
+				'argelati-1750-2-sitoni',
+				33,
+				'1637. 8. Genaro per Grida',
+				'Ducatone d’argento di Milano in peso di onze una',
+				'novamente stampato - - - - - lire 5. ſs.15.'
 			),
 			b(
-				'argelati-1750-2',
-				219,
-				'1608. 18. Giugno - - - - - l. 5. 15.',
-				'1662. 22. Luglio - - - - - l. 7. 5.'
+				'argelati-1750-2-sitoni',
+				34,
+				'1657 29. Giugno per Grida',
+				'Filippi d’argento di Milano per Grida a fol 26. - - lire 5. ſs. 6.'
 			)
 		]
 	),

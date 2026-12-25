@@ -7497,9 +7497,32 @@ export const BOOKS = {
 	},
 	// The florin at 3 Pisan lire in 1340 (R-079). The scan's own text layer reads the long s as f;
 	// read by OCR in old Italian.
-	// R-125: what Milan's edicts had its silver coins pass for, 1583–1737, from an old manuscript. The scan's
-	// text layer garbles the tables on pp. 219 and 221: the fixes restore the rows quoted, from the page
-	// images. The volume is paged in several runs; the offset is for this one.
+	// R-125: Milan's edicts on its coins.
+	'gridario-osuna-1672': {
+		citation:
+			'Gridario dell’eccellentissimo signor Don Gaspar Tellez Giron duca d’Ossuna, Governatore, e Capitano generale dello Stato di Milano, edict of 23 September 1672',
+		url: 'https://www.google.com/books/edition/_/5G0DLiKHPVsC?gbpv=1&pg=PA81',
+		// Pages 81–83: 81 from the screen of Google's viewer, as the Biblioteca Digitale Lombarda's copy skips
+		// pp. 80–81, and 82–83 from that copy. The fixes put right OCR's slips on p. 81, from the page image.
+		file: '.cache/books/gridario-osuna-1672.pdf',
+		offset: -80,
+		ocrPages: [81, 82, 83],
+		ocrLang: 'ita_old',
+		fixes: [
+			[
+				'Er perche hi nconolce cccc lino ul valore, a che € giuiia il carlo delle mourte d oro y & ar=',
+				'Et perche si riconosce eccessiuo il valore, à che è giunto il corso delle monete d’oro, & ar-'
+			],
+			[
+				'il l:iippos o a Cailo di giuito pilo a une 6. 19, mancta comclopra,',
+				'Il Filippo, ò sia Carlo di giusto peso à lire 6. 10. moneta comesopra,'
+			],
+			[
+				'Il lucatone di Milano, Vencua z Parma, Fiaccuar, Saugia , c Nantoua di pgiullo pelo lire\n7. 5: moneta come ſopra,',
+				'Il Ducatone di Milano, Venetia, Parma, Piacenza, Sauoia, e Mantoua di giusto peso lire 7. 5. moneta come sopra.'
+			]
+		]
+	},
 	'gridario-ligne-1678': {
 		citation:
 			'Gridario dell’eccellentissimo signor Claudio Lamoraldo principe de Ligne, Governatore, e Capitano generale dello Stato di Milano, edict of 2 April 1678',
@@ -7517,6 +7540,9 @@ export const BOOKS = {
 			["h 2. d'Aprile 1678", 'li 2. d’Aprile 1678']
 		]
 	},
+	// R-125: what Milan's edicts had its silver coins pass for, 1583–1737, from an old manuscript. The scan's
+	// text layer garbles the table on p. 221: the fixes restore the rows quoted, from the page
+	// image. The volume is paged in several runs; the offset is for this one.
 	'argelati-1750-2': {
 		citation:
 			'Argelati, F. (ed.) (1750). De monetis Italiae variorum illustrium virorum dissertationes, vol. II. Milan: Regia Curia',
@@ -7524,14 +7550,26 @@ export const BOOKS = {
 		file: '.cache/books/argelati-1750-2.pdf',
 		offset: 12,
 		fixes: [
-			['1*08. 18. Giugno . - - - - I. 5 15.—', '1608. 18. Giugno - - - - - l. 5. 15. --'],
-			['i552. 22. Luglio - - - - - 1. 7. 5. —', '1662. 22. Luglio - - - - - l. 7. 5. --'],
-			['1578. 3. Agofto - - - - - 1. 7. 15 —', '1678. 3. Agosto - - - - - l. 7. 15 --'],
-			['l’abufo di fpenderlo a lir. 6. 5.', 'l’abuso di spenderlo a lir. 6. 5.'],
-			['{657. 19. Giugno', '1657. 29. Giugno - - - - l. 5. 6. --'],
-			['166$. 22. Luglio - * \n- - I. \n6. 7.', '1665. 22. Luglio - - - - l. 6. 7. 6'],
 			['1672 25. Setrembre \n. - 1. \n6. 10.', '1672 23. Settembre - - - l. 6. 10. --'],
 			['1678. 2. Aprile - - \n• » 1. \n7.', '1678. 2. Aprile - - - - l. 7. --. --']
+		]
+	},
+	// Sitoni's list of the values each edict set, in the volume's first run of pages; the fixes as above.
+	'argelati-1750-2-sitoni': {
+		citation:
+			'Sitoni, G., “Observationes monetariae”, in Argelati, F. (ed.) (1750), De monetis Italiae variorum illustrium virorum dissertationes, vol. II. Milan: Regia Curia',
+		url: 'https://archive.org/details/demonetisitaliae02unse',
+		file: '.cache/books/argelati-1750-2.pdf',
+		offset: 8,
+		fixes: [
+			[
+				'Ducatone dVgenro di Mila¬ \nno in pefo di onze una, din. 2. \ngran 7., ed un fello, novamen- \nte ffampato.lire 5. fs.15.',
+				'Ducatone d’argento di Milano in peso di onze una, din. 2. gran 7., ed un sesto, novamente stampato - - - - - lire 5. ss.15.'
+			],
+			[
+				'1(557 29. Giugno per Grida \nec. (2) \nFilippi d’argento di Milano \nper Grida a fol 26. - - lire $. fs. 6.',
+				'1657 29. Giugno per Grida ec. (2) Filippi d’argento di Milano per Grida a fol 26. - - lire 5. ss. 6.'
+			]
 		]
 	},
 	'carli-1754': {

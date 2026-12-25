@@ -294,10 +294,10 @@ describe('currency events (R-100)', () => {
 		expect(find('BYB', '1997-02-03')).toMatchObject({ kind: 'float', tier: 'A' });
 		expect(find('X-SUD', '1922-10-11')).toMatchObject({ rate: 0.1, against: 'X-RUE', tier: 'B' });
 		expect(find('X-ITM', '1778')).toMatchObject({ kind: 'devaluation', tier: 'B' });
-		expect(find('X-ITM', '1665-07-22')).toMatchObject({
+		expect(find('X-ITM', '1672-09-23')).toMatchObject({
 			kind: 'devaluation',
-			tier: 'D',
-			source: 'event-argelati-1750'
+			tier: 'A',
+			source: 'event-gridario-osuna-1672'
 		});
 		expect(find('X-ITM', '1678-04-02')).toMatchObject({
 			kind: 'devaluation',

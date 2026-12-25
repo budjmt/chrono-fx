@@ -2784,17 +2784,17 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
-	argelati: {
-		id: 'event-argelati-1750',
-		name: 'Argelati, De monetis Italiae, vol. II (1750)',
-		url: BOOKS['argelati-1750-2'].url,
+	osuna: {
+		id: 'event-gridario-osuna-1672',
+		name: 'Edicts of the duke of Osuna, governor of Milan (1672)',
+		url: BOOKS['gridario-osuna-1672'].url,
 		ref: {
 			type: 'book',
-			author: 'Argelati, F. (ed.)',
-			date: '1750',
-			title: 'De monetis Italiae variorum illustrium virorum dissertationes, vol. II',
-			url: BOOKS['argelati-1750-2'].url,
-			retrieved: '2026-12-24'
+			author: 'State of Milan',
+			date: '1672',
+			title: 'Gridario dell’eccellentissimo signor Don Gaspar Tellez Giron duca d’Ossuna',
+			url: BOOKS['gridario-osuna-1672'].url,
+			retrieved: '2026-12-25'
 		}
 	},
 	mulazzani: {
@@ -2845,7 +2845,7 @@ const officialSource = (cite: Citation): string => {
 	if (id.startsWith('itwikisource-motta-')) return OFFICIAL_SOURCES.motta!.id;
 	if (id.startsWith('infobiro-')) return OFFICIAL_SOURCES.infobiro!.id;
 	if (id === 'gridario-ligne-1678') return OFFICIAL_SOURCES.ligne!.id;
-	if (id === 'argelati-1750-2') return OFFICIAL_SOURCES.argelati!.id;
+	if (id === 'gridario-osuna-1672') return OFFICIAL_SOURCES.osuna!.id;
 	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;
 	if (
 		[

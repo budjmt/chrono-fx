@@ -503,7 +503,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	old(1866, 'lineage-thomas-1866'),
 	old(1868, 'lineage-simo041besc01_01_0011.php'),
 	old(1678, 'event-gridario-ligne-1678'),
-	old(1750, 'event-argelati-1750'),
+	old(1672, 'event-gridario-osuna-1672'),
 	old(1893, 'event-motta-1893'),
 	old(1888, 'event-mulazzani-1888'),
 	old(1893, 'lineage-chalmers-1893'),

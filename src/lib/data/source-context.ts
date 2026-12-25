@@ -247,11 +247,11 @@ export const CONTEXT: Record<
 		context:
 			'The governor of Milan’s edict of 2 April 1678, which raised the filippo to 7 lire, marked on the Milanese lira’s line in the lineage timeline.'
 	},
-	'event-argelati-1750': {
+	'event-gridario-osuna-1672': {
 		group: 'lineage',
-		tier: 'B',
+		tier: 'A',
 		context:
-			'What Milan’s edict of 1665 had its silver coins pass for, from tables printed in 1750, marked on the Milanese lira’s line in the lineage timeline.'
+			'The governor of Milan’s edict of 23 September 1672, which let the ducatone pass for up to 7 lire 5 soldi, marked on the Milanese lira’s line in the lineage timeline.'
 	},
 	'event-mulazzani-1888': {
 		group: 'lineage',

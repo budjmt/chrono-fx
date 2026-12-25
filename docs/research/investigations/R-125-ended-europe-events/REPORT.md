@@ -6,7 +6,7 @@ same day. **Derived** marks arithmetic of mine.
 ## Answer
 
 The app gains 115 events: 109 in 64 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 41 devaluations, 11 suspensions of payment in coin, 6 floats, 4 revaluations and three
-changes of standard. Of these, 32 are tier A, 80 tier B, 1 tier C and 2 tier D. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+changes of standard. Of these, 33 are tier A, 80 tier B, 1 tier C and 1 tier D. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
 The other 12 have none. The reasons are below: for 11 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
@@ -72,7 +72,7 @@ Nothing found:
 | Motta (1893 on), a register of the Milanese mint's documents, Wikisource | The Milanese lira, 1400–1465 | Public domain text; CC BY-SA |
 | _Latvijas Vēstnesis_, the official gazette, on the history of Latvia's money | The Latvian rouble | Short quotes |
 | Volpi (2019), _Rassegna storica toscana_ LXV | The Tuscan fiorino, 1849, B | All rights reserved; short quotes, the copy is in the cache only |
-| Argelati (ed.), _De monetis Italiae_, vol. II (1750), archive.org | The Milanese lira, 1665 and 1678 | Public domain |
+| Argelati (ed.), _De monetis Italiae_, vol. II (1750), archive.org | The Milanese lira, 1672 (the values before) and 1678 | Public domain |
 | _Gridario_ of the prince de Ligne, governor of Milan (1678), Biblioteca Digitale Lombarda | The Milanese lira, 2 April 1678, A | Public domain text; a copy of three pages is in the cache only |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
 | Infobiro, the press archive of Mediacentar Sarajevo: _Male ratne novine_ and _Front slobode_, 1992–93 | The Bosnian dinar, 1992, B; a second source for its rate of April 1993 | For education and non-commercial use; short quotes, the text is in the cache only |
@@ -248,7 +248,7 @@ Three of the sixteen reasons were wrong.
 Argelati's _De monetis Italiae_, [vol. II](https://archive.org/details/demonetisitaliae02unse) (1750), prints tables of what each edict had each coin pass for ("Excerpta ex Cod. Ms.",
 pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observationes monetariae", from p. 33 on). Both were read on the page images. They give two events:
 
-- **22 July 1665, a devaluation:** the ducatone from 5 lire 15 soldi (1608, confirmed in 1622) to 7 lire 5, and the filippo from 5 lire 6 (1657) to 6 lire 7 soldi 6 denari. The lira
+- **22 July 1665, a devaluation in the tables, no longer used (replaced by 23 September 1672, [below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)):** the ducatone from 5 lire 15 soldi (1608, confirmed in 1622) to 7 lire 5, and the filippo from 5 lire 6 (1657) to 6 lire 7 soldi 6 denari. The lira
   lost 21% of its silver by the ducatone and 17% by the filippo (derived). An edict of 18 September 1658 already complained that they passed for 6 lire 10 and 6 lire 5, so in part
   it followed the market. The ducatone's row prints the year as 1662. That is taken as a misprint: the filippo, the genovina, the Spanish real and the Roman testone all have
   22 July 1665. A forum post, seen only in a search result, has 8 June 1665.
@@ -258,7 +258,7 @@ pp. 219–222, tables XVIII–XXIII) and a list by edict (Sitoni's "Observatione
     grida del 22 luglio 1665", but cites Tadisi's _Trattato_ (pp. 69 and 94), the same author. It adds that the edict made Cremona's long lira double the lira of the edicts. Read in
     [Google Books snippets](https://www.google.com/books/edition/_/uiA_AAAAIAAJ?gbpv=1&bsq=%2222%20luglio%201665%22) only. Sitoni's separate list goes from 4 December 1664 to 23 September 1672 without it.
   - **The edict's text was not found.** The [printed edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13827) of the governor of the time, Ponze de Leon, go from 10 July to 13 August 1665 (pp. 110–112)
-    without it, and its index of subjects names no coin edict of 1665. An edict of 1669 calls that of 4 December 1664 the latest ([below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)). The event is therefore at D.
+    without it, and its index of subjects names no coin edict of 1665. An edict of 1669 calls that of 4 December 1664 the latest ([below](#a-search-for-two-sources-bosnia-in-1993-and-milan-in-1665-2026-12-25)). The event was therefore lowered to D, then replaced.
 - **2 April 1678, a devaluation:** the filippo from 6 lire 10 (23 September 1672) to 7 lire, 7% less silver to the lira (derived). Sitoni's list has the same (p. 34). The ducatone's
   7 lire 15 is dated 3 August 1678. **The edict itself** is in the [Gridario](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13830) of the prince de Ligne, pp. 118–120, read on
   the page images: "Et il Filippo, ò sij Carlo di giusto peso à lire sette", ordered "provisionalmente". So the event is at A.
@@ -328,9 +328,13 @@ Madrid ruled against the limit, and that the limit went on in fact. It names for
   separate list of values.
 - **The first official text found with the new values is of 23 September 1672** ([Osuna](https://www.google.com/books/edition/_/5G0DLiKHPVsC?gbpv=1&bsq=monete), pp. 80–83): the ducatone "lire 7. 5." and the filippo "lire 6. 10.", as ceilings "per hora", because prices had
   gone too high. It names an edict of 28 January 1637 and none of 1665. Its ducatone is the figure the tables give for 1665. The general [index](https://www.google.com/books/edition/_/ZcQ5ZRhzhvUC?gbpv=1&bsq=Monete) to the edicts of 1657–88, read whole under "Monete", has no coin edict of July 1665.
-- **Open, for the user:** whether to replace the event of 1665 with one of 23 September 1672, at A for its text. The values it replaced would still come from the tables (5 lire 15 in 1622, 5 lire 6 in 1657).
+- **Decided by the user (2026-12-25): the event of 1665 is replaced by one of 23 September 1672, at A.** The values before it are from Sitoni's list of edicts (Argelati, vol. II, pp. 33–34), which is separate from Tadisi's tables: the ducatone at 5 lire 15 in 1637, the filippo at
+  5 lire 6 in 1657. By them the lira lost 21% of its silver by the ducatone and 18% by the filippo (derived). Sitoni has the edict of 1672 with the same prices. The event's text says that the tables put most of the rise in 1665.
+- **The edict of 4 December 1664 is not an event.** Read whole (Ponze de Leon, pp. 97–100: the first page in [Google's copy](https://www.google.com/books/edition/_/OfjI3CMm6NIC?gbpv=1&pg=PA97), the rest in the [Lombard library's](https://www.bdl.servizirl.it/vufind/Record/BDL-OGGETTO-13827)). It bans clipped, holed and foreign coins and has them handed in. The one coin of Milan it values is of gold, the doppia at 20 lire,
+  as in the edict of 14 November 1662. Sitoni has the same for both (p. 34).
+- **Bosnia, also without a rate for 1993:** a [Constitutional Court ruling](https://sluzbenenovine.ba/page/akt/xxyEtyj7D2g=) and a [law firm's article](https://anwalt-bih.de/nacelo-monetarnog-nominalizma-u-bih) on old dinar debts.
 - **Correction:** the report had relied on a word search of Google's copy that found no genovina. The word is on p. 99, so that search proved nothing.
-- **What this means:** if the tables are right, the edict of 1665 raised the legal values to about what coins already passed for: 145 soldi for the ducatone, from 115. The event's text says so already. It is a change of the legal value, not a fall in the market.
+- **What this means:** if the tables are right, the edict of 1665 raised the legal values to about what coins already passed for: 145 soldi for the ducatone, from 115. It is a change of the legal value, not a fall in the market.
 - **Where the edicts are:** Cipolla used Bellati's manuscripts in the Braidense (AH-XI-7) and the Castello Sforzesco (P 22), and the city archive of Pavia (ACP 409). Gianazza's [slides](https://www.sibrium.org/wp-content/uploads/MonetaMilanoSpagnola.pdf) (2008)
   count 81 pieces for Philip IV, who died in September 1665, in Bellati's collection. No digital copy of any was found.
 - **Without it:** the 45 items of the Biblioteca Digitale Lombarda's [collection of edicts](https://www.bdl.servizirl.it/vufind/Record/BDL-COLLEZIONE-329), by title; Gianazza's list of coin finds and his papers; and Google Books.
