@@ -59,7 +59,8 @@ export const BCC: Source = {
 	id: 'bcc-floating',
 	name: 'Banco Central de Cuba, tasas de cambio: Segmento III',
 	url: 'https://www.bc.gob.cu/tasas-de-cambio',
-	license: 'Published for reuse on other sites through the bank’s public interface',
+	license:
+		'The rates page offers its figures for other sites (“Publica las tasas en tu sitio”); the site’s general terms ask for permission to copy. A single figure is taken',
 	ref: {
 		type: 'webpage',
 		author: 'Banco Central de Cuba',

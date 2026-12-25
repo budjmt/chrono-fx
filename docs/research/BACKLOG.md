@@ -1373,7 +1373,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   <https://d-repo.ier.hit-u.ac.jp/records/2026674>), has yearly averages in London of 4.167, 4.067, 3.933, 3.975, 3.783 and 3.667 shillings to the yen for 1874–79; Clio Infra is within 0.9% of
   each. Its note says that quotations to September 1897 were for the silver trade yen, which held 1% more silver than the 416-grain coin. The rest of the gap to
   silver is the market's price of bills.
-- **The paper yen, 1877–85** (commit `R-030: Japan's paper yen…`, for the user to approve): the app's yen was silver, but Japan's prices of those years are in paper money. The silver yen's rate is now multiplied by the average price
+- **The paper yen, 1877–85** (commit `R-030: Japan's paper yen…`): the app's yen was silver, but Japan's prices of those years are in paper money. The silver yen's rate is now multiplied by the average price
   of a silver yen in paper: 1.033, 1.099, 1.212, 1.477 and 1.696 for 1877–81 (Shindo 1954, table II, p. 46) and 1.570, 1.265, 1.088 and 1.058 for 1882–85 (Droppers 1898, p. 162), both read on the page images; C. Notes were exchanged at par from
   January 1886. A purchase of 1881 had been shown 70% too dear in dollars.
   - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** is a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156). No coin
@@ -6385,7 +6385,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **Reviewed 2026-12-24 by Claude Code:** not taken: the cross-market timelines (they change country, unit and product, and need exchange rates between),
 the matched eleven months (October 2025 was never collected, so 2025 has no full year) and the matched quarters (no way to pick a quarter in the app).
-London bread, 1545–1914 (Allen, from Mitchell and Deane), is added for pounds: C, and D before 1700. **Remains:** Korean rice (GPIH), not checked.
+London bread, 1545–1914 (Allen, from Mitchell and Deane), is added for pounds: C, and D before 1700. Korean rice (GPIH) is added for the yang, under R-051.
 
 **Second pass, 2026-12-24, by Claude Code:** the file for Korea has rice at Yŏngam, a change of its own (R-051). London bread is all that remains, for the user.
 
