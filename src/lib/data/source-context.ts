@@ -1153,17 +1153,11 @@ export const CONTEXT: Record<
 		context:
 			'The manilla of south-eastern Nigeria in 1901: its approximate value in pence, by the government’s report.'
 	},
-	'ainsley-2019': {
+	'naanen-1993': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The manilla of south-eastern Nigeria in 1902–30, to the shilling: Naanen’s estimates (1993), as this paper’s graph plots them.'
-	},
-	'pratten-2007': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'The manilla of south-eastern Nigeria in 1931–48, to the shilling: some years stated, the rest measured off a graph.'
+			'The manilla of south-eastern Nigeria in 1902–48, to the shilling: yearly averages of the highest and lowest rates in official reports. D for 1915–24, which share one figure.'
 	},
 	'bell-1950': {
 		group: 'fx',

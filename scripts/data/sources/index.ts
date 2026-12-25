@@ -2953,32 +2953,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.wasc.org.uk/Nigeria%20history%20docs/Annual%20reports%20SN/SN%20report%201901.pdf'
 		}
 	},
-	'ainsley-2019': {
-		id: 'ainsley-2019',
-		name: 'Ainsley, Strategic Regulation of Alternative Currencies (2019): Naanen’s manilla rates, 1902–30',
-		url: 'https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf',
+	'naanen-1993': {
+		id: 'naanen-1993',
+		name: 'Naanen, Economy within an Economy (1993): manillas to the shilling, 1902–48',
+		url: 'https://www.jstor.org/stable/183101',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
 			type: 'book',
-			author: 'Ainsley, C.',
-			date: '2019',
-			title: 'Strategic Regulation of Alternative Currencies',
-			detail: 'working paper, figure 1, p. 18',
-			url: 'https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf'
-		}
-	},
-	'pratten-2007': {
-		id: 'pratten-2007',
-		name: 'Pratten, The Man-Leopard Murders (2007): manillas to the shilling, 1931–48',
-		url: 'https://ora.ox.ac.uk/objects/uuid%3A40f3d06b-1626-4793-b1c4-62265f7c4611/files/m0cfd973d012521057c47ac06c7477e66',
-		license: 'Copyright; figures cited as facts, with short quotes',
-		ref: {
-			type: 'book',
-			author: 'Pratten, D.',
-			date: '2007',
-			title: 'The Man-Leopard Murders',
-			detail: 'figure 3.4, p. 126, and pp. 179–180 and 258',
-			url: 'https://ora.ox.ac.uk/objects/uuid%3A40f3d06b-1626-4793-b1c4-62265f7c4611/files/m0cfd973d012521057c47ac06c7477e66'
+			author: 'Naanen, B.',
+			date: '1993',
+			title:
+				'Economy within an Economy: The Manilla Currency, Exchange Rate Instability and Social Conditions in South-Eastern Nigeria, 1900–48',
+			detail: 'Journal of African History 34 (3), table 1, p. 431',
+			url: 'https://www.jstor.org/stable/183101'
 		}
 	},
 	'bell-1950': {

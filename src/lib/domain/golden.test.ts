@@ -346,14 +346,16 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 
 	it('Nigeria’s manillas to the shilling', () => {
 		const rates = { 1900: 9.6, 1901: 16, 1905: 16, 1912: 12, 1920: 6.5, 1925: 5.5, 1929: 12.5 };
-		const later = { 1931: 16.8, 1934: 20, 1936: 6.5, 1939: 13, 1943: 8, 1946: 5, 1948: 4.75 };
-		for (const [y, n] of Object.entries({ ...rates, ...later, 1949: 4 }))
+		// Naanen's table (1993, p. 431).
+		const later = { 1903: 11.6, 1931: 17, 1932: 13.5, 1933: 15, 1934: 20, 1935: 11.5, 1936: 6.5 };
+		const last = { 1939: 13.5, 1941: 12, 1943: 8, 1944: 7.5, 1946: 5, 1948: 4.75, 1949: 4 };
+		for (const [y, n] of Object.entries({ ...rates, ...later, ...last }))
 			near(of('X-NGM', Number(y), 'GBP'), 1 / (20 * n), 1e-6);
 		for (const [y, tier] of [
 			[1900, 'C'],
 			[1918, 'D'],
 			[1934, 'C'],
-			[1941, 'D'],
+			[1941, 'C'],
 			[1949, 'B']
 		] as const)
 			expect(run(1, 'X-NGM', y, 'GBP', y, 'cti')).toMatchObject({ tier });

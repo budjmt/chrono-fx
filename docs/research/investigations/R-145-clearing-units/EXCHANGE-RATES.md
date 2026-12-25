@@ -111,23 +111,23 @@ Claude Code, 2026-12-24, at the user's request. All seven are in the app (`trade
 
 ## Manillas (`X-NGM`), 1900–1949 (R-146)
 
-One ordinary market manilla of south-eastern Nigeria, in manillas to the shilling. The kind isn't fixed: the sources before 1948 name none.
+One ordinary market manilla of south-eastern Nigeria, in manillas to the shilling. The kind isn't fixed: the yearly rates name none.
 
 | Years | Rate | Tier | Source |
 | --- | --- | --- | --- |
 | 1900 | 9.6 | C | _Southern Nigeria, Report for 1900_, p. 8: 1¼d on average (derived) |
 | 1901 | 16 | C | _Report for 1901_, p. 6: about ¾d (derived) |
-| 1902–30 | 5.5 to 16, yearly | C; D in 1903 and 1915–24 | Naanen's table (1993), exact from the coordinates of Ainsley's vector graph (2019, fig. 1) |
-| 1934, 1938–40, 1943, 1946 | 20, 13, 8, 5 | C | Pratten (2007), pp. 179 and 258 |
-| other years of 1931–48 | 4.75 to 16.8 | D | measured off Pratten's fig. 3.4, p. 126, which redraws Naanen's table |
+| 1902–48 | 4.75 to 20, yearly | C; D in 1915–24 | Naanen (1993), table 1, p. 431, read on the page image at JSTOR on 2026-12-25 |
 | 1949 | 4 | B | the redemption, for the Okpoho |
 
-- **Checks:** the two graphs agree within about 2% in 30 of 31 years; 1903 has 11 in one and 11½ in the other. That checks the copying, not Naanen's rates. Both official reports give his figures for 1900 and 1901.
+- **How Naanen made them:** "the averages of the highest rates and the lowest rates each year", over places and seasons, from official reports and an Enugu file (Ikotdist 13/1/499). So they are middles, not market means.
+- **Replaced 2026-12-25:** readings of his table off two later graphs (Ainsley, 2019, fig. 1; Pratten, 2007, fig. 3.4). They were within 6%: 1903 is 11.6, not 11; 1931 17, not 16.8; 1932 13.5, not 13.4; 1933 15, not 14.7; 1935 11.5, not 11.4; 1938–40 13.5, not Pratten's rounded 13; 1941 12, not 11.8.
+- **Kinds:** the okpoho was "the most popular and highest denomination" of nine (p. 427), the same as the perekule, fixed at 4 in 1902 (p. 434). The table has 16 that year, so its early figures aren't the okpoho's (inference).
 - **1900 to 1901** may be partly a change of kind: ¾d was later the legal rate of the small atorni (inference).
 - **1915–24** is one figure, not a market record. Ikot Ekpene had 5 to a silver shilling in 1920, and 3½ to a brass one or a note (Toby, 2023, p. 93).
-- **Local rates differ:** Ukana had 7, 7, 8 and 12 in 1928–31 (Toby, p. 94), against 12½ and 16.8. Pratten's text has 5 for 1936, his graph 6.5.
-- **Before 1900, none.** Hutchinson (1858, p. 255) has 3d at Bonny and Brass, what one cost in trade. Bonny's 40 to an iron bar (1699) is a barter tariff.
-- **Leads, tried in a browser 2026-12-24:** Naanen, 1993, p. 431: paid access at Cambridge; JSTOR needs an account. Martin, _Palm Oil and Protest_ (1988): paid at Cambridge, no preview at Google Books. Its statistical appendix (pp. 144–160) may have a manilla series for 1931–38; the open first page has Liverpool palm oil prices only. Cd. 6427 (1912).
+- **Local rates differ:** Ukana had 7, 7, 8 and 12 in 1928–31 (Toby, p. 94), against 12½ and 17. Pratten's text has 5 for 1936, Naanen 6.5. In 1906 Ikot Ekpene's official rate was 12 and its traders gave nine (Naanen, p. 434).
+- **Before 1900, none.** Hutchinson (1858, p. 255) has 3d at Bonny and Brass, what one cost in trade. Naanen (p. 434) takes it as 4 to the shilling, "relatively" stable to 1900, for the okpoho. It isn't entered: the rates from 1900 mix kinds, so the two would not compare. Bonny's 40 to an iron bar (1699) is a barter tariff.
+- **Leads:** Martin, _Palm Oil and Protest_ (1988): paid at Cambridge, no preview at Google Books (tried 2026-12-24). Its statistical appendix (pp. 144–160) may have a manilla series for 1931–38; the open first page has Liverpool palm oil prices only. Cd. 6427 (1912).
 - **Manilla redemption, 1 October 1948 – 31 March 1949, B:** Okpoho 3d, Okombo 1d, Abi ½d, or 4, 12 and 24 to the shilling (derived). Bell, _The Numismatist_, August 1950, p. 521. About 32½ million were
   withdrawn, at a net cost of about £284,000 (_Annual Report on Nigeria_, 1949, p. 37).
 - **Legal rates, 1904:** atorni 16, awirawu 6, abbie 12, ama-ogono 24 and perkule 4 to the shilling (_Southern Nigeria, Report for 1904_, p. 12). Abbie was 12 then and Abi 24 in 1948, so types can't be joined by name.

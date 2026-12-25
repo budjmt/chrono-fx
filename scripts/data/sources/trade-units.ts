@@ -1077,10 +1077,10 @@ const SALT: Point[] = [
 ];
 
 // ── Manillas ──────────────────────────────────────────────────────────────────
-const AINSLEY = (page: number, quote: string) =>
+const NAANEN_1993 = (page: number, quote: string) =>
 	read(
-		`Ainsley, C. (2019). Strategic Regulation of Alternative Currencies. Working paper, p. ${page}`,
-		`https://static1.squarespace.com/static/5a0650c46957da9b9b990de1/t/5dfd3af330fd8b286b5ee590/1576876790029/ainsley19+-+alt+currency.pdf#page=${page + 1}`,
+		`Naanen, B. (1993). Economy within an Economy: The Manilla Currency, Exchange Rate Instability and Social Conditions in South-Eastern Nigeria, 1900–48. Journal of African History 34 (3), p. ${page}`,
+		`https://www.jstor.org/stable/183101?seq=${page - 424}`,
 		quote
 	);
 const PRATTEN = (page: number, quote: string) =>
@@ -1097,7 +1097,7 @@ const TOBY = (page: number, quote: string) =>
 	);
 const UKANA = TOBY(94, 'Table 3: The Value of the Manillas and Tax Rate');
 const MANILLA_KIND =
-	'It is a broad average for the region, and the kind of manilla isn’t named: towns, seasons and kinds differed.';
+	'He averaged each year’s highest and lowest rates across the region, and doesn’t say which kinds of manilla they were for.';
 /** From manillas to the shilling. */
 const manillas = (
 	[from, to]: [Year, Year],
@@ -1112,23 +1112,40 @@ const manillas = (
 		...rest
 	};
 };
-/** Naanen's (1993) rates as Ainsley's figure 1 plots them: exact, from the drawing's own coordinates. */
+const FLAT = 'One figure serves 1915 to 1924, so it is no record of the market.';
+/** Naanen (1993), table 1, p. 431, read on the page image: 1900 and 1901 are from his own sources. */
 const NAANEN: [Year, Year, number, Tier, [number, number]?, string?, Citation?][] = [
-	[1902, 1902, 16, 'C'],
-	[1903, 1903, 11, 'D', [11, 11.5], 'Another graph of the same table has about 11½.'],
+	[
+		1902,
+		1902,
+		16,
+		'C',
+		undefined,
+		'It isn’t the rate of the okpoho, the largest kind, which the government fixed at four that year.',
+		NAANEN_1993(
+			434,
+			'had to fix the rate of exchange at four perekule (okpoho) manillas to the shilling in 1902'
+		)
+	],
+	[1903, 1903, 11.6, 'C'],
 	[1904, 1905, 16, 'C'],
-	[1906, 1907, 12, 'C'],
+	[
+		1906,
+		1906,
+		12,
+		'C',
+		[9, 12],
+		'In Ikot Ekpene the official rate was 12 and traders gave nine.',
+		NAANEN_1993(
+			434,
+			'traders in the district sold goods at the rate of nine manillas to the shilling'
+		)
+	],
+	[1907, 1907, 12, 'C'],
 	[1908, 1909, 10.5, 'C'],
 	[1910, 1912, 12, 'C'],
 	[1913, 1914, 10, 'C'],
-	[
-		1915,
-		1919,
-		6.5,
-		'D',
-		undefined,
-		'One figure serves 1915 to 1924, so it is no record of the market.'
-	],
+	[1915, 1919, 6.5, 'D', undefined, FLAT],
 	[
 		1920,
 		1920,
@@ -1138,108 +1155,55 @@ const NAANEN: [Year, Year, number, Tier, [number, number]?, string?, Citation?][
 		'One figure serves 1915 to 1924. In Ikot Ekpene in 1920 a silver shilling was 5, and a brass one or a note 3½.',
 		TOBY(93, '5 Manilla One silver shilling')
 	],
-	[
-		1921,
-		1924,
-		6.5,
-		'D',
-		undefined,
-		'One figure serves 1915 to 1924, so it is no record of the market.'
-	],
+	[1921, 1924, 6.5, 'D', undefined, FLAT],
 	[1925, 1925, 5.5, 'C'],
 	[1926, 1927, 6.5, 'C'],
 	[1928, 1929, 12.5, 'C', [7, 12.5], 'In Ukana it was 7.', UKANA],
-	[1930, 1930, 12.5, 'C', [8, 12.5], 'In Ukana it was 8.', UKANA]
-];
-/** Measured off Pratten's figure 3.4, but for the years his text gives (`true`). */
-const PRATTEN_RATES: [Year, Year, number, boolean, [number, number]?, string?, Citation?][] = [
-	[1931, 1931, 16.8, false, [12, 16.8], 'In Ukana it was 12.', UKANA],
-	[1932, 1932, 13.4, false],
-	[1933, 1933, 14.7, false],
-	[
-		1934,
-		1934,
-		20,
-		true,
-		undefined,
-		undefined,
-		PRATTEN(179, '1 shilling exchanged for 20 manillas in 1934')
-	],
-	[1935, 1935, 11.4, false],
+	[1930, 1930, 12.5, 'C', [8, 12.5], 'In Ukana it was 8.', UKANA],
+	[1931, 1931, 17, 'C', [12, 17], 'In Ukana it was 12.', UKANA],
+	[1932, 1932, 13.5, 'C'],
+	[1933, 1933, 15, 'C'],
+	[1934, 1934, 20, 'C'],
+	[1935, 1935, 11.5, 'C'],
 	[
 		1936,
 		1936,
 		6.5,
-		false,
+		'C',
 		[5, 6.5],
-		'His text says 5.',
+		'Another history of the region says 5.',
 		PRATTEN(179, '1 shilling was exchanged for 5 manillas')
 	],
-	[1937, 1937, 6.5, false],
-	[
-		1938,
-		1940,
-		13,
-		true,
-		undefined,
-		undefined,
-		PRATTEN(179, 'the exchange rate stood at 13 manillas to the shilling between 1938 and 1940')
-	],
-	[1941, 1941, 11.8, false],
+	[1937, 1937, 6.5, 'C'],
+	[1938, 1940, 13.5, 'C'],
+	[1941, 1941, 12, 'C'],
 	[
 		1942,
 		1942,
 		8,
-		false,
+		'C',
 		[6, 13],
 		'Within the year it went from 12 or 13 to between 6 and 8.',
 		PRATTEN(180, 'from 12–13 manillas for a shilling to 6–8 for a shilling')
 	],
-	[
-		1943,
-		1943,
-		8,
-		true,
-		undefined,
-		undefined,
-		PRATTEN(179, 'by 1943 the average exchange rate was 8 manillas per shilling')
-	],
-	[1944, 1944, 7.5, false],
+	[1943, 1943, 8, 'C'],
+	[1944, 1944, 7.5, 'C'],
 	[
 		1945,
 		1945,
 		6.5,
-		false,
+		'C',
 		[5, 6.5],
 		'It was 5 by the end of the war.',
 		PRATTEN(179, 'by the end of the war one shilling was exchanged for just 5 manillas')
 	],
-	[
-		1946,
-		1946,
-		5,
-		true,
-		undefined,
-		undefined,
-		PRATTEN(
-			258,
-			'In April 1946 the exchange rate across Ibibio country was 5 manillas to 1 shilling.'
-		)
-	],
-	[
-		1947,
-		1947,
-		5,
-		false,
-		[4, 5],
-		'At its dearest it was 4.',
-		PRATTEN(258, 'to a high of 4 in 1947')
-	],
+	[1946, 1946, 5, 'C'],
+	[1947, 1947, 5, 'C', [4, 5], 'At its dearest it was 4.', PRATTEN(258, 'to a high of 4 in 1947')],
 	[
 		1948,
 		1948,
 		4.75,
-		false,
+		'C',
 		[4, 4.75],
 		'From 1 October the government paid 3d each, 4 to the shilling.'
 	]
@@ -1277,21 +1241,15 @@ const MANILLA: Point[] = [
 	...NAANEN.map(([from, to, rate, tier, range, more, cite]) =>
 		manillas([from, to], rate, {
 			tier,
-			source: 'ainsley-2019',
+			source: 'naanen-1993',
 			...(range ? { range } : {}),
-			how: `${rate} manillas to the shilling: Naanen’s estimate (1993) from official reports, as a later paper’s graph plots it. ${more ? `${more} ` : ''}${MANILLA_KIND}`,
-			cites: [AINSLEY(17, 'to 1930 as estimated by Naanen (1993)'), ...(cite ? [cite] : [])]
-		})
-	),
-	...PRATTEN_RATES.map(([from, to, rate, stated, range, more, cite]) =>
-		manillas([from, to], rate, {
-			tier: stated ? 'C' : 'D',
-			source: 'pratten-2007',
-			...(range ? { range } : {}),
-			how: `${stated ? `${rate} manillas to the shilling, by David Pratten’s history of the region.` : `About ${rate} manillas to the shilling, measured off a graph in David Pratten’s history of the region, which redraws Naanen’s table (1993).`} ${more ? `${more} ` : ''}${MANILLA_KIND}`,
+			how: `${rate} manillas to the shilling, by Naanen’s table (1993) from official reports. ${more ? `${more} ` : ''}${MANILLA_KIND}`,
 			cites: [
+				NAANEN_1993(
+					431,
+					'the rates in the table were arrived at by calculating the averages of the highest rates and the lowest rates each year'
+				),
 				...(cite ? [cite] : []),
-				...(stated ? [] : [PRATTEN(126, 'Shilling/Manilla exchange rate')]),
 				...(from === 1948 ? [BELL] : [])
 			]
 		})
