@@ -540,7 +540,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-CWP': 'Ps.',
 			'X-VEP': '$',
 			'X-PEP': 'ps.',
-			'X-XCA': '$',
+			'X-XCA': 'ps.',
 			'X-DOS': '$',
 			'X-KER': 'Rs.',
 			'X-LVT': 'Ls',

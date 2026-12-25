@@ -1,6 +1,6 @@
 {
 	"symbol_counts": {
-		"unchecked": 57,
+		"unchecked": 58,
 		"verified": 292,
 		"uncertain": 100
 	},
@@ -8741,39 +8741,6 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:PES:S/.",
-			"kind": "symbol",
-			"currency": "PES",
-			"country": "PE",
-			"name": "Peruvian Sol (1863–1965)",
-			"symbol": "S/.",
-			"used_until": 1930,
-			"in_page_samples": false,
-			"publishers": 3,
-			"examples": [
-				{
-					"url": "https://www.gob.pe/institucion/igp/normas-legales/377232-00066-igp-1982",
-					"written": "S/. 60,000",
-					"quote": "SESENTA MIL CON 06/100 SOLES ORO ( S/. 60,000) menos los descuentos de Ley",
-					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
-				},
-				{
-					"url": "https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf",
-					"written": "S/. 428,011",
-					"quote": "veintiocho mil once millones de soles oro (S/. 428,011’) para proyectos de inversión",
-					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
-				},
-				{
-					"url": "http://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf",
-					"written": "S/. 3",
-					"quote": "TRES MILLONES DE SOLES ORO (S/. 3'000,000.00) en favor del Instituto Peruano del Deporte",
-					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
-				}
-			],
-			"status": "verified",
-			"written_instead": {}
-		},
-		{
 			"id": "symbol:PGK:K",
 			"kind": "symbol",
 			"currency": "PGK",
@@ -16232,14 +16199,14 @@
 					"quote": "to which may be added the further sums of £.10,000 in money, and £.10,000 in certificates"
 				},
 				{
-					"url": "https://archive.org/details/reportscasesadj00circgoog/page/n279",
-					"written": "£. 120",
-					"quote": "provided her with £. 120 per ann. to be paid to her for life"
+					"url": "https://archive.org/details/lawsofnorthcarol1793nort/page/n29",
+					"written": "£.800",
+					"quote": "TO his Excellency the Governor, … £.800"
 				},
 				{
-					"url": "https://archive.org/details/lawsofnorthcarol1798nort/page/n54",
-					"written": "£. 24,794",
-					"quote": "Amount carried forward, £. 24,794 4 2"
+					"url": "https://archive.org/details/impartialrelatio00husb/page/n69",
+					"written": "£ 1",
+					"quote": "£ 1 14 6"
 				}
 			],
 			"status": "verified",
@@ -16506,47 +16473,34 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-XCA:$",
+			"id": "symbol:X-XCA:ps.",
 			"kind": "symbol",
 			"currency": "X-XCA",
 			"country": "GT",
 			"name": "Central American peso",
-			"symbol": "$",
+			"symbol": "ps.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 4,
+			"publishers": 3,
 			"examples": [
 				{
-					"url": "https://archive.org/details/acollectionofpam00fern/page/n142",
-					"written": "$50,000",
-					"quote": "en clase de prestados los $50,000 que ella le debia"
+					"url": "https://archive.org/details/gac17unseguat/page/n8",
+					"written": "8 ps.",
+					"quote": "Harina, á 8 ps. 4 rs."
 				},
 				{
-					"url": "https://archive.org/details/nocionesdederec01arrigoog/page/n288",
-					"written": "$ 2,200",
-					"quote": "$ 2,200"
+					"url": "https://archive.org/details/gacetad53unseguat/page/n9",
+					"written": "4,280 ps.",
+					"quote": "Esta valuada en 4,280 ps. 2 rs"
 				},
 				{
-					"url": "https://archive.org/details/leyeselsalva00elsguat/page/n647",
-					"written": "$200",
-					"quote": "que deducidos de los $200 dan $196"
+					"url": "https://archive.org/details/larevistaperiodi651unguat/page/n29",
+					"written": "25 ps.",
+					"quote": "tiene de dotacion 25 ps. mensuales"
 				}
 			],
 			"status": "verified",
-			"written_instead": {
-				"ps.": [
-					{
-						"url": "https://archive.org/details/gac17unseguat/page/n8",
-						"written": "8 ps.",
-						"quote": "Harina, á 8 ps. 4 rs."
-					},
-					{
-						"url": "https://archive.org/details/gacetad53unseguat/page/n9",
-						"written": "4,280 ps.",
-						"quote": "Esta valuada en 4,280 ps. 2 rs"
-					}
-				]
-			}
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:X-UYN:$",
@@ -16697,7 +16651,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/annualdepartmen1902stra_0/page/n8",
@@ -16705,14 +16659,14 @@
 					"quote": "The Revenue from Fines and Forfeitures during 1902 was $353.01 and that from Fees of Office and Miscellaneous Items $125.20."
 				},
 				{
-					"url": "https://archive.org/details/journalofstra15161885roya/page/n378",
-					"written": "$12.50",
-					"quote": "the amount of the majority of these fines is $12.50"
+					"url": "https://archive.org/details/lawbreakersinchu00unse/page/n6",
+					"written": "$4,800",
+					"quote": "The Colonial Chaplain of Singapore draws $4,800 per annum"
 				},
 				{
-					"url": "https://archive.org/details/journalofstra17181886roya/page/n286",
-					"written": "$500",
-					"quote": "indebted for a grant of $500 for the year 1887"
+					"url": "https://archive.org/details/minutesofsession1910meth/page/n9",
+					"written": "$3,685.00",
+					"quote": "$3,685.00"
 				}
 			],
 			"status": "verified",
@@ -16752,7 +16706,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/libroamarillode05extegoog/page/n78",
@@ -16760,14 +16714,14 @@
 					"quote": "una pérdida de $ 10.000"
 				},
 				{
-					"url": "https://archive.org/details/documentosparala00guzm/page/n77",
-					"written": "$200",
-					"quote": "es necesario que se le manden $200"
+					"url": "https://archive.org/details/informedadoalgob00vill/page/n19",
+					"written": "$ 12.000",
+					"quote": "Se le anticiparon $ 12.000"
 				},
 				{
-					"url": "https://archive.org/details/documentosparal09unkngoog/page/n525",
-					"written": "$ 62.42,786",
-					"quote": "El valor de cueros exportados fué de $ 62.42,786"
+					"url": "https://archive.org/details/libroamarillode09extegoog/page/n154",
+					"written": "$ 2.290",
+					"quote": "Al colegio de Barcelona … $ 2.290"
 				}
 			],
 			"status": "verified",
@@ -17180,15 +17134,25 @@
 			"symbol": "карб.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
-					"url": "https://archive.org/details/vidrodzhennianat01vynnuoft/page/n232",
-					"written": "200.000 карб.",
-					"quote": "асіґнує на її потреби 200.000 карб."
+					"url": "https://archive.org/details/tini-mynuloho-klym-polishchuk-1919/page/n136",
+					"written": "5 карб.",
+					"quote": "Ціна 5 карб."
+				},
+				{
+					"url": "https://archive.org/details/revucky1/page/n307",
+					"written": "12 карб.",
+					"quote": "Ціна 12 карб."
+				},
+				{
+					"url": "https://archive.org/details/zbirnykzakonivip00ukra/page/n20",
+					"written": "15 карб.",
+					"quote": "добові по 15 карб."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17273,6 +17237,62 @@
 			],
 			"status": "verified",
 			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-EAF:Fls.",
+			"kind": "symbol",
+			"currency": "X-EAF",
+			"country": "KE",
+			"name": "East African florin",
+			"symbol": "Fls.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/practicalcoffeep00spro/page/n23",
+					"written": "Fls. 25/",
+					"quote": "Purchase of 30,000 coffee plants at Fls. 25/- per 1,000"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITO:onʒ",
+			"kind": "symbol",
+			"currency": "X-ITO",
+			"country": "IT",
+			"name": "Sicilian onza",
+			"symbol": "onʒ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 0,
+			"examples": [],
+			"status": "unchecked",
+			"written_instead": {
+				"popolazioni ": [
+					{
+						"url": "https://archive.org/details/bub_gb_9Kxj1judSfMC/page/n49",
+						"written": "onʒ",
+						"quote": "popolazioni ad on7 sedici , e on7 diciotto la Salma"
+					}
+				],
+				"soldo di on7": [
+					{
+						"url": "https://archive.org/details/bub_gb_0mqUAi08jb0C/page/n37",
+						"written": "onʒ",
+						"quote": "soldo di on7 due al mese"
+					}
+				],
+				"è fissata ad": [
+					{
+						"url": "https://archive.org/details/bub_gb_hZapWQGfkgMC/page/n122",
+						"written": "onʒ",
+						"quote": "è fissata ad annue on7 480,000"
+					}
+				]
+			}
 		}
 	],
 	"project": "ChronoFX currency image and data audit",

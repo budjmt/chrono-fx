@@ -12350,12 +12350,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	'X-XCA': {
-		position: 'before',
-		space: false,
+		position: 'after',
+		space: true,
 		cite: read(
-			'A collection of pamphlets on the Medina and Tinoco affair (San José and Alajuela, Costa Rica, 1868), image 142',
-			'https://archive.org/details/acollectionofpam00fern/page/n142',
-			'en clase de prestados los $50,000 que ella le debia'
+			'La Revista (Sociedad Económica, Guatemala), 18 February 1847, a schoolteacher’s pay; image 29',
+			'https://archive.org/details/larevistaperiodi651unguat/page/n29',
+			'tiene de dotacion 25 ps. mensuales'
 		)
 	},
 	'X-LRL': {
@@ -14714,14 +14714,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: [
 			read(
-				'Memorandum del general Guzmán Blanco, in Documentos para la historia (Caracas, La Opinión Nacional, 1875), image 77',
-				'https://archive.org/details/documentosparala00guzm/page/n77',
-				'es necesario que se le manden $200'
+				'Informe dado al gobierno sobre los actos de la Comisión mixta (Caracas, La Concordia, 1868), p. 10',
+				'https://archive.org/details/informedadoalgob00vill/page/n19',
+				'Se le anticiparon $ 12.000'
 			),
 			read(
-				'Documentos para la historia de la vida pública del Libertador, vol. 9 (Caracas, La Opinión Nacional, 1875–77), exports, image 525',
-				'https://archive.org/details/documentosparal09unkngoog/page/n525',
-				'El valor de cueros exportados fué de $ 62.42,786'
+				'Libro amarillo de la República de Venezuela (1858), money for the national colleges, 6 February 1858, p. 150',
+				'https://archive.org/details/libroamarillode09extegoog/page/n154',
+				['Al colegio de Barcelona', '$ 2.290']
 			)
 		]
 	},
@@ -14734,23 +14734,13 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	'X-XCA': {
-		symbol: '$',
+		symbol: 'ps.',
 		cite: read(
-			'A collection of pamphlets on the Medina and Tinoco affair (San José and Alajuela, Costa Rica, 1868), image 142',
-			'https://archive.org/details/acollectionofpam00fern/page/n142',
-			'en clase de prestados los $50,000 que ella le debia'
+			'La Revista (Sociedad Económica, Guatemala), 18 February 1847, a schoolteacher’s pay; image 29',
+			'https://archive.org/details/larevistaperiodi651unguat/page/n29',
+			'tiene de dotacion 25 ps. mensuales'
 		),
 		also: [
-			read(
-				'Nociones de derecho jurisdiccional civil y criminal (San Salvador, 1868), a cathedral’s salaries, image 288',
-				'https://archive.org/details/nocionesdederec01arrigoog/page/n288',
-				'$ 2,200'
-			),
-			read(
-				'Leyes (San Salvador, 1861), a note on import duty, image 647',
-				'https://archive.org/details/leyeselsalva00elsguat/page/n647',
-				'que deducidos de los $200 dan $196'
-			),
 			read(
 				'Gaceta de Guatemala, August 1854, food prices; image 8',
 				'https://archive.org/details/gac17unseguat/page/n8',
@@ -14762,7 +14752,7 @@ export const CITED_SYMBOLS: Record<
 				'Esta valuada en 4,280 ps. 2 rs'
 			)
 		],
-		note: 'Guatemala’s gazette of 1854–55 writes “ps.” after the amount.'
+		note: 'After the amount. Costa Rica’s accounts for 1851, printed in New York, have “$”, as does Central American print of the 1860s.'
 	},
 	'X-DOS': {
 		symbol: '$',
@@ -14817,7 +14807,7 @@ export const CITED_SYMBOLS: Record<
 				'è fissata ad annue on7 480,000'
 			)
 		],
-		note: 'An old short z with a tail, which Sicilian printers set with a figure 7: “on7”. Shown here as onʒ, so that it isn’t read as part of the amount.'
+		note: 'An old short z with a tail, which Sicilian printers set with a figure 7: “on7”. Shown here as onʒ, so that it isn’t read as part of the amount. The index of 1840 gives laws of earlier years.'
 	},
 	'X-MEP': {
 		symbol: 'perp.',
@@ -15908,14 +15898,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: [
 			read(
-				'Journal of the Straits Branch of the Royal Asiatic Society, nos. 15–16 (Singapore, 1885), image 378',
-				'https://archive.org/details/journalofstra15161885roya/page/n378',
-				'the amount of the majority of these fines is $12.50'
+				'Law-breakers in the Church (letters reprinted from the Singapore Free Press, 1899), a chaplain’s pay; image 6',
+				'https://archive.org/details/lawbreakersinchu00unse/page/n6',
+				'The Colonial Chaplain of Singapore draws $4,800 per annum'
 			),
 			read(
-				'Journal of the Straits Branch of the Royal Asiatic Society, nos. 17–18 (Singapore, 1887), report of the council, image 286',
-				'https://archive.org/details/journalofstra17181886roya/page/n286',
-				'indebted for a grant of $500 for the year 1887'
+				'Minutes of the Malaysia Conference of the Methodist Episcopal Church (Singapore, Methodist Publishing House, 1920), collections; image 9',
+				'https://archive.org/details/minutesofsession1910meth/page/n9',
+				'$3,685.00'
 			)
 		]
 	},
@@ -16105,14 +16095,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: [
 			read(
-				'Reports of Cases Adjudged in the Superior Courts of Law and Equity of the State of North-Carolina (Halifax, N.C., 1799), image 279',
-				'https://archive.org/details/reportscasesadj00circgoog/page/n279',
-				'provided her with £. 120 per ann. to be paid to her for life'
+				'The laws of North-Carolina, session of December 1793, p. 30, salaries for 1794',
+				'https://archive.org/details/lawsofnorthcarol1793nort/page/n29',
+				['TO his Excellency the Governor,', '£.800']
 			),
 			read(
-				'The Laws of North-Carolina (Newbern, 1798), public accounts, image 54',
-				'https://archive.org/details/lawsofnorthcarol1798nort/page/n54',
-				'Amount carried forward, £. 24,794 4 2'
+				'Herman Husband, An impartial relation (North Carolina, 1770), a blacksmith’s account; image 69',
+				'https://archive.org/details/impartialrelatio00husb/page/n69',
+				'£ 1 14 6'
 			)
 		],
 		note: 'The same page also writes “320l. each”, the pound after the amount.'
@@ -16705,7 +16695,8 @@ export const CITED_SYMBOLS: Record<
 			'Practical coffee planting (Nairobi, Caxton (B.E.A.) Printing and Publishing, 1922), costs of a large estate, first year',
 			'https://archive.org/details/practicalcoffeep00spro/page/n23',
 			'Purchase of 30,000 coffee plants at Fls. 25/- per 1,000'
-		)
+		),
+		note: 'The book is of 1922, the year after the shilling replaced the florin; its costs are still in florins.'
 	},
 	'X-FRM': {
 		symbol: 'liv.',
@@ -17235,7 +17226,8 @@ export const CITED_SYMBOLS: Record<
 			'Sloboden pečat (Skopje), fuel prices, December 2026',
 			'https://www.slobodenpecat.mk/fuel-prices/',
 			'Дизел 87,5 ден/л'
-		)
+		),
+		note: 'Today’s denar has the same abbreviation; the price of 2026 shows it beside an amount.'
 	},
 	MZM: {
 		symbol: 'MT',
@@ -19187,10 +19179,23 @@ export const CITED_SYMBOLS: Record<
 	'X-UAN': {
 		symbol: 'карб.',
 		cite: read(
-			'V. Vynnychenko, Відродження нації, vol. 1 (Kyiv and Vienna, Dzvin, 1920), a provincial grant to the Central Rada, image 232',
-			'https://archive.org/details/vidrodzhennianat01vynnuoft/page/n232',
-			'асіґнує на її потреби 200.000 карб.'
-		)
+			'Klym Polishchuk, Тіні минулого (Kyiv, Siaivo, 1919), the price of a book of 1919; image 136',
+			'https://archive.org/details/tini-mynuloho-klym-polishchuk-1919/page/n136',
+			'Ціна 5 карб.'
+		),
+		also: [
+			read(
+				'D. Revutsky, Українські думи та пісні історичні (Kyiv, 1919), back cover, the price; image 307',
+				'https://archive.org/details/revucky1/page/n307',
+				'Ціна 12 карб.'
+			),
+			read(
+				'Збірник законів і постанов Українського Правительства (laws of the Hetman and the Directory, compiled by I. Khrapko, Vienna, 1919), p. 19',
+				'https://archive.org/details/zbirnykzakonivip00ukra/page/n20',
+				'добові по 15 карб.'
+			)
+		],
+		note: 'The word is карбованець; the notes write it in full.'
 	}
 };
 
