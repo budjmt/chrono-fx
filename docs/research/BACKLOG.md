@@ -831,7 +831,7 @@ García Repetto (2004), read off Zunino's chart (2009, p. 28). Evidence and chec
 
 **Estonia by month, 2026-12-25, Claude Code** (commits `R-014: …`). Evidence: m0-data-sources.md, 2026-12-25, "The Estonian mark, by month".
 
-- **Closed:** Estonia 1919 (43.3, D), with the months of 1919–24; 1920–27 now from Tallinn. The three Baltic currencies' 1940 is New York's average. Their 1941 is official and nominal (D), for the user's decision.
+- **Closed:** Estonia 1919 (43.3, D), with the months of 1919–24; 1920–27 now from Tallinn. The three Baltic currencies' 1940 is New York's average. Their 1941 is official and nominal (D); the user decided on 2026-12-25 to keep it.
 - **Could follow:** _Eesti Statistika_ has Tallinn's retail prices by month for 1921–22, a cost-of-living index from 1922, and exchange rates by the day from 1922. The app has no Estonian prices of those years.
 - **Dead ends:** dspace.ut.ee didn't answer on 25 December either; the exchange committee's report would now only be a check. dea.digar.ee and pinigumuziejus.lt test for bots and were left alone; www.digar.ee answers.
 
