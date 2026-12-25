@@ -2310,12 +2310,6 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s krone to the dollar in 1914 and 1945, the central bank’s averages for years the other sources leave out. Oslo quoted the dollar from September 1914.'
 	},
-	'riofrio-1927': {
-		group: 'fx',
-		tier: 'C',
-		context:
-			'Ecuador’s sucre from 1914 to 1920, when its notes couldn’t be exchanged for gold: a yearly index of the dollar’s price, turned into sucres by the prices the author gives for two of the years.'
-	},
 	'bcb-historia-monetaria': {
 		group: 'fx',
 		tier: 'C',

@@ -1,6 +1,5 @@
 currency,years,status,best_source,what_was_found
-PES/X-PEL,1915-1918,open,"Compendio de Historia Económica del Perú vol. IV (BCRP), table of the rate on New York, 1902-1930","needs a browser: the PDF and the open library's copy refuse scripts, and the BCRP's own series pages list the years without values. Only yearly highs and lows seen, in search extracts, not citable"
-VEB,1915-1919,open,"Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts)","one figure seen in a search extract, 4.32 in April 1918, unread"
+VEB,1915-1917,open,"Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts)","one figure seen in a search extract, 4.32 in April 1918, unread"
 ISJ,1922-1925,open,"Statistics Iceland: Official selling rates of foreign exchange 1922-81, in Economic Statistics (Central Bank of Iceland), October 1979 p. 19 and November 1993 p. 20, on timarit.is","needs a browser: timarit.is refuses scripts. Mid-June 1922 was 6.03 to the dollar; 22.15 to the pound from October 1925"
 BOL,1900-1904,open,"Historia monetaria de Bolivia vol. 2 (no rate given)","silver boliviano before the law of 30 November 1904"
 COP,1900-1904,open,not found,"paper money of the Thousand Days' War is listed separately; no rate for the coin peso"

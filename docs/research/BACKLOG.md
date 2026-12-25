@@ -52,7 +52,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | blocked    | Claude Code |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | blocked    | Claude Code |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open       | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | done       | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
@@ -193,9 +193,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | done       | Claude Code | R-043                                        |
 | [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | blocked    | Claude Code | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
-| [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
-| [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | handed-off | Claude Code |                                              |
-| [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | handed-off | Claude Code | R-152                                        |
+| [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | done       |             | R-113                                        |
+| [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | done       | Claude Code |                                              |
+| [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | done       | Claude Code | R-152                                        |
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | open       |             |                                              |
 
@@ -745,13 +745,13 @@ schedules.
 - **Remains:** the gaps marked open in [the list for 1945–49](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1945-49.csv), each with its best source. Chile, Croatia,
   Madagascar and occupied Burma in 1945 had one search each on 2026-12-24, without a year's rate. The 1948 footnote on Bulgaria's clearing rates (West German yearbook 1955, p. 369, note 9) isn't in a note.
 
-**More of it 2026-12-24 by Claude Code** (commit `R-014: 97 years …`): 97 years of rates in 51 currencies between 1900 and 1951, and Austria's 1920 corrected from 516 to 227 kronen. Evidence: m0-data-sources.md, 2026-12-24,
+**More of it 2026-12-24 by Claude Code** (commit `R-014: …`): 72 years of rates in 48 currencies between 1900 and 1951, and Austria's 1920 corrected from 516 to 227 kronen. Evidence: m0-data-sources.md, 2026-12-24,
 "Exchange rates of 1900–51 that no database has".
 
 - **Still open:** [the list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv), with what was found for each. Chile, Madagascar, Norway, Greece, Romania's leu of 1947 and the CFA and CFP francs are now filled.
-- **Needs a browser (the sites refuse scripts):** Peru 1915–18 (_Compendio de Historia Económica del Perú_, vol. IV, the table of the rate on New York, 1902–1930; [BCRP](https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/4-economia-de-la-primera-centuria-independiente.pdf)) and Iceland
-  1922–25 ([Economic Statistics, October 1979, p. 19](https://timarit.is/page/8042231)).
-- **Not found:** Venezuela 1915–19, Serbia 1914–20, Romania 1915–18, Austria-Hungary 1918, Hungary 1919–20, Estonia 1918–20 and Morocco 1914–20.
+- **Peru 1915–18, Ecuador 1914–20 and Venezuela 1918–19** came in with R-136.
+- **Dead end:** Iceland 1922–25 in [Economic Statistics, October 1979](https://timarit.is/page/8042231). Read in a browser on 2026-12-24: its table of exchange rates (p. 17) starts in 1972. The issue of November 1993 (p. 20) wasn’t opened.
+- **Not found:** Venezuela 1915–17, Serbia 1914–20, Romania 1915–18, Austria-Hungary 1918, Hungary 1919–20, Estonia 1918–20 and Morocco 1914–20.
 
 **Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
 the calculation of troops' pay" and says "no real rate of exchange yet exists" (16th report, printed p. 36). The other open rows of the list weren't searched again; most have only one day's or a nominal rate.
@@ -6622,7 +6622,7 @@ P2 · Suited to: Claude Code · Origin: [R-151](#r-151) and [R-007](#r-007) (202
 - **Question:** where else does Clio Infra have its yearly inflation a year early or late, and does the app use those years?
 - **Acceptance:** S1–S5; each suspect compared with an independent index at lags of −1, 0 and +1 years; a fix only where one lag fits and its own year doesn’t.
 
-**Handed over 2026-12-24 by Claude Code** (commit `R-156: …`), in `sources/clio-redated.ts` and `CLIO_REPLACED`. Correlations are of yearly changes, in Clio’s own year and one year away.
+**Done 2026-12-24 by Claude Code** (commit `R-156: …`), in `sources/clio-redated.ts` and `CLIO_REPLACED`. Correlations are of yearly changes, in Clio’s own year and one year away.
 
 | Economy            | Clio’s years | Own year → moved | Against                                           | What was done                                         |
 | ------------------ | ------------ | ---------------- | ------------------------------------------------- | ----------------------------------------------------- |
@@ -6650,7 +6650,7 @@ P3 · Suited to: Claude Code · Origin: [R-152](#r-152) (2026-12-24)
 - **Question:** does the Valencian lliura deserve prices of its own?
 - **Acceptance:** S1–S5; a citable series in the kingdom’s own money; no join to Spain’s.
 
-**Handed over 2026-12-24 by Claude Code** (commit `R-157: …`), in `sources/valencia-prices.ts`: yes. The economy is `ES-VC`, “Kingdom of Valencia”, used by `X-ESV` alone.
+**Done 2026-12-24 by Claude Code** (commit `R-157: …`), in `sources/valencia-prices.ts`: yes. The economy is `ES-VC`, “Kingdom of Valencia”, used by `X-ESV` alone.
 
 - **Source:** Robert Allen’s workbook of Hamilton’s prices, [archived](https://web.archive.org/web/20120401231149/http://www.nuffield.ox.ac.uk/users/Allen/studer/valencia.xls), section A4, column “NEW CPI” in diners. It states no licence; its figures are cited as facts.
 - **Checked:** the original prices are in diners in every period, so the silver the workbook interpolates after 1650 cancels out. Its weights aren’t stated; a fit to its own columns reproduces

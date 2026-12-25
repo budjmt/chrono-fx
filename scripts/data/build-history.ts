@@ -276,7 +276,6 @@ const SHORT: Record<string, string> = {
 	'pwt-xr': 'the Penn World Table',
 	'lin-2013': 'Lin (2013)',
 	'norges-bank-fx': 'Norges Bank',
-	'riofrio-1927': 'Riofrío (1927)',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',

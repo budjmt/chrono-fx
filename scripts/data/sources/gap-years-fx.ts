@@ -80,23 +80,6 @@ const LITAS_1924 = [
 const LON = 'League of Nations’ table of monthly rates on New York (p. 116)';
 
 /**
- * E. Riofrío's index of the dollar's price in Ecuador, 1913 = 100 (p. 120; p. 107 has the same, with 104 for
- * 1919). He gives the price itself for two years, 2.08 sucres in 1914 and 2.41 in 1918 (p. 101), which put
- * 1913 at 2.039 and 2.042: the mean is used. New York's 4.27 for 1922 is 7% above his 195.
- */
-const ECUADOR: Record<number, number> = {
-	1914: 102,
-	1915: 106,
-	1916: 113,
-	1917: 121,
-	1918: 118,
-	1919: 103.8,
-	1920: 120
-};
-const SUCRES_1913 = mean([2.08 / 1.02, 2.41 / 1.18]);
-const RIOFRIO = book('riofrio-1927', 101, 'en 1918 se cotizó a $ 2,41');
-
-/**
  * Bolivianos to the pound, measured on a chart (gráfico 2.1, p. 82) that prints no figures. It is a drawing, not a
  * scan, so the bars' heights are exact: 111.73 points for 18. Checks: 15.16 for 1922, where the text has 15.24, and
  * within 1% of the rates the app has for 1911–13.
@@ -262,15 +245,7 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		source: 'lon-fx-1942-44',
 		tier: 'C',
 		note: 'The official rate from November 1944, when this drachma began: 150 to the dollar, 600 to the pound (p. 201).'
-	},
-	...Object.entries(ECUADOR).map(([y, index]) => ({
-		id: 'ECS',
-		year: Number(y),
-		value: (index / 100) * SUCRES_1913,
-		source: 'riofrio-1927',
-		tier: 'C' as Tier,
-		note: `Derived from a yearly index of the dollar’s price, ${index} (1913 = 100), at the 2.04 sucres that the author’s prices for 1914 and 1918 imply. ${citeText(RIOFRIO)}`
-	}))
+	}
 ];
 
 /** Bolivia's rates to the pound, applied to the pound's dollar rate. */
@@ -285,6 +260,5 @@ export const GAP_YEARS_CROSS = Object.entries(BAR_POINTS).map(([y, points]) => (
 }));
 
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
-	{ label: 'ECS 1914–20, the dollar’s price', cite: RIOFRIO },
 	{ label: 'BOL 1914–19, the chart’s source', cite: BOLIVIA }
 ];

@@ -6247,13 +6247,6 @@ export const BOOKS = {
 		file: '.cache/books/un-syb-1948.pdf',
 		offset: 1
 	},
-	// R-014. The page numbers run unevenly through the scan, so quotes are looked for anywhere.
-	'riofrio-1927': {
-		citation:
-			'Riofrío V., E. (1927). La circulación, los precios y el cambio en el Ecuador de 1913 a 1927. Anales de la Universidad Central del Ecuador, 39(261), 94–124',
-		url: 'https://revistadigital.uce.edu.ec/index.php/anales/article/view/7794',
-		file: '.cache/books/riofrio-1927.pdf'
-	},
 	'bcb-historia-monetaria-t2': {
 		citation:
 			'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: Del régimen monetario liberal al nuevo modelo económico, 1875–2013',

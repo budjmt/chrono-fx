@@ -6035,21 +6035,6 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx'
 		}
 	},
-	'riofrio-1927': {
-		id: 'riofrio-1927',
-		name: 'Riofrío (1927), an index of the dollar’s price in Ecuador, 1913–1927',
-		url: 'https://revistadigital.uce.edu.ec/index.php/anales/article/view/7794',
-		license: 'Universidad Central del Ecuador, open access; figures cited with attribution',
-		ref: {
-			type: 'report',
-			author: 'Riofrío V., E.',
-			date: '1927',
-			title: 'La circulación, los precios y el cambio en el Ecuador de 1913 a 1927',
-			container: 'Anales de la Universidad Central del Ecuador',
-			detail: '39(261), pp. 101, 107 and 120',
-			url: 'https://revistadigital.uce.edu.ec/index.php/anales/article/view/7794'
-		}
-	},
 	'bcb-historia-monetaria': {
 		id: 'bcb-historia-monetaria',
 		name: 'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: bolivianos to the pound, 1911–1929',
