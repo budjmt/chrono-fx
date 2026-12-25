@@ -1218,6 +1218,22 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
 - **Could follow:** ECOS has the index itself, with 2010, quarters and groups of goods. Its interface needs a key, which the user would have to ask for.
 - **Status:** still `blocked`, for the Falklands and Saint Helena ([OUTREACH](OUTREACH.md) 1 and 2) and East Germany 1981–84 and early 1990.
 
+**Searched online again, 2026-12-25, Claude Code** (commit `R-021: …`): no data changed.
+
+- **Saint Helena from 2012, a decision for the user:** letter 2 may not be needed. No terms of use were found that forbid reuse, and none that allow it. Read: the government's home, contact and privacy pages, the statistics pages, the workbook
+  ([Inflation-12.xlsx](https://www.sainthelena.gov.sh/documents/Inflation-12.xlsx)), three bulletins and the statistics strategy. The only notice is the footer "© St Helena Government 2025". The Statistics Ordinance, s. 7(1), says statistics
+  "may be published by the Commissioner … in such manner as he may determine".
+  - The project cites other such sources as "No terms found; facts cited, with short quotes". On that basis 2012–23 could go in at B, as yearly means of the government's quarters, joined to the UN run at 2011 ([ISLANDS-HANDOFF](investigations/R-021-economies-without-prices/ISLANDS-HANDOFF.md)); 2024 is left out, as its basket changed.
+  - It is a whole series rather than single figures, so it wasn't added. Recommended: add it, and send the letter as a courtesy.
+- **The Falklands from 2004:** letter 1 is still needed. The [terms](https://www.gov.fk/terms-and-conditions/), read again, haven't changed: "You may view, download, and print content for personal, non-commercial use only. Any other use requires written permission."
+  Also searched: the _Monthly Bulletin of Statistics_ for 1989–91 and 2003–08 (scan text only). It prints Stanley's yearly index to 2002, and drops the place by October 2005. The UN yearbooks of 2012 and 2013 have no consumer price table in their text.
+  - **Unread lead:** a study of small islands' price indices for the Norfolk Island council ([February 2022](https://www.nirc.gov.au/files/assets/public/v/1/economic-development/documents/dpp___nirc___retail_price_monitoring___preliminary_learnings_from_case_studies___february_2022.pdf); 403 to scripts). It may print a few yearly rates.
+- **East Germany 1981–84:** still no yearly household index. Heske, _Volkswirtschaftliche Gesamtrechnung DDR 1950–1989_ ([2009](https://d-nb.info/1186850698/34), CC BY 4.0), has consumer prices by groups of goods for 1970, 1975, 1980, 1985 and 1989 only (table 67, p. 157). It says the old index was replaced
+  as "offensichtlich unreal" (p. 156), which supports the index used.
+  - **For early 1990, the exact item:** Statistisches Amt der DDR, series "Reihe Preise", _Preisindex für die Lebenshaltung_, nos. 1–17, May 1990 to March 1991 (cited by Heske), in a library.
+  - **Unread lead for 1981–84:** Heske, _Historical Social Research_, supplement 17 (2005): private consumption 1970–2000, perhaps in current and constant prices. Its old address no longer answers, and no copy was found.
+- **Proposed status:** `blocked` for the Falklands and East Germany; Saint Helena waits for the user's decision.
+
 <a id="r-022"></a>
 
 ### R-022 · IMF WEO prices left out for disagreement

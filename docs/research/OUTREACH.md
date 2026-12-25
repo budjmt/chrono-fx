@@ -61,6 +61,8 @@ To the Policy and Economic Development Unit. Fill in the sender before sending.
 
 ### 2. Saint Helena Government (drafted 2026-12-24)
 
+**Perhaps not needed (2026-12-25).** No terms of use were found, for or against reuse. The user decides whether to cite the figures without asking ([BACKLOG R-021](BACKLOG.md#r-021)).
+
 To the Statistics Office. Fill in the sender before sending.
 
 > Subject: Permission to republish yearly averages of the Saint Helena Consumer Price Index

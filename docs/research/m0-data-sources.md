@@ -589,6 +589,9 @@ Nations publication): the Falklands' 2003 from the 52nd issue (table 33, p. 389)
 the 56th issue (2011, table 28, p. 283), chained at 2002 and 2008. Tier B; Saint Helena's match the government's
 annual means within 0.1 points. Later issues and the _Monthly Bulletin_ carry neither island.
 
+**Terms, read again 2026-12-25:** the Falklands' site allows "personal, non-commercial use only". Saint Helena's site and workbook state no terms, only "© St Helena Government 2025"; whether to cite its index from 2012 is the user's decision
+([BACKLOG R-021](BACKLOG.md#r-021)).
+
 ### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
 
 **Istat, _Il valore della moneta in Italia dal 1861 al 2025_** (https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf),
