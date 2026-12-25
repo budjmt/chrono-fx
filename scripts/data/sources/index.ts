@@ -6725,6 +6725,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/liberia-1892_1907-02_30'
 		}
 	},
+	'lombard-1911': {
+		id: 'lombard-1911',
+		name: 'Lombard, La Banque d’État du Maroc (1911): the hassani, the Spanish peseta and the franc, 1891–1909',
+		url: 'https://archive.org/details/IA41534915_0004',
+		license: 'Doctoral thesis; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Lombard, A.',
+			date: '1911',
+			title: 'La Banque d’État du Maroc',
+			detail: 'doctoral thesis, pp. 32–34 and 118–120',
+			publisher: 'Montpellier',
+			url: 'https://archive.org/details/IA41534915_0004'
+		}
+	},
 	'schurz-1921': {
 		id: 'schurz-1921',
 		name: 'Schurz, Bolivia: A Commercial and Industrial Handbook: the boliviano in London, 1911–1919',

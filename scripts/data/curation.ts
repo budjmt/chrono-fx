@@ -7898,12 +7898,13 @@ export const FX_PEGS: Peg[] = [
 		])
 	},
 	{
+		// From 1892 it fell with the Spanish peseta, then on its own: sources/gap-years-r014.ts.
 		id: 'X-MAR',
 		to: 'X-FRR',
 		ratio: 1 / 5,
-		years: [1882, 1913],
+		years: [1882, 1891],
 		tier: 'C',
-		note: 'Derived from a fixed rate. Before the First World War the Moroccan rial was worth 5 French francs; the years are those of the rial before the war, as the article gives no start.',
+		note: 'Its nominal rate. Before the First World War the Moroccan rial was reckoned at 5 French francs, and Spanish silver, which passed beside it at the same value, was still near par in 1891. The article gives no start; the years are the rial’s first.',
 		cite: wiki(
 			'Moroccan franc',
 			'Before the first World War, the Moroccan rial was worth 5 French francs.'
@@ -9803,18 +9804,14 @@ export const FX_PEGS: Peg[] = [
 		note: 'The rate the German occupiers forced: 1 mark was legal tender for 1.25 francs, taken to the dollar at the mark’s rate in Berlin. New York quoted no rate for Belgium. After the Armistice Belgium itself bought the marks at 1.25 (vol. II).',
 		cite: book('lon-memorandum-1926', 18, 'forced legal tender at the rate of')
 	},
-	...(
-		[
-			[1917, 1.33],
-			[1918, 1.4285]
-		] as const
-	).map(([year, ratio]): Peg => ({
+	{
+		// 1917 has the unforced rate in France: sources/gap-years-r014.ts.
 		id: 'X-ROE',
 		to: 'X-DEP',
-		ratio,
-		years: [year, year],
+		ratio: 1.4285,
+		years: [1918, 1918],
 		tier: 'D',
-		note: `The rate the German occupiers forced in Bucharest: ${ratio} lei to the mark, taken to the dollar at the mark’s rate in Berlin. Nominal, as little was traded. The source gives no day: 1.33 from early in the occupation, which began in late 1916, and 1.4285 a year later, so the years are inferred. It didn’t hold in unoccupied Moldavia.`,
+		note: 'The rate the German occupiers forced in Bucharest: 1.4285 lei to the mark, taken to the dollar at the mark’s rate in Berlin. Nominal, as little was traded. The source gives no day, only that it came a year after an earlier rate of 1.33, so the year is inferred. It didn’t hold in unoccupied Moldavia.',
 		cite: read(
 			'Bălan, I. (2020). The Advantages of a Private and Independent Central Bank. Piața Financiară, 24 April 2020, after C. Băicoianu (1919)',
 			'https://www.piatafinanciara.ro/?p=23216',
@@ -9823,14 +9820,14 @@ export const FX_PEGS: Peg[] = [
 				'One year later, the official devaluation was pushed to 1.4285 lei/mark'
 			]
 		)
-	})),
+	},
 	{
 		id: 'X-MAR',
 		to: 'X-FRR',
 		ratio: 1 / 5,
 		years: [1918, 1919],
 		tier: 'D',
-		note: 'The official rate, five French francs to the rial (a peseta to the franc), fixed on 8 October 1917 and given up in October 1919, when silver had risen; for 1919 it covers January to October. The source says that the “dollar” was made equal to the franc: read here as the peseta, a fifth of it, as the rial was worth about five francs before and its silver far more than one. Taken to the dollar at the franc’s rate.',
+		note: 'The official rate, five French francs to the rial (a peseta to the franc), fixed on 8 October 1917 and given up in October 1919, when silver had risen; for 1919 it covers January to October. The source says that the “dollar” was made equal to the franc, but it was the peseta hassani, a fifth of the rial (Sidbon Beyda, 1921, p. 58). Taken to the dollar at the franc’s rate.',
 		cite: read(
 			'The Statesman’s Year-Book 1922, Morocco, p. 1115',
 			'https://archive.org/details/in.ernet.dli.2015.110060',

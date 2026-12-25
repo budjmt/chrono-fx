@@ -1,12 +1,12 @@
 /**
- * Serbia 1914–18, Romania 1915–17 and Morocco 1914–17 and 1920, from doctoral theses and studies of the 1920s
+ * Serbia 1914–18, Romania 1915–17 and Morocco 1892–1917 and 1920, from doctoral theses and studies of the 1920s
  * (R-014, 2026-12-25; docs/research/m0-data-sources.md). Read on the page images.
  *
  * What kind of rate each is, as few were quoted on an exchange:
  * - Serbia: gold par (1914); the premium on coin at home (1915); the National Bank's rate in Greece (1916); what
  *   notes fetched in Corfu and Salonica (1917–18). In occupied Serbia the dinar was forced to half a krone or lev.
  * - Romania: the free market in Bucharest (1915–16), beside a lower official rate; notes in France (1917).
- * - Morocco: Tangier's rate for the franc (1914–16), the State Bank's (1917), the buy-back price (1920).
+ * - Morocco: the Spanish peseta's rate (1892–1903), Tangier's for the franc (1904–16), the State Bank's (1917), the buy-back price (1920).
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
@@ -134,6 +134,15 @@ const ROMANIA: CrossRate[] = [
 		source: 'balan-1925',
 		tier: 'D',
 		note: `June only, on the free market in Bucharest: 30.20 lei to the pound, taken to the dollar at the pound’s rate (derived). Romania entered the war in August, and the leu then fell: in France it was worth 65 to 75 centimes in 1916–17, or about 8.4 to the dollar. ${citeText(BUCHAREST)}`
+	},
+	{
+		id: 'X-ROE',
+		to: 'X-FRR',
+		year: 1917,
+		ratio: 1 / 0.7,
+		source: 'balan-1925',
+		tier: 'D',
+		note: `What it fetched unofficially in France in 1916–17: 65 to 75 centimes a leu. The middle is taken to the dollar at the franc’s rate (derived). In occupied Bucharest the Germans forced 1.33 lei to the mark, about 8.75 to the dollar. ${citeText(IN_FRANCE)}`
 	}
 ];
 
@@ -229,7 +238,126 @@ const MOROCCO: CrossRate[] = (
 	note: `${what} ${HASSANI_NOTE} ${citeText(cite)}`
 }));
 
-export const R014_CROSS: CrossRate[] = [...SERBIA, ...ROMANIA, ...MOROCCO];
+/**
+ * Before 1914, in place of the nominal five francs (Wikipedia). Both monies were silver, and the rial passed for the
+ * Spanish five-peseta piece until 1903, when it fell below it.
+ */
+const lombard = (page: string, quote: string | string[]) =>
+	read(
+		`Lombard, A. (1911). La Banque d’État du Maroc. Montpellier (thesis), ${page}`,
+		'https://archive.org/details/IA41534915_0004',
+		quote
+	);
+const AS_MADRID = lombard('p. 32', 'Ainsi le change marocain suit les cours de Madrid');
+const FALLS_1903 = lombard('p. 33', [
+	'De 1900 à 1903, les monnaies espagnoles et hassani ont un cours qui ne varie guère que d’un à trois points',
+	'le hassani est monté à 158'
+]);
+const YEARS_1904_05 = lombard('p. 33', [
+	'La monnaie hassani est à 175 au milieu de janvier, redescend à 148 au milieu de mars, puis, à partir d’octobre, remonte de 149 à 168',
+	'monte jusqu’à 176 en juin, à 179 en août, à 185 en septembre'
+]);
+const YEAR_1906 = lombard('p. 119', 'il finit l’année à 157, avec moyenne de 160');
+const YEARS_1907_09 = lombard('p. 120', [
+	'n’oscille qu’entre 156 et 160',
+	'En 1909, le cours moyen du change a été 150'
+]);
+/** 1904: 175 to mid-January, down to 148 in mid-March, 148.5 to October, then up from 149 to 168. */
+const HASSANI_1904 = (0.5 * 175 + 2 * ((175 + 148) / 2) + 6.5 * 148.5 + 3 * ((149 + 168) / 2)) / 12;
+/** 1905: February, June, August, September, October and December. */
+const HASSANI_1905 = (156 + 176 + 179 + 185 + 165 + 167) / 6;
+const MOROCCO_BEFORE_1914: CrossRate[] = [
+	...Array.from({ length: 12 }, (_, i): CrossRate => {
+		const year = 1892 + i;
+		return {
+			id: 'X-MAR',
+			to: 'ESP',
+			year,
+			ratio: 1 / 5,
+			source: 'lombard-1911',
+			tier: year === 1903 ? 'D' : 'C',
+			note: `As five Spanish pesetas, whose rate it followed. Both were silver coins that had lost value against gold, so the rial was no longer worth its nominal five French francs.${year === 1903 ? ' From June it fell below the peseta, and by December it was about 13% lower, so this is too strong for the year.' : ''} ${citeText(year === 1903 ? FALLS_1903 : AS_MADRID)}`
+		};
+	}),
+	...(
+		[
+			[
+				1904,
+				HASSANI_1904,
+				'D',
+				'about 154 pesetas hassani for 100 French francs, joining the year’s few quotations, from 148 to 175',
+				YEARS_1904_05
+			],
+			[
+				1905,
+				HASSANI_1905,
+				'D',
+				'about 171 pesetas hassani for 100 French francs, the mean of six quotations in the year, from 156 to 185',
+				YEARS_1904_05
+			],
+			[1906, 160, 'C', '160 pesetas hassani for 100 French francs, the year’s average', YEAR_1906],
+			[
+				1907,
+				158,
+				'C',
+				'156 to 160 pesetas hassani for 100 French francs; the middle is used',
+				YEARS_1907_09
+			],
+			[
+				1908,
+				155,
+				'C',
+				'mostly 150 to 160 pesetas hassani for 100 French francs; the middle is used',
+				YEARS_1907_09
+			],
+			[
+				1909,
+				150,
+				'C',
+				'150 pesetas hassani for 100 French francs, the year’s average',
+				YEARS_1907_09
+			],
+			[
+				1910,
+				148.5,
+				'C',
+				'143 to 154 pesetas hassani for 100 French francs in 1909–10; the middle is used',
+				HASSANI
+			],
+			[
+				1911,
+				132,
+				'D',
+				'111 to 153 pesetas hassani for 100 French francs in the year; the middle is used',
+				HASSANI
+			],
+			[
+				1912,
+				122.5,
+				'C',
+				'120 to 125 pesetas hassani for 100 French francs in 1912–13; the middle is used',
+				HASSANI
+			],
+			[
+				1913,
+				122.5,
+				'C',
+				'120 to 125 pesetas hassani for 100 French francs in 1912–13; the middle is used',
+				HASSANI
+			]
+		] as const
+	).map(([year, pesetas, tier, what, cite]): CrossRate => ({
+		id: 'X-MAR',
+		to: 'X-FRR',
+		year,
+		ratio: rials(pesetas),
+		source: year < 1910 ? 'lombard-1911' : 'beyda-1921',
+		tier,
+		note: `The market rate: ${what}. ${HASSANI_NOTE} ${citeText(cite)}`
+	}))
+];
+
+export const R014_CROSS: CrossRate[] = [...SERBIA, ...ROMANIA, ...MOROCCO_BEFORE_1914, ...MOROCCO];
 
 export const R014_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-RSN 1914, notes for gold', cite: NOTES_FOR_GOLD },
@@ -243,7 +371,12 @@ export const R014_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-ROE 1915–16', cite: BUCHAREST },
 	{ label: 'X-ROE 1915–16, the official rate', cite: OFFICIAL_COTE },
 	{ label: 'X-ROE 1916–17, in France', cite: IN_FRANCE },
-	{ label: 'X-MAR 1914', cite: HASSANI },
+	{ label: 'X-MAR 1892–1902', cite: AS_MADRID },
+	{ label: 'X-MAR 1903', cite: FALLS_1903 },
+	{ label: 'X-MAR 1904–05', cite: YEARS_1904_05 },
+	{ label: 'X-MAR 1906', cite: YEAR_1906 },
+	{ label: 'X-MAR 1907–09', cite: YEARS_1907_09 },
+	{ label: 'X-MAR 1910–14', cite: HASSANI },
 	{ label: 'X-MAR 1915–17', cite: FROM_134 },
 	{ label: 'X-MAR 1916', cite: FROM_JUNE_1916 },
 	{ label: 'X-MAR 1917', cite: TO_PARITY },

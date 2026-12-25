@@ -2458,13 +2458,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The Romanian leu on Bucharest’s free market, from the pound’s rate in June and December 1915 and June 1916. The official rate was lower.'
+			'The Romanian leu on Bucharest’s free market, from the pound’s rate in June and December 1915 and June 1916, and what it fetched unofficially in France in 1917. The official and occupation rates are in the notes.'
 	},
 	'beyda-1921': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Morocco’s rial in 1914 and 1917, from the pesetas hassani paid for 100 French francs, at five to the rial.'
+			'Morocco’s rial in 1910–14 and 1917, from the pesetas hassani paid for 100 French francs, at five to the rial.'
 	},
 	'goulven-1921': {
 		group: 'fx',
@@ -2483,6 +2483,12 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'The Liberian paper dollar about 1905–06: its discount, from an American consul-general’s report.'
+	},
+	'lombard-1911': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Morocco’s rial from 1892 to 1909: as five Spanish pesetas to 1903, then by the pesetas hassani paid in Tangier for 100 French francs.'
 	},
 	'schurz-1921': {
 		group: 'fx',

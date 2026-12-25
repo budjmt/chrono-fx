@@ -207,6 +207,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 | [R-167](#r-167) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
 | [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | open       |             |                                              |
+| [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
 Next free ID: **R-168**.
@@ -881,6 +882,7 @@ archive.org (Leiden's collection), found by searching the full text in French.
 - **Still open:** Liberia 1900–02, 1904 and 1907. Brown's _Economic History of Liberia_ (1941) [can be borrowed](https://archive.org/details/economichistoryo0000unse_n9m8).
 - **Would improve what was filled:** the National Bank of Serbia's reports for 1914–20, the _Annuaire économique et financier du Maroc_ (1917; 1920–21, pp. 284–295), and Băicoianu (1919). All need a library.
 - **Dead ends:** gallica.bnf.fr tests for bots and was left alone. digi.econbiz.de's robots.txt bars its texts. The National Bank of Serbia's brochures give no rates for the war.
+- **Reviewed 2026-12-25 by Claude Code:** the figures of Serbia 1915–18, Romania 1915–17 and Morocco 1904–09 were read again in the theses. **Status:** `blocked`, for Liberia only. Iceland is [R-169](#r-169).
 
 <a id="r-015"></a>
 
@@ -7480,6 +7482,17 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-027](#r-027), 2026-12-25
   units are in [m0-data-sources](m0-data-sources.md#belgrades-street-dollar-by-the-day-2026-12-25-r-027).
 - **Lead, unverified:** the archive's search shows the table's heading in issues of those months; none was read.
 - **Acceptance:** S1–S5; read on the page images, with the unit of each issue recorded.
+
+<a id="r-169"></a>
+
+### R-169 · Iceland's free rate for the króna in 1921
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-014](#r-014), 2026-12-25
+
+- **Question:** What did foreign money cost outside the banks in Reykjavík, month by month, from the second half of 1920 to June 1922? The app has the banks' rate, at par with the Danish krone (D for 1921), though the pound cost 26 to 27 krónur
+  at the end of 1921 against 20.90 Danish kroner (Thorsteinsson 1928, p. 42).
+- **Lead, unread:** Reykjavík's newspapers on timarit.is. Read its robots.txt and terms first.
+- **Acceptance:** S1–S5; enough dated quotations for a yearly average for 1921.
 
 <a id="r-167"></a>
 

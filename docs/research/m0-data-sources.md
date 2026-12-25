@@ -3947,6 +3947,9 @@ In `sources/gap-years-r014.ts`. No exchange abroad quoted these three regularly,
   1914, 134 in 1915, 126 in 1916 and 118 in 1917 (C; the last two derived from dated changes). 1920 is the official buy-back at ten francs a rial (D), the rate at which the franc replaced it.
 - **Liberia's paper** (`missing-currencies.ts`), from the American Colonization Society's bulletin _Liberia_: half its face in 1903, 40 to 50% below it about 1905–06 (D). The first is of treasury cheques and bills, then the legal tender.
 - **Iceland's króna.** Thorsteinsson, the head of its statistical office, in _Island under og efter Verdenskrigen_ (1928, [archive.org](https://archive.org/details/EconomicSocialHi0004Carn_x1l2)), pp. 40–42: the banks sold Danish kroner at par through 1920 and 1921, but rationed them.
+- **Two corrections (a commit of their own).** Morocco's rial was given the nominal five francs of Wikipedia to 1913. Lombard, _La Banque d'État du Maroc_ (Montpellier thesis, 1911, [archive.org](https://archive.org/details/IA41534915_0004)), pp. 32–34 and
+  118–120, shows it falling with Spanish silver from 1892 and below it from June 1903. So 1892–1903 are five Spanish pesetas, and 1904–13 the market in Tangier (4.08 francs in 1913, 2.92 in 1905). Romania's 1917 is
+  the 65 to 75 centimes a leu fetched unofficially in France (Balan, p. 65), 8.24 to the dollar, in place of the occupiers' forced 8.75. 1918 keeps the forced rate, the only one found.
 
 ## Belgrade's street dollar by the day (2026-12-25, R-027)
 

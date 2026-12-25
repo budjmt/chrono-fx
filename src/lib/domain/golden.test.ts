@@ -4974,9 +4974,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-TNR', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'B' });
 	});
 
-	it('pegs the Tunisian rial at 60 centimes and the Moroccan rial at 5 francs (R-024)', () => {
+	it('pegs the Tunisian rial at 60 centimes and the Moroccan rial at 5 francs to 1891 (R-024, R-014)', () => {
 		near(amount(run(1, 'X-TNR', 1888, 'X-FRR', 1888, 'cti')), 0.6, 1e-5);
-		near(amount(run(1, 'X-MAR', 1900, 'X-FRR', 1900, 'cti')), 5, 1e-5);
+		near(amount(run(1, 'X-MAR', 1890, 'X-FRR', 1890, 'cti')), 5, 1e-5);
+		// Then by its silver: five Spanish pesetas, and from 1904 the market in Tangier.
+		near(amount(run(1, 'X-MAR', 1900, 'ESP', 1900, 'cti')), 5, 1e-5);
+		near(amount(run(1, 'X-MAR', 1906, 'X-FRR', 1906, 'cti')), 500 / 160, 1e-5);
+		near(amount(run(1, 'X-MAR', 1913, 'X-FRR', 1913, 'cti')), 500 / 122.5, 1e-5);
 	});
 
 	it('values the East African florin at two shillings sterling (R-024)', () => {
@@ -6814,7 +6818,7 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-LVU', 1920, 115.987, 'D'],
 			['X-LVU', 1921, 349.4, 'D'],
 			['X-LTS', 1922, 10, 'C'],
-			['X-ROE', 1917, 8.7514, 'D'],
+			['X-ROE', 1917, 8.2448, 'D'], // 70 centimes in France; the occupiers’ forced rate gave 8.75
 			['X-ROE', 1918, 8.5853, 'D'],
 			['X-ROE', 1943, 191.99, 'D'],
 			['X-MAR', 1918, 1.12385, 'D'],
