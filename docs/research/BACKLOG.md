@@ -5576,16 +5576,19 @@ own money; `X-INJ` and `X-ITC` stand-ins that say so. Sources and rejected files
 the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavarian State Library
 (bsb10636062), a document marked for non-commercial use, not used.
 
-**2026-12-25, the units of account.** Nine of the 11 now have a picture. Files, sources and licences are in
+**2026-12-25, the units of account.** Ten of the 11 now have a picture (`CLF` was added later the same day). Files, sources and licences are in
 [scripts/pictures/README.md](../../scripts/pictures/README.md).
 
 - **`X-XWA` had notes.** Banks issued them in Barbados in this dollar: the Colonial Bank's $5 of 1 December 1902, and the Royal Bank of Canada's $20 of
   3 January 1938, "Twenty Barbados dollars the equivalent of £4-3-4", which is 4s 2d each. Both are on Commons. The second's file name says "Trinidad,
   1920"; the note itself says Bridgetown, Barbados.
-- **No coin or note was found for the other ten.** Seven are shown by the law or official table that made or valued them: `X-COA`, `COU`, `X-BRU`, `MXV`,
-  `UYI`, `UYW` and `X-TRR`. `XDR` has the United States' Special Drawing Rights Act of 1968. Each caption says it is not money.
-- **`CLF`, no picture:** nothing on Openverse, and Commons's search gave nothing for its name. The gazette and the tax office's tables show it, but Chile has no exemption for
-  official texts that was found: article 88 of Ley 17.336 gives the State the copyright in its officials' work. It keeps Chile's flag.
+- **No coin or note was found for the other ten.** Eight are shown by the law or official table that made or valued them: `CLF`, `X-COA`, `COU`, `X-BRU`,
+  `MXV`, `UYI`, `UYW` and `X-TRR`. `XDR` has the United States' Special Drawing Rights Act of 1968. Each caption says it is not money.
+- **`CLF`, its licence:** the central bank's monthly notice of the UF's values, from the Diario Oficial of 9 September 2026. Ley 17.336 has no words on official texts, and its
+  article 88 gives the State the copyright in its officials' work. But the bill did exclude "cualquier documento público del Estado, tales como decretos, reglamentos,
+  resoluciones" once published (article 45; p. 163). The Senate's committee struck that out as unnecessary: "por innecesario"; such documents, "cuanto puestos en conocimiento público, pueden ser
+  libremente utilizados por cualquiera" ([Historia de la Ley 17.336](https://www.leychile.cl/Navegar/scripts/obtienearchivo?id=recursoslegales%2F10221.3%2F37422%2F1%2FHL17336.pdf), p. 211). Commons's
+  page on Chile reads it the same way. So the ground is the lawmakers' stated intent, not an article of the law; no ruling was looked for.
 - **`ECV`, no picture:** no scan of the Registro Oficial, supplement 199 of 28 May 1993 (the law that made it), was found on the web or the Internet
   Archive. The central bank's Memoria for 1995 is a web page, not a scan. It shows Ecuador's flag of the time in its gallery and its letters, UVC, as its badge.
 - **Not found for any of the ten:** a bond, passbook, stamp or advertisement under an open licence (Openverse, Commons and the web). Commons limited requests that

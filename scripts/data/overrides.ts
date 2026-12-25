@@ -2130,6 +2130,15 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Government of Uruguay',
 		via: 'IMPO'
 	},
+	'Values of the UF, 10 September to 9 October 2026 (Diario Oficial de la República de Chile)': {
+		image: 'scripts/pictures/originals/chile-uf-values-2026.jpg',
+		page: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/09/44546/01/2869115.pdf',
+		license: 'Public domain (published State document, History of Ley 17.336, p. 211)',
+		licenseUrl:
+			'https://www.leychile.cl/Navegar/scripts/obtienearchivo?id=recursoslegales%2F10221.3%2F37422%2F1%2FHL17336.pdf',
+		author: 'Banco Central de Chile',
+		via: 'the Diario Oficial'
+	},
 	'Special Drawing Rights Act, 1968 (Statutes at Large)': {
 		image: 'scripts/pictures/originals/sdr-act-1968.jpg',
 		page: 'https://www.govinfo.gov/app/details/STATUTE-82/STATUTE-82-Pg188',
@@ -4940,6 +4949,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		trim: false,
 		alt: 'Law 19.608 creating the Unidad Previsional (UP) in Uruguay’s official gazette, 19 April 2018, with its value and formula: a page of law, not money'
+	},
+	CLF: {
+		file: 'Values of the UF, 10 September to 9 October 2026 (Diario Oficial de la República de Chile)',
+		shape: 'object',
+		trim: false,
+		alt: 'The Central Bank of Chile’s table of the UF in pesos, 10 September to 9 October 2026, in the official gazette, with another index beside it: a notice, not money'
 	},
 	XDR: {
 		file: 'Special Drawing Rights Act, 1968 (Statutes at Large)',

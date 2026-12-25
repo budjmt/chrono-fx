@@ -92,6 +92,13 @@ Claude Code, 2026-12-24, at the user's request. All seven are in the app (`trade
 
 ## Transferable rouble (`X-TRR`), 1964–1990
 
+- **A unit of account** (changed from "national" on 2026-12-25). It "was created as a unit of account and bank money in the international trade of countries associated in the Comecon, without a link to their national currency
+  system" (Kaliński and Dwilewicz, p. 176), and "was a unit of account of completely different character than currencies of the capitalist countries" (p. 181). The agreement of 22 October 1963, article I, speaks only of a
+  party "která má prostředky na účtech v převoditelných rublech", with funds on accounts in transferable roubles ([Czechoslovak parliamentary print 169](https://psp.cz/eknih/1960ns/tisky/t0169_01.htm), 1963).
+  Faudot, Marinova and Nenovsky call it "a collective unit of account and a means of payments" and "cashless in form" ([MPRA 114701](https://mpra.ub.uni-muenchen.de/114701/), 2022, PDF pp. 11 and 18).
+  - **Against:** Comecon's own economists held that it was "real money" with all of money's functions (Konstantinov, 1982, quoted there). Its bank also issued travellers' cheques that "in some respects resembled banknotes" (the same, note 35); in
+    which unit they were written isn't said, and no picture was looked for. Neither makes it cash.
+  - **Effect:** its tag, and it leaves the map, as other units of account do. It was shown over the Soviet Union, where nobody was paid in it. No rate changes.
 - One Soviet foreign-trade rouble, by the same gold content (Kaliński and Dwilewicz, pp. 175–177), C. From 1974 each had its own basket, so they were "slightly different" (Marer, 1985, p. 124).
 - **1973–74:** the 1.2 was probably the coefficient of 1.20 for joint investment from January 1974, which was "never applied" (van Brabant, pp. 41, 60; our inference). The IMF study says: "a brief period in 1973-74 when it was set at rub 1.2 = TR 1" (IMF and others, 1991, ch. III.4). D, with that as the range. The months weren't found in English, Russian, Polish, German or Hungarian.
 - **Check:** Poland's trade statistics kept 4.444 foreign-exchange złoty to a transferable rouble from 1971 to 1977, with no change in 1973–74. That made it $1.11, $1.21 and $1.33 as the dollar fell (derived; extracts).

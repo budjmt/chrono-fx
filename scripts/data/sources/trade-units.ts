@@ -79,7 +79,8 @@ export const TRADE_UNITS: Currency[] = [
 		region: 'europe',
 		validFrom: 1964,
 		validTo: 1990,
-		kind: 'national'
+		// Held only on accounts at Comecon's bank: "created as a unit of account and bank money" (Kaliński and Dwilewicz, p. 176).
+		kind: 'account'
 	},
 	{
 		id: 'X-ETS',
