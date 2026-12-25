@@ -24,7 +24,13 @@
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { CONTEXT } from '#lib/data/source-context.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
-	import { codesOverTime, KIND_LABELS, REGION_LABELS, yearsInUse } from './CurrencyCard.svelte';
+	import {
+		codesOverTime,
+		issuersLabel,
+		KIND_LABELS,
+		REGION_LABELS,
+		yearsInUse
+	} from './CurrencyCard.svelte';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
 	import UseButtons from './UseButtons.svelte';
@@ -299,11 +305,26 @@
 			<h4 id="detail-overview">Overview</h4>
 			<dl>
 				{#if c.issuers.length}
-					<dt>{c.issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
+					<dt>{issuersLabel(c)}</dt>
 					<dd>
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
+					</dd>
+				{/if}
+				{#if c.issuedBy}
+					<dt>Issued by</dt>
+					<dd>
+						{c.issuedBy.text}
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						({#each c.issuedBy.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
+								href={s.url}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{s.citation}
+							</a>{/each})
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</dd>
 				{/if}
 				<dt>In use</dt>

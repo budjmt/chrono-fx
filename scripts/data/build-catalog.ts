@@ -61,6 +61,9 @@ import {
 	FILED_UNDER,
 	USED_IN,
 	NOT_USED_IN,
+	ISSUED_BY,
+	placeToday,
+	TERRITORY_NAMES,
 	NOT_ALIASES
 } from './overrides.js';
 import { MULTIPLES, multiplesOf } from './multiples.js';
@@ -566,6 +569,15 @@ export function buildCatalog(): Catalog {
 	currencies.push(...METALS, ...ANCIENT);
 	// Earlier states' currencies under the countries they lie within, for the filter (FILED_UNDER).
 	for (const c of currencies) if (FILED_UNDER[c.id]) c.issuers = FILED_UNDER[c.id]!;
+	for (const c of currencies) {
+		if (placeToday(c.id, c.issuers)) c.placeToday = true;
+		const by = ISSUED_BY[c.id];
+		if (by)
+			c.issuedBy = {
+				text: by.text,
+				sources: by.cites.map((x) => ({ citation: x.citation, url: x.url }))
+			};
+	}
 	// Pre-decimal sub-units, period by period, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
 		const entry = PRE_DECIMAL[c.id];
@@ -632,7 +644,8 @@ export function buildCatalog(): Catalog {
 		currencies,
 		territoryNames: {
 			...withdrawnTerritoryNames(new Set(currencies.flatMap((c) => c.issuers))),
-			...polityNames(new Set(currencies.flatMap((c) => c.issuers)))
+			...polityNames(new Set(currencies.flatMap((c) => c.issuers))),
+			...Object.fromEntries(Object.entries(TERRITORY_NAMES).map(([t, n]) => [t, n.name]))
 		},
 		sources: [
 			{

@@ -459,7 +459,7 @@ export function choosePictures(
 			round: kind === 'coin',
 			value: f.value,
 			found: true,
-			alt: `${f.label} ${kind === 'coin' ? 'coin' : 'banknote'}${f.year ? `, ${f.year}` : ''}`
+			alt: `${f.label} ${kind === 'coin' ? 'coin' : 'banknote'}${f.year ? `, ${f.year}` : ''}${f.file.startsWith('AMC austria') ? ', issued by the Allied Military' : ''}`
 		});
 		const objects: Plan[] = [
 			...(curated

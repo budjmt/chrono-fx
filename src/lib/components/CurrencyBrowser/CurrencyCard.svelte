@@ -20,6 +20,12 @@
 		digital: 'Digital asset'
 	};
 
+	/** What its countries are: who issued it, where it was used, or today's name for the place. */
+	export function issuersLabel(c: Currency): string {
+		if (c.issuers.length > 1) return 'Used in';
+		return c.placeToday ? 'Place today' : 'Issuer';
+	}
+
 	/** "1948–2002", "Since 1999", "Current". */
 	export function yearsInUse(c: Currency): string {
 		// When it began isn't what its data says.
@@ -179,7 +185,7 @@
 	</ul>
 	<dl>
 		<!-- None for gold and silver, which no one issues. -->
-		{#if issuers.length}<dt>{issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
+		{#if issuers.length}<dt>{issuersLabel(c)}</dt>
 			<dd>
 				{#each shownIssuers as t, i (t.code)}<TextButton
 						title="Show currencies of {t.name}"

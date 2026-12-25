@@ -2206,15 +2206,19 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Polish marka was created “equivalent to the German mark” in December 1916 and from 1917 replaced the four currencies used in occupied Poland: the rouble, the Papiermark, the ostrubel and the krone. The Papiermark went on in Germany. The ostrubel, worth 2 marks, gave way to the marka on 14 April 1917 (Wikipedia, “German ostruble”, as archived in July 2022); the rouble’s and the krone’s rates are not known.'
 	}),
-	// Soviet roubles circulated in liberated Poland at par with the złoty, the pre-war parity.
+	// Soviet roubles circulated in Poland in 1944–45 at par with the złoty, the pre-war parity.
 	link('X-SUB', 'X-PLB', '1945', 1, 'B', {
-		...OFFICIAL(
+		...OFFICIALS(
 			'X-SUB → X-PLB',
 			book('fed-rfd-37-1946', 15, ['and was again withdrawn from circulation']),
-			15
+			read(
+				'Institute of National Remembrance (2022), “The meaning of the term ‘liberation’ in Soviet and Russian narratives on the Second World War”',
+				'https://eng.ipn.gov.pl/en/news/9575,The-meaning-of-the-term-liberation-in-Soviet-and-Russian-narratives-on-the-Secon.html',
+				'after expelling the Germans, the Red Army'
+			)
 		),
 		informational: true,
-		note: 'Both stood at 5.30 to the dollar before the war. Soviet roubles “introduced at par with the zloty” after liberation were withdrawn at that rate in 1945 (Federal Reserve, Review of Foreign Developments no. 37).'
+		note: 'Both stood at 5.30 to the dollar before the war. Soviet roubles “introduced at par with the zloty” after the Red Army drove out the Germans were withdrawn at that rate in 1945 (Federal Reserve, Review of Foreign Developments no. 37).'
 	}),
 	link('X-PLL', 'X-PLG', '1940-04-08', 1, 'B', {
 		...WIKI('Polish złoty', '2026-11-30'),

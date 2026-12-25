@@ -4758,7 +4758,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 10,
 		years: [1939, 1940],
 		tier: 'C',
-		note: 'The official rate, 10 korunas to the Reichsmark.',
+		note: 'The occupation’s rate, 10 korunas to the Reichsmark.',
 		cite: wiki(
 			'Bohemian and Moravian koruna',
 			'It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna'
@@ -4770,7 +4770,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 10,
 		years: [1941, 1944],
 		tier: 'C',
-		note: 'The official rate, 10 korunas to the Reichsmark, at which the National Bank of Bohemia and Moravia valued its gold from 1 October 1940 (League of Nations).',
+		note: 'The occupation’s rate, 10 korunas to the Reichsmark, at which the National Bank of Bohemia and Moravia valued its gold from 1 October 1940 (League of Nations).',
 		cite: book(
 			'lon-money-banking-1945',
 			107,

@@ -915,3 +915,30 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		}
 	});
 });
+
+describe('who issued a currency (R-163)', () => {
+	const by = (id: string) => catalog.currencies.find((c) => c.id === id)!;
+
+	it('calls the country a place, not the issuer, where another state issued it', () => {
+		for (const id of ['X-PLD', 'X-CDK', 'X-INJ', 'RHD', 'X-CNM', 'X-TWY', 'X-FJP'])
+			expect(by(id).placeToday, id).toBe(true);
+		for (const id of ['X-DER', 'X-FRA', 'X-USC', 'IEP', 'X-YUA', 'X-SUA', 'X-XTB', 'TRY'])
+			expect(by(id).placeToday, id).toBeUndefined();
+		for (const c of catalog.currencies) if (c.placeToday) expect(c.issuers, c.id).toHaveLength(1);
+	});
+
+	it('names every occupation’s issuer alike, with a source', () => {
+		for (const id of [
+			...['X-CNM', 'X-CNF', 'X-CNJ', 'X-CNN', 'X-HKJ', 'X-IDJ', 'X-MMJ', 'X-MYJ', 'X-PHJ', 'X-XOP'],
+			...['X-CZB', 'X-PLG', 'X-RSO', 'X-UAO', 'X-LYM']
+		]) {
+			expect(by(id).issuedBy?.text, id).toMatch(/, during the .*occupation/);
+			expect(by(id).issuedBy!.sources.length, id).toBeGreaterThan(0);
+		}
+	});
+
+	it('finds the Malvinas and names Palestine', () => {
+		expect(by('FKP').aliases).toContain('Malvinas');
+		expect(catalog.territoryNames?.PS).toBe('Palestine');
+	});
+});

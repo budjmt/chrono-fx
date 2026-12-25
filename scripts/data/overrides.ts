@@ -209,6 +209,8 @@ export const OVERRIDES: Record<string, Override> = {
 	},
 	// CLDR's Turkish name is “Güney Kıbrıs Lirası”, “Southern Cyprus lira” (NOT_ALIASES).
 	CYP: { aliases: ['Kıbrıs lirası'] },
+	// Argentina's name for the islands, as ISO 4217 and the UN's M49 also give it (R-163).
+	FKP: { aliases: ['Malvinas', 'Islas Malvinas'] },
 	// CLDR names the years the code was valid, not the unit (lineage.ts, VALIDITY_FIXES).
 	ZWD: { name: 'Zimbabwean Dollar (1980–2006)' },
 	ZWR: { name: 'Zimbabwean Dollar (2008–2009)' },
@@ -5307,7 +5309,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: '1 penny coin, 1940'
 	},
-	'X-DER': { file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
+	'X-DER': {
+		file: 'German Banknote 10 Reichsmark 1929, obverse.jpg',
+		shape: 'note',
+		alt: '10 Reichsmark banknote, 1929'
+	},
 	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' },
 	// Its only other picture is a collage of several notes, fanned out.
 	ZWL: {
@@ -6359,13 +6365,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Brass paisa of Habibullah Khan, 1913–14, both sides, later pierced'
 		}
 	],
-	// R-163: Wikipedia's caption, “coin depicting Paul von Hindenburg”, says nothing of the back.
+	// Both sides, with the emblem named: shown once, as history, beside a note on the regime (the user, 2026-12-25).
 	'X-DER': [
+		{ file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
 		{
 			file: '2ReichsMark.JPG',
 			shape: 'coin',
 			round: false,
-			alt: '2 Reichsmark coin, 1938, both sides: Paul von Hindenburg; the Nazi eagle and swastika'
+			alt: '2 Reichsmark coin of Nazi Germany, 1938, both sides: Paul von Hindenburg; the eagle and swastika'
+		}
+	],
+	'X-SKS': [
+		{
+			file: '50 Slovak Koruna 1944 front Jozef Tiso.png',
+			shape: 'coin',
+			alt: '50-koruna coin, 1944, with Jozef Tiso, president of the wartime Slovak Republic'
 		}
 	],
 	// R-086, 2026-12-24
@@ -7718,7 +7732,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: '100 kuna 26. svibnja 1941.jpg',
 			shape: 'note',
-			alt: '100 kuna note, 1941'
+			alt: '100 kuna note, 1941, with the Ustaše’s letter “U” above the arms'
 		}
 	],
 	'X-HTL': [
@@ -12511,12 +12525,346 @@ export const NO_FLAG: Record<string, string> = {
 	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
 	'X-PLG': 'the General Government, 1940–1945',
 	'X-PHJ': 'the Japanese army’s notes, not the Philippines’', // R-163
+	// The flag of 1933–35 was the icon for the money of 1924–48; it stays in the gallery (R-163).
+	'X-DER': 'the only flag of its own is that of 1933–1935',
 	'X-TWY': 'Taiwan under Japanese rule, not the Republic of China', // R-163
 	// Its own flag is in FLAG_ERAS (R-122).
 	'X-MEP': 'the principality and kingdom, not the Montenegro of 2006',
 	// Colonies filed under the country they later joined, whose flag was never theirs.
 	'X-INF': 'French India, not British India',
 	'X-VIR': 'the Danish West Indies, not the United States Virgin Islands (1917)'
+};
+
+/**
+ * R-163, a proposal: who issued a currency, where that was not the country it is filed under. The
+ * details say so on a line of its own. Occupation money is named alike: the issuer, then whose
+ * occupation. It says who issued it, not whether they had the right to.
+ */
+export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
+	'X-PLF': {
+		text: 'City of Danzig, then the Free City of Danzig',
+		cites: [wiki('Papiermark', 'The Papiermark was issued by Danzig from 1914 to 1923.')]
+	},
+	'X-PLD': {
+		text: 'Free City of Danzig',
+		cites: [wiki('Danzig gulden', 'was the currency of the Free City of Danzig from 1923 to 1939')]
+	},
+	'X-CDK': {
+		text: 'State of Katanga, which was not recognised',
+		cites: [
+			wiki(
+				'Katangese franc',
+				'was the currency of the unrecognized State of Katanga between 1960 and 1963'
+			)
+		]
+	},
+	'X-INJ': {
+		text: 'State of Jammu and Kashmir',
+		cites: [
+			read(
+				'Imperial Gazetteer of India, Provincial Series: Kashmir and Jammu (1909). Calcutta: Superintendent of Government Printing, p. 75',
+				'https://archive.org/details/dli.pahar.1837',
+				'The British rupee is now the only rupee used in the State'
+			)
+		]
+	},
+	'X-RHP': {
+		text: 'Southern Rhodesia, then Rhodesia',
+		cites: [
+			wiki(
+				'Rhodesian pound',
+				'The pound was the currency of Southern Rhodesia from 1964 to 1965 and Rhodesia from 1965 until 1970.'
+			)
+		]
+	},
+	RHD: {
+		text: 'Rhodesia',
+		cites: [doc('enwiki-rhodesian-dollar', 'was the currency of Rhodesia between 1970 and 1980')]
+	},
+	// The occupations, named alike.
+	'X-CNM': {
+		text: 'Central Bank of Manchou, during the Japanese occupation of Manchuria',
+		cites: [
+			wiki(
+				'Central Reserve Bank of China',
+				'one of the "puppet" banks of issue established by the Japanese occupation forces, together with the Central Bank of Manchou (1932–1945), Mengjiang Bank (1937–1945), United Reserve Bank (1938–1945)'
+			),
+			wiki(
+				'Manchukuo',
+				"Historians generally consider Manchukuo a puppet state of the Empire of Japan due to the Japanese military's continued occupation of the country"
+			)
+		]
+	},
+	'X-CNF': {
+		text: 'Federal (or United) Reserve Bank of China, during the Japanese occupation of north China',
+		cites: [
+			wiki(
+				'Central Reserve Bank of China',
+				'one of the "puppet" banks of issue established by the Japanese occupation forces, together with the Central Bank of Manchou (1932–1945), Mengjiang Bank (1937–1945), United Reserve Bank (1938–1945)'
+			),
+			wiki(
+				'United Reserve Bank',
+				'was the central bank of the Japan-supported Provisional Government of the Republic of China (1937–1940) that governed North China'
+			)
+		]
+	},
+	'X-CNJ': {
+		text: 'Mengjiang Bank, during the Japanese occupation of Inner Mongolia',
+		cites: [
+			wiki(
+				'Central Reserve Bank of China',
+				'one of the "puppet" banks of issue established by the Japanese occupation forces, together with the Central Bank of Manchou (1932–1945), Mengjiang Bank (1937–1945), United Reserve Bank (1938–1945)'
+			),
+			wiki(
+				'Mengjiang Bank',
+				'was a central bank of the Japan-supported government of Mengjiang that governed Inner Mongolia'
+			)
+		]
+	},
+	'X-CNN': {
+		text: 'Central Reserve Bank of China at Nanjing, during the Japanese occupation',
+		cites: [
+			wiki('Central Reserve Bank of China', [
+				'one of the "puppet" banks of issue established by the Japanese occupation forces',
+				'Based in Nanjing and Shanghai'
+			])
+		]
+	},
+	'X-HKJ': {
+		text: 'Japanese authorities, during the occupation of Hong Kong',
+		cites: [
+			wiki(
+				'Japanese military currency (1937–1945)',
+				'the Japanese authorities decreed the military yen to be the legal tender of Hong Kong'
+			)
+		]
+	},
+	'X-IDJ': {
+		text: 'Japanese authorities, during the occupation of the Dutch East Indies',
+		cites: [
+			wiki(
+				'Japanese government–issued currency in the Dutch East Indies',
+				'was the currency issued by the Japanese occupiers in the Dutch East Indies between 1942 and 1945'
+			)
+		]
+	},
+	'X-MMJ': {
+		text: 'Japanese authorities, during the occupation of Burma',
+		cites: [
+			wiki(
+				'Burmese rupee',
+				'When the Japanese invaded Burma in 1942, they introduced a new currency'
+			)
+		]
+	},
+	'X-MYJ': {
+		text: 'Japanese authorities, during the occupation of Malaya and Borneo',
+		cites: [
+			wiki(
+				'Japanese government–issued dollar in Malaya and Borneo',
+				'issued for use within the Imperial Japan-occupied territories of Singapore, Malaya, North Borneo, Sarawak and Brunei between 1942 and 1945'
+			)
+		]
+	},
+	'X-PHJ': {
+		text: 'Japanese authorities, during the occupation of the Philippines',
+		cites: [
+			wiki(
+				'Japanese government–issued Philippine peso',
+				'the occupying Japanese government issued a fiat currency in several denominations'
+			)
+		]
+	},
+	'X-XOP': {
+		text: 'Japanese authorities, during the occupation of Pacific islands',
+		cites: [
+			wiki(
+				'Japanese government–issued Oceanian pound',
+				'The currency was issued in the occupied territories of Guam, Gilbert Islands and Ocean Island'
+			)
+		]
+	},
+	'X-CZB': {
+		text: 'National Bank of Bohemia and Moravia, during the German occupation of the Czech lands',
+		cites: [
+			wiki(
+				'Protectorate of Bohemia and Moravia',
+				'was established on 16 March 1939 after the German occupation of the Czech lands'
+			),
+			book('lon-money-banking-1945', 107, 'its name changed to "National Bank of Bohemia')
+		]
+	},
+	'X-PLG': {
+		text: 'Bank of Issue in Poland (Bank Emisyjny), during the German occupation of Poland',
+		cites: [
+			wiki(
+				'Bank Emisyjny w Polsce',
+				'was a bank of issue created in 1940 by Nazi Germany in the General Government within occupied Poland'
+			)
+		]
+	},
+	'X-RSO': {
+		text: 'Serbian National Bank, during the German occupation of Serbia',
+		cites: [
+			wiki(
+				'Territory of the Military Commander in Serbia',
+				'a decree was issued by the Military Commander in Serbia creating the Serbian National Bank'
+			)
+		]
+	},
+	'X-UAO': {
+		text: 'Central Bank of Ukraine (Zentralnotenbank), during the German occupation of Ukraine',
+		cites: [
+			doc(
+				'dewiki-karbowanez',
+				'Zur Zeit der deutschen Besatzung 1942 bis 1945 wurden von der Zentralnotenbank der Ukraine mit Sitz in Rowno'
+			)
+		]
+	},
+	'X-LYM': {
+		text: 'British Military Authority, during the British occupation of Tripolitania',
+		cites: [
+			read(
+				'Rennell of Rodd, Lord (1948). British Military Administration of Occupied Territories in Africa during the Years 1941–1947. London: HMSO, pp. 282–283',
+				'https://archive.org/details/brit-mil-admin-africa',
+				'it was decided to introduce, as sole legal currency in Tripolitania, Military Authority Lire notes'
+			)
+		]
+	},
+	'X-HRN': {
+		text: 'Independent State of Croatia, a puppet state of Nazi Germany',
+		cites: [
+			wiki('Independent State of Croatia', 'a puppet state of Nazi Germany from 1941 to 1945')
+		]
+	},
+	'X-SKS': {
+		text: 'Slovak Republic, a client state of Nazi Germany',
+		cites: [
+			wiki(
+				'Slovak Republic (1939–1945)',
+				'was a partially recognized client state of Nazi Germany which existed between 14 March 1939 and 4 April 1945'
+			)
+		]
+	},
+	'X-TWY': {
+		text: 'Bank of Taiwan, under Japanese rule',
+		cites: [
+			wiki('Taiwanese yen', [
+				'was the currency of Japanese Taiwan from 1895 to 1946',
+				'with distinct banknotes denominated in yen issued by the Bank of Taiwan from 1898'
+			])
+		]
+	}
+};
+
+/**
+ * R-163, a proposal: other currencies of a colony, an empire or a former state, which are not in
+ * FILED_UNDER, NO_FLAG or ISSUED_BY. With those, the browser labels their one country “Place
+ * today”, not “Issuer”.
+ */
+const EARLIER_STATES = [
+	'X-AOE',
+	'X-AOG',
+	'X-AOM',
+	'X-AOP',
+	'GWE',
+	'X-GWR',
+	'MZE',
+	'X-MZR',
+	'X-CVR',
+	'X-STE',
+	'X-STR',
+	'X-INE',
+	'X-INP',
+	'X-INH',
+	'X-INM',
+	'X-INQ',
+	'X-BCF',
+	'X-DZF',
+	'X-DZR',
+	'X-TNF',
+	'X-NHF',
+	'X-HTL',
+	'X-BSP',
+	'X-BZC',
+	'X-BZH',
+	'X-FJP',
+	'X-GHA',
+	'X-GYG',
+	'X-LKR',
+	'X-MYN',
+	'X-SBP',
+	'X-TTB',
+	'X-TTS',
+	'X-TTD',
+	'X-ZAR',
+	'X-SOL',
+	'X-SOM',
+	'X-NIG',
+	'X-PHF',
+	'X-PGM',
+	'X-CAP',
+	'X-BCD',
+	'X-NFD',
+	'X-NFP',
+	'X-NSC',
+	'X-NSD',
+	'X-OTA',
+	'X-OTK',
+	'X-OTL',
+	'X-SVP',
+	'X-SAH',
+	'X-SAN',
+	'X-DEH',
+	'X-DEN',
+	'X-DET',
+	'X-GBS',
+	'X-ITB',
+	'X-ITF',
+	'X-ITQ',
+	'X-ITU',
+	'X-RUN',
+	'X-RUP',
+	'X-RUS'
+];
+
+/**
+ * In FILED_UNDER or NO_FLAG for another reason: the country itself issued them, under an earlier
+ * government (France, the United States, Portugal, Morocco, Liberia, the Netherlands, Germany).
+ */
+const OWN_COUNTRY = [
+	'X-FRA',
+	'X-FRM',
+	'X-XLT',
+	'X-USC',
+	'X-USN',
+	'X-PTL',
+	'X-MAM',
+	'X-LRL',
+	'X-NLL',
+	'X-DER'
+];
+
+/** Whether a currency's one country is only where it was used, by today's map. */
+export const placeToday = (id: string, issuers: string[]): boolean =>
+	issuers.length === 1 &&
+	// The states that have ended, under their own names (the Soviet Union, Yugoslavia, Tibet).
+	!issuers[0]!.startsWith('X-') &&
+	!WITHDRAWN_TERRITORIES[issuers[0]!] &&
+	!OWN_COUNTRY.includes(id) &&
+	(!!FILED_UNDER[id] || !!NO_FLAG[id] || !!ISSUED_BY[id] || EARLIER_STATES.includes(id));
+
+/** Names for countries that differ from CLDR's, which the visitor's browser would give (R-163). */
+export const TERRITORY_NAMES: Record<string, { name: string; cite: Citation }> = {
+	// CLDR: “Palestinian Territories”, still found by the search.
+	PS: {
+		name: 'Palestine',
+		cite: read(
+			'United Nations Statistics Division, Standard country or area codes for statistical use (M49)',
+			'https://unstats.un.org/unsd/methodology/m49/',
+			'State of Palestine'
+		)
+	}
 };
 
 /**

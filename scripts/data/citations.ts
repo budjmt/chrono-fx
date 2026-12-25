@@ -103,6 +103,8 @@ import {
 	WITHDRAWN_TERRITORIES,
 	HISTORICAL_POLITIES,
 	NOT_USED_IN,
+	ISSUED_BY,
+	TERRITORY_NAMES,
 	USED_IN
 } from './overrides.js';
 import { LOUIS_1726_COIN, MULTIPLES } from './multiples.js';
@@ -123,6 +125,13 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(USED_IN).flatMap(([id, list]) =>
 			list.map((u) => ({ label: `USED_IN.${id} (${u.territories.join(', ')})`, cite: u.cite }))
 		),
+		...Object.entries(ISSUED_BY).flatMap(([id, x]) =>
+			x.cites.map((cite) => ({ label: `ISSUED_BY.${id}`, cite }))
+		),
+		...Object.entries(TERRITORY_NAMES).map(([t, n]) => ({
+			label: `TERRITORY_NAMES.${t}`,
+			cite: n.cite
+		})),
 		...Object.entries(NOT_USED_IN).map(([id, u]) => ({ label: `NOT_USED_IN.${id}`, cite: u.cite })),
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
 		...Object.entries(OLDER_SOURCES).map(([id, cite]) => ({ label: `OLDER.${id}`, cite })),

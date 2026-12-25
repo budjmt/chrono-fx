@@ -246,6 +246,10 @@ export interface Currency {
 	minorUnits: number;
 	/** ISO 3166 alpha-2 codes (including historical ones such as "DD", "SU"). */
 	issuers: string[];
+	/** Its one country in `issuers` is where it was used, by today's map: another state issued it. */
+	placeToday?: true;
+	/** Who issued it, where that was not the country in `issuers` (Danzig, an occupation's bank). */
+	issuedBy?: { text: string; sources: { citation: string; url: string }[] };
 	region: Region;
 	validFrom?: Year;
 	/** Undefined means the currency is still current. */

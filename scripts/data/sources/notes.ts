@@ -112,6 +112,166 @@ export const NOTES: Note[] = [
 				'60 gur equivalent to 60 shekels of silver'
 			])
 		]
+	},
+	// R-163, a proposal: context for money of wartime regimes, slavery and disputed places.
+	{
+		id: 'X-HRN',
+		text: 'The Independent State of Croatia was set up in April 1941, after the Axis invasion of Yugoslavia, and ruled by the fascist Ustaše. It was a puppet state of Nazi Germany and, until 1943, a protectorate of Fascist Italy. Its regime persecuted and murdered Serbs, Jews and Roma: between 77,000 and 99,000 people were killed in the Jasenovac camps. The letter “U” on its notes was the Ustaše’s sign.',
+		cites: [
+			wiki('Independent State of Croatia', [
+				'It was a protectorate of Fascist Italy from 1941 to 1943, and a puppet state of Nazi Germany from 1941 to 1945.',
+				'governed as a one-party state by the fascist Ustaše organization',
+				'The regime targeted Serbs, Jews and Roma as part of a large-scale campaign of genocide'
+			]),
+			read(
+				'United States Holocaust Memorial Museum, Holocaust Encyclopedia, “Jasenovac”',
+				'https://encyclopedia.ushmm.org/content/en/article/jasenovac',
+				'the Ustaša regime murdered between 77,000 and 99,000 people in Jasenovac between 1941 and 1945'
+			),
+			read(
+				'“Legitimizing Ustasha Through Law”, Verfassungsblog',
+				'https://verfassungsblog.de/legitimizing-ustasha-through-law/',
+				'Ustasha symbols, including the letter “U”'
+			)
+		]
+	},
+	{
+		id: 'X-DER',
+		text: 'From 1933 to 1945 the Reichsmark was the money of Nazi Germany. The swastika, which the Nazi Party had taken as its symbol in 1920, is on coins of those years, such as the one of 1938 pictured here. Coins struck after the war left it off.',
+		cites: [
+			wiki('Reichsmark', 'as well as with coins (without swastikas)'),
+			read(
+				'United States Holocaust Memorial Museum, Holocaust Encyclopedia, “The History of the Swastika”',
+				'https://encyclopedia.ushmm.org/content/en/article/history-of-the-swastika',
+				'the Nazi Party formally adopted the swastika'
+			)
+		]
+	},
+	{
+		id: 'X-SKS',
+		text: 'The Slovak Republic of 1939–1945 was a client state of Nazi Germany. Jozef Tiso, on the 50-koruna coin, was its president. More than 57,000 Slovak Jews were deported to killing centres in occupied Poland. After the war Tiso was tried, sentenced to death and executed.',
+		cites: [
+			wiki(
+				'Slovak Republic (1939–1945)',
+				'was a partially recognized client state of Nazi Germany which existed between 14 March 1939 and 4 April 1945'
+			),
+			read(
+				'United States Holocaust Memorial Museum, Holocaust Encyclopedia, “Jozef Tiso”',
+				'https://encyclopedia.ushmm.org/content/en/article/jozef-tiso-1',
+				'deportation of more than 57,000 Slovak Jews to killing centers in Nazi-occupied Poland'
+			)
+		]
+	},
+	{
+		id: 'X-NGC',
+		text: 'European traders shipped cowries to West Africa to buy cloth, food, wax, hides and other goods, and enslaved people.',
+		cites: [
+			doc(
+				'enwiki-shell-money',
+				'European traders were importing thousands of kilograms of cowries to trade for cloth, food, wax, hides, and other goods as well as slaves'
+			)
+		]
+	},
+	{
+		id: 'X-MDT',
+		text: 'Much of the tobacco was grown by enslaved people. By 1700 most plantations on the Chesapeake had more enslaved Black workers than servants.',
+		cites: [
+			wiki(
+				'Tobacco in the American colonies',
+				'By 1700, most plantations in Chesapeake had more black slaves than servants.'
+			)
+		]
+	},
+	{
+		id: 'X-VAT',
+		text: 'Much of the tobacco was grown by enslaved people. By 1700 most plantations on the Chesapeake had more enslaved Black workers than servants.',
+		cites: [
+			wiki(
+				'Tobacco in the American colonies',
+				'By 1700, most plantations in Chesapeake had more black slaves than servants.'
+			)
+		]
+	},
+	{
+		id: 'X-CDK',
+		text: 'Katanga proclaimed its independence from the Congo on 11 July 1960. In 1961 the UN Security Council rejected the claim that it was “a sovereign independent nation”.',
+		cites: [
+			wiki(
+				'State of Katanga',
+				'proclaimed its independence from Congo-Léopoldville on 11 July 1960'
+			),
+			read(
+				'United Nations Security Council, resolution 169 (1961), p. 2',
+				'https://digitallibrary.un.org/record/112133/files/S_RES_169%281961%29-EN.pdf',
+				'rejecting the claim that Katanga is " a sovereign independent nation "'
+			)
+		]
+	},
+	{
+		id: 'RUB',
+		text: 'Russia brought the rouble into circulation in Crimea on 24 March 2014, after annexing it. The UN General Assembly called on states not to recognise any change in the status of Crimea and Sevastopol.',
+		cites: [
+			wiki(
+				'Republic of Crimea (Russia)',
+				'On 24 March, the Russian ruble went into official circulation with parallel circulation of the Ukrainian hryvnia permitted until 1 January 2016'
+			),
+			read(
+				'United Nations General Assembly, resolution 68/262 (27 March 2014), p. 2',
+				'https://digitallibrary.un.org/record/767883/files/A_RES_68_262-EN.pdf',
+				'not to recognize any alteration of the status of the'
+			)
+		]
+	},
+	{
+		id: 'RUB',
+		text: 'The rouble is also used in Abkhazia and South Ossetia, which most countries regard as parts of Georgia.',
+		cites: [
+			wiki(
+				'Russian ruble',
+				'The Russian ruble is also used as a de facto legal tender in Baikonur, Abkhazia and South Ossetia.'
+			),
+			wiki('Abkhazia', 'recognised by most countries as part of Georgia'),
+			wiki(
+				'South Ossetia',
+				'The Georgian government and all other UN member states regard South Ossetia as sovereign territory of Georgia.'
+			)
+		]
+	},
+	{
+		id: 'TRY',
+		text: 'The lira is also used in northern Cyprus. Only Türkiye recognises the state declared there in 1983; the UN Security Council considered the declaration legally invalid.',
+		cites: [
+			wiki(
+				'Turkish lira',
+				'It is also legal tender in the de facto state of the Turkish Republic of Northern Cyprus.'
+			),
+			wiki('Northern Cyprus', 'It is recognised only by Turkey'),
+			read(
+				'United Nations Security Council, resolution 541 (1983), p. 1',
+				'https://www.hamamoto.law.kyoto-u.ac.jp/kogi/siryo/1983_Sres541e_Cyprus.pdf',
+				'Considers the declaration referred to above as legally invalid'
+			)
+		]
+	},
+	{
+		id: 'XOF',
+		text: 'From 1945 to 1958 “CFA” stood for Colonies françaises d’Afrique, “French colonies of Africa”, and then for Communauté française d’Afrique, “French Community of Africa”.',
+		cites: [
+			wiki(
+				'CFA franc',
+				'Between 1945 and 1958, CFA stood for Colonies françaises d\'Afrique ("French colonies of Africa"); then for Communauté française d\'Afrique ("French Community of Africa")'
+			)
+		]
+	},
+	{
+		id: 'ATS',
+		text: 'The notes dated 1944 were issued by the Allied Military when the schilling came back on 30 November 1945.',
+		cites: [
+			wiki(
+				'Austrian schilling',
+				'The schilling was reintroduced after World War II on 30 November 1945 by the Allied Military, who issued paper money (dated 1944)'
+			)
+		]
 	}
 ];
 
