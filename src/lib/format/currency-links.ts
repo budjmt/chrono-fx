@@ -66,24 +66,59 @@ const NAMES: Record<CurrencyId, string[]> = {
 	SEK: ['Swedish crown'],
 	UGX: ['Uganda shilling'],
 	'X-AFR': ['Kabuli rupee'],
-	'X-AHG': ['Austro-Hungarian florin', 'złoty reński'],
+	'X-AHG': ['Austro-Hungarian florin', 'złoty reński', 'Austrian florin', 'Austrian gulden'],
 	'X-DEP': ['paper mark'],
 	'X-DET': ['Prussian thaler'],
 	'X-INM': ['Mogul rupee', 'Moghul rupee'],
-	'X-ITV': ['Lombardy-Venetian lira'],
+	'X-ITV': ['Lombardy-Venetian lira', 'Austrian lira'],
 	'X-OTK': ['Ottoman piastre'],
 	'X-SKD': ['Sarawakian dollar'],
 	'X-TWY': ['Taiwan yen'],
 	'X-XBS': ['Babylonian shekel'],
 	'X-XRS': ['Roman solidus', 'Byzantine solidus'],
-	'X-XSD': ['Spanish peso', 'Spanish-American dollar', 'Spanish silver dollar'],
-	'X-ICP': ['Indo-Chinese piastre'],
+	'X-XSD': [
+		'Spanish peso',
+		'Spanish-American dollar',
+		'Spanish silver dollar',
+		'Spanish colonial real'
+	],
+	'X-ICP': ['Indo-Chinese piastre', 'Indochinese piastre'],
 	'X-OTL': ['Ottoman pound'],
 	'X-PAP': ['Palestinian pound', 'Palestine lira'],
 	'X-RUE': ['Imperial rouble'],
 	'X-USC': ['Continental dollar'],
 	'X-XLT': ['French livre', 'Tours pound'],
-	'X-XWP': ['West African pound']
+	'X-XWP': ['West African pound'],
+	ARL: ['peso ley'],
+	ARM: ['peso moneda nacional'],
+	ARP: ['peso argentino'],
+	AOR: ['kwanza reajustado'],
+	BOP: ['peso boliviano'],
+	BRB: ['cruzeiro novo'],
+	BRN: ['cruzado novo'],
+	BRR: ['cruzeiro real'],
+	PES: ['sol de oro'],
+	BAM: ['convertible mark'],
+	INR: ["Company's rupee", 'British rupee', 'Indian silver rupee'],
+	YDD: ['South Arabian dinar'],
+	'X-ARC': ['peso moneda corriente'],
+	'X-ATK': ['Austrian crown'],
+	'X-AHK': ['Austro-Hungarian crown'],
+	'X-BEB': ['Brabant groat'],
+	'X-CLS': ['Chilean dollar'],
+	'X-CNG': ['gold yuan'],
+	'X-CNT': ['Shanghai tael'],
+	'X-GTP': ['Guatemalan dollar'],
+	'X-ITN': ['Neapolitan ducat'],
+	'X-NIG': ['NICA guilder'],
+	'X-PLM': ['Polish mark'],
+	'X-PLO': ['Polish gulden'],
+	'X-XCA': [
+		"Central American Republic's real",
+		'Central American Republic real',
+		'Central American real'
+	],
+	GNF: ['franc guinéen']
 };
 
 /**
@@ -193,7 +228,18 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-PMF': { 'cfa franc': 'XAF' },
 	// What the first yuan was based on: the earliest of them here.
 	'X-XSD': { 'chinese yuan': 'X-CNU' },
-	MXP: { 'chinese yuan': 'X-CNU' }
+	MXP: { 'chinese yuan': 'X-CNU' },
+	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
+	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
+	'X-NIR': { 'peso moneda corriente': 'X-NIP' },
+	NIO: { 'peso moneda corriente': 'X-NIP' },
+	// Uruguay's, not Argentina's.
+	'X-UYN': { 'peso moneda nacional': 'X-UYN' },
+	UYP: { 'peso moneda nacional': 'X-UYN' },
+	// Paraguay's, not Argentina's.
+	PYG: { 'peso fuerte': 'X-PYP', 'pesos fuerte': 'X-PYP' },
+	// "The austral was replaced by the convertible peso".
+	ARA: { 'convertible peso': 'ARS' }
 };
 
 /**
@@ -290,6 +336,11 @@ const BEGAN =
 /** After a name: what a change ended ("the Yugoslav dinar ceased to be legal tender"). */
 const ENDED_AFTER =
 	/^\s+(?:ceased|was\s+(?:withdrawn|abolished|demoneti[sz]ed|replaced)|went\s+out\s+of)\b/i;
+/** What replaced it, in "the euro replaced the lev". */
+const SUBJECT = /\bthe\s+(?:\p{Lu}\p{L}+\s+)?(\p{L}+)\s+(?:has\s+)?replaced\s+(?:the\s+)?$/iu;
+/** A unit's name that goes on: "peso fuerte", not "peso at par". */
+const LONGER_UNIT =
+	/^\s+(?!(?:at|in|as|by|on|for|from|to|and|or|but|which|when|while|until|after|before|during|because|through|under|was|were|is|had|has|the|a|an|also|again|unit|following|between|since)\b)\p{Ll}/u;
 /** "The 1990 version of the Yugoslav dinar": the one that began that year. */
 const VERSION = /\b(\d{4})\s+(?:\([^()]*\)\s+)?(?:version|issue|series)\s+of\s+(?:the\s+)?$/i;
 /** "The current Brazilian real": the one still in use. */
@@ -353,6 +404,10 @@ export class CurrencyNames {
 	readonly #issuers: (id: CurrencyId) => readonly string[];
 	/** The common words of each currency's name ("gold" of "German gold mark"), not its places. */
 	readonly #words: (id: CurrencyId) => string[];
+	/** Every word of a currency's name, without its years. */
+	readonly #nameWords: (id: CurrencyId) => Set<string>;
+	/** The last word of each currency's name: "escudo", "dinar". */
+	readonly #units: ReadonlySet<string>;
 	/** Each entry's years, its earlier codes' included. */
 	readonly #span = new Map<CurrencyId, [number, number]>();
 	#longest = 1;
@@ -374,6 +429,8 @@ export class CurrencyNames {
 		};
 		this.#entry = (id) => index.entry(id)?.id ?? id;
 		this.#issuers = (id) => index.get(id)?.issuers ?? [];
+		this.#nameWords = (id) =>
+			new Set(wordsOf((index.get(id)?.name ?? '').replace(NAME_YEARS, '')).map((w) => w.key));
 		this.#words = (id) =>
 			wordsOf((index.get(id)?.name ?? '').replace(NAME_YEARS, ''))
 				.filter((w) => /^\p{Ll}/u.test(w.raw))
@@ -401,6 +458,7 @@ export class CurrencyNames {
 		const unitById = new Map(all.map((c) => [c.id, unitOf(c.name)]));
 		const units = new Map<string, number>();
 		for (const unit of unitById.values()) units.set(unit, (units.get(unit) ?? 0) + 1);
+		this.#units = new Set(units.keys());
 		for (const c of all) {
 			const years = [c, ...(c.eras ?? []).map((e) => index.get(e.id))].flatMap((e) =>
 				e ? [e.validFrom ?? -Infinity, e.validTo ?? Infinity] : []
@@ -568,6 +626,8 @@ export class CurrencyNames {
 			const bare = !context.name.includes(' ') && !/\b(?:is|are)\b/.test(sentence());
 			const near = ys.length || !bare ? undefined : context.nearest();
 			if (near !== undefined) ys.push(near);
+			// "Since 1905 … then the British West Indies dollar" runs on from its year.
+			if (/\bsince\s+\d{4}\b/i.test(sentence())) return true;
 			return !ys.length || ys.some((y) => y >= (this.#span.get(e)?.[0] ?? -Infinity) - 30);
 		};
 		if (cands.length === 1) {
@@ -754,6 +814,35 @@ export class CurrencyNames {
 		);
 	}
 
+	/**
+	 * The currency a unit's bare name stands for where the text says the page's own replaced it, or
+	 * was replaced by it: the one the lineage gives, if only one of its neighbours has that unit.
+	 */
+	#neighbour(
+		key: string,
+		before: string,
+		after: string,
+		except: CurrencyId | undefined
+	): CurrencyId | undefined {
+		const unit = this.#units.has(key) ? key : (singular(key) ?? key.replace(/s$/, ''));
+		if (except === undefined || !this.#units.has(unit)) return undefined;
+		const ended = ENDED.test(before);
+		if (!ended && !BEGAN.test(before)) return undefined;
+		// "Replacing the pound with the dollar" is of the page's own, and "the peso fuerte" another's.
+		if (/^\s+with\b/i.test(after) || LONGER_UNIT.test(after)) return undefined;
+		const page = this.#entry(except);
+		// "The euro replaced the lev" is not of what the page's own replaced.
+		const subject = ended ? SUBJECT.exec(before)?.[1] : undefined;
+		if (subject !== undefined && !this.#nameWords(page).has(keyFor(subject))) return undefined;
+		const found = new Set(
+			this.#lineage()
+				.filter((l) => this.#entry(ended ? l.to : l.from) === page)
+				.map((l) => (ended ? l.from : l.to))
+				.filter((id) => this.#entry(id) !== page && this.#nameWords(id).has(unit))
+		);
+		return found.size === 1 ? [...found][0] : undefined;
+	}
+
 	#at(
 		text: string,
 		words: Word[],
@@ -829,10 +918,19 @@ export class CurrencyNames {
 			});
 			// Unsettled: nothing shorter inside it is meant either.
 			// "… its satellite Italian lira. … the old Tuscan lira and the new Italian lira."
-			const taken = id ?? earlier.get(ids);
+			const taken =
+				id ?? earlier.get(ids) ?? this.#neighbour(key, before, text.slice(words[end]!.end), except);
 			if (id !== undefined) earlier.set(ids, id);
 			return taken === undefined ? undefined : { id: taken, count };
 		}
+		// A unit that is no currency's name by itself: "it replaced the escudo at par".
+		const unit = this.#neighbour(
+			words[i]!.key,
+			text.slice(Math.max(0, words[i]!.start - 40), words[i]!.start),
+			text.slice(words[i]!.end),
+			except
+		);
+		if (unit !== undefined) return { id: unit, count: 1 };
 		// The first of a list that shares the last one's noun: "Spanish, Mexican, and Colombian
 		// silver dollars". The list's last name gives the noun.
 		const list = /^\p{Lu}[\p{L}-]*((?:,\s+\p{Lu}[\p{L}-]*)*),?\s+(?:and|or)\s+(?=\p{Lu})/u.exec(

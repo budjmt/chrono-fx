@@ -69,6 +69,28 @@ describe('currencies named in text', () => {
 		]);
 	});
 
+	it('takes a unit’s bare name for the page’s neighbour in the lineage', () => {
+		expect(found('It replaced the escudo at par.', [], 'AOK')).toEqual(['escudo=X-AOE']);
+		expect(found('In 1960 the peso was replaced by the escudo.', [], 'X-CLS')).toEqual([
+			'escudo=CLE'
+		]);
+		// Not where another currency did the replacing, or the page's own was replaced.
+		expect(found('The euro replaced the lev.', [], 'BGN')).not.toContain('lev=BGL');
+		expect(found('replacing the pound with the dollar', [], 'X-NZP')).toEqual([]);
+		// Nor a part of a longer name.
+		expect(found('It also replaced the peso fuerte at par', [], 'ARM')).toEqual([]);
+	});
+
+	it('takes names of the unit first', () => {
+		expect(found('replaced by the cruzeiro real', [], 'BRE')).toEqual(['cruzeiro real=BRR']);
+		expect(found('replacing the old Spanish colonial real', [], 'MXN')).toEqual([
+			'Spanish colonial real=X-XSD'
+		]);
+		expect(found('The peso moneda nacional was replaced', [], 'UYP')).toEqual([
+			'peso moneda nacional=X-UYN'
+		]);
+	});
+
 	it('takes a shared name as other sources settle it for a page', () => {
 		expect(found('In 1945 the islands adopted a franc tied to the CFA franc', [], 'X-PMF')).toEqual(
 			['CFA franc=XAF']
@@ -197,6 +219,7 @@ describe('currencies named in text', () => {
 			found('It replaced the 1990 (Convertible) version of Yugoslav dinar at parity.')
 		).toEqual(['Yugoslav dinar=YUN']);
 		expect(found('The cruzeiro real was replaced with the current Brazilian real.')).toEqual([
+			'cruzeiro real=BRR',
 			'Brazilian real=BRL'
 		]);
 		expect(found('The system used until 1813 was the Danish rigsdaler.')).toEqual([
