@@ -6,7 +6,7 @@
  * For most countries its `exchange_rate_unofficial` is the official rate: don't use it for another without
  * checking. For Somalia it is not (35,784 against 571 in August 2026).
  *
- * It replaced FEWS NET's own figure, as that site's robots.txt closes it to programs.
+ * It is the backup for fews.ts, used when that gives nothing recent.
  */
 import type { CurrentRate } from '#lib/domain/types.js';
 import { latestMonthly, MAX_AGE_DAYS, monthName, RTFX } from './monthly-market.js';

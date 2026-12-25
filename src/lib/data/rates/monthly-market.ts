@@ -24,6 +24,21 @@ export const WFP: Source = {
 	}
 };
 
+export const FEWS: Source = {
+	id: 'fews-market-rates',
+	name: 'FSNAU/FEWS NET, Somalia, exchange rate',
+	url: 'https://fdw.fews.net/',
+	license: 'Public, with attribution (FEWS NET data policy)',
+	ref: {
+		type: 'dataset',
+		author: 'FSNAU and FEWS NET',
+		title: 'Somali shilling per US dollar: exchange rate',
+		container: 'FEWS NET Data Warehouse',
+		// The policy asks for the address of its terms with the credit.
+		url: 'https://help.fews.net/fdp/data-and-information-use-and-attribution-policy'
+	}
+};
+
 export const RTFX: Source = {
 	id: 'wb-rtfx-somalia',
 	name: 'World Bank, Real Time Prices: Somalia’s unofficial exchange rate',
@@ -86,7 +101,7 @@ export const ASIAPRESS: Source = {
 };
 
 /** Sources whose bundled figures are market rates: daily for Venezuela and Cuba, weekly for North Korea, else monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, RTFX, XJP, BCC, ASIAPRESS];
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, RTFX, XJP, BCC, ASIAPRESS];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */

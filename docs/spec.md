@@ -542,7 +542,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   rate's note. If every live source fails, the bundled snapshot is shown as it is, with its notice, whatever its
   age. Sudan's figure is used after both forms of Rate Sudan's, whose limit stays at three days. Libya's survey has
   gaps (none from March to September 2026); without a recent figure it keeps the official rate at B, with a note.
-  Somalia takes the World Bank's estimate of the market rate (Real Time Prices, CC BY 4.0, on the same site), D, before the official rate; the file lags, so a figure counts for 180 days, and it may be up to 100 times the official one. It replaced FEWS NET's figure on 2026-12-25, as that site's `robots.txt` closes it to programs (the user's decision).
+  Somalia takes FSNAU and FEWS NET's monthly rate on the same terms (public, with credit), C, before the official rate at D; it may be up to 100 times the official one, as it was 55 times in October 2026. If the survey can't be read and the last figure is too old, the World Bank's estimate (Real Time Prices, CC BY 4.0) is used at D, for 180 days from its date, as that file lags.
 - **One basis for the last years and today (R-008, 2026-12-24):** a currency whose current rate is a market rate takes
   the market's yearly averages for the years before it, back to the year when market and official rates were last close
   (`market-years.ts`), at C, with the official figure in the note. Burundi and Ethiopia take them too, though today's rates for them are official: those carry a note. The World Bank's alternative factor counts as a market

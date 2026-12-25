@@ -554,7 +554,7 @@ Libya 2017 loses its household factor, as its price level comes out at a tenth o
 ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
 year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
 
-- **Remains:** Somalia is in, from the World Bank's estimate (it was FEWS NET's for a day; commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
+- **Remains:** Somalia is in, from FEWS NET, with the World Bank's estimate as backup (commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
 
@@ -7246,7 +7246,7 @@ The user decided on 2026-12-25 to research it. It would be described neutrally a
 
 **Not found:** 1995–97 and 2000–06. **Not readable:** the Ministry of Finance is reported to give about 7,556 for 2016, 9,328 for 2017 and 10,189 for 2018 (a search engine's summary of `govsomaliland.org/uploads/files/2020/08/2020-08-28-06-16-22-8949-1598595382.pdf`, **unread**). That site returned error 522 all day and the Internet Archive was offline. The survey's figures for those years are 0.4%, 3% and 2% lower. The Bank of Somaliland's site (bankofsomaliland.com) refused or didn't answer.
 
-**FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, but its `robots.txt` closes the data site to all programs. The user decided on 2026-12-25 not to use it. It would fill 1996–97 and 2000–06.
+**FEWS NET** has a monthly series for Hargeisa, January 1996 to October 2026, which would fill 1996–97 and 2000–06. Its API refused the whole history (403, 2026-12-25), so it needs a copy the user downloads, or one arranged with FEWS NET.
 
 **Closed 2026-12-25 by Claude Code** (commit `R-165: Somaliland's shilling added`).
 

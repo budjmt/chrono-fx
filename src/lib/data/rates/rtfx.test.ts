@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CurrentRate, RateSnapshot } from '#lib/domain/types.js';
 import { addMonthly } from '../../../../scripts/rates/monthly.js';
-import { isFreshMonthly, RTFX } from './monthly-market.js';
+import { FEWS, isFreshMonthly, RTFX } from './monthly-market.js';
 import { RTFX_LOOKUP_URL, rtfxRate } from './rtfx.js';
 
 const today = '2026-12-25';
@@ -69,6 +69,11 @@ describe('the Somali shilling’s market rate (R-008)', () => {
 		await addMonthly(site('cc-by'), s, undefined, today);
 		expect(s.rates.SOS!.perUsd).toBe(35_784.26);
 		expect(s.sources).toEqual([RTFX]);
+		// The survey's last figure is kept before the estimate is used.
+		const kept: CurrentRate = { perUsd: 31_250, date: '2026-10-31', source: FEWS.id, tier: 'C' };
+		const survey = snapshot();
+		await addMonthly(site('cc-by'), survey, { ...snapshot(), market: { SOS: kept } }, today);
+		expect(survey.rates.SOS).toEqual(kept);
 		const closed = snapshot();
 		await addMonthly(site('other'), closed, undefined, today);
 		expect(closed).toEqual(snapshot());
