@@ -5419,7 +5419,7 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   - **Found:** the Solomon Islands pound (`X-SBP`) has the Government's 5 shillings of 1926, from the _Solomon Islands
     Historical Encyclopaedia 1893–1978_ ([D00000114](https://www.solomonencyclopaedia.net/objects/D00000114.htm), "courtesy of
     Clive Moore"; CC BY-NC-ND 3.0 Australia, by the site's footer). Only a copy 150 pixels wide is online: the larger
-    files give 404, and the Internet Archive has none. A larger one is asked for in [OUTREACH](OUTREACH.md) 22. Moore's
+    files give 404, and the Internet Archive has none. A larger one is asked for in [OUTREACH](OUTREACH.md) 26. Moore's
     open-access books _Tulagi_ (2019; the notes of 5s, 10s, £1 and £5, p. 95) and _Making Mala_ (2017) have no picture of one.
   - **Found, not used:** the National Museum of American History (Smithsonian) now shows both sides of the Gambia Currency
     Board's [£1 of about 1965](https://americanhistory.si.edu/collections/object/nmah_986713) (NU.79.112) and of The
@@ -5451,10 +5451,21 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
   - **No larger Solomon Islands five shillings.** The encyclopaedia's larger-file addresses all give 404, and the Internet Archive's listing of its files has only the 150-pixel copy; Moore's _Honiara_ (ANU Press;
     lists of plates and chapters 1–3) does not mention the notes; Bennett's _Wealth of the Solomons_ is closed on Fulcrum; _The
     Numismatist_ of 1917–1923 and 1925–1928 (Internet Archive text; four of the monthly files, March 1925, August 1926, and April and November 1928, were not there) has nothing on them.
-    [OUTREACH](OUTREACH.md) 18, 21 and 22 remain.
+    [OUTREACH](OUTREACH.md) 18, 21 and 26 remain.
   - **Nothing new for the gourde of 1870–72:** a web search gave only collectors' and dealers' sites. The Fitzwilliam's certificate is still for the wrong name.
     Cambridge's MAA has no Solomon Islands banknote; the search addresses tried for Quai Branly, the Swiss National Museum, unimus.no and
     the Pitt Rivers Museum gave no results page, so those stay unsearched.
+- **Searched the web archives for the Solomon Islands note, 2026-12-25:** the full-size file was
+  `objects/images/Curency_BsoP_15Shillings2_1_1926.jpg` (the link is in the Internet Archive's copy of the
+  [currency page](https://web.archive.org/web/20160702131653/http://www.solomonencyclopaedia.net:80/biogs/E000084b.htm) of 2 July 2016). The live site gives 404
+  for it and for the other full-size file tried. The Internet Archive has six of the site's full-size pictures, not this one. The National Library of
+  Australia's PANDORA copied the site twice (`pan/148989`, 20141030-1403 and 20171030-0028): it has the note's page, its thumbnail
+  and, in the second, its viewer page, but not the picture. The viewer writes the picture's address with a script, which is probably why crawlers missed it. Arquivo.pt has
+  no full-size pictures. Common Crawl: five of its indexes, from 2013 to 2021, gave nothing. The Internet Archive's own copy of PANDORA gave 404 for the
+  file; its listing kept going offline.
+  - **Behind a human check, not searched:** archive.today, and the University of Queensland's eSpace, which may hold the author's deposits.
+  - **For the 1871 gourde:** the New York Public Library has no "haiti gourdes". The Banque de la République d'Haïti has a Musée numismatique,
+    whose page shows no pictures ([OUTREACH](OUTREACH.md) 27). The Library of Congress was down (503).
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
