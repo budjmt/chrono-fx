@@ -717,7 +717,7 @@ was read, since a collection's own site may refuse automated requests.
 | Portuguese Guinea escudo | 1 escudo, 1946 (Flickr: Numismatic Coins & History) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
 | New zaïre | 100 nouveaux zaïres, 1993, and 50, 1994 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
 | Current currencies, gallery only | Egypt 5 piastres (Andersannipal, public domain mark); Iceland 1,000 krónur (James Cridland); Poland 50 and 100 złotych (Olgierd Pstrykotwórca); China 1 yuan (nayukim); Iraq 25 dinars (D-Stanley); Nigeria 5 naira (Shardayyy), all CC BY 2.0; Vanuatu 1,000 vatu (meccanohig) and Pakistan 2 rupees (rchughtai), CC BY-NC-SA 2.0 (**NC**) | as listed | Flickr. Belarus 10 rubles, Chile 20,000 pesos and Myanmar 1,000 kyats are Commons files. |
-| Estonian kroon of 1928–1940 | 100 krooni, 1935, and 5 krooni, 1929 (Flickr: tm-tm) | CC BY-SA 2.0 | Flickr. |
+| Estonian kroon of 1928–1941 | 100 krooni, 1935, and 5 krooni, 1929 (Flickr: tm-tm) | CC BY-SA 2.0 | Flickr. |
 | Malawian pound | Florin, 1964, both sides (Internet Archive: Valley of Coins, a collector's own photos) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
 | Rhodesia and Nyasaland pound | Half crown, 1955, and penny, 1956 (Internet Archive: Valley of Coins) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
 | Maltese pound | 1 shilling note of the Government of Malta, Second World War (Auckland Museum 2019.62.497); only the 400 px copy is served openly, larger sizes are refused | CC BY 4.0 | The record's rights field on DigitalNZ ("© Auckland Museum CC BY 4.0"). |

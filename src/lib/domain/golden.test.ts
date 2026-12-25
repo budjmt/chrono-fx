@@ -6596,6 +6596,15 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			near(at(id, 1940).value!, 100 / cents, 1e-5);
 			expect(at(id, 1940).tier, id).toBe('B');
 		}
+		// 1941 to March: the rouble's official 5.30, at each one's fixed rate; the rouble has none itself.
+		for (const [id, v] of [
+			['X-LTS', 5.3 / 0.9],
+			['X-LVT', 5.3],
+			['X-EER', 4.24]
+		] as const) {
+			near(at(id, 1941).value!, v, 1e-5);
+			expect(at(id, 1941).tier, id).toBe('D');
+		}
 	});
 	it('the Estonian mark, 1918–27, from Tallinn (R-014, 2026-12-25)', () => {
 		for (const [y, v, tier] of [

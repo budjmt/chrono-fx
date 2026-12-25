@@ -3778,5 +3778,8 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
   episode can now be marked `ratesOnly`, and the year slider says that exchange rates are known by the month.
 - **1940, Lithuania, Latvia and Estonia** (B): 5.99 litai, 5.40 lati and 4.17 krooni to the dollar, New York's averages for January to September, and January to June for the kroon (League of Nations, _Statistical Year-Book_ 1942/44, p. 207).
   Clio Infra had 5.52, 4.92 and 3.88. It doesn't say why, and New York never quoted them that high after 1939.
+- **1941, the same three** (D, derived, nominal): 5.89 litai, 5.30 lati and 4.24 krooni, for January to March: the rates fixed in November 1940 at the rouble's official 5.30 to the dollar. They are within 2% of New York's last averages, so they carry the
+  currencies' own old parities. New York no longer quoted them, nobody could exchange freely, and prices had "a marked increase" (BIS, p. 36). The rouble still has no rate. The lats and the kroon now end in 1941, as the litas does.
+  Not used: the "3 to 5 roubles" a litas was said to be worth (Wikipedia, no source for a year's rate), and the 10 roubles to the Reichsmark of the German occupation, which came after the litas.
 - **The rouble beside them:** the date, 25 November 1940, and the rates now cite the BIS (11th annual report, p. 36) and the League (p. 201).
 - **Terms:** the Estonian periodicals are free to read at DIGAR; the League's and the Federal Reserve's tables as before. Figures are cited as facts.

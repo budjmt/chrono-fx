@@ -2195,7 +2195,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		tierNote:
-			'C where several rates applied; D for rates set by occupiers, which nobody could freely use, and for Bolivia’s nominal rate of 1935–1936.',
+			'C where several rates applied; D for rates set by occupiers, which nobody could freely use, for Lithuania, Latvia and Estonia in 1941, and for Bolivia’s nominal rate of 1935–1936.',
 		context:
 			'Yearly averages for 1929–1944, worked out from the printed percentages of gold value, or printed in US cents for 1940 and 1941: Bolivia, Costa Rica, Peru, El Salvador, Venezuela, Cuba, Iran, Siam, Turkey, Bulgaria, Lithuania, Latvia and Estonia. Also the rates fixed in occupied Europe, French North Africa and the Belgian Congo.'
 	},

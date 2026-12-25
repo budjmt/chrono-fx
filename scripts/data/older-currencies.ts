@@ -984,11 +984,12 @@ export const OLDER: OlderCurrency[] = [
 	},
 	{
 		id: 'X-EER',
-		name: 'Estonian kroon (1928–1940)',
+		// Abolished in April 1941 (BIS, 11th annual report, p. 36; cited in lineage.ts).
+		name: 'Estonian kroon (1928–1941)',
 		aliases: ['crown', 'Estonia'],
 		issuers: ['EE'],
 		region: 'europe',
-		years: [1928, 1940],
+		years: [1928, 1941],
 		economy: 'EE',
 		cite: wiki(
 			'Estonian kroon',
@@ -1816,13 +1817,16 @@ export const OLDER: OlderCurrency[] = [
 	},
 	{
 		id: 'X-LVT',
-		name: 'Latvian lats (1922–1940)',
+		name: 'Latvian lats (1922–1941)',
 		aliases: ['lati', 'Latvia'],
 		issuers: ['LV'],
 		region: 'europe',
-		years: [1922, 1940],
+		years: [1922, 1941],
 		economy: 'LV',
-		cite: wiki('Latvian lats', 'was the currency of Latvia from 1922 until 1940'),
+		cite: wiki('Latvian lats', [
+			'first introduced on 3 August 1922',
+			'it was taken out of circulation without prior warning at 13:05 on 25 March 1941'
+		]),
 		units: {
 			units: [u(100, 'santīms', 'santīmi')],
 			quote: 'was subdivided into 100 santīmi (singular: santīms'

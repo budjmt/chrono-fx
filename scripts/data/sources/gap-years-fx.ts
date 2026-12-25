@@ -511,6 +511,22 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		tier: 'B' as Tier,
 		note: `New York’s average for ${months}, ${cents} US cents (League of Nations, 1942/44, p. 207). It wasn’t quoted there after that.`
 	})),
+	// 1941, January to March, all three alike. No market rate is known. The rouble itself stays without a rate:
+	// its 5.30 was nominal. But by it these three come within 2% of New York's last quotations of them.
+	...(
+		[
+			['X-LTS', 5.3 / 0.9, '0.90 rouble to the litas', '5.99'],
+			['X-LVT', 5.3, 'one rouble to the lats', '5.40'],
+			['X-EER', 5.3 * 0.8, '1.25 roubles to the kroon', '4.17']
+		] as const
+	).map(([id, value, rate, last]) => ({
+		id,
+		year: 1941,
+		value,
+		source: 'lon-fx-1942-44',
+		tier: 'D' as Tier,
+		note: `Official and nominal, for the months until it was abolished that spring: ${rate}, at 5.30 roubles to the dollar (derived). It was close to New York’s last average, ${last} in 1940, but nobody could freely exchange at it, and prices had risen markedly.`
+	})),
 	{
 		id: 'NOK',
 		year: 1914,
@@ -645,6 +661,18 @@ export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'ISJ 1924, a check', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
 	{ label: 'ISJ 1925, a check', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
 	{ label: 'X-LTS 1922', cite: LITAS_PAR },
+	{
+		label: 'X-LTS, X-LVT, X-EER 1941',
+		cite: book('lon-yearbook-1942-44', 201, ['= Rouble 1 (0.98)', 'Rouble 0.90 (0.89)'])
+	},
+	{
+		label: 'X-LTS, X-LVT, X-EER 1941, prices',
+		cite: book('bis-ar-1941', 36, 'led to a marked increase')
+	},
+	{
+		label: 'X-LTS, X-LVT, X-EER 1941, the rouble',
+		cite: book('fed-rfd-37-1946', 15, '5.30 rubles to the dollar')
+	},
 	{
 		label: 'X-LTS, X-LVT, X-EER 1940',
 		cite: book('lon-yearbook-1942-44', 207, ['Kroon', 'Lat', 'Litas'])
