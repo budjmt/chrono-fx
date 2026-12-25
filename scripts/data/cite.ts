@@ -67,9 +67,9 @@ export const DOCS: Record<
 	// R-159: what the index for Sydney before 1901 covers. Table 28.4 of the Year Book 2003 points to it.
 	'abs-yearbook-1995': {
 		citation:
-			'Australian Bureau of Statistics, Year Book Australia 1995, feature article on the Consumer Price Index (Internet Archive copy, 2017-07-27)',
-		url: 'https://web.archive.org/web/20170727130148/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995',
-		text: 'https://web.archive.org/web/20170727130148id_/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995',
+			'Australian Bureau of Statistics, Year Book Australia 1995, feature article on the Consumer Price Index (Internet Archive copy, 2015-12-26)',
+		url: 'https://web.archive.org/web/20151226120521/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995?opendocument&tabname=Summary&prodno=1301.0&issue=1995&num=&view=',
+		text: 'https://web.archive.org/web/20151226120521/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995?opendocument&tabname=Summary&prodno=1301.0&issue=1995&num=&view=',
 		html: true
 	},
 	'abs-yearbook-2003': {
