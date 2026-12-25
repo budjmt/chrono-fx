@@ -2442,6 +2442,48 @@ export const CONTEXT: Record<
 		context:
 			'Bolivia’s boliviano to the pound, 1914–1916, 1918 and 1919, measured on a chart in the central bank’s history, which prints no figures.'
 	},
+	'djoulizibaritch-1925': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Serbian dinar in the First World War: the premium on coin in October 1915, and what notes fetched privately in Corfu and Salonica in 1917 and 1918, after the drachma.'
+	},
+	'krstic-2017': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Serbian dinar in 1914, at gold par to July, and in 1916, at the National Bank’s own rate in exile. Neither is a market rate.'
+	},
+	'balan-1925': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Romanian leu on Bucharest’s free market, from the pound’s rate in June and December 1915 and June 1916. The official rate was lower.'
+	},
+	'beyda-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Morocco’s rial in 1914 and 1917, from the pesetas hassani paid for 100 French francs, at five to the rial.'
+	},
+	'goulven-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Morocco’s rial in 1915 and 1916 by the market, and in 1920 by the official price at which its coins were bought back (D).'
+	},
+	'acs-liberia-1903': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Liberian paper dollar in 1903: what merchants paid for the treasury’s cheques and bills, by a writer’s complaint.'
+	},
+	'acs-liberia-1907': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Liberian paper dollar about 1905–06: its discount, from an American consul-general’s report.'
+	},
 	'schurz-1921': {
 		group: 'fx',
 		tier: 'C',

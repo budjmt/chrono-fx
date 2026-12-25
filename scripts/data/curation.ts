@@ -1339,6 +1339,13 @@ const PARAGUAY_PAPER: Record<number, number> = {
 };
 /** The gold peso of five francs, 1.6129 g at .900 (Campos, p. 40), to the pound sterling. */
 const GOLD_PESO_PER_POUND = 7.32238 / (1.6129 * 0.9);
+/** Iceland's money after the First World War, by the head of its statistical office (R-014). */
+const THORSTEINSSON = (page: number, quote: string): Citation =>
+	read(
+		`Thorsteinsson, T. (1928). Island under og efter Verdenskrigen. Copenhagen: Gad, p. ${page}`,
+		'https://archive.org/details/EconomicSocialHi0004Carn_x1l2',
+		quote
+	);
 const paraguayHandbook = (page: number, quote: string): Citation =>
 	read(
 		`Schurz, W. L. (1920). Paraguay: A Commercial Handbook. US Department of Commerce, Special Agents Series 199, p. ${page}`,
@@ -6606,14 +6613,22 @@ export const FX_PEGS: Peg[] = [
 		id: 'ISJ',
 		to: 'DKK',
 		ratio: 1,
-		years: [1920, 1921],
-		tier: 'D',
-		note: 'Taken at par with the Danish krone, which is too strong: from the second half of 1920 to June 1922 the króna was quoted below it, though not officially. No yearly rate was found.',
-		cite: read(
-			'Iceland 1930, “Money, Weights, and Measures”',
-			'https://digi.econbiz.de/viewer/fulltext/1830571079/111/',
-			'it was quoted (though not officially) independently of the Danish Krone and at a lower rate'
+		years: [1920, 1920],
+		tier: 'C',
+		note: 'The banks’ rate, held at par with the Danish krone all year by rationing foreign money. From the second half of the year the króna was also quoted below it, though not officially; no figure was found.',
+		cite: THORSTEINSSON(
+			40,
+			'I hele Aaret 1920 blev der holdt Parikurs mellem den islandske og den danske Krone'
 		)
+	},
+	{
+		id: 'ISJ',
+		to: 'DKK',
+		ratio: 1,
+		years: [1921, 1921],
+		tier: 'D',
+		note: 'The banks’ rate, still at par with the Danish krone, which is too strong: they sold as little as they could, and much trade went past them at higher prices. At the end of the year the pound cost 26 to 27 krónur in Reykjavík, against 20.90 Danish kroner, so the króna was then worth about a fifth less. No average of those prices was found.',
+		cite: THORSTEINSSON(42, 'medens den var Kr. 20,90 i danske Kroner')
 	},
 	{
 		id: 'X-GRR',

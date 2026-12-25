@@ -59,6 +59,7 @@ import { PREMIUM_1994 } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
 import { URUGUAY_FX_CITES } from './sources/uruguay-fx.js';
 import { GAP_YEARS_FX_CITES } from './sources/gap-years-fx.js';
+import { R014_CITES } from './sources/gap-years-r014.js';
 import { R024_CITES } from './sources/gap-years-r024.js';
 import { TRANSNISTRIA_CITES } from './sources/transnistria.js';
 import { SOMALILAND_CITES } from './sources/somaliland.js';
@@ -240,6 +241,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...MIDCENTURY_FX_CITES,
 		...URUGUAY_FX_CITES,
 		...GAP_YEARS_FX_CITES,
+		...R014_CITES,
 		...R024_CITES,
 		...TRANSNISTRIA_CITES,
 		...SOMALILAND_CITES,

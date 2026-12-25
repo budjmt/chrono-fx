@@ -1,5 +1,6 @@
 currency,years,status,best_source,what_was_found
 VEB,1915-1917,filled 2026-12-25,"US Supplement to Commerce Reports, series 48 (R-136, report §21)","5.31, 5.18 (D) and 5.14 to the dollar"
+ISJ,1920-1921,keep: the banks’ rate,"Thorsteinsson, Island under og efter Verdenskrigen (1928), pp. 40-42","par with the Danish krone, held by rationing foreign money (1920 C, 1921 D). At the end of 1921 the pound was 26 to 27 krónur, against 20.90 Danish kroner. No yearly average of the free rate found; Reykjavík’s newspapers of 1921 (timarit.is) might print quotations"
 ISJ,1922,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186","yearly average gold value, 64.65 (D: official quotations began in mid-June, at 6.03 to the dollar)"
 ISJ,1923-1925,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186",replaces Norway’s percentages; 1923 now covers the whole year
 BOL,1900-1904,keep: silver value,Historia monetaria de Bolivia vol. 2 (no rate given),"the app values the coin by its silver to 1908 (D); the US Mint (Monetary Systems, 1912-13) confirms the silver basis elsewhere. No market rate found in the US Commercial Relations of 1899-1901, whose text is poor"
@@ -7,10 +8,13 @@ COP,1900-1904,filled (R-014),the peso’s silver (22.5 g fine) at the year’s s
 CUP,1900-1914,not a gap,,no Cuban peso before 1915: the US dollar and Spanish and French coin circulated
 X-AHK,1918,filled (R-014),"Statistisches Jahrbuch der Schweiz 1918, p. 110","Zurich, through the dollar there; C"
 X-HUK,1919-1920,filled (R-014),"Jankovich (1925), Közgazdasági Szemle, p. 115, with the Swiss yearbooks’ dollar",Zurich’s monthly averages by the Hungarian statistical office; D. 1921 by the same method is 475 against the app’s 455
-X-RSN,1914-1918,open,not found,"SEEMHN ends in 1913. Tried: the National Bank of Serbia’s Working Papers Bulletin 03/22, Šojić and Đurđević (2007), Economic Problems of Serbia (1919) and the Swiss yearbooks, which do not quote Belgrade. Occupied Serbia used the krone"
+X-RSN,1914,filled 2026-12-25,"Krstić et al., Vojno delo 7/2017, p. 377","gold par with the franc, January to July: notes were exchanged for gold; D. No quotation found, and nothing for August to December. The National Bank of Serbia’s annual reports for 1914-20 (in a library) would settle it"
+X-RSN,1915,filled 2026-12-25,"Djoulizibaritch (thesis, 1925), p. 83",October only: a premium of 25% on coin inside Serbia; D. No other month was found. The same annual reports would give the year
+X-RSN,1916,filled 2026-12-25,"Krstić et al., Vojno delo 7/2017, p. 378, after the National Bank’s accounts for 1916","the bank’s own rate in exile from April, 72 drachmas for 100 dinars, not a market rate; D. Early in the year notes fetched 2 to 3 drachmas for 10 dinars. Mitrović, Dinar i kruna u kriznim godinama 1916-1918 (Novac i razvoj 12/94), not online, may have more"
+X-RSN,1917-1918,filled 2026-12-25,"Djoulizibaritch (thesis, 1925), p. 87",the private rate for notes in Corfu and Salonica; C. Official: 79 drachmas or 88 francs for 100 dinars. The occupiers forced it to half a krone or lev (p. 85); not used
 X-RSN,1919,filled (R-024),Federal Reserve Bulletin,"July to December, New York"
-X-RSN,1920,filled (R-014),"the Yugoslav dinar’s rate, one for one","Norway’s yearbook has 19.8% of par (26 to the dollar), perhaps for part of the year; SEEMHN’s 33.69 for Belgrade is kept for both"
-X-ROE,1915-1916,open,not found,SEEMHN says that no data are available for 1915-19; no foreign quotation found; the Swiss yearbooks do not quote Bucharest
+X-RSN,1920,filled (R-014); checked 2026-12-25,"the Yugoslav dinar’s rate, one for one","Belgrade’s own quotations (Djoulizibaritch, pp. 159-160) average about 31 to the dollar through the franc (derived, joining 13 quotations), nearer SEEMHN’s 33.69 than Norway’s 19.8% of par (26). SEEMHN’s is kept"
+X-ROE,1915-1916,filled 2026-12-25,"Balan (thesis, 1925), p. 51","Bucharest’s free market: 29 and 30.60 lei to the pound in June and December 1915 (C), 30.20 in June 1916 (D: that month only). The official rate was about 25.25 (p. 50). No figure found for the rest of 1916 but 65 to 75 centimes in France in 1916-17 (p. 65)"
 X-ROE,1917-1918,filled (R-014),"Bălan (2020) after Băicoianu (1919), and Berlin’s dollar","the occupiers’ forced rate, D. Băicoianu’s own book is on zdocs.ro, which shows no text to scripts: it would give the days. Official rate in March 1919: about 9 to the dollar (US Commerce Department, Rumania: An Economic Handbook, 1924, p. 43)"
 X-ROE,1942-1944,filled (R-014),SEEMHN table RO 3_A,"the Swiss franc’s rate with the premium, and the franc’s to the dollar; D. The mark’s 60 lei at 2.50 would give 150"
 X-ROE,1947,keep empty,,hyperinflation: no meaningful average
@@ -22,7 +26,8 @@ X-LTS,1922,filled (R-014),"League of Nations, The Course and Control of Inflatio
 X-LTS,1941,filled (R-014),"League of Nations, Statistical Year-Book 1942/44, p. 201; BIS, 11th annual report, p. 36","0.9 rouble at the official 5.30 to the dollar, January to March; nominal, D. X-LVT and X-EER alike"
 X-LUR,1941,filled (R-014),"League of Nations, Statistical Year-Book 1942/44, pp. 201-202","10 francs to the mark, to 20 January; nominal, D"
 X-PLM,1917-1918 and 1923,keep empty,,no rate; and hyperinflation in 1923
-X-MAR,1914-1917 and 1920,open,not found,floated against the franc until October 1917 and again from October 1919; its silver was demonetised in March 1920. No yearly rate found
+X-MAR,1914-1917,filled 2026-12-25,"Sidbon Beyda (thesis, 1921), pp. 38 and 58; Goulven (1921), vol. 2, p. 238","pesetas hassani for 100 francs: 124 to 136 in 1914, 134 late in 1915, 124 from June 1916, 110 and then 100 in the autumn of 1917; C. The Annuaire économique et financier du Maroc for 1917 and 1920-21 (pp. 284-295), not found online, would give the months"
+X-MAR,1920,filled 2026-12-25,"Goulven (1921), vol. 2, p. 241","the official buy-back price from 19 March, ten francs to the rial; D. The market’s highest for the hassani was 52.50 for 100 francs, on 8 February (Sidbon Beyda, p. 79)"
 X-MAR,1918-1919,filled (R-014),"Statesman’s Year-Book 1922, p. 1115",the official five francs; D. 1919 is January to October
 X-MEP,1915 and 1918,decided (R-122),,left without a value
 X-TZR,1915-1920,keep empty,not found,no exchange under the blockade; the notes were withdrawn after the war
@@ -33,6 +38,8 @@ X-NIR,1912,keep empty,"US Mint, Monetary Systems (1913)",the new system began on
 X-HNP,1900-1911,keep: silver value,Young (1925) begins in 1912,the app values the coin by its silver (C). The US Mint (1912-13) confirms that notes were paid in silver. No yearly market rate found
 X-SVO,1900-1901 and 1903-1905,keep: silver value,Young (1925) has 1902 and from 1906,the app values the coin by its silver (D). No yearly market rate found
 X-ETM,1900-1914 and 1916-1936,keep: silver value,"Park, Ethiopia: Commercial and Economic Survey (US Commerce Department, 1927)","the app values the coin by its silver (C). One market rate found: $0.54 for the Maria Theresa dollar in 1924, about 7% above its silver. The Statesman’s Year-Book’s “about 2s.” is nominal"
-X-LRL,1900-1907,open,not found,"the Statesman’s Year-Book (1917): British coin circulated and accounts were in American dollars. The US Mint lists paper as well, without a rate. The Commercial Relations of 1899-1901 have none"
+X-LRL,1903,filled 2026-12-25,"Dunbar, Honest Money, in Liberia no. 23 (November 1903), pp. 35-38",treasury cheques and bills at half their face; D
+X-LRL,1905-1906,filled 2026-12-25,"the American consul-general’s report, in Liberia no. 30 (February 1907), p. 95",40 to 50% below face; D
+X-LRL,"1900-1902, 1904 and 1907",open,not found,"the same bulletin’s other numbers of these years, as far as archive.org has their text, the Commercial Relations of 1899-1901 and Gardner (2014) have no figure. Brown, Economic History of Liberia (1941), can only be borrowed: https://archive.org/details/economichistoryo0000unse_n9m8, the chapters on currency and on the loan of 1906"
 X-XBL,1900-1959,not a gap,,"barley, valued by its price"
 X-CSR/X-CZB/X-SKS/X-HRN/X-PLG/X-PLB/ATS/X-DER/X-HUP/X-SUB/X-SUL/X-YUF,1930-1954,see the list for 1945-49,,

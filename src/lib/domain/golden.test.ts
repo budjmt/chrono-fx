@@ -3034,7 +3034,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-KPA', 1951, 'USD'],
 			['X-XRP', 1510, 'XAU'],
 			['X-INS', 1898, 'INR'],
-			['X-RSN', 1916, 'USD']
+			['X-LRL', 1901, 'USD']
 		] as const)
 			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
 	});
@@ -6838,6 +6838,35 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		}
 		// With the premium, as in the years on either side.
 		near(at('X-ROE', 1941).value!, 201.265, 1e-5);
+	});
+	it('Serbia, Romania and Morocco in the First World War, and Liberia’s last paper (R-014)', () => {
+		for (const [id, y, v, tier] of [
+			['X-RSN', 1914, 5.17063, 'D'], // at par, to July
+			['X-RSN', 1915, 6.4783, 'D'], // October: coin at 25% over notes
+			['X-RSN', 1916, 7.1596, 'D'], // the bank's own 72 drachmas for 100
+			['X-RSN', 1917, 6.2114, 'C'], // 8.15 drachmas for 10 in Greece
+			['X-RSN', 1918, 6.3059, 'C'],
+			['X-ROE', 1915, 6.2654, 'C'], // 29.8 lei to the pound, not the official 25.25
+			['X-ROE', 1916, 6.3367, 'D'],
+			['X-MAR', 1914, 1.34436, 'C'], // 130 pesetas hassani for 100 francs
+			['X-MAR', 1915, 1.48263, 'C'],
+			['X-MAR', 1916, 1.4833, 'C'],
+			['X-MAR', 1917, 1.35832, 'C'],
+			['X-MAR', 1920, 1.39024, 'D'], // bought back at ten francs the rial
+			['ISJ', 1920, 6.29327, 'C'],
+			['ISJ', 1921, 5.69476, 'D']
+		] as const) {
+			near(at(id, y).value!, v, 1e-3);
+			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
+		}
+		for (const [y, v] of [
+			[1903, 2],
+			[1906, 1.81818]
+		] as const) {
+			const r = run(1, 'X-LRL', y, 'USD', y, 'cti');
+			near(1 / amount(r), v, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
 	});
 	it('the Baltic currencies in 1940, as New York quoted them (R-014, 2026-12-25)', () => {
 		for (const [id, cents] of [

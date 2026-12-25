@@ -6606,6 +6606,26 @@ export const BOOKS = {
 		file: '.cache/books/ssb-aarbok-1926-27.pdf',
 		offset: 20
 	},
+	// R-014: three theses on the money of the First World War, read on their page images.
+	'djoulizibaritch-1925': {
+		citation:
+			'Djoulizibaritch, D. (1925). Le dinar serbe: l’évolution financière de la Serbie depuis 1914. Paris (thesis)',
+		url: 'https://archive.org/details/IA41547423_0059',
+		file: '.cache/books/djoulizibaritch-1925.pdf',
+		offset: 16
+	},
+	'balan-1925': {
+		citation: 'Balan, A. G. (1925). Les fluctuations du change roumain depuis 1914. Paris (thesis)',
+		url: 'https://archive.org/details/IA41547423_0049',
+		file: '.cache/books/balan-1925.pdf',
+		offset: 2
+	},
+	'beyda-1921': {
+		citation: 'Sidbon Beyda, B. (1921). La question monétaire au Maroc. Paris (thesis)',
+		url: 'https://archive.org/details/IA41552825_0042',
+		file: '.cache/books/beyda-1921.pdf',
+		offset: 2
+	},
 	'jankovich-1925': {
 		citation: 'Jankovich, B. (1925). A papirpénz inflációja és értéke. Közgazdasági Szemle',
 		url: 'https://real.mtak.hu/241807/',

@@ -872,6 +872,16 @@ García Repetto (2004), read off Zunino's chart (2009, p. 28). Evidence and chec
 - **Could follow:** _Eesti Statistika_ has Tallinn's retail prices by month for 1921–22, a cost-of-living index from 1922, and exchange rates by the day from 1922. The app has no Estonian prices of those years.
 - **Dead ends:** dspace.ut.ee didn't answer on 25 December either; the exchange committee's report would now only be a check. dea.digar.ee and pinigumuziejus.lt test for bots and were left alone; www.digar.ee answers.
 
+**Serbia, Romania, Morocco and Liberia, 2026-12-25, Claude Code** (commits `R-014: …`). Evidence: m0-data-sources.md, 2026-12-25, "Serbia, Romania and Morocco, 1914–20". Most of it comes from Paris theses of the 1920s on
+archive.org (Leiden's collection), found by searching the full text in French.
+
+- **Closed:** Serbia 1914–18, Romania 1915–16, Morocco 1914–17 and 1920, Liberia's paper in 1903 and 1905–06. Romania's 1917 and Morocco's 1892–1913 are corrected in a commit of their own.
+- **Iceland 1920–21:** the banks kept it at par with Denmark all through both years (Thorsteinsson 1928), so 1920 goes back to C. 1921 stays at D, as much trade went at higher prices; no average of those was found.
+- **Checked:** Belgrade's 33.69 of 1920 stays. Its own quotations in 1920, joined up, come to about 31 (derived), nearer it than Norway's 26. Averaging the dinar's value and not its price would lower the figure to about 29, so that explains only part of Norway's.
+- **Still open:** Liberia 1900–02, 1904 and 1907. Brown's _Economic History of Liberia_ (1941) [can be borrowed](https://archive.org/details/economichistoryo0000unse_n9m8).
+- **Would improve what was filled:** the National Bank of Serbia's reports for 1914–20, the _Annuaire économique et financier du Maroc_ (1917; 1920–21, pp. 284–295), and Băicoianu (1919). All need a library.
+- **Dead ends:** gallica.bnf.fr tests for bots and was left alone. digi.econbiz.de's robots.txt bars its texts. The National Bank of Serbia's brochures give no rates for the war.
+
 <a id="r-015"></a>
 
 ### R-015 · Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000

@@ -6620,6 +6620,111 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2'
 		}
 	},
+	'djoulizibaritch-1925': {
+		id: 'djoulizibaritch-1925',
+		name: 'Djoulizibaritch, Le dinar serbe (1925): the dinar in Serbia and Greece, 1915–1918',
+		url: 'https://archive.org/details/IA41547423_0059',
+		license: 'Doctoral thesis; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Djoulizibaritch, D.',
+			date: '1925',
+			title: 'Le dinar serbe: l’évolution financière de la Serbie depuis 1914',
+			detail: 'doctoral thesis, pp. 83–87',
+			publisher: 'Paris',
+			url: 'https://archive.org/details/IA41547423_0059'
+		}
+	},
+	'krstic-2017': {
+		id: 'krstic-2017',
+		name: 'Krstić, Gligić Savić and Gligić Dumonjić, on the National Bank of Serbia in the First World War (2017)',
+		url: 'https://scindeks-clanci.ceon.rs/data/pdf/0042-8426/2017/0042-84261707376K.pdf',
+		license: 'Open to read; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Krstić, S., Gligić Savić, A. and Gligić Dumonjić, J.',
+			date: '2017',
+			title: 'Evakuacija Narodne banke i poslovanje za vreme Prvog svetskog rata',
+			detail: 'Vojno delo 7/2017, pp. 377–378',
+			publisher: 'Vojno delo',
+			url: 'https://scindeks-clanci.ceon.rs/data/pdf/0042-8426/2017/0042-84261707376K.pdf'
+		}
+	},
+	'balan-1925': {
+		id: 'balan-1925',
+		name: 'Balan, Les fluctuations du change roumain depuis 1914 (1925): Bucharest’s free market, 1915–1916',
+		url: 'https://archive.org/details/IA41547423_0049',
+		license: 'Doctoral thesis; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Balan, A. G.',
+			date: '1925',
+			title: 'Les fluctuations du change roumain depuis 1914',
+			detail: 'doctoral thesis, pp. 49–51 and 65',
+			publisher: 'Paris',
+			url: 'https://archive.org/details/IA41547423_0049'
+		}
+	},
+	'beyda-1921': {
+		id: 'beyda-1921',
+		name: 'Sidbon Beyda, La question monétaire au Maroc (1921): the hassani and the franc, 1907–1920',
+		url: 'https://archive.org/details/IA41552825_0042',
+		license: 'Doctoral thesis; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Sidbon Beyda, B.',
+			date: '1921',
+			title: 'La question monétaire au Maroc',
+			detail: 'doctoral thesis, pp. 38, 57–58 and 79',
+			publisher: 'Paris',
+			url: 'https://archive.org/details/IA41552825_0042'
+		}
+	},
+	'goulven-1921': {
+		id: 'goulven-1921',
+		name: 'Goulven, Traité d’économie et de législation marocaines (1921): the hassani and the franc, 1915–1920',
+		url: 'https://archive.org/details/traitdconomi02goul',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Goulven, J.',
+			date: '1921',
+			title: 'Traité d’économie et de législation marocaines',
+			detail: 'vol. 2, pp. 236–241',
+			publisher: 'Paris',
+			url: 'https://archive.org/details/traitdconomi02goul'
+		}
+	},
+	'acs-liberia-1903': {
+		id: 'acs-liberia-1903',
+		name: 'American Colonization Society, Liberia, no. 23 (1903): the discount on Liberia’s paper',
+		url: 'https://archive.org/details/liberia-1892_1903-11_23',
+		license: 'Public domain (published before 1931)',
+		ref: {
+			type: 'article',
+			author: 'American Colonization Society',
+			date: '1903',
+			title: 'Liberia, bulletin no. 23',
+			detail: '‘Honest Money’, pp. 35–38',
+			publisher: 'American Colonization Society',
+			url: 'https://archive.org/details/liberia-1892_1903-11_23'
+		}
+	},
+	'acs-liberia-1907': {
+		id: 'acs-liberia-1907',
+		name: 'American Colonization Society, Liberia, no. 30 (1907): the discount on Liberia’s paper',
+		url: 'https://archive.org/details/liberia-1892_1907-02_30',
+		license: 'Public domain (published before 1931)',
+		ref: {
+			type: 'article',
+			author: 'American Colonization Society',
+			date: '1907',
+			title: 'Liberia, bulletin no. 30',
+			detail: 'the consul-general’s report, pp. 94–95',
+			publisher: 'American Colonization Society',
+			url: 'https://archive.org/details/liberia-1892_1907-02_30'
+		}
+	},
 	'schurz-1921': {
 		id: 'schurz-1921',
 		name: 'Schurz, Bolivia: A Commercial and Industrial Handbook: the boliviano in London, 1911–1919',

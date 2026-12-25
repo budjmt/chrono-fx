@@ -3930,6 +3930,24 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
   At the end of 1995 the IMF has these areas using the kuna, with Bosnia's dinar not legal tender (_Exchange Arrangements_ 1996, p. 63). No source found dates the kuna's start there; 1994 is Croatia's own changeover.
 - **The same report's rates, used the same day:** appendix A has _Politika_'s black-market mark for 23 days from October 1991 to June 1993, and the National Bank's official one for 1991–95. Against the values read off Nielsen's graph, 21 of the 23 are within 13% and half within 4%; 1 October 1991 is 34% lower and 28 November 1992 15% lower. The graph's months are kept, at the same tiers: the quotes are single days and stop before the worst months. Each month that has a quote shows it. The yearly rates of 1992 and 1993 stay D, as most of each average comes from its last months.
 
+## Serbia, Romania and Morocco, 1914–20 (2026-12-25, R-014)
+
+In `sources/gap-years-r014.ts`. No exchange abroad quoted these three regularly, so each figure is of the kind its source gives, and the note says which. Read on the page images.
+[The list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv) has what each row still lacks.
+
+- **Serbia's dinar.** Djoulizibaritch, _Le dinar serbe_ (Paris thesis, 1925, [archive.org](https://archive.org/details/IA41547423_0059)), and Krstić and others (_Vojno delo_ 7/2017), after the National Bank's accounts.
+  - 1914: 5.17 to the dollar, at par with the franc to July, as notes were exchanged for gold (D). 1915: 6.48, October's 25% premium on coin (D, derived).
+  - 1916: 7.16, the National Bank's own rate in exile, 72 drachmas for 100 dinars (D). 1917–18: 6.21 and 6.31, what notes fetched in Corfu and Salonica (C). The official 88 francs for 100 dinars would give 6.56 and 6.39.
+  - The occupiers' forced rate, two dinars to the krone or the lev, isn't used: the thesis says that the dinar was worth more, and so was hoarded (p. 85).
+- **Belgrade in 1920.** The thesis has the franc on 13 days of 1920, from 125 dinars for 100 (1 July) to 423 (19 March), pp. 159–160. Joined up, they average 221, or about 31 to the dollar at the franc's rate (derived). SEEMHN's 33.69 stays.
+- **Romania's leu.** Balan, _Les fluctuations du change roumain depuis 1914_ (Paris thesis, 1925, [archive.org](https://archive.org/details/IA41547423_0049)), p. 51: the free market in Bucharest, 29 and 30.60 lei to the pound in June and December 1915 (6.27 to the dollar, C) and
+  30.20 in June 1916 (6.34, D). Paris gives 6.15 for 1915 (111.25 lei for 100 francs). _L'Économiste européen_ of July 1915 (p. 29) has 29 lei to the pound too. The official rate, some 25.25, was for paying debts. The thesis's
+  rates of "23 July and 7 August 1915" (p. 50) are July 1914's (p. 49) and weren't used.
+- **Morocco's rial**, of five pesetas hassani. Sidbon Beyda, _La question monétaire au Maroc_ (Paris thesis, 1921, [archive.org](https://archive.org/details/IA41552825_0042)), and Goulven, _Traité_ (1921), vol. 2, pp. 236–241. Pesetas for 100 francs: 130 in
+  1914, 134 in 1915, 126 in 1916 and 118 in 1917 (C; the last two derived from dated changes). 1920 is the official buy-back at ten francs a rial (D), the rate at which the franc replaced it.
+- **Liberia's paper** (`missing-currencies.ts`), from the American Colonization Society's bulletin _Liberia_: half its face in 1903, 40 to 50% below it about 1905–06 (D). The first is of treasury cheques and bills, then the legal tender.
+- **Iceland's króna.** Thorsteinsson, the head of its statistical office, in _Island under og efter Verdenskrigen_ (1928, [archive.org](https://archive.org/details/EconomicSocialHi0004Carn_x1l2)), pp. 40–42: the banks sold Danish kroner at par through 1920 and 1921, but rationed them.
+
 ## Belgrade's street dollar by the day (2026-12-25, R-027)
 
 **Source:** _Borba_, a Belgrade daily, table "Devizni barometar" in the issues of 2 December 1993 to 22 January 1994. It has the

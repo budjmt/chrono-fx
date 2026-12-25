@@ -615,6 +615,34 @@ const LIBERIA: Point[] = [
 		source: 'gardner-2014',
 		how: 'After the paper issued in 1893 for a war with the Grebo, 75 per cent below par: four to the gold dollar (1 / 0.25, derived). Gardner takes it from Brown’s Economic History of Liberia (1941), and the date of the low is not given.',
 		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	},
+	{
+		years: [1903, 1903],
+		value: 2,
+		tier: 'D',
+		source: 'acs-liberia-1903',
+		how: 'Merchants took the government’s cheques and approved bills at half their face: two to the gold dollar (1 / 0.50, derived). They were paper of the treasury, by then its legal tender, not the old notes themselves. The writer is complaining, and the law let the same paper pay three quarters of the customs duties at its face.',
+		cites: [
+			read(
+				'Dunbar, J. F. Honest Money. Liberia (American Colonization Society), no. 23, November 1903, p. 37',
+				ia('liberia-1892_1903-11_23'),
+				'He buys a check at 50 per cent. discount'
+			)
+		]
+	},
+	{
+		years: [1905, 1906],
+		value: 1 / 0.55,
+		tier: 'D',
+		source: 'acs-liberia-1907',
+		how: 'At 40 to 50 per cent below its face, by the American consul-general’s report: 1.82 to the gold dollar at the middle (1 / 0.55, derived). The report gives the trade of 1905 and was reprinted in February 1907. Little of the paper was left, and part of it was already demonetised.',
+		cites: [
+			read(
+				'Republic of Liberia, from the Monthly Consular and Trade Reports. Liberia (American Colonization Society), no. 30, February 1907, p. 95',
+				ia('liberia-1892_1907-02_30'),
+				'depreciated currency, negotiable at 40 to 50 per cent. discount'
+			)
+		]
 	}
 ];
 

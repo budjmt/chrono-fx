@@ -239,6 +239,7 @@ import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
 import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
+import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
@@ -2476,6 +2477,7 @@ async function main() {
 		...GAP_YEARS_CROSS,
 		...R024_CROSS,
 		...SEEMHN_FX,
+		...R014_CROSS, // after SEEMHN_FX, which has the drachma
 		...ARGENTINA_FX,
 		...SILVER_FX,
 		...bullion,
