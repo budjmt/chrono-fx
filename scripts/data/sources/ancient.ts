@@ -9294,7 +9294,8 @@ const miletosWheat = (): AncientAnchor =>
  * (his note 27 cites the Rainer papyri and his Histoire des prix), whose measure was the artaba of
  * 38.8 litres, the one Harper's prices up to 674 use; read that way they continue Harper's level,
  * read at 109.7 kg they fall 3–4-fold from it. The user's decision: the artaba as the value, his
- * 109.7 kg as the range's high end, all E because the unit is inferred. In gold (hub XAU), at the
+ * 109.7 kg as the range's high end, E because the unit is inferred, for 743 and the century; 706–715
+ * are D by Bell's artabas, with no such range (2026-12-24). In gold (hub XAU), at the
  * Umayyad dinar of 4.25 g at 98%. 714's "very low prices" (1/25) and 743's dearth are left out.
  */
 const ASHTOR_1976_TABLE = read(
@@ -9326,6 +9327,14 @@ const BELL_1910_WHEAT = read(
 	'https://archive.org/details/greekpapyriinbri04brituoft',
 	['In A.D. 699 it was 1 s. per 20 artabas', 'which may have been different from the market prices']
 );
+const BELL_1910_RATES = read(
+	'Bell, H. I. (1910). Greek Papyri in the British Museum: Catalogue, with Texts, vol. IV: The Aphrodito Papyri. London: British Museum, p. xxxviii, read on the page image',
+	'https://archive.org/details/greekpapyriinbri04brituoft',
+	[
+		'in 706–707, 1 s. per 12 artabas, in 709, 1 s. per 13 artabas, in 715–716, 1 s. per 10 artabas',
+		'which may have been different from the market prices'
+	]
+);
 function egypt699Wheat(): AncientAnchor {
 	const k = (ARTABA_HL * TROY_OUNCE) / (4.25 * 0.98);
 	return {
@@ -9344,17 +9353,32 @@ function ashtorEgyptWheat(): AncientAnchor[] {
 	const dinarsPerOunce = TROY_OUNCE / (4.25 * 0.98);
 	const artaba = (n: number) => n * ARTABA_HL;
 	const irdabb = (n: number) => (n * ASHTOR_IRDABB_KG) / KG_PER_HECTOLITRE;
-	return ASHTOR_EGYPT_WHEAT.map(([[from, to], n, row]) => ({
+	// 706–707, 709 and 715: Bell gives the same rates from the papyri by the artaba, so the measure is
+	// known and Ashtor's 109.7 kg is no longer their range's other end. D: tax rates, not sales.
+	const byArtaba = (from: Year, to: Year, n: number, row: string): AncientAnchor => ({
 		year: (from + to) / 2,
 		span: (to - from) / 2,
 		value: artaba(n) * dinarsPerOunce,
-		low: artaba(n) * dinarsPerOunce,
-		high: irdabb(n) * dinarsPerOunce,
-		tier: 'E',
-		source: 'ashtor-1976',
-		note: `Wheat in Egypt, ${row} an irdabb (Ashtor’s table). Read as the papyri’s artaba of ${(ARTABA_HL * 100).toFixed(1)} litres, ${artaba(n).toFixed(2)} hectolitres a dinar; at Ashtor’s irdabb, “apparently of ${ASHTOR_IRDABB_KG} kg”, ${irdabb(n).toFixed(2)} (derived, at ${KG_PER_HECTOLITRE.toFixed(1)} kg a hectolitre). The artaba continues Harper’s Egyptian prices to 674; the unit is inferred. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map(citeText).join(' ')}`,
+		tier: 'D',
+		source: 'bell-1910',
+		note: `Wheat in Egypt, ${row}: ${n} artabas to the solidus in the Aphrodito papyri. At ${(ARTABA_HL * 100).toFixed(1)} litres an artaba that is ${artaba(n).toFixed(2)} hectolitres (derived). It is a rate for turning wheat owed as tax into money, perhaps not the market’s. Ashtor’s table has the same fraction, “an irdabb”. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[BELL_1910_RATES, ASHTOR_1976_TABLE].map(citeText).join(' ')}`,
 		hub: 'XAU'
-	}));
+	});
+	return ASHTOR_EGYPT_WHEAT.map(([[from, to], n, row]) =>
+		to <= 715
+			? byArtaba(from, to, n, row.split(':')[0]!)
+			: {
+					year: (from + to) / 2,
+					span: (to - from) / 2,
+					value: artaba(n) * dinarsPerOunce,
+					low: artaba(n) * dinarsPerOunce,
+					high: irdabb(n) * dinarsPerOunce,
+					tier: 'E',
+					source: 'ashtor-1976',
+					note: `Wheat in Egypt, ${row} an irdabb (Ashtor’s table). Read as the papyri’s artaba of ${(ARTABA_HL * 100).toFixed(1)} litres, ${artaba(n).toFixed(2)} hectolitres a dinar; at Ashtor’s irdabb, “apparently of ${ASHTOR_IRDABB_KG} kg”, ${irdabb(n).toFixed(2)} (derived, at ${KG_PER_HECTOLITRE.toFixed(1)} kg a hectolitre). The artaba continues Harper’s Egyptian prices to 674; the unit is inferred. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map(citeText).join(' ')}`,
+					hub: 'XAU'
+				}
+	);
 }
 const byzantineDatedWheat = (): AncientAnchor[] =>
 	BYZANTINE_DATED_WHEAT.map(([years, modioi, how, cites]) =>
@@ -15433,6 +15457,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XBL 733 BCE (Kleber)', cite: BARLEY_733_CITE },
 	{ label: 'ANCIENT X-XWT 2032 BCE (Snell)', cite: SNELL_WHEAT_CITE },
 	{ label: 'ANCIENT X-XWT 699 (Bell)', cite: BELL_1910_WHEAT },
+	{ label: 'ANCIENT X-XWT 706–715 (Bell)', cite: BELL_1910_RATES },
 	...WESZELI_BARLEY_CITES.map((cite) => ({
 		label: 'ANCIENT X-XBL about 964 BCE (Babylonia)',
 		cite

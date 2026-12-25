@@ -1329,7 +1329,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'bell-1910': {
 		id: 'bell-1910',
-		name: 'Bell, Greek Papyri in the British Museum, vol. IV (1910): wheat in Egypt, 699',
+		name: 'Bell, Greek Papyri in the British Museum, vol. IV (1910): wheat in Egypt, 699–715',
 		url: 'https://archive.org/details/greekpapyriinbri04brituoft',
 		license: 'Public domain (1910)',
 		ref: {

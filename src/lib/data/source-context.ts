@@ -738,9 +738,10 @@ export const CONTEXT: Record<
 	},
 	'bell-1910': {
 		group: 'fx',
-		tier: 'E',
+		tier: 'D',
+		tierNote: 'E for 699.',
 		context:
-			'Wheat in Egypt in 699: 20 artabas to the solidus, from a papyrus. It is a rate for turning wheat owed as tax into money, and Ashtor’s table has a price two and a half times as high for the same year, so rated E.'
+			'Wheat in Egypt, 699–715, by the artaba, from papyri. These are rates for turning wheat owed as tax into money, so rated D. For 699 Ashtor’s table has a price two and a half times as high, so that year is E.'
 	},
 	'snell-1982': {
 		group: 'fx',
@@ -752,7 +753,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Wheat in Egypt under the Umayyads, 706–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
+			'Wheat in Egypt under the Umayyads, 743 and the 8th century as a whole: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
 	},
 	'cdli-nbc-6641': {
 		group: 'fx',

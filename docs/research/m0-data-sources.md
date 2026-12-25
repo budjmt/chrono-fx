@@ -3129,6 +3129,7 @@ Grams of silver a hectolitre are derived, at 8.33 g a shekel, 300 litres a gur a
 - **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it.
 - **699 CE:** Ashtor has ⅛ dinar an irdabb. Bell gives 20 artabas a solidus twice (p. xxxviii, and the note to P.Lond. 1335, line 11), naming the papyrus. Bell's is the value and Ashtor's the
   range's low end. Bell's rates of 706–707, 709 and 715–716 equal Ashtor's 1/12, 1/13 and 1/10.
+  So for those rows Ashtor's irdabb is the artaba: they are now D, cited to Bell, without his 109.7 kg as the range's other end. The values are unchanged. 743 and the century's average stay E, with it.
 
 Left out, with the reason:
 

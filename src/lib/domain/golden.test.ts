@@ -4923,11 +4923,14 @@ describe('golden: wheat in England from the Pipe Rolls, 1177–1185 (M5, R-088)'
 describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
 	// Ashtor (1976) p. 93: fractions of a dinar an irdabb, read as the papyri's 38.8-litre artaba
 	// (the user's decision), with Ashtor's 109.6875 kg irdabb as the range's high end.
-	it('buys 10 artabas, 3.88 hectolitres, with a dinar in 715 (E)', () => {
+	it('buys 10 artabas, 3.88 hectolitres, with a dinar in 715 (D, by Bell’s artabas)', () => {
 		const r = run(1, 'X-XUD', 715, 'X-XWT', 715, 'cti');
 		near(amount(r), 10 * 0.388, 1e-3);
-		expect(r.ok && r.tier).toBe('E');
-		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 715)!;
+		expect(r.ok && r.tier).toBe('D');
+		const anchors = history.fx['X-XWT']!.anchors!;
+		expect(anchors.find((a) => a.year === 715)!.high).toBeUndefined();
+		// The century's average keeps Ashtor's irdabb as its range's other end.
+		const point = anchors.find((a) => a.year === 749.5)!;
 		expect(point.high! / point.low!).toBeGreaterThan(3.5);
 		expect(point.high! / point.low!).toBeLessThan(3.8);
 	});
