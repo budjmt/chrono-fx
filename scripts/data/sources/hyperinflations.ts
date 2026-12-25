@@ -4,6 +4,7 @@
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, EconomyId, Year } from '../../../src/lib/domain/types.js';
+import { citeText, read } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
@@ -114,7 +115,7 @@ const YU_CHART = (() => {
  * within about 3%. The level starts at 9.06 dinars of 1990, where the official rate was 9, and
  * ends at 16.8 million of the last dinar, where the new one replaced 12 million at a mark each.
  */
-const YU_MARK_ENDS = [
+export const YU_MARK_ENDS = [
 	0.906,
 	...[1.04, 1.09, 1.22, 1.39, 1.66, 1.83, 2.09, 2.4, 3.33, 4.06, 4.57, 8.63],
 	...[11.2, 14.2, 34.1, 56, 83.5, 153, 219, 286, 301, 419, 1020, 1840],
@@ -133,6 +134,56 @@ export const YU_MARK = run(
 		return (b - a) / Math.log(b / a);
 	})
 );
+/**
+ * What the Belgrade daily Politika gave for a mark on the black market, in the dinar of the day
+ * (Torkildsen's appendix A; 1 July 1992 is still in the old dinar). They check the graph: 21 of
+ * the 23 are within 13% of it, half within 4%. They are single days, and stop before the worst
+ * months, so the graph's months are kept.
+ */
+export const POLITIKA_MARK: [day: string, dinars: number][] = [
+	['1991-10-01', 22.1],
+	['1991-11-01', 39],
+	['1991-11-29', 45],
+	['1992-01-03', 85],
+	['1992-02-01', 110],
+	['1992-02-10', 115],
+	['1992-03-01', 142],
+	['1992-04-01', 335],
+	['1992-04-29', 550],
+	['1992-06-01', 830],
+	['1992-06-19', 1170],
+	['1992-06-25', 1300],
+	['1992-07-01', 1500],
+	['1992-07-30', 230],
+	['1992-09-01', 300],
+	['1992-10-01', 295],
+	['1992-10-30', 410],
+	['1992-11-28', 820],
+	['1993-01-16', 2800],
+	['1993-03-09', 19000],
+	['1993-04-01', 28000],
+	['1993-05-04', 90000],
+	['1993-06-01', 400000]
+];
+export const POLITIKA_CITE = read(
+	'Politika (Belgrade), in Torkildsen, M. Second expert report, Prosecutor v. Slobodan Milošević (IT-02-54), International Criminal Tribunal for the former Yugoslavia, appendix A (Serbian version)',
+	'https://www.icty.org/x/cases/slobodan_milosevic/prosexp/bcs/mil-rep-tor2-02111b.htm',
+	'Za kurs crne berze isključivi izvor je'
+);
+/** The month's last quote, as a sentence for its note. */
+const politikaNote = (m: number): string => {
+	const last = POLITIKA_MARK.findLast(
+		([d]) => monthNumber(Number(d.slice(0, 4)), Number(d.slice(5, 7))) === m
+	);
+	if (!last) return '';
+	const day = new Date(last[0]).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
+	return ` The Belgrade newspaper Politika gave ${last[1].toLocaleString('en-GB')} dinars to the mark on ${day}. ${citeText(POLITIKA_CITE)}`;
+};
 /** The National Bank's official rate, averaged by days, in the dinar of the month. */
 const YU_OFFICIAL = run(1991, 1, [
 	...[9, 9, 9, 10.3333, 13, 13, 13, 13, 13, 13, 13, 13],
@@ -197,7 +248,7 @@ const yugoslavRates = (): CuratedRates[] =>
 					times < 1.05
 						? 'The official rate was about the same.'
 						: `A mark cost ${times < 10 ? times.toFixed(1) : times.toFixed(0)} times as much as at the official rate.`
-				}`
+				}${politikaNote(m)}`
 			};
 		})
 	);

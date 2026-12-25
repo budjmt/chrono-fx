@@ -2557,7 +2557,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a Deutsche Mark cost on Belgrade’s black market at the end of each month, December 1990 to January 1994. No table of it has been published, so the values were read from this paper’s graph, whose price curve, read the same way, gives the known figures to within about 3%. The last three months are less exact (D).'
+			'What a Deutsche Mark cost on Belgrade’s black market at the end of each month, December 1990 to January 1994. No table of it has been published, so the values were read from this paper’s graph, whose price curve, read the same way, gives the known figures to within about 3%. The rates a Belgrade newspaper gave on 23 days of 1991–93 agree with it, half of them within 4%. The last three months are less exact (D).'
 	},
 	'danyi-2022': {
 		group: 'fx',
