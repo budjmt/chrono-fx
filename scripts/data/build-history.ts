@@ -1429,6 +1429,7 @@ function buildMonthly(
 			// No price index at all, only a paper money's rates while it collapsed (R-096).
 			const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap((h) => h.rates ?? []);
 			const ms = curated.flatMap((r) => [...r.values.keys()]).sort((a, b) => a - b);
+			ep.ratesOnly = true;
 			ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
 			for (const { currency, source, values, tier, note } of curated) {
 				const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
