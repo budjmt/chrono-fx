@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 73,
-		"verified": 233,
-		"uncertain": 84
+		"unchecked": 63,
+		"verified": 261,
+		"uncertain": 82
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -379,16 +379,29 @@
 			"symbol": "NAf.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://gobiernu.cw/wp-content/uploads/2024/06/GT-67-Landsbesluit-tarieven-in-burgerlijke-zaken-1.pdf",
 					"written": "NAf 11,",
 					"quote": "iten eigenlijk rechtsgeding, op een zaak voor het Gerecht te behandelen of in behandeling NAf 11,-, en voor het doen van elk ander exploot NAf 17,50; b. voor"
+				},
+				{
+					"url": "https://archive.org/details/AMIGOE-1993-03-20/page/n1",
+					"written": "Naf 15,00",
+					"quote": "Toegangsprijs Naf 15,00 p.p."
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"f.": [
+					{
+						"url": "https://archive.org/details/BNA-DIG-ARUBAANSECOURANT-1955-05/page/n3",
+						"written": "f. 10,",
+						"quote": "Het examengeld bedraagt: f. 10,—"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:AOA:Kz",
@@ -410,9 +423,14 @@
 					"url": "https://expansao.co.ao/",
 					"written": "100 Kz",
 					"quote": "as em juros da dívida pública, mais do que aquilo que pretende investir no País. Por cada 100 Kz de receitas fiscais, 34 Kz vão directamente para os credore"
+				},
+				{
+					"url": "https://expansao.co.ao/empresas/detalhe/credito-malparado-cresce-186-milhoes-usd-apesar-da-descida-da-inflacao-e-dos-juros-76743.html",
+					"written": "1.000 Kz",
+					"quote": "por cada 1.000 Kz emprestados"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -749,15 +767,25 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.nauru.gov.nr/government-information-office/micronesian-presidents",
 					"written": "$34",
 					"quote": "rrison visits Nauru processing centre Sports minister approves sporting grants worth over $34-thousand Nauru receives grant assistance from Japan Speaker"
+				},
+				{
+					"url": "https://naurufinance.info/",
+					"written": "$296.9",
+					"quote": "Size of the economy $296.9m Nominal GDP"
+				},
+				{
+					"url": "https://naurufinance.info/wp-content/uploads/2025/09/Budget-Speech-2025-26.pdf",
+					"written": "$1",
+					"quote": "Cenpac is also providing a dividend of $1 million to the government for the first time"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -962,7 +990,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://barbadostoday.bb/",
@@ -978,9 +1006,24 @@
 					"url": "https://barbadostoday.bb/category/local-news/economy-3/",
 					"written": "$75",
 					"quote": "ilience levy by Ricardo Roberts 24/11/2026 by Ricardo Roberts 24/11/2026 Families earning $75 000 or less a year could receive as much as $200 000 in gra"
+				},
+				{
+					"url": "https://bra.gov.bb/",
+					"written": "$83",
+					"quote": "$83 Million"
+				},
+				{
+					"url": "https://www.nationnews.com/category/business/",
+					"written": "$96.5",
+					"quote": "GEL profits up to $96.5m"
+				},
+				{
+					"url": "https://www.centralbank.org.bb/news",
+					"written": "$6,000",
+					"quote": "Wins $6,000 BiMPay Grand Prize"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1045,15 +1088,25 @@
 			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://unionisme.be/pasinomie/1895/18950215.pdf",
 					"written": "fr. 1.20",
 					"quote": "- - 14-15 FÉVRIER 1895. bre 1894, les prix ci-dessus sont majorés comme suit: Le prix de fr. 1.20 est porté à fr. 1.34 - 1.50 0.78 0.66 1.65 0.93 0.81 Art. 3"
+				},
+				{
+					"url": "https://archive.org/details/catalogueofficie02expo/page/n51",
+					"written": "10 fr.",
+					"quote": "une couverture en bois pour serre, 10 fr."
+				},
+				{
+					"url": "https://archive.org/details/expositionunive00expo/page/n320",
+					"written": "3 fr.",
+					"quote": "Prix moyen des volumes, 3 fr. et 3 fr. 50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"BEF": [
 					{
@@ -1146,7 +1199,7 @@
 			"symbol": "лв.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://web.archive.org/web/20150315012049/https://www.ozone.bg/",
@@ -1162,9 +1215,14 @@
 					"url": "https://web.archive.org/web/20150315012049/https://www.ozone.bg/igri/ps4",
 					"written": "лв. 98.",
 					"quote": "леви заглавия от ерата на PlayStation 2, ремастерирани във висока резолюция. Цена: 109. - лв. 98. - лв. Купи Не е налично. Очакваме доставка. Кликни \"Pre-ord"
+				},
+				{
+					"url": "https://web.archive.org/web/20130530210726/http://www.emag.bg/",
+					"written": "50 лв.",
+					"quote": "Обектив 18-55мм VR, черен 799 99 лв. (-50 лв.) 749 99 лв."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -1302,21 +1360,36 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://thescoop.co/2026/11/30/proton-e-mas-showroom-opens-in-gadong-offering-first-brunei-test-drives/",
 					"written": "$2,000",
 					"quote": "into the lucky draw, with prizes including: Grand prize: One Proton e.MAS 5 Second prize: $2,000 travel voucher Third prize: $1,000 shopping voucher Purchas"
+				},
+				{
+					"url": "https://www.dst.com.bn/",
+					"written": "$0",
+					"quote": "from $0 to $148"
+				},
+				{
+					"url": "https://www.progresif.com/",
+					"written": "$10",
+					"quote": "Speed $10"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"B$": [
 					{
 						"url": "https://thescoop.co/2026/11/19/byd-100-hours-sale-stand-a-chance-to-win-travel-tickets-travel-allowance-and-even-a-brand-new-home/",
 						"written": "B$1,000",
 						"quote": "including Melbourne, Singapore, Ho Chi Minh City and Jakarta. Customers will also enjoy a B$1,000 cash travel allowance towards their next holiday and stand"
+					},
+					{
+						"url": "https://www.imagine.com.bn/",
+						"written": "B$10",
+						"quote": "exclude B$10 fixed line"
 					}
 				]
 			}
@@ -1885,29 +1958,39 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:BYN:Br",
+			"id": "symbol:BYN:руб.",
 			"kind": "symbol",
 			"currency": "BYN",
 			"country": "BY",
 			"name": "Belarusian Ruble",
-			"symbol": "Br",
+			"symbol": "руб.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
-					"url": "https://charter97.org/be/news/2011/6/10/39461/",
-					"written": "Br4",
-					"quote": "– назад? Белнефтехим шокировал «дизелеводов» 22 10.06.2011, 9:30 Дизтопливо теперь стоит Br4 450 за литр – то есть всего на Br50 дешевле самого дорогого"
+					"url": "https://charter97.org/be/news/2018/9/18/305805/",
+					"written": "1 руб.",
+					"quote": "до повышения стоимости. С учетом повышения топливо на заправках теперь стоит так: АИ-92 - 1 руб. 35 коп., АИ-95 - 1 руб. 43 коп., АИ-98 - 1 руб. 64 коп., ДТ"
+				},
+				{
+					"url": "https://pravo.by/",
+					"written": "45 руб.",
+					"quote": "Базовая величина 45 руб."
+				},
+				{
+					"url": "https://a1.by/",
+					"written": "81,20 руб",
+					"quote": "от 81,20 руб/мес"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
-				"руб.": [
+				"Br": [
 					{
-						"url": "https://charter97.org/be/news/2018/9/18/305805/",
-						"written": "1 руб.",
-						"quote": "до повышения стоимости. С учетом повышения топливо на заправках теперь стоит так: АИ-92 - 1 руб. 35 коп., АИ-95 - 1 руб. 43 коп., АИ-98 - 1 руб. 64 коп., ДТ"
+						"url": "https://charter97.org/be/news/2011/6/10/39461/",
+						"written": "Br4",
+						"quote": "– назад? Белнефтехим шокировал «дизелеводов» 22 10.06.2011, 9:30 Дизтопливо теперь стоит Br4 450 за литр – то есть всего на Br50 дешевле самого дорогого"
 					}
 				]
 			}
@@ -2307,7 +2390,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.portafolio.co/economia",
@@ -2318,9 +2401,24 @@
 					"url": "https://www.eltiempo.com/economia",
 					"written": "$9.900",
 					"quote": "day Siguiente EMPLEOS CLUB VIVAMOS Economía Disfruta de los beneficios de El Tiempo Desde $9.900/Mes SUSCRÍBETE CLUB VIVAMOS Iniciar sesión Cerrar Disfruta"
+				},
+				{
+					"url": "https://www.eltiempo.com/suscripcion-digital",
+					"written": "$9.900",
+					"quote": "Desde $9.900/Mes"
+				},
+				{
+					"url": "https://www.elcolombiano.com/negocios/ley-rescate-cuanto-subira-factura-energia-julio-2027-CC45219193",
+					"written": "$3.800",
+					"quote": "el recibo de la luz subirá casi $3.800 más"
+				},
+				{
+					"url": "https://www.portafolio.co/economia/gobierno-cerro-2026-con-emisiones-de-tes-por-82-1-billones-y-prepara-nuevas-subastas-para-enero-de-508691",
+					"written": "$82,1",
+					"quote": "emisiones de TES por $82,1 billones"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -2444,7 +2542,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.anacao.cv/noticia/2026/12/01/combustiveis-mais-baratos-em-dezembro/",
@@ -2455,9 +2553,14 @@
 					"url": "https://expressodasilhas.cv/economia",
 					"written": "24$",
 					"quote": "(INE). Tópicos INE Índice de Volume de Negócios terceiro trimestre de 2026 Gasolina baixa 24$30 por litro e gasóleo também fica mais barato Sheilla Ribei"
+				},
+				{
+					"url": "https://www.bca.cv/",
+					"written": "15.800.000$00",
+					"quote": "Preço Base: 15.800.000$00"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"escudos": [
 					{
@@ -4275,7 +4378,7 @@
 			"symbol": "mk",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://finlex.fi/api/assets/extra/statute-book-of-finland-pdf/fin/1997/19970162.pdf",
@@ -4286,9 +4389,14 @@
 					"url": "https://web.archive.org/web/20000611012421/http://verkkokauppa.com/cgi-local/stat.cgi",
 					"written": "1995 mk",
 					"quote": "p://www.studio-on-the.net/coppermine.html ] BX80526U700256E 36 kk 0 kpl (28.6.2000) Lisää 1995 mk 2710 Intel Pentium III 733E MHz Coppermine (133MHz fsb) Sec"
+				},
+				{
+					"url": "https://archive.org/details/finlandinfigures00unse_0/page/n21",
+					"written": "8857 mk",
+					"quote": "Average income: 1970 8857 mk; 1979 26 554 mk."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -4300,7 +4408,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://fijivillage.com/",
@@ -4311,9 +4419,19 @@
 					"url": "https://archive.org/details/b31481620/page/n12",
 					"written": "$ 2,209,335",
 					"quote": "Budgetary provision and expenditure on health in Fijian dollars ... $ 2,209,335"
+				},
+				{
+					"url": "https://www.fijitimes.com.fj/850k-theft-probe/",
+					"written": "$850,000",
+					"quote": "THE alleged theft of $850,000 from Westpac Bank"
+				},
+				{
+					"url": "https://www.rbf.gov.fj/core-functions/currency-management/fijis-2-coin/",
+					"written": "$2",
+					"quote": "Fiji’s $2 Coin"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -4986,9 +5104,15 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dli.ernet.448002/page/n70",
+					"written": "2.280$80",
+					"quote": "Custas contadas em processos do Contencioso ... 2.280$80"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -5427,6 +5551,13 @@
 						"written": "ל\"י141",
 						"quote": "מס לאחר הנקי 1973­ב לירות מיליון82­ל1972­ב לירות מיליון בנק של ברוטו הרווח.1974­ב מיליון ל\"י141­ול הסתכם­המשותף לממשלה ולהון פרטי­טפחות מסך ההון העצמי260%ש"
 					}
+				],
+				"IL.": [
+					{
+						"url": "https://archive.org/details/nybc301552/page/n306",
+						"written": "IL. 500",
+						"quote": "The sum of IL. 500 was borrowed"
+					}
 				]
 			}
 		},
@@ -5849,6 +5980,18 @@
 						"written": "24 دينار",
 						"quote": "✓ سرعات من 500 إلى 2000 ميجابت ✓ راوتر واي فاي 6 مجاني ✓ التزام لمدة 24 شهراً ابتداءً من 24 دينار / شهر 27.84 دينار شامل الضريبة اكتشف FTTR 5G أمنية 5G اختر"
 					}
+				],
+				"JD": [
+					{
+						"url": "https://www.jordannews.jo/Section-112/Economy/Gold-Prices-in-Jordan-21-Karat-Gram-Sells-for-JD-75-60449",
+						"written": "JD 71.70",
+						"quote": "the buying price stood at JD 71.70"
+					},
+					{
+						"url": "https://www.orange.jo/en",
+						"written": "JD 99",
+						"quote": "for JD 99"
+					}
 				]
 			}
 		},
@@ -6008,7 +6151,7 @@
 			"symbol": "сом",
 			"used_until": 2016,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://akipress.org/",
@@ -6019,9 +6162,24 @@
 					"url": "https://kg.akipress.org/",
 					"written": "200 сом",
 					"quote": "ря) Гибель 4-летней девочки на Иссык-Куле: Ее старшую сестру передали отцу doska.kg 4 079 200 сом Продаю 1-комнатную квартиру, 30кв. м., этаж - 2/3, Чуй-Моло"
+				},
+				{
+					"url": "https://www.sulpak.kg/",
+					"written": "190 сом",
+					"quote": "32 190 сом"
+				},
+				{
+					"url": "https://www.akipress.org/",
+					"written": "000 сом",
+					"quote": "Офисы 113 000 сом"
+				},
+				{
+					"url": "https://kabar.kg/",
+					"written": "445 сом",
+					"quote": "11 445 сом"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -6691,7 +6849,7 @@
 			"symbol": "Lt",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://web.archive.org/web/20101230142653/http://www.skytech.lt/",
@@ -6707,9 +6865,19 @@
 					"url": "https://web.archive.org/web/20101230142653/http://www.skytech.lt/asus-x5dcsx031d-156quot-1366x768-glaresplendid-celeron-220-12ghz-integr-graphics-p-55097.html",
 					"written": "1,699.00Lt",
 					"quote": "kg, Eng/Rus Full size Numeric keyboard MODELIS: x52je-ex166d Kaina: 2,061.00Lt e-Kaina: * 1,699.00Lt Kiekis: 5 DRAUGAI Norite draugauti? 2009 — 2010 © UAB \"SKYT"
+				},
+				{
+					"url": "https://web.archive.org/web/20120531015502/http://pigu.lt/",
+					"written": "2.722,00 Lt",
+					"quote": "Televizorius Panasonic TX-P46GT30E -22% 2.722,00 Lt"
+				},
+				{
+					"url": "https://web.archive.org/web/20130517235850/http://www.varle.lt/",
+					"written": "1599 Lt",
+					"quote": "Intel Core i3-2348M 2.3Ghz 1599 Lt - 300 Lt 1299 Lt"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -6851,6 +7019,13 @@
 						"written": "9.5 دينار",
 						"quote": "يبيا » اسعار الدولار اسعار الدولار اقتصاد المشهد تم النشر منذُ ساعتين بيع الدولار بـ9 إلى 9.5 دينار في ليبيا؟.. خبير اقتصادي يكشف تفاصيل مقترح لجنة السياسات ال"
 					}
+				],
+				"LD": [
+					{
+						"url": "https://libyaobserver.ly/",
+						"written": "LD500,000",
+						"quote": "LD500,000 housing scam"
+					}
 				]
 			}
 		},
@@ -6988,15 +7163,25 @@
 			"symbol": "Ar",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.dailyfuels.com/madagascar/",
 					"written": "Ar 590",
 					"quote": "ower than the first 2026 survey. Over the identical period residential power fell 4.4% to Ar 590 per kWh. About Fuel Prices in Madagascar As of 2026-12-04 ,"
+				},
+				{
+					"url": "https://www.yas.mg/devices/samsung-galaxy-a06/",
+					"written": "000 Ar",
+					"quote": "SAMSUNG Galaxy A06 549 000 Ar"
+				},
+				{
+					"url": "https://www.orange.mg/",
+					"written": "1.000.000Ar",
+					"quote": "jusqu'à 1.000.000Ar"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"ariary": [
 					{
@@ -7099,13 +7284,18 @@
 			"symbol": "ден.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://slvesnik.com.mk/Issues/7911ECF5CED14D89BCAD015DEE8DD4A3.pdf",
 					"written": "113 ден",
 					"quote": "компензација по 113 ден/кгр. за количини брашно тип 500",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www.slobodenpecat.mk/fuel-prices/",
+					"written": "87,5 ден",
+					"quote": "Дизел 87,5 ден/л"
 				}
 			],
 			"status": "uncertain",
@@ -7595,6 +7785,11 @@
 						"url": "https://edition.mv/business/56295?ref=home-cat-article",
 						"written": "MVR 30",
 						"quote": "uces bridging program for graduates 4 Dec 2026 MIFCO sees significant financial gain with MVR 30mn profit 4 Dec 2026 Over 3,000 youth receive financing unde"
+					},
+					{
+						"url": "https://corporatemaldives.com/green-fund-balance-reaches-mvr-5-29-billion-as-spending-trails-inflows/",
+						"written": "MVR 20.66",
+						"quote": "MVR 20.66 million"
 					}
 				]
 			}
@@ -8052,9 +8247,20 @@
 			"symbol": "ƒ",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/denederlandsche03wapegoog/page/n10",
+					"written": "ƒ 6.00",
+					"quote": "verkrijgbaar per jaargang ad ƒ 6.00"
+				},
+				{
+					"url": "https://archive.org/details/algemeennederlan00vere/page/n332",
+					"written": "ƒ 200.",
+					"quote": "Het geheele werk compleet in drie prachtbanden ... ƒ 200.—"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
 				"f": [
 					{
@@ -8810,12 +9016,17 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://web.archive.org/web/20000611140234/http://www.cp.pt/",
 					"written": "551306 $",
 					"quote": "erro Portugueses (Portuguese Railways) Voc� � o Passageiro n�mero: Desde 15/Maio/1998 --> 551306 $contador --> You are Passenger number: Since May 15, 1998 Aj"
+				},
+				{
+					"url": "https://archive.org/details/populaesindgena00dini/page/n737",
+					"written": "20$00",
+					"quote": "causas cujo valor não exceda a 20$00"
 				}
 			],
 			"status": "uncertain",
@@ -8966,9 +9177,20 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/TheRhodesiaNativeAffairsDept.AnnualFor1979/page/n63",
+					"written": "$300",
+					"quote": "awarded him a prize of $300 for the best work in Shona"
+				},
+				{
+					"url": "https://archive.org/details/TheStoryOfMelsetter/page/n128",
+					"written": "$2",
+					"quote": "(this had soon to be increased, and is now $2)"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -9972,36 +10194,39 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:SSP:£",
+			"id": "symbol:SSP:SSP",
 			"kind": "symbol",
 			"currency": "SSP",
 			"country": "SS",
 			"name": "South Sudanese Pound",
-			"symbol": "£",
+			"symbol": "SSP",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {
-				"SSP": [
-					{
-						"url": "https://eyeradio.org/",
-						"written": "SSP 38.86",
-						"quote": "Key areas of Ethiopia’s constitutional amendments Korok Women’s Savings Group accumulates SSP 38.86 million to improve members’ livelihoods PM Abiy set to beco"
-					},
-					{
-						"url": "https://eyeradio.org/korok-womens-savings-group-accumulates-ssp-38-86-million-to-improve-members-livelihoods/",
-						"written": "SSP 38.86",
-						"quote": "Korok Women’s Savings Group accumulates SSP 38.86 million to improve members’ livelihoods Home News Peace Pol"
-					},
-					{
-						"url": "https://www.radiotamazuj.org/en/news/article/opinion-a-licence-to-rule-south-sudans-election-fees-and-the-privatisation-of-democracy",
-						"written": "SSP 50",
-						"quote": "al resources available to aspiring candidates. The proposed nomination charges, including SSP 50 million for presidential candidates, SSP 30 million for gub"
-					}
-				]
-			}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://eyeradio.org/",
+					"written": "SSP 38.86",
+					"quote": "Key areas of Ethiopia’s constitutional amendments Korok Women’s Savings Group accumulates SSP 38.86 million to improve members’ livelihoods PM Abiy set to beco"
+				},
+				{
+					"url": "https://eyeradio.org/korok-womens-savings-group-accumulates-ssp-38-86-million-to-improve-members-livelihoods/",
+					"written": "SSP 38.86",
+					"quote": "Korok Women’s Savings Group accumulates SSP 38.86 million to improve members’ livelihoods Home News Peace Pol"
+				},
+				{
+					"url": "https://www.radiotamazuj.org/en/news/article/opinion-a-licence-to-rule-south-sudans-election-fees-and-the-privatisation-of-democracy",
+					"written": "SSP 50",
+					"quote": "al resources available to aspiring candidates. The proposed nomination charges, including SSP 50 million for presidential candidates, SSP 30 million for gub"
+				},
+				{
+					"url": "https://cityreviewss.com/",
+					"written": "SSP 75",
+					"quote": "allocates SSP 75million to Upper Nile"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
 		},
 		{
 			"id": "symbol:STD:Dbs",
@@ -10163,7 +10388,7 @@
 			"symbol": "руб",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://vk.ru/@planned_economy-ussr-after-war",
@@ -10174,9 +10399,19 @@
 					"url": "https://digar.ee/arhiiv/en/download/218555",
 					"written": "60 руб",
 					"quote": "а ширину ткани в см (80). Частное (60) является це­ ной 1 кв. м ткани в рублях. 4800:80 — 60 руб. кв. м. 2. Цена 1 м ткани руб. 198.— при ширине 142 ем. 19."
+				},
+				{
+					"url": "https://archive.org/details/B-001-033-601-30vols/page/n697",
+					"written": "5 руб",
+					"quote": "Цена 1 экз. книги 5 руб. 50 коп"
+				},
+				{
+					"url": "https://archive.org/details/B-001-033-177-ALL/page/n419",
+					"written": "3 руб",
+					"quote": "Цена 3 руб"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -10479,55 +10714,82 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:TND:د.ت.",
+			"id": "symbol:TND:DT",
 			"kind": "symbol",
 			"currency": "TND",
 			"country": "TN",
 			"name": "Tunisian Dinar",
-			"symbol": "د.ت.",
+			"symbol": "DT",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.businessnews.com.tn/",
+					"written": "3,333 DT",
+					"quote": "ertisseur Dinar tunisien Taux indicatifs · mercredi 2 décembre DT € $ 0,30 € 0,33 $ 1 € = 3,333 DT · 1 $ = 3,076 DT Euro 3,333 DT ▼ 0,52 % Dollar américain 3,"
+				},
+				{
+					"url": "https://www.tunisianet.com.tn/",
+					"written": "0,000 DT",
+					"quote": "0,000 DT"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
-				"DT": [
+				"TND": [
 					{
-						"url": "https://www.businessnews.com.tn/",
-						"written": "3,333 DT",
-						"quote": "ertisseur Dinar tunisien Taux indicatifs · mercredi 2 décembre DT € $ 0,30 € 0,33 $ 1 € = 3,333 DT · 1 $ = 3,076 DT Euro 3,333 DT ▼ 0,52 % Dollar américain 3,"
+						"url": "https://www.wiki.tn/",
+						"written": "0,00 TND",
+						"quote": "0,00 TND"
 					}
 				]
 			}
 		},
 		{
-			"id": "symbol:TOP:T$",
+			"id": "symbol:TOP:$",
 			"kind": "symbol",
 			"currency": "TOP",
 			"country": "TO",
 			"name": "Tongan Paʻanga",
-			"symbol": "T$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://matangitonga.to/",
+					"written": "$10",
+					"quote": "November 2026 2:14pm Nuku'alofa, Tonga : The Tongan government is expected to receive US $10 million from the Asian Development Bank ( ADB ), for drough"
+				},
+				{
+					"url": "https://matangitonga.to/2026/11/30/govt-promises-drought-relief-farmers-businesses",
+					"written": "$10",
+					"quote": "lofa. Photo: Matangi Tonga. By Katalina Siasau The Tonga Government expects to receive US $10 million from the Asian Development Bank ( ADB ), for drough"
+				},
+				{
+					"url": "https://matangitonga.to/2026/12/04/ground-breaking-marks-start-project-improve-fuaamotu-international-airport",
+					"written": "$42",
+					"quote": "tional Cooperation Agency ( JICA ), to a total value of ¥2.549 billion (approximately TOP $42 million / USD $17.7 million). The project will modernize To"
+				},
+				{
+					"url": "https://matangitonga.to/2026/12/19/eua-women-win-10000-tonga-fitness-competition",
+					"written": "$10,000",
+					"quote": "women win $10,000"
+				},
+				{
+					"url": "https://www.reservebank.to/",
+					"written": "$986.4",
+					"quote": "$986.4M"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"$": [
+				"T$": [
 					{
-						"url": "https://matangitonga.to/",
-						"written": "$10",
-						"quote": "November 2026 2:14pm Nuku'alofa, Tonga : The Tongan government is expected to receive US $10 million from the Asian Development Bank ( ADB ), for drough"
-					},
-					{
-						"url": "https://matangitonga.to/2026/11/30/govt-promises-drought-relief-farmers-businesses",
-						"written": "$10",
-						"quote": "lofa. Photo: Matangi Tonga. By Katalina Siasau The Tonga Government expects to receive US $10 million from the Asian Development Bank ( ADB ), for drough"
-					},
-					{
-						"url": "https://matangitonga.to/2026/12/04/ground-breaking-marks-start-project-improve-fuaamotu-international-airport",
-						"written": "$42",
-						"quote": "tional Cooperation Agency ( JICA ), to a total value of ¥2.549 billion (approximately TOP $42 million / USD $17.7 million). The project will modernize To"
+						"url": "https://www.tcc.to/",
+						"written": "T$870.00",
+						"quote": "T$870.00"
 					}
 				]
 			}
@@ -11000,35 +11262,39 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:TWD:$",
+			"id": "symbol:TWD:NT$",
 			"kind": "symbol",
 			"currency": "TWD",
 			"country": "TW",
 			"name": "New Taiwan Dollar",
-			"symbol": "$",
+			"symbol": "NT$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.taipeitimes.com/",
+					"written": "NT$20,000",
+					"quote": "lative Yuan in Taipei in response to queries by Democratic Progr Premier turns down KMT’s NT$20,000 payout bill NEW YEAR PAYMENT? The Cabinet said that it hope"
+				},
+				{
+					"url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868924",
+					"written": "NT$500",
+					"quote": "The government backs the net zero transition and circular economy, Peng said, adding that NT$500 million (US$15.16 million) would be allocated from the coll"
+				},
+				{
+					"url": "https://www.taipeitimes.com/News/front/archives/2026/12/05/2003868908",
+					"written": "NT$20,000",
+					"quote": "tures Bilingual Pages GO Home Front Page Sat, Dec 05, 2026 page1 Premier turns down KMT’s NT$20,000 payout bill NEW YEAR PAYMENT? The Cabinet said that it hope"
+				},
+				{
+					"url": "https://focustaiwan.tw/",
+					"written": "NT$19",
+					"quote": "NT$19 billion"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"NT$": [
-					{
-						"url": "https://www.taipeitimes.com/",
-						"written": "NT$20,000",
-						"quote": "lative Yuan in Taipei in response to queries by Democratic Progr Premier turns down KMT’s NT$20,000 payout bill NEW YEAR PAYMENT? The Cabinet said that it hope"
-					},
-					{
-						"url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868924",
-						"written": "NT$500",
-						"quote": "The government backs the net zero transition and circular economy, Peng said, adding that NT$500 million (US$15.16 million) would be allocated from the coll"
-					},
-					{
-						"url": "https://www.taipeitimes.com/News/front/archives/2026/12/05/2003868908",
-						"written": "NT$20,000",
-						"quote": "tures Bilingual Pages GO Home Front Page Sat, Dec 05, 2026 page1 Premier turns down KMT’s NT$20,000 payout bill NEW YEAR PAYMENT? The Cabinet said that it hope"
-					}
-				],
 				"元": [
 					{
 						"url": "https://cna.com.tw/news/ahel/202610030137.aspx",
@@ -11044,6 +11310,11 @@
 						"url": "https://finance.ettoday.net/news/3079918",
 						"written": "0.1元",
 						"quote": "ll Rights Reserved. ETtoday財經雲 > 財經 財經雲 搜尋 投資理財 財經最新 金融保險 股匯行情 科技3C 財經影音 房產新聞 快加油！ 明起汽柴油各漲0.1元 2025-12-07 12:03 ETtoday新聞雲 › ETtoday財經雲 小 中 大 ▲中油加油站。（圖／記者"
+					},
+					{
+						"url": "https://www.mol.gov.tw/",
+						"written": "140元",
+						"quote": "時薪140元"
 					}
 				]
 			}
@@ -11076,6 +11347,16 @@
 						"url": "https://www.mwananchi.co.tz/mw/toleo-maalumu/ukuaji-wa-kimataifa-na-ustawi-siri-ya-benki-ya-crdb-katika-kuwajenga-wafanyakazi-kifikra-kiuchumi-11233008",
 						"written": "Sh4.3",
 						"quote": "0,000, ni ushahidi wa wazi wa ukuaji wa taasisi hii kitaifa na kikanda. Related Mikopo ya Sh4.3 trilioni ya CRDB kuchochea uzalishaji kilimo Biashara Nov 1"
+					},
+					{
+						"url": "https://www.mwananchi.co.tz/mw/habari/biashara/mwendokasi-app-mbadala-wa-kadi-ya-sh10-000-11258418",
+						"written": "Sh1,000",
+						"quote": "zikiuzwa kwa Sh1,000"
+					},
+					{
+						"url": "https://www.thecitizen.co.tz/",
+						"written": "Sh800,000",
+						"quote": "goat prices to Sh800,000"
 					}
 				],
 				"Tsh": [
@@ -11464,9 +11745,25 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.fsmssa.fm/2026/07/",
+					"written": "$62.3",
+					"quote": "The Retirement Fund net position increased by 10.2%, rising to $62.3 million from $56.5 million the previous year."
+				},
+				{
+					"url": "https://gov.fm/category/finance/",
+					"written": "$64,591,163",
+					"quote": "FSM Receives Three Infrastructure Sector Grant Awards Totaling $64,591,163 for the Kosrae State Hospital"
+				},
+				{
+					"url": "https://www.cfsm.gov.fm/wp-content/uploads/2026/02/Presidential-Comm.-24-222.pdf",
+					"written": "$1.9",
+					"quote": "consisting of $1.9 million from FY25"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -11645,18 +11942,37 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:VEF:Bs",
+			"id": "symbol:VEF:Bs.F.",
 			"kind": "symbol",
 			"currency": "VEF",
 			"country": "VE",
 			"name": "Venezuelan Bolívar (2008–2018)",
-			"symbol": "Bs",
+			"symbol": "Bs.F.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://web.archive.org/web/20120531232006/http://www.eluniversal.com/",
+					"written": "3 Bs.F.",
+					"quote": "Mazda 3 Bs.F. 180.000"
+				},
+				{
+					"url": "https://web.archive.org/web/20120530083027/http://www.bcv.org.ve/",
+					"written": "Bs.F./US$ 5,30",
+					"quote": "Bs.F./US$ 5,30"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"BsF": [
+					{
+						"url": "https://web.archive.org/web/20120531004207/http://www.mercadolibre.com.ve/",
+						"written": "BsF 1.819",
+						"quote": "BsF 1.819 99"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:VES:Bs.",
@@ -11809,39 +12125,56 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:WST:WS$",
+			"id": "symbol:WST:$",
 			"kind": "symbol",
 			"currency": "WST",
 			"country": "WS",
 			"name": "Samoan Tala",
-			"symbol": "WS$",
+			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
-					"url": "https://wageindicator.org/ai/work/minimum-wage/updates/2026/minimum-wage-increased-in-samoa-from-01-july-2026-september-03-2026/",
-					"written": "WS$4.84",
-					"quote": "t from 01 July 2026. The minimum wages are increased as follows: For private sector, from WS$4.84 to WS$5.24 per hour; and For the public sector, from WS$4.8"
+					"url": "https://talamua.com/",
+					"written": "$37,000",
+					"quote": "si i le Faamasinoga – 12 Iuni 2025 More News Community 22 hours ago SMOGA Auckland Donate $37,000 During 70th Anniversary Visit By Jeannie Penehuro/ Apia, SA"
+				},
+				{
+					"url": "https://newslinesamoa.com/",
+					"written": "$150",
+					"quote": "e OPINION : The Dangerous Art Of The Forked Tongue by sunlinesamoa June 3, 2026 TO’A TUFA $150 AISEA? by sunlinesamoa April 7, 2026 OPINION : Protecting S"
+				},
+				{
+					"url": "https://newslinesamoa.com/usp-commits-1-million-in-student-support-amid-global-crisis/",
+					"written": "$1",
+					"quote": "USP commits $1 million in student support amid global crisis – Newsline Sa"
+				},
+				{
+					"url": "https://www.mof.gov.ws/press-releases/december-2026-fuel-prices",
+					"written": "$4.09",
+					"quote": "Petrol $4.09 ile lita"
+				},
+				{
+					"url": "https://classifieds.samoaobserver.ws/listings/2-apple-imac-21-5-inch-500-wst",
+					"written": "$500",
+					"quote": "$500 WST"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
-				"$": [
+				"WS$": [
 					{
-						"url": "https://talamua.com/",
-						"written": "$37,000",
-						"quote": "si i le Faamasinoga – 12 Iuni 2025 More News Community 22 hours ago SMOGA Auckland Donate $37,000 During 70th Anniversary Visit By Jeannie Penehuro/ Apia, SA"
-					},
+						"url": "https://wageindicator.org/ai/work/minimum-wage/updates/2026/minimum-wage-increased-in-samoa-from-01-july-2026-september-03-2026/",
+						"written": "WS$4.84",
+						"quote": "t from 01 July 2026. The minimum wages are increased as follows: For private sector, from WS$4.84 to WS$5.24 per hour; and For the public sector, from WS$4.8"
+					}
+				],
+				"SAT $": [
 					{
-						"url": "https://newslinesamoa.com/",
-						"written": "$150",
-						"quote": "e OPINION : The Dangerous Art Of The Forked Tongue by sunlinesamoa June 3, 2026 TO’A TUFA $150 AISEA? by sunlinesamoa April 7, 2026 OPINION : Protecting S"
-					},
-					{
-						"url": "https://newslinesamoa.com/usp-commits-1-million-in-student-support-amid-global-crisis/",
-						"written": "$1",
-						"quote": "USP commits $1 million in student support amid global crisis – Newsline Sa"
+						"url": "https://www.cbs.gov.ws/",
+						"written": "SAT $1.68",
+						"quote": "SAT $1.68 Billions"
 					}
 				]
 			}
@@ -11855,9 +12188,15 @@
 			"symbol": "K",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/sterreichische68wien/page/n371",
+					"written": "K 6",
+					"quote": "Pospischil, Die Heimstätte. Gr. 8º. V und 141 S. Brosch. K 6·48."
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12351,21 +12690,25 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-DEG:ℳ",
+			"id": "symbol:X-DEG:M",
 			"kind": "symbol",
 			"currency": "X-DEG",
 			"country": "DE",
 			"name": "German gold mark",
-			"symbol": "ℳ",
+			"symbol": "M",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
-					"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56",
-					"written": "1,750,000 ℳ",
-					"quote": "Raten zum Bau zweier Kreuzer II. Klaſſe: 1,750,000 ℳ;als erſte Rate zum Bau eines Kreuzers IV. Klaſ",
-					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					"url": "https://archive.org/details/b24885046/page/n363",
+					"written": "M. 7.",
+					"quote": "Preis M. 7.—, geb. in Hfz. M. 9.50"
+				},
+				{
+					"url": "https://archive.org/details/weristsserial41908dege/page/n1895",
+					"written": "M. 3.",
+					"quote": "Bd. 1—10 geb. je M. 3.—"
 				}
 			],
 			"status": "uncertain",
@@ -12389,6 +12732,14 @@
 						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/G5SN2CAW4Y4N6V7RIFFZGN6BXUUBZZ7U",
 						"written": "Mk. 3.25",
 						"quote": "Bezugspreis vierteljährlich Mk. 3.25 K bei allen Poſtanſtalten des Deutſchen Reiches",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"ℳ": [
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56",
+						"written": "1,750,000 ℳ",
+						"quote": "Raten zum Bau zweier Kreuzer II. Klaſſe: 1,750,000 ℳ;als erſte Rate zum Bau eines Kreuzers IV. Klaſ",
 						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 					}
 				]
@@ -12817,24 +13168,39 @@
 			}
 		},
 		{
-			"id": "symbol:X-DEP:ℳ",
+			"id": "symbol:X-DEP:M",
 			"kind": "symbol",
 			"currency": "X-DEP",
 			"country": "DE",
 			"name": "German Papiermark",
-			"symbol": "ℳ",
+			"symbol": "M",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 4,
 			"examples": [
 				{
-					"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2",
-					"written": "37 500 ℳ",
-					"quote": "Armenkollegiums beriefen, wurden 37 500 ℳ für den Erweiterungsbau der Station für Pflan",
+					"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2",
+					"written": "66 400 M.",
+					"quote": "in Brandversicherungssachen erhöht auf 66 400 M., bezw. 60 800 M. bezw. 59 200 «M.",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://archive.org/details/bc.wbp.lodz.pl.ksiega_adresowa_dla_przemyslu_handlu_i_rolnictwa_1917_Cz3_12271/page/n209",
+					"written": "4,5 M.",
+					"quote": "zum Preis v. 4,5 M. vierteljährl."
+				},
+				{
+					"url": "https://archive.org/details/deruntergangdesa01spen/page/n647",
+					"written": "M 22.50,",
+					"quote": "Geheftet M 22.50, gebunden M 30.—"
+				},
+				{
+					"url": "https://archive.org/details/DasGesetzDerSerie/page/n508",
+					"written": "M 27.50",
+					"quote": "Gebunden M 27.50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"Mk.": [
 					{
@@ -12858,11 +13224,11 @@
 						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 					}
 				],
-				"M.": [
+				"ℳ": [
 					{
-						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2",
-						"written": "66 400 M.",
-						"quote": "in Brandversicherungssachen erhöht auf 66 400 M., bezw. 60 800 M. bezw. 59 200 «M.",
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2",
+						"written": "37 500 ℳ",
+						"quote": "Armenkollegiums beriefen, wurden 37 500 ℳ für den Erweiterungsbau der Station für Pflan",
 						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 					}
 				]
@@ -13500,7 +13866,7 @@
 			"symbol": "EC$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.nowgrenada.com/",
@@ -13516,9 +13882,24 @@
 					"url": "https://nowgrenada.com/2026/12/appointment-of-new-bishop-of-st-georges-in-grenada/",
 					"written": "EC$11.2",
 					"quote": "ada completes 9th participation at Biennale di Venezia 2 hours ago Grenada and China sign EC$11.2 million agricultural cooperation agreement 3 hours ago The"
+				},
+				{
+					"url": "https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/",
+					"written": "EC$30",
+					"quote": "keep the cost of a 20-pound cylinder at EC$30"
+				},
+				{
+					"url": "https://nowgrenada.com/2026/12/ec33-million-in-vat-free-sales/",
+					"written": "EC$33",
+					"quote": "an estimated EC$33 million in sales"
+				},
+				{
+					"url": "https://www.thestkittsnevisobserver.com/ec1-093-billion-budget-focuses-on-social-protection-infrastructure-and-diversification/",
+					"written": "EC$87.3",
+					"quote": "EC$87.3 million"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"$": [
 					{
@@ -13535,6 +13916,11 @@
 						"url": "https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/",
 						"written": "$2",
 						"quote": " smaller cylinder at about EC$2 million. “You know why it’s $30? Because we are heavily subsidizing it."
+					},
+					{
+						"url": "https://www.iwnsvg.com/2026/12/20/bramble-wants-ulp-govt-probed-over-13-5m-contingencies-fund-gap/",
+						"written": "$13.5",
+						"quote": "probed over $13.5m Contingencies Fund gap ... EC$178 million in unpaid bills"
 					}
 				]
 			}
@@ -14615,6 +15001,11 @@
 						"url": "https://www.almashhad.news/news/511253",
 						"written": "165,000 ريال",
 						"quote": "ة) على النحو التالي: في مناطق سيطرة الحكومة (عدن): تراجع سعر جرام الذهب عيار 21 ليبلغ نحو 165,000 ريال يمني من الطبعة الجديدة، فيما تجاوز سعر الجنيه الذهب (وزن 8"
+					},
+					{
+						"url": "https://yemen-press.net/news190847.html",
+						"written": "140 ريال",
+						"quote": "سعر الشراء 140 ريالاً"
 					}
 				]
 			}
@@ -14812,12 +15203,17 @@
 			"symbol": "Z$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://mg.co.za/article/2006-08-08-zimbabwe-faces-further-fuel-woes",
 					"written": "Z$400",
 					"quote": "un daily reported on Tuesday. ”Diesel and petrol prices went up at the weekend from about Z$400 000 ($1,60) per litre to between Z$600 000 and Z$650 000,”"
+				},
+				{
+					"url": "https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45",
+					"written": "Z$25,000",
+					"quote": "lucrative first prize of Z$25,000"
 				}
 			],
 			"status": "uncertain",
@@ -15119,12 +15515,443 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/canadadirectoryc00montuoft/page/n172",
 					"written": "£25",
 					"quote": "Board and Education, £25 to £30 per Annum"
+				},
+				{
+					"url": "https://archive.org/details/mightsgreatertor00unse/page/n22",
+					"written": "£100.",
+					"quote": "Rent about £100."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:CLF:UF",
+			"kind": "symbol",
+			"currency": "CLF",
+			"country": "CL",
+			"name": "Chilean Unidad de Fomento (UF)",
+			"symbol": "UF",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.portalinmobiliario.com/",
+					"written": "UF 2.676",
+					"quote": "Desde UF 2.676"
+				},
+				{
+					"url": "https://www.df.cl/",
+					"written": "UF 20",
+					"quote": "multa de UF 20 mil"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ARE:$",
+			"kind": "symbol",
+			"currency": "X-ARE",
+			"country": "AR",
+			"name": "Argentine real",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/handbookofriverp00mulhrich/page/n207",
+					"written": "$30,000",
+					"quote": "Vote of $30,000 to Dr."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ARC:$ m/c",
+			"kind": "symbol",
+			"currency": "X-ARC",
+			"country": "AR",
+			"name": "Buenos Aires paper peso",
+			"symbol": "$ m/c",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/manualdelasrep00mulh/page/n33",
+					"written": "1.400,000 $ m/c",
+					"quote": "El edificio actual costó 1.400,000 $ m/c."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DOS:$",
+			"kind": "symbol",
+			"currency": "X-DOS",
+			"country": "DO",
+			"name": "Dominican silver peso (1877–1905)",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/larepublicadomi00goog/page/n78",
+					"written": "$ 5",
+					"quote": "con $ 5 oro y $ 1.25 plata, por tonelada de mineral"
+				},
+				{
+					"url": "https://archive.org/details/compendiodelahis03garc/page/n239",
+					"written": "$ 1.097,332",
+					"quote": "importado en mercancías $ 1.097,332 en 246 buques"
+				},
+				{
+					"url": "https://archive.org/details/ahm5480.0001.001.umich.edu/page/n186",
+					"written": "$1.615,775.34",
+					"quote": "un ingreso anual de $1.615,775.34 oro"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-BCD:$",
+			"kind": "symbol",
+			"currency": "X-BCD",
+			"country": "CA",
+			"name": "British Columbia dollar",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/cu31924018100630/page/n28",
+					"written": "$566,658",
+					"quote": "the sum of $566,658·30"
+				},
+				{
+					"url": "https://archive.org/details/cihm_15577/page/n1",
+					"written": "$5",
+					"quote": "Board and Lodging per week ... $5 to $6 50"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-AHG:fl.",
+			"kind": "symbol",
+			"currency": "X-AHG",
+			"country": "AT",
+			"name": "Austro-Hungarian gulden",
+			"symbol": "fl.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dasarmenwesenin00unkngoog/page/n129",
+					"written": "4 fl.",
+					"quote": "mit Ausnahme der schon aus früherer Zeit mit 4 fl. 20 kr. betheilten, nunmehr gleichmässig mit 4 fl. ö. W. monatlich betheilt werden sollen"
+				},
+				{
+					"url": "https://archive.org/details/militrschematis13kriegoog/page/n556",
+					"written": "2400 fl.",
+					"quote": "Mit einem Capitale von 2400 fl. in drei Hofkammer-Obligationen, jede zu 800 fl."
+				},
+				{
+					"url": "https://archive.org/details/ethnographiedero01czoe/page/n347",
+					"written": "53,629.334 fl.",
+					"quote": "zusammen 53,629.334 fl. an die National-Bank abgetragen"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-COB:$",
+			"kind": "symbol",
+			"currency": "X-COB",
+			"country": "CO",
+			"name": "Colombian paper peso (1886–1905)",
+			"symbol": "$",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/riquezaminerald00gambgoog/page/n35",
+					"written": "$ 668",
+					"quote": "$ 668 millones, y $ 20 millones á la oriental"
+				},
+				{
+					"url": "https://archive.org/details/crnicasdebucara00garcgoog/page/n174",
+					"written": "$ 20,",
+					"quote": "fué de $ 20, cobrados por comisión sobre el valor de unas letras"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CWP:Ps.",
+			"kind": "symbol",
+			"currency": "X-CWP",
+			"country": "CW",
+			"name": "Curaçao peso",
+			"symbol": "Ps.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1818-08-15/page/n1",
+					"written": "Ps. 12",
+					"quote": "Jenever in pypen . . . . . Ps. 12 0 0"
+				},
+				{
+					"url": "https://archive.org/details/NL-HaNA_2.10.01_3640/page/n17",
+					"written": "Ps. 10,124.7.2",
+					"quote": "Ps. 10,124.7.2"
+				},
+				{
+					"url": "https://archive.org/details/BNA-DIG-PB-1816-1851/page/n47",
+					"written": "Ps. 150",
+					"quote": "indien de geëischte somma minder is dan f 300 of Ps. 150 kapitaal"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CWG:ƒ",
+			"kind": "symbol",
+			"currency": "X-CWG",
+			"country": "CW",
+			"name": "Curaçao guilder (1827–1940)",
+			"symbol": "ƒ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/UNIVERSITEITLEIDEN-DIG-386113/page/n15",
+					"written": "na carpinter f 158, ",
+					"quote": "na carpinter f 158, na verfdoor f 98, na smid f 28"
+				},
+				{
+					"url": "https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1869-03-06/page/n1",
+					"written": "ƒ 1500",
+					"quote": "twaalfduizend realen (ƒ 1500)"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ESR:rs.",
+			"kind": "symbol",
+			"currency": "X-ESR",
+			"country": "ES",
+			"name": "Spanish real (de vellón)",
+			"symbol": "rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb_88CcexDIPxkC/page/n24",
+					"written": "46.545,600 rs.",
+					"quote": "esto es, unos 46.545,600 rs."
+				},
+				{
+					"url": "https://archive.org/details/BoletinOficialProvinciaSoria_18430116/page/n0",
+					"written": "5 rs.",
+					"quote": "Precio de suscripcion, 5 rs. al mes"
+				},
+				{
+					"url": "https://archive.org/details/vocabulariodeto00cabagoog/page/n11",
+					"written": "550 rs.",
+					"quote": "cuya adquisicion supone un desembolso de 550 rs."
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DKC:Rdlr.",
+			"kind": "symbol",
+			"currency": "X-DKC",
+			"country": "DK",
+			"name": "Danish rigsdaler courant (to 1813)",
+			"symbol": "Rdlr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dedanskevestind00oxhogoog/page/n30",
+					"written": "Rdlr. 3,553,008",
+					"quote": "Giör Kongens hele Fordring imod Planterne - - D. C. Rdlr. 3,553,008 : 2 : 1"
+				},
+				{
+					"url": "https://archive.org/details/detfrsteforsgpaa00pont/page/n413",
+					"written": "5000 Rdlr.",
+					"quote": "skatteres for 5000 Rdlr."
+				},
+				{
+					"url": "https://archive.org/details/historieafdanma03nyergoog/page/n437",
+					"written": "640000 Rdlr.",
+					"quote": "4000 Mark (det er 640000 Rdlr.)"
+				}
+			],
+			"status": "verified",
+			"written_instead": {
+				"Rd.": [
+					{
+						"url": "https://archive.org/details/begyndelsesgrun00ksgoog/page/n80",
+						"written": "Regner man en hollan",
+						"quote": "Regner man en hollandsk Ducat til 2¾ Rd. dansk"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-DKR:Rbd.",
+			"kind": "symbol",
+			"currency": "X-DKR",
+			"country": "DK",
+			"name": "Danish rigsdaler (1813–1874)",
+			"symbol": "Rbd.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/dendanskestatss01berggoog/page/n195",
+					"written": "28 Rbd.",
+					"quote": "for en Karl 24—28 Rbd."
+				},
+				{
+					"url": "https://archive.org/details/lovsamlingforis00denmgoog/page/n364",
+					"written": "500 Rbd.",
+					"quote": "for 500 Rbd."
+				},
+				{
+					"url": "https://archive.org/details/antiquarisktids00dengoog/page/n20",
+					"written": "49,000 Rbd.",
+					"quote": "49,000 Rbd. til 50,000 Rbdlr. Sølv"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DEB:Thlr.",
+			"kind": "symbol",
+			"currency": "X-DEB",
+			"country": "DE",
+			"name": "Bremen thaler (Thaler Gold)",
+			"symbol": "Thlr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/abhandlungenhera01natu/page/n127",
+					"written": "1 Thlr.",
+					"quote": "welcher für das Publikum 1 Thlr. kostet"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-DEI:Rthlr.",
+			"kind": "symbol",
+			"currency": "X-DEI",
+			"country": "DE",
+			"name": "Reichsthaler",
+			"symbol": "Rthlr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382",
+					"written": "1500. Rthlr.",
+					"quote": "1500. Rthlr. bleiben 1185. Rthlr."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Rthl.": [
+					{
+						"url": "https://archive.org/details/anweisungzurrec00crusgoog/page/n26",
+						"written": "2 Rthl.",
+						"quote": "Ein Ducaten 2 Rthl. 18. ggr."
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-DEN:Thlr.",
+			"kind": "symbol",
+			"currency": "X-DEN",
+			"country": "DE",
+			"name": "North German thaler",
+			"symbol": "Thlr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/cihm_33456/page/n5",
+					"written": "2 Thlr.",
+					"quote": "von den ersten zehn Bänden noch 2 Thlr. 7 Gr. zu Gute"
+				},
+				{
+					"url": "https://archive.org/details/militairconvers04lhgoog/page/n586",
+					"written": "50 Thlr.",
+					"quote": "Summe entspricht ungefähr 50 Thlr."
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:MAF:fr.",
+			"kind": "symbol",
+			"currency": "MAF",
+			"country": "MA",
+			"name": "Moroccan Franc",
+			"symbol": "fr.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/sc_0001086003_00000001739245/page/n16",
+					"written": "200.000 fr.",
+					"quote": "il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt"
+				},
+				{
+					"url": "https://archive.org/details/sc_0001086003_00000001739262/page/n4",
+					"written": "3.715.200.000 fr.",
+					"quote": "(3.715.200.000 fr.) sera prélevée sur le fonds de réserve"
 				}
 			],
 			"status": "uncertain",

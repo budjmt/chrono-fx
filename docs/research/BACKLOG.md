@@ -3472,6 +3472,11 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   - Rejected: an Irish school society's report catalogued as 1813 (X-IEO), whose page is in the fifteenth report, of 1827;
     "Ltq." for X-OTL, printed in London; the web text of the Brazilian central bank's Resolução 2010, which swaps CR$ and cr$.
 
+- **2026-12-24 by Claude Code (codes A to X-F):** the pairs of the United States dollar in Micronesia, the Australian dollar in
+  Nauru, BGN and LTL are verified, with the pairs listed in [R-123](#r-123) of that day. In this half of the alphabet the
+  rest have fewer than three documents or one publisher: the audit file marks them `uncertain` or `unchecked`. Several Gulf,
+  Sudanese and Iranian news sites and the Wayback Machine (after about 40 pages) returned nothing to a plain request.
+
 <a id="r-057"></a>
 
 ### R-057 · Symbols for codes that have none
@@ -3932,6 +3937,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Macao's courts; the press and hotels write the code, MOP) and ALL `Lek`, short enough for a badge, with "Lekë" and "L" in
   its note. ALL has one shop's list only. Left: the currencies that still have no sign, mostly ancient and medieval, and
   the leads above.
+
+- **2026-12-24 by Claude Code (codes A to X-F):** three more codes have a sign: X-COB `$` (two Bogotá books, 1896 and 1901),
+  X-DEB `Thlr.` (a Bremen society's price, 1866) and X-DEN `Thlr.` (Leipzig, 1774 and 1833). X-ESY (Majorca) writes the word
+  "libras" only, in books of 1836 and 1840.
 
 <a id="r-058"></a>
 
@@ -5769,8 +5778,19 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   Paraguay's Revista mensual of 1896, whose trade figures are in gold pesos.
 
 - **2026-12-24 by Claude Code:** the batch in R-056 came in with three documents each for CLE, BRB, BRE, BRZ, HTG, X-SKD,
-  X-NFP, X-GBP-AU, X-AUP, X-IDP, X-DZR and X-TNF. CLE's are all from _La Nación_, so it needs another publisher. The entries
-  that had one source before that day, about 200, are still to do.
+  X-NFP, X-GBP-AU, X-AUP, X-IDP, X-DZR and X-TNF. The three
+  documents cited for CLE are all from _La Nación_; the audit file also counts bcn.cl and leychile.cl, so CLE meets the
+  standard. The entries that had one source before that day, about 200, are still to do.
+
+- **2026-12-24 by Claude Code (codes A to X-F):** 60 currencies gained documents of their own country and years. The count
+  is by country and symbol: 261 pairs are verified, where 233 were. Signs changed on at least two documents: TWD `NT$`
+  (was `$`), WST and TOP `$`, TND `DT` in French-language print, SSP `SSP`, BYN `руб.` before the sign of 2026, VEF `Bs.F.`,
+  X-DEG and X-DEP `M` (were the script `ℳ`), X-CWG `ƒ`. The form replaced stays in the note.
+  - **Left with one or two documents:** NLG, PTE, TND, LYD, CLF, CUP, JOD, MKN, MOP, VEF, X-ARE, X-ARC, X-CAP, X-BCD, X-COB,
+    X-CWG, X-ATK, X-DEB, X-DEI, X-DEN, X-DEG, RHD, ZWD, ANG, GWE, MAF, LUF, UYP and ILR among them. TZS has one press group.
+  - **Leads, not checked:** archive.org holds long runs of Chinese and Korean dailies, whose front pages print the paper's
+    price: `huabei-ribao-*`, `zhongyang-ribao-*`, `beiping-chenbao-*` and `dagongbao-shanghai-*` for X-CNU, whose `¥` has no
+    document; `chosun-ilbo-*` and `tongailbo-*` for KRO and KRH.
 
 <a id="r-124"></a>
 

@@ -11750,6 +11750,86 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-123
+	FIM: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Finland in figures 1982 (Helsinki: Central Statistical Office), p. 20',
+			'https://archive.org/details/finlandinfigures00unse_0/page/n21',
+			'Average income: 1970 8857 mk; 1979 26 554 mk.'
+		)
+	},
+	// R-123
+	BEF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Exposition universelle d’Anvers 1894, Catalogue officiel général (Brussels: A. Mertens, 1894), image 51',
+			'https://archive.org/details/catalogueofficie02expo/page/n51',
+			'une couverture en bois pour serre, 10 fr.'
+		)
+	},
+	// R-123
+	'X-DEB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Abhandlungen herausgegeben vom Naturwissenschaftlichen Vereine zu Bremen, vol. 1 (Bremen, 1866–68), the price of a catalogue, image 127',
+			'https://archive.org/details/abhandlungenhera01natu/page/n127',
+			'welcher für das Publikum 1 Thlr. kostet'
+		)
+	},
+	// R-123
+	'X-CWG': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'De Curaçaosche Courant (Willemstad), 6 March 1869, image 1',
+			'https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1869-03-06/page/n1',
+			'twaalfduizend realen (ƒ 1500)'
+		)
+	},
+	// R-123
+	'X-DEG': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Anthropologie in pragmatischer Hinsicht (Leipzig: F. Meiner, 1912), the publisher’s new books of 1911/12, image 363',
+			'https://archive.org/details/b24885046/page/n363',
+			'Preis M. 7.—, geb. in Hfz. M. 9.50'
+		)
+	},
+	// R-123
+	'X-DEP': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'O. Spengler, Der Untergang des Abendlandes (Munich: C. H. Beck, 1920), the publisher’s list, image 647',
+			'https://archive.org/details/deruntergangdesa01spen/page/n647',
+			'Geheftet M 22.50, gebunden M 30.—'
+		)
+	},
+	// R-123
+	CHF: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Die Arve in der Schweiz (Basel: Georg, 1909), prices of seedlings, image 395',
+			'https://archive.org/details/diearveinderschw12rikl/page/n395',
+			'Preis Fr. 65‰'
+		)
+	},
+	// R-123
+	TND: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Business News (Tunis), December 2026',
+			'https://www.businessnews.com.tn/',
+			'1 € = 3,322 DT'
+		)
+	},
 	// R-056
 	HTG: {
 		position: 'before',
@@ -13652,13 +13732,25 @@ export const CITED_SYMBOLS: Record<
 		note: 'Guanping, the customs tael, in the Chinese column; the English beside it abbreviates “Hk.Tls.”'
 	},
 	'X-CWG': {
-		symbol: 'fl.',
+		symbol: 'ƒ',
 		cite: read(
-			'Amigoe di Curaçao, no. 353, Willemstad, 4 October 1890, the subscription price in the masthead',
-			'https://archive.org/details/AMIGOE-1890-10-04/page/n0',
-			'Abonnementsprijs voor Curaçao, Bonaire en Aruba per drie maanden fl. 2.— met vooruitbetaling.'
+			'Rekenboek pa muchanan di Curacao (Curaçao: Imprenta de la Libreria, 1882), a school sum, image 15',
+			'https://archive.org/details/UNIVERSITEITLEIDEN-DIG-386113/page/n15',
+			'na carpinter f 158, na verfdoor f 98, na smid f 28'
 		),
-		note: 'Before the amount; the Papiamentu column beside it also writes “fl. 2.—”.'
+		also: [
+			read(
+				'De Curaçaosche Courant (Willemstad), 6 March 1869, image 1',
+				'https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1869-03-06/page/n1',
+				'twaalfduizend realen (ƒ 1500)'
+			),
+			read(
+				'Amigoe di Curaçao, no. 353, Willemstad, 4 October 1890, the subscription price in the masthead',
+				'https://archive.org/details/AMIGOE-1890-10-04/page/n0',
+				'Abonnementsprijs voor Curaçao, Bonaire en Aruba per drie maanden fl. 2.— met vooruitbetaling.'
+			)
+		],
+		note: 'The Amigoe wrote “fl.” from 1890 to 1908.'
 	},
 	// R-057
 	MXV: {
@@ -13914,11 +14006,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bub_gb_88CcexDIPxkC/page/n24',
 			'esto es, unos 46.545,600 rs.'
 		),
-		also: read(
-			'Boletín Oficial de la provincia de Soria, 16 January 1843, its subscription price; front page',
-			'https://archive.org/details/BoletinOficialProvinciaSoria_18430116/page/n0',
-			'Precio de suscripcion, 5 rs. al mes'
-		)
+		also: [
+			read(
+				'Boletín Oficial de la provincia de Soria, 16 January 1843, its subscription price; front page',
+				'https://archive.org/details/BoletinOficialProvinciaSoria_18430116/page/n0',
+				'Precio de suscripcion, 5 rs. al mes'
+			),
+			read(
+				'Vocabulario de todas las voces que faltan a los diccionarios de la lengua castellana (Madrid: A. Santa Coloma, 1857), image 11',
+				'https://archive.org/details/vocabulariodeto00cabagoog/page/n11',
+				'cuya adquisicion supone un desembolso de 550 rs.'
+			)
+		]
 	},
 	'X-DEI': {
 		symbol: 'Rthlr.',
@@ -13927,7 +14026,12 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382',
 			'1500. Rthlr. bleiben 1185. Rthlr.'
 		),
-		note: 'The same page also prints “Rthl.”, “Rtlr.” and “Rtl.”.'
+		also: read(
+			'Anweisung zur Rechen-Kunst (Halle, 1746), the money of Saxony, image 26',
+			'https://archive.org/details/anweisungzurrec00crusgoog/page/n26',
+			'Ein Ducaten 2 Rthl. 18. ggr.'
+		),
+		note: '“Rthl.” is also printed.'
 	},
 	'X-SRC': {
 		symbol: 'ƒ',
@@ -13944,11 +14048,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1818-08-15/page/n1',
 			'Jenever in pypen . . . . . Ps. 12 0 0'
 		),
-		also: read(
-			'Journal of the government of Curaçao, 14 October 1823, in manuscript; image 17',
-			'https://archive.org/details/NL-HaNA_2.10.01_3640/page/n17',
-			'Ps. 10,124.7.2'
-		)
+		also: [
+			read(
+				'Journal of the government of Curaçao, 14 October 1823, in manuscript; image 17',
+				'https://archive.org/details/NL-HaNA_2.10.01_3640/page/n17',
+				'Ps. 10,124.7.2'
+			),
+			read(
+				'Publicatieblad van Curaçao, 1816–1851 (Willemstad), a regulation on the courts, Art. 13, image 47',
+				'https://archive.org/details/BNA-DIG-PB-1816-1851/page/n47',
+				'indien de geëischte somma minder is dan f 300 of Ps. 150 kapitaal'
+			)
+		]
 	},
 	'X-VEP': {
 		symbol: '$',
@@ -13985,7 +14096,19 @@ export const CITED_SYMBOLS: Record<
 			'La República Dominicana en la Exposición Internacional de Bruselas (Santo Domingo, 1897), a charge on ore; image 78',
 			'https://archive.org/details/larepublicadomi00goog/page/n78',
 			'con $ 5 oro y $ 1.25 plata, por tonelada de mineral'
-		)
+		),
+		also: [
+			read(
+				'José Gabriel García, Compendio de la historia de Santo Domingo, vol. 3 (Santo Domingo: García hermanos, 1893), image 239',
+				'https://archive.org/details/compendiodelahis03garc/page/n239',
+				'importado en mercancías $ 1.097,332 en 246 buques'
+			),
+			read(
+				'A punto largo (Santo Domingo: La Cuna de América, 1901), image 186',
+				'https://archive.org/details/ahm5480.0001.001.umich.edu/page/n186',
+				'un ingreso anual de $1.615,775.34 oro'
+			)
+		]
 	},
 	'X-KER': {
 		symbol: 'Rs.',
@@ -14075,6 +14198,11 @@ export const CITED_SYMBOLS: Record<
 			'Memoria del Departamento de Escuelas de la Provincia de Buenos Aires, 1873 (Buenos Aires, 1874), decree of 30 October 1873',
 			'https://archive.org/details/memoriadeldepar00provgoog/page/n292',
 			'contribuyendo con 150,000 $ m|c. para la obra de la Casa Municipal'
+		),
+		also: read(
+			'Manual de las repúblicas del Plata (Buenos Aires: Imprenta del Standard, 1876), image 33',
+			'https://archive.org/details/manualdelasrep00mulh/page/n33',
+			'El edificio actual costó 1.400,000 $ m/c.'
 		)
 	},
 	// R-119
@@ -14204,6 +14332,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/dasarmenwesenin00unkngoog/page/n129',
 			'mit Ausnahme der schon aus früherer Zeit mit 4 fl. 20 kr. betheilten, nunmehr gleichmässig mit 4 fl. ö. W. monatlich betheilt werden sollen'
 		),
+		also: [
+			read(
+				'Militär-Schematismus des österreichischen Kaiserthumes (Vienna: k. k. Hof- und Staatsdruckerei, 1850), p. 626',
+				'https://archive.org/details/militrschematis13kriegoog/page/n556',
+				'Mit einem Capitale von 2400 fl. in drei Hofkammer-Obligationen, jede zu 800 fl.'
+			),
+			read(
+				'Ethnographie der Oesterreichischen Monarchie, vol. 1 (Vienna: k. k. Hof- und Staatsdruckerei, 1857), image 347',
+				'https://archive.org/details/ethnographiedero01czoe/page/n347',
+				'zusammen 53,629.334 fl. an die National-Bank abgetragen'
+			)
+		],
 		note: 'fl. for florin (gulden); ö. W., österreichische Währung, marks the gulden of 1858 on.'
 	},
 	'X-GRR': {
@@ -14585,11 +14725,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/dendanskestatss01berggoog/page/n195',
 			'for en Karl 24—28 Rbd.'
 		),
-		also: read(
-			'Lovsamling for Island (Copenhagen, 1853), a farm sold by royal resolution in 1848; image 364',
-			'https://archive.org/details/lovsamlingforis00denmgoog/page/n364',
-			'for 500 Rbd.'
-		)
+		also: [
+			read(
+				'Lovsamling for Island (Copenhagen, 1853), a farm sold by royal resolution in 1848; image 364',
+				'https://archive.org/details/lovsamlingforis00denmgoog/page/n364',
+				'for 500 Rbd.'
+			),
+			read(
+				'Antiquarisk Tidsskrift, 1849–1851 (Copenhagen), the society’s fund, image 20',
+				'https://archive.org/details/antiquarisktids00dengoog/page/n20',
+				'49,000 Rbd. til 50,000 Rbdlr. Sølv'
+			)
+		]
 	},
 	'X-SER': {
 		symbol: 'rdr',
@@ -14894,6 +15041,11 @@ export const CITED_SYMBOLS: Record<
 			'Empire chérifien, Protectorat de la République française au Maroc, Budget de l’exercice 1925 (Casablanca, Imprimeries réunies de La Vigie marocaine et du Petit Marocain, 1925), p. XI',
 			'https://archive.org/details/sc_0001086003_00000001739245/page/n16',
 			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
+		),
+		also: read(
+			'Budget de l’exercice 1951, Empire chérifien (Rabat: Imprimerie officielle), Art. 3, image 4',
+			'https://archive.org/details/sc_0001086003_00000001739262/page/n4',
+			'(3.715.200.000 fr.) sera prélevée sur le fonds de réserve'
 		)
 	},
 	'X-SSD': {
@@ -15176,7 +15328,24 @@ export const CITED_SYMBOLS: Record<
 			'P. L. Oxholm, De danske vestindiske Öers Tilstand (Copenhagen, J. F. Schultz, 1797), p. 25, the planters’ debt to the king in Danish courant (“D. C.”)',
 			'https://archive.org/details/dedanskevestind00oxhogoog/page/n30',
 			'Giör Kongens hele Fordring imod Planterne - - D. C. Rdlr. 3,553,008 : 2 : 1'
-		)
+		),
+		also: [
+			read(
+				'E. Pontoppidan, Det første Forsøg paa Norges naturlige Historie (Copenhagen, 1752), image 413',
+				'https://archive.org/details/detfrsteforsgpaa00pont/page/n413',
+				'skatteres for 5000 Rdlr.'
+			),
+			read(
+				'Historie af Danmark, vol. 3 (Copenhagen, 1782), image 437',
+				'https://archive.org/details/historieafdanma03nyergoog/page/n437',
+				'4000 Mark (det er 640000 Rdlr.)'
+			),
+			read(
+				'Begyndelsesgrunde af Arithmetik (Copenhagen, 1788), a school sum, image 80',
+				'https://archive.org/details/begyndelsesgrun00ksgoog/page/n80',
+				'Regner man en hollandsk Ducat til 2¾ Rd. dansk'
+			)
+		]
 	},
 	'X-VIR': {
 		symbol: 'Rd.',
@@ -15901,8 +16070,41 @@ export const CITED_SYMBOLS: Record<
 	// The metals' signs since antiquity: the Sun's for gold, the Moon's for silver.
 	XAU: { symbol: '☉', cite: wiki('Alchemical symbol', 'Gold, corresponding with the Sun ☉') },
 	XAG: { symbol: '☽', cite: wiki('Alchemical symbol', 'Silver, corresponding with the Moon ☽') },
-	'X-DEG': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
-	'X-DEP': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
+	'X-DEG': {
+		symbol: 'M',
+		cite: read(
+			'Anthropologie in pragmatischer Hinsicht (Leipzig: F. Meiner, 1912), the publisher’s new books of 1911/12, image 363',
+			'https://archive.org/details/b24885046/page/n363',
+			'Preis M. 7.—, geb. in Hfz. M. 9.50'
+		),
+		also: read(
+			'Wer ist’s? (Leipzig: Degener, 1909), Klinkhardt & Biermann’s advertisement, p. 8, image 1895',
+			'https://archive.org/details/weristsserial41908dege/page/n1895',
+			'Bd. 1—10 geb. je M. 3.—'
+		),
+		note: '“M.” stands before the amount in publishers’ lists; the script ℳ heads price columns, and “Mk.” is also printed.'
+	},
+	'X-DEP': {
+		symbol: 'M',
+		cite: read(
+			'Polen: Adressbuch für Industrie, Handel und Landwirtschaft (Berlin and Warsaw: Rudolf Mosse, 1917), p. 186, a newspaper’s price',
+			'https://archive.org/details/bc.wbp.lodz.pl.ksiega_adresowa_dla_przemyslu_handlu_i_rolnictwa_1917_Cz3_12271/page/n209',
+			'zum Preis v. 4,5 M. vierteljährl.'
+		),
+		also: [
+			read(
+				'O. Spengler, Der Untergang des Abendlandes (Munich: C. H. Beck, 1920), the publisher’s list, image 647',
+				'https://archive.org/details/deruntergangdesa01spen/page/n647',
+				'Geheftet M 22.50, gebunden M 30.—'
+			),
+			read(
+				'P. Kammerer, Das Gesetz der Serie (Stuttgart: Deutsche Verlags-Anstalt, 1919), the publisher’s advertisement, image 508',
+				'https://archive.org/details/DasGesetzDerSerie/page/n508',
+				'Gebunden M 27.50'
+			)
+		],
+		note: 'The script ℳ, the full stop in “M.” and “Mk.” are also printed.'
+	},
 	'X-CNR': {
 		symbol: '元',
 		cite: read(
@@ -16046,7 +16248,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'The ₵ sign came with the new cedi in 2007; old-cedi amounts were written with the cent sign ¢.'
 	},
-	MKN: { symbol: 'ден.', cite: wiki('Macedonian denar', 'The abbreviation is ден') },
+	MKN: {
+		symbol: 'ден.',
+		cite: read(
+			'Sloboden pečat (Skopje), fuel prices, December 2026',
+			'https://www.slobodenpecat.mk/fuel-prices/',
+			'Дизел 87,5 ден/л'
+		)
+	},
 	MZM: {
 		symbol: 'MT',
 		cite: read(
@@ -16371,7 +16580,25 @@ export const CITED_SYMBOLS: Record<
 			'Gulf News, UAE petrol prices for December 2026',
 			'https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-december-2026-announced-1.500765579',
 			'Super 98 petrol will cost Dh3.28 a litre'
-		)
+		),
+		also: [
+			read(
+				'The National (Abu Dhabi), 22 December 2026',
+				'https://www.thenationalnews.com/business/property/2026/12/22/aldar-home-sales-dubai-project/',
+				'Dh5.5bn in home sales'
+			),
+			read(
+				'Emirates 24/7 (Dubai), on a bus crash, December 2026',
+				'https://www.emirates247.com/uae/sharjah-bus-crash-world-star-holding-group-announces-dh1-million-aid-for-injured-workers-and-families-of-the-dead/9161',
+				'Dh1 million aid'
+			),
+			read(
+				'Etisalat (UAE), its price list, read in December 2026',
+				'https://www.etisalat.ae/',
+				'from AED 87/month'
+			)
+		],
+		note: '“AED” is as common in price lists.'
 	},
 	// Moroccan government and press write DH after the amount, not د.م.
 	MAD: {
@@ -16399,7 +16626,25 @@ export const CITED_SYMBOLS: Record<
 			'St Kitts and Nevis Information Service, 6 November 2026',
 			'https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/',
 			'keep the cost of a 20-pound cylinder at EC$30'
-		)
+		),
+		also: [
+			read(
+				'NOW Grenada, 18 December 2026',
+				'https://nowgrenada.com/2026/12/ec33-million-in-vat-free-sales/',
+				'an estimated EC$33 million in sales'
+			),
+			read(
+				'The St Kitts Nevis Observer, on the budget, December 2026',
+				'https://www.thestkittsnevisobserver.com/ec1-093-billion-budget-focuses-on-social-protection-infrastructure-and-diversification/',
+				'EC$87.3 million'
+			),
+			read(
+				'iWitness News (St Vincent), 20 December 2026',
+				'https://www.iwnsvg.com/2026/12/20/bramble-wants-ulp-govt-probed-over-13-5m-contingencies-fund-gap/',
+				['probed over $13.5m Contingencies Fund gap', 'EC$178 million in unpaid bills']
+			)
+		],
+		note: 'Papers at home also write a plain $.'
 	},
 	AON: {
 		symbol: 'NKz',
@@ -16511,15 +16756,45 @@ export const CITED_SYMBOLS: Record<
 			'Prime Minister’s Office of Senegal, “Baisse des prix des hydrocarbures”',
 			'https://primature.sn/publications/communiques-officiels/baisse-des-prix-des-hydrocarbures',
 			'Ancien prix : 990 FCFA/litre'
-		)
+		),
+		also: [
+			read(
+				'Lefaso.net (Ouagadougou), December 2026',
+				'https://lefaso.net/Faux-Le-president-Ibrahim-Traore-n-offre-pas-30-000-FCFA-a-chaque-Burkinabe',
+				"n'offre pas 30 000 FCFA à chaque Burkinabè"
+			),
+			read(
+				'Losoxlo (Dakar), a flat to let, read in December 2026',
+				'https://losoxlo.com/annonce/fyeynJvB52/loue-2-chambres-a-ouest-foire',
+				'50 000 F /mois'
+			)
+		]
 	},
 	XPF: {
-		symbol: 'F\u00a0CFP',
+		symbol: 'F CFP',
 		cite: read(
 			'French Polynesia, Arrêté 767 CM of 20 June 2012',
 			'https://www.service-public.pf/dpam/wp-content/uploads/sites/20/2025/09/Arrete-n°-767-CM-du-20-juin-2012-consolide-01.07.24.pdf',
 			'une amende de 178 997 F CFP'
-		)
+		),
+		also: [
+			read(
+				'Les Nouvelles Calédoniennes (Nouméa), a car’s price',
+				'https://www.lnc.nc/article/partenariats/articles-sponsorises/nissan-magnite-en-nouvelle-caledonie-un-crossover-a-partir-de-2-295-000-f-ttc',
+				'à partir de 2 295 000 F TTC'
+			),
+			read(
+				'Tahiti Infos (Papeete), its publisher’s notice, December 2026',
+				'https://www.tahiti-infos.com/',
+				'20 000 000 Fcfp'
+			),
+			read(
+				'Les Nouvelles Calédoniennes (Nouméa), its subscription, read in December 2026',
+				'https://www.lnc.nc/abonnements',
+				'8 500 F Engagement'
+			)
+		],
+		note: 'Papers also write “F” and “Fcfp”.'
 	},
 	ZMW: {
 		symbol: 'K',
@@ -16709,7 +16984,13 @@ export const CITED_SYMBOLS: Record<
 			'Código de Defensa Social (La Habana: J. Montero, 1939), the publisher’s price list, image 7',
 			'https://archive.org/details/codigodedefensas00cuba/page/n7',
 			['465 págs.', '$4.00']
-		)
+		),
+		also: read(
+			'Cubadebate (Havana), exchange rates, 24 December 2026',
+			'http://www.cubadebate.cu/',
+			'USD 932,00 CUP'
+		),
+		note: 'The bank’s exchange rates are written with “CUP”.'
 	},
 	VEB: {
 		symbol: 'Bs.',
@@ -16987,7 +17268,19 @@ export const CITED_SYMBOLS: Record<
 			'Fiji, Report of the Medical Department for 1970 (Suva: Government Printing Department), table 3.7.4, image 12',
 			'https://archive.org/details/b31481620/page/n12',
 			['Budgetary provision and expenditure on health in Fijian dollars', '$ 2,209,335']
-		)
+		),
+		also: [
+			read(
+				'The Fiji Times (Suva), 19 December 2026',
+				'https://www.fijitimes.com.fj/850k-theft-probe/',
+				'THE alleged theft of $850,000 from Westpac Bank'
+			),
+			read(
+				'Reserve Bank of Fiji, notice on the $2 coin',
+				'https://www.rbf.gov.fj/core-functions/currency-management/fijis-2-coin/',
+				'Fiji’s $2 Coin'
+			)
+		]
 	},
 	'X-MWP': {
 		symbol: '£',
@@ -17150,6 +17443,11 @@ export const CITED_SYMBOLS: Record<
 			'The Canada directory (Montreal: John Lovell, 1851), image 172',
 			'https://archive.org/details/canadadirectoryc00montuoft/page/n172',
 			'Board and Education, £25 to £30 per Annum'
+		),
+		also: read(
+			'Brown’s Toronto General Directory, 1856 (Toronto: W. R. Brown), p. xiii, on houses in King Street West',
+			'https://archive.org/details/mightsgreatertor00unse/page/n22',
+			'Rent about £100.'
 		)
 	},
 	UZS: {
@@ -17167,11 +17465,15 @@ export const CITED_SYMBOLS: Record<
 			'https://www.court.gov.mo/sentence/zh-a2e3a9b66bc79c00.pdf',
 			'每項科處貳萬貳仟澳門元(MOP$22,000.00)之罰金'
 		),
-		also: read(
-			'Court of Second Instance, Macao, case 553/2021, judgment, p. 3',
-			'https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf',
-			'MOP$7,000.00'
-		)
+		also: [
+			read(
+				'Court of Second Instance, Macao, case 553/2021, judgment, p. 3',
+				'https://www.court.gov.mo/sentence/zh-788738f97b636585.pdf',
+				'MOP$7,000.00'
+			),
+			read('Macau Business, December 2026', 'https://macaubusiness.com/', 'over MOP 2 million')
+		],
+		note: 'Macau Business writes “MOP”.'
 	},
 	ALL: {
 		symbol: 'Lek',
@@ -17181,6 +17483,520 @@ export const CITED_SYMBOLS: Record<
 			'7,999 Lek'
 		),
 		note: 'Shops print “Lek”, “Lekë” (the plural) and “L”.'
+	},
+	// R-123, part 1 of the batch of 2026-12-24.
+	AOA: {
+		symbol: 'Kz',
+		cite: read(
+			'Expansão (Luanda), on bad loans, 21 December 2026',
+			'https://expansao.co.ao/empresas/detalhe/credito-malparado-cresce-186-milhoes-usd-apesar-da-descida-da-inflacao-e-dos-juros-76743.html',
+			'por cada 1.000 Kz emprestados'
+		)
+	},
+	COP: {
+		symbol: '$',
+		cite: read(
+			'El Tiempo (Bogotá), the price of its subscription, read in December 2026',
+			'https://www.eltiempo.com/suscripcion-digital',
+			'Desde $9.900/Mes'
+		),
+		also: [
+			read(
+				'El Colombiano (Medellín), on electricity bills, December 2026',
+				'https://www.elcolombiano.com/negocios/ley-rescate-cuanto-subira-factura-energia-julio-2027-CC45219193',
+				'el recibo de la luz subirá casi $3.800 más'
+			),
+			read(
+				'Portafolio (Bogotá), on government bonds, December 2026',
+				'https://www.portafolio.co/economia/gobierno-cerro-2026-con-emisiones-de-tes-por-82-1-billones-y-prepara-nuevas-subastas-para-enero-de-508691',
+				'emisiones de TES por $82,1 billones'
+			)
+		]
+	},
+	MGA: {
+		symbol: 'Ar',
+		cite: read(
+			'Yas Madagascar, a telephone company, its price list, read in December 2026',
+			'https://www.yas.mg/devices/samsung-galaxy-a06/',
+			'SAMSUNG Galaxy A06 549 000 Ar'
+		),
+		also: read(
+			'Orange Madagascar, a prize notice, read in December 2026',
+			'https://www.orange.mg/',
+			"jusqu'à 1.000.000Ar"
+		)
+	},
+	TOP: {
+		symbol: '$',
+		cite: read(
+			'Matangi Tonga (Nukuʻalofa), 19 December 2026',
+			'https://matangitonga.to/2026/12/19/eua-women-win-10000-tonga-fitness-competition',
+			'women win $10,000'
+		),
+		also: [
+			read(
+				'National Reserve Bank of Tonga, foreign reserves, November 2026',
+				'https://www.reservebank.to/',
+				'$986.4M'
+			),
+			read(
+				'Tonga Communications Corporation, its price list, read in December 2026',
+				'https://www.tcc.to/',
+				'T$870.00'
+			)
+		],
+		note: 'Tonga Communications also writes “T$”.'
+	},
+	WST: {
+		symbol: '$',
+		cite: read(
+			'Ministry of Finance of Samoa, fuel prices, December 2026',
+			'https://www.mof.gov.ws/press-releases/december-2026-fuel-prices',
+			'Petrol $4.09 ile lita'
+		),
+		also: [
+			read(
+				'Samoa Observer (Apia), classified advertisements, December 2026',
+				'https://classifieds.samoaobserver.ws/listings/2-apple-imac-21-5-inch-500-wst',
+				'$500 WST'
+			),
+			read(
+				'Central Bank of Samoa, foreign reserves, October 2026',
+				'https://www.cbs.gov.ws/',
+				'SAT $1.68 Billions'
+			)
+		],
+		note: 'The Central Bank of Samoa writes “SAT $”; “WS$” is also used.'
+	},
+	CLF: {
+		symbol: 'UF',
+		cite: read(
+			'Portal Inmobiliario (Santiago), prices of flats, read in December 2026',
+			'https://www.portalinmobiliario.com/',
+			'Desde UF 2.676'
+		),
+		also: read(
+			'Diario Financiero (Santiago), December 2026',
+			'https://www.df.cl/',
+			'multa de UF 20 mil'
+		)
+	},
+	AUD: {
+		symbol: '$',
+		cite: read(
+			'Australian Government, Budget 2026–27, front page',
+			'https://www.budget.gov.au/',
+			'Tax cut for Australian workers $250'
+		),
+		also: [
+			read(
+				'The Sydney Morning Herald, 23 December 2026',
+				'https://www.smh.com.au/business/companies/coles-eyes-360-million-sales-boost-amid-woolies-struggles-20261223-p61ofq.html',
+				'$360 million'
+			),
+			read(
+				'ABC News (Australia), 21 December 2026',
+				'https://www.abc.net.au/news/2026-12-21/bushfire-insurance-frustration-as-resilient-rebuilds-ignored/107055060',
+				'a $25,000 insurance quote'
+			)
+		]
+	},
+	BBD: {
+		symbol: '$',
+		cite: read(
+			'Barbados Revenue Authority, notice, December 2026',
+			'https://bra.gov.bb/',
+			'$83 Million'
+		),
+		also: [
+			read(
+				'Nation News (Bridgetown), business page, December 2026',
+				'https://www.nationnews.com/category/business/',
+				'GEL profits up to $96.5m'
+			),
+			read(
+				'Central Bank of Barbados, news page, December 2026',
+				'https://www.centralbank.org.bb/news',
+				'Wins $6,000 BiMPay Grand Prize'
+			)
+		]
+	},
+	BND: {
+		symbol: '$',
+		cite: read(
+			'DST (Brunei), a telephone company, its price list, read in December 2026',
+			'https://www.dst.com.bn/',
+			'from $0 to $148'
+		),
+		also: [
+			read(
+				'Progresif (Brunei), a telephone company, its price list, read in December 2026',
+				'https://www.progresif.com/',
+				'Speed $10'
+			),
+			read(
+				'Imagine (Brunei), an internet company, its price list, read in December 2026',
+				'https://www.imagine.com.bn/',
+				'exclude B$10 fixed line'
+			)
+		],
+		note: '“B$” is also written.'
+	},
+	TWD: {
+		symbol: 'NT$',
+		cite: read('Taipei Times, December 2026', 'https://www.taipeitimes.com/', 'to NT$1 trillion'),
+		also: [
+			read(
+				'Focus Taiwan (Central News Agency), December 2026',
+				'https://focustaiwan.tw/',
+				'NT$19 billion'
+			),
+			read(
+				'Ministry of Labor of Taiwan, on part-time workers’ pensions',
+				'https://www.mol.gov.tw/',
+				'時薪140元'
+			)
+		],
+		note: 'In Chinese the amount is followed by 元.'
+	},
+	TND: {
+		symbol: 'DT',
+		cite: read(
+			'Business News (Tunis), December 2026',
+			'https://www.businessnews.com.tn/',
+			'1 € = 3,322 DT'
+		),
+		also: [
+			read(
+				'Tunisianet, a shop, its price list, read in December 2026',
+				'https://www.tunisianet.com.tn/',
+				'0,000 DT'
+			),
+			read(
+				'Wiki, a Tunisian shop, its price list, read in December 2026',
+				'https://www.wiki.tn/',
+				'0,00 TND'
+			)
+		],
+		note: 'In French-language print, after the amount. Shops also write “TND”; د.ت. is the Arabic abbreviation.'
+	},
+	LYD: {
+		symbol: 'د.ل.',
+		cite: read(
+			'Central Bank of Libya, exchange rates, 23 December 2026',
+			'https://cbl.gov.ly/',
+			'6.5339 د.ل'
+		),
+		also: read(
+			'The Libya Observer (Tripoli), December 2026',
+			'https://libyaobserver.ly/',
+			'LD500,000 housing scam'
+		)
+	},
+	BYN: {
+		symbol: 'руб.',
+		cite: read(
+			'National Legal Internet Portal of Belarus, the base amount',
+			'https://pravo.by/',
+			'Базовая величина 45 руб.'
+		),
+		also: read(
+			'A1 (Minsk), a telephone company, its price list, read in December 2026',
+			'https://a1.by/',
+			'от 81,20 руб/мес'
+		),
+		note: '“Br” was the sign before. The central bank approved ⃅ in 2026.'
+	},
+	FIM: {
+		symbol: 'mk',
+		cite: read(
+			'Finland in figures 1982 (Helsinki: Central Statistical Office), p. 20',
+			'https://archive.org/details/finlandinfigures00unse_0/page/n21',
+			'Average income: 1970 8857 mk; 1979 26 554 mk.'
+		)
+	},
+	NLG: {
+		symbol: 'ƒ',
+		cite: read(
+			'De Nederlandsche Leeuw (The Hague: Koninklijk Nederlandsch Genootschap voor Geslacht- en Wapenkunde), 1895, its price, image 10',
+			'https://archive.org/details/denederlandsche03wapegoog/page/n10',
+			'verkrijgbaar per jaargang ad ƒ 6.00'
+		),
+		also: read(
+			'Algemeen Nederlandsch Familieblad (Rotterdam), a volume its library dates 1892, a bookseller’s list, image 332',
+			'https://archive.org/details/algemeennederlan00vere/page/n332',
+			['Het geheele werk compleet in drie prachtbanden', 'ƒ 200.—']
+		)
+	},
+	PTE: {
+		symbol: '$',
+		cite: read(
+			'Populações indígenas de Angola (Coimbra: Imprensa da Universidade, 1918), image 737',
+			'https://archive.org/details/populaesindgena00dini/page/n737',
+			'causas cujo valor não exceda a 20$00'
+		)
+	},
+	BEF: {
+		symbol: 'fr.',
+		cite: read(
+			'Exposition universelle d’Anvers 1894, Catalogue officiel général (Brussels: A. Mertens, 1894), image 51',
+			'https://archive.org/details/catalogueofficie02expo/page/n51',
+			'une couverture en bois pour serre, 10 fr.'
+		),
+		also: read(
+			'Exposition universelle d’Anvers 1885, Catalogue officiel (Brussels, 1885), p. 11, a publisher’s prices',
+			'https://archive.org/details/expositionunive00expo/page/n320',
+			'Prix moyen des volumes, 3 fr. et 3 fr. 50'
+		)
+	},
+	'X-ARE': {
+		symbol: '$',
+		cite: read(
+			'Handbook of the River Plate (Buenos Ayres: Standard Printing Office, 1869), image 207',
+			'https://archive.org/details/handbookofriverp00mulhrich/page/n207',
+			'Vote of $30,000 to Dr.'
+		)
+	},
+	'X-BCD': {
+		symbol: '$',
+		cite: read(
+			'The laws of British Columbia (Victoria: Government Printing Office, 1871), an ordinance of March 1867, image 28',
+			'https://archive.org/details/cu31924018100630/page/n28',
+			'the sum of $566,658·30'
+		),
+		also: read(
+			'First Victoria directory, 3rd issue (Victoria: E. Mallandaine, 1871), a hotel’s charges, image 1',
+			'https://archive.org/details/cihm_15577/page/n1',
+			['Board and Lodging per week', '$5 to $6 50']
+		)
+	},
+	'X-COB': {
+		symbol: '$',
+		cite: read(
+			'Riqueza mineral de la República de Colombia (Bogotá: Imprenta de La Crónica, 1901), image 35',
+			'https://archive.org/details/riquezaminerald00gambgoog/page/n35',
+			'$ 668 millones, y $ 20 millones á la oriental'
+		),
+		also: read(
+			'Crónicas de Bucaramanga (Bogotá, 1896), image 174',
+			'https://archive.org/details/crnicasdebucara00garcgoog/page/n174',
+			'fué de $ 20, cobrados por comisión sobre el valor de unas letras'
+		)
+	},
+	RHD: {
+		symbol: '$',
+		cite: read(
+			'NADA: The Rhodesia Native Affairs Department Annual (Salisbury: Government Printer, 1979), image 63',
+			'https://archive.org/details/TheRhodesiaNativeAffairsDept.AnnualFor1979/page/n63',
+			'awarded him a prize of $300 for the best work in Shona'
+		),
+		also: read(
+			'The Story of Melsetter (Salisbury, 1971), a subscription, image 128',
+			'https://archive.org/details/TheStoryOfMelsetter/page/n128',
+			'(this had soon to be increased, and is now $2)'
+		)
+	},
+	ZWD: {
+		symbol: 'Z$',
+		cite: read(
+			'Gallery: the art magazine from Gallery Delta (Harare, 1994–97), an art prize, image 45',
+			'https://archive.org/details/galleryartmagazi157121994199519961997gall/page/n45',
+			'lucrative first prize of Z$25,000'
+		)
+	},
+	'X-ATK': {
+		symbol: 'K',
+		cite: read(
+			'Österreichische botanische Zeitschrift, vol. 68 (Vienna, 1919), a bookseller’s prices, image 371',
+			'https://archive.org/details/sterreichische68wien/page/n371',
+			'Pospischil, Die Heimstätte. Gr. 8º. V und 141 S. Brosch. K 6·48.'
+		)
+	},
+	'X-DEB': {
+		symbol: 'Thlr.',
+		cite: read(
+			'Abhandlungen herausgegeben vom Naturwissenschaftlichen Vereine zu Bremen, vol. 1 (Bremen, 1866–68), the price of a catalogue, image 127',
+			'https://archive.org/details/abhandlungenhera01natu/page/n127',
+			'welcher für das Publikum 1 Thlr. kostet'
+		)
+	},
+	CHF: {
+		symbol: 'Fr.',
+		cite: read(
+			'Bibliographisches Bulletin der Schweizerischen Landesbibliothek, 1905 (Bern: Benteli), the price of a directory, image 10',
+			'https://archive.org/details/bibliographisch01unkngoog/page/n10',
+			'Zürich, Orell Füssli, 1905. [geb. fr. 10.—]'
+		),
+		also: [
+			read(
+				'Die Arve in der Schweiz (Basel: Georg, 1909), prices of seedlings, image 395',
+				'https://archive.org/details/diearveinderschw12rikl/page/n395',
+				'Preis Fr. 65‰'
+			),
+			read(
+				'Das Eisenbahnwesen der Schweiz, vol. 1 (Zürich: Orell Füssli, 1913), image 169',
+				'https://archive.org/details/daseisenbahnwese01weis/page/n169',
+				'Haftpflichtentschädigungen von mehr als 20,000 Fr.'
+			)
+		]
+	},
+	GWE: {
+		symbol: '$',
+		cite: read(
+			'Boletim Cultural da Guiné Portuguesa, 1956, on the colony’s accounts, p. 138',
+			'https://archive.org/details/dli.ernet.448002/page/n70',
+			['Custas contadas em processos do Contencioso', '2.280$80']
+		)
+	},
+	ANG: {
+		symbol: 'NAf.',
+		cite: read(
+			'Amigoe (Willemstad), 20 March 1993, a concert’s ticket, image 1',
+			'https://archive.org/details/AMIGOE-1993-03-20/page/n1',
+			'Toegangsprijs Naf 15,00 p.p.'
+		),
+		also: read(
+			'Arubaanse Courant (Oranjestad), May 1955, an examination fee, image 3',
+			'https://archive.org/details/BNA-DIG-ARUBAANSECOURANT-1955-05/page/n3',
+			'Het examengeld bedraagt: f. 10,—'
+		),
+		note: 'Dutch-language print on the islands also writes “f.” before the amount.'
+	},
+	USD: {
+		symbol: '$',
+		cite: read(
+			'Los Angeles Times, 23 December 2026',
+			'https://www.latimes.com/business/story/2026-12-23/waymo-could-face-2-5-million-penalty-for-transporting-minors',
+			'could be fined $2.5 million'
+		),
+		also: [
+			read(
+				'US Bureau of Engraving and Printing, on US currency, read in December 2026',
+				'https://www.bep.gov/currency',
+				'more than $2.3 trillion worth of Federal'
+			),
+			read(
+				'National Park Service, Yellowstone’s entrance fees, read in December 2026',
+				'https://www.nps.gov/yell/planyourvisit/fees.htm',
+				'Standard entrance pass is $20.00–$35.00'
+			)
+		]
+	},
+	INR: {
+		symbol: '₹',
+		cite: read(
+			'The Hindu, December 2026',
+			'https://www.thehindu.com/business/panacea-biotec-stock-surges-on-350-cr-unicef-vaccine-order/article71853552.ece',
+			'surges on ₹350 cr.'
+		),
+		also: [
+			read(
+				'Business Standard, December 2026',
+				'https://www.business-standard.com/india-news/parliament-approves-additional-govt-spending-of-1-10-trn-for-fy27-126122301086_1.html',
+				'₹12,660 crore for food subsidy'
+			),
+			read(
+				'Mint, December 2026',
+				'https://www.livemint.com/politics/news/congress-income-fell-40-in-fy-2025-26-how-did-the-grand-old-party-spend-rs-539-crore-ec-filing-reveals-details-11797843011289.html',
+				'spend ₹539 crore'
+			)
+		]
+	},
+	ILS: {
+		symbol: '₪',
+		cite: read(
+			'Bug, an Israeli shop, its price list, read in December 2026',
+			'https://www.bug.co.il/page/apple/watch/se/3?orderby=h&express-by-city=undefined',
+			'1,139 ₪'
+		),
+		also: [
+			read(
+				'E-vrit, an Israeli bookshop, its price list, read in December 2026',
+				'https://www.e-vrit.co.il/',
+				'דיגיטלי 32 ₪'
+			),
+			read(
+				'Ivory, an Israeli shop, its price list, read in December 2026',
+				'https://www.ivory.co.il/',
+				'449 ₪'
+			)
+		]
+	},
+	SSP: {
+		symbol: 'SSP',
+		cite: read(
+			'The City Review (Juba), 20 July 2022',
+			'https://cityreviewss.com/',
+			'allocates SSP 75million to Upper Nile'
+		),
+		also: [
+			read(
+				'Eye Radio (Juba), on a savings group, December 2026',
+				'https://eyeradio.org/korok-womens-savings-group-accumulates-ssp-38-86-million-to-improve-members-livelihoods/',
+				'accumulates SSP 38.86 million to improve members’ livelihoods'
+			),
+			read(
+				'Radio Tamazuj (Juba), on election fees',
+				'https://www.radiotamazuj.org/en/news/article/opinion-a-licence-to-rule-south-sudans-election-fees-and-the-privatisation-of-democracy',
+				'SSP 50 million for presidential candidates'
+			)
+		],
+		note: 'Papers in Juba write the three letters, not £.'
+	},
+	CVE: {
+		symbol: '$',
+		cite: read(
+			'Banco Comercial do Atlântico (Praia), houses for sale, read in December 2026',
+			'https://www.bca.cv/',
+			'Preço Base: 15.800.000$00'
+		)
+	},
+	'X-DEN': {
+		symbol: 'Thlr.',
+		cite: read(
+			'Allgemeine Historie der Reisen zu Wasser und Lande, vol. 21 (Leipzig: Arkstee und Merkus, 1774), preface, p. V',
+			'https://archive.org/details/cihm_33456/page/n5',
+			'von den ersten zehn Bänden noch 2 Thlr. 7 Gr. zu Gute'
+		),
+		also: read(
+			'Militair-Conversations-Lexikon, vol. 4 (Leipzig: C. Brüggemann, 1833), p. 571, image 586',
+			'https://archive.org/details/militairconvers04lhgoog/page/n586',
+			'Summe entspricht ungefähr 50 Thlr.'
+		)
+	},
+	SUR: {
+		symbol: 'руб',
+		cite: read(
+			'Большая советская энциклопедия, 3rd ed. (Moscow, 1969 on), the volume’s imprint, image 697',
+			'https://archive.org/details/B-001-033-601-30vols/page/n697',
+			'Цена 1 экз. книги 5 руб. 50 коп'
+		),
+		also: read(
+			'Альфа и омега: краткий справочник (Tallinn: Valgus, 1988), imprint, image 419',
+			'https://archive.org/details/B-001-033-177-ALL/page/n419',
+			'Цена 3 руб'
+		)
+	},
+	VEF: {
+		symbol: 'Bs.F.',
+		cite: read(
+			'El Universal (Caracas), advertisements, 31 May 2012',
+			'https://web.archive.org/web/20120531232006/http://www.eluniversal.com/',
+			'Mazda 3 Bs.F. 180.000'
+		),
+		also: [
+			read(
+				'Banco Central de Venezuela, the bank’s own site, 29 May 2012',
+				'https://web.archive.org/web/20120530083027/http://www.bcv.org.ve/',
+				'Bs.F./US$ 5,30'
+			),
+			read(
+				'Mercado Libre Venezuela, prices of goods, 31 May 2012',
+				'https://web.archive.org/web/20120531004207/http://www.mercadolibre.com.ve/',
+				'BsF 1.819 99'
+			)
+		],
+		note: 'Papers also wrote “Bs” alone, and shops “BsF”.'
 	}
 };
 
