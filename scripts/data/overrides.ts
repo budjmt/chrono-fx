@@ -1006,6 +1006,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	// R-139
 	'X-DEB': ['DE'],
 	'X-CHG': ['CH'],
+	'X-CHR': ['CH'], // Geneva
+	'X-IDV': ['ID'], // Java
 	'X-SEM': ['SE', 'FI'], // R-139: Sweden, with Finland
 	'X-PTL': ['PT'], // R-139 (FILED_UNDER)
 	'X-AMT': ['TR', 'AM'], // Cilicia lies in Turkey; the kingdom was Armenian (R-139)
@@ -1141,6 +1143,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-MMS': ['Burma', 'Ava', 'Mandalay'], // R-139
 	'X-DEB': ['Bremen'], // R-139
 	'X-CHG': ['Geneva'],
+	'X-CHR': ['Geneva'],
+	'X-IDV': ['Java', 'Batavia'],
 	'X-SEM': ['Sweden', 'Finland'], // R-139
 	'X-PTL': ['Portugal'], // R-139 (PLACES)
 	'X-AMT': ['Cilicia', 'Sis'], // R-139
@@ -6382,6 +6386,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Thaler gold 1865 obverse.jpg',
 		shape: 'coin',
 		alt: 'Silver thaler of Bremen, 1865, struck as “Ein Thaler Gold”, the city’s gold unit of account'
+	},
+	'X-CHR': {
+		file: 'GE 5Francs (1848).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 5 francs of the Republic and Canton of Geneva, 1848'
+	},
+	'X-IDV': {
+		file: 'Netherlands East Indies Java Rupee 1803-Z.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver rupee of Java, 1803, with an Arabic inscription'
 	},
 	'X-CHG': {
 		file: 'GE - 1SOL 6D(1825).jpg',

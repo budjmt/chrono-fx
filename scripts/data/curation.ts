@@ -2849,6 +2849,19 @@ export const FX_PEGS: Peg[] = [
 			'the parallel rate of the Liberty to the U.S. dollar is about 43:1'
 		)
 	},
+	// The Genevan franc, by its silver (2026-12-25).
+	{
+		id: 'X-CHR',
+		to: 'XAG',
+		ratio: OZ_G / 4.5,
+		years: [1839, 1851],
+		tier: 'A',
+		note: 'Derived from its silver by law: 200 francs to the kilogram of silver .900 fine, 4.5 g each, as in France.',
+		cite: doc('liganda-chge', [
+			"Franc: 4'500.00mg AG fine",
+			'200 Francs to the kilogram of 0.900 silver'
+		])
+	},
 	// Currencies named in other currencies' articles (2026-12-20).
 	{
 		id: 'X-SAH',

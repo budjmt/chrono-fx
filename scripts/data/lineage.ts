@@ -3722,17 +3722,23 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The livre parisis, worth 1¼ livres tournois, “was finally abolished as a unit of account by Louis XIV in 1667”.'
 	}),
-	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
-	link('X-INM', 'X-NIG', '1817-01-14', 1, 'B', {
+	// R-104: the Java rupee, struck on the pattern of the Mughal rupee, into the Indies guilder.
+	link('X-INM', 'X-IDV', '1747', 1, 'D', {
+		...WIKI('Netherlands Indies guilder', '2026-12-25'),
+		informational: true,
+		leftEarly: true,
+		note: 'In Java only: the rupee struck at Batavia from 1747 was “identical in weight to the Surat rupee of the Mughal Empire”, whose coins had passed there since the 1690s. One for one, by weight. Each converts by its own value, not through this link.'
+	}),
+	link('X-IDV', 'X-NIG', '1817-01-14', 1, 'B', {
 		...OFFICIAL(
-			'X-INM → X-NIG',
+			'X-IDV → X-NIG',
 			doc('wmp-nederlandsch-indie', [
 				'Bij publicatie van 14 januari 1817 (Indisch Staatsblad no. 4) werd de Nederlandse zilveren gulden tot standpenning verklaard',
 				'Javase, Surat en Arcot ropij'
 			])
 		),
 		informational: true,
-		note: 'The publication of 14 January 1817 made the guilder the standard coin of the Indies and rated the coins passing in Java: the guilder and the rupees of Java, Surat and Arcot at 120 duits each, so one for one. The Java rupee is not in the catalogue; the Mughal rupee, which Surat’s was, stands for it. Each converts by its own value, not through this link.'
+		note: 'The publication of 14 January 1817 made the guilder the standard coin of the Indies and rated the guilder and the rupees of Java, Surat and Arcot at 120 duits each, so one for one. That overrated the guilder against the silver coins. Each converts by its own value, not through this link.'
 	}),
 	link('X-GHA', 'GBP', '1889-04-12', 40 / 9, 'B', {
 		...OFFICIAL('X-GHA → GBP', book('chalmers-1893', 215, 'to demonetise gold dust and nuggets')),
@@ -6177,16 +6183,27 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 3 1/93 thalers gold, 0.301 thaler to the mark (derived); Wikipedia gives the same as “1 Thaler = 3+9⁄28 mark”. Bremen’s thaler stopped being legal tender on 1 July 1872. Each converts by its own value, not through this link.'
 	}),
-	link('X-CHG', 'CHF', '1839-01-01', 2.1, 'B', {
+	link('X-CHG', 'X-CHR', '1839-01-01', 2.1, 'B', {
 		...OFFICIALS(
-			'X-CHG → CHF',
+			'X-CHG → X-CHR',
 			doc('liganda-chge', [
 				'Law on the adoption of a decimal currency in the French silver standard; effective 01.01.1839',
 				'10 : 21'
 			])
 		),
 		informational: true,
-		note: 'Geneva went over to the Genevan franc, equal to the French franc of 4.5 g of silver, on 1 January 1839: 10 francs for 21 florins. It became the Swiss franc at par in 1851. Geneva never took the Swiss franc of 1804, so the app’s franc of those years (6⅔ g) does not apply to it. Each converts by its own value, not through this link.'
+		note: 'Geneva went over to a franc equal to the French one, of 4.5 g of silver, on 1 January 1839: 10 francs for 21 florins. Each converts by its own value, not through this link.'
+	}),
+	link('X-CHR', 'CHF', '1851-09', 1, 'B', {
+		...OFFICIALS(
+			'X-CHR → CHF',
+			doc(
+				'liganda-chge-history',
+				'The Genevan Franc was replaced by the (identical) Swiss Franc in September 1851'
+			)
+		),
+		informational: true,
+		note: 'The new Swiss franc was the same 4.5 g of silver, so one for one. Geneva never took the Swiss franc of 1804, which held more. Each converts by its own value, not through this link.'
 	}),
 	// R-155: the military lira, exchanged at its fixed rate.
 	link('X-LYM', 'X-LYP', '1952-03-24', 480, 'A', {

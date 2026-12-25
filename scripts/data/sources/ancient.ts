@@ -13939,6 +13939,40 @@ const NORTH_GERMAN_THALER: Standard[] = [
 		source: 'wiki-north-german-thaler'
 	}
 ];
+/** The Java rupee, struck at Batavia from 1747 on the pattern of the Mughal rupee of Surat. */
+const JAVA_RUPEE_STANDARDS: Standard[] = [
+	{
+		years: [1747, 1799],
+		grams: 11.44,
+		tier: 'D',
+		how: '11.44 g of silver, that of the Mughal rupees the Dutch first took in. The rupee struck at Batavia from 1747 was of the Surat rupee’s weight; its own fineness isn’t given. It passed for 30 stuivers, more than its silver was worth.',
+		cites: [
+			wiki('Netherlands Indies guilder', [
+				'an excessive value given the silver weight of only 11.44 g',
+				'identical in weight to the Surat rupee of the Mughal Empire'
+			])
+		],
+		source: 'wiki-java-rupee'
+	},
+	{
+		years: [1800, 1816],
+		grams: 13.15 * 0.792,
+		tier: 'C',
+		how: 'A rupee of 1803 is given as 13.15 g at .792 fine, 10.41 g of silver (derived), and the British struck theirs from 1811 at the same weight. The tariff of January 1817, 120 duits against the Spanish dollar’s 264, makes 11.1 g (derived).',
+		cites: [
+			read(
+				'Rupee of Java, 1803, struck by the Java mint; Heritage Auctions’ description, on Wikimedia Commons',
+				'https://commons.wikimedia.org/wiki/File:Netherlands_East_Indies_Java_Rupee_1803-Z.jpg',
+				'silver (0.7920 fine), 13.15g'
+			),
+			wiki(
+				'Netherlands Indies guilder',
+				'of the same weight as previous issues, and still worth 30 stuivers or 120 duit'
+			)
+		],
+		source: 'wiki-java-rupee'
+	}
+];
 /** The Luccan lira of 1826: 4.72 g at 666 thousandths (Wikipedia in Italian). */
 const LUCCAN_LIRA_STANDARDS: Standard[] = [
 	{
@@ -15464,6 +15498,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		reach: 0,
 		anchors: anchorsOf(LUCCAN_LIRA_STANDARDS)
 	},
+	{ id: 'X-IDV', hub: 'XAG', reach: 0, anchors: anchorsOf(JAVA_RUPEE_STANDARDS) },
 	{
 		id: 'X-TTS',
 		hub: 'XAG',

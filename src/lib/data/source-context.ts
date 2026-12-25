@@ -1859,6 +1859,12 @@ export const CONTEXT: Record<
 		context:
 			'The Luccan lira of 1826–1847: 4.72 g at 666 thousandths, 3.14 g of fine silver. Converted by weight of silver, and through silver into wheat and wages.'
 	},
+	'wiki-java-rupee': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver in the rupee struck in Java for the Dutch and then the British, 1747–1816: 10.41 g from 1800, by a coin of 1803 as an auction house describes it. Before that the Mughal rupee’s 11.44 g stands for it (D).'
+	},
 	'wiki-trinidadian-dollar': {
 		group: 'fx',
 		tier: 'C',

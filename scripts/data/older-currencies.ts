@@ -5089,6 +5089,59 @@ export const OLDER: OlderCurrency[] = [
 			}
 		]
 	},
+	// Two more that sources here named (2026-12-25).
+	{
+		id: 'X-IDV',
+		name: 'Java rupee',
+		aliases: [
+			'Javanese rupee',
+			'Javaanse roepie',
+			'Javase ropij',
+			'ropij',
+			'rupee',
+			'Batavia',
+			'Dutch East India Company',
+			'VOC',
+			'Indonesia'
+		],
+		issuers: ['ID'],
+		region: 'asia',
+		years: [1747, 1816],
+		economy: null,
+		cite: doc(
+			'nlwiki-javaanse-roepie',
+			'De Javaanse roepie was de munteenheid van Java tot 1816, toen hij werd vervangen door de Nederlands-Indische gulden.'
+		),
+		units: {
+			units: [u(30, 'stuiver', 'stuivers'), u(120, 'duit', 'duiten')],
+			quote: 'De roepie was onderverdeeld in 30 stuivers die elk weer 4 duiten waard waren.'
+		}
+	},
+	{
+		id: 'X-CHR',
+		name: 'Genevan franc',
+		aliases: [
+			'Geneva franc',
+			'franc de Genève',
+			'franc genevois',
+			'Genfer Franken',
+			'Geneva',
+			'Genève',
+			'Switzerland'
+		],
+		issuers: ['CH'],
+		region: 'europe',
+		years: [1839, 1851],
+		economy: null,
+		cite: wiki(
+			'Geneva franc',
+			'The franc was the currency of the Swiss canton of Geneva between 1839 and 1850.'
+		),
+		units: {
+			units: [u(100, 'centime')],
+			quote: 'It was subdivided into 100 centimes.'
+		}
+	},
 	// The three the articles named and the catalogue lacked (2026-12-25).
 	{
 		id: 'X-ARF',

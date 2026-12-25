@@ -8776,6 +8776,26 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			).toBe(true);
 	});
 
+	it('adds the Java rupee and the Genevan franc by their silver (2026-12-25)', () => {
+		near(grams('X-IDV', 1760), 11.44, 1e-3);
+		near(grams('X-IDV', 1803), 13.15 * 0.792, 1e-3); // 10.41 g
+		near(grams('X-CHR', 1845), 4.5, 1e-3); // 200 francs to the kilogram at .900
+		near(rate('X-CHR', 'X-FRR', 1845), 1, 0.02); // equal by law; the French franc goes by market rates
+		expect(run(1, 'X-IDV', 1760, 'XAG', 1760, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-IDV', 1803, 'XAG', 1803, 'cti')).toMatchObject({ tier: 'C' });
+		for (const [from, to] of [
+			['X-INM', 'X-IDV'],
+			['X-IDV', 'X-NIG'],
+			['X-CHG', 'X-CHR'],
+			['X-CHR', 'CHF']
+		])
+			expect(
+				history.lineage.some((l) => l.from === from && l.to === to),
+				`${from} → ${to}`
+			).toBe(true);
+		expect(history.lineage.some((l) => l.from === 'X-CHG' && l.to === 'CHF')).toBe(false);
+	});
+
 	it('adds the peso fuerte, the Guinean peseta and the Ruanda-Urundi franc (2026-12-25)', () => {
 		near(rate('X-ARC', 'X-ARF', 1870), 25, 1e-4); // the bank's fixed rate of 1867–75
 		near(rate('X-ARF', 'GBP', 1870), 4.9, 1e-4);

@@ -4757,6 +4757,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-21'
 		}
 	},
+	'wiki-java-rupee': {
+		id: 'wiki-java-rupee',
+		name: 'Wikipedia — Netherlands Indies guilder (the Java rupee before it)',
+		url: 'https://en.wikipedia.org/wiki/Netherlands_Indies_guilder',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Netherlands Indies guilder',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Netherlands_Indies_guilder',
+			retrieved: '2026-12-25'
+		}
+	},
 	'wiki-trinidadian-dollar': {
 		id: 'wiki-trinidadian-dollar',
 		name: 'Wikipedia — Trinidadian dollar (to 1814)',

@@ -700,9 +700,20 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		read: 'liganda.ch states no terms',
 		ids: [
 			'liganda',
-			...['cdkg', 'itsz', 'itsa', 'itlv', 'gp', 're', 'mq', 'dj', 'pldz', 'mn', 'chge'].map(
-				(c) => `lineage-liganda-${c}`
-			)
+			...[
+				'cdkg',
+				'itsz',
+				'itsa',
+				'itlv',
+				'gp',
+				're',
+				'mq',
+				'dj',
+				'pldz',
+				'mn',
+				'chge',
+				'chge-history'
+			].map((c) => `lineage-liganda-${c}`)
 		]
 	},
 	noTerms(
