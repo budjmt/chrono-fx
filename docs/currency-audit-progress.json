@@ -1,7 +1,7 @@
 {
 	"symbol_counts": {
-		"uncertain": 70,
-		"verified": 359,
+		"uncertain": 92,
+		"verified": 360,
 		"unchecked": 27
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
@@ -18252,6 +18252,554 @@
 					"url": "https://archive.org/details/bub_gb_4qHIInLOLJgC/page/n2",
 					"written": "lire 4",
 					"quote": "in ragione di lire 4 40/100 per ogni ducato"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-HUT:adópengő",
+			"kind": "symbol",
+			"currency": "X-HUT",
+			"country": "HU",
+			"name": "Hungarian tax pengő",
+			"symbol": "adópengő",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/kalendarchive-rtv-1946-07-09/page/n1",
+					"written": "60.000 adópengő",
+					"quote": "Ára 60.000 adópengő"
+				},
+				{
+					"url": "https://archive.org/details/kalendarchive-rtv-1946-07-09/page/n19",
+					"written": "adópengő",
+					"quote": "Egymilliárd adópengő"
+				},
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:HAP_500000_obverse.jpg",
+					"written": "adópengő",
+					"quote": "ÖTSZÁZEZER ADÓPENGŐRŐL"
+				}
+			],
+			"status": "verified",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CDK:francs",
+			"kind": "symbol",
+			"currency": "X-CDK",
+			"country": "CD",
+			"name": "Katangese franc",
+			"symbol": "francs",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/katanga-et-moise-tshombe/page/n4",
+					"written": "3 francs",
+					"quote": "Le numéro 3 francs — Samedi 5 francs"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"frs": [
+					{
+						"url": "https://archive.org/details/katanga-et-moise-tshombe/page/n2",
+						"written": "3.000 frs",
+						"quote": "Premier prix : 3.000 frs"
+					},
+					{
+						"url": "https://archive.org/details/ConstitutionDeLetatDuKatanga/page/n4",
+						"written": "300 frs",
+						"quote": "une indemnité de 300 frs"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-IDJ:ƒ",
+			"kind": "symbol",
+			"currency": "X-IDJ",
+			"country": "ID",
+			"name": "Japanese occupation guilder (Netherlands Indies)",
+			"symbol": "ƒ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/soeara-moeslim-indonesia-jilid-2-3/page/n15",
+					"written": "ƒ 770,67",
+					"quote": "oeang sedjoemlah ƒ 770,67"
+				},
+				{
+					"url": "https://archive.org/details/soeara-moeslim-indonesia-jilid-2-3/page/n1",
+					"written": "ƒ 1.",
+					"quote": "Tiga boelan … ƒ 1.—"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-YUK:K",
+			"kind": "symbol",
+			"currency": "X-YUK",
+			"country": "YU",
+			"name": "Yugoslav krone",
+			"symbol": "K",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/hrvatska_prosvjeta_br_8-9-10_1920-ljubomir_marakovic/page/n1",
+					"written": "K 5.",
+					"quote": "POJEDINI BROJ STOJI K 5.—"
+				},
+				{
+					"url": "https://archive.org/details/glasnik_svetog_josipa_1920_listopad_studeni_prosinac/page/n28",
+					"written": "K 30",
+					"quote": "Zimmerman Micika, Zagreb, K 30"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"KRUNA": [
+					{
+						"url": "https://commons.wikimedia.org/wiki/File:YUG-19-Finance_Ministry-Kingdom_of_Serbs,_Croats_%26_Slovenes-400_Kronen_(1919).jpg",
+						"written": "400 KRUNA",
+						"quote": "400 KRUNA"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-INS:Rs.",
+			"kind": "symbol",
+			"currency": "X-INS",
+			"country": "IN",
+			"name": "Baroda rupee",
+			"symbol": "Rs.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/india.history.resource.109214/page/n94",
+					"written": "Rs. 1,18,570",
+					"quote": "amounted to Rs. 1,18,570 British and Rs. 43,366 Babashai"
+				},
+				{
+					"url": "https://archive.org/details/india.history.resource.109211/page/n116",
+					"written": "Rs. 240",
+					"quote": "Babashai Rs. 240 and British Rs. 57-8-0"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-INB:कोरी",
+			"kind": "symbol",
+			"currency": "X-INB",
+			"country": "IN",
+			"name": "Kutch kori",
+			"symbol": "कोरी",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Silver_5_Kori_coin_struck_of_Kutch_in_the_name_of_Maharaja_Dhiraj_Mirza_Maharau_Shree_Khengarji_Sawai_Bahadur,_AD_1919,_photographed_from_a_personal_collection_in_West_Bengal,_India.jpg",
+					"written": "कोरी",
+					"quote": "कोरी पांच"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Koris": [
+					{
+						"url": "https://archive.org/details/india.history.resource.108971/page/n13",
+						"written": "Koris 3,81,674",
+						"quote": "This added to Koris 3,81,674 (Rs. 1,00,706) advanced in previous years"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-RUV:руб.",
+			"kind": "symbol",
+			"currency": "X-RUV",
+			"country": "RU",
+			"name": "South Russian rouble",
+			"symbol": "руб.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/purishkevichmrespublikailimonarhijar59/page/n39",
+					"written": "10 руб.",
+					"quote": "Цѣна 10 руб."
+				},
+				{
+					"url": "https://archive.org/details/Vechernee_vremya_1919/page/n3",
+					"written": "70,000 руб.",
+					"quote": "свыше 70,000 руб. пособіе больнымъ и раненымъ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"РУБЛЕЙ": [
+					{
+						"url": "https://commons.wikimedia.org/wiki/File:Russia-High_Command_of_Armed_Forces_of_South_Russia-1919-Banknote-1000-Obverse.png",
+						"written": "1000 РУБЛЕЙ",
+						"quote": "1000 РУБЛЕЙ"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-XTR:руб.",
+			"kind": "symbol",
+			"currency": "X-XTR",
+			"country": "AM",
+			"name": "Transcaucasian ruble",
+			"symbol": "руб.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/zakavkazskoeekonomicheskoesoveschanie151/page/n43",
+					"written": "200.000 руб.",
+					"quote": "в 200.000 руб. закдензнаками с ведра"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"РУБЛЕЙ": [
+					{
+						"url": "https://commons.wikimedia.org/wiki/File:Banknot-zakaukazie-rubel.jpg",
+						"written": "100000 РУБЛЕЙ",
+						"quote": "100000 РУБЛЕЙ"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-GEA:მანეთი",
+			"kind": "symbol",
+			"currency": "X-GEA",
+			"country": "GE",
+			"name": "Georgian rouble (1919–1923)",
+			"symbol": "მანეთი",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:GEO-1maneti-anv.jpg",
+					"written": "მანეთი",
+					"quote": "ერთი მანეთი"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LVU:RUBLIS",
+			"kind": "symbol",
+			"currency": "X-LVU",
+			"country": "LV",
+			"name": "Latvian ruble (1919–1922)",
+			"symbol": "RUBLIS",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Latvia_1rublis.jpg",
+					"written": "RUBLIS",
+					"quote": "WEENS RUBLIS"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-RUP:РУБЛЬ",
+			"kind": "symbol",
+			"currency": "X-RUP",
+			"country": "RU",
+			"name": "Primorye rouble",
+			"symbol": "РУБЛЬ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Russia-Far_East_Provisional_Government-1920-Banknote-1-Obverse.png",
+					"written": "РУБЛЬ",
+					"quote": "ОДИНЪ РУБЛЬ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-VNH:ĐỒNG",
+			"kind": "symbol",
+			"currency": "X-VNH",
+			"country": "VN",
+			"name": "North Vietnamese đồng",
+			"symbol": "ĐỒNG",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:1_%C4%90%E1%BB%93ng_-_North_Vietnam_(1958)_01.jpg",
+					"written": "ĐỒNG",
+					"quote": "MỘT ĐỒNG"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-VNO:ĐỒNG",
+			"kind": "symbol",
+			"currency": "X-VNO",
+			"country": "VN",
+			"name": "North Vietnamese đồng (1951–1959)",
+			"symbol": "ĐỒNG",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:20_%C4%90%E1%BB%93ng_-_North_Vietnam_(1951)_01.jpg",
+					"written": "ĐỒNG",
+					"quote": "HAI MƯƠI ĐỒNG"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LRK:ກີບ",
+			"kind": "symbol",
+			"currency": "X-LRK",
+			"country": "LA",
+			"name": "Royal Lao kip",
+			"symbol": "ກີບ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Laos-1kip-1957-a.png",
+					"written": "ກີບ",
+					"quote": "ໜຶ່ງກີບ"
+				},
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:100_Kip_(Laos,_1957).jpg",
+					"written": "ກີບ",
+					"quote": "ຮ້ອຍກີບ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LAL:ກີບ",
+			"kind": "symbol",
+			"currency": "X-LAL",
+			"country": "LA",
+			"name": "Lao kip (1976–1979)",
+			"symbol": "ກີບ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.flickr.com/photos/30438072@N07/49820105653",
+					"written": "ກີບ",
+					"quote": "ໜຶ່ງກີບ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LYM:LIRE",
+			"kind": "symbol",
+			"currency": "X-LYM",
+			"country": "LY",
+			"name": "Tripolitanian lira (Military Authority)",
+			"symbol": "LIRE",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:5_Tripolitanian_lira_note.jpg",
+					"written": "5 LIRE",
+					"quote": "5 LIRE"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITJ:corone",
+			"kind": "symbol",
+			"currency": "X-ITJ",
+			"country": "HR",
+			"name": "Fiume krone",
+			"symbol": "corone",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/19240301_052/page/n10",
+					"written": "corone",
+					"quote": "Le corone « Città di Fiume » … di L. 0,40 per ogni corona"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"CORONE": [
+					{
+						"url": "https://commons.wikimedia.org/wiki/File:FIU-S108-Free_State_of_Fiume_(Provisional)-10_Kronen_(1920).jpg",
+						"written": "CORONE",
+						"quote": "DIECI CORONE"
+					}
+				]
+			}
+		},
+		{
+			"id": "symbol:X-UZV:ТИНГОВ",
+			"kind": "symbol",
+			"currency": "X-UZV",
+			"country": "UZ",
+			"name": "Khivan tenga",
+			"symbol": "ТИНГОВ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:500_Tingov_or_100_Rubles_-_Khiva_Khanate_(1918)_01.jpg",
+					"written": "ТИНГОВ",
+					"quote": "ПЯТЬ СОТЪ ТИНГОВ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-GRP:ΦΟΙΝΙΚΕΣ",
+			"kind": "symbol",
+			"currency": "X-GRP",
+			"country": "GR",
+			"name": "Greek phoenix",
+			"symbol": "ΦΟΙΝΙΚΕΣ",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Foinikes_5_Early_Greek_paper_bill_around_1830.jpg",
+					"written": "ΦΟΙΝΙΚΕΣ 5",
+					"quote": "ΦΟΙΝΙΚΕΣ 5 ΠΕΝΤΕ"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-LBN:HOURS",
+			"kind": "symbol",
+			"currency": "X-LBN",
+			"country": "GB",
+			"name": "Labour note (one hour)",
+			"symbol": "HOURS",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:Truck_system_of_payment_by_order_of_Robert_Owen_and_Benj_Woolfield,_July_22nd_1833_(1294620).jpg",
+					"written": "HOURS",
+					"quote": "to the Value of TWO HOURS"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-ITE:lire",
+			"kind": "symbol",
+			"currency": "X-ITE",
+			"country": "IT",
+			"name": "Italian lira (1848–1849)",
+			"symbol": "lire",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/sior-antonio-rioba-1848-07/page/n0",
+					"written": "lire",
+					"quote": "anticipate lire corr. 1 :50 al mese"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PEB:S.",
+			"kind": "symbol",
+			"currency": "X-PEB",
+			"country": "PE",
+			"name": "Peruvian paper sol (1875–1887)",
+			"symbol": "S.",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/reglamentosorga00perugoog/page/n25",
+					"written": "S. 15,000",
+					"quote": "S. 15,000"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-PEI:INCA",
+			"kind": "symbol",
+			"currency": "X-PEI",
+			"country": "PE",
+			"name": "Peruvian inca",
+			"symbol": "INCA",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://commons.wikimedia.org/wiki/File:1_Inca.jpg",
+					"written": "INCA",
+					"quote": "UN INCA en moneda de oro"
 				}
 			],
 			"status": "uncertain",

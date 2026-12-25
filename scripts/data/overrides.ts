@@ -20653,6 +20653,314 @@ export const CITED_SYMBOLS: Record<
 			'60 c., 1 fr. 1 fr. 75, 3 frs. 50'
 		),
 		note: '“frs.” is also found.'
+	},
+	// R-057
+	'X-HUT': {
+		symbol: 'adópengő',
+		cite: read(
+			'Magyar Rádió (Budapest), vol. 2, no. 27, 5 July 1946, cover: the magazine’s price',
+			'https://archive.org/details/kalendarchive-rtv-1946-07-09/page/n1',
+			'Ára 60.000 adópengő'
+		),
+		also: [
+			read(
+				'Magyar Rádió (Budapest), vol. 2, no. 27, 5 July 1946, p. 19: notice of the state reconstruction lottery',
+				'https://archive.org/details/kalendarchive-rtv-1946-07-09/page/n19',
+				'Egymilliárd adópengő'
+			),
+			read(
+				'Hungarian Ministry of Finance, tax note for 500,000 tax pengő, Budapest, 25 May 1946; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+				'https://commons.wikimedia.org/wiki/File:HAP_500000_obverse.jpg',
+				'ÖTSZÁZEZER ADÓPENGŐRŐL'
+			)
+		],
+		note: 'The unit’s name, written out: prices of the summer of 1946 print no shorter form. The tax note has the word with the ending “-ről”.'
+	},
+	// R-057
+	'X-CDK': {
+		symbol: 'francs',
+		cite: read(
+			'L’Essor du Congo (Elisabethville), no. 235, 12 December 1960, front page: the paper’s price',
+			'https://archive.org/details/katanga-et-moise-tshombe/page/n4',
+			'Le numéro 3 francs — Samedi 5 francs'
+		),
+		also: [
+			read(
+				'L’Écho du Katanga (Elisabethville), 10 December 1960, p. 2: prizes of a music contest',
+				'https://archive.org/details/katanga-et-moise-tshombe/page/n2',
+				'Premier prix : 3.000 frs'
+			),
+			read(
+				'Constitution de l’État du Katanga (5 August 1960), summarised in Remarques congolaises, article 30',
+				'https://archive.org/details/ConstitutionDeLetatDuKatanga/page/n4',
+				'une indemnité de 300 frs'
+			)
+		],
+		note: 'The word, as the newspaper’s price has it. The short form of those months is the plural “frs”. The documents are from the last months of 1960, when Congolese notes still passed at par.'
+	},
+	// R-057
+	'X-IDJ': {
+		symbol: 'ƒ',
+		cite: read(
+			'Soeara Moeslimin Indonesia (Djakarta), January 2604 (1944), p. 14: news from Java',
+			'https://archive.org/details/soeara-moeslim-indonesia-jilid-2-3/page/n15',
+			'oeang sedjoemlah ƒ 770,67'
+		),
+		also: read(
+			'Soeara Moeslimin Indonesia (Djakarta), January 2604 (1944), inside cover: the magazine’s price',
+			'https://archive.org/details/soeara-moeslim-indonesia-jilid-2-3/page/n1',
+			['Tiga boelan', 'ƒ 1.—']
+		),
+		note: 'The guilder’s sign stayed in Malay print under the occupation. The first notes name the unit in Dutch, “EEN GULDEN”.'
+	},
+	// R-057
+	'X-YUK': {
+		symbol: 'K',
+		cite: read(
+			'Hrvatska prosvjeta (Zagreb), nos 8–10, 1920: the monthly’s price',
+			'https://archive.org/details/hrvatska_prosvjeta_br_8-9-10_1920-ljubomir_marakovic/page/n1',
+			'POJEDINI BROJ STOJI K 5.—'
+		),
+		also: [
+			read(
+				'Glasnik svetog Josipa, October–December 1920: readers’ gifts',
+				'https://archive.org/details/glasnik_svetog_josipa_1920_listopad_studeni_prosinac/page/n28',
+				'Zimmerman Micika, Zagreb, K 30'
+			),
+			read(
+				'Ministry of Finance of the Kingdom of Serbs, Croats and Slovenes, 100-dinar note overprinted 400 krone, 1919; National Museum of American History photograph on Wikimedia Commons (public domain)',
+				'https://commons.wikimedia.org/wiki/File:YUG-19-Finance_Ministry-Kingdom_of_Serbs,_Croats_%26_Slovenes-400_Kronen_(1919).jpg',
+				'400 KRUNA'
+			)
+		],
+		note: 'Before the amount in prices and lists; in a sentence it can follow (“200 K”). The state’s own notes print the word, “КРУНА” and “KRUNA”.'
+	},
+	// R-057
+	'X-INS': {
+		symbol: 'Rs.',
+		cite: read(
+			'Report on the Administration of the Baroda State for 1896–97 (Baroda, 1901), p. 85',
+			'https://archive.org/details/india.history.resource.109214/page/n94',
+			'amounted to Rs. 1,18,570 British and Rs. 43,366 Babashai'
+		),
+		also: read(
+			'Report on the Administration of the Baroda State for 1886–87 (Bombay, 1888), p. 103',
+			'https://archive.org/details/india.history.resource.109211/page/n116',
+			'Babashai Rs. 240 and British Rs. 57-8-0'
+		),
+		note: 'The same abbreviation as British India’s rupee; where both appear, the state’s reports add “Babashai” for Baroda’s own.'
+	},
+	// R-057
+	'X-INB': {
+		symbol: 'कोरी',
+		cite: read(
+			'Khengarji III of Kutch, silver 5-kori coin, Bhuj, VS 1975 (1919), reverse; photograph on Wikimedia Commons (CC0)',
+			'https://commons.wikimedia.org/wiki/File:Silver_5_Kori_coin_struck_of_Kutch_in_the_name_of_Maharaja_Dhiraj_Mirza_Maharau_Shree_Khengarji_Sawai_Bahadur,_AD_1919,_photographed_from_a_personal_collection_in_West_Bengal,_India.jpg',
+			'कोरी पांच'
+		),
+		also: read(
+			'Report on the Administration of the Kutch State for 1909–10, on advances to cultivators, p. 4',
+			'https://archive.org/details/india.history.resource.108971/page/n13',
+			'This added to Koris 3,81,674 (Rs. 1,00,706) advanced in previous years'
+		),
+		note: 'The unit’s name on the state’s own coin (“five kori”). The state’s reports in English write “Koris” before the amount.'
+	},
+	// R-057
+	'X-RUV': {
+		symbol: 'руб.',
+		cite: read(
+			'Михаилъ Пуришкевичъ, Республика или Монархія? (Rostov-on-Don: Полубатко, 1919), back cover: the pamphlet’s price',
+			'https://archive.org/details/purishkevichmrespublikailimonarhijar59/page/n39',
+			'Цѣна 10 руб.'
+		),
+		also: [
+			read(
+				'Вечернее Время (Rostov-on-Don), no. 221, 16 March 1919, p. 4',
+				'https://archive.org/details/Vechernee_vremya_1919/page/n3',
+				'свыше 70,000 руб. пособіе больнымъ и раненымъ'
+			),
+			read(
+				'High Command of the Armed Forces of South Russia, 1,000-rouble note, 1919; photograph on Wikimedia Commons (public domain)',
+				'https://commons.wikimedia.org/wiki/File:Russia-High_Command_of_Armed_Forces_of_South_Russia-1919-Banknote-1000-Obverse.png',
+				'1000 РУБЛЕЙ'
+			)
+		],
+		note: 'The newspaper also prints the shorter “р.”.'
+	},
+	// R-057
+	'X-XTR': {
+		symbol: 'руб.',
+		cite: read(
+			'Труды 1-го Закавказского экономического совещания (Tiflis, 1923), p. 40, on the wine excise',
+			'https://archive.org/details/zakavkazskoeekonomicheskoesoveschanie151/page/n43',
+			'в 200.000 руб. закдензнаками с ведра'
+		),
+		also: read(
+			'Transcaucasian Federation, 100,000-rouble note; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:Banknot-zakaukazie-rubel.jpg',
+			'100000 РУБЛЕЙ'
+		),
+		note: '“Закдензнаками” means “in Transcaucasian money tokens”, which sets these roubles apart from Moscow’s.'
+	},
+	// R-057
+	'X-GEA': {
+		symbol: 'მანეთი',
+		cite: read(
+			'Republic of Georgia, 1-maneti bon, 1919, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:GEO-1maneti-anv.jpg',
+			'ერთი მანეთი'
+		),
+		note: 'The note’s own name for the unit: “one maneti”, the Georgian for rouble.'
+	},
+	// R-057
+	'X-LVU': {
+		symbol: 'RUBLIS',
+		cite: read(
+			'Latvian State Treasury, 1-ruble note, 1919, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Latvia_1rublis.jpg',
+			'WEENS RUBLIS'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed: “weens rublis”, one ruble in the spelling of the time.'
+	},
+	// R-057
+	'X-RUP': {
+		symbol: 'РУБЛЬ',
+		cite: read(
+			'Provisional Government of the Far East, 1-rouble note, 1920, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Russia-Far_East_Provisional_Government-1920-Banknote-1-Obverse.png',
+			'ОДИНЪ РУБЛЬ'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed: “one rouble”.'
+	},
+	// R-057
+	'X-VNH': {
+		symbol: 'ĐỒNG',
+		cite: read(
+			'Ngân hàng Quốc gia Việt Nam, 1-đồng note dated 1958, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1_%C4%90%E1%BB%93ng_-_North_Vietnam_(1958)_01.jpg',
+			'MỘT ĐỒNG'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed. No Hanoi price of these years with the short “đ” has been found.'
+	},
+	// R-057
+	'X-VNO': {
+		symbol: 'ĐỒNG',
+		cite: read(
+			'Ngân hàng Quốc gia Việt Nam, 20-đồng note, 1951, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:20_%C4%90%E1%BB%93ng_-_North_Vietnam_(1951)_01.jpg',
+			'HAI MƯƠI ĐỒNG'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed; the note also has it in Chinese characters, 貳拾元.'
+	},
+	// R-057
+	'X-LRK': {
+		symbol: 'ກີບ',
+		cite: read(
+			'Banque nationale du Laos, 1-kip note, 1957, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Laos-1kip-1957-a.png',
+			'ໜຶ່ງກີບ'
+		),
+		also: read(
+			'Banque nationale du Laos, 100-kip note, 1957, both sides; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:100_Kip_(Laos,_1957).jpg',
+			'ຮ້ອຍກີບ'
+		),
+		note: 'The unit’s name on its notes. The French side of the 100-kip note has “CENT KIP”.'
+	},
+	// R-057
+	'X-LAL': {
+		symbol: 'ກີບ',
+		cite: read(
+			'Lao People’s Democratic Republic, 1-kip note, both sides; photograph by Vintage Printery on Flickr (CC BY-NC-SA 2.0)',
+			'https://www.flickr.com/photos/30438072@N07/49820105653',
+			'ໜຶ່ງກີບ'
+		),
+		note: 'The unit’s name on its note, “one kip”.'
+	},
+	// R-057
+	'X-LYM': {
+		symbol: 'LIRE',
+		cite: read(
+			'Military Authority in Tripolitania, 5-lire note, 1943, both sides; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:5_Tripolitanian_lira_note.jpg',
+			'5 LIRE'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed; the Arabic beside it is ليرات. Writers called it the M.A.L.; no dated amount with that abbreviation has been found in Tripolitania’s own print.'
+	},
+	// R-057
+	'X-ITJ': {
+		symbol: 'corone',
+		cite: read(
+			'Regio decreto-legge 24 February 1924, no. 235, Conversione monetaria di Fiume, art. 2, in Gazzetta Ufficiale del Regno d’Italia, 1 March 1924, p. 1007',
+			'https://archive.org/details/19240301_052/page/n10',
+			['Le corone « Città di Fiume »', 'di L. 0,40 per ogni corona']
+		),
+		also: read(
+			'Austro-Hungarian Bank, 10-krone note stamped “Città di Fiume”, back; National Museum of American History photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:FIU-S108-Free_State_of_Fiume_(Provisional)-10_Kronen_(1920).jpg',
+			'DIECI CORONE'
+		),
+		note: 'The word, as Italy’s decree for Fiume has it in the krone’s last weeks. The Austro-Hungarian notes stamped “Città di Fiume” give the unit in several languages, among them “dieci corone”.'
+	},
+	// R-057
+	'X-UZV': {
+		symbol: 'ТИНГОВ',
+		cite: read(
+			'Khanate of Khiva, 500-tenga silk note, 1918; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:500_Tingov_or_100_Rubles_-_Khiva_Khanate_(1918)_01.jpg',
+			'ПЯТЬ СОТЪ ТИНГОВ'
+		),
+		note: 'The Russian word on the khanate’s own note, “five hundred tenga”, in capitals as printed.'
+	},
+	// R-057
+	'X-GRP': {
+		symbol: 'ΦΟΙΝΙΚΕΣ',
+		cite: read(
+			'Greek state, 5-phoenix note, about 1830, as reproduced in Paparrigopoulos, History of the Greek Nation; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Foinikes_5_Early_Greek_paper_bill_around_1830.jpg',
+			'ΦΟΙΝΙΚΕΣ 5 ΠΕΝΤΕ'
+		),
+		note: 'The unit’s name, in the plural and in capitals as the note prints it. No Greek print of these years with a shorter form has been found.'
+	},
+	// R-057
+	'X-LBN': {
+		symbol: 'HOURS',
+		cite: read(
+			'National Equitable Labour Exchange, Birmingham branch, note of 22 July 1833; National Library of Wales photograph on Wikimedia Commons (CC0)',
+			'https://commons.wikimedia.org/wiki/File:Truck_system_of_payment_by_order_of_Robert_Owen_and_Benj_Woolfield,_July_22nd_1833_(1294620).jpg',
+			'to the Value of TWO HOURS'
+		),
+		note: 'The note’s own unit, an hour’s labour, in capitals as printed.'
+	},
+	// R-057
+	'X-ITE': {
+		symbol: 'lire',
+		cite: read(
+			'Antonio Rioba (Venice), no. 1, 13 July 1848, front page: the paper’s subscription',
+			'https://archive.org/details/sior-antonio-rioba-1848-07/page/n0',
+			'anticipate lire corr. 1 :50 al mese'
+		),
+		note: 'The word; “corr.” (correnti) names the lira current in Venice under the provisional government.'
+	},
+	// R-057
+	'X-PEB': {
+		symbol: 'S.',
+		cite: read(
+			'Reglamentos orgánico y económico de la Aduana del Callao (Lima, 1879), p. 20',
+			'https://archive.org/details/reglamentosorga00perugoog/page/n25',
+			'S. 15,000'
+		),
+		note: 'The notes themselves print the word, “Veinte Soles”.'
+	},
+	// R-057
+	'X-PEI': {
+		symbol: 'INCA',
+		cite: read(
+			'República del Perú, 1-inca note, Lima, 1880–81, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1_Inca.jpg',
+			'UN INCA en moneda de oro'
+		),
+		note: 'The note’s own name for the unit, in capitals as printed.'
 	}
 };
 
