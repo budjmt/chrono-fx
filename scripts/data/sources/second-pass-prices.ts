@@ -3,7 +3,8 @@
  * from the page image, except the Colombian ones, which are in the text of the bank's own PDF.
  * How each was checked: docs/research/m0-data-sources.md, "A second search for prices".
  */
-import { read, type Citation } from '../cite.js';
+import type { Tier, Year } from '../../../src/lib/domain/types.js';
+import { book, citeText, read, type Citation } from '../cite.js';
 import type { YearbookCpi } from './un-yearbooks.js';
 
 /**
@@ -23,6 +24,38 @@ export const SIAM_RICE_EXPORTS: Citation = read(
 	'https://seadelt.net/Asset/Source/Document_ID-348_No-01.pdf#page=173',
 	['1912-13', '8.21', '1913-14', '6.50']
 );
+
+/**
+ * Garden, Siam No. 1 rice in London: 34.75 gold francs a quintal in 1930 and 21.94 in 1931, down 37% (derived). The baht
+ * stood on gold until May 1932, so that is its fall in bahts too. Ours, from rice and cloth, falls 42%.
+ */
+export const SIAM_RICE_1931: Citation = book('lon-yearbook-1932-33', 71, [
+	'Garden, Siam',
+	'34.75',
+	'21.94'
+]);
+
+/**
+ * Venezuela's GDP of 1920 and 1921, in millions of bolívares of the year (1,532 and 1,179) and of 1984 (9,475 and
+ * 9,222): prices down 20.9% (derived). To 1949 the author divides by a price index of his own, for a basket of foods,
+ * drink and goods (De Corso 2011, Observatorio de la Economía Latinoamericana). Clio Infra's fall 25%.
+ */
+export const VENEZUELA_1921: Citation = book('decorso-2018', 37, [
+	'1.532',
+	'9.475',
+	'1.179',
+	'9.222'
+]);
+
+/**
+ * East Germany's state cut the prices of its free shops (the HO) again and again: 1,214.5 in January 1950 and 665.4 in
+ * January 1951, with 1938 as 100, and more cuts that year. Its own yearbook for 1957 (p. 216) has a worker's
+ * household of four paying 632.54 marks a month in 1950 and 499.17 in 1951, down 21.1% (derived), as here.
+ */
+export const EAST_GERMANY_1951: Citation = book('destatis-yb-1953', 579, [
+	'Handelsorganisations (HO)-Preise',
+	'665,4'
+]);
 
 const GRECO =
 	'GRECO, Banco de la República (1999), El desempeño macroeconómico colombiano: series estadísticas (1905–1997), Borradores de Economía 121';
@@ -54,7 +87,56 @@ export const BULGARIA_1952: YearbookCpi = {
 		'Official prices, in new leva. The currency was reformed on 11 May 1952, and for some goods the average covers only the months after it.'
 };
 
+/**
+ * Food in Cuba, 1903–1957, 1883–86 = 100: Zanetti and García Álvarez's index (1976, p. 433), as Santamaría prints it on
+ * his own base (read from the page images). Clio Infra's Cuban rates come from it: they repeat its changes to a point in
+ * 1904–34 and 1937–57. The table has 1935 and 1936 too, so the two runs are one. Its authors don't say how it was made
+ * (Santamaría, p. 341). Its fall in 1932 is 22.5%, on which nothing independent was found.
+ * His own index for 1872–1897 is in gold pesos, not the notes of the time, and isn't used.
+ */
+const CUBA_FOOD = [
+	72.4, 76.7, 79.3, 81.2, 80.9, 85.2, 85.5, 80.1, 79.3, 78.5, 81.9, 82.5, 80.8, 84.8, 92.6, 108.5,
+	110.8, 120.2, 119.5, 101.4, 104.2, 105.7, 104.6, 104.9, 102.4, 98.8, 99.3, 96.2, 90.3, 70.0, 60.2,
+	75.0, 75.0, 75.4, 76.3, 76.7, 76.8, 78.9, 85.7, 113.5, 129.4, 147.5, 166.7, 182.6, 213.4, 232.8,
+	202.0, 196.5, 217.1, 217.1, 212.5, 200.8, 196.0, 194.7, 207.3
+];
+const SANTAMARIA = book('santamaria-2000', 376, 'Zanetti y García Álvarez (1976), p. 433');
+export const CUBA_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = CUBA_FOOD.map(
+	(value, i) => ({
+		year: 1903 + i,
+		value,
+		tier: 'C',
+		note: `Food prices only. The authors of the index don’t say how they made it. No source links these prices to later ones, so they can only be compared with each other. ${citeText(SANTAMARIA)}`
+	})
+);
+
+/**
+ * Colombia's paper peso, 1886–1905: Pardo's index of some goods' prices, 1896 = 100 (Meisel, appendix 2, read from the
+ * page image). The coin's prices, in Clio Infra, are Colombia's own (CO). From 1899 to 1905 these rise 59 times,
+ * the dollar 23 times, and a farm labourer's wage in the same paper 28 times (his index 2; all derived).
+ */
+export const CO_PAPER = 'CO-PAP';
+const PARDO = [
+	65.58, 72.73, 57.14, 73.38, 70.78, 70.13, 70.13, 74.68, 83.12, 87.66, 100, 107.79, 103.25, 101.3,
+	139.61, 400, 1672, 4491.56, 5126.62, 6020.13
+];
+const MEISEL = book('meisel-1994', 185, 'índice de precios de algunos artículos');
+export const CO_PAPER_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = PARDO.map(
+	(value, i) => ({
+		year: 1886 + i,
+		value,
+		tier: i < 14 ? 'C' : 'D',
+		note: `Prices of some goods, in paper pesos: Alberto Pardo’s index.${i < 14 ? '' : ' Over the war years it rises about twice as much as a farm labourer’s wage in the same paper.'} ${citeText(MEISEL)}`
+	})
+);
+
 export const SECOND_PASS_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'CPI CU 1903–1957 (Santamaría)', cite: SANTAMARIA },
+	{
+		label: 'CPI CU 1903–1957 (how it was made)',
+		cite: book('santamaria-2000', 341, 'los autores no detallan cómo fue')
+	},
+	{ label: 'CPI CO-PAP 1886–1905 (Meisel)', cite: MEISEL },
 	{
 		label: 'CPI BG 1952 (statistical yearbook 1956)',
 		cite: read(

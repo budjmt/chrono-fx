@@ -1647,6 +1647,39 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'santamaria-2000': {
+		id: 'santamaria-2000',
+		name: 'Santamaría García, prices in Cuba (2000), with Zanetti and García Álvarez’s index',
+		url: 'https://e-archivo.uc3m.es/handle/10016/2146',
+		license:
+			'An article under copyright, open to read in the repository of Universidad Carlos III de Madrid; its figures are cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Santamaría García, A.',
+			date: '2000',
+			title: 'Precios y salarios reales en Cuba, 1872–1914',
+			container: 'Revista de Historia Económica 18 (2)',
+			detail: 'Appendix 2, pp. 374–376, “IP alimentación”, from Zanetti and García Álvarez (1976)',
+			url: 'https://e-archivo.uc3m.es/handle/10016/2146'
+		}
+	},
+	'meisel-1994': {
+		id: 'meisel-1994',
+		name: 'Meisel, prices in Colombia’s paper pesos, 1886–1906 (1994), from Pardo',
+		url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
+		license:
+			'A book under copyright, open to read on the publisher’s site; its figures are cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Meisel, A.',
+			date: '1994',
+			title: 'Inflación y mercados cambiarios durante la Regeneración y la Guerra de los Mil Días',
+			detail: 'Appendix 2, p. 185, “Índice de precios 1”, from Pardo (1972)',
+			container: 'F. Sánchez (Ed.), Ensayos de historia monetaria y bancaria de Colombia',
+			publisher: 'Tercer Mundo, Bogotá',
+			url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf'
+		}
+	},
 	'allen-valencia': {
 		id: 'allen-valencia',
 		name: 'Robert Allen, prices and wages in Valencia, 1392–1812 (workbook, from Hamilton)',

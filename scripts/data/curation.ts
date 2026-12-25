@@ -66,8 +66,11 @@ import { MANILA_1954 } from './sources/city-prices.js';
 import {
 	COLOMBIA_1921,
 	COLOMBIA_1930,
+	EAST_GERMANY_1951,
 	SIAM_FOOD,
-	SIAM_RICE_EXPORTS
+	SIAM_RICE_1931,
+	SIAM_RICE_EXPORTS,
+	VENEZUELA_1921
 } from './sources/second-pass-prices.js';
 import { DENIZET_1861 } from './sources/guadeloupe-carried.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
@@ -2191,6 +2194,10 @@ const EARLY_1900S: Peg[] = [
 		)
 	}))
 ];
+/** For money tied to the mark, 1922–23: the average is Berlin's, and its caveat goes with it (R-007). */
+const MARK_COLLAPSE =
+	'The mark was collapsing: a dollar cost 105 on average in 1921 and 1,886 in 1922. A year’s average says little about any one day.';
+
 export const FX_PEGS: Peg[] = [
 	...HAITI_PAPER,
 	...EARLY_1900S,
@@ -2342,9 +2349,21 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-PLF',
 		to: 'X-DEP',
 		ratio: 1,
-		years: [1914, 1923],
+		years: [1914, 1921],
 		tier: 'B',
 		note: 'Danzig’s notes were Papiermark, at par with Germany’s until the gulden replaced them in October 1923.',
+		cite: wiki(
+			'Papiermark',
+			'The Papiermark was also used in the Free City of Danzig until it was replaced by the Danzig Gulden in late 1923.'
+		)
+	},
+	{
+		id: 'X-PLF',
+		to: 'X-DEP',
+		ratio: 1,
+		years: [1922, 1923],
+		tier: 'D',
+		note: `Danzig’s notes were Papiermark, at par with Germany’s until the gulden replaced them in October 1923. ${MARK_COLLAPSE}`,
 		cite: wiki(
 			'Papiermark',
 			'The Papiermark was also used in the Free City of Danzig until it was replaced by the Danzig Gulden in late 1923.'
@@ -3573,8 +3592,9 @@ export const FX_PEGS: Peg[] = [
 		to: 'X-RUE',
 		ratio: 5,
 		years: [1918, 1919],
-		tier: 'C',
-		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin.',
+		// D like the ruble's own (X-RUE), whose collapse it shares (R-007).
+		tier: 'D',
+		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin. The ruble was collapsing: 20 paper rubles bought a gold one in late 1918, and 523 a year later. A year’s average says little about any one day.',
 		cite: read(
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
@@ -6365,9 +6385,18 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-LTA',
 		to: 'X-DEP',
 		ratio: 1,
-		years: [1919, 1922],
+		years: [1919, 1921],
 		tier: 'B',
 		note: 'Derived from a fixed rate. The auksinas was the German ostmark, at par with the papiermark.',
+		cite: wiki('Lithuanian auksinas', 'The exchange rate was set 1:1 with German Papiermark')
+	},
+	{
+		id: 'X-LTA',
+		to: 'X-DEP',
+		ratio: 1,
+		years: [1922, 1922],
+		tier: 'D',
+		note: `Derived from a fixed rate. The auksinas was the German ostmark, at par with the papiermark. ${MARK_COLLAPSE}`,
 		cite: wiki('Lithuanian auksinas', 'The exchange rate was set 1:1 with German Papiermark')
 	},
 	{
@@ -9218,8 +9247,6 @@ export const CLIO_PRICE_RUNS: {
 	},
 	// R-078: Clio's 1938–41 gives way to the national retail index, which four other series support.
 	{ economy: 'CN', years: [1857, 1936], joined: true },
-	{ economy: 'CU', years: [1904, 1934] },
-	{ economy: 'CU', years: [1937, 1957] },
 	{ economy: 'DZ', years: [1939, 1961] },
 	{ economy: 'GR', years: [1833, 1913], joined: true },
 	// R-020: joined to Istat's index for 1895–1901 (sources/istat.ts), which bridges Clio's gap.
@@ -9276,7 +9303,7 @@ export const CPI_DOUBTS: {
 		economy: 'CO',
 		years: [1902, 1902],
 		tier: 'D',
-		why: 'Clio Infra has prices falling 29% in 1902, during the Thousand Days’ War. An index for Bogotá, in paper pesos, has them rising 318% that year. This series is probably in coin, so it can’t be checked against that, and the fall is unconfirmed.',
+		why: 'Clio Infra has prices falling 29% in 1902, during the Thousand Days’ War. An index for Bogotá, in paper pesos, has them rising 318% that year. This series is probably in coin, so it can’t be checked against that, and the fall is unconfirmed. The paper peso has that index as its own prices.',
 		cite: book(
 			'meisel-1994',
 			167,
@@ -9523,8 +9550,17 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	// R-007, second pass. Ours fall 24%, 62%, 30% and 22%.
 	'cpi.TH:1913': SIAM_RICE_EXPORTS,
 	'cpi.TH:1920': SIAM_FOOD,
+	// R-007, third pass. Ours fall 42%, 25% and 21%.
+	'cpi.TH:1931': SIAM_RICE_1931,
+	'cpi.VE:1921': VENEZUELA_1921,
+	'cpi.DD:1951': EAST_GERMANY_1951,
 	'cpi.CO:1921': COLOMBIA_1921,
 	'cpi.CO:1930': COLOMBIA_1930,
+	// Dominican paper: 7 to the silver peso in October 1867, 400 in May 1868, when nobody took it.
+	'fx.X-DOT:1868': garciaModerna(
+		169,
+		'por la voluntad de los tenedores había desaparecido de la circulación'
+	),
 	'fx.VNN:1985': wiki(
 		'Vietnamese đồng',
 		'On 14 September 1985, the dong was revalued again, with one new dong worth 10 old dong.'

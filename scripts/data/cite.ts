@@ -7371,6 +7371,29 @@ export const BOOKS = {
 		offset: -666,
 		ocrPages: [667]
 	},
+	// R-007: the free shops' price index, 1949–51, from East Germany; a single page.
+	'destatis-yb-1953': {
+		citation: 'Statistisches Bundesamt, Statistisches Jahrbuch 1953',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1953/pdf/514402342_0619.pdf',
+		file: '.cache/books/destatis-yb-1953-579.pdf',
+		offset: -578
+	},
+	// R-007: a table of Venezuela's GDP at the prices of the year and of 1984.
+	'decorso-2018': {
+		citation:
+			'De Corso Sicilia, G. B. (2018). El PIB y la población de Venezuela desde el periodo tardo colonial hasta 2014. tiempo&economía 5 (1), 9–39',
+		url: 'https://revistas.utadeo.edu.co/index.php/TyE/article/download/1283/1306',
+		file: '.cache/books/decorso-2018.pdf',
+		offset: -8
+	},
+	// R-007: Cuba's food prices, 1903–57.
+	'santamaria-2000': {
+		citation:
+			'Santamaría García, A. (2000). Precios y salarios reales en Cuba, 1872–1914. Revista de Historia Económica 18 (2), 339–376',
+		url: 'https://e-archivo.uc3m.es/bitstream/handle/10016/2146/RHE-2000-XVIII-2-Santamaria.pdf?sequence=1',
+		file: '.cache/books/santamaria-2000.pdf',
+		offset: -338
+	},
 	'destatis-fs17-1991-12': {
 		citation: 'Statistisches Bundesamt, Fachserie 17, Reihe 7, December 1991',
 		url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00080904/FS-17-7-M-1991-12.pdf',

@@ -2540,6 +2540,20 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'santamaria-2000': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D for 1932, whose fall nothing independent confirms.',
+		context:
+			'Food prices in Cuba from 1903 to 1957: an index by Zanetti and García Álvarez, printed by Santamaría. They don’t say how they made it. Clio Infra’s rates for Cuba repeat it, without 1903, 1935 and 1936.'
+	},
+	'meisel-1994': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D from 1900, when paper prices soared and the sources differ.',
+		context:
+			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso only; the coin has other prices.'
+	},
 	'allen-valencia': {
 		group: 'prices',
 		tier: 'C',

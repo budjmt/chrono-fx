@@ -3566,6 +3566,18 @@ All in `sources/missing-currencies.ts`; the table and the currencies left out ar
   _Workshops_ (A), a Bank of Ghana working paper (its author's views, so B), _Middle East Economic Survey_ and an American Universities Field Staff report. The talonas, the litas and the vatu now
   cite their central banks (A). All in copyright: facts, with short quotes.
 
+## Extreme moves settled, Cuba's food prices and Colombia's paper (2026-12-24, R-007)
+
+All in `sources/second-pass-prices.ts`; the verdicts and dead ends are in [BACKLOG.md, R-007](BACKLOG.md#r-007).
+
+- **Cuba, 1903–57 (C; 1932 D):** the food index of Zanetti and García Álvarez (1976), 1883–86 = 100, as printed by Santamaría García, _Revista de Historia Económica_ 18 (2), 2000, pp. 374–376, read from the page
+  images. Clio Infra's rates repeat it within rounding, less 1903, 1935 and 1936. Food only, and its authors don't say how it was made (p. 341). Nothing joins it to the GDP deflator that starts in 1970. In copyright, open to
+  read: figures cited as facts.
+- **Colombia in paper pesos, 1886–1905 (`CO-PAP`; C, D from 1900):** Pardo's index of some goods, 1896 = 100, in Meisel (1994), p. 185, read from the page image. Paper prices rise 59 times from 1899 to 1905, a farm labourer's
+  wage 28 times and the dollar 23 times (derived). 1906 is left out, as the paper peso ends in 1905. In copyright: figures cited as facts.
+- **Falls confirmed by a second series:** Thailand 1931 (League of Nations), Venezuela 1921 (De Corso 2018) and East Germany 1951 (_Statistisches Jahrbuch_ 1953). Quoted briefly.
+- **Pegs to a collapsing currency:** Danzig's mark (1922–23) and the auksinas (1922) are D like Germany's, and Khiva's paper tenga is D in both its years, like the ruble's.
+
 ## An audit of 2026-12-24's later rates (2026-12-24)
 
 An independent check of the rates of R-014 and R-008, the moved years of R-156, Valencia's prices and the eight new currencies found no inverted rate and no wrong value. Corrected from it:

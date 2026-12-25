@@ -752,7 +752,7 @@ describe('golden: historical exchange rates', () => {
 	it('the Dominican paper of 1865–70 and silver peso of 1877–1905 (R-136)', () => {
 		for (const [y, rate, tier] of [
 			[1867, 1_250_000 / 175_000, 'C'],
-			[1868, 400, 'D'], // a fall of more than tenfold in a year, on one source
+			[1868, 400, 'C'], // a fall of more than tenfold, as nobody took it any longer (R-007)
 			[1870, 400, 'C']
 		] as const) {
 			near(amount(run(1, 'MXP', y, 'X-DOT', y)), rate, 1e-4);
@@ -2937,7 +2937,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['BG', 1887, 1947, 1952],
 			['RO', 1921, 1947, 1961],
 			['RU', 1853, 1923, 1953],
-			['CU', 1904, 1934, 1937]
+			['CU', 1903, 1957, 1970]
 		] as const) {
 			const s = history.cpi[e]!;
 			expect(at(s, from)).toBeGreaterThan(0);
@@ -6548,7 +6548,7 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		near(ratio('TH', 1915, 1920), 1.28, 0.05);
 		expect(at('TH', 1919).tier).toBe('D');
 		expect(at('TH', 1920).tier).toBe('C');
-		expect(at('TH', 1931).tier).toBe('D');
+		expect(at('TH', 1931).tier).toBe('C'); // rice in London, below
 		// The Banco de la República's paper: down 19% and 26% in 1921, and 21.7% in 1930.
 		expect(at('CO', 1921).tier).toBe('C');
 		expect(at('CO', 1930).tier).toBe('B');
@@ -7677,6 +7677,48 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(1, 'X-ESV', 1420, 'X-ESV', 1504, 'itc')).toMatchObject({ tier: 'D' });
 		// Joined to nothing, so the last years have no prices.
 		expect(run(1, 'X-ESV', 1700, 'X-ESV', 1795, 'itc').ok).toBe(false);
+	});
+
+	it('settles the falls in Siam, Venezuela, East Germany and Cuba (R-007)', () => {
+		const at = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			const seg = c.segments.find(([from, to]) => from <= y && y <= to)!;
+			return {
+				change: c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1,
+				tier: seg[3],
+				note: seg[4] === undefined ? '' : history.notes![seg[4]]!
+			};
+		};
+		// Each beside the second series: rice in London, De Corso's deflator, a worker's household.
+		for (const [e, y, ours, other] of [
+			['TH', 1931, -0.42, 21.94 / 34.75 - 1],
+			['VE', 1921, -0.252, 1179 / 9222 / (1532 / 9475) - 1],
+			['DD', 1951, -0.212, 499.17 / 632.54 - 1]
+		] as const) {
+			const m = at(e, y);
+			near(m.change, ours, 0.01);
+			expect(Math.abs(m.change - other), `${e} ${y}`).toBeLessThan(0.06);
+			expect(m.tier).toBe('C');
+			expect(m.note).not.toContain('no cited event');
+		}
+		// Cuba's index is one run from 1903, with 1935–36; nothing confirms 1932.
+		near(amount(run(1, 'CUP', 1904, 'CUP', 1957, 'itc')), 207.3 / 76.7, 1e-4);
+		near(amount(run(1, 'CUP', 1934, 'CUP', 1936, 'itc')), 75.4 / 75, 1e-4);
+		near(at('CU', 1932).change, 70 / 90.3 - 1, 1e-4);
+		expect(at('CU', 1932).tier).toBe('D');
+	});
+
+	it('gives Colombia’s paper peso prices in paper, 1886–1905 (R-007)', () => {
+		expect(history.economies['CO-PAP']).toEqual({ name: 'Colombia in paper pesos' });
+		// Pardo's index: 65.58 in 1886, 103.25 in 1898, 1,672 in 1902.
+		const early = run(1, 'X-COB', 1886, 'X-COB', 1898, 'itc');
+		near(amount(early), 103.25 / 65.58, 1e-4);
+		expect(early).toMatchObject({ tier: 'C' });
+		const war = run(1, 'X-COB', 1899, 'X-COB', 1902, 'itc');
+		near(amount(war), 1672 / 101.3, 1e-4); // was 0.8, on the coin's prices
+		expect(war).toMatchObject({ tier: 'D' });
+		// The coin keeps its own.
+		near(amount(run(1, 'COP', 1898, 'COP', 1907, 'itc')), 0.0044 / 0.0025, 0.03);
 	});
 
 	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {

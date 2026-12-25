@@ -61,7 +61,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   looks like an error in Clio Infra); Cuba 1932, Thailand 1931, Colombia 1921 and 1930 (see §2),
   Venezuela 1921, the Philippines 1946–47, Greece and South Africa 1902 (each plausibly real). A second
   price series, or a quote stating the fall, settles each one. **2026-12-24 (R-007):** the Philippines
-  1946–47, Thailand 1913 and 1920, and Colombia 1921 and 1930 are confirmed; China 1912 is replaced. For the rest see R-007.
+  1946–47, Thailand 1913 and 1920, and Colombia 1921 and 1930 are confirmed; China 1912 is replaced.
+  Thailand 1931, Venezuela 1921 and East Germany 1951 are confirmed too. Cuba 1932, Greece 1902 and Colombia 1902 are left (R-007).
 - **Pre-decimal money.** Shillings are read and shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
   12 pence". The South African, Jamaican and Saint Helena pounds followed on 2026-12-10 (R-071, R-058), and

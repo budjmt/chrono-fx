@@ -1400,7 +1400,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['CO'],
 		region: 'americas',
 		years: [1886, 1905],
-		economy: 'CO',
+		// Prices in paper, not the coin's (R-007).
+		economy: 'CO-PAP',
 		article: wiki('Colombian peso', 'when convertibility was suspended.'),
 		cite: book('mejia-parra-2022', 137, 'bills the official currency'),
 		units: {

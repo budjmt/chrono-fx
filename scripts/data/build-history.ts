@@ -218,6 +218,7 @@ import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
+import { CO_PAPER, CO_PAPER_PRICES, CUBA_PRICES } from './sources/second-pass-prices.js';
 import { CLIO_MOVED, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
@@ -368,6 +369,8 @@ const SHORT: Record<string, string> = {
 	'clio-cpi': 'Clio Infra',
 	'reher-ballesteros-1993': 'Reher and Ballesteros',
 	'allen-valencia': 'Allen’s workbook for Valencia',
+	'santamaria-2000': 'Santamaría García (2000)',
+	'meisel-1994': 'Meisel (1994)',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
 	'imf-weo': 'the IMF World Economic Outlook',
@@ -1489,6 +1492,7 @@ const OWN_NAMES: Record<string, string> = {
 	'GB-SCT': 'Scotland',
 	'US-CSA': 'Confederate States',
 	'ES-VC': 'Kingdom of Valencia',
+	'CO-PAP': 'Colombia in paper pesos',
 	'PH-OCC': 'Japanese-occupied Philippines',
 	'MY-OCC': 'Japanese-occupied Malaya',
 	'MM-OCC': 'Japanese-occupied Burma',
@@ -2975,6 +2979,12 @@ async function main() {
 			for (const { year, index, tier, note } of PH_PESO_PRICES)
 				base.set(year, { value: (y1941 * index) / 100, source: 'bps-1945', tier, note });
 		}
+		// Cuba's food prices, 1903–57, apart from the deflator that starts in 1970 (R-007).
+		if (e === 'CU') {
+			splits.push(Math.min(...base.keys()));
+			for (const { year, value, tier, note } of CUBA_PRICES)
+				base.set(year, { value, source: 'santamaria-2000', tier, note });
+		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(
 			(a, b) => b.years[0] - a.years[0]
@@ -3126,6 +3136,16 @@ async function main() {
 			VALENCIA_PRICES.map(({ year, value, tier, note }) => [
 				year,
 				{ value, source: 'allen-valencia', tier, note }
+			])
+		)
+	);
+	// Colombia's paper peso: prices in paper, an economy of its own beside the coin's (R-007).
+	cpiPoints.set(
+		CO_PAPER,
+		new Map(
+			CO_PAPER_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'meisel-1994', tier, note }
 			])
 		)
 	);
