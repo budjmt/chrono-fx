@@ -11,7 +11,7 @@ describe('the catalog in two parts', () => {
 	it('is the whole catalog again once the pictures are in', async () => {
 		const catalog = catalogCore();
 		expect(catalog.imageCredits).toBeUndefined();
-		expect(catalog.currencies.some((c) => c.images)).toBe(false);
+		expect(catalog.currencies.some((c) => c.images ?? c.symbolCite ?? c.symbolNote)).toBe(false);
 		await loadPictures(sent(catalogPictures()), catalog);
 		expect(catalog).toEqual(whole);
 	});

@@ -854,7 +854,11 @@ export interface CatalogPictures {
 	version: string;
 	images: Record<CurrencyId, CurrencyImage[]>;
 	imageCredits: ImageCredit[];
+	/** What each sign rests on, which only a currency's own page shows. */
+	signs: Record<CurrencyId, SignSources>;
 }
+
+export type SignSources = Pick<Currency, 'symbolCite' | 'symbolAlso' | 'symbolNote'>;
 
 /** One currency's current rate, expressed as units per 1 USD. */
 export interface CurrentRate {

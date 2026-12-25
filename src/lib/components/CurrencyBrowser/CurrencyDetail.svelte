@@ -83,6 +83,8 @@
 	} = $props();
 
 	const name = $derived(listName(c));
+	/** Loaded with the pictures, whose credits say when they are in. */
+	const signCite = $derived(imageCredits && c.symbolCite);
 	const code = $derived(displayCode(c.id));
 	const article = $derived(c.wiki && details?.articles[c.wiki]);
 	const extra = $derived(details?.extra?.[c.id]);
@@ -621,17 +623,19 @@
 					? ', and this converter’s own entry for a currency ISO 4217 doesn’t list'
 					: ''}.
 				{#if c.drawn}Its sign is drawn by this app’s own font: {c.drawn}.{/if}
-				{#if c.symbol && c.symbolCite}
+				{#if c.symbol && signCite}
 					Symbol: as written in
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a href={c.symbolCite.url} target="_blank" rel="noopener noreferrer">
-						{c.symbolCite.citation}
+					<a href={signCite.url} target="_blank" rel="noopener noreferrer">
+						{signCite.citation}
 					</a>{#each c.symbolAlso ?? [] as also, i (also.url)}{i ? '; ' : '; see also '}
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 						<a href={also.url} target="_blank" rel="noopener noreferrer">
 							{also.citation}
 						</a>{/each}.
 					{#if c.symbolNote}{c.symbolNote}{/if}
+				{:else if c.symbol && c.symbolSource === 'document'}Symbol: as written in a document that
+					hasn’t loaded yet.
 				{:else if c.symbol && c.symbolSource === 'emoji'}Symbol: a pictograph chosen by this
 					converter, as the unit has no sign of its own.
 				{:else if c.symbol}Symbol: {c.symbolSource === 'wikidata'

@@ -70,7 +70,7 @@ export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
 }
 
 /**
- * The currencies' pictures and their credits, put into `catalog`, which the page has without them
+ * The currencies' pictures and their credits, and the sources of their signs, put into `catalog`, which the page has without them
  * (the single-file build has them already). Returns the credits.
  */
 export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<ImageCredit[]> {
@@ -82,7 +82,10 @@ export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<Imag
 		update.outdated = true;
 		throw new OutdatedError('catalog/pictures.json');
 	}
-	for (const c of catalog.currencies) if (pictures.images[c.id]) c.images = pictures.images[c.id];
+	for (const c of catalog.currencies) {
+		if (pictures.images[c.id]) c.images = pictures.images[c.id];
+		Object.assign(c, pictures.signs[c.id]);
+	}
 	catalog.imageCredits = pictures.imageCredits;
 	return pictures.imageCredits;
 }
