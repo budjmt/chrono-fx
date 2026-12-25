@@ -3229,7 +3229,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'rathbone-vonreden-2015': {
 		id: 'rathbone-vonreden-2015',
-		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015), with two papyri from the Duke Databank: wheat in Athens about 400 BCE and in Ptolemaic Egypt, 118 and 99 BCE',
+		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015), with papyri from the Duke Databank: wheat in Athens about 400 BCE and in Egypt, 271–61 BCE and 475–698 CE',
 		url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
 		license:
 			'© Routledge; read from a copy in the user’s cache. Figures cited as facts, with short quotes. The papyri’s texts: Duke Databank of Documentary Papyri, CC BY 3.0',
@@ -3239,7 +3239,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2015',
 			title: 'Mediterranean grain prices in classical antiquity',
 			detail:
-				'In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance, ch. 8, pp. 149–235; Tables 8.1 and A8.2. P.Grenf. I 22 and P.Tebt. I 117 from papyri.info',
+				'In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance, ch. 8, pp. 149–235; Tables 8.1, A8.2 and A8.17. The papyri from papyri.info',
 			publisher: 'Routledge',
 			url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
 			retrieved: '2026-12-14'

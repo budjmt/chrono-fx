@@ -89,7 +89,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | done       | Claude Code |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | done       | Claude Code |                                              |
 | [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | done       | Claude Code |                                              |
-| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       | Claude Code |                                              |
+| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | done       | Claude Code |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | done       | Claude Code |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | done       | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | done       |             |                                              |
@@ -126,9 +126,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | done       | Claude Code |                                              |
-| [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       | Claude Code |                                              |
+| [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | done       | Claude Code |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | done       | Claude Code |                                              |
-| [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       | Claude Code | R-088                                        |
+| [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | done       | Claude Code | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | blocked    | Claude Code |                                              |
@@ -3346,8 +3346,8 @@ Constantinople"). The Ur III and Eshnunna norms and Hammurabi's wage were added 
 **Suzhou rice, 1696–1856, done 2026-12-24 by Claude Code** (commit `R-051: …`), approved by the user: 149 yearly prices in taels, for "In rice", C. The grade is settled as second,
 as Wang says; the evidence is in [m0-data-sources](m0-data-sources.md), "Suzhou's rice".
 
-**Remains:** (1) Settled, above. (2) Rice in Japan: Osaka's Higo rice, 1701–1867, under R-143. (3) Not checked: Altaweel and
-Squitieri's Appendix A:4, and the HPW files for Canton and Korea. Ming rice is not proposed: Peng's figures are averages of whole reigns, with places and
+**Closed 2026-12-24.** Rice in Japan is Osaka's Higo rice, 1701–1867, under R-143. Altaweel and Squitieri's Appendix A:4 is not open. The file for Canton (Allen et al.) has indices, no price of
+rice; Korea's has rice at Yŏngam, a change of its own. Ming rice is not proposed: Peng's figures are averages of whole reigns, with places and
 tax commutations mixed, and the catalogue has no Ming tael.
 
 <a id="r-052"></a>
@@ -5153,6 +5153,9 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
 E), where Ashtor has 8; and wheat from 2100 BCE, from barley (E), with one account's own price in 2032 BCE (Snell 1982, E).
 **Remains:** question 3, the Ptolemaic papyri for 394–1 BCE: papyri.info gave no text to an automated reader. 616–615 and 419–416 BCE still have no result.
 
+**Done 2026-12-24 by Claude Code, second pass** (commit `R-090, R-088: …`): question 3's papyri are read, from the Databank's files on GitHub: 256 BCE (D); 209, 184–183, 145, 131 and 97–61 BCE (E). 616–615 and 419–416 BCE have no
+result, as no price was found. Evidence and what was left out: [m0-data-sources](m0-data-sources.md), "Egypt's wheat, second pass".
+
 <a id="r-090"></a>
 
 ### R-090 · Wheat's weak stretches: years filled from barley, by joins, or by one notional value
@@ -5206,6 +5209,10 @@ as the neighbouring points, or a reason why none survives.
 account of 2032 BCE (Snell 1982, pp. 138, 140). The other stretches keep their stand-ins knowingly; what was searched for each is in
 [m0-data-sources](m0-data-sources.md), "Grain in Mesopotamia, Egypt and Constantinople". **Remains:** the Ptolemaic papyri (R-088, question 3); and two sources
 not open: Paulus 2014, p. 143 (emmer and wheat on boundary stones, an unread lead) and Vargyas 2001.
+
+**Done 2026-12-24 by Claude Code, second pass** (commit `R-090, R-088: …`): Egypt has nine more papyri for 256–61 BCE (D and E, see R-088), and 475–499, 625–649 and 675–698 CE at the normal range of Rathbone and von Reden's
+Table A8.17 (D). It also bears out Ashtor's 10, 12 and 13 for 706–715. The stretches that keep a stand-in, each with its reason, are in [m0-data-sources](m0-data-sources.md), "Wheat's other stand-ins". They need books that are not open: Janssen
+1975, Černý 1934 and van Pelt and Heinrich 2018 (New Kingdom), Paulus 2014 and Vargyas 2001 (Babylonia).
 
 <a id="r-091"></a>
 
@@ -6330,6 +6337,8 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 **Reviewed 2026-12-24 by Claude Code:** not taken: the cross-market timelines (they change country, unit and product, and need exchange rates between),
 the matched eleven months (October 2025 was never collected, so 2025 has no full year) and the matched quarters (no way to pick a quarter in the app).
 London bread, 1545–1914 (Allen, from Mitchell and Deane), is added for pounds: C, and D before 1700. **Remains:** Korean rice (GPIH), not checked.
+
+**Second pass, 2026-12-24, by Claude Code:** the file for Korea has rice at Yŏngam, a change of its own (R-051). London bread is all that remains, for the user.
 
 <a id="r-150"></a>
 

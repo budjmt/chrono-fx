@@ -1918,7 +1918,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Ptolemaic Egypt, 118 and 99 BCE: prices in bronze drachmas an artaba read in two papyri (P.Grenf. I 22, P.Tebt. I 117, from the Duke Databank), turned into silver by von Reden’s model of the Ptolemaic bronze tariff at 600 to the silver drachma: about 18 and 25 g of silver a hectolitre. One payment each, and the tariff is a model, so rated D. Also wheat in Athens about 400 BCE, normally 5 to 6 drachmas a medimnos.'
+			'Wheat in Ptolemaic Egypt, 271–61 BCE: prices read in papyri of the Duke Databank, with von Reden’s model of how many bronze drachmas made a silver one. Single payments, so D; E where a price was set in a loan or a petition, or its year is uncertain. Also wheat in Egypt in 475–499, 625–649 and 675–698 CE, at the middle of the normal range in artabas to the solidus (D), and in Athens about 400 BCE, normally 5 to 6 drachmas a medimnos.'
 	},
 	'eyre-1999': {
 		group: 'fx',

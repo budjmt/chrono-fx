@@ -3360,10 +3360,10 @@ describe('golden: the solidus (M5)', () => {
 		const late = run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti');
 		near(amount(late), (12 * 17.084) / 100, 1e-4);
 		expect(late.ok && late.tier).toBe('E');
-		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and Egypt's 650–674
-		// (Harper's gold prices, in gold) is joined to Ashtor's 699 (E).
+		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and Egypt's
+		// 675–698 is the period's normal range (D, R-090).
 		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
 		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'wheat');
 		expect(d.ok && d.tier).toBe('C');
@@ -5039,8 +5039,8 @@ describe('golden: Harper’s solidus-era wheat, in gold (M5, R-088)', () => {
 		expect(anchors.find((a) => a.year === 662)!.hub).toBe('XAU');
 		expect(anchors.find((a) => a.year === 387)!.hub).toBe('XAU');
 		expect(anchors.find((a) => a.year === 337)?.hub).toBeUndefined();
-		// 625–649 has no price of its own and is joined between 600–624 and 650–674 (E).
-		expect(run(1, 'X-XRS', 637, 'X-XWT', 637, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// 625–649 has no price of his, and takes the period's normal range (D, R-090).
+		expect(run(1, 'X-XRS', 637, 'X-XWT', 637, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		const r = anchors.find((a) => a.year === 662)!;
 		// 12.4 g of silver a hectolitre at 14.4:1, in gold.
 		near(31.1034768 / r.value, 12.4 / 14.4, 0.02);
@@ -5275,7 +5275,7 @@ describe('golden: Babylonian barley from Jursa, and wheat from it for 573–416 
 	});
 });
 
-describe('golden: wheat in Ptolemaic Egypt, 271–99 BCE, from the papyri (R-088)', () => {
+describe('golden: wheat in Ptolemaic Egypt, 271–61 BCE, from the papyri (R-088)', () => {
 	const G = (dr: number) => (dr * 3.56) / 0.4;
 	it('prices silver from the papyri at 3.56 g a drachma and 40 litres an artaba, D', () => {
 		// 270 BCE (-269), P.Hib. I 110: 4 drachmas 5 obols.
@@ -5298,6 +5298,40 @@ describe('golden: wheat in Ptolemaic Egypt, 271–99 BCE, from the papyri (R-088
 		for (const y of [-300, -230, -163, -140, -85, -40, -1])
 			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
+
+	it('has nine more papyri in years that were joins (R-090)', () => {
+		// 256 BCE, P.Mich. I 28: 7 artabas to a gold piece of 20 drachmas, D.
+		const r = run(1, 'XAG', -255, 'X-XWT', -255, 'cti');
+		near(amount(r), 31.1034768 / G(20 / 7), 1e-4);
+		expect(r).toMatchObject({ tier: 'D' });
+		for (const [y, dr] of [
+			[-208, 3], // P.Heid. VI 383: 6 bronze drachmas at 2
+			[-183, 350 / 120], // P.Trier I 5 and 6: 350 and 375 at 120
+			[-144, 700 / 240], // P.Tebt. III 743
+			[-130, 400 / 240], // SB VI 9420
+			[-96, 3.75], // P.Tebt. I 120, 121 and 109, at their own silver rates
+			[-60, 3.75]
+		] as const) {
+			const e = run(1, 'XAG', y, 'X-XWT', y, 'cti');
+			near(amount(e), 31.1034768 / G(dr), 1e-4);
+			expect(e).toMatchObject({ tier: 'E' });
+		}
+	});
+});
+
+describe('golden: wheat in Egypt where Harper has no price, 475–698 CE (R-090)', () => {
+	it('takes the middle of the normal range in artabas a solidus (D)', () => {
+		for (const [y, artabas] of [
+			[475, 10],
+			[499, 10],
+			[640, 11],
+			[698, 11]
+		] as const) {
+			const r = run(1, 'XAU', y, 'X-XWT', y, 'cti');
+			near(amount(r), (artabas * 0.388 * 31.1034768) / 4.51, 1e-4);
+			expect(r).toMatchObject({ ok: true, tier: 'D' });
+		}
+	});
 });
 
 describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
@@ -5306,7 +5340,7 @@ describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
 		const r = run(1, 'X-XWT', 12, 'XAG', 12, 'cti');
 		near(amount(r) * 31.1034768, ((8.1 / 4) * 3.36) / 0.388, 1e-4);
 		expect(r.ok && r.tier).toBe('D');
-		// 1 BCE: joined from Egypt's 99 BCE (E).
+		// 1 BCE: joined from Egypt's 61 BCE (E).
 		expect(run(1, 'X-XWT', 0, 'XAG', 0, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });

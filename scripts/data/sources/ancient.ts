@@ -5315,6 +5315,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...ptolemaicWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
+				...egyptNormalWheat(),
 				egypt699Wheat(),
 				...ashtorEgyptWheat(),
 				frankfurtWheat(),
@@ -7110,7 +7111,7 @@ const demosthenesWheat = (): AncientAnchor => ({
 	note: `Wheat in Athens, about 340–330 BCE: the normal price of 5 drachmas a medimnos, in a speech of Demosthenes, which sets a dearth at 16 drachmas before Alexander took Thebes (335 BCE); ${(MEDIMNOS_LITRES / 5).toFixed(1)} litres a drachma at 51.84 litres a medimnos (derived), stated in silver at the drachma’s 4.31 g. ${DEMOSTHENES_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
- * Wheat in Ptolemaic Egypt, 271–99 BCE: Egypt is wheat's one region from the 3rd century BCE to the
+ * Wheat in Ptolemaic Egypt, 271–61 BCE: Egypt is wheat's one region from the 3rd century BCE to the
  * 3rd CE, the best-documented market of antiquity (Rathbone and von Reden 2015, Table A8.6). Each
  * price is read in its papyrus in the Duke Databank (CC BY 3.0), and those of one period grouped as
  * one point at their median. Under the silver standard (to about 220 BCE) a drachma is a silver
@@ -7119,9 +7120,11 @@ const demosthenesWheat = (): AncientAnchor => ({
  * has these, with 300 as the low end). 3.56 g a drachma and 40 litres an artaba (derived).
  * Left out: her rows whose papyrus does not name wheat (P.Hib. I 100, whose other side is barley;
  * BGU VII 1536), or whose sum is ambiguous (P.Lond. VII 2002, P.Cair.Zen. IV 59699), or that are
- * dated only to a century (P.Petr. III 47), fall at a change of tariff (SB VI 9420), have two
- * possible dates 33 years apart (P.Tebt. I 120, 121), or were not found (SB V 7617, whose
+ * dated only to a century (P.Petr. III 47), or were not found (SB V 7617, whose
  * Databank text, P.Mil. II 27, has no such line; Botti, demotic). D: single payments, some not market sales, and the bronze tariff is a model.
+ * E (R-090, 2026-12-24): prices sued for, valued in a petition, paid ahead of delivery or on credit;
+ * and 97–61 BCE, one span since two of its papyri have two possible dates 33 years apart, in
+ * silver at the rates the papyri themselves give.
  */
 const PTOLEMAIC_DRACHMA_G = 3.56;
 const PTOLEMAIC_ARTABA_HL = 0.4;
@@ -7131,6 +7134,13 @@ const PTOLEMAIC_WHEAT_CITES = [
 		'To translate the Egyptian price levels from different periods into grams of silver, we have used the model set out in Table 8.1.'
 	),
 	bookText('rathbone-vonreden-2015', '1 silver drachma = 60 dr. bronze'),
+	bookText('rathbone-vonreden-2015', '1 silver drachma = 2 dr. bronze'),
+	bookText('rathbone-vonreden-2015', '1 silver drachma = 120 dr. bronze'),
+	bookText('rathbone-vonreden-2015', '1 silver drachma = 240 dr. bronze'),
+	bookText(
+		'rathbone-vonreden-2015',
+		'large pieces equivalent to 20 and 60 silver drachmas in gold'
+	),
 	bookText(
 		'rathbone-vonreden-2015',
 		'Thus we have evidence for silver drachmas being reckoned at 300, 400 and 600 dr. bronze.'
@@ -7147,8 +7157,16 @@ const PTOLEMAIC_WHEAT_CITES = [
 ];
 /** One payment: silver drachmas an artaba, what the papyrus says, and the citation. */
 type Payment = [drachmas: number, what: string, cite: Citation];
-/** [year BCE (the point's centre), half-width, bronze to a silver drachma (1 if silver), payments]. */
-const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
+/** What sets an estimate apart: its ends in silver drachmas an artaba, and why it is E. */
+interface Estimate {
+	cheap?: number;
+	dear?: number;
+	why: string;
+	/** How the money was turned into silver, where not by the tariff. */
+	money?: string;
+}
+/** [year BCE (the point's centre), half-width, bronze to a silver drachma (1 if silver), payments, estimate]. */
+const PTOLEMAIC_WHEAT: [number, number, number, Payment[], Estimate?][] = [
 	[
 		270,
 		0,
@@ -7158,6 +7176,21 @@ const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
 				4 + 5 / 6,
 				'P.Hib. I 110: 294 artabas of wheat “sold at 4 drachmas 5 obols”',
 				doc('ddbdp-p-hib-1-110', ['πυρῶν ἀρτάβας ϙ', 'ἐπράθησαν ἀνὰ δραχμὰς δ πεντώβολον'])
+			]
+		]
+	],
+	[
+		256,
+		0,
+		1,
+		[
+			[
+				20 / 7,
+				'P.Mich. I 28 (Aphroditopolis, 256 BCE): 241 artabas of wheat sold at “7 to the gold piece”, taken as the piece of 20 silver drachmas',
+				doc('ddbdp-p-mich-1-28', [
+					'ἀπεδόμεθα πάντα τὸν ὑπάρχοντα πυρὸν',
+					'εἰς ζ τοῦ χρυσοῦ ἀρτάβας σμα'
+				])
 			]
 		]
 	],
@@ -7192,6 +7225,22 @@ const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
 		]
 	],
 	[
+		209,
+		0,
+		2,
+		[
+			[
+				3000 / 500 / 2,
+				'P.Heid. VI 383 (209 BCE): 3,000 bronze drachmas received as the price of 500 artabas of wheat, to be delivered within a month',
+				doc('ddbdp-p-heid-6-383', [
+					'τιμὴν πυρῶν ἀρταβῶν πεντακοσίων χαλκοῦ δραχμὰς τρισχιλίας',
+					'ἕως Φαῶφι δεκάτης'
+				])
+			]
+		],
+		{ why: 'the price was paid ahead of the delivery, and the tariff of 2 is a model' }
+	],
+	[
 		191,
 		4,
 		60,
@@ -7215,6 +7264,56 @@ const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
 				doc('ddbdp-bgu-7-1532', 'ἄλλαι πυροῦ ἀρτάβαι σν ἀνὰ δραχμὰς ρπ')
 			]
 		]
+	],
+	[
+		183.5,
+		0.5,
+		120,
+		[
+			[
+				350 / 120,
+				'P.Trier I 5 (184–183 BCE): 350 bronze drachmas sued for by the artaba, “as wheat sells in the market at Herakleopolis”',
+				doc('ddbdp-p-trier-1-5', 'πυρὸς ἐν τῆι ἐν Ἡρακλέους πόλει ἀγορᾶι')
+			],
+			[
+				375 / 120,
+				'P.Trier I 6: 375 an artaba, in a like suit',
+				doc('ddbdp-p-trier-1-6', 'ἑκάστης τῶν πυρῶν δραχμὰς τοε')
+			]
+		],
+		{
+			dear: 375 / 60,
+			why: 'the prices were set in loan contracts, and the tariff doubled about then (the range’s dear end is at 60)'
+		}
+	],
+	[
+		145,
+		0,
+		240,
+		[
+			[
+				700 / 240,
+				'P.Tebt. III 743 (145 BCE): a petition values two lots of wheat at 700 bronze drachmas an artaba',
+				doc('ddbdp-p-tebt-3-743', ['ὧν τιμὴ ἀνὰ ψ τάλαντα', 'ἄλλας πυροῦ ἀρτάβας χ'])
+			]
+		],
+		{ why: 'it is a petitioner’s valuation, not a sale' }
+	],
+	[
+		131,
+		0,
+		240,
+		[
+			[
+				(6 * 6000 + 4000) / 100 / 240,
+				'SB VI 9420 (131 BCE): 6 talents 4,000 drachmas of bronze, by a loan contract, as the price of 100 artabas of wheat',
+				doc('ddbdp-sb-6-9420', 'δανείου χαλκοῦ τάλαντα ϛ δραχμὰς Δ τιμὴν πυροῦ ρ')
+			]
+		],
+		{
+			cheap: 400 / 300,
+			why: 'it was a sale on credit, and the tariff rose about then (the range’s cheap end is at 300)'
+		}
 	],
 	[
 		118,
@@ -7263,27 +7362,67 @@ const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
 				doc('ddbdp-p-tebt-1-117', ['τιμῆς πυροῦ ἀρτάβης α Αχπ', 'ἀνὰ Αχπ γίνονται Γτξ'])
 			]
 		]
+	],
+	[
+		79,
+		18,
+		1,
+		[
+			[
+				8 / 2,
+				'P.Tebt. I 120 (97 or 64 BCE): 2 artabas of wheat for 8 silver drachmas',
+				doc('ddbdp-p-tebt-1-120', 'τιμῆς πυροῦ ἀρταβῶν β δραχμαὶ η')
+			],
+			[
+				(4 * 1800) / 1950,
+				'the same account: 2½ artabas at 1,800 bronze drachmas, where 4 silver drachmas are 1,950',
+				doc('ddbdp-p-tebt-1-120', ['πυροῦ ἀρταβῶν β 𐅵 ἀνὰ Αω Δφ', 'δραχμαὶ δ Αϡν'])
+			],
+			[
+				(4 * 1500) / 1600,
+				'P.Tebt. I 121 (94 or 61 BCE): a sixth of an artaba of wheat for 250 bronze drachmas and a third for 500, 1,500 an artaba, where 4 silver drachmas are 1,600',
+				doc('ddbdp-p-tebt-1-121', ['ἀργυρίου δραχμαὶ δ Αχ', 'τιμὴν πυροῦ ϛ σν, ὁμοίως τιμῆς γ φ'])
+			],
+			[
+				(4 * 2000) / 1950,
+				'P.Tebt. I 109 (93 BCE): 3 artabas sold ahead at 2,000 bronze drachmas each, at P.Tebt. I 120’s rate',
+				doc('ddbdp-p-tebt-1-109', 'ἑκάστην χαλκοῦ δραχμῶν δισχιλίων')
+			]
+		],
+		{
+			cheap: 1500 / 600,
+			why: 'two of the three papyri have two possible dates (the range’s cheap end is 1,500 bronze drachmas at 600)',
+			money:
+				'silver drachmas at the papyri’s own rates of 1,600 to 1,950 bronze drachmas to 4 of silver'
+		}
 	]
 ];
 const ptolemaicGrams = (drachmas: number) => (drachmas * PTOLEMAIC_DRACHMA_G) / PTOLEMAIC_ARTABA_HL;
 const ptolemaicWheat = (): AncientAnchor[] =>
-	PTOLEMAIC_WHEAT.map(([bce, span, tariff, payments]) => {
+	PTOLEMAIC_WHEAT.map(([bce, span, tariff, payments, estimate]) => {
 		const grams = payments.map(([dr]) => ptolemaicGrams(dr)).sort((a, b) => a - b);
 		const median = grams[Math.floor((grams.length - 1) / 2)]!;
 		// The range: the payments' spread, and for a single bronze price, the tariff at 300 to 1.
-		const top = grams.length > 1 ? grams.at(-1)! : tariff >= 300 ? median * (tariff / 300) : median;
+		const top = estimate?.dear
+			? ptolemaicGrams(estimate.dear)
+			: grams.length > 1
+				? grams.at(-1)!
+				: tariff >= 300
+					? median * (tariff / 300)
+					: median;
+		const bottom = estimate?.cheap ? ptolemaicGrams(estimate.cheap) : grams[0]!;
 		const how =
 			tariff === 1
-				? 'silver drachmas'
+				? (estimate?.money ?? 'silver drachmas')
 				: `bronze drachmas at ${tariff} to the silver drachma${tariff >= 300 ? ' (twice the silver at 300)' : ''}`;
 		return {
 			year: 1 - bce,
 			span,
 			value: perOunce(median),
-			...(top !== grams[0] ? { low: perOunce(top), high: perOunce(grams[0]!) } : {}),
-			tier: 'D' as const,
+			...(top !== bottom ? { low: perOunce(top), high: perOunce(bottom) } : {}),
+			tier: estimate ? ('E' as const) : ('D' as const),
 			source: 'rathbone-vonreden-2015',
-			note: `Wheat in Egypt, ${span ? `${Math.ceil(bce + span)}–${Math.floor(bce - span)}` : bce} BCE: ${median.toFixed(1)} g of silver a hectolitre${grams.length > 1 ? `, the median of ${grams.length} prices (${grams[0]!.toFixed(1)}–${grams.at(-1)!.toFixed(1)} g)` : ''}, in ${how}, at 3.56 g a drachma and 40 litres an artaba (derived). ${payments.map(([, what]) => what).join('; ')}. ${[...payments.map(([, , cite]) => cite), ...PTOLEMAIC_WHEAT_CITES].map(citeText).join(' ')}`
+			note: `Wheat in Egypt, ${span ? `${Math.ceil(bce + span)}–${Math.floor(bce - span)}` : bce} BCE: ${median.toFixed(1)} g of silver a hectolitre${grams.length > 1 ? `, the median of ${grams.length} prices (${grams[0]!.toFixed(1)}–${grams.at(-1)!.toFixed(1)} g)` : ''}, in ${how}, at 3.56 g a drachma and 40 litres an artaba (derived). ${payments.map(([, what]) => what).join('; ')}. ${estimate ? `An estimate: ${estimate.why}. ` : ''}${[...payments.map(([, , cite]) => cite), ...PTOLEMAIC_WHEAT_CITES].map(citeText).join(' ')}`
 		};
 	});
 const ATHENS_WAGE_CITES = [
@@ -9351,6 +9490,42 @@ function egypt699Wheat(): AncientAnchor {
 		hub: 'XAU'
 	};
 }
+/**
+ * Wheat in Egypt in the quarter-centuries where Harper's sheet has no price: the normal range Rathbone
+ * and von Reden give (their Table A8.17, from Morelli's unpublished collection), at its middle. D: a
+ * period's range, not dated prices. At Harper's artaba and solidus, as his neighbouring groups are.
+ */
+const EGYPT_NORMAL_CITES = [
+	bookText(
+		'rathbone-vonreden-2015',
+		'wheat was normally sold at 12 to 8 artaba per solidus in the fifth and sixth centuries AD'
+	),
+	bookText(
+		'rathbone-vonreden-2015',
+		'in the seventh into eighth centuries AD was somewhat lower at 13 to 9 artaba per solidus'
+	)
+];
+const EGYPT_NORMAL: [from: Year, to: Year, few: number, many: number, cite: Citation][] = [
+	[475, 499, 8, 12, EGYPT_NORMAL_CITES[0]!],
+	[625, 649, 9, 13, EGYPT_NORMAL_CITES[1]!],
+	[675, 698, 9, 13, EGYPT_NORMAL_CITES[1]!]
+];
+const egyptNormalWheat = (): AncientAnchor[] =>
+	EGYPT_NORMAL.map(([from, to, few, many, cite]) => {
+		const hl = (artabas: number) => (artabas * ARTABA_HL * TROY_OUNCE) / 4.51;
+		const middle = (few + many) / 2;
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value: hl(middle),
+			low: hl(few),
+			high: hl(many),
+			tier: 'D',
+			source: 'rathbone-vonreden-2015',
+			note: `Wheat in Egypt, ${from}–${to} CE: normally ${few} to ${many} artabas to the solidus; the middle, ${middle}, is ${(middle * ARTABA_HL).toFixed(2)} hectolitres at 38.8 litres an artaba (derived). A normal range for the period, not prices dated to these years. In gold, at 4.51 g a solidus. ${citeText(cite)}`,
+			hub: 'XAU'
+		};
+	});
 function ashtorEgyptWheat(): AncientAnchor[] {
 	const dinarsPerOunce = TROY_OUNCE / (4.25 * 0.98);
 	const artaba = (n: number) => n * ARTABA_HL;
@@ -15473,7 +15648,8 @@ export const ANCIENT_CITES = [
 		label: 'ANCIENT X-XWT 509–494 BCE (Persepolis)',
 		cite
 	})),
-	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt)', cite })),
+	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–61 BCE (Egypt)', cite })),
+	...EGYPT_NORMAL_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 475–698 CE (Egypt)', cite })),
 	...PTOLEMAIC_WHEAT.flatMap(([, , , payments]) => payments.map(([, , cite]) => cite)).map(
 		(cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt, papyri)', cite })
 	),

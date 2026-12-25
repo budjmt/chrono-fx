@@ -1358,6 +1358,68 @@ export const DOCS: Record<
 		text: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
 		html: true
 	},
+	'ddbdp-p-mich-1-28': {
+		citation:
+			'P.Mich. I 28 (Aphroditopolis, 256 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.mich;1;28',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/1/1928.xml',
+		html: true
+	},
+	'ddbdp-p-heid-6-383': {
+		citation:
+			'P.Heid. VI 383 (209 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.heid;6;383',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3080.xml',
+		html: true
+	},
+	'ddbdp-p-trier-1-5': {
+		citation:
+			'P.Trier I 5 (Herakleopolis, 184–183 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.trier;1;5',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/703/703242.xml',
+		html: true
+	},
+	'ddbdp-p-trier-1-6': {
+		citation:
+			'P.Trier I 6 (Herakleopolis, 184–183 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.trier;1;6',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/703/703243.xml',
+		html: true
+	},
+	'ddbdp-p-tebt-3-743': {
+		citation:
+			'P.Tebt. III.1 743 (145 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;3.1;743',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/5/5346.xml',
+		html: true
+	},
+	'ddbdp-sb-6-9420': {
+		citation: 'SB VI 9420 (131 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/sb;6;9420',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/5/5774.xml',
+		html: true
+	},
+	'ddbdp-p-tebt-1-120': {
+		citation:
+			'P.Tebt. I 120 (97 or 64 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;1;120',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3756.xml',
+		html: true
+	},
+	'ddbdp-p-tebt-1-121': {
+		citation:
+			'P.Tebt. I 121 (94 or 61 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;1;121',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3757.xml',
+		html: true
+	},
+	'ddbdp-p-tebt-1-109': {
+		citation:
+			'P.Tebt. I 109 (93 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;1;109',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3745.xml',
+		html: true
+	},
 	'ddbdp-p-hib-1-110': {
 		citation:
 			'P.Hib. I 110 (from 271 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',

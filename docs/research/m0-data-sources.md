@@ -3174,6 +3174,22 @@ Grams of silver a hectolitre are derived, at 8.33 g a shekel, 300 litres a gur a
   range's low end. Bell's rates of 706–707, 709 and 715–716 equal Ashtor's 1/12, 1/13 and 1/10.
   So for those rows Ashtor's irdabb is the artaba: they are now D, cited to Bell, without his 109.7 kg as the range's other end. The values are unchanged. 743 and the century's average stay E, with it.
 
+**Egypt's wheat, second pass (2026-12-24, R-088, R-090).** The papyri are in the Duke Databank's files on GitHub (papyri/idp.data, CC BY 3.0), which an automated reader may fetch. Grams are derived, at 3.56 g a drachma and 40 litres
+an artaba, with bronze at von Reden's tariff (Table 8.1).
+
+| Years       | Papyrus                     | Price                                                                   | Silver a hectolitre     | Tier |
+| ----------- | --------------------------- | ----------------------------------------------------------------------- | ----------------------- | ---- |
+| 256 BCE     | P.Mich. I 28                | 7 artabas to the gold piece, taken as 20 drachmas                       | 25.4 g                  | D    |
+| 209 BCE     | P.Heid. VI 383              | 3,000 bronze drachmas for 500 artabas, paid ahead, at 2 to 1            | 26.7 g                  | E    |
+| 184–183 BCE | P.Trier I 5 and 6           | 350 and 375, sued for, at 120 to 1                                      | 26.0 and 27.8 g         | E    |
+| 145 BCE     | P.Tebt. III 743             | 700, in a petition, at 240 to 1                                         | 26.0 g                  | E    |
+| 131 BCE     | SB VI 9420                  | 400, on credit, at 240 to 1                                             | 14.8 g                  | E    |
+| 97–61 BCE   | P.Tebt. I 109, 120, 121     | 3.69, 3.75, 4.0 and 4.10 silver drachmas, at the papyri's own rates     | 33.4 g (cheap end 22.3) | E    |
+| 475–499 CE  | Rathbone and von Reden 2015 | 8 to 12 artabas a solidus “normally” (Table A8.17), the middle, 10      | in gold                 | D    |
+| 625–698 CE  | the same                    | 9 to 13, the middle, 11; 625–649 and 675–698, where Harper has no price | in gold                 | D    |
+
+The account of P.Tebt. I 120 has 1,950 bronze drachmas to 4 of silver, about 490 to 1, and P.Tebt. I 121 has 1,600, 400 to 1. The prices of 118–99 BCE stay at 600 to 1, as von Reden has them, with 300 as their range's end.
+
 Left out, with the reason:
 
 - **Barley at Nippur in 1735–1730 BCE:** 5, 3 and 2 shekels a gur (Farber, p. 106). Dear years, soon after the revolts of Samsu-iluna's years 12–14 (p. 255), all from one tablet. Left out as famine prices are from wheat.
@@ -3188,8 +3204,9 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 
 - **1595–1551, 1069–420 and 699–618 BCE:** Kleber 2016, Radner 1999, Jursa 2015 and Farber 2021 have barley only. Paulus 2014, p. 143, has emmer and wheat on boundary stones, and Vargyas 2001 emmer: neither is open.
 - **1550–1070 BCE:** Janssen 1975 and Černý 1954 are not open. Morfini 2019, searched by keyword only, gave no dated price.
-- **394–1 BCE:** the papyri named in R-088, question 3, are still unread: papyri.info gave an automated reader no text.
-- **50–74, 275–299, 475–499 and 625–649 CE:** no median in Harper or Rathbone for these quarter-centuries.
+- **394–1 BCE:** the papyri of R-088, question 3, are read (above). SB V 7617's text was not found, and Botti's is demotic and not in the Databank. P.Tebt. I 116 and P.Oxy. IV 784 have no year. For 330–271 BCE only the
+  _Oeconomica_'s famine price is known, so the join from Athens stays; so does 61–1 BCE: the tax rates of 18–4 BCE run at a third to a half of the market's, and P.Fay. 101 gives wheat only by way of safflower.
+- **50–74 and 275–299 CE:** for the first only tax rates of 56 and 65, for the second nothing in Rathbone and von Reden's Table A8.12. The joins stay.
 - **1074–1169 CE:** for the early 12th century only barley, in Chalkidike (Morrisson and Cheynet).
 - **1183–1184, 1188 and 1190–1207 CE:** no purchase of wheat alone in vol. 32; vol. 38 (1188) was not found on archive.org, and the rolls from 1191 are not open.
 - **616–615 and 419–416 BCE:** nothing found; still no result.
