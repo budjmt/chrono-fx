@@ -45,21 +45,21 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | done       | Claude Code |                                              |
-| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | open       | Claude Code |                                              |
-| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       | Claude Code |                                              |
+| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | blocked    | Claude Code |                                              |
+| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | blocked    | Claude Code |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | blocked    | Claude Code |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open       | Claude Code |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | blocked    | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | done       | Claude Code |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | done       | Claude Code |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
-| [R-020](#r-020) | Series with no file found                                                        | P3  | open       | Claude Code |                                              |
-| [R-021](#r-021) | Economies with no price index                                                    | P3  | open       | Claude Code |                                              |
+| [R-020](#r-020) | Series with no file found                                                        | P3  | blocked    | Claude Code |                                              |
+| [R-021](#r-021) | Economies with no price index                                                    | P3  | blocked    | Claude Code |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | done       | Claude Code |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       | Claude Code |                                              |
@@ -556,7 +556,7 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
 
-**Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Proposed status:** `blocked`. It would be unblocked by any of these:
+**Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Status:** `blocked`. It would be unblocked by any of these:
 
 - North Korea, Eritrea, Turkmenistan and Burundi: a new open feed, or FEWS NET covering Burundi again.
 - Ethiopia: new rows from the World Food Programme or FEWS NET.
@@ -1092,7 +1092,7 @@ The Falklands and Saint Helena wait for the letters.
 - **North Korea, a new unread lead:** the Korea Development Institute's report on market prices, [북한의 시장가격체계 분석과 정책적 시사점](https://www.kdi.re.kr/research/reportView?pub_no=18854) (31 December 2024; attribution, no changes allowed). Its summary covers
   prices of goods, services and labour, and it analyses their trend. Whether it prints a yearly index isn't known: the file is 26.6 MB and came at a few kilobytes a second, so it wasn't read.
 - **Lim and Moon (2024):** the journal's site still has a faulty certificate, and its other address gives 404.
-- **Proposed status:** `blocked`. It would be unblocked by a person downloading the institute's report or Lim and Moon's article (North Korea), the two governments' permission ([OUTREACH](OUTREACH.md) 1 and 2; the islands), or
+- **Status:** `blocked`. It would be unblocked by a person downloading the institute's report or Lim and Moon's article (North Korea), the two governments' permission ([OUTREACH](OUTREACH.md) 1 and 2; the islands), or
   a statistics office's household index for 1981–84 and early 1990 from a library (East Germany).
 
 <a id="r-022"></a>
