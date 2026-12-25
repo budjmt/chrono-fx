@@ -64,7 +64,7 @@ No item was removed from any of them.
 | ETB | 5 birr, 10 birr, 50 birr, 100 birr, 200 birr | 1 santim, 5 santim, 10 santim, 25 santim, 50 santim, 1 birr | infobox | Notes agree, except that the bank’s page (2023) also shows the old 1 birr note |
 | FKP | £5, £10, £20, £50 | 1p, 2p, 5p, 10p, 20p, 50p, £1, £2 | infobox | Agrees |
 | GMD | 5 dalasis, 10 dalasis, 20 dalasis, 25 dalasis, 50 dalasis, 100 dalasis, 200 dalasis | 25 bututs, 50 bututs, 1 dalasi; Disappeared from circulation: 1 butut, 5 bututs, 10 bututs | infobox; curated coins | The article’s text says 1, 5 and 10 bututs have disappeared. The 25 dalasi note is replaced by the 20 but legal tender, and stays |
-| GNF | Common: 100 francs, 500 francs, 1,000 francs, 2,000 francs, 5,000 francs, 10,000 francs, 20,000 francs; Rare: 25 francs, 50 francs | 1 franc, 5 francs, 10 francs, 25 francs, 50 francs | infobox | The bank has announced the end of the 25 and 50 franc notes of 1985 by a page title only; its text is gone. They stay as rare |
+| GNF | Common: 100 francs, 500 francs, 1,000 francs, 2,000 francs, 5,000 francs, 10,000 francs, 20,000 francs; Past: 25 francs, 50 francs | 1 franc, 5 francs, 10 francs, 25 francs, 50 francs | infobox; the bank's notice of November 2024, in Mediaguinee | The 25 and 50 franc notes of 1985 were not accepted after 30 June 2025. A 50,000 franc note comes into use on 4 January 2027 ([Guineenews](https://guineenews.org/2026/12/22/guinee-la-bcrg-anonnce-un-billet-commemoratif-de-50-000-gnf-pour-celebrer-lentree-en-production-de-simandou/), 2026-12-22): add it then |
 | GTQ | 1 quetzal, 5 quetzales, 10 quetzales, 20 quetzales, 50 quetzales, 100 quetzales, 200 quetzales | 5 centavos, 10 centavos, 25 centavos, 50 centavos, 1 quetzal | infobox | Agrees, but the bank’s security page has the 1 quetzal note only as the commemorative of 2024 |
 | GYD | $20, $50, $100, $500, $1000, $2000, $5000 | $1, $5, $10 | infobox | Bot check; the article’s text agrees |
 | HNL | L1, L2, L5, L10, L20, L50, L100, L200, L500 | 5 centavos, 10 centavos, 20 centavos, 50 centavos | infobox | Page needs a browser; the article’s text agrees |
@@ -83,7 +83,7 @@ No item was removed from any of them.
 | NGN | ₦5, ₦10, ₦20, ₦50, ₦100, ₦200, ₦500, ₦1000 | 50 kobo, ₦1, ₦2 | infobox | Notes agree; coins disputed, see below |
 | OMR | Common: 100 baisa, ½ rial, 1 rial, 5 rials, 10 rials, 20 rials, 50 rials | Common: 5 baisa, 10 baisa, 25 baisa, 50 baisa | infobox | Agrees |
 | PAB | none | 1 centésimo, 5 centésimos, 1/10 balboa, ¼ balboa, ½ balboa, 1 balboa | infobox | No issuer page; the article’s text agrees. US notes are used |
-| PGK | K2, K5, K10, K20, K50, K100 | 5t, 10t, 20t, 50t, K1, K2 | infobox | Bot check; the article’s text agrees. The 2 kina coin may be withdrawn |
+| PGK | K2, K5, K10, K20, K50, K100 | 5t, 10t, 20t, 50t, K1; Past: 1t, 2t, K2 | infobox; for coins, the bank's governor in _The National_, 2012-11-23, and RNZ, 2007-04-23 | The 2 kina coin ceased to be legal tender on 30 June 2013, with the paper notes; the 1t and 2t in April 2007 |
 | PHP | Common: ₱50, ₱100, ₱500, ₱1000; Rare: ₱20, ₱200 | Common: 25¢, ₱1, ₱5, ₱10, ₱20; Rare: 1¢, 5¢, 10¢ (no longer minted) | infobox | Agrees; “rare” is Wikipedia’s word |
 | PLN | 10 zł, 20 zł, 50 zł, 100 zł, 200 zł, 500 zł | 1 gr, 2 gr, 5 gr, 10 gr, 20 gr, 50 gr, 1 zł, 2 zł, 5 zł | infobox | Agrees |
 | PYG | ₲2,000, ₲5,000, ₲10,000, ₲20,000, ₲50,000, ₲100,000 | ₲50, ₲100, ₲500, ₲1,000 | infobox | Bot check; the article’s text agrees |
@@ -144,7 +144,7 @@ Quotes and addresses for the curated lists are in the code. Where the issuer cou
 ## Not found
 
 - **Behind a bot check, refused or unreachable; not worked round:** the central banks of Aruba, Egypt, Guyana, Honduras, Laos, Mauritius, Papua New Guinea, Paraguay, Uganda, the Eastern Caribbean and Central
-  Africa, and Qatar's. A person with a browser could settle most. Worth checking first: Papua New Guinea's 2 kina coin, Guinea's 25 and 50 franc notes.
+  Africa, and Qatar's. A person with a browser could settle most.
 - **No page on current coins or notes found:** Afghanistan, Eritrea, Somalia, Venezuela, Yemen.
 - **Ended currencies** are out of this task's scope. 151 have either field in their article, some of them another currency's: see [R-133](../../BACKLOG.md#r-133).
 - **Sub-units:** the shared-infobox rule also leaves 16 currencies in use without a "Divided into" line: see [R-134](../../BACKLOG.md#r-134).

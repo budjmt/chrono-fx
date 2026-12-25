@@ -6313,6 +6313,8 @@ infobox's fields, nor infoboxes shared with older currencies; 33 older lists gai
 
 **Kenya, 2026-12-24 by Claude Code** (commit `R-127: …`): the 50 cents added as rare, 40/= as current and the coins withdrawn in 2010 as past, from the central bank's pages.
 
+**Papua New Guinea and Guinea, 2026-12-25 by Claude Code** (commit `R-127: …`): the 1t, 2t and 2 kina coins, and the 25 and 50 franc notes, are now past. To do: Guinea's 50,000 franc note, in use from 4 January 2027.
+
 <a id="r-128"></a>
 
 ### R-128 · Fuller histories for the next 57 shortest

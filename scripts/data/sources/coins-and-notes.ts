@@ -240,6 +240,37 @@ export const COINS_AND_NOTES: Partial<
 			)
 		)
 	},
+	// The common notes are the infobox's. It still has the 25 and 50 francs of 1985 as rare.
+	GNF: {
+		banknotes: {
+			...list(
+				[
+					{
+						use: 'common',
+						items: [
+							'100 francs',
+							'500 francs',
+							'1,000 francs',
+							'2,000 francs',
+							'5,000 francs',
+							'10,000 francs',
+							'20,000 francs'
+						]
+					},
+					{ use: 'past', note: 'Withdrawn in 2025', items: ['25 francs', '50 francs'] }
+				],
+				wiki(
+					'Guinean franc',
+					'the Central Bank of the Republic of Guinea issued a 20,000 franc banknote'
+				),
+				doc('mediaguinee-bcrg-2024', [
+					'démonétiser les billets de GNF 50 et GNF 25 de la série 1985',
+					'La date limite de cette opération est fixée au 30 juin 2025. Passé ce délai, ces billets ne seront plus acceptés comme moyens de paiement'
+				])
+			),
+			read: '2026-12-25'
+		}
+	},
 	ISK: {
 		banknotes: list(
 			[inUse('500 krónur', '1,000 krónur', '2,000 krónur', '5,000 krónur', '10,000 krónur')],
@@ -369,6 +400,27 @@ export const COINS_AND_NOTES: Partial<
 				'One Kobo Material: Copper Withdrawn: 2007'
 			])
 		)
+	},
+	// The infobox still has the 2 kina coin. The bank's own site refuses scripts.
+	PGK: {
+		coins: {
+			...list(
+				[
+					inUse('5t', '10t', '20t', '50t', 'K1'),
+					{
+						use: 'past',
+						note: '1t and 2t withdrawn in 2007, K2 in 2013',
+						items: ['1t', '2t', 'K2']
+					}
+				],
+				doc('thenational-png-2012', [
+					'These bank paper notes and the K2 coin will cease as legal tender in PNG as of June 30 next year',
+					'coins that include 5 toea, 10 toea, 20 toea, 50 toea and K1 remain as legal tender'
+				]),
+				doc('rnz-png-toea-2007', 'the withdrawal of one and two toeas as legal tender last week')
+			),
+			read: '2026-12-25'
+		}
 	},
 	SCR: {
 		banknotes: list(

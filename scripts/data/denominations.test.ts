@@ -337,4 +337,11 @@ describe('COINS_AND_NOTES', () => {
 		expect(COINS_AND_NOTES.KRW!.banknotes!.groups[0]!.items).not.toContain('₩2,000');
 		expect(COMMEMORATIVES.KRW!.banknotes!.items).toEqual(['₩2,000']);
 	});
+
+	it('has the 2 kina coin and Guinea’s 25 and 50 franc notes as withdrawn', () => {
+		const past = (groups: { use: string; items: string[] }[]) =>
+			groups.filter((g) => g.use === 'past').flatMap((g) => g.items);
+		expect(past(COINS_AND_NOTES.PGK!.coins!.groups)).toEqual(['1t', '2t', 'K2']);
+		expect(past(COINS_AND_NOTES.GNF!.banknotes!.groups)).toEqual(['25 francs', '50 francs']);
+	});
 });

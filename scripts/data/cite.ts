@@ -188,6 +188,26 @@ export const DOCS: Record<
 		html: true
 	},
 	// The bank's site has a bot check, and the page has since been rewritten without this passage (R-127).
+	'thenational-png-2012': {
+		citation:
+			'The National (Papua New Guinea), “Central Bank withdrawing paper notes” (2012-11-23)',
+		url: 'https://www.thenational.com.pg/central-bank-withdrawing-paper-notes/',
+		text: 'https://www.thenational.com.pg/central-bank-withdrawing-paper-notes/',
+		html: true
+	},
+	'rnz-png-toea-2007': {
+		citation: 'RNZ, “Bank PNG clears air over coins, old bank notes mayhem” (2007-04-23)',
+		url: 'https://www.rnz.co.nz/news/pacific/169368/bank-png-clears-air-over-coins,-old-bank-notes-mayhem',
+		text: 'https://www.rnz.co.nz/news/pacific/169368/bank-png-clears-air-over-coins,-old-bank-notes-mayhem',
+		html: true
+	},
+	'mediaguinee-bcrg-2024': {
+		citation:
+			'Central Bank of the Republic of Guinea, notice on the 25 and 50 franc notes of 1985, in Mediaguinee (2024-11-29)',
+		url: 'https://mediaguinee.com/2024/11/retrait-de-la-circulation-des-billets-de-50-et-25-francs-guineens-de-la-serie-1985',
+		text: 'https://mediaguinee.com/2024/11/retrait-de-la-circulation-des-billets-de-50-et-25-francs-guineens-de-la-serie-1985',
+		html: true
+	},
 	'cbk-currency-services': {
 		citation: 'Central Bank of Kenya, Currency Services (Internet Archive copy, 2025-11-11)',
 		url: 'https://web.archive.org/web/20251111084549/https://www.centralbank.go.ke/currency-services/',
