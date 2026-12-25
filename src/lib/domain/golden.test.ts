@@ -7332,7 +7332,13 @@ describe('golden: the Canadian pound, Halifax currency (R-024, 2026-12-11)', () 
 		expect(run(1, 'X-CAP', 1794, 'GBP', 1794, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		const l = history.lineage.find((x) => x.from === 'X-CAP' && x.to === 'CAD')!;
 		expect(l).toMatchObject({ ratio: 0.25, date: '1858' });
-		expect(run(1, 'X-CAP', 1761, 'GBP', 1761, 'cti').ok).toBe(false);
+		// R-024, 2026-12-25: 1760–61 at the Halifax par (McCullough 1983, pp. 83 and 85), and nothing before.
+		for (const year of [1760, 1761]) {
+			const r = run(10 / 9, 'X-CAP', year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		expect(run(1, 'X-CAP', 1759, 'GBP', 1759, 'cti').ok).toBe(false);
 	});
 });
 

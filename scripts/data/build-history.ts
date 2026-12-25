@@ -302,6 +302,7 @@ const SHORT: Record<string, string> = {
 	'edvinsson-2010-ch5': 'Edvinsson (Sveriges Riksbank)',
 	'lobell-2010-ch6': 'Lobell (Sveriges Riksbank)',
 	'abildgren-2017': 'Abildgren',
+	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'zunino-2009': 'Zunino (2009)',

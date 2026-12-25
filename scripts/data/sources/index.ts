@@ -2161,6 +2161,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'mccullough-1983': {
+		id: 'mccullough-1983',
+		name: 'McCullough, Currency Conversion in British North America, 1760–1900 (1983)',
+		url: 'https://archivaria.ca/index.php/archivaria/article/view/12649',
+		license: 'All rights reserved; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'McCullough, A. B.',
+			date: '1983',
+			title: 'Currency Conversion in British North America, 1760–1900',
+			container: 'Archivaria',
+			detail: 'no. 16, pp. 83–94',
+			url: 'https://archivaria.ca/index.php/archivaria/article/view/12649'
+		}
+	},
 	'cia-north-korea-1957': {
 		id: 'cia-north-korea-1957',
 		name: 'CIA, The Foreign Trade of North Korea 1946–56 (1957), and its estimate of the national product (1959): won to the dollar',

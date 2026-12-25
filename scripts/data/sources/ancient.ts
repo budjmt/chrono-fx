@@ -5239,6 +5239,29 @@ const canadianExchange = () =>
 			`${value.toFixed(3)} Canadian pounds (currency) to the pound sterling (Clio Infra’s rates to the pound). The Halifax rating, 5 shillings currency to the Spanish dollar, made it 1.111; the rating of 1842, the sovereign at £1 4s 4d currency, 1.217. ${citeText(CANADIAN_POUND)}`
 	);
 
+/**
+ * 1760 and 1761, before Clio Infra's rates: the Halifax rating's par, which the exchange kept close to
+ * until 1809 (R-024, 2026-12-25).
+ */
+const CANADIAN_FIRST_YEARS_CITES = [
+	mccullough1983(
+		83,
+		'From 1760 until 1809 there was little difference between the nominal par and the commercial rate: the average commercial exchange rate in Quebec was £110.40 currency per £100 sterling.'
+	),
+	mccullough1983(
+		85,
+		'Following the capture of Quebec City in 1759 James Murray forbade the circulation of the paper money issued by the French colonial government and introduced the Halifax currency system in Quebec City and the surrounding area.'
+	)
+];
+const CANADIAN_FIRST_YEARS: AncientAnchor[] = [1760, 1761].map((year) => ({
+	year,
+	span: 0,
+	value: 10 / 9,
+	tier: 'C',
+	source: 'mccullough-1983',
+	note: `1.111 Canadian pounds (Halifax currency) to the pound sterling, derived from a fixed rate: the Spanish dollar at 5 shillings currency and 4s 6d sterling. It is the par, not a quotation of the year. ${CANADIAN_FIRST_YEARS_CITES.map(citeText).join(' ')} Montreal and Trois-Rivières counted in York currency, at 8 shillings to the dollar, from 1760 (p. 86).`
+}));
+
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
 	const late = await harperGoldDenarius();
@@ -5261,7 +5284,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 						: s.id === 'X-IEO'
 							? { ...s, anchors: irish }
 							: s.id === 'X-CAP'
-								? { ...s, anchors: canadian }
+								? { ...s, anchors: [...CANADIAN_FIRST_YEARS, ...canadian] }
 								: s.id === 'X-DKC'
 									? { ...s, anchors: [...danish, ...DANISH_COURANT_NOTES] }
 									: s.id === 'X-VIR'
@@ -15537,6 +15560,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
+	...CANADIAN_FIRST_YEARS_CITES.map((cite) => ({ label: 'ANCIENT X-CAP 1760–1761', cite })),
 	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
 	{ label: 'ANCIENT X-DKC 1714–1807', cite: DANISH_COURANT },
 	{

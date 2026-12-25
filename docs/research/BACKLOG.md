@@ -1171,7 +1171,7 @@ rates to the pound (pounds of 100 piastres, ×100), C. (1834–68 and 1882–83 
 Wikipedia's "Canadian pound" (from the conquest of New France "until its replacement by the Canadian dollar in
 1858"; 20 shillings of 12 pence). Rates 1762–1857 from Clio Infra's rates to the pound, as anchors against sterling,
 C (1.111 at the Halifax rating; 1.217 from the sovereign's rating of 1842). Joined to CAD in 1858 at $4, B. Open:
-1760–61; the York and Quebec ratings used alongside the Halifax one until 1777; Jamaica's currency pound before
+1760–61 (settled 2026-12-25, below); the York and Quebec ratings used alongside the Halifax one until 1777; Jamaica's currency pound before
 1840, which Clio also has (1675–1840) but which needs a source for its dates.
 
 **Danish rigsdaler courant added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-DKC`, 1713–1812, from Wikipedia's
@@ -1337,7 +1337,14 @@ and `curation.ts`. † read in the text layer only.
 - **Other Indian states' rupees:** Jaipur, Alwar, Bikaner and Karauli stood near par with the British rupee (Webb 1893). Mewar's five rupees “fluctuate almost daily”, without figures. Kashmir's kham rupee has one
   price, 48 for 100. Central India's were not searched one by one.
 
-**Still open:** Canada 1760–61 (with the Americas); Transnistria's rouble ([R-162](#r-162)).
+**Canada 1760–61, settled 2026-12-25, Claude Code:** the Canadian pound (`X-CAP`) starts in 1760, but Clio Infra's rates start in 1762, so
+those two years gave no value. They now have the Halifax par, 1.111 to the pound sterling, C. McCullough (1983), read in the user's library copy: "From
+1760 until 1809 there was little difference between the nominal par and the commercial rate" (p. 83), and Murray "introduced the
+Halifax currency system in Quebec City and the surrounding area" after its capture in 1759 (p. 85). It is a par, not a quotation of the
+year. Montreal and Trois-Rivières counted in York currency, 8 shillings to the dollar, from 1760 (p. 86), so the pound there was worth less (1.778 to
+the pound sterling); that needs no entry of its own, as the note says it.
+
+**Still open:** Transnistria's rouble ([R-162](#r-162)).
 
 <a id="r-025"></a>
 
