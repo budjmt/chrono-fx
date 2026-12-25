@@ -6587,6 +6587,16 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		// With the premium, as in the years on either side.
 		near(at('X-ROE', 1941).value!, 201.265, 1e-5);
 	});
+	it('the Baltic currencies in 1940, as New York quoted them (R-014, 2026-12-25)', () => {
+		for (const [id, cents] of [
+			['X-LTS', 16.69], // was 5.52 to the dollar, now 5.99
+			['X-LVT', 18.52],
+			['X-EER', 23.98]
+		] as const) {
+			near(at(id, 1940).value!, 100 / cents, 1e-5);
+			expect(at(id, 1940).tier, id).toBe('B');
+		}
+	});
 	it('the Estonian mark, 1918–27, from Tallinn (R-014, 2026-12-25)', () => {
 		for (const [y, v, tier] of [
 			[1918, 8.3677, 'D'],

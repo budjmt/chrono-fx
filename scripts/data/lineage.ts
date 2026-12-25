@@ -963,6 +963,9 @@ const OFFICIAL = (label: string, cite: Citation, page?: number, retrieved = '202
 	};
 };
 
+/** The BIS on the three Baltic currencies beside the rouble (p. 36). */
+const BALTIC_ROUBLE = ['as from 25th November 1940 the rouble', 'to abolish the'];
+
 /** Further documents behind a link (R-006), listed beside its source and checked like it. */
 const ALSO = (label: string, ...cites: Citation[]): Reference[] =>
 	cites.map((c) => OFFICIAL(label, c, c.page, '2026-12-17').ref);
@@ -4916,19 +4919,33 @@ export const LINEAGE: LineageLink[] = [
 	// The Baltic currencies' legal rates to the Soviet rouble, 1940–41, far from their value: shown,
 	// not used to convert.
 	link('X-LVT', 'X-SUB', '1940-11-25', 1, 'B', {
-		...WIKI('Latvian lats'),
+		...OFFICIALS(
+			'X-LVT → X-SUB',
+			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			book('lon-yearbook-1942-44', 201, '= Rouble 1 (0.98)'),
+			wiki('Latvian lats', 'the real monetary value of the ruble was about a third of the lats')
+		),
 		informational: true,
-		note: 'The Soviet rouble was introduced alongside the lats on 25 November 1940 “at par, although the real monetary value of the ruble was about a third of the lats”'
+		note: 'One lats was set at one rouble, though the rouble was worth about a third of it (Wikipedia). The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
 	}),
-	link('X-LTS', 'X-SUB', '1941-04', 1 / 0.9, 'B', {
-		...WIKI('Lithuanian litas'),
+	link('X-LTS', 'X-SUB', '1940-11-25', 1 / 0.9, 'B', {
+		...OFFICIALS(
+			'X-LTS → X-SUB',
+			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			book('lon-yearbook-1942-44', 201, 'Rouble 0.90 (0.89)'),
+			wiki('Lithuanian litas', 'the actual value of the litas was about 3 to 5 rubles')
+		),
 		informational: true,
-		note: 'Replaced in April 1941 “with 1 litas equal to 0.9 rubles, although the actual value of the litas was about 3 to 5 rubles”'
+		note: 'One litas was set at 0.90 rouble, though it was worth about 3 to 5 (Wikipedia). The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
 	}),
-	link('X-EER', 'X-SUB', '1940', 0.8, 'B', {
-		...WIKI('Estonian kroon'),
+	link('X-EER', 'X-SUB', '1940-11-25', 0.8, 'B', {
+		...OFFICIALS(
+			'X-EER → X-SUB',
+			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			book('lon-yearbook-1942-44', 201, 'Rouble 1.25')
+		),
 		informational: true,
-		note: '“The kroon was exchanged for the Soviet ruble at a rate of 1 Rbl = 0.8 KR”, after the Soviet occupation of 1940'
+		note: 'One rouble was set at 0.80 kroon. The Soviet rouble circulated beside it from that day, and in April 1941 it was abolished.'
 	}),
 	// New national currencies introduced at par with the one they replaced, which stayed in use
 	// elsewhere (Wikipedia: Eritrean nakfa, South Sudanese pound, Bangladeshi taka, Namibian

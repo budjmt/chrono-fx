@@ -469,6 +469,22 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		tier: 'B',
 		note: `The average of the twelve months, from the ${LON}.`
 	},
+	// 1940 as New York quoted them, in place of Clio Infra's 5.52, 4.92 and 3.88, which have them gaining
+	// 3–8% in a year they were quoted no higher than in December 1939 (R-014).
+	...(
+		[
+			['X-LTS', 16.69, 'January to September'],
+			['X-LVT', 18.52, 'January to September'],
+			['X-EER', 23.98, 'January to June']
+		] as const
+	).map(([id, cents, months]) => ({
+		id,
+		year: 1940,
+		value: 100 / cents,
+		source: 'lon-fx-1942-44',
+		tier: 'B' as Tier,
+		note: `New York’s average for ${months}, ${cents} US cents (League of Nations, 1942/44, p. 207). It wasn’t quoted there after that.`
+	})),
 	{
 		id: 'NOK',
 		year: 1914,
@@ -602,6 +618,10 @@ export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'ISJ 1924, a check', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
 	{ label: 'ISJ 1925, a check', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
 	{ label: 'X-LTS 1922', cite: LITAS_PAR },
+	{
+		label: 'X-LTS, X-LVT, X-EER 1940',
+		cite: book('lon-yearbook-1942-44', 207, ['Kroon', 'Lat', 'Litas'])
+	},
 	{ label: 'X-LVU 1920–21, the chart', cite: RIGA_CHART },
 	{ label: 'BOL 1914–19, the chart’s source', cite: BOLIVIA }
 ];
