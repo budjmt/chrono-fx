@@ -3767,6 +3767,21 @@ export const OLDER: OlderCurrency[] = [
 		])
 	},
 	{
+		id: 'X-NGB',
+		name: 'Biafran pound',
+		aliases: ['Biafra', 'Bank of Biafra', 'Eastern Nigeria', 'Enugu', 'Umuahia', 'Nigeria'],
+		issuers: ['NG'],
+		region: 'africa',
+		years: [1968, 1970],
+		economy: 'NG-BIA',
+		symbol: '£',
+		cite: wiki(
+			'Biafran pound',
+			'was the currency of the breakaway Republic of Biafra between 1968 and 1970.'
+		),
+		lsd: 'A series of coins was issued in 1969; 3d, 6d, 1/–, and 2s 6d coins were minted'
+	},
+	{
 		id: 'X-RUC',
 		name: 'Chita rouble',
 		aliases: [

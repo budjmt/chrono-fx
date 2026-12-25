@@ -863,6 +863,14 @@ export const DOCS: Record<
 		text: 'https://lawsociety.ly/?p=246068',
 		html: true
 	},
+	// R-097: the Biafran pound.
+	'symes-biafra': {
+		citation:
+			'Symes, P. (1997). The Bank Notes of Biafra. International Bank Note Society Journal 36(4), updated edition',
+		url: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/biafra.htm',
+		text: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/biafra.htm',
+		html: true
+	},
 	'liganda-cdkg': {
 		citation: 'Liganda, “Monetary History: Katanga (Congo-Kinshasa)”, 1960–1963',
 		url: 'https://liganda.ch/ligmohi/CDKG_ccyunit.html',

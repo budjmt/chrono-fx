@@ -1309,7 +1309,10 @@ read in the text layer.
 
 Left out, with the reason:
 
-- **Biafra's pound (1968–70):** no dated rate, only a blog's “fifty Biafran to one Nigerian pound” without a year. Its nominal par would mislead.
+- **Biafra's pound (1968–70):** added 2026-12-25 as `X-NGB` (commit `R-097: …`). Symes (1997), whom the blog copied, dates the fifty to one: dealers' price just after the war ended in January 1970; 17.86 to the dollar, E, 1970 only.
+  1968–69 have no rate: the par with Nigeria's pound was nominal. Best evidence on prices: a cup of garri at £1 against ten to the shilling before the war (Omaka 2014, p. 146, after _The New Yorker_, 4 October 1969);
+  "Prices in Biafra Soar 400% in Two Years of War" (_New York Times_, 25 September 1969, p. 8, headline only; the archive refused a scripted request). No price series by month found. Not a rate for Biafra's money: Stremlau's "one-half and
+  one-third" of the official rate is for _Nigerian_ notes sold abroad in January 1968. Dead ends: CIA's memorandum on the economy (1968) and FRUS 1969–76, vol. E-5, document 27, give no rate. Unread: Uche (2002), Stremlau (1977), Kirshner (1995), pp. 105 ff.
 - **Transnistria's rouble (from 1994):** in use today, so it needs live rates, and its state is unrecognised. A decision for the user.
 - **North Vietnam's đồng of 1946–51:** only its exchange, 100 to the new đồng of 1951; no rate in its own years.
 - **The koris of Junagadh, Navanagar and Porbandar:** three coinages apart from Kutch's, with one assay each in the Bombay Gazetteer, vol. VIII.

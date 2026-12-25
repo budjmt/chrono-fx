@@ -6,6 +6,7 @@
  * where a footnote mark or some words are left out.
  */
 import { bechhofer, NORTH_FORTY, NORTH_KOPECKS, PRIMORYE_1920 } from './civil-war-roubles.js';
+import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
 import {
 	CHITA_APRIL,
 	CHITA_BARRED,
@@ -627,6 +628,10 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-RUP',
 		excerpts: [ru(PRIMORYE_1920)]
+	},
+	{
+		id: 'X-NGB',
+		excerpts: [en(SYMES_ISSUE), en(SYMES_PAR), en(SYMES_END)]
 	},
 	{
 		id: 'X-RUC',

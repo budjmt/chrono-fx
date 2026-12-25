@@ -3773,6 +3773,7 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **To the dollar by gold:** 0.774234 g to the rouble and 1.504632 g to the dollar (derived). Years are means of months, E, as anchors in gold with their ranges. Months are D, or E where they rest on one place or a statement.
 - **Months without prices:** until now a month needed a price index. An economy listed in `HYPERINFLATIONS` with rates and no prices now gets a period of high inflation with those months (`buildMonthly`). Only these two use it.
   November and December 1920, inside the republic's span but without a quotation, take the year's rate, and the step says so.
+- **`X-NGB`, Biafra, 1970:** 50 to the Nigerian pound, dealers' price after the surrender (Symes 1997), at the Nigerian pound's official $2.80: 17.86 to the dollar, E, with a range from the rumoured 20. 1968 and 1969 have no rate.
 
 ## North Korea's markets (2026-12-25, R-008, R-021)
 

@@ -36,6 +36,7 @@ import {
 	simons1868,
 	read
 } from './cite.js';
+import { SYMES_PAR } from './sources/biafra.js';
 import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { CHITA_LAW, FER_EXCHANGE, FER_SOVIET } from './sources/far-east-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
@@ -3649,6 +3650,12 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The law of 5 June 1920 exchanged Siberian notes at 200 to the new rouble. Each converts by its own value, not through this link.'
+	}),
+	// R-097.
+	link('X-NGP', 'X-NGB', '1968-01-29', 1, 'B', {
+		...OFFICIAL('X-NGP → X-NGB', SYMES_PAR),
+		informational: true,
+		note: 'The Bank of Biafra was founded in 1967 to “maintain existing parity of the Nigerian pound”. It issued notes of its own from 29 January 1968, and Nigerian notes stopped being legal tender in Biafra. Each converts by its own value, not through this link.'
 	}),
 	link('X-RUS', 'X-RUC', '1920-02-18', 1, 'B', {
 		...OFFICIAL('X-RUS → X-RUC', CHITA_LAW),

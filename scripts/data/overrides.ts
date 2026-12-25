@@ -4745,6 +4745,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: '1,000 roubles note of the High Command of the Armed Forces of South Russia, 1919'
 	},
+	'X-NGB': {
+		file: 'Biafran 2½ shilling coin from 1969 of aluminium..JPG',
+		shape: 'coin',
+		alt: '2½ shillings coin of the Republic of Biafra, 1969'
+	},
 	'X-RUC': {
 		file: 'Chita State Bank Branch Ataman Semyonov 100 rubles emergency note (1920) - Lyuban Museum.jpg',
 		shape: 'note',
@@ -6566,6 +6571,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Armed Forces of South Russia 10000 rubles treasury note (1919) - Lyuban Museum.jpg',
 			shape: 'note',
 			alt: '10,000 roubles note of the Armed Forces of South Russia, 1919'
+		}
+	],
+	'X-NGB': [
+		{
+			file: 'Biafran 2½ shilling coin from 1969 of aluminium II..JPG',
+			shape: 'coin',
+			alt: '2½ shillings coin of the Republic of Biafra, 1969, the other side: a palm and a rising sun'
 		}
 	],
 	'X-RUF': [
@@ -12483,6 +12495,7 @@ export const NO_FLAG: Record<string, string> = {
 	'X-INO': 'Hyderabad State, not the Republic of India', // R-119
 	'X-LYM': 'British-occupied Tripolitania, not Libya', // R-155
 	'X-CDK': 'the State of Katanga, not the Congo', // R-024
+	'X-NGB': 'the Republic of Biafra, not Nigeria', // R-097
 	'X-INB': 'Kutch State, not the Republic of India',
 	'X-INL': 'the kingdom of Travancore, not the Republic of India',
 	'X-INS': 'Baroda State, not the Republic of India',
@@ -21009,6 +21022,16 @@ export const CITED_SYMBOLS: Record<
 			'WEENS RUBLIS'
 		),
 		note: 'The note’s own name for the unit, in capitals as printed: “weens rublis”, one ruble in the spelling of the time.'
+	},
+	// R-097
+	'X-NGB': {
+		symbol: '£',
+		cite: read(
+			'C. Odumegwu Ojukwu, speech of February 1969 on Biafra’s currency, quoted in Symes, P., The Bank Notes of Biafra (1997)',
+			'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/biafra.htm',
+			'could only produce notes in denominations of £1 and 5/-'
+		),
+		note: 'The pound sign, as the head of Biafra’s government wrote it of its own notes.'
 	},
 	// R-096
 	'X-RUC': {

@@ -543,6 +543,7 @@ const periods = new Map<string, Period[]>();
 		'X-ITJ', // the city of Fiume
 		'X-YUK', // the former Austrian lands, beside Serbia's dinar
 		'X-CDK', // Katanga, beside the Congo
+		'X-NGB', // Biafra, beside Nigeria's pound (R-097)
 		'X-MDK', // Transnistria, beside Moldova's leu (R-162)
 		'X-MDR',
 		'X-LYM', // Tripolitania, without the rest of Libya (R-155)
@@ -1579,6 +1580,7 @@ const OWN_NAMES: Record<string, string> = {
 	'RU-NO': 'North Russia, 1918–1919',
 	'RU-SO': 'South Russia, 1919–1920',
 	'RU-PR': 'Primorye, 1920',
+	'NG-BIA': 'Biafra, 1968–1970',
 	'RU-ZB': 'Transbaikalia, 1920',
 	'RU-DV': 'the Far Eastern Republic, 1920–1921',
 	'GE-DR': 'Georgia, 1919–1923',

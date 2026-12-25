@@ -71,6 +71,7 @@ import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { MM_OCC_CITES } from './sources/burma-occupation.js';
 import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
 import { SIBERIA_CITES } from './sources/siberia.js';
+import { BIAFRA_CITES } from './sources/biafra.js';
 import { FAR_EAST_CITES } from './sources/far-east-roubles.js';
 import { CIVIL_WAR_CITES } from './sources/civil-war-roubles.js';
 import { ID_OCC_CITES } from './sources/java-occupation.js';
@@ -244,6 +245,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...SIBERIA_CITES,
 		...CIVIL_WAR_CITES,
 		...FAR_EAST_CITES,
+		...BIAFRA_CITES,
 		...ID_OCC_CITES,
 		...US_CON_CITES,
 		...DANZIG_CITES,

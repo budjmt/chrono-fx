@@ -5,6 +5,7 @@
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
+import { SYMES_END } from './biafra.js';
 import { CHITA_BARRED, FER_END } from './far-east-roubles.js';
 
 interface Ending {
@@ -115,6 +116,11 @@ export const ENDINGS: Ending[] = [
 				'ствовало на кредитные билеты своего выпуска'
 			])
 		]
+	},
+	{
+		id: 'X-NGB',
+		text: 'Nigeria did not exchange it. After the war ended in January 1970 the Central Bank of Nigeria paid each depositor of Biafran or old Nigerian money a flat £20, whatever the sum.',
+		cites: [SYMES_END]
 	},
 	{
 		id: 'X-RUC',

@@ -4425,6 +4425,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		});
 	});
 
+	it('values the Biafran pound after the war only (Symes 1997; R-097)', () => {
+		// Fifty to the Nigerian pound of $2.80.
+		near(amount(run(1, 'USD', 1970, 'X-NGB', 1970, 'cti')), 50 / 2.8, 1e-4);
+		near(amount(run(1, 'X-NGP', 1970, 'X-NGB', 1970, 'cti')), 50, 1e-3);
+		expect(run(1, 'X-NGB', 1970, 'USD', 1970, 'cti')).toMatchObject({ tier: 'E' });
+		// The par of 1968 was nominal: no rate is given, and none is carried back.
+		for (const y of [1968, 1969]) expect(run(1, 'X-NGB', y, 'USD', y, 'cti').ok).toBe(false);
+	});
+
 	it('occupied Java’s prices and its guilder of 1942 (R-095)', () => {
 		const pts = history.cpi['ID-OCC']!;
 		expect(pts.start).toBe(1942);

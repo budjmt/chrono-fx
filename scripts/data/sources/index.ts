@@ -2044,6 +2044,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/brit-mil-admin-africa'
 		}
 	},
+	'symes-biafra': {
+		id: 'symes-biafra',
+		name: 'Symes, The Bank Notes of Biafra (1997): the Biafran pound after the war',
+		url: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/biafra.htm',
+		license: '© Peter Symes; one figure cited as a fact, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Symes, P.',
+			date: '1997',
+			title: 'The Bank Notes of Biafra',
+			container: 'International Bank Note Society Journal 36(4), updated edition',
+			url: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/biafra.htm'
+		}
+	},
 	'wb-congo-1964': {
 		id: 'wb-congo-1964',
 		name: 'World Bank, The Economy of the Republic of Congo (1964): the Katangese franc’s official rate',

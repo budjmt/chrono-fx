@@ -3437,6 +3437,12 @@ export const CONTEXT: Record<
 		context:
 			'Lord Rennell ran the administration’s finances, and his official history gives the lira’s fixed rate at its issue in 1943. Libya’s law of 1951 redeemed the notes at the same rate.'
 	},
+	'symes-biafra': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What dealers paid for Biafran notes just after the war ended in January 1970, from a collector’s study of the notes.'
+	},
 	'wb-congo-1964': {
 		group: 'fx',
 		tier: 'C',

@@ -560,6 +560,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'As the entry peng-1994; the repository asked for a sign-in on 2026-12-24',
 		'lineage-peng-1994'
 	),
+	copyright('Peter Symes, 1997', 'As the entry symes-biafra', 'lineage-symes-biafra'),
 	copyright('Tercer Mundo Editores, 1994', 'The book’s copyright page', 'lineage-sanchez-1994'),
 	copyright(
 		'Bank of Albania, 2003',
