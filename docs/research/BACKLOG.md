@@ -7115,3 +7115,51 @@ The app uses Schumpeter’s and Gilboy’s index (from the BIS), as the Bank of 
 **Licences:** Clio Infra CC0. Clark's and Phelps Brown's indices are in copyright, with no open licence; their yearly figures here were read for checking, Clark's from the Bank of England's workbook, which is for checking only.
 
 **Not read:** Mitchell (1988) and Allen (2001; the file sends readers there for its methods), and Broadberry and others' book of 2015 (their working paper of 2010 was). **Dead ends:** web searches found no published criticism of Schumpeter's index for these years; Officer's old series for MeasuringWorth has been replaced by Clark's.
+
+**The case for Schumpeter, argued and judged, 2026-12-25, by Claude Code** (the user's request; research only, no data changed). **Verdict:** the case fails for the level, with about 85% confidence, but it weakens the other side. The others hide a real fall in the price of goods. A fair reading of 1661–70 to 1701–20 is
+a fall of 0 to 10%, not 19%. Allen's −3% is inside that; Schumpeter's is outside it. If the change is made, all of 1661–1770 should be C, not B from 1696.
+
+_The strongest case for her_ (percentages compare 1701–20 with 1661–70, and are **derived**, unless said):
+
+- **Their agreement hides disagreement.** Clark's meat falls 17% (his table 5, 2004, pp. 52–53) and Allen's rises 4%; Clark's dairy rises 20%, and Allen's butter and cheese fall 1% and 11%.
+- **Allen's basket is partly frozen.** Beans, meat, cheese, eggs, soap and linen, 28% of it in the 1660s, change in only 5 to 11 of 59 years, by steps. His beef is 3s. 6d. in every year from 1657 to 1689. The four goods that move nearly every year (bread, butter, candles, coal) fall 10% together. (His note “Prices up to 1702 are from Rogers”, then Mitchell and Deane, belongs to the raw grain columns. The basket's bread is London's loaf, one source throughout, so that splice doesn't count against it.)
+- **Taxes and rent hold Clark's index up.** Beer (+22%), salt (×2.7), soap, light and rent (+24%) offset grain (−10%), meat, sugar and clothing (−5%). Without the first four and rent his index falls 4%; grain and clothing alone, 8%. His bread isn't a price of bread: “I infer bread prices from wheat prices” (p. 18), later with wages, salt, fuel and candles too (2010, §19).
+  Gaps are filled by “an 11 year centered moving average” (2010, §18).
+- **The GDP deflator is flat because services rise.** In the Bank's workbook (sheets A6 and A7) farm prices fall 9% and industry's 3%, and services rise 11%. Broadberry and others price services with “wage rates and house rents from Clark (2004)” (2010, p. 15). They also deflate government spending by her index (p. 12), so it isn't wholly independent of her.
+- **Phelps Brown and Hopkins disclaim theirs:** “we know little or nothing about some important costs, notably rent, and the prices we do have are more wholesale than retail” (1956, p. 296). Some of their weights were set “in the half-light of general knowledge” (p. 298). Drink is malt, hops and sugar, not beer (p. 303).
+- **Allen and Clark each attack the other's foods.** Allen: “For most foods categories, Feinstein's methods are superior” to Clark's, whose beer series “is a producer price, not a consumer price” (_Pessimism Preserved_, working paper, p. 9). That is about 1770–1869, not these years.
+- **Money.** Coin rose 5% (Palma, in sheet A22) while real output rose about a third (A6, A7; England, then Great Britain). At an unchanged velocity, prices would fall about a fifth. This is weak: coin rose by nearly half from 1640 to 1660 while prices rose by about a tenth, and notes and bills aren't counted before 1696.
+
+_The strongest reply:_
+
+- **No other set of goods falls 19%.** Of 50 goods in Clark's yearly prices (Allen and Unger's database), 23 fall and 27 don't; the median is +1%. Only stockings (−27%), cheese (−24%) and wool (−21%) fall by as much. Farm prices, the lowest of the broad groups, fall 9%. Allen without beer, soap and eggs falls 7%.
+- **Beer really rose.** A quart in London went from “2d. in 1688 to 2½d. per quart by 1694”, as the duty on strong beer rose “from 2s. 6d. to 4s. 9d. a barrel” (Pryor, _Brewery History_ 161, 2015, pp. 57–58). That is 25%, from the history of brewing, and it supports Allen's 23% and Clark's 23%. A tax is part of the price a buyer pays.
+- **Grain abroad and at home fell by a tenth or so, not a fifth.** In silver, wheat: Amsterdam −6%, Utrecht −7%, Arnhem −15%, Leiden −16%; rye at Arnhem −20%. Eton and Exeter wheat −11%, Winchester +10%, Edinburgh +9%. London's assize loaf −12%. For Scotland's grain, prices fell “from mid century until the late 1670s” and then crept up (Gibson and Smout 1995, p. 165); for England,
+  Bowden “emphasised the rather moderate nature of the downward trend” (p. 166).
+- **Wages didn't fall by a fifth.** Farm workers' fell 6%, and craftsmen's rose 10% (Clark, in sheet A47). The exception is on her side: Allen's London craftsmen fall 15%, though his London labourers rise 10%.
+- **Her fall is in four goods.** Taking Eton wheat out, her broadcloth, kersey, leather and candles fall about 14% to the 1680s and 10% to 1696–97 (approximate). Leather is suspect: Rogers finds backs at 25s. 4d. in 1663, and backs and butts at 14s. 3d. in 1669, “a marked contrast” (1887, p. 413). On candles he finds “a steady rise towards the conclusion of the period” (p. 383).
+- **She misses the dear 1690s.** From 1661–70 to 1696–97 hers falls 2.5% where the others rise 9 to 15%. After 1696–97 hers falls 17%, theirs 10 to 14%.
+- **She has the same faults, worse:** contract prices, five goods, and wheat from Tooke. Her prices are also Beveridge's, not a separate witness.
+- **Published criticism exists.** Eltis, who used it for 1663–97: “The Schumpeter price index used to convert current to constant values is neither weighted nor broadly based” (_Journal of African History_ 35, 1994, note 13, taken from the publisher's extract by a fetching tool, not read on the page itself). This corrects the dead end above.
+
+_How independent the others are:_ less shared than said above. By Allen's own source notes, London's loaf (Mitchell and Deane) is 49% of his basket in the 1660s; beans, meat, beer, butter and cheese, from his _Enclosure and the Yeoman_, which draws on Bowden, are 34%; the 18% left is Rogers and Beveridge. Clark leans on Rogers and Beveridge for most
+goods, and Phelps Brown and Hopkins on Beveridge (McCusker 1992, p. 334). Broadberry's farm prices are Clark's. So there are about two and a half witnesses, not four. The loaf (−12%) and Clark's wheat (−10%) are the best independent check.
+
+_The Bank of England_ calls her index part of its “preferred measure” (sheet A47) but gives no reason there. The same sheet has an “RPI based index” that uses Clark for 1600–1750. In 2022 one of the workbook's compilers, with Jason Lennard, used Clark's domestic expenditure deflator “from 1209 to 1830” instead
+([LSE](https://www.lse.ac.uk/Economic-History/AlumniNewsletter/Newsletter-21-22/Summer-21-22/Inflation)). That deflator rises about 1.5% from the 1660s to 1700–19 (Clark 2010, table 27).
+
+_Which concept suits the app:_ cloth, leather and candles did get cheaper, and a general price level should count them. But hers counts cloth and leather as 60%, where Clark gives clothing 12%. The app's price index is “normally CPI” (spec §3), what households paid; Allen's basket is nearer that, and is what the app uses on both sides of these years.
+
+_A correction to the join above:_ the series in use (Mitchell's, through the BIS) is linked at 1696/7 alone (122 ÷ 100), not at both years. By both years the factor would be 1.24, the 1660s 1.6% higher, and her fall 20%. So the fault isn't in the link.
+
+| Choice for 1661–1770                | £1 of 1400 | 1600 | 1650 | 1680 | 1700 | 1720 | Judgement                                                                                                   |
+| ----------------------------------- | ---------- | ---- | ---- | ---- | ---- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| Keep Schumpeter                     | 538        | 155  | 86   | 121  | 119  | 134  | Defensible only as C throughout, with a note that other indices put earlier pounds 5 to 22% higher          |
+| Allen (commit `780cdd33`)           | 582        | 168  | 93   | 125  | 125  | 135  | **Recommended**, but C for all of 1661–1770: spec §6.3 has “Clio Infra before 1900” at C                    |
+| Geometric mean of the two (derived) | 560        | 161  | 90   | 123  | 122  | 135  | Not recommended: no source gives it, and it averages a sound figure with a poor one. Useful as a check only |
+
+- **A stated range** is the honest middle course: Allen's figure, C, and a note that goods alone fell by up to a tenth, so pounds before 1661 could be worth up to about 7% less than shown. (Allen's fall is 3%; a fall of 10% would take 0.90 ÷ 0.97.)
+- **What would change the verdict:** Beveridge's 1939 tables showing that ordinary cloth, shoes and candles fell by a fifth or more at several buyers; yearly retail prices of meat and beer from 1660 to 1720 that fall; or a published index with proper weights that falls 15% or more.
+- **Not read:** Beveridge (1939); Mitchell (1988), and so Mitchell's reasons; Deane and Cole; Wrigley and Schofield's appendix 9; Hatcher and Stephenson's _Seven Centuries of Unreal Wages_ (abstracts only: it is about wages and work, and nothing on these prices was found); Bowden (1985); Allen (1992, 2001); Phelps Brown on Gregory King's notebook (1990);
+  O'Donoghue and others (2004); Broadberry and others' book of 2015, so the pre-1700 make-up of services is assumed to match the 2010 paper's; Eltis's text beyond the note.
+- **Dead ends:** no open text of Beveridge (1939) turned up; the statute site's text of the 1660 excise Act was read only in part; Holland's yearly consumer index wasn't found in an open file.
