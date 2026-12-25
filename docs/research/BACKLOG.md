@@ -6940,6 +6940,11 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 - **Question:** for each row of [sensitivities.md](../sensitivities.md) marked `to review`, is the wording accurate and neutral, and in which regions does it matter? Which subjects are missing?
 - **Acceptance:** every row has cited evidence for its regions and either a proposed wording or “nothing to change”; the user has decided the ones that need it.
 
+**Reviewed 2026-12-24 by Claude Code.** Two readers, one for places and names, one for occupations, slavery and emblems. The plain errors of fact are corrected (`YUR`, the Soviet roubles’ republics, the flags of `X-TWY`, `X-TWL` and `X-PHJ`, two aliases, the caption of the 1938 coin, a senseless sentence about the kuna). [sensitivities.md](../sensitivities.md) has every subject, what the app shows, and the evidence.
+
+- **Remains:** the user’s decision on each row marked `needs a decision`. The laws of Ukraine, Latvia and Lithuania on Soviet emblems are unread. No source was found or sought for the regions of a few rows, listed at the end of the register.
+- **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
+
 <a id="r-164"></a>
 
 ### R-164 · England’s prices, 1661–1750: which index
