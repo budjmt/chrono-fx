@@ -3,7 +3,7 @@
  * appears in its source. `pnpm data:citations` fetches any article not cached yet, then checks the
  * citations that are new or changed, or whose source text changed, since they last passed
  * (.cache/citations-checked.json); `pnpm data:citations --all` checks every one. Vitest checks every
- * one against the cache (citations.test.ts).
+ * one against the cache (citations.test.ts, citations-books.test.ts).
  */
 import {
 	checkCitations,

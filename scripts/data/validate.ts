@@ -28,6 +28,7 @@ import type {
 	AnnualSeries,
 	Catalog,
 	ConversionMethod,
+	Currency,
 	History,
 	Monthly,
 	MonthlySeries,
@@ -457,24 +458,34 @@ export function checkContinuity(catalog: Catalog, history: History): string[] {
 	const dated = catalog.currencies
 		.filter((c) => c.validFrom !== undefined)
 		.sort((a, b) => a.validFrom! - b.validFrom!);
-	const converts = (id: string, year: Year) =>
-		CONTINUITY_METHODS.some(
-			(method) =>
-				convert(
-					{
-						amount: 1,
-						from: { currency: id, pin: { year } },
-						to: { currency: 'USD', pin: { year: last } },
-						method
-					},
-					ctx
-				).ok
-		);
+	const inUse = (c: Currency, year: Year) => c.validFrom! <= year && year <= (c.validTo ?? last);
+	const converts = (c: Currency, year: Year, method: ConversionMethod) =>
+		convert(
+			{
+				amount: 1,
+				from: { currency: c.id, pin: { year } },
+				to: { currency: 'USD', pin: { year: last } },
+				method
+			},
+			ctx
+		).ok;
+	const search = (year: Year) => {
+		for (const c of dated) {
+			if (!inUse(c, year)) continue;
+			const method = CONTINUITY_METHODS.find((m) => converts(c, year, m));
+			if (method) return { c, method };
+		}
+		return undefined;
+	};
+	const usd = dated.find((c) => c.id === 'USD');
+	// What converted the year before, tried first: it mostly does again.
+	let found: ReturnType<typeof search>;
 	const gaps: [Year, Year][] = [];
 	for (let year = CONTINUITY_FROM; year <= last; year++) {
-		const inUse = dated.filter((c) => c.validFrom! <= year && year <= (c.validTo ?? last));
-		if (year >= 1800 && inUse.some((c) => c.id === 'USD')) continue;
-		if (inUse.some((c) => converts(c.id, year))) continue;
+		if (year >= 1800 && usd && inUse(usd, year)) continue;
+		if (found && inUse(found.c, year) && converts(found.c, year, found.method)) continue;
+		found = search(year);
+		if (found) continue;
 		const prev = gaps.at(-1);
 		if (prev && prev[1] === year - 1) prev[1] = year;
 		else gaps.push([year, year]);
