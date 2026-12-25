@@ -349,9 +349,25 @@ const ENDED_AFTER =
 	/^\s+(?:ceased|was\s+(?:withdrawn|abolished|demoneti[sz]ed|replaced)|went\s+out\s+of)\b/i;
 /** What replaced it, in "the euro replaced the lev". */
 const SUBJECT = /\bthe\s+(?:\p{Lu}\p{L}+\s+)?(\p{L}+)\s+(?:has\s+)?replaced\s+(?:the\s+)?$/iu;
+/** What may stand between "Portugal's" or "the old" and a unit: "India's devalued rupee". */
+const ADJECTIVES = String.raw`(?:(?:own|paper|silver|gold|devalued|provisional|heavy|new|first)\s+){0,2}`;
+/** "Portugal's " before a unit: the owner, and the word before it. */
+const OWNED = new RegExp(
+	String.raw`(?:^|([\p{L}.,;:]+)\s+)(\p{Lu}[\p{L}\p{M}-]*(?:\s+(?:of\s+)?\p{Lu}[\p{L}\p{M}-]*){0,3})(?:['’]s|(?<=s)['’])\s+(${ADJECTIVES})$`,
+	'u'
+);
+/** Capitals that are no part of the owner's name: "What Colombia's peso". */
+const NOT_OWNER = /^(?:What|The|Also|Between|In|When|While|Until|And|But|By|Of|From|To)\s+/;
+/** "The old ", "10,000 old ", "the previous gold " before a unit, and "new ". */
+const OLDER = /\b(?:old|previous|former|preceding|original)\s+(?:gold\s+)?$/i;
+const NEWER = /\bnew\s+$/i;
+
 /** A unit's name that goes on: "peso fuerte", not "peso at par". */
 const LONGER_UNIT =
 	/^\s+(?!(?:at|in|as|by|on|for|from|to|and|or|but|which|when|while|until|after|before|during|because|through|under|was|were|is|had|has|the|a|an|also|again|unit|following|between|since)\b)\p{Ll}/u;
+/** Another currency's longer name after "Bolivia's peso": not "Portugal's escudo of 1911". */
+const COMPOUND_UNIT =
+	/^\s+(?:fuertes?|papel|oro|de oro|ley|moneda|argentinos?|bolivianos?|real|signs?|symbols?)\b/iu;
 /** "The 1990 version of the Yugoslav dinar": the one that began that year. */
 const VERSION = /\b(\d{4})\s+(?:\([^()]*\)\s+)?(?:version|issue|series)\s+of\s+(?:the\s+)?$/i;
 /** "The current Brazilian real": the one still in use. */
@@ -424,11 +440,17 @@ export class CurrencyNames {
 	#longest = 1;
 
 	/** What replaced what, read on each use: the history can load after the names. */
-	readonly #lineage: () => readonly { from: CurrencyId; to: CurrencyId }[];
+	readonly #lineage: () => readonly { from: CurrencyId; to: CurrencyId; date?: string }[];
+	/** The places each currency is of: its issuers' names, and the places it can be searched by. */
+	readonly #places = new Map<CurrencyId, Set<string>>();
+	/** Whether a place of that name issued it: of many issuers, only the first counts. */
+	readonly #issuedBy: (id: CurrencyId, place: string) => boolean;
+	/** The unit each currency's name ends in. */
+	readonly #unitOf = new Map<CurrencyId, string>();
 
 	constructor(
 		index: CurrencyIndex,
-		lineage: () => readonly { from: CurrencyId; to: CurrencyId }[] = () => []
+		lineage: () => readonly { from: CurrencyId; to: CurrencyId; date?: string }[] = () => []
 	) {
 		this.#lineage = lineage;
 		// Each name is looked up several times below, and reading its words is most of the work.
@@ -470,6 +492,18 @@ export class CurrencyNames {
 		const units = new Map<string, number>();
 		for (const unit of unitById.values()) units.set(unit, (units.get(unit) ?? 0) + 1);
 		this.#units = new Set(units.keys());
+		const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+		const regionOf = (i: string) => (/^[A-Z]{2}$/.test(i) ? (regions.of(i) ?? i) : i);
+		this.#issuedBy = (id, place) => {
+			const issuers = this.#issuers(id);
+			return issuers.length <= 3
+				? issuers.some((i) => regionOf(i) === place)
+				: regionOf(issuers[0]!) === place;
+		};
+		for (const c of all) {
+			this.#unitOf.set(c.id, unitById.get(c.id)!);
+			this.#places.set(c.id, new Set([...(c.issuers ?? []).map(regionOf), ...(c.aliases ?? [])]));
+		}
 		for (const c of all) {
 			const years = [c, ...(c.eras ?? []).map((e) => index.get(e.id))].flatMap((e) =>
 				e ? [e.validFrom ?? -Infinity, e.validTo ?? Infinity] : []
@@ -854,6 +888,107 @@ export class CurrencyNames {
 		return found.size === 1 ? [...found][0] : undefined;
 	}
 
+	/** `key` as the unit some currency's name ends in ("escudos" as "escudo"). */
+	#unit(key: string): string | undefined {
+		return [key, singular(key), key.replace(/s$/, ''), key.replace(/es$/, '')].find(
+			(k) => k !== undefined && k !== 'money' && this.#units.has(k)
+		);
+	}
+
+	/**
+	 * "Portugal's escudo": the currency of that place and unit in use in the sentence's years, or
+	 * else in the page's. A place's own comes before one it shared ("Costa Rica's peso", not the
+	 * Central American one). Nothing where more than one is left.
+	 */
+	#owned(
+		unit: string,
+		before: string,
+		sentence: () => string,
+		about: readonly CurrencyId[]
+	): CurrencyId | undefined {
+		const m = OWNED.exec(before);
+		// Not "the Federal Reserve Bank of China's yuan".
+		if (!m || /^of$/i.test(m[1] ?? '')) return undefined;
+		const owner = m[2]!.replace(NOT_OWNER, '');
+		const all = [...this.#unitOf]
+			.filter(([id, u]) => u === unit && this.#places.get(id)!.has(owner))
+			.map(([id]) => id);
+		// Its issuer's, before one only found by that place's name: Ireland's pound, not sterling.
+		const issued = all.filter((id) => this.#issuedBy(id, owner));
+		let left = issued.length ? issued : all;
+		if (!left.length) return undefined;
+		const years = yearsIn(sentence()).map((y) => y.year);
+		if (years.length) left = left.filter((id) => years.some((y) => this.#fits(id, y, 1)));
+		const narrow = (keep: (id: CurrencyId) => boolean) => {
+			const kept = left.filter(keep);
+			if (kept.length) left = kept;
+		};
+		if (left.length > 1) narrow((id) => this.#issuers(id).length === 1);
+		if (left.length > 1 && !years.length)
+			narrow((id) => {
+				const [a, b] = this.#span.get(id) ?? [-Infinity, Infinity];
+				return about.every((p) => {
+					const [from, to] = this.#span.get(this.#entry(p)) ?? [-Infinity, Infinity];
+					return a <= to && b >= from;
+				});
+			});
+		if (left.length > 1) narrow((id) => about.includes(id));
+		return left.length === 1 ? left[0] : undefined;
+	}
+
+	/**
+	 * "1,000 old dinars to 1 new dinar": the two sides of a changeover the lineage records, near the
+	 * currencies the text is about. By the sentence's year, or the only one there is.
+	 */
+	#turn(
+		unit: string,
+		before: string,
+		sentence: () => string,
+		near: readonly CurrencyId[],
+		except: CurrencyId | undefined
+	): CurrencyId | undefined {
+		const older = OLDER.test(before);
+		if (!older && !NEWER.test(before)) return undefined;
+		// "New" is often only an adjective: not without an "old" beside it.
+		const beside = /\b(?:old|previous|original)\s+["“]?(\p{L}+)/giu;
+		if (!older && ![...sentence().matchAll(beside)].some((m) => this.#unit(keyFor(m[1]!)) === unit))
+			return undefined;
+		const about = [...near, ...(except === undefined ? [] : [except])].map(this.#entry);
+		const same = this.#lineage().filter(
+			(l) => this.#unitOf.get(this.#entry(older ? l.from : l.to)) === unit
+		);
+		// The changeovers of the currencies named, and along the same unit's line from them.
+		const line = new Set(about);
+		for (let grew = true; grew;) {
+			grew = false;
+			for (const l of same) {
+				const [a, b] = [this.#entry(l.from), this.#entry(l.to)];
+				if (this.#unitOf.get(a) !== this.#unitOf.get(b) || line.has(a) === line.has(b)) continue;
+				line.add(a).add(b);
+				grew = true;
+			}
+		}
+		const pair =
+			near.length === 2 ? same.filter((l) => l.from === near[0] && l.to === near[1]) : [];
+		let turns = pair.length
+			? pair
+			: same.filter((l) =>
+					this.#unitOf.get(this.#entry(l.from)) === this.#unitOf.get(this.#entry(l.to))
+						? line.has(this.#entry(l.from)) && line.has(this.#entry(l.to))
+						: about.includes(this.#entry(older ? l.to : l.from))
+				);
+		const years = yearsIn(sentence()).map((y) => y.year);
+		if (years.length && !pair.length)
+			turns = turns.filter((l) =>
+				years.some((y) => Math.abs(y - Number(l.date?.slice(0, 4))) <= 1)
+			);
+		// The page's own where it covers both sides ("old manats" on the manat's page), so left plain.
+		const found = new Map(
+			turns.map((l) => (older ? l.from : l.to)).map((id) => [this.#entry(id), id])
+		);
+		return found.size === 1 ? [...found.values()][0] : undefined;
+	}
+
 	#at(
 		text: string,
 		words: Word[],
@@ -875,6 +1010,18 @@ export class CurrencyNames {
 				.slice(i, end + 1)
 				.map((w) => w.key)
 				.join(' ');
+			const unit = end === i ? this.#unit(key) : undefined;
+			if (unit !== undefined) {
+				const start = words[i]!.start;
+				const told = text.slice(Math.max(0, start - 90), start);
+				const after = text.slice(words[i]!.end);
+				const said = () => sentenceOf(text, start, words[i]!.end);
+				const about = [...near, ...(except === undefined ? [] : [except])];
+				const id = COMPOUND_UNIT.test(after)
+					? undefined
+					: (this.#owned(unit, told, said, about) ?? this.#turn(unit, told, said, near, except));
+				if (id !== undefined) return { id, count: 1 };
+			}
 			const other = WHERE_ABOUT[key];
 			const here = [except, ...near]
 				.map((id) => (id === undefined ? undefined : ON_PAGE[id]?.[key]))

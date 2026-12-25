@@ -24,6 +24,37 @@ describe('currencies named in text', () => {
 		]);
 	});
 
+	it('takes a unit after a place’s name as that place’s currency', () => {
+		expect(found('Portugal’s escudo of 1911 was 1,000 réis')).toEqual(['escudo=PTE']);
+		expect(found('Venice’s ducat copied Florence’s florin')).toEqual([
+			'ducat=X-XVD',
+			'florin=X-XFF'
+		]);
+		// By the sentence's years, and a place's own before one it shared.
+		expect(found('Trinidad’s dollar of 1798–1814')).toEqual(['dollar=X-TTS']);
+		expect(found('Rwanda’s own franc had come on 24 April', ['X-XRU', 'BIF'])).toEqual([
+			'franc=RWF'
+		]);
+		// Not sterling, nor a unit that belongs to something else.
+		expect(found('Ireland’s pound had been at par since about 1210')).toEqual([]);
+		expect(found('the Federal Reserve Bank of China’s yuan')).toEqual([]);
+		expect(found('Argentina’s peso fuerte')).not.toContain('peso=ARS');
+	});
+
+	it('takes “the old” and “the new” by the changeover the lineage records', () => {
+		expect(found('replaced the hyperinflated old shekel at 1000:1', [], 'ILS')).toEqual([
+			'shekel=ILR'
+		]);
+		expect(found('on 1 January 1995, 10,000 old złoty became one new złoty', [], 'X-PLL')).toEqual([
+			'złoty=PLZ',
+			'złoty=PLN'
+		]);
+		expect(found('replacing the old peso in 1960', [], 'CLE')).toEqual(['peso=X-CLS']);
+		// One page covers both sides: plain, not the Wallachian leu.
+		expect(found('worth 20,000 old lei', [], 'X-ROE')).toEqual([]);
+		expect(found('5,000 old manats to 1 new manat', [], 'TMT')).toEqual([]);
+	});
+
 	it('takes the one the page’s currency is known to have replaced', () => {
 		// Réunion's franc also ended about then, and Colombia's paper peso in 1905.
 		expect(found('which in turn replaced the CFA franc at 5 francs', [], 'MRO')).toEqual([
