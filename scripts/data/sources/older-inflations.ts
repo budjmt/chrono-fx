@@ -367,15 +367,34 @@ export const CN_RATES: CuratedRates[] = [
 // ── Yearly rates ──────────────────────────────────────────────────────────────
 
 /**
- * Guinea-Bissau's official rate and what the parallel market asked over it (%): World Bank, Program
- * Completion Report on the Reconstruction Import Credits and the first adjustment credit (1992),
- * table 1, p. 21. The official averages are the BIS's.
+ * Guinea-Bissau's official rate (the BIS's averages) and what the parallel market asked over it (%).
+ *
+ * - 1987–90: World Bank, Program Completion Report on the Reconstruction Import Credits and the first
+ *   adjustment credit (1992), table 1, p. 21. Its text (p. 24) has other figures, 68% in 1987 and under
+ *   20% in 1989 and 1990; the table is used.
+ * - 1986, 1991 and 1992: CEsA, Documento de Trabalho 64 (2002), table IV, p. 12, "Diferencial
+ *   oficial/paralelo da taxa de câmbio", read on the page image. It names no source and doesn't say
+ *   whether they are averages; 1993's is for five months. It agrees with the World Bank in 1989 (34.0
+ *   and 33.8), and in 1986 with the devaluation of May 1987, from 253 to 650 "to eliminate the
+ *   difference".
+ * - 1984 and 1985: World Bank, 6361-GUB (1987), para. 1.6, "unchanged at about 3-to-1", and annex I,
+ *   I.20, "three times weaker than the official rate".
  */
-const GW_MARKET: [Year, official: number, premium: number][] = [
-	[1987, 559.008, 41.1],
-	[1988, 1109.71, 21.8],
-	[1989, 1810.15, 33.8],
-	[1990, 2185.46, 23.1]
+const GW_MARKET: [
+	Year,
+	official: number,
+	premium: number,
+	source: 'wb-gnb-1987' | 'wb-gnb-1992' | 'cesa-64-2002'
+][] = [
+	[1984, 104.561, 200, 'wb-gnb-1987'],
+	[1985, 159.267, 200, 'wb-gnb-1987'],
+	[1986, 203.628, 170, 'cesa-64-2002'],
+	[1987, 559.008, 41.1, 'wb-gnb-1992'],
+	[1988, 1109.71, 21.8, 'wb-gnb-1992'],
+	[1989, 1810.15, 33.8, 'wb-gnb-1992'],
+	[1990, 2185.46, 23.1, 'wb-gnb-1992'],
+	[1991, 3658.61, 22, 'cesa-64-2002'],
+	[1992, 6933.91, 8.1, 'cesa-64-2002']
 ];
 
 const BLACK_MARKET_VE = 'The black market’s average for the year. The official rate was far lower';
@@ -436,15 +455,25 @@ export const INFLATION_FX: {
 		area,
 		note: 'The average of the twelve months’ New York rates. The rate moved so far within the year that a month is a better guide.'
 	})),
-	...GW_MARKET.map(([year, official, premium]) => ({
-		id: 'GWP',
-		year,
-		value: official * (1 + premium / 100),
-		source: 'wb-gnb-1992',
-		tier: year === 1987 ? ('D' as const) : ('C' as const),
-		area: 'GW',
-		note: `The parallel market’s rate: the official average, ${official.toLocaleString('en', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}, plus the ${premium}% more that the World Bank says a dollar cost there.`
-	})),
+	...GW_MARKET.map(([year, official, premium, source]) => {
+		const rate = official.toLocaleString('en', {
+			maximumFractionDigits: 1,
+			minimumFractionDigits: 1
+		});
+		const above =
+			source === 'wb-gnb-1987'
+				? 'times about three, which is how much weaker the World Bank says the peso was there. In 1986 it was 2.7 times weaker'
+				: `plus the ${premium}% more that ${source === 'wb-gnb-1992' ? 'the World Bank' : 'a Lisbon study (CEsA, 2002)'} says a dollar cost there`;
+		return {
+			id: 'GWP',
+			year,
+			value: official * (1 + premium / 100),
+			source,
+			tier: year <= 1985 || year === 1987 ? ('D' as const) : ('C' as const),
+			area: 'GW',
+			note: `The parallel market’s rate: the official average, ${rate}, ${above}.`
+		};
+	}),
 	// Harvard Growth Lab (2016), table B5.1, p. 30, "Average black market exchange rate VEF/USD" and
 	// "Average strongest official FX exchange rate VEF/USD"; read on the page image, 2026-12-24.
 	...(

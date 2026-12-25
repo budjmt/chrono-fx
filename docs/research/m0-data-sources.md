@@ -3281,6 +3281,12 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
     For 2007 the IMF prints +10,453% (09/139, p. 19); the national office's months give the app's +24,411%.
   - **Guinea-Bissau:** World Bank 3529-GUB (1982), vol. 1, p. iv, "Consumer Price Index (1976=100)", 98.0, 100.0, 109.5, 116.0, 140.6 and 221.0 for
     1975–80; and report 10824 (1992), table 1, p. 21, "Parallel Rate Diff. w.r.t. Official (%)". Figures cited.
+  - **Guinea-Bissau's parallel rate 1984–92:** the official average times the gap. 1984 and 1985: three times (World Bank 6361-GUB, 1987, para. 1.6, "kept the differential between parallel market and official exchange rates
+    unchanged at about 3-to-1", and annex I, para. I.20, "In 1985 the unofficial exchange rate vis-a-vis the U.S. dollar was estimated to be three times weaker than the official rate"), D. 1986, 1991 and 1992: 170.0, 22.0 and 8.1% (Costa,
+    Moreira and Proença 2002, [CEsA working paper 64](https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf), table IV, p. 12, "Diferencial oficial/paralelo da taxa de cambio", read on the page image), C. The table names no source and doesn't say if its figures are
+    averages; they are per cent over the official rate, as p. 12 speaks of "valores duplos ou triplos dos oficiais". It has 34.0 for 1989 (World Bank: 33.8) and 5.1 for five months of 1993, so 1993 goes back to the official rate with a jump of about 5%. The World Bank's table for 1987–90 is
+    kept, though the same report's text (p. 24) says 68% for 1987 and "less than 20 percent" for 1989 and 1990. In May 1987 the peso went from 253 to 650 "to eliminate the difference", 157%, near 1986's 170. 1978–83 stay official: there is only 1 to 5 for 1980. The paper states no terms, and
+    the site says "Copyright © CESA"; figures are cited.
   - **Hungary:** Marton (2012), table 3, p. 381; Danyi's cost of living with rent, 58.35, 58.41 and 58.45 at the ends of April–June
     1945, times 105/79.8 (derived; D).
   - **Yugoslavia 1987–89:** Rocha (1991), World Bank WPS 752, figure 8, p. 24, read off the scan by eye to about a point. The years rise
@@ -3308,7 +3314,6 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   pesos to the US gold dollar, C (Úbeda y Delgado 1878, pp. 90–91).
 
 - **Corrections from the audit of 2026-12-24:** Poland's 1921 is the mean of its twelve months in New York, 2,023 marks (derived; D, as the marka was collapsing), in place of Clio Infra's 1,124.
-  Guinea-Bissau's 1986 and 1991 now say that the years between are the parallel market's, and 1991 is C, not A: the premium was 23.1% in 1990 and no later figure was found.
   Morocco's mithqal about 1808 has a range up to a whole dollar, from a sum in Jackson (1809) at 10 ounces to the dollar, and 1879, a midpoint from one consul's letter, is C.
 
 ## Digital assets (2026-12-24, R-148)

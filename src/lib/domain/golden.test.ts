@@ -1249,7 +1249,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// World Bank report 3529-GUB (1982), para. 2.26, and the CIA Factbooks of 1995 and 1999.
 		near(at(gwp, 1976)!, 30.22, 0.001);
 		near(at(gwp, 1980)!, 33.81, 0.001);
-		near(at(gwp, 1991)!, 3658.6, 0.001);
+		near(at(gwp, 1994)!, 12892, 0.001); // 1984–92 are the parallel market’s (R-028)
 		// 1987–90 at the parallel market's rate, 23.1% over the official 2,185.46 in 1990 (World Bank 1992, p. 21).
 		near(at(gwp, 1990)!, 2185.46 * 1.231, 0.001);
 		near(at(gwp, 1988)!, 1351.6, 0.001);
@@ -2875,15 +2875,26 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(pl, 1923)).toBe('D');
 	});
 
-	it('says where Guinea-Bissau’s rate goes from official to parallel and back (R-029)', () => {
-		for (const [y, text] of [
-			[1986, 'From 1987 to 1990 the app has the parallel market’s'],
-			[1991, 'The official rate again']
+	it('takes Guinea-Bissau’s parallel rate for 1984–92 and says where it starts and ends (R-028)', () => {
+		for (const [y, value, tier] of [
+			[1984, 313.683, 'D'],
+			[1985, 477.801, 'D'],
+			[1986, 549.796, 'C'],
+			[1987, 788.76, 'D'],
+			[1990, 2690.3, 'C'],
+			[1991, 4463.5, 'C'],
+			[1992, 7495.56, 'C'],
+			[1993, 10_081.9, 'B']
 		] as const) {
 			const r = run(1, 'USD', y, 'GWP', y);
-			expect(r).toMatchObject({ ok: true, tier: 'C' });
-			expect(JSON.stringify(r)).toContain(text);
+			near(amount(r), value, 0.001);
+			expect(r).toMatchObject({ tier });
 		}
+		for (const [y, text] of [
+			[1983, 'From 1984 to 1992 the app has the parallel market’s'],
+			[1993, 'The official rate again']
+		] as const)
+			expect(JSON.stringify(run(1, 'USD', y, 'GWP', y))).toContain(text);
 	});
 
 	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {

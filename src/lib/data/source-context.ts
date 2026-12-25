@@ -2312,6 +2312,18 @@ export const CONTEXT: Record<
 		context:
 			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate, 1987 to 1990, applied to the official average.'
 	},
+	'wb-gnb-1987': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'How much weaker Guinea-Bissau’s peso was on the parallel market than at the official rate in 1984 and 1985, about three times, applied to the official average.'
+	},
+	'cesa-64-2002': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate in 1986, 1991 and 1992, applied to the official average. The study doesn’t say where its figures come from; its 1989 agrees with the World Bank’s.'
+	},
 	'wfp-market-years': {
 		group: 'fx',
 		tier: 'C',

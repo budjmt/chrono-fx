@@ -5890,6 +5890,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'http://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt'
 		}
 	},
+	'wb-gnb-1987': {
+		id: 'wb-gnb-1987',
+		name: 'World Bank, Guinea-Bissau: A prescription for comprehensive adjustment (1987)',
+		url: 'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt',
+		license: 'World Bank report; figures cited',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1987',
+			title: 'Guinea-Bissau: A prescription for comprehensive adjustment (6361-GUB)',
+			detail: 'paras. 1.6 and I.20',
+			url: 'https://documents.worldbank.org/curated/en/274641468251712417/text/multi0page.txt'
+		}
+	},
+	'cesa-64-2002': {
+		id: 'cesa-64-2002',
+		name: 'CEsA, Documento de Trabalho 64: living standards in Bissau (2002)',
+		url: 'https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf',
+		license: 'The paper states no terms; the site is © CEsA. Figures cited',
+		ref: {
+			type: 'report',
+			author: 'Costa, F., Moreira, A., & Proença, C. S.',
+			date: '2002',
+			title:
+				'A metodologia do estudo da pobreza através da evolução dos níveis de vida, Bissau 1986/1991',
+			container: 'CEsA, Documento de Trabalho 64',
+			detail: 'table IV, p. 12',
+			url: 'https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf'
+		}
+	},
 	'wfp-market-years': {
 		id: 'wfp-market-years',
 		name: 'World Food Programme, food prices (exchange rate, unofficial): yearly averages',
