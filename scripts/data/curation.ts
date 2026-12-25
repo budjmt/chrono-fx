@@ -4267,6 +4267,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZB',
 		to: 'XAG',
+		ratio: 31.1034768 / (3.36 * 0.96),
+		years: [1789, 1812],
+		tier: 'D',
+		note: 'Derived from the coin of the reform of 1785: 3.36 g, 96% silver. A traveller of 1820 wrote that the khan of the time kept to his father’s good coin. No rate dated in these years was found.',
+		cite: read(
+			'Davidovich, E. A., Rtveladze, E. V. and Moosvi, S. (2003). Monetary systems and prices. In History of Civilizations of Central Asia, vol. V. Paris: UNESCO, p. 447–448',
+			'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+			'This was the weight of a dirham – 3.36 g'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'XAG',
 		ratio: 31.1034768 / 3.42,
 		years: [1813, 1819],
 		tier: 'D',
@@ -4740,6 +4753,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
+		ratio: 5,
+		years: [1843, 1849],
+		tier: 'D',
+		note: 'Derived from 20 kopeks in silver, between the white tenga’s 18¾ of 1842 and the 21.7 of about 1850. The figures to 1842 are for the smaller black tenga, so the step from 1842 is a change of coin, not a rise. No rate dated in these years was found.',
+		cite: read(
+			'Basiner, Th. F. J. (1848). Naturwissenschaftliche Reise durch die Kirgisensteppe nach Chiwa. St. Petersburg, p. 244',
+			'https://archive.org/details/beitrgezurkennt00wrangoog',
+			'Ak-tänga oder Sitscherik, eine Silbermünze = ¾ Abbas oder 18¾ K. S.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
 		ratio: 16 / 3.465,
 		years: [1850, 1850],
 		tier: 'C',
@@ -5058,6 +5084,20 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 5,
+		years: [1920, 1920],
+		// D like the ruble's own, as in 1918–19.
+		tier: 'D',
+		note: 'Derived from 5 tenga to the ruble, as on the khanate’s copper coins of 1919: 3 rubles, 15 tenga. The issues went on in 1920, in rubles, and the khanate fell in February. The ruble lost most of its value in the year, so an average says little about any one day.',
+		cite: read(
+			'Юровский, Л. Н. (1928). Денежная политика советской власти (1917–1927), p. 173',
+			'https://archive.org/details/jurovskijlndenezhnajapolitikasovetskoj8',
+			'эти выпуски продолжались в 1920 и 1921 гг.'
+		)
+	},
+	{
 		id: 'X-UZQ',
 		to: 'XAG',
 		ratio: 31.1034768 / ((3.42 * 21) / 150),
@@ -5068,6 +5108,19 @@ export const FX_PEGS: Peg[] = [
 			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 326',
 			'https://archive.org/details/jstor-25207596',
 			'A gold tila of Bokhara sells at Kokan for 150 tangas, the coin of the country, which is a copper coin washed or plated with silver'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'XAG',
+		ratio: 31.1034768 / 3.7,
+		years: [1822, 1828],
+		tier: 'D',
+		note: 'Derived from 3.7 g of silver, between two figures for the silver coin of Umar Khan, struck from near the end of his reign in 1822: about 3.35 g at 21 to a gold tilla, and 4.0 to 4.6 g by its weight.',
+		cite: read(
+			'Davidovich, E. A., Rtveladze, E. V. and Moosvi, S. (2003). Monetary systems and prices. In History of Civilizations of Central Asia, vol. V. Paris: UNESCO, p. 449–450',
+			'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+			'high-quality silver tangas, weighing 4.0–4.6 g'
 		)
 	},
 	{

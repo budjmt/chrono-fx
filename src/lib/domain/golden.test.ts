@@ -2589,6 +2589,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(kopeks('X-UZB', 1893), 18, 1e-4);
 		near(kopeks('X-UZV', 1902), 19.5, 1e-4);
 		near(kopeks('X-UZV', 1918), 20, 1e-4);
+		near(kopeks('X-UZV', 1920), 20, 1e-4);
+		expect(usd('X-UZV', 1920)).toMatchObject({ tier: 'D' });
 		near(kopeks('X-UZB', 1916), 15, 1e-4);
 		near(kopeks('X-UZB', 1896), 16, 1e-4);
 		near(of('X-UZB', 1918) / of('X-RUE', 1918), 6.67, 1e-3); // Salimbek: 100 rubles, 667 tenga
@@ -2608,6 +2610,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-UZB', 1862, 20, 'D'],
 			['X-UZQ', 1850, 20, 'C'],
 			['X-UZQ', 1860, 20, 'D'],
+			['X-UZV', 1843, 20, 'D'], // the white tenga, after the black one's 12½
+			['X-UZV', 1849, 20, 'D'],
 			['X-UZV', 1850, 346.5 / 16, 'C'],
 			['X-UZV', 1855, 21, 'D'],
 			['X-UZV', 1860, 20, 'D'],
@@ -2637,7 +2641,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-UZB', 1919, 'XAG', 1919, 'cti')) * 31.1034768, 2.88 * 0.04, 1e-3);
 		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
 		none('X-UZB', 1920);
-		none('X-UZV', 1845);
 		none('X-UZQ', 1820); // between the plated coin and the silver one
 		// White at Saigon, Crawfurd's assayed ingot and Meyendorff at Bukhara; grams of silver to the coin.
 		for (const [id, y, grams, tier] of [
@@ -2645,8 +2648,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-VNQ', 1821, 24.04 / 1.9, 'D'],
 			['X-VNQ', 1822, 13.392, 'C'],
 			// Izzet Ullah in 1813: 21 tenga to the tilla at Bukhara, 150 of plated copper at Kokand.
+			['X-UZB', 1789, 3.36 * 0.96, 'D'],
+			['X-UZB', 1812, 3.36 * 0.96, 'D'],
 			['X-UZB', 1813, 3.42, 'D'],
 			['X-UZQ', 1813, (3.42 * 21) / 150, 'D'],
+			['X-UZQ', 1822, 3.7, 'D'],
+			['X-UZQ', 1828, 3.7, 'D'],
 			['X-UZQ', 1829, 3.14, 'D'],
 			['X-UZQ', 1840, 3.14, 'D'],
 			['X-UZB', 1827, 3.5, 'D'],
