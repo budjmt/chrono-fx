@@ -12331,6 +12331,66 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-123
+	'X-BCF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Bulletin officiel du Congo belge, 1950, p. 480',
+			'https://www.kaowarsom.be/documents/BOC/BOC1950.pdf',
+			'trois mille sept cent cinquante francs (3.750 fr.) pour la première année'
+		)
+	},
+	// R-123
+	'X-FRR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Vilmorin-Andrieux (Paris), plant catalogue, 1939',
+			'https://archive.org/details/Vilmorin1939P/page/n3',
+			['12 fr.', '24 fr.', '45 fr.', '90 fr.']
+		)
+	},
+	// R-123
+	'X-EEM': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Eesti Pank (Tallinn), annual report for 1922, p. 3',
+			'https://archive.org/details/annualreportofee1922eest/page/n4',
+			'Loans to the amount of Emk. 3053 millions'
+		)
+	},
+	// R-123
+	'X-OTL': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Annuaire oriental (Constantinople), 1907, p. 309',
+			'https://archive.org/details/annuaireoriental1907/page/n146',
+			'la proportion de l’annuité accordée aux Lots Turcs correspondant à cet intérêt, soit Ltq. 243,000'
+		)
+	},
+	// R-123
+	'X-ATC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Dahlienbauer (Vienna), catalogue, spring 1931, p. 2',
+			'https://archive.org/details/CAT109917020378207426/page/n3',
+			['Jungpflanze S 3.–', 'Knolle S 6.–']
+		)
+	},
+	// R-123
+	ADP: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Consell General d’Andorra, customs-fraud law, 1996, p. 1',
+			'https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-contra-el-frau-en-materia-duanera.pdf',
+			'donen lloc a la imposició d’una sanció de 10.000 PTA'
+		)
+	},
+	// R-123
 	ARL: {
 		position: 'before',
 		space: true,
@@ -20059,6 +20119,120 @@ export const CITED_SYMBOLS: Record<
 			'https://edition.mv/business/43171',
 			'Up to MVR 10,000 for a first offence'
 		)
+	},
+	// R-123
+	ADP: {
+		symbol: 'PTA',
+		cite: read(
+			'Consell General d’Andorra, customs-fraud law, 1996, p. 1',
+			'https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-contra-el-frau-en-materia-duanera.pdf',
+			'donen lloc a la imposició d’una sanció de 10.000 PTA'
+		),
+		also: [
+			read(
+				'Consell General d’Andorra, law on fees of the trade mark office, 1995, p. 1',
+				'https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-de-taxes-de-loficina-de-marques.pdf',
+				'3 classes de la classificació de Niça: 20.000 PTA'
+			),
+			read(
+				'Consell General d’Andorra, law on the vehicle tax, 1994, p. 2',
+				'https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-de-la-taxa-sobre-la-tinenca-de-vehicles.pdf/at_download/file',
+				'multa de 1.000 a 5.000 PTA'
+			)
+		]
+	},
+	// R-123
+	'X-ATC': {
+		symbol: 'S',
+		cite: read(
+			'Dahlienbauer (Vienna), catalogue, spring 1931, p. 2',
+			'https://archive.org/details/CAT109917020378207426/page/n3',
+			['Jungpflanze S 3.–', 'Knolle S 6.–']
+		),
+		also: [
+			read(
+				'Dahlienbauer (Vienna), price list, spring 1934',
+				'https://archive.org/details/CAT109917020377907426/page/n3',
+				'Nur in Jungpflanzen S 8.—'
+			),
+			read(
+				'Roman & Linhart (Vienna), seed price list, spring 1935, p. 20',
+				'https://archive.org/details/CAT109917020478207426/page/n23',
+				['100 Stangen S 11.—', '10 Stangen S 1.50']
+			)
+		]
+	},
+	// R-123
+	'X-OTL': {
+		symbol: 'Ltq.',
+		cite: read(
+			'Annuaire oriental (Constantinople), 1907, p. 309',
+			'https://archive.org/details/annuaireoriental1907/page/n146',
+			'la proportion de l’annuité accordée aux Lots Turcs correspondant à cet intérêt, soit Ltq. 243,000'
+		),
+		also: [
+			read(
+				'Imperial Ottoman Bank (Constantinople), examination questions, 1906',
+				'https://archive.org/details/recueildesquest00bankgoog/page/n7',
+				'Montant du crédit en compte courant : Ltq. 10.000'
+			),
+			read(
+				'Le Kémalisme devant les Alliés (Constantinople, 1922)',
+				'https://archive.org/details/kemalismedeva00pail/page/n78',
+				'de 15 à 20.000 Ltqs au minimum'
+			),
+			read(
+				'Report on the lazaret of Beirut (Constantinople, 1906), p. 40',
+				'https://archive.org/details/b3218430x/page/n59',
+				'Les sommes de LT. 660 et LT. 140'
+			)
+		],
+		note: '“LT.” is also found.'
+	},
+	// R-123
+	'X-EEM': {
+		symbol: 'Emk.',
+		cite: read(
+			'Eesti Pank (Tallinn), annual report for 1922, p. 3',
+			'https://archive.org/details/annualreportofee1922eest/page/n4',
+			'Loans to the amount of Emk. 3053 millions'
+		)
+	},
+	// R-123
+	'X-FRR': {
+		symbol: 'fr.',
+		cite: read(
+			'Vilmorin-Andrieux (Paris), plant catalogue, 1939',
+			'https://archive.org/details/Vilmorin1939P/page/n3',
+			['12 fr.', '24 fr.', '45 fr.', '90 fr.']
+		),
+		also: [
+			read(
+				'Vilmorin-Andrieux (Paris), bulb catalogue, 1924, p. 8',
+				'https://archive.org/details/Vilmorin1924ogn/page/n9',
+				['6 variétés à fleur de Cactus, à notre choix', '8 fr.']
+			),
+			read(
+				'Muséum national d’histoire naturelle (Paris), list of its journals, 1936',
+				'https://archive.org/details/memoiresdumuseu2musef/page/n1',
+				'Un vol. par an, 200 fr.'
+			)
+		]
+	},
+	// R-123
+	'X-BCF': {
+		symbol: 'fr.',
+		cite: read(
+			'Bulletin officiel du Congo belge, 1950, p. 480',
+			'https://www.kaowarsom.be/documents/BOC/BOC1950.pdf',
+			'trois mille sept cent cinquante francs (3.750 fr.) pour la première année'
+		),
+		also: read(
+			'Bulletin officiel du Congo belge, 1930, p. 114',
+			'https://www.kaowarsom.be/documents/BOC/BOC1930.pdf',
+			'60 c., 1 fr. 1 fr. 75, 3 frs. 50'
+		),
+		note: '“frs.” is also found.'
 	}
 };
 

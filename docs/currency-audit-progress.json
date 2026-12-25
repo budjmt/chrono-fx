@@ -1,23 +1,39 @@
 {
 	"symbol_counts": {
-		"unchecked": 33,
-		"verified": 340,
-		"uncertain": 83
+		"uncertain": 85,
+		"verified": 344,
+		"unchecked": 27
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
 		{
-			"id": "symbol:ADP:ptas.",
+			"id": "symbol:ADP:PTA",
 			"kind": "symbol",
 			"currency": "ADP",
 			"country": "AD",
 			"name": "Andorran Peseta",
-			"symbol": "ptas.",
+			"symbol": "PTA",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-contra-el-frau-en-materia-duanera.pdf",
+					"written": "10.000 PTA",
+					"quote": "donen lloc a la imposició d’una sanció de 10.000 PTA"
+				},
+				{
+					"url": "https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-de-taxes-de-loficina-de-marques.pdf",
+					"written": "20.000 PTA",
+					"quote": "3 classes de la classificació de Niça: 20.000 PTA"
+				},
+				{
+					"url": "https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-de-la-taxa-sobre-la-tinenca-de-vehicles.pdf/at_download/file",
+					"written": "5.000 PTA",
+					"quote": "multa de 1.000 a 5.000 PTA"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -9159,7 +9175,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://web.archive.org/web/20000611140234/http://www.cp.pt/",
@@ -9170,9 +9186,14 @@
 					"url": "https://archive.org/details/populaesindgena00dini/page/n737",
 					"written": "20$00",
 					"quote": "causas cujo valor não exceda a 20$00"
+				},
+				{
+					"url": "https://files.diariodarepublica.pt/gratuitos/1s/1999/02/041b00.pdf",
+					"written": "30 000$00",
+					"quote": "Contrato anual (envio mensal) 30 000$00"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"$00": [
 					{
@@ -12433,9 +12454,25 @@
 			"symbol": "S",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/CAT109917020378207426/page/n3",
+					"written": "S 3.",
+					"quote": "Jungpflanze S 3.– … Knolle S 6.–"
+				},
+				{
+					"url": "https://archive.org/details/CAT109917020377907426/page/n3",
+					"written": "S 8.",
+					"quote": "Nur in Jungpflanzen S 8.—"
+				},
+				{
+					"url": "https://archive.org/details/CAT109917020478207426/page/n23",
+					"written": "100 S",
+					"quote": "100 Stangen S 11.— … 10 Stangen S 1.50"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12469,17 +12506,28 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-BCF:F",
+			"id": "symbol:X-BCF:fr.",
 			"kind": "symbol",
 			"currency": "X-BCF",
 			"country": "CD",
 			"name": "Belgian Congo franc",
-			"symbol": "F",
+			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.kaowarsom.be/documents/BOC/BOC1950.pdf",
+					"written": "3.750 fr.",
+					"quote": "trois mille sept cent cinquante francs (3.750 fr.) pour la première année"
+				},
+				{
+					"url": "https://www.kaowarsom.be/documents/BOC/BOC1930.pdf",
+					"written": "1 fr.",
+					"quote": "60 c., 1 fr. 1 fr. 75, 3 frs. 50"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12814,17 +12862,23 @@
 			}
 		},
 		{
-			"id": "symbol:X-EEM:EEM",
+			"id": "symbol:X-EEM:Emk.",
 			"kind": "symbol",
 			"currency": "X-EEM",
 			"country": "EE",
 			"name": "Estonian mark",
-			"symbol": "EEM",
+			"symbol": "Emk.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/annualreportofee1922eest/page/n4",
+					"written": "Emk. 3053",
+					"quote": "Loans to the amount of Emk. 3053 millions"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -12883,17 +12937,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-FRR:F",
+			"id": "symbol:X-FRR:fr.",
 			"kind": "symbol",
 			"currency": "X-FRR",
 			"country": "FR",
 			"name": "French franc (1795–1959)",
-			"symbol": "F",
+			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/Vilmorin1939P/page/n3",
+					"written": "12 fr.",
+					"quote": "12 fr. … 24 fr. … 45 fr. … 90 fr."
+				},
+				{
+					"url": "https://archive.org/details/Vilmorin1924ogn/page/n9",
+					"written": "8 fr.",
+					"quote": "6 variétés à fleur de Cactus, à notre choix … 8 fr."
+				},
+				{
+					"url": "https://archive.org/details/memoiresdumuseu2musef/page/n1",
+					"written": "200 fr.",
+					"quote": "Un vol. par an, 200 fr."
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13497,18 +13567,42 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-OTL:L.T.",
+			"id": "symbol:X-OTL:Ltq.",
 			"kind": "symbol",
 			"currency": "X-OTL",
 			"country": "TR",
 			"name": "Ottoman lira",
-			"symbol": "L.T.",
+			"symbol": "Ltq.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/annuaireoriental1907/page/n146",
+					"written": "Ltq. 243,000",
+					"quote": "la proportion de l’annuité accordée aux Lots Turcs correspondant à cet intérêt, soit Ltq. 243,000"
+				},
+				{
+					"url": "https://archive.org/details/recueildesquest00bankgoog/page/n7",
+					"written": "Ltq. 10.000",
+					"quote": "Montant du crédit en compte courant : Ltq. 10.000"
+				},
+				{
+					"url": "https://archive.org/details/kemalismedeva00pail/page/n78",
+					"written": "Ltq.",
+					"quote": "de 15 à 20.000 Ltqs au minimum"
+				}
+			],
+			"status": "verified",
+			"written_instead": {
+				"LT.": [
+					{
+						"url": "https://archive.org/details/b3218430x/page/n59",
+						"written": "LT. 660",
+						"quote": "Les sommes de LT. 660 et LT. 140"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-PAP:£P",
