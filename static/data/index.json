@@ -9,8 +9,8 @@
 			"bytes": 1052611
 		},
 		"core/history.json": {
-			"version": "history-b8d3971e36e4",
-			"bytes": 6693978
+			"version": "history-5946f138e340",
+			"bytes": 6702655
 		},
 		"core/household.json": {
 			"version": "household-6165f93a5c37",
@@ -21,8 +21,8 @@
 			"bytes": 158924
 		},
 		"core/summary.json": {
-			"version": "summary-654f0c0e6d59",
-			"bytes": 252748
+			"version": "summary-92322498026b",
+			"bytes": 253116
 		}
 	}
 }

@@ -775,7 +775,14 @@ schedules.
 - **Still open:** [the list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv), with what was found for each. Chile, Madagascar, Norway, Greece, Romania's leu of 1947 and the CFA and CFP francs are now filled.
 - **Peru 1915–18, Ecuador 1914–20 and Venezuela 1918–19** came in with R-136.
 - **Dead end:** Iceland 1922–25 in [Economic Statistics, October 1979](https://timarit.is/page/8042231). Read in a browser on 2026-12-24: its table of exchange rates (p. 17) starts in 1972. The issue of November 1993 (p. 20) wasn’t opened.
-- **Not found:** Venezuela 1915–17, Serbia 1914–20, Romania 1915–18, Austria-Hungary 1918, Hungary 1919–20, Estonia 1918–20 and Morocco 1914–20.
+
+**A second pass over that list, 2026-12-24, Claude Code** (commit `R-014: 21 more years …`): 21 more years in 11 currencies, and Romania's 1941 moved from 103 to 201 lei. Evidence: m0-data-sources.md, 2026-12-24, "More years of 1918–44". Every row of the list now says how it was filled or
+what was tried.
+
+- **Still open:** Venezuela 1915–17, Iceland 1922, Serbia 1914–18, Romania 1915–16, Estonia 1919, Morocco 1914–17 and 1920, Colombia's coin peso 1900–04 and Liberia's paper dollar 1900–07.
+- **Best leads, whose servers didn't answer:** the Reval stock exchange committee's report for 1919/20, pp. 85–87 (dspace.ut.ee), for Estonia; Denmark's _Statistisk Aarbog_ 1924–26 (dst.dk) for Iceland. Băicoianu's _Banca Națională în timpul ocupațiunii_ (1919) would date Romania's forced rates.
+- **To decide:** Austria's 1919 (80.6 kronen to the dollar) is New York's July to December only. Zurich's twelve months give 57.2 (Swiss yearbook 1919, p. 146; derived), as for Hungary. New York's rate is the direct one, so it was left.
+- **To check:** SEEMHN has 33.69 dinars to the dollar in Belgrade for 1920, and Norway's yearbook 26 (19.8% of par), perhaps for part of the year. Both have about 42 in 1921.
 
 **Second search, 2026-12-24, Claude Code:** Czechoslovakia's koruna in 1945 is filled (R-020). Austria's 10 schillings of 1945 should stay out: the BIS calls it "an arithmetical basis for
 the calculation of troops' pay" and says "no real rate of exchange yet exists" (16th report, printed p. 36). The other open rows of the list weren't searched again; most have only one day's or a nominal rate.

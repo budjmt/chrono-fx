@@ -6204,6 +6204,67 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/sim_federal-reserve-bulletin_1920-01_6_1'
 		}
 	},
+	'ch-stj-1918-20': {
+		id: 'ch-stj-1918-20',
+		name: 'Statistical yearbook of Switzerland, 1918–1920: exchange rates, monthly averages',
+		url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346115/master',
+		license:
+			'Swiss federal publication of 1919–1921 (Federal Statistical Office); figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Eidg. Statistisches Bureau',
+			date: '1919',
+			title: 'Statistisches Jahrbuch der Schweiz',
+			detail: '1918, p. 110; 1919, p. 146; 1920, p. 136',
+			url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346115/master'
+		}
+	},
+	'ssb-aarbok-1923-27': {
+		id: 'ssb-aarbok-1923-27',
+		name: 'Statistical yearbook of Norway, 1923–1927: the value of foreign currencies, percent of gold parity',
+		url: 'https://www.ssb.no/a/histstat/aarbok/',
+		license:
+			'Official publication of 1924–1927 (Statistics Norway); figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Det Statistiske Centralbyrå',
+			date: '1927',
+			title: 'Statistisk årbok for Kongeriket Norge',
+			detail: '1923, p. 274; 1924, p. 285; 1926–27, p. 236',
+			url: 'https://www.ssb.no/a/histstat/aarbok/1926-1927.pdf'
+		}
+	},
+	'karnups-lv': {
+		id: 'karnups-lv',
+		name: 'Karnups, Economic and financial developments in Latvia: roubles to the pound in Riga, 1919–1923',
+		url: 'https://www.bank.lv/images/stories/pielikumi/publikacijas/citaspublikacijas/Karnups_EN.pdf',
+		license: '© Latvijas Banka; figures measured on a chart, cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Karnups, V. P.',
+			title: 'Economic and financial developments in Latvia (1920–1940)',
+			detail: 'chart 1, p. 26, from the Latvian statistical yearbooks',
+			publisher: 'Latvijas Banka',
+			url: 'https://www.bank.lv/images/stories/pielikumi/publikacijas/citaspublikacijas/Karnups_EN.pdf'
+		}
+	},
+	'lon-course-1946': {
+		id: 'lon-course-1946',
+		name: 'League of Nations, The Course and Control of Inflation (1946): the litas’s first parity',
+		url: 'https://deriv.nls.uk/dcn23/1903/1716/190317167.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1946',
+			title:
+				'The Course and Control of Inflation: A Review of Monetary Experience in Europe after World War I',
+			detail: 'p. 123',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1903/1716/190317167.23.pdf'
+		}
+	},
 	'norges-bank-fx': {
 		id: 'norges-bank-fx',
 		name: 'Norges Bank, Historical exchange rates, yearly averages (from 1819)',

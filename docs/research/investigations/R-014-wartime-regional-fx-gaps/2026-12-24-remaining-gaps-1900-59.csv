@@ -1,30 +1,38 @@
 currency,years,status,best_source,what_was_found
-VEB,1915-1917,open,"Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts)","one figure seen in a search extract, 4.32 in April 1918, unread"
-ISJ,1922-1925,open,"Statistics Iceland: Official selling rates of foreign exchange 1922-81, in Economic Statistics (Central Bank of Iceland), October 1979 p. 19 and November 1993 p. 20, on timarit.is","needs a browser: timarit.is refuses scripts. Mid-June 1922 was 6.03 to the dollar; 22.15 to the pound from October 1925"
-BOL,1900-1904,open,"Historia monetaria de Bolivia vol. 2 (no rate given)","silver boliviano before the law of 30 November 1904"
-COP,1900-1904,open,not found,"paper money of the Thousand Days' War is listed separately; no rate for the coin peso"
-CUP,1900-1914,not a gap,,"no Cuban peso before 1915: the US dollar and Spanish and French coin circulated"
-X-ATK/X-AHK,1918,open,"Vienna and Zurich quotations, unread","New York quoted nothing from 11 April 1917 to June 1919"
-X-HUK,1919-1920,open,"Botos (2015) has the Zurich and Budapest rates of single months only","New York did not quote Budapest before 1921"
-X-RSN,1914-1920,open,not found,"SEEMHN ends in 1913; New York quoted Belgrade from July 1919, but for the dinar that followed"
-X-ROE,1915-1918 and 1942-1944,open,not found,"SEEMHN prints none"
-X-ROE,1947,keep empty,,"hyperinflation: no meaningful average"
-X-BCF,1915-1918,keep empty,,"the Congo's franc was not under the occupiers' rate used for Belgium's; no rate found"
-X-EEM,1918-1920,open,not found,"the League's figures begin in 1921"
-X-LVU,1920-1921,open,not found,"the League's monthly table begins in 1922"
-X-LTS,1922,open,"par of 10 to the dollar only","begun in October 1922; the League's months start in November 1923"
-X-LTS/X-LUR,1941,open,not found,
-X-PLM,1917-1918 and 1923,keep empty,,"no rate; and hyperinflation in 1923"
-X-MAR,1914-1920,open,not found,"the peg at 5 French francs ended with the war"
+VEB,1915-1917,open,Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts),"4.32 in April 1918 on a collectors’ site, unread. Norway’s yearbook starts Venezuela in 1921; the Federal Reserve’s 1943 table and searches in Spanish have nothing for these years"
+ISJ,1922,open,"Statistisk Aarbog (Denmark) 1924-26, dst.dk/pubfile/13804/hel: the server did not answer on 2026-12-24","one day only: mid-June, 6.03 to the dollar"
+ISJ,1923-1925,filled (R-014),"Statistisk årbok for Kongeriket Norge 1923, 1924 and 1926-27",1923 is October to December only (D)
+BOL,1900-1904,keep: silver value,Historia monetaria de Bolivia vol. 2 (no rate given),"the app values the coin by its silver to 1908 (D); the US Mint (Monetary Systems, 1912-13) confirms the silver basis elsewhere. No market rate found in the US Commercial Relations of 1899-1901, whose text is poor"
+COP,1900-1904,open,not found,paper money of the Thousand Days’ War is listed separately; no rate for the coin peso. Not searched further
+CUP,1900-1914,not a gap,,no Cuban peso before 1915: the US dollar and Spanish and French coin circulated
+X-AHK,1918,filled (R-014),"Statistisches Jahrbuch der Schweiz 1918, p. 110","Zurich, through the dollar there; C"
+X-HUK,1919-1920,filled (R-014),"Jankovich (1925), Közgazdasági Szemle, p. 115, with the Swiss yearbooks’ dollar",Zurich’s monthly averages by the Hungarian statistical office; D. 1921 by the same method is 475 against the app’s 455
+X-RSN,1914-1918,open,not found,"SEEMHN ends in 1913. Tried: the National Bank of Serbia’s Working Papers Bulletin 03/22, Šojić and Đurđević (2007), Economic Problems of Serbia (1919) and the Swiss yearbooks, which do not quote Belgrade. Occupied Serbia used the krone"
+X-RSN,1919,filled (R-024),Federal Reserve Bulletin,"July to December, New York"
+X-RSN,1920,filled (R-014),"the Yugoslav dinar’s rate, one for one","Norway’s yearbook has 19.8% of par (26 to the dollar), perhaps for part of the year; SEEMHN’s 33.69 for Belgrade is kept for both"
+X-ROE,1915-1916,open,not found,SEEMHN says that no data are available for 1915-19; no foreign quotation found; the Swiss yearbooks do not quote Bucharest
+X-ROE,1917-1918,filled (R-014),"Bălan (2020) after Băicoianu (1919), and Berlin’s dollar","the occupiers’ forced rate, D. Băicoianu’s own book is on zdocs.ro, which shows no text to scripts: it would give the days. Official rate in March 1919: about 9 to the dollar (US Commerce Department, Rumania: An Economic Handbook, 1924, p. 43)"
+X-ROE,1942-1944,filled (R-014),SEEMHN table RO 3_A,"the Swiss franc’s rate with the premium, and the franc’s to the dollar; D. The mark’s 60 lei at 2.50 would give 150"
+X-ROE,1947,keep empty,,hyperinflation: no meaningful average
+X-BCF,1915-1918,keep empty,,the Congo's franc was not under the occupiers' rate used for Belgium's; no rate found
+X-EEM,1918 and 1920,filled (R-014),"League of Nations, Memorandum on Currency 1913-1925, vol. II, p. 49; Statistisk årbok for Norge 1923, p. 274",December 1918 at par with the German mark (D); 1920 at 2.2% of par (D)
+X-EEM,1919,open,"Revaler Börsen-Komitee, report for 1919/20 (1928), pp. 85-87, dspace.ut.ee (bitstream 15af8d07-eaaa-4454-b6de-c84bab3c3097)","unofficial averages in Reval for 1919 and 1920. The server did not answer on 2026-12-24. The parity with the German mark ended in the spring, so the mark’s yearly rate would mislead"
+X-LVU,1920-1921,filled (R-014),"Karnups, Economic and financial developments in Latvia, p. 26","monthly rates of the pound in Riga, measured on a chart; D. The yearbooks it cites (Latvijas statistiskā gada grāmata 1920-23) would print them"
+X-LTS,1922,filled (R-014),"League of Nations, The Course and Control of Inflation (1946), p. 123","parity of ten US cents, October to December; C"
+X-LTS,1941,keep empty,,"fixed at 0.9 rouble until April, but the rouble has no rate to the dollar here, and the ratio was far below the litas’s worth"
+X-LUR,1941,filled (R-014),"League of Nations, Statistical Year-Book 1942/44, pp. 201-202","10 francs to the mark, to 20 January; nominal, D"
+X-PLM,1917-1918 and 1923,keep empty,,no rate; and hyperinflation in 1923
+X-MAR,1914-1917 and 1920,open,not found,floated against the franc until October 1917 and again from October 1919; its silver was demonetised in March 1920. No yearly rate found
+X-MAR,1918-1919,filled (R-014),"Statesman’s Year-Book 1922, p. 1115",the official five francs; D. 1919 is January to October
 X-MEP,1915 and 1918,decided (R-122),,left without a value
-X-TZR,1915-1920,open,not found,"no exchange under the blockade"
-X-GPF/X-REF,1938-1943,closed (R-104),archives,"the premiums need the archives of La Réunion and Guadeloupe or the Banque de France"
-X-GRR,1942-1944,keep empty,,"hyperinflation; an official rate no one could use"
-X-ALF,1926,open,"SEEMHN table AL 3_A begins in 1927",
-X-NIR,1912,open,Young 1925 begins in 1913,"par by the law of 1912; none circulated until 1913"
-X-HNP,1900-1911,open,Young 1925 begins in 1912,
-X-SVO,1900-1901 and 1903-1905,open,Young 1925 has 1902 and from 1906,
-X-ETM,1900-1914 and 1916-1936,open,not found,
-X-LRL,1900-1907,open,not found,
-X-XBL,1900-1959,open,not found,
+X-TZR,1915-1920,keep empty,not found,no exchange under the blockade; the notes were withdrawn after the war
+X-GPF/X-REF,1938-1943,closed (R-104),archives,the premiums need the archives of La Réunion and Guadeloupe or the Banque de France
+X-GRR,1942-1944,keep empty,,hyperinflation; an official rate no one could use
+X-ALF,1926,filled (R-014),"League of Nations, Memorandum on Currency 1913-1925, vol. II, p. 7","by gold, as SEEMHN has it from 1927; C"
+X-NIR,1912,keep empty,"US Mint, Monetary Systems (1913)",the new system began on 24 March 1913: none circulated in 1912
+X-HNP,1900-1911,keep: silver value,Young (1925) begins in 1912,the app values the coin by its silver (C). The US Mint (1912-13) confirms that notes were paid in silver. No yearly market rate found
+X-SVO,1900-1901 and 1903-1905,keep: silver value,Young (1925) has 1902 and from 1906,the app values the coin by its silver (D). No yearly market rate found
+X-ETM,1900-1914 and 1916-1936,keep: silver value,"Park, Ethiopia: Commercial and Economic Survey (US Commerce Department, 1927)","the app values the coin by its silver (C). One market rate found: $0.54 for the Maria Theresa dollar in 1924, about 7% above its silver. The Statesman’s Year-Book’s “about 2s.” is nominal"
+X-LRL,1900-1907,open,not found,"the Statesman’s Year-Book (1917): British coin circulated and accounts were in American dollars. The US Mint lists paper as well, without a rate. The Commercial Relations of 1899-1901 have none"
+X-XBL,1900-1959,not a gap,,"barley, valued by its price"
 X-CSR/X-CZB/X-SKS/X-HRN/X-PLG/X-PLB/ATS/X-DER/X-HUP/X-SUB/X-SUL/X-YUF,1930-1954,see the list for 1945-49,,

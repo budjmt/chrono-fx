@@ -284,6 +284,10 @@ const SHORT: Record<string, string> = {
 	'pwt-xr': 'the Penn World Table',
 	'lin-2013': 'Lin (2013)',
 	'norges-bank-fx': 'Norges Bank',
+	'ch-stj-1918-20': 'the Swiss statistical yearbook',
+	'karnups-lv': 'Karnups',
+	'ssb-aarbok-1923-27': 'the Norwegian statistical yearbook',
+	'lon-course-1946': 'the League of Nations (1946)',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',
 	'edvinsson-2010-ch5': 'Edvinsson (Sveriges Riksbank)',
@@ -2283,8 +2287,9 @@ async function main() {
 		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024). The old Taiwan
 		// dollar's rate for 1946 is June to December's, after the Taiwanese yen (R-011). Kuwait left the
 		// Gulf rupee in 1961 and kept its dinar's gold value in 1967, when Oman's rupee fell with sterling (R-113).
+		// The Lithuanian auksinas was 175 to the litas in October 1922 only, and 850 by December (R-014).
 		if (
-			['X-DER', 'X-GRR', 'X-HUP', 'X-PLB', 'X-TWY'].includes(l.from) ||
+			['X-DER', 'X-GRR', 'X-HUP', 'X-LTA', 'X-PLB', 'X-TWY'].includes(l.from) ||
 			l.lastDayOnly ||
 			l.leftEarly
 		)

@@ -3613,6 +3613,26 @@ An independent check of the rates of R-014 and R-008, the moved years of R-156, 
 - **The notes, 1885–92, corrected:** Roldán's "Premio oro" (p. 118) is the price of 100 gold pesos from June 1885, not the premium, as the exchange of the notes at 249 for 100 shows (p. 146). The reasons are in
   [BACKLOG.md, R-030](BACKLOG.md#r-030). In 1890 a pound cost 13.0 pesos, not 18.3.
 
+## More years of 1918–44 (2026-12-24, R-014)
+
+21 more years in 11 currencies, in `sources/gap-years-fx.ts`, `sources/lon-fx.ts` and `FX_PEGS`. Printed tables were read on the page images. What was tried for the rest is in
+[the list for 1900–59](investigations/R-014-wartime-regional-fx-gaps/2026-12-24-remaining-gaps-1900-59.csv).
+
+- **Austria-Hungary 1918** (C, derived): 10.32 kronen to the dollar, through Zurich: the _Statistisches Jahrbuch der Schweiz_ 1918, p. 110, has monthly averages for Vienna and New York. Each month is crossed, then the twelve are averaged.
+- **Hungary 1919–20** (D, derived): 56.3 and 282 korona. The korona's monthly averages in Zurich, worked out by the Hungarian statistical office, are in B. Jankovich, "A papirpénz inflációja és értéke" (_Közgazdasági Szemle_, 1925, p. 115; method, p. 122); the dollar's are in the Swiss
+  yearbooks for 1919 (p. 146) and 1920 (p. 136). The same method gives 475 for 1921, where the app has 455; Norway's yearbook gives about 235 for 1920, from the average of values rather than of prices.
+- **Latvia 1920–21** (D): 116 and 349 roubles. The pound's monthly rate in Riga, measured on a vector chart in Karnups (p. 26), and the pound's rate to the dollar. The chart has 45 points for 53 months. Its January 1922 is within 4% of the League's.
+- **Iceland 1923–25** (C; 1923 D): 6.90, 6.96 and 5.14 krónur. Norway's yearbook gives each currency's value as a percentage of its gold parity, the dollar being 100 (1923, p. 274; 1924, p. 285; 1926–27, p. 236). For 1923 it has October to December only. Its 1926 is within 1% of
+  the League's. **Estonia 1920** (D) is from the same table: 2.2% of par, 191 marks; one decimal leaves 2% either way, and it may be part of the year.
+- **Estonia, December 1918** (D, nominal): 1 Estonian mark was 1 German mark (League of Nations, _Memorandum on Currency_ 1913–1925, vol. II, p. 49), at the mark's Zurich rate that month. 1919 stays empty, as the parity ended in the spring.
+- **Romania 1917–18** (D, derived): 8.75 and 8.59 lei: the occupiers' forced 1.33 and then 1.4285 lei to the mark, by the method used for Belgium. The source gives no days, so the years are inferred.
+- **Romania 1942–44** (D, derived): 192 lei, from the Swiss franc's rate with the premium, 44.57 (SEEMHN, table RO 3_A). **1941 is now 201 lei, not 103** (C): the table's rate with the premium, as the app has for 1936–40 and 1945–46. Without it the leu seemed to double in value for
+  a year.
+- **Morocco 1918–19** (D, derived): the official five French francs to the rial, from October 1917 to October 1919 (_Statesman's Year-Book_ 1922, p. 1115).
+- **Lithuania 1922** (C): its parity of ten US cents (League of Nations, _The Course and Control of Inflation_, 1946, p. 123). The auksinas of 1922 isn't worked back from it: 175 to the litas held only in October.
+- **Fixed rates:** Albania 1926 by gold (C); Luxembourg 1941 at 10 francs to the mark, to 20 January (D); Serbia 1920 at the Yugoslav dinar's rate, one for one (C).
+- **Terms:** the Swiss, Norwegian and League tables are official publications of 1919–46, and their sites' terms weren't read. Karnups is © Latvijas Banka. Figures are cited as facts.
+
 ## Uruguay's peso, 1945–59: the rate of trade (2026-12-24, R-014)
 
 The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) and the free market's rate from 1952 (2.75, rising to 10.13 in 1959). The free market was only for private services and transfers (IMF, _Annual Report_ 1952, p. 67;

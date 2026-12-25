@@ -348,6 +348,8 @@ const FIXED: {
 			['NLG', 1941, 1944, 1 / 1.327, '1 gulden = 1.327 RM'],
 			['BEF', 1941, 1944, 12.5, '1 belga (5 francs) = 0.40 RM'],
 			['LUF', 1944, 1944, 10, '1 franc = 0.10 RM'],
+			// Abolished on 20 January 1941.
+			['X-LUR', 1941, 1941, 10, '1 franc = 0.10 RM, to 20 January, when the franc was abolished'],
 			['X-FRR', 1941, 1944, 20, '1 franc = 0.05 RM'],
 			['X-DER', 1942, 1944, 1, 'its last official rate']
 		] as const

@@ -2304,6 +2304,31 @@ export const CONTEXT: Record<
 		context:
 			'The Czechoslovak koruna and the Austrian krone in New York, July 1919 to December 1920: the average of the months, each halfway between its lowest and highest rate, as no average was published.'
 	},
+	'ch-stj-1918-20': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for Hungary and for Estonia’s nominal parity.',
+		context:
+			'Austria-Hungary’s krone in 1918 and Hungary’s korona in 1919 and 1920, which New York didn’t quote: monthly averages in Zurich, crossed with the dollar’s there. Also the Estonian mark’s first month.'
+	},
+	'ssb-aarbok-1923-27': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for the Estonian mark and Iceland in 1923, which may cover only part of the year.',
+		context:
+			'Iceland’s króna in 1923–1925 and the Estonian mark in 1920: Norway’s table of the world’s currencies as a percentage of their gold value, turned into rates to the dollar.'
+	},
+	'karnups-lv': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Latvian rouble in 1920 and 1921: the pound’s monthly rate in Riga, measured on a chart that prints no figures.'
+	},
+	'lon-course-1946': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The Lithuanian litas’s parity of ten US cents in its first months, late 1922.'
+	},
 	'norges-bank-fx': {
 		group: 'fx',
 		tier: 'B',

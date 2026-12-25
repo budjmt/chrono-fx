@@ -95,6 +95,73 @@ const BAR_POINTS: Record<number, number> = {
 const BOLIVIANOS_PER_POINT = 18 / 111.73;
 const BOLIVIA = book('bcb-historia-monetaria-t2', 82, 'Con base en datos de Pacheco (2005)');
 
+/**
+ * Zurich's monthly average rates (demand): Swiss francs per 100 kronen of Austria-Hungary and per 100 marks, 1918, and
+ * francs per dollar, 1918–20. Statistisches Jahrbuch der Schweiz 1918, p. 110; 1919, p. 146; 1920, p. 136.
+ */
+const ZURICH_KRONE_1918 = [
+	54.45, 54.75, 54.51, 52.92, 49.46, 43.01, 39.98, 38.84, 36.9, 43.74, 34.49, 29.99
+];
+const ZURICH_MARK_DEC_1918 = 57.91;
+const ZURICH_DOLLAR_1918 = [
+	...[4 + 44 / 100 + 11 / 1600, 4.46 + 7 / 800, 4.39 + 1 / 1600, 4.23 + 7 / 1600],
+	...[4.08 + 3 / 1600, 3.94 + 5 / 1600, 3.945, 4.08 + 1 / 800],
+	...[4.43 + 1 / 400, 4.86, 4.94 + 1 / 400, 4.84 + 9 / 1600]
+];
+const ZURICH_DOLLAR_1919 = [
+	...[4.85, 4.86 + 7 / 800, 4.89 + 3 / 400, 4.94 + 5 / 800, 5.02 + 7 / 800, 5.3 + 5 / 800],
+	...[5.54, 5.62 + 5 / 800, 5.585, 5.575, 5.5 + 5 / 1600, 5.38 + 5 / 1600]
+];
+const ZURICH_DOLLAR_1920 = [
+	...[5.56 + 7 / 1600, 6.03 + 11 / 1600, 5.9 + 5 / 800, 5.55 + 13 / 1600],
+	...[5.64 + 1 / 1600, 5.48 + 15 / 1600, 5.64 + 3 / 1600, 5.99 + 3 / 800],
+	...[6.13 + 7 / 800, 6.27 + 5 / 800, 6.42 + 11 / 1600, 6.48 + 13 / 1600]
+];
+/** The Hungarian korona in Zurich, centimes each, the month's average: Jankovich (1925), p. 115. */
+const ZURICH_KORONA_1919 = [
+	29.93, 25.46, 22.46, 18.56, 21.23, 17.9, 16.08, 11.63, 8.24, 5.95, 4.35, 3.2
+];
+const ZURICH_KORONA_1920 = [2.33, 2.3, 2.39, 2.57, 2.73, 3.19, 3.47, 2.86, 2.21, 1.68, 1.31, 1.24];
+/** Units per dollar: the mean of the months' francs per dollar over francs per 100 units. */
+const viaZurich = (dollar: readonly number[], per100: readonly number[]) =>
+	mean(dollar.map((d, i) => (100 * d) / per100[i]!));
+
+const swiss = (year: 1918 | 1919 | 1920, page: number) =>
+	book(`ch-stj-${year}`, page, `Monatsdurchschnitt ${year}`);
+const KORONA_SOURCE = book(
+	'jankovich-1925',
+	122,
+	'zürichi kurzus szerint megállapított átlagok, a magyar statisztikai hivatal számításai alapján'
+);
+const LITAS_PAR = book(
+	'lon-course-1946',
+	123,
+	'equivalent to the gold franc and to ten U.S. cents respectively'
+);
+
+/**
+ * Latvian roubles to the pound in Riga, monthly averages, measured on a chart that prints no figures: Karnups, p. 26.
+ * It is a drawing, not a scan, so the line's points are exact. It has 45 points for 53 months, so 1920 and 1921
+ * lack a month or two each.
+ */
+const RIGA_POUND: Record<number, number[]> = {
+	1920: [249, 288, 292, 276, 261, 307, 555, 564, 556, 555, 753],
+	1921: [781, 957, 1487, 1876, 1858, 1535, 1376, 1387, 1168, 1014]
+};
+const RIGA_CHART = book(
+	'karnups-lv-1920-40',
+	26,
+	'exchange rate of British pound sterling in rubles at the Riga Stock Exchange'
+);
+
+/**
+ * Oslo's table of the world's monies as a percentage of their gold parity, “after the rate of exchange”, the dollar being
+ * 100: Statistisk årbok for Norge 1923, p. 274 (1920–23), 1924, p. 285 (1924), 1926–27, p. 236 (1925). Parities in gold
+ * kroner: the dollar 3.7315, the króna 1, the Estonian mark 0.8889. The dollar's price is their ratio.
+ */
+const oslo = (parity: number, percent: number) => 3.7315 / ((parity * percent) / 100);
+const OSLO = 'Worked out from Norway’s table of currencies as a percentage of their gold value';
+
 export interface GapYearRate {
 	id: CurrencyId;
 	year: number;
@@ -109,6 +176,78 @@ const FED = 'Federal Reserve, Banking and Monetary Statistics [1914–1941] (194
 const NORGES = 'Norges Bank’s average for the year.';
 
 export const GAP_YEARS_FX: GapYearRate[] = [
+	{
+		id: 'X-AHK',
+		year: 1918,
+		value: viaZurich(ZURICH_DOLLAR_1918, ZURICH_KRONE_1918),
+		source: 'ch-stj-1918-20',
+		tier: 'C',
+		note: 'Through Zurich, as New York quoted no rate: the mean of the twelve months, each the franc’s price of a dollar over its price of 100 kronen (derived).'
+	},
+	{
+		id: 'X-HUK',
+		year: 1919,
+		value: viaZurich(ZURICH_DOLLAR_1919, ZURICH_KORONA_1919),
+		source: 'ch-stj-1918-20',
+		tier: 'D',
+		note: 'Through Zurich, as New York quoted no rate: the mean of the twelve months, each the franc’s price of a dollar over the korona’s price in francs (derived; Jankovich, 1925, p. 115). A dollar went from 16 korona in January to 168 in December. Until the summer the notes were still largely the old monarchy’s.'
+	},
+	{
+		id: 'X-HUK',
+		year: 1920,
+		value: viaZurich(ZURICH_DOLLAR_1920, ZURICH_KORONA_1920),
+		source: 'ch-stj-1918-20',
+		tier: 'D',
+		note: 'Through Zurich, as New York quoted no rate: the mean of the twelve months, each the franc’s price of a dollar over the korona’s price in francs (derived; Jankovich, 1925, p. 115).'
+	},
+	{
+		id: 'X-EEM',
+		year: 1918,
+		value: (100 * ZURICH_DOLLAR_1918[11]!) / ZURICH_MARK_DEC_1918,
+		source: 'ch-stj-1918-20',
+		tier: 'D',
+		note: 'December only, when the first notes appeared, and nominal: the Estonian mark was fixed at one German mark, taken to the dollar at the mark’s average in Zurich that month (derived). The parity lapsed in 1919.'
+	},
+	{
+		id: 'X-EEM',
+		year: 1920,
+		value: oslo(0.8889, 2.2),
+		source: 'ssb-aarbok-1923-27',
+		tier: 'D',
+		note: `${OSLO}: 2.2%, the average for 1920 (derived). The table says that for some countries the average covers only part of the year, without naming them, and one decimal leaves 2% either way.`
+	},
+	{
+		id: 'ISJ',
+		year: 1923,
+		value: oslo(1, 54.1),
+		source: 'ssb-aarbok-1923-27',
+		tier: 'D',
+		note: `${OSLO}: 54.1% in October to December, the only months of 1923 it has (derived). The Danish krone was 5% weaker in those months than over the year.`
+	},
+	{
+		id: 'ISJ',
+		year: 1924,
+		value: oslo(1, 53.6),
+		source: 'ssb-aarbok-1923-27',
+		tier: 'C',
+		note: `${OSLO}: 53.6%, the year’s average (derived).`
+	},
+	{
+		id: 'ISJ',
+		year: 1925,
+		value: oslo(1, 72.6),
+		source: 'ssb-aarbok-1923-27',
+		tier: 'C',
+		note: `${OSLO}: 72.6%, the year’s average (derived). The same table’s 1926 is within 1% of the League’s.`
+	},
+	{
+		id: 'X-LTS',
+		year: 1922,
+		value: 10,
+		source: 'lon-course-1946',
+		tier: 'C',
+		note: 'Its parity, for October to December, its first months: ten US cents, and the notes could be exchanged for gold or foreign money from the start (p. 123). No quotation was found.'
+	},
 	{
 		id: 'X-CSO',
 		year: 1919,
@@ -248,8 +387,7 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 	}
 ];
 
-/** Bolivia's rates to the pound, applied to the pound's dollar rate. */
-export const GAP_YEARS_CROSS = Object.entries(BAR_POINTS).map(([y, points]) => ({
+const BOLIVIA_CROSS = Object.entries(BAR_POINTS).map(([y, points]) => ({
 	id: 'BOL',
 	to: 'GBP',
 	year: Number(y),
@@ -259,6 +397,46 @@ export const GAP_YEARS_CROSS = Object.entries(BAR_POINTS).map(([y, points]) => (
 	note: `Measured on a chart that prints no figures: ${(points * BOLIVIANOS_PER_POINT).toFixed(1)} bolivianos to the pound, and the pound’s rate to the dollar. ${citeText(BOLIVIA)}`
 }));
 
+/** Rates to another currency, applied to that one's dollar rate. */
+export const GAP_YEARS_CROSS = [
+	...BOLIVIA_CROSS,
+	...Object.entries(RIGA_POUND).map(([y, months]) => ({
+		id: 'X-LVU',
+		to: 'GBP',
+		year: Number(y),
+		ratio: mean(months),
+		source: 'karnups-lv',
+		tier: 'D' as Tier,
+		note: `Measured on a chart of monthly rates that prints no figures: about ${Math.round(mean(months))} roubles to the pound in Riga, and the pound’s rate to the dollar. A month or two may be missing. ${citeText(RIGA_CHART)}`
+	})),
+	...[1942, 1943, 1944].map((year) => ({
+		id: 'X-ROE',
+		to: 'CHF',
+		year,
+		ratio: 44.57,
+		source: 'seemhn',
+		tier: 'D' as Tier,
+		note: 'Bucharest quoted no dollar from December 1941 to April 1945. This is its official rate for the Swiss franc with the premium, 44.57 lei (table RO 3_A), and the Swiss franc’s to the dollar (derived).'
+	}))
+];
+
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },
+	{ label: 'X-HUK 1919 dollar in Zurich', cite: swiss(1919, 146) },
+	{ label: 'X-HUK 1920 dollar in Zurich', cite: swiss(1920, 136) },
+	{ label: 'X-HUK 1919–20 korona in Zurich', cite: KORONA_SOURCE },
+	{
+		label: 'X-EEM 1918 parity with the German mark',
+		cite: book(
+			'lon-memorandum-1926',
+			49,
+			'1 Esthonian mark = 1 Ostmark = 50 Ostkopeken = 1 German mark'
+		)
+	},
+	{ label: 'X-EEM 1920, ISJ 1923', cite: book('ssb-aarbok-1923', 274, 'myntverdi i') },
+	{ label: 'ISJ 1924', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
+	{ label: 'ISJ 1925', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
+	{ label: 'X-LTS 1922', cite: LITAS_PAR },
+	{ label: 'X-LVU 1920–21, the chart', cite: RIGA_CHART },
 	{ label: 'BOL 1914–19, the chart’s source', cite: BOLIVIA }
 ];

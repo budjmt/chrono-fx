@@ -6513,6 +6513,36 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		// The old drachma's last days say nothing about its year.
 		expect(at('X-GRR', 1944).value).toBeNull();
 	});
+	it('fills more of them from Zurich, Riga and fixed rates (R-014, second pass)', () => {
+		for (const [id, y, v, tier] of [
+			['X-AHK', 1918, 10.316, 'C'],
+			['X-HUK', 1919, 56.35, 'D'],
+			['X-HUK', 1920, 281.73, 'D'],
+			['X-EEM', 1918, 8.3677, 'D'],
+			['X-EEM', 1920, 190.814, 'D'],
+			['X-RSN', 1920, 33.6871, 'C'],
+			['ISJ', 1923, 6.89741, 'D'],
+			['ISJ', 1924, 6.96175, 'C'],
+			['ISJ', 1925, 5.13981, 'C'],
+			['X-LVU', 1920, 115.987, 'D'],
+			['X-LVU', 1921, 349.4, 'D'],
+			['X-LTS', 1922, 10, 'C'],
+			['X-ROE', 1917, 8.7514, 'D'],
+			['X-ROE', 1918, 8.5853, 'D'],
+			['X-ROE', 1943, 191.99, 'D'],
+			['X-MAR', 1918, 1.12385, 'D'],
+			['X-MAR', 1919, 1.46177, 'D'],
+			['X-ALF', 1926, 5.18262, 'C'],
+			['X-LUR', 1941, 25, 'D']
+		] as const) {
+			near(at(id, y).value!, v, 1e-3);
+			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
+		}
+		// With the premium, as in the years on either side.
+		near(at('X-ROE', 1941).value!, 201.265, 1e-5);
+		// Fixed at one German mark only until the spring, then falling with no rate found.
+		expect(at('X-EEM', 1919).value).toBeNull();
+	});
 	it('leaves gaps where the only figure is nominal, contradicted or unsourced', () => {
 		const years: [string, number[]][] = [
 			['X-DER', [1945, 1946, 1947, 1948]],

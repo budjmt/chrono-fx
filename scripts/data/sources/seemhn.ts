@@ -65,11 +65,11 @@ const ROWS: Row[] = [
 	},
 	{
 		id: 'X-ROE',
-		code: 'RO3F_A',
+		code: 'RO3G_A',
 		years: [1941, 1941],
 		to: 'USD',
-		tier: 'D',
-		what: 'the official rate, without the premium paid on top, which nearly doubled it'
+		tier: 'C',
+		what: 'the official rate with the premium paid on top, as in the years before. Without it the dollar was 103 lei'
 	},
 	{
 		id: 'X-ROE',

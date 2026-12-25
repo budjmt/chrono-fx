@@ -4909,6 +4909,18 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-RSN',
+		to: 'X-YUA',
+		ratio: 1,
+		years: [1920, 1920],
+		tier: 'C',
+		note: 'The Yugoslav dinar’s rate for the year, which replaced it one for one in 1920.',
+		cite: wiki(
+			'Serbian dinar',
+			'In 1920, the Serbian dinar was replaced at par by the Yugoslav dinar'
+		)
+	},
+	{
+		id: 'X-RSN',
 		to: 'X-FRR',
 		ratio: 1,
 		years: [1873, 1891],
@@ -5202,7 +5214,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 0.5,
 		years: [1919, 1919],
 		tier: 'C',
-		note: 'Derived from a fixed rate. On 27 March 1919 the Latvian ruble was fixed at 2 German papiermarks (1 ostmark, 1.5 imperial rubles). The later years, to the lats of 1922 at 50 rubles, have no rate.',
+		note: 'Derived from a fixed rate. On 27 March 1919 the Latvian ruble was fixed at 2 German papiermarks (1 ostmark, 1.5 imperial rubles).',
 		cite: wiki(
 			'Latvian ruble',
 			'On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.'
@@ -8504,6 +8516,52 @@ export const FX_PEGS: Peg[] = [
 		tier: 'D',
 		note: 'The rate the German occupiers forced: 1 mark was legal tender for 1.25 francs, taken to the dollar at the mark’s rate in Berlin. New York quoted no rate for Belgium. After the Armistice Belgium itself bought the marks at 1.25 (vol. II).',
 		cite: book('lon-memorandum-1926', 18, 'forced legal tender at the rate of')
+	},
+	...(
+		[
+			[1917, 1.33],
+			[1918, 1.4285]
+		] as const
+	).map(([year, ratio]): Peg => ({
+		id: 'X-ROE',
+		to: 'X-DEP',
+		ratio,
+		years: [year, year],
+		tier: 'D',
+		note: `The rate the German occupiers forced in Bucharest: ${ratio} lei to the mark, taken to the dollar at the mark’s rate in Berlin. Nominal, as little was traded. The source gives no day: 1.33 from early in the occupation, which began in late 1916, and 1.4285 a year later, so the years are inferred. It didn’t hold in unoccupied Moldavia.`,
+		cite: read(
+			'Bălan, I. (2020). The Advantages of a Private and Independent Central Bank. Piața Financiară, 24 April 2020, after C. Băicoianu (1919)',
+			'https://www.piatafinanciara.ro/?p=23216',
+			[
+				'from 1.25 lei/mark (also set by the occupiers) to 1.33 lei/mark',
+				'One year later, the official devaluation was pushed to 1.4285 lei/mark'
+			]
+		)
+	})),
+	{
+		id: 'X-MAR',
+		to: 'X-FRR',
+		ratio: 1 / 5,
+		years: [1918, 1919],
+		tier: 'D',
+		note: 'The official rate, five French francs to the rial (a peseta to the franc), fixed on 8 October 1917 and given up in October 1919, when silver had risen; for 1919 it covers January to October. Taken to the dollar at the franc’s rate.',
+		cite: read(
+			'The Statesman’s Year-Book 1922, Morocco, p. 1115',
+			'https://archive.org/details/in.ernet.dli.2015.110060',
+			[
+				'On October 8, 1917, the Moorish dollar was officially fixed as equal to the franc',
+				'in October, 1919, the Hassani was set free'
+			]
+		)
+	},
+	{
+		id: 'X-ALF',
+		to: 'USD',
+		ratio: 31.1034768 / 20.67183 / 0.2903226,
+		years: [1926, 1926],
+		tier: 'C',
+		note: 'By gold, as in the years after it: a franc was 0.2903226 g, and an ounce 20.67 dollars (derived). No quotation was found for 1926, its first year.',
+		cite: book('lon-memorandum-1926', 7, 'The unit adopted for public accounts is the gold franc')
 	},
 	{
 		id: 'X-BCF',

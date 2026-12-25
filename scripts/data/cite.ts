@@ -6305,6 +6305,66 @@ export const BOOKS = {
 		file: '.cache/books/un-syb-1948.pdf',
 		offset: 1
 	},
+	// R-014. The quotes were read on the page images.
+	'ch-stj-1918': {
+		citation: 'Eidg. Statistisches Bureau (1919). Statistisches Jahrbuch der Schweiz 1918. Berne',
+		url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346115/master',
+		file: '.cache/books/ch-stj-1918.pdf',
+		offset: 8
+	},
+	'ch-stj-1919': {
+		citation: 'Eidg. Statistisches Bureau (1920). Statistisches Jahrbuch der Schweiz 1919. Berne',
+		url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346117/master',
+		file: '.cache/books/ch-stj-1919.pdf',
+		offset: 7
+	},
+	'ch-stj-1920': {
+		citation: 'Eidg. Statistisches Bureau (1921). Statistisches Jahrbuch der Schweiz 1920. Berne',
+		url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346119/master',
+		file: '.cache/books/ch-stj-1920.pdf',
+		offset: 7
+	},
+	'ssb-aarbok-1923': {
+		citation:
+			'Det Statistiske Centralbyrå (1924). Statistisk årbok for Kongeriket Norge 1923. Oslo',
+		url: 'https://www.ssb.no/a/histstat/aarbok/1923.pdf',
+		file: '.cache/books/ssb-aarbok-1923.pdf',
+		offset: 30
+	},
+	'ssb-aarbok-1924': {
+		citation:
+			'Det Statistiske Centralbyrå (1925). Statistisk årbok for Kongeriket Norge 1924. Oslo',
+		url: 'https://www.ssb.no/a/histstat/aarbok/1924.pdf',
+		file: '.cache/books/ssb-aarbok-1924.pdf',
+		offset: 30
+	},
+	'ssb-aarbok-1926-27': {
+		citation:
+			'Det Statistiske Centralbyrå (1927). Statistisk årbok for Kongeriket Norge 1926 og 1927. Oslo',
+		url: 'https://www.ssb.no/a/histstat/aarbok/1926-1927.pdf',
+		file: '.cache/books/ssb-aarbok-1926-27.pdf',
+		offset: 20
+	},
+	'jankovich-1925': {
+		citation: 'Jankovich, B. (1925). A papirpénz inflációja és értéke. Közgazdasági Szemle',
+		url: 'https://real.mtak.hu/241807/',
+		file: '.cache/books/jankovich-1925.pdf',
+		offset: -2
+	},
+	'karnups-lv-1920-40': {
+		citation:
+			'Karnups, V. P. Economic and financial developments in Latvia (1920–1940). Riga: Latvijas Banka',
+		url: 'https://www.bank.lv/images/stories/pielikumi/publikacijas/citaspublikacijas/Karnups_EN.pdf',
+		file: '.cache/books/karnups-lv-1920-40.pdf',
+		offset: -23
+	},
+	'lon-course-1946': {
+		citation:
+			'League of Nations (1946). The Course and Control of Inflation: A Review of Monetary Experience in Europe after World War I',
+		url: 'https://deriv.nls.uk/dcn23/1903/1716/190317167.23.pdf',
+		file: '.cache/books/lon-course-1946.pdf',
+		offset: 8
+	},
 	'bcb-historia-monetaria-t2': {
 		citation:
 			'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: Del régimen monetario liberal al nuevo modelo económico, 1875–2013',
