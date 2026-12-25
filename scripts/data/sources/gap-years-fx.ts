@@ -61,17 +61,24 @@ const LON = 'League of Nations’ table of monthly rates on New York (p. 116)';
 /**
  * Bolivianos to the pound, measured on a chart (gráfico 2.1, p. 82) that prints no figures. It is a drawing, not a
  * scan, so the bars' heights are exact: 111.73 points for 18. Checks: 15.16 for 1922, where the text has 15.24, and
- * within 1% of the rates the app has for 1911–13.
+ * within 1% of the rates the app has for 1911–13. The bar for 1917 is exactly 1916's again, 13.3, outside the bank's
+ * range for that year, so 1917 is taken from BOLIVIA_1917.
  */
 const BAR_POINTS: Record<number, number> = {
 	1914: 88.225,
 	1915: 93.327,
 	1916: 82.414,
-	1917: 82.414,
 	1918: 70.212,
 	1919: 77.257
 };
 const BOLIVIANOS_PER_POINT = 18 / 111.73;
+/** The Banco de la Nación's highest and lowest rates on London in 1917, pence to the boliviano, 90 days (R-136). */
+const BOLIVIA_1917: Range = [19, 22];
+const BOLIVIA_HANDBOOK = read(
+	'Schurz, W. L. (1921). Bolivia: A Commercial and Industrial Handbook. Special Agents Series 208. Washington: Government Printing Office, p. 248',
+	'https://archive.org/details/boliviacommercia00unitrich',
+	'By the end of 1917 it was at 22d.'
+);
 const BOLIVIA = book('bcb-historia-monetaria-t2', 82, 'Con base en datos de Pacheco (2005)');
 
 /**
@@ -574,6 +581,15 @@ const BOLIVIA_CROSS = Object.entries(BAR_POINTS).map(([y, points]) => ({
 /** Rates to another currency, applied to that one's dollar rate. */
 export const GAP_YEARS_CROSS = [
 	...BOLIVIA_CROSS,
+	{
+		id: 'BOL',
+		to: 'GBP',
+		year: 1917,
+		ratio: 240 / mean(BOLIVIA_1917),
+		source: 'schurz-1921',
+		tier: 'C' as Tier,
+		note: `From 19 to 22 pence to the boliviano in the year; the middle, 20½ pence, is 11.7 bolivianos to the pound (derived), and the pound’s rate to the dollar. ${citeText(BOLIVIA_HANDBOOK)}`
+	},
 	...Object.entries(RIGA_POUND).map(([y, months]) => ({
 		id: 'X-LVU',
 		to: 'GBP',

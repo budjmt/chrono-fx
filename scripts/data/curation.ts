@@ -2181,6 +2181,12 @@ const argentineReal = (
 	note: `${how} Eight reales to the peso; the pound is reckoned by the gold in the doubloon (derived).`,
 	cite
 });
+const candler = (page: number, quote: string): Citation =>
+	read(
+		`Candler, J. (1842). Brief Notices of Hayti: with its Condition, Resources, and Prospects. London: Ward, p. ${page}`,
+		'https://archive.org/details/briefnoticesofha00cand_1',
+		quote
+	);
 /** The smaller currencies' missing years (R-136). */
 const SMALLER_GAPS: Peg[] = [
 	...Object.entries(MACUQUINA_PER_ONZA).map(([y, pesos]) =>
@@ -2288,6 +2294,37 @@ const SMALLER_GAPS: Peg[] = [
 		`The Haitian gourde was worth 40 sous when the Spanish one was worth 100, so 2.5 to the dollar, in the years before the debt to France was settled in 1838; taken here for 1837. St John has the doubloon at 40 gourdes under Boyer, the same rate. ${DOUBLOON_NOTE}`,
 		pean(2, 'la gourde haïtienne qui ne valait que 40 sous')
 	),
+	haiti(
+		'X-HTA',
+		[1820, 1825],
+		DOLLARS_PER_POUND,
+		'D',
+		`Par with the Spanish dollar, before the paper money of 1826: the doubloon went “from 16 to 1 (par) to 40 to 1” because of it (St John, 1884, p. 337). In 1820–21 a Spanish dollar was usually changed for four gourdins, the quarter gourde, though they were light. ${DOUBLOON_NOTE}`,
+		read(
+			'Ritter, C. (1836). Naturhistorische Reise nach der westindischen Insel Hayti. Stuttgart: Hallberger, p. 145',
+			'https://archive.org/details/naturhistorische00ritt_0',
+			'wenn man einen spanischen Thaler wechseln läßt, vier haytische Gourtins'
+		)
+	),
+	haiti(
+		'X-HTA',
+		[1838, 1839],
+		37 * (DOLLARS_PER_POUND / 16),
+		'C',
+		`37 Haitian dollars to the Spanish doubloon, the mean rate of the two years; Candler makes it “about twelve” to the pound. ${DOUBLOON_NOTE}`,
+		candler(
+			104,
+			'the mean current rate of exchange for those years, of thirty-seven Haytien dollars'
+		)
+	),
+	haiti(
+		'X-HTA',
+		[1841, 1841],
+		46 * (DOLLARS_PER_POUND / 16),
+		'D',
+		`Two visitors’ rates for the doubloon: 48 paper dollars “often” (Candler, early 1841), and 42, 44 or 45 gourdes (Schœlcher, 1843, p. 276). The middle of 44 and 48 (derived). ${DOUBLOON_NOTE}`,
+		candler(117, 'will often readily purchase in the market forty-eight dollars in paper')
+	),
 	{
 		id: 'X-DOR',
 		to: 'GBP',
@@ -2367,7 +2404,46 @@ const EARLY_1900S: Peg[] = [
 			`https://archive.org/details/statesmansyearbo${edition}londuoft/page/${page}`,
 			`in ${y} the average rate of exchange was ${printed} bolivars to the 1l.`
 		)
-	}))
+	})),
+	{
+		id: 'VEB',
+		to: 'USD',
+		ratio: (11 * 5.325 + 5.18) / 12,
+		years: [1915, 1915],
+		tier: 'C',
+		note: 'Sight drafts on New York: the middle of 5.30 and 5.35 for eleven months and 5.18 for December (derived), against 5.20 at par.',
+		cite: read(
+			'US Bureau of Foreign and Domestic Commerce, Supplement to Commerce Reports, no. 48b, 29 December 1916, p. 3',
+			'https://archive.org/details/supplementtoc48191617unit',
+			'During the most of 1915 the price of sight drafts on New York varied from 5.35 to 5.30, but in December, because of heavy exports, it dropped to 5.18'
+		)
+	},
+	{
+		id: 'VEB',
+		to: 'USD',
+		ratio: 5.18,
+		years: [1916, 1916],
+		tier: 'D',
+		note: 'An estimate: the rate of December 1915, which the US consul called slightly below the par of 5.20. For 1916 he gives no figure, only that the rate was steady and slightly in Venezuela’s favour.',
+		cite: read(
+			'US Bureau of Foreign and Domestic Commerce, Supplement to Commerce Reports, no. 48a, 31 December 1917, p. 3',
+			'https://archive.org/details/supplementtoc48191731unit',
+			'New York rates remaining slightly and European rates greatly in favor of Venezuela'
+		)
+	},
+	{
+		id: 'VEB',
+		to: 'USD',
+		ratio: 5.14,
+		years: [1917, 1917],
+		tier: 'C',
+		note: 'The middle of 5.08, the lowest it could reach while gold could be imported, and the par of 5.20 (derived). Written of Puerto Cabello.',
+		cite: read(
+			'US Bureau of Foreign and Domestic Commerce, Supplement to Commerce Reports, no. 48a, 20 March 1919, p. 27',
+			'https://archive.org/details/supplementto48191920unit',
+			'the possibility of importing gold prevented the rate from going below 5.08, in comparison with a nominal par of 5.20'
+		)
+	}
 ];
 /** For money tied to the mark, 1922–23: the average is Berlin's, and its caveat goes with it (R-007). */
 const MARK_COLLAPSE =

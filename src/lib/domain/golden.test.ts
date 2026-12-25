@@ -562,6 +562,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1852, 'X-ARE', 1852, 'cti')).toMatchObject({ tier: 'D' });
 		near(perPound('X-HTA', 1826), (1.25 * 16) / onza, 1e-3); // Mackenzie: 25%
 		near(perPound('X-HTA', 1837), (2.5 * 16) / onza, 1e-3);
+		near(perPound('X-HTA', 1825), 16 / onza, 1e-3);
+		near(perPound('X-HTA', 1839), 37 / onza, 1e-3); // Candler: the mean of 1838 and 1839
+		expect(run(1, 'GBP', 1839, 'X-HTA', 1839, 'cti')).toMatchObject({ tier: 'C' });
+		near(perPound('X-HTA', 1841), 46 / onza, 1e-3);
+		near(perPound('BOL', 1917), 240 / 20.5, 1e-3); // Schurz, p. 248: 19 to 22 pence
+		expect(run(1, 'GBP', 1917, 'BOL', 1917, 'cti')).toMatchObject({ tier: 'C' });
 		near(perPound('X-DOR', 1844), 50 / onza, 1e-3);
 		near(silver('X-COR', 1830), 18.11 / 8, 1e-3); // the law of 1826
 		near(silver('X-CLS', 1829), 24.431, 1e-3);
@@ -789,6 +795,9 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'USD', 1916, 'PES', 1916)), 2.181, 1e-3);
 		near(amount(run(1, 'USD', 1917, 'ECS', 1917)), 2.44, 1e-6);
 		near(amount(run(1, 'GBP', 1918, 'VEB', 1918)), 20.25, 1e-6);
+		near(amount(run(1, 'USD', 1915, 'VEB', 1915)), 5.3129, 1e-4); // the US consular reports
+		near(amount(run(1, 'USD', 1917, 'VEB', 1917)), 5.14, 1e-6);
+		expect(run(1, 'USD', 1916, 'VEB', 1916, 'cti')).toMatchObject({ tier: 'D' });
 		expect(run(1, 'GBP', 1863, 'X-HTA', 1863)).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'GBP', 1867, 'X-PYP', 1867)), 20.177, 1e-3);
 		near(amount(run(1, 'GBP', 1890, 'X-PYP', 1890)), 9.301, 1e-3);

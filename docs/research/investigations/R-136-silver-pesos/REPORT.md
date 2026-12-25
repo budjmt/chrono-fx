@@ -548,3 +548,30 @@ Still open, after this search:
 - **Dominican peso, 1845–1847 and 1859–1860, and the paper of 1866.** Escolano has 500 to the silver dollar "at the beginning of 1861", against the 250 Spain paid, and an official range of 50 to 4,500 to the doubloon without years.
 - **Guadeloupe, 1856–1857, and Martinique, 1857.** Buffon has 10 to 12% some time after April 1855, already used for 1859.
 - **Not improved:** Honduras 1862–69, Bolivia 1914–19, Venezuela 1915–17 (§19).
+
+Some of these were filled the next day: see §21.
+
+## 21. Haiti's early gourde, Venezuela 1915–17 and Bolivia's 1917 (2026-12-25)
+
+A further search for the years still open in §20.
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| Haitian gourde (`X-HTA`) | 1820–1825 | par: 16 to the doubloon | D | [Ritter (1836)](https://archive.org/details/naturhistorische00ritt_0), p. 145; St John, p. 337 |
+| | 1838–1839 | 37 to the doubloon, the mean of both years | C | [Candler, _Brief Notices of Hayti_ (1842)](https://archive.org/details/briefnoticesofha00cand_1), p. 104 |
+| | 1841 | 46 to the doubloon: the middle of 48 (Candler, p. 117) and 44 (derived) | D | the same; [Schœlcher (1843)](https://archive.org/details/coloniestranger00schogoog), p. 276 |
+| Venezuelan bolívar (`VEB`) | 1915 | 5.31 to the US dollar (derived) | C | [Supplement to Commerce Reports 48b, 29 December 1916](https://archive.org/details/supplementtoc48191617unit), p. 3 |
+| | 1916 | 5.18, December 1915's rate | D | [48a, 31 December 1917](https://archive.org/details/supplementtoc48191731unit), p. 3 |
+| | 1917 | 5.14: the middle of 5.08 and 5.20 (derived) | C | [48a, 20 March 1919](https://archive.org/details/supplementto48191920unit), p. 27 |
+| Boliviano (`BOL`) | 1917 | 11.7 to the pound: the middle of 19 and 22 pence (derived; was 13.3) | C | [Schurz, _Bolivia_ (1921)](https://archive.org/details/boliviacommercia00unitrich), p. 248 |
+
+- **Haiti, 1820–1825.** Ritter says a Spanish dollar was usually changed for four "Gourtins" and that they were light. That the gourdin was a quarter of the gourde is not said there. St John has the paper of 1826 "reducing the exchange of the doubloon from 16 to 1 (par) to 40 to 1".
+- **Venezuela.** The same supplement of 1919 (p. 29) has the dollar between 4.20 and 4.80 in 1918, which fits the 20.25 to the pound already used. "It was only in 1918 that the violent fluctuations of exchange set in" (p. 27). For 1916 the consul gives no figure.
+- **Bolivia, 1914–1919.** These years already had rates (R-014), measured on a chart in the central bank's history; §20 was wrong to list 1914–19 as missing. Schurz prints the Banco de la Nación's highest and lowest 90-day rates, in pence, read on the page image: 18½ and 15 in 1914, 16¾ and 15, 19¾ and 16¾, 22 and 19, 22 and 19½, 19⅞ and 18¾ in 1919. The chart falls within them in every year but 1917, where its bar is exactly 1916's again. Only 1917 was changed. His text has 19½ pence in April 1914, above his table's highest.
+- **Santo Domingo.** The US commission of 1871 has the doubloon at 125 paper dollars in 1867, later 4,000, and par at 16.50. It has nothing for the open years.
+
+Still open:
+
+- **Haiti**: 1813–1819, 1827–1836, 1840, and the years between the later quoted ones. A keyword search of Brown (1837), one volume, found no rate.
+- **Dominican peso**: 1845–1847 and 1859–1860, and the paper of 1866 (§20).
+- **Guadeloupe, 1856–1857, and Martinique, 1857** (§20), and **Honduras, 1862–1869** (§19). Not searched again.

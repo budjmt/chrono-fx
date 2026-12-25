@@ -1,5 +1,5 @@
 currency,years,status,best_source,what_was_found
-VEB,1915-1917,open,Historical Statistics of the United States table Ee637-645 (subscription); core.ac.uk 76483882 (refuses scripts),"4.32 in April 1918 on a collectors’ site, unread. Norway’s yearbook starts Venezuela in 1921; the Federal Reserve’s 1943 table and searches in Spanish have nothing for these years"
+VEB,1915-1917,filled 2026-12-25,"US Supplement to Commerce Reports, series 48 (R-136, report §21)","5.31, 5.18 (D) and 5.14 to the dollar"
 ISJ,1922,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186","yearly average gold value, 64.65 (D: official quotations began in mid-June, at 6.03 to the dollar)"
 ISJ,1923-1925,filled (R-014),"Statistics Iceland, Tölfræðihandbók 1984, table XIII-18, p. 186",replaces Norway’s percentages; 1923 now covers the whole year
 BOL,1900-1904,keep: silver value,Historia monetaria de Bolivia vol. 2 (no rate given),"the app values the coin by its silver to 1908 (D); the US Mint (Monetary Systems, 1912-13) confirms the silver basis elsewhere. No market rate found in the US Commercial Relations of 1899-1901, whose text is poor"

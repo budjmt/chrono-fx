@@ -6533,6 +6533,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2'
 		}
 	},
+	'schurz-1921': {
+		id: 'schurz-1921',
+		name: 'Schurz, Bolivia: A Commercial and Industrial Handbook: the boliviano in London, 1911–1919',
+		url: 'https://archive.org/details/boliviacommercia00unitrich',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'book',
+			author: 'Schurz, W. L.',
+			date: '1921',
+			title: 'Bolivia: A Commercial and Industrial Handbook',
+			detail: 'p. 248',
+			publisher: 'Government Printing Office',
+			url: 'https://archive.org/details/boliviacommercia00unitrich'
+		}
+	},
 	'frb-1921': {
 		id: 'frb-1921',
 		name: 'Federal Reserve Bulletin, April and July 1921: foreign exchange rates, each month’s lowest and highest',

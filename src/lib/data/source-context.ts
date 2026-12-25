@@ -2380,7 +2380,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Bolivia’s boliviano to the pound, 1914–1919, measured on a chart in the central bank’s history, which prints no figures.'
+			'Bolivia’s boliviano to the pound, 1914–1916, 1918 and 1919, measured on a chart in the central bank’s history, which prints no figures.'
+	},
+	'schurz-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Bolivia’s boliviano to the pound in 1917: halfway between the Banco de la Nación’s highest and lowest rate of the year, as no average was published.'
 	},
 	'frb-1921': {
 		group: 'fx',

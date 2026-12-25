@@ -2911,6 +2911,7 @@ Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16
 
 - **Argentina's provinces, 1827–81:** Djenderedjian, Martirén and Moyano, “Un imbroglio monetario”, _Desarrollo Económico_ 61 (233), 2021, open access: yearly prices of the gold doubloon in silver pesos. Figures and short quotes only. Its table also has Córdoba and Tucumán.
 - **Danish West Indies:** Sømod, _Mønter fra Dansk Vestindien_, on danskmoent.dk (figures and short quotes only).
+- **Bolivia, 1917:** Schurz, _Bolivia: A Commercial and Industrial Handbook_ (1921, US government, public domain), p. 248, in place of a chart whose bar for 1917 repeats 1916's. **Haiti, 1820–25, 1838–39 and 1841:** Ritter (1836), Candler (1842) and Schœlcher (1843), all public domain. **Venezuela, 1915–17:** the US Commerce Department's _Supplement to Commerce Reports_, series 48 (1916, 1917, 1919), public domain.
 - **Bolivia, 1863:** the monetary law on LexiVox. **Haiti, 1826:** Mackenzie, _Notes on Haiti_ (1830, public domain). **Santo Domingo, 1844:** Escolano's conference paper (figures and a short quote).
 
 ### Currencies named in other currencies' articles (2026-12-21)
