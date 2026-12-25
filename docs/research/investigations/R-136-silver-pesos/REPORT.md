@@ -572,6 +572,39 @@ A further search for the years still open in §20.
 
 Still open:
 
-- **Haiti**: 1813–1819, 1827–1836, 1840, and the years between the later quoted ones. A keyword search of Brown (1837), one volume, found no rate.
-- **Dominican peso**: 1845–1847 and 1859–1860, and the paper of 1866 (§20).
-- **Guadeloupe, 1856–1857, and Martinique, 1857** (§20), and **Honduras, 1862–1869** (§19). Not searched again.
+- **Haiti**: 1813–1819, 1827–1836, 1840, and the years between the later quoted ones. A keyword search of Brown (1837), one volume, found no rate. All but 1868 were filled in §22.
+- **Dominican peso**: 1845–1847 and 1859–1860 (filled in §22), and the paper of 1866 (§20).
+- **Guadeloupe, 1856–1857, and Martinique, 1857** (§20; filled in §22), and **Honduras, 1862–1869** (§19). Not searched again.
+
+## 22. The last gaps in Haiti, Santo Domingo and the French Antilles (2026-12-25)
+
+A search for the years still open in §21. Some have a source of their own. The rest are estimates between two sourced
+rates, labelled as such and graded D, by the rule the user agreed on 2026-12-24 (a gap is filled with a labelled estimate; R-124 did the same).
+
+| Currency | Years | Value | Source |
+| --- | --- | --- | --- |
+| Haitian gourde (`X-HTA`) | 1818–1819 | par with the Spanish dollar | [Ardouin, vol. 11 (1860)](https://archive.org/details/etudessurlhistoi11ardo), p. 330 |
+| | 1842 | 44 to the doubloon, the middle of 40 (Ardouin, p. 202) and 48 (Péan); was 48 | the same |
+| | 1813–1817 | par (estimate) | carried back from 1818 |
+| | 1827–1836 | 1.77 to the dollar (estimate) | between 1.25 in 1826 and 2.5 in 1837; [Ardouin, vol. 10](https://archive.org/details/etudessurlhistoi10ardo), p. 79 |
+| | 1840, 1844–1846, 1850–1852, 1854–1855, 1857, 1860–1862, 1864, 1866 | the middle of the rates on either side (estimates) | §19, §21 |
+| Dominican peso (`X-DOR`) | 1847 | 10 to the silver peso | [the president's message to the Senate, October 1946](https://memoriahistorica.senadord.gob.do/bitstreams/0f3f6eed-1861-49ad-8286-144aa85499e9/download), p. 26 |
+| | 1845–1846 | 3.5 (estimate) | between 3.1 in 1844 and the customs' 4 of April 1847: [García, vol. 2 (1894)](https://archive.org/details/compendiodelahi02garcgoog), p. 337 |
+| | 1859–1860 | 183 (estimate) | between 133 in 1858 and 250 in 1861 |
+| Martinique franc (`X-MQF`) | 1857 | 11.75% below the French franc (estimate) | between 7% in 1856 and 16.5% in 1858 |
+| Guadeloupe franc (`X-GPF`) | 1856 | 7% (estimate) | Martinique's premium that year |
+| | 1857 | 11.25% (estimate) | between 7% in 1855 and 15.5% in 1858; Buffon (1979), p. 171, has 10 to 12% some time between |
+
+- **Middles** are geometric for the paper currencies and simple for the Antilles' premiums. Where the two rates are furthest apart (1826 and 1837, 1849 and 1853), the estimate can be out by about 40% either way.
+- **Haiti, 1818–1825.** Ardouin, a senator under Boyer, worked out a pension owed for the seven years after Pétion's death. It was paid in Spanish money because the national money "à cette époque, était au pair de celle-là". He says nothing of 1813–1817, when the light coins of 1813 were new and widely forged.
+- **Haiti, 1842.** He was at the council where Boyer proposed to redeem the notes at 50 to the doubloon, "bien que dans le commerce on en fît l'échange à 40 gourdes". Pages 202 and 330 were read on the page images.
+- **Santo Domingo, 1847.** Heneken and Rojas told Congress that the peso had fallen to "diez centavos". The message quotes them; their own speech was not seen. The customs took the paper at 4 from 6 April and 6 from 7 July (García, pp. 337 and 340, read on the page images).
+- **Santo Domingo, 1859–1860.** Báez's repudiated notes were taken at 2,000 and then 500 to the silver peso. The estimate is for the ordinary paper.
+- **Martinique, 1857.** An earlier pass had left it out as "only midpoints of our own".
+
+Still open:
+
+- **Haiti, 1868**: the paper went from 30 to the dollar in 1867 to 3,000 in 1869, so a middle would mean nothing.
+- **Dominican paper of 1866** (`X-DOT`): between face value in 1865 and 5 to 7 in 1867. Nothing dated was found.
+- **Honduras, 1862–1869**: no rate for the provisional copper. Two sources name it without one: Bucentauro's article and the review of 1909. Swett (1868) has import duties of 40%, three quarters of them payable in government paper, costing about 15% in coin. That is paper, not the copper, and dates to one journey.
+- **Looked at for Haiti without result**: Brown (1837), vol. 2, which mentions the depreciation but gives no rate, and 161 documents on Haiti in the US _Foreign Relations_ for 1875–1883, searched by keyword. One (30 April 1880) confirms the 300 to the silver dollar of 1872. A report on Haiti's currency in one of these volumes (p. 449), seen only as a search result, was not found among them.

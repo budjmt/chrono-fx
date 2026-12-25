@@ -8402,6 +8402,13 @@ export const garciaCompendio = (page: number, quote: string | string[]): Citatio
 		archive('compendiodelahi00garcgoog'),
 		quote
 	);
+/** García's part 5, on the first Republic's early years. Read on the page images (R-136). */
+export const garciaCompendio5 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`García, J. G. (1894). Compendio de la historia de Santo Domingo, 3rd ed., vol. 2. Santo Domingo, p. ${page}`,
+		archive('compendiodelahi02garcgoog'),
+		quote
+	);
 /** García's history of the Dominican Republic after 1865. Read on the page images (R-136). */
 export const garciaModerna = (page: number, quote: string | string[]): Citation =>
 	read(

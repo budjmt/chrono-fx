@@ -566,6 +566,27 @@ describe('golden: historical exchange rates', () => {
 		near(perPound('X-HTA', 1839), 37 / onza, 1e-3); // Candler: the mean of 1838 and 1839
 		expect(run(1, 'GBP', 1839, 'X-HTA', 1839, 'cti')).toMatchObject({ tier: 'C' });
 		near(perPound('X-HTA', 1841), 46 / onza, 1e-3);
+		for (const [year, perDollar, tier] of [
+			[1815, 1, 'D'],
+			[1819, 1, 'D'], // Ardouin: at par with Spain's money
+			[1830, 1.7678, 'D'],
+			[1840, 41.255 / 16, 'D'],
+			[1842, 44 / 16, 'D'], // Ardouin 40, Péan 48
+			[1845, 4.2426, 'D'],
+			[1851, 11.29, 'D'],
+			[1861, 15.811, 'D'],
+			[1866, 22.583, 'D']
+		] as const) {
+			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
+			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
+		}
+		// From 30 to the dollar in 1867 to 3,000 in 1869: no middle would mean anything.
+		expect(run(1, 'GBP', 1868, 'X-HTA', 1868, 'cti').ok).toBe(false);
+		near(amount(run(1, 'USD', 1846, 'X-DOR', 1846, 'cti')), 3.5, 1e-3);
+		near(amount(run(1, 'USD', 1847, 'X-DOR', 1847, 'cti')), 10, 1e-3);
+		near(amount(run(1, 'USD', 1860, 'X-DOR', 1860, 'cti')), 182.57, 1e-3);
+		expect(run(1, 'USD', 1860, 'X-DOR', 1860, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-FRR', 1857, 'X-GPF', 1857, 'cti')), 1.1125, 1e-4);
 		near(perPound('BOL', 1917), 240 / 20.5, 1e-3); // Schurz, p. 248: 19 to 22 pence
 		expect(run(1, 'GBP', 1917, 'BOL', 1917, 'cti')).toMatchObject({ tier: 'C' });
 		near(perPound('X-DOR', 1844), 50 / onza, 1e-3);
@@ -853,8 +874,9 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
-	it('the first Dominican peso, falling from 10 to 250 to the silver peso (R-136)', () => {
+	it('the first Dominican peso, falling from 3½ to 250 to the silver peso (R-136)', () => {
 		for (const [y, rate, tier] of [
+			[1845, 3.5, 'D'], // between 3.1 and the customs' 4
 			[1849, 10, 'D'],
 			[1850, 20, 'D'],
 			[1852, 40, 'C'],
@@ -866,8 +888,6 @@ describe('golden: historical exchange rates', () => {
 			near(amount(run(1, 'USD', y, 'X-DOR', y)), rate, 1e-4);
 			expect(run(1, 'USD', y, 'X-DOR', y), `${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1845, 1860])
-			expect(run(1, 'X-DOR', y, 'USD', y), `${y}`).toMatchObject({ ok: false });
 	});
 
 	it('the pesos of Peru, Central America and Curaçao by their silver; Peru’s on London (R-136)', () => {
@@ -1002,12 +1022,10 @@ describe('golden: historical exchange rates', () => {
 			near(perFranc(id, y), value, 1e-4);
 			expect(run(1, id, y, 'X-FRR', y, 'cti'), `${id} ${y}`).toMatchObject({ tier });
 		}
-		// Left out: only midpoints of our own (Martinique) or nothing (Réunion).
-		for (const [id, y] of [
-			['X-MQF', 1857],
-			['X-REF', 1876]
-		] as const)
-			expect(run(1, id, y, 'X-FRR', y, 'cti').ok, `${id} ${y}`).toBe(false);
+		// Between 7% and the crisis of 1858 (R-136); Réunion's 1876 has nothing.
+		near(perFranc('X-MQF', 1857), 1.1175, 1e-4);
+		expect(run(1, 'X-MQF', 1857, 'X-FRR', 1857, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-REF', 1876, 'X-FRR', 1876, 'cti').ok).toBe(false);
 		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });

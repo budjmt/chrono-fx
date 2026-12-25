@@ -38,6 +38,7 @@ import {
 	commercialRelations1856,
 	commercialRelations,
 	garciaCompendio,
+	garciaCompendio5,
 	garciaModerna,
 	armas2001,
 	bcrpSeries,
@@ -1988,16 +1989,23 @@ const haiti = (
 	note: string,
 	cite: Citation
 ): Peg => ({ id, to: 'GBP', ratio, years, tier, note, cite });
+/** Ardouin sat in Boyer's senate and council. Read on the page images (R-136). */
+const ardouin = (page: number, quote: string): Citation =>
+	read(
+		`Ardouin, B. (1860). Études sur l’histoire d’Haïti, vol. 11. Paris: Dezobry, Magdeleine, p. ${page}`,
+		'https://archive.org/details/etudessurlhistoi11ardo',
+		quote
+	);
 const DOUBLOON_NOTE =
 	'The pound is reckoned by the gold in the Spanish doubloon of 16 dollars (derived).';
 const HAITI_PAPER: Peg[] = [
 	haiti(
 		'X-HTA',
 		[1842, 1842],
-		48 / ONZA,
+		44 / ONZA,
 		'D',
-		`48 paper gourdes to the doubloon. ${DOUBLOON_NOTE}`,
-		pean(2, 's’échangeait contre 48 gourdes haïtiennes')
+		`The middle of two rates for the doubloon (derived): 40 paper gourdes in trade early in the year, by Ardouin, who sat in the president’s council, and 48, by Péan. The treasury redeemed the ten-gourde notes at 50. ${DOUBLOON_NOTE}`,
+		ardouin(202, 'bien que dans le commerce on en fît l’échange à 40 gourdes')
 	),
 	haiti(
 		'X-HTA',
@@ -2188,6 +2196,57 @@ const candler = (page: number, quote: string): Citation =>
 		quote
 	);
 /** The smaller currencies' missing years (R-136). */
+const HAITI_BETWEEN: [[number, number], number, number, string, Citation][] = [
+	[
+		[1844, 1846],
+		4,
+		4.5,
+		'4 gourdes to the dollar in 1843 and 4½ in 1847',
+		stJohn(342, 'on the accession of Soulouque to power, the exchange was about 4½ to 1')
+	],
+	[
+		[1850, 1852],
+		40 / DOLLARS_PER_POUND,
+		253 / 16,
+		'40 gourdes to the pound in 1849 and 253 to the doubloon in 1853',
+		pean(3, 'd’une parité de 253 gourdes pour un doublon en 1853')
+	],
+	[
+		[1854, 1855],
+		253 / 16,
+		278 / 16,
+		'253 gourdes to the doubloon in 1853 and 278 in 1856',
+		pean(3, 'la parité passe à 278 gourdes en 1856')
+	],
+	[
+		[1857, 1857],
+		278 / 16,
+		18,
+		'278 gourdes to the doubloon in 1856 and 18 to the dollar in 1858',
+		stJohn(342, 'until, in 1858, it was 18 to 1')
+	],
+	[
+		[1860, 1862],
+		20,
+		12.5,
+		'20 gourdes to the dollar in 1859 and 12½ in 1863',
+		stJohn(342, 'the exchange in 1863 was more favourable, being 12½ to 1')
+	],
+	[
+		[1864, 1864],
+		12.5,
+		17,
+		'12½ gourdes to the dollar in 1863 and 17 in 1865',
+		stJohn(342, 'the troubles which succeeded in 1865 sent it to 17 to 1')
+	],
+	[
+		[1866, 1866],
+		17,
+		30,
+		'17 gourdes to the dollar in 1865 and 30 in 1867',
+		pean(3, '30 gourdes pour un dollar en 1867')
+	]
+];
 const SMALLER_GAPS: Peg[] = [
 	...Object.entries(MACUQUINA_PER_ONZA).map(([y, pesos]) =>
 		argentineReal(
@@ -2325,6 +2384,114 @@ const SMALLER_GAPS: Peg[] = [
 		`Two visitors’ rates for the doubloon: 48 paper dollars “often” (Candler, early 1841), and 42, 44 or 45 gourdes (Schœlcher, 1843, p. 276). The middle of 44 and 48 (derived). ${DOUBLOON_NOTE}`,
 		candler(117, 'will often readily purchase in the market forty-eight dollars in paper')
 	),
+	haiti(
+		'X-HTA',
+		[1813, 1817],
+		DOLLARS_PER_POUND,
+		'D',
+		`No rate found: taken at par with the Spanish dollar, as Ardouin has it from 1818. The first coins of 1813 were light and widely counterfeited, so they may have been worth less. ${DOUBLOON_NOTE}`,
+		ardouin(330, 'la monnaie nationale, à cette époque, était au pair de celle-là')
+	),
+	haiti(
+		'X-HTA',
+		[1818, 1819],
+		DOLLARS_PER_POUND,
+		'D',
+		`Par with Spain’s money in the seven years after President Pétion’s death in 1818, by Ardouin, who worked out a pension owed for them. ${DOUBLOON_NOTE}`,
+		ardouin(330, 'la monnaie nationale, à cette époque, était au pair de celle-là')
+	),
+	haiti(
+		'X-HTA',
+		[1827, 1836],
+		Math.sqrt(1.25 * 2.5) * DOLLARS_PER_POUND,
+		'D',
+		`No rate found: the middle of 1.25 gourdes to the Spanish dollar in 1826 and 2.5 about 1837 (derived). The paper was already losing value in February 1828, when the police forbade treating it differently from coin. ${DOUBLOON_NOTE}`,
+		read(
+			'Ardouin, B. (1860). Études sur l’histoire d’Haïti, vol. 10. Paris: Dezobry, Magdeleine, p. 79',
+			'https://archive.org/details/etudessurlhistoi10ardo',
+			'pour défendre de faire aucune différence entre ces billets de caisse et les espèces monnayées'
+		)
+	),
+	haiti(
+		'X-HTA',
+		[1840, 1840],
+		Math.sqrt(37 * 46) / ONZA,
+		'D',
+		`No rate found: the middle of 37 gourdes to the doubloon in 1838–39 and 46 in 1841 (derived). ${DOUBLOON_NOTE}`,
+		candler(
+			104,
+			'the mean current rate of exchange for those years, of thirty-seven Haytien dollars'
+		)
+	),
+	...HAITI_BETWEEN.map(([years, a, b, between, cite]) =>
+		haiti(
+			'X-HTA',
+			years,
+			Math.sqrt(a * b) * DOLLARS_PER_POUND,
+			'D',
+			`No rate found: the middle of the rates on either side, ${between} (derived). ${DOUBLOON_NOTE}`,
+			cite
+		)
+	),
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 3.5,
+		years: [1845, 1846],
+		tier: 'D',
+		note: 'No rate found: between the issue rate of 1844, 50 paper pesos to the gold doubloon or about 3.1 to the silver peso, and the customs’ rate of April 1847, 4 (derived). The market may have been lower. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio5(337, 'se cobraran en moneda nacional á razon de cuatro por uno')
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: 10,
+		years: [1847, 1847],
+		tier: 'D',
+		note: 'Two deputies told Congress that year that the paper peso was worth ten centavos, so 10 to the silver peso. The customs took it at 4 from April and 6 from July. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: read(
+			'President of the Dominican Republic, message no. 4184 to the Senate on the currency (October 1946), p. 26, quoting Heneken and Rojas',
+			'https://memoriahistorica.senadord.gob.do/bitstreams/0f3f6eed-1861-49ad-8286-144aa85499e9/download',
+			'es decir, de diez centavos'
+		)
+	},
+	{
+		id: 'X-DOR',
+		to: 'USD',
+		ratio: Math.sqrt((400 / 3) * 250),
+		years: [1859, 1860],
+		tier: 'D',
+		note: 'No rate found for the ordinary paper: the middle of 133 to the silver peso in September 1858 and 250 in March 1861 (derived). President Báez’s repudiated notes were taken far lower, at 2,000 and then 500. The silver peso is taken as one US dollar, as the US report on tariffs of 1856 did.',
+		cite: garciaCompendio(
+			400,
+			'al precio de doscientos cincuenta pesos nacionales por un peso fuerte'
+		)
+	},
+	{
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1.07,
+		years: [1856, 1856],
+		tier: 'D',
+		note: 'No rate found for Guadeloupe: Martinique’s premium on French coin at the beginning of the year, 7%, the same as both islands’ in 1855. A French franc cost 1.07 Guadeloupe francs (derived).',
+		cite: book('basiege-1860', 5, [
+			"cote l'argent français à 7 p. 100",
+			"Ceci se passait au commencement de l'année 1856."
+		])
+	},
+	{
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1 + (0.07 + 0.155) / 2,
+		years: [1857, 1857],
+		tier: 'D',
+		note: 'No dated rate found: the middle of the premium of 7% in 1855 and 15.5% in the crisis of 1858 (derived). It reached 10 to 12% some time between. A French franc cost 1.113 Guadeloupe francs (derived).',
+		cite: book(
+			'buffon-1979',
+			171,
+			'la prime sur les traites, sur les monnaies, atteignit de 10 à 12 %.'
+		)
+	},
 	{
 		id: 'X-DOR',
 		to: 'GBP',
@@ -7466,6 +7633,13 @@ export const FX_PEGS: Peg[] = [
 				])
 			],
 			[
+				1857,
+				1857,
+				11.75,
+				'No dated rate found: the middle of 7% at the beginning of 1856 and 16.5% at the height of the crisis of 1858 (derived). Basiège has the premium rising through every step between.',
+				book('basiege-1860', 11, 'que la prime passât par les chiffres')
+			],
+			[
 				1858,
 				1858,
 				16.5,
@@ -7507,7 +7681,7 @@ export const FX_PEGS: Peg[] = [
 		to: 'X-FRR',
 		ratio: 1 + percent / 100,
 		years: [from, to] as [number, number],
-		tier: (from === 1858 || from === 1862 ? 'D' : 'C') as Tier,
+		tier: ([1857, 1858, 1862].includes(from) ? 'D' : 'C') as Tier,
 		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Martinique francs (derived).` : ' Taken at par.'}`,
 		cite
 	})),
