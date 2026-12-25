@@ -138,7 +138,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | done       | Claude Code |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
-| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       | Claude Code |                                              |
+| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | done       | Claude Code |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
@@ -151,7 +151,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | done       | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | done       | Claude Code |                                              |
-| [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       | Claude Code | R-006                                        |
+| [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | done       | Claude Code | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | done       | Claude Code | R-109                                        |
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | done       | Claude Code | R-100                                        |
