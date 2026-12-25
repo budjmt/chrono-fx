@@ -52,7 +52,9 @@ export const INCLUDE_NON_TENDER = new Set(['XEU']);
 export const UNION_ECONOMIES: Record<string, Override> = {
 	EUR: { economy: 'EA' },
 	XEU: { economy: 'EA' },
-	XOF: { economy: 'CI', economyProxy: true },
+	// Guinea used it from 1945 to 1 March 1960, when “Le Franc Guinéen remplace … le Franc CFA, dans le rapport
+	// de 1= 1” (its central bank's review of 2022, PDF p. 5); CLDR lists no CFA years for it.
+	XOF: { economy: 'CI', economyProxy: true, moreIssuers: ['GN'] },
 	XAF: { economy: 'CM', economyProxy: true },
 	XCD: { economy: 'LC', economyProxy: true },
 	XPF: { economy: 'NC', economyProxy: true },

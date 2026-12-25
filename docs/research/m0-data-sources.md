@@ -3639,3 +3639,10 @@ The app had the basic official buying rate to 1951 (1.52 pesos to the dollar) an
   rent. It joins the six capitals' index at 1901, as the Bureau links them.
 - **Clio Infra's 1851–61** add up the prices of a kilogram of six foods, without weights. From 1862 they come from Global Financial Data, by way of Reinhart. Its note for Australia names only “Reinhart”.
 - **Effect:** prices of 1856–99 are up to 25% lower against 1901 (1880), those of 1851–55 up to 27% higher (1853), and those to 1850 6% lower.
+
+## Guinea and the West African CFA franc (2026-12-24)
+
+- **The CFA franc now lists Guinea among its countries,** so the country filter and a search for “Guinea” find it. Guinea used it from 1945 to
+  1 March 1960, when its own franc replaced it at par (Banque Centrale de la République de Guinée, 2022, PDF p. 5). CLDR gives Guinea no CFA years.
+  Mauritania, which left in 1973, was already listed, from CLDR.
+- **Effect:** no conversion changes. The years and the changeover were already in the data.

@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { Currency } from '../../src/lib/domain/types.js';
 import {
 	infoboxSymbol,
 	leadSign,
@@ -7,6 +9,7 @@ import {
 	territoryNotation,
 	wikidataSymbol
 } from './build-catalog.js';
+import { EXTRA_PERIODS } from './lineage.js';
 
 describe('currency symbols', () => {
 	it('takes CLDR’s symbol in the issuer’s own language, narrow first', () => {
@@ -79,5 +82,21 @@ describe('signs named by Wikipedia leads', () => {
 		// A sign already, or a lead naming only letters: unchanged.
 		expect(preferredSign('₹', 'Rs')).toBeUndefined();
 		expect(preferredSign('kr', 'kr.')).toBeUndefined();
+	});
+});
+
+describe('the countries a currency is listed under', () => {
+	const { currencies } = JSON.parse(readFileSync('static/data/core/catalog.json', 'utf8')) as {
+		currencies: Currency[];
+	};
+	const issuers = (id: string) => currencies.find((c) => c.id === id)?.issuers;
+
+	it('include Guinea and Mauritania for the CFA franc they left in 1960 and 1973', () => {
+		expect(issuers('XOF')).toEqual(expect.arrayContaining(['GN', 'MR']));
+	});
+
+	it('include every country given years of use that CLDR lacks', () => {
+		const missing = EXTRA_PERIODS.filter((p) => !issuers(p.id)?.includes(p.area));
+		expect(missing).toEqual([]);
 	});
 });
