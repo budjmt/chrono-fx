@@ -161,6 +161,22 @@ interface Sweep {
 }
 
 /**
+ * The lineage of a history, built once for each index: neither changes once loaded. A `$derived`
+ * alone is worked out again at every read where no effect uses it, as in the unit tests.
+ */
+const lineages = new WeakMap<History, WeakMap<CurrencyIndex, Lineage>>();
+function lineageOf(history: History, index: CurrencyIndex): Lineage {
+	let byIndex = lineages.get(history);
+	if (!byIndex) lineages.set(history, (byIndex = new WeakMap()));
+	let lineage = byIndex.get(index);
+	if (!lineage) {
+		lineage = new Lineage(history.lineage, (id) => index.get(id));
+		byIndex.set(index, lineage);
+	}
+	return lineage;
+}
+
+/**
  * Converter UI state (F1–F4, F9, U4). The side the user last typed in is the source of truth;
  * the other side is derived and formatted.
  */
@@ -214,7 +230,7 @@ export class ConverterState {
 
 	lineage: Lineage | undefined = $derived.by(() => {
 		const h = this.history;
-		return h ? new Lineage(h.lineage, (id) => this.#index.get(id)) : undefined;
+		return h && lineageOf(h, this.#index);
 	});
 
 	/** The current calendar year, per the rates in use. */
