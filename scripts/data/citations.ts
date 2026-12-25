@@ -30,7 +30,8 @@ import {
 	FLORENTINE_LIRA_CITES,
 	FLORIN_GOLD_CITE,
 	GUILDER_SILVER_CITES,
-	POUND_SILVER_CITES
+	POUND_SILVER_CITES,
+	PENNSYLVANIA_CITES
 } from './sources/allen-unger.js';
 import { DINAR_DIRHAM_CITES } from './sources/mmie.js';
 import { ANCIENT_CITES } from './sources/ancient.js';
@@ -275,6 +276,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...HELD_MARKET_CITES,
 		...GW_MARKET_CITES,
 		...MARKET_YEAR_CITES,
+		...PENNSYLVANIA_CITES.map((cite, i) => ({ label: `X-PAC paper money ${i}`, cite })),
 		...NORTH_KOREA_RICE_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...CITY_CITES,

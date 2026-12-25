@@ -207,7 +207,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 | [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | open       |             |                                              |
 | [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
-| [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
+| [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
 Next free ID: **R-171**.
@@ -7659,6 +7659,14 @@ P3 · Suited to: Claude Code · Origin: [R-093](#r-093), 2026-12-25
   `X-PAC` by its rated par. Which years should follow the market, at what tier, and is the pound of account that merchants used for sterling the same money? (Table 6, p. 346, has monthly exchange on London, 1780–90.)
 - **Acceptance:** S1–S5.
 - **Source:** a copy is in the user's cache (`.cache/books/`, `bezanson-1951` in cite.ts).
+
+**Answered 2026-12-25 by Claude Code** (commit `R-170: Pennsylvania's pound…`). The pound merchants used for sterling is not the paper. In 1783–89 the exchange on London stayed between 166.7 and 180 (table 6, p. 346; par 166.7),
+while the paper passed at 1.05 to 3 for one in coin (table 4, p. 345); both tables were read on the page images. So `X-PAC`, which follows the exchange, is the pound in coin, and its values stay. The paper gets a note in the years with readings (1781–83, 1785–89) and no series, because:
+
+- it has readings in 1 to 8 months of a year, and none in 1784;
+- "Even in transactions between merchants the depreciation was frequently disregarded", and to "tradesmen and laborers—it passes at full value" (p. 326).
+
+Bezanson leaves her own index unadjusted for the same reason. **Status:** `done`.
 
 <a id="r-167"></a>
 

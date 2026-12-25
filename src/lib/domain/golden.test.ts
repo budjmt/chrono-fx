@@ -4583,6 +4583,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver('X-NYC', 1733)).toMatchObject({ tier: 'C' });
 	});
 
+	it('keeps Pennsylvania’s pound in coin, and says what its paper passed at (R-170)', () => {
+		const f = history.fx['X-PAC']!;
+		const at = (y: number) => f.anchors!.find((a) => a.year === y)!;
+		// The exchange on London of 1787 averages 175.8, near the par of 166.7, while the paper fell to 1.75 for one.
+		near(at(1787).value, 0.491029, 1e-5);
+		expect(history.notes![at(1787).note!]).toContain('1.10 to 1.75 for one in coin');
+		expect(history.notes![at(1784).note!]).not.toContain('paper');
+	});
+
 	it('values wampum at eight white beads to the stuiver (R-024)', () => {
 		const OZ = 31.1034768;
 		near(amount(run(1, 'X-USW', 1650, 'XAG', 1650, 'cti')) * OZ, 9.8 / 160, 1e-5);

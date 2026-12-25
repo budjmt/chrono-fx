@@ -421,6 +421,33 @@ export async function florentineLiraSilver(): Promise<AncientSeries> {
 }
 
 /**
+ * Pennsylvania's paper money against coin (R-170, 2026-12-25). The pound of account stays at the exchange
+ * on London: that was a pound in coin, as the rate stayed near its par of 166.7 (147.5 to 180 in 1780–89) while the paper
+ * passed at up to 5 for one (Bezanson, tables 4 and 6). The paper has scattered months only, so it gets
+ * a note and no series.
+ */
+export const PENNSYLVANIA_CITES = [
+	book('bezanson-1951', 326, [
+		'was not rated above 3 to one in 1782 and even as late as January 1783',
+		'state paper fell to 2.5 to 3 for one in exchange for specie',
+		'the year was at a discount of not more than 5 to 11 per cent',
+		'payments to tradesmen and laborers—it passes at full value'
+	])
+];
+const paper = (ratios: string) =>
+	` This is the pound in coin. The state’s paper pounds often passed for less: ${ratios} for one in coin, in the months known (Bezanson 1951, p. 345).`;
+const PENNSYLVANIA_PAPER: Record<Year, string> = {
+	1781: paper('1.33 to 5'),
+	1782: paper('3 to 4'),
+	1783: paper('3 in January and 1.25 to 1.33 later'),
+	1785: paper('1.12 to 3 from September on'),
+	1786: paper('1.05 to 1.12'),
+	1787: paper('1.10 to 1.75'),
+	1788: paper('1.43 to 1.56'),
+	1789: paper('1.13 to 1.43')
+};
+
+/**
  * Colonial pounds of account in silver (R-024, 2026-12-14), from Allen–Unger: McCusker's
  * exchange rates on London (Money and Exchange in Europe and America, 1600–1775), turned into
  * silver at sterling's silver by the database (Virginia after 1775 from Carr and Walsh). C: a
@@ -436,6 +463,8 @@ const COLONIAL_POUNDS: {
 	colony: string;
 	/** C unless given: Delaware's is Pennsylvania's, D. */
 	tier?: Tier;
+	/** Added to a year's note. */
+	more?: Record<Year, string>;
 	/** What the note says in place of the colony's own rate (Delaware). */
 	basis?: string;
 }[] = [
@@ -454,7 +483,8 @@ const COLONIAL_POUNDS: {
 			[1683, 1778],
 			[1780, 1790]
 		],
-		colony: 'Pennsylvania'
+		colony: 'Pennsylvania',
+		more: PENNSYLVANIA_PAPER
 	},
 	{
 		id: 'X-VAC',
@@ -891,7 +921,7 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 						until,
 						tierOf: () => c.tier ?? 'C',
 						describe: (run) =>
-							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).`
+							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).${(run.from === run.to && c.more?.[run.from]) || ''}`
 					})
 				)
 			);
