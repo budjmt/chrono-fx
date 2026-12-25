@@ -816,12 +816,17 @@ García Repetto (2004), read off Zunino's chart (2009, p. 28). Evidence and chec
 - **Closed:** Iceland 1922 (5.77, D), with 1923–25 now from Statistics Iceland (C); and Colombia's coin peso 1900–04, by its silver (D).
 - **Iceland 1920–21** stay at par with Denmark but fall to D: the króna was quoted lower from the second half of 1920. No yearly rate was found.
 - **Still open, with nothing left to open online:**
-  - Estonia 1919: the Reval stock exchange committee's report for 1919/20, pp. 85–87. dspace.ut.ee didn't answer again on 24 and 25 December. It needs only a working server, or the paper copy.
   - Venezuela 1915–17: _Historical Statistics of the United States_, table Ee637–645 (subscription). A second search in Spanish found nothing.
   - Serbia 1914–18 and Romania 1915–16: Bucharest's exchange was closed from July 1914 to October 1919 (SEEMHN). Băicoianu's _Banca Națională în timpul ocupațiunii_ (1919) would need a library. Serbia wasn't searched again.
   - Morocco 1914–17 and 1920: accounts only, no figures, in French. The central bank's histories say parity was kept through an operations account until 1919.
   - Liberia 1900–07: Gardner, already used, has only the low of 1893.
-- **Proposed status:** `blocked`, until dspace.ut.ee answers or someone reads these in a library.
+- **Proposed status:** `blocked`, until someone reads these in a library.
+
+**Estonia by month, 2026-12-25, Claude Code** (commits `R-014: …`). Evidence: m0-data-sources.md, 2026-12-25, "The Estonian mark, by month".
+
+- **Closed:** Estonia 1919 (43.3, D), with the months of 1919 and 1920; 1920–27 now from Tallinn. The three Baltic currencies' 1940 is New York's average.
+- **Could follow:** _Eesti Statistika_ has Tallinn's retail prices by month for 1921–22, a cost-of-living index from 1922, and exchange rates by the day from 1922. The app has no Estonian prices of those years.
+- **Dead ends:** dspace.ut.ee didn't answer on 25 December either; the exchange committee's report would now only be a check. dea.digar.ee and pinigumuziejus.lt test for bots and were left alone; www.digar.ee answers.
 
 <a id="r-015"></a>
 

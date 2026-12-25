@@ -120,6 +120,23 @@ describe('golden: months', () => {
 		near(amount(at('X-ATK', '1919')), 57.2, 1e-3);
 	});
 
+	it('Estonia 1919–20, exchange rates only (R-014, 2026-12-25)', () => {
+		const at = (when: string) => run(1, `USD@${when}`, `X-EEM@${when}`, 'cti');
+		for (const [when, perDollar] of [
+			['1919-01', 60 / 4.7658],
+			['1919-06', 120 / 4.6211],
+			['1919-12', 370 / 3.8123],
+			// Printed 400–450.
+			['1920-01', 425 / 3.67793],
+			['1920-12', 1350 / 3.49235]
+		] as const) {
+			near(amount(at(when)), perDollar, 1e-4);
+			expect(at(when), when).toMatchObject({ tier: 'D' });
+		}
+		// The year is the mean of its months.
+		near(amount(at('1919')), 43.263, 1e-3);
+	});
+
 	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
 		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
 		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');

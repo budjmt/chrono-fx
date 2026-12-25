@@ -2323,12 +2323,22 @@ export const CONTEXT: Record<
 		context:
 			'Austria-Hungary’s krone in 1918 and Hungary’s korona in 1919 and 1920, which New York didn’t quote: monthly averages in Zurich, crossed with the dollar’s there. Also the Estonian mark’s first month.'
 	},
-	'ssb-aarbok-1923-27': {
+	'eesti-majandus-1921': {
 		group: 'fx',
-		tier: 'C',
-		tierNote: 'D: the average may cover only part of the year.',
+		tier: 'D',
 		context:
-			'The Estonian mark in 1920: Norway’s table of the world’s currencies as a percentage of their gold value, turned into a rate to the dollar.'
+			'The Estonian mark in 1919 and 1920, by month: the pound’s rough price on Tallinn’s free market, put together in January 1921, and the pound’s rate in New York.'
+	},
+	'ee-statistika-1922': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C for 1921, printed as an index.',
+		context: 'The Estonian mark in 1921 and 1922, by month: average buying rates in Tallinn.'
+	},
+	'ee-statistika-1928': {
+		group: 'fx',
+		tier: 'B',
+		context: 'The Estonian mark from 1922 to 1927: the dollar’s yearly average in Tallinn.'
 	},
 	'hagstofa-1984': {
 		group: 'fx',

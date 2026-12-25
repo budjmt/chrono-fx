@@ -6324,19 +6324,48 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346115/master'
 		}
 	},
-	'ssb-aarbok-1923-27': {
-		id: 'ssb-aarbok-1923-27',
-		name: 'Statistical yearbook of Norway, 1923–1927: the value of foreign currencies, percent of gold parity',
-		url: 'https://www.ssb.no/a/histstat/aarbok/',
-		license:
-			'Official publication of 1924–1927 (Statistics Norway); figures cited with attribution',
+	'eesti-majandus-1921': {
+		id: 'eesti-majandus-1921',
+		name: 'Eesti Majandus, January 1921: the pound’s free-market rate in Tallinn, 1919–20',
+		url: 'https://www.digar.ee/arhiiv/et/perioodika/27782',
+		license: 'Estonian periodical of 1921, free to read at DIGAR; figures cited with attribution',
+		ref: {
+			type: 'article',
+			date: '1921',
+			title: 'Eesti marga wabakurs',
+			detail: 'Eesti Majandus, no. 1, pp. 1–3',
+			publisher: 'Eesti Majanduspoliitiline Selts, Tallinn',
+			url: 'https://www.digar.ee/arhiiv/et/perioodika/27782'
+		}
+	},
+	'ee-statistika-1922': {
+		id: 'ee-statistika-1922',
+		name: 'Estonia’s statistical office: the dollar in Tallinn, 1921–22, by month',
+		url: 'https://www.digar.ee/arhiiv/et/perioodika/29766',
+		license: 'Estonian official publication of 1922; figures cited with attribution',
 		ref: {
 			type: 'report',
-			author: 'Det Statistiske Centralbyrå',
-			date: '1927',
-			title: 'Statistisk årbok for Kongeriket Norge',
-			detail: '1923, p. 274; 1924, p. 285; 1926–27, p. 236',
-			url: 'https://www.ssb.no/a/histstat/aarbok/1926-1927.pdf'
+			author: 'Riigi Statistika Keskbüroo',
+			date: '1922',
+			title: 'Eesti Statistika: kuukiri',
+			detail: 'No. 3–4, table 6, p. 97; no. 9–11, table 13, pp. 32–33',
+			publisher: 'Riigi Statistika Keskbüroo, Tallinn',
+			url: 'https://www.digar.ee/arhiiv/et/perioodika/29766'
+		}
+	},
+	'ee-statistika-1928': {
+		id: 'ee-statistika-1928',
+		name: 'Estonia’s statistical office: the dollar in Tallinn, 1921–27',
+		url: 'https://www.digar.ee/arhiiv/et/download/134558',
+		license: 'Estonian official publication of 1928; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Riigi Statistika Keskbüroo',
+			date: '1928',
+			title: 'Eesti Statistika: kuukiri',
+			detail: 'February 1928, p. 84',
+			publisher: 'Riigi Statistika Keskbüroo, Tallinn',
+			url: 'https://www.digar.ee/arhiiv/et/download/134558'
 		}
 	},
 	'hagstofa-1984': {

@@ -3634,8 +3634,8 @@ An independent check of the rates of R-014 and R-008, the moved years of R-156, 
   yearbooks for 1919 (p. 146) and 1920 (p. 136). The same method gives 475 for 1921, where the app has 455; Norway's yearbook gives about 235 for 1920, from the average of values rather than of prices.
 - **Latvia 1920–21** (D): 116 and 349 roubles. The pound's monthly rate in Riga, measured on a vector chart in Karnups (p. 26), and the pound's rate to the dollar. The chart has 45 points for 53 months. Its January 1922 is within 4% of the League's.
 - **Iceland 1923–25** (C; 1923 D): 6.90, 6.96 and 5.14 krónur. Norway's yearbook gives each currency's value as a percentage of its gold parity, the dollar being 100 (1923, p. 274; 1924, p. 285; 1926–27, p. 236). For 1923 it has October to December only. Its 1926 is within 1% of
-  the League's. **Estonia 1920** (D) is from the same table: 2.2% of par, 191 marks; one decimal leaves 2% either way, and it may be part of the year.
-- **Estonia, December 1918** (D, nominal): 1 Estonian mark was 1 German mark (League of Nations, _Memorandum on Currency_ 1913–1925, vol. II, p. 49), at the mark's Zurich rate that month. 1919 stays empty, as the parity ended in the spring.
+  the League's. **Estonia 1920** was from the same table until 2026-12-25: 2.2% of par, 191 marks.
+- **Estonia, December 1918** (D, nominal): 1 Estonian mark was 1 German mark (League of Nations, _Memorandum on Currency_ 1913–1925, vol. II, p. 49), at the mark's Zurich rate that month. For 1919–27 see 2026-12-25, "The Estonian mark, by month".
 - **Romania 1917–18** (D, derived): 8.75 and 8.59 lei: the occupiers' forced 1.33 and then 1.4285 lei to the mark, by the method used for Belgium. The source gives no days, so the years are inferred.
 - **Romania 1942–44** (D, derived): 192 lei, from the Swiss franc's rate with the premium, 44.57 (SEEMHN, table RO 3_A). **1941 is now 201 lei, not 103** (C): the table's rate with the premium, as the app has for 1936–40 and 1945–46. Without it the leu seemed to double in value for
   a year.
@@ -3761,3 +3761,20 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Morocco 1918–19:** the note says how the source is read. It has the "dollar" equal to the franc, which can only be the peseta.
 - **Left as they are:** Lithuania's 1923 (10.05 litai, from two months; Norway's yearbooks would give 10.2 or 10.4), and Uruguay's change of basis in 1945, from the League's rate to the exporters' average.
 - **Not checked again:** Romania 1917–18, Luxembourg 1941 and Serbia 1920.
+
+## The Estonian mark, by month, and the Baltic currencies of 1940 (2026-12-25, R-014)
+
+- **1919 and 1920, by month and by year** (D, derived): 43.3 and 218 marks to the dollar. _Eesti Majandus_, no. 1, January 1921, p. 2 (DIGAR), gives the pound's rate on Tallinn's free market for each month, "roughly", from what many people reported. Each month is
+  divided by the pound's average in New York (_Banking and Monetary Statistics_, table 173, p. 681). January and February 1920 are ranges, 400–450 and 375–340: their middles are used.
+  - The writer says there was no trade with Britain before April 1919, and that the mark then moved with the German one. The first three months are estimates.
+  - The official rate was well below (p. 3): 52 to the pound in May 1919, 230 at the end of the year, against 370.
+  - A check: Eesti Pank's history has 150 to the pound in early June 1919; the table has 120 for June.
+  - Eesti Pank's paper of 2025 (figure 1, p. 10) charts the same table, with 1,500 for December 1920. The original prints 1,350, and says the rise since November was only 50 marks.
+  - 1920 was 190.8, from Norway's table of gold values.
+- **1921** (C, derived): 352, in place of the League's 344. _Eesti Statistika_ 1922, no. 3–4, p. 97, has an index of the dollar's monthly buying rate, 1921 = 100, to April 1922. No. 9–11, p. 32, has January to April 1922 in marks. The four months agree on
+  the scale within 0.1%. _Eesti Statistika_ of February 1928 (p. 84) prints 361. That doesn't fit its own pound (1,363, or 354 through New York), or the 390 of October 1921 (_Eesti Majandus_ 1921, no. 11–12, p. 2).
+- **1922–27** (B): 340, 345, 389, 372, 372, 372, from the same page of 1928, in place of the League's and Clio Infra's (1924 was 396).
+- **1940, Lithuania, Latvia and Estonia** (B): 5.99 litai, 5.40 lati and 4.17 krooni to the dollar, New York's averages for January to September, and January to June for the kroon (League of Nations, _Statistical Year-Book_ 1942/44, p. 207).
+  Clio Infra had 5.52, 4.92 and 3.88. It doesn't say why, and New York never quoted them that high after 1939.
+- **The rouble beside them:** the date, 25 November 1940, and the rates now cite the BIS (11th annual report, p. 36) and the League (p. 201).
+- **Terms:** the Estonian periodicals are free to read at DIGAR; the League's and the Federal Reserve's tables as before. Figures are cited as facts.

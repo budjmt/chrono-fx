@@ -295,7 +295,9 @@ const SHORT: Record<string, string> = {
 	'norges-bank-fx': 'Norges Bank',
 	'ch-stj-1918-20': 'the Swiss statistical yearbook',
 	'karnups-lv': 'Karnups',
-	'ssb-aarbok-1923-27': 'the Norwegian statistical yearbook',
+	'eesti-majandus-1921': 'Eesti Majandus (1921)',
+	'ee-statistika-1922': 'Estonia’s statistical office (1922)',
+	'ee-statistika-1928': 'Estonia’s statistical office (1928)',
 	'hagstofa-1984': 'Statistics Iceland (1984)',
 	'lon-course-1946': 'the League of Nations (1946)',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
@@ -1412,13 +1414,22 @@ function buildMonthly(
 	];
 	for (const ep of episodes) {
 		const e = ep.economy;
-		const scaled = scalePrices(ep, cpiPoints.get(e)!, prices.get(e) ?? []);
-		if (!scaled) continue;
-		report.push(scaled.report);
-		const all = cpiOut.get(e) ?? { points: new Map(), used: scaled.used };
-		for (const [m, p] of scaled.points) all.points.set(m, p);
-		cpiOut.set(e, all);
 		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap((h) => h.rates ?? []);
+		const scaled = scalePrices(ep, cpiPoints.get(e)!, prices.get(e) ?? []);
+		if (scaled) {
+			report.push(scaled.report);
+			const all = cpiOut.get(e) ?? { points: new Map(), used: scaled.used };
+			for (const [m, p] of scaled.points) all.points.set(m, p);
+			cpiOut.set(e, all);
+		} else if (
+			curated.some((r) =>
+				[...r.values.keys()].some((m) => ep.from <= monthAt(m).year && monthAt(m).year <= ep.to)
+			)
+		) {
+			// Estonia, 1919: monthly rates, and no monthly prices at all.
+			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only`);
+		} else continue;
+		const priced = scaled?.points ?? new Map<number, MonthPoint>();
 		// Months with a rate only, in a year without prices: still right by "convert, then inflate".
 		const rateOnly = curated
 			.flatMap((r) => [...r.values.keys()])
@@ -1426,13 +1437,13 @@ function buildMonthly(
 				const y = monthAt(m).year;
 				return y >= ep.from && y <= ep.to && !cpiPoints.get(e)!.has(y);
 			});
-		const ms = [...scaled.points.keys(), ...rateOnly].sort((a, b) => a - b);
+		const ms = [...priced.keys(), ...rateOnly].sort((a, b) => a - b);
 		ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
-		const peak = peakOf(scaled.points);
+		const peak = peakOf(priced);
 		if (peak) ep.peak = peak;
 
 		const rise = (m: number) => {
-			const [now, before] = [scaled.points.get(m), scaled.points.get(m - 1)];
+			const [now, before] = [priced.get(m), priced.get(m - 1)];
 			return now && before ? now.value / before.value : 1;
 		};
 		for (const { currency, source, values, tier, note } of curated) {

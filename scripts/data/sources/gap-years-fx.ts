@@ -150,6 +150,57 @@ export const HU_1919_RATES: CuratedRates[] = [
 	}
 ];
 
+/**
+ * Estonian marks to the pound on the free market, 1919–20, gathered “from many sides” by a writer in Eesti Majandus,
+ * no. 1, January 1921, p. 2 (January 1920 is printed 400–450, February 375–340). Most trade was private: the
+ * exchange reopened in May 1920. Over the pound's monthly average in New York (Federal Reserve, table 173, p. 681).
+ */
+const TALLINN_POUND_1919_20 = [
+	...[60, 70, 75, 80, 100, 120, 150, 200, 300, 320, 350, 370],
+	...[425, 357.5, 370, 450, 520, 780, 800, 900, 1000, 1200, 1300, 1350]
+];
+const NEW_YORK_POUND_1919_20 = [
+	...[4.7658, 4.76486, 4.7147, 4.6617, 4.6676, 4.6211, 4.4287, 4.272, 4.179, 4.184, 4.0982, 3.8123],
+	...[
+		3.67793, 3.381, 3.7258, 3.931, 3.8477, 3.94975, 3.8647, 3.6219, 3.51025, 3.4751, 3.437239,
+		3.49235
+	]
+];
+const TALLINN_1919_20 = TALLINN_POUND_1919_20.map((marks, i) => marks / NEW_YORK_POUND_1919_20[i]!);
+/**
+ * The dollar in Tallinn, buyers' rates, monthly averages. 1921 is printed only as an index, the year's average being
+ * 100 (Eesti Statistika 1922, no. 3–4, table 6, p. 97). It runs on to April 1922, so the four months printed in marks
+ * as well (no. 9–11, table 13, p. 32) give its scale: 351.8 to 352 marks.
+ */
+const TALLINN_INDEX_1921 = [
+	103.1, 85.5, 83.8, 90.9, 85.2, 93.8, 108.8, 112.2, 108.2, 110.8, 110.2, 106.2
+];
+const TALLINN_INDEX_1922 = [102, 97.2, 96.9, 95.5];
+const TALLINN_1922 = [359, 342, 341, 336, 329, 329, 338, 338, 341, 342, 341, 341];
+const TALLINN_1921_SCALE = mean(TALLINN_INDEX_1922.map((x, i) => TALLINN_1922[i]! / x));
+const TALLINN_1921 = TALLINN_INDEX_1921.map((x) => x * TALLINN_1921_SCALE);
+const FREE_POUND =
+	'The free market’s rough rate for the pound in the month, as put together in January 1921, and the pound’s average in New York (derived).';
+/** Estonia by month, 1919–20 (R-014, 2026-12-25). */
+export const EE_1919_RATES: CuratedRates[] = [
+	{
+		currency: 'X-EEM',
+		source: 'eesti-majandus-1921',
+		values: run(1919, 1, TALLINN_1919_20.slice(0, 3)),
+		tier: 'D',
+		note: `${FREE_POUND} There was no trade with Britain until April, so this is only an estimate.`
+	},
+	{
+		currency: 'X-EEM',
+		source: 'eesti-majandus-1921',
+		values: run(1919, 4, TALLINN_1919_20.slice(3)),
+		tier: 'D',
+		note: FREE_POUND
+	}
+];
+const ESTONIAN_YEAR =
+	'The dollar’s average in Tallinn, from Estonia’s statistical office (1928, p. 84).';
+
 const swiss = (year: 1918 | 1919 | 1920, page: number) =>
 	book(`ch-stj-${year}`, page, `Monatsdurchschnitt ${year}`);
 const KORONA_SOURCE = book(
@@ -181,10 +232,9 @@ const RIGA_CHART = book(
 /**
  * Oslo's table of the world's monies as a percentage of their gold parity, “after the rate of exchange”, the dollar being
  * 100: Statistisk årbok for Norge 1923, p. 274 (1920–23), 1924, p. 285 (1924), 1926–27, p. 236 (1925). Parities in gold
- * kroner: the dollar 3.7315, the króna 1, the Estonian mark 0.8889. The dollar's price is their ratio.
+ * kroner: the dollar 3.7315, the króna 1. The dollar's price is their ratio.
  */
 const oslo = (parity: number, percent: number) => 3.7315 / ((parity * percent) / 100);
-const OSLO = 'Worked out from Norway’s table of currencies as a percentage of their gold value';
 
 /** The yearly average gold value of 100 krónur, from the bank's selling rates (Tölfræðihandbók 1984, table XIII-18, p. 186). */
 const ICELAND_GOLD: [year: number, percent: number][] = [
@@ -265,12 +315,46 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 	},
 	{
 		id: 'X-EEM',
-		year: 1920,
-		value: oslo(0.8889, 2.2),
-		source: 'ssb-aarbok-1923-27',
+		year: 1919,
+		value: mean(TALLINN_1919_20.slice(0, 12)),
+		source: 'eesti-majandus-1921',
 		tier: 'D',
-		note: `${OSLO}: 2.2%, the average for 1920 (derived). The table says that for some countries the average covers only part of the year, without naming them, and one decimal leaves 2% either way.`
+		note: 'The mean of the twelve months, each the free market’s rough rate for the pound and the pound’s in New York (derived). It fits no one day: a dollar went from 13 marks in January to 97 in December. The official rate was well below: 230 to the pound at the year’s end, not 370. Choose a month for a closer figure.'
 	},
+	{
+		// In place of 190.8, from Norway's table of gold values: 2.2% of par, perhaps for part of the year.
+		id: 'X-EEM',
+		year: 1920,
+		value: mean(TALLINN_1919_20.slice(12)),
+		source: 'eesti-majandus-1921',
+		tier: 'D',
+		note: 'The mean of the twelve months, each the free market’s rough rate for the pound and the pound’s in New York (derived). A dollar went from 99 marks in March to 387 in December. Choose a month for a closer figure.'
+	},
+	{
+		id: 'X-EEM',
+		year: 1921,
+		value: mean(TALLINN_1921),
+		source: 'ee-statistika-1922',
+		tier: 'C',
+		note: 'The mean of the twelve months in Tallinn, printed as an index and put in marks by the months of 1922 printed both ways (derived). The statistical office later printed 361, which doesn’t fit its own months or its rate for the pound.'
+	},
+	...(
+		[
+			[1922, 340],
+			[1923, 345],
+			[1924, 389],
+			[1925, 372],
+			[1926, 372],
+			[1927, 372]
+		] as const
+	).map(([year, value]) => ({
+		id: 'X-EEM',
+		year,
+		value,
+		source: 'ee-statistika-1928',
+		tier: 'B' as Tier,
+		note: ESTONIAN_YEAR
+	})),
 	...ICELAND,
 	{
 		id: 'X-LTS',
@@ -467,7 +551,54 @@ export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 			'1 Esthonian mark = 1 Ostmark = 50 Ostkopeken = 1 German mark'
 		)
 	},
-	{ label: 'X-EEM 1920; ISJ 1923, a check', cite: book('ssb-aarbok-1923', 274, 'myntverdi i') },
+	{
+		label: 'X-EEM 1919–20, the pound on the free market',
+		cite: book('eesti-majandus-1921-01', 2, [
+			'Mitmelt poolt muretsetud andmete põhjal',
+			'puudub weel läbikäimine Inglismaaga'
+		])
+	},
+	{
+		label: 'X-EEM 1919–20, the pound’s official rate',
+		cite: book('eesti-majandus-1921-01', 3, 'Kuid silmitseme andmeid ametliku kursi')
+	},
+	{
+		label: 'X-EEM 1919–20, the pound in New York',
+		cite: read(
+			`${FED}, p. 681`,
+			'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
+			'Averages of daily rates. Cents per pound'
+		)
+	},
+	{
+		label: 'X-EEM 1921, the index of the dollar in Tallinn',
+		cite: book('ee-statistika-1922-03', 97, 'NOMBRES-INDICES DES PRIX DE DÉTAIL')
+	},
+	{
+		label: 'X-EEM 1921, how the index was made',
+		cite: book(
+			'ee-statistika-1922-03',
+			96,
+			'Talitades börsehindadega samal metoodil (kuu keskmistest ostjale hindadest'
+		)
+	},
+	{
+		label: 'X-EEM 1922, months, January to May',
+		cite: book('ee-statistika-1922-09', 32, 'VALUUTA HINNAD TALLINNA BORSEL 1922 A.')
+	},
+	{
+		label: 'X-EEM 1922, months, June to December',
+		cite: book('ee-statistika-1922-09', 33, 'LINNA BÖRSEL 1922 A.')
+	},
+	{
+		label: 'X-EEM 1922–27',
+		cite: book(
+			'ee-statistika-1928-02',
+			84,
+			'Börsikursid Tallinnas (mk) — Cours du change à Tallinn'
+		)
+	},
+	{ label: 'ISJ 1923; X-EEM 1920, a check', cite: book('ssb-aarbok-1923', 274, 'myntverdi i') },
 	{ label: 'ISJ 1924, a check', cite: book('ssb-aarbok-1924', 285, 'myntverdi i') },
 	{ label: 'ISJ 1925, a check', cite: book('ssb-aarbok-1926-27', 236, 'Valeur') },
 	{ label: 'X-LTS 1922', cite: LITAS_PAR },

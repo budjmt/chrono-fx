@@ -6554,7 +6554,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-HUK', 1919, 56.35, 'D'],
 			['X-HUK', 1920, 281.73, 'D'],
 			['X-EEM', 1918, 8.3677, 'D'],
-			['X-EEM', 1920, 190.814, 'D'],
 			['X-RSN', 1920, 33.6871, 'C'],
 			['ISJ', 1922, 5.77185, 'D'],
 			['ISJ', 1923, 6.42034, 'C'],
@@ -6587,8 +6586,23 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		}
 		// With the premium, as in the years on either side.
 		near(at('X-ROE', 1941).value!, 201.265, 1e-5);
-		// Fixed at one German mark only until the spring, then falling with no rate found.
-		expect(at('X-EEM', 1919).value).toBeNull();
+	});
+	it('the Estonian mark, 1918–27, from Tallinn (R-014, 2026-12-25)', () => {
+		for (const [y, v, tier] of [
+			[1918, 8.3677, 'D'],
+			// Twelve months of the free pound over New York's (Eesti Majandus, 1921, no. 1, p. 2).
+			[1919, 43.263, 'D'],
+			[1920, 218.18, 'D'], // was 190.8, from Norway's percentages
+			// An index, in marks by the first four months of 1922.
+			[1921, 351.9, 'C'],
+			[1922, 340, 'B'],
+			[1923, 345, 'B'],
+			[1924, 389, 'B'],
+			[1927, 372, 'B']
+		] as const) {
+			near(at('X-EEM', y).value!, v, 1e-3);
+			expect(at('X-EEM', y).tier, `X-EEM ${y}`).toBe(tier);
+		}
 	});
 	it('leaves gaps where the only figure is nominal, contradicted or unsourced', () => {
 		const years: [string, number[]][] = [

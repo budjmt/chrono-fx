@@ -6406,6 +6406,33 @@ export const BOOKS = {
 		file: '.cache/books/ch-stj-1920.pdf',
 		offset: 7
 	},
+	// The Estonian mark, 1919–27 (R-014). The tables were read on the page images. Free to read at DIGAR.
+	'eesti-majandus-1921-01': {
+		citation: 'Eesti marga wabakurs, Eesti Majandus (Tallinn), no. 1, January 1921',
+		url: 'https://www.digar.ee/arhiiv/et/perioodika/27782',
+		file: '.cache/books/eesti-majandus-1921-01.pdf'
+	},
+	'ee-statistika-1922-03': {
+		citation:
+			'Riigi Statistika Keskbüroo, Eesti Statistika: kuukiri (Recueil mensuel), 1922, no. 3–4',
+		url: 'https://www.digar.ee/arhiiv/et/perioodika/29763',
+		file: '.cache/books/ee-statistika-1922-03.pdf',
+		offset: 1
+	},
+	'ee-statistika-1922-09': {
+		citation:
+			'Riigi Statistika Keskbüroo, Eesti Statistika: kuukiri (Recueil mensuel), 1922, no. 9–11',
+		url: 'https://www.digar.ee/arhiiv/et/perioodika/29766',
+		file: '.cache/books/ee-statistika-1922-09.pdf',
+		offset: 2
+	},
+	'ee-statistika-1928-02': {
+		citation:
+			'Riigi Statistika Keskbüroo, Eesti Statistika: kuukiri (Recueil mensuel), February 1928',
+		url: 'https://www.digar.ee/arhiiv/et/download/134558',
+		file: '.cache/books/ee-statistika-1928-02.pdf',
+		offset: -62
+	},
 	'ssb-aarbok-1923': {
 		citation:
 			'Det Statistiske Centralbyrå (1924). Statistisk årbok for Kongeriket Norge 1923. Oslo',
