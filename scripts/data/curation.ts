@@ -3594,6 +3594,45 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-FRR',
+		ratio: 1 / 1.2,
+		years: [1858, 1858],
+		tier: 'D',
+		note: 'Derived from about 1.20 francs to the string in Tonkin in the summer of 1858, by a biographer’s note of 1893.',
+		cite: read(
+			'Launay, A. (1893). Mgr Retord et le Tonkin catholique. Lyon: Vitte, p. 425',
+			'https://archive.org/details/mgrretordetleton00laun',
+			'A cette époque, la ligature valait environ 1 fr. 20 de notre monnaie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1859, 1861],
+		tier: 'D',
+		note: 'Derived from 1 franc to the string in Cochinchina when the French arrived, as a book of 1878 recalled it.',
+		cite: read(
+			'Luro, É. (1878). Le pays d’Annam. Paris: Leroux, p. 178',
+			'https://archive.org/details/lepaysdannamtud00lurogoog',
+			'A notre arrivée en Cochinchine, la ligature valait un franc'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 5,
+		years: [1862, 1862],
+		tier: 'C',
+		note: 'Derived from the par of 5 strings to the Mexican dollar in Cochinchina. The market moved between 4, rarely, and 6½.',
+		cite: read(
+			'Grammont, L. de (1863). Onze mois de sous-préfecture en Basse-Cochinchine, p. 191',
+			'https://archive.org/details/onzemoisdesousp01gramgoog',
+			'au pair, il en faut cinq pour faire une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1863, 1868],
 		tier: 'C',
@@ -3606,12 +3645,51 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-VNQ',
+		to: 'X-FRR',
+		ratio: 1 / 0.95,
+		years: [1869, 1870],
+		tier: 'D',
+		note: 'Derived from 95 centimes to the string in Cochinchina, between the 1 franc of 1868 and the 90 centimes of 1871. No rate dated in these years was found.',
+		cite: read(
+			'Benoist (1874). Notes sur l’inspection de Rach-Gia. Revue maritime et coloniale 41, p. 72',
+			'https://archive.org/details/revuemaritimeet00cologoog',
+			'29,122 ligatures 3t, soit 26,200 fr. 7 c.'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-FRR',
+		ratio: 1 / 0.9,
+		years: [1871, 1871],
+		tier: 'C',
+		note: 'Derived from 90 centimes to the string in the accounts of a district of Cochinchina, Rạch Giá, for the season of 1871–72.',
+		cite: read(
+			'Benoist (1874). Notes sur l’inspection de Rach-Gia. Revue maritime et coloniale 41, p. 72',
+			'https://archive.org/details/revuemaritimeet00cologoog',
+			'29,122 ligatures 3t, soit 26,200 fr. 7 c.'
+		)
+	},
+	{
+		id: 'X-VNQ',
 		to: 'MXP',
 		ratio: 6.5,
 		years: [1872, 1874],
 		tier: 'C',
 		note: 'Derived from the middle of 6 to 7 strings of zinc cash to the silver dollar, in Bình Thuận (Annam). It moved with the province and the season.',
 		cite: schroeder1905('281–282', 's’échangeait contre six à sept ligatures de zinc')
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 6.5,
+		years: [1875, 1878],
+		tier: 'D',
+		note: 'Derived from 6½ strings to the silver dollar in Cochinchina, between the 6 or so of 1871–72 and the 7 of 1879. No rate dated in these years was found.',
+		cite: read(
+			'Benoist (1874). Notes sur l’inspection de Rach-Gia. Revue maritime et coloniale 41, p. 72',
+			'https://archive.org/details/revuemaritimeet00cologoog',
+			'29,122 ligatures 3t, soit 26,200 fr. 7 c.'
+		)
 	},
 	{
 		id: 'X-VNQ',
@@ -3640,6 +3718,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'MXP',
+		ratio: 7.3,
+		years: [1884, 1884],
+		tier: 'D',
+		note: 'Derived from 7.3 strings to the silver dollar in Tonkin, between the 8 of 1883 and the 6.7 of 1885. No rate dated in this year was found.',
+		cite: read(
+			'Paulus, A. (1885). L’Indo-Chine française contemporaine, vol. II, p. 617',
+			'https://archive.org/details/lindochinefrana00paulgoog',
+			'Il est actuellement de 6,1 à Bac-Ninh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
 		ratio: 46.8 / 7,
 		years: [1885, 1885],
 		tier: 'C',
@@ -3648,6 +3739,19 @@ export const FX_PEGS: Peg[] = [
 			'Paulus, A. (1885). L’Indo-Chine française contemporaine, vol. II, p. 617',
 			'https://archive.org/details/lindochinefrana00paulgoog',
 			'Il est actuellement de 6,1 à Bac-Ninh'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
+		ratio: 6.9,
+		years: [1886, 1889],
+		tier: 'D',
+		note: 'Derived from 6.9 strings to the silver dollar in Tonkin, between the 6.7 of 1885 and the 7.1 of 1890. In some provinces of Annam it was 7 to 9 in the late 1880s.',
+		cite: read(
+			'Lanessan, J.-L. de (1889). L’Indo-Chine française. Paris: Alcan, p. 358',
+			'https://archive.org/details/lindochinefrana00lanegoog',
+			'aujourd’hui il en faut 7, 8 et même 9 dans certaines provinces de l’Annam'
 		)
 	},
 	{
@@ -3662,10 +3766,36 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
+		ratio: 7.5,
+		years: [1891, 1893],
+		tier: 'D',
+		note: 'Derived from 7½ strings to the piastre in Tonkin, between the 7.1 of 1890 and the 8 of 1894. No rate dated in these years was found.',
+		cite: read(
+			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
+			'Sept à huit ligatures équivalent à une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
 		ratio: 8,
 		years: [1894, 1894],
 		tier: 'C',
 		note: 'Derived from 7 to 8 strings to the piastre in Tonkin, at the upper figure: Hanoi gave 8.2 to 8.4 that August. In Annam it was 8 to 10.',
+		cite: read(
+			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
+			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
+			'Sept à huit ligatures équivalent à une piastre'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7.4,
+		years: [1895, 1895],
+		tier: 'D',
+		note: 'Derived from 7.4 strings to the piastre in Tonkin, between the 8 of 1894 and the 6¾ of March 1896. No rate dated in this year was found.',
 		cite: read(
 			'Note sur la circulation monétaire et les moyens d’échange dans les colonies françaises et pays de protectorat (Melun, 1894), p. 34',
 			'https://gallica.bnf.fr/ark:/12148/bpt6k1473560/f35.item',
@@ -3980,6 +4110,18 @@ export const FX_PEGS: Peg[] = [
 		cite: sapequesPress(
 			'L’Éveil économique de l’Indochine, 1 April 1934',
 			'est fixé à six ligatures et demie'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 6,
+		years: [1935, 1937],
+		tier: 'D',
+		note: 'Derived from 6 strings to the piastre in Annam. The official rate went from 6½ in 1934 to 6 by 1939, and the market’s from about 7¾ to 4½. No rate dated in these years was found.',
+		cite: sapequesPress(
+			'L’Avenir du Tonkin, 11 September 1939',
+			'Il y a déjà un an et plus qu’il est tombé à quatre cent cinquante sapèques'
 		)
 	},
 	{

@@ -545,3 +545,27 @@ Nothing was added to the data.
 - **1820, a check:** Eversmann, _Reise von Orenburg nach Buchara_ (1823), of the same embassy: a tenga is "ungefähr der sechszehnte Theil eines holländischen Ducaten", and a tilla 21 to 23 tenga as the rate goes (text layer). At 2.83 silver rubles to the ducat, Basiner's figure, that is 3.2 g of silver, 7% below Meyendorff's.
 - **Not used:** Yefremov (1811, on about 1780; text layer) has a tenga that was about half copper and 30 of them to a tilla, before Shah Murad's reform. _Russian Missions into the Interior of Asia_ (1823; text layer) has a tenga as the twentieth of a ducat, without saying which ducat.
 - **Kokand before 1841:** the same volume has Nazarov's journey of 1813–14, but its text gives no value for Kokand's tenga.
+
+## Fifteenth pass: the quan in 1858–95 and 1935–37 (2026-12-25)
+
+Read on the page images, except where marked "text layer".
+
+| When | Where | Figure | Source | Used |
+| --- | --- | --- | --- | --- |
+| summer 1858 | Tonkin | "A cette époque, la ligature valait environ 1 fr. 20 de notre monnaie" | Launay, _Mgr Retord et le Tonkin catholique_ (1893), p. 425, note to a letter on the arrests of July and August | D: a biographer's note |
+| French arrival | Cochinchina | "A notre arrivée en Cochinchine, la ligature valait un franc" | Luro, _Le pays d'Annam_ (1878), p. 178 | 1859–61, D: recalled |
+| 1862 | Saigon | "au pair, il en faut cinq pour faire une piastre"; the market 4, rarely, to 6½ | Grammont, _Onze mois de sous-préfecture_ (1863), p. 191 | C |
+| 1871–72 season | Rạch Giá | "29,122 ligatures 3t, soit 26,200 fr. 7 c.": 90 centimes | Benoist, _Revue maritime et coloniale_ 41 (1874), p. 72 | 1871, C |
+| about 1888 | Annam | "7, 8 et même 9 dans certaines provinces"; the string "60 à 70 centimes" | Lanessan, _L'Indo-Chine française_ (1889), p. 358 | in a note |
+
+**Estimates, all D**, each between two rates of the same region:
+
+- Cochinchina: 95 centimes in 1869–70; 6½ strings in 1875–78, between about 6 in 1871–72 (90 centimes) and 7 in 1879.
+- Tonkin: 7.3 in 1884, 6.9 in 1886–89, 7.5 in 1891–93, 7.4 in 1895.
+- Annam: 6 in 1935–37. The official rate went from 6½ (1934) to 6 (600 coins of 6 cash, 1939), and the market's from about 7¾ to 4½.
+
+**Still empty**, because the rates on either side are from different regions: 1850–57 (the empire in general, then Tonkin), 1880–82 (Saigon, then Hanoi) and 1930–31 (Tonkin, then Annam).
+
+**These agree** (text layer): Vial, _Les premières années de la Cochinchine_ (1874), about 1 franc; the _Revue maritime et coloniale_ of 1864, 1 franc; Postel, _L'Extrême Orient_ (1882), 90 centimes and 6 strings to the piastre, with no year.
+
+**Not used** (text layer): Silvestre, _L'empire d'Annam_ (1889), 78 centimes, an average he takes for 64 years.

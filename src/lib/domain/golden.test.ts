@@ -2475,7 +2475,24 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of('X-ICP', y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1850, 1862, 1930, 1936]) none('X-VNQ', y);
+		// Cochinchina in francs, then strings to the dollar or piastre; one region at a time.
+		for (const [y, id, strings, tier] of [
+			[1858, 'X-FRR', 1 / 1.2, 'D'],
+			[1860, 'X-FRR', 1, 'D'],
+			[1862, 'MXP', 5, 'C'],
+			[1870, 'X-FRR', 1 / 0.95, 'D'],
+			[1871, 'X-FRR', 1 / 0.9, 'C'],
+			[1876, 'MXP', 6.5, 'D'],
+			[1884, 'MXP', 7.3, 'D'],
+			[1888, 'MXP', 6.9, 'D'],
+			[1892, 'X-ICP', 7.5, 'D'],
+			[1895, 'X-ICP', 7.4, 'D'],
+			[1936, 'X-ICP', 6, 'D']
+		] as const) {
+			near(of('X-VNQ', y) / of(id, y), strings, 1e-4);
+			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
+		}
+		for (const y of [1850, 1857, 1881, 1930]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
