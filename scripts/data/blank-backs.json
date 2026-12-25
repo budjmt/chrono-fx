@@ -49,6 +49,11 @@
 		"source": "RealBanknotes.com, catalogue entry 65799-Canada-pS489b-3-Dollars-from-1844",
 		"url": "https://realbanknotes.com/banknote/65799-Canada-pS489b-3-Dollars-from-1844"
 	},
+	"3 Dollars, Bank of Upper Canada, 1820 - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08410.jpg": {
+		"quote": "Standing Britannia with sailing ship in background at top center, three coins at bottom center. Uniface. Overprint: Black:Payable at the Bank of Canada in Montreal.",
+		"source": "RealBanknotes, Canada pS1993, 3 dollars, 1 January 1820",
+		"url": "https://realbanknotes.com/banknote/68123-Canada-pS1993-3-Dollars-from-1820"
+	},
 	"5 Dollars (25 Shillings), Bank of Montreal, 1852 - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08441.jpg": {
 		"quote": "Bank crest, two Indians with shield at upper left. Uniface.",
 		"source": "RealBanknotes.com, catalogue entry 65820-Canada-pS499b-5-Dollars-from-1852",
@@ -93,6 +98,11 @@
 		"quote": "5 pesos moneda corriente type I PS-482 NC-215 BA- 121 frame : 115 x 60 mm uniface",
 		"source": "Urs Graf, The Paper Money of Argentina, ch. 13, La Provincia de Buenos Aires 1869, p. 8",
 		"url": "https://multicollec.net/3-bi-h1/AR-13-1-An.pdf"
+	},
+	"Commerical Bank of Newfoundland 1 Pound.png": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Commercial Bank of Newfoundland, 1 pound, 1857–1858 (P-S101); its entry for the later type (P-S106, S109) says the same",
+		"url": "https://en.numista.com/372801"
 	},
 	"Copper banknote with death threat for counterfeiting, 10 Riksdaler, 1803 AD, TM24662 - Tekniska museet - Stockholm, Sweden - DSC01544.JPG": {
 		"quote": "The note is printed on paper (uniface)",
@@ -139,6 +149,16 @@
 		"source": "abanknote.com, Greece 5 phoenix 1831, P-6",
 		"url": "https://www.abanknote.com/banknote/greece/5/phoenix/1831/3066"
 	},
+	"France 500 francs 1817.jpg": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, France, 500 francs, type 1817 (P-25)",
+		"url": "https://en.numista.com/208783"
+	},
+	"Frankfurt Schüsselpfennig, early 1600s (KENOM 316657)": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Frankfurt, Pfennig “Schüsselpfennig”, 1610–1615 (KM 16)",
+		"url": "https://en.numista.com/212306"
+	},
 	"GUA-A15-Guadaloupe Tresor Colonial Bons de Caisse-1 franc (1863).jpg": {
 		"quote": "Reverse symbol Uniface note.",
 		"source": "abanknote.com, Guadeloupe, 1 Francs 1863",
@@ -153,6 +173,16 @@
 		"quote": "With one single exception all these 1827-dated notes have plain reverses.",
 		"source": "Schaaf, Paper Money of Haïti",
 		"url": "https://archive.org/details/haitipapermoney"
+	},
+	"Haitian 10 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Haiti, 10 gourdes, 22 July 1871 (P-64)",
+		"url": "https://en.numista.com/250746"
+	},
+	"Haitian 20 gourdes note, 1871 (Schaaf, Paper Money of Haïti, p. 33)": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Haiti, 20 gourdes, 22 July 1871 (P-65)",
+		"url": "https://en.numista.com/250747"
 	},
 	"IND-(NethEastInd)-Government recepis-1 Gulden (1846) unsigned remainder.jpg": {
 		"quote": "Uniface.",
@@ -174,6 +204,11 @@
 		"source": "RealBanknotes.com, Netherlands Indies p42a, 25 gulden recepis 1846",
 		"url": "https://www.realbanknotes.com/banknote/25842-Netherlands-Indies-p42a-25-Gulden-from-1846"
 	},
+	"IND-(NethEastInd)-Government recepis-5 Gulden (1846) issued.jpg": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Netherlands East Indies, 5 gulden recepis, 1846 (P-40)",
+		"url": "https://en.numista.com/578183"
+	},
 	"India, 10 rupees note, 1901.jpg": {
 		"quote": "replaced by the unifaced 'Underprint Series' which were introduced in 1867",
 		"source": "Reserve Bank of India, Monetary Museum: British India issues",
@@ -188,6 +223,16 @@
 		"quote": "first set of British India notes were the 'Victoria Portrait' Series issued in denominations of 10, 20, 50, 100, 1000. These were unifaced",
 		"source": "Reserve Bank of India, Monetary Museum: British India issues",
 		"url": "https://rbi.org.in/scripts/pm_britishindia.aspx"
+	},
+	"Keicho-chogin2.jpg": {
+		"quote": "Reverse: Rough blank",
+		"source": "Numista, Japan, Keichō chōgin (KM 48)",
+		"url": "https://en.numista.com/27237"
+	},
+	"Kurantbanken Rigsdaler Banknote 1794.jpg": {
+		"quote": "Reverse: Blank.",
+		"source": "Numista, Denmark, 1 rigsdaler courant, 1762–1792 (P-A24)",
+		"url": "https://en.numista.com/359180"
 	},
 	"LIB-10A-Republic of Liberia-25 cents (1880).jpg": {
 		"quote": "with the [[w: Coat of arms of Liberia|Liberian coat of arms]] on the upper obverse (blank reverse).",

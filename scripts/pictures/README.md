@@ -910,11 +910,17 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
 - A back is not called blank if it has handwriting (the Russian assignats of 1807 and 1812, some colonial bills),
   part of an older coin's design (cut Spanish dollars), a punch, or the front's design in reverse (bracteates).
 - Weakest entry: the Banco Mauá's 20 pesos of 1871, called uniface only in its file name.
-- Not settled, so left out: X-FRR 500 francs 1817, X-NIG 5 guilders 1846, X-ITR 100 scudi 1848, X-TNR 50 rials
-  1847, X-DKC 1784, X-HTB 10 and 20 gourdes 1871, X-NCC 10 shillings 1754, X-GBP-NZ proof 1889, X-GBP-AU £1 1886,
-  the Belfast £2 of 1866, both Cape rix-dollar notes, X-LRL 2 dollars; the Kaiyuan Tongbao and Han Wu Zhu shown
-  only from the front; and the Japanese silver pieces. KENOM did not answer for X-DZR 1880 and 1884 and the
-  Frankfurt Schüsselpfennig. Most notes after 1900 were taken to be printed on both sides and not looked up.
+- Checked again the same day, with Numista and the British Museum read in a browser; nine more were confirmed.
+- Not blank: X-SUA 25 and 50 roubles 1922, X-COB 50 centavos 1886 (the issued note), X-DZR 50 francs of the 1873
+  type and the X-SED 1 daler of 1719. The red X-ITR 100 scudi bond is listed with a red seal on its back. X-BCD 10
+  dollars 1862 is probably not blank: the 20 dollars of the same issue has its value in a wreath there.
+- Not settled, so left out. Close: X-NCC 10 shillings 1754 (Notre Dame says it of the 30 and 40 shillings of the
+  issue), X-GBP-NZ proof 1889 (said of the Melbourne proof), X-GBP-AU £1 1886 (said of the 1893 note). Types vary:
+  X-JPM's small silver pieces, X-ZAR rix-dollars, and the Kaiyuan Tongbao and Han Wu Zhu, shown only from the front.
+  No description found: X-TNR 50 rials 1847, X-DZR 20 francs 1884 (KENOM did not answer), X-DOR 1 peso 1849, X-DOT
+  2 pesos 1867, X-LRL 2 dollars 1880, X-MUD 50 dollars 1840, X-PEP 100 pesos 1867, X-STR 5,000 réis 1868, X-UZV 500
+  tenga 1918, the Belfast £2 of 1866 and the X-LBN labour note.
+- Most notes after 1900 were taken to be printed on both sides and not looked up.
 
 ## Older gaps filled on 2026-12-25
 
