@@ -108,14 +108,15 @@ describe('choosePictures', () => {
 		// X-XBS's is a Babylonian duck weight (CURRENCY_IMAGES); it has no issuer, so no flag.
 		const p = choosePictures([{ ...cur('X-XBS', 'XX'), issuers: [] }], names, [], new Map());
 		expect(p.get('X-XBS')?.primary).toMatchObject({ kind: 'object', round: false });
-		// Its GALLERY_IMAGES follow it, never in its place: coins struck later, then weights and the
-		// Code of Hammurabi.
+		// Its GALLERY_IMAGES follow it, never in its place: coins struck later, then weights, the
+		// Code of Hammurabi and the silver ring of about 2250 BCE.
 		expect(p.get('X-XBS')?.all.map((x) => x.kind)).toEqual([
 			'object',
 			'coin',
 			'coin',
 			'coin',
 			'coin',
+			'object',
 			'object',
 			'object',
 			'object'

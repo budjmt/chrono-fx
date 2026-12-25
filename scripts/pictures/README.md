@@ -656,6 +656,30 @@ Searched for these without result: Commons (its search was often too busy, so by
 Smithsonian and Openverse (one query, then its limit). Not readable: the American Numismatic Society's and the Banco de
 la República's repository (bot checks, not got round), KENOM (no connection), the London Museum and Colonial Williamsburg (403).
 
+On 2026-12-25 the British Museum's collection, searched through a browser, filled most of what was left (R-086). Each image was
+read as CC BY-NC-SA 4.0 on its "Use this image" page, and is dated by the museum:
+
+- **North Russian rouble:** the 10 roubles of 1918 (CIB.17566, "Issuer: Government of Northern Region"), both sides. The front reads
+  "Сѣверная Россія" and promises pounds sterling "по курсу 40 руб. = 1 фунту стерлинговъ", the rate the app uses.
+- **Salvadoran real:** 2 reales of 1828, "Moneda provisional" (1866,0324.173), and of 1835 (1865,0612.48).
+- **Colombian paper peso:** the Banco Nacional's 1 peso of 4 March 1895 (PM.371) and a proof of its 50 centavos of 1 September 1886 (1984,0605.1266).
+- **Azorean real before 1865:** 80 réis of Maria II, 1829, "Utilitati publicæ Ilha Terceira" (C.181). The museum's photo caption says "Mozambique",
+  but its record and the coin say Terceira.
+- **Qing tael, 1600s:** a silver ingot of 211.38 g (1993,0638.2: "17thC", "Chinese ingot made from American silver"). The museum doesn't say whether it is
+  of before or after 1644, so the caption gives only the century.
+- **Babylonian shekel before 2100 BCE:** a silver ring of 4.87 g (141616), "which passed as currency by weight", Akkadian, 2250 BCE, from Tell Taya in
+  northern Iraq, not Babylon itself.
+- **Afghan rupee:** a paisa of Habibullah Khan, AH 1332 (2005,1111.349), and from Commons a Kabul rupee of the Durrani shahs photographed in the museum
+  (Uploadalt, CC BY-SA 3.0; the uploader dates it to the 1700s).
+
+Not used that day: the museum's Transvaal £1 of 1866 (CIB.17435), both of whose photographs are "not available for download"; its ingot
+1987,0652.1 ("Imitation ingot", 1700s), a copy of a large one rather than money; its ingots of 1746 from the Prince de Conty, which are gold; Commons's
+North Russian notes, taken from fox-notes.ru, a forum and Ron Wise's site or without a source; its photographs filed under the South African
+Republic, which are of modern rand; Durrani coins from CNG, not needed; the "Moneda macaco" filed under El Salvador, a Spanish colonial coin; and a panel of
+Mongolian notes in a museum, too small and full of reflections. Searched without result: the museum for Mongolia (1981 on), Iceland, Gambian and
+Moroccan money; Europeana, the Smithsonian and the Met for each currency still wanted; bavarikon for the Transvaal, Mongolia and Morocco. KENOM and Finna did not
+answer scripts.
+
 ## Pictures from outside Commons
 
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
@@ -725,6 +749,13 @@ was read, since a collection's own site may refuse automated requests.
 | Equatorial Guinean ekwele | 1,000 ekuele, 1975 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Openverse's record. |
 | Nzimbu | Shells of _Olivella nana_, Benguela, Angola (Natural History Museum Rotterdam, NMR 62163; photo: Joop Trausel and Frans Slieker) | CC BY 4.0 | GBIF's record, 2570136332. |
 | Nzimbu | An olive shell of Angola (iNaturalist 201810624: jf_26) | CC BY-NC 4.0 (**NC**) | The observation's record on iNaturalist. |
+| North Russian rouble | 10 roubles, 1918, front and back (British Museum CIB.17566) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614470101), read through a browser. |
+| Salvadoran real | 2 reales, 1828 (British Museum 1866,0324.173) and 1835 (1865,0612.48) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614697374, 1614697379), read through a browser. |
+| Colombian paper peso | 1 peso, 1895, front and back (British Museum PM.371); 50 centavos, 1886, proof (1984,0605.1266) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614409298, 1614409297), read through a browser. |
+| Azorean real | 80 réis for Terceira, 1829 (British Museum C.181) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614678990), read through a browser. |
+| Chinese silver tael (Qing) | Silver ingot, 1600s (British Museum 1993,0638.2) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1614361911), read through a browser. |
+| Afghan rupee | 1 paisa, 1913–14 (British Museum 2005,1111.349) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 435481001), read through a browser. |
+| Babylonian shekel | Silver ring used as currency, 2250 BCE (British Museum 141616) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (asset 1183219001), read through a browser. |
 | Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
 | North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |
 

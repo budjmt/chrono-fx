@@ -2031,6 +2031,96 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-086, 2026-12-25: the British Museum, searched through a browser; the notes' two sides are cut from one photograph.
+	'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)': {
+		image: 'scripts/pictures/originals/north-russia-10-roubles-note-1918-british-museum-front.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_CIB-17566',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Northern Russia 10 roubles, 1918, back (British Museum CIB.17566)': {
+		image: 'scripts/pictures/originals/north-russia-10-roubles-note-1918-british-museum-back.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_CIB-17566',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'El Salvador 2 reales, 1828 (British Museum 1866,0324.173)': {
+		image: 'scripts/pictures/originals/el-salvador-2-reales-1828-british-museum-1866-0324-173.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_1866-0324-173',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'El Salvador 2 reales, 1835 (British Museum 1865,0612.48)': {
+		image: 'scripts/pictures/originals/el-salvador-2-reales-1835-british-museum-1865-0612-48.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_1865-0612-48',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Banco Nacional de la República de Colombia 1 peso, 1895, front (British Museum PM.371)': {
+		image: 'scripts/pictures/originals/colombia-1-peso-note-1895-british-museum-front.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_PM-371',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Banco Nacional de la República de Colombia 1 peso, 1895, back (British Museum PM.371)': {
+		image: 'scripts/pictures/originals/colombia-1-peso-note-1895-british-museum-back.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_PM-371',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Banco Nacional de la República de Colombia 50 centavos, 1886, proof (British Museum 1984,0605.1266)':
+		{
+			image: 'scripts/pictures/originals/colombia-50-centavos-note-1886-british-museum-front.jpg',
+			page: 'https://www.britishmuseum.org/collection/object/C_1984-0605-1266',
+			license: 'CC BY-NC-SA 4.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			author: 'The Trustees of the British Museum',
+			via: 'the British Museum'
+		},
+	'Chinese silver ingot, 17th century (British Museum 1993,0638.2)': {
+		image: 'scripts/pictures/originals/china-silver-ingot-1600s-british-museum-1993-0638-2.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_1993-0638-2',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Terceira 80 réis, 1829 (British Museum C.181)': {
+		image: 'scripts/pictures/originals/terceira-80-reis-1829-british-museum-c-181.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_C-181',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Afghanistan 1 paisa, 1913–14 (British Museum 2005,1111.349)': {
+		image: 'scripts/pictures/originals/afghanistan-paisa-1913-british-museum-2005-1111-349.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_2005-1111-349',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Akkadian silver ring used as currency, about 2250 BCE (British Museum 141616)': {
+		image: 'scripts/pictures/originals/akkadian-silver-ring-currency-british-museum-141616.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/W_1991-0128-1',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
 	// R-086, 2026-12-24
 	'Olivella nana shells, Benguela, Angola (Natural History Museum Rotterdam, NMR 62163)': {
 		image: 'https://www.nmr-pics.nl/PICTURES/NMR993000062163A.jpg',
@@ -4536,6 +4626,23 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-086, 2026-12-25
+	'X-RUN': {
+		file: 'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)',
+		shape: 'note',
+		alt: '10 roubles note of Northern Russia, 1918, which promises sterling at 40 roubles to the pound'
+	},
+	'X-SVR': {
+		file: 'El Salvador 2 reales, 1828 (British Museum 1866,0324.173)',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 2 reales of El Salvador, 1828, inscribed “Moneda provisional”: a volcano'
+	},
+	'X-COB': {
+		file: 'Banco Nacional de la República de Colombia 1 peso, 1895, front (British Museum PM.371)',
+		shape: 'note',
+		alt: '1 peso note of the Banco Nacional de la República de Colombia, 1895, “en moneda corriente”'
+	},
 	// R-086, 2026-12-24
 	'X-ARE': {
 		file: '8 Reales, Argentina, 1813 - Bode-Museum - DSC02721.JPG',
@@ -6190,6 +6297,45 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086, 2026-12-25
+	'X-RUN': [
+		{
+			file: 'Northern Russia 10 roubles, 1918, back (British Museum CIB.17566)',
+			shape: 'note',
+			alt: '10 roubles note of Northern Russia, 1918: the back'
+		}
+	],
+	'X-SVR': [
+		{
+			file: 'El Salvador 2 reales, 1835 (British Museum 1865,0612.48)',
+			shape: 'coin',
+			alt: 'Silver 2 reales of El Salvador, 1835: a volcano, and a column'
+		}
+	],
+	'X-COB': [
+		{
+			file: 'Banco Nacional de la República de Colombia 1 peso, 1895, back (British Museum PM.371)',
+			shape: 'note',
+			alt: '1 peso note of the Banco Nacional de la República de Colombia, 1895: the back'
+		},
+		{
+			file: 'Banco Nacional de la República de Colombia 50 centavos, 1886, proof (British Museum 1984,0605.1266)',
+			shape: 'note',
+			alt: '50 centavos note of the Banco Nacional de la República de Colombia, 1 September 1886, a printer’s proof'
+		}
+	],
+	'X-AFR': [
+		{
+			file: 'Kabul silver rupee under the Durrani Shahs of Afghanistan 18th century.jpg',
+			shape: 'coin',
+			alt: 'Silver rupee of the Durrani shahs, Kabul, 1700s (in the British Museum)'
+		},
+		{
+			file: 'Afghanistan 1 paisa, 1913–14 (British Museum 2005,1111.349)',
+			shape: 'coin',
+			alt: 'Brass paisa of Habibullah Khan, 1913–14, both sides, later pierced'
+		}
+	],
 	// R-163: Wikipedia's caption, “coin depicting Paul von Hindenburg”, says nothing of the back.
 	'X-DER': [
 		{
@@ -7075,6 +7221,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-CNL': [
+		{
+			file: 'Chinese silver ingot, 17th century (British Museum 1993,0638.2)',
+			shape: 'object',
+			alt: 'Silver ingot of 211 g, 1600s, both sides, made in China from American silver'
+		},
 		{
 			file: 'Qing Silver Sycee (10129470344).jpg',
 			shape: 'object',
@@ -8047,6 +8198,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
 	'X-XBS': [
 		{
+			file: 'Akkadian silver ring used as currency, about 2250 BCE (British Museum 141616)',
+			shape: 'object',
+			crop: { x: 0.3, y: 0.25, width: 0.38, height: 0.5 },
+			alt: 'Silver ring, 4.87 g, that passed as money by weight, about 2250 BCE, from Tell Taya in northern Mesopotamia (Akkadian period)'
+		},
+		{
 			file: 'PERSIA, Alexandrine Empire. Mazaios. Satrap of Babylon, circa 331-328 BC.jpg',
 			shape: 'coin',
 			crop: 'left',
@@ -8349,6 +8506,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-PTI': [
+		{
+			file: 'Terceira 80 réis, 1829 (British Museum C.181)',
+			shape: 'coin',
+			alt: 'Copper 80 réis of Maria II for the island of Terceira, 1829'
+		},
 		{
 			file: 'AZO-11-Banco De Portugal-10 Mil Reis Ouro (1905).jpg',
 			shape: 'note',

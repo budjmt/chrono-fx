@@ -5275,20 +5275,21 @@ files are in [scripts/pictures/README.md](../../scripts/pictures/README.md). The
 X-ISV, X-ITB, X-ITF, X-JPS, X-LBN, X-LRL, X-MAM, X-MBV, X-MDT, X-MNZ, X-NGM, X-RSM, X-RUP, X-RUV, X-UAN, X-VAT, X-VNH, X-VNO, X-XGH
 and X-XIK.
 
+**2026-12-25, the British Museum's collection:** searched through a browser, it gave pictures of seven currencies, all CC BY-NC-SA 4.0: the North
+Russian rouble (`X-RUN`), the Salvadoran real (`X-SVR`), the Colombian paper peso (`X-COB`), the Azorean real of 1829 (`X-PTI`), a silver ingot of the
+1600s (`X-CNL`), silver that passed by weight about 2250 BCE (`X-XBS`) and a paisa of 1913–14 (`X-AFR`, with a Kabul rupee from Commons).
+Records, licences and rejected files are in [scripts/pictures/README.md](../../scripts/pictures/README.md).
+
 **Exactly what is still missing:**
 
-- **No picture at all, but notes existed:** the Transvaal pound of 1865–73 (`X-ZAT`; Commons and the Smithsonian have only later
-  money of the republic, other pictures are dealers') and the Colombian paper peso of 1886–1905 (`X-COB`; Commons has none; the Banco de
-  la República's repository answers scripts with a bot check, so its studies of the Banco Nacional's notes are unread).
-  Its [insert of 2019](https://publicaciones.banrepcultural.org/index.php/boletin_cultural/article/download/21849/21967/43150)
-  pictures a rebel 10 pesos of Ocaña, 15 June 1900, and a private bank's 50 pesos of 1884, neither the Banco Nacional's, with no licence found on
-  its page.
-- **Also none:** the North Russian rouble (`X-RUN`) and the Salvadoran real (`X-SVR`), searched only on Commons and the Wikipedias.
+- **No picture at all:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
+  [£1 of 1866](https://www.britishmuseum.org/collection/object/C_CIB-17435) (CIB.17435, assets 778095001 and 959598001), but both images are "not
+  available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked.
 - **A better picture wanted:** a free photograph to replace the Gambian pound's fair-use £5 and the gourde of 1870–72's
   book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
   (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).
-- **A century or kind missing:** the Azorean real before 1865 (`X-PTI`), a sycee dated to the 1600s or 1700s (`X-CNL`), a coin
-  of the Afghan rupee (`X-AFR`; Commons's come from collectors' sites) and the Babylonian shekel (`X-XBS`) before 2100 BCE.
+- **A century missing:** the Azorean real's 1700s (`X-PTI`), a sycee of the 1700s (`X-CNL`; the British Museum has a tax ingot of Guizhou dated
+  1792, 1978,0636.189, without a photograph, which it takes requests for), and the Babylonian shekel (`X-XBS`) before 2300 BCE.
 
 **Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and units of account that never were a coin or a note: `X-COA`,
 `X-TRR`, `X-XWA`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW`. Searched again without result for the old gaps: Commons, Europeana and
