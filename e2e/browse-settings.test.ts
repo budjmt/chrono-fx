@@ -587,57 +587,105 @@ test('a currency still in use lists the ones that split off from it in its detai
 	await expect(dialog.getByRole('heading', { name: 'Sri Lankan Rupee', level: 3 })).toBeFocused();
 });
 
+/** Browse, open at the top of its grid, with the first cards made. */
+async function openGrid(page: Page) {
+	await ready(page);
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	const cards = dialog.locator('.grid article[data-id]');
+	await expect(cards.first()).toBeVisible();
+	const all = await dialog.locator('.grid > li').count();
+	expect(all).toBeGreaterThan(200);
+	return { dialog, cards, all };
+}
+
 test(
-	'the grid has cards only near the view, and none of them missing in it',
+	'the grid, left idle, has cards only near the view',
 	// @grid: a CI job of its own (.github/workflows/ci.yml).
 	{ tag: ['@mobile', '@grid'] },
 	async ({ page }) => {
-		test.slow(); // A scroll through some 370 cards, a screen at a time.
-		await ready(page);
-		await page.getByRole('button', { name: 'Browse currencies' }).click();
-		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-		const cards = dialog.locator('.grid article[data-id]');
-		await expect(cards.first()).toBeVisible();
-		const all = await dialog.locator('.grid > li').count();
-		expect(all).toBeGreaterThan(200);
-		// Left idle, it doesn't make the rest.
+		const { cards, all } = await openGrid(page);
 		await page.waitForTimeout(3000);
-		expect(await cards.count()).toBeLessThan(all / 4);
-		// Scrolled through to the end: what is in view is cards, the grid never moves by itself, and
-		// those gone far off are placeholders again.
-		const seen = await dialog.evaluate(async (d) => {
-			const box = [...d.querySelectorAll<HTMLElement>('*')].find((e) =>
-				/auto|scroll/.test(getComputedStyle(e).overflowY)
-			)!;
-			const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-			const v = box.getBoundingClientRect();
-			const empty = () =>
-				[...box.querySelectorAll('.grid > li.slot')].filter((li) => {
-					const r = li.getBoundingClientRect();
-					return r.bottom > v.top && r.top < v.bottom;
-				}).length;
-			let moved = 0;
-			let missing = 0;
-			// A whole screen at a time, so each part of the grid is in view once. At each stop the
-			// cards in view have two frames and 100 ms to be made, as long as they need and no more,
-			// then two frames more in which the grid must not move.
-			for (let y = 0; y < box.scrollHeight; y += box.clientHeight) {
-				box.scrollTop = y;
-				await frame();
-				const until = performance.now() + 100;
-				while (empty() && performance.now() < until) await frame();
-				await frame();
-				moved = Math.max(
-					moved,
-					Math.abs(box.scrollTop - Math.min(y, box.scrollHeight - box.clientHeight))
-				);
-				missing += empty();
-			}
-			return { moved, missing };
-		});
-		expect(seen.missing).toBe(0);
-		// Less than a pixel: a scroll position can be a fraction of one.
-		expect(seen.moved).toBeLessThan(1);
 		expect(await cards.count()).toBeLessThan(all / 4);
 	}
 );
+
+// The whole grid is scrolled through, a screen at a time, in parts that spread over the workers:
+// it is the longest test, and grows with the catalog. A part is a run of cards, not of pixels: the
+// placeholders' heights are estimates, so the grid grows as its cards are made.
+const GRID_PARTS = 4;
+for (let part = 0; part < GRID_PARTS; part++) {
+	test(
+		`scrolled through, the grid has no card missing in view (part ${part + 1} of ${GRID_PARTS})`,
+		{ tag: ['@mobile', '@grid'] },
+		async ({ page }) => {
+			test.slow();
+			const { dialog, cards, all } = await openGrid(page);
+			// What is in view is cards, the grid never moves by itself, and those gone far off are
+			// placeholders again.
+			const seen = await dialog.evaluate(
+				async (d, { part, parts }) => {
+					const box = [...d.querySelectorAll<HTMLElement>('*')].find((e) =>
+						/auto|scroll/.test(getComputedStyle(e).overflowY)
+					)!;
+					const frame = () =>
+						new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+					const v = box.getBoundingClientRect();
+					const items = [...box.querySelectorAll<HTMLElement>('.grid > li')];
+					const inView = (li: HTMLElement) => {
+						const r = li.getBoundingClientRect();
+						return r.bottom > v.top && r.top < v.bottom;
+					};
+					const empty = () =>
+						[...box.querySelectorAll<HTMLElement>('.grid > li.slot')].filter(inView).length;
+					const first = Math.floor((part * items.length) / parts);
+					const own = items.slice(first, Math.floor(((part + 1) * items.length) / parts));
+					const unseen = new Set(own);
+					const last = own.at(-1)!;
+					// A later part jumps to its first card. The cards made around it take their own
+					// heights, which can move it: brought back to the top until it stays there.
+					let y = 0;
+					if (part > 0) {
+						const until = performance.now() + 5000;
+						for (let still = 0; still < 5 && performance.now() < until;) {
+							const off = own[0]!.getBoundingClientRect().top - v.top;
+							box.scrollTop += off;
+							still = Math.abs(off) < 1 ? still + 1 : 0;
+							await frame();
+						}
+						y = box.scrollTop;
+					}
+					let moved = 0;
+					let missing = 0;
+					// A whole screen at a time, so each part of the grid is in view once. At each stop
+					// the cards in view have two frames and 100 ms to be made, as long as they need and
+					// no more, then two frames more in which the grid must not move.
+					for (; y < box.scrollHeight; y += box.clientHeight) {
+						box.scrollTop = y;
+						await frame();
+						const until = performance.now() + 100;
+						while (empty() && performance.now() < until) await frame();
+						await frame();
+						moved = Math.max(
+							moved,
+							Math.abs(box.scrollTop - Math.min(y, box.scrollHeight - box.clientHeight))
+						);
+						missing += empty();
+						for (const li of unseen)
+							if (!li.classList.contains('slot') && inView(li)) unseen.delete(li);
+						// The last part goes on to the very end, past its last card.
+						if (part < parts - 1 && last.getBoundingClientRect().bottom <= v.bottom) break;
+					}
+					return { moved, missing, unseen: unseen.size };
+				},
+				{ part, parts: GRID_PARTS }
+			);
+			expect(seen.missing).toBe(0);
+			// Every card of this part came into view, so between them the parts miss none.
+			expect(seen.unseen).toBe(0);
+			// Less than a pixel: a scroll position can be a fraction of one.
+			expect(seen.moved).toBeLessThan(1);
+			expect(await cards.count()).toBeLessThan(all / 4);
+		}
+	);
+}

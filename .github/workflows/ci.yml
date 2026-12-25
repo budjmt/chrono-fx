@@ -31,7 +31,7 @@ jobs:
   # In four parts at once, each a kind of test. Chromium's desktop and phone tests are in two:
   # the converter page (and how it fits phones and tablets), and the rest: the dialogs, the
   # drawing and the single-file build, so that a new test file lands somewhere. The grid scroll
-  # (@grid) is the longest single test, so it runs on its own, with the Firefox tests: beside
+  # (@grid, in parts) takes the longest, so it runs on its own, with the Firefox tests: beside
   # the Chromium ones they took several times as long. (A grep matches the file's and the
   # project's names too, which are in each test's title path.) The accessibility audits (@a11y)
   # don't hold up a deploy for now: a failure shows on the run, which still passes. Only the

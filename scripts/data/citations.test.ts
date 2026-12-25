@@ -46,6 +46,8 @@ describe('book citations, checked against the PDF', () => {
 		expect(findInBook(pages, 'not in it', 0)).toBeUndefined();
 		// A space left after a ligature.
 		expect(findInBook(['nothing signiﬁ cant'], 'nothing significant', 0)).toBe(0);
+		// Hyphens either side of one letter.
+		expect(findInBook(['a pound-a-head tax'], 'a-head tax', 0)).toBe(0);
 	});
 
 	// The PDF is held only where it was downloaded (not committed), so CI skips this.

@@ -8679,15 +8679,24 @@ function readBookPages(id: BookId, f: string): string[] {
 /**
  * PDF text as prose: ligatures unfolded (ﬁ → fi), and words broken across lines joined
  * ("hyper-\ninflation" → "hyperinflation"). A hyphen that belongs to the word is lost too, so
- * book quotes are compared with their hyphens taken out the same way (`bookNorm`).
+ * book quotes are compared with their hyphens taken out the same way (`bookNorm`). The patterns
+ * start at the hyphen and look back: starting at every letter took several times as long.
  */
 const prose = (s: string) =>
 	s
 		// Some typesetting leaves a space after a ligature ("signiﬁ cant").
 		.replace(/([\uFB00-\uFB06])\s+(?=\p{Ll})/gu, '$1')
 		.normalize('NFKC')
-		.replace(/(\p{L})[-‐\u00AD]\s*\n\s*(\p{L})/gu, '$1$2');
-const bookNorm = (s: string) => norm(prose(s)).replace(/(\p{L})-(\p{L})/gu, '$1$2');
+		.replace(/(?<=\p{L})[-‐\u00AD]\s*\n\s*(?=\p{L})/gu, '');
+const bookNorm = (s: string) => norm(prose(s)).replace(/(?<=\p{L})-(?=\p{L})/gu, '');
+
+/** The pages of a book searched whole, as compared: worked out once, not for each quote. */
+const normedPages = new WeakMap<string[], string[]>();
+function bookNormPages(pages: string[]): string[] {
+	let normed = normedPages.get(pages);
+	if (!normed) normedPages.set(pages, (normed = pages.map(bookNorm)));
+	return normed;
+}
 
 /**
  * Where `quote` is in a book: the PDF page index it starts on, or undefined. Looked for on the
@@ -8702,7 +8711,7 @@ export function findInBook(pages: string[], quote: string, from?: number): numbe
 	const at = (i: number) => bookNorm(`${pages[i] ?? ''}${next(i)}`).includes(q);
 	if (from !== undefined && at(from)) return from;
 	// Elsewhere: the page it is wholly on, else the one it starts on.
-	const alone = pages.findIndex((p) => bookNorm(p).includes(q));
+	const alone = bookNormPages(pages).findIndex((p) => p.includes(q));
 	if (alone >= 0) return alone;
 	const i = pages.findIndex((_, i) => at(i));
 	return i < 0 ? undefined : i;
@@ -8727,7 +8736,7 @@ export function checkCitations(cites: { label: string; cite: Citation }[]): stri
  * Bump when the matching below changes (norm, findInBook, the page rule), so that
  * `checkCitationsRemembered` checks every citation again.
  */
-const CHECK_VERSION = 1;
+const CHECK_VERSION = 2;
 
 /** The citations that passed, by key (`checkKey`): gitignored, local to each checkout. */
 export const CHECKED_FILE = resolve(root, '.cache/citations-checked.json');
