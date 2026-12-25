@@ -46,6 +46,7 @@ import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
 import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
 import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
+import { SUZHOU_RICE_CITES } from './sources/suzhou-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
 import { ISTANBUL_CITES } from './sources/pamuk-istanbul.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
@@ -199,6 +200,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...ISRAEL_FORMAL_CITES,
 		...CC_CITES,
 		...RICE_CITES,
+		...SUZHOU_RICE_CITES.map((cite, i) => ({ label: `Suzhou rice ${i}`, cite })),
 		...FIFE_CITES,
 		...ISTANBUL_CITES,
 		...POLAND_FX_CITES,

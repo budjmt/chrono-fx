@@ -7950,3 +7950,26 @@ describe('golden: links from laws and central banks (R-113, 2026-12-24)', () => 
 		near(amount(run(6, 'X-INE', 1961, 'INR', 1961, 'cti')), 1, 0.01);
 	});
 });
+
+describe('golden: rice in Suzhou, in Qing taels (R-051)', () => {
+	it('a shi of second-grade rice cost 1.37 taels in 1746 and 2.63 in 1786 (C)', () => {
+		const r = run(1.37, 'X-CNL', 1746, 'X-CNL', 1786, 'rice');
+		expect(amount(r)).toBeCloseTo(2.63, 9);
+		expect(r.ok && r.tier).toBe('C');
+		expect(r.ok && r.steps).toMatchObject([
+			{ place: 'Suzhou', product: 'second-grade rice', unit: 'shi (103.5 litres)' }
+		]);
+	});
+
+	it('keeps Wang’s 2.96 taels for 1834, which his moving average confirms', () => {
+		expect(amount(run(2.96, 'X-CNL', 1834, 'X-CNL', 1835, 'rice'))).toBeCloseTo(2.37, 9);
+	});
+
+	it('has no price in a year Wang extrapolated, nor outside 1696–1856', () => {
+		for (const y of [
+			1695, 1697, 1699, 1700, 1702, 1703, 1704, 1705, 1729, 1730, 1732, 1822, 1824, 1857
+		])
+			expect(run(1, 'X-CNL', y, 'X-CNL', 1746, 'rice').ok).toBe(false);
+		for (const y of [1696, 1856]) expect(run(1, 'X-CNL', y, 'X-CNL', 1746, 'rice').ok).toBe(true);
+	});
+});

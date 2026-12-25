@@ -47,6 +47,21 @@ export const DOCS: Record<
 	string,
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
+	// R-051: rice in Suzhou, and the check of its grade. Quoted only.
+	'wang-1992': {
+		citation:
+			'Wang, Y. (1992). Secular Trends of Rice Prices in the Yangzi Delta, 1638–1935. In T. G. Rawski & L. M. Li (eds.), Chinese History in Economic Perspective. Berkeley: University of California Press, Table 1.1, pp. 40–47',
+		url: 'https://publishing.cdlib.org/ucpressebooks/view?docId=ft6489p0n6&chunk.id=d0e2119&doc.view=content',
+		text: 'https://publishing.cdlib.org/ucpressebooks/view?docId=ft6489p0n6&chunk.id=d0e2119&doc.view=content',
+		html: true
+	},
+	'luo-yang-2020': {
+		citation:
+			'罗畅, 杨建庭 (2020). 清乾隆朝初期（1736—1753年）长江流域粮价波动研究 (Grain prices in the Yangzi valley, 1736–1753). 重庆大学学报（社会科学版） 26(1), 236–247, table 1',
+		url: 'https://web.archive.org/web/20200924154044/http://qks.cqu.edu.cn/html/cqdxskcn/2020/1/20200118.htm',
+		text: 'http://qks.cqu.edu.cn/html/cqdxskcn/2020/1/20200118.htm',
+		html: true
+	},
 	// R-127: issuers' pages on the coins and notes in circulation. Quoted only.
 	'snb-notes': {
 		citation: 'Swiss National Bank, The current banknote series',

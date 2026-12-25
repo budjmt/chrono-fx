@@ -705,6 +705,12 @@ export const CONTEXT: Record<
 		context:
 			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790.'
 	},
+	'wang-1992': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What a shi of second-grade rice (103.5 litres) cost in Suzhou, in taels of silver, 1696–1856, from officials’ reports, without the years Wang extrapolated. Another study of the same reports has nearly the same averages. Used only by “In rice”, for Qing taels against Qing taels.'
+	},
 	'us-mint-silver': {
 		group: 'fx',
 		tier: 'B',

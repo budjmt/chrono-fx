@@ -3030,6 +3030,24 @@ notes), which need a decision on scope (spec §2).
   copyright, and Iwahashi (1981) in a file of the Global Price and Income History Group that states no licence, both cited for facts. Evidence:
   [tobacco](investigations/R-142-tobacco-notes/EXCHANGE-RATES.md), [rice and barley](investigations/R-143-agricultural-accounts/EXCHANGE-RATES.md).
 - **Osaka's Higo rice, 1701–1867 (R-143, 2026-12-24),** from the same file, replaces the glutinous rice above for "In rice". C. Barley under Ur III gets a range and the gur.
+- **Suzhou's rice, 1696–1856 (R-051, 2026-12-24):** 149 yearly prices in taels of silver a shi, for "In rice" with Qing taels (`sources/suzhou-rice.ts`), from Wang 1992, Table 1.1.
+  The user approved it on 2026-12-24, once the data was refined. C. Copyright University of California Press, cited as facts.
+  - _Grade:_ second grade, as Wang says ("Price data from official reports are for second-grade rice"). Two studies average the medium rice (中米, mean of highest and lowest) that
+    Academia Sinica's database has from the same reports: 1.55 taels for 1736–53 ([Luo and Yang 2020](https://web.archive.org/web/20200924154044/http://qks.cqu.edu.cn/html/cqdxskcn/2020/1/20200118.htm), table 1)
+    and 1.8831 for 1778–95 (Luo, Yang and Ma 2018, ISSN 1002-6924, no. 12, pp. 163–168, table 1). Wang's years average 1.542 and 1.771 (derived): 0.5% and 6% lower.
+    The top grade is dearer. Chuan's upper-grade prices for 1706–19 (Cheung 2008, table 3.1, p. 152) run a median 1.10 times Wang's in 12 years, and the
+    December 1820 list has upper rice at 2.35–2.80 (Bai Shouyi, _Zhongguo tongshi_ 10), whose middle is 1.105 times his year. Liu (LSE working paper 339, n. 55) says that the database's
+    top-grade prices match Wang's, but gives no figures. The database itself is behind a bot check.
+  - _Uncertainty:_ about 0 to +6% on a price, from the two averages. If Liu were right, second-grade rice would be about 9% cheaper (1 ÷ 1.10). A comparison of two years
+    divides one price by the other, so an error of grade common to both cancels out.
+  - _Units:_ the official shi (cangshi), 103.5 litres, of husked rice (米; inferred from the word), and the Treasury's (kuping) tael of 37.3 grams. Magistrates converted local
+    measures and taels to these (Cheung 2008, p. 57). Wang gives no fineness; it cancels out between two years.
+  - _Check:_ all 149 values equal the publisher's electronic table; no page image is online there. Wang's 31-year averages, recomputed from his prices, agree within 0.005 in all 161
+    years. His deviations agree too, except 1834's (−4 printed, +26 computed), where the averages confirm the price of 2.96: the slip is in the deviation. Two months a year from the
+    same reports (Roehner and Shiue, table A1) average within 8% of Wang in the 33 years to 1784 that have both.
+  - _Weak years:_ 1696–1740 are prices in the city, mostly to a tenth of a tael, from 1 to 14 reports a year. Wang doubts the reports of about 1788–1800.
+  - _Left empty:_ the 12 years he extrapolated (1697, 1699, 1700, 1702–05, 1729, 1730, 1732, 1822, 1824). No Suzhou price was found for them. His Xiaoshan series has most, but it is
+    another prefecture, in local measures, and Suzhou's price runs from 0.6 to 1.7 times it.
 - **The second Bosnian dinar's date (2026-12-24, R-125):** 15 July 1994, not August. The Constitutional Court (AP 991/14, _Službeni glasnik BiH_ 20/17)
   quotes the decree in _Službeni list RBiH_ 16/94: 10,000 old dinars to one new, applied from 15 July. The notes came out in August.
 - **Coins and notes of ended currencies, and sub-units in shared articles (2026-12-24, R-133, R-134):** 128 ended currencies list their coins

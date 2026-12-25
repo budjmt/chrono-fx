@@ -161,6 +161,7 @@ import {
 import { bullionRatios } from './sources/bullion.js';
 import { LONDON_BREAD } from './sources/london-bread.js';
 import { DOJIMA_RICE } from './sources/crop-units.js';
+import { SUZHOU_RICE } from './sources/suzhou-rice.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import {
@@ -3235,7 +3236,7 @@ async function main() {
 	srcIdx(LONDON_BREAD.source);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
-	const quantities = [...QUANTITY_PRICES, DOJIMA_RICE];
+	const quantities = [...QUANTITY_PRICES, DOJIMA_RICE, SUZHOU_RICE];
 	for (const q of quantities) srcIdx(q.source);
 
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });

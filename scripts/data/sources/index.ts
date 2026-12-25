@@ -3311,6 +3311,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip104_text.pdf'
 		}
 	},
+	'wang-1992': {
+		id: 'wang-1992',
+		name: 'Wang, Secular Trends of Rice Prices in the Yangzi Delta (1992): rice in Suzhou 1696–1856',
+		url: 'https://publishing.cdlib.org/ucpressebooks/view?docId=ft6489p0n6&chunk.id=d0e2119&doc.view=content',
+		license:
+			'Copyright, free to read in the UC Press E-Books Collection; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Wang, Y.',
+			date: '1992',
+			title: 'Secular Trends of Rice Prices in the Yangzi Delta, 1638–1935',
+			editor: 'T. G. Rawski & L. M. Li',
+			container: 'Chinese History in Economic Perspective',
+			detail: 'Table 1.1, pp. 40–47',
+			publisher: 'University of California Press',
+			retrieved: '2026-12-24'
+		}
+	},
 	'weszeli-2010': {
 		id: 'weszeli-2010',
 		name: 'Weszeli (2010), a boundary stone of Nabû-mukīn-apli (wheat valued in silver, about 964 BCE)',

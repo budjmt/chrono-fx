@@ -3343,8 +3343,10 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §7](m5/grain-wages.md); [d
 (1729–1727 BCE) from Farber 2021, and 733 BCE from Kleber 2016, all D ([m0-data-sources](m0-data-sources.md), "Grain in Mesopotamia, Egypt and
 Constantinople"). The Ur III and Eshnunna norms and Hammurabi's wage were added earlier.
 
-**Remains:** (1) Suzhou rice, 1696–1856, for "In rice" in Qing taels: read and ready from Wang's Table 1.1, but held for the user, as the grade conflict and
-the University of California Press's rights are not settled. (2) Rice in Japan: Osaka's Higo rice, 1701–1867, under R-143. (3) Not checked: Altaweel and
+**Suzhou rice, 1696–1856, done 2026-12-24 by Claude Code** (commit `R-051: …`), approved by the user: 149 yearly prices in taels, for "In rice", C. The grade is settled as second,
+as Wang says; the evidence is in [m0-data-sources](m0-data-sources.md), "Suzhou's rice".
+
+**Remains:** (1) Settled, above. (2) Rice in Japan: Osaka's Higo rice, 1701–1867, under R-143. (3) Not checked: Altaweel and
 Squitieri's Appendix A:4, and the HPW files for Canton and Korea. Ming rice is not proposed: Peng's figures are averages of whole reigns, with places and
 tax commutations mixed, and the catalogue has no Ming tael.
 
