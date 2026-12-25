@@ -1,5 +1,15 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { stubLiveRates } from './helpers.js';
+
+/** The lineage dialog, once its timeline is drawn: a busy machine takes longer than an assertion waits. */
+async function openLineage(page: Page) {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	await dialog.locator('.viewport > .timeline').waitFor();
+	return dialog;
+}
 
 /**
  * Only what is near the view is drawn: scrolls along the timeline until a button named `name`
@@ -43,10 +53,7 @@ test.beforeEach(async ({ page }) => stubLiveRates(page));
 test('the lineage timeline shows merges, finds a family and opens a currency’s details', async ({
 	page
 }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	// The euro's merge, in codes, beside its points.
 	const euro = await reveal(dialog, /merged into Euro/);
 	await expect(euro.first()).toContainText(/DEM \+ .*→ EUR/);
@@ -67,10 +74,7 @@ test(
 	'a point where each currency starts and ends shows its card',
 	{ tag: '@mobile' },
 	async ({ page }) => {
-		await page.goto('/');
-		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-		await page.getByRole('button', { name: 'Currency lineage' }).click();
-		const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+		const dialog = await openLineage(page);
 		await dialog.getByRole('searchbox').fill('Czechoslovak');
 		// The Slovak koruna starts in the split and ends in the euro.
 		const dot = dialog.getByRole('button', { name: /^SKK · Slovak Koruna: show its card/ });
@@ -92,10 +96,7 @@ test(
 test('an event of a currency’s first days is marked on its line, though its branch drops', async ({
 	page
 }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	// On the day the Singapore dollar began, and six days after the somalo took over.
 	for (const [name, pattern] of [
 		['Singapore Dollar', /^SGD pegged, Jun 12, 1967:/],
@@ -109,10 +110,7 @@ test('an event of a currency’s first days is marked on its line, though its br
 test('events after a family’s last date are spread down its line, each to be clicked', async ({
 	page
 }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	// The yuan's family ends its dates in 1955; its pegs and revaluations come after.
 	await dialog.getByRole('searchbox').fill('Cowrie (Yunnan)');
 	for (const [name, pattern] of [
@@ -130,10 +128,7 @@ test('events after a family’s last date are spread down its line, each to be c
 });
 
 test('a changeover to a later code of the same currency shows its one card', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	await dialog.getByRole('searchbox').fill('afgh');
 	// AFA's entry is AFN's: the afghani of 2002 under its earlier code.
 	const handover = dialog.getByRole('button', {
@@ -150,10 +145,7 @@ test(
 	'where one currency gives way to the next, its point shows both cards',
 	{ tag: '@mobile' },
 	async ({ page }, testInfo) => {
-		await page.goto('/');
-		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-		await page.getByRole('button', { name: 'Currency lineage' }).click();
-		const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+		const dialog = await openLineage(page);
 		await dialog.getByRole('searchbox').fill('Czechoslovak');
 		const card = page.locator('.card-pop');
 		const wide = (page.viewportSize()?.width ?? 0) >= 736;
@@ -184,10 +176,7 @@ test(
 );
 
 test('an event with one point is one target: the point and its box', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	// The Confederate States dollar, 1861–65, with no predecessor or successor (the Swiss franc
 	// has had one since ac284d3, the Belize dollar since R-136).
 	await dialog.getByRole('searchbox').fill('Confederate');
@@ -203,10 +192,7 @@ test('an event with one point is one target: the point and its box', async ({ pa
 });
 
 test('an arrow on a long line goes to its other end', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	// The Babylonian shekel, 2600 to 61 BCE: from its start to its end, and back.
 	await dialog.getByRole('button', { name: /^To where XBS · .* ends, 61 BCE/ }).click();
 	// Its end is now where it hands on to the Parthian drachm: its own point there.
@@ -218,10 +204,7 @@ test('an arrow on a long line goes to its other end', async ({ page }) => {
 });
 
 test('commodities start where their figures begin, wheat after barley', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	const barley = dialog.getByRole('button', { name: /^3300 BCE: Barley.*its figures begin here/ });
 	await expect(barley).toHaveText('XBL');
 	await expect(
@@ -232,14 +215,9 @@ test('commodities start where their figures begin, wheat after barley', async ({
 });
 
 test('opens fitted to every lane, and zooms in and back', { tag: '@mobile' }, async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	const timeline = dialog.locator('.timeline');
-	// Drawing the timeline takes a busy machine longer than an assertion waits.
 	test.slow();
-	await timeline.waitFor();
 	await expect(dialog.getByRole('button', { name: /^2450 BCE: Gold/ })).toBeVisible();
 	const overflow = () => timeline.evaluate((el) => el.scrollWidth - el.clientWidth);
 	// Every lane in view: nothing to scroll sideways.
@@ -273,10 +251,7 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 		for (const l of h.lineage) if (l.from === 'X-XBS' && l.to === 'X-XPA') l.regional = true;
 		await route.fulfill({ response: res, json: h });
 	});
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	await dialog.getByRole('searchbox').fill('Babylonian shekel');
 	const label = await reveal(dialog, /Parthian drachm followed Babylonian shekel/, 'start');
 	await expect(label).toBeVisible();
@@ -287,10 +262,7 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 });
 
 test('a peg is marked on its currency’s line, and says what happened', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const dialog = await openLineage(page);
 	await dialog.getByRole('searchbox').fill('Hong Kong dollar');
 	const notch = await reveal(dialog, /^HKD pegged, .*1983/);
 	await expect(notch).toBeVisible();
