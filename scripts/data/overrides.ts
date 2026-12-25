@@ -4383,14 +4383,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Giesecke+Devrient Stiftung Geldscheinsammlung',
 		via: 'bavarikon and the Deutsche Digitale Bibliothek'
 	},
-	// Only the site's 150-pixel copy is online; its links to larger files are broken (R-086, 2026-12-25).
+	// The copy appears to come from a collector's site (Numismondo, which asks for permission), so the encyclopaedia's
+	// CC licence is not relied on: a one-off exception to D15, allowed by the user 2026-12-25 (R-086).
 	'Solomon Islands 5 shillings, 1926 (Solomon Islands Historical Encyclopaedia)': {
 		image: 'scripts/pictures/originals/solomon-islands-5-shillings-1926.png',
 		page: 'https://www.solomonencyclopaedia.net/objects/D00000114.htm',
-		license: 'CC BY-NC-ND 3.0 AU',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/3.0/au/',
-		author: 'Clive Moore',
-		via: 'the Solomon Islands Historical Encyclopaedia'
+		license: 'Fair use',
+		author: 'The Government of the British Solomon Islands',
+		via: 'the Solomon Islands Historical Encyclopaedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; no freely licensed picture of its own money was found.",
+			specimen: true
+		}
 	},
 	'Haiti 1 gourde, 1892 (KENOM 340684)': {
 		image:

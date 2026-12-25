@@ -5484,6 +5484,8 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     Clive Moore"; CC BY-NC-ND 3.0 Australia, by the site's footer). Only a copy 150 pixels wide is online: the larger
     files give 404, and the Internet Archive has none. A larger one is asked for in [OUTREACH](OUTREACH.md) 26. Moore's
     open-access books _Tulagi_ (2019; the notes of 5s, 10s, £1 and £5, p. 95) and _Making Mala_ (2017) have no picture of one.
+  - **Correction, the same day:** that picture appears to be copied from Numismondo, a collector's site; see "Collectors' sites" below. Its
+    licence is not relied on.
   - **Found, not used:** the National Museum of American History (Smithsonian) now shows both sides of the Gambia Currency
     Board's [£1 of about 1965](https://americanhistory.si.edu/collections/object/nmah_986713) (NU.79.112) and of The
     Gambia's coins of 1966: 4 shillings (nmah_1941423, 1935363; proofs 1911148, 1911128), 2 shillings (1935369),
@@ -5541,7 +5543,25 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     "haiti" are photographs or slides.
   - Not searched: the Library of Congress (down, or not answering), unimus.no and Teylers (no working search address found), Commons (its search was too busy;
     searched on 2026-12-21).
-  - What is left is the requests: [OUTREACH](OUTREACH.md) 18, 21 and 26 for the note; 19, 21 and 27 for the gourde.
+  - What is left is the requests: [OUTREACH](OUTREACH.md) 18, 21, 26 and 28 for the note; 19, 21, 27 and 28 for the gourde.
+- **Collectors' sites, 2026-12-25 (asked by the user):** none lets its pictures be reused without asking.
+  - **Numismondo** (http://www.numismondo.net/) shows the 5 shillings of 1921 and 1926 and the 10 and 20 gourdes of 1871. It calls itself "a free,
+    non-commercial, no-signup website", but its British Solomon Islands page has a right-click message, "Site Copyright [the owner], Request Permission",
+    and Haiti's ends "Please email us for permission"; its 2006 home page (Wayback Machine) said "All Rights Reserved". Collectors sent in the images.
+  - **The app's 5 shillings of 1926 appears to come from it:** the same serial number (A/1 04707) and corner stain, and the file names
+    `BsoP.15Shillings2.1.1926.jpg` there and `Curency_BsoP_15Shillings2_1_1926.jpg` at the encyclopaedia. The user kept it for now, as fair use, a one-off
+    exception like the Gambian £5 of 2026-12-18. The free Australian penny is the icon.
+  - **Numista's** [terms](https://en.numista.com/conditions.php) (16 December 2026, section 12) forbid reproduction "without the prior express authorisation of
+    NUMISTA". It credits the 5 shillings to Heritage Auctions, the 10 shillings and £1 to Stacks Bowers, and the 10 gourdes of 1871 to
+    Bank Note Museum (banknote.ws), which states no terms.
+  - The International Bank Note Society is a non-profit, but "All rights reserved unless otherwise stated".
+- **Searched again, 2026-12-25 (night), nothing usable for either note:**
+  - Harvard's Baker Library has one Haitian note, [2 gourdes of 1827](https://id.lib.harvard.edu/ead/c/bak01758c01872/catalog), with no digital copy, and no Solomon Islands note.
+  - Yale (LUX) has about 30 gourde records, none matching 1871, and only the Solomon Islands' 2 dollars of 1977 and 1986.
+  - The Library of Congress's prints and photographs catalogue: nothing for "haiti gourdes" or "solomon islands currency". Its main search gave nothing relevant for Haiti.
+  - The Science Museum Group: no Haitian or Solomon Islands note in the first results. Nothing from the Wellcome Collection.
+  - The Digital Library of the Caribbean finds newspapers and books, not notes, in its first results (3,522 for "gourdes 1871", not read through).
+  - Not searched: Commons (still limiting requests), Otago Museum (a browser check) and the National Museum of Denmark (no answer).
 - **Still open:** the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
