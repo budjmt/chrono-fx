@@ -656,10 +656,10 @@ dinar (dirhams, its sixths, since the dinar itself was a sum of account), the Go
 Winterthur Münzkabinett's thalers and its half), the Moroccan mithqal (copper falus and a coin of Essaouira), the South
 Russian and Primorye roubles, the Argentine real, the Ukrainian karbovanets of 1918–1920, and a labour note of 1833 (National Library of Wales, CC0). From outside Commons (table below): the
 nzimbu shells, the North German thaler and vaðmál. Units that were goods show the good: the salt bar, the manilla, the
-beaver token and skin, rice bales, and hogsheads of tobacco in two later book illustrations.
+beaver token and skin, rice bales, and hogsheads of tobacco in two later book illustrations (one since replaced; see 2026-12-25 below).
 
 Four of these are stand-ins, and their captions say so: X-CNQ has the print of a Song note plate whose own text reads
-除四川外, "except in Sichuan"; X-ISV has Swedish vadmal; X-MDT has Virginia's tobacco; and X-MNZ has a scan of a reprint of the 1921 note.
+除四川外, "except in Sichuan"; X-ISV had Swedish vadmal and X-MDT Virginia's tobacco (both replaced on 2026-12-25, below); and X-MNZ has a scan of a reprint of the 1921 note.
 Not used: Commons's Moroccan dirhams of 1777 and 1858 (copied from Numiscorner, a dealer), its "Marocco, fels" (a Persian
 coin), the Mongolian 10 dollars of 1924 (looks like a frame of a video), the Mongolian bond of 1921 (from a collectors'
 site), a Zurich schilling of 1640 (from eBay), the Ilkhanid 6 dirhams "own work" (looks like a dealer's photograph), and
@@ -831,6 +831,11 @@ was read, since a collection's own site may refuse automated requests.
 | Baroda rupee | 1 rupee, 1892, both sides (Museums Victoria 73547) | CC BY 4.0 | The images' records in the museum's API: "Copyright Museums Victoria / CC BY". |
 | Transvaal pound | £1, 1872 (Scott Balson, tokencoins.com) | Scott Balson's terms (D15): non-profit use (**NC**) | The home page: "Images and text may be used freely in school projects, for display or presentation at numismatic meetings and for other non-profit purposes." |
 | Kashmir chilki rupee | Rupee, Srinagar, VS 1919 (1862), both sides (ANS 1980.99.103) | CC BY-NC 4.0 (**NC**) | The object's page: "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (images)". |
+| Azorean real | 20 réis and 10 réis of Maria I, 1795, both sides (ANS 1983.156.8, 1977.135.648) | Public domain | The records' XML and pages (MANTIS): Public Domain Mark for the images. |
+| Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
+| Chinese silver tael (Qing) | Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755) | CC BY 3.0 TW | Each image's line on the Taiwan Cultural Memory Bank's page: "CC BY 3.0 TW +". |
+| Vaðmál | Icelandic piece from Laufásbær (National Museum of Iceland 2000-32-13), whole and a detail of its weave | CC BY 4.0 | The article's licence (_Heritage_ 9(8), 332, figure 11), which sets no other terms for the photograph. |
+| Maryland tobacco; Virginia tobacco | Title scene of Fry and Jefferson's map, printed 1775 (NYPL 434595) | CC0 | The file's page on Commons. |
 | Vaðmál | Two samples of vadmal, Sweden (Upplandsmuseet UM32776) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | The object's page on DigitaltMuseum. |
 | North German thaler | ⅔ thaler of Hanover, 1801, both sides, and of Calenberg, 1679 (Münzkabinett Berlin 18213937, 18264692) | Public Domain Mark 1.0 | The objects' pages in the Münzkabinett's catalogue. |
 
@@ -910,6 +915,22 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   the Belfast £2 of 1866, both Cape rix-dollar notes, X-LRL 2 dollars; the Kaiyuan Tongbao and Han Wu Zhu shown
   only from the front; and the Japanese silver pieces. KENOM did not answer for X-DZR 1880 and 1884 and the
   Frankfurt Schüsselpfennig. Most notes after 1900 were taken to be printed on both sides and not looked up.
+
+## Older gaps filled on 2026-12-25
+
+- **Azorean real, 1700s (X-PTI):** the ANS's 20 and 10 réis of Maria I, both dated 1795.
+- **Qing tael, 1700s (X-CNL):** a silver ingot of 357.9 g, about 10 taels, stamped 南海 (Nanhai) and 嘉慶三年 (Jiaqing 3, 1798), cast for the
+  county's taxes. The faint red seal over it is the Memory Bank's. The site signs its picture addresses, so the image is kept in `originals`.
+- **Babylonian shekel before 2300 BCE (X-XBS):** Urukagina's clay cone, Louvre AO 3278 (Commons, CC BY-SA 3.0), about 2350 BCE. It shows no
+  silver money: its text does. "He abolished the obligation that silver tax is to be payed on the fleece of the (ritually) pure sheep"
+  ([ETCSRI Q001124](https://oracc.museum.upenn.edu/etcsri/Q001124/html), viii 28, the edition made from all the copies).
+- **Moroccan mithqal (X-MAM):** silver mithqals of about 28 g, now the icon too. The ANS's photographs of 1937.1.24 and 1917.216.2713 look
+  exchanged: the first's record says AH 1191 and its coin reads 1188, and the second's the other way round. The caption follows the coin.
+  Not used: 0000.999.16389, which its record calls counterfeit.
+- **Vaðmál (X-ISV):** a piece the National Museum of Iceland catalogues as a "vaðmálspjatla", undated. The numbered discs on it are the
+  study's; the icon is a detail of the weave without them. The Swedish samples stay in the gallery.
+- **Maryland tobacco (X-MDT):** the title scene of a map "containing the whole Province of Maryland", drawn in 1751 and printed in 1775, in
+  place of a school book's picture of 1910. It is in Virginia's gallery too. It is cut from the whole map, at 3,840 pixels wide.
 
 ## Three captions checked on 2026-12-25
 

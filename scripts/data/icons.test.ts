@@ -125,13 +125,14 @@ describe('choosePictures', () => {
 		const p = choosePictures([{ ...cur('X-XBS', 'XX'), issuers: [] }], names, [], new Map());
 		expect(p.get('X-XBS')?.primary).toMatchObject({ kind: 'object', round: false });
 		// Its GALLERY_IMAGES follow it, never in its place: coins struck later, then weights, the
-		// Code of Hammurabi and the silver ring of about 2250 BCE.
+		// Code of Hammurabi, the silver ring of about 2250 BCE and Urukagina's cone of about 2350 BCE.
 		expect(p.get('X-XBS')?.all.map((x) => x.kind)).toEqual([
 			'object',
 			'coin',
 			'coin',
 			'coin',
 			'coin',
+			'object',
 			'object',
 			'object',
 			'object',

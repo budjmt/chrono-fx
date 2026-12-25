@@ -2205,6 +2205,102 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 				'Shows a note of this currency; no freely licensed picture of one was found, and the British Museum’s is not for download.'
 		}
 	},
+	// R-086, 2026-12-25: images under the Public Domain Mark, as each object's page says.
+	'Azores 20 réis, 1795, front (ANS 1983.156.8)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1983/1983.156.8.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1983.156.8',
+		license: 'Public domain',
+		author: 'ANS 1983.156.8. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Azores 20 réis, 1795, back (ANS 1983.156.8)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1983/1983.156.8.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1983.156.8',
+		license: 'Public domain',
+		author: 'ANS 1983.156.8. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Azores 10 réis, 1795, front (ANS 1977.135.648)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1977/1977.135.648.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1977.135.648',
+		license: 'Public domain',
+		author: 'ANS 1977.135.648. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Azores 10 réis, 1795, back (ANS 1977.135.648)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1977/1977.135.648.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1977.135.648',
+		license: 'Public domain',
+		author: 'ANS 1977.135.648. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	// The coin reads 1191. The ANS's record for this number says 1188, and its record for 1937.1.24 says 1191 but pictures a
+	// coin reading 1188: the two photographs look exchanged.
+	'Moroccan silver mithqal, Rabat, AH 1191, front (photographed as ANS 1917.216.2713)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.216.2713.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.216.2713',
+		license: 'Public domain',
+		author: 'ANS 1917.216.2713. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Moroccan silver mithqal, Rabat, AH 1191, back (photographed as ANS 1917.216.2713)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.216.2713.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.216.2713',
+		license: 'Public domain',
+		author: 'ANS 1917.216.2713. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Moroccan silver mithqal, Marrakesh, AH 1190, front (ANS 1917.215.2632)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.215.2632.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.215.2632',
+		license: 'Public domain',
+		author: 'ANS 1917.215.2632. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Moroccan silver mithqal, Marrakesh, AH 1190, back (ANS 1917.215.2632)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.215.2632.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.215.2632',
+		license: 'Public domain',
+		author: 'ANS 1917.215.2632. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	// Its picture server signs its addresses, so the image is kept here. The faint red seal is the Memory Bank's.
+	'Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755)': {
+		image: 'scripts/pictures/originals/qing-silver-ingot-nanhai-1798-nmh-83-02755.jpg',
+		page: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=14000142055',
+		license: 'CC BY 3.0 TW',
+		licenseUrl: 'https://creativecommons.org/licenses/by/3.0/tw/',
+		author: 'National Museum of History, Taipei (國立歷史博物館)',
+		via: 'the Taiwan Cultural Memory Bank'
+	},
+	'Icelandic vaðmál from Laufásbær (National Museum of Iceland, 2000-32-13)': {
+		image:
+			'https://mdpi-res.com/heritage/heritage-09-00332/article_deploy/html/images/heritage-09-00332-g011.png',
+		page: 'https://doi.org/10.3390/heritage9080332',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author:
+			'Ívar Brynjólfsson, National Museum of Iceland; in Cubas Martín and King 2026, figure 11',
+		via: 'Heritage (MDPI)'
+	},
+	'Icelandic vaðmál from Laufásbær, its weave (National Museum of Iceland, 2000-32-13)': {
+		image: 'scripts/pictures/originals/icelandic-vadmal-laufasbaer-2000-32-13-weave.jpg',
+		page: 'https://doi.org/10.3390/heritage9080332',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author:
+			'Ívar Brynjólfsson, National Museum of Iceland; in Cubas Martín and King 2026, figure 11',
+		via: 'Heritage (MDPI)'
+	},
+	// Cut from the whole map, which is too large for its title to survive the build's scaling.
+	'Map of Virginia and Maryland by Fry and Jefferson, 1775, its title scene (NYPL 434595)': {
+		image: 'scripts/pictures/originals/virginia-maryland-map-1775-title-nypl-434595.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:A_map_of_the_most_inhabited_part_of_Virginia_containing_the_whole_province_of_Maryland_-_with_part_of_Pensilvania,_New_Jersey_and_North_Carolina_-_drawn_by_Joshua_Fry_and_Peter_Jefferson_in_1775._NYPL434595.tiff',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'The New York Public Library, Lionel Pincus and Princess Firyal Map Division',
+		via: 'Wikimedia Commons'
+	},
 	'Genbun koban, 1736–1740, front (ANS 1937.179.5417)': {
 		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.5417.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1937.179.5417',
@@ -5243,16 +5339,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Tobacco ships and hogsheads in colonial Virginia, from a book of 1893'
 	},
 	'X-MDT': {
-		file: 'Loading a cargo of tobacco Leadingfactsofam01mont pp50 1910.jpg',
+		file: 'Map of Virginia and Maryland by Fry and Jefferson, 1775, its title scene (NYPL 434595)',
 		shape: 'object',
-		alt: 'Hogsheads of tobacco loaded in colonial Virginia, from a school history of 1910: no picture of Maryland’s was found'
+		crop: { x: 0.08, y: 0.725, width: 0.105, height: 0.25 },
+		trim: false,
+		alt: 'Tobacco and its casks on a wharf, with enslaved people at work, from the title of a map of Virginia and Maryland printed in 1775'
 	},
 	'X-MAM': {
-		file: 'Coins of Sidi Mohammed ben Abdallah 1760 1767 minted in Essaouira.jpg',
+		file: 'Moroccan silver mithqal, Rabat, AH 1191, front (photographed as ANS 1917.216.2713)',
 		shape: 'coin',
-		crop: { x: 0.06, y: 0.13, width: 0.385, height: 0.73 },
-		trim: false,
-		alt: 'Coin of Sidi Mohammed ben Abdallah, Essaouira, AH 1189 (1775–76)'
+		alt: 'Silver mithqal of Morocco, about 28 g, struck at Rabat, AH 1191 (1777–78) (American Numismatic Society)'
 	},
 	'X-MNZ': {
 		file: 'Mongolian Dollar 10.png',
@@ -5265,9 +5361,10 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Print of a Song dynasty note plate, whose text lets it pass “except in Sichuan”: no picture of Sichuan’s own notes was found'
 	},
 	'X-ISV': {
-		file: 'Two samples of vadmal (Upplandsmuseet, UM32776)',
+		file: 'Icelandic vaðmál from Laufásbær, its weave (National Museum of Iceland, 2000-32-13)',
 		shape: 'object',
-		alt: 'Two samples of vadmal, the Nordic woollen cloth, from Sweden: no free picture of Icelandic vaðmál was found (Upplandsmuseet)'
+		trim: false,
+		alt: 'The twill weave of a piece of Icelandic vaðmál, undated, dug up at the turf farm of Laufásbær (National Museum of Iceland)'
 	},
 	// R-129
 	'X-NSC': {
@@ -7192,7 +7289,48 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Making rice bales in Japan, 1900–1907, some decades after the stipends ended (Rijksmuseum)'
 		}
 	],
+	'X-ISV': [
+		{
+			file: 'Icelandic vaðmál from Laufásbær (National Museum of Iceland, 2000-32-13)',
+			shape: 'object',
+			alt: 'Piece of Icelandic vaðmál, 6.5 cm across, undated, dug up at the turf farm of Laufásbær, both sides. The numbers mark where a study measured its colour (National Museum of Iceland)'
+		},
+		{
+			file: 'Two samples of vadmal (Upplandsmuseet, UM32776)',
+			shape: 'object',
+			alt: 'Two samples of vadmal, the Nordic woollen cloth, from Sweden (Upplandsmuseet)'
+		}
+	],
+	'X-VAT': [
+		{
+			file: 'Map of Virginia and Maryland by Fry and Jefferson, 1775, its title scene (NYPL 434595)',
+			shape: 'object',
+			alt: 'Tobacco and its casks on a wharf, with enslaved people at work, from the title of a map of Virginia and Maryland printed in 1775'
+		}
+	],
 	'X-MAM': [
+		{
+			file: 'Moroccan silver mithqal, Rabat, AH 1191, back (photographed as ANS 1917.216.2713)',
+			shape: 'coin',
+			alt: 'The back of the silver mithqal struck at Rabat, AH 1191 (1777–78) (American Numismatic Society)'
+		},
+		{
+			file: 'Moroccan silver mithqal, Marrakesh, AH 1190, front (ANS 1917.215.2632)',
+			shape: 'coin',
+			alt: 'Silver mithqal of Morocco, 27.9 g, struck at Marrakesh, AH 1190 (1776–77) (American Numismatic Society)'
+		},
+		{
+			file: 'Moroccan silver mithqal, Marrakesh, AH 1190, back (ANS 1917.215.2632)',
+			shape: 'coin',
+			alt: 'The back of the silver mithqal struck at Marrakesh, AH 1190 (1776–77) (American Numismatic Society)'
+		},
+		{
+			file: 'Coins of Sidi Mohammed ben Abdallah 1760 1767 minted in Essaouira.jpg',
+			shape: 'coin',
+			crop: { x: 0.06, y: 0.13, width: 0.385, height: 0.73 },
+			trim: false,
+			alt: 'Coin of Sidi Mohammed ben Abdallah, Essaouira, AH 1189 (1775–76)'
+		},
 		{
 			file: 'Fulusmünze Av.JPG',
 			shape: 'coin',
@@ -7827,6 +7965,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-CNL': [
+		{
+			file: 'Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755)',
+			shape: 'object',
+			alt: 'Silver ingot of 358 g, about 10 taels, cast for the taxes of Nanhai county, Guangdong, in 1798 (National Museum of History, Taipei)'
+		},
 		{
 			file: 'Chinese silver ingot, 17th century (British Museum 1993,0638.2)',
 			shape: 'object',
@@ -8804,6 +8947,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
 	'X-XBS': [
 		{
+			file: 'Clay Cone - Louvre Museum- AO3278.jpg',
+			shape: 'object',
+			alt: 'Clay cone of Urukagina of Lagash, about 2350 BCE, on his reforms, which ended some taxes paid in silver (Louvre)'
+		},
+		{
 			file: 'Akkadian silver ring used as currency, about 2250 BCE (British Museum 141616)',
 			shape: 'object',
 			crop: { x: 0.3, y: 0.25, width: 0.38, height: 0.5 },
@@ -9112,6 +9260,26 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-PTI': [
+		{
+			file: 'Azores 20 réis, 1795, front (ANS 1983.156.8)',
+			shape: 'coin',
+			alt: 'Copper 20 réis of Maria I for the Azores, 1795 (American Numismatic Society)'
+		},
+		{
+			file: 'Azores 20 réis, 1795, back (ANS 1983.156.8)',
+			shape: 'coin',
+			alt: 'The back of the copper 20 réis for the Azores, 1795 (American Numismatic Society)'
+		},
+		{
+			file: 'Azores 10 réis, 1795, front (ANS 1977.135.648)',
+			shape: 'coin',
+			alt: 'Copper 10 réis of Maria I for the Azores, 1795 (American Numismatic Society)'
+		},
+		{
+			file: 'Azores 10 réis, 1795, back (ANS 1977.135.648)',
+			shape: 'coin',
+			alt: 'The back of the copper 10 réis for the Azores, 1795 (American Numismatic Society)'
+		},
 		{
 			file: 'Terceira 80 réis, 1829 (British Museum C.181)',
 			shape: 'coin',

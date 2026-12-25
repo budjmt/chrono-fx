@@ -5651,10 +5651,25 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked. A collector's
   photograph of the [£1 of 1872](http://www.tokencoins.com/zar01.htm) is shown under his terms, for "non-profit purposes", as the user decided on 2026-12-25.
 - **A better picture wanted:** a larger Solomon Islands note (`X-SBP`) and a free photograph to replace the gourde of 1870–72's
-  book scans; the mithqal's silver or gold (`X-MAM`); an original Mongolian note (`X-MNZ`); Icelandic vaðmál
-  (`X-ISV`); Maryland's tobacco or a tobacco note (`X-MDT`, `X-VAT`).
-- **A century missing:** the Azorean real's 1700s (`X-PTI`; the British Museum has coins of 1795 and 1796, 1933,0405.3 and C.162, without photographs), a sycee of the 1700s (`X-CNL`; the British Museum has a tax ingot of Guizhou dated
-  1792, 1978,0636.189, without a photograph, which it takes requests for), and the Babylonian shekel (`X-XBS`) before 2300 BCE.
+  book scans; an original Mongolian note (`X-MNZ`); a tobacco note (`X-MDT`, `X-VAT`), which Colonial Williamsburg has but does not license freely
+  (below).
+- **A century missing:** none of the listed ones since 2026-12-25 (next entry).
+
+- **Found, 2026-12-25** (files, sources and licences in [scripts/pictures/README.md](../../scripts/pictures/README.md)): the Azorean real's 1700s (ANS, 20 and 10 réis
+  of 1795); a Qing tax ingot of 1798 (National Museum of History, Taipei); the shekel before 2300 BCE (Urukagina's cone, whose text has taxes in silver); the mithqal's silver
+  (ANS); Icelandic vaðmál (National Museum of Iceland, in a CC BY article); and for Maryland's tobacco, a map's title scene of 1775.
+- **For the user to decide:** Colonial Williamsburg has a Virginia
+  [tobacco note of 1,000 lb](https://emuseum.colonialwilliamsburg.org/objects/45040/tobacco-note-1000-lbs-virginia), 25 July 1780 (1994-210,926), a debt to a soldier in "nett
+  inspected tobacco", and a [Maryland tobacco bond](https://emuseum.colonialwilliamsburg.org/objects/107443/1744-maryland-tobacco-bond), 19 December 1744 (2020-1). Both are photographed.
+  It [licenses images for a fee](https://research.colonialwilliamsburg.org/library/visit/visual-resources/licensing/), non-profits included ([OUTREACH](OUTREACH.md) 30).
+- **Searched in the same pass, without result:**
+  - **Ruanda-Urundi franc:** the ANS has the Banque d'Émission's notes (5 francs 1992.117.9592 to 9594; 10 francs 1992.117.9595, 9596 and 1987.88.285; 20 francs 1992.117.9597 and
+    1987.88.286; 100 francs 1992.117.9598) and 1 franc coins (1961.82.1, 1961.182.4), none photographed: [OUTREACH](OUTREACH.md) 29. Bavarikon has none.
+  - **Mongolian note of 1921:** the ANS and bavarikon have none; the web shows only dealers' and collectors' pictures.
+  - **Tobacco notes:** the ANS, New York Public Library and Commons have none. William & Mary has a warehouse receipt of 12 December 1777 (SC 00260), with no picture
+    online; its permission is needed to reproduce it. Herndon's _Tobacco in Colonial Virginia_ (Project Gutenberg 27117) has only drawings of warehouses and casks.
+  - **Refused or blocked, left alone:** the Azorean museums' catalogue (150 réis of 1794, MG13440) and the Louvre's (bot checks), the Penn Museum (403) and
+    the National Palace Museum, Taipei (403).
 
 - **Searched without result, 2026-12-25:** Iceland's Sarpur has the National Museum's excavated vaðmál (2002-71-120, from Bjarneyjar), but its
   [terms](https://sarpur.is/is/terms) allow private and educational use only, and forbid other republication. DigitaltMuseum and Te Papa have nothing for
@@ -5666,9 +5681,9 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     CC BY-NC-ND 4.0) shows no Transvaal note of these years.
   - **Internet Archive:** no book on Transvaal money by its title; the rest are dealers' sale catalogues, which aren't used.
   - **By web search only:** the Giesecke+Devrient collection (bavarikon and the Deutsche Digitale Bibliothek), the Rijksmuseum, Teylers, the University of Pretoria and Museum Africa gave no such note. Every picture found is a dealer's, a collector's or an auction's.
-  - **The other gaps** were not searched again.
-- **What would unblock it:** letters to the British Museum: to free its two images of the Transvaal £1, and for new photographs of the
-  Guizhou ingot of 1792 and the Azorean coins of 1795–96 ([OUTREACH](OUTREACH.md) 19).
+  - **The other gaps** were searched later the same day (above).
+- **What would unblock it:** letters: to the British Museum, to free its two images of the Transvaal £1 ([OUTREACH](OUTREACH.md) 19); to the ANS, to photograph
+  its Ruanda-Urundi notes (29).
 
 **Dropped:** the Cuban peso's 2000s (the user left out the 2006 note), and pictures of coins or notes for the units of account that had none: `X-COA`,
 `X-TRR`, `X-BRU`, `ECV`, `XDR`, `CLF`, `COU`, `MXV`, `UYI` and `UYW` (`X-XWA` did have notes; see the next entry). Searched again without result for the old gaps: Commons, Europeana and
