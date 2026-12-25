@@ -550,6 +550,13 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
 
+**Checked again 2026-12-25, Claude Code:** no new search, as the same places were tried twice the day before. **Proposed status:** `blocked`. It would be unblocked by any of these:
+
+- North Korea, Eritrea, Turkmenistan and Burundi: a new open feed, or FEWS NET covering Burundi again.
+- Ethiopia: new rows from the World Food Programme or FEWS NET.
+- Burma: terms of reuse from its central bank for the dealers' rate (a letter).
+- Cuba by day: a key and a licence from elTOQUE (a letter).
+
 <a id="r-009"></a>
 
 ### R-009 · Price indices that stopped
