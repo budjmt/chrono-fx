@@ -17,11 +17,23 @@ const test = base.extend<{ site: PagesServer }>({
 		await site.close();
 	}
 });
-test.use({ serviceWorkers: 'allow' });
-
-test.beforeEach(async ({ context }) => {
-	await context.route(PROVIDERS, (route) => route.abort());
+test.use({
+	serviceWorkers: 'allow',
+	// No site but the test's own: refused by the browser, as a route for them would also pass every
+	// request of the service worker's through the test, which more than doubled these tests' time.
+	launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] }
 });
+
+/**
+ * Offline, without what the browser itself has cached: what the page has then is what the service
+ * worker kept.
+ */
+async function goOffline(page: Page) {
+	const browser = await page.context().newCDPSession(page);
+	await browser.send('Network.clearBrowserCache');
+	await browser.detach();
+	await page.context().setOffline(true);
+}
 
 /** The service worker has stored the site and has this page. */
 async function offlineReady(page: Page) {
@@ -43,14 +55,13 @@ const PINNED = '?from=DEM&fromYear=1975&to=USD&amount=50';
 
 test('works offline after the first visit, and says how old the rates are', async ({
 	page,
-	context,
 	site
 }) => {
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(String(e)));
 	await page.goto(site.url);
 	await offlineReady(page);
-	await context.setOffline(true);
+	await goOffline(page);
 	await page.reload();
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await expect(page.locator('.summary')).toContainText('EUR');
@@ -65,7 +76,6 @@ test('works offline after the first visit, and says how old the rates are', asyn
 
 test('data fetched on the first visit is there offline, and what was not says so', async ({
 	page,
-	context,
 	site
 }) => {
 	// Asked for before the service worker is there to keep it.
@@ -77,7 +87,7 @@ test('data fetched on the first visit is there offline, and what was not says so
 	const summary = () => page.locator('.summary').innerText();
 	await expect.poll(summary).toContain('USD at today’s prices');
 	const online = await summary();
-	await context.setOffline(true);
+	await goOffline(page);
 	await page.reload();
 	await expect.poll(summary).toBe(online);
 
@@ -89,10 +99,9 @@ test('data fetched on the first visit is there offline, and what was not says so
 test('fetches today’s rates once the connection is back', async ({ page, context, site }) => {
 	await page.goto(site.url);
 	await offlineReady(page);
-	await context.setOffline(true);
+	await goOffline(page);
 	await page.reload();
 	await expect(page.locator('.result')).toContainText('(offline)');
-	await context.unroute(PROVIDERS);
 	await context.route(PROVIDERS, (route) =>
 		route.request().url().includes('frankfurter')
 			? route.fulfill({
@@ -157,6 +166,8 @@ const updateWaiting = (page: Page) =>
 	});
 
 test('an open page never gets a newer build’s data', async ({ page, site }) => {
+	// Two builds are stored whole, one after the other: long on a busy machine.
+	test.slow();
 	await page.goto(site.url);
 	await offlineReady(page);
 	const next = newBuild(site);
@@ -166,7 +177,7 @@ test('an open page never gets a newer build’s data', async ({ page, site }) =>
 	await expect(notice).toBeVisible();
 	await expect(page.locator('.summary')).not.toContainText('1990');
 	await page.getByRole('button', { name: 'Load again' }).click();
-	// The new build's worker first stores the whole of it, slowly under these tests' routes.
+	// The new build's worker first stores the whole of it.
 	await expect.poll(() => build(page), { timeout: 20_000 }).toBe(next);
 	await expect(page.locator('.summary')).toContainText('1990');
 	await expect(notice).toBeHidden();
@@ -187,9 +198,10 @@ test('so too on a first visit, with no service worker yet', async ({ browser, si
 
 test('a new build is used from the next load, whole, with the data kept offline renewed', async ({
 	page,
-	context,
 	site
 }) => {
+	// Two builds, as above.
+	test.slow();
 	await page.goto(site.url + PINNED);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 	await offlineReady(page);
@@ -198,7 +210,7 @@ test('a new build is used from the next load, whole, with the data kept offline 
 	const next = newBuild(site);
 	await updateWaiting(page);
 	expect(await build(page)).toBe(old);
-	await context.setOffline(true);
+	await goOffline(page);
 	await page.reload();
 	await expect.poll(() => build(page)).toBe(next);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
@@ -220,7 +232,6 @@ const settings = async (page: Page) => {
 
 test('downloads everything for offline use, showing the size first, and removes it', async ({
 	page,
-	context,
 	site
 }) => {
 	await page.goto(site.url);
@@ -232,7 +243,7 @@ test('downloads everything for offline use, showing the size first, and removes 
 	await expect(download).toBeHidden();
 	await expect(offline.getByText('Kept', { exact: true })).toHaveCount(DATA_PACKS);
 
-	await context.setOffline(true);
+	await goOffline(page);
 	await page.goto(site.url + PINNED);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 	await page.goto(`${site.url}?from=USDC&fromYear=2023-03-11&to=USD&toYear=2023-03-11&amount=100`);

@@ -113,6 +113,50 @@ describe('AppSession', () => {
 		expect(s.conv.snapshot).toBe(snapshot);
 	});
 
+	it('shows live rates as they arrive, before the last provider answers', async () => {
+		let arrive!: (main: boolean, eur: number) => void;
+		let fail!: () => void;
+		const s = new AppSession(index, snapshot, {
+			hasTemporal: () => true,
+			online: () => false,
+			loadLiveRates: (_, { onArrival }) =>
+				new Promise((_, reject) => {
+					fail = () => reject(new Error('offline'));
+					arrive = (main, perUsd) =>
+						onArrival!(
+							{
+								snapshot: {
+									...snapshot,
+									rates: {
+										...snapshot.rates,
+										EUR: { perUsd, date: '2026-12-01', source: 'frankfurter', tier: 'A' }
+									}
+								},
+								stale: ['GBP'],
+								missing: []
+							},
+							main
+						);
+				})
+		});
+		const started = s.start(new URLSearchParams(), 'en-US');
+		await flush();
+		fail();
+		await started;
+		expect(s.offline).toBe(true);
+		// One country's rate is shown, but the rest are still not live.
+		arrive(false, 0.5);
+		expect(s.conv.snapshot?.rates.EUR?.perUsd).toBe(0.5);
+		expect(s.offline).toBe(true);
+		expect(s.ratesNotice).toBeDefined();
+		void s.refreshRates();
+		await flush();
+		arrive(true, 0.6);
+		expect(s.conv.snapshot?.rates.EUR?.perUsd).toBe(0.6);
+		expect([...s.staleRates]).toEqual(['GBP']);
+		expect([s.offline, s.ratesNotice]).toEqual([false, undefined]);
+	});
+
 	it('clears a history error once a retry succeeds', async () => {
 		const loadHistory = vi
 			.fn<() => Promise<History>>()

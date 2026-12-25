@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import type { Catalog, History, RateSnapshot } from '../src/lib/domain/types.js';
 
@@ -6,7 +7,9 @@ export const bundled = JSON.parse(
 	readFileSync(new URL('../static/data/rates/latest.json', import.meta.url), 'utf8')
 ) as RateSnapshot;
 
-export const PROVIDERS = /api\.frankfurter\.dev|cdn\.jsdelivr\.net|currency-api\.pages\.dev/;
+/** Every site the page asks for live rates (src/lib/data/rates/providers.ts): no test asks them. */
+export const PROVIDERS =
+	/api\.frankfurter\.dev|cdn\.jsdelivr\.net|currency-api\.pages\.dev|www\.ratesudan\.com/;
 
 /**
  * Deterministic live rates: Frankfurter answers with the bundled rates, except EUR = 0.5 so
@@ -70,3 +73,12 @@ export function pricesWithoutRate(): { currency: string; year: number } {
 		'No currency has C prices and no exchange rate in any year: give this test another case'
 	);
 }
+
+/**
+ * An audit of the whole page by axe's WCAG 2.2 AA rules. In its "legacy" mode, which differs only in
+ * leaving out frames from other sites: the app has none, and the other mode takes twice as long.
+ */
+export const wcag = (page: Page) =>
+	new AxeBuilder({ page })
+		.setLegacyMode()
+		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);

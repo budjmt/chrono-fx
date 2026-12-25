@@ -6,6 +6,8 @@
  * market rate bundled at build time comes before an official quote while it is recent
  * (monthly-market.ts). The rouble used in Transnistria is only ever bundled (prb.ts),
  * as is the Somaliland shilling (somaliland.ts).
+ *
+ * Each provider's rates are shown as they arrive (`onArrival`): a slow one holds up only its own.
  */
 import { daysBetween, utcStamp } from '#lib/domain/period.js';
 import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
@@ -28,6 +30,13 @@ export interface LiveRatesOptions extends ProviderOptions {
 	wanted: Set<CurrencyId>;
 	/** Bundled snapshot used for any currency no live provider returned. */
 	fallback?: RateSnapshot;
+	/** What the page shows now: kept for each currency whose provider hasn't answered yet. */
+	shown?: { snapshot: RateSnapshot; stale: ReadonlySet<CurrencyId> };
+	/**
+	 * Called when a provider answers before another has: the rates so far. `main` once most of them
+	 * are live, not only one country's. It can still be called after a failure (Rate Sudan alone).
+	 */
+	onArrival?: (soFar: LiveRatesResult, main: boolean) => void;
 	/** Injected for tests. */
 	now?: Temporal.Instant;
 }
@@ -43,7 +52,7 @@ export interface LiveRatesResult {
 /** Currencies no live provider has. */
 const BUNDLED_ONLY: ReadonlySet<CurrencyId> = new Set([PRB_CURRENCY, SOMALILAND_SHILLING]);
 
-/** Throws if every live provider fails; the caller keeps the bundled snapshot. */
+/** Throws if every main provider fails; the caller keeps the rates it shows. */
 export async function loadLiveRates(
 	fetch: Fetch,
 	opts: LiveRatesOptions
@@ -51,10 +60,29 @@ export async function loadLiveRates(
 	const stamp = utcStamp(opts.now);
 	const providers: ProviderRates[] = [];
 	const errors: unknown[] = [];
+	/** Currencies a main provider may still give. */
+	let awaited = new Set([...opts.wanted].filter((c) => c !== 'USD'));
+	let parallel: ProviderRates | undefined;
+	let sudanAwaited = opts.wanted.has('SDG');
 
-	const sudan = opts.wanted.has('SDG')
-		? fromRateSudan(fetch, stamp.today, opts).catch(() => undefined)
-		: Promise.resolve(undefined);
+	const arrived = () => {
+		const pending = new Set(awaited);
+		// Not the official rate meanwhile, a twentieth of the market's.
+		if (sudanAwaited) pending.add('SDG');
+		else if (parallel) pending.delete('SDG');
+		if (pending.size)
+			opts.onArrival?.(assemble(opts, stamp, providers, parallel, pending), providers.length > 0);
+	};
+
+	const sudan = sudanAwaited
+		? fromRateSudan(fetch, stamp.today, opts)
+				.catch(() => undefined)
+				.then((p) => {
+					parallel = p;
+					sudanAwaited = false;
+					if (p) arrived();
+				})
+		: Promise.resolve();
 
 	try {
 		providers.push(await fromFrankfurter(fetch, opts));
@@ -62,11 +90,18 @@ export async function loadLiveRates(
 		errors.push(e);
 	}
 
-	const lacking = (p?: ProviderRates) =>
-		[...opts.wanted].some((c) => c !== 'USD' && !BUNDLED_ONLY.has(c) && !p?.rates.has(c));
-	if (lacking(providers[0])) {
+	const lacking = [...opts.wanted].filter(
+		(c) => c !== 'USD' && !BUNDLED_ONLY.has(c) && !providers[0]?.rates.has(c)
+	);
+	if (providers.length) {
+		awaited = new Set(lacking);
+		arrived();
+	}
+	if (lacking.length) {
 		try {
 			providers.push(await fromFawazahmed0(fetch, opts));
+			awaited = new Set();
+			arrived();
 		} catch (e) {
 			errors.push(e);
 		}
@@ -75,17 +110,28 @@ export async function loadLiveRates(
 	if (providers.length === 0) {
 		throw new AggregateError(errors, 'All live rate providers failed');
 	}
+	awaited = new Set();
+	await sudan;
+	return assemble(opts, stamp, providers, parallel);
+}
 
-	const parallel = await sudan;
-	if (parallel) providers.unshift(parallel);
-
-	const { snapshot, missing } = mergeRates({ wanted: opts.wanted, providers, ...stamp });
+/** The rates from what has arrived, each currency in `pending` as the page shows it now. */
+function assemble(
+	opts: LiveRatesOptions,
+	stamp: ReturnType<typeof utcStamp>,
+	main: ProviderRates[],
+	parallel: ProviderRates | undefined,
+	pending: ReadonlySet<CurrencyId> = new Set()
+): LiveRatesResult {
+	const settled = new Set([...opts.wanted].filter((c) => !pending.has(c)));
+	const providers = parallel ? [parallel, ...main] : main;
+	const { snapshot, missing } = mergeRates({ wanted: settled, providers, ...stamp });
 
 	const stale: CurrencyId[] = [];
 	// A recent bundled parallel rate beats a live official one.
 	const bundled = opts.fallback?.rates.SDG;
 	if (
-		opts.wanted.has('SDG') &&
+		settled.has('SDG') &&
 		!parallel &&
 		bundled?.source === RATE_SUDAN.id &&
 		daysBetween(bundled.date, stamp.today) >= 0 &&
@@ -99,7 +145,7 @@ export async function loadLiveRates(
 	// never fetched live, and its own date is shown.
 	const monthly = Object.entries(opts.fallback?.market ?? {}).filter(
 		([code, r]) =>
-			opts.wanted.has(code) &&
+			settled.has(code) &&
 			snapshot.rates[code]?.source !== RATE_SUDAN.id &&
 			isFreshMonthly(r, stamp.today)
 	);
@@ -121,6 +167,17 @@ export async function loadLiveRates(
 		const src = opts.fallback?.sources.find((s) => s.id === old.source);
 		if (src && !sources.has(src.id)) sources.set(src.id, src);
 	}
+	const now = opts.shown?.snapshot ?? opts.fallback;
+	for (const code of pending) {
+		const rate = now?.rates[code];
+		if (!rate) continue;
+		snapshot.rates[code] = rate;
+		if (opts.shown?.stale.has(code)) stale.push(code);
+		const src = now.sources.find((s) => s.id === rate.source);
+		if (src && !sources.has(src.id)) sources.set(src.id, src);
+	}
+	// One country's rate alone doesn't make them today's.
+	if (!main.length && now) snapshot.date = now.date;
 	snapshot.sources = [...sources.values()];
 
 	return { snapshot, stale, missing: stillMissing };

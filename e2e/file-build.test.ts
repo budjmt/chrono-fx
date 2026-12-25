@@ -68,6 +68,11 @@ test.describe('single-file build (file://)', () => {
 			}
 			// Every frame: the currencies and the panel's height, if it can be seen.
 			await page.addInitScript(() => {
+				// Shown unfinished only if it takes long (app.html, REVEAL_AFTER), as on a busy machine:
+				// not what is tested here, so those times never come.
+				const later = window.setTimeout;
+				window.setTimeout = ((f: TimerHandler, ms?: number, ...args: unknown[]) =>
+					later(f, [1000, 5000, 8000].includes(ms!) ? 600_000 : ms, ...args)) as typeof later;
 				const seen: string[] = [];
 				Object.assign(window, { __seen: seen });
 				const look = () => {

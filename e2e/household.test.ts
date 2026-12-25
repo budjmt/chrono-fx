@@ -1,7 +1,6 @@
 /** Household purchasing power (R-063). */
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { copyLink, stubLiveRates } from './helpers.js';
+import { copyLink, stubLiveRates, wcag } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
 
@@ -105,10 +104,7 @@ for (const scheme of ['light', 'dark'] as const)
 		await ready(page, `${LINK}&fromPlace=DE&toPlace=PT`);
 		await expect(summary(page)).toContainText('82.47');
 		await page.getByRole('button', { name: 'How this was calculated' }).click();
-		const { violations } = await new AxeBuilder({ page })
-			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-			.include('.card')
-			.analyze();
+		const { violations } = await wcag(page).include('.card').analyze();
 		expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual(
 			[]
 		);

@@ -532,6 +532,10 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   days earlier and its quotes aren't crossed; then a bundled Rate Sudan quote of the same age; then the official
   rate at tier D. Other currencies are unaffected. The official rate was about 600 pounds to the dollar against a
   street rate near 11,800.
+- **As they arrive (2026-12-25):** live data improve the page as they come in, each provider's as soon as it
+  answers; none waits for another. Until a currency's own provider has answered or failed, it keeps the rate already
+  shown (the last visit's or the bundled one). The Sudanese pound therefore never shows the official rate while Rate
+  Sudan is awaited.
 - **Monthly market rates (R-008, 2026-12-24):** Malawi, Yemen (Aden), South Sudan and Libya (Tripoli) take the World Food Programme's
   "exchange rate (unofficial)", published each month on the
   [Humanitarian Data Exchange](https://data.humdata.org/organization/wfp) (CC BY 3.0 IGO), tier C, before the official

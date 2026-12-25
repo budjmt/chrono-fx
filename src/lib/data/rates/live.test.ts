@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { RateSnapshot } from '#lib/domain/types.js';
-import { loadLiveRates } from './live.js';
+import { loadLiveRates, type LiveRatesResult } from './live.js';
 import { FAWAZAHMED0_URLS, FRANKFURTER_URL, RATE_SUDAN, RATE_SUDAN_URL } from './providers.js';
 
 const now = Temporal.Instant.from('2026-11-29T12:00:00Z');
@@ -176,6 +176,102 @@ describe('loadLiveRates', () => {
 			const fetch = mockFetch({ [FRANKFURTER_URL]: frankfurterBody });
 			await loadLiveRates(fetch, { wanted: new Set(['EUR']), now });
 			expect(fetch).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe('as the providers answer', () => {
+		/** Providers that answer when told to. */
+		function answers() {
+			const waiting = new Map<string, (body: unknown) => void>();
+			const fetch = ((url: string | URL | Request) =>
+				new Promise<Response>((ok, fail) =>
+					waiting.set(String(url), (body) =>
+						body instanceof Error ? fail(body) : ok(new Response(JSON.stringify(body)))
+					)
+				)) as typeof globalThis.fetch;
+			const answer = async (url: string, body: unknown) => {
+				await vi.waitFor(() => expect(waiting.has(url)).toBe(true));
+				waiting.get(url)!(body);
+				await new Promise((r) => setTimeout(r, 0));
+			};
+			return { fetch, answer };
+		}
+		const rate = (perUsd: number, source: string) =>
+			({ perUsd, date: '2026-11-27', source, tier: 'C' }) as const;
+		const shown = {
+			snapshot: {
+				...fallback,
+				rates: { EUR: rate(0.8, 'x'), LBP: rate(80_000, 'x'), SDG: rate(11_000, RATE_SUDAN.id) },
+				sources: [{ id: 'x', name: 'x', url: '' }, RATE_SUDAN]
+			} satisfies RateSnapshot,
+			stale: new Set(['LBP'])
+		};
+		const parallel = {
+			rates: { parallel: { USD: { date: '2026-11-28', buy: 11_900, sell: 12_100 } } }
+		};
+		const start = (wanted: string[]) => {
+			const { fetch, answer } = answers();
+			const seen: [LiveRatesResult, boolean][] = [];
+			const done = loadLiveRates(fetch, {
+				wanted: new Set(wanted),
+				fallback,
+				shown,
+				now,
+				onArrival: (...a) => seen.push(a)
+			});
+			return { answer, seen, done };
+		};
+
+		it('shows the main rates while Rate Sudan is awaited, and not Sudan’s official one', async () => {
+			const { answer, seen, done } = start(['EUR', 'SDG']);
+			await answer(FRANKFURTER_URL, [
+				...frankfurterBody,
+				{ date: '2026-11-28', base: 'USD', quote: 'SDG', rate: 600 }
+			]);
+			expect(seen).toHaveLength(1);
+			const [soFar, main] = seen[0]!;
+			expect(main).toBe(true);
+			expect(soFar.snapshot.date).toBe('2026-11-29');
+			expect(soFar.snapshot.rates.EUR?.perUsd).toBe(0.9);
+			expect(soFar.snapshot.rates.SDG).toEqual(shown.snapshot.rates.SDG);
+			expect(soFar.snapshot.sources.map((s) => s.id)).toContain(RATE_SUDAN.id);
+			await answer(RATE_SUDAN_URL, parallel);
+			expect((await done).snapshot.rates.SDG?.perUsd).toBe(12_000);
+		});
+
+		it('shows Frankfurter’s while the currencies it lacks are awaited', async () => {
+			const { answer, seen, done } = start(['EUR', 'LBP']);
+			await answer(FRANKFURTER_URL, frankfurterBody);
+			expect(seen).toHaveLength(1);
+			expect(seen[0]![0].snapshot.rates).toMatchObject({
+				EUR: { perUsd: 0.9 },
+				LBP: { perUsd: 80_000 }
+			});
+			expect(seen[0]![0].stale).toEqual(['LBP']);
+			await answer(FAWAZAHMED0_URLS[0], fawazBody);
+			const r = await done;
+			expect(r.snapshot.rates.LBP?.perUsd).toBe(90_400);
+			expect(r.stale).toEqual([]);
+		});
+
+		it('shows Sudan’s alone, before the others or after they fail, still dated as before', async () => {
+			for (const first of [true, false]) {
+				const { answer, seen, done } = start(['EUR', 'SDG']);
+				const failed = expect(done).rejects.toThrow('All live rate providers failed');
+				if (first) await answer(RATE_SUDAN_URL, parallel);
+				for (const url of [FRANKFURTER_URL, ...FAWAZAHMED0_URLS])
+					await answer(url, new Error('down'));
+				await failed;
+				if (!first) await answer(RATE_SUDAN_URL, parallel);
+				expect(seen).toHaveLength(1);
+				const [soFar, main] = seen[0]!;
+				expect(main).toBe(false);
+				expect(soFar.snapshot.date).toBe(shown.snapshot.date);
+				expect(soFar.snapshot.rates).toMatchObject({
+					EUR: { perUsd: 0.8 },
+					SDG: { perUsd: 12_000 }
+				});
+			}
 		});
 	});
 });

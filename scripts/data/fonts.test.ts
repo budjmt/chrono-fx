@@ -38,12 +38,15 @@ function edgesOf(commands: Cmd[]): Edge[] {
 	return out;
 }
 
-/** How often the outline goes round a point: 2 where contours lie over each other. */
-const winding = (edges: Edge[], px: number, py: number) =>
-	edges.reduce((n, [x0, y0, x1, y1]) => {
-		if (y0 <= py === y1 <= py) return n;
-		return x0 + ((py - y0) / (y1 - y0)) * (x1 - x0) > px ? n + (y1 > y0 ? 1 : -1) : n;
-	}, 0);
+/** Where the outline crosses a height, and whether upward (1) or downward (-1). */
+const crossings = (edges: Edge[], py: number) =>
+	edges
+		.filter(([, y0, , y1]) => y0 <= py !== y1 <= py)
+		.map(([x0, y0, x1, y1]) => [x0 + ((py - y0) / (y1 - y0)) * (x1 - x0), y1 > y0 ? 1 : -1]);
+
+/** How often the outline goes round a point at that height: 2 where contours lie over each other. */
+const winding = (crossed: number[][], px: number) =>
+	crossed.reduce((n, [x, way]) => (x! > px ? n + way! : n), 0);
 
 describe('the app’s own sign fonts', () => {
 	// Firefox on Windows leaves holes where a glyph's contours overlap, at the sizes of text.
@@ -66,9 +69,11 @@ describe('the app’s own sign fonts', () => {
 			const ys = edges.map((e) => e[1]);
 			let most = 0;
 			// Off whole units, so a sample never lies on an edge.
-			for (let x = Math.min(...xs) + 2.37; x < Math.max(...xs); x += 9)
-				for (let y = Math.min(...ys) + 2.41; y < Math.max(...ys); y += 9)
-					most = Math.max(most, Math.abs(winding(edges, x, y)));
+			const [left, right, top] = [Math.min(...xs) + 2.37, Math.max(...xs), Math.max(...ys)];
+			for (let y = Math.min(...ys) + 2.41; y < top; y += 9) {
+				const crossed = crossings(edges, y);
+				for (let x = left; x < right; x += 9) most = Math.max(most, Math.abs(winding(crossed, x)));
+			}
 			expect(most, `glyph ${i}`).toBe(1);
 		}
 		expect(drawn).toBeGreaterThan(2);

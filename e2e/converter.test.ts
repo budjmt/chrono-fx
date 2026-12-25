@@ -134,6 +134,14 @@ test.describe('converter (M1)', () => {
 		await expect(page.getByText(/^Rates: Frankfurter/)).toBeVisible();
 	});
 
+	test('shows live rates without waiting for a provider that doesn’t answer', async ({ page }) => {
+		await page.route(/ratesudan\.com/, () => {});
+		const asked = page.waitForRequest(/ratesudan\.com/);
+		await page.goto('/');
+		await asked;
+		await expect(page.getByLabel('Amount in Euro')).toHaveValue('50.00');
+	});
+
 	test('names the sources the result uses, and only those', async ({ page }) => {
 		await page.goto('/?from=GBP&fromYear=1950&to=USD&toYear=1975&amount=1&method=itc');
 		const used = page.locator('footer .rates');

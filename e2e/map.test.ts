@@ -1,6 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { stubLiveRates } from './helpers.js';
+import { stubLiveRates, wcag } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
 
@@ -69,31 +68,43 @@ test('the map shows a currency where and when it was used', async ({ page }) => 
 	await expect(map).toHaveAccessibleName(/used in 1950/);
 });
 
-test('the map zooms, moves and turns, and its layers can be switched', async ({ page }) => {
-	const { dialog, map } = await openMap(page);
-	const changes = async (act: () => Promise<unknown>) => {
-		const before = await still(map);
-		await act();
-		await expect.poll(() => drawn(map)).not.toBe(before);
-	};
+/** Does `act`, and waits for the drawing to change. */
+async function changes(map: Locator, act: () => Promise<unknown>) {
+	const before = await still(map);
+	await act();
+	await expect.poll(() => drawn(map)).not.toBe(before);
+}
+
+/** Drags the map from its middle. */
+async function drag(page: Page, map: Locator) {
 	const box = (await map.boundingBox())!;
 	const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-	await changes(async () => {
-		await page.mouse.move(x, y);
+	await page.mouse.move(x, y);
+	await page.mouse.down();
+	await page.mouse.move(x + 120, y + 30, { steps: 5 });
+	await page.mouse.up();
+}
+
+test('the map zooms and moves by pointer', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	const box = (await map.boundingBox())!;
+	await changes(map, async () => {
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 		await page.mouse.wheel(0, -600);
 	});
-	const drag = async () => {
-		await page.mouse.move(x, y);
-		await page.mouse.down();
-		await page.mouse.move(x + 120, y + 30, { steps: 5 });
-		await page.mouse.up();
-	};
-	await changes(drag);
-	await changes(() => dialog.getByRole('button', { name: 'Whole world' }).click());
-	await changes(() => dialog.getByRole('button', { name: 'Zoom in' }).click());
-	await map.focus();
-	for (const key of ['ArrowRight', '+', '0']) await changes(() => page.keyboard.press(key));
+	await changes(map, () => drag(page, map));
+	await changes(map, () => dialog.getByRole('button', { name: 'Whole world' }).click());
+});
 
+test('the map zooms and moves by button and key', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await changes(map, () => dialog.getByRole('button', { name: 'Zoom in' }).click());
+	await map.focus();
+	for (const key of ['ArrowRight', '+', '0']) await changes(map, () => page.keyboard.press(key));
+});
+
+test('the map’s layers can be switched', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();
 	await setYear(dialog, '1950');
 	for (const layer of [
@@ -102,23 +113,25 @@ test('the map zooms, moves and turns, and its layers can be switched', async ({ 
 		'Disputed areas (Natural Earth, 2022)',
 		'Names'
 	])
-		await changes(() => dialog.getByRole('checkbox', { name: layer }).click());
-	await changes(() => dialog.getByRole('combobox', { name: /Projection/ }).selectOption('Globe'));
-	await changes(drag);
+		await changes(map, () => dialog.getByRole('checkbox', { name: layer }).click());
+});
 
-	// The projection is remembered.
+test('the map turns as a globe, and remembers its projection', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByText('Map and borders').click();
+	const projection = dialog.getByRole('combobox', { name: /Projection/ });
+	await changes(map, () => projection.selectOption('Globe'));
+	await changes(map, () => drag(page, map));
+
 	await page.reload();
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
 	await dialog.getByText('Map and borders').click();
-	await expect(dialog.getByRole('combobox', { name: /Projection/ })).toHaveValue('globe');
+	await expect(projection).toHaveValue('globe');
 });
 
 test('the map has no accessibility violations', async ({ page }) => {
 	const { dialog } = await openMap(page);
 	await dialog.getByText('Map and borders').click();
-	const { violations } = await new AxeBuilder({ page })
-		.include('dialog[open]')
-		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-		.analyze();
+	const { violations } = await wcag(page).include('dialog[open]').analyze();
 	expect(violations).toEqual([]);
 });

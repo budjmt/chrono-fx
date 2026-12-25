@@ -1,6 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { copyLink, historySettled, stubLiveRates } from './helpers.js';
+import { copyLink, historySettled, stubLiveRates, wcag } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
 
@@ -456,13 +455,7 @@ test.describe('settings (U3, U6, U9)', () => {
 
 test.describe('accessibility audit (M3 exit, N2)', () => {
 	const audit = async (page: Page, what: string, include?: string) => {
-		let axe = new AxeBuilder({ page }).withTags([
-			'wcag2a',
-			'wcag2aa',
-			'wcag21a',
-			'wcag21aa',
-			'wcag22aa'
-		]);
+		let axe = wcag(page);
 		if (include) axe = axe.include(include);
 		// The currency lists built ahead: inert until opened, and audited then.
 		axe = axe.exclude('.panel.closed');
@@ -643,14 +636,20 @@ for (let part = 0; part < GRID_PARTS; part++) {
 					const unseen = new Set(own);
 					const last = own.at(-1)!;
 					// A later part jumps to its first card. The cards made around it take their own
-					// heights, which can move it: brought back to the top until it stays there.
+					// heights, which can move it: brought back to the top until they are all made (on a
+					// busy machine, long after those in view) and it stays there.
 					let y = 0;
 					if (part > 0) {
-						const until = performance.now() + 5000;
+						const above = () =>
+							[...box.querySelectorAll<HTMLElement>('.grid > li.slot')].some((li) => {
+								const { bottom } = li.getBoundingClientRect();
+								return bottom <= v.top && bottom > v.top - 2 * box.clientHeight;
+							});
+						const until = performance.now() + 30_000;
 						for (let still = 0; still < 5 && performance.now() < until;) {
 							const off = own[0]!.getBoundingClientRect().top - v.top;
 							box.scrollTop += off;
-							still = Math.abs(off) < 1 ? still + 1 : 0;
+							still = Math.abs(off) < 1 && !above() ? still + 1 : 0;
 							await frame();
 						}
 						y = box.scrollTop;

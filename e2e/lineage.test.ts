@@ -2,31 +2,35 @@ import { expect, test, type Locator } from '@playwright/test';
 import { stubLiveRates } from './helpers.js';
 
 /**
- * Only what is near the view is drawn: scrolls down the timeline until a button named `name`
+ * Only what is near the view is drawn: scrolls along the timeline until a button named `name`
  * is there, in one call to the page. The timeline draws half a view above what is in view and
  * a view below, so steps of 1.4 views leave nothing out; each waits two frames for the drawing.
+ * From today back, as most of what is looked for is recent, or from the `start` for older money.
  */
-async function reveal(dialog: Locator, name: RegExp) {
+async function reveal(dialog: Locator, name: RegExp, from: 'start' | 'today' = 'today') {
 	// Not a card's coverage lines, also a .timeline, in a flyout still closing.
 	const found = await dialog.locator('.viewport > .timeline').evaluate(
-		async (el, [source, flags]) => {
-			const pattern = new RegExp(source!, flags);
+		async (el, { source, flags, back }) => {
+			const pattern = new RegExp(source, flags);
 			const frames = () =>
 				new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 			const there = () =>
 				[...el.querySelectorAll('[aria-label]')].some((b) =>
 					pattern.test(b.getAttribute('aria-label')!)
 				);
-			el.scrollTo(0, 0);
+			el.scrollTo(0, back ? el.scrollHeight : 0);
 			await frames();
 			while (!there()) {
-				if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) return false;
-				el.scrollBy(0, el.clientHeight * 1.4);
+				const end = back
+					? el.scrollTop <= 0
+					: el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+				if (end) return false;
+				el.scrollBy(0, el.clientHeight * (back ? -1.4 : 1.4));
 				await frames();
 			}
 			return true;
 		},
-		[name.source, name.flags]
+		{ source: name.source, flags: name.flags, back: from === 'today' }
 	);
 	expect(found, `${name} in the timeline`).toBe(true);
 	const target = dialog.getByRole('button', { name });
@@ -274,7 +278,7 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	await dialog.getByRole('searchbox').fill('Babylonian shekel');
-	const label = await reveal(dialog, /Parthian drachm followed Babylonian shekel/);
+	const label = await reveal(dialog, /Parthian drachm followed Babylonian shekel/, 'start');
 	await expect(label).toBeVisible();
 	// The shekel's, and any other regional successor in its family.
 	await expect(dialog.locator('path.branch.dotted').first()).toBeAttached();

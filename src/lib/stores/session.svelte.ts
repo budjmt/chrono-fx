@@ -14,6 +14,7 @@ import {
 	loadDetails as defaultLoadDetails,
 	loadSummary as defaultLoadSummary
 } from '#lib/data/loader.js';
+import type { LiveRatesResult } from '#lib/data/rates/live.js';
 import { readSavedRates, saveRates } from '#lib/data/rates/saved.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
 import type { AssetPack } from '#lib/domain/assets.js';
@@ -226,16 +227,23 @@ export class AppSession {
 			return;
 		}
 		const wanted = new Set(Object.keys(this.bundled.rates));
-		try {
-			const live = await this.#deps.loadLiveRates(this.#deps.fetch, {
-				wanted,
-				fallback: this.bundled
-			});
+		// Each provider's as they arrive, so that a slow one holds up only its own.
+		const show = (live: LiveRatesResult, main: boolean) => {
 			this.conv.snapshot = live.snapshot;
 			this.staleRates = new Set(live.stale);
+			if (!main) return;
 			saveRates(store, live);
 			this.ratesNotice = undefined;
 			this.offline = false;
+		};
+		try {
+			const live = await this.#deps.loadLiveRates(this.#deps.fetch, {
+				wanted,
+				fallback: this.bundled,
+				shown: { snapshot: this.conv.snapshot ?? this.bundled, stale: this.staleRates },
+				onArrival: show
+			});
+			show(live, true);
 		} catch {
 			const date = (this.conv.snapshot ?? this.bundled).date;
 			this.offline = !this.#deps.online();
