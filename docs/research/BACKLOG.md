@@ -205,12 +205,12 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
-| [R-167](#r-167) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
 | [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | open       |             |                                              |
 | [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
+| [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | open       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
 
-Next free ID: **R-168**.
+Next free ID: **R-171**.
 
 ---
 
@@ -7461,17 +7461,6 @@ The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks nee
   - **Refused or unread:** Crisis Group's own site (403; its 2010 report was read in ETH Zürich's published copy, its _Abkhazia Today_ of 2006 not at all), the State Department's (403), the CIA's factbooks of 1973 and 1979 (no text came), Law 27/1991 (no answer).
 - **Acceptance:** S1–S5 for each date or link to a state, with a quotation.
 
-<a id="r-167"></a>
-
-### R-167 · Pennsylvania’s paper money below coin, 1781–89
-
-P3 · Suited to: Claude Code · Origin: [R-093](#r-093), 2026-12-25
-
-- **Question:** Bezanson (1951), Appendix Table 4, p. 345, gives Pennsylvania's paper money against coin in scattered months: 1.33 to 5.00 for one in 1781, 3 to 4 in 1782, 1.05 to 3.00 in 1785–86, 1.10 to 1.58 in 1787–89. The app values
-  `X-PAC` by its rated par. Which years should follow the market, at what tier, and is the pound of account that merchants used for sterling the same money? (Table 6, p. 346, has monthly exchange on London, 1780–90.)
-- **Acceptance:** S1–S5.
-- **Source:** a copy is in the user's cache (`.cache/books/`, `bezanson-1951` in cite.ts).
-
 <a id="r-168"></a>
 
 ### R-168 · Belgrade's street rates in _Borba_, July–November 1993 and February 1994
@@ -7493,6 +7482,17 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-014](#r-014), 2026-12-25
   at the end of 1921 against 20.90 Danish kroner (Thorsteinsson 1928, p. 42).
 - **Lead, unread:** Reykjavík's newspapers on timarit.is. Read its robots.txt and terms first.
 - **Acceptance:** S1–S5; enough dated quotations for a yearly average for 1921.
+
+<a id="r-170"></a>
+
+### R-170 · Pennsylvania’s paper money below coin, 1781–89
+
+P3 · Suited to: Claude Code · Origin: [R-093](#r-093), 2026-12-25
+
+- **Question:** Bezanson (1951), Appendix Table 4, p. 345, gives Pennsylvania's paper money against coin in scattered months: 1.33 to 5.00 for one in 1781, 3 to 4 in 1782, 1.05 to 3.00 in 1785–86, 1.10 to 1.58 in 1787–89. The app values
+  `X-PAC` by its rated par. Which years should follow the market, at what tier, and is the pound of account that merchants used for sterling the same money? (Table 6, p. 346, has monthly exchange on London, 1780–90.)
+- **Acceptance:** S1–S5.
+- **Source:** a copy is in the user's cache (`.cache/books/`, `bezanson-1951` in cite.ts).
 
 <a id="r-167"></a>
 
