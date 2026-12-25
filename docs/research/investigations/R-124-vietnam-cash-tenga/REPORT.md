@@ -587,3 +587,26 @@ Read on the page images.
 - **Still empty:** 1881 (Saigon before, Haiphong after) and 1930–31. The _Annuaire statistique de l'Indochine_ for 1930–31 was searched (text layer) and has no rate for the string.
 - **Nothing dated found** in the _Annals of the Propagation of the Faith_, vol. 18 (1857), _Annali_, vols. 24 and 44, Veuillot (1861), _Mission de la Cochinchine et du Tonkin_ (1858), _Das Christenthum in Tonkin und Cochinchina_ (1861), Girard (1859) or Bizemont (1884), all in the text layer.
 - **Kokand before 1841:** the _Aziatskii vestnik_ (1826) and _Sibirskii vestnik_ (1820, parts 11–12) describe the town and its caravans, but give no value for its tenga.
+
+## Seventeenth pass: Bukhara and Kokand in 1813, and the quan in 1881 (2026-12-25)
+
+Read on the page images, except where marked "text layer".
+
+| Coin | When | Figure | Source | Used |
+| --- | --- | --- | --- | --- |
+| Quan | 1881, "in the ports open to foreign trade" | "one quan-tien (600 zinc cash) is worth a little more than fifteen cents of a dollar"; 400 strings are "equal to sixty Mexican Dollars" | Toda, _Annam and its minor currency_ (1882), pp. 31–32; "Read before the Society on the 15th December, 1881" (the journal's text layer) | 6.67 to the dollar, C |
+| Kokand | early 1813 | "A gold tila of Bokhara sells at Kokan for 150 tangas, the coin of the country, which is a copper coin washed or plated with silver" | Izzet Ullah, transl. Wilson, _Journal of the Royal Asiatic Society_ 7 (1843), p. 326 | 1813, D |
+| Bukhara | April 1813 | "The tila is a small gold coin weighing one miskal, and passes for about twenty-one tangas: the tanga is a silver coin weighing one dirhem" | the same, p. 332 | 1813–19, D |
+| Kokand | 1829–30 | "тилля имѣетъ 20 тенегъ"; the tilla weighs one zolotnik, the tenga ⅞ | Potanin, in TS 384, pp. 277–278 | 1829–40, D |
+| Kokand | 1834 | "gold tillas, equal to about eight rupees in value, and a small silver coin, called a tunkha, nearly equivalent to half a rupee" | Wathen, _Journal of the Asiatic Society of Bengal_ 3 (1834), p. 377 | no |
+
+- **The date at Kokand:** he reached Kashgar on 2 Muharram (January 1813) and Bukhara on 21 April 1813. Henderson's translation of the same journey (1872; text layer) also has 150 and 21.
+- **Bukhara, 1813–19:** the coin of 1813 and that of 1820 are the same khan's, at the same 21 to the tilla, so 1820's 3.42 g is carried back (derived). A dirhem's weight is a little less. This replaces the fourteenth pass's "not used" for these years only; 1785–1812 stays empty.
+- **Kokand, 1813:** 21 × 3.42 g ÷ 150 = 0.48 g of silver (derived).
+- **Kokand, 1814–28:** empty. The plated coin gave way to a silver one worth about seven times as much, and no source found says when.
+- **Kokand, 1829–40:** 1841's 17.4 kopeks are 3.14 g of silver (derived). Potanin's coin sets two limits: 3.73 g if it were pure silver, and 3.35 g by the tilla, if that were pure gold, at 15.7 of silver to one of gold (derived). 3.14 g is within both. His footnote says that the khan often changed the coin's size.
+- **Wathen, not used:** nearly half a rupee is about 5 g of silver, more than the coin weighed. His figures are from pilgrims met at Bombay.
+- **Prices at Bukhara in 1813** (the same article, p. 340): a maund of wheat 15 tenga, of flour 18, of barley 14, of juwar 12, and of fine rice 3 tilla; a charak of meat 1 tenga. The maund is given as 3 maunds 17 seers of Delhi. One year only, and not joined to the prices of 1862–71.
+- **Quan, 1930–31, still empty:** Thiollier's thesis, _Le régime monétaire de l'Indo-Chine française_ (1930), says that the string was rising against the piastre, by scarcity of cash, in Tonkin and northern Annam, and cites the _Moniteur d'Indo-Chine_ of 26 October 1929; it gives no rate. Sourdille's (1932) has only the old 5 strings (both text layer). Gourou, _Le Tonkin_ (1931), can only be borrowed and was not read.
+- **Khiva, 1843–49, still empty:** Gens and Helmersen (1839; text layer) have 28 tenga to the ducat and 8 to the silver rouble, the coin before the change.
+- **A picture of Khiva's silver coin:** none on Commons in its categories for Khiva, Khwarezm or Uzbekistan. Numista's are for non-commercial use.

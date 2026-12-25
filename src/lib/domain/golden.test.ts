@@ -2534,6 +2534,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1871, 'X-FRR', 1 / 0.9, 'C'],
 			[1876, 'MXP', 6.5, 'D'],
 			[1880, 'MXP', 7, 'D'],
+			[1881, 'MXP', 400 / 60, 'C'],
 			[1882, 'MXP', 7.15, 'D'],
 			[1884, 'MXP', 7.3, 'D'],
 			[1888, 'MXP', 6.9, 'D'],
@@ -2544,7 +2545,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(of('X-VNQ', y) / of(id, y), strings, 1e-4);
 			expect(usd('X-VNQ', y), `quan ${y}`).toMatchObject({ tier });
 		}
-		for (const y of [1881, 1930, 1931]) none('X-VNQ', y);
+		for (const y of [1930, 1931]) none('X-VNQ', y);
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
@@ -2629,11 +2630,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
 		none('X-UZB', 1920);
 		none('X-UZV', 1845);
+		none('X-UZQ', 1820); // between the plated coin and the silver one
 		// White at Saigon, Crawfurd's assayed ingot and Meyendorff at Bukhara; grams of silver to the coin.
 		for (const [id, y, grams, tier] of [
 			['X-VNQ', 1819, 12.02, 'C'],
 			['X-VNQ', 1821, 24.04 / 1.9, 'D'],
 			['X-VNQ', 1822, 13.392, 'C'],
+			// Izzet Ullah in 1813: 21 tenga to the tilla at Bukhara, 150 of plated copper at Kokand.
+			['X-UZB', 1813, 3.42, 'D'],
+			['X-UZQ', 1813, (3.42 * 21) / 150, 'D'],
+			['X-UZQ', 1829, 3.14, 'D'],
+			['X-UZQ', 1840, 3.14, 'D'],
 			['X-UZB', 1827, 3.5, 'D'],
 			['X-UZB', 1838, 3.56, 'D']
 		] as const) {

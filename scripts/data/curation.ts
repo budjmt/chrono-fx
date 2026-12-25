@@ -3806,6 +3806,19 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'MXP',
+		ratio: 400 / 60,
+		years: [1881, 1881],
+		tier: 'C',
+		note: 'Derived from 400 strings to 60 Mexican dollars, “a little more than fifteen cents” each, in the ports open to foreign trade. The paper was read in Shanghai in December 1881.',
+		cite: read(
+			'Toda, E. (1882). Annam and its minor currency. Journal of the North-China Branch of the Royal Asiatic Society 17; separate print, p. 32',
+			'https://archive.org/details/toda1',
+			'is worth a little more than fifteen cents of a dollar'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'MXP',
 		ratio: (5.5 + 8.8) / 2,
 		years: [1882, 1882],
 		tier: 'D',
@@ -4247,6 +4260,19 @@ export const FX_PEGS: Peg[] = [
 		cite: sapequesPress(
 			'L’Avenir du Tonkin, 11 September 1939',
 			'Il y a déjà un an et plus qu’il est tombé à quatre cent cinquante sapèques'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'XAG',
+		ratio: 31.1034768 / 3.42,
+		years: [1813, 1819],
+		tier: 'D',
+		note: 'Derived from the 3.42 g of silver of 1820. In April 1813 a traveller found the same khan’s silver coin at about 21 to the gold tilla, as in 1820.',
+		cite: read(
+			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 332',
+			'https://archive.org/details/jstor-25207596',
+			'passes for about twenty-one tangas'
 		)
 	},
 	{
@@ -5027,6 +5053,32 @@ export const FX_PEGS: Peg[] = [
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
 			'5 таньга приравнивались 1 российскому рублю'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'XAG',
+		ratio: 31.1034768 / ((3.42 * 21) / 150),
+		years: [1813, 1813],
+		tier: 'D',
+		note: 'Derived from 150 tenga to the gold tilla of Bukhara, which was about 21 tenga of 3.42 g there: 0.48 g of silver. This was a copper coin plated with silver. The later silver coin was worth about seven times as much.',
+		cite: read(
+			'Izzet Ullah, transl. H. H. Wilson (1843). Travels beyond the Himalaya. Journal of the Royal Asiatic Society 7, p. 326',
+			'https://archive.org/details/jstor-25207596',
+			'A gold tila of Bokhara sells at Kokan for 150 tangas, the coin of the country, which is a copper coin washed or plated with silver'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'XAG',
+		ratio: 31.1034768 / 3.14,
+		years: [1829, 1840],
+		tier: 'D',
+		note: 'Derived from the 17.4 kopeks of 1841, 3.14 g of silver. In 1829–30 the coin weighed 3.73 g, of unknown fineness, and 20 made a gold tilla of 4.27 g, which allows 3.35 g at most. The khan often changed its size.',
+		cite: read(
+			'Записки о Коканском ханстве хорунжего Потанина (1830 год), pp. 277–278, in Туркестанский сборник, vol. 384',
+			'https://archive.org/details/turkestan-collection',
+			'имѣетъ 20 тенегъ'
 		)
 	},
 	{
