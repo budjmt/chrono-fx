@@ -3276,6 +3276,12 @@ Metcalf and Northover's assays; see m0-data-sources. The price part is met by th
 0.89 g; Lyon gives mid-century coins of Wessex and Mercia 1.30 g, but no fineness is given for those years); and 940–972, where Lyon says only that "barely one in ten of the weights of Eadred's coins in BMC exceeds 24-0 grains", and
 the pre-reform 57% is held by the user's decision. Blunt, Lyon and Stewart 1963 gives no weight standards; Naismith 2012 has no open copy.
 
+**846–851, integrated 2026-12-24 by Claude Code** (commit `R-044: Berhtwulf's penny…`): fineness was given after all, in MacKay 2015: “a single coin of Berhtwulf, which tested at 76.1% silver” (p. 130, note 188: “c.846–51”) and “the 75% silver noted by Metcalf and
+Northover for a coin of Berhtwulf”, similar to a Rochester penny of Æthelwulf (p. 118, note 133). At Lyon's 1.30 g that is 0.98 g, D (two coins). It was 1.03 g falling to 0.92 by interpolation.
+
+**What is left, with no open source:** 840–845, interpolated from 1.22 to 0.98 g; and 940–972. For the second, Forbes and Dalladay's c. 950 coins from the Chester area (80.3 and 77.8%) are one region again, as the held 57% is, and there is no median weight for Eadred or
+Eadwig. Metcalf and Northover's articles on the ninth century (_Numismatic Chronicle_ 145, 1985, and 149, 1989) and Naismith (2011, 2012) would settle the first; they are in copyright and a library is needed.
+
 <a id="r-045"></a>
 
 ### R-045 · Frankish deniers: what is left
@@ -6724,7 +6730,7 @@ The Bureau of Statistics’ table (Year Book Australia 2003, table 28.4) has Syd
   [the Global Price and Income History Group's file](https://gpih.ucdavis.edu/files/NS_Wales_food_p_w_1818-1983.xls) of Shergold's prices to seven decimals). Tea, at ten times the price of bread, counts for ten times as much. Clio Infra's note
   names Reinhart as its source, and Reinhart and Rogoff ([2008](https://lauder.wharton.upenn.edu/wp-content/uploads/2015/06/Reinhardt_and_Rogoff_Financial_Crises_NBER_2008.pdf), table AI.1, p. 90) list “Shergold, GPIHG” and “Sidney, food” for 1850 on.
 - **1862–1900 partly explained.** The series changes there (the sum of six prices no longer fits) to the one that table lists as “1861–2007, GFD/WEO”, from Global Financial Data, which is closed and doesn't name its maker.
-- **The Bureau's index.** Worked out in 1912 from “newspapers and government reports”, in four groups: “groceries, dairy products, meat and rent” ([Year Book 1995](https://web.archive.org/web/20170727130148/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995)).
+- **The Bureau's index.** Worked out in 1912 from “newspapers and government reports”, in four groups: “groceries, dairy products, meat and rent” ([Year Book 1995](https://web.archive.org/web/20151226120521/http://www.abs.gov.au/Ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article111995?opendocument&tabname=Summary&prodno=1301.0&issue=1995&num=&view=)).
 - **Checks.** Shergold's six prices, counted alike, move with it in the same year (0.92 over 1851–70, 0.71 over 1872–1900), so its years are right. Against the Macrohistory database's index over 1870–99 it is 4% away on average, Clio Infra's 14%.
 - **£1 in pounds of 1920, before → after:** 1850 1.83 → 1.94; 1855 1.09 → 1.00; 1860 1.21 → 1.43; 1880 1.71 → 2.29; 1890 1.63 → 2.02; 1900 2.35 → 2.40. Years before 1850 move with 1850, by 6%.
 - **Remains, for a new task:** 1818–50 are still Clio Infra's, from New South Wales food prices in the same file, and may be an unweighted sum too. McLean's index for the colonies, 1850–1914 (_Australian Economic History Review_ 39, 1999), would cover more

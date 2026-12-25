@@ -3082,7 +3082,7 @@ notes), which need a decision on scope (spec §2).
   990–1019 (1.55 g) took the heaviest issues throughout, so 1003–1016 was 15–23% too heavy. The weighed and assayed coins are
   different ones, and Winchester struck heavier than most mints in some issues. Crux and Last Small Cross weren't
   assayed: they take Long Cross's and Helmet's silver. 1088–1152 keeps the one assayed penny of William I. 797–839 is 1.22 g:
-  1.36 g in Kent (Lyon 1969, p. 213, "about 21 grains"; British Numismatic Society, free PDF, figures as facts) at Wessex's "c.90%" (MacKay 2015, p. 131).
+  1.36 g in Kent (Lyon 1969, p. 213, "about 21 grains"; British Numismatic Society, free PDF, figures as facts) at Wessex's "c.90%" (MacKay 2015, p. 131). 846–851 is 0.98 g: 1.30 g (Lyon 1969, p. 213) at 75–76.1%, two coins of Berhtwulf (MacKay 2015, pp. 118 and 130), D.
 - **D'Avenel's Paris prices are in livres (R-046):** the reason given for leaving them out was wrong. His tables print the old
   money ("prix en monnaie de l'époque") beside his francs (_Histoire économique de la propriété_, vol. IV, archive.org
   `histoireconomi04avenuoft`). Nine beef rows of the database equal the old price exactly (Paris 1680, "5 s." for 489 g,

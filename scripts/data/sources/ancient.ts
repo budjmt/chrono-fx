@@ -5908,7 +5908,7 @@ const PENNY_STANDARDS: Standard[] = [
 		'naismith-2010'
 	),
 	// R-044: weight and fineness from different studies, so D. The fineness is Wessex's "before 840";
-	// 840–851 are interpolated down to Burgred's, as the debasement's start isn't dated.
+	// 840–845 are interpolated, as the debasement's start isn't dated.
 	penny(
 		[797, 839],
 		1.36,
@@ -5923,6 +5923,30 @@ const PENNY_STANDARDS: Standard[] = [
 			book('mackay-2015', 131, ['a typical silver content of', 'c.90% has been noted before 840'])
 		],
 		'lyon-1969'
+	),
+	// Two tested coins of Berhtwulf, and a penny of Æthelwulf's from Rochester "similar" to them; D.
+	penny(
+		[846, 851],
+		1.3,
+		[0.75, 0.761],
+		'D',
+		'Berhtwulf of Mercia, from two tested coins',
+		[
+			book('lyon-1969', 213, [
+				'The mid ninth-century coins of the kings of Wessex and Mercia',
+				'have median weights in the region of 20 grains (1-30 g.)'
+			]),
+			book(
+				'mackay-2015',
+				118,
+				'the 75% silver noted by Metcalf and Northover for a coin of Berhtwulf'
+			),
+			book('mackay-2015', 130, [
+				'a single coin of Berhtwulf, which tested at 76.1% silver',
+				'c.846–51'
+			])
+		],
+		'mackay-2015'
 	),
 	penny(
 		[852, 865],
