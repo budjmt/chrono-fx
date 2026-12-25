@@ -3320,6 +3320,8 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   the US dollar in 1968–70. The West Indian dollar starts on 1 August 1951 (the currency board's report). The sources are official texts and central banks'
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
+- **The Cape's prices moved a year (2026-12-24, R-007):** Clio Infra's run for South Africa, 1653–1911, now stands one year later (`sources/cape-prices.ts`), as its
+  source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred.
 - **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 33 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of
   1986–91 and the gaps of 1992–94; C, and D for 1990, 1993 and 1994. A parallel market began in late 1985, and by 1988 the IMF had "a much larger share of
   transactions" at its rate. 1992 is the IMF staff's own average; the other years are worked out from dated rates, 1990 and 1993 by interpolation.

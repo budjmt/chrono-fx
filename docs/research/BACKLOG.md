@@ -458,7 +458,9 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   1912 now follows Beijing's, at D.
 - **Colombia 1902: in doubt.** Pardo's index for Bogotá, in paper pesos, rises 318% (Meisel 1994, p. 167). Ours falls 29%, and is probably in coin (inference).
   It stays at D, with the doubt in its note.
-- **South Africa 1902:** Clio's run looks a year early. The correction is the user's to decide.
+- **South Africa 1902: a year early in Clio Infra.** Clio credits 1653–1912 to De Zwart. Its changes match his Cape basket (GPIH, 1837–1913) one year later:
+  the correlation over 1840–1908 is 0.97, against 0.14 unmoved. 1653–1911 now stand a year later, and 1652 is dropped. 1903, the year of the large
+  move, is D. Before 1837 the move is inferred.
 - **Still open:** a second series for Thailand 1913, 1920 and 1931, Cuba 1932, Venezuela 1921, Colombia 1902, 1921 and 1930, and Greece 1902. They stay at D.
 
 <a id="r-008"></a>

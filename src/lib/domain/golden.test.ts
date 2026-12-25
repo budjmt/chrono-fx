@@ -7563,6 +7563,13 @@ describe('golden: prices from yearbooks and national offices (2026-12-24)', () =
 		expect(tier('CO', 1902)).toBe('D');
 	});
 
+	it('has the Cape’s prices a year later than Clio Infra (R-007)', () => {
+		const s = history.cpi.ZA!;
+		expect(s.start).toBe(1653);
+		near(at('ZA', 1654)! / at('ZA', 1653)!, 36.9077 / 36.5503, 1e-4);
+		expect([tier('ZA', 1902), tier('ZA', 1903), tier('ZA', 1904)]).toEqual(['C', 'D', 'C']);
+	});
+
 	it('takes Iran, Burma and Belgium back before the war (R-018)', () => {
 		near(at('IR', 1948)! / at('IR', 1937)!, 7.75, 1e-4);
 		near(at('MM', 1948)! / at('MM', 1931)!, 360 / 112, 1e-4);

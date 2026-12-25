@@ -216,6 +216,7 @@ import {
 	YEARBOOK_CPI,
 	type YearbookCpi
 } from './sources/un-yearbooks.js';
+import { moveCapePrices } from './sources/cape-prices.js';
 import { china1912, polandOccupied } from './sources/city-prices.js';
 import { imfPars } from './sources/imf-par.js';
 
@@ -2919,6 +2920,7 @@ async function main() {
 			joinRuns(e, base);
 		}
 		if (e === 'CN') china1912(base);
+		if (e === 'ZA') moveCapePrices(base);
 		if (e === 'MU') joinRuns(e, base);
 		if (splits.length)
 			curatedBreaks.set(
