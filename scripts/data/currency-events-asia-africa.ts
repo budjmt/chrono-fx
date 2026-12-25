@@ -1749,6 +1749,18 @@ const ASIA: OfficialEvent[] = [
 		asia('15 March 1942 -August 1944 hard peg; 1 Japanese military rupee (= 1 Japanese yen)'),
 		b('huff-2020', 85, 'set a unit of the prevailing currency equal to one yen')
 	),
+	on(
+		'X-XOP',
+		'1943',
+		'peg',
+		'B',
+		[0.1, 'JPY'],
+		'Japan officially fixed its occupation currencies to the yen and to one another: two of these shillings to the yen, so 10 yen to the pound. Exchange between them was restricted.',
+		asia(
+			'were not officially all pegged to one another and to the yen until 1943, when the rate was established at 1 Japanese yen',
+			'1 Thai baht = 2 Japanese Oceanic shillings'
+		)
+	),
 	// China
 	on(
 		'X-CNU',

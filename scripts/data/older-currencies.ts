@@ -1674,21 +1674,23 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		// R-136: the Japanese government's pound for occupied Oceania. No source gives its value.
+		// R-136: the Japanese government's pound for occupied Oceania, put in place of the Australian
+		// pound at par (FX_PEGS, curation.ts).
 		id: 'X-XOP',
 		name: 'Japanese government-issued Oceanian pound',
 		aliases: [
 			'Japanese invasion money',
 			'Oceania',
-			'Guam',
 			'Gilbert Islands',
+			'Ocean Island',
+			'Banaba',
 			'Solomon Islands',
 			'New Guinea',
-			'Palau',
-			'Caroline Islands',
-			'Mariana Islands'
+			'Nauru'
 		],
-		issuers: ['PG', 'SB', 'KI', 'GU', 'PW', 'FM', 'MP', 'NR'],
+		// Not Guam, Palau, Micronesia or the Northern Marianas, which Wikipedia names: they used the yen
+		// (Schuler 2005; the US National Park Service for Guam).
+		issuers: ['PG', 'SB', 'KI', 'NR'],
 		region: 'oceania',
 		years: [1942, 1945],
 		economy: 'AU',

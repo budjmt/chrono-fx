@@ -8153,6 +8153,34 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	{
+		// R-038: the unit of account. A copper coin of 1 mon was 10 of these (multiples.ts).
+		id: 'X-JPC',
+		to: 'JPY',
+		ratio: 10_000,
+		years: [1871, 1891],
+		tier: 'C',
+		note: 'Derived from a fixed rate: 10,000 mon to the ryō by the order of 1869, and one ryō to the yen in 1871. This is the mon as a unit of account. Coins passed for other amounts: a copper coin of 1 mon was reckoned at 10 mon, and one of 100 mon at 80.',
+		cite: book('fujimoto-2022', 72, [
+			'従来価位とは、1869年、1 両を10貫文とする公定相場',
+			'新貨条例は1 両を1 円としたから、1 円＝鉄銭10貫文となり',
+			'旧称では1 枚80文'
+		])
+	},
+	{
+		// 1942 only, as for Burma's and Java's occupation notes: the par is given for the changeover
+		// (the peg to the yen ran to 1945), and nothing found says what the notes bought later.
+		id: 'X-XOP',
+		to: 'X-AUP',
+		ratio: 1,
+		years: [1942, 1942],
+		tier: 'C',
+		note: 'At par with the Australian pound: the rate set by the Japanese occupation authorities when they put their notes in its place, not a market rate. Exchange into yen was restricted in practice. No source found says what the notes were worth in trade, then or later in the occupation.',
+		cite: doc('schuler-australia-2005', [
+			'Oceanic shillings were substituted for Australian pounds at 20 Oceanic shillings = 20 Australian shillings',
+			'Convertibility into Japanese yen was in practice restricted.'
+		])
+	},
+	{
 		id: 'X-MYD',
 		to: 'GBP',
 		ratio: 60 / 7,

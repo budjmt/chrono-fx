@@ -125,7 +125,7 @@ const EVENTS = [
 		doc('bob-fx-chronology', ['Pula introduced and pegged to the USD, at P1=USD1.15'])
 	),
 	// R-024 (2026-12-17, by the user's decision): the mon's official rate to the ryō, shown on its
-	// line only. The mon has no conversion, since its market rate floated (R-038).
+	// line only. The mon converts at the market's rate (EDO_MON, sources/ancient.ts).
 	event(
 		{
 			currency: 'X-JPC',
@@ -133,7 +133,7 @@ const EVENTS = [
 			kind: 'peg',
 			rate: 4000,
 			against: 'X-JPR',
-			text: 'The shogunate set the official rate at 4,000 copper mon (and 50 monme of silver) to the gold ryō. The market rate floated; the app shows the mon without converting it.',
+			text: 'The shogunate set the official rate at 4,000 copper mon (and 50 monme of silver) to the gold ryō. The market rate floated; the app converts the mon by it.',
 			tier: 'B'
 		},
 		wiki(
@@ -148,13 +148,25 @@ const EVENTS = [
 			kind: 'peg',
 			rate: 4000,
 			against: 'X-JPR',
-			text: 'The official rate was restated at 4,000 copper mon to the ryō, with silver raised to 60 monme. The market rate floated; the app shows the mon without converting it.',
+			text: 'The official rate was restated at 4,000 copper mon to the ryō, with silver raised to 60 monme. The market rate floated; the app converts the mon by it.',
 			tier: 'B'
 		},
 		wiki(
 			'Ryō (Japanese coin)',
 			'In 1700 the official exchange rate was adjusted to 1 ryō equal to 60 monme silver (225 grams) or 4000 brass coins.'
 		)
+	),
+	event(
+		{
+			currency: 'X-JPC',
+			date: '1869-08-17',
+			kind: 'peg',
+			rate: 10_000,
+			against: 'X-JPR',
+			text: 'The new government set the official rate at 10,000 mon to the gold ryō. Money-changers went on dealing at their own rates.',
+			tier: 'A'
+		},
+		doc('dajokan-nisshi-1869-81', ['天下一般銭相場、金一両ニ付十貫文ニ、御定ニ相成候間'])
 	),
 	event(
 		{

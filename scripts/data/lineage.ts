@@ -2886,10 +2886,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The kuruş took over as the unit of account: “Later after 1687 the kuruş became the main unit of account, replacing the akçe.” and “One-Hundred and twenty akçes equalled one kuruş.” The 120 was a reckoning, fixed by the grand vizier Kara Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia, “Akçe”: “Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup”), so the app converts both by their silver, not through this link (R-041).'
 	}),
-	link('X-JPC', 'JPY', '1871-06-27', 1000, 'C', {
-		...WIKI('Japanese mon (currency)', '2026-12-10'),
+	link('X-JPC', 'JPY', '1871-06-27', 10_000, 'C', {
+		...OFFICIAL(
+			'X-JPC → JPY',
+			book('fujimoto-2022', 72, [
+				'従来価位とは、1869年、1 両を10貫文とする公定相場',
+				'新貨条例は1 両を1 円としたから、1 円＝鉄銭10貫文となり'
+			]),
+			72
+		),
 		informational: true,
-		note: 'The yen’s rin took over the mon’s place, at rates set by each coin’s metal: “Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen).” Before then the mon was officially 4,000 to the ryō (“4000 mon = 16 shu = 4 bu = 1 ryō”), but its market rate floated, so the app shows the mon without converting it.'
+		note: 'An order of 1869 set the mon at 10,000 to the ryō, and the New Currency Act of 1871 made one ryō one yen, so 100 mon became one sen. That is the unit of account. The old coins were valued by their metal from 28 January 1872: a copper coin of 1 mon at 1 rin (a thousandth of a yen), a brass one of 4 mon at 2 rin, and one of 100 mon at 8 rin. Each currency converts by its own value, not through this link.'
 	}),
 	// R-093: a US dollar before 1792 is the Spanish dollar it was defined by, valued with US
 	// prices; the coin keeps its silver after 1792 (LineageLink.pricesForward).
@@ -3645,6 +3652,17 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Japanese government–issued currency in the Dutch East Indies', '2026-12-20'),
 		informational: true,
 		note: 'From 11 March 1942 “the only valid currency in the region were military banknotes and existing colonial guilder”; the occupiers “had begun replacing the pre-war currency at par”. The guilder went on in Dutch hands and came back in 1946.'
+	}),
+	link('X-AUP', 'X-XOP', '1942', 1, 'B', {
+		...OFFICIAL(
+			'X-AUP → X-XOP',
+			doc(
+				'schuler-australia-2005',
+				'Oceanic shillings were substituted for Australian pounds at 20 Oceanic shillings = 20 Australian shillings'
+			)
+		),
+		informational: true,
+		note: 'In Nauru and the Gilbert Islands, the Japanese occupation authorities put their own notes in the Australian pound’s place, shilling for shilling (Schuler 2005). They also issued them in the parts of New Guinea and the Solomon Islands they held. The Australian pound went on in the rest of New Guinea. It was used in the Gilberts from November 1943, and in New Guinea, Nauru and the Solomons from 1945. Each converts by its own value, not through this link.'
 	}),
 	link('X-SAN', 'SAR', '1928-01-22', 1, 'D', {
 		...WIKI('Saudi riyal', '2026-12-21'),

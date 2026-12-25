@@ -13756,12 +13756,13 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 		]
 	},
 	'X-XOP': {
-		text: 'Japanese authorities, during the occupation of Pacific islands',
+		text: 'Japanese authorities, during the occupation of New Guinea, the Solomon Islands, the Gilbert Islands and Nauru',
 		cites: [
-			wiki(
-				'Japanese government–issued Oceanian pound',
-				'The currency was issued in the occupied territories of Guam, Gilbert Islands and Ocean Island'
-			)
+			doc('schuler-australia-2005', [
+				'Japanese forces conquered New Guinea during the Second World War.',
+				'Japanese forces conquered part of Solomon Islands during the Second World War and introduced occupation currency there',
+				'Oceanic shillings were substituted for Australian pounds at 20 Oceanic shillings = 20 Australian shillings'
+			])
 		]
 	},
 	'X-CZB': {

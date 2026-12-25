@@ -253,7 +253,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	{
 		licence: '© Kurt Schuler, 2005: printing for personal use only; facts cited, with short quotes',
 		read: 'The page itself: “This paper may be printed out for personal use by individuals, but may not otherwise be reproduced”',
-		ids: ['event-schuler']
+		ids: ['event-schuler', 'lineage-schuler-australia-2005']
 	},
 	{
 		licence:
@@ -633,6 +633,13 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'The page’s footer',
 		'lineage-acoriano-oriental-2023'
 	),
+	{
+		licence:
+			'Public-domain text; the transcription is CC BY-NC-ND 4.0 (figure cited as a fact, with a short quote)',
+		read: 'The page’s footer',
+		ids: ['event-dajokan-nisshi-1869-81']
+	},
+	noTerms('The museum’s PDF, which states none', 'lineage-fujimoto-2022'),
 	copyright('Political Geography Now', 'The page’s footer', 'polgeonow-2015'),
 	{
 		licence: 'Encyclopædia Iranica; figures cited as facts',

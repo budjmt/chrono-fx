@@ -84,6 +84,8 @@ To the Statistics Office. Fill in the sender before sending.
 
 ### 5. Kobe University RIEB, Early Modern Database (drafted 2026-12-10)
 
+Since 2026-12-25 the mon converts from a printed table (Shimbo 1976), not from this database, so the request no longer decides whether it can.
+
 To the Research Institute for Economics and Business Administration, Kobe University (the Early Modern Database
 project). Fill in the sender before sending.
 

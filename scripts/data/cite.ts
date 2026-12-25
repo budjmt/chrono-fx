@@ -2043,6 +2043,25 @@ export const DOCS: Record<
 		html: true
 	},
 	// The chōgin's issues and the end of silver money in 1868 (R-038).
+	// The mon's official rate of 1869 and the coins' values to 1872 (R-038).
+	'dajokan-nisshi-1869-81': {
+		citation: 'Dajōkan nisshi (Council of State gazette), Meiji 2, no. 81, 10 July 1869 (lunar)',
+		url: 'https://nisshifull.boshinjls.net/m20081/',
+		text: 'https://nisshifull.boshinjls.net/m20081/',
+		html: true
+	},
+	'coin-walk-nenpyo': {
+		citation: 'Coin Walk, year table of the Edo period’s money and prices',
+		url: 'https://coin-walk.site/J063.htm',
+		text: 'https://coin-walk.site/J063.htm',
+		html: true
+	},
+	'coin-walk-senka': {
+		citation: 'Coin Walk, “銭貨の品位” (the values of copper and iron coins)',
+		url: 'https://coin-walk.site/Z025.htm',
+		text: 'https://coin-walk.site/Z025.htm',
+		html: true
+	},
 	'jawiki-chogin': {
 		citation: 'Wikipedia (Japanese), “Chōgin” (丁銀)',
 		url: 'https://ja.wikipedia.org/wiki/%E4%B8%81%E9%8A%80',
@@ -4565,6 +4584,13 @@ export const BOOKS = {
 		url: 'https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/historia-economica/inflacion-espana--indice-precios-consumo--18302012.html',
 		file: '.cache/books/maluquer-2013.pdf',
 		offset: 1
+	},
+	'fujimoto-2022': {
+		citation:
+			'Fujimoto, E. (2022). Yūsei hakubutsukan no shūzō hansatsu-tō ni tsuite. Yūsei hakubutsukan kenkyū kiyō 13, 66–81',
+		url: 'https://www.postalmuseum.jp/publication/research/research_13_07.pdf',
+		file: '.cache/books/fujimoto-postal-13.pdf',
+		offset: -65
 	},
 	'huff-2020': {
 		citation:

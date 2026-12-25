@@ -145,6 +145,11 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on Venezuela’s parallel market, as DolarToday and EnParaleloVzla publish it, because the other sources give only the official rate. Used for up to 30 days from the figure’s own date; after that the official rate is shown.'
 	},
+	'event-dajokan-nisshi-1869-81': {
+		group: 'lineage',
+		tier: 'A',
+		context: 'The order of 17 August 1869 that set the Japanese mon at 10,000 to the gold ryō.'
+	},
 	'event-mof-japan': {
 		group: 'lineage',
 		tier: 'A',
@@ -1071,6 +1076,48 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The Ottoman akçe by its pure silver, 1327–1687: 1.15–1.20 g to 1443, cut in steps to 0.73 g by 1491, 0.68 g from 1566, 0.38 g after the debasement of 1586 and 0.23 g from 1669, each figure held until the next. Before 1586 Pamuk’s figures come mostly from coins’ weights (C); the standards of 1600, 1618, 1624 and 1640 come from mint records (B), and 1624’s low of about 0.13 g is rated D. The kuruş by its silver, 1690–1843, from 15.6 g down to 0.53 g in 1831 (B), taking in Panzac’s assays. Karaman and Pamuk’s yearly table (2016), which may only be used as a check, agrees at the points.'
+	},
+	'shimbo-1976': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Japanese copper mon, 1733 and 1736–1867: Edo’s market rate to the gold ryō, the middle of each year’s highest and lowest, valued by the gold in the ryō’s koban. Osaka’s rate for 1851, 1856, 1865 and 1866, when Edo’s isn’t recorded (D).'
+	},
+	'coin-walk-nenpyo': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Japanese mon, most years of 1694–1732, and 1734–1735: Edo’s market rate to the gold ryō, the middle of each year’s lowest and highest. It joins the later series exactly, so C from 1719. In 1710–1718 the ryō is the light gold coin of 1710.'
+	},
+	'kamiki-1985': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The Japanese mon before the koban: gold prices in cash, mostly of Kyoto and Osaka, in 23 years or groups of years from 1432 to 1543 (D) and eight from 1549 to 1590 (E). Other years of 1336–1540 take the level it states, about 3,000 mon to the ryō (E). The ryō was a weight of gold, 4.5 monme, and its fineness is assumed.'
+	},
+	'dokushi-biyo-1938': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Japanese mon, most years of 1625–1693 and five of 1704–1713: the price of cash in silver, turned into ryō at the year’s price of gold where one is recorded, and otherwise at the usual one, 60 monme. In 1622 and 1628, also gold coins changed into cash; in 1556, 1572, 1593 and 1598, gold by weight (E).'
+	},
+	'iwahashi-1998': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Japanese mon in most years of 1605–1624 and in 1639: Kyoto’s price of silver in worn copper cash, turned into ryō at the year’s price of gold in silver, recorded or taken from the years around it.'
+	},
+	'takekoshi-1920': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Japanese mon in 1663 and 1669, from the prices of gold and cash in silver. It also confirms 21 years of Osaka’s cash prices, and that two light ryō of 1710 made one new ryō.'
+	},
+	'kokusei-soran-1927': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Japanese mon, 1868–1870: Tokyo’s market rate to the gold ryō, the middle of the highest and lowest of the few days quoted in each year.'
 	},
 	'jawiki-koban': {
 		group: 'fx',

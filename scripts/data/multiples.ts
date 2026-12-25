@@ -194,6 +194,37 @@ const ATTIC = wiki('Attic talent', 'An Attic talent is equivalent to 60 minae, 6
 /** Tobacco's hundredweight was 100 pounds, not 112. */
 const TOBACCO_CWT = HSUS(1166, 'except for tobacco where it equals 100');
 
+/**
+ * An old Japanese coin in mon of account (R-038): from the order of June 1868, by the 12 iron mon of a
+ * copper coin; from 1872 by the tariff of 28 January 1872 (19 December of the lunar 1871). Before 1868
+ * the values changed too often to list. The iron coins are left out: a sixteenth of a rin from 1872.
+ */
+const meijiCoin = (name: string, also: string[], before: number, after: number, rin: string) => ({
+	name,
+	plural: `${name}s`,
+	also,
+	values: [
+		{
+			from: 1868,
+			to: 1871,
+			value: before,
+			tier: 'B' as const,
+			basis: 'its official value in mon of account, by the order of June 1868',
+			cite: book('fujimoto-2022', 72, [
+				'宝一文銅銭（通用鉄銭12文）8 枚＝寛永通宝真鍮四文銭（同24文）4 枚＝文久永寶銅四文銭（同',
+				'すなわち、百文＝96文である'
+			])
+		},
+		{
+			from: 1872,
+			value: after,
+			tier: 'B' as const,
+			basis: 'its official value in mon of account, by the tariff of January 1872',
+			cite: doc('coin-walk-senka', ['明治４年１２月に明治政府が銭貨の品位を改定した', rin])
+		}
+	]
+});
+
 /** One value, from one source, for the whole of the currency's life. */
 const always = (value: number, tier: Tier, basis: string, cite: Citation) => [
 	{ value, tier, basis, cite }
@@ -1684,7 +1715,11 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					'1 kan literally denotes a stringful of mons, and generally contained 1000 mon.'
 				)
 			)
-		}
+		},
+		meijiCoin('copper 1-mon coin', ['寛永通宝銅一文銭'], 12, 10, '１厘'),
+		meijiCoin('brass 4-mon coin', ['寛永通宝真鍮四文銭'], 24, 20, '２厘'),
+		meijiCoin('Bunkyū 4-mon coin', ['文久永宝'], 16, 15, '２枚で３厘'),
+		meijiCoin('Tenpō 100-mon coin', ['天保通宝', 'tenpō tsūhō', 'tenpo tsuho'], 96, 80, '８厘')
 	]
 };
 

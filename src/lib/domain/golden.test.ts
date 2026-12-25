@@ -5312,10 +5312,164 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-IEO', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'E' });
 	});
 
-	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {
+	it('converts the mon at Edo’s market rate to the ryō, 1733 and 1736–1867, not through its 1871 link', () => {
 		const l = history.lineage.find((x) => x.from === 'X-JPC' && x.to === 'JPY')!;
-		expect(l).toMatchObject({ ratio: 1000, date: '1871-06-27', informational: true });
-		expect(run(1000, 'X-JPC', 1850, 'JPY', 1900, 'cti').ok).toBe(false);
+		expect(l).toMatchObject({ ratio: 10_000, date: '1871-06-27', informational: true });
+		// Shimbo 1976, Table 1, column E: mon to the ryō in Edo (C).
+		for (const [year, mon] of [
+			[1733, 5020],
+			[1736, 2840],
+			[1759, 4400],
+			[1761, 4143],
+			[1805, 6710],
+			[1867, 8298]
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r).toMatchObject({ tier: 'C' });
+		}
+		// Column C, Osaka's, where Edo has none (D).
+		for (const [year, mon] of [
+			[1851, 6577],
+			[1856, 6715],
+			[1865, 6502],
+			[1866, 8167]
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+		expect(history.fx['X-JPC']!.anchors).toHaveLength(298);
+	});
+
+	it('takes the mon at Edo’s rate from 1694 and by Osaka’s silver prices from 1626 (R-038)', () => {
+		// Coin Walk's year table, the middle of lowest and highest: C from 1719, where it joins Shimbo's.
+		for (const [year, mon, tier] of [
+			[1694, 4800, 'D'],
+			[1700, 3710, 'D'],
+			[1719, 4999, 'C'],
+			[1732, 5222.5, 'C'],
+			[1734, 5060, 'C'],
+			[1735, 4687.5, 'C']
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r).toMatchObject({ tier });
+		}
+		// 1714–18 are quoted in the light ryō of 1710: 2.5 monme at 84.3%, against 4.76 at 86.8%.
+		const light = (2.5 * 84.3) / (4.76 * 86.8);
+		for (const [year, mon] of [
+			[1710, 2000],
+			[1714, 3060],
+			[1717, 2817],
+			[1718, 2658.5]
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), year < 1714 ? 1 : light, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+		// Silver monme to the ryō over monme to 1,000 mon; 60 where the ryō's price isn't recorded.
+		for (const [year, mon] of [
+			[1626, 3582],
+			[1605, 5911],
+			[1608, 5339],
+			[1609, 3865],
+			[1612, 3400],
+			[1613, 3221],
+			[1618, 4013],
+			[1622, 3874.5],
+			[1628, 3548.5],
+			[1639, 3750],
+			[1704, 3958],
+			[1713, 3565],
+			[1635, 2400],
+			[1645, 5204],
+			[1650, 3944],
+			[1663, 3733],
+			[1684, 4286],
+			[1693, 4800]
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+		// Years without a quotation stay empty.
+		for (const year of [1601, 1604, 1607, 1619, 1664, 1682, 1690, 1703, 1711, 1716])
+			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
+	it('values the mon before the koban by a weight of river gold (R-038)', () => {
+		// 4.5 monme (4.4 from 1550) of 3.75 g at 87.6%, 82% from 1549: Kamiki's Table 4 (D to 1543, then E), and his
+		// level of 3,000 in the years between (E).
+		for (const [year, mon, monme, tier] of [
+			[1336, 3000, 4.5, 'E'],
+			[1400, 3000, 4.5, 'E'],
+			[1432, 2750, 4.5, 'D'],
+			[1452, 3000, 4.5, 'D'],
+			[1500, 3000, 4.5, 'E'],
+			[1537, 3130, 4.5, 'D'],
+			[1543, 2580, 4.5, 'D'],
+			[1569, 1400, 4.4, 'E'],
+			[1572, 2000, 4.4, 'E'],
+			[1593, 3450, 4.4, 'E'],
+			[1598, 10_000, 4.4, 'E']
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'XAU', year, 'cti');
+			near(amount(r) * OZ, monme * 3.75 * (year < 1549 ? 0.876 : 0.82), 1e-3);
+			expect(r).toMatchObject({ tier });
+		}
+		// Not carried across the fall of the 1540s, nor to the koban.
+		for (const year of [1545, 1560, 1580, 1596, 1601])
+			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
+	it('takes the mon at Tokyo’s market rate in 1868–70, then at 10,000 to the yen, as a unit of account (R-038)', () => {
+		// The middle of the highest and lowest of a few days' quotations (Table 373): D.
+		for (const [year, mon] of [
+			[1868, 10_200],
+			[1869, 10_866],
+			[1870, 10_494]
+		] as const) {
+			const r = run(mon, 'X-JPC', year, 'X-JPR', year, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+		for (const year of [1871, 1880, 1891]) {
+			const r = run(10_000, 'X-JPC', year, 'JPY', year, 'cti');
+			near(amount(r), 1, 1e-5);
+			expect(r).toMatchObject({ tier: 'C' });
+		}
+		// So it moves with the yen's prices, and reaches the present.
+		near(
+			amount(run(10_000, 'X-JPC', 1880, 'JPY', 2020, 'cti')),
+			amount(run(1, 'JPY', 1880, 'JPY', 2020, 'itc')),
+			1e-4
+		);
+		// Coins parted from the unit: a copper coin of 1 mon was 10, so a thousandth of a yen.
+		const coins = byId.get('X-JPC')!.multiples!;
+		const at = (name: string) => coins.find((c) => c.name === name)!.values.map((v) => v.value);
+		expect(at('copper 1-mon coin')).toEqual([12, 10]);
+		expect(at('brass 4-mon coin')).toEqual([24, 20]);
+		expect(at('Bunkyū 4-mon coin')).toEqual([16, 15]);
+		expect(at('Tenpō 100-mon coin')).toEqual([96, 80]);
+	});
+
+	it('takes Japan’s occupation pound for Oceania at par with the Australian pound, in 1942 only', () => {
+		const r = run(1, 'X-XOP', 1942, 'X-AUP', 1942, 'cti');
+		near(amount(r), 1, 1e-9);
+		expect(r).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'X-XOP', 1942, 'USD', 1942, 'cti')), 3.228, 1e-4);
+		// Guam, Palau, Micronesia and the Northern Marianas used the yen, whatever Wikipedia says.
+		expect(byId.get('X-XOP')!.issuers).toEqual(['PG', 'SB', 'KI', 'NR']);
+		// No source says what the notes were worth later.
+		for (const year of [1943, 1944, 1945])
+			expect(run(1, 'X-XOP', year, 'X-AUP', year, 'cti').ok, `${year}`).toBe(false);
+		expect(history.lineage.find((x) => x.to === 'X-XOP')).toMatchObject({
+			from: 'X-AUP',
+			ratio: 1,
+			tier: 'B',
+			informational: true
+		});
 	});
 
 	it('prices gold in paper pounds while sterling was inconvertible, 1797–1820 (R-066)', () => {

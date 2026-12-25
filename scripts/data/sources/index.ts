@@ -4615,6 +4615,108 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://openlibrary.org/books/OL381540M'
 		}
 	},
+	'shimbo-1976': {
+		id: 'shimbo-1976',
+		name: 'Shimbo, The copper coin market, 1736–88 (1976): the mon’s rate in Edo and Osaka',
+		url: 'https://doi.org/10.24546/00172002',
+		license:
+			'In copyright, open access in Kobe University’s repository, no licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Shimbo, H.',
+			date: '1976',
+			title: 'Zeni sōba no hendō, 1736–88 nen: hitotsu no sūryōteki sekkin',
+			container: 'Kokumin keizai zasshi',
+			detail: '133 (6), Table 1, pp. 4–5',
+			url: 'https://doi.org/10.24546/00172002'
+		}
+	},
+	'coin-walk-nenpyo': {
+		id: 'coin-walk-nenpyo',
+		name: 'Coin Walk, year table: the mon’s rate in Edo, 1694–1735',
+		url: 'https://coin-walk.site/J063.htm',
+		license: 'In copyright, no licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Coin Walk',
+			title: 'Edo jidai no kahei nenpyō (year table of the Edo period’s money)',
+			url: 'https://coin-walk.site/J063.htm'
+		}
+	},
+	'kamiki-1985': {
+		id: 'kamiki-1985',
+		name: 'Kamiki, The use of money in medieval Japan (1985): gold in copper cash, 1336–1590',
+		url: 'https://doi.org/10.24546/00173513',
+		license:
+			'In copyright, open access in Kobe University’s repository, no licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Kamiki, T.',
+			date: '1985',
+			title: 'Chūsei ni okeru kahei shiyō: Nihon chūsei kaheishi no kōsei ni saishite',
+			container: 'Kokumin keizai zasshi',
+			detail: '152 (5), Table 4, p. 126, and pp. 127–128',
+			url: 'https://doi.org/10.24546/00173513'
+		}
+	},
+	'dokushi-biyo-1938': {
+		id: 'dokushi-biyo-1938',
+		name: 'Dokushi biyō (1938): prices of cash and gold in silver, 1556–1713',
+		url: 'https://dl.ndl.go.jp/pid/1915733/1/398',
+		license: 'Public domain in Japan (National Diet Library); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Tōkyō Teikoku Daigaku Shiryō Hensanjo (Ed.)',
+			date: '1938',
+			title: 'Dokushi biyō',
+			detail: 'pp. 751–761',
+			url: 'https://dl.ndl.go.jp/pid/1915733/1/398'
+		}
+	},
+	'iwahashi-1998': {
+		id: 'iwahashi-1998',
+		name: 'Iwahashi, The dynamism of the Edo monetary system (1998): silver in copper cash at Kyoto, 1597–1643',
+		url: 'https://www.imes.boj.or.jp/research/papers/japanese/kk17-3-1.pdf',
+		license:
+			'In copyright, free to read on the Bank of Japan’s site; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Iwahashi, M.',
+			date: '1998',
+			title: 'Edoki kahei seido no dainamizumu',
+			container: 'Kin’yū kenkyū',
+			detail: '17 (3), Table 1, p. 62',
+			url: 'https://www.imes.boj.or.jp/research/papers/japanese/kk17-3-1.pdf'
+		}
+	},
+	'takekoshi-1920': {
+		id: 'takekoshi-1920',
+		name: 'Takekoshi, Nihon keizaishi, vol. 8 (1920): gold and cash in silver, 1663 and 1669',
+		url: 'https://dl.ndl.go.jp/pid/930917/1/111',
+		license: 'Public domain (National Diet Library)',
+		ref: {
+			type: 'book',
+			author: 'Takekoshi, Y. (Ed.)',
+			date: '1920',
+			title: 'Nihon keizaishi',
+			detail: 'vol. 8, pp. 19–33',
+			url: 'https://dl.ndl.go.jp/pid/930917/1/111'
+		}
+	},
+	'kokusei-soran-1927': {
+		id: 'kokusei-soran-1927',
+		name: 'Meiji Taishō kokusei sōran (1927): the price of cash in Tokyo, 1868–1870',
+		url: 'https://dl.ndl.go.jp/pid/1269537/1/217',
+		license: 'Public domain in the United States (published 1927); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Tōyō Keizai Shinpōsha (Ed.)',
+			date: '1927',
+			title: 'Meiji Taishō kokusei sōran',
+			detail: 'Table 373, p. 352',
+			url: 'https://dl.ndl.go.jp/pid/1269537/1/217'
+		}
+	},
 	'jawiki-koban': {
 		id: 'jawiki-koban',
 		name: 'Wikipedia (Japanese) — Koban, 小判 (its issues, 1601–1860)',

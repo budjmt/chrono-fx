@@ -2438,8 +2438,9 @@ export const ANCIENT: Currency[] = [
 		issuers: ['JP'],
 		region: 'asia',
 		// Copper and iron coins, "from the Muromachi period in 1336 until the early Meiji period in
-		// 1870", circulating with the sen until 1891 (Wikipedia). Shown, not converted: its rate
-		// against gold and silver floated (R-038).
+		// 1870", circulating with the sen until 1891 (Wikipedia). Its rate against gold and silver
+		// floated: Edo's market rate to the ryō, 1733–1867 (EDO_MON), Tokyo's to 1870 (MEIJI_MON), then 10,000 to the yen from
+		// 1871. The unit of account, not the coins, whose values parted from it (multiples.ts).
 		validFrom: 1336,
 		validTo: 1891,
 		kind: 'national',
@@ -8219,6 +8220,657 @@ const MONME_STANDARDS: Standard[] = [
 	chogin([1837, 1858], 'Tenpō', 26, '（天保8年11月（1837年）、182,108貫、26%）'),
 	chogin([1859, 1868], 'Ansei', [13, 14], '（安政6年12月（1859年）、102,907貫、13%')
 ];
+/**
+ * The copper mon at Edo's market rate to the gold ryō, 1733 and 1736–1867: Shimbo (1976), Table 1,
+ * column E, pp. 4–5, in kanmon (1,000 mon) to the ryō: the middle of each year's highest and lowest
+ * rates. Checked against the page images. Valued through the ryō's gold (RYO_STANDARDS), so C.
+ *
+ * - Four years have no Edo rate: Osaka's, which Shimbo turned from silver into ryō (column C), D.
+ * - 1734 and 1735 are in neither: they come from the table that gives the years before 1733 (EARLY_EDO_MON).
+ * - 1759: the printed ratio of the two cities is 1.062, which fits. (R-150 read 1.052.)
+ * - 1761: Table 2's index has 64.9 where 4,143 makes 60.9; the ratio of the cities confirms 4,143.
+ * - 1843–1850: Edo is 6,500 throughout, probably an official rate rather than the market's (inference).
+ * - 1805: the cities' ratio doesn't fit, but Table 2 confirms Edo's 6,710; Osaka's column is at fault.
+ */
+/** From 1736; 0 where Edo has none. */
+const EDO_MON: number[] = [
+	2840, 3010, 2860, 2820, 3040, 3590, 3928, 4113, 4180, 4180, 4565, 4925, 4578, 4398, 4355, 4395,
+	4425, 4378, 4278, 4125, 4110, 4248, 4315, 4400, 4278, 4143, 4078, 4088, 4045, 4037, 4035, 4103,
+	4280, 4712, 5290, 5373, 5470, 5310, 5460, 5306, 5345, 5701, 5880, 6110, 6115, 6400, 6023, 5605,
+	5845, 6328, 5850, 5375, 5800, 5682, 5930, 5517, 5445, 5458, 5727, 6330, 5890, 6242, 6371, 6422,
+	6430, 6450, 6607, 6710, 6718, 6710, 6478, 6610, 6658, 6753, 6855, 6860, 6927, 6610, 6738, 6585,
+	6810, 6825, 6825, 6828, 6760, 6688, 6665, 6588, 6620, 6593, 6585, 6568, 6568, 6500, 6550, 6568,
+	6578, 6520, 6578, 6625, 6293, 6293, 6693, 6818, 6915, 6990, 6830, 6500, 6500, 6500, 6500, 6500,
+	6500, 6500, 6500, 0, 6264, 6274, 6248, 6564, 0, 6664, 6706, 6756, 6548, 6600, 6737, 6706, 6716, 0,
+	0, 8298
+];
+const OSAKA_MON: Record<Year, number> = { 1851: 6577, 1856: 6715, 1865: 6502, 1866: 8167 };
+const SHIMBO = (page: number, quote: string | string[]) =>
+	read(
+		`Shimbo, H. (1976). Zeni sōba no hendō, 1736–88 nen. Kokumin keizai zasshi, 133 (6), p. ${page}`,
+		'https://doi.org/10.24546/00172002',
+		quote
+	);
+const EDO_MON_CITES = [
+	SHIMBO(
+		3,
+		'江戸銭相場のばあいは定位金貨と銭貨の交換比率で，金１両につき銭何貫文として表示されている'
+	),
+	SHIMBO(
+		2,
+		'各年における最高の最低の中心相場をもとめ，この中心相場の132年にわたる動きをしめしたのが第１表である'
+	)
+];
+const OSAKA_MON_CITE = SHIMBO(
+	3,
+	'大阪銭相場を両建相場に換算し，金１両につき銭何貫文というかたちでしめした'
+);
+/**
+ * The mon between Shimbo's table and the yen: the highest and lowest of the dated Tokyo quotations in
+ * the handbook's Table 373 (after Dai Nihon kaheishi), read on the page image (R-038). Their middle is
+ * taken, as Shimbo takes Edo's; D, as only two to six days a year are given. They are for 100-mon coins,
+ * then worth 96 to 100 of the unit; the dearer Bunkyū coins' column is left out. Years are lunar, as
+ * Shimbo's are. From 1871 it is 10,000 to the yen (FX_PEGS, curation.ts).
+ */
+const MEIJI_MON: { year: Year; low: number; high: number; days: string }[] = [
+	{ year: 1868, low: 8000, high: 12_400, days: 'six days' },
+	{ year: 1869, low: 9000, high: 12_732, days: 'five days before the official rate of 10,000' },
+	{ year: 1870, low: 10_460, high: 10_528, days: 'two days' }
+];
+const MEIJI_MON_CITE = read(
+	'Tōyō Keizai Shinpōsha (Ed.). (1927). Meiji Taishō kokusei sōran, Table 373, p. 352',
+	'https://dl.ndl.go.jp/pid/1269537/1/217',
+	['上表は大日本貨幣史に據る。', '東京錢價は金1兩に對する相場']
+);
+/**
+ * Edo's rate before Shimbo's table, and in the two years it leaves out: Coin Walk's year table, which
+ * lists Nihonshi shiryō sōran (1986) among its sources (the book not seen). Lowest and highest, and
+ * their middle is taken: for 1733, 1736 and 1737 that is Shimbo's figure exactly, so C from 1719. D before:
+ * Osaka's prices differ from it by 1–27%. Years it leaves empty stay empty.
+ *
+ * In 1710–18 the ryō is the light kenji gold of 1710 (HOEI_RYO), not the full-weight coin of 1714:
+ * two of it made one new ryō, and only so do the rates agree with Osaka's (R-038's note on the mon
+ * before 1733).
+ */
+const EARLY_EDO_MON: [year: Year, low: number, high?: number][] = [
+	[1694, 4800],
+	[1695, 4500],
+	[1696, 4400],
+	[1697, 4040],
+	[1698, 3780],
+	[1699, 3860],
+	[1700, 3710],
+	[1701, 3900],
+	[1702, 4060],
+	[1705, 4880],
+	[1708, 4680],
+	[1709, 4600],
+	[1710, 2000],
+	[1714, 3050, 3070],
+	[1715, 3000, 3135],
+	[1717, 2817],
+	[1718, 2583, 2734],
+	[1719, 4999],
+	[1720, 4630],
+	[1721, 4510, 4655],
+	[1722, 4500, 4600],
+	[1723, 4415, 4650],
+	[1724, 4220, 4568],
+	[1725, 3860, 4556],
+	[1726, 4110, 4375],
+	[1727, 4435, 4710],
+	[1728, 4580, 5030],
+	[1729, 5020, 5296],
+	[1730, 5020, 5255],
+	[1731, 5050, 5385],
+	[1732, 5080, 5365],
+	[1734, 4955, 5165],
+	[1735, 4250, 5125]
+];
+const HOEI_RYO: [Year, Year] = [1710, 1718];
+const EARLY_EDO_CITE = doc('coin-walk-nenpyo', [
+	'村山直・高橋正彦監修、「日本史資料総覧」、東京書籍、１９８６',
+	'江戸の相場'
+]);
+/**
+ * The price of 1,000 mon in silver monme, 1625–93, in Osaka:
+ * Dokushi biyō's table (1938), pp. 755–759, after
+ * Kusama's Sanka zui, read twice on the page images; 21 of the years agree with Takekoshi (1920). Two
+ * figures are a range or two quotations, and their middle is taken. The new Kan'ei coins where the table tells
+ * coins apart, the good ones (精錢) in 1626 and 1628. 1630 and 1631 are printed for 100 mon and 1656 for
+ * 2,000 (with a question mark): 1,000 is meant (inference). D: the ryō's price in silver is recorded for
+ * a few years only (RYO_SILVER), and is taken as 60 monme in the rest.
+ */
+const OSAKA_CASH_SILVER: [year: Year, low: number, high?: number][] = [
+	[1625, 17.5],
+	[1626, 16, 17.5],
+	[1627, 16],
+	[1629, 17],
+	[1630, 17.6],
+	[1631, 18.6],
+	[1632, 18.1],
+	[1633, 20],
+	[1634, 21],
+	[1635, 25],
+	[1636, 25],
+	[1637, 24],
+	[1638, 19.5],
+	[1640, 16.1],
+	[1641, 12],
+	[1642, 12, 14],
+	[1643, 13, 14],
+	[1644, 12],
+	[1645, 12],
+	[1646, 12],
+	[1647, 12.5],
+	[1648, 13.75],
+	[1649, 14, 16],
+	[1650, 16],
+	[1651, 16],
+	[1652, 16],
+	[1653, 16],
+	[1654, 16],
+	[1655, 17],
+	[1656, 18],
+	[1657, 18],
+	[1658, 20],
+	[1659, 18],
+	[1660, 16.7],
+	[1661, 16.5],
+	[1662, 16],
+	[1663, 15],
+	[1667, 15],
+	[1668, 14],
+	[1669, 14],
+	[1670, 14],
+	[1671, 13.5],
+	[1672, 13.5],
+	[1673, 13.5],
+	[1674, 12],
+	[1675, 12.5],
+	[1676, 12.5],
+	[1677, 12.5],
+	[1678, 12.5],
+	[1679, 12.6],
+	[1680, 12],
+	[1681, 12],
+	[1684, 13, 15],
+	[1693, 12, 13]
+];
+/**
+ * Kyoto's price of silver, in mon to 1 monme: Iwahashi (1998), Table 1, p. 62, after the Kyoto University
+ * price-history group (1962), all in worn coins (bita); its lowest and highest of the year. It fills the
+ * years Osaka's list lacks. Where both have a year (1625–43) they agree within about 10%, but for
+ * 1638 (18%), the low mon of the mid-1630s included. 1597–1603 are left out: no price of the koban is known for them, and gold
+ * rose by about half in silver from 1598 to 1604.
+ */
+const KYOTO_SILVER_MON: [year: Year, low: number, high?: number][] = [
+	[1605, 76.9, 83.3],
+	[1606, 76.9],
+	[1608, 68.4, 82],
+	[1609, 54, 59],
+	[1610, 49, 58.9],
+	[1611, 51.3],
+	[1612, 50],
+	[1613, 47.6, 50],
+	[1614, 47.6, 50],
+	[1615, 49.3, 53.9],
+	[1616, 62.5, 75],
+	[1617, 60, 66.7],
+	[1618, 62.5],
+	[1620, 57.8, 64.5],
+	[1621, 58.8, 62.7],
+	[1623, 54.4, 58.8],
+	[1624, 54.6, 55.6],
+	[1639, 62.5]
+];
+/**
+ * The ryō in silver monme, where a price of the year is recorded. Coin Walk: 1606 and 1621 (57.5–63).
+ * The shogun's household's bills for cloth, in Suzuki (2023): 1610 and 1611. Dokushi biyō: 1612, 1645,
+ * 1650, 1684, 1693. Cocks's diary: 1616 ("6 tais 4 mas"; another bar that August is printed 5 tais 4 mas,
+ * which no other price supports), 1617 and 1618. Takekoshi: 1663, 1669.
+ */
+const RYO_SILVER: Record<Year, number> = {
+	1606: 73.8,
+	1610: 68.4,
+	1611: 68,
+	1612: 68,
+	1616: 64,
+	1617: 65,
+	1618: 64.2,
+	1621: 60.25,
+	1645: 62.45,
+	1650: 63.1,
+	1663: 56,
+	1669: 60,
+	1684: 60,
+	1693: 60
+};
+/**
+ * From 1622 the prices recorded run from 56 to 63.1, and 60 was the shogunate's rate. The 68 of the Dutch
+ * at Nagasaki from 1664 was a price for export, 8 above it (Suzuki 2023, PDF p. 8), so isn't in the range.
+ */
+const USUAL_RYO = { mid: 60, low: 56, high: 63.1 };
+/** Years before 1622 without a price: the nearest one's, or the middle of the two around it. */
+const NEAR_RYO: Record<Year, { mid: number; low: number; high: number; from: string }> = {
+	1605: { mid: 73.8, low: 68.4, high: 75, from: 'the price of 1606' },
+	1608: { mid: 71, low: 68.4, high: 73.8, from: 'between the prices of 1606 and 1610' },
+	1609: { mid: 68.4, low: 68, high: 73.8, from: 'the price of 1610' },
+	1613: { mid: 66, low: 64, high: 68, from: 'between the prices of 1612 and 1616' },
+	1614: { mid: 66, low: 64, high: 68, from: 'between the prices of 1612 and 1616' },
+	1615: { mid: 66, low: 64, high: 68, from: 'between the prices of 1612 and 1616' },
+	1620: { mid: 62, low: 60, high: 64.2, from: 'between the prices of 1619 (63.5) and 1621' }
+};
+/**
+ * Koban changed into cash for a courtier's journeys from Kyoto to Nikkō (孝亮宿禰日次記, in Dokushi biyō):
+ * 22,648 mon for 6¼ ryō in 1622 and 25,800 for 6¾ in 1628. Each is set against the prices in silver
+ * (1622: 62.5–75 mon to the monme in Kyoto and 60 monme the ryō, 4,125; 1628: 56 monme the ryō and 17.1
+ * the 1,000 mon in Osaka, 3,275), and the middle of the two is taken.
+ */
+const DIRECT_MON: { year: Year; low: number; high: number; how: string }[] = [
+	{
+		year: 1622,
+		low: 3624,
+		high: 4125,
+		how: 'the middle of 3,624 (22,648 mon for 6¼ ryō) and 4,125 (from Kyoto’s prices in silver)'
+	},
+	{
+		year: 1628,
+		low: 3275,
+		high: 3822,
+		how: 'the middle of 3,822 (25,800 mon for 6¾ ryō) and 3,275 (from Osaka’s prices in silver)'
+	}
+];
+/**
+ * Osaka's rate in years Edo's table leaves empty: the Genroku ryō over 1,000 mon, both in the silver of
+ * the year (Dokushi biyō, pp. 760–761, agreeing with Takekoshi). In 1712–13 the Genroku ryō passed at
+ * par with the light coin of 1710, by whose gold it is valued like its neighbours. 1704's price of gold
+ * is the same as that of rice beside it, so may be a slip in the original.
+ */
+const OSAKA_LATE: { year: Year; gold: [number, number]; cash: [number, number] }[] = [
+	{ year: 1704, gold: [45, 50], cash: [12, 12] },
+	{ year: 1706, gold: [59, 60], cash: [12.4, 12.5] },
+	{ year: 1707, gold: [80, 80], cash: [20, 25] },
+	{ year: 1712, gold: [76, 80], cash: [17, 23] },
+	{ year: 1713, gold: [82, 82], cash: [21, 25] }
+];
+/**
+ * The mon before the koban: mon to a ryō of gold by weight, in Kamiki (1985), Table 4, p. 126, after
+ * Kobata (1943), nearly all Kyoto and Osaka; lowest and highest of the year, their middle taken. D to 1543. E after,
+ * when the price halved and good and worn coins passed at different values: in 1590–93 a gold piece of
+ * ten ryō cost 20,000 good Eiraku coins or 33,000–36,000 worn ones (Dokushi biyō, p. 753). 1556 and
+ * 1572 are Dokushi biyō's, and so are 1593, in worn coins, and 1598, from gold at 385 monme for 11 ryō
+ * and Kyoto's 285.7 mon to the monme (Iwahashi 1998), when cash was at its cheapest.
+ */
+const GOLD_RYO_MON: [from: Year, to: Year, low: number, high?: number][] = [
+	[1432, 1432, 2500, 3000],
+	[1449, 1454, 3000],
+	[1474, 1474, 2000],
+	[1476, 1476, 2000, 3000],
+	[1478, 1478, 3000],
+	[1480, 1480, 2000],
+	[1490, 1490, 3000],
+	[1493, 1493, 2600],
+	[1510, 1510, 2700],
+	[1521, 1521, 2800],
+	[1524, 1524, 2900, 3100],
+	[1526, 1526, 3150],
+	[1527, 1527, 3000, 3100],
+	[1528, 1528, 3000, 3150],
+	[1529, 1529, 3100, 3200],
+	[1530, 1530, 3080, 3100],
+	[1531, 1531, 2700, 2960],
+	[1533, 1533, 3000],
+	[1536, 1536, 2900, 3000],
+	[1537, 1537, 3000, 3260],
+	[1541, 1541, 2850, 3000],
+	[1542, 1542, 2600, 2800],
+	[1543, 1543, 2580],
+	[1549, 1549, 1300],
+	[1551, 1551, 1500],
+	[1553, 1553, 1386],
+	[1556, 1556, 2300],
+	[1567, 1567, 1100, 1500],
+	[1568, 1568, 1200, 1600],
+	[1569, 1569, 1200, 1600],
+	[1572, 1572, 2000],
+	[1588, 1588, 1430],
+	[1590, 1590, 1335],
+	[1593, 1593, 3300, 3600],
+	[1598, 1598, 10000]
+];
+/** Years between, from the mon's first year in the app: the level Kamiki states, "about 3,000". E. */
+const MON_LEVEL = { from: 1336, to: 1540, mon: 3000 };
+/**
+ * The gold in that ryō: 4.5 monme, the Kyoto weight (4.4 in the later 16th century). No assay of the
+ * medieval gold itself was found. To 1543 it is taken as river gold: the craft of parting silver from gold
+ * is known in Japan only from the 1590s (Izawa and Nakanishi 2014), so gold passed as it was found, and
+ * grains from Mutsu, the chief source, are 87.5–87.7% inside. From 1549 mined gold was spreading: the
+ * Takeda's gold coins were 81–83%, and a ten-ryō piece of 1588 was about 80% by X-ray and 72.1% by
+ * tradition. 95% as the upper limit to 1543 is an assumption.
+ */
+const RIVER_GOLD = { fine: 0.876, low: 0.81, high: 0.95 };
+const MINED_GOLD = { fine: 0.82, low: 0.721, high: 0.877 };
+const KAMIKI = (page: number, quote: string | string[]) =>
+	read(
+		`Kamiki, T. (1985). Chūsei ni okeru kahei shiyō. Kokumin keizai zasshi, 152 (5), p. ${page}`,
+		'https://doi.org/10.24546/00173513',
+		quote
+	);
+const KAMIKI_TABLE = KAMIKI(126, '第４表　日本における金価格（銭表示）');
+const KAMIKI_LEVEL = KAMIKI(128, [
+	'15世紀30年代から16世紀30年代に至る約100年間',
+	'金１両＝銭3,000文という水準を維持し',
+	'14世紀においても金１両は，ほぼ銭3,000文であった'
+]);
+const KYOME_CITE = read(
+	'Heibonsha. Sekai daihyakka jiten (old ed.), “Kin” (金), on Kotobank',
+	'https://kotobank.jp/word/%E4%BA%AC%E7%9B%AE-1301769',
+	['金の量目は鎌倉時代から1両＝4匁5分が行われ', '16世紀後期に畿内中心に1両＝4匁4分に改まった']
+);
+const RIVER_GOLD_CITE = read(
+	'Suzuki, S. (2010). Journal of the Geological Society of Japan, 116 (6), 341–346, on the gold of Wakuya, p. 345',
+	'https://www.jstage.jst.go.jp/article/geosoc/116/6/116_6_341/_article/-char/ja/',
+	'砂金粒の内部は，Au87.5～87.7％，Ag12.2～12.5％'
+);
+const PARTING_CITE = read(
+	'Izawa, E., & Nakanishi, T. (2014). Gold refining by cementation with salt at Sado. ISIJ International, 54 (5), p. 1105',
+	'https://www.jstage.jst.go.jp/article/isijinternational/54/5/54_1098/_article',
+	'In 1590’s a group of craftsmen engaged in gold metal work in Sakai'
+);
+const KOSHU_GOLD_CITE = read(
+	'Bank of Japan Currency Museum. (2007). Kōshūkin exhibition leaflet, p. 1',
+	'https://www.imes.boj.or.jp/cm/exhibition/2007/mod/07kosyu.pdf',
+	'金の品位が高い甲州金（81～83％）'
+);
+const OBAN_1588_CITE = read(
+	'Kurokawa Institute of Ancient Cultures. Tenshō ōban (hishi ōban)',
+	'https://www.kurokawa-institute.or.jp/pages/69/',
+	[
+		'金の品位は六十一匁（72.1％）といわれますが',
+		'蛍光エックス線分析では金と銀の割合がおおよそ8：2',
+		'「拾両」は四十四匁（165.0g）をあらわす量目の単位'
+	]
+);
+const KYOTO_SILVER_CITE = read(
+	'Iwahashi, M. (1998). Edoki kahei seido no dainamizumu. Kin’yū kenkyū, 17 (3), Table 1, p. 62',
+	'https://www.imes.boj.or.jp/research/papers/japanese/kk17-3-1.pdf',
+	['京都銀銭相場', 'これらはすべて鐚銭の相場であり']
+);
+const HOUSEHOLD_BILLS_CITE = read(
+	'Suzuki, A. (2023). Edo koban rokujūme (Osaka University Discussion Paper 22-04-Rev.2), PDF pp. 96 and 162',
+	'https://www2.econ.osaka-u.ac.jp/econ_society/dp/2204R2.pdf',
+	['慶長十五年は一両六十八匁四分、慶長十六年は一両六十八匁', '壱両ニ付六十三匁五ふんかへノつもり']
+);
+const COCKS = (vol: number, page: number, quote: string) =>
+	read(
+		`Cocks, R. (1883). Diary of Richard Cocks (E. M. Thompson, Ed.), vol. ${vol}, p. ${page}`,
+		`https://archive.org/details/diaryofrichardco0${vol}cock`,
+		quote
+	);
+const COCKS_1616 = COCKS(1, 173, 'a bar of Coban gould of Mr. Eaton, containing 6 tais 4 mas');
+const COCKS_1617 = COCKS(
+	1,
+	234,
+	'Per 15 bars Coban gould, paid per Mr. Eaton at Edo at 65 mas Coban'
+);
+const COCKS_1618 = COCKS(2, 101, 'a bar Coban, 6:4:2');
+/** Where the koban's price comes from, for the years whose cash price has another source. */
+const RYO_SILVER_CITES: Record<Year, Citation> = {
+	1605: EARLY_EDO_CITE,
+	1606: EARLY_EDO_CITE,
+	1608: HOUSEHOLD_BILLS_CITE,
+	1609: HOUSEHOLD_BILLS_CITE,
+	1610: HOUSEHOLD_BILLS_CITE,
+	1611: HOUSEHOLD_BILLS_CITE,
+	1613: COCKS_1616,
+	1614: COCKS_1616,
+	1615: COCKS_1616,
+	1616: COCKS_1616,
+	1617: COCKS_1617,
+	1618: COCKS_1618,
+	1620: HOUSEHOLD_BILLS_CITE,
+	1621: EARLY_EDO_CITE
+};
+const riverMonAnchors = (): AncientAnchor[] => {
+	const point = (from: Year, to: Year, low: number, high: number, tier: Tier): AncientAnchor => {
+		const mon = (low + high) / 2;
+		const monme = from >= 1550 ? 4.4 : 4.5;
+		const gold = (fine: number) => perOunce(monme * MONME * fine);
+		const level = tier === 'E' && from < 1544;
+		const dokushi = [1556, 1572, 1593, 1598].includes(from);
+		const fine = from < 1549 ? RIVER_GOLD : MINED_GOLD;
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value: gold(fine.fine) * mon,
+			low: gold(fine.high) * low,
+			high: gold(fine.low) * high,
+			tier,
+			source: dokushi ? 'dokushi-biyo-1938' : 'kamiki-1985',
+			note: `${level ? 'About ' : ''}${mon.toLocaleString('en')} mon to a ryō of gold, ${
+				level
+					? 'the level stated for the period; no price of these years was found.'
+					: high > low
+						? `the middle of the prices recorded, ${low.toLocaleString('en')} to ${high.toLocaleString('en')}.`
+						: from === 1598
+							? 'derived from two prices of the year.'
+							: 'the price recorded.'
+			}${
+				from === 1593
+					? ' These were worn coins (bita).'
+					: from === 1598
+						? ` 11 ryō of gold cost 385 monme of silver, and a monme 285.7 mon in Kyoto, when cash was at its cheapest. ${citeText(KYOTO_SILVER_CITE)}`
+						: tier === 'E' && !level
+							? ' Good and worn coins passed at different values, and the source doesn’t say which these were.'
+							: ''
+			} The ryō was then a weight, ${monme} monme (${(monme * MONME).toFixed(1)} g). Its fineness isn’t recorded: ${
+				from < 1549
+					? '87.6% is assumed, as in river gold from Mutsu, since parting silver from gold is known in Japan only from the 1590s.'
+					: '82% is assumed, between the Takeda’s gold coins (81–83%) and a ten-ryō piece of 1588 (72–80%).'
+			} ${citeText(level ? KAMIKI_LEVEL : dokushi ? DOKUSHI_CITE : KAMIKI_TABLE)} ${citeText(KYOME_CITE)} ${
+				from < 1549
+					? `${citeText(RIVER_GOLD_CITE)} ${citeText(PARTING_CITE)}`
+					: `${citeText(KOSHU_GOLD_CITE)} ${citeText(OBAN_1588_CITE)}`
+			}`
+		};
+	};
+	checked('ANCIENT X-JPC before 1601', [
+		KAMIKI_TABLE,
+		KAMIKI_LEVEL,
+		KYOME_CITE,
+		RIVER_GOLD_CITE,
+		PARTING_CITE,
+		KOSHU_GOLD_CITE,
+		OBAN_1588_CITE
+	]);
+	const out: AncientAnchor[] = [];
+	let next: Year = MON_LEVEL.from;
+	for (const [from, to, low, high] of GOLD_RYO_MON) {
+		if (next < from && next <= MON_LEVEL.to)
+			out.push(point(next, Math.min(from - 1, MON_LEVEL.to), MON_LEVEL.mon, MON_LEVEL.mon, 'E'));
+		out.push(point(from, to, low, high ?? low, from < 1544 ? 'D' : 'E'));
+		next = to + 1;
+	}
+	return out;
+};
+/** Years whose cash or gold price is in Takekoshi's list only. */
+const TAKEKOSHI_YEARS = [1663, 1669];
+const DOKUSHI_CITE = read(
+	'Tōkyō Teikoku Daigaku Shiryō Hensanjo (Ed.). (1938). Dokushi biyō, table of the prices of gold, silver, rice and cash, pp. 751–761',
+	'https://dl.ndl.go.jp/pid/1915733/1/398',
+	['金銀米錢相場一覽', '三貨圖彙']
+);
+const TAKEKOSHI_CITE = read(
+	'Takekoshi, Y. (Ed.). (1920). Nihon keizaishi, vol. 8, price history, p. 23',
+	'https://dl.ndl.go.jp/pid/930917/1/111',
+	['小判金一兩、代銀五十六匁', '錢一貫文、代銀十五匁', '小判一兩、代銀六十匁']
+);
+const KENJI_CITE = read(
+	'Takekoshi, Y. (Ed.). (1920). Nihon keizaishi, vol. 8, price history, p. 33',
+	'https://dl.ndl.go.jp/pid/930917/1/116',
+	'但新金一兩に付元祿金乾金各二兩也'
+);
+const monAnchors = (): AncientAnchor[] => {
+	const ryo = anchorsOf(RYO_STANDARDS);
+	const years: [Year, number][] = [
+		[1733, 5020],
+		...EDO_MON.map((v, i): [Year, number] => [1736 + i, v])
+	];
+	checked('ANCIENT X-JPC', [
+		...EDO_MON_CITES,
+		OSAKA_MON_CITE,
+		MEIJI_MON_CITE,
+		EARLY_EDO_CITE,
+		DOKUSHI_CITE,
+		TAKEKOSHI_CITE,
+		KENJI_CITE,
+		KYOTO_SILVER_CITE,
+		HOUSEHOLD_BILLS_CITE,
+		COCKS_1616,
+		COCKS_1617,
+		COCKS_1618
+	]);
+	const middle = (low: number, high = low) => (low + high) / 2;
+	const at = (year: Year) => ryo.find((a) => Math.abs(year - a.year) <= a.span)!;
+	/** The ryō's price in silver for a year, with its range where it isn't recorded, and how the note says it. */
+	const ryoSilver = (year: Year) => {
+		const recorded = RYO_SILVER[year];
+		if (recorded) return { gold: recorded, range: undefined, text: `${recorded}.` };
+		const near = NEAR_RYO[year];
+		const range = near ?? USUAL_RYO;
+		return {
+			gold: range.mid,
+			range,
+			text: near
+				? `is taken at ${near.mid}, ${near.from}.`
+				: 'is taken at 60, the usual rate, as its price isn’t recorded for this year (56 to 63 in the years when it is).'
+		};
+	};
+	const bySilver = (
+		year: Year,
+		mon: number,
+		cash: string,
+		source: string,
+		cites: Citation[]
+	): AncientAnchor => {
+		const { gold, range, text } = ryoSilver(year);
+		const value = at(year).value * mon;
+		return {
+			year,
+			span: 0,
+			value,
+			...(range ? { low: (value * range.low) / gold, high: (value * range.high) / gold } : {}),
+			tier: 'D',
+			source,
+			note: `About ${mon.toLocaleString('en')} mon to the gold ryō, from prices in silver: ${cash}, and the ryō ${text} The ryō is valued by the gold in its koban. ${cites.map((c) => citeText(c)).join(' ')}`
+		};
+	};
+	const silver = OSAKA_CASH_SILVER.map(([year, low, high]) => {
+		const takekoshi = TAKEKOSHI_YEARS.includes(year);
+		return bySilver(
+			year,
+			Math.round((ryoSilver(year).gold / middle(low, high)) * 1000),
+			`1,000 mon cost ${high ? `${low}–${high}` : low} monme`,
+			takekoshi ? 'takekoshi-1920' : 'dokushi-biyo-1938',
+			[takekoshi ? TAKEKOSHI_CITE : DOKUSHI_CITE]
+		);
+	});
+	const kyoto = KYOTO_SILVER_MON.map(([year, low, high]) =>
+		bySilver(
+			year,
+			Math.round(ryoSilver(year).gold * middle(low, high)),
+			`1 monme bought ${high ? `${low}–${high}` : low} mon in Kyoto`,
+			'iwahashi-1998',
+			[
+				KYOTO_SILVER_CITE,
+				...(year === 1612 ? [DOKUSHI_CITE] : []),
+				...(RYO_SILVER_CITES[year] ? [RYO_SILVER_CITES[year]] : [])
+			]
+		)
+	);
+	const direct = DIRECT_MON.map(({ year, low, high, how }) => {
+		const mon = middle(low, high);
+		const ryo = at(year).value;
+		return {
+			year,
+			span: 0,
+			value: ryo * mon,
+			...(high > low ? { low: ryo * low, high: ryo * high } : {}),
+			tier: 'D' as const,
+			source: 'dokushi-biyo-1938',
+			note: `About ${Math.round(mon).toLocaleString('en')} mon to the gold ryō: ${how}. The ryō is valued by the gold in its koban. ${citeText(DOKUSHI_CITE)}`
+		};
+	});
+	const late = OSAKA_LATE.map(({ year, gold, cash }) => {
+		const mon = Math.round((middle(...gold) / middle(...cash)) * 1000);
+		const text = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}–${b}`);
+		return {
+			year,
+			span: 0,
+			value: at(year).value * mon,
+			tier: 'D' as const,
+			source: 'dokushi-biyo-1938',
+			note: `About ${mon.toLocaleString('en')} mon to the gold ryō, from Osaka’s prices in silver: 1,000 mon cost ${text(cash)} monme, and the ryō ${text(gold)}. Edo’s rate wasn’t found for this year. The ryō is valued by the gold in its koban. ${citeText(DOKUSHI_CITE)}`
+		};
+	});
+	const early = EARLY_EDO_MON.map(([year, low, high]) => {
+		const mon = middle(low, high);
+		const kenji = year >= HOEI_RYO[0] && year <= HOEI_RYO[1];
+		const r = at(kenji ? HOEI_RYO[0] : year);
+		return {
+			year,
+			span: 0,
+			value: r.value * mon,
+			tier: worstTier([r.tier, year < 1719 ? 'D' : 'C']),
+			source: 'coin-walk-nenpyo',
+			note: `${mon.toLocaleString('en')} mon to the gold ryō, Edo’s market rate${
+				high ? ': the middle of the year’s lowest and highest' : ''
+			}. ${
+				kenji
+					? `The ryō is the light coin of 1710, by its gold; from 1714 two of them made one new ryō. ${citeText(KENJI_CITE)}`
+					: 'The ryō is valued by the gold in its koban.'
+			} ${citeText(EARLY_EDO_CITE)}`
+		};
+	});
+	const meiji = MEIJI_MON.map(({ year, low, high, days }) => {
+		const mon = (low + high) / 2;
+		return {
+			year,
+			span: 0,
+			value: at(year).value * mon,
+			tier: 'D' as const,
+			source: 'kokusei-soran-1927',
+			note: `${mon.toLocaleString('en')} mon to the gold ryō, Tokyo’s market rate: the middle of the highest and lowest quoted on ${days} of the year, ${low.toLocaleString('en')} and ${high.toLocaleString('en')}. The ryō is valued by the gold in its koban. ${citeText(MEIJI_MON_CITE)}`
+		};
+	});
+	const edoYears = years.map(([year, edo]) => {
+		const mon = edo || OSAKA_MON[year]!;
+		const r = at(year);
+		return {
+			year,
+			span: 0,
+			value: r.value * mon,
+			tier: worstTier([r.tier, edo ? 'C' : 'D']),
+			source: 'shimbo-1976',
+			note: `${mon.toLocaleString('en')} mon to the gold ryō, ${
+				edo
+					? 'Edo’s market rate: the middle of the year’s highest and lowest.'
+					: 'Osaka’s market rate, turned from silver into ryō: Edo’s isn’t recorded for this year.'
+			} The ryō is valued by the gold in its koban. ${citeText(edo ? EDO_MON_CITES[0]! : OSAKA_MON_CITE)}`
+		};
+	});
+	return [
+		...riverMonAnchors(),
+		...silver,
+		...kyoto,
+		...direct,
+		...early,
+		...late,
+		...edoYears,
+		...meiji
+	].sort((a, b) => a.year - b.year);
+};
 /** The akçe's first and last years (Turkish Wikipedia). */
 export const AKCE_LIFE = doc('trwiki-akce', [
 	"Bu akçe 1327 (H. 727) tarihinde Bursa'da bastırılmıştır.",
@@ -15875,6 +16527,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
+	// No reach: 1734–1735 and the years outside the table stay empty.
+	{ id: 'X-JPC', hub: 'XAU', reach: 0, anchors: monAnchors() },
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
 	// Clio Infra's yearly exchange replaces this in ancientSeries.
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [] },
