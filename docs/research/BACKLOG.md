@@ -50,7 +50,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | done       | Claude Code |                                              |
-| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | blocked    | Claude Code |                                              |
+| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | done       | Claude Code |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | done       | Claude Code |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | done       | Claude Code |                                              |
@@ -735,7 +735,7 @@ Codex filed the [review handoff for the Brazil restatement verification and draf
 - **A clue to how, not proof:** 2,310.7785 × 0.835 = 1,929.5000, and 0.835 is the IMF's own average for June 1994 in reais. So the old series may have been joined to the new one at June 1994, with 1,929.5
   as June's average in cruzeiros reais, where the central bank's is 2,296.26. This is an inference: about 15 divisors were tried, and no source for 1,929.5 was found.
 - **No note explains it:** the IMF's _Country Notes_ of [September 2007](https://unstats.un.org/unsd/servicetradekb/attachments/IFS%20Book-GUID71219cc7a111490eafa8a9e31c25e5f5.pdf) (Brazil) give 2,750 and no exception. The IMF's sites answer scripts with 403.
-- **Proposed status:** `done`. The rates used are now confirmed by the IMF's own books. [OUTREACH](OUTREACH.md) 20 is needed only if the user wants the IMF and the World Bank to correct their series.
+- **Closed 2026-12-25 by Claude Code**, who read the 2002 edition's page again. The rates used are confirmed by the IMF's own books. Why the electronic series went wrong stays unknown. [OUTREACH](OUTREACH.md) 20 is needed only if the user wants the IMF and the World Bank to correct their series.
 
 <a id="r-102"></a>
 
@@ -1112,8 +1112,9 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
 **Searched online again, 2026-12-25, Claude Code** (commit `R-020: …`): no data changed. No figure was found for 1952, 1948 or 1949 that can be used. Evidence: m0-data-sources.md, "Romania's prices, 1950–53".
 
 - **Found: Romania's official price index for state shops**, for some years: 1950 = 100, 1953 97.3, 1956 98.4, 1959 98.3, 1963 95.2 and 1965 96.8. Axenciuc, _Produsul intern brut al României 1862–2000_, vol. 1 (2012), [p. 163, note 9](https://www.cide.ro/Produsul%20intern%20al%20Romaniei%20-1.pdf).
-- **A question for the user:** it has 1959 2% below 1950, where the app has 26% above (**derived**: 0.01829 / 0.0145218). The app's series counts what people paid, so it includes the move from ration to free prices; the official index
-  probably leaves that out (an inference). Recommended: keep the app's series, at D.
+- **It disagrees with the app:** it has 1959 2% below 1950, where the app has 26% above (**derived**: 0.01829 / 0.0145218). The app's series counts what people paid, so it includes the move from ration to free prices; the official index
+  probably leaves that out (an inference). **Settled by Claude Code, no change:** the same page's note 10 cites a study by the statistics office itself (1960), which showed "că preţurile anului 1950 erau mult mai reduse decât preţurile anilor 1955 şi 1959" (that 1950's prices
+  were much lower than those of 1955 and 1959). That fits the app's series and not the official index, so the app's stays, at D.
 - **The exact pages to fetch:** _Dezvoltarea comerțului interior în R.S.R._ (Direcția Centrală de Statistică, 1966), pp. 284–285, the index's source. It may print every year from 1950, so 1952. No scan was found.
 - **A weak option for 1948–49, not used:** Ciumara and Ciutacu ([_Inflația în România_](https://www.cide.ro/IEN%20-%20CERES%20-%20Inflatia%202004.pdf), 2004, table 4.24, p. 95) print November 1947 as 1,700 on 1950 = 100. At 20 to 1 that is 85, so a straight line
   gives about 88 and 94 (**derived**). The method isn't stated, and the same table's July 1947 conflicts with p. 74.
@@ -1121,7 +1122,7 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
 - **Dead ends closed:** _Romanian Statistical Review_, supplement 3/2018 ([exact link](https://www.revistadestatistica.ro/supliment/wp-content/uploads/2018/03/RRS_03_2018_08ro.pdf)): search extracts show it repeats Axenciuc's tables, so it needn't be fetched. "Comerțul interior" (403): its extracts have trade by value only.
   Nothing for these years in searches for Soviet handbooks, Alton's project (from 1960), Jackson's papers or the Munich archive's papers on Romania's economy.
 - **Unread lead:** "Poverty in Romania 1945–1989" ([jppc.ro](http://jppc.ro/index.php/jppc/article/download/153/134)): a search extract gives a working family's cost of living, October 1948 to October 1949, as 12,480 lei. One level is no index.
-- **Proposed status:** `blocked` on the 1966 book.
+- **Status:** `blocked` on the 1966 book.
 
 <a id="r-021"></a>
 
@@ -1232,7 +1233,7 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
   as "offensichtlich unreal" (p. 156), which supports the index used.
   - **For early 1990, the exact item:** Statistisches Amt der DDR, series "Reihe Preise", _Preisindex für die Lebenshaltung_, nos. 1–17, May 1990 to March 1991 (cited by Heske), in a library.
   - **Unread lead for 1981–84:** Heske, _Historical Social Research_, supplement 17 (2005): private consumption 1970–2000, perhaps in current and constant prices. Its old address no longer answers, and no copy was found.
-- **Proposed status:** `blocked` for the Falklands and East Germany; Saint Helena waits for the user's decision.
+- **Status:** `blocked` for the Falklands and East Germany; Saint Helena waits for the user's decision.
 
 <a id="r-022"></a>
 

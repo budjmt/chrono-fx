@@ -211,8 +211,8 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     money of 1917–24 (R-096; Soviet Russia's roubles and the chervonets added 2026-12-16, with prices 1913–23 and
     months from 1918 in R-098, joined to 1885–1912 from Gregory 1982 in R-099; Ukraine's, the
     White governments' and Georgia's added 2026-12-24, without prices).
-  - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); the
-    query to the IMF and the World Bank is ready to send (R-012, [OUTREACH.md](OUTREACH.md), no. 20). Brazil's central bank is now the source for 1960–94.
+  - **The cause of Brazil's 1.19 (closed 2026-12-25, R-012):** the IMF's electronic series converts at about 2,311 cruzeiros reais to the real. Its printed yearbooks to 2002 use the right 2,750, so the
+    error came later; how isn't known. A letter to the IMF and the World Bank is optional ([OUTREACH.md](OUTREACH.md), no. 20). Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours (done 2026-12-24, R-018; Greece in R-029; Batavia 1929–41 has no link).** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
