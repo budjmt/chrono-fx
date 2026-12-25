@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { copyLink, PROVIDERS, stubLiveRates } from './helpers.js';
+import { copyLink, pricesWithoutRate, PROVIDERS, stubLiveRates } from './helpers.js';
 
 test.describe('converter (M1)', () => {
 	test.beforeEach(async ({ page }) => stubLiveRates(page));
@@ -335,16 +335,18 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('shades each year by its own side’s data (U2)', async ({ page }) => {
-		// 1915 has Indian prices but no rupee exchange rate: fine when converting to today...
-		await page.goto('/?from=INR&fromYear=1915&to=USD&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1915');
+		// A year with prices but no exchange rate: fine when converting to today...
+		const { currency, year } = pricesWithoutRate();
+		const from = `/?from=${currency}&fromYear=${year}&to=USD&amount=100`;
+		await page.goto(from);
+		await expect(page.locator('#from-pin-range')).toContainText(`Uncertain data for ${year}`);
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
-		// ...but not when the other side is also pinned to 1915, which needs that rate. Each
+		// ...but not when the other side is also pinned to that year, which needs that rate. Each
 		// slider is shaded by its own side's data, so the source's shading doesn't change; the
 		// result says what is missing.
-		await page.goto('/?from=INR&fromYear=1915&to=USD&toYear=1915&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1915');
-		await expect(page.locator('.result')).toContainText(/No 1915 exchange rate/);
+		await page.goto(`${from}&toYear=${year}`);
+		await expect(page.locator('#from-pin-range')).toContainText(`Uncertain data for ${year}`);
+		await expect(page.locator('.result')).toContainText(`No ${year} exchange rate`);
 	});
 
 	test('keeps references when both sides are pinned', async ({ page }) => {

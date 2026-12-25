@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
-import type { RateSnapshot } from '../src/lib/domain/types.js';
+import type { Catalog, History, RateSnapshot } from '../src/lib/domain/types.js';
 
 export const bundled = JSON.parse(
 	readFileSync(new URL('../static/data/rates/latest.json', import.meta.url), 'utf8')
@@ -36,4 +36,37 @@ export async function copyLink(page: Page) {
 /** Popups closed: their steps are off the history (lib/stores/layers), before loading a page. */
 export async function historySettled(page: Page) {
 	await expect(page.locator('html')).not.toHaveAttribute('data-history-busy', 'true');
+}
+
+const core = <T>(file: string) =>
+	JSON.parse(readFileSync(new URL(`../static/data/core/${file}`, import.meta.url), 'utf8')) as T;
+
+/**
+ * A currency of today and a year with uncertain (C) prices, unbroken and no worse since, but no exchange rate.
+ * Read from the data, because research keeps filling the gap a fixed example relies on.
+ */
+export function pricesWithoutRate(): { currency: string; year: number } {
+	const { cpi, fx } = core<History>('history.json');
+	for (const c of core<Catalog>('catalog.json').currencies) {
+		const prices = cpi[c.economy ?? ''];
+		const rates = fx[c.id];
+		if (c.kind !== 'national' || c.validTo || !prices || !rates) continue;
+		// The app rates a year by the weakest prices between it and today, so start after any D or E.
+		const rough = prices.segments.filter(([, , , tier]) => tier > 'C').map(([, to]) => to + 1);
+		const gap = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
+		const first = Math.max(gap, ...rough);
+		for (
+			let year = Math.max(first, (c.validFrom ?? first) + 1);
+			year < rates.start + rates.values.length;
+			year++
+		)
+			if (
+				(rates.values[year - rates.start] ?? null) === null &&
+				prices.segments.some(([from, to, , tier]) => from <= year && year <= to && tier === 'C')
+			)
+				return { currency: c.id, year };
+	}
+	throw new Error(
+		'No currency has C prices and no exchange rate in any year: give this test another case'
+	);
 }
