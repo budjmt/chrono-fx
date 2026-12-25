@@ -210,6 +210,7 @@ import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflatio
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
+import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX } from './sources/midcentury-fx.js';
 import {
@@ -1768,8 +1769,12 @@ const PLACE_OF: Record<
 	'wb-yemen-1992': aden,
 	'schuyler-1876': () => ({ place: 'Katta-Kurgan', kind: 'city', measure: 'basket' }),
 	// Britain's index inside Scotland's series (R-040).
-	'clio-cpi': (_y, e) =>
-		e === 'GB-SCT' ? { place: 'Britain', kind: 'region', measure: 'basket' } : undefined
+	'clio-cpi': (y, e) =>
+		e === 'GB-SCT'
+			? { place: 'Britain', kind: 'region', measure: 'basket' }
+			: e === 'TR' && y >= TR_MOVED[0] && y <= TR_MOVED[1]
+				? { place: 'Istanbul', kind: 'city', measure: 'basket' }
+				: undefined
 };
 
 function placesOf(cpi: History['cpi'], sources: Source[]): History['places'] {
@@ -2391,6 +2396,7 @@ async function main() {
 	const deflators = byArea(wbDeflator);
 	const bisC = byArea(bCpi);
 	const clioC = byArea(cInfl);
+	clioC.set('TR', redatedTurkey(clioC.get('TR')!));
 	const weoC = byArea(weo);
 	const weoFiscal = new Set(weo.filter((o) => o.fiscal).map((o) => o.area));
 	const cpi: Record<EconomyId, AnnualSeries> = {};
@@ -2565,6 +2571,9 @@ async function main() {
 				}
 			}
 			for (const y of blank) base.delete(y);
+			if (e === 'TR')
+				for (let y = TR_MOVED[0]; y <= TR_MOVED[1]; y++)
+					base.set(y, { ...base.get(y)!, note: TR_NOTE });
 		}
 		// A run before the main series, kept apart by a break (CPI_BREAKS) or chained to it: the
 		// yearbook's values, extended with Clio Infra's rates within the years `separate` allows.

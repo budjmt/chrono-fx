@@ -189,9 +189,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-148](#r-148) | Daily market prices for BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT             | P3  | done       | Claude Code |                                              |
 | [R-149](#r-149) | Rice and bread as purchasing-power measures                                      | P3  | open       | Claude Code |                                              |
 | [R-150](#r-150) | Comparing land, rent, energy and skilled labour across time                      | P3  | handed-off | Codex       |                                              |
-| [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | open       |             | R-041                                        |
+| [R-151](#r-151) | Turkey’s prices, 1915–1923                                                       | P1  | done       | Claude Code | R-041                                        |
 | [R-152](#r-152) | A Spanish price index from Hamilton’s nominal prices                             | P3  | open       |             | R-043                                        |
-| [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | open       |             | R-043                                        |
+| [R-153](#r-153) | Venice’s prices, 1390–1790                                                       | P3  | blocked    | Claude Code | R-043                                        |
 | [R-154](#r-154) | Czechoslovak prices, 1929–48 and 1953–90                                         | P3  | done       | Claude Code |                                              |
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | open       |             | R-113                                        |
 
@@ -6289,6 +6289,24 @@ just after it. The table's note names the chapter with its sources for the years
 - **Acceptance:** S1–S5. A source that covers 1918 and at least one year from 1919 to 1923 on one base, or a reasoned break.
 - **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
 
+**Done 2026-12-24 by Claude Code** (commit `R-151: …`), in `sources/turkey-prices.ts`. **Clio Infra dates its Turkish rates a year too early
+from 1916 to 1963, and its “1915” is the mean of 1915 and 1916.** They are now in their own years.
+
+- **Evidence.** Pamuk’s chart of yearly inflation, 1820–2005 ([archived](https://web.archive.org/web/20240513213951/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/database/annual_inflation_1820-2005.pdf), p. 2) is a
+  drawing whose points can be measured to about 0.1 point ([values](investigations/R-151-turkey-prices/2026-12-24-pamuk-chart.csv)). It has
+  Clio’s rates one year later, within 0.04 points for 1917–39 and 0.08 to 1964, and the same years up to 1914. The League of Nations’ cost of living in Istanbul, January–June
+  1914 = 100 (Statistical Year-Book 1934/35, table 113, p. 232), is 1,381, 1,272, 1,203, 1,172, 1,047 and 1,031 in 1929–34. Clio’s rates moved a year give the
+  same numbers.
+- **On one base.** Clio’s rates are ratios of an index with 1918 = 100: 6.53 in 1914, 7.85, 13.92 and 41.7 (**derived**; the mean of the first two rises is its
+  “1915” to ten digits). So prices were 1.20, 2.13, 6.39 and 15.31 times those of 1914 in 1915–18, and 13.8 times in 1929, as the League has it. The app had 8.2 times.
+- **Table 1.1** agrees but for the rise of 1916, 108% against 77%, which leaves 1916–18 17% higher: 18.0 in 1918. It stops there. The war chapter (p. 129) puts eighteen-fold at the last quarter of 1918. It is in the note.
+- **Tiers.** 1915 and 1919–37 B; 1916 C; 1917 and 1918 D, as prices more than doubled.
+- **Effect.** Prices to 1914 are 29% lower against today’s, so an amount of 1914 or before is worth 41% more in later money.
+- **Not found:** the chapter named in table 1.3 (“1914 Sonrasında İstanbul’da Fiyatlar”), and the index as first printed. Neither is needed.
+
+**R-NEW, proposed:** Clio Infra’s rates also fit better a year later for Chile (1925–39), Ireland (1925–39) and Ecuador (1955–69). The app has other sources for those years,
+but may use Clio’s beside them. Not checked further.
+
 <a id="r-152"></a>
 
 ### R-152 · A Spanish price index from Hamilton’s nominal prices
@@ -6321,6 +6339,12 @@ has been read off the figure.
 - **Acceptance:** S1–S5. The supplement’s own terms checked; nominal and silver prices kept apart; the ducat’s prices only where its
   rate in lire is known.
 - **Authorized writes:** the task’s folder, its entry here and its row in INDEX.md.
+
+**Still blocked, 2026-12-24.** The supplement is needed; nothing was built. The authors’ own pages (Siena, LUMSA) have no data file, a DataCite search finds no deposit, and
+the article’s figures are scans, not drawings that can be measured. The Allen–Unger file has no goods priced in Venice, only wheat in Bassano and Udine.
+
+- **Download (manual step):** the supplementary material at [doi:10.1093/ereh/heag002](https://doi.org/10.1093/ereh/heag002), all files, to `.cache/sources/ereh-heag002-supplement/`. The yearly consumer price indices for Venice and the Terraferma are what is
+  needed, with the unit they are in.
 
 <a id="r-154"></a>
 

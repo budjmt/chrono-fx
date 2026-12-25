@@ -3350,6 +3350,15 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   the US dollar in 1968–70. The West Indian dollar starts on 1 August 1951 (the currency board's report). The sources are official texts and central banks'
   publications, quoted briefly; three issues of the Diário do Governo were read by OCR and checked on the page images. Verdicts for each link:
   [R-113](investigations/R-113-lineage-citations/REPORT.md).
+
+## Turkey's prices, 1915–37 (2026-12-24, R-151)
+
+- **Turkey 1915–37 (R-151, `sources/turkey-prices.ts`).** Clio Infra dates its Turkish rates a year too early from 1916 to 1963, and its 1915 is the mean of
+  1915 and 1916. They are moved to their own years, which Pamuk's chart of yearly inflation and the League of Nations' cost of living in Istanbul (Statistical Year-Book
+  1934/35, table 113, p. 232: 1929 is 1,381 on January–June 1914 = 100) both show. 1915–18 are 1.20, 2.13, 6.39 and 15.31 times 1914 (they were 1.49, 4.46, 10.69 and
+  9.29), and 1929 is 13.8 times (it was 8.2). Prices to 1914 fall by 29% against later ones. 1915 and 1919–37 are B, 1916 C, 1917–18 D. The pass above on 1918 is superseded.
+  Pamuk's chart is a vector drawing: each point's height was read from the PDF's coordinates between the axis's lines for −50 and 250 (1.15 points of the page to 1%), and the 185
+  points are 1821–2005. It only checks the years; no value from it is shipped.
 - **The Cape's prices moved a year (2026-12-24, R-007):** Clio Infra's run for South Africa, 1653–1911, now stands one year later (`sources/cape-prices.ts`), as its
   source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred.
 - **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 33 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of

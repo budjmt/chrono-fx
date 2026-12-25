@@ -3684,13 +3684,31 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1000, 'X-OTA', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
-	it('doubts Turkey’s prices of 1918, half of Pamuk’s for Istanbul, without changing them (R-151)', () => {
+	it('puts Turkey’s prices of 1915–37 in their own years, as the League of Nations has them (R-151)', () => {
 		const tr = history.cpi.TR!;
 		const at = (y: number) => tr.values[y - tr.start]!;
-		near(at(1918) / at(1914), 9.29062, 1e-4);
+		// Istanbul's cost of living, January–June 1914 = 100 (Statistical Year-Book 1934/35, p. 232).
+		for (const [y, index] of [
+			[1929, 1381],
+			[1930, 1272],
+			[1931, 1203],
+			[1932, 1172],
+			[1933, 1047],
+			[1934, 1031]
+		] as const)
+			near(at(y) / at(1914), index / 100, 2e-3);
+		// Clio Infra's rates, a year later than it dates them: 1917 +199.57%, 1918 +139.81%, 1919 −13.07%.
+		near(at(1917) / at(1916), 2.99569, 1e-4);
+		near(at(1918) / at(1917), 2.39808, 1e-4);
+		near(at(1919) / at(1918), 0.8693, 1e-4);
+		near(at(1918) / at(1914), 100 / 6.53, 1e-3);
+		near(at(1915) / at(1914), 7.85 / 6.53, 1e-4);
 		const seg = (y: number) => tr.segments.find(([from, to]) => from <= y && y <= to)!;
-		expect([seg(1918)[3], seg(1919)[3]]).toEqual(['D', 'B']);
+		expect([1915, 1916, 1917, 1918, 1919].map((y) => seg(y)[3])).toEqual(['B', 'C', 'D', 'D', 'B']);
 		expect(history.notes![seg(1918)[4]!]).toContain('18.0 times');
+		expect(history.places?.TR).toEqual([
+			{ from: 1915, to: 1937, place: 'Istanbul', kind: 'city', measure: 'basket' }
+		]);
 	});
 
 	it('weighs the kuruş by its silver after Pamuk, and links it to the akçe for reading (R-041)', () => {
