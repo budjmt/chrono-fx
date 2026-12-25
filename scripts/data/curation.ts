@@ -2065,6 +2065,9 @@ const haiti = (
 	note: string,
 	cite: Citation
 ): Peg => ({ id, to: 'GBP', ratio, years, tier, note, cite });
+/** The US minister's history of Haiti's money, 6 November 1872 (Foreign Relations, 1873, pp. 447–452; R-136). */
+const HAITI_PAR =
+	'under Petion, and in the first years of Boyer’s administration, the Haytien gourde or dollar circulated in this republic at par with the American or Spanish silver dollar';
 /** Ardouin sat in Boyer's senate and council. Read on the page images (R-136). */
 const ardouin = (page: number, quote: string): Citation =>
 	read(
@@ -2074,6 +2077,91 @@ const ardouin = (page: number, quote: string): Citation =>
 	);
 const DOUBLOON_NOTE =
 	'The pound is reckoned by the gold in the Spanish doubloon of 16 dollars (derived).';
+/**
+ * The gourde in the civil war (R-136, 2026-12-25): what a silver or gold dollar cost at Port-au-Prince,
+ * [months from January 1867, gourdes], from letters in the New York Herald and other papers of the Library
+ * of Congress. Each reading, its date and wording: investigations/R-136-silver-pesos/data/haiti-1867-69.csv.
+ * Several in one month are averaged. March 1867 is St John's and Péan's 30.
+ */
+const HAITI_WAR_READINGS: [month: number, ...gourdes: number[]][] = [
+	[2, 30],
+	[8, 34],
+	[9, 31],
+	[15, 34],
+	[16, 37, 50],
+	[21, 100],
+	[22, 105, 110, 125],
+	[26, 130],
+	[27, 300, 600, 1200, 1500],
+	[29, 350],
+	[31, 950, 1000],
+	[32, 1100],
+	[34, 2500],
+	[35, 4000]
+];
+/** The year's geometric average: months without a reading lie evenly, in proportion, between those on either side. */
+const HAITI_WAR_LOGS = new Map<number, number>();
+HAITI_WAR_READINGS.forEach(([month, ...gourdes], i) => {
+	const mean = (values: number[]) =>
+		values.reduce((sum, v) => sum + Math.log(v), 0) / values.length;
+	const [next, ...then] = HAITI_WAR_READINGS[i + 1] ?? [month + 1, ...gourdes];
+	const [from, to] = [mean(gourdes), mean(then)];
+	for (let m = month; m < next; m++)
+		HAITI_WAR_LOGS.set(m, from + ((to - from) * (m - month)) / (next - month));
+});
+const haitiWarYear = (year: number): number => {
+	const logs = [...HAITI_WAR_LOGS]
+		.filter(([month]) => 1867 + Math.floor(month / 12) === year)
+		.map(([, log]) => log);
+	return Math.exp(logs.reduce((sum, log) => sum + log, 0) / logs.length);
+};
+const herald = (date: string, page: number, quote: string): Citation =>
+	read(
+		`New York Herald, ${formatHeraldDate(date)}, p. ${page} (Library of Congress, Chronicling America)`,
+		`https://www.loc.gov/resource/sn83030313/${date}/ed-1/?sp=${page}`,
+		quote
+	);
+const formatHeraldDate = (iso: string): string =>
+	new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
+const HAITI_WAR: Peg[] = [
+	haiti(
+		'X-HTA',
+		[1867, 1867],
+		haitiWarYear(1867) * DOLLARS_PER_POUND,
+		'C',
+		`About ${haitiWarYear(1867).toFixed(0)} paper gourdes to the silver dollar: 30 when President Geffrard fell in March, 34 in September and 31 in October (the geometric average from March; derived). The 30 is the US minister’s: ${citeText(doc('frus-1873-205', 'thirty gourdes to the American silver dollar at the fall of Geffrard'))} ${DOUBLOON_NOTE}`,
+		herald('1867-09-29', 5, 'thirty-four Haytian paper dollars for one Spanish silver dollar')
+	),
+	haiti(
+		'X-HTA',
+		[1868, 1868],
+		haitiWarYear(1868) * DOLLARS_PER_POUND,
+		'D',
+		`About ${haitiWarYear(1868).toFixed(0)} paper gourdes to the silver dollar, the year’s geometric average (derived). It fell as the civil war went on: 34 in April, 50 by 18 May, 100 in October and 105 to 125 in November. Those four months are the only ones with a reading; the others are interpolated. ${DOUBLOON_NOTE}`,
+		herald(
+			'1868-11-08',
+			3,
+			'Exchange here remains at $100 to the Spanish dollar, the Haytien dollar being worth one cent.'
+		)
+	),
+	haiti(
+		'X-HTA',
+		[1869, 1869],
+		haitiWarYear(1869) * DOLLARS_PER_POUND,
+		'D',
+		`Rough: about ${(Math.round(haitiWarYear(1869) / 10) * 10).toFixed(0)} paper gourdes to the dollar, the year’s geometric average (derived; a plain average would be about 1,070), but it moved thirtyfold: 130 early in the year, 300 to 1,500 in April, 350 in June, 950 on 10 August, 1,100 in late September, 2,500 on 10 November and 4,000 in December, as President Salnave fell. This is the government’s paper; the rebels’ was worth more, about 600 to the dollar. ${DOUBLOON_NOTE}`,
+		herald(
+			'1869-10-14',
+			7,
+			'The Haytien currency continues to depreciate; $1,100 paper are equal to one dollar in gold.'
+		)
+	)
+];
 const HAITI_PAPER: Peg[] = [
 	haiti(
 		'X-HTA',
@@ -2163,25 +2251,7 @@ const HAITI_PAPER: Peg[] = [
 		`17 paper gourdes to the dollar, after the year’s troubles. ${DOUBLOON_NOTE}`,
 		stJohn(342, 'the troubles which succeeded in 1865 sent it to 17 to 1')
 	),
-	haiti(
-		'X-HTA',
-		[1867, 1867],
-		30 * DOLLARS_PER_POUND,
-		'D',
-		`30 paper gourdes to the dollar, as the civil war began. St John has the same figure, misprinted under 1857. ${DOUBLOON_NOTE}`,
-		pean(3, '30 gourdes pour un dollar en 1867')
-	),
-	haiti(
-		'X-HTA',
-		[1869, 1869],
-		3000 * DOLLARS_PER_POUND,
-		'D',
-		`3,000 paper gourdes to the silver dollar before Salnave’s fall in December. Péan has 4,000 to 5,000, and at one time Salnave’s notes went at 6,500. ${DOUBLOON_NOTE}`,
-		stJohn(
-			340,
-			'before Salnave’s fall this paper currency was to be obtained at 3000 paper to one silver dollar'
-		)
-	),
+	...HAITI_WAR,
 	haiti(
 		'X-HTB',
 		[1870, 1871],
@@ -2433,8 +2503,8 @@ const SMALLER_GAPS: Peg[] = [
 		'X-HTA',
 		[1820, 1825],
 		DOLLARS_PER_POUND,
-		'D',
-		`Par with the Spanish dollar, before the paper money of 1826: the doubloon went “from 16 to 1 (par) to 40 to 1” because of it (St John, 1884, p. 337). In 1820–21 a Spanish dollar was usually changed for four gourdins, the quarter gourde, though they were light. ${DOUBLOON_NOTE}`,
+		'C',
+		`Par with the Spanish dollar, before the paper money of 1826: the doubloon went “from 16 to 1 (par) to 40 to 1” because of it (St John, 1884, p. 337), and the US minister’s history of 1872 agrees. In 1820–21 a Spanish dollar was usually changed for four gourdins, the quarter gourde, though they were light. ${DOUBLOON_NOTE}`,
 		read(
 			'Ritter, C. (1836). Naturhistorische Reise nach der westindischen Insel Hayti. Stuttgart: Hallberger, p. 145',
 			'https://archive.org/details/naturhistorische00ritt_0',
@@ -2465,15 +2535,15 @@ const SMALLER_GAPS: Peg[] = [
 		[1813, 1817],
 		DOLLARS_PER_POUND,
 		'D',
-		`No rate found: taken at par with the Spanish dollar, as Ardouin has it from 1818. The first coins of 1813 were light and widely counterfeited, so they may have been worth less. ${DOUBLOON_NOTE}`,
-		ardouin(330, 'la monnaie nationale, à cette époque, était au pair de celle-là')
+		`Par with the Spanish dollar under President Pétion, by the US minister’s history of the money, written in 1872. Bulmer-Thomas (2012) has 3 gourdes to the dollar by about 1820. The coins held only a third of the dollar’s silver, and were widely counterfeited for that reason. ${DOUBLOON_NOTE}`,
+		doc('frus-1873-205', HAITI_PAR)
 	),
 	haiti(
 		'X-HTA',
 		[1818, 1819],
 		DOLLARS_PER_POUND,
-		'D',
-		`Par with Spain’s money in the seven years after President Pétion’s death in 1818, by Ardouin, who worked out a pension owed for them. ${DOUBLOON_NOTE}`,
+		'C',
+		`Par with Spain’s money in the seven years after President Pétion’s death in 1818, by Ardouin, who worked out a pension owed for them. The US minister’s history of the money (1872) agrees. ${DOUBLOON_NOTE}`,
 		ardouin(330, 'la monnaie nationale, à cette époque, était au pair de celle-là')
 	),
 	haiti(
@@ -5980,8 +6050,7 @@ export const FX_PEGS: Peg[] = [
 	})),
 	// R-030: 1893–95, after the war notes were withdrawn at the end of 1892, the peso was coin, so by its
 	// gold again, as for 1859–71. In 1896–98 the war's notes (gold, then silver) fell by 20–50% within months
-	// (Roldán pp. 173–177), but trade reckoned in gold pesos, so those years keep the gold peso, D. From
-	// 1899 US money was the official money until the peso of 1915: left empty.
+	// (Roldán pp. 173–177), but trade reckoned in gold pesos, so those years keep the gold peso, D.
 	{
 		id: 'CUP',
 		to: 'GBP',
@@ -6005,6 +6074,28 @@ export const FX_PEGS: Peg[] = [
 		cite: doc(
 			'porter-1899',
 			'the established basis is strictly gold, and in any commercial engagement the value is understood to be in Spanish gold, unless there is a specification to the contrary'
+		)
+	},
+	// R-136 (2026-12-25): 1899–1914. US money was the official money, but Havana and the west went on
+	// reckoning in the same gold peso (21.13 grains) until the law of 29 October 1914. Derived: the US
+	// dollar's 23.22 grains ÷ 21.13.
+	{
+		id: 'CUP',
+		to: 'USD',
+		ratio: 23.22 / 21.13,
+		years: [1899, 1914],
+		tier: 'C',
+		note: `The Spanish gold peso (peso oro español) in which Havana and the western provinces went on reckoning: 21.13 grains of gold against the US dollar’s 23.22, or about 1.10 to the dollar (derived). US money was the official money, and the east of the island used it. The quotation moved a little from day to day, and silver passed at its own discount. The peso of 1915 was a new one, equal to the dollar. ${citeText(
+			read(
+				'The Cuba Review (New York), vol. 5, 1907',
+				'https://archive.org/details/cubareviewbullet05muns',
+				'Spanish gold, worth 91 per cent. at present'
+			)
+		)}`,
+		cite: read(
+			'Johnson, W. F. (1920). The History of Cuba, vol. 5. New York: B. F. Buck',
+			'https://www.gutenberg.org/ebooks/41267',
+			'weighing 21.13 grains of fine gold (as a result of the 6% premium), and circulating in the form of current Spanish or French gold pieces, was taken as the standard'
 		)
 	},
 	{

@@ -723,6 +723,110 @@ const earlyAnchors = (id: string, colony: string): AncientAnchor[] =>
 		};
 	});
 
+/**
+ * After the war (R-136, 2026-12-25): what each state's pound was worth in the years McCusker and
+ * his continuers leave out, up to 1793. Each state kept its own rating of the Spanish dollar (4s 6d
+ * sterling): Jefferson and Morris give it in 1782–84 and Kelly's Cambist (1821) looks back on it.
+ * D where the state's paper money of the 1780s may have passed below the rating.
+ */
+const KELLY_STATES = (quote: string) => citeText(book('kelly-cambist-1821', 353, quote));
+const STATE_RATINGS: Record<
+	string,
+	{
+		years: [Year, Year][];
+		dollar: number;
+		rating: string;
+		tier: Tier;
+		quote: string;
+		more?: string;
+	}
+> = {
+	'X-NYC': {
+		years: [[1784, 1793]],
+		dollar: 8,
+		rating: '8s',
+		tier: 'C',
+		quote: 'In New York and North Carolina, the ratio is as 9 to 16',
+		more: 'The state’s paper money of 1786 may have passed somewhat below this.'
+	},
+	'X-NCC': {
+		years: [[1784, 1793]],
+		dollar: 8,
+		rating: '8s',
+		tier: 'D',
+		quote: 'In New York and North Carolina, the ratio is as 9 to 16',
+		more: 'The state’s paper of the 1780s is said to have fallen well below this; no dated rate was found.'
+	},
+	'X-NJC': {
+		years: [[1784, 1793]],
+		dollar: 7.5,
+		rating: '7s 6d',
+		tier: 'D',
+		quote: 'In New Jersey, Pensylvania, Delaware, and Maryland',
+		more: 'The state’s paper money of 1786 may have passed below this.'
+	},
+	'X-PAC': {
+		years: [[1791, 1793]],
+		dollar: 7.5,
+		rating: '7s 6d',
+		tier: 'C',
+		quote: 'In New Jersey, Pensylvania, Delaware, and Maryland'
+	},
+	'X-DEC': {
+		years: [[1791, 1793]],
+		dollar: 7.5,
+		rating: '7s 6d',
+		tier: 'C',
+		quote: 'In New Jersey, Pensylvania, Delaware, and Maryland'
+	},
+	'X-MDC': {
+		years: [
+			[1785, 1786],
+			[1788, 1793]
+		],
+		dollar: 7.5,
+		rating: '7s 6d',
+		tier: 'C',
+		quote: 'In New Jersey, Pensylvania, Delaware, and Maryland'
+	},
+	'X-VAC': {
+		years: [[1791, 1793]],
+		dollar: 6,
+		rating: '6s',
+		tier: 'C',
+		quote: 'In New Hampshire, Massachusetts, Connecticut, Rhode Island, Virginia'
+	},
+	'X-SCC': {
+		years: [[1784, 1793]],
+		dollar: 14 / 3,
+		rating: '4s 8d',
+		tier: 'D',
+		quote: 'In South Carolina and Georgia, the ratio is as 27 to 28',
+		more: 'The state had given up its old paper pound, in which the dollar stood at 32s 6d, and reckoned close to sterling; its new paper may have passed below this.'
+	},
+	'X-GAC': {
+		years: [[1784, 1793]],
+		dollar: 5,
+		rating: '5s',
+		tier: 'D',
+		quote: 'In South Carolina and Georgia, the ratio is as 27 to 28',
+		more: 'The 5s is Robert Morris’s, of 1782, quoted by Chalmers (1893), p. 18; Jefferson (1784) has it too. Kelly gives the later 4s 8d, 7% more silver. The state’s paper may have passed below either.'
+	}
+};
+const stateAnchors = (id: string, colony: string): AncientAnchor[] => {
+	const r = STATE_RATINGS[id];
+	if (!r) return [];
+	const grams = (STERLING_G * 4.5) / r.dollar;
+	return r.years.map(([from, to]) => ({
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value: TROY_OUNCE / grams,
+		tier: r.tier,
+		source: 'kelly-cambist-1821',
+		note: `The ${colony} pound, ${from}–${to}: the state’s own rating of the Spanish dollar, ${r.rating}, the dollar being 4s 6d sterling: ${grams.toFixed(2)} g of silver to the pound (derived).${r.more ? ` ${r.more}` : ''} ${KELLY_STATES(r.quote)}`
+	}));
+};
+
 export async function colonialPounds(): Promise<AncientSeries[]> {
 	return Promise.all(
 		COLONIAL_POUNDS.map(async (c) => {
@@ -746,7 +850,8 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 				reach: 0,
 				anchors: [
 					...earlyAnchors(c.id, c.colony),
-					...parts.flatMap((s) => s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' })))
+					...parts.flatMap((s) => s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))),
+					...stateAnchors(c.id, c.colony)
 				]
 			};
 		})

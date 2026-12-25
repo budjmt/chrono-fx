@@ -567,8 +567,8 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1839, 'X-HTA', 1839, 'cti')).toMatchObject({ tier: 'C' });
 		near(perPound('X-HTA', 1841), 46 / onza, 1e-3);
 		for (const [year, perDollar, tier] of [
-			[1815, 1, 'D'],
-			[1819, 1, 'D'], // Ardouin: at par with Spain's money
+			[1815, 1, 'D'], // Bassett: at par under Pétion; Bulmer-Thomas has 3 about 1820
+			[1819, 1, 'C'], // Ardouin: at par with Spain's money
 			[1830, 1.7678, 'D'],
 			[1840, 41.255 / 16, 'D'],
 			[1842, 44 / 16, 'D'], // Ardouin 40, Péan 48
@@ -580,8 +580,15 @@ describe('golden: historical exchange rates', () => {
 			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
 			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
 		}
-		// From 30 to the dollar in 1867 to 3,000 in 1869: no middle would mean anything.
-		expect(run(1, 'GBP', 1868, 'X-HTA', 1868, 'cti').ok).toBe(false);
+		// The civil war, from the New York Herald's letters: from 30 to the dollar to 4,000.
+		for (const [year, perDollar, tier] of [
+			[1867, 31.7998, 'C'],
+			[1868, 57.4125, 'D'],
+			[1869, 612.49, 'D']
+		] as const) {
+			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
+			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
+		}
 		near(amount(run(1, 'USD', 1846, 'X-DOR', 1846, 'cti')), 3.5, 1e-3);
 		near(amount(run(1, 'USD', 1847, 'X-DOR', 1847, 'cti')), 10, 1e-3);
 		near(amount(run(1, 'USD', 1860, 'X-DOR', 1860, 'cti')), 182.57, 1e-3);
@@ -597,6 +604,43 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-FRR', 1854, 'X-MQF', 1854, 'cti')), 1.055, 1e-4);
 		near(amount(run(1, 'X-FRR', 1855, 'X-GPF', 1855, 'cti')), 1.07, 1e-4);
 		near(amount(run(1, 'X-FRR', 1940, 'X-GPF', 1940, 'cti')), 1.0075, 1e-4);
+	});
+
+	it('Cuba’s Spanish gold peso, 1899–1914, and the states’ pounds after the war (R-136)', () => {
+		const cup = (y: number) => run(1, 'USD', y, 'CUP', y, 'cti');
+		near(amount(cup(1907)), 23.22 / 21.13, 1e-3); // the Cuba Review: 91 cents
+		expect(cup(1907)).toMatchObject({ tier: 'C' });
+		near(amount(cup(1899)), 1.0989, 1e-3);
+		near(amount(cup(1914)), 1.0989, 1e-3);
+		near(amount(cup(1915)), 1, 1e-6);
+		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		for (const [id, year, dollar, tier] of [
+			['X-NYC', 1790, 8, 'C'],
+			['X-NCC', 1790, 8, 'D'],
+			['X-NJC', 1785, 7.5, 'D'],
+			['X-PAC', 1792, 7.5, 'C'],
+			['X-DEC', 1792, 7.5, 'C'],
+			['X-MDC', 1786, 7.5, 'C'],
+			['X-VAC', 1793, 6, 'C'],
+			['X-SCC', 1790, 14 / 3, 'D'],
+			['X-GAC', 1784, 5, 'D']
+		] as const) {
+			near(grams(id, year), (111.3581 * 4.5) / dollar, 1e-3);
+			expect(run(1, id, year, 'XAG', year, 'cti'), id).toMatchObject({ tier });
+		}
+	});
+
+	it('the Halifax rating before sterling’s yearly rates begin (R-136)', () => {
+		for (const [id, year, perPound] of [
+			['X-NSC', 1760, 10 / 9],
+			['X-NSC', 1790, 10 / 9],
+			['X-PEC', 1786, 10 / 9],
+			['X-BZC', 1785, 20 / 13]
+		] as const) {
+			near(amount(run(1, 'GBP', year, id, year, 'cti')), perPound, 2e-3);
+			expect(run(1, 'GBP', year, id, year, 'cti'), id).toMatchObject({ tier: 'C' });
+		}
+		near(amount(run(1, 'GBP', 1800, 'X-NSC', 1800, 'cti')), 10 / 9, 1e-3);
 	});
 
 	it('the Ceylon rix-dollar under the Dutch (Codrington)', () => {
@@ -1965,13 +2009,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'GBP', 1883, 'CUP', 1883)), 11.096, 0.001);
 		expect(run(1, 'GBP', 1883, 'CUP', 1883)).toMatchObject({ tier: 'C' });
 		// 1893–95 by its gold again, once the war notes were withdrawn, and 1896–98 too, D, as wholesale
-		// trade reckoned in gold; empty from 1899 to 1914, when US money was official.
+		// trade reckoned in gold. 1899–1914 are tested with R-136, below 1.10 to the US dollar.
 		near(amount(run(1, 'GBP', 1894, 'CUP', 1894)), 5.347, 0.001);
 		for (const year of [1896, 1898]) {
 			near(amount(run(1, 'GBP', year, 'CUP', year)), 5.347, 0.001);
 			expect(run(1, 'GBP', year, 'CUP', year)).toMatchObject({ tier: 'D' });
 		}
-		for (const year of [1899, 1914]) expect(at(history.fx.CUP!, year) ?? null).toBeNull();
 	});
 
 	it('values the two korunas of 1939–1945 at their pegs to the Reichsmark (R-095)', () => {

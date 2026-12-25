@@ -1578,7 +1578,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   - **Cuba 1896–98:** the gold peso, 5.35 to the pound, D. Porter (_Industrial Cuba_, 1899, ch. II): "the established basis is strictly gold"; Clark
     (_Commercial Cuba_, 1898, pp. 139–140): wholesale trade in Spanish gold, retail in silver. Silver was at about 80% of gold in late 1898 (Roldán p. 182) and
     the war notes at 44.37% in December 1897 (p. 177).
-  - **Cuba 1899–1914:** left empty. "Cuba has no national currency, United States currency being the official money" (US Mint, 1912, p. 130).
+  - **Cuba 1899–1914:** left empty at first. "Cuba has no national currency, United States currency being the official money" (US Mint, 1912, p. 130). Filled 2026-12-25, about 1.10 to the US dollar, C: Havana and the west went on
+    reckoning in the Spanish gold peso until the law of 29 October 1914 ([R-136's report, §23](investigations/R-136-silver-pesos/REPORT.md#23-haitis-civil-war-cuba-18991914-and-the-american-states-2026-12-25)).
   - **Agote's 1883 quotations** fit the peso fuerte of Law 733 of 29 September 1875, "un gramo y dos tercios" of gold at 900 thousandths (_Bancos y
     moneda. Recopilación de leyes y decretos_, 1890, p. 34): 49.16 pence (derived), against his mean of 49.458. That they were in that peso is an inference. `ARM`'s
     note for 1883 says so; its value is unchanged.
@@ -6495,6 +6496,9 @@ The last of the region's missing currencies were added later the same day ([repo
 
 The smaller currencies' missing years were searched on 2026-12-24 ([§20](investigations/R-136-silver-pesos/REPORT.md#20-the-smaller-currencies-missing-years-2026-12-24)): the Argentine real, the Danish West Indian rigsdaler (whose rate for 1819–48 was wrong) and ten others. Haiti's 1820–25, 1838–39 and 1841, Venezuela's 1915–17 and a corrected Bolivian 1917 followed on 2026-12-25 ([§21](investigations/R-136-silver-pesos/REPORT.md#21-haitis-early-gourde-venezuela-191517-and-bolivias-1917-2026-12-25)). Haiti's remaining years but 1868, the Dominican peso's of 1845–47 and 1859–60, Martinique's 1857 and Guadeloupe's 1856–57 were filled the same day, most of them with estimates between known rates ([§22](investigations/R-136-silver-pesos/REPORT.md#22-the-last-gaps-in-haiti-santo-domingo-and-the-french-antilles-2026-12-25)), which lists what is still open.
 
+On 2026-12-25 ([§23](investigations/R-136-silver-pesos/REPORT.md#23-haitis-civil-war-cuba-18991914-and-the-american-states-2026-12-25)): Haiti's gourde through the civil war of 1867–69, from dated letters in the _New York Herald_
+([haiti-1867-69.csv](investigations/R-136-silver-pesos/data/haiti-1867-69.csv)), Cuba's gold peso for 1899–1914, nine American states' pounds for 1784–93, and three colonies' pounds before 1789.
+
 The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and
 Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([report, "Gaps"](investigations/R-129-americas-oceania-currencies/REPORT.md#gaps-not-proposed)).
 
@@ -7021,7 +7025,7 @@ Santamaría García (2000), appendix 2, has a price index for 1872–97 in gold 
     reading for 1885–92 was wrong and was corrected first ([R-030](#r-030)).
   - **The money:** Santamaría's prices are in gold pesos because his sources give them so (p. 349). Shops sold for notes (Roldán, p. 138) until these were withdrawn in 1892. After that wholesale trade was in gold and shops sold for
     silver, below gold (p. 150). The app's peso of 1893–98 is the gold one, so 1893–97 take the index as printed. The step of 1893, 218 to 89, is the change of money at the decree's 249 to 100.
-  - **Not joined to 1903.** He prints both indices on one base, by comparing prices in 1914 (p. 348), but doesn't say in which money, and Cuba had none of its own in 1899–1914.
+  - **Not joined to 1903.** He prints both indices on one base, by comparing prices in 1914 (p. 348), but doesn't say in which money. (US money was official in 1899–1914, while trade in Havana still reckoned in the Spanish gold peso: R-136, §23.)
   - **Dead ends:** no month or yearly mean of the premium was found. The Library of Congress's newspapers, which gave 1883, returned errors on 24 December (503), so 1885–91 have no outside check of the
     premium. A few telegrams headed "Spanish gold" would give one.
 

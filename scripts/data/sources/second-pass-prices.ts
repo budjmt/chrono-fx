@@ -197,7 +197,7 @@ export const CO_PAPER_PRICES: { year: Year; value: number; tier: Tier; note: str
  * 1872–92 is the Banco Español's notes, which retailers sold in (Roldán, p. 138), so those years are multiplied by what a
  * gold peso cost in notes, as in the rates (cuba-notes.ts; derived). From 1893 the peso is gold in both.
  *
- * Not joined to the food index from 1903, though he prints both on one base: there was no Cuban money in 1899–1914, and he
+ * Not joined to the food index from 1903, though he prints both on one base: US money was official in 1899–1914, and he
  * doesn't say in which money he compared them in 1914 (p. 348).
  */
 const CUBA_GOLD = [

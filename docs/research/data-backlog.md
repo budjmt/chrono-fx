@@ -261,7 +261,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
 
 - **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (spec §4.2). Then, in order:
   1. ~~Clio Infra's rates to the pound~~: done 2026-12-04, see `m0-data-sources.md`, "Clio Infra's rates to the pound".
-     Mexico and Argentina, left out there, are done from other sources. Cuba 1859–71 by the gold peso, 2026-12-13 (R-030); Clio's Cuba mixes units. Cuba 1872–98 is done too (R-030, 2026-12-24); 1899–1914 stays empty, as US money was official.
+     Mexico and Argentina, left out there, are done from other sources. Cuba 1859–71 by the gold peso, 2026-12-13 (R-030); Clio's Cuba mixes units. Cuba 1872–98 is done too (R-030, 2026-12-24); 1899–1914 by the Spanish gold peso, still Havana's unit though US money was official, 2026-12-25 (R-136, §23).
   2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
      **Needs files that couldn't be fetched from here:**
      - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg

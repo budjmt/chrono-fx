@@ -14397,6 +14397,32 @@ const SALVADOR_SILVER_PESO: Standard[] = [
 		source: 'young-1925'
 	}
 ];
+/**
+ * Three pounds of account that curation.ts ties to sterling from 1789, where the yearly rates begin
+ * (R-136, 2026-12-25): the same ratings before that, and in 1790, for which sterling has no yearly rate,
+ * through sterling's silver.
+ */
+const beforeSterlingRates = (
+	from: number,
+	perPound: number,
+	how: string,
+	page: number,
+	quote: string,
+	also: Citation[] = []
+): Standard[] =>
+	(
+		[
+			[from, 1788],
+			[1790, 1790]
+		] as const
+	).map(([a, b]) => ({
+		years: [a, b],
+		grams: STERLING_SILVER / perPound,
+		tier: 'C',
+		how: `${how}, against sterling’s 111.36 g of silver: ${(STERLING_SILVER / perPound).toFixed(2)} g to the pound (derived). A par of account, not a market rate.`,
+		cites: [...also, book('chalmers-1893', page, quote)],
+		source: 'chalmers-1893'
+	}));
 const HONDURAS_SILVER_PESO: Standard[] = [
 	{
 		years: [1870, 1870],
@@ -15357,6 +15383,49 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-CRP', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_SILVER_PESO) },
 	{ id: 'X-NIP', hub: 'XAG', reach: 0, anchors: anchorsOf(NICARAGUA_SILVER_PESO) },
 	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },
+	{
+		id: 'X-NSC',
+		hub: 'XAG',
+		reach: 0,
+		anchors: anchorsOf(
+			beforeSterlingRates(
+				1750,
+				10 / 9,
+				'The Halifax rating, 5 shillings to the Spanish dollar of 4s 6d sterling, which the colony took up by custom about 1750 and kept until 1842',
+				188,
+				'the Halifax rating of 5',
+				[mccullough1983(85, 'The rating was only established by custom')]
+			)
+		)
+	},
+	{
+		id: 'X-PEC',
+		hub: 'XAG',
+		reach: 0,
+		anchors: anchorsOf(
+			beforeSterlingRates(
+				1785,
+				10 / 9,
+				'Five shillings to the Spanish dollar of 4s 6d sterling, the island’s “lawful money” by its act of 1785',
+				195,
+				'lawful money of this island'
+			)
+		)
+	},
+	{
+		id: 'X-BZC',
+		hub: 'XAG',
+		reach: 0,
+		anchors: anchorsOf(
+			beforeSterlingRates(
+				1784,
+				(6 + 8 / 12) / (4 + 4 / 12),
+				'Jamaica currency, in which the Spanish dollar was 6s 8d, against 4s 4d in sterling, the rating the order of 1825 used (at the usual 4s 6d the pound would hold 4% more)',
+				140,
+				'the basis of'
+			)
+		)
+	},
 	{
 		id: 'X-COR',
 		hub: 'XAG',

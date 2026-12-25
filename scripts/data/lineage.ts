@@ -2680,7 +2680,7 @@ export const LINEAGE: LineageLink[] = [
 		link(id, 'USD', '1793', shillings / 20, 'C', {
 			...MORRIS_1782,
 			informational: true,
-			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
+			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s.${id === 'X-SCC' ? ' By then the old paper was gone and the dollar stood at 4s 8d.' : ''} The pound converts by its own silver, not through this link.`
 		})
 	),
 	// R-024: Delhi's billon into the Sultanate's tanka: Pheru valued Muhammad bin Sam's billon at 21

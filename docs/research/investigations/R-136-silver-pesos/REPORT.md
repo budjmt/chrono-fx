@@ -437,7 +437,7 @@ Still open:
 - **Paraguay, 1865–1870 and 1890**: filled since, in §18.
 - **Paraguay, 1876–1879 and 1920–1922**: filled since, in §17.
 - **Colombia, 1876–1885**: moved to silver since, by the user's decision (§17).
-- **Honduras, 1862–1870** (1871–1878 are filled in §17), and **Uruguay, 1949–1951** (left open by the user's decision): as in §15.
+- **Honduras, 1862–1870** (1871–1878 are filled in §17), and **Uruguay, 1949–1951** (left open here; filled on 2026-12-24 by R-014, see §23): as in §15.
 - Not used: the Banco de la República's repository answers with a bot check, so Urrutia and Arrubla's tables were not read there.
 
 ## 17. Colombia's silver, and more of Paraguay and Honduras (2026-12-24)
@@ -459,7 +459,7 @@ Still open:
 
 - **Paraguay, 1865–1870 and 1890**: filled since, in §18.
 - **Honduras, 1862–1870**: provisional copper, then nickel, both falling; Lazo gives no rate against silver for the copper.
-- **Uruguay, 1949–1951**: left open by the user's decision.
+- **Uruguay, 1949–1951**: left open here; filled on 2026-12-24 by R-014 (see §23).
 
 Mulhall's lower value for Paraguay's peso in 1860 is now used (§18).
 
@@ -479,7 +479,7 @@ Still open:
 
 - **Paraguay, 1861–1864 and 1889**: updated the same day, by the user's decision ([§19](#19-haitis-gourdes-the-first-world-war-and-other-years-without-a-rate-2026-12-24)).
 - **Honduras, 1862–1870**: Lazo (§17), the US consul at Omoa for 1862–63 and a web search give no rate for the copper. The consul prices exported silver and coin in dollars only. 1870 was filled later (§19).
-- **Uruguay, 1949–1951**: left open by the user's decision.
+- **Uruguay, 1949–1951**: left open here; filled on 2026-12-24 by R-014 (see §23).
 
 ## 19. Haiti's gourdes, the First World War and other years without a rate (2026-12-24)
 
@@ -509,10 +509,10 @@ Still open:
 - **Honduras, 1862–1869**: no rate for the copper.
 - **Bolivia, 1863 and 1914–1919**: the _Statesman's Year-Book_ converts at the fixed 12.50 to the pound, which isn't a market rate for the war.
 - **Venezuela, 1915–1917**: the Year-Book's averages were found only for 1918 and 1919; the editions of 1916 to 1918 weren't found on the Internet Archive.
-- **Cuba, 1899–1914**: left empty by R-030, as US money was the official money.
+- **Cuba, 1899–1914**: left empty by R-030, as US money was the official money. Filled in §23.
 - **Haiti, 1813–1841** and the years between the quoted ones to 1868.
 - **Smaller currencies**: searched next; see §20.
-- **Uruguay, 1949–1951**: left open by the user's decision.
+- **Uruguay, 1949–1951**: left open here; filled on 2026-12-24 by R-014 (see §23).
 - **Colonial currencies before 1800** have many years between quotations, as their sources do.
 
 ## 20. The smaller currencies' missing years (2026-12-24)
@@ -604,7 +604,82 @@ rates, labelled as such and graded D, by the rule the user agreed on 2026-12-24 
 
 Still open:
 
-- **Haiti, 1868**: the paper went from 30 to the dollar in 1867 to 3,000 in 1869, so a middle would mean nothing.
+- **Haiti, 1868**: the paper went from 30 to the dollar in 1867 to 3,000 in 1869, so a middle would mean nothing. Filled in §23 from dated quotations.
 - **Dominican paper of 1866** (`X-DOT`): between face value in 1865 and 5 to 7 in 1867. Nothing dated was found.
 - **Honduras, 1862–1869**: no rate for the provisional copper. Two sources name it without one: Bucentauro's article and the review of 1909. Swett (1868) has import duties of 40%, three quarters of them payable in government paper, costing about 15% in coin. That is paper, not the copper, and dates to one journey.
-- **Looked at for Haiti without result**: Brown (1837), vol. 2, which mentions the depreciation but gives no rate, and 161 documents on Haiti in the US _Foreign Relations_ for 1875–1883, searched by keyword. One (30 April 1880) confirms the 300 to the silver dollar of 1872. A report on Haiti's currency in one of these volumes (p. 449), seen only as a search result, was not found among them.
+- **Looked at for Haiti without result**: Brown (1837), vol. 2, which mentions the depreciation but gives no rate, and 161 documents on Haiti in the US _Foreign Relations_ for 1875–1883, searched by keyword. One (30 April 1880) confirms the 300 to the silver dollar of 1872. A report on Haiti's currency in one of these volumes (p. 449), seen only as a search result, was not found among them; it is in the volume for 1873 (§23).
+
+## 23. Haiti's civil war, Cuba 1899–1914 and the American states (2026-12-25)
+
+The user asked for a monthly or daily series for Haiti in 1867–69, for a further search of the other gaps, and for evidence on
+Uruguay 1949–51 and Cuba 1899–1914.
+
+### Haiti, 1867–1869
+
+No printed table was found. The _New York Herald_'s letters from Port-au-Prince often end with the price of gold, so the
+series was put together from those: 21 readings for 14 of the 34 months, all with their dates, wording and links in [haiti-1867-69.csv](data/haiti-1867-69.csv).
+
+| Month | Gourdes to the silver or gold dollar | | Month | Gourdes |
+| --- | --- | --- | --- | --- |
+| March 1867 | 30 | | March 1869, about | 130 |
+| September 1867 | 34 | | April 1869 | over 300 on the 1st, then 600, 1,200 and 1,500 |
+| October 1867 | 31 | | June 1869 | 350 |
+| April 1868 | 34 | | August 1869 | 950 on the 10th, 1,000 by the 23rd |
+| May 1868 | 37, then 50 by the 18th | | September 1869 | 1,100 on the 28th |
+| October 1868 | 100 | | November 1869 | 2,500 on the 10th |
+| November 1868 | 105, 110 and 125 | | December 1869 | 4,000 |
+
+- **Values.** 31.8 for 1867 (from March; was 30, D), 57.4 for 1868 (was empty) and 612 for 1869 (was 3,000, the rate at the very end): C, D, D. **Derived**: the geometric mean of the year's months, with the months between two readings filled in proportion.
+- **What it leaves uncertain.** Only four months of 1868 have a reading. 1869 moved thirtyfold, so its average says little about any one month; plain averages would be 64 for 1868 and 1,068 for 1869. The jump to 1,500 in April and the 350 of June are from two different letters.
+- **Checked** on the page images, except 30, which is the US minister's in 1872. The page text had 105 as "100", 950 as "960", 2,500 as "2,600" and 110 as "lid".
+- **Not used:** "Gold is at 2.70 premium" on 18 March 1869, in a Portland (Maine) paper of 29 March. It may mean 270 or 370, and the page image would not load. With 270 in March and the 130 in February, 1869 would be about 654.
+- **Also not used:** three undated one-line fillers in other papers, read in the page text only: 600 (13 August 1869), nearly 500 (23 September) and 1,800 falling to 1,200 (16 November). The first two disagree with the letters of the same weeks.
+- **Two papers.** This is Salnave's. [Bassett (6 November 1872)](https://history.state.gov/historicaldocuments/frus1873p1v1/d205) has it at 2,000 to the silver dollar and the rebels' at 600. The _Herald_ of 27 January 1870 has 5,000 and 600.
+
+**Haiti, 1818–1825** goes from D to C; 1813–1817 stays D. Bassett says the gourde passed "at par with the American or Spanish silver dollar" under Pétion and in Boyer's first years, though it held a third of the silver. Ardouin and St John agree.
+For 1813–1817 Bassett, writing in 1872, is the only support. Against it, Bulmer-Thomas (2012) puts "the exchange rate of the gourde to the dollar" at 3:1 when Boyer reunited the country, citing the Bureau of the American Republics (1892), p. 96, not traced. It equals the coins' silver, so it may be that and not the rate paid: an inference.
+
+### Cuba, 1899–1914
+
+`CUP` is now 1.0989 to the US dollar, C. This revises R-030, which left the years empty because US money was official. That is true, but it was not what Havana reckoned in:
+
+- [Johnson, _The History of Cuba_, vol. 5 (1920)](https://www.gutenberg.org/ebooks/41267): "The Spanish gold dollar (peso oro Espanol), an imaginary coin … weighing 21.13 grains of fine gold … was taken as the standard". Havana, Pinar del Río, Matanzas and Santa Clara used it until the law of 29 October 1914; the eastern provinces used US money. 23.22 ÷ 21.13 is 1.0989 (derived).
+- [_The Cuba Review_, 1907](https://archive.org/details/cubareviewbullet05muns): "Spanish gold, worth 91 per cent. at present", which is 1.099.
+- [Porter, _Industrial Cuba_ (1899)](https://www.gutenberg.org/ebooks/41463): $66,000 in Spanish gold "equal to $60,000 U. S. currency", 1.10.
+- It carries on from the app's own 1.10 for 1898. The step to 1 in 1915 is the new peso, equal to the dollar.
+- The _Diario de la Marina_ quoted the rate daily. Search results show 108½ to 110 for 1903–14, but the pages could not be opened (the archive answered "Too Many Requests"), so they are a lead and not evidence.
+
+### Uruguay, 1949–1951
+
+Earlier sections list these as open. They are not: R-014 filled 1945–59 on 2026-12-24 with the average rate paid to exporters (García Repetto, in Zunino 2009, p. 28, read off a chart), C, with the free-market rate in the notes. Nothing changed.
+
+### The American states' pounds, 1784–1793
+
+McCusker's rates end with the war, but the app keeps each pound to 1793. Each state had its own fixed rating of the Spanish dollar (4s 6d sterling). Kelly's [_Universal Cambist_ (1821)](https://archive.org/details/b22012060_0001), p. 353, lists them; Morris (1782) and Jefferson (1784) agree but for Georgia and South Carolina.
+
+| Pounds | Years filled | The dollar | Silver in the pound (derived) | Tier |
+| --- | --- | --- | --- | --- |
+| New York | 1784–93 | 8s | 62.64 g | C |
+| New Jersey | 1784–93 | 7s 6d | 66.81 g | D |
+| Pennsylvania and Delaware; Maryland | 1791–93; 1785–86 and 1788–93 | 7s 6d | 66.81 g | C |
+| Virginia | 1791–93 | 6s | 83.52 g | C |
+| North Carolina | 1784–93 | 8s | 62.64 g | D |
+| South Carolina | 1784–93 | 4s 8d | 107.38 g | D |
+| Georgia | 1784–93 | 5s (Morris, Jefferson; Kelly has 4s 8d) | 100.22 g | D |
+
+D where the state's paper of the 1780s may have passed below its rating. New York's, also of 1786, is said to have lost little; North Carolina's a great deal. That rests on a secondary account read only in summary, and no dated discount was found. The war years, about 1776 to 1783, stay empty: the paper collapsed, and the ratings would mislead.
+
+### Nova Scotia, Prince Edward Island and British Honduras before 1789
+
+Their pounds were tied to sterling, whose yearly rates begin in 1789 with none for 1790. The same ratings now go through sterling's silver for
+the earlier years and 1790, C: Nova Scotia 1750–88 and Prince Edward Island 1785–88 at 5s to the dollar (Chalmers, pp. 188 and 195), British
+Honduras 1784–88 at 6s 8d (p. 140). Chalmers says the Halifax rating underlay the colony's first currency act, of 1787. McCullough (1983, p. 85) dates it to about 1750, "only established by custom", and has it in use until 1842. British Honduras uses 4s 4d sterling to the dollar, as its later rate does; at the usual 4s 6d it would be 4% higher.
+
+Still open:
+
+- **Honduras, 1862–1869**: Young (1925, p. 92, quoted in the [Atlas of Money](https://atlasofmoney.org/entry/hn-moneda-provisional)) says the copper passed at face value at first, then lost value until it was refused. No date or rate. The _Herald_ had nothing.
+- **Dominican paper of 1866** (`X-DOT`): no dated rate. A search of the same newspapers for 1866–67 found none.
+- **Colonial pounds before 1776**: 21 of the region's currencies still have years without a rate of their own. Most convert by the nearest year's rate, which the app says. Five don't: New Jersey 1704–15, 1722–36 and 1767–73; Maryland 1703–08 and 1710–14; Virginia 1692–1707;
+  North Carolina 1712–14, 1716–21, 1730, 1732–34, 1742–44 and 1751–53; and Georgia 1766–67, 1769–71 and 1773–74.
+
+The `financial-history-auditor` checked these changes before they were committed. Its corrections are included: the tiers of Haiti's 1813–17 and 1868 and of New Jersey, the wording of the averages, Kelly's page and McCullough's date for Nova Scotia.
