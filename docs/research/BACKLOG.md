@@ -124,7 +124,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
-| [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
+| [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | blocked    |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | done       | Claude Code |                                              |
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | done       | Claude Code |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | done       | Claude Code |                                              |
