@@ -5133,6 +5133,15 @@ P3 · Suited to: Codex; Claude Cowork for the [brief of 2026-12-21](investigatio
     collection is online, and the I.B.N.S. pictures credited to Pick suggest that it holds the Solomon Islands notes:
     [OUTREACH](OUTREACH.md) 21. Nor has bavarikon a free note for Tonga, Mozambique, Mali, Vietnam, or Croatia and Bosnia of the
     1990s, whose pictures are fair use.
+  - KENOM through the Wayback Machine, later on 2026-12-24: it has no usable copy of KENOM's searches (the first 5,000 captures are
+    other projects' coins), and record pages of the foundation (`record_DE-MUS-106425_kenom_NNNNNN`) for 159 of its
+    notes. 58 were read, none of them Haitian, Gambian, Somalian or from the Solomon Islands; then the archive refused
+    connections, and the reading was stopped. To finish: list the captures under `www.kenom.de/objekt/` and
+    `www.kenom.de/id/` with that prefix, and read the titles slowly, one at a time. Little is expected: bavarikon's
+    record numbers are KENOM's, and HTI-41 (398072) and HTI-68 (398073) are consecutive, so the notes of 1871 were
+    probably not digitised with the others (an inference).
+  - From the same collection, the gourde from 1872 (`HTG`) has four notes of 1875 to about 1932, added 2026-12-24 at the
+    user's request. The other Haitian ones on bavarikon, of 1827 to about 1942, are free to use too.
   - For the somalo, the issuer's own book, _La Cassa per la circolazione monetaria della Somalia_ (1966;
     `cassa-somalia-1966`), has facsimile plates 8–15 (PDF pp. 87–94) of the notes of 1, 5 (two types), 10, 20 and 100
     somali and the coins of 1 somalo and 50, 10, 5 and 1 centesimi. D15 allows a picture without a free licence only
