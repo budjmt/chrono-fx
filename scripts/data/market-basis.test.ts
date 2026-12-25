@@ -44,7 +44,7 @@ describe('the last year and today are on one basis (R-008)', () => {
 	it('every current market rate follows a yearly market rate', () => {
 		const ids = Object.keys(latest.market ?? {});
 		expect(ids).toEqual(
-			expect.arrayContaining(['CUP', 'KPW', 'LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER'])
+			expect.arrayContaining(['CUP', 'ETB', 'KPW', 'LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER'])
 		);
 		for (const id of ids) {
 			const then = yearly(id)!;

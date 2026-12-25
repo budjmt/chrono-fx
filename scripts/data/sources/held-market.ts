@@ -1,0 +1,9 @@
+/** The quotations behind the market rates held by hand (src/lib/data/rates/held-market.ts; R-008). */
+import { doc } from '../cite.js';
+
+export const HELD_MARKET_CITES = [
+	doc('capital-eth-2026-12', [
+		'the official exchange rate stood at 161.4 birr per U.S. dollar at the end of November',
+		'compared with roughly 194 birr per dollar on the parallel market'
+	])
+].map((cite, i) => ({ label: `Held market rates ${i}`, cite }));

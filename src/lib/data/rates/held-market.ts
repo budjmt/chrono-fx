@@ -1,0 +1,77 @@
+/**
+ * Market rates held by hand (R-008; docs/spec.md §6.5): currencies whose market rate is published only in
+ * reports and in the press, with no file to read. Each figure is written here with its own date and never
+ * fetched. It is bundled like the monthly rates and counts for 100 days; after that the official rate is used.
+ *
+ * To renew one, change `perUsd`, `date`, `what` and its source, and the quotation in
+ * scripts/data/sources/held-market.ts. Then run `pnpm data:rates`, which says when a figure is too old.
+ */
+// Relative, not #lib: this module also runs in the Node build scripts.
+import { daysBetween } from '../../domain/period.js';
+import type { CurrencyId, CurrentRate, Source, Tier } from '#lib/domain/types.js';
+
+export interface HeldRate {
+	/** Units per US dollar on the market. */
+	perUsd: number;
+	/** The day the figure stands for. */
+	date: string;
+	tier: Tier;
+	/** What the figure is, for the note; the official rate is added to it. */
+	what: string;
+	source: Source;
+}
+
+export const HELD_MARKET: Readonly<Record<CurrencyId, HeldRate>> = {
+	// Checked against the Ethiopian Economics Association's 187 on 30 September 2026 and the World Bank's
+	// premium of 13% in August. The UNDP's own page answers 403, so its figure is read in the newspaper.
+	ETB: {
+		perUsd: 194,
+		date: '2026-11-30',
+		tier: 'C',
+		what: 'About what a dollar cost on the parallel market in Ethiopia at the end of November 2026, from the UN Development Programme’s economic profile, as the newspaper Capital reports it.',
+		source: {
+			id: 'undp-eth-market',
+			name: 'UNDP Ethiopia, Quarterly Economic Profile, as reported by Capital',
+			url: 'https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/',
+			license: '© Capital; a single figure is cited as a fact',
+			ref: {
+				type: 'webpage',
+				author: 'Capital',
+				date: '2026-12-23',
+				title:
+					'Ethiopia’s parallel market premium drops from 60.6% to 10%, edges up to 20% in late 2026',
+				container: 'Capital (Addis Ababa)',
+				detail:
+					'after the United Nations Development Programme, Quarterly Economic Profile, December 2026',
+				url: 'https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/'
+			}
+		}
+	}
+};
+
+export const HELD_SOURCES: Source[] = Object.values(HELD_MARKET).map((h) => h.source);
+
+/** A held figure older than this many days, or dated after today, isn't used. */
+const HELD_MAX_AGE_DAYS = 100;
+
+/** The rate to bundle, with the official one in its note; throws once the figure is too old. */
+export function heldRate(
+	code: CurrencyId,
+	today: string,
+	official: CurrentRate,
+	held: HeldRate = HELD_MARKET[code]!
+): CurrentRate {
+	const age = daysBetween(held.date, today);
+	if (age < 0 || age > HELD_MAX_AGE_DAYS)
+		throw new Error(`the figure held by hand is of ${held.date}; look for a newer one`);
+	const figure = official.perUsd.toLocaleString('en', {
+		maximumFractionDigits: official.perUsd < 100 ? 2 : 0
+	});
+	return {
+		perUsd: held.perUsd,
+		date: held.date,
+		source: held.source.id,
+		tier: held.tier,
+		note: `${held.what} The official rate was ${figure} on ${official.date}.`
+	};
+}

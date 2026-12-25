@@ -552,7 +552,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   Somalia takes FSNAU and FEWS NET's monthly rate on the same terms (public, with credit), C, before the official rate at D; it may be up to 100 times the official one, as it was 55 times in October 2026. If the survey can't be read and the last figure is too old, the World Bank's estimate (Real Time Prices, CC BY 4.0) is used at D, for 180 days from its date, as that file lags.
 - **One basis for the last years and today (R-008, 2026-12-24):** a currency whose current rate is a market rate takes
   the market's yearly averages for the years before it, back to the year when market and official rates were last close
-  (`market-years.ts`), at C, with the official figure in the note. Burundi and Ethiopia take them too, though today's rates for them are official: those carry a note. The World Bank's alternative factor counts as a market
+  (`market-years.ts`), at C, with the official figure in the note. Burundi takes them too, though today's rate for it is official: it carries a note. The World Bank's alternative factor counts as a market
   rate only in the years it follows one (`market-basis.ts`). A test fails if a currency's last year and its current rate
   are on different bases and neither says so. So Venezuela, whose past years are the parallel market's, takes
   the same file's newest daily figure (xjp.cl, CC BY 4.0), bundled like the monthly ones but for 30 days only; after
@@ -562,6 +562,9 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 - **North Korea (R-008, 2026-12-25; for the user's decision):** AsiaPress's weekly report of what a dollar costs on markets in the northern provinces (66,000 won on 4 December 2026), bundled the same way, C, for 30 days. After that the
   official 130, D. The years 2003–25 take the market's rate too. AsiaPress's site states no terms of reuse.
 - **Somaliland (R-165, 2026-12-25):** the market's monthly rate from the same request as Somalia's, C, for 100 days from its date; then the last official rate found, C, held by hand with its own date.
+- **Market rates held by hand (R-008, 2026-12-25):** where a market rate is published only in reports and the press, one figure is written in `rates/held-market.ts` with its own date and source. It is bundled like
+  the monthly ones and counts for 100 days from that date; then the official rate is used and `pnpm data:rates` says that a newer figure is needed.
+  - **Ethiopia:** 194 birr at the end of November 2026 (UNDP, as the newspaper Capital reports it), C, a fifth over the official 161.4. After that the official rate, B.
 - **Transnistria (R-162, 2026-12-25; for the user's decision):** the Transnistrian Republican Bank's official rate, A, which no other
   provider has. Its table is closed to browsers, so the rate is only ever bundled, and counts as current for 30 days; after that it is shown as stale.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.

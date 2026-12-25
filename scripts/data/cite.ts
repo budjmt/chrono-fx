@@ -508,6 +508,14 @@ export const DOCS: Record<
 		text: 'https://www.safe.gov.cn/en/2010/0730/943.html',
 		html: true
 	},
+	// R-008: a report by the UN Development Programme whose own page can't be read by programs.
+	'capital-eth-2026-12': {
+		citation:
+			'Capital (Addis Ababa), Ethiopia’s parallel market premium drops from 60.6% to 10%, edges up to 20% in late 2026, 23 December 2026',
+		url: 'https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/',
+		text: 'https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/',
+		html: true
+	},
 	'sanaa-center-4740': {
 		citation: "Sana'a Center for Strategic Studies, 2017",
 		url: 'https://sanaacenter.org/publications/analysis/4740',

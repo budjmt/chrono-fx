@@ -103,6 +103,12 @@ export const CONTEXT: Record<
 		context:
 			'The rouble used in Transnistria, at the official rate of the bank that issues it; none of the other sources has it. It is read when the site is built, not live, and its own date is shown.'
 	},
+	'undp-eth-market': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on Ethiopia’s parallel market, because the other sources give only the official rate, about a sixth lower. It comes from the quarterly report of the UN Development Programme, as the newspaper Capital printed it. It is one figure, entered by hand, and used for up to 100 days from its own date; after that the official rate is shown.'
+	},
 	'asiapress-weekly': {
 		group: 'rates',
 		tier: 'C',

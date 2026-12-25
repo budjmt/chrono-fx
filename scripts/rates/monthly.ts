@@ -8,6 +8,7 @@ import {
 	fewsRate,
 	type FewsShilling
 } from '../../src/lib/data/rates/fews.js';
+import { HELD_MARKET, heldRate } from '../../src/lib/data/rates/held-market.js';
 import { FEWS, isFreshMonthly, MONTHLY_SOURCES } from '../../src/lib/data/rates/monthly-market.js';
 import { RATE_SUDAN } from '../../src/lib/data/rates/providers.js';
 import { fromRtfx } from '../../src/lib/data/rates/rtfx.js';
@@ -37,6 +38,13 @@ export async function addMonthly(
 		if (official[code])
 			try {
 				rates[code] = await from(fetch, today, official[code], opts);
+			} catch (e) {
+				problems.push(`${code}: ${(e as Error).message}`);
+			}
+	for (const code of Object.keys(HELD_MARKET))
+		if (official[code])
+			try {
+				rates[code] = heldRate(code, today, official[code]);
 			} catch (e) {
 				problems.push(`${code}: ${(e as Error).message}`);
 			}

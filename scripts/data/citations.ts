@@ -48,6 +48,7 @@ import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
 import { KP_PRICE_CITES } from './sources/north-korea-prices.js';
 import { NORTH_KOREA_RICE_CITES } from './sources/north-korea-rice.js';
+import { HELD_MARKET_CITES } from './sources/held-market.js';
 import { MARKET_YEAR_CITES } from './sources/market-years.js';
 import { SUZHOU_RICE_CITES } from './sources/suzhou-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
@@ -265,6 +266,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...KP_PRICE_CITES,
 		...DANZIG_CITES,
 		...CN_OCC_CITES,
+		...HELD_MARKET_CITES,
 		...MARKET_YEAR_CITES,
 		...NORTH_KOREA_RICE_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),

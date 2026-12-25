@@ -3189,7 +3189,7 @@ Turkey in 1801, which follows the same index: levels for 1801–1914 agree withi
   - **Ethiopia 2017–25.** The survey in Addis Ababa: 28.65, 45.29, 56.44, 76.88, 103.38, 118.89 and 152 for 2017 and 2020–25, of 11, 12, 11, 12, 8, 9 and 6 months. For 2018 and 2019, when it has seven and six, the official rate plus 24% and 33%, the means of the
     monthly premiums in figure 1 of IMF Country Report 25/189, p. 5 (a picture, read to about half a point; its means are 12.4% for 2015, 12.6% for 2016 and 18.5% for 2017). 2025 is January to June only and so too low: the market reached about 180 in November (UNDP, _Quarterly Economic Profile_, June 2026, figure 8).
   - **Burundi 2015–25** (2014: 1,558 against 1,547). The survey in Gitega to 2023: 1,826.97, 2,337.35, 2,712.61, 2,638.13, 2,958.19, 3,037.5, 3,399.17, 3,366.67 and 4,292.5; then 6,410 and 7,160, the month-ends of figure 5 in IMF Country Report 26/150, p. 34, read off the coordinates. The same line gives 3,391, 3,469 and 4,310 for 2021–23.
-  - The current rates of Ethiopia (B) and Burundi (C) stay official, with notes: 159.6 birr against "close to 180" in May 2026 (UNDP, the same).
+  - Burundi's current rate (C) stays official, with a note. Ethiopia's was official too until 2026-12-25 ("Market rates held by hand").
 - **Cuba's informal market, 2021–25 (2026-12-24, R-008, `market-years.ts`):** pesos per US dollar. ECLAC: "La cotización promedio para el año (enero-noviembre) en el mercado informal se situó en 212 pesos cubanos por dólar"
   ([Balance Preliminar 2023, Cuba](https://repositorio.cepal.org/server/api/core/bitstreams/bbf882f0-8bb0-4b21-b051-34c664264876/content), p. 2); "cuya cotización promedio para el año 2024 se estimó en 325" (Estudio Económico 2025, Cuba, p. 3; the
   Balance of 2024 had 320 to November); "una cotización promedio de 375 pesos cubanos por dólar entre enero y noviembre" (Balance Preliminar 2025, Cuba, p. 2). 2021 and 2022 are derived, D: (40 + 72) / 2 = 56 and (72 + 170) / 2 = 121, from
@@ -3897,6 +3897,17 @@ What each file under `static/data/map/` comes from (`pnpm data:map`; [spec §4.6
   The means of its months are 88.3, 122.2, 373.2, 677.3, 3,364.3 and 11,949.1 for 1775–80: 1.131 to 1.133 times Z 557 of _Historical Statistics_. The yearly figures stay on Z 557's base.
 - **Bank of Korea, Issue Note 2026-32** (Lim 2026), read from a copy in the user's cache; "All Rights Reserved", figures cited as facts with the credit it asks for. Figure 1 (p. 3) prints the yearly changes of the bank's index of
   North Korean market prices for 2007–09 and 2011–25. Chained (derived): 2010 = 100, 2012 = 578, 2023 = 1,013, 2025 = 1,645. The Korea Development Institute's rice price rises 2.4 times in 2025, the index 1.6 times.
+
+## Market rates held by hand (2026-12-25, R-008)
+
+Single figures for currencies whose market rate appears only in reports and the press (`rates/held-market.ts`, quotations in `sources/held-market.ts`). Units per US dollar. All are under copyright and cited as facts, with short quotes.
+
+- **Ethiopia, 194 birr, end of November 2026 (C):** "the official exchange rate stood at 161.4 birr per U.S. dollar at the end of November", "compared with roughly 194 birr per dollar on the parallel market"
+  ([Capital, 23 December 2026](https://capitalethiopia.com/2026/12/23/ethiopias-parallel-market-premium-drops-from-60-6-to-10-edges-up-to-20-in-late-2026/), from the UNDP's _Quarterly Economic Profile_ of December 2026).
+  The UNDP's own [page](https://www.undp.org/ethiopia/publications/quarterly-economic-profile-ethiopia-dec-2026) answered 403 and wasn't read.
+  - **The official rate isn't enough:** the birr floats since July 2024, but the gap was 13% in August 2026 (World Bank, _Macro Poverty Outlook_, October 2026, p. 2), 16% on 30 September (187 against 160.90, Ethiopian Economics Association) and 20% at the end of November.
+  - **To renew it:** the UNDP's profile comes out every quarter.
+  - **Not usable:** the World Bank's _Real Time Prices_ (`exchange_rate_unofficial` is 162.44 for August 2026, the official rate) and the World Food Programme's file, which stops in June 2025.
 
 ### The Java rupee and the Genevan franc (2026-12-25)
 

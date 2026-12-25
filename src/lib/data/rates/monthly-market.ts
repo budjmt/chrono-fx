@@ -7,6 +7,7 @@
 // Relative, not #lib: this module also runs in the Node build scripts.
 import { daysBetween } from '../../domain/period.js';
 import type { CurrentRate, Source } from '#lib/domain/types.js';
+import { HELD_SOURCES } from './held-market.js';
 
 export const WFP: Source = {
 	id: 'wfp-market-rates',
@@ -100,8 +101,11 @@ export const ASIAPRESS: Source = {
 	}
 };
 
-/** Sources whose bundled figures are market rates: daily for Venezuela and Cuba, weekly for North Korea, else monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, RTFX, XJP, BCC, ASIAPRESS];
+/**
+ * Sources whose bundled figures are market rates: daily for Venezuela and Cuba, weekly for North Korea,
+ * single figures for those held by hand (held-market.ts), else monthly.
+ */
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, RTFX, XJP, BCC, ASIAPRESS, ...HELD_SOURCES];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
