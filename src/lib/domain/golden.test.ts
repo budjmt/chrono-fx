@@ -2460,8 +2460,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Kopeks to the tenga. Bukhara's fell to a fixed 15; Khiva's stayed at 20.
 		const kopeks = (id: string, y: number) => (100 * of('X-RUE', y)) / of(id, y);
 		near(kopeks('X-UZB', 1841), 19.52, 1e-3);
-		near(kopeks('X-UZB', 1880), 20, 1e-4);
-		near(kopeks('X-UZB', 1895), 14.5, 1e-4);
+		near(kopeks('X-UZB', 1872), 20, 1e-4);
+		near(kopeks('X-UZB', 1895), 15, 1e-4);
 		near(kopeks('X-UZB', 1910), 15, 1e-4);
 		expect(usd('X-UZB', 1910)).toMatchObject({ tier: 'B' });
 		near(kopeks('X-UZV', 1858), 20, 0.03); // from 7 pence, another source
@@ -2477,20 +2477,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-FRR', 1863) / of('X-UZV', 1863), 0.75, 1e-4); // francs
 		near(kopeks('X-UZV', 1870), 350 / 16, 1e-4);
 		near(kopeks('X-UZV', 1882), 20, 1e-4);
-		// Pochekaev: the fall of 1893, then estimates above the banks' 12 and 14.
+		// Pochekaev: the fall of 1893; then estimates between the market's rates.
 		for (const [y, k] of [
 			[1891, 17.28],
 			[1893, 14],
-			[1894, 15],
-			[1896, 16],
-			[1898, 17],
-			[1901, 17]
+			[1888, 18],
+			[1896, 14],
+			[1898, 16],
+			[1899, 18]
 		] as const) {
 			near(kopeks('X-UZV', y), k, 1e-4);
 			expect(usd('X-UZV', y), `Khiva ${y}`).toMatchObject({ tier: 'D' });
 		}
 		near(kopeks('X-UZB', 1893), 18, 1e-4);
-		near(kopeks('X-UZV', 1902), 18, 1e-4);
+		near(kopeks('X-UZV', 1902), 19.5, 1e-4);
 		near(kopeks('X-UZV', 1918), 20, 1e-4);
 		near(kopeks('X-UZB', 1916), 15, 1e-4);
 		near(kopeks('X-UZB', 1896), 16, 1e-4);
@@ -2516,7 +2516,22 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-UZV', 1860, 20, 'D'],
 			['X-UZV', 1866, 20, 'D'],
 			['X-UZV', 1871, 21, 'D'],
-			['X-UZV', 1885, 19, 'D']
+			['X-UZV', 1885, 19, 'D'],
+			// The Turkestan Collection: market rates, in paper rubles.
+			['X-UZB', 1877, 21, 'C'],
+			['X-UZB', 1878, 29, 'C'],
+			['X-UZB', 1879, 29.5, 'C'],
+			['X-UZB', 1882, 27, 'D'],
+			['X-UZB', 1884, 25, 'C'],
+			['X-UZB', 1885, 23, 'C'],
+			['X-UZB', 1887, 1200 / 49, 'C'],
+			['X-UZB', 1889, 22, 'D'],
+			['X-UZV', 1894, 14.5, 'C'],
+			['X-UZV', 1895, 40 / 3, 'C'],
+			['X-UZV', 1897, 100 / 6.875, 'C'],
+			['X-UZV', 1901, 19.5, 'C'],
+			['X-UZQ', 1841, 1282 / 73.5, 'C'],
+			['X-UZQ', 1845, 19, 'D']
 		] as const) {
 			near(kopeks(id, y), k, 1e-4);
 			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier });
@@ -2526,7 +2541,13 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
 		none('X-UZB', 1920);
 		none('X-UZV', 1845);
-		none('X-UZV', 1888);
+		for (const [y, tier] of [
+			[1830, 'D'],
+			[1838, 'C']
+		] as const) {
+			near(amount(run(1, 'X-UZV', y, 'XAG', y, 'cti')) * 31.1034768, 2.571, 1e-3);
+			expect(usd('X-UZV', y), `Khiva ${y}`).toMatchObject({ tier });
+		}
 	});
 
 	it('follows local prices in Indochina 1910–42 and at Katta-Kurgan 1862–71 (R-124)', () => {

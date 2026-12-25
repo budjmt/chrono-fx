@@ -439,3 +439,40 @@ Source: Почекаев, Р. Ю. (2020). _Российский фактор п�
 - BGP p. 35: on 1 July 1923 the bazaar gave 15½ Soviet paper rubles for a tenga. That is the silver coin, after the emirate, so it doesn't continue the paper one.
 
 **Leads:** BGP table 5 (p. 29) has the People's Republic's paper money of 1920–21 by month, in its own rubles and in gold rubles; table 6 (p. 36) has bazaar rates for May to October 1923. They would serve a Bukharan ruble, which the app doesn't have. NEB also has prices in tenga and tilla at Bukhara, Tashkent and Khiva for 1849–50.
+
+## Eleventh pass: the Turkestan Collection, and a monthly series for Khiva (2026-12-25)
+
+**Source:** _Туркестанский сборник_, 594 volumes of books and cuttings, at archive.org (`turkestan-collection`). The text of all 594 was searched for the tenga near a rate, twice, the second time allowing for misread letters. The text layer is poor, so some passages will have been missed. Every figure below was read on the page image.
+
+**No monthly or daily series for Khiva was found.** The nearest is TS 464, pp. 122–128 (signed Ю. О. Я., about 1908), the article earlier passes could not find. It says the author looked through the district heads' reports and the consulate's accounts for 20 years, but it prints only the figures below. It gives the season's shape for its own time without a full set of figures: "въ августѣ, сентябрѣ, октябрѣ и ноябрѣ … курсъ ея поднимается до 20 коп. и выше", and lower "въ январѣ и февралѣ, во время сбора податей, и въ іюнѣ мѣсяцѣ" (p. 128). The reports themselves would be in Uzbekistan's state archive.
+
+| Coin | When | Kopeks | Where | Used |
+| --- | --- | --- | --- | --- |
+| Khiva | 1838 | half a paper ruble | TS 50, p. 59 of the article | 14.3 in silver, C |
+| Khiva | November 1894 | 14.5 | TS 419, Shkapsky in _Русская мысль_ 1898, no. 7–8, p. 126 | 1894, C |
+| Khiva | 1895 | 13.3 | TS 464, p. 126 | 1895, C |
+| Khiva | end of 1897 | 1.35–1.40 rubles in tenga to the ruble; "14,2 до 14,8" (14.3 on the next column) | TS 464, pp. 126–127 | 14.5, C |
+| Khiva | start of 1900 | 20 | TS 464, p. 128 | with the next row |
+| Khiva | April 1900 – December 1902 | 19–20 in the bazaars; 14 at the treasury | TS 464, p. 127 | 19.5 in 1900–02, C |
+| Kokand | 1841 | 61 in paper; 21 tenga to a tilla of 12.82 | TS 374, p. 211 of the article | 17.4 in silver, C |
+| Bukhara | 1877 | 21 | TS 195, p. 14 | C |
+| Bukhara | June 1878 | 29 (400 tenga, 116 rubles) | TS 288, Yavorsky vol. 1, p. 86 | C |
+| Bukhara | March 1879 | 29–30 (100 rubles in silver, 145–150 in paper) | TS 315, Yavorsky vol. 2, p. 353 | 29.5, C |
+| Bukhara | 1884 | 25 | TS 367, Lessar, p. 54 | C |
+| Bukhara | about 1885 | 23 (240 tenga, 55.20 rubles) | TS 420, Rzhevusky, p. 29 | C |
+| Bukhara | 1887 | 24.5 (16⅓ tenga for 4 rubles) | TS 540, Klemm, p. 6 | C |
+| Bukhara | December 1895 | 15.5 (42 tenga, 6.51 rubles) | TS 433, p. 20 | with Becker's 14.5: 15, C |
+
+**Decisions**
+
+- Bukhara's 20 kopeks for 1877–89 was the coin's nominal value. The app's ruble is the paper one, so the market's rate replaces it.
+- Khiva's 16 for 1895–97 and 17 for 1898–1901, both this investigation's estimates, are replaced. So is 18 for 1902: Rossikova's fish prices are undated, and TS 464 has 19 to 20.
+- 1887–89 is now filled at 18 (D). TS 464 describes a steady fall from 1887 to 1895, not a fall and recovery.
+- Khiva 1820–37 and 1839 are filled at D, because 1819 and 1838 agree. 1841–49 stays empty.
+- The 1841 date for Kokand comes from the article's "въ нынѣшнемъ (1841) году". The app's data for the coin now begin there.
+
+**Not used**
+
+- TS 500: Samarkand's grain prices of 1884–88 turned into kopeks at 20 to the tenga. That is the nominal value.
+- TS 70, a note in Vambery's history: 40 Khivan tenga to the pound, 6d. each. The app's 1863 figure is from Vambery's francs.
+- TS 5, on Tashkent's bazaar: 18 tenga to a tilla of 3.60 rubles, 20 kopeks, about 1865. It agrees with the app's 20 for 1851–65 but has no date.

@@ -1017,10 +1017,10 @@ export const ANCIENT: Currency[] = [
 		name: 'Kokandi tenga',
 		aliases: ['kokan', 'кокан', 'tanga', 'Kokand', 'Khokand', 'Khoqand', 'Khanate of Kokand'],
 		minorUnits: 2,
-		// R-124. 1850 is the first year of figures, not of the coin (data-starts.ts); Russia annexed the khanate in 1876.
+		// R-124. 1841 is the first year of figures, not of the coin (data-starts.ts); Russia annexed the khanate in 1876.
 		issuers: ['UZ'],
 		region: 'asia',
-		validFrom: 1850,
+		validFrom: 1841,
 		validTo: 1876,
 		kind: 'national',
 		wiki: 'Kokand tenga'

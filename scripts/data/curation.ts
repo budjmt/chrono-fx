@@ -3629,12 +3629,129 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-UZB',
 		to: 'X-RUE',
 		ratio: 5,
-		years: [1869, 1889],
+		years: [1869, 1876],
 		tier: 'C',
-		note: 'Derived from 20 kopeks, the value Russia gave the tenga in Turkestan in 1869 and its usual rate until the early 1890s.',
+		note: 'Derived from 20 kopeks, the value Russia gave the tenga in Turkestan in 1869 and its usual rate. From 1877 the paper ruble fell, and the market gave more.',
 		cite: doc(
 			'schuyler-turkistan-1',
 			'By a decree of the Ministry of Finance in 1869 the value of a tenga was fixed at twenty kopeks'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 21,
+		years: [1877, 1877],
+		tier: 'C',
+		note: 'Derived from 21 kopeks, “at the rate of 1877”.',
+		cite: read(
+			'Newspaper article on the tea trade of Bukhara, Туркестанский сборник, vol. 195, p. 14',
+			'https://archive.org/details/turkestan-collection',
+			'по курсу 1877 года, составляетъ 21 коп.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 400 / 116,
+		years: [1878, 1878],
+		tier: 'C',
+		note: 'Derived from 400 tenga as 116 paper rubles, 29 kopeks each, in June 1878. The paper ruble had fallen in the war with Turkey.',
+		cite: read(
+			'Яворский, И. Л. Путешествие русского посольства по Авганистану и Бухарскому ханству, vol. 1, p. 86',
+			'https://archive.org/details/turkestan-collection',
+			'прислалъ мнѣ 400 тенегъ вознагражденія (116 р. по курсу)'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 500 / 147.5,
+		years: [1879, 1879],
+		tier: 'C',
+		note: 'Derived from 100 rubles in Bukharan silver, 500 tenga, at 145 to 150 paper rubles in March 1879: 29½ kopeks. In another town the paper ruble stood lower still.',
+		cite: read(
+			'Яворский, И. Л. Путешествие русского посольства по Авганистану и Бухарскому ханству, vol. 2, p. 353',
+			'https://archive.org/details/turkestan-collection',
+			'за сто рублей бухарскимъ серебромъ даютъ 145 р. и даже 150 р. кредитн.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 27,
+		years: [1880, 1883],
+		tier: 'D',
+		note: 'Derived from 27 kopeks, between the 29½ of 1879 and the 25 of 1884. No rate dated in these years was found.',
+		cite: read(
+			'Лессар, П. М. Юго-западная Туркмения, p. 54, in Туркестанский сборник, vol. 367',
+			'https://archive.org/details/turkestan-collection',
+			'4 тенге составляютъ 1 кредитн. рубль'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 4,
+		years: [1884, 1884],
+		tier: 'C',
+		note: 'Derived from 4 tenga to the paper ruble, 25 kopeks, in the Sarik Turkmens’ country, where Bukharan money was used.',
+		cite: read(
+			'Лессар, П. М. Юго-западная Туркмения, p. 54, in Туркестанский сборник, vol. 367',
+			'https://archive.org/details/turkestan-collection',
+			'4 тенге составляютъ 1 кредитн. рубль'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 240 / 55.2,
+		years: [1885, 1885],
+		tier: 'C',
+		note: 'Derived from a soldier’s yearly pay of 240 tenga, 55 rubles 20 kopeks “at the rate”: 23 kopeks. The traveler set out in 1885, and the book gives no date for the figure.',
+		cite: read(
+			'Ржевуский, А. Из Мерва в Бухару, p. 29, in Туркестанский сборник, vol. 420 (1907)',
+			'https://archive.org/details/turkestan-collection',
+			'240 тенги въ годъ, что составляетъ по курсу 55 руб. 20 коп.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 24,
+		years: [1886, 1886],
+		tier: 'D',
+		note: 'Derived from 24 kopeks, between the 23 of 1885 and the 24½ of 1887. No rate dated in these years was found.',
+		cite: read(
+			'Клемм, В. (1887). Современное состояние торговли в Бухарском ханстве, p. 6, in Туркестанский сборник, vol. 540',
+			'https://archive.org/details/turkestan-collection',
+			'за 4 руб. кредитныхъ даютъ 16⅓ тен.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 49 / 12,
+		years: [1887, 1887],
+		tier: 'C',
+		note: 'Derived from 16⅓ tenga for 4 paper rubles: 24½ kopeks. The rate could change several times a day.',
+		cite: read(
+			'Клемм, В. (1887). Современное состояние торговли в Бухарском ханстве, p. 6, in Туркестанский сборник, vol. 540',
+			'https://archive.org/details/turkestan-collection',
+			'за 4 руб. кредитныхъ даютъ 16⅓ тен.'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'X-RUE',
+		ratio: 100 / 22,
+		years: [1888, 1889],
+		tier: 'D',
+		note: 'Derived from 22 kopeks, between the 24½ of 1887 and the 20 taken for 1890. No rate dated in these years was found.',
+		cite: read(
+			'Клемм, В. (1887). Современное состояние торговли в Бухарском ханстве, p. 6, in Туркестанский сборник, vol. 540',
+			'https://archive.org/details/turkestan-collection',
+			'за 4 руб. кредитныхъ даютъ 16⅓ тен.'
 		)
 	},
 	{
@@ -3670,11 +3787,15 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZB',
 		to: 'X-RUE',
-		ratio: 100 / 14.5,
+		ratio: 100 / 15,
 		years: [1895, 1895],
 		tier: 'C',
-		note: 'Derived from the market’s 14½ kopeks or more, when the State Bank offered 12.',
-		cite: becker1968(159, 'the current rate was 14.5 kopeks and higher')
+		note: 'Derived from 15 kopeks, between the year’s lowest, 14½, and December’s 15½ (42 tenga as 6 rubles 51 kopeks). The State Bank offered 12.',
+		cite: read(
+			'Правительственный вестник, 1896, in Туркестанский сборник, vol. 433 (1907), p. 20',
+			'https://archive.org/details/turkestan-collection',
+			'пудъ хлопка стоилъ 42 теньги (по курсу 6 руб. 51 коп.)'
+		)
 	},
 	{
 		id: 'X-UZB',
@@ -3780,6 +3901,45 @@ export const FX_PEGS: Peg[] = [
 			'Muraviev, N. (1871). Journey to Khiva through the Turcoman Country, 1819–20. Calcutta, part II, ch. III',
 			'https://archive.org/details/dli.csl.8787',
 			['The tilla contains 14 “Abass,”', 'Two tengas make a Khivan Abass']
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'XAG',
+		ratio: OZ_G / (17.996 / 7),
+		years: [1820, 1837],
+		tier: 'D',
+		note: 'Derived from 14.3 kopeks in silver, the value both in 1819 and in 1838. No rate dated in these years was found. An account of 1830 also has about half a paper ruble.',
+		cite: read(
+			'Хива и река Аму-Дарья, p. 59, in Туркестанский сборник, vol. 50 (1873)',
+			'https://archive.org/details/turkestan-collection',
+			'1 таньга почти равна нашей полтинѣ ассиг.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'XAG',
+		ratio: OZ_G / (17.996 / 7),
+		years: [1838, 1838],
+		tier: 'C',
+		note: 'Derived from half a ruble in paper, at 3½ to the silver ruble of 17.996 g: 14.3 kopeks. The rate moved constantly, and silver had fallen against gold in Khiva in 1837–38.',
+		cite: read(
+			'Хива и река Аму-Дарья, p. 59, in Туркестанский сборник, vol. 50 (1873)',
+			'https://archive.org/details/turkestan-collection',
+			'1 таньга почти равна нашей полтинѣ ассиг.'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'XAG',
+		ratio: OZ_G / (17.996 / 7),
+		years: [1839, 1839],
+		tier: 'D',
+		note: 'Derived from 14.3 kopeks in silver, as in 1838. The 6 pence of 1840 is a little more. No rate dated in this year was found.',
+		cite: read(
+			'Хива и река Аму-Дарья, p. 59, in Туркестанский сборник, vol. 50 (1873)',
+			'https://archive.org/details/turkestan-collection',
+			'1 таньга почти равна нашей полтинѣ ассиг.'
 		)
 	},
 	{
@@ -3943,11 +4103,24 @@ export const FX_PEGS: Peg[] = [
 		ratio: 100 / 19,
 		years: [1883, 1886],
 		tier: 'D',
-		note: 'Derived from 19 kopeks, between the 20 of 1882 and the 17.28 of the early 1890s. No rate dated in these years was found. From 1887 the khan struck so much coin that the rate fell sharply, so those years are left out.',
+		note: 'Derived from 19 kopeks, between the 20 of 1882 and the 17.28 of the early 1890s. No rate dated in these years was found.',
 		cite: read(
 			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 198',
 			'https://doi.org/10.17323/978-5-7598-1989-9',
 			'с 1887 г. начал активно чеканить таньгу'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 18,
+		years: [1887, 1889],
+		tier: 'D',
+		note: 'Derived from 18 kopeks, between the 19 taken for 1886 and the 17.28 of the early 1890s. From 1887 much coin was struck for Russian cotton buyers and for the khan, and the rate began to fall. No rate dated in these years was found.',
+		cite: read(
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 126',
+			'https://archive.org/details/turkestan-collection',
+			'одновременно началъ падать ея курсъ'
 		)
 	},
 	{
@@ -3979,53 +4152,92 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
-		ratio: 100 / 15,
+		ratio: 100 / 14.5,
 		years: [1894, 1894],
-		tier: 'D',
-		note: 'Derived from 15 kopeks, between the 14 of 1893 and about 16 from 1895. No rate was found for this year.',
+		tier: 'C',
+		note: 'Derived from 14½ kopeks, the rate used by a Russian official who questioned borrowers and lenders near Khiva in November 1894. Lenders wrote the coin down at 20.',
 		cite: read(
-			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 200',
-			'https://doi.org/10.17323/978-5-7598-1989-9',
-			'хивинская таньга снизилась с 17—18 до 14 коп.'
+			'Шкапский, О. (1898). Аму-Дарьинские кулаки пред судом шариата и казиев, Русская мысль 1898, no. 7–8, p. 126, in Туркестанский сборник, vol. 419 (1907)',
+			'https://archive.org/details/turkestan-collection',
+			'считая курсъ теньги въ 14,5 копеекъ'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 7.5,
+		years: [1895, 1895],
+		tier: 'C',
+		note: 'Derived from 1½ rubles in tenga for one paper ruble, as the report of the Russian district’s head had it: 13.3 kopeks. This was the lowest point.',
+		cite: read(
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 126',
+			'https://archive.org/details/turkestan-collection',
+			'дошло въ 1895 году до 1 рубля 50 коп. за рубль кредитный'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 100 / 14,
+		years: [1896, 1896],
+		tier: 'D',
+		note: 'Derived from 14 kopeks, between the 13.3 of 1895 and the 14½ of 1897. The fall stopped this year and a slow rise began.',
+		cite: read(
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 126',
+			'https://archive.org/details/turkestan-collection',
+			'Въ 1896 году паденіе курса пріостановилось'
+		)
+	},
+	{
+		id: 'X-UZV',
+		to: 'X-RUE',
+		ratio: 6.875,
+		years: [1897, 1897],
+		tier: 'C',
+		note: 'Derived from 1.35 to 1.40 rubles in tenga for one paper ruble at the end of the year: about 14½ kopeks. Tax collectors gave only 12½.',
+		cite: read(
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 126',
+			'https://archive.org/details/turkestan-collection',
+			'въ концѣ 1897 года колеблется между 1 рублемъ 35 коп. и 1 рублемъ 40 коп. за одинъ кредитный рубль'
 		)
 	},
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
 		ratio: 100 / 16,
-		years: [1895, 1897],
+		years: [1898, 1898],
 		tier: 'D',
-		note: 'Derived from about 16 kopeks: Russian banks offered 12 from 1895, and sellers would have lost 3 to 5 on each coin. The rate swung with the seasons.',
+		note: 'Derived from 16 kopeks, on the rise from 14½ at the end of 1897 to 20 about the start of 1900. No rate dated in this year was found.',
 		cite: read(
-			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 203',
-			'https://doi.org/10.17323/978-5-7598-1989-9',
-			'теряя на каждой монете по 3—5 коп.'
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 128',
+			'https://archive.org/details/turkestan-collection',
+			'приблизительно къ началу 1900 года, хивинская теньга въ своихъ курсовыхъ колебаніяхъ достигла 20 коп.'
 		)
 	},
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
-		ratio: 100 / 17,
-		years: [1898, 1901],
+		ratio: 100 / 18,
+		years: [1899, 1899],
 		tier: 'D',
-		note: 'Derived from 17 kopeks, between about 16 in 1897 and 18 in 1902. Russian banks took the coin at 14 from April 1898, below the market. No market rate was found for these years.',
+		note: 'Derived from 18 kopeks, on the rise from 14½ at the end of 1897 to 20 about the start of 1900. No rate dated in this year was found.',
 		cite: read(
-			'Почекаев, Р. Ю. (2020). Российский фактор правового развития Средней Азии: 1717–1917, p. 204',
-			'https://doi.org/10.17323/978-5-7598-1989-9',
-			'было предписано принимать таньгу по 14 коп.'
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 128',
+			'https://archive.org/details/turkestan-collection',
+			'приблизительно къ началу 1900 года, хивинская теньга въ своихъ курсовыхъ колебаніяхъ достигла 20 коп.'
 		)
 	},
 	{
 		id: 'X-UZV',
 		to: 'X-RUE',
-		ratio: 5 / 0.9,
-		years: [1902, 1902],
+		ratio: 100 / 19.5,
+		years: [1900, 1902],
 		tier: 'C',
-		note: 'Derived from the price of fish near the Aral Sea: 5 tenga, “that is, 90 kopeks”, or 18 each. Another price there gives 17.8.',
+		note: 'Derived from the bazaars’ 19 to 20 kopeks, when the Russian treasury took the coin at 14. A traveler’s fish prices, printed in 1902, have 18.',
 		cite: read(
-			'Россикова, А. Е., in Русский вестник, vol. 280 (1902), p. 588',
-			'https://babel.hathitrust.org/cgi/pt?id=coo.31924106787983&seq=672',
-			'принимается за 5 хивинскихъ тенегъ, т. е. до 90 коп.'
+			'Ю. О. Я. (about 1908). Хивинская теньга в связи с недавним прошлым теньгового вопроса, Туркестанский сборник, vol. 464, p. 127',
+			'https://archive.org/details/turkestan-collection',
+			'не соотвѣтствовалъ дѣйствительной котировкѣ кружка теньги на биржѣ, т. е. на базарахъ (19—20 коп.)'
 		)
 	},
 	{
@@ -4033,7 +4245,7 @@ export const FX_PEGS: Peg[] = [
 		to: 'X-RUE',
 		ratio: 5,
 		years: [1903, 1913],
-		note: 'Derived from the market’s rate, about 20 kopeks (19 to 20½ in one account). Russian treasuries took it at 15.',
+		note: 'Derived from the market’s rate, about 20 kopeks (19 to 20½ in one account). Russian treasuries took it at 15. It rose each year to 20 or more from August to November, when cotton was bought, and dipped in January, February and June.',
 		cite: masalsky1913('серебряная теньга, стоимостью на наши деньги около 20 коп.')
 	},
 	{
@@ -4061,6 +4273,32 @@ export const FX_PEGS: Peg[] = [
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
 			'5 таньга приравнивались 1 российскому рублю'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: (21 * 3.5) / 12.82,
+		years: [1841, 1841],
+		tier: 'C',
+		note: 'Derived from 21 tenga to the tilla of 12 rubles 82 kopeks in paper, at 3½ paper rubles to the silver one: 17.4 kopeks.',
+		cite: read(
+			'Обозрение Кокандского ханства в нынешнем его состоянии, p. 211, in Туркестанский сборник, vol. 374 (1883)',
+			'https://archive.org/details/turkestan-collection',
+			'На наши ассигнаціи теньга стоитъ 61 копейку съ небольшимъ'
+		)
+	},
+	{
+		id: 'X-UZQ',
+		to: 'X-RUE',
+		ratio: 100 / 19,
+		years: [1842, 1849],
+		tier: 'D',
+		note: 'Derived from 19 kopeks, between the 17.4 of 1841 and the 20 of about 1850. No rate dated in these years was found.',
+		cite: read(
+			'Обозрение Кокандского ханства в нынешнем его состоянии, p. 211, in Туркестанский сборник, vol. 374 (1883)',
+			'https://archive.org/details/turkestan-collection',
+			'На наши ассигнаціи теньга стоитъ 61 копейку съ небольшимъ'
 		)
 	},
 	{
