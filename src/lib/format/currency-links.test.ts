@@ -78,7 +78,11 @@ describe('currencies named in text', () => {
 		expect(found('The euro replaced the lev.', [], 'BGN')).not.toContain('lev=BGL');
 		expect(found('replacing the pound with the dollar', [], 'X-NZP')).toEqual([]);
 		// Nor a part of a longer name.
-		expect(found('It also replaced the peso fuerte at par', [], 'ARM')).toEqual([]);
+		expect(found('It also replaced the peso fuerte at par', [], 'ARM')).toEqual([
+			'peso fuerte=X-ARF'
+		]);
+		// Any full-weight silver peso, outside Argentina's pages.
+		expect(found('la suma de cien pesos fuertes', [], 'X-DOR')).toEqual([]);
 	});
 
 	it('takes names of the unit first', () => {

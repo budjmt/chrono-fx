@@ -102,6 +102,7 @@ const NAMES: Record<CurrencyId, string[]> = {
 	INR: ["Company's rupee", 'British rupee', 'Indian silver rupee'],
 	YDD: ['South Arabian dinar'],
 	'X-ARC': ['peso moneda corriente'],
+	'X-XRU': ['Rwanda and Burundi franc'],
 	'X-ATK': ['Austrian crown'],
 	'X-AHK': ['Austro-Hungarian crown'],
 	'X-BEB': ['Brabant groat'],
@@ -222,6 +223,12 @@ const NOT_NAMES = new Set(['Gold dinar', 'Republic of San Marco']);
 /** One currency's name, and another's only in a text about that other: Russia's paper ruble. */
 const WHERE_ABOUT: Record<string, CurrencyId> = { assignat: 'X-RUA', assignats: 'X-RUA' };
 
+const FUERTE: Record<string, CurrencyId> = {
+	'peso fuerte': 'X-ARF',
+	'pesos fuerte': 'X-ARF',
+	'pesos fuertes': 'X-ARF'
+};
+
 /** What a shared name means in a text about the currency given, where other sources settle it. */
 const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// Its notes were French Equatorial Africa's, overprinted.
@@ -236,6 +243,10 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// Uruguay's, not Argentina's.
 	'X-UYN': { 'peso moneda nacional': 'X-UYN' },
 	UYP: { 'peso moneda nacional': 'X-UYN' },
+	// Argentina's; elsewhere the words mean any full-weight silver peso.
+	'X-ARC': FUERTE,
+	'X-ARE': FUERTE,
+	ARM: FUERTE,
 	// Paraguay's, not Argentina's.
 	PYG: { 'peso fuerte': 'X-PYP', 'pesos fuerte': 'X-PYP' },
 	// "The austral was replaced by the convertible peso".

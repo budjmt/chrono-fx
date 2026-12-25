@@ -3843,3 +3843,15 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Which CFA franc:** the Central African one (`XAF`), at 1 to 1 for 1946–1972 (B); until now the app took the West African (`XOF`). Both had the same value in those years, so no figure changes.
 - **Source:** Liganda, "Monetary History: Saint-Pierre and Miquelon". The islands were "attached to the African currency area, creating the Saint-Pierre and Miquelon CFA Franc", and "Overprinted banknotes for French Equatorial African continued to be issued" there. In the war, too, they "received money issued for French Equatorial Africa".
 - **An inference:** no source found says "Central African CFA franc" of the islands. It follows from whose notes they used. Wikipedia's "French Equatorial African franc" has the Caisse Centrale de la France d'Outre-Mer, which issued the islands' notes, take over that region's in 1944. The decree of December 1945 was not found.
+
+### The peso fuerte, the Guinean peseta and the Ruanda-Urundi franc (2026-12-25)
+
+Three currencies that articles in the app name and the catalogue lacked. The user chose to add them.
+
+- **Argentine peso fuerte** (`X-ARF`, 1826–1881): 4.90 to the pound for 1864–81 (B; Mulhall 1869, p. 156), and a sixteenth of the gold onza before, 4.96 to the pound (C, derived; Agote 1887, pp. 378–379, prices the onza to 1863 and the peso after). R-129's check of Pillado
+  against the onza at 16 pesos agrees in most years. Wikipedia's "17 pesos fuerte equal to one Spanish ounce" is not used. It was a multiple of the paper peso, 25 for 1867–75; the two rates still give 25. It passed into the peso moneda nacional at par (C, Wikipedia).
+- **Equatorial Guinean peseta** (`X-GQP`, 1969–1975): the Spanish peseta at par (A; IMF, _Annual Report_ 1972, p. 61, 70 to the dollar). Dates and ratios from the Bundesbank's _Metadata_, p. 79.
+- **Ruanda-Urundi franc** (`X-XRU`, 1960–1964): 50 to the dollar (A to 1962; IMF, _Annual Report_ 1962, p. 230), carried to 1964 (B), when Rwanda's and Burundi's francs took it at par and stood at 50. Dates and ratios from the Bundesbank, pp. 41 and 203.
+- **The ekwele corrected** (`GQE`, 1975–84): the World Bank and the BIS have the CFA franc's rate for the years before Equatorial Guinea used it, and at the changeover's 4 to 1 the app made that 857 ekwele to the dollar in 1975. The IMF (_Exchange Arrangements_ 1981, p. 152; 1985, p. 193)
+  has it at par with the Spanish peseta, 57 to the dollar, until 12 July 1977; 90 to the SDR from 9 April 1979; at par again from 6 August 1979; and half a peseta from 21 June 1980. 1975–76 and 1981–84 are A, 1980 B (1.53, weighted by days, derived), 1977 and 1979 C.
+  No rate was found for 1978, when most dealings had stopped: at par, D. The CFA franc of January 1985 at 4 ekwele was therefore a steep devaluation, which the yearly rates now show.

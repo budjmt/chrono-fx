@@ -1160,7 +1160,7 @@ const euro = (
 	const [eli, adopted, oj, name] = EURO_REGS[reg]!;
 	const url = `https://eur-lex.europa.eu/eli/reg/${eli}/oj`;
 	// The main successor, for the peseta and the lira, which also have links to currencies that
-	// split from them earlier (ESP → GQE, ITL → X-LYP). The euro's main predecessor is the ECU.
+	// split from them earlier (ESP → X-GQP, ITL → X-LYP). The euro's main predecessor is the ECU.
 	return {
 		...link(from, 'EUR', date, ratio, 'A', {
 			source: 'eu-2866-98',
@@ -4463,21 +4463,34 @@ export const LINEAGE: LineageLink[] = [
 			140
 		)
 	}),
-	link('X-BCF', 'RWF', '1964-04-24', 1, 'B', {
+	link('X-BCF', 'X-XRU', '1960-09-02', 1, 'B', {
 		...OFFICIAL(
-			'X-BCF → RWF',
+			'X-BCF → X-XRU',
 			book('bundesbank-metadata', 203, '1 Congo franc = 1 Rwanda and Burundi franc'),
 			203
 		),
-		note: 'By way of the Rwanda and Burundi franc of 1960–1964, which replaced the Congo franc at par; the Rwanda franc took it at par in 1964'
+		leftEarly: true,
+		note: 'In Ruanda-Urundi only; the Congo kept its franc'
 	}),
-	link('X-BCF', 'BIF', '1964-05-19', 1, 'B', {
+	{
+		...link('X-XRU', 'RWF', '1964-04-24', 1, 'B', {
+			...OFFICIAL(
+				'X-XRU → RWF',
+				book('bundesbank-metadata', 203, '1 Rwanda and Burundi franc = 1 Rwanda franc'),
+				203
+			),
+			note: 'In Rwanda; Burundi’s own franc followed on 19 May'
+		}),
+		// The first of the two changeovers.
+		primarySuccessor: true
+	},
+	link('X-XRU', 'BIF', '1964-05-19', 1, 'B', {
 		...OFFICIAL(
-			'X-BCF → BIF',
+			'X-XRU → BIF',
 			book('bundesbank-metadata', 41, '1 Rwanda and Burundi franc = 1 Burundi franc'),
 			41
 		),
-		note: 'By way of the Rwanda and Burundi franc of 1960–1964, which replaced the Congo franc at par; the Burundi franc took it at par in 1964'
+		note: 'In Burundi; Rwanda’s own franc had come on 24 April'
 	}),
 	link('X-EAS', 'SOS', '1961-03-06', 1, 'B', {
 		...OFFICIAL(
@@ -4494,13 +4507,20 @@ export const LINEAGE: LineageLink[] = [
 			229
 		)
 	}),
-	link('ESP', 'GQE', '1975-09-29', 1, 'B', {
+	link('ESP', 'X-GQP', '1969-10-12', 1, 'B', {
 		...OFFICIAL(
-			'ESP → GQE',
-			book('bundesbank-metadata', 79, '1 Equatorial Guinean peseta = 1 ekuele'),
+			'ESP → X-GQP',
+			book('bundesbank-metadata', 79, '1 (Spanish) peseta = 1 Equatorial Guinean peseta'),
 			79
 		),
-		note: 'By way of the Equatorial Guinean peseta of 1969, issued at par with the Spanish peseta'
+		note: 'In Equatorial Guinea only; Spain kept its peseta'
+	}),
+	link('X-GQP', 'GQE', '1975-09-29', 1, 'B', {
+		...OFFICIAL(
+			'X-GQP → GQE',
+			book('bundesbank-metadata', 79, '1 Equatorial Guinean peseta = 1 ekuele'),
+			79
+		)
 	}),
 	link('ANG', 'AWG', '1986-01-01', 1, 'B', {
 		...OFFICIAL(

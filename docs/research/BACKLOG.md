@@ -1588,8 +1588,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
 - **The paper yen, 1877–85** (commit `R-030: Japan's paper yen…`): the app's yen was silver, but Japan's prices of those years are in paper money. The silver yen's rate is now multiplied by the average price
   of a silver yen in paper: 1.033, 1.099, 1.212, 1.477 and 1.696 for 1877–81 (Shindo 1954, table II, p. 46) and 1.570, 1.265, 1.088 and 1.058 for 1882–85 (Droppers 1898, p. 162), both read on the page images; C. Notes were exchanged at par from
   January 1886. A purchase of 1881 had been shown 70% too dear in dollars.
-  - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** is a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156). No coin
-    was struck under Law 733, so it has no entry of its own.
+  - **The peso moneda corriente** is `X-ARC` (R-129). **The peso fuerte** was a multiple of it, 25 for 1867–75, B (Mulhall 1869, p. 156), as no coin
+    was struck under Law 733. It has an entry of its own since 2026-12-25, `X-ARF`, by the user's decision (m0-data-sources).
 - **The yen, too, is explained now** (see above): Clio's rates are London's yearly averages, and those quotations were for the heavier trade yen.
 
 <a id="r-092"></a>

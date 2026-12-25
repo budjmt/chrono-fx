@@ -4642,6 +4642,17 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// The three added on 2026-12-25.
+	'X-ARF': {
+		file: '200 pesosfuertes belgrano tren 1869.jpg',
+		shape: 'note',
+		alt: '200 pesos fuertes, Bank of the Province of Buenos Aires, 1 January 1869: Manuel Belgrano, and a train'
+	},
+	'X-GQP': {
+		file: 'Old Equatorial Guinean 1000 pesetas banknote, 1969.jpg',
+		shape: 'note',
+		alt: '1,000 pesetas guineanas note of Equatorial Guinea, 12 October 1969: President Macías Nguema'
+	},
 	// R-086, 2026-12-25
 	'X-RUN': {
 		file: 'Northern Russia 10 roubles, 1918, front (British Museum CIB.17566)',
@@ -12563,6 +12574,15 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 		text: 'Free City of Danzig',
 		cites: [wiki('Danzig gulden', 'was the currency of the Free City of Danzig from 1923 to 1939')]
 	},
+	'X-XRU': {
+		text: 'Ruanda-Urundi under Belgian administration, then Rwanda and Burundi (1962)',
+		cites: [
+			wiki('Ruanda-Urundi franc', [
+				'issued for the Belgian mandate territory of Ruanda-Urundi in 1960–62',
+				'With the independence of Rwanda and Burundi in 1962'
+			])
+		]
+	},
 	'X-CDK': {
 		text: 'State of Katanga, which was not recognised',
 		cites: [
@@ -13554,6 +13574,33 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: doc('foltz-1912', 'so sullen si geben 6 m.')
+	},
+	'X-ARF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Banco de la Provincia de Buenos Aires, note for 200 pesos fuertes, 1 January 1869; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:200_pesosfuertes_belgrano_tren_1869.jpg',
+			'DOSCIENTOS PESOS FUERTES'
+		)
+	},
+	'X-GQP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Banco Central, República de Guinea Ecuatorial, note for 1,000 pesetas guineanas, 12 October 1969; picture on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Old_Equatorial_Guinean_1000_pesetas_banknote,_1969.jpg',
+			'PESETAS GUINEANAS'
+		)
+	},
+	'X-XRU': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Banque d’émission du Rwanda et du Burundi, note for 100 francs, 15 September 1960; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg',
+			'CENT FRANCS'
+		)
 	},
 	// R-129
 	'X-ARC': {
@@ -21274,6 +21321,33 @@ export const CITED_SYMBOLS: Record<
 			)
 		],
 		note: 'The unit’s name, written out: prices of the summer of 1946 print no shorter form. The tax note has the word with the ending “-ről”.'
+	},
+	'X-ARF': {
+		symbol: 'pesos fuertes',
+		cite: read(
+			'Banco de la Provincia de Buenos Aires, note for 200 pesos fuertes, 1 January 1869; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:200_pesosfuertes_belgrano_tren_1869.jpg',
+			'DOSCIENTOS PESOS FUERTES'
+		),
+		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
+	},
+	'X-GQP': {
+		symbol: 'pesetas',
+		cite: read(
+			'Banco Central, República de Guinea Ecuatorial, note for 1,000 pesetas guineanas, 12 October 1969; picture on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Old_Equatorial_Guinean_1000_pesetas_banknote,_1969.jpg',
+			'PESETAS GUINEANAS'
+		),
+		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
+	},
+	'X-XRU': {
+		symbol: 'francs',
+		cite: read(
+			'Banque d’émission du Rwanda et du Burundi, note for 100 francs, 15 September 1960; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg',
+			'CENT FRANCS'
+		),
+		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
 	},
 	// R-057
 	'X-CDK': {

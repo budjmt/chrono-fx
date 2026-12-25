@@ -551,6 +551,18 @@ export const FX_EXCLUDE: {
 		why: 'Clio Infra has 7.32 to the dollar for 1918 and 7.14 for 1919, steady through the civil war. No source checked confirms that anyone could trade at it.'
 	},
 	{
+		id: 'X-GQP',
+		years: [1969, 1974],
+		source: '*',
+		why: 'As the ekwele’s, next: the CFA franc’s rate, 1,040 to the dollar in 1969 where the peseta was 70.'
+	},
+	{
+		id: 'GQE',
+		years: [1975, 1984],
+		source: '*',
+		why: 'The World Bank and the BIS have the CFA franc’s rate for years before Equatorial Guinea used it. At the changeover’s 4 to 1 that made 857 ekwele to the dollar in 1975, when one was one Spanish peseta, 57 to the dollar (IMF, FX_PEGS).'
+	},
+	{
 		id: 'X-ARC',
 		years: [1879, 1881],
 		source: 'clio-fx',
@@ -1736,6 +1748,70 @@ const PERU_SOLES: Peg[] = [
 		)
 	)
 ];
+
+const EKWELE_PAR =
+	'The ekuele replaced the Equatorial Guinean peseta and was at par with the Spanish peseta';
+/** Ekwele to the Spanish peseta (IMF, _Exchange Arrangements_ 1981, 1982 and 1985). */
+const EKWELE_PEGS: Peg[] = [
+	{
+		years: [1975, 1976],
+		ratio: 1,
+		tier: 'A',
+		note: 'Derived from a fixed rate. One ekwele was one Spanish peseta.',
+		cite: book('imf-areaer-1981', 152, EKWELE_PAR)
+	},
+	{
+		years: [1977, 1977],
+		ratio: 1,
+		tier: 'C',
+		note: 'One ekwele was one Spanish peseta until 12 July 1977, when the peseta was devalued. The rest of the year had a rate against a basket of currencies, which the source doesn’t give, and most exchange dealings stopped.',
+		cite: book('imf-areaer-1981', 152, EKWELE_PAR)
+	},
+	{
+		years: [1978, 1978],
+		ratio: 1,
+		tier: 'D',
+		note: 'Rough: no rate was found for this year, when the ekwele was held to a basket of currencies and most exchange dealings had stopped. It was at par with the Spanish peseta until July 1977 and again from August 1979.',
+		cite: book(
+			'imf-areaer-1981',
+			152,
+			'on the basis of a fixed relationship between the ekuele and a currency basket'
+		)
+	},
+	{
+		years: [1979, 1979],
+		ratio: 1,
+		tier: 'C',
+		note: 'At par with the Spanish peseta from 6 August 1979. From 9 April it had been 90 to the special drawing right, about the same; the rate before that isn’t given.',
+		cite: book('imf-areaer-1981', 152, [
+			'the ekuele was pegged to the SDR at the rate of EK 90 = SDR 1',
+			'From August 6, 1979 to June 20, 1980 the ekuele was pegged at par to the Spanish peseta'
+		])
+	},
+	{
+		years: [1980, 1980],
+		// 172 days at 1 and 194 at 2.
+		ratio: (172 + 194 * 2) / 366,
+		tier: 'B',
+		note: 'One to the Spanish peseta until 20 June 1980 and two from the 21st: 1.53 by the days of the year (derived).',
+		cite: book(
+			'imf-areaer-1981',
+			152,
+			'On June 21, 1980 the ekuele was depreciated to a rate of EK 1 = Pta 0.5'
+		)
+	},
+	{
+		years: [1981, 1984],
+		ratio: 2,
+		tier: 'A',
+		note: 'Derived from a fixed rate. Two ekwele were one Spanish peseta.',
+		cite: book(
+			'imf-areaer-1985',
+			193,
+			'is pegged to the Spanish peseta at a rate of EK 1 = Pta 0.5'
+		)
+	}
+].map((p) => ({ id: 'GQE', to: 'ESP', ...p }) as Peg);
 
 /** Paper pesos of Buenos Aires to the gold onza, mean for the year, as Agote prints it (R-129). */
 const PESOS_PER_ONZA: Record<number, number> = {
@@ -3074,6 +3150,54 @@ export const FX_PEGS: Peg[] = [
 		)
 	},
 	...BUENOS_AIRES_PAPER,
+	// The peso fuerte: a sixteenth of the gold onza, and from 1864 at the sovereign's 4.90.
+	{
+		id: 'X-ARF',
+		to: 'GBP',
+		ratio: 16 / ONZA,
+		years: [1826, 1863],
+		tier: 'C',
+		note: 'A sixteenth of the gold onza, which held the gold of 3.2264 sovereigns: 4.96 to the pound (derived). Pesos fuertes counted at 16 to the onza agree with its price in paper in most years from 1826 to 1851. Wikipedia has 17 to the onza, which would make the peso 6% less.',
+		cite: agote1887(378, AGOTE_TITLE)
+	},
+	{
+		id: 'X-ARF',
+		to: 'GBP',
+		ratio: 4.9,
+		years: [1864, 1881],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The sovereign was taken for 4.90 pesos fuertes.',
+		cite: mulhall1869(156, 'the sovereign being taken for $4 90c. silver, or for $122½ paper')
+	},
+	{
+		id: 'X-GQP',
+		to: 'ESP',
+		ratio: 1,
+		years: [1969, 1975],
+		tier: 'A',
+		note: 'Derived from a fixed rate. One Guinean peseta was one Spanish peseta; the IMF’s table of 1972 has both at 70 to the dollar.',
+		cite: book('imf-ar-1972', 61, ['Equatorial Guinea', 'peseta', '70.0000'])
+	},
+	{
+		id: 'X-XRU',
+		to: 'USD',
+		ratio: 50,
+		years: [1960, 1962],
+		tier: 'A',
+		note: 'The par value agreed with the IMF, 50 to the dollar, level with the Belgian franc.',
+		cite: book('imf-ar-1962', 230, ['Ruanda-Urundi', 'parity with Belgian franc', '50.000 0'])
+	},
+	{
+		id: 'X-XRU',
+		to: 'USD',
+		ratio: 50,
+		years: [1963, 1964],
+		tier: 'B',
+		note: 'The par value of 1962, carried on: the World Bank has both countries’ francs at 50 to the dollar in 1964, when they took this one at par.',
+		cite: book('imf-ar-1962', 230, ['Ruanda-Urundi', 'parity with Belgian franc', '50.000 0'])
+	},
+	// The ekwele on the Spanish peseta, by the IMF's account.
+	...EKWELE_PEGS,
 	{
 		id: 'X-ARC',
 		to: 'GBP',

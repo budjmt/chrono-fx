@@ -253,13 +253,11 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('GBP', 'guinea', undefined)).toMatchObject({ value: 1.05, tier: 'A' });
 		expect(at('AUD', 'guinea', undefined)?.value).toBe(2.1);
 	});
-	it('give the purse of 500 kuruş and the peso fuerte of 25 paper pesos (R-075, R-030)', () => {
+	it('give the purse of 500 kuruş (R-075)', () => {
 		expect(at('X-OTK', 'kese', 1701)).toMatchObject({ value: 500, tier: 'D' });
 		expect(at('X-OTK', 'kese', 1768)).toMatchObject({ value: 500, tier: 'C' });
 		expect(at('X-OTL', 'kese', 1890)).toMatchObject({ value: 5, tier: 'C' });
 		expect(at('X-OTL', 'kese', 1891)).toBeUndefined();
-		expect(at('X-ARC', 'peso fuerte', 1867)).toMatchObject({ value: 25, tier: 'B' });
-		expect(at('X-ARC', 'peso fuerte', 1876)).toBeUndefined();
 	});
 	it('give Mexico’s escudo at 2 pesos until decimalisation (R-075)', () => {
 		expect(at('MXP', 'escudo', 1840)).toMatchObject({ value: 2, tier: 'C' });

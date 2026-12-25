@@ -5089,6 +5089,77 @@ export const OLDER: OlderCurrency[] = [
 			}
 		]
 	},
+	// The three the articles named and the catalogue lacked (2026-12-25).
+	{
+		id: 'X-ARF',
+		name: 'Argentine peso fuerte',
+		aliases: [
+			'peso fuerte',
+			'pesos fuertes',
+			'hard dollar',
+			'hard dollars',
+			'gold peso',
+			'gold pesos',
+			'patacón',
+			'Buenos Aires',
+			'Argentina'
+		],
+		issuers: ['AR'],
+		region: 'americas',
+		years: [1826, 1881],
+		economy: 'AR',
+		cite: wiki('Argentine peso', [
+			'One, the peso fuerte ($F) was a convertible currency',
+			'It was replaced by the peso moneda nacional at par in 1881.'
+		]),
+		units: {
+			units: [u(8, 'real', 'reales')],
+			quote: '1 peso moneda nacional = 8 reales = 1 peso fuerte = 25 peso moneda corriente'
+		},
+		successors: [
+			{
+				to: 'ARM',
+				date: '1881',
+				ratio: 1,
+				tier: 'C',
+				article: 'Argentine peso',
+				note: '“It was replaced by the peso moneda nacional at par in 1881.”'
+			}
+		]
+	},
+	{
+		id: 'X-GQP',
+		name: 'Equatorial Guinean peseta',
+		aliases: ['peseta guineana', 'pesetas guineanas', 'Guinean peseta', 'Equatorial Guinea'],
+		issuers: ['GQ'],
+		region: 'africa',
+		years: [1969, 1975],
+		economy: 'GQ',
+		cite: wiki('Equatorial Guinean peseta', [
+			'was the currency of Equatorial Guinea from 1969 to 1975',
+			'It replaced the Spanish peseta at par'
+		])
+	},
+	{
+		id: 'X-XRU',
+		name: 'Ruanda-Urundi franc',
+		aliases: [
+			'Rwanda and Burundi franc',
+			'Rwanda-Burundi franc',
+			'Ruanda-Urundi',
+			'Rwanda',
+			'Burundi'
+		],
+		issuers: ['RW', 'BI'],
+		region: 'africa',
+		years: [1960, 1964],
+		// One currency for two countries, whose prices are kept apart and start later.
+		economy: null,
+		cite: wiki('Ruanda-Urundi franc', [
+			'issued for the Belgian mandate territory of Ruanda-Urundi in 1960–62',
+			'continued to circulate until 1964'
+		])
+	},
 	{
 		id: 'X-SRC',
 		name: 'Suriname guilder (card money)',

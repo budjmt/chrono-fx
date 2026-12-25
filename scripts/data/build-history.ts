@@ -541,6 +541,7 @@ const periods = new Map<string, Period[]>();
 		'X-ITJ', // the city of Fiume
 		'X-YUK', // the former Austrian lands, beside Serbia's dinar
 		'X-CDK', // Katanga, beside the Congo
+		'X-ARF', // the peso fuerte, beside Buenos Aires's paper
 		'X-NGB', // Biafra, beside Nigeria's pound (R-097)
 		'X-MDK', // Transnistria, beside Moldova's leu (R-162)
 		'X-MDR',

@@ -7799,7 +7799,7 @@ describe('golden: main successor and main predecessor are set apart (2026-12-12)
 	it('takes the peseta and the lira forward to the euro, not to the currencies that split from them', () => {
 		expect(link('ESP', 'EUR')).toMatchObject({ primarySuccessor: true });
 		expect(link('ESP', 'EUR').primary).toBeUndefined();
-		expect(link('ESP', 'GQE').informational).toBeUndefined();
+		expect(link('ESP', 'X-GQP').informational).toBeUndefined();
 		const r = run(100, 'ESP', 1980, 'EUR', 2020);
 		expect(r.ok && r.steps.some((s) => s.operation === 'redenominate' && s.to === 'EUR')).toBe(
 			true
@@ -8684,6 +8684,32 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 				history.lineage.some((l) => l.from === from && l.to === to),
 				`${from} → ${to}`
 			).toBe(true);
+	});
+
+	it('adds the peso fuerte, the Guinean peseta and the Ruanda-Urundi franc (2026-12-25)', () => {
+		near(rate('X-ARC', 'X-ARF', 1870), 25, 1e-4); // the bank's fixed rate of 1867–75
+		near(rate('X-ARF', 'GBP', 1870), 4.9, 1e-4);
+		near(rate('X-ARF', 'GBP', 1840), 16 / 3.22638, 1e-4); // a sixteenth of the onza
+		expect(run(1, 'X-ARF', 1840, 'GBP', 1840, 'cti')).toMatchObject({ tier: 'C' });
+		near(rate('X-GQP', 'ESP', 1971), 1, 1e-4);
+		near(rate('X-XRU', 'USD', 1961), 50, 1e-4);
+		// The ekwele was a peseta, then half of one; it was 857 to the dollar here in 1975, not 57.
+		near(rate('GQE', 'ESP', 1975), 1, 1e-4);
+		near(rate('GQE', 'ESP', 1980), 560 / 366, 1e-4);
+		near(rate('GQE', 'ESP', 1983), 2, 1e-4);
+		expect(run(1, 'GQE', 1978, 'ESP', 1978, 'cti')).toMatchObject({ tier: 'D' });
+		for (const [from, to, date] of [
+			['X-ARF', 'ARM', '1881'],
+			['ESP', 'X-GQP', '1969-10-12'],
+			['X-GQP', 'GQE', '1975-09-29'],
+			['X-BCF', 'X-XRU', '1960-09-02'],
+			['X-XRU', 'RWF', '1964-04-24'],
+			['X-XRU', 'BIF', '1964-05-19']
+		])
+			expect(history.lineage.find((l) => l.from === from && l.to === to)).toMatchObject({
+				ratio: 1,
+				date
+			});
 	});
 
 	it('adds Lucca’s, Argentina’s, El Salvador’s, North Borneo’s and the North German (2026-12-24)', () => {

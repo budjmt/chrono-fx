@@ -7,7 +7,7 @@
  * loose, D for a single observation.
  */
 import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain/types.js';
-import { book, doc, mulhall1869, read, wiki, type Citation } from './cite.js';
+import { book, doc, read, wiki, type Citation } from './cite.js';
 import { HARIGAMI, HSUS } from './sources/crop-units.js';
 import { GUINEA } from './sources/bullion.js';
 
@@ -589,24 +589,6 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 		}
 	],
 	// R-030: the gold peso, at the rate the province's exchange office held from 1867 to May 1876.
-	'X-ARC': [
-		{
-			name: 'peso fuerte',
-			plural: 'pesos fuertes',
-			also: ['hard dollar', 'hard dollars', 'gold peso', 'gold pesos'],
-			values: [
-				{
-					from: 1867,
-					to: 1875,
-					value: 25,
-					tier: 'B',
-					basis:
-						'25 paper pesos, as the sovereign was 4.90 pesos fuertes or 122.50 in paper (derived)',
-					cite: mulhall1869(156, 'the sovereign being taken for $4 90c. silver, or for $122½ paper')
-				}
-			]
-		}
-	],
 	'X-XLT': [
 		{
 			name: 'louis d’or',
