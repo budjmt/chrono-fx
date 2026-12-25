@@ -2021,6 +2021,8 @@ export interface CuratedPicture {
 	round?: boolean;
 	/** false: keep the crop as given; the build otherwise keeps only the first object it finds in it. */
 	trim?: boolean;
+	/** false: never the icon, only in the gallery (a page of text, unreadable that small). */
+	icon?: false;
 	alt: string;
 }
 
@@ -2141,6 +2143,16 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Banco Central de Chile',
 		via: 'the Diario Oficial'
 	},
+	'Ley 2000-4 of Ecuador, articles 12 and 13, fixing the UVC in dollars (Ministry of Finance copy)':
+		{
+			image: 'scripts/pictures/originals/ecuador-uvc-law-2000-4.jpg',
+			page: 'https://www.economicoproductivo.gob.ec/wp-content/uploads/downloads/2012/08/trole.pdf',
+			license: 'Public domain (official text, Código Ingenios, art. 107)',
+			licenseUrl:
+				'https://casadelacultura.gob.ec/lotaip/19/2019/Julio/codigo_organico_economi_social_conocimientos.pdf',
+			author: 'Congress of Ecuador',
+			via: 'the Ministry of Finance of Ecuador'
+		},
 	'Special Drawing Rights Act, 1968 (Statutes at Large)': {
 		image: 'scripts/pictures/originals/sdr-act-1968.jpg',
 		page: 'https://www.govinfo.gov/app/details/STATUTE-82/STATUTE-82-Pg188',
@@ -6760,6 +6772,16 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086: only in the gallery, so that its letters, UVC, stay as its badge.
+	ECV: [
+		{
+			file: 'Ley 2000-4 of Ecuador, articles 12 and 13, fixing the UVC in dollars (Ministry of Finance copy)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'Articles 12 and 13 of Ecuador’s law of March 2000, which fixed the UVC at 2.6289 US dollars and banned new indexed contracts, in the finance ministry’s later copy: a page of law, not money'
+		}
+	],
 	// R-086, 2026-12-25: circulating currencies that still had no picture
 	'X-CDK': [
 		{

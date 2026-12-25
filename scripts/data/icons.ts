@@ -233,6 +233,8 @@ export type Plan =
 			round?: boolean;
 			/** false: the crop as given, without looking for the first object in it. */
 			trim?: boolean;
+			/** false: never the icon (CuratedPicture). */
+			icon?: false;
 			alt: string;
 			infobox?: boolean;
 			/** Face value in the currency's main unit (0.5 for 50 cents), when known. */
@@ -481,6 +483,7 @@ export function choosePictures(
 				crop: g.crop,
 				round: g.round ?? g.shape === 'coin',
 				trim: g.trim,
+				icon: g.icon,
 				alt: g.alt
 			})),
 			...infoboxImages(boxes.get(c.id) ?? {}, c.name).map((i) => ({ ...i, infobox: true })),
@@ -863,7 +866,7 @@ export async function buildIcons(
 		const pick = (list: Plan[]) =>
 			typical(list.filter((x) => x.kind === 'note')) ??
 			typical(list.filter((x) => x.kind === 'coin')) ??
-			list.find((x) => x.kind === 'object');
+			list.find((x) => x.kind === 'object' && !('icon' in x && x.icon === false));
 		const primary =
 			p.primary && free.includes(p.primary)
 				? p.primary

@@ -5663,21 +5663,22 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
 the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavarian State Library
 (bsb10636062), a document marked for non-commercial use, not used.
 
-**2026-12-25, the units of account.** Ten of the 11 now have a picture (`CLF` was added later the same day). Files, sources and licences are in
+**2026-12-25, the units of account.** All 11 now have a picture (`CLF` and `ECV` were added later the same day). Files, sources and licences are in
 [scripts/pictures/README.md](../../scripts/pictures/README.md).
 
 - **`X-XWA` had notes.** Banks issued them in Barbados in this dollar: the Colonial Bank's $5 of 1 December 1902, and the Royal Bank of Canada's $20 of
   3 January 1938, "Twenty Barbados dollars the equivalent of £4-3-4", which is 4s 2d each. Both are on Commons. The second's file name says "Trinidad,
   1920"; the note itself says Bridgetown, Barbados.
-- **No coin or note was found for the other ten.** Eight are shown by the law or official table that made or valued them: `CLF`, `X-COA`, `COU`, `X-BRU`,
+- **No coin or note was found for the other ten.** Nine are shown by the law or official table that made or valued them: `CLF`, `ECV`, `X-COA`, `COU`, `X-BRU`,
   `MXV`, `UYI`, `UYW` and `X-TRR`. `XDR` has the United States' Special Drawing Rights Act of 1968. Each caption says it is not money.
 - **`CLF`, its licence:** the central bank's monthly notice of the UF's values, from the Diario Oficial of 9 September 2026. Ley 17.336 has no words on official texts, and its
   article 88 gives the State the copyright in its officials' work. But the bill did exclude "cualquier documento público del Estado, tales como decretos, reglamentos,
   resoluciones" once published (article 45; p. 163). The Senate's committee struck that out as unnecessary: "por innecesario"; such documents, "cuanto puestos en conocimiento público, pueden ser
   libremente utilizados por cualquiera" ([Historia de la Ley 17.336](https://www.leychile.cl/Navegar/scripts/obtienearchivo?id=recursoslegales%2F10221.3%2F37422%2F1%2FHL17336.pdf), p. 211). Commons's
   page on Chile reads it the same way. So the ground is the lawmakers' stated intent, not an article of the law; no ruling was looked for.
-- **`ECV`, no picture:** no scan of the Registro Oficial, supplement 199 of 28 May 1993 (the law that made it), was found on the web or the Internet
-  Archive. The central bank's Memoria for 1995 is a web page, not a scan. It shows Ecuador's flag of the time in its gallery and its letters, UVC, as its badge.
+- **`ECV`:** articles 12 and 13 of Ley 2000-4 (Registro Oficial, supplement 34, 13 March 2000), in the finance ministry's later copy (`trole.pdf`, p. 7), without its letterhead. Article 12: "cada unidad de
+  valor constante y cada salario mínimo vital general tienen un valor fijo e invariable equivalente a, respectivamente, dos coma seis dos ocho nueve y cuatro dólares". Official texts are not protected: Código
+  Ingenios, article 107, "No son objeto de protección las disposiciones legales y reglamentarias". No scan of the gazette's own page was found, nor of supplement 199 of 28 May 1993, the law that made the unit. It is in the gallery only: its letters, UVC, stay as its badge.
 - **Not found for any of the ten:** a bond, passbook, stamp or advertisement under an open licence (Openverse, Commons and the web). Commons limited requests that
   day, so its categories were not read, and its search for "unidades indexadas" and the UVR got no answer.
 
