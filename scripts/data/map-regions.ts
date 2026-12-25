@@ -11,6 +11,13 @@ export const GOLAN = 'X-GOLAN';
 /** The parts of the two regions held by the “people's republics” of 2014, behind the line of before 2022. */
 export const DONETSK = 'X-DONETSK';
 export const LUHANSK = 'X-LUHANSK';
+/** Places outside the control of the state they are counted to, with other money (R-166). */
+export const NORTH_CYPRUS = 'X-CYPRUS-N';
+export const ABKHAZIA = 'X-ABKHAZIA';
+export const SOUTH_OSSETIA = 'X-OSSETIA-S';
+/** Western Sahara on either side of the berm: Morocco holds the west. */
+export const SAHARA_WEST = 'X-SAHARA-W';
+export const SAHARA_EAST = 'X-SAHARA-E';
 /** The regions of Ukraine that Russia has held in part since 2022: Donetsk, Luhansk, Zaporizhzhia, Kherson. */
 const HELD_IN_PART = ['UA-14', 'UA-09', 'UA-23', 'UA-65'];
 
@@ -307,6 +314,12 @@ export const REGION_NAMES: Record<string, string> = {
 	[KASHMIR]: 'Jammu and Kashmir',
 	[DONETSK]: 'Donetsk region (part held since 2014)',
 	[LUHANSK]: 'Luhansk region (part held since 2014)',
+	// Not “Northern Cyprus”, the short name of the state declared there (resolution 541).
+	[NORTH_CYPRUS]: 'Cyprus (northern part)',
+	[ABKHAZIA]: 'Abkhazia',
+	[SOUTH_OSSETIA]: 'South Ossetia',
+	[SAHARA_WEST]: 'Western Sahara, west of the sand wall',
+	[SAHARA_EAST]: 'Western Sahara, east of the sand wall',
 	'UA-09': 'Luhansk region',
 	'UA-14': 'Donetsk region',
 	'UA-23': 'Zaporizhzhia region',
@@ -368,7 +381,12 @@ export const OWN_AREAS: Record<string, string[]> = {
 	[KASHMIR]: ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'],
 	[GOLAN]: ['B16'],
 	[DONETSK]: ['C02'],
-	[LUHANSK]: ['C03']
+	[LUHANSK]: ['C03'],
+	[NORTH_CYPRUS]: ['B20'],
+	[ABKHAZIA]: ['B35'],
+	[SOUTH_OSSETIA]: ['B37'],
+	[SAHARA_WEST]: ['B19'],
+	[SAHARA_EAST]: ['B28']
 };
 
 /**
@@ -400,6 +418,11 @@ export const ALSO: Record<
 	// the rouble alone from 2023. The rest of what Russia holds: both, hatched, as the front moves and
 	// no border file has it (R-166; the user, 2026-12-25).
 	RUB: [
+		// Abkhazia and South Ossetia kept the rouble when Georgia left it in 1993 (map-names.ts).
+		[`r:${ABKHAZIA}`, 1998, null],
+		// Hatched to 2007: the Akhalgori district was under Georgia, with its money, until August 2008.
+		[`r:${SOUTH_OSSETIA}`, 1998, 2007, true],
+		[`r:${SOUTH_OSSETIA}`, 2008, null],
 		['r:UA-40', 2014, null],
 		['r:UA-43', 2014, null],
 		[`r:${DONETSK}`, 2015, null],
@@ -412,7 +435,45 @@ export const ALSO: Record<
 		[`r:${DONETSK}`, 2015, 2022],
 		[`r:${LUHANSK}`, 2015, 2022],
 		...HELD_IN_PART.map((r): [ShapeRef, Year, null, true] => [`r:${r}`, 2022, null, true])
+	],
+	// The six places below by the money used there, by the user's decision (R-166, 2026-12-25).
+	RUR: [
+		[`r:${ABKHAZIA}`, 1993, 1998],
+		[`r:${SOUTH_OSSETIA}`, 1993, 1998, true]
+	],
+	GEK: [[`r:${SOUTH_OSSETIA}`, 1993, 1995, true]],
+	// In the Akhalgori district, until its shops were barred from taking it in January 2011.
+	GEL: [[`r:${SOUTH_OSSETIA}`, 1995, 2010, true]],
+	CYP: [[`r:${NORTH_CYPRUS}`, 1974, 1983]],
+	TRL: [[`r:${NORTH_CYPRUS}`, 1974, 2005]],
+	TRY: [[`r:${NORTH_CYPRUS}`, 2005, null]],
+	// Kosovo: the UN mission's money all over, the dinar in areas with a Serb majority.
+	DEM: [['t:XK', 1999, 2002]],
+	EUR: [['t:XK', 2002, 2007]],
+	YUM: [['t:XK', 1999, 2002, true]],
+	CSD: [['t:XK', 2002, 2006, true]],
+	RSD: [['t:XK', 2006, null, true]],
+	// Tibet's own money until August 1959; the renminbi was made legal tender there that July.
+	'X-XTS': [['r:CN-XZ', 1951, 1959]],
+	// Before that in the Chamdo area, beside silver dollars, from 1955.
+	CNY: [
+		['r:CN-XZ', 1955, 1958, true],
+		['r:CN-XZ', 1959, 1962]
+	],
+	// The silver dollars the army paid in, barred from use in May 1962. The catalogue ends the yuan in 1948.
+	'X-CNU': [['r:CN-XZ', 1951, 1962, true]],
+	// Spain's colony: how far inland the peseta passed isn't known.
+	ESP: [['t:EH', 1886, 1976, true]],
+	MAD: [[`r:${SAHARA_WEST}`, 2012, null]],
+	DZD: [
+		['t:EH', 1976, 2011, true],
+		[`r:${SAHARA_EAST}`, 2012, null, true]
 	]
+};
+
+/** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't hatched over the whole. */
+export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
+	MAD: [['t:EH', 2012, null]]
 };
 
 /** Countries on a currency's list that its area leaves out: Serbia's dinar went on beside the euro. */

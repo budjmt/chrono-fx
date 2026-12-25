@@ -121,6 +121,18 @@
 	const pan = (x: number, y: number) =>
 		target().call(behaviour.translateBy, x / transform.k, y / transform.k);
 
+	/** After a change of size, the place that was in the middle is again, at the same scale. */
+	function keepMiddle(from: typeof size, was: typeof base) {
+		const k = clamp((transform.k * was.scale) / base.scale, 1, MOST);
+		const moved = (middle: number, offset: number, axis: 0 | 1, now: number) => {
+			const place = ((middle - offset) / transform.k - was.translate[axis]) / was.scale;
+			return now - k * (base.translate[axis] + place * base.scale);
+		};
+		const x = moved(from.width / 2, transform.x, 0, size.width / 2);
+		const y = moved(from.height / 2, transform.y, 1, size.height / 2);
+		target().call(behaviour.transform, zoomIdentity.translate(x, y).scale(k));
+	}
+
 	/** Brings the shapes into view, as large as they fit. */
 	export function fit(shapes: readonly Shape[]) {
 		if (!canvas || !size.width || !shapes.length) return;
@@ -203,7 +215,9 @@
 			const ratio = Math.min(devicePixelRatio || 1, 2);
 			element.width = Math.round(width * ratio);
 			element.height = Math.round(height * ratio);
+			const [from, at] = [size, base];
 			size = { width, height, ratio };
+			if (from.width && !globe && transform.k > 1) keepMiddle(from, at);
 		};
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);

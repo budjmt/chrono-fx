@@ -760,6 +760,70 @@ const AREA_CITES: Record<string, Citation[]> = {
 		...HRYVNIA_BESIDE_ROUBLE
 	],
 	UAH: HRYVNIA_BESIDE_ROUBLE,
+	// R-166: the six places coloured by the money used there.
+	DEM: [
+		read(
+			'UNMIK Administrative Direction No. 1999/2, 4 October 1999',
+			'https://unmik.unmissions.org/sites/default/files/regulations/02english/E1999ads/ADE1999_02.htm',
+			'the designated currency to be used for compulsory payments shall be Deutsche Marks'
+		)
+	],
+	RUR: [
+		read(
+			'International Alert, From War Economies to Peace Economies in the South Caucasus (2004), p. 160',
+			'https://www.international-alert.org/app/uploads/2021/09/Caucasus-War-Economies-To-Peace-Economies-EN-2004.pdf',
+			'The Russian rouble, the de facto currency in Abkhazia, quickly shed its value'
+		),
+		read(
+			'Национальный банковский журнал, 31 March 2008, on South Ossetia',
+			'https://nbj.ru/publs/archive-publ-14057/29483/',
+			'Летом 1992 года Верховный Совет вынес постановление о том, что Южная Осетия остается в рублевой зоне.'
+		)
+	],
+	CNY: [
+		read(
+			'西藏在线, on Tibet’s money, 20 June 2013',
+			'https://www.tibetol.cn/2013/06/20/b4ceccafba8e11eeb3d00c42a1e8003a.html',
+			[
+				'1955年昌都地区改为人民币与银元混合流通市场',
+				'1959年7月，西藏自治区筹备委员会发出了在全区普遍发行使用人民币的布告。'
+			]
+		)
+	],
+	CSD: [
+		read(
+			'International Crisis Group, Bridging Kosovo’s Mitrovica Divide, 13 September 2005, p. 5',
+			'https://www.files.ethz.ch/isn/13565/165_bridging_kosovos_mitrovica_divide.pdf',
+			"Belgrade's dinar is the accepted currency"
+		)
+	],
+	RSD: [
+		read(
+			'Vreme, 24 November 2025',
+			'https://vreme.com/en/ekonomija/dinar-i-dalje-u-opticaju-u-srpskim-opstinama-na-kosovu/',
+			'the Serbian dinar continues to live on in daily transactions in northern Kosovo.'
+		)
+	],
+	TRL: [
+		read(
+			'liganda.ch, Monetary History: Cyprus',
+			'https://liganda.ch/ligmohi/CY_monhist.html',
+			'In secessionist Northern Cyprus, the Turkish Lira became current immediately after the occupation.'
+		)
+	],
+	GEL: [
+		read(
+			'Caucasian Knot, 11 January 2011',
+			'https://www.eng.kavkaz-uzel.eu/articles/15784',
+			'only the Russian ruble will be circulating in the district and the whole republic as well'
+		)
+	],
+	'X-XTS': [
+		wiki('Tibetan srang', [
+			'was a currency of Tibet between 1909 and 1959.',
+			'In 1959, the Chinese central government replaced the srang with the renminbi'
+		])
+	],
 	EGP: [
 		wiki(
 			'Palestine pound',

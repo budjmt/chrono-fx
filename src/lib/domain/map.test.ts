@@ -82,7 +82,7 @@ describe('contested places (docs/sensitivities.md)', () => {
 	it('has the hryvnia in Crimea to 2013, and the rouble from 2014', () => {
 		expect(refs('UAH', 2013)).toContain('r:UA-43');
 		expect(refs('UAH', 2014)).toEqual(['t:UA']);
-		expect(refs('RUB', 2013)).toEqual(['t:RU']);
+		expect(refs('RUB', 2013)).toEqual(['r:X-ABKHAZIA', 'r:X-OSSETIA-S', 't:RU']);
 		expect(refs('RUB', 2014)).toEqual(expect.arrayContaining(['r:UA-40', 'r:UA-43', 't:RU']));
 	});
 	it('has both currencies in the parts of Donetsk and Luhansk held since 2014, then the rouble', () => {
@@ -115,6 +115,64 @@ describe('contested places (docs/sensitivities.md)', () => {
 		] as const)
 			expect(refs(id, year)).toContain('r:X-GOLAN');
 	});
+	it('has the pound and the lira in Northern Cyprus to 1983, then the lira', () => {
+		const north = 'r:X-CYPRUS-N';
+		expect(refs('TRL', 1973)).not.toContain(north);
+		for (const year of [1974, 1983])
+			for (const id of ['CYP', 'TRL']) expect(refs(id, year)).toContain(north);
+		expect(refs('CYP', 1984)).not.toContain(north);
+		expect(refs('TRL', 1984)).toContain(north);
+		expect(refs('TRY', 2026)).toContain(north);
+		expect(refs('EUR', 2026)).not.toContain(north);
+	});
+	it('has the rouble in Abkhazia and South Ossetia from 1993', () => {
+		for (const ref of ['r:X-ABKHAZIA', 'r:X-OSSETIA-S']) {
+			expect(refs('RUR', 1993)).toContain(ref);
+			expect(refs('RUB', 2026)).toContain(ref);
+		}
+		const lari = (year: number) =>
+			areasAt(map, 'GEL', year).find(([ref]) => ref === 'r:X-OSSETIA-S')?.[3];
+		const rouble = (year: number) =>
+			areasAt(map, 'RUB', year).find(([ref]) => ref === 'r:X-OSSETIA-S')?.[3];
+		expect(rouble(2007)).toBe(1); // Akhalgori was Georgia’s until 2008
+		expect(rouble(2008)).toBeUndefined();
+		expect(lari(2010)).toBe(1);
+		expect(lari(2011)).toBeUndefined();
+	});
+	it('has the mark, then the euro in Kosovo, with the dinar hatched', () => {
+		for (const [id, year] of [
+			['DEM', 2000],
+			['EUR', 2005],
+			['EUR', 2007]
+		] as const)
+			expect(areasAt(map, id, year)).toContainEqual([
+				't:XK',
+				expect.any(Number),
+				expect.anything()
+			]);
+		for (const [id, year] of [
+			['YUM', 2000],
+			['CSD', 2005],
+			['RSD', 2026]
+		] as const)
+			expect(areasAt(map, id, year).find(([ref]) => ref === 't:XK')?.[3], id).toBe(1);
+	});
+	it('has Tibet’s own money to 1959, and the renminbi all over from then', () => {
+		for (const id of ['X-CNR', 'CNY'])
+			for (let y = 1949; y < 1955; y++) expect(refs(id, y)).not.toContain('r:CN-XZ');
+		// In Chamdo from 1955.
+		expect(areasAt(map, 'CNY', 1958)).toContainEqual(['r:CN-XZ', 1955, 1958, 1]);
+		expect(refs('CNY', 1959)).toContain('r:CN-XZ');
+		expect(refs('X-XTS', 1945)).toEqual(['c:711']);
+		expect(refs('X-XTS', 1955)).toEqual(['r:CN-XZ']);
+		expect(areasAt(map, 'X-CNU', 1960)).toEqual([['r:CN-XZ', 1951, 1962, 1]]);
+	});
+	it('has the peseta, then the dirham and the Algerian dinar in Western Sahara', () => {
+		expect(areasAt(map, 'ESP', 1970).find(([ref]) => ref === 't:EH')?.[3]).toBe(1);
+		expect(refs('ESP', 1977)).not.toContain('t:EH');
+		expect(refs('MAD', 2026)).toEqual(['r:X-SAHARA-W', 't:MA']);
+		expect(refs('DZD', 2026)).toEqual(['r:X-SAHARA-E', 't:DZ']);
+	});
 	it('has the Egyptian pound in Gaza to 1966, not the Jordanian dinar', () => {
 		expect(refs('EGP', 1960)).toContain('c:6511');
 		expect(refs('JOD', 1960)).toEqual(['c:663', 'c:6631']);
@@ -132,7 +190,7 @@ describe('contested places (docs/sensitivities.md)', () => {
 			]);
 		// To 1998, when the convertible mark came.
 		expect(areasAt(map, 'YUM', 1998)).toContainEqual(['c:346', 1994, 1998, 1]);
-		expect(refs('YUM', 1999)).toEqual(['c:345']);
+		expect(refs('YUM', 1999)).toEqual(['c:345', 't:XK']);
 		expect(refs('X-YUG', 1994)).toEqual(['c:345']);
 	});
 	it('hatches Bosnia for the Croatian money its Croat-held areas used', () => {

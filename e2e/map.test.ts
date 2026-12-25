@@ -103,6 +103,26 @@ test('the map zooms and moves by button and key', async ({ page }) => {
 	for (const key of ['ArrowRight', '+', '0']) await changes(map, () => page.keyboard.press(key));
 });
 
+test('a chosen currency’s area is in the middle, though the map grows as its notes shrink', async ({
+	page
+}) => {
+	const { dialog, map } = await openMap(page);
+	/** What is in the middle, from the top, on the map as it is before zooming. */
+	const middle = () =>
+		map.evaluate((c) => {
+			const { k, y } = (c as HTMLCanvasElement & { __zoom: { k: number; y: number } }).__zoom;
+			return (c.clientHeight / 2 - y) / k;
+		});
+	await setYear(dialog, '1955');
+	const before = (await map.boundingBox())!.height;
+	await dialog.getByRole('button', { name: /Tibetan srang/ }).click();
+	await expect.poll(async () => (await map.boundingBox())!.height).toBeGreaterThan(before);
+	await still(map);
+	const chosen = await middle();
+	await dialog.getByRole('button', { name: 'Bring its area into view' }).click();
+	expect(await middle()).toBeCloseTo(chosen, 0);
+});
+
 test('the map’s layers can be switched', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();

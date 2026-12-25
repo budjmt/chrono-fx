@@ -2488,6 +2488,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-ETM', 1913, 'GBP', 1913, 'cti')), 0.1, 0.06);
 	});
 
+	it('values the srang by the tangka, and by the rate it was called in at (R-166)', () => {
+		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
+		near(of('X-XTS', 1910) / of('INR', 1910), 0.45, 1e-4); // 3 tangkas to the rupee, 6⅔ to the srang
+		near(of('X-XTS', 1959) / of('CNY', 1959), 50, 1e-4);
+		expect(at(history.fx['X-XTS']!, 1940) ?? null).toBeNull();
+		expect(run(1, 'X-XTS', 1910, 'INR', 1910, 'cti')).toMatchObject({ tier: 'C' });
+		expect(history.lineage.some((l) => l.from === 'X-XTB' && l.to === 'CNY')).toBe(false);
+	});
+
 	it('values Vietnam’s quan and the tengas of Bukhara, Khiva and Kokand (R-124)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
 		const none = (id: string, y: number) => expect(at(history.fx[id]!, y) ?? null).toBeNull();

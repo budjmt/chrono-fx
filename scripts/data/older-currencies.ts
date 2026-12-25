@@ -5117,6 +5117,21 @@ export const OLDER: OlderCurrency[] = [
 			quote: 'De roepie was onderverdeeld in 30 stuivers die elk weer 4 duiten waard waren.'
 		}
 	},
+	// Tibet's unit from 1909, beside the tangka and after it (R-166). Issuer Tibet, as the tangka's (R-119).
+	{
+		id: 'X-XTS',
+		name: 'Tibetan srang',
+		aliases: ['srang', 'sang', 'dngul srang', 'zangchao', '藏钞', '藏币', 'Lhasa', 'Tibet'],
+		issuers: ['X-TIB'],
+		region: 'asia',
+		years: [1909, 1959],
+		economy: null,
+		cite: wiki('Tibetan srang', 'was a currency of Tibet between 1909 and 1959.'),
+		units: {
+			units: [u(10, 'sho'), u(100, 'skar')],
+			quote: 'It was divided into 10 sho, each of 10 skar'
+		}
+	},
 	{
 		id: 'X-CHR',
 		name: 'Genevan franc',

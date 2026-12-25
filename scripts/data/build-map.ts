@@ -28,11 +28,14 @@ import {
 	CSHAPES,
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
+	LEFT_OUT,
 	NOT_DISPUTED,
 	NOT_DRAWN,
 	OWN_AREAS,
 	REGIONS,
 	REGION_NAMES,
+	SAHARA_EAST,
+	SAHARA_WEST,
 	SOMEWHERE_IN,
 	STANDS_FOR,
 	WESTERN_SAHARA,
@@ -369,6 +372,8 @@ async function main() {
 		for (const ref of out.keys())
 			if (somewhere === true || somewhere?.some((place) => ref === place || ref === `t:${place}`))
 				out.set(ref, true);
+		for (const [ref, from, to] of LEFT_OUT[c.id] ?? [])
+			if (from <= y && y <= (to ?? Infinity)) out.delete(ref);
 		for (const [ref, from, to, approximate] of ALSO[c.id] ?? [])
 			if (from <= y && y <= (to ?? Infinity)) out.set(ref, !!approximate);
 		return out;
@@ -446,7 +451,9 @@ async function main() {
 		const runs = new Map<string, Area>();
 		const done: Area[] = [];
 		const from = Math.min(...all.map((u) => u.from));
-		const to = Math.min(now, Math.max(...all.map((u) => u.to ?? now)));
+		// A place in ALSO may have gone on using it after the catalogue's last year: silver dollars in Tibet.
+		const ends = [...all.map((u) => u.to), ...(ALSO[c.id] ?? []).map(([, , end]) => end)];
+		const to = Math.min(now, Math.max(...ends.map((end) => end ?? now)));
 		if (!Number.isFinite(from)) continue;
 		for (let y = from; y <= to; y++) {
 			const at = shapesIn(c, all, y);
@@ -488,7 +495,8 @@ async function main() {
 			),
 			...Object.values(STANDS_FOR).flatMap((ref) => (ref.startsWith('r:') ? [ref.slice(2)] : []))
 		])
-	];
+		// Western Sahara has a row for the whole.
+	].filter((r) => r !== SAHARA_WEST && r !== SAHARA_EAST);
 	const began = performance.now();
 	const places = timelinePlaces(
 		areas,

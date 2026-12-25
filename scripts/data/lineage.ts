@@ -3498,11 +3498,24 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'The colonies’ pounds took wampum’s place; New Jersey’s stands for them, as its proclamation set “the rate at six white or three black to one penny”. A regional successor shown for the lineage, not a changeover. The ratio is that rate, 1,440 white beads to the pound (derived), not one of 1710.'
 	}),
-	link('X-XTB', 'CNY', '1959', 1000 / 3, 'D', {
-		...WIKI('Tibetan srang', '2026-12-20'),
+	link('X-XTB', 'X-XTS', '1909', 20 / 3, 'B', {
+		...WIKI('Tibetan srang', '2026-12-25'),
 		informational: true,
-		regional: true,
-		note: 'Tibet’s srang, of 10 sho, went on beside the tangka of 1½ sho until “In 1959, the Chinese central government replaced the srang with the renminbi at a rate of 50 paper srang per yuan”. The srang is not in the catalogue. A regional successor shown for the lineage, not a changeover. The ratio is that rate in tangkas, 333⅓ to the yuan (derived).'
+		leftEarly: true,
+		note: 'The srang was struck from 1909 and passed beside the tangka, 6⅔ tangkas of 15 skar to the srang of 100. Each converts by its own value, not through this link.'
+	}),
+	link('X-XTS', 'CNY', '1959', 50, 'B', {
+		...WIKI('Tibetan srang', '2026-12-25'),
+		seeAlso: ALSO(
+			'X-XTS → CNY',
+			read(
+				'An unsigned article on China’s monetary unification, lsqn.cn, July 2009',
+				'https://www.lsqn.cn/teach/LUNWEN/200907/132501_8.html',
+				'西藏自治区筹备委员会又颁布了在全区废除和收兑藏币的布告'
+			)
+		),
+		informational: true,
+		note: 'On 10 August 1959 China’s authorities in Tibet abolished its own money, and called in the notes at 50 srang to the yuan. Each converts by its own value, not through this link.'
 	}),
 	link('X-UZB', 'X-SUB', '1924', 91.799, 'D', {
 		...WIKI('Soviet ruble', '2026-12-20'),

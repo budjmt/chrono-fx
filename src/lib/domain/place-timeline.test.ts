@@ -44,7 +44,17 @@ describe('the rows', () => {
 		expect(inUse('t:TW', 1948)).toEqual(['X-TWL']);
 		expect(inUse('r:CN-XZ', 1900)).toEqual(expect.arrayContaining(['X-XTB~', 'X-CNT~']));
 		// Morocco holds a part of it.
-		expect(inUse('t:EH', 2000)).toEqual(['MAD~']);
+		expect(inUse('t:EH', 2000)).toEqual(['DZD~', 'MAD~']);
+		expect(inUse('t:EH', 1970)).toEqual(['ESP~']);
+		expect(inUse('t:XK', 2010)).toEqual(['EUR', 'RSD~']);
+		expect(inUse('r:X-CYPRUS-N', 1980)).toEqual(['CYP', 'TRL']);
+		expect(inUse('r:X-CYPRUS-N', 2020)).toEqual(['TRY']);
+		expect(inUse('r:X-ABKHAZIA', 2020)).toEqual(['RUB']);
+		expect(inUse('r:X-OSSETIA-S', 2005)).toEqual(['GEL~', 'RUB~']);
+		expect(inUse('r:CN-XZ', 1945)).toEqual(['X-XTS']);
+		expect(inUse('r:CN-XZ', 1954)).toEqual(['X-XTS', 'X-CNU~']);
+		expect(inUse('r:CN-XZ', 1957)).toEqual(['X-XTS', 'X-CNU~', 'CNY~']);
+		expect(inUse('r:CN-XZ', 1970)).toEqual(['CNY']);
 		expect(inUse('t:KP', 1940)).toEqual(['X-KRY']);
 	});
 

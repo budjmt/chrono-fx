@@ -5253,6 +5253,25 @@ export const FX_PEGS: Peg[] = [
 		note: 'Derived from 3 tangkas to the Indian rupee, in 1906. The rate moved later: between 3⅓ and 7 in the 1920s (Bell, 1928).',
 		cite: doc('walsh-1906', 'three of them exchange for an Indian rupee')
 	},
+	// The srang by the tangka's rate, and by the one it was called in at (R-166).
+	{
+		id: 'X-XTS',
+		to: 'INR',
+		ratio: 0.45,
+		years: [1909, 1919],
+		tier: 'C',
+		note: 'Derived from the tangka: 3 to the Indian rupee in 1906, and 6⅔ to the srang. No rate is given for 1920–58: the tangka moved between 3⅓ and 7 to the rupee in the 1920s (Bell, 1928).',
+		cite: wiki('Tibetan srang', '1 srang = 6+2⁄3 tangka')
+	},
+	{
+		id: 'X-XTS',
+		to: 'CNY',
+		ratio: 50,
+		years: [1959, 1959],
+		tier: 'C',
+		note: 'The rate at which China’s authorities called in the notes, from 10 August 1959.',
+		cite: wiki('Tibetan srang', 'at a rate of 50 paper srang per yuan')
+	},
 	{
 		id: 'SAR',
 		to: 'GBP',

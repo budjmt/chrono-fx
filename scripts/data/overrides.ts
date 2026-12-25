@@ -1054,6 +1054,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-TZS': ['Zanzibar'],
 	'X-TZZ': ['Zanzibar'],
 	'X-XTB': ['Tibet'],
+	'X-XTS': ['Tibet'],
 	'X-XAR': ['Athens', 'Attica'],
 	'X-RUS': ['Сибирь'], // R-079: Pogrebetsky writes in Russian
 	'X-XEP': ['England'],
@@ -5332,6 +5333,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: { x: 0.265, y: 0.2, width: 0.405, height: 0.6 },
 		alt: 'Silver Gaden tangka, Tibet, about 1840'
+	},
+	'X-XTS': {
+		file: 'Tibetan 1 srang year 1.jpg',
+		shape: 'coin',
+		alt: 'Silver srang of Tibet, 1909'
 	},
 	// R-122
 	'X-ITO': {

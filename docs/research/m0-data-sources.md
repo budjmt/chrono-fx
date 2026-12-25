@@ -4079,3 +4079,10 @@ prices are **derived** as value over weight:
   It starts with the first rupee struck at Batavia, though rupees passed there from the 1690s, and none were struck in 1751–63. Its links are one for one: the Mughal rupee by weight (1747), the Indies guilder by the tariff (1817). They replace the direct link between those two.
 - **Genevan franc** (`X-CHR`, 1839–1851): 4.5 g of silver by law (Liganda), A. It takes the florin's link to the Swiss franc: 21 florins to 10 francs in 1839, then one for one in September 1851. Wikipedia ends it in 1850; Liganda's date is used.
 - **No signs:** neither has one yet, as no document of the time has been read for it.
+
+### The Tibetan srang (2026-12-25, R-166)
+
+- **What it is** (`X-XTS`, 1909–1959): Tibet's unit of 10 sho or 100 skar, struck in silver from 1909, on notes from 1939, and used beside the tangka. Added at the user's word, filed as the tangka is, with Tibet as issuer.
+- **Rates.** 1909–1919: 0.45 to the Indian rupee, **derived** as 3 ÷ 6⅔, from Walsh's 3 tangkas to the rupee in 1906 and Wikipedia's 6⅔ tangkas to the srang, C. 1959: 50 to the yuan, the rate at which the notes were called in, C. No rate for 1920–58: Bell has the tangka between 3⅓ and 7 to the rupee in the 1920s, and nothing read gives the notes' rate.
+- **Links**, for display only: tangka → srang (6⅔, 1909) and srang → renminbi (50, 1959). They replace the tangka's own link to the renminbi.
+- **No sign:** no Tibetan document of the time has been read for one.
