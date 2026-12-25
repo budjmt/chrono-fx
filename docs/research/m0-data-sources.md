@@ -3514,7 +3514,8 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   - **Sources:** the IMF's Executive Board papers on Liberia, 1987–95 (its archives catalogue; IMF copyright, figures and short quotations only), the US Bureau of Mines' _Minerals
     Yearbook_ for 1989 and 1991 (public domain), and AFP and the BBC in FBIS. All were read on the page images.
   - **Discounts:** the IMF's percentages are the extra Liberian dollars paid for a US dollar: its "100 percent discount" of May 1988 is 2 to the dollar.
-  - **Open:** the _Minerals Yearbook_ for 1990 (vol. III, Africa) has a year-end rate for 1990, not read.
+  - **Left out:** the _Minerals Yearbook_ for 1990 (vol. III, Africa, p. 117) prints "well in excess of L$1,000.00" toward the end of 1990. AFP has 8 to the dollar on 25 January 1991, and the
+    next yearbook 6 to 10 over 1991, so it is probably a misprint, perhaps for L$10.00. No figure is taken from it.
   - Details: [R-016](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md).
 
 ## Clio Infra's misdated years, and Valencia's prices (2026-12-24, R-156, R-157)

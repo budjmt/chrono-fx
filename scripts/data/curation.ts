@@ -2260,8 +2260,11 @@ export const FX_PEGS: Peg[] = [
 		ratio: 5,
 		years: [1990, 1990],
 		tier: 'D',
-		note: 'A rough estimate of the market rate, interpolated (derived) between about 2.5 to the dollar at the end of 1989 and 8 in January 1991: no rate was found for the year itself, when the civil war reached Monrovia. The official rate stayed at 1.00.',
-		cite: book('usbm-myb-1989-africa', 129, 'at yearend 1989 was approximately L$2.50')
+		note: 'A rough estimate of the market rate, interpolated (derived) between about 2.5 to the dollar at the end of 1989 and 8 in January 1991; the civil war reached Monrovia in the year. The one rate found for it, over 1,000 toward the end, doesn’t fit those and is left out as a likely misprint. The official rate stayed at 1.00.',
+		cite: book('usbm-myb-1990-africa', 117, [
+			'dollar traded for well in excess of L$1,000.00',
+			'compared with about L$2.50 at yearend 1989'
+		])
 	},
 	{
 		id: 'LRD',

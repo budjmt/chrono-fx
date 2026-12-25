@@ -179,6 +179,13 @@ export const DOCS: Record<
 		text: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400358',
 		html: true
 	},
+	// The bank's site has a bot check, and the page has since been rewritten without this passage (R-127).
+	'cbk-currency-services': {
+		citation: 'Central Bank of Kenya, Currency Services (Internet Archive copy, 2025-11-11)',
+		url: 'https://web.archive.org/web/20251111084549/https://www.centralbank.go.ke/currency-services/',
+		text: 'https://web.archive.org/web/20251111084549id_/https://www.centralbank.go.ke/currency-services/',
+		html: true
+	},
 	'cbi-coins': {
 		citation: 'Central Bank of Iceland, Valid coins in circulation',
 		url: 'https://cb.is/payments/banknotes-and-coin/valid-coins-in-circulation/',
@@ -6046,11 +6053,11 @@ export const BOOKS = {
 		offset: 2,
 		fixes: [['43:l', '43:1']]
 	},
-	'usbm-myb-1989-africa': {
-		citation: 'US Bureau of Mines, Minerals Yearbook 1989, vol. III, Mineral Industries of Africa',
-		url: 'https://archive.org/details/pub_usgov-minerals-yearbook_1989_3africa',
-		file: '.cache/books/usbm-myb-1989-africa.pdf',
-		offset: 10
+	'usbm-myb-1990-africa': {
+		citation: 'US Bureau of Mines, Minerals Yearbook 1990, vol. III, Mineral Industries of Africa',
+		url: 'https://search.library.wisc.edu/digital/AM42DNFFQNI2X29B',
+		file: '.cache/books/usbm-myb-1990-africa.pdf',
+		offset: 9
 	},
 	'usbm-myb-1991-africa': {
 		citation: 'US Bureau of Mines, Minerals Yearbook 1991, vol. III, Mineral Industries of Africa',

@@ -805,8 +805,9 @@ P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-re
 
 **Done 2026-12-24 by Claude Code** (commit `R-016: …`): [third pass](investigations/R-016-liberia-market-rates/THIRD-PASS-PROPOSAL.md). The user chose market rates for 1986–94
 in place of the nominal 1.00 and the gaps: 1.4 in 1986 to 8 in 1991, 6.5 in 1992, 33 in 1993 and 47 in 1994 (C; 1990, 1993 and
-1994 D). Not read: the _Minerals Yearbook 1990_, vol. III, Africa, pp. 114–117, which could refine 1990, and the second pass's
-Refworld and _World Currency Yearbook_ leads. Reopen if one turns up a different figure.
+1994 D). The _Minerals Yearbook 1990_ (p. 117), read since, prints "well in excess of L$1,000.00" toward the end of 1990:
+left out as a likely misprint, 1990 unchanged. Not read: the second pass's Refworld and _World Currency Yearbook_ leads. Reopen if one
+turns up a different figure.
 
 **Second pass 2026-12-17 by Claude Code:** [handoff](investigations/R-016-liberia-market-rates/SECOND-PASS-HANDOFF.md). The user decided to keep the gaps. Blocked on two
 IMF papers of 1994–95 that a person must download. The handoff's corrections to the notes on Reinhart and Rogoff aren't made yet.
@@ -6080,7 +6081,7 @@ UYU, VES, WST, XAF, XCD, XCG, XOF, XPF, YER.
 infobox's fields, nor infoboxes shared with older currencies; 33 older lists gained the half they lacked. 16 currencies have lists read from the issuer or Wikipedia's text, in
 `scripts/data/sources/coins-and-notes.ts`. The user settled the rest on 2026-12-19: commemoratives have a heading of their own, and NGN's 1 and 10 kobo are listed with a note.
 
-**Kenya, 2026-12-24 by Claude Code** (commit `R-127: …`): the 50 cents added as rare and the coins withdrawn in 2010 as past, from the central bank's page, read in the user's browser.
+**Kenya, 2026-12-24 by Claude Code** (commit `R-127: …`): the 50 cents added as rare, 40/= as current and the coins withdrawn in 2010 as past, from the central bank's pages.
 
 <a id="r-128"></a>
 

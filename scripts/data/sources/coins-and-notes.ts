@@ -279,27 +279,30 @@ export const COINS_AND_NOTES: Partial<
 			])
 		)
 	},
-	// The infobox lacks the 50 cents. The bank's page names the coins it has withdrawn, and 50 cents isn't one; it lists
-	// no coins in use. Its site has a bot check: the user opened the page, and it was read in their browser.
+	// The infobox lacks the 50 cents and 40/=, which the bank counts among its coins. Currency History was read in the
+	// user's browser: the site has a bot check.
 	KES: {
 		coins: {
 			...list(
 				[
-					inUse('1/=', '5/=', '10/=', '20/='),
-					{ use: 'rare', note: 'Still valid, but often refused', items: ['50 cents'] },
+					inUse('1/=', '5/=', '10/=', '20/=', '40/='),
+					{ use: 'rare', note: 'Legal tender, but often refused', items: ['50 cents'] },
 					{
 						use: 'past',
 						note: 'Withdrawn in 2010',
 						items: ['5 cents', '10 cents', '25 cents', '2/=']
 					}
 				],
+				doc('cbk-currency-services', [
+					'that of coins range from 50 cents, 1, 5, 10, 20 and 40 shillings',
+					'coins of a denomination of fifty cents shall be legal tender only for payments up to twenty shillings'
+				]),
 				read(
 					'Central Bank of Kenya, “Currency History”',
 					'https://www.centralbank.go.ke/currency-history/',
 					'The 5 shilling banknote and the 2 shilling, 25 cent, 10 cent and 5 cent coins were withdrawn in 2010'
 				),
 				doc('enwiki-kenyan-shilling', [
-					'A new series of coins was issued on 11 December 2018, in denominations of 1/=, 5/=, 10/= and 20/=.',
 					'have increasingly rejected the 50 cents and 1 shilling coins, despite assurances from the Central Bank of Kenya regarding their continued validity'
 				])
 			),
