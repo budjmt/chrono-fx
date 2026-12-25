@@ -6,7 +6,8 @@
 	import { trackScale, yearAt } from '#lib/components/YearPin/scale.js';
 	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { loadBorders, loadMap } from '#lib/data/loader.js';
-	import { colourOf } from '#lib/domain/currency-colour.js';
+	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
+	import { setApart } from '#lib/domain/stripe-colours.js';
 	import {
 		areasAt,
 		byEntry,
@@ -187,10 +188,9 @@
 		)
 	);
 
-	const colour = (c: Currency) => {
-		const { hue, shade, chroma = 1 } = colourOf(c);
-		return `oklch(calc(${theme.l} + ${shade}) calc(${theme.c} * ${chroma}) ${hue})`;
-	};
+	const css = ({ hue, shade, chroma = 1 }: CurrencyColour) =>
+		`oklch(calc(${theme.l} + ${shade}) calc(${theme.c} * ${chroma}) ${hue})`;
+	const colour = (c: Currency) => css(colourOf(c));
 	let panel: HTMLElement | undefined = $state();
 	/** The theme's lightness and strength of colour, as on the badges. */
 	const theme = $derived.by(() => {
@@ -219,13 +219,40 @@
 			(u) => u.ref
 		)
 	);
+	/** Currencies used all over some area: a part of it where they are used only somewhere has gaps. */
+	const allOver = $derived(
+		new Set([...users.values()].flat().flatMap((u) => (u.approximate ? [] : [u.currency])))
+	);
+	/** Parts of countries that had other money than the chosen currency that year. */
+	const others = $derived(
+		!map || !currency
+			? []
+			: [...currenciesAt(map, year).values()]
+					.flat()
+					.filter(([ref, , , approximate]) => ref.startsWith('r:') && !approximate)
+					.map(([ref]) => ref)
+					.filter((ref) => !users.has(ref))
+	);
 	const painted = $derived(
-		[...users]
-			.flatMap(([ref, list]): Painted[] => {
-				const colours = list.slice(0, 4).map((u) => colour(u.currency));
-				const approximate = list.every((u) => u.approximate);
-				return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate }));
-			})
+		[...users].flatMap(([ref, list]): Painted[] => {
+			const colours = setApart(list.slice(0, 4).map((u) => colourOf(u.currency))).map(css);
+			const approximate = list.every((u) => u.approximate);
+			const blank = approximate && list.some((u) => allOver.has(u.currency));
+			return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate, blank }));
+		})
+	);
+	const layered = $derived(
+		[
+			...painted,
+			...others.flatMap((ref) =>
+				(byRef.get(ref) ?? []).map((shape): Painted => ({
+					shape,
+					colours: [],
+					approximate: false,
+					blank: true
+				}))
+			)
+		]
 			// The smaller over the larger, so that a colony or an enclave isn't covered.
 			.sort((a, b) => b.shape.area - a.shape.area)
 	);
@@ -279,16 +306,26 @@
 		});
 	});
 	/** The places pointed at, each once, the ones where a currency was used first. */
-	const hereNow = $derived(
-		[...new Map(here.map((s) => [s.ref, s])).values()]
-			.map((s) => ({ ref: s.ref, name: nameOf(s.ref), users: users.get(s.ref) ?? [] }))
-			.sort((a, b) => b.users.length - a.users.length)
-	);
+	const hereNow = $derived.by(() => {
+		const refs = [...new Set(here.map((s) => s.ref))];
+		// A part of a country with money of its own speaks for itself: not the country around it.
+		const part = refs.find(
+			(ref) => others.includes(ref) || (ref.startsWith('r:') && !standIns.has(ref))
+		);
+		return (part ? [part] : refs)
+			.map((ref) => ({
+				ref,
+				name: nameOf(ref),
+				users: users.get(ref) ?? [],
+				inPart: ref.startsWith('r:') && standIns.has(ref)
+			}))
+			.sort((a, b) => b.users.length - a.users.length);
+	});
 
 	const scene = $derived.by((): Scene => ({
 		land: today ? [...today.territories, ...today.unassigned] : [],
 		coast: today?.coast ?? [],
-		painted,
+		painted: layered,
 		time: layers.time ? ofTheYear : [],
 		today: layers.today && era?.file !== 'today' ? (today?.territories ?? []) : [],
 		disputed:
@@ -400,7 +437,9 @@
 						{#each hereNow.slice(0, 4) as p (p.ref)}
 							<p>
 								<strong>{p.name}</strong>{#if p.users.length}:
-									{p.users.map((u) => u.currency.name).join(', ')}{/if}
+									{p.users.map((u) => u.currency.name).join(', ')}{p.inPart
+										? ' (somewhere within it)'
+										: ''}{/if}
 							</p>
 						{/each}
 					</div>

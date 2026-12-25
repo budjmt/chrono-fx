@@ -714,6 +714,25 @@ export const POLITY_NAMES: Record<string, string> = {
 };
 
 /** Where the areas of map-regions.ts that nothing else in the data supports come from. */
+/** Kherson and Zaporizhzhia from May 2022, and the end of the hryvnia by Russian law in all four regions. */
+const HRYVNIA_BESIDE_ROUBLE = [
+	read(
+		'Ukrainian Parliament Commissioner for Human Rights, 24 May 2022, on the Kherson region',
+		'https://ombudsman.gov.ua/en/news_details/upovnovazhenij-rosijski-zagarbniki-vvodyat-v-obig-rubl-u-timchasovo-okupovanij-chastini-hersonskoyi-oblasti',
+		'when both the Ukrainian hryvnia and the russian ruble were in circulation'
+	),
+	read(
+		'Rzeczpospolita, “Na wschodzie Ukrainy rubel zastąpił hrywnę”, on the Zaporizhzhia region',
+		'https://www.rp.pl/finanse/art37708881-na-wschodzie-ukrainy-rubel-zastapil-hrywne',
+		'do końca 2022 roku w regionach obowiązywał system dwuwalutowy – ukraińska hrywna i rosyjski rubel.'
+	),
+	read(
+		'Russia, Federal Constitutional Law No. 8-FKZ of 4 October 2022, article 19 (the laws on the other three regions have the same article)',
+		'https://www.zakonrf.info/doc-37493291/st19/',
+		'До 31 декабря 2022 года на территории Херсонской области допускаются обращение национальной денежной единицы Украины - гривны и осуществление расчетов в гривнах.'
+	)
+];
+
 const AREA_CITES: Record<string, Citation[]> = {
 	// The Golan Heights: the pound's successors followed it, and since 1981 by Israel's own law there.
 	ILP: [
@@ -727,8 +746,20 @@ const AREA_CITES: Record<string, Citation[]> = {
 		wiki(
 			'Republic of Crimea (Russia)',
 			'On 1 June 2014, Crimea officially switched over to the Russian ruble as its only form of legal tender.'
-		)
+		),
+		read(
+			'Interfax, “Рубль стал основной валютой в ДНР”, 12 September 2015',
+			'https://www.interfax.ru/world/466311',
+			'Весной обе республики перешли на мультивалютную систему рассчетов'
+		),
+		read(
+			'Radio Free Europe/Radio Liberty, 3 September 2015, on Luhansk',
+			'https://www.globalsecurity.org/wmd/library/news/ukraine/2015/ukraine-150903-rferl01.htm',
+			'effective September 1, it will be the official monetary unit for taxes, the budget, wages, pensions, and other social benefits.'
+		),
+		...HRYVNIA_BESIDE_ROUBLE
 	],
+	UAH: HRYVNIA_BESIDE_ROUBLE,
 	EGP: [
 		wiki(
 			'Palestine pound',

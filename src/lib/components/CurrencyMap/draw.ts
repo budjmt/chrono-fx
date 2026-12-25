@@ -5,10 +5,12 @@ import { levelFor, type Box, type Shape } from './borders.js';
 
 export interface Painted {
 	shape: Shape;
-	/** One colour for each currency used there. */
+	/** One colour for each currency used there; none where the chosen currency isn't used, but others are. */
 	colours: string[];
 	/** Used somewhere within these borders of today: hatched. */
 	approximate: boolean;
+	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
+	blank: boolean;
 }
 
 export interface Label {
@@ -170,11 +172,16 @@ export function draw(
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
-	for (const { shape, colours: fills, approximate } of scene.painted) {
+	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
+		trace([shape]);
+		if (blank) {
+			ctx.fillStyle = colours.land;
+			ctx.fill();
+		}
+		if (!fills.length) continue;
 		ctx.fillStyle =
 			approximate || fills.length > 1 ? stripes(ctx, fills, approximate, ratio) : fills[0]!;
-		trace([shape]);
 		ctx.fill();
 		if (time.has(shape)) {
 			line(colours.time, 0.9);

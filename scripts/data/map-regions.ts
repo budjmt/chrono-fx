@@ -5,9 +5,14 @@
 import type { ShapeRef } from '../../src/lib/domain/map.js';
 import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
 
-/** The app's own number for a region that ISO 3166-2 has in parts. */
+/** The app's own codes for areas that ISO 3166-2 has in parts, or not at all. */
 export const KASHMIR = 'X-KASHMIR';
 export const GOLAN = 'X-GOLAN';
+/** The parts of the two regions held by the “people's republics” of 2014, behind the line of before 2022. */
+export const DONETSK = 'X-DONETSK';
+export const LUHANSK = 'X-LUHANSK';
+/** The regions of Ukraine that Russia has held in part since 2022: Donetsk, Luhansk, Zaporizhzhia, Kherson. */
+const HELD_IN_PART = ['UA-14', 'UA-09', 'UA-23', 'UA-65'];
 
 /** A CShapes number, with the years it stands for the code where not all of its own. */
 export type StateCode = number | [code: number, from: Year, to: Year];
@@ -300,6 +305,12 @@ export const REGION_NAMES: Record<string, string> = {
 	'CN-XZ': 'Tibet',
 	[GOLAN]: 'Golan Heights',
 	[KASHMIR]: 'Jammu and Kashmir',
+	[DONETSK]: 'Donetsk (held since 2014)',
+	[LUHANSK]: 'Luhansk (held since 2014)',
+	'UA-09': 'Luhansk region',
+	'UA-14': 'Donetsk region',
+	'UA-23': 'Zaporizhzhia region',
+	'UA-65': 'Kherson region',
 	'UA-40': 'Sevastopol',
 	'UA-43': 'Crimea'
 };
@@ -351,8 +362,14 @@ export const ADMINISTERED: Record<string, string[]> = {
 /** Western Sahara: the part Morocco holds, and the part it doesn't. ISO 3166 has them as one. */
 export const WESTERN_SAHARA = ['B19', 'B28'];
 
-/** The former princely state of Jammu and Kashmir: the parts that India, Pakistan and China hold. */
-export const KASHMIR_PARTS = ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'];
+/** The app's own areas, by the numbers of Natural Earth's disputed areas. */
+export const OWN_AREAS: Record<string, string[]> = {
+	// The former princely state: the parts that India, Pakistan and China hold.
+	[KASHMIR]: ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'],
+	[GOLAN]: ['B16'],
+	[DONETSK]: ['C02'],
+	[LUHANSK]: ['C03']
+};
 
 /**
  * Left out of the disputed areas: Israel, the only state outlined whole, without a reason given;
@@ -360,8 +377,14 @@ export const KASHMIR_PARTS = ['B05', 'B06', 'B07', 'B08', 'B09', 'B45'];
  */
 export const NOT_DISPUTED = new Set(['B91', 'B21']);
 
-/** Areas to add to a currency's, in years its list of countries doesn't cover. */
-export const ALSO: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
+/**
+ * Areas to add to a currency's: in years its list of countries doesn't cover, or where a part of a
+ * country has other money besides. `approximate`: somewhere within them.
+ */
+export const ALSO: Record<
+	CurrencyId,
+	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
+> = {
 	// Gaza, under Egypt until June 1967.
 	EGP: [['c:6511', 1951, 1966]],
 	// The West Bank and Gaza: Israel's money was legal tender there (docs/sensitivities.md).
@@ -373,14 +396,22 @@ export const ALSO: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]>
 	ILP: [[`r:${GOLAN}`, 1967, 1980]],
 	ILS: [[`r:${GOLAN}`, 1985, null]],
 	// Crimea by the money used there: the hryvnia to 2013 (CShapes, used to 2011, has it in Ukraine),
-	// the rouble from June 2014.
+	// the rouble from June 2014. Donetsk and Luhansk behind the line of before 2022: both from 2015,
+	// the rouble alone from 2023. The rest of what Russia holds: both, hatched, as the front moves and
+	// no border file has it (R-166; the user, 2026-12-25).
 	RUB: [
 		['r:UA-40', 2014, null],
-		['r:UA-43', 2014, null]
+		['r:UA-43', 2014, null],
+		[`r:${DONETSK}`, 2015, null],
+		[`r:${LUHANSK}`, 2015, null],
+		...HELD_IN_PART.map((r): [ShapeRef, Year, null, true] => [`r:${r}`, 2022, null, true])
 	],
 	UAH: [
 		['r:UA-40', 2012, 2013],
-		['r:UA-43', 2012, 2013]
+		['r:UA-43', 2012, 2013],
+		[`r:${DONETSK}`, 2015, 2022],
+		[`r:${LUHANSK}`, 2015, 2022],
+		...HELD_IN_PART.map((r): [ShapeRef, Year, null, true] => [`r:${r}`, 2022, null, true])
 	]
 };
 

@@ -28,11 +28,9 @@ import {
 	CSHAPES,
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
-	GOLAN,
-	KASHMIR,
-	KASHMIR_PARTS,
 	NOT_DISPUTED,
 	NOT_DRAWN,
+	OWN_AREAS,
 	REGIONS,
 	REGION_NAMES,
 	SOMEWHERE_IN,
@@ -70,6 +68,7 @@ const FILES = {
 			'ne_10m_admin_0_countries',
 			'ne_10m_admin_0_disputed_areas',
 			'ne_50m_admin_1_states_provinces',
+			'ne_10m_admin_1_states_provinces',
 			'ne_10m_populated_places_simple'
 		].map((f) => [f, { name: `${f}.geojson`, url: `${NE}/${f}.geojson` }])
 	)
@@ -182,7 +181,15 @@ async function main() {
 	const iso = features(await file('ne_10m_admin_0_countries_iso'));
 	const actual = features(await file('ne_10m_admin_0_countries'));
 	const disputed = features(await file('ne_10m_admin_0_disputed_areas'));
-	const provinces = features(await file('ne_50m_admin_1_states_provinces'));
+	// The coarser file has the parts of nine large countries only; the other, Ukraine's.
+	const provinces = [
+		...features(await file('ne_50m_admin_1_states_provinces')).filter(
+			(f) => !String(f.properties.iso_3166_2).startsWith('UA-')
+		),
+		...features(await file('ne_10m_admin_1_states_provinces')).filter((f) =>
+			String(f.properties.iso_3166_2).startsWith('UA-')
+		)
+	];
 	const find = (list: Feature<Shape, Props>[], key: string, value: string) => {
 		const f = list.find((x) => x.properties[key] === value);
 		if (!f) throw new Error(`no ${value} in Natural Earth`);
@@ -229,11 +236,7 @@ async function main() {
 	const regions = new Map<string, Shape>(
 		[...new Set(parts)].map((r) => [
 			r,
-			r === KASHMIR
-				? joined(KASHMIR_PARTS.map(part))
-				: r === GOLAN
-					? part('B16')
-					: find(provinces, 'iso_3166_2', r)
+			OWN_AREAS[r] ? joined(OWN_AREAS[r].map(part)) : find(provinces, 'iso_3166_2', r)
 		])
 	);
 
@@ -365,8 +368,8 @@ async function main() {
 		for (const ref of out.keys())
 			if (somewhere === true || somewhere?.some((place) => ref === place || ref === `t:${place}`))
 				out.set(ref, true);
-		for (const [ref, from, to] of ALSO[c.id] ?? [])
-			if (from <= y && y <= (to ?? Infinity)) out.set(ref, false);
+		for (const [ref, from, to, approximate] of ALSO[c.id] ?? [])
+			if (from <= y && y <= (to ?? Infinity)) out.set(ref, !!approximate);
 		return out;
 	}
 

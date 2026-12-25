@@ -85,6 +85,26 @@ describe('contested places (docs/sensitivities.md)', () => {
 		expect(refs('RUB', 2013)).toEqual(['t:RU']);
 		expect(refs('RUB', 2014)).toEqual(expect.arrayContaining(['r:UA-40', 'r:UA-43', 't:RU']));
 	});
+	it('has both currencies in the parts of Donetsk and Luhansk held since 2014, then the rouble', () => {
+		for (const ref of ['r:X-DONETSK', 'r:X-LUHANSK']) {
+			expect(refs('RUB', 2014)).not.toContain(ref);
+			for (const year of [2015, 2022]) {
+				expect(refs('UAH', year)).toContain(ref);
+				expect(refs('RUB', year)).toContain(ref);
+			}
+			expect(refs('UAH', 2023)).not.toContain(ref);
+			expect(refs('RUB', 2023)).toContain(ref);
+		}
+	});
+	it('hatches the regions of Ukraine that Russia has held in part since 2022 with both', () => {
+		const regions = ['r:UA-09', 'r:UA-14', 'r:UA-23', 'r:UA-65'];
+		for (const id of ['UAH', 'RUB']) {
+			expect(refs(id, 2021).filter((r) => regions.includes(r))).toEqual([]);
+			const rough = areasAt(map, id, 2026).filter(([ref]) => regions.includes(ref));
+			expect(rough.map(([ref]) => ref).sort()).toEqual(regions);
+			expect(rough.every(([, , , approximate]) => approximate)).toBe(true);
+		}
+	});
 	it('names the Golan Heights under Israel’s money from 1967', () => {
 		expect(refs('ILP', 1966)).not.toContain('r:X-GOLAN');
 		for (const [id, year] of [
