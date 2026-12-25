@@ -6301,7 +6301,7 @@ YUR.
 
 **Done 2026-12-19 by Claude Code** (commit `R-125: …`): [report](investigations/R-125-ended-europe-events/REPORT.md). 115 events are in the app, for 64 of the 76
 currencies and two other Yugoslav dinars, in `scripts/data/currency-events-ended-europe.ts` (33 at A, 80 at B, 1 at C, 1 at D). The report gives the reason for each of the other 12:
-11 have nothing to mark, and in one no step stands out. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: an official source for Bosnia's rates of 1993, at C and D from Liganda (a newspaper bears out the first of the two). The gazette for 1993, searched in Google Books on 2026-12-25, points to the National Bank's own rate lists and gives no figure.
+11 have nothing to mark, and in one no step stands out. The Slovak koruna's rate for 1939–40 was corrected to 11.62. Still open: an official source for Bosnia's rates of 1993, at C and D from Liganda (a newspaper bears out the first of the two). The gazette for 1993, searched in Google Books on 2026-12-25, points to the National Bank's own rate lists and gives no figure. The American translations of the press, searched the same day, have none for 1993, but give 500,000 to the mark in March 1994.
 
 <a id="r-126"></a>
 

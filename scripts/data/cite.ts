@@ -3253,6 +3253,13 @@ export const DOCS: Record<
 		text: 'https://www.infobiro.ba/article/1157365/nije-cudo-u-milanu-autor-nije-naveden',
 		html: true
 	},
+	// R-125: the US government's translations of the foreign press. The articles are their papers' copyright.
+	'fbis-vjesnik-1994': {
+		citation:
+			'Vjesnik (Zagreb), 19 March 1994, p. 14, translated in FBIS Daily Report: East Europe, FBIS-EEU-94-076, 20 April 1994, pp. 37–38',
+		url: 'https://archive.org/details/micro_IA1176904_1015',
+		text: 'https://archive.org/download/micro_IA1176904_1015/micro_IA1176904_1015_djvu.txt'
+	},
 	'goodhart-1995': {
 		citation:
 			'Goodhart, C. A. E. (1995). The Political Economy of Monetary Union, in The Central Bank and the Financial System. Palgrave Macmillan, ch. 8 (abstract at IDEAS/RePEc)',

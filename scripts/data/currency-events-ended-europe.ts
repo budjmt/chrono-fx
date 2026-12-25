@@ -1517,7 +1517,7 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		'1993-06-17',
 		'devaluation',
 		'D',
-		'Devalued from 30,000 to 650,000 to the Deutsche Mark, by one table that names no source. That autumn the rate differed by region, from 65,000 to 450,000.',
+		'Devalued from 30,000 to 650,000 to the Deutsche Mark, by one table that names no source. That autumn the rate differed by region, from 65,000 to 450,000. In March 1994 it was 500,000 in Sarajevo.',
 		[
 			d(
 				'liganda-ba',
@@ -1527,7 +1527,8 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 			d(
 				'infobiro-oslobodjenje-1993',
 				'kurs marke u tuzlanskoj regiji bio 65 hiljada za marku, u zeničkoj je bio 450 hiljada'
-			)
+			),
+			d('fbis-vjesnik-1994', 'One mark is worth 500,000 dinars in coupons')
 		],
 		{ rate: 650_000, against: 'DEM' }
 	),

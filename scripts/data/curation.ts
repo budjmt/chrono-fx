@@ -9680,7 +9680,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 650_000,
 		years: [1994, 1994],
 		tier: 'D',
-		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Prices tripled while it held, so a mark was worth far more in practice. It circulated only in government-held areas. The figure rests on one table that names no source, and rates differed by region in 1993.',
+		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Newspapers had the mark at 500,000 dinars in Sarajevo in March and at 2 million in July. It circulated only in government-held areas. The official figure rests on one table that names no source.',
 		cite: {
 			citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
 			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
