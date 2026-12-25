@@ -5662,14 +5662,16 @@ describe('golden: M5 exit, the spec’s reference conversions', () => {
 		1900: 89.03
 	};
 
-	it('inflates a pound of 1700 (and other years) within 15% of the Bank’s index', () => {
-		// To 1900 for the years before the BIS index: the ONS's revision alone puts later pounds 7% to 8%
-		// below the Bank's. Before R-158 a dear harvest counted twice in 1661–62 hid that.
+	it('inflates a pound of 1700 (and other years) to 2016 within 15% of the Bank’s index', () => {
+		// The Bank's table has prices rise 11.83-fold over 1948–87. The ONS has since revised 1950–87, which
+		// the app follows, so the Bank's figures are put on the revised rise before they are compared (R-158).
+		const BOE_1948_87 = 11.83;
+		const at = (y: number) => history.cpi.GB!.values[y - history.cpi.GB!.start]!;
+		const revision = BOE_1948_87 / (at(1987) / at(1948));
+		near(revision, 1.082, 0.002);
 		for (const [year, boe] of Object.entries(BOE_2016)) {
-			const early = Number(year) < 1661;
-			const ours = amount(run(1, 'GBP', Number(year), 'GBP', early ? 1900 : 2016));
-			const theirs = early ? boe / BOE_2016[1900]! : boe;
-			expect(Math.abs(ours / theirs - 1), `${year}`).toBeLessThan(0.15);
+			const ours = amount(run(1, 'GBP', Number(year), 'GBP', 2016));
+			expect(Math.abs((ours * revision) / boe - 1), `${year}`).toBeLessThan(0.15);
 		}
 		near(amount(run(1, 'GBP', 1700, 'GBP', 2016)), BOE_2016[1700]!, 0.1);
 		expect(run(1, 'GBP', 1700, 'GBP', 2016)).toMatchObject({ tier: 'B' });

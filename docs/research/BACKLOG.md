@@ -196,12 +196,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-155](#r-155) | The British Military Authority’s lira in Tripolitania, 1943–1952                 | P3  | done       |             | R-113                                        |
 | [R-156](#r-156) | Clio Infra’s rates in the wrong year                                             | P2  | done       | Claude Code |                                              |
 | [R-157](#r-157) | Valencia’s prices, 1413–1785                                                     | P3  | done       | Claude Code | R-152                                        |
-| [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | open       |             |                                              |
+| [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | done       | Claude Code |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | done       |             |                                              |
 | [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | done       |             |                                              |
 | [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | open       |             |                                              |
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | open       |             |                                              |
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
+| [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | open       |             |                                              |
 
 Next free ID: **R-162**.
 
@@ -6824,12 +6825,18 @@ Clio’s 17.0% for 1661 and the BIS’s 3.7% for 1662, so the rise of 1661 may b
   years their sources use.
 - **Dead end:** Mitchell and Deane (1962) and Mitchell (1988), which reprint the index the BIS uses, can only be borrowed; Schumpeter’s own article answers the question.
 
-**Answered 2026-12-24 by Claude Code; not on main, waits on the user.** The change is commit `a1079d40` (kept at `refs/keep/r158-england`), with its evidence.
+**Approved by the user on 2026-12-24**, after a comparison with the Bank's table (A47, column D). What makes our prices of about 1400 some 24% higher than the Bank's, against 2015:
 
-- **Finding:** Clio Infra's rates to 1660 name a harvest year by the year it starts in (Clark 2003, p. 4, note 1, on Rogers), and the BIS index from 1661 by the year it ends in (Schumpeter 1938, p. 33). So the dear harvest of 1661 is counted twice, as 17.0% in 1661 and
-  3.7% in 1662.
-- **Proposed:** move Clio Infra's 1500–1660 a year later. £1 of 1600 would be £1.88 of 1900, not £2.16; £1 of 1400, £6.53, not £7.61.
-- **Why it waits:** it changes nearly every pound before 1661, and £1 of 1600 in 2016 would go from 3% to 15% below the Bank of England's index, past the 15% the reference conversions allow for 1400 (19%). About 8 points of that are the ONS's revision of 1950–87.
+| Period      | Share    | Cause                                                                                                                             |
+| ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1948–87     | about 8% | the ONS has revised 1950–87 since the Bank's table was made, and the app uses the revision                                        |
+| 1661–1948   | about 1% | different sources from 1770, but almost no net effect                                                                             |
+| Around 1661 | about 5% | where each series is joined; the Bank uses Clark's index to 1661                                                                  |
+| 1500–1660   | about 8% | Allen's index for London here, Clark's for England there; the gap opens before 1550, returns in the 1560s and is small after 1580 |
+| 1400–1500   | under 1% |                                                                                                                                   |
+
+- **On the same modern figures** (a factor of 1.082), £1 of 1300, 1400, 1500 and 1600 is 6%, 12%, 14% and 8% below the Bank's. The reference conversions in `golden.test.ts` now compare on those terms, at the same 15%.
+- **Not shown by this comparison:** both series use Schumpeter's index after 1661, so an error in it would be hidden. That is [R-164](#r-164).
 
 <a id="r-159"></a>
 
@@ -6904,3 +6911,14 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 
 - **Question:** for each row of [sensitivities.md](../sensitivities.md) marked `to review`, is the wording accurate and neutral, and in which regions does it matter? Which subjects are missing?
 - **Acceptance:** every row has cited evidence for its regions and either a proposed wording or “nothing to change”; the user has decided the ones that need it.
+
+<a id="r-164"></a>
+
+### R-164 · England’s prices, 1661–1750: which index
+
+P3 · Suited to: Claude Code or Codex · Origin: [R-158](#r-158) (the user’s request, 2026-12-24)
+
+The app uses Schumpeter’s and Gilboy’s index (from the BIS), as the Bank of England does. By 1711–20 it has fallen about 15% further from 1661 than Clark’s cost of living. If Clark is right, pounds from before 1661 are worth up to about 17% more than the app says.
+
+- **Question:** which index is best supported for 1661–1750, and what makes them differ: goods, weights, place, or the kind of price? And why do Allen and Clark part before 1550?
+- **Acceptance:** S1–S5; the indices compared for level, coverage, weights and the year they name; the effect on £1 of 1400, 1600, 1650, 1680, 1700 and 1720; a recommendation. The user decides.
