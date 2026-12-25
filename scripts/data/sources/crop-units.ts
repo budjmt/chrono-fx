@@ -83,7 +83,7 @@ const GOLDBERG = (page: number, quote: string | string[]) =>
 		`https://economics.yale.edu/sites/default/files/goldberg-paper.pdf#page=${page}`,
 		quote
 	);
-const BROCK = (page: number, quote: string | string[]) =>
+export const BROCK = (page: number, quote: string | string[]) =>
 	read(
 		`Brock, R. A., in Report on the Culture and Curing of Tobacco in the United States, Tenth Census (1880), vol. III, p. ${page} (read on the page image)`,
 		`https://www2.census.gov/library/publications/decennial/1880/vol-03-agriculture/1880v3-22.pdf#page=${page - 166}`,

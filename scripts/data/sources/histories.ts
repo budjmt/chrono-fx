@@ -15,6 +15,8 @@ import {
 	FER_EXCHANGE,
 	FER_SOVIET
 } from './far-east-roubles.js';
+import { BROCK, HARIGAMI } from './crop-units.js';
+import { WORLD_TODAY } from './missing-currencies.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -11648,6 +11650,184 @@ export const HISTORIES: History[] = [
 					'In 1024, the first series of standard government notes was issued',
 					'Emperor Huizong decided in 1105 to replace the Jiaozi with a new form of banknote called the Qianyin (錢引).'
 				])
+			)
+		]
+	},
+	{
+		id: 'X-BZC',
+		excerpts: [
+			en(
+				CHALMERS(
+					140,
+					'The currency of the Bay was now on a metallic basis. As the system adopted was that of Jamaica, British Honduras suffered under the same disadvantages as that island from the over-rating of gold, and the consequent dearth of silver coin.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INQ',
+		excerpts: [
+			en(
+				CHALMERS(
+					337,
+					'Government ordered the pagoda to pass for either 3½ Arcot rupees or 45 fanams'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XWA',
+		excerpts: [
+			en(
+				CHALMERS(
+					59,
+					'mercantile accounts are kept in "dollars and cents," the dollar of account being 4s. 2d. sterling'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TRR',
+		excerpts: [
+			en(
+				book('kalinski-dwilewicz', 176, [
+					'The transferable rouble was created as a unit of account and bank money in the international trade of countries associated in the Comecon, without a link to their national currency system.',
+					'There was no possibility of exchanging defined amount of national currency for international currency.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-MDK',
+		excerpts: [
+			en(
+				wiki(
+					'Transnistrian ruble',
+					'This currency consisted solely of banknotes and suffered from high inflation, necessitating the issue of notes overstamped with higher denominations.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MDR',
+		excerpts: [
+			en(
+				wiki(
+					'Transnistrian ruble',
+					'In 2000, a new ruble was introduced at a rate of 1 new ruble = 1,000,000 second rubles. This new currency consists of both coins and banknotes.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SOH',
+		excerpts: [
+			en(
+				read(
+					'Symes, P. “The Bank Notes of Somalia, Part 4”',
+					'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/somalia(part4).htm',
+					[
+						'The new currency was ultimately placed into circulation in November 1994 at an exchange rate of 50 Somaliland shillings to the US Dollar and one Somaliland shilling to 100 Somali shillings.',
+						'The banknotes issued by the ‘Baanka Somaliland’ consisted of six denominations – 5, 10, 20, 50, 100 and 500 shillings.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ETS',
+		excerpts: [
+			en(
+				read(
+					'Gobat, S. (1834). Journal of a Three Years’ Residence in Abyssinia, p. 76',
+					'https://archive.org/details/journalathreeye00leegoog',
+					'At present, the dollar is worth twenty-seven pieces of salt, of about ten inches long, two broad, and one thick. At Gondar it is worth twenty-two, but often not more than fifteen.'
+				)
+			),
+			en(
+				read(
+					'Pearce, N. (1831). The Life and Adventures of Nathaniel Pearce, vol. II, p. 200',
+					'https://archive.org/details/lifeandadventur00coffgoog',
+					'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
+				)
+			)
+		]
+	},
+	{ id: 'X-JPS', excerpts: [ja(HARIGAMI)] },
+	{
+		id: 'X-YUL',
+		excerpts: [
+			en(WORLD_TODAY),
+			it(
+				book('bolzon-2014', 119, [
+					'valuta introdotta dal colonnello Lenac nell’ottobre del 1945 nella zona jugoslava della Venezia Giulia',
+					'Il cambio era fissato a 1 Lira Triestina = 2 Lire italiane.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-INS',
+		excerpts: [
+			en(
+				read(
+					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 360',
+					'https://archive.org/details/in.ernet.dli.2015.94277',
+					[
+						'at about the close of the 19th century there were two silver coins, the Babashahi and the British rupees current in Baroda.',
+						'The rate of exchange between the Baroda and British coin ordinarily ranged from 113 to 120 Babashahi coins for 100 British coins.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INJ',
+		excerpts: [
+			en(
+				read(
+					'Khajuria, A. “Demonetisation of Jammu & Kashmir Currency: 1898”. Daily Excelsior, 1 December 2024',
+					'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
+					[
+						'To transition to the new currency, the people of J&K were required to deposit their chilkis and khams at royal treasuries in exchange for British rupees.',
+						'100 chilkis = 59 British rupees',
+						'The fixed exchange rates undervalued the local coins, leading to a perceived loss in wealth.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITC',
+		excerpts: [
+			de(
+				read(
+					'Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch, “Modena”, p. 489',
+					'https://archive.org/details/10291470bsb',
+					'Das Werthverhältniss dieser Lira ist also das des französischen Franken'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MDT',
+		excerpts: [
+			en(BROCK(221, 'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound')),
+			en(BROCK(223, 'Tobacco was the great currency of Maryland until just before the Revolution.'))
+		]
+	},
+	{
+		id: 'X-COA',
+		excerpts: [
+			es(
+				read(
+					'“Unidad de Poder Adquisitivo Constante”, Spanish Wikipedia',
+					'https://es.wikipedia.org/wiki/Unidad_de_Poder_Adquisitivo_Constante',
+					[
+						'era usada para calcular el costo de algunos de los créditos de vivienda.',
+						'Fue creada el 15 de septiembre de 1972'
+					]
+				)
 			)
 		]
 	}

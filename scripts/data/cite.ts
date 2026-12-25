@@ -8395,7 +8395,10 @@ export const BOOKS = {
 			['first  paper-mone}:  in', 'first  paper-money  in'],
 			['3£  Arcot  rupees  or  45  fanams', '3½  Arcot  rupees  or  45  fanams'],
 			['contained  166*477  grains', 'contained  166.477  grains'],
-			['7th  January  ISIS', '7th  January  1818']
+			['7th  January  ISIS', '7th  January  1818'],
+			// Read from the page image: p. 59.
+			['in  "  dollars  and  cents,"', 'in  "dollars  and  cents,"'],
+			['being  4  s.  2d.', 'being  4s.  2d.']
 		]
 	},
 	'fragner-1987': {

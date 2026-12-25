@@ -2424,17 +2424,31 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/annualreportofdi1909unit'
 		}
 	},
-	'syb-1896-haiti': {
-		id: 'syb-1896-haiti',
-		name: 'The Statesman’s Year-Book 1896: Haiti’s gourde',
-		url: 'https://archive.org/details/statesmansyearbo1896londuoft',
-		license: 'Public domain (published 1896)',
+	'us-consuls-haiti': {
+		id: 'us-consuls-haiti',
+		name: 'US consuls in Haiti, in Commercial Relations of the United States 1896–1901: the premium on gold',
+		url: 'https://archive.org/details/commercialrelat15unkngoog/page/n757',
+		license: 'US federal government publication (public domain)',
 		ref: {
-			type: 'book',
-			date: '1896',
-			title: 'The Statesman’s Year-Book 1896',
-			detail: 'Haiti, p. 664',
-			url: 'https://archive.org/details/statesmansyearbo1896londuoft'
+			type: 'report',
+			author: 'US Department of State',
+			title: 'Commercial Relations of the United States with Foreign Countries',
+			detail: '1896 and 1897, 1898, 1899 and 1901, vol. I: Haiti',
+			url: 'https://archive.org/details/commercialrelat15unkngoog/page/n757'
+		}
+	},
+	'us-senate-haiti-1922': {
+		id: 'us-senate-haiti-1922',
+		name: 'US Senate inquiry into the occupation of Haiti (1922): five gourdes to the dollar',
+		url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n422',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			date: '1922',
+			author: 'US Senate',
+			title: 'Inquiry into Occupation and Administration of Haiti and Santo Domingo',
+			detail: 'pp. 414 and 655',
+			url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n422'
 		}
 	},
 	'cia-north-korea-1957': {

@@ -1460,7 +1460,7 @@ const FIUME: Point[] = [
 ];
 
 // ── R-024, second part: the yugolira, Ragusa's perpera, and two Indian states' rupees ─
-const WORLD_TODAY = read(
+export const WORLD_TODAY = read(
 	'“Trieste”, The World Today, vol. 8, no. 10 (October 1952). London: Royal Institute of International Affairs, p. 432',
 	ia('sim_world-today_1952-10_8_10'),
 	'originally of similar value to the Italian lira but by October 1946 equal to twice its value'

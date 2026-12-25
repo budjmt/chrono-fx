@@ -5645,7 +5645,8 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
 - **No usable picture:** the Ruanda-Urundi franc (`X-XRU`). Commons's only one, the
   [100 francs of 1960](https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg), comes from a collector's site and is marked with
   the National Bank of Belgium's notice, though the Banque d'Émission du Rwanda et du Burundi issued it. Flickr, Openverse, Europeana, the British Museum and the
-  Smithsonian have no photograph of its notes or 1 franc coin. The collector's terms refuse any use of scans donated to him, as this one is, so it is not used.
+  Smithsonian have no photograph of its notes or 1 franc coin. The American Numismatic Society
+  holds both (1992.117.9592–9598, 1961.82.1 and 1961.182.4) but has not photographed them; it could be asked. The collector's terms refuse any use of scans donated to him, as this one is, so it is not used.
 - **No coin exists:** the duchy of Modena struck no lira (`X-ITC`; Crespellani 1884, pp. 175–177), so its picture is of the Kingdom of Italy's, whose system it kept.
 - **A freer picture wanted:** the Transvaal pound of 1865–73 (`X-ZAT`). The British Museum has photographed its
   [£1 of 1866](https://www.britishmuseum.org/collection/object/C_CIB-17435) (CIB.17435, assets 778095001 and 959598001), but both images are "not

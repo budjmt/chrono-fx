@@ -4234,15 +4234,31 @@ already explained in their notes. What it changed:
   | ---------- | ---- | ---- | ----- | ---- | ---- | ---- | ---- | ---- | ------ | ---- |
   | Premium, % | 17   | 400  | 522.5 | 433  | 407  | 642  | 525  | 429  | 345.29 | 325  |
   | To the $   | 1.17 | 5.00 | 6.23  | 5.33 | 5.07 | 7.42 | 6.25 | 5.29 | 4.45   | 4.25 |
-  - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895, the Statesman's Year-Book of 1896 (p. 664), which doesn't
+  - **1890–1901 and 1916–18, added the same day** from the US consuls (_Commercial Relations_, vol. I) and the Senate's inquiry, read on the page images:
+
+    | Year       | 1890 | 1891 | 1892 | 1893 | 1894 | 1895 | 1896 | 1897 | 1898 | 1899    | 1900 | 1901 | 1916–18 |
+    | ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------- | ---- | ---- | ------- |
+    | Premium, % | 18¾  | 17¾  | 15½  | 12¾  | 16   | 20   | 39   | ~70  | ~140 | 125–200 | ~150 | 125  |         |
+    | To the $   | 1.19 | 1.18 | 1.16 | 1.13 | 1.16 | 1.20 | 1.39 | 1.7  | 2.4  | 2.6     | 2.5  | 2.25 | 5       |
+    | Tier       | C    | C    | C    | C    | C    | C    | C    | D    | D    | D       | D    | D    | C       |
+
+    1890–96 are a table of averages (1896–97, p. 749); Cape Haitien's consul has 17, 13, 18, 22 and 39% for 1892–96 (p. 760). 1897 and 1898 are averages
+    of a few readings (p. 750 of each volume), 1899 the middle of a range (1899, p. 540; Gonaïves has 180–195%), 1900 and 1901 single ports (1901, pp. 580
+    and 574). The 20% replaces the yearbook's undated 17% for 1895. For 1916–18, Admiral Caperton wrote in March 1916 "now 5 to 1" (p. 414), and General
+    Catlin testified that it had "practically been that ever since" (p. 655).
+
+  - **Still missing:** 1884–89, 1902, 1903 (a consul has "from 150 to 600 per cent"), 1914 and 1915.
+  - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895 was first the Statesman's Year-Book of 1896 (p. 664), which doesn't
     name the year, D. 1912, the 4½ gourdes at which the money law of 1913 withdrew the notes, D. All read in archive.org's text, not on the page images.
   - **"400 per cent" means 5 gourdes, not 4.** The report on 1905 puts 1,312,344 gourdes burned at "about $223,000" (5.9) and 1,904,480 burned to August 1906 at
     $342,800 (5.6, above that year's highest premium, 522, read as a price), and the gourde in August 1906 at "about 19 cents" (5.3).
   - **Against it:** the Statesman's Year-Book of 1913 has "at present about 1s. 4d." (3 to the dollar), "average last five years 10d." (4.9).
   - **Five to the dollar** dates from the convention of 12 April 1919 (FRUS 1919, vol. II, document 314). Wikipedia says 1912. American officers had used
-    five since 1915, by later testimony to the Senate; no yearly rate for 1914–18 was found. A Haitian economist gives 9.50 on 28 July 1915.
-  - **Not read:** Frédéric Marcelin's _Le général Nord Alexis_ on Gallica, which refuses automated reading. He was finance minister, and could fill 1896–1903.
+    five since 1915, by later testimony to the Senate; no yearly rate for 1914 or 1915 was found. A Haitian economist gives 9.50 on 28 July 1915.
+  - **Not read:** Frédéric Marcelin's _Le général Nord Alexis_ on Gallica, which refuses automated reading. He was finance minister, and could fill 1902–03.
 
-- **Quotations** for six entries that had neither an article nor one: `X-BRU`, `X-BZH`, `X-IDV`, `X-ITF`, `X-VAT`, `X-XRP`. Twelve still have none:
-  `X-BZC`, `X-COA`, `X-ETS`, `X-INJ`, `X-INQ`, `X-INS`, `X-ITC`, `X-JPS`, `X-MDT`, `X-TRR`, `X-XWA`, `X-YUL`. `X-MDR` and `X-SOH` have none by decision
-  (docs/sensitivities.md).
+- **Quotations** for six entries that had neither an article nor one: `X-BRU`, `X-BZH`, `X-IDV`, `X-ITF`, `X-VAT`, `X-XRP`. The last twelve
+  (`X-BZC`, `X-COA`, `X-ETS`, `X-INJ`, `X-INQ`, `X-INS`, `X-ITC`, `X-JPS`, `X-MDT`, `X-TRR`, `X-XWA`, `X-YUL`) were given one the same day, and so were `X-MDK`, `X-MDR`
+  and `X-SOH`, as the user then decided: about the money only (docs/sensitivities.md).
+- **Ruanda-Urundi franc** (`X-XRU`): still no picture. The American Numismatic Society holds its notes of 1960–61 (1992.117.9592–9598) and 1 franc coins
+  (1961.82.1, 1961.182.4), but has no photographs of them.

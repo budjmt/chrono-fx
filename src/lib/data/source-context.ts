@@ -3825,11 +3825,17 @@ export const CONTEXT: Record<
 		context:
 			'The US Mint asked every country each year how much more than the local money American gold cost. In Haiti it cost several times the legal price, because the government kept printing paper gourdes.'
 	},
-	'syb-1896-haiti': {
+	'us-consuls-haiti': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
 		context:
-			'A British yearbook’s short entry on Haiti. It gives one average premium for American money and doesn’t say which year it is for.'
+			'American consuls reported each year on trade in Haiti’s ports. Those of 1896 to 1901 say how much more than paper money gold cost: a table of yearly averages for 1890–96, then readings from single ports.'
+	},
+	'us-senate-haiti-1922': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Hearings on the American occupation of Haiti, which began in 1915. Officers who served there describe holding the gourde at five to the dollar.'
 	},
 	'cia-north-korea-1957': {
 		group: 'fx',

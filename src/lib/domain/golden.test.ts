@@ -9218,16 +9218,21 @@ describe('golden: North Korea’s markets (R-008, R-021)', () => {
 	});
 });
 
-describe('golden: Haiti’s paper gourde, 1895–1919 (2026-12-25)', () => {
+describe('golden: Haiti’s paper gourde, 1890–1919 (2026-12-25)', () => {
 	it('takes the premium on American gold on top of the dollar', () => {
 		for (const [year, gourdes, tier] of [
-			[1895, 1.17, 'D'],
+			[1890, 1.1875, 'C'],
+			[1895, 1.2, 'C'],
+			[1896, 1.39, 'C'],
+			[1898, 2.4, 'D'],
+			[1901, 2.25, 'D'],
 			[1904, 5, 'C'],
 			[1905, 6.225, 'C'],
 			[1908, 7.42, 'C'],
 			[1911, 4.4529, 'C'],
 			[1912, 4.5, 'D'],
 			[1913, 4.25, 'C'],
+			[1916, 5, 'C'],
 			[1919, 5, 'B']
 		] as const) {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
@@ -9237,7 +9242,7 @@ describe('golden: Haiti’s paper gourde, 1895–1919 (2026-12-25)', () => {
 	});
 
 	it('shows the years between known rates as orders of magnitude at best', () => {
-		for (const year of [1890, 1900, 1915]) {
+		for (const year of [1886, 1903, 1915]) {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
 			expect(!r.ok || r.tier === 'E', String(year)).toBe(true);
 		}

@@ -7661,7 +7661,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1838, 1951],
 		tier: 'B',
 		note: 'The dollar of account, 4s 2d sterling: the rating of the order in council of 1838, which merchants kept after sterling became the legal money. Trinidad’s private accounts were kept only in dollars.',
-		cite: book('chalmers-1893', 59, 'the dollar of account being 4 s. 2d. sterling')
+		cite: book('chalmers-1893', 59, 'the dollar of account being 4s. 2d. sterling')
 	},
 	// R-136: colonial units at par with the money of their mother country.
 	{
