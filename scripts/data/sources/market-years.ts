@@ -5,6 +5,8 @@
  * - The World Food Programme's "Exchange rate (unofficial)", retail: the plain average of the year's
  *   monthly figures, from the markets that `src/lib/data/rates/wfp.ts` reads,
  *   and from Addis Ababa and Gitega. Read 2026-12-24.
+ * - Somalia 1995–2025: the monthly survey by FSNAU and FEWS NET, the plain average of the year's months, from
+ *   a file the user downloaded on 2026-12-25. August 1998 (22,200) is a slip and left out.
  * - Malawi's exchange bureaux before 2023: the median selling price for cash, read off the
  *   coordinates of figure 1.27 of the World Bank's Malawi Economic Monitor of December 2022 (p. 34).
  *   The official rate read the same way averages 809 for 2021, against 805.9 published.
@@ -30,6 +32,7 @@ import { book, doc } from '../cite.js';
 
 export const MARKET_YEAR_SOURCES = [
 	'wfp-market-years',
+	'so-fews-fx',
 	'wb-mem-2022',
 	'cepal-cub-informal',
 	'luis-2023',
@@ -90,8 +93,14 @@ const n = (x: number) =>
 	x.toLocaleString('en', { maximumFractionDigits: x < 100 ? 2 : 0, useGrouping: true });
 
 /** The official figure for the note, and whose it is where it isn't the official average. */
-type Other = [value: number, whose?: 'un' | 'wb'];
-const official = ([value, whose]: Other) =>
+type Other = [value: number, whose?: 'un' | 'wb' | 'bank' | 'estimate'];
+const official = ([value, whose]: Other): string =>
+	whose === 'bank'
+		? `The World Bank’s figure for the official average was ${n(value)}.`
+		: whose === 'estimate'
+			? `The World Bank’s own estimate, for want of an official average, was ${n(value)}.`
+			: officialOr([value, whose]);
+const officialOr = ([value, whose]: Other) =>
 	whose === 'un'
 		? `The UN’s rate for its own operations was ${n(value)}.`
 		: whose === 'wb'
@@ -102,6 +111,11 @@ const survey = (where: string, value: number, other: Other, months = 'twelve', m
 	value,
 	source: 'wfp-market-years',
 	note: `What a dollar cost on the market ${where}: the average of ${months} monthly figures of the World Food Programme’s survey. ${more}${official(other)}`
+});
+const somalia = (value: number, other: Other, months = 'twelve') => ({
+	value,
+	source: 'so-fews-fx',
+	note: `What a dollar cost on Somalia’s markets: the average of ${months} monthly figures of the survey by FSNAU and FEWS NET. ${official(other)}`
 });
 const bureaux = (value: number, other: Other, months = 'twelve') => ({
 	value,
@@ -309,6 +323,45 @@ const YEARS: Record<
 		2023: asiaPress(8325, '8,332', 'The official rate was 110.'),
 		2024: asiaPress(13709, '13,120', 'The official rate was 110.'),
 		2025: asiaPress(28355, '28,966', 'The official rate was 110 the year before.')
+	},
+	// The UN's 2008 repeats its 2007. From 2009 the World Bank's figures follow the market too: within 5% of the
+	// survey, but 10% higher in 2025. Before 1995 the UN's rate stays.
+	SOS: {
+		1995: somalia(6360.3, [5725, 'un'], 'ten (none for September or December)'),
+		1996: somalia(7473.9, [6882.5, 'un']),
+		1997: somalia(7972.3, [7608.3, 'un']),
+		1998: somalia(
+			7970.7,
+			[7318, 'un'],
+			'eleven (August’s, 22,200, is left out as a slip: July’s is 7,883 and September’s 8,015)'
+		),
+		1999: somalia(9671.5, [8736.6, 'un'], 'eleven (none for February)'),
+		2000: somalia(10600.6, [9571.5, 'un']),
+		2001: somalia(18716.9, [16810.9, 'un']),
+		2002: somalia(20756.3, [20025.3, 'un']),
+		2003: somalia(19398.2, [17706.1, 'un']),
+		2004: somalia(16196.6, [14886.2, 'un']),
+		2005: somalia(15568.2, [15251.3, 'un']),
+		2006: somalia(13949.6, [14091.6, 'un']),
+		2007: somalia(18202, [14406, 'un']),
+		2008: somalia(30599.9, [14406, 'un']),
+		2009: somalia(31585.4, [31558.9, 'bank']),
+		2010: somalia(31137.5, [31269.7, 'bank']),
+		2011: somalia(29614.6, [29966.8, 'bank']),
+		2012: somalia(22662.9, [22516, 'bank']),
+		2013: somalia(19121.7, [19283.8, 'bank']),
+		2014: somalia(19654.2, [20230.9, 'bank']),
+		2015: somalia(21962.2, [22254.2, 'bank']),
+		2016: somalia(22920.4, [23061.8, 'bank']),
+		2017: somalia(22527.9, [23098, 'bank']),
+		2018: somalia(23712.9, [23954.2, 'estimate']),
+		2019: somalia(24795.4, [25064.6, 'estimate']),
+		2020: somalia(25523.2, [25761.2, 'estimate']),
+		2021: somalia(25590.8, [26039, 'estimate']),
+		2022: somalia(26019.2, [26832.5, 'estimate']),
+		2023: somalia(26123.9, [27201, 'estimate']),
+		2024: somalia(26981.1, [28117.8, 'estimate']),
+		2025: somalia(27341.8, [30103.5, 'estimate'])
 	},
 	// 2022: 565 on the market, 547 officially.
 	SDG: {

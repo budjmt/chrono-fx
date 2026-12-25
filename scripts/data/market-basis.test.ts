@@ -97,6 +97,10 @@ describe('the market’s yearly averages', () => {
 		const close = (got: number[], want: number[]) =>
 			want.forEach((w, i) => expect(Math.abs(got[i]! / w - 1)).toBeLessThan(1e-3));
 		close(of('MWK', 2019), [745.541, 833.5, 918.9, 1264.8, 1744.25, 2966.67, 4058.33]);
+		// Somalia: 1998 without August's slip of 22,200; the UN's 2008 was 14,406, the same as its 2007.
+		close(of('SOS', 1994).slice(0, 5), [4337.9, 6360.3, 7473.9, 7972.3, 7970.7]);
+		close(of('SOS', 2007).slice(0, 3), [18202, 30599.9, 31585.4]);
+		close(of('SOS', 2024), [26981.1, 27341.8]);
 		close(of('SSP', 2012), [2.95, 4.2, 4.6, 12.1, 54.7, 156, 244, 294, 396, 484.993]);
 		close(of('SSP', 2022), [534.511, 930.331, 3182.87, 5769.14]);
 		close(of('LYD', 2013), [1.27169, 1.72, 3.1, 4.43, 7.91, 6.2092, 4.2758, 5.5875, 5.0955]);

@@ -2200,6 +2200,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://slministryofplanning.org/documents/SomalilandInfigures2015.pdf'
 		}
 	},
+	'so-fews-fx': {
+		id: 'so-fews-fx',
+		name: 'FSNAU/FEWS NET, Somalia, exchange rate: yearly averages, 1995–2025',
+		url: 'https://fdw.fews.net/',
+		license: 'Public, with attribution (FEWS NET data policy)',
+		ref: {
+			type: 'dataset',
+			author: 'FSNAU and FEWS NET',
+			title: 'Somali shilling per US dollar: exchange rate',
+			detail: 'Monthly figures. The yearly averages are ChronoFX’s',
+			container: 'FEWS NET Data Warehouse',
+			// The policy asks for the address of its terms with the credit.
+			url: 'https://help.fews.net/fdp/data-and-information-use-and-attribution-policy',
+			retrieved: '2026-12-25'
+		}
+	},
 	'sl-fews-fx': {
 		id: 'sl-fews-fx',
 		name: 'FSNAU/FEWS NET, Somalia, exchange rate: the Somaliland shilling, 1996–2006',

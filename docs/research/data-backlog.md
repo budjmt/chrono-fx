@@ -143,7 +143,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   DGBAS's index from 1959; the deflator now covers 1951–58 only).
 - **Exchange rates filled 2026-12-03.**
   - The UN's national accounts file (`sources/un-ama.ts`): the Soviet Union, Czechoslovakia, Albania, Mongolia,
-    Cambodia and South Yemen from 1970, Cuba, North Korea, Somalia 1990–2008, and some countries' latest years.
+    Cambodia and South Yemen from 1970, Cuba, North Korea, Somalia 1990–94, and some countries' latest years.
     Official rates nobody could buy at are rated C, or D where the market's was many times higher.
   - About 35 cited fixed rates (`FX_PEGS`), mostly to sterling, the dollar or the French franc before 1950.
   - The Federal Reserve's 1943 table: Hong Kong, Turkey, India, Canada and Colombia.

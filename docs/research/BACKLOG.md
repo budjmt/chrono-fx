@@ -554,7 +554,7 @@ Libya 2017 loses its household factor, as its price level comes out at a tenth o
 ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
 year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
 
-- **Remains:** Somalia is in, from FEWS NET, with the World Bank's estimate as backup (commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
+- **Remains:** Somalia is in, from FEWS NET, with the World Bank's estimate as backup (commit `R-008: Somalia…`); its yearly rates for 1995–2025 are the same survey's (2026-12-25). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
 

@@ -3547,6 +3547,12 @@ export const CONTEXT: Record<
 		context:
 			'The Somaliland shilling by year, 2007–15, from the planning ministry’s yearbooks. They print a buying and a selling rate, and the app uses the middle.'
 	},
+	'so-fews-fx': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Somalia’s markets in 1995–2025, averaged over the year from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET. Used because today’s rate comes from the same survey. The UN’s rates before 2009 were up to about 10% lower, and far lower in 2007 and 2008; the World Bank’s since then are within about 5%, but for 2025.'
+	},
 	'sl-fews-fx': {
 		group: 'fx',
 		tier: 'C',
