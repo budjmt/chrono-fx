@@ -71,13 +71,15 @@ test('data fetched on the first visit is there offline, and what was not says so
 	// Asked for before the service worker is there to keep it.
 	await page.goto(site.url + PINNED);
 	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
-	const online = await page.locator('.summary').innerText();
 	await offlineReady(page);
 	await stored(page, 'history.json');
+	// Read once the page has settled: it is empty for a moment while the page is drawn again.
+	const summary = () => page.locator('.summary').innerText();
+	await expect.poll(summary).toContain('USD at today’s prices');
+	const online = await summary();
 	await context.setOffline(true);
 	await page.reload();
-	await expect(page.locator('.summary')).toContainText('USD at today’s prices');
-	expect(await page.locator('.summary').innerText()).toBe(online);
+	await expect.poll(summary).toBe(online);
 
 	await page.getByRole('button', { name: 'Browse currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
