@@ -2559,6 +2559,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-UZB', 1919)).toMatchObject({ tier: 'D' });
 		none('X-UZB', 1920);
 		none('X-UZV', 1845);
+		// White at Saigon, Crawfurd's assayed ingot and Meyendorff at Bukhara; grams of silver to the coin.
+		for (const [id, y, grams, tier] of [
+			['X-VNQ', 1819, 12.02, 'C'],
+			['X-VNQ', 1821, 24.04 / 1.9, 'D'],
+			['X-VNQ', 1822, 13.392, 'C'],
+			['X-UZB', 1827, 3.5, 'D'],
+			['X-UZB', 1838, 3.56, 'D']
+		] as const) {
+			near(amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768, grams, 1e-3);
+			expect(usd(id, y), `${id} ${y}`).toMatchObject({ tier });
+		}
+		near(of('X-FRR', 1820) / of('X-UZB', 1820), 0.76, 1e-4); // francs
+		expect(usd('X-UZB', 1820)).toMatchObject({ tier: 'C' });
+		none('X-VNQ', 1830);
 		for (const [y, tier] of [
 			[1830, 'D'],
 			[1838, 'C']

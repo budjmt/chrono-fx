@@ -476,3 +476,29 @@ Source: Почекаев, Р. Ю. (2020). _Российский фактор п�
 - TS 500: Samarkand's grain prices of 1884–88 turned into kopeks at 20 to the tenga. That is the nominal value.
 - TS 70, a note in Vambery's history: 40 Khivan tenga to the pound, 6d. each. The app's 1863 figure is from Vambery's francs.
 - TS 5, on Tashkent's bazaar: 18 tenga to a tilla of 3.60 rubles, 20 kopeks, about 1865. It agrees with the app's 20 for 1851–65 but has no date.
+
+## Twelfth pass: travellers of 1819–30, and prices (2026-12-25)
+
+All read on the page images, except where marked "text layer".
+
+| Coin | When | Figure | Where | Used |
+| --- | --- | --- | --- | --- |
+| Quan | September 1819 – January 1820, Saigon | "in the bazars, and in all other commercial operations, the dollar is always worth two quans"; the government allowed 18 mace (1.8) | White, _History of a Voyage to the China Sea_ (1823), p. 241 | 1819–20, C |
+| Quan | 1822 | an ingot "considered equal to two kwans and eight mas", with "578.67 grains of pure silver", 1.56 Spanish dollar | Crawfurd, _Journal of an Embassy_, 2nd ed. (1830), vol. 2, p. 326 | 1822, C |
+| Quan | 1822 | the dollar "valued at one quan and a half by the Government"; the price "fluctuates with the plenty or scarcity of silver" | the same, p. 327 | in the note |
+| Bukhara | 1820 | a tenga 76 centimes, or 76 kopeks in paper; 21 to a tilla of 16 francs | Meyendorff, _Voyage d'Orenbourg à Boukhara_ (1826), p. 212 | 1820, C |
+| Kokand | 1829–30 | a tenga of ⅞ zolotnik (3.73 g), 20 to a tilla of one zolotnik; the khan often changed its size | Potanin, in TS 384, pp. 277–278 of the article | no |
+
+**Derived**
+
+- The Spanish dollar is 24.04 g of fine silver: Crawfurd's 578.67 grains ÷ 1.56. White's rate is then 12.02 g to the quan.
+- The quan in 1821 is 1.9 to the dollar, between the two (D).
+- Bukhara in 1820 is 0.76 × 4.5 g = 3.42 g of silver. 1821–33 is taken as 3.5 g, between that and 1834's 3.61 g (D). Burnes agrees: a tilla was "equal to six and a half Sicca rupees" in 1832 (_Travels into Bokhara_, vol. 2, p. 430), which at 21 tenga and about 11.4 g to the rupee is about 3.5 g. The 21 tenga and the rupee's silver are not his.
+- 1835–40 is taken as 3.56 g, between 1834's 3.61 g and 1841's 3.51 g (D).
+
+**Not used**
+
+- Kokand in 1829–30: a weight, with no fineness. If it were pure silver it would be a fifth above the rate of 1841. Potanin also says that trade reckoned the tilla two tenga off the set rate, without saying which way.
+- The quan in 1823–38: 1.8 strings to the dollar in 1822 and about 3.2 in 1839 are too far apart to estimate between.
+- _Les impôts en Annam_ (1910): 7 strings to the piastre "au taux moyen de ces dernières années" (text layer), with no year. The app's rates near 1910 are Tonkin's, at 4.3.
+- **Prices:** the 594 volumes were searched for passages dense in grain and cotton prices near Khiva or Kokand. They give single years and places, and no yearly series. One example: at Chimbay wheat was usually 60–80 kopeks a pud and rose in places to 3.60 rubles in 1907 (TS 478, text layer). Crawfurd has a Huế labourer's wage in 1822, one mas a day with food, and rice at about two quans a picul (text layer): one year only.

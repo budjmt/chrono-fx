@@ -3318,6 +3318,45 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'XAG',
+		ratio: 2 / (24.04 / 31.1034768),
+		years: [1819, 1820],
+		tier: 'C',
+		note: 'Derived from 2 strings to the Spanish dollar in the bazaars of Saigon, the dollar taken as 24.04 g of fine silver. The government took it at only 1.8.',
+		cite: read(
+			'White, J. (1823). History of a Voyage to the China Sea. Boston: Wells and Lilly, p. 241',
+			'https://archive.org/details/historyavoyaget00whitgoog',
+			'the dollar is always worth two quans'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 1.9 / (24.04 / 31.1034768),
+		years: [1821, 1821],
+		tier: 'D',
+		note: 'Derived from 1.9 strings to the Spanish dollar, between the 2 of 1819–20 and the 1.8 of 1822. No rate dated in this year was found.',
+		cite: read(
+			'Crawfurd, J. (1830). Journal of an Embassy to the Courts of Siam and Cochin China, 2nd ed., vol. 2, pp. 326–327',
+			'https://archive.org/details/journalanembass03crawgoog',
+			'considered equal to two kwans and eight mas'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
+		ratio: 2.8 / ((578.67 * 0.06479891) / 31.1034768),
+		years: [1822, 1822],
+		tier: 'C',
+		note: 'Derived from a silver ingot that passed for 2.8 strings and held 578.67 grains of fine silver, by assay at Calcutta: 1.8 strings to the Spanish dollar. The government took the dollar at 1.5.',
+		cite: read(
+			'Crawfurd, J. (1830). Journal of an Embassy to the Courts of Siam and Cochin China, 2nd ed., vol. 2, pp. 326–327',
+			'https://archive.org/details/journalanembass03crawgoog',
+			'considered equal to two kwans and eight mas'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'XAG',
 		ratio: 5 / (37.75 / 31.1034768),
 		years: [1839, 1839],
 		tier: 'D',
@@ -3729,11 +3768,50 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-UZB',
+		to: 'X-FRR',
+		ratio: 1 / 0.76,
+		years: [1820, 1820],
+		tier: 'C',
+		note: 'Derived from 76 centimes to the tenga, a Russian embassy’s approximate value: 3.4 g of silver.',
+		cite: read(
+			'Meyendorff, G. de (1826). Voyage d’Orenbourg à Boukhara, fait en 1820. Paris: Dondey-Dupré, p. 212',
+			'https://archive.org/details/voyagedorenbour00pandgoog',
+			'76 centimes'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'XAG',
+		ratio: 31.1034768 / 3.5,
+		years: [1821, 1833],
+		tier: 'D',
+		note: 'Derived from 3.5 g of silver, between the 3.4 g of 1820 and the 3.6 g of 1834. No rate in tenga dated in these years was found.',
+		cite: read(
+			'Meyendorff, G. de (1826). Voyage d’Orenbourg à Boukhara, fait en 1820. Paris: Dondey-Dupré, p. 212',
+			'https://archive.org/details/voyagedorenbour00pandgoog',
+			'vaut 16 francs ou 21 tongas'
+		)
+	},
+	{
+		id: 'X-UZB',
 		to: 'XAG',
 		ratio: 31.1034768 / ((0.72 / 3.59) * 17.996),
 		years: [1834, 1834],
 		tier: 'D',
 		note: 'Derived from 72 kopeks in paper, in a Russian envoy’s report of 1834, at 3.59 paper rubles to the silver one (the app’s value for that year): 20 kopeks in silver, 3.61 g.',
+		cite: read(
+			'Демезон, П. И. (1834). Отчет о поездке в Бухару, as published in Записки о Бухарском ханстве (1983)',
+			'https://vostlit.narod.ru/Texts/rus4/Demeson/text2.htm',
+			'В 1 тилла—21 таньга'
+		)
+	},
+	{
+		id: 'X-UZB',
+		to: 'XAG',
+		ratio: 31.1034768 / 3.56,
+		years: [1835, 1840],
+		tier: 'D',
+		note: 'Derived from 3.56 g of silver, between the 3.61 g of 1834 and the 3.51 g of 1841. No rate dated in these years was found.',
 		cite: read(
 			'Демезон, П. И. (1834). Отчет о поездке в Бухару, as published in Записки о Бухарском ханстве (1983)',
 			'https://vostlit.narod.ru/Texts/rus4/Demeson/text2.htm',
