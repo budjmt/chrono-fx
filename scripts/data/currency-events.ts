@@ -2757,6 +2757,20 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	motta: {
+		id: 'event-motta-1893',
+		name: 'Motta, Documenti visconteo-sforzeschi per la storia della zecca di Milano (1893)',
+		url: DOCS['itwikisource-motta-1893']!.url,
+		ref: {
+			type: 'article',
+			author: 'Motta, E.',
+			date: '1893',
+			title: 'Documenti visconteo-sforzeschi per la storia della zecca di Milano',
+			container: 'Rivista italiana di numismatica',
+			url: DOCS['itwikisource-motta-1893']!.url,
+			retrieved: '2026-12-24'
+		}
+	},
 	mulazzani: {
 		id: 'event-mulazzani-1888',
 		name: 'Mulazzani, Studii economici sulle monete di Milano (1888)',
@@ -2789,6 +2803,7 @@ const officialSource = (cite: Citation): string => {
 	if (cite.article) return 'wikipedia';
 	const id = cite.doc ?? cite.book ?? '';
 	if (id.startsWith('wikipedia-') || /^[a-z]{2}wiki-/.test(id)) return 'wikipedia';
+	if (id.startsWith('itwikisource-motta-')) return OFFICIAL_SOURCES.motta!.id;
 	if (id === 'itwikisource-mulazzani-1888') return OFFICIAL_SOURCES.mulazzani!.id;
 	if (
 		[

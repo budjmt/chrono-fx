@@ -188,6 +188,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold value the Soviet decree of October 1922 gave the chervonets, from a history of Soviet banking and money, marked on its line in the lineage timeline.'
 	},
+	'event-motta-1893': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Decrees of the dukes of Milan on what their coins were to pass for, from a register of the mint’s documents printed in 1893, marked on the Milanese lira’s line in the lineage timeline.'
+	},
 	'event-mulazzani-1888': {
 		group: 'lineage',
 		tier: 'B',

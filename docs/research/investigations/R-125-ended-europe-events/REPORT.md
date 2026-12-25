@@ -5,11 +5,11 @@ same day. **Derived** marks arithmetic of mine.
 
 ## Answer
 
-The app gains 107 events: 101 in 62 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 49 pegs, 38 devaluations, 10 suspensions of payment in coin, 6 floats, a revaluation and three
-changes of standard. Of these, 31 are tier A, 74 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
+The app gains 111 events: 105 in 63 of the 76 currencies, and 6 for two Yugoslav dinars that already had some (YUN and YUM). They are 50 pegs, 38 devaluations, 10 suspensions of payment in coin, 6 floats, 4 revaluations and three
+changes of standard. Of these, 31 are tier A, 78 tier B and 2 tier C. They are listed in [data/events.csv](data/events.csv) and held, with their quotes, in
 `scripts/data/currency-events-ended-europe.ts`.
 
-The other 14 have none. The reasons are below: for 13 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
+The other 13 have none. The reasons are below: for 12 the source or the lineage shows there is nothing to mark, and in the Yugoslav dinar of January 1994
 no one step stands out.
 
 ## How the rules were applied
@@ -37,7 +37,7 @@ no one step stands out.
 | UAK | The IMF's yearly report has an official rate fixed from August 1993. The Bundesbank's list has the karbovanets floating to 1995. | Followed the IMF's dated entries |
 | HRD | The IMF's report for 1992 has the National Bank setting the rate; its report for 1993 has a market from 22 October. | `float` from 22 October 1993 |
 
-## Why 14 have no event
+## Why 13 have no event
 
 Nothing to mark:
 
@@ -46,7 +46,6 @@ Nothing to mark:
 | ADP | At par with the Spanish peseta throughout, which the lineage shows |
 | MCF | At par with the French franc throughout, which the lineage shows |
 | X-LTA | The German ostmark under a local name, at par; the lineage shows it |
-| X-LVU | The rates of 27 March 1919, 2 papiermarks and 1½ tsarist roubles, are its two links |
 | X-ITH | A search of 2026-12-24 for a suspension of its notes found nothing; the one of 1865 is on the scudo. Set equal to the French franc at its start in 1866; its link to the scudo carries the rate. None found in its four years |
 | X-SUA, X-SUC | Paper units of 1922–24, defined only by the notes they replaced, which the lineage shows |
 | XEU, X-EUA | Baskets. Changes of a basket's weights are not events (R-100) |
@@ -71,6 +70,8 @@ Nothing found:
 | Norges Bank, its history pages; Danmarks Nationalbank, web appendix to its history (2018); Bank of Albania, its history (2003); NBP, _Obserwator Finansowy_ (2022) | Their own currencies, A | Each bank's; short quotes |
 | National Bank of Belarus, official rates of the dollar, 1995; _Kommersant_, 18 January 1996 | The Belarusian ruble | Short quotes |
 | Arnold (1937) | The chervonets | Short quotes |
+| Motta (1893 on), a register of the Milanese mint's documents, Wikisource | The Milanese lira, 1400–1465 | Public domain text; CC BY-SA |
+| _Latvijas Vēstnesis_, the official gazette, on the history of Latvia's money | The Latvian rouble | Short quotes |
 | Mulazzani (1888), Wikisource | The Milanese lira, 1778 | Public domain text; CC BY-SA 3.0 |
 | Liganda, “Monetary History: Bosnia-Herzegovina” | The Bosnian dinar, 1993, C | Short quotes |
 | Conant (1915) | Norway, Hamburg, Sardinia, Russia | Public domain in the US |
@@ -219,12 +220,26 @@ Three of the sixteen reasons were wrong.
 - **X-SUD** has the peg of its start, as R-117's rule asks: 10 gold roubles, by the decree of 11 October 1922 (Arnold, pp. 147–148). No link shows it against the old rouble.
 - **X-ITM** was judged only by its last year. Mulazzani (1888) gives the lira's silver at eleven dates from 1354. Only 1778 is a dated legal change: 69.766 grains
   of Milan before, 67.712 after, 2.9% less (derived). **Left out:** the falls between his other sample years (for example 107.056 in 1582 and 80.500 in 1672), as he
-  gives no edict for them; Gian Galeazzo Visconti's cut of the 12-denaro coin to 8, late in the 14th century, for which only Wikipedia was found, with no year.
+  gives no edict for them. The decrees of 1400 to 1465 were found later (below).
 - **BAN**'s peg is now dated 15 July 1994, the day the decree applied.
+
+## Four more, from Milan's decrees and Latvia's gazette (2026-12-24)
+
+- **X-ITM, 1 March 1400:** the new silver coins called down, the twelve-denaro _dodesino_ to 8. This was a **revaluation** of the lira: the same coin counted for fewer denari, so a
+  lira took more coins. I had earlier called it a cut. The decree is dated 21 February and names 1 March.
+- **X-ITM, 24 October 1436:** 40 new soldi to the ducat in place of 60 old. Taxes were taken so from 1 August; this decree extended it to all payments. The officers'
+  list of 1471 has the ducat at 3 lire 3½ soldi in 1437 and 3 lire 4 in 1442, so it did not hold, or they went on counting in old soldi.
+- **X-ITM, 31 October 1465:** the Venetian ducat from 82 soldi (January 1465) to 65. It was at 82 again by 9 September 1467. The edict gives no day for its start, so it has its own date.
+- **X-LVU, 5 May 1922:** the Credit Department's order let anyone have a gold franc's gold (0.2903226 g) for 50 roubles. The rate is **derived**: 50 × 31.1034768 ÷ 0.2903226 =
+  5,356.7 roubles a troy ounce. **Left out:** the law of 14 July 1921, which allowed contracts in gold francs but fixed no rate.
+- **Left out:** Milan's edict of 25 January 1391, which called the grosso up from 24 denari to 32, as it was withdrawn within weeks (6 February by the archive, 15 February by Argelati);
+  the ducat's 49 soldi of August 1418, a small move in gold alone.
+- **X-XTF, searched again:** the forced currency of the Livorno discount bank's notes in the late 1840s is described without a date, and covered one bank's notes.
+- **X-ESE, searched again:** nothing dated on a suspension.
 
 ## What would improve it
 
-- The Milanese edicts (_gride_) that raised the coins' value in lire, for X-ITM before 1778.
+- The Milanese edicts (_gride_) from late 1534 to 1777, which raised the coins' value in lire. Motta's register ends in September 1534. Gnecchi's _Le monete di Milano_ gives values from the edicts of 1582 and 1683, but no dated step.
 - An official source for Bosnia's rates of 1993. The likeliest are _Službeni list RBiH_ for 1993 and the IMF's Staff Country Report 96/104, whose site refused the request (403); infobiro.ba, which has Bosnian news of the time, could not be reached. Coats's _One Currency for Bosnia_ and NBER working paper 23135 refused the request (403).
 
 ## Checks

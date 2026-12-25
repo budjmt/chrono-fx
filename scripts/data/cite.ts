@@ -2872,6 +2872,34 @@ export const DOCS: Record<
 		text: 'https://web.archive.org/web/20260913200044id_/https://en.wikipedia.org/wiki/Catalan_peseta',
 		html: true
 	},
+	// Milan's coin decrees, in summary and extract. Public domain (1893–1895).
+	'itwikisource-motta-1893': {
+		citation:
+			'Motta, E. (1893). Documenti visconteo-sforzeschi per la storia della zecca di Milano, part 1 (Wikisource), nos. 61, 135, 226 and 229',
+		url: 'https://it.wikisource.org/wiki/Documenti_visconteo-sforzeschi_per_la_storia_di_Milano',
+		text: 'https://it.wikisource.org/wiki/Documenti_visconteo-sforzeschi_per_la_storia_di_Milano',
+		html: true
+	},
+	'itwikisource-motta-1894': {
+		citation:
+			'Motta, E. Documenti visconteo-sforzeschi per la storia della zecca di Milano, part 2 (Wikisource), nos. 237 and 271',
+		url: 'https://it.wikisource.org/wiki/Documenti_visconteo-sforzeschi_per_la_storia_di_Milano_II',
+		text: 'https://it.wikisource.org/wiki/Documenti_visconteo-sforzeschi_per_la_storia_di_Milano_II',
+		html: true
+	},
+	'itwikisource-mulazzani-dizionario': {
+		citation: 'Mulazzani, G. (1888). Dizionario delle monete milanesi (Wikisource), “Dodesino”',
+		url: 'https://it.wikisource.org/wiki/Dizionario_delle_monete_milanesi',
+		text: 'https://it.wikisource.org/wiki/Dizionario_delle_monete_milanesi',
+		html: true
+	},
+	'vestnesis-44852': {
+		citation:
+			'Latvijas Vēstnesis (the official gazette), “Sava Latvijas nauda savā Latvijas bankā”',
+		url: 'https://www.vestnesis.lv/ta/id/44852',
+		text: 'https://www.vestnesis.lv/ta/id/44852',
+		html: true
+	},
 	// R-079: when the lira came to Milan. Public domain (1888).
 	'itwikisource-mulazzani-1888': {
 		citation:

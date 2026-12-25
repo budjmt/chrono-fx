@@ -1496,7 +1496,54 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 		{ rate: 100, against: 'DEM' }
 	),
 
-	// Milan. Mulazzani's other figures are for sample years, not the dates of the edicts.
+	// Milan. Calling the coins down left more silver in the lira of account. Gian Galeazzo's edict of
+	// January 1391, which called them up by a third, was withdrawn within weeks and is left out.
+	ended(
+		'X-ITM',
+		'1400-03-01',
+		'revaluation',
+		'B',
+		'Gian Galeazzo Visconti called down his new silver coins, the twelve-denaro piece to 8 denari, so a lira held more silver.',
+		[
+			d(
+				'itwikisource-motta-1893',
+				'a die lune que erit prima dies mensis Martij proxime venientis inclusive in antea, predicte monete nostre nove non curant nec cursum habeant nisi ad computa inferius limitata',
+				'duodesini pro imperialibus octo'
+			),
+			d('itwikisource-mulazzani-dizionario', 'che è quanto a dire, sinonimo di soldo')
+		]
+	),
+	ended(
+		'X-ITM',
+		'1436-10-24',
+		'revaluation',
+		'B',
+		'Filippo Maria Visconti’s new money: a ducat was to pass for 40 new soldi in place of 60 old. The duke’s officers still listed it at 64 soldi for 1442.',
+		[
+			d(
+				'itwikisource-motta-1893',
+				'effectualiter ducatus reductus intelligatur ad soldos sexaginta monetae antiquae, qui facient soldos quadraginta monetae novae'
+			),
+			d('itwikisource-motta-1894', 'Mccccxlij lib. iij sol. iiij')
+		]
+	),
+	ended(
+		'X-ITM',
+		'1465-10-31',
+		'revaluation',
+		'B',
+		'Gold and silver coins called down: the Venetian ducat from 82 soldi to 65, the two-soldo grosso to 21 denari. By September 1467 the ducat was back at 82.',
+		[
+			d(
+				'itwikisource-motta-1893',
+				'Ducati dela testa ducali et venetiani boni de peso libre quatro, soldi dui imperiali per caduno',
+				'Primo ducati veneti justi et gravis ponderis pro libr. iij sol. V. imper. pro singulo',
+				'solummodo pro soldo uno et denariis novem imper. pro singulo'
+			),
+			d('itwikisource-motta-1894', 'El ducato de la testa ducale et venetiano bono lib. iiij s. ij')
+		]
+	),
+	// Mulazzani's other figures are for sample years, not the dates of the edicts.
 	ended(
 		'X-ITM',
 		'1778',
@@ -1511,6 +1558,24 @@ export const ENDED_EUROPE_EVENTS: OfficialEvent[] = [
 				'conteneva di Argento puro Grani 67,712'
 			)
 		]
+	),
+
+	// Latvia, three months before the lats at the same gold value.
+	ended(
+		'X-LVU',
+		'1922-05-05',
+		'peg',
+		'B',
+		'The state gave gold for roubles: 50 to the gold franc of 0.2903226 g, about where the rate had settled.',
+		[
+			d(
+				'vestnesis-44852',
+				'1 zelta franks = 0,2903226 g tīra zelta',
+				'Saskaņā ar Kredīta departamenta 1922. gada 5. maija rīkojumu katrs, kas vēlējās, varēja dabūt pret 50 Latvijas rubļiem tik daudz zelta, cik tā bija vienā zelta frankā'
+			)
+		],
+		// Roubles to a troy ounce of fine gold.
+		{ rate: (50 * 31.1034768) / 0.2903226, against: 'XAU' }
 	),
 
 	// Malta, whose pound was sterling’s equal.
