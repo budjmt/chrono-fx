@@ -6021,8 +6021,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1954',
 			title: 'The inflation in the early Meiji era',
 			container: 'Kyoto University Economic Review',
-			volume: '24',
-			issue: '2',
+			volume: '24(2)',
 			pages: '39–59',
 			url: 'https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/1c4ac84c-043f-4695-84d4-999e3c4d60f7/content'
 		}
@@ -6038,8 +6037,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1898',
 			title: 'Monetary changes in Japan',
 			container: 'The Quarterly Journal of Economics',
-			volume: '12',
-			issue: '2',
+			volume: '12(2)',
 			pages: '153–185',
 			url: 'https://archive.org/details/jstor-1882117'
 		}

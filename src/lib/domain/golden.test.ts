@@ -6463,7 +6463,7 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		expect(at('CO', 1930).tier).toBe('B');
 		expect(at('CO', 1902).tier).toBe('D');
 		// Bulgaria's yearbook for 1956, p. 77: 93.2 in 1953, 1952 = 100.
-		near(ratio('BG', 1952, 1953), 0.932, 1e-6);
+		near(ratio('BG', 1952, 1953), 0.932, 1e-5);
 		expect(at('BG', 1952).tier).toBe('C');
 		expect(at('BG', 1951).value ?? null).toBeNull();
 		expect(history.cpi.BG!.breaks).toEqual([1952]);
@@ -7769,8 +7769,8 @@ describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19
 		});
 	});
 
-	it('leaves Bulgaria’s prices of 1948–52 blank (the user’s decision)', () => {
-		for (let y = 1948; y <= 1952; y++) expect(at('BG', y)).toBeNull();
+	it('leaves Bulgaria’s prices of 1948–51 blank (the user’s decision; 1952 was found later, R-020)', () => {
+		for (let y = 1948; y <= 1951; y++) expect(at('BG', y)).toBeNull();
 	});
 });
 

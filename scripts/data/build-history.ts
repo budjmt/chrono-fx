@@ -2956,6 +2956,8 @@ async function main() {
 		if (e === 'CN') china1912(base);
 		if (e === 'ZA') moveCapePrices(base);
 		if (e === 'MU') joinRuns(e, base);
+		// Again, for the runs added since: a doubt about one of their years was ignored.
+		doubtCpi(e, base);
 		if (splits.length)
 			curatedBreaks.set(
 				e,
