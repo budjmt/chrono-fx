@@ -353,13 +353,22 @@ _Službeni list RBiH_ for 1993, nos. 1–27, is in [Google Books](https://www.go
 
 _Oslobođenje_ now has its own [digital archive](https://80godina.ba/), with a search box on its front page, but the server that holds the issues (arhiva.oslobodjenje.ba) could not be found on 2026-12-25. A third of the paper's issues had been scanned by [June 2025](https://ipi.media/oslobodenje-making-history-accessible-user-friendly-monetizable-digital-archive/); whether 1993 is among them is not known. The Wayback Machine's index has one page from that server, of 17 December 2024: a refusal (401) that asks for a login. So no issue can be read there, and the archive may not be open to all.
 
+**Where the issues of April to June 1993 are (2026-12-25).** No open digital copy was found. On paper or film:
+
+- **Weekly European edition** (Sarajevo, Ljubljana and Zagreb, nos. 1–150, March 1993 to January 1996): the Berlin State Library has all but no. 73, 2"@Zsn 79648 ([ZDB](https://zdb-katalog.de/title.xhtml?idn=016979346)). It supplies paper copies through interlibrary loan.
+- **Daily:** the Leibniz Institute for East and Southeast European Studies, Regensburg, has 1988–2000 with gaps, W 02/Z 21.477 ([ZDB](https://zdb-katalog.de/title.xhtml?idn=01562384X)); paper copies too. Whether these months are among the gaps is not said.
+- **Microfilm:** the Center for Research Libraries, Chicago, has 1992–2007, by a search engine's summary of its pages. Its catalogue refused the request (403), so this is not checked.
+- **What to look for:** the paper printed the National Bank's rate list, at least by [4 November 1997](https://novitravnik.org/bhstamps/ask_buy.htm). Whether it did in 1993 is not known.
+- **Not reached:** Slovenia's digital library (dlib.si) did not answer, and the Hague tribunal's court records were closed for maintenance. The tribunal's exhibits may include some issues.
+- **Nothing there:** the Internet Archive, the Wayback Machine's copies of the paper's own sites, and the Library of Congress (not digitised).
+
 **Also without a rate for 1993:** _Vreme_'s [chronology of the siege](https://vreme.com/en/vreme/hronologija-opsade-sarajeva-2/), Radio Sarajevo on [wartime money](https://www.radiosarajevo.ba/magazin/tech/novac-u-ratnoj-bosni-i-hercegovini/72668), and a [collection of legal excerpts](http://www.podaci.net/_gBiH/k/kurs/kurs_dinara/kurs_dinara.html). The Internet Archive was offline for much of that day, so a search for issues saved from the paper's main site was not finished.
 
 ## What would improve it
 
 - For X-ITM: the text of the edict of 22 July 1665. It is probably among the 803 pieces of Bellati's _Raccolta cronologica_ of Milan's coin edicts (Civiche Raccolte Numismatiche, Milan; catalogued by
   La Guardia, 1992), or in the parts of Tadisi's manuscript _Trattato_ (1736) that Argelati left out. No library's digital copy was found (2026-12-25). Crippa's _Le monete di Milano durante la dominazione spagnola dal 1535 al 1706_ (1990) may quote it; archive.org's scan can't be borrowed (tried by the user, 2026-12-24).
-- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest are the National Bank's own rate lists, item IV of the decision in _Službeni list RBiH_ 13/92, and _Oslobođenje_'s [archive](https://80godina.ba/) once its server answers (it may need a login); the gazette's publisher's [site](https://sluzbenilist.ba/Docs)
+- An official source for Bosnia's rates of 1993, above all the 650,000 of 17 June, which has Liganda alone. The likeliest are the National Bank's own rate lists, item IV of the decision in _Službeni list RBiH_ 13/92, and _Oslobođenje_'s [archive](https://80godina.ba/) once its server answers (it may need a login), or its paper issues in Berlin and Regensburg; the gazette's publisher's [site](https://sluzbenilist.ba/Docs)
   starts in 1997. _Oslobođenje_ of 1993 is for subscribers at Infobiro, whose holdings for that year start in September. The IMF's Staff Country Report 96/104 was read in full on 2026-12-24 and does not have them: its table of basic
   data (p. 7) gives no official rate before 1995, and Appendix III has the peg of 100 to the mark from the new dinar of 1994. The ILO's monthly table
   of UN rates (`exchrates.pres_data`) is a dead end: its host no longer answers, and the Wayback Machine kept the monthly tables of 2007 only. Coats's
