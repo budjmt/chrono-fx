@@ -4,6 +4,7 @@
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
+import { CHITA_HALF, CHITA_LAW } from './far-east-roubles.js';
 
 const ia = (item: string, leaf?: string) =>
 	`https://archive.org/details/${item}${leaf ? `/page/${leaf}` : ''}`;
@@ -113,7 +114,7 @@ export const NOTES: Note[] = [
 			])
 		]
 	},
-	// R-163, a proposal: context for money of wartime regimes, slavery and disputed places.
+	// R-163 (the user, 2026-12-25): context for money of wartime regimes, slavery and disputed places.
 	{
 		id: 'X-HRN',
 		text: 'The Independent State of Croatia was set up in April 1941, after the Axis invasion of Yugoslavia, and ruled by the fascist Ustaše. It was a puppet state of Nazi Germany and, until 1943, a protectorate of Fascist Italy. Its regime persecuted and murdered Serbs, Jews and Roma: between 77,000 and 99,000 people were killed in the Jasenovac camps. The letter “U” on its notes was the Ustaše’s sign.',
@@ -205,6 +206,54 @@ export const NOTES: Note[] = [
 				'https://digitallibrary.un.org/record/112133/files/S_RES_169%281961%29-EN.pdf',
 				'rejecting the claim that Katanga is " a sovereign independent nation "'
 			)
+		]
+	},
+	{
+		id: 'X-NGB',
+		text: 'Biafra, until then Nigeria’s Eastern Region, declared its independence on 30 May 1967. The civil war that followed lasted until January 1970. Most of the civilians who died in it starved, under Nigeria’s blockade: estimates run from hundreds of thousands to about two million.',
+		cites: [
+			doc('symes-biafra', [
+				'on 30 May 1967, the Eastern Region was declared an independent republic',
+				'reports of starvation which cost hundreds of thousands of Biafran lives'
+			]),
+			wiki(
+				'Biafra',
+				'almost two million Biafran civilians (three-quarters of them small children) died from starvation caused by the total blockade of the region by the Nigerian government'
+			)
+		]
+	},
+	{
+		id: 'X-RUC',
+		text: 'Grigory Semenov, ataman of the Baikal Cossacks, led the anti-Bolshevik (White) forces in Transbaikalia, with Japan’s support. US Army intelligence estimated that he was responsible for executing 30,000 people in one year. He ordered that his notes be taken at par with the Siberian ones, on pain of arrest and a fine, but the order “remained only on paper”, and the market gave half as much for them.',
+		cites: [
+			wiki('Grigory Semyonov (general)', [
+				'was a Japanese-supported leader of the White movement in Transbaikal',
+				'U.S. Army intelligence estimated that he was responsible for executing 30,000 people in one year'
+			]),
+			CHITA_LAW,
+			CHITA_HALF
+		]
+	},
+	{
+		id: 'X-MDK',
+		text: 'This rouble was issued by the central bank of the Pridnestrovian Moldavian Republic, which broke away from Moldova and controls the area. The area is internationally recognised as part of Moldova, whose own currency is the leu.',
+		cites: [
+			wiki(
+				'Transnistria',
+				'landlocked breakaway state internationally recognised as part of Moldova'
+			),
+			wiki('Transnistrian ruble', 'Notes are issued by the Transnistrian Republican Bank')
+		]
+	},
+	{
+		id: 'X-MDR',
+		text: 'This rouble is issued by the central bank of the Pridnestrovian Moldavian Republic, which broke away from Moldova and controls the area. The area is internationally recognised as part of Moldova, whose own currency is the leu.',
+		cites: [
+			wiki(
+				'Transnistria',
+				'landlocked breakaway state internationally recognised as part of Moldova'
+			),
+			wiki('Transnistrian ruble', 'Notes are issued by the Transnistrian Republican Bank')
 		]
 	},
 	{

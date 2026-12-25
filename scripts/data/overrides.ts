@@ -12491,6 +12491,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']);
 
 /**
+ * Currencies whose flag is in their gallery, with its years, but isn't their icon: Soviet emblems are
+ * restricted in some countries unless they are explained, and an icon can't be (R-163; the user, 2026-12-25).
+ */
+export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
+
+/**
  * Currencies shown without their country's flag, though still written its way (CLDR): issued by an
  * occupation authority or another power's colony, not the state whose flag the code finds, and with
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
@@ -12555,6 +12561,34 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 			wiki(
 				'Katangese franc',
 				'was the currency of the unrecognized State of Katanga between 1960 and 1963'
+			)
+		]
+	},
+	'X-NGB': {
+		text: 'Bank of Biafra, for the Republic of Biafra, which five states recognised',
+		cites: [
+			doc('symes-biafra', [
+				'Only several countries recognised Biafra during its secession',
+				'Tanzania, Zambia, Gabon, the Ivory Coast, and Haiti'
+			])
+		]
+	},
+	'X-RUC': {
+		text: 'State Bank, Chita branch, for Ataman Semenov’s government',
+		cites: [
+			read(
+				'Погребецкий, М. И. (1924). Денежное обращение и денежные знаки Дальнего Востока за период войны и революции (1914–1924). Харбин, p. 255',
+				'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
+				'Выпуск этих бон производился Читинск. Отд. Госбанка с 18-го февраля по 17-ое августа 1920 года.'
+			)
+		]
+	},
+	'X-RUF': {
+		text: 'Far Eastern Republic, independent in name but largely controlled by Soviet Russia',
+		cites: [
+			wiki(
+				'Far Eastern Republic',
+				'Although nominally independent, it largely came under the control of the Russian Soviet Federative Socialist Republic'
 			)
 		]
 	},

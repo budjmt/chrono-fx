@@ -4949,6 +4949,10 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIALS(
 			'X-LVT → X-SUB',
 			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			wiki(
+				'Occupation of the Baltic states',
+				'were occupied and annexed by the Soviet Union in 1940'
+			),
 			book('lon-yearbook-1942-44', 201, '= Rouble 1 (0.98)'),
 			wiki('Latvian lats', 'the real monetary value of the ruble was about a third of the lats'),
 			wiki(
@@ -4957,26 +4961,34 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		informational: true,
-		note: 'One lats was set at one rouble, though the rouble was worth about a third of it (Wikipedia). The Soviet rouble circulated beside it from that day. The lats was taken out of circulation on 25 March 1941 (Wikipedia).'
+		note: 'One lats was set at one rouble, though the rouble was worth about a third of it (Wikipedia). The Soviet government, which had occupied and annexed the country in 1940, put the rouble into circulation beside it from that day, and took the lats out of circulation on 25 March 1941 (Wikipedia).'
 	}),
 	link('X-LTS', 'X-SUB', '1940-11-25', 1 / 0.9, 'B', {
 		...OFFICIALS(
 			'X-LTS → X-SUB',
 			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			wiki(
+				'Occupation of the Baltic states',
+				'were occupied and annexed by the Soviet Union in 1940'
+			),
 			book('lon-yearbook-1942-44', 201, 'Rouble 0.90 (0.89)'),
 			wiki('Lithuanian litas', 'the actual value of the litas was about 3 to 5 rubles')
 		),
 		informational: true,
-		note: 'One litas was set at 0.90 rouble, though it was worth about 3 to 5 (Wikipedia). The Soviet rouble circulated beside it from that day, and its abolition was announced at the beginning of April 1941.'
+		note: 'One litas was set at 0.90 rouble, though it was worth about 3 to 5 (Wikipedia). The Soviet government, which had occupied and annexed the country in 1940, put the rouble into circulation beside it from that day, and announced its abolition at the beginning of April 1941.'
 	}),
 	link('X-EER', 'X-SUB', '1940-11-25', 0.8, 'B', {
 		...OFFICIALS(
 			'X-EER → X-SUB',
 			book('bis-ar-1941', 36, BALTIC_ROUBLE),
+			wiki(
+				'Occupation of the Baltic states',
+				'were occupied and annexed by the Soviet Union in 1940'
+			),
 			book('lon-yearbook-1942-44', 201, 'Rouble 1.25')
 		),
 		informational: true,
-		note: 'One rouble was set at 0.80 kroon. The Soviet rouble circulated beside it from that day, and its abolition was announced at the beginning of April 1941.'
+		note: 'One rouble was set at 0.80 kroon. The Soviet government, which had occupied and annexed the country in 1940, put the rouble into circulation beside it from that day, and announced its abolition at the beginning of April 1941.'
 	}),
 	// New national currencies introduced at par with the one they replaced, which stayed in use
 	// elsewhere (Wikipedia: Eritrean nakfa, South Sudanese pound, Bangladeshi taka, Namibian

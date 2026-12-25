@@ -51,6 +51,7 @@ import {
 	WITHDRAWN_TERRITORIES,
 	FILED_UNDER,
 	type FlagEra,
+	FLAG_NOT_ICON,
 	NO_FLAG,
 	type OutsideFile
 } from './overrides.js';
@@ -503,7 +504,8 @@ export function choosePictures(
 				(e) => e.from <= (c.validTo ?? Infinity) && (e.to ?? Infinity) >= (c.validFrom ?? -Infinity)
 			)
 			.map(eraPlan);
-		const uniqueEra = era && users.get(pictureKey(era)) === 1 ? era : undefined;
+		const uniqueEra =
+			era && users.get(pictureKey(era)) === 1 && !FLAG_NOT_ICON.has(c.id) ? era : undefined;
 		const chosen = curated && [...notes, ...coins, ...things].find((p) => p === objects[0]);
 		const primary = current ?? uniqueEra ?? chosen ?? lead(notes) ?? lead(coins);
 		const all: Plan[] = [];

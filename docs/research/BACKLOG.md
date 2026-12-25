@@ -201,7 +201,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | done       |             |                                              |
 | [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | done       | Claude Code |                                              |
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | done       | Claude Code |                                              |
-| [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
+| [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | done       | Claude Code |                                              |
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | done       | Claude Code |                                              |
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | open       |             |                                              |
 
@@ -7085,7 +7085,8 @@ P3 · Suited to: Claude Code (the `cultural-sensitivity-reviewer`) · Origin: th
 - **Decided 2026-12-25:** the user accepted the ten proposals on wording and pictures, and “Place today” for Biafra.
 - **Decided 2026-12-25, the other eight:** Taiwan, Western Sahara, Tibet, the Confederate dollar and Fiume stay as they are; Kosovo too, with a line on names in the Methodology; Somaliland’s shilling is to be researched ([R-165](#r-165)); camp and ghetto money stays out.
 - **Second review, 2026-12-25:** Biafra, the Far Eastern roubles, the Baltic currencies of 1940–41 and Transnistria, and the laws on Soviet emblems. Two plain errors are corrected: the date the Baltic currencies were abolished, and “Issuer: Russia” for the Far Eastern roubles.
-- **Remains:** the user’s decision on the five rows marked `needs a decision`. No source was found or sought for the regions of a few rows, listed at the end of the register.
+- **Closed 2026-12-25 by Claude Code:** the user accepted the last five proposals: who issued Biafra’s, Chita’s and the Far Eastern Republic’s money, notes on them and on Transnistria, the Soviet annexation of the Baltic states, and notes in place of the Soviet flag as icons.
+- **Not found or not read:** a source for the regions of a few rows, listed at the end of the register; Lithuania’s law of 2022 on propagating totalitarian regimes. New subjects get rows of their own as they come up.
 - **Seen, not changed:** Republika Srpska used Yugoslavia’s dinar from 1994 to 1998 (Wikipedia, “Republika Srpska dinar”), but `X-YUG` and `YUM` don’t list Bosnia. Estonia, Latvia and Lithuania are not listed for `RUR`, though its links to their currencies date from 1992.
 
 <a id="r-164"></a>

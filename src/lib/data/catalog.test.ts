@@ -948,6 +948,22 @@ describe('who issued a currency (R-163)', () => {
 		}
 	});
 
+	it('keeps the Soviet flags to the galleries, with their years', () => {
+		for (const id of ['SUR', 'X-SUB', 'X-SUL']) {
+			expect(by(id).icon?.kind, id).toBe('note');
+			expect(
+				by(id).images!.some((i) => i.kind === 'era-flag' && /, 19\d\d–19\d\d$/.test(i.alt)),
+				id
+			).toBe(true);
+		}
+	});
+
+	it('names who issued the money of Biafra, Chita and the Far Eastern Republic', () => {
+		expect(by('X-NGB').issuedBy?.text).toContain('Bank of Biafra');
+		expect(by('X-RUC').issuedBy?.text).toContain('Semenov');
+		expect(by('X-RUF').issuedBy?.text).toContain('Far Eastern Republic');
+	});
+
 	it('finds the Malvinas and Rijeka, and names Palestine', () => {
 		for (const id of ['X-ITJ', 'X-YUL']) expect(by(id).aliases, id).toContain('Rijeka');
 		expect(by('X-ITJ').name).toBe('Fiume krone');
