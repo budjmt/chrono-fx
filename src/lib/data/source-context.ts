@@ -74,6 +74,12 @@ export const CONTEXT: Record<
 		context:
 			'What a dollar costs on the market in Malawi, Yemen (Aden) and South Sudan, from the World Food Programme’s monthly survey, because the other sources give only the official rate. Also used for the Sudanese pound when Rate Sudan can’t be reached. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
+	'fews-market-rates': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+	},
 	'event-mof-japan': {
 		group: 'lineage',
 		tier: 'A',

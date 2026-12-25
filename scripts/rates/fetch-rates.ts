@@ -80,7 +80,7 @@ async function main() {
 		...opts,
 		timeoutMs: 60_000
 	}))
-		console.warn(`⚠ WFP ${w}`);
+		console.warn(`⚠ Market rate of ${w}`);
 
 	const covered = Object.keys(snapshot.rates).length;
 	const coverage = covered / wanted.size;

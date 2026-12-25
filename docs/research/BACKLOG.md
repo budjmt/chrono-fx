@@ -489,7 +489,7 @@ two note markets, Ethiopia and Libya, and the other currencies in the question.
 time and used for 100 days from the figure's own date, then the official rate; Sudan's stands behind Rate Sudan (spec §6.5). South Sudan's official rate is D, Libya's B with a note.
 [Candidates](investigations/R-008-current-market-rate-sources/2026-12-24-candidates.csv).
 
-- **Remains:** Somalia (FEWS NET has a monthly rate, but whether its Somali partner allows reuse is unclear); no usable free source was found for Cuba, North Korea, Eritrea, Turkmenistan, Burma or Burundi (WFP's rows stop in April
+- **Remains:** Somalia is in, from FEWS NET (commit `R-008: Somalia…`); no usable free source was found for Cuba, North Korea, Eritrea, Turkmenistan, Burma or Burundi (WFP's rows stop in April
   2024). Ethiopia's gap has no current quote (WFP's rows stop in June 2025). The bundled figures need `pnpm data:rates` run at least every two months or so to stay within 100 days.
 
 <a id="r-009"></a>

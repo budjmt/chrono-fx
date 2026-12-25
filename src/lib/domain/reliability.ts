@@ -49,6 +49,7 @@ export const TIER_INFO: Record<
 			'The Sudanese pound’s current rate, an indicative parallel-market quote (Rate Sudan).',
 			'Current rates of the Malawian kwacha, the Yemeni rial and the South Sudanese pound, monthly market surveys (World Food Programme, CC BY 3.0 IGO).',
 			'Average prices of digital assets over a month or a year.',
+			'The Somali shilling’s current rate, a monthly market survey (FSNAU/FEWS NET).',
 			'The synthetic euro-area price index before 1990.',
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',
 			'Price indices extended across years Clio Infra leaves blank, taken as 0% inflation.',

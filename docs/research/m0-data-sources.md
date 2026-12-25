@@ -3110,6 +3110,9 @@ notes), which need a decision on scope (spec §2).
   stands behind Rate Sudan. Aden's figures for 2025 average 2,103 (derived), near the app's 2,091 for that year. Yemen's rows for Sana'a stop at 530 in May 2024. Libya's (9.89 in October, against 6.48) have no
   figure for March to September 2026, so it keeps the official rate, now B with a note. Don't use the World Bank's "real time" file on the same site: its `exchange_rate_unofficial` is the
   official rate for most countries.
+- **Somalia (2026-12-24, R-008, `rates/fews.ts`):** FEWS NET's data warehouse, `https://fdw.fews.net/api/exchangeratevaluefacts/?country_code=SO`, 31,250 shillings in October 2026 (official 571), rows credited "FSNAU/FEWS NET, Somalia,
+  Exchange rate" and marked "Public". FEWS NET's [policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy) asks for credit and the address of its terms, and says of third parties' data: "please check the primary source’s website, and follow
+  their policies". fsnau.org states no terms of its own (home, about, contact, markets and data-set pages read 2026-12-24).
 
 ## Grain in Mesopotamia, Egypt and Constantinople (2026-12-24, R-051, R-088, R-090)
 

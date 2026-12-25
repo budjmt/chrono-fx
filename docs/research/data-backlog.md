@@ -222,7 +222,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   Ethiopia and Libya: no current quote of a wide gap found. **Sudan done 2026-12-10 (R-008):** the parallel-market
   midpoint from Rate Sudan at C, ahead of the official rate (spec §6.5). **Malawi, Yemen and South Sudan done 2026-12-24 (R-008):** the World
   Food Programme's monthly market rates at C, bundled, for 100 days from their own date. South Sudan's official rate is D and Libya's B, with a note.
-  Still only official: Cuba, North Korea, Somalia, Eritrea, Turkmenistan, Burma and Burundi.
+  Still only official: Cuba, North Korea, Eritrea, Turkmenistan, Burma and Burundi.
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
   converts first. **Done 2026-12-17 (R-009)** for all but Yemen, where nothing

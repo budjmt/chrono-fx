@@ -8,7 +8,7 @@
  */
 import { daysBetween, utcStamp } from '#lib/domain/period.js';
 import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
-import { isFreshMonthly, WFP } from './monthly-market.js';
+import { isFreshMonthly, MONTHLY_SOURCES } from './monthly-market.js';
 import { mergeRates, type ProviderRates } from './merge.js';
 import {
 	fromFawazahmed0,
@@ -98,7 +98,8 @@ export async function loadLiveRates(
 			isFreshMonthly(r, stamp.today)
 	);
 	for (const [code, r] of monthly) snapshot.rates[code] = r;
-	if (monthly.length) snapshot.sources.push(WFP);
+	const used = new Set(monthly.map(([, r]) => r.source));
+	snapshot.sources.push(...MONTHLY_SOURCES.filter((s) => used.has(s.id)));
 
 	const stillMissing: CurrencyId[] = [];
 	const sources = new Map<string, Source>(snapshot.sources.map((s) => [s.id, s]));

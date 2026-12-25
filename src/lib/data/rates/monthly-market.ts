@@ -24,8 +24,24 @@ export const WFP: Source = {
 	}
 };
 
+export const FEWS: Source = {
+	id: 'fews-market-rates',
+	name: 'FSNAU/FEWS NET, Somalia, exchange rate',
+	url: 'https://fdw.fews.net/',
+	license: 'Public, with attribution (FEWS NET data policy)',
+	ref: {
+		type: 'dataset',
+		author: 'FSNAU and FEWS NET',
+		title: 'Somali shilling per US dollar: exchange rate',
+		container: 'FEWS NET Data Warehouse',
+		// The policy asks for the address of its terms with the credit.
+		url: 'https://help.fews.net/fdp/data-and-information-use-and-attribution-policy'
+	}
+};
+
 /** Sources whose bundled figures come out monthly. */
-const MONTHLY = new Set([WFP.id]);
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS];
+const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
 export const MONTHLY_MAX_AGE_DAYS = 100;
@@ -56,7 +72,7 @@ export interface MonthlyObservation {
 }
 
 /** Market rates below or above these multiples of the official one are taken as errors. */
-const OFFICIAL_RATIO = [0.8, 50] as const;
+const OFFICIAL_RATIO = { min: 0.8, max: 50 };
 /** A change from the figure before of more than this many times is taken as an error. */
 const MAX_STEP = 2;
 
@@ -67,7 +83,8 @@ const MAX_STEP = 2;
 export function latestMonthly(
 	rows: { date: string; perUsd: number }[],
 	today: string,
-	official: number | undefined
+	official: number | undefined,
+	maxRatio = OFFICIAL_RATIO.max
 ): MonthlyObservation {
 	const byDate = new Map<string, number[]>();
 	for (const { date, perUsd } of rows) {
@@ -87,7 +104,7 @@ export function latestMonthly(
 	const perUsd = median(date);
 	if (official !== undefined) {
 		const ratio = perUsd / official;
-		if (ratio < OFFICIAL_RATIO[0] || ratio > OFFICIAL_RATIO[1])
+		if (ratio < OFFICIAL_RATIO.min || ratio > maxRatio)
 			throw new Error(`${perUsd} is implausible against the official ${official}`);
 	}
 	const before = dates.at(-2);

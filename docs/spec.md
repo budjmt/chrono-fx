@@ -499,6 +499,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   rate's note. If every live source fails, the bundled snapshot is shown as it is, with its notice, whatever its
   age. Sudan's figure is used after both forms of Rate Sudan's, whose limit stays at three days. Libya keeps the
   official rate at B, with a note: the survey had no figure from March to September 2026.
+  Somalia takes FSNAU and FEWS NET's monthly rate on the same terms (public, with credit), before the official rate at D; it may be up to 100 times the official one, as it was 55 times in October 2026.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.
 - **Trade-off accepted:** visitors' browsers contact frankfurter.dev (and, on failure, jsDelivr/Cloudflare). This is disclosed on the Attributions & Methodology page. It also removes the earlier advantage of no third-party calls.
 - A keyed provider (§10 Q5) is not possible without a proxy under this design, because keys can't ship to the client. That is another reason not to add one in v1.
