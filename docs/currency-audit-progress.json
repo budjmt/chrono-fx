@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 63,
-		"verified": 261,
-		"uncertain": 82
+		"unchecked": 61,
+		"verified": 262,
+		"uncertain": 84
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -12389,17 +12389,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-CNU:¥",
+			"id": "symbol:X-CNU:元",
 			"kind": "symbol",
 			"currency": "X-CNU",
 			"country": "CN",
 			"name": "Chinese yuan (1914–1948)",
-			"symbol": "¥",
+			"symbol": "元",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://archive.org/details/huabei-ribao-1935.01.01/page/n0",
+					"written": "全年八元五角",
+					"quote": "全年八元五角"
+				},
+				{
+					"url": "https://archive.org/details/beiping-chenbao-1935.01.01/page/n0",
+					"written": "半年六元",
+					"quote": "半年六元"
+				},
+				{
+					"url": "https://archive.org/details/dagongbao-shanghai-1946.01.01/page/n0",
+					"written": "定價國幣三十元",
+					"quote": "定價國幣三十元"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -12411,9 +12427,20 @@
 			"symbol": "元",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1950/03/1950-03-15.htm",
+					"written": "全月经营总额为人民币一百三十五亿五千五百",
+					"quote": "全月经营总额为人民币一百三十五亿五千五百余万元"
+				},
+				{
+					"url": "https://archive.org/details/jinbu-ribao-1952.11.25/page/n0",
+					"written": "售人民幣六百元",
+					"quote": "售人民幣六百元"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -15952,6 +15979,31 @@
 					"url": "https://archive.org/details/sc_0001086003_00000001739262/page/n4",
 					"written": "3.715.200.000 fr.",
 					"quote": "(3.715.200.000 fr.) sera prélevée sur le fonds de réserve"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {}
+		},
+		{
+			"id": "symbol:X-CNF:元",
+			"kind": "symbol",
+			"currency": "X-CNF",
+			"country": "CN",
+			"name": "Federal Reserve Bank of China yuan",
+			"symbol": "元",
+			"used_until": null,
+			"in_page_samples": false,
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/qingdao-xinminbao-1940.02.20",
+					"written": "半年 六元五角",
+					"quote": "半年 六元五角"
+				},
+				{
+					"url": "https://archive.org/details/dongya-chenbao-1942.01.01/page/n0",
+					"written": "半年七元",
+					"quote": "半年七元"
 				}
 			],
 			"status": "uncertain",

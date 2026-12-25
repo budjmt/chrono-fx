@@ -5782,15 +5782,15 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
   documents cited for CLE are all from _La Nación_; the audit file also counts bcn.cl and leychile.cl, so CLE meets the
   standard. The entries that had one source before that day, about 200, are still to do.
 
-- **2026-12-24 by Claude Code (codes A to X-F):** 60 currencies gained documents of their own country and years. The count
-  is by country and symbol: 261 pairs are verified, where 233 were. Signs changed on at least two documents: TWD `NT$`
+- **2026-12-24 by Claude Code (codes A to X-F):** about 65 currencies gained documents of their own country and years. The count
+  is by country and symbol: 262 pairs are verified, where 233 were. Signs changed on at least two documents: TWD `NT$`
   (was `$`), WST and TOP `$`, TND `DT` in French-language print, SSP `SSP`, BYN `руб.` before the sign of 2026, VEF `Bs.F.`,
-  X-DEG and X-DEP `M` (were the script `ℳ`), X-CWG `ƒ`. The form replaced stays in the note.
+  X-CNU `元`, X-DEG and X-DEP `M` (were the script `ℳ`), X-CWG `ƒ`. The form replaced stays in the note.
   - **Left with one or two documents:** NLG, PTE, TND, LYD, CLF, CUP, JOD, MKN, MOP, VEF, X-ARE, X-ARC, X-CAP, X-BCD, X-COB,
     X-CWG, X-ATK, X-DEB, X-DEI, X-DEN, X-DEG, RHD, ZWD, ANG, GWE, MAF, LUF, UYP and ILR among them. TZS has one press group.
-  - **Leads, not checked:** archive.org holds long runs of Chinese and Korean dailies, whose front pages print the paper's
-    price: `huabei-ribao-*`, `zhongyang-ribao-*`, `beiping-chenbao-*` and `dagongbao-shanghai-*` for X-CNU, whose `¥` has no
-    document; `chosun-ilbo-*` and `tongailbo-*` for KRO and KRH.
+  - **Chinese and Korean dailies:** archive.org holds long runs of them, and the front page prints the paper's price.
+    X-CNU takes `元` (was `¥`) from three of 1935 and 1946; X-CNF and X-CNR have a second one each. The same runs should give
+    X-CNM, X-CNN, X-CNJ and KRO (`tongailbo-*`, `chosun-ilbo-*`) their third. No Korean issue there is of KRH's years.
 
 <a id="r-124"></a>
 

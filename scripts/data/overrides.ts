@@ -15513,6 +15513,11 @@ export const CITED_SYMBOLS: Record<
 			'青島新民報 (Qingdao), 20 February 1940, p. 1, the paper’s price',
 			'https://archive.org/details/qingdao-xinminbao-1940.02.20',
 			'半年 六元五角'
+		),
+		also: read(
+			'東亞晨報 (Tung-Ya Morning News, Tianjin), 1 January 1942, p. 1, the paper’s price for half a year',
+			'https://archive.org/details/dongya-chenbao-1942.01.01/page/n0',
+			'半年七元'
 		)
 	},
 	'X-CNM': {
@@ -16112,7 +16117,14 @@ export const CITED_SYMBOLS: Record<
 			'https://rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1950/03/1950-03-15.htm',
 			'全月经营总额为人民币一百三十五亿五千五百余万元'
 		),
-		also: wiki('Renminbi', 'The currency symbol for the yuan unit is ¥'),
+		also: [
+			wiki('Renminbi', 'The currency symbol for the yuan unit is ¥'),
+			read(
+				'進步日報 (Jinbu Ribao, Tianjin), 25 November 1952, p. 1, the paper’s price',
+				'https://archive.org/details/jinbu-ribao-1952.11.25/page/n0',
+				'售人民幣六百元'
+			)
+		],
 		note: 'People’s Daily and the 1955 State Council order write 元 (yuan) after the amount, usually in Chinese numerals; ¥ for the renminbi came later.'
 	},
 	'X-IDP': {
@@ -17997,6 +18009,27 @@ export const CITED_SYMBOLS: Record<
 			)
 		],
 		note: 'Papers also wrote “Bs” alone, and shops “BsF”.'
+	},
+	// R-123, part 2 of the batch of 2026-12-24.
+	'X-CNU': {
+		symbol: '元',
+		cite: read(
+			'華北日報 (Huabei Ribao, Beiping), 1 January 1935, p. 1, the paper’s price for a year',
+			'https://archive.org/details/huabei-ribao-1935.01.01/page/n0',
+			'全年八元五角'
+		),
+		also: [
+			read(
+				'北平晨報 (The Peiping Morning Post), 1 January 1935, p. 1, the paper’s price for half a year',
+				'https://archive.org/details/beiping-chenbao-1935.01.01/page/n0',
+				'半年六元'
+			),
+			read(
+				'大公報 (Ta Kung Pao, Shanghai), 1 January 1946, p. 1, the paper’s price',
+				'https://archive.org/details/dagongbao-shanghai-1946.01.01/page/n0',
+				'定價國幣三十元'
+			)
+		]
 	}
 };
 

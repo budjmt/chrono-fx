@@ -471,6 +471,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			SSP: 'SSP',
 			BYN: 'руб.',
 			VEF: 'Bs.F.',
+			'X-CNU': '元',
 			'X-DEG': 'M',
 			'X-DEP': 'M',
 			'X-CWG': 'ƒ',
