@@ -6604,7 +6604,7 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			[1919, 43.263, 'D'],
 			[1920, 218.18, 'D'], // was 190.8, from Norway's percentages
 			// An index, in marks by the first four months of 1922.
-			[1921, 351.9, 'C'],
+			[1921, 351.507, 'C'],
 			[1922, 340, 'B'],
 			[1923, 345, 'B'],
 			[1924, 389, 'B'],

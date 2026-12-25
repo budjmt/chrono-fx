@@ -674,6 +674,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['lineage-lon-yearbook-1942-44', 'lineage-lon-yearbook-1941-42', 'event-league']
 	},
 	{
+		licence: 'BIS terms: free reuse with source cited',
+		read: 'bis.org/about/terms-conditions, as for the BIS’s events below',
+		ids: ['lineage-bis-ar-1941']
+	},
+	{
 		licence: 'Facts, cited (Liganda)',
 		read: 'liganda.ch states no terms',
 		ids: [
