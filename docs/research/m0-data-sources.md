@@ -3994,10 +3994,12 @@ dealers' buying and selling prices, in cash, of seven currencies in Belgrade, Po
 **Beside _Politika_'s 23 days** (above): no overlap. Its last is 1 June 1993, six months before the first of these. Searches of _Borba_ for 1–3 June and 4–5 May 1993 found no table to set beside it.
 The tribunal report's rates for December 1993 and January 1994 are official ones, and its rows marked "NBY" are the central bank's own.
 
-## The English penny, 940–959 (2026-12-25, R-044)
+## The English penny, 899–959 (2026-12-25, R-044)
 
 - **Eadmund, 940–945:** 1.32 g of silver (D, derived; was 1.48 by interpolation). Metcalf (1992, BNJ 62; free PDF, figures as facts) weighed the 1883 hoard of the Roman Forum: "a weight standard of c. 1.55 g was used in most regions, and [...] it persisted into Eadmund's reign" (p. 90).
   He takes the commonest weight (Table 6), not the average, which light and broken coins pull down: 1.44 g for Eadmund's 197 coins (Table 5, p. 77, derived). Silver 85%, from his tests of a selection of the hoard (p. 64).
+- **Edward the Elder and Æthelstan, 899–939:** 1.40 g and 1.36 g (D, derived; were 1.54 and 1.48). The user chose the hoard's basis on 2026-12-25: the same 1.55 g, at 90% and 85–90% silver. Metcalf gives the silver's fall over the hoard, not by reign, so its share among
+  the reigns is ours. Before, they had Blunt's weights (1974, pp. 58–59), 26 and 25 grains, at an assumed 91.4%.
 - **Eadred, 946–955:** 1.22 g; **Eadwig, 956–959:** 1.18 g (D, derived; were about 1.48). Weights are the medians of the British Museum's whole coins in its catalogue of 1893 (Grueber and Keary, vol. II; out of
   copyright; [Internet Archive](https://archive.org/details/catalogueofengli02brit)): 21.5 grains for 107 coins and 20.3 for 32, at 0.0648 g a grain. The range is the quartiles'. Silver from Wikipedia after Naismith (2014), 85–90% and 85–95%.
 - **Eadgar before his reform, 960–972,** and **840–845** stay interpolated (E): see [R-044](BACKLOG.md#r-044).

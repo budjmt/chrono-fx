@@ -6071,27 +6071,41 @@ const PENNY_STANDARDS: Standard[] = [
 		[book('mackay-2019', 21, 'the heavier weight penny at c.1.60 g, beginning c.880')],
 		'mackay-2019'
 	),
-	penny(
-		[899, 924],
-		+(26 * GRAIN).toFixed(3),
-		undefined,
-		'D',
-		'Edward the Elder (26 grains)',
-		[book('blunt-1974', 58, 'a standard weight as high as 26 gr')],
-		'blunt-1974'
-	),
-	penny(
-		[925, 939],
-		+(25 * GRAIN).toFixed(3),
-		undefined,
-		'D',
-		'Æthelstan (25 grains)',
-		[book('blunt-1974', 59, 'the evidence suggests a standard of at any rate 25 gr')],
-		'blunt-1974'
-	),
 	// R-044 (2026-12-25): Metcalf weighed the Rome (Forum) hoard, buried c. 945, and tested a selection of it.
 	// The standard is the commonest weight, not the average (Eadmund's 197 coins: 1.44 g), which light and
 	// broken coins pull down: "modal values give a more consistent overall view" (p. 90).
+	// Edward and Æthelstan had Blunt's weights (1974), 26 and 25 grains, at an assumed 91.4%: the user chose the
+	// hoard's on 2026-12-25. Blunt's are the upper bounds; the lower are 1.35 g, East Anglia's portrait coins of
+	// Edward (Metcalf, p. 90), and 1.39 g, Kent's lightest type of Æthelstan (his table 5), at 85%.
+	{
+		...penny(
+			[899, 924],
+			1.55,
+			0.9,
+			'D',
+			'Edward the Elder, by the weight standard found from a hoard buried in Rome c. 945',
+			[...FORUM_HOARD, book('blunt-1974', 58, 'a standard weight as high as 26 gr')],
+			'metcalf-1992'
+		),
+		low: 1.35 * 0.85,
+		high: 26 * GRAIN * 0.914
+	},
+	{
+		...penny(
+			[925, 939],
+			1.55,
+			[0.85, 0.9],
+			'D',
+			'Æthelstan, by the weight standard found from a hoard buried in Rome c. 945',
+			[
+				...FORUM_HOARD,
+				book('blunt-1974', 59, 'the evidence suggests a standard of at any rate 25 gr')
+			],
+			'metcalf-1992'
+		),
+		low: 1.39 * 0.85,
+		high: 25 * GRAIN * 0.914
+	},
 	{
 		...penny(
 			[940, 945],

@@ -1433,16 +1433,6 @@ export const SOURCES: Record<string, Source> = {
 		'19–60',
 		'https://www.britnumsoc.org/images/Annual_BNJ/2019v89/02.pdf'
 	),
-	'blunt-1974': bnj(
-		'blunt-1974',
-		'Blunt, The coinage of Athelstan (penny weights, 899–939)',
-		'Blunt, C. E.',
-		'1974',
-		'The coinage of Athelstan, 924–939: A survey',
-		'42',
-		'35–158',
-		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1974_BNJ_42_6.pdf'
-	),
 	'lyon-2006': bnj(
 		'lyon-2006',
 		'Lyon, Silver weight and minted weight in England (penny weights, c. 990–1135)',
@@ -1483,7 +1473,7 @@ export const SOURCES: Record<string, Source> = {
 	),
 	'metcalf-1992': bnj(
 		'metcalf-1992',
-		'Metcalf, The Rome (Forum) hoard of 1883 (penny weights and silver, 940–945)',
+		'Metcalf, The Rome (Forum) hoard of 1883 (penny weights and silver, 899–945)',
 		'Metcalf, D. M.',
 		'1992',
 		'The Rome (Forum) hoard of 1883',

@@ -3537,14 +3537,14 @@ at 34% and 92% (Kruse and Tate 1992, p. 318, after McKerrell and Stevenson 1972)
   have a bot check and were left, so no copy of Naismith's "Prelude to Reform" (2014, p. 69) was read. The Society of Antiquaries of Scotland's journal site refuses AI agents, so the Archaeology Data Service's copy was read. The British Numismatic Society is putting its
   out-of-print Special Publications online; no. 8 (Naismith 2011) is out of print and not yet there.
 
-**For the user (2026-12-25; nothing changed): evidence on the held 57%, and on 899–939**
+**Evidence on the held 57% (nothing changed), and on 899–939 (changed)**
 
 1. **Eadgar before his reform, 960–972.** The decision to hold the 57% stands. New evidence on it: Kruse and Tate (1992, p. 318) say of Eadred's, Eadwig's and Eadgar's pre-reform coins that "The coinage varies widely in fineness, with some as
    fine as previous issues, but many which are very base". Wikipedia ("Edgar, King of England", after Naismith 2017, p. 15) says that "A few less fine coins were produced in the 950s, and the number increased significantly in Edgar's pre-reform
    coinage". So the country's coins were getting worse, though neither gives an average. The app's estimate now rises through these years, from 1.18 to 1.48 g, which is probably too high. **Options:** (a) leave it, at E, until pp. 193–195 of
    Naismith 2017 are read (recommended); (b) hold Eadwig's 1.18 g to 972, at E.
-2. **Edward the Elder and Æthelstan, 899–939** (1.54 and 1.48 g, D). They stand on Blunt's weights (1974) at an assumed 91.4% silver. The Forum hoard has a later weight and tested silver for them too: a standard of about 1.55 g in all
-   three reigns (Metcalf 1992, p. 90; 203 of Edward's coins and 363 of Æthelstan's), at about 90% falling to 85% (p. 64). **Proposed:** put 899–939 on the same basis: 1.40 g for Edward (90%) and 1.36 g for Æthelstan (85–90%), D.
+2. **Edward the Elder and Æthelstan, 899–939** (1.54 and 1.48 g, D). They stood on Blunt's weights (1974) at an assumed 91.4% silver. The Forum hoard has a later weight and tested silver for them too: a standard of about 1.55 g in all
+   three reigns (Metcalf 1992, p. 90; 203 of Edward's coins and 363 of Æthelstan's), at about 90% falling to 85% (p. 64). **Decided 2026-12-25 by the user** (commit `R-044: the penny of 899–939…`): 899–939 are on the same basis: 1.40 g for Edward (90%) and 1.36 g for Æthelstan (85–90%), D.
 
 **Reviewed by Claude Code, 2026-12-25:** Eadmund was first put at 1.22 g, from the average of his 197 coins (1.44 g). Metcalf (p. 90) finds the average misleading, as a few light and broken coins pull it down, and takes the commonest weight as the standard,
 so that is used.

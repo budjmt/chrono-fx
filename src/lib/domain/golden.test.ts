@@ -3905,7 +3905,9 @@ describe('golden: the English penny before 1209 (M5)', () => {
 		for (const y of [973, 975]) near(grams(y), 1.55 * ((0.9507 + 0.9609) / 2), 1e-4);
 		expect(run(1, 'X-XEP', 974, 'XAG', 974, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// The neighbouring standards are unchanged.
-		near(grams(939), 1.62 * (5264 / 5760), 1e-4); // Æthelstan, 25 grains at William I’s fineness
+		// Edward the Elder and Æthelstan: the Forum hoard's 1.55 g (Metcalf 1992, p. 90), at 90% and 85–90%.
+		for (const y of [899, 924]) near(grams(y), 1.55 * 0.9, 1e-4);
+		for (const y of [925, 939]) near(grams(y), 1.55 * 0.875, 1e-4);
 		// Until 2026-12-24 this compared 990, when 990–1019 took Æthelred's heaviest issues throughout.
 		// 990 is now Second Hand, a light issue; Crux and Long Cross (991–1002) are the heavy ones.
 		expect(grams(995)).toBeGreaterThan(grams(975));

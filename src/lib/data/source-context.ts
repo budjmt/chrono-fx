@@ -2081,12 +2081,6 @@ export const CONTEXT: Record<
 		context:
 			'Alfred’s heavier penny of about 1.60 g from c. 880, after the debased pennies of the 870s. Its silver content is taken as an assayed Norman penny’s (91%): rated D.'
 	},
-	'blunt-1974': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'The weight standard of the English penny under Edward the Elder (up to 26 grains, 1.68 g) and Æthelstan (at least 25 grains, 1.62 g). Silver content taken as an assayed Norman penny’s: rated D.'
-	},
 	'metcalf-northover-1986': {
 		group: 'fx',
 		tier: 'D',
@@ -2097,7 +2091,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The English penny of 940–945, from a hoard buried in Rome about 945. The commonest weights point to a standard of about 1.55 g in most regions, and tests of a selection of the coins found silver falling from about 90% to about 85%, so Eadmund’s penny held about 1.32 g of silver. Rated D: the weighed and tested coins are not matched, his silver may have been a little baser, and some of his coins weighed only about 1.25 g.'
+			'The English penny of 899–945, from a hoard buried in Rome about 945. The commonest weights point to a standard of about 1.55 g in most regions, and tests of a selection of the coins found silver falling from about 90% to about 85%. So a penny held about 1.40 g of silver under Edward the Elder, 1.36 g under Æthelstan and 1.32 g under Eadmund. Rated D: the weighed and tested coins are not matched, the silver of single reigns isn’t given, and some coins weighed only 1.25 to 1.35 g.'
 	},
 	'grueber-keary-1893': {
 		group: 'fx',
