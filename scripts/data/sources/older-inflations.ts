@@ -5,7 +5,7 @@
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book } from '../cite.js';
+import { book, doc } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -417,6 +417,13 @@ const GW_MINISTRY: [Year, official: string, parallel: string, premium: number, t
 	[1986, '203,92', '550,00', 170, 'C']
 ];
 
+/**
+ * 1976, estimated: no market rate was found (R-028 lists where). The official average (BIS) times the gap of
+ * 1977, which stayed between 114 and 120% to 1981. The peso was tied to the escudo in both years, and Symes
+ * calls it overvalued from its start in 1976.
+ */
+const GW_1976 = 30.2291 * (73.6 / 33.7);
+
 /** 1987 by month (table 19, p. 136): 69% over the official average, where the World Bank's table has 41.1% and its text 68%. */
 const GW_1987: [month: string, parallel: string][] = [
 	['Janeiro', '716,79'],
@@ -436,6 +443,13 @@ const decimal = (s: string) => Number(s.replace(',', '.'));
 
 /** The rows of 1977–87, checked against the thesis by `pnpm data:citations`. */
 export const GW_MARKET_CITES = [
+	{
+		label: 'Guinea-Bissau, parallel rate 1976',
+		cite: doc(
+			'symes-guinea-bissau',
+			'when the Guinean peso was exchanged at par for the escudo in 1976, the peso was overvalued'
+		)
+	},
 	{
 		label: 'Guinea-Bissau, parallel rate 1977–86',
 		cite: book(
@@ -543,6 +557,15 @@ export const INFLATION_FX: {
 		area: 'JP',
 		note: `Paper yen, the money people used, which couldn’t be exchanged for silver at par until 1886. A silver yen cost ${price.toFixed(3)} in paper on average; a dollar was ${silver.toFixed(2)} silver yen.${year < 1879 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
 	})),
+	{
+		id: 'GWP',
+		year: 1976,
+		value: GW_1976,
+		source: 'guimaraes-1992',
+		tier: 'D',
+		area: 'GW',
+		note: 'An estimate, as no market rate was found for 1976: the official average, 30.2, plus the 118% more that a dollar cost on the parallel market in 1977. That gap hardly changed until 1981, and the peso was already overvalued when it replaced the escudo in 1976 (Symes, The banknotes of Guinea-Bissau).'
+	},
 	...GW_MINISTRY.map(([year, official, parallel, premium, tier]) => ({
 		id: 'GWP',
 		year,

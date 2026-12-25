@@ -2563,9 +2563,9 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		tierNote:
-			'D for 1977–82, 1984 and 1985, where the World Bank’s reports have a wider gap, and for 1987, when prices more than doubled.',
+			'D for 1976, an estimate; for 1977–82, 1984 and 1985, where the World Bank’s reports have a wider gap, and for 1987, when prices more than doubled.',
 		context:
-			'What a US dollar cost on Guinea-Bissau’s parallel market from 1977 to 1987, as the Ministry of Economy recorded it. Used because the official rate was less than half of it until 1986.'
+			'What a US dollar cost on Guinea-Bissau’s parallel market from 1977 to 1987, as the Ministry of Economy recorded it, and an estimate for 1976 from the gap of 1977. Used because the official rate was less than half of it until 1986.'
 	},
 	'shindo-1954': {
 		group: 'fx',

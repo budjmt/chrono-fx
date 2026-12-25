@@ -152,7 +152,7 @@ prices with 1938's: 3.7 forints to the pengő (Marton 2012, table 2). That remov
 CFA franc's rate (Senegal's, to the last digit) for decades before the country joined it. The BIS has the
 peso's own rate, stated in CFA francs at 65 to one, and it matches the World Bank's 1982 country report
 for 1976–80 and the CIA Factbooks for 1990–96. Since 2026-12-25 the app has the
-parallel market's rate for 1977–92 instead (R-028): over twice the official one until 1986.
+parallel market's rate for 1976–92 instead (R-028; 1976 is an estimate): over twice the official one until 1986.
 
 ### 3.3 Rules for monthly data
 

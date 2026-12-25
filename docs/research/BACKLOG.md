@@ -1633,7 +1633,12 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
   - 1984 and 1985: 250 and 400 replace 314 and 478, which were three times the official rate by the World Bank's round figure. Still D.
   - 1986: 550 (was 549.8), C. 1987: 944, the mean of the twelve months, replaces 789; D, as prices more than doubled. The World Bank's table had a gap of 41.1%, but its own text had 68%, and the months give 69%.
   - 1988–91 are unchanged: the thesis's months average within 0.5% of 1988–90. Its 1991 stops in August, which the 22% used for that year should too (inferred).
-- **Nothing is left open.** All three questions are answered or dropped with a reason.
+- **The peso in 1976** (2026-12-25): an estimate, 66 to the dollar, D: the official 30.2 with 1977's gap of 118%, which stayed between 114 and 120% to 1981. It replaces the official rate, which made most of the rise into 1977 a change of basis.
+  - Support: the peso was tied to the escudo in both years, and [Symes](https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/guinea-bissau.htm) says it "was overvalued" when it replaced the escudo at par in 1976.
+  - No market rate for 1976 was found in: Guimarães (starts in 1977); the World Bank's 3529-GUB (official 30.2; its "1 to 5" for 1980 is against the CFA franc, in trade with Senegal, p. 26); Barro and Lee's black market premiums (blank for Guinea-Bissau, 1960–84);
+    Wood's World Bank paper of 1988 (not listed); Reinhart (parallel rate "n.a."); the US embassy's oral history of 1976–77 (smuggling for CFA francs, no rate); the Internet Archive's public full-text search.
+  - Not read: Pick's Currency Yearbook for 1976–77, and the World Currency Yearbook on the Internet Archive (`worldcurrencyyea00phil`, 27th edition), which is for lending only.
+- **Nothing else is left open.** All three questions are answered or dropped with a reason.
 
 <a id="r-029"></a>
 

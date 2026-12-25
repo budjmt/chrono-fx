@@ -10350,16 +10350,9 @@ export const FX_BASIS: {
 }[] = [
 	{
 		id: 'GWP',
-		years: [1976, 1976],
-		tier: 'D',
-		note: 'The official rate. From 1977 to 1992 the app has the parallel market’s, over twice this at first, so most of the rise into 1977 is the change from one to the other.',
-		cite: book('guimaraes-1992', 135, '1977 33,70 73,60 118,00')
-	},
-	{
-		id: 'GWP',
 		years: [1993, 1993],
 		tier: 'B',
-		note: 'The official rate again, after the parallel market’s for 1977–92. In the first five months of 1993 a dollar cost only 5.1% more on that market.',
+		note: 'The official rate again, after the parallel market’s for 1976–92. In the first five months of 1993 a dollar cost only 5.1% more on that market.',
 		cite: read(
 			'Costa, F., Moreira, A., & Proença, C. S. (2002). A metodologia do estudo da pobreza através da evolução dos níveis de vida, Bissau 1986/1991. CEsA, Documento de Trabalho 64, table IV, p. 12',
 			'https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf',

@@ -3297,6 +3297,12 @@ export const DOCS: Record<
 		text: 'https://www.icty.org/x/cases/prlic/trans/en/080626IT.htm',
 		html: true
 	},
+	'symes-guinea-bissau': {
+		citation: 'Symes, P., “The banknotes of Guinea-Bissau”',
+		url: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/guinea-bissau.htm',
+		text: 'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/guinea-bissau.htm',
+		html: true
+	},
 	'fbis-vjesnik-1994': {
 		citation:
 			'Vjesnik (Zagreb), 19 March 1994, p. 14, translated in FBIS Daily Report: East Europe, FBIS-EEU-94-076, 20 April 1994, pp. 37–38',

@@ -1428,8 +1428,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('gives Guinea-Bissau its own rates, not the CFA franc’s', () => {
 		const gwp = history.fx.GWP!;
 		// World Bank report 3529-GUB (1982), para. 2.26, and the CIA Factbooks of 1995 and 1999.
-		near(at(gwp, 1976)!, 30.22, 0.001);
-		near(at(gwp, 1994)!, 12892, 0.001); // 1977–92 are the parallel market’s (R-028)
+		near(at(gwp, 1994)!, 12892, 0.001); // 1976–92 are the parallel market’s (R-028)
 		// 1987–90 at the parallel market's rate, 23.1% over the official 2,185.46 in 1990 (World Bank 1992, p. 21).
 		near(at(gwp, 1990)!, 2185.46 * 1.231, 0.001);
 		near(at(gwp, 1988)!, 1351.6, 0.001);
@@ -3363,9 +3362,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(pl, 1923)).toBe('D');
 	});
 
-	it('takes Guinea-Bissau’s parallel rate for 1977–92 and says where it starts and ends (R-028)', () => {
+	it('takes Guinea-Bissau’s parallel rate for 1976–92 and says where it ends (R-028)', () => {
 		for (const [y, value, tier] of [
 			// The Ministry of Economy's averages (Guimarães 1992, tables 18 and 19).
+			[1976, 66.02, 'D'], // estimated: the official 30.2 with the gap of 1977
 			[1977, 73.6, 'D'],
 			[1980, 73.9, 'D'],
 			[1983, 120, 'C'],
@@ -3383,7 +3383,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(r).toMatchObject({ tier });
 		}
 		for (const [y, text] of [
-			[1976, 'From 1977 to 1992 the app has the parallel market’s'],
+			[1976, 'An estimate, as no market rate was found for 1976'],
 			[1980, 'five times the official rate in 1980'],
 			[1993, 'The official rate again']
 		] as const)
