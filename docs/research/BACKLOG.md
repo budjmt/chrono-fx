@@ -6916,6 +6916,21 @@ The user decided on 2026-12-24 to add it, described neutrally as money used in T
 - **Question:** which source gives current rates that the app may use, and yearly rates from 1994, with the changes of unit?
 - **Acceptance:** S1–S5; a current rate whose terms allow the use and that `pnpm data:rates` can fetch. Without one, record what was tried and leave the currency out.
 
+**Found, 2026-12-25 (Claude Code).** The source is the Transnistrian Republican Bank (cbpmr.net). Its bulletins (_Вестник_) are on the site as zip files.
+
+- **Current rate:** a script can fetch it (`csv.php?vid=val&date=…`, Windows-1251, back to 2001-01-01; nothing earlier). 16.10 roubles to the dollar on 2026-12-10. Browsers can't: the site sends no CORS header. The list of fawazahmed0 lacks the currency.
+- **Terms: not stated, so the user decides.** There is no `robots.txt` (404), the pages say “index, follow”, and the footer says «Все права защищены». The rates page offers the CSV file without conditions.
+  Another page invites other sites to show the rates by its panel («Вы можете установить информер … на своём сайте»). No page on reuse was found.
+- **Units:** Soviet notes with stamps from 23 July 1993; own notes (“coupons”) from 22 August 1994 at 100 to 1; a new rouble of 1,000,000 from 1 January 2001 (decree no. 534 of 24 October 2000).
+- **Yearly rates:** the bank's averages for 2000–25; the World Bank's for 1995–97 (report 17886-MD, June 1998, table 4.1, p. 17), which are commercial banks' rates. 1994 has December only. In 1998 and 1999 the official rate
+  (about 746,000 and 1,131,000) was far below the market's: 1,200,000 from mid-March 1998 (World Bank), and 3.0 to 3.7 million at the bank's own auctions of July to December 1999.
+- **Prices:** the statistical service's monthly index, which the bank republishes, gives 1997–2025. For 1995 and 1996 the bank has rises of 401 and 5.5 times from December to December, the World Bank about 134 times and 10.4% a month (3.3 times). Both name the same service. Unexplained, so left out.
+- **Sign:** the bank prints «руб.» after the amount. It approved a sign of its own on 31 May 2012 (П and Р with a double stroke), which Unicode lacks.
+
+**Remains:** the user's decision on the terms; the cash-market rate of 2015–17, when the bank held the official rate down and dollars were short (bulletin 228, pp. 37–39), as no figure was found; the first half of 1999; the prices of 1995–96.
+
+**Dead ends:** old.cbpmr.net doesn't answer; the Internet Archive was offline; the bank's link to rates for “1992–2004” opens a table for 2006; monitorul.fisc.md refuses scripts.
+
 <a id="r-163"></a>
 
 ### R-163 · First review of the register of sensitive subjects
