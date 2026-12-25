@@ -76,6 +76,18 @@ rate (T2). That is why the market rate is the better one to show.
 end of the year. That cannot stand beside 8 to the dollar on 25 January 1991 (Q01) or the next yearbook's 6 to 10 over 1991 (T10). It is probably a misprint, perhaps for L$10.00
 (inference). A rate above 10 would put the average near 6, but the printed page doesn't say that, so 1990 stays at 5.
 
+Why the printed figure is not believed (checked 2026-12-24):
+
+- **Size.** The IMF has about L$115.5 million of the L$5 coins exchanged for notes in July and August 1989 (T8's paper, p. 28). At 1,000 to the dollar those notes would
+  be worth about US$115,500 in all (**derived**: 115.5 million ÷ 1,000); at 10, US$11.6 million.
+- **The weeks after.** AFP's 8 to the dollar (Q01) is in a report of the finance minister's news conference of 24 January 1991, on an economy "in ruins". It mentions no
+  collapse to 1,000 and no recovery from one. The BBC in May 1991 calls 8 "more than triple" the rate before the war (T15).
+- **The same office.** The next yearbook's footnote, in nearly the same words, gives L$6.00 to L$10.00 for 1991 (T10).
+- **How it could arise** (inference): these footnotes write rates to the cent (L$2.50, L$10.00). "L$10.00" without its point is 1000, which an editor could set as 1,000.00.
+
+No other report of the rate in late 1990 was found. The US Treasury's _Reporting Rates of Exchange_ have the official 1.000 at the end of 1990. The fall of "85 percent overnight" in
+the Advocates for Human Rights' report on the war (chapter 7) is one witness's estimate for Operation Octopus, in October 1992; it fits the fall from 6.5 to 27–30 in T12.
+
 **1991, C.** Three sources agree on about 8: AFP in January, the BBC in May and the yearbook's range for the year. The BBC's "more than triple"
 the pre-war rate also fits the 2.5 of the end of 1989.
 
