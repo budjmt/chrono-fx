@@ -12636,12 +12636,22 @@ const DEBEN_NOTATION: CuratedNotation = {
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
 	// R-057
+	'X-TWL': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'臺灣省農業試驗所農報 (Journal of the Taiwan Agricultural Research Institute, Taipei), vol. 1, no. 4, 1947, p. 2',
+			'https://archive.org/details/tari-scholars-123456789-15458/page/n3',
+			'預約價：臺幣五百元'
+		)
+	},
+	// R-057
 	'X-MDT': {
 		position: 'after',
 		space: true,
 		cite: read(
 			'A Compleat Collection of the Laws of Maryland (Annapolis: William Parks, 1727), p. 26, margin',
-			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727',
+			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727/page/n29',
 			'On pain of 1000 l. Tobacco.'
 		)
 	},
@@ -12651,7 +12661,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		space: true,
 		cite: read(
 			'George Webb, The Office and Authority of a Justice of Peace (Williamsburg: William Parks, 1736), pp. 11 and 18',
-			'https://archive.org/details/officeauthorityo00webb',
+			'https://archive.org/details/officeauthorityo00webb/page/n24',
 			['or 500 lb. Tobacco, and Costs', 'on Penalty of 1000 lb. Tobacco']
 		)
 	},
@@ -12661,7 +12671,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		space: true,
 		cite: read(
 			'Compendio di aritmetica ad uso delle regie scuole militari d’artiglieria (Turin: Barberis, 1814), p. 110',
-			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000',
+			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000/page/n117',
 			'moltiplicato il secondo ll. 25. 13. 4. nel terzo 27'
 		)
 	},
@@ -12671,7 +12681,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		space: true,
 		cite: read(
 			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat',
+			'https://archive.org/details/leyeselsalva00elsguat/page/n592',
 			'Reducir á 8 reales el valor de dichos pasaportes'
 		)
 	},
@@ -16379,11 +16389,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/bolebiarna8121930guat/page/n1',
 			'PRECIOS DE SUSCRIPCION — Por un mes $ 0.50'
 		),
-		also: read(
-			'La República de Honduras: breve reseña para la exposición de San Luis (Tegucigalpa, Tipografía Nacional, 1903), the price of public land, image 54',
-			'https://archive.org/details/larepblicadehon00censgoog/page/n54',
-			'es de $ 4.00 para los terrenos de primera clase'
-		)
+		also: [
+			read(
+				'La República de Honduras: breve reseña para la exposición de San Luis (Tegucigalpa, Tipografía Nacional, 1903), the price of public land, image 54',
+				'https://archive.org/details/larepblicadehon00censgoog/page/n54',
+				'es de $ 4.00 para los terrenos de primera clase'
+			),
+			read(
+				'Guía de Honduras (Tegucigalpa: Tipografía Nacional, 1905), p. 32',
+				'https://archive.org/details/guiadehonduras00somo/page/n43',
+				'las rentas de la República fueron $ 3.147.940.00 plata'
+			)
+		]
 	},
 	'X-NIP': {
 		symbol: '$',
@@ -16434,11 +16451,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/memoriaquelacom01unkngoog/page/n15',
 			'Estos techos fueron contratados con el Sr. Augusto Lemoine, por la cantidad de V. 31.500'
 		),
-		also: read(
-			'Ordenanzas, resoluciones y acuerdos sancionados por el concejo municipal (Caracas, 1876), a judge’s salary, image 204',
-			'https://archive.org/details/ordenanzasresolu00vene/page/n204',
-			'V 80,'
-		)
+		also: [
+			read(
+				'Ordenanzas, resoluciones y acuerdos sancionados por el concejo municipal (Caracas, 1876), a judge’s salary, image 204',
+				'https://archive.org/details/ordenanzasresolu00vene/page/n204',
+				'V 80,'
+			),
+			read(
+				'Documentos para la historia. Memorandum del general Guzmán Blanco (Caracas: La Opinión Nacional, 1875), p. 245',
+				'https://archive.org/details/documentosparala00guzm/page/n252',
+				'La del Clero montante á V. 13,43 c.'
+			)
+		]
 	},
 	'X-EGQ': {
 		symbol: 'P. T.',
@@ -19003,11 +19027,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/acp0143.1896.001.umich.edu/page/n5',
 			'over $100,000 in lots have been sold'
 		),
-		also: read(
-			'Reports of decisions rendered by the Supreme Court of the Hawaiian Islands, terms to October 1886, with the rules in effect from April 1887 (Honolulu), image 9',
-			'https://archive.org/details/reportsdecision07courgoog/page/n9',
-			'in the sum of $50 for costs to accrue'
-		)
+		also: [
+			read(
+				'Reports of decisions rendered by the Supreme Court of the Hawaiian Islands, terms to October 1886, with the rules in effect from April 1887 (Honolulu), image 9',
+				'https://archive.org/details/reportsdecision07courgoog/page/n9',
+				'in the sum of $50 for costs to accrue'
+			),
+			read(
+				'Catalogue of the Loan Exhibition for the Benefit of the Institution’s Building Fund (Honolulu Library Association, 1882)',
+				'https://archive.org/details/catalogueloanex01assogoog/page/n4',
+				'will cost about $15,000'
+			)
+		]
 	},
 	'X-FJP': {
 		symbol: '£',
@@ -19016,11 +19047,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/b24399401/page/n110',
 			'sugar-cane, £4,768; cotton, £733; copra, £17,048'
 		),
-		also: read(
-			'Fiji, Annual medical and health report for 1937 (Suva: Government Printer), image 9',
-			'https://archive.org/details/b31481322/page/n9',
-			['£40,468 7 4', '£41,028 0 2']
-		)
+		also: [
+			read(
+				'Fiji, Annual medical and health report for 1937 (Suva: Government Printer), image 9',
+				'https://archive.org/details/b31481322/page/n9',
+				['£40,468 7 4', '£41,028 0 2']
+			),
+			read(
+				'Inspector-General’s Report 1962–1963, South Pacific Health Service (Suva: Government Press), p. 11',
+				'https://archive.org/details/b31484530/page/n14',
+				'during 1962 and 1963 were £5,510 12s. 6d. and £9,919 7s. 6d. respectively'
+			)
+		]
 	},
 	FJD: {
 		symbol: '$',
@@ -19635,11 +19673,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/riquezaminerald00gambgoog/page/n35',
 			'$ 668 millones, y $ 20 millones á la oriental'
 		),
-		also: read(
-			'Crónicas de Bucaramanga (Bogotá, 1896), image 174',
-			'https://archive.org/details/crnicasdebucara00garcgoog/page/n174',
-			'fué de $ 20, cobrados por comisión sobre el valor de unas letras'
-		)
+		also: [
+			read(
+				'Crónicas de Bucaramanga (Bogotá, 1896), image 174',
+				'https://archive.org/details/crnicasdebucara00garcgoog/page/n174',
+				'fué de $ 20, cobrados por comisión sobre el valor de unas letras'
+			),
+			read(
+				'Santiago Cortés, Flora de Colombia, vol. I (Bogotá: Matiz, 1897), advertisement dated 1898',
+				'https://archive.org/details/floradecolombia1cort/page/n305',
+				'á $ 3 el ejemplar'
+			)
+		]
 	},
 	RHD: {
 		symbol: '$',
@@ -19988,6 +20033,11 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/historyoftowncou00hard/page/n496',
 			'to be sold to the retailer at £40 the tun'
 		),
+		also: read(
+			'Statistical Survey of the County of Armagh (Dublin: Graisberry and Campbell, 1804), p. 251',
+			'https://archive.org/details/statisticalsurv06socigoog/page/n287',
+			['Thatching and straw', '£.7 19 3']
+		),
 		note: 'Some Dublin books write “l.” after the amount.'
 	},
 	'X-INE': {
@@ -20031,11 +20081,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/tentativaetymolo03ferr/page/n458',
 			'a 72$000 réis a pipa'
 		),
-		also: read(
-			'Teófilo Braga, O povo portuguez nos seus costumes, crenças e tradições (Lisbon, Ferreira, 1885), image 263',
-			'https://archive.org/details/opovoportuguezn00braggoog/page/n263',
-			'contar de ouro no valor 20$000 réis'
-		)
+		also: [
+			read(
+				'Teófilo Braga, O povo portuguez nos seus costumes, crenças e tradições (Lisbon, Ferreira, 1885), image 263',
+				'https://archive.org/details/opovoportuguezn00braggoog/page/n263',
+				'contar de ouro no valor 20$000 réis'
+			),
+			read(
+				'Catálogo da livraria de José Maria Nepomuceno (Lisbon: Francisco Arthur da Silva, 1897), prices of the appendix',
+				'https://archive.org/details/catalogodalivra00silvgoog/page/n414',
+				['Em papel commum in-8.º por assignatura', '1$500']
+			)
+		]
 	},
 	'X-LRL': {
 		symbol: '$',
@@ -20992,7 +21049,7 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: read(
 			'The Crisis (London), 22 September 1832, p. 1',
-			'https://archive.org/details/letterpresscris00unkngoog',
+			'https://archive.org/details/letterpresscris00unkngoog/page/n121',
 			['Labour Notes.', '5 hours—value 6d. per hour', '10 hours']
 		),
 		note: 'The note’s own unit, an hour’s labour, in capitals as printed.'
@@ -21082,7 +21139,7 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: read(
 			'Elementos de geografía físico-histórica, antigua y moderna de la isla de Santo Domingo (Santo Domingo: García Hermanos, 1866), p. 16',
-			'https://archive.org/details/elementosdegeogr00angu',
+			'https://archive.org/details/elementosdegeogr00angu/page/n25',
 			'La de 300,000 pesos fuertes, representados en papel moneda'
 		),
 		note: 'The note’s own name for the unit, in capitals as printed. No shorter sign has been found.'
@@ -21102,12 +21159,12 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'reales',
 		cite: read(
 			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat',
+			'https://archive.org/details/leyeselsalva00elsguat/page/n592',
 			'Reducir á 8 reales el valor de dichos pasaportes'
 		),
 		also: read(
 			'Government of El Salvador, acuerdo of 19 November 1863 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat',
+			'https://archive.org/details/leyeselsalva00elsguat/page/n282',
 			'la suma de 762$ 4 reales'
 		),
 		note: 'The decrees write the word out after the number; $ there is the peso of eight reales.'
@@ -21117,7 +21174,7 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'lire',
 		cite: read(
 			'Bullettino officiale de’ decreti del R. Governo della Toscana (Florence: Stamperia Reale, 1860), decree of 7 January 1860, p. 31',
-			'https://archive.org/details/bub_gb_KyG3qNGBAAYC',
+			'https://archive.org/details/bub_gb_KyG3qNGBAAYC/page/n33',
 			'Un fondo di lire italiane 2,100,000 pari a lire toscane 2,500,000'
 		),
 		note: 'The government’s decrees write lire italiane in full; their “L.” is the old Tuscan lira.'
@@ -21127,7 +21184,7 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'll.',
 		cite: read(
 			'Compendio di aritmetica ad uso delle regie scuole militari d’artiglieria (Turin: Barberis, 1814), p. 110',
-			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000',
+			'https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000/page/n117',
 			'moltiplicato il secondo ll. 25. 13. 4. nel terzo 27'
 		)
 	},
@@ -21136,12 +21193,12 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'lb.',
 		cite: read(
 			'George Webb, The Office and Authority of a Justice of Peace (Williamsburg: William Parks, 1736), pp. 11 and 18',
-			'https://archive.org/details/officeauthorityo00webb',
+			'https://archive.org/details/officeauthorityo00webb/page/n24',
 			['or 500 lb. Tobacco, and Costs', 'on Penalty of 1000 lb. Tobacco']
 		),
 		also: read(
 			'The Acts of Assembly, now in force, in the Colony of Virginia (Williamsburg: Rind, Purdie and Dixon, 1769), index, p. 533',
-			'https://archive.org/details/actsofassemblyno00virg',
+			'https://archive.org/details/actsofassemblyno00virg/page/n536',
 			'upon Pain of forfeiting 2000 lbs. of Tobacco'
 		),
 		note: 'Pounds of tobacco; the word Tobacco usually follows. The index to the laws of 1769 prints lbs.'
@@ -21151,10 +21208,32 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'l. Tobacco',
 		cite: read(
 			'A Compleat Collection of the Laws of Maryland (Annapolis: William Parks, 1727), p. 26, margin',
-			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727',
+			'https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727/page/n29',
 			'On pain of 1000 l. Tobacco.'
 		),
 		note: 'The word is kept, as “l.” alone also stands for pounds of money.'
+	},
+	// R-057
+	'X-TWL': {
+		symbol: '元',
+		cite: read(
+			'臺灣省農業試驗所農報 (Journal of the Taiwan Agricultural Research Institute, Taipei), vol. 1, no. 1, 1947, last page',
+			'https://archive.org/details/tari-scholars-123456789-15440/page/n22',
+			'半年六期，暫收臺幣壹佰貳拾元'
+		),
+		also: [
+			read(
+				'臺灣省農業試驗所農報 (Journal of the Taiwan Agricultural Research Institute, Taipei), vol. 1, no. 4, 1947, p. 2',
+				'https://archive.org/details/tari-scholars-123456789-15458/page/n3',
+				'預約價：臺幣五百元'
+			),
+			read(
+				'臺灣省農業試驗所農報 (Journal of the Taiwan Agricultural Research Institute, Taipei), vol. 2, no. 1, 1948, p. 25',
+				'https://archive.org/details/tari-scholars-123456789-15476/page/n26',
+				'半年六册，改收臺幣五百元'
+			)
+		],
+		note: 'The amount is written 臺幣 (Taiwan money), the number, then 元.'
 	}
 };
 

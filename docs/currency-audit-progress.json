@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"uncertain": 103,
-		"verified": 360,
-		"unchecked": 27
+		"uncertain": 99,
+		"verified": 365,
+		"unchecked": 26
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -12993,6 +12993,11 @@
 					"url": "https://archive.org/details/b31481322/page/n9",
 					"written": "£40,468",
 					"quote": "£40,468 7 4 ... £41,028 0 2"
+				},
+				{
+					"url": "https://archive.org/details/b31484530/page/n14",
+					"written": "£5,510",
+					"quote": "during 1962 and 1963 were £5,510 12s. 6d. and £9,919 7s. 6d. respectively"
 				}
 			],
 			"status": "uncertain",
@@ -14057,17 +14062,33 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-TWL:TW$",
+			"id": "symbol:X-TWL:元",
 			"kind": "symbol",
 			"currency": "X-TWL",
 			"country": "TW",
 			"name": "Old Taiwan dollar",
-			"symbol": "TW$",
+			"symbol": "元",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/tari-scholars-123456789-15440/page/n22",
+					"written": "元",
+					"quote": "半年六期，暫收臺幣壹佰貳拾元"
+				},
+				{
+					"url": "https://archive.org/details/tari-scholars-123456789-15458/page/n3",
+					"written": "元",
+					"quote": "預約價：臺幣五百元"
+				},
+				{
+					"url": "https://archive.org/details/tari-scholars-123456789-15476/page/n26",
+					"written": "元",
+					"quote": "半年六册，改收臺幣五百元"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -16248,7 +16269,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/acp0143.1896.001.umich.edu/page/n5",
@@ -16259,9 +16280,14 @@
 					"url": "https://archive.org/details/reportsdecision07courgoog/page/n9",
 					"written": "$50",
 					"quote": "in the sum of $50 for costs to accrue"
+				},
+				{
+					"url": "https://archive.org/details/catalogueloanex01assogoog/page/n4",
+					"written": "$15,000",
+					"quote": "will cost about $15,000"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -16538,7 +16564,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/riquezaminerald00gambgoog/page/n35",
@@ -16549,9 +16575,14 @@
 					"url": "https://archive.org/details/crnicasdebucara00garcgoog/page/n174",
 					"written": "$ 20,",
 					"quote": "fué de $ 20, cobrados por comisión sobre el valor de unas letras"
+				},
+				{
+					"url": "https://archive.org/details/floradecolombia1cort/page/n305",
+					"written": "$ 3",
+					"quote": "á $ 3 el ejemplar"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17169,7 +17200,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/bolebiarna8121930guat/page/n1",
@@ -17180,9 +17211,14 @@
 					"url": "https://archive.org/details/larepblicadehon00censgoog/page/n54",
 					"written": "$ 4.00",
 					"quote": "es de $ 4.00 para los terrenos de primera clase"
+				},
+				{
+					"url": "https://archive.org/details/guiadehonduras00somo/page/n43",
+					"written": "$ 3.147.940.00",
+					"quote": "las rentas de la República fueron $ 3.147.940.00 plata"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17314,7 +17350,7 @@
 			"symbol": "V.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/memoriaquelacom01unkngoog/page/n15",
@@ -17325,9 +17361,14 @@
 					"url": "https://archive.org/details/ordenanzasresolu00vene/page/n204",
 					"written": "V.",
 					"quote": "V 80,"
+				},
+				{
+					"url": "https://archive.org/details/documentosparala00guzm/page/n252",
+					"written": "V. 13,43",
+					"quote": "La del Clero montante á V. 13,43 c."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17539,12 +17580,17 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/historyoftowncou00hard/page/n496",
 					"written": "£40",
 					"quote": "to be sold to the retailer at £40 the tun"
+				},
+				{
+					"url": "https://archive.org/details/statisticalsurv06socigoog/page/n287",
+					"written": "£.7",
+					"quote": "Thatching and straw … £.7 19 3"
 				}
 			],
 			"status": "uncertain",
@@ -17757,7 +17803,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/tentativaetymolo03ferr/page/n458",
@@ -17768,9 +17814,14 @@
 					"url": "https://archive.org/details/opovoportuguezn00braggoog/page/n263",
 					"written": "20$",
 					"quote": "contar de ouro no valor 20$000 réis"
+				},
+				{
+					"url": "https://archive.org/details/catalogodalivra00silvgoog/page/n414",
+					"written": "1$",
+					"quote": "Em papel commum in-8.º por assignatura … 1$500"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -18746,7 +18797,7 @@
 			"written_instead": {
 				"hours": [
 					{
-						"url": "https://archive.org/details/letterpresscris00unkngoog",
+						"url": "https://archive.org/details/letterpresscris00unkngoog/page/n121",
 						"written": "5 hours",
 						"quote": "Labour Notes. … 5 hours—value 6d. per hour … 10 hours"
 					}
@@ -18915,7 +18966,7 @@
 					"quote": "2 PESOS"
 				},
 				{
-					"url": "https://archive.org/details/elementosdegeogr00angu",
+					"url": "https://archive.org/details/elementosdegeogr00angu/page/n25",
 					"written": "PESOS",
 					"quote": "La de 300,000 pesos fuertes, representados en papel moneda"
 				}
@@ -18955,9 +19006,14 @@
 			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://archive.org/details/leyeselsalva00elsguat",
+					"url": "https://archive.org/details/leyeselsalva00elsguat/page/n592",
 					"written": "8 reales",
 					"quote": "Reducir á 8 reales el valor de dichos pasaportes"
+				},
+				{
+					"url": "https://archive.org/details/leyeselsalva00elsguat/page/n282",
+					"written": "4 reales",
+					"quote": "la suma de 762$ 4 reales"
 				}
 			],
 			"status": "uncertain",
@@ -18975,7 +19031,7 @@
 			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://archive.org/details/bub_gb_KyG3qNGBAAYC",
+					"url": "https://archive.org/details/bub_gb_KyG3qNGBAAYC/page/n33",
 					"written": "lire",
 					"quote": "Un fondo di lire italiane 2,100,000 pari a lire toscane 2,500,000"
 				}
@@ -18995,7 +19051,7 @@
 			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000",
+					"url": "https://archive.org/details/TO0E041810_TO0324_PNI-2788_000000/page/n117",
 					"written": "ll. 25.",
 					"quote": "moltiplicato il secondo ll. 25. 13. 4. nel terzo 27"
 				}
@@ -19015,7 +19071,7 @@
 			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://archive.org/details/officeauthorityo00webb",
+					"url": "https://archive.org/details/officeauthorityo00webb/page/n24",
 					"written": "500 lb.",
 					"quote": "or 500 lb. Tobacco, and Costs … on Penalty of 1000 lb. Tobacco"
 				}
@@ -19024,7 +19080,7 @@
 			"written_instead": {
 				"lbs.": [
 					{
-						"url": "https://archive.org/details/actsofassemblyno00virg",
+						"url": "https://archive.org/details/actsofassemblyno00virg/page/n536",
 						"written": "2000 lbs.",
 						"quote": "upon Pain of forfeiting 2000 lbs. of Tobacco"
 					}
@@ -19043,7 +19099,7 @@
 			"publishers": 1,
 			"examples": [
 				{
-					"url": "https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727",
+					"url": "https://archive.org/details/bim_eighteenth-century_a-compleat-collection-of_maryland_1727/page/n29",
 					"written": "1000 l. Tobacco",
 					"quote": "On pain of 1000 l. Tobacco."
 				}
