@@ -199,7 +199,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-158](#r-158) | England’s harvest-year and calendar-year prices, 1499–1769                       | P3  | done       | Claude Code |                                              |
 | [R-159](#r-159) | Australia’s prices, 1850–1900                                                    | P3  | done       |             |                                              |
 | [R-160](#r-160) | Cuba’s prices in banknote pesos, 1872–97                                         | P3  | done       |             |                                              |
-| [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | open       |             |                                              |
+| [R-161](#r-161) | Australia’s prices, 1818–50                                                      | P3  | done       | Claude Code |                                              |
 | [R-162](#r-162) | Transnistria’s rouble, from 1994                                                 | P3  | open       |             |                                              |
 | [R-163](#r-163) | First review of the register of sensitive subjects                               | P3  | open       |             |                                              |
 | [R-164](#r-164) | England’s prices, 1661–1750: which index                                         | P3  | open       |             |                                              |
