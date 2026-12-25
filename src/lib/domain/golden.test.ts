@@ -5713,7 +5713,9 @@ describe('golden: M5 exit, the spec’s reference conversions', () => {
 			expect(Math.abs((ours * revision) / boe - 1), `${year}`).toBeLessThan(0.15);
 		}
 		near(amount(run(1, 'GBP', 1700, 'GBP', 2016)), BOE_2016[1700]!, 0.1);
-		expect(run(1, 'GBP', 1700, 'GBP', 2016)).toMatchObject({ tier: 'B' });
+		// Allen's index by Clio Infra's rates, C to 1770 (R-164; the user, 2026-12-25).
+		expect(run(1, 'GBP', 1700, 'GBP', 2016)).toMatchObject({ tier: 'C' });
+		expect(run(1, 'GBP', 1800, 'GBP', 2016)).toMatchObject({ tier: 'B' });
 	});
 
 	it('converts a guilder of 1600 into pounds by their silver, between Wikipedia’s 1583 and 1618 values', () => {
