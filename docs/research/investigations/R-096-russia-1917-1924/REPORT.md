@@ -107,5 +107,6 @@ public domain). Read from the page images; transcription in [data/pogrebetsky-ye
   the author says understate it: 200 in January, 800 in March, 2,000 in April, 4,000 in May, 10,000 in June, 15,000 in
   July, 80,000 in August, 100,000 in September (the market gave over 150,000). The Amur notes ("kuksinki") fell with
   them.
-- **Still to read in it:** Chita's (Semenov's) notes, Harbin's 1920 table of the yen in the old notes
+- **Chita's and the Far Eastern Republic's notes:** read in full and added on 2026-12-25 ([quotations](data/far-east-roubles-1920-1921.csv)).
+- **Still to read in it:** Harbin's 1920 table of the yen in the old notes
   (romanovskie, kerenki), and gold prices for 1916–1919 (chapter IV, Sakhalin).

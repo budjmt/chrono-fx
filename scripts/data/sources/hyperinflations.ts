@@ -28,6 +28,7 @@ import {
 } from './older-inflations.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
+import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
 import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
 
 export type { CuratedRates };
@@ -404,6 +405,9 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		prices: RU_MONTHLY_PRICES,
 		rates: RU_MONTHLY_RATES
 	},
+	// Rates by month and no price index at all (R-096): Pogrebetsky (1924).
+	{ economy: 'RU-ZB', years: [1920, 1920], rates: [CHITA_MONTHLY] },
+	{ economy: 'RU-DV', years: [1920, 1921], rates: FER_MONTHLY },
 	{
 		economy: 'YU',
 		years: [1987, 1994],

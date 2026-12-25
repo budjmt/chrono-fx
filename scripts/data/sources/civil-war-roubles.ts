@@ -6,8 +6,8 @@
  * (derived). Evidence and what was searched: docs/research/investigations/R-096-russia-1917-1924/.
  *
  * Left out on purpose: the karbovanets of 1920, whose only figure is a nominal official one (5 to
- * the Polish mark); the notes of Chita and of the Far Eastern Republic, whose quotations are few
- * and pass through silver or gold.
+ * the Polish mark). The notes of Chita and of the Far Eastern Republic are in
+ * far-east-roubles.ts.
  */
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { citeText, doc, read, type Citation } from '../cite.js';

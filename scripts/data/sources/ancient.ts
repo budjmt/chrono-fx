@@ -52,6 +52,7 @@ import {
 	westIndiesSeries
 } from './mccusker.js';
 import { SOUTH_RUSSIA, UKRAINE_1919 } from './civil-war-roubles.js';
+import { FAR_EAST_SERIES } from './far-east-roubles.js';
 import { GUADELOUPE_CARRIED } from './guadeloupe-carried.js';
 import {
 	DELHI_STANDARDS,
@@ -15220,6 +15221,7 @@ function huiziAnchors(): AncientAnchor[] {
 export const ANCIENT_FX: AncientSeries[] = [
 	SOUTH_RUSSIA,
 	UKRAINE_1919,
+	...FAR_EAST_SERIES,
 	GUADELOUPE_CARRIED,
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },

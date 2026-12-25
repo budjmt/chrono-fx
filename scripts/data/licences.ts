@@ -523,7 +523,12 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	oldInUs(1918, 'lineage-santodomingocoun00scho'),
 	oldInUs(1919, 'event-cannan-1919-intro'),
 	oldInUs(1922, 'event-subercaseaux-1922'),
-	oldInUs(1924, 'lineage-pogrebetsky-1924', 'lineage-zarya-vostoka-1924-525'),
+	oldInUs(
+		1924,
+		'lineage-pogrebetsky-1924',
+		'lineage-denezhnoeobraschenieidenezhnyeznakidaln24',
+		'lineage-zarya-vostoka-1924-525'
+	),
 	oldInUs(1925, 'lineage-yurovsky-1925', 'reichsamt-1925'),
 	oldInUs(1928, 'lineage-pt-dg-165-1928'),
 	oldInUs(1930, 'lineage-harris-1930'),

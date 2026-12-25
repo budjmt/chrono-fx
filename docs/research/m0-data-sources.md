@@ -3762,6 +3762,18 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
 - **Left as they are:** Lithuania's 1923 (10.05 litai, from two months; Norway's yearbooks would give 10.2 or 10.4), and Uruguay's change of basis in 1945, from the League's rate to the exporters' average.
 - **Not checked again:** Romania 1917–18, Luxembourg 1941 and Serbia 1920.
 
+## Chita, the Far Eastern Republic and Biafra (2026-12-25, R-096, R-097)
+
+- **Source for the two roubles:** Pogrebetsky (1924), from the page images; public domain. Quotations by date in
+  [far-east-roubles-1920-1921.csv](investigations/R-096-russia-1917-1924/data/far-east-roubles-1920-1921.csv). The OCR text misreads several figures (3 to 5.5 dayans as "8-х до 9,5", p. 234), and the book itself
+  prints "June" for July once, and "July" for June and for August; the order of the entries settles each (inference).
+- **`X-RUC`, Chita, 1920:** notes of the State Bank's Chita branch for Ataman Semenov's government, 18 February to 17 August 1920. The Chamber of Commerce's market quotations in gold roubles, April to 13 August.
+- **`X-RUF`, the Far Eastern Republic, 1920–21:** October 1920 through the Chinese silver dollar at Blagoveshchensk; January to July 1921 in small silver coin at Chita (p. 300), over the month's price of the gold rouble in that coin (p. 303);
+  August from the author's statement. Before 1921 the republic's own market at Verkhneudinsk has no figure.
+- **To the dollar by gold:** 0.774234 g to the rouble and 1.504632 g to the dollar (derived). Years are means of months, E, as anchors in gold with their ranges. Months are D, or E where they rest on one place or a statement.
+- **Months without prices:** until now a month needed a price index. An economy listed in `HYPERINFLATIONS` with rates and no prices now gets a period of high inflation with those months (`buildMonthly`). Only these two use it.
+  November and December 1920, inside the republic's span but without a quotation, take the year's rate, and the step says so.
+
 ## North Korea's markets (2026-12-25, R-008, R-021)
 
 - **Sources:** Lee, Nam and Choi, [_Market Price System in North Korea_](https://www.kdi.re.kr/research/reportView?pub_no=18854) (KDI Research Monograph 2024-06; read from a copy in the user's cache), marked

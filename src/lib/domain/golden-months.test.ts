@@ -103,6 +103,32 @@ describe('golden: months', () => {
 		expect(run(1, 'X-SUA@1922-04', 'USD@1922', 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Chita and the Far Eastern Republic 1920–21, rates without prices (Pogrebetsky 1924; R-096, 2026-12-25)', () => {
+		const at = (id: string, when: string) => run(1, `USD@${when}`, `${id}@${when}`, 'cti');
+		// Roubles to the gold rouble, taken to the dollar by their gold.
+		const gold = 1.504632 / 0.774234;
+		for (const [id, when, perGoldRouble, tier] of [
+			['X-RUC', '1920-04', 375, 'D'],
+			['X-RUC', '1920-05', 1650, 'D'],
+			['X-RUC', '1920-06', 6200, 'D'],
+			['X-RUC', '1920-07', 22_083.3, 'D'],
+			['X-RUC', '1920-08', 39_444.4, 'D'],
+			['X-RUF', '1920-10', 1408.57, 'E'],
+			['X-RUF', '1921-01', 16_442.3, 'D'],
+			['X-RUF', '1921-04', 41_621.6, 'D'],
+			['X-RUF', '1921-06', 116_667, 'D'],
+			['X-RUF', '1921-08', 100_000, 'E']
+		] as const) {
+			near(amount(at(id, when)), perGoldRouble * gold, 1e-4);
+			expect(at(id, when), `${id} ${when}`).toMatchObject({ tier });
+		}
+		// The year is the mean of its months.
+		near(amount(at('X-RUC', '1920')), 13_950.6 * gold, 1e-3);
+		near(amount(at('X-RUF', '1921')), 59_925.3 * gold, 1e-3);
+		// No prices, so an amount doesn't carry to another year.
+		expect(run(1, 'X-RUF@1920', 'X-RUF@1921').ok).toBe(false);
+	});
+
 	it('Austria and Hungary 1919–20, months through Zurich (R-014, 2026-12-24)', () => {
 		const at = (id: string, when: string) => run(1, `USD@${when}`, `${id}@${when}`, 'cti');
 		for (const [id, when, perDollar] of [

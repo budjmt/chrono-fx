@@ -1958,9 +1958,12 @@ the White governments' notes.
   Ukraine's karbovanets (`X-UAN`): 1918 at 1⅓ marks, C; 1919 at 65 to the gold rouble, E, though Vienna (about 68 to the pound, March) and Odesa (10–12 to the dollar, autumn) put it higher; 1920 empty,
   the one figure, 5 to the Polish mark, being official. North Russia (`X-RUN`): 40 to the pound, 1918–19, B. South Russia (`X-RUV`): about 700 to the pound in 1919 and 26,400 in 1920 (5,000–100,000), E.
   Primorye (`X-RUP`): 78.26 to the yen, June to September 1920, D. The Caucasus (`X-XTR`) 1919: 400 to the pound, D. Georgia (`X-GEA`, 1919–1923): 1,150 to the pound in 1920, D; its end is from Wikipedia, "Georgian maneti".
-- **Left out, with their evidence** ([data](investigations/R-096-russia-1917-1924/data/2026-12-24-white-governments.csv)): Chita's rouble, 1920 (Pogrebetsky, per gold rouble: 350–400 in early April,
-  p. 257; up to 1,300 and 2,000 in May, p. 260; up to 5,000 in early June, p. 262); the Far Eastern Republic's, 1921 (pp. 299–300: 1,000 roubles in small silver from 15 kopecks on 10 January to 4 on
-  30 July, silver at 2.50 then 3.30 to the gold rouble). No rate found for Armenia's or Azerbaijan's. Unread: Martos (1972), Hnatyshak (1973), FRUS 1919 Russia on the south. Lead: Tiflis, 1923, the dollar at 820,000
+- **2026-12-25, Claude Code** (commit `R-096: …`): Chita's rouble (`X-RUC`, 1920) and the Far Eastern Republic's (`X-RUF`, 1920–21), by month, from Pogrebetsky's page images
+  ([every quotation](investigations/R-096-russia-1917-1924/data/far-east-roubles-1920-1921.csv); `sources/far-east-roubles.ts`). To the gold rouble: Chita 375 in April 1920 to 39,444 in August (13,951 for the year);
+  the republic 1,409 in October 1920 (Blagoveshchensk, through the Chinese silver dollar), then 16,442 in January 1921 to 116,667 in June and 100,000 in August (59,925 for the year). Years E, months D (October 1920
+  and August 1921 E). The months show without a price index ([m0](m0-data-sources.md#chita-the-far-eastern-republic-and-biafra-2026-12-25-r-096-r-097)). Dates: the republic's notes from the exchange of 1 July 1920 (100 Siberian to 1),
+  equal to Soviet notes from 4 September; coin lawful again on 16 May 1921; the notes worthless by the start of 1922. Remains: no quotation found for July–September or November–December 1920, nor for Chita in February–March. Unread leads: Petin on the republic's issues of 1920 (Новейшая история России, 2012, at CEEOL); Harbin's exchange bulletins; _Commerce Reports_. Web searches of 2026-12-25 found no other rate.
+- **Still left out:** No rate found for Armenia's or Azerbaijan's. Unread: Martos (1972), Hnatyshak (1973), FRUS 1919 Russia on the south. Lead: Tiflis, 1923, the dollar at 820,000
   Transcaucasian roubles on 31 March and 1,350,000 on 17 April.
 
 <a id="r-097"></a>

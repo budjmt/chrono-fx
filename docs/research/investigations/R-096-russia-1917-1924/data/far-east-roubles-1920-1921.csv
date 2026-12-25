@@ -1,0 +1,63 @@
+currency,date,low,high,unit,market,page,used,note
+X-RUC,1920-04-early,350,400,roubles per gold rouble,Chita,257,yes,"Siberian notes at 175-200 the same days"
+X-RUC,1920-05-first half,1300,1300,roubles per gold rouble,Chita,260,yes,
+X-RUC,1920-05-end,2000,2000,roubles per gold rouble,Chita,260,yes,
+X-RUC,1920-05-14,400,450,roubles per rouble of small silver,Chita,260,no,co-operatives' memorandum
+X-RUC,1920-06-first half,5000,5000,roubles per gold rouble,Chita,262,yes,
+X-RUC,1920-06-24,5000,5000,roubles per yen,Chita,263,no,said at the meeting of 25 June: yesterday
+X-RUC,1920-06-25,10000,10000,roubles per yen,Chita,263,no,said at the meeting of 25 June: today
+X-RUC,1920-06-26,5800,5800,roubles per gold rouble,Chita,263,yes,the yen at 7000
+X-RUC,1920-06-end,7800,7800,roubles per gold rouble,Chita,265,yes,"printed ""July rate"", 5000 in mid-month and 7800 at its end; June by the sequence (inference)"
+X-RUC,1920-07-15,14000,14000,roubles per gold rouble,Chita,265,yes,single deals at 20000
+X-RUC,1920-07-18/20,13000,15000,roubles per gold rouble,Chita,265,yes,
+X-RUC,1920-07-21/22,18000,20000,roubles per gold rouble,Chita,265,yes,
+X-RUC,1920-07-23/24,20500,22000,roubles per gold rouble,Chita,265,yes,
+X-RUC,1920-07-25,30000,30000,roubles per yen,Chita,265,no,
+X-RUC,1920-07-25,33000,33000,roubles per gold rouble,Chita,266,yes,"printed ""25 June""; July by the sequence (inference)"
+X-RUC,1920-07-28,34000,34000,roubles per gold rouble,Chita,266-267,yes,banks 30000; yen 29000
+X-RUC,1920-07-29,25000,29000,roubles per gold rouble,Chita,267,yes,banks 26000; yen 25000
+X-RUC,1920-07-30,19000,22000,roubles per gold rouble,Chita,267,yes,banks 20000; yen 19000
+X-RUC,1920-07-31,16000,16000,roubles per gold rouble,Chita,267,yes,banks 17000; yen 16000
+X-RUC,1920-08-01,16000,16000,roubles per gold rouble,Chita,267,yes,
+X-RUC,1920-08-02,14000,14000,roubles per gold rouble,Chita,267,yes,banks 15000; yen 14000
+X-RUC,1920-08-03,13000,13000,roubles per gold rouble,Chita (banks),267,no,yen 12000
+X-RUC,1920-08-04,12000,12000,roubles per gold rouble,Chita,267,yes,banks 13000; yen 12000
+X-RUC,1920-08-05,13000,13000,roubles per gold rouble,Chita (banks),267,no,yen 12000
+X-RUC,1920-08-06,13000,13000,roubles per gold rouble,Chita (banks),267,no,
+X-RUC,1920-08-07,20000,20000,roubles per gold rouble,Chita,267,yes,banks 12000; the last day of their buying
+X-RUC,1920-08-09,39000,41000,roubles per gold rouble,Chita,267,yes,"printed ""July"" from here to the 13th; August by the sequence (inference)"
+X-RUC,1920-08-10,41000,42000,roubles per gold rouble,Chita,267,yes,
+X-RUC,1920-08-11,44000,46000,roubles per gold rouble,Chita,267,yes,
+X-RUC,1920-08-12,58000,80000,roubles per gold rouble,Chita,267,yes,
+X-RUC,1920-08-13,95000,100000,roubles per gold rouble,Chita,267,yes,
+X-RUC,1920-08-14 on,60000,60000,roubles per yen or gold rouble,government offices,268,no,the Chamber stopped quoting them
+X-RUF,1920-09-20,50,50,roubles per silver dollar (dayan),Blagoveshchensk (official),226,no,not kept by the market
+X-RUF,1920-10-early,700,3000,roubles per silver dollar (dayan),Blagoveshchensk,226-227,yes,"700, 900, 1000, 1500, 2000, 2500, 3000 within a few days; 3 to 5.5 dayans to 5 gold roubles (p. 234; the OCR text has 8 to 9.5)"
+X-RUF,1921-01-10,0.15,0.15,roubles of small silver per 1000,Chita,300,yes,small silver at 2.50 to the gold rouble (p. 299); the month 2.85 (p. 303)
+X-RUF,1921-01-17,0.17,0.17,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-01-27,0.20,0.20,roubles of small silver per 1000,Chita,300,yes,small silver at 3.30 (p. 299)
+X-RUF,1921-02-01,0.18,0.18,roubles of small silver per 1000,Chita,300,yes,month 3.35
+X-RUF,1921-02-07,0.17,0.17,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-02-28,0.13,0.13,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-03-08,0.13,0.13,roubles of small silver per 1000,Chita,300,yes,month 3.45
+X-RUF,1921-03-15,0.11,0.11,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-03-22,0.10,0.10,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-04-01,0.11,0.11,roubles of small silver per 1000,Chita,300,yes,month 3.85
+X-RUF,1921-04-15,0.09,0.09,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-04-22,0.09,0.09,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-04-28,0.08,0.08,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-05-04,0.08,0.08,roubles of small silver per 1000,Chita,300,yes,month 3.60
+X-RUF,1921-05-16,0.06,0.06,roubles of small silver per 1000,Chita,300,yes,official 0.05 from this day (p. 301)
+X-RUF,1921-05-22,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-05-31,0.03,0.03,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-06-01,0.02,0.02,roubles of small silver per 1000,Chita,300,yes,month 3.50
+X-RUF,1921-06-07,0.02,0.02,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-06-16,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-06-30,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-07-01,0.03,0.03,roubles of small silver per 1000,Chita,300,yes,month 3.05
+X-RUF,1921-07-07,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-07-13,0.03,0.03,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-07-20,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-07-30,0.04,0.04,roubles of small silver per 1000,Chita,300,yes,
+X-RUF,1921-08,0.01,0.01,gold roubles per 1000,Chita,301,yes,author's statement
+X-RUF,1921-09-24,0.03,0.03,roubles of small silver per 1000,government offices,301,no,repeated 20 December 1921

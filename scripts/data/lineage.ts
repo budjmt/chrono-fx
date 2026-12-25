@@ -37,6 +37,7 @@ import {
 	read
 } from './cite.js';
 import { NORTH_OLD } from './sources/civil-war-roubles.js';
+import { CHITA_LAW, FER_EXCHANGE, FER_SOVIET } from './sources/far-east-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 import { PRB_CHRONOLOGY_1994, PRB_CHRONOLOGY_2001 } from './sources/transnistria.js';
 
@@ -3648,6 +3649,21 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The law of 5 June 1920 exchanged Siberian notes at 200 to the new rouble. Each converts by its own value, not through this link.'
+	}),
+	link('X-RUS', 'X-RUC', '1920-02-18', 1, 'B', {
+		...OFFICIAL('X-RUS → X-RUC', CHITA_LAW),
+		informational: true,
+		note: 'Ataman Semenov’s order made the Chita notes pass equally with the Siberian ones. It “remained only on paper”: the market took them at half the value from the start. Each converts by its own value, not through this link.'
+	}),
+	link('X-RUS', 'X-RUF', '1920-07-01', 100, 'B', {
+		...OFFICIAL('X-RUS → X-RUF', FER_EXCHANGE),
+		informational: true,
+		note: 'The Far Eastern Republic exchanged Siberian notes at 100 to its rouble from 1 July 1920 at Verkhneudinsk, for ten days. In the Amur region, from 20 September, Siberian and local notes were exchanged at 1,000 to one. Each converts by its own value, not through this link.'
+	}),
+	link('X-RUE', 'X-RUF', '1920-09-04', 1, 'B', {
+		...OFFICIAL('X-RUE → X-RUF', FER_SOVIET),
+		informational: true,
+		note: 'Under an agreement of 4 September 1920 Soviet Russia’s notes passed equally with the republic’s. The market at Chita paid more for the Soviet notes in 1921, in May nearly six times as much. Each converts by its own value, not through this link.'
 	}),
 	link('X-XTR', 'X-GEA', '1919', 1, 'C', {
 		...WIKI('Georgian maneti', '2026-12-24'),

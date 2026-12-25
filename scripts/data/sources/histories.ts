@@ -6,6 +6,14 @@
  * where a footnote mark or some words are left out.
  */
 import { bechhofer, NORTH_FORTY, NORTH_KOPECKS, PRIMORYE_1920 } from './civil-war-roubles.js';
+import {
+	CHITA_APRIL,
+	CHITA_BARRED,
+	CHITA_LAW,
+	FER_END,
+	FER_EXCHANGE,
+	FER_SOVIET
+} from './far-east-roubles.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -619,6 +627,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-RUP',
 		excerpts: [ru(PRIMORYE_1920)]
+	},
+	{
+		id: 'X-RUC',
+		excerpts: [ru(CHITA_LAW), ru(CHITA_APRIL), ru(CHITA_BARRED)]
+	},
+	{
+		id: 'X-RUF',
+		excerpts: [ru(FER_EXCHANGE), ru(FER_SOVIET), ru(FER_END)]
 	},
 	{
 		// R-079 (2026-12-17): the occupation currencies of R-095, from their articles.

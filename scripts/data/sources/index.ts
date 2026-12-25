@@ -4949,7 +4949,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'pogrebetsky-1924': {
 		id: 'pogrebetsky-1924',
-		name: 'Pogrebetsky, Money and notes of the Russian Far East, 1914–1924 (Harbin, 1924): the yen in Siberian and Primorye roubles',
+		name: 'Pogrebetsky, Money and notes of the Russian Far East, 1914–1924 (Harbin, 1924): the yen in Siberian and Primorye roubles, and gold in Chita’s and the Far Eastern Republic’s',
 		url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
 		license: 'Public domain (published 1924)',
 		ref: {
@@ -4958,7 +4958,8 @@ export const SOURCES: Record<string, Source> = {
 			date: '1924',
 			title:
 				'Denezhnoe obrashchenie i denezhnye znaki Dal’nego Vostoka za period voiny i revoliutsii (1914–1924)',
-			detail: 'the yen in Siberian notes, pp. 30 and 124; in Primorye’s, pp. 125 and 128',
+			detail:
+				'the yen in Siberian notes, pp. 30 and 124; in Primorye’s, pp. 125 and 128; Chita’s, pp. 257–267; the Far Eastern Republic’s, pp. 226–227, 234, 300, 301 and 303',
 			publisher: 'Harbin',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24'

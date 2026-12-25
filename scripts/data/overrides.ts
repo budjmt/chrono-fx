@@ -4745,6 +4745,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: '1,000 roubles note of the High Command of the Armed Forces of South Russia, 1919'
 	},
+	'X-RUC': {
+		file: 'Chita State Bank Branch Ataman Semyonov 100 rubles emergency note (1920) - Lyuban Museum.jpg',
+		shape: 'note',
+		alt: '100 roubles note of the State Bank’s Chita branch, 1920'
+	},
+	'X-RUF': {
+		file: '1000 roubles Far Eastern Republic front.png',
+		shape: 'note',
+		alt: '1,000 roubles note of the Far Eastern Republic, 1920'
+	},
 	'X-RUP': {
 		file: 'Russia-Far East Provisional Government-1920-Banknote-1-Obverse.png',
 		shape: 'note',
@@ -6556,6 +6566,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Armed Forces of South Russia 10000 rubles treasury note (1919) - Lyuban Museum.jpg',
 			shape: 'note',
 			alt: '10,000 roubles note of the Armed Forces of South Russia, 1919'
+		}
+	],
+	'X-RUF': [
+		{
+			file: '1000 roubles Far Eastern Republic back.png',
+			shape: 'note',
+			alt: '1,000 roubles note of the Far Eastern Republic, 1920, the back'
+		},
+		{
+			file: '3 roubles Far Eastern Republic front.png',
+			shape: 'note',
+			alt: '3 roubles note of the Far Eastern Republic, 1920, with its arms: a sheaf, an anchor and a pick'
 		}
 	],
 	'X-RUP': [
@@ -20987,6 +21009,25 @@ export const CITED_SYMBOLS: Record<
 			'WEENS RUBLIS'
 		),
 		note: 'The note’s own name for the unit, in capitals as printed: “weens rublis”, one ruble in the spelling of the time.'
+	},
+	// R-096
+	'X-RUC': {
+		symbol: 'РУБЛЕЙ',
+		cite: read(
+			'State Bank, Chita branch, 100-rouble note, 1920; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Chita_State_Bank_Branch_Ataman_Semyonov_100_rubles_emergency_note_(1920)_-_Lyuban_Museum.jpg',
+			'СТО РУБЛЕЙ'
+		),
+		note: 'The note’s own word for the unit, in capitals as printed: “a hundred roubles”.'
+	},
+	'X-RUF': {
+		symbol: 'РУБЛЕЙ',
+		cite: read(
+			'Far Eastern Republic, 1,000-rouble state credit note, 1920, back; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1000_roubles_Far_Eastern_Republic_back.png',
+			'ТЫСЯЧА РУБЛЕЙ'
+		),
+		note: 'The note’s own word for the unit, in capitals as printed: “a thousand roubles”.'
 	},
 	// R-057
 	'X-RUP': {

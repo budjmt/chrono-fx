@@ -367,7 +367,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Kolchak’s Siberian rouble, 1919–1920: the yen’s price in it by month in Vladivostok, through the notes’ collapse, as a Harbin economist recorded it in 1924; and the Primorye rouble’s that replaced it, June to September 1920. The year’s mean through the yen.'
+			'Kolchak’s Siberian rouble, 1919–1920: the yen’s price in it by month in Vladivostok, through the notes’ collapse, as a Harbin economist recorded it in 1924; and the Primorye rouble’s that replaced it, June to September 1920. The year’s mean through the yen. Also the notes of Chita, April to August 1920, and of the Far Eastern Republic, October 1920 and January to August 1921, by month against the gold rouble.'
 	},
 	'slave-trade-evidence-1790': {
 		group: 'fx',

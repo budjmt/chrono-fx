@@ -10,6 +10,7 @@
  * China's yuan), there is no link.
  */
 import { bechhofer, NORTH_FORTY } from './sources/civil-war-roubles.js';
+import { CHITA_LAW, FER_EXCHANGE } from './sources/far-east-roubles.js';
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -3764,6 +3765,44 @@ export const OLDER: OlderCurrency[] = [
 			'5-го июня 1920 года Временным Правительством Дальнего Востока был принят закон',
 			'менивались за 200 рублей—1 рубль новыми знаками'
 		])
+	},
+	{
+		id: 'X-RUC',
+		name: 'Chita rouble',
+		aliases: [
+			'golubki',
+			'голубки',
+			'воробьи',
+			'Semenov',
+			'Semyonov',
+			'Transbaikalia',
+			'Забайкалье',
+			'Чита'
+		],
+		issuers: ['RU'],
+		region: 'asia',
+		years: [1920, 1920],
+		economy: 'RU-ZB',
+		cite: CHITA_LAW
+	},
+	{
+		id: 'X-RUF',
+		name: 'Far Eastern Republic rouble',
+		aliases: [
+			'buferka',
+			'буферка',
+			'буферки',
+			'Verkhneudinsk',
+			'Chita',
+			'Blagoveshchensk',
+			'Дальневосточная республика',
+			'ДВР'
+		],
+		issuers: ['RU'],
+		region: 'asia',
+		years: [1920, 1921],
+		economy: 'RU-DV',
+		cite: FER_EXCHANGE
 	},
 	{
 		id: 'X-GEA',

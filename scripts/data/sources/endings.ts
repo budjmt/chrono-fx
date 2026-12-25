@@ -5,6 +5,7 @@
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
+import { CHITA_BARRED, FER_END } from './far-east-roubles.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -114,6 +115,16 @@ export const ENDINGS: Ending[] = [
 				'ствовало на кредитные билеты своего выпуска'
 			])
 		]
+	},
+	{
+		id: 'X-RUC',
+		text: 'Nothing was exchanged for it. The last notes were put out on 17 August 1920, and the Far Eastern Republic barred Semenov’s notes by its law of 15 November 1920.',
+		cites: [CHITA_BARRED]
+	},
+	{
+		id: 'X-RUF',
+		text: 'Nothing was exchanged for it, and no law ended it. Coin was made lawful again on 16 May 1921, people stopped taking the paper, and by the start of 1922 it was worth nothing. Prices were then in gold roubles and silver coin.',
+		cites: [FER_END]
 	}
 ];
 

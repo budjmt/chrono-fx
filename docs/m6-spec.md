@@ -404,6 +404,8 @@ more in paper pounds.
   (Germany, Yugoslavia, Zimbabwe, Hungary), with page references.
 - `pnpm data:history` writes `core/monthly.json` too (`scripts/data/monthly.ts`), and adds episodes and
   their months to `history.json`.
+- An economy listed in `HYPERINFLATIONS` with rates but no price index at all (Chita and the Far Eastern Republic,
+  1920–21, R-096) is an episode too, with months for its exchange rates only.
 - Only episode years are kept: 83 KB, 26 KB compressed, for 45 economies and 74 currencies.
 - Source errors in single months are corrected in `FX_MONTH_FIXES` and `CPI_MONTH_FIXES`, with the reason,
   and the yearly rates they had spoilt are recomputed.

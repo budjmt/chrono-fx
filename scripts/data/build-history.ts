@@ -1424,6 +1424,20 @@ function buildMonthly(
 	];
 	for (const ep of episodes) {
 		const e = ep.economy;
+		if (!cpiPoints.has(e)) {
+			// No price index at all, only a paper money's rates while it collapsed (R-096).
+			const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap((h) => h.rates ?? []);
+			const ms = curated.flatMap((r) => [...r.values.keys()]).sort((a, b) => a - b);
+			ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
+			for (const { currency, source, values, tier, note } of curated) {
+				const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
+				for (const [m, value] of values)
+					out.set(m, { value, source, tier, ...(note ? { note } : {}) });
+				fxOut.set(currency, out);
+			}
+			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only, ${ms.length} months`);
+			continue;
+		}
 		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap((h) => h.rates ?? []);
 		const scaled = scalePrices(ep, cpiPoints.get(e)!, prices.get(e) ?? []);
 		if (scaled) {
@@ -1565,6 +1579,8 @@ const OWN_NAMES: Record<string, string> = {
 	'RU-NO': 'North Russia, 1918–1919',
 	'RU-SO': 'South Russia, 1919–1920',
 	'RU-PR': 'Primorye, 1920',
+	'RU-ZB': 'Transbaikalia, 1920',
+	'RU-DV': 'the Far Eastern Republic, 1920–1921',
 	'GE-DR': 'Georgia, 1919–1923',
 	'US-CON': 'Revolutionary Philadelphia',
 	'ID-OCC': 'Japanese-occupied Java',
@@ -3351,6 +3367,9 @@ async function main() {
 			}
 		}
 	}
+
+	for (const { economy, years, rates } of HYPERINFLATIONS)
+		if (rates && !cpiPoints.has(economy)) episodes.push({ economy, from: years[0], to: years[1] });
 
 	// Extreme moves no cited event explains are rated D (curation.ts).
 	const unexplained: string[] = [];
