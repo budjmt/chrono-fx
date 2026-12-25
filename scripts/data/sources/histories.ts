@@ -4054,7 +4054,23 @@ export const HISTORIES: History[] = [
 					'https://nbs.rs/en/novac-i-placanja/numizmatika_str/istorijat-novca/',
 					'Those were silver and copper coins, modelled upon those minted by contemporary Byzantine emperors.'
 				)
-			)
+			),
+			// The document of 1214 counts in perpers, not dinars.
+			en(
+				read(
+					'Serbian coins, “Medieval Serbian coins” (2010)',
+					'https://serbiancoins.blogspot.com/2010/11/medieval-serbian-coins-period-of.html',
+					'The earliest written record of a Serbian unit currency dates from the time of Stefan the First-crowned (1196-1228). A document dated 1214 mentions payment of 140 Slavonian perperi of Dubrovnik weight'
+				)
+			),
+			{
+				lang: 'la',
+				cite: read(
+					'Smičiklas, T., ed. (1905). Codex diplomaticus regni Croatiae, Dalmatiae et Slavoniae, vol. III. Zagreb, no. 120, p. 187',
+					'https://archive.org/details/codex-diplomaticus-vi-1908.',
+					'yperperos Schlavinie (!) ad pondus Ragusii centum quadraginta'
+				)
+			}
 		]
 	},
 	{

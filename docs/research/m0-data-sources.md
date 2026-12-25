@@ -4123,6 +4123,11 @@ prices are **derived** as value over weight:
   _Financial History Review_ 15 (2008), behind a paywall; it would check these.
 - **Medieval Serbian dinar** (`X-RSM`): still starts in 1276. The National Bank of Serbia has the name in documents of late 1214, and Radoslav
   (1227–34) as the first king to strike coins, on Byzantine models. No dinar of those years has a known weight. Its passage is now quoted.
+  **The document of 1214** is a debt note written at Dyrrachium (Durrës) on 5 December, third indiction, for 140 "yperperos Schlavinie (!) ad
+  pondus Ragusii", owed by one citizen of Ragusa to another (Smičiklas, _Codex diplomaticus_ III, 1905, no. 120, pp. 187–188, read in archive.org's
+  text, not the page image). It is printed as 1215, but was copied at Ragusa on 15 November 1215 and the indiction is 1214's; the editor notes the
+  year may read "quarto". It names no dinar: the perper was a money of account. That "Schlavinia" means Serbia is the numismatists' reading.
+  Perpers of 12 dinars, and the first dinars late in Uroš I's reign (1243–76), are from two collectors' pages on Serbian coins.
 
 ### The Java rupee and the Genevan franc (2026-12-25)
 
