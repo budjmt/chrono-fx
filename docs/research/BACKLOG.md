@@ -513,6 +513,21 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
 - **Colombia 1902, in coin:** needs prices in silver or gold for 1901–03, from newspapers or archives.
 - **Proposed status:** `blocked`, on those two.
 
+**Fourth search, 2026-12-25, Claude Code** (commits `R-007: …`). Both moves now have an answer.
+
+- **Cuba 1932: real, now C.** Cuba's own customs figures, given by the Canadian Trade Commissioner in Havana (_Commercial Intelligence Journal_), have dried cod at 13.76 cents a kilo in 1931 and 9.44 in 1932, −31%, and onions
+  at $33.84 a tonne and $25.97, −23% (**derived**, before duty). The index falls 22.5%. The figures, pages and other prices are in [m0-data-sources.md](m0-data-sources.md#cubas-food-in-1932-and-colombias-prices-in-coin-2026-12-25-r-007).
+  This is a check on two foods, not a second index.
+- **Colombia 1902, in coin: Clio Infra's fall is replaced.** To 1899 its “coin” prices are Pardo's paper index, a year early. For 1901–04 it follows a database whose own source is not stated, and nothing found agrees with it. The coin's prices for 1886–1904 are now Pardo's
+  index divided by the paper pesos to a silver peso (**derived**): C, and D from 1899. They rise 77% in 1902. The one other series, a farm's food ration in Antioquia, falls 3% in coin that year, so 1902 stays at D.
+- **Searched for Cuba, with no price series:** _Problems of the New Cuba_ (1935; prices for 1933–34 only, pp. 78 and 80), _The Agriculture of Cuba_ (1942), the _Commerce Yearbook_ 1930, _The Foreign Trade of Latin America_, part II, section 18 (1940; “Price and quantum indexes of Cuban
+  imports are not available”, p. 35), _Estadística_ 1943, vol. IX of the _Historia de la Nación Cubana_, Le Riverend, Devereux and Ward's appendix, and Dye. The _Diario de la Marina_ at the Digital Library of the Caribbean has April 1930 and then nothing until 1947.
+- **Would settle more, for the user to fetch.** All are for loan only or behind a bot check:
+  - Cuba, a second index: [Wallich, _Monetary Problems of an Export Economy_](https://archive.org/details/monetaryproblems0000unse_q1d9) (1950), [_Un estudio sobre Cuba_](https://archive.org/details/unestudiosobrecu0000grup) (1963) and [Schroeder, _Cuba: A Handbook of Historical
+    Statistics_](https://archive.org/details/cubahandbookofhi0000schr) (1982), their tables of prices, 1929–35; Alienes Urosa, _Características fundamentales de la economía cubana_ (1950, no copy online found), its price index for real income; and Zanetti and García Álvarez (1976), p. 433, for how the index was made.
+  - Colombia, 1900–04: the “country notes” of the Oxford Latin American Economic History Database, for its price index before 1923; and Bogotá's newspapers of 1901–03, which the Banco de la República's digital library closes to automated reading.
+- **Proposed status:** ready to close, if a derived D for Colombia's war years is enough.
+
 <a id="r-008"></a>
 
 ### R-008 · Market rates for currencies quoted only officially today

@@ -4,7 +4,7 @@
  * How each was checked: docs/research/m0-data-sources.md, "A second search for prices".
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, read, type Citation } from '../cite.js';
+import { book, citeText, doc, read, type Citation } from '../cite.js';
 import { CUBA_NOTES } from './cuba-notes.js';
 import type { YearbookCpi } from './un-yearbooks.js';
 
@@ -153,8 +153,20 @@ export function greeceBefore1914(base: Points): void {
  * Food in Cuba, 1903–1957, 1883–86 = 100: Zanetti and García Álvarez's index (1976, p. 433), as Santamaría prints it on
  * his own base (read from the page images). Clio Infra's Cuban rates come from it: they repeat its changes to a point in
  * 1904–34 and 1937–57. The table has 1935 and 1936 too, so the two runs are one. Its authors don't say how it was made
- * (Santamaría, p. 341). Its fall in 1932 is 22.5%, on which nothing independent was found.
+ * (Santamaría, p. 341).
+ *
+ * Its fall in 1932 is 22.5%. Cuba's own customs figures, as the Canadian Trade Commissioner in Havana gives them, bear it out (all
+ * derived, before duty): dried cod 13.76 cents a kilo in 1931, 9.44 in 1932 (−31%) and 9.17 in 1933 (Norway's alone −29%); onions
+ * $33.84 a tonne and $25.97 (−23%). Home-grown potatoes, meat, milk and fish were getting cheaper too (docs/research/m0-data-sources.md).
  */
+export const CUBA_COD_1932: Citation = doc('cij-1934-1', [
+	'dried codfish and dried hake during the last three calendar years',
+	'Total 8,233,062 1,132,523 5,556,442 524,797 4,490,413 411,888'
+]);
+const CUBA_ONIONS_1932: Citation = doc('cij-1933-2', [
+	'year 1932 amounted to 7,558 tons valued at $196,295',
+	'During 1931, 7,750 tons valued at $262,288 were imported'
+]);
 const CUBA_FOOD = [
 	72.4, 76.7, 79.3, 81.2, 80.9, 85.2, 85.5, 80.1, 79.3, 78.5, 81.9, 82.5, 80.8, 84.8, 92.6, 108.5,
 	110.8, 120.2, 119.5, 101.4, 104.2, 105.7, 104.6, 104.9, 102.4, 98.8, 99.3, 96.2, 90.3, 70.0, 60.2,
@@ -163,17 +175,20 @@ const CUBA_FOOD = [
 ];
 const SANTAMARIA = book('santamaria-2000', 376, 'Zanetti y García Álvarez (1976), p. 433');
 export const CUBA_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = CUBA_FOOD.map(
-	(value, i) => ({
-		year: 1903 + i,
-		value,
-		tier: 'C',
-		note: `Food prices only. The authors of the index don’t say how they made it. No source links these prices to later ones, so they can only be compared with each other. ${citeText(SANTAMARIA)}`
-	})
+	(value, i) => {
+		const year = 1903 + i;
+		return {
+			year,
+			value,
+			tier: 'C',
+			note: `Food prices only. The authors of the index don’t say how they made it. No source links these prices to later ones, so they can only be compared with each other.${year === 1932 ? ' Cuba’s import figures bear out the fall: a kilo of dried cod cost 31% less than in 1931, and onions 23% less (derived).' : ''} ${citeText(SANTAMARIA)}`
+		};
+	}
 );
 
 /**
  * Colombia's paper peso, 1886–1905: Pardo's index of some goods' prices, 1896 = 100 (Meisel, appendix 2, read from the
- * page image). The coin's prices, in Clio Infra, are Colombia's own (CO). From 1899 to 1905 these rise 59 times,
+ * page image). The coin's prices are Colombia's own (CO; colombia-coin.ts). From 1899 to 1905 these rise 59 times,
  * the dollar 23 times, and a farm labourer's wage in the same paper 28 times (his index 2; all derived).
  */
 export const CO_PAPER = 'CO-PAP';
@@ -232,6 +247,7 @@ export const SECOND_PASS_CITES: { label: string; cite: Citation }[] = [
 		)
 	},
 	{ label: 'CPI CU 1903–1957 (Santamaría)', cite: SANTAMARIA },
+	{ label: 'CPI CU 1932 (onions)', cite: CUBA_ONIONS_1932 },
 	{
 		label: 'CPI CU 1903–1957 (how it was made)',
 		cite: book('santamaria-2000', 341, 'los autores no detallan cómo fue')

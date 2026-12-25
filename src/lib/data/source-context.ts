@@ -2753,17 +2753,17 @@ export const CONTEXT: Record<
 	'santamaria-2000': {
 		group: 'prices',
 		tier: 'C',
-		tierNote:
-			'D for 1896 and 1897, when the war’s notes passed beside gold and silver, and for 1932, whose fall nothing independent confirms.',
+		tierNote: 'D for 1896 and 1897, when the war’s notes passed beside gold and silver.',
 		context:
 			'Prices in Cuba from 1872 to 1897, from what institutions and wholesalers paid for 32 goods: Santamaría’s own index, in gold pesos, turned here into the bank notes people used until 1892. Then food prices from 1903 to 1957: an index by Zanetti and García Álvarez, printed by Santamaría. They don’t say how they made it. Clio Infra’s rates for Cuba repeat it, without 1903, 1935 and 1936.'
 	},
 	'meisel-1994': {
 		group: 'prices',
 		tier: 'C',
-		tierNote: 'D from 1900, when paper prices soared and the sources differ.',
+		tierNote:
+			'D for the war: from 1899 in coin and 1900 in paper, when paper prices soared and the sources differ.',
 		context:
-			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso only; the coin has other prices.'
+			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso, and to 1904 for the silver peso, divided by what a silver peso was worth in paper.'
 	},
 	'buscemi-ridolfi-2026': {
 		group: 'prices',

@@ -8354,7 +8354,8 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(1, 'CUP', 1904, 'CUP', 1957, 'itc')), 207.3 / 76.7, 1e-4);
 		near(amount(run(1, 'CUP', 1934, 'CUP', 1936, 'itc')), 75.4 / 75, 1e-4);
 		near(at('CU', 1932).change, 70 / 90.3 - 1, 1e-4);
-		expect(at('CU', 1932).tier).toBe('D');
+		// Cuba's customs figures: dried cod down 31% and onions 23% (2026-12-25).
+		expect(at('CU', 1932).tier).toBe('C');
 	});
 
 	it('gives Cuba’s prices of 1872–97 in the money of the time (R-160)', () => {
@@ -8385,8 +8386,25 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		const war = run(1, 'X-COB', 1899, 'X-COB', 1902, 'itc');
 		near(amount(war), 1672 / 101.3, 1e-4); // was 0.8, on the coin's prices
 		expect(war).toMatchObject({ tier: 'D' });
-		// The coin keeps its own.
-		near(amount(run(1, 'COP', 1898, 'COP', 1907, 'itc')), 0.0044 / 0.0025, 0.03);
+	});
+
+	it('gives Colombia’s coin peso Pardo’s prices at the coin’s rate, 1886–1904 (R-007)', () => {
+		const c = history.cpi.CO!;
+		const at = (y: number) => c.values[y - c.start]!;
+		// 103.25 in paper at 3.005 / 2.215 paper pesos to the silver one; the peso of 1905 is gold, at 100.04.
+		near(at(1886) / at(1898), 65.58 / (1.438 / 1.187) / (103.25 / (3.005 / 2.215)), 1e-4);
+		near(at(1898) / at(1905), 103.25 / (3.005 / 2.215) / (6020.13 / (104.741 / 1.047)), 1e-4);
+		// 1,672 in paper at 28.6 to the silver peso, against 400 at 12.2: up 77%, where Clio Infra has −29%.
+		near(at(1902) / at(1901), 1.775, 0.005);
+		expect([1886, 1898, 1899, 1904, 1905].map((y) => tierAt(c, y))).toEqual([
+			'C',
+			'C',
+			'D',
+			'D',
+			'C'
+		]);
+		// Clio Infra's 53.56% for 1881 is 1882's.
+		near(at(1882) / at(1881), 1.5356, 1e-3);
 	});
 
 	it('takes official inflation for Nicaragua 1961–1999 and Uganda 1992–1993 (R-115)', () => {
@@ -8689,10 +8707,6 @@ describe('golden: prices from yearbooks and national offices (2026-12-24)', () =
 		near(at('CN', 1912)! / at('CN', 1911)!, 388.387 / 369.172, 1e-5);
 		expect([tier('CN', 1912), place('CN', 1912)]).toEqual(['D', 'Beijing']);
 		expect(tier('CN', 1913)).toBe('C');
-	});
-
-	it('doubts the fall in Colombia’s prices in 1902 (R-007)', () => {
-		expect(tier('CO', 1902)).toBe('D');
 	});
 
 	it('has the Cape’s prices a year later than Clio Infra (R-007)', () => {

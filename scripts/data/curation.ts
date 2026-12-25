@@ -69,6 +69,7 @@ import {
 	COLOMBIA_1930,
 	EAST_GERMANY_1951,
 	SIAM_FOOD,
+	CUBA_COD_1932,
 	SIAM_RICE_1931,
 	SIAM_RICE_EXPORTS,
 	VENEZUELA_1921
@@ -1268,7 +1269,7 @@ const COLOMBIA_PESO: Record<number, string> = {
 	1870: '1.043'
 };
 /** Paper pesos of the Banco Nacional per US dollar (the same). */
-const COLOMBIA_PAPER: Record<number, string> = {
+export const COLOMBIA_PAPER: Record<number, string> = {
 	1886: '1.438',
 	1887: '1.819',
 	1888: '2.087',
@@ -1304,7 +1305,7 @@ const COLOMBIA_SILVER_FALLING: Record<number, string> = {
 	1885: '1.145'
 };
 /** Silver pesos of 0.900 per US dollar, once the paper had parted from them (the same). */
-const COLOMBIA_SILVER: Record<number, string> = {
+export const COLOMBIA_SILVER: Record<number, string> = {
 	1886: '1.187',
 	1887: '1.330',
 	1888: '1.324',
@@ -10780,18 +10781,6 @@ export const CPI_DOUBTS: {
 	why: string;
 	cite: Citation;
 }[] = [
-	// R-007. Meisel, table 3.2: 318% by Pardo's index, 262.5% by a labourer's daily wage.
-	{
-		economy: 'CO',
-		years: [1902, 1902],
-		tier: 'D',
-		why: 'Clio Infra has prices falling 29% in 1902, during the Thousand Days’ War. An index for Bogotá, in paper pesos, has them rising 318% that year. This series is probably in coin, so it can’t be checked against that, and the fall is unconfirmed. The paper peso has that index as its own prices.',
-		cite: book(
-			'meisel-1994',
-			167,
-			'el año en que los precios subieron más fue 1902, cuando se elevaron en 318%'
-		)
-	},
 	// R-007: ours, from rice and cloth, is 3.55 times 1915 in 1919 and 1.33 times in 1920; the yearbook's
 	// foods, weighted, are 2.35 and 1.28 times. So 1919's level is in doubt, and 1920's agrees.
 	{
@@ -11038,6 +11027,8 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	'cpi.TH:1931': SIAM_RICE_1931,
 	'cpi.VE:1921': VENEZUELA_1921,
 	'cpi.DD:1951': EAST_GERMANY_1951,
+	// Ours falls 22.5%; dried cod, by Cuba's customs figures, 31% (sources/second-pass-prices.ts).
+	'cpi.CU:1932': CUBA_COD_1932,
 	'cpi.CO:1921': COLOMBIA_1921,
 	'cpi.CO:1930': COLOMBIA_1930,
 	// Dominican paper: 7 to the silver peso in October 1867, 400 in May 1868, when nobody took it.

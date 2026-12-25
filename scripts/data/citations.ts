@@ -90,6 +90,7 @@ import { ENDED_PIECES_CITES } from './sources/ended-coins-and-notes.js';
 import { ENDING_CITES } from './sources/endings.js';
 import { CZECH_CITES } from './sources/czech-prices.js';
 import { CITY_CITES } from './sources/city-prices.js';
+import { CO_COIN_CITES } from './sources/colombia-coin.js';
 import { SECOND_PASS_CITES } from './sources/second-pass-prices.js';
 import { ROMANIA_CITES } from './sources/state-prices.js';
 import { UNUSED_CITES } from './sources/unused.js';
@@ -272,6 +273,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...CITY_CITES,
 		...SECOND_PASS_CITES,
+		...CO_COIN_CITES,
 		...ROMANIA_CITES,
 		...CZECH_CITES,
 		...UNUSED_CITES,

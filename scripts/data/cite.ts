@@ -1334,6 +1334,19 @@ export const DOCS: Record<
 		url: 'https://www.gutenberg.org/ebooks/27676',
 		text: 'https://mirrors.xmission.com/gutenberg/2/7/6/7/27676/27676-0.txt'
 	},
+	// R-007: the Canadian Trade Commissioner in Havana, on what Cuba imported and paid.
+	'cij-1934-1': {
+		citation:
+			'Department of Trade and Commerce, Canada (1934). Commercial Intelligence Journal, no. 1581, 19 May 1934, p. 833',
+		url: 'https://archive.org/details/commercialinte1934p1cana',
+		text: 'https://archive.org/download/commercialinte1934p1cana/commercialinte1934p1cana_djvu.txt'
+	},
+	'cij-1933-2': {
+		citation:
+			'Department of Trade and Commerce, Canada (1933). Commercial Intelligence Journal, no. 1545, 9 September 1933, p. 428',
+		url: 'https://archive.org/details/commercialinte1933p2cana',
+		text: 'https://archive.org/download/commercialinte1933p2cana/commercialinte1933p2cana_djvu.txt'
+	},
 	'brooke-1916': {
 		citation:
 			'Brooke, G. C. (1916). A catalogue of English coins in the British Museum: The Norman kings (Vol. 1). British Museum',
@@ -8138,6 +8151,14 @@ export const BOOKS = {
 		url: 'https://publicaciones.asobancaria.com/wp-content/uploads/Libros/8/ENSAYOS%20DE%20HISTORIA%20MONETARIA%20Y%20BANCARIA%20DE%20COLOMBIA%201994.pdf',
 		file: '.cache/books/sanchez-1994.pdf',
 		offset: 10
+	},
+	// R-007: what a coffee farm in Antioquia paid for its workers' food, 1896–1918. Open access, CC BY-NC-ND 4.0.
+	'palacios-2009': {
+		citation:
+			'Palacios, M. (2009). El café en Colombia, 1850–1970: una historia económica, social y política (4th ed.). México: El Colegio de México',
+		url: 'https://archive.org/details/el-cafe-en-colombiab-1850-1970',
+		file: '.cache/books/palacios-2009.pdf',
+		offset: 2
 	},
 	// R-020: scans of the UN's surveys and yearbooks. The figures were read on the page images.
 	'un-wes-1955': {

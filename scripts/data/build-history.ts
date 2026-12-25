@@ -232,6 +232,7 @@ import {
 	CUBA_PRICES,
 	CUBA_PRICES_BEFORE_1898
 } from './sources/second-pass-prices.js';
+import { CO_1905_NOTE, CO_COIN_PRICES, CO_COIN_TO } from './sources/colombia-coin.js';
 import { CLIO_MOVED, GB_LONDON, IE_DROPPED, movedYears, redated } from './sources/clio-redated.js';
 import { redatedTurkey, TR_MOVED, TR_NOTE } from './sources/turkey-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
@@ -3105,6 +3106,27 @@ async function main() {
 			splits.push(CUBA_PRICES[0]!.year, Math.min(...base.keys()));
 			for (const { year, value, tier, note } of [...CUBA_PRICES_BEFORE_1898, ...CUBA_PRICES])
 				base.set(year, { value, source: 'santamaria-2000', tier, note });
+		}
+		// Colombia's prices in coin, 1886–1904: Pardo's index in paper at the coin's rate, joined at 1905, in place of Clio's
+		// rates (R-007); the years before keep Clio's, rescaled to the new 1886.
+		if (e === 'CO') {
+			const [first, last] = [CO_COIN_PRICES[0]!, CO_COIN_PRICES.at(-1)!];
+			const p1905 = base.get(CO_COIN_TO)!;
+			const old = base.get(first.year)!.value;
+			for (const { year, value, tier, note } of CO_COIN_PRICES)
+				if (year < CO_COIN_TO)
+					base.set(year, {
+						value: (p1905.value * value) / last.value,
+						source: 'meisel-1994',
+						tier,
+						note
+					});
+			const k = base.get(first.year)!.value / old;
+			for (const [y, p] of base) if (y < first.year) base.set(y, { ...p, value: p.value * k });
+			base.set(CO_COIN_TO, {
+				...p1905,
+				note: [p1905.note, CO_1905_NOTE].filter(Boolean).join(' ')
+			});
 		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(

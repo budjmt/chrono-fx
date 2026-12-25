@@ -17,6 +17,9 @@
  *   through 1661–1759 (0.85 to 0.92, and 0.2 to 0.3 in the same year) and in the same year from 1761: both are then by
  *   calendar year. The rate for 1760 (−0.4%) has no place between them and is left out.
  *
+ * - Colombia 1881–85, a year early (R-007; inferred): the next rates of the same run, 1886–99, are Pardo's printed changes for
+ *   1887–1900 (sources/colombia-coin.ts, which takes their place).
+ *
  * Checked and left: Chile 1928–39 (rates of December on December, not used here), and Ecuador, whose rates fit
  * no lag to 1959 (CLIO_REPLACED in stale-cpi.ts).
  *
@@ -69,6 +72,12 @@ export const CLIO_MOVED: Record<string, ClioMoved> = {
 		by: -1,
 		first: 20.01,
 		note: `Clio Infra’s rates for 1943–1948 are moved one year earlier: the UN’s index for Santo Domingo shows each of them a year before Clio Infra does (${UN_1955}, table 155, p. 446).`
+	},
+	CO: {
+		years: [1881, 1885],
+		by: 1,
+		first: 53.56,
+		note: 'Clio Infra’s rates for 1881–1885 are moved one year later. The rates that follow them, for 1886–1899, repeat the changes of Pardo’s index a year early, so these are taken to be early too (inferred).'
 	}
 };
 

@@ -4023,6 +4023,32 @@ Single figures for currencies whose market rate appears only in reports and the 
   19.5 for 2023–25, C: "На протяжении нескольких предыдущих лет доллар продавался примерно по 19,50 маната" (the same article). 2016 stays official, as no figure was found.
   - **Lost by it:** Turkmenistan has no household factor for 2018–21, as its price level comes out too low at the market's rate (as Libya's for 2017).
 
+## Cuba's food in 1932 and Colombia's prices in coin (2026-12-25, R-007)
+
+**Cuba 1932 (now C).** The food index falls from 90.3 to 70.0, −22.5%. The Canadian Trade Commissioner in Havana gives Cuba's customs figures in the _Commercial Intelligence Journal_ (Department of Trade and Commerce, Ottawa; read on the page images, archive.org). Values are before duty, and
+prices are **derived** as value over weight:
+
+| Import                | 1931                                 | 1932                              | 1933                              | Change in 1932 | Source                             |
+| --------------------- | ------------------------------------ | --------------------------------- | --------------------------------- | -------------- | ---------------------------------- |
+| Dried cod (some hake) | 8,233,062 kg, $1,132,523: 13.76 c/kg | 5,556,442 kg, $524,797: 9.44 c/kg | 4,490,413 kg, $411,888: 9.17 c/kg | −31%           | no. 1581, 19 May 1934, p. 833      |
+| – from Norway alone   | 5,046,013 kg, $635,739: 12.60 c/kg   | 3,927,215 kg, $350,957: 8.94 c/kg | 3,071,428 kg, $286,374: 9.32 c/kg | −29%           | the same                           |
+| Onions                | 7,750 t, $262,288: $33.84/t          | 7,558 t, $196,295: $25.97/t       |                                   | −23%           | no. 1545, 9 September 1933, p. 428 |
+
+- **Other prices, from the text layer only:** home-grown Red Bliss potatoes $2.25 per 100 lb in Havana in June 1931, $1.60–1.80 in April 1932; milk down from 15 to 8 cents a quart (November 1932, no first date); “low prices of fresh fish, chickens and other meats” (no. 1522, 1 April 1933,
+  p. 478). In 1934 cod had risen “in sympathy with local fresh fish, poultry, and meats” (no. 1581, p. 834), and the index rises 25% that year.
+- **Against it:** wheat flour was quoted at about $4.20 a bag c.i.f. in both autumns, with a new tax on top from August 1932.
+- **Limits:** two foods, at the port. The index's makers don't say what it is made of, so it may use the same customs figures.
+
+**Colombia in coin, 1886–1904 (C, D from 1899; `sources/colombia-coin.ts`).** Clio Infra's rates are those of the “Reinhart and Rogoff” column in its workbook, and Reinhart's own workbook names Williamson (1999) for 1864–1899 and the Oxford Latin American Economic History Database from 1901.
+
+- **To 1899 they are prices in paper, a year early.** Clio Infra's rates for 1886–1899 are the changes Meisel (1994, table 3.2, p. 164) prints for Pardo's paper index in 1887–1900, to a tenth of a point. The rates for 1881–85 are now moved a year later as well (inferred, from the same run).
+- **For 1901–04** the database's source isn't on its archived pages. Its level hardly moves from 1899 to 1905. Ocampo (in Sánchez 1994) and Meisel (table 3.3, p. 165) both have the real exchange rate peaking in 1900 and falling fast after the war, so prices in coin moved a lot.
+- **Now (derived):** Pardo's index divided by the paper pesos to a silver peso, from the app's own rates (Mejía and Parra-Montoya 2022, p. 140; the coin's silver for 1900–04). Joined to Clio Infra at 1905, when the peso is gold.
+  On Pardo's base: 76.1 in 1898, 54.3, 28.5, 32.9, 58.4, 114.4 and 119.9 in 1904, then 60.2 in gold.
+- **A check:** in dollars, prices rise about 40% from 1896 to 1905. With Clio Infra's rates they nearly tripled.
+- **The other series:** the food ration of the Hacienda Jonás in Antioquia (Palacios 2009, table 10.3, pp. 348–349, by eye; open access, CC BY-NC-ND 4.0), 0.14, 0.23, 1.15, 2.62, 5.33, 7.45 and 7.15 paper pesos in 1899–1905. In coin it doubles in 1901 and falls 3% in 1902, where Pardo's rises
+  16% and 77%. The paper peso went from 42 to 190 to the pound and back to 92 within 1902 (Meisel, appendix 1), so a yearly average can't place the change well. Hence D.
+
 ### The Java rupee and the Genevan franc (2026-12-25)
 
 - **Java rupee** (`X-IDV`, 1747–1816). From 1800, 10.41 g of silver, by a coin of 1803 described as 13.15 g at .792 fine (Heritage Auctions, on Wikimedia Commons), C. Before that 11.44 g, the imported Mughal rupee's silver in Wikipedia, as the first Batavian rupees were of the Surat rupee's weight, D. The tariff of 14 January 1817 (120 duits, against 264 for the Spanish dollar) makes 11.1 g; Kelly (1821, vol. 1, p. 124) prints the same tariff.
