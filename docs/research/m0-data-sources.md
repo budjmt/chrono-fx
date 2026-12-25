@@ -3162,8 +3162,17 @@ Turkey in 1801, which follows the same index: levels for 1801–1914 agree withi
   Malawi, when the market was already about a quarter above the official rate, so 2020–22 come from the exchange bureaux's median cash price in the World Bank's _Malawi Economic Monitor_ of December 2022,
   figure 1.27, p. 34, "RBM telegraphic transfer (TT) and forex bureau cash MWK/US$ rates and spreads through Nov 17": 833.5, 918.9 and 1,264.8 (eleven months), read off
   the coordinates of the vector chart. The official line read the same way gives 809.4 for 2021 (published: 805.9). The report allows non-commercial reuse with attribution. Yemen's and
-  Somalia's World Bank factors already follow the market (Aden: 1,815.6 and 2,103.4 in the survey, 1,819.6 and 2,091.1 in the factor). Not changed:
-  Libya 2015–22, South Sudan 2017–21, Ethiopia and Burundi, whose current rates are official or whose years were settled in R-004.
+  Somalia's World Bank factors already follow the market (Aden: 1,815.6 and 2,103.4 in the survey, 1,819.6 and 2,091.1 in the factor).
+- **Earlier years at the market's rate (2026-12-24, R-008, `market-years.ts`):** each run starts the year after market and official rates were last close. Units per US dollar, C unless prices doubled; all averages are derived but Libya's to 2017.
+  - **Libya 2014–21** (2013: 1.29 against 1.27; 2022: 5.07 against 4.81, left official). 1.72, 3.1, 4.43 and 7.91 for 2014–17, printed on figure 1 of [Masaoud and Almhjobe (2021)](https://sebhau.edu.ly/journal/jopas/article/view/1666), p. 37 (CC BY 4.0), whose collection of
+    them isn't described; then the survey in Tripoli: 6.2092, 4.2758, 5.5875 and 5.0955 (eleven months). The study has 4.5 for 2018, under the survey's lowest month; the survey is used. It also has 1.6 for 2011, the year of the war, not used.
+    The World Bank's 9.2 for 2017 and 4.0 for 2019 (Macro Poverty Outlook, October 2020, p. 164) aren't said to be averages.
+  - **South Sudan 2013–21.** 4.2, 4.6, 12.1 and 54.7 for 2013–16, the monthly line of figure 1 in IMF Country Report 17/73, p. 20; 156, 244, 294 and 396 for 2017–20, the daily line in annex IV of 22/266, p. 46, both read off the PDF's coordinates; the survey for 2021 (484.99;
+    the IMF's line gives 486.5). Check: July-to-June averages of the lines are 4.25, 6.59, 218.9, 249.5, 307.8 and 518.7, against the IMF's 4.3, 6.6 (17/73, p. 5 of the PDF), 220.0, 251.3, 307.6 and 523.0 (21/70 and 21/246, p. 20 of each PDF); 2015/16, when the rate went from about 10 to 50, reads 25.2 against 23.8. The official monthly rates from 2015 are no longer built, as they aren't what the years now show. The market was dearer in 2012 too, but no figure was found.
+  - **Ethiopia 2017–25.** The survey in Addis Ababa: 28.65, 45.29, 56.44, 76.88, 103.38, 118.89 and 152 for 2017 and 2020–25, of 11, 12, 11, 12, 8, 9 and 6 months. For 2018 and 2019, when it has seven and six, the official rate plus 24% and 33%, the means of the
+    monthly premiums in figure 1 of IMF Country Report 25/189, p. 5 (a picture, read to about half a point; its means are 12.4% for 2015, 12.6% for 2016 and 18.5% for 2017). 2025 is January to June only and so too low: the market reached about 180 in November (UNDP, _Quarterly Economic Profile_, June 2026, figure 8).
+  - **Burundi 2015–25** (2014: 1,558 against 1,547). The survey in Gitega to 2023: 1,826.97, 2,337.35, 2,712.61, 2,638.13, 2,958.19, 3,037.5, 3,399.17, 3,366.67 and 4,292.5; then 6,410 and 7,160, the month-ends of figure 5 in IMF Country Report 26/150, p. 34, read off the coordinates. The same line gives 3,391, 3,469 and 4,310 for 2021–23.
+  - The current rates of Ethiopia (B) and Burundi (C) stay official, with notes: 159.6 birr against "close to 180" in May 2026 (UNDP, the same).
 - **Cuba's informal market, 2021–25 (2026-12-24, R-008, `market-years.ts`):** pesos per US dollar. ECLAC: "La cotización promedio para el año (enero-noviembre) en el mercado informal se situó en 212 pesos cubanos por dólar"
   ([Balance Preliminar 2023, Cuba](https://repositorio.cepal.org/server/api/core/bitstreams/bbf882f0-8bb0-4b21-b051-34c664264876/content), p. 2); "cuya cotización promedio para el año 2024 se estimó en 325" (Estudio Económico 2025, Cuba, p. 3; the
   Balance of 2024 had 320 to November); "una cotización promedio de 375 pesos cubanos por dólar entre enero y noviembre" (Balance Preliminar 2025, Cuba, p. 2). 2021 and 2022 are derived, D: (40 + 72) / 2 = 56 and (72 + 170) / 2 = 121, from
@@ -3467,19 +3476,20 @@ this app's indices).
 
 **Which money.** The World Bank doesn't say. Its rate for each year (household spending in local currency over the same in US dollars, or GDP) is
 compared with the app's market rate for the money in use then, and for each money that one became at a fixed ratio. Only a match counts, and
-a second one that is too close rules it out. Most series are stated in today's money throughout: Germany's 1990 in euros,
+a second one that is too close rules it out. Where the app's rate is the market's and the World Bank's the official one, they may differ up to ten times
+(R-008, 2026-12-24), or Libya 2015–20 would be lost. Most series are stated in today's money throughout: Germany's 1990 in euros,
 Turkey's 2004 in new lira, Bulgaria's 2025 in euros though the lev was in use. Those are turned back at the fixed ratio, and the
 explanation says so.
 
-**Left out,** with the reason kept in the file and shown to the reader: a unit that can't be matched (49 years) or checked (36); figures in US
+**Left out,** with the reason kept in the file and shown to the reader: a unit that can't be matched (45 years) or checked (34); figures in US
 dollars for places with their own money (60: Liberia, the Palestinian Territories, Somalia, El Salvador 1990); no record of the money in use
-(18); a price level below 0.15 or above 2.2 times the United States' (20: Myanmar and the early 1990s in Azerbaijan, Armenia and Bulgaria);
+(18); a price level below 0.15 or above 2.2 times the United States' (25: Myanmar, Iraq 1995–2003, the early 1990s in Azerbaijan, Armenia and Bulgaria, and Libya 2017);
 more than three times out of line with GDP's factor (19: Libya before 2002, Congo – Kinshasa before 1999); and years that rest on a step more than 25% away from
 consumer prices (37: Lebanon 2018–20, Sudan 2018–20, Iraq before 2007, Lesotho before 2009). Japan's 2.09 in 1995 is measured, and kept.
 
 The app gives no figure at all for a year left out.
 
-**Result:** 205 places, 6,117 place-years: 512 B, 4,242 C, 1,363 D. 165 places reach 2025. The step check needs a place's own price index;
+**Result:** 205 places, 6,118 place-years: 512 B, 4,242 C, 1,364 D. 165 places reach 2025. The step check needs a place's own price index;
 places without one (Senegal, Montenegro) are checked in the other ways only.
 
 **Checks:** the six reviewed figures of 2021, their reverses and a route through a third place (`src/lib/domain/household.test.ts`); the rules on made-up

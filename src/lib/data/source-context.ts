@@ -2391,11 +2391,41 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar cost on Cuba’s informal market in 2021 and 2022, halfway between the rates at the start and the end of each year. No published average was found.'
 	},
+	'masaoud-almhjobe-2021': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Libya’s parallel market from 2014 to 2017, a yearly average printed on the study’s chart. The study doesn’t say how it was collected. Used because the official rate was far lower.'
+	},
+	'imf-cr-17-73': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on South Sudan’s parallel market from 2013 to 2016, read off a chart in an IMF report. Averages for July to June read the same way agree with those the IMF prints for 2013/14 and 2014/15.'
+	},
+	'imf-cr-22-266': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on South Sudan’s parallel market from 2017 to 2020, read off a chart in an IMF report. Averages for July to June read the same way agree with the IMF’s own within 1%.'
+	},
+	'imf-cr-25-189': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How much more than the official rate a US dollar cost on Ethiopia’s parallel market in 2018 and 2019, from the monthly figures in an IMF chart. Used where the World Food Programme’s survey covers only about half the year.'
+	},
+	'imf-cr-26-150': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Burundi’s parallel market in 2024 and 2025, the average of the month-end figures read off a chart in an IMF report. The survey used for earlier years stops in April 2024.'
+	},
 	'wfp-market-years': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a US dollar cost on the market, averaged over the year from the World Food Programme’s monthly survey: Malawi (Lilongwe) and Sudan (Khartoum) from 2023 to 2025, Libya (Tripoli) from 2023 and South Sudan in 2024 and 2025. Used because today’s rates for these currencies are market rates too, and the official ones were far lower.'
+			'What a US dollar cost on the market, averaged over the year from the World Food Programme’s monthly survey: Malawi (Lilongwe) and Sudan (Khartoum) from 2023 to 2025, Libya (Tripoli) from 2018 but for 2022, South Sudan in 2021, 2024 and 2025, Ethiopia (Addis Ababa) in 2017 and from 2020, and Burundi (Gitega) from 2015 to 2023. Used because the official rates were lower than what people paid.'
 	},
 	'wb-mem-2022': {
 		group: 'fx',

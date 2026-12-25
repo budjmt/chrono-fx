@@ -322,6 +322,11 @@ const SHORT: Record<string, string> = {
 	'xjp-ve': 'xjp.cl',
 	'wfp-market-years': 'the World Food Programme',
 	'wb-mem-2022': 'The World Bank',
+	'masaoud-almhjobe-2021': 'Masaoud and Almhjobe (2021)',
+	'imf-cr-17-73': 'The IMF',
+	'imf-cr-22-266': 'The IMF',
+	'imf-cr-25-189': 'The IMF',
+	'imf-cr-26-150': 'The IMF',
 	'cepal-cub-informal': 'ECLAC',
 	'luis-2023': 'Luis (2023)',
 	'lon-memorandum-1926-pl': 'Poland’s statistical office',
@@ -2074,7 +2079,7 @@ async function main() {
 	// and Venezuela 2011–25.
 	for (const { id, year, ...r } of [...INFLATION_FX, ...VE_PARALLEL_FX])
 		addFx(id, year, { ...r, priority: 0.4 });
-	// The market's yearly averages, where the current rate is a market rate (sources/market-years.ts).
+	// The market's yearly averages, where people paid more than the official rate (sources/market-years.ts).
 	for (const { id, year, ...r } of MARKET_YEARS) addFx(id, year, { ...r, priority: 0.4 });
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.

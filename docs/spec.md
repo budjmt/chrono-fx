@@ -515,7 +515,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   Somalia takes FSNAU and FEWS NET's monthly rate on the same terms (public, with credit), before the official rate at D; it may be up to 100 times the official one, as it was 55 times in October 2026.
 - **One basis for the last years and today (R-008, 2026-12-24):** a currency whose current rate is a market rate takes
   the market's yearly averages for the years before it, back to the year when market and official rates were last close
-  (`market-years.ts`), at C, with the official figure in the note. The World Bank's alternative factor counts as a market
+  (`market-years.ts`), at C, with the official figure in the note. Burundi and Ethiopia take them too, though today's rates for them are official: those carry a note. The World Bank's alternative factor counts as a market
   rate only in the years it follows one (`market-basis.ts`). A test fails if a currency's last year and its current rate
   are on different bases and neither says so. So Venezuela, whose past years are the parallel market's, takes
   the same file's newest daily figure (xjp.cl, CC BY 4.0), bundled like the monthly ones but for 30 days only; after

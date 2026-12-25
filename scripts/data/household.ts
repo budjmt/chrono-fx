@@ -34,6 +34,8 @@ export interface HouseholdInputs {
 	unitsOf: (id: CurrencyId) => { id: CurrencyId; ratio: number }[];
 	/** This app's average market rate, units per US dollar. */
 	rate: (id: CurrencyId, year: Year) => number | undefined;
+	/** Whether that rate is what people paid, where the World Bank's may be the official one (R-008). */
+	isMarket?: (id: CurrencyId, year: Year) => boolean;
 	/** This app's own consumer prices for a place, where it has them (never a neighbour's). */
 	prices: (place: string, year: Year) => number | undefined;
 	/** The place's price index has a break in (from, to]. */
@@ -77,6 +79,8 @@ const FAR = 10;
 const SAME_RATE = 1.1;
 /** Official and market rates can differ this much where no other unit is anywhere near. */
 const SAME_MONEY = 2;
+/** The same, where this app's rate is known to be the market's (Libya 2017: 7.91 against 1.39). */
+const SAME_MONEY_MARKET = 10;
 /** The price level against the United States (factor over market rate). */
 const LEVEL = [0.15, 2.2] as const;
 const GDP_RANGE = 3;
@@ -152,7 +156,8 @@ function unitOf(x: HouseholdInputs, place: string, year: Year, factor: number): 
 	if (off(used, 1) < 1.01 && off(rate, 1) > 1.01 && best.off > SAME_RATE)
 		return { ok: false, reason: 'dollars' };
 	const alone = !next || next.off > best.off * 3;
-	if (best.off > (alone ? SAME_MONEY : SAME_RATE)) return { ok: false, reason: 'unit' };
+	const wide = x.isMarket?.(money, year) ? SAME_MONEY_MARKET : SAME_MONEY;
+	if (best.off > (alone ? wide : SAME_RATE)) return { ok: false, reason: 'unit' };
 	if (next && next.off <= SAME_RATE) return { ok: false, reason: 'unit' };
 	// The factor must be in the unit of that spending: exactly, where another unit is close to it.
 	const ppp = x.spendingPpp.get(k)?.value;

@@ -6416,6 +6416,35 @@ export const BOOKS = {
 		file: '.cache/books/imf-cr-22-92.pdf',
 		offset: 5
 	},
+	// R-008: market rates by the year.
+	'masaoud-almhjobe-2021': {
+		citation:
+			'Masaoud & Almhjobe (2021). The parallel market for foreign exchange: the Libyan dinar against the US dollar. Sebha University Journal of Pure & Applied Sciences, 20(4)',
+		url: 'https://sebhau.edu.ly/journal/jopas/article/view/1666',
+		file: '.cache/books/masaoud-almhjobe-2021.pdf',
+		offset: -32
+	},
+	'imf-cr-17-73': {
+		citation:
+			'International Monetary Fund, Republic of South Sudan: 2016 Article IV Consultation (IMF Country Report No. 17/73)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1773.pdf',
+		file: '.cache/books/imf-cr-17-73.pdf',
+		offset: 5
+	},
+	'imf-cr-22-266': {
+		citation:
+			'International Monetary Fund, Republic of South Sudan: 2022 Article IV Consultation (IMF Country Report No. 22/266)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1ssdea2022001.pdf',
+		file: '.cache/books/imf-cr-22-266.pdf',
+		offset: 5
+	},
+	'imf-cr-26-150': {
+		citation:
+			'International Monetary Fund, Burundi: 2026 Article IV Consultation (IMF Country Report No. 26/150)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1bdiea2026001.pdf',
+		file: '.cache/books/imf-cr-26-150.pdf',
+		offset: 4
+	},
 	'imf-cr-19-153': {
 		citation:
 			'International Monetary Fund, Republic of South Sudan: 2019 Article IV Consultation (IMF Country Report No. 19/153)',

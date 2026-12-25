@@ -8466,54 +8466,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
-			ids: ['BIF'],
-			from: 2025,
-			to: 2025,
-			cite: wiki(
-				'Burundian franc',
-				'dollar was officially quoted at 2800 francs, it was quoted at over 7500 francs in the black market.'
-			)
-		},
-		{
-			// R-004: the World Bank: the parallel dinar fell about 160% in 2015.
-			ids: ['LYD'],
-			from: 2015,
-			to: 2015,
-			cite: doc(
-				'wb-lby-2016-spring',
-				'In the parallel market, the LYD depreciated by around 160 %, due to restrictions on foreign exchange transactions that were implemented by the CBL.'
-			)
-		},
-		{
-			ids: ['LYD'],
-			from: 2016,
-			to: 2016,
-			cite: doc(
-				'herald-lby-2016-10',
-				'while the LYD in the parallel market lost 73 percent of its value due to weak macroeconomic fundamentals and foreign exchange restrictions'
-			)
-		},
-		{
-			// 9.2 dinars to the dollar in 2017 and 4.0 in 2019, against an official rate near 1.4.
-			ids: ['LYD'],
-			from: 2017,
-			to: 2019,
-			cite: book(
-				'wb-mpo-lby-2020',
-				164,
-				'parallel market rates from LD/US$9.2 in 2017 to LD/US$4.0 in 2019'
-			)
-		},
-		{
-			ids: ['LYD'],
-			from: 2020,
-			to: 2020,
-			cite: wiki(
-				'Libyan dinar',
-				'the dinar was devalued to US$1 = LD 4.48 for all transactions following exchange rate unification, closing the gap between the official and black market exchange rates.'
-			)
-		},
-		{
 			ids: ['MMK'],
 			from: 2022,
 			to: 2025,
@@ -8600,48 +8552,18 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'the crisis led to the reestablishment of capital controls in August 2019 and their strengthening during 2020-21'
 			)
 		},
-		// South Sudan: premium about 120% in mid-2018, over 200% in March 2021; the rates converged
-		// from mid-August 2021 and the official rate gave way to a market reference rate. 2022–23,
-		// with the premium below 5% on average (IMF CR 24/160, p. 8), stay A.
-		{
-			ids: ['SSP'],
-			from: 2018,
-			to: 2019,
-			cite: book('imf-cr-19-153', 31, [
-				'The gap between the official (indicative) rate and the parallel market rate remains high',
-				'the premium peaked at about 120 percent in mid-2018'
-			])
-		},
-		{
-			ids: ['SSP'],
-			from: 2020,
-			to: 2021,
-			cite: book('imf-cr-21-246', 5, [
-				'the exchange rate in the parallel market was about 618 SSP/US$, compared to an official exchange rate of about 184 SSP/US$, a premium of over 200 percent',
-				'These reforms have led to convergence of the different exchange rates in the market since mid-August.'
-			])
-		},
-		// Ethiopia: IMF CR 25/189's figure 1 has the monthly premium about 15–40% in 2016–17, under
-		// about 15% before; CR 20/29 (p. 56) gives 10.5% in July 2018 and 36.7% in June 2019. Fiscal-year
-		// averages (July–June) from CR 25/188. 2008–10 are left for a dated comparison (R-004).
+		// Burundi 2015–25, Libya 2014–21, South Sudan 2013–21 and Ethiopia 2017–25 have market rates
+		// (sources/market-years.ts). South Sudan 2022–23, with the premium below 5% on average (IMF CR 24/160,
+		// p. 8), stay A. Ethiopia: the monthly premium in IMF CR 25/189's figure 1 averages 12 to 13% in 2015 and
+		// 2016. 2008–10 are left for a dated comparison (R-004).
 		{
 			ids: ['ETB'],
 			from: 2016,
-			to: 2020,
+			to: 2016,
 			cite: book('imf-cr-25-189', 4, [
 				'the parallel market premium increased steadily from early 2013 to mid-2022',
 				'This widening coincided with acute FX shortages and FX controls.'
 			])
-		},
-		{
-			ids: ['ETB'],
-			from: 2021,
-			to: 2023,
-			cite: book(
-				'imf-cr-25-188',
-				65,
-				'The average parallel market premium rose to 101 percent in 2023/24, up from 78 percent in 2022/23 and 32 percent in 2021/22.'
-			)
 		},
 		{
 			// R-004: the EBRD: 6.6 manats in September 2017, 16–17 in September 2018, against 3.5.

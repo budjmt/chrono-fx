@@ -21,6 +21,7 @@ import type {
 } from '../../src/lib/domain/types.js';
 import { auditPlace, BASES, packPlace, REASONS, runs, type WdiSeries } from './household.js';
 import { EXTRA_PERIODS, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
+import { isMarketRate } from './market-basis.js';
 import { cachedJson } from './sources/fetch.js';
 import { writeDataFile } from './write.js';
 
@@ -178,6 +179,10 @@ async function main() {
 		moneyIn,
 		unitsOf,
 		rate: (id: CurrencyId, y: Year) => pointAt(history.fx[id], y)?.value,
+		isMarket: (id: CurrencyId, y: Year) => {
+			const p = pointAt(history.fx[id], y);
+			return !!p && isMarketRate(id, y, history.sources[p.source]!.id);
+		},
 		prices: (place: string, y: Year) => pointAt(history.cpi[place], y)?.value,
 		priceBreak: (place: string, a: Year, b: Year) =>
 			!!history.cpi[place]?.breaks?.some((y) => y > a && y <= b)

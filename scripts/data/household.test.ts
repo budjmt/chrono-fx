@@ -92,6 +92,14 @@ describe('auditPlace', () => {
 		expect(audit({ money: () => undefined }).excluded[0]!.reason).toBe('money');
 	});
 
+	it('knows the money where ours is the market’s rate and the World Bank’s the official one', () => {
+		const x = inputs({ rate: () => 6 });
+		expect(auditPlace(x, 'XA', 2009, 2022).excluded[0]!.reason).toBe('unit');
+		expect(auditPlace({ ...x, isMarket: () => true }, 'XA', 2009, 2022).excluded).toEqual([]);
+		const far = { ...inputs({ rate: () => 60 }), isMarket: () => true };
+		expect(auditPlace(far, 'XA', 2009, 2022).excluded[0]!.reason).toBe('unit');
+	});
+
 	it('won’t choose between two units it can’t tell apart', () => {
 		const units = {
 			AAA: [

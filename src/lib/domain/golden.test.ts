@@ -6042,11 +6042,13 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		expect(noteAt(uz, 2010)).toMatch(/Country Report No\. 18\/117/);
 	});
 
-	it('Libya 2015–19 and Turkmenistan 2017–19: C, citing the World Bank and the EBRD', () => {
+	it('Turkmenistan 2017–19: C, citing the EBRD; Libya 2014–21 at the market’s rate (R-008)', () => {
 		const ly = fx('LYD');
-		for (const y of [2015, 2016, 2017, 2019, 2020]) expect(segAt(ly, y)[3], `${y}`).toBe('C');
-		for (const y of [2014, 2021]) expect(segAt(ly, y)[3], `${y}`).toBe('A');
-		expect(noteAt(ly, 2018)).toMatch(/LD\/US\$9\.2 in 2017/);
+		for (let y = 2014; y <= 2021; y++) {
+			expect(segAt(ly, y)[3], `${y}`).toBe('C');
+			expect(noteAt(ly, y), `${y}`).toMatch(/^What a dollar cost on .*market/);
+		}
+		for (const y of [2013, 2022]) expect(segAt(ly, y)[3], `${y}`).toBe('A');
 		const tm = fx('TMT');
 		for (const y of [2017, 2018, 2019]) expect(segAt(tm, y)[3], `${y}`).toBe('C');
 		expect(segAt(tm, 2016)[3]).toBe('A');
@@ -6060,17 +6062,13 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 			['NGN', 2023, 645.194],
 			['ARS', 2020, 70.5392],
 			['ARS', 2021, 94.9907],
-			['SSP', 2018, 141.386],
-			['SSP', 2021, 306.355],
-			['ETB', 2016, 21.7315],
-			['ETB', 2023, 54.6009]
+			['ETB', 2016, 21.7315]
 		];
 		for (const [id, y, v] of official) near(at(fx(id), y)!, v, 1e-6);
 		const spans: [string, number, number][] = [
 			['NGN', 2016, 2023],
 			['ARS', 2020, 2021],
-			['SSP', 2018, 2021],
-			['ETB', 2016, 2023]
+			['ETB', 2016, 2016]
 		];
 		for (const [id, from, to] of spans)
 			for (let y = from; y <= to; y++) {

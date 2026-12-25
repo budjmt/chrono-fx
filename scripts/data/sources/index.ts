@@ -6089,6 +6089,81 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1'
 		}
 	},
+	'masaoud-almhjobe-2021': {
+		id: 'masaoud-almhjobe-2021',
+		name: 'Masaoud and Almhjobe (2021), the parallel market for foreign exchange in Libya',
+		url: 'https://sebhau.edu.ly/journal/jopas/article/view/1666',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Masaoud & Almhjobe',
+			date: '2021',
+			title: 'The parallel market for foreign exchange: the Libyan dinar against the US dollar',
+			container: 'Sebha University Journal of Pure & Applied Sciences, 20(4)',
+			detail: 'figure 1, p. 37',
+			url: 'https://sebhau.edu.ly/journal/jopas/article/view/1666'
+		}
+	},
+	'imf-cr-17-73': {
+		id: 'imf-cr-17-73',
+		name: 'IMF, Republic of South Sudan: 2016 Article IV consultation, Country Report 17/73',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1773.pdf',
+		license: 'IMF publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '2017',
+			title: 'Republic of South Sudan: 2016 Article IV consultation',
+			container: 'IMF Country Report No. 17/73',
+			detail: 'figure 1, “Exchange Rates”, p. 20',
+			url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1773.pdf'
+		}
+	},
+	'imf-cr-22-266': {
+		id: 'imf-cr-22-266',
+		name: 'IMF, Republic of South Sudan: 2022 Article IV consultation, Country Report 22/266',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1ssdea2022001.pdf',
+		license: 'IMF publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '2022',
+			title: 'Republic of South Sudan: 2022 Article IV consultation',
+			container: 'IMF Country Report No. 22/266',
+			detail: 'annex IV, “Exchange Rate Developments”, p. 46',
+			url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1ssdea2022001.pdf'
+		}
+	},
+	'imf-cr-25-189': {
+		id: 'imf-cr-25-189',
+		name: 'IMF, The Federal Democratic Republic of Ethiopia: Selected issues, Country Report 25/189',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2025/english/1ethea2025003-source-pdf.pdf',
+		license: 'IMF publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '2025',
+			title: 'The Federal Democratic Republic of Ethiopia: Selected issues',
+			container: 'IMF Country Report No. 25/189',
+			detail: 'figure 1, p. 5',
+			url: 'https://www.imf.org/-/media/files/publications/cr/2025/english/1ethea2025003-source-pdf.pdf'
+		}
+	},
+	'imf-cr-26-150': {
+		id: 'imf-cr-26-150',
+		name: 'IMF, Burundi: 2026 Article IV consultation, Country Report 26/150',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1bdiea2026001.pdf',
+		license: 'IMF publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '2026',
+			title: 'Burundi: 2026 Article IV consultation',
+			container: 'IMF Country Report No. 26/150',
+			detail: 'figure 5, “Parallel BIF/USD EOP”, p. 34',
+			url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1bdiea2026001.pdf'
+		}
+	},
 	'wfp-market-years': {
 		id: 'wfp-market-years',
 		name: 'World Food Programme, food prices (exchange rate, unofficial): yearly averages',
@@ -6099,7 +6174,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'World Food Programme',
 			title: 'Food prices: exchange rate (unofficial)',
 			detail:
-				'Malawi, South Sudan, Sudan and Libya. The yearly averages, and the median where there are several markets, are ChronoFX’s. CC BY 3.0 IGO',
+				'Malawi, South Sudan, Sudan, Libya, Ethiopia and Burundi. The yearly averages, and the median where there are several markets, are ChronoFX’s. CC BY 3.0 IGO',
 			container: 'Humanitarian Data Exchange',
 			url: 'https://data.humdata.org/organization/wfp',
 			retrieved: '2026-12-24'

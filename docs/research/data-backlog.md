@@ -41,8 +41,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     supports. Added 2026-12-09 from IMF and World Bank reports (R-004; m0-data-sources.md): Nigeria 2016–23,
     Argentina 2020–21, South Sudan 2018–21, Ethiopia 2016–23; 2026-12-10 and 11: Uzbekistan 1998–2002 and
     2009–16, Libya 2015–19, Turkmenistan 2017–19; Eritrea 2025 dropped (an unsourced Wikipedia sentence). R-004 is
-    closed. **Not covered:** Argentina 2019 (controls from September only), Ethiopia before 2016 (a premium near the
-    10% threshold, no quotable figure), Turkmenistan 2016 and 2020, Libya before 2015 and Eritrea, for lack of a
+    closed. 2026-12-24 (R-008): Libya 2014–21, South Sudan 2013–21, Ethiopia 2017–25, Burundi 2015–25 and Cuba 2021–25 now have the market's rate itself. **Not covered:** Argentina 2019 (controls from September only), Ethiopia before 2016 (a premium near the
+    10% threshold, no quotable figure), Turkmenistan 2016 and 2020 and Eritrea, for lack of a
     quote. Iran, Lebanon, Syria, Sudan
     and Yemen now use the World Bank's alternative factor (`DEC_YEARS`).
   - **Not in the premium data:** the Soviet bloc (beyond the quoted entries), Iran before 1999 (no
@@ -223,7 +223,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   Ethiopia and Libya: no current quote of a wide gap found. **Sudan done 2026-12-10 (R-008):** the parallel-market
   midpoint from Rate Sudan at C, ahead of the official rate (spec §6.5). **Malawi, Yemen and South Sudan done 2026-12-24 (R-008):** the World
   Food Programme's monthly market rates at C, bundled, for 100 days from their own date. South Sudan's official rate is D and Libya's B, with a note.
-  Still only official: Cuba, North Korea, Eritrea, Turkmenistan, Burma and Burundi.
+  Cuba has the central bank's floating rate, C. Still only official: North Korea, Eritrea, Turkmenistan, Burma, Burundi and Ethiopia (B: about an eighth dearer on the market).
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
   converts first. **Done 2026-12-17 (R-009)** for all but Yemen, where nothing

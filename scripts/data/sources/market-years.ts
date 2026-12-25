@@ -1,13 +1,18 @@
 /**
- * Yearly averages of what a dollar cost on the market, for the currencies whose current rate is a
- * market rate, so that the last years and today are on one basis (R-008). Each run starts at the
- * year after market and official rates were last close:
+ * Yearly averages of what a dollar cost on the market, for currencies whose official rate was not what
+ * people paid (R-008). Each run starts at the year after market and official rates were last close:
  *
  * - The World Food Programme's "Exchange rate (unofficial)", retail: the plain average of the year's
- *   monthly figures, from the markets that `src/lib/data/rates/wfp.ts` reads. Read 2026-12-24.
+ *   monthly figures, from the markets that `src/lib/data/rates/wfp.ts` reads,
+ *   and from Addis Ababa and Gitega. Read 2026-12-24.
  * - Malawi's exchange bureaux before 2023: the median selling price for cash, read off the
  *   coordinates of figure 1.27 of the World Bank's Malawi Economic Monitor of December 2022 (p. 34).
  *   The official rate read the same way averages 809 for 2021, against 805.9 published.
+ * - Libya 2014–17: the yearly averages printed on figure 1 of Masaoud and Almhjobe (2021), p. 37.
+ * - South Sudan 2013–20 and Burundi 2024–25: read off the coordinates of the lines in IMF charts, and
+ *   checked against figures the IMF prints, the official rate read the same way, or the survey.
+ * - Ethiopia 2018–19, when the survey has seven months and six: the official rate raised by the mean of
+ *   the twelve monthly premiums in figure 1 of IMF Country Report 25/189 (p. 5), read off the picture.
  * - Cuba 2023–25: the informal market's yearly average as ECLAC gives it.
  * - Cuba 2021–22: no published average was found, so the mean of the rates at the year's start and end:
  *   40 (Vidal and Luis 2024), 72 and 170 (Luis 2023). elTOQUE's daily line, in
@@ -21,7 +26,12 @@ export const MARKET_YEAR_SOURCES = [
 	'wfp-market-years',
 	'wb-mem-2022',
 	'cepal-cub-informal',
-	'luis-2023'
+	'luis-2023',
+	'masaoud-almhjobe-2021',
+	'imf-cr-17-73',
+	'imf-cr-22-266',
+	'imf-cr-25-189',
+	'imf-cr-26-150'
 ];
 
 /** The figures quoted, and what the charts are where they are read off a line. */
@@ -46,7 +56,16 @@ export const MARKET_YEAR_CITES = [
 	doc('luis-2023', [
 		'the CUP depreciated in the parallel market ending 2021 at CUP 72 = US$ 1',
 		'The parallel market closed 2022 at CUP 170 = US$1'
-	])
+	]),
+	book(
+		'masaoud-almhjobe-2021',
+		33,
+		'Annual data on the average exchange rate in the Libyan parallel market during 1970-2020 were collected and combined.'
+	),
+	book('imf-cr-17-73', 20, ['Parallel market rate', '(South Sudanese Pound per U.S. Dollar)']),
+	book('imf-cr-22-266', 46, 'Exchange Rate Developments: January 2017 – January 2022'),
+	book('imf-cr-25-189', 5, 'Parallel Market Premium'),
+	book('imf-cr-26-150', 34, 'Parallel BIF/USD EOP')
 ].map((cite, i) => ({ label: `Market years ${i}`, cite }));
 
 const n = (x: number) =>
@@ -70,6 +89,23 @@ const bureaux = (value: number, other: Other, months = 'twelve') => ({
 	value,
 	source: 'wb-mem-2022',
 	note: `What a dollar cost in cash at Malawi’s exchange bureaux: the average of ${months} months, read off a World Bank chart to about 5 kwacha. ${official(other)}`
+});
+
+const libya = (value: number, other: Other) => ({
+	value,
+	source: 'masaoud-almhjobe-2021',
+	note: `What a dollar cost on Libya’s parallel market, on average over the year, from a study in Sebha University’s journal. ${official(other)}`
+});
+const chart = (source: string, where: string, value: number, other: Other) => ({
+	value,
+	source,
+	note: `What a dollar cost on the parallel market in ${where}: the year’s average, read off a chart in an IMF report. ${official(other)}`
+});
+/** The official rate raised by the year's mean premium, in per cent. */
+const premium = (rate: number, percent: number) => ({
+	value: Math.round(rate * (1 + percent / 100) * 10) / 10,
+	source: 'imf-cr-25-189',
+	note: `What a dollar cost on the parallel market in Ethiopia: about ${percent}% more than the official rate, the average of the twelve monthly figures in an IMF chart. ${official([rate])}`
 });
 
 /** Cuba's fixed rates: one from January 2021, two from August 2022. */
@@ -104,6 +140,8 @@ const ends = (year: Year, from: number, to: number) =>
 const LILONGWE = 'in Lilongwe';
 const TRIPOLI = 'in Tripoli';
 const KHARTOUM = 'in Khartoum';
+const ADDIS = 'in Addis Ababa';
+const GITEGA = 'in Gitega';
 const SOUTH_SUDAN = 'in South Sudan (the median of the markets surveyed)';
 
 const YEARS: Record<
@@ -119,16 +157,69 @@ const YEARS: Record<
 		2024: survey(LILONGWE, 2966.667, [1736.51, 'un']),
 		2025: survey(LILONGWE, 4058.333, [1750.8, 'wb'])
 	},
-	// 2022: 532 on the market, 534.5 officially. 2023: 943 and 930.
+	// The market was dearer from the first figures there are, 4.2 in 2013 against the fixed 2.95, until the
+	// rates met in August 2021. 2022: 532 on the market, 534.5 officially; 2023: 943 and 930.
+	// The charts' averages for July to June are 4.25, 6.59, 219, 250, 308 and 519 for 2013/14, 2014/15 and
+	// 2017/18 to 2020/21; the IMF prints 4.3, 6.6, 220.0, 251.3, 307.6 and 523.0. Their official lines
+	// average 46.7, 114.0, 141.3, 158.2 and 166.0 for 2016–20, within 0.3% of the World Bank's.
 	SSP: {
+		2013: chart('imf-cr-17-73', 'South Sudan', 4.2, [2.95]),
+		2014: chart('imf-cr-17-73', 'South Sudan', 4.6, [2.95]),
+		2015: chart('imf-cr-17-73', 'South Sudan', 12.1, [3.6]),
+		2016: chart('imf-cr-17-73', 'South Sudan', 54.7, [46.73]),
+		2017: chart('imf-cr-22-266', 'South Sudan', 156, [113.65]),
+		2018: chart('imf-cr-22-266', 'South Sudan', 244, [141.39]),
+		2019: chart('imf-cr-22-266', 'South Sudan', 294, [158]),
+		2020: chart('imf-cr-22-266', 'South Sudan', 396, [165.91]),
+		2021: survey(SOUTH_SUDAN, 484.993, [306.36]),
 		2024: survey(SOUTH_SUDAN, 3182.87, [2163.1]),
 		2025: survey(SOUTH_SUDAN, 5769.142, [3657.33, 'wb'])
 	},
-	// 2022: 5.07 on the market, 4.81 officially. 2015–21 differ too, and keep their notes.
+	// 2013: 1.29 on the market, 1.27 officially. The study's 2018 (4.5) is well under the survey's twelve
+	// months, whose lowest is 4.68; its 2019 and 2020 (4.15 and 5.5) agree within 3%. The survey
+	// starts in June 2017 (8.51 for seven months). 2022: 5.07 on the market, 4.81 officially.
 	LYD: {
+		2014: libya(1.72, [1.27]),
+		2015: libya(3.1, [1.38]),
+		2016: libya(4.43, [1.39]),
+		2017: libya(7.91, [1.39]),
+		2018: survey(TRIPOLI, 6.2092, [1.36]),
+		2019: survey(TRIPOLI, 4.2758, [1.4]),
+		2020: survey(TRIPOLI, 5.5875, [1.39]),
+		2021: survey(TRIPOLI, 5.0955, [4.51], 'eleven (none for December)'),
 		2023: survey(TRIPOLI, 5.3575, [4.81]),
 		2024: survey(TRIPOLI, 6.84, [4.83]),
 		2025: survey(TRIPOLI, 7.3833, [5.3])
+	},
+	// The IMF's chart has the market 12 to 13% over the official rate in 2015 and 2016, and 18.5% in 2017.
+	// For the survey's years to 2023 the chart gives 28.3, 44.4, 56.2, 80.4 and 106.5: within 5% of it. In
+	// 2025 the market went on rising after June, to about 180 in November (UNDP, Quarterly Economic Profile,
+	// June 2026, figure 8).
+	ETB: {
+		2017: survey(ADDIS, 28.6545, [23.87], 'eleven (none for January)'),
+		2018: premium(27.43, 24),
+		2019: premium(29.07, 33),
+		2020: survey(ADDIS, 45.2917, [34.93]),
+		2021: survey(ADDIS, 56.4391, [43.73], 'eleven (none for September)'),
+		2022: survey(ADDIS, 76.875, [51.76]),
+		2023: survey(ADDIS, 103.375, [54.6], 'eight (none for April, May, July or October)'),
+		2024: survey(ADDIS, 118.889, [82.6], 'nine (none for July, October or December)'),
+		2025: survey(ADDIS, 152, [119.46, 'wb'], 'January to June’s six')
+	},
+	// 2014: 1,558 on the market, 1,547 officially. The survey stops in April 2024. The IMF chart's
+	// month-ends average 3,391, 3,469 and 4,310 for 2021–23, within 3.1% of the survey.
+	BIF: {
+		2015: survey(GITEGA, 1826.965, [1571.9]),
+		2016: survey(GITEGA, 2337.353, [1654.63]),
+		2017: survey(GITEGA, 2712.61, [1729.06]),
+		2018: survey(GITEGA, 2638.125, [1782.88]),
+		2019: survey(GITEGA, 2958.194, [1845.62]),
+		2020: survey(GITEGA, 3037.5, [1915.05]),
+		2021: survey(GITEGA, 3399.167, [1975.95]),
+		2022: survey(GITEGA, 3366.667, [2034.31]),
+		2023: survey(GITEGA, 4292.5, [2574.05]),
+		2024: chart('imf-cr-26-150', 'Burundi', 6410, [2885.25]),
+		2025: chart('imf-cr-26-150', 'Burundi', 7160, [2943.14])
 	},
 	// From 2021, when one official rate of 24 replaced the companies' 1 and the exchange offices' 24, which
 	// people had paid until the offices ran out of dollars.

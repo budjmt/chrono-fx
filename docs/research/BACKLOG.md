@@ -506,6 +506,11 @@ the join ([m0-data-sources](m0-data-sources.md), "The market's yearly averages")
 **Cuba, 2026-12-24** (commit `R-008: Cuba…`): the central bank's floating rate, 911 pesos on 10 December, C, for 30 days from its own date. The rates page offers it for use on other sites
 ("Integración para terceros. Publica las tasas en tu sitio"), though the site's general terms ask for permission to copy.
 
+**The years left at the official rate, 2026-12-24** (commit `R-008: Libya, South Sudan…`): Libya 2014–21, South Sudan 2013–21, Ethiopia 2017–25 and Burundi 2015–25 take the market's yearly averages at C, each from the year after market and official
+rates were last close ([m0-data-sources](m0-data-sources.md), "Earlier years at the market's rate"). South Sudan 2012 has no market figure; Ethiopia 2025 has only January to June. FEWS NET's data warehouse refused requests
+(403) on the evening of 24 December, so its series weren't compared, and Somalia's bundled rate may not refresh until it answers.
+Libya 2017 loses its household factor, as its price level comes out at a tenth of the United States'.
+
 **Cuba 2021–25, 2026-12-24** (commit `R-008: Cuba's informal rate…`): 56, 121, 212, 325 and 375 pesos to the dollar in place of the fixed 24, which had made 1,000 pesos $41.67 in 2025 and $1.10 now.
 ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
 year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
@@ -513,8 +518,6 @@ year, D. The second official rate, 120 for the public, is from August 2022 (ECLA
 - **Remains:** Somalia is in, from FEWS NET (commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.
-- **Years left at the official rate,** though the World Food Programme has market figures: Libya 2017–21 (6.21 for 2018, against 1.37), South Sudan 2021 (485, against 306), Ethiopia 2020–25 and Burundi 2010–23 (4,292.5 for 2023).
-  Each needs its start chosen where market and official rates part, and Libya 2015–16 a source.
 
 <a id="r-009"></a>
 
