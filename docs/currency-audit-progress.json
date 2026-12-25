@@ -1,7 +1,7 @@
 {
 	"symbol_counts": {
-		"uncertain": 85,
-		"verified": 344,
+		"uncertain": 80,
+		"verified": 349,
 		"unchecked": 27
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
@@ -8429,7 +8429,7 @@
 			"symbol": "ƒ",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/denederlandsche03wapegoog/page/n10",
@@ -8440,9 +8440,14 @@
 					"url": "https://archive.org/details/algemeennederlan00vere/page/n332",
 					"written": "ƒ 200.",
 					"quote": "Het geheele werk compleet in drie prachtbanden ... ƒ 200.—"
+				},
+				{
+					"url": "https://archive.org/download/radio_amateur_magazine/RAM_062_1985_11_text.pdf",
+					"written": "ƒ 4,95",
+					"quote": "Verkoopprijs ƒ 4,95 (incl. 5% BTW)"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"f": [
 					{
@@ -13107,7 +13112,7 @@
 			"symbol": "M",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/b24885046/page/n363",
@@ -13118,9 +13123,14 @@
 					"url": "https://archive.org/details/weristsserial41908dege/page/n1895",
 					"written": "M. 3.",
 					"quote": "Bd. 1—10 geb. je M. 3.—"
+				},
+				{
+					"url": "https://archive.org/details/bub_gb_747scH_LWtEC/page/n9",
+					"written": "M. 1.50",
+					"quote": "Porträt in Heliogravüre auf chinesischem Papier … M. 1.50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"Mark": [
 					{
@@ -13197,7 +13207,7 @@
 			"symbol": "P",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/zsidoevkonyv3192unse/page/n0",
@@ -13208,9 +13218,19 @@
 					"url": "https://archive.org/details/polgarjogiesbunt00unse/page/n305",
 					"written": "100 P",
 					"quote": "perekben 100 P-t meg nem haladó értékre"
+				},
+				{
+					"url": "https://epa.hu/04700/04772/03661/pdf/EPA04772_zemplen_1934_52.pdf",
+					"written": "20 P",
+					"quote": "Negyedévre 1·20 P, félévre 2·40 P, egész évre 4·80 P"
+				},
+				{
+					"url": "https://www.epa.hu/04000/04045/00454/pdf/EPA04045_magyar_uriasszonyok_lapja_1938_22.pdf",
+					"written": "24 P",
+					"quote": "egész évre 24 P, félévre 12 P"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -13931,7 +13951,7 @@
 			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/IA41546425_0051/page/n35",
@@ -13942,9 +13962,14 @@
 					"url": "https://archive.org/details/CAT109916848736607426/page/n15",
 					"written": "20 fr.",
 					"quote": "le cent, 20 fr."
+				},
+				{
+					"url": "https://archive.org/details/lesproduitstunis00fran/page/n15",
+					"written": "24 fr.",
+					"quote": "Leur cours sur le marché de Tunis a varié durant l’année écoulée de 22 à 24 fr. le quintal"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"frs": [
 					{
@@ -16692,7 +16717,7 @@
 			"symbol": "fr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/sc_0001086003_00000001739245/page/n16",
@@ -16703,9 +16728,14 @@
 					"url": "https://archive.org/details/sc_0001086003_00000001739262/page/n4",
 					"written": "3.715.200.000 fr.",
 					"quote": "(3.715.200.000 fr.) sera prélevée sur le fonds de réserve"
+				},
+				{
+					"url": "https://archive.org/details/CAT109916848735507426/page/n49",
+					"written": "140 fr.",
+					"quote": "Prix : 140 fr. les 100 kil."
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{

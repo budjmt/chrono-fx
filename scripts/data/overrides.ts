@@ -16087,11 +16087,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/sc_0001086003_00000001739245/page/n16',
 			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
 		),
-		also: read(
-			'Budget de l’exercice 1951, Empire chérifien (Rabat: Imprimerie officielle), Art. 3, image 4',
-			'https://archive.org/details/sc_0001086003_00000001739262/page/n4',
-			'(3.715.200.000 fr.) sera prélevée sur le fonds de réserve'
-		)
+		also: [
+			read(
+				'Budget de l’exercice 1951, Empire chérifien (Rabat: Imprimerie officielle), Art. 3, image 4',
+				'https://archive.org/details/sc_0001086003_00000001739262/page/n4',
+				'(3.715.200.000 fr.) sera prélevée sur le fonds de réserve'
+			),
+			read(
+				'Tézier Frères, Moroccan branch (Casablanca), seed catalogue, 1923, p. 42',
+				'https://archive.org/details/CAT109916848735507426/page/n49',
+				'Prix : 140 fr. les 100 kil.'
+			)
+		]
 	},
 	'X-SSD': {
 		symbol: '$',
@@ -17301,11 +17308,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/b24885046/page/n363',
 			'Preis M. 7.—, geb. in Hfz. M. 9.50'
 		),
-		also: read(
-			'Wer ist’s? (Leipzig: Degener, 1909), Klinkhardt & Biermann’s advertisement, p. 8, image 1895',
-			'https://archive.org/details/weristsserial41908dege/page/n1895',
-			'Bd. 1—10 geb. je M. 3.—'
-		),
+		also: [
+			read(
+				'Wer ist’s? (Leipzig: Degener, 1909), Klinkhardt & Biermann’s advertisement, p. 8, image 1895',
+				'https://archive.org/details/weristsserial41908dege/page/n1895',
+				'Bd. 1—10 geb. je M. 3.—'
+			),
+			read(
+				'J. A. Barth (Leipzig), catalogue of its books, 1906',
+				'https://archive.org/details/bub_gb_747scH_LWtEC/page/n9',
+				['Porträt in Heliogravüre auf chinesischem Papier', 'M. 1.50']
+			)
+		],
 		note: '“M.” stands before the amount in publishers’ lists; the script ℳ heads price columns, and “Mk.” is also printed.'
 	},
 	'X-DEP': {
@@ -18497,6 +18511,11 @@ export const CITED_SYMBOLS: Record<
 				'Les allocations familiales en Tunisie (Tunis, 1953), image 62',
 				'https://archive.org/details/IA41553217_0009/page/n62',
 				'fixé à 12.000 frs de salaire par trimestre'
+			),
+			read(
+				'Les produits tunisiens (Tunis, 1908), p. 14',
+				'https://archive.org/details/lesproduitstunis00fran/page/n15',
+				'Leur cours sur le marché de Tunis a varié durant l’année écoulée de 22 à 24 fr. le quintal'
 			)
 		],
 		note: '“frs” is also printed.'
@@ -18528,11 +18547,23 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/zsidoevkonyv3192unse/page/n0',
 			'Ára P 7.50'
 		),
-		also: read(
-			'Polgárjogi és büntetőjogi határozatok tára (Budapest, Grill, 1942), image 305',
-			'https://archive.org/details/polgarjogiesbunt00unse/page/n305',
-			'perekben 100 P-t meg nem haladó értékre'
-		)
+		also: [
+			read(
+				'Polgárjogi és büntetőjogi határozatok tára (Budapest, Grill, 1942), image 305',
+				'https://archive.org/details/polgarjogiesbunt00unse/page/n305',
+				'perekben 100 P-t meg nem haladó értékre'
+			),
+			read(
+				'Zemplén (Sátoraljaújhely), its price, 30 December 1934, p. 1',
+				'https://epa.hu/04700/04772/03661/pdf/EPA04772_zemplen_1934_52.pdf',
+				'Negyedévre 1·20 P, félévre 2·40 P, egész évre 4·80 P'
+			),
+			read(
+				'Magyar Uriasszonyok Lapja (Budapest), its price, 1938, no. 22',
+				'https://www.epa.hu/04000/04045/00454/pdf/EPA04045_magyar_uriasszonyok_lapja_1938_22.pdf',
+				'egész évre 24 P, félévre 12 P'
+			)
+		]
 	},
 	'X-CZB': {
 		symbol: 'K',
@@ -19124,11 +19155,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/denederlandsche03wapegoog/page/n10',
 			'verkrijgbaar per jaargang ad ƒ 6.00'
 		),
-		also: read(
-			'Algemeen Nederlandsch Familieblad (Rotterdam), a volume its library dates 1892, a bookseller’s list, image 332',
-			'https://archive.org/details/algemeennederlan00vere/page/n332',
-			['Het geheele werk compleet in drie prachtbanden', 'ƒ 200.—']
-		)
+		also: [
+			read(
+				'Algemeen Nederlandsch Familieblad (Rotterdam), a volume its library dates 1892, a bookseller’s list, image 332',
+				'https://archive.org/details/algemeennederlan00vere/page/n332',
+				['Het geheele werk compleet in drie prachtbanden', 'ƒ 200.—']
+			),
+			read(
+				'Radio Amateur Magazine (Zandvoort), its price, November 1985',
+				'https://archive.org/download/radio_amateur_magazine/RAM_062_1985_11_text.pdf',
+				'Verkoopprijs ƒ 4,95 (incl. 5% BTW)'
+			)
+		]
 	},
 	PTE: {
 		symbol: '$',
