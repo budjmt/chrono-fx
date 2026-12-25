@@ -1087,6 +1087,14 @@ as the UN yearbook does, and print 2004–06 as not available. **Still open for 
 statistics office and the West German country report of 1982 have none (the last has single prices for 1965 and 1971). No source has East Germany's household index for 1981–84 or its months from January to April 1990.
 The Falklands and Saint Helena wait for the letters.
 
+**Third search, 2026-12-25, Claude Code:** nothing added.
+
+- **North Korea, a new unread lead:** the Korea Development Institute's report on market prices, [북한의 시장가격체계 분석과 정책적 시사점](https://www.kdi.re.kr/research/reportView?pub_no=18854) (31 December 2024; attribution, no changes allowed). Its summary covers
+  prices of goods, services and labour, and it analyses their trend. Whether it prints a yearly index isn't known: the file is 26.6 MB and came at a few kilobytes a second, so it wasn't read.
+- **Lim and Moon (2024):** the journal's site still has a faulty certificate, and its other address gives 404.
+- **Proposed status:** `blocked`. It would be unblocked by a person downloading the institute's report or Lim and Moon's article (North Korea), the two governments' permission ([OUTREACH](OUTREACH.md) 1 and 2; the islands), or
+  a statistics office's household index for 1981–84 and early 1990 from a library (East Germany).
+
 <a id="r-022"></a>
 
 ### R-022 · IMF WEO prices left out for disagreement
