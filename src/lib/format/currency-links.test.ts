@@ -69,6 +69,15 @@ describe('currencies named in text', () => {
 		]);
 	});
 
+	it('takes a shared name as other sources settle it for a page', () => {
+		expect(found('In 1945 the islands adopted a franc tied to the CFA franc', [], 'X-PMF')).toEqual(
+			['CFA franc=XAF']
+		);
+		const yuan =
+			'the Japanese yen and the Chinese yuan, were initially based on the Spanish dollar';
+		expect(found(yuan, [], 'X-XSD')).toContain('Chinese yuan=X-CNU');
+	});
+
 	it('takes the kuruş for the Ottoman lira’s hundredth from 1844', () => {
 		expect(found('the same weight as the Ottoman 20 kuruş coin', [], 'X-SAH')).toEqual([
 			'kuruş=X-OTL'

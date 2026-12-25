@@ -3829,3 +3829,9 @@ Greece (81 values), Australia (51), Denmark (35), Cuba, Uruguay, Bulgaria, Ragus
   Not used: the "3 to 5 roubles" a litas was said to be worth (Wikipedia, no source for a year's rate), and the 10 roubles to the Reichsmark of the German occupation, which came after the litas.
 - **The rouble beside them:** the date, 25 November 1940, and the rates now cite the BIS (11th annual report, p. 36) and the League (p. 201).
 - **Terms:** the Estonian periodicals are free to read at DIGAR; the League's and the Federal Reserve's tables as before. Figures are cited as facts.
+
+### Saint Pierre and Miquelon's CFA franc (2026-12-25)
+
+- **Which CFA franc:** the Central African one (`XAF`), at 1 to 1 for 1946–1972 (B); until now the app took the West African (`XOF`). Both had the same value in those years, so no figure changes.
+- **Source:** Liganda, "Monetary History: Saint-Pierre and Miquelon". The islands were "attached to the African currency area, creating the Saint-Pierre and Miquelon CFA Franc", and "Overprinted banknotes for French Equatorial African continued to be issued" there. In the war, too, they "received money issued for French Equatorial Africa".
+- **An inference:** no source found says "Central African CFA franc" of the islands. It follows from whose notes they used. Wikipedia's "French Equatorial African franc" has the Caisse Centrale de la France d'Outre-Mer, which issued the islands' notes, take over that region's in 1944. The decree of December 1945 was not found.

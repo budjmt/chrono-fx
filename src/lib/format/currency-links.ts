@@ -187,6 +187,15 @@ const NOT_NAMES = new Set(['Gold dinar', 'Republic of San Marco']);
 /** One currency's name, and another's only in a text about that other: Russia's paper ruble. */
 const WHERE_ABOUT: Record<string, CurrencyId> = { assignat: 'X-RUA', assignats: 'X-RUA' };
 
+/** What a shared name means in a text about the currency given, where other sources settle it. */
+const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
+	// Its notes were French Equatorial Africa's, overprinted.
+	'X-PMF': { 'cfa franc': 'XAF' },
+	// What the first yuan was based on: the earliest of them here.
+	'X-XSD': { 'chinese yuan': 'X-CNU' },
+	MXP: { 'chinese yuan': 'X-CNU' }
+};
+
 /**
  * Codes that also stand for something else: the Philippines' central bank, the British Museum
  * Catalogue, "standard" in a wage table. Taken only with an amount or in a text about them.
@@ -767,7 +776,11 @@ export class CurrencyNames {
 				.map((w) => w.key)
 				.join(' ');
 			const other = WHERE_ABOUT[key];
+			const here = [except, ...near]
+				.map((id) => (id === undefined ? undefined : ON_PAGE[id]?.[key]))
+				.find((id) => id !== undefined);
 			const ids =
+				(here !== undefined ? new Map<CurrencyId, Kind>([[here, 'own']]) : undefined) ??
 				(other !== undefined && (except === other || near.includes(other))
 					? new Map<CurrencyId, Kind>([[other, 'own']])
 					: undefined) ??

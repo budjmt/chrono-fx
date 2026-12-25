@@ -6296,14 +6296,14 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-PMF',
-		to: 'XOF',
+		to: 'XAF',
 		ratio: 1,
 		years: [1946, 1972],
 		tier: 'B',
-		note: 'A franc tied to the CFA franc, as in Réunion, which spared it some of the French franc’s devaluations.',
-		cite: wiki(
-			'Saint Pierre and Miquelon franc',
-			'Saint Pierre and Miquelon adopted a franc tied to the'
+		note: 'A franc tied to the CFA franc, as in Réunion, which spared it some of the French franc’s devaluations. The islands’ notes were French Equatorial Africa’s, overprinted.',
+		cite: doc(
+			'liganda-pm',
+			'was attached to the African currency area, creating the Saint-Pierre and Miquelon CFA Franc'
 		)
 	},
 	{

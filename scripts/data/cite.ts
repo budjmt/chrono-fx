@@ -2016,6 +2016,12 @@ export const DOCS: Record<
 		text: 'https://liganda.ch/ligmohi/MN_ccyunit.html',
 		html: true
 	},
+	'liganda-pm': {
+		citation: 'Liganda, “Monetary History: Saint-Pierre and Miquelon”',
+		url: 'https://liganda.ch/ligmohi/PM_monhist.html',
+		text: 'https://liganda.ch/ligmohi/PM_monhist.html',
+		html: true
+	},
 	'liganda-pldz': {
 		citation: 'Liganda, “Monetary History: Danzig (Poland)”',
 		url: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',

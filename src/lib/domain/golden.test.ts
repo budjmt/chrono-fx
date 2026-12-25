@@ -799,7 +799,7 @@ describe('golden: historical exchange rates', () => {
 
 	it('Saint Pierre’s franc, British Honduras’s Jamaica currency (R-136)', () => {
 		near(amount(run(1, 'X-PMF', 1920, 'X-FRR', 1920)), 1, 1e-4);
-		near(amount(run(1, 'X-PMF', 1955, 'XOF', 1955)), 1, 1e-4);
+		near(amount(run(1, 'X-PMF', 1955, 'XAF', 1955)), 1, 1e-4);
 		near(amount(run(5, 'X-BZC', 1840, 'GBP', 1840)), 3, 1e-4);
 		expect(run(1, 'X-XSD', 1824, 'USD', 1824).ok).toBe(true);
 	});
