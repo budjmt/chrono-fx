@@ -616,6 +616,8 @@ Uruguay 1949–51 and Cuba 1899–1914.
 
 ### Haiti, 1867–1869
 
+_Superseded the same day by [§24](#24-haiti-by-month-and-five-colonial-pounds-2026-12-25), which has 20 of the 24 months of 1868–69._
+
 No printed table was found. The _New York Herald_'s letters from Port-au-Prince often end with the price of gold, so the
 series was put together from those: 21 readings for 14 of the 34 months, all with their dates, wording and links in [haiti-1867-69.csv](data/haiti-1867-69.csv).
 
@@ -683,3 +685,61 @@ Still open:
   North Carolina 1712–14, 1716–21, 1730, 1732–34, 1742–44 and 1751–53; and Georgia 1766–67, 1769–71 and 1773–74.
 
 The `financial-history-auditor` checked these changes before they were committed. Its corrections are included: the tiers of Haiti's 1813–17 and 1868 and of New Jersey, the wording of the averages, Kelly's page and McCullough's date for Nova Scotia.
+
+## 24. Haiti by month and five colonial pounds (2026-12-25)
+
+The user asked for the missing months of 1868–69, because a yearly average hides the inflation, and for the next gaps.
+
+### Haiti, 1868–1869, by month
+
+Two Dutch papers, the _Nieuwe Rotterdamsche Courant_ and the _Opregte Haarlemsche Courant_, reprinted merchants' letters from Port-au-Prince in their trade columns, with the price of coffee, logwood and the dollar ("Koers", "Cours", "Goud").
+[Delpher](https://www.delpher.nl/) has both. They add 38 readings to the _Herald_'s, and 20 of the 24 months now have one. All are in [haiti-1867-69.csv](data/haiti-1867-69.csv).
+
+| 1868 | Gourdes to the dollar | Tier | 1869 | Gourdes | Tier |
+| --- | --- | --- | --- | --- | --- |
+| January | 33.0, no reading | D | January | 135 | C |
+| February | 29 | C | February | 141 | C |
+| March | 32 | C | March | 270 | D |
+| April | 35.9 | C | April | 262.5 | D |
+| May | 43.5 | C | May | 242.5 | C |
+| June | 48.9, no reading | D | June | 340 | C |
+| July | 55, Cap-Haïtien | D | July | 1,000 | D |
+| August | 66.4, no reading | D | August | 960 | C |
+| September | 80.1, no reading | D | September | 1,260 | D |
+| October | 96.7 | C | October | 1,925 | C |
+| November | 117.5 | C | November | 3,125 | D |
+| December | 128 | C | December | 4,000 | C |
+
+- **Method (derived).** A month is the plain mean of its letters, a range counting as its middle. A month without a letter is set in proportion between its neighbours. Only Port-au-Prince counts, except in July 1868. Elsewhere the paper was at another price: 90 to 98 at Cap-Haïtien against 130 on 3–5 December 1868, and 300 in the rebels' ports against 950 to 1,000 in August 1869.
+- **The year is now the plain mean of its months**, as in the app's other monthly periods: 32.6 for 1867, 63.9 for 1868 and 1,138 for 1869. §23's geometric means were 31.8, 57.4 and 612.
+- **April 1869.** The _Herald_'s 600, 1,200 and 1,500 "in a few days" were a spike. By 8 April the rate was "lager op $ 270 à 290" (down to 270–290), so the spike is in the note and not in the average. The "2.70 premium" of 18 March, which §23 left out, is taken as 270. It may still mean 370: the Dutch letter says the rate had come down, and the _Herald_ has more than 300 on 1 April.
+- **September and October 1869.** In the last week of September the _Herald_ has 1,100 and the Dutch letters 1,400 to 1,800. The Haarlem paper's letter of the 25th and the Rotterdam paper's of the 28th are the same one, so it counts once. The letter of 6 October gives 1,400 to 1,500 for the days before the government took back the coffee monopoly, so for September, and 2,000 for its own date.
+- **Coin or bills.** "Goud" and "piaster" are coin. "Koers", "Cours" and "Wisselcours" are the exchange, probably bills on Europe, which could be a tenth cheaper: 29 to 30 against 32 at Saint-Marc on 4 March 1868, and 33½ against 38 at Port-au-Prince on 8 April. Coin is used where a letter has both. Most have only one.
+- **December 1867 and February 1868.** Gold was 37 to 38 on 9 December, and 29 was asked on 1 February, when a big harvest was arriving. Two figures are left out because their unit is not stated: "Cours $ 536 à 538" (21 December) and "Koers op Frankrijk $ 448" (1 February). For 100 francs they would be about 29 and 24 to the dollar, which fits the fall (an inference).
+- **The US dollar** of 1868–69 was paper, worth about three quarters of a silver one. The app has no monthly rate for it, so each month uses the year's average.
+- **Read on the page images:** 19 of the 38. The images corrected the page text five times (100, not 100½; 90 to 98; 240 to 250, not 280; 1,400 to 1,800, not 1,100; 448, not 418). The others are from the page text, and the CSV says which. The 8 April 1868 letter (33½, gold 38) is garbled there and its place on the page was not found.
+- **How they were read.** About 800 articles were first fetched by script from the KB's resolver. Its robots.txt disallows that, which was noticed only when it answered 429; the script was stopped. The page images were then read in a browser. Do not script it.
+- **What would complete it:** January, June, August and September 1868. In June the Cap's letter said no market report was possible. The KB offers the papers of 1865–69 as one open file of 14 GB (`kranten_pd_1865-9.zip`), which was not downloaded.
+
+**The 3:1 of about 1820**, which §23 could not trace, is in the Bureau of the American Republics' [_Haiti_ (1892), p. 96](https://catalogo.academiadominicanahistoria.org.do/opac-tmpl/files/libros/BureauoftheAmericanRepublics-Haiti-1892.pdf): the value of Pétion's and Boyer's pieces "was only about one-third that of the corresponding pieces of American and Spanish coin".
+It speaks of the pieces' value and not of a rate, and the coins had a third of the dollar's silver, so this is probably that proportion (an inference). It would then not contradict Bassett's par. 1813–1817 stays D, because Bassett wrote in 1872 and is alone.
+
+### Five colonial pounds before 1776
+
+New Jersey, Maryland, Virginia, North Carolina and Georgia had years with no value, where McCusker found no rate. They now take the middle (the geometric mean, derived) of his rates on either side, D:
+
+| Pound | Years | Silver in the pound before and after |
+| --- | --- | --- |
+| New Jersey | 1704–15; 1722–36; 1767–73 | 66.83 and 77.97 g; 71.61 and 65.52 g; 69.61 and 65.71 g |
+| Maryland | 1703–08; 1710–14 | 100.25 and 83.54 g; 83.54 and 84.16 g |
+| Virginia | 1692–1707 | 101.26 g both |
+| North Carolina | 1730; 1732–34; 1742–44; 1751–53 | 22.28 and 17.14 g; 17.14 and 12.95 g; 11.14 g both; 83.54 and 66.83 g |
+| Georgia | 1766–67; 1769–71; 1773–74 | 102.66 and 102.25 g; 102.25 and 102.41 g; 102.41 and 103.13 g |
+
+Maryland's 1703–08 may hide a single step to the proclamation rate (100 to 84 g; an inference from the two figures). North Carolina's 1712–14 and 1716–21 stay empty: its pound fell to under a third between 1715 and 1722, and nothing dates the fall.
+
+### Still open
+
+- **Honduras, 1862–69** and the **Dominican paper of 1866**: nothing in the Dutch letters read, the _Commercial Relations_ of 1867 or the US papers.
+
+The `financial-history-auditor` checked the change before it was committed. It found the October 1869 letter misread, the September letter counted twice, and the letters of December 1867 and February 1868 overlooked. Its corrections are above. It took "418" for 41 and a fraction; the page has 448, and another paper has 29 in a letter of the same day.

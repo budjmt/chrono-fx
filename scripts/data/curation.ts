@@ -75,6 +75,7 @@ import {
 } from './sources/second-pass-prices.js';
 import { CUBA_NOTE_YEARS } from './sources/cuba-notes.js';
 import { DENIZET_1861 } from './sources/guadeloupe-carried.js';
+import { DOLLARS_PER_POUND, haitiWarYear } from './sources/haiti-war.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -2056,7 +2057,6 @@ const pean = (part: 2 | 3, quote: string): Citation =>
  * and the doubloon goes to the pound by its gold (ONZA): against the US dollar itself the greenbacks of
  * 1862–78 would distort them. St John was the British minister there from 1863.
  */
-const DOLLARS_PER_POUND = 16 / ONZA;
 const haiti = (
 	id: string,
 	years: [number, number],
@@ -2077,44 +2077,6 @@ const ardouin = (page: number, quote: string): Citation =>
 	);
 const DOUBLOON_NOTE =
 	'The pound is reckoned by the gold in the Spanish doubloon of 16 dollars (derived).';
-/**
- * The gourde in the civil war (R-136, 2026-12-25): what a silver or gold dollar cost at Port-au-Prince,
- * [months from January 1867, gourdes], from letters in the New York Herald and other papers of the Library
- * of Congress. Each reading, its date and wording: investigations/R-136-silver-pesos/data/haiti-1867-69.csv.
- * Several in one month are averaged. March 1867 is St John's and Péan's 30.
- */
-const HAITI_WAR_READINGS: [month: number, ...gourdes: number[]][] = [
-	[2, 30],
-	[8, 34],
-	[9, 31],
-	[15, 34],
-	[16, 37, 50],
-	[21, 100],
-	[22, 105, 110, 125],
-	[26, 130],
-	[27, 300, 600, 1200, 1500],
-	[29, 350],
-	[31, 950, 1000],
-	[32, 1100],
-	[34, 2500],
-	[35, 4000]
-];
-/** The year's geometric average: months without a reading lie evenly, in proportion, between those on either side. */
-const HAITI_WAR_LOGS = new Map<number, number>();
-HAITI_WAR_READINGS.forEach(([month, ...gourdes], i) => {
-	const mean = (values: number[]) =>
-		values.reduce((sum, v) => sum + Math.log(v), 0) / values.length;
-	const [next, ...then] = HAITI_WAR_READINGS[i + 1] ?? [month + 1, ...gourdes];
-	const [from, to] = [mean(gourdes), mean(then)];
-	for (let m = month; m < next; m++)
-		HAITI_WAR_LOGS.set(m, from + ((to - from) * (m - month)) / (next - month));
-});
-const haitiWarYear = (year: number): number => {
-	const logs = [...HAITI_WAR_LOGS]
-		.filter(([month]) => 1867 + Math.floor(month / 12) === year)
-		.map(([, log]) => log);
-	return Math.exp(logs.reduce((sum, log) => sum + log, 0) / logs.length);
-};
 const herald = (date: string, page: number, quote: string): Citation =>
 	read(
 		`New York Herald, ${formatHeraldDate(date)}, p. ${page} (Library of Congress, Chronicling America)`,
@@ -2128,13 +2090,21 @@ const formatHeraldDate = (iso: string): string =>
 		year: 'numeric',
 		timeZone: 'UTC'
 	});
+/** A market letter in a Dutch paper's trade column (Delpher). */
+const dutchLetter = (paper: string, article: string, quote: string): Citation =>
+	read(
+		`${paper} (Delpher, National Library of the Netherlands)`,
+		`https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:${article}`,
+		quote
+	);
+/** The civil war: the averages of the months in haiti-war.ts (R-136, 2026-12-25). */
 const HAITI_WAR: Peg[] = [
 	haiti(
 		'X-HTA',
 		[1867, 1867],
 		haitiWarYear(1867) * DOLLARS_PER_POUND,
 		'C',
-		`About ${haitiWarYear(1867).toFixed(0)} paper gourdes to the silver dollar: 30 when President Geffrard fell in March, 34 in September and 31 in October (the geometric average from March; derived). The 30 is the US minister’s: ${citeText(doc('frus-1873-205', 'thirty gourdes to the American silver dollar at the fall of Geffrard'))} ${DOUBLOON_NOTE}`,
+		`About ${haitiWarYear(1867).toFixed(0)} paper gourdes to the silver dollar: 30 when President Geffrard fell in March, 34 in September, 31 in October and 37 to 38 in December (the average from March; derived). The 30 is the US minister’s: ${citeText(doc('frus-1873-205', 'thirty gourdes to the American silver dollar at the fall of Geffrard'))} ${DOUBLOON_NOTE}`,
 		herald('1867-09-29', 5, 'thirty-four Haytian paper dollars for one Spanish silver dollar')
 	),
 	haiti(
@@ -2142,7 +2112,7 @@ const HAITI_WAR: Peg[] = [
 		[1868, 1868],
 		haitiWarYear(1868) * DOLLARS_PER_POUND,
 		'D',
-		`About ${haitiWarYear(1868).toFixed(0)} paper gourdes to the silver dollar, the year’s geometric average (derived). It fell as the civil war went on: 34 in April, 50 by 18 May, 100 in October and 105 to 125 in November. Those four months are the only ones with a reading; the others are interpolated. ${DOUBLOON_NOTE}`,
+		`About ${haitiWarYear(1868).toFixed(0)} paper gourdes to the silver dollar, the average of the year’s months (derived), but it fell fourfold as the civil war went on: 29 in February, 55 in July and 130 in December. Eight months have a reading; the others are set between them. ${DOUBLOON_NOTE}`,
 		herald(
 			'1868-11-08',
 			3,
@@ -2154,11 +2124,11 @@ const HAITI_WAR: Peg[] = [
 		[1869, 1869],
 		haitiWarYear(1869) * DOLLARS_PER_POUND,
 		'D',
-		`Rough: about ${(Math.round(haitiWarYear(1869) / 10) * 10).toFixed(0)} paper gourdes to the dollar, the year’s geometric average (derived; a plain average would be about 1,070), but it moved thirtyfold: 130 early in the year, 300 to 1,500 in April, 350 in June, 950 on 10 August, 1,100 in late September, 2,500 on 10 November and 4,000 in December, as President Salnave fell. This is the government’s paper; the rebels’ was worth more, about 600 to the dollar. ${DOUBLOON_NOTE}`,
-		herald(
-			'1869-10-14',
-			7,
-			'The Haytien currency continues to depreciate; $1,100 paper are equal to one dollar in gold.'
+		`Rough: about ${(Math.round(haitiWarYear(1869) / 10) * 10).toLocaleString('en-GB')} paper gourdes to the dollar, the average of the year’s months (derived), but it moved thirtyfold: 135 in January, about 260 in April, 1,000 in July and 4,000 in December, as President Salnave fell. This is the government’s paper; the rebels’ was worth more, 300 to 600 to the dollar. ${DOUBLOON_NOTE}`,
+		dutchLetter(
+			'Nieuwe Rotterdamsche Courant, 18 August 1869',
+			'010117206:mpeg21:a0085',
+			'Koffie 5800 Gourdes genoteerd. Katoen 100 dito. Koers 1000 dito.'
 		)
 	)
 ];
@@ -2535,7 +2505,7 @@ const SMALLER_GAPS: Peg[] = [
 		[1813, 1817],
 		DOLLARS_PER_POUND,
 		'D',
-		`Par with the Spanish dollar under President Pétion, by the US minister’s history of the money, written in 1872. Bulmer-Thomas (2012) has 3 gourdes to the dollar by about 1820. The coins held only a third of the dollar’s silver, and were widely counterfeited for that reason. ${DOUBLOON_NOTE}`,
+		`Par with the Spanish dollar under President Pétion, by the US minister’s history of the money, written in 1872. The coins held only a third of the dollar’s silver, and were widely counterfeited for that reason; Bulmer-Thomas’s (2012) 3 gourdes to the dollar by about 1820 is probably that proportion rather than a rate paid. ${DOUBLOON_NOTE}`,
 		doc('frus-1873-205', HAITI_PAR)
 	),
 	haiti(

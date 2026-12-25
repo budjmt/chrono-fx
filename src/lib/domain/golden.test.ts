@@ -533,6 +533,11 @@ describe('golden: historical exchange rates', () => {
 	});
 
 	it('Georgia 1735–1764 at sterling par (McCusker)', () => {
+		// Between two of McCusker's rates, the middle of them (R-136): Virginia's are equal; New Jersey's 66.83 and 77.97 g.
+		near(amount(run(1, 'X-VAC', 1700, 'XAG', 1700, 'cti')) * 31.1034768, 101.257, 1e-3);
+		near(amount(run(1, 'X-NJC', 1710, 'XAG', 1710, 'cti')) * 31.1034768, 72.183, 1e-3);
+		expect(run(1, 'X-VAC', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-NCC', 1718, 'XAG', 1718, 'cti').ok).toBe(false);
 		near(amount(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')) * 31.1034768, 111.3581, 1e-3);
 		expect(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-GAC', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'D' });
@@ -567,7 +572,7 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1839, 'X-HTA', 1839, 'cti')).toMatchObject({ tier: 'C' });
 		near(perPound('X-HTA', 1841), 46 / onza, 1e-3);
 		for (const [year, perDollar, tier] of [
-			[1815, 1, 'D'], // Bassett: at par under Pétion; Bulmer-Thomas has 3 about 1820
+			[1815, 1, 'D'], // Bassett: at par under Pétion
 			[1819, 1, 'C'], // Ardouin: at par with Spain's money
 			[1830, 1.7678, 'D'],
 			[1840, 41.255 / 16, 'D'],
@@ -580,11 +585,11 @@ describe('golden: historical exchange rates', () => {
 			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
 			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
 		}
-		// The civil war, from the New York Herald's letters: from 30 to the dollar to 4,000.
+		// The civil war, the mean of the months in haiti-war.ts: from 30 to the dollar to 4,000.
 		for (const [year, perDollar, tier] of [
-			[1867, 31.7998, 'C'],
-			[1868, 57.4125, 'D'],
-			[1869, 612.49, 'D']
+			[1867, 32.6352, 'C'],
+			[1868, 63.8534, 'D'],
+			[1869, 1138.4375, 'D']
 		] as const) {
 			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
 			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });

@@ -6459,6 +6459,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/346115/master'
 		}
 	},
+	'haiti-letters-1868': {
+		id: 'haiti-letters-1868',
+		name: 'Market letters from Port-au-Prince in Dutch papers and the New York Herald, 1868–69',
+		url: 'https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010116970:mpeg21:a0069',
+		license: 'Public domain (newspapers of 1868–69, at Delpher and the Library of Congress)',
+		ref: {
+			type: 'article',
+			date: '1869',
+			title: 'Port-au-Prince (market letters in the trade columns)',
+			detail:
+				'Nieuwe Rotterdamsche Courant and Opregte Haarlemsche Courant, 24 April 1868 to 21 December 1869; New York Herald, 6 May 1868 to 24 December 1869',
+			url: 'https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010116970:mpeg21:a0069'
+		}
+	},
 	'eesti-majandus-1921': {
 		id: 'eesti-majandus-1921',
 		name: 'Eesti Majandus, January 1921: the pound’s free-market rate in Tallinn, 1919–20',

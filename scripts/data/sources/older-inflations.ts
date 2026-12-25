@@ -19,7 +19,10 @@ export interface CuratedRates {
 	/** In this currency throughout. */
 	currency: CurrencyId;
 	source: string;
+	/** Per US dollar, or per unit of `hub`. */
 	values: Months;
+	/** Turned into dollars at the hub's yearly rate. */
+	hub?: CurrencyId;
 	tier: Tier;
 	note?: string;
 }

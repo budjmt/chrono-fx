@@ -177,6 +177,27 @@ describe('golden: months', () => {
 		}
 	});
 
+	it('Haiti 1868–69, by month, from letters printed in the Netherlands and New York (R-136, 2026-12-25)', () => {
+		// Gourdes to the Spanish dollar: the pound is 16 of them for each doubloon's worth of gold.
+		const perPound = 16 / ((27 * 0.875) / 7.32238);
+		const at = (when: string) => run(1, `GBP@${when}`, `X-HTA@${when}`, 'cti');
+		for (const [when, perDollar, tier] of [
+			['1868-01', Math.sqrt(37.5 * 29), 'D'], // no reading
+			['1868-02', 29, 'C'],
+			['1868-03', 32, 'C'],
+			['1868-06', Math.sqrt(43.5 * 55), 'D'], // no reading
+			['1868-07', 55, 'D'],
+			['1868-12', 385 / 3, 'C'],
+			['1869-04', 262.5, 'D'],
+			['1869-07', 1000, 'D'],
+			['1869-10', 1925, 'C'],
+			['1869-12', 4000, 'C']
+		] as const) {
+			near(amount(at(when)), perDollar * perPound, 1e-4);
+			expect(at(when), when).toMatchObject({ tier });
+		}
+	});
+
 	it('Somaliland 1996–97, by month (FSNAU and FEWS NET; R-165, 2026-12-25)', () => {
 		const at = (when: string) => run(1, `USD@${when}`, `X-SOH@${when}`, 'cti');
 		for (const [when, perDollar] of [

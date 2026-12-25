@@ -827,6 +827,57 @@ const stateAnchors = (id: string, colony: string): AncientAnchor[] => {
 	}));
 };
 
+/**
+ * Years McCusker found no rate for, between two he did (R-136, 2026-12-25). Only where the two agree
+ * within a quarter or so: North Carolina's 1716–21, when the pound fell to under a third, stay empty.
+ */
+const UNRATED: Record<string, [from: Year, to: Year, more?: string][]> = {
+	'X-NJC': [
+		[1704, 1715],
+		[1722, 1736],
+		[1767, 1773]
+	],
+	'X-MDC': [
+		[
+			1703,
+			1708,
+			'The pound may have gone from the one to the other in a single step, but the year isn’t known.'
+		],
+		[1710, 1714]
+	],
+	'X-VAC': [[1692, 1707]],
+	'X-NCC': [
+		[1730, 1730],
+		[1732, 1734],
+		[1742, 1744],
+		[1751, 1753]
+	],
+	'X-GAC': [
+		[1766, 1767],
+		[1769, 1771],
+		[1773, 1774]
+	]
+};
+const gapAnchors = (id: string, colony: string, rated: AncientAnchor[]): AncientAnchor[] =>
+	(UNRATED[id] ?? []).map(([from, to, more]) => {
+		const near = (y: Year) => {
+			const a = rated.find((x) => x.year - (x.span ?? 0) <= y && y <= x.year + (x.span ?? 0));
+			if (!a) throw new Error(`${id}: no rate in ${y}`);
+			return a.value;
+		};
+		const [before, after] = [near(from - 1), near(to + 1)];
+		const value = Math.sqrt(before * after);
+		const grams = (v: number) => (TROY_OUNCE / v).toFixed(2);
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value,
+			tier: 'D',
+			source: 'allen-unger-colonial',
+			note: `An estimate: McCusker found no rate for the ${colony} pound in ${from === to ? from : `${from}–${to}`}. This is the middle of the rates on either side, ${grams(before)} g of silver in ${from - 1} and ${grams(after)} g in ${to + 1} (derived).${more ? ` ${more}` : ''}`
+		};
+	});
+
 export async function colonialPounds(): Promise<AncientSeries[]> {
 	return Promise.all(
 		COLONIAL_POUNDS.map(async (c) => {
@@ -844,13 +895,17 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 					})
 				)
 			);
+			const rated = parts.flatMap((s) =>
+				s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))
+			);
 			return {
 				id: c.id,
 				hub: 'XAG' as const,
 				reach: 0,
 				anchors: [
 					...earlyAnchors(c.id, c.colony),
-					...parts.flatMap((s) => s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))),
+					...rated,
+					...gapAnchors(c.id, c.colony, rated),
 					...stateAnchors(c.id, c.colony)
 				]
 			};

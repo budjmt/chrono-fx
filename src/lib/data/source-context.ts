@@ -2352,6 +2352,13 @@ export const CONTEXT: Record<
 		context:
 			'Austria-Hungary’s krone in 1918 and Hungary’s korona in 1919 and 1920, which New York didn’t quote: monthly averages in Zurich, crossed with the dollar’s there. Also the Estonian mark’s first month.'
 	},
+	'haiti-letters-1868': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for the months with no reading, or a doubtful one.',
+		context:
+			'Haiti’s paper gourde in the civil war of 1868 and 1869, by month: the price of a dollar, in coin or in bills on Europe, in merchants’ letters from Port-au-Prince, as newspapers in the Netherlands and New York printed them.'
+	},
 	'eesti-majandus-1921': {
 		group: 'fx',
 		tier: 'D',

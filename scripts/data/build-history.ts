@@ -296,6 +296,7 @@ const SHORT: Record<string, string> = {
 	'norges-bank-fx': 'Norges Bank',
 	'ch-stj-1918-20': 'the Swiss statistical yearbook',
 	'karnups-lv': 'Karnups',
+	'haiti-letters-1868': 'letters from Port-au-Prince',
 	'eesti-majandus-1921': 'Eesti Majandus (1921)',
 	'ee-statistika-1922': 'Estonia’s statistical office (1922)',
 	'ee-statistika-1928': 'Estonia’s statistical office (1928)',
@@ -1476,10 +1477,13 @@ function buildMonthly(
 			const [now, before] = [priced.get(m), priced.get(m - 1)];
 			return now && before ? now.value / before.value : 1;
 		};
-		for (const { currency, source, values, tier, note } of curated) {
+		for (const { currency, source, values, hub, tier, note } of curated) {
 			const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
-			for (const [m, value] of values) {
+			for (const [m, printed] of values) {
 				const y = monthAt(m).year;
+				const perDollar = hub ? fxPoints.get(hub)?.get(y)?.value : 1;
+				if (perDollar === undefined) throw new Error(`${currency} ${y}: no rate for ${hub}`);
+				const value = printed * perDollar;
 				if (y >= ep.from && y <= ep.to)
 					out.set(m, rateMonth({ value, source, tier, ...(note ? { note } : {}) }, rise(m)));
 			}
