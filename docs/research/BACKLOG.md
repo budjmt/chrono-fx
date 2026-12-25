@@ -206,9 +206,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 | [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | done       | Claude Code |                                              |
-| [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | open       |             |                                              |
+| [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | blocked    |             |                                              |
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
-| [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | open       | —           |                                              |
+| [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | blocked    | Claude Code | the user                                     |
 
 Next free ID: **R-172**.
@@ -7685,7 +7685,7 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-014](#r-014), 2026-12-25
   - The Althing's debates of 1921 and 1922. Its pages refuse scripts (403), but its robots.txt points automated users to an
     [XML service](https://www.althingi.is/altext/xml/), whose speech lists start with the 20th session. It was left alone, as the site had just refused.
 - **Dead ends:** skemman.is (403) and paperspast.natlib.govt.nz (bot check) were left alone; sogulegar.hagstofa.is answered 502. The Internet Archive's full-text search has nothing on the króna in 1921 but Thorsteinsson.
-- **Proposed status:** `blocked`, for the newspapers, or `done` if the estimate is enough.
+- **Reviewed 2026-12-25 by Claude Code:** the table was asked for again and has the same figures; the estimate is used, as par is known to be too strong. **Status:** `blocked`: the newspapers above need someone to open them in a browser.
 
 <a id="r-170"></a>
 
@@ -7727,7 +7727,7 @@ P3 · Suited to: Codex; ChatGPT Deep Research · Origin: the picture search of R
 - **Not found:** where the coins went, and any order that ended their legal tender. The archive's search of the _Gazzetta Ufficiale_ gave only the two decrees that made them.
 - **Not opened:** Tuccimei, _La Banca d'Italia in Africa_ (Laterza, 1999), and Caroselli's articles (1931–34), which the yearbook cites. Neither was found online. Banca Popolare di Novara, _La Moneta Italiana: Un Secolo dal 1870_ (1971), is
   [on loan only](https://archive.org/details/lamonetaitaliana00banc) and mentions the decree of 1925.
-- **Proposed status:** `done`.
+- **Reviewed 2026-12-25 by Claude Code:** the sentences of 1927 and 1935 were read again on the page images. **Status:** `done`.
 
 <a id="r-171"></a>
 
