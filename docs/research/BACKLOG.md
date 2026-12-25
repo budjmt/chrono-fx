@@ -506,6 +506,10 @@ the join ([m0-data-sources](m0-data-sources.md), "The market's yearly averages")
 **Cuba, 2026-12-24** (commit `R-008: Cuba…`): the central bank's floating rate, 911 pesos on 10 December, C, for 30 days from its own date. The rates page offers it for use on other sites
 ("Integración para terceros. Publica las tasas en tu sitio"), though the site's general terms ask for permission to copy.
 
+**Cuba 2021–25, 2026-12-24** (commit `R-008: Cuba's informal rate…`): 56, 121, 212, 325 and 375 pesos to the dollar in place of the fixed 24, which had made 1,000 pesos $41.67 in 2025 and $1.10 now.
+ECLAC gives the averages for 2023 (January to November), 2024 and 2025 (January to November), C. None was found for 2021 and 2022, so those are halfway between the rates at the start and the end of the
+year, D. The second official rate, 120 for the public, is from August 2022 (ECLAC 2024 and 2025; its 2023 edition says July). elTOQUE's own daily series needs a key and has no open licence.
+
 - **Remains:** Somalia is in, from FEWS NET (commit `R-008: Somalia…`). No usable current source was found for these, tried twice (2026-12-24): North Korea and Eritrea, nothing; Turkmenistan, press only (19.5–20 manats,
   bne IntelliNews, July 2026); Burundi, press and online traders only (about 6,200 francs in November 2026); Ethiopia, WFP's rows stop in June 2025. FEWS NET has had none for them since March 2026. Burma's central bank publishes a dealers'
   rate, but no terms of reuse. The bundled figures need `pnpm data:rates` run every two months or so for the monthly ones, and every month for Venezuela and Cuba.

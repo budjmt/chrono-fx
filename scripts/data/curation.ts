@@ -7719,18 +7719,6 @@ export const FX_PEGS: Peg[] = [
 		])
 	},
 	{
-		id: 'CUP',
-		to: 'USD',
-		ratio: 24,
-		years: [2021, 2025],
-		tier: 'D',
-		note: 'Derived from a fixed rate. The official rate, 24 pesos to the dollar. Street prices for dollars have been many times higher.',
-		cite: wiki(
-			'Cuban peso',
-			'with a single official exchange rate of 24 CUP/USD applying to state companies and private individuals alike'
-		)
-	},
-	{
 		id: 'CUC',
 		to: 'USD',
 		ratio: 1,

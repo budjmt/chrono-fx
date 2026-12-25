@@ -1672,6 +1672,21 @@ export const DOCS: Record<
 	// The new cedi of 1967 (R-005).
 	// The National Bank of Yugoslavia's official rates, republished (R-027).
 	// R-004: Libya's parallel market, 2015–2016.
+	// R-008: Cuba's informal rate at the ends of 2020, 2021 and 2022. Quoted only.
+	'vidal-luis-2024': {
+		citation:
+			'Vidal, P. & Luis, L. R. (2024). Cuba’s Monetary Reform and Triple-Digit Inflation. Latin American Research Review',
+		url: 'https://www.cambridge.org/core/journals/latin-american-research-review/article/cubas-monetary-reform-and-tripledigit-inflation/1086A26D58D4B72FF84F21A57A2F2794',
+		text: 'https://www.cambridge.org/core/product/1086A26D58D4B72FF84F21A57A2F2794/core-reader',
+		html: true
+	},
+	'luis-2023': {
+		citation:
+			'Luis, L. R. (6 January 2023). Inflation and Macro Policies in Cuba. Association for the Study of the Cuban Economy',
+		url: 'https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1',
+		text: 'https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1',
+		html: true
+	},
 	'wb-lby-2016-spring': {
 		citation: 'World Bank, “Libya’s Economic Outlook – Spring 2016”',
 		url: 'https://www.worldbank.org/en/country/libya/publication/economic-outlook-spring-2016',
@@ -4878,6 +4893,24 @@ export const BOOKS = {
 		url: 'https://gov.sr/wp-content/uploads/2022/11/Centrale-Bank-van-Suriname-CBvS-Jaarrekening-2015.pdf',
 		file: '.cache/books/cbvs-jaarverslag-2015.pdf',
 		offset: 14
+	},
+	'cepal-bp-2023-cub': {
+		citation: 'CEPAL, Balance Preliminar de las Economías de América Latina y el Caribe 2023, Cuba',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/bbf882f0-8bb0-4b21-b051-34c664264876/content',
+		file: '.cache/books/cepal-bp-2023-cub.pdf',
+		offset: 0
+	},
+	'cepal-bp-2025-cub': {
+		citation: 'CEPAL, Balance Preliminar de las Economías de América Latina y el Caribe 2025, Cuba',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/cc6082da-1651-4123-b7ac-6181cc2d8b78/content',
+		file: '.cache/books/cepal-bp-2025-cub.pdf',
+		offset: 0
+	},
+	'cepal-ee-2025-cub': {
+		citation: 'CEPAL, Estudio Económico de América Latina y el Caribe 2025, Cuba',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/164cb65e-0bff-4247-a896-898650d262d9/content',
+		file: '.cache/books/cepal-ee-2025-cub.pdf',
+		offset: 0
 	},
 	'cepal-bp-2024-cub': {
 		citation: 'CEPAL, Balance Preliminar de las Economías de América Latina y el Caribe 2024, Cuba',

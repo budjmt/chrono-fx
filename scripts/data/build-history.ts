@@ -322,6 +322,8 @@ const SHORT: Record<string, string> = {
 	'xjp-ve': 'xjp.cl',
 	'wfp-market-years': 'the World Food Programme',
 	'wb-mem-2022': 'The World Bank',
+	'cepal-cub-informal': 'ECLAC',
+	'luis-2023': 'Luis (2023)',
 	'lon-memorandum-1926-pl': 'Poland’s statistical office',
 	'shanghai-prices-1958': 'the compilation of Shanghai prices of 1958',
 	'danyi-2022': 'Danyi (2022)',

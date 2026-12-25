@@ -2379,6 +2379,18 @@ export const CONTEXT: Record<
 		context:
 			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate in 1986, 1991 and 1992, applied to the official average. The study doesn’t say where its figures come from; its 1989 agrees with the World Bank’s.'
 	},
+	'cepal-cub-informal': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Cuba’s informal market from 2023 to 2025, the average the UN’s regional commission gives. Those of 2023 and 2025 leave out December. Used because almost nobody could buy dollars at the fixed official rates of 24 and 120 pesos.'
+	},
+	'luis-2023': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Cuba’s informal market in 2021 and 2022, halfway between the rates at the start and the end of each year. No published average was found.'
+	},
 	'wfp-market-years': {
 		group: 'fx',
 		tier: 'C',

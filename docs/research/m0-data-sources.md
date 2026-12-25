@@ -3164,6 +3164,10 @@ Turkey in 1801, which follows the same index: levels for 1801–1914 agree withi
   the coordinates of the vector chart. The official line read the same way gives 809.4 for 2021 (published: 805.9). The report allows non-commercial reuse with attribution. Yemen's and
   Somalia's World Bank factors already follow the market (Aden: 1,815.6 and 2,103.4 in the survey, 1,819.6 and 2,091.1 in the factor). Not changed:
   Libya 2015–22, South Sudan 2017–21, Ethiopia and Burundi, whose current rates are official or whose years were settled in R-004.
+- **Cuba's informal market, 2021–25 (2026-12-24, R-008, `market-years.ts`):** pesos per US dollar. ECLAC: "La cotización promedio para el año (enero-noviembre) en el mercado informal se situó en 212 pesos cubanos por dólar"
+  ([Balance Preliminar 2023, Cuba](https://repositorio.cepal.org/server/api/core/bitstreams/bbf882f0-8bb0-4b21-b051-34c664264876/content), p. 2); "cuya cotización promedio para el año 2024 se estimó en 325" (Estudio Económico 2025, Cuba, p. 3; the
+  Balance of 2024 had 320 to November); "una cotización promedio de 375 pesos cubanos por dólar entre enero y noviembre" (Balance Preliminar 2025, Cuba, p. 2). 2021 and 2022 are derived, D: (40 + 72) / 2 = 56 and (72 + 170) / 2 = 121, from
+  Vidal and Luis (2024) for January 2021 ("the dollar traded at 40 in the informal market") and [Luis (2023)](https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1) for the ends of 2021 and 2022. Vidal and Luis have about 80 for December 2021.
 
 ## Grain in Mesopotamia, Egypt and Constantinople (2026-12-24, R-051, R-088, R-090)
 

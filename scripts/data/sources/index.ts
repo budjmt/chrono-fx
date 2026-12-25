@@ -6058,6 +6058,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://cesa.rc.iseg.ulisboa.pt/RePEc/cav/cavwpp/wp64.pdf'
 		}
 	},
+	'cepal-cub-informal': {
+		id: 'cepal-cub-informal',
+		name: 'ECLAC, Cuba: the informal market’s yearly average (2023, 2025)',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/cc6082da-1651-4123-b7ac-6181cc2d8b78/content',
+		license: 'United Nations publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'Comisión Económica para América Latina y el Caribe',
+			date: '2025',
+			title: 'Balance Preliminar de las Economías de América Latina y el Caribe 2025: Cuba',
+			detail:
+				'p. 2, for 2025; the 2023 edition, p. 2, for 2023; Estudio Económico 2025: Cuba, p. 3, for 2024',
+			url: 'https://repositorio.cepal.org/server/api/core/bitstreams/cc6082da-1651-4123-b7ac-6181cc2d8b78/content'
+		}
+	},
+	'luis-2023': {
+		id: 'luis-2023',
+		name: 'Luis (2023), and Vidal and Luis (2024): Cuba’s informal rate at the ends of 2020 to 2022',
+		url: 'https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1',
+		license: 'No open licence; figures cited',
+		ref: {
+			type: 'webpage',
+			author: 'Luis, L. R.',
+			date: '2023',
+			title: 'Inflation and Macro Policies in Cuba',
+			container: 'Association for the Study of the Cuban Economy',
+			detail:
+				'72 pesos at the end of 2021 and 170 at the end of 2022, from elTOQUE; the 40 of January 2021 is from Vidal and Luis (2024), Latin American Research Review. The averages are ChronoFX’s',
+			url: 'https://www.ascecuba.org/post/inflation-and-macro-policies-in-cuba-1'
+		}
+	},
 	'wfp-market-years': {
 		id: 'wfp-market-years',
 		name: 'World Food Programme, food prices (exchange rate, unofficial): yearly averages',

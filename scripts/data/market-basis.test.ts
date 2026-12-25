@@ -42,9 +42,10 @@ function unexplained(rates: Record<string, CurrentRate>, market: Record<string, 
 
 describe('the last year and today are on one basis (R-008)', () => {
 	it('every current market rate follows a yearly market rate', () => {
-		// Cuba's floating rate began on 18 December 2025; its years to 2025 say they are official.
-		const ids = Object.keys(latest.market ?? {}).filter((id) => id !== 'CUP');
-		expect(ids).toEqual(expect.arrayContaining(['LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER']));
+		const ids = Object.keys(latest.market ?? {});
+		expect(ids).toEqual(
+			expect.arrayContaining(['CUP', 'LYD', 'MWK', 'SDG', 'SOS', 'SSP', 'VES', 'YER'])
+		);
 		for (const id of ids) {
 			const then = yearly(id)!;
 			expect(isMarketRate(id, then.year, then.source), `${id} ${then.year}`).toBe(true);
@@ -98,6 +99,8 @@ describe('the market’s yearly averages', () => {
 		close(of('MWK', 2019), [745.541, 833.5, 918.9, 1264.8, 1744.25, 2966.67, 4058.33]);
 		close(of('SSP', 2022), [534.511, 930.331, 3182.87, 5769.14]);
 		close(of('LYD', 2022), [4.81318, 5.3575, 6.84, 7.3833]);
+		// 2020 is the companies' rate, with its own note.
+		close(of('CUP', 2020), [1, 56, 121, 212, 325, 375]);
 		close(of('SDG', 2022), [546.759, 723.333, 1947.5, 2940.25]);
 	});
 });
