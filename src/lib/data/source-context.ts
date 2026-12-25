@@ -2430,6 +2430,12 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context: 'The Estonian mark from 1922 to 1927: the dollar’s yearly average in Tallinn.'
 	},
+	'hagstofa-sog18006': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Iceland’s króna in 1921: a yearly average worked out later from its gold value, as nothing was quoted officially before June 1922.'
+	},
 	'hagstofa-1984': {
 		group: 'fx',
 		tier: 'C',

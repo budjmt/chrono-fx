@@ -6632,6 +6632,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.digar.ee/arhiiv/et/download/134558'
 		}
 	},
+	'hagstofa-sog18006': {
+		id: 'hagstofa-sog18006',
+		name: 'Statistics Iceland, historical statistics: the króna’s rate and gold value, 1914–2020',
+		url: 'https://px.hagstofa.is/pxis/pxweb/is/Sogulegar/Sogulegar__sogul_peningamal/SOG18006.px',
+		license:
+			'Free to reuse with Statistics Iceland cited (statice.is/services: “may be reused, copied and shared in any format or medium for any purpose as long as Statistics Iceland is cited as a source”)',
+		ref: {
+			type: 'dataset',
+			author: 'Hagstofa Íslands',
+			date: '2021',
+			title:
+				'Skráð sölugengi erlends gjaldeyris, gullgildi og raungengi íslenskrar krónu 1914–2020',
+			detail:
+				'table SOG18006, after Jóhannes Nordal and Ólafur Tómasson, Frá floti til flots, pp. 227–229',
+			publisher: 'Hagstofa Íslands, Reykjavík',
+			url: 'https://px.hagstofa.is/pxis/pxweb/is/Sogulegar/Sogulegar__sogul_peningamal/SOG18006.px'
+		}
+	},
 	'hagstofa-1984': {
 		id: 'hagstofa-1984',
 		name: 'Statistics Iceland, Tölfræðihandbók 1984: yearly average gold value of the króna, 1922–1981',

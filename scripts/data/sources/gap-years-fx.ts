@@ -287,6 +287,26 @@ const ICELAND_1930 = read(
 	'About the middle of June 1922, when foreign currencies began to be officially quoted'
 );
 
+/**
+ * Iceland 1921 (R-169): the central bank's historians' estimate, in Statistics Iceland's historical database. In the
+ * same table the pound is 24.54 and the Danish krone 1.15, which come to 6.38 and 6.55 to the dollar through the app's
+ * rates for them (derived). Its 1920 is left out: 7.32, 25.90 and 1.03, which come to 7.32, 7.10 and 6.48.
+ */
+const ICELAND_1921 = 6.4503;
+const ICELAND_TABLE = read(
+	'Statistics Iceland, Skráð sölugengi erlends gjaldeyris, gullgildi og raungengi íslenskrar krónu 1914–2020 (SOG18006), after Jóhannes Nordal and Ólafur Tómasson, Frá floti til flots, pp. 227–229',
+	'https://px.hagstofa.is/pxis/pxweb/is/Sogulegar/Sogulegar__sogul_peningamal/SOG18006.px',
+	'Opinber skráning íslensku krónunnar í erlendri mynt hófst 13. júní 1922. Fyrir þann tíma er gengi hennar reiknað út frá gullgildi.'
+);
+const ICELAND_OUTSIDE_BANKS = read(
+	'Thorsteinsson, T. (1928). Island under og efter Verdenskrigen. Copenhagen: Gad, pp. 41–42',
+	'https://archive.org/details/EconomicSocialHi0004Carn_x1l2',
+	[
+		'en stor Del af Valutahandelen kom derfor til at foregaa udenom Bankerne til højere Priser i islandske Kroner',
+		'I Slutningen af Aaret 1921 var £-Kursen i Reykjavik saaledes 26 à 27 Kr., medens den var Kr. 20,90 i danske Kroner'
+	]
+);
+
 export interface GapYearRate {
 	id: CurrencyId;
 	year: number;
@@ -314,6 +334,14 @@ const ICELAND: GapYearRate[] = ICELAND_GOLD.map(([year, percent]) => ({
 }));
 
 export const GAP_YEARS_FX: GapYearRate[] = [
+	{
+		id: 'ISJ',
+		year: 1921,
+		value: ICELAND_1921,
+		source: 'hagstofa-sog18006',
+		tier: 'D',
+		note: `A later estimate for the year, in Statistics Iceland’s historical series: 1.15 krónur to the Danish krone. Nothing was quoted officially before June 1922, so it was worked out from the króna’s gold value; how that was found isn’t said. The banks sold Danish kroner at par, which would make 5.69 to the dollar, but as few as they could, and much trade went past them at higher prices. At the end of the year the pound cost 26 to 27 krónur in Reykjavík, against 24 in this series, so the króna may have been weaker still. ${citeText(ICELAND_TABLE)}`
+	},
 	{
 		id: 'X-AHK',
 		year: 1918,
@@ -611,6 +639,8 @@ export const GAP_YEARS_CROSS = [
 ];
 
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'ISJ 1921', cite: ICELAND_TABLE },
+	{ label: 'ISJ 1921, outside the banks', cite: ICELAND_OUTSIDE_BANKS },
 	{ label: 'ISJ 1922–25', cite: ICELAND_BOOK },
 	{ label: 'ISJ official quotations from June 1922', cite: ICELAND_1930 },
 	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },

@@ -6785,25 +6785,18 @@ export const FX_PEGS: Peg[] = [
 		])
 	},
 	{
+		// Statistics Iceland's later series (SOG18006) has 1.03 krónur to the Danish krone in 1920, but 7.32 to the dollar and
+		// 25.90 to the pound, about 1.16 and 1.13 to the Danish krone (derived). They don't agree, so it isn't used (R-169).
 		id: 'ISJ',
 		to: 'DKK',
 		ratio: 1,
 		years: [1920, 1920],
 		tier: 'C',
-		note: 'The banks’ rate, held at par with the Danish krone all year by rationing foreign money. From the second half of the year the króna was also quoted below it, though not officially; no figure was found.',
+		note: 'The banks’ rate, held at par with the Danish krone all year by rationing foreign money. From the second half of the year the króna was also quoted below it, though not officially. Statistics Iceland’s later estimates for the year make foreign money 3% to 16% dearer and don’t agree with each other, so they are not used.',
 		cite: THORSTEINSSON(
 			40,
 			'I hele Aaret 1920 blev der holdt Parikurs mellem den islandske og den danske Krone'
 		)
-	},
-	{
-		id: 'ISJ',
-		to: 'DKK',
-		ratio: 1,
-		years: [1921, 1921],
-		tier: 'D',
-		note: 'The banks’ rate, still at par with the Danish krone, which is too strong: they sold as little as they could, and much trade went past them at higher prices. At the end of the year the pound cost 26 to 27 krónur in Reykjavík, against 20.90 Danish kroner, so the króna was then worth about a fifth less. No average of those prices was found.',
-		cite: THORSTEINSSON(42, 'medens den var Kr. 20,90 i danske Kroner')
 	},
 	{
 		id: 'X-GRR',

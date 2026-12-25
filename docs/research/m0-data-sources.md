@@ -4193,6 +4193,31 @@ prices are **derived** as value over weight:
 - **Weak point:** the later editions repeat the sentence of 1927 word for word, so they don't show that anyone checked again. Nothing read covers 1936–41.
 - **Terms:** none found for the yearbook; facts cited, with short quotes.
 
+### Iceland's króna in 1921 (2026-12-25, R-169)
+
+**1921 is 6.4503 krónur to the dollar (D), in place of the banks' par with Denmark, 5.69 (D).**
+
+- **Source:** Statistics Iceland's historical database, table [SOG18006](https://px.hagstofa.is/pxis/pxweb/is/Sogulegar/Sogulegar__sogul_peningamal/SOG18006.px), "Skráð sölugengi erlends gjaldeyris, gullgildi og raungengi íslenskrar krónu 1914–2020",
+  after Jóhannes Nordal and Ólafur Tómasson, _Frá floti til flots_, pp. 227–229. Read through the database's own API, which is open to scripts. SOG08009, credited to Landsbanki's annual reports, has the same figures.
+- **What it is:** a later estimate. "Opinber skráning íslensku krónunnar í erlendri mynt hófst 13. júní 1922. Fyrir þann tíma er gengi hennar reiknað út frá gullgildi." How the gold value was found isn't said.
+- **Terms:** content "may be reused, copied and shared in any format or medium for any purpose as long as Statistics Iceland is cited as a source" ([statice.is](https://statice.is/services)).
+
+| Year | Dollar | Pound | Danish krone | Dollar through the pound (derived) | Dollar through the krone (derived) | In the app       |
+| ---- | ------ | ----- | ------------ | ---------------------------------- | ---------------------------------- | ---------------- |
+| 1920 | 7.3166 | 25.90 | 1.03         | 7.10                               | 6.48                               | 6.29 (C), at par |
+| 1921 | 6.4503 | 24.54 | 1.15         | 6.38                               | 6.55                               | 6.45 (D)         |
+| 1922 | 5.8506 | 25.96 | 1.18         | 5.86                               | 5.64                               | 5.77 (D)         |
+| 1923 | 6.6149 | 29.27 | 1.18         | 6.40                               | 6.38                               | 6.42 (C)         |
+| 1924 | 7.1813 | 31.15 | 1.18         | 7.06                               | 7.05                               | 7.04 (C)         |
+| 1925 | 5.2600 | 25.33 | 1.10         | 5.25                               | 5.26                               | 5.23 (C)         |
+
+The derived columns are the table's rate times the app's yearly rate of the pound or the Danish krone to the dollar.
+
+- **1921:** the three agree within 3%. A check from the time: Thorsteinsson (1928), pp. 41–42, read on the page images, says that "en stor Del af Valutahandelen" went past the banks "til højere Priser". At the end of 1921 the pound was "26 à 27 Kr." in Reykjavík, against 20.90
+  Danish kroner: 1.27 krónur to the Danish krone at the middle (derived). The table has 24 and 1.15 for that day. So the estimate lies between the banks' par and what was paid outside them, and may still be too strong. Hence D.
+- **1920 is not used.** The dollar makes the króna 14% weaker than the banks' par, the Danish krone only 3%. Thorsteinsson has par held "I hele Aaret 1920", with a lower rate beside it late in the year. Par stays, at C.
+- **1922–25 are not changed.** They come from the office's handbook of 1984. The table's dollar is 1–3% higher, but its pound comes to within 2% of the app's figures. For January to June 1922, SOG08010 has only the Danish krone, at 1.
+
 ### Quality sweep: the older North Korean won and Haiti's paper gourde (2026-12-25)
 
 A check of every entry for contradictions in dates, changeovers, names, pictures, texts and jumps in value. Most jumps are real and

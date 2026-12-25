@@ -7670,6 +7670,23 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-014](#r-014), 2026-12-25
 - **Lead, unread:** Reykjavík's newspapers on timarit.is. Read its robots.txt and terms first.
 - **Acceptance:** S1–S5; enough dated quotations for a yearly average for 1921.
 
+**Worked on 2026-12-25 by Claude Code** (commit `R-169: …`). Evidence: m0-data-sources.md, 2026-12-25, "Iceland's króna in 1921".
+
+- **Changed:** 1921 is 6.45 to the dollar in place of 5.69, still D: a yearly average published by Statistics Iceland, 1.15 krónur to the Danish krone. It is a later estimate, not an average of prices paid outside the banks.
+- **1920 stays** at par (C). The same table's figures for that year don't agree with each other. Its note now says so.
+- **1922–25 stay.** The table's dollar is 1–3% above the app's, but its pound comes to within 2% of them.
+- **Not met:** the acceptance as written. No dated quotations were read: timarit.is and baekur.is ask for a captcha.
+- **To open in a browser, unread.** A search engine's summary says what each has, and none of it was checked:
+  - [Morgunblaðið, 13 December 1921](https://timarit.is/page/1207112): the pound sold locally at about 26 to 27 krónur.
+  - [Heimskringla, 15 September 1920](https://timarit.is/page/2157688): a premium of about 5% on Danish money.
+  - _Vísir_ of [14 April](https://timarit.is/page/1122783), [8 August](https://timarit.is/page/1123163) and [12 October 1921](https://timarit.is/page/1123387), and
+    [Morgunblaðið, 17 December 1921](https://timarit.is/page/1207130): tables of rates. At least one such table is headed Copenhagen, so check whose krónur they are.
+  - [Hagskinna, p. 667 of the viewer](https://baekur.is/bok/8f318e69-dc49-4a9f-a8ec-805b2352bad0/0/667/Hagskinna), and Nordal and Tómasson, _Frá floti til flots_, pp. 227–229, for how the figures of 1920 and 1921 were reached.
+  - The Althing's debates of 1921 and 1922. Its pages refuse scripts (403), but its robots.txt points automated users to an
+    [XML service](https://www.althingi.is/altext/xml/), whose speech lists start with the 20th session. It was left alone, as the site had just refused.
+- **Dead ends:** skemman.is (403) and paperspast.natlib.govt.nz (bot check) were left alone; sogulegar.hagstofa.is answered 502. The Internet Archive's full-text search has nothing on the króna in 1921 but Thorsteinsson.
+- **Proposed status:** `blocked`, for the newspapers, or `done` if the estimate is enough.
+
 <a id="r-170"></a>
 
 ### R-170 · Pennsylvania’s paper money below coin, 1781–89

@@ -305,6 +305,7 @@ const SHORT: Record<string, string> = {
 	'ee-statistika-1922': 'Estonia’s statistical office (1922)',
 	'ee-statistika-1928': 'Estonia’s statistical office (1928)',
 	'hagstofa-1984': 'Statistics Iceland (1984)',
+	'hagstofa-sog18006': 'Statistics Iceland’s historical series',
 	'lon-course-1946': 'the League of Nations (1946)',
 	'bcb-historia-monetaria': 'the Central Bank of Bolivia',
 	'frb-1919-21': 'the Federal Reserve Bulletin',

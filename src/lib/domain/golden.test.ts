@@ -6929,7 +6929,7 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-MAR', 1917, 1.35832, 'C'],
 			['X-MAR', 1920, 1.39024, 'D'], // bought back at ten francs the rial
 			['ISJ', 1920, 6.29327, 'C'],
-			['ISJ', 1921, 5.69476, 'D']
+			['ISJ', 1921, 6.4503, 'D'] // an estimate; the banks' par with Denmark gave 5.69 (R-169)
 		] as const) {
 			near(at(id, y).value!, v, 1e-3);
 			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
