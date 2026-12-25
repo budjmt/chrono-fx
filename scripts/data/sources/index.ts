@@ -5890,6 +5890,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'http://documents.worldbank.org/curated/en/239451468915082796/text/multi0page.txt'
 		}
 	},
+	'wfp-market-years': {
+		id: 'wfp-market-years',
+		name: 'World Food Programme, food prices (exchange rate, unofficial): yearly averages',
+		url: 'https://data.humdata.org/organization/wfp',
+		license: 'CC BY 3.0 IGO',
+		ref: {
+			type: 'dataset',
+			author: 'World Food Programme',
+			title: 'Food prices: exchange rate (unofficial)',
+			detail:
+				'Malawi, South Sudan, Sudan and Libya. The yearly averages, and the median where there are several markets, are ChronoFX’s. CC BY 3.0 IGO',
+			container: 'Humanitarian Data Exchange',
+			url: 'https://data.humdata.org/organization/wfp',
+			retrieved: '2026-12-24'
+		}
+	},
+	'wb-mem-2022': {
+		id: 'wb-mem-2022',
+		name: 'World Bank, Malawi Economic Monitor (December 2022)',
+		url: 'https://documents1.worldbank.org/curated/en/099945012012289449/pdf/P17952904c6c4603d0b0660c8a8483efa59.pdf',
+		license: 'Non-commercial use with attribution',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2022',
+			title: 'Malawi economic monitor, December 2022',
+			detail: 'figure 1.27, p. 34',
+			url: 'https://documents1.worldbank.org/curated/en/099945012012289449/pdf/P17952904c6c4603d0b0660c8a8483efa59.pdf'
+		}
+	},
 	'nielsen-2004': {
 		id: 'nielsen-2004',
 		name: 'Nielsen, Money Demand in the Yugoslavian Hyperinflation 1991–1994',

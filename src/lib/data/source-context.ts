@@ -72,13 +72,19 @@ export const CONTEXT: Record<
 		group: 'rates',
 		tier: 'C',
 		context:
-			'What a dollar costs on the market in Malawi, Yemen (Aden) and South Sudan, from the World Food Programme’s monthly survey, because the other sources give only the official rate. Also used for the Sudanese pound when Rate Sudan can’t be reached. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+			'What a dollar costs on the market in Malawi, Yemen (Aden), South Sudan and Libya (Tripoli), from the World Food Programme’s monthly survey, because the other sources give only the official rate. Also used for the Sudanese pound when Rate Sudan can’t be reached. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
 	},
 	'fews-market-rates': {
 		group: 'rates',
 		tier: 'C',
 		context:
 			'What a dollar costs on Somalia’s markets, from the monthly survey by Somalia’s food-security unit (FSNAU) and FEWS NET, because the other sources give only the official rate. Used for up to 100 days from the figure’s own date; after that the official rate is shown.'
+	},
+	'xjp-ve-daily': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'What a dollar costs on Venezuela’s parallel market, as DolarToday and EnParaleloVzla publish it, because the other sources give only the official rate. Used for up to 30 days from the figure’s own date; after that the official rate is shown.'
 	},
 	'event-mof-japan': {
 		group: 'lineage',
@@ -2305,6 +2311,18 @@ export const CONTEXT: Record<
 		tierNote: 'D in 1987, when prices more than doubled.',
 		context:
 			'How much more a US dollar cost on Guinea-Bissau’s parallel market than at the official rate, 1987 to 1990, applied to the official average.'
+	},
+	'wfp-market-years': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on the market, averaged over the year from the World Food Programme’s monthly survey: Malawi (Lilongwe) and Sudan (Khartoum) from 2023 to 2025, Libya (Tripoli) from 2023 and South Sudan in 2024 and 2025. Used because today’s rates for these currencies are market rates too, and the official ones were far lower.'
+	},
+	'wb-mem-2022': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost in cash at Malawi’s exchange bureaux from 2020 to 2022, read off a chart in the World Bank’s report to about 5 kwacha. The survey used for later years starts in 2023.'
 	},
 	'nielsen-2004': {
 		group: 'fx',

@@ -31,7 +31,7 @@ export function fewsRate(
 		today,
 		official?.perUsd,
 		// The official 571 has long been nominal: the market's rate was 55 times it in October 2026.
-		MAX_RATIO
+		{ maxRatio: MAX_RATIO }
 	);
 	return {
 		perUsd: o.perUsd,

@@ -202,6 +202,8 @@ import {
 	ZW_MONTHS,
 	type ClioReplaced
 } from './sources/stale-cpi.js';
+import { isMarketRate } from './market-basis.js';
+import { MARKET_YEARS } from './sources/market-years.js';
 import { HYPERINFLATIONS, zwParallelYears } from './sources/hyperinflations.js';
 import { VE_PARALLEL_FX } from './sources/venezuela-parallel.js';
 import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflations.js';
@@ -305,6 +307,8 @@ const SHORT: Record<string, string> = {
 	'wb-gnb-1992': 'The World Bank',
 	'growthlab-2016': 'Harvard’s Growth Lab',
 	'xjp-ve': 'xjp.cl',
+	'wfp-market-years': 'the World Food Programme',
+	'wb-mem-2022': 'The World Bank',
 	'lon-memorandum-1926-pl': 'Poland’s statistical office',
 	'shanghai-prices-1958': 'the compilation of Shanghai prices of 1958',
 	'danyi-2022': 'Danyi (2022)',
@@ -1462,19 +1466,6 @@ const OWN_NAMES: Record<string, string> = {
 	'PL-DZ': 'Free City of Danzig'
 };
 
-/** Sources that give what people paid, not the official rate. */
-const MARKET_RATES = new Set([
-	'wb-dec-fx',
-	'zw-parallel',
-	'pwt-xr',
-	'nielsen-2004',
-	'imf-cr-05-359',
-	'wb-gnb-1992',
-	'growthlab-2016',
-	'shanghai-prices-1958',
-	'xjp-ve'
-]);
-
 const WEO_ONLY =
 	'The only index we have for this country. Early years can be the IMF staff’s estimates, which it doesn’t mark.';
 const WEO_FISCAL = 'The IMF’s years here can be fiscal years, standing in for calendar years.';
@@ -2059,6 +2050,8 @@ async function main() {
 	// and Venezuela 2011–25.
 	for (const { id, year, ...r } of [...INFLATION_FX, ...VE_PARALLEL_FX])
 		addFx(id, year, { ...r, priority: 0.4 });
+	// The market's yearly averages, where the current rate is a market rate (sources/market-years.ts).
+	for (const { id, year, ...r } of MARKET_YEARS) addFx(id, year, { ...r, priority: 0.4 });
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
 	addFx('X-DEG', 1914, {
@@ -2174,7 +2167,7 @@ async function main() {
 				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par', 'bcb-fx'].includes(best.source) ||
 				(best.source === 'clio-fx' && year >= 1950);
 			// Not on a market rate, or an estimate of one.
-			const quoted = MARKET_RATES.has(best.source) ? undefined : exchangeControl(id, year);
+			const quoted = isMarketRate(id, year, best.source) ? undefined : exchangeControl(id, year);
 			const premium =
 				!quoted && issuer && official
 					? parallelPremium(issuer, year, best.value, unitsOf(id))

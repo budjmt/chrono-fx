@@ -489,17 +489,24 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
   days earlier and its quotes aren't crossed; then a bundled Rate Sudan quote of the same age; then the official
   rate at tier D. Other currencies are unaffected. The official rate was about 600 pounds to the dollar against a
   street rate near 11,800.
-- **Monthly market rates (R-008, 2026-12-24):** Malawi, Yemen (Aden) and South Sudan take the World Food Programme's
+- **Monthly market rates (R-008, 2026-12-24):** Malawi, Yemen (Aden), South Sudan and Libya (Tripoli) take the World Food Programme's
   "exchange rate (unofficial)", published each month on the
   [Humanitarian Data Exchange](https://data.humdata.org/organization/wfp) (CC BY 3.0 IGO), tier C, before the official
   rate. Browsers can't read the files, so they are bundled at build time only (`market` in the snapshot). A figure
   counts for 100 days from its own date, not from the build's; after that, or if the build got no usable figure, the
-  official rate is used, C for Malawi and D for the other two. Figures out of line with the official rate (under 0.8
+  official rate is used, C for Malawi, B for Libya and D for the other two. Figures out of line with the official rate (under 0.8
   or over 50 times) or with the month before (more than double or less than half) are refused. The month is in the
   rate's note. If every live source fails, the bundled snapshot is shown as it is, with its notice, whatever its
-  age. Sudan's figure is used after both forms of Rate Sudan's, whose limit stays at three days. Libya keeps the
-  official rate at B, with a note: the survey had no figure from March to September 2026.
+  age. Sudan's figure is used after both forms of Rate Sudan's, whose limit stays at three days. Libya's survey has
+  gaps (none from March to September 2026); without a recent figure it keeps the official rate at B, with a note.
   Somalia takes FSNAU and FEWS NET's monthly rate on the same terms (public, with credit), before the official rate at D; it may be up to 100 times the official one, as it was 55 times in October 2026.
+- **One basis for the last years and today (R-008, 2026-12-24):** a currency whose current rate is a market rate takes
+  the market's yearly averages for the years before it, back to the year when market and official rates were last close
+  (`market-years.ts`), at C, with the official figure in the note. The World Bank's alternative factor counts as a market
+  rate only in the years it follows one (`market-basis.ts`). A test fails if a currency's last year and its current rate
+  are on different bases and neither says so. So Venezuela, whose past years are the parallel market's, takes
+  the same file's newest daily figure (xjp.cl, CC BY 4.0), bundled like the monthly ones but for 30 days only; after
+  that the official rate, C, with a note. A dollar cost 18% more than officially on 10 December 2026.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.
 - **Trade-off accepted:** visitors' browsers contact frankfurter.dev (and, on failure, jsDelivr/Cloudflare). This is disclosed on the Attributions & Methodology page. It also removes the earlier advantage of no third-party calls.
 - A keyed provider (§10 Q5) is not possible without a proxy under this design, because keys can't ship to the client. That is another reason not to add one in v1.

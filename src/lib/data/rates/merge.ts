@@ -15,7 +15,9 @@ export const OFFICIAL_ONLY: Readonly<Record<CurrencyId, 'B' | 'C' | 'D'>> = {
 	...{ CUP: 'D', ERN: 'D', KPW: 'D', SDG: 'D', SOS: 'D', TMT: 'D', YER: 'D' },
 	...{ BIF: 'C', MMK: 'C', MWK: 'C' },
 	// R-008, 2026-12-24. South Sudan's is the fallback for its market rate.
-	...{ SSP: 'D', LYD: 'B' }
+	...{ SSP: 'D', LYD: 'B' },
+	// Venezuela's too: a sixth weaker on the parallel market.
+	...{ VES: 'C' }
 };
 export const OFFICIAL_ONLY_NOTES = {
 	B: 'This is the official rate. A dollar costs more on the market.',
@@ -25,7 +27,8 @@ export const OFFICIAL_ONLY_NOTES = {
 /** Where the market's price is nearer than those notes say. */
 const OWN_NOTES: Readonly<Record<CurrencyId, string>> = {
 	SSP: 'This is the official rate. On the market a dollar cost about a quarter more in November 2026, 7,753 pounds, by the World Food Programme’s survey.',
-	LYD: 'This is the official rate. On the market in Tripoli a dollar cost about half as much again in October 2026, 9.89 dinars, by the World Food Programme’s survey.'
+	LYD: 'This is the official rate. On the market in Tripoli a dollar cost about half as much again in October 2026, 9.89 dinars, by the World Food Programme’s survey.',
+	VES: 'This is the official rate. On the parallel market a dollar cost about a sixth more in December 2026, 1,101 bolívares on the 10th, by xjp.cl’s daily figures.'
 };
 export const officialNote = (code: CurrencyId, tier: 'B' | 'C' | 'D') =>
 	OWN_NOTES[code] ?? OFFICIAL_ONLY_NOTES[tier];

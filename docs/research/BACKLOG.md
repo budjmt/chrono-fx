@@ -489,6 +489,11 @@ two note markets, Ethiopia and Libya, and the other currencies in the question.
 time and used for 100 days from the figure's own date, then the official rate; Sudan's stands behind Rate Sudan (spec §6.5). South Sudan's official rate is D, Libya's B with a note.
 [Candidates](investigations/R-008-current-market-rate-sources/2026-12-24-candidates.csv).
 
+**The years before, put on the same basis 2026-12-24 by Claude Code** (commit `R-008: …`): yearly rates for 2023–25 stood at the official level while today's were the market's, so
+100,000 kwacha was $57.12 for 2025 and $23.30 now. Malawi 2020–25, South Sudan 2024–25, Libya 2023–25 and Sudan 2023–25 now take the market's averages at C, and Libya's current rate is the
+market's too (9.89, October 2026). The World Bank's factor no longer counts as a market rate where it is close to the official one, so Burma's 2024–25 say they are official. A test guards
+the join ([m0-data-sources](m0-data-sources.md), "The market's yearly averages").
+
 - **Remains:** Somalia is in, from FEWS NET (commit `R-008: Somalia…`); no usable free source was found for Cuba, North Korea, Eritrea, Turkmenistan, Burma or Burundi (WFP's rows stop in April
   2024). Ethiopia's gap has no current quote (WFP's rows stop in June 2025). The bundled figures need `pnpm data:rates` run at least every two months or so to stay within 100 days.
 

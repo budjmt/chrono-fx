@@ -44,6 +44,11 @@ export const WFP_COUNTRIES: Country[] = [
 		slug: 'sudan',
 		only: { column: 'market', value: 'Khartoum' },
 		where: () => 'in Khartoum'
+	},
+	{
+		currency: 'LYD',
+		slug: 'libya',
+		where: () => 'in Tripoli'
 	}
 ];
 

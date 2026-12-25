@@ -8216,24 +8216,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'By May 2024, the exchange rate had increased to 5000/- per USD on the black market'
 			])
 		},
-		{
-			ids: ['MWK'],
-			from: 2025,
-			to: 2025,
-			cite: wiki(
-				'Malawian kwacha',
-				'in the street, US dollars can bring a black market rate of 4300 kwachas.'
-			)
-		},
-		{
-			ids: ['SSP'],
-			from: 2024,
-			to: 2024,
-			cite: wiki(
-				'South Sudanese pound',
-				'the commercially available exchange rate was SSP 2290.94 for US$1, and the parallel exchange rate was SSP 4850 for US$1.'
-			)
-		},
 		// R-004 (2026-12-09). The official annual averages (WDI PA.NUS.FCRF) are unchanged and agree
 		// with WDI's November 2026 release to the shipped precision; only their rating falls, A → C.
 		// Nigeria: multiple windows and restricted FX access from 2015 until the unification of

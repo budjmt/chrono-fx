@@ -18,7 +18,7 @@ export const WFP: Source = {
 		author: 'World Food Programme',
 		title: 'Food prices: exchange rate (unofficial)',
 		detail:
-			'Malawi, Yemen, South Sudan and Sudan. The median is taken where there are several markets. CC BY 3.0 IGO',
+			'Malawi, Yemen, South Sudan, Sudan and Libya. The median is taken where there are several markets. CC BY 3.0 IGO',
 		container: 'Humanitarian Data Exchange',
 		url: 'https://data.humdata.org/organization/wfp'
 	}
@@ -39,18 +39,36 @@ export const FEWS: Source = {
 	}
 };
 
-/** Sources whose bundled figures come out monthly. */
-export const MONTHLY_SOURCES: Source[] = [WFP, FEWS];
+export const XJP: Source = {
+	id: 'xjp-ve-daily',
+	name: 'xjp.cl, Datos del tipo de cambio venezolano: the parallel dollar',
+	url: 'https://xjp.cl/',
+	license: 'CC BY 4.0 (the compiler’s; its sources’ own terms are unknown)',
+	ref: {
+		type: 'webpage',
+		author: 'Jacques-Palmer, D.',
+		date: '2026',
+		title: 'Datos del tipo de cambio venezolano',
+		container: 'xjp.cl',
+		detail: 'Parallel_Daily_Full.csv; from DolarToday and EnParaleloVzla. CC BY 4.0',
+		url: 'https://xjp.cl/'
+	}
+};
+
+/** Sources whose bundled figures are market rates; all but Venezuela's come out monthly. */
+export const MONTHLY_SOURCES: Source[] = [WFP, FEWS, XJP];
 const MONTHLY = new Set(MONTHLY_SOURCES.map((s) => s.id));
 
 /** A monthly figure older than this many days, or dated after today, isn't used. */
 export const MONTHLY_MAX_AGE_DAYS = 100;
+/** A shorter limit, where the figures are daily and move fast. */
+export const MAX_AGE_DAYS: Readonly<Record<string, number>> = { [XJP.id]: 30 };
 
 export function isFreshMonthly(rate: CurrentRate | undefined, today: string): rate is CurrentRate {
 	if (!rate || !MONTHLY.has(rate.source)) return false;
 	try {
 		const age = daysBetween(rate.date, today);
-		return age >= 0 && age <= MONTHLY_MAX_AGE_DAYS;
+		return age >= 0 && age <= (MAX_AGE_DAYS[rate.source] ?? MONTHLY_MAX_AGE_DAYS);
 	} catch {
 		return false;
 	}
@@ -84,7 +102,7 @@ export function latestMonthly(
 	rows: { date: string; perUsd: number }[],
 	today: string,
 	official: number | undefined,
-	maxRatio = OFFICIAL_RATIO.max
+	{ maxRatio = OFFICIAL_RATIO.max, maxAgeDays = MONTHLY_MAX_AGE_DAYS } = {}
 ): MonthlyObservation {
 	const byDate = new Map<string, number[]>();
 	for (const { date, perUsd } of rows) {
@@ -95,7 +113,7 @@ export function latestMonthly(
 	const dates = [...byDate.keys()].sort();
 	const date = dates.at(-1);
 	if (!date) throw new Error('no figures');
-	if (daysBetween(date, today) > MONTHLY_MAX_AGE_DAYS) throw new Error(`last figure is of ${date}`);
+	if (daysBetween(date, today) > maxAgeDays) throw new Error(`last figure is of ${date}`);
 	const median = (d: string) => {
 		const xs = byDate.get(d)!.sort((a, b) => a - b);
 		const mid = xs.length >> 1;

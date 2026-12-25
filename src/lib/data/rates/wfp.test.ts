@@ -122,13 +122,13 @@ describe('the World Food Programme’s market rates (R-008)', () => {
 		expect(s.rates.YER!.perUsd).toBe(1562.75);
 		expect(s.rates.SDG!.source).toBe(RATE_SUDAN.id);
 		expect(s.sources).toEqual([WFP]);
-		expect(problems.map((p) => p.slice(0, 3))).toEqual(['MWK', 'SSP', 'SDG']);
+		expect(problems.map((p) => p.slice(0, 3))).toEqual(['MWK', 'SSP', 'SDG', 'LYD']);
 	});
 
 	it('changes nothing when every download fails, or the licence has changed', async () => {
 		for (const f of [hdx('none', ''), hdx('yemen', yemen, 'other')]) {
 			const s = snapshot();
-			expect(await addMonthly(f, s, undefined, today)).toHaveLength(4);
+			expect(await addMonthly(f, s, undefined, today)).toHaveLength(5);
 			expect(s).toEqual(snapshot());
 		}
 	});
@@ -193,7 +193,7 @@ describe('monthly market rates in the browser', () => {
 		expect(r.snapshot.rates.SDG).toMatchObject({ perUsd: 12_000, source: RATE_SUDAN.id });
 	});
 
-	it('rates the official rates of South Sudan D and Libya B, with their notes', async () => {
+	it('rates the official rates of South Sudan D and Libya B, with their notes, when the survey has none', async () => {
 		const r = await live('2026-12-24');
 		expect(r.snapshot.rates.SSP).toMatchObject({ perUsd: 6053, tier: 'D' });
 		expect(r.snapshot.rates.SSP!.note).toContain('about a quarter more');

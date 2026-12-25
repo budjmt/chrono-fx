@@ -3113,6 +3113,15 @@ notes), which need a decision on scope (spec §2).
 - **Somalia (2026-12-24, R-008, `rates/fews.ts`):** FEWS NET's data warehouse, `https://fdw.fews.net/api/exchangeratevaluefacts/?country_code=SO`, 31,250 shillings in October 2026 (official 571), rows credited "FSNAU/FEWS NET, Somalia,
   Exchange rate" and marked "Public". FEWS NET's [policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy) asks for credit and the address of its terms, and says of third parties' data: "please check the primary source’s website, and follow
   their policies". fsnau.org states no terms of its own (home, about, contact, markets and data-set pages read 2026-12-24).
+- **The market's yearly averages (2026-12-24, R-008, `market-years.ts`):** so that the last years and today's market rates are on one basis. The
+  same survey, retail, the plain average of the year's monthly figures (derived; the median of the markets each month for South Sudan). Units per US dollar:
+  Malawi (Lilongwe) 1,744.25, 2,966.67 and 4,058.33 for 2023–25; South Sudan 3,182.87 and 5,769.14 for 2024–25; Libya (Tripoli) 5.3575, 6.84 and 7.3833 for
+  2023–25; Sudan (Khartoum) 723.33, 1,947.50 and 2,940.25 for 2023–25, the last from eight months. All have twelve months otherwise. The survey starts in January 2023 for
+  Malawi, when the market was already about a quarter above the official rate, so 2020–22 come from the exchange bureaux's median cash price in the World Bank's _Malawi Economic Monitor_ of December 2022,
+  figure 1.27, p. 34, "RBM telegraphic transfer (TT) and forex bureau cash MWK/US$ rates and spreads through Nov 17": 833.5, 918.9 and 1,264.8 (eleven months), read off
+  the coordinates of the vector chart. The official line read the same way gives 809.4 for 2021 (published: 805.9). The report allows non-commercial reuse with attribution. Yemen's and
+  Somalia's World Bank factors already follow the market (Aden: 1,815.6 and 2,103.4 in the survey, 1,819.6 and 2,091.1 in the factor). Not changed:
+  Libya 2015–22, South Sudan 2017–21, Ethiopia and Burundi, whose current rates are official or whose years were settled in R-004.
 
 ## Grain in Mesopotamia, Egypt and Constantinople (2026-12-24, R-051, R-088, R-090)
 

@@ -3,6 +3,7 @@ import type { RateSnapshot } from '../../src/lib/domain/types.js';
 import { fromFews } from '../../src/lib/data/rates/fews.js';
 import { isFreshMonthly, MONTHLY_SOURCES } from '../../src/lib/data/rates/monthly-market.js';
 import { RATE_SUDAN } from '../../src/lib/data/rates/providers.js';
+import { fromXjp } from '../../src/lib/data/rates/xjp.js';
 import { fromWfp } from '../../src/lib/data/rates/wfp.js';
 
 /**
@@ -20,12 +21,13 @@ export async function addMonthly(
 		Object.entries(snapshot.rates).filter(([, r]) => r.source !== RATE_SUDAN.id)
 	);
 	const { rates, problems } = await fromWfp(fetch, today, official, opts);
-	if (official.SOS)
-		try {
-			rates.SOS = await fromFews(fetch, today, official.SOS, opts);
-		} catch (e) {
-			problems.push(`SOS: ${(e as Error).message}`);
-		}
+	for (const [code, from] of Object.entries({ SOS: fromFews, VES: fromXjp }))
+		if (official[code])
+			try {
+				rates[code] = await from(fetch, today, official[code], opts);
+			} catch (e) {
+				problems.push(`${code}: ${(e as Error).message}`);
+			}
 	for (const [code, r] of Object.entries(previous?.market ?? {}))
 		if (!rates[code] && isFreshMonthly(r, today)) rates[code] = r;
 	if (!Object.keys(rates).length) return problems;
