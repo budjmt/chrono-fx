@@ -4695,8 +4695,17 @@ export const LINEAGE: LineageLink[] = [
 	// "₸ 1 = Rbls 500", "Rbls 200 = 1 dram"). From a currency Russia kept until 1998, so, like
 	// the links below, they mark the changeover without joining the series.
 	link('RUR', 'KGS', '1993-05-10', 200, 'B', {
-		...OFFICIALS('RUR → KGS', book('nbkr-press-som', 1, 'была равна 200 рублям')),
-		seeAlso: [WIKI('Kyrgyz som').ref],
+		...OFFICIALS(
+			'RUR → KGS',
+			doc('nbkr-som-20', [
+				'10 мая 1993 года Кыргызстан ввел собственную национальную валюту — кыргызский сом. В результате проведенного исследования был выбран курс обмена 1 сом к 200 рублям',
+				'В 6 часов вечера 14 мая 1993 года сом стал единственным законным платежным средством на территории республики'
+			])
+		),
+		seeAlso: [
+			...ALSO('RUR → KGS', book('nbkr-press-som', 1, 'была равна 200 рублям')),
+			WIKI('Kyrgyz som').ref
+		],
 		note: '200 roubles per som'
 	}),
 	link('RUR', 'KZT', '1993-11-15', 500, 'A', {
@@ -4770,17 +4779,25 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Introduced on 15 August 1992 at 10 roubles to the manat, beside the rouble, which stayed legal tender'
 	}),
-	link('RUR', 'LTT', '1992-10-01', 1, 'B', {
-		...WIKI('Lithuanian talonas'),
-		seeAlso: ALSO(
+	link('RUR', 'LTT', '1992-10-01', 1, 'A', {
+		// The Bank of Lithuania's museum; read in a browser on 2026-12-24, as the site refuses scripts.
+		...OFFICIALS(
 			'RUR → LTT',
+			read(
+				'Money Museum of the Bank of Lithuania (2021). Creation of the national monetary system',
+				'https://www.pinigumuziejus.lt/en/news/creation-of-the-national-monetary-system',
+				[
+					'Roubles are removed from circulation and from 1 October 1992 they are no longer used in the Republic of Lithuania as legal tender.',
+					'The exchange rate of the rouble to temporary money talonas was set as 1 to 1 until the end of 30 September 1992.'
+				]
+			),
 			book(
 				'imf-areaer-1993',
 				302,
 				'On October 1, 1992, the Russian ruble was declared a foreign currency, and the talonas became the sole legal tender'
 			)
 		),
-		note: '“It replaced the Soviet ruble at par”; on 1 October 1992 the rouble was abandoned'
+		note: 'Exchanged one for one until 30 September 1992; from 1 October the rouble was no longer legal tender'
 	}),
 	link('RUR', 'MDC', '1992', 1, 'B', {
 		...WIKI('Moldovan cupon'),
@@ -5959,9 +5976,15 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The Guinean franc replaced the CFA franc one for one'
 	}),
-	link('X-LTA', 'X-LTS', '1922-10-02', 175, 'B', {
-		...OFFICIAL(
+	link('X-LTA', 'X-LTS', '1922-10-02', 175, 'A', {
+		// Read in a browser on 2026-12-24, as the talonas's page above.
+		...OFFICIALS(
 			'X-LTA → X-LTS',
+			read(
+				'Money Museum of the Bank of Lithuania. Lithuania’s national currency in the interwar period',
+				'https://www.pinigumuziejus.lt/en/lithuanias-national-currency-in-the-interwar-period',
+				'the official date of the adoption of the national currency is considered to be 2 October 1922 when the exchange of Ostmarks into litas officially began (at the fixed rate of 1 litas to 175 auksinas)'
+			),
 			doc('ltwiki-litas', 'Ostmarkių keitimo kursas spalio pradžioje buvo 1 litas = 175 ostmarkės')
 		),
 		note: 'The litas replaced the auksinas (the ostmark) from 2 October 1922 at 175 to the litas; by the end of December the rate was 850.'

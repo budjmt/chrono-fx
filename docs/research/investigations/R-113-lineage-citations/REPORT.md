@@ -15,3 +15,6 @@ Authority's; now shown only), and the days of `X-PTI→PTE`, `GBP→X-XWD`, `ZWL
 `SDP→SDD` and `X-MGC→KMF`.
 
 `integrated_2026_12_24` says what was applied. Quotes in the table may be shorter or longer than those the app checks (`pnpm data:citations`).
+
+**Third search, 2026-12-24:** `RUR→LTT`, `X-LTA→X-LTS` and `X-NHF→VUV` also rise to A, so 37 in all, and `RUR→KGS` is better cited at B. The documents still missing are listed in
+[BACKLOG.md](../../BACKLOG.md#r-113).

@@ -4796,7 +4796,19 @@ export const OLDER: OlderCurrency[] = [
 			'New Hebrides franc',
 			'The franc was the currency of the Anglo-French Condominium of the Pacific island group of the New Hebrides'
 		),
-		successors: [{ to: 'VUV', date: '1981', ratio: 1, article: 'New Hebrides franc' }]
+		successors: [
+			{
+				to: 'VUV',
+				date: '1981-01-01',
+				ratio: 1,
+				article: 'New Hebrides franc',
+				tier: 'A',
+				official: {
+					cites: [doc('rbv-history', 'on January 1, 1981 the New Hebrides Franc was renamed Vatu')]
+				},
+				note: 'A change of name, so one for one'
+			}
+		]
 	},
 	{
 		// Halifax currency, a unit of account for foreign coins at fixed ratings; its rates to sterling

@@ -76,7 +76,6 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-cawiki-lliura-mallorquina',
 			'lineage-jawiki-chogin',
 			'lineage-enwiki-mz-real',
-			'lineage-ltwiki-litas',
 			'lineage-itwiki-franco-lucca'
 		]
 	},
@@ -665,7 +664,8 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'lineage-novakovic-perper',
 		'lineage-Peru_vol_2.pdf',
 		'lineage-wmp-nederlandsch-indie',
-		'lineage-nbkr-press-som',
+		'lineage-nbkr-som-20',
+		'lineage-rbv-history',
 		'lineage-iq-cbi-history',
 		'lineage-gn-bcrg-revue-2022',
 		'lineage-bceao-wamu-2',
@@ -678,6 +678,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'lineage-seemhn-romania-2014'
 	),
 	unread('nbrm.mk', 'lineage-mk-nbrm-1993'),
+	unread(
+		'pinigumuziejus.lt',
+		'lineage-creation-of-the-national-monetary-system',
+		'lineage-lithuanias-national-currency-in-the-interwar-period'
+	),
 	unread('ieom.fr and iedom.fr', 'lineage-fr-ieom-cfp-2014', 'lineage-iedom-reunion-70'),
 	unread('erudit.org', 'lineage-buffon-2002'),
 	unread('revistas.pucp.edu.pe', 'lineage-9090'),

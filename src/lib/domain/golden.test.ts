@@ -7140,7 +7140,7 @@ describe('golden: the rouble’s successors and Poland’s official złoty (R-02
 		] as const)
 			expect(link('RUR', to), to).toMatchObject({
 				ratio,
-				tier: ['TMM', 'EEK', 'AZM', 'UZS', 'UAK', 'LVR', 'GEK'].includes(to) ? 'A' : 'B'
+				tier: ['LTT', 'TMM', 'EEK', 'AZM', 'UZS', 'UAK', 'LVR', 'GEK'].includes(to) ? 'A' : 'B'
 			});
 	});
 	it('ends the imperial rouble in the markka and the Soviet rouble of 1924', () => {
