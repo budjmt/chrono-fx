@@ -11,7 +11,7 @@ import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
-import { spots } from './spots.js';
+import { spots, turnOf } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -91,7 +91,8 @@ const SPOT = 3.6;
 const BETWEEN = 0.35;
 /**
  * Several currencies in one place have broad bands in full colour. A place where only wider borders
- * are known has dots of its one colour on a paler ground, which looks like nothing else on the map.
+ * are known has dots on a paler ground, in the colour of each currency by turns, which looks like
+ * nothing else on the map.
  * Either lies on the map, not on the screen: it starts from `from`, a place on it, and grows with it,
  * to be drawn anew only when it is twice as large. On the globe it is turned by `angle` as well; an
  * area's dots are laid on the globe one by one there (`spots`).
@@ -107,22 +108,33 @@ function patterned(
 	angle: number
 ) {
 	const key = [ratio, dotted, light, ...colours].join();
-	const size = dotted ? APART : colours.length * BAND;
+	const size = colours.length * (dotted ? APART : BAND);
 	if (!patterns.has(key)) {
 		const tile = document.createElement('canvas');
 		tile.width = tile.height = Math.round(size * ratio);
 		const t = tile.getContext('2d')!;
 		t.scale(tile.width / size, tile.width / size);
 		if (dotted) {
-			t.fillStyle = colours[0]!;
-			t.globalAlpha = BETWEEN;
-			t.fillRect(0, 0, size, size);
-			t.globalAlpha = 1;
-			for (const at of [size / 4, (3 * size) / 4]) {
-				t.beginPath();
-				t.arc(at, at, SPOT, 0, 2 * Math.PI);
-				t.fill();
+			t.globalAlpha = BETWEEN / colours.length;
+			for (const colour of colours) {
+				t.fillStyle = colour;
+				t.fillRect(0, 0, size, size);
 			}
+			t.globalAlpha = 1;
+			for (let i = 0; i < colours.length; i++)
+				for (let j = 0; j < colours.length; j++)
+					for (const between of [0, 1]) {
+						t.fillStyle = colours[turnOf(i, j, between) % colours.length]!;
+						t.beginPath();
+						t.arc(
+							(i + 0.25 + between / 2) * APART,
+							(j + 0.25 + between / 2) * APART,
+							SPOT,
+							0,
+							2 * Math.PI
+						);
+						t.fill();
+					}
 		} else {
 			t.fillStyle = light;
 			t.fillRect(0, 0, size, size);
@@ -329,19 +341,29 @@ export function draw(
 	ctx.fill(together(scene.states));
 
 	/** The dots of an area on the globe, seen from the side towards its edge. */
-	const spotted = (shape: Shape) => {
-		const all = new Path2D();
+	const spotted = (shape: Shape, fills: string[]) => {
+		const dots = fills.map(() => new Path2D());
 		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
 		const large = (SPOT * projection.scale()) / sparse;
-		for (const place of spots(shape.centre, shape.reach, front, radius, APART / sparse)) {
+		for (const { at: place, turn } of spots(
+			shape.centre,
+			shape.reach,
+			front,
+			radius,
+			APART / sparse
+		)) {
 			const at = projection(place)!;
 			const [dx, dy] = [at[0] - x, at[1] - y];
 			const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
 			const angle = Math.atan2(dy, dx);
+			const all = dots[((turn % fills.length) + fills.length) % fills.length]!;
 			all.moveTo(at[0] + large * flat * Math.cos(angle), at[1] + large * flat * Math.sin(angle));
 			all.ellipse(at[0], at[1], large * flat, large, angle, 0, 2 * Math.PI);
 		}
-		return all;
+		dots.forEach((path, i) => {
+			ctx.fillStyle = fills[i]!;
+			ctx.fill(path);
+		});
 	};
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
@@ -371,13 +393,15 @@ export function draw(
 					)
 				: fills[0]!;
 		if (globe && approximate) {
-			ctx.fillStyle = fills[0]!;
-			ctx.globalAlpha = BETWEEN;
-			ctx.fill(path);
+			ctx.globalAlpha = BETWEEN / fills.length;
+			for (const colour of fills) {
+				ctx.fillStyle = colour;
+				ctx.fill(path);
+			}
 			ctx.globalAlpha = 1;
 			ctx.save();
 			ctx.clip(path);
-			ctx.fill(spotted(shape));
+			spotted(shape, fills);
 			ctx.restore();
 		} else {
 			ctx.fillStyle = fill();

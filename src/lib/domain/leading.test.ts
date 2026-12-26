@@ -22,29 +22,25 @@ it('puts the currency most a place’s own first', () => {
 
 describe('shownIn', () => {
 	const user = (id: string, approximate: boolean): User => ({ currency: { id }, approximate });
-	const ids = (ref: string, users: User[], year: number) => {
-		const { shown, approximate } = shownIn(ref, users, year, () => 1);
+	const ids = (ref: string, users: User[]) => {
+		const { shown, approximate } = shownIn(ref, users, () => 1);
 		return [shown.map((u) => u.currency.id).join(' '), approximate];
 	};
 
-	it('has one colour, dotted, where only the wider borders are known', () => {
-		expect(ids('t:CN', [user('X-CNF', true), user('X-CNN', true)], 1942)).toEqual(['X-CNF', true]);
+	it('has every colour, dotted, where only the wider borders are known', () => {
+		expect(ids('t:CN', [user('X-CNF', true), user('X-CNN', true)])).toEqual(['X-CNF X-CNN', true]);
 	});
 
 	it('shows both currencies of a contested place, and not as unknown', () => {
-		expect(ids('r:UA-23', [user('UAH', true), user('RUB', true)], 2024)).toEqual([
-			'RUB UAH',
-			false
-		]);
+		expect(ids('r:UA-23', [user('UAH', true), user('RUB', true)])).toEqual(['RUB UAH', false]);
 	});
 
 	it('dots a contested place too when only one of its currencies is looked at', () => {
-		expect(ids('r:UA-23', [user('UAH', true)], 2024)).toEqual(['UAH', true]);
+		expect(ids('r:UA-23', [user('UAH', true)])).toEqual(['UAH', true]);
 	});
 
-	it('has one colour to a place up to 1885', () => {
-		const users = [user('AAA', false), user('BBB', false)];
-		expect(ids('h:Somewhere', users, 1885)).toEqual(['AAA', false]);
-		expect(ids('h:Somewhere', users, 1886)).toEqual(['AAA BBB', false]);
+	it('has three colours to a place at most, what is used all over it first', () => {
+		const users = [user('AAA', true), user('BBB', false), user('CCC', false), user('DDD', false)];
+		expect(ids('h:Somewhere', users)).toEqual(['BBB CCC DDD', false]);
 	});
 });

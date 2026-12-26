@@ -161,7 +161,7 @@
 											.slice(0, 4)
 											.map((u) => displayCode(u[0]))
 											.join(' · ') || 'none in the app’s data'}{p.at.length > 4
-											? ` +${p.at.length - 4}`
+											? ` and ${p.at.length - 4} more`
 											: ''}
 									</small>
 								</button>

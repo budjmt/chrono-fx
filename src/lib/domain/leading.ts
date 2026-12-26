@@ -1,5 +1,5 @@
 /** Which of the currencies in one place stands for it, where the map has room for one. */
-import type { Currency, Year } from './types.js';
+import type { Currency } from './types.js';
 
 export interface User {
 	currency: Pick<Currency, 'id' | 'validFrom'>;
@@ -24,8 +24,8 @@ export const leading = <T extends User>(
 			a.currency.id.localeCompare(b.currency.id, 'en')
 	);
 
-/** Older years have one colour to a place, the currency most its own: the rest are named. */
-export const PLAIN_TO: Year = 1885;
+/** More colours than these in one place can't be told apart: the rest are counted and named. */
+const MOST = 3;
 
 /**
  * Contested places whose currencies were each used in a part of them. It is known what was used
@@ -42,16 +42,15 @@ export const DIVIDED: ReadonlySet<string> = new Set([
 
 /**
  * The currencies a place is coloured by, the most telling first. `approximate`: used somewhere
- * within it, and where isn't known, so it has one colour, dotted.
+ * within it, and where isn't known, so it is dotted, in the colours of each.
  */
 export function shownIn<T extends User>(
 	ref: string,
 	users: readonly T[],
-	year: Year,
 	places: (currency: T['currency']) => number
 ): { shown: T[]; approximate: boolean } {
 	const list = leading(users, places);
 	const divided = DIVIDED.has(ref) && list.length > 1;
 	const approximate = !divided && list.every((u) => u.approximate);
-	return { shown: list.slice(0, approximate || year <= PLAIN_TO ? 1 : 3), approximate };
+	return { shown: list.slice(0, MOST), approximate };
 }

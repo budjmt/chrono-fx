@@ -2,6 +2,14 @@
 import { geoAzimuthalEqualArea, geoDistance } from 'd3-geo';
 
 type LonLat = [number, number];
+export interface Spot {
+	at: LonLat;
+	/** Its number on the grid, the same whatever is in view: dots of several colours take turns by it. */
+	turn: number;
+}
+
+/** Which turn a dot has: along a row and from one row to the next, the next one's. */
+export const turnOf = (column: number, row: number, between: number) => 2 * column + row + between;
 
 /**
  * Where the dots of an area are: on a square grid laid flat around its middle, `apart` radians
@@ -14,7 +22,7 @@ export function spots(
 	front: LonLat,
 	radius: number,
 	apart: number
-): LonLat[] {
+): Spot[] {
 	const flat = geoAzimuthalEqualArea().scale(1).translate([0, 0]).rotate([-middle[0], -middle[1]]);
 	const half = 2 * Math.sin(Math.min(reach, Math.PI) / 2);
 	const box = [-half, -half, half, half];
@@ -28,14 +36,15 @@ export function spots(
 		box[3] = Math.min(box[3]!, y + 1.5 * radius);
 	}
 	const [x0, y0, x1, y1] = box.map((v) => v / apart) as [number, number, number, number];
-	const found: LonLat[] = [];
+	const found: Spot[] = [];
 	for (const shift of [0, 0.5])
 		for (let i = Math.floor(x0); i <= x1; i++)
 			for (let j = Math.floor(y0); j <= y1; j++) {
 				const at: LonLat = [(i + shift) * apart, (j + shift) * apart];
 				if (Math.hypot(...at) > Math.min(half, 1.99)) continue;
 				const place = flat.invert!(at)!;
-				if (geoDistance(place, front) < radius) found.push(place);
+				if (geoDistance(place, front) < radius)
+					found.push({ at: place, turn: turnOf(i, j, shift * 2) });
 			}
 	return found;
 }

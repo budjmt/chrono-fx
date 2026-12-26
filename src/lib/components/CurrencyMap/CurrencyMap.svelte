@@ -7,7 +7,7 @@
 	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
-	import { DIVIDED, PLAIN_TO, shownIn } from '#lib/domain/leading.js';
+	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
 	import {
 		areasAt,
@@ -344,7 +344,7 @@
 	const reach = $derived(new Map(used.map(([c, areas]) => [c, areas.length])));
 	const painted = $derived(
 		[...users].flatMap(([ref, all]): Painted[] => {
-			const { shown, approximate } = shownIn(ref, all, year, (c) => reach.get(c) ?? 0);
+			const { shown, approximate } = shownIn(ref, all, (c) => reach.get(c) ?? 0);
 			const colours = setApart(shown.map((u) => colourOf(u.currency))).map(css);
 			const blank = approximate && all.some((u) => allOver.has(u.currency));
 			return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate, blank }));
@@ -397,11 +397,11 @@
 				.filter((p) => standsIn(p) && known.some((s) => s.contains(p.shape.centre)))
 				.map((p) => p.shape)
 		);
-		const coloured = new Map(painted.map((p) => [p.shape, p.colours.length]));
+		/** With how many currencies it had, if several. */
 		const used = (s: Shape): Label => {
-			const more = (users.get(s.ref)?.length ?? 0) - (coloured.get(s) ?? 0);
+			const count = users.get(s.ref)?.length ?? 0;
 			const l = label(s, 'used');
-			return more > 0 ? { ...l, text: `${l.text} +${more}` } : l;
+			return count > 1 ? { ...l, text: `${l.text} (${count})` } : l;
 		};
 		return [
 			...[...mine]
@@ -924,7 +924,7 @@
 				{/if}
 				{#if !currency && shownAs === 'map'}
 					<span><i class="key several" aria-hidden="true"></i> several currencies</span>
-					<span><b>+1</b> one more there</span>
+					<span><b>(2)</b> how many there</span>
 					<span><i class="key unlisted" aria-hidden="true"></i> money not in the app</span>
 					<span><i class="key none" aria-hidden="true"></i> no state known</span>
 				{/if}
@@ -945,9 +945,10 @@
 								known. Dashes: in dispute that year, whatever its colour.
 							</p>
 							<p>
-								Where several currencies were in use, bands show them from {PLAIN_TO + 1}; before
-								that, +1 after a name says that there was one more. Darker grey is a state whose
-								money isn’t in the app’s data; the palest land has no state in this source either.
+								Where several currencies were in use, bands show them, or dots of several colours:
+								three at most, and the number after a name counts them all. Darker grey is a state
+								whose money isn’t in the app’s data; the palest land has no state in this source
+								either.
 							</p>
 							<p>
 								Borders before 1886: {@render from('cliopatria')} (CC BY 4.0), and for the thirteen colonies
