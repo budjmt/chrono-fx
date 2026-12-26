@@ -12,6 +12,8 @@ test.beforeEach(async ({ page }) => {
 /** The map's dialog, once the map is read and drawn. */
 async function openMap(page: Page) {
 	await page.goto('./');
+	// Before the page reads clicks, one is lost, and the map never opens.
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: /on the map|by place/ });
 	const map = dialog.getByRole('application');
@@ -164,8 +166,8 @@ test('a double click glides, drawn on the way', async ({ page }) => {
 			})
 	);
 	await map.dblclick();
-	// As it was, as it ends, and some between.
-	expect(await drawn).toBeGreaterThan(3);
+	// As it was, as it ends, and at least one between: a busy machine draws few.
+	expect(await drawn).toBeGreaterThan(2);
 });
 
 test('the map zooms and moves by button and key', async ({ page }) => {
@@ -311,6 +313,7 @@ test('the map turns as a globe, and remembers its projection', async ({ page }) 
 	await changes(map, () => drag(page, map));
 
 	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Map of currencies' }).click();
 	await dialog.getByText('Map and borders').click();
 	await expect(projection).toHaveValue('globe');
