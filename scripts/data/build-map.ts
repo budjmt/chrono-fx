@@ -53,7 +53,7 @@ import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
 import { clipped, overTheShore } from './map-coast.js';
 import { colonies, withColonies } from './map-colonies.js';
-import { contested } from './map-contested.js';
+import { contested, disputedIn } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
 import { COLUMNS, gridded, iceByDecade, ROWS, type September } from './map-ice.js';
 import { readShapefile, unzipped } from './shapefile.js';
@@ -723,10 +723,13 @@ async function main() {
 								!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
 								!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
 						)
-						.map((f) => ({
-							shape: f.geometry,
-							props: { id: String(f.properties.BRK_A3), ...contested(f.properties) }
-						}))
+						.flatMap((f) => {
+							const id = String(f.properties.BRK_A3);
+							return disputedIn(id).map(([from, to]) => ({
+								shape: f.geometry,
+								props: { id, ...contested(f.properties), from, ...(to !== null && { to }) }
+							}));
+						})
 				},
 				0.002
 			)

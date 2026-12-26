@@ -3,6 +3,7 @@
  * administers and claims it by that source's own notes of 2022. The app takes no side: it repeats
  * the source, and names it beside.
  */
+import type { Year } from '../../src/lib/domain/types.js';
 import { ABKHAZIA, DONETSK, GOLAN, LUHANSK, NORTH_CYPRUS, REGION_NAMES } from './map-regions.js';
 import { SAHARA_EAST, SAHARA_WEST, SOUTH_OSSETIA } from './map-regions.js';
 
@@ -44,6 +45,369 @@ const NAMES: Record<string, string> = {
 	B74: 'Ilemi Triangle',
 	C04: 'Sabah (North Borneo)'
 };
+/**
+ * The years each was in dispute on 1 July, by a sentence of Wikipedia's article (read on 2026-12-26):
+ * Natural Earth has what was disputed in 2022, and gives no years. A dispute can be older than what
+ * the sentence is about. One that is settled has a last year.
+ */
+type Dispute = [ids: string[], years: [Year, Year | null][], article: string, quote: string];
+export const DISPUTES: Dispute[] = [
+	[
+		['B05', 'B08', 'B09'],
+		[[1947, null]],
+		'Kashmir conflict',
+		'The conflict started after the partition of India in 1947'
+	],
+	[
+		['B06'],
+		[[1963, null]],
+		'Trans-Karakoram Tract',
+		'Sino-Pakistan Agreement signed on 2 March 1963'
+	],
+	[
+		['B00', 'B03', 'B04', 'B07'],
+		[[1959, null]],
+		'Aksai Chin',
+		'a border dispute between China and India since 1959'
+	],
+	[
+		['B01', 'B02'],
+		[[1954, null]],
+		'Barahoti',
+		'the first location in Indian territory claimed by China in 1954'
+	],
+	[['B75', 'B76'], [[1959, null]], 'Bhutan–China border', 'In 1959, China released a map'],
+	[['B88'], [[1997, null]], 'Kalapani territory', 'also claimed by Nepal since 1997'],
+	[['B45'], [[1984, null]], 'Siachen conflict', 'India occupied the Saltoro Ridge in April 1984'],
+	[
+		['B53'],
+		[[1967, null]],
+		'Gaza Strip',
+		'In the 1967 Arab–Israeli War, Israel captured and occupied the Gaza Strip'
+	],
+	[
+		['B54'],
+		[[1967, null]],
+		'West Bank',
+		'Since 1967, the territory has been under Israeli occupation'
+	],
+	[
+		['B98'],
+		[[1967, null]],
+		'East Jerusalem',
+		'Israel occupied East Jerusalem during the 1967 Six-Day War'
+	],
+	[['B78', 'B79', 'B99'], [[1949, null]], 'Latrun', "a no man's land between the armistice lines"],
+	[
+		['B16'],
+		[[1967, null]],
+		'Golan Heights',
+		'occupied and administered by Israel since the 1967 Six-Day War'
+	],
+	[
+		['B58'],
+		[[2000, null]],
+		'Shebaa Farms',
+		'A controversy arose following the withdrawal of Israeli troops'
+	],
+	[['B17', 'B74'], [[1914, null]], 'Ilemi Triangle', 'The dispute arose from the 1914 treaty'],
+	[
+		['C01'],
+		[[1947, null]],
+		'Annexation of Junagadh',
+		'On 15 August 1947, the Nawab announced his intention to accede to Pakistan'
+	],
+	[
+		['B30'],
+		[[1991, null]],
+		'Somaliland',
+		'the declaration of independence following the Somali Civil War in 1991'
+	],
+	[
+		['B14'],
+		[[1861, null]],
+		'French Guiana–Suriname border',
+		'in 1861 another meeting was held to determine the dividing tributary'
+	],
+	[
+		['B15'],
+		[[1871, null]],
+		'Tigri Area',
+		'accepted as the natural border between these two countries until 1871'
+	],
+	[
+		['B19', 'B28'],
+		[[1976, null]],
+		'Political status of Western Sahara',
+		'proclaimed the Sahrawi Arab Democratic Republic [...] on 27 February 1976'
+	],
+	[
+		['B35'],
+		[[1993, null]],
+		'Abkhazia',
+		'On 23 July 1992, the Abkhaz faction [...] declared effective independence'
+	],
+	[
+		['B37'],
+		[[1991, null]],
+		'South Ossetia',
+		"On 11 December 1990, [...] abolished South Ossetia's autonomous status"
+	],
+	[
+		['B57'],
+		[[1999, null]],
+		'Political status of Kosovo',
+		'handed on an interim basis to the United Nations'
+	],
+	[
+		['B60', 'B61', 'B62', 'B63', 'B64', 'B65'],
+		[[1956, null]],
+		'Plazas de soberanía',
+		'Morocco has claimed those territories [...] since its independence in 1956'
+	],
+	// Settled by the award of 1899, until Venezuela went to the United Nations in November 1962.
+	[
+		['B56'],
+		[
+			[1844, 1899],
+			[1963, null]
+		],
+		'Guyana–Venezuela territorial dispute',
+		'in 1844 claimed all of Guiana west of the Essequibo River'
+	],
+	[
+		['B38'],
+		[[1992, 2023]],
+		'Republic of Artsakh',
+		'Between 1991 and 2023, Artsakh controlled parts'
+	],
+	[
+		['B82'],
+		[[1992, null]],
+		'Croatia–Slovenia border disputes',
+		'Following the breakup of Yugoslavia in 1991'
+	],
+	[
+		['B95', 'B96'],
+		[[1992, null]],
+		'Croatia–Serbia border dispute',
+		'left unresolved during the existence of the Socialist Federal Republic of Yugoslavia'
+	],
+	[
+		['B67'],
+		[[1815, null]],
+		'Olivenza',
+		'the Congress of Vienna of 1815, to claim the return of the territory'
+	],
+	[
+		['B36'],
+		[[1991, null]],
+		'Transnistria',
+		'On 2 September 1990, the Pridnestrovian Moldavian Soviet Socialist Republic'
+	],
+	[
+		['C02'],
+		[[2014, null]],
+		"Donetsk People's Republic",
+		"In early April 2014, a Donetsk People's Council was formed"
+	],
+	[
+		['C03'],
+		[[2014, null]],
+		"Luhansk People's Republic",
+		'on 27 April 2014, pro-Russian activists proclaimed'
+	],
+	[
+		['B55'],
+		[[1950, null]],
+		'Gibraltar',
+		"In the 1950s, Franco renewed Spain's claim to sovereignty over Gibraltar"
+	],
+	[
+		['B13'],
+		[[2011, null]],
+		'Abyei',
+		'On 21 May 2011 [...] the Armed Forces of Sudan had seized control'
+	],
+	[
+		['B20', 'B43'],
+		[[1974, null]],
+		'Northern Cyprus',
+		'Turkey to invade Cyprus and capture the northern third'
+	],
+	[
+		['B51'],
+		[[1859, null]],
+		'Belizean–Guatemalan territorial dispute',
+		'the Wyke-Aycinena Treaty in 1859 regarding the disputed area'
+	],
+	[
+		['B97'],
+		[[1991, null]],
+		'Southern Patagonian Ice Field dispute',
+		'On 2 August 1991 [...] to equitably divide the disputed territory'
+	],
+	[
+		['B89'],
+		[[2014, null]],
+		'Annexation of Crimea by the Russian Federation',
+		'In February and March 2014, Russia invaded the Crimean Peninsula'
+	],
+	[
+		['B93', 'B94'],
+		[[1956, null]],
+		'Halaib Triangle',
+		'When Sudan became independent in 1956, Egypt regarded'
+	],
+	[
+		['C04'],
+		[[1963, null]],
+		'North Borneo dispute',
+		'On 12 September 1962 [...] the Philippine government claimed'
+	],
+	[['B77'], [[1950, null]], 'Political status of Taiwan', 'retreat to Taiwan in 1949'],
+	[
+		['B68'],
+		[[1954, 2016]],
+		'Tiran Island',
+		'transferred back to Saudi Arabia by Egypt in April 2016'
+	],
+	[
+		['B23', 'B24', 'B26', 'B27'],
+		[[1972, null]],
+		'Scattered Islands in the Indian Ocean',
+		'claimed Bassas da India, Europa Island, and Juan de Nova Island since 1972'
+	],
+	[
+		['B25'],
+		[[1959, null]],
+		'Tromelin Island',
+		'as early as 1959 [...] considered Tromelin to be part of its territory'
+	],
+	[
+		['B22'],
+		[[1976, null]],
+		'Mayotte',
+		'the independent Comoros have never ceased to claim the island'
+	],
+	[
+		['B29'],
+		[[1946, null]],
+		'Kuril Islands dispute',
+		'the Soviet Union declared war on Japan on 8 August 1945'
+	],
+	[
+		['B69'],
+		[[1980, null]],
+		'Chagos Archipelago sovereignty dispute',
+		'Mauritius began to press its claim in 1980'
+	],
+	[
+		['B32'],
+		[[1927, null]],
+		'South Georgia and the South Sandwich Islands',
+		'Argentina claimed South Georgia in 1927'
+	],
+	[
+		['B33'],
+		[[1938, null]],
+		'South Georgia and the South Sandwich Islands',
+		'and claimed the South Sandwich Islands in 1938'
+	],
+	[
+		['B12'],
+		[[1833, null]],
+		'Falkland Islands sovereignty dispute',
+		'reached Port Louis on 2 January 1833'
+	],
+	[
+		['B47'],
+		[[1932, null]],
+		'Paracel Islands',
+		'In 1932 France formally claimed the Paracel Islands'
+	],
+	[['B46'], [[1933, null]], 'Paracel Islands', 'and in 1933 the Spratly Islands'],
+	[
+		['B70'],
+		[[1947, null]],
+		'Scarborough Shoal',
+		'claimed by the Republic of China (Taiwan) in 1947'
+	],
+	[['B71'], [[2006, null]], 'Swains Island', 'Swains Island was claimed as part of Tokelau'],
+	// The Netherlands’ claim, then Dominica’s, from its independence in November 1978.
+	[
+		['B48'],
+		[
+			[1854, 1865],
+			[1979, 2005]
+		],
+		'Isla Aves',
+		'in June 2006, stated that Aves Island belongs to Venezuela'
+	],
+	[['B59'], [[1973, null]], 'Wake Island', 'In 1973, Wake Island was claimed'],
+	[
+		['B31'],
+		[[1956, null]],
+		'Rockall',
+		'On 18 September 1955, Rockall was annexed by the British Crown'
+	],
+	[['B34'], [[1857, null]], 'Navassa Island', 'claim to the island, first made in 1857'],
+	[['B18'], [[1971, null]], 'Senkaku Islands dispute', 'in the latter half of 1970'],
+	[
+		['B73'],
+		[[1972, null]],
+		'Abu Musa',
+		'has claimed the island since the formation of the federation in 1971'
+	],
+	[
+		['B41'],
+		[[1870, null]],
+		'Bajo Nuevo Bank',
+		'The United States claim was made on 22 November 1869'
+	],
+	[
+		['B42'],
+		[[1879, null]],
+		'Serranilla Bank',
+		"The United States' claim was made in 1879 and 1880"
+	],
+	[
+		['B80'],
+		[[1982, null]],
+		'Sapodilla Cayes',
+		'Honduras also lays a claim [...] in its 1982 constitution'
+	],
+	[
+		['B39'],
+		[[1952, null]],
+		'Liancourt Rocks dispute',
+		'On January 18, 1952, South Korea [...] announced'
+	],
+	// No first year was found: from the independence of Equatorial Guinea in October 1968.
+	[
+		['B52'],
+		[[1969, 2024]],
+		'Corisco Bay',
+		'On May 19, 2025, the International Court of Justice issued its decision'
+	],
+	[
+		['B66'],
+		[[1981, null]],
+		'Matthew Island and Hunter Island',
+		'In 1980, on achieving independence, Vanuatu claimed sovereignty'
+	],
+	[['B87'], [[1996, null]], 'Doumeira', 'In April 1996 the two countries almost went to war']
+];
+/** No year was found for Uruguay's claims on Brazil's side of the border, “claimed for decades”: from the first year the map had any. */
+export const UNDATED: ReadonlySet<string> = new Set(['B85', 'B92']);
+
+/** The runs of years in which an area was in dispute. */
+export function disputedIn(id: string): [Year, Year | null][] {
+	if (UNDATED.has(id)) return [[1945, null]];
+	const found = DISPUTES.find(([ids]) => ids.includes(id));
+	if (!found) throw new Error(`map-contested.ts: no years for ${id}`);
+	return found[1];
+}
 const WRITTEN_OUT: [RegExp, string][] = [
 	[/\bU\.K\./g, 'the United Kingdom'],
 	[/\b(?:the )?U\.S\.A\.?/g, 'the United States'],

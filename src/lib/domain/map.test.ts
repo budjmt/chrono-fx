@@ -473,7 +473,8 @@ it('names each disputed area, with its source’s note written out', () => {
 		today.objects.disputed as GeometryCollection<{ id: string; name: string; note?: string }>
 	).geometries.map((g) => g.properties as { id: string; name: string; note?: string });
 	const by = new Map(areas.map((a) => [a.id, a]));
-	expect(by.size).toBe(areas.length);
+	// One is there again for each time it was disputed: the Essequibo and Isla Aves.
+	expect(areas.length - by.size).toBe(2);
 	expect(by.get('B12')).toMatchObject({
 		name: 'Falkland Islands',
 		note: 'administered by the United Kingdom; claimed by Argentina'

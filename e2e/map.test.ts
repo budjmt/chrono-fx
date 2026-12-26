@@ -235,13 +235,20 @@ test('a disputed area says who administers and claims it @mobile', async ({ page
 	const { dialog, map } = await openMap(page);
 	await tap(map, [-59.2, -51.7]);
 	const here = dialog.getByRole('status');
-	await expect(here).toContainText('Falkland Islands: contested');
+	await expect(here).toContainText('Falkland Islands: contested 1833–now');
 	// The names are out of the way of what was tapped.
 	const [names, whole] = [(await here.boundingBox())!, (await map.boundingBox())!];
 	expect(names.y + names.height).toBeLessThan(whole.y + whole.height * 0.75);
 	await expect(here).toContainText('administered by the United Kingdom; claimed by Argentina');
+	// Before anyone disputed them, they aren't.
+	await setYear(dialog, '1820');
+	await tap(map, [-59.2, -51.7]);
+	await expect(dialog.getByText('contested')).toHaveCount(0);
+	await setYear(dialog, '2026');
+	await tap(map, [-59.2, -51.7]);
+	await expect(here).toContainText('contested');
 	await dialog.getByText('Map and borders').click();
-	await dialog.getByRole('checkbox', { name: /Disputed areas/ }).uncheck();
+	await dialog.getByRole('checkbox', { name: /Areas in dispute/ }).uncheck();
 	await tap(map, [-59.2, -51.7]);
 	await expect(here).not.toContainText('contested');
 });
@@ -264,12 +271,7 @@ test('the map’s layers can be switched', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();
 	await setYear(dialog, '1950');
-	for (const layer of [
-		'Today’s borders',
-		'Borders in 1950',
-		'Disputed areas (Natural Earth, 2022)',
-		'Names'
-	])
+	for (const layer of ['Today’s borders', 'Borders in 1950', 'Areas in dispute in 1950', 'Names'])
 		await changes(map, () => dialog.getByRole('checkbox', { name: layer }).click());
 });
 

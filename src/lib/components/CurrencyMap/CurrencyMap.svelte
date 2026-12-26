@@ -61,8 +61,6 @@
 	} = $props();
 
 	const NOW = new Date().getUTCFullYear();
-	/** The first year in which a dispute of today is worth showing: most began after 1945. */
-	const DISPUTES_FROM = 1945;
 
 	// ── Data ─────────────────────────────────────────────────────────────────
 	let map = $state.raw<MapData>();
@@ -473,6 +471,8 @@
 		}));
 	});
 
+	/** The areas in dispute that year. */
+	const disputes = $derived((today?.disputed ?? []).filter((s) => s.from <= year && year <= s.to));
 	/** What was drawn last: it stays while another file of borders is read, or the map would go blank. */
 	let drawn: Scene | undefined;
 	const scene = $derived.by((): Scene => (borders || !drawn ? (drawn = sceneNow()) : drawn));
@@ -488,10 +488,7 @@
 		painted: layered,
 		time: layers.time ? ofTheYear : [],
 		today: layers.today && era?.file !== 'today' ? (today?.territories ?? []) : [],
-		disputed:
-			layers.disputed && year >= DISPUTES_FROM && (layers.time || layers.today)
-				? (today?.disputed ?? [])
-				: [],
+		disputed: layers.disputed && (layers.time || layers.today) ? disputes : [],
 		labels,
 		chosen: here[0]
 	});
@@ -655,7 +652,10 @@
 					>
 						{#each contested.slice(0, 2) as s (s.ref)}
 							<p class="contested">
-								<strong>{s.props.name}</strong>: contested
+								<strong>{s.props.name}</strong>: contested {years(
+									s.from,
+									Number.isFinite(s.to) ? s.to : null
+								)}
 								<small>
 									Natural Earth, 2022: {s.props.note ?? 'listed as disputed, without details'}
 								</small>
@@ -778,8 +778,8 @@
 						<i class="edge modern" aria-hidden="true"></i> Today’s borders
 					</label>
 					<label>
-						<input type="checkbox" bind:checked={layers.disputed} disabled={year < DISPUTES_FROM} />
-						<i class="edge disputed" aria-hidden="true"></i> Disputed areas (Natural Earth, 2022)
+						<input type="checkbox" bind:checked={layers.disputed} disabled={!disputes.length} />
+						<i class="edge disputed" aria-hidden="true"></i> Areas in dispute in {formatYear(year)}
 					</label>
 					<label><input type="checkbox" bind:checked={layers.names} /> Names</label>
 				</details>
@@ -913,7 +913,7 @@
 						those of the time aren’t known
 					</span>
 					<span class="outlined">
-						<i class="edge disputed" aria-hidden="true"></i> disputed today, whatever its colour
+						<i class="edge disputed" aria-hidden="true"></i> in dispute that year, whatever its colour
 					</span>
 				{/if}
 				{#if !currency && shownAs === 'map'}<span>

@@ -1090,6 +1090,11 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-ITJ': true, // Fiume, a town
 	'X-IDJ': true,
 	'X-MBV': true,
+	// Portugal held little of the inland, and cowries went beside sterling, marks and gold dust (Chalmers 1893,
+	// pp. 212–217; the user, 2026-12-26)
+	'X-AOM': true,
+	'X-MZR': true,
+	'X-NGC': true,
 	'X-MYJ': true,
 	'X-USW': true, // wampum, beside other money
 	'X-XSD': true, // the Spanish dollar, beside local money
