@@ -16,6 +16,7 @@ import {
 	type MapData
 } from './map.js';
 import { CurrencyIndex } from '../data/catalog.js';
+import type { TimelinePlace } from './place-timeline.js';
 import type { Catalog } from './types.js';
 
 const read = <T>(path: string) => JSON.parse(readFileSync(`static/data/${path}`, 'utf8')) as T;
@@ -252,8 +253,8 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 		}
 		// Mauritania reckoned in cloth, and Niger was hardly held: only the survey of 1930 says so.
 		for (const n of [435, 436]) expect(dotted('X-FRR', `c:${n}`, 1929), String(n)).toBe(true);
-		expect(at('X-FRR', 'c:481', 1916)).toBeUndefined(); // nothing earlier is sourced
-		expect(at('X-FRR', 'c:580', 1899)).toBeUndefined();
+		expect(dotted('X-FRR', 'c:481', 1916)).toBe(true);
+		expect(dotted('X-FRR', 'c:580', 1899)).toBe(true); // beside others, until it was the only legal money
 		expect(solid('X-FRR', 'c:580', 1900)).toBe(true);
 		expect(at('X-FRR', 'c:433', 1945)).toBeUndefined();
 		// Not French West Africa as France claimed it in 1900, to Morocco and Libya.
@@ -280,7 +281,7 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 			expect(solid('X-ZAP', `c:${n}`, 1950), String(n)).toBe(true);
 			expect(solid('ZAR', `c:${n}`, 1962), String(n)).toBe(true);
 		}
-		expect(at('X-ZAP', 'c:570', 1910)).toBeUndefined();
+		expect(dotted('X-ZAP', 'c:570', 1910)).toBe(true);
 		for (const n of [551, 552, 553]) {
 			expect(solid('GBP', `c:${n}`, 1930), String(n)).toBe(true);
 			expect(at('GBP', `c:${n}`, 1940), String(n)).toBeUndefined();
@@ -292,6 +293,72 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 		expect(dotted('X-EAS', 'c:530', 1943)).toBe(true);
 		expect(dotted('X-EAS', 'c:531', 1950)).toBe(true);
 		expect(solid('ITL', 'c:531', 1930)).toBe(true);
+	});
+});
+
+describe('Africa in the 19th century (R-166)', () => {
+	const at = (id: string, ref: string, year: number) =>
+		areasAt(map, id, year).find(([r]) => r === ref);
+	const solid = (id: string, ref: string, year: number) => {
+		const area = at(id, ref, year);
+		return !!area && !area[3];
+	};
+	const dotted = (id: string, ref: string, year: number) => at(id, ref, year)?.[3] === 1;
+
+	it('has the states of the time, before the colonies', () => {
+		expect(solid('X-GHA', 'h:Ashanti Empire', 1860)).toBe(true); // gold dust, and nothing else
+		expect(dotted('X-NGC', 'h:Sokoto Caliphate', 1850)).toBe(true);
+		for (const ref of [
+			'h:Bornu Empire',
+			'h:Sokoto Caliphate',
+			'h:Ethiopian Empire',
+			'r:X-LAKE-CHAD'
+		])
+			expect(dotted('X-ATT', ref, 1870), ref).toBe(true);
+		for (const id of ['X-FRR', 'MXP']) expect(dotted(id, 'h:Merina Kingdom', 1872), id).toBe(true);
+		expect(dotted('X-OTL', 'h:Ottoman Tripolitania', 1870)).toBe(true);
+		// Shendi took only Spain's dollars in 1814, not Austria's.
+		expect(dotted('X-XSD', 'h:Funj Sultanate', 1814)).toBe(true);
+		expect(refs('X-ATT', 1814)).not.toContain('h:Funj Sultanate');
+	});
+	it('has the rupee take over from the thaler on the East African coast', () => {
+		expect(dotted('X-ATT', 'h:Omani coast of East Africa', 1851)).toBe(true);
+		expect(at('INR', 'h:Sultanate of Zanzibar', 1862)).toBeUndefined();
+		expect(dotted('INR', 'h:Sultanate of Zanzibar', 1863)).toBe(true);
+		expect(dotted('INR', 'c:501', 1897)).toBe(true);
+		expect(solid('INR', 'c:501', 1898)).toBe(true);
+		expect(at('INR', 'c:501', 1906)).toBeUndefined(); // the East African rupee
+	});
+	it('has sterling beside foreign coins in West Africa, and alone where a law or survey says so', () => {
+		for (const id of ['GBP', 'X-FRR', 'MXP']) expect(dotted(id, 't:GM', 1860), id).toBe(true);
+		expect(at('MXP', 't:GM', 1880)).toBeUndefined(); // demonetised
+		expect(dotted('GBP', 'c:452', 1888)).toBe(true); // gold dust was legal tender to 1889
+		expect(solid('GBP', 'c:452', 1890)).toBe(true);
+		expect(dotted('GBP', 'c:452', 1907)).toBe(true); // with Asante and the north
+		expect(dotted('GBP', 't:SH', 1879)).toBe(true);
+		expect(solid('GBP', 't:SH', 1880)).toBe(true);
+		for (const year of [1914, 1920, 1942]) expect(solid('GBP', 'c:450', year)).toBe(true);
+		expect(dotted('USD', 'c:450', 1940)).toBe(true); // the law of 1935 waited until 1943
+		expect(at('GBP', 'c:450', 1943)).toBeUndefined();
+	});
+	it('has the Cape’s money in Bechuanaland and Basutoland from the years it was the only one', () => {
+		expect(solid('X-GBP-ZA', 'c:5612', 1886)).toBe(true); // the crown colony, now in South Africa
+		expect(dotted('X-GBP-ZA', 'c:571', 1890)).toBe(true);
+		expect(solid('X-GBP-ZA', 'c:571', 1891)).toBe(true);
+		expect(dotted('X-GBP-ZA', 'c:570', 1892)).toBe(true);
+		expect(solid('X-GBP-ZA', 'c:570', 1893)).toBe(true);
+	});
+	it('leaves places blank for which no dated source was found', () => {
+		const { places } = read<{ places: TimelinePlace[] }>('map/places.json');
+		const blank = (code: string, year: number) =>
+			!places
+				.find((p) => p.ref === `t:${code}`)
+				?.uses.some(([, from, to]) => from <= year && year <= (to ?? NOW));
+		for (const code of ['UG', 'MW', 'ZM', 'CF', 'MR']) expect(blank(code, 1870), code).toBe(true);
+		for (const code of ['TD', 'GQ', 'LR', 'YT', 'SH']) {
+			expect(blank(code, 1890), code).toBe(false);
+			expect(blank(code, 1914), code).toBe(false);
+		}
 	});
 });
 
@@ -447,5 +514,5 @@ it('keeps the money of a town or a province to its own part of today’s country
 	}
 	expect(refs('X-IEB', 1200).sort()).toEqual(['r:X-NIR', 't:IE']);
 	expect(refs('CAD', 1860).sort()).toEqual(['r:X-ONTARIO-S', 'r:X-QUEBEC-S']);
-	expect(refs('MXP', 1870)).toEqual(['h:Mexico']);
+	expect(refs('MXP', 1870).sort()).toEqual(['h:Merina Kingdom', 'h:Mexico', 't:GM', 't:SL'].sort());
 });

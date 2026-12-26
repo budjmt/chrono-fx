@@ -72,6 +72,22 @@ export const GROUPED: Record<
 };
 /** The app's own areas put together from today's provinces and states, or parts of them. */
 export const COMPOSED: Record<string, Part[]> = {
+	// Parts of Africa that the evidence is about, not the whole of today's countries
+	'X-SWAHILI': [
+		['TZ-25'],
+		['TZ-19'],
+		['TZ-02'],
+		['TZ-12'],
+		['TZ-17'],
+		['TZ-07'],
+		['TZ-10'],
+		['TZ-06'],
+		['TZ-15'],
+		['TZ-11']
+	],
+	'X-LAKE-CHAD': [['TD-LC'], ['TD-KA'], ['TD-HL'], ['TD-CB'], ['TD-ND']],
+	'X-NIGER-RIVER': [['NE-6'], ['NE-8'], ['NE-3']],
+	'X-SOUTH-RIVERS': [['GN-BK'], ['GN-BF'], ['GN-DU'], ['GN-FR'], ['GN-CO'], ['GN-FO'], ['GN-C']],
 	[JAVA]: [['ID-JK'], ['ID-BT'], ['ID-JB'], ['ID-JT'], ['ID-YO'], ['ID-JI']],
 	// Mexico south of the deserts
 	[MESOAMERICA]: [
@@ -398,6 +414,13 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 
 /** Names of those parts that differ from Natural Earth's: usual English ones, and the app's own for Tibet (R-119). */
 export const REGION_NAMES: Record<string, string> = {
+	'X-SWAHILI': 'Tanzanian coast',
+	'X-LAKE-CHAD': 'Kanem and Lake Chad',
+	'X-NIGER-RIVER': 'Niger valley',
+	'X-SOUTH-RIVERS': 'Southern Rivers (Guinea)',
+	'KE-300': 'Kenyan coast',
+	'CI-03': 'Kong',
+	'ML-1': 'Kayes',
 	'X-TUSCANY': 'Tuscany',
 	'X-SICILY': 'Sicily',
 	'X-LOMBARDY-VENETIA': 'Lombardy and Veneto',
@@ -624,6 +647,9 @@ export const ALSO: Record<
 	// Spanish Guinea: “the Spanish decimal system of pesetas” (Foreign Office handbook 125, 1920, p. 44).
 	ESP: [
 		['t:EH', 1886, 1976, true],
+		// Before the handbook: from about 1870 (Schuler).
+		['t:GQ', 1870, 1885, true],
+		['c:411', 1886, 1919, true],
 		['c:411', 1920, 1968]
 	],
 	MAD: [[`r:${SAHARA_WEST}`, 2012, null]],
@@ -633,11 +659,52 @@ export const ALSO: Record<
 	],
 
 	// ── Africa under colonial rule, to 1961 (R-166, 2026-12-25; quotations and gaps in its task) ──
+	// The 19th century (2026-12-26; evidence in m0-data-sources.md) stands beside it. “Schuler”: Tables of
+	// Modern Monetary History: Africa (2005, a draft), with the source he gives. “Chalmers”: A History of
+	// Currency in the British Colonies (1893). “Pallaver 2023”: African Studies Review 66(3).
 	// Solid: a law or a survey of the time makes it the money of the whole territory. Dotted: it was
 	// used somewhere within it, beside other money, or brought by an occupying army. A year without a
 	// source stays blank. “Handbook”: US Department of Commerce, Handbook of Foreign Currency and
 	// Exchange (1930). “Liganda”: liganda.ch, which lists each territory's ordinances.
 	'X-FRR': [
+		// Algeria as far as France held it: to be “compulsorily received” by an order of 7 September 1831 (Schuler).
+		['h:French Algeria', 1831, 1847],
+		// The Gambia: five-franc pieces were cut up as money in 1838, and made “85 per cent, of the total
+		// circulation” in 1880 (Chalmers, pp. 219–220). Legal tender from 1843 to 1922 (Gardner 2015, abstract). Sierra Leone: rated in
+		// 1843, still one of the two coins left in 1893 (pp. 210–211).
+		['t:GM', 1838, 1889, true],
+		['c:420', 1890, 1921, true],
+		['t:SL', 1843, 1885, true],
+		['c:451', 1886, 1893, true],
+		// Gabon: a decree of 1 June 1878 gave it Senegal's laws, those on money too (Schuler, from Mazard
+		// 1953, p. 75). The Middle Congo, one colony with it from 1888, is inferred. Ubangi-Shari: a poll
+		// tax in francs from 1900 (Abakar Kassambara 2010, p. 163). Of all four in 1913: “La monnaie légale
+		// est la monnaie nationale” (Rouget, L'Afrique équatoriale illustrée, p. 33).
+		['t:GA', 1878, 1885, true],
+		['c:481', 1886, 1916, true],
+		['c:484', 1889, 1916, true],
+		['t:CF', 1900, 1905, true],
+		['c:482', 1906, 1916, true],
+		['c:483', 1913, 1916, true],
+		// French Sudan: from 1888 half of what was sent to Kayes was coin; until then guinée cloth had been
+		// used as money (African Economic History 53.1, pp. 70–71). Guinea: under Senegal, and its rule of
+		// 1826, by a decree of 12 October 1882. Côte d'Ivoire: from the reoccupation of 1890 (both Schuler).
+		['r:ML-1', 1888, 1904, true],
+		['r:X-SOUTH-RIVERS', 1882, 1893, true],
+		['c:438', 1894, 1897, true],
+		['c:437', 1890, 1897, true],
+		// Obock: thaler, rupee and franc made legal tender by an order of 21 November 1885 (Schuler, from
+		// Mazard 1953, p. 76). The Djibouti franc is the catalogue's from 1909.
+		['t:DJ', 1885, 1885, true],
+		['c:522', 1886, 1908, true],
+		// Madagascar: by one account the five-franc piece led from mid-century (Schuler, from Campbell 2005,
+		// pp. 288–289); it “served solely for the Madagascar trade” at Mauritius (Chalmers, p. 367).
+		['h:Merina Kingdom', 1850, 1885, true],
+		['c:580', 1886, 1899, true],
+		// Mayotte: the five-franc piece passed at full value, of about 1846 (Eagleton 2021, p. 13).
+		// Grande Comore: the Sultan's coins of 1890, in francs, “circulé jusqu'en 1912” (Banque centrale des Comores).
+		['t:YT', 1846, 1925, true],
+		['t:KM', 1890, 1925, true],
 		// Senegal: small coins “declared legal tender” by a decree of 16 August 1826 (BCEAO, History of
 		// WAMU, vol. 1, p. 137). Other money stayed in use; from 1907 the treasury refused cowries (p. 139).
 		['t:SN', 1826, 1885, true],
@@ -691,6 +758,8 @@ export const ALSO: Record<
 	// Kamerun: a governor's decree of 1886; foreign gold coins demonetized in 1900. South West Africa:
 	// from 1 February 1901 (Liganda).
 	'X-DEG': [
+		// South West Africa: beside the Cape's money, by a decree of 1 August 1893 (Schuler).
+		['c:565', 1893, 1900, true],
 		['c:460', 1886, 1892, true],
 		['c:460', 1893, 1914],
 		['c:470', 1886, 1899, true],
@@ -700,6 +769,23 @@ export const ALSO: Record<
 	// South West Africa's war notes in marks, until South Africa's money alone was legal tender (1919).
 	'X-DEP': [['c:565', 1915, 1918, true]],
 	GBP: [
+		// Saint Helena: accounts and pay “were expressed in sterling” from the first, but the coins were
+		// foreign; from 17 June 1880 only the United Kingdom's were legal tender (Chalmers, pp. 221, 227).
+		['t:SH', 1800, 1879, true],
+		['t:SH', 1880, 1916],
+		// The Gambia: sterling with rated foreign coins from 1843, beside a larger stock of five-franc pieces
+		// (Chalmers, pp. 210, 219–220); barter up-country to 1890.
+		['t:GM', 1843, 1889, true],
+		['c:420', 1890, 1911, true],
+		// Gold Coast, with Lagos to 1886: the proclamation of 1843 repeated in 1875, only sterling and gold
+		// from 1880, gold dust ended in 1889; then the coin was “practically confined to sterling” (Chalmers,
+		// pp. 212–215). Dotted again from 1898, when the border takes in Asante and the north. Lagos: its
+		// silver was “exclusively” Great Britain's, though cowries were “in general use” (p. 217).
+		['h:British Gold Coast', 1875, 1885, true],
+		['c:452', 1886, 1888, true],
+		['c:452', 1889, 1897],
+		['c:452', 1898, 1911, true],
+		['c:4781', 1886, 1905, true],
 		// British coins “had been declared legal tender in 1893” there, were withdrawn in 1901, and
 		// admitted again from 1906 (Liganda).
 		['c:565', 1893, 1901, true],
@@ -713,15 +799,39 @@ export const ALSO: Record<
 		['c:551', 1912, 1939],
 		['c:553', 1894, 1912, true],
 		['c:553', 1913, 1939],
-		// Liberia: “chiefly British gold and silver” in 1930 (Handbook, p. 109).
-		['c:450', 1930, 1934]
+		// Liberia: customs were paid in “principally British coin” from 1912, and sterling was “replaced by
+		// the U.S. dollar in 1943” (Gardner, The rise and fall of sterling in Liberia, pp. 18, 4). “Chiefly
+		// British gold and silver” in 1930 (Handbook, p. 109). Its use began in the 1870s and 1880s (pp. 14–15).
+		['h:Republic of Liberia', 1880, 1885, true],
+		['c:450', 1886, 1911, true],
+		['c:450', 1912, 1942]
 	],
-	// Liberia's money from 1935 (Wikipedia, “Liberian dollar”: lineage.ts, USD to LRD).
-	USD: [['c:450', 1935, 1942]],
-	// Bechuanaland: “the British Pound” by proclamation of 6 October 1885, under the Cape's laws; it had
-	// “the currency of the Cape Colony and later of South Africa” (Liganda).
-	'X-GBP-ZA': [['c:571', 1886, 1909]],
+	// Liberia's unit by a law of 1935, but the change took effect only in 1943 (Gardner, p. 29).
+	USD: [['c:450', 1935, 1942, true]],
+	'X-GBP-ZA': [
+		// Natal: British coins were “the exclusive medium of exchange” (Chalmers, p. 228).
+		['h:Colony of Natal', 1846, 1885],
+		// British Bechuanaland, now in South Africa: the Cape's laws by proclamation 2 of 6 October 1885.
+		// The Protectorate, now Botswana, had the Cape's coinage only from 10 June 1891 (Chalmers, pp. 239–240).
+		['c:5612', 1886, 1895],
+		['c:571', 1886, 1890, true],
+		['c:571', 1891, 1909],
+		// Basutoland: under the Cape from 1871, with a tax of ten shillings (Maloka 1995, pp. 19–20); in 1893
+		// it had no legal currency, “but sterling coins monopolise the circulation” (Chalmers, p. 239).
+		['t:LS', 1871, 1885, true],
+		['c:570', 1886, 1892, true],
+		['c:570', 1893, 1909],
+		// Swaziland: the king was paid in pounds for concessions by 1888 (Bonner 1983, p. 186).
+		['t:SZ', 1888, 1894, true],
+		['c:572', 1895, 1909, true],
+		// South West Africa: the Cape's money led in the first years of German rule (Schuler).
+		['t:NA', 1884, 1885, true],
+		['c:565', 1886, 1900, true]
+	],
 	'X-ZAP': [
+		// The year before their coinage orders, from the Union on: inferred.
+		['c:570', 1910, 1910, true],
+		['c:572', 1910, 1911, true],
 		['c:571', 1910, 1961],
 		// Basutoland's coinage proclamation of 1911 and Swaziland's order of 1911, in force in 1912 (Liganda).
 		['c:570', 1911, 1961],
@@ -766,15 +876,115 @@ export const ALSO: Record<
 	],
 	// British Somaliland: “the monetary unit is the Indian rupee” in 1930 (Handbook, p. 27). Eritrea: to 1 May 1942.
 	INR: [
+		// British Somaliland: used before the protectorate of 1887, and with it (Schuler).
+		['c:521', 1887, 1929, true],
+		// Zanzibar: legal tender by the Sultan's decree of 6 July 1863, “no other coin but Rupees” in 1878;
+		// accepted on the mainland coast by 1884 (Eagleton 2021, pp. 17, 26, 27).
+		['h:Sultanate of Zanzibar', 1863, 1885, true],
+		['c:511', 1890, 1907],
+		['r:X-SWAHILI', 1886, 1889, true],
+		['c:510', 1891, 1903, true],
+		// Kenya: legal tender in 1898 (Eagleton, p. 1). Uganda: official in 1895 or 1898 (Pallaver 2023,
+		// pp. 641–642), or 1906 (Schuler), while cowries were “the chief currency” (her
+		// “Paying in Rupees, Paying in Cents”, p. 298).
+		['r:KE-300', 1884, 1888, true],
+		['c:501', 1889, 1897, true],
+		['c:501', 1898, 1905],
+		['c:500', 1895, 1905, true],
+		// Obock and Djibouti: as for the franc above; “tolerated until the 1920s” (Liganda). Italian
+		// Somaliland: thaler, rupee and Eritrea's tallero from 1889 (Schuler).
+		['t:DJ', 1885, 1885, true],
+		['c:522', 1886, 1920, true],
+		['c:5200', 1890, 1910, true],
 		['c:521', 1930, 1940],
 		['c:531', 1941, 1941, true]
 	],
 	// Eritrea's coin “in general use” (Foreign Office handbook 126, 1920, p. 28), preferred to its own
 	// tallero by 1898 (Liganda); Ethiopia's beside Menelik's coin from 1894 (lineage.ts, X-ATT to X-ETM).
 	'X-ATT': [
+		// Both before that: “the most widely used coin” in Eritrea from about 1790 (Schuler, from Gill 1991,
+		// p. 80), and widely used in Ethiopia from about 1800 (Schuler).
+		['t:ER', 1800, 1885, true],
+		['c:531', 1886, 1897, true],
+		['h:Ethiopian Empire', 1800, 1885, true],
+		['c:530', 1886, 1893, true],
 		['c:531', 1898, 1945, true],
-		['c:530', 1894, 1945, true]
-	]
+		['c:530', 1894, 1945, true],
+		// Obock, Djibouti and Italian Somaliland: as for the rupee above.
+		['t:DJ', 1885, 1885, true],
+		['c:522', 1886, 1920, true],
+		['c:5200', 1890, 1910, true],
+		// Zanzibar: small copper was rated by it about 1845; “the only coin that has a fixed & reliable
+		// value” in 1851, the unit of account after the rupee had come; on the mainland still in 1884
+		// (Eagleton 2021, pp. 8, 4, 25, 27).
+		['h:Omani coast of East Africa', 1845, 1855, true],
+		['h:Sultanate of Zanzibar', 1856, 1885, true],
+		['r:KE-300', 1845, 1885, true],
+		// Kano and Bornu in 1851, beside cowries and cloth: 2,500 shells to “the Spanish or Austrian dollar”
+		// (Barth, Travels, vol. 2). Chad: the east of Bornu; a horse tax of a thaler in 1904 (Abakar
+		// Kassambara 2010, p. 168), and strips of cloth at 6 to 12 to the thaler (Carbou 1912, vol. 1, note 80).
+		['h:Sokoto Caliphate', 1851, 1885, true],
+		['h:Bornu Empire', 1851, 1885, true],
+		['r:X-LAKE-CHAD', 1851, 1900, true],
+		['c:483', 1901, 1912, true],
+		// Niger: “especially the silver Maria Theresa thaler” (Schuler).
+		['c:436', 1905, 1929, true]
+	],
+
+	// ── Africa before colonial rule, beside the above (R-166, 2026-12-26) ──
+	// The Spanish dollar, to 1826, where the catalogue ends it. Sierra Leone: “the principal coin in
+	// circulation” in 1822; the Gambia had the same currency from 1807. Saint Helena: 50,000 l. in dollars
+	// brought in in 1819 (Chalmers, pp. 208, 219, 223). Madagascar: cut up and weighed, in Lewis's account
+	// of 1817 (King's College London). Darfur: “Quatre toukkiyéh de chykéh valent un talari d'Espagne”
+	// (El-Tounsy, there 1803–1811). The Funj: at Shendi in 1814 the only dollars taken, beside millet
+	// and cloth (Burckhardt, Travels in Nubia); to the state's end, inferred.
+	'X-XSD': [
+		['t:SL', 1800, 1826, true],
+		['t:GM', 1807, 1826, true],
+		['t:SH', 1819, 1826, true],
+		['h:Merina Kingdom', 1817, 1826, true],
+		['h:Sultanate of Darfur', 1803, 1811, true],
+		['h:Funj Sultanate', 1814, 1821, true]
+	],
+	// The Mexican dollar: rated with Spain's in British West Africa in 1825, 1843 and 1875, until 1880
+	// (Chalmers, pp. 210–219; at Lagos in 1879 the dollars were “mainly Mexican”, p. 216). Madagascar: by
+	// royal decrees of 1872 and 1881 (Schuler, from Campbell 2005, p. 191), and before the five-franc piece in
+	// Mauritius's trade there (Chalmers, p. 367).
+	MXP: [
+		['t:SL', 1825, 1879, true],
+		['t:GM', 1825, 1879, true],
+		['h:British Gold Coast', 1875, 1879, true],
+		['h:Merina Kingdom', 1850, 1885, true]
+	],
+	// Asante “definitely prescribed one currency—gold dust—and proscribed all others” (African Economic
+	// History 53.1, p. 1 ff.).
+	'X-GHA': [['h:Ashanti Empire', 1817, 1885]],
+	// The Sokoto Caliphate's land tax: “usually paid in money, that is, cowries” (the same). Bornu took them
+	// up about 1849 (Barth, vol. 2).
+	'X-NGC': [
+		['h:Sokoto Caliphate', 1805, 1885, true],
+		['h:Bornu Empire', 1849, 1885, true]
+	],
+	// Dori in 1853 (after Barth) and the Mossi in 1888, where silver coins were “jamais utilisées comme
+	// monnaie”; Kong, 1888 (Binger, Du Niger au golfe de Guinée, vol. 1). Niger is on the catalogue's own list.
+	'X-MLC': [
+		['t:BF', 1853, 1900, true],
+		['r:CI-03', 1888, 1900, true],
+		['r:X-NIGER-RIVER', 1800, 1885, true]
+	],
+	// The Ottoman province of Tripoli from 1835: “used Ottoman currency” (Schuler, from Pamuk 2000, p. 185).
+	'X-OTK': [
+		['t:LY', 1835, 1839, true],
+		['h:Ottoman Tripolitania', 1840, 1843, true]
+	],
+	'X-OTL': [['h:Ottoman Tripolitania', 1844, 1885, true]],
+	// The Seychelles, a dependency of Mauritius to 1903, had its currency (Schuler; Chalmers, pp. 368, 370).
+	'X-MUD': [['t:SC', 1820, 1876, true]],
+	MUR: [['t:SC', 1877, 1913]],
+	// Fernando Po: Spanish rule in 1858 “brought Spanish currency”: the real, the escudo from 1865, the
+	// peseta from about 1870 (Schuler).
+	'X-ESR': [['t:GQ', 1858, 1864, true]],
+	'X-ESE': [['t:GQ', 1865, 1868, true]]
 };
 
 const BASKET: [place: string, from: Year, to: Year | null][] = [
