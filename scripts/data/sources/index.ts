@@ -6612,7 +6612,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1869',
 			title: 'Port-au-Prince (market letters in the trade columns)',
 			detail:
-				'Nieuwe Rotterdamsche Courant and Opregte Haarlemsche Courant, 24 April 1868 to 21 December 1869; New York Herald, 6 May 1868 to 24 December 1869',
+				'Nieuwe Rotterdamsche Courant and Opregte Haarlemsche Courant, 6 March 1868 to 21 December 1869; New York Herald, 6 May 1868 to 24 December 1869',
 			url: 'https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010116970:mpeg21:a0069'
 		}
 	},

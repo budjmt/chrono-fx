@@ -1,8 +1,8 @@
 /**
- * Haiti's paper gourde in the civil war, by month (R-136, 2026-12-25): what a silver or gold dollar
- * cost at Port-au-Prince in Salnave's government paper. Put together from dated market letters that
- * two Dutch papers reprinted in their trade columns, the Nieuwe Rotterdamsche Courant and the
- * Opregte Haarlemsche Courant (Delpher), and from the New York Herald's (Library of Congress). Each
+ * Haiti's paper gourde from 1866 to 1869, the civil war included, by month (R-136, 2026-12-25): what a silver or gold dollar
+ * cost at Port-au-Prince in the government's paper. Put together from dated market letters that Dutch
+ * papers reprinted in their trade columns, the Nieuwe Rotterdamsche Courant, the Opregte Haarlemsche
+ * Courant, the Rotterdamsche Courant and the Algemeen Handelsblad (Delpher), and from the New York Herald's (Library of Congress). Each
  * reading, with its date, wording and link: investigations/R-136-silver-pesos/data/haiti-1867-69.csv.
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
@@ -20,7 +20,37 @@ interface Reading {
 	tier: Tier;
 	note: string;
 }
+/** Most letters of 1866 and January 1867 quote bills on Europe in gourdes to the doubloon of 16 dollars. */
+const doubloon = (gourdes: number): number => gourdes / 16;
+
+/**
+ * The unit is in the letter of 23 December 1866: "Cours op Parijs Ps. 400 ⅌ Doubl, Dollars, Ps. 23¼ à 24".
+ * On 25 September gold was at 18 and doubloons at 292 (16.2 dollars to one). Bills on Paris cost 1 or 2%
+ * more than on London, so the figure is not a price for pounds or francs. London's is used where both are given.
+ */
 const READINGS: Reading[] = [
+	...(
+		[
+			[2, [266, 264]],
+			[3, [272.5, 280]],
+			[4, [284, 277]],
+			[5, [283, 300]],
+			[6, [356]],
+			[7, [344]],
+			[8, [350, 330, 318]],
+			[9, [296, 292]],
+			[10, [296.8]],
+			[11, [330]],
+			[12, [342, 400]]
+		] as [number, number[]][]
+	).map(([month, quotes]): Reading => ({
+		year: 1866,
+		month,
+		gourdes: quotes.map(doubloon),
+		tier: 'C',
+		note: ''
+	})),
+	{ year: 1867, month: 1, gourdes: [400, 408].map(doubloon), tier: 'C', note: '' },
 	{ year: 1867, month: 3, gourdes: [30], tier: 'C', note: '' },
 	{ year: 1867, month: 9, gourdes: [34], tier: 'C', note: '' },
 	{ year: 1867, month: 10, gourdes: [31], tier: 'C', note: '' },
@@ -28,9 +58,9 @@ const READINGS: Reading[] = [
 	{
 		year: 1868,
 		month: 2,
-		gourdes: [29],
+		gourdes: [29, 31],
 		tier: 'C',
-		note: '29 asked on the 1st, with a fall expected.'
+		note: '29 asked on the 1st, with a fall expected, and 31 (nominal) on the 24th.'
 	},
 	{ year: 1868, month: 3, gourdes: [32], tier: 'C', note: '32 on the 19th.' },
 	{
@@ -56,6 +86,13 @@ const READINGS: Reading[] = [
 	},
 	{
 		year: 1868,
+		month: 8,
+		gourdes: [60],
+		tier: 'D',
+		note: '60 (nominal) on the 17th at Cap-Haïtien; no rate from Port-au-Prince was found.'
+	},
+	{
+		year: 1868,
 		month: 10,
 		gourdes: [85, 100, 105],
 		tier: 'C',
@@ -75,7 +112,13 @@ const READINGS: Reading[] = [
 		tier: 'C',
 		note: '130 on the 5th, 120 to 130 on the 12th and 130 on the 22nd.'
 	},
-	{ year: 1869, month: 1, gourdes: [135], tier: 'C', note: '135 on the 5th.' },
+	{
+		year: 1869,
+		month: 1,
+		gourdes: [135, 137.5],
+		tier: 'C',
+		note: '135 on the 5th and 135 to 140 on the 16th.'
+	},
 	{
 		year: 1869,
 		month: 2,
@@ -86,9 +129,9 @@ const READINGS: Reading[] = [
 	{
 		year: 1869,
 		month: 3,
-		gourdes: [270],
-		tier: 'D',
-		note: '270 on the 18th, by a report that may mean 370.'
+		gourdes: [270, 300],
+		tier: 'C',
+		note: '270 on the 18th and 300 on the 23rd.'
 	},
 	{
 		year: 1869,
@@ -101,9 +144,9 @@ const READINGS: Reading[] = [
 	{
 		year: 1869,
 		month: 6,
-		gourdes: [330, 350],
+		gourdes: [300, 330, 350],
 		tier: 'C',
-		note: '330 on the 8th and 350 later in the month.'
+		note: '300 on the 3rd, 330 on the 8th and 350 later in the month.'
 	},
 	{ year: 1869, month: 7, gourdes: [1000], tier: 'D', note: '1,000 on the 17th.' },
 	{
@@ -158,7 +201,7 @@ interface Month {
 	tier: Tier;
 	note: string;
 }
-/** Every month from March 1867 to December 1869. */
+/** Every month from February 1866 to December 1869. */
 const MONTHS: Month[] = READINGS.flatMap((r, i) => {
 	const own: Month = { ...r, gourdes: mean(r.gourdes), note: `${r.note} ${BASIS}` };
 	const next = READINGS[i + 1];
@@ -179,7 +222,7 @@ const MONTHS: Month[] = READINGS.flatMap((r, i) => {
 	];
 });
 
-/** The year's average: the mean of its months (1867's from March). */
+/** The year's average: the mean of its months (1866's from February). */
 export const haitiWarYear = (year: number): number =>
 	mean(MONTHS.filter((m) => m.year === year).map((m) => m.gourdes));
 

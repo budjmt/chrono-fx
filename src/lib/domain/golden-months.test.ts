@@ -191,12 +191,14 @@ describe('golden: months', () => {
 		const perPound = 16 / ((27 * 0.875) / 7.32238);
 		const at = (when: string) => run(1, `GBP@${when}`, `X-HTA@${when}`, 'cti');
 		for (const [when, perDollar, tier] of [
-			['1868-01', Math.sqrt(37.5 * 29), 'D'], // no reading
-			['1868-02', 29, 'C'],
+			['1868-01', Math.sqrt(37.5 * 30), 'D'], // no reading
+			['1868-02', 30, 'C'],
 			['1868-03', 32, 'C'],
 			['1868-06', Math.sqrt(43.5 * 55), 'D'], // no reading
 			['1868-07', 55, 'D'],
+			['1868-08', 60, 'D'],
 			['1868-12', 385 / 3, 'C'],
+			['1869-03', 285, 'C'],
 			['1869-04', 262.5, 'D'],
 			['1869-07', 1000, 'D'],
 			['1869-10', 1925, 'C'],

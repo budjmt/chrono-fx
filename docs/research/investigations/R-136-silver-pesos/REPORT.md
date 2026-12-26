@@ -715,11 +715,11 @@ Two Dutch papers, the _Nieuwe Rotterdamsche Courant_ and the _Opregte Haarlemsch
 - **April 1869.** The _Herald_'s 600, 1,200 and 1,500 "in a few days" were a spike. By 8 April the rate was "lager op $ 270 à 290" (down to 270–290), so the spike is in the note and not in the average. The "2.70 premium" of 18 March, which §23 left out, is taken as 270. It may still mean 370: the Dutch letter says the rate had come down, and the _Herald_ has more than 300 on 1 April.
 - **September and October 1869.** In the last week of September the _Herald_ has 1,100 and the Dutch letters 1,400 to 1,800. The Haarlem paper's letter of the 25th and the Rotterdam paper's of the 28th are the same one, so it counts once. The letter of 6 October gives 1,400 to 1,500 for the days before the government took back the coffee monopoly, so for September, and 2,000 for its own date.
 - **Coin or bills.** "Goud" and "piaster" are coin. "Koers", "Cours" and "Wisselcours" are the exchange, probably bills on Europe, which could be a tenth cheaper: 29 to 30 against 32 at Saint-Marc on 4 March 1868, and 33½ against 38 at Port-au-Prince on 8 April. Coin is used where a letter has both. Most have only one.
-- **December 1867 and February 1868.** Gold was 37 to 38 on 9 December, and 29 was asked on 1 February, when a big harvest was arriving. Two figures are left out because their unit is not stated: "Cours $ 536 à 538" (21 December) and "Koers op Frankrijk $ 448" (1 February). For 100 francs they would be about 29 and 24 to the dollar, which fits the fall (an inference).
+- **December 1867 and February 1868.** Gold was 37 to 38 on 9 December, and 29 was asked on 1 February, when a big harvest was arriving. Two figures are left out because their unit is not stated: "Cours $ 536 à 538" (21 December) and "Koers op Frankrijk $ 448" (1 February). [§25](#25-haitis-letters-in-the-kbs-open-file-1866-and-186869-2026-12-25) returns to both.
 - **The US dollar** of 1868–69 was paper, worth about three quarters of a silver one. The app has no monthly rate for it, so each month uses the year's average.
 - **Read on the page images:** 19 of the 38. The images corrected the page text five times (100, not 100½; 90 to 98; 240 to 250, not 280; 1,400 to 1,800, not 1,100; 448, not 418). The others are from the page text, and the CSV says which. The 8 April 1868 letter (33½, gold 38) is garbled there and its place on the page was not found.
 - **How they were read.** About 800 articles were first fetched by script from the KB's resolver. Its robots.txt disallows that, which was noticed only when it answered 429; the script was stopped. The page images were then read in a browser. Do not script it.
-- **What would complete it:** January, June, August and September 1868. In June the Cap's letter said no market report was possible. The KB offers the papers of 1865–69 as one open file of 14 GB (`kranten_pd_1865-9.zip`), which was not downloaded.
+- **What would complete it:** January, June, August and September 1868. In June the Cap's letter said no market report was possible. The KB's open file of the papers of 1865–69 was searched next: [§25](#25-haitis-letters-in-the-kbs-open-file-1866-and-186869-2026-12-25).
 
 **The 3:1 of about 1820**, which §23 could not trace, is in the Bureau of the American Republics' [_Haiti_ (1892), p. 96](https://catalogo.academiadominicanahistoria.org.do/opac-tmpl/files/libros/BureauoftheAmericanRepublics-Haiti-1892.pdf): the value of Pétion's and Boyer's pieces "was only about one-third that of the corresponding pieces of American and Spanish coin".
 It speaks of the pieces' value and not of a rate, and the coins had a third of the dollar's silver, so this is probably that proportion (an inference). It would then not contradict Bassett's par. 1813–1817 stays D, because Bassett wrote in 1872 and is alone.
@@ -743,3 +743,42 @@ Maryland's 1703–08 may hide a single step to the proclamation rate (100 to 84 
 - **Honduras, 1862–69** and the **Dominican paper of 1866**: nothing in the Dutch letters read, the _Commercial Relations_ of 1867 or the US papers.
 
 The `financial-history-auditor` checked the change before it was committed. It found the October 1869 letter misread, the September letter counted twice, and the letters of December 1867 and February 1868 overlooked. Its corrections are above. It took "418" for 41 and a fraction; the page has 448, and another paper has 29 in a letter of the same day.
+
+## 25. Haiti's letters in the KB's open file: 1866 and 1868–69 (2026-12-25)
+
+The National Library of the Netherlands (KB) offers its newspapers of 1865–69 as [one open file](https://www.delpher.nl/over-delpher/delpher-open-krantenarchief/download-teksten-kranten-1618-1879) of 14 GB, `kranten_pd_1865-9.zip`.
+As the user decided, it was used, and only what was needed was kept. The server gives parts of the file, so March 1866 to March 1867 and all of 1868 and 1869 were fetched, 8.8 GB, and searched for Haitian ports, with allowance for scanning errors.
+The letters found are in the user's library (`R-136/kb-kranten-1865-9/haiti-market-letters.tsv`); the rest was deleted.
+
+### What changed
+
+| | §24 | Now | Tier | Why |
+| --- | --- | --- | --- | --- |
+| 1866, the year | 22.6, the middle of 1865 and 1867 | 19.5 | D → C | nineteen letters in eleven months |
+| 1867, the year | 32.6 | 31.6 | C | 25 to 25½ in January |
+| February 1868 | 29 | 30 | C | 31, nominal, on the 24th |
+| August 1868 | 66.4, no reading | 60 | D | Cap-Haïtien, 17 August, nominal |
+| January 1869 | 135 | 136 | C | 135 to 140 on the 16th |
+| March 1869 | 270 | 285 | D → C | 300 on the 23rd at Port-au-Prince |
+| June 1869 | 340 | 327 | C | 300 on the 3rd |
+
+- **Still set between their neighbours:** January 1868 (33.5), June (48.9) and September (76.2). No newspaper in the file has a rate for them, so 21 of the 24 months now have a reading. 1868 averages 63.1 and 1869 1,139.
+- **March 1869.** "Port au Prince, 23 Maart. Koffij 1400 gourdes … Koers 300 dito" ([18 April 1869](https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010116958:mpeg21:a0092)). So the "2.70 premium" of the 18th, which was read from page text, is much more likely 270 than 370.
+- **In 1866 the exchange was quoted per doubloon.** The letter of 23 December has "Cours op Parijs Ps. 400 ⅌ Doubl, Dollars, Ps. 23¼ à 24" ([28 January 1867](https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010528534:mpeg21:a0009)). On 25 September gold was at 18 and doubloons at 292 ([23 October](https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:000010706:mpeg21:a0023)), so a doubloon was 16.2 dollars (derived). On 7 April bills were at 284 and doubloons at 288 ([5 May](https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010389899:mpeg21:a0059)). Bills on Paris cost 1 or 2% more than on London; London's figure is used where a letter has both.
+- **§24's two figures without a unit stay out of the averages.** "448" on 1 February 1868 is 28 to the dollar per doubloon, close to the 29 of the same day, which is used. "$ 536 à 538" on 21 December 1867 would be 33½, but may be a misprint for "$ 36 à 38", the rate twelve days before. Neither reading can be proved, and the gold price of 9 December serves the month.
+- **1867 has five months with a reading.** April to December 1867 was not fetched.
+
+### Left out of 1866
+
+- 7 June: "228 à 230", on the page image too. It was 296 to 304 a fortnight before and 356 a fortnight after, so it is probably a misprint for 328 to 330.
+- 7 April: the _Nieuwe Rotterdamsche Courant_ prints 264, the _Rotterdamsche Courant_ 284. The second is used: it stands beside doubloons at 288, and it was 280 on 23 March and 276 to 278 on 23 April.
+- 8 November: "Wissel 19 a 19", per dollar, with the second figure damaged. It agrees with the others.
+
+**Read on the page images:** 17 of the 31 letters added. The other 14, among them 31 on 24 February 1868, 300 on 3 June 1869 ("Koers 300 pCt.") and 340 to 344 on 8 December 1866, are from the page text; the CSV says which.
+
+**Checked by the financial-history auditor** before integration. It found the Rotterdamsche Courant's letters of 1866, which the first search had missed, and the doubt about "536 à 538".
+
+### Nothing found
+
+- **The Dominican paper of 1866:** the papers of March 1866 to March 1867 have no letter from Puerto Plata or Santo Domingo with a rate.
+- **Honduras, 1862–69:** in the months fetched (1866 to March 1867, 1868 and 1869) it appears only as a bond.

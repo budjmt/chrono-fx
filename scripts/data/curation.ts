@@ -2108,14 +2108,26 @@ const dutchLetter = (paper: string, article: string, quote: string): Citation =>
 		`https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:${article}`,
 		quote
 	);
-/** The civil war: the averages of the months in haiti-war.ts (R-136, 2026-12-25). */
+/** 1866 and the civil war: the averages of the months in haiti-war.ts (R-136, 2026-12-25). */
 const HAITI_WAR: Peg[] = [
+	haiti(
+		'X-HTA',
+		[1866, 1866],
+		haitiWarYear(1866) * DOLLARS_PER_POUND,
+		'C',
+		`About ${haitiWarYear(1866).toFixed(1)} paper gourdes to the dollar, mostly in bills on Europe: 264 to 284 gourdes to the doubloon from February to April, 356 in June, 292 to 297 in September and October, and 400 on 23 December (the average of eleven months; derived). Silver dollars cost 23¼ to 24 that day. ${DOUBLOON_NOTE}`,
+		dutchLetter(
+			'Opregte Haarlemsche Courant, 28 January 1867',
+			'010528534:mpeg21:a0009',
+			'Ps. 400 ⅌ Doubl, Dollars, Ps. 23¼ à 24'
+		)
+	),
 	haiti(
 		'X-HTA',
 		[1867, 1867],
 		haitiWarYear(1867) * DOLLARS_PER_POUND,
 		'C',
-		`About ${haitiWarYear(1867).toFixed(0)} paper gourdes to the silver dollar: 30 when President Geffrard fell in March, 34 in September, 31 in October and 37 to 38 in December (the average from March; derived). The 30 is the US minister’s: ${citeText(doc('frus-1873-205', 'thirty gourdes to the American silver dollar at the fall of Geffrard'))} ${DOUBLOON_NOTE}`,
+		`About ${haitiWarYear(1867).toFixed(0)} paper gourdes to the dollar: 25 in January (in bills), 30 when President Geffrard fell in March, 34 in September, 31 in October and 37 to 38 in December (the average of the year’s months, derived; only five have a reading, and the others are set between them). The 30 is the US minister’s: ${citeText(doc('frus-1873-205', 'thirty gourdes to the American silver dollar at the fall of Geffrard'))} ${DOUBLOON_NOTE}`,
 		herald('1867-09-29', 5, 'thirty-four Haytian paper dollars for one Spanish silver dollar')
 	),
 	haiti(
@@ -2123,7 +2135,7 @@ const HAITI_WAR: Peg[] = [
 		[1868, 1868],
 		haitiWarYear(1868) * DOLLARS_PER_POUND,
 		'D',
-		`About ${haitiWarYear(1868).toFixed(0)} paper gourdes to the silver dollar, the average of the year’s months (derived), but it fell fourfold as the civil war went on: 29 in February, 55 in July and 130 in December. Eight months have a reading; the others are set between them. ${DOUBLOON_NOTE}`,
+		`About ${haitiWarYear(1868).toFixed(0)} paper gourdes to the silver dollar, the average of the year’s months (derived), but it fell fourfold as the civil war went on: 29 in February, 55 in July and 130 in December. Nine months have a reading; the others are set between them. ${DOUBLOON_NOTE}`,
 		herald(
 			'1868-11-08',
 			3,
@@ -2365,13 +2377,6 @@ const HAITI_BETWEEN: [[number, number], number, number, string, Citation][] = [
 		17,
 		'12½ gourdes to the dollar in 1863 and 17 in 1865',
 		stJohn(342, 'the troubles which succeeded in 1865 sent it to 17 to 1')
-	],
-	[
-		[1866, 1866],
-		17,
-		30,
-		'17 gourdes to the dollar in 1865 and 30 in 1867',
-		pean(3, '30 gourdes pour un dollar en 1867')
 	]
 ];
 const SMALLER_GAPS: Peg[] = [

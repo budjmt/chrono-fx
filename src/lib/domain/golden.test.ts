@@ -579,17 +579,17 @@ describe('golden: historical exchange rates', () => {
 			[1842, 44 / 16, 'D'], // Ardouin 40, Péan 48
 			[1845, 4.2426, 'D'],
 			[1851, 11.29, 'D'],
-			[1861, 15.811, 'D'],
-			[1866, 22.583, 'D']
+			[1861, 15.811, 'D']
 		] as const) {
 			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
 			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
 		}
-		// The civil war, the mean of the months in haiti-war.ts: from 30 to the dollar to 4,000.
+		// 1866 and the civil war, the mean of the months in haiti-war.ts: from 30 to the dollar to 4,000.
 		for (const [year, perDollar, tier] of [
-			[1867, 32.6352, 'C'],
-			[1868, 63.8534, 'D'],
-			[1869, 1138.4375, 'D']
+			[1866, 312.5197 / 16, 'C'], // eleven months' letters, mostly bills on Europe, in gourdes to the doubloon
+			[1867, 31.5937, 'C'],
+			[1868, 63.1239, 'D'],
+			[1869, 1138.6806, 'D']
 		] as const) {
 			near(perPound('X-HTA', year), (perDollar * 16) / onza, 1e-3);
 			expect(run(1, 'GBP', year, 'X-HTA', year, 'cti'), `${year}`).toMatchObject({ tier });
