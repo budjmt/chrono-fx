@@ -43,7 +43,19 @@ export function checkMap(
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 	for (const [id, areas] of Object.entries(map.areas)) {
 		if (!ids.has(id)) problems.push(`map ${id}: not in the catalog`);
-		for (const [ref, from, to] of areas) {
+		for (const [ref, from, to, approximate, as] of areas) {
+			if (as !== undefined) {
+				if (!approximate) problems.push(`map ${id} ${ref}: borders of ${as}, not hatched`);
+				// In the file of the years it is drawn in, or the map wouldn't find it.
+				for (const y of [from, to ?? now]) {
+					const file = bordersFor(map, y)!.file;
+					if (
+						!rows(file, 'states').some((r) => r.id === ref.slice(2) && r.from! <= as && as <= r.to!)
+					)
+						problems.push(`map ${id} ${ref}: no borders of ${as} for ${y}`);
+				}
+				continue;
+			}
 			if (to !== null && from > to) problems.push(`map ${id} ${ref}: ${from}–${to}`);
 			for (const y of [from, to ?? now])
 				if (missing(ref, y)) problems.push(`map ${id} ${ref}: no shape in ${y}`);

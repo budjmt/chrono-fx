@@ -43,10 +43,12 @@ import {
 	type StateCode
 } from './map-regions.js';
 import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
-import { STATES } from './map-states.js';
+import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
+import { overTheShore } from './map-coast.js';
+import { contested } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
 import { writeDataFile } from './write.js';
 
@@ -173,7 +175,34 @@ function borders(layers: Record<string, Border[]>, detail: number, steps = 1e5):
 	weighed.arcs.forEach((arc, i) => {
 		for (const point of arc) point[2]! /= Math.max(1e-6, size.get(i) ?? 1);
 	});
-	return quantize(simplify(weighed as never, detail) as never, steps) as Topology;
+	return unturned(quantize(simplify(weighed as never, detail) as never, steps) as Topology);
+}
+
+/**
+ * Without the specks that simplifying turned over: their few points left lie the other way round,
+ * and D3 would take one for the rest of the world.
+ */
+function unturned(topo: Topology): Topology {
+	/** Which way a ring goes on the plate: outer ones clockwise, holes the other way. */
+	const clockwise = (arcs: number[]) => {
+		const { geometry } = feature(topo, { type: 'Polygon', arcs: [arcs] } as never) as never as {
+			geometry: Polygon;
+		};
+		const ring = geometry.coordinates[0]!;
+		const twice = ring.reduce((sum, [x, y], i) => {
+			const [nx, ny] = ring[(i + 1) % ring.length]!;
+			return sum + (x! * ny! - nx! * y!);
+		}, 0);
+		return twice < 0;
+	};
+	for (const object of Object.values(topo.objects))
+		for (const g of (object as GeometryCollection).geometries as { arcs: number[][][] }[]) {
+			const kept = g.arcs
+				.filter(([outer]) => clockwise(outer!))
+				.map(([outer, ...holes]) => [outer!, ...holes.filter((h) => !clockwise(h))]);
+			if (kept.length) g.arcs = kept;
+		}
+	return topo;
 }
 
 /** The last year drawn from CShapes: from the next, today's borders. */
@@ -377,7 +406,22 @@ async function main() {
 	const missing = new Set<string>();
 	const byName = Map.groupBy(polities, (p) => p.name);
 
-	function shapesIn(c: Currency, all: Use[], y: Year): Map<ShapeRef, boolean> {
+	/** `as`: in the borders of that year, not of this one. */
+	type Drawn = Map<ShapeRef, boolean | { as: Year }>;
+	/** The borders nearest in time of the states named, where there are none of the year. */
+	function nearest(names: string[], y: Year): { as: Year; held: typeof polities } | undefined {
+		const dated = names.flatMap((n) => byName.get(n) ?? []);
+		if (!dated.length) return undefined;
+		const nearestIn = (p: { from: Year; to: Year }) => Math.min(p.to, Math.max(p.from, y));
+		// Of a year before and one after, equally near, the one before: borders outlive a state.
+		const as = dated.map(nearestIn).reduce((a, b) => {
+			const [da, db] = [Math.abs(a - y), Math.abs(b - y)];
+			return db < da || (db === da && b < a) ? b : a;
+		});
+		return { as, held: dated.filter((p) => p.from <= as && as <= p.to) };
+	}
+
+	function shapesIn(c: Currency, all: Use[], y: Year): Drawn {
 		const out = shapesOf(c, all, y);
 		const somewhere = SOMEWHERE_IN[c.id];
 		for (const ref of out.keys())
@@ -390,8 +434,8 @@ async function main() {
 		return out;
 	}
 
-	function shapesOf(c: Currency, all: Use[], y: Year): Map<ShapeRef, boolean> {
-		const out = new Map<ShapeRef, boolean>();
+	function shapesOf(c: Currency, all: Use[], y: Year): Drawn {
+		const out: Drawn = new Map();
 		const list = all.filter((u) => u.from <= y && y <= (u.to ?? Infinity));
 		if (!list.length) return out;
 		const today = (place: string, approximate: boolean) => {
@@ -405,10 +449,15 @@ async function main() {
 			else missing.add(place);
 		};
 		if (y < 1886) {
-			const held = (STATES[c.id] ?? [])
+			let held = (STATES[c.id] ?? [])
 				.flatMap((n) => byName.get(n) ?? [])
 				.filter((p) => p.from <= y && y <= p.to);
 			for (const p of held) out.set(`h:${p.name}`, false);
+			if (!held.length) {
+				const near = nearest(STATES[c.id] ?? BORDERS_OF[c.id] ?? [], y);
+				held = near?.held ?? [];
+				for (const p of held) out.set(`h:${p.name}`, { as: near!.as });
+			}
 			const parts = REGIONS[c.id];
 			if (!held.length && parts) for (const r of parts) out.set(`r:${r}`, true);
 			else
@@ -468,14 +517,19 @@ async function main() {
 		if (!Number.isFinite(from)) continue;
 		for (let y = from; y <= to; y++) {
 			const at = shapesIn(c, all, y);
-			for (const [key, run] of runs)
-				if (at.get(run[0]) !== !!run[3]) {
+			for (const [key, run] of runs) {
+				const drawn = at.get(run[0]);
+				const same =
+					typeof drawn === 'object' ? drawn.as === run[4] : drawn === !!run[3] && !run[4];
+				if (!same) {
 					done.push(run);
 					runs.delete(key);
 				}
+			}
 			for (const [ref, approximate] of at) {
 				const run = runs.get(ref);
 				if (run) run[2] = y;
+				else if (typeof approximate === 'object') runs.set(ref, [ref, y, y, 1, approximate.as]);
 				else runs.set(ref, approximate ? [ref, y, y, 1] : [ref, y, y]);
 			}
 		}
@@ -555,19 +609,21 @@ async function main() {
 						)
 						.map((f) => ({
 							shape: f.geometry,
-							props: { id: String(f.properties.BRK_NAME ?? f.properties.NAME) }
+							props: { id: String(f.properties.BRK_A3), ...contested(f.properties) }
 						}))
 				},
 				0.002
 			)
 		)
 	);
+	// Today's land, with what no country has: the map draws nothing beyond it.
+	const land = [...territories.values(), ...unassigned.map((f) => f.geometry)];
 	save(
 		'1886',
 		withDetail(
 			borders(
 				{
-					states: states.map(({ code, from, to, shape }) => ({
+					states: overTheShore(states, land).map(({ code, from, to, shape }) => ({
 						shape,
 						props: { id: String(code), from, to }
 					}))
@@ -576,14 +632,28 @@ async function main() {
 			)
 		)
 	);
+	/** Drawn in the borders of another year: in the file of the years they are drawn in. */
+	const lent = (ref: ShapeRef, p: { from: Year; to: Year }, from: Year, to: Year) =>
+		Object.values(areas).some((list) =>
+			list.some(
+				([r, a, b, , as]) =>
+					as !== undefined &&
+					r === ref &&
+					p.from <= as &&
+					as <= p.to &&
+					a <= to &&
+					(b ?? now) >= from
+			)
+		);
+	const reaching = overTheShore(polities, land);
 	for (const [name, from, to, detail] of eras)
 		save(
 			name,
 			withDetail(
 				borders(
 					{
-						states: polities
-							.filter((p) => p.from <= to && p.to >= from)
+						states: reaching
+							.filter((p) => (p.from <= to && p.to >= from) || lent(`h:${p.name}`, p, from, to))
 							.map((p) => ({ shape: p.shape, props: { id: p.name, from: p.from, to: p.to } }))
 					},
 					detail,

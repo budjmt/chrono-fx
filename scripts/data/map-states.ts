@@ -69,6 +69,16 @@ const GREECE = ['First Hellenic Republic', 'Kingdom of Greece'];
 const ITALY = ['Kingdom of Italy'];
 const PORTUGAL = ['Kingdom of Portugal'];
 
+/**
+ * States whose borders stand in for a place that had none of its own that year: a province of an
+ * empire, by the state it had been. Only ever hatched, never as the state whose money it was.
+ */
+export const BORDERS_OF: Record<CurrencyId, string[]> = {
+	// Roman Egypt, by the kingdom it was made from in 30 BCE.
+	'X-EGR': ['Ptolemaic Kingdom'],
+	EGP: ['Khedivate of Egypt']
+};
+
 export const STATES: Record<CurrencyId, string[]> = {
 	// Europe
 	GBP: [...ENGLAND, 'Kingdom of Great Britain', 'United Kingdom'],

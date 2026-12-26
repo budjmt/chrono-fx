@@ -167,6 +167,99 @@ test('a chosen currency’s area is in the middle, though the map grows as its n
 	expect(await middle()).toBeCloseTo(chosen, 0);
 });
 
+test('the map’s settings come before the list of currencies @mobile', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	const settings = (await dialog.getByText('Map and borders').boundingBox())!;
+	const list = (await dialog.getByRole('heading', { name: /^\d+ currencies in/ }).boundingBox())!;
+	expect(settings.y).toBeLessThan(list.y);
+});
+
+test('the map fills the screen though the page was magnified @mobile', async ({
+	page,
+	isMobile
+}) => {
+	test.skip(!isMobile, 'only a phone magnifies a page with two fingers');
+	await page.goto('./');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	const scale = () => page.evaluate(() => visualViewport!.scale);
+	const cdp = await page.context().newCDPSession(page);
+	await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1.8 });
+	await expect.poll(scale).toBeCloseTo(1.8, 1);
+	await page
+		.getByRole('button', { name: 'Map of currencies' })
+		.evaluate((b: HTMLElement) => b.click());
+	await page.getByRole('dialog', { name: 'on the map' }).getByRole('application').waitFor();
+	await expect.poll(scale).toBe(1);
+	// And it can be magnified again.
+	await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute(
+		'content',
+		/maximum-scale/
+	);
+});
+
+/** Taps a place on the map, zoomed in on it: Equal Earth, from what D3 keeps on the canvas. */
+async function tap(map: Locator, at: [number, number]) {
+	const xy = await map.evaluate((c, [lon, lat]) => {
+		const { k, x, y } = (c as HTMLCanvasElement & { __zoom: { k: number; x: number; y: number } })
+			.__zoom;
+		const [w, h] = [c.clientWidth, c.clientHeight];
+		const project = (lambda: number, phi: number) => {
+			const l = Math.asin((Math.sqrt(3) / 2) * Math.sin(phi));
+			const [l2, l6] = [l * l, l ** 6];
+			const [a, b, d, e] = [1.340264, -0.081106, 0.000893, 0.003796];
+			return [
+				(lambda * Math.cos(l)) /
+					((Math.sqrt(3) / 2) * (a + 3 * b * l2 + l6 * (7 * d + 9 * e * l2))),
+				l * (a + b * l2 + l6 * (d + e * l2))
+			] as const;
+		};
+		const [right, top] = [project(Math.PI, 0)[0], project(0, Math.PI / 2)[1]];
+		const scale = Math.min((w - 16) / (2 * right), (h - 16) / (2 * top));
+		const [px, py] = project((lon * Math.PI) / 180, (lat * Math.PI) / 180);
+		return { x: (w / 2 + px * scale) * k + x, y: (h / 2 - py * scale) * k + y };
+	}, at);
+	await map.click({ position: xy });
+}
+
+test('a tap finds the state of the year before today’s country @mobile', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '300 CE');
+	await still(map);
+	await tap(map, [112, 34]);
+	const names = dialog.getByRole('status').getByRole('strong');
+	await expect(names.first()).toHaveText('Western Jin');
+	await expect(names.filter({ hasText: 'China (today)' })).toBeVisible();
+});
+
+test('a disputed area says who administers and claims it @mobile', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await tap(map, [-59.2, -51.7]);
+	const here = dialog.getByRole('status');
+	await expect(here).toContainText('Falkland Islands: contested');
+	// The names are out of the way of what was tapped.
+	const [names, whole] = [(await here.boundingBox())!, (await map.boundingBox())!];
+	expect(names.y + names.height).toBeLessThan(whole.y + whole.height * 0.75);
+	await expect(here).toContainText('administered by the United Kingdom; claimed by Argentina');
+	await dialog.getByText('Map and borders').click();
+	await dialog.getByRole('checkbox', { name: /Disputed areas/ }).uncheck();
+	await tap(map, [-59.2, -51.7]);
+	await expect(here).not.toContainText('contested');
+});
+
+test('the second slider moves year by year around the first’s @mobile', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	await setYear(dialog, '1900');
+	const near = dialog.getByRole('slider', { name: 'Year by year' });
+	await expect(near).toHaveAttribute('min', '1870');
+	await expect(near).toHaveAttribute('max', '1930');
+	await near.fill('1913');
+	await expect(dialog.getByRole('textbox', { name: 'Year' })).toHaveValue('1913');
+	// Let go, it is around the new year.
+	await expect(near).toHaveAttribute('min', '1883');
+	await near.press('ArrowRight');
+	await expect(near).toHaveAttribute('aria-valuetext', '1914');
+});
+
 test('the map’s layers can be switched', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();

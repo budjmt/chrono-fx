@@ -35,7 +35,7 @@ export const readMap = () =>
 					territories: shapesOf(levels, 'territories', 't'),
 					unassigned: shapesOf(levels, 'unassigned', 't'),
 					regions: shapesOf(levels, 'regions', 'r'),
-					disputed: shapesOf(levels, 'disputed', 't'),
+					disputed: shapesOf(levels, 'disputed', 'd'),
 					levels
 				}
 			};
@@ -79,7 +79,7 @@ const BATCH = 20;
 export async function prepareMap(kind: MapProjection, year: Year | undefined): Promise<void> {
 	fetchMap(year);
 	const { map, today } = await readMap();
-	const flat = kind !== 'globe' && kind !== 'mercator';
+	const flat = kind !== 'globe';
 	const era = year === undefined ? undefined : bordersFor(map, year);
 	const states = era && era.file !== 'today' ? await readEra(era) : [];
 	const shapes = [

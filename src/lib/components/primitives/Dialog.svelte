@@ -40,9 +40,25 @@
 
 	$effect(() => {
 		if (!dialog) return;
-		if (open && !dialog.open) dialog.showModal();
-		else if (!open && dialog.open) shut();
+		if (open && !dialog.open) {
+			if (fill) wholePage();
+			dialog.showModal();
+		} else if (!open && dialog.open) shut();
 	});
+
+	/**
+	 * A magnified page goes back to its own size: a dialog as large as the screen would be partly out
+	 * of view, and what fills it may take every drag and pinch for itself. The limit is lifted again
+	 * at once, so that the page can still be magnified.
+	 */
+	function wholePage() {
+		if ((window.visualViewport?.scale ?? 1) <= 1.01) return;
+		const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+		if (!meta || meta.content.includes('maximum-scale')) return;
+		const own = meta.content;
+		meta.content = `${own}, maximum-scale=1`;
+		setTimeout(() => (meta.content = own), 400);
+	}
 
 	function closed() {
 		open = false;
@@ -118,10 +134,11 @@
 		height: calc(100dvh - 2rem);
 		max-height: calc(100dvh - 2rem);
 	}
+	/* Clipped, not hidden: hidden can still be scrolled, by a focus, with no way to scroll back. */
 	.fill .body {
 		display: flex;
 		flex-direction: column;
-		overflow: hidden;
+		overflow: clip;
 	}
 	dialog::backdrop {
 		background: rgb(14 13 11 / 0.6);

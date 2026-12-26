@@ -38,9 +38,10 @@ export function withMeasures(topology: Topology): BorderFile {
 	for (const [layer, object] of Object.entries(file.objects)) {
 		const shapes = shapesOf(levels, layer, 't');
 		(object as GeometryCollection<BorderProps>).geometries.forEach((g, i) => {
-			const { area, centre, box } = shapes[i]!;
+			const { area, part, centre, box } = shapes[i]!;
 			Object.assign(g.properties!, {
 				area: +area.toPrecision(5),
+				part: +part.toPrecision(3),
 				at: centre.map((n) => round(n, Math.round)),
 				// Outwards, so that nothing is left out of view.
 				box: box.map((n, k) => round(n, k < 2 ? Math.floor : Math.ceil))

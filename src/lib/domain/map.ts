@@ -9,15 +9,17 @@ import type { Currency, CurrencyId, Source, Year } from './types.js';
  * - `t:DE` a territory by today's borders (catalogue code);
  * - `r:US-NY` a part of one, by today's borders (ISO 3166-2);
  * - `c:365` a state of 1886–2011 (its CShapes number);
- * - `h:Roman Empire` a state before 1886 (its name in Cliopatria).
+ * - `h:Roman Empire` a state before 1886 (its name in Cliopatria);
+ * - `d:B12` a disputed area (its number in Natural Earth), over the others.
  */
-export type ShapeRef = `${'t' | 'r' | 'c' | 'h'}:${string}`;
+export type ShapeRef = `${'t' | 'r' | 'c' | 'h' | 'd'}:${string}`;
 
 /**
  * A shape a currency was used in, from a year to a year, both included. The last is null while it
- * is in use. `approximate`: it was used somewhere within these borders of today.
+ * is in use. `approximate`: it was used somewhere within these borders, which are of today or,
+ * with `as`, of the state in that other year, the nearest in which the source has it.
  */
-export type Area = [shape: ShapeRef, from: Year, to: Year | null, approximate?: 1];
+export type Area = [shape: ShapeRef, from: Year, to: Year | null, approximate?: 1, as?: Year];
 
 /** A name and the last year it was in use; the last has none. */
 export type DatedName = [name: string, until: Year | null];

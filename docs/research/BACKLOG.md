@@ -7647,6 +7647,7 @@ P3 · Suited to: Claude Code; the open points to Codex or ChatGPT Deep Research 
 The map is built ([spec §4.6](../spec.md#46-map), D17). What it still lacks needs sources:
 
 - **States by currency before 1886.** The 186 currencies in `scripts/data/map-states.ts` are drawn as the states named there, chosen by issuer and years. The rest are hatched, by today's borders. Which of those can be tied to a state in Cliopatria?
+- **Borrowed borders** (2026-12-25). In years for which Cliopatria has none of a currency's states, the nearest year's stand in, hatched. The first of Babylonia's are only the land around the city, so the shekel before 1800 BCE shows as a small patch. Which earlier states of Mesopotamia should it be tied to?
 - **Wartime.** Neither the Reichsmark in Austria (1938–45) nor the money of occupied countries has borders of the war. Cliopatria has Germany's occupied territory, and could be used for 1938–45.
 - **Places left blank** because the catalogue lists no currency there in some years: among them French West Africa in 1914 and South West Africa in 1914 and 1950.
 - **Equatorial Guinea's CFA franc** starts in 1993 (CLDR). Wikipedia ("CFA franc") has the country joining in 1985. The history has the same gap.

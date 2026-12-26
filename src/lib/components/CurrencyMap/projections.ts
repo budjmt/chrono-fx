@@ -65,6 +65,63 @@ export function uncut(projection: GeoProjection): GeoProjection {
 	);
 }
 
+/** Longest part of a border drawn in one go, in degrees. */
+const STRETCH = 1;
+/** Mercator's poles are infinitely far away: nothing is drawn beyond this. */
+const MERCATOR_EDGE = 85.05;
+/**
+ * Borders are straight on the plate they were drawn on, but D3 joins two points by the shortest way
+ * over the globe. The fewer points a level of detail keeps, the farther that way bends from the
+ * border: the 49th parallel bulged into Canada, and moved as the map was zoomed. So long parts are
+ * given points of their own.
+ */
+export function straight(projection: GeoProjection, kind: MapProjection) {
+	const edge = kind === 'mercator' ? MERCATOR_EDGE : 90;
+	return {
+		stream(sink: GeoStream): GeoStream {
+			const out = projection.stream(sink);
+			let ring = false;
+			let first: [number, number] | undefined;
+			let last: [number, number] | undefined;
+			const to = (x: number, y: number) => {
+				if (last) {
+					const [a, b] = last;
+					const steps = Math.ceil(Math.max(Math.abs(x - a), Math.abs(y - b)) / STRETCH);
+					for (let i = 1; i < steps; i++)
+						out.point(a + ((x - a) * i) / steps, b + ((y - b) * i) / steps);
+				}
+				last = [x, y];
+			};
+			return {
+				point(x, y) {
+					const at = Math.min(edge, Math.max(-edge, y));
+					to(x, at);
+					first ??= [x, at];
+					out.point(x, at);
+				},
+				lineStart() {
+					first = last = undefined;
+					out.lineStart();
+				},
+				lineEnd() {
+					// D3 leaves out a ring's last point, which is its first.
+					if (ring && first) to(...first);
+					out.lineEnd();
+				},
+				polygonStart() {
+					ring = true;
+					out.polygonStart();
+				},
+				polygonEnd() {
+					ring = false;
+					out.polygonEnd();
+				},
+				sphere: () => out.sphere?.()
+			};
+		}
+	};
+}
+
 /** A flat map around the middle, of a given scale, with nothing cut off. */
 export const projectionAhead = (kind: MapProjection, scale: number): GeoProjection =>
 	uncut(PROJECTIONS.find((p) => p.id === kind)!.make())

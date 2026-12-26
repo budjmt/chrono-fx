@@ -8,13 +8,13 @@ import {
 } from 'd3-geo';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
-import { projectionAhead } from './projections.js';
+import { projectionAhead, straight } from './projections.js';
 
 export interface Painted {
 	shape: Shape;
 	/** One colour for each currency used there; none where the chosen currency isn't used, but others are. */
 	colours: string[];
-	/** Used somewhere within these borders of today: hatched. */
+	/** Used somewhere within these borders, which are of today or of another year: hatched. */
 	approximate: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
@@ -54,17 +54,37 @@ export interface Scene {
 	chosen: Shape | undefined;
 }
 
-/** Where a shape is drawn as a dot, being too small to see: its place and radius. */
+/** The radius of the dot on a shape too small to see or to point at. */
 export const DOT = 3.5;
+/** By its largest part: islands too small to see each, however many, leave nothing on the map. */
+export const isDot = (shape: Shape, projection: GeoProjection) =>
+	Math.sqrt(shape.part) * projection.scale() < 1.4 * DOT;
+
+/** A disputed area drawn as a ring, around the dot if there is one: but not every rock at every scale. */
+export const isRing = (shape: Shape, projection: GeoProjection) =>
+	isDot(shape, projection) && Math.sqrt(shape.part) * projection.scale() > 0.85;
+/** A ring's radius. */
+export const RING = DOT + 2.5;
 
 const patterns = new Map<string, CanvasPattern | null>();
-/** Diagonal stripes: with gaps for a place known only roughly, without for several currencies. */
-function stripes(ctx: CanvasRenderingContext2D, colours: string[], gaps: boolean, ratio: number) {
+/**
+ * Diagonal stripes: with gaps for a place known only roughly, without for several currencies. They
+ * lie on the map, not on the screen, which they would flicker across as the map moved: they start
+ * from `from`, a place on it, and grow with it, to be drawn anew only when it is twice as large.
+ */
+function stripes(
+	ctx: CanvasRenderingContext2D,
+	colours: string[],
+	gaps: boolean,
+	ratio: number,
+	from: [number, number],
+	scale: number
+) {
 	const key = [ratio, gaps, ...colours].join();
+	const bands = gaps ? colours.flatMap((c) => [c, undefined]) : colours;
+	const width = gaps ? 3 : 6;
+	const size = bands.length * width;
 	if (!patterns.has(key)) {
-		const bands = gaps ? colours.flatMap((c) => [c, undefined]) : colours;
-		const width = gaps ? 3 : 6;
-		const size = bands.length * width;
 		const tile = document.createElement('canvas');
 		tile.width = tile.height = Math.round(size * ratio);
 		const t = tile.getContext('2d')!;
@@ -83,11 +103,16 @@ function stripes(ctx: CanvasRenderingContext2D, colours: string[], gaps: boolean
 				t.fill();
 			}
 		});
-		const pattern = ctx.createPattern(tile, 'repeat');
-		pattern?.setTransform(new DOMMatrix().scale(1 / ratio));
-		patterns.set(key, pattern);
+		patterns.set(key, ctx.createPattern(tile, 'repeat'));
 	}
-	return patterns.get(key) ?? colours[0]!;
+	const pattern = patterns.get(key);
+	const grown = scale / 2 ** Math.round(Math.log2(scale));
+	pattern?.setTransform(
+		new DOMMatrix()
+			.translate(from[0] % (size * grown), from[1] % (size * grown))
+			.scale(grown * (size / Math.round(size * ratio)))
+	);
+	return pattern ?? colours[0]!;
 }
 
 /** Whether a point is on the side of the globe that faces the viewer (always, on a flat map). */
@@ -146,7 +171,8 @@ export function tracedAhead(
 	if (!path) {
 		paths.set(of, (path = new Path2D()));
 		const object = what();
-		if (object) geoPath(projectionAhead(kind, TRACED_AT[level]!), onPath(path))(object);
+		if (object)
+			geoPath(straight(projectionAhead(kind, TRACED_AT[level]!), kind), onPath(path))(object);
 	}
 	return path;
 }
@@ -164,40 +190,35 @@ export function draw(
 	colours: Colours,
 	/** `key`: the same while the projection and the size are. */
 	options: {
-		globe: boolean;
+		kind: MapProjection;
 		font: string;
-		moving: boolean;
 		key: string;
-		/** On a flat map not zoomed in far: which, to use what was traced ahead. */
-		flat?: MapProjection;
 	}
 ): void {
 	const { width, height, ratio } = size;
-	// A step coarser while it moves, to keep up; drawn again when it stops.
-	const level = Math.max(
-		0,
-		levelFor((projection.scale() * Math.PI) / 180) - (options.moving ? 1 : 0)
-	);
+	const { kind } = options;
+	const globe = kind === 'globe';
+	// The same while it moves: a coarser one changed every coast, and lost the small islands.
+	const level = levelFor((projection.scale() * Math.PI) / 180);
 	const view = viewOf(projection, width, height);
 	const [lambda, phi] = projection.rotate();
 	const seen = (s: Shape) =>
-		view
-			? s.meets(view)
-			: !options.globe || geoDistance(s.centre, [-lambda, -phi]) - s.reach < Math.PI / 2;
+		view ? s.meets(view) : !globe || geoDistance(s.centre, [-lambda, -phi]) - s.reach < Math.PI / 2;
 	const key = `${level} ${options.key}`;
 	if (traced.key !== key) traced = { key, paths: new Map() };
 	const { paths } = traced;
 	const [x, y] = projection.translate();
-	const place = new DOMMatrix().translate(x, y).scale(projection.scale() / TRACED_AT[level]!);
+	const placed = new DOMMatrix().translate(x, y).scale(projection.scale() / TRACED_AT[level]!);
 	const pathOf = (of: object, what: () => GeoPermissibleObjects | undefined): Path2D => {
 		let path = paths.get(of);
 		if (!path) {
 			paths.set(of, (path = new Path2D()));
-			if (options.flat && of !== SPHERE && of !== GRATICULE)
-				path.addPath(tracedAhead(options.flat, level, of, what), place);
+			if (of === SPHERE || of === GRATICULE)
+				geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
+			else if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
 			else {
 				const object = what();
-				if (object) geoPath(projection, onPath(path))(object);
+				if (object) geoPath(straight(projection, kind), onPath(path))(object);
 			}
 		}
 		return path;
@@ -220,26 +241,16 @@ export function draw(
 	ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 	ctx.clearRect(0, 0, width, height);
 	ctx.lineJoin = 'round';
-	ctx.fillStyle = colours.sea;
-	ctx.fill(pathOf(SPHERE, () => SPHERE));
-	line(
-		pathOf(GRATICULE, () => GRATICULE),
-		colours.grid,
-		0.5
-	);
+	// The land first, then everything of the year only where there is land, and the sea behind it all:
+	// each source of borders has a coast of its own, and the land would change shape with the year.
 	ctx.fillStyle = colours.land;
 	ctx.fill(together(scene.land));
-	const { coast } = scene;
-	if (coast)
-		line(
-			pathOf(coast, () => coast.coast(level, 'territories', 'unassigned')),
-			colours.grid,
-			0.7
-		);
+	ctx.globalCompositeOperation = 'source-atop';
 
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
+	const dots: [at: [number, number], fill: () => string | CanvasPattern][] = [];
 	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
@@ -248,34 +259,85 @@ export function draw(
 			ctx.fill(path);
 		}
 		if (!fills.length) continue;
-		ctx.fillStyle =
-			approximate || fills.length > 1 ? stripes(ctx, fills, approximate, ratio) : fills[0]!;
+		const striped = approximate || fills.length > 1;
+		const from = (globe && projection(shape.centre)) || [x, y];
+		const fill = () =>
+			striped
+				? stripes(ctx, fills, approximate, ratio, from as [number, number], projection.scale())
+				: fills[0]!;
+		ctx.fillStyle = fill();
 		ctx.fill(path);
 		if (time.has(shape)) {
 			line(path, colours.time, 0.9);
 			outlined.add(shape);
 		}
-		if (widthOnScreen(shape, projection) < DOT && facing(projection, shape.centre, options.globe)) {
+		if (isDot(shape, projection) && facing(projection, shape.centre, globe)) {
 			const at = projection(shape.centre);
-			if (!at) continue;
-			ctx.beginPath();
-			ctx.arc(at[0], at[1], DOT, 0, 2 * Math.PI);
-			ctx.fill();
-			line(undefined, colours.halo, 1);
+			if (at) dots.push([at, fill]);
+		}
+	}
+	if (scene.time.length)
+		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
+	const { coast, chosen } = scene;
+	const shore = coast && pathOf(coast, () => coast.coast(level, 'territories', 'unassigned'));
+	if (chosen) {
+		const path = outlineOf(chosen);
+		line(path, colours.chosen, 2.2);
+		if (shore) {
+			ctx.save();
+			ctx.clip(path);
+			line(shore, colours.chosen, 4.4);
+			ctx.restore();
 		}
 	}
 
-	if (scene.time.length)
-		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
+	ctx.globalCompositeOperation = 'destination-over';
+	line(
+		pathOf(GRATICULE, () => GRATICULE),
+		colours.grid,
+		0.5
+	);
+	ctx.fillStyle = colours.sea;
+	ctx.fill(pathOf(SPHERE, () => SPHERE));
+	ctx.globalCompositeOperation = 'source-over';
+	if (shore) line(shore, scene.time.length ? colours.time : colours.grid, 0.7);
+
 	if (scene.today.length) line(together(scene.today), colours.today, 1, [5, 3]);
-	if (scene.disputed.length) line(together(scene.disputed), colours.disputed, 1.2, [1.5, 3]);
-	if (scene.chosen) line(together([scene.chosen]), colours.chosen, 2.2);
+	const ring = (at: [number, number], radius: number, colour: string, thickness: number) => {
+		ctx.beginPath();
+		ctx.arc(at[0], at[1], radius, 0, 2 * Math.PI);
+		line(undefined, colour, thickness);
+	};
+	const middle = (s: Shape) => (facing(projection, s.centre, globe) ? projection(s.centre) : null);
+	if (scene.disputed.length) {
+		// On a light band, or it would be lost where it follows a coast or another border.
+		const path = together(scene.disputed);
+		line(path, colours.halo, 4);
+		line(path, colours.disputed, 2, [4, 3]);
+	}
+	for (const [at, fill] of dots) {
+		ctx.beginPath();
+		ctx.arc(at[0], at[1], DOT, 0, 2 * Math.PI);
+		ctx.fillStyle = fill();
+		ctx.fill();
+		line(undefined, colours.halo, 1);
+	}
+
+	for (const s of scene.disputed) {
+		const at = seen(s) && isRing(s, projection) && middle(s);
+		if (!at) continue;
+		ring(at, RING, colours.halo, 3.4);
+		ring(at, RING, colours.disputed, 1.7);
+	}
+	// Too small for its outline to show that it is chosen.
+	const small = chosen && isDot(chosen, projection) && middle(chosen);
+	if (small) ring(small, RING + 3.5, colours.chosen, 2.2);
 
 	// Names, the most telling first; one that would cover another is left out.
 	const taken: [number, number, number, number][] = [];
 	ctx.textAlign = 'center';
 	for (const { text, at, area, kind } of scene.labels) {
-		if (!facing(projection, at, options.globe)) continue;
+		if (!facing(projection, at, globe)) continue;
 		const point = projection(at);
 		if (!point) continue;
 		const [x, y] = [point[0], point[1] - (kind === 'town' ? 7 : 0)];

@@ -1,0 +1,180 @@
+/**
+ * One coast for every year (docs/spec.md §4.6, W3). Each source of borders has a coast of its own,
+ * by up to a third of a degree from the others', so that Britain changed shape between 1885 and
+ * 1886. The map draws a state only where today's land is (draw.ts), which takes away what reaches
+ * into the sea; here, what falls short of the shore is made to reach over it.
+ */
+import clipper from 'clipper-lib';
+import type { MultiPolygon, Polygon, Position } from 'geojson';
+import type { Year } from '../../src/lib/domain/types.js';
+
+type Shape = Polygon | MultiPolygon;
+type Point = { X: number; Y: number };
+type Path = Point[];
+type Box = [west: number, south: number, east: number, north: number];
+
+export interface Dated {
+	from: Year;
+	to: Year;
+	shape: Shape;
+}
+
+/** How far a coast may be off, in degrees: borders are left alone farther inland than this. */
+const REACH = 0.4;
+/** Whole numbers to a degree, as the clipping counts. */
+const UNIT = 1e6;
+/** Offsets needn't be finer than this, in degrees. */
+const ROUGH = 0.02;
+/** Specks left by the clipping, in square degrees: simplified, one can turn over and cover the globe. */
+const SPECK = 1e-2;
+
+const { ClipType, PolyFillType, PolyType, JoinType, EndType } = clipper;
+
+const pathsOf = (shape: Shape): Path[] =>
+	(shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates).flatMap((rings) =>
+		rings.map((ring) =>
+			ring.slice(0, -1).map(([x, y]) => ({ X: Math.round(x! * UNIT), Y: Math.round(y! * UNIT) }))
+		)
+	);
+
+function combine(
+	type: number,
+	subject: Path[],
+	clip: Path[],
+	filled = PolyFillType.pftEvenOdd
+): Path[] {
+	const c = new clipper.Clipper();
+	c.AddPaths(subject, PolyType.ptSubject, true);
+	c.AddPaths(clip, PolyType.ptClip, true);
+	const out: Path[] = [];
+	c.Execute(type, out, filled, PolyFillType.pftNonZero);
+	return out;
+}
+
+function offset(paths: Path[], by: number): Path[] {
+	const o = new clipper.ClipperOffset(2, 0.05 * UNIT);
+	o.AddPaths(
+		clipper.Clipper.CleanPolygons(paths, ROUGH * UNIT).filter((p: Path) => p.length > 2),
+		JoinType.jtMiter,
+		EndType.etClosedPolygon
+	);
+	const out: Path[] = [];
+	o.Execute(out, by * UNIT);
+	return out;
+}
+
+const boxOf = (paths: Path[]): Box => {
+	const box: Box = [Infinity, Infinity, -Infinity, -Infinity];
+	for (const path of paths)
+		for (const { X, Y } of path) {
+			box[0] = Math.min(box[0], X);
+			box[1] = Math.min(box[1], Y);
+			box[2] = Math.max(box[2], X);
+			box[3] = Math.max(box[3], Y);
+		}
+	return box;
+};
+const meet = (a: Box, b: Box, by = 0) =>
+	a[0] - by <= b[2] && b[0] - by <= a[2] && a[1] - by <= b[3] && b[1] - by <= a[3];
+
+/** Outer rings with their holes, from the paths of a clipping. */
+function shapeOf(subject: Path[], added: Path[]): MultiPolygon {
+	const c = new clipper.Clipper();
+	c.AddPaths(subject, PolyType.ptSubject, true);
+	c.AddPaths(added, PolyType.ptClip, true);
+	const tree = new clipper.PolyTree();
+	// Overlaps in a source's own polygons count once: its rings are wound every way.
+	c.Execute(ClipType.ctUnion, tree, PolyFillType.pftEvenOdd, PolyFillType.pftNonZero);
+	const ring = (path: Path): Position[] => {
+		const out = path.map(({ X, Y }) => [
+			Math.min(180, Math.max(-180, X / UNIT)),
+			Math.min(90, Math.max(-90, Y / UNIT))
+		]);
+		return [...out, out[0]!];
+	};
+	const coordinates: Position[][][] = [];
+	const large = (path: Path) => Math.abs(clipper.Clipper.Area(path)) > SPECK * UNIT ** 2;
+	const key = ({ X, Y }: Point) => `${X},${Y}`;
+	const own = new Set(subject.flat().map(key));
+	type Node = { Contour(): Path; Childs(): Node[] };
+	const visit = (outer: Node) => {
+		const holes = outer.Childs();
+		const path = outer.Contour();
+		// The state's own small islands stay.
+		if (!large(path) && !path.some((p) => own.has(key(p)))) return;
+		coordinates.push([
+			ring(path),
+			// A speck between the state and what was added to it would show as a hole; its enclaves stay.
+			...holes
+				.map((h) => h.Contour())
+				.filter((h) => large(h) || h.every((p) => own.has(key(p))))
+				.map(ring)
+		]);
+		for (const h of holes) for (const island of h.Childs()) visit(island);
+	};
+	for (const outer of (tree as unknown as Node).Childs()) visit(outer);
+	return { type: 'MultiPolygon', coordinates };
+}
+
+/** Paths cut into squares of this many degrees, so that a state meets only what is near it. */
+const SQUARE = 10;
+function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
+	const boxes = paths.map((path) => boxOf([path]));
+	const out: { paths: Path[]; box: Box }[] = [];
+	for (let x = -180; x < 180; x += SQUARE)
+		for (let y = -90; y < 90; y += SQUARE) {
+			const box = [x, y, x + SQUARE, y + SQUARE].map((n) => n * UNIT) as Box;
+			const [w, s, e, n] = box;
+			const near = paths.filter((_, i) => meet(boxes[i]!, box));
+			if (!near.length) continue;
+			const square = [
+				[w, s],
+				[e, s],
+				[e, n],
+				[w, n]
+			].map(([X, Y]) => ({ X: X!, Y: Y! }));
+			const cut = combine(ClipType.ctIntersection, near, [square]);
+			if (cut.length) out.push({ paths: cut, box });
+		}
+	return out;
+}
+
+/**
+ * The states of a source, each reaching over today's shore where its own coast is near it, but not
+ * into a state of the same years, nor inland.
+ */
+export function overTheShore<T extends Dated>(states: T[], land: Shape[]): T[] {
+	const whole = combine(
+		ClipType.ctUnion,
+		land.flatMap((shape) => combine(ClipType.ctUnion, pathsOf(shape), [])),
+		[],
+		PolyFillType.pftNonZero
+	);
+	/** Farther than that from any shore. */
+	const inland = squares(offset(whole, -REACH));
+	const all = states.map((state) => {
+		const paths = pathsOf(state.shape);
+		return { state, paths, box: boxOf(paths), clean: undefined as Path[] | undefined };
+	});
+	/** Its rings joined, outer ones wound one way and holes the other. */
+	const clean = (o: (typeof all)[number]) => (o.clean ??= combine(ClipType.ctUnion, o.paths, []));
+	const by = REACH * UNIT;
+	return all.map((o) => {
+		const { state, paths, box } = o;
+		// Rings of one state touch: together, or each would be offset into the next.
+		let added = combine(
+			ClipType.ctDifference,
+			offset(clean(o), REACH),
+			inland.filter((i) => meet(i.box, box, by)).flatMap((i) => i.paths)
+		);
+		if (!added.length) return state;
+		const reached = boxOf(added);
+		for (const other of all) {
+			if (other === o || other.state.from > state.to || state.from > other.state.to) continue;
+			if (!meet(other.box, reached)) continue;
+			added = combine(ClipType.ctDifference, added, clean(other));
+			if (!added.length) return state;
+		}
+		return { ...state, shape: shapeOf(paths, added) };
+	});
+}

@@ -42,8 +42,13 @@ export interface BorderProps {
 	from?: Year;
 	to?: Year;
 	area?: number;
+	/** The area of its largest part. */
+	part?: number;
 	at?: [number, number];
 	box?: Box;
+	/** A disputed area's name, and who administers and claims it (scripts/data/map-contested.ts). */
+	name?: string;
+	note?: string;
 }
 
 /**
@@ -53,6 +58,9 @@ export interface BorderProps {
 export type BorderFile = Topology & { detail: string };
 
 type Geometry = Arcs<BorderProps>;
+
+/** Somaliland and Transnistria lie in shapes that have them too: their coast would be an inner edge. */
+const WITHIN_ANOTHER = new Set(['X-SLD', 'X-PMR']);
 
 /** A border file at every level of detail, from the coarsest to the full one. */
 export class Levels {
@@ -108,7 +116,11 @@ export class Levels {
 			this.#at(level),
 			{
 				type: 'GeometryCollection',
-				geometries: layers.flatMap((l) => this.geometries(l).map((g) => this.#kept(level, g)))
+				geometries: layers.flatMap((l) =>
+					this.geometries(l)
+						.filter((g) => !WITHIN_ANOTHER.has(g.properties!.id))
+						.map((g) => this.#kept(level, g))
+				)
 			} as never,
 			(a, b) => a === b
 		));
@@ -118,6 +130,7 @@ export class Levels {
 export class Shape {
 	#outlines: (Outline | undefined)[] = [];
 	#area?: number;
+	#part?: number;
 	#centre?: [number, number];
 	#box?: Box;
 	#reach?: number;
@@ -126,7 +139,7 @@ export class Shape {
 	readonly to: Year;
 
 	constructor(
-		kind: 't' | 'r' | 'c' | 'h',
+		kind: 't' | 'r' | 'c' | 'h' | 'd',
 		readonly levels: Levels,
 		readonly geometry: Geometry
 	) {
@@ -135,8 +148,13 @@ export class Shape {
 		this.from = props.from ?? -Infinity;
 		this.to = props.to ?? Infinity;
 		this.#area = props.area;
+		this.#part = props.part;
 		this.#centre = props.at;
 		this.#box = props.box;
+	}
+
+	get props(): BorderProps {
+		return this.geometry.properties!;
 	}
 
 	/** At a level of detail, 0 the coarsest; none where it would be too small to see. */
@@ -155,15 +173,26 @@ export class Shape {
 		return (this.#area ??= geoArea(this.outline));
 	}
 
-	/** Where its name goes: the middle of its largest part. */
-	get centre(): [number, number] {
-		if (this.#centre) return this.#centre;
+	#largest(): [rings: Position[][], area: number] {
 		let largest: Position[][] = [];
 		let size = -1;
 		for (const rings of this.outline.geometry.coordinates) {
 			const area = flatArea(rings[0]!);
 			if (area > size) [largest, size] = [rings, area];
 		}
+		return [largest, size];
+	}
+
+	/** The area of its largest part, as `area`: a country of small islands can be seen only by that. */
+	get part(): number {
+		// The rings' area is twice their own, in square degrees.
+		return (this.#part ??= (this.#largest()[1] / 2) * (Math.PI / 180) ** 2);
+	}
+
+	/** Where its name goes: the middle of its largest part. */
+	get centre(): [number, number] {
+		if (this.#centre) return this.#centre;
+		const [largest] = this.#largest();
 		const at = geoCentroid({ type: 'Polygon', coordinates: largest });
 		// A place too small to have an area: any point of it.
 		return (this.#centre = Number.isFinite(at[0]) ? at : (largest[0]![0] as never));
@@ -199,8 +228,24 @@ export class Shape {
 		const b = this.box;
 		return b[0] <= east && b[2] >= west && b[1] <= north && b[3] >= south;
 	}
+
+	/** Whether a place is in it, with its borders straight on the plate, as they are drawn. */
+	contains([x, y]: [number, number]): boolean {
+		if (!this.meets([x, y, x, y])) return false;
+		let odd = false;
+		for (const rings of this.outline.geometry.coordinates)
+			for (const ring of rings as [number, number][][])
+				for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+					const [[xi, yi], [xj, yj]] = [ring[i]!, ring[j]!];
+					if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) odd = !odd;
+				}
+		return odd;
+	}
 }
 
 /** A layer of a border file. */
-export const shapesOf = (levels: Levels, layer: string, kind: 't' | 'r' | 'c' | 'h'): Shape[] =>
-	levels.geometries(layer).map((g) => new Shape(kind, levels, g));
+export const shapesOf = (
+	levels: Levels,
+	layer: string,
+	kind: 't' | 'r' | 'c' | 'h' | 'd'
+): Shape[] => levels.geometries(layer).map((g) => new Shape(kind, levels, g));

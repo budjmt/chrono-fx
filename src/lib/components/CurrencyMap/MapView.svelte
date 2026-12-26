@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { geoCentroid, geoContains, geoDistance, geoPath, type GeoProjection } from 'd3-geo';
+	import { geoCentroid, geoDistance, geoPath, type GeoProjection } from 'd3-geo';
 	import { select } from 'd3-selection';
 	import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 	import type { FeatureCollection } from 'geojson';
 	import { onMount, untrack } from 'svelte';
 	import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 	import type { Shape } from './borders.js';
-	import { DOT, draw, facing, widthOnScreen, type Colours, type Scene } from './draw.js';
+	import { DOT, draw, facing, isDot, isRing, RING, type Colours, type Scene } from './draw.js';
 	import { PROJECTIONS, uncut } from './projections.js';
 
 	/**
@@ -24,8 +24,13 @@
 		projection: MapProjection;
 		label: string;
 		describedby: string;
-		/** A place on the map pointed at (`chosen`: clicked or tapped), or left. */
-		onpoint: (at: [number, number] | undefined, near: Shape[], chosen: boolean) => void;
+		/** A place on the map pointed at (`chosen`: clicked or tapped; `low`: in its lower half), or left. */
+		onpoint: (
+			at: [number, number] | undefined,
+			near: Shape[],
+			chosen: boolean,
+			low?: boolean
+		) => void;
 	} = $props();
 
 	const MOST = 300;
@@ -39,8 +44,8 @@
 	let rotation = $state.raw<[number, number]>(HOME);
 	/** Counts changes of theme, whose colours are read again. */
 	let theme = $state(0);
-	let moving = $state(false);
-	let settle: ReturnType<typeof setTimeout> | undefined;
+	/** The page itself is magnified: a finger on the map moves the page, or there'd be no way back. */
+	let magnified = $state(false);
 	const globe = $derived(kind === 'globe');
 
 	/** The whole world in view: the scale and place that zooming starts from. */
@@ -88,15 +93,11 @@
 	$effect(() => {
 		const ctx = canvas?.getContext('2d');
 		if (!ctx || !size.width || !colours) return;
-		const m = moving;
 		const [p, s, c, d] = [projectionNow(), scene, colours, size];
 		const font = getComputedStyle(canvas!).fontFamily;
 		const key = [kind, transform, ...rotation, d.width, d.height].join();
-		// Zoomed in farther, what is out of view is cut off. Mercator's poles are infinitely far away.
-		const flat = globe || kind === 'mercator' || transform.k > 8 ? undefined : kind;
-		const frame = requestAnimationFrame(() =>
-			draw(ctx, p, d, s, c, { globe, font, moving: m, key, flat })
-		);
+		const options = { kind, font, key };
+		const frame = requestAnimationFrame(() => draw(ctx, p, d, s, c, options));
 		return () => cancelAnimationFrame(frame);
 	});
 
@@ -104,6 +105,14 @@
 	const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 	const behaviour = zoom<HTMLCanvasElement, unknown>()
 		.scaleExtent([1, MOST])
+		// A mouse that slips a little still clicks.
+		.clickDistance(4)
+		.filter(
+			(e: MouseEvent | TouchEvent) =>
+				!('touches' in e && magnified) &&
+				(!e.ctrlKey || e.type === 'wheel') &&
+				!('button' in e && e.button)
+		)
 		.on('zoom', (e: { transform: ZoomTransform }) => {
 			const last = transform;
 			if (globe && e.transform.k === last.k) {
@@ -114,9 +123,6 @@
 				];
 			}
 			transform = e.transform;
-			moving = true;
-			clearTimeout(settle);
-			settle = setTimeout(() => (moving = false), 160);
 		});
 	const target = () => select(canvas!);
 
@@ -191,28 +197,60 @@
 	}
 
 	// ── Pointing ─────────────────────────────────────────────────────────────
+	/** How far outside a dot still counts, in pixels. */
+	const CLOSE = 4;
+	/** And for a fingertip, where there is nothing else: islands in the sea. */
+	const TOUCH = 14;
 	let asked = 0;
 	function point(e: MouseEvent, chosen: boolean) {
 		const xy: [number, number] = [e.offsetX, e.offsetY];
+		const touch = (e as PointerEvent).pointerType === 'touch';
 		cancelAnimationFrame(asked);
-		asked = requestAnimationFrame(() => {
+		const look = () => {
 			const p = projectionNow();
 			const at = p.invert?.(xy);
 			const back = at && p(at);
 			// Beyond the edge of the world, a point comes back somewhere else.
 			if (!at || !back || Math.hypot(back[0] - xy[0], back[1] - xy[1]) > 1)
 				return onpoint(undefined, [], chosen);
+			const away = (s: Shape) => {
+				const dot = isDot(s, p) && facing(p, s.centre, globe) && p(s.centre);
+				return dot ? Math.hypot(dot[0] - xy[0], dot[1] - xy[1]) : Infinity;
+			};
+			const used = [...new Set([...scene.painted.map((x) => x.shape), ...scene.time])];
+			const inside = used.filter((s) => s.contains(at));
+			/** The shapes that hold the place, and the nearest dot: one it is not in only if close. */
+			const among = (shapes: Shape[], within: Shape[], radius: number) => {
+				const far = !inside.length && touch ? TOUCH : CLOSE;
+				const nearest = shapes
+					.map((shape) => ({ shape, far: away(shape) }))
+					.reduce((a, b) => (b.far < a.far ? b : a), {
+						shape: undefined as Shape | undefined,
+						far: Infinity
+					});
+				const dot = nearest.far <= radius + far ? nearest.shape : undefined;
+				return dot && !within.includes(dot) ? [dot, ...within] : within;
+			};
+			const disputed = scene.disputed.filter((s) => s.contains(at));
 			onpoint(
 				at,
-				[...scene.painted.map((x) => x.shape), ...scene.time].filter((s) => {
-					if (s.meets([...at, ...at]) && geoContains(s.outline, at)) return true;
-					if (widthOnScreen(s, p) >= DOT || !facing(p, s.centre, globe)) return false;
-					const dot = p(s.centre);
-					return !!dot && Math.hypot(dot[0] - xy[0], dot[1] - xy[1]) <= DOT + 4;
-				}),
-				chosen
+				[
+					...(disputed.length
+						? disputed
+						: among(
+								scene.disputed.filter((s) => isRing(s, p)),
+								[],
+								RING
+							)),
+					...among(used, inside, DOT)
+				],
+				chosen,
+				xy[1] > size.height / 2
 			);
-		});
+		};
+		// At once when chosen: the mouse's next move would put off what waits for a frame.
+		if (chosen) look();
+		else asked = requestAnimationFrame(look);
 	}
 
 	onMount(() => {
@@ -233,15 +271,24 @@
 		observer.observe(element);
 		measure();
 		target().call(behaviour);
+		const page = window.visualViewport;
+		const magnify = () => (magnified = (page?.scale ?? 1) > 1.01);
+		magnify();
+		page?.addEventListener('resize', magnify);
 		const dark = matchMedia('(prefers-color-scheme: dark)');
 		const changed = () => theme++;
 		dark.addEventListener('change', changed);
 		return () => {
 			observer.disconnect();
+			page?.removeEventListener('resize', magnify);
 			dark.removeEventListener('change', changed);
 			cancelAnimationFrame(asked);
-			clearTimeout(settle);
 		};
+	});
+
+	// D3 sets it on the element, so a class wouldn't do.
+	$effect(() => {
+		if (canvas) canvas.style.touchAction = magnified ? 'auto' : 'none';
 	});
 
 	// Flat maps can't be dragged out of view; the globe turns without end.

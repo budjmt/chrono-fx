@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { geoArea } from 'd3-geo';
+import { geoArea, geoPath } from 'd3-geo';
 import type { Feature, MultiPolygon } from 'geojson';
 import { isDeepStrictEqual } from 'node:util';
 import { feature } from 'topojson-client';
 import { filter, filterWeight, presimplify, simplify } from 'topojson-simplify';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { expect, it } from 'vitest';
+import { projectionAhead, straight } from './projections.js';
 import { DETAILS, Levels, shapesOf, type BorderFile, type BorderProps } from './borders.js';
 
 const read = (file: string) =>
@@ -94,4 +95,38 @@ it.each([
 		);
 	});
 	expect(wrong.map((s) => s.ref)).toEqual([]);
+});
+
+it('has each state reach over today’s shore, whichever source its borders are from', () => {
+	const today = shapesOf(new Levels(read('today')), 'territories', 't');
+	const [britain, ireland] = ['t:GB', 't:IE'].map((ref) => today.find((s) => s.ref === ref)!);
+	// Points of land all over Great Britain and Ireland: the United Kingdom of 1880 and 1890.
+	const land: [number, number][] = [];
+	for (let x = -10.5; x < 2; x += 0.1)
+		for (let y = 49.9; y < 58.7; y += 0.1)
+			if (britain!.contains([x, y]) || ireland!.contains([x, y])) land.push([x, y]);
+	expect(land.length).toBeGreaterThan(3000);
+	for (const [file, kind, ref, year] of [
+		['1800', 'h', 'h:United Kingdom', 1880],
+		['1886', 'c', 'c:200', 1890]
+	] as const) {
+		const state = shapesOf(new Levels(read(file)), 'states', kind).find(
+			(s) => s.ref === ref && s.from <= year && year <= s.to
+		)!;
+		const missed = land.filter((at) => !state.contains(at));
+		expect(missed.length / land.length, file).toBeLessThan(0.015);
+	}
+}, 30_000);
+
+it('draws a border along a parallel straight, however few points it has', () => {
+	const drawn = (coordinates: [number, number][]) =>
+		geoPath(straight(projectionAhead('equal-earth', 1000), 'equal-earth')).bounds({
+			type: 'LineString',
+			coordinates
+		});
+	const [[, top], [, bottom]] = drawn([
+		[-123, 49],
+		[-95, 49]
+	]);
+	expect(bottom - top).toBeLessThan(1);
 });

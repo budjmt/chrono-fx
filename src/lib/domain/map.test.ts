@@ -60,6 +60,24 @@ describe('where currencies were used', () => {
 		expect(refs('X-PLD', 1930)).toEqual(['c:291']);
 	});
 
+	it('borrows a state’s nearest borders for years in which the source has none, and says which', () => {
+		const borrowed: [id: string, year: number, ref: string][] = [
+			['X-XBS', -2500, 'h:Babylonia'],
+			['X-EGB', -2100, 'h:Old Kingdom of Egypt'],
+			['X-EGR', 100, 'h:Ptolemaic Kingdom'],
+			['INR', 1840, 'h:British Raj']
+		];
+		for (const [id, year, ref] of borrowed) {
+			const areas = areasAt(map, id, year);
+			const area = areas.find((a) => a[0] === ref);
+			expect(area?.[3], `${id} in ${year}`).toBe(1);
+			expect(area![4]).not.toBe(year);
+			expect(areas.filter(([r]) => r === 't:IQ' || r === 't:EG')).toEqual([]);
+		}
+		// Not for a colony, which never had the empire's borders.
+		expect(refs('X-JMC', 1700)).toEqual(['t:JM']);
+	});
+
 	it('keeps Palestine and Western Sahara apart from the states CShapes counts them to', () => {
 		expect(refs('ILS', 2000)).toEqual(expect.arrayContaining(['c:666', 't:PS']));
 		expect(refs('MAD', 2000)).toEqual(expect.arrayContaining(['c:600', 't:EH']));
@@ -294,4 +312,23 @@ it('knows whose borders each year has', () => {
 	expect(bordersFor(map, 1885)?.source).toBe('cliopatria');
 	expect(bordersFor(map, 1886)?.source).toBe('cshapes');
 	expect(bordersFor(map, NOW)?.source).toBe('natural-earth');
+});
+
+it('names each disputed area, with its source’s note written out', () => {
+	const today = read<Topology>('map/today.json');
+	const areas = (
+		today.objects.disputed as GeometryCollection<{ id: string; name: string; note?: string }>
+	).geometries.map((g) => g.properties as { id: string; name: string; note?: string });
+	const by = new Map(areas.map((a) => [a.id, a]));
+	expect(by.size).toBe(areas.length);
+	expect(by.get('B12')).toMatchObject({
+		name: 'Falkland Islands',
+		note: 'administered by the United Kingdom; claimed by Argentina'
+	});
+	// Not the short name of the state declared there (docs/sensitivities.md).
+	expect(by.get('B20')!.name).toBe('Cyprus (northern part)');
+	for (const { name, note } of areas) {
+		expect(name).not.toMatch(/\uFEFF|\b(Is?|Ter|[NSW])\./);
+		expect(note ?? '').not.toMatch(/admin\.|U\.[KS]|Azer\.|UAE/i);
+	}
 });

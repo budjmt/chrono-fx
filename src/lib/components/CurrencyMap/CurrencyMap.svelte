@@ -144,6 +144,45 @@
 		if (y !== undefined) set(y);
 		typed = undefined;
 	}
+	/** Years on either side in the second slider, on which each has room for a fingertip's move. */
+	const AROUND = 30;
+	/** The year in its middle, kept while it is dragged, or it would move away under the finger. */
+	let middle = $state<Year>(NOW);
+	const close = $derived.by((): [Year, Year] | undefined => {
+		// On so short a track the first slider is as good.
+		if (span[1] - span[0] <= 3 * AROUND) return undefined;
+		const around = (y: Year): [Year, Year] => {
+			const from = Math.min(Math.max(span[0], y - AROUND), span[1] - 2 * AROUND);
+			return [from, from + 2 * AROUND];
+		};
+		const kept = around(middle);
+		return kept[0] <= year && year <= kept[1] ? kept : around(year);
+	});
+	/** Held down, a step is taken again and again. */
+	let holding: ReturnType<typeof setTimeout> | undefined;
+	let held = false;
+	function hold(step: () => void) {
+		release();
+		held = false;
+		const again = () => {
+			held = true;
+			step();
+			holding = setTimeout(again, 90);
+		};
+		holding = setTimeout(again, 450);
+	}
+	const release = () => clearTimeout(holding);
+	/** The click that ends holding is no step of its own. */
+	const clicked = (step: () => void) => {
+		if (!held) step();
+		held = false;
+	};
+	$effect(() => {
+		if (!open) release();
+		return release;
+	});
+	const back = () => previous !== undefined && previous >= span[0] && set(previous);
+	const forth = () => next !== undefined && next <= span[1] && set(next);
 	const changes = $derived(map && currency ? changesOf(map, currency.id, NOW) : []);
 	const previous = $derived(currency ? changes.findLast((y) => y < year) : year - 1);
 	const next = $derived(currency ? changes.find((y) => y > year) : year + 1);
@@ -206,10 +245,27 @@
 	const borders = $derived(
 		!era ? undefined : era.file === 'today' ? today?.territories : files[era.file]
 	);
+	/** States drawn in the borders of another year, as the source has none for this one: that year. */
+	const borrowed = $derived.by(
+		() =>
+			new Map(
+				used.flatMap(([, areas]) =>
+					areas.flatMap(([ref, , , , as]) => (as === undefined ? [] : [[ref, as] as const]))
+				)
+			)
+	);
 	const ofTheYear = $derived((borders ?? []).filter((s) => s.from <= year && year <= s.to));
 	const byRef = $derived(
 		Map.groupBy(
-			[...ofTheYear, ...(today?.territories ?? []), ...(today?.regions ?? [])],
+			[
+				...ofTheYear,
+				...(borrowed.size ? (borders ?? []) : []).filter((s) => {
+					const as = borrowed.get(s.ref);
+					return as !== undefined && s.from <= as && as <= s.to;
+				}),
+				...(today?.territories ?? []),
+				...(today?.regions ?? [])
+			],
 			(s) => s.ref
 		)
 	);
@@ -304,6 +360,8 @@
 	const nameOf = (ref: ShapeRef) => {
 		if (!map) return '';
 		const name = shapeName(map, ref, year, place);
+		const as = borrowed.get(ref);
+		if (as !== undefined) return `${name} (borders of ${formatYear(as)})`;
 		return ref.startsWith('t:') && standIns.has(ref) ? `${name} (today)` : name;
 	};
 	const labels = $derived.by((): Label[] => {
@@ -335,7 +393,25 @@
 	/** What was pointed at last, or chosen. */
 	let near = $state.raw<Shape[]>([]);
 	let picked = $state.raw<Shape[]>([]);
-	const here = $derived(picked.length ? picked : near);
+	/** What was picked is in the lower half, where the names would cover it. */
+	let low = $state(false);
+	/**
+	 * What is there, the most telling first: a disputed area, a state of the year, one in borrowed
+	 * borders, and last today's country standing in for an older area, which says least about it.
+	 */
+	const here = $derived.by(() => {
+		const own = new Set(ofTheYear);
+		const rank = (s: Shape) =>
+			s.ref.startsWith('d:')
+				? 0
+				: own.has(s) || !(standIns.has(s.ref) || borrowed.has(s.ref))
+					? 1
+					: borrowed.has(s.ref)
+						? 2
+						: 3;
+		return (picked.length ? picked : near).toSorted((a, b) => rank(a) - rank(b) || a.area - b.area);
+	});
+	const contested = $derived(here.filter((s) => s.ref.startsWith('d:')));
 	$effect(() => {
 		void year;
 		void currency;
@@ -344,21 +420,19 @@
 			picked = [];
 		});
 	});
-	/** The places pointed at, each once, the ones where a currency was used first. */
+	/** The places pointed at, each once. */
 	const hereNow = $derived.by(() => {
-		const refs = [...new Set(here.map((s) => s.ref))];
+		const refs = [...new Set(here.map((s) => s.ref))].filter((ref) => !ref.startsWith('d:'));
 		// A part of a country with money of its own speaks for itself: not the country around it.
 		const part = refs.find(
 			(ref) => others.includes(ref) || (ref.startsWith('r:') && !standIns.has(ref))
 		);
-		return (part ? [part] : refs)
-			.map((ref) => ({
-				ref,
-				name: nameOf(ref),
-				users: users.get(ref) ?? [],
-				inPart: ref.startsWith('r:') && standIns.has(ref)
-			}))
-			.sort((a, b) => b.users.length - a.users.length);
+		return (part ? [part] : refs).map((ref) => ({
+			ref,
+			name: nameOf(ref),
+			users: users.get(ref) ?? [],
+			inPart: ref.startsWith('r:') && standIns.has(ref)
+		}));
 	});
 
 	const scene = $derived.by((): Scene => ({
@@ -381,7 +455,7 @@
 	/** The years a currency was used in a place without a break, whichever file has its borders. */
 	function yearsHere(ref: ShapeRef) {
 		const runs = map && currency ? (map.areas[currency.id] ?? []) : [];
-		const name = nameOf(ref);
+		const name = map && borrowed.has(ref) ? shapeName(map, ref, year, place) : nameOf(ref);
 		const mine = runs.filter((a) => map && shapeName(map, a[0], a[1], place) === name);
 		const at = runs.find((a) => a[0] === ref && a[1] <= year && year <= (a[2] ?? Infinity))!;
 		let [from, to] = [at[1], at[2]];
@@ -470,8 +544,8 @@
 					{projection}
 					label={summary}
 					describedby="map-keys"
-					onpoint={(at, shapes, chosen) => {
-						if (chosen) picked = shapes;
+					onpoint={(at, shapes, chosen, below = false) => {
+						if (chosen) [picked, low] = [shapes, below];
 						else near = shapes;
 					}}
 				/>
@@ -516,8 +590,21 @@
 					{/if}
 				</div>
 				{#if !borders}<p class="loading" role="status">Loading the borders…</p>{/if}
-				{#if hereNow.length}
-					<div class="here" class:kept={picked.length} role="status">
+				{#if here.length}
+					<div
+						class="here"
+						class:kept={picked.length}
+						class:top={picked.length && low}
+						role="status"
+					>
+						{#each contested.slice(0, 2) as s (s.ref)}
+							<p class="contested">
+								<strong>{s.props.name}</strong>: contested
+								<small>
+									Natural Earth, 2022: {s.props.note ?? 'listed as disputed, without details'}
+								</small>
+							</p>
+						{/each}
 						{#each hereNow.slice(0, 4) as p (p.ref)}
 							<p>
 								<strong>{p.name}</strong>{#if p.users.length}:
@@ -537,7 +624,12 @@
 					disabled={previous === undefined || previous < span[0]}
 					title={currency ? 'The change before' : 'The year before'}
 					aria-label={currency ? 'The change before' : 'The year before'}
-					onclick={() => previous !== undefined && set(previous)}
+					onclick={() => clicked(back)}
+					onpointerdown={(e) => e.button === 0 && hold(back)}
+					onpointerup={release}
+					onpointerleave={release}
+					onpointercancel={release}
+					oncontextmenu={(e) => held && e.preventDefault()}
 				>
 					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
 				</button>
@@ -559,29 +651,85 @@
 					disabled={next === undefined || next > span[1]}
 					title={currency ? 'The next change' : 'The next year'}
 					aria-label={currency ? 'The next change' : 'The next year'}
-					onclick={() => next !== undefined && set(next)}
+					onclick={() => clicked(forth)}
+					onpointerdown={(e) => e.button === 0 && hold(forth)}
+					onpointerup={release}
+					onpointerleave={release}
+					onpointercancel={release}
+					oncontextmenu={(e) => held && e.preventDefault()}
 				>
 					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
 				</button>
-				<span class="end">{formatYear(span[0])}</span>
-				<div class="track">
-					<input
-						type="range"
-						min="0"
-						max={TICKS}
-						step="1"
-						value={position}
-						disabled={span[0] === span[1]}
-						aria-label="Year on the map"
-						aria-valuetext={formatYear(year)}
-						oninput={(e) => set(yearAt(track, span[0], +e.currentTarget.value / TICKS))}
-						onkeydown={sliderKeys}
-					/>
+				<div class="tracks">
+					<span class="end">{formatYear(span[0])}</span>
+					<div class="track">
+						<input
+							type="range"
+							min="0"
+							max={TICKS}
+							step="1"
+							value={position}
+							disabled={span[0] === span[1]}
+							aria-label="Year on the map"
+							aria-valuetext={formatYear(year)}
+							oninput={(e) => {
+								set(yearAt(track, span[0], +e.currentTarget.value / TICKS));
+								middle = year;
+							}}
+							onkeydown={sliderKeys}
+						/>
+					</div>
+					<span class="end">{formatYear(span[1])}</span>
+					{#if close}
+						<span class="end">{formatYear(close[0])}</span>
+						<div class="track close">
+							<input
+								type="range"
+								min={close[0]}
+								max={close[1]}
+								step="1"
+								value={year}
+								aria-label="Year by year"
+								aria-valuetext={formatYear(year)}
+								oninput={(e) => set(+e.currentTarget.value)}
+								onchange={() => (middle = year)}
+								onkeydown={sliderKeys}
+							/>
+						</div>
+						<span class="end">{formatYear(close[1])}</span>
+					{/if}
 				</div>
-				<span class="end">{formatYear(span[1])}</span>
 			</div>
 
 			<aside>
+				<details class="options" hidden={shownAs !== 'map'}>
+					<summary>Map and borders</summary>
+					<label class="field">
+						Projection
+						<select
+							value={projection}
+							onchange={(e) =>
+								prefs.update({ mapProjection: e.currentTarget.value as MapProjection })}
+						>
+							{#each PROJECTIONS as p (p.id)}<option value={p.id}>{p.label}</option>{/each}
+						</select>
+						<small>{PROJECTIONS.find((p) => p.id === projection)?.hint}</small>
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.time} />
+						<i class="edge" aria-hidden="true"></i> Borders in {formatYear(year)}
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.today} disabled={era?.file === 'today'} />
+						<i class="edge modern" aria-hidden="true"></i> Today’s borders
+					</label>
+					<label>
+						<input type="checkbox" bind:checked={layers.disputed} disabled={year < DISPUTES_FROM} />
+						<i class="edge disputed" aria-hidden="true"></i> Disputed areas (Natural Earth, 2022)
+					</label>
+					<label><input type="checkbox" bind:checked={layers.names} /> Names</label>
+				</details>
+
 				<div class="which">
 					{#if currency}
 						<CurrencyPicker
@@ -663,34 +811,6 @@
 						</ul>
 					{/if}
 				</div>
-
-				<details class="options" hidden={shownAs !== 'map'}>
-					<summary>Map and borders</summary>
-					<label class="field">
-						Projection
-						<select
-							value={projection}
-							onchange={(e) =>
-								prefs.update({ mapProjection: e.currentTarget.value as MapProjection })}
-						>
-							{#each PROJECTIONS as p (p.id)}<option value={p.id}>{p.label}</option>{/each}
-						</select>
-						<small>{PROJECTIONS.find((p) => p.id === projection)?.hint}</small>
-					</label>
-					<label>
-						<input type="checkbox" bind:checked={layers.time} />
-						<i class="edge" aria-hidden="true"></i> Borders in {formatYear(year)}
-					</label>
-					<label>
-						<input type="checkbox" bind:checked={layers.today} disabled={era?.file === 'today'} />
-						<i class="edge modern" aria-hidden="true"></i> Today’s borders
-					</label>
-					<label>
-						<input type="checkbox" bind:checked={layers.disputed} disabled={year < DISPUTES_FROM} />
-						<i class="edge disputed" aria-hidden="true"></i> Disputed areas (Natural Earth, 2022)
-					</label>
-					<label><input type="checkbox" bind:checked={layers.names} /> Names</label>
-				</details>
 			</aside>
 
 			<footer>
@@ -817,6 +937,8 @@
 	button {
 		font: inherit;
 		color: inherit;
+		/* Two quick taps on “Zoom in” are two steps, not a magnified page. */
+		touch-action: manipulation;
 	}
 	.links button,
 	.message button {
@@ -889,8 +1011,9 @@
 		background: repeating-linear-gradient(135deg, var(--tier-c) 0 4px, var(--tier-b) 4px 8px);
 	}
 	.options {
-		border-top: 1.5px solid var(--border);
-		padding-top: 0.6rem;
+		flex: none;
+		border-bottom: 1.5px solid var(--border);
+		padding-bottom: 0.6rem;
 	}
 	.options summary {
 		cursor: pointer;
@@ -923,7 +1046,7 @@
 		border-top: 1.5px dashed var(--accent);
 	}
 	.edge.disputed {
-		border-top: 2px dotted var(--accent-2);
+		border-top: 2px dashed var(--accent-2);
 	}
 	.zoom {
 		position: absolute;
@@ -976,11 +1099,24 @@
 		font-size: 0.875rem;
 		pointer-events: none;
 	}
+	/* Beside the zoom buttons. */
+	.here.top {
+		top: 0.6rem;
+		bottom: auto;
+		max-width: min(24rem, calc(100% - 4.4rem));
+	}
 	.here.kept {
 		border-color: var(--rule);
 	}
 	.here p {
 		margin: 0;
+	}
+	.here .contested + p {
+		margin-top: 0.35rem;
+	}
+	.contested strong {
+		text-decoration: underline 2px dashed var(--accent-2);
+		text-underline-offset: 0.2em;
 	}
 	.time {
 		grid-area: time;
@@ -999,15 +1135,28 @@
 		text-align: center;
 		font-weight: 600;
 	}
-	.track {
+	/* All the years, and below them the ones around the year chosen. */
+	.tracks {
 		flex: 1;
+		min-width: 0;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0 0.5rem;
+	}
+	.track {
 		min-width: 0;
 	}
 	.track input {
+		display: block;
 		width: 100%;
-		height: 2.4rem;
+		height: 1.9rem;
 		margin: 0;
 		accent-color: var(--accent);
+		touch-action: pan-y;
+	}
+	.track.close input {
+		accent-color: var(--text-muted);
 	}
 	.end {
 		color: var(--text-muted);
@@ -1043,8 +1192,16 @@
 		.time {
 			padding: 0;
 		}
-		.end {
-			display: none;
+		.time {
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		/* A finger has the whole width. */
+		.tracks {
+			flex-basis: 100%;
+		}
+		.track input {
+			height: 2.4rem;
 		}
 		aside {
 			flex: none;

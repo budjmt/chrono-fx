@@ -218,8 +218,8 @@ export function timelinePlaces(
 	const byRef = new Map<ShapeRef, { from: Year; to: Year; covers: Map<ShapeRef, Cover> }[]>();
 	/** The years in which some currency is drawn in a shape. */
 	const used = new Map<ShapeRef, [Year, Year][]>();
-	for (const [ref, from, to] of Object.values(areas).flat())
-		used.set(ref, [...(used.get(ref) ?? []), [from, to ?? now]]);
+	for (const [ref, from, to, , as] of Object.values(areas).flat())
+		used.set(ref, [...(used.get(ref) ?? []), as === undefined ? [from, to ?? now] : [as, as]]);
 	const add = (ref: ShapeRef, from: Year, to: Year, shape: Shape) => {
 		if (used.get(ref)?.some(([a, b]) => a <= to && from <= b))
 			byRef.set(ref, [...(byRef.get(ref) ?? []), { from, to, covers: covers(shape) }]);
@@ -243,8 +243,12 @@ export function timelinePlaces(
 	const ownYears = new Map(rows.map((r) => [r.ref, new Set<Year>()]));
 	/** Years in which a place named apart had its own money somewhere within it: Tibet's, beside China's. */
 	const roughYears = new Map(rows.map((r) => [r.ref, new Set<Year>()]));
-	const each = (id: CurrencyId, [ref, from, to, approximate]: Area) => {
-		for (const shape of byRef.get(ref) ?? [])
+	const each = (id: CurrencyId, [ref, from, to, approximate, as]: Area) => {
+		const shapes = (byRef.get(ref) ?? []).flatMap((s) =>
+			// In the borders of another year: for the area's own years.
+			as === undefined ? [s] : s.from <= as && as <= s.to ? [{ ...s, from, to: to ?? now }] : []
+		);
+		for (const shape of shapes)
 			for (const [row, { share, mostly }] of shape.covers) {
 				// Today's countries don't lie in each other, whatever a rough border says; and somewhere in
 				// a country is not known to be in the part of it that has a row of its own.
