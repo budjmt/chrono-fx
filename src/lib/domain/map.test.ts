@@ -549,6 +549,7 @@ it('gives no island to a neighbour whose outline is not on it', () => {
 		expect(holding(at as [number, number]), String(at)).toEqual([]);
 	expect(holding([-61.6, 16.1])).toEqual(['65']); // Guadeloupe
 	expect(holding([-61, 14.65])).toEqual(['66']); // Martinique
+	expect(holding([103.82, 1.36])).toEqual(['827']); // Singapore, in the Straits Settlements
 });
 
 describe('the thirteen colonies', () => {

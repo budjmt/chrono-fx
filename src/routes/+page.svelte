@@ -1048,6 +1048,7 @@
 			bind:open={currencyMap.open}
 			bind:id={currencyMap.id}
 			start={currencyMap.year}
+			asked={currencyMap.asked}
 			{index}
 			{prefs}
 			territoryNames={data.catalog.territoryNames}

@@ -343,6 +343,58 @@ test('the globe can be dragged as far at the pole as anywhere', async ({ page })
 	await expect(names.filter({ hasText: 'Antarctica' })).toHaveCount(0);
 });
 
+test('a pencil that trembles still selects, and a drag does not', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	const here = dialog.getByRole('status');
+	/** As Safari has it: pointer events, and no click once d3-zoom has stopped the touch. */
+	const stroke = (dx: number) =>
+		map.evaluate((c, dx) => {
+			const { left, top, width, height } = c.getBoundingClientRect();
+			const [x, y] = [left + width * 0.56, top + height * 0.45];
+			const send = (type: string, by: number) =>
+				c.dispatchEvent(
+					new PointerEvent(type, {
+						pointerId: 7,
+						pointerType: 'pen',
+						isPrimary: true,
+						bubbles: true,
+						clientX: x + by,
+						clientY: y
+					})
+				);
+			send('pointerdown', 0);
+			send('pointermove', dx);
+			send('pointerup', dx);
+		}, dx);
+	await stroke(60);
+	await expect(here).toHaveCount(0);
+	await stroke(3);
+	await expect(here).toBeVisible();
+});
+
+test('the map is as it was left when it is opened again', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '1929');
+	await dialog.getByText('Map and borders').click();
+	await map.focus();
+	for (const key of ['+', '+', '+', 'ArrowLeft', 'ArrowUp']) await page.keyboard.press(key);
+	const { width, height } = (await map.boundingBox())!;
+	await map.click({ position: { x: width / 2, y: height / 2 } });
+	await page.mouse.move(0, 0);
+	const names = await dialog.getByRole('status').allTextContents();
+	const before = await still(map);
+
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
+	await page.getByRole('button', { name: 'Map of currencies' }).click();
+	await map.waitFor();
+	await page.mouse.move(0, 0);
+	await expect(dialog.getByRole('textbox', { name: 'Year' })).toHaveValue('1929');
+	await expect(dialog.getByRole('checkbox', { name: 'Names' })).toBeVisible();
+	await expect.poll(() => drawn(map)).toBe(before);
+	expect(await dialog.getByRole('status').allTextContents()).toEqual(names);
+});
+
 test('the timeline shows what was used where together', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByRole('button', { name: 'Timeline' }).click();

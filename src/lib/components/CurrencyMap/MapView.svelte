@@ -1,3 +1,16 @@
+<script lang="ts" module>
+	/** The view as it was last, kept outside the drawing, which is taken down when the map is closed. */
+	export interface Left {
+		view?: {
+			kind: MapProjection;
+			transform: ZoomTransform;
+			rotation: Turn;
+			size: { width: number; height: number; ratio: number };
+			base: { scale: number; translate: [number, number] };
+		};
+	}
+</script>
+
 <script lang="ts">
 	import { geoCentroid, geoDistance, geoPath, type GeoProjection } from 'd3-geo';
 	import { select } from 'd3-selection';
@@ -15,12 +28,14 @@
 	 * keys, plus, minus and nought when it has the focus. On the globe, dragging turns it.
 	 */
 	let {
+		left,
 		scene,
 		projection: kind,
 		label,
 		describedby,
 		onpoint
 	}: {
+		left: Left;
 		scene: Scene;
 		projection: MapProjection;
 		label: string;
@@ -220,10 +235,33 @@
 	const CLOSE = 4;
 	/** And for a fingertip, where there is nothing else: islands in the sea. */
 	const TOUCH = 14;
+	/**
+	 * A tap by finger or pencil, told from where it was put down and lifted. The click that follows
+	 * doesn't do: a pencil trembles, which d3-zoom takes for a drag, and Safari then sends none.
+	 */
+	const TREMBLE = 10;
+	let press: { id: number; x: number; y: number; at: number } | undefined;
+	let tapped = -Infinity;
+	function pressed(e: PointerEvent) {
+		// A second finger makes it a pinch.
+		press =
+			e.pointerType === 'mouse' || !e.isPrimary
+				? undefined
+				: { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
+	}
+	function lifted(e: PointerEvent) {
+		const from = press;
+		if (from?.id !== e.pointerId) return;
+		press = undefined;
+		if (e.timeStamp - from.at > 600) return;
+		if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > TREMBLE) return;
+		tapped = e.timeStamp;
+		point(e, true);
+	}
 	let asked = 0;
 	function point(e: MouseEvent, chosen: boolean) {
 		const xy: [number, number] = [e.offsetX, e.offsetY];
-		const touch = (e as PointerEvent).pointerType === 'touch';
+		const touch = ['touch', 'pen'].includes((e as PointerEvent).pointerType);
 		cancelAnimationFrame(asked);
 		const look = () => {
 			const p = projectionNow();
@@ -274,6 +312,18 @@
 
 	onMount(() => {
 		const element = canvas!;
+		/** The view as it was left, unless the projection is another by now: once there is a size to fit it in. */
+		const was = left.view;
+		const asLeft = () => {
+			if (was?.kind !== kind) return;
+			if (globe) turnTo(was.rotation, was.transform.k);
+			else if (was.size.width === size.width && was.size.height === size.height)
+				target().call(behaviour.transform, was.transform);
+			else if (was.transform.k > 1) {
+				transform = was.transform;
+				keepMiddle(was.size, was.base);
+			}
+		};
 		const measure = () => {
 			const { width, height } = element.getBoundingClientRect();
 			if (!width || !height) return;
@@ -284,17 +334,18 @@
 			element.height = Math.round(height * ratio);
 			const [from, at] = [size, base];
 			size = { width, height, ratio };
-			if (from.width && !globe && transform.k > 1) keepMiddle(from, at);
+			if (!from.width) asLeft();
+			else if (!globe && transform.k > 1) keepMiddle(from, at);
 		};
-		const observer = new ResizeObserver(measure);
-		observer.observe(element);
-		measure();
 		// A double click or tap glides, unless the device asks for less motion.
 		const still = matchMedia('(prefers-reduced-motion: reduce)');
 		const calm = () => behaviour.duration(still.matches ? 0 : 250);
 		calm();
 		still.addEventListener('change', calm);
 		target().call(behaviour);
+		const observer = new ResizeObserver(measure);
+		observer.observe(element);
+		measure();
 		const page = window.visualViewport;
 		const magnify = () => (magnified = (page?.scale ?? 1) > 1.01);
 		magnify();
@@ -310,6 +361,10 @@
 			cancelAnimationFrame(asked);
 			cancelAnimationFrame(frame);
 		};
+	});
+
+	$effect(() => {
+		if (size.width) left.view = { kind, transform, rotation, size, base };
 	});
 
 	// D3 sets it on the element, so a class wouldn't do.
@@ -358,7 +413,10 @@
 	{onkeydown}
 	onpointermove={(e) => e.pointerType === 'mouse' && !e.buttons && point(e, false)}
 	onpointerleave={() => onpoint(undefined, [], false)}
-	onclick={(e) => point(e, true)}
+	onpointerdown={pressed}
+	onpointerup={lifted}
+	onpointercancel={() => (press = undefined)}
+	onclick={(e) => e.timeStamp - tapped > 700 && point(e, true)}
 ></canvas>
 <div class="swatches" bind:this={swatches} aria-hidden="true">
 	{#each ['sea', 'ice', 'land', 'state', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen'] as name (name)}

@@ -31,7 +31,7 @@
 	import { prepareMap, readEra, readMap, type Today } from './ahead.js';
 	import type { Shape } from './borders.js';
 	import type { Label, Painted, Scene } from './draw.js';
-	import MapView from './MapView.svelte';
+	import MapView, { type Left } from './MapView.svelte';
 	import PlaceList from './PlaceList.svelte';
 	import PlaceTimeline from './PlaceTimeline.svelte';
 	import { PROJECTIONS } from './projections.js';
@@ -44,6 +44,7 @@
 		open = $bindable(false),
 		id = $bindable(undefined),
 		start,
+		asked = 0,
 		index,
 		prefs,
 		territoryNames,
@@ -52,8 +53,10 @@
 		open?: boolean;
 		/** The currency shown; undefined: all. */
 		id?: CurrencyId;
-		/** The year to open at. */
+		/** The year to open at, the first time: from then on it is as it was left. */
 		start?: Year;
+		/** Changes when the currency is asked for again, to bring it into view. */
+		asked?: number;
 		index: CurrencyIndex;
 		prefs: Preferences;
 		territoryNames?: Record<string, string>;
@@ -199,15 +202,14 @@
 		set(year + by);
 	}
 
-	// Opened, or another currency chosen: a year it was used in, with its area in view.
+	/** Where the drawing was left, for when the map is opened again. */
+	const left: Left = {};
+	let options = $state(false);
+	// Opened the first time, or another currency chosen: a year it was used in, with its area in view.
 	let view: ReturnType<typeof MapView> | undefined = $state();
 	let arrived: string | undefined;
 	$effect(() => {
-		if (!open) {
-			arrived = undefined;
-			return;
-		}
-		if (!map) return;
+		if (!open || !map) return;
 		const key = `${currency?.id}/${start}`;
 		if (arrived === key) return;
 		const first = arrived === undefined;
@@ -220,7 +222,8 @@
 	/** Bring a currency into view once its shapes are read. */
 	let toFit: string | undefined;
 	$effect(() => {
-		const key = open && currency ? currency.id : undefined;
+		if (!open) return;
+		const key = currency && `${currency.id}/${asked}`;
 		if (!key) {
 			toFit = undefined;
 			return;
@@ -450,6 +453,10 @@
 			picked = [];
 		});
 	});
+	// Closed: no pointer is over it any more, but what was tapped stays.
+	$effect(() => {
+		if (!open) near = [];
+	});
 	/** The places pointed at, each once. */
 	const hereNow = $derived.by(() => {
 		const refs = [...new Set(here.map((s) => s.ref))].filter((ref) => !ref.startsWith('d:'));
@@ -593,6 +600,7 @@
 			<div class="stage" hidden={shownAs !== 'map'}>
 				<MapView
 					bind:this={view}
+					{left}
 					{scene}
 					{projection}
 					label={summary}
@@ -757,7 +765,7 @@
 			</div>
 
 			<aside>
-				<details class="options" hidden={shownAs !== 'map'}>
+				<details class="options" hidden={shownAs !== 'map'} bind:open={options}>
 					<summary>Map and borders</summary>
 					<label class="field">
 						Projection
