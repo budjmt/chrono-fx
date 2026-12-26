@@ -93,6 +93,12 @@
 		) as unknown as Colours;
 	});
 
+	/**
+	 * What to draw in the next frame. A frame that is asked for is kept, not put off: an animated zoom
+	 * changes the view at the start of every frame, and nothing was drawn until it had ended.
+	 */
+	let next: (() => void) | undefined;
+	let frame = 0;
 	$effect(() => {
 		const ctx = canvas?.getContext('2d');
 		if (!ctx || !size.width || !colours) return;
@@ -100,8 +106,11 @@
 		const font = getComputedStyle(canvas!).fontFamily;
 		const key = [kind, transform, ...rotation, d.width, d.height].join();
 		const options = { kind, font, key };
-		const frame = requestAnimationFrame(() => draw(ctx, p, d, s, c, options));
-		return () => cancelAnimationFrame(frame);
+		next = () => draw(ctx, p, d, s, c, options);
+		frame ||= requestAnimationFrame(() => {
+			frame = 0;
+			next?.();
+		});
 	});
 
 	// ── Moving ───────────────────────────────────────────────────────────────
@@ -280,6 +289,11 @@
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);
 		measure();
+		// A double click or tap glides, unless the device asks for less motion.
+		const still = matchMedia('(prefers-reduced-motion: reduce)');
+		const calm = () => behaviour.duration(still.matches ? 0 : 250);
+		calm();
+		still.addEventListener('change', calm);
 		target().call(behaviour);
 		const page = window.visualViewport;
 		const magnify = () => (magnified = (page?.scale ?? 1) > 1.01);
@@ -292,7 +306,9 @@
 			observer.disconnect();
 			page?.removeEventListener('resize', magnify);
 			dark.removeEventListener('change', changed);
+			still.removeEventListener('change', calm);
 			cancelAnimationFrame(asked);
+			cancelAnimationFrame(frame);
 		};
 	});
 
@@ -323,10 +339,10 @@
 	// Another projection starts from the whole world.
 	let shown: MapProjection | undefined;
 	$effect(() => {
-		const next = kind;
+		const now = kind;
 		untrack(() => {
-			if (shown && shown !== next && canvas) reset();
-			shown = next;
+			if (shown && shown !== now && canvas) reset();
+			shown = now;
 		});
 	});
 </script>

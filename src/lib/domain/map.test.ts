@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { geoArea } from 'd3-geo';
+import { geoArea, geoContains } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { checkMap } from '../../../scripts/data/validate-map.js';
@@ -499,6 +499,27 @@ it('names each disputed area, with its source’s note written out', () => {
 		expect(name).not.toMatch(/\uFEFF|\b(Is?|Ter|[NSW])\./);
 		expect(note ?? '').not.toMatch(/admin\.|U\.[KS]|Azer\.|UAE/i);
 	}
+});
+
+it('gives no island to a neighbour whose outline is not on it', () => {
+	const file = read<Topology>('map/1886.json');
+	const states = (
+		file.objects.states as GeometryCollection<{ id: string; from: number; to: number }>
+	).geometries.map((g) => ({ ...g.properties!, shape: feature(file, g) }));
+	const holding = (at: [number, number]) =>
+		states
+			.filter((s) => s.from! <= 1929 && s.to! >= 1929 && geoContains(s.shape, at))
+			.map((s) => s.id);
+	// Dominica, north, middle and south; Jersey.
+	for (const at of [
+		[-61.42, 15.58],
+		[-61.35, 15.42],
+		[-61.35, 15.26],
+		[-2.13, 49.21]
+	])
+		expect(holding(at as [number, number]), String(at)).toEqual([]);
+	expect(holding([-61.6, 16.1])).toEqual(['65']); // Guadeloupe
+	expect(holding([-61, 14.65])).toEqual(['66']); // Martinique
 });
 
 describe('the thirteen colonies', () => {

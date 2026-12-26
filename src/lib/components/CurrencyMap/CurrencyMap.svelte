@@ -657,7 +657,8 @@
 									Number.isFinite(s.to) ? s.to : null
 								)}
 								<small>
-									Natural Earth, 2022: {s.props.note ?? 'listed as disputed, without details'}
+									{s.props.note ?? 'listed as disputed, without details'}
+									<span class="by">(Natural Earth, 2022)</span>
 								</small>
 							</p>
 						{/each}
@@ -1101,6 +1102,8 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.6;
+		/* Or the i's dot, a line of no length to speak of, isn't there. */
+		stroke-linecap: round;
 	}
 	.all button:hover {
 		background: var(--surface-2);
@@ -1244,6 +1247,10 @@
 	}
 	.here .contested + p {
 		margin-top: 0.35rem;
+	}
+	.contested .by {
+		color: var(--text-muted);
+		white-space: nowrap;
 	}
 	.contested strong {
 		text-decoration: underline 2px dashed var(--accent-2);

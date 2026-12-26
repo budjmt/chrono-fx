@@ -742,10 +742,12 @@ async function main() {
 		withDetail(
 			borders(
 				{
-					states: overTheShore(states, land).map(({ code, from, to, shape }) => ({
-						shape,
-						props: { id: String(code), from, to }
-					}))
+					states: overTheShore(states, land, [...territories.values()]).map(
+						({ code, from, to, shape }) => ({
+							shape,
+							props: { id: String(code), from, to }
+						})
+					)
 				},
 				0.004
 			)

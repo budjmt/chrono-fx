@@ -11,6 +11,7 @@ import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
+import { spots } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -92,7 +93,8 @@ const BETWEEN = 0.35;
  * Several currencies in one place have broad bands in full colour. A place where only wider borders
  * are known has dots of its one colour on a paler ground, which looks like nothing else on the map.
  * Either lies on the map, not on the screen: it starts from `from`, a place on it, and grows with it,
- * to be drawn anew only when it is twice as large.
+ * to be drawn anew only when it is twice as large. On the globe it is turned by `angle` as well; an
+ * area's dots are laid on the globe one by one there (`spots`).
  */
 function patterned(
 	ctx: CanvasRenderingContext2D,
@@ -101,7 +103,8 @@ function patterned(
 	light: string,
 	ratio: number,
 	from: [number, number],
-	scale: number
+	scale: number,
+	angle: number
 ) {
 	const key = [ratio, dotted, light, ...colours].join();
 	const size = dotted ? APART : colours.length * BAND;
@@ -142,10 +145,11 @@ function patterned(
 	const pattern = patterns.get(key);
 	const grown = scale / 2 ** Math.round(Math.log2(scale));
 	// From a whole pixel of the screen: between two, every edge would blur and sharpen as it moved.
-	const start = (at: number) => Math.round((at % (size * grown)) * ratio) / ratio;
+	const start = (at: number) => (angle ? at : Math.round((at % (size * grown)) * ratio) / ratio);
 	pattern?.setTransform(
 		new DOMMatrix()
 			.translate(start(from[0]), start(from[1]))
+			.rotate((angle * 180) / Math.PI)
 			.scale(grown * (size / Math.round(size * ratio)))
 	);
 	return pattern ?? colours[0]!;
@@ -156,6 +160,19 @@ export function facing(projection: GeoProjection, at: [number, number], globe: b
 	if (!globe) return true;
 	const [lambda, phi] = projection.rotate();
 	return geoDistance(at, [-lambda, -phi]) < Math.PI / 2 - 0.02;
+}
+
+/** How far the land at a place on the globe is turned from north up, in radians. */
+export function turnAt(projection: GeoProjection, [lon, lat]: [number, number]): number {
+	const step = 0.01;
+	const here = projection([lon, lat]);
+	const east = projection([lon + step / Math.max(0.05, Math.cos((lat * Math.PI) / 180)), lat]);
+	const south = projection([lon, lat - step]);
+	if (!here || !east || !south) return 0;
+	return Math.atan2(
+		east[1] - here[1] - (south[0] - here[0]),
+		east[0] - here[0] + south[1] - here[1]
+	);
 }
 
 /** The part of the world in view, or undefined when an edge of it is: then nothing is left out. */
@@ -311,6 +328,21 @@ export function draw(
 	ctx.fillStyle = colours.state;
 	ctx.fill(together(scene.states));
 
+	/** The dots of an area on the globe, seen from the side towards its edge. */
+	const spotted = (shape: Shape) => {
+		const all = new Path2D();
+		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
+		const large = (SPOT * projection.scale()) / sparse;
+		for (const place of spots(shape.centre, shape.reach, front, radius, APART / sparse)) {
+			const at = projection(place)!;
+			const [dx, dy] = [at[0] - x, at[1] - y];
+			const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
+			const angle = Math.atan2(dy, dx);
+			all.moveTo(at[0] + large * flat * Math.cos(angle), at[1] + large * flat * Math.sin(angle));
+			all.ellipse(at[0], at[1], large * flat, large, angle, 0, 2 * Math.PI);
+		}
+		return all;
+	};
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
@@ -334,11 +366,23 @@ export function draw(
 						colours.halo,
 						ratio,
 						from as [number, number],
-						projection.scale()
+						projection.scale(),
+						globe ? turnAt(projection, shape.centre) : 0
 					)
 				: fills[0]!;
-		ctx.fillStyle = fill();
-		ctx.fill(path);
+		if (globe && approximate) {
+			ctx.fillStyle = fills[0]!;
+			ctx.globalAlpha = BETWEEN;
+			ctx.fill(path);
+			ctx.globalAlpha = 1;
+			ctx.save();
+			ctx.clip(path);
+			ctx.fill(spotted(shape));
+			ctx.restore();
+		} else {
+			ctx.fillStyle = fill();
+			ctx.fill(path);
+		}
 		if (time.has(shape)) {
 			line(path, colours.time, 0.9);
 			outlined.add(shape);

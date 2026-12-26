@@ -293,6 +293,32 @@ export const NOTES: Note[] = [
 			)
 		]
 	},
+	// The user, 2026-12-26
+	{
+		id: 'X-SNG',
+		text: 'Guinée cloth bought enslaved people on the Senegal as well as gum. In 1785 four pieces were part of the price of one captive at Galam.',
+		cites: [
+			read(
+				'Sene, C. (2026). Organizing and Regulating the Captive and Gum Arabic Markets in Senegambia. African Economic History Network, 7 December 2026; the price from Saugnier (1792), pp. 218–219',
+				'https://aehnetwork.substack.com/p/organizing-and-regulating-the-captive',
+				['were used for trade and as a medium of exchange', '4 pièces de guinée (32)']
+			)
+		]
+	},
+	{
+		id: 'X-UGC',
+		text: 'The rates end in 1905, but not the use of the shells. In July 1910 the district commissioner of Bunyoro wrote that traders were refusing them, and they still passed well into the 1910s.',
+		cites: [
+			read(
+				'Pallaver, K. (2015). “The African Native Has No Pocket”: Monetary Practices and Currency Transitions in Early Colonial Uganda. International Journal of African Historical Studies 48 (3), p. 498',
+				'https://www.academia.edu/30747439/_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda',
+				[
+					'traders in town and in the market were refusing to accept cowries',
+					'Shells were still circulating well into the 1910s'
+				]
+			)
+		]
+	},
 	{
 		id: 'X-MDT',
 		text: 'Much of the tobacco was grown by enslaved people. By 1700 most plantations on the Chesapeake had more enslaved Black workers than servants.',

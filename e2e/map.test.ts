@@ -140,6 +140,34 @@ test('the map zooms and moves by pointer', async ({ page }) => {
 	await changes(map, () => dialog.getByRole('button', { name: 'Whole world' }).click());
 });
 
+test('a double click glides, drawn on the way', async ({ page }) => {
+	const { map } = await openMap(page);
+	await still(map);
+	const drawn = map.evaluate(
+		(c) =>
+			new Promise<number>((done) => {
+				const seen = new Set<string>();
+				c.addEventListener(
+					'dblclick',
+					() => {
+						const until = performance.now() + 1500;
+						const look = () => {
+							seen.add((c as HTMLCanvasElement).toDataURL());
+							if (performance.now() < until) requestAnimationFrame(look);
+							else done(seen.size);
+						};
+						look();
+						// First: d3-zoom lets no one after it hear of it.
+					},
+					{ capture: true }
+				);
+			})
+	);
+	await map.dblclick();
+	// As it was, as it ends, and some between.
+	expect(await drawn).toBeGreaterThan(3);
+});
+
 test('the map zooms and moves by button and key', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await changes(map, () => dialog.getByRole('button', { name: 'Zoom in' }).click());

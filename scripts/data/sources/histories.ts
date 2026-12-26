@@ -2444,7 +2444,17 @@ export const HISTORIES: History[] = [
 			en(PALLAVER_2015(483, 'cowries would cease to be accepted for the payment of taxes')),
 			en(
 				PALLAVER_2015(485, 'people everywhere continued to use cowries in their daily transactions')
-			)
+			),
+			en(
+				read(
+					'Pallaver, K. (2016). Monetary practices and currency transitions in early colonial Uganda. African Economic History Network blog, 18 July 2016',
+					'https://aehnetwork.substack.com/p/monetary-practices-and-currency-transitions-in-early-colonial-uganda',
+					'the Baganda courts continued to levy fines and taxes in both shells and colonial currency'
+				)
+			),
+			// The district commissioner of Bunyoro, 21 July 1910 (Uganda National Archives, A 46/331), by her footnote 187
+			en(PALLAVER_2015(498, 'traders in town and in the market were refusing to accept cowries')),
+			en(PALLAVER_2015(498, 'Shells were still circulating well into the 1910s'))
 		]
 	},
 	{

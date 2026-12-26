@@ -28,6 +28,11 @@ const ROUGH = 0.02;
 /** Specks left by the clipping, in square degrees: simplified, one can turn over and cover the globe. */
 const SPECK = 1e-2;
 
+/** The sea left around a place that isn't the state's, in degrees: a cut of its own size was smoothed over. */
+const BERTH = 0.12;
+/** Less than this in common is no touch, in square degrees: about a square kilometre. */
+const TOUCH = 1e-4;
+
 const { ClipType, PolyFillType, PolyType, JoinType, EndType } = clipper;
 
 const pathsOf = (shape: Shape): Path[] =>
@@ -186,9 +191,18 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
 
 /**
  * The states of a source, each reaching over today's shore where its own coast is near it, but not
- * into a state of the same years, nor inland.
+ * into a state of the same years, nor inland. Nor over any of `places` that its own outline doesn't
+ * touch: Dominica, which CShapes leaves out, was half Guadeloupe's and half Martinique's.
  */
-export function overTheShore<T extends Dated>(states: T[], land: Shape[]): T[] {
+export function overTheShore<T extends Dated>(
+	states: T[],
+	land: Shape[],
+	places: Shape[] = []
+): T[] {
+	const apart = places.map((shape) => {
+		const paths = combine(ClipType.ctUnion, pathsOf(shape), []);
+		return { paths, box: boxOf(paths), wide: undefined as Path[] | undefined };
+	});
 	const whole = combine(
 		ClipType.ctUnion,
 		land.flatMap((shape) => combine(ClipType.ctUnion, pathsOf(shape), [])),
@@ -220,6 +234,23 @@ export function overTheShore<T extends Dated>(states: T[], land: Shape[]): T[] {
 			added = combine(ClipType.ctDifference, added, clean(other));
 			if (!added.length) return state;
 		}
+		const near = apart.filter((p) => meet(p.box, reached));
+		const foreign = near.filter(
+			(p) =>
+				!meet(p.box, box) ||
+				!combine(ClipType.ctIntersection, clean(o), p.paths).some(
+					(path) => clipper.Clipper.Area(path) > TOUCH * UNIT ** 2
+				)
+		);
+		// An outline so far off that it touches nothing is still some place's own.
+		if (foreign.length && foreign.length < near.length) {
+			const own = near.filter((p) => !foreign.includes(p)).flatMap((p) => p.paths);
+			const wide = foreign.flatMap((p) => (p.wide ??= offset(p.paths, BERTH)));
+			// The sea around them too, but nothing of the places it does touch.
+			const sea = combine(ClipType.ctDifference, wide, own, PolyFillType.pftNonZero);
+			added = combine(ClipType.ctDifference, added, [...foreign.flatMap((p) => p.paths), ...sea]);
+		}
+		if (!added.length) return state;
 		return { ...state, shape: shapeOf(paths, added) };
 	});
 }
