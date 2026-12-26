@@ -33,8 +33,8 @@
 			"bytes": 1165175
 		},
 		"map/1886.json": {
-			"version": "map-01fc9f26b26f",
-			"bytes": 479987
+			"version": "map-a26b0dee1377",
+			"bytes": 480198
 		},
 		"map/500.json": {
 			"version": "map-ccf57d50d4c1",
@@ -45,16 +45,16 @@
 			"bytes": 1401639
 		},
 		"map/places.json": {
-			"version": "map-22de797b4cfb",
-			"bytes": 85830
+			"version": "map-db232fd9b210",
+			"bytes": 85808
 		},
 		"map/today.json": {
-			"version": "map-f84631c9a7ab",
-			"bytes": 1112919
+			"version": "map-7283302a93ed",
+			"bytes": 1120777
 		},
 		"map/use.json": {
-			"version": "map-81f9232b524e",
-			"bytes": 73876
+			"version": "map-a5fb8d57372c",
+			"bytes": 74293
 		}
 	}
 }

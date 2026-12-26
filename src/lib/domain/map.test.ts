@@ -244,6 +244,12 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 		for (const n of [432, 433, 434, 435, 436, 437, 438, 439, 481, 482, 483, 484])
 			expect(solid('X-FRR', `c:${n}`, 1930), String(n)).toBe(true);
 		expect(hatched('X-FRR', 'c:433', 1900)).toBe(true);
+		for (const n of [432, 433, 434, 437, 438]) {
+			expect(hatched('X-FRR', `c:${n}`, 1906), String(n)).toBe(true);
+			expect(solid('X-FRR', `c:${n}`, 1907), String(n)).toBe(true);
+		}
+		// Mauritania reckoned in cloth, and Niger was hardly held: only the survey of 1930 says so.
+		for (const n of [435, 436]) expect(hatched('X-FRR', `c:${n}`, 1929), String(n)).toBe(true);
 		expect(at('X-FRR', 'c:481', 1916)).toBeUndefined(); // nothing earlier is sourced
 		expect(at('X-FRR', 'c:580', 1899)).toBeUndefined();
 		expect(solid('X-FRR', 'c:580', 1900)).toBe(true);

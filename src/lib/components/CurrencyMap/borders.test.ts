@@ -150,3 +150,19 @@ it('keeps what reaches the date line on its own side of the world', () => {
 		}
 	}
 });
+
+it('leaves to Spain what France had left to it in the Sahara by 1904', () => {
+	const states = shapesOf(new Levels(read('1886')), 'states', 'c');
+	const holds = (ref: string, year: number, at: [number, number]) =>
+		states.some((s) => s.ref === ref && s.from <= year && year <= s.to && s.contains(at));
+	const [smara, atar] = [
+		[-11.67, 26.74],
+		[-13.05, 20.52]
+	] as [number, number][];
+	for (const year of [1905, 1912, 1913]) {
+		expect(holds('c:435', year, smara!), String(year)).toBe(false);
+		expect(holds('c:610', year, smara!), String(year)).toBe(true);
+		expect(holds('c:435', year, atar!), String(year)).toBe(true);
+	}
+	expect(holds('c:610', 1904, smara!)).toBe(false);
+});

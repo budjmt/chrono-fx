@@ -563,18 +563,24 @@ export const ALSO: Record<
 		['c:433', 1886, 1906, true],
 		['c:433', 1907, 1944],
 		// The rest of French West Africa: from 1898 the poll tax “would be paid in French money” (p. 139).
+		// Around Bobo-Dioulasso “In 1903 half the taxes were paid in colonial currency”, and “In 1908, 98
+		// percent” in five-franc coins (Şaul 2004, “Money in Colonial Transition”, pp. 75, 79). Solid from
+		// 1907, as the state's money: cowries stayed in its markets “until the 1940s” (p. 79).
 		// The Handbook (p. 74) has the franc in all nine colonies in 1930. Not CShapes 430 (1895–1903),
 		// which takes in the Sahara as France claimed it, to Morocco and Libya.
 		...(['c:434', 'c:437', 'c:438'] as const).flatMap((ref): [ShapeRef, Year, Year, true?][] => [
 			[ref, 1898, 1906, true],
 			[ref, 1907, 1944]
 		]),
-		['c:435', 1904, 1906, true],
-		['c:435', 1907, 1944],
+		// Mauritania and Niger: nothing read shows the franc in general use before the Handbook. Early in
+		// the century a piece of “guinée” cloth “était l'unité monétaire chez les Maures” (Monnaie de
+		// Paris, collection AFR-000021), and Niger east of Zinder was held in name only.
+		['c:435', 1905, 1929, true],
+		['c:435', 1930, 1944],
 		['c:432', 1905, 1906, true],
 		['c:432', 1907, 1944],
-		['c:436', 1905, 1906, true],
-		['c:436', 1907, 1944],
+		['c:436', 1905, 1929, true],
+		['c:436', 1930, 1944],
 		['c:439', 1919, 1932],
 		// French Equatorial Africa: “The French franc circulated, together with distinct banknotes from
 		// 1917” (Wikipedia, “French Equatorial African franc”); in 1930 the unit of all four (Handbook, p. 73).
@@ -809,3 +815,14 @@ export const STANDS_FOR: Record<string, ShapeRef> = {
  * guilder before it, lists all four), so theirs starts there too.
  */
 export const ANTILLES = ['BQ', 'CW', 'SX'];
+
+/**
+ * CShapes states drawn, in these years, in their borders of a later one: `as`. It gives Mauritania the
+ * land between 26° and 27°40' N until the convention of 27 November 1912, but France had already
+ * recognised Spain's “pleine liberté d'action” there by article 6 of the convention of 3 October 1904
+ * (quoted in the ICJ's Western Sahara opinion of 1975). South of 26° the border is that of 27 June 1900.
+ */
+export const REDRAWN: { code: number; from: Year; to: Year; as: Year }[] = [
+	{ code: 435, from: 1905, to: 1912, as: 1913 },
+	{ code: 610, from: 1905, to: 1912, as: 1913 }
+];

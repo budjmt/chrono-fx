@@ -34,6 +34,7 @@ import {
 	NOT_DISPUTED,
 	NOT_DRAWN,
 	OWN_AREAS,
+	REDRAWN,
 	REGIONS,
 	REGION_NAMES,
 	SAHARA_EAST,
@@ -306,13 +307,28 @@ async function main() {
 	console.log(`  lakes: ${lakes.map((l) => l.props.id).join(', ')}`);
 
 	/** Borders on 1 July: the years a CShapes row covers that day. */
-	const states = features(await file('cshapes')).flatMap((f) => {
+	const drawn = features(await file('cshapes')).flatMap((f) => {
 		const p = f.properties as Record<string, number>;
 		const from = p.gwsyear! + (p.gwsmonth! > 7 || (p.gwsmonth === 7 && p.gwsday! > 1) ? 1 : 0);
 		const to = p.gweyear! - (p.gwemonth! < 7 ? 1 : 0);
 		return from <= Math.min(to, LAST_SHAPES)
 			? [{ code: p.gwcode!, from, to: Math.min(to, LAST_SHAPES), shape: f.geometry }]
 			: [];
+	});
+
+	/** Some of them by a border agreed earlier than the source has it. */
+	const states = drawn.flatMap((s) => {
+		const later = REDRAWN.find((r) => r.code === s.code && r.from <= s.to && s.from <= r.to);
+		if (!later) return [s];
+		const shape = drawn.find(
+			(x) => x.code === s.code && x.from <= later.as && later.as <= x.to
+		)?.shape;
+		if (!shape) throw new Error(`map-regions.ts: no borders of ${s.code} in ${later.as}`);
+		return [
+			{ ...s, to: Math.min(s.to, later.from - 1) },
+			{ ...s, from: Math.max(s.from, later.from), to: Math.min(s.to, later.to), shape },
+			{ ...s, from: Math.max(s.from, later.to + 1) }
+		].filter((x) => x.from <= x.to);
 	});
 
 	/** Cliopatria counts 1 BCE as −1, the app as 0. */
