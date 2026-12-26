@@ -19,14 +19,16 @@ export interface CurrencyColour {
 }
 
 /**
- * The commodities in the colours of what they are: gold gold, silver silver, wheat and barley the
- * colours of grain. They have no lineage, so nothing else colours them.
+ * The commodities in the colours of what they are: gold gold, silver silver, wheat, barley and rice
+ * the colours of grain, and silk a dyed cloth's. They have no lineage, so nothing else colours them.
  */
 const COMMODITY_COLOURS: Record<string, CurrencyColour> = {
 	XAU: { hue: 95, shade: 0.1, chroma: 1 },
 	XAG: { hue: 250, shade: 0.08, chroma: 0.07 },
 	'X-XWT': { hue: 74, shade: 0.12, chroma: 0.6 },
-	'X-XBL': { hue: 62, shade: 0.02, chroma: 0.5 }
+	'X-XBL': { hue: 62, shade: 0.02, chroma: 0.5 },
+	'X-XRI': { hue: 118, shade: 0.06, chroma: 0.4 },
+	'X-XSK': { hue: 8, shade: 0.03, chroma: 0.6 }
 };
 
 /** Deterministic hue from a currency id: a line of descent's first currency has this one. */

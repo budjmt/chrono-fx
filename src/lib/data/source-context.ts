@@ -830,7 +830,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'A',
 		context:
-			'Gold and silver prices in dollars an ounce from 1960, the yearly average of the monthly London fixing (gold since June 2025 the spot price). Silver before 1962 is the unrefined grade.'
+			'Gold and silver prices in dollars an ounce from 1960, the yearly average of the monthly London fixing (gold since June 2025 the spot price). Silver before 1962 is the unrefined grade. Wheat, barley and rice by the tonne.'
 	},
 	'uk-guinea-1717': {
 		group: 'fx',
@@ -1211,6 +1211,17 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The manilla of south-eastern Nigeria in 1902–48, to the shilling: yearly averages of the highest and lowest rates in official reports. D for 1915–24, which share one figure.'
+	},
+	'tan-2017': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a bolt of plain silk was worth in Tang China’s coins in ten years of 725–838: official and market prices, from several places and books.'
+	},
+	'hansen-wang-2013': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What a bolt of silk was worth in coins at Turfan in 731–732.'
 	},
 	'pallaver-2015': {
 		group: 'fx',

@@ -515,6 +515,21 @@ it('has silver and barley where they were the money before coins', () => {
 	expect(refs('XAG', 1950)).toEqual([]);
 });
 
+it('has rice and silk where coins were missing', () => {
+	for (const y of [225, 450]) {
+		expect(refs('X-XSK', y)).toHaveLength(1);
+		expect(refs('X-CNW', y).filter((r) => refs('X-XSK', y).includes(r))).toEqual([]);
+	}
+	expect(refs('X-XSK', 550)).toEqual([]);
+	expect(refs('X-CNW', 450)).toEqual(['h:Liu Song Dynasty']);
+	expect(refs('X-CNW', 500)).toContain('h:Northern Wei');
+	expect(refs('X-XRI', 960)).toEqual(['h:Goryeo']);
+	for (const id of ['X-XRI', 'X-XSK']) expect(refs(id, 1100)).toEqual(['h:Heian Japan']);
+	// Beside the coins that lead
+	expect(refs('X-CNW', 750)).toContain('h:Tang Dynasty');
+	expect(rough('X-XSK', 750)).toBe(true);
+});
+
 it('gives no island to a neighbour whose outline is not on it', () => {
 	const file = read<Topology>('map/1886.json');
 	const states = (

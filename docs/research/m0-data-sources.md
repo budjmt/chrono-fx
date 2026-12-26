@@ -4445,7 +4445,35 @@ The user, 2026-12-26: "For ancient history, you can add barley, silver, rice etc
 - **The Hittites, silver by weight:** metal was "the most important mediums of exchange" in Hittite Anatolia (Dönmez, abstract), and the laws of about 1650–1500 BCE set prices in shekels of silver. Dotted.
 - **The Neo-Assyrian Empire, silver from 717 BCE:** until Carchemish fell that year, copper was "the most frequently attested currency" ([Radner](https://epub.ub.uni-muenchen.de/26267/1/Karen_Radner_A_Neo-Assyrian_Slave_Sale_Contract%20.pdf)). Dotted. Copper by weight isn't in the catalogue, so the years before stay blank.
 - **Left blank, without a source yet:** Middle Assyria, Mitanni, Elam, the Sealand, Urartu, the Neo-Hittite states, the Indus, Minoan and Mycenaean Greece, Shang and Zhou China.
-- **Rice:** the catalogue has only the Edo stipend's. In Japan coins ended in 958, and "rice and silk continued to be used as the measure of the price of land until the middle of the twelfth century" ([a history of Japanese money](https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf)). It needs an entry of its own first.
+- **Rice and silk:** added the same day; see the next section.
+
+## Rice and silk (2026-12-26, R-166)
+
+Two new currencies, asked for by the user: `X-XRI`, a hectolitre of rice, and `X-XSK`, a bolt of plain silk (221–1149). The points are in `rice-silk.ts`. Read through a page-fetching tool that returns extracts, not on the page images.
+
+**Rice in value:** the World Bank's Thai rice, 5% broken, from 1960, by the tonne; 83 kg a hectolitre from the koku (180.39 litres, about 150 kg of brown rice: Wikipedia, "Koku"). B, as white rice weighs a little differently. No value before 1960: the catalogue's rice at Suzhou, Hanyang, Osaka and Edo serves "In rice" for one currency each.
+
+**Silk in coins** (Tang, coins a bolt of 4 zhang, about 12 m by 54–56 cm; all D). Years between have no value, as it rose twentyfold and fell again.
+
+| Year    | Coins                              | Source                                   |
+| ------- | ---------------------------------- | ---------------------------------------- |
+| 725     | 210, official                      | Du You, in Tan 2017, note 167, pp. 94–95 |
+| 728     | 550, differs by region             | Tang huiyao, the same                    |
+| 731–732 | 300, degummed, Turfan              | Hansen and Wang 2013, p. 160             |
+| 744     | 200                                | New History of the Tang, in Tan          |
+| 745     | 460, a salary reckoned in the west | Dunhuang manuscript, in Tan              |
+| 773     | 4,000                              | New History of the Tang, in Tan          |
+| 780     | 3,300 (3,000–4,000)                | Lu Zhi and Han Yu, in Tan                |
+| 794     | 1,600 (1,500–1,600)                | Lu Zhi, in Tan                           |
+| 820     | 800 at market, 1,250 official      | Li Ao, in Tan                            |
+| 822     | 800                                | Han Yu, in Tan                           |
+| 838     | 667                                | Ennin, in Tan                            |
+
+- **Left out, 743:** 480 for the best juan at Turfan and, as the tool gave it, 170 for degummed silk (Sheng 2013, p. 194), which is likely a misreading of 470.
+- **Map, where they were the money** (`ALSO`): grain and silk in Wei from 221, when the five-zhu coins were abolished, until Emperor Ming restored them ([Book of Jin, chapter 26](https://ctext.org/wiki.pl?chapter=410471&if=gb)): to 226, as he reigned from that year. Silk in Northern Wei to 494: "coinage was completely withdrawn from circulation" for long, and minted again in 495 (_Yangdi and His Empire_, p. 173); its taxes were in grain and silk. Cash is no longer shown for these, but now is for the southern dynasties of 420–589, which cast coins from the four-zhu of 430 on ("In the South, the monetary situation was much better", the same page 173). Rice and silk in Japan in 1001–1149: "Foremost were silk and rice", and land was priced in them until the middle of the twelfth century ([course reader](https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf)). Rice in Goryeo in 942–995, while coins were banned (Wikipedia, "Goryeo coinage").
+- **Dotted:** silk under the Tang, whose finances "recognised grain, coins and textiles as money" (Hansen and Wang, p. 155), beside cash; rice in Japan before 708, with arrowheads and gold dust (Wikipedia, "Japanese currency").
+- **In Japan a roll of silk was about a koku of rice** (SamuraiWiki, "Currency"): not used as a rate, as rice there has no price in metal.
+- **Still blank:** Japan's own coins of 708–1000, which the catalogue lacks; hemp cloth, money in Goryeo and Japan; the northern states of 304–439.
 
 ## Uganda's cowries and guinée cloth (2026-12-26, R-166)
 

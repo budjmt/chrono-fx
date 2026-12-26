@@ -873,6 +873,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MLC': '🐚',
 			'X-NGC': '🐚',
 			'X-UGC': '🐚',
+			'X-XRI': '🌾',
 			'X-GHA': '☉',
 			'X-MXC': '🫘'
 		}))

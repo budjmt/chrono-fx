@@ -5390,6 +5390,24 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 	});
 });
 
+describe('golden: rice and silk (R-166)', () => {
+	it('prices silk in the coins of the Tang, only in the years with a price', () => {
+		for (const [year, coins] of [
+			[725, 210],
+			[773, 4000],
+			[838, 667]
+		] as const)
+			near(amount(run(1, 'X-XSK', year, 'X-CNW', year, 'cti')), coins, 1e-5);
+		expect(run(1, 'X-XSK', 760, 'X-CNW', 760, 'cti').ok).toBe(false);
+	});
+	it('prices rice by the hectolitre from 1960', () => {
+		// 497 dollars a tonne on average in 2020, and 83.15 kg a hectolitre: about 41 dollars.
+		const r = run(1, 'X-XRI', 2020, 'USD', 2020, 'cti');
+		expect(r).toMatchObject({ ok: true, tier: 'B' });
+		near(amount(r), 41.3, 0.02);
+	});
+});
+
 describe('golden: barley in Babylon (M5)', () => {
 	it('prices a year at the median of its months, from van der Spek’s file', () => {
 		// 203 BCE (−202): 3.72 and 3.75 g of silver a hectolitre; 572 BCE (−571): 10.62 g.

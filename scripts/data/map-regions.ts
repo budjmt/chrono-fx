@@ -557,6 +557,18 @@ export const ALSO: Record<
 		['h:Sumerian City-States', -2599, -1760],
 		['h:Akkadian Empire', -2299, -2100, true]
 	],
+	// Rice and silk ("Rice and silk" there). Under the Tang silk went beside coins, which lead.
+	'X-XRI': [
+		['h:Asuka Japan', 540, 707, true],
+		['h:Goryeo', 942, 995],
+		['h:Heian Japan', 1001, 1149]
+	],
+	'X-XSK': [
+		['h:Cao Wei', 221, 226],
+		['h:Northern Wei', 386, 494],
+		['h:Tang Dynasty', 618, 906, true],
+		['h:Heian Japan', 1001, 1149]
+	],
 	'X-XBL': [
 		['h:Sumerian City-States', -2699, -1760],
 		['h:Akkadian Empire', -2299, -2100, true]
@@ -1101,6 +1113,11 @@ export const MEMBERS: Record<
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
 	// Babylonia's later borders stood in for Sumer's and Akkad's, which are drawn themselves (ALSO)
 	'X-XBS': [['h:Babylonia', -2599, -1800]],
+	// Without coins: abolished in 221 and restored under Emperor Ming, from 226; none in the north until 495
+	'X-CNW': [
+		['h:Cao Wei', 221, 226],
+		['h:Northern Wei', 386, 494]
+	],
 	'X-IEB': [['t:GB', 600, 1500]],
 	CAD: [['t:CA', 1858, 1870]],
 	MAD: [['t:EH', 2012, null]],

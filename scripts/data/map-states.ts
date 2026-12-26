@@ -304,6 +304,11 @@ export const STATES: Record<CurrencyId, string[]> = {
 		'Cao Wei',
 		'Western Jin',
 		'Northern Wei',
+		// The south went on casting coins, from the four-zhu of 430 to the six-zhu of 579
+		'Liu Song Dynasty',
+		'Southern Qi',
+		'Liang Dynasty',
+		'Chen Dynasty',
 		'Sui Dynasty',
 		'Tang Dynasty',
 		'Northern Song',

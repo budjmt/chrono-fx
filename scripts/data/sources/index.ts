@@ -3114,6 +3114,34 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.jstor.org/stable/183101'
 		}
 	},
+	'tan-2017': {
+		id: 'tan-2017',
+		name: 'Tan, Monetary Policy in Tang China (2017): a bolt of silk in coins, 725–838',
+		url: 'https://www.cuhk.edu.hk/ics/journal/articles/v64p035.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Tan Mei Ah',
+			date: '2017',
+			title: 'Monetary Policy as Key to State Authority and Income in Tang China',
+			detail: 'Journal of Chinese Studies 64, pp. 94–95, note 167',
+			url: 'https://www.cuhk.edu.hk/ics/journal/articles/v64p035.pdf'
+		}
+	},
+	'hansen-wang-2013': {
+		id: 'hansen-wang-2013',
+		name: 'Hansen and Wang, on textiles as money on the Silk Road (2013): a bolt of silk in coins, 731–732',
+		url: 'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20HELEN%20WANG%20intro.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Hansen, V., & Wang, H.',
+			date: '2013',
+			title: 'Introduction',
+			detail: 'Journal of the Royal Asiatic Society 23 (2), pp. 155–163',
+			url: 'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20HELEN%20WANG%20intro.pdf'
+		}
+	},
 	'pallaver-2015': {
 		id: 'pallaver-2015',
 		name: 'Pallaver, “The African Native Has No Pocket” (2015): cowries to the rupee in Uganda, 1893–1905',

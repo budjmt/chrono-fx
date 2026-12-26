@@ -1079,6 +1079,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-NGC': ['Guinea coast'],
 	'X-UGC': ['Buganda'],
 	'X-SNG': ['Senegal valley', 'Trarza', 'Brakna'],
+	'X-XSK': ['China', 'Japan'],
 	'X-CNB': ['Yunnan'],
 	'X-INW': ['Bengal', 'Orissa'],
 	'X-XOX': ['Athens', 'Attica'],

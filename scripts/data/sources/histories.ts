@@ -18,6 +18,7 @@ import {
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
+import { HANSEN_WANG } from './rice-silk.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -2430,6 +2431,43 @@ export const HISTORIES: History[] = [
 					'The gradual deterioration in design and execution of the gold coins and the disappearance of silver money, bear ample evidence to their curtailed territory.'
 				)
 			)
+		]
+	},
+	{
+		id: 'X-XRI',
+		excerpts: [
+			en(
+				read(
+					'A history of money in Japan (course reader, University of Delaware)',
+					'https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf',
+					'rice and silk continued to be used as the measure of the price of land'
+				)
+			),
+			en(
+				wiki(
+					'Goryeo coinage',
+					'Following the prohibition, rice and cloth were the medium of exchange.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XSK',
+		excerpts: [
+			en(
+				read(
+					'Book of Jin, chapter 26, on food and money (Chinese Text Project; its translation)',
+					'https://ctext.org/wiki.pl?chapter=410471&if=gb',
+					'ordered that people conduct trade using grain and silk'
+				)
+			),
+			en(
+				HANSEN_WANG(
+					155,
+					'a complex financial system that recognised grain, coins and textiles as money'
+				)
+			),
+			en(HANSEN_WANG(156, '56 cm wide and 12 m long'))
 		]
 	},
 	{

@@ -10,11 +10,13 @@ import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { AFRICA_UNITS, GUINEE, UGANDA_COWRIES } from './africa-money.js';
+import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
 export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
 	...AFRICA_UNITS,
+	...RICE_AND_SILK,
 	{
 		id: 'X-ISV',
 		name: 'Icelandic vaðmál (ell)',
@@ -1277,6 +1279,7 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-MDT', hub: 'GBP', reach: 0, anchors: points('X-MDT', MARYLAND_TOBACCO) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
-	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) }
+	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },
+	{ id: 'X-XSK', hub: 'X-CNW', reach: 0, anchors: points('X-XSK', SILK) }
 ];
 export const TRADE_UNIT_CITES = CITES;

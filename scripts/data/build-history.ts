@@ -13,6 +13,7 @@
  *
  * Run: pnpm data:history  (add --refresh to re-download sources)
  */
+import { riceRatios } from './sources/rice-silk.js';
 import { QUANTITY_PRICES } from './sources/bls-average-prices.js';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -2483,7 +2484,13 @@ async function main() {
 	const wheat = await wheatRatios();
 	// Today's day of work, through the same last year as wheat's prices.
 	const wages = wageRatios(Math.max(...wheat.map((w) => w.year)));
-	const bullion = [...(await bullionRatios()), ...wheat, ...(await barleyRatios()), ...wages];
+	const bullion = [
+		...(await bullionRatios()),
+		...wheat,
+		...(await barleyRatios()),
+		...(await riceRatios()),
+		...wages
+	];
 	// CONFEDERATE_FX last: it is quoted in gold, whose own rates come from `bullion`.
 	for (const p of [
 		...LON_CROSS,
