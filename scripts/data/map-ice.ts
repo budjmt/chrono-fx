@@ -1,56 +1,153 @@
 /**
- * The sea ice of the Arctic, for the map to show the ocean as it is (docs/spec.md §4.6, W3): its edge in a
- * typical September, when there is least of it, 1981–2010 (NSIDC, Sea Ice Index). The same in every
- * year of the map: no source has its edge for the years before satellites.
+ * The sea ice of the Arctic, for the map to show the ocean as it was (docs/spec.md §4.6, W3): where there was
+ * ice in half of a decade's Septembers or more, the month with the least of it. From 1850 by Walsh et al.'s
+ * reconstruction from ships' logs, charts and, from 1979, satellites (NSIDC G10010); after its last
+ * year by NSIDC's Sea Ice Index. Nothing gives its edge before 1850.
  */
-import type { Polygon, Position } from 'geojson';
+import { contours } from 'd3-contour';
+import type { MultiPolygon, Position } from 'geojson';
+import type { Year } from '../../src/lib/domain/types.js';
+
+/** The reconstruction's grid, cut at 50° N: quarters of a degree, from the pole down and 0° east. */
+export const COLUMNS = 1440;
+export const ROWS = 160;
+const STEP = 0.25;
+/** Percent of a cell under ice for it to count, as NSIDC's extent does. */
+const ICE = 15;
+/** What the grid has for land. */
+const LAND = 120;
+/** A smaller patch, in square degrees, isn't drawn. */
+const LEAST = 6;
+
+/** A September: the percent of ice in each cell, or `LAND`. */
+export type September = Uint8Array;
 
 /** NSIDC's north polar stereographic grid: Hughes 1980, true at 70° N, 45° W pointing down. */
 const RADIUS = 6378273;
 const E = Math.sqrt(1 - (1 - 1 / 298.279411123064) ** 2);
 const conformal = (lat: number) =>
 	Math.tan(Math.PI / 4 - lat / 2) * ((1 + E * Math.sin(lat)) / (1 - E * Math.sin(lat))) ** (E / 2);
+const TRUE_AT = (70 * Math.PI) / 180;
+const SCALE =
+	(RADIUS * Math.cos(TRUE_AT)) / Math.sqrt(1 - (E * Math.sin(TRUE_AT)) ** 2) / conformal(TRUE_AT);
 
-/** Metres on that grid to degrees. */
-export function fromPolar([x, y]: Position): [lon: number, lat: number] {
-	const at = (70 * Math.PI) / 180;
-	const scale = Math.cos(at) / Math.sqrt(1 - (E * Math.sin(at)) ** 2) / conformal(at);
-	const t = Math.hypot(x!, y!) / (RADIUS * scale);
-	let lat = Math.PI / 2 - 2 * Math.atan(t);
-	for (let i = 0; i < 8; i++)
-		lat =
-			Math.PI / 2 -
-			2 * Math.atan(t * ((1 - E * Math.sin(lat)) / (1 + E * Math.sin(lat))) ** (E / 2));
-	const lon = -45 + (Math.atan2(x!, -y!) * 180) / Math.PI;
-	return [((lon + 540) % 360) - 180, (lat * 180) / Math.PI];
+/** Degrees to metres on that grid. */
+export function toPolar(lon: number, lat: number): [x: number, y: number] {
+	const from = SCALE * conformal((lat * Math.PI) / 180);
+	const turn = ((lon + 45) * Math.PI) / 180;
+	return [from * Math.sin(turn), -from * Math.cos(turn)];
 }
 
-/**
- * All within the ice's edge. The source gives the edge as lines from shore to shore; they are joined
- * across the land between, which is drawn over the ice. On the plate it is a strip along the top.
- */
-export function iceWithin(edge: Position[][]): Polygon {
-	const parts = edge
-		.map((line) => line.map(fromPolar))
-		// A bay of the Canadian mainland, apart from the rest.
-		.filter((line) => Math.max(...line.map(([, lat]) => lat)) > 70.5)
-		.map((line) => {
-			const east = line.at(-1)![0] - line[0]![0];
-			return (Math.abs(east) > 180 ? -east : east) < 0 ? line.toReversed() : line;
-		});
-	/** From the date line eastwards: the line that crosses it is cut there. */
-	const pieces: Position[][] = [];
-	for (const line of parts) {
-		const cut = line.findIndex(([lon], i) => i > 0 && Math.abs(lon - line[i - 1]![0]) > 180);
-		if (cut < 0) pieces.push(line);
-		else {
-			const [[a, south], [b, north]] = [line[cut - 1]!, line[cut]!];
-			const lat = south + ((north - south) * (180 - a)) / (b + 360 - a);
-			pieces.push([...line.slice(0, cut), [180, lat]], [[-180, lat], ...line.slice(cut)]);
+/** A September of the Sea Ice Index, whose rings are in metres, on the reconstruction's grid. */
+export function gridded(rings: Position[][], land: September): September {
+	const out = new Uint8Array(land.length);
+	const boxes = rings.map((ring) => {
+		const ys = ring.map(([, y]) => y!);
+		return { ring, low: Math.min(...ys), high: Math.max(...ys) };
+	});
+	for (let row = 0; row < ROWS; row++)
+		for (let column = 0; column < COLUMNS; column++) {
+			const i = row * COLUMNS + column;
+			if (land[i] === LAND) {
+				out[i] = LAND;
+				continue;
+			}
+			const [x, y] = toPolar((column + 0.5) * STEP, 90 - (row + 0.5) * STEP);
+			let odd = false;
+			for (const { ring, low, high } of boxes) {
+				if (y < low || y > high) continue;
+				for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+					const [[xa, ya], [xb, yb]] = [ring[a] as [number, number], ring[b] as [number, number]];
+					if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) odd = !odd;
+				}
+			}
+			out[i] = odd ? 100 : 0;
 		}
+	return out;
+}
+
+/** The cells beside one: round the world, but not over the pole. */
+const beside = (i: number) => {
+	const [row, column] = [Math.floor(i / COLUMNS), i % COLUMNS];
+	const at = (r: number, c: number) => r * COLUMNS + ((c + COLUMNS) % COLUMNS);
+	return [
+		at(row, column - 1),
+		at(row, column + 1),
+		...(row > 0 ? [at(row - 1, column)] : []),
+		...(row < ROWS - 1 ? [at(row + 1, column)] : [])
+	];
+};
+
+/** Where ice was in half of these Septembers or more. On the plate it is a strip along the top. */
+export function usualIce(years: September[]): MultiPolygon {
+	const land = years[0]!;
+	let share = new Float64Array(land.length);
+	for (const year of years)
+		year.forEach((v, i) => {
+			if (v !== LAND && v >= ICE) share[i]! += 1 / years.length;
+		});
+	// Land takes on the sea around it, so that the edge runs on under it, where it isn't seen.
+	const known = new Uint8Array(land.map((v) => +(v !== LAND)));
+	for (let left = known.filter((k) => !k).length; left > 0;) {
+		const found: [number, number][] = [];
+		known.forEach((k, i) => {
+			if (k) return;
+			const near = beside(i).filter((n) => known[n]);
+			if (near.length) found.push([i, near.reduce((sum, n) => sum + share[n]!, 0) / near.length]);
+		});
+		if (!found.length) break;
+		for (const [i, v] of found) [share[i], known[i]] = [v, 1];
+		left -= found.length;
 	}
-	const south = pieces.toSorted((a, b) => a[0]![0]! - b[0]![0]!).flat();
-	if (south[0]![0] !== -180 || south.at(-1)![0] !== 180)
-		throw new Error('the edge of the ice does not go round the pole');
-	return { type: 'Polygon', coordinates: [[...south, [180, 90], [-180, 90], south[0]!]] };
+	for (let pass = 0; pass < 3; pass++)
+		share = share.map((v, i) => {
+			const near = beside(i);
+			return (v + near.reduce((sum, n) => sum + share[n]!, 0)) / (near.length + 1);
+		});
+	// A column more on either side and a row more on top, for the shape to reach the edges of the map.
+	const [width, height] = [COLUMNS + 2, ROWS + 1];
+	const values = Array.from({ length: width * height }, (_, i) => {
+		const [row, column] = [Math.max(0, Math.floor(i / width) - 1), (i % width) - 1];
+		return share[row * COLUMNS + ((column + COLUMNS / 2 + COLUMNS) % COLUMNS)]!;
+	});
+	const [shape] = contours().size([width, height]).thresholds([0.5])(values);
+	const place = ([x, y]: Position): Position => [
+		Math.min(180, Math.max(-180, (x! - 1) * STEP - 180)),
+		Math.min(90, 90 - (y! - 1) * STEP)
+	];
+	const area = (ring: Position[]) =>
+		Math.abs(
+			ring.reduce((sum, [x, y], i) => {
+				const [nx, ny] = ring[(i + 1) % ring.length]!;
+				return sum + x! * ny! - nx! * y!;
+			}, 0)
+		) / 2;
+	return {
+		type: 'MultiPolygon',
+		coordinates: shape!.coordinates
+			.map((rings) =>
+				rings
+					.map((ring) =>
+						ring.map(place).filter(([x, y], i, all) => {
+							const last = all[i - 1];
+							return !last || last[0] !== x || last[1] !== y;
+						})
+					)
+					.filter((ring) => ring.length > 3 && area(ring) > LEAST)
+			)
+			.filter((rings) => rings.length)
+	};
+}
+
+export interface Decade {
+	from: Year;
+	to: Year;
+	shape: MultiPolygon;
+}
+
+/** By decade, the last to the last year there is. */
+export function iceByDecade(septembers: Map<Year, September>): Decade[] {
+	return [...Map.groupBy(septembers, ([year]) => Math.floor(year / 10) * 10)]
+		.toSorted(([a], [b]) => a - b)
+		.map(([from, years]) => ({ from, to: from + 9, shape: usualIce(years.map(([, s]) => s)) }));
 }

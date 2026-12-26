@@ -49,7 +49,8 @@
 	--mono:
 		'IBM Plex Sans', 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--badge-l: 0.5;
-	--ice: #d6edf6;
+	--ice: #fbfeff;
+	--water: #c3d9ea;
 	--badge-c: 0.19;
 	/* Currency-coloured text on the result panel: dark enough for AA on --result-bg. */
 	--cur-text-l: 0.42;
@@ -88,7 +89,8 @@
 		--shadow: 4px 4px 0 #4a463b;
 		--shadow-pop: 6px 6px 0 #0a0907;
 		--badge-l: 0.46;
-		--ice: #565d6b;
+		--ice: #8996a6;
+		--water: #22384b;
 		--badge-c: 0.11;
 		--cur-text-l: 0.79;
 		--result-bg: #1f1d19;
@@ -125,7 +127,8 @@
 	--shadow: 4px 4px 0 #4a463b;
 	--shadow-pop: 6px 6px 0 #0a0907;
 	--badge-l: 0.46;
-	--ice: #565d6b;
+	--ice: #8996a6;
+	--water: #22384b;
 	--badge-c: 0.11;
 	--cur-text-l: 0.79;
 	--result-bg: #1f1d19;

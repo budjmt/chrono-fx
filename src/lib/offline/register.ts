@@ -3,9 +3,22 @@ import { DATA_CACHE, fetchFile, fileFor, fileUrl, storedFiles, type PackFile } f
 
 let registration: ServiceWorkerRegistration | undefined;
 
-/** `base` is the site's root, ending in a slash. */
-export async function register(base: string): Promise<void> {
+/** `base` is the site's root, ending in a slash. `ready`: a newer build is here, and waits to be used. */
+export async function register(base: string, ready: () => void): Promise<void> {
 	registration = await navigator.serviceWorker.register(`${base}service-worker.js`);
+	const found = registration;
+	// Not the first worker of all, which no page is waiting for.
+	const tell = () => {
+		if (found.waiting && navigator.serviceWorker.controller) ready();
+	};
+	tell();
+	found.addEventListener('updatefound', () =>
+		found.installing?.addEventListener('statechange', tell)
+	);
+	// A page left open for days looks for one when it is come back to.
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'visible') found.update().catch(() => {});
+	});
 	await navigator.serviceWorker.ready;
 	await keepLoaded(base);
 }

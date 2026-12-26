@@ -186,13 +186,33 @@ it('has each colony’s borders of the year', () => {
 	expect(holds('Georgia (America)', 1785, alabama!)).toBe(false); // claimed, but in no county
 });
 
-it('has sea ice round the North Pole, and none off Iceland', () => {
-	const [ice] = shapesOf(new Levels(read('today')), 'ice', 't');
-	for (const lon of [-179, -150, -60, 0, 60, 150, 179])
-		expect(ice!.contains([lon, 87]), String(lon)).toBe(true);
-	expect(ice!.contains([-18, 67])).toBe(false);
-	// NSIDC has a median of about 6.4 million km² for September; with the land it is joined across, more.
-	const area = ice!.area * 6371 ** 2;
-	expect(area).toBeGreaterThan(6e6);
-	expect(area).toBeLessThan(9e6);
+it('has the Arctic’s sea ice of each decade, less of it now', () => {
+	const ice = shapesOf(new Levels(read('today')), 'ice', 't');
+	expect(ice.map((s) => s.from)).toEqual(Array.from({ length: 18 }, (_, i) => 1850 + 10 * i));
+	const of = (year: number) => ice.find((s) => s.from <= year && year <= s.to)!;
+	for (const year of [1850, 1920, 1985, 2026]) {
+		for (const lon of [-150, -60, 0, 60, 150])
+			expect(of(year).contains([lon, 87]), `${year} ${lon}`).toBe(true);
+		expect(of(year).contains([-18, 64])).toBe(false);
+	}
+	// North of Alaska: ice every summer once, open sea in most now.
+	expect(of(1985).contains([-160, 74])).toBe(true);
+	expect(of(2024).contains([-160, 74])).toBe(false);
+	expect(of(2024).area).toBeLessThan(0.75 * of(1985).area);
+});
+
+it('draws no empire over its colonies', () => {
+	const states = shapesOf(new Levels(read('1500')), 'states', 'h');
+	for (const [year, at] of [
+		[1700, [-77.4, 37.5]],
+		[1770, [-78.5, 38]],
+		[1770, [-74.8, 40.2]],
+		[1785, [-80.8, 34]]
+	] as [number, [number, number]][]) {
+		const over = states.filter((s) => s.from <= year && year <= s.to && s.contains(at));
+		expect(
+			over.map((s) => s.ref),
+			`${year} ${at}`
+		).toHaveLength(1);
+	}
 });

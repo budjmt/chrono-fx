@@ -72,7 +72,7 @@ const PORTUGAL = ['Kingdom of Portugal'];
 
 /**
  * States whose borders stand in for a place that had none of its own that year: a province of an
- * empire, by the state it had been. Only ever hatched, never as the state whose money it was.
+ * empire, by the state it had been. Only ever dotted, never as the state whose money it was.
  */
 export const BORDERS_OF: Record<CurrencyId, string[]> = {
 	// Roman Egypt, by the kingdom it was made from in 30 BCE.
@@ -297,6 +297,34 @@ export const STATES: Record<CurrencyId, string[]> = {
 	'X-SCC': ['South Carolina'],
 	'X-VAC': ['Virginia'],
 	'X-VAT': ['Virginia'],
+	// States of their time, not today's countries
+	'X-CNW': [
+		'Han Dynasty',
+		'Xin Dynasty',
+		'Cao Wei',
+		'Western Jin',
+		'Northern Wei',
+		'Sui Dynasty',
+		'Tang Dynasty',
+		'Northern Song',
+		'Southern Song',
+		'Yuan Dynasty',
+		'Ming Dynasty',
+		'Qing Dynasty'
+	],
+	'X-XSD': ['Crown of Castile', 'Kingdom of Spain', 'Spanish Empire'],
+	'X-SER': ['Kingdom of Sweden'],
+	'X-MAM': ['Sharifian Empire'],
+	'X-MAR': ['Sharifian Empire'],
+	'X-ARF': ['Argentine Confederation', 'Argentine Republic'],
+	MXP: [
+		'First Mexican Empire',
+		'Federated Republic of Mexico',
+		'Centralist Republic of Mexico',
+		'Second Federal Republic of Mexico',
+		'Second Mexican Empire',
+		'Mexico'
+	],
 	// Wampum: New England, New Netherland and New York
 	'X-USW': ['Massachusetts', 'Connecticut', 'Rhode Island', 'New Netherland', 'New York']
 };

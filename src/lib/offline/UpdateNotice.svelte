@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { update } from './update.svelte.js';
 
-	/** Shown when the site has been updated under an open page (docs/spec.md U7). */
+	/** Shown when the site has been updated under an open page, or can be (docs/spec.md U7). */
 	let busy = $state(false);
 </script>
 
-{#if update.outdated}
+{#if update.outdated || update.ready}
 	<p class="update" role="status">
-		<span>ChronoFX has been updated since you opened this page. Load it again to go on.</span>
+		<span>
+			{update.outdated
+				? 'ChronoFX has been updated since you opened this page. Load it again to go on.'
+				: 'A new version of ChronoFX is ready.'}
+		</span>
 		<button
 			type="button"
 			disabled={busy}

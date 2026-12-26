@@ -48,8 +48,36 @@ const RUPERT: Part[] = [
 	['CA-QC', [-80, 50.5, -68, 63]],
 	['CA-NU', [-102, 60, -86, 66]]
 ];
+export const JAVA = 'X-JAVA';
+export const MESOAMERICA = 'X-MESOAMERICA';
+export const NORTHERN_IRELAND = 'X-NIR';
+/** Parts of today's countries larger than Natural Earth's provinces, by the names it groups them under. */
+export const GROUPED: Record<
+	string,
+	[country: string, by: 'region' | 'geonunit', names: string[]]
+> = {
+	'X-TUSCANY': ['IT', 'region', ['Toscana']],
+	'X-SICILY': ['IT', 'region', ['Sicily']],
+	'X-LOMBARDY-VENETIA': ['IT', 'region', ['Lombardia', 'Veneto']],
+	'X-NAPLES': [
+		'IT',
+		'region',
+		['Campania', 'Apulia', 'Basilicata', 'Calabria', 'Abruzzo', 'Molise']
+	],
+	'X-CATALONIA': ['ES', 'region', ['Cataluña']],
+	'X-VALENCIA': ['ES', 'region', ['Valenciana']],
+	'X-BALEARICS': ['ES', 'region', ['Islas Baleares']],
+	'X-AZORES': ['PT', 'geonunit', ['Azores']],
+	[NORTHERN_IRELAND]: ['GB', 'geonunit', ['Northern Ireland']]
+};
 /** The app's own areas put together from today's provinces and states, or parts of them. */
 export const COMPOSED: Record<string, Part[]> = {
+	[JAVA]: [['ID-JK'], ['ID-BT'], ['ID-JB'], ['ID-JT'], ['ID-YO'], ['ID-JI']],
+	// Mexico south of the deserts
+	[MESOAMERICA]: [
+		...['MX-MIC', 'MX-COL', 'MX-GRO', 'MX-MEX', 'MX-DIF', 'MX-MOR', 'MX-QUE', 'MX-HID', 'MX-TLA'],
+		...['MX-PUE', 'MX-VER', 'MX-OAX', 'MX-TAB', 'MX-CHP', 'MX-CAM', 'MX-YUC', 'MX-ROO']
+	].map((code): Part => [code]),
 	[RUPERTS_LAND]: RUPERT,
 	[FORMER_RUPERTS_LAND]: RUPERT,
 	[NORTH_WEST]: [['CA-AB', [-121, 53.5, -109, 61]], ['CA-NT', [-137, 59, -101, 70]], ['CA-YT']],
@@ -310,6 +338,44 @@ export const CURRENCY_STATES: Record<CurrencyId, StateCode[]> = {
 
 /** The part of today's country that a currency was the money of, by ISO 3166-2. */
 export const REGIONS: Record<CurrencyId, string[]> = {
+	// Towns and small states, by the province or land of today that has them: they were first shown all over
+	// Italy, Germany, Spain or India (the user, 2026-12-26). The places are those of overrides.ts.
+	'X-CHG': ['CH-GE'],
+	'X-CHR': ['CH-GE'],
+	'X-CHZ': ['CH-ZH'],
+	'X-DEA': ['DE-NW'], // Cologne
+	'X-DEB': ['DE-HB'],
+	'X-DEF': ['DE-HE'], // Frankfurt
+	'X-DEH': ['DE-HH'],
+	'X-DEL': ['DE-SH'], // Lübeck
+	'X-ESB': ['X-CATALONIA'],
+	'X-ESV': ['X-VALENCIA'],
+	'X-ESY': ['X-BALEARICS'],
+	'X-ETS': ['ET-AM'], // Gondar
+	'X-IDV': [JAVA],
+	'X-INB': ['IN-GJ'], // Kutch
+	'X-INC': ['IN-GJ'],
+	'X-IND': ['IN-DL'],
+	'X-INF': ['IN-PY'],
+	'X-INH': ['IN-TN'], // Madras
+	'X-INO': ['IN-TG'], // Hyderabad
+	'X-INP': ['IN-GA'],
+	'X-INQ': ['IN-TN'], // Arcot
+	'X-INS': ['IN-GJ'], // Baroda
+	'X-INW': ['IN-WB'],
+	'X-ITB': ['IT-LU'],
+	'X-ITF': ['IT-LU'],
+	'X-ITO': ['X-SICILY'],
+	'X-ITQ': ['X-NAPLES'],
+	'X-ITT': ['X-TUSCANY'],
+	'X-ITU': ['IT-LU'],
+	'X-ITV': ['X-LOMBARDY-VENETIA'],
+	'X-MXC': [MESOAMERICA],
+	'X-MYN': ['MY-12'],
+	'X-PTI': ['X-AZORES'],
+	'X-SKD': ['MY-13'],
+	'X-XTF': ['X-TUSCANY'],
+	'X-ZAR': ['ZA-WC', 'ZA-NC', 'ZA-EC'], // the Cape Colony
 	'X-AUC': ['AU-NSW'],
 	'X-BCD': ['CA-BC'],
 	// Not the north of today's provinces, which was the Hudson's Bay Company's to 1870.
@@ -332,6 +398,21 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 
 /** Names of those parts that differ from Natural Earth's: usual English ones, and the app's own for Tibet (R-119). */
 export const REGION_NAMES: Record<string, string> = {
+	'X-TUSCANY': 'Tuscany',
+	'X-SICILY': 'Sicily',
+	'X-LOMBARDY-VENETIA': 'Lombardy and Veneto',
+	'X-NAPLES': 'Southern Italy',
+	'X-CATALONIA': 'Catalonia',
+	'X-VALENCIA': 'Valencia',
+	'X-BALEARICS': 'Balearic Islands',
+	'X-AZORES': 'Azores',
+	[NORTHERN_IRELAND]: 'Northern Ireland',
+	[JAVA]: 'Java',
+	[MESOAMERICA]: 'Southern Mexico',
+	'CH-GE': 'Geneva',
+	'CH-ZH': 'Zurich',
+	'DE-NW': 'North Rhine-Westphalia',
+	'DE-HE': 'Hesse',
 	'CN-NM': 'Inner Mongolia',
 	'CN-XZ': 'Tibet',
 	[GOLAN]: 'Golan Heights',
@@ -435,6 +516,21 @@ export const ALSO: Record<
 	CurrencyId,
 	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
 > = {
+	// The whole island, which today's Ireland isn't
+	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
+	'X-IEO': [[`r:${NORTHERN_IRELAND}`, 1460, 1825, true]],
+	'X-INW': [['t:BD', 1669, 1860, true]],
+	'X-MXC': (['GT', 'BZ', 'SV', 'HN', 'NI'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`t:${c}`,
+		-399,
+		1821,
+		true
+	]),
+	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
+	CAD: [
+		[`r:${SOUTH_ONTARIO}`, 1858, 1870, true],
+		[`r:${SOUTH_QUEBEC}`, 1858, 1870, true]
+	],
 	// The company's monopoly was taken from Rupert's Land to the Pacific and the North-Western Territory
 	// in December 1821 (Wikipedia, “Rupert's Land”). The Columbia south of the 49th parallel went to the
 	// United States in 1846; British Columbia was a colony from 1858 (inferred to end it there). Fort
@@ -448,7 +544,7 @@ export const ALSO: Record<
 		[`r:${FORMER_RUPERTS_LAND}`, 1871, 1908, true]
 	],
 	// South Vietnam, the IMF's member before the country was united in 1976 (map-sdr.ts).
-	// Western Sahara is hatched, as for the dirham. Crimea is Ukraine's until 2014, then hatched: Ukraine
+	// Western Sahara is dotted, as for the dirham. Crimea is Ukraine's until 2014, then dotted: Ukraine
 	// and Russia are both members, and the hatching doesn't say whose it is. So with what Russia holds since.
 	XDR: [
 		['c:817', 1970, 1974],
@@ -477,12 +573,12 @@ export const ALSO: Record<
 	ILS: [[`r:${GOLAN}`, 1985, null]],
 	// Crimea by the money used there: the hryvnia to 2013 (CShapes, used to 2011, has it in Ukraine),
 	// the rouble from June 2014. Donetsk and Luhansk behind the line of before 2022: both from 2015,
-	// the rouble alone from 2023. The rest of what Russia holds: both, hatched, as the front moves and
+	// the rouble alone from 2023. The rest of what Russia holds: both, dotted, as the front moves and
 	// no border file has it (R-166; the user, 2026-12-25).
 	RUB: [
 		// Abkhazia and South Ossetia kept the rouble when Georgia left it in 1993 (map-names.ts).
 		[`r:${ABKHAZIA}`, 1998, null],
-		// Hatched to 2007: the Akhalgori district was under Georgia, with its money, until August 2008.
+		// Dotted to 2007: the Akhalgori district was under Georgia, with its money, until August 2008.
 		[`r:${SOUTH_OSSETIA}`, 1998, 2007, true],
 		[`r:${SOUTH_OSSETIA}`, 2008, null],
 		['r:UA-40', 2014, null],
@@ -537,7 +633,7 @@ export const ALSO: Record<
 	],
 
 	// ── Africa under colonial rule, to 1961 (R-166, 2026-12-25; quotations and gaps in its task) ──
-	// Solid: a law or a survey of the time makes it the money of the whole territory. Hatched: it was
+	// Solid: a law or a survey of the time makes it the money of the whole territory. Dotted: it was
 	// used somewhere within it, beside other money, or brought by an occupying army. A year without a
 	// source stays blank. “Handbook”: US Department of Commerce, Handbook of Foreign Currency and
 	// Exchange (1930). “Liganda”: liganda.ch, which lists each territory's ordinances.
@@ -752,8 +848,10 @@ export const MEMBERS: Record<
 	}
 };
 
-/** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't hatched over the whole. */
+/** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't dotted over the whole. */
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
+	'X-IEB': [['t:GB', 600, 1500]],
+	CAD: [['t:CA', 1858, 1870]],
 	MAD: [['t:EH', 2012, null]],
 	'X-MBV': [[`r:${RUPERTS_LAND}`, 1871, null]]
 };
@@ -784,6 +882,7 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-MBV': true,
 	'X-MYJ': true,
 	'X-USW': true, // wampum, beside other money
+	'X-XSD': true, // the Spanish dollar, beside local money
 	'X-XOP': true
 };
 

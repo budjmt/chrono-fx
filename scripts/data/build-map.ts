@@ -29,6 +29,7 @@ import {
 	CSHAPES,
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
+	GROUPED,
 	LEFT_OUT,
 	MEMBERS,
 	NOT_DISPUTED,
@@ -51,11 +52,12 @@ import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
 import { clipped, overTheShore } from './map-coast.js';
-import { colonies } from './map-colonies.js';
+import { colonies, withColonies } from './map-colonies.js';
 import { contested } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
-import { iceWithin } from './map-ice.js';
-import { readShapefile } from './shapefile.js';
+import { COLUMNS, gridded, iceByDecade, ROWS, type September } from './map-ice.js';
+import { readShapefile, unzipped } from './shapefile.js';
+import h5wasm, { type Dataset } from 'h5wasm/node';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -68,6 +70,8 @@ type Shape = Polygon | MultiPolygon;
 type Props = Record<string, string | number | null>;
 
 const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson';
+/** The Septembers after the reconstruction's last, 2017, from the Sea Ice Index. */
+const INDEXED: Year[] = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const FILES = {
 	cliopatria: {
 		name: 'cliopatria-v0.2.2.geojson.zip',
@@ -81,10 +85,17 @@ const FILES = {
 		name: 'US_AtlasHCB_Counties_Gen01.zip',
 		url: 'https://digital.newberry.org/ahcb/downloads/gis/US_AtlasHCB_Counties_Gen01.zip'
 	},
-	nsidc: {
-		name: 'median_extent_N_09_1981-2010_polyline_v4.0.zip',
-		url: 'https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/shapefiles/shp_median/median_extent_N_09_1981-2010_polyline_v4.0.zip'
+	sibt: {
+		name: 'G10010_SIBT1850_V2.zip',
+		url: 'https://noaadata.apps.nsidc.org/NOAA/G10010_V2/G10010_SIBT1850_V2.zip'
 	},
+	...Object.fromEntries(
+		INDEXED.map((year) => {
+			const name = `extent_N_${year}09_polygon_v4.0.zip`;
+			const at = 'https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/shapefiles/shp_extent';
+			return [`nsidc-${year}`, { name, url: `${at}/09_Sep/${name}` }];
+		})
+	),
 	...Object.fromEntries(
 		[
 			'ne_10m_admin_0_countries_iso',
@@ -146,6 +157,31 @@ function joined(shapes: Shape[]): MultiPolygon {
 		all: { type: 'GeometryCollection', geometries: shapes.map(wound) } as never
 	});
 	return merge(topo, (topo.objects.all as GeometryCollection).geometries as never);
+}
+
+/** Every September from 1850, on one grid. */
+async function septembers(): Promise<Map<Year, September>> {
+	const path = resolve(CACHE, 'sibt1850.nc');
+	const zip = await file('sibt');
+	if (refresh || !existsSync(path)) writeFileSync(path, unzipped(zip)('.nc'));
+	await h5wasm.ready;
+	const ice = new h5wasm.File(path, 'r').get('seaice_conc') as Dataset;
+	const out = new Map<Year, September>();
+	for (let month = 8; month < ice.shape![0]!; month += 12)
+		out.set(
+			1850 + (month - 8) / 12,
+			ice.slice([
+				[month, month + 1],
+				[0, ROWS],
+				[0, COLUMNS]
+			]) as September
+		);
+	const land = out.get(1850)!;
+	for (const year of INDEXED) {
+		const rings = readShapefile(await file(`nsidc-${year}`)).flatMap((r) => r.parts);
+		out.set(year, gridded(rings, land));
+	}
+	return out;
 }
 
 const extent = (list: number[]): [number, number] =>
@@ -235,14 +271,15 @@ async function main() {
 	const iso = features(await file('ne_10m_admin_0_countries_iso'));
 	const actual = features(await file('ne_10m_admin_0_countries'));
 	const disputed = features(await file('ne_10m_admin_0_disputed_areas'));
-	// The coarser file has the parts of nine large countries only; the other, Ukraine's.
+	// The coarser file has the parts of nine large countries only; the other, every country's.
+	const coarse = features(await file('ne_50m_admin_1_states_provinces')).filter(
+		(f) => !String(f.properties.iso_3166_2).startsWith('UA-')
+	);
+	const had = new Set(coarse.map((f) => f.properties.iso_3166_2));
+	const everyProvince = features(await file('ne_10m_admin_1_states_provinces'));
 	const provinces = [
-		...features(await file('ne_50m_admin_1_states_provinces')).filter(
-			(f) => !String(f.properties.iso_3166_2).startsWith('UA-')
-		),
-		...features(await file('ne_10m_admin_1_states_provinces')).filter((f) =>
-			String(f.properties.iso_3166_2).startsWith('UA-')
-		)
+		...coarse,
+		...everyProvince.filter((f) => !had.has(f.properties.iso_3166_2 ?? null))
 	];
 	const find = (list: Feature<Shape, Props>[], key: string, value: string) => {
 		const f = list.find((x) => x.properties[key] === value);
@@ -292,14 +329,23 @@ async function main() {
 			r,
 			OWN_AREAS[r]
 				? joined(OWN_AREAS[r].map(part))
-				: COMPOSED[r]
+				: GROUPED[r]
 					? joined(
-							COMPOSED[r].map(([code, within]) => {
-								const whole = find(provinces, 'iso_3166_2', code);
-								return within ? clipped(whole, within) : whole;
-							})
+							everyProvince
+								.filter(({ properties: p }) => {
+									const [country, by, names] = GROUPED[r]!;
+									return p.iso_a2 === country && names.includes(String(p[by]));
+								})
+								.map((f) => f.geometry)
 						)
-					: find(provinces, 'iso_3166_2', r)
+					: COMPOSED[r]
+						? joined(
+								COMPOSED[r].map(([code, within]) => {
+									const whole = find(provinces, 'iso_3166_2', code);
+									return within ? clipped(whole, within) : whole;
+								})
+							)
+						: find(provinces, 'iso_3166_2', r)
 		])
 	);
 
@@ -358,7 +404,7 @@ async function main() {
 	const settled = colonies(readShapefile(await file('newberry')));
 	const twice = settled.find((s) => polities.some((p) => p.name === s.name));
 	if (twice) throw new Error(`map-colonies.ts: Cliopatria has a ${twice.name} too`);
-	polities.push(...settled);
+	const past = withColonies(polities, settled);
 
 	// ── Which territories, and when ──────────────────────────────────────────
 	const { region } = require('cldr-core/supplemental/currencyData.json').supplemental
@@ -467,12 +513,12 @@ async function main() {
 		return places.get(place)!;
 	};
 	const missing = new Set<string>();
-	const byName = Map.groupBy(polities, (p) => p.name);
+	const byName = Map.groupBy(past, (p) => p.name);
 
 	/** `as`: in the borders of that year, not of this one. */
 	type Drawn = Map<ShapeRef, boolean | { as: Year }>;
 	/** The borders nearest in time of the states named, where there are none of the year. */
-	function nearest(names: string[], y: Year): { as: Year; held: typeof polities } | undefined {
+	function nearest(names: string[], y: Year): { as: Year; held: typeof past } | undefined {
 		const dated = names.flatMap((n) => byName.get(n) ?? []);
 		if (!dated.length) return undefined;
 		const nearestIn = (p: { from: Year; to: Year }) => Math.min(p.to, Math.max(p.from, y));
@@ -633,7 +679,7 @@ async function main() {
 		apart,
 		[
 			...states.map((s) => ({ ...s, ref: `c:${s.code}` as ShapeRef })),
-			...polities.map((p) => ({ ...p, ref: `h:${p.name}` as ShapeRef }))
+			...past.map((p) => ({ ...p, ref: `h:${p.name}` as ShapeRef }))
 		],
 		now
 	);
@@ -665,10 +711,10 @@ async function main() {
 					unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
 					lakes,
 					ice: [
-						{
-							shape: iceWithin(readShapefile(await file('nsidc')).flatMap((r) => r.parts)),
-							props: { id: 'Arctic sea ice' }
-						}
+						...iceByDecade(await septembers()).map(({ shape, from, to }) => ({
+							shape,
+							props: { id: 'Arctic sea ice', from, to }
+						}))
 					],
 					// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
 					disputed: disputed
@@ -715,7 +761,7 @@ async function main() {
 					(b ?? now) >= from
 			)
 		);
-	const reaching = overTheShore(polities, land);
+	const reaching = overTheShore(past, land);
 	for (const [name, from, to, detail] of eras)
 		save(
 			name,
@@ -842,9 +888,24 @@ function sources(): Source[] {
 				author: 'Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., & Windnagel, A. K.',
 				date: '2017',
 				title: 'Sea Ice Index',
-				detail: 'Version 4; median extent in September, 1981–2010',
+				detail: 'Version 4; extent in September, 2018–2026',
 				url: 'https://nsidc.org/data/g02135',
-				retrieved: retrieved('nsidc')
+				retrieved: retrieved('nsidc-2026')
+			}
+		},
+		{
+			id: 'sibt1850',
+			name: 'Arctic sea ice from 1850 (Walsh et al., NSIDC G10010)',
+			url: 'https://nsidc.org/data/g10010',
+			license: 'Free to use with citation',
+			ref: {
+				type: 'dataset',
+				author: 'Walsh, J. E., Chapman, W. L., Fetterer, F., & Stewart, J. S.',
+				date: '2019',
+				title: 'Gridded monthly sea ice extent and concentration, 1850 onward',
+				detail: 'Version 2; September, by decade',
+				url: 'https://nsidc.org/data/g10010',
+				retrieved: retrieved('sibt')
 			}
 		},
 		{

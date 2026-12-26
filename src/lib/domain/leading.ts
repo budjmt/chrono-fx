@@ -42,7 +42,7 @@ export const DIVIDED: ReadonlySet<string> = new Set([
 
 /**
  * The currencies a place is coloured by, the most telling first. `approximate`: used somewhere
- * within it, and where isn't known, so it has one colour, hatched.
+ * within it, and where isn't known, so it has one colour, dotted.
  */
 export function shownIn<T extends User>(
 	ref: string,

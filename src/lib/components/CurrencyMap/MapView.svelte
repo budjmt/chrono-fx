@@ -345,7 +345,7 @@
 	onclick={(e) => point(e, true)}
 ></canvas>
 <div class="swatches" bind:this={swatches} aria-hidden="true">
-	{#each ['sea', 'ice', 'land', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen'] as name (name)}
+	{#each ['sea', 'ice', 'land', 'state', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen'] as name (name)}
 		<i class={name} data-name={name}></i>
 	{/each}
 </div>
@@ -370,13 +370,16 @@
 		display: none;
 	}
 	.sea {
-		color: color-mix(in srgb, var(--tier-b) 9%, var(--surface));
+		color: var(--water);
 	}
 	.ice {
 		color: var(--ice);
 	}
 	.land {
 		color: var(--surface-2);
+	}
+	.state {
+		color: color-mix(in srgb, var(--text) 13%, var(--surface-2));
 	}
 	.grid {
 		color: color-mix(in srgb, var(--text) 16%, transparent);

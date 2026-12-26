@@ -245,11 +245,10 @@
 		background: var(--fill);
 	}
 	.key.part {
-		background: repeating-linear-gradient(
-			135deg,
-			var(--fill) 0 2px,
-			color-mix(in srgb, var(--fill) 35%, var(--surface-2)) 2px 5px
-		);
+		background:
+			radial-gradient(circle at 25% 25%, var(--fill) 1.1px, transparent 1.4px) 0 0 / 5px 5px,
+			radial-gradient(circle at 75% 75%, var(--fill) 1.1px, transparent 1.4px) 0 0 / 5px 5px,
+			color-mix(in srgb, var(--fill) 35%, var(--surface-2));
 	}
 	.none {
 		margin: 0;

@@ -28,7 +28,7 @@
 	import { territoryName } from '#lib/format/coverage.js';
 	import { whenIdle } from '#lib/stores/idle.js';
 	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
-	import { readEra, readMap, type Today } from './ahead.js';
+	import { prepareMap, readEra, readMap, type Today } from './ahead.js';
 	import type { Shape } from './borders.js';
 	import type { Label, Painted, Scene } from './draw.js';
 	import MapView from './MapView.svelte';
@@ -242,6 +242,17 @@
 			() => (failed = true)
 		);
 	});
+	/** So near the first or last year of a file of borders, the file beside it is made ready. */
+	const NEAR = 20;
+	$effect(() => {
+		if (!open || !map || !borders) return;
+		const now = year;
+		const beside = map.borders
+			.flatMap((b) => [b.from - 1, (b.to ?? NOW) + 1])
+			.find((y) => Math.abs(y - now) <= NEAR && y <= NOW && bordersFor(map!, y) !== era);
+		if (beside === undefined) return;
+		return whenIdle(() => void prepareMap(projection, beside).catch(() => {}));
+	});
 	/** Today's own are the borders of the time from 2012. */
 	const borders = $derived(
 		!era ? undefined : era.file === 'today' ? today?.territories : files[era.file]
@@ -407,7 +418,7 @@
 			...(layers.today && era?.file !== 'today' ? [...(today?.territories ?? [])] : [])
 				.sort(bySize)
 				.map((s) => ({ ...label(s, 'today'), text: place(s.ref.slice(2)) })),
-			{ text: 'Arctic sea ice', at: [-165, 79], area: 0.16, kind: 'state' }
+			{ text: 'Arctic sea ice', at: [-165, 79], area: 0.12, kind: 'state' }
 		];
 	});
 
@@ -462,10 +473,17 @@
 		}));
 	});
 
-	const scene = $derived.by((): Scene => ({
+	/** What was drawn last: it stays while another file of borders is read, or the map would go blank. */
+	let drawn: Scene | undefined;
+	const scene = $derived.by((): Scene => (borders || !drawn ? (drawn = sceneNow()) : drawn));
+	const sceneNow = (): Scene => ({
 		land: today ? [...today.territories, ...today.unassigned] : [],
 		lakes: today?.lakes ?? [],
-		ice: today?.ice ?? [],
+		ice: (today?.ice ?? []).filter(
+			(s) => s.from <= Math.max(year, ICE_FROM) && Math.max(year, ICE_FROM) <= s.to
+		),
+		iceKnown: year >= ICE_FROM,
+		states: ofTheYear.filter((s) => !users.has(s.ref) && s.ref !== 't:AQ'),
 		coast: today?.levels,
 		painted: layered,
 		time: layers.time ? ofTheYear : [],
@@ -476,18 +494,20 @@
 				: [],
 		labels,
 		chosen: here[0]
-	}));
+	});
+
+	/** The currencies of what was tapped on the map: the list beside it has those alone. */
+	const local = $derived.by(() => {
+		if (currency || shownAs !== 'map' || !picked.length) return undefined;
+		const found = hereNow.filter((p) => p.users.length);
+		if (!found.length) return undefined;
+		const ids = new Set(found.flatMap((p) => p.users.map((u) => u.currency.id)));
+		return { name: found[0]!.name, used: used.filter(([c]) => ids.has(c.id)) };
+	});
 
 	const projection = $derived(prefs.settings.mapProjection);
-	const source = $derived(map?.sources.find((s) => s.id === era?.source));
-	const modern = $derived(map?.sources.find((s) => s.id === 'natural-earth'));
-	/** The colonies of North America have borders from another source than the states around them. */
-	const colonial = $derived(
-		ofTheYear.some((s) => s.ref === 'h:Massachusetts')
-			? map?.sources.find((s) => s.id === 'newberry')
-			: undefined
-	);
-	const ice = $derived(map?.sources.find((s) => s.id === 'nsidc'));
+	/** The first year with a record of the sea ice. */
+	const ICE_FROM = 1850;
 	/** The years a currency was used in a place without a break, whichever file has its borders. */
 	function yearsHere(ref: ShapeRef) {
 		const runs = map && currency ? (map.areas[currency.id] ?? []) : [];
@@ -782,8 +802,26 @@
 							<button type="button" onclick={() => ondetails(currency.id)}>Details</button>
 						</div>
 					{:else}
-						<h3>{used.length} currencies in {formatYear(year)}</h3>
-						<p class="hint">Choose one to see it alone.</p>
+						<h3>
+							{#if local}{local.name} in {formatYear(year)}{:else}{used.length} currencies in {formatYear(
+									year
+								)}{/if}
+						</h3>
+						{#if local}
+							<div class="links">
+								<button type="button" onclick={() => (picked = [])}>
+									All {used.length} currencies
+								</button>
+							</div>
+						{:else}
+							<p class="hint">Choose one to see it alone, or a place on the map to see its own.</p>
+						{/if}
+						{#if year >= 1939 && year <= 1945 && shownAs === 'map'}
+							<p class="hint">
+								Most occupied countries keep their own borders in this source; Estonia, Latvia and
+								Lithuania are in the Soviet Union from 1940.
+							</p>
+						{/if}
 					{/if}
 				</div>
 
@@ -807,7 +845,7 @@
 									<li>
 										<i
 											class="key"
-											class:hatched={p.approximate}
+											class:dotted={p.approximate}
 											style:--fill={colour(currency)}
 											aria-hidden="true"
 										></i>
@@ -825,7 +863,7 @@
 						{/if}
 					{:else}
 						<ul class="all">
-							{#each used.slice(0, rows) as [c, areas] (c.id)}
+							{#each local?.used ?? used.slice(0, rows) as [c, areas] (c.id)}
 								<li>
 									<button type="button" onclick={() => choose(c.id)}>
 										<CurrencyIcon currency={c} view="inside" size="1.9rem" />
@@ -840,6 +878,17 @@
 											</small>
 										</span>
 									</button>
+									<button
+										type="button"
+										class="about"
+										title="Details of {c.name}"
+										aria-label="Details of {c.name}"
+										onclick={() => ondetails(c.id)}
+									>
+										<svg viewBox="0 0 20 20" aria-hidden="true">
+											<circle cx="10" cy="10" r="7.5" /><path d="M10 9v5M10 6.2v.1" />
+										</svg>
+									</button>
 								</li>
 							{/each}
 						</ul>
@@ -851,7 +900,7 @@
 				{#if shownAs !== 'map'}
 					<span><i class="key" aria-hidden="true"></i> used all over the place, or nearly</span>
 					<span>
-						<i class="key hatched" aria-hidden="true"></i> in a part of it, or somewhere within it
+						<i class="key dotted" aria-hidden="true"></i> in a part of it, or somewhere within it
 					</span>
 					<span>
 						{#if shownAs === 'timeline'}Outlined: in use in {formatYear(year)}.{/if} Rows are today’s
@@ -860,49 +909,44 @@
 				{:else}
 					<span><i class="key" aria-hidden="true"></i> used here</span>
 					<span>
-						<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders, often
-						today’s: those of the time aren’t known
+						<i class="key dotted" aria-hidden="true"></i> used somewhere within these borders, often today’s:
+						those of the time aren’t known
 					</span>
-					{#if scene.disputed.length}<span class="outlined">
-							<i class="edge disputed" aria-hidden="true"></i> disputed today, whatever its colour
-						</span>{/if}
+					<span class="outlined">
+						<i class="edge disputed" aria-hidden="true"></i> disputed today, whatever its colour
+					</span>
 				{/if}
 				{#if !currency && shownAs === 'map'}<span>
 						<b>+1</b> after a name: another currency was used there too
 					</span>
-					{#if year > PLAIN_TO}<span>
-							<i class="key several" aria-hidden="true"></i> several currencies in use
-						</span>{/if}
 					<span>
-						<i class="key none" aria-hidden="true"></i> no currency in the app’s data; often no state
-						in this source either
-					</span>{/if}
-				{#if year >= 1939 && year <= 1945}<span>
-						Most occupied countries keep their own borders in this source; Estonia, Latvia and
-						Lithuania are in the Soviet Union from 1940.
+						<i class="key several" aria-hidden="true"></i> several currencies in use, from {PLAIN_TO +
+							1}
+					</span>
+					<span>
+						<i class="key unlisted" aria-hidden="true"></i> a state whose money isn’t in the app’s data
+					</span>
+					<span>
+						<i class="key none" aria-hidden="true"></i> no state in this source either
 					</span>{/if}
 				<span class="source">
 					Colours show which money was used, not whose land it is, nor where every coin went.
 				</span>
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<span class="source">
-					Borders:
-					{#if source && source !== modern}
-						<a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
-						({source.license}),{/if}
-					{#if colonial}<a href={colonial.url} target="_blank" rel="noopener noreferrer">
-							{colonial.name}
-						</a>,{/if}
-					{#if modern}<a href={modern.url} target="_blank" rel="noopener noreferrer">
-							{modern.name}
-						</a>{/if}; simplified. The older a border, the rougher it is.
-					{#if ice}Arctic sea ice: a typical September of 1981–2010, whatever the year shown (<a
-							href={ice.url}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{ice.name}
-						</a>).{/if}
+					{#if map && shownAs === 'map'}
+						{#snippet from(id: string)}
+							{@const it = map!.sources.find((x) => x.id === id)}
+							{#if it}<a href={it.url} target="_blank" rel="noopener noreferrer">{it.name}</a>{/if}
+						{/snippet}
+						Borders before 1886: {@render from('cliopatria')} (CC BY 4.0), and for the thirteen colonies
+						{@render from('newberry')}; 1886–2011: {@render from('cshapes')} (CC BY-NC-SA 4.0); since,
+						and today’s: {@render from('natural-earth')}. Simplified; the older a border, the
+						rougher it is. Arctic sea ice: a typical September of each decade from the 1850s ({@render from(
+							'sibt1850'
+						)}, {@render from('nsidc')}); in earlier years that of the 1850s, paler, as nothing is
+						known of theirs.
+					{/if}
 				</span>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</footer>
@@ -1022,19 +1066,41 @@
 	}
 	/* Rows out of view aren't laid out. */
 	.all li {
+		display: flex;
+		align-items: center;
 		content-visibility: auto;
 		contain-intrinsic-size: auto 3.4rem;
 	}
-	.all button {
+	.all button:first-child {
+		flex: 1;
+		min-width: 0;
 		display: flex;
 		align-items: center;
 		gap: 0.55rem;
-		width: 100%;
 		padding: 0.35rem 0.25rem;
 		border: 0;
 		background: none;
 		text-align: left;
 		cursor: pointer;
+	}
+	.all .about {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+	.about svg {
+		width: 1.2rem;
+		height: 1.2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
 	}
 	.all button:hover {
 		background: var(--surface-2);
@@ -1048,12 +1114,16 @@
 		border: 1px solid var(--border);
 		background: var(--fill, var(--text-muted));
 	}
-	.key.hatched {
-		background: repeating-linear-gradient(
-			135deg,
-			var(--fill, var(--text-muted)) 0 2px,
-			color-mix(in srgb, var(--fill, var(--text-muted)) 35%, var(--surface-2)) 2px 5px
-		);
+	.key.dotted {
+		background:
+			radial-gradient(circle at 25% 25%, var(--fill, var(--text-muted)) 1.1px, transparent 1.4px) 0
+				0 / 5px 5px,
+			radial-gradient(circle at 75% 75%, var(--fill, var(--text-muted)) 1.1px, transparent 1.4px) 0
+				0 / 5px 5px,
+			color-mix(in srgb, var(--fill, var(--text-muted)) 35%, var(--surface-2));
+	}
+	.key.unlisted {
+		background: color-mix(in srgb, var(--text) 13%, var(--surface-2));
 	}
 	.key.none {
 		background: var(--surface-2);

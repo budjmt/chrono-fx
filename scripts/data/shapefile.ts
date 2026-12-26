@@ -9,7 +9,7 @@ export interface ShapeRecord {
 }
 
 /** The files in a zip archive, by the end of their names. */
-function unzipped(zip: Buffer): (ending: string) => Buffer {
+export function unzipped(zip: Buffer): (ending: string) => Buffer {
 	const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6]));
 	// Counted back from the end: the Newberry Library's archives give the wrong place for their index.
 	let entry = end - zip.readUInt32LE(end + 12);

@@ -5,6 +5,8 @@
 class Update {
 	/** The site has been updated, and this page can't load the data that goes with its code. */
 	outdated = $state(false);
+	/** A newer build is here: this page works, in the old one. */
+	ready = $state(false);
 	#worker: Promise<typeof import('./register.js')> | undefined;
 
 	/**
@@ -28,7 +30,7 @@ class Update {
 		const go = () => {
 			this.#worker = import('./register.js');
 			// Refused (a private window, storage blocked): the site works, online only.
-			this.#worker.then((w) => w.register(base)).catch(() => {});
+			this.#worker.then((w) => w.register(base, () => (this.ready = true))).catch(() => {});
 		};
 		if (document.readyState === 'complete') go();
 		else addEventListener('load', go, { once: true });

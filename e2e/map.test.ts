@@ -58,14 +58,14 @@ test('the map shows a currency where and when it was used', async ({ page }) => 
 
 	await setYear(dialog, '100 CE');
 	await expect(dialog.getByRole('heading', { name: 'currencies in 100 CE' })).toBeVisible();
-	await dialog.getByRole('button', { name: /Roman denarius/ }).click();
+	await dialog.getByRole('button', { name: /^Roman denarius/ }).click();
 	await expect(map).toHaveAccessibleName(
 		'Map of where the Roman denarius was used in 100 CE: Roman Empire'
 	);
 	// The names follow the year.
 	await dialog.getByRole('button', { name: 'All currencies' }).click();
 	await setYear(dialog, '1950');
-	await dialog.getByRole('button', { name: /Soviet Rouble/i }).click();
+	await dialog.getByRole('button', { name: /^Soviet Rouble/i }).click();
 	await expect(map).toHaveAccessibleName(/in 1950: Soviet Union$/);
 
 	// Its details, and back to the map from them, at the year it was left.
@@ -159,7 +159,7 @@ test('a chosen currency’s area is in the middle, though the map grows as its n
 		});
 	await setYear(dialog, '1955');
 	const before = (await map.boundingBox())!.height;
-	await dialog.getByRole('button', { name: /Tibetan srang/ }).click();
+	await dialog.getByRole('button', { name: /^Tibetan srang/ }).click();
 	await expect.poll(async () => (await map.boundingBox())!.height).toBeGreaterThan(before);
 	await still(map);
 	const chosen = await middle();
@@ -223,12 +223,12 @@ async function tap(map: Locator, at: [number, number]) {
 
 test('a tap finds the state of the year before today’s country @mobile', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
-	await setYear(dialog, '300 CE');
+	await setYear(dialog, '300 BCE');
 	await still(map);
-	await tap(map, [112, 34]);
+	await tap(map, [78, 24]);
 	const names = dialog.getByRole('status').getByRole('strong');
-	await expect(names.first()).toHaveText('Western Jin');
-	await expect(names.filter({ hasText: 'China (today)' })).toBeVisible();
+	await expect(names.first()).toHaveText('Maurya Empire');
+	await expect(names.filter({ hasText: 'India (today)' })).toBeVisible();
 });
 
 test('a disputed area says who administers and claims it @mobile', async ({ page }) => {
@@ -442,4 +442,33 @@ test.describe('reading ahead', () => {
 		await page.getByRole('dialog', { name: 'on the map' }).getByRole('application').waitFor();
 		expect(read).toContain('today');
 	});
+});
+
+test('the map keeps its size from year to year, and is never blank', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	const height = (await map.boundingBox())!.height;
+	// Each side of every change of border file, the war years, and the first disputes.
+	for (const year of ['2011', '2012', '2011', '1945', '1942', '1886', '1885', '1700', '1499']) {
+		await setYear(dialog, year);
+		expect((await map.boundingBox())!.height, year).toBe(height);
+	}
+	await setYear(dialog, '1499');
+	await still(map);
+});
+
+test('the list has the money of the place tapped, and leads to its details @mobile', async ({
+	page
+}) => {
+	const { dialog, map } = await openMap(page);
+	const rows = dialog.getByRole('button', { name: /^Details of / });
+	await expect(rows.nth(5)).toBeVisible();
+	await tap(map, [134, -25]);
+	await expect(dialog.getByRole('heading', { name: 'Australia in 2026' })).toBeVisible();
+	await expect(rows).toHaveCount(1);
+	await dialog.getByRole('button', { name: /^All \d+ currencies/ }).click();
+	await expect(rows.nth(5)).toBeVisible();
+	await tap(map, [134, -25]);
+	await dialog.getByRole('button', { name: 'Details of Australian Dollar' }).click();
+	await expect(page.getByRole('dialog').getByText('Australian Dollar').first()).toBeVisible();
+	await expect(dialog).toBeHidden();
 });

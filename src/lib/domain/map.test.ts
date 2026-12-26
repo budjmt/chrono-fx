@@ -124,7 +124,7 @@ describe('contested places (docs/sensitivities.md)', () => {
 			expect(refs('RUB', 2023)).toContain(ref);
 		}
 	});
-	it('hatches the regions of Ukraine that Russia has held in part since 2022 with both', () => {
+	it('dots the regions of Ukraine that Russia has held in part since 2022 with both', () => {
 		const regions = ['r:UA-09', 'r:UA-14', 'r:UA-23', 'r:UA-65'];
 		for (const id of ['UAH', 'RUB']) {
 			expect(refs(id, 2021).filter((r) => regions.includes(r))).toEqual([]);
@@ -167,7 +167,7 @@ describe('contested places (docs/sensitivities.md)', () => {
 		expect(lari(2010)).toBe(1);
 		expect(lari(2011)).toBeUndefined();
 	});
-	it('has the mark, then the euro in Kosovo, with the dinar hatched', () => {
+	it('has the mark, then the euro in Kosovo, with the dinar dotted', () => {
 		for (const [id, year] of [
 			['DEM', 2000],
 			['EUR', 2005],
@@ -210,7 +210,7 @@ describe('contested places (docs/sensitivities.md)', () => {
 		expect(refs('MAD', 1990)).toEqual(['c:600', 't:EH']);
 		expect(refs('IDR', 1990)).toEqual(['c:850', 't:TL']);
 	});
-	it('hatches Bosnia for the Yugoslav dinars its Serb-held areas used', () => {
+	it('dots Bosnia for the Yugoslav dinars its Serb-held areas used', () => {
 		for (const id of ['YUR', 'X-YUO'])
 			expect(map.areas[id]?.map((a) => [a[0], !!a[3]])).toEqual([
 				['c:345', false],
@@ -221,12 +221,12 @@ describe('contested places (docs/sensitivities.md)', () => {
 		expect(refs('YUM', 1999)).toEqual(['c:345', 't:XK']);
 		expect(refs('X-YUG', 1994)).toEqual(['c:345']);
 	});
-	it('hatches Bosnia for the Croatian money its Croat-held areas used', () => {
+	it('dots Bosnia for the Croatian money its Croat-held areas used', () => {
 		expect(areasAt(map, 'HRD', 1993)).toContainEqual(['c:346', 1992, 1994, 1]);
 		expect(areasAt(map, 'HRK', 1995)).toContainEqual(['c:346', 1994, 1998, 1]);
 		expect(refs('HRK', 1999)).toEqual(['c:344']);
 	});
-	it('hatches occupation money', () => {
+	it('dots occupation money', () => {
 		for (const id of ['X-IDJ', 'X-MYJ', 'X-XOP', 'X-PHJ', 'X-MMJ', 'X-CNM', 'X-CNJ'])
 			expect(areasAt(map, id, 1943).every((a) => a[3] === 1)).toBe(true);
 	});
@@ -239,19 +239,19 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 		const area = at(id, ref, year);
 		return !!area && !area[3];
 	};
-	const hatched = (id: string, ref: string, year: number) => at(id, ref, year)?.[3] === 1;
+	const dotted = (id: string, ref: string, year: number) => at(id, ref, year)?.[3] === 1;
 
 	it('has the franc in French Africa up to the CFA franc', () => {
 		// The nine colonies of West Africa and four of Equatorial Africa (US handbook, 1930).
 		for (const n of [432, 433, 434, 435, 436, 437, 438, 439, 481, 482, 483, 484])
 			expect(solid('X-FRR', `c:${n}`, 1930), String(n)).toBe(true);
-		expect(hatched('X-FRR', 'c:433', 1900)).toBe(true);
+		expect(dotted('X-FRR', 'c:433', 1900)).toBe(true);
 		for (const n of [432, 433, 434, 437, 438]) {
-			expect(hatched('X-FRR', `c:${n}`, 1906), String(n)).toBe(true);
+			expect(dotted('X-FRR', `c:${n}`, 1906), String(n)).toBe(true);
 			expect(solid('X-FRR', `c:${n}`, 1907), String(n)).toBe(true);
 		}
 		// Mauritania reckoned in cloth, and Niger was hardly held: only the survey of 1930 says so.
-		for (const n of [435, 436]) expect(hatched('X-FRR', `c:${n}`, 1929), String(n)).toBe(true);
+		for (const n of [435, 436]) expect(dotted('X-FRR', `c:${n}`, 1929), String(n)).toBe(true);
 		expect(at('X-FRR', 'c:481', 1916)).toBeUndefined(); // nothing earlier is sourced
 		expect(at('X-FRR', 'c:580', 1899)).toBeUndefined();
 		expect(solid('X-FRR', 'c:580', 1900)).toBe(true);
@@ -265,14 +265,14 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 	it('has the mark, then the occupiers’ money, in the German colonies', () => {
 		expect(solid('X-DEG', 'c:460', 1893)).toBe(true);
 		expect(solid('X-DEG', 'c:565', 1901)).toBe(true);
-		for (const id of ['X-FRR', 'X-XWP']) expect(hatched(id, 'c:460', 1916), id).toBe(true);
-		expect(hatched('X-FRR', 'c:470', 1916)).toBe(true);
+		for (const id of ['X-FRR', 'X-XWP']) expect(dotted(id, 'c:460', 1916), id).toBe(true);
+		expect(dotted('X-FRR', 'c:470', 1916)).toBe(true);
 		// From 1919 CShapes 460 is the British part of Togoland alone.
 		expect(at('X-FRR', 'c:460', 1919)).toBeUndefined();
 		expect(solid('X-XWP', 'c:460', 1919)).toBe(true);
 		expect(solid('X-FRR', 'c:471', 1921)).toBe(true);
 		expect(solid('X-XWP', 'c:462', 1930)).toBe(true);
-		expect(hatched('X-ZAP', 'c:565', 1918)).toBe(true);
+		expect(dotted('X-ZAP', 'c:565', 1918)).toBe(true);
 		expect(solid('X-ZAP', 'c:565', 1919)).toBe(true);
 	});
 	it('has South Africa’s money in the territories around it, and sterling in the Rhodesias', () => {
@@ -287,10 +287,10 @@ describe('colonies that used the ruling power’s money (R-166)', () => {
 			expect(refs('X-SRP', 1940)).toContain(`c:${n}`);
 		}
 	});
-	it('hatches the money of the occupations of Ethiopia and Eritrea', () => {
-		expect(hatched('ITL', 'c:530', 1938)).toBe(true);
-		expect(hatched('X-EAS', 'c:530', 1943)).toBe(true);
-		expect(hatched('X-EAS', 'c:531', 1950)).toBe(true);
+	it('dots the money of the occupations of Ethiopia and Eritrea', () => {
+		expect(dotted('ITL', 'c:530', 1938)).toBe(true);
+		expect(dotted('X-EAS', 'c:530', 1943)).toBe(true);
+		expect(dotted('X-EAS', 'c:531', 1950)).toBe(true);
 		expect(solid('ITL', 'c:531', 1930)).toBe(true);
 	});
 });
@@ -432,4 +432,20 @@ describe('the thirteen colonies', () => {
 		expect(refs('X-USW', 1650)).toContain('h:New Netherland');
 		expect(refs('X-USW', 1650)).not.toContain('t:US');
 	});
+});
+
+it('keeps the money of a town or a province to its own part of today’s country', () => {
+	for (const [id, year, ref] of [
+		['X-ITU', 1830, 'r:IT-LU'],
+		['X-DEH', 1700, 'r:DE-HH'],
+		['X-ESY', 1500, 'r:X-BALEARICS'],
+		['X-INP', 1750, 'r:IN-GA'],
+		['X-PTI', 1800, 'r:X-AZORES']
+	] as const) {
+		expect(refs(id, year), id).toEqual([ref]);
+		expect(rough(id, year), id).toBe(true);
+	}
+	expect(refs('X-IEB', 1200).sort()).toEqual(['r:X-NIR', 't:IE']);
+	expect(refs('CAD', 1860).sort()).toEqual(['r:X-ONTARIO-S', 'r:X-QUEBEC-S']);
+	expect(refs('MXP', 1870)).toEqual(['h:Mexico']);
 });

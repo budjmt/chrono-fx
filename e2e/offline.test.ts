@@ -210,6 +210,7 @@ test('a new build is used from the next load, whole, with the data kept offline 
 	const next = newBuild(site);
 	await updateWaiting(page);
 	expect(await build(page)).toBe(old);
+	await expect(page.getByText('A new version of ChronoFX is ready.')).toBeVisible();
 	await goOffline(page);
 	let loads = 0;
 	page.on('framenavigated', () => loads++);

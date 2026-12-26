@@ -134,6 +134,22 @@ export function united(rings: Position[][]): MultiPolygon {
 	);
 }
 
+/** A shape without what others cover, nor the slivers under `least` square degrees that leaves; none if nothing is left. */
+export function without(shape: Shape, others: Shape[], least: number): MultiPolygon | undefined {
+	const left = combine(
+		ClipType.ctDifference,
+		pathsOf(shape),
+		others.flatMap((o) => combine(ClipType.ctUnion, pathsOf(o), []))
+	).filter((path) => {
+		const area = clipper.Clipper.Area(path);
+		return area < 0 || area > least * UNIT ** 2;
+	});
+	return left.some((path) => clipper.Clipper.Area(path) > 0) ? shapeOf(left, []) : undefined;
+}
+
+/** Whether two shapes' boxes meet. */
+export const near = (a: Shape, b: Shape) => meet(boxOf(pathsOf(a)), boxOf(pathsOf(b)));
+
 /** The part of a shape within a box. */
 export function clipped(shape: Shape, [west, south, east, north]: Box): Shape {
 	const box = [

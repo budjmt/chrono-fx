@@ -27,7 +27,7 @@ describe('shownIn', () => {
 		return [shown.map((u) => u.currency.id).join(' '), approximate];
 	};
 
-	it('has one colour, hatched, where only the wider borders are known', () => {
+	it('has one colour, dotted, where only the wider borders are known', () => {
 		expect(ids('t:CN', [user('X-CNF', true), user('X-CNN', true)], 1942)).toEqual(['X-CNF', true]);
 	});
 
@@ -38,7 +38,7 @@ describe('shownIn', () => {
 		]);
 	});
 
-	it('hatches a contested place too when only one of its currencies is looked at', () => {
+	it('dots a contested place too when only one of its currencies is looked at', () => {
 		expect(ids('r:UA-23', [user('UAH', true)], 2024)).toEqual(['UAH', true]);
 	});
 

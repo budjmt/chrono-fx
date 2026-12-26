@@ -16,7 +16,7 @@ export interface Painted {
 	shape: Shape;
 	/** One colour for each currency used there; none where the chosen currency isn't used, but others are. */
 	colours: string[];
-	/** Used somewhere within these borders, which are of today or of another year: hatched. */
+	/** Used somewhere within these borders, which are of today or of another year: dotted. */
 	approximate: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
@@ -34,6 +34,8 @@ export interface Colours {
 	sea: string;
 	ice: string;
 	land: string;
+	/** Land of a state whose money the app doesn't have. */
+	state: string;
 	grid: string;
 	text: string;
 	halo: string;
@@ -47,8 +49,11 @@ export interface Scene {
 	land: Shape[];
 	/** Water within it, whatever is coloured around it. */
 	lakes: Shape[];
-	/** The Arctic's sea ice, under any land. */
+	/** The Arctic's sea ice, under any land; paler where it is another time's. */
 	ice: Shape[];
+	iceKnown: boolean;
+	/** States of the year without any money. */
+	states: Shape[];
 	/** The coast of this file's land. */
 	coast: Levels | undefined;
 	painted: Painted[];
@@ -74,60 +79,64 @@ export const isRing = (shape: Shape, projection: GeoProjection) =>
 export const RING = DOT + 2.5;
 
 const patterns = new Map<string, CanvasPattern | null>();
-/** A band's width in pixels, and a hatched line's with the gap after it: narrow ones shimmered. */
+/** A band's width in pixels: narrow ones shimmered as the map moved. */
 const BAND = 14;
-/** The light edge between two bands: without it, two colours nearly alike looked hatched. */
+/** The light edge between two bands, where two colours can be nearly alike. */
 const EDGE = 2.5;
-const LINE = 6;
-const GAP = 10;
-/** How strong the colour is between the lines: what is hatched is seen as one area, and moves calmly. */
+/** Dots stand this far apart, along either way of the grid they lie on, and are this large. */
+const APART = 15;
+const SPOT = 3.6;
+/** How strong the colour is between the dots: what is dotted is seen as one area, and moves calmly. */
 const BETWEEN = 0.35;
 /**
- * Diagonal stripes. Several currencies in one place have broad bands in full colour with a light edge between. A
- * place where only wider borders are known is hatched: lines of its one colour on a paler ground,
- * leaning the other way. They lie on the map, not on the screen: they start from `from`, a place on
- * it, and grow with it, to be drawn anew only when it is twice as large.
+ * Several currencies in one place have broad bands in full colour. A place where only wider borders
+ * are known has dots of its one colour on a paler ground, which looks like nothing else on the map.
+ * Either lies on the map, not on the screen: it starts from `from`, a place on it, and grows with it,
+ * to be drawn anew only when it is twice as large.
  */
-function stripes(
+function patterned(
 	ctx: CanvasRenderingContext2D,
 	colours: string[],
-	hatched: boolean,
+	dotted: boolean,
 	light: string,
 	ratio: number,
 	from: [number, number],
 	scale: number
 ) {
-	const key = [ratio, hatched, light, ...colours].join();
-	const size = hatched ? LINE + GAP : colours.length * BAND;
+	const key = [ratio, dotted, light, ...colours].join();
+	const size = dotted ? APART : colours.length * BAND;
 	if (!patterns.has(key)) {
 		const tile = document.createElement('canvas');
 		tile.width = tile.height = Math.round(size * ratio);
 		const t = tile.getContext('2d')!;
 		t.scale(tile.width / size, tile.width / size);
-		if (hatched) {
+		if (dotted) {
 			t.fillStyle = colours[0]!;
 			t.globalAlpha = BETWEEN;
 			t.fillRect(0, 0, size, size);
 			t.globalAlpha = 1;
-			t.transform(-1, 0, 0, 1, size, 0);
+			for (const at of [size / 4, (3 * size) / 4]) {
+				t.beginPath();
+				t.arc(at, at, SPOT, 0, 2 * Math.PI);
+				t.fill();
+			}
 		} else {
 			t.fillStyle = light;
 			t.fillRect(0, 0, size, size);
+			colours.forEach((colour, i) => {
+				t.fillStyle = colour;
+				// The band and its repeats, so that the tiles join.
+				for (const shift of [-size, 0, size]) {
+					const x = i * BAND + shift;
+					t.beginPath();
+					t.moveTo(x, 0);
+					t.lineTo(x + BAND - EDGE, 0);
+					t.lineTo(x + BAND - EDGE + size, size);
+					t.lineTo(x + size, size);
+					t.fill();
+				}
+			});
 		}
-		const width = hatched ? LINE : BAND - EDGE;
-		(hatched ? colours.slice(0, 1) : colours).forEach((colour, i) => {
-			t.fillStyle = colour;
-			// The stripe and its repeats, so that the tiles join.
-			for (const shift of [-size, 0, size]) {
-				const x = i * BAND + shift;
-				t.beginPath();
-				t.moveTo(x, 0);
-				t.lineTo(x + width, 0);
-				t.lineTo(x + width + size, size);
-				t.lineTo(x + size, size);
-				t.fill();
-			}
-		});
 		patterns.set(key, ctx.createPattern(tile, 'repeat'));
 	}
 	const pattern = patterns.get(key);
@@ -299,6 +308,8 @@ export function draw(
 	ctx.fillStyle = colours.land;
 	ctx.fill(together(scene.land));
 	ctx.globalCompositeOperation = 'source-atop';
+	ctx.fillStyle = colours.state;
+	ctx.fill(together(scene.states));
 
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
@@ -307,7 +318,7 @@ export function draw(
 	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
-		// Hatched over the land, not over the colour of a larger area around it.
+		// Dotted over the land, not over the colour of a larger area around it.
 		if (blank || approximate) {
 			ctx.fillStyle = colours.land;
 			ctx.fill(path);
@@ -316,7 +327,7 @@ export function draw(
 		const from = (globe && projection(shape.centre)) || [x, y];
 		const fill = () =>
 			approximate || fills.length > 1
-				? stripes(
+				? patterned(
 						ctx,
 						fills,
 						approximate,
@@ -365,10 +376,18 @@ export function draw(
 		0.5
 	);
 	ctx.fillStyle = colours.ice;
+	ctx.globalAlpha = scene.iceKnown ? 1 : 0.5;
 	ctx.fill(together(scene.ice));
+	ctx.globalAlpha = 1;
 	ctx.fillStyle = colours.sea;
 	ctx.fill(pathOf(SPHERE, () => SPHERE));
 	ctx.globalCompositeOperation = 'source-over';
+	// The world's own edge: the ice was hard to tell from the page around it.
+	line(
+		pathOf(SPHERE, () => SPHERE),
+		colours.grid,
+		1
+	);
 	const edge = scene.time.length ? colours.time : colours.grid;
 	if (shore) line(shore, edge, 0.7);
 	line(lakes, edge, 0.7);
