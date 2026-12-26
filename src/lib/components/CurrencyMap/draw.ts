@@ -16,7 +16,7 @@ export interface Painted {
 	shape: Shape;
 	/** One colour for each currency used there; none where the chosen currency isn't used, but others are. */
 	colours: string[];
-	/** Used somewhere within these borders, which are of today or of another year: pale. */
+	/** Used somewhere within these borders, which are of today or of another year: hatched. */
 	approximate: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
@@ -71,38 +71,56 @@ export const isRing = (shape: Shape, projection: GeoProjection) =>
 export const RING = DOT + 2.5;
 
 const patterns = new Map<string, CanvasPattern | null>();
-/** How strong the colour is where only wider borders are known. */
-const PALE = 0.5;
-/** A band's width in pixels: narrow ones shimmered as the map moved. */
-const BAND = 12;
+/** A band's width in pixels, and a hatched line's with the gap after it: narrow ones shimmered. */
+const BAND = 14;
+/** The light edge between two bands: without it, two colours nearly alike looked hatched. */
+const EDGE = 2.5;
+const LINE = 6;
+const GAP = 10;
+/** How strong the colour is between the lines: what is hatched is seen as one area, and moves calmly. */
+const BETWEEN = 0.35;
 /**
- * Broad diagonal bands, for several currencies in one place. They lie on the map, not on the screen:
- * they start from `from`, a place on it, and grow with it, to be drawn anew only when it is twice
- * as large.
+ * Diagonal stripes. Several currencies in one place have broad bands in full colour with a light edge between. A
+ * place where only wider borders are known is hatched: lines of its one colour on a paler ground,
+ * leaning the other way. They lie on the map, not on the screen: they start from `from`, a place on
+ * it, and grow with it, to be drawn anew only when it is twice as large.
  */
-function bands(
+function stripes(
 	ctx: CanvasRenderingContext2D,
 	colours: string[],
+	hatched: boolean,
+	light: string,
 	ratio: number,
 	from: [number, number],
 	scale: number
 ) {
-	const key = [ratio, ...colours].join();
-	const size = colours.length * BAND;
+	const key = [ratio, hatched, light, ...colours].join();
+	const size = hatched ? LINE + GAP : colours.length * BAND;
 	if (!patterns.has(key)) {
 		const tile = document.createElement('canvas');
 		tile.width = tile.height = Math.round(size * ratio);
 		const t = tile.getContext('2d')!;
 		t.scale(tile.width / size, tile.width / size);
-		colours.forEach((colour, i) => {
+		if (hatched) {
+			t.fillStyle = colours[0]!;
+			t.globalAlpha = BETWEEN;
+			t.fillRect(0, 0, size, size);
+			t.globalAlpha = 1;
+			t.transform(-1, 0, 0, 1, size, 0);
+		} else {
+			t.fillStyle = light;
+			t.fillRect(0, 0, size, size);
+		}
+		const width = hatched ? LINE : BAND - EDGE;
+		(hatched ? colours.slice(0, 1) : colours).forEach((colour, i) => {
 			t.fillStyle = colour;
-			// The band and its repeats, so that the tiles join.
+			// The stripe and its repeats, so that the tiles join.
 			for (const shift of [-size, 0, size]) {
 				const x = i * BAND + shift;
 				t.beginPath();
 				t.moveTo(x, 0);
-				t.lineTo(x + BAND, 0);
-				t.lineTo(x + BAND + size, size);
+				t.lineTo(x + width, 0);
+				t.lineTo(x + width + size, size);
 				t.lineTo(x + size, size);
 				t.fill();
 			}
@@ -111,9 +129,11 @@ function bands(
 	}
 	const pattern = patterns.get(key);
 	const grown = scale / 2 ** Math.round(Math.log2(scale));
+	// From a whole pixel of the screen: between two, every edge would blur and sharpen as it moved.
+	const start = (at: number) => Math.round((at % (size * grown)) * ratio) / ratio;
 	pattern?.setTransform(
 		new DOMMatrix()
-			.translate(from[0] % (size * grown), from[1] % (size * grown))
+			.translate(start(from[0]), start(from[1]))
 			.scale(grown * (size / Math.round(size * ratio)))
 	);
 	return pattern ?? colours[0]!;
@@ -284,7 +304,7 @@ export function draw(
 	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
-		// Pale over the land, not over the colour of a larger area around it.
+		// Hatched over the land, not over the colour of a larger area around it.
 		if (blank || approximate) {
 			ctx.fillStyle = colours.land;
 			ctx.fill(path);
@@ -292,13 +312,19 @@ export function draw(
 		if (!fills.length) continue;
 		const from = (globe && projection(shape.centre)) || [x, y];
 		const fill = () =>
-			fills.length > 1
-				? bands(ctx, fills, ratio, from as [number, number], projection.scale())
+			approximate || fills.length > 1
+				? stripes(
+						ctx,
+						fills,
+						approximate,
+						colours.halo,
+						ratio,
+						from as [number, number],
+						projection.scale()
+					)
 				: fills[0]!;
 		ctx.fillStyle = fill();
-		ctx.globalAlpha = approximate ? PALE : 1;
 		ctx.fill(path);
-		ctx.globalAlpha = 1;
 		if (time.has(shape)) {
 			line(path, colours.time, 0.9);
 			outlined.add(shape);
