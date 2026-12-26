@@ -372,6 +372,30 @@ test('a pencil that trembles still selects, and a drag does not', async ({ page 
 	await expect(here).toBeVisible();
 });
 
+test('the map has most of a tablet’s screen', async ({ page }) => {
+	for (const [width, height] of [
+		[1180, 820],
+		[820, 1180]
+	] as const) {
+		await page.setViewportSize({ width, height });
+		const { dialog, map } = await openMap(page);
+		const box = (await map.boundingBox())!;
+		expect((box.width * box.height) / (width * height)).toBeGreaterThan(0.5);
+		// The notes don't take its room.
+		await dialog.getByText('Sources and notes').click();
+		await expect(dialog.getByRole('link', { name: /Cliopatria/ })).toBeVisible();
+		expect((await map.boundingBox())!.height).toBeCloseTo(box.height, 0);
+	}
+});
+
+test('every projection draws the world', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByText('Map and borders').click();
+	const projection = dialog.getByRole('combobox', { name: /Projection/ });
+	for (const name of ['Natural Earth', 'Winkel Tripel', 'Mollweide', 'Gall–Peters', 'Plate carrée'])
+		await changes(map, () => projection.selectOption(name));
+});
+
 test('the map is as it was left when it is opened again', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await setYear(dialog, '1929');

@@ -11,7 +11,17 @@ import type { AmountStyle } from '#lib/format/currency.js';
 export type Extremes = 'names' | 'digits';
 export type Theme = 'system' | 'light' | 'dark';
 
-export const MAP_PROJECTIONS = ['equal-earth', 'globe', 'robinson', 'mercator'] as const;
+export const MAP_PROJECTIONS = [
+	'equal-earth',
+	'globe',
+	'natural-earth',
+	'robinson',
+	'winkel-tripel',
+	'mollweide',
+	'gall-peters',
+	'plate-carree',
+	'mercator'
+] as const;
 export type MapProjection = (typeof MAP_PROJECTIONS)[number];
 
 export interface Settings {

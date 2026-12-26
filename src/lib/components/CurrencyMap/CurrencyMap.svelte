@@ -917,47 +917,55 @@
 					</span>
 				{:else}
 					<span><i class="key" aria-hidden="true"></i> used here</span>
-					<span>
-						<i class="key dotted" aria-hidden="true"></i> used somewhere within these borders, often today’s:
-						those of the time aren’t known
-					</span>
+					<span><i class="key dotted" aria-hidden="true"></i> somewhere within these borders</span>
 					<span class="outlined">
-						<i class="edge disputed" aria-hidden="true"></i> in dispute that year, whatever its colour
+						<i class="edge disputed" aria-hidden="true"></i> in dispute
 					</span>
 				{/if}
-				{#if !currency && shownAs === 'map'}<span>
-						<b>+1</b> after a name: another currency was used there too
+				{#if !currency && shownAs === 'map'}
+					<span><i class="key several" aria-hidden="true"></i> several currencies</span>
+					<span><b>+1</b> one more there</span>
+					<span><i class="key unlisted" aria-hidden="true"></i> money not in the app</span>
+					<span><i class="key none" aria-hidden="true"></i> no state known</span>
+				{/if}
+				{#if map && shownAs === 'map'}
+					<details class="notes">
+						<summary>Sources and notes</summary>
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						<div>
+							{#snippet from(id: string)}
+								{@const it = map!.sources.find((x) => x.id === id)}
+								{#if it}<a href={it.url} target="_blank" rel="noopener noreferrer">
+										{it.name}
+									</a>{/if}
+							{/snippet}
+							<p>
+								Colours show which money was used, not whose land it is, nor where every coin went.
+								Dots: somewhere within these borders, often today’s, as those of the time aren’t
+								known. Dashes: in dispute that year, whatever its colour.
+							</p>
+							<p>
+								Where several currencies were in use, bands show them from {PLAIN_TO + 1}; before
+								that, +1 after a name says that there was one more. Darker grey is a state whose
+								money isn’t in the app’s data; the palest land has no state in this source either.
+							</p>
+							<p>
+								Borders before 1886: {@render from('cliopatria')} (CC BY 4.0), and for the thirteen colonies
+								{@render from('newberry')}; 1886–2011: {@render from('cshapes')} (CC BY-NC-SA 4.0); since,
+								and today’s: {@render from('natural-earth')}. Simplified; the older a border, the
+								rougher it is. Arctic sea ice: a typical September of each decade from the 1850s ({@render from(
+									'sibt1850'
+								)}, {@render from('nsidc')}); in earlier years that of the 1850s, paler, as nothing
+								is known of theirs.
+							</p>
+						</div>
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					</details>
+				{:else}
+					<span class="source">
+						Colours show which money was used, not whose land it is, nor where every coin went.
 					</span>
-					<span>
-						<i class="key several" aria-hidden="true"></i> several currencies in use, from {PLAIN_TO +
-							1}
-					</span>
-					<span>
-						<i class="key unlisted" aria-hidden="true"></i> a state whose money isn’t in the app’s data
-					</span>
-					<span>
-						<i class="key none" aria-hidden="true"></i> no state in this source either
-					</span>{/if}
-				<span class="source">
-					Colours show which money was used, not whose land it is, nor where every coin went.
-				</span>
-				<!-- eslint-disable svelte/no-navigation-without-resolve -->
-				<span class="source">
-					{#if map && shownAs === 'map'}
-						{#snippet from(id: string)}
-							{@const it = map!.sources.find((x) => x.id === id)}
-							{#if it}<a href={it.url} target="_blank" rel="noopener noreferrer">{it.name}</a>{/if}
-						{/snippet}
-						Borders before 1886: {@render from('cliopatria')} (CC BY 4.0), and for the thirteen colonies
-						{@render from('newberry')}; 1886–2011: {@render from('cshapes')} (CC BY-NC-SA 4.0); since,
-						and today’s: {@render from('natural-earth')}. Simplified; the older a border, the
-						rougher it is. Arctic sea ice: a typical September of each decade from the 1850s ({@render from(
-							'sibt1850'
-						)}, {@render from('nsidc')}); in earlier years that of the 1850s, paler, as nothing is
-						known of theirs.
-					{/if}
-				</span>
-				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				{/if}
 			</footer>
 		</div>
 	{/if}
@@ -1323,8 +1331,53 @@
 		display: inline-flex;
 		gap: 0.4rem;
 	}
-	/* A phone: the map first, then the year, then the lists, all scrolling together. */
-	@media (max-width: 50rem) {
+	/* Over the map, which keeps its size. */
+	.notes {
+		position: relative;
+		margin-left: auto;
+	}
+	.notes summary {
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.notes div {
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + 0.5rem);
+		z-index: 1;
+		width: min(36rem, calc(100vw - 4rem));
+		max-height: 60dvh;
+		overflow: auto;
+		padding: 0.7rem 0.9rem;
+		border: 1.5px solid var(--rule);
+		background: var(--surface);
+		box-shadow: var(--shadow-pop);
+	}
+	.notes p {
+		margin: 0;
+	}
+	.notes p + p {
+		margin-top: 0.5rem;
+	}
+	/* A tablet on its side, or a small window: the map before the lists beside it. */
+	@media (max-width: 80rem) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) 15rem;
+		}
+		.views {
+			padding-bottom: 0.4rem;
+		}
+		.time {
+			padding: 0.2rem 0;
+		}
+		footer {
+			gap: 0.15rem 0.8rem;
+			padding-top: 0.25rem;
+		}
+	}
+	/* A phone, or a tablet held upright: the map first, then the year, then the lists, all scrolling together. */
+	@media (max-width: 50rem), (max-width: 70rem) and (orientation: portrait) {
 		.layout {
 			display: flex;
 			flex-direction: column;
@@ -1333,7 +1386,7 @@
 		}
 		.stage {
 			flex: none;
-			height: min(62dvh, 100vw);
+			height: min(64dvh, 100vw);
 		}
 		.time {
 			padding: 0;
@@ -1354,6 +1407,19 @@
 		}
 		.list {
 			overflow: visible;
+		}
+		.notes {
+			margin-left: 0;
+		}
+		.notes[open] {
+			flex-basis: 100%;
+		}
+		.notes div {
+			position: static;
+			width: auto;
+			max-height: none;
+			margin-top: 0.4rem;
+			box-shadow: none;
 		}
 	}
 </style>

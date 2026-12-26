@@ -1,11 +1,13 @@
 import {
 	geoEqualEarth,
+	geoEquirectangular,
 	geoMercator,
+	geoNaturalEarth1,
 	geoOrthographic,
 	type GeoProjection,
 	type GeoStream
 } from 'd3-geo';
-import { geoRobinson } from 'd3-geo-projection';
+import { geoCylindricalEqualArea, geoMollweide, geoRobinson, geoWinkel3 } from 'd3-geo-projection';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 
 export const PROJECTIONS: {
@@ -22,10 +24,40 @@ export const PROJECTIONS: {
 	},
 	{ id: 'globe', label: 'Globe', hint: 'Drag to turn it', make: geoOrthographic },
 	{
+		id: 'natural-earth',
+		label: 'Natural Earth',
+		hint: 'A compromise with rounded corners, for maps of the whole world',
+		make: geoNaturalEarth1
+	},
+	{
 		id: 'robinson',
 		label: 'Robinson',
 		hint: 'A compromise between size and shape, common in atlases',
 		make: geoRobinson
+	},
+	{
+		id: 'winkel-tripel',
+		label: 'Winkel Tripel',
+		hint: 'A compromise that keeps distortion of size, shape and distance low',
+		make: geoWinkel3
+	},
+	{
+		id: 'mollweide',
+		label: 'Mollweide',
+		hint: 'True relative sizes in an oval; shapes lean near its edge',
+		make: geoMollweide
+	},
+	{
+		id: 'gall-peters',
+		label: 'Gall–Peters',
+		hint: 'True relative sizes in a rectangle; shapes are stretched',
+		make: () => geoCylindricalEqualArea().parallel(45)
+	},
+	{
+		id: 'plate-carree',
+		label: 'Plate carrée',
+		hint: 'Degrees as an even grid; land is wider the nearer the poles',
+		make: geoEquirectangular
 	},
 	{
 		id: 'mercator',

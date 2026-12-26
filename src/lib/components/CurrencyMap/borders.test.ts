@@ -6,7 +6,7 @@ import { feature } from 'topojson-client';
 import { filter, filterWeight, presimplify, simplify } from 'topojson-simplify';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { expect, it } from 'vitest';
-import { projectionAhead, straight } from './projections.js';
+import { PROJECTIONS, projectionAhead, straight } from './projections.js';
 import { DETAILS, Levels, shapesOf, type BorderFile, type BorderProps } from './borders.js';
 
 const read = (file: string) =>
@@ -135,7 +135,7 @@ it('keeps what reaches the date line on its own side of the world', () => {
 	const russia = shapesOf(new Levels(read('1500')), 'states', 'h').find(
 		(s) => s.ref === 'h:Tsardom of Russia' && s.from <= 1700 && 1700 <= s.to
 	)!;
-	for (const kind of ['equal-earth', 'robinson', 'mercator'] as const) {
+	for (const { id: kind } of PROJECTIONS.filter((p) => p.id !== 'globe')) {
 		const path = geoPath(straight(projectionAhead(kind, 100), kind));
 		// By rounding, a point of it may lie just past 180°.
 		const past = structuredClone(russia.outline);

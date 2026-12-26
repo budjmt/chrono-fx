@@ -134,6 +134,15 @@
 		height: calc(100dvh - 2rem);
 		max-height: calc(100dvh - 2rem);
 	}
+	/* A tablet or a phone: what fills it needs the room more than the page behind. */
+	@media (max-width: 80rem) {
+		dialog.fill {
+			width: calc(100vw - 1rem);
+			max-width: none;
+			height: calc(100dvh - 1rem);
+			max-height: none;
+		}
+	}
 	/* Clipped, not hidden: hidden can still be scrolled, by a focus, with no way to scroll back. */
 	.fill .body {
 		display: flex;
