@@ -62,7 +62,7 @@ export const isDot = (shape: Shape, projection: GeoProjection) =>
 
 /** A disputed area drawn as a ring, around the dot if there is one: but not every rock at every scale. */
 export const isRing = (shape: Shape, projection: GeoProjection) =>
-	isDot(shape, projection) && Math.sqrt(shape.part) * projection.scale() > 0.85;
+	isDot(shape, projection) && Math.sqrt(shape.part) * projection.scale() > 0.75;
 /** A ring's radius. */
 export const RING = DOT + 2.5;
 
