@@ -167,7 +167,6 @@
 		class:code={isCode}
 		class:drawn-sign={drawn}
 		class:measured={!!fit}
-		class:historical={currency.validTo !== undefined}
 		style:--hue={colourOf(currency).hue}
 		style:--chroma={colourOf(currency).chroma ?? 1}
 		style:--shade={colourOf(currency).shade}
@@ -245,17 +244,5 @@
 	}
 	.compact:not(.measured)::before {
 		font-size: calc(var(--size) * 0.6);
-	}
-	.historical {
-		background: repeating-linear-gradient(
-			-45deg,
-			oklch(var(--badge-l) calc(var(--badge-c) * 0.45 * var(--chroma, 1)) var(--hue)) 0 4px,
-			oklch(calc(var(--badge-l) - 0.06) calc(var(--badge-c) * 0.45 * var(--chroma, 1)) var(--hue))
-				4px 8px
-		);
-	}
-	.historical:not(.compact) {
-		outline: 1.5px dashed oklch(0.7 calc(var(--badge-c) * 0.5 * var(--chroma, 1)) var(--hue));
-		outline-offset: -3px;
 	}
 </style>
