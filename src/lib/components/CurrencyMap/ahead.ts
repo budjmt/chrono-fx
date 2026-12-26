@@ -6,6 +6,7 @@ import { idle } from '#lib/stores/idle.js';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { Levels, shapesOf, type Shape } from './borders.js';
 import { tracedAhead } from './draw.js';
+import { tilesOf } from './pieces.js';
 
 export interface Today {
 	territories: Shape[];
@@ -105,7 +106,6 @@ export async function prepareMap(kind: MapProjection, year: Year | undefined): P
 	}
 	await idle();
 	const { levels } = today;
-	const coast = () => levels.coast(0, 'territories', 'unassigned');
-	if (flat) tracedAhead(kind, 0, levels, coast);
-	else coast();
+	const tiles = tilesOf(levels.coast(0, 'territories', 'unassigned'));
+	if (flat) for (const tile of tiles) tracedAhead(kind, 0, tile, () => tile.lines);
 }

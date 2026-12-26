@@ -9,7 +9,7 @@ import {
 import type { MultiLineString } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
-import { dashes, within } from './pieces.js';
+import { dashes, tilesOf, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import { spots, turnOf } from './spots.js';
 
@@ -240,6 +240,43 @@ export function tracedAhead(
 	}
 	return path;
 }
+const flat = new Map<string, WeakMap<object, Box>>();
+/** Points taken along each side of a box, whose sides are curves on some maps. */
+const ALONG = 8;
+/** Where on a flat map a box of longitudes and latitudes lies, at a scale of 1 around the middle. */
+function placeOf(kind: MapProjection, of: object, [west, south, east, north]: Box): Box {
+	let boxes = flat.get(kind);
+	if (!boxes) flat.set(kind, (boxes = new WeakMap()));
+	let box = boxes.get(of);
+	if (!box) {
+		const project = projectionAhead(kind, 1);
+		// Mercator's poles are infinitely far away.
+		const lat = (y: number) => (kind === 'mercator' ? Math.min(85.05, Math.max(-85.05, y)) : y);
+		box = [Infinity, Infinity, -Infinity, -Infinity];
+		const add = (lon: number, y: number) => {
+			const at = project([Math.min(179.999, Math.max(-179.999, lon)), lat(y)])!;
+			box![0] = Math.min(box![0], at[0]);
+			box![1] = Math.min(box![1], at[1]);
+			box![2] = Math.max(box![2], at[0]);
+			box![3] = Math.max(box![3], at[1]);
+		};
+		for (let i = 0; i <= ALONG; i++) {
+			const [x, y] = [west + ((east - west) * i) / ALONG, south + ((north - south) * i) / ALONG];
+			add(x, south);
+			add(x, north);
+			add(west, y);
+			add(east, y);
+		}
+		// Widest at the equator, and highest at the middle meridian.
+		if (south < 0 && north > 0) for (const x of [west, east]) add(x, 0);
+		if (west < 0 && east > 0) for (const y of [south, north]) add(0, y);
+		const more = 0.02 * Math.max(box[2] - box[0], box[3] - box[1]);
+		box = [box[0] - more, box[1] - more, box[2] + more, box[3] + more];
+		boxes.set(of, box);
+	}
+	return box;
+}
+
 /** Only what d3 calls, which is there on a Path2D too. */
 const onPath = (path: Path2D) => path as unknown as CanvasRenderingContext2D;
 
@@ -277,26 +314,42 @@ export function draw(
 	const globe = kind === 'globe';
 	// The same while it moves: a coarser one changed every coast, and lost the small islands.
 	const level = levelFor((projection.scale() * Math.PI) / 180);
-	const view = viewOf(projection, width, height);
+	const view = globe ? viewOf(projection, width, height) : undefined;
 	const [lambda, phi] = projection.rotate();
 	/** On the globe: how far from its middle the corners of the view are, a line's width added. */
 	const across = (Math.hypot(width, height) / 2 + 5) / projection.scale();
 	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
 	const front: [number, number] = [-lambda, -phi];
+	const [x, y] = projection.translate();
+	/** Whether some of a box is on the screen of a flat map: by where it is drawn, as the edge of the world may be in view. */
+	const onScreen = (of: object, box: Box) => {
+		const at = placeOf(kind, of, box);
+		const k = projection.scale();
+		const near = 5;
+		return (
+			x + at[2] * k > -near &&
+			x + at[0] * k < width + near &&
+			y + at[3] * k > -near &&
+			y + at[1] * k < height + near
+		);
+	};
 	const seen = (s: Shape) =>
-		view ? s.meets(view) : !globe || geoDistance(s.centre, front) - s.reach < radius;
+		!globe
+			? onScreen(s, s.box)
+			: view
+				? s.meets(view)
+				: geoDistance(s.centre, front) - s.reach < radius;
 	const key = `${level} ${options.key}`;
 	if (traced.key !== key) traced = { key, paths: new Map() };
 	const { paths } = traced;
-	const [x, y] = projection.translate();
 	const placed = new DOMMatrix().translate(x, y).scale(projection.scale() / TRACED_AT[level]!);
 	const pathOf = (of: object, what: () => GeoPermissibleObjects | undefined): Path2D => {
 		let path = paths.get(of);
 		if (!path) {
 			paths.set(of, (path = new Path2D()));
-			if (of === SPHERE || of === GRATICULE)
+			if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
+			else if (of === SPHERE || of === GRATICULE)
 				geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
-			else if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
 			else {
 				const object = what();
 				if (object)
@@ -420,14 +473,27 @@ export function draw(
 		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
 	const { coast, chosen } = scene;
 	const lakes = together(scene.lakes);
-	const shore = coast && pathOf(coast, () => coast.coast(level, 'territories', 'unassigned'));
+	/** The coast on the screen, or what of it is by one shape: in tiles, as one long line took far longer to draw. */
+	const shoreBy = (shape?: Shape): Path2D[] => {
+		if (!coast) return [];
+		const whole = coast.coast(level, 'territories', 'unassigned');
+		if (globe) return [pathOf(coast, () => whole)];
+		const all: Path2D[] = [];
+		for (const tile of tilesOf(whole))
+			if ((!shape || shape.meets(tile.box)) && onScreen(tile, tile.box))
+				all.push(pathOf(tile, () => tile.lines));
+		return all;
+	};
+	const shore = shoreBy();
 	if (chosen) {
 		const path = outlineOf(chosen);
 		line(path, colours.chosen, 2.2);
-		if (shore) {
+		if (shore.length) {
 			ctx.save();
 			ctx.clip(path);
-			line(shore, colours.chosen, 4.4);
+			// Its pieces join without a gap.
+			ctx.lineCap = 'round';
+			for (const path of shoreBy(chosen)) line(path, colours.chosen, 4.4);
 			line(lakes, colours.chosen, 4.4);
 			ctx.restore();
 		}
@@ -457,7 +523,7 @@ export function draw(
 		1
 	);
 	const edge = scene.time.length ? colours.time : colours.grid;
-	if (shore) line(shore, edge, 0.7);
+	for (const path of shore) line(path, edge, 0.7);
 	line(lakes, edge, 0.7);
 
 	if (scene.today.length) line(dashed(scene.today, 5, 3), colours.today, 1);

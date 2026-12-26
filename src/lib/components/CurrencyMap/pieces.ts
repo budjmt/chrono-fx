@@ -1,5 +1,6 @@
 /** Outlines in pieces: dashes that lie on the land, and only what the globe shows of a shape. */
 import { geoDistance, type GeoPermissibleObjects } from 'd3-geo';
+import type { Box } from './borders.js';
 import type { Feature, Geometry, MultiLineString, MultiPolygon, Position } from 'geojson';
 
 /**
@@ -101,4 +102,34 @@ export function within(
 	if (geometry.type === 'MultiLineString')
 		return { type: 'MultiLineString', coordinates: piecesOf(geometry).filter(near) };
 	return object;
+}
+
+/** How large the squares of a coast are, in degrees. */
+const SQUARE = 10;
+export interface Tile {
+	lines: MultiLineString;
+	box: Box;
+}
+const tiled = new WeakMap<MultiLineString, Tile[]>();
+/** A coast by squares, so that only what is in view need be drawn: the world's took most of a frame. */
+export function tilesOf(coast: MultiLineString): Tile[] {
+	let tiles = tiled.get(coast);
+	if (!tiles) {
+		const squares = Map.groupBy(piecesOf(coast), (line) => {
+			const [x, y] = line[line.length >> 1] as [number, number];
+			return `${Math.floor(x / SQUARE)} ${Math.floor(y / SQUARE)}`;
+		});
+		tiles = [...squares.values()].map((coordinates) => {
+			const box: Box = [180, 90, -180, -90];
+			for (const [x, y] of coordinates.flat() as [number, number][]) {
+				box[0] = Math.min(box[0], x);
+				box[1] = Math.min(box[1], y);
+				box[2] = Math.max(box[2], x);
+				box[3] = Math.max(box[3], y);
+			}
+			return { lines: { type: 'MultiLineString', coordinates }, box };
+		});
+		tiled.set(coast, tiles);
+	}
+	return tiles;
 }
