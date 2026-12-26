@@ -49,7 +49,7 @@
 		codeNote,
 		subunitNote
 	} from '#lib/format/currency.js';
-	import { describeFailure } from '#lib/format/failure.js';
+	import { failureLater } from '#lib/format/failure-later.svelte.js';
 	import { multipleNote, multipleYears, unvaluedMultiple } from '#lib/format/multiples.js';
 	import {
 		editableAmount,
@@ -444,6 +444,7 @@
 				await prepareMap();
 			},
 			() => sourceNotes.load(),
+			() => failureLater.load(),
 			() => whyLater.load(),
 			loadNames,
 			() => glossaryParts.load(),
@@ -565,7 +566,7 @@
 			: monthWanted
 				? `There is no figure for the whole of ${formatYear(monthWanted.year)} for ${monthWanted.name}, only for its months. Choose a month of ${formatYear(monthWanted.year)}.`
 				: (assetDayWithoutRate ??
-					describeFailure(conv.result, {
+					failureLater.describe(conv.result, {
 						currencyName: (id) => index.get(id)?.name ?? id,
 						economyName: (id) => conv.history?.economies[id]?.name ?? id,
 						household: household?.describeHousehold
