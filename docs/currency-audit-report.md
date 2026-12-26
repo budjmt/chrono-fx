@@ -723,7 +723,6 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `S/. 25.000,`: cipios del año 2000, así como por la relación del S/. 25.000,oo por un dólar con ocasión de la adopción del nu ([source](https://www.finanzas.gob.ec/wp-content/uploads/downloads/2012/08/trole.pdf))
   - `S/. 25.000`: s de sucres (US$ 64’235.000 al tipo de cambion de S/. 25.000 por dólar) por colocaciones de títulosn fiscales ([source](https://derechoecuador.com/registro-oficial-5-de-diciembre-del-2000/))
 - **EEK `kr`** (Estonian Kroon): uncertain, 1 documents from 1 publishers
-  - `10 kr`: 005.a. internetipanga kaudu kontolt 4278603395403 10 kr, saaja kontole xxxxxxxxxxxx viitenumber xxxxxxx ja 17. ([source](https://www.riigiteataja.ee/public-api/api/v1/kohtuteave/kohtulahendid/99818811/file))
 - **EGP `LE`** (Egyptian Pound): verified, 5 documents from 3 publishers
   - `LE156`: offered LE156 million worth of its shares ([source](https://web.archive.org/web/20040912005130/http://weekly.ahram.org.eg:80/1998/375/ec1.htm))
   - `LE3`: decided to price the state-owned newspapers at LE3 ([source](https://www.egyptindependent.com/egypts-daily-weekly-newspapers-increase-prices-up-to-le3/))

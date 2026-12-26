@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"uncertain": 100,
-		"verified": 366,
-		"unchecked": 26
+		"uncertain": 87,
+		"verified": 385,
+		"unchecked": 20
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -2292,9 +2292,20 @@
 			"symbol": "Fr.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.gesetze.li/chrono/pdf/1969007000",
+					"written": "Fr. 20.",
+					"quote": "für Eigenbedarf Fr. 20.-"
+				},
+				{
+					"url": "https://www.gesetze.li/chrono/pdf/1974042000",
+					"written": "Fr. 1",
+					"quote": "bei Streitwerten bis Fr. 1 000.-"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {
 				"CHF": [
 					{
@@ -2614,15 +2625,25 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/codigodedefensas00cuba/page/n7",
 					"written": "$4.00",
 					"quote": "465 págs. ... $4.00"
+				},
+				{
+					"url": "https://archive.org/details/delacolonialarep00varo/page/n47",
+					"written": "$4,000",
+					"quote": "de una renta de $4,000 o pagan $800 de contribución directa al Tesoro"
+				},
+				{
+					"url": "https://archive.org/details/elprimercentenar00lesc/page/n29",
+					"written": "$2,470.24",
+					"quote": "terminadas con un costo total de $2,470.24"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -3111,12 +3132,17 @@
 			"symbol": "kr",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
-					"url": "https://www.riigiteataja.ee/public-api/api/v1/kohtuteave/kohtulahendid/99818811/file",
-					"written": "10 kr",
-					"quote": "nud riigilõivu kokku 20. krooni; 30.05.2005.a. internetipanga kaudu kontolt 4278603395403 10 kr, saaja kontole xxxxxxxxxxxx viitenumber xxxxxxx ja 17.07.05"
+					"url": "https://digar.ee/arhiiv/en/download/230056",
+					"written": "9000 kr",
+					"quote": "ligi 9000 krooni (eelmisel saagiaastal 8300 kr)"
+				},
+				{
+					"url": "https://digar.ee/arhiiv/ru/download/211461",
+					"written": "552 kr",
+					"quote": "peaks olema vähemalt 37 552 kr aastas"
 				}
 			],
 			"status": "uncertain",
@@ -5221,15 +5247,25 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/dli.ernet.448002/page/n70",
 					"written": "2.280$80",
 					"quote": "Custas contadas em processos do Contencioso ... 2.280$80"
+				},
+				{
+					"url": "https://nopintcha-chul.letras.ulisboa.pt/pdf/2019-11/No-Pintcha-1975-no-10.pdf",
+					"written": "2$",
+					"quote": "TRISSEMANÁRIO NACIONAL PREÇO: 2$50"
+				},
+				{
+					"url": "https://nopintcha-chul.letras.ulisboa.pt/pdf/2019-11/No-Pintcha-1975-no-56.pdf",
+					"written": "2$",
+					"quote": "TRISSEMANÁRIO NACIONAL * PREÇO: 2$50"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -6112,15 +6148,25 @@
 			"symbol": "د.أ.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://smartbuy-me.com/ar",
 					"written": "45.000 د.أ",
 					"quote": ".000 د.أ دفاية كهربائية ستورك 2000 واط، لون أسود أضف إلى عربة التسوق نظرة سريعة سعر البيع 45.000 د.أ السعر العادي 69.000 د.أ مكنسة سبارك برميلية، 18 لتر، 2000 و"
+				},
+				{
+					"url": "https://jo-cell.com/ar",
+					"written": "د.أ.",
+					"quote": "إكسسوارات Anker ابتداءً من 9.99 د.أ"
+				},
+				{
+					"url": "https://www.xmart.jo/",
+					"written": "د.أ.",
+					"quote": "توصيل لكل الأردن 2 د.أ للطلبات تحت 40 د.أ"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"دينار": [
 					{
@@ -7060,7 +7106,7 @@
 			"symbol": "F",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://data.legilux.public.lu/file/eli-etat-leg-memorial-1985-26-fr-pdf.pdf",
@@ -7076,9 +7122,14 @@
 					"url": "https://data.legilux.public.lu/file/eli-etat-leg-memorial-1984-14-fr-pdf.pdf",
 					"written": "48.01 F",
 					"quote": "a); le 29 novembre 1983, pour le papier journal (sous-positions tarifaires 48.01 A et ex 48.01 F); le 8 novembre 1983, pour le ferrochrome surraffiné (sous-"
+				},
+				{
+					"url": "https://www.forum.lu/wp-content/uploads/1989/01/2258_108_Magazin.pdf",
+					"written": "495 F",
+					"quote": "CCP 11074-16; 495 F le numéro"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"fr.": [
 					{
@@ -7142,17 +7193,23 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:LVR:Lvr",
+			"id": "symbol:LVR:rbļ.",
 			"kind": "symbol",
 			"currency": "LVR",
 			"country": "LV",
 			"name": "Latvian Ruble",
-			"symbol": "Lvr",
+			"symbol": "rbļ.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.vestnesis.lv/ta/id/232536",
+					"written": "rbļ.",
+					"quote": "pēc kursa 1 lats (Ls)= 200 Latvijas rbļ.(LVR)"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -8196,6 +8253,11 @@
 					"url": "https://faolex.fao.org/docs/pdf/moz21359.pdf",
 					"written": "100$",
 					"quote": "A taxa de inscrição será de 100$"
+				},
+				{
+					"url": "https://www.mozambiquehistory.net/economy/finance/money/19800616_faq.pdf",
+					"written": "2.000$",
+					"quote": "4 × 2.000$00 = 8.000$00"
 				}
 			],
 			"status": "uncertain",
@@ -9378,7 +9440,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/TheRhodesiaNativeAffairsDept.AnnualFor1979/page/n63",
@@ -9389,9 +9451,14 @@
 					"url": "https://archive.org/details/TheStoryOfMelsetter/page/n128",
 					"written": "$2",
 					"quote": "(this had soon to be increased, and is now $2)"
+				},
+				{
+					"url": "https://archive.org/details/officialjournalo09unit/page/n31",
+					"written": "$1108,20",
+					"quote": "The budget balance of $1108,20 and assessments for 1975"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -9630,18 +9697,42 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:RUR:р.",
+			"id": "symbol:RUR:руб.",
 			"kind": "symbol",
 			"currency": "RUR",
 			"country": "RU",
 			"name": "Russian Ruble (1991–1998)",
-			"symbol": "р.",
+			"symbol": "руб.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.lib.tsu.ru/mminfo/2012/000024359/1995/1995_135.pdf",
+					"written": "6800 руб.",
+					"quote": "от 6800 руб. за 1 кг"
+				},
+				{
+					"url": "https://archive.org/details/Game.EXE_10_1997/page/n6",
+					"written": "22000 руб.",
+					"quote": "номер журнала (за 22000 руб.)"
+				},
+				{
+					"url": "https://www.zr.ru/archive/zr/1996/09/podpiska-97",
+					"written": "000 руб.",
+					"quote": "10 000 руб. - не изменилась"
+				}
+			],
+			"status": "verified",
+			"written_instead": {
+				"р.": [
+					{
+						"url": "https://archive.org/details/murzilka-1997-07/page/n32",
+						"written": "900 р.",
+						"quote": "Цена 59 900 р. за 3 тома"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:RWF:Frw",
@@ -10312,7 +10403,7 @@
 			"symbol": "Sh. So.",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://arcadia.sba.uniroma3.it/bitstream/2307/7321/1/74b.%20ANNO%20II.%20Mogadiscio_%203%20Novembre%201970_%20Suppl.%20N.1%20bis%20al%20N.%2011.pdf",
@@ -10328,9 +10419,19 @@
 					"url": "https://arcadia.sba.uniroma3.it/bitstream/2307/7433/1/48.%20ANNO%20II.%20Mogadiscio_%2028%20Luglio%201971_%20Suppl.%20N.%204%20al%20N.%207.pdf",
 					"written": "Sh. So. 5",
 					"quote": "PREZZO: Sh. So. 5 per numero"
+				},
+				{
+					"url": "https://www.marxists.org/subject/africa/periodicals/halgan/halgan-27.pdf",
+					"written": "Sh. So. 2",
+					"quote": "January 1979 — Price Sh. SO. 2"
+				},
+				{
+					"url": "https://www.marxists.org/subject/africa/periodicals/halgan/halgan-39-41.pdf",
+					"written": "Sh. So. 2",
+					"quote": "Jan. Feb. March 1980 — Price Sh.So.2"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"SOS": [
 					{
@@ -11057,9 +11158,15 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://openresearch-repository.anu.edu.au/bitstreams/709205c4-b059-473e-9af0-8195aa9cca13/download",
+					"written": "2$",
+					"quote": "ANO XVI — N.º 777 PREÇO 2$50"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -11195,6 +11302,16 @@
 						"url": "https://www.bloomberght.com/akaryakita-cifte-zam-3796140",
 						"written": "3,68 TL",
 						"quote": "e fiyatına 1 Aralık tarihinden itibaren geçerli olmak üzere 3,68 TL zam gerçekleşti. Son gelen zamla birlik"
+					},
+					{
+						"url": "https://tak.gov.ct.tr/public/haber-detay/fuel-prices-increased-6-tl-1",
+						"written": "46,12 TL",
+						"quote": "95 octane gasoline increased from 46,12 TL to 52,12 TL"
+					},
+					{
+						"url": "https://kibrisgazetesi.com/",
+						"written": "51,55 TL",
+						"quote": "Amerikan Doları 51,55 TL"
 					}
 				],
 				"lira": [
@@ -11741,6 +11858,11 @@
 					"url": "https://kodeksy.com.ua/print/norm_akt/source-КМУ/type-Постанова/49-94-п-29.01.1994.htm",
 					"written": "крб 2600",
 					"quote": "ивання працівників підрозділів невиробничої сфе- ри підприємства за лютий 1994 р. 130 млн.крб 2600 Сума виплат згідно з пунктом 8 цього Порядку за лютий 1994"
+				},
+				{
+					"url": "https://kodeksy.com.ua/print/norm_akt/source-КМУ/type-Постанова/109-95-п-13.02.1995.htm",
+					"written": "1500 крб.",
+					"quote": "з 1 лютого 1995 р. - 1500 крб."
 				}
 			],
 			"status": "uncertain",
@@ -12476,12 +12598,17 @@
 			"symbol": "K",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://archive.org/details/sterreichische68wien/page/n371",
 					"written": "K 6",
 					"quote": "Pospischil, Die Heimstätte. Gr. 8º. V und 141 S. Brosch. K 6·48."
+				},
+				{
+					"url": "https://archive.org/details/heinrichlammasch00lamm/page/n7",
+					"written": "K 600.",
+					"quote": "Der jährliche Bezugspreis beträgt K 600.— für Österreich"
 				}
 			],
 			"status": "uncertain",
@@ -13247,17 +13374,28 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-GRC:₯",
+			"id": "symbol:X-GRC:δρχ.",
 			"kind": "symbol",
 			"currency": "X-GRC",
 			"country": "GR",
 			"name": "Greek drachma (1944–1953)",
-			"symbol": "₯",
+			"symbol": "δρχ.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.org/details/gregorios-o-palamas_january-february-1951_34_393-394/page/n62",
+					"written": "δρχ.",
+					"quote": "Ἐτησία συνδρομὴ … Δρχ. 20.000"
+				},
+				{
+					"url": "https://archive.org/details/gregorios-o-palamas_1951-03_34_395/page/n48",
+					"written": "δρχ. 500.000",
+					"quote": "Νὰ δωρηθῶσι ἀντὶ στεφάνου δρχ. 500.000 εἰς τὴν Σχολὴν τυφλῶν"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -14130,7 +14268,7 @@
 			"symbol": "Bs.S",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://faolex.fao.org/docs/pdf/ven192652.pdf",
@@ -14141,9 +14279,14 @@
 					"url": "https://finanzasdigital.com/gaceta-oficial-extraordinaria-n-6-403-se-incrementa-el-salario-minimo-mensual-a-bs-s-1-80000-mensuales-a-partir-del-1-de-septiembre-de-2018/",
 					"written": "Bs.S 1.350,00",
 					"quote": "(Bs.S 1.350,00) mensuales"
+				},
+				{
+					"url": "https://www.forvismazars.com/ve/en/insights/forvis-mazars-insights/infomazars-n-10-2018",
+					"written": "Bs.S 17,00",
+					"quote": "DIECISIETE BOLIVARES SOBERANOS (Bs.S 17,00)"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"Bs. S.": [
 					{
@@ -14228,9 +14371,20 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://archive.org/details/micro_IA41153063_0120/page/n22",
+					"written": "£125",
+					"quote": "Complete accountancy training can be had for about £125"
+				},
+				{
+					"url": "https://archive.org/details/micro_IA41153659_0027/page/n36",
+					"written": "£1,",
+					"quote": "for each £1, raised towards the project by the local community, the Government gives another £1"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -15055,7 +15209,7 @@
 			"symbol": "ECU",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://eur-lex.europa.eu/eli/reg/1985/1061/oj",
@@ -15071,9 +15225,14 @@
 					"url": "https://www.eca.europa.eu/lists/ecadocuments/sr90_03/sr90_03_en.pdf",
 					"written": "000 Mio ECU",
 					"quote": "The balance of borrowings outstanding at 31 December 1989 was almost 16 000 Mio ECU."
+				},
+				{
+					"url": "https://www.esri.ie/system/files/media/file-uploads/2015-07/PRS15.pdf",
+					"written": "2,000 ECU",
+					"quote": "comes to (an undiscounted) 2,000 ECU (or about £1,500) per job"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -15499,7 +15658,7 @@
 			"symbol": "FCFA",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://www.odemocratagb.com/?p=58615",
@@ -15510,9 +15669,14 @@
 					"url": "https://www.orange-bissau.com/",
 					"written": "100 FCFA",
 					"quote": "Começando de 100 FCFA Sem compromisso"
+				},
+				{
+					"url": "https://nopintcha-chul.letras.ulisboa.pt/pdf/2020-12/No-Pintcha-1999-no-1608.pdf",
+					"written": "920 FCFA",
+					"quote": "Taxa de potência ... 920 FCFA"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"F": [
 					{
@@ -15734,7 +15898,7 @@
 			"symbol": "F CFP",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 2,
 			"examples": [
 				{
 					"url": "https://www.ieom.fr/IMG/pdf/annexes-9.pdf",
@@ -15745,9 +15909,19 @@
 					"url": "https://www.ieom.fr/IMG/pdf/annexes_tendances_conjoncturelles_2025_trimestre_4_wf.pdf",
 					"written": "2025 F CFP",
 					"quote": "285 188 285 188 285 188 0,0% 0,0% 80 000 85 000 90 000 95 000 100 000 2021 2022 2023 2024 2025 F CFP SMIG mensuel Source : JOWF 2 000 2 100 2 200 2 300 2 400 2"
+				},
+				{
+					"url": "https://wallis-et-futuna.gouv.fr/contenu/telechargement/13792/113537/file/JOWF%20N%C2%B0%20684%20du%2030%20avril%202024.pdf",
+					"written": "835 281 F CFP",
+					"quote": "Le montant est de 835 281 F CFP"
+				},
+				{
+					"url": "https://www.wallis-et-futuna.gouv.fr/content/download/11110/71758/file/JOWF%20N%C2%B0%20585%20du%2030%20septembre%202021.pdf",
+					"written": "103 040 F CFP",
+					"quote": "cent trois mille quarante francs pacifiques (103 040 F CFP)"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"francs": [
 					{
@@ -16299,15 +16473,25 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 1,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/plantsofbermudas00read/page/n94",
 					"written": "£50,000",
 					"quote": "representing a total value of £50,000"
+				},
+				{
+					"url": "https://archive.org/details/report-agriculture-bermuda_1938/page/n9",
+					"written": "£5,400,",
+					"quote": "approximated to £5,400, mostly from sales in the United States"
+				},
+				{
+					"url": "https://archive.org/details/bermuda-blue-book-1944/page/n9",
+					"written": "£1",
+					"quote": "7 Horses … Each £1"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -16624,7 +16808,7 @@
 			"symbol": "ƒ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/UNIVERSITEITLEIDEN-DIG-386113/page/n15",
@@ -16635,10 +16819,23 @@
 					"url": "https://archive.org/details/KB-DIG-CURACAOSCHE-COURANT-1869-03-06/page/n1",
 					"written": "ƒ 1500",
 					"quote": "twaalfduizend realen (ƒ 1500)"
+				},
+				{
+					"url": "https://archive.org/details/AMIGOE-1884-11-22/page/n3",
+					"written": "ƒ 4.",
+					"quote": "HOOI frescoe di mihoor kwalidad na ƒ 4.— pa baal di 50 k. g."
 				}
 			],
-			"status": "uncertain",
-			"written_instead": {}
+			"status": "verified",
+			"written_instead": {
+				"fl.": [
+					{
+						"url": "https://archive.org/details/AMIGOE-1890-10-04/page/n0",
+						"written": "fl. 2",
+						"quote": "Abonnementsprijs voor Curaçao, Bonaire en Aruba per drie maanden fl. 2.— met vooruitbetaling."
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-ESR:rs.",
@@ -16767,7 +16964,7 @@
 			"symbol": "Rthlr.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/bub_gb__2M7AAAAcAAJ/page/n1382",
@@ -16778,9 +16975,14 @@
 					"url": "https://archive.org/details/diegutehandgotte00walt/page/n39",
 					"written": "Rthlr.",
 					"quote": "Die Summa aller Bau-Kosten belief sich an 9000. Rthlr."
+				},
+				{
+					"url": "https://archive.org/details/ausfhrlichehisto00unse_1/page/n261",
+					"written": "Rthlr.",
+					"quote": "allein 50. Rthlr. gegeben hat"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {
 				"Rthl.": [
 					{
@@ -16890,7 +17092,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2",
@@ -16901,9 +17103,14 @@
 					"url": "https://archive.org/details/2554018R.nlm.nih.gov/page/n180",
 					"written": "£.50",
 					"quote": "£.50—00—0"
+				},
+				{
+					"url": "https://archive.org/details/cihm_64785/page/n27",
+					"written": "£. 300",
+					"quote": "he bequeathed £. 300 to the Charity School in this City"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -16945,7 +17152,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2",
@@ -16956,9 +17163,14 @@
 					"url": "https://archive.org/details/trueimpartialsta00unse/page/n130",
 					"written": "£.500",
 					"quote": "on the Treasury for £.500, payable to him"
+				},
+				{
+					"url": "https://archive.org/details/speechofjosephga00gall_1/page/n19",
+					"written": "£. 566",
+					"quote": "The whole of the Proprietary Tax of eighteen Pence in the Pound, amounts to … £. 566 4 10"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17495,7 +17707,7 @@
 			"symbol": "$",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 3,
 			"examples": [
 				{
 					"url": "https://archive.org/details/judgmentssuprem00pistgoog/page/n6",
@@ -17506,9 +17718,14 @@
 					"url": "https://archive.org/details/transactionsofro7818roya/page/n93",
 					"written": "$115",
 					"quote": "près de $115 net à l’arpent"
+				},
+				{
+					"url": "https://archive.org/details/transactionsofro976roya/page/n12",
+					"written": "$ 10",
+					"quote": "d’élever le chiffre annuel des quotités à $ 10 au lieu de $ 8"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17580,7 +17797,7 @@
 			"symbol": "£",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 2,
+			"publishers": 4,
 			"examples": [
 				{
 					"url": "https://archive.org/details/historyoftowncou00hard/page/n496",
@@ -17591,9 +17808,19 @@
 					"url": "https://archive.org/details/statisticalsurv06socigoog/page/n287",
 					"written": "£.7",
 					"quote": "Thatching and straw … £.7 19 3"
+				},
+				{
+					"url": "https://archive.org/details/b22009784/page/n45",
+					"written": "£. 2300",
+					"quote": "Maintenance, &c. … £. 2300 0 0"
+				},
+				{
+					"url": "https://archive.org/details/crimconafullfai00pleagoog/page/n9",
+					"written": "£30,000",
+					"quote": "The damages are laid at £30,000"
 				}
 			],
-			"status": "uncertain",
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -17877,7 +18104,15 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"р.": [
+					{
+						"url": "https://archive.org/details/byt1837/page/n21",
+						"written": "2 р.",
+						"quote": "сосновыхъ 2 р. 50 коп. и три рубли"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-LRL:$",

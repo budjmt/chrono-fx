@@ -3968,6 +3968,17 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Symbols in real us
   X-TWL gained documents; AED, BYN, KGS, OMR, SAR and MVR are signs too new for prices to use them. The rest were not reached.
   A search for X-ZMP and X-GHD on archive.org found nothing legible.
 
+- **2026-12-25 by Claude Code (fourth pass, signs4):** the list still has 492 pairs: 384 verified, 88 uncertain, 20 unchecked (before
+  366, 100, 26). The documents are in [R-123](#r-123) of that day. Three signs changed, each to what print of its years writes:
+  - LVR `Lvr` to `rbļ.` (Ministry of Finance, letter of 15 June 1993; one document).
+  - RUR `р.` to `руб.` (a Tomsk newspaper of 1995, two Moscow magazines of 1996 and 1997). `р.` also occurs (_Мурзилка_, July 1997) and is in the note.
+  - X-GRC `₯` to `δρχ.`, before the amount (a Thessaloniki journal, two issues of 1951).
+  - **Not changed, for the user:** northern Cyprus writes "TL", not `₺` (the news agency TAK and the newspaper _Kıbrıs_, 2026). Liechtenstein's
+    laws of 1969 and 1974 write `Fr.`, but its municipalities and museums write "CHF" today.
+  - **Nothing found:** BYB and BYR (a Minsk handbook of 2003 has "1200 руб."; the bank's and regional sites didn't answer), SDD and SDG (the
+    central bank writes "جنيه" in full), YDD, X-TON, X-GHD, X-NHF. TPE has one document
+    (_A Voz de Timor_, the government's paper; the Australian National University has more issues).
+
 <a id="r-057"></a>
 
 ### R-057 · Symbols for codes that have none
@@ -6564,6 +6575,21 @@ P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed
     1770 for X-NYC, whose sums are Connecticut's and in sterling; the Handbuch für Künstler (1819) for X-DEI, whose entry ends in 1750.
   - **Lead:** X-RUA: Записки и замечания о Сибири (Moscow, 1837, archive.org `byt1837` n21) prices goods in "р.", by its text layer;
     the image was not checked.
+
+- **2026-12-25 by Claude Code (fourth pass, signs4):** these pairs now have three documents from two or more publishers: RHD, X-VEL, XEU, GWE,
+  LUF, XOF in Guinea-Bissau, X-BMP, XPF in Wallis and Futuna, RUR, X-MUD, X-NYC, X-IEO, CUP, X-CWG, X-PAC, SOS, JOD and X-DEI. X-ZMP has two.
+  - **Good runs:** _Nô Pintcha_ (Bissau, 1975–2000, on the University of Lisbon's site), _Halgan_ (Mogadishu, on marxists.org), forum.lu (Luxembourg),
+    mozambiquehistory.net (Maputo press), Wallis and Futuna's official journal, _Amigoe di Curaçao_ (archive.org).
+  - **Taken out:** EEK's court decision of 2005, as riigiteataja.ee's robots.txt closes its court decisions to programs and the quotation held a bank account number. EEK has two documents left.
+  - **Still one publisher:** ADP, AOR, X-DZF, X-FJP, X-NJC, X-TWL, X-TZZ and MZE, whose third document is a state leaflet of 16 June 1980.
+  - **Not counted:** _Gallery_ (Harare, 1994) for X-ZWF, the dollar of 2009; the Providence Library's catalogue again for X-RIC ("Sterl. Cost");
+    _Записки и замечания о Сибири_ (1837) for X-RUA, which writes "5 р.", not `руб.` (page image read).
+  - **To put right:** one of MKN's two documents is a fuel price of 2026, outside the currency's years (1992–93).
+  - **Leads:** X-CZB: a list of books by Orbis (Prague, 1941, `vzpouraevropyzak00vajt` n71) prices them "K 9.—"; it is occupation propaganda, so the
+    user should decide. X-ATK has two documents; Vienna booksellers' catalogues of 1922 are at Heidelberg, behind a bot check. X-DZF: `IA41546524_0060` (1961),
+    n14, "300 NF en Algérie", place of printing unknown. X-FJP: _The Cyclopedia of Fiji_ (1907), private but printed in Sydney.
+  - **Dead ends:** zn.ua's articles of 1995 write "карбованцев" in full (UAK). dw.angonet.org bars Claude. lawsociety.ly answers 403. The gazettes of the
+    New Hebrides are on hosts of paclii.org, which refuses plain requests.
 
 <a id="r-124"></a>
 

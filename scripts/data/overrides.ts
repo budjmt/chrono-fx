@@ -13944,6 +13944,16 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-056
+	'X-GRC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Γρηγόριος ὁ Παλαμᾶς (Thessaloniki), no. 395, March 1951, p. 93',
+			'https://archive.org/details/gregorios-o-palamas_1951-03_34_395/page/n48',
+			'Νὰ δωρηθῶσι ἀντὶ στεφάνου δρχ. 500.000 εἰς τὴν Σχολὴν τυφλῶν'
+		)
+	},
 	// R-162
 	'X-MDK': {
 		position: 'after',
@@ -16344,6 +16354,11 @@ export const CITED_SYMBOLS: Record<
 				'Amigoe di Curaçao, no. 353, Willemstad, 4 October 1890, the subscription price in the masthead',
 				'https://archive.org/details/AMIGOE-1890-10-04/page/n0',
 				'Abonnementsprijs voor Curaçao, Bonaire en Aruba per drie maanden fl. 2.— met vooruitbetaling.'
+			),
+			read(
+				'Amigoe di Curaçao (Willemstad), 22 November 1884, p. 4',
+				'https://archive.org/details/AMIGOE-1884-11-22/page/n3',
+				'HOOI frescoe di mihoor kwalidad na ƒ 4.— pa baal di 50 k. g.'
 			)
 		],
 		note: 'The Amigoe wrote “fl.” from 1890 to 1908.'
@@ -16632,6 +16647,11 @@ export const CITED_SYMBOLS: Record<
 				'Die gute Hand Gottes (Berlin, 1737), the cost of a church and school, p. 24',
 				'https://archive.org/details/diegutehandgotte00walt/page/n39',
 				'Die Summa aller Bau-Kosten belief sich an 9000. Rthlr.'
+			),
+			read(
+				'Ausführliche Historie derer Emigranten oder vertriebenen Lutheraner (Leipzig: Teubner, 1733), p. 232',
+				'https://archive.org/details/ausfhrlichehisto00unse_1/page/n261',
+				'allein 50. Rthlr. gegeben hat'
 			)
 		],
 		note: 'The same page also prints “Rthl.”, “Rtlr.” and “Rtl.”.'
@@ -17991,11 +18011,21 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2',
 			'now rented by Mrs. Willing, at £ 52 per Annum'
 		),
-		also: read(
-			'A True and Impartial State of the Province of Pennsylvania (Philadelphia, W. Dunlap, 1759), image 130',
-			'https://archive.org/details/trueimpartialsta00unse/page/n130',
-			'on the Treasury for £.500, payable to him'
-		)
+		also: [
+			read(
+				'A True and Impartial State of the Province of Pennsylvania (Philadelphia, W. Dunlap, 1759), image 130',
+				'https://archive.org/details/trueimpartialsta00unse/page/n130',
+				'on the Treasury for £.500, payable to him'
+			),
+			read(
+				'The Speech of Joseph Galloway, Esq. (Philadelphia: W. Dunlap, 1764), p. xvi',
+				'https://archive.org/details/speechofjosephga00gall_1/page/n19',
+				[
+					'The whole of the Proprietary Tax of eighteen Pence in the Pound, amounts to',
+					'£. 566 4 10'
+				]
+			)
+		]
 	},
 	'X-NYC': {
 		symbol: '£',
@@ -18004,11 +18034,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2',
 			'has two Houses on the Rear, which rent for £ 46 a Year and Taxes'
 		),
-		also: read(
-			'George Fisher, The American Instructor (New York, H. Gaine, 1770), p. 165, a receipt of 1768',
-			'https://archive.org/details/2554018R.nlm.nih.gov/page/n180',
-			'£.50—00—0'
-		)
+		also: [
+			read(
+				'George Fisher, The American Instructor (New York, H. Gaine, 1770), p. 165, a receipt of 1768',
+				'https://archive.org/details/2554018R.nlm.nih.gov/page/n180',
+				'£.50—00—0'
+			),
+			read(
+				'A Sermon on II Corinth. v. 6, on the death of John Ogilvie (New York: Hugh Gaine, 1774), p. 27',
+				'https://archive.org/details/cihm_64785/page/n27',
+				'he bequeathed £. 300 to the Charity School in this City'
+			)
+		]
 	},
 	'X-VAC': {
 		symbol: '£',
@@ -18996,11 +19033,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/judgmentssuprem00pistgoog/page/n6',
 			'his debts and liabilities amounted to $ 88,814.35 c.'
 		),
-		also: read(
-			'Transactions of the Royal Society of Arts and Sciences of Mauritius (Port Louis, 1873), image 93, with a slanted sign',
-			'https://archive.org/details/transactionsofro7818roya/page/n93',
-			'près de $115 net à l’arpent'
-		),
+		also: [
+			read(
+				'Transactions of the Royal Society of Arts and Sciences of Mauritius (Port Louis, 1873), image 93, with a slanted sign',
+				'https://archive.org/details/transactionsofro7818roya/page/n93',
+				'près de $115 net à l’arpent'
+			),
+			read(
+				'Transactions of the Royal Society of Arts and Sciences of Mauritius, new series, vol. IX (Mauritius: Commercial Gazette, 1876), p. 9',
+				'https://archive.org/details/transactionsofro976roya/page/n12',
+				'd’élever le chiffre annuel des quotités à $ 10 au lieu de $ 8'
+			)
+		],
 		note: 'The Royal Society’s printer uses a slanted sign.'
 	},
 	'X-ESM': {
@@ -19538,9 +19582,14 @@ export const CITED_SYMBOLS: Record<
 	EEK: {
 		symbol: 'kr',
 		cite: read(
-			'Riigi Teataja, court decision on costs, 2005',
-			'https://www.riigiteataja.ee/public-api/api/v1/kohtuteave/kohtulahendid/99818811/file',
-			'kontolt 4278603395403 10 kr'
+			'Eesti Konjunktuuriinstituut, Eesti teraviljaturg saagiaastal 2008/2009 (Tallinn, 2009), p. 12',
+			'https://digar.ee/arhiiv/en/download/230056',
+			'ligi 9000 krooni (eelmisel saagiaastal 8300 kr)'
+		),
+		also: read(
+			'Maamajanduse Infokeskus, Põllumajandustootjate majandusnäitajad 2009 (Jäneda, 2010), p. 6',
+			'https://digar.ee/arhiiv/ru/download/211461',
+			'peaks olema vähemalt 37 552 kr aastas'
 		)
 	},
 	MDL: {
@@ -20109,7 +20158,19 @@ export const CITED_SYMBOLS: Record<
 			'Código de Defensa Social (La Habana: J. Montero, 1939), the publisher’s price list, image 7',
 			'https://archive.org/details/codigodedefensas00cuba/page/n7',
 			['465 págs.', '$4.00']
-		)
+		),
+		also: [
+			read(
+				'Enrique José Varona, De la colonia a la república (La Habana: Cuba Contemporánea, 1919), p. 44',
+				'https://archive.org/details/delacolonialarep00varo/page/n47',
+				'de una renta de $4,000 o pagan $800 de contribución directa al Tesoro'
+			),
+			read(
+				'El primer centenario del Templete (La Habana: Sindicato de Artes Gráficas, 1928), image 29',
+				'https://archive.org/details/elprimercentenar00lesc/page/n29',
+				'terminadas con un costo total de $2,470.24'
+			)
+		]
 	},
 	VEB: {
 		symbol: 'Bs.',
@@ -20492,11 +20553,18 @@ export const CITED_SYMBOLS: Record<
 			'https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C:1990:001:FULL',
 			'per single-language volume: ECU 33,75'
 		),
-		also: read(
-			'Court of Auditors of the European Communities, Special Report No 3/90, Official Journal C 160, 29 June 1990, para. 1.1, p. 3 of the file',
-			'https://www.eca.europa.eu/lists/ecadocuments/sr90_03/sr90_03_en.pdf',
-			'The balance of borrowings outstanding at 31 December 1989 was almost 16 000 Mio ECU.'
-		),
+		also: [
+			read(
+				'Court of Auditors of the European Communities, Special Report No 3/90, Official Journal C 160, 29 June 1990, para. 1.1, p. 3 of the file',
+				'https://www.eca.europa.eu/lists/ecadocuments/sr90_03/sr90_03_en.pdf',
+				'The balance of borrowings outstanding at 31 December 1989 was almost 16 000 Mio ECU.'
+			),
+			read(
+				'Patrick Honohan, Economic and Social Research Institute, Policy Research Series paper no. 15 (Dublin, 1992), p. 24 of the file',
+				'https://www.esri.ie/system/files/media/file-uploads/2015-07/PRS15.pdf',
+				'comes to (an undiscounted) 2,000 ECU (or about £1,500) per job'
+			)
+		],
 		note: 'The Communities’ own documents print ECU, before or after the amount, not ₠.'
 	},
 	'X-GBP-AU': {
@@ -20610,7 +20678,19 @@ export const CITED_SYMBOLS: Record<
 			'O. A. Reade, Plants of the Bermudas (Hamilton: Royal Gazette Office, 1885), image 94',
 			'https://archive.org/details/plantsofbermudas00read/page/n94',
 			'representing a total value of £50,000'
-		)
+		),
+		also: [
+			read(
+				'Bermuda, Report of the Department of Agriculture for the year 1938, p. 6',
+				'https://archive.org/details/report-agriculture-bermuda_1938/page/n9',
+				'approximated to £5,400, mostly from sales in the United States'
+			),
+			read(
+				'Bermuda Blue Book 1944 (Bermuda: The Hamilton Press Co., 1944), p. 7',
+				'https://archive.org/details/bermuda-blue-book-1944/page/n9',
+				['7 Horses', 'Each £1']
+			)
+		]
 	},
 	'X-JMC': {
 		symbol: '£',
@@ -21085,11 +21165,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/TheRhodesiaNativeAffairsDept.AnnualFor1979/page/n63',
 			'awarded him a prize of $300 for the best work in Shona'
 		),
-		also: read(
-			'The Story of Melsetter (Salisbury, 1971), a subscription, image 128',
-			'https://archive.org/details/TheStoryOfMelsetter/page/n128',
-			'(this had soon to be increased, and is now $2)'
-		)
+		also: [
+			read(
+				'The Story of Melsetter (Salisbury, 1971), a subscription, image 128',
+				'https://archive.org/details/TheStoryOfMelsetter/page/n128',
+				'(this had soon to be increased, and is now $2)'
+			),
+			read(
+				'Official Journal of the Ninth Session of the Rhodesia Annual Conference (United Methodist Church), 1975, p. 28',
+				'https://archive.org/details/officialjournalo09unit/page/n31',
+				'The budget balance of $1108,20 and assessments for 1975'
+			)
+		]
 	},
 	ZWD: {
 		symbol: '$',
@@ -21123,6 +21210,11 @@ export const CITED_SYMBOLS: Record<
 			'Österreichische botanische Zeitschrift, vol. 68 (Vienna, 1919), a bookseller’s prices, image 371',
 			'https://archive.org/details/sterreichische68wien/page/n371',
 			'Pospischil, Die Heimstätte. Gr. 8º. V und 141 S. Brosch. K 6·48.'
+		),
+		also: read(
+			'Heinrich Lammasch, seine Aufzeichnungen, sein Wirken und seine Politik (Vienna: F. Deuticke, 1922), publisher’s advertisement',
+			'https://archive.org/details/heinrichlammasch00lamm/page/n7',
+			'Der jährliche Bezugspreis beträgt K 600.— für Österreich'
 		)
 	},
 	'X-DEB': {
@@ -21159,7 +21251,19 @@ export const CITED_SYMBOLS: Record<
 			'Boletim Cultural da Guiné Portuguesa, 1956, on the colony’s accounts, p. 138',
 			'https://archive.org/details/dli.ernet.448002/page/n70',
 			['Custas contadas em processos do Contencioso', '2.280$80']
-		)
+		),
+		also: [
+			read(
+				'Nô Pintcha (Bissau), no. 10, 17 April 1975, p. 1',
+				'https://nopintcha-chul.letras.ulisboa.pt/pdf/2019-11/No-Pintcha-1975-no-10.pdf',
+				'TRISSEMANÁRIO NACIONAL PREÇO: 2$50'
+			),
+			read(
+				'Nô Pintcha (Bissau), no. 56, 2 August 1975, p. 1',
+				'https://nopintcha-chul.letras.ulisboa.pt/pdf/2019-11/No-Pintcha-1975-no-56.pdf',
+				'TRISSEMANÁRIO NACIONAL * PREÇO: 2$50'
+			)
+		]
 	},
 	ANG: {
 		symbol: 'NAf',
@@ -21425,11 +21529,23 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/historyoftowncou00hard/page/n496',
 			'to be sold to the retailer at £40 the tun'
 		),
-		also: read(
-			'Statistical Survey of the County of Armagh (Dublin: Graisberry and Campbell, 1804), p. 251',
-			'https://archive.org/details/statisticalsurv06socigoog/page/n287',
-			['Thatching and straw', '£.7 19 3']
-		),
+		also: [
+			read(
+				'Statistical Survey of the County of Armagh (Dublin: Graisberry and Campbell, 1804), p. 251',
+				'https://archive.org/details/statisticalsurv06socigoog/page/n287',
+				['Thatching and straw', '£.7 19 3']
+			),
+			read(
+				'Appendix to the Fever Hospital and House of Recovery report (no imprint; catalogued as Dublin, 1809), p. lxxxvi',
+				'https://archive.org/details/b22009784/page/n45',
+				['Maintenance, &c.', '£. 2300 0 0']
+			),
+			read(
+				'Crim. Con.: report of the trial, Doyle v. Brown (Dublin: James Charles, 1820), p. 5',
+				'https://archive.org/details/crimconafullfai00pleagoog/page/n9',
+				'The damages are laid at £30,000'
+			)
+		],
 		note: 'Some Dublin books write “l.” after the amount.'
 	},
 	'X-INE': {
@@ -21821,6 +21937,11 @@ export const CITED_SYMBOLS: Record<
 				'Cámara Venezolana de la Construcción, circular on the minimum wage, 2018, p. 1',
 				'https://cvc.com.ve/wp-content/uploads/2024/07/0011-2018-Ajuste-SMN.pdf',
 				'quedaría en Bs. S. 1.800'
+			),
+			read(
+				'Forvis Mazars Venezuela, InfoMazars no. 10-2018, on the tax unit of 11 September 2018',
+				'https://www.forvismazars.com/ve/en/insights/forvis-mazars-insights/infomazars-n-10-2018',
+				'DIECISIETE BOLIVARES SOBERANOS (Bs.S 17,00)'
 			)
 		]
 	},
@@ -21914,6 +22035,16 @@ export const CITED_SYMBOLS: Record<
 				'Bollettino ufficiale della Repubblica Democratica Somala (Mogadishu), 28 July 1971, suppl. 4 to no. 7, its price, p. 1',
 				'https://arcadia.sba.uniroma3.it/bitstream/2307/7433/1/48.%20ANNO%20II.%20Mogadiscio_%2028%20Luglio%201971_%20Suppl.%20N.%204%20al%20N.%207.pdf',
 				'PREZZO: Sh. So. 5 per numero'
+			),
+			read(
+				'Halgan (Mogadishu), no. 27, January 1979, p. 3 of the file',
+				'https://www.marxists.org/subject/africa/periodicals/halgan/halgan-27.pdf',
+				'January 1979 — Price Sh. SO. 2'
+			),
+			read(
+				'Halgan (Mogadishu), nos. 39–41, January–March 1980, p. 3 of the file',
+				'https://www.marxists.org/subject/africa/periodicals/halgan/halgan-39-41.pdf',
+				'Jan. Feb. March 1980 — Price Sh.So.2'
 			)
 		]
 	},
@@ -21989,11 +22120,18 @@ export const CITED_SYMBOLS: Record<
 			'https://faolex.fao.org/docs/pdf/moz21320.pdf',
 			'multas de 5000$ e de 10 000$'
 		),
-		also: read(
-			'Boletim Oficial de Moçambique, series I no. 104, 28 November 1970, seed rules, fees, PDF p. 3',
-			'https://faolex.fao.org/docs/pdf/moz21359.pdf',
-			'A taxa de inscrição será de 100$'
-		)
+		also: [
+			read(
+				'Boletim Oficial de Moçambique, series I no. 104, 28 November 1970, seed rules, fees, PDF p. 3',
+				'https://faolex.fao.org/docs/pdf/moz21359.pdf',
+				'A taxa de inscrição será de 100$'
+			),
+			read(
+				'CEDIMO (Maputo), Criação da moeda nacional: o metical, 16 June 1980, p. 37 (p. 35 calls $ “sinal do escudo”)',
+				'https://www.mozambiquehistory.net/economy/finance/money/19800616_faq.pdf',
+				'4 × 2.000$00 = 8.000$00'
+			)
+		]
 	},
 	// R-123
 	ARL: {
@@ -22734,6 +22872,93 @@ export const CITED_SYMBOLS: Record<
 			['2 écus font égaux à 21 florins', '2 livres argent courant, à 7 florins']
 		),
 		note: 'The word is written out; “L.” there is the Genevan livre courante. No shorter sign has been found.'
+	},
+	// R-123
+	UAK: {
+		symbol: 'крб.',
+		cite: read(
+			'Cabinet of Ministers of Ukraine, resolution no. 109 of 13 February 1995, on rents',
+			'https://kodeksy.com.ua/print/norm_akt/source-КМУ/type-Постанова/109-95-п-13.02.1995.htm',
+			'з 1 лютого 1995 р. - 1500 крб.'
+		)
+	},
+	// R-056
+	LVR: {
+		symbol: 'rbļ.',
+		cite: read(
+			'Ministry of Finance of Latvia, letter no. 648 of 15 June 1993 on the change to the lats, Latvijas Vēstnesis no. 39, 17 June 1993',
+			'https://www.vestnesis.lv/ta/id/232536',
+			'pēc kursa 1 lats (Ls)= 200 Latvijas rbļ.(LVR)'
+		),
+		note: 'Short for rubļi. The Ministry of Finance adds the code LVR after it.'
+	},
+	// R-123
+	LUF: {
+		symbol: 'F',
+		cite: read(
+			'forum (Luxembourg), no. 108, February 1989, p. 45',
+			'https://www.forum.lu/wp-content/uploads/1989/01/2258_108_Magazin.pdf',
+			'CCP 11074-16; 495 F le numéro'
+		)
+	},
+	// R-056
+	'X-ZMP': {
+		symbol: '£',
+		cite: read(
+			'The Use of Mass Media in the Education of Adults: Conference 1965 (Evelyn Hone College of Further Education, Lusaka), p. 18',
+			'https://archive.org/details/micro_IA41153063_0120/page/n22',
+			'Complete accountancy training can be had for about £125'
+		),
+		also: read(
+			'Friedrich Ebert Foundation, Adult Education Seminar, Lusaka 1966, p. 37 of the file as numbered by hand',
+			'https://archive.org/details/micro_IA41153659_0027/page/n36',
+			'for each £1, raised towards the project by the local community, the Government gives another £1'
+		)
+	},
+	// R-056
+	RUR: {
+		symbol: 'руб.',
+		cite: read(
+			'Красное знамя (Tomsk), no. 135, 7 June 1995, p. 4',
+			'https://www.lib.tsu.ru/mminfo/2012/000024359/1995/1995_135.pdf',
+			'от 6800 руб. за 1 кг'
+		),
+		also: [
+			read(
+				'Game.EXE (Moscow), no. 10, 1997, p. 5',
+				'https://archive.org/details/Game.EXE_10_1997/page/n6',
+				'номер журнала (за 22000 руб.)'
+			),
+			read(
+				'За рулём (Moscow), no. 9, 1996, on subscriptions for 1997',
+				'https://www.zr.ru/archive/zr/1996/09/podpiska-97',
+				'10 000 руб. - не изменилась'
+			)
+		],
+		note: '“р.” also occurs, as in Мурзилка, July 1997: “59 900 р.”'
+	},
+	// R-056
+	'X-GRC': {
+		symbol: 'δρχ.',
+		cite: read(
+			'Γρηγόριος ὁ Παλαμᾶς (Thessaloniki), nos. 393–394, January–February 1951, cover',
+			'https://archive.org/details/gregorios-o-palamas_january-february-1951_34_393-394/page/n62',
+			['Ἐτησία συνδρομὴ', 'Δρχ. 20.000']
+		),
+		also: read(
+			'Γρηγόριος ὁ Παλαμᾶς (Thessaloniki), no. 395, March 1951, p. 93',
+			'https://archive.org/details/gregorios-o-palamas_1951-03_34_395/page/n48',
+			'Νὰ δωρηθῶσι ἀντὶ στεφάνου δρχ. 500.000 εἰς τὴν Σχολὴν τυφλῶν'
+		)
+	},
+	// R-056
+	TPE: {
+		symbol: '$',
+		cite: read(
+			'A Voz de Timor (Dili), no. 777, 5 April 1975, p. 1',
+			'https://openresearch-repository.anu.edu.au/bitstreams/709205c4-b059-473e-9af0-8195aa9cca13/download',
+			'ANO XVI — N.º 777 PREÇO 2$50'
+		)
 	}
 };
 
