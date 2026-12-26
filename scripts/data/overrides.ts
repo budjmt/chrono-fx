@@ -859,6 +859,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-LBN': ['GB'], // R-147
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
+	'X-UGC': ['UG'], // R-166
+	'X-SNG': ['SN', 'MR', 'ML'], // R-166
 	'X-VAT': ['US'], // R-142
 	'X-MDT': ['US'], // R-142
 	'X-JPS': ['JP'], // R-143
@@ -1075,6 +1077,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-GYB': ['British Guiana'],
 	'X-MLC': ['Niger Bend', 'Songhay'],
 	'X-NGC': ['Guinea coast'],
+	'X-UGC': ['Buganda'],
+	'X-SNG': ['Senegal valley', 'Trarza', 'Brakna'],
 	'X-CNB': ['Yunnan'],
 	'X-INW': ['Bengal', 'Orissa'],
 	'X-XOX': ['Athens', 'Attica'],

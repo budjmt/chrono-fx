@@ -17,6 +17,7 @@ import {
 } from './far-east-roubles.js';
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
+import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -2429,6 +2430,42 @@ export const HISTORIES: History[] = [
 					'The gradual deterioration in design and execution of the gold coins and the disappearance of silver money, bear ample evidence to their curtailed territory.'
 				)
 			)
+		]
+	},
+	{
+		id: 'X-UGC',
+		excerpts: [
+			en(
+				PALLAVER_2015(
+					476,
+					'Cowries reached Buganda during the reign of Semakookiro (ca. 1800–1812)'
+				)
+			),
+			en(PALLAVER_2015(483, 'cowries would cease to be accepted for the payment of taxes')),
+			en(
+				PALLAVER_2015(485, 'people everywhere continued to use cowries in their daily transactions')
+			)
+		]
+	},
+	{
+		id: 'X-SNG',
+		excerpts: [
+			fr(
+				PASQUIER(
+					1,
+					258,
+					"la principale marchandise échangée aux escales et l'unité monétaire au Sénégal"
+				)
+			),
+			fr(
+				PASQUIER(
+					1,
+					288,
+					'La pièce de guinée et la barrique de mil constituent les unités de valeur'
+				)
+			),
+			fr(doc('mage-1868', 'La guinée, dans le haut Sénégal, est une véritable monnaie')),
+			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited'))
 		]
 	},
 	{

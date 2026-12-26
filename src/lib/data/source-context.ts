@@ -1212,6 +1212,32 @@ export const CONTEXT: Record<
 		context:
 			'The manilla of south-eastern Nigeria in 1902–48, to the shilling: yearly averages of the highest and lowest rates in official reports. D for 1915–24, which share one figure.'
 	},
+	'pallaver-2015': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1896–97.',
+		context:
+			'Cowries to the rupee in Uganda in 1893–97, 1900–02 and 1904–05, from colonial archives.'
+	},
+	'pasquier-1987': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1855.',
+		context:
+			'What a piece of guinée cloth was worth in Senegal in 1842–49, 1851–52 and 1855: prices and customs valuations, some of them a total over a count of pieces.'
+	},
+	'mage-1868': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a piece of guinée cloth cost Eugène Mage in 1863, and was worth beyond the upper Senegal in 1864.'
+	},
+	'masaki-2025': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a piece of guinée cloth was worth on the Senegal in 1881, and what the French army and tax offices took it at in 1884–95.'
+	},
 	'bell-1950': {
 		group: 'fx',
 		tier: 'B',

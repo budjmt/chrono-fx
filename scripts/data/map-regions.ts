@@ -66,6 +66,8 @@ export const GROUPED: Record<
 	],
 	'X-CATALONIA': ['ES', 'region', ['Cataluña']],
 	'X-VALENCIA': ['ES', 'region', ['Valenciana']],
+	// The kingdom, by today's Central Region
+	'X-BUGANDA': ['UG', 'region', ['Central']],
 	'X-BALEARICS': ['ES', 'region', ['Islas Baleares']],
 	'X-AZORES': ['PT', 'geonunit', ['Azores']],
 	[NORTHERN_IRELAND]: ['GB', 'geonunit', ['Northern Ireland']]
@@ -87,6 +89,10 @@ export const COMPOSED: Record<string, Part[]> = {
 	],
 	'X-LAKE-CHAD': [['TD-LC'], ['TD-KA'], ['TD-HL'], ['TD-CB'], ['TD-ND']],
 	'X-NIGER-RIVER': [['NE-6'], ['NE-8'], ['NE-3']],
+	// The river from Saint-Louis to Bakel, and the Moors' country north of it, with the capital inside Trarza
+	'X-SENEGAL-VALLEY': [['SN-SL'], ['SN-MT'], ['SN-TC', [-14, 14.2, -11, 15.5]]],
+	'X-MOORS': [['MR-06'], ['MR-NKC'], ['MR-05'], ['MR-04'], ['MR-10']],
+	'X-BAMAKO': [['ML-BKO'], ['ML-2', [-9, 12, -7, 13.5]]],
 	'X-SOUTH-RIVERS': [['GN-BK'], ['GN-BF'], ['GN-DU'], ['GN-FR'], ['GN-CO'], ['GN-FO'], ['GN-C']],
 	[JAVA]: [['ID-JK'], ['ID-BT'], ['ID-JB'], ['ID-JT'], ['ID-YO'], ['ID-JI']],
 	// Mexico south of the deserts
@@ -390,6 +396,8 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-MYN': ['MY-12'],
 	'X-PTI': ['X-AZORES'],
 	'X-SKD': ['MY-13'],
+	'X-SNG': ['X-SENEGAL-VALLEY', 'X-MOORS'],
+	'X-UGC': ['X-BUGANDA'],
 	'X-XTF': ['X-TUSCANY'],
 	'X-ZAR': ['ZA-WC', 'ZA-NC', 'ZA-EC'], // the Cape Colony
 	'X-AUC': ['AU-NSW'],
@@ -417,6 +425,10 @@ export const REGION_NAMES: Record<string, string> = {
 	'X-SWAHILI': 'Tanzanian coast',
 	'X-LAKE-CHAD': 'Kanem and Lake Chad',
 	'X-NIGER-RIVER': 'Niger valley',
+	'X-SENEGAL-VALLEY': 'Senegal valley',
+	'X-MOORS': 'Trarza, Brakna, Gorgol and Guidimaka',
+	'X-BAMAKO': 'Bamako and around',
+	'X-BUGANDA': 'Buganda',
 	'X-SOUTH-RIVERS': 'Southern Rivers (Guinea)',
 	'KE-300': 'Kenyan coast',
 	'CI-03': 'Kong',
@@ -972,6 +984,15 @@ export const ALSO: Record<
 		['r:CI-03', 1888, 1900, true],
 		['r:X-NIGER-RIVER', 1800, 1885, true]
 	],
+	// Guinée cloth beyond the Senegal valley and the Moors' country (REGIONS). Kayes: “unité monétaire
+	// généralement bien acceptée” in the trade of Galam about 1851 (Pasquier 1987, p. 275), “une véritable
+	// monnaie” on the upper Senegal in 1863 (Mage), only a third of a caravan tax was paid in coin in
+	// 1897 (Masaki 2025, p. 76). Bamako: the army paid in it by the tariffs of 1884 to 1888, and half in
+	// coin in 1888–89 (the same, pp. 67–71).
+	'X-SNG': [
+		['r:ML-1', 1851, 1897, true],
+		['r:X-BAMAKO', 1884, 1889, true]
+	],
 	// The Ottoman province of Tripoli from 1835: “used Ottoman currency” (Schuler, from Pamuk 2000, p. 185).
 	'X-OTK': [
 		['t:LY', 1835, 1839, true],
@@ -1096,6 +1117,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-MZR': true,
 	'X-NGC': true,
 	'X-MYJ': true,
+	'X-SNG': true, // cloth, beside coin and millet
+	'X-UGC': true, // cowries, by today's borders
 	'X-USW': true, // wampum, beside other money
 	'X-XSD': true, // the Spanish dollar, beside local money
 	'X-XOP': true

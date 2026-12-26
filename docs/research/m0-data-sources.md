@@ -4426,8 +4426,7 @@ For the user to review once it is live. The entries are in `ALSO` (`scripts/data
 
 **Money the catalogue lacks** (proposals only; values as the source has them)
 
-- **Uganda's cowrie,** early 19th century to about 1905: 12,000 to the pound in 1900 (AEH 53.1, p. 166 ff.), 1,000 to the rupee in 1905 (Guyer and Pallaver 2018, p. 12).
-- **Guinée cloth,** Senegal, Mauritania and the upper Niger, about 1800 to 1907: 0.80 francs a metre by the tariff of 1884, 0.66 to 1.3 by town in 1887–88 (AEH 53.1, p. 67).
+- **Uganda's cowrie and guinée cloth:** added the same day, as `X-UGC` and `X-SNG`; see the next section.
 - **Bornu's strips of cotton (gábagá),** to about 1912: 8 cowries, and 4 to the rotl of account; 45 to 100 rotls to the dollar in 1851 (Barth).
 - **Madagascar's cut silver and ariary,** to 1900: the ariary at 5 francs; an ox at 2 piastres in 1872 (Schuler).
 - **The Algiers budju,** to 1830: 24 muzuna, about 11 g of silver, about 8 g from 1821 (Schuler, with question marks). **The Tunisian piastre before 1847** and **the Tripoli piastre to 1835:** no value read.
@@ -4436,3 +4435,63 @@ For the user to review once it is live. The entries are in `ALSO` (`scripts/data
 - **Katanga's copper crosses:** not researched.
 
 **Not opened, or no text:** Hogendorn and Johnson 1986, Campbell 2005, Pankhurst 1968, Tschoegl 2001, Kuroda, Gill 1991 and Mazard 1953 (known through others); Nachtigal; Sanchez on Madagascar (refused by the archive's bot check); two papers of the IRD (its site was down).
+
+## Uganda's cowries and guinée cloth (2026-12-26, R-166)
+
+Two new currencies, approved by the user: `X-UGC`, the cowrie in Uganda (1800–1905, against the Indian rupee), and `X-SNG`, the piece of guinée cloth on the Senegal (1800–1907, against the French franc). The points are in `africa-money.ts`. Years without a rate have no value: nothing is joined between them (`reach: 0`).
+
+**How it was read.** Mage: in the text of Project Gutenberg's edition, and checked by `pnpm data:citations`. The others: through a page-fetching tool that returns short extracts, so their quotations and tables are as that tool gave them, not checked on the page images. They are cited with `read`, which the citation check doesn't open.
+
+### Cowries (`X-UGC`)
+
+| Years   | Cowries to the rupee | Source                                                                                                      | Tier |
+| ------- | -------------------- | ----------------------------------------------------------------------------------------------------------- | ---- |
+| 1893    | 300                  | Pallaver 2015, table 1, p. 486 (from FO 107/18)                                                             | C    |
+| 1894–95 | 200                  | the same                                                                                                    | C    |
+| 1896–97 | 800                  | the same, p. 481: "the exchange value was eight hundred cowries to the rupee", dated only as "at this time" | D    |
+| 1900    | 800                  | table 1 (FO 2/297), and the hut tax's rate, p. 483. "1£=12,000 cowries" there agrees, at 15 rupees          | C    |
+| 1901    | 950                  | table 1                                                                                                     | C    |
+| 1902    | 1,000                | table 1 (FO 2/956)                                                                                          | C    |
+| 1904    | 1,000                | the same                                                                                                    | C    |
+| 1905    | 1,000                | p. 497: "One rupee corresponded to ten kiasa (1,000 cowries)"; Guyer and Pallaver 2018, p. 12               | C    |
+
+- **Source:** Pallaver, K. (2015), ["The African Native Has No Pocket"](https://www.academia.edu/30747439/_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda), _International Journal of African Historical Studies_ 48 (3).
+- **Start:** "Cowries reached Buganda during the reign of Semakookiro (ca. 1800–1812)" and were popular by the mid-19th century (p. 476). So 1800 is the earliest year it could be.
+- **End:** refused for taxes from 1 April 1901, import barred after 8 July 1901 (p. 483); in 1902 Buganda's council said that they were no longer of value, but "people everywhere continued to use cowries in their daily transactions" (p. 485). The cents of 1905 were made to replace them. They were "still circulating well into the 1910s" (p. 498). 1905 is the last rate used, not the end of their use.
+- **Left out, 1910:** 300 to the rupee in Bunyoro (table 1; p. 498). The text says that the shell's value had "dropped" to this, and that traders refused it, but 300 to the rupee is a rise from 1,000. One of the two is wrong, or the text means something else.
+- **Prices, not rates:** under Mutesa a goat was 500 shells and a cow 2,000 (p. 477). No rate to the dollar or to ivory in coin was found for the years before 1893.
+- **Kiasa:** a string of a hundred shells (Guyer and Pallaver, p. 8), readable as an amount.
+- **Map:** Buganda by today's Central Region (Natural Earth), dotted. Not the rest of Uganda: outside Buganda the text names only Bunyoro in 1910, and tribute in shells from Koki and Kiziba.
+- **Checks:** Uganda's first stamps, of 1895, were valued at 200 cowries to the rupee (Wikipedia, "Uganda Cowries"; not used).
+
+### Guinée cloth (`X-SNG`)
+
+The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute and trade counted in pieces: "La pièce de guinée et la barrique de mil constituent les unités de valeur" in the Walo's wholesale trade (Pasquier, p. 288). The metre was only the army's measure in the 1880s.
+
+| Years   | Francs a piece               | Source                                                                                                                                         | Tier |
+| ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1842    | 15                           | Pasquier 1987, p. 930, note 188: "de 15 F. à 12 F. 12" from 1842 to 1849                                                                       | D    |
+| 1843–47 | 17.9, 15.3, 15.2, 15.4, 14.1 | the same, table X, p. 191: 106,000 pieces for 1.9 million francs, 157,000 for 2.4, 269,000 for 4.1, 234,000 for 3.6, 185,000 for 2.6 (derived) | D    |
+| 1848    | 13                           | the same, p. 2034, note 81, the customs' valuation. Table X comes to 13.3 (derived)                                                            | D    |
+| 1849    | 12.12 (11.8–13.5)            | p. 930; 13.50 on credit, p. 916, note 163; table X comes to 11.8 (derived)                                                                     | D    |
+| 1851–52 | 13.95                        | p. 268 and note 36: 52,463 pieces sent to Bakel for 732,109 francs (derived)                                                                   | D    |
+| 1855    | 9 (9–15)                     | p. 2034, note 81, the customs' valuation, which Pasquier thinks too low: "devrait se situer entre 14 et 15 F"                                  | E    |
+| 1863    | 17.75                        | Mage 1868, the account of his purchases: 60 pieces for 1,065 francs (derived)                                                                  | D    |
+| 1864    | 22.50                        | Mage, at Madiga: 40 pieces, "plus de 900 francs" (derived, a minimum)                                                                          | D    |
+| 1881    | 10 (10–20.62)                | Masaki 2025, p. 66: about 10 at Saint-Louis, 19.52–20.62 at Médine                                                                             | D    |
+| 1884    | 12                           | p. 67: "was set at 0.80 francs per meter", at 15 metres (derived)                                                                              | D    |
+| 1887–88 | 9.90 (9.90–19.50)            | p. 68: 0.66 a metre from Bakel to Diamou, 1.30 at Bamako (derived)                                                                             | D    |
+| 1893    | 7.50 (7.00–7.50)             | table 3, p. 77: taken for taxes at Matam, and at Podor at 7.00; European makes                                                                 | D    |
+| 1895    | 7.50                         | the same, both districts                                                                                                                       | D    |
+
+- **Sources:** Pasquier, R. (1987), _Le Sénégal au milieu du XIXe siècle_, thesis, parts [1](https://www.sfhom.com/sfhom/theserogerpasquierlesenegal1.pdf), [2](https://www.sfhom.com/sfhom/theserogerpasquierlesenegal2.pdf) and [5](https://www.sfhom.com/sfhom/theserogerpasquierlesenegal5.pdf); Mage, E. (1868), [_Voyage dans le Soudan occidental_](https://www.gutenberg.org/ebooks/76506); Masaki, T. (2025), [_African Economic History_ 53 (1)](https://aeh.uwpress.org/content/wpaeh/53/1/60.full.pdf).
+- **Mage's misprint.** He prints 27 fr. 75 a piece and 1,065 francs for the 60. At 27.75 they would be 1,665. The account's total, 3,647.90, adds up only with 1,065, so the price was 17.75.
+- **One series, several places.** Saint-Louis where there is a choice. The cloth was dearer up the river, by half to double.
+- **Left out, 1850:** 1.7 million francs for about 140,000 pieces, because the count was itself worked out from a price. **1847:** the customs' 22 francs, which Pasquier calls an error.
+- **Before 1842, only gum:** 50–100 kg a piece in 1817–19, 35–45 in 1820–25, 30–35 in 1826–30, 22–30 in 1832–38 (Pasquier, table XXVI, p. 928, from Duchon-Doris). No price of gum in francs was found with them, so no value is derived.
+- **It was money:** "l'unité monétaire au Sénégal" (Pasquier, p. 258); "une véritable monnaie" on the upper Senegal (Mage, note 17); "unité monétaire généralement bien acceptée" in the trade of Galam (Pasquier, p. 275). The Brakna's treaties count in pieces from 1785 to 1891 (Marty 1921, [_Les Brakna_](https://www.gutenberg.org/ebooks/44488), pp. 36, 80–85).
+- **Start:** the standard unit of account by the late 18th century (Guyer and Pallaver 2018, p. 5). 1800 is the start of the map, not of the money.
+- **End:** in 1907 "the use of commodity currency for tax payments was prohibited in this region" (Masaki, p. 77). Among the Moors it went on: blood money of 340 pieces was fixed in the disputes of 1911–14 (Marty, p. 206).
+- **Map,** all dotted: the Senegal valley from Saint-Louis to Bakel, and Trarza, Brakna, Gorgol and Guidimaka, 1800–1907; Kayes 1851–97; Bamako and around 1884–89, where the army paid in it. By today's regions, with straight cuts for Bakel and Bamako, which are the app's own. Not Ségou, where Mage says that it had little value.
+- **No picture:** none was looked for beyond the catalogue's own.
+- **Not opened** (the site refused or failed): Masaki 2022 on guinée and the French empire, Kobayashi 2017 (abstract only), "Multiple Monies in Senegambia" (its author not seen), Webb and Curtin; Duchon-Doris 1842 and Baillaud 1902 on Gallica. They are the best leads for values before 1842 and after 1895.

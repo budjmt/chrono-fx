@@ -10,6 +10,7 @@ import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain
 import { book, doc, read, wiki, type Citation } from './cite.js';
 import { HARIGAMI, HSUS } from './sources/crop-units.js';
 import { GUINEA } from './sources/bullion.js';
+import { GUYER_PALLAVER } from './sources/africa-money.js';
 
 export interface CuratedMultiple {
 	name: string;
@@ -412,6 +413,26 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					basis:
 						'176 grains of silver by Regulation VII of 1833, against the Bombay and Madras rupees’ 165.62 (derived)',
 					cite: PRINSEP_SICCA
+				}
+			]
+		}
+	],
+	'X-UGC': [
+		{
+			name: 'kiasa',
+			plural: 'kiasa',
+			also: ['string of cowries', 'string'],
+			values: [
+				{
+					from: 1800,
+					to: 1905,
+					value: 100,
+					tier: 'B',
+					basis: 'a string of one hundred cowries',
+					cite: GUYER_PALLAVER(
+						8,
+						'cowries were bored and put on strings of one hundred shells called kiasa'
+					)
 				}
 			]
 		}

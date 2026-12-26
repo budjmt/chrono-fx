@@ -1305,6 +1305,13 @@ export const DOCS: Record<
 		url: 'https://www.gutenberg.org/ebooks/26866',
 		text: 'https://www.gutenberg.org/cache/epub/26866/pg26866.txt'
 	},
+	// R-166: what a piece of guinée cloth was worth on the upper Senegal in 1863–64.
+	'mage-1868': {
+		citation:
+			'Mage, E. (1868). Voyage dans le Soudan occidental (Sénégambie-Niger). Paris: Hachette (Project Gutenberg ebook 76506)',
+		url: 'https://www.gutenberg.org/ebooks/76506',
+		text: 'https://www.gutenberg.org/cache/epub/76506/pg76506.txt'
+	},
 	'papadopoli-1893': {
 		citation:
 			'Papadopoli Aldobrandini, N. (1893). Le monete di Venezia, vol. 1, appendix: the gold ducat’s value',

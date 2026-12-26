@@ -321,6 +321,18 @@ describe('Africa in the 19th century (R-166)', () => {
 		expect(dotted('X-XSD', 'h:Funj Sultanate', 1814)).toBe(true);
 		expect(refs('X-ATT', 1814)).not.toContain('h:Funj Sultanate');
 	});
+	it('has cowries in Buganda and guinée cloth on the Senegal, dotted, and not beyond', () => {
+		for (const y of [1800, 1870, 1905]) {
+			expect(refs('X-UGC', y)).toEqual(['r:X-BUGANDA']);
+			expect(dotted('X-UGC', 'r:X-BUGANDA', y)).toBe(true);
+		}
+		expect(refs('X-UGC', 1906)).toEqual([]);
+		expect(refs('X-SNG', 1820).sort()).toEqual(['r:X-MOORS', 'r:X-SENEGAL-VALLEY']);
+		expect(refs('X-SNG', 1870).sort()).toEqual(['r:ML-1', 'r:X-MOORS', 'r:X-SENEGAL-VALLEY']);
+		expect(refs('X-SNG', 1887)).toContain('r:X-BAMAKO');
+		expect(refs('X-SNG', 1907).sort()).toEqual(['r:X-MOORS', 'r:X-SENEGAL-VALLEY']);
+		for (const ref of refs('X-SNG', 1887)) expect(dotted('X-SNG', ref, 1887), ref).toBe(true);
+	});
 	it('has the rupee take over from the thaler on the East African coast', () => {
 		expect(dotted('X-ATT', 'h:Omani coast of East Africa', 1851)).toBe(true);
 		expect(at('INR', 'h:Sultanate of Zanzibar', 1862)).toBeUndefined();
@@ -354,7 +366,9 @@ describe('Africa in the 19th century (R-166)', () => {
 			!places
 				.find((p) => p.ref === `t:${code}`)
 				?.uses.some(([, from, to]) => from <= year && year <= (to ?? NOW));
-		for (const code of ['UG', 'MW', 'ZM', 'CF', 'MR']) expect(blank(code, 1870), code).toBe(true);
+		for (const code of ['MW', 'ZM', 'CF']) expect(blank(code, 1870), code).toBe(true);
+		// Cowries and guinée cloth, in part of each
+		for (const code of ['UG', 'MR']) expect(blank(code, 1870), code).toBe(false);
 		for (const code of ['TD', 'GQ', 'LR', 'YT', 'SH']) {
 			expect(blank(code, 1890), code).toBe(false);
 			expect(blank(code, 1914), code).toBe(false);

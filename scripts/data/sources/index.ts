@@ -3114,6 +3114,63 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.jstor.org/stable/183101'
 		}
 	},
+	'pallaver-2015': {
+		id: 'pallaver-2015',
+		name: 'Pallaver, “The African Native Has No Pocket” (2015): cowries to the rupee in Uganda, 1893–1905',
+		url: 'https://www.academia.edu/30747439/_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Pallaver, K.',
+			date: '2015',
+			title:
+				'“The African Native Has No Pocket”: Monetary Practices and Currency Transitions in Early Colonial Uganda',
+			detail: 'International Journal of African Historical Studies 48 (3), pp. 481–497, table 1',
+			url: 'https://www.academia.edu/30747439/_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda'
+		}
+	},
+	'pasquier-1987': {
+		id: 'pasquier-1987',
+		name: 'Pasquier, Le Sénégal au milieu du XIXe siècle (1987): guinée cloth in francs, 1842–55',
+		url: 'https://www.sfhom.com/sfhom/theserogerpasquierlesenegal1.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Pasquier, R.',
+			date: '1987',
+			title: 'Le Sénégal au milieu du XIXe siècle : la crise économique et sociale',
+			detail: 'Thesis, Université de Paris-Sorbonne, pp. 191, 268, 916, 930, 2034',
+			url: 'https://www.sfhom.com/sfhom/theserogerpasquierlesenegal1.pdf'
+		}
+	},
+	'mage-1868': {
+		id: 'mage-1868',
+		name: 'Mage, Voyage dans le Soudan occidental (1868): guinée cloth in francs, 1863–64',
+		url: 'https://www.gutenberg.org/ebooks/76506',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Mage, E.',
+			date: '1868',
+			title: 'Voyage dans le Soudan occidental (Sénégambie-Niger)',
+			detail: 'Paris: Hachette',
+			url: 'https://www.gutenberg.org/ebooks/76506'
+		}
+	},
+	'masaki-2025': {
+		id: 'masaki-2025',
+		name: 'Masaki, The French Invasion of the Upper Senegal River (2025): guinée cloth in francs, 1881–95',
+		url: 'https://aeh.uwpress.org/content/wpaeh/53/1/60.full.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Masaki, T.',
+			date: '2025',
+			title: 'The French Invasion of the Upper Senegal River and Payment Issues, 1880–1900',
+			detail: 'African Economic History 53 (1), pp. 66–68, 77',
+			url: 'https://aeh.uwpress.org/content/wpaeh/53/1/60.full.pdf'
+		}
+	},
 	'bell-1950': {
 		id: 'bell-1950',
 		name: 'Bell, The Manilla Token (1950): the redemption of 1948–49',

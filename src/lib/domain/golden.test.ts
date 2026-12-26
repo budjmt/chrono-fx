@@ -362,6 +362,35 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const y of [1899, 1950]) expect(run(1, 'X-NGM', y, 'GBP', y, 'cti').ok).toBe(false);
 	});
 
+	it('Uganda’s cowries to the rupee, in the years with a rate only (R-166)', () => {
+		const rates = { 1893: 300, 1894: 200, 1895: 200, 1896: 800, 1897: 800, 1900: 800, 1901: 950 };
+		for (const [y, n] of Object.entries({ ...rates, 1902: 1000, 1904: 1000, 1905: 1000 }))
+			near(of('X-UGC', Number(y), 'INR'), 1 / n, 1e-6);
+		for (const [y, tier] of [
+			[1893, 'C'],
+			[1896, 'D'],
+			[1905, 'C']
+		] as const)
+			expect(run(1, 'X-UGC', y, 'INR', y, 'cti')).toMatchObject({ tier });
+		for (const y of [1850, 1892, 1898, 1899, 1903, 1906])
+			expect(run(1, 'X-UGC', y, 'INR', y, 'cti').ok).toBe(false);
+	});
+
+	it('guinée cloth by the piece in francs, in the years with a value only (R-166)', () => {
+		const values = { 1842: 15, 1843: 1900 / 106, 1847: 2600 / 185, 1848: 13, 1849: 12.12 };
+		// 1863: the 1,065 francs of Mage's account over its 60 pieces, not the 27.75 it prints for one.
+		const later = { 1851: 732109 / 52463, 1855: 9, 1863: 17.75, 1864: 22.5, 1881: 10 };
+		const tariffs = { 1884: 12, 1887: 9.9, 1888: 9.9, 1893: 7.5, 1895: 7.5 };
+		for (const [y, francs] of Object.entries({ ...values, ...later, ...tariffs })) {
+			near(of('X-SNG', Number(y), 'X-FRR'), francs, 1e-5);
+			expect(run(1, 'X-SNG', Number(y), 'X-FRR', Number(y), 'cti')).toMatchObject({
+				tier: y === '1855' ? 'E' : 'D'
+			});
+		}
+		for (const y of [1820, 1841, 1850, 1854, 1870, 1885, 1894, 1900])
+			expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti').ok).toBe(false);
+	});
+
 	it('the transferable rouble at the Soviet rouble’s official rate, then the Comecon bank’s', () => {
 		near(of('X-TRR', 1964, 'USD'), 1 / 0.9, 1e-4);
 		for (const y of [1972, 1974, 1978, 1984]) near(of('X-TRR', y, 'SUR'), 1, 1e-6);
