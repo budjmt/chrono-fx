@@ -55,8 +55,10 @@ describe('where currencies were used', () => {
 		expect(refs('X-XRD', 100)).toEqual(['h:Roman Empire']);
 		expect(rough('X-XRD', 100)).toBe(false);
 		// A colony’s money never takes the empire's borders.
-		expect(refs('X-NYC', 1750)).toEqual(['r:US-NY']);
-		expect(rough('X-NYC', 1750)).toBe(true);
+		expect(refs('X-NYC', 1750)).toEqual(['h:New York']);
+		expect(rough('X-NYC', 1750)).toBe(false);
+		expect(refs('X-NSC', 1770)).toEqual(['r:CA-NS']);
+		expect(rough('X-NSC', 1770)).toBe(true);
 		expect(refs('X-PLD', 1930)).toEqual(['c:291']);
 	});
 
@@ -415,4 +417,19 @@ it('names each disputed area, with its source’s note written out', () => {
 		expect(name).not.toMatch(/\uFEFF|\b(Is?|Ter|[NSW])\./);
 		expect(note ?? '').not.toMatch(/admin\.|U\.[KS]|Azer\.|UAE/i);
 	}
+});
+
+describe('the thirteen colonies', () => {
+	it('have the money of each all over it, in the borders of the time', () => {
+		expect(refs('X-VAC', 1770)).toEqual(['h:Virginia']);
+		expect(areasAt(map, 'X-NYC', 1680)[0]![3]).toBeUndefined();
+		for (const id of ['X-CTC', 'X-GAC', 'X-MAC', 'X-NYC', 'X-PAC', 'X-VAC'])
+			for (const area of areasAt(map, id, 1770)) expect(area[3], id).toBeUndefined();
+		// Before the first counties, the nearest year's stand in.
+		expect(areasAt(map, 'X-VAT', 1620)[0]![3]).toBe(1);
+	});
+	it('have wampum in the northern ones only', () => {
+		expect(refs('X-USW', 1650)).toContain('h:New Netherland');
+		expect(refs('X-USW', 1650)).not.toContain('t:US');
+	});
 });

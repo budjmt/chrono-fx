@@ -406,7 +406,8 @@
 				.map((s) => label(s, 'state')),
 			...(layers.today && era?.file !== 'today' ? [...(today?.territories ?? [])] : [])
 				.sort(bySize)
-				.map((s) => ({ ...label(s, 'today'), text: place(s.ref.slice(2)) }))
+				.map((s) => ({ ...label(s, 'today'), text: place(s.ref.slice(2)) })),
+			{ text: 'Arctic sea ice', at: [-165, 79], area: 0.16, kind: 'state' }
 		];
 	});
 
@@ -452,7 +453,9 @@
 			name: nameOf(ref),
 			users: users.get(ref) ?? [],
 			how: standIns.has(ref)
-				? ' (somewhere within it; just where isn’t known)'
+				? ref.startsWith('t:')
+					? ' (somewhere within today’s borders)'
+					: ' (somewhere within it)'
 				: DIVIDED.has(ref) && (users.get(ref)?.length ?? 0) > 1
 					? ' (each in a part of it)'
 					: ''
@@ -462,6 +465,7 @@
 	const scene = $derived.by((): Scene => ({
 		land: today ? [...today.territories, ...today.unassigned] : [],
 		lakes: today?.lakes ?? [],
+		ice: today?.ice ?? [],
 		coast: today?.levels,
 		painted: layered,
 		time: layers.time ? ofTheYear : [],
@@ -477,6 +481,13 @@
 	const projection = $derived(prefs.settings.mapProjection);
 	const source = $derived(map?.sources.find((s) => s.id === era?.source));
 	const modern = $derived(map?.sources.find((s) => s.id === 'natural-earth'));
+	/** The colonies of North America have borders from another source than the states around them. */
+	const colonial = $derived(
+		ofTheYear.some((s) => s.ref === 'h:Massachusetts')
+			? map?.sources.find((s) => s.id === 'newberry')
+			: undefined
+	);
+	const ice = $derived(map?.sources.find((s) => s.id === 'nsidc'));
 	/** The years a currency was used in a place without a break, whichever file has its borders. */
 	function yearsHere(ref: ShapeRef) {
 		const runs = map && currency ? (map.areas[currency.id] ?? []) : [];
@@ -849,8 +860,8 @@
 				{:else}
 					<span><i class="key" aria-hidden="true"></i> used here</span>
 					<span>
-						<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders; just where
-						isn’t known
+						<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders, often
+						today’s: those of the time aren’t known
 					</span>
 					{#if scene.disputed.length}<span class="outlined">
 							<i class="edge disputed" aria-hidden="true"></i> disputed today, whatever its colour
@@ -879,9 +890,19 @@
 					{#if source && source !== modern}
 						<a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>
 						({source.license}),{/if}
+					{#if colonial}<a href={colonial.url} target="_blank" rel="noopener noreferrer">
+							{colonial.name}
+						</a>,{/if}
 					{#if modern}<a href={modern.url} target="_blank" rel="noopener noreferrer">
 							{modern.name}
 						</a>{/if}; simplified. The older a border, the rougher it is.
+					{#if ice}Arctic sea ice: a typical September of 1981–2010, whatever the year shown (<a
+							href={ice.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{ice.name}
+						</a>).{/if}
 				</span>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</footer>

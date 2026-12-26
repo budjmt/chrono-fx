@@ -41,6 +41,7 @@ import {
 	SAHARA_WEST,
 	SOMEWHERE_IN,
 	STANDS_FOR,
+	UNCHANGED,
 	WESTERN_SAHARA,
 	type StateCode
 } from './map-regions.js';
@@ -50,8 +51,11 @@ import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
 import { clipped, overTheShore } from './map-coast.js';
+import { colonies } from './map-colonies.js';
 import { contested } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
+import { iceWithin } from './map-ice.js';
+import { readShapefile } from './shapefile.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -72,6 +76,14 @@ const FILES = {
 	cshapes: {
 		name: 'cshapes-2.0.geojson',
 		url: 'https://icr.ethz.ch/data/cshapes/CShapes-2.0.geojson'
+	},
+	newberry: {
+		name: 'US_AtlasHCB_Counties_Gen01.zip',
+		url: 'https://digital.newberry.org/ahcb/downloads/gis/US_AtlasHCB_Counties_Gen01.zip'
+	},
+	nsidc: {
+		name: 'median_extent_N_09_1981-2010_polyline_v4.0.zip',
+		url: 'https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/shapefiles/shp_median/median_extent_N_09_1981-2010_polyline_v4.0.zip'
 	},
 	...Object.fromEntries(
 		[
@@ -343,6 +355,10 @@ async function main() {
 			shape: f.geometry
 		}))
 		.filter((p) => p.from <= p.to && p.to >= earliest);
+	const settled = colonies(readShapefile(await file('newberry')));
+	const twice = settled.find((s) => polities.some((p) => p.name === s.name));
+	if (twice) throw new Error(`map-colonies.ts: Cliopatria has a ${twice.name} too`);
+	polities.push(...settled);
 
 	// ── Which territories, and when ──────────────────────────────────────────
 	const { region } = require('cldr-core/supplemental/currencyData.json').supplemental
@@ -384,6 +400,8 @@ async function main() {
 			if (fix?.validTo !== undefined) p.to = fix.validTo;
 		}
 	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+	/** Some parts of countries have the borders they always had: those are known. */
+	const asToday = (r: string) => !UNCHANGED.has(r);
 	/** When a country's own next currency came: a neighbour's money it was still using ends there. */
 	const ownStart = (place: string, after: Year) =>
 		Math.min(
@@ -504,7 +522,7 @@ async function main() {
 				for (const p of held) out.set(`h:${p.name}`, { as: near!.as });
 			}
 			const parts = REGIONS[c.id];
-			if (!held.length && parts) for (const r of parts) out.set(`r:${r}`, true);
+			if (!held.length && parts) for (const r of parts) out.set(`r:${r}`, asToday(r));
 			else
 				for (const u of list) {
 					// A state of the time stands for the countries of today that lie in it, and for
@@ -523,7 +541,7 @@ async function main() {
 		for (const s of found) out.set(`c:${s.code}`, false);
 		if (found.length) return out;
 		if (REGIONS[c.id]) {
-			for (const r of REGIONS[c.id]!) out.set(`r:${r}`, true);
+			for (const r of REGIONS[c.id]!) out.set(`r:${r}`, asToday(r));
 			return out;
 		}
 		const drawn: Shape[] = [];
@@ -646,6 +664,12 @@ async function main() {
 					regions: layer(regions),
 					unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
 					lakes,
+					ice: [
+						{
+							shape: iceWithin(readShapefile(await file('nsidc')).flatMap((r) => r.parts)),
+							props: { id: 'Arctic sea ice' }
+						}
+					],
 					// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
 					disputed: disputed
 						.filter(
@@ -791,6 +815,36 @@ function sources(): Source[] {
 				detail: 'Version 2.0; borders simplified',
 				url: 'https://icr.ethz.ch/data/cshapes/',
 				retrieved: retrieved('cshapes')
+			}
+		},
+		{
+			id: 'newberry',
+			name: 'Atlas of Historical County Boundaries (Newberry Library)',
+			url: 'https://digital.newberry.org/ahcb/',
+			license: 'CC0',
+			ref: {
+				type: 'dataset',
+				author: 'Long, J. H. (Ed.), Siczewicz, P., & Kelley, E.',
+				date: '2011',
+				title: 'U.S. historical counties',
+				detail: 'Counties of each colony joined; borders simplified',
+				url: 'https://digital.newberry.org/ahcb/downloads/united_states.html',
+				retrieved: retrieved('newberry')
+			}
+		},
+		{
+			id: 'nsidc',
+			name: 'Sea Ice Index 4 (NSIDC)',
+			url: 'https://nsidc.org/data/g02135',
+			license: 'Free to use with citation',
+			ref: {
+				type: 'dataset',
+				author: 'Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., & Windnagel, A. K.',
+				date: '2017',
+				title: 'Sea Ice Index',
+				detail: 'Version 4; median extent in September, 1981–2010',
+				url: 'https://nsidc.org/data/g02135',
+				retrieved: retrieved('nsidc')
 			}
 		},
 		{

@@ -320,29 +320,14 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-CNM': ['CN-LN', 'CN-JL', 'CN-HL', 'CN-NM'],
 	'X-CNJ': ['CN-NM'],
 	'X-CNQ': ['CN-SC'],
-	'X-CTC': ['US-CT'],
-	'X-DEC': ['US-DE'],
-	'X-GAC': ['US-GA'],
 	'X-HIP': ['US-HI'],
 	'X-INJ': [KASHMIR],
-	'X-MAC': ['US-MA'],
 	'X-MBV': [RUPERTS_LAND],
-	'X-MDC': ['US-MD'],
-	'X-MDT': ['US-MD'],
-	'X-NCC': ['US-NC'],
 	'X-NFD': ['CA-NL'],
 	'X-NFP': ['CA-NL'],
-	'X-NHC': ['US-NH'],
-	'X-NJC': ['US-NJ'],
 	'X-NSC': ['CA-NS'],
 	'X-NSD': ['CA-NS'],
-	'X-NYC': ['US-NY'],
-	'X-PAC': ['US-PA'],
-	'X-PEC': ['CA-PE'],
-	'X-RIC': ['US-RI'],
-	'X-SCC': ['US-SC'],
-	'X-VAC': ['US-VA'],
-	'X-VAT': ['US-VA']
+	'X-PEC': ['CA-PE']
 };
 
 /** Names of those parts that differ from Natural Earth's: usual English ones, and the app's own for Tibet (R-119). */
@@ -798,6 +783,7 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-IDJ': true,
 	'X-MBV': true,
 	'X-MYJ': true,
+	'X-USW': true, // wampum, beside other money
 	'X-XOP': true
 };
 
@@ -826,3 +812,6 @@ export const REDRAWN: { code: number; from: Year; to: Year; as: Year }[] = [
 	{ code: 435, from: 1905, to: 1912, as: 1913 },
 	{ code: 610, from: 1905, to: 1912, as: 1913 }
 ];
+
+/** Of the parts in `REGIONS`, islands: today's borders are those of the time. */
+export const UNCHANGED: ReadonlySet<string> = new Set(['CA-PE', 'US-HI']);

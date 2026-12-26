@@ -32,6 +32,7 @@ export interface Label {
 
 export interface Colours {
 	sea: string;
+	ice: string;
 	land: string;
 	grid: string;
 	text: string;
@@ -46,6 +47,8 @@ export interface Scene {
 	land: Shape[];
 	/** Water within it, whatever is coloured around it. */
 	lakes: Shape[];
+	/** The Arctic's sea ice, under any land. */
+	ice: Shape[];
 	/** The coast of this file's land. */
 	coast: Levels | undefined;
 	painted: Painted[];
@@ -361,6 +364,8 @@ export function draw(
 		colours.grid,
 		0.5
 	);
+	ctx.fillStyle = colours.ice;
+	ctx.fill(together(scene.ice));
 	ctx.fillStyle = colours.sea;
 	ctx.fill(pathOf(SPHERE, () => SPHERE));
 	ctx.globalCompositeOperation = 'source-over';

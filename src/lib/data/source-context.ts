@@ -3071,6 +3071,16 @@ export const CONTEXT: Record<
 		context:
 			'The borders of states and colonies from 1886 to 2011, as on 1 July. Most occupied countries keep their own borders in the world wars. Crimea, Western Sahara, the West Bank, Gaza, the Golan Heights, Sinai (1967–1979), Kashmir, Tibet (a state of its own from 1913 to 1950), East Timor (in Indonesia from 1976 to 2002) and the Baltic states (in the Soviet Union from 1940 to 1991) are drawn as this source has them. This takes no side.'
 	},
+	newberry: {
+		group: 'map',
+		context:
+			'The borders of the thirteen colonies that became the United States, and of those states to 1793, as on 1 July: the counties each had that year, joined. Land that a charter gave a colony beyond its counties is left out.'
+	},
+	nsidc: {
+		group: 'map',
+		context:
+			'The Arctic’s sea ice on the map: where there was ice in at least half of the Septembers of 1981–2010, the month with the least of it. It is drawn the same in every year, as satellites have measured it only since 1978.'
+	},
 	'natural-earth': {
 		group: 'map',
 		context:

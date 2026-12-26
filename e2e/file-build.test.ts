@@ -70,7 +70,7 @@ test.describe('single-file build (file://)', () => {
 		await browser.getByRole('button', { name: 'Show on the map' }).click();
 		const dialog = page.getByRole('dialog', { name: /on the map/ });
 		await expect(dialog.getByRole('application')).toHaveAccessibleName(
-			/Wampum.* was used in \d{4}: United States/,
+			/Wampum.* was used in \d{4}: .*Massachusetts/,
 			{ timeout: 20_000 }
 		);
 		await dialog.getByRole('button', { name: 'All currencies' }).click();

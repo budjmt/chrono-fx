@@ -1,5 +1,6 @@
 /**
- * The states before 1886 whose money each currency was, by their names in Cliopatria 0.2.2
+ * The states before 1886 whose money each currency was, by their names in Cliopatria 0.2.2, and the
+ * colonies of map-colonies.ts by theirs
  * (docs/spec.md §4.6). A state colours the map in the years that both it and the currency last.
  *
  * Named one by one, never by where a place lay: a town's or colony's money would otherwise take
@@ -279,5 +280,23 @@ export const STATES: Record<CurrencyId, string[]> = {
 	'X-UYN': ['Oriental Republic of Uruguay'],
 	VEB: VENEZUELA,
 	'X-VEP': VENEZUELA,
-	'X-VEV': VENEZUELA
+	'X-VEV': VENEZUELA,
+	// The colonies that became the United States (map-colonies.ts)
+	'X-CTC': ['Connecticut'],
+	'X-DEC': ['Delaware'],
+	'X-GAC': ['Georgia (America)'],
+	'X-MAC': ['Massachusetts'],
+	'X-MDC': ['Maryland'],
+	'X-MDT': ['Maryland'],
+	'X-NCC': ['North Carolina'],
+	'X-NHC': ['New Hampshire'],
+	'X-NJC': ['New Jersey'],
+	'X-NYC': ['New York'],
+	'X-PAC': ['Pennsylvania'],
+	'X-RIC': ['Rhode Island'],
+	'X-SCC': ['South Carolina'],
+	'X-VAC': ['Virginia'],
+	'X-VAT': ['Virginia'],
+	// Wampum: New England, New Netherland and New York
+	'X-USW': ['Massachusetts', 'Connecticut', 'Rhode Island', 'New Netherland', 'New York']
 };

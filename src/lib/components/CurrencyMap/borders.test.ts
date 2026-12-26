@@ -166,3 +166,33 @@ it('leaves to Spain what France had left to it in the Sahara by 1904', () => {
 	}
 	expect(holds('c:610', 1904, smara!)).toBe(false);
 });
+
+it('has each colony’s borders of the year', () => {
+	const states = shapesOf(new Levels(read('1500')), 'states', 'h');
+	const holds = (name: string, year: number, at: [number, number]) =>
+		states.some((s) => s.ref === `h:${name}` && s.from <= year && year <= s.to && s.contains(at));
+	const [williamsburg, kentucky, maine, alabama]: [number, number][] = [
+		[-76.75, 37.3],
+		[-84.5, 38],
+		[-69.8, 44.3],
+		[-86.8, 33.5]
+	];
+	expect(holds('Virginia', 1700, williamsburg!)).toBe(true);
+	expect(holds('Virginia', 1700, kentucky!)).toBe(false);
+	expect(holds('Virginia', 1785, kentucky!)).toBe(true);
+	expect(holds('Virginia', 1793, kentucky!)).toBe(false);
+	expect(holds('Massachusetts', 1770, maine!)).toBe(true);
+	expect(holds('Georgia (America)', 1785, [-91.2, 31.8])).toBe(false);
+	expect(holds('Georgia (America)', 1785, alabama!)).toBe(false); // claimed, but in no county
+});
+
+it('has sea ice round the North Pole, and none off Iceland', () => {
+	const [ice] = shapesOf(new Levels(read('today')), 'ice', 't');
+	for (const lon of [-179, -150, -60, 0, 60, 150, 179])
+		expect(ice!.contains([lon, 87]), String(lon)).toBe(true);
+	expect(ice!.contains([-18, 67])).toBe(false);
+	// NSIDC has a median of about 6.4 million km² for September; with the land it is joined across, more.
+	const area = ice!.area * 6371 ** 2;
+	expect(area).toBeGreaterThan(6e6);
+	expect(area).toBeLessThan(9e6);
+});

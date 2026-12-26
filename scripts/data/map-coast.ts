@@ -116,6 +116,24 @@ function shapeOf(subject: Path[], added: Path[]): MultiPolygon {
 	return { type: 'MultiPolygon', coordinates };
 }
 
+/** Neighbours as one shape, from their rings, without the slivers their simplified borders leave between them. */
+export function united(rings: Position[][]): MultiPolygon {
+	const all = combine(
+		ClipType.ctUnion,
+		pathsOf({ type: 'Polygon', coordinates: rings }),
+		[],
+		PolyFillType.pftNonZero
+	);
+	return shapeOf(
+		all.filter((path) => {
+			// Below nought for a hole.
+			const area = clipper.Clipper.Area(path);
+			return area > 0 || area < -SPECK * UNIT ** 2;
+		}),
+		[]
+	);
+}
+
 /** The part of a shape within a box. */
 export function clipped(shape: Shape, [west, south, east, north]: Box): Shape {
 	const box = [
