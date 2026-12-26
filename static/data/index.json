@@ -45,16 +45,16 @@
 			"bytes": 1401639
 		},
 		"map/places.json": {
-			"version": "map-afe325b128d3",
-			"bytes": 84136
+			"version": "map-22de797b4cfb",
+			"bytes": 85830
 		},
 		"map/today.json": {
-			"version": "map-7283302a93ed",
-			"bytes": 1120777
+			"version": "map-f84631c9a7ab",
+			"bytes": 1112919
 		},
 		"map/use.json": {
-			"version": "map-143d7979913f",
-			"bytes": 72663
+			"version": "map-81f9232b524e",
+			"bytes": 73876
 		}
 	}
 }

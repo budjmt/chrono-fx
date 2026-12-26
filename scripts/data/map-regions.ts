@@ -477,7 +477,11 @@ export const ALSO: Record<
 		...HELD_IN_PART.map((r): [ShapeRef, Year, null, true] => [`r:${r}`, 2022, null, true])
 	],
 	// Gaza, under Egypt until June 1967.
-	EGP: [['c:6511', 1951, 1966]],
+	// Eritrea, under British military rule: legal tender from April 1941 to October 1942 (Liganda).
+	EGP: [
+		['c:6511', 1951, 1966],
+		['c:531', 1941, 1942, true]
+	],
 	// The West Bank and Gaza: Israel's money was legal tender there (docs/sensitivities.md).
 	ILR: [
 		['t:PS', 1980, 1985],
@@ -536,11 +540,153 @@ export const ALSO: Record<
 	// The silver dollars the army paid in, barred from use in May 1962. The catalogue ends the yuan in 1948.
 	'X-CNU': [['r:CN-XZ', 1951, 1962, true]],
 	// Spain's colony: how far inland the peseta passed isn't known.
-	ESP: [['t:EH', 1886, 1976, true]],
+	// Spanish Guinea: “the Spanish decimal system of pesetas” (Foreign Office handbook 125, 1920, p. 44).
+	ESP: [
+		['t:EH', 1886, 1976, true],
+		['c:411', 1920, 1968]
+	],
 	MAD: [[`r:${SAHARA_WEST}`, 2012, null]],
 	DZD: [
 		['t:EH', 1976, 2011, true],
 		[`r:${SAHARA_EAST}`, 2012, null, true]
+	],
+
+	// ── Africa under colonial rule, to 1961 (R-166, 2026-12-25; quotations and gaps in its task) ──
+	// Solid: a law or a survey of the time makes it the money of the whole territory. Hatched: it was
+	// used somewhere within it, beside other money, or brought by an occupying army. A year without a
+	// source stays blank. “Handbook”: US Department of Commerce, Handbook of Foreign Currency and
+	// Exchange (1930). “Liganda”: liganda.ch, which lists each territory's ordinances.
+	'X-FRR': [
+		// Senegal: small coins “declared legal tender” by a decree of 16 August 1826 (BCEAO, History of
+		// WAMU, vol. 1, p. 137). Other money stayed in use; from 1907 the treasury refused cowries (p. 139).
+		['t:SN', 1826, 1885, true],
+		['c:433', 1886, 1906, true],
+		['c:433', 1907, 1944],
+		// The rest of French West Africa: from 1898 the poll tax “would be paid in French money” (p. 139).
+		// The Handbook (p. 74) has the franc in all nine colonies in 1930. Not CShapes 430 (1895–1903),
+		// which takes in the Sahara as France claimed it, to Morocco and Libya.
+		...(['c:434', 'c:437', 'c:438'] as const).flatMap((ref): [ShapeRef, Year, Year, true?][] => [
+			[ref, 1898, 1906, true],
+			[ref, 1907, 1944]
+		]),
+		['c:435', 1904, 1906, true],
+		['c:435', 1907, 1944],
+		['c:432', 1905, 1906, true],
+		['c:432', 1907, 1944],
+		['c:436', 1905, 1906, true],
+		['c:436', 1907, 1944],
+		['c:439', 1919, 1932],
+		// French Equatorial Africa: “The French franc circulated, together with distinct banknotes from
+		// 1917” (Wikipedia, “French Equatorial African franc”); in 1930 the unit of all four (Handbook, p. 73).
+		...(['c:481', 'c:482', 'c:483', 'c:484'] as const).flatMap(
+			(ref): [ShapeRef, Year, Year, true?][] => [
+				[ref, 1917, 1929, true],
+				[ref, 1930, 1944]
+			]
+		),
+		// Togo and Cameroon: French money came with the troops, about 1915 (Liganda); a decree of 20 May
+		// 1921 “Made BAO notes legal tender in Cameroon and Togo” (Bian 2018, p. 24).
+		// CShapes 460 is the British part alone from 1919, and has no French part until 1923.
+		['c:460', 1915, 1918, true],
+		['t:TG', 1919, 1922, true],
+		['c:461', 1923, 1944],
+		['c:470', 1915, 1918, true],
+		['c:471', 1919, 1920, true],
+		['c:471', 1921, 1944],
+		// Madagascar: “introduced French accounting in 1900” (Liganda), from 26 June.
+		['c:580', 1900, 1944],
+		// The Comoros used French coins under the Bank of Madagascar, open from 1926 (a study of its
+		// balance sheets, Johns Hopkins, 2020, p. 8).
+		['t:KM', 1926, 1944],
+		['t:YT', 1926, 1944]
+	],
+	// Togo: mark accounting two years after 1884; “British and French coins were demonetized in 1893”.
+	// Kamerun: a governor's decree of 1886; foreign gold coins demonetized in 1900. South West Africa:
+	// from 1 February 1901 (Liganda).
+	'X-DEG': [
+		['c:460', 1886, 1892, true],
+		['c:460', 1893, 1914],
+		['c:470', 1886, 1899, true],
+		['c:470', 1900, 1914],
+		['c:565', 1901, 1914]
+	],
+	// South West Africa's war notes in marks, until South Africa's money alone was legal tender (1919).
+	'X-DEP': [['c:565', 1915, 1918, true]],
+	GBP: [
+		// British coins “had been declared legal tender in 1893” there, were withdrawn in 1901, and
+		// admitted again from 1906 (Liganda).
+		['c:565', 1893, 1901, true],
+		['c:565', 1906, 1914, true],
+		// The Rhodesias and Nyasaland: the Cape's coinage by Ordinance 3 of 1891 (Mashonaland) and 6 of
+		// 1894 (the Company's other lands: Nyamunda and Mseba 2023, p. 620); Nyasaland's own order of
+		// 1913 (Liganda). In 1930 “the monetary unit is the British pound sterling” (Handbook, pp. 26–27).
+		['c:552', 1891, 1893, true],
+		['c:552', 1894, 1939],
+		['t:ZM', 1894, 1911, true],
+		['c:551', 1912, 1939],
+		['c:553', 1894, 1912, true],
+		['c:553', 1913, 1939],
+		// Liberia: “chiefly British gold and silver” in 1930 (Handbook, p. 109).
+		['c:450', 1930, 1934]
+	],
+	// Liberia's money from 1935 (Wikipedia, “Liberian dollar”: lineage.ts, USD to LRD).
+	USD: [['c:450', 1935, 1942]],
+	// Bechuanaland: “the British Pound” by proclamation of 6 October 1885, under the Cape's laws; it had
+	// “the currency of the Cape Colony and later of South Africa” (Liganda).
+	'X-GBP-ZA': [['c:571', 1886, 1909]],
+	'X-ZAP': [
+		['c:571', 1910, 1961],
+		// Basutoland's coinage proclamation of 1911 and Swaziland's order of 1911, in force in 1912 (Liganda).
+		['c:570', 1911, 1961],
+		['c:572', 1912, 1961],
+		// South West Africa: with the troops of 1915; “sole legal tender” from 1 January 1919 (Liganda).
+		['c:565', 1915, 1918, true],
+		['c:565', 1919, 1961],
+		// Beside sterling in both Rhodesias (Nyamunda and Mseba 2023, pp. 629–632).
+		['c:552', 1910, 1931, true],
+		['c:551', 1912, 1931, true]
+	],
+	// Swaziland took the rand on 14 February 1961 (Hansard, 8 November 1960) and kept it until 1974 (Liganda).
+	ZAR: [['c:572', 1961, 1974]],
+	// The British parts of Togoland and Cameroon: about 1915, with the troops, to their end (Liganda).
+	// Cameroon from 1919: before that no border file has the British part.
+	'X-XWP': [
+		['c:460', 1915, 1918, true],
+		['c:460', 1919, 1922],
+		['c:462', 1923, 1955],
+		['c:472', 1919, 1961]
+	],
+	// Ruanda-Urundi, to 1960 (Wikipedia, “Ruanda-Urundi franc”, from 1916; Liganda, from 1922).
+	'X-BCF': [['c:515', 1921, 1960]],
+	ITL: [
+		// Eritrea: its own tallero to 1921; “the monetary unit is the Italian lira” in 1930 (Handbook, p. 99).
+		['c:531', 1922, 1941],
+		// Libya: used “in the territory occupied by the Italians” (Foreign Office handbook 127, 1920,
+		// p. 54); in 1930 the unit of both provinces (Handbook, p. 100).
+		['c:620', 1913, 1929, true],
+		['c:620', 1930, 1942],
+		// Ethiopia under Italian occupation: by a decree-law in force on 15 July 1936 (Liganda).
+		['c:530', 1936, 1941, true]
+	],
+	// Under British military rule, by an ordinance of 7 April 1941 in Eritrea (Liganda); Ethiopia,
+	// Somalia and British Somaliland, and Zanzibar from 1936, by Wikipedia (“East African shilling”).
+	'X-EAS': [
+		['c:511', 1936, 1963],
+		['c:531', 1941, 1952, true],
+		['c:530', 1941, 1945, true],
+		['c:5200', 1942, 1949, true],
+		['c:521', 1941, 1959]
+	],
+	// British Somaliland: “the monetary unit is the Indian rupee” in 1930 (Handbook, p. 27). Eritrea: to 1 May 1942.
+	INR: [
+		['c:521', 1930, 1940],
+		['c:531', 1941, 1941, true]
+	],
+	// Eritrea's coin “in general use” (Foreign Office handbook 126, 1920, p. 28), preferred to its own
+	// tallero by 1898 (Liganda); Ethiopia's beside Menelik's coin from 1894 (lineage.ts, X-ATT to X-ETM).
+	'X-ATT': [
+		['c:531', 1898, 1945, true],
+		['c:530', 1894, 1945, true]
 	]
 };
 

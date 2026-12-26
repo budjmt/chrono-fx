@@ -230,6 +230,63 @@ describe('contested places (docs/sensitivities.md)', () => {
 	});
 });
 
+describe('colonies that used the ruling power’s money (R-166)', () => {
+	const at = (id: string, ref: string, year: number) =>
+		areasAt(map, id, year).find(([r]) => r === ref);
+	const solid = (id: string, ref: string, year: number) => {
+		const area = at(id, ref, year);
+		return !!area && !area[3];
+	};
+	const hatched = (id: string, ref: string, year: number) => at(id, ref, year)?.[3] === 1;
+
+	it('has the franc in French Africa up to the CFA franc', () => {
+		// The nine colonies of West Africa and four of Equatorial Africa (US handbook, 1930).
+		for (const n of [432, 433, 434, 435, 436, 437, 438, 439, 481, 482, 483, 484])
+			expect(solid('X-FRR', `c:${n}`, 1930), String(n)).toBe(true);
+		expect(hatched('X-FRR', 'c:433', 1900)).toBe(true);
+		expect(at('X-FRR', 'c:481', 1916)).toBeUndefined(); // nothing earlier is sourced
+		expect(at('X-FRR', 'c:580', 1899)).toBeUndefined();
+		expect(solid('X-FRR', 'c:580', 1900)).toBe(true);
+		expect(at('X-FRR', 'c:433', 1945)).toBeUndefined();
+		// Not French West Africa as France claimed it in 1900, to Morocco and Libya.
+		expect(refs('X-FRR', 1900)).not.toContain('c:430');
+		// Algeria and France itself are as they were.
+		expect(refs('X-FRR', 1930)).toContain('c:220');
+		expect(refs('X-FRR', 1930)).not.toContain('c:615');
+	});
+	it('has the mark, then the occupiers’ money, in the German colonies', () => {
+		expect(solid('X-DEG', 'c:460', 1893)).toBe(true);
+		expect(solid('X-DEG', 'c:565', 1901)).toBe(true);
+		for (const id of ['X-FRR', 'X-XWP']) expect(hatched(id, 'c:460', 1916), id).toBe(true);
+		expect(hatched('X-FRR', 'c:470', 1916)).toBe(true);
+		// From 1919 CShapes 460 is the British part of Togoland alone.
+		expect(at('X-FRR', 'c:460', 1919)).toBeUndefined();
+		expect(solid('X-XWP', 'c:460', 1919)).toBe(true);
+		expect(solid('X-FRR', 'c:471', 1921)).toBe(true);
+		expect(solid('X-XWP', 'c:462', 1930)).toBe(true);
+		expect(hatched('X-ZAP', 'c:565', 1918)).toBe(true);
+		expect(solid('X-ZAP', 'c:565', 1919)).toBe(true);
+	});
+	it('has South Africa’s money in the territories around it, and sterling in the Rhodesias', () => {
+		for (const n of [565, 570, 571, 572]) {
+			expect(solid('X-ZAP', `c:${n}`, 1950), String(n)).toBe(true);
+			expect(solid('ZAR', `c:${n}`, 1962), String(n)).toBe(true);
+		}
+		expect(at('X-ZAP', 'c:570', 1910)).toBeUndefined();
+		for (const n of [551, 552, 553]) {
+			expect(solid('GBP', `c:${n}`, 1930), String(n)).toBe(true);
+			expect(at('GBP', `c:${n}`, 1940), String(n)).toBeUndefined();
+			expect(refs('X-SRP', 1940)).toContain(`c:${n}`);
+		}
+	});
+	it('hatches the money of the occupations of Ethiopia and Eritrea', () => {
+		expect(hatched('ITL', 'c:530', 1938)).toBe(true);
+		expect(hatched('X-EAS', 'c:530', 1943)).toBe(true);
+		expect(hatched('X-EAS', 'c:531', 1950)).toBe(true);
+		expect(solid('ITL', 'c:531', 1930)).toBe(true);
+	});
+});
+
 it('draws every country whole, with what it administers', () => {
 	// Square kilometres; Natural Earth's file for ISO 3166 has 54,738 for Guyana.
 	const today = read<Topology>('map/today.json');
