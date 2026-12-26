@@ -395,7 +395,7 @@
 		padding: 0 0.3rem;
 	}
 	.part {
-		background: repeating-linear-gradient(135deg, var(--fill) 0 3px, transparent 3px 6px);
+		background: color-mix(in srgb, var(--fill) 50%, var(--surface-2));
 	}
 	.bar.part span {
 		display: inline-block;

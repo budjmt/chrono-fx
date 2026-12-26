@@ -16,7 +16,7 @@ export interface Painted {
 	shape: Shape;
 	/** One colour for each currency used there; none where the chosen currency isn't used, but others are. */
 	colours: string[];
-	/** Used somewhere within these borders, which are of today or of another year: hatched. */
+	/** Used somewhere within these borders, which are of today or of another year: pale. */
 	approximate: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
@@ -71,38 +71,38 @@ export const isRing = (shape: Shape, projection: GeoProjection) =>
 export const RING = DOT + 2.5;
 
 const patterns = new Map<string, CanvasPattern | null>();
+/** How strong the colour is where only wider borders are known. */
+const PALE = 0.5;
+/** A band's width in pixels: narrow ones shimmered as the map moved. */
+const BAND = 12;
 /**
- * Diagonal stripes: with gaps for a place known only roughly, without for several currencies. They
- * lie on the map, not on the screen, which they would flicker across as the map moved: they start
- * from `from`, a place on it, and grow with it, to be drawn anew only when it is twice as large.
+ * Broad diagonal bands, for several currencies in one place. They lie on the map, not on the screen:
+ * they start from `from`, a place on it, and grow with it, to be drawn anew only when it is twice
+ * as large.
  */
-function stripes(
+function bands(
 	ctx: CanvasRenderingContext2D,
 	colours: string[],
-	gaps: boolean,
 	ratio: number,
 	from: [number, number],
 	scale: number
 ) {
-	const key = [ratio, gaps, ...colours].join();
-	const bands = gaps ? colours.flatMap((c) => [c, undefined]) : colours;
-	const width = gaps ? 3 : 6;
-	const size = bands.length * width;
+	const key = [ratio, ...colours].join();
+	const size = colours.length * BAND;
 	if (!patterns.has(key)) {
 		const tile = document.createElement('canvas');
 		tile.width = tile.height = Math.round(size * ratio);
 		const t = tile.getContext('2d')!;
 		t.scale(tile.width / size, tile.width / size);
-		bands.forEach((colour, i) => {
-			if (!colour) return;
+		colours.forEach((colour, i) => {
 			t.fillStyle = colour;
 			// The band and its repeats, so that the tiles join.
 			for (const shift of [-size, 0, size]) {
-				const x = i * width + shift;
+				const x = i * BAND + shift;
 				t.beginPath();
 				t.moveTo(x, 0);
-				t.lineTo(x + width, 0);
-				t.lineTo(x + width + size, size);
+				t.lineTo(x + BAND, 0);
+				t.lineTo(x + BAND + size, size);
 				t.lineTo(x + size, size);
 				t.fill();
 			}
@@ -284,19 +284,21 @@ export function draw(
 	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
-		if (blank) {
+		// Pale over the land, not over the colour of a larger area around it.
+		if (blank || approximate) {
 			ctx.fillStyle = colours.land;
 			ctx.fill(path);
 		}
 		if (!fills.length) continue;
-		const striped = approximate || fills.length > 1;
 		const from = (globe && projection(shape.centre)) || [x, y];
 		const fill = () =>
-			striped
-				? stripes(ctx, fills, approximate, ratio, from as [number, number], projection.scale())
+			fills.length > 1
+				? bands(ctx, fills, ratio, from as [number, number], projection.scale())
 				: fills[0]!;
 		ctx.fillStyle = fill();
+		ctx.globalAlpha = approximate ? PALE : 1;
 		ctx.fill(path);
+		ctx.globalAlpha = 1;
 		if (time.has(shape)) {
 			line(path, colours.time, 0.9);
 			outlined.add(shape);

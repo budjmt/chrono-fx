@@ -25,6 +25,7 @@ import {
 	ALSO,
 	ANTILLES,
 	CODES_FOR,
+	COMPOSED,
 	CSHAPES,
 	CURRENCY_STATES,
 	DRAWN_ALREADY,
@@ -47,7 +48,7 @@ import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
-import { overTheShore } from './map-coast.js';
+import { clipped, overTheShore } from './map-coast.js';
 import { contested } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
 import { writeDataFile } from './write.js';
@@ -276,7 +277,16 @@ async function main() {
 	const regions = new Map<string, Shape>(
 		[...new Set(parts)].map((r) => [
 			r,
-			OWN_AREAS[r] ? joined(OWN_AREAS[r].map(part)) : find(provinces, 'iso_3166_2', r)
+			OWN_AREAS[r]
+				? joined(OWN_AREAS[r].map(part))
+				: COMPOSED[r]
+					? joined(
+							COMPOSED[r].map(([code, within]) => {
+								const whole = find(provinces, 'iso_3166_2', code);
+								return within ? clipped(whole, within) : whole;
+							})
+						)
+					: find(provinces, 'iso_3166_2', r)
 		])
 	);
 

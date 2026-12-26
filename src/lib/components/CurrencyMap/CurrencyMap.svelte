@@ -7,6 +7,7 @@
 	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
+	import { leading } from '#lib/domain/leading.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
 	import {
 		areasAt,
@@ -328,14 +329,20 @@
 					.map(([ref]) => ref)
 					.filter((ref) => !users.has(ref))
 	);
+	/** Older years have one colour to a place, the currency most its own: the rest are named. */
+	const PLAIN_TO = 1885;
+	const reach = $derived(new Map(used.map(([c, areas]) => [c, areas.length])));
 	const painted = $derived(
-		[...users].flatMap(([ref, list]): Painted[] => {
-			const colours = setApart(list.slice(0, 4).map((u) => colourOf(u.currency))).map(css);
+		[...users].flatMap(([ref, all]): Painted[] => {
+			const list = leading(all, (c) => reach.get(c) ?? 0);
+			const shown = list.slice(0, year <= PLAIN_TO ? 1 : 3);
+			const colours = setApart(shown.map((u) => colourOf(u.currency))).map(css);
 			const approximate = list.every((u) => u.approximate);
 			const blank = approximate && list.some((u) => allOver.has(u.currency));
 			return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate, blank }));
 		})
 	);
+	const standsIn = (p: Painted) => p.approximate && p.shape.ref.startsWith('t:');
 	const layered = $derived(
 		[
 			...painted,
@@ -348,8 +355,9 @@
 				}))
 			)
 		]
-			// The smaller over the larger, so that a colony or an enclave isn't covered.
-			.sort((a, b) => b.shape.area - a.shape.area)
+			// Today's country standing in for an older area goes under what is known better; then the
+			// smaller over the larger, so that a colony or an enclave isn't covered.
+			.sort((a, b) => +standsIn(b) - +standsIn(a) || b.shape.area - a.shape.area)
 	);
 
 	// ── Layers and names ─────────────────────────────────────────────────────
@@ -374,8 +382,23 @@
 		});
 		const bySize = (a: Shape, b: Shape) => b.area - a.area;
 		const mine = new Set(painted.map((p) => p.shape));
+		// Nor is a name written for one that is covered.
+		const known = painted.filter((p) => !p.approximate).map((p) => p.shape);
+		const covered = new Set(
+			painted
+				.filter((p) => standsIn(p) && known.some((s) => s.contains(p.shape.centre)))
+				.map((p) => p.shape)
+		);
+		const used = (s: Shape): Label => {
+			const more = year <= PLAIN_TO ? (users.get(s.ref)?.length ?? 1) - 1 : 0;
+			const l = label(s, 'used');
+			return more ? { ...l, text: `${l.text} +${more}` } : l;
+		};
 		return [
-			...[...mine].sort(bySize).map((s) => label(s, 'used')),
+			...[...mine]
+				.filter((s) => !covered.has(s))
+				.sort(bySize)
+				.map(used),
 			...map.towns.flatMap(({ at, from, names }): Label[] => {
 				const text = year >= from ? nameIn(names, year) : undefined;
 				return text ? [{ text, at, kind: 'town' }] : [];
@@ -774,7 +797,7 @@
 									<li>
 										<i
 											class="key"
-											class:hatched={p.approximate}
+											class:pale={p.approximate}
 											style:--fill={colour(currency)}
 											aria-hidden="true"
 										></i>
@@ -818,7 +841,7 @@
 				{#if shownAs !== 'map'}
 					<span><i class="key" aria-hidden="true"></i> used all over the place, or nearly</span>
 					<span>
-						<i class="key hatched" aria-hidden="true"></i> in a part of it, or somewhere within it
+						<i class="key pale" aria-hidden="true"></i> in a part of it, or somewhere within it
 					</span>
 					<span>
 						{#if shownAs === 'timeline'}Outlined: in use in {formatYear(year)}.{/if} Rows are today’s
@@ -827,11 +850,14 @@
 				{:else}
 					<span><i class="key" aria-hidden="true"></i> used here</span>
 					<span>
-						<i class="key hatched" aria-hidden="true"></i> used somewhere within these borders
+						<i class="key pale" aria-hidden="true"></i> used somewhere within these borders
 					</span>
 				{/if}
 				{#if !currency && shownAs === 'map'}<span>
-						<i class="key several" aria-hidden="true"></i> several currencies
+						{#if year <= PLAIN_TO}<b>+1</b> after a name: another currency was used there too{:else}<i
+								class="key several"
+								aria-hidden="true"
+							></i> several currencies{/if}
 					</span>
 					<span>
 						<i class="key none" aria-hidden="true"></i> no currency in the app’s data; often no state
@@ -998,18 +1024,14 @@
 		border: 1px solid var(--border);
 		background: var(--fill, var(--text-muted));
 	}
-	.key.hatched {
-		background: repeating-linear-gradient(
-			135deg,
-			var(--fill, var(--text-muted)) 0 2px,
-			transparent 2px 5px
-		);
+	.key.pale {
+		background: color-mix(in srgb, var(--fill, var(--text-muted)) 50%, var(--surface-2));
 	}
 	.key.none {
 		background: var(--surface-2);
 	}
 	.key.several {
-		background: repeating-linear-gradient(135deg, var(--tier-c) 0 4px, var(--tier-b) 4px 8px);
+		background: linear-gradient(135deg, var(--tier-c) 50%, var(--tier-b) 50%);
 	}
 	.options {
 		flex: none;

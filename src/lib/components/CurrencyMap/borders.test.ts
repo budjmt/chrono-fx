@@ -130,3 +130,23 @@ it('draws a border along a parallel straight, however few points it has', () => 
 	]);
 	expect(bottom - top).toBeLessThan(1);
 });
+
+it('keeps what reaches the date line on its own side of the world', () => {
+	const russia = shapesOf(new Levels(read('1500')), 'states', 'h').find(
+		(s) => s.ref === 'h:Tsardom of Russia' && s.from <= 1700 && 1700 <= s.to
+	)!;
+	for (const kind of ['equal-earth', 'robinson', 'mercator'] as const) {
+		const path = geoPath(straight(projectionAhead(kind, 100), kind));
+		// By rounding, a point of it may lie just past 180°.
+		const past = structuredClone(russia.outline);
+		for (const ring of past.geometry.coordinates.flat())
+			for (const point of ring) if (point[0]! > 179.9) point[0] = 180.00000000000003;
+		for (const outline of [russia.outline, past]) {
+			const wide = outline.geometry.coordinates.filter((rings) => {
+				const [[left], [right]] = path.bounds({ type: 'Polygon', coordinates: rings });
+				return right - left > 350;
+			});
+			expect(wide, kind).toHaveLength(0);
+		}
+	}
+});

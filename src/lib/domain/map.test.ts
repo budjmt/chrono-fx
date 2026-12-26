@@ -60,6 +60,14 @@ describe('where currencies were used', () => {
 		expect(refs('X-PLD', 1930)).toEqual(['c:291']);
 	});
 
+	it('keeps the Made Beaver to the Hudson’s Bay Company’s lands', () => {
+		expect(refs('X-MBV', 1791)).toEqual(['r:X-RUPERT']);
+		expect(refs('X-MBV', 1830).sort()).toEqual(['r:X-HBC-COLUMBIA', 'r:X-HBC-NW', 'r:X-RUPERT']);
+		expect(refs('X-MBV', 1867)).toEqual(expect.arrayContaining(['r:X-HBC-YUKON', 'r:X-RUPERT']));
+		expect(refs('X-MBV', 1900).sort()).toEqual(['r:X-HBC-NW', 'r:X-RUPERT-LATER']);
+		for (const y of [1713, 1791, 1830, 1886, 1908]) expect(rough('X-MBV', y)).toBe(true);
+	});
+
 	it('borrows a state’s nearest borders for years in which the source has none, and says which', () => {
 		const borrowed: [id: string, year: number, ref: string][] = [
 			['X-XBS', -2500, 'h:Babylonia'],

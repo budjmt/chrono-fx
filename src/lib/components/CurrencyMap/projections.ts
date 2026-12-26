@@ -67,6 +67,11 @@ export function uncut(projection: GeoProjection): GeoProjection {
 
 /** Longest part of a border drawn in one go, in degrees. */
 const STRETCH = 1;
+/**
+ * The date line, a hair short of it: a longitude that rounding put past 180° comes out on the other side of the
+ * world, and Russia had a band across the whole Arctic.
+ */
+const DATE_LINE = 180 - 1e-9;
 /** Mercator's poles are infinitely far away: nothing is drawn beyond this. */
 const MERCATOR_EDGE = 85.05;
 /**
@@ -93,7 +98,8 @@ export function straight(projection: GeoProjection, kind: MapProjection) {
 				last = [x, y];
 			};
 			return {
-				point(x, y) {
+				point(lon, y) {
+					const x = Math.min(DATE_LINE, Math.max(-DATE_LINE, lon));
 					const at = Math.min(edge, Math.max(-edge, y));
 					to(x, at);
 					first ??= [x, at];

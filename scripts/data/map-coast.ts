@@ -116,6 +116,17 @@ function shapeOf(subject: Path[], added: Path[]): MultiPolygon {
 	return { type: 'MultiPolygon', coordinates };
 }
 
+/** The part of a shape within a box. */
+export function clipped(shape: Shape, [west, south, east, north]: Box): Shape {
+	const box = [
+		[west, south],
+		[east, south],
+		[east, north],
+		[west, north]
+	].map(([x, y]) => ({ X: x! * UNIT, Y: y! * UNIT }));
+	return shapeOf(combine(ClipType.ctIntersection, pathsOf(shape), [box]), []);
+}
+
 /** Paths cut into squares of this many degrees, so that a state meets only what is near it. */
 const SQUARE = 10;
 function squares(paths: Path[]): { paths: Path[]; box: Box }[] {

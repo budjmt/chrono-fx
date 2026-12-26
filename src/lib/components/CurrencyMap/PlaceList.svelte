@@ -245,7 +245,7 @@
 		background: var(--fill);
 	}
 	.key.part {
-		background: repeating-linear-gradient(135deg, var(--fill) 0 2px, transparent 2px 5px);
+		background: color-mix(in srgb, var(--fill) 50%, var(--surface-2));
 	}
 	.none {
 		margin: 0;

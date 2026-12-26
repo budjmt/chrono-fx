@@ -22,6 +22,44 @@ export const SAHARA_EAST = 'X-SAHARA-E';
 /** The regions of Ukraine that Russia has held in part since 2022: Donetsk, Luhansk, Zaporizhzhia, Kherson. */
 const HELD_IN_PART = ['UA-14', 'UA-09', 'UA-23', 'UA-65'];
 
+/** The Hudson's Bay Company's lands: its own to 1870, and the posts it kept there after. */
+export const RUPERTS_LAND = 'X-RUPERT';
+export const FORMER_RUPERTS_LAND = 'X-RUPERT-LATER';
+export const NORTH_WEST = 'X-HBC-NW';
+export const COLUMBIA = 'X-HBC-COLUMBIA';
+export const NEW_CALEDONIA = 'X-HBC-BC';
+export const FORT_YUKON = 'X-HBC-YUKON';
+/** The rest of the two provinces: Canada before it had the company's lands. */
+export const SOUTH_ONTARIO = 'X-ONTARIO-S';
+export const SOUTH_QUEBEC = 'X-QUEBEC-S';
+
+type Part = [region: string, within?: [west: number, south: number, east: number, north: number]];
+/**
+ * “Rupert's Land, the vast drainage area of the Hudson Bay basin” (Archives of Manitoba, HBCA, Common
+ * research topics): all Manitoba, most of Saskatchewan, the south of Alberta and Nunavut, and the
+ * north of Ontario and Quebec (The Canadian Encyclopedia, “Rupert's Land”). No border file has it. The straight
+ * lines that cut the provinces are the app's own, near the height of land: hence never drawn as exact.
+ */
+const RUPERT: Part[] = [
+	['CA-MB'],
+	['CA-SK'],
+	['CA-AB', [-116, 48, -109, 53.5]],
+	['CA-ON', [-96, 49.7, -79, 58]],
+	['CA-QC', [-80, 50.5, -68, 63]],
+	['CA-NU', [-102, 60, -86, 66]]
+];
+/** The app's own areas put together from today's provinces and states, or parts of them. */
+export const COMPOSED: Record<string, Part[]> = {
+	[RUPERTS_LAND]: RUPERT,
+	[FORMER_RUPERTS_LAND]: RUPERT,
+	[NORTH_WEST]: [['CA-AB', [-121, 53.5, -109, 61]], ['CA-NT', [-137, 59, -101, 70]], ['CA-YT']],
+	[COLUMBIA]: [['US-WA'], ['US-OR'], ['US-ID'], ['CA-BC']],
+	[NEW_CALEDONIA]: [['CA-BC']],
+	[SOUTH_ONTARIO]: [['CA-ON', [-96, 41, -74, 49.7]]],
+	[SOUTH_QUEBEC]: [['CA-QC', [-80, 44, -57, 50.5]]],
+	[FORT_YUKON]: [['US-AK', [-149, 65, -141, 68]]]
+};
+
 /** A CShapes number, with the years it stands for the code where not all of its own. */
 export type StateCode = number | [code: number, from: Year, to: Year];
 
@@ -232,8 +270,6 @@ export const CURRENCY_STATES: Record<CurrencyId, StateCode[]> = {
 	// The Soviet and Russian money of states that weren't in the Union, or had left the Empire, by 1 July.
 	'X-SUB': [365],
 	'X-RUE': [365],
-	// The Hudson's Bay Company's: not Alaska or Hawaii.
-	'X-MBV': [2, 20],
 	'X-MYJ': [820, 821, 822, 823, 824, 827, 830, 835],
 	GWE: [404],
 	MZE: [541],
@@ -276,8 +312,9 @@ export const CURRENCY_STATES: Record<CurrencyId, StateCode[]> = {
 export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-AUC': ['AU-NSW'],
 	'X-BCD': ['CA-BC'],
-	'X-CAL': ['CA-QC'],
-	'X-CAP': ['CA-ON', 'CA-QC'],
+	// Not the north of today's provinces, which was the Hudson's Bay Company's to 1870.
+	'X-CAL': [SOUTH_QUEBEC],
+	'X-CAP': [SOUTH_ONTARIO, SOUTH_QUEBEC],
 	'X-CNB': ['CN-YN'],
 	// Manchukuo, with the east of Inner Mongolia, and Mengjiang, its middle: see AREA_CITES.
 	'X-CNM': ['CN-LN', 'CN-JL', 'CN-HL', 'CN-NM'],
@@ -289,6 +326,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-HIP': ['US-HI'],
 	'X-INJ': [KASHMIR],
 	'X-MAC': ['US-MA'],
+	'X-MBV': [RUPERTS_LAND],
 	'X-MDC': ['US-MD'],
 	'X-MDT': ['US-MD'],
 	'X-NCC': ['US-NC'],
@@ -326,7 +364,15 @@ export const REGION_NAMES: Record<string, string> = {
 	'UA-23': 'Zaporizhzhia region',
 	'UA-65': 'Kherson region',
 	'UA-40': 'Sevastopol',
-	'UA-43': 'Crimea'
+	'UA-43': 'Crimea',
+	[RUPERTS_LAND]: 'Rupert’s Land',
+	[FORMER_RUPERTS_LAND]: 'Former Rupert’s Land',
+	[NORTH_WEST]: 'The North-West (Hudson’s Bay Company)',
+	[COLUMBIA]: 'Columbia District (Hudson’s Bay Company)',
+	[NEW_CALEDONIA]: 'British Columbia (Hudson’s Bay Company)',
+	[SOUTH_ONTARIO]: 'Southern Ontario',
+	[SOUTH_QUEBEC]: 'Southern Quebec',
+	[FORT_YUKON]: 'Fort Yukon and around'
 };
 
 /**
@@ -404,6 +450,18 @@ export const ALSO: Record<
 	CurrencyId,
 	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
 > = {
+	// The company's monopoly was taken from Rupert's Land to the Pacific and the North-Western Territory
+	// in December 1821 (Wikipedia, “Rupert's Land”). The Columbia south of the 49th parallel went to the
+	// United States in 1846; British Columbia was a colony from 1858 (inferred to end it there). Fort
+	// Yukon: 1847–1869 (FortWiki). In the north to its last year here: trade-units.ts has it on the Mackenzie
+	// in 1864–95.
+	'X-MBV': [
+		[`r:${NORTH_WEST}`, 1821, 1908, true],
+		[`r:${COLUMBIA}`, 1821, 1846, true],
+		[`r:${NEW_CALEDONIA}`, 1847, 1858, true],
+		[`r:${FORT_YUKON}`, 1847, 1869, true],
+		[`r:${FORMER_RUPERTS_LAND}`, 1871, 1908, true]
+	],
 	// South Vietnam, the IMF's member before the country was united in 1976 (map-sdr.ts).
 	// Western Sahara is hatched, as for the dirham. Crimea is Ukraine's until 2014, then hatched: Ukraine
 	// and Russia are both members, and the hatching doesn't say whose it is. So with what Russia holds since.
@@ -559,7 +617,8 @@ export const MEMBERS: Record<
 
 /** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't hatched over the whole. */
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
-	MAD: [['t:EH', 2012, null]]
+	MAD: [['t:EH', 2012, null]],
+	'X-MBV': [[`r:${RUPERTS_LAND}`, 1871, null]]
 };
 
 /** Countries on a currency's list that its area leaves out: Serbia's dinar went on beside the euro. */
