@@ -437,6 +437,7 @@
 
 	const scene = $derived.by((): Scene => ({
 		land: today ? [...today.territories, ...today.unassigned] : [],
+		lakes: today?.lakes ?? [],
 		coast: today?.levels,
 		painted: layered,
 		time: layers.time ? ofTheYear : [],

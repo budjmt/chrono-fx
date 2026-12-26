@@ -12,6 +12,7 @@ export interface Today {
 	unassigned: Shape[];
 	regions: Shape[];
 	disputed: Shape[];
+	lakes: Shape[];
 	levels: Levels;
 }
 
@@ -36,6 +37,7 @@ export const readMap = () =>
 					unassigned: shapesOf(levels, 'unassigned', 't'),
 					regions: shapesOf(levels, 'regions', 'r'),
 					disputed: shapesOf(levels, 'disputed', 'd'),
+					lakes: shapesOf(levels, 'lakes', 't'),
 					levels
 				}
 			};
@@ -86,6 +88,7 @@ export async function prepareMap(kind: MapProjection, year: Year | undefined): P
 		...today.territories,
 		...today.unassigned,
 		...today.disputed,
+		...today.lakes,
 		...states.filter((s) => s.from <= year! && year! <= s.to)
 	];
 	for (let i = 0; i < shapes.length; i += BATCH) {

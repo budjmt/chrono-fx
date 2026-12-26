@@ -286,6 +286,33 @@ test('the map turns as a globe, and remembers its projection', async ({ page }) 
 	await expect(projection).toHaveValue('globe');
 });
 
+test('the globe can be dragged as far at the pole as anywhere', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByText('Map and borders').click();
+	await dialog.getByRole('combobox', { name: /Projection/ }).selectOption('Globe');
+	const names = dialog.getByRole('status');
+	const { width, height } = (await map.boundingBox())!;
+	const middle = { position: { x: width / 2, y: height / 2 } };
+	const box = (await map.boundingBox())!;
+	const pull = async (dx: number, dy: number) => {
+		const [x, y] = [box.x + width / 2, box.y + height / 2];
+		await page.mouse.move(x, y);
+		await page.mouse.down();
+		await page.mouse.move(x + dx, y + dy, { steps: 12 });
+		await page.mouse.up();
+	};
+	// Down past the South Pole, whose middle is Antarctica, and up the other side of the world.
+	for (let i = 0; i < 12; i++) {
+		await pull(0, -150);
+		await map.click(middle);
+		if (/Antarctica/.test((await names.allTextContents()).join())) break;
+	}
+	await expect(names).toContainText('Antarctica');
+	for (let i = 0; i < 6; i++) await pull(150, 0);
+	await map.click(middle);
+	await expect(names.filter({ hasText: 'Antarctica' })).toHaveCount(0);
+});
+
 test('the timeline shows what was used where together', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByRole('button', { name: 'Timeline' }).click();

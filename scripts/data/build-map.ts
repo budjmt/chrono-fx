@@ -78,7 +78,8 @@ const FILES = {
 			'ne_10m_admin_0_disputed_areas',
 			'ne_50m_admin_1_states_provinces',
 			'ne_10m_admin_1_states_provinces',
-			'ne_10m_populated_places_simple'
+			'ne_10m_populated_places_simple',
+			'ne_10m_lakes'
 		].map((f) => [f, { name: `${f}.geojson`, url: `${NE}/${f}.geojson` }])
 	)
 } as Record<string, { name: string; url: string }>;
@@ -205,6 +206,9 @@ function unturned(topo: Topology): Topology {
 	return topo;
 }
 
+/** In square kilometres. */
+const LEAST_LAKE = 2500;
+
 /** The last year drawn from CShapes: from the next, today's borders. */
 const LAST_SHAPES: Year = 2011;
 
@@ -275,6 +279,21 @@ async function main() {
 			OWN_AREAS[r] ? joined(OWN_AREAS[r].map(part)) : find(provinces, 'iso_3166_2', r)
 		])
 	);
+
+	/**
+	 * Lakes large enough to miss: a border down the middle of the Great Lakes made no sense without
+	 * them. Not reservoirs, which older years didn't have, nor the Aral Sea, whose shore of today is
+	 * nothing like that of 1960.
+	 */
+	const lakes = features(await file('ne_10m_lakes'))
+		.filter(
+			(f) =>
+				/lake/i.test(String(f.properties.featurecla)) &&
+				!/aral/i.test(String(f.properties.name)) &&
+				geoArea(wound(f.geometry)) * 6371 ** 2 > LEAST_LAKE
+		)
+		.map((f) => ({ shape: f.geometry, props: { id: String(f.properties.name) } }));
+	console.log(`  lakes: ${lakes.map((l) => l.props.id).join(', ')}`);
 
 	/** Borders on 1 July: the years a CShapes row covers that day. */
 	const states = features(await file('cshapes')).flatMap((f) => {
@@ -600,6 +619,7 @@ async function main() {
 					territories: layer(territories),
 					regions: layer(regions),
 					unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
+					lakes,
 					// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
 					disputed: disputed
 						.filter(
@@ -757,7 +777,7 @@ function sources(): Source[] {
 				author: 'Natural Earth',
 				date: '2022',
 				title:
-					'Admin 0 – countries (ISO point of view), Admin 0 – breakaway, disputed areas, and Admin 1 – states, provinces',
+					'Admin 0 – countries (ISO point of view), Admin 0 – breakaway, disputed areas, Admin 1 – states, provinces, and Lakes',
 				detail: 'Version 5.1.2; borders simplified',
 				url: 'https://www.naturalearthdata.com/',
 				retrieved: retrieved('ne_10m_admin_0_countries_iso')

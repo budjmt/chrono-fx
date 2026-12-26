@@ -8,6 +8,7 @@
 	import type { Shape } from './borders.js';
 	import { DOT, draw, facing, isDot, isRing, RING, type Colours, type Scene } from './draw.js';
 	import { PROJECTIONS, uncut } from './projections.js';
+	import { turned, type Turn } from './turn.js';
 
 	/**
 	 * The drawing itself, on a canvas: wheel, pinch, double click and drag from d3-zoom; the arrow
@@ -35,13 +36,15 @@
 
 	const MOST = 300;
 	const STEP = 1.6;
-	const HOME: [number, number] = [-15, -20];
+	const HOME: Turn = [-15, -20, 0];
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let swatches: HTMLDivElement | undefined = $state();
 	let size = $state.raw({ width: 0, height: 0, ratio: 1 });
 	let transform = $state.raw<ZoomTransform>(zoomIdentity);
-	let rotation = $state.raw<[number, number]>(HOME);
+	let rotation = $state.raw<Turn>(HOME);
+	/** The view is being set as a whole: the globe has been turned already. */
+	let placing = false;
 	/** Counts changes of theme, whose colours are read again. */
 	let theme = $state(0);
 	/** The page itself is magnified: a finger on the map moves the page, or there'd be no way back. */
@@ -115,12 +118,17 @@
 		)
 		.on('zoom', (e: { transform: ZoomTransform }) => {
 			const last = transform;
-			if (globe && e.transform.k === last.k) {
-				const degrees = 180 / Math.PI / (base.scale * last.k);
-				rotation = [
-					rotation[0] + (e.transform.x - last.x) * degrees,
-					clamp(rotation[1] - (e.transform.y - last.y) * degrees, -90, 90)
-				];
+			const { k, x, y } = e.transform;
+			if (globe && !placing) {
+				// How far the middle moved, whether dragged or by zooming in on another place.
+				const moved = (middle: number, was: number, now: number) =>
+					((middle - was) / last.k) * k - (middle - now);
+				rotation = turned(
+					rotation,
+					moved(size.width / 2, last.x, x),
+					moved(size.height / 2, last.y, y),
+					base.scale * k
+				);
 			}
 			transform = e.transform;
 		});
@@ -128,10 +136,13 @@
 
 	export const zoomIn = () => target().call(behaviour.scaleBy, STEP);
 	export const zoomOut = () => target().call(behaviour.scaleBy, 1 / STEP);
-	export function reset() {
-		rotation = HOME;
-		target().call(behaviour.transform, zoomIdentity);
+	function turnTo(to: Turn, k: number) {
+		rotation = to;
+		placing = true;
+		target().call(behaviour.transform, zoomIdentity.scale(k));
+		placing = false;
 	}
+	export const reset = () => turnTo(HOME, 1);
 	const pan = (x: number, y: number) =>
 		target().call(behaviour.translateBy, x / transform.k, y / transform.k);
 
@@ -161,9 +172,8 @@
 			const reach = Math.max(
 				...shapes.map((s) => geoDistance(middle, s.centre) + Math.sqrt(s.area) / 1.5)
 			);
-			rotation = [-middle[0], -middle[1]];
 			const k = clamp(0.85 / Math.sin(Math.min(reach, Math.PI / 2)), 1, 20);
-			target().call(behaviour.transform, zoomIdentity.scale(k));
+			turnTo([-middle[0], -middle[1], 0], k);
 			return;
 		}
 		const p = PROJECTIONS.find((x) => x.id === kind)!.make();

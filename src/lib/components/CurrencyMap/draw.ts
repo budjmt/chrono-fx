@@ -6,8 +6,10 @@ import {
 	type GeoPermissibleObjects,
 	type GeoProjection
 } from 'd3-geo';
+import type { MultiLineString } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
+import { dashes, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 
 export interface Painted {
@@ -42,6 +44,8 @@ export interface Colours {
 
 export interface Scene {
 	land: Shape[];
+	/** Water within it, whatever is coloured around it. */
+	lakes: Shape[];
 	/** The coast of this file's land. */
 	coast: Levels | undefined;
 	painted: Painted[];
@@ -148,7 +152,6 @@ export const widthOnScreen = (shape: { area: number }, projection: GeoProjection
 
 const SPHERE: GeoPermissibleObjects = { type: 'Sphere' };
 const GRATICULE = geoGraticule10();
-const NO_DASH: number[] = [];
 const FONT = { used: '600 13px', state: '12px', today: 'italic 11px', town: '11px' };
 
 /** The scale each level of detail is traced at ahead: about the largest it is drawn at. */
@@ -179,6 +182,19 @@ export function tracedAhead(
 /** Only what d3 calls, which is there on a Path2D too. */
 const onPath = (path: Path2D) => path as unknown as CanvasRenderingContext2D;
 
+/** A shape's dashes at the scale they were last drawn at. */
+const dashing = new WeakMap<Shape, { key: string; lines: MultiLineString | undefined }>();
+function dashesOf(shape: Shape, level: number, dash: number, gap: number) {
+	const key = [level, dash, gap].join();
+	let last = dashing.get(shape);
+	if (last?.key !== key) {
+		const outline = shape.outlineAt(level);
+		last = { key, lines: outline && dashes(outline, dash, gap) };
+		dashing.set(shape, last);
+	}
+	return last.lines;
+}
+
 /** What is on the screen, traced once: a shape is drawn as land, in its colour and as a border. */
 let traced: { key: string; paths: Map<object, Path2D> } = { key: '', paths: new Map() };
 
@@ -202,8 +218,12 @@ export function draw(
 	const level = levelFor((projection.scale() * Math.PI) / 180);
 	const view = viewOf(projection, width, height);
 	const [lambda, phi] = projection.rotate();
+	/** On the globe: how far from its middle the corners of the view are, a line's width added. */
+	const across = (Math.hypot(width, height) / 2 + 5) / projection.scale();
+	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
+	const front: [number, number] = [-lambda, -phi];
 	const seen = (s: Shape) =>
-		view ? s.meets(view) : !globe || geoDistance(s.centre, [-lambda, -phi]) - s.reach < Math.PI / 2;
+		view ? s.meets(view) : !globe || geoDistance(s.centre, front) - s.reach < radius;
 	const key = `${level} ${options.key}`;
 	if (traced.key !== key) traced = { key, paths: new Map() };
 	const { paths } = traced;
@@ -218,7 +238,8 @@ export function draw(
 			else if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
 			else {
 				const object = what();
-				if (object) geoPath(straight(projection, kind), onPath(path))(object);
+				if (object)
+					geoPath(straight(projection, kind), onPath(path))(within(object, front, radius));
 			}
 		}
 		return path;
@@ -229,13 +250,22 @@ export function draw(
 		for (const s of shapes) if (seen(s)) all.addPath(outlineOf(s));
 		return all;
 	};
-	const line = (path: Path2D | undefined, colour: string, thickness: number, dash = NO_DASH) => {
-		ctx.setLineDash(dash);
+	/** Pixels to a degree, in steps of two: dashes grow with the land up to the next, as stripes do. */
+	const step = (2 ** Math.round(Math.log2(projection.scale())) * Math.PI) / 180;
+	const dashed = (shapes: Iterable<Shape>, dash: number, gap: number) => {
+		const all = new Path2D();
+		for (const s of shapes) {
+			if (!seen(s)) continue;
+			const lines = dashesOf(s, level, dash / step, gap / step);
+			if (lines) all.addPath(pathOf(lines, () => lines));
+		}
+		return all;
+	};
+	const line = (path: Path2D | undefined, colour: string, thickness: number) => {
 		ctx.strokeStyle = colour;
 		ctx.lineWidth = thickness;
 		if (path) ctx.stroke(path);
 		else ctx.stroke();
-		ctx.setLineDash(NO_DASH);
 	};
 
 	ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -279,6 +309,7 @@ export function draw(
 	if (scene.time.length)
 		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
 	const { coast, chosen } = scene;
+	const lakes = together(scene.lakes);
 	const shore = coast && pathOf(coast, () => coast.coast(level, 'territories', 'unassigned'));
 	if (chosen) {
 		const path = outlineOf(chosen);
@@ -287,10 +318,15 @@ export function draw(
 			ctx.save();
 			ctx.clip(path);
 			line(shore, colours.chosen, 4.4);
+			line(lakes, colours.chosen, 4.4);
 			ctx.restore();
 		}
 	}
 
+	// The lakes are taken out of the land, with any border across them, and the sea shows through.
+	ctx.globalCompositeOperation = 'destination-out';
+	ctx.fillStyle = colours.text;
+	ctx.fill(lakes);
 	ctx.globalCompositeOperation = 'destination-over';
 	line(
 		pathOf(GRATICULE, () => GRATICULE),
@@ -300,9 +336,11 @@ export function draw(
 	ctx.fillStyle = colours.sea;
 	ctx.fill(pathOf(SPHERE, () => SPHERE));
 	ctx.globalCompositeOperation = 'source-over';
-	if (shore) line(shore, scene.time.length ? colours.time : colours.grid, 0.7);
+	const edge = scene.time.length ? colours.time : colours.grid;
+	if (shore) line(shore, edge, 0.7);
+	line(lakes, edge, 0.7);
 
-	if (scene.today.length) line(together(scene.today), colours.today, 1, [5, 3]);
+	if (scene.today.length) line(dashed(scene.today, 5, 3), colours.today, 1);
 	const ring = (at: [number, number], radius: number, colour: string, thickness: number) => {
 		ctx.beginPath();
 		ctx.arc(at[0], at[1], radius, 0, 2 * Math.PI);
@@ -311,9 +349,8 @@ export function draw(
 	const middle = (s: Shape) => (facing(projection, s.centre, globe) ? projection(s.centre) : null);
 	if (scene.disputed.length) {
 		// On a light band, or it would be lost where it follows a coast or another border.
-		const path = together(scene.disputed);
-		line(path, colours.halo, 4);
-		line(path, colours.disputed, 2, [4, 3]);
+		line(together(scene.disputed), colours.halo, 4);
+		line(dashed(scene.disputed, 4, 3), colours.disputed, 2);
 	}
 	for (const [at, fill] of dots) {
 		ctx.beginPath();

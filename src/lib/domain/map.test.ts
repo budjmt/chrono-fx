@@ -314,6 +314,19 @@ it('knows whose borders each year has', () => {
 	expect(bordersFor(map, NOW)?.source).toBe('natural-earth');
 });
 
+it('has the large lakes, but not what older years didn’t have', () => {
+	const today = read<Topology>('map/today.json');
+	const lakes = (today.objects.lakes as GeometryCollection<{ id: string }>).geometries.map(
+		(g) => (g.properties as { id: string }).id
+	);
+	for (const name of ['Superior', 'Michigan', 'Huron', 'Erie', 'Ontario', 'Victoria', 'Baikal'])
+		expect(
+			lakes.some((l) => l.includes(name)),
+			name
+		).toBe(true);
+	expect(lakes.join()).not.toMatch(/Aral|Volta|Kariba|Nasser/);
+});
+
 it('names each disputed area, with its source’s note written out', () => {
 	const today = read<Topology>('map/today.json');
 	const areas = (
