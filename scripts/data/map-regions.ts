@@ -551,6 +551,24 @@ export const ALSO: Record<
 	CurrencyId,
 	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
 > = {
+	// Before coins (the user, 2026-12-26): silver by weight and barley, where they were the money. The
+	// evidence is in docs/research/m0-data-sources.md, "Silver and barley as money before coins".
+	'X-XBS': [
+		['h:Sumerian City-States', -2599, -1760],
+		['h:Akkadian Empire', -2299, -2100, true]
+	],
+	'X-XBL': [
+		['h:Sumerian City-States', -2699, -1760],
+		['h:Akkadian Empire', -2299, -2100, true]
+	],
+	XAG: [
+		['h:Hittites', -1649, -1100, true],
+		['h:Phoenicia', -1199, -599, true],
+		['h:Philistia', -1199, -599],
+		['h:Kingdom of Israel', -999, -599],
+		['h:Kingdom of Judah', -999, -599],
+		['h:Neo-Assyrian Empire', -716, -608, true]
+	],
 	// The whole island, which today's Ireland isn't
 	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
 	'X-IEO': [[`r:${NORTHERN_IRELAND}`, 1460, 1825, true]],
@@ -1081,6 +1099,8 @@ export const MEMBERS: Record<
 
 /** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't dotted over the whole. */
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
+	// Babylonia's later borders stood in for Sumer's and Akkad's, which are drawn themselves (ALSO)
+	'X-XBS': [['h:Babylonia', -2599, -1800]],
 	'X-IEB': [['t:GB', 600, 1500]],
 	CAD: [['t:CA', 1858, 1870]],
 	MAD: [['t:EH', 2012, null]],

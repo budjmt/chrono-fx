@@ -4436,6 +4436,17 @@ For the user to review once it is live. The entries are in `ALSO` (`scripts/data
 
 **Not opened, or no text:** Hogendorn and Johnson 1986, Campbell 2005, Pankhurst 1968, Tschoegl 2001, Kuroda, Gill 1991 and Mazard 1953 (known through others); Nachtigal; Sanchez on Madagascar (refused by the archive's bot check); two papers of the IRD (its site was down).
 
+## Silver and barley as money before coins (2026-12-26, R-166)
+
+The user, 2026-12-26: "For ancient history, you can add barley, silver, rice etc. directly where they were the only currency". On the map only: `ALSO` in `map-regions.ts`, in the borders of the time. Read as abstracts or extracts, not on the page.
+
+- **Sumer and Akkad, silver (the shekel) and barley:** the first silver "used as payment, in conjunction with other commodities (mainly copper, but also barley)" is at Fara, about 2600 BCE; in Early Dynastic IIIb and Old Akkadian texts it "may be used interchangeably with barley as basic money" (Monaco and Pomponio 2009, [abstract](https://ideas.repec.org/a/mul/jrkmxm/doi10.1410-29344y2009i1p19-50.html)). Barley before that: "seems to have been the common standard" ([encyclopedia.com](https://encyclopedia.com/history/news-wires-white-papers-and-books/money-prices-and-banking)). Later Sumer: 300 sila of barley to a shekel under Ur III (Cripps, CDLP 7 and 8). Until then Babylonia's borders of 1800 BCE had stood in for both.
+- **Philistia, Israel, Judah and Phoenicia, silver by weight:** "the most important measure of value and means of payment in the southern Levant", about 1700/1650 to 600 BCE (Eshel and others 2024, [abstract](https://link.springer.com/article/10.1007/s10814-024-09200-x)). Phoenicia is dotted, as only its south is meant. After about 600 silver "practically ended for a century" there.
+- **The Hittites, silver by weight:** metal was "the most important mediums of exchange" in Hittite Anatolia (Dönmez, abstract), and the laws of about 1650–1500 BCE set prices in shekels of silver. Dotted.
+- **The Neo-Assyrian Empire, silver from 717 BCE:** until Carchemish fell that year, copper was "the most frequently attested currency" ([Radner](https://epub.ub.uni-muenchen.de/26267/1/Karen_Radner_A_Neo-Assyrian_Slave_Sale_Contract%20.pdf)). Dotted. Copper by weight isn't in the catalogue, so the years before stay blank.
+- **Left blank, without a source yet:** Middle Assyria, Mitanni, Elam, the Sealand, Urartu, the Neo-Hittite states, the Indus, Minoan and Mycenaean Greece, Shang and Zhou China.
+- **Rice:** the catalogue has only the Edo stipend's. In Japan coins ended in 958, and "rice and silk continued to be used as the measure of the price of land until the middle of the twelfth century" ([a history of Japanese money](https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf)). It needs an entry of its own first.
+
 ## Uganda's cowries and guinée cloth (2026-12-26, R-166)
 
 Two new currencies, approved by the user: `X-UGC`, the cowrie in Uganda (1800–1905, against the Indian rupee), and `X-SNG`, the piece of guinée cloth on the Senegal (1800–1907, against the French franc). The points are in `africa-money.ts`. Years without a rate have no value: nothing is joined between them (`reach: 0`).

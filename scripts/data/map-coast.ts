@@ -30,6 +30,8 @@ const SPECK = 1e-2;
 
 /** The sea left around a place that isn't the state's, in degrees: a cut of its own size was smoothed over. */
 const BERTH = 0.12;
+/** But this much stays around the state's own, or its islets there would be lost. */
+const SHORE = 0.04;
 /** Less than this in common is no touch, in square degrees: about a square kilometre. */
 const TOUCH = 1e-4;
 
@@ -201,7 +203,12 @@ export function overTheShore<T extends Dated>(
 ): T[] {
 	const apart = places.map((shape) => {
 		const paths = combine(ClipType.ctUnion, pathsOf(shape), []);
-		return { paths, box: boxOf(paths), wide: undefined as Path[] | undefined };
+		return {
+			paths,
+			box: boxOf(paths),
+			wide: undefined as Path[] | undefined,
+			shore: undefined as Path[] | undefined
+		};
 	});
 	const whole = combine(
 		ClipType.ctUnion,
@@ -244,7 +251,9 @@ export function overTheShore<T extends Dated>(
 		);
 		// An outline so far off that it touches nothing is still some place's own.
 		if (foreign.length && foreign.length < near.length) {
-			const own = near.filter((p) => !foreign.includes(p)).flatMap((p) => p.paths);
+			const own = near
+				.filter((p) => !foreign.includes(p))
+				.flatMap((p) => (p.shore ??= offset(p.paths, SHORE)));
 			const wide = foreign.flatMap((p) => (p.wide ??= offset(p.paths, BERTH)));
 			// The sea around them too, but nothing of the places it does touch.
 			const sea = combine(ClipType.ctDifference, wide, own, PolyFillType.pftNonZero);

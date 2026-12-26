@@ -539,7 +539,13 @@ async function main() {
 		for (const [ref, from, to] of LEFT_OUT[c.id] ?? [])
 			if (from <= y && y <= (to ?? Infinity)) out.delete(ref);
 		for (const [ref, from, to, approximate] of ALSO[c.id] ?? [])
-			if (from <= y && y <= (to ?? Infinity)) out.set(ref, !!approximate);
+			// A state of the time only in the years that it has borders
+			if (
+				from <= y &&
+				y <= (to ?? Infinity) &&
+				(!ref.startsWith('h:') || byName.get(ref.slice(2))?.some((p) => p.from <= y && y <= p.to))
+			)
+				out.set(ref, !!approximate);
 		return out;
 	}
 
@@ -615,11 +621,14 @@ async function main() {
 
 	const areas: MapData['areas'] = {};
 	for (const c of [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'))) {
-		if (!c.issuers.length && !MEMBERS[c.id]) continue;
+		if (!c.issuers.length && !MEMBERS[c.id] && !ALSO[c.id]) continue;
 		const all = uses(c);
 		const runs = new Map<string, Area>();
 		const done: Area[] = [];
-		const from = Math.min(...all.map((u) => u.from));
+		// A commodity has no country of its own: only the places in ALSO
+		const from = Math.min(
+			...(all.length ? all : (ALSO[c.id] ?? []).map(([, from]) => ({ from }))).map((u) => u.from)
+		);
 		// A place in ALSO may have gone on using it after the catalogue's last year: silver dollars in Tibet.
 		const ends = [...all.map((u) => u.to), ...(ALSO[c.id] ?? []).map(([, , end]) => end)];
 		const to = Math.min(now, Math.max(...ends.map((end) => end ?? now)));

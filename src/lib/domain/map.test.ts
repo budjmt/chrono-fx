@@ -73,7 +73,7 @@ describe('where currencies were used', () => {
 
 	it('borrows a state’s nearest borders for years in which the source has none, and says which', () => {
 		const borrowed: [id: string, year: number, ref: string][] = [
-			['X-XBS', -2500, 'h:Babylonia'],
+			['X-XBS', -1140, 'h:Babylonia'],
 			['X-EGB', -2100, 'h:Old Kingdom of Egypt'],
 			['X-EGR', 100, 'h:Ptolemaic Kingdom'],
 			['INR', 1840, 'h:British Raj']
@@ -499,6 +499,20 @@ it('names each disputed area, with its source’s note written out', () => {
 		expect(name).not.toMatch(/\uFEFF|\b(Is?|Ter|[NSW])\./);
 		expect(note ?? '').not.toMatch(/admin\.|U\.[KS]|Azer\.|UAE/i);
 	}
+});
+
+it('has silver and barley where they were the money before coins', () => {
+	expect(refs('X-XBL', -2649)).toEqual(['h:Sumerian City-States']);
+	expect(refs('X-XBS', -2649)).toEqual([]);
+	expect(refs('X-XBS', -2199)).toEqual(['h:Akkadian Empire']);
+	expect(refs('X-XBS', -2049)).toEqual(['h:Sumerian City-States']);
+	expect(refs('X-XBS', -1749)).toEqual(['h:Babylonia']);
+	expect(refs('XAG', -849)).toEqual(
+		expect.arrayContaining(['h:Kingdom of Israel', 'h:Kingdom of Judah'])
+	);
+	expect(refs('XAG', -749)).not.toContain('h:Neo-Assyrian Empire');
+	expect(refs('XAG', -699)).toContain('h:Neo-Assyrian Empire');
+	expect(refs('XAG', 1950)).toEqual([]);
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {
