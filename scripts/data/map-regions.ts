@@ -581,6 +581,96 @@ export const ALSO: Record<
 		['h:Kingdom of Judah', -999, -599],
 		['h:Neo-Assyrian Empire', -716, -608, true]
 	],
+	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
+	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
+	// money, or in a part of it.
+	'X-INA': [
+		// By the states of the time, not over today's India, Pakistan, Nepal and Bangladesh
+		...[
+			'Janapada of Magadha',
+			'Janapada of Anga',
+			'Janapada of Kāśī',
+			'Janapada of Kosala',
+			'Janapada of Vajji',
+			'Janapada of Malla',
+			'Janapada of Cedī',
+			'Janapada of Vatsa',
+			'Janapada of Kuru',
+			'Janapada of Pañcāla',
+			'Janapada of Matsya',
+			'Janapada of Surasena',
+			'Janapada of Aśmaka',
+			'Janapada of Avanti',
+			'Mahajanapadas',
+			'Magadha - Haryanka Dynasty',
+			'Magadha - Shaishunaga Dynasty',
+			'Nanda Empire'
+		].map((state): [ShapeRef, Year, Year, true] => [`h:${state}`, -599, -318, true]),
+		['h:Maurya Empire', -317, -170],
+		['h:Shunga Empire', -169, -66, true],
+		['h:Kanva Dynasty', -65, -27, true],
+		['h:Satavahana Dynasty', -224, 0, true]
+	],
+	// The Greek cities of the time, not today's Greece: but in the years in which the borders have Athens
+	// and Corinth under Alexander, his heirs or Rome, whose dots would be over half of Asia (LEFT_OUT)
+	'X-XAR': [
+		['h:Greek City-States', -545, -337, true],
+		['h:Greek City-States', -322, -315, true],
+		['h:Greek City-States', -300, -291, true],
+		['h:Greek City-States', -224, -145, true],
+		['h:Second Athenian League', -365, -337, true],
+		['h:Athenian Coalition', -322, -256, true],
+		['h:Antigonid Dynasty', -290, -277, true],
+		['h:Antigonid Macedonia', -276, -225, true]
+	],
+	'X-XGA': [['h:Greek City-States', -579, -430, true]],
+	'X-XGK': [
+		['h:Greek City-States', -569, -337, true],
+		['h:Greek City-States', -322, -315, true],
+		['h:Greek City-States', -300, -291, true],
+		['h:Antigonid Dynasty', -290, -277, true],
+		['h:Antigonid Macedonia', -276, -242, true]
+	],
+	'X-XOX': [['h:Greek City-States', -593, -593, true]],
+	'X-XAH': [
+		['h:Samanid Empire', 886, 999],
+		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
+		['h:Buyid Dynasty', 936, 1000],
+		['h:Ghaznavid Empire', 962, 1027, true],
+		['h:Volga Bulgaria', 902, 990, true],
+		["h:Kievan Rus'", 900, 1000, true]
+	],
+	'X-XAD': [
+		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
+		['h:Buyid Dynasty', 936, 1055],
+		['h:Ghaznavid Empire', 998, 1030, true],
+		['h:Great Seljuk Empire', 1040, 1117],
+		['h:Great Seljuk Empire', 1118, 1157, true]
+	],
+	'X-CNW': [
+		['h:Shu Han', 224, 262],
+		['h:Eastern Wu', 236, 246, true],
+		// The Five Dynasties, and those of the Ten Kingdoms that are known to have cast coins
+		...[
+			'Later Liang Dynasty',
+			'Later Tang',
+			'Later Jin',
+			'Later Han',
+			'Later Zhou',
+			'Former Shu',
+			'Later Shu',
+			'Min',
+			'Southern Chu',
+			'Southern Han',
+			'Southern Tang',
+			'Wuyue'
+		].map((state): [ShapeRef, Year, Year] => [`h:${state}`, 911, 979]),
+		['h:Liao Dynasty', 983, 1125, true],
+		['h:Western Xia', 1053, 1226, true],
+		['h:Great Jin', 1126, 1235],
+		['h:Đại Việt', 1010, 1637, true],
+		['h:Majapahit', 1300, 1518, true]
+	],
 	// The whole island, which today's Ireland isn't
 	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
 	'X-IEO': [[`r:${NORTHERN_IRELAND}`, 1460, 1825, true]],
@@ -1114,11 +1204,31 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	// Babylonia's later borders stood in for Sumer's and Akkad's, which are drawn themselves (ALSO)
 	'X-XBS': [['h:Babylonia', -2599, -1800]],
 	// Without coins: abolished in 221 and restored under Emperor Ming, from 226; none in the north until 495
+	// The Tang's last borders stood in for the kingdoms after them, which are drawn themselves (ALSO)
 	'X-CNW': [
 		['h:Cao Wei', 221, 226],
-		['h:Northern Wei', 386, 494]
+		['h:Northern Wei', 386, 494],
+		['h:Tang Dynasty', 911, 959]
 	],
 	'X-IEB': [['t:GB', 600, 1500]],
+	// Drawn by the states of the time (ALSO)
+	'X-INA': (['BD', 'IN', 'NP', 'PK'] as const).map((c): [ShapeRef, Year, null] => [
+		`t:${c}`,
+		-599,
+		null
+	]),
+	'X-XAR': [
+		['t:GR', -545, -337],
+		['t:GR', -322, -315],
+		['t:GR', -300, -145]
+	],
+	'X-XGA': [['t:GR', -579, null]],
+	'X-XGK': [
+		['t:GR', -569, -337],
+		['t:GR', -322, -315],
+		['t:GR', -300, null]
+	],
+	'X-XOX': [['t:GR', -593, null]],
 	CAD: [['t:CA', 1858, 1870]],
 	MAD: [['t:EH', 2012, null]],
 	'X-MBV': [[`r:${RUPERTS_LAND}`, 1871, null]]

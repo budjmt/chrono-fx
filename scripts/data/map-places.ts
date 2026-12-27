@@ -238,6 +238,8 @@ export function timelinePlaces(
 		statesPart: boolean;
 		/** Said to be only somewhere within it: the dirham in Western Sahara, whatever Morocco's borders say. */
 		rough: boolean;
+		/** The most that any one shape has of it. */
+		most: number;
 	}
 	const found = new Map(rows.map((r) => [r.ref, new Map<CurrencyId, Map<Year, Held>>()]));
 	const ownYears = new Map(rows.map((r) => [r.ref, new Set<Year>()]));
@@ -263,8 +265,16 @@ export function timelinePlaces(
 					if (row === ref && !approximate) ownYears.get(row)!.add(y);
 					else if (row === ref && row.startsWith('r:')) roughYears.get(row)!.add(y);
 					if (!at.has(y))
-						at.set(y, { near: 0, states: 0, nearPart: false, statesPart: false, rough: false });
+						at.set(y, {
+							near: 0,
+							states: 0,
+							nearPart: false,
+							statesPart: false,
+							rough: false,
+							most: 0
+						});
 					const held = at.get(y)!;
+					held.most = Math.max(held.most, share);
 					held.rough ||= row === ref && !!approximate;
 					if (own) {
 						if (approximate) held.nearPart ||= row === ref || share >= SOME;
@@ -287,6 +297,20 @@ export function timelinePlaces(
 		return share >= SOME || held.nearPart || (!own && held.statesPart) ? 'part' : undefined;
 	};
 
+	const covered = (ref: ShapeRef, y: Year, held: Held) =>
+		coverOf(held, ownYears.get(ref)!.has(y), roughYears.get(ref)!.has(y));
+	/** The row for a currency that covers too little of any that year: Greek cities, strewn along the coasts. */
+	const instead = new Map<CurrencyId, Map<Year, { ref: ShapeRef; most: number }>>();
+	const inRow = new Set<string>();
+	for (const [ref, currencies] of found)
+		for (const [id, years] of currencies)
+			for (const [y, held] of years) {
+				if (covered(ref, y, held)) inRow.add(`${id} ${y}`);
+				if (!instead.has(id)) instead.set(id, new Map());
+				const best = instead.get(id)!;
+				if (held.most > (best.get(y)?.most ?? 0)) best.set(y, { ref, most: held.most });
+			}
+
 	return rows
 		.map(({ ref }): TimelinePlace => {
 			const uses: PlaceUse[] = [];
@@ -294,7 +318,9 @@ export function timelinePlaces(
 				const open = areas[id]!.some(([, , to]) => to === null);
 				let run: PlaceUse | undefined;
 				for (const [y, held] of [...years].sort((a, b) => a[0] - b[0])) {
-					const cover = coverOf(held, ownYears.get(ref)!.has(y), roughYears.get(ref)!.has(y));
+					const cover =
+						covered(ref, y, held) ??
+						(!inRow.has(`${id} ${y}`) && instead.get(id)?.get(y)?.ref === ref ? 'part' : undefined);
 					if (!cover) continue;
 					if (run && run[2] === y - 1 && !!run[3] === (cover === 'part')) run[2] = y;
 					else uses.push((run = cover === 'part' ? [id, y, y, 1] : [id, y, y]));

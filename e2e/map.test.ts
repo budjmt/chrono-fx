@@ -253,12 +253,17 @@ async function tap(map: Locator, at: [number, number]) {
 
 test('a tap finds the state of the year before today’s country @mobile', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '1450');
+	await still(map);
+	await tap(map, [9.5, 50.5]);
+	const names = dialog.getByRole('status').getByRole('strong');
+	await expect(names.first()).toHaveText('Holy Roman Empire Minor States');
+	await expect(names.filter({ hasText: 'Germany (today)' })).toBeVisible();
+	// India's oldest coins are drawn by the states of their time, not over today's India.
 	await setYear(dialog, '300 BCE');
 	await still(map);
 	await tap(map, [78, 24]);
-	const names = dialog.getByRole('status').getByRole('strong');
-	await expect(names.first()).toHaveText('Maurya Empire');
-	await expect(names.filter({ hasText: 'India (today)' })).toBeVisible();
+	await expect(names).toHaveText(['Maurya Empire']);
 });
 
 test('a disputed area says who administers and claims it @mobile', async ({ page }) => {
