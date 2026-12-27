@@ -1,4 +1,5 @@
 <script lang="ts">
+	import IconButton from '#lib/components/primitives/IconButton.svelte';
 	import { leftOf, trackScale, widthOf, yearAt } from '#lib/components/YearPin/scale.js';
 	import { displayCode, normalize, type CurrencyIndex } from '#lib/data/catalog.js';
 	import type { ShapeRef } from '#lib/domain/map.js';
@@ -191,9 +192,11 @@
 								</div>
 								{#if opened === p.ref}
 									<div class="words">
-										<button type="button" class="map" onclick={() => onmap(p.ref)}>
-											Show on the map in {formatYear(year)}
-										</button>
+										<IconButton
+											icon="map"
+											label="Show on the map in {formatYear(year)}"
+											onclick={() => onmap(p.ref)}
+										/>
 										<ul>
 											{#each p.uses as u (`${u[0]}${u[1]}`)}
 												<li class:active={active(u)}>
@@ -435,12 +438,6 @@
 	}
 	.words li.active {
 		font-weight: 600;
-	}
-	.words .map {
-		padding: 0.35rem 0.7rem;
-		border: 1.5px solid var(--border);
-		border-radius: var(--radius-sm);
-		background: var(--surface);
 	}
 	.link {
 		padding: 0;

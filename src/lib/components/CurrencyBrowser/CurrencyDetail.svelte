@@ -37,6 +37,7 @@
 	import UseButtons from './UseButtons.svelte';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
+	import IconButton from '#lib/components/primitives/IconButton.svelte';
 	import { ratioText } from '#lib/format/ratio.js';
 
 	/** S5's longer view: history from Wikipedia, every changeover cited, every data source. */
@@ -311,14 +312,14 @@
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
-						<span class="on-map">
-							<TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton>
-						</span>
+						<IconButton icon="map" label="Show on the map" onclick={() => void showMap(c.id)} />
 					</dd>
 				{:else if c.kind === 'account'}
 					<!-- The SDR: no country's, but its members are on the map. -->
 					<dt>Area</dt>
-					<dd><TextButton onclick={() => void showMap(c.id)}>Show on the map</TextButton></dd>
+					<dd>
+						<IconButton icon="map" label="Show on the map" onclick={() => void showMap(c.id)} />
+					</dd>
 				{/if}
 				{#if c.issuedBy}
 					<dt>Issued by</dt>
@@ -690,9 +691,6 @@
 </div>
 
 <style>
-	.on-map {
-		display: block;
-	}
 	.detail {
 		--cur: oklch(
 			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import { quoteHash } from '#lib/format/quote-page.js';
+	import IconButton from '#lib/components/primitives/IconButton.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import type { CurrencyId } from '#lib/domain/types.js';
 	import {
@@ -81,19 +82,24 @@
 				{#if translation}
 					Machine translation from {languageName(lang, reader)} by your browser, not checked.
 				{:else if can === 'ready' || can === 'download'}
-					<button type="button" onclick={translate} disabled={working}>
-						{working ? 'Translating…' : `Translate from ${languageName(lang, reader)}`}
-					</button>
+					<IconButton
+						icon="translate"
+						label={working ? 'Translating…' : `Translate from ${languageName(lang, reader)}`}
+						busy={working}
+						onclick={translate}
+					/>
 					{#if failed}Your browser could not translate it.{/if}
 				{:else}
 					<!-- Until the browser says it can translate here, and when it can't. -->
-					<a href={pageUrl} data-sveltekit-reload>
-						Translate from {languageName(lang, reader)}
-					</a>
+					<IconButton
+						icon="translate"
+						label="Translate from {languageName(lang, reader)}"
+						href={pageUrl}
+					/>
 				{/if}
 			{:else}
 				<!-- In the reader's own language: the page, where the browser offers any other. -->
-				<a href={pageUrl} data-sveltekit-reload>Translate</a>
+				<IconButton icon="translate" label="Translate" href={pageUrl} />
 			{/if}
 		</span>
 	</footer>
@@ -122,23 +128,11 @@
 	.ref {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.2rem 0.8rem;
 		overflow-wrap: anywhere;
 		font-family: var(--font);
 		font-size: 0.78rem;
 		color: var(--text-muted);
-	}
-	button {
-		padding: 0;
-		border: 0;
-		background: none;
-		font: inherit;
-		color: var(--accent);
-		text-decoration: underline dotted;
-		text-underline-offset: 0.2em;
-		cursor: pointer;
-	}
-	button:disabled {
-		cursor: progress;
 	}
 </style>
