@@ -27,6 +27,7 @@
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import { whenIdle } from '#lib/stores/idle.js';
+	import { Layer } from '#lib/stores/layers.svelte.js';
 	import type { MapProjection, Preferences } from '#lib/stores/prefs.svelte.js';
 	import { prepareMap, readEra, readMap, type Today } from './ahead.js';
 	import type { Shape } from './borders.js';
@@ -62,6 +63,12 @@
 		territoryNames?: Record<string, string>;
 		ondetails: (id: CurrencyId) => void;
 	} = $props();
+
+	/** The browser's Back closes the map; details opened from it lie over it, with their own steps. */
+	const layer = new Layer('map', () => (open = false));
+	$effect(() => {
+		if (open) untrack(() => void layer.push(() => open));
+	});
 
 	const NOW = new Date().getUTCFullYear();
 
@@ -543,7 +550,7 @@
 	const choose = (c: CurrencyId | undefined) => (id = c);
 </script>
 
-<Dialog id="map" {title} fill bind:open>
+<Dialog id="map" {title} fill bind:open onclose={() => layer.pop()}>
 	{#if failed && !(map && borders)}
 		<p class="message" role="alert">
 			The map couldn’t be loaded.

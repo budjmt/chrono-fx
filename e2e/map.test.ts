@@ -609,8 +609,11 @@ test('the list has the money of the place tapped, and leads to its details @mobi
 	await expect(rows.nth(5)).toBeVisible();
 	await tap(map, [134, -25]);
 	await dialog.getByRole('button', { name: 'Details of Australian Dollar' }).click();
-	await expect(page.getByRole('dialog').getByText('Australian Dollar').first()).toBeVisible();
-	await expect(dialog).toBeHidden();
+	const details = page.getByRole('dialog', { name: /Browse/ });
+	await expect(details.getByRole('heading', { name: 'Australian Dollar' }).first()).toBeVisible();
+	await details.getByRole('button', { name: 'Close' }).click();
+	await expect(details).toBeHidden();
+	await expect(dialog.getByRole('button', { name: 'Details of Australian Dollar' })).toBeVisible();
 });
 
 test('what the view shows is all there in large text on a small phone', async ({ page }) => {

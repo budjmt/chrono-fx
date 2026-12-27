@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { isQuantity } from '#lib/domain/quantity.js';
-	import { onMount, untrack } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -467,19 +467,36 @@
 		if (lightbox.open) void loadDialogs();
 	});
 
-	let browseOpen = $state(false);
-	let browseSide = $state<Side>('from');
-	/** A currency whose details the browser opens at (the details button beside a picker). */
-	let browseDetail = $state<CurrencyId>();
+	/** `detail`: a currency whose details it opens at (the details button beside a picker). */
+	const browserAt = (id: string) => ({
+		id,
+		open: false,
+		side: 'from' as Side,
+		detail: undefined as CurrencyId | undefined
+	});
+	const browser = $state(browserAt('browser'));
+	/** Another over the map, which stays as it is underneath. */
+	const overMap = $state(browserAt('details'));
 	let settingsOpen = $state(false);
 	let lineageOpen = $state(false);
 
-	async function browse(side: Side, detail?: CurrencyId) {
-		browseSide = side;
-		browseDetail = detail;
+	/** To the converter, from the top down: each takes its own steps off the browser's Back. */
+	async function closeAll() {
+		for (const shown of [overMap, currencyMap, browser]) {
+			shown.open = false;
+			await tick();
+		}
+	}
+	// "Show on the map", in details over the map.
+	$effect(() => {
+		if (currencyMap.asked) untrack(() => (overMap.open = false));
+	});
+	async function browse(side: Side, detail?: CurrencyId, on = browser) {
+		on.side = side;
+		on.detail = detail;
 		void session.loadSummary();
 		await loadDialogs();
-		browseOpen = true;
+		on.open = true;
 	}
 
 	/** Every currency's lineage, which needs the history. */
@@ -991,33 +1008,35 @@
 		</button>
 	</nav>
 
-	{#if dialogs.Browser}<dialogs.Browser
-			bind:open={browseOpen}
-			side={browseSide}
-			locale={conv.locale}
-			detail={browseOpen ? browseDetail : undefined}
-			{index}
-			{prefs}
-			summary={coverageSummary}
-			summaryError={session.summaryError}
-			details={session.details}
-			detailsError={session.detailsError}
-			history={conv.history}
-			territoryNames={data.catalog.territoryNames}
-			{imageCredits}
-			selected={{ from: conv.from, to: conv.to }}
-			onchoose={(side, id) => {
-				choose(side, id);
-				browseOpen = false;
-			}}
-			onretry={() => session.loadSummary()}
-			ondetails={() => {
-				void session.loadDetails();
-				session.wantHistory = true;
-			}}
-			onretrydetails={() => session.loadDetails()}
-			coverageWhy={pins?.coverageWhyOf(session, why)}
-		/>{/if}
+	{#if dialogs.Browser}{#each CurrencyMap ? [browser, overMap] : [browser] as b (b.id)}<dialogs.Browser
+				id={b.id}
+				over={b === overMap}
+				bind:open={b.open}
+				side={b.side}
+				locale={conv.locale}
+				detail={b.open ? b.detail : undefined}
+				{index}
+				{prefs}
+				summary={coverageSummary}
+				summaryError={session.summaryError}
+				details={session.details}
+				detailsError={session.detailsError}
+				history={conv.history}
+				territoryNames={data.catalog.territoryNames}
+				{imageCredits}
+				selected={{ from: conv.from, to: conv.to }}
+				onchoose={(side, id) => {
+					choose(side, id);
+					void closeAll();
+				}}
+				onretry={() => session.loadSummary()}
+				ondetails={() => {
+					void session.loadDetails();
+					session.wantHistory = true;
+				}}
+				onretrydetails={() => session.loadDetails()}
+				coverageWhy={pins?.coverageWhyOf(session, why)}
+			/>{/each}{/if}
 	{#if dialogs.Gallery && lightbox.currency}<dialogs.Gallery
 			bind:open={lightbox.open}
 			bind:index={lightbox.index}
@@ -1052,10 +1071,7 @@
 			{index}
 			{prefs}
 			territoryNames={data.catalog.territoryNames}
-			ondetails={(id) => {
-				currencyMap.open = false;
-				void browse(conv.edited, id);
-			}}
+			ondetails={(id) => void browse(conv.edited, id, overMap)}
 		/>{/if}
 	{#if dialogs.Settings}<dialogs.Settings
 			bind:open={settingsOpen}

@@ -66,6 +66,87 @@ test('Back goes through the currencies viewed, then the grid, then closes', asyn
 	expect(page.url()).toBe(address);
 });
 
+test('Back goes from details to the map they were opened from, then closes it', async ({
+	page
+}) => {
+	test.slow();
+	await ready(page);
+	const address = page.url();
+	await page.getByRole('button', { name: 'Map of currencies' }).click();
+	const map = page.getByRole('dialog', { name: /on the map/ });
+	await map.getByRole('application').waitFor();
+	const year = map.getByRole('textbox', { name: 'Year' });
+	await year.fill('1955');
+	await year.press('Enter');
+	const details = map.getByRole('button', { name: 'Details of Tibetan srang' });
+	const srang = page.getByRole('heading', { name: 'Tibetan srang', level: 3 });
+
+	await details.click();
+	await expect(srang).toBeVisible();
+	await back(page);
+	await expect(srang).toBeHidden();
+	await expect(details).toBeVisible();
+	await expect(year).toHaveValue('1955');
+
+	// Closed by its own button, or by asking for the map: it is there too, and Back closes it.
+	await details.click();
+	await page
+		.getByRole('dialog', { name: /Browse/ })
+		.getByRole('button', { name: 'Close' })
+		.click();
+	await expect(srang).toBeHidden();
+	await details.click();
+	await page.getByRole('button', { name: 'Show on the map' }).first().click();
+	await expect(srang).toBeHidden();
+	await expect(map.getByRole('button', { name: 'All currencies' })).toBeVisible();
+	await back(page);
+	await expect(map).toBeHidden();
+	expect(page.url()).toBe(address);
+});
+
+test('Back goes from the map to the details it was opened from', async ({ page }) => {
+	test.slow();
+	await ready(page);
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const browser = page.getByRole('dialog', { name: 'Browse currencies' }).first();
+	await browser.getByRole('searchbox').fill('DEM');
+	await browser.getByRole('button', { name: 'Details of Deutsche Mark' }).click();
+	await browser.getByRole('button', { name: 'Show on the map' }).first().click();
+	const map = page.getByRole('dialog', { name: /on the map/ });
+	await map.getByRole('button', { name: 'All currencies' }).click();
+	const mark = page.getByRole('heading', { name: 'Deutsche Mark', level: 3 });
+	const other = map.getByRole('button', { name: /^Details of / }).first();
+	const name = (await other.getAttribute('aria-label'))!.replace('Details of ', '');
+	await other.click();
+	const heading = page.getByRole('heading', { name, level: 3, exact: true });
+	await expect(heading).toBeVisible();
+	await back(page);
+	await expect(heading).toBeHidden();
+	await expect(other).toBeVisible();
+	await back(page);
+	await expect(map).toBeHidden();
+	await expect(mark).toBeVisible();
+	await back(page);
+	await expect(browser.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeVisible();
+	await back(page);
+	await expect(browser).toBeHidden();
+});
+
+test('a currency chosen from the map’s details closes them all', async ({ page }) => {
+	test.slow();
+	await ready(page);
+	await page.getByRole('button', { name: 'Map of currencies' }).click();
+	const map = page.getByRole('dialog', { name: /on the map/ });
+	await map.getByRole('button', { name: 'Details of Australian Dollar' }).click();
+	await page.getByRole('button', { name: /^Use .* as source/ }).click();
+	await expect(map).toBeHidden();
+	await expect(page.locator('html')).not.toHaveAttribute('data-history-busy');
+	await expect
+		.poll(() => page.evaluate(() => history.state?.['sveltekit:states']?.layers ?? []))
+		.toEqual([]);
+	await expect(page.locator('.summary')).toContainText('AUD');
+});
+
 test('the details’ own Back button goes to the currency before', async ({ page }) => {
 	await ready(page);
 	await page.getByRole('button', { name: 'Browse currencies' }).click();

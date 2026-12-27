@@ -25,6 +25,8 @@
 
 	/** S4: the advanced search dialog, a filterable, sortable grid of every currency. */
 	let {
+		id = 'browser',
+		over = false,
 		open = $bindable(false),
 		side = 'from',
 		locale,
@@ -45,6 +47,10 @@
 		onretrydetails,
 		coverageWhy
 	}: {
+		/** There can be two: one opened from the map, which may itself have been opened from the other. */
+		id?: string;
+		/** Opened over the map at a currency's details: Back from those is to the map, not the grid. */
+		over?: boolean;
 		open?: boolean;
 		side?: Side;
 		/** The reader's locale, for numbers in the details. */
@@ -402,8 +408,10 @@
 	 * The browser's Back (a phone's back gesture) goes back through the currencies viewed, then
 	 * to the grid, then closes the dialog: an entry each for the dialog and each currency.
 	 */
-	const layer = new Layer('browser', (depth) => {
-		if (depth === 0) {
+	let direct = false;
+	// svelte-ignore state_referenced_locally
+	const layer = new Layer(id, (depth) => {
+		if (depth === 0 || (depth === 1 && direct)) {
 			trail = [];
 			open = false;
 		} else if (depth - 1 < trail.length) {
@@ -416,6 +424,7 @@
 		if (!open) return;
 		untrack(() => {
 			void layer.push(() => open);
+			direct = over && !!detail;
 			// Opened for one currency: straight to its details; otherwise at the top of the grid.
 			if (detail) void showDetails(detail);
 			else void tick().then(() => scroller()?.scrollTo({ top: 0 }));
@@ -451,6 +460,7 @@
 	function leaveDetails() {
 		layer.pop(trail.length);
 		trail = [];
+		direct = false;
 	}
 
 	/** Open `id`'s details; from another currency's details, the grid's place is kept. */
@@ -675,7 +685,7 @@
 {/snippet}
 
 <Dialog
-	id="browser"
+	{id}
 	title="Browse currencies"
 	note={viewed
 		? 'Details'
