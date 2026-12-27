@@ -1,6 +1,6 @@
 /** Outlines in pieces: dashes that lie on the land, and only what the globe shows of a shape. */
 import { geoDistance, type GeoPermissibleObjects } from 'd3-geo';
-import type { Box } from './borders.js';
+import type { Box, Shape } from './borders.js';
 import { dot, vector, type Axes, type Vector } from './sphere.js';
 import type { Feature, Geometry, MultiLineString, MultiPolygon, Position } from 'geojson';
 
@@ -103,6 +103,49 @@ export function within(
 	if (geometry.type === 'MultiLineString')
 		return { type: 'MultiLineString', coordinates: piecesOf(geometry).filter(near) };
 	return object;
+}
+
+/** Some of a shape's polygons, close enough together for one pattern to lie flat on the globe over them. */
+export interface Part {
+	centre: [number, number];
+	reach: number;
+	/** The polygons; none where it is the whole shape. */
+	of?: MultiPolygon;
+}
+/** How far from its middle, in radians, a pattern is laid: farther off its grid is pulled apart. */
+const FLAT = 0.6;
+const parts = new WeakMap<Shape, { middles: [number, number][]; at: Part[][] }>();
+/**
+ * An empire by its lands: laid from the middle of the Spanish one, in America, the dots over the
+ * Philippines ran into each other. The same at every level of detail, as the middles are the full one's.
+ */
+export function partsOf(shape: Shape, level: number): Part[] {
+	if (shape.reach <= FLAT) return [shape];
+	let known = parts.get(shape);
+	if (!known) {
+		const middles: [number, number][] = [];
+		for (const { middle } of shape.outline.geometry.coordinates
+			.map(([outer]) => capOf(outer!))
+			.sort((a, b) => b.radius - a.radius))
+			if (!middles.some((m) => geoDistance(m, middle) < FLAT)) middles.push(middle);
+		parts.set(shape, (known = { middles, at: [] }));
+	}
+	const { middles, at } = known;
+	return (at[level] ??= [
+		...Map.groupBy(shape.outlineAt(level)?.geometry.coordinates ?? [], ([outer]) => {
+			const { middle } = capOf(outer!);
+			return middles.reduce((a, b) => (geoDistance(b, middle) < geoDistance(a, middle) ? b : a));
+		})
+	].map(([centre, coordinates]) => ({
+		centre,
+		reach: Math.max(
+			...coordinates.map(([outer]) => {
+				const cap = capOf(outer!);
+				return geoDistance(centre, cap.middle) + cap.radius;
+			})
+		),
+		of: { type: 'MultiPolygon', coordinates }
+	})));
 }
 
 const vectors = new WeakMap<Position[], Float32Array>();

@@ -9,7 +9,7 @@ import {
 import type { MultiLineString } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
-import { dashes, tilesOf, traceNear, within } from './pieces.js';
+import { dashes, partsOf, tilesOf, traceNear, within, type Part } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import { axes, dot } from './sphere.js';
 import { spotsBy, turnOf } from './spots.js';
@@ -478,7 +478,7 @@ export function* drawing(
 	yield;
 
 	/** The dots of an area on the globe, seen from the side towards its edge. */
-	function* spotted(shape: Shape, fills: string[]): Generator<void, void> {
+	function* spotted(shape: Part, fills: string[]): Generator<void, void> {
 		const dots = fills.map(() => new Path2D());
 		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
 		const large = (SPOT * projection.scale()) / sparse;
@@ -506,7 +506,7 @@ export function* drawing(
 		});
 	}
 	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
-	const banded = (shape: Shape, fills: string[]) => {
+	const banded = (shape: Part, fills: string[]) => {
 		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
 		const wide = BAND / Math.SQRT2 / sparse;
 		const edge = EDGE / Math.SQRT2 / sparse;
@@ -555,6 +555,8 @@ export function* drawing(
 			ctx.fill(path);
 		});
 	};
+	const partsOnScreen = (shape: Shape) =>
+		partsOf(shape, level).filter((p) => geoDistance(p.centre, front) - p.reach < radius);
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
@@ -589,17 +591,21 @@ export function* drawing(
 				ctx.fill(path);
 			}
 			ctx.globalAlpha = 1;
-			ctx.save();
-			ctx.clip(path);
-			yield* spotted(shape, fills);
-			ctx.restore();
+			for (const part of partsOnScreen(shape)) {
+				ctx.save();
+				ctx.clip(part.of ? pathOf(part.of, () => part.of) : path);
+				yield* spotted(part, fills);
+				ctx.restore();
+			}
 		} else if (globe && fills.length > 1) {
 			ctx.fillStyle = colours.halo;
 			ctx.fill(path);
-			ctx.save();
-			ctx.clip(path);
-			banded(shape, fills);
-			ctx.restore();
+			for (const part of partsOnScreen(shape)) {
+				ctx.save();
+				ctx.clip(part.of ? pathOf(part.of, () => part.of) : path);
+				banded(part, fills);
+				ctx.restore();
+			}
 		} else {
 			ctx.fillStyle = fill();
 			ctx.fill(path);
