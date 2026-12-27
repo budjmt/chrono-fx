@@ -632,6 +632,27 @@ export const ALSO: Record<
 		['h:Antigonid Macedonia', -276, -242, true]
 	],
 	'X-XOX': [['h:Greek City-States', -593, -593, true]],
+	// Medieval money ("Medieval money for the map" there). Solid under Timur; later, copper took the
+	// tanga's place in Transoxania and eastern Khorasan. Kebek's reform was for a land mostly of nomads,
+	// and the balish was for large sums only. Every mint of the Empire had pfennigs of its own.
+	'X-XTT': [
+		['h:Timurid Empire', 1392, 1405],
+		['h:Timurid Empire', 1406, 1507, true]
+	],
+	'X-XKB': [['h:Chagatai Khanate', 1318, 1370, true]],
+	'X-XBA': [
+		['h:Mongol Empire', 1218, 1293, true],
+		['h:Yuan Dynasty', 1294, 1312, true]
+	],
+	'X-DEO': [
+		['h:Holy Roman Empire', 962, 1259, true],
+		['h:Holy Roman Empire Minor States', 1260, 1400, true]
+	],
+	'X-XMA': [
+		[`r:${JAVA}`, 800, 1299, true],
+		['h:Srivijaya', 1000, 1293, true]
+	],
+	'X-ETS': [['h:Ethiopian Empire', 1520, 1799]],
 	'X-XAH': [
 		['h:Samanid Empire', 886, 999],
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
@@ -1229,6 +1250,12 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['t:GR', -300, null]
 	],
 	'X-XOX': [['t:GR', -593, null]],
+	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),
+	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
+	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),
+	'X-DEO': [['t:DE', 962, null]],
+	'X-XMA': (['ID', 'MY'] as const).map((c) => [`t:${c}`, 800, null]),
+	'X-ETS': [['r:ET-AM', 1520, 1799]],
 	CAD: [['t:CA', 1858, 1870]],
 	MAD: [['t:EH', 2012, null]],
 	'X-MBV': [[`r:${RUPERTS_LAND}`, 1871, null]]

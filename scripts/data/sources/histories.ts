@@ -19,6 +19,7 @@ import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
 import { HANSEN_WANG } from './rice-silk.js';
+import { OLDER_HISTORIES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -11716,6 +11717,10 @@ export const HISTORIES: History[] = [
 			}
 		]
 	},
+	...OLDER_HISTORIES.map(([id, ...cites]) => ({
+		id,
+		excerpts: cites.map((cite) => en(cite))
+	})),
 	{
 		id: 'X-XIK',
 		excerpts: [
@@ -11822,6 +11827,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ETS',
 		excerpts: [
+			en(
+				read(
+					'Álvares, F., Narrative of the Portuguese Embassy to Abyssinia during the Years 1520–1527, trans. Lord Stanley (1881), ch. 44',
+					'https://www.gutenberg.org/files/72622/72622-h/72622-h.htm',
+					'the salt, which in all the country is current as money'
+				)
+			),
 			en(
 				read(
 					'Gobat, S. (1834). Journal of a Three Years’ Residence in Abyssinia, p. 76',

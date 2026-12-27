@@ -871,6 +871,15 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-AOZ': ['AO', 'CD', 'CG'], // the Kingdom of Kongo
 	'X-CHZ': ['CH'],
 	'X-XGH': ['RU', 'UA', 'KZ'], // the lower Volga, the Crimea and the steppe
+	// R-166
+	'X-XTT': ['UZ', 'IR', 'AF', 'TM', 'TJ'],
+	'X-XKB': ['UZ', 'TJ', 'KG', 'KZ'],
+	'X-XBA': ['MN', 'CN', 'KZ', 'UZ'],
+	'X-XHF': ['TN', 'DZ', 'MA', 'LY'],
+	'X-NOP': ['NO'],
+	'X-HUA': ['HU', 'SK', 'HR', 'RO'],
+	'X-DEO': ['DE'],
+	'X-XMA': ['ID', 'MY'],
 	'X-XIK': ['IR', 'IQ', 'AZ', 'AM', 'GE', 'TR', 'AF', 'TM'],
 	'X-CNQ': ['CN'],
 	'X-RSM': ['RS'],
@@ -5326,6 +5335,51 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Regno di serbia, Stefano Uroš IV Dušan, in argento, col re e la regina elena di bulgaria che reggono croce patriarcale, 1331-1355.jpg',
 		shape: 'coin',
 		alt: 'Silver dinar of Stefan Dušan of Serbia with Queen Helena, 1331–1355 (Numismatic Museum of Athens)'
+	},
+	'X-XTT': {
+		file: 'Timur (Tamerlane, 1370-1405) Citing Chagatai khan Mahmud. Baghdad mint. Dated AH 795 (1393 CE).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver tanga of Timur, Baghdad, AH 795 (1393)'
+	},
+	'X-XKB': {
+		file: 'Chaghatayid Khans. Kebek. Second reign, circa AH 720-726 AD 1320-1326 Bukhara mint. Dated AH (7)22 (AD 1322).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver coin of the Chagatai khan Kebek, Bukhara, AH 722 (1322)'
+	},
+	'X-XBA': {
+		file: 'Yuan Silver Ingot.jpg',
+		shape: 'object',
+		alt: 'Silver ingot of 50 liang, Yangzhou, 1277, under the Mongols (Shanghai Museum)'
+	},
+	'X-XHF': {
+		file: "Hafsiden- Abu 'Amr Uthman - Münzkabinett, Berlin - 5891195.jpg",
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Gold dinar of the Hafsid Abu ‘Amr ‘Uthman, 1435–1488 (Münzkabinett Berlin)'
+	},
+	'X-NOP': {
+		file: 'Harald Hardråde mynt b.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Penny of Harald Hardrada, King of Norway 1046–1066, in a drawing'
+	},
+	'X-HUA': {
+		file: 'Denary Koloman.jpg',
+		shape: 'coin',
+		alt: 'Silver denár of Coloman, King of Hungary 1095–1116'
+	},
+	'X-DEO': {
+		file: 'Otto-Adelheid-Pfennig, 983-1040, Wien Museum.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Otto-Adelheid pfennig, about 983–1040 (Wien Museum)'
+	},
+	'X-XMA': {
+		file: 'Silver coins from the Shailendra Dynasty (800-950 AD) - Scott Semans.jpg',
+		shape: 'object',
+		alt: 'Silver massas and quarters of Java, 800–950, with a sandalwood flower'
 	},
 	'X-XIK': {
 		file: 'M1 Ilkhan AbuSaidBahadurIbnUljaitu 2dirhem 1 (8062722135).jpg',

@@ -4,6 +4,7 @@
  * or speaks of another currency the article covers. Pre-decimal units (shillings and pence) are
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
+import { KEBEK } from './sources/older-money.js';
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
 import { book, doc, factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
 import { OLDER_SUBUNITS } from './older-currencies.js';
@@ -530,6 +531,10 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			374,
 			'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings'
 		)
+	},
+	'X-XKB': {
+		units: [unit(6, 'dirham', 'dirhams')],
+		cite: KEBEK('silver sixth dinar (or dirham)')
 	},
 	'X-XIK': {
 		units: [unit(6, 'dirham', 'dirhams')],

@@ -2805,6 +2805,110 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.18503/1992-0431-2026-2-92-269–282'
 		}
 	},
+	'timurid-coinage': {
+		id: 'timurid-coinage',
+		name: 'Ancient History Sites, “Timurid Coinage and Money”: the weight of the tanga',
+		url: 'https://www.ancient-history-sites.com/timurid/context/economy/coinage/',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ancient History Sites',
+			title: 'Timurid Coinage and Money',
+
+			url: 'https://www.ancient-history-sites.com/timurid/context/economy/coinage/'
+		}
+	},
+	'noble-kebek': {
+		id: 'noble-kebek',
+		name: 'Noble Numismatics, sale 51: the weight of Kebek’s dinar',
+		url: 'https://www.noble.com.au/auctions/lot/?id=35595',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Noble Numismatics',
+			title: 'Sale 51, lot 4343',
+
+			url: 'https://www.noble.com.au/auctions/lot/?id=35595'
+		}
+	},
+	'yule-balish': {
+		id: 'yule-balish',
+		name: 'Yule, Cathay and the Way Thither (1866): the weight of a balish',
+		url: 'https://dsr.nii.ac.jp/toyobunko/III-2-F-b-2/V-1/page/0390.html.en',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Yule, H.',
+			title: 'Cathay and the Way Thither, vol. I',
+
+			url: 'https://dsr.nii.ac.jp/toyobunko/III-2-F-b-2/V-1/page/0390.html.en'
+		}
+	},
+	'hafsid-dinar': {
+		id: 'hafsid-dinar',
+		name: 'Berlin’s Münzkabinett and Classical Numismatic Group: two Hafsid dinars',
+		url: 'https://smb.museum-digital.de/object/256927',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Münzkabinett, Staatliche Museen zu Berlin',
+			title: 'Hafsiden: Abu ’Amr Uthman',
+
+			url: 'https://smb.museum-digital.de/object/256927'
+		}
+	},
+	'umk-norway': {
+		id: 'umk-norway',
+		name: 'University of Oslo’s coin cabinet: Harald Hardrada’s penny',
+		url: 'https://www.dokpro.uio.no/umk_eng/tidsreise/1055.html',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'University Museum of Cultural Heritage, Oslo',
+			title: 'Year 1055',
+
+			url: 'https://www.dokpro.uio.no/umk_eng/tidsreise/1055.html'
+		}
+	},
+	'coinweek-hungary': {
+		id: 'coinweek-hungary',
+		name: 'CoinWeek, “Coins of Medieval Hungary”: Coloman’s penny',
+		url: 'https://coinweek.com/world-coins/coins-of-medieval-hungary-part-i/',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Markowitz, M.',
+			title: 'Coins of Medieval Hungary: Part I',
+
+			url: 'https://coinweek.com/world-coins/coins-of-medieval-hungary-part-i/'
+		}
+	},
+	'otto-adelheid': {
+		id: 'otto-adelheid',
+		name: 'Wikipedia, “Otto Adelheid Pfennig”: its weight',
+		url: 'https://en.wikipedia.org/wiki/Otto_Adelheid_Pfennig',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia',
+			title: 'Otto Adelheid Pfennig',
+
+			url: 'https://en.wikipedia.org/wiki/Otto_Adelheid_Pfennig'
+		}
+	},
+	'nusantara-massa': {
+		id: 'nusantara-massa',
+		name: 'Wikipedia, “Early Nusantara coins”: the massa’s weight',
+		url: 'https://en.wikipedia.org/wiki/Early_Nusantara_coins',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia',
+			title: 'Early Nusantara coins',
+
+			url: 'https://en.wikipedia.org/wiki/Early_Nusantara_coins'
+		}
+	},
 	'khalili-ilkhanid': {
 		id: 'khalili-ilkhanid',
 		name: 'Khalili Collections, Islamic Coins: the weights of Ilkhanid silver',

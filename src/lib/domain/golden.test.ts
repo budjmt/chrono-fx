@@ -5390,6 +5390,40 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 	});
 });
 
+describe('golden: medieval money for the map (R-166)', () => {
+	it.each([
+		['X-XTT', 1400, 'XAG', 6.2],
+		['X-XTT', 1410, 'XAG', 5.65],
+		['X-XTT', 1450, 'XAG', 5.15],
+		['X-XTT', 1500, 'XAG', 4.78],
+		['X-XKB', 1322, 'XAG', 8],
+		['X-XBA', 1260, 'XAG', 2125],
+		['X-XHF', 1240, 'XAU', 4.78],
+		['X-XHF', 1450, 'XAU', 4.75],
+		['X-NOP', 1047, 'XAG', 0.81],
+		['X-NOP', 1066, 'XAG', 0.27],
+		['X-HUA', 1100, 'XAG', 0.35],
+		['X-DEO', 1000, 'XAG', 1.375],
+		['X-XMA', 850, 'XAG', 2.4]
+	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
+		const r = run(1, id, year, metal, year, 'cti');
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(r) * 31.1034768, grams, 1e-4);
+	});
+	it('has no value for years without a weight', () => {
+		for (const [id, year] of [
+			['X-XKB', 1350],
+			['X-XHF', 1300],
+			['X-NOP', 1200],
+			['X-HUA', 1200],
+			['X-DEO', 1200],
+			['X-XMA', 1100],
+			['X-ETS', 1600]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: rice and silk (R-166)', () => {
 	it('prices silk in the coins of the Tang, only in the years with a price', () => {
 		for (const [year, coins] of [

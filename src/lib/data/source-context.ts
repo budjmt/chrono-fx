@@ -4039,6 +4039,54 @@ export const CONTEXT: Record<
 		context:
 			'The silver coin of the Golden Horde by khan: weights from one museum collection, few for most khans, and fineness from a separate analysis of other coins. The fineness before 1346 is assumed.'
 	},
+	'timurid-coinage': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Timurid tanga’s weight after each change, 1392–1507, retold from the Encyclopædia Iranica, which could not be opened. No fineness: the silver is counted as pure.'
+	},
+	'noble-kebek': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An auction house’s round figure for the Chagatai dinar of 1318–26. The silver is counted as pure.'
+	},
+	'yule-balish': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a Persian historian of the time gives as the weight of the Mongols’ silver ingot. The weight of the mithqal is the gold dinar’s.'
+	},
+	'hafsid-dinar': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weights of two gold coins, of 1229–49 and 1435–88, counted as pure. Years between have no value.'
+	},
+	'umk-norway': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of Harald Hardrada’s penny, and its silver at the start and the end of his reign. Later pennies have no value here.'
+	},
+	'coinweek-hungary': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A round weight for the pennies of King Coloman, 1095–1116, counted as pure silver. Those of other kings have single coins’ weights only, which are not used.'
+	},
+	'otto-adelheid': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of the commonest Saxon pfennig of about 983–1050, counted as pure silver. Every mint of the Empire had its own.'
+	},
+	'nusantara-massa': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The unit of weight that Java’s silver coins began at, in the ninth century only: later ones held less silver, by an unknown amount.'
+	},
 	'khalili-ilkhanid': {
 		group: 'fx',
 		tier: 'D',

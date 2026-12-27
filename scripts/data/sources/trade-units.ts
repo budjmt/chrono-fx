@@ -88,13 +88,14 @@ export const TRADE_UNITS: Currency[] = [
 	},
 	{
 		id: 'X-ETS',
-		name: 'Ethiopian salt bar (at Gondar)',
+		name: 'Ethiopian salt bar (amole)',
 		aliases: ['amole', 'amolé', 'amoleh', 'salt money', 'sel', 'Gondar', 'Abyssinia', 'Ethiopia'],
 		minorUnits: 2,
 		issuers: [],
 		region: 'africa',
-		// Valued from Bruce's stay to Norden's. It was money by 1520, and in parts of the south into the 1970s.
-		validFrom: 1769,
+		// Money by 1520, as Álvares saw, and in parts of the south into the 1970s; valued at Gondar, from
+		// Bruce's stay to Norden's.
+		validFrom: 1520,
 		validTo: 1929,
 		kind: 'national'
 	},
