@@ -5,15 +5,15 @@ import { dot, vector, type Axes, type Vector } from './sphere.js';
 import type { Feature, Geometry, MultiLineString, MultiPolygon, Position } from 'geojson';
 
 /**
- * An outline in dashes of so many degrees. A canvas's own dashes are measured on the screen from
+ * An outline in dashes: the lengths, in degrees, of a dash, a gap, a dash and so on, over and over. A canvas's own dashes are measured on the screen from
  * where a line begins, so that they ran along it whenever the map was zoomed or the globe turned.
  */
-export function dashes(outline: Feature<MultiPolygon>, dash: number, gap: number): MultiLineString {
+export function dashes(outline: Feature<MultiPolygon>, lengths: number[]): MultiLineString {
 	const coordinates: Position[][] = [];
 	for (const ring of outline.geometry.coordinates.flat()) {
-		let on = true;
+		let turn = 0;
 		/** What is left of this dash or gap. */
-		let left = dash;
+		let left = lengths[0]!;
 		let line: Position[] = [ring[0]!];
 		for (let i = 1; i < ring.length; i++) {
 			const [ax, ay] = ring[i - 1] as [number, number];
@@ -24,15 +24,15 @@ export function dashes(outline: Feature<MultiPolygon>, dash: number, gap: number
 				done += left;
 				const t = done / length;
 				const at = [ax + (bx - ax) * t, ay + (by - ay) * t];
-				if (on) coordinates.push([...line, at]);
-				on = !on;
-				left = on ? dash : gap;
+				if (turn % 2 === 0) coordinates.push([...line, at]);
+				turn = (turn + 1) % lengths.length;
+				left = lengths[turn]!;
 				line = [at];
 			}
 			left -= length - done;
-			if (on) line.push([bx, by]);
+			if (turn % 2 === 0) line.push([bx, by]);
 		}
-		if (on && line.length > 1) coordinates.push(line);
+		if (turn % 2 === 0 && line.length > 1) coordinates.push(line);
 	}
 	return { type: 'MultiLineString', coordinates };
 }

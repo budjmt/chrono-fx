@@ -44,6 +44,8 @@ export interface View {
 	y: number;
 	/** The globe's. */
 	turn: Turn;
+	/** Of a picture: the scale that its dots and bands are drawn for (`patternAt`). */
+	pattern?: number;
 }
 export interface Look {
 	kind: MapProjection;
@@ -67,7 +69,7 @@ export interface Surface<T> {
 	/** Those of the whole world. */
 	all(scale: number, look: Look): string[];
 	/** In steps of a few milliseconds. */
-	paint(look: Look, scale: number, key: string): Generator<void, T>;
+	paint(look: Look, scale: number, key: string, pattern?: number): Generator<void, T>;
 	/** The whole screen at once, as one tile. */
 	picture(look: Look, view: View): Generator<void, T>;
 	/** Puts tiles on the screen, each over those before it. */
@@ -76,6 +78,7 @@ export interface Surface<T> {
 }
 interface Drawing<T> {
 	scale: number;
+	pattern?: number;
 	tiles: Map<string, T>;
 }
 
@@ -98,6 +101,34 @@ const sameLook = (a: Look, b: Look) =>
 	alike(a.scene, b.scene);
 const sameView = (a: View, b: View) =>
 	a.scale === b.scale && a.x === b.x && a.y === b.y && a.turn.every((v, i) => v === b.turn[i]);
+
+/** Dots and bands may be this much larger or smaller than they should be, as a logarithm, and stay so. */
+const EASY = Math.log(1.4);
+/** Beyond that they change by this much from one picture to the next, too little to be seen. */
+const CREEP = 0.04;
+/** But are never larger or smaller than this. */
+const [LARGE, SMALL] = [4, 0.45];
+const held = (pattern: number, scale: number) =>
+	Math.min(scale / SMALL, Math.max(scale / LARGE, pattern));
+/** What a pattern comes to once the map is still. */
+const settled = (pattern: number, scale: number) =>
+	Math.min(scale * Math.exp(EASY), Math.max(scale / Math.exp(EASY), pattern));
+/**
+ * The scale to draw dots and bands for in a picture, after one that had them for `was`. Were it the
+ * picture's own, they would grow with the map until the next picture and be small again in that, over
+ * and over: they flickered. So they grow with the map, and once they are too large, shrink little by
+ * little, also when the map is still by then.
+ */
+export function patternAt(was: number | undefined, scale: number, atOnce = false): number {
+	if (!was) return scale;
+	const off = Math.log(scale / was);
+	const over = Math.abs(off) - EASY;
+	if (over < 1e-6) return was;
+	if (atOnce) return scale;
+	return held(was * Math.exp(Math.sign(off) * Math.min(over, CREEP)), scale);
+}
+/** How unlike two patterns are, as `stretch` is of pictures. */
+const unlike = (a: number | undefined, b: number) => Math.abs(Math.log((a ?? b) / b));
 
 /**
  * Where a zoom will be when a picture begun now is done, on the way from one view to another: each is
@@ -158,6 +189,8 @@ export class Tiles<T> {
 	/** The levels of detail whose outlines are ready. */
 	#ready = new Set<number>();
 	#last = { now: 0, busy: false };
+	/** What the last picture's dots and bands are drawn for, whatever the year. */
+	#pattern: number | undefined;
 	#jumps = false;
 
 	constructor(readonly surface: Surface<T>) {}
@@ -198,10 +231,11 @@ export class Tiles<T> {
 	#took(tile: T, view: View) {
 		this.#picture = { tile, view };
 		this.#taking = undefined;
+		this.#pattern = view.pattern;
 		this.#keep(this.#picture);
-		if (this.#shown.scale === view.scale) return;
+		if (this.#shown.scale === view.scale && this.#shown.pattern === view.pattern) return;
 		this.#clear(this.#shown);
-		this.#shown = { scale: view.scale, tiles: new Map() };
+		this.#shown = { scale: view.scale, pattern: view.pattern, tiles: new Map() };
 	}
 
 	/** Draws a frame, with `names` over it; true if there is more to do in the next. */
@@ -226,10 +260,11 @@ export class Tiles<T> {
 				this.#ready.clear();
 				this.#world = { scale: view.home, tiles: new Map() };
 			}
-			const steps = surface.picture(look, view);
+			const of = { ...view, pattern: patternAt(this.#pattern, view.scale, true) };
+			const steps = surface.picture(look, of);
 			let step = steps.next();
 			while (!step.done) step = steps.next();
-			this.#took(step.value, view);
+			this.#took(step.value, of);
 			this.#look = look;
 			this.#views = [{ ...view, at: now }];
 			this.#drawn = undefined;
@@ -254,6 +289,11 @@ export class Tiles<T> {
 			const of = this.#picture!.view;
 			return of.scale !== view.scale || (rests && !sameView(of, view));
 		};
+		/** Or its dots and bands have grown too large or small. */
+		const unsettled = () => {
+			const { pattern, scale } = this.#picture!.view;
+			return patternAt(pattern, scale) !== pattern;
+		};
 		const time = !rests ? this.#pace : stale() ? SHARPEN : STILL;
 		const until = performance.now() + time;
 		const room = () => performance.now() < until;
@@ -277,7 +317,7 @@ export class Tiles<T> {
 			for (; drawn < left.length && room(); drawn++) {
 				const key = left[drawn]!;
 				if (this.#begun?.of !== d || this.#begun.key !== key)
-					this.#begun = { of: d, key, steps: surface.paint(look, d.scale, key) };
+					this.#begun = { of: d, key, steps: surface.paint(look, d.scale, key, d.pattern) };
 				let step = this.#begun.steps.next();
 				while (!step.done && room()) step = this.#begun.steps.next();
 				if (!step.done) break;
@@ -301,7 +341,8 @@ export class Tiles<T> {
 		// A picture of a view that the zoom didn't come to.
 		if (rests && this.#taking && !sameView(this.#taking.view, view)) this.#taking = undefined;
 		if (stale() && !this.#taking) {
-			const to = rests || views.length < 2 ? view : ahead(views[0]!, newest, this.#takes);
+			const at = rests || views.length < 2 ? view : ahead(views[0]!, newest, this.#takes);
+			const to = { ...at, pattern: patternAt(this.#pattern, at.scale) };
 			this.#taking = { view: to, steps: surface.picture(look, to), from: now };
 		}
 		while (this.#taking && room() && outlined(this.#taking.view.scale)) {
@@ -318,18 +359,26 @@ export class Tiles<T> {
 			for (let n = 1; n < KEPT; n++) {
 				const scale = view.scale / WIDER ** n;
 				if (scale < view.home * 1.25) break;
-				const to = surface.wider(view, scale, look);
+				// As the dots will be by then.
+				const pattern = held(settled(this.#pattern ?? scale, view.scale), scale);
+				const to = { ...surface.wider(view, scale, look), pattern };
+				const alike = (v: View) => unlike(v.pattern, pattern) < 0.1;
 				// Half of the way to the next is what it has to be enough for.
 				const enough = surface.wider(view, scale * Math.sqrt(WIDER), look);
 				if (
 					this.#pictures.some(
 						(p) =>
 							Math.abs(Math.log(p.view.scale / scale)) < Math.log(WIDER) / 2 &&
+							alike(p.view) &&
 							surface.shows(p.view, enough, look)
 					)
 				)
 					continue;
-				if (!this.#wider || !surface.shows(this.#wider.view, enough, look))
+				if (
+					!this.#wider ||
+					!alike(this.#wider.view) ||
+					!surface.shows(this.#wider.view, enough, look)
+				)
 					this.#wider = { view: to, steps: surface.picture(look, to) };
 				while (room()) {
 					const step = this.#wider.steps.next();
@@ -346,15 +395,22 @@ export class Tiles<T> {
 		let more = true;
 		if (stale()) {
 			if (room()) fill(this.#world, needed(this.#world));
+		} else if (unsettled()) {
+			// The wider views first, for a zoom out that may come at once.
+			if (!widen() && !this.#taking) {
+				const to = { ...view, pattern: patternAt(this.#pattern, view.scale) };
+				this.#taking = { view: to, steps: surface.picture(look, to), from: now };
+			}
 		} else {
 			// What the picture leaves out first, on the screen and then around it; what it shows last.
 			const inside = new Set(surface.inside(this.#picture!.view, look));
 			const out = (keys: string[]) => keys.filter((key) => !inside.has(key));
 			more =
 				fill(shown, out(needed(shown))) ||
+				// Before what is around the screen: zoomed out quickly, it is all there is for the edges.
+				widen() ||
 				fill(shown, out(needed(shown, 1))) ||
 				fill(this.#world, surface.all(this.#world.scale, look)) ||
-				widen() ||
 				fill(shown, needed(shown, 1)) ||
 				// The outlines of the next level of detail, for when it is zoomed in on.
 				!outlined(view.scale * 3);
@@ -364,12 +420,14 @@ export class Tiles<T> {
 		const still = sameView(picture.view, view);
 		const whole = shown.scale === view.scale && needed(shown).every((key) => shown.tiles.has(key));
 		/** One that has all of the screen: two side by side, each stretched by its own, show where they meet. */
+		const pattern = held(this.#pattern ?? view.scale, view.scale);
+		const worse = (p: Picture<T>) => stretch(p.view, view) + unlike(p.view.pattern, pattern);
 		const alone =
 			still || whole
 				? undefined
 				: this.#pictures
 						.filter((p) => surface.shows(p.view, view, look))
-						.sort((a, b) => stretch(a.view, view) - stretch(b.view, view))[0];
+						.sort((a, b) => worse(a) - worse(b))[0];
 		const count = whole || still ? 0 : shown.tiles.size + this.#world.tiles.size;
 		const of = still ? picture : whole ? shown : alone;
 		const drawn = this.#drawn;
@@ -399,7 +457,7 @@ export class Tiles<T> {
 			surface.put(ctx, look, view, tiles);
 			names();
 		}
-		ctx.canvas.dataset.settled = String(still || (whole && !stale()));
+		ctx.canvas.dataset.settled = String((still || (whole && !stale())) && !unsettled());
 		return (last.busy = more);
 	}
 }

@@ -19,7 +19,7 @@ const outline = (...at: [number, number][]): Feature<MultiPolygon> => ({
 });
 
 it('cuts an outline into dashes that stay where they are on the land', () => {
-	const { coordinates } = dashes(outline([0, 0]), 0.3, 0.2);
+	const { coordinates } = dashes(outline([0, 0]), [0.3, 0.2]);
 	// Four degrees round, in halves of a degree.
 	expect(coordinates).toHaveLength(8);
 	for (const line of coordinates) {
@@ -33,7 +33,7 @@ it('cuts an outline into dashes that stay where they are on the land', () => {
 });
 
 it('bends a dash round a corner', () => {
-	const { coordinates } = dashes(outline([0, 0]), 0.4, 0.2);
+	const { coordinates } = dashes(outline([0, 0]), [0.4, 0.2]);
 	expect(coordinates.some((line) => line.length === 3)).toBe(true);
 });
 

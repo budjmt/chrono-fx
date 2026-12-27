@@ -5,7 +5,16 @@ import { flat, needed } from './flat.js';
 import { around } from './globe.js';
 import { traceNear } from './pieces.js';
 import { axes, dot, vector } from './sphere.js';
-import { ahead, alike, sharpest, type Look, type View } from './tiles.js';
+import {
+	ahead,
+	alike,
+	patternAt,
+	sharpest,
+	Tiles,
+	type Look,
+	type Surface,
+	type View
+} from './tiles.js';
 
 describe('the tiles of a flat map', () => {
 	const size = { width: 800, height: 600, ratio: 2 };
@@ -140,6 +149,75 @@ it('traces what is on the globe’s near side where its projection has it, and l
 		expect(x).toBeCloseTo(at[0], 3);
 		expect(y).toBeCloseTo(at[1], 3);
 	});
+});
+
+it('lets dots and bands grow with a zoom, and changes them only little by little', () => {
+	expect(patternAt(undefined, 300)).toBe(300);
+	// Somewhat larger or smaller than they should be, they stay as they are.
+	expect(patternAt(300, 400)).toBe(300);
+	expect(patternAt(300, 220)).toBe(300);
+	// Another view at once has them at their own size.
+	expect(patternAt(300, 900, true)).toBe(900);
+	let pattern = 300;
+	for (let i = 0; i < 60; i++) {
+		const next = patternAt(pattern, 700);
+		expect(next / pattern).toBeLessThan(1.05);
+		pattern = next;
+	}
+	expect(700 / pattern).toBeCloseTo(1.4);
+	expect(patternAt(pattern, 700)).toBe(pattern);
+});
+
+it('shows no dots of another size from one frame to the next, however quick the zoom', () => {
+	/** A picture that takes six frames to draw. */
+	const drawn: (number | undefined)[] = [];
+	const surface: Surface<View> = {
+		needed: () => [],
+		inside: () => [],
+		all: () => [],
+		shows: () => true,
+		wider: (view, scale) => ({ ...view, scale }),
+		*paint() {
+			yield;
+			return {} as View;
+		},
+		*picture(_, view) {
+			for (let i = 0; i < 6; i++) {
+				const until = performance.now() + 11;
+				while (performance.now() < until);
+				yield;
+			}
+			return view;
+		},
+		put: (_, __, ___, tiles) => void drawn.push([...tiles].at(-1)?.pattern),
+		drop: () => {}
+	};
+	const tiles = new Tiles(surface);
+	const ctx = { canvas: { dataset: {} } } as unknown as CanvasRenderingContext2D;
+	const scene = {
+		land: [],
+		lakes: [],
+		ice: [],
+		states: [],
+		painted: [],
+		time: [],
+		disputed: [],
+		labels: []
+	};
+	const look = { kind: 'globe', scene, colours: {}, width: 400, height: 400, ratio: 2 };
+	let now = 0;
+	const frame = (scale: number) => {
+		const view: View = { scale, home: 150, x: 0, y: 0, turn: [0, 0, 0] };
+		tiles.frame(ctx, view, look as unknown as Look, (now += 16), () => {});
+	};
+	const [from, to] = [200, 780];
+	// In and out again, in a third of a second each, and then still.
+	for (let i = 0; i <= 20; i++) frame(from * (to / from) ** (i / 20));
+	for (let i = 0; i <= 20; i++) frame(to * (from / to) ** (i / 20));
+	for (let i = 0; i < 60; i++) frame(from);
+	expect(new Set(drawn).size).toBeGreaterThan(2);
+	const jumps = drawn.slice(1).map((p, i) => Math.abs(Math.log(p! / drawn[i]!)));
+	expect(Math.max(...jumps)).toBeLessThan(0.11);
 });
 
 it('draws with all the pixels of a phone, and no more than two to a point of a large screen', () => {

@@ -123,6 +123,7 @@ export function globe(
 	function* tile(
 		look: Look,
 		scale: number,
+		pattern: number | undefined,
 		to: Turn,
 		half: [number, number],
 		corners: Vector[],
@@ -142,7 +143,7 @@ export function globe(
 			{ width, height, ratio },
 			look.scene,
 			look.colours,
-			{ kind: 'globe', key: `globe ${scale} ${to.join()} ${width} ${height}` }
+			{ kind: 'globe', key: `globe ${scale} ${to.join()} ${width} ${height}`, pattern }
 		);
 		yield;
 		const texture = gl!.createTexture();
@@ -226,7 +227,7 @@ export function globe(
 		},
 		wider: (view, scale) => ({ ...view, scale }),
 		all: (scale) => around(scale, [0, 0], Math.PI),
-		paint(look, scale, key) {
+		paint(look, scale, key, pattern) {
 			const c = cell(scale, key);
 			const middle = middleOf(c);
 			const to: Turn = [-middle[0], -middle[1], 0];
@@ -245,6 +246,7 @@ export function globe(
 			return tile(
 				look,
 				scale,
+				pattern,
 				to,
 				half,
 				corners,
@@ -267,6 +269,7 @@ export function globe(
 			const made = yield* tile(
 				look,
 				view.scale,
+				view.pattern,
 				view.turn,
 				[look.width / 2, look.height / 2],
 				corners,

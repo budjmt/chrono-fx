@@ -98,6 +98,19 @@ export function bandsAt(of: number, scale: number) {
 	return { wide, parts };
 }
 
+/** The least length of a dash, and of a gap, in pixels: they are at most as long again. */
+const DASH = 4;
+/**
+ * The lengths of a dash, a gap and so on along a line, at a scale of 1. As with bands, a gap grows in
+ * the middle of each dash and a dash in each gap, until there are three times as many.
+ */
+export function dashesAt(scale: number): number[] {
+	const long = 3 ** -Math.floor(Math.log(scale / DASH) / Math.log(3));
+	const grown = Math.max(0, (long - DASH / scale) / 2);
+	const side = (long - grown) / 2;
+	return [side, grown, side, side, grown, side];
+}
+
 export interface Spot {
 	at: LonLat;
 	/** Its numbers on the grid, for its colour (`turnOf`), and whether it is one of the new ones. */

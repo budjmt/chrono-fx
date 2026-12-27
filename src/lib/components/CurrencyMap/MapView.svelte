@@ -23,6 +23,7 @@
 		DOT,
 		draw,
 		drawLabels,
+		drawMarks,
 		facing,
 		isDot,
 		isRing,
@@ -177,14 +178,15 @@
 		const look: Look = { kind, scene: s, colours: c, font, ...d };
 		const key = [kind, transform, ...rotation, d.width, d.height].join();
 		next = (now) => {
-			const names = () => {
+			const over = () => {
 				ctx.setTransform(d.ratio, 0, 0, d.ratio, 0, 0);
+				drawMarks(ctx, p, d, s, c, look.kind);
 				drawLabels(ctx, p, d, s, c, look);
 			};
 			const tiles = tilesNow();
-			if (tiles) return tiles.frame(ctx, view, look, now, names);
+			if (tiles) return tiles.frame(ctx, view, look, now, over);
 			draw(ctx, p, d, s, c, { kind: look.kind, key });
-			names();
+			over();
 			ctx.canvas.dataset.settled = 'true';
 			return false;
 		};

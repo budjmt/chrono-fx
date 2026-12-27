@@ -43,7 +43,15 @@ export function flat(
 ): Surface<FlatTile> {
 	/** One that was let go, for the next picture: a new one each time takes the browser a while. */
 	let spare: HTMLCanvasElement | undefined;
-	function* paint(look: Look, scale: number, x: number, y: number, width: number, height: number) {
+	function* paint(
+		look: Look,
+		scale: number,
+		pattern: number | undefined,
+		x: number,
+		y: number,
+		width: number,
+		height: number
+	) {
 		const [across, down] = [Math.round(width * look.ratio), Math.round(height * look.ratio)];
 		let canvas: HTMLCanvasElement;
 		if (spare?.width === across && spare.height === down) {
@@ -60,7 +68,7 @@ export function flat(
 			{ width, height, ratio: look.ratio },
 			look.scene,
 			look.colours,
-			{ kind: look.kind, key: `${look.kind} ${scale} ${x} ${y}` }
+			{ kind: look.kind, key: `${look.kind} ${scale} ${x} ${y}`, pattern }
 		);
 		return { canvas, scale, x, y, width, height };
 	}
@@ -80,12 +88,13 @@ export function flat(
 			return { ...view, scale, x: x + (view.x - x) * f, y: y + (view.y - y) * f };
 		},
 		all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look),
-		paint(look, scale, key) {
+		paint(look, scale, key, pattern) {
 			const [i, j] = key.split(' ').map(Number) as [number, number];
 			const side = sideOf(look.ratio);
-			return paint(look, scale, i * side, j * side, side, side);
+			return paint(look, scale, pattern, i * side, j * side, side, side);
 		},
-		picture: (look, view) => paint(look, view.scale, -view.x, -view.y, look.width, look.height),
+		picture: (look, view) =>
+			paint(look, view.scale, view.pattern, -view.x, -view.y, look.width, look.height),
 		put(ctx, { width, height, ratio }, view, tiles) {
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);

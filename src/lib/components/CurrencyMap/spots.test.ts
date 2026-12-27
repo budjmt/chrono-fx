@@ -1,6 +1,6 @@
 import { geoDistance } from 'd3-geo';
 import { expect, it } from 'vitest';
-import { bandsAt, gridAt, placeOn, spots, turnOf } from './spots.js';
+import { bandsAt, dashesAt, gridAt, placeOn, spots, turnOf } from './spots.js';
 
 const CANADA: [number, number] = [-98, 61];
 const key = (at: number[]) => at.map((v) => v.toFixed(6)).join();
@@ -82,5 +82,22 @@ it.each([2, 3, 5])('zooms without a jump: bands of %i colours', (of) => {
 		const widths = bandsAt(of, scale).parts.map((p) => (p.to - p.from) * scale);
 		expect(Math.min(...widths)).toBeGreaterThanOrEqual(0);
 		expect(Math.max(...widths)).toBeLessThan(13);
+	}
+});
+
+it('zooms without a jump: dashes', () => {
+	const drawn = (scale: number) => {
+		const lengths = dashesAt(scale);
+		const whole = lengths.reduce((a, b) => a + b);
+		return Array.from({ length: 4000 }, (_, k) => {
+			let at = (k / 2000) % whole;
+			return lengths.findIndex((l) => (at -= l) < 0) % 2 === 0;
+		});
+	};
+	let last = drawn(200);
+	for (let scale = 201; scale < 3000; scale *= 1.005) {
+		const now = drawn(scale);
+		expect(now.filter((on, k) => on !== last[k]).length / now.length).toBeLessThan(0.05);
+		last = now;
 	}
 });

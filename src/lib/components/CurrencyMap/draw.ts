@@ -12,7 +12,7 @@ import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, partsOf, tilesOf, traceNear, within, type Part } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import { axes, dot } from './sphere.js';
-import { bandsAt, gridAt, placeOn, pointsIn, spotsBy, turnOf } from './spots.js';
+import { bandsAt, dashesAt, gridAt, placeOn, pointsIn, spotsBy, turnOf } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -195,6 +195,8 @@ const FONT = { used: '600 13px', state: '12px', today: 'italic 11px', town: '11p
 
 /** The scale each level of detail is traced at ahead: about the largest it is drawn at. */
 const TRACED_AT = [330, 1150, 3700, 8000];
+/** The level that disputed areas are always drawn at: at another, their dashes would shift. */
+const FINEST = TRACED_AT.length - 1;
 const ahead = new Map<string, WeakMap<object, Path2D>>();
 /**
  * An outline on a flat map, traced once around the middle at a scale of its own. From there it only
@@ -258,6 +260,43 @@ function placeOf(kind: MapProjection, of: object, [west, south, east, north]: Bo
 /** Only what d3 calls, which is there on a Path2D too. */
 const onPath = (path: Path2D) => path as unknown as CanvasRenderingContext2D;
 
+/** Whether some of a box is on the screen of a flat map: by where it is drawn, as the edge of the world may be in view. */
+function onScreen(
+	kind: MapProjection,
+	projection: GeoProjection,
+	{ width, height }: { width: number; height: number },
+	of: object,
+	box: Box
+): boolean {
+	const at = placeOf(kind, of, box);
+	const k = projection.scale();
+	const [x, y] = projection.translate();
+	// A ring's width, or a dot's.
+	const near = 12;
+	return (
+		x + at[2] * k > -near &&
+		x + at[0] * k < width + near &&
+		y + at[3] * k > -near &&
+		y + at[1] * k < height + near
+	);
+}
+/** What of the globe is in view, and how to trace something on it. */
+function sightOf(projection: GeoProjection, { width, height }: { width: number; height: number }) {
+	const [lambda, phi] = projection.rotate();
+	/** How far from its middle the corners of the view are, a line's width added. */
+	const across = (Math.hypot(width, height) / 2 + 12) / projection.scale();
+	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
+	const front: [number, number] = [-lambda, -phi];
+	const eye = axes(projection.rotate());
+	const trace = (path: Path2D, object: GeoPermissibleObjects | undefined) => {
+		if (!object) return;
+		const seen = within(object, front, radius);
+		const rest = traceNear(path, seen, eye, projection.translate(), projection.scale());
+		if (rest) geoPath(straight(projection, 'globe'), onPath(path))(rest);
+	};
+	return { front, radius, eye, trace };
+}
+
 /** A shape's dashes at the scale they were last drawn at. */
 const dashing = new WeakMap<Shape, { key: string; lines: MultiLineString | undefined }>();
 function dashesOf(shape: Shape, level: number, dash: number, gap: number) {
@@ -265,7 +304,7 @@ function dashesOf(shape: Shape, level: number, dash: number, gap: number) {
 	let last = dashing.get(shape);
 	if (last?.key !== key) {
 		const outline = shape.outlineAt(level);
-		last = { key, lines: outline && dashes(outline, dash, gap) };
+		last = { key, lines: outline && dashes(outline, [dash, gap]) };
 		dashing.set(shape, last);
 	}
 	return last.lines;
@@ -291,6 +330,12 @@ export function readied(scene: Scene, kind: MapProjection, scale: number, until:
 		else tracedAhead(kind, level, s, () => s.outlineAt(level));
 		if (performance.now() > until) return false;
 	}
+	// Drawn in every frame, as they are on the screen at any scale (`drawMarks`).
+	for (const s of scene.disputed) {
+		if (kind === 'globe') s.outlineAt(FINEST);
+		else tracedAhead(kind, FINEST, s, () => s.outlineAt(FINEST));
+		if (performance.now() > until) return false;
+	}
 	if (!coast) return true;
 	for (const tile of tilesOf(coast.coast(level, 'territories', 'unassigned'))) {
 		if (kind !== 'globe') tracedAhead(kind, level, tile, () => tile.lines);
@@ -314,7 +359,7 @@ function widthOf(ctx: CanvasRenderingContext2D, text: string): number {
 	return width;
 }
 
-/** All of the map but its names (`drawLabels`), at once. */
+/** All of the map but what is drawn anew in every frame (`drawMarks`, `drawLabels`), at once. */
 export function draw(...of: Parameters<typeof drawing>): void {
 	const steps = drawing(...of);
 	while (!steps.next().done);
@@ -331,37 +376,22 @@ export function* drawing(
 	options: {
 		kind: MapProjection;
 		key: string;
+		/** The scale that dots, bands and dashes are drawn for, to grow with the map from there: its own if none. */
+		pattern?: number;
 	}
 ): Generator<void, void> {
 	const { width, height, ratio } = size;
 	const { kind } = options;
+	const pattern = options.pattern ?? projection.scale();
 	const globe = kind === 'globe';
 	// The same while it moves: a coarser one changed every coast, and lost the small islands.
 	const level = levelFor((projection.scale() * Math.PI) / 180);
 	const view = globe ? viewOf(projection, width, height) : undefined;
-	const [lambda, phi] = projection.rotate();
-	/** On the globe: how far from its middle the corners of the view are, a line's width added. */
-	const across = (Math.hypot(width, height) / 2 + 12) / projection.scale();
-	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
-	const front: [number, number] = [-lambda, -phi];
 	const [x, y] = projection.translate();
-	const eye = axes(projection.rotate());
-	/** Whether some of a box is on the screen of a flat map: by where it is drawn, as the edge of the world may be in view. */
-	const onScreen = (of: object, box: Box) => {
-		const at = placeOf(kind, of, box);
-		const k = projection.scale();
-		// A ring's width, or a dot's.
-		const near = 12;
-		return (
-			x + at[2] * k > -near &&
-			x + at[0] * k < width + near &&
-			y + at[3] * k > -near &&
-			y + at[1] * k < height + near
-		);
-	};
+	const { front, radius, eye, trace } = sightOf(projection, size);
 	const seen = (s: Shape) =>
 		!globe
-			? onScreen(s, s.box)
+			? onScreen(kind, projection, size, s, s.box)
 			: view
 				? s.meets(view)
 				: geoDistance(s.centre, front) - s.reach < radius;
@@ -375,12 +405,7 @@ export function* drawing(
 			paths.set(of, (path = new Path2D()));
 			if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
 			else if (of === SPHERE) geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
-			else {
-				const object = what();
-				const rest =
-					object && traceNear(path, within(object, front, radius), eye, [x, y], projection.scale());
-				if (rest) geoPath(straight(projection, kind), onPath(path))(rest);
-			}
+			else trace(path, what());
 		}
 		return path;
 	};
@@ -391,7 +416,7 @@ export function* drawing(
 		return all;
 	};
 	/** Pixels to a degree, in steps of two: dashes grow with the land up to the next, as stripes do. */
-	const step = (2 ** Math.round(Math.log2(projection.scale())) * Math.PI) / 180;
+	const step = (2 ** Math.round(Math.log2(pattern)) * Math.PI) / 180;
 	const dashed = (shapes: Iterable<Shape>, dash: number, gap: number) => {
 		const all = new Path2D();
 		for (const s of shapes) {
@@ -426,7 +451,8 @@ export function* drawing(
 	yield;
 
 	const scale = projection.scale();
-	const grid = gridAt(scale);
+	const grid = gridAt(pattern);
+	const spot = (SPOT * scale) / pattern;
 	/** Adds a dot to a path: narrowed by `flat` along a way, towards the globe's edge. */
 	const dotted = (path: Path2D, x: number, y: number, r: number, flat = 1, cos = 1, sin = 0) => {
 		for (let k = 0; k < CORNERS.length; k++) {
@@ -446,7 +472,7 @@ export function* drawing(
 				const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / scale ** 2));
 				const away = Math.hypot(dx, dy);
 				const [cos, sin] = away ? [dx / away, dy / away] : [1, 0];
-				const size = grows ? SPOT * grid.grown : SPOT;
+				const size = grows ? spot * grid.grown : spot;
 				dotted(dots[turnOf(i, j, fills.length)]!, at[0], at[1], size, flat, cos, sin);
 			}
 			yield;
@@ -461,17 +487,17 @@ export function* drawing(
 		const dots = fills.map(() => new Path2D());
 		const box = placeOf(kind, shape, shape.box);
 		const [i0, j0, i1, j1] = pointsIn(grid, [
-			Math.max(box[0], (-SPOT - x) / scale),
-			Math.max(box[1], (-SPOT - y) / scale),
-			Math.min(box[2], (width + SPOT - x) / scale),
-			Math.min(box[3], (height + SPOT - y) / scale)
+			Math.max(box[0], (-spot - x) / scale),
+			Math.max(box[1], (-spot - y) / scale),
+			Math.min(box[2], (width + spot - x) / scale),
+			Math.min(box[3], (height + spot - y) / scale)
 		]);
 		for (let i = i0; i <= i1; i++)
 			for (let j = j0; j <= j1; j++) {
 				const at = placeOn(grid, i, j);
 				const [px, py] = [x + at[0] * scale, y + at[1] * scale];
-				if (px < -SPOT || py < -SPOT || px > width + SPOT || py > height + SPOT) continue;
-				const size = (i + j) & 1 ? SPOT * grid.grown : SPOT;
+				if (px < -spot || py < -spot || px > width + spot || py > height + spot) continue;
+				const size = (i + j) & 1 ? spot * grid.grown : spot;
 				dotted(dots[turnOf(i, j, fills.length)]!, px, py, size);
 			}
 		dots.forEach((path, i) => {
@@ -485,11 +511,11 @@ export function* drawing(
 		const [cos, sin] = [Math.cos(grid.angle), Math.sin(grid.angle)];
 		// A dot of full size in the middle of the tile, and new ones in its corners.
 		const from: [number, number] = [x - (s / 2) * (cos - sin), y - (s / 2) * (sin + cos)];
-		return repeated(ctx, `dots ${fill}`, [s, s], ratio, from, grid.angle, (t) => {
+		return repeated(ctx, `dots ${pattern} ${fill}`, [s, s], ratio, from, grid.angle, (t) => {
 			t.fillStyle = fill;
 			for (const [a, b, r] of [
-				[s / 2, s / 2, SPOT],
-				...[0, s].flatMap((a) => [0, s].map((b) => [a, b, SPOT * grid.grown]))
+				[s / 2, s / 2, spot],
+				...[0, s].flatMap((a) => [0, s].map((b) => [a, b, spot * grid.grown]))
 			]) {
 				t.beginPath();
 				t.arc(a!, b!, r!, 0, 2 * Math.PI);
@@ -499,9 +525,9 @@ export function* drawing(
 	};
 	/** Bands on a flat map. */
 	const banding = (fills: string[]) => {
-		const { wide, parts } = bandsAt(fills.length, scale);
+		const { wide, parts } = bandsAt(fills.length, pattern);
 		const size: [number, number] = [fills.length * wide * scale, 4 / ratio];
-		return repeated(ctx, fills.join(), size, ratio, [x, y], -Math.PI / 4, (t) => {
+		return repeated(ctx, `${pattern} ${fills.join()}`, size, ratio, [x, y], -Math.PI / 4, (t) => {
 			t.fillStyle = colours.halo;
 			t.fillRect(0, 0, ...size);
 			fills.forEach((_, i) => {
@@ -514,7 +540,7 @@ export function* drawing(
 	};
 	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
 	const banded = (shape: Part, fills: string[]) => {
-		const { wide, parts } = bandsAt(fills.length, scale);
+		const { wide, parts } = bandsAt(fills.length, pattern);
 		// Counted from the area's middle to its north east, and each drawn along the third way.
 		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
 		const add = (a: number[], b: number[], m: number) =>
@@ -567,9 +593,7 @@ export function* drawing(
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
-	const dots: [at: [number, number], of: Painted][] = [];
-	for (const of of scene.painted) {
-		const { shape, colours: fills, approximate, blank } = of;
+	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
 		// Dotted over the land, not over the colour of a larger area around it.
@@ -612,10 +636,6 @@ export function* drawing(
 			line(path, colours.time, 0.9);
 			outlined.add(shape);
 		}
-		if (isDot(shape, projection) && facing(projection, shape.centre, globe)) {
-			const at = projection(shape.centre);
-			if (at) dots.push([at, of]);
-		}
 		yield;
 	}
 	if (scene.time.length)
@@ -630,7 +650,9 @@ export function* drawing(
 		for (const tile of tilesOf(whole))
 			if (
 				(!shape || shape.meets(tile.box)) &&
-				(globe ? near(tile, tile.box, front, radius) : onScreen(tile, tile.box))
+				(globe
+					? near(tile, tile.box, front, radius)
+					: onScreen(kind, projection, size, tile, tile.box))
 			)
 				all.push(pathOf(tile, () => tile.lines));
 		return all;
@@ -690,17 +712,100 @@ export function* drawing(
 
 	yield;
 	if (scene.today.length) line(dashed(scene.today, 5, 3), colours.today, 1);
+}
+
+const cut = new WeakMap<Shape, { key: string; lines: MultiLineString }>();
+/**
+ * What keeps its size on the screen, over a map drawn before: the dots of areas too small to see, the
+ * rings around them, and disputed borders. In every frame, as the names are: a map that is zoomed is
+ * stretched until the next is drawn, and they jittered with it.
+ */
+export function drawMarks(
+	ctx: CanvasRenderingContext2D,
+	projection: GeoProjection,
+	size: { width: number; height: number; ratio: number },
+	scene: Scene,
+	colours: Colours,
+	kind: MapProjection
+): void {
+	const globe = kind === 'globe';
+	const scale = projection.scale();
+	const line = (colour: string, thickness: number) => {
+		ctx.strokeStyle = colour;
+		ctx.lineWidth = thickness;
+		ctx.stroke();
+	};
 	const ring = (at: [number, number], radius: number, colour: string, thickness: number) => {
 		ctx.beginPath();
 		ctx.arc(at[0], at[1], radius, 0, 2 * Math.PI);
-		line(undefined, colour, thickness);
+		line(colour, thickness);
 	};
-	const middle = (s: Shape) => (facing(projection, s.centre, globe) ? projection(s.centre) : null);
-	if (scene.disputed.length) {
-		// On a light band, or it would be lost where it follows a coast or another border.
-		line(together(scene.disputed), colours.halo, 4);
-		line(dashed(scene.disputed, 4, 3), colours.disputed, 2);
+	/** Where an area's middle is, if it is in view. */
+	const middle = (s: Shape) => {
+		const at = facing(projection, s.centre, globe) ? projection(s.centre) : null;
+		const far = 12;
+		return at &&
+			at[0] > -far &&
+			at[1] > -far &&
+			at[0] < size.width + far &&
+			at[1] < size.height + far
+			? at
+			: null;
+	};
+	ctx.lineJoin = 'round';
+	ctx.lineCap = 'butt';
+	/** On a light band, or it would be lost where it follows a coast or another border. */
+	const bordered = (path: Path2D, dashed: Path2D, by: number, dash: number[]) => {
+		ctx.strokeStyle = colours.halo;
+		ctx.lineWidth = 4 / by;
+		ctx.stroke(path);
+		ctx.strokeStyle = colours.disputed;
+		ctx.lineWidth = 2 / by;
+		ctx.setLineDash(dash);
+		ctx.stroke(dashed);
+		ctx.setLineDash([]);
+	};
+	/** Those large enough for an outline: a smaller one has a ring. */
+	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
+	// In steps too small to see: on the globe each outline is cut anew for the next.
+	const lengths = disputed.length ? dashesAt(2 ** (Math.round(8 * Math.log2(scale)) / 8)) : [];
+	if (globe && disputed.length) {
+		const { front, radius, trace } = sightOf(projection, size);
+		const [whole, dashed] = [new Path2D(), new Path2D()];
+		const key = lengths.join();
+		for (const s of disputed) {
+			if (geoDistance(s.centre, front) - s.reach > radius) continue;
+			const outline = s.outlineAt(FINEST);
+			if (!outline) continue;
+			let last = cut.get(s);
+			if (last?.key !== key) {
+				const degrees = lengths.map((v) => (v * 180) / Math.PI);
+				cut.set(s, (last = { key, lines: dashes(outline, degrees) }));
+			}
+			trace(whole, outline);
+			trace(dashed, last.lines);
+		}
+		bordered(whole, dashed, 1, []);
+	} else if (disputed.length) {
+		// Drawn at the scale it was traced at, and enlarged: its dashes are the map's then, and stay in place.
+		const [x, y] = projection.translate();
+		const by = scale / TRACED_AT[FINEST]!;
+		const { ratio } = size;
+		ctx.save();
+		ctx.setTransform(by * ratio, 0, 0, by * ratio, x * ratio, y * ratio);
+		for (const s of disputed) {
+			if (!onScreen(kind, projection, size, s, s.box)) continue;
+			const path = tracedAhead(kind, FINEST, s, () => s.outlineAt(FINEST));
+			bordered(
+				path,
+				path,
+				by,
+				lengths.map((v) => v * TRACED_AT[FINEST]!)
+			);
+		}
+		ctx.restore();
 	}
+
 	/** A part of a circle for each colour: a pattern would slide about in one so small. */
 	const shared = (at: [number, number], radius: number, fills: string[]) => {
 		const each = (2 * Math.PI) / fills.length;
@@ -712,7 +817,9 @@ export function* drawing(
 			ctx.fill();
 		});
 	};
-	for (const [at, { colours: fills, approximate }] of dots) {
+	for (const { shape, colours: fills, approximate } of scene.painted) {
+		const at = fills.length && isDot(shape, projection) && middle(shape);
+		if (!at) continue;
 		if (approximate) {
 			shared(at, DOT, [colours.land]);
 			ctx.globalAlpha = BETWEEN;
@@ -722,14 +829,14 @@ export function* drawing(
 		shared(at, approximate ? DOT / 2 : DOT, fills);
 		ring(at, DOT, colours.halo, 1);
 	}
-
 	for (const s of scene.disputed) {
-		const at = seen(s) && isRing(s, projection) && middle(s);
+		const at = isRing(s, projection) && middle(s);
 		if (!at) continue;
 		ring(at, RING, colours.halo, 3.4);
 		ring(at, RING, colours.disputed, 1.7);
 	}
 	// Too small for its outline to show that it is chosen.
+	const { chosen } = scene;
 	const small = chosen && isDot(chosen, projection) && middle(chosen);
 	if (small) ring(small, RING + 3.5, colours.chosen, 2.2);
 }
