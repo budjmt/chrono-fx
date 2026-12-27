@@ -581,7 +581,7 @@ export const ALSO: Record<
 		['h:Portuguese Empire', 1640, 1823, true]
 	],
 	'X-BRS': [['h:Portuguese Empire', 1747, 1821, true]],
-	'X-XRG': [...inGermany(1354, 1626), ['h:Swiss Confederation', 1354, 1530, true]],
+	'X-XRG': [...inGermany(1354, 1626), ['h:Swiss Confederation', 1354, 1600, true]],
 	'X-DEI': [...inGermany(1566, 1750), ['h:Habsburg Monarchy', 1566, 1750, true]],
 	'X-DEN': inGermany(1667, 1750),
 	'X-DES': inGermany(1690, 1750),
@@ -591,8 +591,25 @@ export const ALSO: Record<
 	],
 	'X-NPM': [['h:Tibet', 1650, 1791, true]],
 	'X-XTB': [['h:Tibet', 1763, 1793, true]],
-	'X-XRS': [['h:Visigothic Kingdom', 426, 583, true]],
-	'X-XSN': [['h:Hephthalites', 474, 560, true]],
+	'X-XRS': [
+		['h:Visigothic Kingdom', 426, 583, true],
+		// Until the caliphs struck coins of their own design
+		['h:Rashidun Caliphate', 633, 665, true],
+		['h:Umayyad Caliphate', 656, 696, true]
+	],
+	'X-XSN': [
+		['h:Hephthalites', 474, 560, true],
+		['h:Rashidun Caliphate', 633, 665, true],
+		['h:Umayyad Caliphate', 656, 697, true]
+	],
+	'X-CZG': [['h:Grand Duchy of Lithuania', 1380, 1449, true]],
+	'X-CHZ': [['h:Swiss Confederation', 1425, 1779, true]],
+	'X-ESB': [['h:Crown of Aragon', 1169, 1515, true]],
+	'X-DKM': [['h:Kalmar Union', 1402, 1525, true]],
+	'X-SEM': [['h:Kalmar Union', 1402, 1520, true]],
+	'X-XGH': [['h:Golden Horde', 1411, 1494, true]],
+	'X-XIS': [['h:Indo-Scythians', -57, 20, true]],
+	'X-XWS': [['h:Western Satraps', 43, 409]],
 	'X-XLY': [['h:Achaemenid Empire', -545, -500, true]],
 	'X-INM': [
 		['h:Maratha Empire', 1718, 1819, true],
@@ -704,6 +721,7 @@ export const ALSO: Record<
 	'X-XAH': [
 		// Counted by weight in the north, until few came after the 950s.
 		['h:Scandinavian minor kingdoms', 800, 959, true],
+		['h:Khazaria', 800, 965, true],
 		['h:Samanid Empire', 886, 999],
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
 		['h:Buyid Dynasty', 936, 1000],
@@ -722,6 +740,9 @@ export const ALSO: Record<
 		// Chinese coins, Japan's money from the 12th century ("Known money in more states" there).
 		['h:Heian Japan', 1150, 1187, true],
 		['h:Kamakura Shogunate', 1188, 1332, true],
+		['h:Srivijaya', 750, 1293, true],
+		['h:Sultanate of Johor', 1529, 1826, true],
+		['h:Sultanate of Brunei', 1363, 1868, true],
 		['h:Shu Han', 224, 262],
 		['h:Eastern Wu', 236, 246, true],
 		// The Five Dynasties, and those of the Ten Kingdoms that are known to have cast coins
@@ -1155,7 +1176,9 @@ export const ALSO: Record<
 		['t:SH', 1819, 1826, true],
 		['h:Merina Kingdom', 1817, 1826, true],
 		['h:Sultanate of Darfur', 1803, 1811, true],
-		['h:Funj Sultanate', 1814, 1821, true]
+		['h:Funj Sultanate', 1699, 1821, true],
+		['h:Sultanate of Johor', 1575, 1826, true],
+		['h:Sultanate of Brunei', 1575, 1826, true]
 	],
 	// The Mexican dollar: rated with Spain's in British West Africa in 1825, 1843 and 1875, until 1880
 	// (Chalmers, pp. 210–219; at Lagos in 1879 the dollars were “mainly Mexican”, p. 216). Madagascar: by
@@ -1308,6 +1331,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['t:GR', -300, null]
 	],
 	'X-XOX': [['t:GR', -593, null]],
+	'X-XIS': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -57, null]),
+	'X-XWS': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 43, null]),
 	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),

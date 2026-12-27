@@ -2805,6 +2805,30 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.18503/1992-0431-2026-2-92-269–282'
 		}
 	},
+	'azes-berlin': {
+		id: 'azes-berlin',
+		name: 'Berlin’s Münzkabinett: the weight of a tetradrachm of Azes',
+		url: 'https://smb.museum-digital.de/pdf/object/144991.pdf?lang=en',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Münzkabinett, Staatliche Museen zu Berlin',
+			title: 'Azes: tetradrachm',
+			url: 'https://smb.museum-digital.de/pdf/object/144991.pdf?lang=en'
+		}
+	},
+	'western-satraps': {
+		id: 'western-satraps',
+		name: 'National Museum of Finland and G. Bud: the Western Satraps’ drachm',
+		url: 'https://escholarship.org/content/qt4hf6h077/qt4hf6h077.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Bud, G.',
+			title: 'Evidence for Cultural Influence and Trade in the Coinage of the Western Kshatrapas',
+			url: 'https://escholarship.org/content/qt4hf6h077/qt4hf6h077.pdf'
+		}
+	},
 	'timurid-coinage': {
 		id: 'timurid-coinage',
 		name: 'Ancient History Sites, “Timurid Coinage and Money”: the weight of the tanga',

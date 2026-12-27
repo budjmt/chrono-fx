@@ -5390,8 +5390,10 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 	});
 });
 
-describe('golden: medieval money for the map (R-166)', () => {
+describe('golden: old money for the map (R-166)', () => {
 	it.each([
+		['X-XIS', -40, 'XAG', 9.6],
+		['X-XWS', 200, 'XAG', 1.914],
 		['X-XTT', 1400, 'XAG', 6.2],
 		['X-XTT', 1410, 'XAG', 5.65],
 		['X-XTT', 1450, 'XAG', 5.15],
@@ -5412,6 +5414,7 @@ describe('golden: medieval money for the map (R-166)', () => {
 	});
 	it('has no value for years without a weight', () => {
 		for (const [id, year] of [
+			['X-XIS', 10],
 			['X-XKB', 1350],
 			['X-XHF', 1300],
 			['X-NOP', 1200],

@@ -1,6 +1,6 @@
 /**
- * Medieval money of states that the map had without any (R-166; the user, 2026-12-27): the Timurid
- * tanga, the Chagatai dinar, the Mongols' balish, the Hafsids' and Marinids' gold dinar, the pennies
+ * Old money of states that the map had without any (R-166; the user, 2026-12-27): the drachm of the
+ * Western Satraps and the Indo-Scythians' tetradrachm; and medieval money: the Timurid tanga, the Chagatai dinar, the Mongols' balish, the Hafsids' and Marinids' gold dinar, the pennies
  * of Norway, Hungary and Germany, and Java's massa. Each is valued by the metal in it, in the years
  * with a weight only. The evidence is in docs/research/m0-data-sources.md, "Medieval money for the map".
  */
@@ -10,6 +10,46 @@ import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
 export const OLDER_MONEY: Currency[] = [
+	{
+		id: 'X-XIS',
+		name: 'Indo-Scythian tetradrachm',
+		aliases: ['tetradrachm', 'drachm', 'Azes', 'Saka', 'Indo-Scythian', 'Gandhara', 'Taxila'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Azes I, about 58 BCE, to the debased coins of the kingdom's end, about 20 CE.
+		validFrom: -57,
+		validTo: 20,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Indo-Scythians'
+	},
+	{
+		id: 'X-XWS',
+		name: 'Western Satraps drachm',
+		aliases: [
+			'drachm',
+			'karshapana',
+			'kārṣāpaṇa',
+			'Kshatrapa',
+			'Western Kshatrapas',
+			'Saka',
+			'Nahapana',
+			'Rudradaman',
+			'Ujjain',
+			'Gujarat',
+			'Malwa'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Nahapana's coins to the Guptas' conquest.
+		validFrom: 43,
+		validTo: 409,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Western Satraps'
+	},
 	{
 		id: 'X-XTT',
 		name: 'Timurid tanga',
@@ -186,6 +226,51 @@ const points = (id: string, list: Point[]): AncientAnchor[] =>
 			note: `${how} ${cites.map(citeText).join(' ')}`
 		};
 	});
+
+// ── The Indo-Scythian tetradrachm ─────────────────────────────────────────────
+const AZES: Point[] = [
+	{
+		years: [-50, -34],
+		grams: 9.6,
+		tier: 'D',
+		source: 'azes-berlin',
+		how: 'One tetradrachm of Azes: 9.60 g, counted as pure silver, as its fineness is not given (inference). Others weigh 8.5–9.9 g. Later ones held less silver, by an unknown amount, so later years have no value.',
+		cites: [
+			read(
+				'Münzkabinett, Staatliche Museen zu Berlin, no. 144991 of museum-digital: a tetradrachm of Azes, 51–35 BCE',
+				'https://smb.museum-digital.de/pdf/object/144991.pdf?lang=en',
+				'Weight: 9.60 g'
+			)
+		]
+	}
+];
+
+// ── The Western Satraps' drachm ───────────────────────────────────────────────
+export const BUD = (quote: string | string[]) =>
+	read(
+		'Bud, G., “Evidence for Cultural Influence and Trade in the Coinage of the Western Kshatrapas”',
+		'https://escholarship.org/content/qt4hf6h077/qt4hf6h077.pdf',
+		quote
+	);
+const SATRAPS: Point[] = [
+	{
+		years: [43, 409],
+		grams: 2.2 * 0.87,
+		low: 2.2 * 0.8,
+		high: 2.2 * 0.94,
+		tier: 'D',
+		source: 'western-satraps',
+		how: '2.2 g at 80–94% silver: 1.9 g (derived), the middle of the two.',
+		cites: [
+			read(
+				'National Museum of Finland, “Western Satraps’ ‘drachma’ from India”',
+				'https://www.kansallismuseo.fi/en/digitaalinen-kokoelma/tutkijan-valinta/antiikin-rahoja/lantisten-satraappien-drakma-intiasta',
+				'The coin is silver, 14 mm in diameter and 2,2 g in weight.'
+			),
+			BUD('The purity of silver remained reasonably constant')
+		]
+	}
+];
 
 // ── The Timurid tanga ─────────────────────────────────────────────────────────
 export const TIMURID = (quote: string | string[]) =>
@@ -383,6 +468,8 @@ const JAVA: Point[] = [
 ];
 
 export const OLDER_SERIES: AncientSeries[] = [
+	{ id: 'X-XIS', hub: 'XAG', reach: 0, anchors: points('X-XIS', AZES) },
+	{ id: 'X-XWS', hub: 'XAG', reach: 0, anchors: points('X-XWS', SATRAPS) },
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
 	{ id: 'X-XBA', hub: 'XAG', reach: 0, anchors: points('X-XBA', BALISH) },
@@ -396,6 +483,7 @@ export const OLDER_CITES = CITES;
 
 /** What the sources say of each, for its details (histories.ts). */
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
+	['X-XWS', BUD('These coins were obviously popular as a means of exchange')],
 	[
 		'X-XTT',
 		TIMURID(

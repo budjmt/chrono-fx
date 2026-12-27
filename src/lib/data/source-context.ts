@@ -4039,6 +4039,18 @@ export const CONTEXT: Record<
 		context:
 			'The silver coin of the Golden Horde by khan: weights from one museum collection, few for most khans, and fineness from a separate analysis of other coins. The fineness before 1346 is assumed.'
 	},
+	'azes-berlin': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of one Indo-Scythian tetradrachm of 51–35 BCE, counted as pure silver. Later ones were debased by an unknown amount.'
+	},
+	'western-satraps': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of one drachm of the Western Satraps, and the range of silver measured in theirs from the first century to the fourth.'
+	},
 	'timurid-coinage': {
 		group: 'fx',
 		tier: 'D',

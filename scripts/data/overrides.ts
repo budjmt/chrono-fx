@@ -872,6 +872,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CHZ': ['CH'],
 	'X-XGH': ['RU', 'UA', 'KZ'], // the lower Volga, the Crimea and the steppe
 	// R-166
+	'X-XIS': ['PK', 'IN', 'AF'],
+	'X-XWS': ['IN', 'PK'],
 	'X-XTT': ['UZ', 'IR', 'AF', 'TM', 'TJ'],
 	'X-XKB': ['UZ', 'TJ', 'KG', 'KZ'],
 	'X-XBA': ['MN', 'CN', 'KZ', 'UZ'],
@@ -5335,6 +5337,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Regno di serbia, Stefano Uroš IV Dušan, in argento, col re e la regina elena di bulgaria che reggono croce patriarcale, 1331-1355.jpg',
 		shape: 'coin',
 		alt: 'Silver dinar of Stefan Dušan of Serbia with Queen Helena, 1331–1355 (Numismatic Museum of Athens)'
+	},
+	'X-XIS': {
+		file: 'Silver tetradrachm of Azes II of Scythia, 35 BC to 5 AD - Sackler Museum - Harvard University - PXL 20250722 152741228.jpg',
+		shape: 'coin',
+		alt: 'Silver tetradrachm of the Indo-Scythian king Azes II, 35 BCE–5 CE (Harvard, Sackler Museum)'
+	},
+	'X-XWS': {
+		file: 'I86 drachme Nahapana MACW2682 1ar (8501310554).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver drachm of Nahapana, of the Western Satraps'
 	},
 	'X-XTT': {
 		file: 'Timur (Tamerlane, 1370-1405) Citing Chagatai khan Mahmud. Baghdad mint. Dated AH 795 (1393 CE).jpg',
