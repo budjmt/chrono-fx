@@ -1,6 +1,7 @@
 /** A flat map's tiles: squares, counted from its middle. */
 import type { GeoProjection } from 'd3-geo';
 import { drawing } from './draw.js';
+import type { Laid, Stage } from './stage.js';
 import type { Look, Surface, View } from './tiles.js';
 
 /** A tile's side, in CSS pixels: a whole number of the screen's, or all of it would be drawn blurred. */
@@ -37,10 +38,98 @@ export function needed(
 	return out.sort((a, b) => a.far - b.far).map((t) => t.key);
 }
 
-/** `project`: the projection at a scale, with its middle at a place. */
-export function flat(
-	project: (scale: number, x: number, y: number) => GeoProjection
-): Surface<FlatTile> {
+/** Which tiles there are, and what they show. */
+const LIES = {
+	needed,
+	inside: (view, look) => needed(view, view.scale, look, -1),
+	shows(of, view, { width, height }) {
+		// The whole world: around it is nothing.
+		if (of.scale <= view.home * 1.001) return true;
+		const f = view.scale / of.scale;
+		const [x, y] = [view.x - of.x * f, view.y - of.y * f];
+		return x <= 1 && y <= 1 && x + width * f >= width - 1 && y + height * f >= height - 1;
+	},
+	wider(view, scale, { width, height }) {
+		const f = scale / view.scale;
+		const [x, y] = [width / 2, height / 2];
+		return { ...view, scale, x: x + (view.x - x) * f, y: y + (view.y - y) * f };
+	},
+	all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look)
+} satisfies Partial<Surface<unknown>>;
+type Project = (scale: number, x: number, y: number) => GeoProjection;
+
+/** A flat map laid on the screen by the graphics chip, which draws its dots and bands (`stage.ts`). */
+export function flatOn(stage: Stage, project: Project): Surface<Laid> {
+	const palette = stage.palette();
+	function* paint(
+		look: Look,
+		scale: number,
+		pattern: number | undefined,
+		x: number,
+		y: number,
+		width: number,
+		height: number
+	) {
+		const { drawn, mask, coarse } = stage.sheets(width, height, look.ratio);
+		yield* drawing(
+			drawn.getContext('2d')!,
+			project(scale, -x, -y),
+			{ width, height, ratio: look.ratio },
+			look.scene,
+			look.colours,
+			{
+				kind: look.kind,
+				key: `${look.kind} ${scale} ${x} ${y}`,
+				pattern,
+				mask: { ctx: mask.getContext('2d')!, ratio: coarse, palette }
+			}
+		);
+		yield;
+		const [x0, y0, x1, y1] = [x, y, x + width, y + height].map((v) => v / scale) as [
+			number,
+			number,
+			number,
+			number
+		];
+		const corner = (i: number, j: number) => [i ? x1 : x0, j ? y1 : y0, 0, i, j];
+		return stage.upload(
+			{ drawn, mask },
+			new Float32Array(
+				[
+					[0, 0],
+					[1, 0],
+					[1, 1],
+					[0, 0],
+					[1, 1],
+					[0, 1]
+				].flatMap(([i, j]) => corner(i!, j!))
+			)
+		);
+	}
+	return {
+		...LIES,
+		clear: () => palette.clear(),
+		paint(look, scale, key, pattern) {
+			const [i, j] = key.split(' ').map(Number) as [number, number];
+			const side = sideOf(look.ratio);
+			return paint(look, scale, pattern, i * side, j * side, side, side);
+		},
+		picture: (look, view) =>
+			paint(look, view.scale, view.pattern, -view.x, -view.y, look.width, look.height),
+		put(ctx, look, view, tiles, fading) {
+			stage.begin(look, palette, view);
+			for (const t of tiles) stage.lay(t, t.count);
+			if (fading) stage.lay(fading.tile, fading.tile.count, fading.strength);
+			ctx.setTransform(1, 0, 0, 1, 0, 0);
+			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+			ctx.drawImage(stage.canvas, 0, 0);
+		},
+		drop: (t) => stage.drop(t)
+	};
+}
+
+/** The same where the browser has no WebGL. `project`: the projection at a scale, its middle at a place. */
+export function flat(project: Project): Surface<FlatTile> {
 	/** One that was let go, for the next picture: a new one each time takes the browser a while. */
 	let spare: HTMLCanvasElement | undefined;
 	function* paint(
@@ -73,21 +162,7 @@ export function flat(
 		return { canvas, scale, x, y, width, height };
 	}
 	return {
-		needed,
-		inside: (view, look) => needed(view, view.scale, look, -1),
-		shows(of, view, { width, height }) {
-			// The whole world: around it is nothing.
-			if (of.scale <= view.home * 1.001) return true;
-			const f = view.scale / of.scale;
-			const [x, y] = [view.x - of.x * f, view.y - of.y * f];
-			return x <= 1 && y <= 1 && x + width * f >= width - 1 && y + height * f >= height - 1;
-		},
-		wider(view, scale, { width, height }) {
-			const f = scale / view.scale;
-			const [x, y] = [width / 2, height / 2];
-			return { ...view, scale, x: x + (view.x - x) * f, y: y + (view.y - y) * f };
-		},
-		all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look),
+		...LIES,
 		paint(look, scale, key, pattern) {
 			const [i, j] = key.split(' ').map(Number) as [number, number];
 			const side = sideOf(look.ratio);

@@ -5,6 +5,7 @@
 import { geoDistance, type GeoProjection } from 'd3-geo';
 import { drawing } from './draw.js';
 import { axes, dot, vector, type Axes, type Vector } from './sphere.js';
+import type { Laid, Stage } from './stage.js';
 import type { Look, Surface, View } from './tiles.js';
 import type { Turn } from './turn.js';
 
@@ -25,10 +26,7 @@ const OVER = 1;
 const CLEAR = 1.1;
 const RAD = Math.PI / 180;
 
-export interface GlobeTile {
-	texture: WebGLTexture;
-	corners: WebGLBuffer;
-	count: number;
+export interface GlobeTile extends Laid {
 	/** Of a picture: how it was turned, and how many of the triangles are clear of the globe's edge. */
 	seen?: { near: Vector; inner: number };
 }
@@ -82,43 +80,12 @@ export function around(scale: number, at: [number, number], radius: number): str
 	return out.sort((a, b) => a.far - b.far).map((t) => t.key);
 }
 
-const VERTEX = `attribute vec3 at; attribute vec2 on; uniform mat3 turn; uniform vec2 size; varying vec2 v;
-void main() { vec3 p = turn * at; gl_Position = vec4(p.xy * size, 0., 1.); v = on; }`;
-const FRAGMENT = `precision mediump float; uniform sampler2D drawn; uniform float strength; varying vec2 v;
-void main() { gl_FragColor = texture2D(drawn, v) * strength; }`;
-
-/** Undefined where the browser has no WebGL: the globe is then drawn anew in every frame. */
+/** The globe on the graphics chip, which draws its dots and bands too (`stage.ts`). */
 export function globe(
+	stage: Stage,
 	project: (scale: number, x: number, y: number, turn: Turn) => GeoProjection
-): (Surface<GlobeTile> & { lost: () => boolean; end: () => void }) | undefined {
-	const canvas = document.createElement('canvas');
-	const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-	if (!gl) return undefined;
-	const program = gl.createProgram();
-	for (const [type, source] of [
-		[gl.VERTEX_SHADER, VERTEX],
-		[gl.FRAGMENT_SHADER, FRAGMENT]
-	] as const) {
-		const shader = gl.createShader(type)!;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		gl.attachShader(program, shader);
-	}
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
-	gl.useProgram(program);
-	const [at, on] = ['at', 'on'].map((name) => gl.getAttribLocation(program, name)) as [
-		number,
-		number
-	];
-	gl.enableVertexAttribArray(at);
-	gl.enableVertexAttribArray(on);
-	const uniform = (name: string) => gl.getUniformLocation(program, name);
-	const [turn, size, strength] = [uniform('turn'), uniform('size'), uniform('strength')];
-	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-	// What faces away is behind the globe.
-	gl.enable(gl.CULL_FACE);
-	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+): Surface<GlobeTile> {
+	const palette = stage.palette();
 
 	/** Draws what is seen with the globe turned so, `half` its size, and lays it on these triangles. */
 	function* tile(
@@ -132,9 +99,7 @@ export function globe(
 		ratio: number
 	): Generator<void, GlobeTile> {
 		const [width, height] = [2 * half[0], 2 * half[1]];
-		const drawn = document.createElement('canvas');
-		drawn.width = Math.round(width * ratio);
-		drawn.height = Math.round(height * ratio);
+		const { drawn, mask, coarse } = stage.sheets(width, height, ratio);
 		yield* drawing(
 			drawn.getContext('2d')!,
 			project(scale, half[0], half[1], to).clipExtent([
@@ -144,20 +109,14 @@ export function globe(
 			{ width, height, ratio },
 			look.scene,
 			look.colours,
-			{ kind: 'globe', key: `globe ${scale} ${to.join()} ${width} ${height}`, pattern }
+			{
+				kind: 'globe',
+				key: `globe ${scale} ${to.join()} ${width} ${height}`,
+				pattern,
+				mask: { ctx: mask.getContext('2d')!, ratio: coarse, palette }
+			}
 		);
 		yield;
-		const texture = gl!.createTexture();
-		gl!.bindTexture(gl!.TEXTURE_2D, texture);
-		for (const [name, value] of [
-			[gl!.TEXTURE_MIN_FILTER, gl!.LINEAR],
-			[gl!.TEXTURE_MAG_FILTER, gl!.LINEAR],
-			[gl!.TEXTURE_WRAP_S, gl!.CLAMP_TO_EDGE],
-			[gl!.TEXTURE_WRAP_T, gl!.CLAMP_TO_EDGE]
-		] as const)
-			gl!.texParameteri(gl!.TEXTURE_2D, name, value);
-		gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, drawn);
-		drawn.width = drawn.height = 0;
 		const data = new Float32Array(corners.length * 5);
 		corners.forEach((p, i) =>
 			data.set(
@@ -165,10 +124,7 @@ export function globe(
 				i * 5
 			)
 		);
-		const buffer = gl!.createBuffer();
-		gl!.bindBuffer(gl!.ARRAY_BUFFER, buffer);
-		gl!.bufferData(gl!.ARRAY_BUFFER, data, gl!.STATIC_DRAW);
-		return { texture, corners: buffer, count: corners.length };
+		return stage.upload({ drawn, mask }, data);
 	}
 	/** Two triangles for each square of a grid. */
 	const grid = (columns: number, rows: number, place: (x: number, y: number) => Vector) => {
@@ -189,8 +145,7 @@ export function globe(
 		return [Math.atan2(near[1], near[0]) / RAD, Math.asin(near[2]) / RAD];
 	};
 	return {
-		lost: () => gl.isContextLost(),
-		end: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
+		clear: () => palette.clear(),
 		needed: (view, scale, look, more) =>
 			around(
 				scale,
@@ -282,49 +237,25 @@ export function globe(
 			return { ...made, seen: { near: seen.near, inner: (made.count / rings) * inner } };
 		},
 		put(ctx, look, view, tiles, fading) {
-			const [width, height] = [ctx.canvas.width, ctx.canvas.height];
-			if (canvas.width !== width || canvas.height !== height) {
-				canvas.width = width;
-				canvas.height = height;
-				gl.viewport(0, 0, width, height);
-			}
 			const { right, up, near } = axes(view.turn);
-			gl.uniformMatrix3fv(
-				turn,
-				false,
-				[0, 1, 2].flatMap((k) => [right[k]!, up[k]!, near[k]!])
-			);
-			gl.uniform2f(size, (2 * view.scale) / look.width, (2 * view.scale) / look.height);
-			gl.clear(gl.COLOR_BUFFER_BIT);
-			gl.uniform1f(strength, 1);
-			for (const t of fading ? [...tiles, fading.tile] : tiles) {
-				if (t === fading?.tile) {
-					gl.enable(gl.BLEND);
-					gl.uniform1f(strength, fading.strength);
-				}
-				gl.bindTexture(gl.TEXTURE_2D, t.texture);
-				gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
-				gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
-				gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
-				const turned = t.seen && dot(t.seen.near, near) < 1 - 1e-6;
-				gl.drawArrays(gl.TRIANGLES, 0, turned ? t.seen!.inner : t.count);
-			}
-			gl.disable(gl.BLEND);
+			const turn = [0, 1, 2].flatMap((k) => [right[k]!, up[k]!, near[k]!]);
+			stage.begin(look, palette, view, { turn, near });
+			const inner = (t: GlobeTile) =>
+				t.seen && dot(t.seen.near, near) < 1 - 1e-6 ? t.seen.inner : t.count;
+			for (const t of tiles) stage.lay(t, inner(t));
+			if (fading) stage.lay(fading.tile, inner(fading.tile), fading.strength);
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
-			ctx.clearRect(0, 0, width, height);
+			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);
 			ctx.beginPath();
 			ctx.arc(view.x, view.y, view.scale, 0, 2 * Math.PI);
 			ctx.fillStyle = look.colours.sea;
 			ctx.fill();
-			ctx.drawImage(canvas, 0, 0, look.width, look.height);
+			ctx.drawImage(stage.canvas, 0, 0, look.width, look.height);
 			ctx.strokeStyle = look.colours.grid;
 			ctx.lineWidth = 1;
 			ctx.stroke();
 		},
-		drop(t) {
-			gl.deleteTexture(t.texture);
-			gl.deleteBuffer(t.corners);
-		}
+		drop: (t) => stage.drop(t)
 	};
 }

@@ -82,6 +82,8 @@ export interface Surface<T> {
 		fading?: { tile: T; strength: number }
 	): void;
 	drop(tile: T): void;
+	/** All of its tiles have been let go. */
+	clear?(): void;
 }
 interface Drawing<T> {
 	scale: number;
@@ -208,6 +210,7 @@ export class Tiles<T> {
 		for (const { tile } of [...this.#pictures, ...this.#late]) this.surface.drop(tile);
 		this.#pictures = [];
 		this.#late.clear();
+		this.surface.clear?.();
 		this.#front = this.#fade = undefined;
 		this.#picture = this.#taking = this.#wider = this.#look = this.#begun = this.#drawn = undefined;
 		this.#views = [];

@@ -32,8 +32,9 @@
 		type Scene
 	} from './draw.js';
 	import { PROJECTIONS, uncut } from './projections.js';
-	import { flat } from './flat.js';
+	import { flat, flatOn } from './flat.js';
 	import { globe as onGlobe } from './globe.js';
+	import { createStage, type Stage } from './stage.js';
 	import { sharpest, Tiles, type Look, type View } from './tiles.js';
 	import { turned, type Turn } from './turn.js';
 
@@ -108,21 +109,23 @@
 			.scale(scale)
 			.translate([x, y])
 			.precision(0.5);
-	const flatTiles = new Tiles(flat(at));
-	let sphere: ReturnType<typeof onGlobe>;
-	let globeTiles: Tiles<never> | undefined;
+	type Any = Pick<Tiles<never>, 'frame' | 'jump' | 'clear'>;
+	let stage: Stage | undefined;
+	let kept: { flat: Any; globe?: Any } | undefined;
+	/** How often the graphics chip may be taken away: a phone does so while the app is out of sight. */
+	let chances = 5;
 	/** The tiles of the kind of map on show; none for a globe without WebGL. */
-	function tilesNow(): Pick<Tiles<never>, 'frame' | 'jump'> | undefined {
-		if (!globe) {
-			globeTiles?.clear();
-			return flatTiles;
+	function tilesNow(): Any | undefined {
+		if (!kept || stage?.lost()) {
+			stage = chances-- > 0 ? createStage() : undefined;
+			const turned = (scale: number, x: number, y: number, turn: Turn) =>
+				at(scale, x, y).rotate(turn);
+			kept = stage
+				? { flat: new Tiles(flatOn(stage, at)), globe: new Tiles(onGlobe(stage, turned)) }
+				: { flat: new Tiles(flat(at)) };
 		}
-		flatTiles.clear();
-		if (!globeTiles) {
-			sphere = onGlobe((scale, x, y, turn) => at(scale, x, y).rotate(turn));
-			globeTiles = sphere && (new Tiles(sphere) as unknown as Tiles<never>);
-		}
-		return sphere?.lost() ? undefined : globeTiles;
+		(globe ? kept.flat : kept.globe)?.clear();
+		return globe ? kept.globe : kept.flat;
 	}
 
 	function projectionNow(): GeoProjection {
@@ -458,8 +461,8 @@
 			still.removeEventListener('change', calm);
 			cancelAnimationFrame(asked);
 			cancelAnimationFrame(frame);
-			flatTiles.clear();
-			sphere?.end();
+			kept?.flat.clear();
+			stage?.end();
 		};
 	});
 

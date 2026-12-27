@@ -1,0 +1,363 @@
+/**
+ * Lays the map's drawings on the screen with the graphics chip, and draws the dots and bands of its
+ * areas itself, in every frame, at the scale of that frame. A drawing is only stretched until the next
+ * one of a zoom is there, and dots and bands in it changed their size with each.
+ *
+ * A drawing comes with a mask: what of it is to have a pattern, and which. A row of the palette says
+ * what that is. Where anything lies over an area, or at its edge, the mask fits none, and the drawing
+ * shows as it is.
+ */
+import type { Painted } from './draw.js';
+import { BAND, EDGE, NEAR, SPOT } from './spots.js';
+import type { Look } from './tiles.js';
+
+/** A drawing on its way, or its mask. */
+export type Sheet = HTMLCanvasElement;
+export interface Laid {
+	drawn: WebGLTexture;
+	mask: WebGLTexture;
+	corners: WebGLBuffer;
+	count: number;
+}
+
+/** Rows of the palette: patterns in one year. */
+const ROWS = 1024;
+/** Its columns: how many colours and whether dots; six colours; the size of the area and its middle. */
+const COLUMNS = 16;
+/** On a screen of more pixels than this, a tablet's, the mask has half as many to a side, to save memory. */
+const LARGE = 2.5e6;
+
+const f = (v: number) => v.toFixed(4);
+const VERTEX = `attribute vec3 at; attribute vec2 on;
+uniform bool globe; uniform mat3 turn; uniform highp vec2 size; uniform vec2 origin; uniform highp float scale;
+varying vec2 v; varying highp vec3 place;
+void main() {
+	v = on;
+	place = at;
+	vec2 p = globe ? (turn * at).xy * scale * 2. / size : (origin + at.xy * scale) * vec2(2., -2.) / size + vec2(-1., 1.);
+	gl_Position = vec4(p, 0., 1.);
+}`;
+const FRAGMENT = `precision highp float;
+uniform sampler2D drawn, mask, palette;
+uniform bool globe; uniform float strength, scale, ratio; uniform vec3 light, eye;
+varying vec2 v; varying vec3 place;
+const float HALF = .70710678, PI = 3.14159265;
+
+vec4 cell(float row, float column) {
+	return texture2D(palette, vec2((column + .5) / ${f(COLUMNS)}, (row + .5) / ${f(ROWS)}));
+}
+float number(vec4 c) { return (floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5)) / 65535.; }
+
+/** As bandsAt (spots.ts), \`s\` along the way across them. */
+vec3 bands(float row, float n, float s, float small, float soft) {
+	float band = ${f(BAND)} * small, edge = ${f(EDGE)} * small;
+	float wide = pow(n + 1., -floor(log(scale / band) / log(n + 1.)));
+	float now = wide * scale;
+	float grown = max(0., (now / band - 1.) / n);
+	float side = (now - (n - 1.) * grown * band) / 2.;
+	float i = floor(s / wide);
+	float at = (s / wide - i) * now;
+	// The light edge before it, and the one after.
+	float turn = 0., from = 0., to = side - edge * grown, before = edge, after = edge * grown;
+	if (at >= now - side) {
+		turn = n; from = now - side; to = now - edge; before = edge * grown; after = edge;
+	} else if (at >= side) {
+		turn = min(n - 1., 1. + floor((at - side) / max(1e-4, grown * band)));
+		from = side + (turn - 1.) * grown * band;
+		to = side + (turn * band - edge) * grown;
+		before = edge * grown;
+	}
+	// As much light as there is of them in this pixel.
+	float low = at - .5 / soft, high = at + .5 / soft;
+	float lit = max(0., min(from, high) - max(from - before, low)) + max(0., min(to + after, high) - max(to, low));
+	float cover = 1. - clamp(lit * soft, 0., 1.);
+	return mix(light, cell(row, 1. + mod(i + turn, n)).rgb, cover);
+}
+
+/** As gridAt and turnOf there. */
+vec3 dots(float row, float n, vec2 q, float small, float soft, vec3 ground) {
+	float near = ${f(NEAR)} * small;
+	float level = floor(2. * log2(scale / near));
+	float apart = exp2(-level / 2.), unit = apart * HALF;
+	float angle = -mod(level + 1., 8.) * PI / 4.;
+	vec2 way = vec2(cos(angle), sin(angle));
+	vec2 on = vec2(dot(q, way), dot(q, vec2(-way.y, way.x))) / unit;
+	vec2 ij = floor(on + .5);
+	float grown = sqrt(max(0., pow(scale * apart / near, 2.) - 1.));
+	float size = ${f(SPOT)} * small * (mod(ij.x + ij.y, 2.) > .5 ? grown : 1.);
+	float cover = clamp((size - length(on - ij) * unit * scale) * soft + .5, 0., 1.) * min(1., size * 4.);
+	if (cover <= 0.) return ground;
+	float turn = 0.;
+	if (n > 1.5 && (ij.x != 0. || ij.y != 0.)) {
+		for (int k = 0; k < 40; k++) {
+			if (mod(ij.x + ij.y, 2.) > .5) break;
+			ij = vec2(ij.x + ij.y, ij.y - ij.x) / 2.;
+		}
+		float a = (ij.x + ij.y - 1.) / 2., b = (ij.x - ij.y - 1.) / 2.;
+		turn = mod(a + (n < 3.5 ? b : 2. * b), n);
+	}
+	return mix(ground, cell(row, 1. + turn).rgb, cover);
+}
+
+vec3 patterned(float row, vec3 ground) {
+	vec4 head = cell(row, 0.);
+	float n = floor(head.r * 255. + .5);
+	float extent = number(cell(row, 7.)) * 4. * scale;
+	vec2 q = place.xy;
+	float s = (q.x - q.y) * HALF;
+	float soft = ratio;
+	if (globe) {
+		float lon = (number(cell(row, 8.)) - .5) * 2. * PI, lat = (number(cell(row, 9.)) - .5) * PI;
+		vec3 p = normalize(place);
+		float a = dot(p, vec3(-sin(lon), cos(lon), 0.));
+		float b = dot(p, vec3(-sin(lat) * cos(lon), -sin(lat) * sin(lon), cos(lat)));
+		float c = dot(p, vec3(cos(lat) * cos(lon), cos(lat) * sin(lon), sin(lat)));
+		q = vec2(a, -b) * sqrt(2. / max(.01, 1. + c));
+		s = asin(clamp((a + b) * HALF, -1., 1.));
+		soft *= max(.2, dot(p, eye));
+	}
+	// Finer in an area too small for two of its bands, or a few dots: it had one colour, or none.
+	return head.g > .5
+		? dots(row, n, q, clamp(extent / 60., .5, 1.), soft, ground)
+		: bands(row, n, s, clamp(extent / (n * 2.2 * ${f(BAND)}), .4, 1.), soft);
+}
+
+void main() {
+	vec4 c = texture2D(drawn, v);
+	vec4 m = floor(texture2D(mask, v) * 255. + .5);
+	float high = mod(m.g, 4.), row = m.r + 256. * high;
+	bool whole = m.a > 254.5 && m.b == mod(m.r * 5. + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * 11. + high * 5. + 7., 64.);
+	if (row > .5 && whole) c = vec4(patterned(row, c.rgb), 1.);
+	gl_FragColor = c * strength;
+}`;
+
+export interface Palette {
+	/** What to paint an area with in the mask. */
+	colour(painted: Painted, extent: number, middle?: [number, number]): string;
+	clear(): void;
+	/** On the graphics chip, as it is now. */
+	ready(): void;
+}
+
+/** Undefined where the browser has no WebGL. */
+export function createStage() {
+	const canvas = document.createElement('canvas');
+	const gl = canvas.getContext('webgl', { antialias: false, alpha: true });
+	if (!gl) return undefined;
+	const program = gl.createProgram();
+	for (const [type, source] of [
+		[gl.VERTEX_SHADER, VERTEX],
+		[gl.FRAGMENT_SHADER, FRAGMENT]
+	] as const) {
+		const shader = gl.createShader(type)!;
+		gl.shaderSource(shader, source);
+		gl.compileShader(shader);
+		gl.attachShader(program, shader);
+	}
+	gl.linkProgram(program);
+	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
+	gl.useProgram(program);
+	const [at, on] = [gl.getAttribLocation(program, 'at'), gl.getAttribLocation(program, 'on')];
+	gl.enableVertexAttribArray(at);
+	gl.enableVertexAttribArray(on);
+	const uniform = Object.fromEntries(
+		'globe turn size origin scale strength ratio light eye drawn mask palette'
+			.split(' ')
+			.map((name) => [name, gl.getUniformLocation(program, name)])
+	);
+	gl.uniform1i(uniform.drawn!, 0);
+	gl.uniform1i(uniform.mask!, 1);
+	gl.uniform1i(uniform.palette!, 2);
+	// What faces away is behind the globe.
+	gl.cullFace(gl.BACK);
+	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+	// The mask's numbers as they were drawn.
+	gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+
+	const texture = (from: HTMLCanvasElement, filter: number) => {
+		const made = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, made);
+		for (const [name, value] of [
+			[gl.TEXTURE_MIN_FILTER, filter],
+			[gl.TEXTURE_MAG_FILTER, filter],
+			[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+			[gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]
+		] as const)
+			gl.texParameteri(gl.TEXTURE_2D, name, value);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from);
+		return made;
+	};
+	/** Canvases to draw on, used again and again: a new one each time takes the browser a while. */
+	const spare: HTMLCanvasElement[] = [];
+	const take = (width: number, height: number): Sheet => {
+		const i = spare.findIndex((c) => c.width === width && c.height === height);
+		if (i >= 0) return spare.splice(i, 1)[0]!;
+		const made = document.createElement('canvas');
+		made.width = width;
+		made.height = height;
+		return made;
+	};
+	const give = (sheet: Sheet) => {
+		spare.push(sheet);
+		// Safari holds on to a canvas's memory for a while otherwise.
+		if (spare.length > 6) {
+			const old = spare.shift()!;
+			old.width = old.height = 0;
+		}
+	};
+
+	return {
+		canvas,
+		lost: () => gl.isContextLost(),
+		end: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
+		/** A drawing of a size in CSS pixels, and its mask. */
+		sheets(width: number, height: number, ratio: number) {
+			const coarse = width * height * ratio ** 2 > LARGE ? ratio / 2 : ratio;
+			return {
+				drawn: take(Math.round(width * ratio), Math.round(height * ratio)),
+				mask: take(Math.round(width * coarse), Math.round(height * coarse)),
+				coarse
+			};
+		},
+		/** `corners`: of triangles, each a place on the map and one on the drawing. */
+		upload({ drawn, mask }: { drawn: Sheet; mask: Sheet }, corners: Float32Array): Laid {
+			gl.activeTexture(gl.TEXTURE0);
+			const made = {
+				drawn: texture(drawn, gl.LINEAR),
+				mask: texture(mask, gl.NEAREST),
+				corners: gl.createBuffer(),
+				count: corners.length / 5
+			};
+			give(drawn);
+			give(mask);
+			gl.bindBuffer(gl.ARRAY_BUFFER, made.corners);
+			gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+			return made;
+		},
+		drop(t: Laid) {
+			gl.deleteTexture(t.drawn);
+			gl.deleteTexture(t.mask);
+			gl.deleteBuffer(t.corners);
+		},
+		/** Clears the screen for a frame. `turn`: the globe's, by columns, and what of it is nearest. */
+		begin(
+			look: Look,
+			palette: Palette,
+			view: { scale: number; x: number; y: number },
+			round?: { turn: number[]; near: readonly number[] }
+		) {
+			const [width, height] = [
+				Math.round(look.width * look.ratio),
+				Math.round(look.height * look.ratio)
+			];
+			if (canvas.width !== width || canvas.height !== height) {
+				canvas.width = width;
+				canvas.height = height;
+				gl.viewport(0, 0, width, height);
+			}
+			gl.activeTexture(gl.TEXTURE2);
+			palette.ready();
+			gl.uniform1i(uniform.globe!, round ? 1 : 0);
+			if (round) {
+				gl.enable(gl.CULL_FACE);
+				gl.uniformMatrix3fv(uniform.turn!, false, round.turn);
+				gl.uniform3fv(uniform.eye!, round.near as number[]);
+			} else gl.disable(gl.CULL_FACE);
+			gl.uniform2f(uniform.size!, look.width, look.height);
+			gl.uniform2f(uniform.origin!, view.x, view.y);
+			gl.uniform1f(uniform.scale!, view.scale);
+			gl.uniform1f(uniform.ratio!, look.ratio);
+			gl.uniform3fv(uniform.light!, rgb(look.colours.halo));
+			gl.clear(gl.COLOR_BUFFER_BIT);
+		},
+		lay(t: Laid, count: number, strength = 1) {
+			if (strength < 1) gl.enable(gl.BLEND);
+			else gl.disable(gl.BLEND);
+			gl.uniform1f(uniform.strength!, strength);
+			gl.activeTexture(gl.TEXTURE0);
+			gl.bindTexture(gl.TEXTURE_2D, t.drawn);
+			gl.activeTexture(gl.TEXTURE1);
+			gl.bindTexture(gl.TEXTURE_2D, t.mask);
+			gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
+			gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
+			gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
+			gl.drawArrays(gl.TRIANGLES, 0, count);
+		},
+		/** One for each kind of map: its rows are used anew when its tiles are let go. */
+		palette(): Palette {
+			const page = document.createElement('canvas');
+			page.width = COLUMNS;
+			page.height = ROWS;
+			const ctx = page.getContext('2d')!;
+			const kept = texture(page, gl.NEAREST);
+			let rows = new Map<Painted, Map<string, string>>();
+			let next = 1;
+			let changed = false;
+			const put = (column: number, colour: string) => {
+				ctx.fillStyle = colour;
+				ctx.fillRect(column, next, 1, 1);
+			};
+			const number = (column: number, v: number) => {
+				const whole = Math.round(Math.min(1, Math.max(0, v)) * 65535);
+				put(column, `rgb(${whole >> 8} ${whole & 255} 0)`);
+			};
+			return {
+				colour(painted, extent, middle = [0, 0]) {
+					const key = middle.join();
+					let known = rows.get(painted);
+					if (!known) rows.set(painted, (known = new Map()));
+					let colour = known.get(key);
+					if (!colour) {
+						if (next >= ROWS) return '#000';
+						put(0, `rgb(${painted.colours.length} ${painted.approximate ? 255 : 0} 0)`);
+						painted.colours.slice(0, 6).forEach((c, i) => put(1 + i, c));
+						number(7, extent / 4);
+						number(8, middle[0] / 360 + 0.5);
+						number(9, middle[1] / 180 + 0.5);
+						// The row, and two numbers made of it: those of a mixture of two rows don't fit it.
+						const [low, high] = [next & 255, next >> 8];
+						const [g, b] = [
+							high + 4 * ((low * 11 + high * 5 + 7) % 64),
+							(low * 5 + high * 83 + 37) % 256
+						];
+						known.set(key, (colour = `rgb(${low} ${g} ${b})`));
+						next++;
+						changed = true;
+					}
+					return colour;
+				},
+				clear() {
+					if (next === 1) return;
+					rows = new Map();
+					next = 1;
+				},
+				ready() {
+					gl.bindTexture(gl.TEXTURE_2D, kept);
+					if (changed) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page);
+					changed = false;
+				}
+			};
+		}
+	};
+}
+export type Stage = NonNullable<ReturnType<typeof createStage>>;
+
+const known = new Map<string, number[]>();
+let one: CanvasRenderingContext2D | undefined;
+/** A CSS colour's red, green and blue, out of 1. */
+function rgb(colour: string): number[] {
+	let found = known.get(colour);
+	if (!found) {
+		if (!one) {
+			const canvas = document.createElement('canvas');
+			canvas.width = canvas.height = 1;
+			one = canvas.getContext('2d', { willReadFrequently: true })!;
+		}
+		one.fillStyle = colour;
+		one.fillRect(0, 0, 1, 1);
+		found = [...one.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255);
+		known.set(colour, found);
+	}
+	return found;
+}

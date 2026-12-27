@@ -11,8 +11,9 @@ import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, partsOf, tilesOf, traceNear, within, type Part } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
+import type { Palette } from './stage.js';
 import { axes, dot } from './sphere.js';
-import { bandsAt, dashesAt, gridAt, placeOn, pointsIn, spotsBy, turnOf } from './spots.js';
+import { bandsAt, dashesAt, gridAt, placeOn, pointsIn, SPOT, spotsBy, turnOf } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -82,8 +83,6 @@ export const isRing = (shape: Shape, projection: GeoProjection) =>
 /** A ring's radius. */
 export const RING = DOT + 2.5;
 
-/** How large the dots of an area are. */
-const SPOT = 3.6;
 /**
  * A dot's corners, enough to look round. Closing an ellipse, or any shape, goes through all of the path
  * it is in, so that thousands of them took most of the globe's time; filling closes them anyway.
@@ -372,6 +371,11 @@ export function* drawing(
 		key: string;
 		/** The scale that dots, bands and dashes are drawn for, to grow with the map from there: its own if none. */
 		pattern?: number;
+		/**
+		 * What of it is to have which dots or bands, for these to be drawn over it later (`stage.ts`); none:
+		 * they are in the drawing. `ratio`: its own pixels to one of the screen.
+		 */
+		mask?: { ctx: CanvasRenderingContext2D; ratio: number; palette: Palette };
 	}
 ): Generator<void, void> {
 	const { width, height, ratio } = size;
@@ -585,12 +589,36 @@ export function* drawing(
 	};
 	const partsOnScreen = (shape: Shape) =>
 		partsOf(shape, level).filter((p) => geoDistance(p.centre, front) - p.reach < radius);
+	const { mask } = options;
+	const m = mask?.ctx;
+	if (m) {
+		m.setTransform(mask.ratio, 0, 0, mask.ratio, 0, 0);
+		m.clearRect(0, 0, width, height);
+		m.lineJoin = 'round';
+	}
+	/** Nothing of a pattern there. */
+	const bare = (path: Path2D, thickness: number) => {
+		if (!m) return;
+		m.strokeStyle = '#000';
+		m.lineWidth = thickness;
+		m.stroke(path);
+	};
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
-	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
+	for (const painted of scene.painted) {
+		const { shape, colours: fills, approximate, blank } = painted;
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
+		if (m && (blank || fills.length)) {
+			m.fillStyle = '#000';
+			m.fill(path);
+			if (approximate || fills.length > 1)
+				for (const part of globe ? partsOnScreen(shape) : [undefined]) {
+					m.fillStyle = mask.palette.colour(painted, Math.sqrt(shape.part), part?.centre);
+					m.fill(part?.of ? pathOf(part.of, () => part.of) : path);
+				}
+		}
 		// Dotted over the land, not over the colour of a larger area around it.
 		if (blank || approximate) {
 			ctx.fillStyle = colours.land;
@@ -605,7 +633,16 @@ export function* drawing(
 			}
 			ctx.globalAlpha = 1;
 		}
-		if (globe && (approximate || fills.length > 1)) {
+		if (m) {
+			// Under a pattern to come: the colours mixed, or the paler ground of dots.
+			if (!approximate)
+				fills.forEach((colour, i) => {
+					ctx.globalAlpha = 1 / (i + 1);
+					ctx.fillStyle = colour;
+					ctx.fill(path);
+				});
+			ctx.globalAlpha = 1;
+		} else if (globe && (approximate || fills.length > 1)) {
 			if (!approximate) {
 				ctx.fillStyle = colours.halo;
 				ctx.fill(path);
@@ -629,12 +666,23 @@ export function* drawing(
 		}
 		if (time.has(shape)) {
 			line(path, colours.time, 0.9);
+			bare(path, 0.9);
 			outlined.add(shape);
 		}
 		yield;
 	}
-	if (scene.time.length)
-		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
+	if (scene.time.length) {
+		const rest = together(scene.time.filter((s) => !outlined.has(s)));
+		line(rest, colours.time, 0.9);
+		bare(rest, 0.9);
+	}
+	if (m) {
+		// Only where there is land; and not under what is over it.
+		m.globalCompositeOperation = 'destination-in';
+		m.fillStyle = '#000';
+		m.fill(together(scene.land));
+		m.globalCompositeOperation = 'source-over';
+	}
 	const { coast, chosen } = scene;
 	const lakes = together(scene.lakes);
 	/** The coast on the screen, or what of it is by one shape: in tiles, as one long line took far longer to draw. */
@@ -664,12 +712,19 @@ export function* drawing(
 			[colours.chosen, 3 * wide]
 		] as const) {
 			line(path, colour, width);
+			bare(path, width);
 			if (!shore.length) continue;
 			ctx.save();
 			ctx.clip(path);
 			// Its pieces join without a gap.
 			ctx.lineCap = 'round';
-			for (const path of shoreBy(chosen)) line(path, colour, 2 * width);
+			m?.save();
+			m?.clip(path);
+			for (const path of shoreBy(chosen)) {
+				line(path, colour, 2 * width);
+				bare(path, 2 * width);
+			}
+			m?.restore();
 			line(lakes, colour, 2 * width);
 			ctx.restore();
 		}
@@ -707,17 +762,27 @@ export function* drawing(
 		1
 	);
 	const edge = scene.time.length ? colours.time : colours.grid;
-	for (const path of shore) line(path, edge, 0.7);
+	for (const path of shore) {
+		line(path, edge, 0.7);
+		bare(path, 0.8);
+	}
+	m?.fill(lakes);
 	yield;
 	line(lakes, edge, 0.7);
 
 	yield;
-	if (scene.today.length) line(dashed(scene.today, [5 / step, 3 / step]), colours.today, 1);
+	if (scene.today.length) {
+		const all = dashed(scene.today, [5 / step, 3 / step]);
+		line(all, colours.today, 1);
+		bare(all, 1);
+	}
 	/** Those large enough for an outline: a smaller one has a ring. */
 	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
 	if (disputed.length) {
 		// On a light band, or it would be lost where it follows a coast or another border.
-		line(together(disputed), colours.halo, 4);
+		const all = together(disputed);
+		line(all, colours.halo, 4);
+		bare(all, 4);
 		const degrees = dashesAt(pattern).map((v) => (v * 180) / Math.PI);
 		line(dashed(disputed, degrees), colours.disputed, 2);
 	}

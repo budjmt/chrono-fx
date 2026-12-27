@@ -9,7 +9,10 @@ type LonLat = [number, number];
 type Rect = [x0: number, y0: number, x1: number, y1: number];
 
 /** How near dots of full size come to each other, in pixels, before every other one shrinks. */
-const NEAR = 11;
+export const NEAR = 11;
+
+/** How large the dots of an area are. */
+export const SPOT = 3.6;
 
 /**
  * Dots stand at the corners of squares. New ones come in the middle of each, which makes smaller
@@ -77,9 +80,9 @@ export function turnOf(i: number, j: number, of: number): number {
 }
 
 /** A band's width in pixels, straight across: narrow ones shimmered as the map moved. */
-const BAND = 13;
+export const BAND = 13;
 /** The light edge between two bands, where two colours can be nearly alike. */
-const EDGE = 1.8;
+export const EDGE = 1.8;
 
 /**
  * The bands of several colours: each `wide`, and in the middle of each the others, which grow until
