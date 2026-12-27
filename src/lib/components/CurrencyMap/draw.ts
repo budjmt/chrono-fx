@@ -12,7 +12,7 @@ import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, partsOf, tilesOf, traceNear, within, type Part } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import { axes, dot } from './sphere.js';
-import { spotsBy, turnOf } from './spots.js';
+import { bandsAt, gridAt, placeOn, pointsIn, spotsBy, turnOf } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -80,13 +80,7 @@ export const isRing = (shape: Shape, projection: GeoProjection) =>
 /** A ring's radius. */
 export const RING = DOT + 2.5;
 
-const patterns = new Map<string, CanvasPattern | null>();
-/** A band's width in pixels: narrow ones shimmered as the map moved. */
-const BAND = 14;
-/** The light edge between two bands, where two colours can be nearly alike. */
-const EDGE = 2.5;
-/** Dots stand this far apart, along either way of the grid they lie on, and are this large. */
-const APART = 15;
+/** How large the dots of an area are. */
 const SPOT = 3.6;
 /**
  * A dot's corners, enough to look round. Closing an ellipse, or any shape, goes through all of the path
@@ -98,80 +92,47 @@ const CORNERS = Array.from({ length: 16 }, (_, i) => [
 ]) as [number, number][];
 /** How strong the colour is between the dots: what is dotted is seen as one area, and moves calmly. */
 const BETWEEN = 0.35;
+
 /**
  * Several currencies in one place have broad bands in full colour. A place where only wider borders
  * are known has dots on a paler ground, in the colour of each currency by turns, which looks like
- * nothing else on the map.
- * Either lies on the map, not on the screen: it starts from `from`, a place on it, and grows with it,
- * to be drawn anew only when it is twice as large. On the globe it is turned by `angle` as well; an
- * area's dots are laid on the globe one by one there (`spots`).
+ * nothing else on the map. Either lies on the map, not on the screen (`spots.ts`).
  */
-function patterned(
+const patterns = new Map<string, CanvasPattern | null>();
+/** What `paint` draws, `width` by `height`, over and over: turned by `angle` around `from`. */
+function repeated(
 	ctx: CanvasRenderingContext2D,
-	colours: string[],
-	dotted: boolean,
-	light: string,
+	key: string,
+	[width, height]: [number, number],
 	ratio: number,
 	from: [number, number],
-	scale: number,
-	angle: number
-) {
-	const key = [ratio, dotted, light, ...colours].join();
-	const size = colours.length * (dotted ? APART : BAND);
-	if (!patterns.has(key)) {
+	angle: number,
+	paint: (t: CanvasRenderingContext2D) => void
+): CanvasPattern | null {
+	key = [ratio, width, height, key].join();
+	let pattern = patterns.get(key);
+	if (pattern === undefined) {
 		const tile = document.createElement('canvas');
-		tile.width = tile.height = Math.round(size * ratio);
+		tile.width = Math.max(1, Math.round(width * ratio));
+		tile.height = Math.max(1, Math.round(height * ratio));
 		const t = tile.getContext('2d')!;
-		t.scale(tile.width / size, tile.width / size);
-		if (dotted) {
-			t.globalAlpha = BETWEEN / colours.length;
-			for (const colour of colours) {
-				t.fillStyle = colour;
-				t.fillRect(0, 0, size, size);
-			}
-			t.globalAlpha = 1;
-			for (let i = 0; i < colours.length; i++)
-				for (let j = 0; j < colours.length; j++)
-					for (const between of [0, 1]) {
-						t.fillStyle = colours[turnOf(i, j, between) % colours.length]!;
-						t.beginPath();
-						t.arc(
-							(i + 0.25 + between / 2) * APART,
-							(j + 0.25 + between / 2) * APART,
-							SPOT,
-							0,
-							2 * Math.PI
-						);
-						t.fill();
-					}
-		} else {
-			t.fillStyle = light;
-			t.fillRect(0, 0, size, size);
-			colours.forEach((colour, i) => {
-				t.fillStyle = colour;
-				// The band and its repeats, so that the tiles join.
-				for (const shift of [-size, 0, size]) {
-					const x = i * BAND + shift;
-					t.beginPath();
-					t.moveTo(x, 0);
-					t.lineTo(x + BAND - EDGE, 0);
-					t.lineTo(x + BAND - EDGE + size, size);
-					t.lineTo(x + size, size);
-					t.fill();
-				}
-			});
-		}
-		patterns.set(key, ctx.createPattern(tile, 'repeat'));
+		t.scale(tile.width / width, tile.height / height);
+		paint(t);
+		pattern = ctx.createPattern(tile, 'repeat');
+		// Each scale has its own.
+		if (patterns.size > 200) patterns.clear();
+		patterns.set(key, pattern);
 	}
-	const pattern = patterns.get(key);
-	const grown = scale / 2 ** Math.round(Math.log2(scale));
+	const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+	// From the nearest repeat: far away, as when zoomed in, places are less exact.
+	const rest = (v: number, of: number) => v - Math.floor(v / of) * of;
+	const u = rest(from[0] * cos + from[1] * sin, width);
+	const v = rest(from[1] * cos - from[0] * sin, height);
+	const [w, h] = [width / Math.round(width * ratio), height / Math.round(height * ratio)];
 	pattern?.setTransform(
-		new DOMMatrix()
-			.translate(from[0], from[1])
-			.rotate((angle * 180) / Math.PI)
-			.scale(grown * (size / Math.round(size * ratio)))
+		new DOMMatrix([cos * w, sin * w, -sin * h, cos * h, u * cos - v * sin, u * sin + v * cos])
 	);
-	return pattern ?? colours[0]!;
+	return pattern;
 }
 
 /** Whether a point is on the side of the globe that faces the viewer (always, on a flat map). */
@@ -179,19 +140,6 @@ export function facing(projection: GeoProjection, at: [number, number], globe: b
 	if (!globe) return true;
 	const [lambda, phi] = projection.rotate();
 	return geoDistance(at, [-lambda, -phi]) < Math.PI / 2 - 0.02;
-}
-
-/** How far the land at a place on the globe is turned from north up, in radians. */
-export function turnAt(projection: GeoProjection, [lon, lat]: [number, number]): number {
-	const step = 0.01;
-	const here = projection([lon, lat]);
-	const east = projection([lon + step / Math.max(0.05, Math.cos((lat * Math.PI) / 180)), lat]);
-	const south = projection([lon, lat - step]);
-	if (!here || !east || !south) return 0;
-	return Math.atan2(
-		east[1] - here[1] - (south[0] - here[0]),
-		east[0] - here[0] + south[1] - here[1]
-	);
 }
 
 /** The part of the world in view, or undefined when an edge of it is: then nothing is left out. */
@@ -477,26 +425,29 @@ export function* drawing(
 	ctx.fill(together(scene.states));
 	yield;
 
+	const scale = projection.scale();
+	const grid = gridAt(scale);
+	/** Adds a dot to a path: narrowed by `flat` along a way, towards the globe's edge. */
+	const dotted = (path: Path2D, x: number, y: number, r: number, flat = 1, cos = 1, sin = 0) => {
+		for (let k = 0; k < CORNERS.length; k++) {
+			const [a, b] = [CORNERS[k]![0] * r * flat, CORNERS[k]![1] * r];
+			const [px, py] = [x + a * cos - b * sin, y + a * sin + b * cos];
+			if (k) path.lineTo(px, py);
+			else path.moveTo(px, py);
+		}
+	};
 	/** The dots of an area on the globe, seen from the side towards its edge. */
 	function* spotted(shape: Part, fills: string[]): Generator<void, void> {
 		const dots = fills.map(() => new Path2D());
-		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
-		const large = (SPOT * projection.scale()) / sparse;
-		for (const some of spotsBy(shape.centre, shape.reach, front, radius, APART / sparse)) {
-			for (const { at: place, turn } of some) {
+		for (const some of spotsBy(shape.centre, shape.reach, front, radius, grid)) {
+			for (const { at: place, i, j, grows } of some) {
 				const at = projection(place)!;
 				const [dx, dy] = [at[0] - x, at[1] - y];
-				const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
-				const all = dots[((turn % fills.length) + fills.length) % fills.length]!;
-				// Narrowed along the way to the globe's edge.
+				const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / scale ** 2));
 				const away = Math.hypot(dx, dy);
 				const [cos, sin] = away ? [dx / away, dy / away] : [1, 0];
-				for (let k = 0; k < CORNERS.length; k++) {
-					const [a, b] = [CORNERS[k]![0] * large * flat, CORNERS[k]![1] * large];
-					const [px, py] = [at[0] + a * cos - b * sin, at[1] + a * sin + b * cos];
-					if (k) all.lineTo(px, py);
-					else all.moveTo(px, py);
-				}
+				const size = grows ? SPOT * grid.grown : SPOT;
+				dotted(dots[turnOf(i, j, fills.length)]!, at[0], at[1], size, flat, cos, sin);
 			}
 			yield;
 		}
@@ -505,11 +456,65 @@ export function* drawing(
 			ctx.fill(path);
 		});
 	}
+	/** Those on a flat map: of several colours, which repeat too far apart for a pattern. */
+	const scattered = (shape: Shape, fills: string[]) => {
+		const dots = fills.map(() => new Path2D());
+		const box = placeOf(kind, shape, shape.box);
+		const [i0, j0, i1, j1] = pointsIn(grid, [
+			Math.max(box[0], (-SPOT - x) / scale),
+			Math.max(box[1], (-SPOT - y) / scale),
+			Math.min(box[2], (width + SPOT - x) / scale),
+			Math.min(box[3], (height + SPOT - y) / scale)
+		]);
+		for (let i = i0; i <= i1; i++)
+			for (let j = j0; j <= j1; j++) {
+				const at = placeOn(grid, i, j);
+				const [px, py] = [x + at[0] * scale, y + at[1] * scale];
+				if (px < -SPOT || py < -SPOT || px > width + SPOT || py > height + SPOT) continue;
+				const size = (i + j) & 1 ? SPOT * grid.grown : SPOT;
+				dotted(dots[turnOf(i, j, fills.length)]!, px, py, size);
+			}
+		dots.forEach((path, i) => {
+			ctx.fillStyle = fills[i]!;
+			ctx.fill(path);
+		});
+	};
+	/** Dots of one colour on a flat map. */
+	const spotty = (fill: string) => {
+		const s = grid.apart * scale;
+		const [cos, sin] = [Math.cos(grid.angle), Math.sin(grid.angle)];
+		// A dot of full size in the middle of the tile, and new ones in its corners.
+		const from: [number, number] = [x - (s / 2) * (cos - sin), y - (s / 2) * (sin + cos)];
+		return repeated(ctx, `dots ${fill}`, [s, s], ratio, from, grid.angle, (t) => {
+			t.fillStyle = fill;
+			for (const [a, b, r] of [
+				[s / 2, s / 2, SPOT],
+				...[0, s].flatMap((a) => [0, s].map((b) => [a, b, SPOT * grid.grown]))
+			]) {
+				t.beginPath();
+				t.arc(a!, b!, r!, 0, 2 * Math.PI);
+				t.fill();
+			}
+		});
+	};
+	/** Bands on a flat map. */
+	const banding = (fills: string[]) => {
+		const { wide, parts } = bandsAt(fills.length, scale);
+		const size: [number, number] = [fills.length * wide * scale, 4 / ratio];
+		return repeated(ctx, fills.join(), size, ratio, [x, y], -Math.PI / 4, (t) => {
+			t.fillStyle = colours.halo;
+			t.fillRect(0, 0, ...size);
+			fills.forEach((_, i) => {
+				for (const { turn, from, to } of parts) {
+					t.fillStyle = fills[(i + turn) % fills.length]!;
+					t.fillRect((i * wide + from) * scale, 0, (to - from) * scale, size[1]);
+				}
+			});
+		});
+	};
 	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
 	const banded = (shape: Part, fills: string[]) => {
-		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
-		const wide = BAND / Math.SQRT2 / sparse;
-		const edge = EDGE / Math.SQRT2 / sparse;
+		const { wide, parts } = bandsAt(fills.length, scale);
 		// Counted from the area's middle to its north east, and each drawn along the third way.
 		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
 		const add = (a: number[], b: number[], m: number) =>
@@ -543,12 +548,14 @@ export function* drawing(
 		};
 		const bands = fills.map(() => new Path2D());
 		for (let i = from; i < to; i++) {
-			const path = bands[((i % fills.length) + fills.length) % fills.length]!;
-			const [s0, s1] = [i * wide, (i + 1) * wide - edge];
-			const [t0, t1] = [seenFor(s0), seenFor(s1)];
-			for (let j = -steps; j <= steps; j++) point(path, s0, turn + (j / steps) * t0, j === -steps);
-			for (let j = steps; j >= -steps; j--) point(path, s1, turn + (j / steps) * t1, false);
-			path.closePath();
+			for (const part of parts) {
+				const path = bands[(((i + part.turn) % fills.length) + fills.length) % fills.length]!;
+				const [s0, s1] = [i * wide + part.from, i * wide + part.to];
+				const [t0, t1] = [seenFor(s0), seenFor(s1)];
+				for (let j = -steps; j <= steps; j++)
+					point(path, s0, turn + (j / steps) * t0, j === -steps);
+				for (let j = steps; j >= -steps; j--) point(path, s1, turn + (j / steps) * t1, false);
+			}
 		}
 		bands.forEach((path, i) => {
 			ctx.fillStyle = fills[i]!;
@@ -560,8 +567,9 @@ export function* drawing(
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
-	const dots: [at: [number, number], fill: () => string | CanvasPattern][] = [];
-	for (const { shape, colours: fills, approximate, blank } of scene.painted) {
+	const dots: [at: [number, number], of: Painted][] = [];
+	for (const of of scene.painted) {
+		const { shape, colours: fills, approximate, blank } = of;
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
 		// Dotted over the land, not over the colour of a larger area around it.
@@ -570,44 +578,34 @@ export function* drawing(
 			ctx.fill(path);
 		}
 		if (!fills.length) continue;
-		const from = (globe && projection(shape.centre)) || [x, y];
-		const fill = () =>
-			approximate || fills.length > 1
-				? patterned(
-						ctx,
-						fills,
-						approximate,
-						colours.halo,
-						ratio,
-						from as [number, number],
-						projection.scale(),
-						globe ? turnAt(projection, shape.centre) : 0
-					)
-				: fills[0]!;
-		if (globe && approximate) {
+		if (approximate) {
 			ctx.globalAlpha = BETWEEN / fills.length;
 			for (const colour of fills) {
 				ctx.fillStyle = colour;
 				ctx.fill(path);
 			}
 			ctx.globalAlpha = 1;
+		}
+		if (globe && (approximate || fills.length > 1)) {
+			if (!approximate) {
+				ctx.fillStyle = colours.halo;
+				ctx.fill(path);
+			}
 			for (const part of partsOnScreen(shape)) {
 				ctx.save();
 				ctx.clip(part.of ? pathOf(part.of, () => part.of) : path);
-				yield* spotted(part, fills);
+				if (approximate) yield* spotted(part, fills);
+				else banded(part, fills);
 				ctx.restore();
 			}
-		} else if (globe && fills.length > 1) {
-			ctx.fillStyle = colours.halo;
-			ctx.fill(path);
-			for (const part of partsOnScreen(shape)) {
-				ctx.save();
-				ctx.clip(part.of ? pathOf(part.of, () => part.of) : path);
-				banded(part, fills);
-				ctx.restore();
-			}
+		} else if (approximate && fills.length > 1) {
+			ctx.save();
+			ctx.clip(path);
+			scattered(shape, fills);
+			ctx.restore();
 		} else {
-			ctx.fillStyle = fill();
+			const fill = approximate ? spotty(fills[0]!) : fills.length > 1 ? banding(fills) : fills[0]!;
+			ctx.fillStyle = fill ?? fills[0]!;
 			ctx.fill(path);
 		}
 		if (time.has(shape)) {
@@ -616,7 +614,7 @@ export function* drawing(
 		}
 		if (isDot(shape, projection) && facing(projection, shape.centre, globe)) {
 			const at = projection(shape.centre);
-			if (at) dots.push([at, fill]);
+			if (at) dots.push([at, of]);
 		}
 		yield;
 	}
@@ -703,12 +701,26 @@ export function* drawing(
 		line(together(scene.disputed), colours.halo, 4);
 		line(dashed(scene.disputed, 4, 3), colours.disputed, 2);
 	}
-	for (const [at, fill] of dots) {
-		ctx.beginPath();
-		ctx.arc(at[0], at[1], DOT, 0, 2 * Math.PI);
-		ctx.fillStyle = fill();
-		ctx.fill();
-		line(undefined, colours.halo, 1);
+	/** A part of a circle for each colour: a pattern would slide about in one so small. */
+	const shared = (at: [number, number], radius: number, fills: string[]) => {
+		const each = (2 * Math.PI) / fills.length;
+		fills.forEach((colour, i) => {
+			ctx.beginPath();
+			if (fills.length > 1) ctx.moveTo(at[0], at[1]);
+			ctx.arc(at[0], at[1], radius, i * each, (i + 1) * each);
+			ctx.fillStyle = colour;
+			ctx.fill();
+		});
+	};
+	for (const [at, { colours: fills, approximate }] of dots) {
+		if (approximate) {
+			shared(at, DOT, [colours.land]);
+			ctx.globalAlpha = BETWEEN;
+			shared(at, DOT, fills);
+			ctx.globalAlpha = 1;
+		}
+		shared(at, approximate ? DOT / 2 : DOT, fills);
+		ring(at, DOT, colours.halo, 1);
 	}
 
 	for (const s of scene.disputed) {

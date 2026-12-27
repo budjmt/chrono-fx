@@ -1,20 +1,115 @@
-/** Dots that lie on the globe itself, and so turn with the land under them. */
+/**
+ * The dots and bands that areas are filled with. They lie on the map and move with it, but are the
+ * same size on the screen at every scale: as it is zoomed in and those there are move apart, new ones
+ * grow between them, until the pattern is as it was. Nothing jumps, and none changes its colour.
+ */
 import { geoAzimuthalEqualArea, geoDistance } from 'd3-geo';
 
 type LonLat = [number, number];
-export interface Spot {
-	at: LonLat;
-	/** Its number on the grid, the same whatever is in view: dots of several colours take turns by it. */
-	turn: number;
-}
+type Rect = [x0: number, y0: number, x1: number, y1: number];
 
-/** Which turn a dot has: along a row and from one row to the next, the next one's. */
-export const turnOf = (column: number, row: number, between: number) => 2 * column + row + between;
+/** How near dots of full size come to each other, in pixels, before every other one shrinks. */
+const NEAR = 11;
 
 /**
- * Where the dots of an area are: on a square grid laid flat around its middle, `apart` radians
- * wide, with a dot at each corner and one between. Of those within `reach` of that middle, only
- * the ones within `radius` of `front`, the place in the middle of the view.
+ * Dots stand at the corners of squares. New ones come in the middle of each, which makes smaller
+ * squares, turned by an eighth: a grid's points are whole numbers of steps along two ways, and those
+ * whose sum is odd are the new ones.
+ */
+export interface Grid {
+	/** One step along the first way, in units of a map drawn at a scale of 1; the other is across it. */
+	step: [number, number];
+	/** Between the dots of full size. */
+	apart: number;
+	/** How the squares of those are turned. */
+	angle: number;
+	/** How large the new ones are, out of 1: the ink stays the same. */
+	grown: number;
+}
+
+export function gridAt(scale: number): Grid {
+	const level = Math.floor(2 * Math.log2(scale / NEAR));
+	const apart = 2 ** (-level / 2);
+	const angle = (-level * Math.PI) / 4;
+	const unit = apart * Math.SQRT1_2;
+	return {
+		step: [unit * Math.cos(angle - Math.PI / 4), unit * Math.sin(angle - Math.PI / 4)],
+		apart,
+		angle,
+		grown: Math.sqrt(Math.max(0, ((scale * apart) / NEAR) ** 2 - 1))
+	};
+}
+
+/** Where a point of the grid is. */
+export const placeOn = ({ step: [a, b] }: Grid, i: number, j: number): [number, number] => [
+	i * a - j * b,
+	i * b + j * a
+];
+
+/** The points in a box, and maybe some around it: the first and last along either way. */
+export function pointsIn({ step: [a, b] }: Grid, [x0, y0, x1, y1]: Rect): Rect {
+	const all = a * a + b * b;
+	const corners = [
+		[x0, y0],
+		[x1, y0],
+		[x0, y1],
+		[x1, y1]
+	].map(([x, y]) => [(x! * a + y! * b) / all, (y! * a - x! * b) / all]);
+	const [is, js] = [corners.map((c) => c[0]!), corners.map((c) => c[1]!)];
+	return [
+		Math.floor(Math.min(...is)),
+		Math.floor(Math.min(...js)),
+		Math.ceil(Math.max(...is)),
+		Math.ceil(Math.max(...js))
+	];
+}
+
+/**
+ * Which of `of` colours a dot has: those that came at the same time take turns, and it keeps the one
+ * it came with. A point's numbers are taken back to the grid it was new on.
+ */
+export function turnOf(i: number, j: number, of: number): number {
+	if (!i && !j) return 0;
+	while (!((i + j) & 1)) [i, j] = [(i + j) / 2, (j - i) / 2];
+	const [a, b] = [(i + j - 1) / 2, (i - j - 1) / 2];
+	const turn = (a + (of < 4 ? b : 2 * b)) % of;
+	return turn < 0 ? turn + of : turn;
+}
+
+/** A band's width in pixels, straight across: narrow ones shimmered as the map moved. */
+const BAND = 13;
+/** The light edge between two bands, where two colours can be nearly alike. */
+const EDGE = 1.8;
+
+/**
+ * The bands of several colours: each `wide`, and in the middle of each the others, which grow until
+ * all are as wide as it was. `turn` is how many colours on from the band's own.
+ */
+export function bandsAt(of: number, scale: number) {
+	const wide = (of + 1) ** -Math.floor(Math.log(scale / BAND) / Math.log(of + 1));
+	const now = wide * scale;
+	const grown = Math.max(0, (now / BAND - 1) / of);
+	const side = (now - (of - 1) * grown * BAND) / 2;
+	const parts = Array.from({ length: of + 1 }, (_, turn) => ({
+		turn,
+		from: (turn === 0 ? 0 : turn === of ? now - side : side + (turn - 1) * grown * BAND) / scale,
+		to: (turn === of ? now - EDGE : side + (turn * BAND - EDGE) * grown) / scale
+	}));
+	return { wide, parts };
+}
+
+export interface Spot {
+	at: LonLat;
+	/** Its numbers on the grid, for its colour (`turnOf`), and whether it is one of the new ones. */
+	i: number;
+	j: number;
+	grows: boolean;
+}
+
+/**
+ * The dots of an area on the globe, which turn with the land under them: on a grid laid flat around
+ * its middle. Of those within `reach` of that middle, only the ones within `radius` of `front`, the
+ * place in the middle of the view.
  */
 export function spots(...of: Parameters<typeof spotsBy>): Spot[] {
 	return [...spotsBy(...of)].flat();
@@ -26,11 +121,11 @@ export function* spotsBy(
 	reach: number,
 	front: LonLat,
 	radius: number,
-	apart: number
+	grid: Grid
 ): Generator<Spot[]> {
 	const flat = geoAzimuthalEqualArea().scale(1).translate([0, 0]).rotate([-middle[0], -middle[1]]);
 	const half = 2 * Math.sin(Math.min(reach, Math.PI) / 2);
-	const box = [-half, -half, half, half];
+	const box: Rect = [-half, -half, half, half];
 	// Far from the middle the grid is stretched around it: without this bound, a close view of a wide
 	// area went through all of its dots, millions of them.
 	const far = geoDistance(middle, front);
@@ -39,12 +134,12 @@ export function* spotsBy(
 	const wide = (1.05 * radius) / Math.cos(most / 2);
 	if (far < 2.94) {
 		const [x, y] = flat(front)!;
-		box[0] = Math.max(box[0]!, x - wide);
-		box[1] = Math.max(box[1]!, y - wide);
-		box[2] = Math.min(box[2]!, x + wide);
-		box[3] = Math.min(box[3]!, y + wide);
+		box[0] = Math.max(box[0], x - wide);
+		box[1] = Math.max(box[1], y - wide);
+		box[2] = Math.min(box[2], x + wide);
+		box[3] = Math.min(box[3], y + wide);
 	}
-	const [x0, y0, x1, y1] = box.map((v) => v / apart) as [number, number, number, number];
+	const [i0, j0, i1, j1] = pointsIn(grid, box);
 	// Seen from the middle, the view is this far away and in this direction, more or less.
 	const least = 2 * Math.sin(Math.max(0, far - radius) / 2);
 	const furthest = Math.min(half, 1.99, 2 * Math.sin(Math.min(Math.PI, far + radius) / 2));
@@ -54,20 +149,19 @@ export function* spotsBy(
 	const straight = aside < 1 ? Math.sqrt(1 - aside * aside) - 1e-9 : -1;
 	let found: Spot[] = [];
 	let tried = 0;
-	for (const shift of [0, 0.5])
-		for (let i = Math.floor(x0); i <= x1; i++)
-			for (let j = Math.floor(y0); j <= y1; j++) {
-				if (++tried % 20000 === 0) yield [];
-				const at: LonLat = [(i + shift) * apart, (j + shift) * apart];
-				const out = Math.hypot(...at);
-				if (out > furthest || out < least) continue;
-				if (at[0] * fx + at[1] * fy < straight * out * towards) continue;
-				const place = flat.invert!(at)!;
-				if (geoDistance(place, front) >= radius) continue;
-				found.push({ at: place, turn: turnOf(i, j, shift * 2) });
-				if (found.length < 400) continue;
-				yield found;
-				found = [];
-			}
+	for (let i = i0; i <= i1; i++)
+		for (let j = j0; j <= j1; j++) {
+			if (++tried % 20000 === 0) yield [];
+			const at = placeOn(grid, i, j);
+			const out = Math.hypot(at[0], at[1]);
+			if (out > furthest || out < least) continue;
+			if (at[0] * fx + at[1] * fy < straight * out * towards) continue;
+			const place = flat.invert!(at)!;
+			if (geoDistance(place, front) >= radius) continue;
+			found.push({ at: place, i, j, grows: ((i + j) & 1) === 1 });
+			if (found.length < 400) continue;
+			yield found;
+			found = [];
+		}
 	yield found;
 }
