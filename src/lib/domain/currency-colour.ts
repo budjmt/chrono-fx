@@ -33,6 +33,14 @@ const COMMODITY_COLOURS: Record<string, CurrencyColour> = {
 	'X-XBS': { hue: 262, shade: -0.02, chroma: 0.85 }
 };
 
+/**
+ * Set by hand. The hryvnia: its flag's yellow, as its line's blue was so near the rouble's that the
+ * stripes of the regions with both needed another blue, which neither country had (the user, 2026-12-27).
+ */
+const OWN_COLOURS: Record<string, CurrencyColour> = {
+	UAH: { hue: 92, shade: 0.09 }
+};
+
 /** Deterministic hue from a currency id: a line of descent's first currency has this one. */
 export function hueFor(id: string): number {
 	let h = 0;
@@ -40,9 +48,11 @@ export function hueFor(id: string): number {
 	return h;
 }
 
-/** A currency's colour: a commodity's own, the catalog's, or its code's. */
+/** A currency's colour: a commodity's own, one set by hand, the catalog's, or its code's. */
 export function colourOf(c: { id: CurrencyId; colour?: CurrencyColour }): CurrencyColour {
-	return COMMODITY_COLOURS[c.id] ?? c.colour ?? { hue: hueFor(c.id), shade: 0 };
+	return (
+		COMMODITY_COLOURS[c.id] ?? OWN_COLOURS[c.id] ?? c.colour ?? { hue: hueFor(c.id), shade: 0 }
+	);
 }
 
 /** How far each successor turns the hue. */

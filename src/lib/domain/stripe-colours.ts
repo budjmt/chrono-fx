@@ -7,7 +7,7 @@ const NEAR_HUE = 35;
 const APART = 0.17;
 
 /**
- * The colours as they are, but where two are nearly alike (the hryvnia's blue and the rouble's), the
+ * The colours as they are, but where two are nearly alike (two blues), the
  * lighter of them is made lighter still. Only in stripes: elsewhere each keeps its own.
  */
 export function setApart(colours: readonly CurrencyColour[]): CurrencyColour[] {
