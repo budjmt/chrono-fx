@@ -270,7 +270,11 @@ test('a disputed area says who administers and claims it @mobile', async ({ page
 	const [names, whole] = [(await here.boundingBox())!, (await map.boundingBox())!];
 	expect(names.y + names.height).toBeLessThan(whole.y + whole.height * 0.75);
 	await expect(here).toContainText('administered by the United Kingdom; claimed by Argentina');
-	// Before anyone disputed them, they aren't.
+	// Before anyone disputed them, they aren't: nor when they are tapped before that year's borders are there.
+	await page.route(/\/data\/map\/1800/, async (route) => {
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+		await route.continue();
+	});
 	await setYear(dialog, '1820');
 	await tap(map, [-59.2, -51.7]);
 	await expect(dialog.getByText('contested')).toHaveCount(0);

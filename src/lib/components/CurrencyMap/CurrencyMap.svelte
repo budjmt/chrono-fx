@@ -442,7 +442,10 @@
 					: borrowed.has(s.ref)
 						? 2
 						: 3;
-		return (picked.length ? picked : near).toSorted((a, b) => rank(a) - rank(b) || a.area - b.area);
+		// Last year's shapes are still drawn while this one's are read, and can be tapped.
+		return (picked.length ? picked : near)
+			.filter((s) => (s.from <= year && year <= s.to) || borrowed.has(s.ref))
+			.toSorted((a, b) => rank(a) - rank(b) || a.area - b.area);
 	});
 	const contested = $derived(here.filter((s) => s.ref.startsWith('d:')));
 	$effect(() => {
