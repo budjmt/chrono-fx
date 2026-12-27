@@ -1,6 +1,7 @@
 /** Outlines in pieces: dashes that lie on the land, and only what the globe shows of a shape. */
 import { geoDistance, type GeoPermissibleObjects } from 'd3-geo';
 import type { Box } from './borders.js';
+import { dot, vector, type Axes, type Vector } from './sphere.js';
 import type { Feature, Geometry, MultiLineString, MultiPolygon, Position } from 'geojson';
 
 /**
@@ -102,6 +103,65 @@ export function within(
 	if (geometry.type === 'MultiLineString')
 		return { type: 'MultiLineString', coordinates: piecesOf(geometry).filter(near) };
 	return object;
+}
+
+const vectors = new WeakMap<Position[], Float32Array>();
+function vectorsOf(line: Position[]): Float32Array {
+	let all = vectors.get(line);
+	if (!all) {
+		all = new Float32Array(3 * line.length);
+		for (let i = 0; i < line.length; i++) all.set(vector(line[i] as [number, number]), 3 * i);
+		vectors.set(line, all);
+	}
+	return all;
+}
+/**
+ * Traces on the globe what lies wholly on its near side, each point by itself: d3 also looks for where
+ * a line goes behind the globe, which took most of the time. Returns what does go behind it, for d3.
+ */
+export function traceNear(
+	path: Pick<Path2D, 'moveTo' | 'lineTo' | 'closePath'>,
+	object: GeoPermissibleObjects,
+	{ near, right, up }: Axes,
+	[x, y]: [number, number],
+	scale: number
+): GeoPermissibleObjects | undefined {
+	const geometry = (object.type === 'Feature' ? (object as Feature).geometry : object) as Geometry;
+	if (geometry.type !== 'MultiPolygon' && geometry.type !== 'MultiLineString') return object;
+	const front = (line: Position[]) => {
+		const { middle, radius } = capOf(line);
+		// Its widest angle from the viewer, with a little to spare.
+		return Math.acos(Math.max(-1, Math.min(1, dot(vector(middle), near)))) + radius < 1.56;
+	};
+	const [rx, ry, rz] = right.map((v) => v * scale) as Vector;
+	const [ux, uy, uz] = up.map((v) => v * scale) as Vector;
+	const trace = (line: Position[], closed: boolean) => {
+		const v = vectorsOf(line);
+		// A ring's last point is its first.
+		const end = closed ? v.length - 3 : v.length;
+		for (let i = 0; i < end; i += 3) {
+			const [a, b, c] = [v[i]!, v[i + 1]!, v[i + 2]!];
+			const px = x + a * rx + b * ry + c * rz;
+			const py = y - (a * ux + b * uy + c * uz);
+			if (i) path.lineTo(px, py);
+			else path.moveTo(px, py);
+		}
+		if (closed) path.closePath();
+	};
+	if (geometry.type === 'MultiLineString') {
+		const behind = geometry.coordinates.filter((line) => {
+			if (!front(line)) return true;
+			trace(line, false);
+			return false;
+		});
+		return behind.length ? { type: 'MultiLineString', coordinates: behind } : undefined;
+	}
+	const behind = geometry.coordinates.filter((rings) => {
+		if (!front(rings[0]!)) return true;
+		for (const ring of rings) trace(ring, true);
+		return false;
+	});
+	return behind.length ? { type: 'MultiPolygon', coordinates: behind } : undefined;
 }
 
 /** How large the squares of a coast are, in degrees. */

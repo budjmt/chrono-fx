@@ -12,6 +12,8 @@ import type { Turn } from './turn.js';
 const SIDE = 192;
 /** Triangles along each side of a tile. */
 const PARTS = 8;
+/** Tiles are drawn this much finer than the screen: they lie on it at any angle, and a line would blur. */
+const FINER = 1.6;
 /** Tiles overlap by this much, or gaps would show between them. */
 const OVER = 1;
 const RAD = Math.PI / 180;
@@ -115,19 +117,20 @@ export function globe(
 		to: Turn,
 		half: [number, number],
 		corners: Vector[],
-		{ right, up }: Axes
+		{ right, up }: Axes,
+		ratio: number
 	): Generator<void, GlobeTile> {
 		const [width, height] = [2 * half[0], 2 * half[1]];
 		const drawn = document.createElement('canvas');
-		drawn.width = Math.round(width * look.ratio);
-		drawn.height = Math.round(height * look.ratio);
+		drawn.width = Math.round(width * ratio);
+		drawn.height = Math.round(height * ratio);
 		yield* drawing(
 			drawn.getContext('2d')!,
 			project(scale, half[0], half[1], to).clipExtent([
 				[-20, -20],
 				[width + 20, height + 20]
 			]),
-			{ width, height, ratio: look.ratio },
+			{ width, height, ratio },
 			look.scene,
 			look.colours,
 			{ kind: 'globe', key: `globe ${scale} ${to.join()} ${width} ${height}` }
@@ -183,6 +186,12 @@ export function globe(
 				front(view),
 				Math.min(Math.PI / 2, reach(look, view.scale) + (more * SIDE) / scale)
 			),
+		inside(view, look) {
+			const across = Math.min(look.width, look.height) / 2 / view.scale;
+			// Near the globe's edge a picture shows little of what is there.
+			const radius = Math.asin(Math.min(0.9, across)) - (1.5 * SIDE) / view.scale;
+			return radius > 0 ? around(view.scale, front(view), radius) : [];
+		},
 		all: (scale) => around(scale, [0, 0], Math.PI),
 		paint(look, scale, key) {
 			const c = cell(scale, key);
@@ -200,7 +209,7 @@ export function globe(
 			const half = [seen.right, seen.up].map((way) =>
 				Math.ceil(Math.max(...corners.map((p) => Math.abs(dot(p, way)))) * scale + 2)
 			) as [number, number];
-			return tile(look, scale, to, half, corners, seen);
+			return tile(look, scale, to, half, corners, seen, look.ratio * FINER);
 		},
 		picture(look, view) {
 			const seen = axes(view.turn);
@@ -214,7 +223,15 @@ export function globe(
 					(k) => x * seen.right[k]! + y * seen.up[k]! + z * seen.near[k]!
 				) as Vector;
 			});
-			return tile(look, view.scale, view.turn, [look.width / 2, look.height / 2], corners, seen);
+			return tile(
+				look,
+				view.scale,
+				view.turn,
+				[look.width / 2, look.height / 2],
+				corners,
+				seen,
+				look.ratio
+			);
 		},
 		put(ctx, look, view, tiles) {
 			const [width, height] = [ctx.canvas.width, ctx.canvas.height];

@@ -1,13 +1,14 @@
-import { geoDistance } from 'd3-geo';
+import { geoDistance, geoOrthographic } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
 import type { Scene } from './draw.js';
 import { needed } from './flat.js';
 import { around } from './globe.js';
+import { traceNear } from './pieces.js';
 import { axes, dot, vector } from './sphere.js';
-import { alike } from './tiles.js';
+import { ahead, alike } from './tiles.js';
 
 describe('the tiles of a flat map', () => {
-	const size = { width: 800, height: 600 };
+	const size = { width: 800, height: 600, ratio: 2 };
 	it('cover the screen, the middle first', () => {
 		const keys = needed({ scale: 200, x: 400, y: 300 }, 200, size);
 		expect(keys).toHaveLength(6 * 4);
@@ -16,6 +17,21 @@ describe('the tiles of a flat map', () => {
 	it('are fewer of a coarser drawing', () => {
 		expect(needed({ scale: 800, x: 400, y: 300 }, 200, size)).toHaveLength(4);
 	});
+});
+
+it('draws a zoom where it will be, as far along as its scale', () => {
+	const at = (scale: number, x: number, at: number) =>
+		({ scale, home: 100, x, y: 0, turn: [0, 0, 0], at }) as const;
+	const view = (v: ReturnType<typeof at>) => ({
+		...v,
+		turn: [...v.turn] as [number, number, number]
+	});
+	// Zoomed in around the screen's left edge, the middle goes as far as the scale does.
+	const to = ahead(view(at(200, 400, 0)), view(at(220, 440, 16)), 50);
+	expect(to.scale).toBeGreaterThan(220);
+	expect(to.x / to.scale).toBeCloseTo(2);
+	// Never smaller than the whole world.
+	expect(ahead(view(at(120, 0, 0)), view(at(105, 0, 16)), 100).scale).toBe(100);
 });
 
 describe('the tiles of the globe', () => {
@@ -73,4 +89,41 @@ it('draws a scene anew when something of it but its names has changed', () => {
 	expect(alike(scene, { ...scene, land: [], labels: [{}] } as unknown as Scene)).toBe(true);
 	expect(alike(scene, { ...scene, iceKnown: false })).toBe(false);
 	expect(alike(scene, { ...scene, land: [{}] } as unknown as Scene)).toBe(false);
+});
+
+it('traces what is on the globe’s near side where its projection has it, and leaves the rest', () => {
+	const turn: [number, number, number] = [-20, -40, 0];
+	const project = geoOrthographic().scale(500).translate([300, 200]).rotate(turn);
+	const ring = [
+		[10, 40],
+		[30, 45],
+		[25, 60],
+		[10, 40]
+	];
+	const behind = [
+		[
+			[100, 0],
+			[140, 0],
+			[120, -20],
+			[100, 0]
+		]
+	];
+	const points: number[][] = [];
+	let closed = 0;
+	const add = (x: number, y: number) => void points.push([x, y]);
+	const rest = traceNear(
+		{ moveTo: add, lineTo: add, closePath: () => void closed++ },
+		{ type: 'MultiPolygon', coordinates: [[ring], behind] },
+		axes(turn),
+		[300, 200],
+		500
+	);
+	expect(rest).toEqual({ type: 'MultiPolygon', coordinates: [behind] });
+	expect(closed).toBe(1);
+	expect(points).toHaveLength(3);
+	points.forEach(([x, y], i) => {
+		const at = project(ring[i] as [number, number])!;
+		expect(x).toBeCloseTo(at[0], 3);
+		expect(y).toBeCloseTo(at[1], 3);
+	});
 });

@@ -9,7 +9,7 @@ import {
 import type { MultiLineString } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
-import { dashes, tilesOf, within } from './pieces.js';
+import { dashes, tilesOf, traceNear, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import { axes, dot } from './sphere.js';
 import { spotsBy, turnOf } from './spots.js';
@@ -88,6 +88,14 @@ const EDGE = 2.5;
 /** Dots stand this far apart, along either way of the grid they lie on, and are this large. */
 const APART = 15;
 const SPOT = 3.6;
+/**
+ * A dot's corners, enough to look round. Closing an ellipse, or any shape, goes through all of the path
+ * it is in, so that thousands of them took most of the globe's time; filling closes them anyway.
+ */
+const CORNERS = Array.from({ length: 16 }, (_, i) => [
+	Math.cos((i * Math.PI) / 8),
+	Math.sin((i * Math.PI) / 8)
+]) as [number, number][];
 /** How strong the colour is between the dots: what is dotted is seen as one area, and moves calmly. */
 const BETWEEN = 0.35;
 /**
@@ -389,6 +397,7 @@ export function* drawing(
 	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
 	const front: [number, number] = [-lambda, -phi];
 	const [x, y] = projection.translate();
+	const eye = axes(projection.rotate());
 	/** Whether some of a box is on the screen of a flat map: by where it is drawn, as the edge of the world may be in view. */
 	const onScreen = (of: object, box: Box) => {
 		const at = placeOf(kind, of, box);
@@ -420,8 +429,9 @@ export function* drawing(
 			else if (of === SPHERE) geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
 			else {
 				const object = what();
-				if (object)
-					geoPath(straight(projection, kind), onPath(path))(within(object, front, radius));
+				const rest =
+					object && traceNear(path, within(object, front, radius), eye, [x, y], projection.scale());
+				if (rest) geoPath(straight(projection, kind), onPath(path))(rest);
 			}
 		}
 		return path;
@@ -477,10 +487,16 @@ export function* drawing(
 				const at = projection(place)!;
 				const [dx, dy] = [at[0] - x, at[1] - y];
 				const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
-				const angle = Math.atan2(dy, dx);
 				const all = dots[((turn % fills.length) + fills.length) % fills.length]!;
-				all.moveTo(at[0] + large * flat * Math.cos(angle), at[1] + large * flat * Math.sin(angle));
-				all.ellipse(at[0], at[1], large * flat, large, angle, 0, 2 * Math.PI);
+				// Narrowed along the way to the globe's edge.
+				const away = Math.hypot(dx, dy);
+				const [cos, sin] = away ? [dx / away, dy / away] : [1, 0];
+				for (let k = 0; k < CORNERS.length; k++) {
+					const [a, b] = [CORNERS[k]![0] * large * flat, CORNERS[k]![1] * large];
+					const [px, py] = [at[0] + a * cos - b * sin, at[1] + a * sin + b * cos];
+					if (k) all.lineTo(px, py);
+					else all.moveTo(px, py);
+				}
 			}
 			yield;
 		}
@@ -494,15 +510,13 @@ export function* drawing(
 		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
 		const wide = BAND / Math.SQRT2 / sparse;
 		const edge = EDGE / Math.SQRT2 / sparse;
-		const seenFrom = axes(projection.rotate());
-		const eye = seenFrom.near;
 		// Counted from the area's middle to its north east, and each drawn along the third way.
 		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
 		const add = (a: number[], b: number[], m: number) =>
 			a.map((v, i) => (v + m * b[i]!) * Math.SQRT1_2) as [number, number, number];
 		const [across, along] = [add(right, up, 1), add(right, up, -1)];
-		const here = Math.asin(Math.max(-1, Math.min(1, dot(eye, across))));
-		const turn = Math.atan2(dot(eye, along), dot(eye, middle));
+		const here = Math.asin(Math.max(-1, Math.min(1, dot(eye.near, across))));
+		const turn = Math.atan2(dot(eye.near, along), dot(eye.near, middle));
 		const least = Math.cos(Math.abs(here) + radius);
 		const span = radius < 0.8 && least > 0.1 ? Math.min(Math.PI, (1.5 * radius) / least) : Math.PI;
 		const steps = Math.max(4, Math.ceil(span / 0.05));
@@ -514,23 +528,26 @@ export function* drawing(
 					Math.sin(s) * across[k]! +
 					Math.cos(s) * (Math.cos(t) * middle[k]! + Math.sin(t) * along[k]!)
 			) as [number, number, number];
-			let [px, py] = [dot(p, seenFrom.right), dot(p, seenFrom.up)];
-			if (dot(p, eye) < 0) {
-				// Behind the globe: to its edge.
-				const far = Math.hypot(px, py) || 1;
-				[px, py] = [px / far, py / far];
-			}
-			const at = [x + px * projection.scale(), y - py * projection.scale()] as const;
+			const at = [
+				x + dot(p, eye.right) * projection.scale(),
+				y - dot(p, eye.up) * projection.scale()
+			] as const;
 			if (first) path.moveTo(...at);
 			else path.lineTo(...at);
+		};
+		// How far a line is on the near side: one traced on behind the globe swapped the colours' places.
+		const towards = Math.hypot(dot(eye.near, along), dot(eye.near, middle));
+		const seenFor = (s: number) => {
+			const edge = (-Math.tan(s) * Math.sin(here)) / Math.max(1e-9, towards);
+			return Math.min(span, Math.acos(Math.max(-1, Math.min(1, edge))));
 		};
 		const bands = fills.map(() => new Path2D());
 		for (let i = from; i < to; i++) {
 			const path = bands[((i % fills.length) + fills.length) % fills.length]!;
-			for (let j = -steps; j <= steps; j++)
-				point(path, i * wide, turn + (j / steps) * span, j === -steps);
-			for (let j = steps; j >= -steps; j--)
-				point(path, (i + 1) * wide - edge, turn + (j / steps) * span, false);
+			const [s0, s1] = [i * wide, (i + 1) * wide - edge];
+			const [t0, t1] = [seenFor(s0), seenFor(s1)];
+			for (let j = -steps; j <= steps; j++) point(path, s0, turn + (j / steps) * t0, j === -steps);
+			for (let j = steps; j >= -steps; j--) point(path, s1, turn + (j / steps) * t1, false);
 			path.closePath();
 		}
 		bands.forEach((path, i) => {

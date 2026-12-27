@@ -111,7 +111,7 @@
 	let sphere: ReturnType<typeof onGlobe>;
 	let globeTiles: Tiles<never> | undefined;
 	/** The tiles of the kind of map on show; none for a globe without WebGL. */
-	function tilesNow(): Pick<Tiles<never>, 'frame'> | undefined {
+	function tilesNow(): Pick<Tiles<never>, 'frame' | 'jump'> | undefined {
 		if (!globe) {
 			globeTiles?.clear();
 			return flatTiles;
@@ -222,9 +222,16 @@
 		});
 	const target = () => select(canvas!);
 
-	export const zoomIn = () => target().call(behaviour.scaleBy, STEP);
-	export const zoomOut = () => target().call(behaviour.scaleBy, 1 / STEP);
+	/** To another view at once, with nothing between. */
+	const jump = () => tilesNow()?.jump();
+	const zoomBy = (k: number) => {
+		jump();
+		target().call(behaviour.scaleBy, k);
+	};
+	export const zoomIn = () => zoomBy(STEP);
+	export const zoomOut = () => zoomBy(1 / STEP);
 	function turnTo(to: Turn, k: number) {
+		jump();
 		rotation = to;
 		placing = true;
 		target().call(behaviour.transform, zoomIdentity.scale(k));
@@ -267,6 +274,7 @@
 		const p = PROJECTIONS.find((x) => x.id === kind)!.make();
 		const [[x0, y0], [x1, y1]] = geoPath(p.scale(base.scale).translate(base.translate)).bounds(all);
 		const k = clamp(0.85 / Math.max((x1 - x0) / width, (y1 - y0) / height), 1, 20);
+		jump();
 		target().call(
 			behaviour.transform,
 			zoomIdentity

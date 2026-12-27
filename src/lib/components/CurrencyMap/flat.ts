@@ -3,8 +3,8 @@ import type { GeoProjection } from 'd3-geo';
 import { drawing } from './draw.js';
 import type { Look, Surface, View } from './tiles.js';
 
-/** A tile's side, in CSS pixels. */
-const SIDE = 192;
+/** A tile's side, in CSS pixels: a whole number of the screen's, or all of it would be drawn blurred. */
+const sideOf = (ratio: number) => Math.round(192 * ratio) / ratio;
 
 export interface FlatTile {
 	canvas: HTMLCanvasElement;
@@ -19,11 +19,12 @@ export interface FlatTile {
 export function needed(
 	view: Pick<View, 'scale' | 'x' | 'y'>,
 	scale: number,
-	{ width, height }: { width: number; height: number },
+	{ width, height, ratio }: { width: number; height: number; ratio: number },
 	around = 0
 ): string[] {
+	const side = sideOf(ratio);
 	const f = view.scale / scale;
-	const at = (screen: number, middle: number) => (screen - middle) / f / SIDE;
+	const at = (screen: number, middle: number) => (screen - middle) / f / side;
 	const [x0, x1] = [at(0, view.x), at(width, view.x)];
 	const [y0, y1] = [at(0, view.y), at(height, view.y)];
 	const out: { key: string; far: number }[] = [];
@@ -40,10 +41,19 @@ export function needed(
 export function flat(
 	project: (scale: number, x: number, y: number) => GeoProjection
 ): Surface<FlatTile> {
+	/** One that was let go, for the next picture: a new one each time takes the browser a while. */
+	let spare: HTMLCanvasElement | undefined;
 	function* paint(look: Look, scale: number, x: number, y: number, width: number, height: number) {
-		const canvas = document.createElement('canvas');
-		canvas.width = Math.round(width * look.ratio);
-		canvas.height = Math.round(height * look.ratio);
+		const [across, down] = [Math.round(width * look.ratio), Math.round(height * look.ratio)];
+		let canvas: HTMLCanvasElement;
+		if (spare?.width === across && spare.height === down) {
+			canvas = spare;
+			spare = undefined;
+		} else {
+			canvas = document.createElement('canvas');
+			canvas.width = across;
+			canvas.height = down;
+		}
 		yield* drawing(
 			canvas.getContext('2d')!,
 			project(scale, -x, -y),
@@ -56,10 +66,12 @@ export function flat(
 	}
 	return {
 		needed,
+		inside: (view, look) => needed(view, view.scale, look, -1),
 		all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look),
 		paint(look, scale, key) {
 			const [i, j] = key.split(' ').map(Number) as [number, number];
-			return paint(look, scale, i * SIDE, j * SIDE, SIDE, SIDE);
+			const side = sideOf(look.ratio);
+			return paint(look, scale, i * side, j * side, side, side);
 		},
 		picture: (look, view) => paint(look, view.scale, -view.x, -view.y, look.width, look.height),
 		put(ctx, { width, height, ratio }, view, tiles) {
@@ -74,9 +86,14 @@ export function flat(
 				ctx.drawImage(t.canvas, x0!, y0!, x1! - x0!, y1! - y0!);
 			}
 		},
-		drop(tile) {
-			// Safari holds on to a canvas's memory for a while otherwise.
-			tile.canvas.width = tile.canvas.height = 0;
+		drop({ canvas }) {
+			if (canvas.width !== canvas.height) {
+				if (spare) spare.width = spare.height = 0;
+				spare = canvas;
+			} else {
+				// Safari holds on to a canvas's memory for a while otherwise.
+				canvas.width = canvas.height = 0;
+			}
 		}
 	};
 }
