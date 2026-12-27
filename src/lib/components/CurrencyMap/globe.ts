@@ -84,8 +84,8 @@ export function around(scale: number, at: [number, number], radius: number): str
 
 const VERTEX = `attribute vec3 at; attribute vec2 on; uniform mat3 turn; uniform vec2 size; varying vec2 v;
 void main() { vec3 p = turn * at; gl_Position = vec4(p.xy * size, 0., 1.); v = on; }`;
-const FRAGMENT = `precision mediump float; uniform sampler2D drawn; varying vec2 v;
-void main() { gl_FragColor = texture2D(drawn, v); }`;
+const FRAGMENT = `precision mediump float; uniform sampler2D drawn; uniform float strength; varying vec2 v;
+void main() { gl_FragColor = texture2D(drawn, v) * strength; }`;
 
 /** Undefined where the browser has no WebGL: the globe is then drawn anew in every frame. */
 export function globe(
@@ -114,7 +114,8 @@ export function globe(
 	gl.enableVertexAttribArray(at);
 	gl.enableVertexAttribArray(on);
 	const uniform = (name: string) => gl.getUniformLocation(program, name);
-	const [turn, size] = [uniform('turn'), uniform('size')];
+	const [turn, size, strength] = [uniform('turn'), uniform('size'), uniform('strength')];
+	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 	// What faces away is behind the globe.
 	gl.enable(gl.CULL_FACE);
 	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -280,7 +281,7 @@ export function globe(
 			while (inner < rings && far * (1 - (1 - (inner + 1) / rings) ** 1.5) < CLEAR) inner++;
 			return { ...made, seen: { near: seen.near, inner: (made.count / rings) * inner } };
 		},
-		put(ctx, look, view, tiles) {
+		put(ctx, look, view, tiles, fading) {
 			const [width, height] = [ctx.canvas.width, ctx.canvas.height];
 			if (canvas.width !== width || canvas.height !== height) {
 				canvas.width = width;
@@ -295,7 +296,12 @@ export function globe(
 			);
 			gl.uniform2f(size, (2 * view.scale) / look.width, (2 * view.scale) / look.height);
 			gl.clear(gl.COLOR_BUFFER_BIT);
-			for (const t of tiles) {
+			gl.uniform1f(strength, 1);
+			for (const t of fading ? [...tiles, fading.tile] : tiles) {
+				if (t === fading?.tile) {
+					gl.enable(gl.BLEND);
+					gl.uniform1f(strength, fading.strength);
+				}
 				gl.bindTexture(gl.TEXTURE_2D, t.texture);
 				gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
 				gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
@@ -303,6 +309,7 @@ export function globe(
 				const turned = t.seen && dot(t.seen.near, near) < 1 - 1e-6;
 				gl.drawArrays(gl.TRIANGLES, 0, turned ? t.seen!.inner : t.count);
 			}
+			gl.disable(gl.BLEND);
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, width, height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);

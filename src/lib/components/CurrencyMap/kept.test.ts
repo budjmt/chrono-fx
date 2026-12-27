@@ -151,27 +151,22 @@ it('traces what is on the globe’s near side where its projection has it, and l
 	});
 });
 
-it('lets dots and bands grow with a zoom, and changes them only little by little', () => {
+it('lets dots and bands grow with a zoom for a while', () => {
 	expect(patternAt(undefined, 300)).toBe(300);
-	// Somewhat larger or smaller than they should be, they stay as they are.
 	expect(patternAt(300, 400)).toBe(300);
 	expect(patternAt(300, 220)).toBe(300);
-	// Another view at once has them at their own size.
-	expect(patternAt(300, 900, true)).toBe(900);
-	let pattern = 300;
-	for (let i = 0; i < 60; i++) {
-		const next = patternAt(pattern, 700);
-		expect(next / pattern).toBeLessThan(1.05);
-		pattern = next;
-	}
-	expect(700 / pattern).toBeCloseTo(1.4);
-	expect(patternAt(pattern, 700)).toBe(pattern);
+	expect(patternAt(300, 430)).toBe(430);
+	expect(patternAt(300, 200)).toBe(200);
 });
 
-it('shows no dots of another size from one frame to the next, however quick the zoom', () => {
-	/** A picture that takes six frames to draw. */
-	const drawn: (number | undefined)[] = [];
-	const surface: Surface<View> = {
+it('fades from one picture of a zoom to the next, and lets each go once', () => {
+	interface Drawn {
+		view: View;
+		dropped: number;
+	}
+	const all: Drawn[] = [];
+	const shown: { front: Drawn; strength: number; from?: Drawn }[] = [];
+	const surface: Surface<Drawn> = {
 		needed: () => [],
 		inside: () => [],
 		all: () => [],
@@ -179,18 +174,24 @@ it('shows no dots of another size from one frame to the next, however quick the 
 		wider: (view, scale) => ({ ...view, scale }),
 		*paint() {
 			yield;
-			return {} as View;
+			return {} as Drawn;
 		},
+		// It takes a few frames to draw.
 		*picture(_, view) {
-			for (let i = 0; i < 6; i++) {
+			for (let i = 0; i < 4; i++) {
 				const until = performance.now() + 11;
 				while (performance.now() < until);
 				yield;
 			}
-			return view;
+			all.push({ view, dropped: 0 });
+			return all.at(-1)!;
 		},
-		put: (_, __, ___, tiles) => void drawn.push([...tiles].at(-1)?.pattern),
-		drop: () => {}
+		put(_, __, ___, tiles, fading) {
+			const front = [...tiles].at(-1)!;
+			shown.push({ front, strength: fading?.strength ?? 0, from: fading?.tile });
+			for (const t of [front, fading?.tile]) expect(t?.dropped ?? 0).toBe(0);
+		},
+		drop: (t) => void t.dropped++
 	};
 	const tiles = new Tiles(surface);
 	const ctx = { canvas: { dataset: {} } } as unknown as CanvasRenderingContext2D;
@@ -211,13 +212,22 @@ it('shows no dots of another size from one frame to the next, however quick the 
 		tiles.frame(ctx, view, look as unknown as Look, (now += 16), () => {});
 	};
 	const [from, to] = [200, 780];
-	// In and out again, in a third of a second each, and then still.
-	for (let i = 0; i <= 20; i++) frame(from * (to / from) ** (i / 20));
-	for (let i = 0; i <= 20; i++) frame(to * (from / to) ** (i / 20));
+	for (let i = 0; i <= 30; i++) frame(from * (to / from) ** (i / 30));
+	for (let i = 0; i <= 30; i++) frame(to * (from / to) ** (i / 30));
 	for (let i = 0; i < 60; i++) frame(from);
-	expect(new Set(drawn).size).toBeGreaterThan(2);
-	const jumps = drawn.slice(1).map((p, i) => Math.abs(Math.log(p! / drawn[i]!)));
-	expect(Math.max(...jumps)).toBeLessThan(0.11);
+	let changes = 0;
+	shown.slice(1).forEach((s, i) => {
+		const last = shown[i]!;
+		if (s.front === last.front || s.front.view.scale === last.front.view.scale) return;
+		changes++;
+		expect(s.from).toBe(last.front);
+		expect(s.strength).toBeGreaterThan(0.7);
+	});
+	expect(changes).toBeGreaterThan(3);
+	expect(Math.max(...all.map((d) => d.dropped))).toBe(1);
+	// The last fades out, and is let go.
+	expect(shown.at(-1)!.strength).toBe(0);
+	expect(all.filter((d) => !d.dropped).length).toBeLessThanOrEqual(6);
 });
 
 it('draws with all the pixels of a phone, and no more than two to a point of a large screen', () => {

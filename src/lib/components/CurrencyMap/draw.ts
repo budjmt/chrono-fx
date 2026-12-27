@@ -45,6 +45,8 @@ export interface Colours {
 	today: string;
 	disputed: string;
 	chosen: string;
+	/** Around that. */
+	casing: string;
 }
 
 export interface Scene {
@@ -195,8 +197,6 @@ const FONT = { used: '600 13px', state: '12px', today: 'italic 11px', town: '11p
 
 /** The scale each level of detail is traced at ahead: about the largest it is drawn at. */
 const TRACED_AT = [330, 1150, 3700, 8000];
-/** The level that disputed areas are always drawn at: at another, their dashes would shift. */
-const FINEST = TRACED_AT.length - 1;
 const ahead = new Map<string, WeakMap<object, Path2D>>();
 /**
  * An outline on a flat map, traced once around the middle at a scale of its own. From there it only
@@ -299,12 +299,12 @@ function sightOf(projection: GeoProjection, { width, height }: { width: number; 
 
 /** A shape's dashes at the scale they were last drawn at. */
 const dashing = new WeakMap<Shape, { key: string; lines: MultiLineString | undefined }>();
-function dashesOf(shape: Shape, level: number, dash: number, gap: number) {
-	const key = [level, dash, gap].join();
+function dashesOf(shape: Shape, level: number, lengths: number[]) {
+	const key = [level, ...lengths].join();
 	let last = dashing.get(shape);
 	if (last?.key !== key) {
 		const outline = shape.outlineAt(level);
-		last = { key, lines: outline && dashes(outline, [dash, gap]) };
+		last = { key, lines: outline && dashes(outline, lengths) };
 		dashing.set(shape, last);
 	}
 	return last.lines;
@@ -328,12 +328,6 @@ export function readied(scene: Scene, kind: MapProjection, scale: number, until:
 	for (const s of shapes) {
 		if (kind === 'globe') s.outlineAt(level);
 		else tracedAhead(kind, level, s, () => s.outlineAt(level));
-		if (performance.now() > until) return false;
-	}
-	// Drawn in every frame, as they are on the screen at any scale (`drawMarks`).
-	for (const s of scene.disputed) {
-		if (kind === 'globe') s.outlineAt(FINEST);
-		else tracedAhead(kind, FINEST, s, () => s.outlineAt(FINEST));
 		if (performance.now() > until) return false;
 	}
 	if (!coast) return true;
@@ -417,11 +411,12 @@ export function* drawing(
 	};
 	/** Pixels to a degree, in steps of two: dashes grow with the land up to the next, as stripes do. */
 	const step = (2 ** Math.round(Math.log2(pattern)) * Math.PI) / 180;
-	const dashed = (shapes: Iterable<Shape>, dash: number, gap: number) => {
+	/** `lengths`: of a dash, a gap and so on, in degrees. */
+	const dashed = (shapes: Iterable<Shape>, lengths: number[]) => {
 		const all = new Path2D();
 		for (const s of shapes) {
 			if (!seen(s)) continue;
-			const lines = dashesOf(s, level, dash / step, gap / step);
+			const lines = dashesOf(s, level, lengths);
 			if (lines) all.addPath(pathOf(lines, () => lines));
 		}
 		return all;
@@ -662,14 +657,20 @@ export function* drawing(
 	yield;
 	if (chosen) {
 		const path = outlineOf(chosen);
-		line(path, colours.chosen, 2.2);
-		if (shore.length) {
+		// Bright, in a dark case, to stand out from every colour and border: narrower round a small area.
+		const wide = Math.max(0.6, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
+		for (const [colour, width] of [
+			[colours.casing, 5.5 * wide],
+			[colours.chosen, 3 * wide]
+		] as const) {
+			line(path, colour, width);
+			if (!shore.length) continue;
 			ctx.save();
 			ctx.clip(path);
 			// Its pieces join without a gap.
 			ctx.lineCap = 'round';
-			for (const path of shoreBy(chosen)) line(path, colours.chosen, 4.4);
-			line(lakes, colours.chosen, 4.4);
+			for (const path of shoreBy(chosen)) line(path, colour, 2 * width);
+			line(lakes, colour, 2 * width);
 			ctx.restore();
 		}
 	}
@@ -711,13 +712,20 @@ export function* drawing(
 	line(lakes, edge, 0.7);
 
 	yield;
-	if (scene.today.length) line(dashed(scene.today, 5, 3), colours.today, 1);
+	if (scene.today.length) line(dashed(scene.today, [5 / step, 3 / step]), colours.today, 1);
+	/** Those large enough for an outline: a smaller one has a ring. */
+	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
+	if (disputed.length) {
+		// On a light band, or it would be lost where it follows a coast or another border.
+		line(together(disputed), colours.halo, 4);
+		const degrees = dashesAt(pattern).map((v) => (v * 180) / Math.PI);
+		line(dashed(disputed, degrees), colours.disputed, 2);
+	}
 }
 
-const cut = new WeakMap<Shape, { key: string; lines: MultiLineString }>();
 /**
- * What keeps its size on the screen, over a map drawn before: the dots of areas too small to see, the
- * rings around them, and disputed borders. In every frame, as the names are: a map that is zoomed is
+ * What keeps its size on the screen, over a map drawn before: the dots of areas too small to see and the
+ * rings around them. In every frame, as the names are: a map that is zoomed is
  * stretched until the next is drawn, and they jittered with it.
  */
 export function drawMarks(
@@ -729,7 +737,6 @@ export function drawMarks(
 	kind: MapProjection
 ): void {
 	const globe = kind === 'globe';
-	const scale = projection.scale();
 	const line = (colour: string, thickness: number) => {
 		ctx.strokeStyle = colour;
 		ctx.lineWidth = thickness;
@@ -754,58 +761,6 @@ export function drawMarks(
 	};
 	ctx.lineJoin = 'round';
 	ctx.lineCap = 'butt';
-	/** On a light band, or it would be lost where it follows a coast or another border. */
-	const bordered = (path: Path2D, dashed: Path2D, by: number, dash: number[]) => {
-		ctx.strokeStyle = colours.halo;
-		ctx.lineWidth = 4 / by;
-		ctx.stroke(path);
-		ctx.strokeStyle = colours.disputed;
-		ctx.lineWidth = 2 / by;
-		ctx.setLineDash(dash);
-		ctx.stroke(dashed);
-		ctx.setLineDash([]);
-	};
-	/** Those large enough for an outline: a smaller one has a ring. */
-	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
-	// In steps too small to see: on the globe each outline is cut anew for the next.
-	const lengths = disputed.length ? dashesAt(2 ** (Math.round(8 * Math.log2(scale)) / 8)) : [];
-	if (globe && disputed.length) {
-		const { front, radius, trace } = sightOf(projection, size);
-		const [whole, dashed] = [new Path2D(), new Path2D()];
-		const key = lengths.join();
-		for (const s of disputed) {
-			if (geoDistance(s.centre, front) - s.reach > radius) continue;
-			const outline = s.outlineAt(FINEST);
-			if (!outline) continue;
-			let last = cut.get(s);
-			if (last?.key !== key) {
-				const degrees = lengths.map((v) => (v * 180) / Math.PI);
-				cut.set(s, (last = { key, lines: dashes(outline, degrees) }));
-			}
-			trace(whole, outline);
-			trace(dashed, last.lines);
-		}
-		bordered(whole, dashed, 1, []);
-	} else if (disputed.length) {
-		// Drawn at the scale it was traced at, and enlarged: its dashes are the map's then, and stay in place.
-		const [x, y] = projection.translate();
-		const by = scale / TRACED_AT[FINEST]!;
-		const { ratio } = size;
-		ctx.save();
-		ctx.setTransform(by * ratio, 0, 0, by * ratio, x * ratio, y * ratio);
-		for (const s of disputed) {
-			if (!onScreen(kind, projection, size, s, s.box)) continue;
-			const path = tracedAhead(kind, FINEST, s, () => s.outlineAt(FINEST));
-			bordered(
-				path,
-				path,
-				by,
-				lengths.map((v) => v * TRACED_AT[FINEST]!)
-			);
-		}
-		ctx.restore();
-	}
-
 	/** A part of a circle for each colour: a pattern would slide about in one so small. */
 	const shared = (at: [number, number], radius: number, fills: string[]) => {
 		const each = (2 * Math.PI) / fills.length;
@@ -838,7 +793,10 @@ export function drawMarks(
 	// Too small for its outline to show that it is chosen.
 	const { chosen } = scene;
 	const small = chosen && isDot(chosen, projection) && middle(chosen);
-	if (small) ring(small, RING + 3.5, colours.chosen, 2.2);
+	if (small) {
+		ring(small, RING + 4, colours.casing, 6);
+		ring(small, RING + 4, colours.chosen, 3);
+	}
 }
 
 /** The names, over a map drawn before, each in its own size. */

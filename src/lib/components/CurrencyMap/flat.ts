@@ -95,17 +95,19 @@ export function flat(
 		},
 		picture: (look, view) =>
 			paint(look, view.scale, view.pattern, -view.x, -view.y, look.width, look.height),
-		put(ctx, { width, height, ratio }, view, tiles) {
+		put(ctx, { width, height, ratio }, view, tiles, fading) {
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-			for (const t of tiles) {
+			for (const t of fading ? [...tiles, fading.tile] : tiles) {
 				const f = (view.scale / t.scale) * ratio;
 				// Edges on whole pixels, so that no gap shows between two tiles.
 				const [x0, x1] = [t.x, t.x + t.width].map((v) => Math.round(view.x * ratio + v * f));
 				const [y0, y1] = [t.y, t.y + t.height].map((v) => Math.round(view.y * ratio + v * f));
 				if (x1! <= 0 || y1! <= 0 || x0! >= width * ratio || y0! >= height * ratio) continue;
+				ctx.globalAlpha = t === fading?.tile ? fading.strength : 1;
 				ctx.drawImage(t.canvas, x0!, y0!, x1! - x0!, y1! - y0!);
 			}
+			ctx.globalAlpha = 1;
 		},
 		drop({ canvas }) {
 			if (canvas.width !== canvas.height) {

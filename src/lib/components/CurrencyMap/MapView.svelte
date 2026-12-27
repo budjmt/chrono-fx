@@ -519,7 +519,7 @@
 	onclick={(e) => e.timeStamp - tapped > 700 && point(e, true)}
 ></canvas>
 <div class="swatches" bind:this={swatches} aria-hidden="true">
-	{#each ['sea', 'ice', 'land', 'state', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen'] as name (name)}
+	{#each ['sea', 'ice', 'land', 'state', 'grid', 'text', 'halo', 'time', 'today', 'disputed', 'chosen', 'casing'] as name (name)}
 		<i class={name} data-name={name}></i>
 	{/each}
 </div>
@@ -574,6 +574,9 @@
 		color: var(--accent-2);
 	}
 	.chosen {
-		color: var(--text);
+		color: #ffd60a;
+	}
+	.casing {
+		color: #14161a;
 	}
 </style>

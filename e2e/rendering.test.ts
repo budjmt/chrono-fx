@@ -183,9 +183,14 @@ test.describe('rendering', () => {
 	});
 
 	test('keeps a flyout’s text inside it, also in an indented reference', async ({ page }) => {
-		await page.locator('details.sources > summary').click();
-		const cited = page.locator('details.sources .cite .trigger');
-		await expect(cited.nth(5)).toBeVisible();
+		const panel = page.locator('details.sources');
+		const cited = panel.locator('.cite .trigger');
+		// Again if the panel took its heading's place just as it was clicked.
+		await expect(async () => {
+			if (!(await panel.evaluate((d: HTMLDetailsElement) => d.open)))
+				await panel.locator('> summary').click();
+			await expect(cited.nth(5)).toBeVisible({ timeout: 3000 });
+		}).toPass();
 		for (const i of [0, 3, 5]) {
 			await cited.nth(i).click();
 			const open = page.locator('.flyout:popover-open');
