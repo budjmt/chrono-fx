@@ -8,6 +8,7 @@
  * shows as it is.
  */
 import type { Painted } from './draw.js';
+import { createLines, type Place } from './lines.js';
 import { BAND, EDGE, NEAR, SPOT } from './spots.js';
 import type { Look } from './tiles.js';
 
@@ -39,7 +40,7 @@ void main() {
 }`;
 const FRAGMENT = `precision highp float;
 uniform sampler2D drawn, mask, palette;
-uniform bool globe; uniform float strength, scale, ratio; uniform vec3 light, eye;
+uniform bool globe, land; uniform float strength, scale, ratio; uniform vec3 light, eye;
 varying vec2 v; varying vec3 place;
 const float HALF = .70710678, PI = 3.14159265;
 
@@ -123,8 +124,14 @@ vec3 patterned(float row, vec3 ground) {
 }
 
 void main() {
-	vec4 c = texture2D(drawn, v);
 	vec4 m = floor(texture2D(mask, v) * 255. + .5);
+	if (land) {
+		// Only where it is, for the lines that aren't to leave it.
+		if (m.a < 127.) discard;
+		gl_FragColor = vec4(0.);
+		return;
+	}
+	vec4 c = texture2D(drawn, v);
 	float high = mod(m.g, 4.), row = m.r + 256. * high;
 	bool whole = m.a > 254.5 && m.b == mod(m.r * 5. + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * 11. + high * 5. + 7., 64.);
 	if (row > .5 && whole) c = vec4(patterned(row, c.rgb), 1.);
@@ -142,7 +149,7 @@ export interface Palette {
 /** Undefined where the browser has no WebGL. */
 export function createStage() {
 	const canvas = document.createElement('canvas');
-	const gl = canvas.getContext('webgl', { antialias: false, alpha: true });
+	const gl = canvas.getContext('webgl', { antialias: false, alpha: true, stencil: true });
 	if (!gl) return undefined;
 	const program = gl.createProgram();
 	for (const [type, source] of [
@@ -156,12 +163,12 @@ export function createStage() {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
+	const lines = createLines(gl);
+	if (!lines) return undefined;
 	gl.useProgram(program);
 	const [at, on] = [gl.getAttribLocation(program, 'at'), gl.getAttribLocation(program, 'on')];
-	gl.enableVertexAttribArray(at);
-	gl.enableVertexAttribArray(on);
 	const uniform = Object.fromEntries(
-		'globe turn size origin scale strength ratio light eye drawn mask palette'
+		'globe land turn size origin scale strength ratio light eye drawn mask palette'
 			.split(' ')
 			.map((name) => [name, gl.getUniformLocation(program, name)])
 	);
@@ -256,8 +263,12 @@ export function createStage() {
 				canvas.height = height;
 				gl.viewport(0, 0, width, height);
 			}
+			gl.useProgram(program);
+			gl.enableVertexAttribArray(at);
+			gl.enableVertexAttribArray(on);
 			gl.activeTexture(gl.TEXTURE2);
 			palette.ready();
+			gl.uniform1i(uniform.land!, 0);
 			gl.uniform1i(uniform.globe!, round ? 1 : 0);
 			if (round) {
 				gl.enable(gl.CULL_FACE);
@@ -269,7 +280,7 @@ export function createStage() {
 			gl.uniform1f(uniform.scale!, view.scale);
 			gl.uniform1f(uniform.ratio!, look.ratio);
 			gl.uniform3fv(uniform.light!, rgb(look.colours.halo));
-			gl.clear(gl.COLOR_BUFFER_BIT);
+			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
 		},
 		lay(t: Laid, count: number, strength = 1) {
 			if (strength < 1) gl.enable(gl.BLEND);
@@ -283,6 +294,23 @@ export function createStage() {
 			gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
 			gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
 			gl.drawArrays(gl.TRIANGLES, 0, count);
+			if (strength < 1) return;
+			// Where its land is.
+			gl.uniform1i(uniform.land!, 1);
+			gl.colorMask(false, false, false, false);
+			gl.enable(gl.STENCIL_TEST);
+			gl.stencilFunc(gl.ALWAYS, 1, 1);
+			gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+			gl.drawArrays(gl.TRIANGLES, 0, count);
+			gl.disable(gl.STENCIL_TEST);
+			gl.colorMask(true, true, true, true);
+			gl.uniform1i(uniform.land!, 0);
+		},
+		/** The lines over what was laid; true if some will be finer in the next frame. */
+		lines(look: Look, place: Place): boolean {
+			gl.disableVertexAttribArray(at);
+			gl.disableVertexAttribArray(on);
+			return lines.draw(look, place, rgba);
 		},
 		/** One for each kind of map: its rows are used anew when its tiles are let go. */
 		palette(): Palette {
@@ -343,10 +371,11 @@ export function createStage() {
 }
 export type Stage = NonNullable<ReturnType<typeof createStage>>;
 
+const rgb = (colour: string) => rgba(colour).slice(0, 3);
 const known = new Map<string, number[]>();
 let one: CanvasRenderingContext2D | undefined;
-/** A CSS colour's red, green and blue, out of 1. */
-function rgb(colour: string): number[] {
+/** A CSS colour's red, green, blue and strength, out of 1; the first three times the last. */
+function rgba(colour: string): number[] {
 	let found = known.get(colour);
 	if (!found) {
 		if (!one) {
@@ -354,9 +383,16 @@ function rgb(colour: string): number[] {
 			canvas.width = canvas.height = 1;
 			one = canvas.getContext('2d', { willReadFrequently: true })!;
 		}
+		one.clearRect(0, 0, 1, 1);
 		one.fillStyle = colour;
 		one.fillRect(0, 0, 1, 1);
-		found = [...one.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255);
+		const [r, g, b, a] = [...one.getImageData(0, 0, 1, 1).data].map((v) => v / 255) as [
+			number,
+			number,
+			number,
+			number
+		];
+		found = [r * a, g * a, b * a, a];
 		known.set(colour, found);
 	}
 	return found;

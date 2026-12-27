@@ -110,6 +110,11 @@ export class Levels {
 		return kept.arcs.length ? feature(this.#at(level), kept) : undefined;
 	}
 
+	/** Whether the coast at a level has been worked out, which takes a while. */
+	hasCoast(level: number): boolean {
+		return level in this.#coasts;
+	}
+
 	/** The coast: the edges that only one shape of these layers has. */
 	coast(level: number, ...layers: string[]): MultiLineString {
 		return (this.#coasts[level] ??= mesh(

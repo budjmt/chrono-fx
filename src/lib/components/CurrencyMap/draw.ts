@@ -182,7 +182,12 @@ const PIECES: { lines: MultiLineString; box: Box }[] = GRATICULE.coordinates.fla
 });
 const caps = new WeakMap<object, { at: [number, number]; reach: number }>();
 /** Whether some of a box is within `radius` of a place on the globe. */
-function near(of: object, [west, south, east, north]: Box, to: [number, number], radius: number) {
+export function near(
+	of: object,
+	[west, south, east, north]: Box,
+	to: [number, number],
+	radius: number
+) {
 	let cap = caps.get(of);
 	if (!cap) {
 		const at: [number, number] = [(west + east) / 2, (south + north) / 2];
@@ -260,9 +265,9 @@ function placeOf(kind: MapProjection, of: object, [west, south, east, north]: Bo
 const onPath = (path: Path2D) => path as unknown as CanvasRenderingContext2D;
 
 /** Whether some of a box is on the screen of a flat map: by where it is drawn, as the edge of the world may be in view. */
-function onScreen(
+export function onScreen(
 	kind: MapProjection,
-	projection: GeoProjection,
+	projection: Pick<GeoProjection, 'scale' | 'translate'>,
 	{ width, height }: { width: number; height: number },
 	of: object,
 	box: Box
@@ -594,15 +599,10 @@ export function* drawing(
 	if (m) {
 		m.setTransform(mask.ratio, 0, 0, mask.ratio, 0, 0);
 		m.clearRect(0, 0, width, height);
-		m.lineJoin = 'round';
+		// All of the land is in it, for the lines that aren't to leave that (`lines.ts`).
+		m.fillStyle = '#000';
+		m.fill(together(scene.land));
 	}
-	/** Nothing of a pattern there. */
-	const bare = (path: Path2D, thickness: number) => {
-		if (!m) return;
-		m.strokeStyle = '#000';
-		m.lineWidth = thickness;
-		m.stroke(path);
-	};
 	/** Filled and outlined at once. */
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
@@ -664,20 +664,16 @@ export function* drawing(
 			ctx.fillStyle = fill ?? fills[0]!;
 			ctx.fill(path);
 		}
-		if (time.has(shape)) {
+		if (!m && time.has(shape)) {
 			line(path, colours.time, 0.9);
-			bare(path, 0.9);
 			outlined.add(shape);
 		}
 		yield;
 	}
-	if (scene.time.length) {
-		const rest = together(scene.time.filter((s) => !outlined.has(s)));
-		line(rest, colours.time, 0.9);
-		bare(rest, 0.9);
-	}
+	if (!m && scene.time.length)
+		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
 	if (m) {
-		// Only where there is land; and not under what is over it.
+		// Only where there is land.
 		m.globalCompositeOperation = 'destination-in';
 		m.fillStyle = '#000';
 		m.fill(together(scene.land));
@@ -685,58 +681,31 @@ export function* drawing(
 	}
 	const { coast, chosen } = scene;
 	const lakes = together(scene.lakes);
-	/** The coast on the screen, or what of it is by one shape: in tiles, as one long line took far longer to draw. */
-	const shoreBy = (shape?: Shape): Path2D[] => {
+	/** The coast on the screen: in tiles, as one long line took far longer to draw. */
+	const shoreBy = (): Path2D[] => {
 		if (!coast) return [];
 		const whole = coast.coast(level, 'territories', 'unassigned');
 		const all: Path2D[] = [];
 		for (const tile of tilesOf(whole))
 			if (
-				(!shape || shape.meets(tile.box)) &&
-				(globe
+				globe
 					? near(tile, tile.box, front, radius)
-					: onScreen(kind, projection, size, tile, tile.box))
+					: onScreen(kind, projection, size, tile, tile.box)
 			)
 				all.push(pathOf(tile, () => tile.lines));
 		return all;
 	};
-	yield;
-	const shore = shoreBy();
-	yield;
-	if (chosen) {
-		const path = outlineOf(chosen);
-		// Bright, in a dark case, to stand out from every colour and border: narrower round a small area.
-		const wide = Math.max(0.6, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
-		for (const [colour, width] of [
-			[colours.casing, 5.5 * wide],
-			[colours.chosen, 3 * wide]
-		] as const) {
-			line(path, colour, width);
-			bare(path, width);
-			if (!shore.length) continue;
-			ctx.save();
-			ctx.clip(path);
-			// Its pieces join without a gap.
-			ctx.lineCap = 'round';
-			m?.save();
-			m?.clip(path);
-			for (const path of shoreBy(chosen)) {
-				line(path, colour, 2 * width);
-				bare(path, 2 * width);
-			}
-			m?.restore();
-			line(lakes, colour, 2 * width);
-			ctx.restore();
-		}
-	}
-
 	yield;
 	// The lakes are taken out of the land, with any border across them, and the sea shows through.
 	ctx.globalCompositeOperation = 'destination-out';
 	ctx.fillStyle = colours.text;
 	ctx.fill(lakes);
 	ctx.globalCompositeOperation = 'destination-over';
-	if (globe) {
+	if (m) {
+		m.globalCompositeOperation = 'destination-out';
+		m.fill(lakes);
+		m.globalCompositeOperation = 'source-over';
+	} else if (globe) {
 		const all = new Path2D();
 		for (const piece of PIECES)
 			if (near(piece, piece.box, front, radius)) all.addPath(pathOf(piece, () => piece.lines));
@@ -754,6 +723,8 @@ export function* drawing(
 	ctx.fillStyle = colours.sea;
 	ctx.fill(pathOf(SPHERE, () => SPHERE));
 	ctx.globalCompositeOperation = 'source-over';
+	// The graphics chip draws the lines, in every frame.
+	if (m) return;
 	yield;
 	// The world's own edge: the ice was hard to tell from the page around it.
 	line(
@@ -762,19 +733,13 @@ export function* drawing(
 		1
 	);
 	const edge = scene.time.length ? colours.time : colours.grid;
-	for (const path of shore) {
-		line(path, edge, 0.7);
-		bare(path, 0.8);
-	}
-	m?.fill(lakes);
+	for (const path of shoreBy()) line(path, edge, 0.7);
 	yield;
 	line(lakes, edge, 0.7);
 
 	yield;
 	if (scene.today.length) {
-		const all = dashed(scene.today, [5 / step, 3 / step]);
-		line(all, colours.today, 1);
-		bare(all, 1);
+		line(dashed(scene.today, [5 / step, 3 / step]), colours.today, 1);
 	}
 	/** Those large enough for an outline: a smaller one has a ring. */
 	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
@@ -782,9 +747,14 @@ export function* drawing(
 		// On a light band, or it would be lost where it follows a coast or another border.
 		const all = together(disputed);
 		line(all, colours.halo, 4);
-		bare(all, 4);
 		const degrees = dashesAt(pattern).map((v) => (v * 180) / Math.PI);
 		line(dashed(disputed, degrees), colours.disputed, 2);
+	}
+	if (chosen) {
+		// Bright, in a dark case, to stand out from every colour and border: narrower round a small area.
+		const wide = Math.max(0.6, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
+		line(outlineOf(chosen), colours.casing, 5.5 * wide);
+		line(outlineOf(chosen), colours.chosen, 3 * wide);
 	}
 }
 

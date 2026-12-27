@@ -244,6 +244,7 @@ export function globe(
 				t.seen && dot(t.seen.near, near) < 1 - 1e-6 ? t.seen.inner : t.count;
 			for (const t of tiles) stage.lay(t, inner(t));
 			if (fading) stage.lay(fading.tile, inner(fading.tile), fading.strength);
+			const more = stage.lines(look, { ...view, round: { turn, near } });
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);
@@ -255,6 +256,7 @@ export function globe(
 			ctx.strokeStyle = look.colours.grid;
 			ctx.lineWidth = 1;
 			ctx.stroke();
+			return more;
 		},
 		drop: (t) => stage.drop(t)
 	};

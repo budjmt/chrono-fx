@@ -120,9 +120,11 @@ export function flatOn(stage: Stage, project: Project): Surface<Laid> {
 			stage.begin(look, palette, view);
 			for (const t of tiles) stage.lay(t, t.count);
 			if (fading) stage.lay(fading.tile, fading.tile.count, fading.strength);
+			const more = stage.lines(look, view);
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.drawImage(stage.canvas, 0, 0);
+			return more;
 		},
 		drop: (t) => stage.drop(t)
 	};

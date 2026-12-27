@@ -72,7 +72,7 @@ export interface Surface<T> {
 	paint(look: Look, scale: number, key: string, pattern?: number): Generator<void, T>;
 	/** The whole screen at once, as one tile. */
 	picture(look: Look, view: View): Generator<void, T>;
-	/** Puts tiles on the screen, each over those before it. */
+	/** Puts tiles on the screen, each over those before it; true if there is more of them to show in the next frame. */
 	put(
 		ctx: CanvasRenderingContext2D,
 		look: Look,
@@ -80,7 +80,7 @@ export interface Surface<T> {
 		tiles: Iterable<T>,
 		/** Over them, so strong: one that fades. */
 		fading?: { tile: T; strength: number }
-	): void;
+	): boolean | void;
 	drop(tile: T): void;
 	/** All of its tiles have been let go. */
 	clear?(): void;
@@ -197,6 +197,8 @@ export class Tiles<T> {
 	/** What the last picture's dots and bands are drawn for, whatever the year. */
 	#pattern: number | undefined;
 	#jumps = false;
+	/** The surface has more to show of the same. */
+	#more = false;
 
 	constructor(readonly surface: Surface<T>) {}
 
@@ -279,9 +281,9 @@ export class Tiles<T> {
 			this.#views = [{ ...view, at: now }];
 			this.#drawn = this.#fade = undefined;
 			this.#front = this.#picture;
-			surface.put(ctx, look, view, [step.value]);
+			this.#more = !!surface.put(ctx, look, view, [step.value]);
 			names();
-			ctx.canvas.dataset.settled = 'true';
+			ctx.canvas.dataset.settled = String(!this.#more);
 			return (last.busy = true);
 		}
 		this.#look = look;
@@ -439,6 +441,7 @@ export class Tiles<T> {
 		// Nothing of it has changed: all the time is for tiles.
 		const same =
 			drawn &&
+			!this.#more &&
 			!fading &&
 			!drawn.fading &&
 			drawn.of === of &&
@@ -461,7 +464,7 @@ export class Tiles<T> {
 					...(alone && shown.scale !== view.scale ? [alone.tile] : [...others, ...over])
 				];
 			}
-			surface.put(ctx, look, view, tiles, fading);
+			this.#more = !!surface.put(ctx, look, view, tiles, fading);
 			names();
 		}
 		for (const p of this.#late)
@@ -469,7 +472,7 @@ export class Tiles<T> {
 				surface.drop(p.tile);
 				this.#late.delete(p);
 			}
-		ctx.canvas.dataset.settled = String((still || (whole && !stale())) && !fading);
-		return (last.busy = more || !!fading);
+		ctx.canvas.dataset.settled = String((still || (whole && !stale())) && !fading && !this.#more);
+		return (last.busy = more || !!fading || this.#more);
 	}
 }

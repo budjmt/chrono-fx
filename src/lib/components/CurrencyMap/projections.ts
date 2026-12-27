@@ -103,9 +103,9 @@ const STRETCH = 1;
  * The date line, a hair short of it: a longitude that rounding put past 180° comes out on the other side of the
  * world, and Russia had a band across the whole Arctic.
  */
-const DATE_LINE = 180 - 1e-9;
+export const DATE_LINE = 180 - 1e-9;
 /** Mercator's poles are infinitely far away: nothing is drawn beyond this. */
-const MERCATOR_EDGE = 85.05;
+export const MERCATOR_EDGE = 85.05;
 /**
  * Borders are straight on the plate they were drawn on, but D3 joins two points by the shortest way
  * over the globe. The fewer points a level of detail keeps, the farther that way bends from the
