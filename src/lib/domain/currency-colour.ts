@@ -28,7 +28,9 @@ const COMMODITY_COLOURS: Record<string, CurrencyColour> = {
 	'X-XWT': { hue: 74, shade: 0.12, chroma: 0.6 },
 	'X-XBL': { hue: 62, shade: 0.02, chroma: 0.5 },
 	'X-XRI': { hue: 118, shade: 0.06, chroma: 0.4 },
-	'X-XSK': { hue: 8, shade: 0.03, chroma: 0.6 }
+	'X-XSK': { hue: 8, shade: 0.03, chroma: 0.6 },
+	// Lapis blue: the hue of its code is a grain's, and barley was money beside it (the user, 2026-12-26)
+	'X-XBS': { hue: 262, shade: -0.02, chroma: 0.85 }
 };
 
 /** Deterministic hue from a currency id: a line of descent's first currency has this one. */
