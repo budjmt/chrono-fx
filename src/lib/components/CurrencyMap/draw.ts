@@ -11,7 +11,8 @@ import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
 import { dashes, tilesOf, within } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
-import { spots, turnOf } from './spots.js';
+import { axes, dot } from './sphere.js';
+import { spotsBy, turnOf } from './spots.js';
 
 export interface Painted {
 	shape: Shape;
@@ -156,11 +157,9 @@ function patterned(
 	}
 	const pattern = patterns.get(key);
 	const grown = scale / 2 ** Math.round(Math.log2(scale));
-	// From a whole pixel of the screen: between two, every edge would blur and sharpen as it moved.
-	const start = (at: number) => (angle ? at : Math.round((at % (size * grown)) * ratio) / ratio);
 	pattern?.setTransform(
 		new DOMMatrix()
-			.translate(start(from[0]), start(from[1]))
+			.translate(from[0], from[1])
 			.rotate((angle * 180) / Math.PI)
 			.scale(grown * (size / Math.round(size * ratio)))
 	);
@@ -213,6 +212,29 @@ export const widthOnScreen = (shape: { area: number }, projection: GeoProjection
 
 const SPHERE: GeoPermissibleObjects = { type: 'Sphere' };
 const GRATICULE = geoGraticule10();
+/** The same in short pieces, for a part of the globe. */
+const PIECES: { lines: MultiLineString; box: Box }[] = GRATICULE.coordinates.flatMap((line) => {
+	const out = [];
+	for (let i = 0; i < line.length - 1; i += 8) {
+		const part = line.slice(i, i + 9);
+		const [xs, ys] = [part.map((p) => p[0]!), part.map((p) => p[1]!)];
+		const box: Box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+		out.push({ lines: { type: 'MultiLineString' as const, coordinates: [part] }, box });
+	}
+	return out;
+});
+const caps = new WeakMap<object, { at: [number, number]; reach: number }>();
+/** Whether some of a box is within `radius` of a place on the globe. */
+function near(of: object, [west, south, east, north]: Box, to: [number, number], radius: number) {
+	let cap = caps.get(of);
+	if (!cap) {
+		const at: [number, number] = [(west + east) / 2, (south + north) / 2];
+		const lat = Math.min(Math.max(0, south), north);
+		const edge = [south, lat, north].map((y) => geoDistance(at, [west, y]));
+		caps.set(of, (cap = { at, reach: east - west > 90 ? Math.PI : Math.max(...edge) }));
+	}
+	return geoDistance(cap.at, to) - cap.reach < radius;
+}
 const FONT = { used: '600 13px', state: '12px', today: 'italic 11px', town: '11px' };
 
 /** The scale each level of detail is traced at ahead: about the largest it is drawn at. */
@@ -293,10 +315,57 @@ function dashesOf(shape: Shape, level: number, dash: number, gap: number) {
 	return last.lines;
 }
 
+/**
+ * Gets ready what drawing a scene at a scale needs, a little at a time: true when all of it is. Each
+ * level of detail is worked out when it is first drawn, which could take several frames' time.
+ */
+export function readied(scene: Scene, kind: MapProjection, scale: number, until: number): boolean {
+	const level = levelFor((scale * Math.PI) / 180);
+	const { coast } = scene;
+	const shapes = [
+		...scene.land,
+		...scene.lakes,
+		...scene.ice,
+		...scene.states,
+		...scene.painted.map((p) => p.shape),
+		...scene.time
+	];
+	for (const s of shapes) {
+		if (kind === 'globe') s.outlineAt(level);
+		else tracedAhead(kind, level, s, () => s.outlineAt(level));
+		if (performance.now() > until) return false;
+	}
+	if (!coast) return true;
+	for (const tile of tilesOf(coast.coast(level, 'territories', 'unassigned'))) {
+		if (kind !== 'globe') tracedAhead(kind, level, tile, () => tile.lines);
+		if (performance.now() > until) return false;
+	}
+	return true;
+}
+
 /** What is on the screen, traced once: a shape is drawn as land, in its colour and as a border. */
 let traced: { key: string; paths: Map<object, Path2D> } = { key: '', paths: new Map() };
 
-export function draw(
+const widths = new Map<string, number>();
+function widthOf(ctx: CanvasRenderingContext2D, text: string): number {
+	const key = `${ctx.font} ${text}`;
+	let width = widths.get(key);
+	if (width === undefined) {
+		width = ctx.measureText(text).width;
+		// Not before the app's own font is there.
+		if (document.fonts.status === 'loaded') widths.set(key, width);
+	}
+	return width;
+}
+
+/** All of the map but its names (`drawLabels`), at once. */
+export function draw(...of: Parameters<typeof drawing>): void {
+	const steps = drawing(...of);
+	while (!steps.next().done);
+}
+
+/** The same in steps of a few milliseconds at most, so that a tile can be drawn over several frames. */
+export function* drawing(
 	ctx: CanvasRenderingContext2D,
 	projection: GeoProjection,
 	size: { width: number; height: number; ratio: number },
@@ -305,10 +374,9 @@ export function draw(
 	/** `key`: the same while the projection and the size are. */
 	options: {
 		kind: MapProjection;
-		font: string;
 		key: string;
 	}
-): void {
+): Generator<void, void> {
 	const { width, height, ratio } = size;
 	const { kind } = options;
 	const globe = kind === 'globe';
@@ -317,7 +385,7 @@ export function draw(
 	const view = globe ? viewOf(projection, width, height) : undefined;
 	const [lambda, phi] = projection.rotate();
 	/** On the globe: how far from its middle the corners of the view are, a line's width added. */
-	const across = (Math.hypot(width, height) / 2 + 5) / projection.scale();
+	const across = (Math.hypot(width, height) / 2 + 12) / projection.scale();
 	const radius = across < 1 ? Math.asin(across) : Math.PI / 2;
 	const front: [number, number] = [-lambda, -phi];
 	const [x, y] = projection.translate();
@@ -325,7 +393,8 @@ export function draw(
 	const onScreen = (of: object, box: Box) => {
 		const at = placeOf(kind, of, box);
 		const k = projection.scale();
-		const near = 5;
+		// A ring's width, or a dot's.
+		const near = 12;
 		return (
 			x + at[2] * k > -near &&
 			x + at[0] * k < width + near &&
@@ -348,8 +417,7 @@ export function draw(
 		if (!path) {
 			paths.set(of, (path = new Path2D()));
 			if (!globe) path.addPath(tracedAhead(kind, level, of, what), placed);
-			else if (of === SPHERE || of === GRATICULE)
-				geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
+			else if (of === SPHERE) geoPath(projection, onPath(path))(of as GeoPermissibleObjects);
 			else {
 				const object = what();
 				if (object)
@@ -382,6 +450,11 @@ export function draw(
 		else ctx.stroke();
 	};
 
+	for (const s of [...scene.land, ...scene.states, ...scene.time, ...scene.lakes, ...scene.ice])
+		if (seen(s)) {
+			outlineOf(s);
+			yield;
+		}
 	ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 	ctx.clearRect(0, 0, width, height);
 	ctx.lineJoin = 'round';
@@ -392,28 +465,75 @@ export function draw(
 	ctx.globalCompositeOperation = 'source-atop';
 	ctx.fillStyle = colours.state;
 	ctx.fill(together(scene.states));
+	yield;
 
 	/** The dots of an area on the globe, seen from the side towards its edge. */
-	const spotted = (shape: Shape, fills: string[]) => {
+	function* spotted(shape: Shape, fills: string[]): Generator<void, void> {
 		const dots = fills.map(() => new Path2D());
 		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
 		const large = (SPOT * projection.scale()) / sparse;
-		for (const { at: place, turn } of spots(
-			shape.centre,
-			shape.reach,
-			front,
-			radius,
-			APART / sparse
-		)) {
-			const at = projection(place)!;
-			const [dx, dy] = [at[0] - x, at[1] - y];
-			const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
-			const angle = Math.atan2(dy, dx);
-			const all = dots[((turn % fills.length) + fills.length) % fills.length]!;
-			all.moveTo(at[0] + large * flat * Math.cos(angle), at[1] + large * flat * Math.sin(angle));
-			all.ellipse(at[0], at[1], large * flat, large, angle, 0, 2 * Math.PI);
+		for (const some of spotsBy(shape.centre, shape.reach, front, radius, APART / sparse)) {
+			for (const { at: place, turn } of some) {
+				const at = projection(place)!;
+				const [dx, dy] = [at[0] - x, at[1] - y];
+				const flat = Math.sqrt(Math.max(0, 1 - (dx * dx + dy * dy) / projection.scale() ** 2));
+				const angle = Math.atan2(dy, dx);
+				const all = dots[((turn % fills.length) + fills.length) % fills.length]!;
+				all.moveTo(at[0] + large * flat * Math.cos(angle), at[1] + large * flat * Math.sin(angle));
+				all.ellipse(at[0], at[1], large * flat, large, angle, 0, 2 * Math.PI);
+			}
+			yield;
 		}
 		dots.forEach((path, i) => {
+			ctx.fillStyle = fills[i]!;
+			ctx.fill(path);
+		});
+	}
+	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
+	const banded = (shape: Shape, fills: string[]) => {
+		const sparse = 2 ** Math.round(Math.log2(projection.scale()));
+		const wide = BAND / Math.SQRT2 / sparse;
+		const edge = EDGE / Math.SQRT2 / sparse;
+		const seenFrom = axes(projection.rotate());
+		const eye = seenFrom.near;
+		// Counted from the area's middle to its north east, and each drawn along the third way.
+		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
+		const add = (a: number[], b: number[], m: number) =>
+			a.map((v, i) => (v + m * b[i]!) * Math.SQRT1_2) as [number, number, number];
+		const [across, along] = [add(right, up, 1), add(right, up, -1)];
+		const here = Math.asin(Math.max(-1, Math.min(1, dot(eye, across))));
+		const turn = Math.atan2(dot(eye, along), dot(eye, middle));
+		const least = Math.cos(Math.abs(here) + radius);
+		const span = radius < 0.8 && least > 0.1 ? Math.min(Math.PI, (1.5 * radius) / least) : Math.PI;
+		const steps = Math.max(4, Math.ceil(span / 0.05));
+		const from = Math.floor(Math.max(here - radius, -shape.reach) / wide);
+		const to = Math.ceil(Math.min(here + radius, shape.reach) / wide);
+		const point = (path: Path2D, s: number, t: number, first: boolean) => {
+			const p = [0, 1, 2].map(
+				(k) =>
+					Math.sin(s) * across[k]! +
+					Math.cos(s) * (Math.cos(t) * middle[k]! + Math.sin(t) * along[k]!)
+			) as [number, number, number];
+			let [px, py] = [dot(p, seenFrom.right), dot(p, seenFrom.up)];
+			if (dot(p, eye) < 0) {
+				// Behind the globe: to its edge.
+				const far = Math.hypot(px, py) || 1;
+				[px, py] = [px / far, py / far];
+			}
+			const at = [x + px * projection.scale(), y - py * projection.scale()] as const;
+			if (first) path.moveTo(...at);
+			else path.lineTo(...at);
+		};
+		const bands = fills.map(() => new Path2D());
+		for (let i = from; i < to; i++) {
+			const path = bands[((i % fills.length) + fills.length) % fills.length]!;
+			for (let j = -steps; j <= steps; j++)
+				point(path, i * wide, turn + (j / steps) * span, j === -steps);
+			for (let j = steps; j >= -steps; j--)
+				point(path, (i + 1) * wide - edge, turn + (j / steps) * span, false);
+			path.closePath();
+		}
+		bands.forEach((path, i) => {
 			ctx.fillStyle = fills[i]!;
 			ctx.fill(path);
 		});
@@ -454,7 +574,14 @@ export function draw(
 			ctx.globalAlpha = 1;
 			ctx.save();
 			ctx.clip(path);
-			spotted(shape, fills);
+			yield* spotted(shape, fills);
+			ctx.restore();
+		} else if (globe && fills.length > 1) {
+			ctx.fillStyle = colours.halo;
+			ctx.fill(path);
+			ctx.save();
+			ctx.clip(path);
+			banded(shape, fills);
 			ctx.restore();
 		} else {
 			ctx.fillStyle = fill();
@@ -468,6 +595,7 @@ export function draw(
 			const at = projection(shape.centre);
 			if (at) dots.push([at, fill]);
 		}
+		yield;
 	}
 	if (scene.time.length)
 		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);
@@ -477,14 +605,18 @@ export function draw(
 	const shoreBy = (shape?: Shape): Path2D[] => {
 		if (!coast) return [];
 		const whole = coast.coast(level, 'territories', 'unassigned');
-		if (globe) return [pathOf(coast, () => whole)];
 		const all: Path2D[] = [];
 		for (const tile of tilesOf(whole))
-			if ((!shape || shape.meets(tile.box)) && onScreen(tile, tile.box))
+			if (
+				(!shape || shape.meets(tile.box)) &&
+				(globe ? near(tile, tile.box, front, radius) : onScreen(tile, tile.box))
+			)
 				all.push(pathOf(tile, () => tile.lines));
 		return all;
 	};
+	yield;
 	const shore = shoreBy();
+	yield;
 	if (chosen) {
 		const path = outlineOf(chosen);
 		line(path, colours.chosen, 2.2);
@@ -499,16 +631,23 @@ export function draw(
 		}
 	}
 
+	yield;
 	// The lakes are taken out of the land, with any border across them, and the sea shows through.
 	ctx.globalCompositeOperation = 'destination-out';
 	ctx.fillStyle = colours.text;
 	ctx.fill(lakes);
 	ctx.globalCompositeOperation = 'destination-over';
-	line(
-		pathOf(GRATICULE, () => GRATICULE),
-		colours.grid,
-		0.5
-	);
+	if (globe) {
+		const all = new Path2D();
+		for (const piece of PIECES)
+			if (near(piece, piece.box, front, radius)) all.addPath(pathOf(piece, () => piece.lines));
+		line(all, colours.grid, 0.5);
+	} else
+		line(
+			pathOf(GRATICULE, () => GRATICULE),
+			colours.grid,
+			0.5
+		);
 	ctx.fillStyle = colours.ice;
 	ctx.globalAlpha = scene.iceKnown ? 1 : 0.5;
 	ctx.fill(together(scene.ice));
@@ -516,6 +655,7 @@ export function draw(
 	ctx.fillStyle = colours.sea;
 	ctx.fill(pathOf(SPHERE, () => SPHERE));
 	ctx.globalCompositeOperation = 'source-over';
+	yield;
 	// The world's own edge: the ice was hard to tell from the page around it.
 	line(
 		pathOf(SPHERE, () => SPHERE),
@@ -524,8 +664,10 @@ export function draw(
 	);
 	const edge = scene.time.length ? colours.time : colours.grid;
 	for (const path of shore) line(path, edge, 0.7);
+	yield;
 	line(lakes, edge, 0.7);
 
+	yield;
 	if (scene.today.length) line(dashed(scene.today, 5, 3), colours.today, 1);
 	const ring = (at: [number, number], radius: number, colour: string, thickness: number) => {
 		ctx.beginPath();
@@ -555,7 +697,24 @@ export function draw(
 	// Too small for its outline to show that it is chosen.
 	const small = chosen && isDot(chosen, projection) && middle(chosen);
 	if (small) ring(small, RING + 3.5, colours.chosen, 2.2);
+}
 
+/** The names, over a map drawn before, each in its own size. */
+export function drawLabels(
+	ctx: CanvasRenderingContext2D,
+	projection: GeoProjection,
+	{ width, height }: { width: number; height: number },
+	scene: Scene,
+	colours: Colours,
+	options: { kind: MapProjection; font: string }
+): void {
+	const globe = options.kind === 'globe';
+	ctx.lineJoin = 'round';
+	const line = (colour: string, thickness: number) => {
+		ctx.strokeStyle = colour;
+		ctx.lineWidth = thickness;
+		ctx.stroke();
+	};
 	// Names, the most telling first; one that would cover another is left out.
 	const taken: [number, number, number, number][] = [];
 	ctx.textAlign = 'center';
@@ -566,7 +725,7 @@ export function draw(
 		const [x, y] = [point[0], point[1] - (kind === 'town' ? 7 : 0)];
 		if (x < 0 || y < 0 || x > width || y > height) continue;
 		ctx.font = `${FONT[kind]} ${options.font}`;
-		const half = ctx.measureText(text).width / 2;
+		const half = widthOf(ctx, text) / 2;
 		if (area !== undefined) {
 			const room = widthOnScreen({ area }, projection);
 			if (room < (kind === 'used' ? 0.5 : 1.1) * half) continue;
@@ -580,7 +739,7 @@ export function draw(
 			ctx.arc(point[0], point[1], 2.4, 0, 2 * Math.PI);
 			ctx.fillStyle = colours.text;
 			ctx.fill();
-			line(undefined, colours.halo, 1);
+			line(colours.halo, 1);
 		}
 		ctx.strokeStyle = colours.halo;
 		ctx.lineWidth = 3;

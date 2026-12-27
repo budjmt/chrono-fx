@@ -19,8 +19,21 @@
 	import { onMount, untrack } from 'svelte';
 	import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 	import type { Shape } from './borders.js';
-	import { DOT, draw, facing, isDot, isRing, RING, type Colours, type Scene } from './draw.js';
+	import {
+		DOT,
+		draw,
+		drawLabels,
+		facing,
+		isDot,
+		isRing,
+		RING,
+		type Colours,
+		type Scene
+	} from './draw.js';
 	import { PROJECTIONS, uncut } from './projections.js';
+	import { flat } from './flat.js';
+	import { globe as onGlobe } from './globe.js';
+	import { Tiles, type Look, type View } from './tiles.js';
 	import { turned, type Turn } from './turn.js';
 
 	/**
@@ -82,13 +95,42 @@
 		return { scale: p.scale(), translate: p.translate() };
 	});
 
+	/** Where the middle of a flat map is, on a whole pixel: between two, all of it would blur as it moved. */
+	const middleOf = (): [number, number] => {
+		const { k, x, y } = transform;
+		const whole = (v: number) => Math.round(v * size.ratio) / size.ratio;
+		return [whole(base.translate[0] * k + x), whole(base.translate[1] * k + y)];
+	};
+	const at = (scale: number, x: number, y: number) =>
+		PROJECTIONS.find((p) => p.id === kind)!
+			.make()
+			.scale(scale)
+			.translate([x, y])
+			.precision(0.5);
+	const flatTiles = new Tiles(flat(at));
+	let sphere: ReturnType<typeof onGlobe>;
+	let globeTiles: Tiles<never> | undefined;
+	/** The tiles of the kind of map on show; none for a globe without WebGL. */
+	function tilesNow(): Pick<Tiles<never>, 'frame'> | undefined {
+		if (!globe) {
+			globeTiles?.clear();
+			return flatTiles;
+		}
+		flatTiles.clear();
+		if (!globeTiles) {
+			sphere = onGlobe((scale, x, y, turn) => at(scale, x, y).rotate(turn));
+			globeTiles = sphere && (new Tiles(sphere) as unknown as Tiles<never>);
+		}
+		return sphere?.lost() ? undefined : globeTiles;
+	}
+
 	function projectionNow(): GeoProjection {
 		const p = PROJECTIONS.find((x) => x.id === kind)!.make();
-		const { k, x, y } = transform;
+		const { k } = transform;
 		p.scale(base.scale * k).precision(0.5);
 		if (globe) p.translate(base.translate).rotate(rotation);
 		else {
-			p.translate([base.translate[0] * k + x, base.translate[1] * k + y]);
+			p.translate(middleOf());
 			uncut(p);
 		}
 		return p.clipExtent([
@@ -112,20 +154,42 @@
 	 * What to draw in the next frame. A frame that is asked for is kept, not put off: an animated zoom
 	 * changes the view at the start of every frame, and nothing was drawn until it had ended.
 	 */
-	let next: (() => void) | undefined;
+	let next: ((now: number) => boolean) | undefined;
 	let frame = 0;
+	function run(now: number) {
+		frame = 0;
+		// Tiles are left to draw: again in the next.
+		if (next?.(now)) frame = requestAnimationFrame(run);
+	}
 	$effect(() => {
 		const ctx = canvas?.getContext('2d');
 		if (!ctx || !size.width || !colours) return;
 		const [p, s, c, d] = [projectionNow(), scene, colours, size];
 		const font = getComputedStyle(canvas!).fontFamily;
+		const [x, y] = globe ? base.translate : middleOf();
+		const view: View = {
+			scale: base.scale * transform.k,
+			home: base.scale,
+			x,
+			y,
+			turn: globe ? rotation : [0, 0, 0]
+		};
+		const look: Look = { kind, scene: s, colours: c, font, ...d };
 		const key = [kind, transform, ...rotation, d.width, d.height].join();
-		const options = { kind, font, key };
-		next = () => draw(ctx, p, d, s, c, options);
-		frame ||= requestAnimationFrame(() => {
-			frame = 0;
-			next?.();
-		});
+		next = (now) => {
+			const names = () => {
+				ctx.setTransform(d.ratio, 0, 0, d.ratio, 0, 0);
+				drawLabels(ctx, p, d, s, c, look);
+			};
+			const tiles = tilesNow();
+			if (tiles) return tiles.frame(ctx, view, look, now, names);
+			draw(ctx, p, d, s, c, { kind: look.kind, key });
+			names();
+			ctx.canvas.dataset.settled = 'true';
+			return false;
+		};
+		ctx.canvas.dataset.settled = 'false';
+		frame ||= requestAnimationFrame(run);
 	});
 
 	// ── Moving ───────────────────────────────────────────────────────────────
@@ -360,6 +424,8 @@
 			still.removeEventListener('change', calm);
 			cancelAnimationFrame(asked);
 			cancelAnimationFrame(frame);
+			flatTiles.clear();
+			sphere?.end();
 		};
 	});
 

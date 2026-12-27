@@ -38,7 +38,7 @@ async function still(map: Locator) {
 		.poll(
 			async () => {
 				const now = await drawn(map);
-				const same = now === last;
+				const same = now === last && (await map.getAttribute('data-settled')) === 'true';
 				last = now;
 				return same;
 			},
