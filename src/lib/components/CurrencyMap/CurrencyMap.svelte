@@ -994,7 +994,10 @@
 	.views {
 		grid-area: views;
 		display: flex;
+		/* What it shows goes under the buttons where large text leaves it no room beside them. */
+		flex-wrap: wrap;
 		align-items: center;
+		row-gap: 0.3rem;
 		padding-bottom: 0.6rem;
 	}
 	.views button {
@@ -1010,8 +1013,12 @@
 		background: var(--ink);
 		color: var(--ink-contrast);
 	}
+	.views button:last-of-type {
+		margin-right: 0.8rem;
+	}
 	.views .hint {
-		margin-left: 0.8rem;
+		flex: 1 1 8rem;
+		min-width: 0;
 	}
 	[hidden] {
 		display: none;

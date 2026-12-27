@@ -585,3 +585,16 @@ test('the list has the money of the place tapped, and leads to its details @mobi
 	await expect(page.getByRole('dialog').getByText('Australian Dollar').first()).toBeVisible();
 	await expect(dialog).toBeHidden();
 });
+
+test('what the view shows is all there in large text on a small phone', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 780 });
+	const { dialog } = await openMap(page);
+	await page.addStyleTag({ content: 'html { font-size: 150% !important }' });
+	const views = dialog.getByRole('group', { name: 'View' });
+	const hint = views.getByText('Where currencies were used in one year');
+	const [box, whole] = [(await hint.boundingBox())!, (await views.boundingBox())!];
+	expect(box.x + box.width).toBeLessThanOrEqual(whole.x + whole.width + 1);
+	// Beside the buttons there was room for a word to a line, and not for all of it.
+	expect(await hint.evaluate((e) => e.scrollWidth <= e.clientWidth || !e.clientWidth)).toBe(true);
+	expect(box.width).toBeGreaterThan(whole.width / 2);
+});
