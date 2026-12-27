@@ -1,11 +1,11 @@
 import { geoDistance, geoOrthographic } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
 import type { Scene } from './draw.js';
-import { needed } from './flat.js';
+import { flat, needed } from './flat.js';
 import { around } from './globe.js';
 import { traceNear } from './pieces.js';
 import { axes, dot, vector } from './sphere.js';
-import { ahead, alike } from './tiles.js';
+import { ahead, alike, type Look, type View } from './tiles.js';
 
 describe('the tiles of a flat map', () => {
 	const size = { width: 800, height: 600, ratio: 2 };
@@ -32,6 +32,20 @@ it('draws a zoom where it will be, as far along as its scale', () => {
 	expect(to.x / to.scale).toBeCloseTo(2);
 	// Never smaller than the whole world.
 	expect(ahead(view(at(120, 0, 0)), view(at(105, 0, 16)), 100).scale).toBe(100);
+});
+
+it('knows whether a picture has all that a view shows, so that none is stretched at the edges alone', () => {
+	const { shows, wider } = flat(() => undefined as never);
+	const look = { width: 800, height: 600, ratio: 2 } as unknown as Look;
+	const view: View = { scale: 1000, home: 100, x: 200, y: -300, turn: [0, 0, 0] };
+	const out = wider(view, 500, look);
+	expect(shows(out, view, look)).toBe(true);
+	expect(shows(view, out, look)).toBe(false);
+	// Moved by more than it has to spare.
+	expect(shows(out, { ...view, x: 200 + 390 }, look)).toBe(true);
+	expect(shows(out, { ...view, x: 200 + 410 }, look)).toBe(false);
+	// The whole world, whatever is around it.
+	expect(shows({ ...view, scale: 100 }, view, look)).toBe(true);
 });
 
 describe('the tiles of the globe', () => {

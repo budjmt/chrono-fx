@@ -16,12 +16,19 @@ const PARTS = 8;
 const FINER = 1.6;
 /** Tiles overlap by this much, or gaps would show between them. */
 const OVER = 1;
+/**
+ * How far from its middle, in radians, a picture is of use once the globe is turned: at the edge a
+ * few pixels hold a whole country, and were smeared over it.
+ */
+const CLEAR = 1.1;
 const RAD = Math.PI / 180;
 
 export interface GlobeTile {
 	texture: WebGLTexture;
 	corners: WebGLBuffer;
 	count: number;
+	/** Of a picture: how it was turned, and how many of the triangles are clear of the globe's edge. */
+	seen?: { near: Vector; inner: number };
 }
 
 interface Cell {
@@ -192,6 +199,30 @@ export function globe(
 			const radius = Math.asin(Math.min(0.9, across)) - (1.5 * SIDE) / view.scale;
 			return radius > 0 ? around(view.scale, front(view), radius) : [];
 		},
+		shows(of, view, { width, height }) {
+			const [then, now] = [axes(of.turn), axes(view.turn)];
+			// Little of the globe's edge can be made out, and the whole world's tiles have that.
+			const small = view.scale < 2.2 * view.home;
+			for (let i = 0; i <= 6; i++)
+				for (let j = 0; j <= 6; j++) {
+					const a = ((i / 6) * width - view.x) / view.scale;
+					const b = (view.y - (j / 6) * height) / view.scale;
+					const c = 1 - a * a - b * b;
+					if (c <= 0) continue;
+					const place = [0, 1, 2].map(
+						(k) => a * now.right[k]! + b * now.up[k]! + Math.sqrt(c) * now.near[k]!
+					) as Vector;
+					if (dot(place, then.near) < Math.cos(CLEAR)) {
+						if (small) continue;
+						return false;
+					}
+					const x = of.x + dot(place, then.right) * of.scale;
+					const y = of.y - dot(place, then.up) * of.scale;
+					if (x < -1 || y < -1 || x > width + 1 || y > height + 1) return false;
+				}
+			return true;
+		},
+		wider: (view, scale) => ({ ...view, scale }),
 		all: (scale) => around(scale, [0, 0], Math.PI),
 		paint(look, scale, key) {
 			const c = cell(scale, key);
@@ -211,7 +242,7 @@ export function globe(
 			) as [number, number];
 			return tile(look, scale, to, half, corners, seen, look.ratio * FINER);
 		},
-		picture(look, view) {
+		*picture(look, view) {
 			const seen = axes(view.turn);
 			const far = reach(look, view.scale);
 			// Rings round the middle of the screen, closer together towards the globe's edge.
@@ -223,7 +254,7 @@ export function globe(
 					(k) => x * seen.right[k]! + y * seen.up[k]! + z * seen.near[k]!
 				) as Vector;
 			});
-			return tile(
+			const made = yield* tile(
 				look,
 				view.scale,
 				view.turn,
@@ -232,6 +263,9 @@ export function globe(
 				seen,
 				look.ratio
 			);
+			let inner = 0;
+			while (inner < rings && far * (1 - (1 - (inner + 1) / rings) ** 1.5) < CLEAR) inner++;
+			return { ...made, seen: { near: seen.near, inner: (made.count / rings) * inner } };
 		},
 		put(ctx, look, view, tiles) {
 			const [width, height] = [ctx.canvas.width, ctx.canvas.height];
@@ -253,7 +287,8 @@ export function globe(
 				gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
 				gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
 				gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
-				gl.drawArrays(gl.TRIANGLES, 0, t.count);
+				const turned = t.seen && dot(t.seen.near, near) < 1 - 1e-6;
+				gl.drawArrays(gl.TRIANGLES, 0, turned ? t.seen!.inner : t.count);
 			}
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, width, height);

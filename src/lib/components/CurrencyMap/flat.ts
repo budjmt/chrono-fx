@@ -67,6 +67,18 @@ export function flat(
 	return {
 		needed,
 		inside: (view, look) => needed(view, view.scale, look, -1),
+		shows(of, view, { width, height }) {
+			// The whole world: around it is nothing.
+			if (of.scale <= view.home * 1.001) return true;
+			const f = view.scale / of.scale;
+			const [x, y] = [view.x - of.x * f, view.y - of.y * f];
+			return x <= 1 && y <= 1 && x + width * f >= width - 1 && y + height * f >= height - 1;
+		},
+		wider(view, scale, { width, height }) {
+			const f = scale / view.scale;
+			const [x, y] = [width / 2, height / 2];
+			return { ...view, scale, x: x + (view.x - x) * f, y: y + (view.y - y) * f };
+		},
 		all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look),
 		paint(look, scale, key) {
 			const [i, j] = key.split(' ').map(Number) as [number, number];

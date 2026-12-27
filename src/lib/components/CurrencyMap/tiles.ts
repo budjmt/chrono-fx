@@ -9,7 +9,7 @@ import { readied, type Colours, type Scene } from './draw.js';
 import type { Turn } from './turn.js';
 
 /** Tiles kept of one drawing: some screens' worth. */
-const MOST = 110;
+const MOST = 80;
 /** A frame that took longer than this, in milliseconds, had too much in it. */
 const LONG = 21;
 /** How long the view stays the same, in milliseconds, before the map counts as still. */
@@ -18,6 +18,14 @@ const REST = 30;
 const STILL = 13;
 /** And while what is on the screen isn't sharp yet. */
 const SHARPEN = 40;
+
+/**
+ * Pictures of wider views are kept, each this much wider than the next: zooming out shows more at the
+ * edges than the last picture has, and one of them is there to show instead.
+ */
+const WIDER = 1.6;
+/** How many are kept. */
+const KEPT = 6;
 
 export interface View {
 	scale: number;
@@ -44,6 +52,10 @@ export interface Surface<T> {
 	needed(view: View, scale: number, look: Look, around: number): string[];
 	/** Those that a picture of a view, at the same scale, shows all of. */
 	inside(view: View, look: Look): string[];
+	/** Whether a picture of one view has all that another shows. */
+	shows(of: View, view: View, look: Look): boolean;
+	/** The view zoomed out to a scale, around the middle of the screen. */
+	wider(view: View, scale: number, look: Look): View;
 	/** Those of the whole world. */
 	all(scale: number, look: Look): string[];
 	/** In steps of a few milliseconds. */
@@ -86,7 +98,8 @@ const sameView = (a: View, b: View) =>
 export function ahead(from: View & { at: number }, to: View & { at: number }, takes: number): View {
 	const speed = Math.log(to.scale / from.scale) / Math.max(1, to.at - from.at);
 	if (!speed) return to;
-	const by = Math.max(-1, Math.min(0.7, speed * takes * (speed > 0 ? 0.5 : 1)));
+	// Zooming out, on to where it will be when the next one is done: until then this has to be enough.
+	const by = Math.max(-0.7, Math.min(0.7, speed * takes * (speed > 0 ? 0.5 : 2)));
 	const scale = Math.max(to.home, to.scale * Math.exp(by));
 	const far = (scale - to.scale) / (to.scale - from.scale);
 	const on = (a: number, b: number) => b + (b - a) * far;
@@ -99,10 +112,25 @@ export function ahead(from: View & { at: number }, to: View & { at: number }, ta
 	};
 }
 
+interface Picture<T> {
+	tile: T;
+	view: View;
+}
+
+/** How far a picture is from the scale it is shown at: stretched, it is worse than made smaller. */
+export function stretch(of: View, view: View): number {
+	const by = Math.log(view.scale / of.scale);
+	return by > 0 ? by : -0.6 * by;
+}
+
 export class Tiles<T> {
 	#look: Look | undefined;
 	/** The whole screen, as it was at some view. */
-	#picture: { tile: T; view: View } | undefined;
+	#picture: Picture<T> | undefined;
+	/** That one, and others of other scales. */
+	#pictures: Picture<T>[] = [];
+	/** One of a wider view that is being drawn, for when it is zoomed out. */
+	#wider: { view: View; steps: Generator<void, T> } | undefined;
 	/** What is to replace that. */
 	#taking: { view: View; steps: Generator<void, T>; from: number } | undefined;
 	/** How long one takes, of late, over the frames it is drawn in. */
@@ -118,7 +146,7 @@ export class Tiles<T> {
 	/** The tile being drawn. */
 	#begun: { of: Drawing<T>; key: string; steps: Generator<void, T> } | undefined;
 	/** How long a frame may draw for while the map moves, in milliseconds. */
-	#pace = 6;
+	#pace = 8;
 	/** The levels of detail whose outlines are ready. */
 	#ready = new Set<number>();
 	#last = { now: 0, busy: false };
@@ -133,8 +161,9 @@ export class Tiles<T> {
 	clear() {
 		this.#clear(this.#shown);
 		this.#clear(this.#world);
-		if (this.#picture) this.surface.drop(this.#picture.tile);
-		this.#picture = this.#taking = this.#look = this.#begun = this.#drawn = undefined;
+		for (const { tile } of this.#pictures) this.surface.drop(tile);
+		this.#pictures = [];
+		this.#picture = this.#taking = this.#wider = this.#look = this.#begun = this.#drawn = undefined;
 		this.#views = [];
 	}
 	/** The next view is somewhere else at once, not on the way there: it is drawn at once too. */
@@ -142,10 +171,26 @@ export class Tiles<T> {
 		this.#jumps = true;
 	}
 
+	/** Keeps a picture, in place of any at about its scale; of too many, the one farthest off goes. */
+	#keep(picture: Picture<T>) {
+		const off = (p: Picture<T>) => Math.abs(Math.log(p.view.scale / picture.view.scale));
+		const others = this.#pictures.filter((p) => p !== this.#picture || picture === p);
+		const gone = new Set(others.filter((p) => off(p) < Math.log(WIDER) / 2));
+		const left = this.#pictures.filter((p) => !gone.has(p));
+		if (left.length >= KEPT) {
+			const far = left
+				.filter((p) => p !== this.#picture)
+				.reduce((a, b) => (off(b) > off(a) ? b : a));
+			gone.add(far);
+		}
+		for (const p of gone) this.surface.drop(p.tile);
+		this.#pictures = [...this.#pictures.filter((p) => !gone.has(p)), picture];
+	}
+
 	#took(tile: T, view: View) {
-		if (this.#picture) this.surface.drop(this.#picture.tile);
 		this.#picture = { tile, view };
 		this.#taking = undefined;
+		this.#keep(this.#picture);
 		if (this.#shown.scale === view.scale) return;
 		this.#clear(this.#shown);
 		this.#shown = { scale: view.scale, tiles: new Map() };
@@ -187,7 +232,8 @@ export class Tiles<T> {
 		}
 		this.#look = look;
 		if (last.busy && took < 1000) {
-			if (took > LONG) this.#pace = Math.max(2, this.#pace - 2);
+			// Not to nothing: on a slow phone, where a frame is long anyway, no picture would ever be done.
+			if (took > LONG) this.#pace = Math.max(7, this.#pace - 1);
 			else if (this.#pace < 10) this.#pace += 0.5;
 		}
 		const views = this.#views;
@@ -257,6 +303,36 @@ export class Tiles<T> {
 			this.#took(step.value, of);
 			break;
 		}
+		/** Draws the wider views that aren't there; true if there is more to do. */
+		const widen = () => {
+			// The nearest first; the whole world's tiles are enough for the widest.
+			for (let n = 1; n < KEPT; n++) {
+				const scale = view.scale / WIDER ** n;
+				if (scale < view.home * 1.25) break;
+				const to = surface.wider(view, scale, look);
+				// Half of the way to the next is what it has to be enough for.
+				const enough = surface.wider(view, scale * Math.sqrt(WIDER), look);
+				if (
+					this.#pictures.some(
+						(p) =>
+							Math.abs(Math.log(p.view.scale / scale)) < Math.log(WIDER) / 2 &&
+							surface.shows(p.view, enough, look)
+					)
+				)
+					continue;
+				if (!this.#wider || !surface.shows(this.#wider.view, enough, look))
+					this.#wider = { view: to, steps: surface.picture(look, to) };
+				while (room()) {
+					const step = this.#wider.steps.next();
+					if (!step.done) continue;
+					this.#keep({ tile: step.value, view: this.#wider.view });
+					this.#wider = undefined;
+					break;
+				}
+				return true;
+			}
+			return false;
+		};
 		const shown = this.#shown;
 		let more = true;
 		if (stale()) {
@@ -269,6 +345,7 @@ export class Tiles<T> {
 				fill(shown, out(needed(shown))) ||
 				fill(shown, out(needed(shown, 1))) ||
 				fill(this.#world, surface.all(this.#world.scale, look)) ||
+				widen() ||
 				fill(shown, needed(shown, 1)) ||
 				// The outlines of the next level of detail, for when it is zoomed in on.
 				!outlined(view.scale * 3);
@@ -276,11 +353,16 @@ export class Tiles<T> {
 
 		const picture = this.#picture!;
 		const still = sameView(picture.view, view);
-		// Far smaller than drawn, it can't cover the screen, and there'd be no end of tiles to ask for.
-		const whole =
-			shown.scale < 4 * view.scale && needed(shown).every((key) => shown.tiles.has(key));
+		const whole = shown.scale === view.scale && needed(shown).every((key) => shown.tiles.has(key));
+		/** One that has all of the screen: two side by side, each stretched by its own, show where they meet. */
+		const alone =
+			still || whole
+				? undefined
+				: this.#pictures
+						.filter((p) => surface.shows(p.view, view, look))
+						.sort((a, b) => stretch(a.view, view) - stretch(b.view, view))[0];
 		const count = whole || still ? 0 : shown.tiles.size + this.#world.tiles.size;
-		const of = still ? picture : whole ? shown : undefined;
+		const of = still ? picture : whole ? shown : alone;
 		const drawn = this.#drawn;
 		// Nothing of it has changed: all the time is for tiles.
 		const same =
@@ -292,16 +374,20 @@ export class Tiles<T> {
 			sameView(drawn.view, view);
 		if (!same) {
 			this.#drawn = { of, count, picture, scene: look.scene, view };
-			surface.put(
-				ctx,
-				look,
-				view,
-				still
-					? [picture.tile]
-					: whole
-						? shown.tiles.values()
-						: [...this.#world.tiles.values(), picture.tile, ...shown.tiles.values()]
-			);
+			let tiles: Iterable<T>;
+			if (still) tiles = [picture.tile];
+			else if (whole) tiles = shown.tiles.values();
+			else {
+				const others = this.#pictures
+					.toSorted((a, b) => stretch(b.view, view) - stretch(a.view, view))
+					.map((p) => p.tile);
+				const over = shown.scale === view.scale ? [picture.tile, ...shown.tiles.values()] : [];
+				tiles = [
+					...this.#world.tiles.values(),
+					...(alone && shown.scale !== view.scale ? [alone.tile] : [...others, ...over])
+				];
+			}
+			surface.put(ctx, look, view, tiles);
 			names();
 		}
 		ctx.canvas.dataset.settled = String(still || (whole && !stale()));
