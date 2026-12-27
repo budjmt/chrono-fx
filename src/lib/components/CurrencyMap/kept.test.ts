@@ -5,7 +5,7 @@ import { flat, needed } from './flat.js';
 import { around } from './globe.js';
 import { traceNear } from './pieces.js';
 import { axes, dot, vector } from './sphere.js';
-import { ahead, alike, type Look, type View } from './tiles.js';
+import { ahead, alike, sharpest, type Look, type View } from './tiles.js';
 
 describe('the tiles of a flat map', () => {
 	const size = { width: 800, height: 600, ratio: 2 };
@@ -140,4 +140,12 @@ it('traces what is on the globe’s near side where its projection has it, and l
 		expect(x).toBeCloseTo(at[0], 3);
 		expect(y).toBeCloseTo(at[1], 3);
 	});
+});
+
+it('draws with all the pixels of a phone, and no more than two to a point of a large screen', () => {
+	expect(sharpest(367, 391, 3)).toBe(3);
+	expect(sharpest(1180, 820, 2)).toBe(2);
+	expect(sharpest(1180, 820, 3)).toBeCloseTo(2.08, 1);
+	expect(sharpest(2500, 1300, 3)).toBe(2);
+	expect(sharpest(2500, 1300, 1)).toBe(1);
 });

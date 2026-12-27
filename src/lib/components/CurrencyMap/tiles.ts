@@ -8,8 +8,16 @@ import { levelFor } from './borders.js';
 import { readied, type Colours, type Scene } from './draw.js';
 import type { Turn } from './turn.js';
 
-/** Tiles kept of one drawing: some screens' worth. */
+/** Pixels in a tile's worth of memory: this many tiles are kept at two pixels to a point, fewer at more. */
 const MOST = 80;
+/** The most pixels a whole screen is drawn with: a tablet's at two to a point. */
+const PIXELS = 4.2e6;
+/**
+ * How many pixels to a point the map is drawn with: all that the screen has, on a phone too, whose
+ * map is small; at two of a phone's three it was a little blurred. A large screen makes do with two.
+ */
+export const sharpest = (width: number, height: number, has: number) =>
+	Math.min(has, Math.max(2, Math.sqrt(PIXELS / (width * height))));
 /** A frame that took longer than this, in milliseconds, had too much in it. */
 const LONG = 21;
 /** How long the view stays the same, in milliseconds, before the map counts as still. */
@@ -276,10 +284,11 @@ export class Tiles<T> {
 				d.tiles.set(key, step.value);
 				this.#begun = undefined;
 			}
-			if (d.tiles.size > MOST) {
+			const most = MOST * Math.min(1, (2 / look.ratio) ** 2);
+			if (d.tiles.size > most) {
 				const wanted = new Set(keys);
 				for (const [key, tile] of d.tiles) {
-					if (d.tiles.size <= MOST) break;
+					if (d.tiles.size <= most) break;
 					if (wanted.has(key)) continue;
 					surface.drop(tile);
 					d.tiles.delete(key);

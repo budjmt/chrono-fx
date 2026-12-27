@@ -14,6 +14,8 @@ const SIDE = 192;
 const PARTS = 8;
 /** Tiles are drawn this much finer than the screen: they lie on it at any angle, and a line would blur. */
 const FINER = 1.6;
+/** But no finer than this: a phone's own pixels are fine enough, and its memory small. */
+const FINEST = 3.2;
 /** Tiles overlap by this much, or gaps would show between them. */
 const OVER = 1;
 /**
@@ -240,7 +242,15 @@ export function globe(
 			const half = [seen.right, seen.up].map((way) =>
 				Math.ceil(Math.max(...corners.map((p) => Math.abs(dot(p, way)))) * scale + 2)
 			) as [number, number];
-			return tile(look, scale, to, half, corners, seen, look.ratio * FINER);
+			return tile(
+				look,
+				scale,
+				to,
+				half,
+				corners,
+				seen,
+				Math.max(look.ratio, Math.min(FINEST, look.ratio * FINER))
+			);
 		},
 		*picture(look, view) {
 			const seen = axes(view.turn);
