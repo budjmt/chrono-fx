@@ -543,6 +543,29 @@ export const OWN_AREAS: Record<string, string[]> = {
  */
 export const NOT_DISPUTED = new Set(['B91', 'B21']);
 
+/** The states of the Holy Roman Empire's German lands, 1352–1756, each in the years it is drawn. */
+const GERMAN_STATES: [id: string, from: Year, to: Year][] = [
+	['Holy Roman Empire Minor States', 1260, 1806],
+	['Holy Roman Empire', 1619, 1621],
+	['Duchy of Bavaria', 1352, 1751],
+	['Margraviate of Brandenburg', 1385, 1414],
+	['Electorate of Brandenburg', 1422, 1618],
+	['Brandenburg-Prussia', 1619, 1701],
+	['Kingdom of Prussia', 1702, 1756],
+	['Electorate of Saxony', 1363, 1699],
+	['House of Ascania', 1344, 1486],
+	['Electorate of Trier', 1333, 1618],
+	['Electorate of Hanover', 1709, 1756]
+];
+/** Somewhere within each of them, in the years given. */
+const inGermany = (first: Year, last: Year): [ShapeRef, Year, Year, true][] =>
+	GERMAN_STATES.filter(([, from, to]) => from <= last && to >= first).map(([id, from, to]) => [
+		`h:${id}`,
+		Math.max(from, first),
+		Math.min(to, last),
+		true
+	]);
+
 /**
  * Areas to add to a currency's: in years its list of countries doesn't cover, or where a part of a
  * country has other money besides. `approximate`: somewhere within them.
@@ -551,6 +574,31 @@ export const ALSO: Record<
 	CurrencyId,
 	[ShapeRef, from: Year, to: Year | null, approximate?: true][]
 > = {
+	// Money already known in more of the states that used it. The evidence is in
+	// docs/research/m0-data-sources.md, "Known money in more states".
+	'X-PTR': [
+		['h:Portuguese Empire', 1619, 1621, true],
+		['h:Portuguese Empire', 1640, 1823, true]
+	],
+	'X-BRS': [['h:Portuguese Empire', 1747, 1821, true]],
+	'X-XRG': [...inGermany(1354, 1626), ['h:Swiss Confederation', 1354, 1530, true]],
+	'X-DEI': [...inGermany(1566, 1750), ['h:Habsburg Monarchy', 1566, 1750, true]],
+	'X-DEN': inGermany(1667, 1750),
+	'X-DES': inGermany(1690, 1750),
+	'X-ATP': [
+		['h:House of Habsburg', 1352, 1515, true],
+		['h:Habsburg Monarchy', 1516, 1753, true]
+	],
+	'X-NPM': [['h:Tibet', 1650, 1791, true]],
+	'X-XTB': [['h:Tibet', 1763, 1793, true]],
+	'X-XRS': [['h:Visigothic Kingdom', 426, 583, true]],
+	'X-XSN': [['h:Hephthalites', 474, 560, true]],
+	'X-XLY': [['h:Achaemenid Empire', -545, -500, true]],
+	'X-INM': [
+		['h:Maratha Empire', 1718, 1819, true],
+		['h:British East India Company', 1757, 1834, true]
+	],
+	'X-IDG': [['h:Dutch East India Company', 1602, 1799, true]],
 	// Before coins (the user, 2026-12-26): silver by weight and barley, where they were the money. The
 	// evidence is in docs/research/m0-data-sources.md, "Silver and barley as money before coins".
 	'X-XBS': [
@@ -654,6 +702,8 @@ export const ALSO: Record<
 	],
 	'X-ETS': [['h:Ethiopian Empire', 1520, 1799]],
 	'X-XAH': [
+		// Counted by weight in the north, until few came after the 950s.
+		['h:Scandinavian minor kingdoms', 800, 959, true],
 		['h:Samanid Empire', 886, 999],
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
 		['h:Buyid Dynasty', 936, 1000],
@@ -669,6 +719,9 @@ export const ALSO: Record<
 		['h:Great Seljuk Empire', 1118, 1157, true]
 	],
 	'X-CNW': [
+		// Chinese coins, Japan's money from the 12th century ("Known money in more states" there).
+		['h:Heian Japan', 1150, 1187, true],
+		['h:Kamakura Shogunate', 1188, 1332, true],
 		['h:Shu Han', 224, 262],
 		['h:Eastern Wu', 236, 246, true],
 		// The Five Dynasties, and those of the Ten Kingdoms that are known to have cast coins
@@ -696,12 +749,16 @@ export const ALSO: Record<
 	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
 	'X-IEO': [[`r:${NORTHERN_IRELAND}`, 1460, 1825, true]],
 	'X-INW': [['t:BD', 1669, 1860, true]],
-	'X-MXC': (['GT', 'BZ', 'SV', 'HN', 'NI'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`t:${c}`,
-		-399,
-		1821,
-		true
-	]),
+	'X-MXC': [
+		...(['GT', 'BZ', 'SV', 'HN', 'NI'] as const).map((c): [ShapeRef, Year, Year, true] => [
+			`t:${c}`,
+			-399,
+			1821,
+			true
+		]),
+		['h:Mayan City-States', 600, 849, true],
+		['h:Later Mayan City-States', 850, 1546, true]
+	],
 	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
 	CAD: [
 		[`r:${SOUTH_ONTARIO}`, 1858, 1870, true],
@@ -1029,6 +1086,7 @@ export const ALSO: Record<
 	],
 	// British Somaliland: “the monetary unit is the Indian rupee” in 1930 (Handbook, p. 27). Eritrea: to 1 May 1942.
 	INR: [
+		['h:British East India Company', 1835, 1858, true],
 		// British Somaliland: used before the protectorate of 1887, and with it (Schuler).
 		['c:521', 1887, 1929, true],
 		// Zanzibar: legal tender by the Sultan's decree of 6 July 1863, “no other coin but Rupees” in 1878;
@@ -1254,6 +1312,16 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),
 	'X-DEO': [['t:DE', 962, null]],
+	'X-XRG': [['t:DE', 1354, null]],
+	'X-DEI': (['AT', 'CZ', 'DE'] as const).map((c) => [`t:${c}`, 1566, null]),
+	'X-DEN': [['t:DE', 1667, 1750]],
+	'X-DES': [['t:DE', 1690, 1750]],
+	'X-ATP': [['t:AT', 1352, null]],
+	'X-IDG': [['t:ID', 1602, 1799]],
+	'X-BRS': [['h:Empire of Brazil', 1747, 1821]],
+	'X-XTB': [['r:CN-XZ', 1763, 1793]],
+	'X-MXC': (['BZ', 'GT'] as const).map((c) => [`t:${c}`, 600, 1546]),
+	INR: [['h:British Raj', 1835, 1858]],
 	'X-XMA': (['ID', 'MY'] as const).map((c) => [`t:${c}`, 800, null]),
 	'X-ETS': [['r:ET-AM', 1520, 1799]],
 	CAD: [['t:CA', 1858, 1870]],

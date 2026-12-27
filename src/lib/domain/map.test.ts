@@ -75,8 +75,7 @@ describe('where currencies were used', () => {
 		const borrowed: [id: string, year: number, ref: string][] = [
 			['X-XBS', -1140, 'h:Babylonia'],
 			['X-EGB', -2100, 'h:Old Kingdom of Egypt'],
-			['X-EGR', 100, 'h:Ptolemaic Kingdom'],
-			['INR', 1840, 'h:British Raj']
+			['X-EGR', 100, 'h:Ptolemaic Kingdom']
 		];
 		for (const [id, year, ref] of borrowed) {
 			const areas = areasAt(map, id, year);
@@ -87,6 +86,16 @@ describe('where currencies were used', () => {
 		}
 		// Not for a colony, which never had the empire's borders.
 		expect(refs('X-JMC', 1700)).toEqual(['t:JM']);
+	});
+
+	it('draws old money in the states of the time, not in today’s or later ones', () => {
+		expect(refs('INR', 1840)).toEqual(['h:British East India Company']);
+		expect(refs('X-XRG', 1544)).toContain('h:Holy Roman Empire Minor States');
+		expect(refs('X-XRG', 1500)).toContain('h:Swiss Confederation');
+		for (const id of ['X-XRG', 'X-DEI', 'X-DEN', 'X-DES'])
+			for (const y of [1400, 1544, 1600, 1700]) expect(refs(id, y)).not.toContain('t:DE');
+		expect(refs('X-IDG', 1700)).toEqual(['h:Dutch East India Company']);
+		expect(refs('X-BRS', 1770)).toEqual(['h:Portuguese Empire']);
 	});
 
 	it('keeps Palestine and Western Sahara apart from the states CShapes counts them to', () => {

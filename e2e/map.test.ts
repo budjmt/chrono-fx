@@ -258,7 +258,7 @@ test('a tap finds the state of the year before today’s country @mobile', async
 	await tap(map, [9.5, 50.5]);
 	const names = dialog.getByRole('status').getByRole('strong');
 	await expect(names.first()).toHaveText('Holy Roman Empire Minor States');
-	await expect(names.filter({ hasText: 'Germany (today)' })).toBeVisible();
+	await expect(names.filter({ hasText: 'Germany (today)' })).toHaveCount(0);
 	// India's oldest coins are drawn by the states of their time, not over today's India.
 	await setYear(dialog, '300 BCE');
 	await still(map);
