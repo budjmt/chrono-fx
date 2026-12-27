@@ -379,6 +379,33 @@ test('a pencil that trembles still selects, and a drag does not', async ({ page 
 	await expect(here).toBeVisible();
 });
 
+test('two taps that are not quite at one place zoom in', async ({ page }) => {
+	const { map } = await openMap(page);
+	const scale = () => map.evaluate((c) => (c as unknown as { __zoom: { k: number } }).__zoom.k);
+	/** Taps by finger, each this far to the right and moving a little: as pointers and as touches. */
+	const taps = (...at: number[]) =>
+		map.evaluate((c, at) => {
+			const { left, top, width, height } = c.getBoundingClientRect();
+			const clientY = top + height * 0.45;
+			for (const by of at) {
+				const send = (type: 'start' | 'move' | 'end', clientX: number) => {
+					const pointer = { start: 'pointerdown', move: 'pointermove', end: 'pointerup' }[type];
+					const of = { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true };
+					c.dispatchEvent(new PointerEvent(pointer, { ...of, clientX, clientY }));
+				};
+				const x = left + width * 0.5 + by;
+				send('start', x);
+				send('move', x + 6);
+				send('end', x + 6);
+			}
+		}, at);
+	await taps(0, 120);
+	await page.waitForTimeout(700);
+	expect(await scale()).toBe(1);
+	await taps(0, 25);
+	await expect.poll(scale).toBeCloseTo(2, 5);
+});
+
 test('the map has most of a tablet’s screen', async ({ page }) => {
 	for (const [width, height] of [
 		[1180, 820],

@@ -198,9 +198,12 @@
 		.scaleExtent([1, MOST])
 		// A mouse that slips a little still clicks.
 		.clickDistance(4)
+		// Its own double tap wants the second within a few pixels of the first: `lifted` has another.
+		.tapDistance(0)
 		.filter(
 			(e: MouseEvent | TouchEvent) =>
 				!('touches' in e && magnified) &&
+				!(e.type === 'dblclick' && e.isTrusted && e.timeStamp - tapped < 700) &&
 				(!e.ctrlKey || e.type === 'wheel') &&
 				!('button' in e && e.button)
 		)
@@ -314,8 +317,15 @@
 	const TREMBLE = 10;
 	let press: { id: number; x: number; y: number; at: number } | undefined;
 	let tapped = -Infinity;
+	/**
+	 * A second tap soon after the first, and near it, zooms in there. Two taps of a finger or a pencil
+	 * are rarely at one place, and the second, being quick, moves more.
+	 */
+	const TWICE = { within: 400, near: 40, tremble: 24 };
+	let once: { x: number; y: number; at: number } | undefined;
 	function pressed(e: PointerEvent) {
 		// A second finger makes it a pinch.
+		if (!e.isPrimary) once = undefined;
 		press =
 			e.pointerType === 'mouse' || !e.isPrimary
 				? undefined
@@ -326,8 +336,22 @@
 		if (from?.id !== e.pointerId) return;
 		press = undefined;
 		if (e.timeStamp - from.at > 600) return;
-		if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > TREMBLE) return;
+		const last = once;
+		once = undefined;
+		const again =
+			!!last &&
+			from.at - last.at < TWICE.within &&
+			Math.hypot(from.x - last.x, from.y - last.y) < TWICE.near;
+		const moved = Math.hypot(e.clientX - from.x, e.clientY - from.y);
+		if (moved > (again ? TWICE.tremble : TREMBLE)) return;
 		tapped = e.timeStamp;
+		if (again && !magnified) {
+			// To d3-zoom, a double click, for which it glides. What the first tap chose stays.
+			const { clientX, clientY } = e;
+			canvas!.dispatchEvent(new MouseEvent('dblclick', { clientX, clientY }));
+			return;
+		}
+		once = { x: e.clientX, y: e.clientY, at: e.timeStamp };
 		point(e, true);
 	}
 	let asked = 0;
