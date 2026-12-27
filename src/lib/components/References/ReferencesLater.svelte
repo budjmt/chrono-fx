@@ -12,8 +12,13 @@
 
 	let Panels = $state.raw<typeof References>();
 	let opened = $state<string>();
+	const headings: Record<string, HTMLDetailsElement | undefined> = $state({});
 	const load = async () => {
-		Panels ??= (await import('./References.svelte')).default;
+		const { default: panels } = await import('./References.svelte');
+		if (Panels) return;
+		// As they are now: one opened before the page reads clicks, or just now, sends no event in time.
+		opened = HEADINGS.find(([id]) => headings[id]?.open)?.[0];
+		Panels = panels;
 	};
 	onMount(() => {
 		// A link to an entry: the panels follow it themselves once they are in.
@@ -37,11 +42,8 @@
 			class="disclosure"
 			class:sources={id === 'sources'}
 			id={id === 'sources' ? undefined : id}
-			ontoggle={(e) => {
-				if (!e.currentTarget.open) return;
-				opened = id;
-				void load();
-			}}
+			bind:this={headings[id]}
+			ontoggle={(e) => e.currentTarget.open && void load()}
 		>
 			<summary>
 				<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">

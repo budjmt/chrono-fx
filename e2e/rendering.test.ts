@@ -210,3 +210,15 @@ test.describe('rendering', () => {
 		}
 	});
 });
+
+test('a panel opened before the page is ready stays open, and fills', async ({ page }) => {
+	await stubLiveRates(page);
+	await page.route(/\.js(\?|$)/, async (route) => {
+		await new Promise((resolve) => setTimeout(resolve, 800));
+		await route.continue();
+	});
+	await page.goto('/', { waitUntil: 'commit' });
+	await page.locator('details.sources > summary').click();
+	await expect(page.locator('html')).not.toHaveAttribute('data-hydrated', 'true');
+	await expect(page.locator('details.sources .cite').nth(5)).toBeVisible({ timeout: 20_000 });
+});
