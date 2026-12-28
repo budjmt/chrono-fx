@@ -4227,6 +4227,25 @@ The derived columns are the table's rate times the app's yearly rate of the poun
 
 - **1921:** the three agree within 3%. A check from the time: Thorsteinsson (1928), pp. 41–42, read on the page images, says that "en stor Del af Valutahandelen" went past the banks "til højere Priser". At the end of 1921 the pound was "26 à 27 Kr." in Reykjavík, against 20.90
   Danish kroner: 1.27 krónur to the Danish krone at the middle (derived). The table has 24 and 1.15 for that day. So the estimate lies between the banks' par and what was paid outside them, and may still be too strong. Hence D.
+- **Newspapers, 2026-12-28.** Read on timarit.is in the user's browser, after the user had passed its captcha. The key prices were checked on the page images (marked ✓); the rest are from the site's text layer.
+
+  | Date        | In Reykjavík                                                                                        | Copenhagen (Danish kroner) | Paper                                           |
+  | ----------- | --------------------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------- |
+  | 15 Sep 1920 | 100 Danish kroner cost 105.25 krónur (telegram from Copenhagen)                                     |                            | [Heimskringla](https://timarit.is/page/2157688) |
+  | 27 Oct 1920 | Íslandsbanki's board has heard of 5 to 10% on Danish money, and thinks it too much                  |                            | [Dagur](https://timarit.is/page/2639501)        |
+  | 8 Jul 1921  | The króna is worth 80 to 90 aurar Danish                                                            |                            | [Morgunblaðið](https://timarit.is/page/1206677) |
+  | 12 Aug 1921 | Pounds said to have been sold for up to 28                                                          |                            | [Vísir](https://timarit.is/page/1123178)        |
+  | 14 Aug 1921 | Pound 26 ✓                                                                                          | 23.65 ✓                    | [Morgunblaðið](https://timarit.is/page/1206774) |
+  | 7 Oct 1921  | The banks take 10 to 20% extra                                                                      |                            | [Alþýðublaðið](https://timarit.is/page/2866)    |
+  | 12 Nov 1921 | Pound 25–26 between people, 24 at the banks; in the summer 23–24 and 22.25–22.50 ✓                  |                            | [Morgunblaðið](https://timarit.is/page/1207029) |
+  | 16 Nov 1921 | Pound 25 to 26, until lately 24; the króna sells for 77 to 80 aurar in Copenhagen                   |                            | [Morgunblaðið](https://timarit.is/page/1207039) |
+  | 13 Dec 1921 | Pound 26–27 ✓                                                                                       | 21.92; dollar 5.28½ ✓      | [Morgunblaðið](https://timarit.is/page/1207112) |
+  | 23 Feb 1922 | The finance minister: pounds "selt hjer á 26—28 kr." ✓ (the text layer has "20—28", which is wrong) |                            | [Lögrétta](https://timarit.is/page/2279215)     |
+  | 21 May 1922 | An advertisement offers 11,000 krónur for 10,000 Danish                                             |                            | [Morgunblaðið](https://timarit.is/page/1207605) |
+
+  To the dollar (**derived**): 26 ÷ 23.65 × 6.53 (Copenhagen, 8 August, [Vísir](https://timarit.is/page/1123163)) = 7.18 in August; 26.5 ÷ 21.92 × 5.285 = 6.39 in December. The estimate of 6.45 fits. **D stays:** nothing was
+  found for January to June, when the banks sold at par but sold little, and on 11 June [Alþýðublaðið](https://timarit.is/page/2467) still wrote of a discount as a proposal. The tables of rates that Vísir and Morgunblaðið print are Copenhagen's, in Danish kroner.
+
 - **1920 is not used.** The dollar makes the króna 14% weaker than the banks' par, the Danish krone only 3%. Thorsteinsson has par held "I hele Aaret 1920", with a lower rate beside it late in the year. Par stays, at C.
 - **1922–25 are not changed.** They come from the office's handbook of 1984. The table's dollar is 1–3% higher, but its pound comes to within 2% of the app's figures. For January to June 1922, SOG08010 has only the Danish krone, at 1.
 

@@ -206,7 +206,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-165](#r-165) | Somaliland’s shilling, from 1994                                                 | P3  | done       |             |                                              |
 | [R-166](#r-166) | A map of where and when each currency was used                                   | P3  | open       | Claude Code |                                              |
 | [R-168](#r-168) | Belgrade's street rates in _Borba_, July–November 1993 and February 1994         | P3  | done       | Claude Code |                                              |
-| [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | blocked    |             |                                              |
+| [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | dropped    |             |                                              |
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
@@ -7763,7 +7763,14 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-014](#r-014), 2026-12-25
   - The Althing's debates of 1921 and 1922. Its pages refuse scripts (403), but its robots.txt points automated users to an
     [XML service](https://www.althingi.is/altext/xml/), whose speech lists start with the 20th session. It was left alone, as the site had just refused.
 - **Dead ends:** skemman.is (403) and paperspast.natlib.govt.nz (bot check) were left alone; sogulegar.hagstofa.is answered 502. The Internet Archive's full-text search has nothing on the króna in 1921 but Thorsteinsson.
-- **Reviewed 2026-12-25 by Claude Code:** the table was asked for again and has the same figures; the estimate is used, as par is known to be too strong. **Status:** `blocked`: the newspapers above need someone to open them in a browser.
+- **Reviewed 2026-12-25 by Claude Code:** the table was asked for again and has the same figures; the estimate is used, as par is known to be too strong.
+
+**Newspapers read 2026-12-28 by Claude Code** (commit `R-169: …`), in the user's browser. The table is in m0-data-sources.md.
+
+- **Found:** dated prices of the pound in Reykjavík for August, November and December 1921, and the discount in September and October 1920 and in July and October 1921. They come to about 7.2 krónur to the dollar in August and 6.4 in December (derived), so 6.45 stands, and its note now says so.
+- **Not found:** any such price from January to June 1921, in a dozen searches of timarit.is. A yearly average can't be made from prices, so the figure stays an estimate at D.
+- **Not opened:** Hagskinna, p. 667 (baekur.is asks for a captcha), and _Frá floti til flots_. They could say how the estimate was reached.
+- **Status:** `dropped`: the acceptance asks for a yearly average from quotations, and half the year has none. Take it up again if a price from early 1921 turns up.
 
 <a id="r-170"></a>
 

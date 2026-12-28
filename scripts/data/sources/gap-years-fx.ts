@@ -291,6 +291,7 @@ const ICELAND_1930 = read(
  * Iceland 1921 (R-169): the central bank's historians' estimate, in Statistics Iceland's historical database. In the
  * same table the pound is 24.54 and the Danish krone 1.15, which come to 6.38 and 6.55 to the dollar through the app's
  * rates for them (derived). Its 1920 is left out: 7.32, 25.90 and 1.03, which come to 7.32, 7.10 and 6.48.
+ * Prices printed in Reykjavík from August to December 1921 bear it out (ICELAND_PAPERS); none was found before July.
  */
 const ICELAND_1921 = 6.4503;
 const ICELAND_TABLE = read(
@@ -298,6 +299,44 @@ const ICELAND_TABLE = read(
 	'https://px.hagstofa.is/pxis/pxweb/is/Sogulegar/Sogulegar__sogul_peningamal/SOG18006.px',
 	'Opinber skráning íslensku krónunnar í erlendri mynt hófst 13. júní 1922. Fyrir þann tíma er gengi hennar reiknað út frá gullgildi.'
 );
+/** What foreign money cost in Reykjavík, read on the page images on timarit.is on 2026-12-28. */
+const ICELAND_PAPERS: { label: string; cite: Citation }[] = [
+	{
+		label: 'ISJ 1921, the pound in Reykjavík in August',
+		cite: read(
+			'Morgunblaðið, 14 August 1921, p. 1, “Bankarnir og útgerðin”',
+			'https://timarit.is/page/1206774',
+			['fengið hér í Reykjavík 26 krónur fyrir hvert sterlingspund', '23 kr. 65 aur.']
+		)
+	},
+	{
+		label: 'ISJ 1921, the pound in Reykjavík in summer and November',
+		cite: read(
+			'Morgunblaðið, 12 November 1921, p. 2, “Gengismálið”',
+			'https://timarit.is/page/1207029',
+			[
+				'Nú er sölugengi pundsins hlutfallslega 25—26 kr. og 24. kr.',
+				'ca. 15—20% undirgengi á ísl. krónu (miðað við danska)'
+			]
+		)
+	},
+	{
+		label: 'ISJ 1921, the pound in Reykjavík in December',
+		cite: read(
+			'Morgunblaðið, 13 December 1921, p. 1, “Gengismálið”',
+			'https://timarit.is/page/1207112',
+			'sterlingspundið selt hér nú á 26—27 krónur'
+		)
+	},
+	{
+		label: 'ISJ 1921, the finance minister on the pound’s price',
+		cite: read(
+			'Lögrétta, 23 February 1922, p. 3',
+			'https://timarit.is/page/2279215',
+			'Sterlingspundið hefir verið selt hjer á 26—28 kr.'
+		)
+	}
+];
 const ICELAND_OUTSIDE_BANKS = read(
 	'Thorsteinsson, T. (1928). Island under og efter Verdenskrigen. Copenhagen: Gad, pp. 41–42',
 	'https://archive.org/details/EconomicSocialHi0004Carn_x1l2',
@@ -340,7 +379,7 @@ export const GAP_YEARS_FX: GapYearRate[] = [
 		value: ICELAND_1921,
 		source: 'hagstofa-sog18006',
 		tier: 'D',
-		note: `A later estimate for the year, in Statistics Iceland’s historical series: 1.15 krónur to the Danish krone. Nothing was quoted officially before June 1922, so it was worked out from the króna’s gold value; how that was found isn’t said. The banks sold Danish kroner at par, which would make 5.69 to the dollar, but as few as they could, and much trade went past them at higher prices. At the end of the year the pound cost 26 to 27 krónur in Reykjavík, against 24 in this series, so the króna may have been weaker still. ${citeText(ICELAND_TABLE)}`
+		note: `A later estimate for the year, in Statistics Iceland’s historical series: 1.15 krónur to the Danish krone. Nothing was quoted officially before June 1922, so it was worked out from the króna’s gold value; how that was found isn’t said. The banks sold Danish kroner at par, which would make 5.69 to the dollar, but as few as they could, and much trade went past them at higher prices. Newspapers bear the estimate out for the later months: the pound cost 26 krónur in Reykjavík in mid-August, against 23.65 Danish kroner in Copenhagen, and 26 to 27 in mid-December, against 21.92, which comes to about 7.2 and 6.4 to the dollar (derived). No such price was found for the first half of the year. ${citeText(ICELAND_TABLE)}`
 	},
 	{
 		id: 'X-AHK',
@@ -641,6 +680,7 @@ export const GAP_YEARS_CROSS = [
 export const GAP_YEARS_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'ISJ 1921', cite: ICELAND_TABLE },
 	{ label: 'ISJ 1921, outside the banks', cite: ICELAND_OUTSIDE_BANKS },
+	...ICELAND_PAPERS,
 	{ label: 'ISJ 1922–25', cite: ICELAND_BOOK },
 	{ label: 'ISJ official quotations from June 1922', cite: ICELAND_1930 },
 	{ label: 'X-AHK 1918, X-EEM 1918 dollar in Zurich', cite: swiss(1918, 110) },
