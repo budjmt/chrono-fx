@@ -141,6 +141,9 @@ const ROMANIA_TRADE = {
  * - 1952 from 1951: pay rose from 365 to 370 lei and real wages by 0.3%, so prices by 1.1% (R-020, 2026-12-28). Trade isn't used:
  *   the yearbooks of 1957 and 1959 differ by a quarter on its value that year (80 and 64). 1952 comes out dearer than 1953, as the UN
  *   judged (World Economic Survey 1957, p. 119, note 9).
+ *   Montias (1967, p. 40) has real wages at 103.1 in 1952 against 106.3 in 1951, which would give 84.2 rather than 81.4 (1962 = 100).
+ * - 1948–49 stay empty: a claimed 59% rise in real wages, 1948–51 (Montias, p. 28), would mean prices fell 15%, while food on the free
+ *   market more than tripled from 1947 to 1951 (p. 32).
  * The same pay and real wages would put 1953 and 1954 about 11% and 13% higher than trade does (m0-data-sources.md, 2026-12-28).
  * All in new lei: on 28 January 1952 pay and prices alike were divided by 20 (decision 147, article 15).
  */
@@ -172,7 +175,7 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 const ROMANIA_NOTES: Record<number, string> = {
 	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%. The UN judged that prices rose considerably from June 1950 to September 1953, without a figure; here the two years are level.',
 	1951: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
-	1952: 'This year is taken from 1951: average pay rose 1.4% and real wages 0.3%. Sources disagree on the value of trade that year. The next year is taken from trade, so part of the fall in prices after this one may come from the change of method.',
+	1952: 'This year is taken from 1951: average pay rose 1.4% and real wages 0.3%. Another account has real wages falling 3%, which would put prices 3% higher. The next year is taken from trade, so part of the fall in prices after this one may come from the change of method.',
 	1953: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
 	1954: 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.',
 	1955: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.',
@@ -209,6 +212,14 @@ export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 			'Demetrescu, M. (1961). Cu privire la elasticitatea cererii de mărfuri. Revista de Statistică, 10(2), 51–53, p. 52',
 			'https://archive.org/details/revista-de-statistica-iulie-decembrie-1963-xii-7-12',
 			'Creșterea relativă a salariului real 100 100,3 103,3 111,8 120,3'
+		)
+	},
+	{
+		label: 'CPI RO 1951–1952, another account of real wages, not used',
+		cite: read(
+			'Montias, J. M. (1967). Economic Development in Communist Rumania. Cambridge, Mass.: MIT Press, p. 40, note 108',
+			'https://archive.org/details/economicdevelopm0000mont',
+			'The index of real wages based on 1950 stood at 106.3 in 1951 and at 103.1 in 1952'
 		)
 	},
 	{
@@ -283,9 +294,12 @@ export const EAST_GERMANY_CPI: Record<number, number> = {
 
 const DD_JOIN =
 	'Germany’s statistics office says the country’s old price indices can’t be compared or joined. They are joined here at 1980 all the same, so treat comparisons across it as rough.';
-/** Heske's price index of what households bought: 107.0 in 1980, 1970 = 100 (p. 185). */
+/**
+ * Heske's price index of what households bought: 107.0 in 1980, 1970 = 100 (p. 185).
+ * Keren's best estimate, a year: 0% for 1970–73, 2.8% for 1973–77, 2.7% for 1977–83 (p. 263): 1.028^4 × 1.027^3 = 1.21 by 1980.
+ */
 const DD_HESKE =
-	'A later reckoning by Gerhard Heske has prices rising 7% from 1970 to 1980, where these official ones hardly move.';
+	'Later studies have prices rising from 1970 to 1980, where these official ones hardly move: by 7% (Gerhard Heske) or about 21% (Michael Keren).';
 export const eastGermanyNote = (y: number): string =>
 	y <= 1980
 		? [STATE_PRICES_NOTE, y > 1970 ? DD_HESKE : undefined, DD_JOIN].filter(Boolean).join(' ')

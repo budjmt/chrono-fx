@@ -1138,11 +1138,15 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
 - **Would settle it (for a person to fetch):**
   - the 1966 book, pp. 284–285 (no scan found);
   - _Anuarul statistic al R.S.R. 1965_, whose table of retail sales covers "anii 1948–1964" (_Revista de Statistică_, 1966, second half), with a note on p. 402;
-  - Montias, _Economic Development in Communist Rumania_ (1967), [on loan](https://archive.org/details/economicdevelopm0000mont);
+  - Karra, _Stroitel'stvo sotsialisticheskoi ekonomiki v Rumynskoi Narodnoi Respublike_ (Moscow, 1953), p. 208: the source of Montias's 59% (below);
   - Grama's thesis _Labouring Along_ (Central European University, 2017), on wages in 1944–58: its old address leads only to the [repository's front page](https://openresearch.ceu.edu/), whose search is closed to programs.
 - **Dead ends:** Axenciuc's volumes 1 and 2 (national income by year from 1950, in constant prices; current prices for some years, not 1952); the regional yearbook of [Pitești, 1960](https://archive.org/details/anuar-regiunea-arges-1960), p. 124 (sales by value for 1950–59, by volume only from 1955);
   "Poverty in Romania" (jppc.ro: no such index in its text); Ilie on household incomes (_Calitatea vieții_, 2017: ratios of incomes only).
 - **Not opened, by their own rules or a bot check:** HathiTrust, biblioteca-digitala.ro, Europeana, acad.ro, digitool.bibnat.ro, MPRA, the Open Society Archives and _Studia UBB Historia_.
+- **Montias 1967 read, 2026-12-28** (from a copy in the user's cache; pages checked on the image). No price index for 1948–49.
+  - P. 28, note 81: real wages "were stated to have risen by 59 percent from 1948 to 1951". With gross pay (293 and 397 lei) that would put 1948 prices 17% above 1951's (**derived**, 293 / 397 × 1.59). But p. 32 has free-market food prices rising "over threefold" from 1947 to 1951.
+    The two point opposite ways, so 1948 is left empty rather than given a figure that may mislead. 1949 has no figure at all.
+  - P. 40, note 108: real wages at 106.3 in 1951 and 103.1 in 1952 (1950 = 100). See m0-data-sources.md for what that means for 1952.
 - **Status:** `blocked`, for 1948–49 only.
 
 <a id="r-021"></a>
@@ -1273,8 +1277,11 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
 - **1981–84 can't be worked out:** Heske's real consumption by year (p. 230) is in euros of 1995. Retail sales in marks (_Statistisches Jahrbuch der DDR 1990_, [p. 269](https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1990/pdf/514402644_0292.pdf)) divided by it fall 0.6% from 1980 to 1985, where prices rose 7%. So the two don't fit together.
 - **The best lead for 1981–84:** Statistisches Bundesamt, Sonderreihe, Heft 33, _Entstehung und Verwendung des Bruttoinlandsprodukts 1970 bis 1989_, private consumption at current prices, table on p. 138: [PDF](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001008/Heft_33.pdf)
   (address from a search result; the site answered 403 to its robots.txt, so it wasn't opened). It would need a volume in marks of a fixed year to give prices, so it may not be enough alone.
-- **Another lead:** Keren, "Consumer Prices in the GDR since 1950", _Soviet Studies_ 39(2), 1987, pp. 247–268, covers 1950–83 ([record](https://www.econbiz.de/Record/consumer-prices-in-the-gdr-since-1950-the-construction-of-price-indices-from-purchasing-power-parities-qeren-m%C3%AE%E1%B8%B5%C4%81/10001070582)). In a library; its figures come from purchasing power parities.
-- **A lead for one step inside the gap:** DIW compared prices in both German states for mid-1981 ([_Wochenbericht_ 3/1982](https://www.diw.de/de/diw_01.c.490502.de/publikationen/wochenberichte/1982_03_2/das_kaufkraftverhaeltnis_zwischen_der_d-mark_und_der_mark_der_ddr_mitte_1981.html)) and for 1983 ([17/1984](https://www.diw.de/documents/publikationen/73/diw_01.c.963573.de/84-17.pdf)). Neither was opened. With West German prices, the two could give East Germany's change between them.
+- **Keren 1987 read, 2026-12-28** (from a copy in the user's cache; [record](https://www.econbiz.de/Record/consumer-prices-in-the-gdr-since-1950-the-construction-of-price-indices-from-purchasing-power-parities-qeren-m%C3%AE%E1%B8%B5%C4%81/10001070582)): it doesn't fill 1981–84. It has averages over several years, not yearly figures.
+  - His best estimate is 2.7% a year for 1977–83 (p. 263, table 6), 8.3% over 1980–83 (**derived**). The app's line has about half that, and Heske 7.2% for all of 1980–85. No change made: the range is noted, and the official series kept.
+  - His data for June 1981 and June 1983 come from DIW's comparisons of the two German states, and show prices falling 3% a year between them. He rejects this himself: it "is not supported by any other evidence" (p. 261).
+  - So DIW's reports for mid-1981 (_Wochenbericht_ 3/1982) and 1983 (17/1984) are no longer worth fetching for this.
+  - For the 1970s he has 21% (**derived**, 1.028⁴ × 1.027³), against Heske's 7%. Both are in the app's note.
 - **Early 1990 may not exist as an index:** a search extract of Brandenburg's price report says the monthly index has been calculated "Seit Mai 1990" (since May 1990). That fits the dashes for March and April in the April 1991 issue. The series nos. 1–17 also begin in May.
 - **Not reached:** DIW's site (no answer), GESIS's main site (blocked).
 - **Status:** `blocked`, unchanged.

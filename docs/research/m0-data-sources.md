@@ -3844,8 +3844,10 @@ This fits the figures, but the equal weights are arbitrary: no source gives the 
 
 - **1952 is chained to 1951:** 0.8053 × (370 / 365) / 1.003 = 0.8139 of 1962. At 1951 the two methods agree within 2%. 1952 comes out 4.9% dearer than 1953, which fits the UN's view that December 1952 was dearer than September 1953.
 - **How far to trust it:** the table is an example in an article on the demand for meat, and gives no source. It fits the official figures: with the UN's 128 for 1955 (1950 = 100), its 1958 comes to 161 (**derived**, 128 × 151.1 / 120.3), and the journal gives 166 for 1959 and 184 for 1960. The years were read on the page image; the scan's text puts them one column late.
+- **Another account of 1952** (Montias 1967, p. 40, note 108, read 2026-12-28): "The index of real wages based on 1950 stood at 106.3 in 1951 and at 103.1 in 1952". That would give 84.2 instead of 81.4 (**derived**, 3.4% higher). The journal's figure is kept, as the statistics office's own; the note gives the difference.
+  The two agree elsewhere: 106.3 × 1.203 = 127.9 for 1955, the UN's 128.
 - **1953 and 1954 don't agree, and aren't changed:** pay over real wages is 11% and 13% above the app, which uses the UN's 15% rise in retail prices in 1955 as rationing ended. National income in current over 1950 prices also puts 1953 near 1955 (63.6 / 54.1 = 1.18, and 75.4 / 61.0 = 1.24;
-  Axenciuc 2012, p. 164, note 11), but it covers all goods, not only shops. The UN's figure is about retail prices, so it is kept. The reverse choice would raise 1953 to 86.1 and 1954 to 88.5 (1962 = 100).
+  Axenciuc 2012, p. 164, note 11), but it covers all goods, not only shops. The UN's figure is about retail prices, so it is kept. Montias's reconstructed deflator of national income (p. 275, table B.7: 119.0, 122.0 and 112.6 in 1953–55, 1950 = 100) also falls in 1955, with the same limit. The reverse choice would raise 1953 to 86.1 and 1954 to 88.5 (1962 = 100).
 - **1948–49 stay empty.** Annex 7 has gross pay (293, 335 and 366 lei in 1948, 1949 and 1950), but the journal's volumes for 1961–85 on the Internet Archive have no real wage or price index for 1948–49 (text search).
 - **Terms:** no licence stated for the journal; figures cited as facts, with a short quote.
 

@@ -723,6 +723,14 @@ export const CPI_RATES_CITES = [
 		)
 	},
 	{
+		label: 'CPI DD 1970–1983, another reckoning',
+		cite: read(
+			'Keren, M. (1987). Consumer Prices in the GDR since 1950: The Construction of Price Indices from Purchasing Power Parities. Soviet Studies, 39(2), 247–268, p. 263, table 6',
+			'https://www.econbiz.de/Record/consumer-prices-in-the-gdr-since-1950-the-construction-of-price-indices-from-purchasing-power-parities-qeren-m%C3%AE%E1%B8%B5%C4%81/10001070582',
+			'1973–1977 –0·1 –0·2 –0·1 1·3 2·8 2·9'
+		)
+	},
+	{
 		label: 'CPI DD, indices not comparable (Statistisches Bundesamt)',
 		cite: book(
 			'destatis-fs17-1992',
