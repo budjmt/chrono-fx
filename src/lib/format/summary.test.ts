@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ConversionResult } from '#lib/domain/types.js';
-import { comparisonOf, describeLinkProblem, staleRatesNotice } from './summary.js';
+import { describeLinkProblem } from './link-problem.js';
+import { comparisonOf, staleRatesNotice } from './summary.js';
 
 const ok = (amount: number): ConversionResult => ({
 	ok: true,

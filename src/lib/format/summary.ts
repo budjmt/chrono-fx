@@ -1,8 +1,8 @@
 /**
- * Plain-language notes around a conversion result: substitutions (F6), the method comparison
- * (F9), and what a shared link asked for that couldn't be used (U4).
+ * Plain-language notes around a conversion result: substitutions (F6), and the method
+ * comparison (F9).
  */
-import { formatPeriod, formatYear, type Period, type When } from '#lib/domain/period.js';
+import { formatPeriod, type Period, type When } from '#lib/domain/period.js';
 import type {
 	ConversionResult,
 	Currency,
@@ -79,7 +79,7 @@ export function comparisonOf(
 	return { amount: alternative.amount, change };
 }
 
-/** What a shared link asked for that couldn't be honoured. */
+/** What a shared link asked for that couldn't be honoured. Said by link-problem.ts. */
 export type LinkProblem =
 	| { kind: 'unknown-currency'; side: Side; code: string }
 	| { kind: 'invalid-amount'; text: string }
@@ -90,26 +90,6 @@ export type LinkProblem =
 	| { kind: 'no-day'; side: Side; year: Year; month: Month; day: number }
 	/** An earlier code of a currency, with a year outside its own (TRL in 2010): moved within. */
 	| { kind: 'code-year'; side: Side; code: string; asked: number; years: string; used: number };
-
-const sideName = (s: Side) => (s === 'from' ? 'source' : 'target');
-
-/** One sentence per problem, naming what is shown instead. */
-export function describeLinkProblem(p: LinkProblem, shown: { from: string; to: string }): string {
-	switch (p.kind) {
-		case 'unknown-currency':
-			return `This link’s ${sideName(p.side)} currency “${p.code}” isn’t in this converter, so ${shown[p.side]} is shown instead.`;
-		case 'invalid-amount':
-			return `This link’s amount “${p.text}” couldn’t be read, so the default amount is shown.`;
-		case 'invalid-year':
-			return `This link’s ${sideName(p.side)} year “${p.text}” is outside what this converter covers, so that side shows today.`;
-		case 'no-month':
-			return `There is no monthly data for ${formatPeriod(p)} here, so that side shows ${formatYear(p.year)} as a whole.`;
-		case 'no-day':
-			return `There is no exchange rate for ${formatPeriod(p)} here, so that side shows ${formatPeriod({ year: p.year, month: p.month })} as a whole.`;
-		case 'code-year':
-			return `This link’s ${sideName(p.side)} currency ${p.code} was in use in ${p.years}, not ${formatYear(p.asked)}, so that side shows ${formatYear(p.used)}.`;
-	}
-}
 
 /**
  * "Live rate unavailable for GBP and JPY; using the 2026-11-30 rate." The list is joined in

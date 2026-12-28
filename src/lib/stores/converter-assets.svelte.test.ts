@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { ASSET_SIGNS } from '#lib/data/asset-signs.js';
 import { DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
 import { currencySymbol, moneyOf, shortSymbol } from '#lib/format/currency.js';
 import { formatMoney } from '#lib/format/number.js';
@@ -44,7 +45,7 @@ describe('digital assets in the converter', () => {
 	it('write Bitcoin with its own sign, on the badge and beside amounts', () => {
 		const btc = index.get('BTC')!;
 		expect(btc.symbol).toBe('\u20bf');
-		expect(btc.symbolCite?.url).toMatch(/^https:\/\/www\.unicode\.org\//);
+		expect(ASSET_SIGNS.BTC?.symbolCite?.url).toMatch(/^https:\/\/www\.unicode\.org\//);
 		expect(shortSymbol(btc.symbol)).toBe('₿');
 		const money = { symbol: currencySymbol(btc, 2015), minorUnits: btc.minorUnits };
 		expect(formatMoney(1.5, money, 'en-US')).toBe('₿1.5000');
@@ -67,7 +68,7 @@ describe('digital assets in the converter', () => {
 			USDC: '5',
 			USDT: '₮5'
 		});
-		for (const c of DIGITAL_ASSETS) expect(!!c.symbolCite, c.id).toBe(!!c.symbol);
+		for (const c of DIGITAL_ASSETS) expect(!!ASSET_SIGNS[c.id]?.symbolCite, c.id).toBe(!!c.symbol);
 		expect(index.get('ETH')?.drawn).toContain('Ethereum symbol');
 		for (const [q, id] of ['⟠ ETH', 'Ξ ETH', 'Ð DOGE', 'Ł LTC', '◎ SOL'].map((x) => x.split(' ')))
 			expect(index.search(q!)[0]?.id, q).toBe(id);

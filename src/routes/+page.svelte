@@ -59,7 +59,7 @@
 		formatPercentChange,
 		type MoneyParts
 	} from '#lib/format/number.js';
-	import { comparisonOf, describeLinkProblem, substitutionNotes } from '#lib/format/summary.js';
+	import { comparisonOf, substitutionNotes } from '#lib/format/summary.js';
 	import { isAutomatic, type Side } from '#lib/stores/converter.svelte.js';
 	import { inTurn } from '#lib/stores/layers.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
@@ -604,38 +604,6 @@
 			: []
 	);
 
-	/**
-	 * A side whose year falls under an earlier code of its currency: say which, and when it gave
-	 * way ("In 1990 the Afghan Afghani was AFA; in 2002, 1,000 AFA became 1 AFN"), cited.
-	 */
-	const eraNotes = $derived(
-		(['from', 'to'] as const).flatMap((side) => {
-			const entry = side === 'from' ? fromCurrency : toCurrency;
-			const era = conv.era(side);
-			const pin = conv.pin(side);
-			if (!entry?.eras || era === entry.id || !pin) return [];
-			const next = entry.eras[entry.eras.findIndex((e) => e.id === era) + 1];
-			const link = conv.history?.lineage.find((l) => l.from === era && l.to === next?.id);
-			if (!next || !link) return [];
-			const ratio = link.ratio.toLocaleString(conv.locale);
-			// A code of this app's own ("FRF-1795") is named instead; ISO codes are shown.
-			const label = (id: CurrencyId) => {
-				const c = index.get(id);
-				return c && isIsoCode(c) ? displayCode(id) : (c?.name ?? id);
-			};
-			const on = /^\d{4}-\d{2}-\d{2}$/.test(link.date)
-				? `on ${new Intl.DateTimeFormat(conv.locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(link.date))}`
-				: `in ${link.date.slice(0, 4)}`;
-			return [
-				{
-					text: `In ${formatPeriod(pin)} the ${entry.name} was ${label(era)}: ${on}, ${ratio} ${label(era)} became 1 ${label(next.id)}.`,
-					citation: link.citation,
-					url: link.url
-				}
-			];
-		})
-	);
-
 	/** Amounts in shillings or annas: how they add up, and changes of code. */
 	const unitNotes = $derived(
 		[
@@ -652,7 +620,7 @@
 				),
 			fromEra && subunitNote(fromEra, conv.fromYear, conv.amounts?.from, conv.locale),
 			toEra && subunitNote(toEra, conv.toYear, conv.amounts?.to, conv.locale),
-			...eraNotes
+			...(pins?.eraNotes(conv, index) ?? [])
 		].filter((n) => !!n)
 	);
 
@@ -686,13 +654,13 @@
 	});
 
 	const linkNotices = $derived(
-		session.linkProblems.map((problem) => ({
-			problem,
-			text: describeLinkProblem(problem, {
+		session.linkProblems.flatMap((problem) => {
+			const text = failureLater.linkProblem(problem, {
 				from: fromCurrency?.name ?? conv.from,
 				to: toCurrency?.name ?? conv.to
-			})
-		}))
+			});
+			return text ? [{ problem, text }] : [];
+		})
 	);
 
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */

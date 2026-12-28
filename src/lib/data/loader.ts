@@ -15,6 +15,7 @@ import type {
 	Summary
 } from '#lib/domain/types.js';
 
+import { DIGITAL_ASSETS } from './assets.js';
 import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/outdated.js';
 import { update } from '#lib/offline/update.svelte.js';
 
@@ -91,6 +92,8 @@ export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
  * (the single-file build has them already). Returns the credits.
  */
 export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<ImageCredit[]> {
+	const { ASSET_SIGNS } = await import('./asset-signs.js');
+	for (const c of DIGITAL_ASSETS) Object.assign(c, ASSET_SIGNS[c.id]);
 	if (BUNDLED_DATA || catalog.imageCredits) return catalog.imageCredits ?? [];
 	const res = await fetch(resolve('/catalog/pictures.json'));
 	if (!res.ok) throw new Error(`Failed to load the pictures: HTTP ${res.status}`);

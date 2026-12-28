@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { colourOf, hueFor, lineageColours } from './currency-colour.js';
+import { colourOf, hueFor } from './currency-colour.js';
+import { lineageColours } from './lineage-colours.js';
 import type { LineageLink } from './types.js';
 
 const link = (from: string, to: string, date: string) =>

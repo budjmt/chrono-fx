@@ -25,7 +25,8 @@ import type {
 import { buildIcons } from './icons.js';
 import { writeSignFont } from './sign-font.js';
 import { LINEAGE, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
-import { colourOf, lineageColours } from '../../src/lib/domain/currency-colour.js';
+import { colourOf } from '../../src/lib/domain/currency-colour.js';
+import { lineageColours } from '../../src/lib/domain/lineage-colours.js';
 import { ANCIENT } from './sources/ancient.js';
 import { METALS } from './sources/bullion.js';
 import {

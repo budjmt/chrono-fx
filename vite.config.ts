@@ -3,6 +3,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { firstPageGroups } from './scripts/build/first-page.js';
+import { leaveOut } from './scripts/build/leave-out.js';
 import { mapFilesPlugin } from './scripts/build/map-files.js';
 import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.js';
 
@@ -45,6 +46,7 @@ export default defineConfig(({ mode }) => {
 		},
 		plugins: [
 			plainPreview,
+			leaveOut,
 			packsPlugin(packs),
 			mapFilesPlugin(file),
 			sveltekit({
