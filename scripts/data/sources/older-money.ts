@@ -98,6 +98,223 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XKH',
+		name: 'Gold kahavanu',
+		aliases: [
+			'kahavanu',
+			'kalanda',
+			'massa',
+			'Anuradhapura',
+			'Anurādhapura',
+			'Sri Lanka',
+			'Ceylon'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From the first inscriptions that give sums in it to the Chola conquest.
+		validFrom: 853,
+		validTo: 1017,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
+		id: 'X-XYU',
+		name: 'Yuezhi tetradrachm',
+		aliases: [
+			'tetradrachm',
+			'Heraus',
+			'Heraios',
+			'Eucratides',
+			'Heliocles',
+			'Yuezhi',
+			'Bactria',
+			'Kushan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From the taking of Bactria to the Kushan empire.
+		validFrom: -126,
+		validTo: 29,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XMD',
+		name: 'Masud Beg’s dirham',
+		aliases: [
+			'dirham',
+			'Masʿud Beg',
+			'Mas‘ud Beg',
+			'Chagatai Khanate',
+			'Otrar',
+			'Bukhara',
+			'Samarkand',
+			'Almaliq'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The reform of 670 AH to Kebek's (X-XKB).
+		validFrom: 1271,
+		validTo: 1317,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XBD',
+		name: 'Bodo (head of large livestock)',
+		aliases: [
+			'bodo',
+			'bod',
+			'бод',
+			'horse',
+			'livestock',
+			'Mongols',
+			'Northern Yuan',
+			'Tümed',
+			'Khalkha'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first price found to the last of the Tümed's own years.
+		validFrom: 1571,
+		validTo: 1699,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XKS',
+		name: 'Sheep (Kazakh steppe)',
+		aliases: ['sheep', 'баран', 'овца', 'қой', 'Kazakh Khanate', 'Kazakh'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// As Tauke's laws, which count in sheep, were kept, to the end of the khanate.
+		validFrom: 1700,
+		validTo: 1847,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XYP',
+		name: 'Yarkand pul',
+		aliases: [
+			'pul',
+			'普尔',
+			'普爾',
+			'tenge',
+			'tengge',
+			'腾格',
+			'Yarkand',
+			'Yarkent',
+			'Tarim Basin',
+			'Dzungar Khanate',
+			'Moghulistan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first khan named on it to the Qing conquest.
+		validFrom: 1635,
+		validTo: 1756,
+		kind: 'national'
+	},
+	{
+		id: 'X-XDF',
+		name: 'Darfur cotton cloth (toukkiyeh)',
+		aliases: [
+			'toukkiyeh',
+			'toukkiyéh',
+			'takiya',
+			'cloth',
+			'cotton strips',
+			'Darfur',
+			'Fur',
+			'El Fasher'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Browne's visit to the last years of the sultanate on the map.
+		validFrom: 1793,
+		validTo: 1876,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XBR',
+		name: 'Brass by weight (Aksum)',
+		aliases: ['brass', 'orichalcum', 'aurichalcum', 'Aksum', 'Axum', 'Adulis', 'Periplus'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// The century of the Periplus to Aksum's first coins (X-ETA).
+		validFrom: 1,
+		validTo: 269,
+		kind: 'national'
+	},
+	{
+		id: 'X-XCO',
+		name: 'Dirham of Córdoba',
+		aliases: [
+			'dirham',
+			'dírhem',
+			'dirhem',
+			'Córdoba',
+			'Cordoba',
+			'al-Andalus',
+			'Umayyad',
+			'Emirate of Córdoba',
+			'Caliphate of Córdoba'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The earliest of its coins on the list used, to the end of the caliphate.
+		validFrom: 772,
+		validTo: 1031,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XNB',
+		name: 'Nabataean drachm',
+		aliases: ['drachm', 'sela', 'Nabataeans', 'Nabataea', 'Petra', 'Aretas IV', 'Malichus II'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first of the kings' silver to Rome's annexation.
+		validFrom: -95,
+		validTo: 105,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XMK',
+		name: 'Macedonian stater',
+		aliases: [
+			'stater',
+			'tetradrachm',
+			'Archelaus',
+			'Philip II',
+			'Alexander I',
+			'Pella',
+			'Macedon',
+			'Macedonia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Alexander I's first coins to Alexander the Great's, on Athens's standard.
+		validFrom: -497,
+		validTo: -335,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-NVD',
 		name: 'Novgorod denga',
 		aliases: ['denga', 'dengi', 'деньга', 'новгородка', 'Novgorod Republic', 'Great Novgorod'],
@@ -171,6 +388,8 @@ export const OLDER_MONEY: Currency[] = [
 		id: 'X-XHF',
 		name: 'Hafsid and Marinid dinar',
 		aliases: [
+			'Zayyanid',
+			'Tlemcen',
 			'dinar',
 			'dobla',
 			'Hafsid',
@@ -446,6 +665,244 @@ const BUKHARAN: Point[] = [
 	)
 ];
 
+// ── The to-do list of the blank states (2026-12-28) ──────────────────────────
+export const LISTED = {
+	XKH: read(
+		'Lakdiva, “Kahavanu”',
+		'https://coins.lakdiva.org.lk/medievalgold/kahavanu_omrs.html',
+		'Gold purity between 18 Karat (75% Au) and 8 Karat (33% Au).'
+	),
+	XYU: read(
+		'D. W. MacDowall, “Heraus”, Encyclopaedia Iranica',
+		'https://www.iranicaonline.org/articles/heraus/',
+		'tetradrachms and obols in relatively good silver (80 to 87 percent fine).'
+	),
+	XMD: read(
+		'E. A. Davidovich and A. H. Dani, “Coinage and the monetary system”, History of Civilizations of Central Asia, vol. IV (UNESCO)',
+		'https://www.yumpu.com/en/document/view/16564758/history-of-civilizations-of-central-asia-v-4-the-age-of-achievement-/395',
+		'the standard of fineness (approximately 80% fine silver)'
+	),
+	XBD: read(
+		'The Precious Summary (Columbia University Press, 2023), a note citing Serruys',
+		'https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html',
+		'purchased 1,370 horses for 10,545 taels of silver'
+	),
+	XKS: read(
+		'A. Levshin, Описание киргиз-казачьих… орд и степей (1832), pp. 376 and 396',
+		'https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm',
+		[
+			'Овца служит ему для определения цены вещам вместо денег.',
+			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
+		]
+	),
+	XYP: read(
+		'Shaanxi Provincial Library, 清朝统一新疆后新疆铸造和流通的货币',
+		'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
+		['初以五十普尔为一腾格', '以钱五十文合银一两']
+	),
+	XDF: read(
+		'Mohammed ibn-Omar El-Tounsy, Voyage au Darfour (1845), ch. IX',
+		'https://www.gutenberg.org/ebooks/79165',
+		"Quatre toukkiyéh de chykéh valent un talari d'Espagne"
+	),
+	XBR: read(
+		'Diocletian’s Edict on Maximum Prices, XV.63a and XXX.9, translated by A. Kropff',
+		'https://kark.uib.no/antikk/dias/priceedict.pdf',
+		['63a Brass 1 lb 100', '9 Refined silver of the first quality 1 lb 6.000']
+	),
+	XCO: read('Colección Tonegawa, note 5, from Miles 1950', 'https://feluses.ucm.es/tone_nota5', [
+		'‘Abd al-Raḥman I, 0,990; Hišām I, 0,958; al-Ḥakam I, 0,958',
+		'al-Ḥakam II, 0,778; Hišām II, 0,728, y Sulaymān, 0,730.',
+		'2,72-2,69 g'
+	]),
+	XNB: read(
+		'R. Barkay, “The Coinage of the Nabataean King Malichus II (40–70 AD)”, Israel Numismatic Journal 18, p. 111',
+		'https://www.academia.edu/11133189/The_Coinage_of_the_Nabataean_King_Malichus_II_40_70_AD_',
+		['the average is thus 3.58 gr.', 'The lowest silver content found in Malichus II coins was 47%']
+	),
+	XNBf: read(
+		'Forum Ancient Coins, after Schmitt-Korte and Price',
+		'https://www.forumancientcoins.com/catalog/roman-and-greek-coins.asp?vpar=976&pos=102&iop=10&sold=1',
+		[
+			'single bust on the reverse are about 75% silver',
+			'two jugate busts on the reverse are about 50% silver'
+		]
+	),
+	XMKa: read(
+		'L. Laslett, The Making of Philip’s Macedonia (Oxford, 2020), p. 163',
+		'https://ora.ox.ac.uk/objects/uuid:b07e4257-ccd4-4e82-9d11-0eb4e67824e2/files/dwh246s12d',
+		'deliberately debased, containing, on average, 70-83% silver.'
+	),
+	XMKp: read(
+		'L. Laslett, The Making of Philip’s Macedonia (Oxford, 2020), p. 188',
+		'https://ora.ox.ac.uk/objects/uuid:b07e4257-ccd4-4e82-9d11-0eb4e67824e2/files/dwh246s12d',
+		'silver tetradrachms (of 14.52g) minted on the weight standard of the Chalcidic League'
+	),
+	XMKs: read(
+		'V. Kantarelou and others, Spectrochimica Acta Part B (2011)',
+		'https://www.sciencedirect.com/science/article/abs/pii/S0584854711001686',
+		'the compositional results showed a very high fineness (Ag > 97.5%)'
+	)
+};
+const XKH_POINTS: Point[] = [
+	{
+		years: [853, 1017],
+		grams: 2.4,
+		low: 1.47,
+		high: 3.34,
+		tier: 'D',
+		source: 'lakdiva-kahavanu',
+		how: 'One kahavanu: about 4.45 g, one kalanda, of 33–75% gold: 1.5–3.3 g, or about 2.4 g (derived). The first kind was the finest and the last the basest; when each was struck isn’t known.',
+		cites: [LISTED.XKH]
+	}
+];
+const XYU_POINTS: Point[] = [
+	{
+		years: [1, 29],
+		grams: 12.9,
+		low: 12,
+		high: 13.9,
+		tier: 'D',
+		source: 'macdowall-heraus',
+		how: 'One tetradrachm of Heraus: 15–16 g of 80–87% silver: 12–13.9 g (derived). The silver in the earlier copies of Greek coins, of about 16 g, isn’t known.',
+		cites: [LISTED.XYU]
+	}
+];
+const XMD_POINTS: Point[] = [
+	{
+		years: [1271, 1317],
+		grams: 1.68,
+		tier: 'D',
+		source: 'davidovich-masud',
+		how: 'One dirham by Masʿud Beg’s standard: 2.1 g of about 80% silver: 1.68 g (derived). Coins that were weighed have 1.9–2.2 g.',
+		cites: [LISTED.XMD]
+	}
+];
+const XBD_POINTS: Point[] = [
+	{
+		years: [1571, 1571],
+		grams: 287,
+		tier: 'D',
+		source: 'ming-horse-fair',
+		how: 'One horse, a bodo by itself, at the Tümed’s fair with the Ming: 10,545 taels for 1,370, 7.7 each, at 37.3 g to the tael: 287 g of silver (derived). A cow, or five sheep, made a bodo too. The price was partly paid in goods.',
+		cites: [LISTED.XBD]
+	}
+];
+const XKS_POINTS: Point[] = [
+	{
+		years: [1827, 1827],
+		grams: 31,
+		tier: 'E',
+		source: 'levshin-1832',
+		how: 'One sheep: 6.50 roubles, taken as paper ones, of 4.83 g of silver that year: 31 g (derived). Which rouble is meant isn’t said (inference).',
+		cites: [LISTED.XKS]
+	}
+];
+const XYP_POINTS: Point[] = [
+	{
+		years: [1700, 1756],
+		grams: 0.75,
+		tier: 'D',
+		source: 'qing-pul',
+		how: 'One pul: fifty made a tenge, and a tenge was worth a tael of silver, 37.3 g: 0.75 g (derived). The rate was reported in 1759, of the coins in use until then. The khans of Yarkand’s own, before 1700, have no value.',
+		cites: [LISTED.XYP]
+	}
+];
+const XDF_POINTS: Point[] = [
+	{
+		years: [1803, 1811],
+		grams: 6.06,
+		tier: 'D',
+		source: 'tounsy-darfour',
+		how: 'One toukkiyeh of the chykeh kind: a quarter of a Spanish dollar, of 24.25 g of silver: 6.1 g (derived).',
+		cites: [LISTED.XDF]
+	}
+];
+const XBR_POINTS: Point[] = [
+	{
+		years: [1, 269],
+		grams: 5.5,
+		tier: 'E',
+		source: 'edict-brass',
+		how: 'One Roman pound, 327.45 g, at Rome’s prices of 301: 100 denarii for brass and 6,000 for silver, so a sixtieth of its weight: 5.5 g of silver (derived). No price at Adulis, nor the pieces’ weight, is known.',
+		cites: [LISTED.XBR]
+	}
+];
+const XCO_POINTS: Point[] = [
+	{
+		years: [772, 787],
+		grams: 2.67,
+		tier: 'D',
+		source: 'miles-cordoba',
+		how: 'One dirham of ʿAbd al-Rahman I: about 2.7 g at 99% (derived).',
+		cites: [LISTED.XCO]
+	},
+	{
+		years: [788, 886],
+		grams: 2.59,
+		tier: 'D',
+		source: 'miles-cordoba',
+		how: 'One dirham of the emirs from Hisham I to Muhammad I: about 2.7 g at 95.8% (derived). Others have it nearer 90%.',
+		cites: [LISTED.XCO]
+	},
+	{
+		years: [961, 975],
+		grams: 2.1,
+		tier: 'D',
+		source: 'miles-cordoba',
+		how: 'One dirham of al-Hakam II: about 2.7 g at 77.8% (derived). Single coins weigh 1.5–3.9 g.',
+		cites: [LISTED.XCO]
+	},
+	{
+		years: [976, 1013],
+		grams: 1.97,
+		tier: 'D',
+		source: 'miles-cordoba',
+		how: 'One dirham of Hisham II: about 2.7 g at 72.8% (derived), and of Sulayman at 73%.',
+		cites: [LISTED.XCO]
+	}
+];
+const XNB_POINTS: Point[] = [
+	{
+		years: [-8, 39],
+		grams: 2.5,
+		low: 2,
+		high: 3,
+		tier: 'D',
+		source: 'barkay-malichus',
+		how: 'One drachm of Aretas IV: 4.01 g on average, of about 75% silver with one bust on its back and 50% with two: 3.0 and 2.0 g (derived). When the kind changed isn’t given.',
+		cites: [LISTED.XNB, LISTED.XNBf]
+	},
+	{
+		years: [40, 70],
+		grams: 1.7,
+		tier: 'D',
+		source: 'barkay-malichus',
+		how: 'One drachm of Malichus II: 3.58 g on average, of 47% silver at the least: 1.7 g or more (derived).',
+		cites: [LISTED.XNB]
+	}
+];
+const XMK_POINTS: Point[] = [
+	{
+		years: [-412, -398],
+		grams: 7.9,
+		low: 7.2,
+		high: 8.6,
+		tier: 'D',
+		source: 'laslett-macedonia',
+		how: 'One stater of Archelaus: 10.34 g on average, of 70–83% silver: 7.2–8.6 g (derived).',
+		cites: [LISTED.XMKa]
+	},
+	{
+		years: [-355, -335],
+		grams: 14.2,
+		tier: 'D',
+		source: 'laslett-macedonia',
+		how: 'One tetradrachm of Philip II, the stater of his time: 14.52 g by the standard, over 97.5% silver: at least 14.2 g (derived).',
+		cites: [LISTED.XMKp, LISTED.XMKs]
+	}
+];
+
 // ── The Novgorod denga ────────────────────────────────────────────────────────
 export const NOVGOROD = (quote: string | string[]) =>
 	read(
@@ -658,6 +1115,17 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XWS', hub: 'XAG', reach: 0, anchors: points('X-XWS', SATRAPS) },
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
 	{ id: 'X-XSH', hub: 'XAG', reach: 0, anchors: points('X-XSH', BUKHARAN) },
+	{ id: 'X-XKH', hub: 'XAU', reach: 0, anchors: points('X-XKH', XKH_POINTS) },
+	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
+	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
+	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
+	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
+	{ id: 'X-XYP', hub: 'XAG', reach: 0, anchors: points('X-XYP', XYP_POINTS) },
+	{ id: 'X-XDF', hub: 'XAG', reach: 0, anchors: points('X-XDF', XDF_POINTS) },
+	{ id: 'X-XBR', hub: 'XAG', reach: 0, anchors: points('X-XBR', XBR_POINTS) },
+	{ id: 'X-XCO', hub: 'XAG', reach: 0, anchors: points('X-XCO', XCO_POINTS) },
+	{ id: 'X-XNB', hub: 'XAG', reach: 0, anchors: points('X-XNB', XNB_POINTS) },
+	{ id: 'X-XMK', hub: 'XAG', reach: 0, anchors: points('X-XMK', XMK_POINTS) },
 	{ id: 'X-NVD', hub: 'XAG', reach: 0, anchors: points('X-NVD', DENGA) },
 	{ id: 'X-XGZ', hub: 'XAU', reach: 0, anchors: points('X-XGZ', GANZA) },
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
@@ -686,6 +1154,24 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).',
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
 		])
+	],
+	['X-XKH', LISTED.XKH],
+	['X-XYU', LISTED.XYU],
+	['X-XMD', LISTED.XMD],
+	['X-XBD', LISTED.XBD],
+	['X-XKS', LISTED.XKS],
+	['X-XYP', LISTED.XYP],
+	['X-XDF', LISTED.XDF],
+	['X-XCO', LISTED.XCO],
+	['X-XNB', LISTED.XNB],
+	['X-XMK', LISTED.XMKa, LISTED.XMKp],
+	[
+		'X-XBR',
+		read(
+			'Wikipedia, “Aksumite currency”, from the Periplus of the Erythraean Sea, § 6',
+			'https://en.wikipedia.org/wiki/Aksumite_currency',
+			'used for ornament and in cut pieces instead of coin'
+		)
 	],
 	[
 		'X-NVD',

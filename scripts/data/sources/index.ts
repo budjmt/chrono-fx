@@ -2867,6 +2867,136 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html'
 		}
 	},
+	'lakdiva-kahavanu': {
+		id: 'lakdiva-kahavanu',
+		name: 'Lakdiva: the gold in the kahavanu, by X-ray',
+		url: 'https://coins.lakdiva.org.lk/medievalgold/kahavanu_omrs.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Medieval gold kahavanu of Lanka',
+			url: 'https://coins.lakdiva.org.lk/medievalgold/kahavanu_omrs.html'
+		}
+	},
+	'macdowall-heraus': {
+		id: 'macdowall-heraus',
+		name: 'Encyclopaedia Iranica: the tetradrachms of Heraus',
+		url: 'https://www.iranicaonline.org/articles/heraus/',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'MacDowall, David W.',
+			title: 'Heraus',
+			url: 'https://www.iranicaonline.org/articles/heraus/'
+		}
+	},
+	'davidovich-masud': {
+		id: 'davidovich-masud',
+		name: 'UNESCO, History of Civilizations of Central Asia IV: Masʿud Beg’s reform',
+		url: 'https://www.yumpu.com/en/document/view/16564758/history-of-civilizations-of-central-asia-v-4-the-age-of-achievement-/395',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Davidovich, E. A. and Dani, A. H.',
+			title: 'Coinage and the monetary system',
+			url: 'https://www.yumpu.com/en/document/view/16564758/history-of-civilizations-of-central-asia-v-4-the-age-of-achievement-/395'
+		}
+	},
+	'ming-horse-fair': {
+		id: 'ming-horse-fair',
+		name: 'The Precious Summary: the Ming horse fair of 1571',
+		url: 'https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Elverskog, Johan (trans.)',
+			title:
+				'The Precious Summary: A History of the Mongols from Chinggis Khan to the Qing Dynasty',
+			url: 'https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html'
+		}
+	},
+	'levshin-1832': {
+		id: 'levshin-1832',
+		name: 'Levshin 1832: the price of Kazakh sheep in 1827',
+		url: 'https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Лёвшин, А. И.',
+			title: 'Описание киргиз-казачьих, или киргиз-кайсацких, орд и степей',
+			url: 'https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm'
+		}
+	},
+	'qing-pul': {
+		id: 'qing-pul',
+		name: 'Shaanxi Provincial Library: the pul and silver in 1759',
+		url: 'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: '清朝统一新疆后新疆铸造和流通的货币',
+			url: 'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html'
+		}
+	},
+	'tounsy-darfour': {
+		id: 'tounsy-darfour',
+		name: 'El-Tounsy: cloth and the dollar in Darfur',
+		url: 'https://www.gutenberg.org/ebooks/79165',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'El-Tounsy, Mohammed ibn-Omar',
+			title: 'Voyage au Darfour',
+			url: 'https://www.gutenberg.org/ebooks/79165'
+		}
+	},
+	'edict-brass': {
+		id: 'edict-brass',
+		name: 'Diocletian’s price edict of 301: brass and silver',
+		url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Kropff, Antony',
+			title: 'An English translation of the Edict on Maximum Prices',
+			url: 'https://kark.uib.no/antikk/dias/priceedict.pdf'
+		}
+	},
+	'miles-cordoba': {
+		id: 'miles-cordoba',
+		name: 'Tonegawa Collection: the silver in the dirhams of al-Andalus',
+		url: 'https://feluses.ucm.es/tone_nota5',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Colección Tonegawa, nota 5',
+			url: 'https://feluses.ucm.es/tone_nota5'
+		}
+	},
+	'barkay-malichus': {
+		id: 'barkay-malichus',
+		name: 'Barkay: the silver coins of the last Nabataean kings',
+		url: 'https://www.academia.edu/11133189/The_Coinage_of_the_Nabataean_King_Malichus_II_40_70_AD_',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Barkay, Rachel',
+			title: 'The Coinage of the Nabataean King Malichus II (40–70 AD)',
+			url: 'https://www.academia.edu/11133189/The_Coinage_of_the_Nabataean_King_Malichus_II_40_70_AD_'
+		}
+	},
+	'laslett-macedonia': {
+		id: 'laslett-macedonia',
+		name: 'Laslett: the coinage of the kings of Macedon',
+		url: 'https://ora.ox.ac.uk/objects/uuid:b07e4257-ccd4-4e82-9d11-0eb4e67824e2/files/dwh246s12d',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Laslett, Laura',
+			title: 'The Making of Philip’s Macedonia',
+			url: 'https://ora.ox.ac.uk/objects/uuid:b07e4257-ccd4-4e82-9d11-0eb4e67824e2/files/dwh246s12d'
+		}
+	},
 	'timurid-coinage': {
 		id: 'timurid-coinage',
 		name: 'Ancient History Sites, “Timurid Coinage and Money”: the weight of the tanga',

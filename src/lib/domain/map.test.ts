@@ -53,6 +53,29 @@ describe('where currencies were used', () => {
 		expect(refs('YUD', 1980)).toEqual(['c:345']);
 	});
 
+	it('has the areas of the blank states’ to-do list', () => {
+		for (const [id, year, ref] of [
+			['XAU', 1100, 'h:Tibetans'],
+			['X-CNW', 400, 'h:Tarim Basin (Western Regions)'],
+			['X-INW', 1100, 'h:Pala Empire'],
+			['X-INY', 1600, 'h:Bijapur Sultanate'],
+			['X-CNW', 1600, 'h:Trịnh lords'],
+			['X-XRS', 520, 'h:Ostrogothic Kingdom'],
+			['X-OTA', 1600, 'h:Principality of Moldavia'],
+			['X-XHF', 1300, 'h:Zayyanid Dynasty'],
+			['X-XGH', 1370, 'h:Blue Horde'],
+			['X-INK', 300, 'h:Eastern Kushans'],
+			['X-XBD', 1600, 'h:Tümed'],
+			['X-XCO', 1000, 'h:Caliphate of Córdoba']
+		] as const)
+			expect(refs(id, year), id).toContain(ref);
+		// In place of the borders that stood in for them
+		expect(refs('X-XGH', 1370)).not.toContain('h:Golden Horde');
+		expect(refs('X-INK', 300)).not.toContain('h:Kushan Empire');
+		expect(stateNoteAt(map, 'h:Tibetans', 999)).toBeDefined();
+		expect(stateNoteAt(map, 'h:Tibetans', 1000)).toBeUndefined();
+	});
+
 	it('has a place once for a currency known by several codes', () => {
 		const zimbabwe = byEntry(map, (id) => ({ id: id === 'ZWR' ? 'X-ZWF' : id }));
 		expect(areasAt(map, 'ZWR', 2009)).toHaveLength(1);
@@ -559,12 +582,15 @@ it('has silver and barley where they were the money before coins', () => {
 });
 
 it('has rice and silk where coins were missing', () => {
-	for (const y of [225, 450]) {
-		expect(refs('X-XSK', y)).toHaveLength(1);
+	for (const y of [225, 450])
 		expect(refs('X-CNW', y).filter((r) => refs('X-XSK', y).includes(r))).toEqual([]);
-	}
+	expect(refs('X-XSK', 225)).toEqual(['h:Cao Wei']);
+	expect(refs('X-XSK', 450)).toEqual(['h:Northern Wei', 'h:Rouran Khaganate']);
 	expect(refs('X-XSK', 550)).toEqual([]);
-	expect(refs('X-CNW', 450)).toEqual(['h:Liu Song Dynasty']);
+	expect(refs('X-CNW', 450).toSorted()).toEqual([
+		'h:Liu Song Dynasty',
+		'h:Tarim Basin (Western Regions)'
+	]);
 	expect(refs('X-CNW', 500)).toContain('h:Northern Wei');
 	expect(refs('X-XRI', 960)).toEqual(['h:Goryeo']);
 	for (const id of ['X-XRI', 'X-XSK']) expect(refs(id, 1100)).toContain('h:Heian Japan');

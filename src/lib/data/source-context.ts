@@ -4069,6 +4069,72 @@ export const CONTEXT: Record<
 		context:
 			'What a viss of ganza, the copper and lead money of Pegu, was worth to a Venetian merchant who was there in 1569. One man’s round figure, for one year.'
 	},
+	'lakdiva-kahavanu': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The gold in a collection’s coins of Sri Lanka, one of each kind, by X-ray. The kinds aren’t dated, so all the years share one wide range.'
+	},
+	'macdowall-heraus': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight and the silver of the coins of Heraus, an early Kushan ruler, by a numismatist. Those struck before him copied Greek kings’, and nothing says how much silver they held.'
+	},
+	'davidovich-masud': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The one standard of weight and silver that the reform of 1271 gave to every mint, by a historian who studied the hoards. Coins that were weighed are a little lighter.'
+	},
+	'ming-horse-fair': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the Ming paid the Tümed for horses at one fair in 1571. It is a price at the border, partly paid in goods set above their worth, and a horse stands for any head of large livestock.'
+	},
+	'levshin-1832': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The average price of the sheep that Kazakhs sold to Russians in 1827. The source doesn’t say which rouble it means: paper roubles are assumed, and in silver ones a sheep would be worth nearly four times as much.'
+	},
+	'qing-pul': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The rate of the old copper pul to silver that a Qing general reported to the emperor in 1759. It is one rate, from the end of the coin’s time.'
+	},
+	'tounsy-darfour': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the cotton cloth of Darfur was worth in Spanish dollars, by an Egyptian who lived there from 1803 to 1811. One man’s round figure.'
+	},
+	'edict-brass': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The top prices of brass and silver at Rome in 301, for a value of the brass that people at Adulis cut up as money. No price there is known, so it is only a rough guide.'
+	},
+	'miles-cordoba': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver in Córdoba’s dirhams, ruler by ruler, from a few analyses made in the 19th century. The page itself calls them a very small basis.'
+	},
+	'barkay-malichus': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The average weights of the coins of two kings, and the least silver found in them, by a numismatist.'
+	},
+	'laslett-macedonia': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weights and silver of the coins of Macedon’s kings, in a thesis. Between Archelaus and Philip II no value is given.'
+	},
 	'timurid-coinage': {
 		group: 'fx',
 		tier: 'D',

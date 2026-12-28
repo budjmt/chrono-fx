@@ -134,14 +134,32 @@ describe('checkContinuity', () => {
 			// and Roman Egypt's drachma, valued by the denarius, 20–296 CE (R-138), and the Western Satraps drachm 43–409
 			// (R-166), so those are left out too.
 			expect(
-				checkContinuity(without('X-XWS', 'X-XRD', 'X-XPA', 'X-XTY', 'X-EGR'), history)
-			).toEqual(['continuity: no currency converts to today in 9–94']);
-			expect(
-				checkContinuity(without('X-XWS', 'X-XRD', 'X-XPA', 'X-XSN', 'X-XTY', 'X-EGR'), history)
+				checkContinuity(
+					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU'),
+					history
+				)
 			).toEqual(['continuity: no currency converts to today in 9–94']);
 			expect(
 				checkContinuity(
-					without('X-XWS', 'X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN', 'X-XTY', 'X-EGR'),
+					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XSN', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU'),
+					history
+				)
+			).toEqual(['continuity: no currency converts to today in 9–94']);
+			expect(
+				checkContinuity(
+					without(
+						'X-XWS',
+						'X-XRD',
+						'X-XPA',
+						'X-INA',
+						'X-CNW',
+						'X-XSN',
+						'X-XTY',
+						'X-EGR',
+						'X-XNB',
+						'X-XBR',
+						'X-XYU'
+					),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);

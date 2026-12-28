@@ -708,20 +708,20 @@ The proposal in section 13 stands, at tier E. The sheep is the stronger of the t
 
 ## 15. To do: what is ready, and what is pending
 
-Left for another session, at the user's word (2026-12-28). **Nothing in this list is done yet.** The evidence is in the section named; the table has every row.
+Left for another session, at the user's word (2026-12-28). **Parts 1, 2 and the label are done, and 11 currencies of part 3** ([what was added, and what was left out](../m0-data-sources.md#the-to-do-list-of-the-blank-states-2026-12-28-r-166)); a ticked box is on the map. The evidence is in the section named; the table has every row.
 
 ### 1. Correct four notes that are live now
 
 Wording in section 17.
 
-- [ ] **Khmer Empire:** it says no coins have been found at Angkor's sites. That is wrong, so do this first.
-- [ ] **Sibir:** add the coins found at its capital.
-- [ ] **Kamarupa:** add the copper coins given to two 9th-century kings.
-- [ ] **Tibetans:** end the note at 999, together with the gold below.
+- [x] **Khmer Empire:** it says no coins have been found at Angkor's sites. That is wrong, so do this first.
+- [x] **Sibir:** add the coins found at its capital.
+- [x] **Kamarupa:** add the copper coins given to two 9th-century kings.
+- [x] **Tibetans:** end the note at 999, together with the gold below.
 
 ### 2. Draw 80 areas for currencies the app has
 
-- [ ] Add these to `ALSO` in `scripts/data/map-regions.ts`. "Low" ones need another look first.
+- [x] Add these to `ALSO` in `scripts/data/map-regions.ts`. "Low" ones need another look first. **Not drawn:** the low ones, the Lakhmids, and Iberia and Albania in the Caucasus, whose names are to be reviewed first (section 29).
 
 ```ts
 'X-INW': [
@@ -862,12 +862,12 @@ XAU: [
 ],
 ```
 
-- [ ] `XAU` is in the catalogue but not on the map yet: check how it shows.
-- [ ] `X-INK`: drop its dotted row on `h:Kushan Empire` from 238.
-- [ ] `X-XGH`: with the Blue Horde drawn, drop the borrowed borders the map uses for 1363–1384.
+- [x] `XAU` is in the catalogue but not on the map yet: check how it shows.
+- [x] `X-INK`: drop its dotted row on `h:Kushan Empire` from 238.
+- [x] `X-XGH`: with the Blue Horde drawn, drop the borrowed borders the map uses for 1363–1384.
 - [ ] First or last years to move, with no new currency: `X-SEM` back to 1153 (section 27), `X-XFD` on to 922 and `X-INY` on to 1686 (section 28).
 - [ ] `X-MLC`: Mali's cowries could start in 1337, not 1352, if the currency's first year is moved back (section 22).
-- [ ] `X-INW`: Bengal's cowries were held back on 2026-12-27, as the years start before the currency's first value.
+- [x] `X-INW`: Bengal's cowries were held back on 2026-12-27, as the years start before the currency's first value.
 
 ### 3. Build the new currencies
 
@@ -876,16 +876,17 @@ There are 62 in the table. They need the catalogue build, and so Wikimedia. **Wi
 - [ ] The _sirma_ abazi, Kartli-Kakheti, 1762–1801: 2.75 g of silver (section 28, tier C or D)
 - [ ] The Wallachian silver ducat, 1365–1456: at first 0.98 g of silver (section 28, tier D)
 - [ ] The Indo-Parthian tetradrachm, 1–90: about 3.9 g of silver (section 27, tier D)
-- [ ] The gold _kahavanu_, Sri Lanka, 853–1017: up to 3.3 g of gold (section 25, tier D)
-- [ ] The Yuezhi tetradrachm, 127 BCE – 29 CE: 12–14 g of silver from about 1 CE (section 25, tier D)
-- [ ] The _bodo_, a head of large livestock, Mongol states, 1571–1756: 5 sheep, and about 190–290 g of silver (section 24, tier D). Section 31 has values for 1405, 1453 and the 1740s, tier E
+- [x] The gold _kahavanu_, Sri Lanka, 853–1017: up to 3.3 g of gold (section 25, tier D)
+- [x] The Yuezhi tetradrachm, 127 BCE – 29 CE: 12–14 g of silver from about 1 CE (section 25, tier D)
+- [x] The _bodo_, a head of large livestock, Mongol states, 1571–1756: 5 sheep, and about 190–290 g of silver (section 24, tier D). Section 31 has values for 1405, 1453 and the 1740s, tier E
 - [ ] Sheep of the Nogai Horde, 1500–1634: about 3 g of silver (section 31, tier E)
-- [ ] Masud Beg's dirham, Chagatai Khanate, 1294–1317: about 1.7 g of silver (section 23, tier D)
-- [ ] Sheep on the Kazakh steppe, 1700–1847 (section 14, tier D), with 11–12 g of silver for the later 18th century (section 31)
-- [ ] Yarkand _pul_, Yarkand Khanate and Dzungars, 1635–1686 and 1700–1756: 50 to a tael in 1759 (sections 9 and 18, tier D)
-- [ ] Darfur's cloth, 1793–1876: 4 to the Spanish dollar, 1803–11 (section 20, tier D)
-- [ ] Brass at Aksum, 1–269 (sections 13 and 14, tier E)
-- [ ] The ones the summary names from earlier sections: Córdoba's dirham, the Nabataean drachm, the Macedonian stater and the ban liang
+- [x] Masud Beg's dirham, Chagatai Khanate, 1294–1317: about 1.7 g of silver (section 23, tier D)
+- [x] Sheep on the Kazakh steppe, 1700–1847 (section 14, tier D), with 11–12 g of silver for the later 18th century (section 31)
+- [x] Yarkand _pul_, Yarkand Khanate and Dzungars, 1635–1686 and 1700–1756: 50 to a tael in 1759 (sections 9 and 18, tier D)
+- [x] Darfur's cloth, 1793–1876: 4 to the Spanish dollar, 1803–11 (section 20, tier D)
+- [x] Brass at Aksum, 1–269 (sections 13 and 14, tier E)
+- [x] Córdoba's dirham, the Nabataean drachm and the Macedonian stater
+- [ ] The ban liang: its value is in goods, not silver (section 8)
 - [ ] **Conversion through livestock** (agreed by the user, 2026-12-28): a method beside grain and the metals, from the prices in section 31. It needs a change to spec §4.2, a decision in §9, a data file with a source and tier for each price, and tests. Each place keeps its own rates, as a horse was worth from 2 to 16 sheep.
 - [ ] Then the rest of the table, which have no value yet. Official cotton cloth at Qocho (section 19) is the best attested of the later ones.
 
@@ -906,7 +907,7 @@ The user wants no new notes on the map yet. A note must go when its currency is 
 
 - [x] Sensitivity review of the names and wording: done on 2026-12-28 (section 21), with six rows in [docs/sensitivities.md](../../sensitivities.md).
 - [x] The six rows: **settled by the user on 2026-12-28, as proposed.**
-- [ ] **Change the live label** "Protectorate of the Western Regions" on the Tarim to "Tarim Basin (Western Regions)". It goes in `POLITY_NAMES` in `scripts/data/map-names.ts`, and the `h:` references change with it, as for Balhae.
+- [x] **Change the live label** "Protectorate of the Western Regions" on the Tarim to "Tarim Basin (Western Regions)". It goes in `POLITY_NAMES` in `scripts/data/map-names.ts`, and the `h:` references change with it, as for Balhae.
 - [ ] Trim the years: 29 of the table's rows run across or a year past years in which the map doesn't have the state (checked against Cliopatria on 2026-12-28). The widest gaps are the Tarim (82 years, 224–305), Kashmir (58, 1236–1293), Rum (45, 1260–1304) and the smaller taifas.
 - [ ] Follow the settled wording in section 21 for whatever is drawn.
 - [ ] Open the pages behind the [S] marks for whatever is drawn. Most were read as search extracts only.

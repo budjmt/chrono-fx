@@ -713,7 +713,9 @@ export const POLITY_NAMES: Record<string, string> = {
 	'Omani Slave Coast': 'Omani coast of East Africa',
 	// By their Korean and Chinese names, as both countries claim their history (the user, 2026-12-28)
 	Balhae: 'Balhae (Bohai)',
-	Goguryeo: 'Goguryeo (Gaogouli)'
+	Goguryeo: 'Goguryeo (Gaogouli)',
+	// Not China's for all of 117–601: the office lapsed, and had ended by 439 (the user, 2026-12-28)
+	'Protectorate of the Western Regions': 'Tarim Basin (Western Regions)'
 };
 
 /** Where the areas of map-regions.ts that nothing else in the data supports come from. */

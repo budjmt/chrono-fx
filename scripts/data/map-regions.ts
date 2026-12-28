@@ -593,6 +593,9 @@ export const ALSO: Record<
 	'X-NPM': [['h:Tibet', 1650, 1791, true]],
 	'X-XTB': [['h:Tibet', 1763, 1793, true]],
 	'X-XRS': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Ostrogothic Kingdom', 500, 560],
+		['h:Vandal Kingdom', 439, 533, true],
 		// The only coins there: the state struck none
 		['h:First Bulgarian Empire', 900, 1017, true],
 		['h:Visigothic Kingdom', 426, 583, true],
@@ -601,16 +604,23 @@ export const ALSO: Record<
 		['h:Umayyad Caliphate', 656, 696, true]
 	],
 	'X-XSN': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Turk Shahis', 561, 651, true],
 		['h:Kingdom of Armenia', 224, 428, true],
 		['h:Hephthalites', 474, 560, true],
 		['h:Rashidun Caliphate', 633, 665, true],
 		['h:Umayyad Caliphate', 656, 697, true],
+		// Their own drachms of the kind, and Persia's before the copies of Peroz's
+		['h:Kidarites', 358, 450, true],
+		['h:Hephthalites', 410, 473, true],
 		// At Turfan, in contracts from 584
 		['h:Göktürk Khaganate', 584, 586, true],
 		['h:Western Göktürks', 587, 640, true]
 	],
 	// The Chaulukyas' own; other western Indian states had coins of the kind too.
 	'X-INC': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Paramara Dynasty', 980, 1235, true],
 		['h:Chaulukya Dynasty', 947, 1249],
 		['h:Rashtrakuta Dynasty', 940, 989, true]
 	],
@@ -619,7 +629,66 @@ export const ALSO: Record<
 	'X-ESB': [['h:Crown of Aragon', 1169, 1515, true]],
 	'X-DKM': [['h:Kalmar Union', 1402, 1525, true]],
 	'X-SEM': [['h:Kalmar Union', 1402, 1520, true]],
-	'X-XGH': [['h:Golden Horde', 1411, 1494, true]],
+	'X-XGH': [
+		// The western half of the Horde, and a mint on the Syr Darya in the eastern one
+		['h:Blue Horde', 1363, 1384],
+		['h:White Horde', 1367, 1377, true],
+		['h:Golden Horde', 1411, 1494, true]
+	],
+	// The khanate had no mint of its own: its hoards are of Moscow's coins
+	'X-RUM': [['h:Khanate of Kazan', 1440, 1551, true]],
+	'X-EGM': [
+		// At Qasr Ibrim, in letters and deeds, at Egypt's own rates
+		['h:Makuria', 1172, 1414, true],
+		['h:Ifat Sultanate', 1285, 1414, true]
+	],
+	// The later Kushans', and the Kushano-Sasanians' on their model
+	'X-INK': [
+		['h:Eastern Kushans', 238, 346],
+		['h:Indo-Sasanian Empire', 260, 357, true]
+	],
+	'X-ETA': [['h:Himyarite Kingdom', 400, 533, true]],
+	// Delhi's, struck in the Chauhans' names from their taking of the city
+	'X-IND': [['h:Chauhan Dynasty', 1154, 1192, true]],
+	'X-OTA': [
+		['h:Principality of Moldavia', 1527, 1687, true],
+		['h:Principality of Wallachia', 1457, 1599, true],
+		['h:Principality of Wallachia', 1602, 1687, true],
+		['h:Kingdom of Imereti', 1612, 1687, true]
+	],
+	'X-INY': [
+		['h:Bijapur Sultanate', 1492, 1646, true],
+		['h:Golconda Sultanate', 1519, 1646, true],
+		['h:Ahmadnagar Sultanate', 1492, 1646, true],
+		['h:Berar Sultanate', 1492, 1578, true],
+		['h:Bidar Sultanate', 1492, 1618, true]
+	],
+	'X-IRT': [
+		['h:Hotaki Dynasty', 1709, 1737, true],
+		['h:Kingdom of Kartli', 1612, 1737, true],
+		['h:Kingdom of Kartli', 1744, 1761, true],
+		['h:Kingdom of Kakheti', 1706, 1737, true],
+		['h:Kingdom of Kakheti', 1744, 1761, true],
+		['h:Kingdom of Imereti', 1612, 1774, true]
+	],
+	'X-NLL': [
+		['h:Principality of Moldavia', 1590, 1713, true],
+		['h:Principality of Wallachia', 1602, 1713, true]
+	],
+	'X-XIK': [['h:Kingdom of Georgia', 1333, 1346, true]],
+	'X-XHF': [['h:Zayyanid Dynasty', 1236, 1555]],
+	'X-JPC': [
+		['h:Trịnh lords', 1661, 1677, true],
+		['h:Nguyễn lords', 1633, 1677, true]
+	],
+	// Gold by weight ("The to-do list of the blank states" in docs/research/m0-data-sources.md)
+	XAU: [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Hunnic Empire', 430, 468, true],
+		['h:Tibetans', 1000, 1259, true],
+		['h:Tibet', 1363, 1649, true],
+		['h:Scandinavian minor kingdoms', 500, 550, true]
+	],
 	'X-XIS': [['h:Indo-Scythians', -57, 20, true]],
 	'X-XWS': [['h:Western Satraps', 43, 409]],
 	'X-XLY': [['h:Achaemenid Empire', -545, -500, true]],
@@ -702,7 +771,9 @@ export const ALSO: Record<
 		['h:Cao Wei', 221, 226],
 		['h:Northern Wei', 386, 494],
 		// At Turfan and Dunhuang, beside rugs and cotton, then grain
-		['h:Rouran Khaganate', 460, 488, true],
+		['h:Rouran Khaganate', 423, 514, true],
+		// Beside horses, from the yearly trade with the Tang
+		['h:Uyghur Khaganate', 758, 839, true],
 		['h:Tang Dynasty', 618, 906, true],
 		// With rice, other cloth and furs, as above
 		['h:Balhae (Bohai)', 705, 925, true],
@@ -719,6 +790,9 @@ export const ALSO: Record<
 		['h:Akkadian Empire', -2299, -2100, true]
 	],
 	XAG: [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Kingdom of Sweden', 980, 1152, true],
+		['h:Kingdom of Poland', 962, 1138, true],
 		['h:Hittites', -1649, -1100, true],
 		['h:Phoenicia', -1199, -599, true],
 		['h:Philistia', -1199, -599],
@@ -736,7 +810,10 @@ export const ALSO: Record<
 		['h:Old Kingdom of Norway', 866, 1045, true],
 		['h:Icelandic Commonwealth', 936, 1271, true],
 		// "Tiger tongues", ingots of the 16th to the 18th century
-		['h:Lan Xang', 1501, 1708, true]
+		['h:Lan Xang', 1501, 1708, true],
+		// Weighed to the smallest units, by the History of the Song; and by the tael from China
+		['h:Chámpa', 960, 1279, true],
+		['h:Cambodia', 1440, 1594, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
 	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
@@ -773,6 +850,8 @@ export const ALSO: Record<
 	// The Greek cities of the time, not today's Greece: but in the years in which the borders have Athens
 	// and Corinth under Alexander, his heirs or Rome, whose dots would be over half of Asia (LEFT_OUT)
 	'X-XAR': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Thirtieth Dynasty of Egypt', -383, -338, true],
 		['h:Greek City-States', -545, -337, true],
 		['h:Greek City-States', -322, -315, true],
 		['h:Greek City-States', -300, -291, true],
@@ -796,10 +875,41 @@ export const ALSO: Record<
 	// and the balish was for large sums only. Every mint of the Empire had pfennigs of its own.
 	'X-XTT': [
 		['h:Timurid Empire', 1392, 1405],
-		['h:Timurid Empire', 1406, 1507, true]
+		['h:Timurid Empire', 1406, 1507, true],
+		// Their own, of the same weight
+		['h:Qara Qoyunlu', 1440, 1467, true],
+		['h:Aq Qoyunlu', 1453, 1497, true]
 	],
 	'X-XKB': [['h:Chagatai Khanate', 1318, 1370, true]],
-	'X-XSH': [['h:Khanate of Bukhara', 1516, 1784]],
+	'X-XSH': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Khanate of Khiva', 1512, 1784, true],
+		['h:Khanate of Bukhara', 1516, 1784],
+		// In the towns of the south
+		['h:Kazakh Khanate', 1600, 1699, true]
+	],
+	// ── New currencies of the same to-do list ──
+	'X-XKH': [['h:Anurādhapura', 853, 1017, true]],
+	'X-XYU': [['h:Yuezhi', -126, 29, true]],
+	'X-XMD': [
+		// Before the khanate's borders are known
+		['t:UZ', 1271, 1293, true],
+		['t:KG', 1271, 1293, true],
+		['h:Chagatai Khanate', 1294, 1317, true]
+	],
+	'X-XBD': [
+		['h:Northern Yuan', 1571, 1635, true],
+		['h:Tümed', 1571, 1699, true],
+		['h:Khalkha Mongols', 1636, 1695, true]
+	],
+	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
+	'X-XYP': [
+		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
+		['h:Eastern Moghulistan', 1635, 1686, true],
+		['h:Dzungar Khanate', 1687, 1756, true]
+	],
+	'X-XDF': [['h:Sultanate of Darfur', 1793, 1876, true]],
+	'X-XBR': [['h:Kingdom of Axum', 1, 269, true]],
 	'X-NVD': [['h:Novgorod Republic', 1420, 1478]],
 	// Seen in Pegu, in the south, and beside silver by weight later
 	'X-XGZ': [['h:Toungoo Dynasty', 1569, 1727, true]],
@@ -817,6 +927,8 @@ export const ALSO: Record<
 	],
 	'X-ETS': [['h:Ethiopian Empire', 1520, 1799]],
 	'X-XAH': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Hamdanid Emirates', 936, 1009, true],
 		// Counted by weight in the north, until few came after the 950s.
 		['h:Scandinavian minor kingdoms', 800, 959, true],
 		['h:Khazaria', 800, 965, true],
@@ -827,12 +939,17 @@ export const ALSO: Record<
 		['h:Volga Bulgaria', 902, 990, true],
 		["h:Kievan Rus'", 900, 1000, true],
 		// The Samanids' coin carried on, with less and less silver in it
-		['h:Kara-Khanids', 991, 1045, true]
+		['h:Kara-Khanids', 991, 1045, true],
+		['h:Saffarid Dynasty', 860, 899]
 	],
 	'X-XAD': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Tulunids', 875, 910],
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
 		['h:Buyid Dynasty', 936, 1055],
 		['h:Ghaznavid Empire', 998, 1030, true],
+		// Mawdud's
+		['h:Ghaznavid Empire', 1041, 1048, true],
 		// Ibrahim's, some of them debased
 		['h:Ghaznavid Empire', 1059, 1099, true],
 		['h:Great Seljuk Empire', 1040, 1117],
@@ -842,10 +959,24 @@ export const ALSO: Record<
 		// While silver was scarce, to 1271, gold went beside copper coated in silver
 		['h:Khwarezmid Dynasty', 1094, 1201, true],
 		['h:Khwarezmid Empire', 1202, 1220, true],
-		['h:Kara-Khitans', 1126, 1219, true]
+		['h:Kara-Khitans', 1126, 1219, true],
+		// The amiri dinar of Mosul, from 1145 at the latest
+		['h:Zengid Dynasty', 1139, 1259, true]
 	],
 
 	'X-CNW': [
+		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		['h:Western Wei', 540, 560],
+		['h:Northern Qi', 555, 576],
+		['h:Northern Zhou', 561, 586],
+		['h:Later Jin Dynasty', 1619, 1644, true],
+		['h:Southern Ming', 1645, 1658],
+		['h:Southern Ming', 1662, 1682],
+		['h:Lê Dynasty', 1429, 1528, true],
+		['h:Lê Dynasty', 1534, 1571, true],
+		['h:Mạc Dynasty', 1529, 1676, true],
+		['h:Trịnh lords', 1572, 1787, true],
+		['h:Nguyễn lords', 1572, 1775, true],
 		// Chinese coins, Japan's money from the 12th century ("Known money in more states" there).
 		['h:Heian Japan', 1150, 1187, true],
 		['h:Kamakura Shogunate', 1188, 1332, true],
@@ -853,7 +984,10 @@ export const ALSO: Record<
 		['h:Sultanate of Johor', 1529, 1826, true],
 		['h:Sultanate of Brunei', 1363, 1868, true],
 		['h:Shu Han', 224, 262],
-		['h:Eastern Wu', 236, 246, true],
+		// In taxes of 235 before the state cast its own
+		['h:Eastern Wu', 222, 246, true],
+		// Beside grain and cloth in the oases, two of which cast coins of the kind
+		['h:Tarim Basin (Western Regions)', 117, 601, true],
 		// The Five Dynasties, and those of the Ten Kingdoms that are known to have cast coins
 		...[
 			'Later Liang Dynasty',
@@ -878,7 +1012,15 @@ export const ALSO: Record<
 	// The whole island, which today's Ireland isn't
 	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
 	'X-IEO': [[`r:${NORTHERN_IRELAND}`, 1460, 1825, true]],
-	'X-INW': [['t:BD', 1669, 1860, true]],
+	'X-INW': [
+		// In inscriptions, and found at Paharpur
+		['h:Pala Empire', 850, 1168, true],
+		['h:Sena Dynasty', 1072, 1235, true],
+		// For small purchases, beside the sultans' silver
+		['h:Sultanate of Bengal', 1344, 1533, true],
+		['t:BD', 1236, 1343, true],
+		['t:BD', 1534, 1860, true]
+	],
 	'X-MXC': [
 		...(['GT', 'BZ', 'SV', 'HN', 'NI'] as const).map((c): [ShapeRef, Year, Year, true] => [
 			`t:${c}`,
@@ -1444,9 +1586,9 @@ const MONGOLIA: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://mdpi.com/2077-1444/8/11/240'
 };
 const ANGKOR: Omit<StateNote, 'from' | 'to'> = {
-	text: 'No coins have been found at Angkor’s sites. Most was paid for in kind, and some large sums in silver or gold ingots.',
-	source: 'Epinal, Cambodia from Funan to Chenla',
-	url: 'https://angkordatabase.asia/books/cambodia-from-funan-to-chenla-a-thousand-years-of-monetary-history'
+	text: 'Few coins have been found at Angkor’s sites, and it isn’t known that they were money there. Most was paid for in kind, and some large sums in silver or gold ingots.',
+	source: 'Hendrickson and others (2025)',
+	url: 'https://link.springer.com/article/10.1007/s41826-025-00108-z'
 };
 const TIBET: Omit<StateNote, 'from' | 'to'> = {
 	text: 'Most trade was by barter until contact with China grew in the 13th century.',
@@ -1486,24 +1628,25 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 		{
 			from: 353,
 			to: 1138,
-			text: 'Land was valued in rice, and money was little used in Assam before the 15th century.',
+			text: 'Land was valued in rice, and money was little used in Assam before the 15th century. A few copper coins are thought to be of two kings of the 9th.',
 			...WICKS
 		}
 	],
 	'h:Tibetan Empire': [{ from: 623, to: 799, ...TIBET }],
-	'h:Tibetans': [{ from: 850, to: 1259, ...TIBET }],
+	// Then gold by weight (ALSO)
+	'h:Tibetans': [{ from: 850, to: 999, ...TIBET }],
 	'h:Khmer Empire': [
 		{ from: 802, to: 1295, ...ANGKOR },
 		{ from: 1298, to: 1431, ...ANGKOR }
 	],
-	'h:Northern Yuan': [{ from: 1375, to: 1635, ...MONGOLIA }],
-	'h:Tümed': [{ from: 1547, to: 1699, ...MONGOLIA }],
-	'h:Khalkha Mongols': [{ from: 1636, to: 1695, ...MONGOLIA }],
+	// From 1571 the bodo (ALSO)
+	'h:Northern Yuan': [{ from: 1375, to: 1570, ...MONGOLIA }],
+	'h:Tümed': [{ from: 1547, to: 1570, ...MONGOLIA }],
 	'h:Khanate of Sibir': [
 		{
 			from: 1429,
 			to: 1587,
-			text: 'Its northern subjects paid their tribute in sable and other furs.',
+			text: 'Eastern coins and Russian kopeks have been found at its capital. Its northern subjects paid their tribute in sable and other furs.',
 			source: 'Naumenko and Bortnikova (2019)',
 			url: 'https://www.sociostudies.org/journal/articles/2091073/'
 		}
@@ -1585,6 +1728,26 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		null
 	]),
 	'X-NVD': [['t:RU', 1420, null]],
+	// The last borders of an undivided state stood in for its parts, which are drawn themselves (ALSO)
+	'X-XGH': [['h:Golden Horde', 1363, 1384]],
+	'X-INK': [['h:Kushan Empire', 238, 346]],
+	// West Bengal by the states of the time, where they are known
+	'X-INW': [
+		['r:IN-WB', 850, 1235],
+		['r:IN-WB', 1344, 1533]
+	],
+	'X-XKH': [['t:LK', 853, null]],
+	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),
+	'X-XMD': [
+		['t:KZ', 1271, null],
+		['t:KG', 1294, null],
+		['t:UZ', 1294, null]
+	],
+	'X-XBD': (['MN', 'CN'] as const).map((c) => [`t:${c}`, 1571, null]),
+	'X-XKS': [['t:KZ', 1700, null]],
+	'X-XYP': [['t:CN', 1635, null]],
+	'X-XDF': [['t:SD', 1793, null]],
+	'X-XBR': (['ET', 'ER'] as const).map((c) => [`t:${c}`, 1, null]),
 	'X-XGZ': [['t:MM', 1569, null]],
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),

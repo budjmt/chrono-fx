@@ -1538,7 +1538,8 @@ export const ANCIENT: Currency[] = [
 		region: 'asia',
 		// Valued from Bowrey's 1670s to Elliot's c. 1845; Wikipedia's "Shell money" says cowries were
 		// used in India "up to around 1830", Elliot that they were "nearly superseded" by copper.
-		validFrom: 1669,
+		// Money in Bengal from its inscriptions of the Palas; no value is known before Bowrey's.
+		validFrom: 850,
 		validTo: 1860,
 		kind: 'national',
 		metal: 'XAG',

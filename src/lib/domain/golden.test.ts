@@ -5401,6 +5401,17 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XSH', 1508, 'XAG', 5.15],
 		['X-XSH', 1590, 'XAG', 4.5],
 		['X-XSH', 1690, 'XAG', 1.14],
+		['X-XKH', 935, 'XAU', 2.4],
+		['X-XYU', 15, 'XAG', 12.9],
+		['X-XMD', 1294, 'XAG', 1.68],
+		['X-XBD', 1571, 'XAG', 287],
+		['X-XKS', 1827, 'XAG', 31],
+		['X-XYP', 1728, 'XAG', 0.75],
+		['X-XDF', 1807, 'XAG', 6.06],
+		['X-XBR', 135, 'XAG', 5.5],
+		['X-XCO', 994, 'XAG', 1.97],
+		['X-XNB', 55, 'XAG', 1.7],
+		['X-XMK', -345, 'XAG', 14.2],
 		['X-NVD', 1450, 'XAG', 0.73],
 		['X-XGZ', 1569, 'XAU', 1.77],
 		['X-XKB', 1322, 'XAG', 8],
@@ -5414,7 +5425,9 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XMA', 850, 'XAG', 2.4]
 	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
 		const r = run(1, id, year, metal, year, 'cti');
-		expect(r).toMatchObject({ ok: true, tier: 'D' });
+		// Two rest on a price that has to be guessed at
+		const tier = id === 'X-XKS' || id === 'X-XBR' ? 'E' : 'D';
+		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});
 	it('has no value for years without a weight', () => {
@@ -5423,6 +5436,10 @@ describe('golden: old money for the map (R-166)', () => {
 			['X-XKB', 1350],
 			['X-XSH', 1660],
 			['X-XGZ', 1650],
+			['X-XCO', 920],
+			['X-XMK', -380],
+			['X-XYU', -50],
+			['X-INW', 1000],
 			['X-XHF', 1300],
 			['X-NOP', 1200],
 			['X-HUA', 1200],
