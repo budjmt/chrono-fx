@@ -79,8 +79,12 @@
 		XAG: 'silver',
 		'X-XWT': 'wheat',
 		'X-XBL': 'barley',
-		'X-XWG': 'days of work'
+		'X-XWG': 'days of work',
+		'X-XOV': 'sheep',
+		'X-XCT': 'cattle',
+		'X-XHO': 'horses'
 	};
+	const LIVESTOCK = new Set(['X-XOV', 'X-XCT', 'X-XHO']);
 	/**
 	 * Goods that aren't currencies, for steps that buy or sell them: "1 DENARIUS paid for 1.82
 	 * days of unskilled work", "A day of unskilled work is paid 58.00 USD in 2025".
@@ -103,7 +107,10 @@
 			unit: 'days of unskilled work',
 			one: 'A day of unskilled work',
 			cost: 'is paid'
-		}
+		},
+		'X-XOV': { verb: 'bought', unit: 'sheep', one: 'A sheep', cost: 'costs' },
+		'X-XCT': { verb: 'bought', unit: 'head of cattle', one: 'A head of cattle', cost: 'costs' },
+		'X-XHO': { verb: 'bought', unit: 'horses', one: 'A horse', cost: 'costs' }
 	};
 	/** An amount of a good or money for it: to the cent, as the data's precision allows. */
 	const fmtGood = (r: number) =>
@@ -377,8 +384,11 @@
 						{formatYear(step.toYear)}, paid at the later wage
 					{:else}
 						Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the same
-						{step.good === 'X-XWT' || step.good === 'X-XBL' ? 'amount' : 'weight'}, sold at the
-						later price
+						{step.good === 'X-XWT' || step.good === 'X-XBL'
+							? 'amount'
+							: LIVESTOCK.has(step.good)
+								? 'number'
+								: 'weight'}, sold at the later price
 					{/if}
 					{@render stepBadge(step, i)}
 				</p>
@@ -395,6 +405,10 @@
 						Barley stands in for all prices: in Babylon it was the staple grain, and wages and
 						rations were paid in it. Today barley is mostly animal feed and malt, and cheap, so this
 						flatters the past even more than wheat does.
+					{:else if LIVESTOCK.has(step.good)}
+						One animal’s price, in one place, stands in for all prices. It could be several times
+						higher or lower in the next country, and by age and breed. Farm animals have also grown
+						much heavier since the Middle Ages. So this gives an order of magnitude only.
 					{:else}
 						This follows the price of {good}, not prices in general: it says what the metal is
 						worth, not what the money would buy.

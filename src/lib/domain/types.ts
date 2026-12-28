@@ -1077,7 +1077,18 @@ export type Step =
  * Or by household purchasing power, between two places (household.ts, R-063).
  */
 export type ConversionMethod =
-	'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour' | 'household' | QuantityMeasure;
+	| 'itc'
+	| 'cti'
+	| 'ref'
+	| 'metal'
+	| 'wheat'
+	| 'barley'
+	| 'labour'
+	| 'sheep'
+	| 'cattle'
+	| 'horses'
+	| 'household'
+	| QuantityMeasure;
 
 /** The methods that value an amount by a good rather than by prices or exchange rates. */
 export type GoodsMethod = Extract<ConversionMethod, 'metal' | 'wheat' | 'barley' | 'labour'>;

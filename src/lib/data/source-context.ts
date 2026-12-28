@@ -4413,6 +4413,95 @@ export const CONTEXT: Record<
 		context:
 			'What the Ming paid the Tümed for horses at one fair in 1571. It is a price at the border, partly paid in goods set above their worth, and a horse stands for any head of large livestock.'
 	},
+	'hittite-prices': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Prices of animals in the laws of the Hittites, in shekels of silver. A law sets them, and the weight of the Hittite shekel is argued over.'
+	},
+	'russkaya-pravda': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the law of Rus had a thief pay for each animal, and beside it the average prices of 1882, which its editor gave to compare them.'
+	},
+	'juyan-horses': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Prices of horses on wooden slips from a Han frontier post, gathered in a popular essay. The slip used here has no year.'
+	},
+	'ding-horses': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a horse fetched in the markets of Dunhuang and Turfan, from contracts and accounts found there. The state paid far more.'
+	},
+	'battuta-horses': {
+		group: 'fx',
+		tier: 'D',
+		context: 'A traveller’s word for what a fine horse cost near Azov about 1333.'
+	},
+	'trepavlov-horses': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The least that a steppe horse cost in Russia’s markets in the first half of the 16th century, by historians who worked from its records.'
+	},
+	'hsus-livestock': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The average value of a sheep and of a head of cattle on American farms each 1 January, by the Department of Agriculture.'
+	},
+	'diocletian-animals': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The most that anyone could ask for the best animals in 301, by an emperor’s edict, not what people paid.'
+	},
+	'curtler-1909': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Single prices of animals in England in the 10th century and in 1194, repeated by a historian from laws and a chronicle.'
+	},
+	'fitch-rogers': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Averages of what colleges, abbeys and other large households paid for live animals, worked out by decade from Thorold Rogers’s books.'
+	},
+	'khalji-prices': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Prices a sultan of Delhi fixed by force for his capital’s markets, low so that he could keep a large army.'
+	},
+	'kiel-1987': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A traveller’s price of 1555 and an average of about 1570, given by a historian to value the tax on sheep.'
+	},
+	'cape-auctions': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The middle price of each kind of animal sold at estate auctions in the Cape Colony each year.'
+	},
+	'tamu-cattle': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Department of Agriculture’s average value of a head of cattle each 1 January, copied by a university.'
+	},
+	'nass-livestock': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The average value of a sheep and of a head of cattle in the United States on 1 January.'
+	},
 	'levshin-1832': {
 		group: 'fx',
 		tier: 'E',

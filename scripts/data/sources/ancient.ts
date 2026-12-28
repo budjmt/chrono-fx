@@ -121,6 +121,7 @@ import {
 	MISSING_CURRENCIES,
 	MISSING_SERIES
 } from './missing-currencies.js';
+import { LIVESTOCK, LIVESTOCK_CITES, LIVESTOCK_SERIES } from './livestock.js';
 import { OLDER_CITES, OLDER_MONEY, OLDER_SERIES } from './older-money.js';
 import { TRANSNISTRIAN_CURRENCIES } from './transnistria.js';
 import { SOMALILAND_CURRENCY } from './somaliland.js';
@@ -142,6 +143,7 @@ export const ANCIENT: Currency[] = [
 	...MISSING_CURRENCIES,
 	...COLLECTOR_CURRENCIES,
 	...OLDER_MONEY,
+	...LIVESTOCK,
 	...TRANSNISTRIAN_CURRENCIES,
 	SOMALILAND_CURRENCY,
 	{
@@ -16794,6 +16796,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	...MISSING_SERIES,
 	...COLLECTOR_SERIES,
 	...OLDER_SERIES,
+	...LIVESTOCK_SERIES,
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -16821,6 +16824,7 @@ export const ANCIENT_CITES = [
 	...MISSING_CITES,
 	...COLLECTOR_CITES,
 	...OLDER_CITES,
+	...LIVESTOCK_CITES,
 	...CONTINENTAL_CITES.map((cite, i) => ({
 		label: `ANCIENT X-USC (Phillips, Bullock) ${i}`,
 		cite

@@ -10,6 +10,7 @@ import { isQuantity, lastPriced, priceIn, quantityPrices } from './quantity.js';
 import { worstTier } from './reliability.js';
 import type {
 	ConversionFailure,
+	ConversionMethod,
 	ConversionRequest,
 	ConversionResult,
 	ConversionSideInput,
@@ -360,12 +361,19 @@ function passOn(ctx: ConversionContext, cur: CurrencyId, id: CurrencyId, w1: Whe
 	return on ?? { id: cur, steps: [] };
 }
 
-/** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
-export const WHEAT: CurrencyId = 'X-XWT';
-/** A hectolitre of barley: the good method 'barley' keeps (Babylon's staple). */
-export const BARLEY: CurrencyId = 'X-XBL';
-/** A day's unskilled work: the good method 'labour' keeps. */
-export const WAGE: CurrencyId = 'X-XWG';
+/**
+ * The good that each of these methods keeps, and what it is rated at best: a hectolitre of wheat, or
+ * of barley (Babylon's staple), a day's unskilled work, or a head of livestock. One good stands for all prices or incomes: C.
+ * An animal's price differed several times over between places: D.
+ */
+export const KEPT: Partial<Record<ConversionMethod, [CurrencyId, Tier]>> = {
+	wheat: ['X-XWT', 'C'],
+	barley: ['X-XBL', 'C'],
+	labour: ['X-XWG', 'C'],
+	sheep: ['X-XOV', 'D'],
+	cattle: ['X-XCT', 'D'],
+	horses: ['X-XHO', 'D']
+};
 
 /** The places standing in for an economy's prices within a step's years (History.places). */
 function placesIn(history: History, economy: EconomyId, x: Year, y: Year) {
@@ -508,6 +516,7 @@ function reprice(
  * or in barley ("barley"), where barley was the staple (Babylon).
  * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
  * worth to the people who earned it.
+ * Or in sheep, cattle or horses: the same, from the few places and years with a price (scripts/data/sources/livestock.ts).
  * Or by one product ("bread", "rice", "electricity"): see `reprice`.
  * Or by household purchasing power ("household"), between two places: see household.ts.
  * A digital asset has no prices of its own to move with: it is kept (`holdAsset`), and exchanged at
@@ -567,23 +576,13 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		const f = take(fxAt(ctx, moved.id, tgt.id, w2, true));
 		if (f) return f;
 		steps.push(...invertSteps(tgt.steps));
-	} else if (
-		req.method === 'metal' ||
-		req.method === 'wheat' ||
-		req.method === 'barley' ||
-		req.method === 'labour'
-	) {
-		// Buy the good then, keep it, sell it later. Wheat stands for all prices, a day's wage for
-		// all incomes: C at best.
-		const good =
-			req.method === 'wheat'
-				? WHEAT
-				: req.method === 'barley'
-					? BARLEY
-					: req.method === 'labour'
-						? WAGE
-						: // The money actually in use then (MXP of 1800 is the Spanish dollar), else as asked.
-							(metalOf(ctx, src.id, w1) ?? metalFor(ctx, X, Z, w1, w2));
+	} else if (req.method === 'metal' || KEPT[req.method]) {
+		// Buy the good then, keep it, sell it later.
+		const [good, tier] = KEPT[req.method] ?? [
+			// The money actually in use then (MXP of 1800 is the Spanish dollar), else as asked.
+			metalOf(ctx, src.id, w1) ?? metalFor(ctx, X, Z, w1, w2),
+			'A' as const
+		];
 		// No live rate quotes wheat or wages: "now" is their latest year.
 		const at = (w: When): When => {
 			if (w !== 'now' || ctx.snapshot.rates[good]) return w;
@@ -603,7 +602,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 				// The years of the prices used: wheat's and wages' "now" is their latest year.
 				fromYear: yearOf(at(w1), ctx),
 				toYear: yearOf(at(w2), ctx),
-				tier: good === WHEAT || good === BARLEY || good === WAGE ? 'C' : 'A',
+				tier,
 				...(note ? { note } : {})
 			});
 		const tgt = resolveAt(ctx, Z, w2, family(src.id));

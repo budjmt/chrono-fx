@@ -3046,6 +3046,186 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html'
 		}
 	},
+	'hittite-prices': {
+		id: 'hittite-prices',
+		name: 'Hittite prices, from the laws',
+		url: 'https://dergipark.org.tr/en/download/article-file/782107',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'DergiPark',
+			title: 'Hititlerde Gündelik Hayata Dair İktisadi İlişkiler',
+			url: 'https://dergipark.org.tr/en/download/article-file/782107'
+		}
+	},
+	'russkaya-pravda': {
+		id: 'russkaya-pravda',
+		name: 'Russkaya Pravda: what livestock was worth',
+		url: 'https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский)',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ключевский, В. О.',
+			title: 'Русская Правда',
+			url: 'https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский)'
+		}
+	},
+	'juyan-horses': {
+		id: 'juyan-horses',
+		name: 'Han slips from Juyan: the price of a horse',
+		url: 'https://www.jianshu.com/p/2dffb3a89d20',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Jianshu',
+			title: '两汉时期的马匹价格',
+			url: 'https://www.jianshu.com/p/2dffb3a89d20'
+		}
+	},
+	'ding-horses': {
+		id: 'ding-horses',
+		name: 'Ding Juntao: the price of a horse under the Tang',
+		url: 'https://www.sohu.com/a/618783254_121124715',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ding Juntao 丁君涛',
+			title: 'On the silk and horse trade of the Tang and the Uyghurs',
+			url: 'https://www.sohu.com/a/618783254_121124715'
+		}
+	},
+	'battuta-horses': {
+		id: 'battuta-horses',
+		name: 'Ibn Battuta: the price of a horse in the Golden Horde',
+		url: 'https://www.vostlit.info/Texts/rus5/Battuta_2/text1.phtml?id=12573',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ibn Battuta',
+			title: 'Travels, in Tiesenhausen’s translation of 1884',
+			url: 'https://www.vostlit.info/Texts/rus5/Battuta_2/text1.phtml?id=12573'
+		}
+	},
+	'trepavlov-horses': {
+		id: 'trepavlov-horses',
+		name: 'Trepavlov: the Nogais’ horse trade',
+		url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Трепавлов, В. В.',
+			title: 'On the Nogais’ horse trade with Russia',
+			url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
+		}
+	},
+	'hsus-livestock': {
+		id: 'hsus-livestock',
+		name: 'Historical Statistics of the United States: livestock',
+		url: 'https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'U.S. Bureau of the Census',
+			title: 'Historical Statistics of the United States, Colonial Times to 1970, series K 564–582',
+			url: 'https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf'
+		}
+	},
+	'diocletian-animals': {
+		id: 'diocletian-animals',
+		name: 'Diocletian’s edict: the price of animals',
+		url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'University of Bergen',
+			title: 'Diocletian’s edict on maximum prices, in translation',
+			url: 'https://kark.uib.no/antikk/dias/priceedict.pdf'
+		}
+	},
+	'curtler-1909': {
+		id: 'curtler-1909',
+		name: 'Curtler: English livestock before 1200',
+		url: 'https://www.gutenberg.org/files/16594/16594-h/16594-h.htm',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Curtler, W. H. R.',
+			title: 'A Short History of English Agriculture',
+			url: 'https://www.gutenberg.org/files/16594/16594-h/16594-h.htm'
+		}
+	},
+	'fitch-rogers': {
+		id: 'fitch-rogers',
+		name: 'Thorold Rogers’s English livestock prices, by decade',
+		url: 'https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Fitch, R.',
+			title: 'Meat and Status, Table 6',
+			url: 'https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf'
+		}
+	},
+	'khalji-prices': {
+		id: 'khalji-prices',
+		name: 'Prices fixed by Alauddin Khalji at Delhi',
+		url: 'https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia',
+			title: 'Market reforms of Alauddin Khalji',
+			url: 'https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji'
+		}
+	},
+	'kiel-1987': {
+		id: 'kiel-1987',
+		name: 'Kiel 1987: the price of a sheep in the Ottoman Empire',
+		url: 'https://isamveri.org/pdfsbv/D007414K/1987/1987_KIELM.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Kiel, M.',
+			title: 'On sheep and prices in Ottoman Greece',
+			url: 'https://isamveri.org/pdfsbv/D007414K/1987/1987_KIELM.pdf'
+		}
+	},
+	'cape-auctions': {
+		id: 'cape-auctions',
+		name: 'Cape Historical Data Repository: livestock at auction',
+		url: 'https://github.com/leapstellenbosch/cape-historical-data',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'webpage',
+			author: 'Walters, L.; Schoots, J.; Fourie, J.',
+			title: 'Cape Historical Data Repository, version 1.2 (doi:10.5281/zenodo.23935169)',
+			url: 'https://github.com/leapstellenbosch/cape-historical-data'
+		}
+	},
+	'tamu-cattle': {
+		id: 'tamu-cattle',
+		name: 'Texas A&M: the value of US cattle, 1985–2016',
+		url: 'https://agecoext.tamu.edu/wp-content/uploads/2016/06/USLivestock.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Texas A&M AgriLife Extension',
+			title: 'U.S. Livestock',
+			url: 'https://agecoext.tamu.edu/wp-content/uploads/2016/06/USLivestock.pdf'
+		}
+	},
+	'nass-livestock': {
+		id: 'nass-livestock',
+		name: 'USDA: the value of sheep and cattle',
+		url: 'https://esmis.nal.usda.gov/sites/default/release-files/795793/agpr0226.txt',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'USDA, National Agricultural Statistics Service',
+			title: 'Agricultural Prices, February 2026, and Meat Animals, 2004 Summary',
+			url: 'https://esmis.nal.usda.gov/sites/default/release-files/795793/agpr0226.txt'
+		}
+	},
 	'levshin-1832': {
 		id: 'levshin-1832',
 		name: 'Levshin 1832: the price of Kazakh sheep in 1827',
