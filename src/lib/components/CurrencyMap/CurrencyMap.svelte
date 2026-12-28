@@ -1402,10 +1402,10 @@
 		position: absolute;
 		top: calc(50% + 0.25rem);
 		left: calc(var(--thumb) / 2 + var(--y) * (100% - var(--thumb)));
-		width: 1.5px;
 		height: 0.4rem;
 		margin-left: -0.75px;
-		background: var(--text-muted);
+		/* A border is as wide on every pixel grid; a box this narrow was wider at some years. */
+		border-left: 1.5px solid var(--text-muted);
 		pointer-events: none;
 	}
 	@media (forced-colors: active) {
@@ -1419,7 +1419,7 @@
 			--fill: Highlight;
 		}
 		.notch {
-			background: CanvasText;
+			border-color: CanvasText;
 		}
 	}
 	.end {
