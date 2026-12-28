@@ -949,7 +949,7 @@ The user wants no new notes on the map yet. A note must go when its currency is 
 28. The steppe and Tibet (section 30), to be read by page: Miller, _Xiongnu_ (2024), on silk as currency; the Cambridge chapter on money and bullion among the Avars; the rest of Dotson's chapter and _The Old Tibetan Annals_, for the date and metal of the fines in _srang_; Serruys, _The Tribute System_ (1967), for what the Ming paid per horse; and Maenchen-Helfen, _The World of the Huns_, against Guest.
 29. Livestock prices (section 31), to be read by page: the fx361 article on the Kazakh trade, which gave an error, for the years of the Ili and Tarbagatai rates; the page of Trepavlov that sets a sheep at 4 kopecks, for its year; Ding 2018 for every Tang horse price; and Millward's paper of 1992 (point 16).
 30. Livestock as a way to convert between two moneys, beside grain and the metals: **agreed by the user on 2026-12-28.** Sections 31 and 32 have the prices. Building it is in section 15, part 3.
-31. For that: the years still missing from the United States' series (section 34); more of England between 1582 and 1867; Janssen, Farmer and Thorold Rogers by page; Farber on Babylonia; Morrisson and Cheynet's table 11 on Byzantium, on the printed page (section 36); d'Avenel on France, volumes III and IV; the Cape's data (found in section 37); the Icelandic thesis by hand; and prices of sheep and cattle in Mughal India, the Mamluk lands, Italy and Japan, where little or nothing was found.
+31. For that: the years still missing from the United States' series (section 34); more of England between 1582 and 1867; Janssen, Farmer and Thorold Rogers by page; Farber on Babylonia; Morrisson and Cheynet's table 11 on Byzantium, on the printed page (section 36); d'Avenel on France, volume IV, pp. 75–130, on the printed page (section 39); the Cape's data (found in section 37); the Icelandic thesis by hand; and prices of sheep and cattle in Mughal India, the Mamluk lands, Italy and Japan, where little or nothing was found.
 
 ## 17. Twelfth pass (2026-12-28): the live notes checked, and gold in Tibet
 
@@ -1748,7 +1748,7 @@ Section 32 lacked a price for today. **There is one now,** so an old herd can be
 ### Filling England's gap, and West Africa
 
 - **England, 10th century:** a horse 120d, an ox 30d, a cow 20d, a sheep 5d ([Curtler](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm), chapter I [P]). **1194:** an ox, a cow and a plough horse 4s each, a sheep 6d or 10d by its wool (the same [P]).
-- **England and Wales, 1730s–1800s:** a stolen sheep was worth 4s in the 1730s and 40s, 5s by the 1770s and 10s in the 1800s ([_Agricultural History Review_ 56](https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf) [S]). Curtler has about 10s 6d for the 18th century (chapter XI [S]). At Chirk in 1788 breeds ran from 5s to 16s (the first [S]). So the breed alone can treble the price.
+- **England and Wales, 1730s–1800s:** a stolen sheep was worth 4s in the 1730s and 40s, 5s by the 1770s and 10s in the 1800s ([_Agricultural History Review_ 56](https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf) [S]). (Curtler’s 10s 6d, given here at first for the 18th century, is for the 17th: section 39.) At Chirk in 1788 breeds ran from 5s to 16s (the first [S]). So the breed alone can treble the price.
 - **Zinder, 1851:** a sheep of the best kind 1,500 cowries, a cow 8,000, a riding ox 10,000 and the best horse 100,000 ([Richardson](https://www.gutenberg.org/files/18544/18544-h/18544-h.htm), vol. 2 [S]). The dollar was 2,500 at Kano. This gives cowrie money a second route to modern prices.
 
 ### A test: do sheep and the price index agree?
@@ -1881,7 +1881,7 @@ Derived with the app's own values for the year nearest, unless marked. Read the 
 | Urga, 1805 | 1.2 and 0.6 taels | 45 and 22 g | wether and ewe |
 
 - **Twelve of the eighteen rows lie between 8 and 45 g**, from Sumer to Mongolia. That supports the method for a rough answer. It is not proof: the rows are the prices that turned up, not a sample.
-- **Six fall outside.** Athens (43–65 g) and the Song cities are above; Egypt, the Han frontier (6 g) and Delhi are below. Likely reasons, all inferences: the sultan held Delhi's price down, and the Song state was buying far from the pastures.
+- **Six fall outside.** Athens (43–65 g) and the Song cities are above; Egypt, the Han frontier (6 g) and Delhi are below. Likely reasons, all inferences: the sultan held Delhi's price down (section 39 doubts it), and the Song state was buying far from the pastures.
 - **Within one country the place matters more than the century.** On the Song border a sheep cost a ninth of what it did in the capital (derived), and in the Tangut lands it could be had for a few _jin_ of tea in 1044 ([summary of Song prices](https://zhidao.baidu.com/question/1831050748416071980.html) [S]).
 
 ### Sources, region by region
@@ -2019,9 +2019,113 @@ Mughal India (the _Ain-i Akbari_ lists prices of animals, but only modern pages 
 - **Cheap sheep in the east:** the Kraków ram and the lower Russian prices are just under the usual 8–45 g.
 - The full series for Poland are in Pelc (Kraków, 1369–1600) and Hoszowski (Lwów); for Russia, in Mankov (16th century) and Hellie (17th).
 
-**England, 1582–1867: still nothing by the head.** [Clark's price history](https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Agprice.pdf) [P] has beef and mutton by the pound from 1550, and warns that the animals grew, which is why he leaves prices of whole animals out. That is the same limit this method has.
+**England, 1582–1867: nothing by the head in this pass** (section 39 has some). [Clark's price history](https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Agprice.pdf) [P] has beef and mutton by the pound from 1550, and warns that the animals grew, which is why he leaves prices of whole animals out. That is the same limit this method has.
 
 **Spreadsheets to open by hand.** The tool can't read them, and none says whether it has livestock:
 
 - [Davis's list](https://gpih.ucdavis.edu/Datafilelist.htm) [P]: Maryland 1675–1776, Massachusetts 1630–1883, Moscow 1553–1851, Istanbul 1469–1914, Spain 1351–1800, Peru 1627–1822 and India 1595–1930 are the likeliest. No terms of use are stated on its front page.
 - Allen and Unger's database: an [extract of 109,049 prices](https://whatitcostbackthen.com/price-database) [P] says it is CC BY-SA 4.0.
+
+## 39. Thirty-third pass (2026-12-28): five and a half centuries of France, and England's gap
+
+### France, 1251–1800
+
+**The longest series yet.** D'Avenel's own table of averages, by quarter-century, in his [_Histoire économique_, volume IV](https://archive.org/stream/histoireconomi04avenuoft/histoireconomi04avenuoft_djvu.txt) (Paris, 1898) [P]. The prices behind it are on pp. 75–130. The book is out of copyright.
+
+| Years | Ox or cow, francs | Sheep, francs | A sheep in silver (derived) |
+| --- | --- | --- | --- |
+| 1251–1300 | 46.50 | 4.50 | 20 g |
+| 1301–1325 | 52.70 | 3.50 | 16 g |
+| 1326–1350 | 37.00 | 5.50 | 25 g |
+| 1351–1375 | 49.60 | 4.20 | 19 g |
+| 1376–1400 | 23.70 | 4.30 | 19 g |
+| 1401–1425 | 30.00 | 3.40 | 15 g |
+| 1426–1450 | 38.20 | 3.80 | 17 g |
+| 1451–1475 | 20.00 | 2.00 | 9 g |
+| 1476–1500 | 22.00 | 1.50 | 7 g |
+| 1501–1525 | 31.00 | 4.00 | 18 g |
+| 1526–1550 | 43.00 | 5.00 | 22 g |
+| 1551–1575 | 46.50 | 4.00 | 18 g |
+| 1576–1600 | 56.30 | 7.50 | 34 g |
+| 1601–1625 | 56.00 | 6.30 | 28 g |
+| 1626–1650 | 64.00 | 6.30 | 28 g |
+| 1651–1675 | 85.00 | 7.50 | 34 g |
+| 1676–1700 | 83.00 | 7.70 | 35 g |
+| 1701–1725 | 69.00 | 7.00 | 32 g |
+| 1726–1750 | 67.00 | 6.20 | 28 g |
+| 1751–1775 | 105.00 | 6.50 | 29 g |
+| 1776–1800 | 140.00 | 11.00 | 50 g |
+
+- **19 of the 21 sheep prices lie at 8–45 g of silver.** The two outside are only just so: 7 g in 1476–1500 and 50 g at the Revolution.
+- **An ox or cow was worth about 10 sheep,** and between 5½ and 16 (derived).
+- **The scanned text is noisy.** The cattle agree with seven averages he gives in his articles of 1896 (sections 36 and 37). The sheep have fewer checks. Read the printed table before using any of it.
+- **The unit is inferred.** The table says only francs. In the articles he turns 3 _livres_ of the 1540s into 10 francs "intrinsèquement", which fits francs of 4.5 g of silver (derived).
+- Later historians have faulted how he averaged prices from different places: tier C at best.
+
+### England, 1541–1776
+
+From [Curtler](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm), appendix I, after Thorold Rogers, and chapters XI and XIV [P]:
+
+| Years | Sheep | Cow | Ox |
+| --- | --- | --- | --- |
+| 1541–82 | 3s to 4s 6d | 32s | 55s |
+| 1583–1700 | 10s 7d | 60s | 100s |
+| 1712, Hampshire | 8s | 65s | |
+
+- **A correction.** Section 33 and the price table had Curtler's sheep at 10s 6d and his horses at £5–15 as prices of the 18th century. **They are for the 17th.** Both are now right.
+- Arthur Young, about 1776: sheep at [7–10s in Shropshire](https://www.visionofbritain.org.uk/travellers/Young/3) and [3s 6d to 5s 6d on the Welsh mountains](https://www.visionofbritain.org.uk/travellers/Young/1) [S].
+- An English sheep of 8–10s was 45–59 g of silver (derived): over the usual range. English sheep were large, and dear, by then.
+- **Still missing:** about 1800 to 1867, but for stolen sheep (section 33). Section 40 has a few.
+
+### India was cheaper, so the usual range should not be used there
+
+- **Bengal, 1346:** a fat ram for 2 _dirhams_, a quarter of a silver _dinar_, and a milk cow for 3 _dinars_ ([Ibn Battuta](https://collectivestudioltd.com/research/bangladesh/bengal-sultanate), Gibb and Beckingham's translation, vol. 4, pp. 867–868 [P], as cited there). That is 3 g and 34 g of silver, taking his _dinar_ as the _tanka_ (derived).
+- That matches Delhi's 2–3 g a sheep in 1303–16 (section 35), which I had put down to the sultan's price controls. Bengal had none that I know of. **So Indian sheep were simply cheap in silver.**
+- Linschoten has a cow or ox at about a third of a rupee in 1583–90 ([a study of wages](https://ebrary.net/138280/sociology/basic_food_clothing_housing) [S]).
+- **For the app:** where India has no price of its own, use 2–3 g a sheep, not 8–45 g.
+
+### A warning from Australia
+
+In New South Wales a sheep fetched 35 shillings in 1839 and sixpence in 1843 ([Shann](https://gutenberg.net.au/ebooks13/1300861h.html), chapter VII [S]): seventy times less in four years, in one place. New colonies with more sheep than buyers need their own yearly prices, or none.
+
+### Leads
+
+- New Zealand's statistics for 1860 have average prices of livestock by province ([table 31](https://www3.stats.govt.nz/historic_publications/1860-statistics-nz/1860-statistics-nz.html)), not reached.
+- Roman Egypt: a sheep at 120 drachmas in 110 CE ([table of prices](https://rsc.byu.edu/new-testament-history-culture-society/cares-world) [P], after Drexhage, p. 303). The same papyrus is cited for a cow at the same price, so one of them is probably wrong: left out.
+
+## 40. Thirty-fourth pass (2026-12-28): Florence, and where the silver range stops working
+
+### Florence, 1294–1302
+
+From notaries' registers ([Panella](https://www.e-theca.net/emiliopanella/remigio/8254.htm) [P]), in the app's Florentine lira, `X-XFL`:
+
+- a sheep about 1 lira in 1302: 19 g of silver (derived), in the middle of the usual range;
+- an ox 15 lire in 1294 and 15¼ in 1298, and a cow 15¼ in 1295 and 13 in 1302: 250–310 g (derived), or 13 to 15 sheep.
+
+### Britain and Ireland after 1780: sheep leave the range
+
+| When and where | Sheep | Silver (derived) |
+| --- | --- | --- |
+| Suffolk, 1788 | ewes 8–9s, wethers 10–11s ([Fussell](https://suffolkinstitute.pdfsrv.co.uk/customers/Suffolk%20Institute/2014/01/10/Volume%20XXVI%20Part%202%20%281953%29_Some%20land%20and%20produce%20prices%20in%20late%2018th%20century%20Suffolk%20G%20E%20Fussell_137%20to%20143.pdf), p. 139 [P]) | 45–61 g |
+| Ipswich, 1802 | 12–27s (the same; perhaps lambs) | not derived: paper pound |
+| Weyhill, probably 1821 | ewes 32–36s ([Cobbett](https://www.oldhampshiremapped.org.uk/hantsgaz/hantsgaz/s0007634.htm) [P]) | 178–201 g |
+| Weyhill, probably 1822 | ewes 16–20s asked (the same) | 89–111 g |
+| Ireland, 1845 | 20–42s ([Goodspeed](https://ora.ox.ac.uk/objects/uuid:461a1012-5432-4bbe-b4a7-8d69b1c9cff3/files/ma2d647fcfe945b42cff8a3a5d2c9f1e3) [S]) | 111–234 g |
+
+- **So the range of 8–45 g holds up to about 1780, and not after it in Britain and Ireland.** Sheep were bigger by then, and demand for meat was greater (inference). England was already a little over it in the 17th century, at 59 g (section 39).
+- **For the app:** use the range as a stand-in only before about 1780, and never for India (section 39). After that, a place needs its own prices.
+- Cobbett's farmers saw the price of a ewe halve in a year. One year's price is a poor guide.
+- The silver is at the pound's coin value of 111.4 g.
+
+### Smaller finds
+
+- **New South Wales, 1851:** 2s for a sheep, 3s 10d to 5s for a wether ([a manuscript survey](https://transcripts.sl.nsw.gov.au/page/volume-01-production-and-resources-northern-and-western-districts-new-south-wales-1854-ca-539) [S]). **New Zealand, about 1892:** sheep 10s, cattle £4 10s, horses £9 10s ([yearbook](https://www3.stats.govt.nz/new_zealand_official_yearbooks/1893/nzoyb_1893.html) [S]).
+- **Mexico, 1718–19:** a sheep on the hoof fell from 2 pesos to 15 reales ([a thesis on Zacatecas](http://ricaxcan.uaz.edu.mx/jspui/bitstream/20.500.11845/1499/1/Ana%20%20Guillermina%20G%C3%B3mez%20Murillo.pdf) [S]): 46–49 g (derived).
+- **Japan, 1883:** a horse averaged 7.96 yen in Okayama, the price of 1.3 _koku_ of rice ([prefectural history](https://okayama.lin.gr.jp/tosyo/history/2-5-1-52.htm) [P]).
+
+### Leads and dead ends
+
+- **The United States before 1867.** [Towne and Rasmussen](https://www.nber.org/system/files/chapters/c2480/c2480.pdf) [P] have prices by the hundredweight for 1800–60 (sheep $1.83 in 1800, $4.20 in 1860), pp. 283–285, and say that they worked out values by the head. Those were not in the text the tool could read.
+- **An ox in Edo Japan** at 8 _kanmon_ of coin, in a study of Okayama ([_Journal of the Agricultural History Society of Japan_ 49](https://www.jstage.jst.go.jp/article/joah/49/0/49_KJ00009962022/_pdf/-char/en) [S]). The site does not allow tools: read it by hand for the year.
+- **Whetham's _Livestock Prices in Britain, 1851–93_** gives index numbers, not prices, by its extract [S]. Barrington's review of Irish prices from 1840 does the same.
+- Nothing usable for Persia.
