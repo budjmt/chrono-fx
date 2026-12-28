@@ -237,7 +237,10 @@ test('the map fills the screen though the page was magnified @mobile', async ({
 
 /** Taps a place on the map, zoomed in on it: Equal Earth, from what D3 keeps on the canvas. */
 async function tap(map: Locator, at: [number, number]) {
-	const xy = await map.evaluate((c, [lon, lat]) => {
+	await map.click({ position: await placeOf(map, at) });
+}
+function placeOf(map: Locator, at: [number, number]) {
+	return map.evaluate((c, [lon, lat]) => {
 		const { k, x, y } = (c as HTMLCanvasElement & { __zoom: { k: number; x: number; y: number } })
 			.__zoom;
 		const [w, h] = [c.clientWidth, c.clientHeight];
@@ -256,7 +259,6 @@ async function tap(map: Locator, at: [number, number]) {
 		const [px, py] = project((lon * Math.PI) / 180, (lat * Math.PI) / 180);
 		return { x: (w / 2 + px * scale) * k + x, y: (h / 2 - py * scale) * k + y };
 	}, at);
-	await map.click({ position: xy });
 }
 
 test('a tap finds the state of the year before today’s country @mobile', async ({ page }) => {
@@ -341,6 +343,56 @@ test('the map’s layers can be switched', async ({ page }) => {
 	await setYear(dialog, '1950');
 	for (const layer of ['Today’s borders', 'Borders in 1950', 'Areas in dispute in 1950', 'Names'])
 		await changes(map, () => dialog.getByRole('checkbox', { name: layer }).click());
+});
+
+test('the edge of the area pointed at lies outside it, and hides no border', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '1950');
+	await dialog.getByText('Map and borders').click();
+	const borders = dialog.getByRole('checkbox', { name: 'Borders in 1950' });
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	const keep = async (as: string) => {
+		await still(map);
+		await map.evaluate((c: HTMLCanvasElement, as) => {
+			const kept = ((window as unknown as { kept: Record<string, Uint8ClampedArray> }).kept ??= {});
+			kept[as] = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+		}, as);
+	};
+	await page.mouse.move(0, 0);
+	await keep('before');
+	await changes(map, () => borders.uncheck());
+	await keep('without');
+	await changes(map, () => borders.check());
+	// Brazil, with nine neighbours.
+	const at = await placeOf(map, [-52, -10]);
+	await changes(map, () => map.hover({ position: at }));
+	await keep('after');
+	const found = await map.evaluate((c: HTMLCanvasElement, { x, y }) => {
+		const { before, without, after } = (
+			window as unknown as { kept: Record<string, Uint8ClampedArray> }
+		).kept as Record<'before' | 'without' | 'after', Uint8ClampedArray>;
+		const ratio = c.width / c.clientWidth;
+		const middle = 4 * (Math.round(y * ratio) * c.width + Math.round(x * ratio));
+		const apart = (a: Uint8ClampedArray, i: number, b: Uint8ClampedArray, j: number) =>
+			Math.abs(a[i]! - b[j]!) + Math.abs(a[i + 1]! - b[j + 1]!) + Math.abs(a[i + 2]! - b[j + 2]!);
+		const found = { yellow: 0, border: 0, overBorder: 0, area: 0, areaChanged: 0 };
+		for (let i = 0; i < after.length; i += 4) {
+			const yellow = after[i]! > 200 && after[i + 1]! > 160 && after[i + 2]! < 90;
+			const border = apart(before, i, without, i) > 150;
+			if (yellow) found.yellow++;
+			if (border) found.border++;
+			if (yellow && border) found.overBorder++;
+			if (apart(before, i, before, middle) > 6) continue;
+			found.area++;
+			if (apart(after, i, before, i) > 30) found.areaChanged++;
+		}
+		return found;
+	}, at);
+	expect(found.yellow).toBeGreaterThan(200);
+	expect(found.border).toBeGreaterThan(1000);
+	expect(found.overBorder).toBeLessThan(found.yellow / 50);
+	expect(found.area).toBeGreaterThan(5000);
+	expect(found.areaChanged).toBeLessThan(found.area / 200);
 });
 
 test('the map turns as a globe, and remembers its projection', async ({ page }) => {

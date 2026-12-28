@@ -128,7 +128,7 @@ void main() {
 	if (land) {
 		// Only where it is, for the lines that aren't to leave it.
 		if (m.a < 127.) discard;
-		gl_FragColor = vec4(0.);
+		gl_FragColor = vec4(1.);
 		return;
 	}
 	vec4 c = texture2D(drawn, v);
@@ -163,7 +163,24 @@ export function createStage() {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
-	const lines = createLines(gl);
+	/** What was laid in this frame, for where its land is. */
+	let laid: [Laid, number][] = [];
+	const lines = createLines(gl, () => {
+		gl.useProgram(program);
+		gl.enableVertexAttribArray(at);
+		gl.enableVertexAttribArray(on);
+		gl.uniform1i(uniform.land!, 1);
+		if (rounded) gl.enable(gl.CULL_FACE);
+		for (const [t, count] of laid) {
+			bind(t);
+			gl.drawArrays(gl.TRIANGLES, 0, count);
+		}
+		gl.disable(gl.CULL_FACE);
+		gl.uniform1i(uniform.land!, 0);
+		gl.disableVertexAttribArray(at);
+		gl.disableVertexAttribArray(on);
+	});
+	let rounded = false;
 	if (!lines) return undefined;
 	gl.useProgram(program);
 	const [at, on] = [gl.getAttribLocation(program, 'at'), gl.getAttribLocation(program, 'on')];
@@ -172,6 +189,15 @@ export function createStage() {
 			.split(' ')
 			.map((name) => [name, gl.getUniformLocation(program, name)])
 	);
+	const bind = (t: Laid) => {
+		gl.activeTexture(gl.TEXTURE0);
+		gl.bindTexture(gl.TEXTURE_2D, t.drawn);
+		gl.activeTexture(gl.TEXTURE1);
+		gl.bindTexture(gl.TEXTURE_2D, t.mask);
+		gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
+		gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
+		gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
+	};
 	gl.uniform1i(uniform.drawn!, 0);
 	gl.uniform1i(uniform.mask!, 1);
 	gl.uniform1i(uniform.palette!, 2);
@@ -263,6 +289,8 @@ export function createStage() {
 				canvas.height = height;
 				gl.viewport(0, 0, width, height);
 			}
+			laid = [];
+			rounded = !!round;
 			gl.useProgram(program);
 			gl.enableVertexAttribArray(at);
 			gl.enableVertexAttribArray(on);
@@ -286,15 +314,10 @@ export function createStage() {
 			if (strength < 1) gl.enable(gl.BLEND);
 			else gl.disable(gl.BLEND);
 			gl.uniform1f(uniform.strength!, strength);
-			gl.activeTexture(gl.TEXTURE0);
-			gl.bindTexture(gl.TEXTURE_2D, t.drawn);
-			gl.activeTexture(gl.TEXTURE1);
-			gl.bindTexture(gl.TEXTURE_2D, t.mask);
-			gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
-			gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
-			gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
+			bind(t);
 			gl.drawArrays(gl.TRIANGLES, 0, count);
 			if (strength < 1) return;
+			laid.push([t, count]);
 			// Where its land is.
 			gl.uniform1i(uniform.land!, 1);
 			gl.colorMask(false, false, false, false);

@@ -83,6 +83,16 @@ export const DOT = 3.5;
 export const isDot = (shape: Shape, projection: GeoProjection) =>
 	Math.sqrt(shape.part) * projection.scale() < 1.4 * DOT;
 
+/**
+ * The chosen area's edge, outside it: how wide each line along its border is, of which half is seen.
+ * Bright, in a dark case, to stand out from every colour, and with a gap as dark next to the border,
+ * which is drawn over that: a light border could not be told from the bright. Narrower round a small area.
+ */
+export function bandOf(chosen: { part: number }, scale: number) {
+	const wide = Math.max(0.5, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
+	return { casing: 10.4 * wide, chosen: 7.8 * wide, gap: 2.4 * wide };
+}
+
 /** A disputed area drawn as a ring, around the dot if there is one: but not every rock at every scale. */
 export const isRing = (shape: Shape, projection: GeoProjection) =>
 	isDot(shape, projection) && Math.sqrt(shape.part) * projection.scale() > 0.75;
@@ -761,18 +771,75 @@ export function* drawing(
 	}
 	/** Those large enough for an outline: a smaller one has a ring. */
 	const disputed = scene.disputed.filter((s) => !isDot(s, projection));
+	// On a light band, or it would be lost where it follows a coast or another border.
+	if (disputed.length) line(together(disputed), colours.halo, 4);
+	if (chosen) {
+		// Beside its own land, of which it hides nothing.
+		const layer = () => {
+			const made = document.createElement('canvas').getContext('2d')!;
+			made.canvas.width = ctx.canvas.width;
+			made.canvas.height = ctx.canvas.height;
+			return made;
+		};
+		const own = layer();
+		own.setTransform(ratio, 0, 0, ratio, 0, 0);
+		own.fill(outlineOf(chosen));
+		own.globalCompositeOperation = 'source-in';
+		own.fill(together(scene.land));
+		/** What is no farther than this from what is drawn, in the canvas's own pixels. */
+		const wider = (from: CanvasRenderingContext2D, by: number) => {
+			let last = from;
+			for (let step = 1, turn = 0; by > 0.01; by -= step, step *= 2, turn += Math.PI / 8) {
+				const far = Math.min(step, by);
+				const next = layer();
+				next.drawImage(last.canvas, 0, 0);
+				for (let i = 0; i < 8; i++) {
+					const way = turn + (i * Math.PI) / 4;
+					next.drawImage(last.canvas, far * Math.cos(way), far * Math.sin(way));
+				}
+				last = next;
+			}
+			return last;
+		};
+		const band = bandOf(chosen, scale);
+		const gap = wider(own, (band.gap / 2) * ratio);
+		const bright = wider(gap, ((band.chosen - band.gap) / 2) * ratio);
+		const edges = wider(bright, ((band.casing - band.chosen) / 2) * ratio);
+		const tint = (of: CanvasRenderingContext2D, colour: string) => {
+			of.globalCompositeOperation = 'source-in';
+			of.fillStyle = colour;
+			of.fillRect(0, 0, of.canvas.width, of.canvas.height);
+			of.globalCompositeOperation = 'source-over';
+			return of.canvas;
+		};
+		tint(edges, colours.casing);
+		edges.drawImage(tint(bright, colours.chosen), 0, 0);
+		edges.drawImage(tint(gap, colours.casing), 0, 0);
+		edges.globalCompositeOperation = 'destination-out';
+		edges.drawImage(own.canvas, 0, 0);
+		// It hides no border either: they are drawn over it again.
+		edges.globalCompositeOperation = 'source-atop';
+		edges.setTransform(ratio, 0, 0, ratio, 0, 0);
+		const over = (path: Path2D, colour: string, thickness: number) => {
+			edges.strokeStyle = colour;
+			edges.lineWidth = thickness;
+			edges.stroke(path);
+		};
+		edges.save();
+		edges.clip(together(scene.land));
+		if (scene.time.length) over(together(scene.time), colours.time, 0.9);
+		edges.restore();
+		for (const path of shoreBy()) over(path, edge, 0.7);
+		over(lakes, edge, 0.7);
+		if (scene.today.length) over(dashed(scene.today, [5 / step, 3 / step]), colours.today, 1);
+		ctx.save();
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.drawImage(edges.canvas, 0, 0);
+		ctx.restore();
+	}
 	if (disputed.length) {
-		// On a light band, or it would be lost where it follows a coast or another border.
-		const all = together(disputed);
-		line(all, colours.halo, 4);
 		const degrees = dashesAt(pattern).map((v) => (v * 180) / Math.PI);
 		line(dashed(disputed, degrees), colours.disputed, 2);
-	}
-	if (chosen) {
-		// Bright, in a dark case, to stand out from every colour and border: narrower round a small area.
-		const wide = Math.max(0.6, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
-		line(outlineOf(chosen), colours.casing, 5.5 * wide);
-		line(outlineOf(chosen), colours.chosen, 3 * wide);
 	}
 }
 
