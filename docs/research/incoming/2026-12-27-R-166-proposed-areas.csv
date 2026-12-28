@@ -85,3 +85,11 @@ X-NEW-SPADE,new,Spade money,Eastern Zhou,-639,-451,1,medium,9
 X-NEW-ZHOUCOWRIE,new,Cowrie strings (peng),Zhou Dynasty,-1000,-751,1,medium,9
 X-NEW-YARKANDPUL,new,Yarkand pul,Eastern Moghulistan,1635,1686,1,medium,9
 X-NEW-OGHUZ,new,Oghuz drachm,Oghuz Turks,828,845,1,medium,9
+XAG,reuse,Silver by weight,Chámpa,960,1279,1,high,10
+XAG,reuse,Silver by weight,Cambodia,1440,1594,1,medium,10
+X-EGM,reuse,Ayyubid and Mamluk dinar (mithqal),Makuria,1172,1414,1,medium,10
+X-NEW-MACEDON,new,Macedonian stater,Macedonian Empire,-497,-335,0,high,10
+X-NEW-FUANG,new,Cambodian fuang,Cambodia,1595,1799,1,medium,10
+X-NEW-DINNARA,new,Kashmir dinnara,Kashmir,855,1343,0,high,10
+X-NEW-DANDI,new,Kanem cloth (dandi),Empire of Kanem,1337,1384,1,high,10
+X-NEW-DANDI,new,Kanem cloth (dandi),Bornu Empire,1385,1848,1,medium,10
