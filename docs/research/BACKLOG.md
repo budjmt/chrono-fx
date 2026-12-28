@@ -5670,21 +5670,21 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   available for download". The credit, "Reproduced by permission of the artist", looks like a mistake for a note of 1866, so the museum may free them if asked. A collector's
   photograph of the [£1 of 1872](http://www.tokencoins.com/zar01.htm) is shown under his terms, for "non-profit purposes", as the user decided on 2026-12-25.
 - **A better picture wanted:** a larger Solomon Islands note (`X-SBP`) and a free photograph to replace the gourde of 1870–72's
-  book scans; an original note of Mongolia's loan of 1921 (`X-MNZ`), its icon being a reprint; a real tobacco note (`X-MDT`, `X-VAT`), which Colonial
-  Williamsburg has but does not license freely (below).
+  book scans; an original note of Mongolia's loan of 1921 (`X-MNZ`), its icon being a reprint; a real tobacco note of Maryland's (`X-MDT`; Virginia
+  has one since 2026-12-28, below).
 - **A century missing:** none of the listed ones since 2026-12-25 (next entry).
 
 - **Found, 2026-12-25** (files, sources and licences in [scripts/pictures/README.md](../../scripts/pictures/README.md)): the Azorean real's 1700s (ANS, 20 and 10 réis
   of 1795); a Qing tax ingot of 1798 (National Museum of History, Taipei); the shekel before 2300 BCE (Urukagina's cone, whose text has taxes in silver); the mithqal's silver
   (ANS); Icelandic vaðmál (National Museum of Iceland, in a CC BY article); and for Maryland's tobacco, a map's title scene of 1775.
-- **For the user to decide:** Colonial Williamsburg has a Virginia
+- **Decided 2026-12-28** (the bond only, under its terms; see below): Colonial Williamsburg has a Virginia
   [tobacco note of 1,000 lb](https://emuseum.colonialwilliamsburg.org/objects/45040/tobacco-note-1000-lbs-virginia), 25 July 1780 (1994-210,926), a debt to a soldier in "nett
   inspected tobacco", and a [Maryland tobacco bond](https://emuseum.colonialwilliamsburg.org/objects/107443/1744-maryland-tobacco-bond), 19 December 1744 (2020-1). Both are photographed.
   It [licenses images for a fee](https://research.colonialwilliamsburg.org/library/visit/visual-resources/licensing/), non-profits included ([OUTREACH](OUTREACH.md) 30).
   The user asked for alternatives on 2026-12-25; the laws' own wording is shown instead (next entry).
 - **Found in a further search, 2026-12-25** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)):
   - **Tobacco notes:** the form of the receipt in Virginia's act of 1764, as printed in 1769, and Maryland's act of 1763 on paying dues in inspectors' notes, as printed in 1765.
-  - **Mongolian dollar:** the Bank of Mongolia's pictures of the notes printed in 1921 and never issued ("Danzan dollars"); 50 cents and 3 dollars were added then, and 1, 5 and 10 dollars on 2026-12-28.
+  - **Mongolian dollar:** the Bank of Mongolia's pictures of the notes printed in 1921 and never issued ("Danzan dollars"); 50 cents and 3 dollars were added then, and 1, 5, 10 and 25 dollars on 2026-12-28.
 - **Searched in that further search, without result:**
   - **Ruanda-Urundi franc:** the British Museum has a [1 franc of 1961](https://www.britishmuseum.org/collection/object/C_1993-1101-94) (1993,1101.94) with no photograph
     ([OUTREACH](OUTREACH.md) 31), and no notes of the Banque d'Émission. The sites of the two banks that followed it (Rwanda's and Burundi's) show no old money. The Smithsonian's coins of Burundi
@@ -5693,8 +5693,26 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     Colonial Williamsburg's. Tatham's _Essay_ on tobacco (1800), pp. 78–81, describes the note without picturing it. Not finished: the Library of Congress (its site was down) and DPLA
     (a check for robots after one search, which found none).
   - **Mongolia's loan notes of 1921:** Commons has other scans, one from a collector's site and one, a "Danzan dollar", claimed as its uploader's own. The Russian state catalogue of museums did not load.
-- **2026-12-28** (commit `R-086: …`): the user had the 1, 5 and 10 dollars of Mongolia added, with a note on the swastika (_khas_) at their centre; its best source is
+- **2026-12-28** (commit `R-086: …`): the user had the 1, 5, 10 and 25 dollars of Mongolia added, with a note on the swastika (_khas_) at their centre; its best source is
   [Pop](https://ebook.ek.szte.hu/index.php/btk-magyarnyelviirodalmi-intezet/catalog/download/143/445/1146?inline=1), p. 102, on these very notes.
+- **Found, 2026-12-28, by tracing Colonial Williamsburg's two pictures** (commit `R-086: …`): its Virginia note is a printed form, so other copies exist. No. 1221, from
+  Eric P. Newman's collection, is pictured in _Studies on Money in Early America_ (American Numismatic Society, 1976), p. 95, which
+  [HathiTrust](https://hdl.handle.net/2027/mdp.39015005336733) gives as CC BY-NC-SA 4.0. It is now in `X-VAT`'s gallery.
+  - **Other uses of Williamsburg's pictures:** the note is in [Encyclopedia Virginia](https://encyclopediavirginia.org/2885-8fc89446fff8636/) and
+    [Our American Revolution](https://www.ouramericanrevolution.org/index.cfm/object/view/ob0006), both credited to Williamsburg. An image search found no other use of the bond.
+  - **A warehouse note, found the same day:** [a letter of 4 March 1985 in Newman's papers](https://archive.org/details/williamsonraymond1963to1997epncorr) says the Library of Virginia has
+    seven printed warehouse notes of 1795–99 and nine more of the 1780 notes. One of each is pictured in [_The Colonial Newsletter_ 72](https://archive.org/details/CNLno072) (1986), pp. 942–943.
+    The note of 8 August 1795 is now in `X-VAT`'s gallery: it is a state record, which the [library's policy](https://www.lva.virginia.gov/use/policies/photography) puts in the public domain.
+  - **Maryland's notes, held but not pictured online** ([OUTREACH](OUTREACH.md) 32): the State Archives has [tobacco certificates nos. 10 and 11](https://speccol.msa.maryland.gov/pages/speccol/unit.aspx?speccol=13&serno=1&item=2&subitem=-1)
+    of 5 August 1780, issued under the Act to procure a loan (MSA SC 13-1-2), and a [promissory note for 1,000 lb of tobacco](https://speccol.msa.maryland.gov/pages/speccol/unit.aspx?speccol=1515&serno=1&item=1&subitem=-1) of 17 April 1747
+    (MSA SC 1515-1-1). The letter's "D418 (Brooks Papers)" is its Brooke Collection (MSA SC 418): none of the 973 entries is a tobacco note, the nearest being a "Certificate of 'Inspection'" of 1745 (418-1-68).
+    All 581 of its special collections' items that mention tobacco were read by their descriptions.
+  - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of
+    tobacco. The scans on the Internet Archive couldn't be read (errors 500 and 403).
+  - **Williamsburg's terms:** its [terms of use](https://www.colonialwilliamsburg.org/terms/) let a personal website show its pictures if the site has no advertisements, sponsors,
+    fees or sales, doesn't alter them, and credits it. They also forbid automated access, so don't search or download from its sites by script. The user decided on 2026-12-28 to use the Maryland bond under these terms. It waits for the picture, which has to be saved by hand.
+  - **No Maryland note:** the American Numismatic Society's open digital library has none. Mossman's _Money of the American Colonies and Confederation_ shows
+    Virginia's £5 of 1771, a counterfeit, issued to pay for tobacco lost in floods.
 - **Searched again for a tobacco note, 2026-12-28, without result:**
   - **Colonial Williamsburg:** its online collection has only the two pieces above; "tobacco warehouse", "transfer", "inspectors", "receipt" and "bond" find no other. The transfer note of 1777 is not in it.
   - **None found:** Virginia Museum of History & Culture (its museum catalogue; the first two of three pages of its library catalogue), the University of Virginia's

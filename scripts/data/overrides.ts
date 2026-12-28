@@ -2331,7 +2331,27 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'The New York Public Library, Lionel Pincus and Princess Firyal Map Division',
 		via: 'Wikimedia Commons'
 	},
-	// R-086, 2026-12-25: the tobacco notes by the laws that made them; no free picture of a note itself was found.
+	// R-086, 2026-12-28: a state record, so in the public domain by the Library of Virginia's own policy.
+	'Virginia tobacco warehouse note, Dixon’s Warehouse, 1795 (Library of Virginia)': {
+		image:
+			'scripts/pictures/originals/virginia-tobacco-warehouse-note-1795-library-of-virginia.jpg',
+		page: 'https://archive.org/details/CNLno072/page/n17/mode/1up',
+		license: 'Public domain (Virginia state record)',
+		licenseUrl: 'https://www.lva.virginia.gov/use/policies/photography',
+		author: 'Courtesy of the Library of Virginia (Auditor of Public Accounts, Record Group 48)',
+		via: 'The Colonial Newsletter 72 (1986), p. 943'
+	},
+	// R-086, 2026-12-28: a tobacco note, from a book the American Numismatic Society has released on HathiTrust.
+	'Virginia tobacco note, 1,000 pounds, 1780 (Newman 1976, p. 95)': {
+		image: 'scripts/pictures/originals/virginia-tobacco-note-1000-pounds-1780-newman-ans-1976.jpg',
+		page: 'https://hdl.handle.net/2027/mdp.39015005336733',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author:
+			'American Numismatic Society, 1976; the note courtesy of the Eric P. Newman Numismatic Education Society',
+		via: 'the University of Michigan and HathiTrust'
+	},
+	// R-086, 2026-12-25: the tobacco notes by the laws that made them.
 	'The form of a tobacco receipt, Virginia act of 1764 (Acts of Assembly, 1769, p. 433)': {
 		image: 'scripts/pictures/originals/virginia-tobacco-receipt-form-act-1764-printed-1769.jpg',
 		page: 'https://archive.org/details/actsofassemblyno00virg/page/n436/mode/1up',
@@ -2421,6 +2441,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	},
 	'Danzan dollar, 10 dollars, 1921, back (Bank of Mongolia)': {
 		image: 'scripts/pictures/originals/mongolia-danzan-10-dollars-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 25 dollars, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-25-dollars-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 25 dollars, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-25-dollars-1921-back-bank-of-mongolia.jpg',
 		page: 'https://www.mongolbank.mn/en/p/1392',
 		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
 		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
@@ -7485,6 +7521,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-VAT': [
 		{
+			file: 'Virginia tobacco note, 1,000 pounds, 1780 (Newman 1976, p. 95)',
+			shape: 'note',
+			alt: 'A note of Virginia’s Treasurer, 25 July 1780, for 1,000 pounds of “nett inspected tobacco”, payable to a soldier at the end of his enlistment'
+		},
+		{
+			file: 'Virginia tobacco warehouse note, Dixon’s Warehouse, 1795 (Library of Virginia)',
+			shape: 'note',
+			alt: 'A later tobacco inspectors’ note, from Dixon’s Warehouse on the Rappahannock, 8 August 1795: one hogshead of 994 pounds net, to be delivered to Joseph Smith “or his order”'
+		},
+		{
 			file: 'The form of a tobacco receipt, Virginia act of 1764 (Acts of Assembly, 1769, p. 433)',
 			shape: 'object',
 			alt: 'The wording Virginia’s law of 1764 set for tobacco receipts, “current in all Tobacco Payments”, printed at Williamsburg in 1769'
@@ -7542,6 +7588,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Danzan dollar, 10 dollars, 1921, back (Bank of Mongolia)',
 			shape: 'note',
 			alt: 'The back of the 10 dollars of 1921, with a khas (swastika), a sign of good luck, at the centre'
+		},
+		{
+			file: 'Danzan dollar, 25 dollars, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '25 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
+		},
+		{
+			file: 'Danzan dollar, 25 dollars, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The back of the 25 dollars of 1921, with a small khas (swastika), a sign of good luck, at the centre'
 		},
 		{
 			file: 'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)',

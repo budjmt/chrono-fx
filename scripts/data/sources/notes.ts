@@ -258,7 +258,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-MNZ',
-		text: 'The colourful “Danzan dollars” pictured here were ordered from Soviet Russia in 1921 but never issued. The sign at the centre of the backs of the 1, 5 and 10 dollars is the khas, the Mongolian swastika. It is a sign of good luck, considered a symbol of the state, and some Mongol nobles wore it on their ceremonial gowns. The swastika is also sacred to Buddhists, Hindus and Jains. Here it is not the emblem of the Nazi Party.',
+		text: 'The colourful “Danzan dollars” pictured here were ordered from Soviet Russia in 1921 but never issued. The sign at the centre of the backs of the 1, 5, 10 and 25 dollars is the khas, the Mongolian swastika. It is a sign of good luck, considered a symbol of the state, and some Mongol nobles wore it on their ceremonial gowns. The swastika is also sacred to Buddhists, Hindus and Jains. Here it is not the emblem of the Nazi Party.',
 		cites: [
 			read(
 				'Bank of Mongolia, “History of Modern Mongolian currency”',

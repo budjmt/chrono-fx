@@ -945,18 +945,27 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   study's; the icon is a detail of the weave without them. The Swedish samples stay in the gallery.
 - **Maryland tobacco (X-MDT):** the title scene of a map "containing the whole Province of Maryland", drawn in 1751 and printed in 1775, in
   place of a school book's picture of 1910. It is in Virginia's gallery too. It is cut from the whole map, at 3,840 pixels wide.
-- **Tobacco notes (X-VAT, X-MDT):** the laws behind them, as printed at the time, since no free picture of a note was found.
+- **Tobacco notes (X-VAT, X-MDT):** two notes for Virginia since 2026-12-28, and the laws behind them, as printed at the time. No free picture of a Maryland note was found.
+  - A warehouse note, Dixon's Warehouse, Rappahannock River, 8 August 1795: one hogshead, 1,104 pounds gross, 110 tare and 994 net, for Joseph Smith "or his order". It is seven years later than the end of `X-VAT` in the app (1788), and the caption calls it later. It is cut from
+    _The Colonial Newsletter_ 72 (1986), p. 943, which prints a photocopy supplied by the State Archivist. The original is in the Library of Virginia (Auditor of Public Accounts, Record
+    Group 48, "Inspectors of Flour & Tobacco"). The [library's policy](https://www.lva.virginia.gov/use/policies/photography) (read 2026-12-28): "Public state and local records
+    in the custody of the Library of Virginia are in the public domain and may be cited and published without permission", with the credit "Courtesy of the Library of Virginia". Only the note is
+    taken: the journal itself is © 1986, and free to read with no reuse licence stated. The library's old website asks for permission for pictures taken from that site; this one isn't.
+  - The Virginia Treasurer's note for 1,000 pounds of "nett inspected tobacco", no. 1221, 25 July 1780: a bounty to a soldier, not a warehouse receipt.
+    It is cut from p. 95 of _Studies on Money in Early America_ (American Numismatic Society, 1976), "Courtesy of the Eric P. Newman Numismatic
+    Education Society". [HathiTrust](https://hdl.handle.net/2027/mdp.39015005336733) gives the book's licence as CC BY-NC-SA 4.0 (seen 2026-12-28).
+    The Newman Numismatic Portal has a colour photograph of the same note, but it is Heritage Auctions' (2015), so it isn't used.
   - Virginia: the act of 1764, § XXXV, in _The Acts of Assembly, Now in Force_ (Williamsburg, 1769), p. 433. It prints the receipt's wording with its
     blanks: "River Number Warehouse, the Day of 17 Received of Pounds of Transfer Tobacco, to be delivered on Demand to him or his Order", and says
     such receipts are "current in all Tobacco Payments".
   - Maryland: the act of 1763, ch. 18, § XXX, in _Bacon's Laws_ (Annapolis, 1765; Archives of Maryland 75, p. 592). Levies, parish charges and
     fees payable in tobacco are to be paid to the sheriffs "by Inspector or Inspectors Notes".
-- **Mongolian dollar (X-MNZ):** five of the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are
+- **Mongolian dollar (X-MNZ):** the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are
   original notes, printed in Soviet Russia (ordered on 24 November 1921), but the bank says they "weren't put into the circulation", and the captions say so. The money in use was the
   state loan of 1921 (_baga bolzoot_), so its reprint stays as the icon. Mongolia's copyright law leaves out
-  "currency and other payment instrument" ([art. 7.1.5](https://www.wipo.int/wipolex/en/text/590421)). The 3 dollars and 50 cents were added first. The 1, 5 and
-  10 dollars have a swastika, the Mongolian _khas_, at the centre of their backs; the user had them added on 2026-12-28 with a note saying what it means
-  ([sensitivities](../../docs/sensitivities.md)). The 25 dollars has a small one and is not used. The front is the side with the signatures; the two sides of
+  "currency and other payment instrument" ([art. 7.1.5](https://www.wipo.int/wipolex/en/text/590421)). The 3 dollars and 50 cents were added first. The 1, 5, 10 and
+  25 dollars have a swastika, the Mongolian _khas_, at the centre of their backs; the user had them added on 2026-12-28 with a note saying what it means
+  ([sensitivities](../../docs/sensitivities.md)). The front is the side with the signatures; the two sides of
   the 3 dollars and 50 cents were labelled the other way round until 2026-12-28.
 
 ## Three captions checked on 2026-12-25
