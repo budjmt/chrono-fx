@@ -1259,6 +1259,26 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
 **Saint Helena 2012–23, integrated 2026-12-25 by Claude Code** (commit `R-008, R-021: Eritrea's nakfa…`), as the user decided, though the government's site has no terms for or against reuse: yearly means of its four quarters, B, joined to the UN's run at 2011
 (1996–2023's changes match the workbook's own yearly rates within 0.05 points). 2024 and 2025 are left out: the index changed from retail to consumer prices in Q3 2024. Letter 2 ([OUTREACH](OUTREACH.md)) is now a courtesy. **Status:** `blocked`, for the Falklands and East Germany.
 
+**East Germany searched again, 2026-12-28, Claude Code** (commit `R-021: …`): no data changed. No yearly household index for 1981–84 was found, and none for January to April 1990.
+
+- **Heske 2005 found and read** (the unread lead above): [_Historical Social Research_, supplement 17](https://www.ssoar.info/ssoar/bitstream/document/28588/1/ssoar-hsrsupp-2005-no_17-heske-bruttoinlandsprodukt.pdf). Its price index of private households' consumption (p. 185, read on the page image) has five years only:
+
+| 1980 = 100, **derived** from Heske's 1970 = 100 | 1970 | 1975 | 1980 | 1985  | 1989  |
+| ----------------------------------------------- | ---- | ---- | ---- | ----- | ----- |
+| Heske (100, 105.6, 107.0, 114.7, 125.4)         | 93.5 | 98.7 | 100  | 107.2 | 117.2 |
+| The app                                         | 101  | 99   | 100  | 107.1 | 112.3 |
+
+- **1980–85 agrees** (7.2% and 7.1%), so the level on both sides of the gap is sound, and the app's straight line between them (D) stays the best estimate.
+- **1970–80 doesn't, a decision for the user:** the app uses official list prices, down 1%, where Heske has a rise of 7%. He says the published indices stayed "nahezu konstant" (almost constant) while real prices rose, in part considerably (p. 180). Recommended: keep the series, and add Heske's 7% to its note.
+- **1981–84 can't be worked out:** Heske's real consumption by year (p. 230) is in euros of 1995. Retail sales in marks (_Statistisches Jahrbuch der DDR 1990_, [p. 269](https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1990/pdf/514402644_0292.pdf)) divided by it fall 0.6% from 1980 to 1985, where prices rose 7%. So the two don't fit together.
+- **The best lead for 1981–84:** Statistisches Bundesamt, Sonderreihe, Heft 33, _Entstehung und Verwendung des Bruttoinlandsprodukts 1970 bis 1989_, private consumption at current prices, table on p. 138: [PDF](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001008/Heft_33.pdf)
+  (address from a search result; the site answered 403 to its robots.txt, so it wasn't opened). It would need a volume in marks of a fixed year to give prices, so it may not be enough alone.
+- **Another lead:** Keren, "Consumer Prices in the GDR since 1950", _Soviet Studies_ 39(2), 1987, pp. 247–268, covers 1950–83 ([record](https://www.econbiz.de/Record/consumer-prices-in-the-gdr-since-1950-the-construction-of-price-indices-from-purchasing-power-parities-qeren-m%C3%AE%E1%B8%B5%C4%81/10001070582)). In a library; its figures come from purchasing power parities.
+- **A lead for one step inside the gap:** DIW compared prices in both German states for mid-1981 ([_Wochenbericht_ 3/1982](https://www.diw.de/de/diw_01.c.490502.de/publikationen/wochenberichte/1982_03_2/das_kaufkraftverhaeltnis_zwischen_der_d-mark_und_der_mark_der_ddr_mitte_1981.html)) and for 1983 ([17/1984](https://www.diw.de/documents/publikationen/73/diw_01.c.963573.de/84-17.pdf)). Neither was opened. With West German prices, the two could give East Germany's change between them.
+- **Early 1990 may not exist as an index:** a search extract of Brandenburg's price report says the monthly index has been calculated "Seit Mai 1990" (since May 1990). That fits the dashes for March and April in the April 1991 issue. The series nos. 1–17 also begin in May.
+- **Not reached:** DIW's site (no answer), GESIS's main site (blocked).
+- **Status:** `blocked`, unchanged.
+
 <a id="r-022"></a>
 
 ### R-022 · IMF WEO prices left out for disagreement
