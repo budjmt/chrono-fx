@@ -247,6 +247,8 @@ test('the page lines up, with larger text too', async ({ page }) => {
 	// Loaded once: the layout follows the width by CSS alone, so a resize is enough.
 	await page.setViewportSize({ width: 320, height: 850 });
 	await ready(page, '/');
+	// The panels at the foot of the page, which replace their headings once they load.
+	await expect(page.locator('#reliability > :not(summary)')).not.toHaveCount(0);
 	for (const width of [320, 360, 384, 393, 412, 440]) {
 		await page.setViewportSize({ width, height: 850 });
 		const side = page.locator('.side').first();
