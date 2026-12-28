@@ -28,9 +28,9 @@ jobs:
       # The single-file build opened from disk (file://) is its own target; build it too.
       - run: pnpm build:file
 
-  # In four parts at once, each a kind of test. Chromium's desktop and phone tests are in two:
-  # the converter page (and how it fits phones and tablets), and the rest: the dialogs, the
-  # drawing and the single-file build, so that a new test file lands somewhere. The grid scroll
+  # In five parts at once, each a kind of test. Chromium's desktop and phone tests are in three:
+  # the converter page (and how it fits phones and tablets), the map, and the rest: the dialogs,
+  # the drawing and the single-file build, so that a new test file lands somewhere. The grid scroll
   # (@grid, in parts) takes the longest, so it runs on its own, with the Firefox tests: beside
   # the Chromium ones they took several times as long. (A grep matches the file's and the
   # project's names too, which are in each test's title path.) The accessibility audits (@a11y)
@@ -54,9 +54,16 @@ jobs:
           - part: dialogs and rendering
             args: >-
               --project desktop --project mobile
-              --grep-invert "(converter|back|mobile|tablet)\.test\.ts|@a11y|@grid"
+              --grep-invert "(converter|back|mobile|tablet|map)\.test\.ts|@a11y|@grid"
             browsers: chromium
             file_build: '1'
+            optional: false
+          - part: map
+            args: >-
+              --project desktop --project mobile
+              --grep "map\.test\.ts" --grep-invert "@a11y|@grid"
+            browsers: chromium
+            file_build: '0'
             optional: false
           - part: grid and Firefox
             args: --grep "@grid|firefox"

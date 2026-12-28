@@ -9268,7 +9268,11 @@ function checkKey(cite: Citation): string {
  * source, and remembering those that pass now. Only passes are remembered; a failure is checked
  * again every run.
  */
-export function checkCitationsRemembered(cites: { label: string; cite: Citation }[]): {
+export function checkCitationsRemembered(
+	cites: { label: string; cite: Citation }[],
+	/** The tests only read what `pnpm data:citations` remembered: each has a part of the citations. */
+	remember = true
+): {
 	problems: string[];
 	skipped: number;
 } {
@@ -9294,6 +9298,7 @@ export function checkCitationsRemembered(cites: { label: string; cite: Citation 
 		problems.push(...found);
 		if (!found.length) after.add(key);
 	}
+	if (!remember) return { problems, skipped };
 	mkdirSync(dirname(CHECKED_FILE), { recursive: true });
 	writeFileSync(
 		CHECKED_FILE,

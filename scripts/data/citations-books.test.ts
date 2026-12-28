@@ -6,6 +6,7 @@ import {
 	BOOKS,
 	book,
 	checkCitations,
+	checkCitationsRemembered,
 	findInBook,
 	readBooks,
 	WIKI_CACHE
@@ -14,12 +15,13 @@ import { allCitations } from './citations.js';
 
 describe('book citations, checked against the PDF', () => {
 	// The books' text is cached locally by `pnpm data:citations` (not committed), so CI skips this.
-	// Reads every cached book, so it is slower than the default 5 s under a full run. The rest of
-	// the citations are in citations.test.ts: apart, the two run at once.
+	// As in citations.test.ts, which has the rest of the citations, what passed before isn't read
+	// again: apart, the two run at once.
 	it.skipIf(!existsSync(WIKI_CACHE))(
 		'every quote from a book appears in it',
 		() => {
-			expect(checkCitations(allCitations().filter(({ cite }) => cite.book))).toEqual([]);
+			const cites = allCitations().filter(({ cite }) => cite.book);
+			expect(checkCitationsRemembered(cites, false).problems).toEqual([]);
 		},
 		60_000
 	);

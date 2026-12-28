@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { checkCitations, pageText, quotes, WIKI_CACHE, workbookText } from './cite.js';
+import { checkCitationsRemembered, pageText, quotes, WIKI_CACHE, workbookText } from './cite.js';
 import { allCitations } from './citations.js';
 
 describe('curated data citations', () => {
@@ -12,12 +12,14 @@ describe('curated data citations', () => {
 	});
 
 	// The source texts are cached locally by `pnpm data:citations` (not committed), so CI skips this.
-	// Reads every cached text and article, so it is slower than the default 5 s under a full run.
+	// What `pnpm data:citations` passed isn't read again, unless it or its text has changed since. With
+	// nothing remembered, all are, which is slower than the default 5 s under a full run.
 	// Those from books are in citations-books.test.ts: apart, the two run at once.
 	it.skipIf(!existsSync(WIKI_CACHE))(
 		'every quote from a text or an article appears in it',
 		() => {
-			expect(checkCitations(allCitations().filter(({ cite }) => !cite.book))).toEqual([]);
+			const cites = allCitations().filter(({ cite }) => !cite.book);
+			expect(checkCitationsRemembered(cites, false).problems).toEqual([]);
 		},
 		60_000
 	);

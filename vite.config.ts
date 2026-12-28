@@ -1,5 +1,6 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { firstPageGroups } from './scripts/build/first-page.js';
 import { mapFilesPlugin } from './scripts/build/map-files.js';
@@ -11,6 +12,21 @@ import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.j
  * way), and known to the service worker.
  */
 const packs = resolvePacks();
+
+/**
+ * `vite preview` compresses every file anew for each page that asks for it, all in one thread: the
+ * browser tests, which open hundreds, waited for it. E2E_PLAIN=1 (playwright.config.ts) has them sent as they are.
+ */
+const plainPreview: Plugin = {
+	name: 'plain-preview',
+	configurePreviewServer(server) {
+		if (process.env.E2E_PLAIN === '1')
+			server.middlewares.use((req, _, next) => {
+				delete req.headers['accept-encoding'];
+				next();
+			});
+	}
+};
 
 /**
  * `vite build --mode file` produces a single self-contained index.html that works when opened
@@ -28,6 +44,7 @@ export default defineConfig(({ mode }) => {
 			__LIVE_SITE__: JSON.stringify(process.env.LIVE_SITE ?? 'https://budjmt.github.io/chrono-fx')
 		},
 		plugins: [
+			plainPreview,
 			packsPlugin(packs),
 			mapFilesPlugin(file),
 			sveltekit({

@@ -16,6 +16,7 @@ export default defineConfig({
 		// the last build's output, which must be the normal one.
 		command: `${process.env.E2E_FILE_BUILD === '0' ? '' : 'pnpm build:file && '}pnpm build && pnpm preview --port ${port} --strictPort`,
 		port,
+		env: { E2E_PLAIN: '1' },
 		timeout: 180_000,
 		// Never attach to a stray server, and stop ours (its whole process group) when done.
 		reuseExistingServer: false,

@@ -31,18 +31,22 @@ const drawn = (map: Locator) =>
 		return hash;
 	});
 
-/** The drawing once it has stopped changing: the borders are read, and it is sharp again. */
+/**
+ * The drawing once it has stopped changing: the borders are read, and it is sharp again. Read only
+ * once the map says so itself, as reading it back holds the page up.
+ */
 async function still(map: Locator) {
 	let last = NaN;
 	await expect
 		.poll(
 			async () => {
+				if ((await map.getAttribute('data-settled')) !== 'true') return false;
 				const now = await drawn(map);
-				const same = now === last && (await map.getAttribute('data-settled')) === 'true';
+				const same = now === last;
 				last = now;
 				return same;
 			},
-			{ intervals: [250] }
+			{ intervals: [100] }
 		)
 		.toBe(true);
 	return last;
@@ -365,7 +369,8 @@ test('the globe can be dragged as far at the pole as anywhere', async ({ page })
 		const [x, y] = [box.x + width / 2, box.y + height / 2];
 		await page.mouse.move(x, y);
 		await page.mouse.down();
-		await page.mouse.move(x + dx, y + dy, { steps: 12 });
+		// Each step draws the globe, which takes a fifth of a second without a graphics chip.
+		await page.mouse.move(x + dx, y + dy, { steps: 2 });
 		await page.mouse.up();
 	};
 	// Down past the South Pole, whose middle is Antarctica, and up the other side of the world.
@@ -540,7 +545,9 @@ test('the list names every place’s money in one year', async ({ page }) => {
 
 	await setYear(dialog, '1980');
 	await expect(place('Germany')).toContainText('Deutsche Mark');
-	await expect(place('Cyprus (northern part)')).toContainText(/Cypriot Pound\s*Turkish Lira/);
+	await expect(place('Cyprus (northern part)')).toContainText(
+		/Cypriot Pound\s*CYP\s*Turkish Lira\s*TRY/
+	);
 	// By currency, and only the places with several.
 	const find = dialog.getByRole('searchbox', { name: 'Find a place or a currency' });
 	await find.fill('turkish lira');

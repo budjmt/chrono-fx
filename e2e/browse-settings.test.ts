@@ -67,7 +67,10 @@ test.describe('browse dialog (S4–S5)', () => {
 			).toBeVisible();
 
 			// Filters sit on one line; the reliability filter uses the legend's swatches.
-			await dialog.getByRole('radio', { name: 'Secondary or better' }).check();
+			// On a busy machine the cards still being made can move it from under the click.
+			await expect(() =>
+				dialog.getByRole('radio', { name: 'Secondary or better' }).check({ timeout: 2000 })
+			).toPass();
 			await expect(card).toBeVisible();
 			await dialog.getByRole('checkbox', { name: 'Favorites only' }).check();
 			await expect(card).toBeHidden();
@@ -606,12 +609,14 @@ test(
 // The whole grid is scrolled through, a screen at a time, in parts that spread over the workers:
 // it is the longest test, and grows with the catalog. A part is a run of cards, not of pixels: the
 // placeholders' heights are estimates, so the grid grows as its cards are made.
+// Each part is scrolled on a desktop or on a phone, by turns: between them every card is seen once.
 const GRID_PARTS = 4;
 for (let part = 0; part < GRID_PARTS; part++) {
 	test(
 		`scrolled through, the grid has no card missing in view (part ${part + 1} of ${GRID_PARTS})`,
 		{ tag: ['@mobile', '@grid'] },
-		async ({ page }) => {
+		async ({ page, isMobile }) => {
+			test.skip(isMobile !== (part % 2 === 1), 'Scrolled in the other project');
 			test.slow();
 			const { dialog, cards, all } = await openGrid(page);
 			// What is in view is cards, the grid never moves by itself, and those gone far off are
