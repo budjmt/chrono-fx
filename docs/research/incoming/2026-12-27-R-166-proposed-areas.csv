@@ -132,7 +132,7 @@ XAU,reuse,Gold by weight,Funj Sultanate,1507,1698,1,low,23
 X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1571,1635,1,medium,24
 X-NEW-BODO,new,Bodo (head of large livestock),Tümed,1571,1699,1,medium,24
 X-NEW-BODO,new,Bodo (head of large livestock),Khalkha Mongols,1636,1695,1,medium,24
-X-NEW-BODO,new,Bodo (head of large livestock),Dzungar Khanate,1640,1699,1,low,24
+X-NEW-BODO,new,Bodo (head of large livestock),Dzungar Khanate,1640,1756,1,low,31
 X-NEW-KAHAVANU,new,Gold kahavanu,Anurādhapura,853,1017,1,medium,25
 X-NEW-YUEZHI,new,Yuezhi tetradrachm,Yuezhi,-126,29,1,medium,25
 X-NEW-DMAR,new,Srang of dmar (copper),Tibetan Empire,787,848,1,low,25
@@ -147,3 +147,65 @@ X-NEW-DINNARA,new,Kashmir dinnara,Kashmiri Sultanate,1344,1587,0,medium,26
 X-NEW-RUMDIRHAM,new,Rum Seljuk dirham,Sultanate of Rum,1177,1313,0,high,26
 X-NEW-SAADI,new,Saadi dinar,Saadi Sultanate,1556,1659,0,high,26
 X-NEW-YEMENDINAR,new,Yemeni light dinar,Ziyadid Dynasty,957,1138,0,high,26
+X-INC,reuse,Gujarat gadhaiyā dramma,Paramara Dynasty,980,1235,1,high,27
+X-OTA,reuse,Ottoman akçe,Principality of Moldavia,1527,1687,1,high,27
+X-NLL,reuse,Lion dollar (leeuwendaalder),Principality of Moldavia,1590,1713,1,medium,27
+X-XSH,reuse,Shaybanid and Janid tanga,Khanate of Khiva,1512,1784,1,medium,27
+X-XIK,reuse,Ilkhanid dinar,Kingdom of Georgia,1333,1346,1,high,27
+XAG,reuse,Silver by weight,Kingdom of Sweden,980,1152,1,high,27
+XAG,reuse,Silver by weight,Kingdom of Poland,962,1138,1,medium,27
+X-NEW-MOLDGROAT,new,Moldavian groat,Principality of Moldavia,1377,1526,0,high,27
+X-NEW-INDOPARTHIAN,new,Indo-Parthian tetradrachm,Indo-Parthians,1,90,0,medium,27
+X-NEW-DRAMA,new,Georgian drama,Kingdom of Georgia,1230,1240,0,medium,27
+X-NEW-PLDENAR,new,Polish denar (Piast),Kingdom of Poland,995,1138,0,medium,27
+X-NEW-PLDENAR,new,Polish denar (Piast),Kingdom of Poland,1305,1368,0,medium,27
+X-INY,reuse,Vijayanagara pagoda (varaha),Bijapur Sultanate,1492,1646,1,high,28
+X-INY,reuse,Vijayanagara pagoda (varaha),Golconda Sultanate,1519,1646,1,high,28
+X-INY,reuse,Vijayanagara pagoda (varaha),Ahmadnagar Sultanate,1492,1646,1,high,28
+X-INY,reuse,Vijayanagara pagoda (varaha),Berar Sultanate,1492,1578,1,medium,28
+X-INY,reuse,Vijayanagara pagoda (varaha),Bidar Sultanate,1492,1618,1,medium,28
+X-IRT,reuse,Iranian tūmān,Kingdom of Kartli,1612,1737,1,high,28
+X-IRT,reuse,Iranian tūmān,Kingdom of Kartli,1744,1761,1,high,28
+X-IRT,reuse,Iranian tūmān,Kingdom of Kakheti,1706,1737,1,high,28
+X-IRT,reuse,Iranian tūmān,Kingdom of Kakheti,1744,1761,1,high,28
+X-IRT,reuse,Iranian tūmān,Kingdom of Imereti,1612,1774,1,medium,28
+X-OTA,reuse,Ottoman akçe,Kingdom of Imereti,1612,1687,1,medium,28
+X-OTA,reuse,Ottoman akçe,Principality of Wallachia,1457,1599,1,medium,28
+X-OTA,reuse,Ottoman akçe,Principality of Wallachia,1602,1687,1,medium,28
+X-NLL,reuse,Lion dollar (leeuwendaalder),Principality of Wallachia,1602,1713,1,medium,28
+X-XSN,reuse,Sasanian drachm,Turk Shahis,561,651,1,medium,28
+X-NEW-WALLACHIAN,new,Wallachian silver ducat,Principality of Wallachia,1365,1456,0,high,28
+X-NEW-SIRMA,new,Georgian abazi (sirma),Kingdom of Kartli-Kakheti,1762,1801,0,high,28
+X-NEW-TURKSHAHI,new,Turk Shahi drachm,Turk Shahis,652,749,1,medium,28
+X-NEW-KUSHANCOPPER,new,Early Kushan copper tetradrachm,Kushan Empire,30,94,0,medium,28
+X-NEW-PONTUS,new,Pontic tetradrachm,Kingdom of Pontus,-184,-62,1,medium,28
+X-NEW-MAITRAKA,new,Maitraka drachm,Maitraka Dynasty,476,731,0,high,28
+X-XAD,reuse,Abbasid dinar,Tulunids,875,910,0,high,29
+X-XAH,reuse,Abbasid dirham,Hamdanid Emirates,936,1009,1,high,29
+X-XRS,reuse,Roman and Byzantine solidus,Ostrogothic Kingdom,500,560,0,high,29
+X-XRS,reuse,Roman and Byzantine solidus,Vandal Kingdom,439,533,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Western Wei,540,560,0,medium,29
+X-CNW,reuse,Chinese cash (wén),Northern Qi,555,576,0,high,29
+X-CNW,reuse,Chinese cash (wén),Northern Zhou,561,586,0,high,29
+X-CNW,reuse,Chinese cash (wén),Later Jin Dynasty,1619,1644,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Southern Ming,1645,1658,0,high,29
+X-CNW,reuse,Chinese cash (wén),Southern Ming,1662,1682,0,high,29
+X-CNW,reuse,Chinese cash (wén),Lê Dynasty,1429,1528,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Lê Dynasty,1534,1571,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Mạc Dynasty,1529,1676,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Trịnh lords,1572,1787,1,medium,29
+X-CNW,reuse,Chinese cash (wén),Nguyễn lords,1572,1775,1,medium,29
+X-JPC,reuse,Japanese mon,Trịnh lords,1661,1677,1,medium,29
+X-JPC,reuse,Japanese mon,Nguyễn lords,1633,1677,1,medium,29
+X-XRD,reuse,Roman denarius,Caucasian Iberia,1,193,1,high,29
+X-XRD,reuse,Roman denarius,Caucasian Albania,-49,193,1,medium,29
+X-XPA,reuse,Parthian drachm,Caucasian Iberia,41,224,1,medium,29
+X-XPA,reuse,Parthian drachm,Caucasian Albania,-63,224,1,high,29
+X-XAR,reuse,Athenian drachma,Thirtieth Dynasty of Egypt,-383,-338,1,high,29
+X-IRT,reuse,Iranian tūmān,Hotaki Dynasty,1709,1737,1,high,29
+X-CNW,reuse,Chinese cash (wén),Yenisei Kyrgyz,840,999,1,low,30
+XAU,reuse,Gold by weight,Hunnic Empire,430,468,1,medium,30
+X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1405,1439,1,low,31
+X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1468,1570,1,low,31
+X-NEW-BODO,new,Bodo (head of large livestock),Four Oirats,1405,1474,1,low,31
+X-NEW-NOGAISHEEP,new,Sheep (Nogai Horde),Nogai Horde,1500,1634,1,low,31
