@@ -5937,7 +5937,7 @@ export const SOURCES: Record<string, Source> = {
 	'bechhofer-1921': {
 		id: 'bechhofer-1921',
 		name: 'Bechhofer, In Denikin’s Russia and the Caucasus (1921): the Don rouble',
-		url: 'https://archive.org/details/in-denikins-russia-and-the-caucasus-1919',
+		url: 'https://abkhazworld.com/aw/Pdf/In_Denikin_s_Russia_and_the_Caucasus_1919-1920_Carl_Bechhofer.pdf',
 		license:
 			'Public domain in the United States (published 1921); figures cited as facts, with short quotes',
 		ref: {
@@ -5948,7 +5948,7 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'pp. 23, 26 and 163',
 			publisher: 'Collins',
 			container: 'Internet Archive',
-			url: 'https://archive.org/details/in-denikins-russia-and-the-caucasus-1919'
+			url: 'https://abkhazworld.com/aw/Pdf/In_Denikin_s_Russia_and_the_Caucasus_1919-1920_Carl_Bechhofer.pdf'
 		}
 	},
 	'hansard-1919': {

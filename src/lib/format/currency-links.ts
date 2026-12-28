@@ -240,6 +240,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
 	// Medieval Hungary's own, not North Macedonia's.
 	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
+	// The Attic one, which the same article sets against the Phoenician.
+	'X-XNB': { 'greek drachma': 'X-XAR' },
 	'X-NIR': { 'peso moneda corriente': 'X-NIP' },
 	NIO: { 'peso moneda corriente': 'X-NIP' },
 	// Uruguay's, not Argentina's.

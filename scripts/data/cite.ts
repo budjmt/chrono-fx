@@ -2069,6 +2069,11 @@ export const DOCS: Record<
 		html: true
 	},
 	// The Muscovite kopek's silver, 1535–1703 (R-024).
+	'ruwiki-yug-rossii': {
+		citation: 'Russian Wikipedia, “Юг России”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%AE%D0%B3_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%AE%D0%B3_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8&action=render'
+	},
 	'ruwiki-provolochnye': {
 		citation: 'Wikipedia (Русский), “Проволочные монеты” (wire coins)',
 		url: 'https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D1%8B',

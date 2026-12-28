@@ -707,12 +707,39 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-RUV',
 		excerpts: [
+			ru(
+				doc('ruwiki-yug-rossii', [
+					'масштабная эмиссия новых добровольческих денег — так называемых деникинских «колокольчиков». Денежные знаки Юга России печатались в Ростове-на-Дону в здании бывшей конторы Государственного банка.',
+					'К концу года колокольчики, однако, начали существенно обесцениваться из-за высоких темпов инфляции при лавинообразной эмиссии'
+				])
+			),
+			en(
+				bechhofer(
+					'100',
+					'All ‘Kerensky’ money disappeared from the shops, because people were hoarding it against the coming of the Bolsheviks, who accepted it as currency, whereas Denikin money was not accepted.'
+				)
+			),
+			en(
+				bechhofer(
+					'209',
+					'General Denikin’s latest issue of notes was no longer accepted by anybody; the Don roubles also went out of use, except in payment of small accounts'
+				)
+			),
 			en(bechhofer('163', 'six thousand roubles for an English pound note, whereas for a cheque'))
 		]
 	},
 	{
 		id: 'X-RUP',
-		excerpts: [ru(PRIMORYE_1920)]
+		excerpts: [
+			ru(
+				doc('pogrebetsky-1924', [
+					'Все эти знаки были заказаны в Америке, Правительством адм. Колчака, подтвердившим заказ Пр-ва Керенского.',
+					'9-го сентября иена стоила 200 рублей.',
+					'Средний курс частного рынка за ноябрь составлял 1938 рублей, за декабрь—1760 рублей.'
+				])
+			),
+			ru(PRIMORYE_1920)
+		]
 	},
 	{
 		id: 'X-NGB',
@@ -11502,6 +11529,11 @@ export const HISTORIES: History[] = [
 					82,
 					'During this period the örtug was struck as a coin for the first time, copying the German Witten.'
 				)
+			),
+			en(
+				wiki('Öre', [
+					'During the Middle Ages, the öre was a unit of Swedish currency equal to 1/8 of a mark, 3 örtugar or either 24, 36 or 48 penningar (depending on the geographical area in which it was used).'
+				])
 			)
 		]
 	},
@@ -11757,6 +11789,11 @@ export const HISTORIES: History[] = [
 					'https://archive.org/details/dasmnzwesendersc00alth',
 					'24 Blapharte einen rheinischen Gulden gelten'
 				)
+			),
+			en(
+				wiki('Swiss franc', [
+					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
+				])
 			)
 		]
 	},
@@ -11769,7 +11806,18 @@ export const HISTORIES: History[] = [
 					'pegolotti-evans-1936',
 					'Alla Tana si spendono sommi e aspri d’argento, e pesa lo sommo saggi 45 della Tana, e sono di lega d’once 11 e denari 17 d’ariento fine per libbra.'
 				)
-			}
+			},
+			en(
+				DOC5(37, [
+					'A huge silver hoard from the Dobrudja (Iliescu and Simion 1964) of 23,000 aspers of the Golden Horde and nearly 200 Byzantine hyperpyra included 92 sommi, 87 of them undamaged and varying between 177 g and 219 g but averaging at almost exactly 200 g.'
+				])
+			),
+			en(
+				wiki(
+					'Golden Horde',
+					"some of Toqta's coins carried 'Phags-pa script in addition to Mongolian script and Persian characters."
+				)
+			)
 		]
 	},
 	...OLDER_HISTORIES.map(([id, ...cites]) => ({
@@ -11783,6 +11831,11 @@ export const HISTORIES: History[] = [
 				DINAR(4, [
 					'the Il-khan Ḡāzān and his minister Rašīd-al-Dīn initiated a new system intended to standardize the coinage of all their realm',
 					'It was a unit of account, not an actual coin.'
+				])
+			),
+			en(
+				wiki('Ghazan', [
+					'In fiscal policy, Ghazan introduced a unified bi-metallic currency including Ghazani dananeer'
 				])
 			)
 		]
@@ -11910,6 +11963,11 @@ export const HISTORIES: History[] = [
 					'https://archive.org/details/lifeandadventur00coffgoog',
 					'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
 				)
+			),
+			en(
+				wiki('Ethiopian birr', [
+					'The most widely used medium of exchange was blocks of salt called amole tchew (አሞሌ), which were attested in circulation from their origins in the Danakil Depression to as far south as Lake Zway. Use of amole tchew is documented as late as 1911.'
+				])
 			)
 		]
 	},

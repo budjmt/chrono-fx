@@ -1139,6 +1139,14 @@ export const OLDER_SERIES: AncientSeries[] = [
 export const OLDER_CITES = CITES;
 
 /** What the sources say of each, for its details (histories.ts). */
+/** Biran on the Chagatai khanate's money, read on the page image. */
+const biran = (quote: string | string[]) =>
+	read(
+		'Biran, M. (2008). Culture and Cross-Cultural Contacts in the Chaghadaid Realm (1220–1370). Chronica (University of Szeged), 7–8, p. 35',
+		'https://acta.bibl.u-szeged.hu/37430/1/chronica_007_008.pdf',
+		quote
+	);
+
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	['X-XWS', BUD('These coins were obviously popular as a means of exchange')],
 	[
@@ -1146,10 +1154,18 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		TIMURID(
 			'In 1392–94, Timur introduced a silver denomination called the tanga across most of his growing realm.'
 		),
-		book('iranica-dirham', 3, 'introduced a new silver coin called the tanka')
+		book('iranica-dirham', 3, 'introduced a new silver coin called the tanka'),
+		wiki('Timurid Empire', [
+			'The special armorial bearing of Timur is the three circlets set thus to shape a triangle',
+			'This device Timur has ordered to be set on the coins that he has stuck, and on all buildings that he has erected'
+		])
 	],
 	[
 		'X-XSH',
+		wiki(
+			'Khanate of Bukhara',
+			'He issued coins with the inscription Baqi Muhammad Bahadurkhan and the names of the first four caliphs.'
+		),
 		DAVIDOVICH('443–444', [
 			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).',
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
@@ -1162,8 +1178,24 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'All these ancient coins have been alloyed with lot more Silver than Copper.'
 		])
 	],
-	['X-XYU', LISTED.XYU],
-	['X-XMD', LISTED.XMD],
+	[
+		'X-XYU',
+		LISTED.XYU,
+		wiki('Heraios', [
+			'The coins bearing the name Heraios were silver and made in the Hellenistic style, using the Greek script.',
+			'Several scholars question his existence as a separate historical figure and suggest that "Heraios" may have been another name for his nominal successor Kujula Kadphises.'
+		]),
+		wiki('Yuezhi', [
+			'the Yuezhi copied the coinage of Hermeaus on a vast scale, up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises.'
+		])
+	],
+	[
+		'X-XMD',
+		biran(
+			'In 1271, simultaneously with Qaidu’s enthronement, Mas‘ūd Beg (Yalawach’s son and the administrator of Central Asia) led a currency reform in Central Asia, minting coins with a high percentage of silver. The coins appeared first in Utrār, Talas and Khujand, but with the stabilization of Qaidu’s rule in 1281–82 they proliferated in various mints in Transoxania and Farghāna as well as in Almaliq and Kashgar. Although these coins were anonymous and were not uniform in iconography, their identical weight, purity and basic design suggest a central supervision of minting.'
+		),
+		LISTED.XMD
+	],
 	['X-XBD', LISTED.XBD],
 	[
 		'X-XKS',
@@ -1191,9 +1223,20 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Los valores de plata en dirhemes son para al-Ḥakam II, 0,778; Hišām II, 0,728, y Sulaymān, 0,730. Esto contrasta con la liga dada por el mismo autor para los dirhemes del emirato, que son para ‘Abd al-Raḥman I, 0,990; Hišām I, 0,958; al-Ḥakam I, 0,958; ‘Abd al-Raḥman II, 0,958, y Muḥammad I, 0,958.'
 		])
 	],
-	['X-XNB', LISTED.XNB],
+	[
+		'X-XNB',
+		LISTED.XNB,
+		wiki('Nabataean coinage', [
+			'The coinage of Nabataea began under the reign of Aretas II, c. 110 – 96 BC but it was his heir Aretas III, who at the time was in control of land extending to Damascus.',
+			'The local name of the denominations are not known so the Latin denarius and Greek drachma equivalents are used interchangeably.'
+		])
+	],
 	[
 		'X-XMK',
+		wiki('Stater', [
+			'The use of gold staters in coinage seems mostly of Macedonian origin.',
+			'Gold staters were minted in Gaul by Gallic chiefs modeled after the philippeioi of Philip II of Macedonia'
+		]),
 		read(
 			LISTED.XMKa.citation,
 			LISTED.XMKa.url,
@@ -1237,6 +1280,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XKB',
+		biran(
+			'A further reform was introduced by Kebek, the first Chaghadaid khan to mint coins in his own name. Following the reform of Ghazan in early fourteenth-century Iran, Kebek minted a silver coin (dīnār) equivalent to six smaller silver coins (dirhams) with a new weight.'
+		),
 		KEBEK([
 			'Until 722 all Chaghatayid (Jagatai) coins are anonymous, with only the mint and sometimes the date stated. Kibak Khan became first Chaghatayid to place his name on the coinage. He introduced a new denomination, the dinar Kebeki of about eight grams and a sixth (about 1.3 grams) the coin above, which was also known as a dirhem.'
 		])
@@ -1269,6 +1315,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		UMK([
 			'Throughout his reign he issued pennies of one main type',
 			"The silver content fell steadily and systematically from the international standard of approximately 90% to an average of only just above 30%. This debasement met with resistance. Old Norse sagas tell of men in the king's service who would not accept King Harald's coins. However, coin finds testify to these coins having been used and hoarded throughout the country."
+		]),
+		wiki('Harald Hardrada', [
+			"Under Harald's rule, Norway introduced a royal monopoly on the minting of coins. The coins minted under Harald's rule appear to have been accepted as a commonly used currency (as opposed to continued use of primarily foreign-minted coins). Minting of coins likely provided a substantial part of Harald's annual revenues."
 		])
 	],
 	[

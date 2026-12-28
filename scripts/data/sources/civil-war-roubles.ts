@@ -92,10 +92,11 @@ const NORTH_WITHDRAWN = doc('hansard-1919-11-19', [
 ]);
 
 // ── South Russia ──────────────────────────────────────────────────────────────
+/** The 1921 edition, as Google scanned it. The Internet Archive's two copies are a later, altered text. */
 export const bechhofer = (page: string, quote: string) =>
 	read(
 		`Bechhofer, C. E. (1921). In Denikin’s Russia and the Caucasus, 1919–1920. London: Collins, p. ${page}`,
-		'https://archive.org/details/in-denikins-russia-and-the-caucasus-1919',
+		'https://abkhazworld.com/aw/Pdf/In_Denikin_s_Russia_and_the_Caucasus_1919-1920_Carl_Bechhofer.pdf',
 		quote
 	);
 const CAUCASUS_1919 = doc(

@@ -4783,6 +4783,26 @@ market's rate, then 2% less (derived), so 1919–20 are D.
 Johns Hopkins, _History and Analysis of the Monetary System of Thailand 1902–1942_, refused automated reading (HTTP 403), and Ingram's _Economic Change in Thailand_ (appendix D)
 isn't open. No Statesman's Year-Book of 1903–10 was found at the Internet Archive.
 
+**The Heraus coins' date is disputed.** The Yuezhi tetradrachm (`X-XYU`, to 29 CE) has its value in 1–29 CE from MacDowall's article on Heraus. Bracey's
+_Kushan Dynasty iv_ (pp. 6 and 11) gives the same coins to the Kushan king Kujula Kadphises, in the "mid-late 1st century", after Cribb (1993), who has about 30–80 CE. If so, the
+value belongs to the first Kushan reign, not to the Yuezhi before it. Nothing was changed: the value stays D, and the entry's dates need MacDowall's article read again. The page now quotes
+Wikipedia's "Heraios", which gives the same doubt.
+
+**Golden Horde dang `X-XGH`:** Grierson (1999, p. 37) on the Dobruja hoard of 23,000 aspers and 92 sommi was added to its page.
+
+**More passages from Wikipedia** were added to eight thin pages: `X-XYU`, `X-XNB`, `X-XTT`, `X-XIK`, `X-NOP`, `X-SEM`, `X-CHZ` and `X-ETS`. About 110 articles were
+tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia limited the requests; asked again ten seconds apart, all answered. They gave passages for `X-XSH`, `X-XMK` and `X-XGH`; several titles have no article.
+
+**The three pages with nothing on their money** were filled from other sources:
+
+- **Masʿud Beg's dirham `X-XMD`:** Biran (2008, p. 35, read on the page image) on the reform of 1271. She has Kebek's coins `X-XKB` too.
+- **South Russian rouble `X-RUV`:** Bechhofer (1921, pp. 100 and 209), and Russian Wikipedia's "Юг России". The citations of Bechhofer led to the Internet Archive's
+  `in-denikins-russia-and-the-caucasus-1919`, which isn't the book: a later resetting with a mock publisher ("Hen, Rooster & Co."), American spelling and a changed text. They now
+  lead to Google's scan of the 1921 edition, at Abkhaz World. All the quotations already used agree with it, pages included. Russian Wikipedia's 150 roubles to the French
+  franc at the end of 1919 has no source there, and wasn't used.
+- **Primorye rouble `X-RUP`:** Pogrebetsky (1924), whose text was already in hand: the notes ordered in America, and the yen at 1,938 roubles in November 1920 and 1,760 in
+  December. The app's rate is the mean of June to 9 September only. The later months would raise it many times over: open.
+
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 
 The last two catalogue currencies with neither a value nor a link that converts.
