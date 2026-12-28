@@ -4057,6 +4057,18 @@ export const CONTEXT: Record<
 		context:
 			'The weight of the tanga of the khans of Bukhara and the silver in it, by a historian who studied hoards and deeds. Most years have the standard weight, not that of coins, and the deeds name the silver only now and then.'
 	},
+	'numista-novgorod': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weights of three kinds of denga struck at Novgorod before Moscow took it. Collectors’ figures, for single types, and the silver in them is not given.'
+	},
+	'federici-ganza': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a viss of ganza, the copper and lead money of Pegu, was worth to a Venetian merchant who was there in 1569. One man’s round figure, for one year.'
+	},
 	'timurid-coinage': {
 		group: 'fx',
 		tier: 'D',

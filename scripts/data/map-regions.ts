@@ -715,7 +715,9 @@ export const ALSO: Record<
 		// Weighed, whole or cut
 		['h:Scandinavian minor kingdoms', 960, 1002, true],
 		['h:Old Kingdom of Norway', 866, 1045, true],
-		['h:Icelandic Commonwealth', 936, 1271, true]
+		['h:Icelandic Commonwealth', 936, 1271, true],
+		// "Tiger tongues", ingots of the 16th to the 18th century
+		['h:Lan Xang', 1501, 1708, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
 	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
@@ -777,6 +779,9 @@ export const ALSO: Record<
 	],
 	'X-XKB': [['h:Chagatai Khanate', 1318, 1370, true]],
 	'X-XSH': [['h:Khanate of Bukhara', 1516, 1784]],
+	'X-NVD': [['h:Novgorod Republic', 1420, 1478]],
+	// Seen in Pegu, in the south, and beside silver by weight later
+	'X-XGZ': [['h:Toungoo Dynasty', 1569, 1727, true]],
 	'X-XBA': [
 		['h:Mongol Empire', 1218, 1293, true],
 		['h:Yuan Dynasty', 1294, 1312, true]
@@ -1440,6 +1445,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		c === 'UZ' ? 1516 : 1507,
 		null
 	]),
+	'X-NVD': [['t:RU', 1420, null]],
+	'X-XGZ': [['t:MM', 1569, null]],
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),
 	'X-DEO': [['t:DE', 962, null]],

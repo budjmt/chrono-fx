@@ -2842,6 +2842,29 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf'
 		}
 	},
+	'numista-novgorod': {
+		id: 'numista-novgorod',
+		name: 'Numista: dengas of the Novgorod Republic, 1420–1478',
+		url: 'https://en.numista.com/420004',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Denga, Novgorod Republic (Rus Principalities), 1420–1478',
+			url: 'https://en.numista.com/420004'
+		}
+	},
+	'federici-ganza': {
+		id: 'federici-ganza',
+		name: 'Cesare Federici: the ganza of Pegu, 1569',
+		url: 'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html',
+		license: 'Out of copyright; quoted at Burmese History',
+		ref: {
+			type: 'webpage',
+			author: 'Federici, Cesare',
+			title: 'Duties and Currency in Pegu',
+			url: 'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html'
+		}
+	},
 	'timurid-coinage': {
 		id: 'timurid-coinage',
 		name: 'Ancient History Sites, “Timurid Coinage and Money”: the weight of the tanga',

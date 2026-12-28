@@ -98,6 +98,42 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-NVD',
+		name: 'Novgorod denga',
+		aliases: ['denga', 'dengi', 'деньга', 'новгородка', 'Novgorod Republic', 'Great Novgorod'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The first coins of the republic's own to Moscow's taking of it.
+		validFrom: 1420,
+		validTo: 1478,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XGZ',
+		name: 'Ganza of Pegu (viss)',
+		aliases: [
+			'ganza',
+			'gansa',
+			'ganse',
+			'byza',
+			'biza',
+			'viss',
+			'Pegu',
+			'Bago',
+			'Toungoo',
+			'Burma'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Cesare Federici's visit to Alexander Hamilton's book: seen as the money of Pegu by both.
+		validFrom: 1569,
+		validTo: 1727,
+		kind: 'national'
+	},
+	{
 		id: 'X-XKB',
 		name: 'Chagatai dinar',
 		aliases: ['dinar', 'dirham', 'kebeki', 'Kebek', 'Chagatai Khanate', 'Bukhara', 'Samarkand'],
@@ -410,6 +446,44 @@ const BUKHARAN: Point[] = [
 	)
 ];
 
+// ── The Novgorod denga ────────────────────────────────────────────────────────
+export const NOVGOROD = (id: string, type: string, quote: string | string[]) =>
+	read(`Numista, N# ${id}: ${type}`, `https://en.numista.com/${id}`, quote);
+const DENGA: Point[] = [
+	{
+		years: [1420, 1478],
+		grams: 0.71,
+		low: 0.63,
+		high: 0.79,
+		tier: 'D',
+		source: 'numista-novgorod',
+		how: 'One denga of the republic: 0.71 g for one type, 0.63 g for another and 0.79 g for a third, counted as pure silver, as the fineness is not given (inference).',
+		cites: [
+			NOVGOROD('420004', 'a denga of the Novgorod Republic, 1420–1478', 'Weight 0.71 g'),
+			NOVGOROD('353827', 'a denga of the Novgorod Republic, 1420–1447', 'Weight 0.63 g')
+		]
+	}
+];
+
+// ── The ganza of Pegu ─────────────────────────────────────────────────────────
+export const PEGU = (quote: string | string[]) =>
+	read(
+		'Cesare Federici on Pegu in 1569, “Duties and Currency in Pegu”, SOAS Bulletin of Burma Research 2 (2), p. 140, as quoted at Burmese History',
+		'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html',
+		quote
+	);
+const GANZA: Point[] = [
+	{
+		// Half of 3.55 g, a Venetian's own ducat
+		years: [1569, 1569],
+		grams: 1.77,
+		tier: 'D',
+		source: 'federici-ganza',
+		how: 'One viss of ganza, an alloy of copper and lead: about half a Venetian ducat of 3.55 g of gold (derived). It was Federici’s own ducat, by inference: he was a Venetian merchant. It had no gold in it. Ralph Fitch put it at half an English crown or somewhat less in 1586.',
+		cites: [PEGU('commonly a Byza of a Ganza is worth (after our account) halfe a Ducket')]
+	}
+];
+
 // ── The Chagatai dinar ────────────────────────────────────────────────────────
 export const KEBEK = (quote: string | string[]) =>
 	read(
@@ -573,6 +647,8 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XWS', hub: 'XAG', reach: 0, anchors: points('X-XWS', SATRAPS) },
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
 	{ id: 'X-XSH', hub: 'XAG', reach: 0, anchors: points('X-XSH', BUKHARAN) },
+	{ id: 'X-NVD', hub: 'XAG', reach: 0, anchors: points('X-NVD', DENGA) },
+	{ id: 'X-XGZ', hub: 'XAU', reach: 0, anchors: points('X-XGZ', GANZA) },
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
 	{ id: 'X-XBA', hub: 'XAG', reach: 0, anchors: points('X-XBA', BALISH) },
 	{ id: 'X-XHF', hub: 'XAU', reach: 0, anchors: points('X-XHF', MAGHREB) },
@@ -599,6 +675,23 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).',
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
 		])
+	],
+	[
+		'X-NVD',
+		read(
+			'Encyclopedia.com (Encyclopedia of Russian History), “Denga”',
+			'https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/denga',
+			'by the 1420s in Tver, Novgorod, and Pskov.'
+		)
+	],
+	[
+		'X-XGZ',
+		PEGU('It is not the money of the King, but everie man may stampe it that will'),
+		read(
+			'Alexander Hamilton, 1727, quoted by R. C. Temple in The Indian Antiquary 60',
+			'https://jainqq.org/pagetext/Indian_Antiquary_Vol_60/032552/90',
+			'plenty of ganse lead, which passeth all over the Pegu Dominions for Money.'
+		)
 	],
 	[
 		'X-XKB',

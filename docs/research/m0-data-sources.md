@@ -4552,6 +4552,21 @@ The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute 
 - **No picture:** none was looked for beyond the catalogue's own.
 - **Not opened** (the site refused or failed): Masaki 2022 on guinée and the French empire, Kobayashi 2017 (abstract only), "Multiple Monies in Senegambia" (its author not seen), Webb and Curtin; Duchon-Doris 1842 and Baillaud 1902 on Gallica. They are the best leads for values before 1842 and after 1895.
 
+## Novgorod's denga, Pegu's ganza and Laos's silver ingots (2026-12-28, R-166)
+
+Read as search extracts or through a page-fetching tool, not on the page images.
+
+- **Novgorod denga** `X-NVD`, 1420–1478, solid; D. 0.71 g ([Numista 420004](https://en.numista.com/420004)), with 0.63 g ([353827](https://en.numista.com/353827)) and 0.79 g ([Numisquare](https://www.numisquare.com/denga-type-2-c-d-1420-1478-1593558360.html?lang=en)) as its range; no fineness given, so counted as pure. The kuna was given up in 1410 ([HSE](https://publications.hse.ru/en/view/896371109)); what was used from 1400 to 1419 isn't shown.
+- **Ganza** `X-XGZ`, 1569–1727, dotted over the Toungoo state; D, one value. Federici in 1569: a viss was worth half a ducat; Fitch in 1586: half a crown or somewhat less; Hamilton in 1727: it passed "all over the Pegu Dominions".
+- **Silver by weight** in Lan Xang, 1501–1708, dotted: ingots called tiger tongues, 16th to 18th century ([MoneyMuseum](https://www.moneymuseum.com/en/coins?&id=1308)).
+
+Looked at and not shown:
+
+- **Dali, cowries:** Pelliot finds no sure word of them as money in Yunnan between the 8th century and the Mongols: the _Man shu_ of 864 has silk, and Zhou Qufei in 1178 says it was "in ancient times" ([Notes on Marco Polo](https://dsr.nii.ac.jp/toyobunko/III-2-F-c-104/V-1/page/0560.html.en)).
+- **Middle Assyria, silver:** "seldom attested"; another metal, probably lead, took its place ([Rosa 2011](https://ideas.repec.org/a/mul/jrkmxm/doi10.1410-34283y2011i1p111-130.html)).
+- **Pala Bengal, cowries:** the everyday money, with no coins struck ([Dutta 2012](https://ir.nbu.ac.in/bitstreams/20b3dc38-dccb-4a8a-92a7-e6afa32394a0/download)), but the app's Bengal cowrie begins in 1669, and no value was found for one so early.
+- **Pagan, silver:** only Wikipedia's box says so; no source of its own found yet.
+
 ## Bukhara's tanga, and money in Rus', Armenia, Nubia and Bulgaria (2026-12-27, R-166)
 
 One new currency, `X-XSH`, the tanga of the Shaybanid and Janid khans of Bukhara, 1507–1784, solid; D. All of it is from [Davidovich, _History of Civilizations of Central Asia_ V](https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf) (pp. 433–450), read through a page-fetching tool, not on the page images.
