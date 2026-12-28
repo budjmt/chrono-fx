@@ -4,9 +4,9 @@
  * 1886. The map draws a state only where today's land is (draw.ts), which takes away what reaches
  * into the sea; here, what falls short of the shore is made to reach over it.
  */
-import clipper from 'clipper-lib';
 import type { MultiPolygon, Polygon, Position } from 'geojson';
 import type { Year } from '../../src/lib/domain/types.js';
+import clipper from './clipper.js';
 
 type Shape = Polygon | MultiPolygon;
 type Point = { X: number; Y: number };
@@ -52,14 +52,23 @@ function combine(
 	type: number,
 	subject: Path[],
 	clip: Path[],
-	filled = PolyFillType.pftEvenOdd
+	filled = PolyFillType.pftEvenOdd,
+	heights?: number[]
 ): Path[] {
 	const c = new clipper.Clipper();
+	c.heights = heights;
 	c.AddPaths(subject, PolyType.ptSubject, true);
 	c.AddPaths(clip, PolyType.ptClip, true);
 	const out: Path[] = [];
 	c.Execute(type, out, filled, PolyFillType.pftNonZero);
 	return out;
+}
+
+/** The same, where only what is inside a box counts, as nothing of one or the other is outside it. */
+function combineIn(box: Box, type: number, subject: Path[], clip: Path[]): Path[] {
+	const heights: number[] = [];
+	const own = type === ClipType.ctIntersection ? around(subject, box, heights) : subject;
+	return combine(type, own, around(clip, box, heights), undefined, heights);
 }
 
 /** Larger or smaller all round, by a few points at most, where `offset` first makes the shape rougher. */
@@ -96,6 +105,47 @@ const boxOf = (paths: Path[]): Box => {
 };
 const meet = (a: Box, b: Box, by = 0) =>
 	a[0] - by <= b[2] && b[0] - by <= a[2] && a[1] - by <= b[3] && b[1] - by <= a[3];
+/** What two boxes that meet have in common. */
+const common = (a: Box, b: Box): Box => [
+	Math.max(a[0], b[0]),
+	Math.max(a[1], b[1]),
+	Math.min(a[2], b[2]),
+	Math.min(a[3], b[3])
+];
+
+/**
+ * Rings with what is far from a box left out, for a clipping of which only the inside of the box
+ * counts: a coast is long, and what is clipped by it mostly small. Of points one after another on
+ * the same side of the box, two at either end stay. The line between those is on that side too, and
+ * an edge that comes near the box is as it was, so that inside nothing changes. The clipping rounds
+ * to the heights of all the points it has: those of the points left out go to `heights`, for it to
+ * round as it would have with them.
+ */
+export function around(paths: Path[], box: Box, heights: number[]): Path[] {
+	const [w, s, e, n] = [box[0] - 2, box[1] - 2, box[2] + 2, box[3] + 2];
+	const out: Path[] = [];
+	const leave = ({ Y }: Point) => {
+		if (Y >= s && Y <= n) heights.push(Y);
+	};
+	for (const path of paths) {
+		const kept: Path = [];
+		/** The sides that all points of a run are on, and how many it has. */
+		let [sides, run] = [0, 0];
+		for (const p of path) {
+			const side = (p.X < w ? 1 : p.X > e ? 2 : 0) | (p.Y < s ? 4 : p.Y > n ? 8 : 0);
+			if (sides & side) {
+				sides &= side;
+				// The first two and the last two so far.
+				if (++run > 4) leave(kept.splice(-2, 1)[0]!);
+			} else [sides, run] = [side, 1];
+			kept.push(p);
+		}
+		// All of it on one side.
+		if (sides && run === path.length) kept.forEach(leave);
+		else out.push(kept);
+	}
+	return out;
+}
 
 /** Outer rings with their holes, from the paths of a clipping. */
 function shapeOf(subject: Path[], added: Path[]): MultiPolygon {
@@ -202,7 +252,9 @@ export function alongLakes<T extends Dated>(states: T[], lakes: Shape[]): T[] {
 		const here = all
 			.filter((o) => meet(o.box, [w, s, e, n]))
 			.map((o) => {
-				const own = combine(ClipType.ctIntersection, o.paths, [frame]);
+				const own = combineIn([w - by, s - by, e + by, n + by], ClipType.ctIntersection, o.paths, [
+					frame
+				]);
 				const land = combine(ClipType.ctDifference, own, water);
 				// A state that has no more than that is no sliver.
 				const elsewhere = [
@@ -282,7 +334,7 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
 				[e, n],
 				[w, n]
 			].map(([X, Y]) => ({ X: X!, Y: Y! }));
-			const cut = combine(ClipType.ctIntersection, near, [square]);
+			const cut = combineIn(box, ClipType.ctIntersection, near, [square]);
 			if (cut.length) out.push({ paths: cut, box });
 		}
 	return out;
@@ -347,16 +399,17 @@ export function overTheShore<T extends Dated>(
 		const reached = boxOf(added);
 		for (const other of all) {
 			if (other === o || other.state.from > state.to || state.from > other.state.to) continue;
-			if (meet(other.box, reached)) added = combine(ClipType.ctDifference, added, clean(other));
+			if (meet(other.box, reached))
+				added = combineIn(reached, ClipType.ctDifference, added, clean(other));
 			if (added.length && other.added && meet(other.added.box, reached))
-				added = combine(ClipType.ctDifference, added, other.added.paths);
+				added = combineIn(reached, ClipType.ctDifference, added, other.added.paths);
 			if (!added.length) return state;
 		}
 		const near = apart.filter((p) => meet(p.box, reached));
 		const foreign = near.filter(
 			(p) =>
 				!meet(p.box, box) ||
-				!combine(ClipType.ctIntersection, clean(o), p.paths).some(
+				!combineIn(common(p.box, box), ClipType.ctIntersection, clean(o), p.paths).some(
 					(path) => clipper.Clipper.Area(path) > TOUCH * UNIT ** 2
 				)
 		);
@@ -368,7 +421,10 @@ export function overTheShore<T extends Dated>(
 			const wide = foreign.flatMap((p) => (p.wide ??= offset(p.paths, BERTH)));
 			// The sea around them too, but nothing of the places it does touch.
 			const sea = combine(ClipType.ctDifference, wide, own, PolyFillType.pftNonZero);
-			added = combine(ClipType.ctDifference, added, [...foreign.flatMap((p) => p.paths), ...sea]);
+			added = combineIn(reached, ClipType.ctDifference, added, [
+				...foreign.flatMap((p) => p.paths),
+				...sea
+			]);
 		}
 		if (added.length) {
 			const now = boxOf(added);
@@ -381,7 +437,7 @@ export function overTheShore<T extends Dated>(
 					if (held > HOLD * UNIT ** 2) break;
 					const near = rings.filter((ring) => meet(ring.box, t.box)).map((ring) => ring.path);
 					if (!near.length) continue;
-					for (const path of combine(ClipType.ctIntersection, near, t.paths))
+					for (const path of combineIn(t.box, ClipType.ctIntersection, near, t.paths))
 						held += clipper.Clipper.Area(path);
 				}
 				if (held > HOLD * UNIT ** 2) continue;

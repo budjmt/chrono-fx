@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MultiPolygon, Polygon } from 'geojson';
-import { alongLakes, overTheShore } from './map-coast';
+import clipper from './clipper.js';
+import { alongLakes, around, overTheShore } from './map-coast';
 
 const box = (x0: number, y0: number, x1: number, y1: number): Polygon => ({
 	type: 'Polygon',
@@ -150,5 +151,55 @@ describe('alongLakes', () => {
 		const apart = [{ ...states[0]!, to: 1900 }, states[1]!];
 		const [before] = alongLakes(apart, [lake]);
 		expect(before).toBe(apart[0]);
+	});
+});
+
+describe('around', () => {
+	it('leaves what is inside the box as it was, with fewer points outside', () => {
+		// A jagged coast right round a box, in and out of it, and an island far away.
+		let seed = 11;
+		const next = (below: number) => (seed = (seed * 48271) % 2147483647) % below;
+		const coast = Array.from({ length: 900 }, (_, i) => {
+			const [turn, far] = [(i / 900) * 2 * Math.PI, 2e6 + next(9e6)];
+			return { X: Math.round(Math.cos(turn) * far), Y: Math.round(Math.sin(turn) * far) };
+		});
+		const island = [
+			{ X: 5e7, Y: 0 },
+			{ X: 6e7, Y: 0 },
+			{ X: 6e7, Y: 1e7 }
+		];
+		const [w, s, e, n] = [1e6, 1e6, 5e6, 4e6];
+		const inside = (paths: { X: number; Y: number }[][], heights?: number[]) => {
+			const c = new clipper.Clipper();
+			c.heights = heights;
+			c.AddPaths(paths, clipper.PolyType.ptSubject, true);
+			c.AddPaths(
+				[
+					[
+						{ X: w, Y: s },
+						{ X: e, Y: s },
+						{ X: e, Y: n },
+						{ X: w, Y: n }
+					]
+				],
+				clipper.PolyType.ptClip,
+				true
+			);
+			const out: { X: number; Y: number }[][] = [];
+			const { ctIntersection } = clipper.ClipType;
+			c.Execute(
+				ctIntersection,
+				out,
+				clipper.PolyFillType.pftEvenOdd,
+				clipper.PolyFillType.pftNonZero
+			);
+			return out;
+		};
+		const heights: number[] = [];
+		const near = around([coast, island], [w, s, e, n], heights);
+		expect(near).toHaveLength(1);
+		expect(near[0]!.length).toBeLessThan(coast.length / 2);
+		expect(inside([coast]).length).toBeGreaterThan(1);
+		expect(inside(near, heights)).toEqual(inside([coast, island]));
 	});
 });

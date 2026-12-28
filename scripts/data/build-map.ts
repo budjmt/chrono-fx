@@ -48,12 +48,13 @@ import {
 	WESTERN_SAHARA,
 	type StateCode
 } from './map-regions.js';
+import { kept } from './map-reuse.js';
 import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
 import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
-import { alongLakes, clipped, overTheShore, without } from './map-coast.js';
+import { alongLakes, clipped, type Dated, overTheShore, without } from './map-coast.js';
 import { closed, shared } from './map-edges.js';
 import { colonies, withColonies } from './map-colonies.js';
 import { contested, datesOf, disputedIn } from './map-contested.js';
@@ -767,17 +768,23 @@ async function main() {
 	// Today's land, with what no country has: the map draws nothing beyond it.
 	const land = [...territories.values(), ...unassigned.map((f) => f.geometry)];
 	const waters = lakes.map((l) => l.shape);
+	/** Over today's shore, and along its lakes: as before where neither has changed. */
+	const coasts = <T extends Dated>(list: T[], places: Shape[] = []): T[] =>
+		kept(
+			resolve(root, '.cache/build-state/coasts'),
+			[list, land, places, waters],
+			() => alongLakes(overTheShore(list, land, places), waters),
+			process.argv.includes('--force')
+		);
 	save(
 		'1886',
 		withDetail(
 			borders(
 				{
-					states: alongLakes(overTheShore(states, land, [...territories.values()]), waters).map(
-						({ code, from, to, shape }) => ({
-							shape,
-							props: { id: String(code), from, to }
-						})
-					)
+					states: coasts(states, [...territories.values()]).map(({ code, from, to, shape }) => ({
+						shape,
+						props: { id: String(code), from, to }
+					}))
 				},
 				0.004
 			)
@@ -796,7 +803,7 @@ async function main() {
 					(b ?? now) >= from
 			)
 		);
-	const reaching = alongLakes(overTheShore(past, land), waters);
+	const reaching = coasts(past);
 	for (const [name, from, to, detail] of eras)
 		save(
 			name,

@@ -38,72 +38,126 @@ export function toPolar(lon: number, lat: number): [x: number, y: number] {
 	return [from * Math.sin(turn), -from * Math.cos(turn)];
 }
 
+/** The middle of each cell in metres on that grid, x then y. */
+let polar: Float64Array | undefined;
+function middles(): Float64Array {
+	if (polar) return polar;
+	polar = new Float64Array(ROWS * COLUMNS * 2);
+	for (let row = 0, i = 0; row < ROWS; row++)
+		for (let column = 0; column < COLUMNS; column++) {
+			const [x, y] = toPolar((column + 0.5) * STEP, 90 - (row + 0.5) * STEP);
+			polar[i++] = x;
+			polar[i++] = y;
+		}
+	return polar;
+}
+
+/** Edges are looked for by height, in bands this many metres high. */
+const BAND = 25_000;
+
 /** A September of the Sea Ice Index, whose rings are in metres, on the reconstruction's grid. */
 export function gridded(rings: Position[][], land: September): September {
 	const out = new Uint8Array(land.length);
-	const boxes = rings.map((ring) => {
-		const ys = ring.map(([, y]) => y!);
-		return { ring, low: Math.min(...ys), high: Math.max(...ys) };
-	});
-	for (let row = 0; row < ROWS; row++)
-		for (let column = 0; column < COLUMNS; column++) {
-			const i = row * COLUMNS + column;
-			if (land[i] === LAND) {
-				out[i] = LAND;
-				continue;
+	/** Each edge, in every band it reaches: only those are asked about a cell. */
+	const bands = new Map<number, number[]>();
+	for (const ring of rings)
+		for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+			const [[xa, ya], [xb, yb]] = [ring[a] as [number, number], ring[b] as [number, number]];
+			const last = Math.floor(Math.max(ya, yb) / BAND);
+			for (let band = Math.floor(Math.min(ya, yb) / BAND); band <= last; band++) {
+				if (!bands.has(band)) bands.set(band, []);
+				bands.get(band)!.push(xa, ya, xb, yb);
 			}
-			const [x, y] = toPolar((column + 0.5) * STEP, 90 - (row + 0.5) * STEP);
-			let odd = false;
-			for (const { ring, low, high } of boxes) {
-				if (y < low || y > high) continue;
-				for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
-					const [[xa, ya], [xb, yb]] = [ring[a] as [number, number], ring[b] as [number, number]];
-					if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) odd = !odd;
-				}
-			}
-			out[i] = odd ? 100 : 0;
 		}
+	const at = middles();
+	for (let i = 0; i < out.length; i++) {
+		if (land[i] === LAND) {
+			out[i] = LAND;
+			continue;
+		}
+		const [x, y] = [at[2 * i]!, at[2 * i + 1]!];
+		const edges = bands.get(Math.floor(y / BAND));
+		if (!edges) continue;
+		let odd = false;
+		for (let e = 0; e < edges.length; e += 4) {
+			const [ya, yb] = [edges[e + 1]!, edges[e + 3]!];
+			if (ya > y === yb > y) continue;
+			const [xa, xb] = [edges[e]!, edges[e + 2]!];
+			if (x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) odd = !odd;
+		}
+		out[i] = odd ? 100 : 0;
+	}
 	return out;
 }
 
-/** The cells beside one: round the world, but not over the pole. */
-const beside = (i: number) => {
-	const [row, column] = [Math.floor(i / COLUMNS), i % COLUMNS];
-	const at = (r: number, c: number) => r * COLUMNS + ((c + COLUMNS) % COLUMNS);
-	return [
-		at(row, column - 1),
-		at(row, column + 1),
-		...(row > 0 ? [at(row - 1, column)] : []),
-		...(row < ROWS - 1 ? [at(row + 1, column)] : [])
-	];
-};
+/** The cells beside each, four places for one: round the world, but not over the pole (−1). */
+let neighbours: Int32Array | undefined;
+function besides(): Int32Array {
+	if (neighbours) return neighbours;
+	neighbours = new Int32Array(ROWS * COLUMNS * 4).fill(-1);
+	for (let row = 0; row < ROWS; row++)
+		for (let column = 0; column < COLUMNS; column++) {
+			const i = row * COLUMNS + column;
+			neighbours[4 * i] = row * COLUMNS + ((column - 1 + COLUMNS) % COLUMNS);
+			neighbours[4 * i + 1] = row * COLUMNS + ((column + 1) % COLUMNS);
+			if (row > 0) neighbours[4 * i + 2] = i - COLUMNS;
+			if (row < ROWS - 1) neighbours[4 * i + 3] = i + COLUMNS;
+		}
+	return neighbours;
+}
 
 /** Where ice was in half of these Septembers or more. On the plate it is a strip along the top. */
 export function usualIce(years: September[]): MultiPolygon {
 	const land = years[0]!;
+	const beside = besides();
 	let share = new Float64Array(land.length);
 	for (const year of years)
-		year.forEach((v, i) => {
-			if (v !== LAND && v >= ICE) share[i]! += 1 / years.length;
-		});
+		for (let i = 0; i < year.length; i++)
+			if (year[i] !== LAND && year[i]! >= ICE) share[i]! += 1 / years.length;
 	// Land takes on the sea around it, so that the edge runs on under it, where it isn't seen.
-	const known = new Uint8Array(land.map((v) => +(v !== LAND)));
-	for (let left = known.filter((k) => !k).length; left > 0;) {
-		const found: [number, number][] = [];
-		known.forEach((k, i) => {
-			if (k) return;
-			const near = beside(i).filter((n) => known[n]);
-			if (near.length) found.push([i, near.reduce((sum, n) => sum + share[n]!, 0) / near.length]);
-		});
+	const known = Uint8Array.from(land, (v) => +(v !== LAND));
+	let left: number[] = [];
+	known.forEach((k, i) => {
+		if (!k) left.push(i);
+	});
+	while (left.length) {
+		const found: number[] = [];
+		const values: number[] = [];
+		const rest: number[] = [];
+		for (const i of left) {
+			let [sum, count] = [0, 0];
+			for (let k = 4 * i; k < 4 * i + 4; k++) {
+				const n = beside[k]!;
+				if (n < 0 || !known[n]) continue;
+				sum += share[n]!;
+				count++;
+			}
+			if (count) {
+				found.push(i);
+				values.push(sum / count);
+			} else rest.push(i);
+		}
 		if (!found.length) break;
-		for (const [i, v] of found) [share[i], known[i]] = [v, 1];
-		left -= found.length;
-	}
-	for (let pass = 0; pass < 3; pass++)
-		share = share.map((v, i) => {
-			const near = beside(i);
-			return (v + near.reduce((sum, n) => sum + share[n]!, 0)) / (near.length + 1);
+		found.forEach((i, at) => {
+			share[i] = values[at]!;
+			known[i] = 1;
 		});
+		left = rest;
+	}
+	for (let pass = 0; pass < 3; pass++) {
+		const smooth = new Float64Array(share.length);
+		for (let i = 0; i < share.length; i++) {
+			let [sum, count] = [0, 0];
+			for (let k = 4 * i; k < 4 * i + 4; k++) {
+				const n = beside[k]!;
+				if (n < 0) continue;
+				sum += share[n]!;
+				count++;
+			}
+			smooth[i] = (share[i]! + sum) / (count + 1);
+		}
+		share = smooth;
+	}
 	// A column more on either side and a row more on top, for the shape to reach the edges of the map.
 	const [width, height] = [COLUMNS + 2, ROWS + 1];
 	const values = Array.from({ length: width * height }, (_, i) => {

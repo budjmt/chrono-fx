@@ -2,6 +2,8 @@
 declare module 'clipper-lib' {
 	type Path = { X: number; Y: number }[];
 	interface Clipper {
+		/** Ours (clipper.ts). */
+		heights?: number[];
 		AddPaths(paths: Path[], type: number, closed: boolean): boolean;
 		Execute(type: number, out: Path[] | PolyTree, subject: number, clip: number): boolean;
 	}
