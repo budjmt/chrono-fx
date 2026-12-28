@@ -15,26 +15,26 @@ Baseline: revision `5a424d7`. "Blank" means a Cliopatria state with no currency 
 - **[P]** page opened through a page-fetching tool, which returns extracts.
 - **[S]** search extract only. The page itself was not opened.
 
-No page images were read, so check every quotation and figure before it goes into a `cite`. Wikipedia is used where its own sources (Hartill, Thierry, Gabel) were not opened. No conversion values are proposed.
+No page images were read, so check every quotation and figure before it goes into a `cite`. Wikipedia is used where its own sources (Hartill, Thierry, Gabel) were not opened. No conversion values are proposed, but for rough ones for Aksum's brass (section 13) and the Kazakhs' sheep (section 14).
 
-**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and two notes of section 10 are proposed, not applied. Balhae's silk and rice (section 11) are on the map.
+**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and one remaining note (the Kazakhs) of section 10 are proposed, not applied. Balhae's silk and rice (section 11) are on the map. Sections 12 to 14 are proposed only.
 
 **Settled in the app since (commit `0aeff13`):** the Bukharan tanga is in as `X-XSH`, with values from Davidovich's own UNESCO chapter; Armenia and Makuria are in with that commit's years, which replace the ones proposed here. Novgorod's denga (`X-NVD`, with a fineness) and silver by weight in Lan Xang are in too, by `9835b8e` and `e7b0b77`. Those rows are gone from the table.
 
 ## Summary
 
-**Every proposed area is in one table:** [2026-12-27-R-166-proposed-areas.csv](2026-12-27-R-166-proposed-areas.csv), 94 rows for 93 states, each with its years, whether it is dotted, a confidence and the section below that gives the evidence. The years were checked against Cliopatria's. The ids beginning `X-NEW-` are placeholders.
+**Every proposed area is in one table:** [2026-12-27-R-166-proposed-areas.csv](2026-12-27-R-166-proposed-areas.csv), 106 rows for 104 states, each with its years, whether it is dotted, a confidence and the section below that gives the evidence. The years were checked against Cliopatria's. The ids beginning `X-NEW-` are placeholders.
 
-- **12 currencies already in the app** would cover more states. These are the cheapest to add.
-- **32 currencies would be new.** Those that can carry a value from what was read: the dirham of Córdoba and the Nabataean drachm, whose fineness was found in the sixth pass (section 9), the Macedonian stater (section 10), and the ban liang, in goods (section 8). The Bactrian and Cappadocian drachms have weights but no fineness. So have the Idrisid dirham and the mainland South-East Asian coin.
+- **14 currencies already in the app** would cover more states. These are the cheapest to add.
+- **38 currencies would be new.** Those that can carry a value from what was read: the dirham of Córdoba and the Nabataean drachm, whose fineness was found in the sixth pass (section 9), the Macedonian stater (section 10), and the ban liang, in goods (section 8). The Bactrian and Cappadocian drachms have weights but no fineness. So have the Idrisid dirham and the mainland South-East Asian coin.
 
-**How much of the map is blank** (area × years, worked out on 2026-12-28 from `use.json`):
+**How much of the map is blank** (area × years, worked out on 2026-12-28, after the ninth pass, from `use.json`):
 
 | Years | Money on the map | A note | Proposed here, not yet on it | Still blank |
 | --- | --- | --- | --- | --- |
 | 500 BCE–499 | 59% | 2% | 7% | 32% |
-| 500–999 | 53% | 7% | 6% | 35% |
-| 1000–1499 | 61% | 7% | 4% | 28% |
+| 500–999 | 53% | 7% | 6% | 34% |
+| 1000–1499 | 61% | 7% | 5% | 27% |
 | 1500–1799 | 73% | 8% | 3% | 16% |
 | All four | 62% | 6% | 5% | 27% |
 
@@ -502,7 +502,7 @@ The map's `Macedonian Empire` starts in 676 BCE and has no money before Alexande
 | Perdiccas II, 454–413 BCE | heavy tetrobol | 2.22 g | not given |
 | | light tetrobol | 1.90 g | 76–94%; some plated |
 | Archelaus, 413–399 BCE | stater | 10.34 g | about 70–83% |
-| Philip II, from 356 BCE | tetradrachm | 14.52 g by the standard | not read |
+| Philip II, from 356 BCE | tetradrachm | 14.52 g by the standard | over 97.5% (section 12) |
 
 - Archelaus's stater held about 7.2–8.6 g of silver (derived).
 - Small coins stayed inside the kingdom. The large ones of Alexander I were probably for export or tribute, so everyday use before about 413 is less sure.
@@ -549,10 +549,10 @@ _Proposal:_ `XAG` on `h:Cambodia` 1440–1594 and a new Cambodian fuang 1595–1
 | State | Years | What to say | Source |
 | --- | --- | --- | --- |
 | Balhae (**now silk and rice instead: section 11**) | 705–925 | Barter prevailed, with grain, cloth and furs for money. Chinese coins were known but little used | [Ivliev 2024](https://ildtistu.elpub.ru/jour/article/download/226/223), pp. 48, 60 [P] |
-| Kazakh Khanate | 1700–1847 | On the steppe a sheep was the measure of price | [e-history.kz](https://e-history.kz/en/history-of-kazakhstan/show/9568) [S]. Its southern towns did have coins, so say "on the steppe" |
-| Rashtrakutas | 755–939 | Not known to have struck coins | [IGNOU](https://www.egyankosh.ac.in/bitstream/123456789/67717/1/Block-3.pdf) [S] |
+| Kazakh Khanate | 1700–1847 | On the steppe a sheep was the measure of price | Better as a currency: section 14. Its southern towns did have coins, so say "on the steppe" ([e-history.kz](https://e-history.kz/en/history-of-kazakhstan/show/9568) [S]) |
+| Rashtrakutas | 755–939 | **Withdrawn: they did strike coins** (section 13) | IGNOU's course text is out of date on this |
 
-- **The Rashtrakutas are disputed.** The [New World Encyclopedia](https://www.newworldencyclopedia.org/entry/Rashtrakuta_Dynasty) lists their coins by name and weight (a gold _gadyanaka_ of 96 grains, a _kalanju_ of 48) [S]. Those may be weights and units of account in inscriptions (inference). Altekar's _The Rashtrakutas and Their Times_ (1934) should settle it before the note is written.
+- **The Rashtrakutas** need no note either: section 13.
 - **The Chalukyas of Badami** need no note: boar coins are given to them, and one inscription names a _gadyana_ ([Wikipedia](https://en.m.wikipedia.org/wiki/Chalukya) [S]), though others say that they struck none.
 
 ### The Göktürks before 584: leave blank
@@ -582,7 +582,154 @@ Two more would be new currencies. Both need a catalogue build, which needs Wikim
 
 _Proposal:_ add hemp cloth, for the places above, and leave furs in the notes until a price turns up.
 
-## 12. Open
+## 12. Ninth pass (2026-12-28): two values settled, and seven more states
+
+### Kashmir: what a dinnara was
+
+The units, by Stein's _Rajatarangini_, vol. 2, p. 312, in [a history of the sultanate](https://arcjournals.org/pdfs/ijhcs/v1-i3/5.pdf), p. 43 [P]: 12 dinnaras to a _bahagani_, 2 of those to a _puntshu_, 4 to a _hath_, 10 to a _sasun_, 100 to a lakh. The names are of round numbers, 25, 100 and 1,000, so the 12 is 12½ (derived).
+
+- **The puntshu, 25 dinnaras, was the common copper coin** of the sultans, who kept the Hindu kings' system (same).
+- If the kings' copper coin of about 6 g was the puntshu, a dinnara was about 0.24 g of copper (derived). That it was hasn't been read for the Hindu period. Stein 1899 should say.
+- Avantivarman's 36 dinnaras for 80 kg of rice is then under a coin and a half, and the usual 200 is eight coins (derived). That is very cheap. Kalhaṇa tells it as a marvel, so **use 200, not 36**.
+- **In silver, later:** the sultans' silver _sasnu_ weighed about 6.2 g ([Stevens](https://www.worldofcoins.eu/forum/upload/Stevens%20GG,%20Kashmir.pdf) [S]). At 1,000 dinnaras, that is 6.2 mg each (derived). Under Akbar a _hath_ was a dam and ten were a quarter-rupee ([Free Press Kashmir](https://freepresskashmir.news/2025/03/24/kashmirs-lost-coins-the-hidden-history-minted-in-metal/?noamp=mobile) [S]).
+
+So the dinnara can carry a value in silver from the 15th century, and in rice before.
+
+### Philip II's silver
+
+The tetradrachms of Philip II and Alexander are over 97.5% silver ([X-ray study](https://www.sciencedirect.com/science/article/abs/pii/S0584854711001686), citing Kallithrakas-Kontos and others 2000 [S]). At 14.52 g that is at least 14.2 g of silver (derived). The Macedonian stater now has a value at both ends: 7.2–8.6 g under Archelaus, and this from 356 BCE.
+
+### Coins the catalogue lacks
+
+| Money | State and years | Evidence |
+| --- | --- | --- |
+| **Sind damma**, a small silver coin | `h:Sind-Habbari Dynasty` 860–1011, solid | The amirs of Mansura struck it from about 854, at 0.46–0.62 g ([Numista](https://en.numista.com/catalogue/habbari_dynasty-1.html), dealers after Fishman and Todd 2018 [S]). Cruder copper served the bazaar ([Rohri Heritage](https://www.rohri.net/2026/11/coins-of-sindh-numismatic-history-indus.html?m=1) [S]). No fineness |
+| **Jital** (section 7) | `h:Ghaznavid Empire` 1041–1186, solid | Lahore's, 3.1–3.5 g, in leaded copper or billon ([Numista](https://en.numista.com/catalogue/ghaznavid_dynasty-1.html) [S]). About 18% silver for a time, then almost none ([a collector](https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html) [S]) |
+| **Japan's twelve coins** | `h:Nara Japan` 710–792, solid; `h:Heian Japan` 793–1000, dotted | From 708: three types in the 8th century and nine in the Heian ([Bank of Japan](https://www.imes.boj.or.jp/cm/english/history/content/) [S]). **It can carry a value in rice:** one mon bought six _shō_ in the mid-8th century ([on the Shōsōin documents](https://cyberleninka.ru/article/n/the-documents-of-the-sho-so-in-treasury-and-the-history-of-their-study) [S]; the page failed to load), 3.6 kg at its 600 g to the shō (derived) |
+| **Mainland silver coin** (section 7) | `h:Lavo Kingdom` 638–900, dotted | Tu You, in the late 8th century, has everyone in Dvaravati's six markets using small silver coins ([Gutman 1978](https://thesiamsociety.org/wp-content/uploads/1978/03/JSS_066_1c_Gutman_AncientCoinageOfSoutheastAsia.pdf), pp. 9, 11 [P]). Found from a few hundredths of a gram to 7.5 g. The map has no Dvaravati, and gives its land to Lavo |
+| **Hadramawt bronze** | `h:Hadhramaut` -324 to 299, dotted | Silver copies of Athens's coins first, from the 4th century BCE, then bronze of its own to the 3rd CE ([metal study of Sumhuram's coins](https://www.researchgate.net/publication/264124981_The_Evolution_of_Pre-Islamic_South_Arabian_Coinage_A_Metallurgical_Analysis_of_Coins_Excavated_In_Sumhuram_Khor-Rori_Sultanate_of_Oman) [S]; [al-Mukallā museum](https://www.academia.edu/90294483/The_coinage_of_ancient_Hadramawt_The_Pre_Islamic_coins_in_the_al_Mukall_Museum) [S]) |
+
+### Money the catalogue already has
+
+- **Ghaznavids:** gold dinars of Mawdud, 1041–1048, 3.48 g ([Numista](https://en.numista.com/catalogue/islamic-caliphates-9.html) [S]). _Proposal:_ `X-XAD` 1041–1048, dotted, beside the 1059–1099 there now.
+- **Lakhmids of al-Hira:** Arabia used the Persian dirham and the Byzantine dinar before Islam ([a history of Islamic money](http://iaif.ir/images/khareji/articles/other/21.pdf) [S]). They were Persia's clients (from general knowledge), but nothing was read on al-Hira itself. _Proposal:_ `X-XSN` 500–633, dotted.
+
+### Aksum before its coins: a note
+
+The _Periplus_, a merchant's guide of the 1st century, has brass brought to these ports "used for ornament and in cut pieces instead of coin", and a little Roman money for the foreigners living there ([Aksumite currency](https://en.wikipedia.org/wiki/Aksumite_currency); [Schoff's translation, in Kingdom of Aksum](https://zims-en.kiwix.campusafrica.gos.orange.com/wikipedia_en_all_nopic/A/Kingdom_of_Aksum) [S]). **Better as a currency than a note:** see section 13.
+
+### Leave blank
+
+- **Scythia:** arrowhead money is well attested in the Greek towns: 641 pieces from Berezan alone. One thesis calls its reading as coin "speculative", resting on graffiti ([University of Arizona](https://repository.arizona.edu/server/api/core/bitstreams/5c1e5b0e-8909-4413-8c38-e93f746f1f13/content) [S]). Nothing read puts it in the steppe's interior.
+- **The Tuyuhun:** Sasanian coins are found on their road through Qinghai ([Silk Road rare books](https://dsr.nii.ac.jp/rarebook/07/index.html.en) [S]), but nothing read says that they paid each other in them.
+
+## 13. Tenth pass (2026-12-28): Aksum's brass, and a correction
+
+### Aksum's brass can be a currency
+
+The user asked. Yes: by weight, as the ganza `X-XGZ` already is.
+
+- **It was money.** The _Periplus_, § 6, lists among the goods brought to Adulis brass that people used for ornaments and cut up in place of coin. [De Romanis 2025, p. 131](https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/Barygaza-Romanis2025.pdf), at note 54, reads it so: Roman coins there paid the foreign middlemen, and the local people used pieces of brass as currency (ἀντὶ νομίσματος) [P]. [CoinsWeekly](https://new.coinsweekly.com/coins-medals-more/an-introduction-to-axumite-coinage/) is more careful: "supposedly", and as small change [P].
+- **One text is all there is.** No find of cut pieces was read of. A chapter on imports reused within Aksum may have some ([MOM Éditions](https://books.openedition.org/momeditions/16506?lang=en)): the site's bot check stopped the tool, so read it by hand.
+- **It is about Adulis, a port,** and the places the same goods went to. Brass itself did reach Aksum, in the highlands (section 14), but as ornaments.
+- **Years:** the _Periplus_ is mostly put in the mid-1st century, but Hahn and Keck have it "probably" in the 2nd, and debated from the 1st to the 3rd ([2020](https://www.vincentwest.org.uk/aksum/hk2020.pdf), pp. 6, 23 [P]). They date the first coins to about 295, not the 270 of `X-ETA`.
+
+**A value, by the price of brass at Rome.** No source gives one for Adulis.
+
+| Basis | Silver for a Roman pound of brass, 327.45 g | From |
+| --- | --- | --- |
+| Price of the metal, 301 CE | 5.5 g | Diocletian's edict, XV.63a: brass at 100 denarii a pound; XXX.9: silver at 6,000 ([Kropff's translation](https://kark.uib.no/antikk/dias/priceedict.pdf) [P]). 1 to 60 (derived) |
+| Face value of brass coin, after 64 CE | about 10 g | 4 sestertii to the denarius, and a denarius of about 3.4 g ([Roman coin reforms](https://www.valocchi.it/monete-romane/roman_coins/reforms.html) [P]); 12 sestertii to the pound of brass came from a search extract, **and still needs a source**. 3 denarii (derived), taken as all silver |
+
+The metal's price is the fairer one, as a coin's face value holds more than its brass. It is some 250 years later than a 1st-century _Periplus_, and from Rome's side of the trade, so **tier E**, with the second figure as the upper bound.
+
+_Proposal:_ a new currency, "Brass by weight (Aksum)", by the Roman pound; `['h:Kingdom of Axum', 1, 269, true]`. The pound is the app's choice, as the source gives no unit.
+
+### The Rashtrakutas struck coins: **corrects section 10**
+
+A note was proposed that they aren't known to have struck any. That is out of date. Their coins were first identified in 1996, many types have been found since, and a catalogue came out in 2019 (Jantakal and Kapadia, [_History and Coinage of the Rashtrakutas_](https://www.academia.edu/49340708/History_and_Coinage_of_the_Rashtrakutas), abstract [P]). It had not been put on the map.
+
+- **Weights, not yet confirmed.** Search extracts had silver drammas of 0.28–0.51 g given to Amoghavarsha I (about 800–878), and a copper piece of 0.56 g given to Krishna I ([auction 26](https://www.classicalnumismaticgallery.com/document/auction/catalouge/AUC26.pdf), [auction 38](https://www.scribd.com/document/523865570/AUC38) [S]). The first third of auction 26 was opened and has no Rashtrakuta lots; the rest was not read. Don't use these figures until the lots are seen.
+- How widely they passed isn't known from what was read.
+
+_Proposal:_ a new currency, the Rashtrakuta dramma, `['h:Rashtrakuta Dynasty', 756, 939, true]`, up to `X-INC`. Low weight on it until the book is read.
+
+**The lesson for the other notes:** "struck no coins" rests on the sources' dates. Check the ones on the map against work since 2000: Kush, the Vakatakas, Kamarupa, the Khmer.
+
+### Eastern Kushans (reuse `X-INK`)
+
+The gold dinara went on in the Punjab: 7.85 g under Kanishka II (about 230–247), 7.89 g under Vasudeva II (about 267–300), 7.74 g under Mahi (about 300), mostly from Taxila, with less and less gold in it ([Bracey, _Iranica_](https://www.iranicaonline.org/articles/kushan-dynasty-04/) [P]). The map has a separate state for them from 238, and the dinara only on the earlier borders, dotted.
+
+_Proposal:_ `['h:Eastern Kushans', 238, 346]`, solid. The dotted row on `h:Kushan Empire` from 238 can then go. `X-INK`'s values already follow the falling gold: 96% for 190–229, 88% for 230–246, and on from there.
+
+### Smaller findings
+
+- **Nubia's sorghum:** one account has measures of sorghum as the usual means of exchange, in place of coin ([medievalnubia.info](http://www.medievalnubia.info/dev/index.php/Economy) [S]; the page would not load). Ruffini reads the same documents as coin (section 10). It keeps "no money" off the map for Makuria, and is the best lead for Alodia, where nothing better was found.
+- **Indo-Scythians after 20 CE:** Rajuvula of Mathura struck drachms of 1.85–2.42 g that grew steadily baser, and lead units ([CoinIndia](https://coinindia.com/galleries-rajuvula.html) [P]). Late coins in Azes's name hold only 3–6% silver ([on Kharahostes and Mujatria](https://www.academia.edu/15209723/DATING_AND_LOCATING_MUJATRIA_AND_THE_TWO_KHARAHOSTES) [P]). So `X-XIS` should not be carried on past 20.
+- **Idrisid dirham:** 2.46–2.70 g ([Numista](https://en.numista.com/catalogue/idrisid_dynasty-1.html) [S]). Still no fineness.
+
+## 14. Eleventh pass (2026-12-28): the Kazakhs' sheep, and more on Aksum's brass
+
+The user asked for more on the two states that had only a note.
+
+### The sheep was the Kazakhs' unit of account: propose a currency, not a note
+
+- **Levshin, 1832,** the main early account, says it outright. Sheep took the place of coins (p. 359), and a sheep set the price of things instead of money (p. 376) ([part 17](https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text17.htm), [part 18](https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm) [P]). The Russian: «Монеты заменяются у них баранами».
+- **The law counted in them.** In the laws given to Tauke Khan (about 1680–1718), as written down in the early 19th century, a man's blood-price was 1,000 sheep, a woman's 500, a thumb 100 and a little finger 20 (Levshin, p. 367).
+- **It had fixed rates to other animals:** 100 camels = 300 horses = 1,000 sheep (p. 369). So a camel was 10 sheep and a horse 3⅓ (derived).
+- **It was a set kind of sheep,** a yearling ram, called _sek_ ([megamozg.kz](http://megamozg.kz/index.php?page=theory&theme=ekonomicheskoe_razvitie_kazahstana_v_xviii_veke) [S]). On the Orenburg line it stood for 5 puds of wheat (Koreeva, p. 223, citing Glukhovsky 2006 [P], [Kazan University](https://libweb.kpfu.ru/publication/papers/conf2012/muscovy12_218-228.pdf)).
+- **Trade with the Kazakhs stayed barter** after the rest of the Orenburg trade had gone over to money, in the second quarter of the 19th century (the same page).
+
+**What a sheep was worth:**
+
+| When | Price | Silver (derived, by the app's assignat rates) | From |
+| --- | --- | --- | --- |
+| About 1800 | 1.70 assignat roubles | 20 g (1.70 × 11.76) | A peasant's memoir, on his father's word; the family dealt in stock and bought at Orenburg ([statehistory.ru](https://statehistory.ru/books/9/Vospominaniya-russkikh-krestyan-XVIII---pervoy-poloviny-XIX-veka/31) [S]) |
+| Soon after 1812 | 3.50 assignat roubles | 16 g (3.50 × 4.53, the rate of 1813) | The same |
+| 1827 | 6.50 roubles, on 400,000 sheep | 31 g (6.50 × 4.83), **if assignat** | Levshin, p. 396, for the Inner Horde [P]; Koreeva gives the same price from a journal of 1828 |
+| 1860s | 1 silver rouble, by custom | 18 g | Golubev 1867 ([reprint](https://silkadv.com/ru/node/12869) [P]). After the map's khanate ends |
+
+- **The 1827 price doesn't say which rouble.** Assignat is an inference: in silver roubles a sheep would be 117 g, some four to seven times the others.
+- **A check from the Chinese side:** in 1779 officials in southern Xinjiang put sheep at 0.65, 0.5 and 0.3 of a tael by grade, so at about 24, 19 and 11 g of silver at 37.3 g to the tael (derived) ([_Transporting Jade_](https://www.researchgate.net/publication/356684864_6_Transporting_Jade_Objects_Ecology_and_Local_Bureaucracy_in_Qing_Xinjiang), table 6.1 [S]). Not Kazakh sheep, but the same size of figure, and the only one found for the 18th century.
+
+_Proposal:_ a new currency, "Sheep (Kazakh steppe)", valued in silver: 20 g at 1800, 16 g at 1813, 31 g at 1827; tier D, as the prices are Russian ones at the border. `['h:Kazakh Khanate', 1700, 1847, true]`: dotted, as the khanate's southern towns used coins. For 1700–1799 there is a unit but no price, so leave the value out, or carry 1800's back at tier E.
+
+- **Against it:** [Qalam](https://qalam.global/ru/articles/loshadi-chai-i-slovo-kochevnika-ru) says coin stayed the main means of payment in the khanate, citing finds of two khans' coins and the names of coins in epics [S]. That fits the towns. A history of money there has Russian copper about from the mid-17th century ([Exclusive.kz](https://exclusive.kz/expertiza-antresoli-11156/) [S]).
+- **Names:** the sources of the time call the Kazakhs "Kirghiz" or "Kirghiz-Kaisaks". Write Kazakh, and explain the old name wherever a quotation has it.
+- Before 1700: not looked for. The map has the khanate from 1468.
+
+### Aksum: the text is sound, and there is still only one
+
+- **The translations agree.** [Casson](https://dokumen.pub/the-periplus-maris-erythraei-text-with-introduction-translation-and-commentary-course-booknbsped-9781400843206.html) (1989), [Huntingford](https://www.scribd.com/document/769631280/G-W-B-Huntingford-The-Periplus-of-the-Erythraean-Sea-By-an-Unknown-Author-Hakluyt-Society-Second-Series-Book-151-Retail) and the older English version at [Fordham](https://sourcebooks.fordham.edu/ancient/periplus.asp) all have brass being cut up to serve as money [S]. In the same list, soft copper is cut up only for bracelets and anklets, so the writer kept the two uses apart (inference).
+- **Brass did reach Aksum itself.** Almost all the copper-alloy pieces tested from the Tomb of the Brick Arches are brass ([MOM Éditions](https://books.openedition.org/momeditions/16506?lang=en), from Feuerbach [S]). They are goods, not money. The kingdom's later base-metal coins were copper or bronze, not brass (the same).
+- **Still not found:** any cut piece named as money, a weight for one, or a price at Adulis. Weights found in the kingdom are Byzantine, so later ([Hahn, _Ityopis_ 1](http://www.ityopis.org/Issues-1_files/ITYOPIS-I-Hahn.pdf) [S]).
+
+The proposal in section 13 stands, at tier E. The sheep is the stronger of the two.
+
+## 15. Ready to put on the map
+
+Left for another session on 2026-12-28, at the user's word. Nothing here is on the map yet.
+
+**Eight areas, with no new currency.** For `ALSO` in `scripts/data/map-regions.ts`; the evidence is in the section named.
+
+```ts
+'X-RUM': ['h:Khanate of Kazan', 1440, 1551, true], // section 8
+'X-XSK': ['h:Rouran Khaganate', 423, 514, true], // 8
+XAG: ['h:Chámpa', 960, 1279, true], ['h:Cambodia', 1440, 1594, true], // 10
+'X-EGM': ['h:Makuria', 1172, 1414, true], // 10
+'X-XSN': ['h:Lakhmid Kingdom', 500, 633, true], // 12
+'X-XAD': ['h:Ghaznavid Empire', 1041, 1048, true], // 12
+'X-INK': ['h:Eastern Kushans', 238, 346], // 13; drop its dotted row on h:Kushan Empire from 238
+```
+
+**Two currencies to build, both dotted:** brass by weight, on `h:Kingdom of Axum`, 1–269 (sections 13 and 14, tier E), and sheep, on `h:Kazakh Khanate`, 1700–1847 (section 14, tier D). They need the catalogue build, and so Wikimedia.
+
+**Two notes, for `STATE_NOTES`, if those currencies wait.** The user wants no notes on the map yet, so ask first. A note must go when its currency is drawn.
+
+- Aksum, 1–269: "No coins of its own yet. A merchant’s guide of about the 1st century says brass was cut up to serve as money." Source: _Periplus of the Erythraean Sea_, § 6.
+- Kazakh Khanate, 1700–1847: "On the steppe, prices and fines were reckoned in sheep. Towns in the south used coins." Source: Levshin 1832, pp. 359, 367 and 376.
+
+## 16. Open
 
 1. Dated finds for spade and knife money by state. Kakinuma (section 9) gives periods, not years. Hartill, _Cast Chinese Coins_ (2005), and Thierry (1997) are the sources behind the web pages.
 2. Wicks's book: read in extracts for pp. 28–65, 96–168 and 198–199 (the earlier note that the copy was cut off was wrong). Bengal and Arakan (pp. 66–110) followed in the fourth pass. Still unread: Lan Na, Funan and Champa (pp. 204–218, past the end of the open copy). Page numbers come from running headers, so check them.
@@ -595,6 +742,8 @@ _Proposal:_ add hemp cloth, for the places above, and leave furs in the notes un
 9. The Cambridge Element _Shell Money_, section 4.2, for its evidence on Dali. The open page runs past what was read.
 10. Not yet looked at, largest first: the Tarim protectorate, Astrakhan and the Nogai. The Xianbei, the Rouran and the Yenisei Kyrgyz were searched once, with nothing found.
 11. Duan and Wang, "Were Textiles used as Money in Khotan", _Journal of the Royal Asiatic Society_ 23 (2013), and Wang, _Money on the Silk Road_ (2004): for Khotan and Kucha, and so for the Tarim protectorate.
-12. Stein 1899 on Kashmir, by hand: how many dinnaras the copper coin stood for. It decides whether the currency can have a value.
-13. Philip II's fineness, and Altekar 1934 on the Rashtrakutas' money (free at the Internet Archive).
-14. Alodia, the Habbaris of Sind, and Hadhramaut: not looked at.
+12. Stein 1899 on Kashmir, by hand: whether the Hindu kings' copper coin was the 25-dinnara puntshu, as the sultans' was (section 12).
+13. Jantakal and Kapadia 2019 on the Rashtrakutas' coins: metals, weights and finds.
+14. Alodia. The Indo-Scythians before 57 BCE.
+15. By hand, behind a bot check: the chapter on Aksum's imports (section 13), for finds of cut brass.
+16. The price of a sheep at Orenburg or Troitsk before 1800, and which rouble the 1827 price is in: the _Journal of Manufactures and Trade_ 1828, no. 4, p. 150, and Rychkov's _Topography of Orenburg_ (1762), scanned at the [Presidential Library](https://www.prlib.ru/item/457672). Millward's paper of 1992 on the Qing silk and horse trade may price Kazakh sheep.

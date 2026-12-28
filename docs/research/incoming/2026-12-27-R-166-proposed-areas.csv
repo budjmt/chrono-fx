@@ -93,3 +93,15 @@ X-NEW-FUANG,new,Cambodian fuang,Cambodia,1595,1799,1,medium,10
 X-NEW-DINNARA,new,Kashmir dinnara,Kashmir,855,1343,0,high,10
 X-NEW-DANDI,new,Kanem cloth (dandi),Empire of Kanem,1337,1384,1,high,10
 X-NEW-DANDI,new,Kanem cloth (dandi),Bornu Empire,1385,1848,1,medium,10
+X-XSN,reuse,Sasanian drachm,Lakhmid Kingdom,500,633,1,medium,12
+X-XAD,reuse,Abbasid dinar,Ghaznavid Empire,1041,1048,1,medium,12
+X-NEW-JITAL,new,Jital,Ghaznavid Empire,1041,1186,0,high,12
+X-NEW-SINDDAMMA,new,Sind damma,Sind-Habbari Dynasty,860,1011,0,high,12
+X-NEW-HADRAMAWT,new,Hadramawt bronze,Hadhramaut,-324,299,1,medium,12
+X-NEW-SEASIA,new,Mainland silver coin,Lavo Kingdom,638,900,1,medium,12
+X-NEW-JAPANMON,new,Japanese imperial coins (12 types),Nara Japan,710,792,0,high,12
+X-NEW-JAPANMON,new,Japanese imperial coins (12 types),Heian Japan,793,1000,1,medium,12
+X-INK,reuse,Kushan dinara,Eastern Kushans,238,346,0,high,13
+X-NEW-BRASS,new,Brass by weight (Aksum),Kingdom of Axum,1,269,1,medium,13
+X-NEW-RASHTRAKUTA,new,Rashtrakuta dramma,Rashtrakuta Dynasty,756,939,1,medium,13
+X-NEW-SHEEP,new,Sheep (Kazakh steppe),Kazakh Khanate,1700,1847,1,medium,14
