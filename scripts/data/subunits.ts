@@ -4,6 +4,7 @@
  * or speaks of another currency the article covers. Pre-decimal units (shillings and pence) are
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
+import { biPapua, B_YEN_SEN, YEMEN_BUQSHA } from './sources/collector-currencies.js';
 import { KEBEK } from './sources/older-money.js';
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
 import { book, doc, factbook, masalsky1913, read, wiki, type Citation } from './cite.js';
@@ -185,6 +186,48 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 			}
 		])
 	),
+	// R-171
+	'X-YEM': { units: [unit(40, 'buqsha', 'buqsha')], cite: YEMEN_BUQSHA },
+	'X-DZB': {
+		units: [unit(24, 'mazuna', 'mazunas')],
+		cite: book('pamuk-2000', 183, 'twenty-four billon mazunas')
+	},
+	'X-SDM': {
+		units: [unit(20, 'piastre', 'piastres')],
+		cite: book('sd-cbos-museum', 25, '(20 piaster) -Minted in Omdurman 1310H-1892 A.D')
+	},
+	'X-CNC': {
+		units: [unit(100, 'cent', 'cents')],
+		cite: wiki('Chinese customs gold unit', 'was divided into 100 cents')
+	},
+	'X-MUL': {
+		units: [unit(20, 'sol', 'sols')],
+		cite: doc('liganda-re', '3 Mascarenes Livres (= 60 Sols)')
+	},
+	'X-JPB': { units: [unit(100, 'sen', 'sen')], cite: B_YEN_SEN },
+	'X-XTU': {
+		units: [unit(100, 'köpejek', 'köpejek')],
+		cite: wiki('Tuvan akşa', 'It was subdivided into 100 kɵpejek')
+	},
+	'X-VNT': {
+		units: [unit(10, 'hào', 'hào'), unit(10, 'xu', 'xu')],
+		cite: wiki(
+			'North Vietnamese đồng',
+			'It was subdivided into 10 hào, each itself divided into 10 xu'
+		)
+	},
+	'X-IDB': {
+		units: [unit(100, 'sen', 'sen')],
+		cite: biPapua(275, 'koin dengan pecahan 1, 5, 10, 25, dan 50 sen')
+	},
+	'X-IDK': {
+		units: [unit(100, 'sen', 'sen')],
+		cite: read(
+			'Liganda, “Riau Archipelago (Indonesia): currency units”',
+			'https://www.liganda.ch/ligmohi/IDRU_ccyunit.html',
+			'Rupiah / 100 Sen'
+		)
+	},
 	'X-ETM': {
 		units: [
 			unit(16, 'gersh', undefined, undefined, { years: 'to 1931' }),

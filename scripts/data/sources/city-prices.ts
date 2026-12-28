@@ -84,10 +84,47 @@ const adenSource = (y: number): YearbookCpi['source'] =>
 					? 'escwa-sa-1987'
 					: 'wb-yemen-1992';
 
+/**
+ * Sana’a, July 1977 to June 1978 = 100. Years ending in June, 1976 to 1981: 68, 86, 100, 122, 135 and
+ * 144; calendar years from 1981. 1985 is the later report's 220.8 on the same base (this one has 228).
+ */
+const SANAA = from(1976, 77, 93, 111, 128.5, 139.5, 147, 151, 159, 179, 220.8);
+
 const SHORTAGE =
 	'Prices rose very fast in these years, and this average covers only part of the year.';
 
 export const CITY_CPI: YearbookCpi[] = [
+	// R-171: North Yemen before the union, joined to the index of 1990 on. Sana’a alone until 1985.
+	{
+		area: 'YE',
+		source: 'wb-yemen-1992',
+		where: 'table 5.5, p. 50 (consumer prices in the northern towns, 1985 = 100)',
+		values: from(1985, 100, 130.7, 157.9, 179.6, 214.5, 287.9),
+		separate: [1985, 1990],
+		tier: () => 'C',
+		scope: () => 'Towns of the north only.'
+	},
+	{
+		area: 'YE',
+		source: 'wb-yar-1989',
+		where: 'table 10.1, p. 60 (consumer prices in Sana’a, July 1977 to June 1978 = 100)',
+		values: SANAA,
+		separate: [1976, 1985],
+		tier: () => 'C',
+		scope: (y) =>
+			y <= 1980
+				? 'Sana’a only. The table has years ending in June, so this is the mean of the two that share the year (derived).'
+				: 'Sana’a only.'
+	},
+	{
+		area: 'YE',
+		source: 'wb-yar-1978',
+		where: 'vol. II, p. 121 (consumer prices in Sana’a, 1972 = 100)',
+		values: from(1972, 100, 143, 181, 224, 261),
+		separate: [1972, 1976],
+		tier: () => 'C',
+		scope: () => 'Sana’a only.'
+	},
 	{
 		area: 'VN',
 		source: 'un-syb-1948',

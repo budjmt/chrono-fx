@@ -3097,6 +3097,99 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-SOH', 2012, 'X-SOH', 2025, 'itc').ok).toBe(false);
 	});
 
+	it('values the currencies the collectors’ catalogues had and the app lacked (R-171)', () => {
+		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
+		const table: [string, number, string, number, string][] = [
+			['X-YEM', 1940, 'X-ATT', 1, 'C'], // the same silver as the thaler
+			['X-DZB', 1825, 'X-FRR', 1 / 1.85, 'B'],
+			['X-DZB', 1840, 'X-FRR', 1 / 1.8, 'C'], // in trade; 1.86 by the tariff
+			['X-SDM', 1895, 'X-ATT', 5, 'B'],
+			['X-SDM', 1897, 'X-ATT', 5, 'D'],
+			['X-CNC', 1930, 'USD', 2.5, 'A'],
+			['X-CNC', 1936, 'USD', 1 / 0.67149, 'B'],
+			['X-CNC', 1940, 'X-CNU', 755_214 / 2_044_365, 'C'],
+			['X-CNC', 1947, 'X-CNU', 1 / 20, 'B'],
+			['X-CNE', 1946, 'USD', 415, 'D'],
+			['X-CNE', 1947, 'X-CNU', 1 / 11.5, 'C'],
+			['X-JPB', 1946, 'JPY', 1, 'C'],
+			['X-JPB', 1948, 'USD', 50, 'C'],
+			['X-JPB', 1949, 'USD', 140, 'C'], // the black market; officially 50
+			['X-JPB', 1955, 'USD', 120, 'A'],
+			['X-MUL', 1740, 'X-XSD', 3.6, 'B'],
+			['X-MUL', 1764, 'X-XSD', 22.95, 'B'], // the Company's paper
+			['X-MUL', 1770, 'X-XSD', 5.3, 'B'],
+			['X-MUL', 1785, 'X-XSD', 10, 'B'],
+			['X-MUL', 1796, 'X-XSD', 1000, 'D'], // the Revolution's paper
+			['X-MUL', 1810, 'X-XSD', 10, 'B'],
+			['X-XTU', 1935, 'X-SUB', 1, 'B'],
+			['X-XTU', 1944, 'X-SUB', 1 / 3.5, 'B'],
+			['X-IDK', 1963, 'USD', 3.06, 'A'],
+			['X-AZR', 1920, 'GBP', 965, 'E'], // January and February, on the Baku exchange
+			['X-AZR', 1922, 'USD', 4.7e6, 'D'],
+			['X-AMR', 1919, 'USD', 900 / (7.7423 / 1.50463), 'D'],
+			['X-AMR', 1920, 'USD', 2000, 'E'],
+			['X-AMS', 1922, 'USD', 13.9e6, 'C'],
+			['X-IDB', 1964, 'USD', 3.62, 'B'],
+			['X-IDB', 1966, 'USD', 3.5 * 3.62, 'D'], // the black market's peak
+			['X-IDB', 1967, 'USD', 14.9583, 'D'],
+			['X-IDB', 1970, 'USD', 23.6592, 'C'],
+			['X-IDB', 1972, 'USD', 415 / 18.9, 'A'] /* by the rupiah */,
+			['X-VNT', 1946, 'X-ICP', 1, 'B'],
+			['X-VNT', 1948, 'X-ICP', 1.75, 'D'],
+			['X-VNT', 1950, 'X-ICP', 30, 'D'],
+			['X-VNT', 1951, 'X-ICP', 275, 'D'],
+			['X-VNO', 1951, 'X-ICP', 22.5, 'C'],
+			['X-VNO', 1954, 'X-ICP', 30, 'B'],
+			['YER', 1964, 'USD', 1.4, 'D'],
+			['YER', 1968, 'USD', 100 / 32.5, 'B'],
+			['YER', 1980, 'USD', 4.5625, 'B'],
+			['YER', 1989, 'USD', 9.76, 'B']
+		];
+		for (const [id, y, to, units, tier] of table) {
+			near(1 / amount(at(id, y, to)), units, 2e-4);
+			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// No figure, and nothing joined across the gap.
+		for (const [id, y, to] of [
+			['X-MUL', 1779, 'X-XSD'],
+			['X-MUL', 1792, 'X-XSD'],
+			['X-MUL', 1800, 'X-XSD'],
+			['X-XTU', 1940, 'USD']
+		] as const)
+			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+		const link = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to);
+		for (const [from, to, date, ratio, tier] of [
+			['X-CNM', 'X-CNE', '1945-12', 1, 'B'],
+			['X-CNE', 'X-CNG', '1948-08-19', 300_000, 'A'],
+			['X-CNC', 'X-CNG', '1948-08-19', 150_000, 'B'],
+			['X-JPB', 'USD', '1958-09-16', 120, 'A'],
+			['X-DZB', 'X-DZR', '1851', 1 / 1.86, 'B'],
+			['X-XTU', 'X-SUB', '1945-01-01', 1 / 3.5, 'B'],
+			['X-IDK', 'X-IDP', '1964-07-01', 1 / 164.17, 'C'],
+			['X-VNT', 'X-VNO', '1951-05-12', 10, 'A'],
+			['X-IDB', 'IDR', '1971-02-18', 1 / 18.9, 'A'],
+			['YDD', 'YER', '1990-05-22', 1 / 26, 'A']
+		] as const) {
+			expect(link(from, to), `${from} → ${to}`).toMatchObject({ date, tier });
+			near(link(from, to)!.ratio, ratio, 1e-6);
+			expect(link(from, to)!.informational, `${from} → ${to}`).toBeUndefined();
+		}
+		// Shown, but each rouble converts by its own rate.
+		for (const [from, to, ratio] of [
+			['X-AZR', 'X-XTR', 100],
+			['X-AMS', 'X-XTR', 150],
+			['X-AMR', 'X-AMS', 15]
+		] as const)
+			expect(link(from, to), `${from} → ${to}`).toMatchObject({ ratio, informational: true });
+		// North Yemen's prices before the union: Sana'a, then the northern towns.
+		const ye = history.cpi.YE!;
+		const cpi = (y: number) => ye.values[y - ye.start]!;
+		near(cpi(1976) / cpi(1972), 2.61, 1e-3);
+		near(cpi(1984) / cpi(1981), 179 / 147, 1e-3);
+		near(cpi(1990) / cpi(1985), 2.879, 1e-3);
+	});
+
 	it('values four more, and fills years of the won, the kip and Yugoslavia’s money (R-024)', () => {
 		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
 		const table: [string, number, string, number, string][] = [
@@ -9191,7 +9284,9 @@ describe('golden: prices from yearbooks and national offices (2026-12-24)', () =
 		expect(run(100, 'YDD', 1980, 'YER', 2010).ok).toBe(false);
 		expect(tier('YD', 1980)).toBe('C');
 		expect(place('YD', 1980)).toBe('Aden');
-		expect(history.cpi.YE!.start).toBe(1990);
+		// The north's: Sana'a from 1972, then its towns (R-171).
+		expect(history.cpi.YE!.start).toBe(1972);
+		expect(place('YE', 1980)).toBe('Sana’a');
 	});
 });
 

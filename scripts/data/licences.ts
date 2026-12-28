@@ -696,6 +696,44 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['lineage-hnb-money-croatia']
 	},
 
+	// ── The collectors' currencies (R-171, read 2026-12-28) ────────────────────
+	officialText(
+		'Copyright Law 28/2014, article 42',
+		`${COMMONS}Indonesia`,
+		'lineage-peraturan-indonesia-keputusan-presiden-keppres-1971',
+		'lineage-GelorakonfrontasimengganjangMalaysia'
+	),
+	officialText('Copyright Act, article 9', `${COMMONS}Taiwan`, 'lineage-69-2018.html'),
+	{
+		licence: 'Public domain in the United States (a work of its government)',
+		read: 'The documents: a US intelligence report, and laws of the US administration of the Ryukyu Islands',
+		ids: [
+			'lineage-CIA-RDP82-00457R000300220006-2',
+			'lineage-index.html?page=333',
+			'lineage-index.html?page=151'
+		]
+	},
+	{
+		licence: 'Public domain (HathiTrust)',
+		read: 'As the source `china-handbook-1950` has it',
+		ids: ['lineage-chinahandbook19500chin']
+	},
+	{
+		licence: 'World Bank document; figures cited as facts',
+		read: 'As the other World Bank reports on Yemen',
+		ids: ['lineage-multi0page.pdf']
+	},
+	old(1821, 'lineage-kelly-cambist-1821'),
+	old(1837, 'lineage-vocabulairefrana00marc'),
+	oldInUs(1926, 'lineage-bonistika.com'),
+	noTerms(
+		'The copies read, which state none',
+		'lineage-schuler-asia-2005',
+		'lineage-1269',
+		'lineage-45876',
+		'lineage-IDRU_ccyunit.html'
+	),
+
 	// ── No terms ──────────────────────────────────────────────────────────────
 	{
 		licence: 'League of Nations publication (digitised by the National Library of Scotland)',

@@ -29,6 +29,14 @@ export const UN_FILLS: {
 	cites?: Citation[];
 }[] = [
 	{ country: 'USSR (Former)', id: 'SUR', years: [1970, 1990], tier: 'C', note: CONTROLLED },
+	// R-171: the north, whose rial went on through the union.
+	{
+		country: 'Yemen Arab Republic (Former)',
+		id: 'YER',
+		years: [1973, 1989],
+		tier: 'B',
+		note: 'The rate in the Yemen Arab Republic, or North Yemen, whose rial it was until 1990.'
+	},
 	// R-010: the UN's figures are the commercial rate in every year (World Bank table 3.5).
 	{
 		country: 'Czechoslovakia (Former)',

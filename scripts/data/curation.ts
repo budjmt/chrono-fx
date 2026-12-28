@@ -2748,7 +2748,50 @@ const EARLY_1900S: Peg[] = [
 const MARK_COLLAPSE =
 	'The mark was collapsing: a dollar cost 105 on average in 1921 and 1,886 in 1922. A year’s average says little about any one day.';
 
+const YEMEN_FREE_MARKET = read(
+	'World Bank, Yemen Arab Republic: economic development (30 June 1973), table 9.2',
+	'https://documents.worldbank.org/curated/en/353491468168546015/pdf/multi0page.pdf',
+	[
+		'FREE MARKET EXCHANGE RATE OF YEMENI RIAL, 1965-72',
+		'Averages of daily buying rates operative in Sanaa'
+	]
+);
+
 export const FX_PEGS: Peg[] = [
+	// R-171: the Sana'a market's rate for the Yemeni rial, before the UN's figures of 1973–89.
+	{
+		id: 'YER',
+		to: 'USD',
+		ratio: 1.4,
+		years: [1964, 1964],
+		tier: 'D',
+		note: 'An estimate: in early 1970 a dollar cost 5.62 rials, “four times its level in 1964” (derived). The official rate was 1.07.',
+		cite: read(
+			'World Bank, report EMA-25a (16 October 1970), p. 35',
+			'https://documents.worldbank.org/curated/en/463271468170362225/pdf/multi0page.pdf',
+			'By the beginning of 1970 the price of foreign exchange had increased to four times its level in 1964'
+		)
+	},
+	...(
+		[
+			[1965, 68.4],
+			[1966, 47.3],
+			[1967, 48.6],
+			[1968, 32.5],
+			[1969, 22.5],
+			[1970, 17.7],
+			[1971, 19.2],
+			[1972, 20.0]
+		] as const
+	).map(([year, cents]): Peg => ({
+		id: 'YER',
+		to: 'USD',
+		ratio: 100 / cents,
+		years: [year, year],
+		tier: 'B',
+		note: `The free market at Sana’a: ${cents} US cents to the rial, the year’s average of the banks’ daily buying rates.`,
+		cite: YEMEN_FREE_MARKET
+	})),
 	...HAITI_PAPER,
 	...EARLY_1900S,
 	...SMALLER_GAPS,

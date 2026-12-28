@@ -682,7 +682,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Robert Morris’s ratings of the Spanish dollar in each state at Independence (1782): 6s in New England and Virginia, 7s 6d in Pennsylvania, New Jersey, Delaware and Maryland, 8s in New York and North Carolina, 5s in Georgia, 32s 6d in South Carolina’s paper.'
+			'Robert Morris’s ratings of the Spanish dollar in each state at Independence (1782): 6s in New England and Virginia, 7s 6d in Pennsylvania, New Jersey, Delaware and Maryland, 8s in New York and North Carolina, 5s in Georgia, 32s 6d in South Carolina’s paper. Also the livre of the Isles of France and Bourbon against the dollar.'
 	},
 	'eswiki-boliviano-1864': {
 		group: 'fx',
@@ -1082,7 +1082,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Ottoman akçe by its pure silver, 1327–1687: 1.15–1.20 g to 1443, cut in steps to 0.73 g by 1491, 0.68 g from 1566, 0.38 g after the debasement of 1586 and 0.23 g from 1669, each figure held until the next. Before 1586 Pamuk’s figures come mostly from coins’ weights (C); the standards of 1600, 1618, 1624 and 1640 come from mint records (B), and 1624’s low of about 0.13 g is rated D. The kuruş by its silver, 1690–1843, from 15.6 g down to 0.53 g in 1831 (B), taking in Panzac’s assays. Karaman and Pamuk’s yearly table (2016), which may only be used as a check, agrees at the points.'
+			'The Ottoman akçe by its pure silver, 1327–1687: 1.15–1.20 g to 1443, cut in steps to 0.73 g by 1491, 0.68 g from 1566, 0.38 g after the debasement of 1586 and 0.23 g from 1669, each figure held until the next. Before 1586 Pamuk’s figures come mostly from coins’ weights (C); the standards of 1600, 1618, 1624 and 1640 come from mint records (B), and 1624’s low of about 0.13 g is rated D. The kuruş by its silver, 1690–1843, from 15.6 g down to 0.53 g in 1831 (B), taking in Panzac’s assays. Karaman and Pamuk’s yearly table (2016), which may only be used as a check, agrees at the points. Also the Algerian budju in francs in the 1820s.'
 	},
 	'shimbo-1976': {
 		group: 'fx',
@@ -2436,7 +2436,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, Cuba, North Korea, Somalia, Djibouti 1970–1976, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
+			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, North Yemen 1973–1989, Cuba, North Korea, Somalia, Djibouti 1970–1976, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
 	},
 	'bcb-fx': {
 		group: 'fx',
@@ -3601,7 +3601,8 @@ export const CONTEXT: Record<
 	'wb-yemen-1992': {
 		group: 'prices',
 		tier: 'C',
-		context: 'Consumer prices in Aden, 1985–89, standing in for South Yemen.'
+		context:
+			'Consumer prices in Aden, 1985–89, standing in for South Yemen, and in Sana’a and the northern towns, 1985–90, for North Yemen.'
 	},
 	'un-syb-1948': {
 		group: 'prices',
@@ -3632,11 +3633,205 @@ export const CONTEXT: Record<
 		context:
 			'Syria’s official consumer price index for 2011–2025, from a study its statistics commission published in 2026.'
 	},
+	'schuler-asia': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Yemen’s silver riyal, 1924–64: the silver in it, the same as the Maria Theresa thaler’s.'
+	},
+	'quintessences-budju': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What the Algerian budju passed for in private dealings from 1830. The page doesn’t say where it has the figure from.'
+	},
+	'slatin-1896': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The silver in the Mahdist state’s dollars, and what they passed for at Omdurman about 1895, from an Austrian officer held there until that year.'
+	},
+	'china-year-book-1935': {
+		group: 'fx',
+		tier: 'A',
+		context: 'What China’s customs gold unit was in law: its gold, and 40 US cents, from 1930.'
+	},
+	'becker-1938': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'China’s customs gold unit in US dollars, 1931–34: the customs’ own averages, copied from their returns of trade.'
+	},
+	'china-year-book-1939': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'China’s customs gold unit in US dollars, 1935–37, and at the customs’ rate in yuan for 1938.'
+	},
+	'china-handbook-1943': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'China’s imports in yuan and in customs gold units, 1939–41, which give the customs’ rate between the two.'
+	},
+	'cig-manchuria-1947': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Northeast yuan at Changchun on three days of autumn 1946, in US dollars, and its rate in ordinary yuan.'
+	},
+	'frus-1948-mukden': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Northeast yuan in ordinary yuan for 1947: a consul’s word on the rate of the two years before.'
+	},
+	'tw-archives-gold-yuan': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The official rate of the Northeast yuan in 1948, and what the law of August 1948 gave for it, from images of the documents.'
+	},
+	'fisch-1988': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The B yen’s provisional rate of January 1945, which only the invading forces used.'
+	},
+	'ryukyu-ordinances': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'Okinawa’s B yen: at par with the Japanese yen in 1946, and 120 to the US dollar from April 1950 until dollars replaced it in 1958.'
+	},
+	'ryukyu-mission-1949': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Okinawa’s B yen in 1947–49: the military rate of 50, and about 140 on the black market in late 1949.'
+	},
+	'laporte-1908': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The livre of the Isles of France and Bourbon in Spanish dollars: the East India Company’s rate from 1729, its paper year by year in 1760–66, and the paper of the 1790s.'
+	},
+	'unienville-1838': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'What the Spanish dollar was rated at in the livres of the Isles of France and Bourbon, 1767–81, by the colony’s archivist.'
+	},
+	'prentout-1901': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The colonial livre in coin from 1803, 10 to the Spanish dollar, after the paper of the Revolution.'
+	},
+	'liganda-reunion': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What the Spanish dollar was first rated at in the Mascarenes, in 1723. The site doesn’t name its source.'
+	},
+	'kharunova-2019': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Tuvan akşa in Soviet roubles: at par when it was issued in 1935, and 3.5 when it was exchanged in 1945.'
+	},
+	'azerbaijan-baku-1920': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The Azerbaijani rouble’s rate to the pound in January and February 1920, from the Baku exchange’s bulletin in a newspaper of the day.'
+	},
+	'zarya-vostoka-1922': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Azerbaijani and Armenian Soviet roubles’ rates to the dollar in 1922, from the Baku and Erivan exchanges’ bulletins in a newspaper of the day.'
+	},
+	'fo-416-1921': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the Azerbaijani rouble fetched across the border in Persia in November 1921, as British officers reported it.'
+	},
+	'commerce-reports-1920': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the Caucasus’s paper roubles were quoted at in 1919 and 1920, from an American trade report.'
+	},
+	'near-east-relief-1921': {
+		group: 'fx',
+		tier: 'E',
+		context: 'The Armenian rouble’s fall in 1921, from two reports in a relief agency’s own paper.'
+	},
+	'cba-history': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What 10 gold roubles cost in Armenian cheques in the summer of 1919, from the central bank’s history.'
+	},
+	'gelora-1964': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'The Riau rupiah’s rate to the US dollar, from the decree that created it, printed in full in a government book.'
+	},
+	'wb-yar-1978': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Consumer prices in Sana’a, 1972–75, standing in for North Yemen.'
+	},
+	'wb-yar-1989': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Consumer prices in Sana’a, 1976–84, standing in for North Yemen. Before 1981 the table has years ending in June.'
+	},
+	'nguyen-anh-huy-2021': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The first North Vietnamese đồng at par with the piastre in 1946, and the decrees on it, which the author quotes.'
+	},
+	'cia-vietnam': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the first two North Vietnamese đồng passed for in Indochinese piastres, 1947–52, a place and a month at a time. The reports call their information unevaluated.'
+	},
+	'tertrais-2002': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The first North Vietnamese đồng by region about 1948, and the official rate of October 1954, from French army files.'
+	},
+	'garnaut-manning-1974': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'West Irian’s rupiah in US dollars and in national rupiah, 1963–71, from the Bank Indonesia at Jayapura, and what the black market did in 1966–67.'
+	},
+	'bi-papua-2025': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What importers in West Irian paid for a US dollar in 1969, from the central bank’s own history.'
+	},
+	'keppres-irian-1970': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'West Irian’s rupiah at 20 to the US dollar from 17 April 1970, and at 18.90 national rupiah.'
+	},
 	'china-handbook-1950': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'China’s retail prices 1937–1947 and by month to June 1948: the Nationalist government’s index for the cities it could survey, not the occupied ones. From July 1948 to May 1949 the months follow wholesale prices in Shanghai, from its Institute of Economics’ compilation of 1958. Joined to 1950 by the prices of 22 goods in Shanghai, so a result across 1949 is rough.'
+			'China’s retail prices 1937–1947 and by month to June 1948: the Nationalist government’s index for the cities it could survey, not the occupied ones. From July 1948 to May 1949 the months follow wholesale prices in Shanghai, from its Institute of Economics’ compilation of 1958. Joined to 1950 by the prices of 22 goods in Shanghai, so a result across 1949 is rough. Also China’s customs gold unit at 20 yuan from 1942.'
 	},
 	'un-syb-1964': {
 		group: 'prices',

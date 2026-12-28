@@ -408,6 +408,12 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-CNB': ['CN-YN'],
 	// Manchukuo, with the east of Inner Mongolia, and Mengjiang, its middle: see AREA_CITES.
 	'X-CNM': ['CN-LN', 'CN-JL', 'CN-HL', 'CN-NM'],
+	// R-171
+	'X-CNE': ['CN-LN', 'CN-JL', 'CN-HL'],
+	'X-JPB': ['JP-47'],
+	'X-XTU': ['RU-TY'],
+	'X-IDK': ['ID-KR'],
+	'X-IDB': ['ID-PA', 'ID-PB'],
 	'X-CNJ': ['CN-NM'],
 	'X-CNQ': ['CN-SC'],
 	'X-HIP': ['US-HI'],
@@ -1783,6 +1789,9 @@ export const CODES_FOR: Record<CurrencyId, Record<string, StateCode[]>> = {
  * territory, for today's borders, or by shape (`c:346`), for those of 1886–2011.
  */
 export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
+	// R-171: only where the Nationalist government, and the Việt Minh, held the land.
+	'X-CNE': true,
+	'X-VNT': true,
 	YUR: ['c:346'], // Bosnia and Herzegovina: its Serb-held areas (NOTES)
 	'X-YUO': ['c:346'],
 	YUM: ['c:346'],

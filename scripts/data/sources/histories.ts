@@ -5,6 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
+import { cigManchuria, slatin } from './collector-currencies.js';
 import { bechhofer, NORTH_FORTY, NORTH_KOPECKS, PRIMORYE_1920 } from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
 import {
@@ -11593,6 +11594,53 @@ export const HISTORIES: History[] = [
 					'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
 				)
 			)
+		]
+	},
+	// R-171
+	{
+		id: 'X-YEM',
+		excerpts: [
+			en(
+				read(
+					'World Bank, report EMA-25a (16 October 1970), p. 33',
+					'https://documents.worldbank.org/curated/en/463271468170362225/pdf/multi0page.pdf',
+					'Prior to that date, the only currency in use was the Maria Theresa thaler which had a fixed silver content.'
+				)
+			),
+			en(
+				doc(
+					'schuler-asia-2005',
+					'The Yemeni imadi, also known as the Yemen dollar, was minted only in small amounts.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SDM',
+		excerpts: [
+			en(
+				slatin(
+					541,
+					'the first dollar coined by the Mahdi was made up of seven parts silver and one part copper'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CNE',
+		excerpts: [
+			en(
+				cigManchuria(1, [
+					'The NEC is backed by the Central Bank of China',
+					'the Manchukuo currency is exchangeable for it at the rate of 1:1 in Nationalist-controlled areas'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-MUL',
+		excerpts: [
+			en(book('chalmers-1893', 361, 'accounts and calculations were invariably expressed in'))
 		]
 	},
 	// R-155, R-024

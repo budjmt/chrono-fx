@@ -209,7 +209,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-169](#r-169) | Iceland's free rate for the króna in 1921                                        | P3  | blocked    |             |                                              |
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
-| [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | blocked    | Claude Code | the user                                     |
+| [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | open       |             |                                              |
 
 Next free ID: **R-173**.
@@ -4482,6 +4482,7 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
       soldi and bolognini, not lire.
     - X-CRR, X-HNR, X-TTS, X-TTB, X-BZC, X-ZAT, X-SOL, X-NGM, X-NPM, X-MMS: searches of the archive found nothing usable.
     - X-RUN, X-YUL, X-SAN: no photograph of a note or coin that names the unit was read. X-SAN's countermark says only "نجد".
+  - **Added by R-171 (2026-12-28), still without a sign:** `X-YEM`, `X-DZB` and `X-SDM`. No price in their own country's writing of their time was found. `X-AMR` and `X-AMS` have the word on their notes, `ռուբլի`.
   - **Dead ends:** numismatics.org disallows this agent in robots.txt; a few of its pages were requested before that was read,
     and none after. Its coin for X-COR was read on the app's own picture. Wikimedia Commons limits repeated picture requests
     (429), and archive.org's full-text search often failed (502). Rejected: a pamphlet on Georgia of 1919 whose sums predate
@@ -7820,7 +7821,8 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-25)
   - **Limit:** Numista's terms forbid extracting its catalogue, even in small steps; uCoin, Colnect and onlinecoin.club refuse automated requests. So coins, above all ancient and medieval ones, were not compared in full.
 - **Researched 2026-12-25 by Claude Code, at the user's request** ([handoff](investigations/R-171-collector-sites/HANDOFF.md)): all twelve can be added, as thirteen new entries and `YER` carried back to 1964. The Azerbaijani rouble and the first đồng are thin.
   It also found that `X-VNO` quotes a wrong 100 to 1 for 1951 (the decree says 10), and that the IMF gives the 26 rials to the dinar of 1990 that the app cites from Wikipedia.
-- **Blocked on the user's decision:** which to add, and whether Armenia's rouble is one entry or two.
+- **Done 2026-12-28 (R-171), at the user's request:** all were added, after a second round of research on the thin ones. Armenia's rouble became two entries, since a source gives the exchange of January 1922 at 15 to 1. So there are fourteen new ones: `X-YEM`, `X-DZB`, `X-SDM`, `X-CNC`, `X-CNE`, `X-JPB`, `X-MUL`, `X-AZR`, `X-AMR`, `X-AMS`, `X-XTU`, `X-IDB`, `X-IDK` and `X-VNT`.
+  `YER` starts in 1964, with prices from 1972. The two faults above are corrected. Our 74 were looked up through Numista's API by name; the outcome is in the report.
 - **Acceptance:** S1–S5 for each currency chosen, with an entry ready to add, or what was searched.
 
 <a id="r-172"></a>
@@ -7832,4 +7834,6 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
 - **Question:** what did a US dollar cost in `X-IDP` in 1963 and 1964? The app has the official rate: 45 for all of 1963 and 198.75 for 1964, both D.
 - **Lead:** the US Commerce Department says "The crossrate on the U.S. dollar is Rp 315 per $1" after the change of 27 May 1963 (_International Commerce_, 1963-09-23, p. 27, [archive.org](https://archive.org/details/sim_international-commerce_1963-09-23_69_38)). Weighted by days, 1963 would be about 207 (derived: (146 × 45 + 219 × 315) / 365).
   The dollar in West Irian and Riau was reckoned at the same 315 (R-171).
+- **Second lead (R-171, 2026-12-28):** the US Treasury reckoned the dollar at 45.00 old rupiah on 30 June 1962, 315.0 in 1963 and 516.9 in 1964 and 1965 ([table](https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-037ecb92058805a0e9d132ac54191604/pdf/GOVPUB-T63_100-037ecb92058805a0e9d132ac54191604.pdf), p. 3; [data](investigations/R-171-collector-sites/data/south-east-asia-indonesian-rupiah-1962-69.csv)).
+  That supports 207 for 1963, and gives about 458 for 1964 if the change came on 17 April, a date only liganda has (derived: (107 × 315 + 259 × 516.9) / 366).
 - **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.

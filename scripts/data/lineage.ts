@@ -18,6 +18,23 @@
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
 import {
+	ARMENIA_1922,
+	CAUCASUS_1923,
+	B_YEN_END,
+	B_YEN_SOLE,
+	BUDJU_WITHDRAWN,
+	CGU_TWENTY,
+	cigManchuria,
+	COLONIAL_LIVRE,
+	DONG_PAR,
+	DONG_TEN,
+	gelora,
+	IRIAN_1971,
+	RIAU_PAR,
+	TUVA_END,
+	YEMEN_RIYAL_SILVER
+} from './sources/collector-currencies.js';
+import {
 	armas2001,
 	dargent2021,
 	schoenrich1918,
@@ -3568,11 +3585,35 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'The Soviet government annulled the Siberian notes in February 1920, “without any compensation to the holders” (Pogrebetsky, translated). The Soviet rouble of 1922 is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares their values in US dollars in 1920 and 1922 (derived).'
 	}),
-	link('X-CNM', 'X-CNU', '1945', 0.22654, 'D', {
-		...WIKI('History of Chinese currency', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: '“It was replaced by the Northeastern Provinces Yuan issued by the Central Bank of China”, which is not in the catalogue; the Nationalist yuan, China’s currency then, is. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ values in the app’s data for 1941, the Manchukuo yuan’s last (derived); both fell far before 1945.'
+	// R-171. The first Northeast notes replaced Manchukuo's one for one.
+	link('X-CNM', 'X-CNE', '1945-12', 1, 'B', {
+		...OFFICIALS(
+			'X-CNM → X-CNE',
+			cigManchuria(
+				1,
+				'the Manchukuo currency is exchangeable for it at the rate of 1:1 in Nationalist-controlled areas'
+			)
+		),
+		note: 'Exchanged one for one where the Nationalist government held the north-east. The notes are said to have come out on 21 December 1945, by a provincial gazetteer seen only at second hand. The Soviet army’s notes, which passed beside them, went at two to one from August 1946. In Communist-held areas the notes of the Tung Pei Bank and of provincial banks were legal tender instead'
+	}),
+	link('X-CNE', 'X-CNG', '1948-08-19', 300_000, 'A', {
+		...OFFICIALS(
+			'X-CNE → X-CNG',
+			read(
+				'金圓券發行辦法 (regulations for the issue of gold yuan notes), article 5, Presidential Gazette no. 80, 20 August 1948, as shown by the National Archives Administration (Taiwan)',
+				'https://www.archives.gov.tw/tw/arctw/69-2018.html',
+				'東北流通券以叁拾萬圓折合金圓壹圓'
+			)
+		),
+		note: '300,000 Northeast yuan to the gold yuan, against 3,000,000 of the ordinary yuan'
+	}),
+	link('X-CNC', 'X-CNG', '1948-08-19', 150_000, 'B', {
+		...OFFICIALS(
+			'X-CNC → X-CNG',
+			CGU_TWENTY,
+			doc('tw-court-39-364', '依金圓券發行辦法第五條第一項所定，法幣三百萬元折合金圓券一元之比率')
+		),
+		note: 'The unit was fixed at 20 yuan, and the gold yuan took 3,000,000 of them: 150,000 units (derived)'
 	}),
 	link('X-CNJ', 'X-CNU', '1945', 0.22654, 'D', {
 		...WIKI('Mengjiang Bank', '2026-12-20'),
@@ -3719,10 +3760,25 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'It “replaced the first Transcaucasian rouble at par”. Each converts by its own value, not through this link.'
 	}),
-	link('X-GEA', 'X-XTR', '1923-01-10', 1, 'C', {
-		...WIKI('Georgian maneti', '2026-12-24'),
+	link('X-GEA', 'X-XTR', '1923-01-10', 1, 'A', {
+		...OFFICIAL('X-GEA → X-XTR', CAUCASUS_1923),
 		informational: true,
-		note: 'It “was replaced by the second Transcaucasian rouble”, decreed on 10 January 1923 and based on the Georgian rouble, then worth 100 Azerbaijani and 150 Armenian ones (Javakhishvili). One for one is read from that.'
+		note: 'The Transcaucasian rouble decreed on 10 January 1923 was one Georgian rouble, 100 Azerbaijani or 150 Armenian ones. Each converts by its own value, not through this link.'
+	}),
+	link('X-AZR', 'X-XTR', '1923-01-10', 100, 'A', {
+		...OFFICIAL('X-AZR → X-XTR', CAUCASUS_1923),
+		informational: true,
+		note: 'The Transcaucasian rouble decreed on 10 January 1923 took in Azerbaijan’s notes at 100 to one. Each converts by its own value, not through this link.'
+	}),
+	link('X-AMS', 'X-XTR', '1923-01-10', 150, 'A', {
+		...OFFICIAL('X-AMS → X-XTR', CAUCASUS_1923),
+		informational: true,
+		note: 'The Transcaucasian rouble decreed on 10 January 1923 took in Armenia’s notes of 1922 at 150 to one. Each converts by its own value, not through this link.'
+	}),
+	link('X-AMR', 'X-AMS', '1922-01-01', 15, 'B', {
+		...OFFICIAL('X-AMR → X-AMS', ARMENIA_1922),
+		informational: true,
+		note: 'The decree of 31 December 1921 exchanged the older notes at 15 to the new rouble from 1 to 20 January 1922. Only about 9 of the 42 thousand million roubles outstanding were brought in, and the rest were cancelled. Each converts by its own value, not through this link.'
 	}),
 	link('X-XCA', 'X-CRR', '1842', 1 / 8, 'C', {
 		...WIKI('Costa Rican real', '2026-12-20'),
@@ -5394,9 +5450,97 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Split at par with the Czech koruna'
 	}),
-	link('YDD', 'YER', '1990-05-22', 1 / 26, 'C', {
-		...WIKI('South Yemeni dinar'),
-		note: '26 rials per dinar; marked “citation needed” in the source'
+	link('YDD', 'YER', '1990-05-22', 1 / 26, 'A', {
+		...OFFICIALS('YDD → YER', book('imf-areaer-1991', 547, 'at YRls 26 = YD 1')),
+		note: '26 rials per dinar, a rate fixed on 4 May 1990, before the two states joined on 22 May'
+	}),
+	// R-171: display only, as no source says what the paper rial gave for the coin.
+	link('X-ATT', 'X-YEM', '1924', 1, 'C', {
+		...OFFICIALS('X-ATT → X-YEM', YEMEN_RIYAL_SILVER),
+		informational: true,
+		note: 'The imam’s riyal had the thaler’s silver and passed beside it, one for one. The thaler stayed the usual coin. Each converts by its own value, not through this link.'
+	}),
+	link('X-YEM', 'YER', '1964', 1, 'D', {
+		...OFFICIALS(
+			'X-YEM → YER',
+			read(
+				'World Bank, report EMA-25a (16 October 1970), p. 33',
+				'https://documents.worldbank.org/curated/en/463271468170362225/pdf/multi0page.pdf',
+				'In the initial stages the currency issue was against silver coins withdrawn from circulation'
+			)
+		),
+		informational: true,
+		note: 'The first paper rials were issued against silver coins taken in. One for one is an inference from the two’s near value: 98 US cents of silver, and a rial defined at 93 cents (derived). No source seen states the rate. Each converts by its own value, not through this link.'
+	}),
+	link('X-DZB', 'X-DZR', '1851', 1 / 1.86, 'B', {
+		...OFFICIALS(
+			'X-DZB → X-DZR',
+			read(
+				'Marcel, J.-J. (1837). Vocabulaire français-arabe des dialectes vulgaires africains. Paris: Hingray, p. 454',
+				'https://archive.org/details/vocabulairefrana00marc',
+				'Piastre-Boudjou (valant à Alger 1 fr. 86 cent.)'
+			),
+			BUDJU_WITHDRAWN
+		),
+		note: '1.86 francs to the budju, by the French tariff of 1830, an official rate; in trade it passed for about 1.80. Tax offices took the coins in at the tariff from 1849. The Bank of Algeria’s francs date from 1851'
+	}),
+	link('JPY', 'X-JPB', '1948-07-21', 1, 'B', {
+		...OFFICIALS('JPY → X-JPB', B_YEN_SOLE),
+		informational: true,
+		note: 'In the Ryukyu Islands only. Japanese yen were handed in there on 16–20 July 1948 and paid out as B yen, one for one. The two had passed at par since 1945, by law. Japan kept its own yen. Each converts by its own value, not through this link.'
+	}),
+	link('X-JPB', 'USD', '1958-09-16', 120, 'A', {
+		...OFFICIALS('X-JPB → USD', B_YEN_END),
+		lastDayOnly: true,
+		note: 'Dollars became legal tender in the Ryukyu Islands on 16 September 1958, and the only one after the 20th. Okinawa took the Japanese yen in May 1972, when the United States handed its administration back to Japan'
+	}),
+	link('X-MUL', 'X-MUD', '1810-12-06', 10, 'B', {
+		...OFFICIALS('X-MUL → X-MUD', COLONIAL_LIVRE),
+		informational: true,
+		note: 'On Mauritius, after the British took it, accounts were kept in dollars, and still in livres at ten to the dollar. Each converts by its own value, not through this link.'
+	}),
+	link('X-MUL', 'X-REF', '1839-07-16', 2, 'C', {
+		...OFFICIALS(
+			'X-MUL → X-REF',
+			book('kelly-cambist-1821', 110, '2 of which equal 1 French Franc')
+		),
+		primary: true,
+		note: 'On Bourbon (Réunion). Two livres to the franc is a London handbook’s round figure of 1821; the ordinance that ended the livre was not seen'
+	}),
+	link('X-XTU', 'X-SUB', '1945-01-01', 1 / 3.5, 'B', {
+		...OFFICIALS('X-XTU → X-SUB', TUVA_END),
+		note: '3.5 Soviet roubles to the akşa, exchanged in the first months of 1945, after Tuva became part of the Soviet Union'
+	}),
+	link('X-XMB', 'X-IDK', '1963-10-15', 1, 'A', {
+		...OFFICIALS('X-XMB → X-IDK', RIAU_PAR),
+		informational: true,
+		note: 'In the Riau Islands only, where the Malayan dollar had been the usual money: exchanged at face value until 30 November 1963. Each converts by its own value, not through this link.'
+	}),
+	link('X-ICP', 'X-VNT', '1946-01-31', 1, 'B', {
+		...OFFICIALS('X-ICP → X-VNT', DONG_PAR),
+		informational: true,
+		note: 'The Democratic Republic of Vietnam issued it at par with the piastre, which stayed in use, and was the only legal money where the French ruled. Each converts by its own value, not through this link.'
+	}),
+	link('X-VNT', 'X-VNO', '1951-05-12', 10, 'A', {
+		...OFFICIALS('X-VNT → X-VNO', DONG_TEN),
+		note: 'Ten of the Finance Ministry’s đồng to one of the new National Bank’s, by decree 20/SL. English Wikipedia says a hundred, and adds that some sources have ten twice. The old notes still passed in December, at 12 to 12.5'
+	}),
+	link('X-IDB', 'IDR', '1971-02-18', 1 / 18.9, 'A', {
+		...OFFICIALS('X-IDB → IDR', IRIAN_1971),
+		note: '18.90 national rupiah to one of West Irian’s, the rate since April 1970. The two passed together from 18 February 1971, and West Irian’s notes until 31 March 1973'
+	}),
+	link('X-IDK', 'X-IDP', '1964-07-01', 1 / 164.17, 'C', {
+		...OFFICIALS(
+			'X-IDK → X-IDP',
+			read(
+				'Liganda, “Riau Archipelago (Indonesia): currency units”',
+				'https://www.liganda.ch/ligmohi/IDRU_ccyunit.html',
+				'introduction of the Indonesian currency at a rate of 1 Riau Rupiah = 164.17 Indonesian Rupiah'
+			),
+			gelora(228, 'K.R. Rp. 1,— sama dengan Rp. 14,70')
+		),
+		lastDayOnly: true,
+		note: '164.17 rupiah to the Riau rupiah, with the premium paid on transfers. The basic rate of the decree was 14.70'
 	}),
 	link('CUC', 'CUP', '2021-01-01', 1 / 24, 'A', {
 		...OFFICIALS(
@@ -7358,6 +7502,8 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// “On January 22, 1928, a new silver currency the Riyal … was introduced in place of the Turkish
 	// Mejidie currency” (Statesman's Year-Book 1930, p. 648); CLDR has 1952 (R-119, the user's decision).
 	SAR: { validFrom: 1928 },
+	// The Currency Board's first notes, 1964 (R-171); CLDR has 1990, the union of the two Yemens.
+	YER: { validFrom: 1964 },
 	// R-079 (2026-12-16), by the user's decision: CLDR's years are when a code was used in a place.
 	// Law 84 “sobre moneda” of 28 June 1904 (Panama, Gaceta Oficial 33); “The balboa replaced the
 	// Colombian peso in 1904” (“Panamanian balboa”). CLDR has 1903, independence.

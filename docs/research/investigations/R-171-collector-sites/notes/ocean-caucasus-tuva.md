@@ -35,7 +35,7 @@ The rows, with quotes, are also in `data/ocean-caucasus-tuva-*.csv`.
 | Years | 1723–1839 (Mauritius to 1810 or 1820, Réunion to 1839) |
 | Sub-units | 20 sols (sous); 12 deniers to the sol |
 | Economy | its own; no price series. Ox prices for 1760–67 only |
-| Symbol | none met |
+| Symbol | "liv.", after the number: "Billets-monnaie suivant l'édit du 10 juin 1788 6.000.000 liv.", the civil commissioner of Isle de France writing from the island in 1793, printed by Laporte, p. 138 n. (image, `D/z138.png`). Written there but printed later in France, so the abbreviation may be the editor's. Round 2 |
 
 ### Values: livres per Spanish dollar (piastre)
 
@@ -97,7 +97,7 @@ An ox cost 100 livres in 1760, 150 in 1761 and 1762, 250 in 1763, 300 in 1764, 2
 
 ### Verdict
 
-**Ready to add, thinly: tiers C and D.** Dated rates exist for 1919, 1921, 1922 and January 1923. For 1920 there is only an official par with the Soviet rouble.
+**Ready to add (Round 2: much stronger).** The Baku exchange's own bulletins give January and February 1920 and July to December 1922, at tier B. 1919 and 1921 stay at C and D. 1918 has only the official rate to the Turkish lira.
 
 ### Entry as proposed
 
@@ -110,29 +110,48 @@ An ox cost 100 livres in 1760, 150 in 1761 and 1762, 250 in 1763, 300 in 1764, 2
 | Years | 1918–1923 (Baku's notes from 1918; the republic's own from 1919) |
 | Sub-units | 100 kopecks |
 | Economy | its own; no prices found |
-| Symbol | none met |
+| Symbol | "р.", also "руб.": Азербайджан (Baku), no. 65, 1919-03-28, p. 1, its own price: "для иногороднихъ подписчиковъ съ доставкой почтой на 3 м. — 55 р." and "1 руб" a copy (image, `D2/z65e.png`). Round 2 |
 
 ### Values
 
 | Date | Value | Tier | Source | Read |
 | - | - | - | - | - |
 | 1918-10-09 | 20 to the Turkish paper lira, official; one rate for all roubles | C | decree in the Presidential Library's collection, PDF p. 127 | text |
+| 1919-03-28 (Round 2) | 1.124 per first Transcaucasian rouble (**derived**: 1000 / 890); 1,000 also bought 740 Kerensky or 500 Tsarist roubles | C | Азербайджан no. 65, p. 2 | image |
+| 1919-04-12 (Round 2) | 40 to 80 per £, what the city council expected to pay on its loan | D | Азербайджан no. 76, p. 3 | image |
 | 1919 (Aug.) | about 421 per £ (**derived**: 400 Transcaucasian / 0.95) | D | Supplement to *Commerce Reports* 16b, 1920-11-10, p. 4; the 400 is already in the app | image |
 | 1919 (Dec.) | over 210 per $ (**derived**: over 200 / 0.95) | D | same, pp. 2 and 4 | p. 4 image, p. 2 text |
+| 1920-01-17 (Round 2) | 905 and 910 per £, done, bank cheques | B | Baku exchange bulletin, Азербайджан no. 14, p. 4 | image |
+| 1920-01-18 (Round 2) | 930 per £, done | B | same | image |
+| 1920-01-19 (Round 2) | 957 per £, done, firms' cheques | B | same | image |
+| 1920-01-20 (Round 2) | 985 to 995 per £, done | B | same | image |
+| 1920-02-02 (Round 2) | 1,025 per £, done | B | Азербайджан no. 19, p. 4 | image |
+| 1920-02-05 (Round 2) | 1,020 per £, done; 1,010 asked on the 6th | B | Азербайджан no. 24, p. 4 | image |
+| 1920-02-09 (Round 2) | 950 per £, asked | B | Азербайджан no. 25, p. 3 | image |
+| 1920 (May–Dec.) (Round 2) | about 6,240 per $ (**derived**, below) | E | Наше денежное обращение; Yurovsky | web copies |
 | 1920-05-31 | 1 per Soviet rouble, official; "in practice, clean float?" | D | Schuler 2004, Azerbaijan table, "Exchange rate arrangements" (already in the repository as `schuler-asia-2005`; a preliminary version) | text |
 | 1921-05-03 | 160,000 per £, 40,000 per $, at Tiflis for "all Caucasus paper money" | D | FO 416/69, p. 69 | image |
 | 1921-11-26 | about 769,000 per £ (**derived**: 1,000,000 / 1.3), at Enzeli | C | FO 416/70, p. 51 | image |
 | 1922 (Apr.) | 2,000,000 per $ (**derived**: 1,000,000 / 0.50) | C | Speer & Carter, p. 361 | text |
+| 1922-07-04 (Round 2) | 4,700,000 per $; 23,000,000 per £ | B | official bulletin of the Baku exchange, Заря Востока no. 20, p. 3 | image |
+| 1922-07-25 (Round 2) | 5,250,000 per $; 20,800,000 per £ | B | same, no. 38, p. 4 | image |
+| 1922-09-16 (Round 2) | 7,100,000 per $; 33,200,000 per £; 33,500,000 for 10 gold roubles | B | same, no. 79, p. 4 | image |
+| 1922-09-30 (Round 2) | 10,000,000 per $; 48,600,000 per £ | B | same, no. 93, p. 4 | image |
+| 1922-12-23 (Round 2) | 45.7 million per $ (**derived**: 235,000,000 for 10 gold roubles / 5.1457) | C | same, no. 163, p. 3 | image |
 | 1923-01-10 | 100 per second Transcaucasian rouble | A | Yurovsky p. 58 | image |
 
 On 1921-11-26 a million Soviet roubles bought 80 krans and a million Azerbaijani ones 65 (FO 416/70, p. 51). So the market did not hold them at par: 1.23 Azerbaijani to the Soviet rouble (**derived**, 80 / 65).
 Schuler dates the republic's own currency from 1919-09-30 and Baku's city notes from January 1918.
 
-The 5 per cent discount is undated. It was written in 1920 and may describe the start of that year. Guttag's guide (1921), p. 58, has the same figure: 105.25 Azerbaijani = 100 Transcaucasian (text).
+**Which figure for 1920.** The eight dated quotations of 17 January to 9 February average about 974 to the pound (**derived**; the 17th counted as 907.5 and the 20th as 990.5). They cover the start of the year only. The money fell far lower later in the year, as the next figure and the rates of 1921 show. The average for May to December is **derived** from the notes issued: 8.4 billion roubles were worth 1,205,905 "goods roubles" (roubles of pre-war Tiflis retail prices), and a gold rouble bought 0.461 of those at Tiflis in 1920. That makes 6,966 × 0.461 = 3,211 to the gold rouble, or about 6,240 to the dollar at 1.9434 gold roubles. It is an order of magnitude only. The page numbers behind it were not seen.
+
+The bulletins do not name the unit. It is taken to be the Azerbaijani rouble, because the same column of 1920-01-22 prices Kerensky, Tsarist, Transcaucasian and Georgian notes against it ("Закавказскія 5 проц. Грузинскія 2 проц.").
+
+The 5 per cent discount is undated in the American report. Round 2: the Baku column of 1920-01-22 has the same 5 per cent, so it fits January 1920. In March 1919 it was 11 per cent. Guttag's guide (1921), p. 58, has the same figure: 105.25 Azerbaijani = 100 Transcaucasian (text).
 
 ### Links
 
-- First Transcaucasian rouble (`X-XTR`) → `X-AZR`: Baku's bonds were freely exchanged for Transcaucasian ones from 1919-03-03 (decree, PDF p. 128, text). That implies par. It does not state a ratio.
+- First Transcaucasian rouble (`X-XTR`) → `X-AZR`: Baku's bonds were freely exchanged for Transcaucasian ones from 1919-03-03 (decree, PDF p. 128, text). That implies par. It does not state a ratio. Round 2: the market did not follow. On 1919-03-28 it gave 890 Transcaucasian for 1,000.
 - `X-AZR` → second Transcaucasian rouble: 1923-01-10, 100 to 1, tier A. "In Azerbaijan the rate was fixed at 100 Azerbaijan roubles for one Transcaucasian rouble." This confirms the ratio the repository has from Javakhishvili.
 
 ### Disagreements and leads
@@ -146,28 +165,28 @@ The 5 per cent discount is undated. It was written in 1920 and may describe the 
 
 ### Verdict
 
-**Ready to add for 1919–1921, at tiers C and D. The end needs a decision, because the unit changed.**
+**Ready to add (Round 2: the gap of 1922 is filled and the change of unit is settled).**
 
 - The first money was the "cheques" of the Erivan branch of the State Bank, from August 1919.
 - The notes printed in London passed at 100 times their face value: 1 = 100 cheque roubles.
-- Soviet Armenian notes came in from August 1921, officially at the same rate as the London notes. On the market they were 10 to 15 times cheaper.
-- A decree of 1921-12-31 annulled cheques and London notes, to be exchanged within 20 days. **No source seen states the ratio of that exchange.**
+- Soviet Armenian notes came in from August 1921.
+- A decree of 1921-12-31 exchanged cheques at **15 for 1 Soviet Armenian rouble**, from 1 to 20 January 1922. London notes and Transcaucasian bonds were annulled. Only about 9 of the 42 billion cheque roubles were exchanged. (Round 2. This replaces the earlier statement that no source gives the ratio.)
 
-So the rates of 1919–21 are in cheque roubles, and the 150 of January 1923 is in Soviet Armenian roubles. Do not join them with one line.
-**Recommended:** one entry with the values of 1919–21, a gap for 1922, and the 1923 link marked as being in the later unit.
+So the rates of 1919–21 are in cheque roubles, and those of 1922–23 in Soviet Armenian roubles.
+**Recommended:** two entries joined by a link of 15 to 1, as the app does for the two Transcaucasian roubles. If one entry is preferred, the note must state the 15 to 1.
 
 ### Entry as proposed
 
 | | |
 | - | - |
-| Code | `X-AMR` (unused on 2026-12-25; `X-AMT` is taken) |
+| Code | `X-AMR` for the cheque rouble, 1919 – 1922-01, and `X-AMS` for the Soviet Armenian rouble, 1921-08 – 1923 (both unused on 2026-12-28; `X-AMT` is taken) |
 | Name | Armenian rouble (1919–1923) |
 | Aliases | Armenian ruble, Erivan cheque rouble, Yerevan cheques, armsovznak |
 | Issuer | AM |
 | Years | 1919–1923 |
 | Sub-units | 100 kopecks |
 | Economy | its own; bread prices for 1920 only |
-| Symbol | none met |
+| Symbol | "ռուբլի", in full: the 500,000-rouble note of the Armenian SSR, 1922, "ՀԻՆԳ ՀԱՐՅՈՒՐ ՀԱԶԱՐ ՌՈՒԲԼԻ" (image from fox-notes.ru, `D2/arm3.jpg`, `D2/armZ.png`). No short form met in Armenian printing. Round 2 |
 
 ### Values
 
@@ -180,18 +199,27 @@ So the rates of 1919–21 are in cheque roubles, and the 150 of January 1923 is 
 | 1920 (Nov.) | 100,000 per £ | D | Tchilinghirian & Ashford, part 1, p. 14 | image |
 | 1921-04-08 | 178,571 per $ (**derived**: 125,000 / 0.70) | D | *Near East Relief*, 1921-06-11, p. 2 | image |
 | 1921 (about Dec.) | 3,000,000 per $ | D | *Near East Relief*, 1922-01-28, p. 4 | image |
+| 1922-01-01 to 20 (Round 2) | 15 cheque roubles per Soviet Armenian rouble, official | B | decree of 1921-12-31, in Наше денежное обращение (1926), within pp. 257–279 | web copy; page not seen |
 | 1922 (Mar.) | over 333,000 per $ (**derived**: 2,000,000 / 6) | E | *Near East Relief*, April 1922, p. 2 | text |
+| 1922-07-08 (Round 2) | 13.8 to 14.0 million per $ | B | Erivan exchange, Заря Востока no. 23, p. 4 | image |
+| 1922-09-19 (Round 2) | 11.0 million per $, free rate | B | same, no. 79, p. 4 | image |
+| 1922-10-20 (Round 2) | about 16.0 million per $ (**derived**: 82.5 million for 10 gold roubles / 5.1457) | C | same, no. 106, p. 5 | image |
+| 1922-12-27 (Round 2) | about 36.9 million per $ on the market (**derived**: 190 million / 5.1457); 25.3 million at the official 130 million | C | same, no. 163, p. 3 | image |
 | 1923-01-10 | 150 per second Transcaucasian rouble | A | Yurovsky p. 58 | image |
 
 The value fell within 1920 from 560 to the dollar to roughly 28,000. A single figure for the year should carry that range and sit at tier E, or be the May figure with a note.
-The March 1922 figure is lower than December's. That fits a change of unit, but the source does not say so.
+The March 1922 figure is lower than December's because the unit had changed. At 15 to 1, December's 3,000,000 is 200,000 Soviet Armenian roubles (**derived**).
+By the end of December 1922 Armenian notes passed at par with Soviet and Azerbaijani ones and at 40 to the Georgian rouble (Заря Востока no. 163, p. 2, image).
 
 ### Links
 
 - First Transcaucasian rouble (`X-XTR`) → `X-AMR`: August 1919. The cheques stood 15 per cent below Transcaucasian money on the day of issue ("Водяной знак" 2005, no. 3, text).
-- `X-AMR` → second Transcaucasian rouble: 1923-01-10, 150 to 1, tier A. Tchilinghirian & Ashford give 100. Yurovsky is preferred, and Javakhishvili agrees with 150.
+- `X-AMR` → `X-AMS`: January 1922, 15 to 1, tier B (Round 2). The source adds that the rate "had no real basis" and that few cheques were exchanged.
+- `X-AMS` → second Transcaucasian rouble: 1923-01-10, 150 to 1, tier A. Tchilinghirian & Ashford give 100. Yurovsky is preferred, and Javakhishvili agrees with 150.
 
 ### Prices
+
+Round 2: no price index for Armenia or Azerbaijan was found. The yearly figures in Наше денежное обращение use the retail index of Tiflis.
 
 A pound of bread rose from about 10 roubles at the start of 1920 to 100 five months later (Hovannisian vol. 3, p. 10).
 
@@ -219,7 +247,7 @@ A pound of bread rose from about 10 roubles at the start of 1920 to 100 five mon
 | Years | 1935–1944 (exchange January to May 1945) |
 | Sub-units | 100 kopecks (kopejek) |
 | Economy | its own; no prices found |
-| Symbol | none met |
+| Symbol | "AKŞA", in full: the 10-akşa note of 1940, "TЬBA ARAT RESPUBLIK … ON AKŞA", photographed by the National Museum of Tuva, in Kharunova & Kharunov 2019, p. 216 (image, `D2/tuva9.png`). Round 2 |
 
 ### Values: Soviet roubles (`X-SUB`) per akşa
 
@@ -248,6 +276,8 @@ Source files: `D/nit-876.pdf`, `D/tigpi.html`, `D/hisdoc-16154.html`, `D/sachev.
 
 `D/cr-4.png`, `D/cr-8.png` (*Commerce Reports*); `D/fo69-43.png`, `D/fo70-36.png` (FO 416); `D/yu56.png` (Yurovsky p. 58); `D/hov3.pdf` (PDF p. 29); `D/ta1-7.png`; `D/ner003.pdf` (PDF p. 70); `D/ner4-16.png`; `D/ner004.pdf` (PDF p. 50); `D/reportonindiaper00pres.txt`; `D/atr_pullar.pdf`; `D/cba-acharmeniannotescoins.html`; `D/vodznak.html`; `D/guttagsforeigncu00gutt.txt`.
 
+Round 2 (`D2/` = `.cache/research/R-171/ocean-caucasus-tuva/r2/`): `D2/m5.png` (Baku, 17–20 January 1920); `D2/m6.png` (Baku, 2–6 February 1920); `D2/z25.png` (9 February 1920); `D2/z65d.png`, `D2/z65e.png` (28 March 1919); `D2/z76.png` (12 April 1919); whole issues in `D2/az/` by handle (514757 is no. 14, 514760 no. 19, 514762 no. 24, 514764 no. 25, 514335 no. 65, 514353 no. 76); `D2/zv/N*.pdf` and crops `D2/c20.png`, `c38.png`, `c79.png`, `c93.png` (Baku 1922), `c23.png`, `c79e.png`, `zv106.png`, `c163b.png` (Erivan 1922; the last also Baku); `D2/wb-Yrovski-mestn.txt`, `D2/wb-Yrovski-raspad.txt`.
+
 ## Terms
 
 The books of 1821–1908, Guttag (1921), Speer & Carter (1922) and the US report (1920) are out of copyright in the United States. FO 416 is Crown copyright material, published on the Internet Archive. Hovannisian vol. 3 (University of California Press, 1996) is in copyright; the copy read is on the site of the National Library of Georgia. Tchilinghirian & Ashford (1953) and Kharunova & Kharunov (2019) are probably in copyright too. Cite figures and short quotes only.
@@ -258,3 +288,13 @@ The books of 1821–1908, Guttag (1921), Speer & Carter (1922) and the US report
 - *Труды 1-го Закавказского экономического совещания*, part 2 (1923): no table of Azerbaijani or Armenian rates in the text layer.
 - *Statesman's Year-Book* 1921, Armenia and Azerbaijan (pp. 1244–1246), text layer: no rate for either rouble. It has only the Georgian rate the app uses. No open copy of the 1920, 1922 or 1923 volumes turned up in the archive.org title search.
 - The full-text search of archive.org often failed, so its silence proves little.
+
+Round 2:
+
+- The Baku newspaper Азербайджан is at <https://dspace.nplg.gov.ge/handle/1234/618680> as page images, with 60 issues of January to May 1919 and January to February 1920. Read in part only: nos. 1, 16, 19, 24, 25 and 26 on some pages, and nos. 14, 36, 65 and 76. **The rest may hold more rates for 1919.**
+- Заря Востока for 1922 has more issues than the sixteen looked at. Text search missed some quotations, so gaps there are not proof.
+- Наше денежное обращение (1926) has an open page viewer at <http://elib.shpl.ru/ru/nodes/80087>. It would give the printed page of the 15 to 1.
+- **For the browser:** `https://ru.oxu.az/society/243897` (403; Azerbaijani money of 1918 and a change of the lira from 30 to 40 roubles); `https://golosarmenii.am/article/196604` (410; Armenian money); `https://arar.sci.am/Content/174781/download` (bot check; probably a paper on Armenian money of 1918–24); `https://azerbaijans.com/content_846_en.html` (403; £1 = 310–315 bonds in 1919).
+- Закавказский финансово-статистический сборник 1918–1923, part 1 (Tiflis 1924) should have monthly rates and prices for Baku and Erivan. Its host (resolver.gpntb.ru) did not answer.
+- Gallica's search refused the request (403). No almanac, edict or newspaper printed on the Isles of France and Bourbon was found online. Searches for Delaleu's Code and the Affiches gave catalogue records only.
+- The newspaper Шын was not found online. Wikimedia Commons refused repeated searches (429).

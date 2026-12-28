@@ -10,6 +10,22 @@ import type {
 	SubunitSystem,
 	Year
 } from '../../src/lib/domain/types.js';
+import {
+	B_YEN_END,
+	DONG_TEN,
+	B_YEN_SOLE,
+	biPapua,
+	CGU_TWENTY,
+	cigManchuria,
+	cyb1939,
+	gelora,
+	IRIAN_1970,
+	nguyenHuy,
+	RYUKYU_MISSION,
+	slatin,
+	tuva,
+	unienville
+} from './sources/collector-currencies.js';
 import { SUBUNITS } from '../../src/lib/format/subunits.js';
 import {
 	book,
@@ -901,6 +917,21 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-RSM': ['RS'],
 	// R-155, R-024
 	'X-LYM': ['LY'],
+	// R-171
+	'X-YEM': ['YE'],
+	'X-DZB': ['DZ'],
+	'X-SDM': ['SD'],
+	'X-CNC': ['CN'],
+	'X-CNE': ['CN'],
+	'X-JPB': ['JP'],
+	'X-MUL': ['MU', 'RE'],
+	'X-XTU': ['RU'],
+	'X-IDK': ['ID'],
+	'X-IDB': ['ID'],
+	'X-AZR': ['AZ'],
+	'X-AMR': ['AM'],
+	'X-AMS': ['AM'],
+	'X-VNT': ['VN'],
 	'X-CDK': ['CD'],
 	'X-INB': ['IN'],
 	'X-INL': ['IN'],
@@ -1066,6 +1097,15 @@ export const PLACES: Record<string, string[]> = {
 	'X-UZQ': ['Kokand', 'Khokand'],
 	'X-INO': ['Hyderabad'], // R-119
 	'X-LYM': ['Tripolitania'], // R-155
+	// R-171
+	'X-DZB': ['Algiers', 'Alger'],
+	'X-SDM': ['Omdurman', 'Khartoum'],
+	'X-CNE': ['Manchuria', 'Changchun', 'Mukden', 'Shenyang'],
+	'X-JPB': ['Okinawa', 'Ryukyu'],
+	'X-MUL': ['Isle de France', 'Île de France', 'Bourbon'],
+	'X-XTU': ['Tuva', 'Кызыл', 'Тува'],
+	'X-IDK': ['Riau'],
+	'X-IDB': ['West Irian', 'West New Guinea', 'Papua'],
 	'X-CDK': ['Katanga'], // R-024
 	'X-MDK': ['Transnistria', 'Pridnestrovie'], // R-162
 	'X-MDR': ['Transnistria', 'Pridnestrovie'],
@@ -5230,6 +5270,17 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-171
+	'X-JPB': {
+		file: 'B-yen.jpg',
+		shape: 'note',
+		alt: '10 yen note of military currency, series B, used in Okinawa'
+	},
+	'X-DZB': {
+		file: '1 Budju, 1239 (1824), Mahmud II Algeria - Bielik-coins 01.jpg',
+		shape: 'coin',
+		alt: 'Silver budju of Algiers, 1239 AH (1823–24), in the name of Sultan Mahmud II'
+	},
 	// R-086, 2026-12-25: units of account, shown by their own law or official table; X-XWA had notes.
 	'X-COA': {
 		file: 'Decreto 1229 of 1972, creating the UPAC (Revista del Banco de la República)',
@@ -7039,6 +7090,52 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Silver Tanka of Fakhruddin Mubarak Shah, Bengal, 749 H. 1920.153.376 (Obverse).jpg',
 		shape: 'coin',
 		alt: 'Silver tanka of Fakhruddin Mubarak Shah, Sonargaon, 749 H (1348–49) (American Numismatic Society)'
+	},
+	// R-171
+	'X-VNT': {
+		file: '1 piastre annam 1946.jpg',
+		shape: 'note',
+		alt: '1 đồng note of central Vietnam’s resistance committee, 1946, both sides: Hồ Chí Minh, and a farmer ploughing with buffaloes'
+	},
+	'X-CNC': {
+		file: '20 Custom Gold Units 1930.JPG',
+		shape: 'note',
+		alt: '20 customs gold units note of the Central Bank of China, dated 1930, both sides: Sun Yat-sen, and the customs house in Shanghai'
+	},
+	'X-SDM': {
+		file: 'Sudan - Mahdiyah State - 20 qurush coin.jpg',
+		shape: 'coin',
+		alt: '20 piastres coin struck at Omdurman under the Khalifa Abdullahi, both sides'
+	},
+	'X-XTU': {
+		file: '10 Akşa - Tannu Tuva (1940) 01.jpg',
+		shape: 'note',
+		alt: '10 akşa note of the Tuvan People’s Republic, 1940: a man ploughing'
+	},
+	'X-IDB': {
+		file: 'Indonesia (Irian Barat) 1960 100r o.jpg',
+		shape: 'note',
+		alt: '100 rupiah note of Bank Indonesia marked “Irian Barat”, dated 1960: President Sukarno'
+	},
+	'X-IDK': {
+		file: 'Indonesia (Riau) 1960 5r o.jpg',
+		shape: 'note',
+		alt: '5 rupiah note of Bank Indonesia marked “Riau”, dated 1960: President Sukarno'
+	},
+	'X-AZR': {
+		file: 'Azerbaijanp5-100rubles-1919-donatedos f.jpg',
+		shape: 'note',
+		alt: '100 roubles note of the Azerbaijan Republic, 1919'
+	},
+	'X-AMS': {
+		file: '1921 Soviet Armenia 5000 Rubles a.jpg',
+		shape: 'note',
+		alt: '5,000 roubles note of the Armenian Soviet Socialist Republic, 1921'
+	},
+	'X-AMR': {
+		file: 'ArmeniaP31-100Rubles1919-donatedoy f.jpg',
+		shape: 'note',
+		alt: '100 roubles note of the Republic of Armenia, dated 1919: Mount Ararat'
 	}
 };
 
@@ -7125,6 +7222,21 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-171
+	'X-JPB': [
+		{
+			file: '100B-yen.JPG',
+			shape: 'note',
+			alt: '100 yen note of military currency, series B, used in Okinawa'
+		}
+	],
+	'X-DZB': [
+		{
+			file: "Mahmud II, Budju, 1825 (1241 AH), Jaza'ir - Numis-corner 01.jpg",
+			shape: 'coin',
+			alt: 'Silver budju of Algiers, 1241 AH (1825–26)'
+		}
+	],
 	// R-086: only in the gallery, so that its letters, UVC, stay as its badge.
 	ECV: [
 		{
@@ -13574,6 +13686,71 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'note',
 			alt: '25 sylis note of the Banque centrale de la République de Guinée, 1980'
 		}
+	],
+	// R-171
+	'X-VNT': [
+		{
+			file: 'Piece deux dong avers.jpg',
+			shape: 'coin',
+			alt: '2 đồng coin of the Democratic Republic of Vietnam, 1946: Hồ Chí Minh'
+		},
+		{
+			file: 'Piece deux dong revers.jpg',
+			shape: 'coin',
+			alt: '2 đồng coin of the Democratic Republic of Vietnam, 1946, the back: a star in a wreath'
+		}
+	],
+	'X-CNC': [
+		{
+			file: '10 Custom Gold Units 1930.JPG',
+			shape: 'note',
+			alt: '10 customs gold units note of the Central Bank of China, dated 1930, both sides'
+		}
+	],
+	'X-XTU': [
+		{
+			file: '1 Akşa - Tannu Tuva (1940) 01.jpg',
+			shape: 'note',
+			alt: '1 akşa note of the Tuvan People’s Republic, 1940'
+		},
+		{
+			file: '20kopeek(Tuva 1934).jpg',
+			shape: 'coin',
+			alt: '20 köpejek coin of the Tuvan People’s Republic, 1934, both sides'
+		}
+	],
+	'X-IDB': [
+		{
+			file: 'Indonesia (Irian Barat) 1960 5r o.jpg',
+			shape: 'note',
+			alt: '5 rupiah note of Bank Indonesia marked “Irian Barat”, dated 1960'
+		}
+	],
+	'X-IDK': [
+		{
+			file: 'Indonesia (Riau) 1960 10r o.jpg',
+			shape: 'note',
+			alt: '10 rupiah note of Bank Indonesia marked “Riau”, dated 1960'
+		}
+	],
+	'X-AZR': [
+		{
+			file: 'Azerbaijanp2-50rubles-1919-donatedos f.jpg',
+			shape: 'note',
+			alt: '50 roubles note of the Azerbaijan Republic, 1919'
+		},
+		{
+			file: '100 000 рублей 1922 года. Азербайджанская ССР. Аверс.jpg',
+			shape: 'note',
+			alt: '100,000 roubles note of the Azerbaijan Soviet Socialist Republic, 1922'
+		}
+	],
+	'X-AMR': [
+		{
+			file: 'ArmeniaP30-50Rubles-1919-donatedoy f.jpg',
+			shape: 'note',
+			alt: '50 roubles note of the Republic of Armenia, dated 1919'
+		}
 	]
 };
 
@@ -13607,6 +13784,18 @@ export const NO_FLAG: Record<string, string> = {
 	'X-UZQ': 'the Khanate of Kokand, not Uzbekistan',
 	'X-INO': 'Hyderabad State, not the Republic of India', // R-119
 	'X-LYM': 'British-occupied Tripolitania, not Libya', // R-155
+	// R-171
+	'X-YEM': 'the Mutawakkilite Kingdom, not the Republic of Yemen',
+	'X-DZB': 'the Regency of Algiers, then the French army’s Algeria, not today’s',
+	'X-SDM': 'the Mahdist state, not today’s Sudan',
+	'X-CNE': 'the Republic of China’s north-east, not the People’s Republic',
+	'X-CNC': 'the Republic of China’s customs, not the People’s Republic',
+	'X-JPB': 'the American military government of the Ryukyu Islands, not Japan',
+	'X-MUL': 'the French colonies of the Isles of France and Bourbon, not Mauritius',
+	'X-XTU': 'the Tuvan People’s Republic, not Russia',
+	'X-AZR': 'the republics of 1918–23, not today’s Azerbaijan',
+	'X-AMR': 'the republic of 1918–20 and its Soviet successor, not today’s Armenia',
+	'X-AMS': 'the Armenian Soviet Socialist Republic, not today’s Armenia',
 	'X-CDK': 'the State of Katanga, not the Congo', // R-024
 	'X-NGB': 'the Republic of Biafra, not Nigeria', // R-097
 	'X-INB': 'Kutch State, not the Republic of India',
@@ -13640,6 +13829,63 @@ export const NO_FLAG: Record<string, string> = {
  * occupation. It says who issued it, not whether they had the right to.
  */
 export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
+	// R-171
+	'X-CNC': {
+		text: 'Central Bank of China, for the Chinese Maritime Customs',
+		cites: [CGU_TWENTY]
+	},
+	'X-CNE': {
+		text: 'Central Bank of China, for the north-eastern provinces only',
+		cites: [cigManchuria(1, 'The NEC is backed by the Central Bank of China')]
+	},
+	'X-JPB': {
+		text: 'United States military government, then the US Civil Administration, in the American-ruled Ryukyu Islands',
+		cites: [B_YEN_SOLE, B_YEN_END]
+	},
+	'X-XTU': {
+		text: 'Tuvan People’s Republic',
+		cites: [
+			wiki(
+				'Tuvan akşa',
+				"was the currency of the Tuvan People's Republic (Tannu-Tuva) between 1934 and 1944"
+			)
+		]
+	},
+	'X-AZR': {
+		text: 'Baku’s city council and the Azerbaijan Democratic Republic, then the Azerbaijan SSR',
+		cites: [
+			wiki('Azerbaijani ruble', [
+				'the Baku City Council began issuing the so-called "Baku money"',
+				'the government of the Azerbaijan Democratic Republic began issuing',
+				'The issue of paper money of the Azerbaijan Socialist Soviet Republic began in April 1920'
+			])
+		]
+	},
+	'X-AMR': {
+		text: 'Republic of Armenia, then the Armenian SSR',
+		cites: [
+			wiki(
+				'Armenian ruble',
+				'was the independent currency of the First Republic of Armenia and the Armenian Soviet Socialist Republic'
+			)
+		]
+	},
+	'X-AMS': {
+		text: 'Armenian SSR',
+		cites: [wiki('Armenian ruble', 'The Armenian SSR issued denominations between 5,000')]
+	},
+	'X-VNT': {
+		text: 'Ministry of Finance of the Democratic Republic of Vietnam',
+		cites: [DONG_TEN]
+	},
+	'X-IDB': {
+		text: 'Indonesia, for the territory of West New Guinea, which it administered from 1 May 1963',
+		cites: [biPapua(267, 'IBRp3,62 untuk setiap 1 US$')]
+	},
+	'X-SDM': {
+		text: 'The Mahdist state, at Omdurman',
+		cites: [slatin(541, 'the first dollar coined by the Mahdi')]
+	},
 	'X-PLF': {
 		text: 'City of Danzig, then the Free City of Danzig',
 		cites: [wiki('Papiermark', 'The Papiermark was issued by Danzig from 1914 to 1923.')]
@@ -16438,6 +16684,78 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	'X-AZR': {
+		symbol: 'р.',
+		cite: read(
+			'Азербайджанъ (Baku), no. 65, 28 March 1919, p. 1 (National Parliamentary Library of Georgia)',
+			'https://dspace.nplg.gov.ge/handle/1234/618680',
+			'55 р.'
+		),
+		note: 'From the newspaper’s own prices, in Russian. The notes write рублей in full, and منات (manat) in Azerbaijani.'
+	},
+	'X-AMS': {
+		symbol: 'ռուբլի',
+		cite: read(
+			'Armenian Soviet Socialist Republic, 5,000-rouble note, 1921; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1921_Soviet_Armenia_5000_Rubles_a.jpg',
+			'ՀԻՆԳ ՀԱԶԱՐ ՌՈՒԲԼԻ'
+		),
+		note: 'The unit’s name in Armenian, from the note. No shorter sign was found.'
+	},
+	'X-AMR': {
+		symbol: 'ռուբլի',
+		cite: read(
+			'Republic of Armenia, 100-rouble note, 1919; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:ArmeniaP31-100Rubles1919-donatedoy_f.jpg',
+			'ՀԱՐԻՒՐ ՌՈՒԲԼԻ'
+		),
+		note: 'The unit’s name in Armenian, from the note, which also says “ROUBLES” and “РУБЛЕЙ”. No shorter sign was found.'
+	},
+	'X-XTU': {
+		symbol: 'akşa',
+		cite: tuva(216, 'ON AKŞA'),
+		note: 'The word on the note of 10 akşa of 1940 (“ON AKŞA”), as photographed in the article. No shorter sign was found.'
+	},
+	'X-VNT': {
+		symbol: 'đ',
+		cite: nguyenHuy(21, 'Hai trăm đồng (200đ)'),
+		note: 'From decree 37/SL of 15 March 1950, as a historian quotes it.'
+	},
+	// R-171
+	'X-CNC': {
+		symbol: 'G.U.',
+		cite: cyb1939(30, 'Import duty G.U.'),
+		note: 'As the customs’ revenue is printed in English. “C.G.U.” is as common. The notes themselves say 關金.'
+	},
+	'X-CNE': {
+		symbol: '圓',
+		cite: read(
+			'金圓券發行辦法 (regulations for the issue of gold yuan notes), article 5, Presidential Gazette no. 80, 20 August 1948, as shown by the National Archives Administration (Taiwan)',
+			'https://www.archives.gov.tw/tw/arctw/69-2018.html',
+			'東北流通券以叁拾萬圓折合金圓壹圓'
+		)
+	},
+	'X-JPB': {
+		symbol: '¥',
+		cite: RYUKYU_MISSION(
+			"There existed a sizeable black market for MPC's which was paying around ¥140 for each $1 military certificate."
+		),
+		note: 'As the American administration wrote it. Its laws say “Type ‘B’ yen” in full.'
+	},
+	'X-MUL': {
+		symbol: 'livres',
+		cite: unienville(357, 'que pour 3 livres 12 sous'),
+		note: 'The word, as the colony’s archivist wrote it. No shorter sign has been found in the islands’ own writing.'
+	},
+	'X-IDB': {
+		symbol: 'IB Rp.',
+		cite: IRIAN_1970,
+		note: 'As the decree of 1970 writes it; that of 1971 has “IBRp”.'
+	},
+	'X-IDK': {
+		symbol: 'KR Rp.',
+		cite: gelora(227, 'disingkat KR Rp.')
+	},
 	// R-162
 	'X-MDK': {
 		symbol: 'руб.',

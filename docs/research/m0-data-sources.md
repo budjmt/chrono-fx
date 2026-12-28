@@ -4821,3 +4821,15 @@ The last two catalogue currencies with neither a value nor a link that converts.
   - **Its places (the user's decision):** Guam, Palau, Micronesia and the Northern Marianas are taken off the list and the map. Wikipedia names them, but they used the yen. Guam: the Japanese "made Japanese yen the only valid currency" ([US National Park Service](https://www.nps.gov/articles/000/currency-on-the-world-war-ii-home-front.htm)), and Schuler agrees.
     The other three were Japan's from 1914: a US directive of December 1943 for the mandated islands provides only for "Japanese yen currency" ([FRUS 1944, vol. V, no. 1183](https://history.state.gov/historicaldocuments/frus1944v05/d1183)); Schuler has the yen too, but "no specific information". No banknote catalogue was seen.
   - **After the war:** Wikipedia has it "replaced by the Australian pound or the US dollar depending on the territory", without a rate, so no link says so.
+
+## Fourteen currencies from the collectors' catalogues (2026-12-28, R-171)
+
+The [scan of the collectors' sites](investigations/R-171-collector-sites/REPORT.md) found currencies the app lacked. The twelve strongest gaps are now filled, at the user's request, as fourteen new entries; the [handoff](investigations/R-171-collector-sites/HANDOFF.md) has every rate, link and source.
+
+- **Added:** Yemen's silver riyal, Algeria's budju, the Mahdist dollar, China's customs gold unit and Northeast yuan, Okinawa's B yen, the livre of the Isles of France and Bourbon, the Azerbaijani rouble, Armenia's two roubles, the Tuvan akşa, the West Irian and Riau rupiahs, and North Vietnam's first đồng.
+- **Extended:** the Yemeni rial from 1964 (market rates to 1972 from the World Bank, then the UN's), and Yemen's prices from 1972 (the World Bank's reports of 1978, 1989 and 1992: Sana'a, then the northern towns).
+- **Corrected:** the đồng of 1951 replaced ten old ones, not a hundred; the 26 rials to the South Yemeni dinar are now cited to the IMF.
+- **Years without a source are empty.** Nothing is joined across them: the Northeast yuan has no rate for 1945, for example.
+- **Rough by nature:** the Caucasian roubles lost most of their value within each year of 1920–22. Their notes give the date of each rate and the range.
+- **Terms:** no terms of use were found for the archives of Okinawa and Taiwan, the Georgian parliamentary library or the reports held by archive.org. Their figures are cited as facts, with short quotations.
+- **Numista** was used through its API to look up names only. Nothing of its catalogue is stored.

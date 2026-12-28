@@ -468,6 +468,8 @@ const SHORT: Record<string, string> = {
 	'wb-ydr-agriculture': 'the World Bank’s memorandum on farming in South Yemen',
 	'escwa-sa-1987': 'the ESCWA Statistical Abstract (1987)',
 	'wb-yemen-1992': 'the World Bank’s report of 1992',
+	'wb-yar-1978': 'the World Bank’s report of 1978',
+	'wb-yar-1989': 'the World Bank’s report of 1989',
 	'faostat-cp': 'FAOSTAT',
 	'sy-psc-2026': 'Syria’s statistics commission',
 	'wb-mpo-er': 'the World Bank’s Macro Poverty Outlook',
@@ -575,6 +577,17 @@ const periods = new Map<string, Period[]>();
 		'X-MDR',
 		'X-SOH', // Somaliland, beside the Somali shilling (R-165)
 		'X-LYM', // Tripolitania, without the rest of Libya (R-155)
+		'X-CNC', // China's customs unit, beside its yuan (R-171)
+		'X-CNE', // the north-east's yuan, the same
+		'X-JPB', // Okinawa, beside Japan's yen
+		'X-MUL', // the Isles of France and Bourbon
+		'X-XTU', // Tuva, beside the Soviet rouble
+		'X-IDK', // the Riau Islands, beside Indonesia's rupiah
+		'X-AZR', // before the Soviet rouble, with no prices
+		'X-AMR',
+		'X-AMS',
+		'X-IDB', // West New Guinea, the same
+		'X-VNT', // beside the piastre, in the areas the Việt Minh held
 		'X-TZS',
 		'X-TZZ',
 		'X-VNQ',
@@ -1932,7 +1945,10 @@ const PLACE_OF: Record<
 	'wb-ydr-1976': aden,
 	'wb-ydr-agriculture': aden,
 	'escwa-sa-1987': aden,
-	'wb-yemen-1992': aden,
+	'wb-yemen-1992': (_y, e) =>
+		e === 'YE' ? { place: 'northern Yemeni towns', kind: 'region', measure: 'basket' } : aden(),
+	'wb-yar-1978': () => ({ place: 'Sana’a', kind: 'city', measure: 'basket' }),
+	'wb-yar-1989': () => ({ place: 'Sana’a', kind: 'city', measure: 'basket' }),
 	'schuyler-1876': () => ({ place: 'Katta-Kurgan', kind: 'city', measure: 'basket' }),
 	// Britain's index inside Scotland's series (R-040).
 	'reher-ballesteros-1993': () => ({ place: 'New Castile', kind: 'region', measure: 'basket' }),

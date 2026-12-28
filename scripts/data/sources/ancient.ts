@@ -107,6 +107,7 @@ import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from '.
 import { LIRA_GRAMS, VENICE_LIRA } from './venice-prices.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
+import { COLLECTOR_CITES, COLLECTOR_CURRENCIES, COLLECTOR_SERIES } from './collector-currencies.js';
 import {
 	DANISH_MARK_BEFORE_1541,
 	KABUL_RUPEE,
@@ -133,6 +134,7 @@ export const ANCIENT: Currency[] = [
 	...PAPER_LIVRES,
 	...TRADE_UNITS,
 	...MISSING_CURRENCIES,
+	...COLLECTOR_CURRENCIES,
 	...OLDER_MONEY,
 	...TRANSNISTRIAN_CURRENCIES,
 	SOMALILAND_CURRENCY,
@@ -3903,7 +3905,10 @@ export interface AncientSeries {
 		| 'X-FRR'
 		| 'INR'
 		| 'ITL'
-		| 'X-YUA';
+		| 'X-YUA'
+		| 'X-XSD'
+		| 'X-SUB'
+		| 'X-ICP';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -16608,6 +16613,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	MANDAT_SERIES,
 	...TRADE_UNIT_SERIES,
 	...MISSING_SERIES,
+	...COLLECTOR_SERIES,
 	...OLDER_SERIES,
 	{
 		id: 'XAU',
@@ -16634,6 +16640,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 export const ANCIENT_CITES = [
 	...TRADE_UNIT_CITES,
 	...MISSING_CITES,
+	...COLLECTOR_CITES,
 	...OLDER_CITES,
 	...CONTINENTAL_CITES.map((cite, i) => ({
 		label: `ANCIENT X-USC (Phillips, Bullock) ${i}`,

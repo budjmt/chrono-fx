@@ -4074,7 +4074,8 @@ export const OLDER: OlderCurrency[] = [
 		),
 		article: wiki(
 			'North Vietnamese đồng',
-			'In 1951, the second đồng was introduced at a rate of 1 1951 đồng = 100 1946 đồng.'
+			// Not its “100 1946 đồng”: decree 20/SL of 12 May 1951 says ten (R-171, the link from X-VNT).
+			'was the currency of North Vietnam from 3 November 1946 to 2 May 1978'
 		)
 	},
 	{

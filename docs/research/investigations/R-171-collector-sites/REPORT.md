@@ -9,6 +9,8 @@ Everything below is a lead. Baseline: the catalogue as committed at `9fca2951`. 
 **Later the same day** the twelve currencies of table 1 were researched: see [HANDOFF.md](HANDOFF.md). It corrects some of the sites' leads below. The budju is 24 messoons, not 48, which is the double budju. The akşa began to circulate in 1935 or 1936.
 The livre lasted on Réunion to 1839. The first North Vietnamese đồng went into the second at 10, not 100. Riau's 14.7 was only the basic rate.
 
+**On 2026-12-28** all twelve were added to the catalogue, as fourteen entries and a longer Yemeni rial.
+
 ## Headline findings
 
 1. **The catalogue is close to complete for modern national money.** The gaps are regional, wartime and colonial issues, and one country: North Yemen before 1990.
@@ -85,10 +87,31 @@ because the script had paired the old Italian lire with "Italian notgeld". Other
 | Antiquity (2) | `X-XGK` `X-XSE` |
 | Spanish America after independence (2) | `X-COR` `X-CRR` |
 
-"No entry" means no heading or subject of its own; the atlas mentions some in passing. The first three groups (19) are the ones that a coin catalogue would lack too. That is an inference: Numista was not searched for them.
-Two more were missing from both sites but are on Numista: the Italian Somaliland lira (`X-SOL`) and the Albanian gold franc (`X-ALF`, as the franga ari of 5 lekë). Numista's page for the city of Geneva has no florin (`X-CHG`).
+"No entry" means no heading or subject of its own; the atlas mentions some in passing. The first three groups (19) are the ones that a coin catalogue would lack too. That was an inference; the check of 2026-12-28 below bears it out where it was made.
+Two more were missing from both sites but are on Numista: the Italian Somaliland lira (`X-SOL`) and the Albanian gold franc (`X-ALF`, as the franga ari of 5 lekë).
+
+### Checked against Numista, 2026-12-28
+
+With the user's own key, 121 requests, each for a named issuer or coin. Source: [Numista](https://en.numista.com/); its licence allows its numbers (N#) to be kept, not its descriptions.
+A number is one coin of the right issuer and time, not proof that the unit's value is right.
+
+| Result | Codes |
+| ------ | ----- |
+| **Italian states: found (14 of 15)** | `X-ITA` N#21513, `X-ITB` N#71090, `X-ITC` N#51306, `X-ITF` N#17810, `X-ITK` N#13400, `X-ITM` N#588782, `X-ITO` N#83098, `X-ITP` N#432835, `X-ITQ` N#42718, `X-ITS` N#18353, `X-ITT` N#2743, `X-ITU` N#54962, `X-ITV` N#38393, `X-XTF` N#31300 |
+| **Rest of Europe: found (14 of 17)** | `X-BEB` N#99888, `X-BEG` N#98152, `X-CHG` N#24175, `X-CHZ` N#24075, `X-DKM` N#476681, `X-MTS` N#96668, `X-NLL` N#197756, `X-PLT` N#106796, `X-PTL` N#62612, `X-ROW` N#184288, `X-SEM` N#107528, `X-XBT` N#475840, `X-XLP` N#627546, `X-XTA` N#93285 |
+| **India and Afghanistan: a coin found (7)** | `X-AFS` N#60371, `X-INC` N#58370, `X-IND` N#371218, `X-ING` N#470758, `X-INK` N#314039, `X-INQ` N#65622, `X-INV` N#429607 |
+| **Caliphates, Egypt, Eritrea, antiquity, Spanish America: a coin found (8)** | `X-EGA` N#460417, `X-ERT` N#19047, `X-XAD` and `X-XAH` N#179112, `X-XAK` N#385183, `X-XGK` N#410133, `X-COR` N#48270, `X-CRR` N#77401 |
+| **Issuer found, its coins not matched one by one** | `X-ETA`, `X-INH`, `X-INJ`, `X-INL`, `X-INS`, `X-XAM`, `X-XSE`; `X-IDV` (Java: only duits seen); `X-MDT` (Maryland: coins, no tobacco) |
+| **Only tokens, or cut or countermarked coins, not the pound of account** | `X-AGC` (N#33215), `X-DMC`, `X-KNC`, `X-KNN`, `X-VCC`, `X-VGC` |
+| **Not found by these searches** | `X-DEF`, `X-ESN`, `X-ESY`, `X-EUA`, `X-GAC`, `X-ITD`, `X-LBN`, `X-NHC` (one pattern copper of 1776) |
+| **Not searched** | `X-XWG` and the other index and official units |
+
+So nothing in table 3 looks like a currency that never existed. What stays unmatched is money of account, index units and notes, and four or so units whose names Numista files otherwise.
+`X-CHG`: the report first said that Numista has no Geneva florin. It has a piece of 6 florins of 1795.
+
+All of table 1 is on Numista too: `X-YEM` N#63080, `YER` before 1990 N#21722, `X-SDM` N#114505, `X-CNC` N#209310, `X-CNE` N#341308, `X-JPB` N#203393, `X-MUL` N#270778, `X-AZR` N#218937, `X-AMR` N#231227, `X-XTU` N#27101, `X-IDB` N#17296, `X-IDK` N#95951, `X-VNT` N#2339; the budju under the Regency of Algiers.
 
 ## What would settle the rest
 
-- A coin catalogue compared in full: ask Numista whether its API may be used for one, which the user would send. A free key, which the user would sign up for, is enough to check the 74.
+- A coin catalogue compared in full: ask Numista whether its API may be used for one, which the user would send. The 74 were checked with a free key on 2026-12-28.
 - For each currency in table 1: S1–S5, from a primary or scholarly source. The figures above come from tertiary pages.

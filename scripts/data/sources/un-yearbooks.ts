@@ -53,6 +53,8 @@ export interface YearbookCpi {
 		| 'wb-ydr-agriculture'
 		| 'escwa-sa-1987'
 		| 'wb-yemen-1992'
+		| 'wb-yar-1978'
+		| 'wb-yar-1989'
 		| 'botos-2015'
 		| 'nsi-bg-1956'
 		| 'un-state-prices'

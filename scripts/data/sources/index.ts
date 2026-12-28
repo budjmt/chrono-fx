@@ -6722,7 +6722,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'World Bank',
 			date: '1992',
 			title: 'Republic of Yemen: A Medium-Term Economic Framework',
-			detail: 'Report 9172-YEM, table 5.3, consumer price index by cities, p. 49',
+			detail: 'Report 9172-YEM, tables 5.3 and 5.5, consumer price index by cities, pp. 49–50',
 			publisher: 'World Bank',
 			url: 'https://documents1.worldbank.org/curated/en/676171468170362942/pdf/multi0page.pdf'
 		}
@@ -6798,6 +6798,469 @@ export const SOURCES: Record<string, Source> = {
 			title: 'دراسة واقع التضخم في سوريا',
 			detail: 'in Arabic; table 3, p. 12',
 			url: 'https://psc.gov.sy/EG8/Studies/inflation-2010-2025.pdf'
+		}
+	},
+	'schuler-asia': {
+		id: 'schuler-asia',
+		name: 'K. Schuler, Tables of modern monetary history: Asia (2005)',
+		url: 'https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/asia.htm',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Schuler, K.',
+			date: '2005',
+			title: 'Tables of modern monetary history: Asia',
+			detail: 'North Yemen',
+			url: 'https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/asia.htm'
+		}
+	},
+	'quintessences-budju': {
+		id: 'quintessences-budju',
+		name: 'Quintessences, on the coins of the Regency of Algiers (2016)',
+		url: 'https://web.archive.org/web/20181001143619/http://quintessences.unblog.fr/2016/12/25/les-monnaies-de-la-regence-dalger-1ere-partie/',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			date: '2016',
+			title: 'Les monnaies de la Régence d’Alger, 1ère partie',
+			url: 'https://web.archive.org/web/20181001143619/http://quintessences.unblog.fr/2016/12/25/les-monnaies-de-la-regence-dalger-1ere-partie/'
+		}
+	},
+	'slatin-1896': {
+		id: 'slatin-1896',
+		name: 'R. C. Slatin, Fire and Sword in the Sudan (1896)',
+		url: 'https://archive.org/details/fireswordinsuda00slat',
+		license: 'Public domain (published 1896)',
+		ref: {
+			type: 'book',
+			author: 'Slatin, R. C.',
+			date: '1896',
+			title: 'Fire and sword in the Sudan',
+			detail: 'pp. 407 and 541–542',
+			publisher: 'Arnold',
+			url: 'https://archive.org/details/fireswordinsuda00slat'
+		}
+	},
+	'china-year-book-1935': {
+		id: 'china-year-book-1935',
+		name: 'The China Year Book 1935',
+		url: 'https://archive.org/details/china-year-book-1935',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			date: '1935',
+			title: 'The China year book 1935',
+			detail: 'p. 166',
+			url: 'https://archive.org/details/china-year-book-1935'
+		}
+	},
+	'becker-1938': {
+		id: 'becker-1938',
+		name: 'Becker, A Critical Study of China’s Monetary Problems (1938)',
+		url: 'https://scholar.uc.edu/downloads/4b29b599p?locale=es',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Becker',
+			date: '1938',
+			title: 'A critical study of China’s monetary problems',
+			detail: 'table 4, p. 156',
+			publisher: 'University of Cincinnati',
+			url: 'https://scholar.uc.edu/downloads/4b29b599p?locale=es'
+		}
+	},
+	'china-year-book-1939': {
+		id: 'china-year-book-1939',
+		name: 'The China Year Book 1939',
+		url: 'https://archive.org/details/china-year-book-1939',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			date: '1939',
+			title: 'The China year book 1939',
+			detail: 'pp. 30 and 612',
+			url: 'https://archive.org/details/china-year-book-1939'
+		}
+	},
+	'china-handbook-1943': {
+		id: 'china-handbook-1943',
+		name: 'China Handbook 1937–1943',
+		url: 'https://archive.org/details/chinahandbook19300chin',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Chinese Ministry of Information',
+			date: '1943',
+			title: 'China handbook 1937–1943',
+			detail: 'p. 537',
+			publisher: 'Macmillan',
+			url: 'https://archive.org/details/chinahandbook19300chin'
+		}
+	},
+	'cig-manchuria-1947': {
+		id: 'cig-manchuria-1947',
+		name: 'US Central Intelligence Group, currency in use in Manchuria (1947)',
+		url: 'https://archive.org/details/CIA-RDP82-00457R000300220006-2',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'report',
+			author: 'Central Intelligence Group',
+			date: '1947',
+			title: 'Currency in use in Manchuria',
+			detail: 'pp. 1–3',
+			url: 'https://archive.org/details/CIA-RDP82-00457R000300220006-2'
+		}
+	},
+	'frus-1948-mukden': {
+		id: 'frus-1948-mukden',
+		name: 'US consul general at Mukden, 27 May 1948 (FRUS 1948, vol. VII)',
+		url: 'https://history.state.gov/historicaldocuments/frus1948v07/d204',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'report',
+			author: 'US Department of State',
+			date: '1973',
+			title: 'Foreign Relations of the United States, 1948, vol. VII',
+			detail: 'document 204, p. 263',
+			url: 'https://history.state.gov/historicaldocuments/frus1948v07/d204'
+		}
+	},
+	'tw-archives-gold-yuan': {
+		id: 'tw-archives-gold-yuan',
+		name: 'National Archives Administration (Taiwan), papers on the gold yuan (1948)',
+		url: 'https://www.archives.gov.tw/tw/arctw/69-2018.html',
+		license: 'No terms read; an official document, cited as fact',
+		ref: {
+			type: 'report',
+			author: 'National Archives Administration',
+			title: '金圓券',
+			detail: '0037/000308/1, figures 1 and 2',
+			url: 'https://www.archives.gov.tw/tw/arctw/69-2018.html'
+		}
+	},
+	'fisch-1988': {
+		id: 'fisch-1988',
+		name: 'A. G. Fisch, Military Government in the Ryukyu Islands, 1945–1950 (1988)',
+		url: 'https://archive.org/details/militarygovernme00arno',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'book',
+			author: 'Fisch, A. G.',
+			date: '1988',
+			title: 'Military government in the Ryukyu Islands, 1945–1950',
+			detail: 'p. 242',
+			publisher: 'US Army Center of Military History',
+			url: 'https://archive.org/details/militarygovernme00arno'
+		}
+	},
+	'ryukyu-ordinances': {
+		id: 'ryukyu-ordinances',
+		name: 'US Military Government and Civil Administration in the Ryukyus, proclamations and ordinances (1946–1958)',
+		url: 'https://www3.archives.pref.okinawa.jp/RDA/data01/RDAP000027/index.html?page=110',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'legislation',
+			author: 'US Military Government in the Ryukyu Islands',
+			date: '1950',
+			title: 'Proclamations and ordinances',
+			detail:
+				'Special Proclamation 7 and 30, Ordinances 6 and 14, as scanned by the Okinawa Prefectural Archives',
+			url: 'https://www3.archives.pref.okinawa.jp/RDA/data01/RDAP000027/index.html?page=110'
+		}
+	},
+	'ryukyu-mission-1949': {
+		id: 'ryukyu-mission-1949',
+		name: 'SCAP, Economic Mission to the Ryukyus (1949)',
+		url: 'https://onthebanks.msu.edu/recordFiles/162-565-7221/UA17-348_Box5384_folder23.pdf',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'report',
+			author: 'Supreme Commander for the Allied Powers, Economic and Scientific Section',
+			date: '1949',
+			title: 'Economic mission to the Ryukyus',
+			detail: 'p. 34',
+			url: 'https://onthebanks.msu.edu/recordFiles/162-565-7221/UA17-348_Box5384_folder23.pdf'
+		}
+	},
+	'laporte-1908': {
+		id: 'laporte-1908',
+		name: 'L. Laporte, Le problème monétaire dans nos vieilles colonies (1908)',
+		url: 'https://archive.org/details/leproblememoneta00lapo',
+		license: 'Public domain (published 1908)',
+		ref: {
+			type: 'book',
+			author: 'Laporte, L.',
+			date: '1908',
+			title: 'Le problème monétaire dans nos vieilles colonies',
+			detail: 'pp. 114–138',
+			url: 'https://archive.org/details/leproblememoneta00lapo'
+		}
+	},
+	'unienville-1838': {
+		id: 'unienville-1838',
+		name: 'C. M. A. d’Unienville, Statistique de l’île Maurice (1838)',
+		url: 'https://archive.org/details/bub_gb_IJE9AAAAMAAJ',
+		license: 'Public domain (published 1838)',
+		ref: {
+			type: 'book',
+			author: 'd’Unienville, C. M. A.',
+			date: '1838',
+			title: 'Statistique de l’île Maurice et ses dépendances, vol. 1',
+			detail: 'pp. 357–358',
+			url: 'https://archive.org/details/bub_gb_IJE9AAAAMAAJ'
+		}
+	},
+	'prentout-1901': {
+		id: 'prentout-1901',
+		name: 'H. Prentout, L’Île de France sous Decaen (1901)',
+		url: 'https://archive.org/details/liledefrancesous00pren',
+		license: 'Public domain (published 1901)',
+		ref: {
+			type: 'book',
+			author: 'Prentout, H.',
+			date: '1901',
+			title: 'L’Île de France sous Decaen, 1803–1810',
+			detail: 'pp. 209–211',
+			publisher: 'Hachette',
+			url: 'https://archive.org/details/liledefrancesous00pren'
+		}
+	},
+	'liganda-reunion': {
+		id: 'liganda-reunion',
+		name: 'liganda.ch, Réunion',
+		url: 'https://liganda.ch/ligmohi/RE_ccyunit.html',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'liganda.ch',
+			title: 'Réunion: timeline',
+			url: 'https://liganda.ch/ligmohi/RE_ccyunit.html'
+		}
+	},
+	'kharunova-2019': {
+		id: 'kharunova-2019',
+		name: 'M. M.-B. Kharunova and R. Sh. Kharunov, in New Research of Tuva (2019)',
+		url: 'https://nit.tuva.asia/nit/en/article/download/876/1269',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Kharunova, M. M.-B., & Kharunov, R. Sh.',
+			date: '2019',
+			title: 'Новые исследования Тувы, no. 3',
+			container: 'New Research of Tuva',
+			url: 'https://nit.tuva.asia/nit/en/article/download/876/1269'
+		}
+	},
+	'azerbaijan-baku-1920': {
+		id: 'azerbaijan-baku-1920',
+		name: 'The newspaper Azerbaijan (Baku), 1920',
+		url: 'https://dspace.nplg.gov.ge/handle/1234/618680',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			date: '1920',
+			title: 'Бюллетень Бакинской биржи',
+			detail: 'nos. 14 and 19, p. 4',
+			container: 'Азербайджанъ (Baku)',
+			url: 'https://dspace.nplg.gov.ge/handle/1234/618680'
+		}
+	},
+	'zarya-vostoka-1922': {
+		id: 'zarya-vostoka-1922',
+		name: 'Zarya Vostoka (Tiflis), 1922',
+		url: 'https://dspace.nplg.gov.ge/handle/1234/465196',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			date: '1922',
+			title: 'Справочник биржи',
+			detail: 'nos. 20, 23, 79, 93 and 163',
+			container: 'Заря Востока (Tiflis)',
+			url: 'https://dspace.nplg.gov.ge/handle/1234/465196'
+		}
+	},
+	'fo-416-1921': {
+		id: 'fo-416-1921',
+		name: 'British intelligence summaries on Persia, 1921',
+		url: 'https://archive.org/details/affairs-of-persia',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'UK Foreign Office',
+			date: '1921',
+			title: 'Affairs of Persia (FO 416/69 and 416/70)',
+			detail: 'pp. 69 and 51',
+			url: 'https://archive.org/details/affairs-of-persia'
+		}
+	},
+	'commerce-reports-1920': {
+		id: 'commerce-reports-1920',
+		name: 'US Commerce Reports, November 1920',
+		url: 'https://archive.org/details/supplementt16192010unit',
+		license: 'Public domain (a US government publication)',
+		ref: {
+			type: 'report',
+			author: 'US Department of Commerce',
+			date: '1920',
+			title: 'Supplement to Commerce Reports, no. 16b',
+			detail: '10 November 1920, pp. 2, 4 and 8',
+			url: 'https://archive.org/details/supplementt16192010unit'
+		}
+	},
+	'near-east-relief-1921': {
+		id: 'near-east-relief-1921',
+		name: 'Near East Relief (Constantinople), 1921–22',
+		url: 'https://archive.org/details/ldpd_12070546_003',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Near East Relief',
+			date: '1921',
+			title: 'Reports from Alexandropol and Erivan',
+			detail: 'vol. III, no. 23 and vol. IV, no. 4',
+			container: 'Near East Relief (Constantinople)',
+			url: 'https://archive.org/details/ldpd_12070546_003'
+		}
+	},
+	'cba-history': {
+		id: 'cba-history',
+		name: 'Central Bank of Armenia: history of its notes and coins',
+		url: 'https://www.cba.am/en/SitePages/acharmeniannotescoins.aspx',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Central Bank of Armenia',
+			title: 'Armenian notes and coins',
+			url: 'https://www.cba.am/en/SitePages/acharmeniannotescoins.aspx'
+		}
+	},
+	'gelora-1964': {
+		id: 'gelora-1964',
+		name: 'Indonesia’s decree on the Riau rupiah, 1963',
+		url: 'https://archive.org/details/GelorakonfrontasimengganjangMalaysia',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Departemen Penerangan',
+			date: '1964',
+			title: 'Gelora konfrontasi mengganjang “Malaysia”',
+			detail: 'Penetapan Presiden no. 9/1963, pp. 227–233',
+			url: 'https://archive.org/details/GelorakonfrontasimengganjangMalaysia'
+		}
+	},
+	'wb-yar-1978': {
+		id: 'wb-yar-1978',
+		name: 'World Bank, report 2057a-YAR (1978), vol. II',
+		url: 'https://documents.worldbank.org/curated/en/757041468168255148/pdf/multi0page.pdf',
+		license: 'World Bank document; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1978',
+			title: 'Yemen Arab Republic: development of a traditional economy',
+			detail: 'Report 2057a-YAR, vol. II, p. 121',
+			url: 'https://documents.worldbank.org/curated/en/757041468168255148/pdf/multi0page.pdf'
+		}
+	},
+	'wb-yar-1989': {
+		id: 'wb-yar-1989',
+		name: 'World Bank, report 7777-YAR (1989), vol. II, table 10.1',
+		url: 'https://documents.worldbank.org/curated/en/305381468183252280/pdf/multi0page.pdf',
+		license: 'World Bank document; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1989',
+			title:
+				'Yemen Arab Republic: country economic memorandum. Agenda for sustainable growth during the oil era',
+			detail: 'Report 7777-YAR, vol. II, table 10.1, p. 60',
+			url: 'https://documents.worldbank.org/curated/en/305381468183252280/pdf/multi0page.pdf'
+		}
+	},
+	'nguyen-anh-huy-2021': {
+		id: 'nguyen-anh-huy-2021',
+		name: 'Nguyễn Anh Huy, on the currency front in Vietnam (2021)',
+		url: 'https://vjol.info.vn/index.php/ncpt-hue/article/download/55332/45876/',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Nguyễn Anh Huy',
+			date: '2021',
+			title: 'Về mặt trận tiền tệ ở Việt Nam',
+			container: 'Tạp chí Nghiên cứu và Phát triển',
+			detail: 'no. 1 (164), pp. 16, 21 and 39',
+			url: 'https://vjol.info.vn/index.php/ncpt-hue/article/download/55332/45876/'
+		}
+	},
+	'cia-vietnam': {
+		id: 'cia-vietnam',
+		name: 'US intelligence reports on the Việt Minh’s money (1947–1952)',
+		url: 'https://archive.org/details/cia-readingroom-document-cia-rdp82-00457r009800080010-9',
+		license: 'Public domain (a work of the United States government)',
+		ref: {
+			type: 'report',
+			author: 'Central Intelligence Agency',
+			date: '1951',
+			title: 'Currency situation in Democratic Republic of Vietnam controlled zone',
+			detail: 'with reports of July 1947, January and December 1950, and April 1952',
+			url: 'https://archive.org/details/cia-readingroom-document-cia-rdp82-00457r009800080010-9'
+		}
+	},
+	'tertrais-2002': {
+		id: 'tertrais-2002',
+		name: 'H. Tertrais, La piastre et le fusil (2002)',
+		url: 'https://books.openedition.org/igpde/3322',
+		license: '© the publisher; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Tertrais, H.',
+			date: '2002',
+			title: 'La piastre et le fusil: le coût de la guerre d’Indochine, 1945–1954',
+			detail: 'chapters I and VI',
+			publisher: 'Institut de la gestion publique et du développement économique',
+			url: 'https://books.openedition.org/igpde/3322'
+		}
+	},
+	'garnaut-manning-1974': {
+		id: 'garnaut-manning-1974',
+		name: 'R. Garnaut and C. Manning, Irian Jaya (1974), table 9',
+		url: 'https://openresearch-repository.anu.edu.au/handle/1885/115044',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Garnaut, R., & Manning, C.',
+			date: '1974',
+			title: 'Irian Jaya: the transformation of a Melanesian economy',
+			detail: 'table 9, p. 33',
+			publisher: 'Australian National University Press',
+			url: 'https://openresearch-repository.anu.edu.au/handle/1885/115044'
+		}
+	},
+	'bi-papua-2025': {
+		id: 'bi-papua-2025',
+		name: 'Bank Indonesia Institute, on eastern Indonesia’s money (2025)',
+		url: 'https://www.bi.go.id/id/bi-institute/publikasi/Documents/Buku-Papua.pdf',
+		license: '© Bank Indonesia; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bank Indonesia Institute',
+			date: '2025',
+			title: 'Membangun pilar kedaulatan ekonomi di Indonesia Timur',
+			detail: 'pp. 267 and 297',
+			url: 'https://www.bi.go.id/id/bi-institute/publikasi/Documents/Buku-Papua.pdf'
+		}
+	},
+	'keppres-irian-1970': {
+		id: 'keppres-irian-1970',
+		name: 'Indonesia, presidential decree 31/1970',
+		url: 'https://archive.org/details/peraturan-indonesia-keputusan-presiden-keppres-1970',
+		license: 'A law; no terms found',
+		ref: {
+			type: 'legislation',
+			author: 'Republic of Indonesia',
+			date: '1970',
+			title: 'Keputusan Presiden no. 31/1970',
+			url: 'https://archive.org/details/peraturan-indonesia-keputusan-presiden-keppres-1970'
 		}
 	},
 	'china-handbook-1950': {
