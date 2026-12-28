@@ -2346,7 +2346,7 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Province of Maryland; printed by Jonas Green, Annapolis',
 		via: 'the Maryland State Archives'
 	},
-	// R-086, 2026-12-25: printed for Mongolia in the USSR and never issued. Why these two of the six: scripts/pictures/README.md.
+	// R-086, 2026-12-25 and 28: printed for Mongolia in Soviet Russia and never issued. The front is the side with the signatures.
 	'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)': {
 		image: 'scripts/pictures/originals/mongolia-danzan-50-cents-1921-front-bank-of-mongolia.jpg',
 		page: 'https://www.mongolbank.mn/en/p/1392',
@@ -2363,6 +2363,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Ministry of Finance of Mongolia',
 		via: 'the Bank of Mongolia'
 	},
+	'Danzan dollar, 1 dollar, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-1-dollar-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 1 dollar, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-1-dollar-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
 	'Danzan dollar, 3 dollars, 1921, front (Bank of Mongolia)': {
 		image: 'scripts/pictures/originals/mongolia-danzan-3-dollars-1921-front-bank-of-mongolia.jpg',
 		page: 'https://www.mongolbank.mn/en/p/1392',
@@ -2373,6 +2389,38 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	},
 	'Danzan dollar, 3 dollars, 1921, back (Bank of Mongolia)': {
 		image: 'scripts/pictures/originals/mongolia-danzan-3-dollars-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 5 dollars, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-5-dollars-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 5 dollars, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-5-dollars-1921-back-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 10 dollars, 1921, front (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-10-dollars-1921-front-bank-of-mongolia.jpg',
+		page: 'https://www.mongolbank.mn/en/p/1392',
+		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
+		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
+		author: 'Ministry of Finance of Mongolia',
+		via: 'the Bank of Mongolia'
+	},
+	'Danzan dollar, 10 dollars, 1921, back (Bank of Mongolia)': {
+		image: 'scripts/pictures/originals/mongolia-danzan-10-dollars-1921-back-bank-of-mongolia.jpg',
 		page: 'https://www.mongolbank.mn/en/p/1392',
 		license: 'Public domain (currency, Mongolia’s Law on Copyright, art. 7.1.5)',
 		licenseUrl: 'https://www.wipo.int/wipolex/en/text/590421',
@@ -7456,24 +7504,54 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-MNZ': [
 		{
+			file: 'Danzan dollar, 1 dollar, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '1 dollar of Mongolia, 1921, a “Danzan dollar”: printed in Soviet Russia for the People’s Government but never issued'
+		},
+		{
+			file: 'Danzan dollar, 1 dollar, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The back of the 1 dollar of 1921, with a khas (swastika), a sign of good luck, at the centre'
+		},
+		{
 			file: 'Danzan dollar, 3 dollars, 1921, front (Bank of Mongolia)',
 			shape: 'note',
-			alt: '3 dollars of Mongolia, 1921, a “Danzan dollar”: printed in the USSR for the People’s Government but never issued'
+			alt: '3 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
 		},
 		{
 			file: 'Danzan dollar, 3 dollars, 1921, back (Bank of Mongolia)',
 			shape: 'note',
-			alt: 'The other side of the 3 dollars of 1921, never issued'
+			alt: 'The back of the 3 dollars of 1921'
+		},
+		{
+			file: 'Danzan dollar, 5 dollars, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '5 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
+		},
+		{
+			file: 'Danzan dollar, 5 dollars, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The back of the 5 dollars of 1921, with a khas (swastika), a sign of good luck, at the centre'
+		},
+		{
+			file: 'Danzan dollar, 10 dollars, 1921, front (Bank of Mongolia)',
+			shape: 'note',
+			alt: '10 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
+		},
+		{
+			file: 'Danzan dollar, 10 dollars, 1921, back (Bank of Mongolia)',
+			shape: 'note',
+			alt: 'The back of the 10 dollars of 1921, with a khas (swastika), a sign of good luck, at the centre'
 		},
 		{
 			file: 'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)',
 			shape: 'note',
-			alt: '50 cents of Mongolia, 1921, printed in the USSR but never issued'
+			alt: '50 cents of Mongolia, 1921, printed in Soviet Russia but never issued'
 		},
 		{
 			file: 'Danzan dollar, 50 cents, 1921, back (Bank of Mongolia)',
 			shape: 'note',
-			alt: 'The other side of the 50 cents of 1921, never issued'
+			alt: 'The back of the 50 cents of 1921'
 		}
 	],
 	'X-MAM': [

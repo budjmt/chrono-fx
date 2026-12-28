@@ -5679,7 +5679,7 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   The user asked for alternatives on 2026-12-25; the laws' own wording is shown instead (next entry).
 - **Found in a further search, 2026-12-25** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)):
   - **Tobacco notes:** the form of the receipt in Virginia's act of 1764, as printed in 1769, and Maryland's act of 1763 on paying dues in inspectors' notes, as printed in 1765.
-  - **Mongolian dollar:** the Bank of Mongolia's pictures of the notes printed in 1921 and never issued ("Danzan dollars"); 50 cents and 3 dollars are used.
+  - **Mongolian dollar:** the Bank of Mongolia's pictures of the notes printed in 1921 and never issued ("Danzan dollars"); 50 cents and 3 dollars were added then, and 1, 5 and 10 dollars on 2026-12-28.
 - **Searched in that further search, without result:**
   - **Ruanda-Urundi franc:** the British Museum has a [1 franc of 1961](https://www.britishmuseum.org/collection/object/C_1993-1101-94) (1993,1101.94) with no photograph
     ([OUTREACH](OUTREACH.md) 31), and no notes of the Banque d'Émission. The sites of the two banks that followed it (Rwanda's and Burundi's) show no old money. The Smithsonian's coins of Burundi
@@ -5688,6 +5688,17 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     Colonial Williamsburg's. Tatham's _Essay_ on tobacco (1800), pp. 78–81, describes the note without picturing it. Not finished: the Library of Congress (its site was down) and DPLA
     (a check for robots after one search, which found none).
   - **Mongolia's loan notes of 1921:** Commons has other scans, one from a collector's site and one, a "Danzan dollar", claimed as its uploader's own. The Russian state catalogue of museums did not load.
+- **2026-12-28** (commit `R-086: …`): the user had the 1, 5 and 10 dollars of Mongolia added, with a note on the swastika (_khas_) at their centre; its best source is
+  [Pop](https://ebook.ek.szte.hu/index.php/btk-magyarnyelviirodalmi-intezet/catalog/download/143/445/1146?inline=1), p. 102, on these very notes.
+- **Searched again for a tobacco note, 2026-12-28, without result:**
+  - **Colonial Williamsburg:** its online collection has only the two pieces above; "tobacco warehouse", "transfer", "inspectors", "receipt" and "bond" find no other. The transfer note of 1777 is not in it.
+  - **None found:** Virginia Museum of History & Culture (its museum catalogue; the first two of three pages of its library catalogue), the University of Virginia's
+    images, Duke, the John Carter Brown Library and Openverse; the websites of the Massachusetts Historical Society and the Maryland Center for History and Culture gave nothing relevant.
+  - **US National Archives:** 77 records online for "tobacco note". The only close one, the pension file of Edward Greenelsh of Virginia
+    ([S. 5,209](https://catalog.archives.gov/id/54724439)), has the words in a written statement (image 3; image 4 not read), not a note.
+  - **Old books:** 12 volumes of the _Journals of the House of Burgesses_, Bruce's _Economic History of Virginia_, Jacobstein, White and _Commercial Paper and Bills of Exchange of the World_: their text mentions
+    no picture of one. HathiTrust has 321 more books that match, not opened.
+  - **Not finished:** the Library of Congress, whose servers were overloaded. One search worked and gave only the papers of Washington, Madison and others, not opened.
 - **Searched in the same pass, without result:**
   - **Ruanda-Urundi franc:** the ANS has the Banque d'Émission's notes (5 francs 1992.117.9592 to 9594; 10 francs 1992.117.9595, 9596 and 1987.88.285; 20 francs 1992.117.9597 and
     1987.88.286; 100 francs 1992.117.9598) and 1 franc coins (1961.82.1, 1961.182.4), none photographed: [OUTREACH](OUTREACH.md) 29. Bavarikon has none.

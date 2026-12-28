@@ -257,6 +257,27 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-MNZ',
+		text: 'The colourful “Danzan dollars” pictured here were ordered from Soviet Russia in 1921 but never issued. The sign at the centre of the backs of the 1, 5 and 10 dollars is the khas, the Mongolian swastika. It is a sign of good luck, considered a symbol of the state, and some Mongol nobles wore it on their ceremonial gowns. The swastika is also sacred to Buddhists, Hindus and Jains. Here it is not the emblem of the Nazi Party.',
+		cites: [
+			read(
+				'Bank of Mongolia, “History of Modern Mongolian currency”',
+				'https://www.mongolbank.mn/en/p/1392',
+				'these banknotes weren’t put into the circulation'
+			),
+			read(
+				'Rodica Pop, “The ‘five eyes pattern’”, in Ideas behind Symbols – Languages behind Scripts (Studia uralo-altaica 52, Szeged), pp. 92, 97 and 102',
+				'https://ebook.ek.szte.hu/index.php/btk-magyarnyelviirodalmi-intezet/catalog/download/143/445/1146?inline=1',
+				'drawn in combination with the swastika, a double meaning sign considered to be a state symbol'
+			),
+			read(
+				'United States Holocaust Memorial Museum, Holocaust Encyclopedia, “The History of the Swastika”',
+				'https://encyclopedia.ushmm.org/content/en/article/history-of-the-swastika',
+				'it is a sacred symbol in Hinduism, Buddhism, Jainism, and Odinism'
+			)
+		]
+	},
+	{
 		id: 'X-DER',
 		text: 'From 1933 to 1945 the Reichsmark was the money of Nazi Germany. The swastika, which the Nazi Party had taken as its symbol in 1920, is on coins of those years, such as the one of 1938 pictured here. Coins struck after the war left it off.',
 		cites: [

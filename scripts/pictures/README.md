@@ -951,11 +951,13 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
     such receipts are "current in all Tobacco Payments".
   - Maryland: the act of 1763, ch. 18, § XXX, in _Bacon's Laws_ (Annapolis, 1765; Archives of Maryland 75, p. 592). Levies, parish charges and
     fees payable in tobacco are to be paid to the sheriffs "by Inspector or Inspectors Notes".
-- **Mongolian dollar (X-MNZ):** two of the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are
-  original notes, printed in the USSR in 1921, but the bank says they "weren't put into the circulation", and the captions say so. The money in use was the
+- **Mongolian dollar (X-MNZ):** five of the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are
+  original notes, printed in Soviet Russia (ordered on 24 November 1921), but the bank says they "weren't put into the circulation", and the captions say so. The money in use was the
   state loan of 1921 (_baga bolzoot_), so its reprint stays as the icon. Mongolia's copyright law leaves out
-  "currency and other payment instrument" ([art. 7.1.5](https://www.wipo.int/wipolex/en/text/590421)). The 3 dollars and 50 cents were chosen because
-  the 1, 5 and 10 dollars have a Buddhist hooked cross at the centre, which readers in some countries could take for the Nazi one.
+  "currency and other payment instrument" ([art. 7.1.5](https://www.wipo.int/wipolex/en/text/590421)). The 3 dollars and 50 cents were added first. The 1, 5 and
+  10 dollars have a swastika, the Mongolian _khas_, at the centre of their backs; the user had them added on 2026-12-28 with a note saying what it means
+  ([sensitivities](../../docs/sensitivities.md)). The 25 dollars has a small one and is not used. The front is the side with the signatures; the two sides of
+  the 3 dollars and 50 cents were labelled the other way round until 2026-12-28.
 
 ## Three captions checked on 2026-12-25
 
