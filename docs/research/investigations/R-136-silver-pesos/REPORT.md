@@ -795,6 +795,7 @@ Paper pounds for one in coin, the plain mean of the year's months (derived):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | New Jersey | 66.81 | 2.67 (D) | 5.0 | 21.7 | 54.4, to May (D) | empty | coin |
 | Maryland | 66.81 | 2.63 | 5.0 | 21.9 | 66.8 (D) | empty | coin |
+| Virginia | 83.52 | 2.63 | 5.08 | 21.3 | 62.6 | 395 (D) | coin |
 | Pennsylvania | 66.81 | McCusker | McCusker | 21.9 | coin | coin | coin |
 | Delaware | 66.81 | as Pennsylvania | as Pennsylvania | 21.8 | coin | coin | coin |
 | North Carolina | 62.64 | 1.86 | 4.23 | 15.7 | 94.3 | 420 (D) | 800 (D) |
@@ -809,6 +810,7 @@ C unless marked. All the months are in [state-scales-1777-82.csv](data/state-sca
 ### Sources
 
 - **New Jersey:** [Acts of the Council and General Assembly](https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784) (1784), pp. 160, 188, 204 and 246–248. On the page images, but for p. 204.
+- **Virginia:** Act of November 1781, chapter XXII, Hening, [Statutes at Large 10](https://archive.org/details/statutesatlargeb10virg) (1822), pp. 471–473, for "all debts and contracts entered into or made in the current money of this state or of the United States". On the page images. Its 60 months agree with Phillips, p. 208.
 - **North Carolina:** Laws of 1783, chapter IV, [State Records 24, p. 485](https://docsouth.unc.edu/csr/index.php/page/p24-485), "the only scale to determine the value of the depreciation of the paper currency of this State". A transcription, not a page image. Its 58 months from March 1777 to December 1781 agree with Phillips, who leaves out its column for 1782.
 - **South Carolina:** Ordinance 1185 of 1783, [Statutes at Large 4](https://archive.org/details/statutesatlargeo04edit), pp. 563–564. It averages a table by the prices of rice, indigo and enslaved people with a British one. On the page image.
 - **Georgia:** Act of 17 February 1783, [Digest of 1800](https://archive.org/details/digestoflawsofst1800stat), pp. 266–271, by the day. The 15th of each month is used. On the page images.
@@ -821,11 +823,12 @@ C unless marked. All the months are in [state-scales-1777-82.csv](data/state-sca
 - **New Jersey stops in May 1780 and Maryland in 1780.** The scales are for Continental money. New Jersey's act of June 1781 applied one to debts "payable in the Current lawful Money of this State" only if made before 9 June 1780. In May 1781 Maryland's own new bills stood at 7 for one and Continental money at 280 (Phillips, p. 208).
 - **For Pennsylvania, Delaware and Maryland** the state's own bills are taken to have passed like Continental money. That is an inference, and the notes say so.
 - **South Carolina's 1777** keeps McCusker's rate. The ordinance starts in April and would give about 1.4 for the year, against McCusker's 1.14.
-- **Virginia, Pennsylvania and Delaware** have rates in coin beside their paper. Virginia's notes for 1777–81 and Pennsylvania's and Delaware's for 1780 now give the paper's mean: Virginia 2.6, 5.1, 21, 63 and 395; Pennsylvania 63; Delaware 56.6, January to July.
-- **So two states' pounds can differ by a factor of 60 or more in one year**, one in coin and one in paper. The paper pounds' notes warn of it.
+- **Pennsylvania and Delaware** have rates in coin beside their paper. Their notes for 1780 now give the paper's mean: Pennsylvania 63; Delaware 56.6, January to July.
+- **Virginia follows its paper in 1777–81**, as the user decided on 2026-12-28 after the first seven states were added. McCusker's rates for those years (83.2 to 86.5 g) are for the pound in coin, and set Virginia apart from its neighbours by a factor of up to 395. Virginia's own act names "the current money of this state", so no inference is needed. The coin rates stay for 1776 and from 1782, when the paper no longer passed. Tobacco's prices in Virginia pounds already leave out 1776–81.
+- **Two states' pounds can still differ by a factor of 60 or more in one year:** New York's is in coin throughout, and Pennsylvania's and Delaware's are in 1780–81. The paper pounds' notes warn of New York's.
 - **The mean weights the worst months.** Where the paper halved within a year, the note gives the first and last months.
 
-**Checked by the financial-history auditor** before integration. Every monthly figure matched its page. It found North Carolina's act with its column for 1782, which the first draft had shown in coin, and the parting of Continental and state money in 1780–81, for which the draft had used the Continental scale. New Jersey's acts were found after the audit and were not part of it.
+**Checked by the financial-history auditor** before integration. Every monthly figure matched its page. It found North Carolina's act with its column for 1782, which the first draft had shown in coin, and the parting of Continental and state money in 1780–81, for which the draft had used the Continental scale. New Jersey's and Virginia's acts were found after the audit and were not part of it; it had checked Virginia's yearly means from Phillips.
 
 ### Still empty
 

@@ -2936,7 +2936,7 @@ Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16
 - **Colonial pounds, 1692–1774** (2026-12-25): the years McCusker leaves out in New Jersey, Maryland, Virginia, North Carolina and Georgia take the middle of his rates on either side (derived, D).
 - **Cuba, 1899–1914** (2026-12-25): Johnson, _The History of Cuba_, vol. 5 (1920), and _The Cuba Review_ (1907), both public domain.
 - **The American states' pounds, 1784–93** (2026-12-25): Kelly's _Universal Cambist_ (1821), p. 353, public domain, checked against Morris (1782) and Jefferson (1784).
-- **Seven states' pounds in the war, 1775–83** (2026-12-28): the states' own scales of depreciation, paper for one in coin by month. `nj-acts-1784` (New Jersey's acts of 1781), `nc-records-24` (North Carolina, 1783), `sc-statutes-1838` (South Carolina, 1783), `georgia-digest-1800` (Georgia, 1783) and `phillips-1866` (Pennsylvania, Delaware, Maryland), all public domain (R-136, §26).
+- **Seven states' pounds in the war, 1775–83** (2026-12-28): the states' own scales of depreciation, paper for one in coin by month. `nj-acts-1784` (New Jersey's acts of 1781), `hening-10-1822` (Virginia, 1781; in place of McCusker's coin rates for 1777–81), `nc-records-24` (North Carolina, 1783), `sc-statutes-1838` (South Carolina, 1783), `georgia-digest-1800` (Georgia, 1783) and `phillips-1866` (Pennsylvania, Delaware, Maryland), all public domain (R-136, §26).
 
 ### Currencies named in other currencies' articles (2026-12-21)
 

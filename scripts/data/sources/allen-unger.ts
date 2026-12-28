@@ -449,17 +449,6 @@ const PENNSYLVANIA_PAPER: Record<Year, string> = {
 	1789: paper('1.13 to 1.43')
 };
 
-/** Virginia's paper by its own scale (Phillips 1866, p. 208), yearly means (derived); R-136, 2026-12-28. */
-const virginiaPaper = (ratio: string) =>
-	` This is the pound in coin. In paper the year’s mean was ${ratio} for one, by the state’s scale of depreciation (Phillips 1866, p. 208).`;
-const VIRGINIA_PAPER: Record<Year, string> = {
-	1777: virginiaPaper('2.6'),
-	1778: virginiaPaper('5.1'),
-	1779: virginiaPaper('21'),
-	1780: virginiaPaper('63'),
-	1781: virginiaPaper('395')
-};
-
 /**
  * Colonial pounds of account in silver (R-024, 2026-12-14), from Allen–Unger: McCusker's
  * exchange rates on London (Money and Exchange in Europe and America, 1600–1775), turned into
@@ -478,6 +467,8 @@ const COLONIAL_POUNDS: {
 	tier?: Tier;
 	/** Added to a year's note. */
 	more?: Record<Year, string>;
+	/** The first year back in coin after years shown in paper: the note says so. */
+	coinAgain?: Year;
 	/** What the note says in place of the colony's own rate (Delaware). */
 	basis?: string;
 }[] = [
@@ -505,10 +496,12 @@ const COLONIAL_POUNDS: {
 		name: 'Virginia Pound',
 		ranges: [
 			[1691, 1691],
-			[1708, 1790]
+			// 1777–81 are in paper, by the state's own scale (state-scales.ts); the table has them in coin.
+			[1708, 1776],
+			[1782, 1790]
 		],
 		colony: 'Virginia',
-		more: VIRGINIA_PAPER
+		coinAgain: 1782
 	},
 	{
 		id: 'X-NJC',
@@ -938,7 +931,7 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 						until,
 						tierOf: () => c.tier ?? 'C',
 						describe: (run) =>
-							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).${(run.from === run.to && c.more?.[run.from]) || ''}`
+							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).${(run.from === run.to && c.more?.[run.from]) || ''}${run.from === c.coinAgain ? ' This is the pound in coin: the state’s act of November 1781 ended its paper, except for some taxes. The jump from 1781 is a change of money, not a recovery.' : ''}`
 					})
 				)
 			);

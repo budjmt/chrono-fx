@@ -664,7 +664,7 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
-	it('seven states’ paper pounds in the Revolutionary War, by their own scales (R-136)', () => {
+	it('eight states’ paper pounds in the Revolutionary War, by their own scales (R-136)', () => {
 		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
 		const hard = (dollar: number) => (111.3581 * 4.5) / dollar;
 		for (const [id, year, dollar, paper, tier] of [
@@ -673,6 +673,8 @@ describe('golden: historical exchange rates', () => {
 			['X-PAC', 1779, 7.5, 262.5 / 12, 'C'], // Phillips (1866), p. 207
 			['X-DEC', 1779, 7.5, 262 / 12, 'C'], // p. 208
 			['X-MDC', 1780, 7.5, 802 / 12, 'D'],
+			['X-VAC', 1777, 6, 31.5 / 12, 'C'], // the act of November 1781
+			['X-VAC', 1781, 6, 4745 / 12, 'D'],
 			['X-NCC', 1778, 8, 50.75 / 12, 'C'], // the act of 1783
 			['X-NCC', 1782, 8, 800, 'D'],
 			['X-NCC', 1783, 8, 1, 'D'],

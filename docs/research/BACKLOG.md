@@ -6916,7 +6916,7 @@ On 2026-12-25 ([§23](investigations/R-136-silver-pesos/REPORT.md#23-haitis-civi
 
 Later the same day ([§24](investigations/R-136-silver-pesos/REPORT.md#24-haiti-by-month-and-five-colonial-pounds-2026-12-25)): Haiti's 1868 and 1869 by month, from market letters in two Dutch papers as well as the _Herald_, and estimates for the years McCusker leaves out in five colonies.
 The KB's open file of Dutch papers then gave August 1868, a firmer March 1869 and a sourced 1866 ([§25](investigations/R-136-silver-pesos/REPORT.md#25-haitis-letters-in-the-kbs-open-file-1866-and-186869-2026-12-25)).
-On 2026-12-28 the pounds of seven American states gained their war years, 1775–83, from the states' own scales of depreciation ([§26](investigations/R-136-silver-pesos/REPORT.md#26-seven-american-states-pounds-in-the-revolutionary-war-177583-2026-12-28)).
+On 2026-12-28 the pounds of seven American states gained their war years, 1775–83, from the states' own scales of depreciation, and Virginia's follows its paper in 1777–81 ([§26](investigations/R-136-silver-pesos/REPORT.md#26-seven-american-states-pounds-in-the-revolutionary-war-177583-2026-12-28)).
 Still without a reading: Haiti in January, June and September 1868. Still empty: Honduras 1862–69, the Dominican paper in 1866, North Carolina in 1712–14 and 1716–21, New Jersey, Maryland and Georgia in 1781, and South Carolina in 1781–82.
 
 The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and

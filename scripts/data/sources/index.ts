@@ -5624,6 +5624,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784'
 		}
 	},
+	'hening-10-1822': {
+		id: 'hening-10-1822',
+		name: 'Hening, Statutes at Large of Virginia, vol. 10 (1822): the scale of depreciation of 1781',
+		url: 'https://archive.org/details/statutesatlargeb10virg',
+		license: 'Public domain (published 1822)',
+		ref: {
+			type: 'book',
+			author: 'Hening, W. W. (Ed.)',
+			date: '1822',
+			title: 'The statutes at large; being a collection of all the laws of Virginia, vol. 10',
+			detail: 'November 1781, chapter XXII, pp. 471–473',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/statutesatlargeb10virg'
+		}
+	},
 	'nc-records-24': {
 		id: 'nc-records-24',
 		name: 'State Records of North Carolina, vol. 24 (1905): the scale of depreciation of 1783',

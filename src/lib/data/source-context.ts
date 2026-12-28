@@ -441,6 +441,13 @@ export const CONTEXT: Record<
 		context:
 			'New Jersey’s paper pound, 1777–1780: the state’s own scale of January 1781 for its soldiers’ pay, paper for one in coin, month by month.'
 	},
+	'hening-10-1822': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1781, when the paper lost more than nine-tenths of its value.',
+		context:
+			'Virginia’s paper pound, 1777–1781: the state’s own scale of November 1781, paper for one in coin, month by month.'
+	},
 	'nc-records-24': {
 		group: 'fx',
 		tier: 'C',

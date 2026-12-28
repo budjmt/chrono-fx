@@ -1,10 +1,12 @@
 /**
- * Seven American states' pounds in the Revolutionary War, 1775–1783 (R-136, 2026-12-28), where
- * McCusker's exchange on London has no rate. The states paid their way in paper, their own and the
+ * Eight American states' pounds in the Revolutionary War, 1775–1783 (R-136, 2026-12-28), where
+ * McCusker's exchange on London has no rate, or, in Virginia, one in coin. The states paid their way in paper, their own and the
  * Continental Congress's, and it collapsed. Each state then set by law what the paper had been worth
  * in coin, month by month.
  *
  * - North Carolina, South Carolina and Georgia: their laws of 1783, for the state's own paper.
+ * - Virginia: its act of November 1781, for debts "in the current money of this state or of the United
+ *   States". Its paper replaces McCusker's rates in coin for 1777–81, as the user decided.
  * - New Jersey: its acts of 1781. The scale is for Continental money, but the act of 22 June 1781 used
  *   one for debts "payable in the Current lawful Money of this State" made before 9 June 1780, so it
  *   describes the state's pound until then.
@@ -41,6 +43,11 @@ const JERSEY_ACT = read(
 /** The yearly means (derived) of the daily table in chapter 296, pp. 246–248, taken at mid-month. */
 const jerseyDebts = (ratio: string) =>
 	`For private debts the state’s law of 25 December 1781 set less: ${ratio} for one.`;
+const VIRGINIA_ACT = read(
+	'Virginia, Act of November 1781, chapter XXII, in Hening, W. W., The Statutes at Large, vol. 10 (1822), pp. 471–473',
+	'https://archive.org/details/statutesatlargeb10virg',
+	'the following scale of depreciation shall be the rule to determine the value of the several debts, contracts and demands in this act mentioned, compared with silver and gold'
+);
 const GEORGIA_ACT = read(
 	'Georgia, Act of 17 February 1783 “to ascertain the various periods of depreciation”, in A Digest of the Laws of the State of Georgia (1800), pp. 268–271',
 	'https://archive.org/details/digestoflawsofst1800stat',
@@ -130,6 +137,23 @@ export const STATE_SCALES: Record<string, Scale> = {
 			text: '7s 6d',
 			cite: MORRIS('All other States')
 		}
+	},
+	'X-VAC': {
+		colony: 'Virginia',
+		rating: 6,
+		ratingText: '6s',
+		months: {
+			1777: [1.5, 1.5, 2, 2.5, 2.5, 2.5, 3, 3, 3, 3, 3, 4],
+			1778: [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6],
+			1779: [8, 10, 10, 16, 20, 20, 21, 22, 24, 28, 36, 40],
+			1780: [42, 45, 50, 60, 60, 65, 65, 70, 72, 73, 74, 75],
+			1781: [75, 80, 90, 100, 150, 250, 400, 500, 600, 700, 800, 1000]
+		},
+		cite: VIRGINIA_ACT,
+		law: 'the state’s law of November 1781',
+		morris: 'Virgina and the four Eastern States',
+		tiers: { 1781: 'D' },
+		notes: { 1781: 'The paper lost more than nine-tenths of its value within the year.' }
 	},
 	'X-PAC': {
 		colony: 'Pennsylvania',
@@ -272,6 +296,7 @@ export const STATE_SCALES: Record<string, Scale> = {
 
 const SCALE_SOURCES: Record<string, string> = {
 	'X-NJC': 'nj-acts-1784',
+	'X-VAC': 'hening-10-1822',
 	'X-NCC': 'nc-records-24',
 	'X-SCC': 'sc-statutes-1838',
 	'X-GAC': 'georgia-digest-1800'
@@ -318,7 +343,7 @@ export const wartimeAnchors = (id: string): AncientAnchor[] => {
 			value: (TROY_OUNCE / hard) * paper,
 			tier: s.tiers?.[year] ?? 'C',
 			source: SCALE_SOURCES[id] ?? 'phillips-1866',
-			note: `The ${s.colony} pound in paper, ${year}: ${ratio(paper)} for one in coin, the mean of ${months.length === 12 ? 'the year’s months' : `${months.length} months`} by ${s.law}${moved ? `, from ${ratio(months[0]!)} at the start to ${ratio(months.at(-1)!)} at the end` : ''}. In coin the pound was ${hard.toFixed(2)} g of silver, at ${s.ratingText} to the Spanish dollar; in paper, ${(hard / paper).toFixed(2)} g (derived).${s.inferred ? ' The scale is for Continental money; the state’s own bills are taken to have passed alike (an inference).' : ''}${more ? ` ${more}` : ''} Virginia’s and New York’s pounds are shown in coin for these years. ${citeText(s.cite)}`
+			note: `The ${s.colony} pound in paper, ${year}: ${ratio(paper)} for one in coin, the mean of ${months.length === 12 ? 'the year’s months' : `${months.length} months`} by ${s.law}${moved ? `, from ${ratio(months[0]!)} at the start to ${ratio(months.at(-1)!)} at the end` : ''}. In coin the pound was ${hard.toFixed(2)} g of silver, at ${s.ratingText} to the Spanish dollar; in paper, ${(hard / paper).toFixed(2)} g (derived).${s.inferred ? ' The scale is for Continental money; the state’s own bills are taken to have passed alike (an inference).' : ''}${more ? ` ${more}` : ''} New York’s pound is shown in coin for these years. ${citeText(s.cite)}`
 		});
 	}
 	if (s.coin) {
