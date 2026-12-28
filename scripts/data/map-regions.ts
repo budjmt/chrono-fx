@@ -600,7 +600,15 @@ export const ALSO: Record<
 	'X-XSN': [
 		['h:Hephthalites', 474, 560, true],
 		['h:Rashidun Caliphate', 633, 665, true],
-		['h:Umayyad Caliphate', 656, 697, true]
+		['h:Umayyad Caliphate', 656, 697, true],
+		// At Turfan, in contracts from 584
+		['h:Göktürk Khaganate', 584, 586, true],
+		['h:Western Göktürks', 587, 640, true]
+	],
+	// The Chaulukyas' own; other western Indian states had coins of the kind too.
+	'X-INC': [
+		['h:Chaulukya Dynasty', 947, 1249],
+		['h:Rashtrakuta Dynasty', 940, 989, true]
 	],
 	'X-CZG': [['h:Grand Duchy of Lithuania', 1380, 1449, true]],
 	'X-CHZ': [['h:Swiss Confederation', 1425, 1779, true]],
@@ -626,12 +634,18 @@ export const ALSO: Record<
 	'X-XRI': [
 		['h:Asuka Japan', 540, 707, true],
 		['h:Goryeo', 942, 995],
-		['h:Heian Japan', 1001, 1149]
+		['h:Heian Japan', 1001, 1149],
+		// For small purchases, and silver for large ones (XAG), as Zhou Daguan saw
+		['h:Khmer Empire', 1296, 1297, true]
 	],
 	'X-XSK': [
 		['h:Cao Wei', 221, 226],
 		['h:Northern Wei', 386, 494],
+		// At Turfan and Dunhuang, beside rugs and cotton, then grain
+		['h:Rouran Khaganate', 460, 488, true],
 		['h:Tang Dynasty', 618, 906, true],
+		['h:Tibetan Empire', 800, 848, true],
+		['h:Qocho Kingdom', 860, 1000, true],
 		['h:Heian Japan', 1001, 1149]
 	],
 	'X-XBL': [
@@ -646,7 +660,8 @@ export const ALSO: Record<
 		['h:Philistia', -1199, -599],
 		['h:Kingdom of Israel', -999, -599],
 		['h:Kingdom of Judah', -999, -599],
-		['h:Neo-Assyrian Empire', -716, -608, true]
+		['h:Neo-Assyrian Empire', -716, -608, true],
+		['h:Khmer Empire', 1296, 1297, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
 	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
@@ -735,6 +750,8 @@ export const ALSO: Record<
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
 		['h:Buyid Dynasty', 936, 1055],
 		['h:Ghaznavid Empire', 998, 1030, true],
+		// Ibrahim's, some of them debased
+		['h:Ghaznavid Empire', 1059, 1099, true],
 		['h:Great Seljuk Empire', 1040, 1117],
 		['h:Great Seljuk Empire', 1118, 1157, true]
 	],
@@ -1315,6 +1332,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['h:Tang Dynasty', 911, 959]
 	],
 	'X-IEB': [['t:GB', 600, 1500]],
+	'X-INC': [['r:IN-GJ', 947, 1249]],
 	// Drawn by the states of the time (ALSO)
 	'X-INA': (['BD', 'IN', 'NP', 'PK'] as const).map((c): [ShapeRef, Year, null] => [
 		`t:${c}`,
