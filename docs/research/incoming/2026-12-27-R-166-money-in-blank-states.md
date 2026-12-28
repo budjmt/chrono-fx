@@ -17,16 +17,16 @@ Baseline: revision `5a424d7`. "Blank" means a Cliopatria state with no currency 
 
 No page images were read, so check every quotation and figure before it goes into a `cite`. Wikipedia is used where its own sources (Hartill, Thierry, Gabel) were not opened. No conversion values are proposed, but for rough ones for Aksum's brass (section 13) and the Kazakhs' sheep (section 14).
 
-**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and one remaining note (the Kazakhs) of section 10 are proposed, not applied. Balhae's silk and rice (section 11) are on the map. Sections 12 to 14 are proposed only.
+**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and one remaining note (the Kazakhs) of section 10 are proposed, not applied. Balhae's silk and rice (section 11) are on the map. Sections 12 to 14, 17 to 20 and 22 to 26 are proposed only; section 21 is a sensitivity review. **What is left to do is listed in section 15.**
 
 **Settled in the app since (commit `0aeff13`):** the Bukharan tanga is in as `X-XSH`, with values from Davidovich's own UNESCO chapter; Armenia and Makuria are in with that commit's years, which replace the ones proposed here. Novgorod's denga (`X-NVD`, with a fineness) and silver by weight in Lan Xang are in too, by `9835b8e` and `e7b0b77`. Those rows are gone from the table.
 
 ## Summary
 
-**Every proposed area is in one table:** [2026-12-27-R-166-proposed-areas.csv](2026-12-27-R-166-proposed-areas.csv), 106 rows for 104 states, each with its years, whether it is dotted, a confidence and the section below that gives the evidence. The years were checked against Cliopatria's. The ids beginning `X-NEW-` are placeholders.
+**Every proposed area is in one table:** [2026-12-27-R-166-proposed-areas.csv](2026-12-27-R-166-proposed-areas.csv), 148 rows for 141 states, each with its years, whether it is dotted, a confidence and the section below that gives the evidence. The years were checked against Cliopatria's. The ids beginning `X-NEW-` are placeholders.
 
-- **14 currencies already in the app** would cover more states. These are the cheapest to add.
-- **38 currencies would be new.** Those that can carry a value from what was read: the dirham of Córdoba and the Nabataean drachm, whose fineness was found in the sixth pass (section 9), the Macedonian stater (section 10), and the ban liang, in goods (section 8). The Bactrian and Cappadocian drachms have weights but no fineness. So have the Idrisid dirham and the mainland South-East Asian coin.
+- **22 currencies already in the app** would cover more states. These are the cheapest to add.
+- **51 currencies would be new.** Those that can carry a value from what was read: Sri Lanka's gold _kahavanu_ and the Yuezhi tetradrachm (section 25), the Mongols' _bodo_ of livestock (section 24), Masud Beg's dirham (section 23), the dirham of Córdoba and the Nabataean drachm, whose fineness was found in the sixth pass (section 9), the Macedonian stater (section 10), and the ban liang, in goods (section 8). The Bactrian and Cappadocian drachms have weights but no fineness. So have the Idrisid dirham, the mainland South-East Asian coin, and section 26's Rum dirham, Saadi dinar and Yemeni dinar.
 
 **How much of the map is blank** (area × years, worked out on 2026-12-28, after the ninth pass, from `use.json`):
 
@@ -706,28 +706,138 @@ _Proposal:_ a new currency, "Sheep (Kazakh steppe)", valued in silver: 20 g at 1
 
 The proposal in section 13 stands, at tier E. The sheep is the stronger of the two.
 
-## 15. Ready to put on the map
+## 15. To do: what is ready, and what is pending
 
-Left for another session on 2026-12-28, at the user's word. Nothing here is on the map yet.
+Left for another session, at the user's word (2026-12-28). **Nothing in this list is done yet.** The evidence is in the section named; the table has every row.
 
-**Eight areas, with no new currency.** For `ALSO` in `scripts/data/map-regions.ts`; the evidence is in the section named.
+### 1. Correct four notes that are live now
+
+Wording in section 17.
+
+- [ ] **Khmer Empire:** it says no coins have been found at Angkor's sites. That is wrong, so do this first.
+- [ ] **Sibir:** add the coins found at its capital.
+- [ ] **Kamarupa:** add the copper coins given to two 9th-century kings.
+- [ ] **Tibetans:** end the note at 999, together with the gold below.
+
+### 2. Draw 33 areas for currencies the app has
+
+- [ ] Add these to `ALSO` in `scripts/data/map-regions.ts`. "Low" ones need another look first.
 
 ```ts
-'X-RUM': ['h:Khanate of Kazan', 1440, 1551, true], // section 8
-'X-XSK': ['h:Rouran Khaganate', 423, 514, true], // 8
-XAG: ['h:Chámpa', 960, 1279, true], ['h:Cambodia', 1440, 1594, true], // 10
-'X-EGM': ['h:Makuria', 1172, 1414, true], // 10
-'X-XSN': ['h:Lakhmid Kingdom', 500, 633, true], // 12
-'X-XAD': ['h:Ghaznavid Empire', 1041, 1048, true], // 12
-'X-INK': ['h:Eastern Kushans', 238, 346], // 13; drop its dotted row on h:Kushan Empire from 238
+'X-INW': [
+	['h:Pala Empire', 850, 1168, true], // section 3, medium
+	['h:Eastern Ganga Kingdom', 1056, 1439, true], // section 3, low
+	['h:Sena Dynasty', 1072, 1235, true], // section 7, high
+],
+'X-XAD': [
+	['h:Ghaznavid Empire', 1041, 1048, true], // section 12, medium
+	['h:Great Seljuk Empire', 1158, 1194, true], // section 20, low
+	['h:Zengid Dynasty', 1139, 1259, true], // section 26, medium
+],
+'X-RUM': [
+	['h:Khanate of Kazan', 1440, 1551, true], // section 8, high
+],
+'X-XSK': [
+	['h:Rouran Khaganate', 423, 514, true], // section 8, medium
+	['h:Uyghur Khaganate', 758, 839, true], // section 22, medium
+],
+'X-XSH': [
+	['h:Kazakh Khanate', 1600, 1699, true], // section 22, medium
+],
+'X-EGM': [
+	['h:Makuria', 1172, 1414, true], // section 10, medium
+	['h:Ifat Sultanate', 1285, 1414, true], // section 18, medium
+],
+XAG: [
+	['h:Chámpa', 960, 1279, true], // section 10, high
+	['h:Cambodia', 1440, 1594, true], // section 10, medium
+],
+'X-XSN': [
+	['h:Lakhmid Kingdom', 500, 633, true], // section 12, medium
+	['h:Kidarites', 358, 450, true], // section 26, high
+	['h:Hephthalites', 410, 473, true], // section 26, medium
+],
+'X-INK': [
+	['h:Eastern Kushans', 238, 346], // section 13, high
+	['h:Indo-Sasanian Empire', 260, 357, true], // section 20, medium
+],
+XAU: [
+	['h:Tibetans', 1000, 1259, true], // section 17, medium
+	['h:Funj Sultanate', 1507, 1698, true], // section 23, low
+	['h:Tibet', 1363, 1649, true], // section 17, medium
+	['h:Scandinavian minor kingdoms', 500, 550, true], // section 20, medium
+],
+'X-CNW': [
+	['h:Protectorate of the Western Regions', 117, 601, true], // section 19, medium
+	['h:Eastern Wu', 222, 235, true], // section 23, medium
+],
+'X-ETA': [
+	['h:Himyarite Kingdom', 400, 533, true], // section 20, medium
+],
+'X-XAH': [
+	['h:Saffarid Dynasty', 860, 899], // section 20, high
+],
+'X-XGH': [
+	['h:White Horde', 1367, 1377, true], // section 20, medium
+	['h:Blue Horde', 1363, 1384], // section 26, high
+],
+'X-XHF': [
+	['h:Zayyanid Dynasty', 1236, 1555], // section 26, high
+],
+'X-IND': [
+	['h:Chauhan Dynasty', 1154, 1192, true], // section 26, medium
+],
+'X-XTT': [
+	['h:Aq Qoyunlu', 1453, 1497, true], // section 20, medium
+	['h:Qara Qoyunlu', 1440, 1467, true], // section 20, medium
+],
 ```
 
-**Two currencies to build, both dotted:** brass by weight, on `h:Kingdom of Axum`, 1–269 (sections 13 and 14, tier E), and sheep, on `h:Kazakh Khanate`, 1700–1847 (section 14, tier D). They need the catalogue build, and so Wikimedia.
+- [ ] `XAU` is in the catalogue but not on the map yet: check how it shows.
+- [ ] `X-INK`: drop its dotted row on `h:Kushan Empire` from 238.
+- [ ] `X-XGH`: with the Blue Horde drawn, drop the borrowed borders the map uses for 1363–1384.
+- [ ] `X-MLC`: Mali's cowries could start in 1337, not 1352, if the currency's first year is moved back (section 22).
+- [ ] `X-INW`: Bengal's cowries were held back on 2026-12-27, as the years start before the currency's first value.
 
-**Two notes, for `STATE_NOTES`, if those currencies wait.** The user wants no notes on the map yet, so ask first. A note must go when its currency is drawn.
+### 3. Build the new currencies
 
-- Aksum, 1–269: "No coins of its own yet. A merchant’s guide of about the 1st century says brass was cut up to serve as money." Source: _Periplus of the Erythraean Sea_, § 6.
-- Kazakh Khanate, 1700–1847: "On the steppe, prices and fines were reckoned in sheep. Towns in the south used coins." Source: Levshin 1832, pp. 359, 367 and 376.
+There are 51 in the table. They need the catalogue build, and so Wikimedia. **With a value to start from what was read:**
+
+- [ ] The gold _kahavanu_, Sri Lanka, 853–1017: up to 3.3 g of gold (section 25, tier D)
+- [ ] The Yuezhi tetradrachm, 127 BCE – 29 CE: 12–14 g of silver from about 1 CE (section 25, tier D)
+- [ ] The _bodo_, a head of large livestock, Mongol states, 1571–1699: 5 sheep, and about 190–290 g of silver (section 24, tier D)
+- [ ] Masud Beg's dirham, Chagatai Khanate, 1294–1317: about 1.7 g of silver (section 23, tier D)
+- [ ] Sheep on the Kazakh steppe, 1700–1847 (section 14, tier D)
+- [ ] Yarkand _pul_, Yarkand Khanate and Dzungars, 1635–1686 and 1700–1756: 50 to a tael in 1759 (sections 9 and 18, tier D)
+- [ ] Darfur's cloth, 1793–1876: 4 to the Spanish dollar, 1803–11 (section 20, tier D)
+- [ ] Brass at Aksum, 1–269 (sections 13 and 14, tier E)
+- [ ] The ones the summary names from earlier sections: Córdoba's dirham, the Nabataean drachm, the Macedonian stater and the ban liang
+- [ ] Then the rest of the table, which have no value yet. Official cotton cloth at Qocho (section 19) is the best attested of the later ones.
+
+### 4. New notes: ask the user first
+
+The user wants no new notes on the map yet. A note must go when its currency is drawn.
+
+- [ ] **Aksum, 1–269:** "No coins of its own yet. A merchant’s guide of about the 1st century says brass was cut up to serve as money." Source: _Periplus of the Erythraean Sea_, § 6.
+- [ ] **Kazakh Khanate, 1700–1847:** "On the steppe, prices and fines were reckoned in sheep. Towns in the south used coins." Source: Levshin 1832, pp. 359, 367 and 376.
+- [ ] **Ethiopian Empire, 1272–1519,** and **the Xiongnu, 208 BCE – 153 CE:** wording in section 18.
+- [ ] **The Nogai Horde, 1450–1737:** wording in section 22, which replaces section 19's. The Uyghur Khaganate no longer needs a note: silk is proposed for it instead.
+- [ ] **First Bulgarian Empire, 682–899:** wording in section 20.
+- [ ] **Scythia:** no wording yet (sections 12 and 19).
+- [ ] **The Mongol states before 1571:** wording in section 23. From 1571 the _bodo_ of section 24 is proposed instead.
+
+### 5. Before anything is drawn
+
+- [x] Sensitivity review of the names and wording: done on 2026-12-28 (section 21), with six rows in [docs/sensitivities.md](../../sensitivities.md).
+- [x] The six rows: **settled by the user on 2026-12-28, as proposed.**
+- [ ] **Change the live label** "Protectorate of the Western Regions" on the Tarim to "Tarim Basin (Western Regions)". It goes in `POLITY_NAMES` in `scripts/data/map-names.ts`, and the `h:` references change with it, as for Balhae.
+- [ ] Follow the settled wording in section 21 for whatever is drawn.
+- [ ] Open the pages behind the [S] marks for whatever is drawn. Most were read as search extracts only.
+- [ ] Record what was added in `docs/research/m0-data-sources.md`, and add tests for the new areas.
+
+### 6. Still to research
+
+- [ ] Section 16, with what could not be opened by a tool and has to be read by hand.
 
 ## 16. Open
 
@@ -740,10 +850,450 @@ XAG: ['h:Chámpa', 960, 1279, true], ['h:Cambodia', 1440, 1594, true], // 10
 7. Dali: which texts the Cambridge Element relies on, against Yang and Wicks.
 8. The UNESCO _History of Civilizations of Central Asia_, vol. IV part 1, on the silver crisis. Vol. V [opens](https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf); a sister address may work for vol. IV. Vol. V has nothing on the Kazakhs or the Dzungars.
 9. The Cambridge Element _Shell Money_, section 4.2, for its evidence on Dali. The open page runs past what was read.
-10. Not yet looked at, largest first: the Tarim protectorate, Astrakhan and the Nogai. The Xianbei, the Rouran and the Yenisei Kyrgyz were searched once, with nothing found.
+10. Searched, with no money of their own found: the Xianbei, the Yenisei Kyrgyz, the Kimek-Kipchaks and the Göktürks (only their trade with China). The Uyghur Khaganate, the Nogai, Astrakhan and the Kazakhs before 1700 are now in section 22. The Yuezhi are in section 25. The Crimean Khanate has a proposed akçe (section 7). Not yet looked at: the Qasim Khanate, and Sri Lanka's states after 1017.
 11. Duan and Wang, "Were Textiles used as Money in Khotan", _Journal of the Royal Asiatic Society_ 23 (2013), and Wang, _Money on the Silk Road_ (2004): for Khotan and Kucha, and so for the Tarim protectorate.
 12. Stein 1899 on Kashmir, by hand: whether the Hindu kings' copper coin was the 25-dinnara puntshu, as the sultans' was (section 12).
 13. Jantakal and Kapadia 2019 on the Rashtrakutas' coins: metals, weights and finds.
-14. Alodia. The Indo-Scythians before 57 BCE.
+14. Alodia: looked at in section 23, without a result. The Indo-Scythians before 57 BCE.
 15. By hand, behind a bot check: the chapter on Aksum's imports (section 13), for finds of cut brass.
 16. The price of a sheep at Orenburg or Troitsk before 1800, and which rouble the 1827 price is in: the _Journal of Manufactures and Trade_ 1828, no. 4, p. 150, and Rychkov's _Topography of Orenburg_ (1762), scanned at the [Presidential Library](https://www.prlib.ru/item/457672). Millward's paper of 1992 on the Qing silk and horse trade may price Kazakh sheep.
+17. A value in silver for Qocho's official cloth (section 19): Moriyasu, "From Silk, Cotton and Copper Coin to Silver", in _Turfan Revisited_ (Berlin 2004), pp. 228–239. Not found open; Trombert 2013 sums it up, but is behind a paywall. Both have to be read by hand.
+18. By hand, as the site refuses tools: the paper on BD09637, for what a _srang_ was worth in grain at Tibetan Dunhuang (section 17), and [The Sultanates of Medieval Ethiopia](https://shs.hal.science/halshs-02505420/document), for the iron needles (section 18).
+19. Who used the old Roman denarii among the Goths, and as what (section 20).
+20. Which khans of Astrakhan struck coins after 1468, and in what metal: later chapters of Zaitsev's book (section 22).
+21. What cloth passed as money in the Liao capital, and how much of it to a coin: Wittfogel and Feng 1949, section VI (section 22).
+22. Gold as money among the Funj, by hand: O'Fahey and Spaulding, _Kingdoms of the Sudan_ (1974), not looked at (section 23).
+23. What Eastern Wu used after the big coins were withdrawn in 246 (section 23).
+24. By hand: the table for valuing one kind of livestock in another in the _Khalkha Jirum_ (Zhamtsarano's translation, 1965; note 48 of the web edition points to it), and Serruys, _The Horse Fairs_ (1975), for oxen and sheep at the Ming markets (section 24).
+25. By hand, as the site gave an error: the article on counting livestock in the [_Bulletin of the Kalmyk Institute_](https://kigiran.elpub.ru/jour/issue/viewFile/36/12#page=4), for the _bodo_ by period, the Kalmyks' of the 17th century among them (section 24).
+26. States of middling size that struck coins and were never checked. Section 26 took nine. Next, by area times years: the Paramaras, Khiva before 1819, the Maitrakas, Poland 962–1368, Sweden 980–1276, the West Franks 878–989, the Pallavas, Georgia, the Indo-Parthians, Pontus, the early Kushans, the Turk Shahis before 750, Moldavia, Bijapur, Sukhothai and Harsha's empire.
+27. Fineness of the Rum Seljuk dirham: a [study by PIXE](https://www.researchgate.net/publication/279770069) (_Mediterranean Archaeology and Archaeometry_ 13.2, pp. 181–187) has it, but would not open. Fineness of the Saadi and Yemeni dinars too (section 26).
+
+## 17. Twelfth pass (2026-12-28): the live notes checked, and gold in Tibet
+
+Written after sections 15 and 16, whose numbers are kept because the backlog points to them.
+
+### The notes on the map, checked against newer work
+
+Section 13 asked for this, after the Rashtrakutas. The Indus, the Inca, the Haudenosaunee, the Funj and the Mongol states were not checked.
+
+| Note | Still right? | Evidence |
+| --- | --- | --- |
+| **Vakatakas** | Yes | It says the coins are disputed. They are: a copper coin of 0.63 g from Paunar was published in 1990 ([ONS 126](https://www.orientalnumismaticsociety.org/archive/ONS_126.pdf) [S]), others followed, and a paper of 2007 doubts them all ([_Journal of Indian History and Culture_ 14](https://journalcpriir.com/wp-content/uploads/2019/06/2007-journal-14th-issue.pdf) [S]) |
+| **Kush** | Yes | No coinage of its own was found. More than a hundred Roman coins, Augustus to Arcadius, come from one site in Lower Nubia ([Borders and Frontiers](https://www.researchgate.net/publication/398574971_Borders_and_Frontiers_of_Ptolemaic_and_Roman_Egypt_The_Case_of_Lower_Nubia) [S]), a border land |
+| **Kamarupa** | **Leaves out coins** | Copper coins with one letter, _va_ or _ha_, and a blank back are given to the kings Vanamala and Harjara, of the 9th century. 33 from Dhulapadung, near Tezpur, can be studied ([Early Assam](https://www.scribd.com/document/825528439/Sources-of-Early-Assam) [S]). Ten sold in August 2026 weighed 3.69–15.66 g ([CoinArchives](https://www.coinarchives.com/w/results.php?results=100&search=assam) [P]). The kings are an inference from the letters |
+| **Khmer Empire** | **No** | It says no coins have been found at Angkor's sites. [Hendrickson and others 2025](https://link.springer.com/article/10.1007/s41826-025-00108-z) [P] count 56 coins or pieces from Angkor, six of them of the Angkor period, and four Chinese coins of 621–1085 in houses at Preah Khan of Kompong Svay. They don't settle whether these were money. Lustig still has Angkor without money, though with a unit of account ([thesis](https://ses.library.usyd.edu.au/handle/2123/5356) [S]) |
+| **Sibir** | **Leaves out coins** | Adamov 2015 finds a developed use of money there: eastern silver and copper and Russian kopeks, many found at Isker, the capital ([abstract](http://www.gramota.net/materials/3/2015/12-1/1.html) [P]). Another count for Isker is 3 silver and at least 17 copper ([pomnirod.ru](https://pomnirod.ru/materialy-k-statyam/administrativno-territorialnoe-delenie-rossijskoj-imperii/gubernii-rossii/tobolskaya-guberniya/%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8-%D0%BE%D1%87%D0%B5%D1%80%D0%BA%D0%B8-%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8-%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8.-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F5/tyumenskoe-i-sibirskoe-hanstva.html) [S]). Others think the coins may be Cossack loot ([Maslyuzhenko](https://zaimka.ru/maslyuzhenko-isker/) [S]) |
+| **Tibetans, 850–1259** | **No, from about 1000** | Gold by weight: below |
+
+_Proposed wording:_
+
+- Kamarupa: "Land was valued in rice, and money was little used in Assam before the 15th century. A few copper coins are thought to be of two kings of the 9th."
+- Khmer Empire: "Few coins have been found at Angkor’s sites, and it isn’t known that they were money there. Most was paid for in kind, and some large sums in silver or gold ingots."
+- Sibir: "Eastern coins and Russian kopeks have been found at its capital. Its northern subjects paid their tribute in sable and other furs."
+- Tibetans: unchanged, but ending at 999.
+
+### Gold was Tibet's money by weight, 11th to 17th century
+
+This gives the dates that section 7 lacked.
+
+- **The units:** the _srang_, a tael of about 37.5 g; the _zho_, a tenth of it, so about 3.75 g (derived); and the _se ba_.
+- **The source:** the _Blue Annals_, written in the 1470s, from older lives of teachers. One reader finds gold _srang_ paid for goods and services in it from the 11th century to the 15th ([tibetancoins.com](http://www.tibetancoins.com/Background.html) [S]; the page would not load).
+- **Set prices in gold:** Rwa Lotsawa charged one _srang_ for one teaching and one _zho_ each for seven others ([ch. 4](https://www.wisdomlib.org/buddhism/book/blue-annals/d/doc424983.html) [P]). Another teacher asked ten _srang_ for a rite ([book 8](https://www.wisdomlib.org/buddhism/book/blue-annals/d/doc424987.html) [S]).
+- **Goods too:** a man bought about a hundred sheep on their way to slaughter at one gold _zho_ each ([ch. 2](https://www.himalayanart.org/search/set.cfm?setID=2070) [S]). He had met Atiśa at Nyethang, so this is the mid-11th century (inference). It is a saint's life, so not a safe price.
+- **Silver as well,** at times: one and a half silver _srang_ to a diviner, about 1200 ([book 15](https://www.wisdomlib.org/buddhism/book/blue-annals/d/doc425210.html) [S]; the date is an inference).
+- **To 1650:** stamped gold pieces of 19–32 _se ba_, by region, were taken in tax (section 7).
+
+_Proposal:_ gold by weight, `XAU`, dotted: `['h:Tibetans', 1000, 1259, true]` and `['h:Tibet', 1363, 1649, true]`. It needs no value and no new currency. Dotted, as grain and barter did most of the daily work. The years 1260–1362 are the Yuan's on the map.
+
+- **What it rests on:** religious lives, so gifts and fees more than markets. A price or a land sale in gold from a document would settle it.
+
+### Leads, not proposals
+
+- **Tibetan Dunhuang, 786–848, counted in _srang_ of copper** (_dmar_). A monastery's register sets one _srang_ at 3.2–3.52 _khal_ of barley, and Takeuchi guesses it was worth about 1,000 copper cash ([BD09637](https://www.jstage.jst.go.jp/article/ilcaajaas/2025/109/2025_89/_pdf/-char/en) [S]; the site refuses tools, so read it by hand). Coins themselves had nearly gone, and payment was in grain or cloth ([Hansen](https://history.yale.edu/sites/default/files/files/VH%20BAI%20paper%2009.pdf) [S]). It is one oasis of a very large empire, so nothing was proposed here; **section 25 changes that.**
+- **Kimek-Kipchaks,** the largest blank but for the Xiongnu: silver coins turn up on the Irtysh ([Kazinform](https://www.inform.kz/ru/uchenye-priveli-dokazatel-stva-o-suschestvovanii-kimakskoy-gosudarstvennosti-u-berega-irtysha-v-pavlodarskoy-oblasti_a3867502) [S]), but no source read says what they were used for.
+- **Yenisei Kyrgyz:** Chinese coins there are counted in section 18.
+
+## 18. Thirteenth pass (2026-12-28): the Dzungars, Takrur, the Tarim and Ethiopia
+
+### The Dzungars had money in their southern towns
+
+Section 6 has the Dzungars under Mongolia, with no currency of their own. That is right for the steppe, not for the Tarim towns they ruled.
+
+- **The coin:** a thick red copper piece without a hole, the _pul_, struck at Yarkand in the names of Tsewang Rabtan and Galdan Tseren. Two in catalogues weigh 7.37 and 6.98 g ([Numista](https://en.numista.com/catalogue/dzungar_khanate-1.html) [S]), one at auction 8.35 g ([CNG](https://auctions.cngcoins.com/lots/view/4-C0RDQV/khans-of-dzungar-galdan-tseren-galdan-cheren-1727-1745-cu-pul-17mm-835-g-12h-yarkand-mint-undated-issue-vf) [S]). The rule was 2 _qian_, about 7.5 g (derived).
+- **Its value:** 50 _pul_ made a _tenge_, and a _tenge_ was worth a tael of silver. A Qing encyclopedia says so of the old coins of Yarkand, Kashgar and Khotan ([quoted at Sohu](https://www.sohu.com/a/591262051_121124789) [S]), and General Zhaohui reported the same rate to the throne in 1759 ([Xinjiang library](https://librarydata.cn/metainfo?metaID=320020020210000074) [S]). A Qing history journal repeats it from a Manchu dictionary ([_Qing History_ 2021, no. 1](http://iqh.ruc.edu.cn/old/docs/2021-10/c03afce874d64622a6f57b24cc27fa7d.pdf) [S]; the page would not load).
+- **In silver:** about 37.3 g to the _tenge_, so 0.75 g to the _pul_ (derived).
+- **Weak point:** the rate is from the year of the Qing conquest, and it soon fell: 70 to the tael in 1760, 100 in 1761 ([Shaanxi library](https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html) [S]), for the new coins. Nothing was read for earlier years.
+
+_Proposal:_ carry the Yarkand _pul_ of section 9 on: it is the same coin under new rulers, struck at the same mint. `['h:Dzungar Khanate', 1700, 1756, true]`, valued in silver at 1759, 50 to the tael, tier D. For the khanate before, Schuster's 20–32 to a silver _tanga_ is all there is. Dotted, as the coin was the southern towns', and the map has no border for them. Sources differ on the first year: 1697 (Numista) or after Yarkand was taken in 1700.
+
+- **Names:** the land is in today's Xinjiang, so the name and place need the cultural-sensitivity review before it is built.
+
+### Takrur: cloth, copper rings, salt and sorghum
+
+- Al-Bakri, 1068, on Silla, a town on the Senegal: its people used sorghum, salt, copper rings and lengths of fine cotton called _shakkiyyat_ for money ([Oxford Research Encyclopedia](https://res.cloudinary.com/g9axjoes/image/upload/v1790797019/ORE_Benjamin_Textiles_article.pdf) [S]).
+- **Which state:** he makes Silla a kingdom of its own. Modern scholars see a city-state that depended on its neighbours, and Takrur later eclipsed it ([Silla](<https://en.wikipedia.org/wiki/Silla_(Senegal_River_Valley)>) [S]). A coin dealer's page puts it "in Takrur". The map has no Silla.
+- **It corrects section 3 a little:** I had said that cloth and copper as money were attested only later, for Mali. They are attested in 1068, but not for Ghana itself.
+
+_Proposal:_ a new currency, cotton cloth (_shakkiyya_), `['h:Takrur', 1040, 1138, true]`. No size or price was read, so no value. Kanem's cloth (section 10) is a different cloth, three centuries later and far to the east.
+
+### The Tarim: the _muli_ of Kroraina
+
+Kroraina (Shanshan) lay on the south-east side of the Taklamakan desert, from Niya to Loulan near Lop Nur, in today's Xinjiang.
+
+- **A true unit of account.** Documents of the 3rd and 4th centuries from Niya price things in _muli_: a camel at 42, a girl at 45, land at 10, a three-year-old horse at 30 ([Burrow's translations](https://depts.washington.edu/silkroad/texts/niyadocts.html) [S]), a rug at 10 (no. 222).
+- **Its worth in grain:** one _muli_ was one _milima_ of grain, that is 20 _khi_ (Burrow, 1940, writes "corn" in the old British sense; it is not maize). Burrow works this out from the sums in no. 210 ([IDP](https://idp.bl.uk/references/Burrow_1940/?page=7) [P]).
+- **Beside it:** bolts of silk (41 paid for a woman, no. 3), and 8,000 _maṣa_ for a camel at Khotan, perhaps about 320, which were probably Chinese copper coins ([Høisæter 2023](https://www.cambridge.org/core/journals/journal-of-global-history/article/islands-in-a-sea-of-sand-the-role-of-tarim-basin-polities-in-global-trade-during-late-antiquity/CE661739139C242B9E18D432AC519236) [P]).
+
+_Proposal, low:_ a new currency, the _muli_, `['h:Protectorate of the Western Regions', 306, 350, true]`. It is one kingdom of several in a wide area, the map leaves the state out for 224–305, and a value needs the price of grain. The stronger case may be Chinese coin (`X-CNW`) across the Tarim from 117: see Wang 2004 (section 16, no. 11).
+
+### Ethiopia, 1272–1519, and Ifat
+
+- **Ethiopia was mostly barter.** Al-Umari, in the 1340s: most people traded sheep, cows and grain for goods ([National Museum guide](https://www.soleb.com/pdf/addis-ababa/addis-ababa-english.pdf), p. 56 [P]). This is the time before the salt bars of `X-ETS`, 1520.
+- **Iron needles as money.** In four Muslim lands on the border, Dawaro, Arababni, Sharkha and Hadya, people paid in _hakuna_, iron pieces like long needles (the same). A good cow was 5,000 and a good sheep 3,000 (the same guide [S]). Some of the 14th century may have been dug up at Nora ([The Sultanates of Medieval Ethiopia](https://shs.hal.science/halshs-02505420/document) [S]; the site stopped the tool, so read it by hand). None of the four is on the map by name.
+- **Ifat used gold and silver coin** (al-Umari). The sultanates struck none and used Egyptian silver dirhams (the same chapter [S]). A Yemeni manual of the late 13th century also has merchants there with Egyptian dirhams and iron needles (guide, p. 56).
+
+_Proposal:_ the Mamluk dinar, `['h:Ifat Sultanate', 1285, 1414, true]`. The gold being Egyptian is an inference from the silver. The Egyptian dirham would fit better, but isn't in the app.
+
+_Note, for `h:Ethiopian Empire`, 1272–1519:_ "Most trade was by barter, in sheep, cattle and grain. In some Muslim lands on its border, iron needles served as money."
+
+### The Xiongnu: a note is now possible
+
+Chinese _wuzhu_ coins turn up in Xiongnu graves in Tuva sewn on belts, with cowries, bells and pendants ([_The Silk Road_ 16](https://edspace.american.edu/silkroadjournal/v16_2018_kulinovskaya_leus/) [S]). So they had the coins, and wore them. It is the largest blank on the map.
+
+_Note, for `h:Xiongnu`, 208 BCE – 153 CE:_ "No money of its own is known. Chinese coins are found in graves, worn on belts as ornaments."
+
+### Yenisei Kyrgyz: the coins are real, their use isn't known
+
+Counts by Kiselev and Lubo-Lesnichenko: 64 Chinese coins from before 840 in the Minusinsk Basin, and 237 from after ([1978 volume](http://kronk.spb.ru/library/1978-m-ppko-06.htm), pp. 139–140 [S]; the page would not load). The author takes them as a sign of contact with China, not as money. Hold.
+
+### Looked at and left
+
+- **Khazaria before 800:** gold solidi and silver drachms are found there ([Mukhamadiev](http://s155239215.onlinehome.us/turkic/btn_Coins/Mukhamadiev/MukhamadievKhazarCoinsEn.htm) [S]), but as with the Avars, finds don't show that they were spent.
+
+## 19. Fourteenth pass (2026-12-28): Qocho's cotton, the Tarim's coins, the Karakhanids
+
+### Qocho: official cotton cloth was money (new currency)
+
+The strongest find of this pass. The map has silk there to 1000 and nothing for 1001–1138.
+
+- **Two kinds of cotton cloth passed as money** among the Uyghurs of Turfan: _böz_, plain cotton, and _kuanpu_, "official cloth", from the Chinese _guanbu_.
+- **Prices in it:** a jar (_küp_) of new wine at 390 _kuanpu_, and two jars of another wine at 320. A Manichaean decree sets aside 4,124 _kuanpu_ for tax. These are of the West Uyghur kingdom, 9th–12th century ([Vér 2021](https://real.mtak.hu/153338/1/1588-2667-article-p109.pdf), pp. 114–115, 129 [P]). A vineyard at 100 _böz_ is of the Mongol period (pp. 115–116).
+- **Taxes were paid in it** ([Matsui 2005](https://www.scribd.com/document/148686846/Matsui-2005-TransactionsICES-50-67) [S]).
+- **No rate to silver was found.** Vér gives none, and says that comparing prices needs all the sources (p. 115).
+
+_Proposal:_ a new currency, official cotton cloth, `['h:Qocho Kingdom', 1001, 1138, true]`, with no value yet. It should overlap the silk before 1000 too, but the documents are seldom dated closely. Moriyasu's work on the _quanpu_ is the place to look for a value.
+
+### The Tarim, 117–601: Chinese coins (reuse `X-CNW`)
+
+- Chinese copper coins went far beyond China and reached kingdoms such as Khotan. Hoards and moulds found at Kucha and Khotan show that both cast coins of their own ([International Dunhuang Programme](https://idp.bl.uk/discover/learning/the-eastern-silk-roads/articles/economy-and-trade-forms-of-payment/) [S]; the page would not load).
+- Kucha's coins copied the Chinese _wu zhu_, and were probably first made to keep a Chinese-style coinage going after the Han left ([Wang 2004](https://www.academia.edu/4808803/Money_on_the_Silk_Road), abstract [P]). Khotan's own, with Chinese and Kharosthi writing, are of the 1st and early 2nd centuries, so mostly before the map has the state.
+- **Coin was one money of three:** from the fall of the Han to the Tang, people along the road used grain, cloth and coin side by side, now one and now another in front ([Trombert 2013](https://cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/demise-of-silk-on-the-silk-road-textiles-as-money-at-dunhuang-from-the-late-eighth-century-to-the-thirteenth-century/2E0346B41D33084EC677CB0127E20EC8) [S]).
+
+_Proposal:_ `['h:Protectorate of the Western Regions', 117, 601, true]`, dotted for that reason. It is a better use of the area than the _muli_ of section 18, which can wait: that was one kingdom, for a few decades.
+
+### Eastern Karakhanids, 1046–1138: copper dirhams (new currency)
+
+- The Artux hoard, near Kashgar, had 18,000 of their coins ([Biran, _Cahiers d'Asie centrale_](https://journals.openedition.org/asiecentrale/619?lang=en) [S]). So coin was plentiful.
+- By then the dirham was silver in name only. Four of 1044–1080 weigh 4.96–6.45 g: one is billon and three are copper ([Numista](https://en.numista.com/catalogue/eastern_qarakhanid_khaganate-1.html) [S]). Kashgar's early dirhams were good silver and their copper grew ([UNESCO](https://www.scribd.com/document/764549773/silk-road-coinage-and-the-monetary-system) [S]).
+
+_Proposal:_ a new currency, the Karakhanid copper dirham, `['h:Eastern Kara-Khanids', 1046, 1138, true]`. **Don't carry `X-XAH` on:** its silver value would be far too high. No value for the copper coin was found.
+
+### Smaller findings
+
+- **Chalukyas of Badami, 546–756:** gold coins are attributed to them, and a record at Pattadakal names a gold coin, the _gadyana_ ([overview](https://www.indianetzone.com/the_chalukyas_badami) [S]). The sources read are study notes, so the row in the table is **low**. It would extend the Deccan _gadyana_ of section 6.
+- **Uyghur Khaganate, 750–849** (**replaced by section 22**): the Tang bought its horses at a set 40 bolts of silk each, up from 25 ([summary](https://cartographer.substack.com/p/the-collapse-of-the-uyghur-khaganate) [S]). That is a price between two states. What people paid each other in at home isn't known. _Possible note:_ "Its horses were sold to Tang China at a set price in silk, 40 bolts each. What people paid with at home isn’t known."
+- **Nogai Horde, 1450–1580** (**replaced by section 22**): barter prevailed even at Saraichik, its one town, though coins are found there ([Wikipedia](https://en.wikipedia.org/wiki/Saray-J%C3%BCk) [S]). It sold horses and sheep to Moscow by the tens of thousands. _Possible note:_ "Most trade was by barter, in horses and sheep."
+- **Scythia:** they took coin in trade with the Greeks but didn't use it among themselves ([Wikipedia](https://en.m.wikipedia.org/wiki/Scythian_descent_claims) [S]). It agrees with section 12: no currency, and a note is possible.
+- **The Liao before 983:** in the Khitan capital's market people traded with cloth ([Lu](https://www.atlantis-press.com/article/25861150.pdf) [S]). Cloth is a candidate, but the paper gives no date in what was read.
+
+### Names in Xinjiang
+
+Kashgar, Khotan, Kucha, Turfan and Yarkand are all in today's Xinjiang, and the history of the Uyghurs and of Chinese rule there is contested. The review is in section 21.
+
+## 20. Fifteenth pass (2026-12-28): known coins for middle-sized gaps, and Darfur's cloth
+
+### Coins the app has already
+
+| State | Evidence | Proposal |
+| --- | --- | --- |
+| **Saffarids** | Silver dirhams from the Panjshir mines: 3.07 and 3.11 g under Yaʿqub, 874–875 ([Baldwin's](https://www.numisbids.com/n.php?cid=21369&p=sale&sid=795) [S]); others of 2.66–3.82 g ([Numista](https://en.numista.com/catalogue/saffarid_dynasty_section-1.html) [S]) | `X-XAH`, 860–899, solid |
+| **Kushano-Sasanians** | Gold dinars struck at Balkh on the later Kushans' model, in shape, weight and falling purity ([_Iranica_](https://www.iranicaonline.org/articles/kushanshahs-02-coinage/) [S]) | `X-INK`, 260–357, dotted: the purity need not have fallen at the same pace |
+| **Aq Qoyunlu** | Silver tankas of 4.91–5.10 g under Uzun Hasan and Yaʿqub ([Album 16](https://numisbids.com/n.php?cid=13718&p=sale&pg=0&sid=472&so=2) [S]), and 2/5 pieces of about 2 g by the 1490s ([Numista](https://en.numista.com/catalogue/aq_qoyunlu-1.html) [S]). `X-XTT` is 4.78 g by then | `X-XTT`, 1453–1497, dotted. Not before: a "tanka" of 1436 weighs 1.63 g |
+| **Qara Qoyunlu** | A double tanka of 10.09 g, 1467–1468 ([Album 51](https://www.coinarchives.com/w/results.php?results=100&search=tabriz) [S]) | `X-XTT`, 1440–1467, dotted. One coin, so look for more |
+| **White Horde** | Silver from Sighnaq in the khans' own names: 1.61 g in 1367–8 and 1.29 g in 1373–4 ([auction 53](https://rarecoins.ru/aukciony/internet-aukcion-n53/dopetrovskaya_rys.html) [S]). `X-XGH` is about 1.4 g | `X-XGH`, 1367–1377, dotted: a mint on the Syr Darya, in a state of herders |
+| **Himyar after its own coins** | Yemen used mostly foreign coins, Roman and Aksumite ([Bates](https://www.academia.edu/84439376/The_Coinage_of_Yemen_under_the_Caliphs) [S]). One hoard there held 538 gold coins of a single Aksumite king of the 5th century ([Ebana](https://en.wikipedia.org/wiki/Ebana) [S]) | `X-ETA`, 400–533, dotted. The app gives it Yemen already |
+| **Seljuks after Sanjar** | Dinars went on under Tughril III, 3.28 g ([Numista](https://en.numista.com/catalogue/seljuq_dynasty_section-1.html) [S]). In the east they were by then very pale gold, some nearly all silver ([CoinArchives](https://www.coinarchives.com/w/results.php?search=GREAT+SELJUQ&s=0) [S]) | `X-XAD`, 1158–1194, dotted, **low**: the value would be far too high in Khurasan |
+
+### Scandinavia, about 500–550: gold by weight
+
+The Migration Period is the north's age of gold. Two finds of gold "payment rings" in south-west Norway are sets of weights, made to the _eyrir_, which was the Roman ounce of 27.29 g ([_Antiquaries Journal_](https://www.cambridge.org/core/journals/antiquaries-journal/article/abs/two-aurar-of-gold-contributions-to-the-weight-history-of-the-migration-period/359D2D4F4797E5E8C293E5675FC1DB72) [S]). Gold coin stopped coming in the mid-6th century ([Kilger](https://www.diva-portal.org/smash/get/diva2:550772/FULLTEXT01.pdf) [S]).
+
+- **Limit:** it paid compensation and bride-price more than trade ([_Medieval Archaeology_ 61](https://www.tandfonline.com/doi/full/10.1080/00766097.2017.1374096) [S]).
+
+_Proposal:_ `XAU`, `['h:Scandinavian minor kingdoms', 500, 550, true]`. Silver by weight is drawn there from 960.
+
+### Darfur: cotton cloth, with tin rings for small change (new currency)
+
+m0 lists it among money the catalogue lacks. There is now enough for a proposal.
+
+- **Cloth:** strips of cotton (_toukkiyéh_, _takiya_) were the money of the Fur sultanate ([Darfur in the Age of Stone Architecture](https://dokumen.pub/darfur-sudan-in-the-age-of-stone-architecture-c-ad-1000-1750-problems-in-historical-reconstruction-9781841712857-9781407323879.html) [S]).
+- **Tin rings** (_tarneih_) bought daily needs at El Fasher ([al-Tunisi](https://dokumen.pub/in-darfur-an-account-of-the-sultanate-and-its-people-9781479804450.html), there 1803–11; Browne, there 1793–96, on their size [S]).
+- **Value:** four _toukkiyéh_ to the Spanish dollar, from al-Tunisi, already quoted in m0 for `X-XSD`. So a quarter of a dollar, about 6 g of silver (derived).
+
+_Proposal:_ `['h:Sultanate of Darfur', 1793, 1876, true]`, valued at 1803–1811, tier D. The years before Browne have no witness.
+
+### First Bulgarian Empire, 682–899: a note is possible
+
+- It struck no coins of its own, and Byzantine ones are few there before the mid-10th century ([Browning](https://macedonia.kroraina.com/en/rbbb/rbbb_1_6.htm) [S]). Coins of the 8th and early 9th centuries came mostly through war ([congress paper](https://www.academia.edu/854239/_Byzantine_coin_circulation_in_early_medieval_Bulgaria_mid_8th_early_9th_c_PROCEEDINGS_OF_THE_22ND_INTERNATIONAL_CONGRESS_OF_BYZANTINE_STUDIES_SOFIA_22_27_AUGUST_2011_30_31) [S]).
+- **Newer work goes further:** exchange was a mix of coin and kind, and how much of each is argued over ([review, 2024](https://www.uni-muenster.de/Ejournals/index.php/byzrev/article/download/5887/5999/15690) [S]). So don't write "no money".
+
+_Possible note:_ "It struck no coins of its own. Byzantine coins are found, but few before the 10th century."
+
+### Looked at and left
+
+- **The Goths, 207–382:** they used Roman denarii, mostly old ones of the 1st and 2nd centuries, and made thousands of copies ([_Cherniakhiv Culture Perspective_](https://www.researchgate.net/publication/387139088_Roman_Coins_in_the_Northern_Black_Sea_Littoral_Region_the_Cherniakhiv_Culture_Perspective) [S]). `X-XRD` can't stand for them: it follows Rome's own coin, which was nearly worthless by then.
+- **Cholas:** still two readings of the _kasu_, half a _kalanju_ of gold or a copper coin. Section 5 stands.
+
+## 21. Sensitivity review (2026-12-28)
+
+Asked for by the user. Done by the brief of the project's cultural-sensitivity reviewer, in this session and not by that agent. The rows and evidence are in [docs/sensitivities.md](../../sensitivities.md). **The user accepted the six proposed wordings on 2026-12-28.** The label is not changed on the map yet.
+
+| Subject | Severity | Finding | Proposed |
+| --- | --- | --- | --- |
+| **"Protectorate of the Western Regions", 117–601** | Medium, **live now** | The label says that the Tarim was a Chinese protectorate for five centuries. The office lapsed for long spells and had ended by 439. It is China's own reading of the period, and an error of fact for the 6th century | "Tarim Basin (Western Regions)" |
+| **Money in today's Xinjiang** | High if worded badly | "Xinjiang" and "East Turkestan" are each refused by one side | States and towns of the time, and "Tarim Basin". "Xinjiang" only to say where a place is today. Name the pul after its mint, Yarkand, not "Altishahr" |
+| **Chinese coins in the Tarim** | Medium | A reader could take the coins as proof of rule, as China's white paper does with the Karakhanids' | "Chinese coins were used beside grain and cloth." Say nothing of rule |
+| **The end of the Dzungars' coin, 1756** | Medium | "Withdrawn after the conquest" hides who acted and that most of the people died | "It ended with the Qing conquest of 1755–59, in which most of the Dzungars were killed or died of smallpox." |
+| **Gold in Tibet, 1363–1649** | Low | China claims jurisdiction for these years, and the exiled administration denies it | Dotted, no word on status, as was settled for Tibet's later money |
+| **Moscow's rouble in Kazan, 1440–1551** | Low | It could read as Russian rule before 1552 | Dotted, with a line that coins crossed the border |
+| **Kazakh sheep** | Low | The sources say "Kirghiz"; the law's blood-prices rate a woman at half a man | "Kazakh"; prices of goods only |
+| **Prices of people** (sections 9, 18) | Medium | The Niya and Turfan prices include a girl and slaves | Use camels, horses, land and rugs as the examples in the app |
+
+**Checked, nothing to change:**
+
+- **Qocho and the Karakhanids** as state names: both are the usual ones in English. The Chinese name for Qocho is Gaochang, which search should find.
+- **Uyghur Khaganate:** the usual name. Don't say that it is, or isn't, the origin of today's Uyghurs: that is argued over too.
+- **Aksum, Takrur, Ifat, Darfur, the Khmer Empire, Kamarupa, the Rashtrakutas, Qoyunlu:** no dispute found over these names or their money in what was read. They were not searched one by one.
+- **Words to avoid** in notes on goods used as money: "primitive", "backward", "moneyless" as a judgement. Several of the sources use them.
+
+**Limits:** the positions of the Mongolian, Kalmyk and Tatar public bodies were not looked for, and no law was checked for these rows.
+
+## 22. Sixteenth pass (2026-12-28): better sources for two weak notes
+
+### Uyghur Khaganate, 758–839: silk (reuse `X-XSK`)
+
+**This corrects section 19,** which said that what people paid with at home isn't known.
+
+- **Silk was money inside the khaganate too:** "Both the silk and horses became a kind of currency within Uighur society" ([Mackerras 2000](https://dergipark.org.tr/en/download/article-file/3797515), p. 104 of the reprint [P]). Either could be traded for other goods.
+- **Dates:** the yearly trade began after the Qianyuan period (758–760), and the state fell in 840 (pp. 94, 102). The price was 40 pieces a horse, by the _Old History of the Tang_ (p. 102).
+- **Coin:** Uyghur lenders in Chang'an reckoned debts in strings of cash (p. 104). That was in China, so it is no reason to draw Chinese coins on the steppe.
+
+_Proposal:_ `['h:Uyghur Khaganate', 758, 839, true]`, medium. Dotted, as horses did the same work and one author says so. The app's silk has values for 773–838, but they are prices in China.
+
+### Nogai Horde: a better note, still no currency
+
+- **Livestock was the usual measure.** Trepavlov finds that money was well known there, but that sums were more often put in livestock. One sheep was reckoned at a little over 4 kopecks ([_Istoriya Nogaiskoi Ordy_](https://coollib.cc/b/568918-vadim-vintserovich-trepavlov-istoriya-nogayskoy-ordyi/read) [S]).
+- **Coin was scarce,** most of all among ordinary people, and taxes were taken wholly in kind ([the same book](https://fb2.top/istoriya-nogayskoy-ordy-662897/read/part-5) [S]). Nearly all the travellers said there was no money at all.
+- **"Barter" is too strong.** An English merchant of 1557 wrote that they used no money. Trepavlov takes him to mean only that they wanted goods for their goods, and in 1557–58 their ruler asked Moscow for money as well as wares ([Trepavlov 2000](https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf) [P]).
+- **Horses:** at least 1.5–2 roubles each in the first half of the 16th century (the same [P]).
+
+_Possible note:_ "Money was scarce here. Sums were more often reckoned in livestock." It replaces section 19's. The rouble (`X-RUM`) isn't proposed: what was read is about trade with Moscow. The year of the 4-kopeck sheep has to be read in the book.
+
+### Kazakh Khanate, 1600–1699: Bukharan silver in the towns (reuse `X-XSH`)
+
+- Burnasheva, the main authority, has the silver tangas of Bukhara's Janid khans in circulation in the southern towns in the last quarter of the 17th century ([thesis at Kazneb](https://kazneb.kz/FileStore/dataFiles/2c/83/1562280/content/full.pdf) [S]).
+- Hoards of them are known from Otrar and Turkestan. Coins of Imamquli Khan are in almost all the Janid hoards ([Kazakhstanskaya Pravda 2024](https://kazpravda.kz/n/malenkie-kusochki-medi-i-serebra-hranyat-tayny/) [P]). He reigned 1611–1642 (from general knowledge: check).
+- **Copper was the everyday money.** Over 2,000 copper coins have been found at Otrar (the same [P]), and Turkestan's own mint struck mostly copper ([Kazakhstanskaya Pravda](https://kazpravda.kz/n/monety-rasskazhut/) [S]). Silver was dear and kept for large purchases ([exk.kz](https://exk.kz/news/468/uchienyi-moniety-s-kultobie-prolivaiut-sviet-na-spietsifiku-torghovli-v-kazakhskoi-stiepi) [S]).
+
+_Proposal:_ `['h:Kazakh Khanate', 1600, 1699, true]`, medium. Dotted, for the towns only. The start is an inference, from the Janids' coming to power in 1599. The towns' own copper would be a new currency, and no rate to silver was found. Before 1600: Turkestan's copper of the 16th century is known, but which years the khans held the town was not looked for.
+
+### Found, but not ready to draw
+
+- **Mali, 1337–1351:** al-Umari, writing in 1337–38, says all business inside Mali was done in cowries, which merchants brought in at a good profit (quoted at [Historum](https://historum.com/t/how-did-cowrie-shell-currency-work-in-african-kingdoms.192545/) [S]; read it in Levtzion and Hopkins's _Corpus_). The app starts `X-MLC` in 1352, with Ibn Battuta. An earlier start means changing the currency's first year, and there is no value before 1352.
+- **Astrakhan Khanate, 1468–1555:** its town had the only mint in the region in the mid to late 15th century, and tamga coins of Sayyid-Ibrahim are dated after 1481. But money had largely stopped circulating on the lower Volga by the second quarter of the century, and most of the mint's coins went to the middle Volga ([Zaitsev, ch. 1](https://history.wikireading.ru/hAB7DTHnk1) [P]). The Golden Horde's `X-XGH` ends in 1410 in the app, so it can't be drawn here as it stands.
+- **The Liao, 911–982:** the date missing in section 19 is found. Hu Qiao saw cloth used instead of coin in the Supreme Capital's markets between 947 and 949 ([Wittfogel and Feng 1949](http://www.charm.ru/coins/china/liao-history.shtml), p. 181 [S]). The kind of cloth isn't given in what was read, so don't use `X-XSK`, which is silk.
+- **Qocho's official cloth:** a damaged contract sells about 7 _şığ_ of land for some 3,250 _kuanpu_ ([Aizizi 2022](https://cdn.istanbul.edu.tr/file/JTA6CLJ8T5/223D0D9C82A447ACA6E10E128B955F7D), pp. 34–35 [P]). It confirms the cloth as money, but gives no rate to silver.
+- **The Göktürks:** only their sale of horses to China for silk was found. That is trade between states, so nothing is proposed.
+
+**Would not open:** charm.ru (it redirects in a loop) and Trombert's article (paywall).
+
+## 23. Seventeenth pass (2026-12-28): the largest gaps again
+
+Ranked by area times years from 500 BCE to 1799, 29.2% of the map's states still have neither a currency nor a proposed one after section 22 (derived; some have a note). The steppe and Tibet lead. These were the gaps where a coin seemed likeliest.
+
+### Chagatai Khanate, 1294–1317: Masud Beg's dirham (new currency, with a value)
+
+- **A reform in 670 AH (1271–72):** the governor Masud Beg banned the old silvered copper dirhams, ended gold dinars and had good silver struck in many cities ([UNESCO, _History of Civilizations of Central Asia_ IV](https://www.scribd.com/document/695827084/History-of-Civilization-of-Central-Asia-Vol-IV) [S]).
+- **One standard for all the mints:** 2.1 g, about 80% silver (the same [S]). That is about 1.7 g of silver (derived: 2.1 × 0.80 = 1.68). Single coins of the time weigh 1.93 g and 2.21 g ([Numista](https://en.numista.com/catalogue/mongol-empire-1.html) [S]).
+- **Where:** first Otrar, Talas and Khujand, and from 1281–82 Transoxania, Ferghana, Almaliq and Kashgar ([_Chronica_, Szeged](https://acta.bibl.u-szeged.hu/37430/1/chronica_007_008.pdf) [S]).
+- **The end:** Kebek's new silver, already in the app as `X-XKB` from 1318.
+
+_Proposal:_ a new currency, Masud Beg's dirham, `['h:Chagatai Khanate', 1294, 1317, true]`, tier D, high. Dotted like `X-XKB`, as most of the land was steppe. The map has the khanate only from 1294; the coin itself starts in 1271. This is the volume that point 8 of section 16 was looking for, but read as extracts only: the copies would not open.
+
+### Eastern Wu, 222–235: Chinese coins (reuse `X-CNW`)
+
+- Tax registers from Changsha of 235–236 put a tenant's dues at 1.2 _hu_ of rice, 2 _chi_ of cloth and 70 coins a _mu_ ([Orient Ink](https://orientink.substack.com/p/how-harsh-was-life-for-ordinary-people) [S]; [Chen and others 2024](https://pdf.hanspub.org/ojhs2024124_63020548.pdf) also lists rice, coin and cloth [S]). So coin was in use before Wu cast its own in 236.
+
+_Proposal:_ `['h:Eastern Wu', 222, 235, true]`, medium: one row, 222–246, with what the app has. The start is an inference, from the Han coins still about. The years after 246 stay blank.
+
+### Funj Sultanate, 1507–1698: gold by weight (reuse `XAU`)
+
+- The king held the gold supply, and gold was the state's main currency ([Wikipedia](https://en.wikipedia.org/wiki/Funj_Sultanate), from Lapidus, no page [P]). Coins were rare in the markets until the 18th century (the same).
+- Set amounts of gold, grain, iron, cloth and salt had known values, mostly in local trade (the same, with no clear source). Ruffini also has grain, iron and salt as local currencies ([_Medieval Nubia_](https://www.scribd.com/document/755148503/Medieval-Nubia-A-Social-and-Economic-History-Giovanni-R-Ruffini-1-2012-Oxford-University-Press-97) [S]).
+
+_Proposal:_ `['h:Funj Sultanate', 1507, 1698, true]`, **low** until a historian of Sinnar is read. It meets the Spanish dollar the app has from 1699. This changes section 7's reading, "no coins, or none for general use", only by adding the gold.
+
+### Mongol states before the Qing: a possible note
+
+Northern Yuan, Tümed, Khalkha and Four Oirats, 1375–1699.
+
+- The Mongol-Oirat code of 1640 sets its fines in livestock, often by nines ([translation](https://orca.cardiff.ac.uk/id/eprint/118203/1/Taupier.pdf) [S]).
+- Chinese silver by weight served as money only from the later 17th century, under the Qing. When it was short, brick tea, sheep and silk took its place ([_Religions_ 8 (2017)](https://www.mdpi.com/2077-1444/8/11/240) [S]).
+
+_Possible note:_ "It struck no coins. Fines were set in livestock, often by nines." A fine is not a price, so this alone is no ground for a currency. **Section 24 has since found prices.** The code covers the Khalkha and Oirats of 1640, not the Northern Yuan of 1375.
+
+### Looked at and left
+
+- **Khazaria, 630–799 and 966–979:** nothing new. Its own dirhams, with "Land of the Khazars" or "Moses" on them, are of 837/8 only ([Green](https://www.caitlingreen.org/2015/03/some-imitation-islamic-coins.html) [S]), inside the years the app already dots.
+- **Alodia:** nothing on what its people paid with. A 10th-century envoy says that beyond the second cataract dinars and dirhams were of no use, but that is in Makuria ([Ruffini](https://www.scribd.com/document/755148503/Medieval-Nubia-A-Social-and-Economic-History-Giovanni-R-Ruffini-1-2012-Oxford-University-Press-97) [S]). A glass weight was found at Soba ([Open Book Publishers](https://books.openbookpublishers.com/10.11647/obp.0391.06.pdf) [S]). Both too thin for a currency or a note.
+- **Türgesh:** the proposal of section 6 stands (716–749). Before 716 no coin of theirs was found.
+- **Chagatai Khanate after 1370:** not looked into. In those years the map's state is the eastern half.
+
+## 24. Eighteenth pass (2026-12-28): what livestock was worth among the Mongols
+
+Asked for by the user. **There was a standard unit, and it can be given a value in silver.**
+
+### Animal against animal: the _bodo_
+
+The _bodo_ is one head of large livestock, used to add up herds of mixed animals. A Russian ethnologist calls it an economic and financial term, a universal equivalent, whose size changed over the centuries ([abstract](https://iea-ras.academia.edu/Departments/Center_of_Asia_and_Pacific_Researches/Documents) [S]).
+
+| Source | 1 _bodo_ is | Camel |
+| --- | --- | --- |
+| Notes to the _Khalkha Jirum_, the Khalkha laws from 1709 ([vostlit](https://www.vostlit.info/Texts/Dokumenty/Mongol/Chalcha_Girum/primtext1.phtml), note 25 [P]) | 1 horse, 1 cow or 5 sheep | 2 |
+| Notes to the Mongol-Oirat code of 1640 ([vostlit](https://www.vostlit.info/Texts/Dokumenty/Mongol/Ojrat_ulozenie_1640/primtext.phtml), note 72 [S]) | the same | 2 |
+| Murzaev 1952 ([quoted here](https://imtw.ru/topic/24625-imperiya-chingis-hana/) [S]) | 1 horse, 1 cow, 7 sheep or 14 goats | 2 |
+| [Great Russian Encyclopedia](https://bigenc.ru/c/bod-104a08) [S] | 1 horse, 1 cow, 5–7 sheep or 7–10 goats | 1.5–2 |
+| 20th-century Mongolia ([FAO](https://www.fao.org/4/y8344e/y8344e0e.htm) [S]) | 1 horse, 1 cow, 7 sheep or 10 goats | 1.5 |
+
+- **The older figure is 5 sheep, the modern one 7.** Use 5 before 1800.
+- **A caution:** the 5 is the modern editors' explanation, not a line of the laws. The _Jirum_ has a table of its own for swapping one kind for another (note 48), which the page leaves out.
+- **Fines:** a "nine" was usually 4 _bodo_ and 5 sheep, and a "five" 2 _bodo_ and 3 sheep (notes 24 and 27). So a nine was worth 5 _bodo_ (derived: 4 + 5/5).
+
+### A horse in silver
+
+A tael is taken as 37.3 g, as in section 14. Averages and grams are derived.
+
+| Year | Where | Silver a horse | Source |
+| --- | --- | --- | --- |
+| 1571 | Deshengpu, the Tümed's market | 7.7 taels, 287 g (1,370 horses for 10,545 taels) | [_The Precious Summary_](https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html), from Serruys [S] |
+| 1571 | Xinping | 5.9 taels, 219 g (726 for 4,253) | [article on Datong](https://blog.sina.com.cn/s/blog_5e317b050102yvko.html) [S] |
+| 1575 | Xuanfu, Datong and Shanxi, set rates | 6.7, 7.0 and 6.7 taels | [article on the markets](https://www.sohu.com/a/333749535_488127) [S] |
+| 1612 | the same three | 5.1, 6.5 and 6.7 taels, 192–249 g | the same [S] |
+| 1763 | Mongolia, bought by the state | 6 taels, against a price of 8; a camel 15 | [Bawden 1968](http://www.battle-of-qurman.com.cn/literature/Bawden-AH-1968.pdf), a note citing Nasanbaljir [S] |
+| 1805 | Urga, rates for paying debts | 6 taels, 224 g | [Lai 2014](https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf), p. 35 [P] |
+| 1821 | a merchant's book | 8 taels, 298 g (a gelding) | the same, p. 45 [P] |
+
+- **The Ming prices were partly nominal.** The best horses were rated at 12 taels, the middling at 10 and the poor at 8, but paid in goods really worth a little over 8, 7 and 6 (from a [page no longer up](http://www.qinghistory.cn/wszl/xlxh/2005-10-18/28506.shtml) [S]). So treat the figures as prices in goods, reckoned in silver.
+- **Not used:** the 3 taels a horse at which the Qing let fines be paid from 1738 ([Renmin University](http://iqh.ruc.edu.cn/old/qdbjmzyj/bj_wxkb/1746119068314d86afce4e0249e04e9c.htm) [S]). That is a commuted fine, about half of any price.
+
+### A sheep in silver, and a check on the 5
+
+- **1805:** a wether 1.2 taels, a ewe 0.6, a goat 0.4 (Lai, p. 35 [P]). A horse was then **exactly 5 wethers** (derived: 6 / 1.2), or 10 ewes.
+- **1821:** a large sheep 1.5 taels, so a horse was 5.3 (derived). In 1763 a sheep was also about 1.5 taels (Lai, pp. 44–45 [P]).
+- So the 5 of the notes is borne out by two real accounts, though later ones. No price of a sheep was found for the 16th or 17th century. At a fifth of a horse it would be about 1.5 taels in 1571 (derived).
+- **Tea and cloth, 1805:** a brick of tea 0.3 tael, a bolt of woollen cloth 1 tael (Lai, p. 35 [P]). So a wether was 4 bricks (derived). Other sources say a brick was worth a sheep ([_Asian Ethnology_](https://asianethnology.org/article/149747-tea-practices-in-mongolia-a-field-of-female-power-and-gendered-meanings.pdf) [S]), with no year. Bricks came in several sizes, so don't use tea as the measure.
+
+### The Kalmyks differ
+
+A son of Khan Ayuka got 450 roubles for 900 sheep, 39 for 39 cows, 23 for 23 horses and 15 for 5 camels ([_Stepnye Vesti_](https://tegrk.ru/archives/235040) [P], from the National Archive of Kalmykia, no year; the other letters are of 1714–17). So a horse was only 2 sheep, and a camel 3 horses (derived). These are sales to Russian buyers. Don't carry the Mongol ratio to the Volga.
+
+### Proposal
+
+A new currency, **"Bodo (head of large livestock)"**, tier D, dotted:
+
+```ts
+'X-NEW-BODO': [
+	['h:Northern Yuan', 1571, 1635, true], // medium
+	['h:Tümed', 1571, 1699, true], // medium
+	['h:Khalkha Mongols', 1636, 1695, true], // medium
+	['h:Dzungar Khanate', 1640, 1699, true], // low
+],
+```
+
+- **Value:** silver, by the horse: 287 g at 1571, 249 g at 1575 (Xuanfu and Shanxi), 192–249 g at 1612, then 224 g at 1805 and 298 g at 1821 as a guide for the years after. Sub-unit: 5 sheep.
+- **For it:** a named unit, in the laws, that people used to reckon unlike animals, with prices at the Mongols' own markets.
+- **Against it:** the prices are at the Chinese border, mostly for horses sold to the state; the ratio is confirmed only for 1805 and 1821; and the laws use it for fines. The user should decide if a unit of reckoning like this belongs beside money. The Kazakh sheep (section 14) raises the same question.
+- **Before 1571:** no price or ratio was found, so section 23's note stands for 1375–1570. The Dzungar row is low: no price was found there.
+- **Leave out** what the laws set for killing or injuring people, as was settled for the Kazakhs.
+
+## 25. Nineteenth pass (2026-12-28): Sri Lanka's gold, the Yuezhi and Tibetan Dunhuang
+
+### Anurādhapura, 853–1017: the gold _kahavanu_ (new currency, with a value)
+
+- **The coin:** the _kahavanu_ weighed one _kalanda_, about 4.45 g ([study of its symbols](https://www.academia.edu/171242524/Symbols_in_Medieval_Gold_Coins_of_Sri_Lanka) [S]; Stephens has [4.4–4.5 g](https://lakdiva.com/coins/stephens/GraemeStephens_LankaCoins.pdf) [P]). There were halves, quarters and eighths.
+- **Fineness:** from 75% gold down to 33%. Type I is generally the finest and type III the basest ([Lakdiva](https://coins.lakdiva.org.lk/medievalgold/kahavanu_omrs.html) [P], by X-ray; one coin of each variety, so not yet a sample). That is about 3.3 g of gold down to 1.5 g (derived: 4.45 × 0.75 and × 0.33).
+- **Use:** inscriptions from Sena II (853–887) on give sums in _kalandas_ of gold. Under Kassapa V (914–923), 8 _kalandas_ bought a field that took one _paya_ of seed ([list of inscriptions](https://sirimunasiha.wordpress.com/about/content-of-pages-ancient-coins-of-sri-lanka/recorded-expenditure-in-gold-coins-7-10-cent-ad/) [S]).
+- **Two cautions.** Codrington says money was scarce, that fines were paid in gold bullion, and that the coin's gold soon fell in fineness ([_Ceylon Coins and Currency_, ch. 3](https://lakdiva.org.lk/codrington/chap03.html) [S]). The German excavators found no coinage at Anuradhapura from the 8th or 9th century to the later 10th (section 6). So before about 950 the _kalanda_ may have been mostly a weight of gold.
+
+_Proposal:_ `['h:Anurādhapura', 853, 1017, true]`, medium, tier D: 3.3 g of gold, and say that later coins held less. Sources start the coin in the late 7th or the 8th century; 853 is where the inscriptions read begin.
+
+- **1–852:** copper filled the middle. Roman coppers and local copies of them passed from the 3rd century to the mid-7th (Stephens [P]). No weight or rate was found, so nothing is proposed.
+- **After 1017:** the Cholas and Polonnaruwa carried the design on in base gold and copper. Not looked into.
+
+### Yuezhi, 127 BCE – 29 CE: tetradrachms after the Greek ones (new currency, with a value for the end)
+
+- After taking Bactria they struck silver tetradrachms of about 16 g and obols of 0.6 g, copying Eucratides and Heliocles ([dissertation, University of Washington](https://digital.lib.washington.edu/server/api/core/bitstreams/770b09a1-5715-4530-aa5c-7351e219bedc/content) [P], from Jongeward and Cribb 2015).
+- **Heraus, early 1st century CE:** tetradrachms of 15–16 g, 80–87% silver, found mainly in Bactria ([MacDowall, _Encyclopaedia Iranica_](https://www.iranicaonline.org/articles/heraus/) [P]). That is 12.0–13.9 g of silver (derived).
+- **Copper followed:** copies of Heliocles in copper are of the first half of the 1st century CE ([Vienna's coins](https://www.academia.edu/39013301/International_Journal_of_Eurasian_Studies) [S]).
+
+_Proposal:_ `['h:Yuezhi', -126, 29, true]`, medium, tier D. Value: about 13 g of silver at 1–29 CE; none before, as no fineness was found for the copies. Dotted, as finds cluster in a few valleys. It follows on from the Bactrian drachm of section 5.
+
+- **Before 127 BCE** the map's Yuezhi are still on the steppe, and nothing was found on what they paid with. That leaves 278 of their 434 years blank (derived).
+
+### Tibetan Empire, 787–848: the _srang_ of _dmar_ (new currency, low)
+
+**This changes section 17,** which proposed nothing because the evidence is from one oasis. More sales turned up, and the app already draws silk over the whole empire on the same oasis's papers.
+
+- **Prices in contracts from Dunhuang:** an ox for 3 _srang_ (PT 1094, in a [translation](https://tianmu.org/good-work-library/bon/law-contracts-and-administration) [S]), another for 3 (P. 1088A, by [Takeuchi 1995, pp. 148–150](https://book.douban.com/annotation/95905673/) [S]), and a third contract, probably for livestock, has 4 ([Takeuchi 1998](https://idp.bl.uk/references/Takeuchi_1998/?page=24) [S]).
+- **Worth:** 3.2–3.52 _khal_ of barley, or by Takeuchi's guess about 1,000 copper coins (section 17).
+- **The metal is disputed.** _Dmar_ means "red", and is taken as copper. The Chinese translation of the same ox contract has "pure silver".
+
+_Proposal:_ `['h:Tibetan Empire', 787, 848, true]`, **low,** tier E. A value would rest on Takeuchi's guess: 1,000 Chinese cash. If it is drawn, reconsider `X-XSK` there: grain and _srang_ were commoner than silk under Tibetan rule (section 9). Leave out the contracts that sell people.
+
+### Kush: still nothing
+
+The _deben_ of Egypt was a weight used to reckon prices, but only a forum post was found saying that Kush used it so. The live note stands.
+
+### Would not open
+
+The Kalmyk institute's journal and the paper on BD09637 (both already in section 16). Takeuchi's book was seen only as quoted by others.
+
+## 26. Twentieth pass (2026-12-28): middle-sized states that struck known coins
+
+The earlier passes went from the largest blank down, so they kept meeting the steppe. Ranking what had never been looked at turned up a run of ordinary coin-issuing states. These are the cheapest areas still to be had.
+
+### Currencies the app has
+
+| State | Evidence | Proposal |
+| --- | --- | --- |
+| **Zayyanids** of Tlemcen | Gold dinars kept to the Almohad 4.6 g: 4.68 g in 1308–18, 4.62 g in 1359–89, then 4.46 g by 1412–24 and 4.28 g in 1542 ([Numista](https://en.numista.com/catalogue/zayyanid_dynasty-1.html), [Zayyanid dinar](https://en.wikipedia.org/wiki/Zayyanid_dinar) [S]). The Hafsids and Marinids on either side struck the same coin | `X-XHF`, 1236–1555, solid. Its name should then take in Tlemcen |
+| **Blue Horde** | On the map this is the western half of the Golden Horde, from the Dnieper to the Urals, in 1363–1384. So the dang is its own coin | `X-XGH`, 1363–1384, solid. After 1384 the shape is a scrap by the Crimea: leave it |
+| **Kidarites** | Drachms of the Sasanian kind in silver, from four or five mints in Gandhara and Swat, passing from Kabul to Taxila ([Vienna](https://data1.geo.univie.ac.at/projects/dasantlitzdesfremden/showcases/showcase4%3Flanguage=en.html); [_Iranica_](https://www.iranicaonline.org/articles/hunnic-coinage/?generate_pdf=1) [S]). 3.2–3.9 g (Numista [S]) | `X-XSN`, 358–450, dotted, as the coins are copies, and north of the Hindu Kush they also struck gold |
+| **Hephthalites** before 474 | They used the drachms of the Persian kings, and copied Peroz's after about 476 ([Kurbanov](https://ibn.idsi.md/sites/default/files/imag_file/The%20hephthalite%20numismatics.pdf) [S]). The app starts them at 474 | `X-XSN`, 410–473, dotted. The earlier years are an inference |
+| **Chauhans** | They took Delhi about 1154, and struck its billon bull-and-horseman coin, about 3.4 g, in their own names to 1192 ([a collector's notes](https://ancient-indian-coins.blogspot.com/2018/05/), [Numista](https://en.numista.com/catalogue/chauhan_dynasty-1.html) [S]) | `X-IND`, 1154–1192, dotted |
+| **Zengids** | A new gold coin, the _dinar amiri_, was struck at Mosul by 1145–46 ([Heidemann 2009](https://www.aai.uni-hamburg.de/voror/personen/heidemann/medien/heidemann-jerusalem-2009-economic-growth.pdf), p. 279 [P]). One of 1194 weighs 4.51 g ([Numista](https://en.numista.com/catalogue/mosul_zengids-1.html) [S]) | `X-XAD`, 1139–1259, dotted. That the Abbasid dinar stands for it is an inference |
+
+**Zengid small money** was copper in the north, and debased "black dirhams". Good silver of 2.80 g came back at Aleppo in 1175 (Heidemann, pp. 282–285 [P]). In southern Syria gold was mostly the _dinar suri_ of two-thirds to four-fifths gold (p. 279), so `X-XAD` is too high there in 1154–1174.
+
+### A slip put right: Kashmir
+
+Section 10 proposed the dinnara on `h:Kashmir`, 855–1343. For 1003–1259 the map also has the valley as **`h:Lohara Dynasty`,** and from 1344 as **`h:Kashmiri Sultanate`,** and both would have stayed blank. The Loharas are Kalhaṇa's own kings, and the sultans kept the system (section 12). So add both: 1003–1259 (high) and 1344–1587 (medium).
+
+### New currencies
+
+- **Rum Seljuk dirham, 1177–1313.** Silver was struck in quantity from Kilij Arslan II, at Konya from 1177–78 ([Wikipedia](https://en.wikipedia.org/wiki/Seljuk_Sultanate_of_R%C3%BBm) [S]). The coin was about 2.9–3.0 g ([Numista](https://en.numista.com/catalogue/rum_sultanate_section-2.html) [S]), until the Mongol ruler Ghazan cut it to 2.16 g in 1297 ([Bendall and Broome 1985](https://www.orientalnumismaticsociety.org/archive/OP_020.pdf), p. 2 [P]). `['h:Sultanate of Rum', 1177, 1313]`, solid, high. Before 1177 there was copper, and Byzantine coin (not looked into).
+- **Saadi dinar, 1556–1659.** Gold of 4.5 g throughout ([Numista](https://en.numista.com/catalogue/morocco_section-1.html) [S]), with silver dirhams of about 1.2–1.3 g. `['h:Saadi Sultanate', 1556, 1659]`, solid, high. It ends where `X-MAM` (1672) nearly begins.
+- **Yemeni light dinar, 957–1138.** The Ziyadids put their name on dinars from 346 AH (957–58), to a standard of two-thirds of a mithqal, 2.83 g ([Oriental Numismatic Society on the Ashmolean's sylloge](http://www.onsnumis.org/news/SICA.shtml) [S]). Coins of 346–349 AH weigh 2.75–2.78 g, and those of the 1030s to 1090s about 2.35–2.5 g (auctions [23](https://www.numisbids.com/n.php?cid=10805&p=sale&sid=384) and [26](https://numisbids.com/n.php?cid=21366&p=sale&sid=795) [S]). `['h:Ziyadid Dynasty', 957, 1138]`, solid, high. The map keeps the name after the dynasty fell; the Najahids and Sulayhids struck the same light coin at Zabid. Before 957 the caliphs' dinars of Sanʿa were about 3.5 g ([_The Coinage of Yemen under the Caliphs_](https://www.academia.edu/84439376/The_Coinage_of_Yemen_under_the_Caliphs) [S]), another standard.
+
+**None of the three has a fineness yet,** so they carry weights but no value.

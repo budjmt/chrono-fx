@@ -105,3 +105,45 @@ X-INK,reuse,Kushan dinara,Eastern Kushans,238,346,0,high,13
 X-NEW-BRASS,new,Brass by weight (Aksum),Kingdom of Axum,1,269,1,medium,13
 X-NEW-RASHTRAKUTA,new,Rashtrakuta dramma,Rashtrakuta Dynasty,756,939,1,medium,13
 X-NEW-SHEEP,new,Sheep (Kazakh steppe),Kazakh Khanate,1700,1847,1,medium,14
+XAU,reuse,Gold by weight,Tibetans,1000,1259,1,medium,17
+XAU,reuse,Gold by weight,Tibet,1363,1649,1,medium,17
+X-EGM,reuse,Ayyubid and Mamluk dinar (mithqal),Ifat Sultanate,1285,1414,1,medium,18
+X-NEW-YARKANDPUL,new,Yarkand pul,Dzungar Khanate,1700,1756,1,high,18
+X-NEW-SHAKKIYYA,new,Cotton cloth (shakkiyya),Takrur,1040,1138,1,medium,18
+X-NEW-MULI,new,Muli (Kroraina),Protectorate of the Western Regions,306,350,1,low,18
+X-CNW,reuse,Chinese cash (wén),Protectorate of the Western Regions,117,601,1,medium,19
+X-NEW-KUANPU,new,Official cotton cloth (kuanpu),Qocho Kingdom,1001,1138,1,high,19
+X-NEW-KARAKHANID,new,Karakhanid copper dirham,Eastern Kara-Khanids,1046,1138,1,medium,19
+X-NEW-GADYANA,new,Deccan gadyana,Chalukya Dynasty,546,756,1,low,19
+X-XAH,reuse,Abbasid dirham,Saffarid Dynasty,860,899,0,high,20
+X-INK,reuse,Kushan dinara,Indo-Sasanian Empire,260,357,1,medium,20
+X-XTT,reuse,Timurid tanga,Aq Qoyunlu,1453,1497,1,medium,20
+X-XTT,reuse,Timurid tanga,Qara Qoyunlu,1440,1467,1,medium,20
+X-XGH,reuse,Golden Horde dang,White Horde,1367,1377,1,medium,20
+XAU,reuse,Gold by weight,Scandinavian minor kingdoms,500,550,1,medium,20
+X-XAD,reuse,Abbasid dinar,Great Seljuk Empire,1158,1194,1,low,20
+X-ETA,reuse,Aksumite gold coin,Himyarite Kingdom,400,533,1,medium,20
+X-NEW-TOUKKIYEH,new,Darfur cotton cloth (toukkiyeh),Sultanate of Darfur,1793,1876,1,medium,20
+X-XSK,reuse,Silk (bolt),Uyghur Khaganate,758,839,1,medium,22
+X-XSH,reuse,Shaybanid and Janid tanga,Kazakh Khanate,1600,1699,1,medium,22
+X-NEW-MASUD,new,Masud Beg's dirham,Chagatai Khanate,1294,1317,1,high,23
+X-CNW,reuse,Chinese cash (wén),Eastern Wu,222,235,1,medium,23
+XAU,reuse,Gold by weight,Funj Sultanate,1507,1698,1,low,23
+X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1571,1635,1,medium,24
+X-NEW-BODO,new,Bodo (head of large livestock),Tümed,1571,1699,1,medium,24
+X-NEW-BODO,new,Bodo (head of large livestock),Khalkha Mongols,1636,1695,1,medium,24
+X-NEW-BODO,new,Bodo (head of large livestock),Dzungar Khanate,1640,1699,1,low,24
+X-NEW-KAHAVANU,new,Gold kahavanu,Anurādhapura,853,1017,1,medium,25
+X-NEW-YUEZHI,new,Yuezhi tetradrachm,Yuezhi,-126,29,1,medium,25
+X-NEW-DMAR,new,Srang of dmar (copper),Tibetan Empire,787,848,1,low,25
+X-XHF,reuse,Hafsid and Marinid dinar,Zayyanid Dynasty,1236,1555,0,high,26
+X-XGH,reuse,Golden Horde dang,Blue Horde,1363,1384,0,high,26
+X-XSN,reuse,Sasanian drachm,Kidarites,358,450,1,high,26
+X-XSN,reuse,Sasanian drachm,Hephthalites,410,473,1,medium,26
+X-IND,reuse,Delhi billon (Dehliwal),Chauhan Dynasty,1154,1192,1,medium,26
+X-XAD,reuse,Abbasid dinar,Zengid Dynasty,1139,1259,1,medium,26
+X-NEW-DINNARA,new,Kashmir dinnara,Lohara Dynasty,1003,1259,0,high,26
+X-NEW-DINNARA,new,Kashmir dinnara,Kashmiri Sultanate,1344,1587,0,medium,26
+X-NEW-RUMDIRHAM,new,Rum Seljuk dirham,Sultanate of Rum,1177,1313,0,high,26
+X-NEW-SAADI,new,Saadi dinar,Saadi Sultanate,1556,1659,0,high,26
+X-NEW-YEMENDINAR,new,Yemeni light dinar,Ziyadid Dynasty,957,1138,0,high,26
