@@ -2399,6 +2399,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Colony of Virginia; printed by W. Rind, A. Purdie and J. Dixon, Williamsburg',
 		via: 'the University of Pittsburgh Library System and the Internet Archive'
 	},
+	// R-086: used under Colonial Williamsburg's terms (D15), as the user decided 2026-12-28. The picture is shown whole and unaltered.
+	'Maryland tobacco bond, 19 December 1744 (Colonial Williamsburg 2020-1)': {
+		image: 'scripts/pictures/originals/maryland-tobacco-bond-1744-colonial-williamsburg.png',
+		page: 'https://emuseum.colonialwilliamsburg.org/objects/107443/1744-maryland-tobacco-bond',
+		license: "Colonial Williamsburg's terms: non-commercial use, unaltered, with credit",
+		licenseUrl: 'https://www.colonialwilliamsburg.org/terms/',
+		author:
+			'Image courtesy of The Colonial Williamsburg Foundation, www.colonialwilliamsburg.com. All rights reserved',
+		via: 'its online collections',
+		use: {
+			basis: 'terms',
+			rationale: 'Shows a real debt in Maryland tobacco, which no freely licensed picture does.'
+		}
+	},
 	'Dues payable in inspectors’ notes, Maryland act of 1763 (Bacon’s Laws, 1765)': {
 		image: 'scripts/pictures/originals/maryland-inspectors-notes-act-1763-bacon-1765.jpg',
 		page: 'https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000075/html/am75--592.html',
@@ -7654,6 +7668,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-MDT': [
+		{
+			file: 'Maryland tobacco bond, 19 December 1744 (Colonial Williamsburg 2020-1)',
+			shape: 'object',
+			trim: false,
+			alt: 'A bond of 19 December 1744, in which Thomas Gittings, a planter of Prince George’s County, promises to pay 1,213 pounds of tobacco'
+		},
 		{
 			file: 'Dues payable in inspectors’ notes, Maryland act of 1763 (Bacon’s Laws, 1765)',
 			shape: 'object',

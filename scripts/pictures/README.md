@@ -945,7 +945,7 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   study's; the icon is a detail of the weave without them. The Swedish samples stay in the gallery.
 - **Maryland tobacco (X-MDT):** the title scene of a map "containing the whole Province of Maryland", drawn in 1751 and printed in 1775, in
   place of a school book's picture of 1910. It is in Virginia's gallery too. It is cut from the whole map, at 3,840 pixels wide.
-- **Tobacco notes (X-VAT, X-MDT):** two notes for Virginia since 2026-12-28, and the laws behind them, as printed at the time. No free picture of a Maryland note was found.
+- **Tobacco notes (X-VAT, X-MDT):** two notes for Virginia since 2026-12-28, and the laws behind them, as printed at the time. No free picture of a Maryland note was found, so a bond stands in for one.
   - A warehouse note, Dixon's Warehouse, Rappahannock River, 8 August 1795: one hogshead, 1,104 pounds gross, 110 tare and 994 net, for Joseph Smith "or his order". It is seven years later than the end of `X-VAT` in the app (1788), and the caption calls it later. It is cut from
     _The Colonial Newsletter_ 72 (1986), p. 943, which prints a photocopy supplied by the State Archivist. The original is in the Library of Virginia (Auditor of Public Accounts, Record
     Group 48, "Inspectors of Flour & Tobacco"). The [library's policy](https://www.lva.virginia.gov/use/policies/photography) (read 2026-12-28): "Public state and local records
@@ -958,6 +958,11 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   - Virginia: the act of 1764, § XXXV, in _The Acts of Assembly, Now in Force_ (Williamsburg, 1769), p. 433. It prints the receipt's wording with its
     blanks: "River Number Warehouse, the Day of 17 Received of Pounds of Transfer Tobacco, to be delivered on Demand to him or his Order", and says
     such receipts are "current in all Tobacco Payments".
+  - A Maryland bond of 19 December 1744: Thomas Gittings, planter, of Prince George's County, owes John Hepburn 1,213 pounds of tobacco. It is a private debt in tobacco, not a note that passed
+    as money. [Colonial Williamsburg](https://emuseum.colonialwilliamsburg.org/objects/107443/1744-maryland-tobacco-bond) (2020-1) allows its pictures on a "personal website" with no
+    advertisements, sponsors, fees or sales, unaltered and with its credit ([terms](https://www.colonialwilliamsburg.org/terms/), read 2026-12-28). The user judged that ChronoFX fits and saved the picture by hand on
+    2026-12-28, as the terms forbid automated access. Only the viewer's empty strips beside the photograph were removed. Like every picture used under terms, the app's copy is scaled to 500 pixels
+    (from 545).
   - Maryland: the act of 1763, ch. 18, § XXX, in _Bacon's Laws_ (Annapolis, 1765; Archives of Maryland 75, p. 592). Levies, parish charges and
     fees payable in tobacco are to be paid to the sheriffs "by Inspector or Inspectors Notes".
 - **Mongolian dollar (X-MNZ):** the six "Danzan dollars", from the [Bank of Mongolia's history of its money](https://www.mongolbank.mn/en/p/1392). They are

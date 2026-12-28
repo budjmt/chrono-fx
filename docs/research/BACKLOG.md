@@ -5711,7 +5711,7 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of
     tobacco. The scans on the Internet Archive couldn't be read (errors 500 and 403).
   - **Williamsburg's terms:** its [terms of use](https://www.colonialwilliamsburg.org/terms/) let a personal website show its pictures if the site has no advertisements, sponsors,
-    fees or sales, doesn't alter them, and credits it. They also forbid automated access, so don't search or download from its sites by script. The user decided on 2026-12-28 to use the Maryland bond under these terms. It waits for the picture, which has to be saved by hand.
+    fees or sales, doesn't alter them, and credits it. They also forbid automated access, so don't search or download from its sites by script. The user decided on 2026-12-28 to use the Maryland bond under these terms, and saved the picture by hand. It is in `X-MDT`'s gallery.
   - **No Maryland note:** the American Numismatic Society's open digital library has none. Mossman's _Money of the American Colonies and Confederation_ shows
     Virginia's £5 of 1771, a counterfeit, issued to pay for tobacco lost in floods.
 - **Searched again for a tobacco note, 2026-12-28, without result:**
