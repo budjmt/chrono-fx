@@ -30,8 +30,8 @@ export const ASSET_SIGNS: Record<string, SignSources> = {
 	LTC: {
 		symbolCite: {
 			citation:
-				'K. Shirriff, “Proposal for addition of bitcoin sign”, Unicode document L2/15-229 (2015), p. 11: “Litecoin uses Ł”',
-			url: 'https://www.unicode.org/L2/L2015/15229-bitcoin-sign.pdf'
+				'Litecoin (@litecoin), post on X, 9 February 2023: “Symbol: Ł”, “Block reward: Ł12.5”',
+			url: 'https://x.com/litecoin/status/1623486844561416192'
 		}
 	},
 	SOL: {
