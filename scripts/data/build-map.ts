@@ -391,7 +391,11 @@ async function main() {
 
 	/** Cliopatria counts 1 BCE as −1, the app as 0. */
 	const astronomical = (y: number) => (y < 0 ? y + 1 : y);
-	const earliest = Math.min(...catalog.currencies.map((c) => c.validFrom ?? 0));
+	// Barley has no first year in the catalogue: the map's is in ALSO.
+	const earliest = Math.min(
+		...catalog.currencies.map((c) => c.validFrom ?? 0),
+		...Object.values(ALSO).flatMap((list) => list.map(([, from]) => from))
+	);
 	const polities = features(unzip(await file('cliopatria')))
 		.filter((f) => f.properties.Type === 'POLITY' && !String(f.properties.Name).startsWith('('))
 		.map((f) => ({

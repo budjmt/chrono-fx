@@ -193,7 +193,8 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
 
 /**
  * The states of a source, each reaching over today's shore where its own coast is near it, but not
- * into a state of the same years, nor inland. Nor over any of `places` that its own outline doesn't
+ * into a state of the same years or what that has reached over, nor inland: New Sweden and Maryland
+ * both had the same shore of the Delaware (the user, 2026-12-27). Nor over any of `places` that its own outline doesn't
  * touch: Dominica, which CShapes leaves out, was half Guadeloupe's and half Martinique's.
  */
 export function overTheShore<T extends Dated>(
@@ -220,7 +221,14 @@ export function overTheShore<T extends Dated>(
 	const inland = squares(offset(whole, -REACH));
 	const all = states.map((state) => {
 		const paths = pathsOf(state.shape);
-		return { state, paths, box: boxOf(paths), clean: undefined as Path[] | undefined };
+		return {
+			state,
+			paths,
+			box: boxOf(paths),
+			clean: undefined as Path[] | undefined,
+			/** What it has reached over, once that is known. */
+			added: undefined as { paths: Path[]; box: Box } | undefined
+		};
 	});
 	/** Its rings joined, outer ones wound one way and holes the other. */
 	const clean = (o: (typeof all)[number]) => (o.clean ??= combine(ClipType.ctUnion, o.paths, []));
@@ -237,8 +245,9 @@ export function overTheShore<T extends Dated>(
 		const reached = boxOf(added);
 		for (const other of all) {
 			if (other === o || other.state.from > state.to || state.from > other.state.to) continue;
-			if (!meet(other.box, reached)) continue;
-			added = combine(ClipType.ctDifference, added, clean(other));
+			if (meet(other.box, reached)) added = combine(ClipType.ctDifference, added, clean(other));
+			if (added.length && other.added && meet(other.added.box, reached))
+				added = combine(ClipType.ctDifference, added, other.added.paths);
 			if (!added.length) return state;
 		}
 		const near = apart.filter((p) => meet(p.box, reached));
@@ -260,6 +269,7 @@ export function overTheShore<T extends Dated>(
 			added = combine(ClipType.ctDifference, added, [...foreign.flatMap((p) => p.paths), ...sea]);
 		}
 		if (!added.length) return state;
+		o.added = { paths: added, box: boxOf(added) };
 		return { ...state, shape: shapeOf(paths, added) };
 	});
 }

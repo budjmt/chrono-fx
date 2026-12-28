@@ -408,6 +408,120 @@ export function disputedIn(id: string): [Year, Year | null][] {
 	if (!found) throw new Error(`map-contested.ts: no years for ${id}`);
 	return found[1];
 }
+/**
+ * Who administers and claims those for which Natural Earth has no note, or none on who administers
+ * them: by Wikipedia's article (read on 2026-12-27), said beside.
+ */
+export const DETAILS: [ids: string[], note: string, article: string, quote: string][] = [
+	[
+		['B53'],
+		'considered occupied by Israel under international law; governed by Hamas from 2007; claimed by Palestine',
+		'Gaza Strip',
+		'Gaza was still considered occupied by Israel under international law'
+	],
+	[
+		['B54'],
+		'occupied by Israel; in parts administered by the Palestinian Authority; claimed by Palestine',
+		'West Bank',
+		'The PNA exercises total or partial civil administration'
+	],
+	[
+		['B57'],
+		'self-administered; claimed by Serbia',
+		'Kosovo',
+		'continues to claim it as its constituent Autonomous Province of Kosovo and Metohija'
+	],
+	[
+		['B60'],
+		'administered by Spain; claimed by Morocco',
+		'Ceuta',
+		'but the Moroccan state has disputed this claim'
+	],
+	[
+		['B61'],
+		'administered by Spain; claimed by Morocco',
+		'Melilla',
+		'Melilla is subject to an irredentist claim by Morocco'
+	],
+	[
+		['B82'],
+		'claimed by Croatia and Slovenia',
+		'Croatia–Slovenia border disputes',
+		'Croatia claims that the boundary should be an equal distance from each shore'
+	],
+	[
+		['B95', 'B96'],
+		'administered by Serbia; claimed by Croatia',
+		'Croatia–Serbia border dispute',
+		"the line of control mostly corresponds to Serbia's claim"
+	],
+	[
+		['B43'],
+		'held by the United Nations, between the Republic of Cyprus and the north',
+		'United Nations Buffer Zone in Cyprus',
+		'running between the ceasefire lines of the Cypriot National Guard and Turkish army'
+	],
+	[
+		['B51'],
+		'administered by Belize; claimed by Guatemala',
+		'Belize',
+		'Guatemala has claimed sovereignty over all or part of Belizean territory'
+	],
+	[
+		['B74'],
+		'claimed by Kenya and South Sudan',
+		'Ilemi Triangle',
+		'claimed by both Kenya and South Sudan'
+	],
+	[
+		['C04'],
+		'administered by Malaysia; claimed by the Philippines',
+		'North Borneo dispute',
+		'retains a "dormant claim" on Eastern Sabah'
+	],
+	[
+		['B70'],
+		'claimed by China, Taiwan and the Philippines',
+		'Scarborough Shoal',
+		'claimed by the Republic of China (Taiwan) in 1947'
+	],
+	[
+		['B94'],
+		'between Egypt and Sudan; claimed by neither',
+		'Bir Tawil',
+		'which is claimed by neither country'
+	],
+	[
+		['B85'],
+		'administered by Brazil; claimed by Uruguay',
+		'Brazilian Island',
+		'Brazil maintains full and effective sovereignty over it'
+	],
+	[
+		['B45'],
+		'administered by India; claimed by Pakistan',
+		'Siachen Glacier',
+		'has been under the administration of India since 1984'
+	],
+	[
+		['B46'],
+		'held in parts by China, Taiwan, Malaysia, the Philippines and Vietnam, and claimed in whole or in part by each and by Brunei',
+		'Spratly Islands',
+		'occupied by military forces from Malaysia, China (PRC), Taiwan (ROC), the Philippines, and Vietnam'
+	],
+	[
+		['B41'],
+		'held to be Colombia’s by the International Court of Justice in 2012; also claimed by Jamaica, Nicaragua and the United States',
+		'Bajo Nuevo Bank',
+		'ruled that Colombia had sovereignty over both Bajo Nuevo and Serranilla Banks'
+	],
+	[
+		['B42'],
+		'administered by Colombia; also claimed by Honduras, Nicaragua and the United States',
+		'Serranilla Bank',
+		'It is administered by Colombia'
+	]
+];
 const WRITTEN_OUT: [RegExp, string][] = [
 	[/\bU\.K\./g, 'the United Kingdom'],
 	[/\b(?:the )?U\.S\.A\.?/g, 'the United States'],
@@ -423,6 +537,8 @@ const WRITTEN_OUT: [RegExp, string][] = [
 export function contested(props: Record<string, string | number | null>): {
 	name: string;
 	note?: string;
+	/** Whose note it is, where not Natural Earth's. */
+	by?: 'Wikipedia';
 } {
 	// Two of its names begin with a byte-order mark.
 	const clean = (s: unknown) =>
@@ -431,6 +547,8 @@ export function contested(props: Record<string, string | number | null>): {
 			.replace(/\s+/g, ' ')
 			.trim();
 	const name = NAMES[String(props.BRK_A3)] ?? clean(props.BRK_NAME ?? props.NAME);
+	const own = DETAILS.find(([ids]) => ids.includes(String(props.BRK_A3)));
+	if (own) return { name, note: own[1], by: 'Wikipedia' };
 	const note = WRITTEN_OUT.reduce((s, [from, to]) => s.replace(from, to), clean(props.NOTE_BRK));
 	return note ? { name, note: note.replace(/\.$/, '') } : { name };
 }

@@ -635,6 +635,8 @@ export const ALSO: Record<
 		['h:Heian Japan', 1001, 1149]
 	],
 	'X-XBL': [
+		// From the first accounts of it, at Uruk
+		['h:Sumerian City-States', -3299, -2700, true],
 		['h:Sumerian City-States', -2699, -1760],
 		['h:Akkadian Empire', -2299, -2100, true]
 	],
