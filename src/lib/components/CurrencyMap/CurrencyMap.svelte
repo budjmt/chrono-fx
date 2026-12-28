@@ -4,7 +4,7 @@
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import { trackScale, yearAt } from '#lib/components/YearPin/scale.js';
-	import { byStatusThenName, COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
+	import { byStatusThenName, COMMON, displayCode, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
@@ -937,6 +937,7 @@
 										<i class="key" style:--fill={colour(c)} aria-hidden="true"></i>
 										<span>
 											{c.name}
+											<span class="code">{displayCode(c.id)}</span>
 											<small>
 												{areas
 													.slice(0, 3)
@@ -1143,6 +1144,12 @@
 	}
 	small {
 		display: block;
+	}
+	.code {
+		font-family: var(--mono);
+		font-size: 0.85rem;
+		font-weight: 600;
+		white-space: nowrap;
 	}
 	.places li {
 		display: flex;

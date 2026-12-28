@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { normalize, type CurrencyIndex } from '#lib/data/catalog.js';
+	import { displayCode, normalize, type CurrencyIndex } from '#lib/data/catalog.js';
 	import type { ShapeRef } from '#lib/domain/map.js';
 	import { formatYear } from '#lib/domain/period.js';
 	import {
@@ -57,7 +57,9 @@
 				(!several || p.at.length > 1) &&
 				(!q ||
 					normalize(p.name).includes(q) ||
-					p.at.some((u) => normalize(currencyName(u[0])).includes(q)))
+					p.at.some(
+						(u) => normalize(currencyName(u[0])).includes(q) || normalize(displayCode(u[0])) === q
+					))
 		);
 		return CONTINENTS.map((name) => {
 			const here = found.filter((p) => p.continent === name);
@@ -119,7 +121,10 @@
 											<span>
 												<button type="button" onclick={() => onchoose(u[0])}>
 													{currencyName(u[0])}
-												</button>{#if u[3]}<small>in part</small>{/if}
+												</button>
+												<span class="code">{displayCode(u[0])}</span>{#if u[3]}<small>
+														in part
+													</small>{/if}
 											</span>
 										</span>
 									{/each}
@@ -231,6 +236,12 @@
 	}
 	.one small {
 		margin-left: 0.35rem;
+		white-space: nowrap;
+	}
+	.code {
+		font-family: var(--mono);
+		font-size: 0.85rem;
+		font-weight: 600;
 		white-space: nowrap;
 	}
 	.chosen {

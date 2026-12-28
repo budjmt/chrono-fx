@@ -60,9 +60,19 @@ export interface MapData {
 const within = (year: Year, from: Year, to: Year | null) =>
 	from <= year && (to ?? Infinity) >= year;
 
-/** The areas a currency was used in in a year. */
-export const areasAt = (map: MapData, id: CurrencyId, year: Year): Area[] =>
-	(map.areas[id] ?? []).filter(([, from, to]) => within(year, from, to));
+/**
+ * The areas a currency was used in in a year, each once: one known by several codes can have two of
+ * them in the same place and year (Zimbabwe's dollars of 2008 and 2009), and what was used all over
+ * a place says more than what was used within it.
+ */
+export function areasAt(map: MapData, id: CurrencyId, year: Year): Area[] {
+	const out = new Map<ShapeRef, Area>();
+	for (const area of map.areas[id] ?? []) {
+		const [ref, from, to, approximate] = area;
+		if (within(year, from, to) && (!out.has(ref) || !approximate)) out.set(ref, area);
+	}
+	return [...out.values()];
+}
 
 /**
  * The areas of currencies known by several codes, all under the one they are listed by (the Soviet

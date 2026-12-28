@@ -53,6 +53,13 @@ describe('where currencies were used', () => {
 		expect(refs('YUD', 1980)).toEqual(['c:345']);
 	});
 
+	it('has a place once for a currency known by several codes', () => {
+		const zimbabwe = byEntry(map, (id) => ({ id: id === 'ZWR' ? 'X-ZWF' : id }));
+		expect(areasAt(map, 'ZWR', 2009)).toHaveLength(1);
+		expect(areasAt(zimbabwe, 'X-ZWF', 2009).map((a) => a[0])).toEqual(['c:552']);
+		expect(currenciesAt(zimbabwe, 2009).get('X-ZWF')).toHaveLength(1);
+	});
+
 	it('uses the state of the time, and says where only today’s borders are known', () => {
 		expect(refs('X-XRD', 100)).toEqual(['h:Roman Empire', 'h:Kingdom of Armenia']);
 		// All over the empire, and somewhere within its neighbour.
