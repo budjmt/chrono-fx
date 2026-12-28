@@ -19,6 +19,9 @@
 		layout?: 'wrap' | 'column' | 'row';
 	} = $props();
 
+	/** How long a small copy may take, in milliseconds. */
+	const LATE = 1200;
+
 	let list: HTMLElement | undefined = $state();
 	/** Chosen here, so in view already: the list stays exactly where it is. */
 	let tapped = false;
@@ -46,6 +49,26 @@
 		if (tapped) tapped = false;
 		else reveal();
 	});
+	/**
+	 * Commons makes a small copy when it is first asked for, which took up to ten seconds, while the
+	 * larger one was often there already. So one that is in view and late is shown from that.
+	 */
+	const hurried = (larger: string | undefined) => (img: HTMLImageElement) => {
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const seen = new IntersectionObserver((all) => {
+			if (!all.some((e) => e.isIntersecting)) return;
+			seen.disconnect();
+			timer = setTimeout(() => {
+				if (!img.naturalWidth && larger) img.src = larger;
+			}, LATE);
+		});
+		seen.observe(img);
+		return () => {
+			seen.disconnect();
+			clearTimeout(timer);
+		};
+	};
+
 	// In a dialog just opening, the list has no size yet when the effect runs: measured then,
 	// every thumbnail looks in view. Again once it is laid out, and whenever it changes size.
 	$effect(() => {
@@ -65,7 +88,7 @@
 	aria-label="Pictures"
 >
 	{#each images as img, i (i)}
-		{@const t = pictureSrc(img, credits, 160)}
+		{@const t = pictureSrc(img, credits, 250)}
 		<button
 			type="button"
 			class="thumb"
@@ -77,7 +100,12 @@
 				index = i;
 			}}
 		>
-			{#if t}<img src={t} alt="" loading="lazy" />{:else}<span class="kind">
+			{#if t}<img
+					src={t}
+					alt=""
+					loading="lazy"
+					{@attach hurried(pictureSrc(img, credits, 960))}
+				/>{:else}<span class="kind">
 					{PICTURE_KIND[img.kind]}
 				</span>{/if}
 		</button>

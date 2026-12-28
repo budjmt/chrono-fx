@@ -307,8 +307,8 @@
 			<h4 id="detail-overview">Overview</h4>
 			<dl>
 				{#if c.issuers.length}
-					<dt>{issuersLabel(c)}</dt>
-					<dd>
+					<dt class="level">{issuersLabel(c)}</dt>
+					<dd class="level">
 						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
 								{territoryName(t, territoryNames)}
 							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
@@ -316,8 +316,8 @@
 					</dd>
 				{:else if c.kind === 'account'}
 					<!-- The SDR: no country's, but its members are on the map. -->
-					<dt>Area</dt>
-					<dd>
+					<dt class="level">Area</dt>
+					<dd class="level">
 						<IconButton icon="map" label="Show on the map" onclick={() => void showMap(c.id)} />
 					</dd>
 				{/if}
@@ -840,6 +840,11 @@
 		text-transform: uppercase;
 		color: var(--text-muted);
 		padding-top: 0.15rem;
+	}
+	/* Its button makes the first line taller: the label keeps to the name's line, not to the top. */
+	.level {
+		align-self: baseline;
+		padding-top: 0;
 	}
 	dd {
 		margin: 0;
