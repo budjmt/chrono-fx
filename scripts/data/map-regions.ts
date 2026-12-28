@@ -577,6 +577,7 @@ export const ALSO: Record<
 	// Money already known in more of the states that used it. The evidence is in
 	// docs/research/m0-data-sources.md, "Known money in more states".
 	'X-PTR': [
+		['h:Iberian Union', 1582, 1639, true],
 		['h:Portuguese Empire', 1619, 1621, true],
 		['h:Portuguese Empire', 1640, 1823, true]
 	],
@@ -624,6 +625,10 @@ export const ALSO: Record<
 		['h:British East India Company', 1757, 1834, true]
 	],
 	'X-IDG': [['h:Dutch East India Company', 1602, 1799, true]],
+	'X-ZAR': [
+		['h:Dutch Cape Colony', 1782, 1795],
+		['h:British Cape Colony', 1796, 1825]
+	],
 	// Before coins (the user, 2026-12-26): silver by weight and barley, where they were the money. The
 	// evidence is in docs/research/m0-data-sources.md, "Silver and barley as money before coins".
 	'X-XBS': [
@@ -635,6 +640,9 @@ export const ALSO: Record<
 		['h:Asuka Japan', 540, 707, true],
 		['h:Goryeo', 942, 995],
 		['h:Heian Japan', 1001, 1149],
+		// With cloth, until coins lasted from 1633
+		['h:Goryeo', 996, 1259, true],
+		['h:Joseon', 1395, 1632, true],
 		// For small purchases, and silver for large ones (XAG), as Zhou Daguan saw
 		['h:Khmer Empire', 1296, 1297, true]
 	],
@@ -661,7 +669,13 @@ export const ALSO: Record<
 		['h:Kingdom of Israel', -999, -599],
 		['h:Kingdom of Judah', -999, -599],
 		['h:Neo-Assyrian Empire', -716, -608, true],
-		['h:Khmer Empire', 1296, 1297, true]
+		['h:Khmer Empire', 1296, 1297, true],
+		// Assur's merchants, to about 1718 BCE
+		['h:Assyria', -1799, -1717, true],
+		// Weighed, whole or cut
+		['h:Scandinavian minor kingdoms', 960, 1002, true],
+		['h:Old Kingdom of Norway', 866, 1045, true],
+		['h:Icelandic Commonwealth', 936, 1271, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
 	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
@@ -1059,6 +1073,11 @@ export const ALSO: Record<
 	// Liberia's unit by a law of 1935, but the change took effect only in 1943 (Gardner, p. 29).
 	USD: [['c:450', 1935, 1942, true]],
 	'X-GBP-ZA': [
+		['h:British Cape Colony', 1826, 1885],
+		['h:Colony of Natal', 1846, 1885],
+		// Whose own money was equal to it
+		['h:Free Orange State', 1856, 1885, true],
+		['h:South African Republic', 1856, 1885, true],
 		// Natal: British coins were “the exclusive medium of exchange” (Chalmers, p. 228).
 		['h:Colony of Natal', 1846, 1885],
 		// British Bechuanaland, now in South Africa: the Cape's laws by proclamation 2 of 6 October 1885.
@@ -1190,6 +1209,7 @@ export const ALSO: Record<
 	// (El-Tounsy, there 1803–1811). The Funj: at Shendi in 1814 the only dollars taken, beside millet
 	// and cloth (Burckhardt, Travels in Nubia); to the state's end, inferred.
 	'X-XSD': [
+		['h:Iberian Union', 1582, 1639, true],
 		['t:SL', 1800, 1826, true],
 		['t:GM', 1807, 1826, true],
 		['t:SH', 1819, 1826, true],
@@ -1332,6 +1352,13 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['h:Tang Dynasty', 911, 959]
 	],
 	'X-IEB': [['t:GB', 600, 1500]],
+	// Drawn by the colonies of the time (ALSO)
+	'X-GBP-ZA': [['t:ZA', 1826, 1885]],
+	'X-ZAR': [
+		['r:ZA-WC', 1782, 1825],
+		['r:ZA-NC', 1782, 1825],
+		['r:ZA-EC', 1782, 1825]
+	],
 	'X-INC': [['r:IN-GJ', 947, 1249]],
 	// Drawn by the states of the time (ALSO)
 	'X-INA': (['BD', 'IN', 'NP', 'PK'] as const).map((c): [ShapeRef, Year, null] => [
