@@ -1147,6 +1147,8 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
   - P. 28, note 81: real wages "were stated to have risen by 59 percent from 1948 to 1951". With gross pay (293 and 397 lei) that would put 1948 prices 17% above 1951's (**derived**, 293 / 397 × 1.59). But p. 32 has free-market food prices rising "over threefold" from 1947 to 1951.
     The two point opposite ways, so 1948 is left empty rather than given a figure that may mislead. 1949 has no figure at all.
   - P. 40, note 108: real wages at 106.3 in 1951 and 103.1 in 1952 (1950 = 100). See m0-data-sources.md for what that means for 1952.
+- **The 1966 book is a weak lead for 1948–49** (2026-12-28): it is known only from Axenciuc's two citations (2012, p. 163; volume 2, the retail sales table), whose index starts in 1950. No catalogue record was found, and it is older than ISBNs.
+- **A better lead, not seen:** Sobaru and D. Ionescu, "Dezvoltarea comerţului interior", in the Romanian Academy's _Economia Romîniei între anii 1944–1959_ (Bucharest, 1959). It covers 1948–49. The chapter is cited in a [Bucharest museum article](https://bmim.muzeulbucurestiului.ro/fisiere//06-Bucuresti-Materiale-de-Istorie-si-Muzeografie-VI-1968_214.pdf) of 1968 (seen in a search extract), and Montias uses the volume. No scan was found.
 - **Status:** `blocked`, for 1948–49 only.
 
 <a id="r-021"></a>
