@@ -53,8 +53,9 @@ describe('where currencies were used', () => {
 	});
 
 	it('uses the state of the time, and says where only today’s borders are known', () => {
-		expect(refs('X-XRD', 100)).toEqual(['h:Roman Empire']);
-		expect(rough('X-XRD', 100)).toBe(false);
+		expect(refs('X-XRD', 100)).toEqual(['h:Roman Empire', 'h:Kingdom of Armenia']);
+		// All over the empire, and somewhere within its neighbour.
+		expect(areasAt(map, 'X-XRD', 100).map((a) => !!a[3])).toEqual([false, true]);
 		// A colony’s money never takes the empire's borders.
 		expect(refs('X-NYC', 1750)).toEqual(['h:New York']);
 		expect(rough('X-NYC', 1750)).toBe(false);

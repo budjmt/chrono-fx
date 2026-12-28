@@ -875,6 +875,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XIS': ['PK', 'IN', 'AF'],
 	'X-XWS': ['IN', 'PK'],
 	'X-XTT': ['UZ', 'IR', 'AF', 'TM', 'TJ'],
+	'X-XSH': ['UZ', 'TJ', 'TM', 'AF'],
 	'X-XKB': ['UZ', 'TJ', 'KG', 'KZ'],
 	'X-XBA': ['MN', 'CN', 'KZ', 'UZ'],
 	'X-XHF': ['TN', 'DZ', 'MA', 'LY'],

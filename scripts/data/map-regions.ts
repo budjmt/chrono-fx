@@ -593,12 +593,15 @@ export const ALSO: Record<
 	'X-NPM': [['h:Tibet', 1650, 1791, true]],
 	'X-XTB': [['h:Tibet', 1763, 1793, true]],
 	'X-XRS': [
+		// The only coins there: the state struck none
+		['h:First Bulgarian Empire', 900, 1017, true],
 		['h:Visigothic Kingdom', 426, 583, true],
 		// Until the caliphs struck coins of their own design
 		['h:Rashidun Caliphate', 633, 665, true],
 		['h:Umayyad Caliphate', 656, 696, true]
 	],
 	'X-XSN': [
+		['h:Kingdom of Armenia', 224, 428, true],
 		['h:Hephthalites', 474, 560, true],
 		['h:Rashidun Caliphate', 633, 665, true],
 		['h:Umayyad Caliphate', 656, 697, true],
@@ -628,6 +631,43 @@ export const ALSO: Record<
 	'X-ZAR': [
 		['h:Dutch Cape Colony', 1782, 1795],
 		['h:British Cape Colony', 1796, 1825]
+	],
+	'X-XSE': [['h:Kingdom of Armenia', -187, -77, true]],
+	'X-XPA': [
+		// Beside Roman coins, which led from the first century
+		['h:Kingdom of Armenia', -99, 223, true]
+	],
+	'X-XRD': [['h:Kingdom of Armenia', 1, 259, true]],
+	'X-EGF': [
+		// By letters and deeds at Qasr Ibrim, of al-Amir's reign to al-Adid's
+		['h:Makuria', 1101, 1171, true]
+	],
+	'X-RUG': [
+		// The time without coins, from the 12th century to the middle of the 14th
+		...[
+			'Principality of Kiev',
+			'Principality of Volhynia',
+			'Principality of Rostov-Suzdal',
+			'Principality of Chernigov',
+			'Principality of Peremyshl',
+			'Principality of Pereyaslavl',
+			'Principality of Smolensk',
+			'Principality of Polotsky',
+			'Principality of Terebovlia',
+			'Principality of Ryazan',
+			'Principality of Drutsk',
+			'Principality of Minsk',
+			'Principality of Vitebsk',
+			'Principality of Halych',
+			'Principality of Turov and Pinsk',
+			'Principality of Galicia-Volhynia',
+			'Kingdom of Galicia-Volhynia',
+			'Pskov Republic',
+			'Nizhny Novgorod',
+			'Grand Principality of Moscow',
+			'Principality of Vladimir-Suzdal',
+			'Principality of Tver'
+		].map((state): [ShapeRef, Year, Year] => [`h:${state}`, 1101, 1350])
 	],
 	// Before coins (the user, 2026-12-26): silver by weight and barley, where they were the money. The
 	// evidence is in docs/research/m0-data-sources.md, "Silver and barley as money before coins".
@@ -736,6 +776,7 @@ export const ALSO: Record<
 		['h:Timurid Empire', 1406, 1507, true]
 	],
 	'X-XKB': [['h:Chagatai Khanate', 1318, 1370, true]],
+	'X-XSH': [['h:Khanate of Bukhara', 1516, 1784]],
 	'X-XBA': [
 		['h:Mongol Empire', 1218, 1293, true],
 		['h:Yuan Dynasty', 1294, 1312, true]
@@ -1340,6 +1381,18 @@ export const MEMBERS: Record<
 	}
 };
 
+/**
+ * Land that a source's borders give to a state that had none there: Cliopatria has specks of Ireland,
+ * about the Norse towns, with Denmark from 1395 to 1546, and the English had taken those by 1171
+ * (Wikipedia, “Lordship of Ireland”; the user, 2026-12-27).
+ */
+export const NOT_THERE: { states: string[]; places: ShapeRef[] }[] = [
+	{
+		states: ['Kingdom of Denmark', 'Kalmar Union', 'Denmark-Norway'],
+		places: ['t:IE', `r:${NORTHERN_IRELAND}`]
+	}
+];
+
 /** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't dotted over the whole. */
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {
 	// Babylonia's later borders stood in for Sumer's and Akkad's, which are drawn themselves (ALSO)
@@ -1381,6 +1434,12 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-XIS': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -57, null]),
 	'X-XWS': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 43, null]),
 	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),
+	// Today's Uzbekistan until the khanate's borders are known
+	'X-XSH': (['AF', 'TJ', 'TM', 'UZ'] as const).map((c) => [
+		`t:${c}`,
+		c === 'UZ' ? 1516 : 1507,
+		null
+	]),
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),
 	'X-DEO': [['t:DE', 962, null]],

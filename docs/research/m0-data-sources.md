@@ -4552,6 +4552,33 @@ The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute 
 - **No picture:** none was looked for beyond the catalogue's own.
 - **Not opened** (the site refused or failed): Masaki 2022 on guinée and the French empire, Kobayashi 2017 (abstract only), "Multiple Monies in Senegambia" (its author not seen), Webb and Curtin; Duchon-Doris 1842 and Baillaud 1902 on Gallica. They are the best leads for values before 1842 and after 1895.
 
+## Bukhara's tanga, and money in Rus', Armenia, Nubia and Bulgaria (2026-12-27, R-166)
+
+One new currency, `X-XSH`, the tanga of the Shaybanid and Janid khans of Bukhara, 1507–1784, solid; D. All of it is from [Davidovich, _History of Civilizations of Central Asia_ V](https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf) (pp. 433–450), read through a page-fetching tool, not on the page images.
+
+| Years   | Silver in one | From                                                                |
+| ------- | ------------- | ------------------------------------------------------------------- |
+| 1507–10 | 5.15 g        | average weight; fineness not given                                  |
+| 1511–39 | about 4.7 g   | the standard of 4.8 g, and averages of 4.55–4.7; fineness not given |
+| 1583–98 | 4.5 g         | average weight, 1583; pure at Bukhara                               |
+| 1605–14 | 4.32 g        | 4.8 g at 90% (table 4)                                              |
+| 1615–55 | about 3.36 g  | 4.8 g at 60–80% (table 4)                                           |
+| 1680–98 | about 1.14 g  | 4.8 g at 22.5–25% (table 4)                                         |
+| 1753–58 | about 0.95 g  | 2.4–3.9 g at about 30%                                              |
+
+No value for 1540–82 (three standards at once), 1656–79 (35 to 70% in turn) and 1699–1752 (the coins of 1708 were melted, and one made into four of 9%).
+
+Known money in more states:
+
+| Currency                                                                                    | Added                                                       | Evidence                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grivna `X-RUG`                                                                              | 22 principalities of Rus', 1101–1350, solid, as Novgorod is | [Wikipedia, Money of Kievan Rus'](https://en.wikipedia.org/wiki/Money_of_Kievan_Rus%27): the "coinless period" from the 12th century, in silver bars, to the middle of the 14th; [MoneyMuseum](https://www.moneymuseum.com/en/moneymuseum/archive/coin-catalogue?&id=925)                                                                         |
+| Seleucid drachm `X-XSE`, Parthian drachm `X-XPA`, denarius `X-XRD`, Sasanian drachm `X-XSN` | Armenia, 188–78 BCE, 100 BCE–223, 1–259, 224–428, dotted    | [Mousheghian 2019](https://journals.ur.edu.pl/anabasis/article/view/10379): Seleucid, Parthian, Roman and Armenian coins to the end of the first century BCE; [Ashmolean, ROCCAA](https://ashmolean.org/node/1401961): Parthian, later Sasanian, and Roman coins spread after it, to 428                                                          |
+| Fatimid dinar `X-EGF`                                                                       | Makuria, 1101–71, dotted                                    | [Khan 2024](https://books.openbookpublishers.com/10.11647/obp.0391.06.pdf): gold dinars of al-Amir, al-Hafiz and al-Adid in letters and deeds from Qasr Ibrim                                                                                                                                                                                     |
+| Solidus `X-XRS`                                                                             | the First Bulgarian Empire, 900–1017, dotted                | [Pennas 1990](https://ora.ox.ac.uk/objects/uuid:02e4cf82-a638-4bd2-a45b-09c17c585dc8/files/m60ba62e1abf8adb4f668bd6a86278121): Byzantine coins were "the only currency which existed in the Balkans"; how much they were used is argued over ([Curto Pelle](https://uni-muenster.de/Ejournals/index.php/byzrev/article/download/5887/5999/15690)) |
+
+- **Not shown:** solidi among the Avars, which came as tribute and are found in graves.
+
 ## Inner Asia, India and Angkor on the map (2026-12-27, R-166)
 
 No new currency: money already in the app, in more of the states that used it. Dotted unless said. Read as search extracts or through a page-fetching tool, not on the page images.

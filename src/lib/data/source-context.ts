@@ -4051,6 +4051,12 @@ export const CONTEXT: Record<
 		context:
 			'The weight of one drachm of the Western Satraps, and the range of silver measured in theirs from the first century to the fourth.'
 	},
+	'davidovich-tanga': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of the tanga of the khans of Bukhara and the silver in it, by a historian who studied hoards and deeds. Most years have the standard weight, not that of coins, and the deeds name the silver only now and then.'
+	},
 	'timurid-coinage': {
 		group: 'fx',
 		tier: 'D',

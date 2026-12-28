@@ -73,6 +73,31 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XSH',
+		name: 'Shaybanid and Janid tanga',
+		aliases: [
+			'tanga',
+			'tanka',
+			'tenga',
+			'Bukhara',
+			'Samarkand',
+			'Balkh',
+			'Tashkent',
+			'Uzbek',
+			'Abdullah Khan',
+			'Ashtarkhanid',
+			'Khanate of Bukhara'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Muhammad Shaybani's reform of 1507 to that of 1785, which began the emirate's tenga (X-UZB).
+		validFrom: 1507,
+		validTo: 1784,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XKB',
 		name: 'Chagatai dinar',
 		aliases: ['dinar', 'dirham', 'kebeki', 'Kebek', 'Chagatai Khanate', 'Bukhara', 'Samarkand'],
@@ -309,6 +334,82 @@ const TANGA: Point[] = [
 	)
 ];
 
+// ── The Shaybanid and Janid tanga ─────────────────────────────────────────────
+export const DAVIDOVICH = (page: string, quote: string | string[]) =>
+	read(
+		`E. A. Davidovich, “Monetary Policy and Currency Circulation under the Shaybanid and the Janid Dynasties”, History of Civilizations of Central Asia, vol. V (UNESCO), p. ${page}`,
+		'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+		quote
+	);
+const MISQAL = DAVIDOVICH(
+	'443',
+	'The standard weight for the base denomination remained at 1 misqāl (4.8 g).'
+);
+const bukhara = (
+	years: [Year, Year],
+	[low, grams, high]: [number, number, number],
+	how: string,
+	...cites: Citation[]
+): Point => ({
+	years,
+	grams,
+	...(low < high && { low, high }),
+	tier: 'D',
+	source: 'davidovich-tanga',
+	how,
+	cites
+});
+const BUKHARAN: Point[] = [
+	bukhara(
+		[1507, 1510],
+		[5.15, 5.15, 5.15],
+		'Muhammad Shaybani’s after his reform: 5.15 g on average, counted as pure silver, as its fineness is not given (inference).',
+		DAVIDOVICH('434', 'around 90 per cent weigh 5.1–5.2 g (average: 5.15 g)')
+	),
+	bukhara(
+		[1511, 1539],
+		[4.55, 4.7, 4.8],
+		'Kuchkunji’s and his followers’: 4.8 g by the standard, and 4.7 to 4.55 g on average, counted as pure silver (inference).',
+		DAVIDOVICH('438', 'the standard weight actually remained unchanged, at 1 misqāl (4.8 g)')
+	),
+	bukhara(
+		[1583, 1598],
+		[4.5, 4.5, 4.5],
+		'Abdullah Khan II’s: 4.5 g on average, and pure silver at Bukhara.',
+		DAVIDOVICH('439', 'minted in 991/1583 is equal to 4.5 g.'),
+		DAVIDOVICH('440', 'reached the highest level of purity – 960 carats.')
+	),
+	bukhara(
+		[1605, 1614],
+		[4.32, 4.32, 4.32],
+		'The first Janids’: 4.8 g by the standard at 90% silver, as deeds of 1608 and 1609 have it: 4.32 g (derived).',
+		MISQAL
+	),
+	bukhara(
+		[1615, 1655],
+		[2.88, 3.36, 3.84],
+		'Imam Quli’s and Nadr Muhammad’s: 4.8 g by the standard at 60–80% silver, as deeds of 1615–42 have it: about 3.36 g (derived).',
+		MISQAL,
+		DAVIDOVICH('444', 'their silver content was not less than 60 per cent.')
+	),
+	bukhara(
+		[1680, 1698],
+		[1.08, 1.14, 1.2],
+		'Subhan Quli’s: 4.8 g by the standard at 22.5–25% silver, as deeds of 1680–95 have it: about 1.14 g (derived).',
+		MISQAL,
+		DAVIDOVICH(
+			'444',
+			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
+		)
+	),
+	bukhara(
+		[1753, 1758],
+		[0.72, 0.95, 1.17],
+		'Muhammad Rahim’s: 2.4–3.9 g at about 30% silver: about 0.95 g (derived).',
+		DAVIDOVICH('446', 'had around 30 per cent silver content and 70 per cent copper content.')
+	)
+];
+
 // ── The Chagatai dinar ────────────────────────────────────────────────────────
 export const KEBEK = (quote: string | string[]) =>
 	read(
@@ -471,6 +572,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XIS', hub: 'XAG', reach: 0, anchors: points('X-XIS', AZES) },
 	{ id: 'X-XWS', hub: 'XAG', reach: 0, anchors: points('X-XWS', SATRAPS) },
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
+	{ id: 'X-XSH', hub: 'XAG', reach: 0, anchors: points('X-XSH', BUKHARAN) },
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
 	{ id: 'X-XBA', hub: 'XAG', reach: 0, anchors: points('X-XBA', BALISH) },
 	{ id: 'X-XHF', hub: 'XAU', reach: 0, anchors: points('X-XHF', MAGHREB) },
@@ -490,6 +592,13 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'In 1392–94, Timur introduced a silver denomination called the tanga across most of his growing realm.'
 		),
 		book('iranica-dirham', 3, 'introduced a new silver coin called the tanka')
+	],
+	[
+		'X-XSH',
+		DAVIDOVICH('443–444', [
+			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).',
+			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
+		])
 	],
 	[
 		'X-XKB',

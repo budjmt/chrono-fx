@@ -5398,6 +5398,9 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XTT', 1410, 'XAG', 5.65],
 		['X-XTT', 1450, 'XAG', 5.15],
 		['X-XTT', 1500, 'XAG', 4.78],
+		['X-XSH', 1508, 'XAG', 5.15],
+		['X-XSH', 1590, 'XAG', 4.5],
+		['X-XSH', 1690, 'XAG', 1.14],
 		['X-XKB', 1322, 'XAG', 8],
 		['X-XBA', 1260, 'XAG', 2125],
 		['X-XHF', 1240, 'XAU', 4.78],
@@ -5416,6 +5419,7 @@ describe('golden: old money for the map (R-166)', () => {
 		for (const [id, year] of [
 			['X-XIS', 10],
 			['X-XKB', 1350],
+			['X-XSH', 1660],
 			['X-XHF', 1300],
 			['X-NOP', 1200],
 			['X-HUA', 1200],
