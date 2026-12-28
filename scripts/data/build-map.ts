@@ -53,7 +53,7 @@ import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
-import { clipped, overTheShore, without } from './map-coast.js';
+import { alongLakes, clipped, overTheShore, without } from './map-coast.js';
 import { closed, shared } from './map-edges.js';
 import { colonies, withColonies } from './map-colonies.js';
 import { contested, datesOf, disputedIn } from './map-contested.js';
@@ -766,12 +766,13 @@ async function main() {
 	);
 	// Today's land, with what no country has: the map draws nothing beyond it.
 	const land = [...territories.values(), ...unassigned.map((f) => f.geometry)];
+	const waters = lakes.map((l) => l.shape);
 	save(
 		'1886',
 		withDetail(
 			borders(
 				{
-					states: overTheShore(states, land, [...territories.values()]).map(
+					states: alongLakes(overTheShore(states, land, [...territories.values()]), waters).map(
 						({ code, from, to, shape }) => ({
 							shape,
 							props: { id: String(code), from, to }
@@ -795,7 +796,7 @@ async function main() {
 					(b ?? now) >= from
 			)
 		);
-	const reaching = overTheShore(past, land);
+	const reaching = alongLakes(overTheShore(past, land), waters);
 	for (const [name, from, to, detail] of eras)
 		save(
 			name,

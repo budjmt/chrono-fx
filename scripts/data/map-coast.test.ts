@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MultiPolygon, Polygon } from 'geojson';
-import { overTheShore } from './map-coast';
+import { alongLakes, overTheShore } from './map-coast';
 
 const box = (x0: number, y0: number, x1: number, y1: number): Polygon => ({
 	type: 'Polygon',
@@ -66,5 +66,89 @@ describe('overTheShore', () => {
 	it('gives no land to two states of the same years', () => {
 		for (let x = 4.9; x < 5.1; x += 0.0073)
 			for (let y = -0.05; y < 0.1; y += 0.0073) expect(count(states, x, y)).toBeLessThan(2);
+	});
+});
+
+describe('alongLakes', () => {
+	// A lake with an island, and a border along its east shore that is now in the water, now beyond it.
+	const lake: Polygon = {
+		type: 'Polygon',
+		coordinates: [
+			...box(4, 1, 6, 9).coordinates,
+			box(4.9, 4.9, 5.1, 5.1).coordinates[0]!.toReversed()
+		]
+	};
+	const border = [
+		[5.99, 0],
+		[5.99, 3],
+		[6.05, 3],
+		[6.05, 7],
+		[5.99, 7],
+		[5.99, 10]
+	];
+	const states = [
+		{
+			from: 1886,
+			to: 2011,
+			shape: { type: 'Polygon' as const, coordinates: [[[0, 0], ...border, [0, 10], [0, 0]]] }
+		},
+		{
+			from: 1919,
+			to: 2011,
+			shape: { type: 'Polygon' as const, coordinates: [[[10, 0], ...border, [10, 10], [10, 0]]] }
+		}
+	];
+	const [west, east] = alongLakes(states, [lake]).map((s) => s.shape as Polygon | MultiPolygon);
+
+	it('leaves a state nothing beyond a lake whose far shore its border follows', () => {
+		expect(holds(west!, 6.03, 5.013)).toBe(false);
+		expect(holds(east!, 6.03, 5.013)).toBe(true);
+	});
+
+	it('nor what a ribbon along the shore joins to it', () => {
+		// Its land goes round the lake's south end, and up the east shore.
+		const ribbon = [
+			[7, 0],
+			[7, 0.5],
+			[6.02, 0.9],
+			[6.02, 3],
+			[6.05, 3],
+			[6.05, 4],
+			[5.5, 4],
+			[5.5, 10]
+		];
+		const [round, beyond] = alongLakes(
+			[
+				{
+					...states[0]!,
+					shape: { type: 'Polygon', coordinates: [[[0, 0], ...ribbon, [0, 10], [0, 0]]] }
+				},
+				{
+					...states[1]!,
+					shape: { type: 'Polygon', coordinates: [[[10, 0], ...ribbon, [10, 10], [10, 0]]] }
+				}
+			],
+			[lake]
+		).map((s) => s.shape as Polygon | MultiPolygon);
+		expect(holds(round!, 6.03, 3.513)).toBe(false);
+		expect(holds(beyond!, 6.03, 3.513)).toBe(true);
+		expect(holds(round!, 6.01, 2.013)).toBe(false);
+		expect(holds(round!, 5.5, 0.513)).toBe(true);
+	});
+
+	it('puts the border in the water, and leaves the rest as it was', () => {
+		expect(holds(west!, 5.98, 2.013)).toBe(false);
+		expect(holds(east!, 5.98, 2.013)).toBe(true);
+		expect(holds(west!, 5.5, 2.013)).toBe(true);
+		expect(holds(west!, 3.5, 2.013)).toBe(true);
+		// Its island in the lake stays, and its border away from the lake.
+		expect(holds(west!, 5.013, 5.013)).toBe(true);
+		expect(holds(west!, 5.98, 9.513)).toBe(true);
+	});
+
+	it('leaves states of other years, and those of no lake, alone', () => {
+		const apart = [{ ...states[0]!, to: 1900 }, states[1]!];
+		const [before] = alongLakes(apart, [lake]);
+		expect(before).toBe(apart[0]);
 	});
 });

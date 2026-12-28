@@ -62,6 +62,15 @@ function combine(
 	return out;
 }
 
+/** Larger or smaller all round, by a few points at most, where `offset` first makes the shape rougher. */
+function grown(paths: Path[], by: number): Path[] {
+	const o = new clipper.ClipperOffset(2, 0.05 * UNIT);
+	o.AddPaths(paths, JoinType.jtMiter, EndType.etClosedPolygon);
+	const out: Path[] = [];
+	o.Execute(out, by * UNIT);
+	return out;
+}
+
 function offset(paths: Path[], by: number): Path[] {
 	const o = new clipper.ClipperOffset(2, 0.05 * UNIT);
 	o.AddPaths(
@@ -156,6 +165,90 @@ export function without(shape: Shape, others: Shape[], least: number): MultiPoly
 		return area < 0 || area > least * UNIT ** 2;
 	});
 	return left.some((path) => clipper.Clipper.Area(path) > 0) ? shapeOf(left, []) : undefined;
+}
+
+/** How far into a lake its water goes with the shore, in degrees, so that no border shows beside it. */
+const WATER = 0.04;
+/** A part of a state beyond a lake that is no larger than this, in square degrees, … */
+const SLIVER = 0.3;
+/** … nor reaches farther from it than this, in degrees, is there only because the two sources differ. */
+const BESIDE = 0.15;
+/** Half as wide as a ribbon of land that is a sliver too, in degrees: under two miles each way. */
+const RIBBON = 0.015;
+
+/**
+ * States whose borders follow a lake's far shore, or its near one, without the slivers beyond it.
+ * Malawi had some of Tanzania's shore from 1886 to 2011, where the lake and the borders are from
+ * different sources (the user, 2026-12-28). Those go to the state whose shore it is, and so does the
+ * water near it: the border is under the lake then, also once both are simplified. Islands stay.
+ */
+export function alongLakes<T extends Dated>(states: T[], lakes: Shape[]): T[] {
+	const all = states.map((state) => {
+		const paths = pathsOf(state.shape);
+		return { state, paths, box: boxOf(paths), lost: [] as Path[], won: [] as Path[] };
+	});
+	const { Area } = clipper.Clipper;
+	for (const lake of lakes) {
+		const water = combine(ClipType.ctUnion, pathsOf(lake), []);
+		const [w, s, e, n] = boxOf(water);
+		const by = UNIT / 2;
+		const frame = [
+			{ X: w - by, Y: s - by },
+			{ X: e + by, Y: s - by },
+			{ X: e + by, Y: n + by },
+			{ X: w - by, Y: n + by }
+		];
+		const beside = offset(water, BESIDE);
+		const here = all
+			.filter((o) => meet(o.box, [w, s, e, n]))
+			.map((o) => {
+				const own = combine(ClipType.ctIntersection, o.paths, [frame]);
+				const land = combine(ClipType.ctDifference, own, water);
+				// A state that has no more than that is no sliver.
+				const elsewhere = [
+					w - by > o.box[0],
+					s - by > o.box[1],
+					e + by < o.box[2],
+					n + by < o.box[3]
+				];
+				// Those of its own, and what joins one to it, or runs along the shore, as a ribbon.
+				const broad = grown(grown(land, -RIBBON), RIBBON);
+				const ribbons = combine(ClipType.ctDifference, land, broad, PolyFillType.pftNonZero);
+				let slivers = [...combine(ClipType.ctIntersection, land, broad), ...ribbons].filter(
+					(path) =>
+						Area(path) > TOUCH * UNIT ** 2 &&
+						Area(path) < SLIVER * UNIT ** 2 &&
+						!combine(ClipType.ctDifference, [path], beside).length
+				);
+				let main = combine(ClipType.ctDifference, land, slivers);
+				if (!elsewhere.includes(true) && !main.length) [main, slivers] = [land, []];
+				const shore = main.length
+					? combine(ClipType.ctIntersection, offset(main, WATER), water, PolyFillType.pftNonZero)
+					: [];
+				return { o, own, slivers, main, shore };
+			});
+		for (const one of here)
+			for (const other of here) {
+				const { state } = one.o;
+				if (one === other || other.o.state.from > state.to || state.from > other.o.state.to)
+					continue;
+				for (const sliver of one.slivers)
+					if (combine(ClipType.ctIntersection, grown([sliver], ROUGH), other.main).length) {
+						one.o.lost.push(sliver);
+						other.o.won.push(sliver);
+					}
+				const taken = combine(ClipType.ctIntersection, one.own, other.shore);
+				one.o.lost.push(...taken);
+				other.o.won.push(...taken);
+			}
+	}
+	return all.map(({ state, paths, lost, won }) => {
+		if (!lost.length && !won.length) return state;
+		const left = combine(ClipType.ctDifference, paths, lost).filter(
+			(path) => Math.abs(Area(path)) > TOUCH * UNIT ** 2
+		);
+		return { ...state, shape: shapeOf(left, won) };
+	});
 }
 
 /** Whether two shapes' boxes meet. */
