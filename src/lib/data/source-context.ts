@@ -4057,11 +4057,11 @@ export const CONTEXT: Record<
 		context:
 			'The weight of the tanga of the khans of Bukhara and the silver in it, by a historian who studied hoards and deeds. Most years have the standard weight, not that of coins, and the deeds name the silver only now and then.'
 	},
-	'numista-novgorod': {
+	'khan-novgorod': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The weights of three kinds of denga struck at Novgorod before Moscow took it. Collectors’ figures, for single types, and the silver in them is not given.'
+			'The weight that the first dengas of Novgorod were struck to, and the silver in those that another historian examined. It names neither how many she examined nor how much single coins differ.'
 	},
 	'federici-ganza': {
 		group: 'fx',

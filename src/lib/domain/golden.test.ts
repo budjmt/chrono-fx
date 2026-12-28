@@ -5401,7 +5401,7 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XSH', 1508, 'XAG', 5.15],
 		['X-XSH', 1590, 'XAG', 4.5],
 		['X-XSH', 1690, 'XAG', 1.14],
-		['X-NVD', 1450, 'XAG', 0.71],
+		['X-NVD', 1450, 'XAG', 0.73],
 		['X-XGZ', 1569, 'XAU', 1.77],
 		['X-XKB', 1322, 'XAG', 8],
 		['X-XBA', 1260, 'XAG', 2125],

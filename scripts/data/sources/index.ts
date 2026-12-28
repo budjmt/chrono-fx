@@ -2842,15 +2842,17 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf'
 		}
 	},
-	'numista-novgorod': {
-		id: 'numista-novgorod',
-		name: 'Numista: dengas of the Novgorod Republic, 1420–1478',
-		url: 'https://en.numista.com/420004',
+	'khan-novgorod': {
+		id: 'khan-novgorod',
+		name: 'N. Khan: the weight and fineness of the Novgorod denga',
+		url: 'https://nkhan.ru/glava-iz-monografii-denezhnyie-sistemyi-drevney-rusi-i-zolotoy-ordyi-v-kontse-xiii-pervoy-polovine-xv-vv-vzaimovliyanie-i-protivostoyanie/',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
-			title: 'Denga, Novgorod Republic (Rus Principalities), 1420–1478',
-			url: 'https://en.numista.com/420004'
+			author: 'Khan, Nikolay',
+			title:
+				'Денежные системы Древней Руси и Золотой Орды в конце XIII – первой половине XV вв.: взаимовлияние и противостояние',
+			url: 'https://nkhan.ru/glava-iz-monografii-denezhnyie-sistemyi-drevney-rusi-i-zolotoy-ordyi-v-kontse-xiii-pervoy-polovine-xv-vv-vzaimovliyanie-i-protivostoyanie/'
 		}
 	},
 	'federici-ganza': {

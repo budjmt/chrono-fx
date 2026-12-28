@@ -447,20 +447,31 @@ const BUKHARAN: Point[] = [
 ];
 
 // ── The Novgorod denga ────────────────────────────────────────────────────────
-export const NOVGOROD = (id: string, type: string, quote: string | string[]) =>
-	read(`Numista, N# ${id}: ${type}`, `https://en.numista.com/${id}`, quote);
+export const NOVGOROD = (quote: string | string[]) =>
+	read(
+		'N. Khan, chapter of “Денежные системы Древней Руси и Золотой Орды в конце XIII – первой половине XV вв.” (2015)',
+		'https://nkhan.ru/glava-iz-monografii-denezhnyie-sistemyi-drevney-rusi-i-zolotoy-ordyi-v-kontse-xiii-pervoy-polovine-xv-vv-vzaimovliyanie-i-protivostoyanie/',
+		quote
+	);
 const DENGA: Point[] = [
 	{
 		years: [1420, 1478],
-		grams: 0.71,
-		low: 0.63,
-		high: 0.79,
+		grams: 0.73,
+		low: 0.6,
+		high: 0.78,
 		tier: 'D',
-		source: 'numista-novgorod',
-		how: 'One denga of the republic: 0.71 g for one type, 0.63 g for another and 0.79 g for a third, counted as pure silver, as the fineness is not given (inference).',
+		source: 'khan-novgorod',
+		how: 'One denga of the republic: 0.76 g by the standard of the first ones, 96% silver, as almost all that Sotnikova examined were: 0.73 g (derived). The range is from a type that weighs 0.63 g to the 0.81 g given for those after 1446, at the same 96% (inference).',
 		cites: [
-			NOVGOROD('420004', 'a denga of the Novgorod Republic, 1420–1478', 'Weight 0.71 g'),
-			NOVGOROD('353827', 'a denga of the Novgorod Republic, 1420–1447', 'Weight 0.63 g')
+			NOVGOROD([
+				'эти малоформатные монеты имели вес стопы 0,76 г.',
+				'Практически все монеты, исследованные Сотниковой, имеют высокую пробу 960°'
+			]),
+			read(
+				'Numista, N# 353827: a denga of the Novgorod Republic, 1420–1447',
+				'https://en.numista.com/353827',
+				'Weight 0.63 g'
+			)
 		]
 	}
 ];

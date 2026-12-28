@@ -4556,7 +4556,7 @@ The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute 
 
 Read as search extracts or through a page-fetching tool, not on the page images.
 
-- **Novgorod denga** `X-NVD`, 1420–1478, solid; D. 0.71 g ([Numista 420004](https://en.numista.com/420004)), with 0.63 g ([353827](https://en.numista.com/353827)) and 0.79 g ([Numisquare](https://www.numisquare.com/denga-type-2-c-d-1420-1478-1593558360.html?lang=en)) as its range; no fineness given, so counted as pure. The kuna was given up in 1410 ([HSE](https://publications.hse.ru/en/view/896371109)); what was used from 1400 to 1419 isn't shown.
+- **Novgorod denga** `X-NVD`, 1420–1478, solid; D. 0.73 g of silver: 0.76 g by the standard of the first ones, at 96%, the fineness of almost all that Sotnikova examined ([Khan 2015](https://nkhan.ru/glava-iz-monografii-denezhnyie-sistemyi-drevney-rusi-i-zolotoy-ordyi-v-kontse-xiii-pervoy-polovine-xv-vv-vzaimovliyanie-i-protivostoyanie/), who cites her; her own work was not read). Range 0.60–0.78 g: 0.63 g ([Numista 353827](https://en.numista.com/353827)) to 0.81 g (Khan, after 1446), at 96%. Russian Wikipedia has about 0.94 g for the first ones, 216 from 204 g, which no weighed coin found comes near. The kuna was given up in 1410 ([HSE](https://publications.hse.ru/en/view/896371109)); what was used from 1400 to 1419 isn't shown.
 - **Ganza** `X-XGZ`, 1569–1727, dotted over the Toungoo state; D, one value. Federici in 1569: a viss was worth half a ducat; Fitch in 1586: half a crown or somewhat less; Hamilton in 1727: it passed "all over the Pegu Dominions".
 - **Silver by weight** in Lan Xang, 1501–1708, dotted: ingots called tiger tongues, 16th to 18th century ([MoneyMuseum](https://www.moneymuseum.com/en/coins?&id=1308)).
 
