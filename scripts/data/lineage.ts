@@ -5828,7 +5828,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XCA', 'X-HNP', '1862', 1, 'C', {
 		...WIKI('Honduran peso', '2026-12-15'),
 		informational: true,
-		note: '“The peso replaced the real at a rate of 1 peso = 8 reales.” The reales were the Central American Republic’s, then each state’s own, often of worse silver, so each converts by its own value, not through this link.'
+		note: '“The peso replaced the real at a rate of 1 peso = 8 reales.” The reales were the Central American Republic’s, then each state’s own, often of worse silver, so each converts by its own value, not through this link. Honduras’s first peso was of copper, at about 64 to one in silver.'
 	}),
 	link('X-XCA', 'X-SVO', '1877', 1, 'C', {
 		...WIKI('Salvadoran peso', '2026-12-15'),

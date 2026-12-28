@@ -9025,6 +9025,44 @@ export const dunlop1847 = (page: number, quote: string | string[]): Citation =>
 		archive('travelsincentra00dunlgoog'),
 		quote
 	);
+/** Four witnesses to Honduras's copper money, and the mint's own history. Read on the page images (R-136). */
+export const squier1855 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Squier, E. G. (1855). Notes on Central America. New York: Harper, p. ${page}`,
+		archive('notesoncentralam00squi'),
+		quote
+	);
+export const scherzer1857 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Scherzer, C. (1857). Wanderungen durch die mittel-amerikanischen Freistaaten. Braunschweig: Westermann, p. ${page}`,
+		archive('durchdiemittel00sche'),
+		quote
+	);
+export const wells1857 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Wells, W. V. (1857). Explorations and Adventures in Honduras. New York: Harper, p. ${page}`,
+		archive('explorationsadve00inwell'),
+		quote
+	);
+export const lazo1888 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Lazo, J. E. (1888), on the history of the coinage, reprinted in Revista de la Universidad (Tegucigalpa), February 1909, p. ${page}`,
+		'https://tzibalnaah.unah.edu.hn/bitstream/handle/123456789/202/RUNAH190902.pdf?sequence=2&isAllowed=y',
+		quote
+	);
+export const vera1899 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Vera, R. (1899). Apuntes para la historia de Honduras. Santiago de Chile, p. ${page}`,
+		archive('apuntesparalahis00vera'),
+		quote
+	);
+/** An auction catalogue's note, unsigned and without its source. Read in a browser: the site refuses scripts. */
+export const heritage2014Honduras = (quote: string | string[]): Citation =>
+	read(
+		'Heritage Auctions (2014). Sale 3032, Chicago, lot 25211: Honduras, pattern 8 pesos of 1862',
+		'https://coins.ha.com/itm/honduras/world-coins/honduras-republic-bronze-proof-pattern-8-pesos-1862-t-a-/a/3032-25211.s',
+		quote
+	);
 export const squier1858 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Squier, E. G. (1858). The States of Central America. New York: Harper, p. ${page}`,

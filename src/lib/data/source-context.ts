@@ -702,6 +702,42 @@ export const CONTEXT: Record<
 		context:
 			'Nepal’s silver mohar by its weight (about 5.4 g) and the fineness of dated assays, 1650–1834, through the debasements of 1735–1753 and 1808–1820; then 2.4 mohars to the Indian rupee, the Kathmandu rate.'
 	},
+	'dunlop-1847': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The copper money of Honduras in 1844–46, by a traveller there in those years.'
+	},
+	'squier-1855': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The copper money of Honduras about 1853, by a former US envoy who travelled there.'
+	},
+	'squier-1858': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The copper money of Honduras in 1858, by a former US envoy who had travelled there.'
+	},
+	'scherzer-1857': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The copper money of Honduras in 1854, by a traveller who changed money at Comayagua.'
+	},
+	'wells-1857': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The copper money of Honduras in 1854–55, by a traveller there in those years.'
+	},
+	'lazo-1888': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The silver ordered for Honduras’s coins in 1832, by a director of its mint.'
+	},
+	'heritage-3032': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What Honduras’s copper money was worth in 1859–62. An auction catalogue’s note, which names no source.'
+	},
 	'eckfeldt-1842': {
 		group: 'fx',
 		tier: 'C',

@@ -822,6 +822,120 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'dunlop-1847': {
+		id: 'dunlop-1847',
+		name: 'Dunlop, Travels in Central America (Honduras’s copper money, 1844–46)',
+		url: 'https://archive.org/details/travelsincentra00dunlgoog',
+		license: 'Public domain (published 1847)',
+		ref: {
+			type: 'book',
+			author: 'Dunlop, R. G.',
+			date: '1847',
+			title: 'Travels in Central America',
+			publisher: 'Longman',
+			detail: 'P. 322',
+			url: 'https://archive.org/details/travelsincentra00dunlgoog',
+			retrieved: '2026-12-28'
+		}
+	},
+	'squier-1855': {
+		id: 'squier-1855',
+		name: 'Squier, Notes on Central America (Honduras’s copper money, about 1853)',
+		url: 'https://archive.org/details/notesoncentralam00squi',
+		license: 'Public domain (published 1855)',
+		ref: {
+			type: 'book',
+			author: 'Squier, E. G.',
+			date: '1855',
+			title: 'Notes on Central America',
+			publisher: 'Harper',
+			detail: 'P. 229',
+			url: 'https://archive.org/details/notesoncentralam00squi',
+			retrieved: '2026-12-28'
+		}
+	},
+	'squier-1858': {
+		id: 'squier-1858',
+		name: 'Squier, The States of Central America (Honduras’s copper money, 1858)',
+		url: 'https://archive.org/details/statescentralam00squigoog',
+		license: 'Public domain (published 1858)',
+		ref: {
+			type: 'book',
+			author: 'Squier, E. G.',
+			date: '1858',
+			title: 'The States of Central America',
+			publisher: 'Harper',
+			detail: 'P. 271',
+			url: 'https://archive.org/details/statescentralam00squigoog',
+			retrieved: '2026-12-28'
+		}
+	},
+	'scherzer-1857': {
+		id: 'scherzer-1857',
+		name: 'Scherzer, Wanderungen durch die mittel-amerikanischen Freistaaten (Honduras’s copper money, 1854)',
+		url: 'https://archive.org/details/durchdiemittel00sche',
+		license: 'Public domain (published 1857)',
+		ref: {
+			type: 'book',
+			author: 'Scherzer, C.',
+			date: '1857',
+			title:
+				'Wanderungen durch die mittel-amerikanischen Freistaaten Nicaragua, Honduras und San Salvador',
+			publisher: 'Westermann',
+			detail: 'P. 325',
+			url: 'https://archive.org/details/durchdiemittel00sche',
+			retrieved: '2026-12-28'
+		}
+	},
+	'wells-1857': {
+		id: 'wells-1857',
+		name: 'Wells, Explorations and Adventures in Honduras (Honduras’s copper money, 1854–55)',
+		url: 'https://archive.org/details/explorationsadve00inwell',
+		license: 'Public domain (published 1857)',
+		ref: {
+			type: 'book',
+			author: 'Wells, W. V.',
+			date: '1857',
+			title: 'Explorations and Adventures in Honduras',
+			publisher: 'Harper',
+			detail: 'Pp. 567 and 570',
+			url: 'https://archive.org/details/explorationsadve00inwell',
+			retrieved: '2026-12-28'
+		}
+	},
+	'lazo-1888': {
+		id: 'lazo-1888',
+		name: 'Lazo, history of the coinage of Honduras (1888)',
+		url: 'https://tzibalnaah.unah.edu.hn/bitstream/handle/123456789/202/RUNAH190902.pdf?sequence=2&isAllowed=y',
+		license: 'Public domain (published 1909); figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Lazo, J. E.',
+			date: '1909',
+			title:
+				'On the history of the coinage of Honduras, written in 1888 and reprinted in the issue of February 1909',
+			publisher: 'Revista de la Universidad (Tegucigalpa)',
+			detail: 'Pp. 72–73',
+			url: 'https://tzibalnaah.unah.edu.hn/bitstream/handle/123456789/202/RUNAH190902.pdf?sequence=2&isAllowed=y',
+			retrieved: '2026-12-28'
+		}
+	},
+	'heritage-3032': {
+		id: 'heritage-3032',
+		name: 'Heritage Auctions, sale 3032, lot 25211 (Honduras’s copper money, late 1850s)',
+		url: 'https://coins.ha.com/itm/honduras/world-coins/honduras-republic-bronze-proof-pattern-8-pesos-1862-t-a-/a/3032-25211.s',
+		license: 'Copyrighted; one figure cited as a fact, with a short quotation',
+		ref: {
+			type: 'webpage',
+			author: 'Heritage Auctions',
+			date: '2014',
+			title: 'Honduras: Republic bronze Proof Pattern 8 Pesos 1862 T-A',
+			publisher: 'Heritage Auctions',
+			detail: 'Lot 25211',
+			url: 'https://coins.ha.com/itm/honduras/world-coins/honduras-republic-bronze-proof-pattern-8-pesos-1862-t-a-/a/3032-25211.s',
+			retrieved: '2026-12-28'
+		}
+	},
 	'eckfeldt-1842': {
 		id: 'eckfeldt-1842',
 		name: 'Eckfeldt and Du Bois, A Manual of Gold and Silver Coins (assays at the US Mint)',

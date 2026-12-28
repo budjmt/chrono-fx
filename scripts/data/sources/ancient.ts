@@ -36,7 +36,13 @@ import {
 	colombiaLaws1826,
 	dargent2021,
 	dunlop1847,
+	heritage2014Honduras,
+	lazo1888,
+	scherzer1857,
+	squier1855,
 	squier1858,
+	vera1899,
+	wells1857,
 	eckfeldt1842,
 	eckfeldt1852,
 	flatt1988,
@@ -15427,7 +15433,179 @@ const beforeSterlingRates = (
 		cites: [...also, book('chalmers-1893', page, quote)],
 		source: 'chalmers-1893'
 	}));
+/**
+ * Honduras's copper money (R-136, 2026-12-28), as copper for one in silver. The silver dollar is the app's
+ * Central American one for the same years. It ends in 1858, and is carried forward to 1862.
+ * Travellers and an auction catalogue give the rates; the years between them take the geometric mean of
+ * the rates on either side (E).
+ */
+const HN_DOLLAR = 415 * 0.06479891;
+const HN_SILVER = { early: HN_DOLLAR * 0.896, forties: HN_DOLLAR * 0.887, later: HN_DOLLAR * 0.85 };
+const DUNLOP_THIRD = dunlop1847(
+	322,
+	'This debased money has already fallen to a third of its nominal value'
+);
+const SQUIER_TWELVE = squier1855(
+	229,
+	'until now it passes at the rate of twelve dollars of “cobre” for one of “plata” or silver'
+);
+const WELLS_SIXTEEN = wells1857(567, [
+	'The dollar referred to is of copper, rating from 15 to 17 to the “duro,” or silver dollar.',
+	'Sometimes, however, these are received as low as 12 and as high as 25 to the dollar'
+]);
+const SQUIER_TWENTY = squier1858(
+	271,
+	'until now it passes at the rate of twenty dollars of “cobre” for one of “plata” or silver'
+);
+const VERA_HALF = vera1899(224, 'en el interior la moneda perdió la mitad de su valor');
+const HERITAGE_64 = heritage2014Honduras(
+	'1 Real of good silver was worth 64 Reales in provisional copper coins'
+);
+const LAZO_HALF = lazo1888(
+	72,
+	'en 1832, por decreto del Supremo Gobierno, se mandó ligar la moneda á una ley que corresponde actualmente á 500 milésimos'
+);
+const HONDURAS_REAL: Standard[] = [
+	{
+		years: [1832, 1838],
+		grams: (HN_DOLLAR / 8) * 0.5,
+		low: (HN_DOLLAR / 8) * (1 / 3),
+		high: HN_SILVER.early / 8,
+		tier: 'D',
+		how: 'By its silver. A decree of 1832 made the coins half copper, called “media leche” (half milk): 1.68 g of silver at the old weight, which is assumed (derived). Vera says the money lost half its value inland, in a passage on about 1837. Wikipedia has a third silver (the bottom of the range); a full real, its face, is the top.',
+		cites: [
+			LAZO_HALF,
+			VERA_HALF,
+			wiki('Honduran real', 'The first issues were minted in 33.3% silver')
+		],
+		source: 'lazo-1888'
+	},
+	{
+		years: [1839, 1843],
+		grams: HN_SILVER.forties / 8 / Math.sqrt(6),
+		low: HN_SILVER.forties / 8 / 3,
+		high: HN_SILVER.forties / 8 / 2,
+		tier: 'E',
+		how: 'An estimate: no rate was found. It lies between half its face, as Vera has it by about 1837, and a third, what it passed for by 1844–46 (their geometric mean, derived). The coins were issued without limit from 1839.',
+		cites: [VERA_HALF, DUNLOP_THIRD],
+		source: 'dunlop-1847'
+	},
+	{
+		years: [1844, 1846],
+		grams: HN_SILVER.forties / 8 / 3,
+		tier: 'D',
+		how: 'Fallen “to a third of its nominal value”, says Dunlop, who was in Central America in these years: 3 for one in silver, or 0.99 g (derived). The government paid in it, but took its duties only in gold or silver.',
+		cites: [DUNLOP_THIRD],
+		source: 'dunlop-1847'
+	},
+	{
+		years: [1847, 1852],
+		grams: HN_SILVER.later / 8 / 6,
+		low: HN_SILVER.later / 8 / 12,
+		high: HN_SILVER.later / 8 / 3,
+		tier: 'E',
+		how: 'An estimate: no rate was found. It fell from 3 for one in silver in 1844–46 to 12 by about 1853; 6 is their geometric mean (derived).',
+		cites: [DUNLOP_THIRD, SQUIER_TWELVE],
+		source: 'squier-1855'
+	},
+	{
+		years: [1853, 1853],
+		grams: HN_SILVER.later / 8 / 12,
+		tier: 'D',
+		how: '12 for one in silver (derived). Squier travelled there in 1853 and published in 1855; his “now” could be either. The northern departments refused the copper and used silver.',
+		cites: [SQUIER_TWELVE],
+		source: 'squier-1855'
+	},
+	{
+		years: [1854, 1854],
+		grams: HN_SILVER.later / 8 / 14,
+		low: HN_SILVER.later / 8 / 17,
+		high: HN_SILVER.later / 8 / 12,
+		tier: 'C',
+		how: '14 for one in silver at Comayagua, the capital, where Scherzer was given 70 copper pesos for a pound sterling, reckoned at 5 in silver (derived). Squier has 12 at about this time, and Wells 15 to 17 a little later (the range).',
+		cites: [
+			scherzer1857(325, [
+				'Während meiner Reisen bezahlte man in Comayagua für einen Piaster in Silber vierzehn Piaster in Kupfer.',
+				'erhielt ich siebenzig Piaster in Kupfer'
+			]),
+			SQUIER_TWELVE,
+			WELLS_SIXTEEN
+		],
+		source: 'scherzer-1857'
+	},
+	{
+		years: [1855, 1855],
+		grams: HN_SILVER.later / 8 / 16,
+		low: HN_SILVER.later / 8 / 32,
+		high: HN_SILVER.later / 8 / 12,
+		tier: 'D',
+		how: '15 to 17 for one in silver: 16 is the middle (derived). Wells, there from 1854 to the spring of 1855, saw 12 to 25, as copper was scarce or plentiful. Three pages on he contradicts himself: 16 was the first rate, now fallen to half its value, which would be 32 (the bottom of the range).',
+		cites: [
+			WELLS_SIXTEEN,
+			wells1857(570, [
+				'though originally passed at the rate of sixteen to a silver dollar',
+				'have now depreciated to half that nominal value'
+			])
+		],
+		source: 'wells-1857'
+	},
+	{
+		years: [1856, 1856],
+		grams: HN_SILVER.later / 8 / Math.sqrt(16 * 20),
+		low: HN_SILVER.later / 8 / 32,
+		high: HN_SILVER.later / 8 / 12,
+		tier: 'E',
+		how: 'An estimate: about 18 for one in silver, between Wells’s 16 for 1855 and Squier’s 20 for 1858 (their geometric mean, derived).',
+		cites: [WELLS_SIXTEEN, SQUIER_TWENTY],
+		source: 'squier-1858'
+	},
+	{
+		years: [1857, 1858],
+		grams: HN_SILVER.later / 8 / 20,
+		low: HN_SILVER.later / 8 / 64,
+		high: HN_SILVER.later / 8 / 15,
+		tier: 'D',
+		how: '20 for one in silver, says Squier in 1858 (derived), who had 12 in his book of 1855. An auction catalogue puts it at about 64 “by the late 1850’s” (the bottom of the range). The coins of these years were pure copper.',
+		cites: [
+			SQUIER_TWENTY,
+			HERITAGE_64,
+			lazo1888(72, 'pero la de 1857 y 1858 fué pura moneda de cobre')
+		],
+		source: 'squier-1858'
+	},
+	{
+		years: [1859, 1862],
+		grams: HN_SILVER.later / 8 / 64,
+		low: HN_SILVER.later / 8 / 64,
+		high: HN_SILVER.later / 8 / 20,
+		tier: 'D',
+		how: 'About 64 for one in silver (derived), from an auction catalogue that names no source and says “by the late 1850’s”. Squier had 20 in 1858 (the top of the range). The mint closed in 1859. The copper coins of 1862, up to 8 pesos, fit 64: 8 pesos would be one silver real.',
+		cites: [
+			HERITAGE_64,
+			SQUIER_TWENTY,
+			lazo1888(72, 'En el año de 1859, la Casa de Moneda se cerró')
+		],
+		source: 'heritage-3032'
+	}
+];
 const HONDURAS_SILVER_PESO: Standard[] = [
+	{
+		years: [1862, 1862],
+		grams: HN_SILVER.later / 64,
+		low: HN_SILVER.later / 64,
+		high: HN_SILVER.later / 20,
+		tier: 'D',
+		how: 'The first peso was copper, struck in England to replace the old provisional coins and counted in the same money: about 64 for one in silver (derived), from an auction catalogue that names no source; Squier had 20 in 1858 (the top of the range). It was accepted at first, then lost value and went out of use; no rate was found for 1863–69.',
+		cites: [
+			HERITAGE_64,
+			heritage2014Honduras('the denominations of these coins are stated in Moneda Provisional'),
+			lazo1888(
+				73,
+				'Tuvo esta moneda aceptación al principio, pero cuando se notó la gran cantidad que había en circulación, fué perdiendo su valor y hasta dejó de circular.'
+			)
+		],
+		source: 'heritage-3032'
+	},
 	{
 		years: [1870, 1870],
 		grams: 22.5 / 1.92,
@@ -16387,6 +16565,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'CRC', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_COLON_SILVER) },
 	{ id: 'X-CRP', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_SILVER_PESO) },
 	{ id: 'X-NIP', hub: 'XAG', reach: 0, anchors: anchorsOf(NICARAGUA_SILVER_PESO) },
+	{ id: 'X-HNR', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_REAL) },
 	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },
 	{
 		id: 'X-NSC',

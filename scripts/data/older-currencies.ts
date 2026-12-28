@@ -4556,7 +4556,7 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['real', 'reales', 'Honduras'],
 		issuers: ['HN'],
 		region: 'americas',
-		// Its own coins from 1832, debased to copper by 1855; no source gives a value year by year.
+		// Its own coins from 1832, debased to copper by the 1850s; values in sources/ancient.ts (HONDURAS_REAL).
 		years: [1832, 1862],
 		economy: 'HN',
 		cite: wiki('Honduran real', "Honduras's own real was introduced in 1832."),

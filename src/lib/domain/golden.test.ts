@@ -9319,6 +9319,26 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('X-XLP', 'X-XLT', 1400), 0.8, 1e-4);
 	});
 
+	it('values Honduras’s copper money by what it passed for in silver (R-136)', () => {
+		const silver = 415 * 0.06479891 * 0.85; // the Central American dollar of 1847–58
+		for (const [y, copper, tier] of [
+			[1853, 12, 'D'], // Squier
+			[1854, 14, 'C'], // Scherzer
+			[1855, 16, 'D'], // Wells
+			[1858, 20, 'D'], // Squier again
+			[1862, 64, 'D'] // Heritage
+		] as const) {
+			near(grams('X-HNR', y), silver / 8 / copper, 1e-3);
+			expect(run(1, 'X-HNR', y, 'XAG', y, 'cti')).toMatchObject({ tier });
+		}
+		near(grams('X-HNR', 1845), (415 * 0.06479891 * 0.887) / 24, 1e-3); // Dunlop: a third
+		near(grams('X-HNP', 1862), silver / 64, 1e-3);
+		const { value, low } = history.fx['X-HNP']!.anchors!.find((x) => x.year === 1862)!;
+		near(value / low!, 64 / 20, 1e-3); // Squier's 20 in 1858 is the other end
+		near(grams('X-HNP', 1862), 8 * grams('X-HNR', 1862), 1e-3);
+		expect(history.fx['X-HNP']!.anchors!.some((a) => a.year > 1862 && a.year < 1870)).toBe(false);
+	});
+
 	it('says that Italian Somaliland’s own silver was struck but not issued (R-167)', () => {
 		const lira = history.fx['X-SOL']!;
 		for (const seg of lira.segments) {

@@ -833,3 +833,41 @@ C unless marked. All the months are in [state-scales-1777-82.csv](data/state-sca
 ### Still empty
 
 New Jersey, Maryland and Georgia in 1781, and South Carolina in 1781–82: no rate for the state's own money was found.
+
+## 27. Honduras's copper money, 1832–62 (2026-12-28)
+
+The real (`X-HNR`) had no rate at all, and the peso (`X-HNP`) none before 1870. Earlier passes had read one page of Dunlop for the silver (p. 323) and missed the copper on the page before.
+
+### What was added
+
+Copper for one in silver. The silver dollar is the app's Central American one: 23.85 g to 1846, then 22.86 g, carried forward from 1858 to 1862.
+
+| Years | Copper for one | Tier | Source |
+| --- | --- | --- | --- |
+| 1832–38 | by its silver, 1.68 g a real | D | a decree of 1832 ordered half silver ([Lazo](https://tzibalnaah.unah.edu.hn/bitstream/handle/123456789/202/RUNAH190902.pdf?sequence=2&isAllowed=y), p. 72); by about 1837 it had lost half its value inland ([Vera](https://archive.org/details/apuntesparalahis00vera) 1899, p. 224) |
+| 1839–43 | 2.4 (2 to 3) | E | geometric mean of the rates on either side (derived) |
+| 1844–46 | 3 | D | [Dunlop](https://archive.org/details/travelsincentra00dunlgoog) (1847), p. 322: "fallen to a third of its nominal value" |
+| 1847–52 | 6 (3 to 12) | E | geometric mean (derived) |
+| 1853 | 12 | D | [Squier](https://archive.org/details/notesoncentralam00squi) (1855), p. 229 |
+| 1854 | 14 (12 to 17) | C | [Scherzer](https://archive.org/details/durchdiemittel00sche) (1857), p. 325: what he was paid at Comayagua |
+| 1855 | 16 (12 to 32) | D | [Wells](https://archive.org/details/explorationsadve00inwell) (1857), p. 567: "from 15 to 17" |
+| 1856 | 17.9 (12 to 32) | E | geometric mean (derived) |
+| 1857–58 | 20 (15 to 64) | D | [Squier](https://archive.org/details/statescentralam00squigoog) (1858), p. 271 |
+| 1859–62 | 64 (from 20) | D | [Heritage Auctions](https://coins.ha.com/itm/honduras/world-coins/honduras-republic-bronze-proof-pattern-8-pesos-1862-t-a-/a/3032-25211.s), sale 3032 (2014), lot 25211 |
+
+The peso takes the same 64 for 1862 (D). All were read on the page images, but Heritage's, a web page.
+
+### Decisions
+
+- **The copper peso of 1862 was not a silver peso.** The encyclopedias say only that a peso replaced 8 reales. Both were counted in the provisional money: Heritage says the coins' "denominations … are stated in Moneda Provisional". That explains a copper coin of 8 pesos, worth about one silver real.
+- **Heritage's 64 names no source.** It says "by the late 1850's", but Squier has 20 in 1858, so it is used only from 1859. It is kept because the coins of 1862 fit it. A Honduran website has "ocho pesos hondureños de 1862" at about a real, also without a source, and may be repeating it.
+- **Wells gives two figures.** On p. 567 the copper dollar rates "from 15 to 17" to the silver one. On p. 570 the coins "originally passed at the rate of sixteen to a silver dollar" and "have now depreciated to half that nominal value", which would be 32. The first is used, since Scherzer and Squier are near it. The second is the bottom of the range.
+- **Squier's stock of copper in 1858** ("$1,500,000 in nominal value, equal to $750,000 in silver") would be 2 for one. It contradicts his own rate in the same paragraph and is probably a misprint for $75,000 (an inference).
+- **1832–38 goes by silver**, since no dated rate was found. Vera's half agrees with it. Wikipedia has a third silver, not half.
+
+### Still empty
+
+- **The peso, 1863–69.** Lazo (p. 73) says the copper was accepted at first, then lost value and went out of use. No rate was found in the US consular reports of 1862–68, searched by keyword in poor scans. The nickel money of 1869 passed at its face, at 100 for one within a month, then at 500: too unsteady for a yearly value.
+- **Not read:** Castillo Flores's history of Honduras's coins (1974), which a dealers' newsletter of May 2013 cites. The newsletter refuses scripts, and a collectors' forum on the coins of 1853–62 has a bot check.
+
+**Checked by the financial-history auditor** before integration. It confirmed the quotations and the arithmetic, and found Squier's rate of 1858 and Vera's passage. The first draft had 64 from 1857.

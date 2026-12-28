@@ -2937,10 +2937,11 @@ Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16
 - **Cuba, 1899–1914** (2026-12-25): Johnson, _The History of Cuba_, vol. 5 (1920), and _The Cuba Review_ (1907), both public domain.
 - **The American states' pounds, 1784–93** (2026-12-25): Kelly's _Universal Cambist_ (1821), p. 353, public domain, checked against Morris (1782) and Jefferson (1784).
 - **Seven states' pounds in the war, 1775–83** (2026-12-28): the states' own scales of depreciation, paper for one in coin by month. `nj-acts-1784` (New Jersey's acts of 1781), `hening-10-1822` (Virginia, 1781; in place of McCusker's coin rates for 1777–81), `nc-records-24` (North Carolina, 1783), `sc-statutes-1838` (South Carolina, 1783), `georgia-digest-1800` (Georgia, 1783) and `phillips-1866` (Pennsylvania, Delaware, Maryland), all public domain (R-136, §26).
+- **Honduras's copper money, 1832–62** (2026-12-28): `dunlop-1847`, `squier-1855`, `squier-1858`, `scherzer-1857`, `wells-1857` and `lazo-1888`, all public domain, and `heritage-3032`, an auction catalogue's note, copyrighted: one figure and a short quotation. The auction site refuses scripts, so it was read in a browser (R-136, §27).
 
 ### Currencies named in other currencies' articles (2026-12-21)
 
-Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real and the Indies' Japanese guilder are valued by
+Fifteen currencies that articles name but the catalogue lacked. All but the Honduran real (added 2026-12-28) and the Indies' Japanese guilder are valued by
 one fixed rate: to silver or a currency with yearly values in curation.ts `FX_PEGS`, or to a coin valued by its silver
 (the Spanish dollar, the livre tournois, the Central American peso) in ancient.ts. None has a
 market series.
@@ -2955,7 +2956,7 @@ market series.
 | `X-ITU` | Luccan lira                   | 1826–1847 | 4.72 g at .666, 3.14 g fine (Wikipedia in Italian, “Lira lucchese”)      | B    |
 | `X-SOL` | Italian Somaliland lira       | 1925–1941 | the Italian lira at par; its own silver was never issued (R-167)         | B    |
 | `X-CRR` | Costa Rican real              | 1842–1850 | 8 to the Central American peso                                           | C    |
-| `X-HNR` | Honduran real                 | 1832–1862 | none: debased to copper; links only                                      | –    |
+| `X-HNR` | Honduran real                 | 1832–1862 | copper for one in silver, by travellers and an auction note (R-136, §27) | C–E  |
 | `X-IDJ` | Japanese guilder (the Indies) | 1942–1946 | none: links only; 100 to 3 NICA guilders in 1946                         | –    |
 | `X-TTS` | Trinidadian dollar            | 1798–1814 | the Spanish dollar                                                       | C    |
 | `X-TTB` | Tobagonian dollar             | 1798–1814 | the Spanish dollar                                                       | C    |
