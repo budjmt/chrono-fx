@@ -16,8 +16,8 @@ export const RICE_AND_SILK: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'international',
-		// No sign of its own: a sheaf, which Unicode names “ear of rice”.
-		symbol: '🌾',
+		// No sign of its own: a bowl of it (the user, 2026-12-27), as the sheaf is wheat's and barley's.
+		symbol: '🍚',
 		symbolSource: 'emoji',
 		kind: 'other'
 		// No article: Wikipedia's is about the crop, not its use as money.
