@@ -139,6 +139,10 @@ describe('"In wheat" after 1500, for years before 1915', () => {
 		expect(s.labourEra).toBe(true);
 		expect(s.gives('labour')).toBe(true);
 		expect(s.effectiveMethod).not.toBe('labour');
+		// Nor sheep and horses (R-166): offered where they give a result, and a horse has no price now.
+		expect(s.gives('sheep')).toBe(true);
+		expect(s.gives('horses')).toBe(false);
+		expect(s.effectiveMethod).toBe('itc');
 	});
 
 	it('is not offered from 1915, though wheat is priced then (US farm prices)', () => {

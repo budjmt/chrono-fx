@@ -66,7 +66,7 @@ test('the map shows a currency where and when it was used', async ({ page }) => 
 	await expect(dialog.getByRole('heading', { name: 'currencies in 100 CE' })).toBeVisible();
 	await dialog.getByRole('button', { name: /^Roman denarius/ }).click();
 	await expect(map).toHaveAccessibleName(
-		'Map of where the Roman denarius was used in 100 CE: Kingdom of Armenia, Roman Empire'
+		'Map of where the Roman denarius was used in 100 CE: Caucasian Albania, Caucasian Iberia, Kingdom of Armenia, Roman Empire'
 	);
 	// The names follow the year.
 	await dialog.getByRole('button', { name: 'All currencies' }).click();
@@ -574,7 +574,7 @@ test('the timeline shows what was used where together', async ({ page }) => {
 	// Back to the map at the same year.
 	await rows.getByRole('button', { name: /^Show on the map in 100 CE/ }).click();
 	await expect(map).toHaveAccessibleName(
-		/denarius was used in 100 CE: Kingdom of Armenia, Roman Empire/
+		/denarius was used in 100 CE: Caucasian Albania, Caucasian Iberia, Kingdom of Armenia, Roman Empire/
 	);
 });
 
@@ -621,7 +621,7 @@ test('the list names every place’s money in one year', async ({ page }) => {
 	await expect(place('India')).toBeHidden();
 	await place('France').getByRole('button', { name: 'France' }).click();
 	await expect(map).toHaveAccessibleName(
-		/denarius was used in 100 CE: Kingdom of Armenia, Roman Empire/
+		/denarius was used in 100 CE: Caucasian Albania, Caucasian Iberia, Kingdom of Armenia, Roman Empire/
 	);
 });
 

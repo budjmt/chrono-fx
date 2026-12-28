@@ -704,14 +704,19 @@ export const ALSO: Record<
 	'X-XSE': [['h:Kingdom of Armenia', -187, -77, true]],
 	'X-XPA': [
 		// Beside Roman coins, which led from the first century
-		['h:Kingdom of Armenia', -99, 223, true]
+		['h:Kingdom of Armenia', -99, 223, true],
+		['h:Caucasian Iberia', 41, 224, true],
+		['h:Caucasian Albania', -63, 224, true]
 	],
 	// Close to Delhi's in weight, by the Bahmanis' own mints
 	'X-INT': [['h:Bahmani Sultanate', 1352, 1491, true]],
 	'X-XRD': [
 		['h:Kingdom of Armenia', 1, 259, true],
 		// Juba II's and Ptolemy's own, on Rome's standard
-		['h:Mauretania', -19, 42, true]
+		['h:Mauretania', -19, 42, true],
+		// To Commodus, as Rome's later and baser denarii were passed over there
+		['h:Caucasian Iberia', 1, 193, true],
+		['h:Caucasian Albania', -49, 193, true]
 	],
 	'X-EGF': [
 		// By letters and deeds at Qasr Ibrim, of al-Amir's reign to al-Adid's
@@ -1667,6 +1672,51 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'Wampum recorded councils and agreements here. Its use as money was the colonists’.',
 			source: 'EBSCO, Wampum',
 			url: 'https://www.ebsco.com/research-starters/social-sciences-and-humanities/wampum'
+		}
+	],
+	'h:Xiongnu': [
+		{
+			from: -207,
+			to: 153,
+			text: 'No money of its own is known. Chinese coins are found in graves, worn on belts as ornaments.',
+			source: 'The Silk Road 16 (2018), on graves in Tuva',
+			url: 'https://edspace.american.edu/silkroadjournal/v16_2018_kulinovskaya_leus/'
+		}
+	],
+	'h:First Bulgarian Empire': [
+		{
+			from: 682,
+			to: 899,
+			text: 'It struck no coins of its own. Little coined money was used, which limited trade between town and country.',
+			source: 'Browning, Byzantium and Bulgaria, ch. 6',
+			url: 'https://macedonia.kroraina.com/en/rbbb/rbbb_1_6.htm'
+		}
+	],
+	'h:Kimek-Kipchak confederation': [
+		{
+			from: 750,
+			to: 1235,
+			text: 'Hardly any money seems to have been used on the steppe. Very few graves there hold coins.',
+			source: 'Fedorov-Davydov, Кочевники Восточной Европы',
+			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
+		}
+	],
+	'h:Ethiopian Empire': [
+		{
+			from: 1272,
+			to: 1519,
+			text: 'Most people traded sheep, cattle and grain for goods. In some Muslim lands on its border, iron needles served as money.',
+			source: 'National Museum of Ethiopia guide, after al-Umari, 14th century',
+			url: 'https://www.soleb.com/pdf/addis-ababa/addis-ababa-english.pdf'
+		}
+	],
+	'h:Nogai Horde': [
+		{
+			from: 1450,
+			to: 1737,
+			text: 'An English traveller of the 16th century wrote that no money was used here. Its people sold horses in Russia, for goods and for money.',
+			source: 'Trepavlov, on the Nogais’ trade with Russia',
+			url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 		}
 	],
 	'h:Funj Sultanate': [

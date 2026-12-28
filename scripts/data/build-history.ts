@@ -13,6 +13,7 @@
  *
  * Run: pnpm data:history  (add --refresh to re-download sources)
  */
+import { livestockRatios } from './sources/livestock.js';
 import { riceRatios } from './sources/rice-silk.js';
 import { QUANTITY_PRICES } from './sources/bls-average-prices.js';
 import { readFileSync } from 'node:fs';
@@ -2489,6 +2490,7 @@ async function main() {
 		...wheat,
 		...(await barleyRatios()),
 		...(await riceRatios()),
+		...livestockRatios(),
 		...wages
 	];
 	// CONFEDERATE_FX last: it is quoted in gold, whose own rates come from `bullion`.

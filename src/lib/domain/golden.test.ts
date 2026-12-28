@@ -5469,6 +5469,51 @@ describe('golden: rice and silk (R-166)', () => {
 	});
 });
 
+describe('golden: in sheep, cattle and horses (R-166)', () => {
+	const OUNCE = 31.1034768;
+	it('has the US averages of the yearbook’s page', () => {
+		for (const [id, year, dollars] of [
+			['X-XOV', 1867, 2.4],
+			['X-XOV', 1882, 2.35],
+			['X-XOV', 1932, 3.44],
+			['X-XOV', 1970, 24.7],
+			['X-XOV', 2005, 130],
+			['X-XOV', 2025, 250],
+			['X-XCT', 1867, 19.13],
+			['X-XCT', 1932, 26.39],
+			['X-XCT', 1946, 76.2],
+			['X-XCT', 1970, 180],
+			['X-XCT', 1985, 402],
+			['X-XCT', 2016, 1410],
+			['X-XCT', 2025, 1847]
+		] as const)
+			near(amount(run(1, id, year, 'USD', year, 'cti')), dollars, 1e-4);
+	});
+	it('links two old moneys, no better than D', () => {
+		// 55 dirhams bought a horse near Azov about 1333, and one cost 7.7 taels, 287 g, in 1571.
+		const r = run(55, 'X-XGH', 1333, 'XAG', 1571, 'horses');
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(r), 287 / OUNCE, 1e-3);
+		// A drachma bought a sheep in Solon's laws; 250 dollars did in 2025.
+		near(amount(run(4.31 / OUNCE, 'XAG', -593, 'USD', 2025, 'sheep')), 250, 1e-3);
+		// 20 pence bought one in England in the 1330s.
+		near(amount(run(20 / 240, 'GBP', 1335, 'USD', 2025, 'sheep')), 250, 1e-3);
+	});
+	it('reads each money’s own price where two places have one', () => {
+		// Russia's of 1882, beside America's; Delhi's, beside England's; the Balkans' of 1555, likewise
+		near(amount(run(35, 'X-RUE', 1882, 'USD', 2025, 'sheep')), 2500, 1e-3);
+		near(amount(run(23.5, 'USD', 1882, 'USD', 2025, 'sheep')), 2500, 1e-3);
+		near(amount(run(2.2, 'X-INT', 1310, 'USD', 2025, 'sheep')), 2500, 1e-3);
+		near(amount(run(25, 'X-OTA', 1555, 'USD', 2025, 'sheep')), 250, 1e-3);
+		near(amount(run(7.35, 'X-INT', 1310, 'X-RUE', 1882, 'cattle')), 49 * 2.1, 1e-3);
+	});
+	it('invents nothing between its prices, and gives no horse a price of today', () => {
+		expect(run(1, 'USD', 1900, 'USD', 1990, 'sheep').ok).toBe(false);
+		expect(run(1, 'X-XGH', 1320, 'XAG', 1571, 'horses').ok).toBe(false);
+		expect(run(1, 'X-XGH', 1333, 'USD', 2025, 'horses').ok).toBe(false);
+	});
+});
+
 describe('golden: barley in Babylon (M5)', () => {
 	it('prices a year at the median of its months, from van der Spek’s file', () => {
 		// 203 BCE (−202): 3.72 and 3.75 g of silver a hectolitre; 572 BCE (−571): 10.62 g.

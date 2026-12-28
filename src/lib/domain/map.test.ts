@@ -66,13 +66,23 @@ describe('where currencies were used', () => {
 			['X-XGH', 1370, 'h:Blue Horde'],
 			['X-INK', 300, 'h:Eastern Kushans'],
 			['X-XBD', 1600, 'h:Tümed'],
-			['X-XCO', 1000, 'h:Caliphate of Córdoba']
+			['X-XCO', 1000, 'h:Caliphate of Córdoba'],
+			['X-XRD', 100, 'h:Caucasian Iberia'],
+			['X-XPA', -49, 'h:Caucasian Albania']
 		] as const)
 			expect(refs(id, year), id).toContain(ref);
 		// In place of the borders that stood in for them
 		expect(refs('X-XGH', 1370)).not.toContain('h:Golden Horde');
 		expect(refs('X-INK', 300)).not.toContain('h:Kushan Empire');
 		expect(stateNoteAt(map, 'h:Tibetans', 999)).toBeDefined();
+		for (const [ref, year] of [
+			['h:Xiongnu', -100],
+			['h:First Bulgarian Empire', 800],
+			['h:Kimek-Kipchak confederation', 1100],
+			['h:Ethiopian Empire', 1400],
+			['h:Nogai Horde', 1600]
+		] as const)
+			expect(stateNoteAt(map, ref, year), ref).toBeDefined();
 		expect(stateNoteAt(map, 'h:Tibetans', 1000)).toBeUndefined();
 	});
 
@@ -84,9 +94,18 @@ describe('where currencies were used', () => {
 	});
 
 	it('uses the state of the time, and says where only today’s borders are known', () => {
-		expect(refs('X-XRD', 100)).toEqual(['h:Roman Empire', 'h:Kingdom of Armenia']);
-		// All over the empire, and somewhere within its neighbour.
-		expect(areasAt(map, 'X-XRD', 100).map((a) => !!a[3])).toEqual([false, true]);
+		expect(refs('X-XRD', 100).toSorted()).toEqual([
+			'h:Caucasian Albania',
+			'h:Caucasian Iberia',
+			'h:Kingdom of Armenia',
+			'h:Roman Empire'
+		]);
+		// All over the empire, and somewhere within its neighbours.
+		expect(
+			areasAt(map, 'X-XRD', 100)
+				.filter((a) => !a[3])
+				.map((a) => a[0])
+		).toEqual(['h:Roman Empire']);
 		// A colony’s money never takes the empire's borders.
 		expect(refs('X-NYC', 1750)).toEqual(['h:New York']);
 		expect(rough('X-NYC', 1750)).toBe(false);

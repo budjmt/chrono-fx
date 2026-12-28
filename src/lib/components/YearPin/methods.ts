@@ -65,7 +65,7 @@ export const metalOf = (conv: ConverterState) => (conv.metalSide === 'XAG' ? 'si
 
 /**
  * The methods, with "in wheat" before 1915, "in barley" before 1500, "in days of work" before
- * 1915 and "by weight of metal" where a side is metal money; each of those four only where it
+ * 1915, "in sheep", "in cattle" and "in horses" likewise, and "by weight of metal" where a side is metal money; each of those only where it
  * gives a result, and the two price methods, before 1500, only where either does (ancient money
  * has no prices to follow). The chosen method always stays, so a link that names one keeps it.
  */
@@ -118,6 +118,13 @@ const goodMethods = (conv: ConverterState, metalName: string) => [
 					hint: 'How many days of unskilled work the money paid for then, paid at a later wage: what it was worth to those who earned it'
 				}
 			]
+		: []),
+	...(conv.wheatEra
+		? (['sheep', 'cattle', 'horses'] as const).map((id) => ({
+				id,
+				label: `In ${id}`,
+				hint: `How many ${id} the money bought then, sold at a later price: a rough guide, from the few places and years with one`
+			}))
 		: []),
 	...(conv.metalSide
 		? [

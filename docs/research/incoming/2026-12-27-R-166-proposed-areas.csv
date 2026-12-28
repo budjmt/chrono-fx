@@ -101,10 +101,6 @@ X-NEW-TURKSHAHI,new,Turk Shahi drachm,Turk Shahis,652,749,1,medium,28
 X-NEW-KUSHANCOPPER,new,Early Kushan copper tetradrachm,Kushan Empire,30,94,0,medium,28
 X-NEW-PONTUS,new,Pontic tetradrachm,Kingdom of Pontus,-184,-62,1,medium,28
 X-NEW-MAITRAKA,new,Maitraka drachm,Maitraka Dynasty,476,731,0,high,28
-X-XRD,reuse,Roman denarius,Caucasian Iberia,1,193,1,high,29
-X-XRD,reuse,Roman denarius,Caucasian Albania,-49,193,1,medium,29
-X-XPA,reuse,Parthian drachm,Caucasian Iberia,41,224,1,medium,29
-X-XPA,reuse,Parthian drachm,Caucasian Albania,-63,224,1,high,29
 X-CNW,reuse,Chinese cash (wén),Yenisei Kyrgyz,840,999,1,low,30
 X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1405,1439,1,low,31
 X-NEW-BODO,new,Bodo (head of large livestock),Northern Yuan,1468,1570,1,low,31

@@ -19,6 +19,7 @@ import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
 import { HANSEN_WANG } from './rice-silk.js';
+import { LIVESTOCK_HISTORIES } from './livestock.js';
 import { OLDER_HISTORIES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
@@ -11717,7 +11718,7 @@ export const HISTORIES: History[] = [
 			}
 		]
 	},
-	...OLDER_HISTORIES.map(([id, ...cites]) => ({
+	...[...OLDER_HISTORIES, ...LIVESTOCK_HISTORIES].map(([id, ...cites]) => ({
 		id,
 		excerpts: cites.map((cite) => en(cite))
 	})),

@@ -83,6 +83,7 @@ export type Side = 'from' | 'to';
  * is pinned before 1915 (`labourEra`, as wheat); each where it gives a
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
+ * So are sheep, cattle and horses (R-166), offered as wheat is, with a price in few places and years.
  * So are bread, rice and electricity (R-149), for one money against itself (`quantityOffered`).
  * Household purchasing power (R-063) compares two places, so it has a control of its own
  * (`setHousehold`) and is only ever chosen.
@@ -96,6 +97,9 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'wheat',
 	'barley',
 	'labour',
+	'sheep',
+	'cattle',
+	'horses',
 	'metal',
 	...QUANTITY_MEASURES,
 	'household'
@@ -806,26 +810,19 @@ export class ConverterState {
 		// By weight of metal: when chosen, as the comparison where a side is metal, or when
 		// nothing else gives a result (money older than any price index).
 		const none = !itc.ok && !cti?.ok && !ref?.ok;
-		const metal =
-			this.method === 'metal' || (this.metalSide && (this.methodMatters || none))
-				? this.#run('metal')
-				: undefined;
+		const when = (m: ConversionMethod, offered: unknown) =>
+			this.method === m || offered ? this.#run(m) : undefined;
+		const metal = when('metal', this.metalSide && (this.methodMatters || none));
 		// In wheat likewise, where a side is pinned before 1915 (picked by itself only before 1500,
 		// where nothing else gives a result).
-		const wheat =
-			this.method === 'wheat' ||
-			this.method === 'labour' ||
-			(this.wheatEra && (this.methodMatters || none))
-				? this.#run('wheat')
-				: undefined;
-		// In days of work: when chosen (wheat is then its comparison), and before 2010 to know
-		// whether to offer it; never picked automatically.
-		const labour = this.method === 'labour' || this.labourEra ? this.#run('labour') : undefined;
+		const wheat = when(
+			'wheat',
+			this.method === 'labour' || (this.wheatEra && (this.methodMatters || none))
+		);
 		// In barley: Babylon's prices, so only before 1500; picked by itself where wheat has none.
-		const barley = this.method === 'barley' || this.deep ? this.#run('barley') : undefined;
+		const barley = when('barley', this.deep);
 		// By one product's price: when chosen, or to know whether to offer it; never picked by itself.
-		const byProduct = (m: (typeof QUANTITY_MEASURES)[number]) =>
-			this.method === m || this.quantityOffered ? this.#run(m) : undefined;
+		const byProduct = (m: ConversionMethod) => when(m, this.quantityOffered);
 		return {
 			itc,
 			cti,
@@ -833,7 +830,12 @@ export class ConverterState {
 			metal,
 			wheat,
 			barley,
-			labour,
+			// When chosen (wheat is then its comparison), or to know whether to offer it; never picked by
+			// itself, nor is livestock.
+			labour: when('labour', this.labourEra),
+			sheep: when('sheep', this.wheatEra),
+			cattle: when('cattle', this.wheatEra),
+			horses: when('horses', this.wheatEra),
 			bread: byProduct('bread'),
 			rice: byProduct('rice'),
 			electricity: byProduct('electricity'),

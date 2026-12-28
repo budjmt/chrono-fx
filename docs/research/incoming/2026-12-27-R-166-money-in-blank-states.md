@@ -721,7 +721,7 @@ Wording in section 17.
 
 ### 2. Draw 80 areas for currencies the app has
 
-- [x] Add these to `ALSO` in `scripts/data/map-regions.ts`. "Low" ones need another look first. **Not drawn:** the low ones, the Lakhmids, and Iberia and Albania in the Caucasus, whose names are to be reviewed first (section 29).
+- [x] Add these to `ALSO` in `scripts/data/map-regions.ts`. "Low" ones need another look first. **Not drawn:** the low ones and the Lakhmids.
 
 ```ts
 'X-INW': [
@@ -887,19 +887,19 @@ There are 62 in the table. They need the catalogue build, and so Wikimedia. **Wi
 - [x] Brass at Aksum, 1–269 (sections 13 and 14, tier E)
 - [x] Córdoba's dirham, the Nabataean drachm and the Macedonian stater
 - [ ] The ban liang: its value is in goods, not silver (section 8)
-- [ ] **Conversion through livestock** (agreed by the user, 2026-12-28): a method beside grain and the metals, from the prices in [their own table](2026-12-28-R-166-livestock-prices.csv). Section 32 sets out how it would work, and sections 33 to 37 test it. The United States' yearly values are in [a second table](2026-12-28-R-166-us-livestock-values.csv), and the Cape Colony's in [a third](2026-12-28-R-166-cape-livestock-prices.csv). It needs a change to spec §4.2, a decision in §9, a data file with a source and tier for each price, and tests. Each place keeps its own rates, as a horse was worth from 2 to 16 sheep.
+- [x] **Conversion through livestock** (agreed by the user, 2026-12-28; built as “in sheep”, “in cattle” and “in horses”, see m0-data-sources.md, “Livestock as a measure”): a method beside grain and the metals, from the prices in [their own table](2026-12-28-R-166-livestock-prices.csv). Section 32 sets out how it would work, and sections 33 to 37 test it. The United States' yearly values are in [a second table](2026-12-28-R-166-us-livestock-values.csv), and the Cape Colony's in [a third](2026-12-28-R-166-cape-livestock-prices.csv). It needs a change to spec §4.2, a decision in §9, a data file with a source and tier for each price, and tests. Each place keeps its own rates, as a horse was worth from 2 to 16 sheep.
 - [ ] Then the rest of the table, which have no value yet. Official cotton cloth at Qocho (section 19) is the best attested of the later ones.
 
 ### 4. New notes: ask the user first
 
-The user wants no new notes on the map yet. A note must go when its currency is drawn.
+The user agreed to these on 2026-12-28. A note must go when its currency is drawn.
 
-- [ ] **Aksum, 1–269:** "No coins of its own yet. A merchant’s guide of about the 1st century says brass was cut up to serve as money." Source: _Periplus of the Erythraean Sea_, § 6.
-- [ ] **Kazakh Khanate, 1700–1847:** "On the steppe, prices and fines were reckoned in sheep. Towns in the south used coins." Source: Levshin 1832, pp. 359, 367 and 376.
-- [ ] **Ethiopian Empire, 1272–1519,** and **the Xiongnu, 208 BCE – 153 CE:** wording in section 18.
-- [ ] **The Nogai Horde, 1450–1737:** wording in section 22, which replaces section 19's. For 1500–1634, only if the sheep of section 31 isn't built. The Uyghur Khaganate no longer needs a note: silk is proposed for it instead.
-- [ ] **First Bulgarian Empire, 682–899:** wording in section 20.
-- [ ] **Kimek-Kipchaks, 750–1235, and the Tibetan Empire, 623–786:** wording in section 30. The second replaces a live note, as does the Mongol one for the Northern Yuan.
+- [x] **Aksum, 1–269** (not needed: its brass is drawn)**:** "No coins of its own yet. A merchant’s guide of about the 1st century says brass was cut up to serve as money." Source: _Periplus of the Erythraean Sea_, § 6.
+- [x] **Kazakh Khanate, 1700–1847** (not needed: its sheep are drawn)**:** "On the steppe, prices and fines were reckoned in sheep. Towns in the south used coins." Source: Levshin 1832, pp. 359, 367 and 376.
+- [x] **Ethiopian Empire, 1272–1519,** and **the Xiongnu, 208 BCE – 153 CE:** wording in section 18.
+- [x] **The Nogai Horde, 1450–1737** (reworded to what could be read)**:** wording in section 22, which replaces section 19's. For 1500–1634, only if the sheep of section 31 isn't built. The Uyghur Khaganate no longer needs a note: silk is proposed for it instead.
+- [x] **First Bulgarian Empire, 682–899** (reworded likewise)**:** wording in section 20.
+- [ ] **Kimek-Kipchaks, 750–1235** (done, without the traveller)**, and the Tibetan Empire, 623–786** (not done: the source would not open)**:** wording in section 30. The second replaces a live note, as does the Mongol one for the Northern Yuan.
 - [ ] **Scythia:** no wording yet (sections 12 and 19).
 - [ ] **The Mongol states before 1571:** wording in section 30, which can replace section 23's. The _bodo_ is proposed instead from 1571 (section 24) or, less surely, 1405 (section 31).
 
