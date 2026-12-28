@@ -1,0 +1,259 @@
+animal,place,from,to,money,low,high,unit,read,section,source,note
+sheep,Hatti,-1649,-1499,Hittite shekel,1,1,shekel of silver,P,32,https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf,"Legal price, §§178–180. Two numbers are variant copies"
+plough ox,Hatti,-1649,-1499,Hittite shekel,12,12,shekel of silver,P,32,https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf,"Legal price, §§178–180. Two numbers are variant copies"
+cow,Hatti,-1649,-1499,Hittite shekel,7,7,shekel of silver,P,32,https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf,"Legal price, §§178–180. Two numbers are variant copies"
+horse (pastured),Hatti,-1649,-1499,Hittite shekel,14,15,shekel of silver,P,32,https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf,"Legal price, §§178–180. Two numbers are variant copies"
+horse (draught),Hatti,-1649,-1499,Hittite shekel,10,20,shekel of silver,P,32,https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf,"Legal price, §§178–180. Two numbers are variant copies"
+sheep or goat,"Thebes, Egypt",-1291,-1069,X-EGB,2,3,copper deben,S,32,https://www.tapatalk.com/groups/bronze_age_center/prices-in-egypt-t681.html,After Janssen 1975
+ox or cow,"Thebes, Egypt",-1291,-1069,X-EGB,20,120,copper deben,S,32,https://www.tapatalk.com/groups/bronze_age_center/prices-in-egypt-t681.html,"After Janssen 1975; two groups, 20–50 and 100–120"
+sheep or goat,Athens,-399,-299,X-XAR,10,15,drachma,S,32,https://www.kavehfarrokh.com/wp-content/uploads/2010/02/Gaebel_202_Cavalry_Operations_in_the_Ancient_Greek_World.pdf,
+cow,Athens,-399,-299,X-XAR,50,50,drachma,S,32,https://www.kavehfarrokh.com/wp-content/uploads/2010/02/Gaebel_202_Cavalry_Operations_in_the_Ancient_Greek_World.pdf,About
+horse (cavalry),Athens,-399,-299,X-XAR,200,1200,drachma,S,32,https://www.kavehfarrokh.com/wp-content/uploads/2010/02/Gaebel_202_Cavalry_Operations_in_the_Ancient_Greek_World.pdf,Most about 500
+horse,Han frontier,-99,8,X-CNW,4000,4000,coin,S,31,https://www.jianshu.com/p/2dffb3a89d20,Dates broad
+sheep,Han frontier,-99,8,X-CNW,250,250,coin,S,31,http://economy.guoxue.com/?p=1427,Slip EPT51.223
+ox,Han frontier,-99,8,X-CNW,2500,3000,coin,S,31,https://k.sina.cn/article_6398882923_17d67346b00100gtis.html,
+sheep,Roman Empire,301,301,denarius communis,400,400,"denarius; silver 6,000 a pound",P,32,https://kark.uib.no/antikk/dias/priceedict.pdf,"Legal maximum, best quality"
+cow,Roman Empire,301,301,denarius communis,2000,2000,"denarius; silver 6,000 a pound",P,32,https://kark.uib.no/antikk/dias/priceedict.pdf,"Legal maximum, best quality"
+ox,Roman Empire,301,301,denarius communis,5000,5000,"denarius; silver 6,000 a pound",P,32,https://kark.uib.no/antikk/dias/priceedict.pdf,"Legal maximum, best quality; half the price of a pair"
+horse (war),Roman Empire,301,301,denarius communis,36000,36000,"denarius; silver 6,000 a pound",P,32,https://kark.uib.no/antikk/dias/priceedict.pdf,"Legal maximum, best quality"
+horse,Turfan,707,707,X-XSK,15,15,bolt of silk,P,31,https://www.sohu.com/a/618783254_121124715,About 707
+horse,Turfan,733,733,X-XSK,18,18,bolt of silk,P,31,https://www.sohu.com/a/618783254_121124715,
+horse,Türks to the Tang,736,736,X-XSK,35.7,41.7,bolt of silk,P,31,https://www.sohu.com/a/618783254_121124715,Derived from totals; paid by the state
+horse,Uyghurs to the Tang,758,839,X-XSK,40,40,bolt of silk,P,31,https://www.sohu.com/a/618783254_121124715,"Set price, above the market"
+ox or cow,Dunhuang under Tibet,800,848,srang of dmar,3,3,srang,P,31,https://www.tibetcul.com/zhuanti/whzt/43462.html,Metal disputed
+yak,Dunhuang under Tibet,800,848,srang of dmar,1.5,1.5,srang,P,31,https://www.tibetcul.com/zhuanti/whzt/43462.html,Metal disputed
+mare,Rus,1050,1200,kuna,60,60,kuna; 50 to the grivna,S,31,https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский),Owed for theft
+ox,Rus,1050,1200,kuna,50,50,kuna; 50 to the grivna,S,31,https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский),Owed for theft
+cow,Rus,1050,1200,kuna,40,40,kuna; 50 to the grivna,S,31,https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский),Owed for theft
+sheep,Rus,1050,1200,kuna,5,5,kuna; 50 to the grivna,S,31,https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский),Owed for theft
+ox,England,1263,1270,GBP,123.0,123.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1263,1270,GBP,74.0,74.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1263,1270,GBP,17.0,17.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1271,1280,GBP,146.5,146.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1271,1280,GBP,95.5,95.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1271,1280,GBP,17.75,17.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1281,1290,GBP,120.75,120.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1281,1290,GBP,82.0,82.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1281,1290,GBP,23.0,23.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1291,1300,GBP,127.0,127.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1291,1300,GBP,97.25,97.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1291,1300,GBP,22.5,22.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1301,1310,GBP,143.5,143.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1301,1310,GBP,103.5,103.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1301,1310,GBP,21.75,21.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1311,1320,GBP,172.0,172.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1311,1320,GBP,130.75,130.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1311,1320,GBP,26.25,26.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1321,1330,GBP,174.75,174.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1321,1330,GBP,144.75,144.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1321,1330,GBP,25.25,25.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1331,1340,GBP,153.75,153.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1331,1340,GBP,111.75,111.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1331,1340,GBP,20.0,20.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1341,1350,GBP,140.25,140.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1341,1350,GBP,108.75,108.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1341,1350,GBP,20.5,20.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1351,1360,GBP,161.5,161.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1351,1360,GBP,122.0,122.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1351,1360,GBP,25.75,25.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1361,1370,GBP,208.75,208.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1361,1370,GBP,142.75,142.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1361,1370,GBP,27.0,27.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1371,1380,GBP,190.0,190.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1371,1380,GBP,136.5,136.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1371,1380,GBP,26.75,26.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1381,1390,GBP,160.75,160.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1381,1390,GBP,103.25,103.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1381,1390,GBP,21.75,21.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1391,1400,GBP,177.75,177.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+cow,England,1391,1400,GBP,128.0,128.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1391,1400,GBP,24.5,24.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1401,1410,GBP,234.5,234.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1401,1410,GBP,26.5,26.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1411,1420,GBP,228.0,228.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1411,1420,GBP,25.0,25.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1421,1430,GBP,210.0,210.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1421,1430,GBP,20.5,20.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1431,1440,GBP,205.0,205.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1431,1440,GBP,24.0,24.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1441,1450,GBP,216.25,216.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1441,1450,GBP,28.75,28.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1451,1460,GBP,229.25,229.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1451,1460,GBP,21.25,21.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1461,1470,GBP,247.5,247.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1461,1470,GBP,23.5,23.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1471,1480,GBP,206.5,206.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1471,1480,GBP,17.25,17.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1481,1490,GBP,192.25,192.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1481,1490,GBP,28.0,28.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1491,1500,GBP,191.75,191.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1491,1500,GBP,22.0,22.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1501,1510,GBP,270.25,270.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1501,1510,GBP,28.0,28.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1511,1520,GBP,278.0,278.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1511,1520,GBP,29.75,29.75,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1521,1530,GBP,370.25,370.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1521,1530,GBP,40.0,40.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1531,1540,GBP,343.5,343.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1531,1540,GBP,39.0,39.0,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1541,1550,GBP,507.25,507.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1541,1550,GBP,59.5,59.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1551,1560,GBP,943.5,943.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1551,1560,GBP,74.5,74.5,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1561,1570,GBP,908.25,908.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1561,1570,GBP,78.25,78.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1571,1582,GBP,1030.25,1030.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+sheep,England,1571,1582,GBP,92.25,92.25,penny (1/240 pound),P,32,https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf,Average after Thorold Rogers
+ox,England,1330,1347,GBP,12.42,12.42,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+"horse (affer, a work horse)",England,1330,1347,GBP,9.99,9.99,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+horse (cart),England,1330,1347,GBP,16.35,16.35,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+cow,England,1330,1347,GBP,9.48,9.48,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+sheep (wether),England,1330,1347,GBP,1.37,1.37,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+sheep (ewe),England,1330,1347,GBP,1.11,1.11,shilling (1/20 pound),S,32,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf,Mean after Farmer
+horse,"Golden Horde, Azov",1333,1333,X-XGH,50,60,dirham,P,31,https://www.vostlit.info/Texts/rus5/Battuta_2/text1.phtml?id=12573,A fine one
+horse,Golden Horde,1350,1400,X-XGH,60,200,dirham,S,31,https://vlast.kz/avtory/16561-dengi-v-zolotoj-orde.html,
+sheep,"Fayyum, Egypt",1245,1245,gold dinar,0.5,1,dinar,S,32,https://projects.history.qmul.ac.uk/ruralsocietyislam/database/taxes-and-fees/,What a sheep of the alms-tax was commuted to; a second study has 5 dinars for ten
+horse (best),Liaodong,1405,1405,silk and cotton,8,8,"bolt of silk, and 12 of cotton",S,31,https://www.shidianguji.com/book/NA04913/chapter/1m81i4xyjpxd4,State market
+horse (good),Liaodong,1405,1405,silk and cotton,4,4,"bolt of silk, and 6 of cotton",S,31,https://www.shidianguji.com/book/NA04913/chapter/1m81i4xyjpxd4,State market
+horse (middling),Liaodong,1405,1405,silk and cotton,3,3,"bolt of silk, and 5 of cotton",S,31,https://www.shidianguji.com/book/NA04913/chapter/1m81i4xyjpxd4,State market
+horse (low),Liaodong,1405,1405,silk and cotton,2,2,"bolt of silk, and 4 of cotton",S,31,https://www.shidianguji.com/book/NA04913/chapter/1m81i4xyjpxd4,State market
+horse,Nogai at Moscow,1500,1550,X-RUM,1.5,2,rouble,S,31,https://kursksu.ru/documents/conf/merchconf.pdf,At the least
+sheep,Nogai Horde,1500,1634,X-RUM,0.04,0.04,rouble,S,31,https://fb2.top/istoriya-nogayskoy-ordy-662897/read/part-5,A little over; year not seen
+horse,"Mongols, Deshengpu",1571,1571,tael,7.7,7.7,tael,S,24,https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html,
+horse,"Mongols, three markets",1575,1575,tael,6.7,7.0,tael,S,24,https://www.sohu.com/a/333749535_488127,Set rates
+horse,"Mongols, three markets",1612,1612,tael,5.1,6.7,tael,S,24,https://www.sohu.com/a/333749535_488127,
+cow,Delhi,1595,1595,X-INM,10,10,rupee,S,32,https://persian.packhum.org/text/000702051/4,At most
+sheep,"Dzungars at Suzhou, Gansu",1740,1745,X-CNL,1,1.1,tael,S,31,http://iqh.ruc.edu.cn/old/qdbjmzyj/bj_ztyj/xbbj/3a0030d4580a484d8fe872f9d36b2bfb.htm,
+horse,Kazakhs at Ili,1765,1770,X-CNL,3.6,3.6,tael,S,31,http://historychina.net/bjmz/430757.shtml,Cost to the state; years approximate
+horse,Kazakhs at Tarbagatai,1765,1795,Tarim cotton cloth,3,5,bolt; 0.4 tael,S,31,https://m.fx361.com/news/2019/0119/15224333.html,Official rate; year not given
+ox or cow,Kazakhs at Tarbagatai,1765,1795,Tarim cotton cloth,2,4,bolt; 0.4 tael,S,31,https://m.fx361.com/news/2019/0119/15224333.html,Official rate; year not given
+sheep,Kazakhs at Tarbagatai,1765,1795,Tarim cotton cloth,0.75,0.8,bolt; 0.4 tael,S,31,https://m.fx361.com/news/2019/0119/15224333.html,Official rate; year not given
+horse,Urga,1805,1805,X-CNL,6,6,tael,P,24,https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf,
+sheep (wether),Urga,1805,1805,X-CNL,1.2,1.2,tael,P,24,https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf,
+sheep (ewe),Urga,1805,1805,X-CNL,0.6,0.6,tael,P,24,https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf,
+horse,"Mongolia, a merchant’s book",1821,1821,X-CNL,8,8,tael,P,24,https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf,
+sheep,"Mongolia, a merchant’s book",1821,1821,X-CNL,1.5,1.5,tael,P,24,https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1581.pdf,
+sheep,Russians at Ili and Tarbagatai,1851,1851,cloth,1,1,bolt,S,32,https://zh.wikisource.org/wiki/中俄伊犁塔爾巴哈台通商章程,"By treaty, for the two in ten the state bought"
+horse,United States,1890,1890,USD,68.84,68.84,dollar,S,32,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/,"Average value a head, January; year from the counts given, to be checked"
+cow (milk),United States,1890,1890,USD,22.14,22.14,dollar,S,32,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/,"Average value a head, January; year from the counts given, to be checked"
+"cattle, other",United States,1890,1890,USD,15.21,15.21,dollar,S,32,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/,"Average value a head, January; year from the counts given, to be checked"
+sheep,United States,1890,1890,USD,2.27,2.27,dollar,S,32,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/,"Average value a head, January; year from the counts given, to be checked"
+horse,England,924,939,penny,120,120,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Athelstan’s time, by Curtler, chapter I"
+ox,England,924,939,penny,30,30,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Athelstan’s time, by Curtler, chapter I"
+cow,England,924,939,penny,20,20,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Athelstan’s time, by Curtler, chapter I"
+sheep,England,924,939,penny,5,5,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Athelstan’s time, by Curtler, chapter I"
+"ox, cow or plough horse",England,1194,1194,penny,48,48,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Roger of Hoveden, by Curtler, chapter I"
+sheep,England,1194,1194,penny,6,10,penny,P,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"Roger of Hoveden, by Curtler, chapter I; 10 with fine wool, 6 with coarse"
+sheep,England and Wales,1730,1749,GBP,4,4,shilling,S,33,https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf,Median or average value of sheep stolen; place to be checked
+sheep,England and Wales,1770,1779,GBP,5,5,shilling,S,33,https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf,Median or average value of sheep stolen; place to be checked
+sheep,England and Wales,1800,1809,GBP,10,10,shilling,S,33,https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf,Median or average value of sheep stolen; place to be checked
+sheep,"Chirk Castle, Wales",1788,1788,GBP,5,16,shilling,S,33,https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf,"By breed: Welsh 5 and 6, wethers 11, Shropshires 14, large 16"
+sheep,England,1701,1800,GBP,10.5,10.5,shilling,S,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"About; Curtler, chapter XI"
+horse (cart),England,1701,1800,GBP,5,15,pound,S,33,https://www.gutenberg.org/files/16594/16594-h/16594-h.htm,"5–10 in the first half of the century, 8–15 in the second; Curtler, chapter XI"
+"cattle, all",United States,1880,1880,USD,17.8,17.8,dollar,P,33,https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf,"Series K 195–212, p. 290, read from the page image; every year is in the US values file"
+sheep,United States,1880,1880,USD,2.18,2.18,dollar,P,33,https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf,"Series K 195–212, p. 290, read from the page image; every year is in the US values file"
+"cattle, all",United States,1908,1908,USD,20.92,20.92,dollar,P,33,https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf,"Series K 195–212, p. 290, read from the page image; every year is in the US values file"
+sheep,United States,1908,1908,USD,3.87,3.87,dollar,P,33,https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf,"Series K 195–212, p. 290, read from the page image; every year is in the US values file"
+"cattle, all",United States,2004,2004,USD,818,818,dollar,P,33,https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bz60cz79r/2r36v1431/MeatAnimPr-04-28-2005.pdf,"Value a head, 1 January"
+sheep,United States,2004,2004,USD,119,119,dollar,P,33,https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bz60cz79r/2r36v1431/MeatAnimPr-04-28-2005.pdf,"Value a head, 1 January"
+"cattle, all",United States,2005,2005,USD,916,916,dollar,P,33,https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bz60cz79r/2r36v1431/MeatAnimPr-04-28-2005.pdf,"Value a head, 1 January"
+sheep,United States,2005,2005,USD,130,130,dollar,P,33,https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bz60cz79r/2r36v1431/MeatAnimPr-04-28-2005.pdf,"Value a head, 1 January"
+ox (for riding),Zinder,1851,1851,cowrie,10000,10000,"cowrie; 2,500 to the dollar at Kano",S,33,https://www.gutenberg.org/files/18544/18544-h/18544-h.htm,Richardson; market price
+cow,Zinder,1851,1851,cowrie,8000,8000,"cowrie; 2,500 to the dollar at Kano",S,33,https://www.gutenberg.org/files/18544/18544-h/18544-h.htm,Richardson; market price
+sheep,Zinder,1851,1851,cowrie,1500,1500,"cowrie; 2,500 to the dollar at Kano",S,33,https://www.gutenberg.org/files/18544/18544-h/18544-h.htm,Richardson; first quality
+horse,Zinder,1851,1851,cowrie,100000,100000,"cowrie; 2,500 to the dollar at Kano",S,33,https://www.gutenberg.org/files/18544/18544-h/18544-h.htm,Richardson; the best
+ox (for slaughter),Hausaland,1853,1853,cowrie,7000,7000,cowrie,S,33,https://www.gutenberg.org/files/76319/76319-h/76319-h.htm,"Barth, vol. 4, chapter LVII; town and year to be checked"
+sheep,Nubia,1852,1852,piastre,8,17,piastre; 8 to 40 US cents,S,33,https://www.gutenberg.org/cache/epub/72823/pg72823-images.html,Bayard Taylor; year approximate
+"cattle, all",United States,2026,2026,USD,2409,2409,dollar,P,34,https://esmis.nal.usda.gov/sites/default/release-files/795793/agpr0226.pdf,"Value a head, 1 January; p. 29"
+sheep,United States,2026,2026,USD,257,257,dollar,P,34,https://esmis.nal.usda.gov/sites/default/release-files/795793/agpr0226.pdf,"Value a head, 1 January; p. 31"
+sheep,"Bicester, England",1608,1609,GBP,4.2,4.2,shilling,S,34,https://oxoniensia.org/volumes/1961-2/dannatt.pdf,Nineteen valued at £4 in an inventory (derived)
+sheep (wether),"Westmorland, England",1623,1623,GBP,6,6,shilling,S,34,https://www.bahs.org.uk/RuralHistory2010/Papers/Holt.pdf,Inventory; year and place to be checked
+sheep (ewe),"Westmorland, England",1623,1623,GBP,5,5,shilling,S,34,https://www.bahs.org.uk/RuralHistory2010/Papers/Holt.pdf,Inventory; year and place to be checked
+sheep,"Up Nately, England",1600,1650,GBP,3.9,3.9,shilling,S,34,https://www.history.ac.uk/sites/default/files/hampshire-003_Up_Nately_and_Andwell_economic_history_11-03-13.pdf,118 valued at £23 in an inventory (derived)
+sheep,"Roath, Wales",1600,1700,GBP,3,3,shilling,S,34,https://roathlocalhistorysociety.org/local-history/project-newsletters/vol-3-no-1-roath-probate-inventories-1600-1700-roath-keynsham-an-undated-rental-plasnewydd-presbyterian-church-early-history-notes-on-llanedeyrn/,Average for a full-grown sheep in the parish’s inventories
+sheep,"Sumer, Third Dynasty of Ur",-2111,-2003,X-XBS,1,1.5,shekel of silver,S,35,https://www.researchgate.net/publication/338728671_The_structure_of_prices_in_the_neo-Sumerian_economy_II_the_woolsilver_price_ratio,"Before the collapse under Ibbi-Sin, when texts have 14 to 30"
+ox or cow,"Sumer, Third Dynasty of Ur",-2111,-2003,X-XBS,25,25,shekel of silver,S,35,https://www.researchgate.net/publication/338728671_The_structure_of_prices_in_the_neo-Sumerian_economy_II_the_woolsilver_price_ratio,About
+sheep,"Babylonia, Old Babylonian",-1893,-1594,X-XBS,1.3,1.3,shekel of silver,S,35,https://knowledge.uchicago.edu/records/nzeh6-a4a58/files/Farber_uchicago_0330D_15759.pdf?download=1,Average
+ox,"Babylonia, Old Babylonian",-1893,-1594,X-XBS,12.61,12.61,shekel of silver,S,35,https://knowledge.uchicago.edu/records/nzeh6-a4a58/files/Farber_uchicago_0330D_15759.pdf?download=1,"Average of 21, from 4.5 to 48"
+sheep,Babylonia,-599,-499,X-XBS,3.36,3.36,shekel of silver,S,35,https://cairn.info/revue-d-assyriologie-2017-1-page-133.htm,Mean for the long 6th century
+sheep,Babylonia,-529,-521,X-XBS,7,7.25,shekel of silver,S,35,https://www.gutenberg.org/files/25080/25080-tei/25080-tei.tei,Under Cambyses; Sayce
+ox,Babylonia,-529,-521,X-XBS,10,10,shekel of silver,S,35,https://www.gutenberg.org/files/25080/25080-tei/25080-tei.tei,Under Cambyses; Sayce
+sheep (ewe),Egypt,650,750,X-XRS,0.333,0.5,nomisma,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+sheep,Byzantine Empire,1000,1100,X-XRS,0.167,0.167,nomisma,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+sheep,Byzantine Empire,1278,1281,X-XBH,0.4,0.5,hyperpyron,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+horse (draught),Byzantine Empire,900,999,X-XRS,12,12,nomisma,S,35,https://www.cambridge.org/core/journals/byzantine-and-modern-greek-studies/article/abs/the-corps-of-overseers-of-the-equestrian-trade-market-of-constantinople-tenthtwelfth-centuries/59BA99AD1A536454AF40E998EC04D2FE,After Morrisson and Cheynet
+sheep or goat (fat),Delhi,1303,1316,X-INT,0.2,0.24,silver tanka; 10–12 jitals,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,"Price fixed by the sultan; after Saksena 1992, p. 386"
+cow (milk),Delhi,1303,1316,X-INT,3,4,silver tanka,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,Price fixed by the sultan; after Saksena 1992
+cow (for meat),Delhi,1303,1316,X-INT,1.5,2,silver tanka,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,Price fixed by the sultan; after Saksena 1992
+"horse (cavalry, best)",Delhi,1303,1316,X-INT,100,120,silver tanka,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,Price fixed by the sultan; after Saksena 1992
+"horse (cavalry, third grade)",Delhi,1303,1316,X-INT,60,70,silver tanka,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,Price fixed by the sultan; after Saksena 1992
+pony,Delhi,1303,1316,X-INT,10,25,silver tanka,P,35,https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji,Price fixed by the sultan; after Saksena 1992
+sheep,Balkans,1555,1555,X-OTA,24,26,akçe,P,35,https://isamveri.org/pdfsbv/D007414K/1987/1987_KIELM.pdf,"Dernschwam, in Kiel 1987, pp. 117–118"
+sheep,Istanbul,1570,1570,X-OTA,28,28,akçe,P,35,https://isamveri.org/pdfsbv/D007414K/1987/1987_KIELM.pdf,"Average, from Greenwood, in Kiel 1987; place to be checked"
+sheep,"Song China, north-west border",1025,1025,X-CNW,500,500,coin,S,35,https://zhidao.baidu.com/question/1831050748416071980.html,What border peoples’ fines in sheep were commuted to
+sheep,"Song China, Kaifeng",1068,1077,X-CNW,5000,5000,coin,S,35,https://zhidao.baidu.com/question/1831050748416071980.html,"Derived there: 130 coins a jin, 40 jin; another account has 3,846"
+sheep,"Song China, Hangzhou",1156,1156,X-CNW,13800,13800,coin,S,35,https://zhidao.baidu.com/question/1831050748416071980.html,"720 for 10,000 strings"
+sheep (ewe),"Villapalacios, Castile",1627,1627,X-ESR,12,12,real,S,35,https://www.historiadevillapalacios.es/04.10.arancelde1627.htm,Set price
+sheep (grown ram),"Villapalacios, Castile",1627,1627,X-ESR,26,26,real,S,35,https://www.historiadevillapalacios.es/04.10.arancelde1627.htm,Set price
+sheep (ewe),Río de la Plata,1626,1626,Spanish silver real,4,4,real,S,35,http://www.estudioshistoricos.org/edicion7/eh0706.pdf,Year and place to be checked
+cow,Río de la Plata,1626,1626,Spanish silver real,16,16,real; 2 pesos,S,35,http://www.estudioshistoricos.org/edicion7/eh0706.pdf,Year and place to be checked
+lamb,Byzantine Empire,1000,1100,X-XRS,0.1,0.1,nomisma,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+ox or cow,Byzantine Empire,900,999,X-XRS,3,3,nomisma,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+ox,Byzantine Empire,1321,1321,X-XBH,4,4,hyperpyron,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page"
+sheep (ewe),Crete (place to be checked),1300,1300,X-XBH,0.333,0.333,hyperpyron,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page; perhaps a local hyperpyron"
+sheep (ewe),Crete (place to be checked),1302,1302,X-XBH,0.4,0.4,hyperpyron,P,36,http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages,"Morrisson and Cheynet 2002, table 11; rows matched by order in extracted text, so check on the page; perhaps a local hyperpyron"
+sheep,France,1200,1299,silver by weight,3.6,3.6,franc of 4.5 g of silver,S,36,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03,d'Avenel's average
+ox or cow,France,1200,1299,silver by weight,37,37,franc of 4.5 g of silver,S,36,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03,d'Avenel's average
+ox,France,1600,1625,silver by weight,56,56,franc of 4.5 g of silver,S,36,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03,"d'Avenel's average, start of the 17th century"
+sheep,Paris,1630,1640,X-XLT,4,4,livre tournois,S,36,http://www.mediterranee-antique.fr/Auteurs/Fichiers/ABC/Avenel/Richelieu/T2/Richelieu_2_9304.htm,d'Avenel; year to be checked
+ox,Paris,1630,1640,X-XLT,24,24,livre tournois,S,36,http://www.mediterranee-antique.fr/Auteurs/Fichiers/ABC/Avenel/Richelieu/T2/Richelieu_2_9304.htm,d'Avenel; year to be checked
+sheep,Pyrenees,1700,1789,X-XLT,5.5,5.5,livre tournois,S,36,https://books.openedition.org/pumi/11115?lang=en,About; years to be checked
+sheep,Egypt,1000,1099,X-EGF,1.25,1.25,dinar,S,36,https://dpul.princeton.edu/coins_geniza/feature/1-nizari-dinar-and-ahiri-dirham-11th-century-ce,Cairo Geniza list
+sheep,"Fayyum, Egypt",1245,1245,X-EGM,1,1,dinar,P,36,https://projects.history.qmul.ac.uk/ruralsocietyislam/database/taxes-and-fees/,About; alms-tax taken in cash; year not on the page
+sheep,Slave Coast,1700,1799,cowrie,1600,2000,cowrie,S,36,"https://blog.cgb.fr/cauris-et-traite-negriere-au-xviiie-siecle,7227.html",Year to be checked
+sheep,Virginia,1743,1743,X-VAC,0.25,0.25,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1744,1744,X-VAC,0.347,0.347,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1752,1752,X-VAC,0.35,0.35,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1762,1762,X-VAC,1.025,1.025,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1764,1764,X-VAC,1,1,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1772,1772,X-VAC,0.556,0.556,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Virginia,1777,1777,X-VAC,0.676,0.676,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+cow,Virginia,1742,1742,X-VAC,1.275,1.275,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+cow and calf,Virginia,1744,1744,X-VAC,1.8,1.8,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+cow and calf,Virginia,1767,1767,X-VAC,2.917,2.917,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+cow and calf,Virginia,1772,1772,X-VAC,4.334,4.334,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+ox or cow (for beef),Virginia,1774,1776,X-VAC,3,3,"pound, Virginia currency",P,37,https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=,Appendix 5; terms of use not checked
+sheep,Cape Colony,1720,1729,X-ZAR,1.86,1.86,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1730,1739,X-ZAR,0.79,0.79,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1740,1749,X-ZAR,0.46,0.46,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1750,1759,X-ZAR,0.36,0.36,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1760,1769,X-ZAR,0.47,0.47,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1770,1779,X-ZAR,0.34,0.34,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1780,1789,X-ZAR,0.91,0.91,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1790,1799,X-ZAR,0.91,0.91,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+sheep,Cape Colony,1800,1809,X-ZAR,1.58,1.58,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1720,1729,X-ZAR,15.02,15.02,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1730,1739,X-ZAR,9.67,9.67,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1740,1749,X-ZAR,5.0,5.0,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1750,1759,X-ZAR,3.78,3.78,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1760,1769,X-ZAR,6.26,6.26,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1770,1779,X-ZAR,4.25,4.25,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1780,1789,X-ZAR,8.14,8.14,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1790,1799,X-ZAR,6.66,6.66,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+cattle,Cape Colony,1800,1809,X-ZAR,14.33,14.33,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1720,1729,X-ZAR,32.09,32.09,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1730,1739,X-ZAR,18.33,18.33,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1740,1749,X-ZAR,5.06,5.06,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1750,1759,X-ZAR,7.94,7.94,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1760,1769,X-ZAR,14.54,14.54,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1770,1779,X-ZAR,13.24,13.24,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1780,1789,X-ZAR,23.88,23.88,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1790,1799,X-ZAR,18.89,18.89,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+horse,Cape Colony,1800,1809,X-ZAR,42.45,42.45,Cape rixdollar,P,37,https://github.com/leapstellenbosch/cape-historical-data,"Median of the yearly medians, derived; CC BY 4.0; Walters, Schoots and Fourie 2026; the app starts X-ZAR in 1782"
+ox or cow,France,1301,1400,silver by weight,24,53,franc of 4.5 g of silver,S,37,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03,d'Avenel's averages
+ox or cow,France,1643,1700,silver by weight,84,84,franc of 4.5 g of silver,S,37,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/04,"d'Avenel's average, Louis XIV; years approximate"
+ox or cow,France,1701,1715,silver by weight,69,69,franc of 4.5 g of silver,S,37,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/04,"d'Avenel's average, last years of Louis XIV; years approximate"
+ox or cow,France,1765,1774,silver by weight,105,105,franc of 4.5 g of silver,S,37,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/04,"d'Avenel's average, end of Louis XV; years approximate"
+ox or cow,France,1785,1790,silver by weight,140,140,franc of 4.5 g of silver,S,37,https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/04,"d'Avenel's average, the Revolution; years approximate"
+ox,Korea,1775,1775,X-KRJ,30,30,yang,S,37,https://bm.bookzip.co.kr/00.asp?app=&b=585&c=184,"Royal secretariat's diary, 24th of the 3rd month"
+ox,Korea,1700,1770,X-KRJ,10,10,yang,S,37,https://bm.bookzip.co.kr/00.asp?app=&b=585&c=184,"At most, ""formerly"", in the same entry; years approximate"

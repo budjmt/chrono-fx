@@ -887,7 +887,7 @@ There are 62 in the table. They need the catalogue build, and so Wikimedia. **Wi
 - [x] Brass at Aksum, 1–269 (sections 13 and 14, tier E)
 - [x] Córdoba's dirham, the Nabataean drachm and the Macedonian stater
 - [ ] The ban liang: its value is in goods, not silver (section 8)
-- [ ] **Conversion through livestock** (agreed by the user, 2026-12-28): a method beside grain and the metals, from the prices in section 31. It needs a change to spec §4.2, a decision in §9, a data file with a source and tier for each price, and tests. Each place keeps its own rates, as a horse was worth from 2 to 16 sheep.
+- [ ] **Conversion through livestock** (agreed by the user, 2026-12-28): a method beside grain and the metals, from the prices in [their own table](2026-12-28-R-166-livestock-prices.csv). Section 32 sets out how it would work, and sections 33 to 37 test it. The United States' yearly values are in [a second table](2026-12-28-R-166-us-livestock-values.csv), and the Cape Colony's in [a third](2026-12-28-R-166-cape-livestock-prices.csv). It needs a change to spec §4.2, a decision in §9, a data file with a source and tier for each price, and tests. Each place keeps its own rates, as a horse was worth from 2 to 16 sheep.
 - [ ] Then the rest of the table, which have no value yet. Official cotton cloth at Qocho (section 19) is the best attested of the later ones.
 
 ### 4. New notes: ask the user first
@@ -948,7 +948,8 @@ The user wants no new notes on the map yet. A note must go when its currency is 
 27. Fineness of the Rum Seljuk dirham: a [study by PIXE](https://www.researchgate.net/publication/279770069) (_Mediterranean Archaeology and Archaeometry_ 13.2, pp. 181–187) has it, but would not open. Fineness of the Saadi and Yemeni dinars too (section 26).
 28. The steppe and Tibet (section 30), to be read by page: Miller, _Xiongnu_ (2024), on silk as currency; the Cambridge chapter on money and bullion among the Avars; the rest of Dotson's chapter and _The Old Tibetan Annals_, for the date and metal of the fines in _srang_; Serruys, _The Tribute System_ (1967), for what the Ming paid per horse; and Maenchen-Helfen, _The World of the Huns_, against Guest.
 29. Livestock prices (section 31), to be read by page: the fx361 article on the Kazakh trade, which gave an error, for the years of the Ili and Tarbagatai rates; the page of Trepavlov that sets a sheep at 4 kopecks, for its year; Ding 2018 for every Tang horse price; and Millward's paper of 1992 (point 16).
-30. Livestock as a way to convert between two moneys, beside grain and the metals: **agreed by the user on 2026-12-28.** Section 31 has a first set of prices. Building it is in section 15, part 3.
+30. Livestock as a way to convert between two moneys, beside grain and the metals: **agreed by the user on 2026-12-28.** Sections 31 and 32 have the prices. Building it is in section 15, part 3.
+31. For that: the years still missing from the United States' series (section 34); more of England between 1582 and 1867; Janssen, Farmer and Thorold Rogers by page; Farber on Babylonia; Morrisson and Cheynet's table 11 on Byzantium, on the printed page (section 36); d'Avenel on France, volumes III and IV; the Cape's data (found in section 37); the Icelandic thesis by hand; and prices of sheep and cattle in Mughal India, the Mamluk lands, Italy and Japan, where little or nothing was found.
 
 ## 17. Twelfth pass (2026-12-28): the live notes checked, and gold in Tibet
 
@@ -1666,3 +1667,342 @@ By Trepavlov's 4 kopecks a Nogai horse at Moscow would be 37 or more. His sheep 
 - **The Türks of 682–744 are not on the map,** so the price of 736 can't be drawn. It can still serve as a rate.
 - **The Kimek-Kipchaks** get no currency: the nearest prices are Rus law before them and Ibn Battuta a century after. Their note in section 30 stands.
 - **Leave out** prices of people, which some of these sources give beside the animals.
+
+## 32. Twenty-sixth pass (2026-12-28): livestock prices from the Hittites to the United States
+
+The user agreed to conversion through livestock (section 31). This pass looked for prices beyond the steppe, so that an old herd can be joined to money the app already has. **The prices are in a table of their own,** [2026-12-28-R-166-livestock-prices.csv](2026-12-28-R-166-livestock-prices.csv): 139 rows at the end of this pass, each with animal, place, years, money, low and high, unit, whether the page was opened, and the source.
+
+### The best anchors
+
+| Where and when | Sheep | Ox or cow | Horse | Source |
+| --- | --- | --- | --- | --- |
+| Hatti, about 1650–1500 BCE, by law | 1 shekel | plough ox 12, cow 7 | 14–20 | [Hittite laws, §§178–180](https://e-edu.nbu.bg/pluginfile.php/743607/mod_resource/content/1/Hittite%20Laws.pdf) [P] |
+| Thebes in Egypt, about 1290–1070 BCE | 2–3 copper _deben_ | 20–50 and 100–120 | | after [Janssen 1975](https://www.tapatalk.com/groups/bronze_age_center/prices-in-egypt-t681.html) [S] |
+| Athens, 4th century BCE | 10–15 drachmas | cow about 50 | cavalry, most about 500 | [Gaebel 2002](https://www.kavehfarrokh.com/wp-content/uploads/2010/02/Gaebel_202_Cavalry_Operations_in_the_Ancient_Greek_World.pdf) [S] |
+| Roman Empire, 301 CE, highest legal price | 400 denarii, 22 g of silver | cow 2,000, ox 5,000 | war horse 36,000 | [Diocletian's edict, ch. 32](https://kark.uib.no/antikk/dias/priceedict.pdf) [P]; silver at 6,000 a pound in the edict, so derived |
+| England, 1263–1582, by decade | 17d to 92d | ox 121d to 1,030d | | after Thorold Rogers ([Fitch, table 6](https://tudorcook.co.uk/blog/wp-content/uploads/2016/01/Meat-and-Status-R-Fitch-Final-V2.pdf) [P]) |
+| England, mean of 1330–1347 | wether 1.37s | ox 12.42s, cow 9.48s | work horse 9.99s | after [Farmer](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AADD1AFA8081A101317AE2BCF9ADDA4E/S0268416019000316a.pdf/a-reappraisal-of-the-freehold-property-market-in-late-medieval-england.pdf) [S] |
+| Delhi, about 1595 | | cow 10 rupees at most | | [_Ain-i-Akbari_](https://persian.packhum.org/text/000702051/4) [S] |
+| Ili and Tarbagatai, 1851, by treaty | 1 bolt of cloth | | | [Sino-Russian treaty of 1851](https://zh.wikisource.org/wiki/中俄伊犁塔爾巴哈台通商章程) [S] |
+| United States, about 1890 | $2.27 | milk cow $22.14, other cattle $15.21 | $68.84 | [Department of Agriculture's figures](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/) [S] |
+
+- **The two English series agree:** a sheep at 20d in Rogers for 1331–40 and 1.37s, or 16d, in Farmer for 1330–47; an ox at 154d and 149d (derived).
+- **The treaty of 1851** sets a sheep at one bolt, near the 0.75–0.8 of the older rate at Tarbagatai (section 31). It is the best single source for the Kazakh sheep: a dated text, open to read.
+- **Fayyum, about 1245:** a sheep owed in alms-tax was commuted at half a dinar or at one, by two studies ([Queen Mary](https://projects.history.qmul.ac.uk/ruralsocietyislam/database/taxes-and-fees/), [British Academy](https://www.thebritishacademy.ac.uk/documents/3883/96p287.pdf) [S]). To be settled on the page.
+- **Awdaghust, 11th century:** al-Bakri has cattle and sheep priced in _mithqals_ of gold ([abstract](https://www.cambridge.org/core/journals/comparative-studies-in-society-and-history/article/abs/social-relations-in-the-transsaharan-and-western-sudanese-trade-an-overview/06B102D8B26DA066D331E7C38EC7652E) [S]). The price itself was not seen.
+
+### Livestock that is money in the app already
+
+- **`X-IEB`, the milch cow of Ireland:** an ounce of silver, then ¾ in 1106.
+- **`X-ISV`, Icelandic cloth:** one cow was 120 ells and 6 ewes in the 13th and 14th centuries ([Sigurdson 2011](https://etheses.whiterose.ac.uk/id/eprint/2610/1/Erika_Sigurdson_Thesis_2011.pdf) [S]; [_Grágás_](https://www.scribd.com/document/558190944/Laws-of-Early-Iceland-Gragas-II-Trans-and-Ed-Andrew-Dennis-Peter-Foote-Richard-Perkins) [S]). The _kúgildi_, a cow's worth, was a unit of account of its own. It could be a sub-unit of the cloth, or a currency.
+
+### Sheep to a cow or an ox
+
+| Place | Sheep |
+| --- | --- |
+| Hatti | 7 to a cow, 12 to a plough ox |
+| Athens | 3–5 to a cow |
+| Rome, 301 | 5 to a cow, 12½ to an ox |
+| Han frontier | 10–12 to an ox |
+| Rus | 8 to a cow, 10 to an ox |
+| England, 1331–40 | 5½ to a cow, 7½ to an ox |
+| Iceland | 6 ewes to a cow |
+| Kazakhs, 18th century | 2½–5 |
+| United States, about 1890 | 10 to a milk cow |
+
+All derived but Iceland's. A cow at 5–8 sheep is common to most of them. Horses vary far more, from a plough beast to a war horse, so **sheep and cows are the better measures, and horses only within the steppe.**
+
+### How the method would work
+
+The app's "in bread" and "in rice" use yearly prices in `History.quantities`, for one money in one place, and never cross to another (spec §4.2). Livestock needs three differences:
+
+1. **Two places and two moneys.** _Amount ÷ price of a sheep there and then × price of a sheep here and now._ This is what makes it useful where no exchange rate exists.
+2. **Periods, not years.** Most prices are single dates or broad ranges. Each would need years within which it may be used, as the sparse exchange rates have.
+3. **A choice of animal,** sheep or cow, with the ratio of each place left as it is.
+
+- **What it would answer:** "how many sheep was this worth, and what do that many cost elsewhere?" It is not an exchange rate, and shouldn't be used in place of one without the user choosing it.
+- **Tier:** D at best, E for legal prices, ranges and disputed units.
+- **Its weak point:** sheep were not the same animal. Breed, weight and age differ by place and century, and nothing read here measures that. The app should say so.
+- **Before 1867 and after 1582 England has a gap,** and there is no price for today yet. The United States has yearly values a head from 1867 (_Historical Statistics of the United States, 1789–1945_, series E 118–126, p. 84 [P], the text only), and the Department of Agriculture still collects them each January ([its training notes](https://www.nasda.org/wp-content/uploads/2025/12/2026-January-Sheep-and-Goat-Report-Training-Materials.pdf) [S]). It is a work of the United States government, so its licence is no obstacle. **Get this series first:** without it, old livestock can't reach today's money. Section 33 has a price for today.
+
+### Would not open
+
+The Birmingham thesis on Icelandic farming, which values every animal in cows, is behind a bot check, and has to be read by hand. Farber's Chicago thesis on Babylonian prices came through as unreadable data. Its extract has an ox at 12.6 shekels on average, over 21 sales ([thesis](https://knowledge.uchicago.edu/records/nzeh6-a4a58/files/Farber_uchicago_0330D_15759.pdf?download=1) [S]).
+
+## 33. Twenty-seventh pass (2026-12-28): a sheep today, and does the route hold up?
+
+Section 32 lacked a price for today. **There is one now,** so an old herd can be turned into modern money. The table has 170 rows.
+
+### Today's prices
+
+| Where | Sheep | Cattle | Source |
+| --- | --- | --- | --- |
+| England and Wales, late October 2026 | figures left out: under licence | | [AHDB market wrap](https://ahdb.org.uk/news/weekly-cattle-and-sheep-market-wrap) [S] |
+| England and Wales, early July 2025 | figures left out: under licence | | [AHDB](https://ahdb.org.uk/news/england-s-cattle-and-sheep-populations-hit-record-lows-beef-and-lamb-market-update) [S] |
+| United States, 1 January 2004 and 2005 | $119 and $130 | $818 and $916 | [Department of Agriculture, April 2005](https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bz60cz79r/2r36v1431/MeatAnimPr-04-28-2005.pdf), pp. 5, 9, 21 and 25 [P] |
+
+- **The American series is still published.** Values a head for sheep and for cattle, by state and for the country, are in the February issue of _Agricultural Prices_ ([2025](https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/4742c537w/1831fg27k/agpr0225.pdf), [2024](https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/pn89ft785/mk61t561f/agpr0224.pdf) [S]). The figures were not read.
+- **Its whole run,** 1866–2000, is table Da968–982 of the Millennial Edition of _Historical Statistics_, which is not free. The same figures to 1957 are in the free Census edition, series K 195–212, p. 290 ([PDF](https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf) [P]). Its text layer is poor: only 1880 and 1908 could be read with any trust. **Section 34 has since read it from the page images.**
+- AHDB's figures can't be published by the app (section 34). The United States' are free to use.
+
+### Filling England's gap, and West Africa
+
+- **England, 10th century:** a horse 120d, an ox 30d, a cow 20d, a sheep 5d ([Curtler](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm), chapter I [P]). **1194:** an ox, a cow and a plough horse 4s each, a sheep 6d or 10d by its wool (the same [P]).
+- **England and Wales, 1730s–1800s:** a stolen sheep was worth 4s in the 1730s and 40s, 5s by the 1770s and 10s in the 1800s ([_Agricultural History Review_ 56](https://www.bahs.org.uk/AGHR/VOLUMES/AGHR56.pdf) [S]). Curtler has about 10s 6d for the 18th century (chapter XI [S]). At Chirk in 1788 breeds ran from 5s to 16s (the first [S]). So the breed alone can treble the price.
+- **Zinder, 1851:** a sheep of the best kind 1,500 cowries, a cow 8,000, a riding ox 10,000 and the best horse 100,000 ([Richardson](https://www.gutenberg.org/files/18544/18544-h/18544-h.htm), vol. 2 [S]). The dollar was 2,500 at Kano. This gives cowrie money a second route to modern prices.
+
+### A test: do sheep and the price index agree?
+
+The app has price indices for England from 1209 and the United States from 1700. All derived:
+
+| From | To | Sheep rose | The app's index rose |
+| --- | --- | --- | --- |
+| England, 1331–40 (20d) | 2026 (cull ewe, AHDB) | 1,540 times | 970 times (to 2025) |
+| England, 1571–82 (92¼d) | 2026 | 335 times | 340 times |
+| England, 1730s–40s (4s) | 2026 | 640 times | 160 times |
+| United States, 1880 ($2.18) | 2005 ($130) | 60 times | 19 times |
+| United States, 1908 ($3.87) | 2005 | 34 times | 21 times |
+
+- **It is the right size,** within a factor of four over seven centuries. For places with no index or rate at all, that is worth having.
+- **It is not a price index.** Sheep have become dearer against other goods since the 18th century, so the result comes out higher than the index does.
+- **The animal grew.** A sheep of 1220–1300 weighed about 27.5 kg ([_Agricultural History Review_ 65](https://www.bahs.org.uk/AGHR/VOLUMES/AGHR65.pdf) [S]). Ewes of today's breeds are given as 55 to 90 kg ([one](https://en.wikipedia.org/wiki/Llanwenog_sheep), [another](https://en.wikipedia.org/wiki/Cotswold_sheep) [S]). By weight, then, the rise from 1331–40 would be half as great or less, so about 470–770 times (derived). That is below the index's 970, so the animal's size matters as much as its price.
+
+**What the app should do with this:**
+
+1. Offer it only when chosen, never as the automatic method.
+2. Rate it D, and E where either end is a legal price, a range or a single sale.
+3. Say in the explanation that a sheep then was often half the size.
+4. Leave out horses, and prices of the best animals, at either end.
+5. Take today's price from the Department of Agriculture, in dollars. **Any other modern money would go through it by the exchange rate,** which is a further step to show.
+
+### An example
+
+A Mongol's sheep at Urga in 1805 cost 1.2 taels. By this route a tael was worth about £100 of 2026 (derived, rounded), and by the ewe's price of 0.6 taels, twice that. The gap between those two is a fair picture of how rough the method is.
+
+### Would not open
+
+The Department of Agriculture's Bulletin 64, with every year from 1867 to 1907 ([record](https://ageconsearch.umn.edu/record/369110)), and the Paris copy of Richardson. Allen's paper on English farming, which has weights and prices of animals from 1300 to 1850, sits on a page that redirects without end. All three are to be read by hand.
+
+## 34. Twenty-eighth pass (2026-12-28): the American series, read from the page
+
+The user asked whether the American tables could be read from the scan. They could. **The yearly values a head are in a file of their own,** [2026-12-28-R-166-us-livestock-values.csv](2026-12-28-R-166-us-livestock-values.csv).
+
+| Column | Years | Values |
+| --- | --- | --- |
+| Sheep | 1867–1970, then 1984, 1989, 1990, 1999, 2000, 2004–08 and 2021–26 | 120 |
+| All cattle | 1867–1970, 1985–2018 and 2021–26 | 144 |
+| Milk cows | 1867–1957 | 91 |
+
+### Sources, as named in the file
+
+- **HS1957:** [_Historical Statistics … to 1957_](https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chK.pdf), series K 195–212 (pp. 289–290) and K 226–227 (pp. 292–293) [P, from the page images].
+- **HS1970:** [_Historical Statistics … to 1970_](https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf), series K 564–582, page 71 of the PDF [P, from the page images].
+- **NASS:** the Department of Agriculture: [_Agricultural Prices_, February 2026](https://esmis.nal.usda.gov/sites/default/release-files/795793/agpr0226.pdf), pp. 29 and 31, [February 2025](https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/4742c537w/1831fg27k/agpr0225.pdf) for 2024, and the report of April 2005 in section 33 [P].
+- **TAMU:** [Texas A&M's table](https://agecoext.tamu.edu/wp-content/uploads/2016/06/USLivestock.pdf), credited to the Department [P]. **UNL:** [a University of Nebraska paper](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?httpsredir=1&article=1008&context=ewdcc5) [S].
+
+All values are for 1 January, at farm prices. The first three are works of the United States government.
+
+### How it was checked
+
+- Each figure to 1957 was read by eye from an enlarged image, then the images were read again by a program (Tesseract). They differ only where heavy print in the 1957 volume makes a 3 look like an 8.
+- Those were settled against [the 1949 edition](https://www2.census.gov/library/publications/1949/compendia/hist_stats_1789-1945/hist_stats_1789-1945-chE.pdf) (series E 117–126, p. 101) for 1909–45, and the 1970 one for 1936–57.
+- **A misprint in the 1957 volume:** it has cattle at $96.20 in 1946. That broke the usual ratio to milk cows, and the 1970 edition has **$76.20**, which is used. It also has 1956 as $88.10, not $88.00.
+- **1951:** the 1970 edition's print is damaged and looks like $100.00. The 1957 volume's $160.00 is used.
+- Milk cows had one printing only.
+
+**Still to find** (section 35 has since filled some): sheep for 1971–83, 1985–88, 1991–2003 and 2006–23, and cattle for 1971–84 and 2017–23. The Department's _Final Estimates_ bulletins and each February's _Agricultural Prices_ should have them.
+
+### The latest prices
+
+On 1 January 2026 a sheep was worth **$257** and cattle **$2,409** a head.
+
+**Use these for today, not the British figure.** The auction prices AHDB prints are the Livestock Auctioneers' Association's, shown [under licence](https://ahdb.org.uk/dairy-cattle-rearing-calf-prices), and the Association sells them [S]. So they are left out of the price table and of section 33.
+
+### The test again, year by year
+
+Rise to 1 January 2025, against the app's American price index (derived):
+
+| From | Sheep | Cattle | Index |
+| --- | --- | --- | --- |
+| 1867 | 104 times | 97 times | 22 times |
+| 1900 | 84 | 70 | 38 |
+| 1925 | 26 | 58 | 18 |
+| 1933 | 86 | 94 | 25 |
+| 1950 | 14 | 15 | 13 |
+| 1970 | 10 | 10 | 8 |
+
+- **A single year can mislead by three times either way.** Against the index, sheep between 1867 and 1970 ran from 0.3 to 2.6 of their usual level, and cattle from 0.5 to 2.6. So one old price should be given as a range, not a figure.
+- **Cattle are no better a measure than sheep.** Their rises differ by up to twice from the same year.
+- **A head of cattle was worth 3 to 13 sheep,** 8 in the usual year, and a milk cow 5 to 18, usually 10. In 2026 it was 9.
+
+### How much the animal grew
+
+Allen's estimates for England ([Oxford copy](https://ora.ox.ac.uk/objects/uuid:3212cb9a-35d9-43aa-b5c0-02e4d1e58bd0/files/ma6dba41a0121516585b3797b76025a09), table 6, p. 34 [P]):
+
+| | 1300 | 1500 | 1700 | 1750 | 1800 | 1850 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mutton from a sheep, lb | 20 | 25 | 30 | 52 | 60 | 70 |
+| Wool from a sheep, lb | 1.4 | 2.0 | 3.3 | 3.5 | 3.5 | 4.5 |
+| Beef from a cow or ox, lb | 208 | 225 | 260 | 400 | 500 | 700 |
+
+**This allows a correction.** A sheep of 1850 was 3½ of 1300's by its meat and 3 by its wool (derived), and cattle grew as much. The app could offer "by the animal" and "by its weight". It would hold for England only.
+
+### England in the 17th century
+
+A full-grown sheep averaged 3s in the inventories of [Roath, by Cardiff](https://roathlocalhistorysociety.org/local-history/project-newsletters/vol-3-no-1-roath-probate-inventories-1600-1700-roath-keynsham-an-undated-rental-plasnewydd-presbyterian-church-early-history-notes-on-llanedeyrn/). At [Bicester](https://oxoniensia.org/volumes/1961-2/dannatt.pdf) in 1608–9 it was about 4s 2d, at [Up Nately](https://www.history.ac.uk/sites/default/files/hampshire-003_Up_Nately_and_Andwell_economic_history_11-03-13.pdf) in Hampshire about 3s 11d (both derived), and in the [Lake counties](https://www.bahs.org.uk/RuralHistory2010/Papers/Holt.pdf) 5s for a ewe and 6s for a wether, about 1623 [all S]. These are below Rogers's 7s 8d for 1571–82: he has sheep bought for the table, and an inventory has a whole flock, valued low. **Don't mix the two.**
+
+## 35. Twenty-ninth pass (2026-12-28): a sheep in silver over four thousand years
+
+The regions that still had no price: Babylonia, Byzantium, the Ottomans, Delhi, Song China and Spanish America. Each links livestock to a currency the app has. The table of prices now has 201 rows.
+
+### What a sheep cost, in grams of silver
+
+Derived with the app's own values for the year nearest, unless marked. Read the last column before relying on a row.
+
+| When and where | Price | Silver | Kind of price |
+| --- | --- | --- | --- |
+| Third Dynasty of Ur, about 2100–2000 BCE | 1–1½ shekels | 8–13 g | accounts |
+| Old Babylonian, about 1890–1590 BCE | 1.30 shekels | 11 g | average of sales |
+| Thebes in Egypt, about 1290–1070 BCE | 2–3 copper _deben_ | 2–3 g | sheep or goat |
+| Babylonia, 6th century BCE | 3.36 shekels | 28 g | mean of sales |
+| Athens, 4th century BCE | 10–15 drachmas | 43–65 g | |
+| Han frontier, 1st century BCE | 250 coins | 6 g | one sale |
+| Roman Empire, 301 CE | 400 denarii | 22 g | highest legal price |
+| Song border, 1025 | 500 coins | 21 g | a fine, commuted |
+| Kaifeng, 1068–77 | 5,000 coins | 190 g | bought by the state |
+| Hangzhou, 1156 | 13,800 coins | 160 g | for the palace |
+| Delhi, 1303–16 | 10–12 _jitals_ | 2–3 g | highest legal price |
+| England, 1331–40 | 20 pence | 25 g | average |
+| Balkans, 1555 | 24–26 _akçe_ | 16–18 g | a traveller |
+| Ottoman lands, 1570 | 28 _akçe_ | 19 g | average |
+| Río de la Plata, 1626 | 4 reales | 13 g | |
+| Dzungars, 1740s | 1–1.1 taels | 37–41 g | border trade |
+| Kazakhs, later 18th century | ¾–⅘ bolt of cloth | 11–12 g | official rate |
+| Urga, 1805 | 1.2 and 0.6 taels | 45 and 22 g | wether and ewe |
+
+- **Twelve of the eighteen rows lie between 8 and 45 g**, from Sumer to Mongolia. That supports the method for a rough answer. It is not proof: the rows are the prices that turned up, not a sample.
+- **Six fall outside.** Athens (43–65 g) and the Song cities are above; Egypt, the Han frontier (6 g) and Delhi are below. Likely reasons, all inferences: the sultan held Delhi's price down, and the Song state was buying far from the pastures.
+- **Within one country the place matters more than the century.** On the Song border a sheep cost a ninth of what it did in the capital (derived), and in the Tangut lands it could be had for a few _jin_ of tea in 1044 ([summary of Song prices](https://zhidao.baidu.com/question/1831050748416071980.html) [S]).
+
+### Sources, region by region
+
+- **Ur and Babylon:** [Ur III prices](https://www.researchgate.net/publication/338728671_The_structure_of_prices_in_the_neo-Sumerian_economy_II_the_woolsilver_price_ratio) [S], with cattle at about 25 shekels; [Farber's thesis](https://knowledge.uchicago.edu/records/nzeh6-a4a58/files/Farber_uchicago_0330D_15759.pdf?download=1) [S]; a [note on a Yale tablet](https://cairn.info/revue-d-assyriologie-2017-1-page-133.htm) [S]. As the state of Ur fell, sheep went from 14 to 30 shekels ([preprint](https://cdli.earth/articles/cdlp/9.0.pdf) [S]): **leave out the reign of Ibbi-Sin.** Under Cambyses a sheep was 7 shekels and an ox only 10 ([Sayce](https://www.gutenberg.org/files/25080/25080-tei/25080-tei.tei) [S]).
+- **Byzantium, in gold:** a ewe ½–⅓ _nomisma_ in the 7th–8th centuries, a sheep ⅙ in the 11th, and ½ _hyperpyron_ in 1278; in 1155–56 a sheep was a thirteenth of a cow (Morrisson and Cheynet 2002, table 11 [S]). **Checked in section 36**, which corrects 1278 to ⅖–½. A draught horse was 12 _nomismata_ in the 10th century ([Cambridge abstract](https://www.cambridge.org/core/journals/byzantine-and-modern-greek-studies/article/abs/the-corps-of-overseers-of-the-equestrian-trade-market-of-constantinople-tenthtwelfth-centuries/59BA99AD1A536454AF40E998EC04D2FE) [S]).
+- **Ottomans:** [Kiel 1987](https://isamveri.org/pdfsbv/D007414K/1987/1987_KIELM.pdf), pp. 117–118 [P]. His 18 _akçe_ for 1506 and 24 for 1540 are his own assumptions, so they are left out.
+- **Delhi:** prices of Alauddin Khalji's market, from Barani, by Saksena ([Wikipedia](https://en.wikipedia.org/wiki/Market_reforms_of_Alauddin_Khalji) [P]), with 50 _jitals_ to the _tanka_. A milk cow was then about 14–19 sheep (derived).
+- **Spanish lands:** a ewe 12 reales and a grown ram 26 in a [Castilian price list of 1627](http://www.historiadevillapalacios.es/04.10.arancelde1627.htm) [S], when the coinage was inflated; a ewe 4 reales and a cow 2 pesos in the [Río de la Plata](http://www.estudioshistoricos.org/edicion7/eh0706.pdf) [S]. In New Granada a sheep was half a gold peso, a cow 1–2 and a horse 5–10 ([yearbook](https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/56134c7b-cd4f-4d9a-a30a-ff3b86942915/content) [S], no year seen).
+
+### The American series, filled further
+
+From February's _Agricultural Prices_ ([2024](https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/pn89ft785/mk61t561f/agpr0224.pdf), pp. 28 and 30; [2022](https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/6m312r739/kk91gp592/agpr0222.pdf), pp. 28 and 30) and the [report of April 2000](https://esmis.nal.usda.gov/sites/default/release-files/02870v85d/bv73c2952/bv73c296b/MeatAnimPr-04-27-2000.pdf), pp. 21 and 25 [P]:
+
+- **Sheep:** 1999 $88, 2000 $95, 2021 $207, 2022 $220, 2023 $235.
+- **Cattle:** 2021 $1,039, 2022 $1,112, 2023 $1,235. For 1999 and 2000 the report agrees with Texas A&M's table.
+- **Still missing then** (section 36 fills a few): sheep for 1971–83, 1985–88, 1991–98, 2001–03 and 2006–20; cattle for 1971–84 and 2017–20. The Department says they are in [_Meat Animals, PDI – Final Estimates_](https://esmis.nal.usda.gov/publication/livestock-operations-final-estimates).
+
+### For the design
+
+The usual range, 8–45 g, is about five or six times from low to high. The six rows outside it stretch the whole table from 2 to 190 g. So the app could give the answer as a band, from the place's own price at one end and that usual range at the other. Where a place has no price of its own, **the band alone, 8–45 g of silver a sheep, is a fair stand-in at tier E.**
+
+## 36. Thirtieth pass (2026-12-28): Byzantium checked, and France and Egypt added
+
+### The Byzantine table, from its publisher
+
+[Dumbarton Oaks' copy](http://www.doaks.org/resources/publications/doaks-online-publications/economic-history-of-byzantium/ehb39-prices-and-wages) of Morrisson and Cheynet, table 11 (pp. 839–841) [P], read as extracted text. **The columns run together there too, so rows are still matched by order.** It confirms three of the four sheep prices in section 35. The fourth, ½ _hyperpyron_ in 1278, may belong with ⅖ on the next line, so use ⅖–½ for 1278–81. Someone should look at the printed page.
+
+| When | Animal | Price | Silver (derived) |
+| --- | --- | --- | --- |
+| 7th–8th centuries (Egypt) | ewe | ⅓–½ _nomisma_ | 12–18 g |
+| 10th century | ox or cow | 3 _nomismata_ | |
+| 11th century | sheep; lamb | ⅙; ⅒ _nomisma_ | 8 g; 5 g |
+| 1278–81 | sheep | ⅖–½ _hyperpyron_ | 11–14 g |
+| 1300 and 1302 | ewe | ⅓ and ⅖ _hyperpyron_ | 9–11 g |
+| 1321 | ox | 4 _hyperpyra_ | |
+
+- Silver uses the app's gold content and its ratio of gold to silver for the nearest year. That ratio moves between 8½ and 13½ to one, so the last column is good to about a third.
+- **Leave out the cattle of 1271–1300**, from 9 to 55 _hyperpyra_: pairs, plough oxen and single beasts are mixed. The sources named Marcello, Pizolo and Brixano are, I think, notaries of Venetian Crete. If so, their _hyperpyron_ was a local unit, worth less than the coin (inference, to be checked).
+
+### France
+
+| When | Sheep | Ox or cow | Source |
+| --- | --- | --- | --- |
+| 13th century | 3.60 francs, 16 g | 37 francs, 167 g | d'Avenel |
+| Early 17th century | about 7 francs (the extract stops there) | 56 francs, 252 g | d'Avenel |
+| Paris, about the 1630s | 4 _livres_, 39–44 g | 24 _livres_ | d'Avenel's _Richelieu_, year to be checked |
+| Pyrenees, 18th century | about 5½ _livres_, 24 g | 5 or 6 times a sheep | [Une société marchande](https://books.openedition.org/pumi/11115?lang=en) |
+
+- All [S]. D'Avenel's francs here are silver, 4.5 g each (inference from his word _intrinsèquement_). [His book](https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03) refused the tool. It is long out of copyright and gives averages by period, so **it could supply a French series on its own.** Historians have found faults in his averages: tier C at best.
+
+### Egypt
+
+- **A sheep at 1¼ dinars** in an 11th-century list from the [Cairo Geniza](https://dpul.princeton.edu/coins_geniza/feature/1-nizari-dinar-and-ahiri-dirham-11th-century-ce) [S]: about 64 g of silver (derived).
+- **About one dinar a head** when the alms-tax on sheep in the Fayyum was taken in cash, about 1245 ([Rural Society in Medieval Islam](https://projects.history.qmul.ac.uk/ruralsocietyislam/database/taxes-and-fees/) [P]; the page does not give the year): about 45 g (derived). These link sheep to the app's Fatimid and Ayyubid dinars.
+
+### The usual range still holds
+
+With these eight, the table in section 35 has 26 prices, and **19 of them lie at 8–45 g of silver** (derived). The Geniza sheep is outside it, above. The two Egyptian prices in dinars are at or over the top, so Egypt may simply have been dear.
+
+### The American series
+
+- **Added:** sheep for 2006 ($141), 2007 ($134) and 2008 ($138); cattle for 2017 ($1,109) and 2018 ($1,146). It now has 120 values for sheep and 144 for cattle.
+- **A trap in the bulletins.** Their summary tables give each year's value for 1 January of the _following_ year. The [2003–07 bulletin](https://esmis.nal.usda.gov/sites/default/release-files/k930bx04x/n296x262m/hh63t017w/meatanimalprod_Meat_Animals_Production__Disposition__and_Income_-_Final_Estimates__2003-07.pdf), p. 4 [P], prints $119 beside 2003, which is January 2004. Moved by one year, all five cattle values match Texas A&M's, and both sheep values we already had. The [2013–17 bulletin](https://esmis.nal.usda.gov/sites/default/release-files/k930bx04x/q237j272j/f4752s627/meatsb19.pdf), pp. 8–25 [P], works the same way.
+- **Still missing:** sheep for 1971–83, 1985–88, 1991–98, 2001–03 and 2009–20; cattle for 1971–84, 2019 and 2020.
+- **Where they are:** Statistical Bulletins 598 (1970–74), 660 (1975–78), 724 (1979–82), 805 (1983–87), 907 (1988–92), 959 (1993–97) and 995 (1998–2002). No copy turned up online. The Department's [review of 2011](https://esmis.nal.usda.gov/sites/default/release-files/sx61dm30x/st74ct34d/xs55mg16m/ShpGtInd-08-09-2011.pdf) has sheep from 1987 to 2011, but only as a chart (graph 11), so nothing is taken from it.
+
+### Leads, not used
+
+- **The Cape, 1718–1812:** a [price index from more than 200,000 auction sales](https://link.springer.com/article/10.1007/s11698-026-00339-9) [S]. [A related paper](https://www.researchgate.net/publication/399731881_Colonial_Elites_in_The_Eighteenth-Century_Cape_Colony) [S] uses yearly medians for cattle and sheep. **Found, and open: see section 37.**
+- **The Slave Coast, 18th century:** a sheep at 1,600–2,000 cowries ([Cgb](https://blog.cgb.fr/cauris-et-traite-negriere-au-xviiie-siecle,7227.html) [S]). At Zinder in 1851 it was 1,500 (section 33).
+- **Foggia, 1835:** old ewes at 3.40–4 ducats ([Manganofoggia](https://manganofoggia.it/lantica-fiera-di-foggia/) [S]). It may be the price of a pair.
+- **Nothing usable** for Mughal India, medieval Italy or Japan. Japan kept hardly any sheep, so it would need cattle.
+
+## 37. Thirty-first pass (2026-12-28): a century of prices at the Cape
+
+### The Cape Colony, 1718–1813
+
+**The best livestock series found so far, and it can be published.** Stellenbosch University's [Cape Historical Data Repository](https://github.com/leapstellenbosch/cape-historical-data) (version 1.2, 4 November 2026) gives the median and mean price of each kind of animal sold at estate auctions, by year, in rixdollars [P]. The licence is CC BY 4.0. The livestock is copied, unchanged, to `2026-12-28-R-166-cape-livestock-prices.csv`: 86 years of sheep, 88 of cattle and 86 of horses.
+
+| Years | Sheep, rixdollars | Cattle, rixdollars | A sheep in silver |
+| --- | --- | --- | --- |
+| 1720s | 1.86 | 15.0 | 43 g |
+| 1730s | 0.79 | 9.7 | 18 g |
+| 1740s | 0.46 | 5.0 | 11 g |
+| 1750s | 0.36 | 3.8 | 8 g |
+| 1760s | 0.47 | 6.3 | 11 g |
+| 1770s | 0.34 | 4.3 | 8 g |
+| 1780s | 0.91 | 8.1 | 21 g |
+| 1790s | 0.91 | 6.7 | 18 g |
+| 1800s | 1.58 | 14.3 | 29 g |
+| 1810–13 | 0.90 | 14.0 | 14 g |
+
+- Each figure is the median of the decade's yearly medians (derived).
+- **The usual range holds:** the sheep is within 8–45 g of silver in 71 years of 86, with a lowest year of 4 g and a highest of 60 g (derived). This is the first test on a full run of years, not on prices that happened to turn up.
+- **Cattle to sheep:** about 11 to one, and between 5 and 22 in single years (derived). "Cattle" lumps calves, cows, oxen and bulls.
+- **Silver, before 1782:** 48 stuivers at 9.61 g to the guilder of 20, so 23.1 g a rixdollar (derived). [A study of the Cape's money](https://econrsa.org/wp-content/uploads/2022/06/working_paper_511.pdf), pp. 7 and 20 [P], has it at 5 shillings until 1770, which would be about a fifth more. From 1782 it was paper, and the app's own rate to the pound is used.
+- **For the app:** `X-ZAR`, the Cape rix-dollar, starts in 1782. These prices would let it reach back to 1718 as a unit of account, if the owner wants that.
+- **To cite:** Walters, Schoots and Fourie 2026, _Cliometrica_, [doi:10.1007/s11698-026-00339-9](https://doi.org/10.1007/s11698-026-00339-9), and the release, [doi:10.5281/zenodo.23935169](https://doi.org/10.5281/zenodo.23935169). Check on Zenodo that this DOI is version 1.2's.
+
+### Virginia, 1738–1788
+
+Colonial Williamsburg's report on provisioning the Chesapeake's towns has a table of yearly prices in Virginia currency, the app's `X-VAC` ([appendix 5](https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=ResearchReports%5CRR0404.xml&highlight=), pp. 362–386 [P]).
+
+- **Sheep, in pounds:** 1743 0.250, 1744 0.347, 1752 0.350, 1762 1.025, 1764 1.000, 1772 0.556, 1777 0.676. In silver 23–32 g in the first three years, then 50–75 g (derived). The later ones may be fat town sheep.
+- **Cattle, in pounds:** a cow 1.275 in 1742; a cow and calf 1.800, 2.917 and 4.334 in 1744, 1767 and 1772; a beef animal 3.000 in 1774–76.
+- It also has lambs, hogs, steers and mutton by the pound. An appraisal of [1757](https://research.colonialwilliamsburg.org/DigitalLibrary/view/index.cfm?doc=Probates%5CPB01573.xml&highlight=) [S] agrees with it: sheep at 7 shillings (0.350), cows at 26.
+- **Terms of use not checked.**
+
+### France, more of d'Avenel
+
+From the extracts of his articles of 1896 ([part 3](https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/03), [part 4](https://fr.wikisource.org/wiki/Paysans_et_Ouvriers_depuis_sept_si%C3%A8cles/04)) [S], average price of an ox, cow or bull in francs of silver: 24–53 in 1301–1400; 56 under Henri IV; 84 under Louis XIV, falling to 69 at the end of his reign; 105 at the end of Louis XV's; 140 at the Revolution. A sheep was worth 20 litres of wheat in the mid-15th century. The [scan of volume IV](https://archive.org/stream/histoireconomi04avenuoft/histoireconomi04avenuoft_djvu.txt) opens, but it is long and its first part holds only salaries.
+
+### Korea
+
+An ox cost about 20 _yang_ in ordinary times. The royal secretariat's diary for 1775 says it used to be no more than 10 and was then about 30, with rice at 4–6 _yang_ a _seok_ in 1794 ([a book on old Seoul](https://bm.bookzip.co.kr/00.asp?app=&b=585&c=184) [S]; the page refused the tool). The app has the _yang_ as `X-KRJ`. No sheep were kept, so Korea and Japan need cattle.
+
+### A check on the American series
+
+A [note of April 1890](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/) [S] on the Department's own report puts a milk cow at $22.14. Our table, from the later volume, has $22.30. The small gap is what one would expect from revised estimates (inference).
+
+### Nothing found
+
+Mughal India (the _Ain-i Akbari_ lists prices of animals, but only modern pages came up), medieval Italy, and Japan apart from one breeding cow at 2,750 _monme_ of silver, which was famous for its price.
