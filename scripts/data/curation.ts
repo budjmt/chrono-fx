@@ -6626,6 +6626,18 @@ export const FX_PEGS: Peg[] = [
 		])
 	},
 	{
+		id: 'EGP',
+		to: 'GBP',
+		ratio: 0.975,
+		years: [1891, 1892],
+		tier: 'C',
+		note: 'Derived from a fixed rate, as Clio Infra has no figure for these two years. Its 1890 and 1893 are within 1% of it. The Egyptian pound was 100 piastres, and the tariff rated the sovereign at 97.5 piastres: 0.975 Egyptian pounds to the pound sterling.',
+		cite: wiki('Egyptian pound', [
+			'Each pound (Arabic: junayh, جُنَيْه) is divided into 100 piastres',
+			'the British gold sovereign was rated at 97.5 piastres.'
+		])
+	},
+	{
 		id: 'HNL',
 		to: 'X-HNP',
 		ratio: 1,

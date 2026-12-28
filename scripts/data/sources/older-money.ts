@@ -1155,35 +1155,80 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
 		])
 	],
-	['X-XKH', LISTED.XKH],
+	[
+		'X-XKH',
+		read(LISTED.XKH.citation, LISTED.XKH.url, [
+			'The Kahavanu has Gold purity between 18 Karat (75% Au) and 8 Karat (33% Au) with Type I higher in purity than Type II which is higher than Type III in general.',
+			'All these ancient coins have been alloyed with lot more Silver than Copper.'
+		])
+	],
 	['X-XYU', LISTED.XYU],
 	['X-XMD', LISTED.XMD],
 	['X-XBD', LISTED.XBD],
-	['X-XKS', LISTED.XKS],
+	[
+		'X-XKS',
+		read(LISTED.XKS.citation, LISTED.XKS.url, [
+			'он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти, получает от нее молоко и любимый свой курт. Овца служит ему для определения цены вещам вместо денег, и наконец, она же составляет главнейший предмет торговли его со всеми соседними народами',
+			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
+		])
+	],
 	['X-XYP', LISTED.XYP],
-	['X-XDF', LISTED.XDF],
-	['X-XCO', LISTED.XCO],
+	[
+		'X-XDF',
+		read(LISTED.XDF.citation, LISTED.XDF.url, [
+			'Le toukkiyéh est une pièce d’étoffe de coton, longue de dix pyks',
+			'et large d’un pyk. Cette étoffe est de deux sortes : le chykéh, qui est un tissu léger et lâche ; le katkât, qui est un tissu fort et serré. Quatre toukkiyéh de chykéh valent un talari d’Espagne ; quatre toukkiyéh et demi de katkât valent également un talari.',
+			'On ne connaît au Dârfour ni le mahboub, pièce de vingt piastres de Constantinople, ni la piastre, ni le franc'
+		])
+	],
+	[
+		'X-XCO',
+		wiki(
+			'Umayyad state of Córdoba',
+			'The economy of al-Andalus had been monetized by the end of the 8th century, but it was not until the 10th century that both gold and silver coins were minted, thanks in large part to the flow of gold from trans-Saharan trade. A new mint was established at Madinat al-Zahra circa 947 CE (336 AH), though it was moved back to Córdoba circa 975–976 CE (365 AH).'
+		),
+		read(LISTED.XCO.citation, LISTED.XCO.url, [
+			'Los valores de plata en dirhemes son para al-Ḥakam II, 0,778; Hišām II, 0,728, y Sulaymān, 0,730. Esto contrasta con la liga dada por el mismo autor para los dirhemes del emirato, que son para ‘Abd al-Raḥman I, 0,990; Hišām I, 0,958; al-Ḥakam I, 0,958; ‘Abd al-Raḥman II, 0,958, y Muḥammad I, 0,958.'
+		])
+	],
 	['X-XNB', LISTED.XNB],
-	['X-XMK', LISTED.XMKa, LISTED.XMKp],
+	[
+		'X-XMK',
+		read(
+			LISTED.XMKa.citation,
+			LISTED.XMKa.url,
+			'Tests conducted on a small sample of extant specimens indicate that the staters of both series were deliberately debased, containing, on average, 70-83% silver'
+		),
+		LISTED.XMKp
+	],
 	[
 		'X-XBR',
-		read(
-			'Wikipedia, “Aksumite currency”, from the Periplus of the Erythraean Sea, § 6',
-			'https://en.wikipedia.org/wiki/Aksumite_currency',
-			'used for ornament and in cut pieces instead of coin'
-		)
+		wiki('Aksumite currency', [
+			"Though the issuing of minted coins didn't begin until around 270, metal coins may have been used in Aksum centuries prior to centralized minting.",
+			'"which they use[d] for ornaments and for cutting as money"'
+		])
 	],
 	[
 		'X-NVD',
+		wiki(
+			'Denga',
+			'The early dengi were made in the Russian principalities; the city-states of Novgorod and Pskov also began to mint their own denga coins in the 15th century.'
+		),
 		read(
 			'Encyclopedia.com (Encyclopedia of Russian History), “Denga”',
 			'https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/denga',
-			'by the 1420s in Tver, Novgorod, and Pskov.'
+			[
+				'the denga was a small silver coin, usually irregular in shape, with a fluctuating silver content',
+				'Novgorod also struck local dengi from the 1420s until the last decades of the fifteenth century, but their weight and value were twice the amount of the dengi minted in Moscow.'
+			]
 		)
 	],
 	[
 		'X-XGZ',
-		PEGU('It is not the money of the King, but everie man may stampe it that will'),
+		PEGU([
+			'The currant money that is in this Citle, and throughout all this Kingdome is called Gansa or Ganza, which is made of Copper and Lead: It is not the money of the King, but everie man may stampe it that will, because it hath his just partition or value: but they make many of them false, by putting overmuch lead into them, and those will not passe, neither will any take them. With this money Ganza, you may buy Gold or Silver, Rubies and Muske, and other things.',
+			'commonly a Byza of a Ganza is worth (after our account) halfe a Ducket, litle more or lesse'
+		]),
 		read(
 			'Alexander Hamilton, 1727, quoted by R. C. Temple in The Indian Antiquary 60',
 			'https://jainqq.org/pagetext/Indian_Antiquary_Vol_60/032552/90',
@@ -1192,36 +1237,46 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XKB',
-		KEBEK(
-			'Kibak Khan became first Chaghatayid to place his name on the coinage. He introduced a new denomination, the dinar Kebeki'
-		)
+		KEBEK([
+			'Until 722 all Chaghatayid (Jagatai) coins are anonymous, with only the mint and sometimes the date stated. Kibak Khan became first Chaghatayid to place his name on the coinage. He introduced a new denomination, the dinar Kebeki of about eight grams and a sixth (about 1.3 grams) the coin above, which was also known as a dirhem.'
+		])
 	],
-	['X-XBA', CATHAY('the balish, whether of gold or silver, was a weight of five hundred mithkals')],
+	[
+		'X-XBA',
+		wiki(
+			'Society of the Mongol Empire',
+			'The Mongols used Chinese silver ingot as unified money of public account while circulating paper money in China and coins in the western areas of the empire such as Golden Horde and Chagatai Khanate.'
+		),
+		CATHAY([
+			'the balish, whether of gold or silver, was a weight of five hundred mithkals. Wassaf, in the beginning of the fourteenth century, says the balish of gold was equal to two thousand dínárs; the balish of silver, two hundred dínárs; and the balish cháo, or of paper money, was but ten dínárs.'
+		])
+	],
 	[
 		'X-XHF',
 		read(
 			'Qantara, “Hafsid dinar”',
 			'https://www.qantara-med.org/public/show_document.php?do_id=632&lang=en',
-			'The dimensions and weights of Hafsid dinars exceeded those set by Islamic legislation and those of the coins of their predecessors.'
+			'Although generally round, Hafsid dinars feature an inscription divided between the interior and exterior of a central square. The dimensions and weights of Hafsid dinars exceeded those set by Islamic legislation and those of the coins of their predecessors. This reflects the fact that the gold-producing centres of sub-Saharan Africa steadily supplied the Maghreb'
 		),
 		read(
 			'Bank Al-Maghrib Museum, “The great gold empires”',
 			'https://www.bkam.ma/museum/The-history-of-currency/The-great-gold-empires',
-			'The Merinids did not strike money until the rule of Abu Bakr Ben Abd Al-Haqq in the 13th Century.'
+			'The Merinids did not strike money until the rule of Abu Bakr Ben Abd Al-Haqq in the 13th Century. In 1275, his successor, Sultan Abu Yusuf Yaqoub, revived the workshop of Fez where, like Almohad Dobla, full-fledged dinars (that is to say 4.70 g) and silver qirats were stricken.'
 		)
 	],
 	[
 		'X-NOP',
 		UMK([
-			'By tracing the development of minting we can see that there was a systematic, planned degrading of the silver content.',
-			'coin finds testify to these coins having been used and hoarded throughout the country'
+			'Throughout his reign he issued pennies of one main type',
+			"The silver content fell steadily and systematically from the international standard of approximately 90% to an average of only just above 30%. This debasement met with resistance. Old Norse sagas tell of men in the king's service who would not accept King Harald's coins. However, coin finds testify to these coins having been used and hoarded throughout the country."
 		])
 	],
 	[
 		'X-HUA',
 		COINWEEK([
-			'small flans (10-12 mm, about 0.35 gram)',
-			'the cost of this adventure was so great he was forced to debase the coinage, which fell to about 75% silver.'
+			'Stephen’s common regular coinage began around 1020, crude denars modeled on contemporary German coins, both sides bearing a short cross with wedges in the angles',
+			'About a dozen different denar types are known from this reign, mostly common, neatly struck on small flans (10-12 mm, about 0.35 gram)',
+			'The cost of this adventure was so great he was forced to debase the coinage, which fell to about 75% silver.'
 		])
 	],
 	[
@@ -1231,3 +1286,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		)
 	]
 ];
+
+/** The languages of the passages above that aren't English, Wikipedia's aside. */
+export const OLDER_LANGUAGES: Record<string, string> = {
+	'X-XKS': 'ru',
+	'X-XYP': 'zh',
+	'X-XDF': 'fr',
+	'X-XCO': 'es'
+};

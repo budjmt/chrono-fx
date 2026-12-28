@@ -1240,6 +1240,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'us-mint-1921': {
+		id: 'us-mint-1921',
+		name: 'Annual Report of the Director of the Mint, 1921 (value of silver, 1837–1920)',
+		url: 'https://archive.org/details/annualreportofdi1921unit_b7v1',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			date: '1921',
+			title: 'Annual report of the Director of the Mint for the fiscal year ended June 30, 1921',
+			detail: 'Bullion value of the silver dollar, p. 138',
+			publisher: 'Government Printing Office',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/annualreportofdi1921unit_b7v1',
+			retrieved: '2026-12-28'
+		}
+	},
 	'us-mint-1912': {
 		id: 'us-mint-1912',
 		name: 'Annual Report of the Director of the Mint, 1912, table 17 (value of silver)',

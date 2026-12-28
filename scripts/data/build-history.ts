@@ -133,7 +133,7 @@ import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js'
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { youngFx } from './sources/young.js';
-import { SILVER_FX } from './sources/us-mint.js';
+import { HONG_KONG_FX, SILVER_FX } from './sources/us-mint.js';
 import {
 	ENGLISH_PRICES_C_FROM,
 	englishPrices,
@@ -352,6 +352,7 @@ const SHORT: Record<string, string> = {
 	'lon-fx-1941-42': 'The League of Nations',
 	'lon-fx-1942-44': 'The League of Nations',
 	'us-mint-1912': 'The US Mint',
+	'us-mint-1921': 'The US Mint',
 	'williams-1920': 'Williams (1920)',
 	'schwab-1901': 'Schwab (1901)',
 	'burdekin-weidenmier-2002': 'Lerner (1955)',
@@ -2500,6 +2501,7 @@ async function main() {
 		...R014_CROSS, // after SEEMHN_FX, which has the drachma
 		...ARGENTINA_FX,
 		...SILVER_FX,
+		...HONG_KONG_FX,
 		...bullion,
 		...CONFEDERATE_FX,
 		...PH_OCC_FX,

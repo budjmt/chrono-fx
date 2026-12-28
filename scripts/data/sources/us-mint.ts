@@ -19,6 +19,18 @@ export const DOLLAR = [
 	...[0.50587, 0.52257, 0.46745, 0.4564, 0.46525, 0.47958, 0.46093, 0.40835, 0.4196, 0.44763],
 	...[0.472, 0.52353, 0.51164, 0.41371, 0.40234, 0.41825, 0.41709]
 ];
+/**
+ * The same, 1912–1920, from the report for 1921 (p. 138, read from the page image). Used only for the
+ * currency below: `DOLLAR` also prices silver elsewhere, which has its own prices for these years.
+ */
+const LATER: Record<number, number> = {
+	1912: 0.47543,
+	1913: 0.4676,
+	1914: 0.4278,
+	1915: 0.40135,
+	1919: 0.86692,
+	1920: 0.78844
+};
 export const DOLLAR_GRAMS = 24.0566;
 export const GOLD_DOLLARS_PER_POUND = 4.8665;
 
@@ -111,5 +123,24 @@ export const SILVER_FX = COINS.flatMap(({ id, years, grams, tier = 'C', more = '
 		})
 	)
 );
+
+/**
+ * Hong Kong's dollar in the years between the table of 1912 and the Federal Reserve's rates (1916–18
+ * and from June 1921). Straight to the US dollar, as the pound left gold in the war. In 1916–18 the
+ * same sum is 5% and 10% above the market's rate and 2% below it, so the two later years are D.
+ */
+export const HONG_KONG_FX = Object.entries(LATER).map(([y, dollar]) => {
+	const year = Number(y);
+	const late = year > 1915;
+	return {
+		id: 'HKD',
+		to: 'USD',
+		year,
+		ratio: 1 / ((dollar * 24.44) / DOLLAR_GRAMS),
+		source: 'us-mint-1921' as const,
+		tier: (late ? 'D' : 'C') as Tier,
+		note: `Worked out from the silver in it, 24.44 g, at the year’s average price of silver (US Mint).${late ? ' No market rate was found. In 1916–18 the same sum was up to 10% from the market’s rate.' : ''} ${citeText(COINS.find((c) => c.id === 'HKD')!.cite)}`
+	};
+});
 /** For `pnpm data:citations`. */
 export const SILVER_CITES = COINS.map(({ id, cite }) => ({ label: `us-mint ${id}`, cite }));

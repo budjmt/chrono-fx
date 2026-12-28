@@ -19,7 +19,7 @@ import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
 import { HANSEN_WANG } from './rice-silk.js';
-import { OLDER_HISTORIES } from './older-money.js';
+import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
@@ -11668,6 +11668,13 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				read(
+					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 215',
+					'https://archive.org/details/historysouthafr03theagoog',
+					'As the paper previously issued was not current at more than half its nominal value, the volksraad passed a resolution that any licensed dealer who should refuse to receive the new notes as equal to gold or silver should lose his license.'
+				)
+			),
+			en(
+				read(
 					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 219',
 					'https://archive.org/details/historysouthafr03theagoog',
 					'Notwithstanding the stringent laws making the notes a legal tender, their purchasing power was then only thirty per cent of that of gold'
@@ -11719,7 +11726,7 @@ export const HISTORIES: History[] = [
 	},
 	...OLDER_HISTORIES.map(([id, ...cites]) => ({
 		id,
-		excerpts: cites.map((cite) => en(cite))
+		excerpts: cites.map((cite) => ({ cite, lang: cite.article ? undefined : OLDER_LANGUAGES[id] }))
 	})),
 	{
 		id: 'X-XIK',
@@ -11758,10 +11765,11 @@ export const HISTORIES: History[] = [
 		id: 'X-INQ',
 		excerpts: [
 			en(
-				CHALMERS(
-					337,
+				CHALMERS(337, [
+					'Prior to 1818 the Madras Arcot rupee, of the Fort St. George Mint, as distinguished from other Arcot rupees of native coinage',
+					'the silver rupee in Madras was less important than either the gold pagoda',
 					'Government ordered the pagoda to pass for either 3½ Arcot rupees or 45 fanams'
-				)
+				])
 			)
 		]
 	},
@@ -11769,9 +11777,16 @@ export const HISTORIES: History[] = [
 		id: 'X-XWA',
 		excerpts: [
 			en(
-				CHALMERS(
-					59,
+				CHALMERS(59, [
+					'For some two centuries accounts were kept in £. s. d',
+					'though the coins current were mainly Spanish',
 					'mercantile accounts are kept in "dollars and cents," the dollar of account being 4s. 2d. sterling'
+				])
+			),
+			en(
+				wiki(
+					'British West Indies dollar',
+					'In the Eastern Caribbean territories the private sector preferred to use dollar accounts whereas the government preferred to use sterling accounts.'
 				)
 			)
 		]
@@ -11901,7 +11916,10 @@ export const HISTORIES: History[] = [
 				read(
 					'Noback, C. and Noback, F. (1858). Münz-, Maass- und Gewichtsbuch, “Modena”, p. 489',
 					'https://archive.org/details/10291470bsb',
-					'Das Werthverhältniss dieser Lira ist also das des französischen Franken'
+					[
+						'Das Werthverhältniss dieser Lira ist also das des französischen Franken',
+						'Scudi nuovi zu 5 Lire nuove, ebenfalls wie in Frankreich ausgebracht'
+					]
 				)
 			)
 		]

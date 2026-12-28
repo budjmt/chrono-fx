@@ -4757,3 +4757,23 @@ Two currencies already in the app are drawn there, dotted, in 705–925, the yea
 - **Disputed:** a Korean history has millet and cloth as the main money, and perhaps coins; Wei Guozhong treats the question as open ([Wei 1986](https://r.cnki.net/kcms/detail/detail.aspx?dbcode=WWBJ&dbname=WWBJTOTAL&filename=XXTS198601022&v=), from a search extract of its abstract). So grain may have been millet more than rice.
 - **Values:** the bolt's are Tang China's, for 725–838. No price from Balhae was found.
 - **Not shown:** Chinese cash, as too few coins are found; hemp cloth and furs, which aren't in the catalogue (the [report](incoming/2026-12-27-R-166-money-in-blank-states.md), section 11).
+
+## Thin pages and missing rates (2026-12-28)
+
+**Pages.** An audit of the 381 currencies added since 10 December found 78 with less than 400 characters of text. Longer passages were added from the sources already
+cited, each checked against the source again: `X-COA` and others that have only a law or a table stay short.
+
+- **Languages:** the Russian, Chinese, French and Spanish passages for `X-XKS`, `X-XYP`, `X-XDF` and `X-XCO` were marked as English. Each now has its own.
+- **Aksumite brass `X-XBR`:** the words quoted from Wikipedia's "Aksumite currency" weren't in the article. Replaced with what it says.
+- **Not reached again (the site refused):** Ancient History Sites (`X-XTT`), Encyclopædia Iranica on Heraus (`X-XYU`), Yumpu (`X-XMD`), Academia (`X-XNB`). Their quotations are as they were.
+
+**Hong Kong dollar and Macanese pataca, 1912–15 (C) and 1919–20 (D).** By the silver in the dollar, as in 1895–1911. The US Mint's report for 1921 (p. 138, read on the
+page image) gives the value of 371¼ grains of silver as $0.47543 in 1912, 0.46760, 0.42780, 0.40135 in 1915, 0.86692 in 1919 and 0.78844 in 1920. The Federal Reserve's own
+table (_Banking and Monetary Statistics_, p. 672) starts in 1916 and has no quotations from January 1919 to May 1921. In 1916–18 the same sum gives 5% and 10% more than the
+market's rate, then 2% less (derived), so 1919–20 are D.
+
+**Egyptian pound, 1891–92 (C).** Clio Infra has no figure. The tariff's 97.5 piastres to the sovereign, as for 1885–89. Its 1890 and 1893 are within 1% of it.
+
+**Still missing:** the Siamese baht, 1903–07. The rate rose in steps from 21.75 to about 13 to the pound (Wikipedia), but the dates of the steps weren't found: the paper at
+Johns Hopkins, _History and Analysis of the Monetary System of Thailand 1902–1942_, refused automated reading (HTTP 403), and Ingram's _Economic Change in Thailand_ (appendix D)
+isn't open. No Statesman's Year-Book of 1903–10 was found at the Internet Archive.

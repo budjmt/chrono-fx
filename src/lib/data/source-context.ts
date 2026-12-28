@@ -826,6 +826,12 @@ export const CONTEXT: Record<
 		context:
 			'The yearly value of silver, for currencies that were silver coins and have no market rate: Mexico 1858–1898, Ecuador 1884–1898 and Hong Kong 1895–1911. Within about 5% of the market where both are known.'
 	},
+	'us-mint-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The yearly value of silver, for the Hong Kong dollar in 1912–1915 and 1919–1920, when no market rate was found. In 1916–1918 the same sum is up to 10% from the market’s rate.'
+	},
 	'wb-cmo': {
 		group: 'fx',
 		tier: 'A',

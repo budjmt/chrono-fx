@@ -529,7 +529,7 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'GBP', 1887, 'EGP', 1887)), 0.975, 0.001);
 		near(amount(run(1, 'USD', 1928, 'HNL', 1928)), 2, 0.001);
 		near(amount(run(1, 'AFA', 1930, 'XAG', 1930, 'cti')) * 31.1034768, 9, 1e-5);
-		near(amount(run(1, 'MOP', 1925, 'HKD', 1925)), 1, 0.001); // the Hong Kong dollar has gaps in 1912–1915 and 1919–1920
+		near(amount(run(1, 'MOP', 1925, 'HKD', 1925)), 1, 0.001);
 	});
 
 	it('Portuguese India’s rupia at par with the Mughal rupee before 1835', () => {
@@ -7574,6 +7574,16 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		}
 		near(rate('MOP', 1937).value, 20.3 / 6.2, 0.02); // the UN's trade values, 3.274
 		expect(rate('MOP', 1943).tier).toBe('D');
+	});
+
+	it("the Hong Kong dollar from its silver in 1912–15 and 1919–20, and Egypt's tariff in 1891–92", () => {
+		// US Mint, report for 1921, p. 138: 371¼ grains of silver were worth $0.42780 in 1914.
+		near(rate('HKD', 1914).value, 24.0566 / (0.4278 * 24.44), 1e-4);
+		expect(rate('HKD', 1914).tier).toBe('C');
+		near(rate('HKD', 1920).value, 24.0566 / (0.78844 * 24.44), 1e-4);
+		expect(rate('HKD', 1920).tier).toBe('D');
+		near(rate('MOP', 1914).value, rate('HKD', 1914).value, 1e-4);
+		near(amount(run(1, 'GBP', 1891, 'EGP', 1891)), 0.975, 0.001);
 	});
 
 	it('the riel of 1974 over the whole year, not to August (R-107)', () => {

@@ -238,6 +238,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	MXP: { 'chinese yuan': 'X-CNU' },
 	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
+	// Medieval Hungary's own, not North Macedonia's.
+	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
 	'X-NIR': { 'peso moneda corriente': 'X-NIP' },
 	NIO: { 'peso moneda corriente': 'X-NIP' },
 	// Uruguay's, not Argentina's.
