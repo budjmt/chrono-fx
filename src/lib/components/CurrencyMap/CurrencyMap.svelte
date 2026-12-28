@@ -9,6 +9,7 @@
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
+	import { notches } from './notches.js';
 	import { withAround, type Within } from './within.js';
 	import {
 		areasAt,
@@ -144,9 +145,9 @@
 	/** Room on the slider as on the year pickers': more for recent centuries on a long one. */
 	const track = $derived(trackScale(span[0], span[1], Array(span[1] - span[0] + 1).fill('A')));
 	const TICKS = 10_000;
-	const position = $derived(
-		((track[year - span[0]] ?? 0) + (track[year - span[0] + 1] ?? 1)) * (TICKS / 2)
-	);
+	const along = (y: Year) =>
+		((track[y - span[0]] ?? 0) + (track[y - span[0] + 1] ?? 1)) * (TICKS / 2);
+	const position = $derived(along(year));
 	const set = (y: Year) => (year = Math.min(span[1], Math.max(span[0], y)));
 	let typed = $state<string>();
 	function readYear() {
@@ -562,6 +563,13 @@
 	const choose = (c: CurrencyId | undefined) => (id = c);
 </script>
 
+<!-- A notch for each thousand years, or ten on the second slider (the user, 2026-12-27). -->
+{#snippet marks([from, to]: [Year, Year], at: (y: Year) => number)}
+	{#each notches(from, to) as y (y)}
+		<i class="notch" aria-hidden="true" style:--y={at(y)}></i>
+	{/each}
+{/snippet}
+
 <Dialog id="map" {title} fill bind:open onclose={() => layer.pop()}>
 	{#if failed && !(map && borders)}
 		<p class="message" role="alert">
@@ -687,7 +695,8 @@
 									Number.isFinite(s.to) ? s.to : null
 								)}
 								<small>
-									{s.props.note ?? 'listed as disputed, without details'}
+									{s.props.named && year < s.props.named ? 'today: ' : ''}{s.props.note ??
+										'listed as disputed, without details'}
 									<span class="by">({s.props.by ?? 'Natural Earth, 2022'})</span>
 								</small>
 							</p>
@@ -747,7 +756,8 @@
 				</button>
 				<div class="tracks">
 					<span class="end">{formatYear(span[0])}</span>
-					<div class="track">
+					<div class="track" style:--at={position / TICKS}>
+						{@render marks(span, (y) => along(y) / TICKS)}
 						<input
 							type="range"
 							min="0"
@@ -767,7 +777,8 @@
 					<span class="end">{formatYear(span[1])}</span>
 					{#if close}
 						<span class="end">{formatYear(close[0])}</span>
-						<div class="track close">
+						<div class="track close" style:--at={(year - close[0]) / (close[1] - close[0])}>
+							{@render marks(close, (y) => (y - close[0]) / (close[1] - close[0]))}
 							<input
 								type="range"
 								min={close[0]}
@@ -1329,19 +1340,87 @@
 		align-items: center;
 		gap: 0 0.5rem;
 	}
+	/*
+	 * Drawn alike in every browser, or the notches would stand beside their years: a browser's own
+	 * thumb has a width of its own, and its middle goes from half of that to as far from the end.
+	 */
 	.track {
+		--thumb: 1rem;
+		--fill: var(--accent);
+		position: relative;
 		min-width: 0;
 	}
+	.track.close {
+		--fill: var(--text-muted);
+	}
 	.track input {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 1.9rem;
 		margin: 0;
-		accent-color: var(--accent);
+		background: none;
+		appearance: none;
 		touch-action: pan-y;
 	}
-	.track.close input {
-		accent-color: var(--text-muted);
+	.track::before {
+		content: '';
+		position: absolute;
+		inset: calc(50% - 0.25rem) 0 auto;
+		box-sizing: border-box;
+		height: 0.5rem;
+		border: 1px solid var(--rule);
+		border-radius: 0.25rem;
+		background: linear-gradient(var(--fill) 0 0) 0 /
+			calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb))) no-repeat var(--surface-2);
+	}
+	.track input::-webkit-slider-runnable-track {
+		height: 1.9rem;
+		background: none;
+	}
+	.track input::-moz-range-track {
+		height: 1.9rem;
+		background: none;
+	}
+	.track input::-webkit-slider-thumb {
+		appearance: none;
+		width: var(--thumb);
+		height: var(--thumb);
+		margin-top: calc((1.9rem - var(--thumb)) / 2);
+		border: 0;
+		border-radius: 50%;
+		background: var(--fill);
+	}
+	.track input::-moz-range-thumb {
+		width: var(--thumb);
+		height: var(--thumb);
+		border: 0;
+		border-radius: 50%;
+		background: var(--fill);
+	}
+	.notch {
+		position: absolute;
+		top: calc(50% + 0.25rem);
+		left: calc(var(--thumb) / 2 + var(--y) * (100% - var(--thumb)));
+		width: 1.5px;
+		height: 0.4rem;
+		margin-left: -0.75px;
+		background: var(--text-muted);
+		pointer-events: none;
+	}
+	@media (forced-colors: active) {
+		.track::before,
+		.notch,
+		.track input::-webkit-slider-thumb {
+			forced-color-adjust: none;
+		}
+		.track,
+		.track.close {
+			--fill: Highlight;
+		}
+		.notch {
+			background: CanvasText;
+		}
 	}
 	.end {
 		color: var(--text-muted);

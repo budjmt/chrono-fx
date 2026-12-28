@@ -718,6 +718,9 @@ export function* drawing(
 			colours.grid,
 			0.5
 		);
+	// The ice's edge runs on under the land, and showed as white lakes.
+	ctx.fillStyle = colours.sea;
+	ctx.fill(lakes);
 	ctx.fillStyle = colours.ice;
 	ctx.globalAlpha = scene.iceKnown ? 1 : 0.5;
 	ctx.fill(together(scene.ice));

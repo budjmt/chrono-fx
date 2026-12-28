@@ -143,12 +143,15 @@ it('traces what is on the globe’s near side where its projection has it, and l
 	);
 	expect(rest).toEqual({ type: 'MultiPolygon', coordinates: [behind] });
 	expect(closed).toBe(1);
-	expect(points).toHaveLength(3);
-	points.forEach(([x, y], i) => {
-		const at = project(ring[i] as [number, number])!;
-		expect(x).toBeCloseTo(at[0], 3);
-		expect(y).toBeCloseTo(at[1], 3);
-	});
+	const nearest = (at: [number, number]) =>
+		Math.min(...points.map(([x, y]) => Math.hypot(x! - at[0], y! - at[1])));
+	for (const at of ring) expect(nearest(project(at as [number, number])!)).toBeLessThan(0.01);
+	// Straight on the plate, not by the shortest way.
+	for (const at of [
+		[20, 42.5],
+		[17.5, 50]
+	])
+		expect(nearest(project(at as [number, number])!)).toBeLessThan(0.01);
 });
 
 it('lets dots and bands grow with a zoom for a while', () => {

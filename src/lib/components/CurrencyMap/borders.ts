@@ -51,6 +51,8 @@ export interface BorderProps {
 	note?: string;
 	/** Whose note it is, where not Natural Earth's. */
 	by?: string;
+	/** The first year in which the states the note names all were states. */
+	named?: Year;
 }
 
 /**
@@ -61,8 +63,11 @@ export type BorderFile = Topology & { detail: string };
 
 type Geometry = Arcs<BorderProps>;
 
-/** Somaliland and Transnistria lie in shapes that have them too: their coast would be an inner edge. */
-const WITHIN_ANOTHER = new Set(['X-SLD', 'X-PMR']);
+/**
+ * Somaliland lies in a shape that has it too: its coast would be an inner edge. Not Transnistria, which
+ * is cut out of Moldova's: left out here, it had a coast all round in every year (the user, 2026-12-27).
+ */
+const WITHIN_ANOTHER = new Set(['X-SLD']);
 
 /** A border file at every level of detail, from the coarsest to the full one. */
 export class Levels {

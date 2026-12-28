@@ -1,6 +1,7 @@
 /** Outlines in pieces: dashes that lie on the land, and only what the globe shows of a shape. */
 import { geoDistance, type GeoPermissibleObjects } from 'd3-geo';
 import type { Box, Shape } from './borders.js';
+import { STRETCH } from './projections.js';
 import { dot, vector, type Axes, type Vector } from './sphere.js';
 import type { Feature, Geometry, MultiLineString, MultiPolygon, Position } from 'geojson';
 
@@ -149,12 +150,25 @@ export function partsOf(shape: Shape, level: number): Part[] {
 }
 
 const vectors = new WeakMap<Position[], Float32Array>();
+/**
+ * A line's points on the globe, with more along its long parts, as `straight` gives a flat map: joined
+ * by the shortest way, the colour of the United States ran over the 49th parallel (the user, 2026-12-27).
+ */
 function vectorsOf(line: Position[]): Float32Array {
 	let all = vectors.get(line);
 	if (!all) {
-		all = new Float32Array(3 * line.length);
-		for (let i = 0; i < line.length; i++) all.set(vector(line[i] as [number, number]), 3 * i);
-		vectors.set(line, all);
+		const points: number[] = [];
+		line.forEach((point, i) => {
+			const [bx, by] = point as [number, number];
+			const [ax, ay] = (line[i - 1] ?? point) as [number, number];
+			const steps = Math.max(
+				1,
+				Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay)) / STRETCH)
+			);
+			for (let k = i ? 1 : steps; k <= steps; k++)
+				points.push(...vector([ax + ((bx - ax) * k) / steps, ay + ((by - ay) * k) / steps]));
+		});
+		vectors.set(line, (all = new Float32Array(points)));
 	}
 	return all;
 }

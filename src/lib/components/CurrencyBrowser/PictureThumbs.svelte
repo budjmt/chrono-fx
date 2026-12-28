@@ -19,9 +19,6 @@
 		layout?: 'wrap' | 'column' | 'row';
 	} = $props();
 
-	/** How long a small copy may take, in milliseconds. */
-	const LATE = 1200;
-
 	let list: HTMLElement | undefined = $state();
 	/** Chosen here, so in view already: the list stays exactly where it is. */
 	let tapped = false;
@@ -51,21 +48,28 @@
 	});
 	/**
 	 * Commons makes a small copy when it is first asked for, which took up to ten seconds, while the
-	 * larger one was often there already. So one that is in view and late is shown from that.
+	 * larger one was often there already. So both are asked for once one is in view: whichever comes
+	 * first is shown, and the larger one stays (the user, 2026-12-27). Not where data is to be saved.
 	 */
-	const hurried = (larger: string | undefined) => (img: HTMLImageElement) => {
-		let timer: ReturnType<typeof setTimeout> | undefined;
+	const sharpened = (larger: string | undefined) => (img: HTMLImageElement) => {
+		const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+		if (!larger || saving) return;
+		let gone = false;
 		const seen = new IntersectionObserver((all) => {
 			if (!all.some((e) => e.isIntersecting)) return;
 			seen.disconnect();
-			timer = setTimeout(() => {
-				if (!img.naturalWidth && larger) img.src = larger;
-			}, LATE);
+			const full = new Image();
+			full.src = larger;
+			// Decoded first, so that nothing blinks as it takes the small one's place.
+			full.decode().then(
+				() => !gone && (img.src = larger),
+				() => {}
+			);
 		});
 		seen.observe(img);
 		return () => {
+			gone = true;
 			seen.disconnect();
-			clearTimeout(timer);
 		};
 	};
 
@@ -104,7 +108,7 @@
 					src={t}
 					alt=""
 					loading="lazy"
-					{@attach hurried(pictureSrc(img, credits, 960))}
+					{@attach sharpened(pictureSrc(img, credits, 960))}
 				/>{:else}<span class="kind">
 					{PICTURE_KIND[img.kind]}
 				</span>{/if}
