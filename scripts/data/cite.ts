@@ -47,6 +47,69 @@ export const DOCS: Record<
 	string,
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
+	// The digital assets' own documents, for their pages (sources/asset-facts.ts).
+	'bitcoin-faq': {
+		citation: 'Bitcoin.org, “Frequently Asked Questions”',
+		url: 'https://bitcoin.org/en/faq',
+		text: 'https://bitcoin.org/en/faq',
+		html: true
+	},
+	'ethereum-eth': {
+		citation: 'Ethereum.org, “What is ether (ETH)?”',
+		url: 'https://ethereum.org/eth/',
+		text: 'https://ethereum.org/eth/',
+		html: true
+	},
+	'ethereum-ether': {
+		citation: 'Ethereum.org, “Technical intro to ether”',
+		url: 'https://ethereum.org/en/developers/docs/intro-to-ether/',
+		text: 'https://ethereum.org/en/developers/docs/intro-to-ether/',
+		html: true
+	},
+	'dogecoin-faq': {
+		citation: 'Dogecoin Core, FAQ',
+		url: 'https://github.com/dogecoin/dogecoin/blob/master/doc/FAQ.md',
+		text: 'https://raw.githubusercontent.com/dogecoin/dogecoin/master/doc/FAQ.md'
+	},
+	'dogecoin-amount': {
+		citation: 'Dogecoin Core’s source code, amount.h',
+		url: 'https://github.com/dogecoin/dogecoin/blob/master/src/amount.h',
+		text: 'https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/amount.h'
+	},
+	'litecoin-amount': {
+		citation: 'Litecoin Core’s source code, consensus/amount.h',
+		url: 'https://github.com/litecoin-project/litecoin/blob/master/src/consensus/amount.h',
+		text: 'https://raw.githubusercontent.com/litecoin-project/litecoin/master/src/consensus/amount.h'
+	},
+	'xrpl-what-is-xrp': {
+		citation: 'XRP Ledger, “What is XRP?”',
+		url: 'https://xrpl.org/docs/introduction/what-is-xrp',
+		text: 'https://xrpl.org/docs/introduction/what-is-xrp',
+		html: true
+	},
+	'xrpl-formats': {
+		citation: 'XRP Ledger, “Currency Formats”',
+		url: 'https://xrpl.org/docs/references/protocol/data-types/currency-formats',
+		text: 'https://xrpl.org/docs/references/protocol/data-types/currency-formats',
+		html: true
+	},
+	'solana-native-token': {
+		citation: 'Solana’s source code, native-token/src/lib.rs',
+		url: 'https://github.com/anza-xyz/solana-sdk/blob/master/native-token/src/lib.rs',
+		text: 'https://raw.githubusercontent.com/anza-xyz/solana-sdk/master/native-token/src/lib.rs'
+	},
+	'circle-usdc-terms': {
+		citation: 'Circle, “USDC Terms”',
+		url: 'https://www.circle.com/legal/usdc-terms',
+		text: 'https://www.circle.com/legal/usdc-terms',
+		html: true
+	},
+	'tether-terms': {
+		citation: 'Tether, “Terms of Sale and Service”',
+		url: 'https://tether.to/en/legal/',
+		text: 'https://tether.to/en/legal/',
+		html: true
+	},
 	// R-051: rice in Suzhou, and the check of its grade. Quoted only.
 	'wang-1992': {
 		citation:

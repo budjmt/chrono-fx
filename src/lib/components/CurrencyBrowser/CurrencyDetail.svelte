@@ -2,6 +2,7 @@
 	import { ASSET_LICENCE, ASSET_SOURCE } from '#lib/data/assets.js';
 	import { displayCode, listName } from '#lib/data/catalog.js';
 	import { formatYear, formatYears } from '#lib/domain/period.js';
+	import type { AssetPack } from '#lib/domain/assets.js';
 	import type {
 		Currency,
 		CurrencyId,
@@ -34,6 +35,7 @@
 	import { showMap } from '#lib/stores/currency-map.svelte.js';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
+	import AssetPrices from './AssetPrices.svelte';
 	import UseButtons from './UseButtons.svelte';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
@@ -48,6 +50,8 @@
 		detailsError,
 		history,
 		territoryNames,
+		assets,
+		assetsError,
 		imageCredits = [],
 		locale,
 		nameOf,
@@ -70,6 +74,9 @@
 		/** For citations; loading when undefined. */
 		history: History | undefined;
 		territoryNames?: Record<string, string>;
+		/** Digital assets' prices, for one's page; loading when undefined. */
+		assets?: AssetPack;
+		assetsError?: string;
 		imageCredits?: ImageCredit[];
 		/** For numbers: the reader's locale, as in the converter. */
 		locale?: string;
@@ -153,6 +160,8 @@
 	/** Why it has no successor, when it ended with none (sources/endings.ts). */
 	const ending = $derived(summary?.successors ? undefined : details?.endings?.[c.id]);
 	const story = $derived(details?.histories?.[c.id]);
+	/** What a digital asset is, line by line. */
+	const facts = $derived(details?.facts?.[c.id] ?? []);
 	/** Every digit, as published. */
 	const published = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 6 });
 	const dayOf = (iso: string) =>
@@ -338,6 +347,23 @@
 				{/if}
 				<dt>In use</dt>
 				<dd class="years">{yearsInUse(c)}</dd>
+				{#each facts as f (f.label)}
+					<dt>{f.label}</dt>
+					<dd class="fact">
+						{f.text}
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						<span class="ref">
+							({#each f.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
+									href={s.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									{s.citation}
+								</a>{/each})
+						</span>
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					</dd>
+				{/each}
 				{#if c.eras}
 					<dt>Codes</dt>
 					<dd class="years">
@@ -427,7 +453,7 @@
 				{#each article.lead as p, i (i)}<p><CurrencyText text={p} except={c.id} /></p>{/each}
 				{#if extra}
 					<!-- A further section, for a page that was thin (docs/doc-scoring.md). -->
-					<h5 class="section-name">{extra.section}</h5>
+					{#if extra.section !== 'History'}<h5 class="section-name">{extra.section}</h5>{/if}
 					{#each extra.paragraphs as p, i (i)}<p><CurrencyText text={p} except={c.id} /></p>{/each}
 				{/if}
 				<p class="attribution">
@@ -439,7 +465,9 @@
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={details!.license.url} target="_blank" rel="noopener noreferrer">
 						{details!.license.name}
-					</a>.{#if c.wiki && !c.wiki.toLowerCase().includes(name.toLowerCase().split(' (')[0]!)}
+					</a>.{#if c.wiki && !c.asset && !c.wiki
+							.toLowerCase()
+							.includes(name.toLowerCase().split(' (')[0]!)}
 						{COVERS_OTHERS}{/if}
 				</p>
 			{:else if detailsError}
@@ -448,71 +476,78 @@
 				</p>
 			{:else if c.wiki}
 				<p class="muted">Loading…</p>
-			{:else if c.asset}
-				<p>
-					A digital asset, not issued by any country. It has no consumer prices of its own, so a
-					rise or fall in its price says nothing of inflation. Its value here is the closing price
-					of each day in US dollars{c.aliases.includes('stablecoin')
-						? ', as observed, never assumed to be one dollar'
-						: ''}.
-				</p>
 			{:else if !story}
 				<p class="muted">No article found for this currency.</p>
 			{/if}
 		</section>
 	</div>
 
-	<section aria-labelledby="detail-changes">
-		<h4 id="detail-changes">Changeovers</h4>
-		{#if !history}
-			<p class="muted">Loading citations…</p>
-		{:else if links.length}
-			<ol class="changes">
-				{#each links as l (`${l.from}-${l.to}-${l.date}`)}
-					<li>
-						<p>
-							<span class="mono">{l.date}</span>
-							{#if l.alongside}
-								{@const other = l.from === c.id ? l.to : l.from}
-								Used alongside
-								<TextButton onclick={() => onjump(other)}>{nameOf(other)}</TextButton>
-							{:else if l.from === c.id}
-								Became
-								<TextButton onclick={() => onjump(l.to)}>{nameOf(l.to)}</TextButton>
-							{:else}
-								Replaced
-								<TextButton onclick={() => onjump(l.from)}>{nameOf(l.from)}</TextButton>
-							{/if}
-							at
-							<span class="mono">
-								<CurrencyText
-									text={ratioText(l.ratio, displayCode(l.from), displayCode(l.to), ratio, l.tier)}
-									except={c.id}
-								/>
-							</span>
-							<TierBadge tier={l.tier} compact subject="this changeover">
-								<p>Ratio from {l.citation}.</p>
-								{#if l.note}<p>
-										<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
-									</p>{/if}
-							</TierBadge>
-						</p>
-						<p class="ref">{@render cite(linkRef(l), l.citation)}</p>
-						{#if l.note}<p class="note">
-								<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
-							</p>{/if}
-					</li>
-				{/each}
-			</ol>
-		{:else}
-			<p class="muted">None recorded.</p>
-		{/if}
-	</section>
+	{#if c.asset}
+		<section aria-labelledby="detail-price">
+			<h4 id="detail-price">Price in US dollars</h4>
+			<p>
+				No country issues it, and it has no consumer prices of its own, so a rise or fall in its
+				price says nothing of inflation. Its value here is the closing price of each day{c.aliases.includes(
+					'stablecoin'
+				)
+					? ', as observed, never assumed to be one dollar'
+					: ''}.
+			</p>
+			<AssetPrices series={assets?.assets[c.id]} error={assetsError} {locale} {onretry} />
+		</section>
+	{:else}
+		<section aria-labelledby="detail-changes">
+			<h4 id="detail-changes">Changeovers</h4>
+			{#if !history}
+				<p class="muted">Loading citations…</p>
+			{:else if links.length}
+				<ol class="changes">
+					{#each links as l (`${l.from}-${l.to}-${l.date}`)}
+						<li>
+							<p>
+								<span class="mono">{l.date}</span>
+								{#if l.alongside}
+									{@const other = l.from === c.id ? l.to : l.from}
+									Used alongside
+									<TextButton onclick={() => onjump(other)}>{nameOf(other)}</TextButton>
+								{:else if l.from === c.id}
+									Became
+									<TextButton onclick={() => onjump(l.to)}>{nameOf(l.to)}</TextButton>
+								{:else}
+									Replaced
+									<TextButton onclick={() => onjump(l.from)}>{nameOf(l.from)}</TextButton>
+								{/if}
+								at
+								<span class="mono">
+									<CurrencyText
+										text={ratioText(l.ratio, displayCode(l.from), displayCode(l.to), ratio, l.tier)}
+										except={c.id}
+									/>
+								</span>
+								<TierBadge tier={l.tier} compact subject="this changeover">
+									<p>Ratio from {l.citation}.</p>
+									{#if l.note}<p>
+											<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
+										</p>{/if}
+								</TierBadge>
+							</p>
+							<p class="ref">{@render cite(linkRef(l), l.citation)}</p>
+							{#if l.note}<p class="note">
+									<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
+								</p>{/if}
+						</li>
+					{/each}
+				</ol>
+			{:else}
+				<p class="muted">None recorded.</p>
+			{/if}
+		</section>
+	{/if}
 
 	<section aria-labelledby="detail-data">
 		<h4 id="detail-data">Data sources</h4>
 		{#if c.asset}
-			<h5>Price in US dollars</h5>
+			<h5>Prices</h5>
 			<p>{@render cite(refFor(ASSET_SOURCE), ASSET_SOURCE.name)}</p>
 			<p>
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -649,9 +684,10 @@
 				{/if}
 			{/each}
 			<li>
-				Name, code, issuers and years in use: Unicode CLDR{c.id.startsWith('X-')
-					? ', and this converter’s own entry for a currency ISO 4217 doesn’t list'
-					: ''}.
+				{#if c.asset}Name and code: this converter’s own entry.{:else}Name, code, issuers and years
+					in use: Unicode CLDR{c.id.startsWith('X-')
+						? ', and this converter’s own entry for a currency ISO 4217 doesn’t list'
+						: ''}.{/if}
 				{#if c.drawn}Its sign is drawn by this app’s own font: {c.drawn}.{/if}
 				{#if c.symbol && signCite}
 					Symbol: as written in

@@ -5,6 +5,7 @@
  * (.cache/citations-checked.json); `pnpm data:citations --all` checks every one. Vitest checks every
  * one against the cache (citations.test.ts, citations-books.test.ts).
  */
+import { ASSET_FACTS } from './sources/asset-facts.js';
 import {
 	checkCitations,
 	checkCitationsRemembered,
@@ -120,6 +121,9 @@ import { LOUIS_1726_COIN, MULTIPLES } from './multiples.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
 	return [
+		...Object.entries(ASSET_FACTS).flatMap(([id, facts]) =>
+			facts.flatMap((f) => f.cites.map((cite) => ({ label: `ASSET_FACTS.${id} ${f.label}`, cite })))
+		),
 		...MAP_NAME_CITES,
 		...Object.entries(FORMER_NAMES).flatMap(([t, e]) =>
 			e.map((x) => ({ label: `FORMER_NAMES.${t} (${x.names.join(', ')})`, cite: x.cite }))

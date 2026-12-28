@@ -41,7 +41,7 @@ export const isAsset = (id: CurrencyId): boolean => IDS.has(id);
 /** The last close stands for "today"; older than this many days, it is rated D and says so. */
 export const STALE_CLOSE_AFTER = 7;
 
-const numberOf = (iso: string): number => {
+export const numberOf = (iso: string): number => {
 	const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
 	return dayNumber(y, m, d);
 };
@@ -80,7 +80,7 @@ export interface AssetPrice {
 }
 
 /** The mean of the days from `a` to `b`; undefined where one has no price. */
-function mean(s: AssetSeries, a: number, b: number): number | undefined {
+export function mean(s: AssetSeries, a: number, b: number): number | undefined {
 	const first = numberOf(s.start);
 	if (a < first || b >= first + s.values.length) return undefined;
 	let sum = 0;

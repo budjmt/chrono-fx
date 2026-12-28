@@ -23,6 +23,8 @@ import { notesByCurrency } from './sources/notes.js';
 import { endingsByCurrency } from './sources/endings.js';
 import { historiesByCurrency, repeats, sentencesOf } from './sources/histories.js';
 import { unusedByCurrency } from './sources/unused.js';
+import { ASSET_SECTIONS, factsByAsset } from './sources/asset-facts.js';
+import { DIGITAL_ASSETS } from '../../src/lib/data/assets.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -172,7 +174,9 @@ export async function buildDetails(
 	summary?: Summary
 ): Promise<Omit<Details, 'version' | 'generatedAt'>> {
 	const titles = [...new Set(catalog.currencies.flatMap((c) => (c.wiki ? [c.wiki] : [])))];
-	const found = await intros(titles);
+	// Apart from the rest: titles are asked for twenty at a time, and one more moves every batch.
+	const assetTitles = DIGITAL_ASSETS.flatMap((c) => (c.wiki ? [c.wiki] : []));
+	const found = new Map([...(await intros(titles)), ...(await intros(assetTitles))]);
 	const articles: Details['articles'] = {};
 	// Signs too new for fonts, by article: Wikipedia draws them as images (BYN's lead shows
 	// [[File:BYN symbol.svg]], the drawing the app's sign font is made from), which the plain-text
@@ -180,7 +184,7 @@ export async function buildDetails(
 	const signOf = new Map(
 		catalog.currencies.flatMap((c) => (c.wiki && c.sign ? [[c.wiki, c.sign.char] as const] : []))
 	);
-	for (const t of titles.sort()) {
+	for (const t of [...titles, ...assetTitles].sort()) {
 		const page = found.get(t);
 		if (!page) {
 			console.warn(`  ${t}: no lead section`);
@@ -261,6 +265,13 @@ export async function buildDetails(
 		}
 		console.log(`Added a section to ${Object.keys(extra).length} pages`);
 	}
+	for (const { id, wiki } of DIGITAL_ASSETS) {
+		const heading = ASSET_SECTIONS[id];
+		if (!heading || !wiki || !articles[wiki]) continue;
+		const pick = sections((await fullText(wiki)) ?? '').find((s) => s.heading === heading);
+		if (!pick) throw new Error(`${wiki}: no section “${heading}” (ASSET_SECTIONS)`);
+		extra[id] = { section: heading, paragraphs: leadParagraphs(pick.body, 1100) };
+	}
 	const boxes = await infoboxes(titles);
 	const subunits = subunitsByCurrency(catalog.currencies, boxes);
 	console.log(`Sub-units of ${Object.keys(subunits).length} currencies`);
@@ -276,7 +287,8 @@ export async function buildDetails(
 		unused: unusedByCurrency(),
 		notes: notesByCurrency(),
 		endings: endingsByCurrency(),
-		histories: historiesByCurrency(shown)
+		histories: historiesByCurrency(shown),
+		facts: factsByAsset()
 	};
 }
 

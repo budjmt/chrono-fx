@@ -14,6 +14,7 @@
 		Summary
 	} from '#lib/domain/types.js';
 	import { meetsTier, territoryName } from '#lib/format/coverage.js';
+	import type { AssetPack } from '#lib/domain/assets.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import type { Preferences } from '#lib/stores/prefs.svelte.js';
 	import { currencyLinks, setCurrencyLinks } from '#lib/components/primitives/currency-links.js';
@@ -37,6 +38,8 @@
 		summaryError,
 		details,
 		detailsError,
+		assets,
+		assetsError,
 		history,
 		territoryNames,
 		imageCredits,
@@ -63,6 +66,9 @@
 		summaryError: string | undefined;
 		details: Details | undefined;
 		detailsError: string | undefined;
+		/** Digital assets' prices, asked for with `ondetails` when one's page opens. */
+		assets?: AssetPack;
+		assetsError?: string;
 		history: History | undefined;
 		territoryNames?: Record<string, string>;
 		imageCredits?: ImageCredit[];
@@ -70,8 +76,8 @@
 		onchoose: (side: Side, id: CurrencyId) => void;
 		onretry: () => void;
 		/** A detail view opened: load the article text and the citations. */
-		ondetails: () => void;
-		onretrydetails: () => void;
+		ondetails: (id: CurrencyId) => void;
+		onretrydetails: (id: CurrencyId) => void;
 		/** Why a stretch of a coverage line has its tier, for its flyout. */
 		coverageWhy?: CoverageWhy;
 	} = $props();
@@ -474,7 +480,7 @@
 		}
 		trail = [...trail, id];
 		void layer.push(() => open && trail.includes(id));
-		ondetails();
+		ondetails(id);
 		await showTop();
 	}
 	async function showTop() {
@@ -702,6 +708,8 @@
 			summary={summary?.currencies[viewed.id]}
 			{details}
 			{detailsError}
+			{assets}
+			{assetsError}
 			{history}
 			{territoryNames}
 			{imageCredits}
@@ -720,7 +728,7 @@
 			onprevious={back}
 			onjump={showDetails}
 			onissuer={byIssuer}
-			onretry={onretrydetails}
+			onretry={() => onretrydetails(viewed.id)}
 		/>
 	{/if}
 	<!-- Kept laid out behind the details, not removed from the layout (display: none), so going

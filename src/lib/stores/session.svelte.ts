@@ -341,6 +341,14 @@ export class AppSession {
 		return this.#details.get();
 	}
 
+	/** For a digital asset's page: its prices, kept in `conv.assets`. */
+	loadAssets(): Promise<void> {
+		return this.#assets.get();
+	}
+	get assetsError(): string | undefined {
+		return this.#assets.error;
+	}
+
 	retryHistory(): void {
 		this.historyError = undefined;
 		this.#historyAttempt++;

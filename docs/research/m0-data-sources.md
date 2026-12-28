@@ -3465,6 +3465,10 @@ Daily closing prices in US dollars of eight assets, from Coin Metrics Community 
   the pack's to every published digit. So are the eight counts through 2026-12-21.
 - **Golden tests** (`src/lib/domain/assets.test.ts`): US$100 held from 2025-01-01, for each asset, to the cent; 11 March 2023, when
   100 USDT was $100.78 and 100 USDC $97.06; every monthly and yearly average.
+- **Their pages (2026-12-28):** each had one general paragraph. Each now has its article, cited facts (`sources/asset-facts.ts`) and its prices in short
+  (`src/lib/domain/asset-history.ts`). The facts come from Wikipedia and from each network's or company's own documents, quoted briefly.
+  "Backed by" for USDC and USDT is what Circle and Tether say in their terms, and is worded as their claim. Not found: a document for Solana's
+  rate of issue (solana.com answered HTTP 429), so its page doesn't give one. No logos are shown: their trademark terms weren't checked.
 - **Changeovers from laws and central banks (2026-12-24, R-113, R-100):** 34 links rise to A, 8 change their day at B, and 27 currency events gain a day or are new. Oman's rial took 13⅓ Gulf rupees,
   not 21 (Currency Decree 1390, art. 2: 75 new baiza a rupee), and the Gulf rupee holds 13⅓ to the pound to 1970, where it had followed Kuwait's dinar: from 4.76 to 5.56 to
   the US dollar in 1968–70. The West Indian dollar starts on 1 August 1951 (the currency board's report). The sources are official texts and central banks'

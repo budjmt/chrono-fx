@@ -795,6 +795,8 @@ export interface Details {
 	 * something else or short on it (scripts/data/sources/histories.ts). Shown before the article.
 	 */
 	histories?: Record<CurrencyId, CurrencyHistory>;
+	/** What a digital asset is, line by line (scripts/data/sources/asset-facts.ts). */
+	facts?: Record<CurrencyId, CurrencyFact[]>;
 }
 
 /**
@@ -813,6 +815,13 @@ export interface CurrencyHistory {
 
 /** A cited note on a currency's data. */
 export interface CurrencyNote {
+	text: string;
+	sources: { citation: string; url: string }[];
+}
+
+/** One line of a digital asset's page: "Limit", "21 million bitcoins". */
+export interface CurrencyFact {
+	label: string;
 	text: string;
 	sources: { citation: string; url: string }[];
 }

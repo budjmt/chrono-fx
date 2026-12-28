@@ -20,6 +20,7 @@
 	import { isOneToOne } from '#lib/domain/convert.js';
 	import ReferencesLater from '#lib/components/References/ReferencesLater.svelte';
 	import { ASSET_LICENCE, ASSET_SOURCE, DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
+	import { isAsset } from '#lib/domain/assets.js';
 	import { BUNDLED_DATA, loadPictures } from '#lib/data/loader.js';
 	import { bestTierIn } from '#lib/data/browse.js';
 	import { COMMON, CurrencyIndex, displayCode, isValidIn, listName } from '#lib/data/catalog.js';
@@ -989,6 +990,8 @@
 				summaryError={session.summaryError}
 				details={session.details}
 				detailsError={session.detailsError}
+				assets={conv.assets}
+				assetsError={session.assetsError}
 				history={conv.history}
 				territoryNames={data.catalog.territoryNames}
 				{imageCredits}
@@ -998,11 +1001,15 @@
 					void closeAll();
 				}}
 				onretry={() => session.loadSummary()}
-				ondetails={() => {
+				ondetails={(id) => {
 					void session.loadDetails();
+					if (isAsset(id)) void session.loadAssets();
 					session.wantHistory = true;
 				}}
-				onretrydetails={() => session.loadDetails()}
+				onretrydetails={(id) => {
+					void session.loadDetails();
+					if (isAsset(id)) void session.loadAssets();
+				}}
 				coverageWhy={pins?.coverageWhyOf(session, why)}
 			/>{/each}{/if}
 	{#if dialogs.Gallery && lightbox.currency}<dialogs.Gallery

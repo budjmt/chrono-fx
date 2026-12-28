@@ -107,6 +107,7 @@ With an asset as the target, they are "Inflate, then buy" and "Buy, then keep". 
 - USD Coin and Tether go by their own observed prices, never an assumed dollar.
 - Two assets are exchanged by their two prices of the same time. Other money goes through the dollar, at a rate of the same day, month or year. A yearly rate never stands in for a day's, so most money other than the dollar has no result for a single day.
 - A day or month of the current year is itself, not "now", as it has a price. Consumer prices of that year aren't out, so the proceeds aren't moved within it.
+- An asset's page has its Wikipedia article, cited facts (when it began, who issues it, its limit, what backs it, its smallest unit) and its price in short: the first, highest, lowest and last closes, then each year's lowest, average and highest. The average is only for a year with every day's close. The prices load when such a page is opened.
 
 **"Household purchasing power"** (R-063; only when chosen)
 

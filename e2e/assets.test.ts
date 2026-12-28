@@ -33,6 +33,16 @@ test.describe('digital assets (R-148)', () => {
 		expect(requests).toHaveLength(1);
 	});
 
+	test("show an asset's facts and prices on its page", async ({ page }) => {
+		await page.goto('/?from=BTC&to=USD&fromYear=2015');
+		await page.getByRole('button', { name: 'Details of Bitcoin' }).click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.locator('dd', { hasText: /^\s*21 million bitcoins/ })).toBeVisible();
+		await expect(dialog.getByRole('heading', { name: 'Price in US dollars' })).toBeVisible();
+		await expect(dialog.getByRole('row', { name: /^2015 / })).toContainText('$');
+		await expect(dialog.getByRole('heading', { name: 'Changeovers' })).toHaveCount(0);
+	});
+
 	test('give a stablecoin its own price on a day', async ({ page }) => {
 		await page.goto('/?from=USDC&fromYear=2023-03-11&to=USD&toYear=2023-03-11&amount=100');
 		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('97.06');
