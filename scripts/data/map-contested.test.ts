@@ -1,5 +1,14 @@
 import { expect, it } from 'vitest';
-import { contested, DETAILS, DISPUTES, disputedIn, UNDATED } from './map-contested.js';
+import { yearOf } from '../../src/lib/domain/period.js';
+import {
+	contested,
+	DATES,
+	datesOf,
+	DETAILS,
+	DISPUTES,
+	disputedIn,
+	UNDATED
+} from './map-contested.js';
 
 it('has each disputed area once, its years in order, by a short quotation', () => {
 	const ids = DISPUTES.flatMap(([ids]) => ids);
@@ -31,6 +40,28 @@ it('says who administers and claims an area that Natural Earth has no note for, 
 			NOTE_BRK: 'Admin. by China; Claimed by India'
 		})
 	).not.toHaveProperty('by');
+});
+
+it('has dates that fit the years a dispute is shown in, by a short quotation', () => {
+	const seen = new Set<string>();
+	for (const [ids, run, end, date, article, quote] of DATES) {
+		expect(quote.split(' ').length, article).toBeLessThan(15);
+		for (const id of ids) {
+			expect(seen, id).not.toContain(`${id} ${run} ${end}`);
+			seen.add(`${id} ${run} ${end}`);
+			const [from, to] = disputedIn(id)[run]!;
+			// Shown on 1 July of the first year and of the last
+			if (end === 'from') {
+				expect(date < `${from}-07-01`, `${id} ${date}`).toBe(true);
+				expect(from - yearOf(date), `${id} ${date}`).toBeLessThanOrEqual(2);
+			} else {
+				expect(date >= `${to}-07-01`, `${id} ${date}`).toBe(true);
+				expect(yearOf(date) - to!, `${id} ${date}`).toBeLessThanOrEqual(1);
+			}
+		}
+	}
+	expect(datesOf('B36', 0)).toEqual({ since: '1990-09-02' });
+	expect(datesOf('B71', 0)).toEqual({});
 });
 
 it('knows when a dispute began and ended', () => {

@@ -51,6 +51,9 @@ export interface BorderProps {
 	note?: string;
 	/** Whose note it is, where not Natural Earth's. */
 	by?: string;
+	/** When the dispute began and ended (ISO, to the day, month or year), where more is known than the years. */
+	since?: string;
+	until?: string;
 	/** The first year in which the states the note names all were states. */
 	named?: Year;
 }

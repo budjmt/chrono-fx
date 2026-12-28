@@ -353,7 +353,7 @@ export const DISPUTES: Dispute[] = [
 		'Rockall',
 		'On 18 September 1955, Rockall was annexed by the British Crown'
 	],
-	[['B34'], [[1857, null]], 'Navassa Island', 'claim to the island, first made in 1857'],
+	[['B34'], [[1858, null]], 'Navassa Island', 'claim to the island, first made in 1857'],
 	[['B18'], [[1971, null]], 'Senkaku Islands dispute', 'in the latter half of 1970'],
 	[
 		['B73'],
@@ -400,6 +400,379 @@ export const DISPUTES: Dispute[] = [
 	],
 	[['B87'], [[1996, null]], 'Doumeira', 'In April 1996 the two countries almost went to war']
 ];
+/**
+ * The day, month or year on which a run of those years began or ended, where the article has one (read
+ * on 2026-12-27; the user asked for it): the map shows a year by its 1 July, and a dispute only once
+ * the states in it are there, so its own first year can be an earlier one.
+ */
+type Dated = [
+	ids: string[],
+	/** Which of the runs, from 0. */
+	run: number,
+	end: 'from' | 'to',
+	date: string,
+	article: string,
+	quote: string
+];
+export const DATES: Dated[] = [
+	[
+		['B05', 'B08', 'B09'],
+		0,
+		'from',
+		'1947-10-22',
+		'Indo-Pakistani war of 1947–1948',
+		"On 22 October 1947, Pakistan's Frontier tribal militias crossed the border"
+	],
+	[
+		['B06'],
+		0,
+		'from',
+		'1963-03-02',
+		'Trans-Karakoram Tract',
+		'Sino-Pakistan Agreement signed on 2 March 1963'
+	],
+	[
+		['B45'],
+		0,
+		'from',
+		'1984-04-13',
+		'Siachen conflict',
+		'India and Pakistan have fought intermittently since 13 April 1984'
+	],
+	[
+		['B53'],
+		0,
+		'from',
+		'1967-06',
+		'Gaza Strip',
+		'In June 1967, during the Six-Day War, IDF captured Gaza'
+	],
+	[
+		['B54', 'B98'],
+		0,
+		'from',
+		'1967-06',
+		'West Bank',
+		'In June 1967, the West Bank and East Jerusalem were captured by Israel'
+	],
+	[['B16'], 0, 'from', '1967-06', 'Golan Heights', 'captured the Golan Heights on 9–10 June'],
+	[
+		['B78', 'B79', 'B99'],
+		0,
+		'from',
+		'1949-04-03',
+		'1949 Armistice Agreements',
+		'The agreement with Jordan was signed on 3 April 1949'
+	],
+	[
+		['B58'],
+		0,
+		'from',
+		'2000-05-24',
+		'Shebaa Farms',
+		'the withdrawal of Israeli troops from Southern Lebanon on 24 May 2000'
+	],
+	[
+		['C01'],
+		0,
+		'from',
+		'1947-08-15',
+		'Annexation of Junagadh',
+		'On 15 August 1947, the Nawab announced his intention to accede to Pakistan'
+	],
+	[
+		['B30'],
+		0,
+		'from',
+		'1991-05',
+		'Somaliland',
+		'at a conference held in Burao between 27 April 1991 and 15 May 1991'
+	],
+	[
+		['B19', 'B28'],
+		0,
+		'from',
+		'1976-02-27',
+		'Political status of Western Sahara',
+		'proclaimed the Sahrawi Arab Democratic Republic [...] on 27 February 1976'
+	],
+	[
+		['B35'],
+		0,
+		'from',
+		'1992-07-23',
+		'Abkhazia',
+		'On 23 July 1992, the Abkhaz faction [...] declared effective independence'
+	],
+	[
+		['B37'],
+		0,
+		'from',
+		'1990-09-20',
+		'South Ossetia',
+		'proclaiming the South Ossetian Soviet Democratic Republic [...] on 20 September 1990'
+	],
+	[
+		['B57'],
+		0,
+		'from',
+		'1999-06-10',
+		'United Nations Security Council Resolution 1244',
+		'resolution 1244, adopted on 10 June 1999'
+	],
+	[
+		['B56'],
+		0,
+		'to',
+		'1899-10-03',
+		'Guyana–Venezuela territorial dispute',
+		'On 3 October 1899 the Tribunal ruled largely in favour of Britain'
+	],
+	[
+		['B56'],
+		1,
+		'from',
+		'1962-11-12',
+		'Guyana–Venezuela territorial dispute',
+		'On 12 November 1962, Venezuelan foreign minister Marcos Falcón Briceño gave an exposition'
+	],
+	[
+		['B38'],
+		0,
+		'from',
+		'1991',
+		'Republic of Artsakh',
+		'culminating in a referendum in 1991 which overwhelmingly opted for independence'
+	],
+	[
+		['B38'],
+		0,
+		'to',
+		'2024-01-01',
+		'Republic of Artsakh',
+		'all state institutions would be dissolved by 1 January 2024'
+	],
+	[
+		['B82'],
+		0,
+		'from',
+		'1991',
+		'Croatia–Slovenia border disputes',
+		'Following the breakup of Yugoslavia in 1991'
+	],
+	[
+		['B95', 'B96'],
+		0,
+		'from',
+		'1991',
+		'Croatia–Slovenia border disputes',
+		'Slovenia and Croatia became independent countries'
+	],
+	[
+		['B67'],
+		0,
+		'from',
+		'1815-06-09',
+		'Olivenza',
+		'9 June 1815 – The Portuguese delegation to the Congress of Vienna'
+	],
+	[
+		['B36'],
+		0,
+		'from',
+		'1990-09-02',
+		'Transnistria',
+		'On 2 September 1990, the Pridnestrovian Moldavian Soviet Socialist Republic'
+	],
+	[
+		['C02'],
+		0,
+		'from',
+		'2014-04',
+		"Donetsk People's Republic",
+		"In early April 2014, a Donetsk People's Council was formed"
+	],
+	[
+		['C03'],
+		0,
+		'from',
+		'2014-04-27',
+		"Luhansk People's Republic",
+		'on 27 April 2014, pro-Russian activists proclaimed'
+	],
+	[
+		['B13'],
+		0,
+		'from',
+		'2011-05-21',
+		'Abyei',
+		'On 21 May 2011 [...] the Armed Forces of Sudan had seized control'
+	],
+	[
+		['B20', 'B43'],
+		0,
+		'from',
+		'1974-07-20',
+		'Turkish invasion of Cyprus',
+		'Turkey invaded Cyprus on 20 July 1974'
+	],
+	[
+		['B51'],
+		0,
+		'from',
+		'1859-04-30',
+		'Wyke–Aycinena Treaty',
+		'On 30 April 1859, the Wyke-Aycinena Treaty was signed'
+	],
+	[
+		['B89'],
+		0,
+		'from',
+		'2014-03-18',
+		'Annexation of Crimea by the Russian Federation',
+		'Russia incorporated Crimea on 18 March 2014'
+	],
+	[
+		['B93', 'B94'],
+		0,
+		'from',
+		'1956-01-01',
+		'Sudan',
+		'On 1 January 1956, Sudan was declared an independent state'
+	],
+	[
+		['C04'],
+		0,
+		'from',
+		'1962-09-12',
+		'North Borneo dispute',
+		'On 12 September 1962 [...] the Philippine government claimed'
+	],
+	[
+		['B77'],
+		0,
+		'from',
+		'1949-12-07',
+		'Retreat of the government of the Republic of China to Taiwan',
+		'retreated to the island of Taiwan (Formosa) on December 7, 1949'
+	],
+	[
+		['B68'],
+		0,
+		'to',
+		'2017-06-24',
+		'Tiran Island',
+		'on Saturday 24 June 2017, President Abdel Fattah el-Sisi [...] ratified the agreement'
+	],
+	[
+		['B22'],
+		0,
+		'from',
+		'1975-07-06',
+		'Comoros',
+		'Comoros proclaimed its independence from France on 6 July 1975'
+	],
+	[
+		['B29'],
+		0,
+		'from',
+		'1945',
+		'Kuril Islands dispute',
+		'the Soviet Union declared war on Japan on 8 August 1945'
+	],
+	[
+		['B12'],
+		0,
+		'from',
+		'1833-01',
+		'Falkland Islands sovereignty dispute',
+		'sent naval forces to remove the Argentine authorities in January 1833'
+	],
+	[
+		['B46'],
+		0,
+		'from',
+		'1933-04-06',
+		'Paracel Islands',
+		'On 6 April 1933, France occupied the Spratlys'
+	],
+	[
+		['B48'],
+		1,
+		'from',
+		'1978-11-03',
+		'Dominica',
+		'On 3 November 1978, Dominica was granted independence'
+	],
+	[
+		['B48'],
+		1,
+		'to',
+		'2006-06',
+		'Isla Aves',
+		'in June 2006, stated that Aves Island belongs to Venezuela'
+	],
+	[
+		['B31'],
+		0,
+		'from',
+		'1955-09-18',
+		'Rockall',
+		'On 18 September 1955, Rockall was annexed by the British Crown'
+	],
+	[
+		['B34'],
+		0,
+		'from',
+		'1857-09-19',
+		'Navassa Island',
+		'claimed for the United States on September 19, 1857'
+	],
+	[['B18'], 0, 'from', '1970', 'Senkaku Islands dispute', 'in the latter half of 1970'],
+	[
+		['B73'],
+		0,
+		'from',
+		'1971',
+		'Abu Musa',
+		'has claimed the island since the formation of the federation in 1971'
+	],
+	[
+		['B41'],
+		0,
+		'from',
+		'1869-11-22',
+		'Bajo Nuevo Bank',
+		'The United States claim was made on 22 November 1869'
+	],
+	[
+		['B39'],
+		0,
+		'from',
+		'1952-01-18',
+		'Liancourt Rocks dispute',
+		'On January 18, 1952, South Korea [...] announced'
+	],
+	[
+		['B52'],
+		0,
+		'from',
+		'1968-10-12',
+		'Equatorial Guinea',
+		'Independence from Spain was gained on 12 October 1968'
+	],
+	[
+		['B52'],
+		0,
+		'to',
+		'2025-05-19',
+		'Corisco Bay',
+		'On May 19, 2025, the International Court of Justice issued its decision'
+	],
+	[['B66'], 0, 'from', '1980-07-30', 'Vanuatu', 'achieved independence as planned on 30 July 1980'],
+	[['B87'], 0, 'from', '1996-04', 'Doumeira', 'In April 1996 the two countries almost went to war']
+];
+
 /** No year was found for Uruguay's claims on Brazil's side of the border, “claimed for decades”: from the first year the map had any. */
 export const UNDATED: ReadonlySet<string> = new Set(['B85', 'B92']);
 
@@ -409,6 +782,13 @@ export function disputedIn(id: string): [Year, Year | null][] {
 	const found = DISPUTES.find(([ids]) => ids.includes(id));
 	if (!found) throw new Error(`map-contested.ts: no years for ${id}`);
 	return found[1];
+}
+/** When a run began and ended, if more is known of it than the years it is shown in. */
+export function datesOf(id: string, run: number): { since?: string; until?: string } {
+	const of = (end: Dated[2]) =>
+		DATES.find(([ids, r, e]) => ids.includes(id) && r === run && e === end)?.[3];
+	const [since, until] = [of('from'), of('to')];
+	return { ...(since && { since }), ...(until && { until }) };
 }
 /**
  * Who administers and claims those for which Natural Earth has no note, or none on who administers

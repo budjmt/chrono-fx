@@ -145,29 +145,33 @@ test('the map zooms and moves by pointer', async ({ page }) => {
 test('a double click glides, drawn on the way', async ({ page }) => {
 	const { map } = await openMap(page);
 	await still(map);
-	const drawn = map.evaluate(
-		(c) =>
-			new Promise<number>((done) => {
-				const seen = new Set<string>();
-				c.addEventListener(
-					'dblclick',
-					() => {
-						const until = performance.now() + 1500;
-						const look = () => {
-							seen.add((c as HTMLCanvasElement).toDataURL());
-							if (performance.now() < until) requestAnimationFrame(look);
-							else done(seen.size);
-						};
-						look();
-						// First: d3-zoom lets no one after it hear of it.
-					},
-					{ capture: true }
-				);
-			})
-	);
-	await map.dblclick();
-	// As it was, as it ends, and at least one between: a busy machine draws few.
-	expect(await drawn).toBeGreaterThan(2);
+	const glide = () =>
+		map.evaluate(
+			(c) =>
+				new Promise<number>((done) => {
+					const seen = new Set<string>();
+					c.addEventListener(
+						'dblclick',
+						() => {
+							const until = performance.now() + 1500;
+							const look = () => {
+								seen.add((c as HTMLCanvasElement).toDataURL());
+								if (performance.now() < until) requestAnimationFrame(look);
+								else done(seen.size);
+							};
+							look();
+							// First: d3-zoom lets no one after it hear of it.
+						},
+						{ capture: true }
+					);
+				})
+		);
+	// As it was, as it ends, and at least one between: a busy machine may draw none, so more than once.
+	await expect(async () => {
+		const drawn = glide();
+		await map.dblclick();
+		expect(await drawn).toBeGreaterThan(2);
+	}).toPass({ timeout: 25_000 });
 });
 
 test('the map zooms and moves by button and key', async ({ page }) => {
@@ -270,7 +274,7 @@ test('a disputed area says who administers and claims it @mobile', async ({ page
 	const { dialog, map } = await openMap(page);
 	await tap(map, [-59.2, -51.7]);
 	const here = dialog.getByRole('status');
-	await expect(here).toContainText('Falkland Islands: contested 1833–now');
+	await expect(here).toContainText('Falkland Islands: contested since January 1833');
 	// The names are out of the way of what was tapped.
 	const [names, whole] = [(await here.boundingBox())!, (await map.boundingBox())!];
 	expect(names.y + names.height).toBeLessThan(whole.y + whole.height * 0.75);

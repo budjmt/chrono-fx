@@ -9,6 +9,7 @@
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
+	import { lasting } from './lasting.js';
 	import { notches } from './notches.js';
 	import { withAround, type Within } from './within.js';
 	import {
@@ -690,10 +691,10 @@
 					>
 						{#each contested.slice(0, 2) as s (s.ref)}
 							<p class="contested">
-								<strong>{s.props.name}</strong>: contested {years(
-									s.from,
-									Number.isFinite(s.to) ? s.to : null
-								)}
+								<strong>{s.props.name}</strong>: contested {lasting({
+									from: s.props.since ?? s.from,
+									to: s.props.until ?? (Number.isFinite(s.to) ? s.to : undefined)
+								})}
 								<small>
 									{s.props.named && year < s.props.named ? 'today: ' : ''}{s.props.note ??
 										'listed as disputed, without details'}
