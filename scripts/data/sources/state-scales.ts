@@ -1,0 +1,341 @@
+/**
+ * Seven American states' pounds in the Revolutionary War, 1775–1783 (R-136, 2026-12-28), where
+ * McCusker's exchange on London has no rate. The states paid their way in paper, their own and the
+ * Continental Congress's, and it collapsed. Each state then set by law what the paper had been worth
+ * in coin, month by month.
+ *
+ * - North Carolina, South Carolina and Georgia: their laws of 1783, for the state's own paper.
+ * - New Jersey: its acts of 1781. The scale is for Continental money, but the act of 22 June 1781 used
+ *   one for debts "payable in the Current lawful Money of this State" made before 9 June 1780, so it
+ *   describes the state's pound until then.
+ * - Pennsylvania, Delaware and Maryland: Phillips (1866), Appendix D, pp. 206–208, for Continental
+ *   money. The state's own bills are taken to have passed alike (an inference), to 1780. In May 1781
+ *   Maryland's new bills stood at 7 for one in coin and Continental money at 280, so 1781 is left out.
+ *
+ * Phillips reprints South Carolina's table with errors (832 for May 1779, where the law has 950). The
+ * law starts in April 1777, but McCusker's rate is kept for that year.
+ *
+ * Read on the page images, but for North Carolina's act, which is a transcription. Each year is the
+ * plain mean of its months (derived). Georgia's table is by the day: the 15th of each month is taken.
+ * All the months: docs/research/investigations/R-136-silver-pesos/data/state-scales-1777-82.csv.
+ */
+import type { Tier, Year } from '../../../src/lib/domain/types.js';
+import { book, citeText, read, type Citation } from '../cite.js';
+import type { AncientAnchor } from './ancient.js';
+import { TROY_OUNCE } from './bullion.js';
+
+/** The Spanish dollar's silver at 4s 6d sterling, as the states' ratings after the war use it (allen-unger.ts). */
+const DOLLAR_GRAMS = (111.3581 * 4.5) / 20;
+
+const PHILLIPS = (pages: string, state: string): Citation =>
+	read(
+		`Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 206 and ${pages} (${state})`,
+		'https://archive.org/details/continentalpaper00phil',
+		'Scales of Depreciation for the Settlements with Individuals'
+	);
+const JERSEY_ACT = read(
+	'New Jersey, Act of 6 January 1781, in Acts of the Council and General Assembly of the State of New-Jersey (1784), p. 160',
+	'https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784',
+	'agreeably to the following Scale of Depreciation'
+);
+/** The yearly means (derived) of the daily table in chapter 296, pp. 246–248, taken at mid-month. */
+const jerseyDebts = (ratio: string) =>
+	`For private debts the state’s law of 25 December 1781 set less: ${ratio} for one.`;
+const GEORGIA_ACT = read(
+	'Georgia, Act of 17 February 1783 “to ascertain the various periods of depreciation”, in A Digest of the Laws of the State of Georgia (1800), pp. 268–271',
+	'https://archive.org/details/digestoflawsofst1800stat',
+	'For settling contracts and debts made or due in Georgia currency'
+);
+const CAROLINA_SCALE = read(
+	'North Carolina, Laws of 1783, chapter IV, in The State Records of North Carolina, vol. 24 (1905), p. 485, transcribed by Documenting the American South',
+	'https://docsouth.unc.edu/csr/index.php/page/p24-485',
+	'the only scale to determine the value of the depreciation of the paper currency of this State'
+);
+const CAROLINA_BILLS = read(
+	'North Carolina, Laws of 1783, chapter I, in The State Records of North Carolina, vol. 24 (1905), p. 475, transcribed by Documenting the American South',
+	'https://docsouth.unc.edu/csr/index.php/page/p24-475',
+	'each pound of the emission aforesaid shall be deemed and held equal to two and an half Spanish Milled Dollars'
+);
+const CAROLINA_ACT = read(
+	'South Carolina, Ordinance No. 1185 of 1783, in The Statutes at Large of South Carolina, vol. 4 (1838), p. 564',
+	'https://archive.org/details/statutesatlargeo04edit',
+	'Value of £100 specie in the depreciated paper currency'
+);
+const CAROLINA_COINS = read(
+	'South Carolina, Act No. 1162 of 1783, in The Statutes at Large of South Carolina, vol. 4 (1838), p. 543',
+	'https://archive.org/details/statutesatlargeo04edit',
+	'four shillings and eight pence sterling to a Spanish milled dollar'
+);
+const MORRIS = (quote: string): Citation => book('chalmers-1893', 18, quote);
+
+interface Scale {
+	colony: string;
+	/** Shillings to the Spanish dollar in coin. */
+	rating: number;
+	ratingText: string;
+	/** Paper for one in coin, by month. */
+	months: Record<Year, number[]>;
+	cite: Citation;
+	/** Where Morris's list has the rating (Chalmers, p. 18). */
+	morris: string;
+	law: string;
+	/** The scale is for Continental money, not named for the state's own. */
+	inferred?: true;
+	tiers?: Record<Year, Tier>;
+	notes?: Record<Year, string>;
+	/** Years before the scale, taken at the old rating. */
+	par?: [Year, Year];
+	/** Years after the paper, back at the rating. */
+	coin?: {
+		years: [Year, Year];
+		rating: number;
+		text: string;
+		cite: Citation;
+		source?: string;
+		more?: string;
+	};
+}
+
+const perCent = (xs: number[]) => xs.map((x) => x / 100);
+/** Pennsylvania's and Delaware's scales for 1779 differ only in December. */
+const PENNSYLVANIA_1779 = [8, 10, 10.5, 17, 24, 20, 19, 20, 24, 30, 38.5];
+
+export const STATE_SCALES: Record<string, Scale> = {
+	'X-NJC': {
+		colony: 'New Jersey',
+		rating: 7.5,
+		ratingText: '7s 6d',
+		months: {
+			// The same scale stands in the act on taxes, p. 188. Phillips (p. 207) gives another for 1777,
+			// with odd entries ("1.10 or 1.9", "3.10"), and the same months from 1779.
+			1777: [1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4],
+			1778: [4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6],
+			1779: [8, 10, 12, 16, 20, 20, 20, 24, 24, 30, 36, 40],
+			1780: [42, 50, 60, 60, 60]
+		},
+		cite: JERSEY_ACT,
+		law: 'the state’s scale of January 1781 for its soldiers’ pay',
+		morris: 'All other States',
+		tiers: { 1777: 'D', 1780: 'D' },
+		notes: {
+			1777: jerseyDebts('1.07'),
+			1778: jerseyDebts('3.45'),
+			1779: jerseyDebts('15.9'),
+			1780: 'January to May only: by the state’s law, from 9 June 1780 the scale was for debts in Continental money, not in its own pound.'
+		},
+		par: [1775, 1776],
+		coin: {
+			years: [1782, 1783],
+			rating: 7.5,
+			text: '7s 6d',
+			cite: MORRIS('All other States')
+		}
+	},
+	'X-PAC': {
+		colony: 'Pennsylvania',
+		rating: 7.5,
+		ratingText: '7s 6d',
+		months: { 1779: [...PENNSYLVANIA_1779, 41.5] },
+		cite: PHILLIPS('207', 'Pennsylvania'),
+		law: 'the state’s scale of depreciation',
+		morris: 'All other States',
+		inferred: true,
+		notes: {
+			1779: 'The years before it are from the exchange on London, which fell less; 1780 is the pound in coin.'
+		}
+	},
+	'X-DEC': {
+		colony: 'Delaware',
+		rating: 7.5,
+		ratingText: '7s 6d',
+		months: { 1779: [...PENNSYLVANIA_1779, 41] },
+		cite: PHILLIPS('207–208', 'Delaware'),
+		law: 'the state’s scale of depreciation',
+		morris: 'All other States',
+		inferred: true,
+		notes: {
+			1779: 'The years before it are from the exchange on London, which fell less; 1780 is the pound in coin.'
+		}
+	},
+	'X-MDC': {
+		colony: 'Maryland',
+		rating: 7.5,
+		ratingText: '7s 6d',
+		months: {
+			1777: [1.5, 1.5, 2, 2.5, 2.5, 2.5, 3, 3, 3, 3, 3, 4],
+			1778: [4, 5, 5, 6, 5, 4, 4, 5, 5, 5, 6, 6],
+			1779: [8, 10, 10, 17, 24, 20, 20, 20, 24, 30, 38.5, 41.5],
+			1780: [40, 47, 60, 60, 60, 60, 60, 65, 75, 85, 90, 100]
+		},
+		cite: PHILLIPS('208', 'Maryland'),
+		law: 'the state’s scale of depreciation',
+		morris: 'All other States',
+		inferred: true,
+		tiers: { 1780: 'D' },
+		notes: {
+			1780: 'By May 1781 Maryland’s own new bills stood at 7 for one, against 280 for Continental money, so 1781 is left empty.'
+		},
+		coin: {
+			years: [1782, 1783],
+			rating: 7.5,
+			text: '7s 6d',
+			cite: MORRIS('All other States')
+		}
+	},
+	'X-NCC': {
+		colony: 'North Carolina',
+		rating: 8,
+		ratingText: '8s',
+		months: {
+			// January and February 1777 are printed 0 in the scale: no depreciation.
+			1777: [1, 1, 1.25, 1.5, 1.5, 1.75, 2, 2.125, 2.25, 2.5, 2.5, 3],
+			1778: [3.5, 3.5, 3.75, 4, 4, 4, 4, 4.25, 4.5, 4.75, 5, 5.5],
+			1779: [6, 6.5, 7.5, 10, 10, 12.25, 15, 18, 21, 25, 27, 30],
+			1780: [32, 35, 40, 50, 60, 75, 90, 100, 125, 150, 175, 200],
+			1781: [210, 225, 250, 260, 300, 350, 400, 500, 550, 600, 675, 725],
+			1782: Array<number>(12).fill(800)
+		},
+		cite: CAROLINA_SCALE,
+		morris: 'New York and Carolina',
+		law: 'the state’s law of 1783',
+		tiers: { 1781: 'D', 1782: 'D' },
+		notes: { 1782: 'The law has the same figure for every month.' },
+		par: [1776, 1776],
+		coin: {
+			years: [1783, 1783],
+			rating: 8,
+			text: '8s',
+			cite: CAROLINA_BILLS,
+			source: 'nc-records-24',
+			more: 'New bills of May 1783 were made legal tender at that rate; what they fetched is not known.'
+		}
+	},
+	'X-SCC': {
+		colony: 'South Carolina',
+		rating: 32.5,
+		ratingText: '32s 6d',
+		months: {
+			1778: perCent([221.5, 211.5, 267.5, 317, 328.5, 347.5, 354.5, 361.5, 380.5, 405, 520.5, 629]),
+			1779: perCent([
+				761, 832, 893.5, 966.5, 950, 1177, 1457.5, 1637.5, 1618, 2040.5, 2596.5, 3233
+			]),
+			1780: perCent([3775, 4217, 4659, 5101, 5248.5])
+		},
+		cite: CAROLINA_ACT,
+		law: 'the state’s law of 1783, which averaged the prices of rice, indigo and enslaved people with a British table',
+		tiers: { 1780: 'D' },
+		morris: 'South Carolina (paper)',
+		notes: { 1780: 'January to 10 May only, where the law’s table ends.' },
+		par: [1776, 1776],
+		coin: {
+			years: [1783, 1783],
+			rating: 14 / 3,
+			text: '4s 8d',
+			cite: CAROLINA_COINS,
+			source: 'sc-statutes-1838',
+			more: 'That year the state made coin legal tender in sterling money. Its old pound, in which the dollar stood at 32s 6d, was worth a seventh as much.'
+		}
+	},
+	'X-GAC': {
+		colony: 'Georgia',
+		rating: 5,
+		ratingText: '5s',
+		months: {
+			1777: perCent([
+				105.5, 117.6, 128.6, 139.6, 148.6, 157.9, 167.9, 178.8, 189.7, 209.4, 240.4, 270.4
+			]),
+			1778: perCent([
+				315.1, 376.4, 433.2, 497.9, 530.1, 527.7, 529.3, 535.5, 540.9, 545.7, 605.8, 728.6
+			]),
+			1779: perCent([
+				1738.6, 2079, 2402.8, 2580.2, 2605.6, 2850.2, 3328.8, 3815, 4010.2, 4396, 5251.6, 6155.8
+			]),
+			1780: perCent([7656.2, 9238.8, 10613.4, 13758.4, 16196.8])
+		},
+		cite: GEORGIA_ACT,
+		law: 'the state’s law of 17 February 1783',
+		morris: 'Georgia',
+		tiers: { 1780: 'D' },
+		notes: {
+			1779: 'From January 1779 the law’s two tables put Georgia’s own bills at half the value of Continental money (derived).',
+			1780: 'January to May only; the law’s table ends on 1 June.'
+		},
+		par: [1776, 1776],
+		coin: {
+			years: [1782, 1783],
+			rating: 5,
+			text: '5s',
+			cite: MORRIS('Georgia')
+		}
+	}
+};
+
+const SCALE_SOURCES: Record<string, string> = {
+	'X-NJC': 'nj-acts-1784',
+	'X-NCC': 'nc-records-24',
+	'X-SCC': 'sc-statutes-1838',
+	'X-GAC': 'georgia-digest-1800'
+};
+/** "1.5", "21.7", "400": at most two decimals, one from ten up, none from a hundred. */
+const ratio = (x: number) => String(Number(x.toFixed(x < 10 ? 2 : x < 100 ? 1 : 0)));
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const gramsAt = (shillings: number) => (DOLLAR_GRAMS * 20) / shillings;
+const NO_EARLIER = read(
+	'Bullock, C. J. (1895). The Finances of the United States from 1775 to 1789. Madison: University of Wisconsin, p. 133',
+	'https://archive.org/details/cu31924014007516',
+	'But it had begun by the middle of 1776; perhaps, even a little earlier.'
+);
+
+/** Paper pounds for one in coin, a year's mean. */
+export const paperForOne = (id: string, year: Year): number =>
+	mean(STATE_SCALES[id]!.months[year]!);
+
+export const wartimeAnchors = (id: string): AncientAnchor[] => {
+	const s = STATE_SCALES[id];
+	if (!s) return [];
+	const hard = gramsAt(s.rating);
+	const out: AncientAnchor[] = [];
+	const at = (from: Year, to: Year) => ({ year: (from + to) / 2, span: (to - from) / 2 });
+	const label = (from: Year, to: Year) => (from === to ? `${from}` : `${from}–${to}`);
+	if (s.par) {
+		const [from, to] = s.par;
+		out.push({
+			...at(from, to),
+			value: TROY_OUNCE / hard,
+			tier: 'D',
+			source: 'chalmers-1893',
+			note: `The ${s.colony} pound, ${label(from, to)}: taken at its old rating of ${s.ratingText} to the Spanish dollar, ${hard.toFixed(2)} g of silver (derived). None of the scales used here has a fall before January 1777, but the paper’s had begun by the middle of 1776, so 1776 may be too high. ${citeText(MORRIS(s.morris))} ${citeText(NO_EARLIER)}`
+		});
+	}
+	for (const [y, months] of Object.entries(s.months)) {
+		const year = Number(y);
+		const paper = mean(months);
+		const more = s.notes?.[year];
+		const moved = months[0] !== months.at(-1);
+		out.push({
+			year,
+			span: 0,
+			value: (TROY_OUNCE / hard) * paper,
+			tier: s.tiers?.[year] ?? 'C',
+			source: SCALE_SOURCES[id] ?? 'phillips-1866',
+			note: `The ${s.colony} pound in paper, ${year}: ${ratio(paper)} for one in coin, the mean of ${months.length === 12 ? 'the year’s months' : `${months.length} months`} by ${s.law}${moved ? `, from ${ratio(months[0]!)} at the start to ${ratio(months.at(-1)!)} at the end` : ''}. In coin the pound was ${hard.toFixed(2)} g of silver, at ${s.ratingText} to the Spanish dollar; in paper, ${(hard / paper).toFixed(2)} g (derived).${s.inferred ? ' The scale is for Continental money; the state’s own bills are taken to have passed alike (an inference).' : ''}${more ? ` ${more}` : ''} Virginia’s and New York’s pounds are shown in coin for these years. ${citeText(s.cite)}`
+		});
+	}
+	if (s.coin) {
+		const { years, rating, text, cite, more } = s.coin;
+		const grams = gramsAt(rating);
+		out.push({
+			...at(...years),
+			value: TROY_OUNCE / grams,
+			tier: 'D',
+			source: s.coin.source ?? 'chalmers-1893',
+			note: `The ${s.colony} pound in coin, ${label(...years)}: ${text} to the Spanish dollar, ${grams.toFixed(2)} g of silver (derived). The war’s paper had failed. The jump from the values before is a change of money, from paper to coin, not a recovery.${more ? ` ${more}` : ''} ${citeText(cite)}`
+		});
+	}
+	return out;
+};
+
+/** For the citation check: Morris's ratings, held in a book's own text. */
+export const STATE_SCALE_CITES: { label: string; cite: Citation }[] = Object.entries(
+	STATE_SCALES
+).map(([id, s]) => ({ label: `${id} rating in the war`, cite: MORRIS(s.morris) }));

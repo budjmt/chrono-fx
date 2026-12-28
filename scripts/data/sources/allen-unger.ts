@@ -8,6 +8,7 @@
  * silver to anything priced in it) before its yearly rate to the dollar starts (1789). Checked
  * against Wikipedia's figures for the sterling penny of 1158 and the pound of 1601.
  */
+import { wartimeAnchors } from './state-scales.js';
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
@@ -437,6 +438,7 @@ export const PENNSYLVANIA_CITES = [
 const paper = (ratios: string) =>
 	` This is the pound in coin. The state’s paper pounds often passed for less: ${ratios} for one in coin, in the months known (Bezanson 1951, p. 345).`;
 const PENNSYLVANIA_PAPER: Record<Year, string> = {
+	1780: ' This is the pound in coin. In paper the year’s mean was 63 for one, by the state’s scale of depreciation (Phillips 1866, p. 207).',
 	1781: paper('1.33 to 5'),
 	1782: paper('3 to 4'),
 	1783: paper('3 in January and 1.25 to 1.33 later'),
@@ -445,6 +447,17 @@ const PENNSYLVANIA_PAPER: Record<Year, string> = {
 	1787: paper('1.10 to 1.75'),
 	1788: paper('1.43 to 1.56'),
 	1789: paper('1.13 to 1.43')
+};
+
+/** Virginia's paper by its own scale (Phillips 1866, p. 208), yearly means (derived); R-136, 2026-12-28. */
+const virginiaPaper = (ratio: string) =>
+	` This is the pound in coin. In paper the year’s mean was ${ratio} for one, by the state’s scale of depreciation (Phillips 1866, p. 208).`;
+const VIRGINIA_PAPER: Record<Year, string> = {
+	1777: virginiaPaper('2.6'),
+	1778: virginiaPaper('5.1'),
+	1779: virginiaPaper('21'),
+	1780: virginiaPaper('63'),
+	1781: virginiaPaper('395')
 };
 
 /**
@@ -494,7 +507,8 @@ const COLONIAL_POUNDS: {
 			[1691, 1691],
 			[1708, 1790]
 		],
-		colony: 'Virginia'
+		colony: 'Virginia',
+		more: VIRGINIA_PAPER
 	},
 	{
 		id: 'X-NJC',
@@ -568,6 +582,9 @@ const COLONIAL_POUNDS: {
 			[1780, 1790]
 		],
 		colony: 'Delaware',
+		more: {
+			1780: ' This is the pound in coin. In paper the mean of January to July was 56.6 for one, by the state’s scale of depreciation (Phillips 1866, p. 208).'
+		},
 		tier: 'D',
 		basis:
 			'Pennsylvania’s rate of exchange on London (McCusker, through Allen–Unger), taken for Delaware’s: both rated the Spanish dollar at 7s 6d (Robert Morris, 1782, quoted by Chalmers, History of Currency in the British Colonies, p. 18)'
@@ -936,6 +953,7 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 					...earlyAnchors(c.id, c.colony),
 					...rated,
 					...gapAnchors(c.id, c.colony, rated),
+					...wartimeAnchors(c.id),
 					...stateAnchors(c.id, c.colony)
 				]
 			};

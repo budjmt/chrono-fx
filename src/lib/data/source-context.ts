@@ -424,9 +424,38 @@ export const CONTEXT: Record<
 	'phillips-1866': {
 		group: 'fx',
 		tier: 'C',
-		tierNote: 'D for 1775–76, at par before any scale, and for 1781, five months.',
+		tierNote:
+			'D for 1775–76, at par before any scale, for Continental currency in 1781, five months, and for Maryland’s pound in 1780.',
 		context:
-			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver.'
+			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver. Also the paper pounds of Pennsylvania and Delaware in 1779 and Maryland in 1777–1780, each by its own state’s scale.'
+	},
+	'nj-acts-1784': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1777, where the state’s two scales differ most, and for 1780, five months.',
+		context:
+			'New Jersey’s paper pound, 1777–1780: the state’s own scale of January 1781 for its soldiers’ pay, paper for one in coin, month by month.'
+	},
+	'nc-records-24': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1781–82, when the paper was close to worthless, and for 1783, in new bills.',
+		context:
+			'North Carolina’s paper pound, 1777–1782: the state’s own scale of 1783, paper for one in coin, month by month. Also the rating of its new bills in 1783.'
+	},
+	'georgia-digest-1800': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1780, five months.',
+		context:
+			'Georgia’s paper pound, 1777–1780: the state’s own table of 1783 for settling debts, in paper pounds for £100 in coin, day by day.'
+	},
+	'sc-statutes-1838': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1780, five months, and for 1783.',
+		context:
+			'South Carolina’s paper pound, 1778–1780: the state’s own table of 1783 for settling debts, in paper pounds for £100 in coin, month by month. Also its rating of the Spanish dollar in 1783.'
 	},
 	'pogrebetsky-1924': {
 		group: 'fx',

@@ -664,6 +664,38 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('seven states’ paper pounds in the Revolutionary War, by their own scales (R-136)', () => {
+		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		const hard = (dollar: number) => (111.3581 * 4.5) / dollar;
+		for (const [id, year, dollar, paper, tier] of [
+			['X-NJC', 1777, 7.5, 32 / 12, 'D'], // the act of 6 January 1781
+			['X-NJC', 1779, 7.5, 260 / 12, 'C'],
+			['X-PAC', 1779, 7.5, 262.5 / 12, 'C'], // Phillips (1866), p. 207
+			['X-DEC', 1779, 7.5, 262 / 12, 'C'], // p. 208
+			['X-MDC', 1780, 7.5, 802 / 12, 'D'],
+			['X-NCC', 1778, 8, 50.75 / 12, 'C'], // the act of 1783
+			['X-NCC', 1782, 8, 800, 'D'],
+			['X-NCC', 1783, 8, 1, 'D'],
+			['X-SCC', 1778, 32.5, 43.445 / 12, 'C'], // the ordinance of 1783
+			['X-SCC', 1780, 32.5, 230.005 / 5, 'D'],
+			['X-GAC', 1779, 5, 412.134 / 12, 'C'], // the act of 1783, Georgia’s own bills
+			['X-NJC', 1776, 7.5, 1, 'D'],
+			['X-GAC', 1783, 5, 1, 'D'],
+			['X-SCC', 1783, 14 / 3, 1, 'D']
+		] as const) {
+			near(grams(id, year), hard(dollar) / paper, 1e-3);
+			expect(run(1, id, year, 'XAG', year, 'cti'), id).toMatchObject({ tier });
+		}
+		// Where the state's scale ends, or follows only Continental money, the pound has no value.
+		for (const [id, year] of [
+			['X-SCC', 1782],
+			['X-GAC', 1781],
+			['X-NJC', 1781],
+			['X-MDC', 1781]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti').ok, id).toBe(false);
+	});
+
 	it('the Halifax rating before sterling’s yearly rates begin (R-136)', () => {
 		for (const [id, year, perPound] of [
 			['X-NSC', 1760, 10 / 9],

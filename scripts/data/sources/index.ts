@@ -5501,10 +5501,71 @@ export const SOURCES: Record<string, Source> = {
 			date: '1866',
 			title:
 				'Continental paper money: historical sketches of American paper currency, second series',
-			detail: 'Appendix D, scales of depreciation, Pennsylvania, p. 207',
+			detail: 'Appendix D, scales of depreciation by state, pp. 206–209',
 			publisher: 'W. Elliot Woodward',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/continentalpaper00phil'
+		}
+	},
+	'nj-acts-1784': {
+		id: 'nj-acts-1784',
+		name: 'Acts of the General Assembly of New Jersey (1784): the scales of depreciation of 1781',
+		url: 'https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784',
+		license: 'Public domain (published 1784)',
+		ref: {
+			type: 'book',
+			author: 'New Jersey',
+			date: '1784',
+			title: 'Acts of the Council and General Assembly of the State of New-Jersey',
+			detail: 'Acts of 6 January, 22 June and 25 December 1781, pp. 160, 204 and 246–248',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784'
+		}
+	},
+	'nc-records-24': {
+		id: 'nc-records-24',
+		name: 'State Records of North Carolina, vol. 24 (1905): the scale of depreciation of 1783',
+		url: 'https://docsouth.unc.edu/csr/index.php/page/p24-485',
+		license:
+			'Public domain (laws of 1783, printed 1905); figures cited as facts from a transcription',
+		ref: {
+			type: 'book',
+			author: 'Clark, W. (Ed.)',
+			date: '1905',
+			title: 'The State Records of North Carolina, vol. 24',
+			detail: 'Laws of 1783, chapters I and IV, pp. 475 and 485',
+			container: 'Documenting the American South',
+			url: 'https://docsouth.unc.edu/csr/index.php/page/p24-485'
+		}
+	},
+	'georgia-digest-1800': {
+		id: 'georgia-digest-1800',
+		name: 'Digest of the Laws of the State of Georgia (1800): the depreciation table of 1783',
+		url: 'https://archive.org/details/digestoflawsofst1800stat',
+		license: 'Public domain (published 1800)',
+		ref: {
+			type: 'book',
+			author: 'Georgia',
+			date: '1800',
+			title: 'A digest of the laws of the state of Georgia',
+			detail: 'Act No. 275 of 17 February 1783, pp. 266–271',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/digestoflawsofst1800stat'
+		}
+	},
+	'sc-statutes-1838': {
+		id: 'sc-statutes-1838',
+		name: 'Statutes at Large of South Carolina, vol. 4 (1838): the depreciation table of 1783',
+		url: 'https://archive.org/details/statutesatlargeo04edit',
+		license: 'Public domain (published 1838)',
+		ref: {
+			type: 'book',
+			author: 'Cooper, T. (Ed.)',
+			date: '1838',
+			title: 'The statutes at large of South Carolina, vol. 4',
+			detail: 'Acts Nos. 1162 and 1185 of 1783, pp. 542–543 and 563–564',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/statutesatlargeo04edit'
 		}
 	},
 	'burdekin-weidenmier-2002': {

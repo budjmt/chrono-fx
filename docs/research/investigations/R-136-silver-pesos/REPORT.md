@@ -669,7 +669,7 @@ McCusker's rates end with the war, but the app keeps each pound to 1793. Each st
 | South Carolina | 1784–93 | 4s 8d | 107.38 g | D |
 | Georgia | 1784–93 | 5s (Morris, Jefferson; Kelly has 4s 8d) | 100.22 g | D |
 
-D where the state's paper of the 1780s may have passed below its rating. New York's, also of 1786, is said to have lost little; North Carolina's a great deal. That rests on a secondary account read only in summary, and no dated discount was found. The war years, about 1776 to 1783, stay empty: the paper collapsed, and the ratings would mislead.
+D where the state's paper of the 1780s may have passed below its rating. New York's, also of 1786, is said to have lost little; North Carolina's a great deal. That rests on a secondary account read only in summary, and no dated discount was found. The war years, about 1776 to 1783, stay empty: the paper collapsed, and the ratings would mislead. (Filled on 2026-12-28 with the paper's own value, §26.)
 
 ### Nova Scotia, Prince Edward Island and British Honduras before 1789
 
@@ -782,3 +782,51 @@ The letters found are in the user's library (`R-136/kb-kranten-1865-9/haiti-mark
 
 - **The Dominican paper of 1866:** the papers of March 1866 to March 1867 have no letter from Puerto Plata or Santo Domingo with a rate.
 - **Honduras, 1862–69:** in the months fetched (1866 to March 1867, 1868 and 1869) it appears only as a bond.
+
+## 26. Seven American states' pounds in the Revolutionary War, 1775–83 (2026-12-28)
+
+§23 left the war years empty, because the states' ratings of the dollar describe coin and the money in use was paper. After the war each state set by law what its paper had been worth in coin. Those scales give the paper's real value.
+
+### What was added
+
+Paper pounds for one in coin, the plain mean of the year's months (derived):
+
+| | In coin, g of silver | 1777 | 1778 | 1779 | 1780 | 1781 | 1782 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| New Jersey | 66.81 | 2.67 (D) | 5.0 | 21.7 | 54.4, to May (D) | empty | coin |
+| Maryland | 66.81 | 2.63 | 5.0 | 21.9 | 66.8 (D) | empty | coin |
+| Pennsylvania | 66.81 | McCusker | McCusker | 21.9 | coin | coin | coin |
+| Delaware | 66.81 | as Pennsylvania | as Pennsylvania | 21.8 | coin | coin | coin |
+| North Carolina | 62.64 | 1.86 | 4.23 | 15.7 | 94.3 | 420 (D) | 800 (D) |
+| South Carolina | 15.42 | McCusker | 3.62 | 15.1 | 46.0, to 10 May (D) | empty | empty |
+| Georgia | 100.22 | 1.71 | 5.14 | 34.3 | 115, to May (D) | empty | coin |
+
+C unless marked. All the months are in [state-scales-1777-82.csv](data/state-scales-1777-82.csv), and the code is `scripts/data/sources/state-scales.ts`.
+
+- **1775–76** (1776 for the Carolinas and Georgia) are at the old rating (D). Bullock dates the paper's fall from the middle of 1776, so 1776 may be too high.
+- **The return to coin** is D: 1782–83 for New Jersey, Maryland and Georgia, and 1783 for the Carolinas. The jump from the paper years is a change of money, not a recovery, and each note says so.
+
+### Sources
+
+- **New Jersey:** [Acts of the Council and General Assembly](https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784) (1784), pp. 160, 188, 204 and 246–248. On the page images, but for p. 204.
+- **North Carolina:** Laws of 1783, chapter IV, [State Records 24, p. 485](https://docsouth.unc.edu/csr/index.php/page/p24-485), "the only scale to determine the value of the depreciation of the paper currency of this State". A transcription, not a page image. Its 58 months from March 1777 to December 1781 agree with Phillips, who leaves out its column for 1782.
+- **South Carolina:** Ordinance 1185 of 1783, [Statutes at Large 4](https://archive.org/details/statutesatlargeo04edit), pp. 563–564. It averages a table by the prices of rice, indigo and enslaved people with a British one. On the page image.
+- **Georgia:** Act of 17 February 1783, [Digest of 1800](https://archive.org/details/digestoflawsofst1800stat), pp. 266–271, by the day. The 15th of each month is used. On the page images.
+- **Pennsylvania, Delaware and Maryland:** [Phillips](https://archive.org/details/continentalpaper00phil) (1866), Appendix D, pp. 206–208. On the page images. The original acts were not read.
+
+### Decisions
+
+- **New Jersey has two scales.** That of 6 January 1781, for soldiers' pay, also serves for taxes. That of 25 December 1781, for private debts, puts the paper at par until September 1777 and gives 1.07, 3.45, 15.9 and 64 for 1777–80 (derived, at mid-month). The first is used: it is close to Pennsylvania's and Maryland's scales, and so to the market in Philadelphia. The notes give the second. The table of 22 June 1781, which the December act repealed, is not printed in the 1784 edition.
+- **Phillips's odd New Jersey entries for early 1777** ("1.20", "1.10 or 1.9", "2.10") are not used. They may be fractions over par (a twentieth, a tenth), which would make that year 2.05.
+- **New Jersey stops in May 1780 and Maryland in 1780.** The scales are for Continental money. New Jersey's act of June 1781 applied one to debts "payable in the Current lawful Money of this State" only if made before 9 June 1780. In May 1781 Maryland's own new bills stood at 7 for one and Continental money at 280 (Phillips, p. 208).
+- **For Pennsylvania, Delaware and Maryland** the state's own bills are taken to have passed like Continental money. That is an inference, and the notes say so.
+- **South Carolina's 1777** keeps McCusker's rate. The ordinance starts in April and would give about 1.4 for the year, against McCusker's 1.14.
+- **Virginia, Pennsylvania and Delaware** have rates in coin beside their paper. Virginia's notes for 1777–81 and Pennsylvania's and Delaware's for 1780 now give the paper's mean: Virginia 2.6, 5.1, 21, 63 and 395; Pennsylvania 63; Delaware 56.6, January to July.
+- **So two states' pounds can differ by a factor of 60 or more in one year**, one in coin and one in paper. The paper pounds' notes warn of it.
+- **The mean weights the worst months.** Where the paper halved within a year, the note gives the first and last months.
+
+**Checked by the financial-history auditor** before integration. Every monthly figure matched its page. It found North Carolina's act with its column for 1782, which the first draft had shown in coin, and the parting of Continental and state money in 1780–81, for which the draft had used the Continental scale. New Jersey's acts were found after the audit and were not part of it.
+
+### Still empty
+
+New Jersey, Maryland and Georgia in 1781, and South Carolina in 1781–82: no rate for the state's own money was found.

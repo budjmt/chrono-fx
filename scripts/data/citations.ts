@@ -34,6 +34,7 @@ import {
 	POUND_SILVER_CITES,
 	PENNSYLVANIA_CITES
 } from './sources/allen-unger.js';
+import { STATE_SCALE_CITES } from './sources/state-scales.js';
 import { DINAR_DIRHAM_CITES } from './sources/mmie.js';
 import { ANCIENT_CITES } from './sources/ancient.js';
 import { ANCIENT_LINK_QUOTES, LINEAGE_CITES } from './lineage.js';
@@ -281,6 +282,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...GW_MARKET_CITES,
 		...MARKET_YEAR_CITES,
 		...PENNSYLVANIA_CITES.map((cite, i) => ({ label: `X-PAC paper money ${i}`, cite })),
+		...STATE_SCALE_CITES,
 		...NORTH_KOREA_RICE_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...CITY_CITES,
