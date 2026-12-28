@@ -48,13 +48,15 @@ const NAMES: Record<string, string> = {
 /**
  * The years each was in dispute on 1 July, by a sentence of Wikipedia's article (read on 2026-12-26):
  * Natural Earth has what was disputed in 2022, and gives no years. A dispute can be older than what
- * the sentence is about. One that is settled has a last year.
+ * the sentence is about. One that is settled has a last year. None is older than the state that has
+ * the area or the one that claims it, if the dispute began when that broke away: Moldova wasn't on
+ * the map yet when Transnistria's was shown (the user, 2026-12-27).
  */
 type Dispute = [ids: string[], years: [Year, Year | null][], article: string, quote: string];
 export const DISPUTES: Dispute[] = [
 	[
 		['B05', 'B08', 'B09'],
-		[[1947, null]],
+		[[1948, null]],
 		'Kashmir conflict',
 		'The conflict started after the partition of India in 1947'
 	],
@@ -113,7 +115,7 @@ export const DISPUTES: Dispute[] = [
 	[['B17', 'B74'], [[1914, null]], 'Ilemi Triangle', 'The dispute arose from the 1914 treaty'],
 	[
 		['C01'],
-		[[1947, null]],
+		[[1948, null]],
 		'Annexation of Junagadh',
 		'On 15 August 1947, the Nawab announced his intention to accede to Pakistan'
 	],
@@ -149,7 +151,7 @@ export const DISPUTES: Dispute[] = [
 	],
 	[
 		['B37'],
-		[[1991, null]],
+		[[1992, null]],
 		'South Ossetia',
 		"On 11 December 1990, [...] abolished South Ossetia's autonomous status"
 	],
@@ -201,7 +203,7 @@ export const DISPUTES: Dispute[] = [
 	],
 	[
 		['B36'],
-		[[1991, null]],
+		[[1992, null]],
 		'Transnistria',
 		'On 2 September 1990, the Pridnestrovian Moldavian Soviet Socialist Republic'
 	],
@@ -225,13 +227,13 @@ export const DISPUTES: Dispute[] = [
 	],
 	[
 		['B13'],
-		[[2011, null]],
+		[[2012, null]],
 		'Abyei',
 		'On 21 May 2011 [...] the Armed Forces of Sudan had seized control'
 	],
 	[
 		['B20', 'B43'],
-		[[1974, null]],
+		[[1975, null]],
 		'Northern Cyprus',
 		'Turkey to invade Cyprus and capture the northern third'
 	],
@@ -522,6 +524,19 @@ export const DETAILS: [ids: string[], note: string, article: string, quote: stri
 		'It is administered by Colombia'
 	]
 ];
+/**
+ * Disputes older than a state the note names, which had the area or the claim from the one before it:
+ * the first 1 July on which all of them were states, by CShapes. Until then the note is said to be of today.
+ */
+const NAMED: Record<string, Year> = {
+	B14: 1976, // Suriname
+	B15: 1976, // Suriname, after Guyana
+	B17: 2012, // South Sudan
+	B29: 1992, // Russia
+	B51: 1982, // Belize
+	B56: 1966, // Guyana
+	B74: 2012 // South Sudan
+};
 const WRITTEN_OUT: [RegExp, string][] = [
 	[/\bU\.K\./g, 'the United Kingdom'],
 	[/\b(?:the )?U\.S\.A\.?/g, 'the United States'],
@@ -539,6 +554,8 @@ export function contested(props: Record<string, string | number | null>): {
 	note?: string;
 	/** Whose note it is, where not Natural Earth's. */
 	by?: 'Wikipedia';
+	/** The first year in which the states it names all were states, if the dispute is older. */
+	named?: Year;
 } {
 	// Two of its names begin with a byte-order mark.
 	const clean = (s: unknown) =>
@@ -547,8 +564,10 @@ export function contested(props: Record<string, string | number | null>): {
 			.replace(/\s+/g, ' ')
 			.trim();
 	const name = NAMES[String(props.BRK_A3)] ?? clean(props.BRK_NAME ?? props.NAME);
+	const named = NAMED[String(props.BRK_A3)];
+	const since = named ? { named } : {};
 	const own = DETAILS.find(([ids]) => ids.includes(String(props.BRK_A3)));
-	if (own) return { name, note: own[1], by: 'Wikipedia' };
+	if (own) return { name, note: own[1], by: 'Wikipedia', ...since };
 	const note = WRITTEN_OUT.reduce((s, [from, to]) => s.replace(from, to), clean(props.NOTE_BRK));
-	return note ? { name, note: note.replace(/\.$/, '') } : { name };
+	return note ? { name, note: note.replace(/\.$/, ''), ...since } : { name };
 }
