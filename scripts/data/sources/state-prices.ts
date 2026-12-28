@@ -172,7 +172,7 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 const ROMANIA_NOTES: Record<number, string> = {
 	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%. The UN judged that prices rose considerably from June 1950 to September 1953, without a figure; here the two years are level.',
 	1951: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
-	1952: 'This year is taken from 1951: average pay rose 1.4% and real wages 0.3%. Sources disagree on the value of trade that year.',
+	1952: 'This year is taken from 1951: average pay rose 1.4% and real wages 0.3%. Sources disagree on the value of trade that year. The next year is taken from trade, so part of the fall in prices after this one may come from the change of method.',
 	1953: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
 	1954: 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.',
 	1955: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.',
@@ -283,9 +283,12 @@ export const EAST_GERMANY_CPI: Record<number, number> = {
 
 const DD_JOIN =
 	'Germany’s statistics office says the country’s old price indices can’t be compared or joined. They are joined here at 1980 all the same, so treat comparisons across it as rough.';
+/** Heske's price index of what households bought: 107.0 in 1980, 1970 = 100 (p. 185). */
+const DD_HESKE =
+	'A later reckoning by Gerhard Heske has prices rising 7% from 1970 to 1980, where these official ones hardly move.';
 export const eastGermanyNote = (y: number): string =>
 	y <= 1980
-		? `${STATE_PRICES_NOTE} ${DD_JOIN}`
+		? [STATE_PRICES_NOTE, y > 1970 ? DD_HESKE : undefined, DD_JOIN].filter(Boolean).join(' ')
 		: [
 				'Prices paid by four-person households of workers and employees with middle incomes, with dearer new goods counted.',
 				y === 1990

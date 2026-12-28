@@ -1,5 +1,5 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
-import { book, doc } from '../cite.js';
+import { book, doc, read } from '../cite.js';
 import {
 	AU_NOTE,
 	AU_PRICES,
@@ -713,6 +713,14 @@ export const CPI_RATES_CITES = [
 			'November 100,7',
 			'Dezember 101,9'
 		])
+	},
+	{
+		label: 'CPI DD 1970–1980, a later reckoning',
+		cite: read(
+			'Heske, G. (2005). Bruttoinlandsprodukt, Verbrauch und Erwerbstätigkeit in Ostdeutschland 1970–2000. Historical Social Research, Supplement 17, p. 185',
+			'https://www.ssoar.info/ssoar/bitstream/document/28588/1/ssoar-hsrsupp-2005-no_17-heske-bruttoinlandsprodukt.pdf',
+			'Private Haushalte 100 105,6 107,0 114,7 125,4'
+		)
 	},
 	{
 		label: 'CPI DD, indices not comparable (Statistisches Bundesamt)',

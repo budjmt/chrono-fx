@@ -1259,7 +1259,7 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
 **Saint Helena 2012–23, integrated 2026-12-25 by Claude Code** (commit `R-008, R-021: Eritrea's nakfa…`), as the user decided, though the government's site has no terms for or against reuse: yearly means of its four quarters, B, joined to the UN's run at 2011
 (1996–2023's changes match the workbook's own yearly rates within 0.05 points). 2024 and 2025 are left out: the index changed from retail to consumer prices in Q3 2024. Letter 2 ([OUTREACH](OUTREACH.md)) is now a courtesy. **Status:** `blocked`, for the Falklands and East Germany.
 
-**East Germany searched again, 2026-12-28, Claude Code** (commit `R-021: …`): no data changed. No yearly household index for 1981–84 was found, and none for January to April 1990.
+**East Germany searched again, 2026-12-28, Claude Code** (commit `R-021: …`): no figure changed. No yearly household index for 1981–84 was found, and none for January to April 1990.
 
 - **Heske 2005 found and read** (the unread lead above): [_Historical Social Research_, supplement 17](https://www.ssoar.info/ssoar/bitstream/document/28588/1/ssoar-hsrsupp-2005-no_17-heske-bruttoinlandsprodukt.pdf). Its price index of private households' consumption (p. 185, read on the page image) has five years only:
 
@@ -1269,7 +1269,7 @@ note prints its yearly changes (figure 1, p. 3), chained here for 2006–09 and 
 | The app                                         | 101  | 99   | 100  | 107.1 | 112.3 |
 
 - **1980–85 agrees** (7.2% and 7.1%), so the level on both sides of the gap is sound, and the app's straight line between them (D) stays the best estimate.
-- **1970–80 doesn't, a decision for the user:** the app uses official list prices, down 1%, where Heske has a rise of 7%. He says the published indices stayed "nahezu konstant" (almost constant) while real prices rose, in part considerably (p. 180). Recommended: keep the series, and add Heske's 7% to its note.
+- **1970–80 doesn't:** the app uses official list prices, down 1%, where Heske has a rise of 7%. He says the published indices stayed "nahezu konstant" (almost constant) while real prices rose, in part considerably (p. 180). The official series is kept and Heske's 7% is in its note, as the user settled such cases before (Claude Code, 2026-12-28).
 - **1981–84 can't be worked out:** Heske's real consumption by year (p. 230) is in euros of 1995. Retail sales in marks (_Statistisches Jahrbuch der DDR 1990_, [p. 269](https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1990/pdf/514402644_0292.pdf)) divided by it fall 0.6% from 1980 to 1985, where prices rose 7%. So the two don't fit together.
 - **The best lead for 1981–84:** Statistisches Bundesamt, Sonderreihe, Heft 33, _Entstehung und Verwendung des Bruttoinlandsprodukts 1970 bis 1989_, private consumption at current prices, table on p. 138: [PDF](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001008/Heft_33.pdf)
   (address from a search result; the site answered 403 to its robots.txt, so it wasn't opened). It would need a volume in marks of a fixed year to give prices, so it may not be enough alone.
