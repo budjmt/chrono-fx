@@ -9,6 +9,7 @@
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
 	import { setApart } from '#lib/domain/stripe-colours.js';
+	import { withAround, type Within } from './within.js';
 	import {
 		areasAt,
 		byEntry,
@@ -349,15 +350,26 @@
 					.filter((ref) => !users.has(ref))
 	);
 	const reach = $derived(new Map(used.map(([c, areas]) => [c, areas.length])));
-	const painted = $derived(
-		[...users].flatMap(([ref, all]): Painted[] => {
-			const { shown, approximate } = shownIn(ref, all, (c) => reach.get(c) ?? 0);
-			const colours = setApart(shown.map((u) => colourOf(u.currency))).map(css);
-			const blank = approximate && all.some((u) => allOver.has(u.currency));
-			return (byRef.get(ref) ?? []).map((shape) => ({ shape, colours, approximate, blank }));
-		})
-	);
-	const standsIn = (p: Painted) => p.approximate && p.shape.ref.startsWith('t:');
+	const standsIn = (p: { approximate: boolean; shape: Shape }) =>
+		p.approximate && p.shape.ref.startsWith('t:');
+	const painted = $derived.by((): Painted[] => {
+		const all = [...users].flatMap(([ref, of]): Within<Currency>[] => {
+			const { shown, approximate } = shownIn(ref, of, (c) => reach.get(c) ?? 0);
+			const blank = approximate && of.some((u) => allOver.has(u.currency));
+			const who = shown.map((u) => u.currency);
+			return (byRef.get(ref) ?? []).map((shape) => ({ shape, who, approximate, blank }));
+		});
+		return withAround(all, standsIn).map(({ shape, who, ground, approximate, blank }) => {
+			const colours = setApart([...(ground ? [ground] : []), ...who].map(colourOf)).map(css);
+			return {
+				shape,
+				colours: ground ? colours.slice(1) : colours,
+				approximate,
+				blank,
+				...(ground && { ground: colours[0]! })
+			};
+		});
+	});
 	const layered = $derived(
 		[
 			...painted,
@@ -676,7 +688,7 @@
 								)}
 								<small>
 									{s.props.note ?? 'listed as disputed, without details'}
-									<span class="by">(Natural Earth, 2022)</span>
+									<span class="by">({s.props.by ?? 'Natural Earth, 2022'})</span>
 								</small>
 							</p>
 						{/each}
@@ -951,8 +963,9 @@
 							{/snippet}
 							<p>
 								Colours show which money was used, not whose land it is, nor where every coin went.
-								Dots: somewhere within these borders, often today’s, as those of the time aren’t
-								known. Dashes: in dispute that year, whatever its colour.
+								Dots: somewhere within these borders, on the colour of any money used all over them;
+								often today’s, as those of the time aren’t known. Dashes: in dispute that year,
+								whatever its colour.
 							</p>
 							<p>
 								Where several currencies were in use, bands show them, or dots of several colours:

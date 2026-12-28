@@ -21,6 +21,8 @@ export interface Painted {
 	colours: string[];
 	/** Used somewhere within these borders, which are of today or of another year: dotted. */
 	approximate: boolean;
+	/** Under the dots: the colour of what is used all over it (`within.ts`). */
+	ground?: string;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
 }
@@ -607,7 +609,7 @@ export function* drawing(
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
 	for (const painted of scene.painted) {
-		const { shape, colours: fills, approximate, blank } = painted;
+		const { shape, colours: fills, approximate, blank, ground } = painted;
 		if (!seen(shape)) continue;
 		const path = outlineOf(shape);
 		if (m && (blank || fills.length)) {
@@ -621,11 +623,11 @@ export function* drawing(
 		}
 		// Dotted over the land, not over the colour of a larger area around it.
 		if (blank || approximate) {
-			ctx.fillStyle = colours.land;
+			ctx.fillStyle = ground ?? colours.land;
 			ctx.fill(path);
 		}
 		if (!fills.length) continue;
-		if (approximate) {
+		if (approximate && !ground) {
 			ctx.globalAlpha = BETWEEN / fills.length;
 			for (const colour of fills) {
 				ctx.fillStyle = colour;
@@ -807,13 +809,13 @@ export function drawMarks(
 			ctx.fill();
 		});
 	};
-	for (const { shape, colours: fills, approximate } of scene.painted) {
+	for (const { shape, colours: fills, approximate, ground } of scene.painted) {
 		const at = fills.length && isDot(shape, projection) && middle(shape);
 		if (!at) continue;
 		if (approximate) {
-			shared(at, DOT, [colours.land]);
+			shared(at, DOT, [ground ?? colours.land]);
 			ctx.globalAlpha = BETWEEN;
-			shared(at, DOT, fills);
+			if (!ground) shared(at, DOT, fills);
 			ctx.globalAlpha = 1;
 		}
 		shared(at, approximate ? DOT / 2 : DOT, fills);

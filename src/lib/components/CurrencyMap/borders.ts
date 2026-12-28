@@ -49,6 +49,8 @@ export interface BorderProps {
 	/** A disputed area's name, and who administers and claims it (scripts/data/map-contested.ts). */
 	name?: string;
 	note?: string;
+	/** Whose note it is, where not Natural Earth's. */
+	by?: string;
 }
 
 /**
