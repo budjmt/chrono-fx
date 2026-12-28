@@ -710,7 +710,10 @@ export const RENAMED_SINCE: Record<string, Named> = {
 
 /** Names of Cliopatria's that the app doesn't use as they are. */
 export const POLITY_NAMES: Record<string, string> = {
-	'Omani Slave Coast': 'Omani coast of East Africa'
+	'Omani Slave Coast': 'Omani coast of East Africa',
+	// By their Korean and Chinese names, as both countries claim their history (the user, 2026-12-28)
+	Balhae: 'Balhae (Bohai)',
+	Goguryeo: 'Goguryeo (Gaogouli)'
 };
 
 /** Where the areas of map-regions.ts that nothing else in the data supports come from. */

@@ -4713,3 +4713,15 @@ All dotted unless said. Armenia and Makuria, found here too, are as the section 
 - **Notes for the Xiongnu, Uyghurs, Kazakhs, Oirats, Dzungars and Kimek-Kipchaks:** the evidence is of trade across their borders, or of later times. The Dzungars minted copper at Yarkand.
 
 **How it was built.** Without CShapes, the Newberry atlas and the ice, which this session couldn't reach. The builder was run on Cliopatria and Natural Earth, with the other borders read back from the committed files. Before the change it gave the committed areas and timeline exactly for every currency changed here; only those currencies' entries were then replaced. A full `pnpm data:map` should give the same files.
+
+## Silk and rice in Balhae (2026-12-28, R-166)
+
+Balhae (Chinese: Bohai, 渤海; Russian: Бохай) lay in parts of today's China, North Korea and Russia. Korean and Chinese historians each place it in their own country's history; the map takes no side, and names it “Balhae (Bohai)” (the user, 2026-12-28). So it is with “Goguryeo (Gaogouli)”. The user asked for commodity money for it.
+
+Two currencies already in the app are drawn there, dotted, in 705–925, the years of Cliopatria's borders: rice `X-XRI` and silk `X-XSK`.
+
+- **What served as money:** rice, cloth including silk, and the furs of wild and domestic animals. Barter prevailed. Coins of China and Japan were known, but few are found: nine kaiyuan tongbao, a wadō kaichin and a coin of Northern Zhou in north-east China. By [Ivliev 2024](https://ildtistu.elpub.ru/jour/article/download/226/223), pp. 48 and 60–61, after Liu Xiaodong, _Research on Bohai Culture_ (2006), in Russian and read through a page-fetching tool.
+- **Its own goods:** the cloth of Xianzhou, the silk floss of Wozhou, the silk of Longzhou and the rice of Lucheng are among those most prized ("顯州之布，沃州之綿，龍州之紬 … 廬城之稻", [New Book of Tang, chapter 219](https://ctext.org/wiki.pl?if=en&chapter=264075), from a search extract). It says that they were prized, not that they were money.
+- **Disputed:** a Korean history has millet and cloth as the main money, and perhaps coins; Wei Guozhong treats the question as open ([Wei 1986](https://r.cnki.net/kcms/detail/detail.aspx?dbcode=WWBJ&dbname=WWBJTOTAL&filename=XXTS198601022&v=), from a search extract of its abstract). So grain may have been millet more than rice.
+- **Values:** the bolt's are Tang China's, for 725–838. No price from Balhae was found.
+- **Not shown:** Chinese cash, as too few coins are found; hemp cloth and furs, which aren't in the catalogue (the [report](incoming/2026-12-27-R-166-money-in-blank-states.md), section 11).

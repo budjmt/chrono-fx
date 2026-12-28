@@ -17,7 +17,7 @@ Baseline: revision `5a424d7`. "Blank" means a Cliopatria state with no currency 
 
 No page images were read, so check every quotation and figure before it goes into a `cite`. Wikipedia is used where its own sources (Hartill, Thierry, Gabel) were not opened. No conversion values are proposed.
 
-**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and three notes of section 10 are proposed, not applied.
+**Applied on 2026-12-27:** the areas marked `reuse` in the table, but for Bengal's cowries, and notes on fourteen states without coins ([what and why](../m0-data-sources.md#known-money-third-round-and-states-without-coins-2026-12-27-r-166)). No new currency is in the app yet. **Corrected on 2026-12-28:** the Bahmani tanka was filed under `X-IND`, which is Delhi's billon; it is `X-INT`, Delhi's silver tanka. The two areas of section 8, the four of section 9 and the eight areas and two notes of section 10 are proposed, not applied. Balhae's silk and rice (section 11) are on the map.
 
 **Settled in the app since (commit `0aeff13`):** the Bukharan tanga is in as `X-XSH`, with values from Davidovich's own UNESCO chapter; Armenia and Makuria are in with that commit's years, which replace the ones proposed here. Novgorod's denga (`X-NVD`, with a fineness) and silver by weight in Lan Xang are in too, by `9835b8e` and `e7b0b77`. Those rows are gone from the table.
 
@@ -548,7 +548,7 @@ _Proposal:_ `XAG` on `h:Cambodia` 1440–1594 and a new Cambodian fuang 1595–1
 
 | State | Years | What to say | Source |
 | --- | --- | --- | --- |
-| Balhae | 705–925 | Barter prevailed, with grain, cloth and furs for money. Chinese coins were known but little used | [Ivliev 2024](https://ildtistu.elpub.ru/jour/article/download/226/223), pp. 48, 60 [P] |
+| Balhae (**now silk and rice instead: section 11**) | 705–925 | Barter prevailed, with grain, cloth and furs for money. Chinese coins were known but little used | [Ivliev 2024](https://ildtistu.elpub.ru/jour/article/download/226/223), pp. 48, 60 [P] |
 | Kazakh Khanate | 1700–1847 | On the steppe a sheep was the measure of price | [e-history.kz](https://e-history.kz/en/history-of-kazakhstan/show/9568) [S]. Its southern towns did have coins, so say "on the steppe" |
 | Rashtrakutas | 755–939 | Not known to have struck coins | [IGNOU](https://www.egyankosh.ac.in/bitstream/123456789/67717/1/Block-3.pdf) [S] |
 
@@ -559,7 +559,30 @@ _Proposal:_ `XAG` on `h:Cambodia` 1440–1594 and a new Cambodian fuang 1595–1
 
 They sold horses for silk: 50,000 in 553 alone, for several hundred thousand bolts ([Stark 2016](https://hunnic-turkic.blogspot.com/2021/08/turk-khaganate-encyclopedia-of-empire.html) [S], a copy). That is trade across the border and tribute. Nothing found says that they paid each other in silk.
 
-## 11. Open
+## 11. Eighth pass (2026-12-28): commodity money for Balhae
+
+**Applied:** silk `X-XSK` and rice `X-XRI`, dotted, 705–925 ([evidence](../m0-data-sources.md#silk-and-rice-in-balhae-2026-12-28-r-166)). They take the place of the note proposed for Balhae in section 10, as the map shows a note only where no currency is drawn.
+
+Two more would be new currencies. Both need a catalogue build, which needs Wikimedia, and that is blocked here.
+
+### Hemp cloth: the better of the two
+
+- Cloth was among Balhae's money (Ivliev, p. 60 [P]), and the cloth of Xianzhou among its prized goods.
+- **It would serve far more than Balhae:** Korea before the Goryeo (section 7), Goryeo to the ban of 997, Japan, and the Tang beside silk. One currency, "Hemp cloth (bolt)", could take in the Korean one proposed in section 7.
+- **Unit:** a _duan_ of 6 _zhang_, about 18.7 m, against silk's bolt of 4 _zhang_, about 12 m ([Sheng 2013](https://hmcwordpress.humanities.mcmaster.ca/humpages/wp-content/uploads/2022/11/Determining-the-value-of-textiles.pdf), p. 183 [P]).
+- **Value, by the Tang's tax only:** those who paid in hemp gave a fifth more than in silk (Sheng, p. 184 [P]). A second source has 5 feet of cloth for 4 of silk ([Sina, on the Kaiyuan rules](https://k.sina.cn/article_6418249748_17e8eb814001004ivz.html?from=history) [S]). So a foot of hemp was 0.8 of a foot of silk, and a duan of 60 feet 1.2 bolts of silk (derived).
+- **Against that:** in 484, in the south, silk was worth more than twice as much as hemp (Sheng, p. 184, n. 36 [P]). A tax rate isn't a market price. No price in coins for hemp under the Tang was found, so tier E at best.
+
+### Furs: no value found
+
+- Furs of wild and domestic animals served as money (Ivliev, p. 60 [P]). The source names no animal and gives no rate.
+- Sable is the one with numbers, but as gifts: 300 skins to Japan in 727, and 1,000 to the Tang in 738 ([CASS](http://hrc.cssn.cn/xsdt/qycg/202207/t20220727_5420546.shtml) [S], which corrects "leopard" in the text to "sable").
+- In 872, by one account, the Japanese court paid 400,000 coins in trade with an embassy ([Heilongjiang gazetteer](https://www.hljszw.org.cn/home/book/info/get_id/110414.html) [S]). What it bought, and how many skins, isn't said, so no price follows.
+- A 2026 article on Balhae's sable trade may have one: Liu Yan, _Lantai World_ 641, pp. 137–141 ([abstract](https://shij.cbpt.cnki.net/portal/journal/portal/client/paper/df78db1df5fa32acd2d63cacc1dbc663) [S]). Not read.
+
+_Proposal:_ add hemp cloth, for the places above, and leave furs in the notes until a price turns up.
+
+## 12. Open
 
 1. Dated finds for spade and knife money by state. Kakinuma (section 9) gives periods, not years. Hartill, _Cast Chinese Coins_ (2005), and Thierry (1997) are the sources behind the web pages.
 2. Wicks's book: read in extracts for pp. 28–65, 96–168 and 198–199 (the earlier note that the copy was cut off was wrong). Bengal and Arakan (pp. 66–110) followed in the fourth pass. Still unread: Lan Na, Funan and Champa (pp. 204–218, past the end of the open copy). Page numbers come from running headers, so check them.

@@ -688,6 +688,8 @@ export const ALSO: Record<
 	// Rice and silk ("Rice and silk" there). Under the Tang silk went beside coins, which lead.
 	'X-XRI': [
 		['h:Asuka Japan', 540, 707, true],
+		// With cloth and furs, where barter prevailed ("Silk and rice in Balhae" there)
+		['h:Balhae (Bohai)', 705, 925, true],
 		['h:Goryeo', 942, 995],
 		['h:Heian Japan', 1001, 1149],
 		// With cloth, until coins lasted from 1633
@@ -702,6 +704,8 @@ export const ALSO: Record<
 		// At Turfan and Dunhuang, beside rugs and cotton, then grain
 		['h:Rouran Khaganate', 460, 488, true],
 		['h:Tang Dynasty', 618, 906, true],
+		// With rice, other cloth and furs, as above
+		['h:Balhae (Bohai)', 705, 925, true],
 		// For larger prices, beside salt, as the Man Shu saw it in about 864
 		['h:Nanzhao', 850, 864, true],
 		['h:Tibetan Empire', 800, 848, true],

@@ -565,6 +565,10 @@ it('has rice and silk where coins were missing', () => {
 	// Beside the coins that lead
 	expect(refs('X-CNW', 750)).toContain('h:Tang Dynasty');
 	expect(rough('X-XSK', 750)).toBe(true);
+	// Balhae's money was rice, cloth and furs, and it had few coins
+	for (const id of ['X-XRI', 'X-XSK'])
+		expect(areasAt(map, id, 800)).toContainEqual(['h:Balhae (Bohai)', 705, 925, 1]);
+	expect(refs('X-CNW', 800)).not.toContain('h:Balhae (Bohai)');
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {
