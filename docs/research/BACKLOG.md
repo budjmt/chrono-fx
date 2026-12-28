@@ -1133,7 +1133,7 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
 **1952 filled, 2026-12-28, Claude Code** (commit `R-020: Romania's prices in 1952`): at D, from pay over real wages, 1.1% above 1951. Evidence: m0-data-sources.md, "Romania's prices, 1950–53". This replaces the empty 1952 above.
 
 - **New source, open to read:** [_Revista de Statistică_](https://archive.org/details/revista-de-statistica-iulie-decembrie-1963-xii-7-12), the statistics office's journal, 1961–85 with a few gaps, put on the Internet Archive in September 2026. February 1961, p. 52, has real wages for 1951–58. The text of every volume there was searched for prices and real wages in 1948, 1949 and 1952.
-- **For the user to decide:** pay over real wages would also put 1953 and 1954 11% and 13% higher than the app has them. Recommended: keep them, as the UN's 15% rise in 1955 is about retail prices.
+- **1953 and 1954 kept for now** (the user, 2026-12-28): pay over real wages would put them 11% and 13% higher, but the UN's 15% rise in 1955 is about retail prices. Reopen if a retail price index turns up.
 - **Still open:** 1948–49. Gross pay is known (293 and 335 lei, against 366 in 1950); a real wage index or a price index is missing.
 - **Would settle it (for a person to fetch):**
   - the 1966 book, pp. 284–285 (no scan found);
