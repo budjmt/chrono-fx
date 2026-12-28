@@ -244,7 +244,7 @@ A pound of bread rose from about 10 roubles at the start of 1920 to 100 five mon
 | Name | Tuvan akşa |
 | Aliases | aksha, акша, Tuvan rouble, Tuvan People's Republic, Tannu Tuva |
 | Issuer | RU |
-| Years | 1935–1944 (exchange January to May 1945) |
+| Years | 1936–1944 (exchange January to May 1945) |
 | Sub-units | 100 kopecks (kopejek) |
 | Economy | its own; no prices found |
 | Symbol | "AKŞA", in full: the 10-akşa note of 1940, "TЬBA ARAT RESPUBLIK … ON AKŞA", photographed by the National Museum of Tuva, in Kharunova & Kharunov 2019, p. 216 (image, `D2/tuva9.png`). Round 2 |
@@ -253,7 +253,7 @@ A pound of bread rose from about 10 roubles at the start of 1920 to 100 five mon
 
 | Date | Value | Tier | Source | Read |
 | - | - | - | - | - |
-| 1935 (mid) – 1936 | 1 | B | Kharunova & Kharunov 2019, p. 215 | text |
+| 1936-01-01 | 1 | B | Mikhailov, *Советский коллекционер* 11, pp. 131–134; Kharunova & Kharunov 2019, p. 215 | web text; text |
 | to 1944, undated | about 1.33 | D | hisdoc.ru; sachev.ru has "1, 3" | web text |
 | 1944-11-18 (in force 1945-01-01) | 3.5 | B | Kharunova & Kharunov, p. 218; decree no. 1597 as quoted by TIGPI | text |
 
@@ -263,7 +263,7 @@ Sachev also mentions a Soviet reference rate of 30 kopecks to the akşa. Nothing
 
 ### Links
 
-- Soviet rouble (`X-SUB`) → `X-XTU`: 1935–36, 1 to 1. Stamped Soviet notes had served from the winter of 1933–34. Dates differ: mid-1935 (Kharunova & Kharunov) or 1936-01-01 (hisdoc, sachev, old.kntuva.ru).
+- Soviet rouble (`X-SUB`) → `X-XTU`: 1936-01-01, 1 to 1. Stamped Soviet notes had served from the winter of 1933–34. Dates differ: mid-1935 (Kharunova & Kharunov) or 1936-01-01 (hisdoc, sachev, old.kntuva.ru). **Settled 2026-12-28 for 1936-01-01:** N. Mikhailov, citing the Tuvan state archive (fond 102), dates the reform to that day and gives the exchange as one stamped rouble to one akşa. Read as a [web transcription](https://bonistika.net/library/article/show/609/ru), not a page image. He also has the notes of 1940 issued from 1 March 1941, and the exchange for roubles running from 1 January to 1 May 1945, without its rate.
 - `X-XTU` → `X-SUB`: 1945-01-01, 1 akşa = 3.5 roubles (0.2857 old units per new, **derived**). The decree is of 1944-11-18.
 
 **Before the akşa.** The budget was kept in lan to September 1925 (1 lan = 1 rouble 43 kopecks in Soviet silver), in Mongolian tugriks to September 1927 (1 tugrik = 1 Soviet rouble), then in Soviet roubles to 1936 (p. 210). The overprinted Russian notes of 1924 were not accepted by the population (p. 212). They need no entry.

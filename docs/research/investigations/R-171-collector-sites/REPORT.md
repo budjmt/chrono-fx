@@ -6,7 +6,7 @@ Researched by: Claude Code (Claude Opus 5.6).
 The user asked two things: which currencies the collectors' sites have and the catalogue lacks, and which the catalogue has and they lack.
 Everything below is a lead. Baseline: the catalogue as committed at `9fca2951`. The sites' names and dates are theirs and were not checked against primary sources, except where a second site or Wikipedia is named.
 
-**Later the same day** the twelve currencies of table 1 were researched: see [HANDOFF.md](HANDOFF.md). It corrects some of the sites' leads below. The budju is 24 messoons, not 48, which is the double budju. The akşa began to circulate in 1935 or 1936.
+**Later the same day** the twelve currencies of table 1 were researched: see [HANDOFF.md](HANDOFF.md). It corrects some of the sites' leads below. The budju is 24 messoons, not 48, which is the double budju. The akşa replaced stamped Soviet notes on 1 January 1936.
 The livre lasted on Réunion to 1839. The first North Vietnamese đồng went into the second at 10, not 100. Riau's 14.7 was only the basic rate.
 
 **On 2026-12-28** all twelve were added to the catalogue, as fourteen entries and a longer Yemeni rial.

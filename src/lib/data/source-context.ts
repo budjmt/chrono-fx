@@ -3773,7 +3773,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Tuvan akşa in Soviet roubles: at par when it was issued in 1935, and 3.5 when it was exchanged in 1945.'
+			'The Tuvan akşa in Soviet roubles: at par when it was issued, and 3.5 when it was exchanged in 1945.'
 	},
 	'azerbaijan-baku-1920': {
 		group: 'fx',

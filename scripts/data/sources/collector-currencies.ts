@@ -640,6 +640,15 @@ export const TUVA_PAR = tuva(215, [
 	'были пущены в оборот одновременно в середине 1935 г.',
 	'в соотношении 1:1 по отношению к советскому рублю'
 ]);
+/** The reform's date, from the Tuvan state archive (fond 102). */
+export const TUVA_REFORM = read(
+	'Михайлов Н. О денежном обращении в Тувинской Народной Республике. Советский коллекционер, вып. 11, pp. 131–134 (web transcription)',
+	'https://bonistika.net/library/article/show/609/ru',
+	[
+		'1 января 1936 г. в республике была проведена денежная реформа.',
+		'Обмен производился по курсу: 1 штемпелеванный рубль равен 1 акша.'
+	]
+);
 export const TUVA_END = tuva(
 	218,
 	'в первой половине 1945 г. заменена на советские рубли по курсу 1 акша на 3 руб. 50 коп.'
@@ -648,12 +657,12 @@ const ROUBLE_ONLY =
 	'It converts to the Soviet rouble only: the rouble’s own rate to the dollar was nominal in these years, so the app gives none.';
 const TUVA: Point[] = [
 	{
-		years: [1935, 1936],
+		years: [1936, 1936],
 		value: 1,
 		tier: 'B',
 		source: 'kharunova-2019',
-		how: `One Soviet rouble, the rate set when the coins and notes came out in mid-1935. ${ROUBLE_ONLY}`,
-		cites: [TUVA_PAR]
+		how: `One Soviet rouble: the reform of 1 January 1936 exchanged stamped Soviet notes for akşa at par. Another account has the notes in use from mid-1935. ${ROUBLE_ONLY}`,
+		cites: [TUVA_REFORM, TUVA_PAR]
 	},
 	{
 		years: [1937, 1943],
@@ -662,7 +671,7 @@ const TUVA: Point[] = [
 		high: 1,
 		tier: 'D',
 		source: 'kharunova-2019',
-		how: `Held at the rate of 1935, one Soviet rouble, as no dated change was found. Two web pages give 1.33 roubles, without a year. ${ROUBLE_ONLY}`,
+		how: `Held at the rate of 1936, one Soviet rouble, as no dated change was found. Two web pages give 1.33 roubles, without a year. ${ROUBLE_ONLY}`,
 		cites: [
 			TUVA_PAR,
 			read(
@@ -1313,7 +1322,7 @@ export const COLLECTOR_CURRENCIES: Currency[] = [
 			'Kyzyl'
 		],
 		region: 'asia',
-		years: [1935, 1944],
+		years: [1936, 1944],
 		wiki: 'Tuvan akşa'
 	}),
 	entry({

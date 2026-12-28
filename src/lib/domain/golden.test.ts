@@ -3122,7 +3122,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-MUL', 1785, 'X-XSD', 10, 'B'],
 			['X-MUL', 1796, 'X-XSD', 1000, 'D'], // the Revolution's paper
 			['X-MUL', 1810, 'X-XSD', 10, 'B'],
-			['X-XTU', 1935, 'X-SUB', 1, 'B'],
+			['X-XTU', 1936, 'X-SUB', 1, 'B'],
 			['X-XTU', 1944, 'X-SUB', 1 / 3.5, 'B'],
 			['X-IDK', 1963, 'USD', 3.06, 'A'],
 			['X-AZR', 1920, 'GBP', 965, 'E'], // January and February, on the Baku exchange
