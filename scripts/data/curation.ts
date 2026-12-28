@@ -4042,10 +4042,23 @@ export const FX_PEGS: Peg[] = [
 	{
 		id: 'X-VNQ',
 		to: 'X-ICP',
-		ratio: 7.5,
-		years: [1900, 1902],
+		ratio: 8,
+		years: [1900, 1900],
 		tier: 'D',
-		note: 'Derived from 7½ strings to the piastre in Annam, between the 8 of 1899 and the 7 of the next years. No rate for Annam dated in these years was found. Tonkin had 6 in 1900 and 5 in 1901.',
+		note: 'Derived from 8 strings to the piastre, the rate of 1899. A handbook of 1900 has 8 to 10 in the village markets of Annam, and 7 to 9 for Indochina as a whole. Tonkin had 6.',
+		cite: read(
+			'Nicolas, P. (1900). Notices sur l’Indo-Chine, p. 184',
+			'https://archive.org/details/noticessurlindoc00nico_0/page/n221',
+			'Suivant les cours des marchés de villages, la piastre vaut de 8 à 10 ligatures'
+		)
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: 7.5,
+		years: [1901, 1902],
+		tier: 'D',
+		note: 'Derived from 7½ strings to the piastre in Annam, between the 8 of 1900 and the 7 of the next years. No rate for Annam dated in these years was found. Tonkin had 5 in 1901.',
 		cite: read(
 			'Baffeleuf, A. (1910). Les impôts en Annam. Paris, p. 17',
 			'https://archive.org/details/IA41552425_0031/page/n22',
@@ -5029,7 +5042,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1918, 1919],
 		// D like the ruble's own (X-RUE), whose collapse it shares (R-007).
 		tier: 'D',
-		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin. The ruble was collapsing: 20 paper rubles bought a gold one in late 1918, and 523 a year later. Khiva’s paper may have been worth more than Russia’s, as Bukhara’s was, but no rate for it was found.',
+		note: 'Derived from the khanate’s own notes, which gave their value in both units: 500 tenga, 100 rubles. This is the paper tenga, not the silver coin. The ruble was collapsing: 20 paper rubles bought a gold one in late 1918, and 523 a year later. The notes began only in the autumn of 1918, while silver tenga were still struck. No market rate for them was found.',
 		cite: read(
 			'Богословская, И. и Голендер, Б. (2009). Хорезмийские шелковые деньги, San’at 2009/4',
 			'https://sanat.orexca.com/2009-rus/2009-4-2/bogoslovskaya_golender/',
@@ -5043,7 +5056,7 @@ export const FX_PEGS: Peg[] = [
 		years: [1920, 1920],
 		// D like the ruble's own, as in 1918–19.
 		tier: 'D',
-		note: 'Derived from 5 tenga to the ruble, as on the khanate’s copper coins of 1919: 3 rubles, 15 tenga. The issues went on in 1920, in rubles, and the khanate fell in February. The ruble lost most of its value in the year, and Khiva’s paper may have kept more of its own, as Bukhara’s did.',
+		note: 'Derived from 5 tenga to the ruble, as on the khanate’s copper coins of 1919: 3 rubles, 15 tenga. The issues went on in 1920, in rubles, and the khanate fell in February. The ruble lost most of its value in the year, and no market rate for Khiva’s paper was found. By the rates for other notes in the region, it may have been worth from half to six times this.',
 		cite: read(
 			'Юровский, Л. Н. (1928). Денежная политика советской власти (1917–1927), p. 173',
 			'https://archive.org/details/jurovskijlndenezhnajapolitikasovetskoj8',
