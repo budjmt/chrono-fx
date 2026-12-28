@@ -2006,3 +2006,22 @@ A [note of April 1890](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9312687/) [S
 ### Nothing found
 
 Mughal India (the _Ain-i Akbari_ lists prices of animals, but only modern pages came up), medieval Italy, and Japan apart from one breeding cow at 2,750 _monme_ of silver, which was famous for its price.
+
+## 38. Thirty-second pass (2026-12-28): Poland and Russia, and where the long series are
+
+| When and where | Animal | Price | Silver (derived) |
+| --- | --- | --- | --- |
+| Kraków, 1369–72 | ox | [48–73 _grosze_](https://wielkahistoria.pl/ceny-w-czasach-kazimierza-wielkiego-sredniowiecze-xiv-wiek/) [S] | 71–108 g |
+| Kraków, 1412 | ram; ox | [5; 44 _grosze_](https://genealogia.okiem.pl/artykul/35041/sila-nabywcza-wartosc-pieniadza-polskiego) [S] | 7 g; 61 g |
+| Poland, 1505–50 | ox | [1.7–5.95 _złote_](https://histmag.org/Ile-to-kosztowalo-w-Polsce-Jagiellonow-29569) [P], after Rybarski | 39–137 g |
+| A Russian monastery, 16th–17th centuries | sheep | [20–60 _dengi_](http://moscowstate.ru/osobennosti-fiksatsii-prodazhi-i-pokupki-skota-i-loshadej-v-prihodnyh-i-rashodnyh-knigah-kirillo-novoezerskogo-monastyrya-xvi-xvii-vv/) [S], eight cases | 5–14 g |
+
+- **Cheap sheep in the east:** the Kraków ram and the lower Russian prices are just under the usual 8–45 g.
+- The full series for Poland are in Pelc (Kraków, 1369–1600) and Hoszowski (Lwów); for Russia, in Mankov (16th century) and Hellie (17th).
+
+**England, 1582–1867: still nothing by the head.** [Clark's price history](https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Agprice.pdf) [P] has beef and mutton by the pound from 1550, and warns that the animals grew, which is why he leaves prices of whole animals out. That is the same limit this method has.
+
+**Spreadsheets to open by hand.** The tool can't read them, and none says whether it has livestock:
+
+- [Davis's list](https://gpih.ucdavis.edu/Datafilelist.htm) [P]: Maryland 1675–1776, Massachusetts 1630–1883, Moscow 1553–1851, Istanbul 1469–1914, Spain 1351–1800, Peru 1627–1822 and India 1595–1930 are the likeliest. No terms of use are stated on its front page.
+- Allen and Unger's database: an [extract of 109,049 prices](https://whatitcostbackthen.com/price-database) [P] says it is CC BY-SA 4.0.
