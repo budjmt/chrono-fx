@@ -33,7 +33,7 @@
 {#if (e || dated) && year !== undefined && (!conv.byHousehold || conv.pin(side)?.month)}
 	{@const month = conv.pin(side)?.month}
 	{#if dated}
-		{@const days = conv.dayTiers(side)}
+		{@const days = conv.past?.dayTiers(side)}
 		<PickerDisclosure
 			label="Month"
 			value={month ? monthName(month) : 'Whole year'}
@@ -44,8 +44,8 @@
 				side={name}
 				{year}
 				{month}
-				tiers={conv.monthTiers(side)}
-				withDays={conv.monthsWithDays(side)}
+				tiers={conv.past?.monthTiers(side)}
+				withDays={conv.past?.monthsWithDays(side)}
 				yearTier={dated.yearTier}
 				onchange={(m) => conv.setMonth(side, m)}
 			/>
@@ -64,7 +64,7 @@
 					{month}
 					{day}
 					tiers={days}
-					monthTier={conv.monthTiers(side)?.[month - 1]}
+					monthTier={conv.past?.monthTiers(side)?.[month - 1]}
 					onchange={(d) => conv.setDay(side, d)}
 				/>
 			</PickerDisclosure>

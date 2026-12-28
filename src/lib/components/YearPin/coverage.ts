@@ -34,7 +34,9 @@ export function sideCoverage(
 	index: CurrencyIndex,
 	why: WhyContext
 ) {
-	if (!conv.history || !conv.lineage || (conv.needsAssets && !conv.assets)) return undefined;
+	const past = conv.past;
+	if (!past || !conv.history || !conv.lineage || (conv.needsAssets && !conv.assets))
+		return undefined;
 	const entry = index.get(conv[side]);
 	const first = entry && firstYear(entry);
 	// Money older than 1500 (the denarius) starts the track at its own first year. A sweep runs
@@ -44,7 +46,7 @@ export function sideCoverage(
 		base < SLIDER_FIRST_YEAR && entry?.validTo !== undefined && entry.validTo < SLIDER_FIRST_YEAR
 			? entry.validTo
 			: conv.currentYear;
-	const swept = conv.coverage(side, base, last);
+	const swept = past.coverage(side, base, last);
 	const pad = Array.from({ length: conv.currentYear - last }, () => null);
 	const sweep = {
 		tiers: [...swept.tiers, ...pad],
@@ -55,7 +57,7 @@ export function sideCoverage(
 	};
 	/** As shown: a year without a figure of its own can still have its months. */
 	const all = sweep.tiers.map(
-		(t, i): YearData => t ?? (conv.monthsOnly(side, base + i) ? 'months' : null)
+		(t, i): YearData => t ?? (past.monthsOnly(side, base + i) ? 'months' : null)
 	);
 	const covered = coveredRange(all, base);
 	const range = covered ?? [conv.currentYear, conv.currentYear];
@@ -93,7 +95,7 @@ export function sideCoverage(
 /** A year with months to choose from: high inflation, or a digital asset's prices. */
 export function datedFor(side: Side, conv: ConverterState, cov: ReturnType<typeof sideCoverage>) {
 	const year = side === 'from' ? conv.fromYear : conv.toYear;
-	if (year === undefined || !conv.monthsOn(side).length) return undefined;
+	if (year === undefined || !conv.past?.monthsOn(side).length) return undefined;
 	return { yearTier: cov?.tiers[year - cov.min] ?? usedTier(side, conv) ?? null };
 }
 
@@ -109,7 +111,7 @@ export function inflationFor(
 		return c ? listName(c) : id;
 	};
 	const year = side === 'from' ? conv.fromYear : conv.toYear;
-	const e = conv.episode(side);
+	const e = conv.past?.episode(side);
 	if (year === undefined || !e) return undefined;
 	const s = e.stableYear;
 	const then = s === undefined ? undefined : conv.codeIn(side, s);
@@ -117,7 +119,7 @@ export function inflationFor(
 		economy: conv.history?.economies[e.economy]?.name ?? e.economy,
 		from: e.from,
 		to: e.to,
-		months: conv.monthsOn(side).length > 0,
+		months: !!conv.past?.monthsOn(side).length,
 		ratesOnly: !!e.ratesOnly,
 		yearTier: cov?.tiers[year - cov.min] ?? usedTier(side, conv) ?? null,
 		// Only a year this side can be converted in; named when its money was another.

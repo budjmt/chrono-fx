@@ -84,9 +84,9 @@ describe('household purchasing power', () => {
 
 	it('never sends anyone to the months of a year, which it refuses', () => {
 		const link = 'from=USD&fromYear=2023&to=ARS&toYear=2023';
-		expect(make(link).monthsOnly('to', 2023)).toBe(true);
+		expect(make(link).past!.monthsOnly('to', 2023)).toBe(true);
 		const s = make(`${link}&method=household&fromPlace=US`);
-		expect(s.monthsOnly('to', 2023)).toBe(false);
+		expect(s.past!.monthsOnly('to', 2023)).toBe(false);
 		expect(s.result).toMatchObject({ ok: false, why: 'factor', place: 'Argentina' });
 	});
 
@@ -100,11 +100,11 @@ describe('household purchasing power', () => {
 
 	it('rates a side’s years by its own place', () => {
 		const s = make('from=USD&to=INR&fromYear=2021&method=household&fromPlace=US');
-		expect(s.tiersByYear('from', 2020, 2021)).toEqual(['C', 'C']);
+		expect(s.past!.tiersByYear('from', 2020, 2021)).toEqual(['C', 'C']);
 		const t = make('from=EUR&to=INR&fromYear=2021&method=household');
-		expect(t.tiersByYear('from', 2020, 2021)).toEqual([null, null]);
+		expect(t.past!.tiersByYear('from', 2020, 2021)).toEqual([null, null]);
 		t.setPlace('from', 'DE');
-		expect(t.tiersByYear('from', 2020, 2021)).toEqual(['C', 'C']);
+		expect(t.past!.tiersByYear('from', 2020, 2021)).toEqual(['C', 'C']);
 	});
 });
 

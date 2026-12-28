@@ -23,7 +23,7 @@
 	import PinButton from '#lib/components/YearPin/PinButton.svelte';
 	import CurrencyActions from '#lib/components/ConversionSide/CurrencyActions.svelte';
 	import { isOneToOne } from '#lib/domain/convert-now.js';
-	import { engine } from '#lib/domain/engine-later.svelte.js';
+	import { engine } from '#lib/stores/engine-later.svelte.js';
 	import ReferencesLater from '#lib/components/References/ReferencesLater.svelte';
 	import { ASSET_LICENCE, ASSET_SOURCE, DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
 	import { isAsset } from '#lib/domain/assets.js';
@@ -279,7 +279,7 @@
 	function withinYear(side: Side) {
 		const pin = conv.pin(side);
 		if (!pin?.month) return undefined;
-		const tiers = pin.day ? conv.dayTiers(side) : conv.monthTiers(side);
+		const tiers = pin.day ? conv.past?.dayTiers(side) : conv.past?.monthTiers(side);
 		const tier = tiers?.[(pin.day ?? pin.month) - 1];
 		return tier === undefined ? undefined : { text: formatPeriod(pin), tier };
 	}

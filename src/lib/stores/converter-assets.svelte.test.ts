@@ -96,22 +96,22 @@ describe('digital assets in the converter', () => {
 
 	it('offer the months and days that have prices, on both sides', () => {
 		const s = make('from=BTC&fromYear=2010&to=USD&toYear=2010');
-		expect(s.monthsOn('from')).toEqual([7, 8, 9, 10, 11, 12]);
-		expect(s.monthsOn('to')).toEqual([7, 8, 9, 10, 11, 12]);
+		expect(s.past!.monthsOn('from')).toEqual([7, 8, 9, 10, 11, 12]);
+		expect(s.past!.monthsOn('to')).toEqual([7, 8, 9, 10, 11, 12]);
 		s.setMonth('from', 7);
-		expect(s.daysOn('from')[0]).toBe(18);
-		expect(s.episode('from')).toBeUndefined();
-		expect(s.needsMonthly).toBe(false);
+		expect(s.past!.daysOn('from')[0]).toBe(18);
+		expect(s.past!.episode('from')).toBeUndefined();
+		expect(s.past!.needsMonthly).toBe(false);
 		// The dollar's own years are as they were without an asset.
 		s.setCurrency('from', 'EUR');
-		expect(s.monthsOn('to')).toEqual([]);
+		expect(s.past!.monthsOn('to')).toEqual([]);
 	});
 
 	it('leave the other side’s high inflation flagged as before', () => {
 		const s = make('from=ARS&fromYear=1989&to=BTC');
-		expect(s.episode('from')).toMatchObject({ economy: 'AR' });
-		expect(s.monthsOn('from')).toHaveLength(12);
-		expect(s.needsMonthly).toBe(true);
+		expect(s.past!.episode('from')).toMatchObject({ economy: 'AR' });
+		expect(s.past!.monthsOn('from')).toHaveLength(12);
+		expect(s.past!.needsMonthly).toBe(true);
 	});
 
 	it('don’t swap one question for the other when a price is missing', () => {

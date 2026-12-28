@@ -28,7 +28,7 @@ import type {
 	Summary
 } from '#lib/domain/types.js';
 import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
-import { engine } from '#lib/domain/engine-later.svelte.js';
+import { engine } from '#lib/stores/engine-later.svelte.js';
 import { ConverterState, DEFAULTS } from './converter.svelte.js';
 
 type Fetch = typeof fetch;
@@ -283,7 +283,7 @@ export class AppSession {
 
 	/** Load the months once a pinned year has them. Reactive, and waits after a failure, as above. */
 	syncMonthly(): void {
-		if (!this.conv.needsMonthly || this.conv.monthly || this.#monthly.error) return;
+		if (!this.conv.past?.needsMonthly || this.conv.monthly || this.#monthly.error) return;
 		void this.#monthly.get();
 	}
 

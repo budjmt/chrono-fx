@@ -28,21 +28,21 @@ const make = (link: string, loaded = true) => {
 describe('months on offer', () => {
 	it('only in years of high inflation, and only those with data', () => {
 		const s = make('from=ARS&fromYear=1989&to=USD');
-		expect(s.monthsOn('from')).toHaveLength(12);
-		expect(s.episode('from')).toMatchObject({ economy: 'AR', stableYear: 1974 });
-		expect(s.monthsOn('to')).toEqual([]);
+		expect(s.past!.monthsOn('from')).toHaveLength(12);
+		expect(s.past!.episode('from')).toMatchObject({ economy: 'AR', stableYear: 1974 });
+		expect(s.past!.monthsOn('to')).toEqual([]);
 		s.setYear('from', 2010);
-		expect(s.monthsOn('from')).toEqual([]);
+		expect(s.past!.monthsOn('from')).toEqual([]);
 		// The German index starts in February 1920; January has a rate only.
 		const de = make('from=X-DEP&fromYear=1920&to=USD&method=supported');
-		expect(de.monthsOn('from')).toHaveLength(12);
-		expect(de.monthTiers('from')!.every((t) => t)).toBe(true);
+		expect(de.past!.monthsOn('from')).toHaveLength(12);
+		expect(de.past!.monthTiers('from')!.every((t) => t)).toBe(true);
 	});
 
 	it('follow the currency’s country, not its neighbour’s', () => {
 		// Marks of 1990 were steady, whatever happened to the currencies that later joined the euro.
 		const s = make('from=DEM&fromYear=1990&to=USD');
-		expect(s.needsMonthly).toBe(false);
+		expect(s.past!.needsMonthly).toBe(false);
 	});
 
 	it('are all that some years have', () => {
@@ -55,18 +55,19 @@ describe('months on offer', () => {
 		] as const) {
 			const s = make(link);
 			for (const y of only) {
-				expect(s.tiersByYear('to', y, y, { otherYear: undefined })).toEqual([null]);
-				expect(s.monthsOnly('to', y)).toBe(true);
-				expect(s.monthTiers('to')!.some((t) => t)).toBe(true);
+				expect(s.past!.tiersByYear('to', y, y, { otherYear: undefined })).toEqual([null]);
+				expect(s.past!.monthsOnly('to', y)).toBe(true);
+				expect(s.past!.monthTiers('to')!.some((t) => t)).toBe(true);
 			}
 			for (const y of not)
 				expect(
-					s.tiersByYear('to', y, y, { otherYear: undefined })[0] === null && s.monthsOnly('to', y)
+					s.past!.tiersByYear('to', y, y, { otherYear: undefined })[0] === null &&
+						s.past!.monthsOnly('to', y)
 				).toBe(false);
 		}
 		// Two such years: either side's months can be chosen first.
 		const both = make('from=HUF&fromYear=1945&to=ZWG&toYear=2008');
-		expect(both.monthTiers('to')![2]).toBe('D');
+		expect(both.past!.monthTiers('to')![2]).toBe('D');
 	});
 
 	it('count while they are on offer, and are forgotten with the year', () => {
@@ -111,13 +112,13 @@ describe('days on offer', () => {
 	it('only where the dollar was quoted', () => {
 		const s = make('from=X-DEP&fromYear=1923-11&to=USD');
 		// Sundays.
-		for (const d of [4, 11, 18, 25]) expect(s.daysOn('from')).not.toContain(d);
-		expect(s.dayTiers('from')).toHaveLength(30);
-		expect(s.dayTiers('from')![3]).toBeNull();
-		expect(s.dayTiers('from')![14]).toBe('C');
+		for (const d of [4, 11, 18, 25]) expect(s.past!.daysOn('from')).not.toContain(d);
+		expect(s.past!.dayTiers('from')).toHaveLength(30);
+		expect(s.past!.dayTiers('from')![3]).toBeNull();
+		expect(s.past!.dayTiers('from')![14]).toBe('C');
 		s.setMonth('from', 12);
-		expect(s.dayTiers('from')).toBeUndefined();
-		expect(make('from=ARS&fromYear=1989-07&to=USD').dayTiers('from')).toBeUndefined();
+		expect(s.past!.dayTiers('from')).toBeUndefined();
+		expect(make('from=ARS&fromYear=1989-07&to=USD').past!.dayTiers('from')).toBeUndefined();
 	});
 
 	it('count, travel in links, swap, and are forgotten with the month', () => {

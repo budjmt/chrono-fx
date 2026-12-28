@@ -27,26 +27,26 @@ describe('coverage', () => {
 		] as const) {
 			const s = make(`from=${from}&fromYear=${year}&to=${to}&toYear=${year}`);
 			expect(s.result.ok).toBe(true);
-			expect(s.coverage('from', year, year).tiers[0]).not.toBeNull();
-			expect(s.coverage('to', year, year).tiers[0]).not.toBeNull();
+			expect(s.past!.coverage('from', year, year).tiers[0]).not.toBeNull();
+			expect(s.past!.coverage('to', year, year).tiers[0]).not.toBeNull();
 		}
 		// Not the years before the money itself.
 		const s = make('from=X-ITO&fromYear=1800&to=X-ITN&toYear=1800');
-		expect(s.coverage('from', 1500, 1500).tiers).toEqual([null]);
+		expect(s.past!.coverage('from', 1500, 1500).tiers).toEqual([null]);
 	});
 
 	it('doesn’t depend on either side’s year, nor work it out again', () => {
 		const s = make('from=X-ITO&fromYear=1800&to=X-ITN&toYear=1800');
-		const before = s.coverage('from', 1750, 1850);
+		const before = s.past!.coverage('from', 1750, 1850);
 		s.setYear('from', 1790);
 		s.setYear('to', 1820);
-		expect(s.coverage('from', 1750, 1850)).toBe(before);
+		expect(s.past!.coverage('from', 1750, 1850)).toBe(before);
 	});
 
 	it('is as against today where the other side is still in use', () => {
 		const s = make('from=GBP&fromYear=1900&to=USD');
-		expect(s.coverage('from', 1500, 2026)).toBe(
-			s.sweep('from', 1500, 2026, { otherYear: undefined })
+		expect(s.past!.coverage('from', 1500, 2026)).toBe(
+			s.past!.sweep('from', 1500, 2026, { otherYear: undefined })
 		);
 	});
 });

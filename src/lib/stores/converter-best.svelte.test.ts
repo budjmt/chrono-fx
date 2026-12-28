@@ -28,14 +28,14 @@ describe('methods picked for each conversion (F9)', () => {
 		const eur = make('from=EUR&fromYear=2000&to=USD&toYear=2020&method=accurate');
 		expect(eur.effectiveMethod).toBe('itc');
 		expect([eur.result.ok && eur.result.tier, eur.bestMethod]).toEqual(['C', 'cti']);
-		expect(eur.tiersByYear('from', 2000, 2000)).toEqual(['C']);
+		expect(eur.past!.tiersByYear('from', 2000, 2000)).toEqual(['C']);
 
 		const cpi = { ...history.cpi };
 		delete cpi.EA;
 		eur.history = { ...history, cpi, version: 'no-euro-prices' };
 		expect(eur.effectiveMethod).toBe('cti');
 		expect(eur.result.ok && eur.result.tier).toBe('A');
-		expect(eur.tiersByYear('from', 2000, 2000)).toEqual(['A']);
+		expect(eur.past!.tiersByYear('from', 2000, 2000)).toEqual(['A']);
 	});
 
 	it('leaves the payer’s prices under "most accurate" when they give only an order of magnitude', () => {
@@ -44,7 +44,7 @@ describe('methods picked for each conversion (F9)', () => {
 		const segments = EA.segments.map(([a, b, src]) => [a, b, src, 'D'] as (typeof EA.segments)[0]);
 		s.history = { ...history, cpi: { ...history.cpi, EA: { ...EA, segments } }, version: 'd' };
 		expect(s.effectiveMethod).toBe('cti');
-		expect(s.tiersByYear('from', 2000, 2000)).toEqual(['A']);
+		expect(s.past!.tiersByYear('from', 2000, 2000)).toEqual(['A']);
 		expect(s.result.ok && s.result.tier).toBe('A');
 	});
 
@@ -74,7 +74,7 @@ describe('methods picked for each conversion (F9)', () => {
 	it('shades the slider by the better method for each year', () => {
 		const best = make('from=EUR&fromYear=2000&to=USD&toYear=2020&method=supported');
 		const itc = make('from=EUR&fromYear=2000&to=USD&toYear=2020&method=itc');
-		const y = (s: ConverterState) => s.tiersByYear('from', 2000, 2000)[0];
+		const y = (s: ConverterState) => s.past!.tiersByYear('from', 2000, 2000)[0];
 		expect([y(best), y(itc)]).toEqual(['A', 'C']);
 	});
 
@@ -99,7 +99,7 @@ describe('methods picked for each conversion (F9)', () => {
 			expect(s.effectiveMethod).toBe('ref');
 			expect(s.result.ok && s.result.tier).toBe('C');
 			expect(s.alternative).toBeUndefined();
-			expect(s.tiersByYear('from', 1990, 1990)).toEqual(['C']);
+			expect(s.past!.tiersByYear('from', 1990, 1990)).toEqual(['C']);
 			expect(s.toSearchParams().get('method')).toBeNull();
 		});
 
@@ -114,14 +114,14 @@ describe('methods picked for each conversion (F9)', () => {
 			const s = bare(`${link}&method=itc`);
 			expect(s.result.ok).toBe(false);
 			expect([s.effectiveMethod, s.bestMethod, s.bestResult.ok]).toEqual(['itc', 'ref', true]);
-			expect(s.tiersByYear('from', 1990, 1990)).toEqual([null]);
+			expect(s.past!.tiersByYear('from', 1990, 1990)).toEqual([null]);
 		});
 
 		it('is not used while another method works, or for one currency', () => {
 			expect(make('from=EUR&fromYear=2000&to=USD&toYear=2020').bestMethod).not.toBe('ref');
 			const same = bare('from=XOF&fromYear=1990&to=XOF&toYear=2015');
 			expect(same.result.ok).toBe(false);
-			expect(same.tiersByYear('from', 1990, 1990)).toEqual([null]);
+			expect(same.past!.tiersByYear('from', 1990, 1990)).toEqual([null]);
 		});
 
 		it('can’t be asked for in a link', () => {

@@ -1,8 +1,9 @@
 import { isAsset, type AssetPack } from '#lib/domain/assets.js';
 import type { ConversionContext } from '#lib/domain/convert.js';
 import * as today from '#lib/domain/convert-now.js';
-import { engine } from '#lib/domain/engine-later.svelte.js';
+import { engine } from '#lib/stores/engine-later.svelte.js';
 import type { HouseholdKit } from '#lib/domain/household.js';
+import type { ConverterPast } from './converter-past.js';
 import type { Lineage } from '#lib/domain/lineage.js';
 import type {
 	ConversionMethod,
@@ -11,22 +12,17 @@ import type {
 	ConversionSideInput,
 	CurrencyId,
 	History,
-	InflationEpisode,
 	Month,
 	Monthly,
 	Period,
 	RateSnapshot,
-	Tier,
 	Year
 } from '#lib/domain/types.js';
 import {
 	EARLIEST_YEAR,
-	daysIn,
 	formatYear,
 	formatYears,
-	monthNumber,
 	parsePeriod,
-	periodOf,
 	periodText,
 	yearOf
 } from '#lib/domain/period.js';
@@ -153,12 +149,6 @@ export interface LinkState {
 	problems: LinkProblem[];
 }
 
-/** Each year's tier (null: can't be computed), and the result it comes from. */
-interface Sweep {
-	tiers: (Tier | null)[];
-	results: ConversionResult[];
-}
-
 /**
  * The lineage of a history, built once for each index: neither changes once loaded. A `$derived`
  * alone is worked out again at every read where no effect uses it, as in the unit tests.
@@ -228,6 +218,22 @@ export class ConverterState {
 		if (init) this.apply(init);
 	}
 
+	/** Not reactive itself: whether the engine is in, is. */
+	#past: ConverterPast | undefined;
+
+	/** Months, days and how each year is rated: undefined until the history's code is in. */
+	get past(): ConverterPast | undefined {
+		if (!engine.in) return undefined;
+		return (this.#past ??= new engine.in.ConverterPast(this, {
+			index: this.#index,
+			sideAt: (side, pin) => this.#sideAt(side, pin),
+			better: (sides, ctx) => this.#better(sides, ctx),
+			eraOf: (id, year) => this.#eraOf(id, year),
+			placeOf: (side) => this.#placeOf(side),
+			context: () => this.#context()
+		}));
+	}
+
 	lineage: Lineage | undefined = $derived.by(() => {
 		const h = this.history;
 		return h && lineageOf(h, this.#index);
@@ -267,91 +273,7 @@ export class ConverterState {
 		return isAsset(this.from) || isAsset(this.to);
 	}
 
-	/** Whether some of `when` has prices of the asset a side is, or is converted with. */
-	#assetDated(side: Side, when: Period): boolean {
-		const ids = side === 'from' ? [this.from, this.to] : [this.to, this.from];
-		const s = this.assets?.assets[ids.find(isAsset) ?? ''];
-		return !!s && !!engine.in?.isPriced(s, when);
-	}
-
 	// ── Months (F11): only for years of high inflation, or of a digital asset ───
-
-	/** The period of high inflation a side's year falls in, in the currency used then. */
-	episode(side: Side): InflationEpisode | undefined {
-		const year = side === 'from' ? this.fromYear : this.toYear;
-		return year === undefined ? undefined : this.episodeIn(side, year);
-	}
-
-	episodeIn(side: Side, year: Year): InflationEpisode | undefined {
-		return this.#episodes(side).find((e) => {
-			if (year < e.from || year > e.to) return false;
-			const c = this.#index.get(this.codeIn(side, year));
-			return (c?.inflationOf ?? c?.economy) === e.economy;
-		});
-	}
-
-	/** The periods in any economy whose money a side's currency was, for marking its slider. */
-	#episodes(side: Side): InflationEpisode[] {
-		const id = side === 'from' ? this.from : this.to;
-		const codes = [id, ...(this.#index.get(id)?.eras ?? []).map((e) => e.id)];
-		const family = codes.flatMap((c) => [c, ...(this.lineage?.family(c) ?? [])]);
-		const economies = family.map((c) => {
-			const found = this.#index.get(c);
-			return found?.inflationOf ?? found?.economy;
-		});
-		return (this.history?.episodes ?? []).filter((e) => economies.includes(e.economy));
-	}
-
-	/** The periods of high inflation in a side's own currency, for its slider. */
-	episodesOf(side: Side): InflationEpisode[] {
-		return this.#episodes(side).filter((e) =>
-			Array.from({ length: e.to - e.from + 1 }, (_, i) => e.from + i).some(
-				(y) => this.episodeIn(side, y) === e
-			)
-		);
-	}
-
-	/** The months on offer for a side's year: those with monthly data. */
-	monthsOn(side: Side): Month[] {
-		const year = side === 'from' ? this.fromYear : this.toYear;
-		return year === undefined ? [] : this.monthsIn(side, year);
-	}
-
-	monthsIn(side: Side, year: Year): Month[] {
-		if (this.needsAssets) {
-			const all = Array.from({ length: 12 }, (_, i) => (i + 1) as Month);
-			const priced = all.filter((month) => this.#assetDated(side, { year, month }));
-			if (priced.length) return priced;
-		}
-		return this.#inflationMonths(side, year);
-	}
-
-	/** The months with monthly prices and rates, in a period of high inflation. */
-	#inflationMonths(side: Side, year: Year): Month[] {
-		const e = this.episodeIn(side, year);
-		if (!e?.months) return [];
-		const [a, b] = e.months.map((m) => {
-			const p = periodOf(m);
-			return monthNumber(p.year, p.month!);
-		}) as [number, number];
-		return Array.from({ length: 12 }, (_, i) => (i + 1) as Month).filter((m) => {
-			const n = monthNumber(year, m);
-			return a <= n && n <= b;
-		});
-	}
-
-	/**
-	 * A year without a figure of its own can still have its months: Zimbabwe's 2008 ran through too
-	 * many prices to average. For years already known to have no yearly figure.
-	 */
-	monthsOnly(side: Side, year: Year): boolean {
-		// Household purchasing power is for whole years: a month would be refused too.
-		if (this.byHousehold) return false;
-		return this.monthsIn(side, year).some((month) => {
-			const pin = { year, month };
-			return !!this.lineage?.resolve(this.#sideAt(side, pin).currency, pin).ok;
-		});
-	}
 
 	/** A side's pin: its year, and its month where that is on offer; undefined: today. */
 	pin(side: Side): Period | undefined {
@@ -367,95 +289,12 @@ export class ConverterState {
 		if (year === undefined) return undefined;
 		// Until the history is in, what's on offer isn't known: the month stands, and waits. So does
 		// the day, until the months are.
-		const known = this.history && (!this.needsAssets || this.assets);
-		if (!month || (known && !this.monthsOn(side).includes(month))) return { year };
+		const known = this.past && this.history && (!this.needsAssets || this.assets);
+		if (!month || (known && !this.past?.monthsOn(side).includes(month))) return { year };
 		const daysKnown = this.needsAssets ? this.assets : this.monthly;
-		return day && (!daysKnown || this.daysOn(side).includes(day))
+		return day && (!daysKnown || this.past?.daysOn(side).includes(day))
 			? { year, month, day }
 			: { year, month };
-	}
-
-	/** The days on offer in a side's month: those the dollar was quoted on. */
-	daysOn(side: Side): number[] {
-		const [year, month] =
-			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
-		if (this.needsAssets && year !== undefined && month) {
-			const all = Array.from({ length: daysIn(year, month) }, (_, i) => i + 1);
-			const priced = all.filter((day) => this.#assetDated(side, { year, month, day }));
-			if (priced.length) return priced;
-		}
-		const e = this.episode(side);
-		if (year === undefined || !month || !e || !this.monthsOn(side).includes(month)) return [];
-		const own = this.monthly?.days?.[this.codeIn(side, year)];
-		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) => {
-			const p = { year, month, day };
-			return own ? engine.in?.dayPointAt(own, p) : engine.in?.dailyOf(this.monthly, e.economy, p);
-		});
-	}
-
-	/** The months of a side's year with days to choose from, known before the days are loaded. */
-	monthsWithDays(side: Side): Month[] {
-		// Every month of a digital asset's prices has days, which saying so on each would only repeat.
-		if (this.needsAssets) return [];
-		const days = this.episode(side)?.days;
-		const year = side === 'from' ? this.fromYear : this.toYear;
-		if (!days || year === undefined) return [];
-		return this.monthsOn(side).filter((month) => {
-			const m = periodText({ year, month });
-			return days[0] <= m && m <= days[1];
-		});
-	}
-
-	/** Each day's reliability in a side's month (null: no quotation); undefined: no daily data. */
-	dayTiers(side: Side): (Tier | null)[] | undefined {
-		const [year, month] =
-			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
-		const on = this.daysOn(side);
-		if (!on.length) return undefined;
-		return Array.from({ length: daysIn(year!, month!) }, (_, i) =>
-			on.includes(i + 1) ? this.#tierAt(side, { year: year!, month: month!, day: i + 1 }) : null
-		);
-	}
-
-	/** The result's reliability with one side moved to `pin`. */
-	#tierAt(side: Side, pin: Period): Tier | null {
-		const other = side === 'from' ? 'to' : 'from';
-		const at = this.pin(other);
-		// The other side still waits for its own month: rated against it, every month would have none.
-		const waits =
-			!!at && !at.month && !this.#yearHasRate(other, at.year) && this.monthsOnly(other, at.year);
-		const r = this.#better({
-			[side]: this.#sideAt(side, pin),
-			[other]: this.#sideAt(other, waits ? undefined : at)
-		} as Pick<ConversionRequest, Side>);
-		return r.ok ? r.tier : null;
-	}
-
-	#yearHasRate(side: Side, year: Year): boolean {
-		return this.coverage(side, year, year).tiers[0] !== null;
-	}
-
-	/** A pinned year in a period with months: they are offered, and rated. */
-	get needsMonthly(): boolean {
-		return (['from', 'to'] as const).some((side) => {
-			const year = side === 'from' ? this.fromYear : this.toYear;
-			if (year === undefined) return false;
-			// Other money than the dollar needs its own rate of an asset's day.
-			const id = side === 'from' ? this.from : this.to;
-			if (this.needsAssets && !isAsset(id) && id !== 'USD' && this.pin(side)?.month) return true;
-			return this.#inflationMonths(side, year).length > 0;
-		});
-	}
-
-	/** Each month's reliability for a side's year (null: no data), as `tiersByYear` for years. */
-	monthTiers(side: Side): (Tier | null)[] | undefined {
-		const year = side === 'from' ? this.fromYear : this.toYear;
-		if (year === undefined || !(this.needsAssets ? this.assets : this.monthly)) return undefined;
-		const on = this.monthsOn(side);
-		return Array.from({ length: 12 }, (_, i) => {
-			const month = (i + 1) as Month;
-			return on.includes(month) ? this.#tierAt(side, { year, month }) : null;
-		});
 	}
 
 	/** The code `id` had in `year` (undefined: today): AFN in 1990 is AFA (Currency.eras). */
@@ -924,123 +763,6 @@ export class ConverterState {
 		if (other?.ok) return other;
 		return wheat?.ok ? wheat : metal?.ok ? metal : other;
 	});
-
-	/**
-	 * U2: the reliability this conversion would have with `side` pinned to each year in
-	 * [from, to] (null where it can't be computed), given the other side and the method.
-	 * The year slider is shaded from this, so it shows what the conversion actually needs:
-	 * CHF 1886 → today needs only Swiss prices, not an 1886 exchange rate.
-	 */
-	tiersByYear(
-		side: Side,
-		from: Year,
-		to: Year,
-		/** The other side's year to assume (undefined: today); without this, its current pin. */
-		opts?: { otherYear: Year | undefined }
-	): (Tier | null)[] {
-		return this.sweep(side, from, to, opts).tiers;
-	}
-
-	/** Each year's tier, and the result it comes from (for saying why). */
-	sweep(side: Side, from: Year, to: Year, opts?: { otherYear: Year | undefined }): Sweep {
-		const otherYear = opts ? opts.otherYear : side === 'from' ? this.toYear : this.fromYear;
-		// Under an automatic choice, each year shows the tier of the method picked for it.
-		return this.#kept(this.#sweepKey(side, from, to, otherYear), () => {
-			const results: ConversionResult[] = [];
-			for (let y = from; y <= to; y++) results.push(this.#inYear(side, y, otherYear));
-			return { tiers: results.map((r) => (r.ok ? r.tier : null)), results };
-		});
-	}
-
-	/** A side in `year`, whatever its own pin, against the other in `otherYear` (undefined: today). */
-	#inYear(side: Side, year: Year, otherYear: Year | undefined): ConversionResult {
-		const at = (id: CurrencyId, y: Year | undefined) => ({
-			currency: this.#eraOf(id, y),
-			...(y === undefined ? {} : { pin: { year: y } })
-		});
-		return this.#better({
-			from: { ...at(this.from, side === 'from' ? year : otherYear), ...this.#placeOf('from') },
-			to: { ...at(this.to, side === 'to' ? year : otherYear), ...this.#placeOf('to') }
-		});
-	}
-
-	// Built without reading the side's own year, so dragging its slider doesn't recompute.
-	#sweepKey(side: Side, from: Year, to: Year, otherYear: Year | undefined): string {
-		return [
-			side,
-			this.from,
-			this.to,
-			otherYear,
-			this.method,
-			this.#placeOf('from').place,
-			this.#placeOf('to').place,
-			this.household?.data.version,
-			from,
-			to,
-			this.history?.version,
-			this.assets?.version,
-			this.snapshot?.date
-		].join('|');
-	}
-
-	/** A sweep runs one conversion per year (3–5 ms on a desktop), so recent ones are kept. */
-	#kept(key: string, run: () => Sweep): Sweep {
-		const hit = this.#tierCache.get(key);
-		if (hit) return hit;
-		const sweep = run();
-		this.#tierCache.set(key, sweep);
-		if (this.#tierCache.size > 32) this.#tierCache.delete(this.#tierCache.keys().next().value!);
-		return sweep;
-	}
-
-	/**
-	 * A side's years by its own data, whatever year the other side is in (U2): each converted
-	 * against the other currency today. One that has ended may have no way to today (the Sicilian
-	 * onza), which says nothing of this side's years, so those left without a result are converted
-	 * against the last year it has data for. Reads neither side's year, so dragging a slider
-	 * doesn't recompute it.
-	 */
-	coverage(side: Side, from: Year, to: Year): Sweep {
-		const today = this.sweep(side, from, to, { otherYear: undefined });
-		if (!today.tiers.includes(null)) return today;
-		const id = side === 'from' ? this.from : this.to;
-		const key = ['coverage', this.#sweepKey(side, from, to, undefined)].join('|');
-		return this.#kept(key, () => {
-			const otherYear = this.#lastYearOf(side === 'from' ? 'to' : 'from');
-			if (otherYear === undefined) return today;
-			const results = today.results.map((r, i) => {
-				const y = from + i;
-				// Not the years before its money: most of a track can be those.
-				if (r.ok || !this.lineage?.resolve(this.#eraOf(id, y), { year: y }).ok) return r;
-				const then = this.#inYear(side, y, otherYear);
-				return then.ok ? then : r;
-			});
-			return { tiers: results.map((r) => (r.ok ? r.tier : null)), results };
-		});
-	}
-
-	/** The last year of a side's currency that converts to US dollars today; undefined: in use, or none. */
-	#lastYearOf(side: Side): Year | undefined {
-		const c = this.#index.get(side === 'from' ? this.from : this.to);
-		if (!c || c.validTo === undefined) return undefined;
-		const key = [c.id, this.method, this.history?.version, this.snapshot?.date].join('|');
-		if (this.#lastYears.has(key)) return this.#lastYears.get(key);
-		const ctx = this.#context();
-		let year: Year | undefined;
-		for (let y = c.validTo; y >= (c.validFrom ?? c.validTo) && year === undefined; y--) {
-			const from = { currency: this.#eraOf(c.id, y), pin: { year: y } };
-			if (this.#better({ from, to: { currency: 'USD' } }, ctx).ok) year = y;
-		}
-		this.#lastYears.set(key, year);
-		return year;
-	}
-	/** Not reactive state. */
-	// eslint-disable-next-line svelte/prefer-svelte-reactivity
-	readonly #lastYears = new Map<string, Year | undefined>();
-
-	/** Recent tiersByYear sweeps (insertion order, oldest first evicted). Not reactive state. */
-	// eslint-disable-next-line svelte/prefer-svelte-reactivity
-	readonly #tierCache = new Map<string, Sweep>();
 
 	/** The method only matters when both the periods and the currencies differ. */
 	get methodMatters(): boolean {
