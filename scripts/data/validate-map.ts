@@ -1,6 +1,12 @@
 /** Checks on static/data/map/ (docs/spec.md §4.6): that every area can be drawn, dated and named. */
 import type { GeometryCollection, Topology } from 'topojson-specification';
-import { areasAt, bordersFor, nameIn, type MapData } from '../../src/lib/domain/map.js';
+import {
+	areasAt,
+	bordersFor,
+	nameIn,
+	type MapData,
+	type ShapeRef
+} from '../../src/lib/domain/map.js';
 import type { TimelinePlace } from '../../src/lib/domain/place-timeline.js';
 import type { Catalog, Year } from '../../src/lib/domain/types.js';
 
@@ -65,6 +71,20 @@ export function checkMap(
 	}
 	for (const id of Object.keys(map.notes))
 		if (!map.areas[id]) problems.push(`map ${id}: a note, but no area`);
+	const everyArea = Object.entries(map.areas);
+	for (const [ref, notes] of Object.entries(map.stateNotes))
+		for (const { from, to, text, source, url } of notes) {
+			const at = `map note ${ref} ${from}–${to}`;
+			if (from > to) problems.push(`${at}: ends before it starts`);
+			if (!text || !source || !url.startsWith('https://'))
+				problems.push(`${at}: no text or source`);
+			// Its ends only: some states have years without borders in between.
+			for (const y of [from, to]) if (missing(ref, y)) problems.push(`${at}: no shape in ${y}`);
+			// Said to have no money of its own, and drawn with some: one of the two is wrong.
+			for (const [id, areas] of everyArea)
+				if (areas.some(([r, a, b]) => r === (ref as ShapeRef) && a <= to && from <= (b ?? now)))
+					problems.push(`${at}: ${id} is drawn there`);
+		}
 	for (const { file, source } of map.borders) {
 		if (!files[file]) problems.push(`map: no file ${file}`);
 		if (!map.sources.some((s) => s.id === source && s.license))

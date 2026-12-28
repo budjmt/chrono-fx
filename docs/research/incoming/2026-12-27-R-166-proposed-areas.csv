@@ -1,0 +1,87 @@
+id,action,currency,state,from,to,approximate,confidence,section
+X-EGF,reuse,Fatimid dinar,Zirid Dynasty,1056,1148,0,high,6
+X-INA,reuse,Kārṣāpaṇa,Anurādhapura,-249,0,1,high,6
+X-INT,reuse,Delhi Sultanate tanka,Bahmani Sultanate,1352,1491,1,high,5
+X-INW,reuse,Cowrie (Bengal),Pala Empire,850,1168,1,medium,3
+X-INW,reuse,Cowrie (Bengal),Eastern Ganga Kingdom,1056,1439,1,low,3
+X-INW,reuse,Cowrie (Bengal),Sena Dynasty,1072,1235,1,high,7
+X-NEW-BACTRIAN,new,Bactrian drachm,Greco-Bactrian Kingdom,-234,-126,0,high,5
+X-NEW-BANLIANG,new,Ban liang,Qin,-335,-218,1,high,1
+X-NEW-BANLIANG,new,Ban liang,Qin Dynasty,-217,-203,0,high,1
+X-NEW-BANLIANG,new,Ban liang,Han Dynasty,-205,-118,0,high,1
+X-NEW-CAPPADOCIA,new,Cappadocian drachm,Kingdom of Cappadocia,-99,-35,0,high,6
+X-NEW-CHOLA,new,Chola kasu,Chola Empire,985,1070,1,high,5
+X-NEW-CHU,new,Chu bronze and gold,Chu,-474,-223,1,medium,1
+X-NEW-CISTOPHORUS,new,Cistophorus,Kingdom of Pergamon,-166,-132,1,high,5
+X-NEW-CORDOBA,new,Dirham of Córdoba,Emirate of Córdoba,772,935,0,high,5
+X-NEW-CORDOBA,new,Dirham of Córdoba,Caliphate of Córdoba,936,1033,0,high,5
+X-NEW-CRIMEA,new,Crimean akçe,Crimean Khanate,1450,1782,0,high,7
+X-NEW-GADYANA,new,Deccan gadyana,Western Chalukya Empire,1015,1187,1,medium,6
+X-NEW-GADYANA,new,Deccan gadyana,Hoysala Kingdom,1111,1351,1,medium,6
+X-NEW-GADYANA,new,Deccan gadyana,Yadava Dynasty,1188,1311,0,high,6
+X-NEW-GADYANA,new,Deccan gadyana,Kakatiya Dynasty,1199,1289,1,medium,6
+X-NEW-HEMP,new,Korean hemp cloth,Goguryeo,-35,681,1,medium,7
+X-NEW-HEMP,new,Korean hemp cloth,Baekje,347,660,1,medium,7
+X-NEW-HEMP,new,Korean hemp cloth,Silla,378,681,1,medium,7
+X-NEW-HEMP,new,Korean hemp cloth,Unified Silla,682,935,1,medium,7
+X-NEW-HIMYAR,new,Himyarite silver,Himyarite Kingdom,-109,300,1,medium,5
+X-NEW-IDRISID,new,Idrisid dirham,Idrisids,793,861,0,high,5
+X-NEW-JITAL,new,Jital,Ghurid Dynasty,1163,1206,1,high,7
+X-NEW-KNIFE-QI,new,Knife money (Qi),Qi,-385,-218,1,medium,1
+X-NEW-KNIFE-YAN,new,Knife money (Yan),Zhongshan,-365,-291,1,medium,1
+X-NEW-KNIFE-YAN,new,Knife money (Yan),Yan,-359,-220,1,medium,1
+X-NEW-LAT,new,"Lao bars (hoi, lat)",Kingdom of Vientiane,1709,1827,1,medium,2
+X-NEW-LAT,new,"Lao bars (hoi, lat)",Kingdom of Luang Phrabang,1709,1885,1,medium,2
+X-NEW-LAT,new,"Lao bars (hoi, lat)",Kingdom of Champasak,1709,1885,1,medium,2
+X-NEW-NABATAEAN,new,Nabataean drachm,Nabataeans,-95,105,0,high,5
+X-NEW-NUMIDIA,new,Numidian bronze,Kingdom of Numidia,-196,-46,1,medium,6
+X-NEW-RASULID,new,Rasulid dirham,Rasulid Dynasty,1236,1454,0,high,6
+X-NEW-SABA,new,South Arabian unit,Sabaeans,-324,-149,1,medium,5
+X-NEW-SABA,new,South Arabian unit,Qataban,-324,-100,1,medium,5
+X-NEW-SATAVAHANA,new,Satavahana lead,Satavahana Dynasty,1,223,1,medium,6
+X-NEW-SEASIA,new,Mainland silver coin,Funan,450,627,1,medium,7
+X-NEW-SEASIA,new,Mainland silver coin,Pyu City-States,500,832,1,high,6
+X-NEW-SPADE,new,Spade money,Zheng,-639,-549,1,high,7
+X-NEW-SPADE,new,Spade money,Wei,-403,-343,1,medium,1
+X-NEW-SPADE,new,Spade money,Han,-402,-230,1,medium,1
+X-NEW-SPADE,new,Spade money,Zhao,-349,-249,1,medium,1
+X-NEW-TAIFA,new,Taifa coins,Taifa of Alpuente,1013,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Badajoz,1013,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Dénia,1013,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Toledo,1013,1093,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Tortosa,1013,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Valencia,1013,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Albarracín,1015,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Almería,1015,1093,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Arcos,1015,1071,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Carmona,1015,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Granada,1015,1093,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Morón,1015,1065,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Murcia,1015,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Niebla,1015,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Saltés and Huelva,1015,1055,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Zaragoza,1015,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Santa Maria do Algarve,1018,1055,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Algeciras,1028,1065,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Seville,1028,1093,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Córdoba,1034,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Ronda,1040,1065,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Silves,1040,1094,1,medium,6
+X-NEW-TAIFA,new,Taifa coins,Taifa of Ceuta,1066,1084,1,medium,6
+X-NEW-TURGESH,new,Türgesh cash,Türgesh,716,749,1,high,6
+X-RUG,reuse,Grivna of silver,Novgorod Republic,1400,1409,1,medium,5
+X-XAD,reuse,Abbasid dinar,Aghlabid Dynasty,826,909,0,high,5
+X-XAD,reuse,Abbasid dinar,Khwarezmid Dynasty,1094,1201,1,medium,7
+X-XAD,reuse,Abbasid dinar,Kara-Khitans,1126,1219,1,medium,7
+X-XAD,reuse,Abbasid dinar,Khwarezmid Empire,1202,1220,1,medium,7
+X-XAH,reuse,Abbasid dirham,Kara-Khanids,991,1045,1,medium,7
+X-XRD,reuse,Roman denarius,Mauretania,-19,42,1,high,6
+X-XSK,reuse,Silk (bolt),Nanzhao,850,864,1,high,3
+XAG,reuse,Silver by weight,Pagan Kingdom,1196,1293,1,high,2
+XAG,reuse,Silver by weight,Toungoo Dynasty,1649,1750,1,medium,2
+X-RUM,reuse,Muscovite ruble,Khanate of Kazan,1440,1551,1,high,8
+X-XSK,reuse,Silk (bolt),Rouran Khaganate,423,514,1,medium,8
+X-NEW-SPADE,new,Spade money,Eastern Zhou,-639,-451,1,medium,9
+X-NEW-ZHOUCOWRIE,new,Cowrie strings (peng),Zhou Dynasty,-1000,-751,1,medium,9
+X-NEW-YARKANDPUL,new,Yarkand pul,Eastern Moghulistan,1635,1686,1,medium,9
+X-NEW-OGHUZ,new,Oghuz drachm,Oghuz Turks,828,845,1,medium,9

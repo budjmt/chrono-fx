@@ -20,6 +20,7 @@
 		currenciesAt,
 		nameIn,
 		shapeName,
+		stateNoteAt,
 		yearsOf,
 		type Area,
 		type MapData,
@@ -497,6 +498,7 @@
 			ref,
 			name: nameOf(ref),
 			users: users.get(ref) ?? [],
+			note: map && stateNoteAt(map, ref, year),
 			how: standIns.has(ref)
 				? ref.startsWith('t:')
 					? ' (somewhere within today’s borders)'
@@ -537,6 +539,13 @@
 		const ids = new Set(found.flatMap((p) => p.users.map((u) => u.currency.id)));
 		return { name: found[0]!.name, used: used.filter(([c]) => ids.has(c.id)) };
 	});
+
+	/** What is known of a state without coins that was tapped: beside the map, its source can be followed. */
+	const told = $derived(
+		currency || shownAs !== 'map' || !picked.length || local
+			? undefined
+			: hereNow.find((p) => p.note)
+	);
 
 	const projection = $derived(prefs.settings.mapProjection);
 	/** The first year with a record of the sea ice. */
@@ -710,7 +719,9 @@
 						{#each hereNow.slice(0, 4) as p (p.ref)}
 							<p>
 								<strong>{p.name}</strong>{#if p.users.length}:
-									{p.users.map((u) => u.currency.name).join(', ')}{p.how}{/if}
+									{p.users.map((u) => u.currency.name).join(', ')}{p.how}{:else if p.note}:
+									{p.note.text}
+									<small>({p.note.source})</small>{/if}
 							</p>
 						{/each}
 					</div>
@@ -861,6 +872,14 @@
 									All {used.length} currencies
 								</button>
 							</div>
+						{:else if told?.note}
+							<p class="hint">
+								<strong>{told.name}</strong>: {told.note.text}
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a href={told.note.url} target="_blank" rel="noopener noreferrer">
+									{told.note.source}
+								</a>
+							</p>
 						{:else}
 							<p class="hint">Choose one to see it alone, or a place on the map to see its own.</p>
 						{/if}
@@ -987,7 +1006,8 @@
 							<p>
 								Where several currencies were in use, bands show them, or dots of several colours:
 								three at most, and the number after a name counts them all. Darker grey is a state
-								whose money isn’t in the app’s data; the palest land has no state in this source
+								whose money isn’t in the app’s data, or that had no coins: where that is known, the
+								state says so when it is pointed at. The palest land has no state in this source
 								either.
 							</p>
 							<p>

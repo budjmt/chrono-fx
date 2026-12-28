@@ -2,7 +2,7 @@
  * Shapes for the map's areas that a country code doesn't settle (docs/spec.md §4.6): which states
  * of 1886–2011 a code stands for, and the parts of countries that some currencies were named for.
  */
-import type { MapNote, ShapeRef } from '../../src/lib/domain/map.js';
+import type { MapNote, ShapeRef, StateNote } from '../../src/lib/domain/map.js';
 import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
 import { SDR_MEMBERS } from './map-sdr.js';
 
@@ -637,10 +637,18 @@ export const ALSO: Record<
 		// Beside Roman coins, which led from the first century
 		['h:Kingdom of Armenia', -99, 223, true]
 	],
-	'X-XRD': [['h:Kingdom of Armenia', 1, 259, true]],
+	// Close to Delhi's in weight, by the Bahmanis' own mints
+	'X-INT': [['h:Bahmani Sultanate', 1352, 1491, true]],
+	'X-XRD': [
+		['h:Kingdom of Armenia', 1, 259, true],
+		// Juba II's and Ptolemy's own, on Rome's standard
+		['h:Mauretania', -19, 42, true]
+	],
 	'X-EGF': [
 		// By letters and deeds at Qasr Ibrim, of al-Amir's reign to al-Adid's
-		['h:Makuria', 1101, 1171, true]
+		['h:Makuria', 1101, 1171, true],
+		// Struck in the Fatimids' name, but for some years around 1050
+		['h:Zirid Dynasty', 1056, 1148]
 	],
 	'X-RUG': [
 		// The time without coins, from the 12th century to the middle of the 14th
@@ -667,7 +675,9 @@ export const ALSO: Record<
 			'Grand Principality of Moscow',
 			'Principality of Vladimir-Suzdal',
 			'Principality of Tver'
-		].map((state): [ShapeRef, Year, Year] => [`h:${state}`, 1101, 1350])
+		].map((state): [ShapeRef, Year, Year] => [`h:${state}`, 1101, 1350]),
+		// The kuna's last years, to its end in 1410
+		['h:Novgorod Republic', 1400, 1409, true]
 	],
 	// Before coins (the user, 2026-12-26): silver by weight and barley, where they were the money. The
 	// evidence is in docs/research/m0-data-sources.md, "Silver and barley as money before coins".
@@ -692,6 +702,8 @@ export const ALSO: Record<
 		// At Turfan and Dunhuang, beside rugs and cotton, then grain
 		['h:Rouran Khaganate', 460, 488, true],
 		['h:Tang Dynasty', 618, 906, true],
+		// For larger prices, beside salt, as the Man Shu saw it in about 864
+		['h:Nanzhao', 850, 864, true],
 		['h:Tibetan Empire', 800, 848, true],
 		['h:Qocho Kingdom', 860, 1000, true],
 		['h:Heian Japan', 1001, 1149]
@@ -710,6 +722,9 @@ export const ALSO: Record<
 		['h:Kingdom of Judah', -999, -599],
 		['h:Neo-Assyrian Empire', -716, -608, true],
 		['h:Khmer Empire', 1296, 1297, true],
+		// By the klyap, or tical: in inscriptions from 1196, then in royal orders ("Known money, third round")
+		['h:Pagan Kingdom', 1196, 1293, true],
+		['h:Toungoo Dynasty', 1649, 1750, true],
 		// Assur's merchants, to about 1718 BCE
 		['h:Assyria', -1799, -1717, true],
 		// Weighed, whole or cut
@@ -747,7 +762,9 @@ export const ALSO: Record<
 		['h:Maurya Empire', -317, -170],
 		['h:Shunga Empire', -169, -66, true],
 		['h:Kanva Dynasty', -65, -27, true],
-		['h:Satavahana Dynasty', -224, 0, true]
+		['h:Satavahana Dynasty', -224, 0, true],
+		// Imported from India, then copied
+		['h:Anurādhapura', -249, 0, true]
 	],
 	// The Greek cities of the time, not today's Greece: but in the years in which the borders have Athens
 	// and Corinth under Alexander, his heirs or Rome, whose dots would be over half of Asia (LEFT_OUT)
@@ -804,7 +821,9 @@ export const ALSO: Record<
 		['h:Buyid Dynasty', 936, 1000],
 		['h:Ghaznavid Empire', 962, 1027, true],
 		['h:Volga Bulgaria', 902, 990, true],
-		["h:Kievan Rus'", 900, 1000, true]
+		["h:Kievan Rus'", 900, 1000, true],
+		// The Samanids' coin carried on, with less and less silver in it
+		['h:Kara-Khanids', 991, 1045, true]
 	],
 	'X-XAD': [
 		['h:Abbasid Caliphate/Buyid Dynasty', 947, 969],
@@ -813,8 +832,15 @@ export const ALSO: Record<
 		// Ibrahim's, some of them debased
 		['h:Ghaznavid Empire', 1059, 1099, true],
 		['h:Great Seljuk Empire', 1040, 1117],
-		['h:Great Seljuk Empire', 1118, 1157, true]
+		['h:Great Seljuk Empire', 1118, 1157, true],
+		// The Aghlabids' own, on the Abbasid pattern: the earliest read is of 826
+		['h:Aghlabid Dynasty', 826, 909],
+		// While silver was scarce, to 1271, gold went beside copper coated in silver
+		['h:Khwarezmid Dynasty', 1094, 1201, true],
+		['h:Khwarezmid Empire', 1202, 1220, true],
+		['h:Kara-Khitans', 1126, 1219, true]
 	],
+
 	'X-CNW': [
 		// Chinese coins, Japan's money from the 12th century ("Known money in more states" there).
 		['h:Heian Japan', 1150, 1187, true],
@@ -1397,6 +1423,115 @@ export const NOT_THERE: { states: string[]; places: ShapeRef[] }[] = [
 		places: ['t:IE', `r:${NORTHERN_IRELAND}`]
 	}
 ];
+
+/**
+ * States in which no coin was struck, or none was in general use, with what is known of how people
+ * paid: said when the state is pointed at (docs/spec.md §4.6, W2). Only where a source says so. A state
+ * without a note is one whose money the app doesn't have, which is not the same. The evidence is in
+ * docs/research/m0-data-sources.md, "Known money, third round".
+ */
+const WICKS = {
+	source: 'Wicks, Money, Markets, and Trade in Early Southeast Asia',
+	url: 'https://muse.jhu.edu/book/59404'
+};
+const MONGOLIA: Omit<StateNote, 'from' | 'to'> = {
+	text: 'No currency of its own from the mid-14th century. Silver by weight, brick tea, sheep and silk are known as money from later times.',
+	source: 'Religions 8 (2017), no. 240',
+	url: 'https://mdpi.com/2077-1444/8/11/240'
+};
+const ANGKOR: Omit<StateNote, 'from' | 'to'> = {
+	text: 'No coins have been found at Angkor’s sites. Most was paid for in kind, and some large sums in silver or gold ingots.',
+	source: 'Epinal, Cambodia from Funan to Chenla',
+	url: 'https://angkordatabase.asia/books/cambodia-from-funan-to-chenla-a-thousand-years-of-monetary-history'
+};
+const TIBET: Omit<StateNote, 'from' | 'to'> = {
+	text: 'Most trade was by barter until contact with China grew in the 13th century.',
+	source: 'The Development of Currency in Tibet, University of Virginia',
+	url: 'https://sources.mandala.library.virginia.edu/node/123153'
+};
+export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	'h:Indus Valley Civilization': [
+		{
+			from: -2999,
+			to: -1700,
+			text: 'No money is known. Goods were weighed by an accurate standard.',
+			source: 'Harappa.com, How did Harappans measure value?',
+			url: 'https://www.harappa.com/answers/how-did-harappans-measure-value'
+		}
+	],
+	'h:Kingdom of Kush': [
+		{
+			// Of Meroe's kings
+			from: -299,
+			to: 346,
+			text: 'It struck no coins, though Axum beside it did. How people paid isn’t known.',
+			source: 'Hellenistic History and Culture, ch. 2',
+			url: 'https://publishing.cdlib.org/ucpressebooks/view?docId=ft0000035f&doc.view=content&chunk.id=ch2&toc.depth=1&anchor.id=0&brand=eschol'
+		}
+	],
+	'h:Vakataka Kingdom': [
+		{
+			from: 260,
+			to: 554,
+			text: 'It is disputed whether it struck any coins: only a few, of copper, have been linked to it.',
+			source: 'The Myth of the Vākāṭaka Coins',
+			url: 'https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_2442850568'
+		}
+	],
+	'h:Kamarupa Kingdom': [
+		{
+			from: 353,
+			to: 1138,
+			text: 'Land was valued in rice, and money was little used in Assam before the 15th century.',
+			...WICKS
+		}
+	],
+	'h:Tibetan Empire': [{ from: 623, to: 799, ...TIBET }],
+	'h:Tibetans': [{ from: 850, to: 1259, ...TIBET }],
+	'h:Khmer Empire': [
+		{ from: 802, to: 1295, ...ANGKOR },
+		{ from: 1298, to: 1431, ...ANGKOR }
+	],
+	'h:Northern Yuan': [{ from: 1375, to: 1635, ...MONGOLIA }],
+	'h:Tümed': [{ from: 1547, to: 1699, ...MONGOLIA }],
+	'h:Khalkha Mongols': [{ from: 1636, to: 1695, ...MONGOLIA }],
+	'h:Khanate of Sibir': [
+		{
+			from: 1429,
+			to: 1587,
+			text: 'Its northern subjects paid their tribute in sable and other furs.',
+			source: 'Naumenko and Bortnikova (2019)',
+			url: 'https://www.sociostudies.org/journal/articles/2091073/'
+		}
+	],
+	'h:Inca Empire': [
+		{
+			from: 1440,
+			to: 1532,
+			text: 'No money in general use is known: the state took its taxes in labour.',
+			source: 'Labor and Power in the Incan Economy, University of Michigan',
+			url: 'https://sites.lsa.umich.edu/mje/2022/12/19/labor-and-power-in-the-incan-economy/'
+		}
+	],
+	'h:Haudenosaunee': [
+		{
+			from: 1450,
+			to: 1782,
+			text: 'Wampum recorded councils and agreements here. Its use as money was the colonists’.',
+			source: 'EBSCO, Wampum',
+			url: 'https://www.ebsco.com/research-starters/social-sciences-and-humanities/wampum'
+		}
+	],
+	'h:Funj Sultanate': [
+		{
+			from: 1507,
+			to: 1698,
+			text: 'Its markets rarely used coins before the 18th century.',
+			source: 'Wikipedia, Funj Sultanate',
+			url: 'https://en.wikipedia.org/wiki/Funj_Sultanate'
+		}
+	]
+};
 
 /** Drawn otherwise in some years: today's borders have the berm, so the dirham isn't dotted over the whole. */
 export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null][]> = {

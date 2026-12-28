@@ -43,6 +43,7 @@ import {
 	SAHARA_WEST,
 	SOMEWHERE_IN,
 	STANDS_FOR,
+	STATE_NOTES,
 	UNCHANGED,
 	WESTERN_SAHARA,
 	type StateCode
@@ -849,6 +850,7 @@ async function main() {
 			{ file: 'today', from: LAST_SHAPES + 1, to: null, source: 'natural-earth' }
 		],
 		notes: Object.fromEntries(Object.entries(MEMBERS).map(([id, m]) => [id, m.note])),
+		stateNotes: STATE_NOTES,
 		sources: sources()
 	};
 	const { json } = writeDataFile(resolve(OUT, 'use.json'), 'map', data);

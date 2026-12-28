@@ -31,6 +31,12 @@ export interface MapNote {
 	url: string;
 }
 
+/** What is known of how people paid in a state without coins, in the years given, both included. */
+export interface StateNote extends MapNote {
+	from: Year;
+	to: Year;
+}
+
 export interface MapData {
 	version: string;
 	generatedAt: string;
@@ -46,6 +52,8 @@ export interface MapData {
 	borders: { file: string; from: Year; to: Year | null; source: string }[];
 	/** What some areas stand for, by currency: units of account shared by several countries. */
 	notes: Record<CurrencyId, MapNote>;
+	/** How people paid in states without coins, by shape. No note: the app doesn't have their money. */
+	stateNotes: Record<ShapeRef, StateNote[]>;
 	sources: Source[];
 }
 
@@ -90,6 +98,10 @@ export function currenciesAt(
 	}
 	return out;
 }
+
+/** What is known of a state without coins in a year. */
+export const stateNoteAt = (map: MapData, ref: ShapeRef, year: Year): StateNote | undefined =>
+	map.stateNotes[ref]?.find((n) => within(year, n.from, n.to));
 
 /** The first and last year a currency has an area: `now` for one in use. */
 export function yearsOf(map: MapData, id: CurrencyId, now: Year): [Year, Year] | undefined {

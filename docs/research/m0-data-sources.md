@@ -4685,3 +4685,31 @@ Eight new currencies, for states that the map had without any money, asked for b
 - **Left out:** single coins' weights of the other Árpád kings (0.19–0.83 g), which vary too much to be a standard; a drachm of gold for six or seven bars of salt at the Ethiopian court (Álvares), as the drachm's weight there is not known.
 - **To look for:** the _Iranica_'s "Coins and coinage", which refused the tool; the fineness of all of them; Hóman and Huszár for Hungary; Skaare for Norway after 1066.
 - **Still blank for want of evidence read:** the Khmer, whose market took rice, cloth and silver (Zhou Daguan, 1296–97, only for Angkor), Tibet, the Maya, and the steppe peoples.
+
+## Known money, third round, and states without coins (2026-12-27, R-166)
+
+No new currency: money already in the app, in more of the states that used it (`ALSO` in `map-regions.ts`). The evidence, with its quotations, conflicts and what was not found, is in [the report](incoming/2026-12-27-R-166-money-in-blank-states.md); its sections are given here. It was read as search extracts or through a page-fetching tool, not on page images, and none of it is in `pnpm data:citations`.
+
+| Currency               | Added                                                                                      | Evidence                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Silver by weight `XAG` | the Pagan Kingdom, 1196–1293; the Toungoo Dynasty, 1649–1750                               | §2: Wicks, pp. 132–154; royal orders in ticals                                                                                            |
+| Silk `X-XSK`           | Nanzhao, 850–864                                                                           | §3: the _Man Shu_, by Wicks, pp. 47–48. The years are those about the book                                                                |
+| Dinar `X-XAD`          | the Aghlabids, 826–909, solid; the Khwarezmids, 1094–1220, and the Kara-Khitans, 1126–1219 | §5: dated coins; §7: gold in the silver crisis. That the Abbasid dinar stands for eastern gold is an inference, as it was for the Seljuks |
+| Dirham `X-XAH`         | the Karakhanids, 991–1045                                                                  | §7. Its silver fell, so its value here is too high towards the end                                                                        |
+| Fatimid dinar `X-EGF`  | the Zirids, 1056–1148, solid                                                               | §6: coins in the Fatimids' name                                                                                                           |
+| Delhi tanka `X-INT`    | the Bahmanis, 1352–1491                                                                    | §5: 10.5–11 g, against Delhi's 11.2                                                                                                       |
+| Grivna `X-RUG`         | Novgorod, 1400–1409                                                                        | §5: the kuna was given up in 1410                                                                                                         |
+| Denarius `X-XRD`       | Mauretania, 20 BCE – 42 CE                                                                 | §6: Juba II's coins, 2.90 g                                                                                                               |
+| Kārṣāpaṇa `X-INA`      | Anurādhapura, 250 BCE – 1 BCE                                                              | §6. Used longer by one source, but the currency ends there                                                                                |
+
+All dotted unless said. Armenia and Makuria, found here too, are as the section on Bukhara's tanga above has them.
+
+**States without coins.** Grey meant one thing, "money not in the app". Fourteen states now say that they struck no coins, or had none in general use, and how people paid (`STATE_NOTES`), only where a source read says so. `checkMap` fails if a currency is drawn in a state in the years of its note. Wampum isn't drawn for the Haudenosaunee: its use as money was the colonists'.
+
+**Left out of the report's proposals**
+
+- **Bengal's cowries `X-INW`** under the Palas and Senas: the currency starts in 1669, and the map can't draw it earlier until its first year in the catalogue is moved.
+- **The new currencies (28, with those found since).** Each needs a catalogue entry, a value and pictures.
+- **Notes for the Xiongnu, Uyghurs, Kazakhs, Oirats, Dzungars and Kimek-Kipchaks:** the evidence is of trade across their borders, or of later times. The Dzungars minted copper at Yarkand.
+
+**How it was built.** Without CShapes, the Newberry atlas and the ice, which this session couldn't reach. The builder was run on Cliopatria and Natural Earth, with the other borders read back from the committed files. Before the change it gave the committed areas and timeline exactly for every currency changed here; only those currencies' entries were then replaced. A full `pnpm data:map` should give the same files.

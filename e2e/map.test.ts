@@ -270,6 +270,27 @@ test('a tap finds the state of the year before today’s country @mobile', async
 	await expect(names).toHaveText(['Maurya Empire']);
 });
 
+test('a state without coins says how people paid, and where that is known from @mobile', async ({
+	page
+}) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '1500');
+	await still(map);
+	await tap(map, [-72, -13.5]);
+	const here = dialog.getByRole('status');
+	await expect(here).toContainText('Inca Empire: No money in general use is known');
+	await expect(dialog.getByRole('link', { name: /Incan Economy/ })).toHaveAttribute(
+		'href',
+		/^https:/
+	);
+	// One whose money the app doesn't have says nothing of it.
+	await setYear(dialog, '1000');
+	await still(map);
+	await tap(map, [79, 11]);
+	await expect(here).toContainText('Chola Empire');
+	await expect(here.locator('small')).toHaveCount(0);
+});
+
 test('a disputed area says who administers and claims it @mobile', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await tap(map, [-59.2, -51.7]);

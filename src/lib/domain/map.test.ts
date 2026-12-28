@@ -12,6 +12,7 @@ import {
 	currenciesAt,
 	nameIn,
 	shapeName,
+	stateNoteAt,
 	yearsOf,
 	type MapData
 } from './map.js';
@@ -411,6 +412,31 @@ it('joins the codes of one currency', () => {
 	const account = (id: string) => index.get(id)?.kind === 'account';
 	expect(currenciesAt(joined, 1995, account).has('MXV')).toBe(false);
 	expect(refs('MXV', 1995)).toEqual(['c:70']);
+});
+
+it('draws money the app has over more of the states that used it', () => {
+	expect(refs('XAG', 1196)).toContain('h:Pagan Kingdom');
+	expect(refs('XAG', 1195)).not.toContain('h:Pagan Kingdom');
+	expect(areasAt(map, 'X-XAD', 850).map((a) => [a[0], !!a[3]])).toContainEqual([
+		'h:Aghlabid Dynasty',
+		false
+	]);
+	expect(refs('X-EGF', 1120)).toContain('h:Makuria');
+	// Silver tankas like Delhi's, not its billon
+	expect(refs('X-INT', 1400)).toContain('h:Bahmani Sultanate');
+	expect(refs('X-IND', 1400)).toEqual([]);
+	expect(refs('X-RUG', 1410)).toEqual([]);
+});
+
+it('says how people paid in a state without coins, where that is known', () => {
+	expect(stateNoteAt(map, 'h:Inca Empire', 1500)?.text).toContain('labour');
+	expect(stateNoteAt(map, 'h:Inca Empire', 1533)).toBeUndefined();
+	// Angkor paid in rice and silver when Zhou Daguan saw it: that is drawn, and nothing is said.
+	expect(stateNoteAt(map, 'h:Khmer Empire', 1295)).toBeDefined();
+	expect(stateNoteAt(map, 'h:Khmer Empire', 1296)).toBeUndefined();
+	expect(refs('XAG', 1296)).toContain('h:Khmer Empire');
+	// A state whose money the app doesn't have has no note: that isn't the same.
+	expect(stateNoteAt(map, 'h:Chola Empire', 1000)).toBeUndefined();
 });
 
 it('draws a unit of account over the countries that shared it', () => {
