@@ -10,10 +10,10 @@ class Update {
 	#worker: Promise<typeof import('./register.js')> | undefined;
 
 	/**
-	 * Register the service worker, once the page has loaded, so it doesn't compete with it. `base`
-	 * is the site's root, ending in a slash.
+	 * Register the service worker, once the page has loaded and its content is `shown`: it stores the whole
+	 * build, which would compete with them. `base` is the site's root, ending in a slash.
 	 */
-	start(base: string): void {
+	start(base: string, shown: Promise<void>): void {
 		// Not in development, where the files aren't built; nor in the single-file build.
 		if (!import.meta.env.PROD || import.meta.env.MODE === 'file') return;
 		// A script that is no longer on the server: another build has replaced this one.
@@ -27,7 +27,8 @@ class Update {
 			if (controlled) this.outdated = true;
 			controlled = true;
 		});
-		const go = () => {
+		const go = async () => {
+			await shown;
 			this.#worker = import('./register.js');
 			// Refused (a private window, storage blocked): the site works, online only.
 			this.#worker.then((w) => w.register(base, () => (this.ready = true))).catch(() => {});

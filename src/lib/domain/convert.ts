@@ -1,4 +1,5 @@
 import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
+import { METALS } from './convert-now.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
 import { hubAt } from './history.js';
 import type { HouseholdKit } from './household.js';
@@ -379,9 +380,6 @@ function placesIn(history: History, economy: EconomyId, x: Year, y: Year) {
 export const BULLION_NOTE =
 	'A rate from the two coins’ weights of silver or gold, not one traders quoted, which could differ.';
 
-/** The metals, which are their own (XAU, XAG). */
-const METALS = new Set<CurrencyId>(['XAU', 'XAG']);
-
 /**
  * The metal a currency was money of: its own (Currency.metal), or itself for gold and silver; or,
  * at `when`, the metal its history is quoted in then (the pound before 1789, in silver).
@@ -693,16 +691,4 @@ export function convertInverse(
 	return { ...unit, amount: targetAmount / unit.factor };
 }
 
-/**
- * Whether both sides are the same money: one currency, or two exchanged 1:1, with no price change
- * between them. Anything moved through time is an estimate, even where prices came out level.
- */
-export function isOneToOne(r: ConversionResult): boolean {
-	// The factor of rates that cancel out (1.95583 ÷ 1.95583) can be off by a rounding error.
-	// A stablecoin quoted at one dollar is still a price observed, not the same money.
-	return (
-		r.ok &&
-		Math.abs(r.factor - 1) < 1e-9 &&
-		r.steps.every((s) => s.operation !== 'inflate' && !(s.operation === 'fx' && s.quote))
-	);
-}
+export { isOneToOne } from './convert-now.js';

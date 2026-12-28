@@ -1,32 +1,44 @@
 /**
- * The icon sprite (scripts/data/icons.ts): one image holding every coin, note and flag, so the
- * page loads one small file instead of a request per icon. Its layout comes from the catalog.
- * Until the sprite has decoded, each icon shows its dominant colour, then fades to the picture.
+ * The icon sprite (scripts/data/icons.ts): one image holding every coin, note and flag, instead of a
+ * request per icon. Its layout comes from the catalog. It is 2.5 MB, so it loads after the page: when
+ * an icon needs it (`loadSprite`), or once the browser is idle. The most common currencies' icons
+ * come with the page, in a small sheet of their own (docs/spec.md N1). Until its image has decoded,
+ * each icon shows its dominant colour, then fades to the picture.
  */
+import firstUrl from '#lib/assets/first-icons.webp';
 import spriteUrl from '#lib/assets/icons.webp';
+import { firstCells } from '#lib/data/first-icons.js';
+import { COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 import type { Catalog } from '#lib/domain/types.js';
 
-export const SPRITE_URL: string = spriteUrl;
+export const FIRST_ICONS_URL: string = firstUrl;
 
 export const sprite = $state({
 	columns: 16,
 	rows: 1,
 	cell: [80, 60] as [number, number],
 	gutter: 0,
-	ready: false
+	ready: false,
+	/** The cells the small sheet repeats, in its order. */
+	first: [] as number[],
+	firstReady: false
 });
 
 /**
- * CSS background size and position that show sprite cell `cell` filling its element: the sheet
- * scaled so one cell is the element's size, offset past the cells before it and their gutters.
+ * CSS background size and position that show cell `cell` of a sheet (the sprite, unless said)
+ * filling its element: the sheet scaled so one cell is the element's size, offset past the cells
+ * before it and their gutters.
  */
-export function cellBackground(cell: number): { size: string; position: string } {
+export function cellBackground(
+	cell: number,
+	{ columns, rows }: { columns: number; rows: number } = sprite
+): { size: string; position: string } {
 	const [W, H] = sprite.cell;
 	const g = sprite.gutter;
 	const [pw, ph] = [W + 2 * g, H + 2 * g];
-	const [sheetW, sheetH] = [sprite.columns * pw, sprite.rows * ph];
-	const col = cell % sprite.columns;
-	const row = Math.floor(cell / sprite.columns);
+	const [sheetW, sheetH] = [columns * pw, rows * ph];
+	const col = cell % columns;
+	const row = Math.floor(cell / columns);
 	// A percentage position p puts the sheet at p × (element − sheet), all in element units.
 	const at = (offset: number, sheet: number, size: number) =>
 		sheet === size ? 0 : (offset / (sheet - size)) * 100;
@@ -36,24 +48,59 @@ export function cellBackground(cell: number): { size: string; position: string }
 	};
 }
 
-let started = false;
+/** An icon's own sheet, and its place there. */
+export function iconArt(cell: number) {
+	const at = sprite.first.indexOf(cell);
+	return at < 0
+		? { first: false, ready: sprite.ready, ...cellBackground(cell) }
+		: {
+				first: true,
+				ready: sprite.firstReady,
+				...cellBackground(at, { columns: sprite.first.length, rows: 1 })
+			};
+}
 
-/** Take the sprite's layout from the catalog and start loading it (browser only). */
-export function useSprite(layout: Catalog['sprite']): void {
+/** Missing (e.g. a copied single-file build without it): colours stay as placeholders. */
+async function decoded(url: string, then: () => void): Promise<void> {
+	try {
+		const img = new Image();
+		img.src = url;
+		await img.decode();
+		then();
+	} catch {
+		// As above.
+	}
+}
+
+let after: () => Promise<void> = async () => {};
+let loading: Promise<void> | undefined;
+
+/** Load the sprite, once what the page is for is shown (browser only). */
+export async function loadSprite(): Promise<void> {
+	if (typeof Image === 'undefined') return;
+	loading ??= after().then(() => decoded(spriteUrl, () => (sprite.ready = true)));
+	await loading;
+}
+
+/** Once the sprite is in, if an icon on the page has asked for it. */
+export const spriteSettled = async (): Promise<void> => loading;
+
+/**
+ * Take the sprite's layout from the catalog, and start on the small sheet. `shown` says when the
+ * sprite itself may load.
+ */
+export function useSprite(
+	layout: Catalog['sprite'],
+	index: CurrencyIndex,
+	shown: () => Promise<void>
+): void {
+	after = shown;
 	if (layout) {
 		sprite.columns = layout.columns;
 		sprite.rows = Math.ceil(layout.count / layout.columns);
 		sprite.cell = layout.cell;
 		sprite.gutter = layout.gutter ?? 0;
+		sprite.first = firstCells(COMMON, (id) => index.get(id)?.icon);
 	}
-	if (started || typeof Image === 'undefined') return;
-	started = true;
-	const img = new Image();
-	img.src = SPRITE_URL;
-	img
-		.decode()
-		.then(() => (sprite.ready = true))
-		.catch(() => {
-			// Missing (e.g. a copied single-file build without it): colours stay as placeholders.
-		});
+	if (typeof Image !== 'undefined') void decoded(firstUrl, () => (sprite.firstReady = true));
 }

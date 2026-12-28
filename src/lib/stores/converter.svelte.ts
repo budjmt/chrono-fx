@@ -1,15 +1,9 @@
-import { isAsset, isPriced, type AssetPack } from '#lib/domain/assets.js';
-import {
-	convert,
-	convertInverse,
-	metalOf,
-	whenOf,
-	type ConversionContext
-} from '#lib/domain/convert.js';
-import { dayPointAt } from '#lib/domain/history.js';
-import { dailyOf } from '#lib/domain/inflation.js';
+import { isAsset, type AssetPack } from '#lib/domain/assets.js';
+import type { ConversionContext } from '#lib/domain/convert.js';
+import * as today from '#lib/domain/convert-now.js';
+import { engine } from '#lib/domain/engine-later.svelte.js';
 import type { HouseholdKit } from '#lib/domain/household.js';
-import { Lineage } from '#lib/domain/lineage.js';
+import type { Lineage } from '#lib/domain/lineage.js';
 import type {
 	ConversionMethod,
 	ConversionRequest,
@@ -64,12 +58,17 @@ import {
 } from '#lib/format/subunits.js';
 import type { LinkProblem } from '#lib/format/summary.js';
 import { readMultiple, type MultipleReading } from '#lib/format/multiples.js';
-import { QUANTITY_MEASURES, quantityPrices, servesYears } from '#lib/domain/quantity.js';
+import { QUANTITY_MEASURES } from '#lib/domain/quantity.js';
 import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
 export type { LinkProblem };
 
 export type Side = 'from' | 'to';
+
+/** At today's rates until the engine is in (`needsEngine`). */
+const convert: typeof today.convert = (req, ctx) => (engine.in ?? today).convert(req, ctx);
+const convertInverse: typeof today.convertInverse = (amount, req, ctx) =>
+	(engine.in ?? today).convertInverse(amount, req, ctx);
 
 /**
  * A method, or one of two ways of picking it for each conversion:
@@ -165,12 +164,13 @@ interface Sweep {
  * alone is worked out again at every read where no effect uses it, as in the unit tests.
  */
 const lineages = new WeakMap<History, WeakMap<CurrencyIndex, Lineage>>();
-function lineageOf(history: History, index: CurrencyIndex): Lineage {
+function lineageOf(history: History, index: CurrencyIndex): Lineage | undefined {
+	if (!engine.in) return undefined;
 	let byIndex = lineages.get(history);
 	if (!byIndex) lineages.set(history, (byIndex = new WeakMap()));
 	let lineage = byIndex.get(index);
 	if (!lineage) {
-		lineage = new Lineage(history.lineage, (id) => index.get(id));
+		lineage = new engine.in.Lineage(history.lineage, (id) => index.get(id));
 		byIndex.set(index, lineage);
 	}
 	return lineage;
@@ -238,6 +238,15 @@ export class ConverterState {
 		return yearOf(this.snapshot!.date);
 	}
 
+	/** Whether the conversion takes more than today's rates. */
+	get needsEngine(): boolean {
+		return (
+			this.needsHistory ||
+			this.needsAssets ||
+			!(isAutomatic(this.method) || this.method === 'itc' || this.method === 'cti')
+		);
+	}
+
 	/** Pinned years or historical currencies need the history data. */
 	get needsHistory(): boolean {
 		const historical = (id: CurrencyId) => this.#index.get(id)?.validTo !== undefined;
@@ -262,7 +271,7 @@ export class ConverterState {
 	#assetDated(side: Side, when: Period): boolean {
 		const ids = side === 'from' ? [this.from, this.to] : [this.to, this.from];
 		const s = this.assets?.assets[ids.find(isAsset) ?? ''];
-		return !!s && isPriced(s, when);
+		return !!s && !!engine.in?.isPriced(s, when);
 	}
 
 	// ── Months (F11): only for years of high inflation, or of a digital asset ───
@@ -380,7 +389,7 @@ export class ConverterState {
 		const own = this.monthly?.days?.[this.codeIn(side, year)];
 		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) => {
 			const p = { year, month, day };
-			return own ? dayPointAt(own, p) : dailyOf(this.monthly, e.economy, p);
+			return own ? engine.in?.dayPointAt(own, p) : engine.in?.dailyOf(this.monthly, e.economy, p);
 		});
 	}
 
@@ -510,7 +519,7 @@ export class ConverterState {
 		if (!this.byHousehold || !this.household) return [];
 		const ctx = this.#context();
 		const at = this.#sideAt(side, this.pin(side), false);
-		return this.household.placesFor(ctx, at, whenOf(at, ctx));
+		return engine.in ? this.household.placesFor(ctx, at, engine.in.whenOf(at, ctx)) : [];
 	}
 
 	/** A side's place: the one chosen, or the only one there is. Never picked from several. */
@@ -533,8 +542,11 @@ export class ConverterState {
 
 	/** The year a side's amount is of, compared by household purchasing power. */
 	householdYear(side: Side): Year | undefined {
-		return this.household?.yearFor(
-			whenOf(this.#sideAt(side, this.pin(side), false), this.#context())
+		return (
+			engine.in &&
+			this.household?.yearFor(
+				engine.in.whenOf(this.#sideAt(side, this.pin(side), false), this.#context())
+			)
 		);
 	}
 
@@ -608,8 +620,8 @@ export class ConverterState {
 			!!h &&
 			(this.fromYear !== undefined || this.toYear !== undefined) &&
 			QUANTITY_MEASURES.some((m) => {
-				const q = quantityPrices(h, m, this.from, this.to);
-				return !!q && servesYears(q, [this.fromYear, this.toYear]);
+				const q = engine.in?.quantityPrices(h, m, this.from, this.to);
+				return !!q && !!engine.in?.servesYears(q, [this.fromYear, this.toYear]);
 			})
 		);
 	}
@@ -626,6 +638,8 @@ export class ConverterState {
 	 */
 	get metalSide(): CurrencyId | undefined {
 		const ctx = this.#context();
+		const { metalOf } = engine.in ?? {};
+		if (!metalOf) return [this.from, this.to].find((id) => today.METALS.has(id));
 		return metalOf(ctx, this.from, this.pin('from')) ?? metalOf(ctx, this.to, this.pin('to'));
 	}
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Currency } from '#lib/domain/types.js';
 	import GlyphBadge from './GlyphBadge.svelte';
-	import { cellBackground, sprite } from './icons.svelte.js';
+	import { iconArt, loadSprite } from './icons.svelte.js';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 
 	/**
@@ -27,7 +27,10 @@
 	} = $props();
 
 	const icon = $derived(currency.icon);
-	const bg = $derived(icon ? cellBackground(icon.cell) : undefined);
+	const bg = $derived(icon && iconArt(icon.cell));
+	$effect(() => {
+		if (bg && !bg.first) void loadSprite();
+	});
 	const open = () => showPictures(currency);
 </script>
 
@@ -64,7 +67,8 @@
 	{#if icon}
 		<span
 			class="art sprite-art {icon.kind}"
-			class:ready={sprite.ready}
+			class:first={bg?.first}
+			class:ready={bg?.ready}
 			style:--ph={icon.color}
 			style:--bg-size={bg?.size}
 			style:--bg-pos={bg?.position}

@@ -988,3 +988,29 @@ test.describe('year sliders', () => {
 		await expect(page.locator('.summary')).toContainText(/≈.*\b1\s*Ft/s);
 	});
 });
+
+test('the full icon sheet waits for the conversion, and other icons then use it (N1)', async ({
+	page
+}) => {
+	const asked: string[] = [];
+	page.on('request', (r) => asked.push(r.url()));
+	const at = (name: RegExp) => asked.findIndex((u) => name.test(u));
+	let release = () => {};
+	const held = new Promise<void>((done) => (release = done));
+	await page.route(/history\.json/, async (route) => {
+		await held;
+		await route.continue();
+	});
+	await page.goto('/?from=GBP&fromYear=1950&to=PLN&amount=100');
+	await expect.poll(() => at(/history\.json/)).toBeGreaterThan(-1);
+	expect(at(/first-icons\..*webp/)).toBeGreaterThan(-1);
+	const icon = (label: RegExp) => page.getByRole('button', { name: label }).locator('.sprite-art');
+	await expect(icon(/Source currency/)).toHaveClass(/ready/);
+	// Poland's flag isn't in the small sheet: its colour stands in.
+	await expect(icon(/Target currency/)).not.toHaveClass(/ready/);
+	expect(at(/\/icons\..*webp/)).toBe(-1);
+	release();
+	await expect(page.locator('.summary')).toContainText('PLN at today’s prices');
+	await expect(icon(/Target currency/)).toHaveClass(/ready/);
+	expect(at(/\/icons\..*webp/)).toBeGreaterThan(at(/history\.json/));
+});

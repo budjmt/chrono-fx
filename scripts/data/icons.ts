@@ -67,6 +67,7 @@ import {
 	type FlagStatement,
 	type Infobox
 } from './sources/wikimedia.js';
+import { FIRST_ICONS_PATH, firstIcons } from './first-icons.js';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -965,6 +966,10 @@ export async function buildIcons(
 	mkdirSync(dirname(SPRITE_PATH), { recursive: true });
 	const old = existsSync(SPRITE_PATH) ? readFileSync(SPRITE_PATH) : undefined;
 	if (!old?.equals(sprite)) writeFileSync(SPRITE_PATH, sprite);
+	const layout = { cell: CELL, columns: COLUMNS, count, gutter: G };
+	const first = await firstIcons(sprite, layout, (id) => icons.get(id));
+	const oldFirst = existsSync(FIRST_ICONS_PATH) ? readFileSync(FIRST_ICONS_PATH) : undefined;
+	if (!oldFirst?.equals(first)) writeFileSync(FIRST_ICONS_PATH, first);
 
 	// The gallery's copies of pictures from outside Commons; any no longer used are removed.
 	mkdirSync(PICTURES_DIR, { recursive: true });

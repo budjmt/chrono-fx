@@ -6,7 +6,12 @@
 	import { page } from '$app/state';
 	import ConversionSide from '#lib/components/ConversionSide/ConversionSide.svelte';
 	import { colourOf } from '#lib/domain/currency-colour.js';
-	import { SPRITE_URL, useSprite } from '#lib/components/primitives/icons.svelte.js';
+	import {
+		FIRST_ICONS_URL,
+		loadSprite,
+		spriteSettled,
+		useSprite
+	} from '#lib/components/primitives/icons.svelte.js';
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import CalculationPanel from '#lib/components/Explanation/CalculationPanel.svelte';
 	import HouseholdChoice from '#lib/components/Household/HouseholdChoice.svelte';
@@ -17,7 +22,8 @@
 	import Wordmark from '#lib/components/Brand/Wordmark.svelte';
 	import PinButton from '#lib/components/YearPin/PinButton.svelte';
 	import CurrencyActions from '#lib/components/ConversionSide/CurrencyActions.svelte';
-	import { isOneToOne } from '#lib/domain/convert.js';
+	import { isOneToOne } from '#lib/domain/convert-now.js';
+	import { engine } from '#lib/domain/engine-later.svelte.js';
 	import ReferencesLater from '#lib/components/References/ReferencesLater.svelte';
 	import { ASSET_LICENCE, ASSET_SOURCE, DIGITAL_ASSETS, withAssets } from '#lib/data/assets.js';
 	import { isAsset } from '#lib/domain/assets.js';
@@ -94,7 +100,7 @@
 	const session = new AppSession(index, data.rates);
 	const conv = session.conv;
 	// svelte-ignore state_referenced_locally
-	useSprite(data.catalog.sprite);
+	useSprite(data.catalog.sprite, index, () => conversionShown());
 	/** Favorites, recents, last conversion and settings, from this browser (U5, U9). */
 	const prefs = new Preferences();
 	let browserLocale = $state<string>();
@@ -235,6 +241,7 @@
 
 	// ── History (M2): loaded on demand ─────────────────────────────────────────
 	$effect(() => session.syncHistory());
+	$effect(() => session.syncEngine());
 	$effect(() => session.syncMonthly());
 	$effect(() => session.syncAssets());
 	$effect(() => session.syncHousehold());
@@ -404,7 +411,9 @@
 	/** The conversion on screen comes first: until its history is in, for 10 seconds at most. */
 	const conversionShown = async () => {
 		const waiting = () =>
-			!session.ready || (conv.needsHistory && !conv.history && !session.historyError);
+			!session.ready ||
+			((conv.needsHistory ? !conv.history : conv.needsEngine && !engine.in) &&
+				!session.historyError);
 		for (let i = 0; i < 40 && waiting(); i++) await new Promise((done) => setTimeout(done, 250));
 	};
 	const savesData = () =>
@@ -438,11 +447,16 @@
 		let gone = false;
 		const steps: (() => Promise<unknown>)[] = [
 			loadPins,
+			() => engine.load(),
 			// At least 420 KB: not for someone who asked their browser to save data.
 			async () => {
 				if (savesData()) return;
 				await conversionShown();
 				await prepareMap();
+			},
+			// The other currencies' icons, 2.5 MB: likewise.
+			async () => {
+				if (!savesData()) await loadSprite();
 			},
 			() => sourceNotes.load(),
 			() => failureLater.load(),
@@ -723,7 +737,7 @@
 			store: browserStorage()
 		});
 		// Offline use (U7), and today's rates once a lost connection is back.
-		update.start(resolve('/'));
+		update.start(resolve('/'), conversionShown().then(spriteSettled));
 		const online = () => {
 			if (session.offline) void session.refreshRates(browserStorage());
 		};
@@ -870,10 +884,10 @@
 	<!-- The bundled rates' date, for app.html: newer live rates saved by an earlier visit hide the
 	     page until the app shows them. -->
 	<meta name="rates-date" content={data.rates.date} />
-	<!-- One small image holds every currency icon; fetch it with the page, not after. (Not in
-	     the single-file build, where it is already in the page.) -->
-	{#if !SPRITE_URL.startsWith('data:')}
-		<link rel="preload" as="image" type="image/webp" href={SPRITE_URL} />
+	<!-- One small image holds the most common currencies' icons; fetch it with the page, not after.
+	     (Not in the single-file build, where it is already in the page.) -->
+	{#if !FIRST_ICONS_URL.startsWith('data:')}
+		<link rel="preload" as="image" type="image/webp" href={FIRST_ICONS_URL} />
 	{/if}
 </svelte:head>
 

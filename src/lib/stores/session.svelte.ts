@@ -28,6 +28,7 @@ import type {
 	Summary
 } from '#lib/domain/types.js';
 import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
+import { engine } from '#lib/domain/engine-later.svelte.js';
 import { ConverterState, DEFAULTS } from './converter.svelte.js';
 
 type Fetch = typeof fetch;
@@ -262,14 +263,22 @@ export class AppSession {
 		const needed = this.conv.needsHistory || this.wantHistory;
 		if (!needed || this.conv.history || this.historyError || this.#historyLoading) return;
 		this.#historyLoading = true;
-		this.#deps
-			.loadHistory(this.#deps.fetch)
-			.then((h) => {
+		// With the code that reads it, at the same time.
+		Promise.all([this.#deps.loadHistory(this.#deps.fetch), engine.load()])
+			.then(([h]) => {
 				this.conv.history = h;
 				this.historyError = undefined;
 			})
 			.catch(() => (this.historyError = HISTORY_ERROR))
 			.finally(() => (this.#historyLoading = false));
+	}
+
+	/** The code alone, for a digital asset, or a method chosen without a year. Reactive, as above. */
+	syncEngine(): void {
+		void this.#historyAttempt;
+		const alone = this.conv.needsEngine && !this.conv.needsHistory;
+		if (!alone || engine.in || this.historyError) return;
+		void engine.load().catch(() => (this.historyError = HISTORY_ERROR));
 	}
 
 	/** Load the months once a pinned year has them. Reactive, and waits after a failure, as above. */
