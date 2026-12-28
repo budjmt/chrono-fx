@@ -34,6 +34,10 @@ const BERTH = 0.12;
 const SHORE = 0.04;
 /** Less than this in common is no touch, in square degrees: about a square kilometre. */
 const TOUCH = 1e-4;
+/** A landmass, not an island whose coast a source may have beside it, is larger than this, in square degrees. */
+const LANDMASS = 1;
+/** A state holds some of a landmass if it has more of it than this, in square degrees: about 500 km². */
+const HOLD = 0.05;
 
 const { ClipType, PolyFillType, PolyType, JoinType, EndType } = clipper;
 
@@ -195,7 +199,9 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
  * The states of a source, each reaching over today's shore where its own coast is near it, but not
  * into a state of the same years or what that has reached over, nor inland: New Sweden and Maryland
  * both had the same shore of the Delaware (the user, 2026-12-27). Nor over any of `places` that its own outline doesn't
- * touch: Dominica, which CShapes leaves out, was half Guadeloupe's and half Martinique's.
+ * touch: Dominica, which CShapes leaves out, was half Guadeloupe's and half Martinique's. Nor over a
+ * landmass of which it holds next to nothing: specks of the Kalmar Union in Ireland became whole
+ * counties, and Norway's Hebrides ran into Ulster (the user, 2026-12-27).
  */
 export function overTheShore<T extends Dated>(
 	states: T[],
@@ -217,6 +223,9 @@ export function overTheShore<T extends Dated>(
 		[],
 		PolyFillType.pftNonZero
 	);
+	const masses = whole
+		.filter((path) => clipper.Clipper.Area(path) > LANDMASS * UNIT ** 2)
+		.map((path) => ({ box: boxOf([path]), tiles: squares([path]) }));
 	/** Farther than that from any shore. */
 	const inland = squares(offset(whole, -REACH));
 	const all = states.map((state) => {
@@ -267,6 +276,26 @@ export function overTheShore<T extends Dated>(
 			// The sea around them too, but nothing of the places it does touch.
 			const sea = combine(ClipType.ctDifference, wide, own, PolyFillType.pftNonZero);
 			added = combine(ClipType.ctDifference, added, [...foreign.flatMap((p) => p.paths), ...sea]);
+		}
+		if (added.length) {
+			const now = boxOf(added);
+			// Only the rings near a square: with all of them the build took twice as long.
+			const rings = clean(o).map((path) => ({ path, box: boxOf([path]) }));
+			for (const { box: far, tiles } of masses) {
+				if (!meet(far, now)) continue;
+				let held = 0;
+				for (const t of tiles) {
+					if (held > HOLD * UNIT ** 2) break;
+					const near = rings.filter((ring) => meet(ring.box, t.box)).map((ring) => ring.path);
+					if (!near.length) continue;
+					for (const path of combine(ClipType.ctIntersection, near, t.paths))
+						held += clipper.Clipper.Area(path);
+				}
+				if (held > HOLD * UNIT ** 2) continue;
+				const there = tiles.filter((t) => meet(t.box, now)).flatMap((t) => t.paths);
+				added = combine(ClipType.ctDifference, added, there, PolyFillType.pftNonZero);
+				if (!added.length) break;
+			}
 		}
 		if (!added.length) return state;
 		o.added = { paths: added, box: boxOf(added) };

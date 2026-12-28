@@ -45,6 +45,24 @@ describe('overTheShore', () => {
 		expect(count(states, 8.013, 0.021)).toBe(1);
 	});
 
+	it('reaches over no landmass of which a state holds only a speck', () => {
+		// An island of two square degrees beside the state's own land, with a speck of the state on it.
+		const own = box(0, 0.04, 4.98, 10);
+		const speck = box(10.7, 4, 10.8, 4.1);
+		const shape = {
+			type: 'MultiPolygon' as const,
+			coordinates: [own.coordinates, speck.coordinates]
+		};
+		const [state] = overTheShore(
+			[{ name: 'west', from: 1402, to: 1406, shape }],
+			[box(0, 0, 10, 10), box(10.6, 3, 11.6, 5)]
+		);
+		const drawn = state!.shape as Polygon | MultiPolygon;
+		expect(holds(drawn, 2.013, 0.021)).toBe(true);
+		expect(holds(drawn, 10.753, 4.053)).toBe(true);
+		expect(holds(drawn, 10.653, 4.253)).toBe(false);
+	});
+
 	it('gives no land to two states of the same years', () => {
 		for (let x = 4.9; x < 5.1; x += 0.0073)
 			for (let y = -0.05; y < 0.1; y += 0.0073) expect(count(states, x, y)).toBeLessThan(2);

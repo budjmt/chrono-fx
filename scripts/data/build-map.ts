@@ -31,6 +31,7 @@ import {
 	DRAWN_ALREADY,
 	GROUPED,
 	LEFT_OUT,
+	NOT_THERE,
 	MEMBERS,
 	NOT_DISPUTED,
 	NOT_DRAWN,
@@ -51,7 +52,8 @@ import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
 import { timelinePlaces } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
-import { clipped, overTheShore } from './map-coast.js';
+import { clipped, overTheShore, without } from './map-coast.js';
+import { closed, shared } from './map-edges.js';
 import { colonies, withColonies } from './map-colonies.js';
 import { contested, datesOf, disputedIn } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
@@ -156,7 +158,9 @@ function joined(shapes: Shape[]): MultiPolygon {
 	const topo = topology({
 		all: { type: 'GeometryCollection', geometries: shapes.map(wound) } as never
 	});
-	return merge(topo, (topo.objects.all as GeometryCollection).geometries as never);
+	return closed(
+		merge(topo, (topo.objects.all as GeometryCollection).geometries as never) as MultiPolygon
+	);
 }
 
 /** Every September from 1850, on one grid. */
@@ -226,7 +230,7 @@ function borders(layers: Record<string, Border[]>, detail: number, steps = 1e5):
 	weighed.arcs.forEach((arc, i) => {
 		for (const point of arc) point[2]! /= Math.max(1e-6, size.get(i) ?? 1);
 	});
-	return unturned(quantize(simplify(weighed as never, detail) as never, steps) as Topology);
+	return unturned(shared(quantize(simplify(weighed as never, detail) as never, steps) as Topology));
 }
 
 /**
@@ -408,7 +412,12 @@ async function main() {
 	const settled = colonies(readShapefile(await file('newberry')));
 	const twice = settled.find((s) => polities.some((p) => p.name === s.name));
 	if (twice) throw new Error(`map-colonies.ts: Cliopatria has a ${twice.name} too`);
-	const past = withColonies(polities, settled);
+	const past = withColonies(polities, settled).map((p) => {
+		const places = NOT_THERE.filter(({ states }) => states.includes(p.name)).flatMap((n) =>
+			n.places.map((ref) => (ref.startsWith('r:') ? regions : territories).get(ref.slice(2))!)
+		);
+		return places.length ? { ...p, shape: without(p.shape, places, 0) ?? p.shape } : p;
+	});
 
 	// ── Which territories, and when ──────────────────────────────────────────
 	const { region } = require('cldr-core/supplemental/currencyData.json').supplemental
