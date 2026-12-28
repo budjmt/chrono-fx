@@ -99,7 +99,10 @@ export default defineConfig(({ mode }) => {
 		test: {
 			include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
 			environment: 'node',
-			setupFiles: ['./vitest.setup.ts']
+			setupFiles: ['./vitest.setup.ts'],
+			// A worker runs one file after another: starting one for each took longer than the tests. So a
+			// file puts back what it changes outside itself (globals, mocks, the stores).
+			isolate: false
 		},
 		resolve: process.env.VITEST ? { conditions: ['browser'] } : undefined
 	};
