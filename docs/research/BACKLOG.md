@@ -1130,6 +1130,21 @@ The reform of January 1952 is crossed at 20 to 1, which its article 15 sets for 
 - **Unread lead:** "Poverty in Romania 1945–1989" ([jppc.ro](http://jppc.ro/index.php/jppc/article/download/153/134)): a search extract gives a working family's cost of living, October 1948 to October 1949, as 12,480 lei. One level is no index.
 - **Status:** `blocked` on the 1966 book.
 
+**1952 filled, 2026-12-28, Claude Code** (commit `R-020: Romania's prices in 1952`): at D, from pay over real wages, 1.1% above 1951. Evidence: m0-data-sources.md, "Romania's prices, 1950–53". This replaces the empty 1952 above.
+
+- **New source, open to read:** [_Revista de Statistică_](https://archive.org/details/revista-de-statistica-iulie-decembrie-1963-xii-7-12), the statistics office's journal, 1961–85 with a few gaps, put on the Internet Archive in September 2026. February 1961, p. 52, has real wages for 1951–58. The text of every volume there was searched for prices and real wages in 1948, 1949 and 1952.
+- **For the user to decide:** pay over real wages would also put 1953 and 1954 11% and 13% higher than the app has them. Recommended: keep them, as the UN's 15% rise in 1955 is about retail prices.
+- **Still open:** 1948–49. Gross pay is known (293 and 335 lei, against 366 in 1950); a real wage index or a price index is missing.
+- **Would settle it (for a person to fetch):**
+  - the 1966 book, pp. 284–285 (no scan found);
+  - _Anuarul statistic al R.S.R. 1965_, whose table of retail sales covers "anii 1948–1964" (_Revista de Statistică_, 1966, second half), with a note on p. 402;
+  - Montias, _Economic Development in Communist Rumania_ (1967), [on loan](https://archive.org/details/economicdevelopm0000mont);
+  - Grama's thesis _Labouring Along_ (Central European University, 2017), on wages in 1944–58: its old address leads only to the [repository's front page](https://openresearch.ceu.edu/), whose search is closed to programs.
+- **Dead ends:** Axenciuc's volumes 1 and 2 (national income by year from 1950, in constant prices; current prices for some years, not 1952); the regional yearbook of [Pitești, 1960](https://archive.org/details/anuar-regiunea-arges-1960), p. 124 (sales by value for 1950–59, by volume only from 1955);
+  "Poverty in Romania" (jppc.ro: no such index in its text); Ilie on household incomes (_Calitatea vieții_, 2017: ratios of incomes only).
+- **Not opened, by their own rules or a bot check:** HathiTrust, biblioteca-digitala.ro, Europeana, acad.ro, digitool.bibnat.ro, MPRA, the Open Society Archives and _Studia UBB Historia_.
+- **Status:** `blocked`, for 1948–49 only.
+
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index

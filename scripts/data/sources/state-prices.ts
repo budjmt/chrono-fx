@@ -118,9 +118,11 @@ export const STATE_PRICES = {
 };
 
 /** Average net monthly pay in lei, as Romania's statistics office gives it (the pension bill of 2023, annex 7). */
-const ROMANIA_PAY = { 1950: 337, 1955: 499, 1960: 802, 1962: 880 };
+const ROMANIA_PAY = { 1950: 337, 1951: 365, 1952: 370, 1955: 499, 1960: 802, 1962: 880 };
 /** Real wages, 1962 = 100: Statistisches Bundesamt, Rumänien (1967), p. 21. */
 const ROMANIA_REAL = { 1955: 63, 1960: 93, 1962: 100 };
+/** Real wages in 1952, 1951 = 100 (Demetrescu, Revista de Statistică, February 1961, p. 52). */
+const ROMANIA_REAL_1952 = 100.3;
 
 /** Retail trade by value (Statistical Yearbook 1959, p. 371) and by volume (World Economic Survey 1957, p. 126), 1953 = 100. */
 const ROMANIA_TRADE = {
@@ -136,8 +138,10 @@ const ROMANIA_TRADE = {
  * - 1959 from 1960: pay rose 9% and real wages 11%.
  * - 1950 from 1955: pay rose from 337 to 499 lei, and real wages by 28%.
  * - 1951–53 from 1954: retail trade in current prices over retail trade in constant prices, as the UN did for 1955.
- *   1952 is left empty. The yearbooks of 1957 and 1959 differ by a quarter on its value (80 and 64), and their middle would make it
- *   the cheapest year, where the UN judged December 1952 dearer than September 1953 (World Economic Survey 1957, p. 119, note 9).
+ * - 1952 from 1951: pay rose from 365 to 370 lei and real wages by 0.3%, so prices by 1.1% (R-020, 2026-12-28). Trade isn't used:
+ *   the yearbooks of 1957 and 1959 differ by a quarter on its value that year (80 and 64). 1952 comes out dearer than 1953, as the UN
+ *   judged (World Economic Survey 1957, p. 119, note 9).
+ * The same pay and real wages would put 1953 and 1954 about 11% and 13% higher than trade does (m0-data-sources.md, 2026-12-28).
  * All in new lei: on 28 January 1952 pay and prices alike were divided by 20 (decision 147, article 15).
  */
 export const ROMANIA_1950: Record<number, number> = (() => {
@@ -148,9 +152,11 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 	const p60 = level(1960);
 	const p54 = p55 / 1.15;
 	const trade = (y: keyof typeof ROMANIA_TRADE) => ROMANIA_TRADE[y][0] / ROMANIA_TRADE[y][1];
+	const p51 = (p54 * trade(1951)) / trade(1954);
 	return {
 		1950: (p55 * 1.28 * ROMANIA_PAY[1950]) / ROMANIA_PAY[1955],
-		1951: (p54 * trade(1951)) / trade(1954),
+		1951: p51,
+		1952: (p51 * (ROMANIA_PAY[1952] / ROMANIA_PAY[1951])) / (ROMANIA_REAL_1952 / 100),
 		1953: (p54 * trade(1953)) / trade(1954),
 		1954: p54,
 		1955: p55,
@@ -166,6 +172,7 @@ export const ROMANIA_1950: Record<number, number> = (() => {
 const ROMANIA_NOTES: Record<number, string> = {
 	1950: 'This year is taken from 1955: by then average pay had risen 48% and real wages 28%. The UN judged that prices rose considerably from June 1950 to September 1953, without a figure; here the two years are level.',
 	1951: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
+	1952: 'This year is taken from 1951: average pay rose 1.4% and real wages 0.3%. Sources disagree on the value of trade that year.',
 	1953: 'This year is taken from 1954, by the value of retail trade divided by its volume.',
 	1954: 'This year is taken from 1955, when the average retail price rose about 15% as rationing ended.',
 	1955: 'This year is average pay divided by the index of real wages, which gives official prices within about 1% for 1963–65.',
@@ -196,7 +203,16 @@ export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 		cite: book('un-syb-1959', 371, ['Roumanie', '21 82 64 100 115 145 160'])
 	},
 	{
-		label: 'CPI RO 1952, the earlier value',
+		label: 'CPI RO 1952, real wages',
+		// Read on the page image: the scan's text gives the years a column late.
+		cite: read(
+			'Demetrescu, M. (1961). Cu privire la elasticitatea cererii de mărfuri. Revista de Statistică, 10(2), 51–53, p. 52',
+			'https://archive.org/details/revista-de-statistica-iulie-decembrie-1963-xii-7-12',
+			'Creșterea relativă a salariului real 100 100,3 103,3 111,8 120,3'
+		)
+	},
+	{
+		label: 'CPI RO 1952, the earlier value of trade, not used',
 		cite: book('un-syb-1957', 390, [
 			'Romania (General)',
 			'1950, 71; 1951, 89; 1952, 80; 1953, 100; 1954,'
@@ -232,7 +248,7 @@ export const ROMANIA_CITES: { label: string; cite: Citation }[] = [
 	},
 	{
 		label: 'CPI RO pay',
-		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '337', '499', '802', '880'])
+		cite: book('ces-ro-2023', 1, ['Salariul mediu anual', '337', '365', '370', '499', '802', '880'])
 	},
 	{
 		label: 'CPI RO real wages',

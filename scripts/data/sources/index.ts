@@ -6618,7 +6618,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1961',
 			title: 'World Economic Survey 1957, 1959 and 1960',
 			detail:
-				'1957, p. 119; 1959, table 6-14, p. 237; 1960, p. 228. Pay: Romania’s pension bill of 2023, annex 7. Real wages: Statistisches Bundesamt, Rumänien (1967), p. 21',
+				'1957, p. 119; 1959, table 6-14, p. 237; 1960, p. 228. Pay: Romania’s pension bill of 2023, annex 7. Real wages: Statistisches Bundesamt, Rumänien (1967), p. 21; for 1952, Revista de Statistică, February 1961, p. 52',
 			publisher: 'United Nations, New York',
 			url: 'https://web.archive.org/web/20240825191730/https://www.un.org/en/development/desa/policy/wess/wess_archive/searchable_archive/1960_WESS_Full.PDF'
 		}

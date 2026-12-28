@@ -3781,11 +3781,11 @@ the bank's selling rates: 64.65, 58.12, 53.00 and 71.41. A króna's gold parity 
 
 ## Romania's prices, 1950–53 (2026-12-25, R-020)
 
-Added at D, all **derived**. 1952 is left empty. The break moves from 1954 to 1950. 1948–49 stay empty, and nothing joins 1947 to 1950.
+Added at D, all **derived**. 1952 was left empty until 2026-12-28 (end of this section). The break moves from 1954 to 1950. 1948–49 stay empty, and nothing joins 1947 to 1950.
 
-| 1962 = 100 | 1950 | 1951 | 1952    | 1953 | 1954 |
-| ---------- | ---- | ---- | ------- | ---- | ---- |
-| Prices     | 77.8 | 80.5 | (empty) | 77.6 | 78.3 |
+| 1962 = 100 | 1950 | 1951 | 1952 | 1953 | 1954 |
+| ---------- | ---- | ---- | ---- | ---- | ---- |
+| Prices     | 77.8 | 80.5 | 81.4 | 77.6 | 78.3 |
 
 - **1950, from 1955:** real wages in 1955 were 128 on 1950 = 100 (UN, [_World Economic Survey 1955_](https://archive.org/details/world-economic-and-social-survey_1955), table 105, p. 199). Net pay rose from 337 to 499 lei (annex 7, as above).
   So prices rose by (499 / 337) / 1.28 = 1.157. The _Economic Survey of Europe in 1956_ (table XXI, p. A-35) gives the same 28%.
@@ -3799,7 +3799,7 @@ Added at D, all **derived**. 1952 is left empty. The break moves from 1954 to 19
 
 - **Why the 1959 yearbook:** it is the later one, and the 1960 and 1961 yearbooks repeat it. Its low 1948 suggests that it leaves out private trade, as the volume does (note d); the yearbooks don't say, so this is an inference.
   From 1954 the two editions agree within 1%.
-- **1952 is left empty** (review, 2026-12-25). The two editions give 81 and 101 (1953 = 100). Their middle, 91, would make 1952 the cheapest year, where the UN judged December 1952 dearer than September 1953 (below).
+- **1952 can't come from trade** (review, 2026-12-25; it was left empty until 2026-12-28). The two editions give 81 and 101 (1953 = 100). Their middle, 91, would make 1952 the cheapest year, where the UN judged December 1952 dearer than September 1953 (below).
 - **The currency reform:** all the figures are in new lei. Decision 147 of 26 January 1952, article 15, divided pay and "toate prețurile și tarifele în vigoare până la data reformei bănești" by "coeficientul 20"
   ([transcription](https://amintiridincomunism.wordpress.com/2019/01/01/hotararea-nr-147-1952/)). The worse rates, 50 to 400 to 1, were for cash and savings, not for prices.
 - **Check on goods:** the _Economic Survey of Europe in 1953_ ([table LIV, p. 281](https://archive.org/details/economic-survey-of-europe_1953)) prices 18 goods in new lei, though not each at every date. Unweighted geometric means:
@@ -3831,6 +3831,23 @@ This fits the figures, but the equal weights are arbitrary: no source gives the 
 - **November 1947's 1,700** is in old lei. At 20 to 1 it is 85, so prices rose by 17.6% to 1950 (**derived**: 100 × 20 / 1,700).
 - **Terms of these two books:** in copyright, and free to read on the institute's site; facts cited, with short quotes.
 - **Terms:** UN publications and a government decision; figures cited as facts. The figures were read on the page images. The scan's text has 1952's volume wrong (7 for 79).
+
+**1952 filled at D (2026-12-28, derived).** The statistics office's own journal prints real wages for each year of 1951–58: M. Demetrescu, "Cu privire la elasticitatea cererii de mărfuri", [_Revista de Statistică_](https://archive.org/details/revista-de-statistica-iulie-decembrie-1963-xii-7-12), February 1961, p. 52
+(file "Ianuarie-Iunie 1961", image 137): "Creșterea relativă a salariului real 100 100,3 103,3 111,8 120,3", from 1951. Net pay is in annex 7 (above). Prices are pay over real wages, as already used for 1950, 1955 and 1960.
+
+| 1955 = 100, derived         | 1950 | 1951 | 1952  | 1953  | 1954  |
+| --------------------------- | ---- | ---- | ----- | ----- | ----- |
+| Net pay, lei a month        | 337  | 365  | 370   | 410   | 456   |
+| Real wages, 1951 = 100      | none | 100  | 100.3 | 103.3 | 111.8 |
+| Prices, pay over real wages | 86.4 | 88.0 | 88.9  | 95.7  | 98.3  |
+| Prices in the app           | 86.4 | 89.5 | 90.4  | 86.2  | 87.0  |
+
+- **1952 is chained to 1951:** 0.8053 × (370 / 365) / 1.003 = 0.8139 of 1962. At 1951 the two methods agree within 2%. 1952 comes out 4.9% dearer than 1953, which fits the UN's view that December 1952 was dearer than September 1953.
+- **How far to trust it:** the table is an example in an article on the demand for meat, and gives no source. It fits the official figures: with the UN's 128 for 1955 (1950 = 100), its 1958 comes to 161 (**derived**, 128 × 151.1 / 120.3), and the journal gives 166 for 1959 and 184 for 1960. The years were read on the page image; the scan's text puts them one column late.
+- **1953 and 1954 don't agree, and aren't changed:** pay over real wages is 11% and 13% above the app, which uses the UN's 15% rise in retail prices in 1955 as rationing ended. National income in current over 1950 prices also puts 1953 near 1955 (63.6 / 54.1 = 1.18, and 75.4 / 61.0 = 1.24;
+  Axenciuc 2012, p. 164, note 11), but it covers all goods, not only shops. The UN's figure is about retail prices, so it is kept. The reverse choice would raise 1953 to 86.1 and 1954 to 88.5 (1962 = 100).
+- **1948–49 stay empty.** Annex 7 has gross pay (293, 335 and 366 lei in 1948, 1949 and 1950), but the journal's volumes for 1961–85 on the Internet Archive have no real wage or price index for 1948–49 (text search).
+- **Terms:** no licence stated for the journal; figures cited as facts, with a short quote.
 
 ## New South Wales's prices, 1818–50 (2026-12-24, R-161)
 

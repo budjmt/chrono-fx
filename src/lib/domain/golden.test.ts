@@ -9005,12 +9005,13 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(100, 'X-SUB', 1924, 'SUR', 1970).ok).toBe(false);
 	});
 
-	it('has Romanian prices 1950–60, worked out, as D, but not 1952 (R-020)', () => {
+	it('has Romanian prices 1950–60, worked out, as D (R-020)', () => {
 		const s = history.cpi.RO!;
 		const c = (y: number) => s.values[y - s.start]!;
 		for (const [y, v] of [
 			[1950, 0.7781],
 			[1951, 0.8053],
+			[1952, 0.8139], // 1951 × (370 / 365) / 1.003: pay over real wages
 			[1953, 0.7759],
 			[1954, 0.7827],
 			[1955, 0.9001],
@@ -9030,7 +9031,7 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		);
 		// Nothing covers 1948–49, or joins 1947 to 1950.
 		expect(run(100, 'X-ROE', 1946, 'ROL', 1954).ok).toBe(false);
-		for (const y of [1948, 1949, 1952]) expect(c(y) ?? null).toBeNull();
+		for (const y of [1948, 1949]) expect(c(y) ?? null).toBeNull();
 	});
 
 	it('has East German prices 1950–80 and 1985–90, as C (R-021)', () => {
