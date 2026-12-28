@@ -23,6 +23,10 @@ export interface Painted {
 	approximate: boolean;
 	/** Under the dots: the colour of what is used all over it (`within.ts`). */
 	ground?: string;
+	/** Only what of it lies in this one (`within.ts`). */
+	part?: Shape;
+	/** Drawn over what is known, though it stands in for an older area. */
+	above?: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
 }
@@ -609,9 +613,14 @@ export function* drawing(
 	const outlined = new Set<Shape>();
 	const time = new Set(scene.time);
 	for (const painted of scene.painted) {
-		const { shape, colours: fills, approximate, blank, ground } = painted;
-		if (!seen(shape)) continue;
+		const { shape, colours: fills, approximate, blank, ground, part: only } = painted;
+		if (!seen(shape) || (only && !seen(only))) continue;
 		const path = outlineOf(shape);
+		if (only)
+			for (const c of m ? [ctx, m] : [ctx]) {
+				c.save();
+				c.clip(outlineOf(only));
+			}
 		if (m && (blank || fills.length)) {
 			m.fillStyle = '#000';
 			m.fill(path);
@@ -626,7 +635,10 @@ export function* drawing(
 			ctx.fillStyle = ground ?? colours.land;
 			ctx.fill(path);
 		}
-		if (!fills.length) continue;
+		if (!fills.length) {
+			if (only) for (const c of m ? [ctx, m] : [ctx]) c.restore();
+			continue;
+		}
 		if (approximate && !ground) {
 			ctx.globalAlpha = BETWEEN / fills.length;
 			for (const colour of fills) {
@@ -666,6 +678,7 @@ export function* drawing(
 			ctx.fillStyle = fill ?? fills[0]!;
 			ctx.fill(path);
 		}
+		if (only) for (const c of m ? [ctx, m] : [ctx]) c.restore();
 		if (!m && time.has(shape)) {
 			line(path, colours.time, 0.9);
 			outlined.add(shape);

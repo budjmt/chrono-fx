@@ -8,6 +8,7 @@ const square = (ref: string, size: number) =>
 		ref,
 		area: size,
 		centre: [0, 0],
+		box: [-size, -1, size, 1],
 		contains: ([x]: [number, number]) => Math.abs(x) <= size
 	}) as unknown as Shape;
 const area = (ref: string, size: number, who: string[], approximate = false): Within<string> => ({
@@ -37,6 +38,40 @@ describe('withAround', () => {
 	it('is filled where its only money is used all around', () => {
 		const [, part] = withAround([area('r:A', 1, ['X'], true), area('h:B', 5, ['X'])], never);
 		expect(part).toMatchObject({ who: ['X'], approximate: false });
+	});
+
+	it('adds the part that lies in another area, with what is used there', () => {
+		const babylonia = area('h:Babylonia', 1, ['XBS'], true);
+		const seleucid = area('h:Seleucid', 5, ['XSE']);
+		seleucid.shape = {
+			...seleucid.shape,
+			box: [0, -1, 9, 1],
+			contains: ([x]: [number, number]) => x >= 0
+		} as unknown as Shape;
+		const [, whole, part, ...more] = withAround([babylonia, seleucid], never);
+		expect(whole).toBe(babylonia);
+		expect(part).toMatchObject({ who: ['XBS'], ground: 'XSE', part: seleucid.shape });
+		expect(more).toHaveLength(0);
+	});
+
+	it('draws a stand-in over what is known where its money would be hidden', () => {
+		const england = area('h:England', 5, ['GBP']);
+		const ireland = area('t:IE', 1, ['IEO'], true);
+		const today = (a: Within<string>) => a.shape.ref.startsWith('t:');
+		expect(withAround([ireland, england], today)[1]).toMatchObject({
+			who: ['IEO'],
+			ground: 'GBP',
+			above: true
+		});
+		// Shown elsewhere
+		const ulster = { ...area('r:X-NIR', 1, ['IEO'], true) };
+		expect(withAround([ireland, england, ulster], today)).toContain(ireland);
+	});
+
+	it('leaves the gaps where the same money is used all around, and says so', () => {
+		const some = { ...area('r:A', 1, ['X'], true), blank: true };
+		expect(withAround([some, area('h:B', 5, ['X'])], never)[1]).toBe(some);
+		expect(withAround([some, area('h:B', 5, ['Y'])], never)[1]).toMatchObject({ ground: 'Y' });
 	});
 
 	it('leaves alone what is known all over it, and what lies in a stand-in', () => {

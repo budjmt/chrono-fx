@@ -533,7 +533,8 @@ it('has rice and silk where coins were missing', () => {
 	expect(refs('X-CNW', 450)).toEqual(['h:Liu Song Dynasty']);
 	expect(refs('X-CNW', 500)).toContain('h:Northern Wei');
 	expect(refs('X-XRI', 960)).toEqual(['h:Goryeo']);
-	for (const id of ['X-XRI', 'X-XSK']) expect(refs(id, 1100)).toEqual(['h:Heian Japan']);
+	for (const id of ['X-XRI', 'X-XSK']) expect(refs(id, 1100)).toContain('h:Heian Japan');
+	expect(refs('X-XRI', 1100)).toContain('h:Goryeo');
 	// Beside the coins that lead
 	expect(refs('X-CNW', 750)).toContain('h:Tang Dynasty');
 	expect(rough('X-XSK', 750)).toBe(true);

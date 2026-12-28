@@ -244,11 +244,15 @@ export class Shape {
 		return b[0] <= east && b[2] >= west && b[1] <= north && b[3] >= south;
 	}
 
-	/** Whether a place is in it, with its borders straight on the plate, as they are drawn. */
-	contains([x, y]: [number, number]): boolean {
+	/**
+	 * Whether a place is in it, with its borders straight on the plate, as they are drawn; by a coarser
+	 * copy of them if a level is given and has it.
+	 */
+	contains([x, y]: [number, number], level = DETAILS.length): boolean {
 		if (!this.meets([x, y, x, y])) return false;
 		let odd = false;
-		for (const rings of this.outline.geometry.coordinates)
+		const { geometry } = this.outlineAt(level) ?? this.outline;
+		for (const rings of geometry.coordinates)
 			for (const ring of rings as [number, number][][])
 				for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
 					const [[xi, yi], [xj, yj]] = [ring[i]!, ring[j]!];

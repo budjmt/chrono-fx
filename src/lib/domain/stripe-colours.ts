@@ -23,3 +23,22 @@ export function setApart(colours: readonly CurrencyColour[]): CurrencyColour[] {
 	});
 	return out;
 }
+
+/** Dots are this much lighter or darker than their ground, of whatever hue: green was lost on blue. */
+const ON_GROUND = 0.13;
+/** The same for dots on a ground, whose colour is that of the area around and stays as it is. */
+export function dotsOn(ground: CurrencyColour, dots: readonly CurrencyColour[]): CurrencyColour[] {
+	const out = setApart(dots);
+	/** How far apart in lightness the two have to be. */
+	const least = (a: CurrencyColour, b: CurrencyColour) => {
+		const turn = Math.abs(a.hue - b.hue) % 360;
+		return Math.min(turn, 360 - turn) < NEAR_HUE ? APART : b === ground ? ON_GROUND : 0;
+	};
+	const settled = [ground];
+	for (const c of out.toSorted((a, b) => a.shade - b.shade)) {
+		const near = () => settled.find((d) => Math.abs(c.shade - d.shade) < least(c, d));
+		for (let d = near(); d; d = near()) c.shade = d.shade + least(c, d) + 1e-9;
+		settled.push(c);
+	}
+	return out;
+}

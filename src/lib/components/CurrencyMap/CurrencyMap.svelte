@@ -8,10 +8,10 @@
 	import { loadPlaces } from '#lib/data/loader.js';
 	import { colourOf, type CurrencyColour } from '#lib/domain/currency-colour.js';
 	import { DIVIDED, shownIn } from '#lib/domain/leading.js';
-	import { setApart } from '#lib/domain/stripe-colours.js';
+	import { dotsOn, setApart } from '#lib/domain/stripe-colours.js';
 	import { lasting } from './lasting.js';
 	import { notches } from './notches.js';
-	import { withAround, type Within } from './within.js';
+	import { sizeOf, withAround, type Within } from './within.js';
 	import {
 		areasAt,
 		byEntry,
@@ -352,8 +352,8 @@
 					.filter((ref) => !users.has(ref))
 	);
 	const reach = $derived(new Map(used.map(([c, areas]) => [c, areas.length])));
-	const standsIn = (p: { approximate: boolean; shape: Shape }) =>
-		p.approximate && p.shape.ref.startsWith('t:');
+	const standsIn = (p: { approximate: boolean; shape: Shape; above?: boolean }) =>
+		p.approximate && !p.above && p.shape.ref.startsWith('t:');
 	const painted = $derived.by((): Painted[] => {
 		const all = [...users].flatMap(([ref, of]): Within<Currency>[] => {
 			const { shown, approximate } = shownIn(ref, of, (c) => reach.get(c) ?? 0);
@@ -361,16 +361,21 @@
 			const who = shown.map((u) => u.currency);
 			return (byRef.get(ref) ?? []).map((shape) => ({ shape, who, approximate, blank }));
 		});
-		return withAround(all, standsIn).map(({ shape, who, ground, approximate, blank }) => {
-			const colours = setApart([...(ground ? [ground] : []), ...who].map(colourOf)).map(css);
-			return {
-				shape,
-				colours: ground ? colours.slice(1) : colours,
-				approximate,
-				blank,
-				...(ground && { ground: colours[0]! })
-			};
-		});
+		return withAround(all, standsIn).map(
+			({ shape, who, ground, approximate, blank, part, above }) => {
+				const own = who.map(colourOf);
+				const colours = ground ? dotsOn(colourOf(ground), own) : setApart(own);
+				return {
+					shape,
+					colours: colours.map(css),
+					approximate,
+					blank,
+					...(ground && { ground: colour(ground) }),
+					...(part && { part }),
+					...(above && { above })
+				};
+			}
+		);
 	});
 	const layered = $derived(
 		[
@@ -386,7 +391,7 @@
 		]
 			// Today's country standing in for an older area goes under what is known better; then the
 			// smaller over the larger, so that a colony or an enclave isn't covered.
-			.sort((a, b) => +standsIn(b) - +standsIn(a) || b.shape.area - a.shape.area)
+			.sort((a, b) => +standsIn(b) - +standsIn(a) || sizeOf(b) - sizeOf(a))
 	);
 
 	// ── Layers and names ─────────────────────────────────────────────────────

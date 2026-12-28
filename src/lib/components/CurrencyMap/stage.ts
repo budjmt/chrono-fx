@@ -133,7 +133,7 @@ void main() {
 	}
 	vec4 c = texture2D(drawn, v);
 	float high = mod(m.g, 4.), row = m.r + 256. * high;
-	bool whole = m.a > 254.5 && m.b == mod(m.r * 5. + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * 11. + high * 5. + 7., 64.);
+	bool whole = m.a > 254.5 && m.b == mod(m.r * (m.r * 3. + 5.) + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * (m.r * 5. + 11.) + high * 5. + 7., 64.);
 	if (row > .5 && whole) c = vec4(patterned(row, c.rgb), 1.);
 	gl_FragColor = c * strength;
 }`;
@@ -343,11 +343,11 @@ export function createStage() {
 						number(7, extent / 4);
 						number(8, middle[0] / 360 + 0.5);
 						number(9, middle[1] / 180 + 0.5);
-						// The row, and two numbers made of it: those of a mixture of two rows don't fit it.
+						// The row, and two numbers made of it: those of a mixture of two rows don't fit it, for which they are squares: a sum's mixture is the sum of a mixture.
 						const [low, high] = [next & 255, next >> 8];
 						const [g, b] = [
-							high + 4 * ((low * 11 + high * 5 + 7) % 64),
-							(low * 5 + high * 83 + 37) % 256
+							high + 4 * ((low * (low * 5 + 11) + high * 5 + 7) % 64),
+							(low * (low * 3 + 5) + high * 83 + 37) % 256
 						];
 						known.set(key, (colour = `rgb(${low} ${g} ${b})`));
 						next++;
