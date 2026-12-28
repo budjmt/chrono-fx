@@ -46,11 +46,14 @@ const core = <T>(file: string) =>
 
 /**
  * A currency of today and a year with uncertain (C) prices, unbroken and no worse since, but no exchange rate.
+ * The US dollar, the test's other side, was in use that year.
  * Read from the data, because research keeps filling the gap a fixed example relies on.
  */
 export function pricesWithoutRate(): { currency: string; year: number } {
 	const { cpi, fx } = core<History>('history.json');
-	for (const c of core<Catalog>('catalog.json').currencies) {
+	const { currencies } = core<Catalog>('catalog.json');
+	const dollar = currencies.find((c) => c.id === 'USD')!.validFrom!;
+	for (const c of currencies) {
 		const prices = cpi[c.economy ?? ''];
 		const rates = fx[c.id];
 		if (c.kind !== 'national' || c.validTo || !prices || !rates) continue;
@@ -59,7 +62,7 @@ export function pricesWithoutRate(): { currency: string; year: number } {
 		const gap = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
 		const first = Math.max(gap, ...rough);
 		for (
-			let year = Math.max(first, (c.validFrom ?? first) + 1);
+			let year = Math.max(first, dollar, (c.validFrom ?? first) + 1);
 			year < rates.start + rates.values.length;
 			year++
 		)
