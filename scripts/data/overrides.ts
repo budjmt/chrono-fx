@@ -2237,6 +2237,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 				'Shows Sudanese cotton cloth of the kind used as money, which no freely licensed picture does.'
 		}
 	},
+	// From a collector's site: an exception to D15, as the user decided 2026-12-28. To be replaced when a museum photographs one.
+	'Rwanda and Burundi 100 francs, 15 September 1960 (Commons, from Ron Wise’s World Paper Money)': {
+		image: 'scripts/pictures/originals/rwanda-burundi-100-francs-1960-commons.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg',
+		license: 'Fair use',
+		author: 'Banque d’Émission du Rwanda et du Burundi',
+		via: 'Wikimedia Commons, from Ron Wise’s World Paper Money',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; no freely licensed picture of its own money was found.",
+			specimen: true
+		}
+	},
 	'Tin coin of Tenasserim (British Museum CH.319, front)': {
 		image: 'scripts/pictures/originals/tenasserim-tin-coin-british-museum-ch319-front.jpg',
 		page: 'https://www.britishmuseum.org/collection/object/C_CH-319',
@@ -7806,6 +7820,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'object',
 			icon: false,
 			alt: 'The piastre Decaen, a silver coin of 10 livres for the Isles of France and Bonaparte, 1810, engraved for a book of 1892'
+		}
+	],
+	'X-XRU': [
+		{
+			file: 'Rwanda and Burundi 100 francs, 15 September 1960 (Commons, from Ron Wise’s World Paper Money)',
+			shape: 'note',
+			alt: '100 francs note of the Banque d’Émission du Rwanda et du Burundi, 15 September 1960'
 		}
 	],
 	'X-CNE': [

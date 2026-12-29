@@ -5706,7 +5706,7 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
 
 **Exactly what is still missing:**
 
-- **No usable picture:** the Ruanda-Urundi franc (`X-XRU`). Commons's only one, the
+- **No free picture:** the Ruanda-Urundi franc (`X-XRU`; Commons's note is used as fair use since 2026-12-28, by the user's exception). Commons's only one, the
   [100 francs of 1960](https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg), comes from a collector's site and is marked with
   the National Bank of Belgium's notice, though the Banque d'Émission du Rwanda et du Burundi issued it. Flickr, Openverse, Europeana, the British Museum and the
   Smithsonian have no photograph of its notes or 1 franc coin. The American Numismatic Society
@@ -5770,9 +5770,9 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   `X-XCO`, `X-XYP`, `X-KPL`, `X-XMK`, `X-NVD`, `X-XYU` and `X-YEM`.
   - **Found later that day:** `X-MUL` (Musée Carnavalet, CC0), `X-XMD` (American Numismatic Society) and `X-CNE` (National Museum of History, Taipei, CC BY 3.0 TW): see
     [the pictures README](../../scripts/pictures/README.md#the-last-currencies-without-a-picture-2026-12-28).
-  - **Only the Ruanda-Urundi franc (`X-XRU`) has no picture.** Searched on 2026-12-28: the American Numismatic Society, the Smithsonian, the British Museum (in a browser), Openverse, French Wikipedia, and Numista's API, whose
+  - **Only the Ruanda-Urundi franc (`X-XRU`) then still had no picture.** Searched on 2026-12-28: the American Numismatic Society, the Smithsonian, the British Museum (in a browser), Openverse, French Wikipedia, and Numista's API, whose
     pictures are dealers' or carry no licence. The National Bank of Rwanda's site refuses scripts and the Bank of the Republic of Burundi's was not reachable. One candidate: Commons's 100 francs of 15 September 1960
-    (`RwandaBurundiP5-100Francs-600915-donatedth f.jpg`), a collector's site's scan of an image donated to it. Using it as fair use is an exception for the user to decide.
+    (`RwandaBurundiP5-100Francs-600915-donatedth f.jpg`), a collector's site's scan of an image donated to it. The user decided the same day to use it as fair use, an exception to D15; a museum's photograph is still wanted to replace it.
   - **The goods and livestock** (`X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, `X-XBR`, `X-XKS`, `X-XSK`, cattle, horses, sheep and rice) have pictures since 2026-12-28, some of them stand-ins:
     see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, Darfur's cloth and Aksum's brass themselves (nearer stand-ins for the first two were added later that day:
     a piece of Burmese lump lead money and Sennar's dammur). Searched later that day without finding

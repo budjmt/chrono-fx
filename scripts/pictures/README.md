@@ -735,9 +735,12 @@ On 2026-12-25 the circulating currencies that still had no picture were searched
   [terms](http://www.tokencoins.com/) allow "non-profit purposes", but ask to be written to before use in "a numismatic reference book or article". The user decided the same day
   to use it, the app being non-profit and neither of those. "Copyright: Scott Balson" across the top stays, with no crop and no overprint. The back is blank and is not shown.
 
-Not used: for Ruanda-Urundi, Commons's 100 francs of 1960, copied from Ron Wise's site (a collector's) and marked "Belgian franc banknote", a notice of
+For Ruanda-Urundi, Commons's 100 francs of 1960 was first left out, and is used since 2026-12-28 as fair use, an exception the user decided on. It is copied from Ron Wise's site (a collector's) and marked "Belgian franc banknote", a notice of
 the National Bank of Belgium, which did not issue it. Wise's [own terms](https://web.archive.org/web/20110121221029/http://aes.iupui.edu/rwise/) (copy of 2011) free his
-scans but say "I do not give permission for any donated images to be used", and the file's name marks it as donated. His pages for Rwanda and Burundi are not archived where his index links them; for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
+scans but say "I do not give permission for any donated images to be used", and the file's name marks it as donated. His pages for Rwanda and Burundi are not archived where his index links them. The note is to be replaced
+when a museum's photograph can be had (OUTREACH 29 and 31).
+
+Not used: for Baroda, Commons's rupee of VS 1955, which the uploader licenses as their own
 but credits to coinindia.com; for Katanga, English Wikipedia's 50 francs, from a dealer's site, and Flickr's cufflinks and replica notes; for the Yugolira, Flickr's
 photograph of notes in Ljubljana, which are dinars; for the Transvaal, Auckland Museum's notes, which are of 1901, and _Historia_'s two articles by
 A. N. Pelzer on the republic's paper money (CC BY 4.0), which have no pictures; for Kashmir, the British Museum's
@@ -776,6 +779,7 @@ was read, since a collection's own site may refuse automated requests.
 | Somalo | Notes of 1, 5 (two types), 20 and 100 somali, 1950–1951 (La Cassa 1966, plates 8–10, 12 and 13) | Fair use (D15; exception of 2026-12-24) | None stated on the book's title page. |
 | Somalo | Coins of 1 somalo and 50, 10, 5 and 1 centesimi, 1950, proofs, both sides (Museo della Zecca di Roma, moneta 743, 746, 748, 749 and 751) | Rome Mint's terms (D15): scientific and educational use, not for profit (**NC**) | The site's [legal notes](https://www.museozecca.ipzs.it/notelegali.html). |
 | Haitian gourde | 25 centimes, 1875; 1 gourde, 1892; 2 gourdes, 1914; 2 gourdes, about 1925–1932 (Giesecke+Devrient Stiftung, HTI-68, -101a, -132 and -161a) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole) | "Rights Statement Digital Object" on each bavarikon record, read through a browser. |
+| Ruanda-Urundi franc | 100 francs of the Banque d'Émission du Rwanda et du Burundi, 15 September 1960, front (Commons, `RwandaBurundiP5-100Francs-600915-donatedth f.jpg`) | Fair use (D15; the user's exception, 2026-12-28) | From Ron Wise's World Paper Money, a collector's site, whose terms give no permission for donated images such as this one. Commons's notice is the National Bank of Belgium's, which did not issue the note. |
 | Solomon Islands pound | 5 shillings of the Government of the British Solomon Islands, 1926 (Solomon Islands Historical Encyclopaedia, D00000114) | Fair use (the user's one-off exception, 2026-12-25) | The site's footer gives CC BY-NC-ND 3.0 Australia, but the picture appears to come from Numismondo, a collector's site that asks for permission. |
 | Gambian pound | £1 of about 1965, front and back (NU.79.112); 4, 2 and 1 shillings, 6 and 3 pence and 1 penny, 1966 (National Museum of American History) | Smithsonian's terms (D15): non-commercial use, with credit (**NC**) | "Usage Conditions Apply" on each record; [terms](https://www.si.edu/termsofuse), 2b. |
 | Italian Somaliland lira | 10 and 5 lire, 1925, both sides (Museo della Zecca di Roma, moneta 735 and 738) | Rome Mint's terms (D15): scientific and educational use, not for profit (**NC**) | The site's [legal notes](https://www.museozecca.ipzs.it/notelegali.html): "Il relativo utilizzo è consentito esclusivamente per uso scientifico e didattico, non finalizzato a scopo di lucro." |
