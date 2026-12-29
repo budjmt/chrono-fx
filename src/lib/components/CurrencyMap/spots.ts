@@ -1,7 +1,7 @@
 /**
- * The dots and bands that areas are filled with. They lie on the map and move with it, but are the
- * same size on the screen at every scale: as it is zoomed in and those there are move apart, new ones
- * grow between them, until the pattern is as it was. Nothing jumps, and none changes its colour.
+ * The dots and bands that areas are filled with. They lie on the map and move with it, but are about the
+ * same size on the screen at every scale. As it is zoomed in and dots move apart, new ones grow between
+ * them, until the pattern is as it was; bands grow, and are halved when they are twice as wide.
  */
 import { geoAzimuthalEqualArea, geoDistance } from 'd3-geo';
 
@@ -79,26 +79,29 @@ export function turnOf(i: number, j: number, of: number): number {
 	return turn < 0 ? turn + of : turn;
 }
 
-/** A band's width in pixels, straight across: narrow ones shimmered as the map moved. */
-export const BAND = 13;
+/** A band's least width in pixels, straight across: narrow ones shimmered as the map moved. The most is twice that. */
+export const BAND = 11;
 /** The light edge between two bands, where two colours can be nearly alike. */
 export const EDGE = 1.8;
 
 /**
- * The bands of several colours: each `wide`, and in the middle of each the others, which grow until
- * all are as wide as it was. `turn` is how many colours on from the band's own.
+ * How often bands as wide as the map's scale are halved, for a scale in band widths. All are always as
+ * wide as each other: new ones that grew among them with the zoom made stripes of two sizes (the user,
+ * 2026-12-29). By the scale alone, so that a map looks the same however it got there.
  */
-export function bandsAt(of: number, scale: number) {
-	const wide = (of + 1) ** -Math.floor(Math.log(scale / BAND) / Math.log(of + 1));
-	const now = wide * scale;
-	const grown = Math.max(0, (now / BAND - 1) / of);
-	const side = (now - (of - 1) * grown * BAND) / 2;
-	const parts = Array.from({ length: of + 1 }, (_, turn) => ({
-		turn,
-		from: (turn === 0 ? 0 : turn === of ? now - side : side + (turn - 1) * grown * BAND) / scale,
-		to: (turn === of ? now - EDGE : side + (turn * BAND - EDGE) * grown) / scale
-	}));
-	return { wide, parts };
+export const halvings = (scale: number) => Math.floor(Math.log2(scale));
+/** How long bands take to be halved, or made one of two again, in milliseconds. */
+const HALVED = 180;
+/** On the way there after so many milliseconds; faster if it is more than one step off. */
+export function towards(from: number, to: number, ms: number): number {
+	const by = (Math.max(1, Math.abs(to - from)) * ms) / HALVED;
+	return from < to ? Math.min(to, from + by) : Math.max(to, from - by);
+}
+
+/** The bands of several colours: how wide each is, and how much of that has its colour. */
+export function bandsAt(scale: number) {
+	const wide = 2 ** -halvings(scale / BAND);
+	return { wide, filled: wide - EDGE / scale };
 }
 
 /** The least length of a dash, and of a gap, in pixels: they are at most as long again. */

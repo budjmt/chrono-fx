@@ -542,6 +542,55 @@ test('the edge of the area pointed at lies against its colour, at rest and in ev
 	for (const share of shares) expect(share).toBeGreaterThan(0.65);
 });
 
+test('stripes are all as wide as each other at any zoom', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '800 CE');
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	// Arabia, in the Abbasid Caliphate: gold and silver coins.
+	const at = await placeOf(map, [44, 24.5]);
+	const zoom = (times: number) =>
+		map.evaluate(
+			(c, { x, y, times }) => {
+				const { left, top } = c.getBoundingClientRect();
+				const [clientX, clientY] = [left + x, top + y];
+				for (let i = 0; i < times; i++)
+					c.dispatchEvent(
+						new WheelEvent('wheel', { deltaY: -50, clientX, clientY, cancelable: true })
+					);
+			},
+			{ ...at, times }
+		);
+	/** How wide each stripe is along a line through there, without the first and last. */
+	const widths = () =>
+		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
+			const ratio = c.width / c.clientWidth;
+			const wide = Math.round(100 * ratio);
+			const { data } = c
+				.getContext('2d')!
+				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
+			const runs: number[] = [];
+			let last = '';
+			for (let i = 0; i < wide; i++) {
+				const [r, g, b] = [...data.slice(4 * i, 4 * i + 3)];
+				// The light between them, or half of it.
+				const kind = Math.min(r!, g!, b!) > 60 ? '' : r! > g! ? 'red' : 'green';
+				if (kind && kind === last) runs[runs.length - 1]!++;
+				else if (kind) runs.push(1);
+				last = kind;
+			}
+			return runs.slice(1, -1).map((n) => n / ratio);
+		}, at);
+	await zoom(16);
+	for (let i = 0; i < 6; i++) {
+		await zoom(3);
+		await still(map);
+		const all = await widths();
+		expect(all.length).toBeGreaterThan(1);
+		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
+	}
+});
+
 test('the map turns as a globe, and remembers its projection', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();

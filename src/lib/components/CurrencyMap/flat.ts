@@ -147,10 +147,10 @@ export function flatOn(stage: Stage, project: Project): Surface<Laid> {
 		picture: (look, view) =>
 			paint(look, view.scale, view.pattern, -view.x, -view.y, look.width, look.height),
 		put(ctx, look, view, tiles, fading) {
-			stage.begin(look, palette, view);
+			const halved = stage.begin(look, palette, view);
 			for (const t of tiles) stage.lay(t, t.count);
 			if (fading) stage.lay(fading.tile, fading.tile.count, fading.strength);
-			const more = stage.lines(look, view);
+			const more = stage.lines(look, view) || halved;
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.drawImage(stage.canvas, 0, 0);

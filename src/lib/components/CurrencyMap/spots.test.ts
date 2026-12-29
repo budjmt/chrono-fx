@@ -1,6 +1,6 @@
 import { geoDistance } from 'd3-geo';
 import { expect, it } from 'vitest';
-import { bandsAt, dashesAt, gridAt, placeOn, spots, turnOf } from './spots.js';
+import { BAND, bandsAt, dashesAt, gridAt, placeOn, spots, towards, turnOf } from './spots.js';
 
 const CANADA: [number, number] = [-98, 61];
 const key = (at: number[]) => at.map((v) => v.toFixed(6)).join();
@@ -63,26 +63,30 @@ it.each([1, 2, 3, 4, 5])('zooms without a jump: dots in %i colours', (of) => {
 		expect((turns.filter((t) => t === turn).length * of) / turns.length).toBeCloseTo(1, 0);
 });
 
-it.each([2, 3, 5])('zooms without a jump: bands of %i colours', (of) => {
-	/** The colour at places along a line across them. */
-	const colours = (scale: number) => {
-		const { wide, parts } = bandsAt(of, scale);
-		return Array.from({ length: 4000 }, (_, k) => {
-			const at = k / 2000;
-			const band = Math.floor(at / wide);
-			const part = parts.find((p) => at - band * wide >= p.from && at - band * wide < p.to);
-			return part ? (band + part.turn) % of : -1;
-		});
-	};
-	let last = colours(200);
-	for (let scale = 201; scale < 3000; scale *= 1.005) {
-		const now = colours(scale);
-		expect(now.filter((c, k) => c !== last[k]).length / now.length).toBeLessThan(0.05);
-		last = now;
-		const widths = bandsAt(of, scale).parts.map((p) => (p.to - p.from) * scale);
-		expect(Math.min(...widths)).toBeGreaterThanOrEqual(0);
-		expect(Math.max(...widths)).toBeLessThan(13);
+it('has bands of one width at every scale, about the same on the screen', () => {
+	for (let scale = 100; scale < 90_000; scale *= 1.01) {
+		const { wide, filled } = bandsAt(scale);
+		expect(wide * scale).toBeGreaterThanOrEqual(BAND - 1e-6);
+		expect(wide * scale).toBeLessThan(2 * BAND + 1e-6);
+		// All but the light edge.
+		expect((wide - filled) * scale).toBeCloseTo(1.8);
 	}
+});
+
+it('halves them over a few frames, sooner if it is far behind', () => {
+	const frames = (to: number) => {
+		let [at, count] = [0, 0];
+		while (at !== to && count < 100) {
+			const next = towards(at, to, 16);
+			expect(Math.abs(to - next)).toBeLessThan(Math.abs(to - at));
+			[at, count] = [next, count + 1];
+		}
+		return count;
+	};
+	expect(frames(1)).toBeGreaterThan(5);
+	expect(frames(1)).toBeLessThan(20);
+	expect(frames(-1)).toBe(frames(1));
+	expect(frames(4)).toBeLessThan(3 * frames(1));
 });
 
 it('zooms without a jump: dashes', () => {

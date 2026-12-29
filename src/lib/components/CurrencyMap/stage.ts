@@ -9,7 +9,7 @@
  */
 import type { Painted } from './draw.js';
 import { createLines, type Place } from './lines.js';
-import { BAND, EDGE, NEAR, SPOT } from './spots.js';
+import { BAND, EDGE, halvings, NEAR, SPOT, towards } from './spots.js';
 import type { Look } from './tiles.js';
 
 /** A drawing on its way, or its mask. */
@@ -25,8 +25,13 @@ export interface Laid {
 
 /** Rows of the palette: patterns in one year. */
 const ROWS = 1024;
-/** Its columns: how many colours and whether dots; six colours; the size of the area and its middle. */
+/** Its columns: how many colours and whether dots; six colours; the size of the area and its middle; its bands. */
 const COLUMNS = 16;
+/** Added to how often bands are halved, which can be less than never. */
+const HALVINGS = 64;
+/** The least and most room for a band: of an area's width, and of its usual width. */
+const smallness = (extent: number, colours: number) =>
+	Math.min(1, Math.max(0.4, extent / (colours * 2.6 * BAND)));
 /** On a screen of more pixels than this, a tablet's, the mask has half as many to a side, to save memory. */
 const LARGE = 2.5e6;
 
@@ -51,30 +56,26 @@ vec4 cell(float row, float column) {
 }
 float number(vec4 c) { return (floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5)) / 65535.; }
 
-/** As bandsAt (spots.ts), \`s\` along the way across them. */
+/**
+ * As bandsAt (spots.ts), \`s\` along the way across them. While they are halved, the second colour of each
+ * half goes over the first from its end: \`cell\` 10 says how often they were, and how far on that is.
+ */
 vec3 bands(float row, float n, float s, float small, float soft) {
-	float band = ${f(BAND)} * small, edge = ${f(EDGE)} * small;
-	float wide = pow(n + 1., -floor(log(scale / band) / log(n + 1.)));
-	float now = wide * scale;
-	float grown = max(0., (now / band - 1.) / n);
-	float side = (now - (n - 1.) * grown * band) / 2.;
-	float i = floor(s / wide);
-	float at = (s / wide - i) * now;
-	// The light edge before it, and the one after.
-	float turn = 0., from = 0., to = side - edge * grown, before = edge, after = edge * grown;
-	if (at >= now - side) {
-		turn = n; from = now - side; to = now - edge; before = edge * grown; after = edge;
-	} else if (at >= side) {
-		turn = min(n - 1., 1. + floor((at - side) / max(1e-4, grown * band)));
-		from = side + (turn - 1.) * grown * band;
-		to = side + (turn * band - edge) * grown;
-		before = edge * grown;
-	}
-	// As much light as there is of them in this pixel.
-	float low = at - .5 / soft, high = at + .5 / soft;
-	float lit = max(0., min(from, high) - max(from - before, low)) + max(0., min(to + after, high) - max(to, low));
-	float cover = 1. - clamp(lit * soft, 0., 1.);
-	return mix(light, cell(row, 1. + mod(i + turn, n)).rgb, cover);
+	vec4 halved = floor(cell(row, 10.) * 255. + .5);
+	float half_ = exp2(${f(HALVINGS)} - halved.r - 1.), on = halved.g / 255.;
+	float i = floor(s / half_), wide = half_ * scale, edge = ${f(EDGE)} * small;
+	float at = (s / half_ - i) * wide, split = wide * (1. - on);
+	float was = mod(floor(i / 2.), n), now = mod(i, n);
+	// What lies next to it: the end of the half before, and the start of the next.
+	float before = on > 0. ? mod(i - 1., n) : mod(floor((i - 1.) / 2.), n);
+	float next = on < 1. ? mod(floor((i + 1.) / 2.), n) : mod(i + 1., n);
+	float first = on < 1. ? was : now, last = on > 0. ? now : was;
+	// As much of the light edge as there is in this pixel: each colour ends in one.
+	float low = at - .5 / soft, high = at + .5 / soft, lit = 0.;
+	if (before != first) lit += max(0., min(0., high) - max(-edge, low));
+	if (was != now && on > 0. && on < 1.) lit += max(0., min(split, high) - max(split - edge * min(1., 3. * on), low));
+	if (last != next) lit += max(0., min(wide, high) - max(wide - edge, low));
+	return mix(light, cell(row, 1. + (at < split ? was : now)).rgb, 1. - clamp(lit * soft, 0., 1.));
 }
 
 /** As gridAt and turnOf there. */
@@ -122,7 +123,7 @@ vec3 patterned(float row, vec3 ground) {
 	// Finer in an area too small for two of its bands, or a few dots: it had one colour, or none.
 	return head.g > .5
 		? dots(row, n, q, clamp(extent / 60., .5, 1.), soft, ground)
-		: bands(row, n, s, clamp(extent / (n * 2.2 * ${f(BAND)}), .4, 1.), soft);
+		: bands(row, n, s, clamp(extent / (n * 2.6 * ${f(BAND)}), .4, 1.), soft);
 }
 
 /** Which pattern a pixel of the mask has: 0 where it has none, or a mixture of two. */
@@ -173,6 +174,8 @@ export interface Palette {
 	/** What to paint an area with in the mask. */
 	colour(painted: Painted, extent: number, middle?: [number, number]): string;
 	clear(): void;
+	/** Halves the bands that have become too wide at this scale; true if that is still going on. */
+	step(scale: number): boolean;
 	/** On the graphics chip, as it is now. */
 	ready(): void;
 }
@@ -308,13 +311,17 @@ export function createStage() {
 			gl.deleteTexture(t.mask);
 			gl.deleteBuffer(t.corners);
 		},
-		/** Clears the screen for a frame. `turn`: the globe's, by columns, and what of it is nearest. */
+		/**
+		 * Clears the screen for a frame. `turn`: the globe's, by columns, and what of it is nearest. True if its
+		 * bands are being halved, and will be other in the next.
+		 */
 		begin(
 			look: Look,
 			palette: Palette,
 			view: { scale: number; x: number; y: number },
 			round?: { turn: number[]; near: readonly number[] }
-		) {
+		): boolean {
+			const more = palette.step(view.scale);
 			const [width, height] = [
 				Math.round(look.width * look.ratio),
 				Math.round(look.height * look.ratio)
@@ -344,6 +351,7 @@ export function createStage() {
 			gl.uniform1f(uniform.ratio!, look.ratio);
 			gl.uniform3fv(uniform.light!, rgb(look.colours.halo));
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+			return more;
 		},
 		lay(t: Laid, count: number, strength = 1) {
 			if (strength < 1) gl.enable(gl.BLEND);
@@ -380,14 +388,19 @@ export function createStage() {
 			const page = document.createElement('canvas');
 			page.width = COLUMNS;
 			page.height = ROWS;
-			const ctx = page.getContext('2d')!;
+			const ctx = page.getContext('2d', { willReadFrequently: true })!;
 			const kept = texture(page, gl.NEAREST);
 			let rows = new Map<Painted, Map<string, string>>();
 			let next = 1;
 			let changed = false;
-			const put = (column: number, colour: string) => {
+			/** Those with bands: how often they were halved, and are to be. */
+			let banded: { row: number; colours: number; extent: number; now?: number; to?: number }[] =
+				[];
+			let last = { at: 0, scale: 0 };
+			const calm = matchMedia('(prefers-reduced-motion: reduce)');
+			const put = (column: number, colour: string, row = next) => {
 				ctx.fillStyle = colour;
-				ctx.fillRect(column, next, 1, 1);
+				ctx.fillRect(column, row, 1, 1);
 			};
 			const number = (column: number, v: number) => {
 				const whole = Math.round(Math.min(1, Math.max(0, v)) * 65535);
@@ -412,6 +425,8 @@ export function createStage() {
 							high + 4 * ((low * (low * 5 + 11) + high * 5 + 7) % 64),
 							(low * (low * 3 + 5) + high * 83 + 37) % 256
 						];
+						if (painted.colours.length > 1 && !painted.approximate)
+							banded.push({ row: next, colours: painted.colours.length, extent });
 						known.set(key, (colour = `rgb(${low} ${g} ${b})`));
 						next++;
 						changed = true;
@@ -421,7 +436,28 @@ export function createStage() {
 				clear() {
 					if (next === 1) return;
 					rows = new Map();
+					banded = [];
 					next = 1;
+				},
+				step(scale) {
+					const at = performance.now();
+					const ms = Math.min(34, at - last.at);
+					// To somewhere else at once: nothing goes on on the way.
+					const jumps = calm.matches || Math.abs(Math.log2(scale / last.scale)) > 0.6;
+					last = { at, scale };
+					let more = false;
+					for (const b of banded) {
+						const room = scale / (BAND * smallness(b.extent * scale, b.colours));
+						const was = b.now;
+						b.to = halvings(room);
+						b.now = was === undefined || jumps ? b.to : towards(was, b.to, ms);
+						more ||= b.now !== b.to;
+						if (b.now === was) continue;
+						const whole = Math.floor(b.now);
+						put(10, `rgb(${whole + HALVINGS} ${Math.round((b.now - whole) * 255)} 0)`, b.row);
+						changed = true;
+					}
+					return more;
 				},
 				ready() {
 					gl.bindTexture(gl.TEXTURE_2D, kept);

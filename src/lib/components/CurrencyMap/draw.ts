@@ -581,22 +581,20 @@ export function* drawing(
 	};
 	/** Bands on a flat map. */
 	const banding = (fills: string[]) => {
-		const { wide, parts } = bandsAt(fills.length, pattern);
+		const { wide, filled } = bandsAt(pattern);
 		const size: [number, number] = [fills.length * wide * scale, 4 / ratio];
 		return repeated(ctx, `${pattern} ${fills.join()}`, size, ratio, [x, y], -Math.PI / 4, (t) => {
 			t.fillStyle = colours.halo;
 			t.fillRect(0, 0, ...size);
-			fills.forEach((_, i) => {
-				for (const { turn, from, to } of parts) {
-					t.fillStyle = fills[(i + turn) % fills.length]!;
-					t.fillRect((i * wide + from) * scale, 0, (to - from) * scale, size[1]);
-				}
+			fills.forEach((fill, i) => {
+				t.fillStyle = fill;
+				t.fillRect(i * wide * scale, 0, filled * scale, size[1]);
 			});
 		});
 	};
 	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
 	const banded = (shape: Part, fills: string[]) => {
-		const { wide, parts } = bandsAt(fills.length, pattern);
+		const { wide, filled } = bandsAt(pattern);
 		// Counted from the area's middle to its north east, and each drawn along the third way.
 		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
 		const add = (a: number[], b: number[], m: number) =>
@@ -630,14 +628,11 @@ export function* drawing(
 		};
 		const bands = fills.map(() => new Path2D());
 		for (let i = from; i < to; i++) {
-			for (const part of parts) {
-				const path = bands[(((i + part.turn) % fills.length) + fills.length) % fills.length]!;
-				const [s0, s1] = [i * wide + part.from, i * wide + part.to];
-				const [t0, t1] = [seenFor(s0), seenFor(s1)];
-				for (let j = -steps; j <= steps; j++)
-					point(path, s0, turn + (j / steps) * t0, j === -steps);
-				for (let j = steps; j >= -steps; j--) point(path, s1, turn + (j / steps) * t1, false);
-			}
+			const path = bands[((i % fills.length) + fills.length) % fills.length]!;
+			const [s0, s1] = [i * wide, i * wide + filled];
+			const [t0, t1] = [seenFor(s0), seenFor(s1)];
+			for (let j = -steps; j <= steps; j++) point(path, s0, turn + (j / steps) * t0, j === -steps);
+			for (let j = steps; j >= -steps; j--) point(path, s1, turn + (j / steps) * t1, false);
 		}
 		bands.forEach((path, i) => {
 			ctx.fillStyle = fills[i]!;
