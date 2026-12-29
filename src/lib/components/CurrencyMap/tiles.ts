@@ -68,7 +68,7 @@ export interface Surface<T> {
 	/** The view zoomed out to a scale, around the middle of the screen. */
 	wider(view: View, scale: number, look: Look): View;
 	/** Those of the whole world. */
-	all(scale: number, look: Look): string[];
+	all(scale: number, look: Look, view: View): string[];
 	/** In steps of a few milliseconds. */
 	paint(look: Look, scale: number, key: string, pattern?: number): Generator<void, T>;
 	/** The whole screen at once, as one tile. */
@@ -363,6 +363,33 @@ export class Tiles<T> {
 			this.#took(step.value, of);
 			break;
 		}
+		/** Goes on with a wider picture, while there is time. */
+		const widens = (to: View, enough: View) => {
+			if (!this.#wider || !surface.shows(this.#wider.view, enough, look))
+				this.#wider = { view: to, steps: surface.picture(look, to) };
+			while (room()) {
+				const step = this.#wider.steps.next();
+				if (!step.done) continue;
+				this.#keep({ tile: step.value, view: this.#wider.view });
+				this.#wider = undefined;
+				break;
+			}
+			return true;
+		};
+		/**
+		 * One picture of the whole map, until its tiles are there: they take a second, and zoomed out
+		 * sooner after a new year, most of it was missing. True if it isn't done.
+		 */
+		const overview = () => {
+			const { home } = view;
+			if (view.scale < home * 1.25) return false;
+			if (this.#pictures.some((p) => p.view.scale < home * 1.25)) return false;
+			if (surface.all(this.#world.scale, look, view).every((key) => this.#world.tiles.has(key)))
+				return false;
+			const whole = surface.wider(view, home, look);
+			if (!outlined(home)) return true;
+			return widens({ ...whole, pattern: patternAt(this.#pattern, home) }, whole);
+		};
 		/** Draws the wider views that aren't there; true if there is more to do. */
 		const widen = () => {
 			// The nearest first; the whole world's tiles are enough for the widest.
@@ -381,16 +408,7 @@ export class Tiles<T> {
 					)
 				)
 					continue;
-				if (!this.#wider || !surface.shows(this.#wider.view, enough, look))
-					this.#wider = { view: to, steps: surface.picture(look, to) };
-				while (room()) {
-					const step = this.#wider.steps.next();
-					if (!step.done) continue;
-					this.#keep({ tile: step.value, view: this.#wider.view });
-					this.#wider = undefined;
-					break;
-				}
-				return true;
+				return widens(to, enough);
 			}
 			return false;
 		};
@@ -414,8 +432,9 @@ export class Tiles<T> {
 			const out = (keys: string[]) => keys.filter((key) => !inside.has(key));
 			more =
 				fill(shown, out(needed(shown))) ||
+				overview() ||
 				// Then the whole world, once: with that under everything, no pan or zoom comes to a gap.
-				fill(this.#world, surface.all(this.#world.scale, look)) ||
+				fill(this.#world, surface.all(this.#world.scale, look, view)) ||
 				// Before what is around the screen: zoomed out quickly, it is all there is for the edges. Not
 				// while the map is moved, which would need others all the time.
 				(rests && widen()) ||

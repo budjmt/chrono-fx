@@ -124,6 +124,9 @@ vec3 patterned(float row, vec3 ground) {
 }
 
 void main() {
+	// A picture of the globe is laid on a circle around the screen: past its own edge there is none of it, and
+	// its last pixels were drawn out into stripes, seen once the globe was zoomed out.
+	if (v.x < 0. || v.y < 0. || v.x > 1. || v.y > 1.) discard;
 	vec4 m = floor(texture2D(mask, v) * 255. + .5);
 	if (land) {
 		// Only where it is, for the lines that aren't to leave it.

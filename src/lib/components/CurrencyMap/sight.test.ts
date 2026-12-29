@@ -1,8 +1,10 @@
+import { geoOrthographic } from 'd3-geo';
 import { expect, it } from 'vitest';
 import { clear } from './draw.js';
 import { inWorld } from './flat.js';
-import { around, inSight, within } from './globe.js';
+import { around, globe, inSight, within } from './globe.js';
 import { axes, dot, vector } from './sphere.js';
+import type { Stage } from './stage.js';
 import { Tiles, type Look, type Surface, type View } from './tiles.js';
 
 const wide = { width: 2174, height: 1037 };
@@ -114,10 +116,21 @@ it('draws the whole world soon after what is on the screen, for a pan or a zoom 
 	const ctx = { canvas: { dataset: {} } } as unknown as CanvasRenderingContext2D;
 	const at: View = { scale: 900, home: 100, x: 200, y: 200, turn: [0, 0, 0] };
 	for (let i = 0; i < 40; i++) tiles.frame(ctx, at, look, i * 16, () => {});
-	expect(drawn.slice(0, 3)).toEqual(['picture 900', '900 near', '100 world']);
+	// One picture of it first, which is there sooner than all of its tiles.
+	expect(drawn.slice(0, 4)).toEqual(['picture 900', '900 near', 'picture 100', '100 world']);
 	expect(drawn).toContain('900 around 1');
 	// And farther off, once there is nothing else to do.
 	expect(drawn.indexOf('900 around 2')).toBeGreaterThan(drawn.indexOf('900 around 1'));
+});
+
+it("draws the side of the globe that is seen before the world's other side", () => {
+	const stage = { palette: () => ({}) } as unknown as Stage;
+	const { all } = globe(stage, () => geoOrthographic());
+	const keys = all(500, wide as Look, view(500, [-120, -30, 0]));
+	expect(keys[0]).toBe(keyAt(500, 120, 30));
+	// All of them, whichever way it is turned.
+	const others = all(500, wide as Look, view(500, [0, 0, 0]));
+	expect(keys.toSorted()).toEqual(others.toSorted());
 });
 
 it('draws no tile of a flat map beyond the edge of the world', () => {

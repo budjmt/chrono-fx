@@ -264,7 +264,8 @@ export function globe(
 			return true;
 		},
 		wider: (view, scale) => ({ ...view, scale }),
-		all: (scale) => around(scale, [0, 0], Math.PI),
+		// The side that is seen first: zoomed out soon after a new year, the rest of it was missing.
+		all: (scale, _, view) => around(scale, frontOf(axes(view.turn).near), Math.PI),
 		paint(look, scale, key, pattern) {
 			const c = cell(scale, key);
 			const middle = middleOf(c);

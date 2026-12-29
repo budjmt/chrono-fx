@@ -480,6 +480,56 @@ test('the map turns as a globe, and remembers its projection', async ({ page }) 
 	await expect(projection).toHaveValue('globe');
 });
 
+test('zoomed out quickly, the globe is whole at once, with no stripes at the edges', async ({
+	page
+}) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByText('Map and borders').click();
+	await dialog.getByRole('combobox', { name: 'Projection' }).selectOption('globe');
+	await dialog.getByText('Map and borders').click();
+	await still(map);
+	const wheel = (deltaY: number, times: number) =>
+		map.evaluate(
+			async (c: HTMLCanvasElement, [deltaY, times]) => {
+				const { left, top, width, height } = c.getBoundingClientRect();
+				const [clientX, clientY] = [left + width / 2, top + height / 2];
+				for (let i = 0; i < times!; i++)
+					c.dispatchEvent(
+						new WheelEvent('wheel', { deltaY: deltaY!, clientX, clientY, cancelable: true })
+					);
+				// The next frame, as it is drawn.
+				await new Promise(requestAnimationFrame);
+				await new Promise((done) => setTimeout(done));
+				const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
+				(c as unknown as { first: Uint8ClampedArray }).first = data;
+			},
+			[deltaY, times]
+		);
+	await wheel(-100, 14);
+	await still(map);
+	await wheel(100, 6);
+	await still(map);
+	/** Squares of that first frame that were wholly another colour: outlines are a little softer at first. */
+	const wrong = await map.evaluate((c: HTMLCanvasElement) => {
+		const { first } = c as unknown as { first: Uint8ClampedArray };
+		const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
+		const off = (x: number, y: number) => {
+			const i = 4 * (y * c.width + x);
+			return [0, 1, 2].reduce((sum, k) => sum + Math.abs(data[i + k]! - first[i + k]!), 0) > 30;
+		};
+		const SIDE = 8;
+		let squares = 0;
+		for (let x = 0; x + SIDE <= c.width; x += SIDE)
+			for (let y = 0; y + SIDE <= c.height; y += SIDE) {
+				let all = true;
+				for (let i = 0; all && i < SIDE * SIDE; i++) all = off(x + (i % SIDE), y + (i >> 3));
+				if (all) squares++;
+			}
+		return squares;
+	});
+	expect(wrong).toBeLessThan(5);
+});
+
 test('the globe can be dragged as far at the pole as anywhere', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();
