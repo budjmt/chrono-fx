@@ -212,6 +212,44 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAU'
 	},
 	{
+		id: 'X-XIG',
+		name: 'Indo-Greek drachm',
+		aliases: ['drachm', 'tetradrachm', 'Indo-Greek', 'Menander', 'Apollodotus', 'Strato', 'Yavana'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// In the years the kingdom has borders on the map before the Indo-Scythians; its later coins were debased.
+		validFrom: -125,
+		validTo: -77,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-INZ',
+		name: 'Krishnaraja rupaka',
+		aliases: ['rupaka', 'rūpaka', 'Krishnaraja', 'Kṛṣṇarāja', 'Kalachuri', 'drachm', 'Chalukya'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Krishnaraja’s reign, about 550, to the grant that names his coin, 710–711.
+		validFrom: 550,
+		validTo: 711,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XRN',
+		name: 'Roman and Byzantine nummus',
+		aliases: ['nummus', 'nummi', 'AE4', 'third brass', 'Indo-Roman', 'Naimana', 'small bronze'],
+		minorUnits: 2,
+		issuers: ['X-ROM', 'X-BYZ'],
+		region: 'europe',
+		// The empire’s division, to the reign that gave up the small denominations (Constans II, from 641).
+		validFrom: 395,
+		validTo: 641,
+		kind: 'national'
+	},
+	{
 		id: 'X-UAC',
 		name: 'Crimean akçe',
 		aliases: ['akçe', 'akce', 'Kefevi akçe', 'Caffa', 'Kaffa', 'Giray', 'Crimean Khanate', 'Tatar'],
@@ -786,6 +824,34 @@ export const LISTED = {
 		'https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html',
 		'a 3.2 gram coin of about 18% silver'
 	),
+	PKJa: read(
+		'S. Album, Checklist of Islamic Coins (3rd ed., 2011), p. 178',
+		'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		'Jitals were struck in a copper alloy that usually contains a few percent of silver'
+	),
+	INUp: read(
+		'S. R. Sarma, The Dravyaparīkṣā of Ṭhakkura Pherū (2021), v. 59, p. 62',
+		'https://srsarma.in/pdf/mybooks/The_Dravyapariksa_of_Thakkura_Pheru.pdf',
+		[
+			'Of the Acchū / Āchū gold coins of Devagiri, Siṃghaṇī / Siṃghaṇa and Mahādevī contain ten and a quarter vannī gold',
+			'Vāṇakara / Rāmabāṇa ten less by a quarter vannī gold'
+		]
+	),
+	XIG: read(
+		'CoinIndia, “Bactria: Apollodotus I”',
+		'https://coinindia.com/galleries-apollodotus1.html',
+		[
+			'He pioneered the "Indian standard" coinage that became the normal standard among all subsequent Indo-Greek kings.',
+			'a new weight standard of about 2.45 gm.'
+		]
+	),
+	INZ: wiki('Kalachuris of Mahishmati', [
+		"Krishnaraja's extant coins are all of silver, round in shape, and 29 grains in weight."
+	]),
+	XRN: wiki('Nummus', [
+		'These were small, badly struck coins, weighing less than 1 gram, forming the lowest denomination of Byzantine coinage.',
+		'They were valued officially at 1⁄7,200 of the gold solidus but more usually rated to 1⁄6,000 or 1⁄12,000.'
+	]),
 	INU: read(
 		'Lakdiva, “Coins of Marathas”, on the Deccan’s gold before them',
 		'https://lakdiva.net/nupam/maratha1.html',
@@ -920,22 +986,95 @@ const AFB_POINTS: Point[] = [
 ];
 const PKJ_POINTS: Point[] = [
 	{
-		years: [1031, 1186],
+		years: [1031, 1048],
 		grams: 3.2 * 0.18,
+		low: 3.2 * 0.03,
+		high: 3.2 * 0.18,
 		tier: 'E',
 		source: 'jitals-collector',
-		how: 'One jital of the later Ghaznavids: 3.2 g of about 18% silver: 0.58 g (derived), by a collector’s account that names no assay. The last ones held almost no silver.',
-		cites: [LISTED.PKJ]
+		how: 'One jital of the first Ghaznavids to strike them, Masud I and Mawdud: 3.2 g of about 18% silver: 0.58 g (derived), by a collector’s account that names no assay. A standard catalogue says that jitals usually hold only a few percent.',
+		cites: [LISTED.PKJ, LISTED.PKJa]
+	},
+	{
+		years: [1049, 1186],
+		grams: 3.2 * 0.03,
+		low: 3.2 * 0.01,
+		high: 3.2 * 0.18,
+		tier: 'E',
+		source: 'album-checklist',
+		how: 'One jital: 3.2 g with “a few percent of silver”, taken as 3%: 0.1 g (derived). The silver fell through the period and almost none was left at the end; the year of each step isn’t known.',
+		cites: [LISTED.PKJa, LISTED.PKJ]
 	}
 ];
+/** Pherū’s fineness of Devagiri’s gold, in twelfths (vannī). */
+const SINGHANA = 10.25 / 12;
+const RAMABANA = 9.75 / 12;
 const INU_POINTS: Point[] = [
 	{
-		years: [1015, 1351],
-		grams: 3.8,
+		years: [1015, 1199],
+		grams: 3.8 * SINGHANA,
+		low: 3.8 * RAMABANA,
+		high: 3.88,
 		tier: 'E',
 		source: 'lakdiva-deccan',
-		how: 'One gadyāṇa: coins of 3.72 g (Jayasimha II), 3.88 g (Someshvara I) and 3.8 g (the Yadava Ramachandra), and 62 grains, or 4.02 g, among the Hoysalas; taken as 3.8 g of pure gold, as the fineness isn’t known, so it may be too high.',
-		cites: [LISTED.INU, LISTED.INUh]
+		how: 'One gadyāṇa: coins of 3.72 g (Jayasimha II) and 3.88 g (Someshvara I), taken as 3.8 g, with the 85% gold of Devagiri’s coins of the next century: 3.25 g (derived). The fineness of these earlier coins isn’t known.',
+		cites: [LISTED.INU, LISTED.INUp]
+	},
+	{
+		years: [1200, 1271],
+		grams: 3.8 * SINGHANA,
+		low: 3.8 * (8 / 12),
+		high: 4.02 * SINGHANA,
+		tier: 'D',
+		source: 'pheru-dravyapariksha',
+		how: 'One gadyāṇa of the Yadavas Singhana and Mahadeva: gold of 10¼ parts in 12, or 85%, by a mint assayer’s manual of 1318, at the 3.8 g of a coin of their line: 3.25 g (derived). Other coins of Devagiri were of 8 parts in 12. The Hoysalas’ weighed 62 grains, or 4.02 g.',
+		cites: [LISTED.INUp, LISTED.INU, LISTED.INUh]
+	},
+	{
+		years: [1272, 1351],
+		grams: 3.8 * RAMABANA,
+		low: 3.8 * (8 / 12),
+		high: 4.02 * SINGHANA,
+		tier: 'E',
+		source: 'pheru-dravyapariksha',
+		how: 'One gadyāṇa: 3.8 g, as a coin of the Yadava Ramachandra, with the 9¾ parts in 12, or 81%, of the Rāmabāṇa coins, which its translator thinks may be his: 3.09 g (derived). Taken for the Hoysalas’ last coins too, whose fineness isn’t known.',
+		cites: [LISTED.INUp, LISTED.INU, LISTED.INUh]
+	}
+];
+/** A troy grain in grams. */
+const GRAIN = 0.06479891;
+const XIG_POINTS: Point[] = [
+	{
+		years: [-125, -77],
+		grams: 2.45,
+		tier: 'D',
+		source: 'coinindia-indo-greek',
+		how: 'One drachm of the “Indian standard” that the Indo-Greek kings kept from Apollodotus I: about 2.45 g, counted as pure silver, as few of these coins have been tested. Four made a tetradrachm.',
+		cites: [LISTED.XIG]
+	}
+];
+const INZ_POINTS: Point[] = [
+	{
+		years: [550, 711],
+		grams: 29 * GRAIN,
+		tier: 'E',
+		source: 'wiki-kalachuri-rupaka',
+		how: 'One rupaka: 29 grains, or 1.88 g, counted as pure silver, as the fineness isn’t known, so it may be too high. Worn coins, long after Krishnaraja, weighed less.',
+		cites: [LISTED.INZ]
+	}
+];
+CITES.push({ label: 'OLDER X-XRN 395–641', cite: LISTED.XRN });
+const NUMMUS: AncientAnchor[] = [
+	{
+		alone: true,
+		value: 7200,
+		low: 6000,
+		high: 12_000,
+		tier: 'D',
+		source: 'wiki-nummus',
+		year: 518,
+		span: 123,
+		note: `The official rate of 7,200 nummi to a gold solidus; 6,000 or 12,000 were more usual. The rate moved with the state’s reforms, and what the coins bought in Sri Lanka isn’t known. ${citeText(LISTED.XRN)}`
 	}
 ];
 /** The Crimean akçe by the Ottoman one: how many of it went to one. */
@@ -1370,6 +1509,9 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-AFB', hub: 'XAG', reach: 0, anchors: points('X-AFB', AFB_POINTS) },
 	{ id: 'X-PKJ', hub: 'XAG', reach: 0, anchors: points('X-PKJ', PKJ_POINTS) },
 	{ id: 'X-INU', hub: 'XAU', reach: 0, anchors: points('X-INU', INU_POINTS) },
+	{ id: 'X-XIG', hub: 'XAG', reach: 0, anchors: points('X-XIG', XIG_POINTS) },
+	{ id: 'X-INZ', hub: 'XAG', reach: 0, anchors: points('X-INZ', INZ_POINTS) },
+	{ id: 'X-XRN', hub: 'X-XRS', reach: 0, anchors: NUMMUS },
 	{ id: 'X-UAC', hub: 'X-OTA', reach: 0, anchors: CRIMEA },
 	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
@@ -1529,6 +1671,33 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			LISTED.INU.citation,
 			LISTED.INU.url,
 			'The term Gadyana has been referred first in AD 733 and was continued to be referred in inscriptions of Rashtrakutas, Gangas and Eastern Chalukya dynasties of south India.'
+		)
+	],
+	[
+		'X-XIG',
+		read(
+			'CoinIndia, “Bactria: Apollodotus I”',
+			'https://coinindia.com/galleries-apollodotus1.html',
+			'switched to a square format coin reflecting the shape of the Mauryan karshapanas and a new weight standard of about 2.45 gm.'
+		),
+		wiki('Strato II', [
+			'The coins deteriorated continuously, the Strato coins being the most debased and crude in style, a striking contrast to earlier kings who struck some of the most beautiful coins of antiquity.'
+		])
+	],
+	[
+		'X-INZ',
+		wiki('Kalachuris of Mahishmati', [
+			"Krishnaraja's coins have been found at several places from Rajasthan in north to Satara district in the south, and from Mumbai (Salsette) in the west to Amaravati district in the east.",
+			'These coins seem to have remained in circulation for nearly 150 years after his death, as evident from the 710-711 CE (Kalachuri year 461) Anjaneri copper plate inscription of Bhogashakti, which calls them "Krishnaraja-rupaka".'
+		])
+	],
+	[
+		'X-XRN',
+		LISTED.XRN,
+		read(
+			'D. P. M. Weerakkody, “Roman Coins of Sri Lanka: Some Observations”, p. 21',
+			'https://ir.lib.pdn.ac.lk/server/api/core/bitstreams/79c055b5-edfd-4ed5-b4a7-a8ae4a1af9ae/content',
+			'Codrington has suggested that the latest limit for their use was probably the first half of the 7th century.'
 		)
 	],
 	[

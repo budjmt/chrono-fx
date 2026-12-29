@@ -628,7 +628,8 @@ export const ALSO: Record<
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		['h:Paramara Dynasty', 980, 1235, true],
 		['h:Chaulukya Dynasty', 947, 1249],
-		['h:Rashtrakuta Dynasty', 940, 989, true]
+		// Inscriptions at Kanheri give drammas from 843, for robes, books and repairs ("The Deccan and Sri Lanka")
+		['h:Rashtrakuta Dynasty', 843, 989, true]
 	],
 	'X-CZG': [['h:Grand Duchy of Lithuania', 1380, 1449, true]],
 	'X-CHZ': [['h:Swiss Confederation', 1425, 1779, true]],
@@ -694,8 +695,9 @@ export const ALSO: Record<
 	// Gold by weight ("The to-do list of the blank states" in docs/research/m0-data-sources.md)
 	XAU: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
-		// Stamped sheets, cut and weighed, beside small bronze coins
-		['h:Chu', -474, -223, true],
+		// From the state's loans of gold by weight in 322 BCE, on the bamboo slips of Baoshan; stamped sheets,
+		// cut and weighed, beside small bronze coins
+		['h:Chu', -321, -223, true],
 		['h:Hunnic Empire', 430, 468, true],
 		// Sent to the Tang as a bride-gift about 640 and 702, and gathered as tax in 708–709; then silk (X-XSK)
 		['h:Tibetan Empire', 640, 799, true],
@@ -927,6 +929,21 @@ export const ALSO: Record<
 	],
 	'X-AFB': [['h:Greco-Bactrian Kingdom', -246, -126, true]],
 	'X-PKJ': [['h:Ghaznavid Empire', 1031, 1186, true]],
+	// ── "The Deccan and Sri Lanka" in docs/research/m0-data-sources.md ──
+	'X-XIG': [['h:Indo-Greeks', -125, -77, true]],
+	'X-INZ': [
+		// The Kalachuris' own, whose borders the map hasn't: coins found from Salsette to Satara
+		['r:IN-MH', 550, 609, true],
+		// After the last Kalachuri record; a grant of 710–711 still counts in them
+		['h:Chalukya Dynasty', 610, 711, true]
+	],
+	// The empire's own; in Sri Lanka, worn coins and copies made there, in hoards of the 5th century and later
+	'X-XRN': [
+		['h:Eastern Roman Empire', 395, 632],
+		['h:Western Roman Empire', 395, 475],
+		['h:Byzantine Empire', 633, 641],
+		['h:Anurādhapura', 425, 637, true]
+	],
 	'X-INU': [
 		['h:Western Chalukya Empire', 1015, 1187, true],
 		['h:Hoysala Kingdom', 1111, 1351, true],
@@ -1908,7 +1925,15 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['r:ZA-NC', 1782, 1825],
 		['r:ZA-EC', 1782, 1825]
 	],
-	'X-INC': [['r:IN-GJ', 947, 1249]],
+	'X-INC': [
+		['r:IN-GJ', 843, 939],
+		['r:IN-GJ', 947, 1249]
+	],
+	// Drawn by the empire's borders (ALSO)
+	'X-XRN': [
+		['t:IT', 395, null],
+		['t:TR', 395, null]
+	],
 	// Drawn by the states of the time (ALSO)
 	'X-INA': (['BD', 'IN', 'NP', 'PK'] as const).map((c): [ShapeRef, Year, null] => [
 		`t:${c}`,
@@ -1949,6 +1974,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-CNO': [['t:CN', -335, null]],
 	'X-AFB': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -246, null]),
 	'X-PKJ': [['t:PK', 1031, null]],
+	'X-XIG': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -125, null]),
+	'X-INZ': [['t:IN', 550, null]],
 	'X-INU': [['t:IN', 1015, null]],
 	'X-UAC': [['t:UA', 1441, null]],
 	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),

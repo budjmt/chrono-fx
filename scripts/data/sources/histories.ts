@@ -2032,6 +2032,16 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				read(
+					'P. Brancaccio, “Views from the Black Mountain” (RINDAS Working Papers), pp. 79–80',
+					'https://unora.unior.it/bitstream/11574/237960/1/PDF%20Views%20From%20the%20Black%20Mountain%20-%20The%20Rock-Cut%20Mahavihara%20at%20Kanheri-Krishnagiri.pdf',
+					[
+						'commemorates the gift of 20 drammas for the worship of Bhagavat, three drammas for repairs in the vihāra, and five drammas for books in addition to a larger perpetual endowment totaling 160 drammas',
+						'a permanent endowment of 100 drammas for the construction of meditation rooms and clothing for the monks'
+					]
+				)
+			),
+			en(
 				doc('enwiki-chaulukya-dynasty', [
 					'The Chaulukya dynasty (IAST: Caulukya), also Solanki dynasty, was a dynasty that ruled parts of what are now Gujarat and Rajasthan in north-western India, between c. 940 CE and c. 1244 CE. Their capital was located at Anahilavada (modern Patan).',
 					'Mularaja, the founder of the dynasty, supplanted the last ruler of the Chavda dynasty around 940 CE.'

@@ -6138,8 +6138,13 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-CNO', -212, 'XAU', 0.026584],
 		['X-CNO', -195, 'XAU', 0.0245],
 		['X-AFB', -210, 'XAG', 4.0325],
-		['X-PKJ', 1100, 'XAG', 0.576],
-		['X-INU', 1050, 'XAU', 3.8],
+		['X-PKJ', 1040, 'XAG', 0.576],
+		['X-PKJ', 1100, 'XAG', 0.096],
+		['X-INU', 1050, 'XAU', 3.24583],
+		['X-INU', 1250, 'XAU', 3.24583],
+		['X-INU', 1300, 'XAU', 3.0875],
+		['X-XIG', -100, 'XAG', 2.45],
+		['X-INZ', 650, 'XAG', 1.879168],
 		['X-XKS', 1827, 'XAG', 31],
 		['X-XYP', 1728, 'XAG', 0.75],
 		['X-XDF', 1807, 'XAG', 6.06],
@@ -6161,12 +6166,20 @@ describe('golden: old money for the map (R-166)', () => {
 	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
 		const r = run(1, id, year, metal, year, 'cti');
 		// These rest on a price that has to be guessed at or was paid elsewhere, or on a fineness that does
-		const tier = ['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU'].includes(id) ? 'E' : 'D';
+		const guessed = ['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU', 'X-INZ'].includes(id);
+		// Devagiri's coins of the 13th century were assayed (Pheru)
+		const tier = guessed && !(id === 'X-INU' && year === 1250) ? 'E' : 'D';
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});
+	it('has 7,200 nummi to the solidus', () => {
+		const r = run(1, 'X-XRS', 450, 'X-XRN', 450, 'cti');
+		near(amount(r), 7200, 1e-5);
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
+	});
 	it('has no value for years without a weight', () => {
 		for (const [id, year] of [
+			['X-INC', 900],
 			['X-XIS', 10],
 			['X-XKB', 1350],
 			['X-XSH', 1660],

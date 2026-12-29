@@ -3502,6 +3502,67 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html'
 		}
 	},
+	'album-checklist': {
+		id: 'album-checklist',
+		name: 'Album, Checklist of Islamic Coins: the metal of jitals',
+		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Checklist of Islamic Coins, 3rd edition',
+			date: '2011',
+			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf'
+		}
+	},
+	'pheru-dravyapariksha': {
+		id: 'pheru-dravyapariksha',
+		name: 'Pherū’s mint manual of 1318, translated by S. R. Sarma',
+		url: 'https://srsarma.in/pdf/mybooks/The_Dravyapariksa_of_Thakkura_Pheru.pdf',
+		license: 'Free for academic and personal use; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'The Dravyaparīkṣā of Ṭhakkura Pherū',
+			date: '2021',
+			url: 'https://srsarma.in/pdf/mybooks/The_Dravyapariksa_of_Thakkura_Pheru.pdf'
+		}
+	},
+	'coinindia-indo-greek': {
+		id: 'coinindia-indo-greek',
+		name: 'CoinIndia: the Indian standard of Indo-Greek silver',
+		url: 'https://coinindia.com/galleries-apollodotus1.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'The Coin Galleries: Bactria: Apollodotus I',
+			url: 'https://coinindia.com/galleries-apollodotus1.html'
+		}
+	},
+	'wiki-kalachuri-rupaka': {
+		id: 'wiki-kalachuri-rupaka',
+		name: 'Wikipedia — Kalachuris of Mahishmati (the weight of the rupaka)',
+		url: 'https://en.wikipedia.org/wiki/Kalachuris_of_Mahishmati',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Kalachuris of Mahishmati',
+			container: 'Wikipedia',
+			retrieved: '2026-12-29',
+			url: 'https://en.wikipedia.org/wiki/Kalachuris_of_Mahishmati'
+		}
+	},
+	'wiki-nummus': {
+		id: 'wiki-nummus',
+		name: 'Wikipedia — Nummus (its rate in gold)',
+		url: 'https://en.wikipedia.org/wiki/Nummus',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Nummus',
+			container: 'Wikipedia',
+			retrieved: '2026-12-29',
+			url: 'https://en.wikipedia.org/wiki/Nummus'
+		}
+	},
 	'lakdiva-deccan': {
 		id: 'lakdiva-deccan',
 		name: 'Lakdiva: gold coins of the Deccan',

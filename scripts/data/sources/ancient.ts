@@ -3924,6 +3924,7 @@ export interface AncientSeries {
 		| 'GBP'
 		| 'SUR'
 		| 'X-XRD'
+		| 'X-XRS'
 		| 'X-CNW'
 		| 'X-ATT'
 		| 'X-JPR'

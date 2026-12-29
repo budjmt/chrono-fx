@@ -681,7 +681,8 @@ it('has the coins of states that struck their own', () => {
 	expect(rough('X-CNO', -335)).toBe(true);
 	expect(refs('X-CNO', -118)).toEqual(['h:Han Dynasty']);
 	expect(refs('X-CNW', -117)).toContain('h:Han Dynasty');
-	expect(refs('XAU', -300)).toContain('h:Chu');
+	expect(refs('XAU', -322)).not.toContain('h:Chu');
+	expect(refs('XAU', -321)).toContain('h:Chu');
 	expect(refs('X-AFB', -200)).toEqual(['h:Greco-Bactrian Kingdom']);
 	expect(refs('X-XWS', 124)).not.toContain('h:Satavahana Dynasty');
 	expect(refs('X-XWS', 125)).toContain('h:Satavahana Dynasty');
@@ -695,6 +696,18 @@ it('has the coins of states that struck their own', () => {
 	expect(stateNoteAt(map, 'h:Qi', -300)?.text).toContain('knives');
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 100)?.text).toContain('lead');
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
+});
+
+it('has coins in the Deccan, among the Indo-Greeks and in Sri Lanka', () => {
+	expect(refs('X-XIG', -100)).toEqual(['h:Indo-Greeks']);
+	expect(refs('X-INZ', 560)).toEqual(['r:IN-MH']);
+	expect(refs('X-INZ', 700)).toEqual(['h:Chalukya Dynasty']);
+	expect(rough('X-INZ', 700)).toBe(true);
+	expect(refs('X-INC', 850)).toEqual(['h:Rashtrakuta Dynasty']);
+	expect(refs('X-XRN', 400)).toEqual(['h:Eastern Roman Empire', 'h:Western Roman Empire']);
+	expect(refs('X-XRN', 424)).not.toContain('h:Anurādhapura');
+	expect(refs('X-XRN', 500)).toContain('h:Anurādhapura');
+	expect(refs('X-XRN', 638)).not.toContain('h:Anurādhapura');
 });
 
 it('has sable in Sibir, with Russian kopeks beside it from 1555', () => {

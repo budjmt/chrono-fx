@@ -207,9 +207,19 @@ export const DEYELL_CURRENCIES: Currency[] = [
 	coin(
 		'X-INC',
 		'Gujarat gadhaiyā dramma',
-		['gadhaiya', 'gadhaiyā paisā', 'dramma', 'Chaulukya', 'Solanki', 'Anhilwada', 'Gujarat'],
+		[
+			'gadhaiya',
+			'gadhaiyā paisā',
+			'dramma',
+			'Chaulukya',
+			'Solanki',
+			'Anhilwada',
+			'Gujarat',
+			'Rashtrakuta'
+		],
 		[],
-		940,
+		// Named at Kanheri from 843; no value before Pheru's first, about 940.
+		843,
 		1299
 	),
 	coin(

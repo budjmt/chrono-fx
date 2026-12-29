@@ -4806,13 +4806,43 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'A coin collector’s account of the silver in the later Ghaznavids’ coins. It names no assay, and one figure stands for 150 years.'
+			'A coin collector’s account of the silver in the later Ghaznavids’ coins. It names no assay, so it is used only for the first reigns.'
+	},
+	'album-checklist': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A standard catalogue’s remark that jitals usually held a few percent of silver. The app takes it as 3%, for want of a figure for each reign.'
+	},
+	'pheru-dravyapariksha': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The fineness of Devagiri’s gold coins, tested at the Delhi mint and written down in 1318. It gives no weight for them, so the weight comes from a coin of the same line. For other centuries and kingdoms it is only a guide.'
+	},
+	'coinindia-indo-greek': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The usual weight of the Indo-Greek kings’ drachms. Few have been tested for silver, so they are counted as pure.'
+	},
+	'wiki-kalachuri-rupaka': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The weight of one king’s silver coins, which stayed in use for about 150 years. Their fineness isn’t known, so they are counted as pure silver.'
+	},
+	'wiki-nummus': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Roman state’s official rate for its smallest bronze coin, with the rates more usual in trade. One figure stands for 250 years.'
 	},
 	'lakdiva-deccan': {
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The weights of three gold coins of the Deccan in a collection. Their fineness isn’t given, so they are counted as pure gold, which may be too much.'
+			'The weights of three gold coins of the Deccan in a collection. Their fineness isn’t given; it is taken from a mint manual of 1318.'
 	},
 	'lakdiva-kahavanu': {
 		group: 'fx',

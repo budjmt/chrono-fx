@@ -898,6 +898,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CNO': ['CN'],
 	'X-AFB': ['AF', 'TJ', 'UZ'],
 	'X-PKJ': ['PK'],
+	'X-XIG': ['AF', 'IN', 'PK'],
+	'X-INZ': ['IN'],
 	'X-INU': ['IN'],
 	'X-UAC': ['UA'],
 	'X-XYU': ['AF', 'TJ', 'UZ'],
@@ -7609,6 +7611,24 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: { x: 0.09, y: 0.14, width: 0.81, height: 0.76 },
 		alt: 'Billon jital of Khusrau Malik, the last Ghaznavid, struck at Lahore, 1160–1186: his name'
+	},
+	'X-XIG': {
+		file: 'Menander I Drachm, Sear7604.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Silver drachm of Menander I, with his portrait and Greek legend'
+	},
+	'X-INZ': {
+		file: 'Silver coin of Krishnaraja Kalachuri.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Silver rupaka of Krishnaraja of the Kalachuris, about 550–575: his portrait'
+	},
+	'X-XRN': {
+		file: 'TheodosiusII ae4.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Small bronze coin of Theodosius II, 408–450: his portrait'
 	},
 	'X-INU': {
 		file: 'Western Chalukyas of Kalyana King Somesvara I Trailokyamalla 1043-1068.jpg',
