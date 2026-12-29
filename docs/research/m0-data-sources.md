@@ -5202,9 +5202,10 @@ And these for other reasons:
 - **Hong Kong's old notes** sold in Shanghai at about 11 to the US dollar on 8 September 1945 (93,000 / 8,500, derived). One city's price after the surrender, so `HKD` 1945 keeps its official rate.
 - **`X-DER` 1945:** the workbook starts in January 1946, at 330 marks. No dated market rate for 1945 with a source was found; Wikipedia's "200 per dollar" at V-E Day has none we have read.
 - **`X-YUF` 1945–54:** _Time_ of 7 January 1952 says the dinar was "pegged at a phony rate of 50 to $1 while its free market value dropped as low as 700 to $1" ([_Time_](https://content.time.com/time/magazine/article/0,9171,815782,00.html)). A low point without a date, so nothing was added; the user's decision (R-015) stands.
-- **`X-HNP` 1863–69:** web searches found no quotation in London or in a neighbour's money.
+- **`X-HNP` 1863–69:** web searches found no quotation in London or in a neighbour's money. 1866–69 were filled later the same day (R-136, §33).
 - **Banknotes in Switzerland:** the BIS annual reports for 1941–48 chart them as a percentage of the official rate, without a table. The Swiss National Bank's bulletin of March 1948 has only official and clearing rates; its annual report of 1945 returned 404. Jerchow (1982) on the mark's external rate has no black-market series.
-- **Jumps from an official to a market rate that remain:** `ITL` 1945–46, `BGO` 1945–46, `X-ROE` 1944–45, `X-FRR` 1947–48 and `X-IDP` 1951–52. No market rate for the official year was found in this pass. The yen of 1946–47 is official (15 and 44) where the workbook's parallel rate is 180 and 215.
+- **Jumps from an official to a market rate that remain:** `ITL` 1945–46, `BGO` 1945–46, `X-ROE` 1944–45, `X-FRR` 1947–48 and `X-IDP` 1951–52. No market rate for the official year was found in this pass.
+- **The yen of 1946–48 takes the black market's rate** (the user's decision, 2026-12-28): 180.5, 215.25 and 282.5 to the dollar (D), the averages of Reinhart and Rogoff's monthly figures, 1946's from March. The official averages were 15, 44.17 and 160, and practically nobody could convert at them. 1948 is included because 215 followed by 160 would show a rise in the yen that didn't happen. 1949 stays official at 337.5: the single rate of 360 began that April, and the market's average, 478, was about 40% higher.
 
 ## New England's paper pounds (2026-12-28, R-136)
 

@@ -4,7 +4,8 @@
  * they average by month and we by day. derive/reinhart-fx.py makes the yearly table.
  *
  * Usually the official rate, as elsewhere, rated C; D where a dollar cost five times as much or more on the
- * parallel market. The parallel rate instead for Thailand 1948–49 and Greece 1946–49, whose official
+ * parallel market. The parallel rate instead for Japan 1946–48, when practically nobody could
+ * convert at the official one (R-174), and for Thailand 1948–49 and Greece 1946–49, whose official
  * rates don't join what we have from 1950: the IMF's rate for the baht that year is the free
  * market's (22.34; theirs is 22.35, the official one 12.50), and its rate for the drachma is 15,000,
  * where they keep the official one at 5,000.
@@ -64,7 +65,32 @@ const FILLS: Fill[] = [
 	{ area: 'CN', id: 'CNY', years: [1955, 1956] },
 	{ area: 'ID', id: 'X-IDP', years: [1950, 1965], times: 1000 },
 	{ area: 'ID', id: 'IDR', years: [1965, 1966] },
-	{ area: 'JP', id: 'JPY', years: [1946, 1949] },
+	// R-174, the user's decision of 2026-12-28: practically nobody could convert at the official rates.
+	{
+		area: 'JP',
+		id: 'JPY',
+		years: [1946, 1946],
+		parallel: true,
+		tier: 'D',
+		note: 'The black market’s rate, the average of monthly figures from March. The official one was 15 yen to the dollar.'
+	},
+	{
+		area: 'JP',
+		id: 'JPY',
+		years: [1947, 1947],
+		parallel: true,
+		tier: 'D',
+		note: 'The black market’s rate, the average of monthly figures. The official one was 15 yen to the dollar, and 50 from March.'
+	},
+	{
+		area: 'JP',
+		id: 'JPY',
+		years: [1948, 1948],
+		parallel: true,
+		tier: 'D',
+		note: 'The black market’s rate, the average of monthly figures. The official one was 50 yen to the dollar, and 270 from July.'
+	},
+	{ area: 'JP', id: 'JPY', years: [1949, 1949] },
 	{
 		area: 'TH',
 		id: 'THB',

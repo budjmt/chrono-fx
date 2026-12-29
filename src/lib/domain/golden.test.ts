@@ -1821,6 +1821,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// 16 times as much on the parallel market.
 		expect(tierAt(history.fx['X-IDP']!, 1962)).toBe('D');
 		near(perDollar('JPY', 1949), 337.5, 1e-5);
+		// The black market's, not the official 15, 44 and 160 (R-174).
+		for (const [y, yen] of [
+			[1946, 180.5],
+			[1947, 215.25],
+			[1948, 282.5]
+		] as const) {
+			near(perDollar('JPY', y), yen, 1e-5);
+			expect(tierAt(history.fx.JPY!, y)).toBe('D');
+		}
 		near(perDollar('PES', 1947), 6.535, 0.001);
 		near(perDollar('SEK', 1943), 4.2, 1e-5);
 		expect(tierAt(history.fx.SEK!, 1943)).toBe('C');
