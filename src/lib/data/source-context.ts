@@ -4789,6 +4789,12 @@ export const CONTEXT: Record<
 		context:
 			'The least that a steppe horse cost in Russia’s markets in the first half of the 16th century, by historians who worked from its records.'
 	},
+	'trepavlov-sheep': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What the Nogais took a sheep to be worth in 1557, from one payment in Russian goods that an envoy reported.'
+	},
 	'hsus-livestock': {
 		group: 'fx',
 		tier: 'B',

@@ -3594,6 +3594,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 		}
 	},
+	'trepavlov-sheep': {
+		id: 'trepavlov-sheep',
+		name: 'Trepavlov: the Nogais’ reckoning in sheep',
+		url: 'https://iriran.ru/publications/2602',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Трепавлов, В. В.',
+			title: 'История Ногайской Орды',
+			detail: '2nd ed., p. 529',
+			date: '2016',
+			url: 'https://iriran.ru/publications/2602'
+		}
+	},
 	'hsus-livestock': {
 		id: 'hsus-livestock',
 		name: 'Historical Statistics of the United States: livestock',

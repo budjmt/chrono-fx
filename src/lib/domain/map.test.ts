@@ -75,7 +75,7 @@ describe('where currencies were used', () => {
 		// In place of the borders that stood in for them
 		expect(refs('X-XGH', 1370)).not.toContain('h:Golden Horde');
 		expect(refs('X-INK', 300)).not.toContain('h:Kushan Empire');
-		expect(stateNoteAt(map, 'h:Tibetans', 999)).toBeDefined();
+		expect(stateNoteAt(map, 'h:Tibetan Empire', 639)).toBeDefined();
 		for (const [ref, year] of [
 			['h:First Bulgarian Empire', 800],
 			['h:Kimek-Kipchak confederation', 1000],
@@ -83,7 +83,7 @@ describe('where currencies were used', () => {
 			['h:Nogai Horde', 1650]
 		] as const)
 			expect(stateNoteAt(map, ref, year), ref).toBeDefined();
-		expect(stateNoteAt(map, 'h:Tibetans', 1000)).toBeUndefined();
+		expect(stateNoteAt(map, 'h:Tibetan Empire', 640)).toBeUndefined();
 	});
 
 	it('has a place once for a currency known by several codes', () => {
@@ -656,6 +656,17 @@ it('has herds on the steppe after antiquity, up to the bodo', () => {
 	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1055)).toBeUndefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1558)).toBeUndefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1700)).toBeDefined();
+});
+
+it('has gold, silk, barley and gold again in Tibet', () => {
+	expect(refs('XAU', 700)).toContain('h:Tibetan Empire');
+	expect(refs('XAU', 800)).not.toContain('h:Tibetan Empire');
+	expect(refs('X-XSK', 800)).toContain('h:Tibetan Empire');
+	expect(refs('X-XBL', 950)).toEqual(['h:Tibetans']);
+	expect(refs('X-XBL', 1000)).toEqual([]);
+	expect(refs('XAU', 1000)).toContain('h:Tibetans');
+	expect(rough('X-XBL', 950)).toBe(true);
+	expect(stateNoteAt(map, 'h:Tibetans', 950)).toBeUndefined();
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {

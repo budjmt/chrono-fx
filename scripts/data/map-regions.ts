@@ -691,6 +691,8 @@ export const ALSO: Record<
 	XAU: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		['h:Hunnic Empire', 430, 468, true],
+		// Sent to the Tang as a bride-gift about 640 and 702, and otherwise to 736; then silk (X-XSK)
+		['h:Tibetan Empire', 640, 799, true],
 		['h:Tibetans', 1000, 1259, true],
 		['h:Tibet', 1363, 1649, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
@@ -798,7 +800,10 @@ export const ALSO: Record<
 		// From the first accounts of it, at Uruk
 		['h:Sumerian City-States', -3299, -2700, true],
 		['h:Sumerian City-States', -2699, -1760],
-		['h:Akkadian Empire', -2299, -2100, true]
+		['h:Akkadian Empire', -2299, -2100, true],
+		// Grain between two accounts: a register of the 9th century, and a realm of the 11th that kept
+		// Tibet's customs ("Tibet before 1000" in docs/research/m0-data-sources.md)
+		['h:Tibetans', 850, 999, true]
 	],
 	XAG: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
@@ -914,7 +919,7 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
-	// Herds as payment, not known as a measure of price ("The steppe in antiquity" and "The steppe after
+	// Herds as payment, and a measure of price among the Nogais only, as far as is known ("The steppe in antiquity" and "The steppe after
 	// antiquity" there): sheep for all livestock where the texts name them, and horses where they name only
 	// those. The years after antiquity are those that the account covers, or a span about it.
 	'X-XOV': [
@@ -926,7 +931,8 @@ export const ALSO: Record<
 		// Between two accounts, of the 1230s and the 1590s; then the bodo (X-XBD)
 		['h:Northern Yuan', 1375, 1570, true],
 		['h:Tümed', 1547, 1570, true],
-		// About Jenkinson's voyage of 1558, in the years for which Trepavlov has sums put in livestock
+		// About Jenkinson's voyage of 1558, in the years for which Trepavlov has sums put in livestock,
+		// and which the Nogais reckoned in sheep
 		['h:Nogai Horde', 1500, 1634, true]
 	],
 	'X-XHO': [
@@ -937,7 +943,7 @@ export const ALSO: Record<
 		['h:Eastern Göktürks', 587, 632, true],
 		// Ibn Fadlan was there in 922
 		['h:Oghuz Turks', 900, 1055, true],
-		// From when the chronicles of Rus first tell of them
+		// From when the chronicles of Rus first tell of them; horses offered in 1103 and given in the 1220s
 		['h:Kimek-Kipchak confederation', 1055, 1235, true],
 		['h:Cuman-Kipchak Confederation', 1056, 1065, true],
 		['h:Four Oirats', 1402, 1474, true]
@@ -1629,7 +1635,7 @@ export const MEMBERS: Record<
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 	'X-XOV': {
-		text: 'Shown over peoples of the steppe who paid tribute, bride-prices or fines in livestock, or traded it for goods. For most of them it isn’t known that they reckoned prices in it.',
+		text: 'Shown over peoples of the steppe who paid tribute, bride-prices or fines in livestock, or traded it for goods. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
 		source: 'Hou Han shu, ch. 90 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
@@ -1714,9 +1720,8 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			...WICKS
 		}
 	],
-	'h:Tibetan Empire': [{ from: 623, to: 799, ...TIBET }],
 	// Then gold by weight (ALSO)
-	'h:Tibetans': [{ from: 850, to: 999, ...TIBET }],
+	'h:Tibetan Empire': [{ from: 623, to: 639, ...TIBET }],
 	'h:Khmer Empire': [
 		{ from: 802, to: 1295, ...ANGKOR },
 		{ from: 1298, to: 1431, ...ANGKOR }

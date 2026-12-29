@@ -8002,10 +8002,12 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 
 - **Question:** which blank states can be given money that a source supports? A note saying that none is known explains a blank, but doesn't close it.
 - **Done 2026-12-29:** sheep for the Xiongnu and the Xianbei, horses for the Wusun and the Göktürks ([evidence](m0-data-sources.md#the-steppe-in-antiquity-sheep-and-horses-2026-12-29-r-175)).
-- **Done 2026-12-29, the second round:** sheep for the Yenisei Kyrgyz, the Northern Yuan, the Tümed and the Nogais; horses for the Oghuz, the Kipchaks and the Four Oirats ([evidence](m0-data-sources.md#the-steppe-after-antiquity-sheep-and-horses-2026-12-29-r-175)). Would strengthen it: a text on payment among the Kipchaks themselves, and one on the Mongols between 1375 and 1570.
+- **Done 2026-12-29, the second round:** sheep for the Yenisei Kyrgyz, the Northern Yuan, the Tümed and the Nogais; horses for the Oghuz, the Kipchaks and the Four Oirats ([evidence](m0-data-sources.md#the-steppe-after-antiquity-sheep-and-horses-2026-12-29-r-175)).
+- **Done 2026-12-29, the third round:** firmer sources for the Nogais (with a price), the Oghuz and the Kipchaks; gold for the Tibetan Empire, 640–799, and barley for the Tibetans, 850–999 ([evidence](m0-data-sources.md#the-steppe-again-and-tibet-before-1000-2026-12-29-r-175)). Would strengthen it: payment in animals among the Kipchaks themselves; an account of the Mongols between 1375 and 1570; and one of Tibet between 850 and 999.
 - **Next, the largest first** (millions of km² times years, derived):
   - Khanate of Sibir, 1429–1587 (598): furs, if a source has them as payment inside the khanate.
-  - Tibet, 623–799 and 850–999 (757): barley, and the _srang_ through goods, not metal.
+  - The _srang_ of the Tibetan Empire, 655–848, in place of gold and silk: it needs a value through goods, not metal, and Dotson's _Old Tibetan Annals_ for the laws.
+  - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth.
   - Scythia, 650–224 BCE (377): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was used for.

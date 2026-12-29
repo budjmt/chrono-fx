@@ -110,6 +110,12 @@ const TREPAVLOV = read(
 	'в первой половине XVI в. составляла 1,5-2 руб.'
 );
 
+const TREPAVLOV_HORDE = read(
+	'V. V. Trepavlov, История Ногайской Орды, 2nd ed. (Kazan, 2016), p. 529',
+	'https://iriran.ru/publications/2602',
+	['московским товаром семь сот овец платьем и рухлядью', 'того товару куплено на тритцать рублев']
+);
+
 const EDICT = (...quote: string[]) =>
 	read(
 		'Diocletian’s edict on maximum prices, chapters 30 and 32, in translation (University of Bergen)',
@@ -348,6 +354,16 @@ const SHEEP: Price[] = [
 		source: 'kiel-1987',
 		how: 'A sheep in the Ottoman Empire about 1570: 28 akçe, on average.',
 		cites: [KIEL]
+	},
+	{
+		years: [1557, 1557],
+		each: 30 / 700,
+		own: true,
+		hub: 'X-RUM',
+		tier: 'E',
+		source: 'trepavlov-sheep',
+		how: 'A sheep as the Nogais reckoned it in 1557: a Russian envoy had to give goods worth 700 sheep, bought in Moscow for 30 roubles, so a little over 4 kopecks each (derived). The goods were probably dearer on the steppe than in Moscow, so a sheep may have been worth more (inference).',
+		cites: [TREPAVLOV_HORDE]
 	},
 	...cape('A sheep', CAPE_SHEEP),
 	{
