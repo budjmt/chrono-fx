@@ -246,19 +246,19 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 	],
 	'X-USS': [
 		en(
-			SC_TRADE(241, '218%20thru%20321', [
+			SC_TRADE('241 and 269', '218%20thru%20321', [
 				'that the said Musgrove be supplied out of the Store with two Pieces of Strouds; he paying for the same, after the Rate of seventy-six Pounds of Skins per Peece, or the same Sum of current Money.'
 			])
 		),
 		en(
-			SC_TRADE(269, '218%20thru%20321', [
+			SC_TRADE('241 and 269', '218%20thru%20321', [
 				'A Table of Rates to barter by; viz., Quantity and Quality of Goods for Pounds of heavy drest Deer Skins.',
 				'A Gun 16 A Pound Powder 1 Four Pounds Bullets or Shot 1',
 				'A laced Hat 3 A plain Hat 2 A white Duffield Blanket 8'
 			])
 		),
 		en(
-			SC_TRADE(269, '218%20thru%20321', [
+			SC_TRADE('241 and 269', '218%20thru%20321', [
 				'all light drest Deer Skins (under a Pound Weight, each) after the Rate of three Hides, for two Pounds of heavy Skins'
 			])
 		),

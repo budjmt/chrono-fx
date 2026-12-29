@@ -643,7 +643,7 @@ export const BUCKS: Point[] = [
 ];
 
 // ── South Carolina's trade deerskins ──────────────────────────────────────────
-export const SC_TRADE = (page: number, part: string, quote: string | string[]) =>
+export const SC_TRADE = (page: number | string, part: string, quote: string | string[]) =>
 	read(
 		`Journals of the Commissioners of the Indian Trade, 1710–1718 (McDowell, W. L., ed., 1955), p. ${page}`,
 		`https://scdah.sc.gov/sites/scdah/files/Documents/Research%20and%20Genealogy/Resources/Order%20of%20the%20Palmetto/Commisioners%20of%20the%20Indian%20Trade_Vol1_Chapter2%20,%20Pages%20${part}.pdf`,
