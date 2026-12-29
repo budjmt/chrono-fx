@@ -5785,6 +5785,12 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     a piece of Burmese lump lead money and Sennar's dammur). Darfur's cloth has since been found at the Musée du quai Branly, whose photographs need permission ([OUTREACH](OUTREACH.md) 35); one is used as fair use meanwhile, by the user's exception. Searched later that day without finding
     them: the museums above, the V&A, Cleveland, Wellcome, the Library of Congress, _The Indian Antiquary_ for 1897, El-Tounsy's _Voyage au Darfour_ (1845), Masaki's article on guinée cloth (2021, CC BY; its figures are charts and
     maps) and _Archaeology at Aksum, 1993–7_ (its text describes copper strips, but no pieces of brass money were found in it).
+  - **A lead for Aksum's brass, 2026-12-29 (the user chose not to add it for now):** brass from Aksum does survive. Phillipson, _Archaeology at Aksum, Ethiopia, 1993–7_, vol. 2, pp. 497–498 (Feuerbach's analysis): the inlaid
+    plaque B/226 has a frame of copper "with c. 15% zinc, indicating brass"; the inscribed rondel B/3a3, a "cover" and a "trough" had under 4% zinc and no tin in their corrosion, "suggesting that their original composition may have
+    been brass". All are from the Tomb of the Brick Arches, late 4th century, so later than `X-XBR` (1–269), and none is known to be money. The dig's photographs are at the
+    [Archaeology Data Service](https://archaeologydataservice.ac.uk/archives/view/1004223/) (CC BY 4.0; open it in a browser, as it refuses scripts): `bieaaks016273.jpg` (B/226) and `bieaaks016009.jpg` (the rondel), both captioned "bronze", seen
+    only as thumbnails. Strips and bars from the same block of scrap (B/3) are there too; no analysis of them was found. The British Museum has a brass bracelet (EA71653) and a "brass (?)" ear-ring (EA71651) from Aksum, without pictures. The
+    report itself is "All rights reserved" on OAPEN.
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of
     tobacco. The scans on the Internet Archive couldn't be read (errors 500 and 403).
   - **Williamsburg's terms:** its [terms of use](https://www.colonialwilliamsburg.org/terms/) let a personal website show its pictures if the site has no advertisements, sponsors,
