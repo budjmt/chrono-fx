@@ -45,6 +45,14 @@ test.describe('digital assets (R-148)', () => {
 		await expect(dialog.getByRole('heading', { name: 'Changeovers' })).toHaveCount(0);
 	});
 
+	test('picture a stablecoin in use, and keep its badge for an icon', async ({ page }) => {
+		await page.goto('/?from=USDC&to=USD&fromYear=2023');
+		await page.getByRole('button', { name: 'Details of USD Coin' }).click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.getByText(/^Shop dealing in USDT and USDC/).first()).toBeVisible();
+		await expect(dialog.locator('.sprite-art')).toHaveCount(0);
+	});
+
 	test('give a stablecoin its own price on a day', async ({ page }) => {
 		await page.goto('/?from=USDC&fromYear=2023-03-11&to=USD&toYear=2023-03-11&amount=100');
 		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('97.06');

@@ -968,6 +968,22 @@ No coin or note of any of the eight exists, so each is shown by its logo. Souven
 - **USDT:** [Tether's terms](https://tether.to/en/legal/) (read 2026-12-28) say not to "copy, display" its marks without its written permission.
 - **Decided by the user on 2026-12-28:** USDC and USDT stay without a logo.
 
+## The digital assets in use (2026-12-28)
+
+Asked for by the user: pictures other than logos. The logos stay the icons. USDC and USDT keep the badge alone.
+
+- **BTC:** a Casascius piece of 2011, front and back. It held a real bitcoin: the key is under the hologram ([its maker's words](https://commons.wikimedia.org/wiki/File:Physical_Bitcoin_by_Mike_Cauldwell_\(Casascius\).jpg)).
+  The black bar over the address is the photographer's. Also a café board in Delft (2013, "Betalen met bitcoins mogelijk") and a mining hall in Quebec (2018).
+- **ETH:** a plaque at 61 Rivington Street, London. Its date, 30 July 2015, is the one the app gives. Who put it up wasn't found. Also a home mining computer (2017); ether hasn't been mined since 2022.
+- **DOGE:** the no. 98 car at Sonoma, 2014.
+- **LTC:** the wallet program (2012), and two home computers mining (2013, [Flickr](https://www.flickr.com/photos/84292292@N00/14186328028)).
+- **XRP:** page 1 of a US district court's order of 13 July 2023, in the public domain as a work of the US government. It granted each side's request in part. The caption says what the question was, not who won.
+  The drink in Osaka carries Ripple's company logo, not the XRP symbol, and the caption says so.
+- **SOL:** no free photograph was found on Commons, Openverse or by web search. The picture is our own screenshot of the first block in Solana Explorer, whose code is under the MIT license, cut to
+  the block's details. Solana's own network gives the same date and hash (`getBlock 0`, 2026-12-28).
+- **USDC, USDT:** one photograph of a shop in Hong Kong. The address is on the plate between its shutters (皇后大道中85號). The two logos are part of its sign.
+- **Not used:** souvenir coins, stock pictures, price charts, portraits, the US regulator's order against Tether of 2021 (settled, and the shop shows USDT in use), and files marked "Copyrighted free use" (not a license D13 names).
+
 ## Older gaps filled on 2026-12-25
 
 - **Azorean real, 1700s (X-PTI):** the ANS's 20 and 10 réis of Maria I, both dated 1795.

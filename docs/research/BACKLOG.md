@@ -7193,6 +7193,7 @@ says: aliases for tokens on other networks.
 
 **Logos added 2026-12-28 by Claude Code** (asked for by the user): BTC, ETH, DOGE, LTC, XRP and SOL, under free licences. USDC and USDT
 keep the badge alone, as their issuers' terms restrict their logos ([why](../../scripts/pictures/README.md#the-digital-assets-logos-2026-12-28)).
+All eight also have pictures of them in use, or of their records ([list](../../scripts/pictures/README.md#the-digital-assets-in-use-2026-12-28)).
 
 - **Question:** How could the app value a holding through rapid price rises and falls without assigning a consumer price index to a token?
 - **Acceptance:** S1–S5. Deliver a coverage and rights matrix and examples of gains and losses. Separate asset price, issuance and consumer inflation. No automatic CPI episodes. Test USDC and USDT at their separate observed prices, including departures from dollar parity.

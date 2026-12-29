@@ -2194,6 +2194,30 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'XRP Ledger Foundation and contributors',
 		via: 'GitHub'
 	},
+	'Litecoin mining computers, 2013 (Flickr, Aleksandr Zykov)': {
+		image: 'https://live.staticflickr.com/3909/14186328028_9f533036ae_b.jpg',
+		page: 'https://www.flickr.com/photos/84292292@N00/14186328028',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'Aleksandr Zykov',
+		via: 'Flickr'
+	},
+	'SEC v. Ripple Labs, order of 13 July 2023, page 1': {
+		image: 'scripts/pictures/originals/sec-v-ripple-order-2023-07-13-page-1.png',
+		page: 'https://www.nysd.uscourts.gov/sites/default/files/2023-07/SEC%20vs%20Ripple%207-13-23.pdf',
+		license: 'Public domain',
+		author: 'US District Court, Southern District of New York',
+		via: 'its website'
+	},
+	'Solana’s first block in Solana Explorer': {
+		image: 'scripts/pictures/originals/solana-first-block-solana-explorer-2026-12-28.png',
+		page: 'https://explorer.solana.com/block/0',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/solana-foundation/explorer/blob/d9243d1aed718287c7992fd5293f864a2537f82a/LICENSE',
+		author: 'Solana Labs',
+		via: 'Solana Explorer'
+	},
 	'Solana logo (Solana Explorer)': {
 		image:
 			'https://raw.githubusercontent.com/solana-foundation/explorer/d9243d1aed718287c7992fd5293f864a2537f82a/app/img/logos-solana/dark-solana-logo.svg',
@@ -7401,6 +7425,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	// Its caption has the year it was proposed; it is the symbol in use.
+	'XRP symbol (XRP Ledger Dev Portal)': 2026,
 	'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg': 1829,
 	'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg': 1817,
 	// The Dali kingdom ended in 1253, before the Yunnan cowrie's years begin.
@@ -7478,11 +7504,111 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// The digital assets in use (R-148, 2026-12-28), beside their logos.
+	BTC: [
+		{
+			file: 'Physical Bitcoin 2011 Casascius 1 Bitcoin Coin Token.png',
+			shape: 'object',
+			icon: false,
+			alt: 'Casascius brass piece for 1 bitcoin, 2011, front'
+		},
+		{
+			file: 'Physical Bitcoin 2011 Casascius 1 Bitcoin Coin Token Typo Hologram Back.png',
+			shape: 'object',
+			icon: false,
+			alt: 'Casascius brass piece for 1 bitcoin, 2011, back: the key that spends the bitcoin is under the hologram'
+		},
+		{
+			file: 'De Waag Bitcoin.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Café board in Delft, the Netherlands, 2013: “Paying with bitcoins possible”'
+		},
+		{
+			file: 'Argo Blockchain Mirabel Facility.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Bitcoin mining computers at Mirabel, Quebec, 2018'
+		}
+	],
 	ETH: [
 		{
 			file: 'Eth-diamond-(color).svg',
 			shape: 'object',
+			icon: false,
 			alt: 'Ethereum logo in the Ethereum Foundation’s rainbow colours'
+		},
+		{
+			file: 'Mining-Rig.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Home computer with five graphics cards, built to mine ether, 2017'
+		},
+		{
+			file: 'Ethereum was invented here plaque.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Plaque in Rivington Street, London, for the start of Ethereum on 30 July 2015'
+		}
+	],
+	DOGE: [
+		{
+			file: 'Josh Wise Sonoma 2014.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Racing car in Dogecoin colours at Sonoma, California, 22 June 2014'
+		}
+	],
+	LTC: [
+		{
+			file: 'Litecoin mining computers, 2013 (Flickr, Aleksandr Zykov)',
+			shape: 'object',
+			icon: false,
+			alt: 'Home computers mining litecoin, December 2013'
+		},
+		{
+			file: 'Litecoin Client Overview Tab.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Litecoin wallet program, October 2012'
+		}
+	],
+	XRP: [
+		{
+			file: 'SEC v. Ripple Labs, order of 13 July 2023, page 1',
+			shape: 'object',
+			icon: false,
+			alt: 'US court order on whether sales of XRP were sales of securities, 13 July 2023, first page'
+		},
+		{
+			file: 'Bitcoin (BTC) and Ripple (XRP) drinks.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Drink with Bitcoin’s and Ripple’s logos at a cryptocurrency bar in Osaka, 2018'
+		}
+	],
+	SOL: [
+		{
+			file: 'Solana’s first block in Solana Explorer',
+			shape: 'object',
+			icon: false,
+			alt: 'Solana’s first block, 16 March 2020, in Solana Explorer'
+		}
+	],
+	USDC: [
+		{
+			file: 'Over-the-counter-crypto-exchange.jpeg',
+			shape: 'object',
+			icon: false,
+			alt: 'Shop dealing in USDT and USDC, 85 Queen’s Road Central, Hong Kong'
+		}
+	],
+	USDT: [
+		{
+			file: 'Over-the-counter-crypto-exchange.jpeg',
+			shape: 'object',
+			icon: false,
+			alt: 'Shop dealing in USDT and USDC, 85 Queen’s Road Central, Hong Kong'
 		}
 	],
 	// R-086, 2026-12-28: currencies catalogued since with no picture
