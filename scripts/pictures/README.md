@@ -948,6 +948,17 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
 - Settled by the user from Numista's photographs, on 2026-12-28: X-MUD 50 dollars 1840 is blank
   ([N# 271993](https://en.numista.com/271993)). X-MEP 1 perper 1912 is not: its two sides look the same, in other
   listings too ([N# 212515](https://en.numista.com/212515)).
+- A sixth pass, on 2026-12-28, settled more of the ones listed above as unsettled. Blank: X-DOR 1 peso 1849, X-DOT 2 pesos
+  1867 and X-GBP-AU £1 1886 (the Banknote Museum, banknote.ws, says "uniface"); X-LRL 2 dollars 1880 and the X-GBP-NZ
+  Dunedin £1 proof 1889 (photographs of the back). Not blank: X-DZR 20 francs 1884
+  ([bavarikon](https://www.bavarikon.de/object/bav:HVB-PAE-0000000000380764) describes figures on the back); X-UZV 500
+  tenga 1918 (Commons has a photograph of its back); X-CNZ 2 guan (a red seal on the back of
+  [Spink's example](https://www.spink.com/lot/CSS112A000002)); X-TZR 1 rupie 1915 (the user says it has a back); and X-RUS 25
+  roubles 1919 (the user, from [Katz's example](https://katzauction.com/lot/558482): no words on the back, but a printed
+  pattern different from the front's).
+- Still unsettled: X-NCC 10 shillings 1754, X-BCD 10 dollars 1862, X-PEP 100 pesos 1867, X-STR 5,000 réis 1868, the X-LBN
+  labour note, X-JPM's small silver, the Kaiyuan Tongbao and Han Wu Zhu, and X-ZAR's rix-dollars. For the last, banknote.ws
+  says "uniface" of the 20 rix-dollars it lists, dated 1808 and 1823, but it lists none of 1814.
 - Notes from 1950 on were taken to be printed on both sides and not looked up.
 
 ## The digital assets' logos (2026-12-28)
