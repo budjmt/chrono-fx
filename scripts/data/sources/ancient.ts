@@ -11048,6 +11048,63 @@ const cacaoRange = (
 	cites: [GIBSON_358],
 	source: 'gibson-1964'
 });
+/**
+ * Cacao by the pound in Mexico City, 1718–35 (R-136, 2026-12-28): the yearly average retail price of
+ * Guatemala's cacao, turned into beans to the real by the market's own rule: at 2 reales a pound, 80
+ * beans to the half real, so 320 to the pound. A carga of 24,000 beans at about 50 lb would make 480.
+ */
+const REAL_1728 = 24.809 / 8;
+const QUIROZ = (quote: string | string[]) =>
+	read(
+		'Quiroz, E. (2014). Circulación y consumo de cacao en la ciudad de México en el siglo XVIII. Secuencia, 88, 39–64, Cuadro 5, p. 53',
+		'https://doi.org/10.18234/secuencia.v0i88.1214',
+		quote
+	);
+const MINO = (page: number, quote: string | string[]) =>
+	read(
+		`Miño Grijalva, M. (2013). El cacao Guayaquil en Nueva España, 1774–1812. México: El Colegio de México, p. ${page}`,
+		'https://repositorio.colmex.mx/downloads/70795b36h?locale=es',
+		quote
+	);
+const CACAO_POUND_RULE = MINO(
+	161,
+	'si vale la libra de cacao dos reales de plata, regulan cuántos granos corresponden a cada medio real, y cabiéndole a ochenta granos, es cada Tlaco, o dos cuartos, veinte'
+);
+const CARGA_WEIGHT = read(
+	'Yáñez Rosales, R. H. (2022). De la sementera a la mesa de la cofradía. Estudios de Cultura Náhuatl, 63, 67–102, n. 3',
+	'https://nahuatl.historicas.unam.mx/index.php/ecn/article/view/77997',
+	'Cada xiquipil equivalía a 8 000 granos de cacao. Tres xiquipiles componían una “carga”, cantidad que una persona puede cargar con un mecapal, aproximadamente 50 libras o 23 kilos.'
+);
+const cacaoByPound = (
+	year: number,
+	reales: number,
+	printed: string,
+	kind = 'Guatemala'
+): Standard => {
+	const real = year < 1728 ? REAL_SILVER : REAL_1728;
+	return {
+		years: [year, year],
+		grams: (real * reales) / 320,
+		low: (real * reales) / 480,
+		high: (real * reales) / 320,
+		tier: 'D',
+		how: `From the price of cacao, not a count of beans in change: ${kind}’s cacao sold in Mexico City at ${printed} reales a pound on average in ${year}. The market set its count by that price: a witness of the eighteenth century has 80 beans to the half real at 2 reales a pound, so 320 beans to the pound and about ${(320 / reales).toFixed(0)} to the real (derived). He doesn’t say which kind of cacao. The range goes to 480 beans to the pound, from a carga of 24,000 beans at about 50 pounds.`,
+		cites: [
+			QUIROZ(
+				'Precios del cacao vendido en la ciudad de México (precios promedio anuales. Reales por libra)'
+			),
+			CACAO_POUND_RULE,
+			CARGA_WEIGHT
+		],
+		source: 'quiroz-2014'
+	};
+};
+const COVARRUBIAS = (page: number, quote: string | string[]) =>
+	read(
+		`Covarrubias, J. E. (2000). La moneda de cobre en México, 1760–1842. México: UNAM, p. ${page}`,
+		'https://historicas.unam.mx/publicaciones/publicadigital/libros/moneda/372_04_03_MonedaMenuda.pdf',
+		quote
+	);
 const CACAO_STANDARDS: Standard[] = [
 	cacaoRange([1540, 1554], 200, 180, 'the middle sixteenth century'),
 	{
@@ -11111,6 +11168,69 @@ const CACAO_STANDARDS: Standard[] = [
 		source: 'gemelli-1699-6'
 	},
 	cacaoRange([1698, 1700], 140, 50, 'the seventeenth century'),
+	cacaoByPound(1718, 3 + 1 / 2, '3½'),
+	cacaoByPound(1721, 3 + 3 / 5, '3⅗'),
+	cacaoByPound(1722, 3 + 2 / 5, '3⅖'),
+	cacaoByPound(1723, 2 + 2 / 3, '2⅔'),
+	cacaoByPound(1724, 2 + 2 / 9, '2 2⁄9'),
+	cacaoByPound(1726, 3, '3'),
+	cacaoByPound(1727, 2 + 8 / 9, '2 8⁄9'),
+	cacaoByPound(1728, 3 + 1 / 4, '3¼'),
+	cacaoByPound(1729, 3 + 3 / 4, '3¾'),
+	cacaoByPound(1730, 3 + 1 / 2, '3½'),
+	cacaoByPound(1735, 3 + 1 / 2, '3½', 'Tabasco'),
+	{
+		years: [1763, 1768],
+		grams: REAL_1728 / 160,
+		low: REAL_1728 / 240,
+		high: REAL_1728 / 160,
+		tier: 'C',
+		how: `Mexico City’s small change: 80 beans to the half real about 1763, from a petition put to the king in 1766, and 20 beans to the tlaco, an eighth of a real, from the merchants’ reply of 1768. Both make 160 to the real (derived); a real an eighth of the 1728 dollar’s 24.809 g of silver. The count moved with the price of cacao: a witness says a tlaco could go from 20 beans to 25 or 30, which is up to 240 to the real, the range.`,
+		cites: [
+			COVARRUBIAS(39, [
+				'Hacia 1763, según un testimonio de la época, esa cantidad de granos solía equivaler a 1.25 medios reales.',
+				'Pues 80 granos hacían el medio real, según un documento del AGN'
+			]),
+			COVARRUBIAS(44, [
+				'el documento ya citado, presentado al rey en 1766',
+				'En su comunicación, fechada en 1768'
+			]),
+			COVARRUBIAS(
+				46,
+				'el tlaco se cambiaba ahí frecuentemente por cacao a razón de 20 granos cada uno'
+			),
+			COVARRUBIAS(43, 'ocho tlacos hacían un real'),
+			MINO(
+				161,
+				'mañana baja, no le sirven los veinte que recibió el pobre el día antes, sino veinte y cinco o treinta'
+			),
+			SPANISH('In 1728: $8.50 to a mark, 11⁄12 or 0.9167 fine (24.809 g fine silver')
+		],
+		source: 'covarrubias-2000'
+	},
+	{
+		years: [1777, 1777],
+		grams: REAL_1772 / 128,
+		low: REAL_1772_LOW / 128,
+		high: REAL_1772 / 128,
+		tier: 'C',
+		how: `Juan de Viera, writing on Mexico City in 1777, has 16 beans to a quarter of the half real: 64 to the half real and 128 to the real (derived), a real an eighth of the 1772 dollar’s 24.443 g of silver. Read as Miño quotes him; the book itself wasn’t seen.`,
+		cites: [
+			MINO(
+				162,
+				'con la cuarta parte del medio real que se compone de 16 cacaos, pueden comprar otras 16 cosas'
+			),
+			read(
+				'Enciclopedia de la Literatura en México, on Viera’s Breve y compendiosa narración de la Ciudad de México',
+				'https://www.elem.mx/obra/datos/215462',
+				'Juan de Viera que escribió en 1777 esta breve y compendiosa narración'
+			),
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'mino-2013'
+	},
 	{
 		years: [1803, 1804],
 		grams: REAL_1772 / 144,
@@ -15713,7 +15833,7 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 		low: HN_SILVER.later / 64,
 		high: HN_SILVER.later / 20,
 		tier: 'D',
-		how: 'The first peso was copper, struck in England to replace the old provisional coins and counted in the same money: about 64 for one in silver (derived), from an auction catalogue that names no source; Squier had 20 in 1858 (the top of the range). It was accepted at first, then lost value and went out of use; no rate was found for 1863–69.',
+		how: 'The first peso was copper, struck in England to replace the old provisional coins and counted in the same money: about 64 for one in silver (derived), from an auction catalogue that names no source; Squier had 20 in 1858 (the top of the range). It was accepted at first, then lost value and went out of use; no rate was found for 1863–65.',
 		cites: [
 			HERITAGE_64,
 			heritage2014Honduras('the denominations of these coins are stated in Moneda Provisional'),
@@ -15724,6 +15844,59 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 		],
 		source: 'heritage-3032'
 	},
+	...(
+		[
+			[1866, 1868, 'C', ''],
+			[
+				1869,
+				1869,
+				'D',
+				' Carried on to 1869, the year the government ordered nickel money from France.'
+			]
+		] as const
+	).map(([from, to, tier, more]): Standard => ({
+		years: [from, to],
+		grams: HN_SILVER.later,
+		low: REAL_1772 * 8 * 0.8,
+		high: 415 * 0.06479891 * 0.896,
+		tier,
+		how: `Silver again. A decree of 22 October 1866 found no coin in use that was known as national, and made Guatemala’s peso legal tender at its face value and the English shilling at 25 centavos. The value is the Guatemalan peso’s 22.86 g of silver (derived); four shillings had 20.9 g and an American dollar in quarters 22.4 g. The decree came late in 1866, and the whole year takes its value. The greater part of the silver was cut coin, which had been a fifth lighter than a dollar in the 1840s: the low end. Copper was in use too, but no rate for it was found, so this is the value of the silver money only.${more}`,
+		cites: [
+			read(
+				'Zepeda Ordóñez, I. (2024). Monedas que circularon en Honduras durante la década de 1860. La Tribuna, 23 November 2024, quoting the decree of 22 October 1866',
+				'https://www.latribuna.hn/2024/11/23/monedas-que-circularon-en-honduras-durante-la-decada-de-1860/',
+				[
+					'en las diversas monedas que circulan en la República no hay ninguna conocida como nacional con curso forzoso',
+					'Se tendrá como moneda de la República la de Guatemala, con el busto del finado presidente Carrera y la de Inglaterra. La primera por el valor que representa, y la segunda por veinticinco centavos'
+				]
+			),
+			read(
+				'Swett, C. (1868). A Trip to British Honduras, and to San Pedro, Republic of Honduras. New Orleans, pp. 116–117, 120',
+				'https://archive.org/details/atriptobritishh01swetgoog/page/n127',
+				[
+					'Most of the money in circulation is the Macaco or cut money, though there is now considerable American coin to be seen, which passes for its full value, except the dime and half dime.',
+					'The English shilling will pass for as much as an American quarter'
+				]
+			),
+			read(
+				'Watkins, E. P. (1867). A Report on the Republic of Honduras. Atlanta: Intelligencer, p. 35',
+				'https://archive.org/details/reportonrepublic00watk/page/n36',
+				[
+					'The currency of Honduras is gold, silver, and copper',
+					'The greater part of the silver currency is denominated cut coin, and passes in any shape.'
+				]
+			),
+			dunlop1847(
+				323,
+				'eight reals of the current money being one-fifth lighter than a new hard dollar, which passes for the same value'
+			),
+			lazo1888(
+				73,
+				'En 1869, la necesidad del metálico para las transacciones hizo que el Gobierno mandara acuñar á Francia la “moneda de níquel”'
+			)
+		],
+		source: 'zepeda-2024'
+	})),
 	{
 		years: [1870, 1870],
 		grams: 22.5 / 1.92,

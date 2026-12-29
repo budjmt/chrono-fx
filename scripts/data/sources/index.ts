@@ -6380,6 +6380,63 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/statutesatlargeb10virg'
 		}
 	},
+	'quiroz-2014': {
+		id: 'quiroz-2014',
+		name: 'Quiroz (2014): the price of cacao in Mexico City, 1718–35',
+		url: 'https://doi.org/10.18234/secuencia.v0i88.1214',
+		license: 'CC BY-NC (Secuencia, Instituto Mora); figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Quiroz, E.',
+			date: '2014',
+			title: 'Circulación y consumo de cacao en la ciudad de México en el siglo XVIII',
+			container: 'Secuencia',
+			detail: '88, 39–64',
+			url: 'https://doi.org/10.18234/secuencia.v0i88.1214'
+		}
+	},
+	'covarrubias-2000': {
+		id: 'covarrubias-2000',
+		name: 'Covarrubias (2000): cacao beans as small change in Mexico City, 1763–68',
+		url: 'https://historicas.unam.mx/publicaciones/publicadigital/libros/moneda/372.html',
+		license: '© UNAM (free to read online); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Covarrubias, J. E.',
+			date: '2000',
+			title: 'La moneda de cobre en México, 1760–1842: un problema administrativo',
+			publisher: 'Universidad Nacional Autónoma de México',
+			url: 'https://historicas.unam.mx/publicaciones/publicadigital/libros/moneda/372.html'
+		}
+	},
+	'mino-2013': {
+		id: 'mino-2013',
+		name: 'Miño Grijalva (2013): cacao beans as small change in Mexico City, 1777',
+		url: 'https://repositorio.colmex.mx/downloads/70795b36h?locale=es',
+		license: '© El Colegio de México (free to download); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Miño Grijalva, M.',
+			date: '2013',
+			title: 'El cacao Guayaquil en Nueva España, 1774–1812 (política imperial, mercado y consumo)',
+			publisher: 'El Colegio de México',
+			url: 'https://repositorio.colmex.mx/downloads/70795b36h?locale=es'
+		}
+	},
+	'zepeda-2024': {
+		id: 'zepeda-2024',
+		name: 'Zepeda Ordóñez (2024): Honduras’s decree of 1866 on foreign coins',
+		url: 'https://www.latribuna.hn/2024/11/23/monedas-que-circularon-en-honduras-durante-la-decada-de-1860/',
+		license: '© La Tribuna; the decree itself is public domain',
+		ref: {
+			type: 'article',
+			author: 'Zepeda Ordóñez, I.',
+			date: '2024-11-23',
+			title: 'Monedas que circularon en Honduras durante la década de 1860',
+			container: 'La Tribuna',
+			url: 'https://www.latribuna.hn/2024/11/23/monedas-que-circularon-en-honduras-durante-la-decada-de-1860/'
+		}
+	},
 	'cartago-protocolos': {
 		id: 'cartago-protocolos',
 		name: 'Index of the notaries’ records of Cartago: cacao against silver in Costa Rica, 1699–1817',

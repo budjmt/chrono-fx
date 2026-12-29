@@ -3035,7 +3035,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-ICP', 1943],
 			['HKD', 1943],
 			['X-DER', 1945],
-			['X-HNP', 1866]
+			['X-HNP', 1864]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
@@ -4808,6 +4808,30 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(silver(1697)) * OZ, 25.561 / 8 / Math.sqrt(4800), 1e-5);
 		expect(silver(1697)).toMatchObject({ tier: 'C' });
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
+	});
+
+	it('values cacao in the eighteenth century by its price, then by the count (R-136)', () => {
+		const OZ = 31.1034768;
+		const silver = (y: number) => run(1, 'X-MXC', y, 'XAG', y, 'cti');
+		const beans = (y: number) =>
+			(y < 1728 ? 25.561 : y < 1772 ? 24.809 : 24.443) / 8 / (amount(silver(y)) * OZ);
+		for (const [y, reales] of [
+			[1718, 3.5],
+			[1724, 2 + 2 / 9], // the cheapest
+			[1727, 2 + 8 / 9],
+			[1729, 3.75], // the dearest
+			[1735, 3.5] // Tabasco's cacao
+		] as const) {
+			near(beans(y), 320 / reales, 1e-4); // 80 beans to the half real at 2 reales a pound
+			expect(silver(y)).toMatchObject({ tier: 'D' });
+		}
+		for (const y of [1763, 1768]) {
+			near(beans(y), 160, 1e-4); // 80 to the half real, 20 to the tlaco
+			expect(silver(y)).toMatchObject({ tier: 'C' });
+		}
+		near(beans(1777), 128, 1e-4); // 16 to a quarter of the half real
+		expect(silver(1777)).toMatchObject({ tier: 'C' });
+		expect(silver(1745)).toMatchObject({ tier: 'E' });
 	});
 
 	it('values the New Kingdom copper deben in silver, 100 to 1 and later 60 to 1 (R-034)', () => {
@@ -9652,7 +9676,18 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		const { value, low } = history.fx['X-HNP']!.anchors!.find((x) => x.year === 1862)!;
 		near(value / low!, 64 / 20, 1e-3); // Squier's 20 in 1858 is the other end
 		near(grams('X-HNP', 1862), 8 * grams('X-HNR', 1862), 1e-3);
-		expect(history.fx['X-HNP']!.anchors!.some((a) => a.year > 1862 && a.year < 1870)).toBe(false);
+		// The copper lost its value in 1863–65, and no rate was found; the money of 1866 was silver.
+		for (const y of [1863, 1864, 1865])
+			expect(run(1, 'X-HNP', y, 'XAG', y, 'cti').ok, `${y}`).toBe(false);
+		for (const [y, tier] of [
+			[1866, 'C'],
+			[1868, 'C'],
+			[1869, 'D']
+		] as const) {
+			near(grams('X-HNP', y), silver, 1e-3); // the Guatemalan peso
+			near(grams('X-HNP', y), grams('X-GTP', y), 1e-3);
+			expect(run(1, 'X-HNP', y, 'XAG', y, 'cti')).toMatchObject({ tier });
+		}
 	});
 
 	it('says that Italian Somaliland’s own silver was struck but not issued (R-167)', () => {

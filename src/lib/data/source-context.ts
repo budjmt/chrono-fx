@@ -448,6 +448,31 @@ export const CONTEXT: Record<
 		context:
 			'Virginia’s paper pound, 1777–1781: the state’s own scale of November 1781, paper for one in coin, month by month.'
 	},
+	'quiroz-2014': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Mesoamerican cacao bean, 1718–1735: the yearly price of a pound of cacao in Mexico City, turned into beans to the real at 320 beans to the pound, the count a witness of the time gives. It is the price of cacao as goods; no count of beans given in change was found for these years.'
+	},
+	'covarrubias-2000': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Mesoamerican cacao bean, 1763–1768: 160 to the real in Mexico City’s small change, from a petition of 1766 and the merchants’ reply of 1768, as Covarrubias reports them.'
+	},
+	'mino-2013': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Mesoamerican cacao bean, 1777: 128 to the real in Mexico City, from Juan de Viera’s description of the city, as Miño quotes it. His pages also give the market’s rule for turning a pound’s price into beans, used for 1718–1735.'
+	},
+	'zepeda-2024': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1869, carried on from the years before.',
+		context:
+			'The Honduran peso, 1866–1869: a decree of October 1866 made Guatemala’s silver peso legal tender at face value. Two visitors of 1867–68 found silver in use, most of it cut coin.'
+	},
 	'cartago-protocolos': {
 		group: 'fx',
 		tier: 'C',

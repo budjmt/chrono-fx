@@ -1178,3 +1178,51 @@ A search for Mexico's cacao between 1701 and 1802 found no rate, but it turned u
 **Mexico's cacao, 1701–1802, stays an estimate.** Read without a dated rate: Villaseñor (1746), Alzate (1768), Pagès (1767), Chappe (1769), Clavigero (1787), Cockburn (1735), and volumes 2, 4 and 5 of Fonseca and Urrutia, whose cacao is valued by weight for the sales tax. Thiéry de Menonville (1777) found the beans used as money at Campeche, eight for an egg. Richard and Giráldez (2017, _Entremons_ 9) could not be opened.
 
 **Checks.** An independent audit read the pages. It found that a loan first dated 1764 is of 1765, where the scanned text garbles the heading, and that thirteen more dated entries were in the volumes, some of them inside stretches first shown as estimates. Those used were read again on the page images. The volumes weren't read page by page, so there may be more. The original deeds, in Costa Rica's Archivo Nacional, weren't seen.
+
+## 33. Cacao in the eighteenth century, and Honduras's silver (2026-12-28)
+
+The user asked for more cacao prices and for the Honduran peso's empty years, 1863–69.
+
+### The Mesoamerican cacao bean (`X-MXC`)
+
+1701–1802 rested on nothing between Gemelli Careri (1697) and Humboldt (1803–04). It now has three sets of points. The readings are in [cacao-1718-77.csv](data/cacao-1718-77.csv).
+
+**1763–68: 160 to the real, C.** Covarrubias ([2000](https://historicas.unam.mx/publicaciones/publicadigital/libros/moneda/372.html), pp. 39 and 46) reports two counts from one file in Mexico's national archive. About 1763, 80 beans made a half real: this is from Agustín de Coronas's petition, put to the king in 1766. The merchants of the Consulado, replying in 1768, said a tlaco was often changed for 20 beans, and eight tlacos made a real. Both give 160 (derived). The file itself wasn't seen. The count moved with the price: a witness has a tlaco go from 20 beans to 25 or 30, so the range runs to 240.
+
+**1777: 128 to the real, C.** Juan de Viera, writing in [1777](https://www.elem.mx/obra/datos/215462), has "la cuarta parte del medio real que se compone de 16 cacaos", as Miño quotes him ([2013](https://repositorio.colmex.mx/downloads/70795b36h?locale=es), p. 162). Viera's own page (32 in the edition of 1992) wasn't seen.
+
+**1718–35: from the price of cacao by the pound, D.** Quiroz ([2014](https://doi.org/10.18234/secuencia.v0i88.1214), Cuadro 5, p. 53) gives yearly average retail prices in Mexico City by kind.
+
+| Year | Kind | Reales a pound | Beans to the real (derived) | Tier |
+| --- | --- | --- | --- | --- |
+| 1718 | Guatemala | 3 1/2 | 91 | D |
+| 1721 | Guatemala | 3 3/5 | 89 | D |
+| 1722 | Guatemala | 3 2/5 | 94 | D |
+| 1723 | Guatemala | 2 2/3 | 120 | D |
+| 1724 | Guatemala | 2 2/9 | 144 | D |
+| 1726 | Guatemala | 3 | 107 | D |
+| 1727 | Guatemala | 2 8/9 | 111 | D |
+| 1728 | Guatemala | 3 1/4 | 98 | D |
+| 1729 | Guatemala | 3 3/4 | 85 | D |
+| 1730 | Guatemala | 3 1/2 | 91 | D |
+| 1735 | Tabasco | 3 1/2 | 91 | D |
+
+- **Why Guatemala's cacao:** it is the kind counted by the carga of 24,000 beans. Caracas, Maracaibo and Guayaquil cacao was sold by weight, and its beans may differ. Tabasco's is used in 1735, when Guatemala's has no price; in 1722 the two were within 1%.
+- **Beans to the pound:** 320, from the market's own rule. A witness of the eighteenth century says of Mexico City's market: "si vale la libra de cacao dos reales de plata, regulan cuántos granos corresponden a cada medio real, y cabiéndole a ochenta granos, es cada Tlaco, o dos cuartos, veinte" (Miño, p. 161, from Romano). Two reales are four half reales of 80 beans (derived). The range goes to 480, from a carga of 24,000 beans at about 50 pounds ([Yáñez Rosales, 2022](https://nahuatl.historicas.unam.mx/index.php/ecn/article/view/77997), n. 3).
+- **A first draft had 400,** from a complaint that a counted carga and one of 60 pounds differed by five or six pounds ([Valle, 2026](https://doi.org/10.18232/20073496.1635), p. 3, n. 1). The audit showed that 60 is only the middle of the two readings, and found Miño's rule.
+- **What it is not:** nobody is recorded giving these numbers of beans in change in these years. But the same witness shows that traders set the count by the price of a pound, so the method is theirs. Which kind of cacao passed as money isn't known: Miño (p. 162) could not settle it, and says only that it wasn't Guayaquil's.
+
+The other years are estimates (E).
+
+**Looked at without use:** Cortés y Larraz's visit of Guatemala (1768–70) has cacao beans as gambling stakes, no rate. The CIESAS article on Yucatán's money and the papers on tlacos of 1790 give none. Miño's Annex 2 has prices for 1745–58, but only for Guayaquil, Maracaibo and Caracas cacao. Cano Borrego's 200 to the real for Guatemala is undated. **Leads:** a decree of 1591 setting 150 to the real (Zavala, 1987, cited in a Dialnet paper that could not be opened); and Nicaragua, where a Salvadoran study ([UES](https://aequus.jurisprudencia.ues.edu.sv/files/coleccion_rrii/6.pdf), p. 86) says ten beans passed for a real in Walker's war, and that a decree of 1869 banned cacao as money.
+
+### The Honduran peso (`X-HNP`), 1866–69
+
+- **The law:** a decree of 22 October 1866, printed by Zepeda Ordóñez ([2024](https://www.latribuna.hn/2024/11/23/monedas-que-circularon-en-honduras-durante-la-decada-de-1860/)), says that none of the coins in use was known as national. It made Guatemala's peso legal tender at its face value and the English shilling at 25 centavos, and took old cut silver at eight pesos the marc.
+- **What visitors found:** Swett ([1868](https://archive.org/details/atriptobritishh01swetgoog), pp. 116–117, 120), on the north coast in the winter of 1867–68: mostly "Macaco or cut money", American silver at its full value, and the shilling as good as an American quarter. Watkins ([1867](https://archive.org/details/reportonrepublic00watk), p. 35), who reached Comayagua: "The currency of Honduras is gold, silver, and copper", most of the silver in cut coin.
+- **The value:** the Guatemalan peso's 22.86 g of silver, as `X-GTP` has it. Four shillings held 20.92 g and an American dollar in quarters 22.4 g (derived). The low end is cut silver, a fifth lighter in Dunlop's time (1844–46, p. 323). C for 1866–68; D for 1869, carried on.
+- **Limits:** the decree is of 22 October, and all of 1866 takes its value. It is the value of the silver money only: copper was still made and used, and no rate for it was found. Around 1870 the departments differed, one taking only round silver, another cut, another silver and copper (Lazo, 1888, p. 73).
+
+**1863–65 stay empty.** The copper pesos of 1862 lost value and went out of use (Lazo, 1888, p. 73), and by 1866 the money was silver, worth about 64 times as much. No source found says when the change came or what the copper passed for on the way. An estimate could be wrong by that whole factor, more than an order of magnitude. Searched: the US _Commercial Relations_ for 1862–67 (Omoa's consul reports only for 1862, when copper money was itself an export), Squier (1870), and Honduran histories. A table of foreign coins of 1860 and Castillo Flores (1974) weren't found.
+
+**Audit:** an independent audit confirmed the prices, quotations and arithmetic. It corrected the beans to the pound (400 to 320), supplied the count of 1777 and the range of 1763–68, and asked for sources for three statements about Honduras. Two are now cited, and one, the date the nickel became law, is gone.
