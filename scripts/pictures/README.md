@@ -966,6 +966,7 @@ No coin or note of any of the eight exists, so each is shown by its logo. Souven
 - **USDC:** [Circle's policy](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/CircleBrandUsePolicy.pdf) (read 2026-12-28) allows non-commercial use, unaltered, with nothing laid
   over the logo. The app's icons carry a badge in the corner, so it could only be in the gallery. Using it also means agreeing to the policy, which is for the user to do.
 - **USDT:** [Tether's terms](https://tether.to/en/legal/) (read 2026-12-28) say not to "copy, display" its marks without its written permission.
+- **Decided by the user on 2026-12-28:** USDC and USDT stay without a logo.
 
 ## Older gaps filled on 2026-12-25
 
