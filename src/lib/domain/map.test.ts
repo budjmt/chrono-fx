@@ -660,22 +660,19 @@ it('has herds on the steppe after antiquity, up to the bodo', () => {
 	expect(refs('X-XOV', 1571)).toEqual(['h:Nogai Horde']);
 	expect(refs('X-XBD', 1571).toSorted()).toEqual(['h:Northern Yuan', 'h:Tümed']);
 	expect(rough('X-XHO', 1103)).toBe(true);
-	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1054)).toBeDefined();
-	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1055)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1102)).toBeDefined();
+	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1103)).toBeUndefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1558)).toBeUndefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1700)).toBeDefined();
 });
 
-it('has gold, silk, barley and gold again in Tibet', () => {
+it('has gold, silk and gold again in Tibet, with none known between', () => {
 	expect(refs('XAU', 700)).toContain('h:Tibetan Empire');
 	expect(refs('XAU', 800)).not.toContain('h:Tibetan Empire');
 	expect(refs('X-XSK', 800)).toContain('h:Tibetan Empire');
-	expect(refs('X-XBL', 950)).toEqual(['h:Tibetans']);
-	expect(refs('X-XBL', 1000)).toEqual([]);
+	for (const id of ['X-XBL', 'X-XHO']) expect(refs(id, 970)).not.toContain('h:Tibetans');
 	expect(refs('XAU', 1000)).toContain('h:Tibetans');
-	expect(rough('X-XBL', 950)).toBe(true);
-	expect(refs('X-XHO', 970)).toContain('h:Tibetans');
-	expect(stateNoteAt(map, 'h:Tibetans', 950)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Tibetans', 950)).toBeDefined();
 });
 
 it('has sable in Sibir, with Russian kopeks beside it from 1555', () => {

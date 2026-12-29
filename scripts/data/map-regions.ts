@@ -804,10 +804,7 @@ export const ALSO: Record<
 		// From the first accounts of it, at Uruk
 		['h:Sumerian City-States', -3299, -2700, true],
 		['h:Sumerian City-States', -2699, -1760],
-		['h:Akkadian Empire', -2299, -2100, true],
-		// Grain between two accounts: a register of the 9th century, and a realm of the 11th that kept
-		// Tibet's customs ("Tibet before 1000" in docs/research/m0-data-sources.md)
-		['h:Tibetans', 850, 999, true]
+		['h:Akkadian Empire', -2299, -2100, true]
 	],
 	XAG: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
@@ -935,7 +932,8 @@ export const ALSO: Record<
 		// The Tang's years, whose history tells of them (no borders for 763–792)
 		['h:Yenisei Kyrgyz', 618, 762, true],
 		['h:Yenisei Kyrgyz', 793, 907, true],
-		// Between two accounts, of the 1230s and the 1590s; then the bodo (X-XBD)
+		// Between two accounts, of the 1230s and the 1590s, and livestock offered for grain in 1551; then the
+		// bodo (X-XBD)
 		['h:Northern Yuan', 1375, 1570, true],
 		['h:Tümed', 1547, 1570, true],
 		// About Jenkinson's voyage of 1558, in the years for which Trepavlov has sums put in livestock,
@@ -950,13 +948,11 @@ export const ALSO: Record<
 		['h:Eastern Göktürks', 587, 632, true],
 		// Ibn Fadlan was there in 922
 		['h:Oghuz Turks', 900, 1055, true],
-		// From when the chronicles of Rus first tell of them; horses offered in 1103, given in the 1220s, and a
-		// captive's ransom in a tale of about 1100. All to outsiders
-		['h:Kimek-Kipchak confederation', 1055, 1235, true],
-		['h:Cuman-Kipchak Confederation', 1056, 1065, true],
-		['h:Four Oirats', 1402, 1474, true],
-		// Sold to the Song for cloth and tea, from its first years
-		['h:Tibetans', 960, 999, true]
+		// From a khan's offer of 1103, by a captive's ransom in a tale of about then, to gifts of the 1220s.
+		// All to outsiders
+		['h:Kimek-Kipchak confederation', 1103, 1235, true],
+		// Yearly tribute from 1408, and a bride-gift in 1449
+		['h:Four Oirats', 1402, 1474, true]
 	],
 	'X-XYP': [
 		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
@@ -1672,14 +1668,14 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
 	'X-XHO': {
-		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses, and over Tibetans who sold them for cloth and tea. It isn’t known that they reckoned prices in them.',
+		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses. It isn’t known that they reckoned prices in them.',
 		source: 'Sui shu, ch. 84 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
 	},
 	'X-XSB': {
-		text: 'Shown over the Khanate of Sibir, whose people paid the khan a yearly tax, mostly in furs. No account is known of furs as money among themselves. Eastern coins and Russian kopeks were used at its capital.',
-		source: 'Great Soviet Encyclopedia, “Сибирское ханство” (in Russian)',
-		url: 'https://www.booksite.ru/fulltext/1/001/008/101/862.htm'
+		text: 'Shown over the Khanate of Sibir, whose people paid the khan a yearly tax in sable and other furs, among other goods. No account is known of furs as money among themselves. Eastern coins and Russian kopeks were used at its capital.',
+		source: 'Trepavlov and Belyakov (2018), pp. 33–34 (in Russian)',
+		url: 'https://royalhouseofsiberia.org/wp-content/uploads/2018/07/%D1%81%D1%86.pdf'
 	}
 };
 
@@ -1759,6 +1755,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	],
 	// Then gold by weight (ALSO)
 	'h:Tibetan Empire': [{ from: 623, to: 639, ...TIBET }],
+	'h:Tibetans': [{ from: 850, to: 999, ...TIBET }],
 	'h:Khmer Empire': [
 		{ from: 802, to: 1295, ...ANGKOR },
 		{ from: 1298, to: 1431, ...ANGKOR }
@@ -1793,7 +1790,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Kimek-Kipchak confederation': [
 		{
 			from: 750,
-			to: 1054,
+			to: 1102,
 			text: 'Hardly any money seems to have been used on the steppe. Very few graves there hold coins.',
 			source: 'Fedorov-Davydov, Кочевники Восточной Европы',
 			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
