@@ -2097,6 +2097,8 @@ export interface CuratedPicture {
 	trim?: boolean;
 	/** false: never the icon, only in the gallery (a page of text, unreadable that small). */
 	icon?: false;
+	/** A drawing in flat colour (a logo): its icon keeps its colours, not sharpened as a photograph's is. */
+	drawing?: true;
 	alt: string;
 }
 
@@ -2119,6 +2121,8 @@ export interface OutsideFile {
 	 * whole (`jpegInPdf`).
 	 */
 	pdfImage?: { width: number; height: number };
+	/** For a black drawing on nothing, unseen on a dark page: the colour behind it, with a margin. */
+	ground?: string;
 	/** The object's page in the collection. */
 	page: string;
 	license: string;
@@ -2158,6 +2162,48 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// The digital assets' logos (R-148), from their projects' own software, under its licence. 2026-12-28.
+	'Litecoin logo (Litecoin Core)': {
+		image:
+			'https://raw.githubusercontent.com/litecoin-project/litecoin/fbe9bddebe05073875f70026504bd6c4d9e49d7d/src/qt/res/icons/bitcoin.png',
+		page: 'https://github.com/litecoin-project/litecoin/blob/fbe9bddebe05073875f70026504bd6c4d9e49d7d/src/qt/res/icons/bitcoin.png',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/litecoin-project/litecoin/blob/fbe9bddebe05073875f70026504bd6c4d9e49d7d/COPYING',
+		author: 'Litecoin Core developers',
+		via: 'GitHub'
+	},
+	'Dogecoin logo (Dogecoin Core)': {
+		image:
+			'https://raw.githubusercontent.com/dogecoin/dogecoin/c42dba492ba9c12a79a3dcf8526e17b4215c452e/share/pixmaps/dogecoin256.png',
+		page: 'https://github.com/dogecoin/dogecoin/blob/c42dba492ba9c12a79a3dcf8526e17b4215c452e/share/pixmaps/dogecoin256.png',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/dogecoin/dogecoin/blob/c42dba492ba9c12a79a3dcf8526e17b4215c452e/COPYING',
+		author: 'Dogecoin Core developers',
+		via: 'GitHub'
+	},
+	'XRP symbol (XRP Ledger Dev Portal)': {
+		image:
+			'https://raw.githubusercontent.com/XRPLF/xrpl-dev-portal/ba3032f58ccfef92d96883fddddca64efc0a6997/static/img/navbar/xrp-symbol-black.svg',
+		ground: '#ffffff',
+		page: 'https://github.com/XRPLF/xrpl-dev-portal/blob/ba3032f58ccfef92d96883fddddca64efc0a6997/static/img/navbar/xrp-symbol-black.svg',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/XRPLF/xrpl-dev-portal/blob/ba3032f58ccfef92d96883fddddca64efc0a6997/LICENSE',
+		author: 'XRP Ledger Foundation and contributors',
+		via: 'GitHub'
+	},
+	'Solana logo (Solana Explorer)': {
+		image:
+			'https://raw.githubusercontent.com/solana-foundation/explorer/d9243d1aed718287c7992fd5293f864a2537f82a/app/img/logos-solana/dark-solana-logo.svg',
+		page: 'https://github.com/solana-foundation/explorer/blob/d9243d1aed718287c7992fd5293f864a2537f82a/app/img/logos-solana/dark-solana-logo.svg',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/solana-foundation/explorer/blob/d9243d1aed718287c7992fd5293f864a2537f82a/LICENSE',
+		author: 'Solana Labs',
+		via: 'GitHub'
+	},
 	// R-086, 2026-12-25: units of account with no coins or notes, shown by their own law or official table.
 	'Decreto 1229 of 1972, creating the UPAC (Revista del Banco de la República)': {
 		image: 'scripts/pictures/originals/colombia-upac-decree-1229-1972.jpg',
@@ -5284,6 +5330,41 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// The digital assets (R-148): no coin or note exists, so each is shown by its logo.
+	BTC: { file: 'Bitcoin.svg', shape: 'object', drawing: true, alt: 'Bitcoin logo' },
+	ETH: {
+		file: 'Ethereum-icon-purple.svg',
+		shape: 'object',
+		drawing: true,
+		trim: false,
+		alt: 'Ethereum logo'
+	},
+	DOGE: {
+		file: 'Dogecoin logo (Dogecoin Core)',
+		shape: 'object',
+		drawing: true,
+		alt: 'Dogecoin logo'
+	},
+	LTC: {
+		file: 'Litecoin logo (Litecoin Core)',
+		shape: 'object',
+		drawing: true,
+		alt: 'Litecoin logo'
+	},
+	XRP: {
+		file: 'XRP symbol (XRP Ledger Dev Portal)',
+		shape: 'object',
+		drawing: true,
+		trim: false,
+		alt: 'XRP symbol, proposed by Ripple in 2018'
+	},
+	SOL: {
+		file: 'Solana logo (Solana Explorer)',
+		shape: 'object',
+		drawing: true,
+		trim: false,
+		alt: 'Solana logo'
+	},
 	// R-171
 	'X-JPB': {
 		file: 'B-yen.jpg',
@@ -7236,6 +7317,13 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	ETH: [
+		{
+			file: 'Eth-diamond-(color).svg',
+			shape: 'object',
+			alt: 'Ethereum logo in the Ethereum Foundation’s rainbow colours'
+		}
+	],
 	// R-171
 	'X-JPB': [
 		{

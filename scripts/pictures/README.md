@@ -946,6 +946,27 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   listings too ([N# 212515](https://en.numista.com/212515)).
 - Notes from 1950 on were taken to be printed on both sides and not looked up.
 
+## The digital assets' logos (2026-12-28)
+
+No coin or note of any of the eight exists, so each is shown by its logo. Souvenir "coins" are not used: they hold no money.
+
+| Asset | Picture | License |
+| --- | --- | --- |
+| BTC | Commons, `Bitcoin.svg` | Public domain |
+| ETH | Commons, `Ethereum-icon-purple.svg`; in the gallery, `Eth-diamond-(color).svg`, by the Ethereum Foundation | Public domain; CC BY 4.0 |
+| DOGE | [Dogecoin Core](https://github.com/dogecoin/dogecoin), its own icon | MIT |
+| LTC | [Litecoin Core](https://github.com/litecoin-project/litecoin), its own icon | MIT |
+| XRP | [XRP Ledger Dev Portal](https://github.com/XRPLF/xrpl-dev-portal) | MIT |
+| SOL | [Solana Explorer](https://github.com/solana-foundation/explorer) | MIT |
+| USDC, USDT | None: the badge alone | See below |
+
+- **Trademarks:** these licenses cover copyright. Most of the logos are also trademarks. The app uses them only to say which asset is meant.
+- **XRP:** Ripple proposed the symbol in 2018 and says that "no one entity or business holds legal rights to this new symbol"
+  ([Ripple](https://ripple.com/insights/growing-support-xrp-symbol/)). It is black on nothing, so the build puts it on white (`ground`).
+- **USDC:** [Circle's policy](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/CircleBrandUsePolicy.pdf) (read 2026-12-28) allows non-commercial use, unaltered, with nothing laid
+  over the logo. The app's icons carry a badge in the corner, so it could only be in the gallery. Using it also means agreeing to the policy, which is for the user to do.
+- **USDT:** [Tether's terms](https://tether.to/en/legal/) (read 2026-12-28) say not to "copy, display" its marks without its written permission.
+
 ## Older gaps filled on 2026-12-25
 
 - **Azorean real, 1700s (X-PTI):** the ANS's 20 and 10 réis of Maria I, both dated 1795.

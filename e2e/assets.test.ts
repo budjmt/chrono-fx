@@ -38,6 +38,8 @@ test.describe('digital assets (R-148)', () => {
 		await page.getByRole('button', { name: 'Details of Bitcoin' }).click();
 		const dialog = page.getByRole('dialog');
 		await expect(dialog.locator('dd', { hasText: /^\s*21 million bitcoins/ })).toBeVisible();
+		await expect(dialog.getByRole('button', { name: 'View larger: Bitcoin logo' })).toBeVisible();
+		await expect(dialog.getByRole('link', { name: 'Bitcoin.svg' })).toHaveCount(1);
 		await expect(dialog.getByRole('heading', { name: 'Price in US dollars' })).toBeVisible();
 		await expect(dialog.getByRole('row', { name: /^2015 / })).toContainText('$');
 		await expect(dialog.getByRole('heading', { name: 'Changeovers' })).toHaveCount(0);

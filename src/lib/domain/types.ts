@@ -863,6 +863,8 @@ export interface Catalog {
 		gutter?: number;
 	};
 	imageCredits?: ImageCredit[];
+	/** The digital assets' pictures: they are listed apart from the currencies (src/lib/data/assets.ts). */
+	assets?: Record<CurrencyId, Pick<Currency, 'icon' | 'images'>>;
 	sources: Source[];
 }
 

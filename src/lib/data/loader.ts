@@ -79,12 +79,20 @@ async function getJson<T>(fetch: Fetch, path: DataPath, query = ''): Promise<T> 
 
 export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
 	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/catalog.json')).default as unknown as Catalog;
+		return withAssetIcons(
+			(await import('../../../static/data/core/catalog.json')).default as unknown as Catalog
+		);
 	}
 	// Without its pictures, which `loadPictures` fetches.
 	const res = await fetch(resolve('/catalog/core.json'));
 	if (!res.ok) throw new Error(`Failed to load the catalog: HTTP ${res.status}`);
-	return (await res.json()) as Catalog;
+	return withAssetIcons((await res.json()) as Catalog);
+}
+
+/** Puts the digital assets' icons, whose places in the sprite the catalog gives, on their entries. */
+function withAssetIcons(catalog: Catalog): Catalog {
+	for (const c of DIGITAL_ASSETS) Object.assign(c, catalog.assets?.[c.id]);
+	return catalog;
 }
 
 /**
@@ -105,6 +113,12 @@ export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<Imag
 	for (const c of catalog.currencies) {
 		if (pictures.images[c.id]) c.images = pictures.images[c.id];
 		Object.assign(c, pictures.signs[c.id]);
+	}
+	for (const c of DIGITAL_ASSETS) {
+		const images = pictures.images[c.id];
+		if (!images) continue;
+		c.images = images;
+		Object.assign(catalog.assets?.[c.id] ?? {}, { images });
 	}
 	catalog.imageCredits = pictures.imageCredits;
 	return pictures.imageCredits;

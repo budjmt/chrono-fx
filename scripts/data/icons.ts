@@ -171,7 +171,28 @@ async function outsideBytes(outside: OutsideFile): Promise<Buffer> {
 	const got = /^https?:/.test(outside.image)
 		? await outsideImage(outside.image)
 		: readFileSync(resolve(root, outside.image));
+	if (/\.svg$/i.test(outside.image)) return drawingAt(got, DRAWING_SIZE, outside.ground);
 	return outside.pdfImage ? jpegInPdf(got, outside.pdfImage.width, outside.pdfImage.height) : got;
+}
+
+/** Longest side at which an outside drawing (SVG) is made a picture: its own size may be an icon's. */
+const DRAWING_SIZE = 800;
+
+/** A drawing as a PNG `size` pixels on its longer side, on `ground` with a margin if one is given. */
+export async function drawingAt(svg: Buffer, size: number, ground?: string): Promise<Buffer> {
+	const { width = size, height = size } = await sharp(svg).metadata();
+	const drawn = sharp(svg, { density: Math.ceil((72 * size) / Math.max(width, height)) }).resize(
+		size,
+		size,
+		{ fit: 'inside' }
+	);
+	if (!ground) return drawn.png().toBuffer();
+	const margin = Math.round(size * 0.15);
+	return drawn
+		.extend({ top: margin, bottom: margin, left: margin, right: margin, background: ground })
+		.flatten({ background: ground })
+		.png()
+		.toBuffer();
 }
 
 /** A picture `width` pixels wide: a Commons file, or one from outside Commons (OUTSIDE_FILES). */
@@ -234,6 +255,8 @@ export type Plan =
 			round?: boolean;
 			/** false: the crop as given, without looking for the first object in it. */
 			trim?: boolean;
+			/** A drawing: its colours are kept (CuratedPicture). */
+			drawing?: true;
 			/** false: never the icon (CuratedPicture). */
 			icon?: false;
 			alt: string;
@@ -493,6 +516,7 @@ export function choosePictures(
 							crop: curated.crop,
 							round: curated.round ?? curated.shape === 'coin',
 							trim: curated.trim,
+							drawing: curated.drawing,
 							alt: curated.alt
 						}
 					]
@@ -657,7 +681,7 @@ const CRISP = { sigma: 1, saturation: 1.2, contrast: 1.15, offset: -18 };
 async function render(p: Plan): Promise<Buffer> {
 	return cachedPicture(resolve(CELL_CACHE, `${await cellKey(p)}.raw`), async () => {
 		const raw = await draw(p);
-		return p.kind === 'flag' || p.kind === 'era-flag' ? raw : crisp(raw);
+		return p.kind === 'flag' || p.kind === 'era-flag' || p.drawing ? raw : crisp(raw);
 	});
 }
 
@@ -689,6 +713,7 @@ async function cellKey(p: Plan): Promise<string> {
 		...('crop' in p ? { crop: p.crop } : {}),
 		...('round' in p ? { round: p.round } : {}),
 		...('trim' in p ? { trim: p.trim } : {}),
+		...('drawing' in p && p.drawing ? { drawing: true } : {}),
 		whole: 'file' in p && mustStayWhole(p.file)
 	};
 	const code = [draw, pictureAt, objectBox, crisp].map(String);
@@ -827,10 +852,17 @@ export async function buildIcons(
 
 	// Commons files must carry a free license (I4); record who made them. A curated file that
 	// doesn't is an error; any other is left out.
-	const files = [...pictures.values()].flatMap((p) =>
-		p.all.flatMap((x) => ('file' in x ? [x.file] : []))
-	);
-	const info = await commonsFiles(files.filter((f) => !OUTSIDE_FILES[f]));
+	const filesOf = (digital: boolean) =>
+		currencies
+			.filter((c) => (c.kind === 'digital') === digital)
+			.flatMap((c) => pictures.get(c.id)!.all.flatMap((x) => ('file' in x ? [x.file] : [])))
+			.filter((f) => !OUTSIDE_FILES[f]);
+	// Commons is asked in groups of files, each answer cached: the digital assets' in groups of their
+	// own, so that the currencies' stay as they were.
+	const info = new Map([
+		...(await commonsFiles(filesOf(false))),
+		...(await commonsFiles(filesOf(true)))
+	]);
 	for (const [file, o] of Object.entries(OUTSIDE_FILES))
 		info.set(file, { file, url: o.page, license: o.license, licenseUrl: o.licenseUrl });
 	const credits: ImageCredit[] = [];

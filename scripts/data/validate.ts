@@ -247,7 +247,8 @@ export function validateData(files: DataFiles): string[] {
 	if (!existsSync(resolve(root, 'src/lib/assets/icons.webp'))) problems.push('icon sprite missing');
 	const cells = catalog.sprite?.count ?? 0;
 	const credits = catalog.imageCredits ?? [];
-	for (const c of catalog.currencies) {
+	const assetIcons = Object.entries(catalog.assets ?? {}).map(([id, a]) => ({ id, ...a }));
+	for (const c of [...catalog.currencies, ...assetIcons]) {
 		if (c.icon && !(c.icon.cell >= 0 && c.icon.cell < cells))
 			problems.push(`${c.id}: icon cell ${c.icon.cell} outside the sprite (${cells} cells)`);
 		if (
@@ -258,7 +259,7 @@ export function validateData(files: DataFiles): string[] {
 			!credits[c.icon.credit ?? -1]
 		)
 			problems.push(`${c.id}: image without a credit`);
-		if (summary && !summary.currencies[c.id])
+		if (ids.has(c.id) && summary && !summary.currencies[c.id])
 			problems.push(`${c.id}: no summary (pnpm data:summary)`);
 	}
 	for (const id of Object.keys(summary?.currencies ?? {}))

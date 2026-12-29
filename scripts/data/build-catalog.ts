@@ -23,6 +23,7 @@ import type {
 	Region
 } from '../../src/lib/domain/types.js';
 import { buildIcons } from './icons.js';
+import { DIGITAL_ASSETS } from '../../src/lib/data/assets.js';
 import { writeSignFont } from './sign-font.js';
 import { LINEAGE, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
 import { colourOf } from '../../src/lib/domain/currency-colour.js';
@@ -830,7 +831,11 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 	const nameOf = (t: string) => catalog.territoryNames?.[t] ?? regionNames.of(t) ?? t;
-	const { icons, images, credits, sprite } = await buildIcons(symbolled, nameOf, boxes);
+	const { icons, images, credits, sprite } = await buildIcons(
+		[...symbolled, ...DIGITAL_ASSETS],
+		nameOf,
+		boxes
+	);
 	const { fallbacks, signs } = await flagFallbacksAndSigns(symbolled, images, credits);
 	return {
 		...catalog,
@@ -877,6 +882,14 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 		}),
 		sprite,
 		imageCredits: credits,
+		assets: Object.fromEntries(
+			DIGITAL_ASSETS.flatMap(({ id }) => {
+				const [icon, gallery] = [icons.get(id), images.get(id)];
+				return icon || gallery
+					? [[id, { ...(icon ? { icon } : {}), ...(gallery ? { images: gallery } : {}) }]]
+					: [];
+			})
+		),
 		sources: [
 			...catalog.sources,
 			{

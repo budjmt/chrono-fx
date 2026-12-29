@@ -453,10 +453,11 @@ export const outsideImage = (url: string) => cachedGet('outside-image', url);
  * public domain, CC0 and every CC BY license, the non-commercial and no-derivatives ones included,
  * the UK's Open Government Licence (an attribution licence, as legislation.gov.uk's scans of
  * the Official Journal carry on Commons), and the GNU Free Documentation License (attribution and
- * share-alike, accepted 2026-12-15).
+ * share-alike, accepted 2026-12-15), and the MIT license, under which the digital assets' projects
+ * publish their logos with their software (any use, with the notice linked).
  */
 export const isFreeLicense = (license: string) =>
-	/^(public domain|pd\b|cc0|cc[ -]by(-nc)?(-sa|-nd)?[ -]\d|ogl[ -]?(v)?\d|gfdl\b)/i.test(
+	/^(public domain|pd\b|cc0|cc[ -]by(-nc)?(-sa|-nd)?[ -]\d|ogl[ -]?(v)?\d|gfdl\b|mit\b)/i.test(
 		license.trim()
 	);
 

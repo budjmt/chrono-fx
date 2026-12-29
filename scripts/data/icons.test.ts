@@ -8,6 +8,7 @@ import {
 	cachedPicture,
 	captionOf,
 	choosePictures,
+	drawingAt,
 	flagIn,
 	flagOver,
 	infoboxImages,
@@ -20,6 +21,35 @@ import type { FlagStatement } from './sources/wikimedia.js';
 
 const s = (file: string, start?: number, end?: number, rank: FlagStatement['rank'] = 'normal') =>
 	({ code: 'DE', item: 'Q183', file, start, end, rank }) as FlagStatement;
+
+describe('drawingAt', () => {
+	const svg = Buffer.from(
+		'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><path d="M10 5h20v10h-20z"/></svg>'
+	);
+	const corner = async (png: Buffer) => {
+		const { data, info } = await sharp(png)
+			.ensureAlpha()
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		return { width: info.width, height: info.height, rgba: [...data.subarray(0, 4)] };
+	};
+
+	it('draws a small drawing large, on nothing', async () => {
+		expect(await corner(await drawingAt(svg, 200))).toEqual({
+			width: 200,
+			height: 100,
+			rgba: [0, 0, 0, 0]
+		});
+	});
+
+	it('puts one on a ground, with a margin', async () => {
+		expect(await corner(await drawingAt(svg, 200, '#ffffff'))).toEqual({
+			width: 260,
+			height: 160,
+			rgba: [255, 255, 255, 255]
+		});
+	});
+});
 
 describe('captionOf', () => {
 	it('says that a back is blank only where a source does', () => {

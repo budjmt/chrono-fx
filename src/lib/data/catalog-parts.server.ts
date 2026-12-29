@@ -17,6 +17,7 @@ export function catalogCore(): Catalog {
 		delete c.symbolAlso;
 		delete c.symbolNote;
 	}
+	for (const a of Object.values(core.assets ?? {})) delete a.images;
 	return core;
 }
 
@@ -27,10 +28,14 @@ const signSources = ({ symbolCite, symbolAlso, symbolNote }: Currency): SignSour
 });
 
 export function catalogPictures(): CatalogPictures {
-	const { version, currencies, imageCredits = [] } = catalog();
+	const { version, currencies, imageCredits = [], assets = {} } = catalog();
+	const pictured = [
+		...currencies,
+		...Object.entries(assets).map(([id, { images }]) => ({ id, images }))
+	];
 	return {
 		version,
-		images: Object.fromEntries(currencies.flatMap((c) => (c.images ? [[c.id, c.images]] : []))),
+		images: Object.fromEntries(pictured.flatMap((c) => (c.images ? [[c.id, c.images]] : []))),
 		imageCredits,
 		signs: Object.fromEntries(
 			currencies.flatMap((c) => {
