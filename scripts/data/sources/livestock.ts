@@ -664,6 +664,10 @@ export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		PRAVDA('за вола — гривну (50 кун)'),
 		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.'),
 		wiki(
+			'History of money',
+			'After the domestication of cattle and the start of cultivation of crops in 9000–6000 BC, livestock and plant products were used as money.'
+		),
+		wiki(
 			'Cattle',
 			'Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property'
 		)

@@ -4891,6 +4891,18 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
 - **Left out:** Wikipedia's "equal to 1,000 old rubles" for Transnistria's rouble of 1994 (`X-MDK`). The bank's own chronology, which the app uses, has 100.
 - **Not reached:** the Shaanxi library's page (`X-XYP`) and dokumen.pub (`X-XBD`) didn't answer. World Bank report EMA-25a (`X-YEM`) has no text layer.
 
+**A third round, on the pages still under 300 characters,** with sources new to the app:
+
+- **Bodo `X-XBD`:** Tyukhteneva (2017), an article on the bodo itself. Its p. 132 has the _Ikh Tsaaz_ of 1640: a bodo is a horse, a cow or five sheep, and a camel is two. That is the
+  entry's "five sheep", which had no source on the page.
+- **Yarkand pul `X-XYP`:** Klimeš (2004), pp. 111–121: struck from about 1700, 6.3–8.2 g, and exchanged by the Qing at two to the new cash in 1760–62.
+- **Uruguay's units `UYI` and `UYW`:** the laws that define them. Law 17.761 is of 2004 and gives the UI's value on 1 August 2003, but the entry begins in 2002, when the unit was already in use.
+- **Modenese lira `X-ITC`:** Liganda says that the restored duchy struck no coins, and that the lira it decreed in February 1859 was never issued. This agrees with the entry's picture note. The
+  value, by Noback, is that of the money of account.
+- **Tanga `X-XSH`:** more of Davidovich. UNESCO's address for the chapter now leads to its home page, so the citations go to the Internet Archive's copy, and "the third stage" is on p. 445, not 444.
+- **Aksumite brass `X-XBR`:** the _Periplus_ in Schoff's translation, in place of Wikipedia's extracts from it.
+- **Also:** Moldpres on the end of the cupon (`MDC`), and Wikipedia's "Rice broker" (`X-JPS`) and "History of money" (`X-XCT`).
+
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 
 The last two catalogue currencies with neither a value nor a link that converts.

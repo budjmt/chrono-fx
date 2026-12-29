@@ -238,6 +238,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	MXP: { 'chinese yuan': 'X-CNU' },
 	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
+	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.
+	'X-ITC': { 'italian lire': 'X-ITS' },
 	// Medieval Hungary's own, not North Macedonia's.
 	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
 	// The Attic one, which the same article sets against the Phoenician.

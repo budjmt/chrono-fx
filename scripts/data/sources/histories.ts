@@ -136,6 +136,15 @@ const LATER_LEEWARDS = en(
 	])
 );
 
+/** A passage's language, by its script where that tells: one page may quote Russian and English. */
+export const olderLanguage = (id: string, cite: Citation): string | undefined => {
+	if (cite.article) return undefined;
+	const words = [cite.quote ?? ''].flat().join(' ');
+	if (/\p{Script=Cyrillic}/u.test(words)) return 'ru';
+	const lang = OLDER_LANGUAGES[id];
+	return lang === 'ru' || (lang === 'zh' && !/\p{Script=Han}/u.test(words)) ? undefined : lang;
+};
+
 export const HISTORIES: History[] = [
 	// R-138
 	{
@@ -11965,7 +11974,7 @@ export const HISTORIES: History[] = [
 	},
 	...[...OLDER_HISTORIES, ...LIVESTOCK_HISTORIES].map(([id, ...cites]) => ({
 		id,
-		excerpts: cites.map((cite) => ({ cite, lang: cite.article ? undefined : OLDER_LANGUAGES[id] }))
+		excerpts: cites.map((cite) => ({ cite, lang: olderLanguage(id, cite) }))
 	})),
 	{
 		id: 'X-XIK',
@@ -12085,6 +12094,12 @@ export const HISTORIES: History[] = [
 		id: 'X-MDK',
 		excerpts: [
 			en(
+				wiki(
+					'Transnistrian ruble',
+					"In an attempt to protect its financial system, in July 1993, the Transnistrian government bought used Goznak-printed Soviet and Russian notes dated 1961–1992 and modified these notes by applying adhesive stamps bearing the image of General Alexander Vasilyevich Suvorov, founder of Tiraspol, and the notes' corresponding denomination."
+				)
+			),
+			en(
 				wiki('Transnistrian ruble', [
 					'This currency consisted solely of banknotes and suffered from high inflation, necessitating the issue of notes overstamped with higher denominations. Although issued in 1994, some notes (50 to 5,000 rubles) were issued dated 1993.'
 				])
@@ -12158,6 +12173,12 @@ export const HISTORIES: History[] = [
 				read(HARIGAMI.citation, HARIGAMI.url, [
 					'春（2月）1/4，夏（5月）1/4，冬（10月）1/2と3期に分けて支給された。全部を現米で支給することもあるが，通常は一部を金に代えて支給した。',
 					'この相場は江戸市中の米価に準拠しているが，財政・米価・旗本救済などの諸点をも考慮して決定された。'
+				])
+			),
+			en(
+				wiki('Rice broker', [
+					"Daimyōs (feudal lords) received most of their income in the form of rice. Merchants in Osaka and Edo thus began to organize storehouses where they would store a daimyō's rice in exchange for a fee, trading it for either coin or a form of receipt; essentially a precursor to paper money.",
+					'The rice brokers in Edo were called fudasashi (札差, "note/bill exchange"), and were located in the kuramae (蔵前, "before the storehouses") section of Asakusa.'
 				])
 			)
 		]
@@ -12247,6 +12268,17 @@ export const HISTORIES: History[] = [
 					[
 						'Das Werthverhältniss dieser Lira ist also das des französischen Franken',
 						'Scudi nuovi zu 5 Lire nuove, ebenfalls wie in Frankreich ausgebracht'
+					]
+				)
+			),
+			en(
+				read(
+					'Liganda, “Monetary History – Modena”',
+					'https://liganda.ch/ligmohi/ITMO_monhist.html',
+					[
+						'The 1819 coinage decree confirmed the prevailing standard. The production of Modenese coins could not be resumed.',
+						'In February 1859, the Duchy finally resolved to introduce a distinct currency. The decree specified the Modena-Este Lira as a silver coin equal to the Italian Lire.',
+						'The Estense currency for Modena and Reggio never came into being.'
 					]
 				)
 			)
@@ -12352,6 +12384,16 @@ export const HISTORIES: History[] = [
 					'Moldovan cupon',
 					'The cupon was the temporary currency of Moldova between 1992 and 1993. It replaced the Soviet rouble at par and was replaced by the leu at a rate of 1 leu = 1,000 cupoane. Notes issued included 50, 200, 1,000, and 5,000 cupoane. It was issued only in paper form.'
 				)
+			),
+			en(
+				read(
+					'Moldpres, “29 November 1993: national currency Moldovan leu introduced in Moldova”',
+					'https://www.moldpres.md/eng/other/29-november-1993-national-currency-moldovan-leu-introduced-in-moldova-',
+					[
+						'On 24 November 1993, President Mircea Snegur issued the decree, On the introduction of the national currency of the Republic of Moldova.',
+						'Starting from 18:00, on 2 December 1993, the leu is regarded as the sole legal payment means on the territory of Moldova.'
+					]
+				)
 			)
 		]
 	},
@@ -12362,6 +12404,36 @@ export const HISTORIES: History[] = [
 				wiki('North Vietnamese đồng', [
 					'In 1951, the National Bank of Vietnam (Ngân hàng quốc gia Việt Nam, not to be confused with its Southern counterpart) introduced notes for 20, 50, 100, 200, 500 and 1000 đồng, with 5000 đồng notes added in 1953. These were the only circulating currency between 1951 and 1958.'
 				])
+			)
+		]
+	},
+	{
+		id: 'UYI',
+		excerpts: [
+			es(
+				read(
+					'Uruguay, Ley N° 17.761 (12 May 2004), arts. 1–2',
+					'https://docs.uruguay.justia.com/nacionales/leyes/ley-17761-may-12-2004.pdf',
+					[
+						'Créase la Unidad Indexada (UI) la que tendrá un valor de $ 1,2841 (pesos uruguayos uno con dos mil ochocientos cuarenta y un diezmilésimos), al día 1º de agosto de 2003.',
+						'la UI variará diariamente hasta acumular la misma variación que haya acumulado el Índice de Precios al Consumo durante el mes inmediato anterior'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'UYW',
+		excerpts: [
+			es(
+				read(
+					'Uruguay, Ley N° 19.608 (13 April 2018), arts. 1–2',
+					'https://www.impo.com.uy/bases/leyes/19608-2018',
+					[
+						'Créase la Unidad Previsional (UP) la que tendrá un valor inicial de $ 1,00 (pesos uruguayos uno) el último día calendario del mes de entrada en vigencia de la presente ley.',
+						'la UP variará diariamente hasta acumular la misma variación que haya acumulado el Índice Medio de Salarios Nominales durante el mes inmediato anterior'
+					]
+				)
 			)
 		]
 	}

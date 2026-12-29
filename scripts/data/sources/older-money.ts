@@ -593,7 +593,7 @@ const TANGA: Point[] = [
 export const DAVIDOVICH = (page: string, quote: string | string[]) =>
 	read(
 		`E. A. Davidovich, “Monetary Policy and Currency Circulation under the Shaybanid and the Janid Dynasties”, History of Civilizations of Central Asia, vol. V (UNESCO), p. ${page}`,
-		'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+		'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
 		quote
 	);
 const MISQAL = DAVIDOVICH(
@@ -1166,9 +1166,22 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Khanate of Bukhara',
 			'He issued coins with the inscription Baqi Muhammad Bahadurkhan and the names of the first four caliphs.'
 		),
-		DAVIDOVICH('443–444', [
-			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).',
-			'During the third stage, tangas were minted with 35–22.5 per cent silver content.'
+		DAVIDOVICH(
+			'434',
+			'the standard post-reform tanga minted in various cities circulated at the same exchange rate throughout the territories controlled by Shaybānī Khān, regardless of the place of issue.'
+		),
+		DAVIDOVICH(
+			'436',
+			'Shaybānī Khān’s reforms, which were begun in 1507 and subsequently expanded, created stable conditions for monetary transactions. No subsequent ruler managed to repeat this achievement until 1785'
+		),
+		DAVIDOVICH(
+			'443',
+			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).'
+		),
+		DAVIDOVICH('445', [
+			'During the third stage, tangas were minted with 35–22.5 per cent silver content.',
+			'When the treasury had collected a large quantity of these ‘good’ tangas, they were secretly melted down, and from each were cast four. Thus, each of the new tangas had a silver content of around 9 per cent.',
+			'First, artisans and traders closed their shops.'
 		])
 	],
 	[
@@ -1200,7 +1213,23 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		),
 		LISTED.XMD
 	],
-	['X-XBD', LISTED.XBD],
+	[
+		'X-XBD',
+		read(
+			'S. P. Tyukhteneva, “One Hyphen – One Hundred: Revisiting the Issue of Livestock Count among the Turko-Mongolian Peoples”, Bulletin of the Kalmyk Institute for Humanities (2017), p. 130',
+			'https://kigiran.elpub.ru/jour/article/download/533/1748',
+			[
+				'Since earliest times to the present days Central Asian livestock breeders have been using the term bodo – denoting one big animal – for livestock count. Bodo is both an economic and financial term acting as universal equivalent.',
+				'Throughout centuries the size of bodo varied'
+			]
+		),
+		read(
+			'S. P. Tyukhteneva, “One Hyphen – One Hundred: Revisiting the Issue of Livestock Count among the Turko-Mongolian Peoples”, Bulletin of the Kalmyk Institute for Humanities (2017), p. 132',
+			'https://kigiran.elpub.ru/jour/article/download/533/1748',
+			'один бодо равен одной лошади или одной корове, или пяти овцам, а один верблюд был равен двум бодо'
+		),
+		LISTED.XBD
+	],
 	[
 		'X-XKS',
 		read(LISTED.XKS.citation, LISTED.XKS.url, [
@@ -1210,6 +1239,13 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XYP',
+		read(
+			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), p. 121',
+			'https://publikace.nm.cz/file/a89f5fe0b6dd468a93e70057760f0c04/29696/ANpM_2004_7_Klimes_ocred.pdf',
+			[
+				'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.'
+			]
+		),
 		LISTED.XYP,
 		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
 		wiki('Red cash', [
@@ -1258,11 +1294,18 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XBR',
-		wiki('Aksumite currency', [
-			"Though the issuing of minted coins didn't begin until around 270, metal coins may have been used in Aksum centuries prior to centralized minting.",
-			'"which they use[d] for ornaments and for cutting as money"',
-			'"a little money (denarion) for [use by] foreigners who live there."'
-		])
+		wiki(
+			'Aksumite currency',
+			"Though the issuing of minted coins didn't begin until around 270, metal coins may have been used in Aksum centuries prior to centralized minting."
+		),
+		read(
+			'The Periplus of the Erythraean Sea, ch. 6, translated by W. H. Schoff (1912)',
+			'https://sourcebooks.fordham.edu/ancient/periplus.asp',
+			[
+				'brass, which is used for ornament and in cut pieces instead of coin; sheets of soft copper, used for cooking-utensils and cut up for bracelets and anklets for the women; iron, which is made into spears used against the elephants and other wild beasts, and in their wars.',
+				'a little coin for those coming to the market'
+			]
+		)
 	],
 	[
 		'X-NVD',

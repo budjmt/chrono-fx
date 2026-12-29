@@ -3107,14 +3107,14 @@ export const SOURCES: Record<string, Source> = {
 	'davidovich-tanga': {
 		id: 'davidovich-tanga',
 		name: 'UNESCO, History of Civilizations of Central Asia V: the tanga of Bukhara, 1507–1785',
-		url: 'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
+		url: 'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
 			author: 'Davidovich, E. A.',
 			title:
 				'Monetary Policy and Currency Circulation under the Shaybanid and the Janid (Astarkhanid) Dynasties',
-			url: 'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf'
+			url: 'https://web.archive.org/web/20210514160337/https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf'
 		}
 	},
 	'khan-novgorod': {
