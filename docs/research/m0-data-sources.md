@@ -5150,3 +5150,8 @@ year by year: Davis (1901), Felt (1839), Belknap (1813), Potter and Rider (1880)
 price in shillings of an ounce of coined silver, or of a Spanish dollar, for 1703–64, and scales of depreciation for 1777–80. The figures were read on
 the page images, as the scanned text garbles the tables. Choices between them, and the readings:
 [R-136, §30](investigations/R-136-silver-pesos/REPORT.md#30-new-englands-paper-pounds-170364-and-177780-2026-12-28).
+
+## Virginia's tobacco, the Bahamas and Dominica (2026-12-28, R-136)
+
+_Journal of the Board of Trade_ and _Calendar of State Papers, Colonial_ (British History Online, which calls both public domain), Hening's _Statutes_ vol. 4 (1820) and the Nelson letter book (_William and Mary Quarterly_ VII, 1899), all public domain: prices of Virginia tobacco between 1720 and 1736, and the Bahamas' piece of eight at 4s sterling in 1722–28. All D.
+[R-136, §31](investigations/R-136-silver-pesos/REPORT.md).

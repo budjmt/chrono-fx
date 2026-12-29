@@ -6336,6 +6336,64 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/statutesatlargeb10virg'
 		}
 	},
+	'hening-4': {
+		id: 'hening-4',
+		name: 'Hening, Statutes at Large of Virginia, vol. 4 (1820): tobacco’s rate in money, 1732 and 1736',
+		url: 'https://usgenwebsites.org/vagenweb/hening/vol04.htm',
+		license: 'Public domain (published 1820)',
+		ref: {
+			type: 'book',
+			author: 'Hening, W. W. (Ed.)',
+			date: '1820',
+			title: 'The statutes at large; being a collection of all the laws of Virginia, vol. 4',
+			container: 'VAGenWeb',
+			url: 'https://usgenwebsites.org/vagenweb/hening/vol04.htm'
+		}
+	},
+	'board-of-trade-journal': {
+		id: 'board-of-trade-journal',
+		name: 'Journal of the Board of Trade: tobacco’s price in Virginia, 1720',
+		url: 'https://www.british-history.ac.uk/jrnl-trade-plantations/vol3',
+		license: 'Public domain (British History Online’s statement)',
+		ref: {
+			type: 'book',
+			author: 'Great Britain, Board of Trade',
+			date: '1924',
+			title: 'Journals of the Board of Trade and Plantations, vols. 3 and 4 (1715–1722)',
+			container: 'British History Online',
+			url: 'https://www.british-history.ac.uk/jrnl-trade-plantations/vol3'
+		}
+	},
+	'nelson-letters': {
+		id: 'nelson-letters',
+		name: 'William Nelson’s letter book (1770): tobacco in Virginia about 1731',
+		url: 'https://archive.org/details/williammarycolle07tyle',
+		license: 'Public domain (published 1899)',
+		ref: {
+			type: 'article',
+			author: 'Nelson, W.',
+			date: '1899',
+			title: 'Nelson Letter Book',
+			detail: 'p. 27',
+			container: 'William and Mary College Quarterly Historical Magazine, 7',
+			url: 'https://archive.org/details/williammarycolle07tyle/page/n39'
+		}
+	},
+	'csp-bahamas': {
+		id: 'csp-bahamas',
+		name: 'Calendar of State Papers, Colonial: the piece of eight in sterling in the Bahamas, 1722–28',
+		url: 'https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol33',
+		license: 'Public domain (British History Online’s statement)',
+		ref: {
+			type: 'book',
+			author: 'Headlam, C. (Ed.)',
+			date: '1934',
+			title:
+				'Calendar of State Papers Colonial, America and West Indies, vols. 33, 35 and 36 (1722–1729)',
+			container: 'British History Online',
+			url: 'https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol33'
+		}
+	},
 	'nc-records-24': {
 		id: 'nc-records-24',
 		name: 'State Records of North Carolina, vol. 24 (1905): the scale of depreciation of 1783',

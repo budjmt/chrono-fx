@@ -726,6 +726,18 @@ PARS['X-DMC'] = [
 		]
 	},
 	{
+		// 2s 3 9/13d a shilling x 4 1/3 = 10s a dollar; the same sum gives the other islands' 9s and 8s 3d.
+		years: [1825, 1839],
+		shillings: 160,
+		tier: 'D',
+		how: 'the doubloon at £8 currency. The proclamations of 1840 kept “its existing currency ratings”, so £8 was already in use. It goes back to 1825 by the British shilling, rated then at 2s 3⁹⁄₁₃d with the dollar at 4s 4d: so 10s to the dollar, and £8 to 16 of them (derived). By that shilling alone, a pound sterling was 2.31 of currency, because the Order overrated the silver dollar. Chalmers elsewhere gives the uncut dollar 10s 6d. When the rating rose from 9s isn’t known',
+		cites: [
+			CHALMERS(77, 'currency ratings of the British shilling at'),
+			CHALMERS(78, 'retaining its existing currency ratings'),
+			CHALMERS(76, 'Dominica, following the lead of the Windward Islands, adopted')
+		]
+	},
+	{
 		years: [1840, 1841],
 		shillings: 160,
 		tier: 'C',
@@ -843,14 +855,23 @@ PARS['X-TTC'] = [
 		]
 	}
 ];
+const BAHAMAS_GOLD = {
+	shillings: (18 * 24 * 77.875) / 480,
+	text: 'the coin’s 70s 1d sterling, 18 dwt of standard gold at the Mint’s £3 17s 10½d an ounce'
+};
 PARS['X-BSC'] = [
+	{
+		years: [1745, 1749],
+		shillings: 121.5,
+		sterling: BAHAMAS_GOLD,
+		tier: 'D',
+		how: 'the Act of 1750’s rating of the johannes, £6 1s 6d currency, carried back to the lost Act it replaced, passed at an Assembly begun on 21 February 1744 (1745 in the new style, inferred). Chalmers presumes that the later Act “merely re-enacted” it',
+		cites: [CHALMERS(162, ['the 21st day of February 1744', 'which presumably merely re-enacted'])]
+	},
 	{
 		years: [1750, 1787],
 		shillings: 121.5,
-		sterling: {
-			shillings: (18 * 24 * 77.875) / 480,
-			text: 'the coin’s 70s 1d sterling, 18 dwt of standard gold at the Mint’s £3 17s 10½d an ounce'
-		},
+		sterling: BAHAMAS_GOLD,
 		tier: 'C',
 		how: 'the johannes of 18 dwt rated at £6 1s 6d currency by the Act of 1750, which rated every gold coin at the same price by weight',
 		cites: [
@@ -877,6 +898,8 @@ export const WEST_INDIES_PAR_CITES: Citation[] = [
  */
 interface Quoted {
 	year: number;
+	/** Opens the note, where the source gives no exchange on London. */
+	lead?: string;
 	/** The last year, where one statement is carried over several. */
 	to?: number;
 	per100: number;
@@ -936,7 +959,41 @@ const NEVIS_1790 = {
 	how: 'the middle (derived) of the range given to the House of Commons by a planter of Nevis who was often in St Christopher, from 160 to 187½',
 	cite: TOBIN
 };
+/** Governor Phenney's reports from Nassau, in the Calendar of State Papers. */
+const PHENNEY = (volume: number, pages: string, item: string, quote: string | string[]) =>
+	read(
+		`Calendar of State Papers Colonial, America and West Indies, vol. ${volume}, ${item}`,
+		`https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol${volume}/${pages}`,
+		quote
+	);
 const QUOTED: Record<string, Quoted[]> = {
+	'X-BSC': [
+		{
+			year: 1722,
+			to: 1728,
+			per100: 100,
+			tier: 'D',
+			source: 'csp-bahamas',
+			lead: 'The Bahamas pound in 1722–1728 is taken as a pound sterling',
+			how: 'inferred from the public accounts. Governor Phenney put the revenue of 1728 at 367 pieces of eight, and the treasurer’s receipts for the year, without the balance brought forward, are £73 8s: 4s each (derived). That was the piece’s price in sterling: in September 1722 he turned 2,758 pieces into £551 12s sterling, “the exchange by which we all receive and pay”, and in January 1726 he had it at 4s sterling. So those pounds look like sterling, though other accounts of the time are kept in pieces of eight. How many shillings of local money a piece passed for isn’t recorded; it was about five in 1700',
+			cite: PHENNEY(33, 'pp138-152', 'no. 284, 14 September 1722', [
+				'2758 ps. of 8/8 or £551 12',
+				'which is the exchange by which we all receive and pay'
+			]),
+			also: [
+				PHENNEY(
+					35,
+					'pp1-19',
+					'no. 19, 26 January 1726',
+					'ps. of 8/8 at 4s. sterl. p. piece of 8/8'
+				),
+				PHENNEY(36, 'pp322-327', 'no. 623, 10 March 1729', [
+					'The Revenue amounted to 367 pieces of 8/8',
+					'Public duties, £65 4s. 6d. Recd, for the Church, £8 3s. 6d.'
+				])
+			]
+		}
+	],
 	'X-JMC': [
 		{
 			year: 1776,
@@ -1138,7 +1195,7 @@ const quotedAnchors = (id: string, colony: string): AncientAnchor[] =>
 		...(q.range ? { low: q.range[0] / 100, high: q.range[1] / 100 } : {}),
 		tier: q.tier,
 		source: q.source,
-		note: `${colony}’s exchange on London in ${q.year}${q.to ? `–${q.to}` : ''}, £${+q.per100.toFixed(q.range ? 2 : 1)} currency to £100 sterling: ${q.how}. ${[q.cite, ...(q.also ?? [])].map(citeText).join(' ')}`
+		note: `${q.lead ?? `${colony}’s exchange on London in ${q.year}${q.to ? `–${q.to}` : ''}, £${+q.per100.toFixed(q.range ? 2 : 1)} currency to £100 sterling`}: ${q.how}. ${[q.cite, ...(q.also ?? [])].map(citeText).join(' ')}`
 	}));
 
 /** The Halifax rating, 5s currency to the Spanish dollar: £111.11 to £100 sterling. */

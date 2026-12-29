@@ -448,6 +448,32 @@ export const CONTEXT: Record<
 		context:
 			'Virginia’s paper pound, 1777–1781: the state’s own scale of November 1781, paper for one in coin, month by month.'
 	},
+	'hening-4': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'Rates fixed by law, which could differ from the market’s.',
+		context:
+			'Virginia tobacco in the colony’s money: the rate for witnesses’ allowances in 1732, and what the owners of burnt tobacco were paid in 1736.'
+	},
+	'board-of-trade-journal': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'One witness’s round figure.',
+		context: 'Virginia tobacco in 1720, in sterling. Also what public tobacco sold for in 1705–13.'
+	},
+	'nelson-letters': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'A merchant’s memory, nearly forty years later.',
+		context: 'Virginia tobacco by the hundredweight about 1731.'
+	},
+	'csp-bahamas': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'Inferred from three reports by one governor, carried over seven years.',
+		context:
+			'The Bahamas pound, 1722–28: the pounds of the public accounts look like pounds sterling, with the Spanish piece of eight at 4s.'
+	},
 	'nc-records-24': {
 		group: 'fx',
 		tier: 'C',

@@ -5123,6 +5123,8 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   no forename is given here, as the page naming one wasn't read. Not used: Dickson (1789), Barbados, "about" 1.33.
   Searched without result: Bermuda, Montserrat, the Virgin Islands and St Vincent; dated quotations in the war years. Unread leads: a Kingston bill of 12 July 1782 at 40 per cent
   (Noonans, seen in a search extract); Denzel's _Handbook_ (paywalled). Closed: every series has a source or a record of the search.
+- **2026-12-28, Claude Code** (commit `R-136: …`): the Bahamas 1722–28 at par with sterling, inferred from Governor Phenney's reports, and 1745–49; Dominica 1825–39 at £8 the doubloon (all D). Still estimates: the Bahamas 1729–44, Dominica
+  1800–24 and the Leewards' war years ([R-136, §31](investigations/R-136-silver-pesos/REPORT.md)).
 
 <a id="r-077"></a>
 
@@ -7110,7 +7112,7 @@ P3 · Suited to: Codex · Origin: user request of 2026-12-22 · [Brief](investig
 
 **First part implemented 2026-12-23 by Claude Code:** the act of 1758 and the Rock Creek prices, as cited notes on `X-VAC` and `X-MDC`.
 
-**Done 2026-12-24 by Claude Code** (commit `R-142, R-143: …`): `X-VAT` and `X-MDT`, tobacco by the pound as money of account in Virginia (1619–1788) and Maryland (1659–1775), at the user’s request. Evidence, what was left out and leads: [EXCHANGE-RATES.md](investigations/R-142-tobacco-notes/EXCHANGE-RATES.md). Empty: Virginia 1711–38 and 1776–81.
+**Done 2026-12-24 by Claude Code** (commit `R-142, R-143: …`): `X-VAT` and `X-MDT`, tobacco by the pound as money of account in Virginia (1619–1788) and Maryland (1659–1775), at the user’s request. Evidence, what was left out and leads: [EXCHANGE-RATES.md](investigations/R-142-tobacco-notes/EXCHANGE-RATES.md). Virginia 1711–38 and 1776–80 were filled on 2026-12-28; 1781 stays empty ([R-136, §31](investigations/R-136-silver-pesos/REPORT.md)).
 
 - **Question:** What did a debt stated in pounds of tobacco mean, and how much local currency discharged it?
 - **Acceptance:** S1–S5. Express local currency per documented net pound. Give X-VAC and X-MDC separate dates and evidence. Reject a gross hogshead without weight, a sterling price without a local link and a statutory rate applied to all trade.

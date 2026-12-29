@@ -308,9 +308,25 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect([1750, 1757, 1758, 1759, 1762, 1770].map((y) => tier('X-VAT', y, 'X-VAC'))).toEqual(
 			['C', 'E', 'D', 'D', 'D', 'D'] // 1757 is joined
 		);
-		// The 2d printed for 1704 and 1729 isn't used, nor are the prices in falling paper money.
+		// Its own prices between 1711 and 1738, and in the war's paper (R-136).
+		near(of('X-VAT', 1712, 'X-VAC'), 1.1 / 240, 1e-4);
+		near(of('X-VAT', 1720, 'X-VAC'), 1.674 / 240, 1e-4);
+		near(of('X-VAT', 1720, 'GBP'), 1.5 / 240, 1e-3);
+		near(of('X-VAT', 1732, 'X-VAC'), 1.2 / 240, 1e-4);
+		near(of('X-VAT', 1736, 'X-VAC'), 1.8 / 240, 1e-4);
+		near(of('X-VAT', 1778, 'X-VAC'), 3.5 / 100, 1e-4);
+		near(of('X-VAT', 1780, 'X-VAC'), 50 / 100, 1e-4);
+		expect([1712, 1716, 1725, 1731, 1780].map((y) => tier('X-VAT', y, 'X-VAC'))).toEqual([
+			'D',
+			'E',
+			'E',
+			'D',
+			'D'
+		]);
+		// The 2d printed for 1704 and 1729 isn't used.
 		near(of('X-VAT', 1704, 'GBP'), 0.9 / 240, 1e-4);
-		for (const y of [1618, 1720, 1729, 1778, 1789])
+		// 1781 lies between a price in paper and one in coin.
+		for (const y of [1618, 1781, 1789])
 			expect(run(1, 'X-VAT', y, 'X-VAC', y, 'cti').ok).toBe(false);
 	});
 
@@ -4968,7 +4984,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Montserrat with the Leewards (2.25); Dominica's £8 doubloon of 1840 (2.5); the Virgin
 		// Islands' £6 8s of 1839 (2.0): each its Act's conversion rate.
 		near(per('X-MSC', 1850), 2.25, 1e-5);
-		near(per('X-DMC', 1841), 2.5, 1e-5);
+		for (const y of [1825, 1841]) near(per('X-DMC', y), 2.5, 1e-5);
 		near(per('X-VGC', 1845), 2, 1e-5);
 	});
 
@@ -5110,7 +5126,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(per('X-TTC', 1830), 2.5, 1e-5);
 		// The Bahamas: the dollar at 5s in 1700; gold by weight in 1750; the doubloon at £6 4s in 1788.
 		near(per('X-BSC', 1700), 5 / 4.5, 1e-5);
-		near(per('X-BSC', 1760), 1.7335, 1e-4);
+		for (const y of [1722, 1728]) near(per('X-BSC', y), 367 / (5 * (65.225 + 8.175)), 1e-5);
+		for (const y of [1745, 1760]) near(per('X-BSC', y), 1.7335, 1e-4);
 		near(per('X-BSC', 1830), 124 / 64, 1e-5);
 		for (const [id, y] of [
 			['X-VCC', 1836],

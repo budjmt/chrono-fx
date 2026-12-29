@@ -327,6 +327,36 @@ export const MARYLAND_TOBACCO: Point[] = [
 	}))
 ];
 
+/** What public tobacco sold for, by the men who had bought it, asked by the Board of Trade in 1716. */
+const QUITRENT_1716 = read(
+	'Journal of the Commissioners for Trade and Plantations, vol. 3, pp. 189–190 (6 November 1716)',
+	'https://www.british-history.ac.uk/jrnl-trade-plantations/vol3/pp186-196',
+	[
+		'from the year 1705, till the year 1714, exclusive',
+		'from two shillings and six pence to six shillings per cent.'
+	]
+);
+const HENING_4 = (page: string, file: string, quote: string) =>
+	read(
+		`Hening, W. W. Statutes at Large, vol. IV, p. ${page}`,
+		`https://usgenwebsites.org/vagenweb/hening/vol04-${file}.htm`,
+		quote
+	);
+/**
+ * Virginia's money for £1 sterling in 1711–13 and 1720: McCusker's exchange, as the Virginia pound's series
+ * holds it. The two sterling prices are put into Virginia's money with it, because years between are only
+ * estimated from prices in the same money.
+ */
+const EXCHANGE_1712 = 1.1;
+const EXCHANGE_1720 = 1.116;
+/** Colonel Cabell's prices in the war's paper, shillings a hundredweight (Brock, p. 224). */
+const CABELL_PAPER: [Year, number][] = [
+	[1777, 34],
+	[1778, 70],
+	[1779, 400],
+	[1780, 1000]
+];
+
 /**
  * Brock's table of Virginia's prices (p. 224) in Menard's years. 1661 and 1662 are prices in Virginia,
  * known from a pamphlet of 1760, so they only widen the range. 1682 is a rate fixed by law. Left out:
@@ -351,7 +381,17 @@ const OWN: Record<Year, { high?: number; how: string; cite: Citation }> = {
 			217,
 			'In November, 1682, the price of tobacco was fixed at 10s. per hundred-weight.'
 		)
-	}
+	},
+	...Object.fromEntries(
+		[1705, 1706, 1707, 1708, 1709, 1710].map((year) => [
+			year,
+			{
+				high: cwt(2.5),
+				how: 'Public tobacco, taken for quitrents, sold in Virginia at 2s 6d to 6s a hundredweight in 1705–13: the range’s cheap end.',
+				cite: QUITRENT_1716
+			}
+		])
+	)
 };
 
 export const VIRGINIA_TOBACCO: Point[] = [
@@ -388,6 +428,85 @@ export const VIRGINIA_TOBACCO: Point[] = [
 			...(OWN[year] ? [OWN[year].cite] : [])
 		]
 	})),
+	...PROBATE.filter(([year]) => year <= 1713).map(([year, , d]): Point => ({
+		years: [year, year],
+		value: lbs(d * EXCHANGE_1712),
+		low: lbs(d * 1.5 * EXCHANGE_1712),
+		high: cwt(2.5 * EXCHANGE_1712),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'hsus-1975-tobacco',
+		how: `Maryland’s price in ${year}, ${d.toFixed(2)}d sterling a pound, put into Virginia’s money at £110 to £100, McCusker’s exchange (derived). The study that lends Maryland’s price to Virginia stops in 1710, so this carries it on. Sweet-scented tobacco made up to half as much again: the range’s dear end. Public tobacco, taken for quitrents, sold at 2s 6d to 6s a hundredweight in 1705–13: its cheap end.`,
+		cites: [QUITRENT_1716]
+	})),
+	{
+		years: [1720, 1720],
+		value: lbs(1.5 * EXCHANGE_1720),
+		low: lbs(2),
+		high: lbs(1),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'board-of-trade-journal',
+		how: 'In September 1720 Captain Hyde told the Board of Trade that a fair price was about 1½d sterling a pound in Virginia, “though in Virginia they call it 2d.”, and 1d in Maryland. That is 1.67d of Virginia’s money at £111.60 to £100, the exchange here for that year (derived). Another witness that month gave 1¾d with the charges there. By law it paid quitrents at 1d. The range runs from 1d to 2d.',
+		cites: [
+			read(
+				'Journal of the Commissioners for Trade and Plantations, vol. 4, p. 210 (September 1720)',
+				'https://www.british-history.ac.uk/jrnl-trade-plantations/vol4/pp204-214',
+				'in Virginia about three half pence per pound'
+			),
+			read(
+				'Journal of the Commissioners for Trade and Plantations, vol. 4 (16 September 1720)',
+				'https://www.british-history.ac.uk/jrnl-trade-plantations/vol4/pp204-214',
+				'the prime cost of tobacco in Virginia, with the charges there'
+			),
+			HENING_4('79', '04', 'either in current money, or tobacco, at one penny per pound')
+		]
+	},
+	{
+		years: [1731, 1731],
+		value: cwt(12.5),
+		low: cwt(15),
+		high: cwt(10),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'nelson-letters',
+		how: 'William Nelson, a Virginia merchant, wrote in 1770 that tobacco was worth 12s 6d a hundred pounds “about 1731”, 1½d a pound (derived). He was remembering, and doesn’t say whose shillings; Virginia’s are taken. The range takes in the rates set by law in 1732 and 1736.',
+		cites: [
+			read(
+				'Nelson Letter Book, in William and Mary College Quarterly, vol. 7 (1898–99), p. 27 (letter to Samuel Athawes, 1770)',
+				'https://archive.org/details/williammarycolle07tyle/page/n39',
+				'For about 1731 it was worth 12.6 per 100 lbs.'
+			)
+		]
+	},
+	{
+		years: [1732, 1732],
+		value: cwt(10),
+		low: cwt(12.5),
+		high: cwt(10),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'hening-4',
+		how: 'An act of May 1732 let witnesses’ allowances, reckoned in tobacco, be paid in money at 10s a hundred pounds, 1.2d a pound, as the payer chose. A merchant remembered about 12s 6d for 1731: the range’s dear end.',
+		cites: [HENING_4('353', '18', 'at the rate of ten shillings for every hundred pounds thereof')]
+	},
+	{
+		years: [1736, 1736],
+		value: cwt(15),
+		low: lbs(2),
+		high: cwt(15),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'hening-4',
+		how: 'When a public warehouse burnt down, an act of August 1736 paid the owners 15s a hundred pounds, 1.8d a pound, for tobacco held in transfer notes, which passed as money, and for loose tobacco. Whole hogsheads were paid at 2d a pound: the range’s dear end.',
+		cites: [
+			HENING_4(
+				'534',
+				'27',
+				'two pence per pound for the crop tobacco, and fifteen shillings per hundred for the rest'
+			)
+		]
+	},
 	{
 		years: [1739, 1739],
 		value: cwt(12.5),
@@ -490,6 +609,38 @@ export const VIRGINIA_TOBACCO: Point[] = [
 		]
 	},
 	{
+		years: [1776, 1776],
+		value: cwt(21),
+		low: cwt(22),
+		high: cwt(10),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'brock-1880',
+		how: 'Colonel Cabell’s diary has tobacco at 20s to 22s a hundredweight in 1760–76; the middle is taken. A letter of early 1776 hoped to buy at 10s to 12s 6d on the Eastern Shore: the range’s cheap end.',
+		cites: [
+			BROCK(
+				223,
+				'tobacco on the Eastern Shore if it could be purchased for about 10 or even 12s. 6d. current, per cwt.'
+			),
+			BROCK(222, 'the price of tobacco from 1760 to 1776 was from 20s. to 22s. per hundred-weight')
+		]
+	},
+	...CABELL_PAPER.map(([year, shillings]): Point => ({
+		years: [year, year],
+		value: cwt(shillings),
+		hub: 'X-VAC',
+		tier: 'D',
+		source: 'brock-1880',
+		how: `Tobacco sold for ${shillings.toLocaleString('en-GB')}s a hundredweight in ${year}, by Colonel Cabell’s diary. That is in Virginia’s falling paper money, as the Virginia pound is here from 1777 to 1781, so the two go together.${year === 1780 ? ' The same page has £30 to £75 a hogshead at Richmond from January to December. That is far less, unless a hundredweight was meant.' : ''}`,
+		cites: [
+			BROCK(
+				224,
+				'In 1777 it sold for 34s.; in 1778, for 70s.; in 1779, for 400s.; in 1780, for 1,000s.; in 1781, for 2,000s. per cwt.'
+			)
+		]
+	})),
+	{
+		// Coin again: not joined to 1780's paper, so 1781 has no value.
 		years: [1782, 1785],
 		value: cwt(38),
 		low: cwt(40),
@@ -498,7 +649,7 @@ export const VIRGINIA_TOBACCO: Point[] = [
 		region: 'after-war',
 		tier: 'D',
 		source: 'brock-1880',
-		how: 'Colonel Cabell’s diary has tobacco at 36s to 40s a hundredweight in 1782–85; the middle is taken. The prices of 1776–81 are left out: they show the fall of paper money.',
+		how: 'Colonel Cabell’s diary has tobacco at 36s to 40s a hundredweight in 1782–85; the middle is taken. It also has 2,000s in 1781. That one is left out: Virginia’s paper fell from 75 to 1,000 for one within the year, and the diary gives no month.',
 		cites: [BROCK(224, 'were doubtless the actual values')]
 	},
 	{

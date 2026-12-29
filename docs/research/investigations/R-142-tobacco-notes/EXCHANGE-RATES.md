@@ -11,6 +11,11 @@ the Revolution" (Brock, p. 223). Clerks' fees in Virginia "were kept chiefly in 
 | --------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- | ---- |
 | 1619–1658 | 27 to 1.5, sterling, yearly        | _Historical Statistics of the United States_ (1975) II, p. 1198: a handful of prices a year ([data](data/chesapeake.csv)) | D    |
 | 1659–1710 | Maryland's, sterling, to half more | Menard (1973), table p. 85; p. 84, note 17, on using it for Virginia ([data](data/farm.csv))               | D    |
+| 1711–1713 | 0.97, 1.00, 1.00, sterling | Maryland's probate prices, carried on; the cheap end is 2s 6d, public tobacco ([R-136, §31](../R-136-silver-pesos/REPORT.md)) | D |
+| 1720      | 1.5, sterling                      | Captain Hyde to the Board of Trade                                                                        | D    |
+| 1731 | 1.5 (12s 6d) | William Nelson in 1770, remembering “about 1731” | D |
+| 1732      | 1.2 (10s)                          | act of May 1732, for witnesses' allowances                                                                | D    |
+| 1736 | 1.8 (15s; to 16s 8d) | act of August 1736, for a burnt warehouse | D |
 | 1739      | 1.5 (12s 6d a hundredweight)       | Brock, p. 222: Henrico parish                                                                             | D    |
 | 1745      | 1.68 (14s)                         | the same: minutes of the Friends of Henrico                                                               | D    |
 | 1746–1754 | 2                                  | Brock, p. 224, the table and note f                                                                       | C    |
@@ -18,6 +23,8 @@ the Revolution" (Brock, p. 223). Clerks' fees in Virginia "were kept chiefly in 
 | 1756      | 1.8 (12s to 18s)                   | Brock, p. 222                                                                                             | D    |
 | 1758–1759 | 2 (market to 6)                    | acts of 1758 and 1759; Brock, p. 222                                                                      | D    |
 | 1760–1775 | 2.7 (18s to 25s)                   | Brock, pp. 222 and 224                                                                                    | D    |
+| 1776 | 2.52 (20s to 22s) | Brock, p. 222: Colonel Cabell's diary; a letter hoped for 10s to 12s 6d (p. 223) | D |
+| 1777–1780 | 34s, 70s, 400s, 1,000s, in paper   | Brock, p. 224: the same                                                                                   | D    |
 | 1782–1785 | 4.56 (36s to 40s)                  | Brock, p. 224: Colonel Cabell's diary, the middle                                                         | D    |
 | 1786–1788 | 3.06 (21s to 30s)                  | the same                                                                                                  | D    |
 
@@ -36,7 +43,8 @@ From 1739 the prices are in Virginia's own money (`X-VAC`). Brock is R. A. Brock
   - 1704, 2d: not used. The text (p. 218) has only the export duty for that year, and Maryland's price was 0.9d.
   - 1729, 2d: not used. The scan's last figure is a worn 9, like that of 1739, not a 0. The text (p. 219) gives 1729 only the trade's total worth, and about 1732 it has the
     planter getting "not more than one penny half-penny" (p. 220). Nothing says the 2d was paid in Virginia.
-- **Empty:** 1711–38, where Menard's advice stops, and 1776–81, whose prices show "the depreciation of continental money".
+- **1711–38 and 1776–80** were empty until 2026-12-28; 1781 still is. Their prices, what was left out and why are in [R-136, §31](../R-136-silver-pesos/REPORT.md).
+- **Entered in Virginia's money:** 1711–36 too, with 1711–13 and 1720 converted from sterling. For 1777–80 that money is the falling paper.
 
 ## Maryland (`X-MDT`), 1659–1775
 

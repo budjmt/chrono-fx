@@ -1070,3 +1070,55 @@ Straight lines are drawn between the scale's eight dates, and the months average
 ### Checks
 
 The financial-history auditor read every page used here on the images and compared all the figures. It found one misread (Felt's 543), the two wrong Connecticut figures now corrected above, Ward's letter and the scale of 1786. It did not see Bullock, Chalmers or the Wikipedia copies.
+
+## 31. Virginia's tobacco money, the Bahamas and Dominica (2026-12-28)
+
+A search for dated rates to replace the longest stretches that were empty or rested on an estimate between two distant rates.
+
+### Virginia's tobacco (`X-VAT`), 1711–38 and 1776–80
+
+These were empty: Menard's advice to use Maryland's price stops in 1710, and the war's prices are in falling paper. The Virginia pound has been in that paper for 1777–81 since the user chose it (§26), so the two now go together.
+
+| Years | Price a hundredweight | In | Tier | Source |
+| --- | --- | --- | --- | --- |
+| 1711–13 | 8s 1d to 8s 4d (from 2s 6d) | sterling | D | Maryland's probate prices, carried on from 1710; the cheap end from the [Journal of the Board of Trade](https://www.british-history.ac.uk/jrnl-trade-plantations/vol3/pp186-196), vol. 3, pp. 189–190 |
+| 1720 | 12s 6d (1½d a pound) | sterling | D | Captain Hyde: [the same](https://www.british-history.ac.uk/jrnl-trade-plantations/vol4/pp204-214), vol. 4, p. 210 |
+| 1731 | 12s 6d (10s to 15s) | Virginia's money | D | William Nelson, remembering in 1770: [_William and Mary Quarterly_ VII](https://archive.org/details/williammarycolle07tyle/page/n39), p. 27 |
+| 1732 | 10s (to 12s 6d) | the same | D | the act for witnesses' allowances: [Hening](https://usgenwebsites.org/vagenweb/hening/vol04-18.htm), vol. 4, p. 353 |
+| 1736 | 15s (to 16s 8d) | the same | D | the act for a burnt warehouse: [Hening](https://usgenwebsites.org/vagenweb/hening/vol04-27.htm), vol. 4, p. 534 |
+| 1776 | 21s (10s to 22s) | the same | D | Colonel Cabell's diary, in Brock, p. 222; the cheap end from a letter, p. 223 |
+| 1777, 1778, 1779, 1780 | 34s, 70s, 400s, 1,000s | the same, in paper | D | the same, p. 224 |
+
+- **Between 1713 and 1739** the app estimates the other years (E). It only joins prices in the same money, so the sterling prices of 1711–13 and 1720 are entered in Virginia's, at £110 and £111.60 to £100 (derived). Those are the app's Virginia series, from McCusker. The 1720 figure is midway between its neighbours, so it may be interpolated there.
+- **1711–13 follow Maryland**, as 1705–10 do. In November 1716 the Board asked what public tobacco had sold for in 1705–13. Colonel Hill had given 2s 6d to 6s a hundredweight. Read's highest was 4s 6d, and he had bought a lot of quitrent tobacco at 3s. Stanheard sold tobacco he had picked out himself for more, but named no price. So 2s 6d is the range's cheap end for 1705–13.
+- **1720** has a second witness: Micajah Perry gave about 1¾d with the charges there, on 16 September.
+- **1731 is a memory**, 39 years old, and "about". Nelson doesn't name the shillings. Virginia's are taken (inference): in April 1770 he gives the local price and then the exchange. Gray (1933, p. 270) prints the figure without saying it was remembered.
+- **1736 is the rate for transfer notes and loose tobacco.** Whole hogsheads of crop tobacco were paid at 2d a pound.
+- **1781 stays empty.** Cabell has 2,000s, but the state's scale runs from 75 for one in January to 1,000 in December, and no month is given. 1780 is in paper and 1782 in coin, so nothing can be estimated between them.
+- **1780 has a conflicting line.** The same page of Brock has tobacco at Richmond going from £30 a hogshead in January to £75 in December. At about 1,000 lb a hogshead that is 60s to 150s a hundredweight. If a hundredweight was meant, it is 600s to 1,500s, on both sides of Cabell's 1,000s (inference).
+- **Not used:** the sale accounts of 1736–37 (_Virginia Magazine_ XXIII, pp. 164–167), which Gray (p. 272) makes 12s to 15s a hundredweight. They are net proceeds in London, in sterling. Also Thomas Ludwell's two hogsheads of 1723/4, which "yielded only 40 shillings net" (Gray, p. 269), and tobacco "rated at 3 pence" in 1738 (Gray, p. 272). Gray cites _Virginia Magazine_ XIV, p. 189, for that, but it wasn't found there.
+
+### The Bahamas pound (`X-BSC`), 1722–28 and 1745–49
+
+One rate, of 1700, stood before 1750. Governor Phenney's reports give the piece of eight ("8/8", eight reals) in the 1720s.
+
+- **September 1722:** "2758 ps. of 8/8 or £551 12s. sterl., which is the exchange by which we all receive and pay" ([vol. 33, no. 284](https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol33/pp138-152)). That is 4s each (derived).
+- **January 1726:** "ps. of 8/8 at 4s. sterl. p. piece of 8/8" ([vol. 35, no. 19](https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol35/pp1-19)).
+- **1728:** the governor put the revenue at 367 pieces. The treasurer's receipts of the year, £65 4s 6d and £8 3s 6d, are £73 8s: 4s each (derived). They leave out £31 2s 3d brought forward ([vol. 36, no. 623](https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol36/pp322-327)).
+
+So the pounds of the public accounts look like pounds sterling: 1.00, D, an inference. **What this doesn't show** is a local rating: other accounts of these years are kept in pieces of eight, and how many local shillings a piece passed for isn't recorded. It was about 5s in 1700. If that still held, the pound was worth a fifth less than is shown.
+
+For 1745–49 the rating of 1750 is carried back, D: Chalmers (p. 162) presumes that the act of 1750 "merely re-enacted" a lost one, passed at an assembly begun on 21 February 1744, taken as old style. 1729–44 stays an estimate.
+
+### Dominica's pound (`X-DMC`), 1825–39
+
+The doubloon at £8: 2.50, D. Chalmers (p. 78) says the proclamations of 1838–40 kept "its existing currency ratings", so £8 was in use before Dominica's of 1840. It goes back to 1825 by the British shilling, rated at 2s 3 9/13d currency (p. 77) under the Order that put the dollar at 4s 4d. That makes the dollar 10s and 16 of them £8 (derived). The same sum gives the known 9s and 8s 3d of the other islands. The shilling alone would make a pound sterling 2.31 of currency, because the Order overrated the silver dollar. On p. 76 Chalmers has 10s 6d for the uncut dollar. When the dollar rose from 9s isn't known, so 1800–24 stays an estimate.
+
+### Searched without a rate
+
+- **The Leeward Islands 1776–98 and Dominica 1800–24:** Pitman (1917), Martin (1834 and 1839), Bayley (1830), Sturge and Harvey (1838), Thome and Kimball (1838), M'Kinnen (1804), Young (1807), _The Merchant's Assistant_ (1834) and Kelly (1835). Kelly's Leeward exchange, "generally about 200 per cent", has no date, and he puts Dominica's dollar at 9s with the rest.
+- **The Bahamas 1729–44:** the Calendar's volumes for 1728–31 and 1735–36, in the pages its index gives for the islands. The original accounts (C.O. 23) would show whether the pounds of 1728 were marked sterling.
+
+### Checks
+
+An independent audit read the sources. It found that 1781 had been estimated between a price in paper and one in coin, about 30 times too cheap; 1781 is now empty. It traced the 1731 figure to Nelson's letter, and the 12s to 15s of 1736–38 to London. It also showed that the reasons first given for a price of 6s in 1711–13 weren't in the testimony. All were corrected, along with the notes on the Bahamas, Dominica, 1720, 1776 and 1780.
