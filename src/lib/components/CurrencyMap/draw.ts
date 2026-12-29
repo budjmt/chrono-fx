@@ -96,13 +96,17 @@ export const DOT = 3.5;
 export const isDot = (shape: Shape, projection: GeoProjection) =>
 	Math.sqrt(shape.part) * projection.scale() < 1.4 * DOT;
 
+/** An area less than this many pixels across is a speck. */
+const SPECK = 14;
 /**
  * The chosen area's edge, outside it: how wide each line along its border is, of which half is seen.
  * Bright, in a dark case, to stand out from every colour, and with a gap as dark next to the border,
- * which is drawn over that: a light border could not be told from the bright. Narrower round a small area.
+ * which is drawn over that: a light border could not be told from the bright. As wide round every area, or
+ * two next to each other had edges of two sizes (the user, 2026-12-29); only a speck has less, which it
+ * would swamp.
  */
 export function bandOf(chosen: { part: number }, scale: number) {
-	const wide = Math.max(0.5, Math.min(1, (Math.sqrt(chosen.part) * scale) / 60));
+	const wide = Math.max(0.5, Math.min(1, (Math.sqrt(chosen.part) * scale) / SPECK));
 	return { casing: 10.4 * wide, chosen: 7.8 * wide, gap: 2.4 * wide };
 }
 

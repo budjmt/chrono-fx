@@ -1,5 +1,6 @@
 import type { Position } from 'geojson';
 import { describe, expect, it } from 'vitest';
+import { bandOf } from './draw.js';
 import { islandsIn } from './rim.js';
 
 const box = (west: number, south: number, east: number, north: number): Position[] => [
@@ -13,6 +14,12 @@ const box = (west: number, south: number, east: number, north: number): Position
 const read = (data: Float32Array) =>
 	Array.from({ length: data.length / 42 }, (_, i) => [...data.slice(i * 42, i * 42 + 5)]);
 const degree = Math.PI / 180;
+
+it('is as wide round a small area as round a large one, but for a speck', () => {
+	const across = (pixels: number) => bandOf({ part: pixels ** 2 }, 1);
+	expect(across(20)).toEqual(across(600));
+	expect(across(6).casing).toBeLessThan(across(20).casing);
+});
 
 describe('islandsIn', () => {
 	it('has the middle and the size of each', () => {
