@@ -9,6 +9,7 @@ import {
 import type { MultiLineString } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Levels, type Shape } from './borders.js';
+import { joinedIn } from './joined.js';
 import { dashes, partsOf, tilesOf, traceNear, within, type Part } from './pieces.js';
 import { projectionAhead, straight } from './projections.js';
 import type { Palette } from './stage.js';
@@ -107,6 +108,27 @@ const CORNERS = Array.from({ length: 16 }, (_, i) => [
 	Math.cos((i * Math.PI) / 8),
 	Math.sin((i * Math.PI) / 8)
 ]) as [number, number][];
+let one: CanvasRenderingContext2D | undefined;
+const mixed = new Map<string, string>();
+/** Colours laid one over the other, each so strong, as one. */
+function mixOf(colours: [colour: string, strength: number][]): string {
+	const key = colours.join();
+	let found = mixed.get(key);
+	if (!found) {
+		one ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+		one.clearRect(0, 0, 1, 1);
+		for (const [colour, strength] of colours) {
+			one.globalAlpha = strength;
+			one.fillStyle = colour;
+			one.fillRect(0, 0, 1, 1);
+		}
+		mixed.set(
+			key,
+			(found = `rgb(${[...one.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(' ')})`)
+		);
+	}
+	return found;
+}
 /** How strong the colour is between the dots: what is dotted is seen as one area, and moves calmly. */
 const BETWEEN = 0.35;
 
@@ -622,8 +644,15 @@ export function* drawing(
 			ctx.fill(path);
 		});
 	};
-	const partsOnScreen = (shape: Shape) =>
-		partsOf(shape, level).filter((p) => geoDistance(p.centre, front) - p.reach < radius);
+	const joined = joinedIn(scene.painted);
+	/** What the pattern of an area is laid by, on the globe: one with the same money next to it has the same. */
+	const partsOnScreen = (painted: Painted) => {
+		const shared = joined.get(painted);
+		const parts: Part[] = shared
+			? [{ centre: shared.centre, reach: shared.reach }]
+			: partsOf(painted.shape, level);
+		return parts.filter((p) => geoDistance(p.centre, front) - p.reach < radius);
+	};
 	const { mask } = options;
 	const m = mask?.ctx;
 	if (m) {
@@ -649,10 +678,27 @@ export function* drawing(
 			m.fillStyle = '#000';
 			m.fill(path);
 			if (approximate || fills.length > 1)
-				for (const part of globe ? partsOnScreen(shape) : [undefined]) {
-					m.fillStyle = mask.palette.colour(painted, Math.sqrt(shape.part), part?.centre);
+				for (const part of globe ? partsOnScreen(painted) : [undefined]) {
+					const all = joined.get(painted);
+					const extent = all?.extent ?? Math.sqrt(shape.part);
+					m.fillStyle = mask.palette.colour(all?.first ?? painted, extent, part?.centre);
 					m.fill(part?.of ? pathOf(part.of, () => part.of) : path);
 				}
+		}
+		if (m && joined.has(painted)) {
+			// As one colour, and over the seam with the next, which was a pale line.
+			ctx.fillStyle = ctx.strokeStyle = !approximate
+				? mixOf(fills.map((c, i) => [c, 1 / (i + 1)]))
+				: mixOf([
+						[ground ?? colours.land, 1],
+						...(ground ? [] : fills.map((c): [string, number] => [c, BETWEEN / fills.length]))
+					]);
+			ctx.fill(path);
+			ctx.lineWidth = 1;
+			ctx.stroke(path);
+			if (only) for (const c of [ctx, m]) c.restore();
+			yield;
+			continue;
 		}
 		// Dotted over the land, not over the colour of a larger area around it.
 		if (blank || approximate) {
@@ -685,7 +731,7 @@ export function* drawing(
 				ctx.fillStyle = colours.halo;
 				ctx.fill(path);
 			}
-			for (const part of partsOnScreen(shape)) {
+			for (const part of partsOnScreen(painted)) {
 				ctx.save();
 				ctx.clip(part.of ? pathOf(part.of, () => part.of) : path);
 				if (approximate) yield* spotted(part, fills);
@@ -844,6 +890,21 @@ export function* drawing(
 		if (scene.time.length) over(together(scene.time), colours.time, 0.9);
 		edges.restore();
 		for (const path of shoreBy()) over(path, edge, 0.7);
+		// But not its own border, for the dark line next to it: pale in the dark theme, it looked like a gap.
+		const inner = layer();
+		inner.drawImage(own.canvas, 0, 0);
+		inner.globalCompositeOperation = 'destination-in';
+		for (let i = 0; i < 8; i++) {
+			const way = (i * Math.PI) / 4;
+			inner.drawImage(own.canvas, 0.5 * ratio * Math.cos(way), 0.5 * ratio * Math.sin(way));
+		}
+		gap.globalCompositeOperation = 'destination-out';
+		gap.drawImage(inner.canvas, 0, 0);
+		edges.globalCompositeOperation = 'source-over';
+		edges.setTransform(1, 0, 0, 1, 0, 0);
+		edges.drawImage(gap.canvas, 0, 0);
+		edges.globalCompositeOperation = 'source-atop';
+		edges.setTransform(ratio, 0, 0, ratio, 0, 0);
 		over(lakes, edge, 0.7);
 		if (scene.today.length) over(dashed(scene.today, [5 / step, 3 / step]), colours.today, 1);
 		ctx.save();

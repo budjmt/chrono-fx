@@ -418,6 +418,8 @@
 		point(e, true);
 	}
 	let asked = 0;
+	/** Whether the mouse is over something that a click selects. */
+	let over = $state(false);
 	function point(e: MouseEvent, chosen: boolean) {
 		const xy: [number, number] = [e.offsetX, e.offsetY];
 		const touch = ['touch', 'pen'].includes((e as PointerEvent).pointerType);
@@ -427,8 +429,10 @@
 			const at = p.invert?.(xy);
 			const back = at && p(at);
 			// Beyond the edge of the world, a point comes back somewhere else.
-			if (!at || !back || Math.hypot(back[0] - xy[0], back[1] - xy[1]) > 1)
+			if (!at || !back || Math.hypot(back[0] - xy[0], back[1] - xy[1]) > 1) {
+				over = false;
 				return onpoint(undefined, [], chosen);
+			}
 			const away = (s: Shape) => {
 				const dot = isDot(s, p) && facing(p, s.centre, globe) && p(s.centre);
 				return dot ? Math.hypot(dot[0] - xy[0], dot[1] - xy[1]) : Infinity;
@@ -448,21 +452,18 @@
 				return dot && !within.includes(dot) ? [dot, ...within] : within;
 			};
 			const disputed = scene.disputed.filter((s) => s.contains(at));
-			onpoint(
-				at,
-				[
-					...(disputed.length
-						? disputed
-						: among(
-								scene.disputed.filter((s) => isRing(s, p)),
-								[],
-								RING
-							)),
-					...among(used, inside, DOT)
-				],
-				chosen,
-				xy[1] > size.height / 2
-			);
+			const shapes = [
+				...(disputed.length
+					? disputed
+					: among(
+							scene.disputed.filter((s) => isRing(s, p)),
+							[],
+							RING
+						)),
+				...among(used, inside, DOT)
+			];
+			over = shapes.length > 0;
+			onpoint(at, shapes, chosen, xy[1] > size.height / 2);
 		};
 		// At once when chosen: the mouse's next move would put off what waits for a frame.
 		if (chosen) look();
@@ -582,13 +583,18 @@
 <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
 <canvas
 	bind:this={canvas}
+	class:over
 	tabindex="0"
 	role="application"
 	aria-label={label}
 	aria-describedby={describedby}
 	{onkeydown}
 	onpointermove={(e) => e.pointerType === 'mouse' && !e.buttons && point(e, false)}
-	onpointerleave={() => onpoint(undefined, [], false)}
+	onpointerleave={() => {
+		cancelAnimationFrame(asked);
+		over = false;
+		onpoint(undefined, [], false);
+	}}
 	onpointerdown={pressed}
 	onpointerup={lifted}
 	onpointercancel={() => (press = undefined)}
@@ -605,9 +611,12 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		/* An arrow whatever it does: a hand that opened and closed at every click drew the eye off the map. */
+		/* No hand that opens and closes as the map is dragged: it drew the eye off the map. */
 		cursor: default;
 		touch-action: none;
+	}
+	canvas.over {
+		cursor: pointer;
 	}
 	canvas:focus-visible {
 		outline: 3px solid var(--focus);

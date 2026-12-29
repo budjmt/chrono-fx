@@ -114,7 +114,7 @@ export interface Part {
 	of?: MultiPolygon;
 }
 /** How far from its middle, in radians, a pattern is laid: farther off its grid is pulled apart. */
-const FLAT = 0.6;
+export const FLAT = 0.6;
 const parts = new WeakMap<Shape, { middles: [number, number][]; at: Part[][] }>();
 /**
  * An empire by its lands: laid from the middle of the Spanish one, in America, the dots over the

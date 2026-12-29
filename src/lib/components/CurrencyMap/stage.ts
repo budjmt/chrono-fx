@@ -19,6 +19,8 @@ export interface Laid {
 	mask: WebGLTexture;
 	corners: WebGLBuffer;
 	count: number;
+	/** The mask's pixels, across and down. */
+	grain: [number, number];
 }
 
 /** Rows of the palette: patterns in one year. */
@@ -40,7 +42,7 @@ void main() {
 }`;
 const FRAGMENT = `precision highp float;
 uniform sampler2D drawn, mask, palette;
-uniform bool globe, land; uniform float strength, scale, ratio; uniform vec3 light, eye;
+uniform bool globe, land, firm; uniform vec2 grain; uniform float strength, scale, ratio; uniform vec3 light, eye;
 varying vec2 v; varying vec3 place;
 const float HALF = .70710678, PI = 3.14159265;
 
@@ -123,21 +125,47 @@ vec3 patterned(float row, vec3 ground) {
 		: bands(row, n, s, clamp(extent / (n * 2.2 * ${f(BAND)}), .4, 1.), soft);
 }
 
+/** Which pattern a pixel of the mask has: 0 where it has none, or a mixture of two. */
+float rowIn(vec4 m) {
+	float high = mod(m.g, 4.), row = m.r + 256. * high;
+	bool whole = m.a > 254.5 && m.b == mod(m.r * (m.r * 3. + 5.) + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * (m.r * 5. + 11.) + high * 5. + 7., 64.);
+	return whole ? row : 0.;
+}
+vec4 maskAt(vec2 at) { return floor(texture2D(mask, at) * 255. + .5); }
+/** That on both sides of a pixel, so far off; 0 if they differ. */
+float across(vec2 by) {
+	float row = rowIn(maskAt(v + by / grain));
+	return row > .5 && row == rowIn(maskAt(v - by / grain)) ? row : 0.;
+}
+
 void main() {
 	// A picture of the globe is laid on a circle around the screen: past its own edge there is none of it, and
 	// its last pixels were drawn out into stripes, seen once the globe was zoomed out.
 	if (v.x < 0. || v.y < 0. || v.x > 1. || v.y > 1.) discard;
-	vec4 m = floor(texture2D(mask, v) * 255. + .5);
 	if (land) {
+		// How much of this place is land: between the mask's pixels, which may be larger than the screen's.
+		vec2 q = v * grain - .5, f = fract(q), o = (floor(q) + .5) / grain, d = 1. / grain;
+		float a = mix(
+			mix(texture2D(mask, o).a, texture2D(mask, o + vec2(d.x, 0.)).a, f.x),
+			mix(texture2D(mask, o + vec2(0., d.y)).a, texture2D(mask, o + d).a, f.x), f.y);
 		// Only where it is, for the lines that aren't to leave it.
-		if (m.a < 127.) discard;
-		gl_FragColor = vec4(1.);
+		if (firm && a < .5) discard;
+		gl_FragColor = vec4(a, a, 0., 1.);
 		return;
 	}
+	vec4 m = maskAt(v);
 	vec4 c = texture2D(drawn, v);
-	float high = mod(m.g, 4.), row = m.r + 256. * high;
-	bool whole = m.a > 254.5 && m.b == mod(m.r * (m.r * 3. + 5.) + high * 83. + 37., 256.) && (m.g - high) / 4. == mod(m.r * (m.r * 5. + 11.) + high * 5. + 7., 64.);
-	if (row > .5 && whole) c = vec4(patterned(row, c.rgb), 1.);
+	float row = rowIn(m);
+	if (row < .5 && m.a > 254.5 && m.r + m.g + m.b > .5) {
+		// The seam of two areas with one pattern, where the pixels are mixtures: it goes on over it.
+		for (float far = 1.; far < 2.5; far++) {
+			if (row < .5) row = across(vec2(far, 0.));
+			if (row < .5) row = across(vec2(0., far));
+			if (row < .5) row = across(vec2(far, far));
+			if (row < .5) row = across(vec2(far, -far));
+		}
+	}
+	if (row > .5) c = vec4(patterned(row, c.rgb), 1.);
 	gl_FragColor = c * strength;
 }`;
 
@@ -173,6 +201,8 @@ export function createStage() {
 		gl.enableVertexAttribArray(at);
 		gl.enableVertexAttribArray(on);
 		gl.uniform1i(uniform.land!, 1);
+		// Each over those before it, sea too: under a sharper drawing there is a coarser coast.
+		gl.uniform1i(uniform.firm!, 0);
 		if (rounded) gl.enable(gl.CULL_FACE);
 		for (const [t, count] of laid) {
 			bind(t);
@@ -188,7 +218,7 @@ export function createStage() {
 	gl.useProgram(program);
 	const [at, on] = [gl.getAttribLocation(program, 'at'), gl.getAttribLocation(program, 'on')];
 	const uniform = Object.fromEntries(
-		'globe land turn size origin scale strength ratio light eye drawn mask palette'
+		'globe land firm grain turn size origin scale strength ratio light eye drawn mask palette'
 			.split(' ')
 			.map((name) => [name, gl.getUniformLocation(program, name)])
 	);
@@ -197,6 +227,7 @@ export function createStage() {
 		gl.bindTexture(gl.TEXTURE_2D, t.drawn);
 		gl.activeTexture(gl.TEXTURE1);
 		gl.bindTexture(gl.TEXTURE_2D, t.mask);
+		gl.uniform2f(uniform.grain!, ...t.grain);
 		gl.bindBuffer(gl.ARRAY_BUFFER, t.corners);
 		gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 20, 0);
 		gl.vertexAttribPointer(on, 2, gl.FLOAT, false, 20, 12);
@@ -263,7 +294,8 @@ export function createStage() {
 				drawn: texture(drawn, gl.LINEAR),
 				mask: texture(mask, gl.NEAREST),
 				corners: gl.createBuffer(),
-				count: corners.length / 5
+				count: corners.length / 5,
+				grain: [mask.width, mask.height] as [number, number]
 			};
 			give(drawn);
 			give(mask);
@@ -318,15 +350,20 @@ export function createStage() {
 			else gl.disable(gl.BLEND);
 			gl.uniform1f(uniform.strength!, strength);
 			bind(t);
-			gl.drawArrays(gl.TRIANGLES, 0, count);
-			if (strength < 1) return;
+			if (strength < 1) {
+				gl.drawArrays(gl.TRIANGLES, 0, count);
+				return;
+			}
 			laid.push([t, count]);
-			// Where its land is.
-			gl.uniform1i(uniform.land!, 1);
-			gl.colorMask(false, false, false, false);
+			// Where its land is, in place of that of any drawing under it.
 			gl.enable(gl.STENCIL_TEST);
-			gl.stencilFunc(gl.ALWAYS, 1, 1);
 			gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+			gl.stencilFunc(gl.ALWAYS, 0, 1);
+			gl.drawArrays(gl.TRIANGLES, 0, count);
+			gl.uniform1i(uniform.land!, 1);
+			gl.uniform1i(uniform.firm!, 1);
+			gl.colorMask(false, false, false, false);
+			gl.stencilFunc(gl.ALWAYS, 1, 1);
 			gl.drawArrays(gl.TRIANGLES, 0, count);
 			gl.disable(gl.STENCIL_TEST);
 			gl.colorMask(true, true, true, true);

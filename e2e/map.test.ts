@@ -58,7 +58,7 @@ async function setYear(dialog: Locator, year: string) {
 	await field.press('Enter');
 }
 
-test('on a wide monitor the map has most of the width, sharp, and the pointer stays an arrow', async ({
+test('on a wide monitor the map has most of the width, sharp, and the pointer is a finger over a place', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 2200, height: 1000 });
@@ -76,11 +76,16 @@ test('on a wide monitor the map has most of the width, sharp, and the pointer st
 	});
 	expect(drawn).toEqual(shown);
 
+	// A finger over what can be selected, and an arrow over the sea; the same while the map is dragged.
 	const cursor = () => map.evaluate((c) => getComputedStyle(c).cursor);
-	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-	expect(await cursor()).toBe('default');
+	const sea = await placeOf(map, [-30, 25]);
+	const brazil = await placeOf(map, [-52, -10]);
+	await map.hover({ position: brazil });
+	await expect.poll(cursor).toBe('pointer');
+	await map.hover({ position: sea });
+	await expect.poll(cursor).toBe('default');
 	await page.mouse.down();
-	await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 4 });
+	await page.mouse.move(box.x + sea.x - 60, box.y + sea.y + 60, { steps: 4 });
 	expect(await cursor()).toBe('default');
 	await page.mouse.up();
 });
@@ -464,6 +469,77 @@ test('the edge of the area pointed at lies outside it, and hides no border', asy
 	expect(found.overBorder).toBeLessThan(found.yellow / 50);
 	expect(found.area).toBeGreaterThan(5000);
 	expect(found.areaChanged).toBeLessThan(found.area / 200);
+});
+
+test('the edge of the area pointed at lies against its colour, at rest and in every frame of a zoom', async ({
+	page
+}) => {
+	// Borders are pale in it: the area's own showed between its colour and the edge.
+	await page.emulateMedia({ colorScheme: 'dark' });
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '219 CE');
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	// The Parthian Empire, with the coast and islands of the Persian Gulf.
+	const at = await placeOf(map, [54, 33]);
+	const gulf = await placeOf(map, [53, 27]);
+	await page.mouse.move(0, 0);
+	await changes(map, () => map.hover({ position: at }));
+	await still(map);
+	const shares = await map.evaluate(
+		async (c: HTMLCanvasElement, { at, gulf }) => {
+			const ratio = c.width / c.clientWidth;
+			const read = () => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+			const first = read();
+			const middle = 4 * (Math.round(at.y * ratio) * c.width + Math.round(at.x * ratio));
+			const colour = [0, 1, 2].map((k) => first[middle + k]!);
+			const closer = () => (c as unknown as { __zoom: { k: number } }).__zoom.k;
+			const k = closer();
+			/**
+			 * How much of the area's rim has the edge next to it, with nothing pale between. Only south of its
+			 * middle: Armenia, north of it, has dots of the same colour.
+			 */
+			const share = (data: Uint8ClampedArray) => {
+				const own = (i: number) => [0, 1, 2].every((k) => Math.abs(data[i + k]! - colour[k]!) < 12);
+				let [all, good] = [0, 0];
+				const from = Math.round((gulf.y + ((at.y - gulf.y) * closer()) / k) * ratio);
+				for (let y = Math.max(8, from); y < c.height - 8; y++)
+					for (let x = 8; x < c.width - 8; x++) {
+						const i = 4 * (y * c.width + x);
+						if (!own(i)) continue;
+						for (const step of [4, -4, 4 * c.width, -4 * c.width]) {
+							// Not a hair's breadth of something else within it.
+							if (own(i + step) || own(i + 2 * step) || own(i + 3 * step)) continue;
+							all++;
+							for (let n = 1; n <= 7; n++) {
+								const [r, g, b] = [0, 1, 2].map((k) => data[i + n * step + k]!);
+								if (r! > 200 && g! > 160 && b! < 90) {
+									good++;
+									break;
+								}
+								if (Math.min(r!, g!, b!) > 105) break;
+							}
+						}
+					}
+				return all > 100 ? good / all : 0;
+			};
+			const shares = [share(first)];
+			const { left, top } = c.getBoundingClientRect();
+			const [clientX, clientY] = [left + gulf.x, top + gulf.y];
+			for (let i = 0; i < 24; i++) {
+				c.dispatchEvent(
+					new WheelEvent('wheel', { deltaY: -50, clientX, clientY, cancelable: true })
+				);
+				await new Promise(requestAnimationFrame);
+				await new Promise((done) => setTimeout(done));
+				if (i % 4 === 3) shares.push(share(read()));
+			}
+			return shares;
+		},
+		{ at, gulf }
+	);
+	// Not all of it: at its corners, and in its narrowest inlets, there is none straight across.
+	for (const share of shares) expect(share).toBeGreaterThan(0.65);
 });
 
 test('the map turns as a globe, and remembers its projection', async ({ page }) => {

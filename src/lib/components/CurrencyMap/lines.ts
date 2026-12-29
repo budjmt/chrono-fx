@@ -10,6 +10,7 @@ import { levelFor, type Box, type Shape } from './borders.js';
 import { bandOf, isDot, near, onScreen } from './draw.js';
 import { tilesOf } from './pieces.js';
 import { DATE_LINE, MERCATOR_EDGE, projectionAhead } from './projections.js';
+import { createRim, islandsIn, type Islands } from './rim.js';
 import { vector, type Vector } from './sphere.js';
 import { dashesAt } from './spots.js';
 import type { Look } from './tiles.js';
@@ -27,7 +28,7 @@ const PACE = 4;
 
 const VERTEX = `attribute vec4 one, two; attribute vec2 corner;
 uniform bool globe, fan; uniform mat3 turn; uniform vec2 size, origin, pivot; uniform float scale, wide, ratio;
-varying vec4 on; varying vec2 along, ahead;
+varying vec4 on; varying vec2 along;
 void main() {
 	vec3 a = one.xyz, b = two.xyz;
 	vec2 s = vec2(one.w, two.w);
@@ -62,17 +63,14 @@ void main() {
 		at = p + way * x + vec2(-way.y, way.x) * y;
 		on = vec4(x, y, far, far > 0. ? (s.y - s.x) / far : 0.);
 		along = s;
-		ahead = way;
 	}
 	gl_Position = vec4(at * vec2(2., -2.) / size + vec2(-1., 1.), 0., 1.);
 }`;
 const FRAGMENT = `precision highp float;
-uniform highp float wide, ratio; uniform vec4 colour; uniform vec2 dash; uniform bool firm, beside; uniform float off;
-uniform vec2 size; uniform sampler2D own;
-varying vec4 on; varying vec2 along, ahead;
-/** Whether a place is in the chosen area: so many CSS pixels right of this one, and down. */
-float inOwn(vec2 by) { return texture2D(own, (gl_FragCoord.xy / ratio + vec2(by.x, -by.y)) / size).r; }
+uniform highp float wide, ratio; uniform vec4 colour; uniform vec2 dash; uniform bool plain;
+varying vec4 on; varying vec2 along;
 void main() {
+	if (plain) { gl_FragColor = colour; return; }
 	float x = clamp(on.x, 0., on.z);
 	float cover = clamp((wide / 2. - length(vec2(on.x - x, on.y))) * ratio + .5, 0., 1.);
 	if (dash.x > 0.) {
@@ -84,27 +82,6 @@ void main() {
 		float d = gap ? max(inner, -edge) : min(-inner, edge);
 		cover *= clamp(d / max(on.w, 1e-9) * ratio + .5, 0., 1.);
 	}
-	if (beside) {
-		// Only where the nearest place on the line has the area next to it, and never in the area. At a
-		// corner it is on neither side of the one line or the other, but between them.
-		vec2 side = vec2(-ahead.y, ahead.x), there = ahead * (x - on.x) - side * on.y;
-		float next = max(inOwn(there), max(inOwn(there + side * 1.2), inOwn(there - side * 1.2)));
-		next = max(next, max(inOwn(there + (ahead + side) * .9), inOwn(there + (ahead - side) * .9)));
-		next = max(next, max(inOwn(there - (ahead + side) * .9), inOwn(there - (ahead - side) * .9)));
-		// Nor in a pixel next to it, which the border has: a coast's may be half a pixel off.
-		float h = .5 / ratio;
-		float touch = max(max(inOwn(vec2(h, h)), inOwn(vec2(-h, h))), max(inOwn(vec2(h, -h)), inOwn(vec2(-h, -h))));
-		cover *= step(.3, next) * (1. - min(1., 2. * touch));
-		// The bright line keeps so far off it: it showed through along a coast.
-		if (off > 0. && cover > 0.) {
-			float e = off * .7;
-			float close = max(max(inOwn(vec2(off, 0.)), inOwn(vec2(-off, 0.))), max(inOwn(vec2(0., off)), inOwn(vec2(0., -off))));
-			close = max(close, max(max(inOwn(vec2(e, e)), inOwn(vec2(-e, e))), max(inOwn(vec2(e, -e)), inOwn(vec2(-e, -e)))));
-			cover *= 1. - close;
-		}
-	}
-	// To mark where a line is, not to draw it.
-	if (firm && cover < .5) discard;
 	gl_FragColor = colour * cover;
 }`;
 
@@ -184,9 +161,11 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
+	const rim = createRim(gl);
+	if (!rim) return undefined;
 	const [one, two, corner] = ['one', 'two', 'corner'].map((n) => gl.getAttribLocation(program, n));
 	const uniform = Object.fromEntries(
-		'globe fan turn size origin pivot scale wide ratio colour dash firm beside own off'
+		'globe fan turn size origin pivot scale wide ratio colour dash plain'
 			.split(' ')
 			.map((name) => [name, gl.getUniformLocation(program, name)])
 	);
@@ -213,36 +192,7 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 	let kind: MapProjection | undefined;
 	let bytes = 0;
 	let frame = 0;
-	/** A picture of the chosen area's own land, as large as the screen: made when one is first chosen. */
-	let own:
-		| { size: string; picture: WebGLTexture; frame: WebGLFramebuffer; stencil: WebGLRenderbuffer }
-		| undefined;
-	const pictureOf = (width: number, height: number) => {
-		const size = `${width} ${height}`;
-		gl.activeTexture(gl.TEXTURE3);
-		if (own?.size === size) return own;
-		if (own) {
-			gl.deleteTexture(own.picture);
-			gl.deleteFramebuffer(own.frame);
-			gl.deleteRenderbuffer(own.stencil);
-		}
-		const picture = gl.createTexture();
-		gl.bindTexture(gl.TEXTURE_2D, picture);
-		for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER])
-			gl.texParameteri(gl.TEXTURE_2D, name, gl.LINEAR);
-		for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
-			gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-		const frame = gl.createFramebuffer();
-		const stencil = gl.createRenderbuffer();
-		gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
-		gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
-		gl.bindRenderbuffer(gl.RENDERBUFFER, stencil);
-		gl.renderbufferStorage(gl.RENDERBUFFER, gl.STENCIL_INDEX8, width, height);
-		gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.STENCIL_ATTACHMENT, gl.RENDERBUFFER, stencil);
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-		return (own = { size, picture, frame, stencil });
-	};
+	let islands = new Map<Shape, Map<number, Islands>>();
 	/** The level of detail that the coast was last drawn at. */
 	let shoreLevel = -1;
 	const drop = (l: Lines) => {
@@ -252,6 +202,9 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 	const clear = () => {
 		for (const levels of kept.values()) for (const l of levels.values()) drop(l);
 		kept = new Map();
+		for (const levels of islands.values())
+			for (const i of levels.values()) gl.deleteBuffer(i.buffer);
+		islands = new Map();
 	};
 
 	/** Draws all lines; true if some are coarser than they should be, for want of time. */
@@ -310,6 +263,25 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 			linesOf(s, (l) => s.outlineAt(l)?.geometry.coordinates.flat() ?? []);
 		const outlines = (shapes: Iterable<Shape>) =>
 			[...new Set(shapes)].filter((s) => inView(s, s.box)).map(outline);
+		/** A shape's islands, for how much of the chosen area's edge each has. */
+		const islandsOf = (s: Shape): Islands => {
+			let levels = islands.get(s);
+			if (!levels) islands.set(s, (levels = new Map()));
+			let found = levels.get(level);
+			if (!found) {
+				if (levels.size && performance.now() > until) {
+					coarse = true;
+					return [...levels.values()].at(-1)!;
+				}
+				const rings = s.outlineAt(level)?.geometry.coordinates.map(([outer]) => outer!) ?? [];
+				const data = islandsIn(look.kind, rings);
+				const buffer = gl.createBuffer();
+				gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+				gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+				levels.set(level, (found = { buffer, count: data.length / 7 }));
+			}
+			return found;
+		};
 		/** The coast in view at a level: undefined if there is no time to work it out. */
 		const coastAt = (l: number, wait: boolean): Lines[] | undefined => {
 			const { coast } = scene;
@@ -333,16 +305,16 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		gl.uniform2f(uniform.origin!, at.x, at.y);
 		gl.uniform1f(uniform.scale!, at.scale);
 		gl.uniform1f(uniform.ratio!, ratio);
-		gl.uniform1i(uniform.own!, 3);
-		gl.uniform1i(uniform.beside!, 0);
-		gl.uniform1i(uniform.firm!, 0);
-		gl.uniform1f(uniform.off!, 0);
+		gl.uniform1i(uniform.plain!, 0);
 		const ready = () => {
 			gl.enableVertexAttribArray(corner!);
 			gl.bindBuffer(gl.ARRAY_BUFFER, corners);
 			gl.vertexAttribPointer(corner!, 2, gl.BYTE, false, 0, 0);
 			gl.enableVertexAttribArray(one!);
 			gl.enableVertexAttribArray(two!);
+		};
+		const unready = () => {
+			for (const a of [one, two, corner]) gl.disableVertexAttribArray(a!);
 		};
 		ready();
 		const each = (all: Lines[], indices = strokes, of = 6) => {
@@ -368,31 +340,47 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		const { chosen } = scene;
 		const banded = !!chosen && inView(chosen, chosen.box);
 		if (banded) {
-			const { picture, frame } = pictureOf(gl.drawingBufferWidth, gl.drawingBufferHeight);
-			// It can't be read while it is drawn.
-			gl.bindTexture(gl.TEXTURE_2D, null);
-			gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
-			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+			rim.begin();
 			gl.enable(gl.STENCIL_TEST);
-			// What lies in it: every part of its outline makes a triangle with one place, and what an odd
-			// number of them cover is inside.
-			gl.colorMask(false, false, false, false);
-			gl.stencilFunc(gl.ALWAYS, 0, 1);
-			gl.stencilOp(gl.KEEP, gl.KEEP, gl.INVERT);
 			gl.uniform1i(uniform.fan!, 1);
+			gl.uniform1i(uniform.plain!, 1);
 			gl.uniform2f(uniform.pivot!, width / 2, height / 2);
-			each([outline(chosen)], fans, 3);
-			gl.colorMask(true, true, true, true);
+			/** Every part of an outline makes a triangle with one place: what an odd number of them cover is inside. */
+			const within = (all: Lines[], bit: number) => {
+				gl.colorMask(false, false, false, false);
+				gl.stencilMask(bit);
+				gl.stencilFunc(gl.ALWAYS, 0, bit);
+				gl.stencilOp(gl.KEEP, gl.KEEP, gl.INVERT);
+				each(all, fans, 3);
+				gl.colorMask(true, true, true, true);
+				gl.stencilMask(255);
+				gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+			};
+			within([outline(chosen)], 1);
+			unready();
 			// Of that, only the land: each source has a coast of its own.
 			gl.stencilFunc(gl.EQUAL, 1, 1);
-			gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-			for (const a of [one, two, corner]) gl.disableVertexAttribArray(a!);
 			drawLand();
-			gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-			gl.disable(gl.STENCIL_TEST);
-			gl.activeTexture(gl.TEXTURE3);
-			gl.bindTexture(gl.TEXTURE_2D, picture);
 			gl.useProgram(program);
+			ready();
+			// And its lakes: they have no edge.
+			const lakes = outlines(scene.lakes.filter((s) => s.meets(chosen.box)));
+			within(lakes, 2);
+			gl.stencilFunc(gl.EQUAL, 3, 3);
+			gl.uniform4f(uniform.colour!, 1, 1, 0, 1);
+			each(lakes, fans, 3);
+			unready();
+			gl.stencilFunc(gl.EQUAL, 1, 1);
+			const small = [chosen, ...scene.land.filter((s) => s.meets(chosen.box))]
+				.filter((s) => inView(s, s.box))
+				.map(islandsOf);
+			const largest = Math.sqrt(chosen.part);
+			rim.islands(small, { size: [width, height], at, ratio }, largest);
+			gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+			gl.enable(gl.BLEND);
+			gl.disable(gl.STENCIL_TEST);
+			gl.useProgram(program);
+			gl.uniform1i(uniform.plain!, 0);
 			ready();
 		}
 		gl.uniform1i(uniform.fan!, 0);
@@ -409,31 +397,22 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		line([linesOf(GRID, () => GRID.coordinates, true)], colours.grid, 0.5);
 		if (banded) {
 			// Under every border and coast, and beside its own land, of which it hides nothing.
-			const along = [outline(chosen), ...shore];
-			const band = bandOf(chosen, at.scale);
-			gl.uniform1i(uniform.beside!, 1);
-			gl.colorMask(false, false, false, false);
-			gl.stencilMask(4);
-			gl.stencilFunc(gl.ALWAYS, 4, 4);
-			gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
-			gl.uniform1i(uniform.firm!, 1);
-			line(along, colours.casing, band.casing);
-			gl.uniform1i(uniform.firm!, 0);
-			gl.colorMask(true, true, true, true);
-			gl.stencilMask(255);
-			gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-			line(along, colours.casing, band.casing);
-			gl.uniform1f(uniform.off!, band.gap / 2);
-			line(along, colours.chosen, band.chosen);
-			gl.uniform1f(uniform.off!, 0);
-			line(along, colours.casing, band.gap);
-			gl.uniform1i(uniform.beside!, 0);
+			unready();
+			rim.draw(bandOf(chosen, at.scale), ratio, {
+				casing: colour(colours.casing),
+				chosen: colour(colours.chosen)
+			});
+			gl.useProgram(program);
+			ready();
+			gl.enable(gl.STENCIL_TEST);
 		}
-		gl.stencilFunc(gl.EQUAL, 1, 1);
+		// Not the chosen area's own border and coast: a dark line of its edge is there.
+		gl.stencilFunc(gl.EQUAL, 1, 9);
 		line(outlines(scene.time), colours.time, 0.9);
-		gl.disable(gl.STENCIL_TEST);
+		gl.stencilFunc(gl.EQUAL, 0, 8);
 		const edge = scene.time.length ? colours.time : colours.grid;
 		line(shore, edge, 0.7);
+		gl.disable(gl.STENCIL_TEST);
 		line(outlines(scene.lakes), edge, 0.7);
 		if (!globe) line([linesOf(EDGE, () => EDGE.coordinates, true)], colours.grid, 1);
 		line(outlines(scene.today), colours.today, 1, true);
@@ -445,9 +424,7 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		line(disputed, colours.halo, 4);
 		gl.disable(gl.STENCIL_TEST);
 		line(disputed, colours.disputed, 2, true);
-		gl.disableVertexAttribArray(one!);
-		gl.disableVertexAttribArray(two!);
-		gl.disableVertexAttribArray(corner!);
+		unready();
 		if (bytes > MOST)
 			for (const [of, levels] of kept) {
 				for (const [l, lines] of levels)
