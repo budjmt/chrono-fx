@@ -4896,7 +4896,9 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
 - **Bodo `X-XBD`:** Tyukhteneva (2017), an article on the bodo itself. Its p. 132 has the _Ikh Tsaaz_ of 1640: a bodo is a horse, a cow or five sheep, and a camel is two. That is the
   entry's "five sheep", which had no source on the page.
 - **Yarkand pul `X-XYP`:** Klimeš (2004), pp. 111–121: struck from about 1700, 6.3–8.2 g, and exchanged by the Qing at two to the new cash in 1760–62.
-- **Uruguay's units `UYI` and `UYW`:** the laws that define them. Law 17.761 is of 2004 and gives the UI's value on 1 August 2003, but the entry begins in 2002, when the unit was already in use.
+- **Uruguay's units `UYI` and `UYW`:** the laws that define them. The UI began by Decree 210/002 of 12 June 2002, at 1 peso on 1 June 2002 (method corrected by Decree 233/002 of 24 June); Law 17.761 of 2004 "creates" it
+  again, at 1.2841 on 1 August 2003. That was no reset: the INE's daily series has 1.2839 on 31 July 2003 and 1.2841 the next day. Its averages for June–December 2002 (1.104764) and 2003
+  (1.274844) are the app's own.
 - **Modenese lira `X-ITC`:** Liganda says that the restored duchy struck no coins, and that the lira it decreed in February 1859 was never issued. This agrees with the entry's picture note. The
   value, by Noback, is that of the money of account.
 - **Tanga `X-XSH`:** more of Davidovich. UNESCO's address for the chapter now leads to its home page, so the citations go to the Internet Archive's copy, and "the third stage" is on p. 445, not 444.

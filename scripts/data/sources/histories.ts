@@ -12410,6 +12410,23 @@ export const HISTORIES: History[] = [
 	{
 		id: 'UYI',
 		excerpts: [
+			en(
+				read(
+					'Ministry of Economy and Finance of Uruguay, Sovereign Debt Management Unit, “CPI-linked”',
+					'https://www.mef.gub.uy/6383/12/areas/cpi-linked.html',
+					'The index was created with an initial value of 1.0 on June 1st 2002'
+				)
+			),
+			es(
+				read(
+					'Uruguay, Decreto N° 210/002 (12 June 2002), preamble and art. 1',
+					'https://www.impo.com.uy/bases/decretos/210-2002',
+					[
+						'se estima conveniente introducir una nueva unidad de cuenta basada en la variación pasada del IPC, que contribuya al lanzamiento de Títulos Valores indexados según el referido índice.',
+						'Créase la Unidad Indexada (UI) la que tendrá un valor de $ 1,oo (pesos uruguayos uno) el día 1º de junio de 2002.'
+					]
+				)
+			),
 			es(
 				read(
 					'Uruguay, Ley N° 17.761 (12 May 2004), arts. 1–2',
