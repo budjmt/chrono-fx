@@ -211,7 +211,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
-| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | open       |             |                                              |
+| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | claimed    | Claude Code |                                              |
 
 Next free ID: **R-174**.
 
@@ -7908,6 +7908,8 @@ On these two, a dated list of seizures and sales is sound and a map of holdings 
 **Second part reported 2026-12-28 by Claude Code:** the United Kingdom, Germany (Saxony) and El Salvador (same report).
 El Salvador's published wallets give a balance for any day since March 2024. Saxony's coins have a dated receipt and sale. The United Kingdom gives only "more than 61,000".
 All three add amounts for Bitcoin only. Still a dated list and not a map. Open: Bhutan, Kazakhstan, Finland, Bulgaria, Venezuela, Taiwan and the United Arab Emirates.
+
+**Claimed 2026-12-28 by Claude Code**, for the last part: those seven governments.
 
 - **Question:** how much BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT has each government held, and on what dates, by official records? Is there enough to show on a map over time?
 - **Why governments:** no public source places holders in general. Addresses carry no country, and the country figures found are surveys or models of crypto as a whole (the brief lists what was looked at).
