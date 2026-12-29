@@ -5504,3 +5504,15 @@ to the gold coin, and a cave inscription at Nasik recording money lent to a guil
 quoted passage was then searched for such words in the main languages quoted. Five were cut to the fact alone
 (`X-EGA`, `X-EGG`, `X-GPF`, `X-ING`, `X-MMS`). Three were kept, as the passage gives its reason: `X-CNB` (the prices
 follow), `X-SDM` (the confiscations follow) and `X-XOX` (the victims were choice ones).
+
+## The silk page (R-128, 2026-12-29)
+
+The user called it weak: it was seven clipped phrases. It now runs in order of time: Wei's edict of 221
+and the frauds that followed, boots sold for 20 bolts in the 5th century (all Peng 1994), the
+Tang's grain, coins and textiles and a soldier's accounts from a tomb at Turfan (Hansen and Wang 2013), the emperor's
+letter to the Uighur khan about 500,000 bolts owed for horses (808; Tan 2013, _Journal of Chinese Studies_ 57), Bai
+Juyi's charcoal-seller paid in silk (Waley 1918, public domain), and silk giving way to coins in eastern Japan.
+
+- **Not used as rates:** the horse for two bolts (before 673), the 40 or 50 bolts of the horse trade, which was a treaty
+  as much as a sale (Tan 2013, pp. 64–69), and Peng's _dou_ of rice for a bolt in the famine of about 627.
+- **Not found:** a picture of a bolt marked as tax. Wikimedia Commons' search was too busy to answer.

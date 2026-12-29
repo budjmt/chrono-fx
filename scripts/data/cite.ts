@@ -1359,6 +1359,12 @@ export const DOCS: Record<
 		text: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
 		html: true
 	},
+	'waley-170-poems': {
+		citation:
+			'Bai Juyi, “The Charcoal-Seller”, in Waley, A. (1918). A Hundred and Seventy Chinese Poems. London: Constable (Project Gutenberg)',
+		url: 'https://www.gutenberg.org/ebooks/42290',
+		text: 'https://www.gutenberg.org/cache/epub/42290/pg42290.txt'
+	},
 	// Papadopoli, Le monete di Venezia, vol. 1 (1893), Project Gutenberg #30164: the appendix's table of the
 	// ducat's value in lire (R-077).
 	// R-153: the zecchino in Venetian lire at dated points, 1472–1797.

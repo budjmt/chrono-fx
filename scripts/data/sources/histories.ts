@@ -40,7 +40,7 @@ import {
 	PELTRY_MONEY,
 	SUGAR_AS_MONEY
 } from './american-goods-more.js';
-import { HANSEN_WANG } from './rice-silk.js';
+import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { LIVESTOCK_HISTORIES } from './livestock.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
@@ -2468,33 +2468,63 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-XSK',
+		// In order of time: the edict of 221, silk in daily dealings, the Tang's three
+		// moneys, a soldier's accounts, the horse trade, the poem, and Japan.
 		excerpts: [
 			en(
-				read(
-					'Book of Jin, chapter 26, on food and money (Chinese Text Project; its translation)',
-					'https://ctext.org/wiki.pl?chapter=410471&if=gb',
-					'ordered that people conduct trade using grain and silk'
-				)
-			),
-			en(
 				book('peng-1994', 209, [
-					'The people "watered grain to make profit, and made thin silk for use in the market.',
-					'Watering grain and thinning out silk greatly reduced this use value, and so the rationale for their use as money no longer existed.'
+					'In huangchu 2, Emperor Wen of Wei abolished the Five-grainer coin, causing the masses to use grain and silk for exchange.',
+					'fraud had gradually increased among the people. They competed in watering grain to gain profit, and making silk thin',
+					'Though strict punishments were enforced, these practices could not be eliminated.'
 				])
 			),
 			en(
-				book('peng-1994', 212, [
-					'bronze cash were most commonly employed in the political centers.',
-					'Remote frontier regions did not use coins at all.'
+				book('peng-1994', 211, [
+					'someone gave Rou several hundred boots, and Rou gave them to his son Shanming to sell in the market. Someone bought them from Rou for 20 bolts of plain thick silk. A merchant realized this was cheap, and offered Rou 30 bolts. Shanming wanted to accept this offer, but Rou said',
+					'A man’s word is his bond. How can you let profit move your heart!',
+					'He gave them to the first man.'
 				])
 			),
 			en(
-				HANSEN_WANG(
-					155,
-					'a complex financial system that recognised grain, coins and textiles as money'
+				HANSEN_WANG(155, [
+					'the government of China, governing an empire of some 60 million people during the Tang dynasty (618–907), implemented a complex financial system that recognised grain, coins and textiles as money.',
+					'for most of the dynasty’s history, coins constituted only a tenth of the money supply.'
+				])
+			),
+			en(
+				HANSEN_WANG(156, [
+					'the dimensions of a bolt of silk held remarkably steady from the third to the tenth century: 56 cm wide and 12 m long',
+					'In certain situations involving large amounts of money, purchasers preferred bolts of cloth to coins since they were lighter and held their value better.'
+				])
+			),
+			en(
+				HANSEN_WANG(160, [
+					'The tomb of a militia soldier named Zuo Chongxi (d. 673) contains two sections of an account book listing expenses in coins and silk. Tang law prescribed that bolts of silk be used for larger transactions, such as purchases of slaves and animals, and the account book documents that Zuo Chongxi followed this practice when he bought a horse for two bolts and a sheep for one.',
+					'He used bolts of silk to buy commodities such as animal feed, rugs and husked millet but paid in coins for a vegetarian feast'
+				])
+			),
+			// The emperor's letter to the Uighur khan, 808, drafted by the poet Bai (Bo) Juyi.
+			en(
+				TAN_HORSES(66, [
+					'Bo’s “Yu Huihu kehan shu” 與迴鶻可汗書 (A Letter to the Uighurs Khan) that he composed on behalf of Xianzong in 808, indicates an exchange rate of twenty-five',
+					'the number of horses arrived and branded with our seals was 20,000. All together, they cost 500,000 bolts of silk. Due to floods and droughts in recent years, regrettably there have not been enough provisions for the army and the state. We have only managed to assemble 250,000 bolts at present'
+				])
+			),
+			en(
+				doc('waley-170-poems', [
+					'An old charcoal-seller Cutting wood and burning charcoal in the forests of the Southern Mountain.',
+					'A whole wagon of charcoal, More than a thousand pieces! If officials choose to take it away, the woodman may not complain. Half a piece of red silk and a single yard of damask, The Courtiers have tied to the oxen’s collar, as the price of a wagon of coal!'
+				])
+			),
+			en(
+				read(
+					'A history of money in Japan (course reader, University of Delaware)',
+					'https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf',
+					[
+						'eastern Japan—where until the twelfth and thirteenth centuries silk and cloth had circulated as currency—took to coins earlier than western Japan. Since “a bolt” is a unit of measure for silk or cloth, the saying from the time that “ten copper coins will get you a bolt,” suggests that silk and cloth were traded directly for coins.'
+					]
 				)
-			),
-			en(HANSEN_WANG(156, '56 cm wide and 12 m long'))
+			)
 		]
 	},
 	{

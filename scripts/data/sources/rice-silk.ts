@@ -63,6 +63,13 @@ export const TAN = (page: string, quote: string | string[]) =>
 		'https://www.cuhk.edu.hk/ics/journal/articles/v64p035.pdf',
 		quote
 	);
+/** On silk paid for the Uighurs' horses, with its poems and letters in translation. */
+export const TAN_HORSES = (page: number, quote: string | string[]) =>
+	read(
+		`Tan Mei Ah (2013). Exonerating the Horse Trade for the Shortage of Silk: Yuan Zhen’s “Yin Mountain Route”. Journal of Chinese Studies 57, p. ${page}`,
+		'https://www.cuhk.edu.hk/ics/journal/articles/v57p049.pdf',
+		quote
+	);
 export const HANSEN_WANG = (page: number, quote: string | string[]) =>
 	read(
 		`Hansen, V. and Wang, H. (2013). Introduction. Journal of the Royal Asiatic Society 23 (2), p. ${page}`,
