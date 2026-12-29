@@ -895,6 +895,11 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-NVD': ['RU'],
 	'X-XGZ': ['MM'],
 	'X-XKH': ['LK'],
+	'X-CNO': ['CN'],
+	'X-AFB': ['AF', 'TJ', 'UZ'],
+	'X-PKJ': ['PK'],
+	'X-INU': ['IN'],
+	'X-UAC': ['UA'],
 	'X-XYU': ['AF', 'TJ', 'UZ'],
 	'X-XMD': ['UZ', 'KG', 'KZ'],
 	'X-XBD': ['MN', 'CN'],
@@ -7586,6 +7591,30 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.52, y: 0.28, width: 0.45, height: 0.34 },
 		trim: false,
 		alt: 'A herd of horses in Mongolia; a horse or a cow counted as one bodo'
+	},
+	'X-CNO': {
+		file: 'Western Han Ban Liang, no rim, M-type Liang.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Bronze ban liang of the Western Han, with a square hole: 半兩, half an ounce'
+	},
+	'X-AFB': {
+		file: 'Silver tetradrachm of Euthydemus I as a young-man.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Silver tetradrachm of Euthydemus I of Bactria, about 230–200 BCE: his portrait'
+	},
+	'X-PKJ': {
+		file: 'Billon Jital of Khusrau Malik, ruler of the Ghaznavid empire, struck in Lahore.jpg',
+		shape: 'coin',
+		crop: { x: 0.09, y: 0.14, width: 0.81, height: 0.76 },
+		alt: 'Billon jital of Khusrau Malik, the last Ghaznavid, struck at Lahore, 1160–1186: his name'
+	},
+	'X-INU': {
+		file: 'Western Chalukyas of Kalyana King Somesvara I Trailokyamalla 1043-1068.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Gold coin of Someshvara I of the Western Chalukyas, 1043–1068: a temple'
 	},
 	'X-XSB': {
 		file: 'Martes zibellina (sable) fur skins.jpg',

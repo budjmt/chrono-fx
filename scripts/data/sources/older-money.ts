@@ -141,6 +141,90 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-CNO',
+		name: 'Ban liang',
+		aliases: ['banliang', 'half ounce', '半兩', '半两', 'cash', 'qian', 'Qin', 'Han', 'Lü'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Qin’s first coins, in 336 BCE, to the wu zhu of 118 BCE (X-CNW).
+		validFrom: -335,
+		validTo: -118,
+		kind: 'national'
+	},
+	{
+		id: 'X-AFB',
+		name: 'Bactrian drachm',
+		aliases: [
+			'drachm',
+			'tetradrachm',
+			'Bactria',
+			'Greco-Bactrian',
+			'Diodotus',
+			'Euthydemus',
+			'Demetrius',
+			'Eucratides'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From the kingdom’s first borders on the map to the Yuezhi conquest.
+		validFrom: -246,
+		validTo: -126,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-PKJ',
+		name: 'Lahore jital',
+		aliases: ['jital', 'Ghaznavid', 'Lahore', 'bull and horseman', 'billon'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// After Mahmud’s dirham, to the Ghurids’ conquest of Lahore.
+		validFrom: 1031,
+		validTo: 1186,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-INU',
+		name: 'Deccan gadyāṇa',
+		aliases: [
+			'gadyana',
+			'gadyāṇa',
+			'honnu',
+			'pagoda',
+			'varaha',
+			'Chalukya',
+			'Hoysala',
+			'Yadava',
+			'Seuna',
+			'Devagiri'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Jayasimha II’s coins to the last of the Hoysalas.
+		validFrom: 1015,
+		validTo: 1351,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
+		id: 'X-UAC',
+		name: 'Crimean akçe',
+		aliases: ['akçe', 'akce', 'Kefevi akçe', 'Caffa', 'Kaffa', 'Giray', 'Crimean Khanate', 'Tatar'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The khans’ first silver to the kuruş of 1774.
+		validFrom: 1441,
+		validTo: 1774,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XMD',
 		name: 'Masud Beg’s dirham',
 		aliases: [
@@ -679,6 +763,42 @@ const BUKHARAN: Point[] = [
 
 // ── The to-do list of the blank states (2026-12-28) ──────────────────────────
 export const LISTED = {
+	CNO: read(
+		'Wakae Kenzō 若江賢三, 秦律における爵価と贖刑の制度 (Ehime University, 2014), p. 9, on the Yuelu Academy’s Qin slips, vol. 2',
+		'https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf',
+		'１両が576銭であることが明らかとなった'
+	),
+	CNOh: read(
+		'Wakae Kenzō 若江賢三, 秦律における爵価と贖刑の制度 (Ehime University, 2014), p. 2',
+		'https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf',
+		'漢においては　１６両＝１斤＝１万銭　と制定されていたのである'
+	),
+	CNOs: read(
+		'The Suan shu shu 算數書, problem 17, in HPM 通訊 3(11)',
+		'https://hpmsociety.tw/wp-content/uploads/hpmletters/hpm3%2811%29.pdf',
+		'金賈（價）兩三百一十五錢'
+	),
+	AFB: wiki('Euthydemus I', [
+		"Euthydemus' gold and silver issues are all minted on the Attic weight standard with a tetradrachm of ca. 16.13 g"
+	]),
+	PKJ: read(
+		'Ancient Indian coin collection, “Bull & Horseman Jitals” (2018)',
+		'https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html',
+		'a 3.2 gram coin of about 18% silver'
+	),
+	INU: read(
+		'Lakdiva, “Coins of Marathas”, on the Deccan’s gold before them',
+		'https://lakdiva.net/nupam/maratha1.html',
+		['Weight: 3.72 gms', 'Weight: 3.88 gm', 'Weight: 3.8 gm']
+	),
+	INUh: wiki('Hoysala Kingdom', [
+		'Their gold coin was called Honnu or Gadyana and weighed 62 grains of gold.'
+	]),
+	XKHc: read(
+		'Lakdiva, “RajaRaja Chola – Kahavanu”',
+		'https://coins.lakdiva.org.lk/medievalindian/rajaraja_chola_kahavanu_au.html',
+		'The type found only in mainland with a crescent on top the four annulets on the right of obverse.'
+	),
 	XKH: read(
 		'Lakdiva, “Kahavanu”',
 		'https://coins.lakdiva.org.lk/medievalgold/kahavanu_omrs.html',
@@ -766,6 +886,101 @@ export const LISTED = {
 		'the compositional results showed a very high fineness (Ag > 97.5%)'
 	)
 };
+/** A liang of the Han catty, 245 g (Peng Xinwei 1994, p. xl); no weight of Qin's own is taken. */
+const LIANG = 245 / 16;
+const CNO_POINTS: Point[] = [
+	{
+		years: [-220, -206],
+		grams: LIANG / 576,
+		tier: 'D',
+		source: 'wakae-qin-gold',
+		how: 'One ban liang in Qin’s laws, which put a liang of gold (15.3 g, by the Han weight) at 576 coins: 0.027 g of gold (derived). It is the state’s own rate, for fines and rewards; what markets paid isn’t known.',
+		cites: [LISTED.CNO]
+	},
+	{
+		years: [-205, -185],
+		grams: 245 / 10_000,
+		low: 245 / 10_000,
+		high: LIANG / 315,
+		tier: 'D',
+		source: 'wakae-qin-gold',
+		how: 'One ban liang in the early Han’s laws, to Empress Lü: a catty of gold (245 g) at 10,000 coins: 0.0245 g (derived). An exercise in arithmetic buried about 186 BCE has a liang at 315 coins, or 0.049 g. Coins of very different weights were in use.',
+		cites: [LISTED.CNOh, LISTED.CNOs]
+	}
+];
+const AFB_POINTS: Point[] = [
+	{
+		years: [-229, -199],
+		grams: 16.13 / 4,
+		tier: 'D',
+		source: 'wiki-euthydemus',
+		how: 'One drachm under Euthydemus I: a quarter of a tetradrachm of about 16.13 g, counted as pure silver, as its fineness isn’t known: 4.03 g (derived).',
+		cites: [LISTED.AFB]
+	}
+];
+const PKJ_POINTS: Point[] = [
+	{
+		years: [1031, 1186],
+		grams: 3.2 * 0.18,
+		tier: 'E',
+		source: 'jitals-collector',
+		how: 'One jital of the later Ghaznavids: 3.2 g of about 18% silver: 0.58 g (derived), by a collector’s account that names no assay. The last ones held almost no silver.',
+		cites: [LISTED.PKJ]
+	}
+];
+const INU_POINTS: Point[] = [
+	{
+		years: [1015, 1351],
+		grams: 3.8,
+		tier: 'E',
+		source: 'lakdiva-deccan',
+		how: 'One gadyāṇa: coins of 3.72 g (Jayasimha II), 3.88 g (Someshvara I) and 3.8 g (the Yadava Ramachandra), and 62 grains, or 4.02 g, among the Hoysalas; taken as 3.8 g of pure gold, as the fineness isn’t known, so it may be too high.',
+		cites: [LISTED.INU, LISTED.INUh]
+	}
+];
+/** The Crimean akçe by the Ottoman one: how many of it went to one. */
+const PAMUK = (page: number, quote: string | string[]) => book('pamuk-2000', page, quote);
+const crimean = (
+	[from, to]: [Year, Year],
+	value: number,
+	tier: Tier,
+	how: string,
+	cite: Citation
+): AncientAnchor => {
+	CITES.push({ label: `OLDER X-UAC ${from}–${to}`, cite });
+	return {
+		alone: true,
+		value,
+		tier,
+		source: 'pamuk-2000',
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		note: `${how} ${citeText(cite)}`
+	};
+};
+const CRIMEA: AncientAnchor[] = [
+	crimean(
+		[1480, 1489],
+		2,
+		'D',
+		'Two Crimean akçes, called Kefevi, to one Ottoman akçe, in court records from Bursa.',
+		PAMUK(106, ['cite commercial transactions and debt in Kefevi', 'one Ottoman'])
+	),
+	crimean(
+		[1540, 1549],
+		2,
+		'E',
+		'Two Crimean akçes to one Ottoman akçe when the Ottoman state paid them out. It took them in at five to one, so in trade they may have been worth less.',
+		PAMUK(106, ['exchange rate of two Kefevi', 'payments made to the Ottoman treasury'])
+	),
+	crimean(
+		[1570, 1570],
+		9.5,
+		'D',
+		'Nine or ten Crimean akçes to one Ottoman akçe (the table is read this way, as the text has up to eleven to one).',
+		PAMUK(97, ['Exchange rates for Ottoman silver currencies', 'Crimean'])
+	)
+];
 const XKH_POINTS: Point[] = [
 	{
 		years: [853, 1017],
@@ -774,8 +989,8 @@ const XKH_POINTS: Point[] = [
 		high: 3.34,
 		tier: 'D',
 		source: 'lakdiva-kahavanu',
-		how: 'One kahavanu: about 4.45 g, one kalanda, of 33–75% gold: 1.5–3.3 g, or about 2.4 g (derived). The first kind was the finest and the last the basest; when each was struck isn’t known.',
-		cites: [LISTED.XKH]
+		how: 'One kahavanu: about 4.45 g, one kalanda, of 33–75% gold: 1.5–3.3 g, or about 2.4 g (derived). The first kind was the finest and the last the basest; when each was struck isn’t known. Two of the Chola king Rajaraja’s have 47–48%, or about 2 g.',
+		cites: [LISTED.XKH, LISTED.XKHc]
 	}
 ];
 const XYU_POINTS: Point[] = [
@@ -1151,6 +1366,11 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
 	{ id: 'X-XSH', hub: 'XAG', reach: 0, anchors: points('X-XSH', BUKHARAN) },
 	{ id: 'X-XKH', hub: 'XAU', reach: 0, anchors: points('X-XKH', XKH_POINTS) },
+	{ id: 'X-CNO', hub: 'XAU', reach: 0, anchors: points('X-CNO', CNO_POINTS) },
+	{ id: 'X-AFB', hub: 'XAG', reach: 0, anchors: points('X-AFB', AFB_POINTS) },
+	{ id: 'X-PKJ', hub: 'XAG', reach: 0, anchors: points('X-PKJ', PKJ_POINTS) },
+	{ id: 'X-INU', hub: 'XAU', reach: 0, anchors: points('X-INU', INU_POINTS) },
+	{ id: 'X-UAC', hub: 'X-OTA', reach: 0, anchors: CRIMEA },
 	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
@@ -1267,6 +1487,58 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Kahavanu',
 			'The obverse is a standing figure, head to the right, crowned in a dhoti (garment)'
 		)
+	],
+	[
+		'X-CNO',
+		read(
+			'Sima Qian, Shiji, ch. 6, on King Huiwen of Qin',
+			'https://zh.wikisource.org/wiki/史記/卷006',
+			'立二年，初行錢。'
+		),
+		read(
+			'Sima Qian, Shiji, ch. 30, the treatise on the balanced standard',
+			'https://zh.wikisource.org/wiki/史記/卷030',
+			[
+				'及至秦，中一國之幣為二等，黃金以溢名，為上幣；銅錢識曰半兩，重如其文，為下幣。',
+				'乃更鑄四銖錢，其文為「半兩」，令民縱得自鑄錢。'
+			]
+		)
+	],
+	[
+		'X-AFB',
+		wiki('Diodotus I', [
+			'As satrap, Diodotus continued to issue these coins, in the name of Antiochus II.',
+			'He minted an extensive coinage and administered a powerful and prosperous new kingdom.'
+		]),
+		LISTED.AFB
+	],
+	[
+		'X-PKJ',
+		read(LISTED.PKJ.citation, LISTED.PKJ.url, [
+			'The Ghaznavids used a 69% silver dirham weighing 2.9 grams from 997-1030',
+			'a 3.2 gram coin of about 18% silver, a very crude bull on one side, and the profession of faith on the other. As the dynasty collapsed, the silver content almost disappeared.'
+		])
+	],
+	[
+		'X-INU',
+		LISTED.INUh,
+		wiki('Western Chalukya Empire', [
+			'Lakkundi in Gadag district and Sudi in Dharwad district were the main mints'
+		]),
+		read(
+			LISTED.INU.citation,
+			LISTED.INU.url,
+			'The term Gadyana has been referred first in AD 733 and was continued to be referred in inscriptions of Rashtrakutas, Gangas and Eastern Chalukya dynasties of south India.'
+		)
+	],
+	[
+		'X-UAC',
+		PAMUK(105, 'The Crimean khans minted their own silver coins'),
+		PAMUK(106, [
+			'The basic coin and the leading unit of account in Crimea during the',
+			'content. However, the Crimean silver coinage fared better than the'
+		]),
+		PAMUK(185, 'The Khanate continued with its own')
 	],
 	[
 		'X-XYU',
@@ -1489,6 +1761,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 
 /** The languages of the passages above that aren't English, Wikipedia's aside. */
 export const OLDER_LANGUAGES: Record<string, string> = {
+	'X-CNO': 'zh',
 	'X-XSB': 'ru',
 	'X-XKS': 'ru',
 	'X-XOV': 'ru',

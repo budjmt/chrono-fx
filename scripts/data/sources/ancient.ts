@@ -3927,6 +3927,7 @@ export interface AncientSeries {
 		| 'X-CNW'
 		| 'X-ATT'
 		| 'X-JPR'
+		| 'X-OTA'
 		| 'X-PTR'
 		| 'X-FRR'
 		| 'INR'

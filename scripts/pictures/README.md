@@ -1111,6 +1111,8 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   It names nobody for Cahirciveen, which it dates to about 1900–1910.
 - **Cattle, horse, sheep, rice, silk and barley (X-XCT, X-XHO, X-XOV, X-XRI, X-XSK, X-XBL):** the good, and people buying or making it where a
   picture was found.
+- **States that struck their own coins (X-CNO, X-AFB, X-PKJ, X-INU):** all from Commons: a ban liang of the Western Han, a tetradrachm of Euthydemus I (the
+  drachm was a quarter of it) and a gold coin of Someshvara I, all CC BY-SA 3.0, and a jital of Khusrau Malik, CC0. No free picture was found of a Crimean akçe (X-UAC).
 - **Sable (X-XSB):** two skins, photographed about 1978 in Germany; the photographer put the picture in the public domain.
 - **Bodo (X-XBD):** horses and sheep in today's Mongolia. **Kazakh sheep (X-XKS):** fat-tailed sheep at a market in Uzbekistan.
 - **Uganda's cowries (X-UGC):** shells shown as money at the Igongo Cultural Centre. It is in Ankole, not Buganda, whose rates the app uses.

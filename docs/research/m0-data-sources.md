@@ -4763,6 +4763,40 @@ The Xiongnu, the Wusun, the Türks and the Yenisei Kyrgyz are drawn for the year
 
 **Blank states** rose from 26.4% to 26.9% of the map's area times years to 1885 (derived; those with a note count as blank).
 
+## Coins first (2026-12-29, R-175)
+
+States that struck their own coins, and were blank. The blank share of the map goes from 26.9% to 25.6%.
+
+**Five new currencies.**
+
+| Currency                | Years       | Value                                                                                       | Source                                                                                                                                                                                                                                                                            |
+| ----------------------- | ----------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ban liang `X-CNO`       | 336–119 BCE | 0.027 g of gold, 221–207 BCE; 0.0245 g, 206–186 BCE; D                                      | [Wakae 2014](https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf), pp. 2 and 9: 576 coins to a liang of gold in Qin's laws, 10,000 to a catty in the early Han's. The start is from [Shiji 6](https://zh.wikisource.org/wiki/史記/卷006): 立二年，初行錢 |
+| Bactrian drachm `X-AFB` | 247–127 BCE | 4.03 g of silver, 230–200 BCE; D                                                            | [Wikipedia, Euthydemus I](https://en.wikipedia.org/wiki/Euthydemus_I): a tetradrachm of about 16.13 g, counted as pure                                                                                                                                                            |
+| Lahore jital `X-PKJ`    | 1031–1186   | 0.58 g of silver; E                                                                         | [A collector](https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html): 3.2 g, about 18% silver, no assay named                                                                                                                                               |
+| Deccan gadyāṇa `X-INU`  | 1015–1351   | 3.8 g of gold; E                                                                            | [Lakdiva](https://lakdiva.net/nupam/maratha1.html): coins of 3.72, 3.8 and 3.88 g; [Wikipedia, Hoysala Kingdom](https://en.wikipedia.org/wiki/Hoysala_Kingdom): 62 grains. No fineness was found, so it may be too high                                                           |
+| Crimean akçe `X-UAC`    | 1441–1774   | 2 to the Ottoman akçe in the 1480s (D) and, as paid out, in the 1540s (E); 9–10 in 1570 (D) | Pamuk 2000, pp. 97, 105–106 and 185–186                                                                                                                                                                                                                                           |
+
+- **Ban liang:** solid under the empire and the Han, dotted in Qin before it, which had few coins and used cloth as well (Kakinuma 2014, in the report, section 9). An exercise in the Suan shu shu, buried about 186 BCE, has [315 coins to a liang](https://hpmsociety.tw/wp-content/uploads/hpmletters/hpm3%2811%29.pdf); it is the high end of the range. [Lin Yide](http://www.clegalhistory.org/upload/download/attach/20220303152327.pdf) quotes the Qin slip itself (金一朱直錢廿四, 24 to a zhu), but the site has no https address, so the app cites Wakae.
+- **Liang and catty:** Qin's are taken as the Han's (245 g; Peng, p. xl). Wakae says that the weights were the same.
+- **Crimea:** Pamuk's table 6.2 heads the row "Crimean akçe in akçes, 9–10". His text has as many as eleven to one Ottoman akçe, so it is read as so many Crimean ones to one. In 1441–1449 it is drawn on today's Crimea, as the map has the khanate from 1450. Its kuruş after 1774 isn't added.
+
+**Areas for money the app had, all dotted:**
+
+- **Chu, 475–224 BCE, gold (`XAU`).** Sheets stamped in squares, broken up and weighed at each exchange (Peng, pp. 73–74); 94–98% gold ([Henan Museum](https://www.chnmus.net/sitesources/hnbwy/page_pc/WeeklySelection/YingYuanGoldCurrency/list1.html)). Peng would have them made only after 241 BCE, as none had then been found in Hubei; the museum lists later finds there, at the old capital, and starts them before the Warring States. The start is that period's.
+- **Satavahanas, 125–196, the Western Satraps' drachm (`X-XWS`).** Gautamiputra Satakarni restruck Nahapana's coins (the Jogalthembi hoard, already cited), and his successors struck silver after the Satraps' pattern ([thesis, University of Washington](https://digital.lib.washington.edu/server/api/core/bitstreams/05bb1486-378e-4b3a-a7fd-dd471340f59b/content)). His dates are disputed; 125 is within the latest. Yajna Satakarni, whose reign Wikipedia ends in 196, is the last named as striking silver.
+- **Türgesh, 692–749, Chinese cash (`X-CNW`).** Kai yuan coins were used "widely as a means of circulation" in the Chu valley, and the khagans' own coins, from the early 8th century, were cast on their pattern ([Kamyshev 2002, summary](http://www.charm.ru/kamyshev.shtml)).
+- **Cholas, 985–1017, the gold kahavanu (`X-XKH`).** Rajaraja's own hold 47–48% gold at 4.3 g, and one type is found only on the mainland ([Lakdiva](https://coins.lakdiva.org.lk/medievalindian/rajaraja_chola_kahavanu_au.html)).
+
+**Notes, not drawn:** Zhao, Wei and Han cast spades, and Qi and Yan knives (Peng, p. xxvi). Nothing read gives them a value in silver or gold. The Satavahanas' lead and copper, 1–124 and 197–223, likewise.
+
+**Left blank:**
+
+- **Chagatai Khanate after 1370, and Moghulistan:** one silver tanga of Kashgar, 1450, is all that was found, in a search extract.
+- **Cholas after 1017:** a kasu of Rajendra's holds 28% gold ([Lakdiva](https://coins.lakdiva.org.lk/medievalindian/rajendra_chola_au.html)): one coin.
+- **Kakatiyas:** whose the coins are is disputed.
+- **To look for:** the fineness of the gadyāṇa and of Bactria's silver; an assay of the Lahore jital (Deyell is said to give about 25%); the Indo-Greeks' lighter drachm, about 2.4 g; prices in spades or knives.
+
 ## The to-do list of the blank states (2026-12-28, R-166)
 
 From [the report's section 15](incoming/2026-12-27-R-166-money-in-blank-states.md#15-to-do-what-is-ready-and-what-is-pending), whose sections give the evidence for every area. What carries a value was opened again through a page-fetching tool; most areas rest on what the report's author read, some of it search extracts only.

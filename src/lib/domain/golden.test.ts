@@ -6111,6 +6111,15 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 });
 
 describe('golden: old money for the map (R-166)', () => {
+	it('has the Crimean akçe by the Ottoman one', () => {
+		const at = (y: number) => run(1, 'X-OTA', y, 'X-UAC', y, 'cti');
+		near(amount(at(1485)), 2, 1e-6);
+		near(amount(at(1570)), 9.5, 1e-6);
+		expect(at(1485)).toMatchObject({ tier: 'D' });
+		expect(at(1545)).toMatchObject({ tier: 'E' });
+		expect(at(1650).ok).toBe(false);
+	});
+
 	it.each([
 		['X-XIS', -40, 'XAG', 9.6],
 		['X-XWS', 200, 'XAG', 1.914],
@@ -6126,6 +6135,11 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XMD', 1294, 'XAG', 1.68],
 		['X-XBD', 1571, 'XAG', 287],
 		['X-XSB', 1585, 'XAG', 16.3],
+		['X-CNO', -212, 'XAU', 0.026584],
+		['X-CNO', -195, 'XAU', 0.0245],
+		['X-AFB', -210, 'XAG', 4.0325],
+		['X-PKJ', 1100, 'XAG', 0.576],
+		['X-INU', 1050, 'XAU', 3.8],
 		['X-XKS', 1827, 'XAG', 31],
 		['X-XYP', 1728, 'XAG', 0.75],
 		['X-XDF', 1807, 'XAG', 6.06],
@@ -6146,8 +6160,8 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XMA', 850, 'XAG', 2.4]
 	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
 		const r = run(1, id, year, metal, year, 'cti');
-		// Three rest on a price that has to be guessed at, or was paid elsewhere
-		const tier = ['X-XKS', 'X-XBR', 'X-XSB'].includes(id) ? 'E' : 'D';
+		// These rest on a price that has to be guessed at or was paid elsewhere, or on a fineness that does
+		const tier = ['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU'].includes(id) ? 'E' : 'D';
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});

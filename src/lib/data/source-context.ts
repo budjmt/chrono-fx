@@ -4790,6 +4790,30 @@ export const CONTEXT: Record<
 		context:
 			'What a viss of ganza, the copper and lead money of Pegu, was worth to a Venetian merchant who was there in 1569. One man’s round figure, for one year.'
 	},
+	'wakae-qin-gold': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The rates at which the laws of Qin and the early Han turned sums in gold into coins, from bamboo slips of the third and second centuries BCE. They are official rates, and markets may have paid others.'
+	},
+	'wiki-euthydemus': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The usual weight of a king’s large silver coins, about 230–200 BCE. Their fineness isn’t given, so they are counted as pure silver.'
+	},
+	'jitals-collector': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A coin collector’s account of the silver in the later Ghaznavids’ coins. It names no assay, and one figure stands for 150 years.'
+	},
+	'lakdiva-deccan': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The weights of three gold coins of the Deccan in a collection. Their fineness isn’t given, so they are counted as pure gold, which may be too much.'
+	},
 	'lakdiva-kahavanu': {
 		group: 'fx',
 		tier: 'D',

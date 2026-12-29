@@ -3462,6 +3462,57 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html'
 		}
 	},
+	'wakae-qin-gold': {
+		id: 'wakae-qin-gold',
+		name: 'Wakae: gold and coins in the laws of Qin and the early Han',
+		url: 'https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: '若江賢三',
+			date: '2014',
+			title: '秦律における爵価と贖刑の制度',
+			detail: 'pp. 2 and 9',
+			publisher: 'Ehime University',
+			url: 'https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf'
+		}
+	},
+	'wiki-euthydemus': {
+		id: 'wiki-euthydemus',
+		name: 'Wikipedia — Euthydemus I (the weight of Bactria’s silver)',
+		url: 'https://en.wikipedia.org/wiki/Euthydemus_I',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Euthydemus I',
+			container: 'Wikipedia',
+			retrieved: '2026-12-29',
+			url: 'https://en.wikipedia.org/wiki/Euthydemus_I'
+		}
+	},
+	'jitals-collector': {
+		id: 'jitals-collector',
+		name: 'Ancient Indian coin collection: bull-and-horseman jitals',
+		url: 'https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Bull & Horseman Jitals',
+			date: '2018',
+			url: 'https://ancient-indian-coins.blogspot.com/2018/05/bull-horseman-jitals.html'
+		}
+	},
+	'lakdiva-deccan': {
+		id: 'lakdiva-deccan',
+		name: 'Lakdiva: gold coins of the Deccan',
+		url: 'https://lakdiva.net/nupam/maratha1.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Coins of Marathas',
+			url: 'https://lakdiva.net/nupam/maratha1.html'
+		}
+	},
 	'lakdiva-kahavanu': {
 		id: 'lakdiva-kahavanu',
 		name: 'Lakdiva: the gold in the kahavanu, by X-ray',

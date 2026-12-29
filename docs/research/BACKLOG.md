@@ -8013,12 +8013,14 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2026-12-29, the fourth round:** sable skins, a new good (`X-XSB`), for the Khanate of Sibir, 1429–1587, with Russian kopeks beside them from 1555; gold taxes in the Tibetan Empire in 708–709; and horses for the Tibetans, 960–999 ([evidence](m0-data-sources.md#sibir-and-tibet-again-2026-12-29-r-175)). Would strengthen it: a price in sable inside the khanate, and an account of its tribute before 1555.
 - **Done 2026-12-29, the fifth round:** a yearly tax in furs inside the Khanate of Sibir, now in its note; for the Kipchaks, a captive's ransom in horses, barter at Sudak, and the _Codex Cumanicus_, which has words for money but none found for a bride-price or fine ([evidence](m0-data-sources.md#the-kipchaks-and-furs-in-sibir-2026-12-29-r-175)). Would strengthen it: the old text of the tale of the Polovtsian; the Cuman laws of 1279; Giganov's word list of 1801 for squirrel as a coin.
 - **Done 2026-12-29, the sixth round:** what rested on inference was gone through ([evidence](m0-data-sources.md#what-rests-on-inference-2026-12-29-r-175)). Barley and horses are off the Tibetans of 850–999, and horses off the Kipchaks before 1103. The khan of Sibir's tax in sable now has the chronicle's own words. Rule for the next ones (the user): an inference needs specific evidence, not general knowledge.
+- **Done 2026-12-29, the seventh round, coins first:** the ban liang (`X-CNO`), Bactria's drachm (`X-AFB`), Lahore's jital (`X-PKJ`), the Deccan's gadyāṇa (`X-INU`) and the Crimean akçe (`X-UAC`); gold for Chu, the Satraps' drachm for the Satavahanas, Chinese cash for the Türgesh and the kahavanu for the Cholas; notes on the Warring States' spades and knives ([evidence](m0-data-sources.md#coins-first-2026-12-29-r-175)). Would strengthen it: assays of the jital, the gadyāṇa and Bactria's silver.
 - **Next, the largest first** (millions of km² times years, derived):
   - The _srang_ of the Tibetan Empire, 655–848, in place of gold and silk: it needs a value through goods, not metal, and Dotson's _Old Tibetan Annals_ for the laws.
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth.
   - Scythia, 650–224 BCE (377): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was used for.
-  - The Rouran, 402–422 and 515–554 (307); the Türgesh's own coins, 692–749 (216); the Kazakhs, 1468–1599 (288: Ibn Ruzbihan's _Mihman-nama_).
+  - The Rouran, 402–422 and 515–554 (307); the Kazakhs, 1468–1599 (288: Ibn Ruzbihan's _Mihman-nama_).
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
+  - More states with coins: the Rashtrakutas before 940 (181), the Chagatai Khanate after 1370 (156), Anurādhapura, the Chalukyas of Badami, the Indo-Greeks, the Kakatiyas; and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.

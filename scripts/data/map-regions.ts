@@ -694,6 +694,8 @@ export const ALSO: Record<
 	// Gold by weight ("The to-do list of the blank states" in docs/research/m0-data-sources.md)
 	XAU: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
+		// Stamped sheets, cut and weighed, beside small bronze coins
+		['h:Chu', -474, -223, true],
 		['h:Hunnic Empire', 430, 468, true],
 		// Sent to the Tang as a bride-gift about 640 and 702, and gathered as tax in 708–709; then silk (X-XSK)
 		['h:Tibetan Empire', 640, 799, true],
@@ -702,7 +704,12 @@ export const ALSO: Record<
 		['h:Scandinavian minor kingdoms', 500, 550, true]
 	],
 	'X-XIS': [['h:Indo-Scythians', -57, 20, true]],
-	'X-XWS': [['h:Western Satraps', 43, 409]],
+	'X-XWS': [
+		['h:Western Satraps', 43, 409],
+		// Gautamiputra Satakarni restruck theirs, and his successors to Yajna Satakarni struck the like, beside
+		// lead and copper. His years are disputed; this takes the latest dating
+		['h:Satavahana Dynasty', 125, 196, true]
+	],
 	'X-XLY': [['h:Achaemenid Empire', -545, -500, true]],
 	'X-INM': [
 		['h:Maratha Empire', 1718, 1819, true],
@@ -906,7 +913,30 @@ export const ALSO: Record<
 		['h:Kazakh Khanate', 1600, 1699, true]
 	],
 	// ── New currencies of the same to-do list ──
-	'X-XKH': [['h:Anurādhapura', 853, 1017, true]],
+	'X-XKH': [
+		['h:Anurādhapura', 853, 1017, true],
+		// Rajaraja I's own, of the same pattern, weight and gold; one type is found only on the mainland
+		['h:Chola Empire', 985, 1017, true]
+	],
+	// ── States that struck their own coins ("Coins first" in docs/research/m0-data-sources.md) ──
+	'X-CNO': [
+		// Few coins there before the empire, and cloth beside them
+		['h:Qin', -335, -218, true],
+		['h:Qin Dynasty', -217, -203],
+		['h:Han Dynasty', -205, -118]
+	],
+	'X-AFB': [['h:Greco-Bactrian Kingdom', -246, -126, true]],
+	'X-PKJ': [['h:Ghaznavid Empire', 1031, 1186, true]],
+	'X-INU': [
+		['h:Western Chalukya Empire', 1015, 1187, true],
+		['h:Hoysala Kingdom', 1111, 1351, true],
+		['h:Yadava Dynasty', 1188, 1311, true]
+	],
+	'X-UAC': [
+		// Before the khanate's borders are known
+		['r:UA-43', 1441, 1449, true],
+		['h:Crimean Khanate', 1450, 1774, true]
+	],
 	'X-XYU': [['h:Yuezhi', -126, 29, true]],
 	'X-XMD': [
 		// Before the khanate's borders are known
@@ -1031,6 +1061,8 @@ export const ALSO: Record<
 		// Chinese coins, Japan's money from the 12th century ("Known money in more states" there).
 		['h:Heian Japan', 1150, 1187, true],
 		['h:Kamakura Shogunate', 1188, 1332, true],
+		// The Tang's coins, and the khagans' own cast on their pattern
+		['h:Türgesh', 692, 749, true],
 		['h:Srivijaya', 750, 1293, true],
 		['h:Sultanate of Johor', 1529, 1826, true],
 		['h:Sultanate of Brunei', 1363, 1868, true],
@@ -1699,6 +1731,24 @@ export const NOT_THERE: { states: string[]; places: ShapeRef[] }[] = [
 	}
 ];
 
+const PENG_STATES = {
+	source: 'Peng Xinwei, A Monetary History of China, p. xxvi',
+	url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+};
+const SPADES = {
+	text: 'It cast bronze coins in the shape of spades. What they were worth in silver or gold isn’t known.',
+	...PENG_STATES
+};
+const KNIVES = {
+	text: 'It cast bronze coins in the shape of knives. What they were worth in silver or gold isn’t known.',
+	...PENG_STATES
+};
+const LEAD = {
+	text: 'Its coins were mainly of lead and copper. What they were worth isn’t known.',
+	source: 'Wikipedia, Satavahana dynasty',
+	url: 'https://en.wikipedia.org/wiki/Satavahana_dynasty'
+};
+
 /**
  * States in which no coin was struck, or none was in general use, with what is known of how people
  * paid: said when the state is pointed at (docs/spec.md §4.6, W2). Only where a source says so. A state
@@ -1725,6 +1775,16 @@ const NOGAI: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	// From the start of the Warring States, as Peng dates these coins
+	'h:Zhao': [{ from: -402, to: -225, ...SPADES }],
+	'h:Wei': [{ from: -402, to: -224, ...SPADES }],
+	'h:Han': [{ from: -402, to: -230, ...SPADES }],
+	'h:Qi': [{ from: -479, to: -220, ...KNIVES }],
+	'h:Yan': [{ from: -479, to: -222, ...KNIVES }],
+	'h:Satavahana Dynasty': [
+		{ from: 1, to: 124, ...LEAD },
+		{ from: 197, to: 223, ...LEAD }
+	],
 	'h:Indus Valley Civilization': [
 		{
 			from: -2999,
@@ -1886,6 +1946,11 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['r:IN-WB', 1344, 1533]
 	],
 	'X-XKH': [['t:LK', 853, null]],
+	'X-CNO': [['t:CN', -335, null]],
+	'X-AFB': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -246, null]),
+	'X-PKJ': [['t:PK', 1031, null]],
+	'X-INU': [['t:IN', 1015, null]],
+	'X-UAC': [['t:UA', 1441, null]],
 	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],

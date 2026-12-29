@@ -675,6 +675,28 @@ it('has gold, silk and gold again in Tibet, with none known between', () => {
 	expect(stateNoteAt(map, 'h:Tibetans', 950)).toBeDefined();
 });
 
+it('has the coins of states that struck their own', () => {
+	expect(refs('X-CNO', -336)).toEqual([]);
+	expect(refs('X-CNO', -335)).toEqual(['h:Qin']);
+	expect(rough('X-CNO', -335)).toBe(true);
+	expect(refs('X-CNO', -118)).toEqual(['h:Han Dynasty']);
+	expect(refs('X-CNW', -117)).toContain('h:Han Dynasty');
+	expect(refs('XAU', -300)).toContain('h:Chu');
+	expect(refs('X-AFB', -200)).toEqual(['h:Greco-Bactrian Kingdom']);
+	expect(refs('X-XWS', 124)).not.toContain('h:Satavahana Dynasty');
+	expect(refs('X-XWS', 125)).toContain('h:Satavahana Dynasty');
+	expect(refs('X-CNW', 720)).toContain('h:Türgesh');
+	expect(refs('X-XKH', 1000)).toContain('h:Chola Empire');
+	expect(refs('X-PKJ', 1150)).toEqual(['h:Ghaznavid Empire']);
+	expect(refs('X-INU', 1200)).toEqual(['h:Hoysala Kingdom', 'h:Yadava Dynasty']);
+	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
+	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
+	expect(stateNoteAt(map, 'h:Zhao', -300)?.text).toContain('spades');
+	expect(stateNoteAt(map, 'h:Qi', -300)?.text).toContain('knives');
+	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 100)?.text).toContain('lead');
+	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
+});
+
 it('has sable in Sibir, with Russian kopeks beside it from 1555', () => {
 	expect(refs('X-XSB', 1450)).toEqual(['h:Khanate of Sibir']);
 	expect(refs('X-XSB', 1587)).toEqual(['h:Khanate of Sibir']);
