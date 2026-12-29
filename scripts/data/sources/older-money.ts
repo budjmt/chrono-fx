@@ -11,6 +11,56 @@ import { TROY_OUNCE } from './bullion.js';
 
 export const OLDER_MONEY: Currency[] = [
 	{
+		id: 'X-KRC',
+		name: 'Korean hemp cloth (bolt)',
+		aliases: ['cloth', 'hemp', 'poye', 'pohwa', 'pil', 'Goguryeo', 'Baekje', 'Silla', 'Goryeo'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Taxes in cloth in Goguryeo (in or before the 240s), to the paper money planned in its place in 1391.
+		validFrom: 244,
+		validTo: 1391,
+		kind: 'national'
+	},
+	{
+		id: 'X-MMP',
+		name: 'Pyu silver coin',
+		aliases: ['Pyu', 'Funan', 'rising sun', 'srivatsa', 'Sri Ksetra', 'Halin', 'Oc Eo', 'Burma'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// “Appear to have begun circulating in the fifth century”; Nanzhao plundered the Pyu in 832.
+		validFrom: 500,
+		validTo: 832,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-YEH',
+		name: 'Himyarite silver coin',
+		aliases: ['Himyar', 'Raydan', 'Amdan Bayyin', 'quinarius', 'denarius', 'South Arabia', 'Yemen'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Raydan series, “early first to late second century CE”.
+		validFrom: 1,
+		validTo: 199,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-NGK',
+		name: 'Kanem and Bornu cotton strip (gabaga)',
+		aliases: ['gabaga', 'gábagá', 'gabag', 'dandi', 'cotton', 'cloth', 'Kanem', 'Bornu', 'Borno'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Al-Umari's account, 1337–38, to the map's last borders of Bornu.
+		validFrom: 1337,
+		validTo: 1885,
+		kind: 'national'
+	},
+	{
 		id: 'X-XIS',
 		name: 'Indo-Scythian tetradrachm',
 		aliases: ['tetradrachm', 'drachm', 'Azes', 'Saka', 'Indo-Scythian', 'Gandhara', 'Taxila'],
@@ -801,6 +851,39 @@ const BUKHARAN: Point[] = [
 
 // ── The to-do list of the blank states (2026-12-28) ──────────────────────────
 export const LISTED = {
+	KRC: read(
+		'高麗史, vol. 79, 食貨二, 貨幣 (1356)',
+		'https://zh.wikisource.org/wiki/高麗史/卷七十九',
+		'今銀一兩，其直八匹'
+	),
+	KRCb: read(
+		'高麗史, vol. 79, 食貨二, 貨幣 (1356)',
+		'https://zh.wikisource.org/wiki/高麗史/卷七十九',
+		'一銀甁，其重一斤，其直布百餘匹'
+	),
+	MMP: read(
+		'J. Guy (ed.), Lost Kingdoms: Hindu-Buddhist Sculpture of Early Southeast Asia (Metropolitan Museum of Art, 2014), pp. 88–89',
+		'https://resources.metmuseum.org/resources/metpublications/pdf/Lost_Kingdoms_Hindu_Buddhist_Sculpture_of_Early_Southeast_Asia.pdf',
+		'Pyu silver coins are remarkably consistent in weight, at about 9 grams'
+	),
+	YEHw: read(
+		'CoinWeek, “Ancient Coinage of Yemen”',
+		'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+		'The most common Himyarite coins are small (two to three grams) silver pieces, often cup-shaped'
+	),
+	YEHf: read(
+		'Kirfel, Kockelmann and Yule, “Non-destructive chemical analysis of Old South Arabian coins”, Archaeometry 53 (2011), p. 948',
+		'https://d-nb.info/1231947721/34',
+		'The mean silver content is lower than for the New Style Athenian Imitations (88.02% versus 99.7%)'
+	),
+	NGK: read(
+		'Barth, Travels and Discoveries in North and Central Africa, vol. 2 (1857), pp. 310–312',
+		'https://www.gutenberg.org/files/76317/76317-h/76317-h.htm',
+		[
+			'Eight cowries or kúngona are reckoned equal to one gábagá, and four gábagá, or two-and-thirty kúngona, to one rotl.',
+			'the dollar would suddenly fall as low as to five-and-forty or fifty rotls'
+		]
+	),
 	CNO: read(
 		'Wakae Kenzō 若江賢三, 秦律における爵価と贖刑の制度 (Ehime University, 2014), p. 9, on the Yuelu Academy’s Qin slips, vol. 2',
 		'https://ehime-u.repo.nii.ac.jp/record/2000381/files/AN10579404_2014_37-1.pdf',
@@ -953,6 +1036,63 @@ export const LISTED = {
 	)
 };
 /** A liang of the Han catty, 245 g (Peng Xinwei 1994, p. xl); no weight of Qin's own is taken. */
+/** The Korean liang, taken as China's of the time, about 40 g; sixteen to the catty. */
+const GORYEO_LIANG = 40;
+const KRC_POINTS: Point[] = [
+	{
+		years: [1101, 1330],
+		grams: (16 * GORYEO_LIANG) / 100,
+		tier: 'E',
+		source: 'goryeosa-money',
+		how: 'One bolt of hemp cloth: “a hundred bolts and more” to the silver bottle of one catty, about 640 g, as officials remembered it in 1356: 6.4 g or less (derived; the liang is taken as 40 g, as in China). The rate of each year isn’t known.',
+		cites: [LISTED.KRCb]
+	},
+	{
+		years: [1331, 1391],
+		grams: GORYEO_LIANG / 8,
+		tier: 'D',
+		source: 'goryeosa-money',
+		how: 'One bolt of hemp cloth: eight to the liang of silver in 1356, by the officials who advised the king on money: 5 g (derived; the liang is taken as 40 g, as in China).',
+		cites: [LISTED.KRC]
+	}
+];
+const MMP_POINTS: Point[] = [
+	{
+		years: [500, 832],
+		grams: 9,
+		tier: 'D',
+		source: 'met-lost-kingdoms',
+		how: 'One coin: about 9 g, counted as pure silver, as no assay was found. Finds at Halin and Oc Eo weigh up to a gram or two more or less.',
+		cites: [LISTED.MMP]
+	}
+];
+const YEH_POINTS: Point[] = [
+	{
+		years: [1, 199],
+		grams: 2.5 * 0.88,
+		low: 2 * 0.8,
+		high: 3 * 0.97,
+		tier: 'E',
+		source: 'kirfel-himyar',
+		how: 'One coin of the common size, 2 to 3 g, with the 88% silver found on average in tested coins: 2.2 g (derived). Many were smaller, and the last held much less silver.',
+		cites: [LISTED.YEHw, LISTED.YEHf]
+	}
+];
+CITES.push({ label: 'OLDER X-NGK 1851', cite: LISTED.NGK });
+const GABAGA: AncientAnchor[] = [
+	{
+		alone: true,
+		value: 270,
+		low: 180,
+		high: 400,
+		tier: 'D',
+		source: 'barth-bornu',
+		year: 1851,
+		span: 1,
+		note: `Four strips to the rotl of account, and 45 to 100 rotls to the Austrian dollar at Kukawa in 1851: 180 to 400 strips, taken as 270 (derived). ${citeText(LISTED.NGK)}`
+	}
+];
+
 const LIANG = 245 / 16;
 const CNO_POINTS: Point[] = [
 	{
@@ -1500,6 +1640,10 @@ const JAVA: Point[] = [
 ];
 
 export const OLDER_SERIES: AncientSeries[] = [
+	{ id: 'X-KRC', hub: 'XAG', reach: 0, anchors: points('X-KRC', KRC_POINTS) },
+	{ id: 'X-MMP', hub: 'XAG', reach: 0, anchors: points('X-MMP', MMP_POINTS) },
+	{ id: 'X-YEH', hub: 'XAG', reach: 0, anchors: points('X-YEH', YEH_POINTS) },
+	{ id: 'X-NGK', hub: 'X-ATT', reach: 0, anchors: GABAGA },
 	{ id: 'X-XIS', hub: 'XAG', reach: 0, anchors: points('X-XIS', AZES) },
 	{ id: 'X-XWS', hub: 'XAG', reach: 0, anchors: points('X-XWS', SATRAPS) },
 	{ id: 'X-XTT', hub: 'XAG', reach: 0, anchors: points('X-XTT', TANGA) },
@@ -1554,6 +1698,26 @@ const RAPSON = (page: string, leaf: string, quote: string[]) =>
 	);
 
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
+	[
+		'X-MMP',
+		wiki('Pyu city-states', [
+			'A notable feature of the Pyu states is the minting and use of silver coinage.',
+			'these coins date from the 5th century and were the model for most first millennium coinage in mainland Southeast Asia. The earliest type of these coins is not inscribed and depicts a conch on one side and a Srivatsa on the other. Many of the coins had a small hole along the perimeter, and may have also been used as amulets.'
+		]),
+		read(
+			'J. Guy (ed.), Lost Kingdoms (Metropolitan Museum of Art, 2014), pp. 88–89',
+			'https://resources.metmuseum.org/resources/metpublications/pdf/Lost_Kingdoms_Hindu_Buddhist_Sculpture_of_Early_Southeast_Asia.pdf',
+			'it is unclear whether they functioned as currency in the modern sense or, given their relative scarcity, as royally sanctioned bullion'
+		)
+	],
+	[
+		'X-YEH',
+		read(
+			'CoinWeek, “Ancient Coinage of Yemen”',
+			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+			'In the second century CE, most Himyarite coins bear a long-haired male head on each side'
+		)
+	],
 	[
 		'X-XWS',
 		// Checked on the page images. The inscriptions are of Ṛṣabhadatta, Nahapana's son-in-law.
@@ -1689,7 +1853,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		wiki('Kalachuris of Mahishmati', [
 			"Krishnaraja's coins have been found at several places from Rajasthan in north to Satara district in the south, and from Mumbai (Salsette) in the west to Amaravati district in the east.",
 			'These coins seem to have remained in circulation for nearly 150 years after his death, as evident from the 710-711 CE (Kalachuri year 461) Anjaneri copper plate inscription of Bhogashakti, which calls them "Krishnaraja-rupaka".'
-		])
+		]),
+		read(
+			'V. V. Mirashi, Corpus Inscriptionum Indicarum IV (1955), no. 31: the Anjaneri plates of 710–711',
+			'https://whatisindia.com/inscriptions/kalachuri-chedi/kalachuri-chedi-part1/incriptionsofthedynastyoftheharischandra2.html',
+			'The amount of taxes levied in each case is stated in Krishnarājarūpakas which were plainly the silver coins of the Kalachuri Emperor Krishnarāja.'
+		)
 	],
 	[
 		'X-XRN',

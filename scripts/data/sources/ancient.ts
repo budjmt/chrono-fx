@@ -1646,9 +1646,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: [],
 		region: 'africa',
-		// Ibn Battuta saw cowries as money at Mali and Gao in 1352–1353; still taken at Timbuktu and
+		// Al-Umari has them as money in Mali in 1337–38, and Ibn Battuta saw them at Mali and Gao in 1352–1353; still taken at Timbuktu and
 		// Jenne in the 19th century (Hogendorn and Johnson, Table 9.3, to 1902). Valued to 1850.
-		validFrom: 1352,
+		validFrom: 1337,
 		validTo: 1900,
 		kind: 'national',
 		metal: 'XAU',

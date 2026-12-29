@@ -4845,6 +4845,30 @@ export const CONTEXT: Record<
 		context:
 			'The fineness of Devagiri’s gold coins, tested at the Delhi mint and written down in 1318. It gives no weight for them, so the weight comes from a coin of the same line. For other centuries and kingdoms it is only a guide.'
 	},
+	'goryeosa-money': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What Korean officials said a bolt of cloth was worth in silver, when they advised the king on money in 1356. For earlier years it is what they remembered.'
+	},
+	'met-lost-kingdoms': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The usual weight of the Pyu cities’ coins. Their silver hasn’t been tested in the sources read, so they are counted as pure.'
+	},
+	'kirfel-himyar': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The silver found in a museum’s Himyarite coins, tested without damage. The weight is a typical one from another source, and coins varied a lot.'
+	},
+	'barth-bornu': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a traveller found at the market of Bornu’s capital in 1851. The rate of the dollar moved a lot, so the value is a middle one.'
+	},
 	'coinindia-indo-greek': {
 		group: 'fx',
 		tier: 'D',

@@ -132,16 +132,27 @@ describe('checkContinuity', () => {
 			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
 			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137)
 			// and Roman Egypt's drachma, valued by the denarius, 20–296 CE (R-138), and the Western Satraps drachm 43–409
-			// (R-166), so those are left out too.
+			// (R-166), and Himyar's silver 1–199 (R-175), so those are left out too.
 			expect(
 				checkContinuity(
-					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU'),
+					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU', 'X-YEH'),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 9–94']);
 			expect(
 				checkContinuity(
-					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XSN', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU'),
+					without(
+						'X-XWS',
+						'X-XRD',
+						'X-XPA',
+						'X-XSN',
+						'X-XTY',
+						'X-EGR',
+						'X-XNB',
+						'X-XBR',
+						'X-XYU',
+						'X-YEH'
+					),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 9–94']);
@@ -158,18 +169,19 @@ describe('checkContinuity', () => {
 						'X-EGR',
 						'X-XNB',
 						'X-XBR',
-						'X-XYU'
+						'X-XYU',
+						'X-YEH'
 					),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574. The nummus,
-			// a part of the solidus, and Krishnaraja's rupaka (550–711, R-175) are left out with them.
+			// a part of the solidus, Krishnaraja's rupaka (550–711) and the Pyu coin (500–832, R-175) are left out too.
 			expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
 			expect(
-				checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ'), history)
+				checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ', 'X-MMP'), history)
 			).toEqual(['continuity: no currency converts to today in 468–574']);
 			// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
 			// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal
@@ -177,7 +189,7 @@ describe('checkContinuity', () => {
 			// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
 			// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
 			// left out as well, and so are the Almoravid (1058–1147, R-130) and Almohad dinars (1147–1269, R-137)
-			// Iceland's homespun (930–1785, R-144), Hungary's denár (1095–1116, R-166),
+			// Iceland's homespun (930–1785, R-144), Korea's cloth (from 1101, R-175), Hungary's denár (1095–1116, R-166),
 			// and Lahore's jital (1031–1186) and the Deccan's gadyāṇa (1015–1351, R-175).
 			expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
@@ -201,7 +213,8 @@ describe('checkContinuity', () => {
 						'X-ISV',
 						'X-HUA',
 						'X-PKJ',
-						'X-INU'
+						'X-INU',
+						'X-KRC'
 					),
 					history
 				)

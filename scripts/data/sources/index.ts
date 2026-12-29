@@ -3526,6 +3526,54 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://srsarma.in/pdf/mybooks/The_Dravyapariksa_of_Thakkura_Pheru.pdf'
 		}
 	},
+	'goryeosa-money': {
+		id: 'goryeosa-money',
+		name: 'History of Goryeo (Goryeosa), on money: cloth and silver',
+		url: 'https://zh.wikisource.org/wiki/高麗史/卷七十九',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			title: '高麗史, vol. 79',
+			date: '1451',
+			url: 'https://zh.wikisource.org/wiki/高麗史/卷七十九'
+		}
+	},
+	'met-lost-kingdoms': {
+		id: 'met-lost-kingdoms',
+		name: 'Lost Kingdoms (Metropolitan Museum of Art): the weight of Pyu coins',
+		url: 'https://resources.metmuseum.org/resources/metpublications/pdf/Lost_Kingdoms_Hindu_Buddhist_Sculpture_of_Early_Southeast_Asia.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Lost Kingdoms: Hindu-Buddhist Sculpture of Early Southeast Asia',
+			date: '2014',
+			url: 'https://resources.metmuseum.org/resources/metpublications/pdf/Lost_Kingdoms_Hindu_Buddhist_Sculpture_of_Early_Southeast_Asia.pdf'
+		}
+	},
+	'kirfel-himyar': {
+		id: 'kirfel-himyar',
+		name: 'Kirfel, Kockelmann and Yule: the silver in Himyarite coins',
+		url: 'https://d-nb.info/1231947721/34',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Non-destructive chemical analysis of Old South Arabian coins',
+			date: '2011',
+			url: 'https://d-nb.info/1231947721/34'
+		}
+	},
+	'barth-bornu': {
+		id: 'barth-bornu',
+		name: 'Barth’s Travels, vol. 2: money at Kukawa in 1851',
+		url: 'https://www.gutenberg.org/files/76317/76317-h/76317-h.htm',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			title: 'Travels and Discoveries in North and Central Africa, vol. 2',
+			date: '1857',
+			url: 'https://www.gutenberg.org/files/76317/76317-h/76317-h.htm'
+		}
+	},
 	'coinindia-indo-greek': {
 		id: 'coinindia-indo-greek',
 		name: 'CoinIndia: the Indian standard of Indo-Greek silver',

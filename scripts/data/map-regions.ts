@@ -602,6 +602,8 @@ export const ALSO: Record<
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		['h:Ostrogothic Kingdom', 500, 560],
 		['h:Vandal Kingdom', 439, 533, true],
+		// Paid by the empire each year from 574, up to 200,000 a year; found in graves, with copies
+		['h:Avar Khaganate', 574, 626, true],
 		// The only coins there: the state struck none
 		['h:First Bulgarian Empire', 900, 1017, true],
 		['h:Visigothic Kingdom', 426, 583, true],
@@ -838,7 +840,12 @@ export const ALSO: Record<
 		// "Tiger tongues", ingots of the 16th to the 18th century
 		['h:Lan Xang', 1501, 1708, true],
 		// Weighed to the smallest units, by the History of the Song; and by the tael from China
-		['h:Chámpa', 960, 1279, true],
+		// From 1280 to Ma Huan’s account of 1433: “pale gold of seven parts in ten, or silver”
+		['h:Chámpa', 960, 1433, true],
+		// Fields sold, let and pledged for silver at Susa, under the Sukkalmahs
+		['h:Elam', -1899, -1599, true],
+		// Cut silver hoarded at Nush-i Jan, about 600 BCE
+		['h:Median Kingdom', -614, -550, true],
 		['h:Cambodia', 1440, 1594, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
@@ -931,6 +938,31 @@ export const ALSO: Record<
 	'X-PKJ': [['h:Ghaznavid Empire', 1031, 1186, true]],
 	// ── "The Deccan and Sri Lanka" in docs/research/m0-data-sources.md ──
 	'X-XIG': [['h:Indo-Greeks', -125, -77, true]],
+	// ── "The largest blanks" in docs/research/m0-data-sources.md ──
+	'X-KRC': [
+		// Taxes in cloth: from Okjeo by the 240s, and from every man in the 6th century
+		['h:Goguryeo (Gaogouli)', 244, 668, true],
+		['h:Baekje', 535, 660, true],
+		// Its market price in the capital in 654–661; the bolt’s size was set in 665
+		['h:Silla', 654, 681, true],
+		['h:Unified Silla', 682, 935, true],
+		// Beside rice; everyday money when coarse cloth was banned, until 1002
+		['h:Goryeo', 936, 1391, true],
+		// Under the Mongols, whose borders the map draws over it; silver bottles and cloth were its money
+		['t:KR', 1260, 1362, true],
+		['t:KP', 1260, 1362, true]
+	],
+	'X-MMP': [
+		['h:Pyu City-States', 500, 832, true],
+		// The “rising sun” coins of Oc Eo and Angkor Borei, whole and cut in wedges
+		['h:Funan', 500, 627, true]
+	],
+	'X-YEH': [['h:Himyarite Kingdom', 1, 199, true]],
+	'X-NGK': [
+		['h:Empire of Kanem', 1337, 1384, true],
+		// Taxes were taken in it in the 17th century; cowries came in about 1849
+		['h:Bornu Empire', 1385, 1885, true]
+	],
 	'X-INZ': [
 		// The Kalachuris' own, whose borders the map hasn't: coins found from Salsette to Satara
 		['r:IN-MH', 550, 609, true],
@@ -1103,7 +1135,8 @@ export const ALSO: Record<
 			'Southern Tang',
 			'Wuyue'
 		].map((state): [ShapeRef, Year, Year] => [`h:${state}`, 911, 979]),
-		['h:Liao Dynasty', 983, 1125, true],
+		// Old coins before the state’s own of 979–982, by the History of Liao
+		['h:Liao Dynasty', 911, 1125, true],
 		['h:Western Xia', 1053, 1226, true],
 		['h:Great Jin', 1126, 1235],
 		['h:Đại Việt', 1010, 1637, true],
@@ -1794,6 +1827,43 @@ const NOGAI: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	// "The largest blanks" there
+	'h:Kingdom of Dali': [
+		{
+			from: 947,
+			to: 1259,
+			text: 'Shells were the everyday money of Yunnan when the Mongols set up their government here in the 1270s. Whether they already were in this kingdom is disputed.',
+			source: 'Pelliot, Notes on Marco Polo',
+			url: 'https://dsr.nii.ac.jp/toyobunko/III-2-F-c-104/V-1/page/0560.html.en'
+		}
+	],
+	'h:Zhou Dynasty': [
+		{
+			from: -999,
+			to: -770,
+			text: 'Some bronze inscriptions give prices in strings of cowrie shells. What a string was worth in metal isn’t known.',
+			source: 'ChinaKnowledge, Currencies of the Zhou period',
+			url: 'https://web.archive.org/web/20240226014027/http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html'
+		}
+	],
+	'h:Assyria': [
+		{
+			from: -1349,
+			to: -1049,
+			text: 'Silver is seldom named in this period’s texts. Another metal, probably lead, usually took its place in payments and prices.',
+			source: 'Rosa, on money in the Middle Assyrian period (2011)',
+			url: 'https://www.rivisteweb.it/doi/10.1410/34283'
+		}
+	],
+	'h:Kazakh Khanate': [
+		{
+			from: 1468,
+			to: 1599,
+			text: 'In 1509 a traveller saw people of the steppe bring sheep, horses, camels and furs to the town of Sighnaq, to sell or exchange for the towns’ goods. No money of their own is known.',
+			source: 'Ibn Ruzbihan, Mihman-nama-yi Bukhara',
+			url: 'https://www.vostlit.info/Texts/rus7/Isfachani/text3.phtml'
+		}
+	],
 	// From the start of the Warring States, as Peng dates these coins
 	'h:Zhao': [{ from: -402, to: -225, ...SPADES }],
 	'h:Wei': [{ from: -402, to: -224, ...SPADES }],
@@ -1978,6 +2048,10 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-PKJ': [['t:PK', 1031, null]],
 	'X-XIG': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -125, null]),
 	'X-INZ': [['t:IN', 550, null]],
+	'X-KRC': (['KP', 'KR'] as const).map((c) => [`t:${c}`, 244, null]),
+	'X-MMP': [['t:MM', 500, null]],
+	'X-YEH': [['t:YE', 1, null]],
+	'X-NGK': (['NG', 'TD'] as const).map((c) => [`t:${c}`, 1337, null]),
 	'X-INU': [['t:IN', 1015, null]],
 	'X-UAC': [['t:UA', 1441, null]],
 	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),

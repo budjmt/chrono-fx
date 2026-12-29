@@ -698,6 +698,27 @@ it('has the coins of states that struck their own', () => {
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
 });
 
+it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold further out', () => {
+	expect(refs('X-KRC', 600)).toEqual(expect.arrayContaining(['h:Goguryeo (Gaogouli)', 'h:Baekje']));
+	expect(refs('X-KRC', 600)).not.toContain('t:KR');
+	expect(refs('X-KRC', 1300)).toEqual(expect.arrayContaining(['t:KP', 't:KR']));
+	expect(rough('X-KRC', 1300)).toBe(true);
+	expect(refs('X-MMP', 600)).toEqual(expect.arrayContaining(['h:Pyu City-States', 'h:Funan']));
+	expect(refs('X-MMP', 700)).toEqual(['h:Pyu City-States']);
+	expect(refs('X-YEH', 110)).toEqual(['h:Himyarite Kingdom']);
+	expect(refs('X-NGK', 1350)).toEqual(['h:Empire of Kanem']);
+	expect(refs('X-NGK', 1650)).toEqual(['h:Bornu Empire']);
+	expect(refs('X-MLC', 1340)).toEqual(['h:Mali Empire']);
+	expect(refs('X-XRS', 600)).toContain('h:Avar Khaganate');
+	expect(refs('X-XRS', 627)).not.toContain('h:Avar Khaganate');
+	expect(refs('X-CNW', 950)).toContain('h:Liao Dynasty');
+	expect(refs('XAG', -1700)).toContain('h:Elam');
+	expect(refs('XAG', -600)).toContain('h:Median Kingdom');
+	expect(refs('XAG', 1400)).toContain('h:Chámpa');
+	// Zhou Qufei, 1178, has shells there only as ornament (Pelliot)
+	expect(refs('X-CNB', 1100)).toEqual([]);
+});
+
 it('has coins in the Deccan, among the Indo-Greeks and in Sri Lanka', () => {
 	expect(refs('X-XIG', -100)).toEqual(['h:Indo-Greeks']);
 	expect(refs('X-INZ', 560)).toEqual(['r:IN-MH']);

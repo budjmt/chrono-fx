@@ -42,6 +42,46 @@ const JAPAN = (quote: string | string[]) =>
 const PLUTARCH = (quote: string | string[]) => doc('plutarch-publicola', quote);
 
 export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
+	// ── Cloth of Korea and Bornu ─────────────────────────────────────────────
+	'X-KRC': [
+		// Goguryeo, 6th century: five bolts from each person.
+		{
+			cite: read(
+				'隋書, vol. 81 (Goguryeo)',
+				'https://zh.wikisource.org/wiki/隋書/卷81',
+				'人稅布五匹，穀五石'
+			),
+			lang: 'zh'
+		},
+		en(
+			wiki('Goryeo coinage', [
+				'The government made many efforts to promote the use of coins instead of commodity money; in 997, Mokjong of Goryeo prohibited the monetary use of hemp cloth, which, at the time, was the most widely used currency for everyday transactions. However, because of opposition, including from the nobility, the government repealed the prohibition and shifted its policy in 1002: The distribution of the coins was stopped and the public was allowed to use any currency.',
+				'The ŭnbyŏng was widely used as a currency by the nobility, whereas grain and cloth were used by the common people.',
+				"Yuan paper money was abolished in 1356 with Goryeo's independence from the Yuan dynasty. Instead, silver currency and hemp cloth stamped with a government seal were used as currencies."
+			])
+		)
+	],
+	'X-NGK': [
+		// Al-Umari, 1337–38, on Kanem.
+		en(
+			read(
+				'Al-Umari, 14th century, in “A forgotten African empire: the history of medieval Kānem”, African History Extra',
+				'https://www.africanhistoryextra.com/p/a-forgotten-african-empire-the-history',
+				'Their currency is a cloth that they weave, called dandi. Every piece is ten cubits long. They make purchases with it from a quarter of a cubit upwards. They also use cowries, beads, copper in round pieces and coined silver as currency, but all valued in terms of that cloth.'
+			)
+		),
+		// 1851: a village market, then the capital's.
+		en(
+			read(
+				'Barth, Travels and Discoveries in North and Central Africa, vol. 2 (1857), pp. 212, 311',
+				'https://www.gutenberg.org/files/76317/76317-h/76317-h.htm',
+				[
+					'the people refused to accept shells (“kúngona” in Kanúri), of which we had still a small supply, and wanted gábagá, or cotton stripes, of which we had none.',
+					'nobody can deny that they are very useful for buying small articles, and infinitely more convenient than cotton strips.'
+				]
+			)
+		)
+	],
 	// ── Grain ────────────────────────────────────────────────────────────────
 	'X-XRI': [
 		en(
