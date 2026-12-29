@@ -8,6 +8,12 @@
  * currency-events-official.ts. Currencies left without one, and why, are in the task's report.
  */
 import { book, doc, wiki, type Citation } from './cite.js';
+import {
+	RUPIAH_COMMERCE_1963,
+	RUPIAH_COMMERCE_1964,
+	RUPIAH_DECREE_1963,
+	RUPIAH_DECREE_1964
+} from './sources/midcentury-fx.js';
 import type { OfficialEvent } from './currency-events-official.js';
 
 const b = (id: Parameters<typeof book>[0], page: number, ...quote: string[]) =>
@@ -1671,6 +1677,26 @@ const ASIA: OfficialEvent[] = [
 		asia(
 			'25 August 1959 -12 December 1965 hard peg, multiple rates; official rate 45 Indonesian rupiah = US$1'
 		)
+	),
+	on(
+		'X-IDP',
+		'1963-05-27',
+		'devaluation',
+		'A',
+		[315, 'USD'],
+		'Exporters and visitors now got 315 for a US dollar: 270 on top of the official 45, which stayed on paper.',
+		RUPIAH_DECREE_1963,
+		RUPIAH_COMMERCE_1963
+	),
+	on(
+		'X-IDP',
+		'1964-04-17',
+		'devaluation',
+		'B',
+		[520, 'USD'],
+		'Visitors now got 520 for a US dollar, up from 315. Trade was at 250, but exporters could sell certificates for a fifth of their dollars, which made about 520 too.',
+		RUPIAH_COMMERCE_1964,
+		RUPIAH_DECREE_1964
 	),
 	on(
 		'X-PHF',

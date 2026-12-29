@@ -10063,6 +10063,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/united-nations-statistical-yearbook_1955'
 		}
 	},
+	'us-commerce-rupiah': {
+		id: 'us-commerce-rupiah',
+		name: 'US Department of Commerce, International Commerce (1963–1964), on Indonesia’s exchange rates',
+		url: 'https://archive.org/details/sim_international-commerce_1964-05-25_70_21',
+		license: 'US government work, public domain',
+		ref: {
+			type: 'article',
+			author: 'US Department of Commerce',
+			date: '1964-05-25',
+			title: 'Indonesia revises trade, exchange rules, reimposes price controls',
+			detail: 'p. 20; and 24 June 1963, p. 22',
+			container: 'International Commerce',
+			url: 'https://archive.org/details/sim_international-commerce_1964-05-25_70_21'
+		}
+	},
 	'pl-official-fx': {
 		id: 'pl-official-fx',
 		name: 'Poland’s official złoty rate, 1946–1950: Federal Reserve, Review of Foreign Developments no. 37 (1946), and Narodowy Bank Polski, Obserwator Finansowy (March 2022)',

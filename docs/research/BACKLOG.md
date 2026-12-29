@@ -210,7 +210,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-170](#r-170) | Pennsylvania’s paper money below coin, 1781–89                                   | P3  | done       |             |                                              |
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
-| [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | open       |             |                                              |
+| [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-173**.
 
@@ -7887,4 +7887,7 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
   The dollar in West Irian and Riau was reckoned at the same 315 (R-171).
 - **Second lead (R-171, 2026-12-28):** the US Treasury reckoned the dollar at 45.00 old rupiah on 30 June 1962, 315.0 in 1963 and 516.9 in 1964 and 1965 ([table](https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-037ecb92058805a0e9d132ac54191604/pdf/GOVPUB-T63_100-037ecb92058805a0e9d132ac54191604.pdf), p. 3; [data](investigations/R-171-collector-sites/data/south-east-asia-indonesian-rupiah-1962-69.csv)).
   That supports 207 for 1963, and gives about 458 for 1964 if the change came on 17 April, a date only liganda has (derived: (107 × 315 + 259 × 516.9) / 366).
+- **Done 2026-12-28 by Claude Code:** 207 for 1963 and 460 for 1964, both still D ([data pass](m0-data-sources.md#indonesias-rupiah-in-196364-2026-12-28-r-172)). The decrees and the US Commerce Department give the rates by date and by transaction, and the IMF kept its own books at 315.
+  The rates came from Indonesia's decrees, not from Bank Indonesia.
+- **Left open:** the app's 1965 (1,062.5) is still Reinhart and Rogoff's: 250 to November, then December at the new rupiah's rate. The certificates' prices in 1965 would be needed to do better.
 - **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.

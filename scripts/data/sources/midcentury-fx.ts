@@ -19,6 +19,9 @@
  * rate private traders paid. The Penn World Table's 24.78 and 36.38 were the government's own rates.
  *
  * Ceylon 1948: the UN's table of exchange rates, from data the IMF supplied.
+ *
+ * Indonesia 1963–64 (R-172, 2026-12-28): what a visitor's dollar bought, and an exporter's brought in all, by
+ * days, instead of the official 45 that Reinhart and Rogoff keep to March 1964 and the 250 they have after it.
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
@@ -44,6 +47,49 @@ const IMF_1960 = book('imf-ar-1960', 129, [
 ]);
 
 const UN_CEYLON = book('un-syb-1955', 462, ['Ceylon (Rupee)', '30.22']);
+
+// ── Indonesia, 1963–64 ────────────────────────────────────────────────────────
+const commerce = (date: string, page: number, item: string, quote: string | string[]) =>
+	read(
+		`US Department of Commerce, International Commerce, ${date}, p. ${page}`,
+		`https://archive.org/details/sim_international-commerce_${item}`,
+		quote
+	);
+/** Exports (article 1) and services (article 2), from 27 May 1963 (article 7). */
+export const RUPIAH_DECREE_1963 = read(
+	'Indonesia, Peraturan Presiden no. 5 of 1963, articles 1, 2 and 7',
+	'https://pasal.id/peraturan/perpres/perpres-no-5-tahun-1963',
+	[
+		'270 Rupiah untuk satu US Dollar hasil f.o.b. dari ekspor',
+		'di samping nilai resmi (US $ 1. = Rp. 45, -)',
+		'Peraturan Presiden ini mulai berlaku pada tanggal 27 Mei 1963'
+	]
+);
+export const RUPIAH_DECREE_1964 = read(
+	'Indonesia, Peraturan Presiden no. 13 of 1964, articles 1, 2 and 6, and explanation',
+	'https://peraturan.bpk.go.id/Read/73359/Perpres%20No.13%20Tahun%201964.pdf',
+	[
+		'perangsang ekspor yang berjumlah 20 persen dari jumlah hasil f.o.b. ekspornya dalam valuta asing',
+		'Peraturan Presiden ini mulai berlaku pada tanggal 17 April 1964',
+		'nilai transaksi yang berlaku menurut peraturan sekarang, yakni Rp. 315,- per 1 US.$.'
+	]
+);
+export const RUPIAH_COMMERCE_1963 = commerce('24 June 1963', 22, '1963-06-24_69_25', [
+	'became effective on May 27',
+	'After deduction of the retensi, the effective exchange rate for exports is 315 rupiahs per U.S. dollar (the official rate plus an incentive of 270 rupiahs per U.S. dollar)'
+]);
+export const RUPIAH_COMMERCE_1964 = commerce('25 May 1964', 20, '1964-05-25_70_21', [
+	'receive rupiah for the f.o.b. value of his exports at the rate of 520 rupiah per U.S. dollar',
+	'A new hard currency buying rate of 520 rupiah per U.S. dollar also was established for short-stay visa holders, tourists, and diplomats. This compares to the former rate of 315 rupiah per U.S. dollar'
+]);
+const RUPIAH_TREASURY = read(
+	'US Treasury, Treasury Reporting Rates of Exchange as of March 31, 1964, Amendment no. 1',
+	'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac/pdf/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac.pdf',
+	'Effective April 23, 1964 the Rate of Exchange for Indonesia was changed from 314.6 to 516.9'
+);
+/** Days at 45, then 315 from 27 May 1963; days at 315, then 520 from 17 April 1964. */
+const RUPIAH_1963 = (146 * 45 + 219 * 315) / 365;
+const RUPIAH_1964 = (107 * 315 + 259 * 520) / 366;
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const times = (n: number, v: number): number[] => Array<number>(n).fill(v);
@@ -75,7 +121,7 @@ export interface MidcenturyRate {
 	id: CurrencyId;
 	year: number;
 	value: number;
-	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx';
+	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx' | 'us-commerce-rupiah';
 	tier: Tier;
 	note: string;
 }
@@ -127,6 +173,22 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		source: 'un-syb-1955-fx',
 		tier: 'B',
 		note: `The UN’s average for the year, 30.22 US cents a rupee. ${citeText(UN_CEYLON)}`
+	},
+	{
+		id: 'X-IDP',
+		year: 1963,
+		value: RUPIAH_1963,
+		source: 'us-commerce-rupiah',
+		tier: 'D',
+		note: `The average by days (derived): the official 45 to 26 May, then 315, as exporters and visitors were paid 270 rupiah on top of it for each dollar. The official rate stayed on paper. On the parallel market a dollar cost about 1,460. ${citeText(RUPIAH_DECREE_1963)}`
+	},
+	{
+		id: 'X-IDP',
+		year: 1964,
+		value: RUPIAH_1964,
+		source: 'us-commerce-rupiah',
+		tier: 'D',
+		note: `The average by days (derived): 315 to 16 April, then 520. That is what visitors and diplomats were paid for a dollar, and about what exporters made: 250, and certificates for a fifth of their dollars that sold at 1,350 at first. Importers of the most needed goods paid 250. On the parallel market a dollar cost about 3,000. ${citeText(RUPIAH_DECREE_1964)}`
 	}
 ];
 
@@ -136,5 +198,14 @@ export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-TWL 1946–49, the Taipei market', cite: LIN_MARKET },
 	{ label: 'TWD 1957–58, the government’s rate', cite: IMF_1958 },
 	{ label: 'TWD 1959–60, the government’s rate', cite: IMF_1960 },
-	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON }
+	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON },
+	{ label: 'X-IDP 1963, the decree', cite: RUPIAH_DECREE_1963 },
+	{ label: 'X-IDP 1963, 315 to the dollar', cite: RUPIAH_COMMERCE_1963 },
+	{ label: 'X-IDP 1964, the decree', cite: RUPIAH_DECREE_1964 },
+	{ label: 'X-IDP 1964, 520 to the dollar', cite: RUPIAH_COMMERCE_1964 },
+	{ label: 'X-IDP 1964, the US Treasury', cite: RUPIAH_TREASURY },
+	{
+		label: 'X-IDP 1964, the IMF’s own books at 315',
+		cite: book('imf-ar-1964', 152, ['Indonesian rupiah', '315.000'])
+	}
 ];
