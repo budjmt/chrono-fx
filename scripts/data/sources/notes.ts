@@ -604,7 +604,7 @@ const WARTIME_NOTES: Note[] = [
 	},
 	{
 		id: 'X-CNN',
-		text: 'There is no yearly rate to the dollar for 1942–45. The rate was set at 18 Japanese military yen to 100 yuan in March 1942 and stayed there while the yuan lost most of its value: by May 1944 wholesale prices had risen nearly elevenfold in Shanghai, and by a sixth in Tokyo by its official index (both derived). A conversion by way of the yen would put this yuan far too high.',
+		text: 'The rates for 1942–45 are worked out from what Swiss francs, dollars and gold fetched in Shanghai, not from the official rate. That was set at 18 Japanese military yen to 100 yuan in March 1942 and stayed there while the yuan lost most of its value: by May 1944 wholesale prices had risen nearly elevenfold in Shanghai, and by a sixth in Tokyo by its official index (both derived).',
 		cites: [TAKAGI('on 22 March, the new rate was set at ML¥18'), WHOLESALE]
 	},
 	{
