@@ -923,7 +923,8 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
-	// Tribute, to the khans and from them ("Sibir, and Tibet again" in docs/research/m0-data-sources.md)
+	// A tax to the khans, and tribute from them; not known as money ("Sibir, and Tibet again" and "The Kipchaks,
+	// and furs in Sibir" in docs/research/m0-data-sources.md)
 	'X-XSB': [['h:Khanate of Sibir', 1429, 1587, true]],
 	// Herds as payment, and a measure of price among the Nogais only, as far as is known ("The steppe in antiquity" and "The steppe after
 	// antiquity" there): sheep for all livestock where the texts name them, and horses where they name only
@@ -949,7 +950,8 @@ export const ALSO: Record<
 		['h:Eastern Göktürks', 587, 632, true],
 		// Ibn Fadlan was there in 922
 		['h:Oghuz Turks', 900, 1055, true],
-		// From when the chronicles of Rus first tell of them; horses offered in 1103 and given in the 1220s
+		// From when the chronicles of Rus first tell of them; horses offered in 1103, given in the 1220s, and a
+		// captive's ransom in a tale of about 1100. All to outsiders
 		['h:Kimek-Kipchak confederation', 1055, 1235, true],
 		['h:Cuman-Kipchak Confederation', 1056, 1065, true],
 		['h:Four Oirats', 1402, 1474, true],
@@ -1675,9 +1677,9 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
 	},
 	'X-XSB': {
-		text: 'Shown over the Khanate of Sibir, whose people paid tribute in sable and other furs. It isn’t known that they reckoned prices in them. Eastern coins and Russian kopeks were used at its capital.',
-		source: 'Naumenko and others (2019)',
-		url: 'https://www.sociostudies.org/journal/articles/2091073/'
+		text: 'Shown over the Khanate of Sibir, whose people paid the khan a yearly tax, mostly in furs. No account is known of furs as money among themselves. Eastern coins and Russian kopeks were used at its capital.',
+		source: 'Great Soviet Encyclopedia, “Сибирское ханство” (in Russian)',
+		url: 'https://www.booksite.ru/fulltext/1/001/008/101/862.htm'
 	}
 };
 

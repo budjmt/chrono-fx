@@ -4701,13 +4701,32 @@ The fourth round, asked for by the user: firmer ground for the weak ones of the 
 **Tibet:**
 
 - **Gold was paid inside the Empire too.** The Old Tibetan Annals for 708–709: "They gathered many gold taxes from the subjects" ('bangs la gser khral mang po bsdus: [Dotson 2009](https://austriaca.at/0xc1aa5572%200x00223ce8.pdf), p. 105). Dotson notes that "from" is his reading of _la_. This is a good deal better than the bride-gifts, which went to another court.
-- **Horses beside the barley, 960–999** (`X-XHO`, dotted). In the first years of the Song, Tibetans were among those from whom it got its horses (招馬唯吐蕃、回紇、党項…). It paid the frontier peoples in copper coin until 983, when officials said that they melted the coins down for vessels, and then in cloth, tea and other goods (先是，以銅錢給諸蕃馬直。八年，有司言戎人得錢，銷鑄為器，乃以布帛茶及他物易之: [_Song shi_ 198](<https://zh.wikisource.org/wiki/宋史_(維基文庫點校本)/卷198>)). So there is now an account of the 10th century itself, that coin was not used as money there. It is of the north-eastern border.
+- **Horses beside the barley, 960–999** (`X-XHO`, dotted). In the first years of the Song, Tibetans were among those from whom it got its horses (招馬唯吐蕃、回紇、党項…). It paid the frontier peoples in copper coin until 983, when officials said that they melted the coins down for vessels, and then in cloth, tea and other goods (先是，以銅錢給諸蕃馬直。八年，有司言戎人得錢，銷鑄為器，乃以布帛茶及他物易之: [_Song shi_ 198](<https://zh.wikisource.org/wiki/宋史_(維基文庫點校本)/卷198>)). So there is now an account of the 10th century itself, that these peoples, Tibetans among them, had no use for coin as coin. It is of the north-eastern border. It shows horses sold for goods, not horses as money.
 - **Barley, 850–999, is still an inference.** Nothing new was found for it. Taxes in the Empire were in barley, wheat, millet and peas (PT 1111, in [Dotson 2009](https://austriaca.at/0xc1aa5572%200x00223ce7.pdf), "Land and Taxation").
 - **The _srang_:** Takeuchi's guess that a _srang_ of _dmar_ was a string of 1,000 coins is confirmed as his (Dotson 2009, note 104, after Takeuchi 1995, p. 26).
 
 **The Kipchaks: nothing firmer.** Two more searches, for bride-prices, fines and taxes among them and among the Cumans in Hungary, found nothing. Golden's essay on the _Codex Cumanicus_ would not load. Next would be Berend's _At the Gate of Christendom_ on the Cuman laws of 1279, and the Codex's own word lists.
 
 **Blank states** fell from 27.1% to 26.4% of the map's area times years to 1885 (derived; those with a note count as blank).
+
+## The Kipchaks, and furs in Sibir (2026-12-29, R-175)
+
+The fifth round. The user asked whether sable was used inside Sibir as money or only as tribute, pointed to the _Codex Cumanicus_, and asked for more on the Kipchaks.
+
+**Sibir: a tax inside the khanate, but not known as money.**
+
+- **The tax:** most of the people were "black people" (_kara khalk_), who had to pay the khan a yearly _yasak_, "mostly in furs" (обязанные платить хану ежегодный ясак (главным образом пушниной): [Great Soviet Encyclopedia](https://www.booksite.ru/fulltext/1/001/008/101/862.htm); the [Soviet Historical Encyclopedia](https://geohyst.ru/node/2839) says the same). So furs were paid by the khan's own subjects, and not only by the peoples of the north and to Moscow. Neither work names its source, and both say furs, not sable.
+- **As money:** no account was found of furs paid between the khanate's people, or of prices in them. The note beside the map now says so.
+- **Squirrel, a lead not used:** a popular book ([wikireading](https://history.wikireading.ru/194512)) says that Siberia reckoned in squirrel skins from the oldest times, and that _tiyen_ is both "squirrel" and "kopek" in Siberian Tatar, by way of Giganov's dictionary. [Giganov 1804](https://archive.org/details/giganovislovarrossijskotatarskijspb9), pp. 36–37 and 242, has neither a squirrel nor a kopek where they should stand (its other pages were searched only by a poor text layer). Tatar does have the one word for both, but that is Kazan's and Bulgaria's history as much as Siberia's, and undated. Giganov's grammar and word list of 1801 were not seen.
+
+**The Kipchaks: more of the same kind, all with outsiders.** The years and the good are unchanged.
+
+- **A ransom in horses, about 1100:** in the tale of St Nicholas and the Polovtsian, a man of Kiev lets a captive go home to fetch his ransom, and he drives back one herd for his master and another for the church ([Petrov 2016](https://paleorosia.ru/wp-content/uploads/%D0%926-2016-16.-%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2.pdf), p. 301; he holds, p. 304, that its events are no later than the first quarter of the 12th century). [Golubovsky 1884](https://archive.org/details/pechenegitorkiipolovtsydonashestvijatat44), p. 85, takes from it that Polovtsians brought herds of horses for their freedom, as goods valued in Rus. It is a miracle tale, and its old text was not read: neither article quotes the word for horses. But it is of a common man, not a khan as in 1103.
+- **Barter at Sudak, before 1223:** Ibn al-Athir calls it the Kipchaks' city, where ships came with clothes, and bought and bartered them for slaves and for the fox, beaver and squirrel of their land (Golubovsky 1884, pp. 249–250, in Russian).
+- **No use for gold, 1253:** some days north of the Crimea, William of Rubruck "could find nothing to buy with gold and silver, but only with linen or other tissues", and people smelt his gold coins to see if they were copper ([Rockhill's translation](https://depts.washington.edu/silkroad/texts/rubruck.html)). It is the Kipchaks' old land, but he is writing of the Mongols who then ruled it, and after 1235.
+- **The _Codex Cumanicus_** ([Kuun 1880](https://archive.org/details/codexcumanicusbi00kuunuoft); [Grønbech 1942](https://archive.org/details/gronbech-k.-komanisches-worterbuch.-turkischer-wortindex-zu-codex-cumanicus.-kop) indexes its words). Its merchants' list has buying and selling, a broker, earnest money, payment (_tolamac_) and coin, and _acca_ is "money" (Kuun, pp. 91, 105–106); _alisturmac_ is "exchange" (p. 14). No word for a bride-price, a fine or a tax in animals was found, by searching a poor text layer. It was written about 1300, for Italian and German use, in towns that had the Golden Horde's silver, so it can't speak for the steppe before 1235.
+- **Read without result:** Pletneva 1958 and Golubovsky 1884, searched for bride-price, coin, exchange and ransom. Pletneva's bride-price is the Oghuz', from Ibn Fadlan.
+- **Not found:** the text of the Cuman laws of 1279, or Berend on them.
 
 ## The to-do list of the blank states (2026-12-28, R-166)
 
