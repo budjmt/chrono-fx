@@ -506,14 +506,165 @@ export const NOTES: Note[] = [
 	}
 ];
 
-export const NOTE_CITES = NOTES.map((n) =>
-	n.cites.map((cite) => ({ label: `NOTES.${n.id}`, cite }))
-).flat();
+/** R-174: why the currencies of Japan's wartime zone have no dollar rate in 1942–45. */
+const SCHULER = (quote: string) => doc('schuler-asia-2005', quote);
+const HUFF = (page: number, quote: string) => book('huff-2020', page, quote);
+const SET_RATES = HUFF(
+	112,
+	'To fund the war effort, Japan imposed administratively set exchange rates'
+);
+const YEN_PARITIES = SCHULER(
+	'when the rate was established at 1 Japanese yen = 1 military yen (China) = 1 Burmese rupee = 1 Javanese gulden = Malayan $1 = 1 Philippine peso = 1 Thai baht = 2 Japanese Oceanic shillings'
+);
+const YEN_PEGS = book(
+	'wong-2025',
+	68,
+	'the Japanese government maintained a fixed exchange rate (1:1)'
+);
+const WHOLESALE = book(
+	'wong-2025',
+	69,
+	'Monthly wholesale prices and inflation in Tokyo, Beijing and Shanghai'
+);
+const TAKAGI = (quote: string) =>
+	read(
+		'Takagi, S. (2025). Building a Potemkin village in occupied China: Japan’s wartime system of linked trade, 1939–43. The Economic History Review (Osaka University repository)',
+		'https://ir.library.osaka-u.ac.jp/repo/ouka/all/103457/EconHistRev.pdf',
+		quote
+	);
+const OUTLAWED = HUFF(
+	103,
+	'After the first year of occupation, Japanese administrations outlawed the use of pre-war currencies. Their mere possession was deemed criminal and led to draconian punishment'
+);
+const PEGGED = (what: string) =>
+	`There is no yearly rate to the dollar for 1942–45. Japan kept ${what} officially at one yen, and the yen has no dollar rate in those years, when Japan was at war with the United States.`;
+const OUTLAWED_NOTE = (what: string) =>
+	`There is no rate for 1942–44, during the Japanese occupation. After its first year the Japanese administration made it a crime to use or hold pre-war money such as ${what}.`;
+const WARTIME_NOTES: Note[] = [
+	{
+		id: 'JPY',
+		text: 'There is no yearly rate to the dollar for 1942–45, when Japan was at war with the United States. The yen’s rates with the currencies of Japan’s colonies, of the countries it occupied, and of Thailand and French Indochina were set by governments, so they were not market rates.',
+		cites: [
+			SCHULER(
+				'Taiwan, Korea, and Manchuria were also parts of the Japanese yen currency zone through their older pegs to the yen.'
+			),
+			YEN_PARITIES,
+			SET_RATES
+		]
+	},
+	{
+		id: 'X-TWY',
+		text: PEGGED('the yen of Taiwan, then under Japanese rule,'),
+		cites: [SCHULER('1 Taiwanese yen / Taiwan dollar or yuan = 1 Japanese yen')]
+	},
+	{
+		id: 'X-KRY',
+		text: PEGGED('the yen of Korea, then under Japanese rule,'),
+		cites: [SCHULER('1 Korean won = 1 Japanese yen')]
+	},
+	{
+		id: 'X-CNM',
+		text: PEGGED('the yuan of Manchukuo, the state it had set up in occupied Manchuria,'),
+		cites: [
+			SCHULER(
+				'The Manchukuo yen was pegged to the Japanese yen at 1 Manchukuo yen = 1 Japanese yen.'
+			),
+			SCHULER('established a puppet government of Manchuria, which they called Manchukuo')
+		]
+	},
+	{
+		id: 'X-CNJ',
+		text: PEGGED('the Mengjiang Bank’s yuan, issued in occupied Inner Mongolia,'),
+		cites: [
+			YEN_PEGS,
+			TAKAGI(
+				'the Inner Mongolia border region, for which it invented the name Mengkiang (Mengjiang)'
+			)
+		]
+	},
+	{
+		id: 'X-CNF',
+		text: 'There is no yearly rate to the dollar for 1942–45. Japan kept this yuan officially at one yen, and the yen has no dollar rate in those years. The official rate was too high: from December 1941 to May 1944 wholesale prices rose nearly fourfold in Beijing, and by a fifth in Tokyo by its official index (both derived).',
+		cites: [
+			YEN_PEGS,
+			TAKAGI('the overvaluation of the official rate fixed to the Japanese yen'),
+			WHOLESALE
+		]
+	},
+	{
+		id: 'X-CNN',
+		text: 'There is no yearly rate to the dollar for 1942–45. The rate was set at 18 Japanese military yen to 100 yuan in March 1942 and stayed there while the yuan lost most of its value: by May 1944 wholesale prices had risen nearly elevenfold in Shanghai, and by a sixth in Tokyo by its official index (both derived). A conversion by way of the yen would put this yuan far too high.',
+		cites: [TAKAGI('on 22 March, the new rate was set at ML¥18'), WHOLESALE]
+	},
+	{
+		id: 'THB',
+		text: 'There is no yearly rate to the dollar for 1942–45. Thailand was allied to Japan and had Japanese troops in the country. In 1942 the two governments agreed to lower the baht from about 1.56 yen to one yen, and the yen has no dollar rate in those years.',
+		cites: [
+			read(
+				'Foreign Relations of the United States, 1942, vol. I, document 808',
+				'https://history.state.gov/historicaldocuments/frus1942v01/d808',
+				'This mission negotiated and signed a Yen–Baht'
+			),
+			SCHULER('= 1.557 Japanese yen'),
+			SCHULER(
+				'and Thailand, though occupied by Japanese troops, did not have Japanese occupation currency'
+			)
+		]
+	},
+	{
+		id: 'X-ICP',
+		text: 'There is no yearly rate to the dollar for 1942–44. Indochina was under French colonial rule, with Japanese troops in the country. The piastre’s rate with the yen, about one to one, was fixed between the French colonial government and Japan, not by a market.',
+		cites: [
+			SCHULER('0.976 Indochinese piastre = 1 Japanese yen'),
+			HUFF(90, 'colonial government was in no position to resist demands from Tokyo')
+		]
+	},
+	{
+		id: 'X-MYD',
+		text: 'There is no rate for 1942–44, during the Japanese occupation. This dollar could not be changed into pounds. It soon went out of circulation: people hoarded it, trusting it more than the occupation’s notes, and after the first year the Japanese administration made it a crime to use or hold it. Those notes were officially equal to it, but fell quickly against it on the black market.',
+		cites: [
+			SCHULER('it was inconvertible into the pound sterling'),
+			SCHULER(
+				'Malayan dollars soon went out of circulation because they were hoarded as a more reliable store of value than Japanese military currency.'
+			),
+			OUTLAWED,
+			SCHULER(
+				'on the black market, the military dollar depreciated rapidly against the still-hoarded Malayan dollar'
+			)
+		]
+	},
+	{ id: 'X-SKD', text: OUTLAWED_NOTE('this dollar'), cites: [OUTLAWED] },
+	{ id: 'X-MYN', text: OUTLAWED_NOTE('this dollar'), cites: [OUTLAWED] },
+	{ id: 'X-MMR', text: OUTLAWED_NOTE('this rupee'), cites: [OUTLAWED] },
+	{
+		id: 'X-MMJ',
+		text: 'There is a rate only for 1942. Officially these notes stayed equal to the old Burmese rupee and to the yen, but the rates were set by the Japanese authorities, and no record of what the notes were worth in trade from 1943 has been found.',
+		cites: [
+			SCHULER('1 Japanese military rupee (= 1 Japanese yen) = 1 (Burmese) Indian rupee'),
+			SET_RATES
+		]
+	},
+	{
+		id: 'X-IDJ',
+		text: 'There is a rate only for 1942. Japan’s occupation authorities kept these notes officially equal to the old guilder and to the yen. On the black market they fell to a third or a quarter of the old guilder near the end of the war, but the sources disagree about the years before, so no yearly rate is given.',
+		cites: [
+			YEN_PARITIES,
+			SCHULER(
+				'Toward the end of the war, occupation currency fell to 3-4 occupation guilders per Javasche Bank-issued guilder.'
+			),
+			HUFF(103, 'the guilder continuously appreciated against Japanese-issued')
+		]
+	}
+];
+
+export const NOTE_CITES = [...NOTES, ...WARTIME_NOTES]
+	.map((n) => n.cites.map((cite) => ({ label: `NOTES.${n.id}`, cite })))
+	.flat();
 
 /** For the details file. */
 export function notesByCurrency(): Record<CurrencyId, CurrencyNote[]> {
 	const out: Record<CurrencyId, CurrencyNote[]> = {};
-	for (const n of NOTES)
+	for (const n of [...NOTES, ...WARTIME_NOTES])
 		(out[n.id] ??= []).push({
 			text: n.text,
 			// Two passages of one page are one source.

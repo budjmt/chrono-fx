@@ -5160,6 +5160,8 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 - **Kutch 1918–48** lies between the last rate found, 2.50, and the 3.79 at which the state reckoned: an order of magnitude.
 - **The paper kaime** isn't in the lira of 1856–61: see Pamuk (2000, p. 211), above.
 
+**Notes on the pages (R-128, 2026-12-29):** 15 currencies of Japan's wartime zone now say why they have no rate. In Schuler, "1 Indochinese piastre = 0.976 Japanese yen" (general text) is the reverse of his table for Indochina, "0.976 Indochinese piastre = 1 Japanese yen"; Huff's shares of GDP at wartime and 1937 rates (p. 90) favour the table. Wong's "1 yen equalled 18 CRB yuan" (p. 70) is reversed too: Takagi has 18 military yen to 100 yuan.
+
 **Still empty.** Nobody could change these into dollars:
 
 - **The yen, and money tied to it, 1942–45** (`JPY`, `X-TWY`, `X-KRY`, `X-CNM`, `X-CNJ`, `X-CNN`, `X-CNF`, `THB`): no rate to the dollar after 7 December 1941 (R-013). In 1943 Japan set parities among them, but "convertibility between any pair of currencies was restricted" ([Schuler, 2005](https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/asia.htm)).
