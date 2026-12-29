@@ -385,7 +385,7 @@ const PERSIA_1920 = read(
 /** January, February, March, June, August and November 1915. */
 const PERSIA_1915_QUOTES = [67, 54.5, 62, 59, 69, 57];
 /** June to December 1920, each month's average of the weekly tables (R-174-missing-rates/data). */
-const PERSIA_1920_MONTHS = [26.25, 28.125, 31.5, 29.375, 29.875, 30, 34.25];
+const PERSIA_1920_MONTHS = [26.25, 28.125, 31.5, 29.4, 29.875, 30, 34.25];
 const PERSIAN_YEARS: Record<number, number> = { 1915: 54, 1916: 40, 1917: 30, 1918: 27 };
 const PERSIA: CrossRate[] = (
 	[
