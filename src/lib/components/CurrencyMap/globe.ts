@@ -24,6 +24,8 @@ const OVER = 1;
  * few pixels hold a whole country, and were smeared over it.
  */
 const CLEAR = 1.1;
+/** And how far from it a tile that the picture shows needn't be drawn yet. */
+const PLAIN = 0.9;
 const RAD = Math.PI / 180;
 
 export interface GlobeTile extends Laid {
@@ -54,30 +56,128 @@ function cell(scale: number, key: string): Cell {
 }
 const middleOf = (c: Cell): [number, number] => [(c.west + c.east) / 2, (c.south + c.north) / 2];
 
+interface Lie {
+	key: string;
+	middle: Vector;
+	/** How far its corners are from that, in radians. */
+	size: number;
+	/** Its corners, the middles of its sides and its own. */
+	places: Vector[];
+}
+/** Where the tiles of the scales drawn of late lie: worked out for every frame, it took much of one. */
+const known = new Map<number, Map<string, Lie>>();
+function liesAt(scale: number): (key: string) => Lie {
+	const lies = known.get(scale) ?? new Map<string, Lie>();
+	// The last asked for goes last; the first is let go.
+	known.delete(scale);
+	known.set(scale, lies);
+	if (known.size > 4) known.delete(known.keys().next().value!);
+	return (key) => {
+		let lie = lies.get(key);
+		if (!lie) {
+			const c = cell(scale, key);
+			const { west, east, south, north } = c;
+			const middle = middleOf(c);
+			lie = {
+				key,
+				middle: vector(middle),
+				size: Math.max(...[south, north].map((lat) => geoDistance(middle, [west, lat]))),
+				places: [west, (west + east) / 2, east].flatMap((lon) =>
+					[south, (south + north) / 2, north].map((lat) => vector([lon, lat]))
+				)
+			};
+			lies.set(key, lie);
+		}
+		return lie;
+	};
+}
+
 /** The tiles within `radius` (in radians) of a place, the nearest first. */
-export function around(scale: number, at: [number, number], radius: number): string[] {
+export const around = (scale: number, at: [number, number], radius: number): string[] =>
+	liesAround(scale, at, radius).map((t) => t.key);
+function liesAround(scale: number, at: [number, number], radius: number): Lie[] {
 	const { bands, high } = band(scale, 0);
 	const reach = radius / RAD;
-	const out: { key: string; far: number }[] = [];
-	const first = Math.max(0, Math.floor((at[1] - reach + 90) / high));
-	const last = Math.min(bands - 1, Math.floor((at[1] + reach + 90) / high));
-	for (let i = first; i <= last; i++) {
+	const lieOf = liesAt(scale);
+	const from = vector(at);
+	const out: { lie: Lie; far: number }[] = [];
+	const lowest = Math.max(0, Math.floor((at[1] - reach + 90) / high));
+	const highest = Math.min(bands - 1, Math.floor((at[1] + reach + 90) / high));
+	for (let i = lowest; i <= highest; i++) {
 		const { pieces, wide, south, north } = band(scale, i);
 		const top = Math.max(Math.abs(south), Math.abs(north), Math.abs(at[1]) + reach);
 		const across = top < 89 ? reach / Math.cos(top * RAD) : 180;
-		const [from, to] =
+		const [first, last] =
 			across + wide >= 180
 				? [0, pieces - 1]
 				: [at[0] - across, at[0] + across].map((lon) => Math.floor((lon + 180) / wide));
-		for (let j = from!; j <= to!; j++) {
-			const c = cell(scale, `${i} ${((j % pieces) + pieces) % pieces}`);
-			const middle = middleOf(c);
-			const size = Math.max(...[c.south, c.north].map((lat) => geoDistance(middle, [c.west, lat])));
-			const far = geoDistance(middle, at);
-			if (far - size < radius) out.push({ key: c.key, far });
+		for (let j = first!; j <= last!; j++) {
+			const lie = lieOf(`${i} ${((j % pieces) + pieces) % pieces}`);
+			const far = Math.acos(Math.max(-1, Math.min(1, dot(lie.middle, from))));
+			if (far - lie.size < radius) out.push({ lie, far });
 		}
 	}
-	return out.sort((a, b) => a.far - b.far).map((t) => t.key);
+	return out.sort((a, b) => a.far - b.far).map((t) => t.lie);
+}
+
+type Screen = Pick<Look, 'width' | 'height'>;
+const across = ({ width, height }: Screen, scale: number) => {
+	const half = (Math.hypot(width, height) / 2 + 2) / scale;
+	return half < 1 ? Math.asin(half) : Math.PI / 2;
+};
+const frontOf = (near: Vector): [number, number] => [
+	Math.atan2(near[1], near[0]) / RAD,
+	Math.asin(near[2]) / RAD
+];
+/**
+ * The tiles at `scale` that a view shows some of, and those `more` tiles around it, the nearest first. Not all
+ * within the circle around the screen: of a wide one, half of that is above and below it.
+ */
+export function inSight(view: View, scale: number, look: Screen, more = 0): string[] {
+	const { near, right, up } = axes(view.turn);
+	const side = (SIDE * view.scale) / scale;
+	// Between the places looked at, a tile's sides bend outwards.
+	const margin = (more + 0.15) * side;
+	const radius = Math.min(Math.PI / 2, across(look, view.scale) + (more * SIDE) / scale);
+	const [k, left, top] = [view.scale, -margin, -margin];
+	const [end, bottom] = [look.width + margin, look.height + margin];
+	const seen = liesAround(scale, frontOf(near), radius).filter(({ places }) => {
+		// Not all of it past the same edge.
+		let [past, before, below, above] = [true, true, true, true];
+		for (const p of places) {
+			// Partly behind the globe.
+			if (dot(p, near) < 0.05) return true;
+			const [x, y] = [view.x + dot(p, right) * k, view.y - dot(p, up) * k];
+			if (x > left) before = false;
+			if (x < end) past = false;
+			if (y > top) above = false;
+			if (y < bottom) below = false;
+		}
+		return !(past || before || below || above);
+	});
+	return seen.map((t) => t.key);
+}
+/**
+ * The tiles that a picture of a view shows all of, but for those near the globe's edge, of which it has little.
+ * Taken for a circle as wide as the screen is high, most of a wide picture was drawn again in tiles, before
+ * what a pan had brought into view.
+ */
+export function within(view: View, look: Screen): string[] {
+	const { near, right, up } = axes(view.turn);
+	const radius = Math.min(PLAIN, across(look, view.scale));
+	const shown = liesAround(view.scale, frontOf(near), radius).filter(({ places }) =>
+		places.every((p) => {
+			const [x, y] = [view.x + dot(p, right) * view.scale, view.y - dot(p, up) * view.scale];
+			return (
+				dot(p, near) > Math.cos(PLAIN) &&
+				x > 5 &&
+				y > 5 &&
+				x < look.width - 5 &&
+				y < look.height - 5
+			);
+		})
+	);
+	return shown.map((t) => t.key);
 }
 
 /** The globe on the graphics chip, which draws its dots and bands too (`stage.ts`). */
@@ -136,28 +236,10 @@ export function globe(
 			}
 		return out;
 	};
-	const reach = (look: Look, scale: number) => {
-		const across = (Math.hypot(look.width, look.height) / 2 + 2) / scale;
-		return across < 1 ? Math.asin(across) : Math.PI / 2;
-	};
-	const front = (view: View): [number, number] => {
-		const { near } = axes(view.turn);
-		return [Math.atan2(near[1], near[0]) / RAD, Math.asin(near[2]) / RAD];
-	};
 	return {
 		clear: () => palette.clear(),
-		needed: (view, scale, look, more) =>
-			around(
-				scale,
-				front(view),
-				Math.min(Math.PI / 2, reach(look, view.scale) + (more * SIDE) / scale)
-			),
-		inside(view, look) {
-			const across = Math.min(look.width, look.height) / 2 / view.scale;
-			// Near the globe's edge a picture shows little of what is there.
-			const radius = Math.asin(Math.min(0.9, across)) - (1.5 * SIDE) / view.scale;
-			return radius > 0 ? around(view.scale, front(view), radius) : [];
-		},
+		needed: inSight,
+		inside: within,
 		shows(of, view, { width, height }) {
 			const [then, now] = [axes(of.turn), axes(view.turn)];
 			// Little of the globe's edge can be made out, and the whole world's tiles have that.
@@ -212,7 +294,7 @@ export function globe(
 		},
 		*picture(look, view) {
 			const seen = axes(view.turn);
-			const far = reach(look, view.scale);
+			const far = across(look, view.scale);
 			// Rings round the middle of the screen, closer together towards the globe's edge.
 			const rings = 24;
 			const corners = grid(rings, 96, (i, j) => {

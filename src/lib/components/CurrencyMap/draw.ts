@@ -373,6 +373,20 @@ function widthOf(ctx: CanvasRenderingContext2D, text: string): number {
 	return width;
 }
 
+/**
+ * Clears a canvas in two halves. Cleared at once, and with nothing to be seen drawn on it since, Chromium
+ * gives the graphics chip what was there before: tiles beyond the edge of the world had another's picture.
+ */
+export function clear(
+	ctx: Pick<CanvasRenderingContext2D, 'clearRect'>,
+	width: number,
+	height: number
+): void {
+	const half = Math.ceil(width / 2);
+	ctx.clearRect(0, 0, half, height);
+	ctx.clearRect(half, 0, width - half, height);
+}
+
 /** All of the map but what is drawn anew in every frame (`drawMarks`, `drawLabels`), at once. */
 export function draw(...of: Parameters<typeof drawing>): void {
 	const steps = drawing(...of);
@@ -459,7 +473,7 @@ export function* drawing(
 			yield;
 		}
 	ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-	ctx.clearRect(0, 0, width, height);
+	clear(ctx, width, height);
 	ctx.lineJoin = 'round';
 	// The land first, then everything of the year only where there is land, and the sea behind it all:
 	// each source of borders has a coast of its own, and the land would change shape with the year.
@@ -614,7 +628,7 @@ export function* drawing(
 	const m = mask?.ctx;
 	if (m) {
 		m.setTransform(mask.ratio, 0, 0, mask.ratio, 0, 0);
-		m.clearRect(0, 0, width, height);
+		clear(m, width, height);
 		// All of the land is in it, for the lines that aren't to leave that (`lines.ts`).
 		m.fillStyle = '#000';
 		m.fill(together(scene.land));

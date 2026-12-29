@@ -8,7 +8,7 @@ import { levelFor } from './borders.js';
 import { readied, type Colours, type Scene } from './draw.js';
 import type { Turn } from './turn.js';
 
-/** Pixels in a tile's worth of memory: this many tiles are kept at two pixels to a point, fewer at more. */
+/** This many tiles are kept at two pixels to a point, fewer at more, and more at fewer: as much memory. */
 const MOST = 80;
 /** The most pixels a whole screen is drawn with: a tablet's at two to a point. */
 const PIXELS = 4.2e6;
@@ -18,6 +18,7 @@ const PIXELS = 4.2e6;
  */
 export const sharpest = (width: number, height: number, has: number) =>
 	Math.min(has, Math.max(2, Math.sqrt(PIXELS / (width * height))));
+const mostOf = ({ ratio }: Pick<Look, 'ratio'>) => MOST * Math.min(4, (2 / ratio) ** 2);
 /** A frame that took longer than this, in milliseconds, had too much in it. */
 const LONG = 21;
 /** How long the view stays the same, in milliseconds, before the map counts as still. */
@@ -332,9 +333,10 @@ export class Tiles<T> {
 				d.tiles.set(key, step.value);
 				this.#begun = undefined;
 			}
-			const most = MOST * Math.min(1, (2 / look.ratio) ** 2);
+			const most = mostOf(look);
 			if (d.tiles.size > most) {
-				const wanted = new Set(keys);
+				// Nor what is just outside the screen: it was let go as the map was moved towards it.
+				const wanted = new Set([...keys, ...needed(d, 1)]);
 				for (const [key, tile] of d.tiles) {
 					if (d.tiles.size <= most) break;
 					if (wanted.has(key)) continue;
@@ -393,6 +395,16 @@ export class Tiles<T> {
 			return false;
 		};
 		const shown = this.#shown;
+		/** Draws what is farther off, for a long pan, as far as there is memory for it. */
+		const farther = () => {
+			if (!rests) return false;
+			for (const around of [2, 3]) {
+				const keys = needed(shown, around);
+				if (keys.length > mostOf(look)) return false;
+				if (fill(shown, keys)) return true;
+			}
+			return false;
+		};
 		let more = true;
 		if (stale()) {
 			if (room()) fill(this.#world, needed(this.#world));
@@ -402,13 +414,15 @@ export class Tiles<T> {
 			const out = (keys: string[]) => keys.filter((key) => !inside.has(key));
 			more =
 				fill(shown, out(needed(shown))) ||
+				// Then the whole world, once: with that under everything, no pan or zoom comes to a gap.
+				fill(this.#world, surface.all(this.#world.scale, look)) ||
 				// Before what is around the screen: zoomed out quickly, it is all there is for the edges. Not
 				// while the map is moved, which would need others all the time.
 				(rests && widen()) ||
 				fill(shown, out(needed(shown, 1))) ||
-				fill(this.#world, surface.all(this.#world.scale, look)) ||
 				widen() ||
 				fill(shown, needed(shown, 1)) ||
+				farther() ||
 				// The outlines of the next level of detail, for when it is zoomed in on.
 				!outlined(view.scale * 3);
 		}

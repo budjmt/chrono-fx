@@ -1,6 +1,8 @@
 /** A flat map's tiles: squares, counted from its middle. */
 import type { GeoProjection } from 'd3-geo';
+import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { drawing } from './draw.js';
+import { DATE_LINE, MERCATOR_EDGE, projectionAhead } from './projections.js';
 import type { Laid, Stage } from './stage.js';
 import type { Look, Surface, View } from './tiles.js';
 
@@ -38,9 +40,34 @@ export function needed(
 	return out.sort((a, b) => a.far - b.far).map((t) => t.key);
 }
 
+const halves = new Map<MapProjection, [number, number]>();
+/** Half the world's width and height on a flat map, at a scale of 1. */
+function halfOf(kind: MapProjection): [number, number] {
+	let half = halves.get(kind);
+	if (!half) {
+		const project = projectionAhead(kind, 1);
+		const top = kind === 'mercator' ? MERCATOR_EDGE : 90;
+		half = [project([DATE_LINE, 0])![0], -project([0, top])![1]];
+		halves.set(kind, half);
+	}
+	return half;
+}
+/** Whether some of the world is in a tile: beyond its edge there is nothing to draw. */
+export function inWorld(kind: MapProjection, scale: number, ratio: number) {
+	const side = sideOf(ratio);
+	const [across, down] = halfOf(kind).map((v) => v * scale + 2) as [number, number];
+	return (key: string) => {
+		const [i, j] = key.split(' ').map(Number) as [number, number];
+		return (
+			i * side < across && (i + 1) * side > -across && j * side < down && (j + 1) * side > -down
+		);
+	};
+}
+
 /** Which tiles there are, and what they show. */
 const LIES = {
-	needed,
+	needed: (view, scale, look, around) =>
+		needed(view, scale, look, around).filter(inWorld(look.kind, scale, look.ratio)),
 	inside: (view, look) => needed(view, view.scale, look, -1),
 	shows(of, view, { width, height }) {
 		// The whole world: around it is nothing.
@@ -54,7 +81,10 @@ const LIES = {
 		const [x, y] = [width / 2, height / 2];
 		return { ...view, scale, x: x + (view.x - x) * f, y: y + (view.y - y) * f };
 	},
-	all: (scale, look) => needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look)
+	all: (scale, look) =>
+		needed({ scale, x: look.width / 2, y: look.height / 2 }, scale, look).filter(
+			inWorld(look.kind, scale, look.ratio)
+		)
 } satisfies Partial<Surface<unknown>>;
 type Project = (scale: number, x: number, y: number) => GeoProjection;
 
